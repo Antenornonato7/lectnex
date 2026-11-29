@@ -32,13 +32,13 @@
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ---------- */
     const GRUPOS = [
         { id: 'terminal', nome: 'Terminal', ico: I.terminal, itens: [
-            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
+            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true], ['fases', 'Próximas fases', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
             ['patrimonio', 'Patrimônio', 2], ['ativos', 'Meus ativos', 2], ['movimentacoes', 'Movimentações', 2], ['dividendos', 'Dividendos', 2],
             ['renda-fixa', 'Renda fixa', 2], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
         { id: 'research', nome: 'Research', ico: I.research, itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
-            ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3]] },
+            ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['insiders', 'Insiders (CVM)', 3]] },
         { id: 'mi', nome: 'Market Intelligence', ico: I.mi, itens: [
             ['correlacoes', 'Correlações', 4], ['fluxo', 'Fluxo e tendências', 4], ['mapa', 'Mapa de calor', 4], ['regimes', 'Regimes de mercado', 4],
             ['macro', 'Análise macro', 4], ['cenarios', 'Cenários econômicos', 4], ['premarket', 'Pre-Market Intelligence', 4]] },
@@ -85,6 +85,12 @@
         ['Macro & Juros: Copom, Focus, curva DI', '../macro.html'], ['Regimes de risco', '../macro.html#regimes'], ['Ações B3: mapa, fundos donos, insiders', '../acoes.html'],
         ['Insiders: diretores e controladores', '../insiders/'], ['Simulador de pregão', '../simulador.html'], ['Laboratório e Academia', '../laboratorio.html']
     ];
+    // enquanto a versão privada não fica pronta, o item abre a ferramenta que já funciona no site público (nova aba)
+    const ATALHOS = {
+        risco: '../futuros.html#risco', montecarlo: '../futuros.html#risco', diario: '../futuros.html#diario',
+        mapa: '../acoes.html#mapa', fluxo: '../acoes.html#fluxo', macro: '../macro.html', regimes: '../macro.html#regimes',
+        cenarios: '../macro.html#educacao', insiders: '../insiders/', premarket: '../index.html'
+    };
     const MOD = {}; GRUPOS.forEach(g => g.itens.forEach(([id, nome, fase, ok]) => MOD[id] = { id, nome, fase, ok: !!ok, grupo: g }));
 
     /* ---------- portão ---------- */
@@ -242,6 +248,15 @@
                 <div class="panel"><h2>Principais posições <span class="src">FASE 2</span></h2><div class="empty">Ativo, classe, % da carteira, preço médio, cotação e resultado das suas posições.</div></div>
             </div>`;
         },
+        fases() {
+            const NOMES = { 2: 'Patrimônio e importador', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
+            const porFase = {};
+            Object.values(MOD).filter(m => !m.ok).forEach(m => (porFase[m.fase] = porFase[m.fase] || []).push(m));
+            return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Próximas fases</em></h1></div>
+            <p class="muted" style="margin:-6px 0 16px">O menu mostra só o que já funciona. Itens com <span class="tag">SITE ↗</span> abrem a ferramenta atual do site enquanto a versão privada não fica pronta.</p>
+            <div class="grid g2">${Object.keys(porFase).sort().map(f => `<div class="panel build"><h2><span class="fase">FASE ${f}</span>${esc(NOMES[f] || '')}</h2>
+                <ul>${porFase[f].map(m => `<li><b>${esc(m.nome)}</b>${ATALHOS[m.id] ? ` · <a href="${ATALHOS[m.id]}" target="_blank" rel="noopener">usar a versão do site ↗</a>` : ''}<div class="muted small">${esc((PLANO[m.id] || []).join(' · '))}</div></li>`).join('')}</ul></div>`).join('')}</div>`;
+        },
         busca() { setTimeout(abrirBusca, 50); return `<div class="page-h"><h1>Busca global</h1></div><p class="muted">Atalho em qualquer tela: <kbd>Ctrl</kbd> + <kbd>K</kbd> (ou <kbd>⌘</kbd> + <kbd>K</kbd>).</p>`; },
         fontes() {
             const f = fontes();
@@ -307,9 +322,15 @@
     /* ---------- navegação ---------- */
     function menu() {
         const atual = rota();
-        $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
+        $('side').innerHTML = GRUPOS.map(g => {
+            const itens = g.itens.filter(([id, , , ok]) => ok || ATALHOS[id]);
+            if (!itens.length) return '';
+            return `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
             <button class="grp-h" data-grp="${g.id}" title="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
-            <div class="itens">${g.itens.map(([id, nome, fase, ok]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
+            <div class="itens">${itens.map(([id, nome, , ok]) => ok
+                ? `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span></button>`
+                : `<a class="item" href="${ATALHOS[id]}" target="_blank" rel="noopener" title="Abre a ferramenta atual do site; a versão privada chega na Fase ${MOD[id].fase}"><span>${esc(nome)}</span><span class="tag">SITE ↗</span></a>`).join('')}</div></div>`;
+        }).join('');
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
     async function render() {
@@ -338,7 +359,7 @@
     const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     function buscar(q) {
         const n = norm(q.trim());
-        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : `${m.grupo.nome} · Fase ${m.fase}`, go: () => ir(m.id), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
+        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : ATALHOS[m.id] ? 'versão do site ↗' : `${m.grupo.nome} · Fase ${m.fase}`, go: () => m.ok ? ir(m.id) : ATALHOS[m.id] ? window.open(ATALHOS[m.id], '_blank', 'noopener') : ir('fases'), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
         const ext = FERRAMENTAS.map(([t, u]) => ({ t, sub: 'site Lectnex ↗', go: () => window.open(u, '_blank', 'noopener'), k: norm(t) }));
         resB = (n ? [...mods, ...ext].filter(x => n.split(/\s+/).every(p => x.k.includes(p))) : mods.filter(x => MOD[Object.keys(MOD).find(k => MOD[k].nome === x.t)].ok).concat(ext.slice(0, 6))).slice(0, 14);
         selB = 0;

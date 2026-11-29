@@ -69,6 +69,7 @@ kbd { font: 600 11px var(--mono); border: 1px solid var(--line2); border-radius:
 .itens { padding: 2px 0 0 0; }
 .item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 7px 10px 7px 42px; border-radius: 6px; color: #c9cdd6; font-size: 13.5px; border-left: 2px solid transparent; }
 .item:hover { color: var(--text); background: var(--surface); }
+a.item { text-decoration: none; }
 .item.ativo { color: var(--text); background: linear-gradient(90deg, rgba(212, 179, 106, .2), rgba(212, 179, 106, .04)); border-left-color: var(--gold); }
 .tag { font: 600 9.5px var(--mono); letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line2); border-radius: 3px; padding: 1px 5px; white-space: nowrap; }
 .tag.ok { color: var(--gold); border-color: rgba(212, 179, 106, .45); }

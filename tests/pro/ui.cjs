@@ -47,8 +47,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         if (largura === 1440) {
             (await p.textContent('#main')).includes('Mercado hoje') ? ok('visão geral com "Mercado hoje"') : erro('visão geral');
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
-            await p.fill('#search-q', 'diario'); const r = await p.textContent('#search-res'); r.includes('Diário operacional') ? ok('busca acha "Diário operacional"') : erro('busca: ' + r);
-            await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('Em construção') ? ok('módulo da Fase 5 aparece como "em construção"') : erro('em construção');
+            await p.fill('#search-q', 'valuation'); const r = await p.textContent('#search-res'); r.includes('Valuation') ? ok('busca acha "Valuation"') : erro('busca: ' + r);
+            await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('Próximas fases') ? ok('módulo futuro leva a "Próximas fases"') : erro('próximas fases');
+            const menuTxt = await p.textContent('#side'); !menuTxt.includes('Valuation') && menuTxt.includes('SITE ↗') ? ok('menu mostra só o que funciona + atalhos do site') : erro('menu: ' + menuTxt.slice(0, 200));
             await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
             await p.goto(BASE + '/pro/#/fontes'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('Fontes de dados') ? ok('página Fontes de dados') : erro('fontes');
             if (OUT) await p.screenshot({ path: `${OUT}/pro-fontes-1440.png` });
