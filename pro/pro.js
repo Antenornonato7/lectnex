@@ -256,6 +256,26 @@
             if (c && c.preco) DB.cot[a.id] = c;
         }
     }
+    // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome que a brapi devolve (só o código sai do navegador)
+    const regraClasse = cod => /^[A-Z]{4}(3|4|5|6|7|8)$/.test(cod) ? 'acao' : /^[A-Z]{4}3[2-5]$/.test(cod) ? 'bdr' : /^[A-Z]{4}11B?$/.test(cod) ? '11' : null;
+    async function identificar(cod) {
+        const r = regraClasse(cod);
+        if (r && r !== '11') return { classe: r, motivo: r === 'acao' ? 'código de ação (final 3 a 8)' : 'código de BDR (final 32 a 35)' };
+        if (r !== '11') return null;
+        // final 11: pode ser FII, ETF ou unit → olha o nome registrado
+        try {
+            const j = await fetch(`https://brapi.dev/api/quote/${encodeURIComponent(cod)}?token=uRJnTfjL6jypdHfJ8b5LJd`).then(x => x.ok ? x.json() : null);
+            const q = j && j.results && j.results[0]; if (!q) return null;
+            const nome = `${q.longName || ''} ${q.shortName || ''}`.toUpperCase();
+            if (/\bFII\b|IMOBILI|IMOB\b|FDO INV IMOB|REAL ESTATE|FUNDO IMOB/.test(nome)) return { classe: 'fii', motivo: 'fundo imobiliário', nome: q.longName || q.shortName };
+            if (/\bETF\b|ISHARES|FUNDO DE [IÍ]NDICE|INDEX|IT NOW|TREND/.test(nome)) return { classe: 'etf', motivo: 'ETF', nome: q.longName || q.shortName };
+            if (/\bUNT\b|UNIT/.test(nome)) return { classe: 'acao', motivo: 'unit de ações', nome: q.longName || q.shortName };
+            return { classe: null, nome: q.longName || q.shortName };
+        } catch (_) { return null; }
+    }
+    // rendimentos de um ativo nos últimos 12 meses (dividendos, JCP e rendimentos de FII), em moeda do ativo
+    const prov12m = id => { const lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', BRT); return DB.movs.filter(m => m.ativo_id === id && ['dividendo', 'jcp', 'rendimento'].includes(m.tipo) && m.data >= lim).reduce((a, m) => a + Number(m.valor || 0), 0); };
+
     // preço atual em reais (USD convertido pelo dólar do fechamento do site); null = sem cotação
     const precoBRL = id => { const c = DB.cot[id], a = ativoPor(id); if (!c || !c.preco) return null; return a && a.moeda === 'USD' ? (usdbrl() ? c.preco * usdbrl() : null) : c.preco; };
     const fx = a => a && a.moeda === 'USD' ? (usdbrl() || null) : 1;
@@ -335,12 +355,21 @@
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
                 <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar convertido a ${num(usdbrl() || 0, 4)} (fechamento do site).</p>` : ''}</div>
             </div>
+            ${(() => { const fiis = r.linhas.filter(l => l.a.classe === 'fii'); if (!fiis.length) return ''; const tv = fiis.reduce((a, l) => a + l.val, 0), tc = fiis.reduce((a, l) => a + l.cst, 0), tr = fiis.reduce((a, l) => a + prov12m(l.a.id), 0);
+                return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Fundos imobiliários (FIIs) <span class="src">${fiis.length} FII(s) · ${num(tv / total * 100, 1)}% DO PATRIMÔNIO</span></h2>
+                <table><thead><tr><th>FII</th><th class="r">Cotas</th><th class="r">Preço médio</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Rendimentos 12m</th><th class="r">Yield on cost 12m</th><th class="r">% dos FIIs</th></tr></thead><tbody>
+                ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${brl(val)}</td><td class="r num pv">${rd ? brl(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
+                <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${brl(tv)}</b></td><td class="r num pv"><b>${tr ? brl(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
+                <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
             <p class="small muted" style="margin-top:12px">Rentabilidade no tempo (TWR/XIRR), evolução patrimonial e comparação com CDI, IPCA e Ibovespa entram na próxima etapa desta fase, com as cotações históricas.</p>`;
         },
         ativos() {
-            const r = resumoPat();
+            const r0 = resumoPat(), fc = new URLSearchParams(location.hash.split('?')[1] || '').get('classe');
+            const r = Object.assign({}, r0, { linhas: r0.linhas.filter(l => !fc || l.a.classe === fc) });
+            const chips = [...new Set(r0.linhas.map(l => l.a.classe))];
             if (!r.linhas.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div><div class="empty">Nenhuma posição aberta. Lance movimentações em <a href="#/movimentacoes">Movimentações</a>.</div>`;
-            return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div>
+            return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1>
+                ${chips.length > 1 ? `<div class="seg"><button class="${fc ? '' : 'on'}" data-go-h="#/ativos">Todos</button>${chips.map(c => `<button class="${fc === c ? 'on' : ''}" data-go-h="#/ativos?classe=${c}">${esc(CLASSES[c])}</button>`).join('')}</div>` : ''}</div>
             <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
             ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
@@ -361,6 +390,7 @@
                     <label id="mv-nc-l" hidden>Nome da nova carteira<input id="mv-nc" maxlength="60" placeholder="Ex.: Toro · ações"></label>
                     <label id="mv-ni-l" hidden>Instituição<input id="mv-ni" maxlength="60" placeholder="Ex.: Santander Toro"></label>
                     <label>Ativo (código)<input id="mv-cod" required maxlength="40" list="mv-cods" placeholder="PETR4, HGLG11, Tesouro IPCA 2035…" style="text-transform:uppercase"></label>
+                    <p id="mv-id" class="small muted full" style="margin:-4px 0 0"></p>
                     <datalist id="mv-cods">${DB.ativos.map(a => `<option value="${esc(a.codigo)}">`).join('')}</datalist>
                     <label id="mv-cl-l" hidden>Classe (ativo novo)<select id="mv-cl">${Object.entries(CLASSES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                     <label id="mv-mo-l" hidden>Moeda<select id="mv-mo"><option>BRL</option><option>USD</option></select></label>
@@ -469,6 +499,20 @@
         if (qs.get('novo') && TIPOS[qs.get('novo')]) $('mv-tipo').value = qs.get('novo');
         if (qs.get('cod')) { $('mv-cod').value = qs.get('cod'); const at = DB.ativos.find(a => a.codigo === qs.get('cod')), mv = at && DB.movs.find(m => m.ativo_id === at.id); if (mv) $('mv-cart').value = mv.carteira_id; }
         ['mv-tipo', 'mv-cart', 'mv-cod'].forEach(id => $(id).addEventListener('input', vis)); vis();
+        let idT, ultimo = '';
+        $('mv-cod').addEventListener('input', () => {
+            clearTimeout(idT);
+            idT = setTimeout(async () => {
+                const cod = $('mv-cod').value.trim().toUpperCase(), el = $('mv-id');
+                if (!el || cod === ultimo) return; ultimo = cod;
+                if (!cod || DB.ativos.some(a => a.codigo === cod) || !/^[A-Z]{4}\d{1,2}B?$/.test(cod)) { el.textContent = ''; return; }
+                el.textContent = 'identificando…';
+                const r = await identificar(cod);
+                if ($('mv-cod').value.trim().toUpperCase() !== cod) return;
+                if (r && r.classe) { $('mv-cl').value = r.classe; el.innerHTML = `Identificado: <b class="gold">${esc(CLASSES[r.classe])}</b> · ${esc(r.motivo)}${r.nome ? ' · ' + esc(r.nome) : ''}. Confira a classe abaixo.`; $('mv-cl').dataset.nome = r.nome || ''; }
+                else el.textContent = r && r.nome ? `${r.nome}: não deu para saber a classe; escolha abaixo.` : 'Não identificado; escolha a classe abaixo.';
+            }, 500);
+        });
         const n = id => { const v = $(id).value; return v === '' ? null : Number(v); };
         f.onsubmit = async e => {
             e.preventDefault();
@@ -485,7 +529,7 @@
                 let at = DB.ativos.find(a => a.codigo === cod);
                 if (!at) {
                     const cl = $('mv-cl').value;
-                    const { data, error } = await sb.from('pro_ativos').insert({ codigo: cod, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }).select().single();
+                    const { data, error } = await sb.from('pro_ativos').insert({ codigo: cod, nome: ($('mv-cl').dataset.nome || '').slice(0, 120) || null, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }).select().single();
                     if (error) throw error; at = data;
                 }
                 const reg = { carteira_id: cid, ativo_id: at.id, data: $('mv-data').value, tipo: t, observacao: $('mv-o').value.trim() || null };
@@ -501,12 +545,21 @@
                 setTimeout(() => { const el = $('mv-msg'); if (el) el.innerHTML = `<div class="note">Gravado: ${esc(TIPOS[t])} de ${esc(cod)}.</div>`; }, 50);
             } catch (err) { msg(`<div class="alert">${esc(err.message || err)}</div>`); }
         };
-        document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-            const m = DB.movs.find(x => x.id === b.dataset.del), a = m && ativoPor(m.ativo_id);
-            if (!m || !confirm(`Excluir ${TIPOS[m.tipo]} de ${a ? a.codigo : ''} em ${m.data.split('-').reverse().join('/')}? A exclusão fica registrada no histórico.`)) return;
-            const { error } = await sb.from('pro_movimentacoes').delete().eq('id', m.id);
-            if (error) return alertar(error.message);
-            await carregarPatrimonio(); render();
+        // confirmação na própria linha (sem janela do navegador, que alguns navegadores bloqueiam)
+        document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+            const m = DB.movs.find(x => x.id === b.dataset.del); if (!m) return;
+            const td = b.parentElement;
+            td.innerHTML = `<span class="small" style="white-space:nowrap">Excluir? <button class="btn btn-gold" style="min-height:30px;padding:0 10px" data-sim>Sim</button> <button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-nao>Não</button></span>`;
+            td.querySelector('[data-nao]').onclick = () => render();
+            td.querySelector('[data-sim]').onclick = async () => {
+                const { error } = await sb.from('pro_movimentacoes').delete().eq('id', m.id);
+                if (error) return alertar(error.message);
+                const a = ativoPor(m.ativo_id);
+                await carregarPatrimonio(); render();
+                // ativo sem nenhuma movimentação restante sai da lista de ativos também
+                if (a && !DB.movs.some(x => x.ativo_id === a.id)) { await sb.from('pro_ativos').delete().eq('id', a.id); await carregarPatrimonio(); render(); }
+                setTimeout(() => { const el = $('mv-msg'); if (el) el.innerHTML = '<div class="note">Lançamento excluído (fica registrado no histórico).</div>'; }, 50);
+            };
         });
     }
     const alertar = m => { const d = document.createElement('div'); d.className = 'alert'; d.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); };
@@ -581,6 +634,7 @@
         window.addEventListener('hashchange', render);
         setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
         document.addEventListener('click', e => {
+            const gh = e.target.closest('[data-go-h]'); if (gh) { location.hash = gh.dataset.goH; return; }
             const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); $('user-menu').hidden = true; ir(go.dataset.go); return; }
             const g = e.target.closest('[data-grp]');
             if (g) { if ($('app').classList.contains('recolhido') && innerWidth > 860) { PREFS.recolhido = false; aplicar(); salvarPrefs(); return; } const f = new Set(PREFS.fechados || []); f.has(g.dataset.grp) ? f.delete(g.dataset.grp) : f.add(g.dataset.grp); PREFS.fechados = [...f]; salvarPrefs(); menu(); return; }

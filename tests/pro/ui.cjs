@@ -79,6 +79,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });
+      let apagou = false; p.on('request', rq => { if (rq.method() === 'DELETE' && rq.url().includes('pro_movimentacoes')) apagou = true; });
+      await p.click('[data-del="m1"]'); await p.waitForTimeout(200); await p.click('[data-sim]'); await p.waitForTimeout(800);
+      apagou ? ok('excluir com confirmação na linha envia o DELETE') : erro('exclusão não enviada');
       await ctx.close(); }
     // 5. a página não é indexável e o site não guarda /pro no cache
     { const ctx = await br.newContext(), p = await ctx.newPage(); await p.route(/fonts\./, r => r.abort()); await p.goto(BASE + '/pro/');
