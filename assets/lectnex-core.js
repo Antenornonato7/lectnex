@@ -1050,12 +1050,34 @@
         el.innerHTML = '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2"><i class="ph-bold ph-timer text-lect-orange"></i>carregando agenda…</div>';
         head.insertAdjacentElement('afterend', el);
     }
+    /* Modo pregão: das 8h55 ao fechamento dos futuros (18h25), em dia de pregão, a faixa vira um painel do dia:
+       status e tempo até o fechamento, contratos vigentes, contagem até o próximo dado forte e atalho para o Plano do Dia. */
+    function modoPregao(el, ev, now) {
+        const st = LX.sessionStatus('b3f'); if (st.state !== 'open' && st.state !== 'pre') return false;
+        const f = LX.sessions.b3f, { min } = hmIn('America/Sao_Paulo');
+        const dur = m => m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min`;
+        const aberto = st.state === 'open', resta = aberto ? f.close - min : f.open - min;
+        const w = LX.upcomingWIN(1)[0], dd = LX.upcomingWDO(2), d = dd[0].du <= 1 ? dd[1] : dd[0];
+        let dado = `<span class="lx-mp-dado lx-mp-calmo">sem dado forte até o fechamento</span>`, hot = false;
+        if (ev && ev.t - now < (f.close - min) * 60e3) {
+            const left = ev.t - now, m = Math.max(0, Math.ceil(left / 60e3)); hot = left <= 15 * 60e3;
+            dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${LX.esc(ev.e.evento)}</strong> ${left <= 0 ? 'AGORA' : 'em ' + dur(m)} <span class="lx-mp-op">(${LX.esc(ev.e.hora)})</span></span>`;
+        }
+        el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '');
+        el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-4 whitespace-nowrap overflow-hidden">
+            <a href="futuros.html" class="lx-mp-st${aberto ? '' : ' pre'}"><span class="lx-mp-pt"></span>${aberto ? 'PREGÃO ABERTO' : 'PRÉ-ABERTURA'} <span class="lx-mp-op">· ${aberto ? 'fecha em' : 'abre em'} ${dur(resta)}</span></a>
+            <a href="futuros.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
+            <a href="index.html#cal-wrap" class="lx-mp-ag">${dado}</a>
+            <a href="futuros.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
+        return true;
+    }
     function nextBar() {
         const head = document.getElementById('lx-header'); if (!head || !calEvs) return;
         const now = Date.now();
         const ev = calEvs.map(e => ({ e, t: evTime(e) })).filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t > now - 5 * 60e3 && x.t - now < 36 * 3600e3 && !(x.e.resultado != null && x.e.resultado !== '')).sort((a, b) => a.t - b.t)[0];
         let el = document.getElementById('lx-next');
         if (!el) return;
+        if (modoPregao(el, ev, now)) return;
         if (!ev) { el.innerHTML = `<a href="index.html#cal-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span class="opacity-60">· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
@@ -1458,7 +1480,7 @@
         pwa(); pushButtons(); depoisDeVisto(analytics);
         especular();
         const hc = document.getElementById('lx-hc'); if (hc) hc.onclick = () => { const on = document.documentElement.classList.toggle('lx-hc'); try { localStorage.setItem('lectnex-hc', on ? '1' : '0'); } catch (_) { } };
-        LX.dados('calendario').then(j => { calEvs = j && Array.isArray(j.eventos) ? j.eventos : []; nextBar(); setInterval(nextBar, 30000); }).catch(() => { calEvs = []; nextBar(); });
+        LX.dados('calendario').then(j => { calEvs = j && Array.isArray(j.eventos) ? j.eventos : []; nextBar(); setInterval(nextBar, 15000); }).catch(() => { calEvs = []; nextBar(); });
         newsForms(); convites();
         (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); setInterval(footStatus, 5 * 6e4);
         setTimeout(() => (window.requestIdleCallback || (f => f()))(glossDicas), 1800);
