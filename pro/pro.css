@@ -322,3 +322,21 @@ html[data-tema="novo"] .main svg [stroke="#5AA9E6"] { stroke: #9B7BF2; }
 html[data-tema="novo"] .main svg [stroke="#B48CF0"] { stroke: #6B7385; }
 html[data-tema="novo"] .main [style*="background:#5AA9E6"] { background: #9B7BF2 !important; }
 html[data-tema="novo"] .main [style*="background:#B48CF0"] { background: #6B7385 !important; }
+/* barra de abas abertas, esqueleto de carregamento */
+.abas-bar { display: none; }
+.app > .side { grid-row: 3 / span 2; } .app > .main { grid-row: 4; } .app { grid-template-rows: 60px auto auto 1fr; }
+html[data-tema="novo"] .abas-bar { display: flex; grid-column: 2; grid-row: 3; align-items: flex-end; gap: 2px; padding: 8px 20px 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; background: var(--bg); position: sticky; top: 90px; z-index: 18; }
+html[data-tema="novo"] .abas-bar::-webkit-scrollbar { display: none; }
+html[data-tema="novo"] .aba { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 12px; border-radius: 8px 8px 0 0; color: var(--muted); text-decoration: none; font-size: 12.5px; white-space: nowrap; border: 1px solid transparent; border-bottom: 0; position: relative; top: 1px; }
+html[data-tema="novo"] .aba:hover { color: var(--text); background: rgba(255, 255, 255, .03); }
+html[data-tema="novo"] .aba.on { color: var(--text); background: var(--panel); border-color: var(--line); box-shadow: inset 0 2px 0 var(--gold); }
+html[data-tema="novo"] .aba .x { width: 18px; height: 18px; border-radius: 4px; color: var(--faint); font-size: 14px; line-height: 1; display: grid; place-items: center; }
+html[data-tema="novo"] .aba .x:hover { background: var(--surface); color: var(--text); }
+html[data-tema="novo"] .aba-mais { width: 28px; height: 28px; margin: 0 0 2px 4px; border-radius: 7px; color: var(--faint); font-size: 18px; }
+html[data-tema="novo"] .aba-mais:hover { background: var(--surface); color: var(--text); }
+.sk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.sk { height: 92px; border-radius: 12px; background: linear-gradient(90deg, var(--panel) 0%, var(--surface) 50%, var(--panel) 100%); background-size: 200% 100%; animation: lx-sk 1.1s linear infinite; border: 1px solid var(--line); }
+.sk-alto { height: 320px; }
+@keyframes lx-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 860px) { html[data-tema="novo"] .abas-bar { grid-column: 1; top: 90px; padding: 6px 12px 0; } .app > .main { grid-column: 1; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

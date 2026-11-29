@@ -382,7 +382,7 @@
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
                         <div><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Patrimônio</div><div class="m-big num pv"><small>${moe === 'USD' ? 'US$' : 'R$'}</small>${num(cv(rp.mercado), 2)}</div></div>
                         <div class="m-delta"><div><span>Hoje</span><b class="pv ${cls(hoje)}">${baseH ? din(hoje) + ' · ' + pct(hoje / (baseH - hoje) * 100) : '—'}</b></div><div><span>No período</span><b id="vs-rent">…</b></div><div><span>CDI no período</span><b id="vs-cdi" class="muted">…</b></div><div><span>Resultado total</span><b class="pv ${cls(rp.mercado - rp.custo + rp.realizado)}">${din(rp.mercado - rp.custo + rp.realizado)}</b></div></div>
-                        <div class="seg" id="vs-per" style="margin-left:auto">${['1M', '3M', '6M', 'YTD', '1A', 'Máx.'].map(x => `<button type="button" data-vper="${x}" class="${x === per ? 'on' : ''}">${x}</button>`).join('')}</div></div>
+                        <div class="seg" id="vs-per" style="margin-left:auto">${['1D', '5D', '15D', '1M', '3M', '6M', 'YTD', '1A', 'Máx.'].map(x => `<button type="button" data-vper="${x}" class="${x === per ? 'on' : ''}">${x}</button>`).join('')}</div></div>
                     <div class="m-leg"><span><i style="background:var(--dado,#4FA3F7)"></i>Patrimônio</span><span><i style="background:var(--faint,#5C6577)"></i>Aportes</span><span><i style="background:var(--dado2,#9B7BF2)"></i>Se tudo estivesse no CDI</span></div>
                     <div class="m-graf" id="vs-graf"><div class="m-tip" id="vs-tip"></div><p class="muted small">Carregando o histórico…</p></div>`
                     : `<h2>Patrimônio</h2><div class="empty">Lance a primeira compra em <a href="#/movimentacoes">Movimentações</a> ou importe uma planilha em <a href="#/importacao">Importação</a>.</div>`}
@@ -682,12 +682,31 @@
             if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; } return null; };
         return { H, atual, sm: window.LXCalc.serieMensal(movs, meses, precoMes) };
     }
+    async function serieDiaria() {
+        if (DB.sd && Date.now() - DB.sd.lido < 15 * 6e4) return DB.sd;
+        const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
+        const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? a.codigo.toUpperCase() : null;
+        let h = {}; try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [...new Set([...usados.map(sim).filter(Boolean), 'BRL=X', '^BVSP'])].slice(0, 40), historico: true, diario: true } }); h = (data && data.historico) || {}; } catch (_) { }
+        const hoje = new Date().toLocaleDateString('sv-SE', BRT), ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
+        const ks = {}; Object.keys(h).forEach(k => { ks[k] = Object.keys(h[k]).sort(); });
+        const ult = (k, d) => { const A = ks[k]; if (!A || !A.length) return null; let lo = 0, hi = A.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (A[m] <= d) { r = m; lo = m + 1; } else hi = m - 1; } return r < 0 ? null : h[k][A[r]]; };
+        const fxD = d => ult('BRL=X', d) || usdbrl();
+        let dias = (ks['^BVSP'] || []).filter(d => d >= ini.slice(0, 10) || true).slice(-260); if (!dias.length || dias[dias.length - 1] < hoje) dias = [...dias, hoje];
+        const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxD(m.data) }) : m; });
+        const precoDia = (id, d) => { const a = ativoPor(id); if (!a) return null; if (d === hoje) { const p = precoBRL(id); if (p != null) return p; } const s0 = sim(a); if (!s0) return null; const v = ult(s0, d); return v == null ? null : COTAVEL_US.includes(a.classe) ? v * fxD(d) : v; };
+        DB.sd = { lido: Date.now(), sd: window.LXCalc.serieMensal(movs, dias, precoDia) };
+        return DB.sd;
+    }
     const mesAntK = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
+    function contagem() {
+        clearInterval(window.__lxCont); const ct = $('vs-cont'); if (!ct) return;
+        const alvo = +ct.dataset.alvo, tic = () => { const el = $('vs-cont'); if (!el) return clearInterval(window.__lxCont); let s = Math.max(0, Math.round((alvo - Date.now()) / 1000)); const dd = Math.floor(s / 86400); s %= 86400; el.textContent = (dd ? dd + 'd ' : '') + [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+        tic(); window.__lxCont = setInterval(tic, 1000);
+    }
     async function montarVisao() {
         const moe = PREFS.visaoMoeda || 'BRL', fxv = usdbrl(), cv = v => moe === 'USD' && fxv ? v / fxv : v, pre = moe === 'USD' ? 'US$ ' : 'R$ ';
         // contagem regressiva do próximo evento
-        clearInterval(window.__lxCont); const ct = $('vs-cont');
-        if (ct) { const alvo = +ct.dataset.alvo, tic = () => { const el = $('vs-cont'); if (!el) return clearInterval(window.__lxCont); let s = Math.max(0, Math.round((alvo - Date.now()) / 1000)); const dd = Math.floor(s / 86400); s %= 86400; el.textContent = (dd ? dd + 'd ' : '') + [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':'); }; tic(); window.__lxCont = setInterval(tic, 1000); }
+        contagem();
         // seu dia de trader
         (async () => {
             const box = $('vs-dia'); if (!box) return; const hoje = new Date().toLocaleDateString('sv-SE', BRT), r = PREFS.risco || {};
@@ -724,12 +743,18 @@
                 c.innerHTML = `<svg width="92" height="26" viewBox="0 0 92 26" style="display:inline-block;width:92px;height:26px" aria-label="Últimos 30 dias"><polyline fill="none" stroke="${col}" stroke-width="1.6" points="${pts.join(' ')}"/><circle cx="91" cy="${pts[pts.length - 1].split(',')[1]}" r="2" fill="${col}" stroke="none"/></svg>`; }); })();
         if (!$('vs-graf') || !DB.movs.length) return;
         const { H, atual, sm } = await serieCarteira(); if (!$('vs-graf') || !sm.length) return;
-        const per = PREFS.visaoPer || 'Máx.', nM = { '1M': 1, '3M': 3, '6M': 6, '1A': 12 }[per];
-        const J0 = per === 'YTD' ? sm.filter(x => x.mes.slice(0, 4) === atual.slice(0, 4)) : nM ? sm.slice(-nM) : sm, J = J0.length ? J0 : sm, k0 = sm.indexOf(J[0]), base = k0 > 0 ? sm[k0 - 1].patrimonio : 0;
-        let ac = 1, ap = base, cdiEq = base, cdiAc = 1; const S = J.map(x => { ac *= 1 + x.r; ap += x.aporte; const c = H.cdi[x.mes] || 0; cdiAc *= 1 + c; cdiEq = cdiEq * (1 + c) + x.aporte; return { mes: x.mes, pat: x.patrimonio, apo: ap, cdi: cdiEq, acum: ac - 1 }; });
+        const per = PREFS.visaoPer || 'Máx.', nM = { '6M': 6, '1A': 12 }[per], nD = { '1D': 1, '5D': 5, '15D': 15, '1M': 21, '3M': 63 }[per];
+        const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = k => k.length > 7 ? `${k.slice(8, 10)}/${k.slice(5, 7)}` : `${MES[+k.slice(5) - 1]}/${k.slice(2, 4)}`;
+        let serie = sm, cdiDe = k => H.cdi[k] || 0, antes = mesAntK;
+        if (nD) {
+            const D = await serieDiaria(); if (!$('vs-graf')) return; serie = D.sd;
+            const meses = Object.keys(H.cdi).sort(), cdiM = k => H.cdi[k.slice(0, 7)] ?? (meses.length ? H.cdi[meses[meses.length - 1]] : 0);
+            cdiDe = k => Math.pow(1 + cdiM(k), 1 / 21) - 1; antes = k => { const i = serie.findIndex(x => x.mes === k); return i > 0 ? serie[i - 1].mes : null; };
+        }
+        const J0 = nD ? serie.slice(-nD) : per === 'YTD' ? serie.filter(x => x.mes.slice(0, 4) === atual.slice(0, 4)) : nM ? serie.slice(-nM) : serie, J = J0.length ? J0 : serie, k0 = serie.indexOf(J[0]), base = k0 > 0 ? serie[k0 - 1].patrimonio : 0;
+        let ac = 1, ap = base, cdiEq = base, cdiAc = 1; const S = J.map(x => { ac *= 1 + x.r; ap += x.aporte; const c = cdiDe(x.mes); cdiAc *= 1 + c; cdiEq = cdiEq * (1 + c) + x.aporte; return { mes: x.mes, pat: x.patrimonio, apo: ap, cdi: cdiEq, acum: ac - 1 }; });
         const u = S[S.length - 1], r1 = $('vs-rent'), r2 = $('vs-cdi'); if (r1) { r1.textContent = pct(u.acum * 100); r1.className = cls(u.acum); } if (r2) r2.textContent = pct((cdiAc - 1) * 100);
-        const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = k => `${MES[+k.slice(5) - 1]}/${k.slice(2, 4)}`;
-        const Pts = [{ mes: base ? mesAntK(S[0].mes) : null, pat: base, apo: base, cdi: base }, ...S].filter(x => x.mes || base === 0);
+        const Pts = [{ mes: base ? antes(S[0].mes) : null, pat: base, apo: base, cdi: base }, ...S].filter(x => x.mes || base === 0);
         if (!base) Pts[0] = { mes: null, pat: 0, apo: 0, cdi: 0 };
         const W = 760, Hh = 250, pl = 56, vals = Pts.flatMap(x => [x.pat, x.apo, x.cdi]), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.03 || 1;
         const X = j => pl + j / Math.max(1, Pts.length - 1) * (W - pl - 8), Y = v => 10 + (1 - (v - lo) / ((hi - lo) || 1)) * (Hh - 40), lin = k => Pts.map((x, j) => `${X(j).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ');
@@ -739,7 +764,7 @@
         g.insertAdjacentHTML('afterbegin', `<svg class="pv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Patrimônio, aportes e CDI no período"><defs><linearGradient id="vs-ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4FA3F7" stop-opacity=".32"/><stop offset="1" stop-color="#4FA3F7" stop-opacity="0"/></linearGradient></defs>
             ${grid}<polygon fill="url(#vs-ar)" stroke="none" points="${X(0)},${Hh - 30} ${lin('pat')} ${X(Pts.length - 1)},${Hh - 30}"/>
             <polyline fill="none" stroke="#5C6577" stroke-width="1.4" stroke-dasharray="4 4" points="${lin('apo')}"/><polyline fill="none" stroke="#9B7BF2" stroke-width="1.4" points="${lin('cdi')}"/><polyline fill="none" stroke="#4FA3F7" stroke-width="2.2" points="${lin('pat')}"/>
-            ${Pts.map((x, j) => `<circle cx="${X(j).toFixed(1)}" cy="${Y(x.pat).toFixed(1)}" r="${j === Pts.length - 1 ? 4 : 2.5}" fill="#4FA3F7" stroke="var(--panel)" stroke-width="2"/>`).join('')}${marcas}
+            ${Pts.map((x, j) => Pts.length > 26 && j !== Pts.length - 1 ? '' : `<circle cx="${X(j).toFixed(1)}" cy="${Y(x.pat).toFixed(1)}" r="${j === Pts.length - 1 ? 4 : 2.5}" fill="#4FA3F7" stroke="var(--panel)" stroke-width="2"/>`).join('')}${marcas}
             <line id="vs-cx" x1="0" x2="0" y1="10" y2="${Hh - 30}" stroke="var(--line2)" stroke-dasharray="3 3" opacity="0"/><rect x="${pl}" y="0" width="${W - pl}" height="${Hh - 30}" fill="transparent" stroke="none" id="vs-hit"/></svg>`);
         const svg = g.querySelector('svg'), cx = svg.querySelector('#vs-cx'), tip = $('vs-tip');
         svg.querySelector('#vs-hit').addEventListener('pointermove', e => { const b = svg.getBoundingClientRect(), xx = (e.clientX - b.left) / b.width * W, j = Math.max(0, Math.min(Pts.length - 1, Math.round((xx - pl) / (W - pl - 8) * (Pts.length - 1)))), x = Pts[j];
@@ -1003,12 +1028,37 @@
         recarregarPatrimonio: () => carregarPatrimonio(), cache: {},
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id)
     };
-    async function render() {
-        const id = rota(), m = MOD[id] || MOD.visao;
+    // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
+    const VIEW = new Map(); let ATUAL_H = null;
+    function guardarTela() { const main = $('main'); if (!ATUAL_H || !main.firstChild) return; const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild); VIEW.set(ATUAL_H, { f, t: Date.now(), y: window.scrollY }); }
+    function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
+    function posRender(m) {
+        menu(); abas(m.id);
+        if (temaAtual() === 'novo') setTimeout(recolherNotas, 1600);
+        faixa();
+        document.title = `${m.nome} · Lectnex PRO`;
+        $('app').classList.remove('menu-aberto');
+    }
+    function abas(atual) {
+        const bar = $('abas'); if (!bar) return;
+        let L = Array.isArray(PREFS.abas) ? PREFS.abas.filter(x => MOD[x]) : ['visao'];
+        if (!L.includes(atual)) { L.push(atual); while (L.length > 8) { const k = L.findIndex(x => x !== atual); L.splice(k, 1); } PREFS.abas = L; salvarPrefs(); }
+        bar.innerHTML = L.map((id, i) => `<a href="#/${id}" class="aba ${id === atual ? 'on' : ''}" data-aba="${id}" title="${esc(MOD[id].grupo.nome)} · ${esc(MOD[id].nome)}${i < 9 ? ' (Alt+' + (i + 1) + ')' : ''}"><span>${esc(MOD[id].nome)}</span>${L.length > 1 ? `<button type="button" class="x" data-fecha="${id}" aria-label="Fechar ${esc(MOD[id].nome)}">×</button>` : ''}</a>`).join('') + `<button type="button" class="aba-mais" id="aba-mais" title="Abrir outra aba (Ctrl+K)" aria-label="Abrir outra aba">+</button>`;
+    }
+    function fecharAba(id) { let L = (PREFS.abas || []).filter(x => x !== id); if (!L.length) L = ['visao']; PREFS.abas = L; salvarPrefs(); [...VIEW.keys()].filter(k => k.split('?')[0] === '#/' + id).forEach(k => VIEW.delete(k)); if (rota() === id) ir(L[Math.max(0, L.length - 1)]); else abas(rota()); }
+    async function render(nav) {
+        const id = rota(), m = MOD[id] || MOD.visao, h = location.hash || '#/visao';
+        if (nav === true) guardarTela(); else VIEW.clear();
+        ATUAL_H = h;
+        const c = nav === true && VIEW.get(h);
+        if (c && Date.now() - c.t < 120000) { VIEW.delete(h); $('main').appendChild(c.f); window.scrollTo(0, c.y || 0); posRender(m); if (id === 'visao') contagem(); return; }
+        VIEW.delete(h);
+        const sk = setTimeout(() => { if (ATUAL_H === h) $('main').innerHTML = esqueleto(m); }, 90);
         let html;
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
-        $('main').innerHTML = html;
+        clearTimeout(sk); if (ATUAL_H !== h) return;
+        $('main').innerHTML = html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') ligarFormulario();
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
@@ -1035,11 +1085,7 @@
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
             document.querySelectorAll('#main button[data-tema]').forEach(b => b.onclick = () => { PREFS.tema = b.dataset.tema; salvarPrefs(); if (location.search.includes('tema=')) history.replaceState(null, '', location.pathname + location.hash); aplicar(); render(); });
         }
-        menu();
-        if (temaAtual() === 'novo') setTimeout(recolherNotas, 1600);
-        faixa();
-        document.title = `${m.nome} · Lectnex PRO`;
-        $('app').classList.remove('menu-aberto');
+        posRender(m);
     }
     const ir = id => { if (MOD[id]) { location.hash = '#/' + id; } };
     function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return q === 'novo' || q === 'classico' ? q : (PREFS.tema || 'novo'); }
@@ -1113,7 +1159,16 @@
         await carregarPublicos();
         await carregarPatrimonio();
         render();
-        window.addEventListener('hashchange', render);
+        window.addEventListener('hashchange', () => render(true));
+        // atalhos de abas: Alt+1…9 troca, Alt+W fecha a aba atual
+        document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey) return; const L = PREFS.abas || []; if (/^Digit[1-9]$/.test(e.code)) { const id = L[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } } else if (e.code === 'KeyW') { e.preventDefault(); fecharAba(rota()); } });
+        document.addEventListener('click', e => { const x = e.target.closest('[data-fecha]'); if (x) { e.preventDefault(); e.stopPropagation(); fecharAba(x.dataset.fecha); return; } if (e.target.closest('#aba-mais')) abrirBusca(); }, true);
+        document.addEventListener('auxclick', e => { const a = e.target.closest('[data-aba]'); if (a && e.button === 1) { e.preventDefault(); fecharAba(a.dataset.aba); } });
+        // submenu do trilho abre ao passar o mouse
+        let tSub = null; $('side').addEventListener('mouseover', e => { const g = e.target.closest('.grp'); if (!g || temaAtual() !== 'novo' || innerWidth <= 860) return; clearTimeout(tSub); if (GRP_ABERTO !== g.dataset.g) tSub = setTimeout(() => { GRP_ABERTO = g.dataset.g; menu(); }, 110); });
+        $('side').addEventListener('mouseleave', () => { clearTimeout(tSub); if (temaAtual() !== 'novo' || innerWidth <= 860) return; tSub = setTimeout(() => { if (GRP_ABERTO) { GRP_ABERTO = null; menu(); } }, 260); });
+        // pré-carrega em segundo plano o que as telas mais pesadas usam
+        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (DB.movs.length) { serieCarteira().catch(() => { }); serieDiaria().catch(() => { }); } fetch('../data/fundamentos/resumo.json').then(r => r.ok ? r.json() : null).then(j => { if (j && !CTX.cache.fres) CTX.cache.fres = j; }).catch(() => { }); });
         // contador de alertas no sino (módulo de alertas, quando existir)
         const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
         CTX.contarAlertas = contarAlertas; contarAlertas();

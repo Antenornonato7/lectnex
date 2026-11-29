@@ -70,7 +70,7 @@
         const brl = movs.map(m => m.fx ? Object.assign({}, m, { preco: Number(m.preco || 0) * m.fx, valor: Number(m.valor || 0) * m.fx, taxas: Number(m.taxas || 0) * m.fx }) : m);
         const out = []; let vAnt = 0, acum = 1, aportesAcum = 0, posAnt = new Map();
         for (const mes of meses) {
-            const ate = brl.filter(m => m.data.slice(0, 7) <= mes), doMes = brl.filter(m => m.data.slice(0, 7) === mes);
+            const nk = mes.length, ate = brl.filter(m => m.data.slice(0, nk) <= mes), doMes = brl.filter(m => m.data.slice(0, nk) === mes);   // mes = "AAAA-MM" (mensal) ou "AAAA-MM-DD" (diário)
             const pos = posicoes(ate);
             let V = 0, estimado = false;
             for (const p of pos.values()) {
