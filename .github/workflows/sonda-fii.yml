@@ -6,9 +6,9 @@ jobs:
   s:
     runs-on: ubuntu-latest
     steps:
-      - name: B3 lista de FIIs + CORS
+      - name: B3 lista de FIIs
         run: |
-          q=$(printf '{"typeFund":7,"pageNumber":1,"pageSize":20}' | base64 -w0)
-          curl -s -m 30 "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/GetListedFundsSIG/$q" | head -c 800; echo
-          q=$(printf '{"typeFund":7,"identifierFund":"BTLG","language":"pt-br"}' | base64 -w0)
-          curl -s -m 30 -D - -o /dev/null -H "Origin: https://lectnex.com.br" "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/GetListedSupplementFunds/$q" | grep -i "access-control\|HTTP/"
+          for p in '{"language":"pt-br","typeFund":7,"pageNumber":1,"pageSize":20}' '{"language":"pt-br","typeFund":"7","pageNumber":1,"pageSize":20,"keyword":""}' '{"typeFund":7,"pageNumber":1,"pageSize":20,"keyword":""}'; do
+            q=$(printf '%s' "$p" | base64 -w0)
+            for ep in GetListedFundsSIG GetListedFunds; do echo "== $ep $p"; curl -s -m 30 "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/$ep/$q" | head -c 400; echo; done
+          done
