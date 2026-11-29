@@ -81,6 +81,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.waitForTimeout(1200); const te = await p.textContent('#evo');
       te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.slice(0, 300));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });
+      await p.click('#evo-per [data-per="ano"]'); await p.waitForTimeout(400);
+      { const tx = await p.textContent('#evo'); const on = await p.textContent('#evo-per .on'); on.includes('2026') && tx.includes('MESES · DESDE') ? ok('filtro de período troca a janela (' + on.trim() + ')') : erro('filtro de período: ' + on); }
+      await p.click('#evo-per [data-per="tudo"]'); await p.waitForTimeout(300);
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
       await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });
