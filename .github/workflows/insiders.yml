@@ -1,0 +1,28 @@
+# Compras e vendas de diretores e controladores (data/insiders.json): todo dia às 6h43; a CVM atualiza os dados toda semana.
+name: Insiders da CVM
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insiders
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar
+        run: python3 coletor/insiders.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/insiders.json
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "insiders: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
