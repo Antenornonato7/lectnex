@@ -32,7 +32,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
                 { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null },
                 { id: 'm6', carteira_id: 'c1', ativo_id: 'a4', data: '2026-09-01', tipo: 'compra', quantidade: 10, preco: 150, taxas: 0, valor: null }] : []) });
             if (u.includes('/functions/v1/cotacoes') && (r.request().postData() || '').includes('diario')) { const syms = JSON.parse(r.request().postData()).simbolos, out = {};
-                syms.forEach((s, j) => { let v = 100 + j * 10, seed = j + 1; const m = {}; for (let i = 0; i < 250; i++) { seed = (seed * 9301 + 49297) % 233280; v *= 1 + (seed / 233280 - 0.5) * 0.03 + (s === '^BVSP' ? 0.0015 : 0); const d = new Date(Date.UTC(2025, 11, 1) + i * 864e5 * 1.4); m[d.toISOString().slice(0, 10)] = +v.toFixed(2); } out[s] = m; });
+                const nDias = 250 * (JSON.parse(r.request().postData()).anos || 1); syms.forEach((s, j) => { let v = 100 + j * 10, seed = j + 1; const m = {}; for (let i = 0; i < nDias; i++) { seed = (seed * 9301 + 49297) % 233280; v *= 1 + (seed / 233280 - 0.5) * 0.03 + (s === '^BVSP' ? 0.0015 : 0); const d = new Date(Date.UTC(2026, 10, 27) - (nDias - i) * 864e5 * 1.4); m[d.toISOString().slice(0, 10)] = +v.toFixed(2); } out[s] = m; });
                 return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ historico: out }) }); }
             if (u.includes('/functions/v1/cotacoes') && (r.request().postData() || '').includes('historico')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ historico: { 'PETR4.SA': { '2026-09': 30, '2026-10': 33, '2026-11': 36 }, AAPL: { '2026-09': 150, '2026-10': 160, '2026-11': 200 }, 'BRL=X': { '2026-09': 5.5, '2026-10': 5.5, '2026-11': 5.5 } } }) });
             if (u.includes('/functions/v1/cotacoes')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ cotacoes: { 'BRL=X': { preco: 5.5, var: -1, quando: Date.now() }, AAPL: { preco: 200, var: 1.2, quando: Date.now() } } }) });
@@ -63,7 +63,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         if (largura === 1440) {
             (await p.textContent('#main')).includes('Mercado hoje') ? ok('visão geral com "Mercado hoje"') : erro('visão geral');
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
-            await p.fill('#search-q', 'valuation'); const r = await p.textContent('#search-res'); r.includes('Valuation') ? ok('busca acha "Valuation"') : erro('busca: ' + r);
+            await p.fill('#search-q', 'assistente'); const r = await p.textContent('#search-res'); r.includes('Assistente financeiro') ? ok('busca acha "Assistente financeiro"') : erro('busca: ' + r);
             await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('O que esta aba vai ter') ? ok('aba futura mostra o plano da aba') : erro('aba futura');
             const menuTxt = await p.textContent('#side'); menuTxt.includes('Valuation') && menuTxt.includes('Quant Lab') && !menuTxt.includes('SITE') ? ok('menu com todas as abas do plano, sem links para o site') : erro('menu: ' + menuTxt.slice(0, 200));
             await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
@@ -78,6 +78,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
       await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
+      await p.route('**/data/fundamentos/*.json', r => { const fs = require('fs'), n = r.request().url().split('/').pop().split('?')[0], f = __dirname + '/fixtures/' + n;
+          if (n === 'fiis.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-11-29', fiis: [{ tk: 'BTLG11', nome: 'Btg Pactual Logística', segmento: 'Logística', preco: 100, vpa: 98, pvp: 1.02, dy12: 0.0972, rend12: 9.72, vacancia: 2.1, liq: 9e6, cotistas: 300000, pl: 4e9, taxa_adm_mes: 0.07 }, { tk: 'HGLG11', nome: 'Cshg Logística', segmento: 'Logística', preco: 160, vpa: 160, pvp: 1, dy12: 0.085, rend12: 13.6, vacancia: 4, liq: 1e7, cotistas: 400000, pl: 6e9 }] }) });
+          return fs.existsSync(f) ? r.fulfill({ contentType: 'application/json', body: fs.readFileSync(f, 'utf8') }) : r.fulfill({ status: 404, body: '' }); });
       await p.route('https://olinda.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ Indicador: 'IPCA', Data: '2026-11-21', DataReferencia: '2026', Mediana: 4.3 }] }) }));
       await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
@@ -140,6 +143,22 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#bk-json')]);
         if (dl) { const fs = require('fs'), cam = await dl.path(), j = JSON.parse(fs.readFileSync(cam, 'utf8')); j.app === 'Lectnex PRO' && j.tabelas.pro_movimentacoes.length === 6 && j.tabelas.pro_trades.length === 14 && j.prefs ? ok('backup .json com 6 movimentações, 14 operações e preferências') : erro('backup: conteúdo ' + Object.keys(j.tabelas || {})); }
         else erro('backup não baixou'); }
+      // Research
+      for (const [aba, txt] of [['fundamentos', 'Indicadores × mediana do setor'], ['screener', 'LECTNEX SCORE'], ['rankings', 'Top'], ['comparador', 'Mediana'], ['valuation', 'Sensibilidade do DCF'], ['resultados', 'Últimos resultados'], ['fiis', 'BTLG11'], ['etfs', 'Tracking difference']]) {
+          await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
+          const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
+          if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
+      }
+      await p.goto(BASE + '/pro/#/fundamentos'); await p.waitForTimeout(1000); { const tx = await p.textContent('#main'); tx.includes('Petrobras') && tx.includes('4,15x') ? ok('fundamentos da PETR4 (P/L 4,15x)') : erro('fundamentos PETR4: ' + tx.slice(0, 300)); }
+      // Quant e Lectnex AI
+      for (const [aba, txt] of [['backtest', 'Retorno anual (CAGR)'], ['quantlab', 'Walk-forward'], ['relatorios', 'Alocação por classe'], ['inteligencia', 'Resumo de agora'], ['documentos', 'DuPont'], ['importacao', 'Planilha CSV']]) {
+          await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1500);
+          const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
+          if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
+      }
+      { const fs = require('fs'), cam = require('os').tmpdir() + '/lx-import.csv'; fs.writeFileSync(cam, 'data;ativo;tipo;quantidade;preco;valor;taxas\n03/11/2026;PETR4;C;100;30,00;;0\n15/11/2026;ITSA4;Compra;50;10,50;;0,5\n20/11/2026;ITSA4;Dividendo;;;12,30;\n21/11/2026;;C;1;1;;\n');
+        await p.goto(BASE + '/pro/#/importacao'); await p.waitForTimeout(800); await p.setInputFiles('#im-file', cam); await p.waitForTimeout(600);
+        const tx = await p.textContent('#im-prev'); tx.includes('já existe') && tx.includes('falta ativo') && tx.includes('Importar 2 lançamento') && tx.includes('ITSA4') ? ok('importação CSV: 2 prontas, 1 duplicada (PETR4), 1 sem ativo; ITSA4 será cadastrado') : erro('importação: ' + tx.replace(/\s+/g, ' ').slice(0, 400)); }
       // Market Intelligence
       for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Por setor'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
           await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);

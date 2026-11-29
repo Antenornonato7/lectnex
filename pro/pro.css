@@ -165,3 +165,7 @@ tr.editando td { background: rgba(212, 179, 106, .08); }
 td.num { white-space: nowrap; }
 .kpi .val { white-space: nowrap; font-size: clamp(15px, 1.3vw, 20px); }
 .bell-n { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--neg); color: #fff; font: 700 10px/16px var(--mono); text-align: center; }
+.main input:not([type=checkbox]):not([type=range]):not([type=file]), .main select, .main textarea { min-height: 36px; background: var(--bg); border: 1px solid var(--line2); border-radius: 6px; color: var(--text); font: 14px var(--sans); padding: 0 10px; }
+.main input:focus, .main select:focus, .main textarea:focus { border-color: var(--gold); outline: none; }
+.main input[type=range] { accent-color: var(--gold); }
+@media print { .top, .side, .noprint, #gate, .search-modal { display: none !important; } .app, .main { display: block !important; padding: 0 !important; margin: 0 !important; } body { background: #fff !important; color: #111 !important; } .panel { background: #fff !important; border: 1px solid #bbb !important; break-inside: avoid; } .muted, .kpi .lbl, .sub { color: #555 !important; } .priv .pv { filter: none !important; } }

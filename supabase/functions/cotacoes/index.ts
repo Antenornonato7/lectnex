@@ -2,7 +2,7 @@
 // Só responde para quem o banco confirma como autorizado (lx_autorizado) — a página não consegue usar a função sem login.
 // Recebe só os códigos dos ativos (nunca quantidade ou valor). Até 40 códigos por chamada.
 // Com {historico:true} devolve o fechamento mensal (sem ajuste) dos últimos 5 anos: {historico:{SYM:{'AAAA-MM':close}}}.
-// Com {historico:true, diario:true} devolve o fechamento diário do último ano: {historico:{SYM:{'AAAA-MM-DD':close}}} (data local da bolsa).
+// Com {historico:true, diario:true, anos?:1..10} devolve o fechamento diário (padrão: último ano): {historico:{SYM:{'AAAA-MM-DD':close}}} (data local da bolsa).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 const ORIGENS = ['https://lectnex.com.br', 'https://www.lectnex.com.br', 'https://antenornonato7.github.io'];
@@ -20,14 +20,14 @@ Deno.serve(async (req) => {
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
     const { data: ok, error } = await sb.rpc('lx_autorizado');
     if (error || ok !== true) return json({ erro: 'não autorizado' }, 403);
-    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean } = {};
+    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean; anos?: number } = {};
     try { corpo = await req.json(); } catch (_) { /* vazio */ }
     const lista = (Array.isArray(corpo.simbolos) ? corpo.simbolos : []).map(String).filter((s) => /^[A-Z0-9.\-^=]{1,15}$/.test(s)).slice(0, 40);
     if (corpo.historico) {
         const hist: Record<string, Record<string, number>> = {};
         await Promise.all(lista.map(async (s) => {
             try {
-                const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?${corpo.diario ? 'interval=1d&range=1y' : 'interval=1mo&range=5y'}`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+                const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?${corpo.diario ? `interval=1d&range=${Math.min(10, Math.max(1, Math.round(Number(corpo.anos) || 1)))}y` : 'interval=1mo&range=5y'}`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
                 const res = (await r.json())?.chart?.result?.[0];
                 const ts: number[] = res?.timestamp ?? [], cl: (number | null)[] = res?.indicators?.quote?.[0]?.close ?? [];
                 const m: Record<string, number> = {}, off: number = res?.meta?.gmtoffset ?? 0;

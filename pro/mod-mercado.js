@@ -189,7 +189,7 @@
             const v = x => x ? Number(x.valor) : null;
             return `${cab('Market Intelligence', 'Análise macro')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? 'desde ' + selic.data : 'BCB indisponível')}
+                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? 'definida pelo Copom' : 'BCB indisponível')}
                 ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
                 ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
                 ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}
