@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'sonda/**']
-    paths: [coletor/cvm_fundamentos.py, coletor/fii_indicadores.py]
+    paths: [coletor/cvm_fundamentos.py, coletor/fii_indicadores.py, .github/workflows/fundamentos.yml]
 
 permissions:
   contents: write
