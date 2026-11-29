@@ -1,0 +1,23 @@
+{
+  "name": "Lectnex PRO · Private Intelligence Terminal",
+  "short_name": "Lectnex PRO",
+  "description": "Terminal financeiro privado do Lectnex.",
+  "id": "/pro/",
+  "start_url": "/pro/#/visao",
+  "scope": "/pro/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080C12",
+  "theme_color": "#080C12",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Market Intelligence", "url": "/pro/#/market", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Trading Desk", "url": "/pro/#/desk", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Registrar operação", "url": "/pro/#/diario", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

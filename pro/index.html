@@ -2,17 +2,23 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lectnex PRO · Private Terminal</title>
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://brapi.dev https://api.bcb.gov.br https://olinda.bcb.gov.br; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'self'; object-src 'none'">
-    <meta name="theme-color" content="#07090D">
+    <meta name="theme-color" content="#080C12">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lectnex PRO">
     <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="pro.css?v=20261129x">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="pro.css?v=20261130a">
 </head>
 <body>
     <!-- telas fora do terminal: carregando, configuração pendente, login, 2º fator, acesso negado -->
@@ -27,32 +33,38 @@
     <!-- terminal (só aparece depois que o banco confirma que o usuário é autorizado) -->
     <div id="app" class="app" hidden>
         <header class="topbar">
-            <button id="menu-btn" class="icon-btn" aria-label="Recolher ou abrir o menu" title="Menu ( [ )"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-            <div class="brand"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span><b>LECTNEX</b> <em>PRO</em><span class="brand-sep"></span><span class="brand-pt">PRIVATE TERMINAL</span></div>
-            <button id="search-open" class="search" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar módulo, ferramenta, indicador…</span><kbd>Ctrl + K</kbd></button>
+            <button id="menu-btn" class="icon-btn so-desk" aria-label="Recolher ou abrir o menu" title="Menu ( [ )"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <div class="brand"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span><b>LECTNEX</b> <em>PRO</em></div>
+            <div id="crumb" class="crumb"></div>
+            <button id="search-open" class="search" type="button" aria-label="Buscar (Ctrl+K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar ativo, índice, módulo ou relatório…</span><kbd>Ctrl + K</kbd></button>
             <div class="top-actions">
                 <span id="pregao" class="pregao" title="Horário de negociação da B3 (aproximado, sem feriados)"><i></i><span></span></span>
+                <span id="relogios" class="relogios" title="Brasília (pregões da B3) e Chicago"></span>
                 <span id="contratos" class="contratos" title="Contrato vigente do mini índice e do mini dólar"></span>
                 <span id="fresh" class="fresh" title="Atualização dos dados públicos usados no terminal"></span>
+                <span id="conexao" class="conexao" hidden title="Sem internet: nada é atualizado até a conexão voltar">offline</span>
                 <button id="privacy-btn" class="icon-btn" aria-pressed="false" title="Modo privacidade: ocultar valores ( P )"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 <button class="icon-btn" id="bell-btn" data-go="alertas" title="Central de alertas" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="bell-n" class="bell-n" hidden></span></button>
-                <button class="icon-btn" data-go="config" title="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+                <button class="icon-btn so-desk" data-go="config" title="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></button>
                 <div class="user"><button id="user-btn" class="avatar" aria-haspopup="true" aria-expanded="false" title="Conta"></button>
-                    <div id="user-menu" class="user-menu" hidden><p id="user-mail" class="muted mono"></p><button data-go="seguranca">Segurança e acessos</button><button id="logout">Sair</button></div>
+                    <div id="user-menu" class="user-menu" hidden><p id="user-mail" class="muted mono"></p><button data-go="config">Configurações</button><button data-go="seguranca">Segurança e acessos</button><button id="logout">Encerrar sessão</button></div>
                 </div>
             </div>
         </header>
         <div id="faixa" class="faixa" aria-label="Cotações"></div>
-        <nav id="abas" class="abas-bar" aria-label="Abas abertas"></nav>
         <nav id="side" class="side" aria-label="Módulos"></nav>
         <main id="main" class="main" tabindex="-1"></main>
-        <nav class="tabbar" id="tabbar" aria-label="Atalhos">
-            <button type="button" data-tb="visao"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/></svg>Início</button>
-            <button type="button" data-tb="patrimonio"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Patrimônio</button>
-            <button type="button" data-tb="diario"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M4 8h6M14 14h6M4 15h6v-4H4zM14 10h6V6h-6z"/></svg>Diário</button>
-            <button type="button" data-tb="premarket"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg>Mercado</button>
-            <button type="button" data-tb="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+        <nav class="tabbar" id="tabbar" aria-label="Navegação principal">
+            <button type="button" data-tb="visao"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+            <button type="button" data-tb="market"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 10v7M15 12v5M19 6v11"/></svg>Mercado</button>
+            <button type="button" data-tb="desk"><svg viewBox="0 0 24 24"><path d="M9 5v4M9 15v4M15 3v5M15 14v3"/><rect x="7" y="9" width="4" height="6" rx="1"/><rect x="13" y="8" width="4" height="6" rx="1"/></svg>Trading</button>
+            <button type="button" data-tb="favoritos"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ativos</button>
+            <button type="button" data-tb="mais"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Mais</button>
         </nav>
+        <div id="mais" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Central de módulos">
+            <div class="sheet-fundo" data-fecha-mais></div>
+            <div class="sheet-caixa"><div class="sheet-alca"></div><div class="sheet-topo"><b>Central de módulos</b><button type="button" class="icon-btn" data-fecha-mais aria-label="Fechar">✕</button></div><div id="mais-body"></div></div>
+        </div>
     </div>
 
     <!-- busca global -->
@@ -69,6 +81,8 @@
     <script src="mod-research.js?v=20261129c"></script>
     <script src="mod-mercado.js?v=20261129c"></script>
     <script src="mod-sistema.js?v=20261129c"></script>
-    <script src="pro.js?v=20261129x"></script>
+    <script src="mod-desk.js?v=20261129a"></script>
+    <script src="pro.js?v=20261130a"></script>
+    <script src="pwa.js?v=20261130a"></script>
 </body>
 </html>

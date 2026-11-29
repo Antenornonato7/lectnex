@@ -29,29 +29,50 @@
         bars: ic('<path d="M6 20v-6M12 20V9M18 20V4"/>')
     };
 
-    /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ---------- */
+    // ícones no traço do Lucide (desenhados aqui, sem biblioteca externa)
+    Object.assign(I, {
+        home: ic('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+        mkt: ic('<path d="M3 3v18h18"/><path d="M7 15v2M11 10v7M15 12v5M19 6v11"/>'),
+        desk: ic('<path d="M9 5v4M9 15v4M15 3v5M15 14v3"/><rect x="7" y="9" width="4" height="6" rx="1"/><rect x="13" y="8" width="4" height="6" rx="1"/>'),
+        wealth: ic('<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-4"/>'),
+        lupa: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+        lab: ic('<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>'),
+        estrela: ic('<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>'),
+        relogio: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+        brilho: ic('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+        grade: ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+        mais: ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'),
+        recolher: ic('<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>'),
+        ajuda: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>')
+    });
+
+    /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ----------
+       Arquitetura 3.0: seções (Workspace, Research Center, Intelligence Lab, System) → categorias → páginas.
+       Os ids das páginas antigas não mudam: links e favoritos salvos continuam funcionando. */
+    const SECOES = { ws: 'Workspace', rc: 'Research Center', il: 'Intelligence Lab', sy: 'System' };
     const GRUPOS = [
-        { id: 'terminal', nome: 'Terminal', ico: I.terminal, itens: [
-            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2, true], ['busca', 'Busca global', 1, true]] },
-        { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
-            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
-            ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Internacional', 2, true], ['importacao', 'Importação de documentos', 2]] },
-        { id: 'research', nome: 'Research', ico: I.research, itens: [
-            ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
-            ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3]] },
-        { id: 'mi', nome: 'Market Intelligence', ico: I.mi, itens: [
-            ['correlacoes', 'Correlações', 4], ['fluxo', 'Fluxo e tendências', 4], ['mapa', 'Mapa de calor', 4], ['regimes', 'Regimes de mercado', 4],
-            ['macro', 'Análise macro', 4], ['cenarios', 'Cenários econômicos', 4], ['premarket', 'Pre-Market Intelligence', 4]] },
-        { id: 'trader', nome: 'Trader PRO', ico: I.trader, itens: [
-            ['diario', 'Diário operacional', 5], ['estatisticas', 'Estatísticas', 5], ['risco', 'Gerenciamento de risco', 5], ['backtest', 'Backtest', 5],
-            ['montecarlo', 'Monte Carlo', 5], ['quantlab', 'Quant Lab', 5]] },
-        { id: 'ai', nome: 'Lectnex AI', ico: I.ai, itens: [
-            ['assistente', 'Assistente financeiro', 6], ['documentos', 'Análise de documentos', 6], ['inteligencia', 'Inteligência de mercado', 6], ['relatorios', 'Relatórios personalizados', 6]] },
-        { id: 'sistema', nome: 'Sistema', ico: I.sistema, itens: [
-            ['config', 'Configurações', 1, true], ['fontes', 'Fontes de dados', 1, true], ['seguranca', 'Segurança', 1, true], ['backups', 'Backups', 7]] }
+        { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
+            ['visao', 'Visão geral', 1, true]] },
+        { id: 'mi', secao: 'ws', nome: 'Market Intelligence', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
+            ['market', 'Market Overview', 4], ['premarket', 'Pre-Market Intelligence', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
+            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6]] },
+        { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
+            ['desk', 'Visão operacional', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['montecarlo', 'Monte Carlo', 5]] },
+        { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
+            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
+            ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
+        { id: 'research', secao: 'rc', nome: 'Research Center', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
+            ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
+            ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
+        { id: 'ai', secao: 'il', nome: 'Intelligence Lab', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
+            ['assistente', 'Lectnex AI', 6], ['backtest', 'Backtests', 5], ['quantlab', 'Análise quantitativa', 5], ['documentos', 'Documentos', 6], ['importacao', 'Importação', 2], ['alertas', 'Central de alertas', 6]] },
+        { id: 'sistema', secao: 'sy', nome: 'System', ico: I.sistema, sub: 'Configurações · Fontes · Segurança · Backup', itens: [
+            ['config', 'Configurações', 1, true], ['fontes', 'Fontes de dados', 1, true], ['seguranca', 'Segurança', 1, true], ['backups', 'Backup e exportação', 7], ['busca', 'Busca global', 1, true]] }
     ];
     // o que cada módulo vai ter (do documento do projeto) e o que do site atual será reaproveitado
     const PLANO = {
+        market: ['Cards com sparklines, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Heatmap Brasil, Matriz de correlação, Agenda Macro e leitura de mercado'],
+        desk: ['Resultado do dia e do mês, taxa de acerto, profit factor, drawdown, curva de capital, status operacional, Trading Score, calendário de resultados, performance por estratégia e por horário, trades recentes'],
         alertas: ['Preço, dividend yield, balanços, proventos, vencimentos de renda fixa', 'Mudanças de volatilidade e de correlação, concentração e limites de risco', 'Histórico com horário e condição de cada disparo, sem duplicados'],
         favoritos: ['Listas de ativos acompanhados, com cotação e variação'],
         patrimonio: ['Patrimônio total, capital investido, resultado realizado e não realizado', 'Rentabilidade por TWR e XIRR, separando aportes de retorno', 'Comparação com CDI, IPCA, Ibovespa, IFIX e S&P 500, em BRL ou USD'],
@@ -134,7 +155,7 @@
             const { data } = await sb.auth.mfa.listFactors();
             return telaMfa((data && data.totp || []).filter(x => x.status === 'verified'));
         }
-        const primeira = !sessionStorage.getItem('lx-pro-log');
+        let primeira = true; try { primeira = !sessionStorage.getItem('lx-pro-log'); } catch (_) { }
         const { data: ok, error } = await sb.rpc('lx_registrar_acesso', { p_evento: primeira ? 'login' : 'sessao', p_navegador: navigator.userAgent.slice(0, 300) });
         if (error) return gate(`<div class="alert">O banco recusou a verificação (${esc(error.message)}). Tente de novo em um minuto.</div><button id="r" class="btn btn-ghost w100" style="margin-top:12px">Tentar de novo</button>`), ($('r').onclick = verificar);
         if (ok !== true) {
@@ -642,7 +663,7 @@
             <div class="panel build"><h2>Preferências</h2>
                 <p><label><input type="checkbox" id="cf-priv" ${PREFS.privacidade ? 'checked' : ''}> Abrir o terminal com o <b>modo privacidade</b> ligado (valores borrados)</label></p>
                 <p><label><input type="checkbox" id="cf-rec" ${PREFS.recolhido ? 'checked' : ''}> Menu lateral recolhido</label></p>
-                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa (novo)</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
+                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
                 <table><tbody><tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Busca global</td></tr><tr><td><kbd>[</kbd></td><td>Recolher/abrir o menu</td></tr><tr><td><kbd>P</kbd></td><td>Modo privacidade</td></tr><tr><td><kbd>G</kbd> depois <kbd>V</kbd> / <kbd>F</kbd> / <kbd>S</kbd></td><td>Visão geral / Fontes / Segurança</td></tr></tbody></table></div>`;
@@ -1046,15 +1067,40 @@
         <p class="small muted" style="margin-top:14px">Ordem do plano: Fase 1 fundação (feita) → Fase 2 patrimônio (em andamento) → 3 research → 4 market intelligence → 5 trader → 6 IA e alertas → 7 validação.</p></div>`;
     }
 
-    /* ---------- navegação ---------- */
-    let GRP_ABERTO = null;
+    /* ---------- navegação 3.0: menu lateral hierárquico (desktop), barra inferior + central "Mais" (celular) ---------- */
+    const TABBAR = [['visao', 'Início', I.home], ['market', 'Mercado', I.mkt], ['desk', 'Trading', I.desk], ['favoritos', 'Ativos', I.lupa]];
     function menu() {
-        const atual = rota();
-        const novo = temaAtual() === 'novo', fech = g => PREFS.fechados ? PREFS.fechados.includes(g.id) : novo && !g.itens.some(it => it[0] === atual);
-        const trilho = novo && innerWidth > 860;
-        $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${trilho ? (g.id === GRP_ABERTO ? 'aberto' : '') : fech(g) ? 'fechado' : ''} ${g.itens.some(it => it[0] === atual) ? 'atual' : ''}" data-g="${g.id}">
-            <button class="grp-h" data-grp="${g.id}" title="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
-            <div class="itens" data-nome="${esc(g.nome)}">${g.itens.map(([id, nome, fase]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
+        const atual = rota(), gAtual = (MOD[atual] || MOD.visao).grupo;
+        const abertos = new Set(PREFS.gruposAbertos || []); abertos.add(gAtual.id);
+        const fav = (PREFS.favMods || []).filter(id => MOD[id]), recs = (PREFS.recentes || []).filter(id => MOD[id] && id !== atual && !fav.includes(id)).slice(0, 4);
+        const item = (id, ico) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}">${ico || ''}<span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
+        let h = '';
+        if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
+        if (recs.length) h += `<div class="sec">Recentes</div><div class="rapidos">${recs.map(id => item(id, I.relogio)).join('')}</div>`;
+        Object.keys(SECOES).forEach(sc => {
+            h += `<div class="sec">${SECOES[sc]}</div>`;
+            GRUPOS.filter(g => g.secao === sc).forEach(g => {
+                const tem = g.itens.some(it => it[0] === atual);
+                if (g.itens.length === 1) { h += `<button class="cat solo ${tem ? 'ativo' : ''}" data-go="${g.itens[0][0]}" data-tip="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span></button>`; return; }
+                h += `<div class="cat-w ${abertos.has(g.id) ? 'aberto' : ''} ${tem ? 'atual' : ''}"><button class="cat" data-cat="${g.id}" data-tip="${esc(g.nome)}" aria-expanded="${abertos.has(g.id)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
+                    <div class="itens">${g.itens.map(it => item(it[0])).join('')}</div></div>`;
+            });
+        });
+        h += `<button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button>`;
+        $('side').innerHTML = h;
+    }
+    function maisSheet() {
+        const atual = rota(), na = new Set(TABBAR.map(t => t[0]));
+        $('mais-body').innerHTML = GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+            + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
+        $('mais-sair').onclick = sair;
+    }
+    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v)); };
+    function cabecalho(m) {
+        const g = m.grupo, principal = g.itens[0][0] === m.id, fav = (PREFS.favMods || []).includes(m.id);
+        $('crumb').innerHTML = `<div class="crumb-t"><b>${esc(principal ? g.nome : m.nome)}</b><button class="estrela ${fav ? 'on' : ''}" id="fav-mod" aria-pressed="${fav}" title="${fav ? 'Tirar dos favoritos' : 'Favoritar este módulo'}">${I.estrela}</button></div>
+            <span class="crumb-s">${principal ? esc(g.sub) : `<a href="#/${g.itens[0][0]}">${esc(g.nome)}</a> › ${esc(SECOES[g.secao])}`}</span>`;
+        $('fav-mod').onclick = () => { const L = new Set(PREFS.favMods || []); L.has(m.id) ? L.delete(m.id) : L.add(m.id); PREFS.favMods = [...L]; salvarPrefs(); cabecalho(m); menu(); };
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
     function recolherNotas() {
@@ -1076,20 +1122,14 @@
     function guardarTela() { const main = $('main'); if (!ATUAL_H || !main.firstChild) return; const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild); VIEW.set(ATUAL_H, { f, t: Date.now(), y: window.scrollY }); }
     function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
     function posRender(m) {
-        menu(); abas(m.id);
-        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', b.dataset.tb === m.id || (b.dataset.tb === 'menu' && $('app').classList.contains('menu-aberto'))));
-        if (temaAtual() === 'novo') setTimeout(recolherNotas, 1600);
+        const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if ((PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
+        menu(); cabecalho(m);
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', b.dataset.tb === m.id || (b.dataset.tb === 'mais' && !$('mais').hidden)));
+        setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;
-        $('app').classList.remove('menu-aberto');
+        abrirMais(false);
     }
-    function abas(atual) {
-        const bar = $('abas'); if (!bar) return;
-        let L = Array.isArray(PREFS.abas) ? PREFS.abas.filter(x => MOD[x]) : ['visao'];
-        if (!L.includes(atual)) { L.push(atual); while (L.length > 8) { const k = L.findIndex(x => x !== atual); L.splice(k, 1); } PREFS.abas = L; salvarPrefs(); }
-        bar.innerHTML = L.map((id, i) => `<a href="#/${id}" class="aba ${id === atual ? 'on' : ''}" data-aba="${id}" title="${esc(MOD[id].grupo.nome)} · ${esc(MOD[id].nome)}${i < 9 ? ' (Alt+' + (i + 1) + ')' : ''}"><span>${esc(MOD[id].nome)}</span>${L.length > 1 ? `<button type="button" class="x" data-fecha="${id}" aria-label="Fechar ${esc(MOD[id].nome)}">×</button>` : ''}</a>`).join('') + `<button type="button" class="aba-mais" id="aba-mais" title="Abrir outra aba (Ctrl+K)" aria-label="Abrir outra aba">+</button>`;
-    }
-    function fecharAba(id) { let L = (PREFS.abas || []).filter(x => x !== id); if (!L.length) L = ['visao']; PREFS.abas = L; salvarPrefs(); [...VIEW.keys()].filter(k => k.split('?')[0] === '#/' + id).forEach(k => VIEW.delete(k)); if (rota() === id) ir(L[Math.max(0, L.length - 1)]); else abas(rota()); }
     async function render(nav) {
         const id = rota(), m = MOD[id] || MOD.visao, h = location.hash || '#/visao';
         if (nav === true) guardarTela(); else VIEW.clear();
@@ -1131,8 +1171,8 @@
         }
         posRender(m);
     }
-    const ir = id => { if (MOD[id]) { location.hash = '#/' + id; } };
-    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return q === 'novo' || q === 'classico' ? q : (PREFS.tema || 'novo'); }
+    const ir = id => { if (MOD[id]) { if (location.hash === '#/' + id) render(); else location.hash = '#/' + id; } };
+    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return ['ouro', 'novo', 'classico'].includes(q) ? q : ['ouro', 'novo', 'classico'].includes(PREFS.tema) ? PREFS.tema : 'ouro'; }
     const LETRA = 'FGHJKMNQUVXZ';
     function contratosVigentes() {
         const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
@@ -1146,6 +1186,7 @@
     function relogio() {
         const { win, wdo, h } = contratosVigentes(), dd = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
         const c = $('contratos'); if (c && win && wdo) { c.innerHTML = `WIN<span>${win.c}</span>&nbsp;·&nbsp;WDO<span>${wdo.c}</span>`; c.title = `Contratos vigentes · WIN vence ${dd(win.v)} · WDO vence ${dd(wdo.v)} (sem considerar feriados)`; }
+        const rl = $('relogios'); if (rl) { const hm = tz => new Date().toLocaleTimeString('pt-BR', { timeZone: tz, hour: '2-digit', minute: '2-digit' }); rl.innerHTML = `Brasília<b>${hm('America/Sao_Paulo')}</b> Chicago<b>${hm('America/Chicago')}</b>`; }
         const p = $('pregao'); if (!p) return;
         const min = h.getHours() * 60 + h.getMinutes(), util = h.getDay() > 0 && h.getDay() < 6, aberto = util && min >= 600 && min < 1080;
         const fmtD = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
@@ -1167,7 +1208,7 @@
     }
     function aplicar() {
         document.documentElement.dataset.tema = temaAtual(); faixa();
-        $('app').classList.toggle('recolhido', !!PREFS.recolhido);
+        $('app').classList.toggle('recolhido', !!PREFS.recolhido); if ($('side').innerHTML) menu();
         $('app').classList.toggle('priv', !!PREFS.privacidade);
         $('privacy-btn').setAttribute('aria-pressed', PREFS.privacidade ? 'true' : 'false');
     }
@@ -1179,7 +1220,7 @@
     const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     function buscar(q) {
         const n = norm(q.trim());
-        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : `${m.grupo.nome} · Fase ${m.fase}`, go: () => ir(m.id), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
+        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : `${m.grupo.nome} · Fase ${m.fase}`, go: () => ir(m.id), k: norm(m.id + ' ' + m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
         const ext = FERRAMENTAS.map(([t, u]) => ({ t, sub: 'site Lectnex ↗', go: () => window.open(u, '_blank', 'noopener'), k: norm(t) }));
         resB = (n ? [...mods, ...ext].filter(x => n.split(/\s+/).every(p => x.k.includes(p))) : mods.filter(x => MOD[Object.keys(MOD).find(k => MOD[k].nome === x.t)].ok).concat(ext.slice(0, 6))).slice(0, 14);
         const tk = q.trim().toUpperCase().replace(/\.SA$/, '');
@@ -1204,14 +1245,13 @@
         await carregarPatrimonio();
         render();
         window.addEventListener('hashchange', () => render(true));
-        $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'menu') { $('app').classList.toggle('menu-aberto'); b.classList.toggle('on', $('app').classList.contains('menu-aberto')); } else { $('app').classList.remove('menu-aberto'); ir(b.dataset.tb); } });
-        // atalhos de abas: Alt+1…9 troca, Alt+W fecha a aba atual
-        document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey) return; const L = PREFS.abas || []; if (/^Digit[1-9]$/.test(e.code)) { const id = L[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } } else if (e.code === 'KeyW') { e.preventDefault(); fecharAba(rota()); } });
-        document.addEventListener('click', e => { const x = e.target.closest('[data-fecha]'); if (x) { e.preventDefault(); e.stopPropagation(); fecharAba(x.dataset.fecha); return; } if (e.target.closest('#aba-mais')) abrirBusca(); }, true);
-        document.addEventListener('auxclick', e => { const a = e.target.closest('[data-aba]'); if (a && e.button === 1) { e.preventDefault(); fecharAba(a.dataset.aba); } });
-        // submenu do trilho abre ao passar o mouse
-        let tSub = null; $('side').addEventListener('mouseover', e => { const g = e.target.closest('.grp'); if (!g || temaAtual() !== 'novo' || innerWidth <= 860) return; clearTimeout(tSub); if (GRP_ABERTO !== g.dataset.g) tSub = setTimeout(() => { GRP_ABERTO = g.dataset.g; menu(); }, 110); });
-        $('side').addEventListener('mouseleave', () => { clearTimeout(tSub); if (temaAtual() !== 'novo' || innerWidth <= 860) return; tSub = setTimeout(() => { if (GRP_ABERTO) { GRP_ABERTO = null; menu(); } }, 260); });
+        $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'mais') abrirMais($('mais').hidden); else { abrirMais(false); ir(b.dataset.tb); } });
+        // Alt+1…9 abre os módulos favoritos na ordem do menu
+        document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || !/^Digit[1-9]$/.test(e.code)) return; const id = (PREFS.favMods || [])[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } });
+        // tooltip do menu recolhido (posição fixa, para não ser cortado pela rolagem do menu)
+        const tip = document.createElement('div'); tip.className = 'side-tip'; tip.hidden = true; document.body.appendChild(tip);
+        $('side').addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t || !$('app').classList.contains('recolhido') || innerWidth <= 860) { tip.hidden = true; return; } const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.top = (r.top + r.height / 2) + 'px'; tip.style.left = (r.right + 10) + 'px'; tip.hidden = false; });
+        $('side').addEventListener('mouseleave', () => { tip.hidden = true; });
         // pré-carrega em segundo plano o que as telas mais pesadas usam
         (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (DB.movs.length) { serieCarteira().catch(() => { }); serieDiaria().catch(() => { }); } fetch('../data/fundamentos/resumo.json').then(r => r.ok ? r.json() : null).then(j => { if (j && !CTX.cache.fres) CTX.cache.fres = j; }).catch(() => { }); });
         // contador de alertas no sino (módulo de alertas, quando existir)
@@ -1219,18 +1259,22 @@
         CTX.contarAlertas = contarAlertas; contarAlertas();
         setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
         setInterval(relogio, 30000); relogio();
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && GRP_ABERTO) { GRP_ABERTO = null; menu(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMais(false); });
         document.addEventListener('click', e => {
             const gh = e.target.closest('[data-go-h]'); if (gh) { location.hash = gh.dataset.goH; return; }
-            const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); $('user-menu').hidden = true; GRP_ABERTO = null; ir(go.dataset.go); return; }
-            const g = e.target.closest('[data-grp]');
-            if (g && temaAtual() === 'novo' && innerWidth > 860) { GRP_ABERTO = GRP_ABERTO === g.dataset.grp ? null : g.dataset.grp; menu(); return; }
-            if (GRP_ABERTO && !e.target.closest('.side')) { GRP_ABERTO = null; menu(); }
-            if (g) { if ($('app').classList.contains('recolhido') && innerWidth > 860) { PREFS.recolhido = false; aplicar(); salvarPrefs(); return; } const f = new Set(PREFS.fechados || (temaAtual() === 'novo' ? GRUPOS.filter(x => !x.itens.some(it => it[0] === rota())).map(x => x.id) : [])); f.has(g.dataset.grp) ? f.delete(g.dataset.grp) : f.add(g.dataset.grp); PREFS.fechados = [...f]; salvarPrefs(); menu(); return; }
+            if (e.target.closest('#side-recolher')) { PREFS.recolhido = !PREFS.recolhido; aplicar(); salvarPrefs(); return; }
+            if (e.target.closest('[data-fecha-mais]')) { abrirMais(false); return; }
+            const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); $('user-menu').hidden = true; abrirMais(false); ir(go.dataset.go); return; }
+            const c = e.target.closest('[data-cat]');
+            if (c) {
+                const g = GRUPOS.find(x => x.id === c.dataset.cat);
+                if ($('app').classList.contains('recolhido') && innerWidth > 860) { ir(g.itens[0][0]); return; }  // recolhido: o ícone leva à página principal da categoria
+                const A = new Set(PREFS.gruposAbertos || []); A.has(g.id) ? A.delete(g.id) : A.add(g.id); PREFS.gruposAbertos = [...A]; salvarPrefs(); menu(); return;
+            }
             if (!e.target.closest('.user')) $('user-menu').hidden = true;
             if (e.target.id === 'search') fecharBusca();
         });
-        $('menu-btn').onclick = () => { if (innerWidth <= 860) $('app').classList.toggle('menu-aberto'); else { PREFS.recolhido = !PREFS.recolhido; aplicar(); salvarPrefs(); } };
+        $('menu-btn').onclick = () => { if (innerWidth <= 860) abrirMais($('mais').hidden); else { PREFS.recolhido = !PREFS.recolhido; aplicar(); salvarPrefs(); } };
         $('privacy-btn').onclick = () => { PREFS.privacidade = !PREFS.privacidade; aplicar(); salvarPrefs(); };
         $('user-btn').onclick = () => { const m = $('user-menu'); m.hidden = !m.hidden; $('user-btn').setAttribute('aria-expanded', String(!m.hidden)); };
         $('logout').onclick = sair;

@@ -135,16 +135,22 @@
         if (brl != null) { if (brl > 3) risco--; else if (brl < -3) risco++; }
         return { p, m50, m200, vol, tend, risco, sinais };
     }
+    // modelo de regime (o mesmo na aba Regimes e no Market Intelligence)
+    function modeloRegime(H) {
+        const d = datas(H['^BVSP']); if (d.length < 210) return null;
+        const v = d.map(k => H['^BVSP'][k]), at = (sym, k) => { const S = H[sym] || {}, ds = datas(S).filter(x => x <= k); return ds.length ? { v: S[ds[ds.length - 1]], ds } : null; };
+        const ch20 = (sym, k) => { const S = H[sym] || {}, ds = datas(S).filter(x => x <= k); return ds.length > 21 ? (S[ds[ds.length - 1]] / S[ds[ds.length - 21]] - 1) * 100 : null; };
+        const vols = []; for (let i = 21; i < v.length; i++) { const r = []; for (let k = i - 19; k <= i; k++) r.push(Math.log(v[k] / v[k - 1])); const m = r.reduce((a, b) => a + b, 0) / 20; vols.push(Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / 19) * Math.sqrt(252) * 100); }
+        const pctVol = x => vols.filter(y => y <= x).length / vols.length * 100;
+        const rotulo = R => { if (!R) return null; const pv = pctVol(R.vol); if (pv >= 85) return 'Volatilidade alta'; if (R.risco <= -2) return R.tend === 'alta' ? 'Inconclusivo' : 'Risk-off'; if (R.risco >= 2) return R.tend === 'baixa' ? 'Inconclusivo' : 'Risk-on'; return R.tend === 'alta' ? 'Tendência de alta' : R.tend === 'baixa' ? 'Tendência de baixa' : 'Lateral'; };
+        const calc = i => { const k = d[i], vx = at('^VIX', k), R = regimeEm(v, vx ? { nivel: vx.v, d20: ch20('^VIX', k) } : null, ch20('DX-Y.NYB', k), ch20('BRL=X', k), i); return R && Object.assign(R, { k }); };
+        return { d, v, at, ch20, pctVol, rotulo, calc };
+    }
     MODS.push({
         id: 'regimes',
         async html(ctx) {
-            const H = await diario(ctx), d = datas(H['^BVSP']); if (d.length < 210) return cab('Market Intelligence', 'Regimes de mercado') + '<div class="empty">Histórico curto demais (precisa de 210 pregões do Ibovespa).</div>';
-            const v = d.map(k => H['^BVSP'][k]), at = (sym, k) => { const S = H[sym] || {}, ds = datas(S).filter(x => x <= k); return ds.length ? { v: S[ds[ds.length - 1]], ds } : null; };
-            const ch20 = (sym, k) => { const S = H[sym] || {}, ds = datas(S).filter(x => x <= k); return ds.length > 21 ? (S[ds[ds.length - 1]] / S[ds[ds.length - 21]] - 1) * 100 : null; };
-            const vols = []; for (let i = 21; i < v.length; i++) { const r = []; for (let k = i - 19; k <= i; k++) r.push(Math.log(v[k] / v[k - 1])); const m = r.reduce((a, b) => a + b, 0) / 20; vols.push(Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / 19) * Math.sqrt(252) * 100); }
-            const pctVol = x => vols.filter(y => y <= x).length / vols.length * 100;
-            const rotulo = (R, k) => { if (!R) return null; const pv = pctVol(R.vol); if (pv >= 85) return 'Volatilidade alta'; if (R.risco <= -2) return R.tend === 'alta' ? 'Inconclusivo' : 'Risk-off'; if (R.risco >= 2) return R.tend === 'baixa' ? 'Inconclusivo' : 'Risk-on'; return R.tend === 'alta' ? 'Tendência de alta' : R.tend === 'baixa' ? 'Tendência de baixa' : 'Lateral'; };
-            const calc = i => { const k = d[i], vx = at('^VIX', k), R = regimeEm(v, vx ? { nivel: vx.v, d20: ch20('^VIX', k) } : null, ch20('DX-Y.NYB', k), ch20('BRL=X', k), i); return R && Object.assign(R, { k }); };
+            const H = await diario(ctx), M = modeloRegime(H); if (!M) return cab('Market Intelligence', 'Regimes de mercado') + '<div class="empty">Histórico curto demais (precisa de 210 pregões do Ibovespa).</div>';
+            const { d, v, at, ch20, pctVol, rotulo, calc } = M;
             const hoje = calc(v.length - 1), rot = rotulo(hoje), hist = []; for (let i = 200; i < v.length; i++) { const R = calc(i); hist.push({ k: d[i], r: rotulo(R) }); }
             const COR = { 'Volatilidade alta': '#E8A04C', 'Risk-off': '#EF7373', 'Risk-on': '#5AA9E6', 'Tendência de alta': '#4DC69A', 'Tendência de baixa': '#B85C5C', 'Lateral': '#5B616D', 'Inconclusivo': '#B48CF0' };
             const vx = at('^VIX', d[d.length - 1]), comp = [
@@ -261,4 +267,5 @@
             </div>`;
         }
     });
+    window.LXPRO_MERCADO = { diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
 })();
