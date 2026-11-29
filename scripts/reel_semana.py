@@ -1,4 +1,4 @@
-"""Reel da semana (1080×1920, 20 s, sem áudio): o Ibovespa da semana se desenhando dia a dia, a manchete que mais mexeu
+"""Reel da semana (1080×1920, 22,5 s): o Ibovespa da semana se desenhando dia a dia, a manchete que mais mexeu
 em cada pregão, o resultado da semana (Ibovespa e dólar) e a chamada para o site (sem placar de acerto, pedido de 28/11/2026). Roda no fechamento de sexta.
 Lê data/dias/AAAA-MM-DD.json (gravados pelo fechamento), data/placar-termometro.json e data/placar-historico.json.
 Uso: python3 scripts/reel_semana.py [saida.mp4] [--data AAAA-MM-DD] [--capa capa.png] [--legenda legenda.txt] [--quadros t1,t2 pasta] [--forcar]
@@ -6,6 +6,7 @@ Uso: python3 scripts/reel_semana.py [saida.mp4] [--data AAAA-MM-DD] [--capa capa
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -17,7 +18,7 @@ from og_leitura import CARD, LINE, MUTED, ORANGE, TEAL_L, VERDE, VERMELHO, WHITE
 from reel_dia import BG, M, eback, ease, mix  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-A, B, C, TOTAL = 1.8, 14.0, 17.0, 20.0  # gancho | semana dia a dia | resultado | chamada
+A, B, C, TOTAL = 1.8, 14.0, 17.0, 22.5  # gancho | semana dia a dia | resultado | agenda da próxima semana e chamada
 BRT = dt.timezone(dt.timedelta(hours=-3))
 SIG = ['SEG', 'TER', 'QUA', 'QUI', 'SEX']
 
@@ -61,12 +62,11 @@ class Semana:
         self.cor = VERDE if self.vsem >= 0 else VERMELHO
         self.n = len(self.dias)
         self.gx0, self.gx1, self.gy0, self.gy1 = M + 10, W - M - 10, 560, 1080
-        # placar da semana
-        pt = [x for x in ler('data/placar-termometro.json').get('dias', []) if self.ini.isoformat() <= x['data'] <= self.fim.isoformat()]
-        ph = [e for e in ler('data/placar-historico.json').get('eventos', []) if self.ini.isoformat() <= e['data'] <= self.fim.isoformat()]
-        conta = lambda lst, f: (sum(1 for x in lst for k in ('win', 'wdo') if f(x, k) is not None), sum(1 for x in lst for k in ('win', 'wdo') if f(x, k)))
-        self.pterm = conta(pt, lambda x, k: x[k].get('acerto') if x.get(k) else None)
-        self.phist = conta(ph, lambda e, k: (e.get('acerto') or {}).get(k))
+        # agenda da próxima semana (data/calendario.json): os eventos mais fortes, até 4, em ordem de data
+        ini2, fim2 = (self.fim + dt.timedelta(days=3)).isoformat(), (self.fim + dt.timedelta(days=7)).isoformat()
+        evs = [e for e in ler('data/calendario.json').get('eventos', []) if ini2 <= e.get('data', '') <= fim2 and (e.get('importancia') or 0) >= 2]
+        evs = sorted(evs, key=lambda e: (-(e.get('importancia') or 0), e['data'], e.get('hora') or ''))[:4]
+        self.agenda = sorted(evs, key=lambda e: (e['data'], e.get('hora') or ''))
         self.F = {k: fonte(*v) for k, v in {'mono': ('JetBrainsMono-Bold.ttf', 34), 'monos': ('JetBrainsMono-Bold.ttf', 26), 'tit': ('Inter-Medium.otf', 42),
                                             'med': ('Inter-Medium.otf', 40), 'pq': ('Inter-Medium.otf', 26), 'num': ('InterDisplay-Bold.otf', 40),
                                             'marca': ('InterDisplay-Bold.otf', 46)}.items()}
@@ -159,7 +159,7 @@ class Semana:
             s = eback(t / 0.4)
             self.centro(d, 620, 'A semana do', fonte('InterDisplay-Bold.otf', 100 * (0.85 + 0.15 * s)), mix(WHITE, s))
             self.centro(d, 740, 'Ibovespa', fonte('InterDisplay-Bold.otf', 150 * (0.85 + 0.15 * s)), mix(ORANGE, s))
-            self.centro(d, 920, 'em 20 segundos', fonte('InterDisplay-Bold.otf', 84 * (0.85 + 0.15 * s)), mix(WHITE, s))
+            self.centro(d, 920, 'em 22 segundos', fonte('InterDisplay-Bold.otf', 84 * (0.85 + 0.15 * s)), mix(WHITE, s))
             if t > 0.7:
                 self.centro(d, 1090, f'{self.ini:%d/%m} a {self.fim:%d/%m}', self.F['mono'], mix(TEAL_L, ease((t - 0.7) / 0.3)))
             return im
@@ -184,13 +184,38 @@ class Semana:
             return im
         k = t - C
         a = ease(k / 0.35)
-        self.centro(d, 600, 'O que mexeu em cada dia,', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
-        self.centro(d, 690, 'todo pregão, no site', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
-        y = 760
-        if k > 0.6:
-            e = eback((k - 0.6) / 0.4)
-            bw, bh = 820 * (0.85 + 0.15 * e), 140 * (0.85 + 0.15 * e)
-            x0, y0 = (W - bw) / 2, y + 130 + (140 - bh) / 2
+        y = 380
+        if self.agenda:
+            self.centro(d, y, 'NA PRÓXIMA SEMANA', self.F['mono'], mix(TEAL_L, a))
+            self.centro(d, y + 56, 'O que pode mexer no WIN e no WDO', self.F['med'], mix(MUTED, a))
+            y += 150
+            fn = fonte('Inter-Medium.otf', 40)
+            for i, ev in enumerate(self.agenda):
+                c = ease((k - 0.3 - i * 0.35) / 0.35)
+                if c <= 0:
+                    break
+                dd = dt.date.fromisoformat(ev['data'])
+                quando = f'{SIG[dd.weekday()]} {dd:%d/%m}' + (f' · {ev["hora"]}' if ev.get('hora') else '')
+                nome = re.sub(r'\s*\([^)]*\)', '', ev['evento']).strip()
+                forte = (ev.get('importancia') or 0) >= 3
+                linhas = quebrar(d, nome, fn, W - 2 * M - 100, 2)
+                alt = 118 + 48 * len(linhas)
+                d.rectangle([M + 20, y, W - M - 20, y + alt], fill=mix(CARD, c), outline=mix(ORANGE if forte else LINE, c), width=3 if forte else 2)
+                tag = {'BR': 'BRASIL', 'US': 'EUA', 'CN': 'CHINA', 'EU': 'EUROPA'}.get(ev.get('pais'), ev.get('pais') or '')
+                d.text((M + 50, y + 26), quando, font=self.F['mono'], fill=mix(ORANGE if forte else TEAL_L, c))
+                d.text((W - M - 50 - d.textlength(tag, font=self.F['monos']), y + 32), tag, font=self.F['monos'], fill=mix(MUTED, c))
+                for li, linha in enumerate(linhas):
+                    d.text((M + 50, y + 82 + li * 48), linha, font=fn, fill=mix(WHITE, c))
+                y += alt + 20
+        else:
+            self.centro(d, 640, 'O que mexeu em cada dia,', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
+            self.centro(d, 730, 'todo pregão, no site', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
+            y = 820
+        pronto = 0.3 + len(self.agenda) * 0.35 + 0.5
+        if k > pronto:
+            e = eback((k - pronto) / 0.4)
+            bw, bh = 820 * (0.85 + 0.15 * e), 130 * (0.85 + 0.15 * e)
+            x0, y0 = (W - bw) / 2, y + 40 + (130 - bh) / 2
             d.rectangle([x0, y0, x0 + bw, y0 + bh], fill=ORANGE)
             f = fonte('InterDisplay-Bold.otf', 60 * (0.85 + 0.15 * e))
             self.centro(d, y0 + (bh - 74 * (0.85 + 0.15 * e)) / 2, 'lectnex.com.br', f, BG)
@@ -198,15 +223,17 @@ class Semana:
             c = ease((k - 1.3) / 0.3)
             for i, l in enumerate(('Reação de 30 min depois da manchete; o movimento não prova causa.',
                                    'Ibovespa e dólar à vista (Yahoo Finance) · conteúdo educacional')):
-                self.centro(d, 1560 + i * 40, l, self.F['pq'], mix((100, 112, 130), c))
+                self.centro(d, 1720 + i * 40, l, self.F['pq'], mix((100, 112, 130), c))
         return im
 
     def legenda(self):
         top = max((di for di in self.dias if di['top']), key=lambda di: abs(di['top']['ibov30']), default=None)
-        l = [f'A semana do Ibovespa em 20 segundos ({self.ini:%d/%m} a {self.fim:%d/%m}): {pct(self.vsem)}'
+        l = [f'A semana do Ibovespa em 22 segundos ({self.ini:%d/%m} a {self.fim:%d/%m}): {pct(self.vsem)}'
              + (f' · dólar {pct(self.vdol)}' if self.vdol is not None else ''), '']
         if top:
             l.append(f'A manchete que mais mexeu: {SIG[top["d"].weekday()].lower()} às {top["top"]["hora"]}, {pct(top["top"]["ibov30"])} em 30 min.')
+        if self.agenda:
+            l.append('Na próxima semana: ' + ' · '.join(f'{SIG[dt.date.fromisoformat(ev["data"]).weekday()].lower()} ' + re.sub(r'\s*\([^)]*\)', '', ev['evento']).strip() for ev in self.agenda) + '.')
         l += ['Qual dia da semana você operou melhor? Comente.', '', 'Conteúdo educacional, não é recomendação.',
               '#ibovespa #dolar #daytrade #miniindice #minidolar #b3 #mercadofinanceiro']
         return '\n'.join(l)
@@ -223,7 +250,7 @@ class Semana:
         pts = [(X(x), Y(v)) for x, v in self.serie]
         d.polygon(pts + [(pts[-1][0], gy1), (pts[0][0], gy1)], fill=mix(self.cor, 0.15))
         d.line(pts, fill=self.cor, width=7, joint='curve')
-        self.centro(d, 1450, 'em 20 segundos', self.F['med'], MUTED)
+        self.centro(d, 1450, 'em 22 segundos', self.F['med'], MUTED)
         im.save(saida, 'PNG', optimize=True)
 
 
