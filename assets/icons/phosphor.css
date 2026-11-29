@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=efb4feb9") format("woff");
+  src: url("./Phosphor.woff?v=219114a8") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -304,6 +304,9 @@
 .ph.ph-question:before {
   content: "\e3e8";
 }
+.ph.ph-ranking:before {
+  content: "\ed62";
+}
 .ph.ph-receipt:before {
   content: "\e3ec";
 }
@@ -409,6 +412,9 @@
 .ph.ph-user:before {
   content: "\e4c2";
 }
+.ph.ph-user-circle:before {
+  content: "\e4c4";
+}
 .ph.ph-users-three:before {
   content: "\e68e";
 }
@@ -432,7 +438,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=efb4feb9") format("woff");
+  src: url("./Phosphor-Bold.woff?v=219114a8") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -734,6 +740,9 @@
 .ph-bold.ph-question:before {
   content: "\e3e8";
 }
+.ph-bold.ph-ranking:before {
+  content: "\ed62";
+}
 .ph-bold.ph-receipt:before {
   content: "\e3ec";
 }
@@ -839,6 +848,9 @@
 .ph-bold.ph-user:before {
   content: "\e4c2";
 }
+.ph-bold.ph-user-circle:before {
+  content: "\e4c4";
+}
 .ph-bold.ph-users-three:before {
   content: "\e68e";
 }
@@ -862,7 +874,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=efb4feb9") format("woff");
+  src: url("./Phosphor-Fill.woff?v=219114a8") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1164,6 +1176,9 @@
 .ph-fill.ph-question:before {
   content: "\e3e8";
 }
+.ph-fill.ph-ranking:before {
+  content: "\ed62";
+}
 .ph-fill.ph-receipt:before {
   content: "\e3ec";
 }
@@ -1269,6 +1284,9 @@
 .ph-fill.ph-user:before {
   content: "\e4c2";
 }
+.ph-fill.ph-user-circle:before {
+  content: "\e4c4";
+}
 .ph-fill.ph-users-three:before {
   content: "\e68e";
 }
@@ -1292,7 +1310,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=efb4feb9") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=219114a8") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -2039,6 +2057,14 @@
   content: "\e3eb";
   margin-left: -1em;
 }
+.ph-duotone.ph-ranking:before {
+  content: "\ed62";
+  opacity: 0.2;
+}
+.ph-duotone.ph-ranking:after {
+  content: "\ed63";
+  margin-left: -1em;
+}
 .ph-duotone.ph-receipt:before {
   content: "\e3ec";
   opacity: 0.2;
@@ -2317,6 +2343,14 @@
 }
 .ph-duotone.ph-user:after {
   content: "\e4c3";
+  margin-left: -1em;
+}
+.ph-duotone.ph-user-circle:before {
+  content: "\e4c4";
+  opacity: 0.2;
+}
+.ph-duotone.ph-user-circle:after {
+  content: "\e4c5";
   margin-left: -1em;
 }
 .ph-duotone.ph-users-three:before {
