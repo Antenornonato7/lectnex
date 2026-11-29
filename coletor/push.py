@@ -81,6 +81,13 @@ def historico(tipo, direcao=None):
     return ' | '.join(partes)
 
 
+BANDEIRA = {'BR': '🇧🇷 ', 'US': '🇺🇸 ', 'CN': '🇨🇳 ', 'EU': '🇪🇺 ', 'JP': '🇯🇵 ', 'UK': '🇬🇧 '}
+
+
+def tg_bandeira(ev):
+    return BANDEIRA.get(ev.get('pais') or '', '')
+
+
 def forte(ev):
     """Mesmo critério dos eventos ao vivo: importância 3, ou 2 que mexe em WIN/WDO/DI (2+) durante o pregão."""
     imp, ativos = ev.get('importancia') or 1, [k for k in ('win', 'wdo', 'di') if (ev.get('impacto') or {}).get(k)]
@@ -138,8 +145,9 @@ def main():
             if agora < quando < agora + dt.timedelta(days=7):
                 imp = ' · '.join(f'{k.upper()} {tg_seta}' for k, v in (ev.get('impacto') or {}).items() for tg_seta in [{'alta': '▲', 'baixa': '▼', 'volatil': '↕'}.get(v, '')] if tg_seta)
                 h = historico(ev.get('tipo'))
-                enviar('agenda', f'⏱ {ev["evento"]} em 5 min', f'{ev.get("hora")} de Brasília' + (f' · cons. {ev["consenso"]}' if ev.get('consenso') else '') +
-                       (f'. Antes, quando veio {h}' if h else (f' · {imp}' if imp else '')), site + '#pregao', f'agenda5-{tg.chave(ev)}', quando=quando)
+                partes = [f'{ev.get("hora")} de Brasília'] + ([imp] if imp else []) + ([f'cons. {ev["consenso"]}'] if ev.get('consenso') else [])
+                texto = ' · '.join(partes) + (f'. Antes, quando veio {h}' if h else '')
+                enviar('agenda', f'⏱ {tg_bandeira(ev)}{ev["evento"]} em 5 min', texto[:240], site + '#pregao', f'agenda5-{tg.chave(ev)}', quando=quando)
 
 
 if __name__ == '__main__':
