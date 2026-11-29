@@ -1,6 +1,23 @@
 {
-  "atualizado_em": "2026-11-28T07:50:00-03:00",
+  "atualizado_em": "2026-11-29T07:50:00-03:00",
   "eventos": [
+    {
+      "data": "2026-11-29",
+      "hora": null,
+      "pais": "EU",
+      "evento": "Reunião da OPEP+ — metas de produção do 1º tri de 2027",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Segundo fontes ouvidas pela Reuters, o grupo deve manter as metas inalteradas. Decisão mexe no petróleo, na Petrobras e em moedas de commodities.",
+      "tipo": "opep",
+      "surpresa": null
+    },
     {
       "data": "2026-11-29",
       "hora": "22h30",
@@ -10,7 +27,10 @@
       "anterior": "49,3 (indústria, out)",
       "consenso": "49,4 (indústria)",
       "resultado": null,
-      "impacto": { "win": "volatil", "wdo": "volatil" },
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
       "nota": "Sai no domingo à noite (segunda, 9h30 em Pequim). Consenso da pesquisa Reuters; PMI de serviços anterior: 49,7 (Newsquawk). Atividade chinesa mexe com minério, Vale e o real.",
       "tipo": "pmi-china",
       "surpresa": null
@@ -24,7 +44,9 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "di": "volatil" },
+      "impacto": {
+        "di": "volatil"
+      },
       "nota": "Projeções do mercado para IPCA, Selic e câmbio; primeira edição após a confirmação de Trabuco na Fazenda.",
       "tipo": "focus",
       "surpresa": null
@@ -38,23 +60,12 @@
       "anterior": "52,0",
       "consenso": "51,5",
       "resultado": null,
-      "impacto": { "win": "volatil", "wdo": "volatil" },
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
       "nota": "Leitura privada da indústria chinesa; sai na noite de segunda (terça, 9h45 em Pequim). Consenso da pesquisa Reuters.",
       "tipo": "pmi-china-privado",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-01",
-      "hora": "07h",
-      "pais": "EU",
-      "evento": "Inflação ao consumidor da zona do euro — prévia (nov, Eurostat)",
-      "importancia": 2,
-      "anterior": "4,0% em 12 meses",
-      "consenso": null,
-      "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
-      "nota": "Inflação europeia mexe nas apostas para o BCE e no dólar global (DXY).",
-      "tipo": "inflacao-zona-euro",
       "surpresa": null
     },
     {
@@ -66,9 +77,28 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "wdo": "volatil" },
+      "impacto": {
+        "wdo": "volatil"
+      },
       "nota": "1º dia útil do mês: rolagem para o contrato de janeiro costuma concentrar volume nos dias anteriores.",
       "tipo": "vencimento-wdo",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-01",
+      "hora": "07h",
+      "pais": "EU",
+      "evento": "Inflação ao consumidor da zona do euro — prévia (nov, Eurostat)",
+      "importancia": 2,
+      "anterior": "4,0% em 12 meses",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Inflação europeia mexe nas apostas para o BCE e no dólar global (DXY).",
+      "tipo": "inflacao-zona-euro",
       "surpresa": null
     },
     {
@@ -80,7 +110,10 @@
       "anterior": "55,5",
       "consenso": "55,2",
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Primeiro dado de atividade de dezembro nos EUA; mexe com Treasuries e o dólar global. Consenso segundo a Newsquawk.",
       "tipo": "ism-industrial",
       "surpresa": null
@@ -94,7 +127,10 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Demanda por trabalho nos EUA antes do payroll e da reunião do Fed de 9/12.",
       "tipo": "jolts",
       "surpresa": null
@@ -105,11 +141,15 @@
       "pais": "BR",
       "evento": "PIB do Brasil — 3º trimestre (IBGE)",
       "importancia": 3,
-      "anterior": null,
+      "anterior": "+0,5% (2º tri, ante 1º tri)",
       "consenso": null,
       "resultado": null,
-      "impacto": { "di": "volatil", "wdo": "volatil", "win": "volatil" },
-      "nota": "Ritmo da atividade pesa na leitura de juros do Copom de 9/12 e nos vértices do DI.",
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "IBC-Br (prévia do BC) recuou 0,9% no 3º trimestre. Ritmo da atividade pesa na leitura de juros do Copom de 9/12 e nos vértices do DI.",
       "tipo": "pib-brasil",
       "surpresa": null
     },
@@ -122,7 +162,10 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta.",
       "tipo": "adp",
       "surpresa": null
@@ -136,7 +179,10 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "di": "volatil", "win": "volatil" },
+      "impacto": {
+        "di": "volatil",
+        "win": "volatil"
+      },
       "nota": "Termômetro da atividade no 4º trimestre.",
       "tipo": "producao-industrial",
       "surpresa": null
@@ -150,7 +196,10 @@
       "anterior": null,
       "consenso": null,
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll.",
       "tipo": "seguro-desemprego",
       "surpresa": null
@@ -164,7 +213,10 @@
       "anterior": "54,5",
       "consenso": null,
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA.",
       "tipo": "ism-servicos",
       "surpresa": null
@@ -178,7 +230,11 @@
       "anterior": "165 mil",
       "consenso": "90 mil",
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil", "win": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil",
+        "win": "volatil"
+      },
       "nota": "Último grande dado de emprego antes do Fed de 9/12. Consenso segundo a Newsquawk; emprego forte tende a fortalecer o dólar global.",
       "tipo": "payroll",
       "surpresa": null
@@ -192,7 +248,10 @@
       "anterior": "4,1%",
       "consenso": "4,1%",
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Sai junto com o payroll. Consenso segundo a Newsquawk.",
       "tipo": "desemprego-eua",
       "surpresa": null
@@ -206,7 +265,10 @@
       "anterior": "+0,4% no mês",
       "consenso": "+0,3% no mês",
       "resultado": null,
-      "impacto": { "wdo": "volatil", "di": "volatil" },
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
       "nota": "Pressão salarial pesa nas apostas para o Fed. Consenso segundo a Newsquawk.",
       "tipo": "salario-eua",
       "surpresa": null
