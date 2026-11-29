@@ -47,8 +47,8 @@ igual(t.custo, 600, 'capital investido'); igual(t.mercado, 620, 'patrimônio (B 
 // série mensal (Dietz modificado)
 { const { serieMensal } = require('../../pro/calc.js');
   const sm = serieMensal([m('2026-01-10', 'compra', { quantidade: 100, preco: 10 }), m('2026-03-05', 'compra', { quantidade: 100, preco: 11 }), m('2026-03-20', 'dividendo', { valor: 20 })], ['2026-01', '2026-02', '2026-03'], (id, mes) => ({ '2026-01': 10, '2026-02': 11, '2026-03': 12 })[mes]);
-  igual(sm[0].r, 0, 'mês da compra sem ganho'); igual(Math.round(sm[1].r * 1e6) / 1e6, 0.1, 'fev +10%'); igual(sm[2].patrimonio, 2400, 'patrimônio em mar');
-  igual(sm[2].aportesAcum, 2100, 'aportes acumulados'); igual(Math.round(sm[2].r * 1e4) / 1e4, 0.1333, 'mar com aporte e provento (Dietz)');
+  igual(sm[0].r, 0, 'mês da compra sem ganho'); { const z = serieMensal([m('2026-11-29', 'compra', { quantidade: 10, preco: 10 })], ['2026-11'], () => 9.8); igual(Math.round(z[0].r * 1e4) / 1e4, -0.02, 'comprou no fim do mês: retorno medido do aporte (−2%), sem dobrar'); } igual(Math.round(sm[1].r * 1e6) / 1e6, 0.1, 'fev +10%'); igual(sm[2].patrimonio, 2400, 'patrimônio em mar');
+  igual(sm[2].aportesAcum, 2100, 'aportes acumulados'); igual(Math.round(sm[2].r * 1e4) / 1e4, 0.1069, 'mar com aporte em 05/03 pesado por 27/31 e provento (Dietz)');
   const sd = serieMensal([m('2026-01-10', 'compra', { quantidade: 10, preco: 10 })], ['2026-01-10', '2026-01-11', '2026-01-12'], (id, d) => ({ '2026-01-10': 10, '2026-01-11': 11, '2026-01-12': 10.45 })[d]);
   igual(Math.round(sd[1].r * 1e4) / 1e4, 0.1, 'série diária: +10% no 2º dia'); igual(Math.round(sd[2].r * 1e4) / 1e4, -0.05, 'série diária: −5% no 3º dia');
   const usd = serieMensal([Object.assign(m('2026-01-10', 'compra', { quantidade: 1, preco: 100 }), { fx: 5 })], ['2026-01'], () => 500);

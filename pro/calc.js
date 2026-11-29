@@ -63,9 +63,9 @@
         return { custo: R2(custo), mercado: R2(mercado), naoRealizado: R2(mercado - custo), realizado: R2(realizado), proventos: R2(proventos), semCotacao: semCot };
     }
     /* Série mensal (evolução patrimonial) pelo método de Dietz modificado, mês a mês e encadeado.
-       F = fluxo do mês (compras, saldo inicial e entradas − vendas e saídas); D = proventos e amortizações − taxas avulsas;
+       F = fluxo do período (compras, saldo inicial e entradas − vendas e saídas), cada um pesado pela fração do período investida; D = proventos e amortizações − taxas avulsas;
        V = valor no fim do mês (qtd × preço do mês; sem preço: valor informado ou custo, marcado como estimado);
-       r = (V − V_anterior − F + D) / (V_anterior + F/2). Movimentos com m.fx (ativos em dólar) são convertidos para reais. */
+       r = (V − V_anterior − F + D) / (V_anterior + Σ peso × fluxo); sem V_anterior, r = (V − F + D) / F. Movimentos com m.fx (ativos em dólar) são convertidos para reais. */
     function serieMensal(movs, meses, precoMes) {
         const brl = movs.map(m => m.fx ? Object.assign({}, m, { preco: Number(m.preco || 0) * m.fx, valor: Number(m.valor || 0) * m.fx, taxas: Number(m.taxas || 0) * m.fx }) : m);
         const out = []; let vAnt = 0, acum = 1, aportesAcum = 0, posAnt = new Map();
@@ -78,9 +78,11 @@
                 const c = precoMes ? precoMes(p.ativo_id, mes) : null;
                 if (c != null) V += p.qtd * c; else { V += p.valorInformado != null ? p.valorInformado : p.custo; estimado = true; }
             }
-            let F = 0, D = 0, prov = 0;
+            let F = 0, Fw = 0, D = 0, prov = 0;
+            const dim = nk === 7 ? new Date(+mes.slice(0, 4), +mes.slice(5, 7), 0).getDate() : 1;
             for (const m of doMes) {
                 const q = Number(m.quantidade || 0), pr = Number(m.preco || 0), v = Number(m.valor || 0), tx = Number(m.taxas || 0);
+                const w = nk === 7 ? (dim - (+m.data.slice(8, 10) || 1) + 1) / dim : 1, F0 = F;
                 switch (m.tipo) {
                     case 'compra': case 'saldo_inicial': case 'transferencia_entrada': F += q * pr + tx; break;
                     case 'venda': F -= q * pr - tx; break;
@@ -89,8 +91,11 @@
                     case 'amortizacao': D += v; break;
                     case 'taxa': case 'imposto': D -= v; break;
                 }
+                Fw += (F - F0) * w;
             }
-            const base = vAnt + F / 2, r = base > 0.005 ? (V - vAnt - F + D) / base : 0;
+            // Dietz modificado: cada aporte pesa pela fração do período em que ficou investido (no diário, o período todo).
+            // Sem patrimônio no começo do período, o retorno é medido a partir do aporte (peso 1).
+            const base = vAnt > 0.005 ? vAnt + Fw : F, r = base > 0.005 ? (V - vAnt - F + D) / base : 0;
             acum *= 1 + r; aportesAcum += F;
             out.push({ mes, patrimonio: R2(V), aporte: R2(F), proventos: R2(prov), aportesAcum: R2(aportesAcum), r, acum: acum - 1, estimado });
             vAnt = V; posAnt = pos;
