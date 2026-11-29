@@ -1,0 +1,32 @@
+name: Sonda fontes (temporário)
+on:
+  push:
+    branches: [melhoria/finviz]
+    paths: [.github/workflows/sonda-finviz.yml]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: B3 carteira
+        run: |
+          curl -s -m 30 "https://sistemaswebb3-listados.b3.com.br/indexProxy/indexCall/GetPortfolioDay/eyJsYW5ndWFnZSI6InB0LWJyIiwicGFnZU51bWJlciI6MSwicGFnZVNpemUiOjEyMCwiaW5kZXgiOiJJQk9WIiwic2VnbWVudCI6IjEifQ==" | head -c 1500; echo
+      - name: Yahoo
+        run: |
+          curl -s -m 30 -A "Mozilla/5.0" "https://query2.finance.yahoo.com/v8/finance/chart/PETR4.SA?interval=1d&range=1y" | python3 -c "import json,sys;d=json.load(sys.stdin)['chart']['result'][0];print(d['meta']);print(len(d['timestamp']),d['indicators']['quote'][0]['close'][-3:])"
+          for t in ELET3 AXIA3 CPLE6 CPLE3 MBRF3; do curl -s -m 20 -A "Mozilla/5.0" "https://query2.finance.yahoo.com/v8/finance/chart/$t.SA?interval=1d&range=5d" | python3 -c "import json,sys;d=json.load(sys.stdin)['chart'];r=d.get('result');print('$t', r and r[0].get('timestamp',[None])[-1], d.get('error'))"; done
+      - name: CVM VLMO
+        run: |
+          curl -s -m 60 -o v.zip https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip; ls -la v.zip; unzip -o -q v.zip; ls -la
+          for f in *.csv; do echo "== $f"; iconv -f latin1 -t utf8 "$f" | head -4; wc -l "$f"; done
+          python3 - <<'PY'
+          import csv,glob,collections
+          for f in glob.glob('*con*.csv'):
+              r=list(csv.DictReader(open(f,encoding='latin1'),delimiter=';'))
+              for col in r[0]:
+                  c=collections.Counter(x[col] for x in r)
+                  if len(c)<40: print(col, c.most_common(15))
+                  else: print(col,'(n distintos',len(c),')', list(c)[:3])
+              print(max(x.get('Data_Referencia','') for x in r))
+          PY
+          curl -s -m 60 -o m.zip https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/META/meta_vlmo_cia_aberta.zip && unzip -o -q m.zip -d meta && for f in meta/*; do echo "== $f"; iconv -f latin1 -t utf8 "$f" | head -80; done
