@@ -27,6 +27,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0008_sinais_tradingview.sql
 \i supabase/migrations/0009_webhook_permissoes.sql
 \i supabase/migrations/0009_webhook_permissoes.sql
+\i supabase/migrations/0010_indicador_lectnex.sql
+\i supabase/migrations/0010_indicador_lectnex.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -164,7 +166,7 @@ select pg_temp.espera_erro('insert into public.pro_webhook_tokens (token_hash, f
 select pg_temp.espera_erro('update public.pro_webhook_tokens set token_hash = repeat(''cd'', 32)', 'dono troca o hash do token');
 update public.pro_webhook_tokens set ativo = false;
 select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens where not ativo', '1', 'dono revoga o token');
-select pg_temp.espera_erro('insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values (''11111111-1111-1111-1111-111111111111'', ''x'', ''ancora'', ''WIN'', ''5'', ''rompimento'', ''compra'', now(), now(), ''{}'')', 'página grava sinal (só a função pode)');
+select pg_temp.espera_erro('insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values (''11111111-1111-1111-1111-111111111111'', ''x'', ''lectnex'', ''WIN'', ''5'', ''rompimento'', ''compra'', now(), now(), ''{}'')', 'página grava sinal (só a função pode)');
 reset role;
 -- 0009 · a função (service_role) consegue gravar sinal e recusa e ler o token, mas não apaga nem lê falhas
 set role service_role;
@@ -176,9 +178,9 @@ select pg_temp.espera_erro('delete from public.pro_sinais', 'função apaga sina
 reset role;
 delete from public.pro_webhook_falhas;
 -- a função (service role) grava: simulado pelo superusuário
-insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'ancora', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}');
+insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'lectnex', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}');
 insert into public.pro_webhook_falhas (user_id, motivo, ip) values ('11111111-1111-1111-1111-111111111111', 'teste', '52.89.214.238'), (null, 'token desconhecido', '1.2.3.4');
-do $$ begin insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'ancora', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}'); raise exception 'FALHOU: sinal duplicado entrou'; exception when unique_violation then raise notice 'ok: sinal duplicado recusado (dedupe)'; end $$;
+do $$ begin insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'lectnex', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}'); raise exception 'FALHOU: sinal duplicado entrou'; exception when unique_violation then raise notice 'ok: sinal duplicado recusado (dedupe)'; end $$;
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
 select pg_temp.espera('select count(*)::text from public.pro_sinais', '1', 'dono lê os próprios sinais');
 select pg_temp.espera('select count(*)::text from public.pro_webhook_falhas', '1', 'dono vê só as próprias falhas');

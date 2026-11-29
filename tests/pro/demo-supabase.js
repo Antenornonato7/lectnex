@@ -56,7 +56,7 @@
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 }],
         pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],
         pro_trades_historico: [], pro_movimentacoes_historico: [], pro_webhook_tokens: [], pro_webhook_falhas: [],
-        pro_sinais: [{ id: 's1', indicador: 'ancora', ticker: 'BMFBOVESPA:WINZ2026', contrato: 'WINZ26', timeframe: '5', tipo: 'rompimento', direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, recebido_em: new Date(Date.now() - 36e5).toISOString() }]
+        pro_sinais: [{ id: 's1', indicador: 'lectnex', ticker: 'WINZ2026', contrato: 'WINZ2026', timeframe: '9', tipo: 'entrada_smc', bruto: { grau: 'A++', setup: 'VARREDURA', vies: 'alta' }, direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, recebido_em: new Date(Date.now() - 36e5).toISOString() }]
     };
     let uid = 1000;
     function consulta(tabela) {

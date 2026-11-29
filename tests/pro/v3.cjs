@@ -60,10 +60,10 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       await ctx.close(); }
     // Fase 3: Indicadores Lectnex (webhook do TradingView)
     { const { ctx, p, errs } = await abrir(1440, 900, 'sinais');
-      const t = await p.textContent('#main'); t.includes('Conexão com o TradingView') && t.includes('LECTNEX ÂNCORA PRO') && t.includes('rompimento') ? ok('Indicadores Lectnex: conexão, indicadores e histórico') : erro('sinais: ' + t.slice(0, 200));
+      const t = await p.textContent('#main'); t.includes('Conexão com o TradingView') && t.includes('LECTNEX PRO 3.6') && t.includes('Entrada SMC') && t.includes('A++') && !t.includes('SMC PRO') ? ok('Indicador LECTNEX: só o 3.6, conexão e histórico') : erro('sinais: ' + t.slice(0, 200));
       await p.click('#sg-gerar'); await p.clock.runFor(1500); await p.waitForSelector('#sg-url', { timeout: 5000 }).catch(() => { });
       const u = await p.textContent('#sg-url').catch(() => ''); /functions\/v1\/tradingview\?t=[A-Za-z0-9_-]{43}$/.test(u.trim()) ? ok('gera endereço do webhook com token de 256 bits (mostrado uma vez)') : erro('endereço: ' + u);
-      await p.selectOption('#sg-ind', 'smc'); (await p.textContent('#sg-json')).includes('"indicador":"smc"') ? ok('modelo de mensagem JSON por indicador') : erro('modelo JSON');
+      (await p.$$('[data-sp-tipo]')).length === 6 ? ok('aviso no celular por tipo de evento (6)') : erro('tipos do aviso');
       errs.length ? erro('sinais erros: ' + errs.join('|').slice(0, 200)) : ok('sinais sem erros');
       if (OUT) await p.screenshot({ path: `${OUT}/sinais-1440.png`, fullPage: true });
       await ctx.close(); }

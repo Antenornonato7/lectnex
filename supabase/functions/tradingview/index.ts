@@ -1,4 +1,4 @@
-// Lectnex PRO · Edge Function "tradingview": recebe os alertas (webhook) dos indicadores Lectnex no TradingView.
+// Lectnex PRO · Edge Function "tradingview": recebe os alertas (webhook) do indicador LECTNEX PRO 3.6 no TradingView.
 // Funciona sem o site aberto. Não executa ordens. Configuração no Supabase: "Verify JWT" DESLIGADO (o TradingView não manda login).
 // Proteções, nesta ordem (o TradingView cancela se a resposta passar de 3 s, então tudo é curto):
 //  1. só POST; corpo de até 4 KB;
@@ -15,7 +15,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 export const IPS_TRADINGVIEW = ['52.89.214.238', '34.212.75.30', '54.218.53.128', '52.32.178.7'];
-const INDICADORES = ['ancora', 'smc', 'elefante', 'ancora_smc', 'outro'];
+const INDICADORES = ['lectnex', 'outro'];
 const PROIBIDOS = /senha|password|passwd|secret|token|api[_-]?key/i;
 
 export type Sinal = { evento_id: string; indicador: string; versao: string | null; ticker: string; contrato: string | null; timeframe: string; tipo: string; direcao: string;
@@ -53,19 +53,23 @@ export function validar(corpo: unknown, agora: Date): { ok: true; sinal: Sinal }
         preco, stop, alvo, confirmado: !(conf === false || conf === 'false' || conf === 0), atrasado, barra_em: barra.toISOString(), enviado_em: enviado.toISOString(), bruto: c } };
 }
 
-export type PrefsPush = { ativo?: boolean; ini?: string; fim?: string; indicadores?: string[] };
-// decide se um sinal vira aviso no celular: confirmado, não atrasado, indicador escolhido, dia útil e dentro da janela (horário de Brasília)
-export function deveAvisar(s: Pick<Sinal, 'indicador' | 'confirmado' | 'atrasado'>, p: PrefsPush | null | undefined, agora: Date): boolean {
-    const P = Object.assign({ ativo: true, ini: '08:45', fim: '18:30', indicadores: ['ancora', 'smc', 'ancora_smc'] }, p || {});
-    if (!P.ativo || !s.confirmado || s.atrasado || !P.indicadores.includes(s.indicador)) return false;
+// tipos de evento do LECTNEX PRO 3.6.1: entrada_smc, entrada_ancora_4h, ancora_rompimento, elefante, elefante_volume, dia_encerrado
+export const TIPOS_PADRAO = ['entrada_smc', 'entrada_ancora_4h', 'ancora_rompimento', 'dia_encerrado'];
+export type PrefsPush = { ativo?: boolean; ini?: string; fim?: string; tipos?: string[] };
+// decide se um sinal vira aviso no celular: confirmado, não atrasado, tipo de evento escolhido, dia útil e dentro da janela (horário de Brasília)
+export function deveAvisar(s: Pick<Sinal, 'tipo' | 'confirmado' | 'atrasado'>, p: PrefsPush | null | undefined, agora: Date): boolean {
+    const P = Object.assign({ ativo: true, ini: '08:45', fim: '18:30', tipos: TIPOS_PADRAO }, p || {});
+    if (!P.ativo || !s.confirmado || s.atrasado || !(P.tipos || []).includes(s.tipo)) return false;
     const brt = new Date(agora.getTime() - 3 * 3600e3), dia = brt.getUTCDay(), hm = brt.toISOString().slice(11, 16);
     return dia > 0 && dia < 6 && hm >= P.ini && hm <= P.fim;
 }
-const NOMES: Record<string, string> = { ancora: 'Âncora PRO', smc: 'SMC PRO', elefante: 'Barra Elefante', ancora_smc: 'Âncora + SMC 3.0', outro: 'Lectnex' };
+const TIPO_NOME: Record<string, string> = { entrada_smc: 'Entrada SMC', entrada_ancora_4h: 'Âncora 4H', ancora_rompimento: 'Rompimento da Âncora', elefante: 'Barra Elefante', elefante_volume: 'Elefante + volume', dia_encerrado: 'Dia encerrado' };
 export function textoAviso(s: Sinal) {
     const n = (v: number | null) => v == null ? '' : v.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-    const dir = s.direcao === 'compra' ? '▲ Compra' : s.direcao === 'venda' ? '▼ Venda' : 'Neutro';
-    return { titulo: `${NOMES[s.indicador] || 'Lectnex'} · ${s.contrato || s.ticker} ${s.timeframe}`, corpo: `${dir} · ${s.tipo}${s.preco != null ? ` em ${n(s.preco)}` : ''}${s.stop != null ? ` · stop ${n(s.stop)}` : ''}${s.alvo != null ? ` · alvo ${n(s.alvo)}` : ''}` };
+    const b = s.bruto || {}, grau = typeof b.grau === 'string' && b.grau && b.grau !== '4H' ? ` ${b.grau}` : '', setup = typeof b.setup === 'string' && b.setup ? ` · ${b.setup.toLowerCase()}` : '';
+    if (s.tipo === 'dia_encerrado') return { titulo: `LECTNEX 3.6 · ${s.contrato || s.ticker}`, corpo: `🛑 Limite de perda do dia atingido${setup}. Pare por hoje.` };
+    const dir = s.direcao === 'compra' ? '▲ COMPRA' : s.direcao === 'venda' ? '▼ VENDA' : 'Neutro';
+    return { titulo: `LECTNEX 3.6 · ${TIPO_NOME[s.tipo] || s.tipo}${grau} · ${s.contrato || s.ticker} ${s.timeframe}m`, corpo: `${dir}${setup}${s.preco != null ? ` · entrada ${n(s.preco)}` : ''}${s.stop != null ? ` · stop ${n(s.stop)}` : ''}${s.alvo != null ? ` · alvo ${n(s.alvo)}` : ''}` };
 }
 
 export async function sha256(s: string) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
