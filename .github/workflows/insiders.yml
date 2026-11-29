@@ -39,6 +39,18 @@ jobs:
             ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]
             echo "ok=1" >> "$GITHUB_OUTPUT"
           fi
+      - name: Alerta de compra grande de insiders (canal do Telegram e Discord)
+        if: steps.pub.outputs.ok == '1' || hashFiles('data/insiders-avisados.json') == ''
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN || secrets.TOKEN_TELEGRAM || secrets.TELEGRAM || vars.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@lectnex' }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          sleep 60   # dá tempo de a página nova entrar no ar antes do link ser postado
+          python3 coletor/alerta_insiders.py
+          git add data/insiders-avisados.json
+          if ! git diff --cached --quiet; then git commit -m "insiders: avisos registrados" && (git pull --rebase -q origin main && git push -q origin HEAD:main); fi
       - name: Avisar buscadores das páginas que mudaram (IndexNow)
         if: steps.pub.outputs.ok == '1' && steps.paginas.outputs.paginas != ''
         env:
