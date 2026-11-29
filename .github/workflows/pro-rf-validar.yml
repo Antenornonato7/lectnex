@@ -1,4 +1,4 @@
-# TEMPORÁRIO (validação da prévia): roda os coletores no branch e guarda o resultado como artefato, sem publicar nada.
+# TEMPORÁRIO (validação da prévia): roda os coletores no branch e mostra o resultado no log, sem publicar nada.
 name: PRO · validar coletores (prévia)
 on:
   push:
@@ -12,12 +12,26 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+      - name: diagnóstico de acesso às fontes do Tesouro
+        run: |
+          for u in \
+            "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=taxas-dos-titulos-ofertados-pelo-tesouro-direto" \
+            "https://tesourotransparente.gov.br/ckan/api/3/action/package_show?id=taxas-dos-titulos-ofertados-pelo-tesouro-direto" \
+            "https://www.tesourodireto.com.br/json/br/com/b3/tesourodireto/service/api/treasurybondsinfo.json" \
+            "https://www.tesourodireto.com.br/o/rentabilidade/investir" \
+            "https://api.radaropcoes.com/bonds.json" ; do
+            echo "== $u"; curl -sS -m 40 -A "Mozilla/5.0 (Lectnex-coletor)" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "$u" || true; head -c 300 /tmp/r 2>/dev/null; echo
+          done
       - run: python3 coletor/tesouro.py || true
       - run: python3 coletor/cvm_cotas.py --meses 3 || true
-      - run: ls -la data/tesouro.json data/cotas | head -20; du -sh data/cotas || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: saida-coletores
-          path: |
-            data/tesouro.json
-            data/cotas/
+      - name: amostra
+        run: |
+          ls -la data/tesouro.json 2>/dev/null && python3 -c "import json;d=json.load(open('data/tesouro.json'));print(d['data_base'],len(d['titulos']));[print(t) for t in d['titulos']]" || true
+          du -sh data/cotas; ls data/cotas | wc -l
+          python3 - <<'PY'
+          import json,glob
+          ix=json.load(open('data/cotas/indice.json'))['fundos']; print('fundos',len(ix))
+          for termo in ['BRASILPREV','ITAU','BRADESCO','XP','SULAMERICA','ICATU']:
+              h=[f for f in ix if termo in f[1].upper()]; print(termo,len(h),h[:2])
+          c=ix[0][0]; f=json.load(open(f'data/cotas/{c[:2]}.json'))['fundos'][c]; print(c,{k:(v if k not in('dias','meses') else dict(list(v.items())[-3:])) for k,v in f.items()})
+          PY

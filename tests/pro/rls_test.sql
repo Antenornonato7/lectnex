@@ -31,6 +31,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0010_indicador_lectnex.sql
 \i supabase/migrations/0011_painel_lectnex.sql
 \i supabase/migrations/0011_painel_lectnex.sql
+\i supabase/migrations/0012_cnpj_fundo.sql
+\i supabase/migrations/0012_cnpj_fundo.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -209,5 +211,11 @@ select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multipli
 reset role;
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
 select pg_temp.espera('select count(*)::text from public.pro_lectnex_estados', '0', 'intruso vê o painel do dono');
+reset role;
+-- 0012 · CNPJ do fundo de previdência
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+insert into public.pro_ativos (codigo, classe, cnpj_fundo) values ('PGBL TESTE', 'previdencia', '12345678000190');
+select pg_temp.espera('select count(*)::text from public.pro_ativos where cnpj_fundo = ''12345678000190''', '1', 'dono grava o CNPJ do fundo (0012)');
+select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe, cnpj_fundo) values (''X2'', ''previdencia'', ''12.345.678/0001-90'')', 'CNPJ com pontuação');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM
