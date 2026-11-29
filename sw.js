@@ -45,6 +45,7 @@ self.addEventListener('fetch', e => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== location.origin) return;
+    if (url.pathname.startsWith('/pro/') || url.pathname === '/pro') return;  // área privada: nunca guardada no cache do aparelho
     if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
         e.respondWith(redePrimeiro(req, new Request(url.origin + url.pathname)));
     } else if (url.pathname.includes('/data/') || url.pathname.endsWith('.json') || url.pathname.endsWith('.webmanifest')) {

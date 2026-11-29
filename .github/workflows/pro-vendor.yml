@@ -1,0 +1,30 @@
+# Baixa a biblioteca oficial do Supabase (versão fixa) para pro/vendor/, com verificação de integridade do npm.
+# Rodar manualmente quando for atualizar a versão. Hospedar a biblioteca no próprio site permite CSP só 'self'.
+name: PRO · biblioteca de login
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [pro/fase-1]
+    paths: [.github/workflows/pro-vendor.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar @supabase/supabase-js@2.45.4 (UMD)
+        run: |
+          cd "$RUNNER_TEMP" && npm pack @supabase/supabase-js@2.45.4 --silent && tar xzf supabase-supabase-js-2.45.4.tgz
+          cp package/dist/umd/supabase.js "$GITHUB_WORKSPACE/pro/vendor/supabase.js"
+          cp package/LICENSE "$GITHUB_WORKSPACE/pro/vendor/LICENSE-supabase-js" 2>/dev/null || true
+          sha256sum "$GITHUB_WORKSPACE/pro/vendor/supabase.js"
+      - name: Gravar
+        run: |
+          git config user.name lectnex-bot; git config user.email lectnex-bot@users.noreply.github.com
+          git add pro/vendor
+          if ! git diff --cached --quiet; then git commit -m "pro: biblioteca supabase-js 2.45.4" && git push; fi
