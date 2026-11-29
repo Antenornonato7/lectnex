@@ -10,7 +10,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
     async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
-        const ctx = await br.newContext({ viewport: { width: largura, height: 900 } }), p = await ctx.newPage(), chamadas = [];
+        const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
         await p.route('**/pro/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: config ? "window.LX_PRO_CONFIG={supabaseUrl:'https://teste.supabase.co',supabaseKey:'chave-publica-de-teste'};" : "window.LX_PRO_CONFIG={supabaseUrl:'',supabaseKey:''};" }));
@@ -125,6 +125,17 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/montecarlo'); await p.waitForTimeout(1200);
       { const tx = await p.textContent('#main'); tx.includes('Fração de Kelly') && tx.includes('14 OPERAÇÕES REAIS') ? ok('Monte Carlo com as 14 operações do diário') : erro('monte carlo: ' + tx.slice(0, 300)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mc-1440.png`, fullPage: true });
+      // Sistema: alertas e backups
+      await p.goto(BASE + '/pro/#/alertas'); await p.waitForTimeout(1000);
+      { const tx = await p.textContent('#main'); tx.includes('rendimento(s) de FII para lançar') ? ok('Alertas: rendimento de FII a lançar') : erro('alertas: ' + tx.slice(0, 300)); }
+      await p.fill('#al-cod', 'aapl'); await p.selectOption('#al-cond', 'acima'); await p.fill('#al-preco', '150'); await p.click('#al-form button[type=submit]'); await p.waitForTimeout(1000);
+      { const tx = await p.textContent('#main'); tx.includes('AAPL acima de 150,00') && tx.includes('Histórico') ? ok('alerta de preço dispara (AAPL 200 ≥ 150) e entra no histórico') : erro('alerta de preço: ' + tx.slice(0, 400)); }
+      { const n = await p.textContent('#bell-n'); Number(n) > 0 && await p.isVisible('#bell-n') ? ok('sino mostra ' + n + ' alerta(s)') : erro('sino sem contador'); }
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-alertas-1440.png`, fullPage: true });
+      await p.goto(BASE + '/pro/#/backups'); await p.waitForTimeout(700);
+      { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#bk-json')]);
+        if (dl) { const fs = require('fs'), cam = await dl.path(), j = JSON.parse(fs.readFileSync(cam, 'utf8')); j.app === 'Lectnex PRO' && j.tabelas.pro_movimentacoes.length === 6 && j.tabelas.pro_trades.length === 14 && j.prefs ? ok('backup .json com 6 movimentações, 14 operações e preferências') : erro('backup: conteúdo ' + Object.keys(j.tabelas || {})); }
+        else erro('backup não baixou'); }
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });

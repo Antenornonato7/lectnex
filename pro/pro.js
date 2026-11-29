@@ -885,14 +885,15 @@
         const atual = rota();
         $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
             <button class="grp-h" data-grp="${g.id}" title="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
-            <div class="itens">${g.itens.map(([id, nome, fase, ok]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
+            <div class="itens">${g.itens.map(([id, nome, fase]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
     // o que os módulos externos enxergam do terminal
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        recarregarPatrimonio: () => carregarPatrimonio(), cache: {}
+        recarregarPatrimonio: () => carregarPatrimonio(), cache: {},
+        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id)
     };
     async function render() {
         const id = rota(), m = MOD[id] || MOD.visao;
@@ -961,6 +962,9 @@
         await carregarPatrimonio();
         render();
         window.addEventListener('hashchange', render);
+        // contador de alertas no sino (módulo de alertas, quando existir)
+        const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
+        CTX.contarAlertas = contarAlertas; contarAlertas();
         setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
         document.addEventListener('click', e => {
             const gh = e.target.closest('[data-go-h]'); if (gh) { location.hash = gh.dataset.goH; return; }

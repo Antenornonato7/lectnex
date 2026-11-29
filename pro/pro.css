@@ -164,3 +164,4 @@ tr.editando td { background: rgba(212, 179, 106, .08); }
 
 td.num { white-space: nowrap; }
 .kpi .val { white-space: nowrap; font-size: clamp(15px, 1.3vw, 20px); }
+.bell-n { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--neg); color: #fff; font: 700 10px/16px var(--mono); text-align: center; }
