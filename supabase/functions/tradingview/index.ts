@@ -83,8 +83,35 @@ export type Deps = {
     usou: (tokenId: string) => Promise<void>;
     avisar?: (row: Sinal & { user_id: string }) => Promise<void>;
     depois?: (p: Promise<unknown>) => void;
+    // teste pelo PRO: login do dono (JWT do Supabase) em vez dos IPs do TradingView
+    autenticar?: (authorization: string) => Promise<string | null>;
+    tokenAtivo?: (userId: string) => Promise<{ id: string } | null>;
+    testesUltimoMinuto?: (userId: string) => Promise<number>;
+    pushTeste?: (row: Sinal & { user_id: string }) => Promise<string>;
 };
+const ORIGENS = ['https://lectnex.com.br', 'https://www.lectnex.com.br'];
+export const corsDe = (o: string | null) => ({ 'Access-Control-Allow-Origin': o && ORIGENS.includes(o) ? o : ORIGENS[0], 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Vary': 'Origin' });
+// "Enviar alerta de teste" (página do PRO): mesmo caminho de validação, gravação e aviso, marcado como TESTE.
+// Exige login autorizado e um endereço de webhook ativo; ignora horário e filtros do aviso para o dono conferir o celular.
+export async function tratarTeste(req: Request, d: Deps): Promise<Response> {
+    const h = corsDe(req.headers.get('Origin')), r = (status: number, o: unknown) => new Response(JSON.stringify(o), { status, headers: { ...h, 'Content-Type': 'application/json' } });
+    if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
+    if (req.method !== 'POST') return r(405, { erro: 'use POST' });
+    if (!d.autenticar || !d.tokenAtivo || !d.testesUltimoMinuto) return r(501, { erro: 'teste indisponível' });
+    const uid = await d.autenticar(req.headers.get('Authorization') || '');
+    if (!uid) return r(401, { erro: 'entre no PRO para testar' });
+    const tok = await d.tokenAtivo(uid);
+    if (!tok) return r(409, { erro: 'nenhum endereço de webhook ativo: gere um antes de testar' });
+    if (await d.testesUltimoMinuto(uid) >= 5) return r(429, { erro: 'muitos testes em 1 minuto' });
+    const agora = d.agora(), ms = agora.getTime(), id = `teste-${ms}-${Math.random().toString(36).slice(2, 8)}`;
+    const v = validar({ id, indicador: 'lectnex', versao: '3.6.1', ticker: 'WINZ2026', contrato: 'WINZ2026', timeframe: '9', tipo: 'teste', grau: 'TESTE', setup: 'ALERTA DE TESTE', direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, barra_em: ms, enviado_em: ms, confirmado: true, teste: true }, agora);
+    if (!v.ok) return r(500, { erro: v.motivo });
+    const res = await d.inserir(Object.assign({}, v.sinal, { user_id: uid, token_id: tok.id }));
+    const push = d.pushTeste ? await d.pushTeste(Object.assign({}, v.sinal, { user_id: uid })).catch((e) => 'erro: ' + String(e && e.message || e)) : 'indisponível';
+    return r(200, { ok: res === 'ok', evento_id: id, push });
+}
 export async function tratar(req: Request, d: Deps): Promise<Response> {
+    if (new URL(req.url).searchParams.get('teste') === '1') return tratarTeste(req, d);
     const r = (status: number, o: unknown) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
     const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || '';
     if (req.method !== 'POST') return r(405, { erro: 'use POST' });
@@ -106,6 +133,19 @@ export async function tratar(req: Request, d: Deps): Promise<Response> {
     return r(200, res === 'duplicado' ? { ok: true, duplicado: true } : { ok: true, atrasado: v.sinal.atrasado });
 }
 
+// manda o push pelo OneSignal só para o aparelho ligado à conta (external_id); devolve o que aconteceu, em português
+async function enviarPush(row: Sinal & { user_id: string }): Promise<string> {
+    const app = Deno.env.get('ONESIGNAL_APP_ID'), key = Deno.env.get('ONESIGNAL_API_KEY'); if (!app || !key) return 'segredos do OneSignal ausentes';
+    const t = row.tipo === 'teste' ? { titulo: 'LECTNEX 3.6 · TESTE', corpo: '✅ Alerta de teste: o webhook e o aviso no celular estão funcionando.' } : textoAviso(row);
+    const h = await sha256(row.user_id + ':' + row.evento_id), idem = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;   // mesmo evento = mesmo aviso
+    const res = await fetch('https://api.onesignal.com/notifications', { method: 'POST', signal: AbortSignal.timeout(4000), headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + key },
+        body: JSON.stringify({ app_id: app, target_channel: 'push', include_aliases: { external_id: [row.user_id] }, idempotency_key: idem, headings: { en: t.titulo, pt: t.titulo }, contents: { en: t.corpo, pt: t.corpo }, url: 'https://lectnex.com.br/pro/#/sinais', ttl: 900 }) });
+    const j = await res.json().catch(() => ({})) as { id?: string; errors?: unknown };
+    if (!res.ok) return `OneSignal recusou (${res.status})`;
+    if (!j.id || (j.errors && JSON.stringify(j.errors).includes('not subscribed'))) return 'nenhum aparelho ativado';
+    return 'enviado';
+}
+
 function depsSupabase(): Deps {
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
     return {
@@ -116,18 +156,23 @@ function depsSupabase(): Deps {
         falha: async (motivo, ip, userId) => { await sb.from('pro_webhook_falhas').insert({ motivo: motivo.slice(0, 200), ip: ip.slice(0, 60), user_id: userId }); },
         usou: async (tokenId) => { await sb.from('pro_webhook_tokens').update({ ultimo_uso: new Date().toISOString() }).eq('id', tokenId); },
         avisar: async (row) => {
-            const app = Deno.env.get('ONESIGNAL_APP_ID'), key = Deno.env.get('ONESIGNAL_API_KEY'); if (!app || !key) return;
             const { data } = await sb.from('pro_config').select('prefs').eq('user_id', row.user_id).maybeSingle();
             if (!deveAvisar(row, (data?.prefs as Record<string, unknown> | undefined)?.sinaisPush as PrefsPush, new Date())) return;
-            const t = textoAviso(row), h = await sha256(row.user_id + ':' + row.evento_id);
-            const idem = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;   // mesmo evento = mesmo aviso
-            await fetch('https://api.onesignal.com/notifications', { method: 'POST', signal: AbortSignal.timeout(4000), headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + key },
-                body: JSON.stringify({ app_id: app, target_channel: 'push', include_aliases: { external_id: [row.user_id] }, idempotency_key: idem, headings: { en: t.titulo, pt: t.titulo }, contents: { en: t.corpo, pt: t.corpo }, url: 'https://lectnex.com.br/pro/#/sinais', ttl: 900 }) });
+            await enviarPush(row);
         },
+        autenticar: async (authorization) => {
+            if (!/^Bearer\s+\S+/.test(authorization)) return null;
+            const u = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: authorization } }, auth: { persistSession: false } });
+            const [{ data: usr }, { data: ok }] = await Promise.all([u.auth.getUser(authorization.replace(/^Bearer\s+/, '')), u.rpc('lx_autorizado')]);
+            return ok === true && usr?.user?.id ? usr.user.id : null;
+        },
+        tokenAtivo: async (userId) => { const { data } = await sb.from('pro_webhook_tokens').select('id').eq('user_id', userId).eq('ativo', true).limit(1).maybeSingle(); return data ?? null; },
+        testesUltimoMinuto: async (userId) => { const { count } = await sb.from('pro_sinais').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('tipo', 'teste').gte('recebido_em', new Date(Date.now() - 60e3).toISOString()); return count ?? 0; },
+        pushTeste: (row) => enviarPush(row),
         depois: (p) => { const er = (globalThis as Record<string, unknown>).EdgeRuntime as { waitUntil?: (p: Promise<unknown>) => void } | undefined; if (er && er.waitUntil) er.waitUntil(p); }
     };
 }
 
 if (!(globalThis as Record<string, unknown>).__LX_TESTE__) {
-    Deno.serve((req) => tratar(req, depsSupabase()).catch(() => new Response(JSON.stringify({ erro: 'falha interna' }), { status: 500, headers: { 'Content-Type': 'application/json' } })));
+    Deno.serve((req) => tratar(req, depsSupabase()).catch(() => new Response(JSON.stringify({ erro: 'falha interna' }), { status: 500, headers: { ...corsDe(req.headers.get('Origin')), 'Content-Type': 'application/json' } })));
 }
