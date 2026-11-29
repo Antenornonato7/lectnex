@@ -32,13 +32,13 @@
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ---------- */
     const GRUPOS = [
         { id: 'terminal', nome: 'Terminal', ico: I.terminal, itens: [
-            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true], ['fases', 'Próximas fases', 1, true]] },
+            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2],
             ['renda-fixa', 'Renda fixa', 2], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
         { id: 'research', nome: 'Research', ico: I.research, itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
-            ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['insiders', 'Insiders (CVM)', 3]] },
+            ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3]] },
         { id: 'mi', nome: 'Market Intelligence', ico: I.mi, itens: [
             ['correlacoes', 'Correlações', 4], ['fluxo', 'Fluxo e tendências', 4], ['mapa', 'Mapa de calor', 4], ['regimes', 'Regimes de mercado', 4],
             ['macro', 'Análise macro', 4], ['cenarios', 'Cenários econômicos', 4], ['premarket', 'Pre-Market Intelligence', 4]] },
@@ -66,31 +66,21 @@
         comparador: ['Empresas lado a lado, com médias do setor'], valuation: ['Graham, Bazin, DCF, Gordon, múltiplos, reverse DCF e sensibilidade, com fórmulas e premissas à vista'],
         resultados: ['Calendário e resumo dos resultados trimestrais'],
         correlacoes: ['Matriz e correlação móvel de 20, 60 e 120 pregões (Ibovespa, EWZ, S&P, Nasdaq, DXY, dólar, VIX, juros, petróleo, ouro, bitcoin)', 'Só cruza séries do mesmo horário de fechamento'],
-        fluxo: ['Força relativa e tendências; reaproveita o fluxo estrangeiro e a captação de fundos já publicados no site'], mapa: ['Reaproveita o Mapa da bolsa e o Termômetro do site'],
-        regimes: ['Modelo experimental documentado (risk-on, risk-off, tendência, lateral, volatilidade alta, inconclusivo); reaproveita os Regimes de risco do site'],
-        macro: ['Reaproveita Macro & Juros (Copom, Focus, curva DI, "E se…?")'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
-        premarket: ['Reaproveita os sinais da manhã, a agenda e o fechamento do site', 'Estudos históricos com tamanho da amostra, período e limitações; sem sinal de compra ou venda'],
-        diario: ['Reaproveita o diário do Futuros B3, agora gravado no banco privado (hoje fica só no navegador)', 'Data, horário, ativo, direção, contratos, entrada, saída, stop, alvo, custos, estratégia, print, regras respeitadas'],
+        fluxo: ['Força relativa e tendências, fluxo estrangeiro e captação dos fundos'], mapa: ['Mapa de calor da bolsa e amplitude (quantas ações sobem e caem)'],
+        regimes: ['Modelo experimental documentado (risk-on, risk-off, tendência, lateral, volatilidade alta, inconclusivo)'],
+        macro: ['Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
+        premarket: ['Fechamento anterior, Ásia, Europa, futuros dos EUA, EWZ, commodities, dólar, juros e agenda', 'Estudos históricos com tamanho da amostra, período e limitações; sem sinal de compra ou venda'],
+        diario: ['Diário das operações gravado no banco privado', 'Data, horário, ativo, direção, contratos, entrada, saída, stop, alvo, custos, estratégia, print, regras respeitadas'],
         estatisticas: ['Payoff, profit factor, expectativa, drawdown, resultado por horário, dia e estratégia, em R, líquido de custos'],
-        risco: ['Reaproveita a calculadora de risco e o Plano do Dia; regras pessoais com aviso visual ao atingir limites'],
+        risco: ['Risco por operação, contratos, limites diário e semanal, risco de ruína; regras pessoais com aviso visual ao atingir limites'],
         backtest: ['Só com histórico real e licenciado; para o WIN intradiário falta fonte gratuita de barras de minuto', 'Regras do Âncora e do SMC só a partir do código que você fornecer'],
-        montecarlo: ['Reaproveita o Monte Carlo e a curva de Kelly do Futuros B3, ligados ao diário'], quantlab: ['Walk-forward, fora da amostra, sensibilidade e bootstrap, sem look-ahead'],
+        montecarlo: ['Monte Carlo e curva de Kelly ligados ao seu diário'], quantlab: ['Walk-forward, fora da amostra, sensibilidade e bootstrap, sem look-ahead'],
         assistente: ['Precisa de chave de API paga (só com sua autorização e limite de gasto)', 'Responde com fonte, data e metodologia; você escolhe o que pode ser enviado'],
         documentos: ['Leitura de balanços e relatórios com cálculo determinístico'], inteligencia: ['Resumo de mercado com dados do próprio terminal'], relatorios: ['Relatórios periódicos do patrimônio e do diário'],
         backups: ['Exportação completa dos seus dados e restauração']
     };
-    const FERRAMENTAS = [ // ferramentas públicas que já existem, para a busca levar até elas (sem duplicar)
-        ['Mercado Hoje', '../index.html'], ['Termômetro da bolsa', '../index.html#termometro'], ['Agenda econômica', '../index.html#ms-agenda'],
-        ['Calculadora de risco (Futuros)', '../futuros.html'], ['Diário de trades (Futuros)', '../futuros.html'], ['Monte Carlo e Kelly (Futuros)', '../futuros.html'],
-        ['Macro & Juros: Copom, Focus, curva DI', '../macro.html'], ['Regimes de risco', '../macro.html#regimes'], ['Ações B3: mapa, fundos donos, insiders', '../acoes.html'],
-        ['Insiders: diretores e controladores', '../insiders/'], ['Simulador de pregão', '../simulador.html'], ['Laboratório e Academia', '../laboratorio.html']
-    ];
-    // enquanto a versão privada não fica pronta, o item abre a ferramenta que já funciona no site público (nova aba)
-    const ATALHOS = {
-        risco: '../futuros.html#risco', montecarlo: '../futuros.html#risco', diario: '../futuros.html#diario',
-        mapa: '../acoes.html#mapa', fluxo: '../acoes.html#fluxo', macro: '../macro.html', regimes: '../macro.html#regimes',
-        cenarios: '../macro.html#educacao', insiders: '../insiders/', premarket: '../index.html'
-    };
+    const FERRAMENTAS = [];
+    const ATALHOS = {};  // sem links para o site público: tudo acontece dentro do terminal
     const MOD = {}; GRUPOS.forEach(g => g.itens.forEach(([id, nome, fase, ok]) => MOD[id] = { id, nome, fase, ok: !!ok, grupo: g }));
 
     /* ---------- portão ---------- */
@@ -176,11 +166,11 @@
     const pub = n => fetch(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     let PUB = {};
     async function carregarPublicos() {
-        const [cot, sin, cal, amp, ins, curva, idx] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice'].map(pub));
+        const [cot, sin, cal, amp, ins, curva, idx, fiip] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos'].map(pub));
         let dia = null;
         const ult = idx && (idx.dias || []).slice(-1)[0];
         if (ult) dia = await pub('dias/' + (ult.data || ult));
-        PUB = { cot, sin, cal, amp, ins, curva, dia };
+        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip };
         frescor();
     }
     function fontes() {
@@ -192,7 +182,8 @@
             ['Termômetro da bolsa (amplitude)', 'B3 (carteira) + Yahoo', P.amp && P.amp.atualizado_em, 60 * 80],
             ['Curva de juros (DI)', 'site Lectnex', P.curva && P.curva.atualizado_em, 60 * 80],
             ['Calendário econômico', 'Leitura do Dia (fontes oficiais)', P.cal && P.cal.atualizado_em, 60 * 30],
-            ['Insiders (diretores e controladores)', 'CVM, dados abertos', P.ins && P.ins.gerado_em, 60 * 24 * 9]
+            ['Insiders (diretores e controladores)', 'CVM, dados abertos', P.ins && P.ins.gerado_em, 60 * 24 * 9],
+            ['Rendimentos anunciados dos FIIs (IFIX)', 'B3 · fundos listados', P.fiip && P.fiip.atualizado_em, 60 * 24 * 4]
         ].map(([nome, origem, quando, maxMin]) => {
             const idade = quando ? (Date.now() - new Date(quando)) / 6e4 : null;
             return { nome, origem, quando, idade, ok: idade != null && idade <= maxMin };
@@ -275,6 +266,48 @@
     }
     // rendimentos de um ativo nos últimos 12 meses (dividendos, JCP e rendimentos de FII), em moeda do ativo
     const prov12m = id => { const lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', BRT); return DB.movs.filter(m => m.ativo_id === id && ['dividendo', 'jcp', 'rendimento'].includes(m.tipo) && m.data >= lim).reduce((a, m) => a + Number(m.valor || 0), 0); };
+
+    // sugestões de rendimentos de FII: cotas que você tinha na data com × valor anunciado por cota (B3)
+    const dBR = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '—';
+    function sugestoesFII() {
+        const fundos = (PUB.fiip && PUB.fiip.fundos) || {}, hoje = new Date().toLocaleDateString('sv-SE', BRT), lim = new Date(Date.now() - 400 * 864e5).toLocaleDateString('sv-SE', BRT);
+        const out = [];
+        DB.ativos.filter(a => a.classe === 'fii').forEach(a => {
+            const evs = fundos[a.codigo.toUpperCase()]; if (!evs) return;
+            const movs = DB.movs.filter(m => m.ativo_id === a.id); if (!movs.length) return;
+            const primeira = movs.reduce((x, m) => m.data < x ? m.data : x, '9999');
+            evs.filter(e => e.com >= lim && e.com >= primeira).forEach(e => {
+                const ja = movs.some(m => ['rendimento', 'dividendo'].includes(m.tipo) && (m.data === e.pag || (m.observacao || '').includes('data com ' + dBR(e.com))));
+                if (ja) return;
+                const p = window.LXCalc.posicoes(movs.filter(m => m.data <= e.com)).get(a.id);
+                if (!p || p.qtd <= 0) return;
+                Object.entries(p.porCarteira).filter(([, q]) => q > 0).forEach(([cid, q]) => out.push({ a, e, cid, cotas: q, total: Math.round(q * e.valor * 100) / 100, futuro: e.pag && e.pag > hoje }));
+            });
+        });
+        return out.sort((x, y) => (y.e.pag || '').localeCompare(x.e.pag || ''));
+    }
+    async function lancarSugestao(sg) {
+        const reg = { carteira_id: sg.cid, ativo_id: sg.a.id, data: sg.e.pag || sg.e.com, tipo: 'rendimento', valor: sg.total,
+            observacao: `B3: R$ ${num(sg.e.valor, 4)}/cota × ${num(sg.cotas, 0)} cotas · data com ${dBR(sg.e.com)}`.slice(0, 300) };
+        const { error } = await sb.from('pro_movimentacoes').insert(reg);
+        if (error && !/duplicate|assinatura/i.test(error.message)) throw error;
+    }
+    function painelSugestoes() {
+        const sg = sugestoesFII(); if (!sg.length) return '';
+        const pagos = sg.filter(x => !x.futuro), fut = sg.filter(x => x.futuro);
+        const linha = (x, i) => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">com ${dBR(x.e.com)}</td><td class="num small">pag. ${dBR(x.e.pag)}</td><td class="r num">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</td><td class="r num pv"><b>${brl(x.total)}</b></td><td class="r">${x.futuro ? '<span class="pill">a receber</span>' : `<button class="btn btn-gold" style="min-height:30px;padding:0 10px" data-sug="${i}">Lançar</button>`}</td></tr>`;
+        return `<div class="panel" style="margin-top:14px;overflow-x:auto;border-color:rgba(212,179,106,.45)"><h2>Rendimentos de FII para conferir <span class="src">B3 · ${dBR((PUB.fiip.atualizado_em || '').slice(0, 10))}</span></h2>
+            <p class="small muted" style="margin:-4px 0 10px">Calculado com as cotas que você tinha na data com, pelo valor por cota anunciado pelo fundo. Confira com o extrato antes de lançar. Fundos fora do IFIX ainda não aparecem aqui.</p>
+            <table><tbody>${sg.map((x, i) => linha(x, i)).join('')}</tbody></table>
+            ${pagos.length > 1 ? `<button class="btn btn-ghost" data-sug-todos style="margin-top:12px">Lançar os ${pagos.length} já pagos</button>` : ''}${fut.length ? `<p class="small muted" style="margin:10px 0 0">"A receber": anunciado, com pagamento futuro. Vira lançamento depois da data de pagamento.</p>` : ''}</div>`;
+    }
+    function ligarSugestoes() {
+        const sg = sugestoesFII();
+        const fim = async () => { await carregarPatrimonio(); render(); };
+        document.querySelectorAll('[data-sug]').forEach(b => b.onclick = async () => { b.disabled = true; try { await lancarSugestao(sg[+b.dataset.sug]); await fim(); } catch (e) { alertar(e.message); b.disabled = false; } });
+        const t = document.querySelector('[data-sug-todos]');
+        if (t) t.onclick = async () => { t.disabled = true; try { for (const x of sg.filter(y => !y.futuro)) await lancarSugestao(x); await fim(); } catch (e) { alertar(e.message); t.disabled = false; } };
+    }
 
     // preço atual em reais (USD convertido pelo dólar do fechamento do site); null = sem cotação
     const precoBRL = id => { const c = DB.cot[id], a = ativoPor(id); if (!c || !c.preco) return null; return a && a.moeda === 'USD' ? (usdbrl() ? c.preco * usdbrl() : null) : c.preco; };
@@ -361,6 +394,7 @@
                 ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${brl(val)}</td><td class="r num pv">${rd ? brl(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
                 <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${brl(tv)}</b></td><td class="r num pv"><b>${tr ? brl(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
                 <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
+            ${painelSugestoes()}
             <p class="small muted" style="margin-top:12px">Rentabilidade no tempo (TWR/XIRR), evolução patrimonial e comparação com CDI, IPCA e Ibovespa entram na próxima etapa desta fase, com as cotações históricas.</p>`;
         },
         ativos() {
@@ -411,6 +445,7 @@
                 ${filtro ? `<p class="note">Filtrando: <b>${esc((ativoPor(filtro) || {}).codigo)}</b> · <a href="#/movimentacoes">ver todas</a></p>` : ''}
                 <p class="small muted">Importar notas e extratos da Toro (PDF/CSV/XLSX) é a próxima etapa desta fase.</p></div>
             </div>
+            ${painelSugestoes()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Lançamentos ${filtro ? '' : '(mais recentes)'}</h2>
             ${lista.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th class="r">Taxas</th><th>Carteira</th><th></th></tr></thead><tbody>
             ${lista.map(m => { const a = ativoPor(m.ativo_id) || {}; const c = DB.carteiras.find(x => x.id === m.carteira_id) || {}; return `<tr><td class="num">${esc(m.data.split('-').reverse().join('/'))}</td><td class="mono">${esc(a.codigo)}</td><td>${esc(TIPOS[m.tipo])}${m.fator ? ` ×${num(m.fator, 2)}` : ''}${m.observacao ? `<div class="muted small">${esc(m.observacao)}</div>` : ''}</td>
@@ -563,25 +598,21 @@
         });
     }
     const alertar = m => { const d = document.createElement('div'); d.className = 'alert'; d.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); };
+    const FASE_NOME = { 2: 'Patrimônio', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
     function emConstrucao(m) {
         const plano = PLANO[m.id] || [];
         return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div>
-        <div class="panel build"><p><span class="fase">FASE ${m.fase}</span><b>Em construção.</b> <span class="muted">Este módulo ainda não funciona e não mostra dado nenhum.</span></p>
-        ${plano.length ? `<p class="muted" style="margin-top:14px">O que ele vai ter:</p><ul>${plano.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+        <div class="panel build"><p><span class="fase">FASE ${m.fase}</span><b>${esc(FASE_NOME[m.fase] || '')}</b> <span class="muted">· aba planejada, entra quando a fase ${m.fase} for feita</span></p>
+        ${plano.length ? `<p class="muted" style="margin-top:14px">O que esta aba vai ter:</p><ul>${plano.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        <p class="small muted" style="margin-top:14px">Ordem do plano: Fase 1 fundação (feita) → Fase 2 patrimônio (em andamento) → 3 research → 4 market intelligence → 5 trader → 6 IA e alertas → 7 validação.</p></div>`;
     }
 
     /* ---------- navegação ---------- */
     function menu() {
         const atual = rota();
-        $('side').innerHTML = GRUPOS.map(g => {
-            const itens = g.itens.filter(([id, , , ok]) => ok || ATALHOS[id]);
-            if (!itens.length) return '';
-            return `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
+        $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
             <button class="grp-h" data-grp="${g.id}" title="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
-            <div class="itens">${itens.map(([id, nome, , ok]) => ok
-                ? `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span></button>`
-                : `<a class="item" href="${ATALHOS[id]}" target="_blank" rel="noopener" title="Abre a ferramenta atual do site; a versão privada chega na Fase ${MOD[id].fase}"><span>${esc(nome)}</span><span class="tag">SITE ↗</span></a>`).join('')}</div></div>`;
-        }).join('');
+            <div class="itens">${g.itens.map(([id, nome, fase, ok]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
     async function render() {
@@ -589,6 +620,7 @@
         const html = paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m);
         $('main').innerHTML = html;
         if (m.id === 'movimentacoes') ligarFormulario();
+        if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
         if (m.id === 'config') {
             $('cf-priv').onchange = e => { PREFS.privacidade = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
@@ -611,7 +643,7 @@
     const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     function buscar(q) {
         const n = norm(q.trim());
-        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : ATALHOS[m.id] ? 'versão do site ↗' : `${m.grupo.nome} · Fase ${m.fase}`, go: () => m.ok ? ir(m.id) : ATALHOS[m.id] ? window.open(ATALHOS[m.id], '_blank', 'noopener') : ir('fases'), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
+        const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : `${m.grupo.nome} · Fase ${m.fase}`, go: () => ir(m.id), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
         const ext = FERRAMENTAS.map(([t, u]) => ({ t, sub: 'site Lectnex ↗', go: () => window.open(u, '_blank', 'noopener'), k: norm(t) }));
         resB = (n ? [...mods, ...ext].filter(x => n.split(/\s+/).every(p => x.k.includes(p))) : mods.filter(x => MOD[Object.keys(MOD).find(k => MOD[k].nome === x.t)].ok).concat(ext.slice(0, 6))).slice(0, 14);
         selB = 0;

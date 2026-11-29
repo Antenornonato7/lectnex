@@ -21,12 +21,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/auth/v1/user')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(user(email || 'x@x.com')) });
             if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
             if (u.includes('/rest/v1/pro_carteiras')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }]) });
-            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL' }]) });
+            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }]) });
             if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
                 { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
                 { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
                 { id: 'm3', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-05', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null },
-                { id: 'm4', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-25', tipo: 'avaliacao', quantidade: null, preco: null, valor: 5040, taxas: 0 }] : []) });
+                { id: 'm4', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-25', tipo: 'avaliacao', quantidade: null, preco: null, valor: 5040, taxas: 0 },
+                { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null }] : []) });
             if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
             return r.fulfill({ contentType: 'application/json', body: '{}' });
         });
@@ -55,8 +56,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             (await p.textContent('#main')).includes('Mercado hoje') ? ok('visão geral com "Mercado hoje"') : erro('visão geral');
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
             await p.fill('#search-q', 'valuation'); const r = await p.textContent('#search-res'); r.includes('Valuation') ? ok('busca acha "Valuation"') : erro('busca: ' + r);
-            await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('Próximas fases') ? ok('módulo futuro leva a "Próximas fases"') : erro('próximas fases');
-            const menuTxt = await p.textContent('#side'); !menuTxt.includes('Valuation') && menuTxt.includes('SITE ↗') ? ok('menu mostra só o que funciona + atalhos do site') : erro('menu: ' + menuTxt.slice(0, 200));
+            await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('O que esta aba vai ter') ? ok('aba futura mostra o plano da aba') : erro('aba futura');
+            const menuTxt = await p.textContent('#side'); menuTxt.includes('Valuation') && menuTxt.includes('Quant Lab') && !menuTxt.includes('SITE') ? ok('menu com todas as abas do plano, sem links para o site') : erro('menu: ' + menuTxt.slice(0, 200));
             await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
             await p.goto(BASE + '/pro/#/fontes'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('Fontes de dados') ? ok('página Fontes de dados') : erro('fontes');
             if (OUT) await p.screenshot({ path: `${OUT}/pro-fontes-1440.png` });
@@ -69,12 +70,12 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
-      const t = await p.textContent('#main'); t.includes('R$ 8.000,00') ? ok('patrimônio: capital investido R$ 8.000,00 (100×30 + 5.000)') : erro('patrimônio: ' + t.slice(0, 300));
+      const t = await p.textContent('#main'); t.includes('R$ 18.000,00') ? ok('patrimônio: capital investido R$ 18.000,00 (100×30 + 5.000 + 100×100)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
-      t.includes('R$ 9.268,00') ? ok('patrimônio usa o valor informado do Tesouro (4.228 + 5.040)') : erro('valor informado: ' + t.slice(0, 200));
+      t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png` });
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
-      await p.click('text=Atualizar valor'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
+      await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
