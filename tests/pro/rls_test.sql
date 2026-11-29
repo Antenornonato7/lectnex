@@ -1,7 +1,7 @@
 -- Teste das regras de segurança do Lectnex PRO num Postgres local que imita o Supabase (auth.uid, auth.jwt, papéis).
 -- Rodado por tests/pro/rls.sh. Qualquer falha aborta com erro.
 \set ON_ERROR_STOP on
-create role anon nologin; create role authenticated nologin;
+create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema auth;
 grant usage on schema auth to anon, authenticated;
 create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
@@ -25,6 +25,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0007_mais_renda_fixa.sql
 \i supabase/migrations/0008_sinais_tradingview.sql
 \i supabase/migrations/0008_sinais_tradingview.sql
+\i supabase/migrations/0009_webhook_permissoes.sql
+\i supabase/migrations/0009_webhook_permissoes.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -164,6 +166,15 @@ update public.pro_webhook_tokens set ativo = false;
 select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens where not ativo', '1', 'dono revoga o token');
 select pg_temp.espera_erro('insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values (''11111111-1111-1111-1111-111111111111'', ''x'', ''ancora'', ''WIN'', ''5'', ''rompimento'', ''compra'', now(), now(), ''{}'')', 'página grava sinal (só a função pode)');
 reset role;
+-- 0009 · a função (service_role) consegue gravar sinal e recusa e ler o token, mas não apaga nem lê falhas
+set role service_role;
+insert into public.pro_webhook_falhas (motivo, ip) values ('teste service_role', '52.89.214.238');
+select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens', '1', 'função lê o token pelo hash');
+update public.pro_webhook_tokens set ultimo_uso = now();
+select pg_temp.espera_erro('update public.pro_webhook_tokens set token_hash = repeat(''ef'', 32)', 'função troca o hash do token');
+select pg_temp.espera_erro('delete from public.pro_sinais', 'função apaga sinais');
+reset role;
+delete from public.pro_webhook_falhas;
 -- a função (service role) grava: simulado pelo superusuário
 insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'ancora', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}');
 insert into public.pro_webhook_falhas (user_id, motivo, ip) values ('11111111-1111-1111-1111-111111111111', 'teste', '52.89.214.238'), (null, 'token desconhecido', '1.2.3.4');
