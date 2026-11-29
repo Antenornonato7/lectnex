@@ -409,8 +409,8 @@
                 ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${brl(val)}</td><td class="r num pv">${rd ? brl(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
                 <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${brl(tv)}</b></td><td class="r num pv"><b>${tr ? brl(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
                 <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
-            ${painelSugestoes()}
-            <p class="small muted" style="margin-top:12px">Rentabilidade no tempo (TWR/XIRR), evolução patrimonial e comparação com CDI, IPCA e Ibovespa entram na próxima etapa desta fase, com as cotações históricas.</p>`;
+            <div id="evo" class="panel" style="margin-top:14px"><h2>Evolução patrimonial</h2><p class="muted small">Carregando o histórico de cotações…</p></div>
+            ${painelSugestoes()}`;
         },
         ativos() {
             const r0 = resumoPat(), fc = new URLSearchParams(location.hash.split('?')[1] || '').get('classe');
@@ -631,6 +631,74 @@
             $('mfa-v').onclick = async () => { const { error: e2 } = await sb.auth.mfa.challengeAndVerify({ factorId: en.id, code: $('mfa-c').value.replace(/\D/g, '') }); if (e2) alertar('Código inválido.'); else montarSeguranca(); };
         };
     }
+    /* ---------- evolução patrimonial (histórico mensal + CDI e IPCA do Banco Central) ---------- */
+    async function carregarHistorico() {
+        if (DB.hist && Date.now() - DB.hist.lido < 30 * 6e4) return DB.hist;
+        const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
+        const simb = [...new Set([...usados.filter(a => COTAVEL.includes(a.classe)).map(a => a.codigo.toUpperCase() + '.SA'), ...usados.filter(a => COTAVEL_US.includes(a.classe)).map(a => a.codigo.toUpperCase()), 'BRL=X'])].slice(0, 40);
+        let hist = {};
+        try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: simb, historico: true } }); hist = (data && data.historico) || {}; } catch (_) { }
+        const ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
+        const dIni = `01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`, bcb = n => fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados?formato=json&dataInicial=${dIni}`).then(r => r.ok ? r.json() : []).catch(() => []);
+        const [cdi, ipca] = await Promise.all([bcb(4391), bcb(433)]);
+        const porMes = l => Object.fromEntries((Array.isArray(l) ? l : []).map(x => [x.data.slice(6, 10) + '-' + x.data.slice(3, 5), Number(x.valor) / 100]));
+        DB.hist = { lido: Date.now(), px: hist, cdi: porMes(cdi), ipca: porMes(ipca) };
+        return DB.hist;
+    }
+    async function montarEvolucao() {
+        const box = $('evo'); if (!box) return;
+        if (!DB.movs.length) { box.innerHTML = '<h2>Evolução patrimonial</h2><p class="muted small">Aparece quando houver movimentações lançadas.</p>'; return; }
+        const H = await carregarHistorico(); if (!$('evo')) return;
+        const ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+        const meses = []; for (let y = +ini.slice(0, 4), mm = +ini.slice(5, 7); ; mm++) { if (mm > 12) { mm = 1; y++; } const k = `${y}-${String(mm).padStart(2, '0')}`; if (k > atual) break; meses.push(k); }
+        while (meses.length > 60) meses.shift();
+        const fxMes = mes => (H.px['BRL=X'] || {})[mes] || usdbrl();
+        const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
+        const precoMes = (id, mes) => {
+            const a = ativoPor(id); if (!a) return null;
+            if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
+            if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
+            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; }
+            return null;
+        };
+        const sm = window.LXCalc.serieMensal(movs, meses, precoMes);
+        if (!sm.length) return;
+        let c = 1, i = 1; const bench = sm.map(x => { c *= 1 + (H.cdi[x.mes] || 0); i *= 1 + (H.ipca[x.mes] || 0); return { cdi: c - 1, ipca: i - 1, temCdi: x.mes in H.cdi }; });
+        const ult = sm[sm.length - 1], W = 720, G = 190;
+        const mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
+        const X = k => sm.length > 1 ? k / (sm.length - 1) * W : W / 2, Y = v => G - v / mx * G;
+        const pts = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.patrimonio).toFixed(1)}`).join(' ');
+        const apt = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.aportesAcum).toFixed(1)}`).join(' ');
+        const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = m => `${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}`;
+        const passo = Math.max(1, Math.ceil(sm.length / 8));
+        const eixo = sm.map((x, k) => k % passo === 0 || k === sm.length - 1 ? `<text x="${X(k).toFixed(1)}" y="${G + 20}" fill="var(--muted)" stroke="none" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">${rot(x.mes)}</text>` : '').join('');
+        const g1 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Patrimônio e aportes por mês">
+            <polygon points="${X(0).toFixed(1)},${G} ${pts} ${X(sm.length - 1).toFixed(1)},${G}" fill="rgba(212,179,106,.18)" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2"/>
+            <polyline points="${apt}" fill="none" stroke="#9299A6" stroke-width="1.5" stroke-dasharray="5 4"/>
+            ${sm.map((x, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(x.patrimonio).toFixed(1)}" r="${sm.length < 3 ? 3 : 6}" stroke="none" fill="${sm.length < 3 ? 'var(--gold)' : 'transparent'}"> <title>${rot(x.mes)}: patrimônio R$ ${num(x.patrimonio, 2)} · aportes acumulados R$ ${num(x.aportesAcum, 2)}</title></circle>`).join('')}
+            <line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="var(--line2)"/>${eixo}</svg>`;
+        const vals = [...sm.map(x => x.acum), ...bench.map(b => b.cdi), ...bench.map(b => b.ipca)], lo = Math.min(0, ...vals), hi = Math.max(0.0001, ...vals);
+        const Y2 = v => G - (v - lo) / (hi - lo) * G, linha = (arr, cor, larg) => `<polyline points="${arr.map((v, k) => `${X(k).toFixed(1)},${Y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${cor}" stroke-width="${larg || 2}"/>`;
+        const g2 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Rentabilidade acumulada contra CDI e IPCA">
+            <line x1="0" x2="${W}" y1="${Y2(0).toFixed(1)}" y2="${Y2(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
+            ${linha(bench.map(b => b.ipca), '#B48CF0')}${linha(bench.map(b => b.cdi), '#5AA9E6')}${linha(sm.map(x => x.acum), 'var(--gold)', 2.5)}${eixo}</svg>`;
+        const leg = (cor, t, tr) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:0;border-top:${tr ? '2px dashed' : '3px solid'} ${cor};display:inline-block"></span>${t}</span>`;
+        const ganho = ult.patrimonio - ult.aportesAcum, bU = bench[bench.length - 1];
+        const faltaBench = bench.some(b => !b.temCdi) ? ' O CDI e o IPCA do mês corrente entram quando o Banco Central divulga.' : '';
+        box.innerHTML = `<h2>Evolução patrimonial <span class="src">${sm.length} ${sm.length === 1 ? 'MÊS' : 'MESES'} · DESDE ${rot(sm[0].mes).toUpperCase()}</span></h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px">
+                <div><div class="muted small">Patrimônio</div><div class="num pv" style="font-weight:700">${brl(ult.patrimonio)}</div></div>
+                <div><div class="muted small">Aportes líquidos</div><div class="num pv" style="font-weight:700">${brl(ult.aportesAcum)}</div></div>
+                <div><div class="muted small">Ganho (patrimônio − aportes)</div><div class="num pv ${cls(ganho)}" style="font-weight:700">${brl(ganho)}</div></div>
+                <div><div class="muted small">Rentabilidade no período</div><div class="num ${cls(ult.acum)}" style="font-weight:700">${pct(ult.acum * 100)}</div></div>
+                <div><div class="muted small">CDI · IPCA no período</div><div class="num" style="font-weight:700">${pct(bU.cdi * 100)} · ${pct(bU.ipca * 100)}</div></div>
+            </div>
+            <div class="grid g2"><div><div style="margin-bottom:6px">${leg('var(--gold)', 'Patrimônio')}${leg('#9299A6', 'Aportes acumulados', 1)}</div><div class="pv">${g1}</div></div>
+                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}</div>${g2}</div></div>
+            <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte</th><th class="r">Proventos</th><th class="r">Rentab. mês</th><th class="r">CDI mês</th><th class="r">Acumulado</th></tr></thead><tbody>
+                ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${brl(x.patrimonio)}</td><td class="r num pv">${x.aporte ? brl(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? brl(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
+            <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;
+    }
     function ligarFormulario() {
         const f = $('mv-form'); if (!f) return;
         const vis = () => {
@@ -736,6 +804,7 @@
         $('main').innerHTML = html;
         if (m.id === 'movimentacoes') ligarFormulario();
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
+        if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         if (m.id === 'renda-fixa') {
             document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { const tr = $('rf-ed-' + b.dataset.rf); tr.hidden = !tr.hidden; });
             document.querySelectorAll('[data-rf-salvar]').forEach(b => b.onclick = async () => {

@@ -29,6 +29,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
                 { id: 'm4', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-25', tipo: 'avaliacao', quantidade: null, preco: null, valor: 5040, taxas: 0 },
                 { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null },
                 { id: 'm6', carteira_id: 'c1', ativo_id: 'a4', data: '2026-09-01', tipo: 'compra', quantidade: 10, preco: 150, taxas: 0, valor: null }] : []) });
+            if (u.includes('/functions/v1/cotacoes') && (r.request().postData() || '').includes('historico')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ historico: { 'PETR4.SA': { '2026-09': 30, '2026-10': 33, '2026-11': 36 }, AAPL: { '2026-09': 150, '2026-10': 160, '2026-11': 200 }, 'BRL=X': { '2026-09': 5.5, '2026-10': 5.5, '2026-11': 5.5 } } }) });
             if (u.includes('/functions/v1/cotacoes')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ cotacoes: { 'BRL=X': { preco: 5.5, var: -1, quando: Date.now() }, AAPL: { preco: 200, var: 1.2, quando: Date.now() } } }) });
             if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
             return r.fulfill({ contentType: 'application/json', body: '{}' });
@@ -71,11 +72,14 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     // 4b. patrimônio com dados (PETR4 tem cotação no arquivo do site; Tesouro entra pelo custo)
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
+      await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
       const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
       t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
-      if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png` });
+      await p.waitForTimeout(1200); const te = await p.textContent('#evo');
+      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') ? ok('evolução patrimonial com CDI e IPCA desde out/26') : erro('evolução: ' + te.slice(0, 300));
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
       await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });

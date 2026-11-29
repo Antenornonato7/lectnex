@@ -44,4 +44,11 @@ igual(totais(posicoes([m('2026-01-10', 'compra', { quantidade: 1, preco: 10000 }
 const pos = posicoes([m('2026-01-10', 'compra', { quantidade: 10, preco: 10 }), Object.assign(m('2026-01-10', 'compra', { quantidade: 1, preco: 500 }), { ativo_id: 'B' })]);
 const t = totais(pos, id => id === 'A' ? 12 : null);
 igual(t.custo, 600, 'capital investido'); igual(t.mercado, 620, 'patrimônio (B sem cotação entra pelo custo)'); igual(t.semCotacao, 1, 'ativos sem cotação contados');
+// série mensal (Dietz modificado)
+{ const { serieMensal } = require('../../pro/calc.js');
+  const sm = serieMensal([m('2026-01-10', 'compra', { quantidade: 100, preco: 10 }), m('2026-03-05', 'compra', { quantidade: 100, preco: 11 }), m('2026-03-20', 'dividendo', { valor: 20 })], ['2026-01', '2026-02', '2026-03'], (id, mes) => ({ '2026-01': 10, '2026-02': 11, '2026-03': 12 })[mes]);
+  igual(sm[0].r, 0, 'mês da compra sem ganho'); igual(Math.round(sm[1].r * 1e6) / 1e6, 0.1, 'fev +10%'); igual(sm[2].patrimonio, 2400, 'patrimônio em mar');
+  igual(sm[2].aportesAcum, 2100, 'aportes acumulados'); igual(Math.round(sm[2].r * 1e4) / 1e4, 0.1333, 'mar com aporte e provento (Dietz)');
+  const usd = serieMensal([Object.assign(m('2026-01-10', 'compra', { quantidade: 1, preco: 100 }), { fx: 5 })], ['2026-01'], () => 500);
+  igual(usd[0].aporte, 500, 'compra em dólar convertida pelo câmbio'); }
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTODOS OS TESTES DE CÁLCULO PASSARAM'); process.exit(falhas ? 1 : 0);
