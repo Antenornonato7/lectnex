@@ -2,7 +2,7 @@
    Tudo salvo só neste navegador (localStorage), sem login. */
 (function () {
     const KEY = 'lectnex-painel-v1', $ = id => document.getElementById(id);
-    const SECOES = [['indicadores', 'Juros e inflação'], ['mapa', 'Mapa da bolsa']];
+    const SECOES = [['indicadores', 'Juros e inflação']];
     const ler = () => Object.assign({ alertaAcoes: false }, window.lxPainel ? window.lxPainel() : { foco: 'ambos', acoes: [], ocultas: [] });
     const salvar = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (_) { } document.dispatchEvent(new CustomEvent('lx:painel', { detail: p })); aplicar(); };
     let mapa = [];

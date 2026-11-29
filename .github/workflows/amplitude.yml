@@ -1,0 +1,28 @@
+# Amplitude das ações do Ibovespa (data/amplitude.json): de hora em hora no pregão.
+name: Termômetro da bolsa
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amplitude
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar
+        run: python3 coletor/amplitude.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/amplitude.json
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "amplitude: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
