@@ -44,7 +44,8 @@ def carteira():
 
 
 def serie(tk):
-    j = get(f'https://query2.finance.yahoo.com/v8/finance/chart/{tk}.SA?interval=1d&range=1y')
+    sym = tk if tk.startswith('^') else tk + '.SA'
+    j = get(f'https://query2.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1y')
     r = j['chart']['result'][0]
     q = r['indicators']['quote'][0]
     barras = []
@@ -145,10 +146,17 @@ def main():
             hist.append({'d': d, 'sobem': m['sobem'], 'caem': m['caem'], 'total': m['total'],
                          'max': len(m['maximas']), 'min': len(m['minimas']),
                          'mm200': round(100 * m['acima_mm200'] / m['com_mm200'], 1) if m['com_mm200'] else None})
+    ibov_var = None
+    try:  # variação do Ibovespa no mesmo dia, para o alerta de amplitude (coletor/alerta_amplitude.py)
+        ib = serie('^BVSP')
+        if len(ib) >= 2 and ib[-1]['d'] == ref:
+            ibov_var = round((ib[-1]['c'] / ib[-2]['c'] - 1) * 100, 2)
+    except Exception as e:
+        print(f'::warning title=Ibovespa::{e}')
     out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'pregao': ref,
            'fonte': 'Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min',
            'carteira_data': cart_data, 'carteira': cods, 'sem_dados': sorted(set(cods) - set(series)),
-           **atual, 'historico': hist,
+           **atual, 'ibov_var': ibov_var, 'historico': hist,
            'nota': 'Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás).'}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"{ref}: {atual['sobem']} sobem, {atual['caem']} caem, {atual['estaveis']} estáveis · "
