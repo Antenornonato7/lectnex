@@ -148,7 +148,7 @@ def pagina(tk, f, d, ordem):
             <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">{cards_html}</div>
             <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
                 <a href="acoes.html?ticker={tk}" class="px-3.5 py-2 bg-lect-teal text-white font-semibold">Cotação, gráfico e opções de {tk} →</a>
-                <a href="laboratorio.html?tab=proventos&amp;ticker={tk}" class="px-3.5 py-2 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal">Simular dividendos</a>
+                <a href="laboratorio.html?tab=proventos&amp;ticker={tk}" class="px-3.5 py-2 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal">Simular dividendos</a>{insider_lnk(tk)}
             </div>
         </div></section>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-5">
@@ -166,6 +166,17 @@ def pagina(tk, f, d, ordem):
             <div class="hidden" data-lx-news="chamada" data-titulo="Receba a leitura do mercado todo dia de manhã."></div>
         </div>
 ''' + foot()
+
+
+def insider_lnk(tk):
+    """Link para insiders/<ticker principal>.html quando a página existe (gerada por scripts/insiders_paginas.py)."""
+    try:
+        alvo = json.load(open('data/insiders.json', encoding='utf-8'))['por_ticker'].get(tk)
+    except Exception:
+        return ''
+    if not alvo or not os.path.exists(f'insiders/{alvo.lower()}.html'):
+        return ''
+    return f'\n                <a href="insiders/{alvo.lower()}.html" class="px-3.5 py-2 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal">Diretores compraram ou venderam?</a>'
 
 
 def cabeca(titulo, desc, canon, ld):
