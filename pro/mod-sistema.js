@@ -150,6 +150,7 @@
     MODS.push({
         id: 'alertas',
         async contar(ctx) { return (await levantar(ctx, true)).filter(a => a.nivel !== 'info').length; },
+        listar(ctx) { return levantar(ctx, false); },
         async html(ctx) {
             const A = await levantar(ctx, true), hist = registrar(ctx, A), AP = Array.isArray(ctx.PREFS.alertasPreco) ? ctx.PREFS.alertasPreco : [], q = ctx.cache.precosAlerta || {};
             if (ctx.contarAlertas) ctx.contarAlertas();

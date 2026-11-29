@@ -68,7 +68,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ov > 0 ? erro(`${largura}px vaza ${ov}px`) : ok(`${largura}px sem rolagem lateral`);
         if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
         if (largura === 1440) {
-            (await p.textContent('#main')).includes('Mercado hoje') ? ok('visão geral com "Mercado hoje"') : erro('visão geral');
+            (await p.textContent('#main')).includes('Mercado') ? ok('visão geral com o bloco Mercado') : erro('visão geral');
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
             await p.fill('#search-q', 'assistente'); const r = await p.textContent('#search-res'); r.includes('Assistente financeiro') ? ok('busca acha "Assistente financeiro"') : erro('busca: ' + r);
             await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('O que esta aba vai ter') ? ok('aba futura mostra o plano da aba') : erro('aba futura');
@@ -116,9 +116,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.click('[data-fv-del="AAPL"]'); await p.waitForTimeout(300); (await p.textContent('#fv-tab')).includes('AAPL') ? erro('remover favorito') : ok('tirar da lista remove o ativo');
       // Visão geral com dados reais e botões ativos
       await p.goto(BASE + '/pro/#/visao'); await p.waitForTimeout(1500);
-      { const tx = await p.textContent('#main'); tx.includes('Principais posições') && tx.includes('PETR4') && !tx.includes('Fase 2') ? ok('Visão geral com posições reais (sem "Fase 2")') : erro('visão: ' + tx.slice(0, 300)); }
+      { const tx = await p.textContent('#main'); tx.includes('Posições') && tx.includes('PETR4') && tx.includes('Seu dia de trader') && tx.includes('Próximo evento') && !tx.includes('Fase 2') ? ok('Visão geral "Mesa": posições, dia de trader e agenda reais') : erro('visão: ' + tx.slice(0, 300)); }
       await p.click('[data-vper="1A"]'); await p.waitForTimeout(1200); await p.click('[data-vmoe="USD"]'); await p.waitForTimeout(1200);
-      { const tx = await p.textContent('#main'); tx.includes('Rentabilidade (1A)') && tx.includes('US$') && tx.includes('Sua carteira') && tx.includes('CDI') ? ok('botões de período (1A) e moeda (USD) funcionam; performance vs. benchmarks') : erro('botões visão: ' + tx.slice(0, 400)); }
+      { const tx = await p.textContent('#main'); tx.includes('No período') && tx.includes('US$') && tx.includes('Desempenho em 12 meses') && tx.includes('CDI') && (await p.$('#vs-graf svg')) ? ok('botões de período (1A) e moeda (USD) funcionam; gráfico e desempenho de 12 meses') : erro('botões visão: ' + tx.slice(0, 400)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-1440.png`, fullPage: true });
       await p.click('[data-vmoe="BRL"]'); await p.waitForTimeout(500);
       // Trader PRO
