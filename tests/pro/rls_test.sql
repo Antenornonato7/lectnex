@@ -23,6 +23,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0006_diario.sql
 \i supabase/migrations/0007_mais_renda_fixa.sql
 \i supabase/migrations/0007_mais_renda_fixa.sql
+\i supabase/migrations/0008_sinais_tradingview.sql
+\i supabase/migrations/0008_sinais_tradingview.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -151,5 +153,32 @@ select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multipli
 reset role;
 set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
 select pg_temp.espera_erro('select count(*) from public.pro_trades', 'anônimo lê o diário');
+reset role;
+-- 0008 · webhook do TradingView: tokens (só hash), sinais e falhas
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+insert into public.pro_webhook_tokens (token_hash, final) values (repeat('ab', 32), 'zz9k');
+select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens', '1', 'dono cria token do webhook');
+select pg_temp.espera_erro('insert into public.pro_webhook_tokens (token_hash, final) values (''nao-e-hash'', ''abcd'')', 'token sem formato de hash');
+select pg_temp.espera_erro('update public.pro_webhook_tokens set token_hash = repeat(''cd'', 32)', 'dono troca o hash do token');
+update public.pro_webhook_tokens set ativo = false;
+select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens where not ativo', '1', 'dono revoga o token');
+select pg_temp.espera_erro('insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values (''11111111-1111-1111-1111-111111111111'', ''x'', ''ancora'', ''WIN'', ''5'', ''rompimento'', ''compra'', now(), now(), ''{}'')', 'página grava sinal (só a função pode)');
+reset role;
+-- a função (service role) grava: simulado pelo superusuário
+insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'ancora', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}');
+insert into public.pro_webhook_falhas (user_id, motivo, ip) values ('11111111-1111-1111-1111-111111111111', 'teste', '52.89.214.238'), (null, 'token desconhecido', '1.2.3.4');
+do $$ begin insert into public.pro_sinais (user_id, evento_id, indicador, ticker, timeframe, tipo, direcao, barra_em, enviado_em, bruto) values ('11111111-1111-1111-1111-111111111111', 'e1', 'ancora', 'WINZ26', '5', 'rompimento', 'compra', now(), now(), '{}'); raise exception 'FALHOU: sinal duplicado entrou'; exception when unique_violation then raise notice 'ok: sinal duplicado recusado (dedupe)'; end $$;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_sinais', '1', 'dono lê os próprios sinais');
+select pg_temp.espera('select count(*)::text from public.pro_webhook_falhas', '1', 'dono vê só as próprias falhas');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_sinais', '0', 'intruso vê sinais do dono');
+select pg_temp.espera('select count(*)::text from public.pro_webhook_tokens', '0', 'intruso vê tokens do dono');
+select pg_temp.espera('select count(*)::text from public.pro_webhook_falhas', '0', 'intruso vê falhas');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.pro_sinais', 'anônimo lê sinais');
+select pg_temp.espera_erro('select count(*) from public.pro_webhook_tokens', 'anônimo lê tokens');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

@@ -58,6 +58,16 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       await p.tap('#mais-body [data-go="patrimonio"]'); await p.clock.runFor(1500); (await p.evaluate(() => location.hash)) === '#/patrimonio' && !(await p.isVisible('#mais')) ? ok('Mais → Patrimônio navega e fecha') : erro('Mais → navegação');
       await p.tap('#privacy-btn'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('modo privacidade no celular') : erro('privacidade');
       await ctx.close(); }
+    // Fase 3: Indicadores Lectnex (webhook do TradingView)
+    { const { ctx, p, errs } = await abrir(1440, 900, 'sinais');
+      const t = await p.textContent('#main'); t.includes('Conexão com o TradingView') && t.includes('LECTNEX ÂNCORA PRO') && t.includes('rompimento') ? ok('Indicadores Lectnex: conexão, indicadores e histórico') : erro('sinais: ' + t.slice(0, 200));
+      await p.click('#sg-gerar'); await p.clock.runFor(1500); await p.waitForSelector('#sg-url', { timeout: 5000 }).catch(() => { });
+      const u = await p.textContent('#sg-url').catch(() => ''); /functions\/v1\/tradingview\?t=[A-Za-z0-9_-]{43}$/.test(u.trim()) ? ok('gera endereço do webhook com token de 256 bits (mostrado uma vez)') : erro('endereço: ' + u);
+      await p.selectOption('#sg-ind', 'smc'); (await p.textContent('#sg-json')).includes('"indicador":"smc"') ? ok('modelo de mensagem JSON por indicador') : erro('modelo JSON');
+      errs.length ? erro('sinais erros: ' + errs.join('|').slice(0, 200)) : ok('sinais sem erros');
+      if (OUT) await p.screenshot({ path: `${OUT}/sinais-1440.png`, fullPage: true });
+      await ctx.close(); }
+    { const { ctx, p } = await abrir(390, 844, 'sinais'); const v = await vazaX(p); v > 0 ? erro('sinais 390 vaza ' + v) : ok('sinais 390 sem rolagem lateral'); if (OUT) await p.screenshot({ path: `${OUT}/sinais-390.png`, fullPage: true }); await ctx.close(); }
     // PWA: manifesto e service worker
     { const { ctx, p } = await abrir(1440, 900, 'visao');
       const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json())); man.display === 'standalone' && man.scope === '/pro/' && man.icons.length >= 3 ? ok('manifesto: standalone, escopo /pro/, ícones') : erro('manifesto');

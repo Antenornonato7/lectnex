@@ -44,7 +44,7 @@ function historicoDemo(syms, anos) {
     return out;
 }
 async function instalar(ctx, p, { email = 'dono@gmail.com', agoraMs = Date.now(), prefs = {} } = {}) {
-    const trades = tradesDemo();
+    const trades = tradesDemo(), TOKENS = [];
     await p.route('https://brapi.dev/**', r => r.abort());
     await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
     await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
@@ -59,6 +59,9 @@ async function instalar(ctx, p, { email = 'dono@gmail.com', agoraMs = Date.now()
         if (u.includes('/rest/v1/pro_ativos')) return J([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a3', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }]);
         if (u.includes('/rest/v1/pro_movimentacoes')) return J([{ id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 300, preco: 36, taxas: 0, valor: null }, { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 158, taxas: 0, valor: null }]);
         if (u.includes('/rest/v1/pro_trades')) return r.request().method() === 'GET' ? J(trades) : r.fulfill({ status: 201, contentType: 'application/json', body: '[]' });
+        if (u.includes('/rest/v1/pro_webhook_tokens')) return r.request().method() === 'GET' ? J(TOKENS) : (TOKENS.push({ id: 'k' + TOKENS.length, nome: 'TradingView', final: 'x9Qa', ativo: true, criado_em: new Date(agoraMs).toISOString(), ultimo_uso: null }), r.fulfill({ status: 201, body: '' }));
+        if (u.includes('/rest/v1/pro_sinais')) return J([{ id: 's1', indicador: 'ancora', ticker: 'BMFBOVESPA:WINZ2026', contrato: 'WINZ26', timeframe: '5', tipo: 'rompimento', direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, recebido_em: new Date(agoraMs - 6e5).toISOString() }]);
+        if (u.includes('/rest/v1/pro_webhook_falhas')) return J([]);
         if (u.includes('/rest/v1/pro_acessos')) return J([{ quando: new Date(agoraMs).toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]);
         if (u.includes('/functions/v1/cotacoes')) {
             const b = JSON.parse(corpo || '{}'), syms = b.simbolos || [];

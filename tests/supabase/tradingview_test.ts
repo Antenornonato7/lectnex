@@ -1,0 +1,31 @@
+// Testes da função "tradingview" (webhook). Uso: deno test tests/supabase/tradingview_test.ts
+(globalThis as Record<string, unknown>).__LX_TESTE__ = true;
+const { tratar, validar, sha256, minutosTf } = await import('../../supabase/functions/tradingview/index.ts');
+const ok = (c: boolean, m: string) => { if (!c) throw new Error(m); };
+const AGORA = new Date('2026-11-30T13:30:00Z'), TOKEN = 'a'.repeat(40), IP = '52.89.214.238';
+function cenario() {
+    const sinais: Record<string, unknown>[] = [], falhas: string[] = [];
+    let hashOk = '';
+    const d = {
+        agora: () => AGORA,
+        acharToken: async (h: string) => h === hashOk ? { id: 'tk1', user_id: 'u1' } : null,
+        contarUltimoMinuto: async () => sinais.length,
+        inserir: async (row: Record<string, unknown>) => { if (sinais.some((s) => s.evento_id === row.evento_id)) return 'duplicado' as const; sinais.push(row); return 'ok' as const; },
+        falha: async (m: string) => { falhas.push(m); }, usou: async () => { }
+    };
+    return { d, sinais, falhas, pronto: async () => { hashOk = await sha256(TOKEN); } };
+}
+const corpo = (o: Record<string, unknown> = {}) => JSON.stringify(Object.assign({ id: 'WINZ26-5-1764509100-ancora-rompimento', indicador: 'ancora', versao: '3.0', ticker: 'WINZ2026', contrato: 'WINZ26', timeframe: '5', tipo: 'rompimento', direcao: 'buy', preco: 128450, stop: 128300, alvo: 128750, barra_em: '2026-11-30T13:25:00Z', enviado_em: '2026-11-30T13:29:58Z', confirmado: true }, o));
+const req = (b: string, o: { ip?: string; t?: string; m?: string } = {}) => new Request(`https://x.supabase.co/functions/v1/tradingview?t=${o.t ?? TOKEN}`, { method: o.m ?? 'POST', body: o.m === 'GET' ? undefined : b, headers: { 'x-forwarded-for': `${o.ip ?? IP}, 10.0.0.1`, 'content-type': 'application/json' } });
+
+Deno.test('alerta válido é gravado e normalizado', async () => { const c = cenario(); await c.pronto(); const r = await tratar(req(corpo()), c.d); ok(r.status === 200, 'status ' + r.status); ok(c.sinais.length === 1 && c.sinais[0].direcao === 'compra' && c.sinais[0].ticker === 'WINZ2026' && c.sinais[0].atrasado === false && c.sinais[0].user_id === 'u1', JSON.stringify(c.sinais[0])); });
+Deno.test('mesmo id não entra duas vezes (dedupe)', async () => { const c = cenario(); await c.pronto(); await tratar(req(corpo()), c.d); const r = await tratar(req(corpo()), c.d); ok(r.status === 200 && (await r.json()).duplicado === true && c.sinais.length === 1, 'dedupe'); });
+Deno.test('IP fora do TradingView é recusado', async () => { const c = cenario(); await c.pronto(); const r = await tratar(req(corpo(), { ip: '1.2.3.4' }), c.d); ok(r.status === 403 && c.sinais.length === 0 && c.falhas[0].includes('IPs'), 'ip'); });
+Deno.test('token errado ou ausente é recusado', async () => { const c = cenario(); await c.pronto(); ok((await tratar(req(corpo(), { t: 'b'.repeat(40) }), c.d)).status === 401, 'token errado'); ok((await tratar(req(corpo(), { t: '' }), c.d)).status === 401, 'sem token'); ok(c.sinais.length === 0, 'gravou'); });
+Deno.test('só POST', async () => { const c = cenario(); await c.pronto(); ok((await tratar(req('', { m: 'GET' }), c.d)).status === 405, 'get'); });
+Deno.test('replay: enviado há mais de 5 min é recusado', async () => { const c = cenario(); await c.pronto(); const r = await tratar(req(corpo({ enviado_em: '2026-11-30T13:20:00Z' })), c.d); ok(r.status === 422 && c.falhas[0].includes('replay'), 'replay'); });
+Deno.test('barra antiga é gravada como atrasada', async () => { const c = cenario(); await c.pronto(); await tratar(req(corpo({ id: 'x2', barra_em: '2026-11-30T13:05:00Z' })), c.d); ok(c.sinais[0].atrasado === true, 'atrasado'); });
+Deno.test('limite de 30 por minuto', async () => { const c = cenario(); await c.pronto(); for (let i = 0; i < 30; i++) await tratar(req(corpo({ id: 'e' + i })), c.d); const r = await tratar(req(corpo({ id: 'e31' })), c.d); ok(r.status === 429 && c.sinais.length === 30, 'limite ' + r.status); });
+Deno.test('corpo não-JSON, grande ou com campo de senha é recusado', async () => { const c = cenario(); await c.pronto(); ok((await tratar(req('LONG WIN agora'), c.d)).status === 400, 'texto'); ok((await tratar(req(corpo({ nota: 'x'.repeat(5000) })), c.d)).status === 413, 'grande'); ok((await tratar(req(corpo({ password: '123' })), c.d)).status === 422, 'senha'); ok(c.sinais.length === 0, 'gravou'); });
+Deno.test('validação de campos', () => { ok(!validar({ indicador: 'x' }, AGORA).ok, 'indicador'); ok(!validar(JSON.parse(corpo({ direcao: 'talvez' })), AGORA).ok, 'direcao'); ok(!validar(JSON.parse(corpo({ preco: 'abc' })), AGORA).ok, 'preco'); const v = validar(JSON.parse(corpo({ confirmado: 'false', barra_em: 1796045100 })), AGORA); ok(v.ok && !v.sinal.confirmado && v.sinal.barra_em === '2026-11-30T13:25:00.000Z', 'normaliza'); });
+Deno.test('timeframes', () => { ok(minutosTf('5') === 5 && minutosTf('1h') === 60 && minutosTf('1D') === 1440 && minutosTf('abc') === null, 'tf'); });
