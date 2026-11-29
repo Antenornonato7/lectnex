@@ -12,6 +12,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
         const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
+        await p.route('https://brapi.dev/**', r => r.abort());
+        await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
+        await p.route('**/data/fundamentos/*.json', r => { const fs = require('fs'), n = r.request().url().split('/').pop().split('?')[0], f = __dirname + '/fixtures/' + n;
+        if (n === 'fiis.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-11-29', fiis: [{ tk: 'BTLG11', nome: 'Btg Pactual Logística', segmento: 'Logística', preco: 100, vpa: 98, pvp: 1.02, dy12: 0.0972, rend12: 9.72, vacancia: 2.1, liq: 9e6, cotistas: 300000, pl: 4e9, taxa_adm_mes: 0.07 }, { tk: 'HGLG11', nome: 'Cshg Logística', segmento: 'Logística', preco: 160, vpa: 160, pvp: 1, dy12: 0.085, rend12: 13.6, vacancia: 4, liq: 1e7, cotistas: 400000, pl: 6e9 }] }) });
+        return fs.existsSync(f) ? r.fulfill({ contentType: 'application/json', body: fs.readFileSync(f, 'utf8') }) : r.fulfill({ status: 404, body: '' }); });
+        await p.route('https://olinda.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ Indicador: 'IPCA', Data: '2026-11-21', DataReferencia: '2026', Mediana: 4.3 }] }) }));
+        await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
         await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
         await p.route('**/pro/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: config ? "window.LX_PRO_CONFIG={supabaseUrl:'https://teste.supabase.co',supabaseKey:'chave-publica-de-teste'};" : "window.LX_PRO_CONFIG={supabaseUrl:'',supabaseKey:''};" }));
         await p.route('https://teste.supabase.co/**', async r => {
@@ -76,19 +83,12 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     }
     // 4b. patrimônio com dados (PETR4 tem cotação no arquivo do site; Tesouro entra pelo custo)
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
-      await p.route('https://brapi.dev/**', r => r.abort());
-      await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
-      await p.route('**/data/fundamentos/*.json', r => { const fs = require('fs'), n = r.request().url().split('/').pop().split('?')[0], f = __dirname + '/fixtures/' + n;
-          if (n === 'fiis.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-11-29', fiis: [{ tk: 'BTLG11', nome: 'Btg Pactual Logística', segmento: 'Logística', preco: 100, vpa: 98, pvp: 1.02, dy12: 0.0972, rend12: 9.72, vacancia: 2.1, liq: 9e6, cotistas: 300000, pl: 4e9, taxa_adm_mes: 0.07 }, { tk: 'HGLG11', nome: 'Cshg Logística', segmento: 'Logística', preco: 160, vpa: 160, pvp: 1, dy12: 0.085, rend12: 13.6, vacancia: 4, liq: 1e7, cotistas: 400000, pl: 6e9 }] }) });
-          return fs.existsSync(f) ? r.fulfill({ contentType: 'application/json', body: fs.readFileSync(f, 'utf8') }) : r.fulfill({ status: 404, body: '' }); });
-      await p.route('https://olinda.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ Indicador: 'IPCA', Data: '2026-11-21', DataReferencia: '2026', Mediana: 4.3 }] }) }));
-      await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
       const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
       t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       await p.waitForTimeout(1200); const te = await p.textContent('#evo');
-      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.slice(0, 300));
+      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.replace(/\s+/g, ' ').slice(0, 900));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });
       await p.click('#evo-per [data-per="ano"]'); await p.waitForTimeout(400);
       { const tx = await p.textContent('#evo'); const on = await p.textContent('#evo-per .on'); on.includes('2026') && tx.includes('MESES · DESDE') ? ok('filtro de período troca a janela (' + on.trim() + ')') : erro('filtro de período: ' + on); }
@@ -114,6 +114,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         tx.includes('AAPL') && tx.includes('US$ 200,00') && tx.includes('PETR4') && tx.includes('na carteira') && nota === 'comprar abaixo de 180' ? ok('Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)') : erro('favoritos: ' + tx.replace(/\s+/g, ' ').slice(0, 700)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-fav-1440.png`, fullPage: true });
       await p.click('[data-fv-del="AAPL"]'); await p.waitForTimeout(300); (await p.textContent('#fv-tab')).includes('AAPL') ? erro('remover favorito') : ok('tirar da lista remove o ativo');
+      // Visão geral com dados reais e botões ativos
+      await p.goto(BASE + '/pro/#/visao'); await p.waitForTimeout(1500);
+      { const tx = await p.textContent('#main'); tx.includes('Principais posições') && tx.includes('PETR4') && !tx.includes('Fase 2') ? ok('Visão geral com posições reais (sem "Fase 2")') : erro('visão: ' + tx.slice(0, 300)); }
+      await p.click('[data-vper="1A"]'); await p.waitForTimeout(1200); await p.click('[data-vmoe="USD"]'); await p.waitForTimeout(1200);
+      { const tx = await p.textContent('#main'); tx.includes('Rentabilidade (1A)') && tx.includes('US$') && tx.includes('Sua carteira') && tx.includes('CDI') ? ok('botões de período (1A) e moeda (USD) funcionam; performance vs. benchmarks') : erro('botões visão: ' + tx.slice(0, 400)); }
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-1440.png`, fullPage: true });
+      await p.click('[data-vmoe="BRL"]'); await p.waitForTimeout(500);
       // Trader PRO
       await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(900);
       { const tx = await p.textContent('#main'); tx.includes('Resultado líquido') && tx.includes('Âncora') && tx.includes('Nova operação') ? ok('Diário: indicadores, operações e formulário') : erro('diário: ' + tx.slice(0, 300)); }
