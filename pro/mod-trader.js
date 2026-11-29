@@ -82,7 +82,8 @@
             const aviso = r.dia && resHoje <= -Math.abs(r.dia) ? `<div class="alert" style="margin-bottom:14px"><b>Limite de perda do dia atingido</b> (${ctx.brl(resHoje)} de ${ctx.brl(-Math.abs(r.dia))}). Sua regra diz para parar por hoje.</div>`
                 : r.maxOps && hojeL.length >= r.maxOps ? `<div class="alert" style="margin-bottom:14px"><b>Máximo de ${r.maxOps} operações no dia atingido.</b></div>` : '';
             const nomeMes = k => k === 'tudo' ? 'Tudo' : new Date(k + '-15').toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('. de ', '/').replace('.', '');
-            return `${cab('Diário operacional')}${aviso}
+            const pend = window.LXPRO_LECTNEX ? await window.LXPRO_LECTNEX.pendentesHTML(ctx).catch(() => '') : '';
+            return `${cab('Diário operacional')}${aviso}${pend}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Resultado líquido', `<span class="pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</span>`, `${mes === 'tudo' ? 'todo o diário' : nomeMes(mes)} · custos ${ctx.brl(m.custos)}`)}
                 ${kpi(ctx, 'Operações', m.n, `${dias} dia(s) operado(s)`)}
@@ -147,13 +148,24 @@
                     custos: n('td-c') || 0, hora_entrada: $('td-he').value || null, hora_saida: $('td-hs').value || null, estrategia: $('td-est').value.trim() || null, regras_ok: $('td-ok').checked, nota: $('td-n').value.trim() || null };
                 if (!reg.multiplicador || !reg.contratos || reg.entrada == null || reg.saida == null) return msg('<div class="alert">Preencha contratos, entrada, saída e R$ por ponto.</div>');
                 const ed = f.dataset.edit;
+                if (!ed && f.dataset.sinal) reg.sinal_id = f.dataset.sinal;   // Diário automático: liga a operação à entrada do LECTNEX
                 const { error } = ed ? await ctx.sb.from('pro_trades').update(reg).eq('id', ed) : await ctx.sb.from('pro_trades').insert(reg);
                 if (error) return msg(`<div class="alert">${ctx.esc(error.message)}</div>`);
                 if (reg.custos) { ctx.PREFS.custoPadrao = reg.custos; ctx.salvarPrefs(); }
                 await trades(ctx, true); ctx.cache.diarioMes = reg.data.slice(0, 7); await ctx.render();
                 setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${ed ? 'Operação alterada' : 'Operação gravada'}.</div>`; }, 50);
             };
-            $('td-cancel').onclick = () => ctx.render();
+            $('td-cancel').onclick = () => { delete ctx.cache.prefillSinal; ctx.render(); };
+            if (window.LXPRO_LECTNEX) window.LXPRO_LECTNEX.ligarPendentes(ctx);
+            // veio de "Operei" numa entrada do LECTNEX: formulário já preenchido, só falta a saída real
+            const pf = ctx.cache.prefillSinal; if (pf) {
+                delete ctx.cache.prefillSinal;
+                const put = (id, v) => { if (v != null && $(id)) $(id).value = v; };
+                put('td-data', pf.data); put('td-ativo', 'WIN'); put('td-mult', 0.2); put('td-dir', pf.direcao); put('td-e', pf.entrada); put('td-st', pf.stop); put('td-al', pf.alvo); put('td-he', pf.hora); put('td-est', pf.estrategia); if (pf.contratos) put('td-q', pf.contratos);
+                ativoVis(); dirVis(); prev(); f.dataset.sinal = pf.id; $('td-tit').textContent = 'Confirmar operação do LECTNEX'; $('td-cancel').hidden = false;
+                $('td-msg').innerHTML = '<div class="note">Entrada, stop, alvo e estratégia vieram do LECTNEX 3.6. Ajuste a entrada real, preencha a <b>saída</b> e grave.</div>';
+                setTimeout(() => { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('td-s').focus(); }, 200);
+            }
             document.querySelectorAll('[data-td-mes]').forEach(b => b.onclick = () => { ctx.cache.diarioMes = b.dataset.tdMes; ctx.render(); });
             document.querySelectorAll('[data-td-ed]').forEach(b => b.onclick = () => {
                 const t = ctx.cache.trades.find(x => x.id === b.dataset.tdEd); if (!t) return;

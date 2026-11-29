@@ -57,7 +57,7 @@
             ['market', 'Market Overview', 4], ['premarket', 'Pre-Market Intelligence', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
-            ['desk', 'Visão operacional', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
+            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
@@ -71,6 +71,7 @@
     ];
     // o que cada módulo vai ter (do documento do projeto) e o que do site atual será reaproveitado
     const PLANO = {
+        lectnex: ['Painel LECTNEX 3.6 ao vivo, níveis da Âncora, 4H, viés, saúde do setup, entradas para confirmar, diário automático'],
         sinais: ['LECTNEX PRO 3.6, webhook do TradingView, alertas SMC A+ A++, Âncora 4H, Barra Elefante, dia encerrado, histórico de sinais, recusas, aviso no celular'],
         market: ['Cards com sparklines, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Heatmap Brasil, Matriz de correlação, Agenda Macro e leitura de mercado'],
         desk: ['Resultado do dia e do mês, taxa de acerto, profit factor, drawdown, curva de capital, status operacional, Trading Score, calendário de resultados, performance por estratégia e por horário, trades recentes'],

@@ -29,6 +29,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0009_webhook_permissoes.sql
 \i supabase/migrations/0010_indicador_lectnex.sql
 \i supabase/migrations/0010_indicador_lectnex.sql
+\i supabase/migrations/0011_painel_lectnex.sql
+\i supabase/migrations/0011_painel_lectnex.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -193,5 +195,19 @@ reset role;
 set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
 select pg_temp.espera_erro('select count(*) from public.pro_sinais', 'anônimo lê sinais');
 select pg_temp.espera_erro('select count(*) from public.pro_webhook_tokens', 'anônimo lê tokens');
+reset role;
+-- 0011 · estados do painel e diário ligado ao sinal
+set role service_role;
+insert into public.pro_lectnex_estados (user_id, evento_id, barra_em, dados) values ('11111111-1111-1111-1111-111111111111', 'est1', now(), '{"lado":0}');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_lectnex_estados', '1', 'dono lê o estado do painel');
+select pg_temp.espera_erro('insert into public.pro_lectnex_estados (user_id, evento_id, barra_em, dados) values (''11111111-1111-1111-1111-111111111111'', ''x'', now(), ''{}'')', 'página grava estado (só a função pode)');
+insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida, stop, sinal_id) select '2026-11-30', 'WIN', 0.2, 'compra', 1, 128450, 128750, 128300, id from public.pro_sinais limit 1;
+select pg_temp.espera('select count(*)::text from public.pro_trades where sinal_id is not null', '1', 'dono confirma operação ligada ao sinal');
+select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida, sinal_id) select ''2026-11-30'', ''WIN'', 0.2, ''compra'', 1, 1, 1, id from public.pro_sinais limit 1', 'mesmo sinal confirmado duas vezes');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_lectnex_estados', '0', 'intruso vê o painel do dono');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

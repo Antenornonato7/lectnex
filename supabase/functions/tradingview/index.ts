@@ -88,6 +88,8 @@ export type Deps = {
     tokenAtivo?: (userId: string) => Promise<{ id: string } | null>;
     testesUltimoMinuto?: (userId: string) => Promise<number>;
     pushTeste?: (row: Sinal & { user_id: string }) => Promise<string>;
+    // estado do painel (tipo "estado", 3.6.2): vai para pro_lectnex_estados, sem aviso no celular
+    inserirEstado?: (row: { user_id: string; evento_id: string; barra_em: string; dados: Record<string, unknown> }) => Promise<void>;
 };
 const ORIGENS = ['https://lectnex.com.br', 'https://www.lectnex.com.br'];
 export const corsDe = (o: string | null) => ({ 'Access-Control-Allow-Origin': o && ORIGENS.includes(o) ? o : ORIGENS[0], 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Vary': 'Origin' });
@@ -127,6 +129,11 @@ export async function tratar(req: Request, d: Deps): Promise<Response> {
     let corpo: unknown; try { corpo = JSON.parse(bruto); } catch (_) { await d.falha('mensagem não é JSON (configure a mensagem do alerta como JSON)', ip, tok.user_id); return r(400, { erro: 'JSON inválido' }); }
     const v = validar(corpo, d.agora());
     if (!v.ok) { await d.falha(v.motivo, ip, tok.user_id); return r(422, { erro: v.motivo }); }
+    if (v.sinal.tipo === 'estado') {
+        if (d.inserirEstado) await d.inserirEstado({ user_id: tok.user_id, evento_id: v.sinal.evento_id, barra_em: v.sinal.barra_em, dados: v.sinal.bruto });
+        await d.usou(tok.id);
+        return r(200, { ok: true, estado: true });
+    }
     const res = await d.inserir(Object.assign({}, v.sinal, { user_id: tok.user_id, token_id: tok.id }));
     await d.usou(tok.id);
     if (res === 'ok' && d.avisar) { const p = d.avisar(Object.assign({}, v.sinal, { user_id: tok.user_id })).catch(() => { }); if (d.depois) d.depois(p); else await p; }
@@ -169,6 +176,10 @@ function depsSupabase(): Deps {
         tokenAtivo: async (userId) => { const { data } = await sb.from('pro_webhook_tokens').select('id').eq('user_id', userId).eq('ativo', true).limit(1).maybeSingle(); return data ?? null; },
         testesUltimoMinuto: async (userId) => { const { count } = await sb.from('pro_sinais').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('tipo', 'teste').gte('recebido_em', new Date(Date.now() - 60e3).toISOString()); return count ?? 0; },
         pushTeste: (row) => enviarPush(row),
+        inserirEstado: async (row) => {
+            const { error } = await sb.from('pro_lectnex_estados').insert(row); if (error && error.code !== '23505') throw error;
+            if (Math.random() < 0.05) await sb.from('pro_lectnex_estados').delete().eq('user_id', row.user_id).lt('barra_em', new Date(Date.now() - 5 * 864e5).toISOString());
+        },
         depois: (p) => { const er = (globalThis as Record<string, unknown>).EdgeRuntime as { waitUntil?: (p: Promise<unknown>) => void } | undefined; if (er && er.waitUntil) er.waitUntil(p); }
     };
 }

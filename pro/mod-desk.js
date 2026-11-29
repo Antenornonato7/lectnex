@@ -363,7 +363,9 @@
             if (eks.length > 1) impl.push(`Estratégias com melhor resultado: ${eks.filter(e => soma(ge[e].map(t => t.liq)) > 0).slice(0, 2).map(e => ctx.esc(e)).join(' e ') || '—'}`);
             if (!R.capital || !R.dia) impl.push('Configurar capital e limite diário em Gestão de risco para o status e o drawdown em %');
             const per = ctx.cache.deskPer || (D.length > 1 ? 'hoje' : '1m');
+            const faixaLx = window.LXPRO_LECTNEX ? await window.LXPRO_LECTNEX.faixa(ctx).catch(() => '') : '';
             return `<div class="d-grid d-td">
+                ${faixaLx}
                 ${kpis}
                 <div class="d-card d-limite o-limite so-cel-g">${limite}</div>
                 <section class="panel d-curva o-curva">${titulo(IC.tendencia, 'Curva de Capital', `Evolução do resultado${cap ? ' (base 100 do capital)' : ' acumulado em R$'} · ${ctx.esc((L[L.length - 1] || {}).ativo || 'Mini-Índice (WIN)')}`, `<div class="seg d-per">${[['hoje', 'Hoje'], ['5d', '5D'], ['1m', '1M'], ['ytd', 'YTD'], ['tudo', 'Tudo']].map(([kk, t]) => `<button type="button" data-dper="${kk}" class="${per === kk ? 'on' : ''}">${t}</button>`).join('')}</div>`)}
