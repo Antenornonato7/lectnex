@@ -3,13 +3,15 @@
 Os eventos mais fortes da semana seguinte (data/calendario.json), até 5, em ordem de data, no mesmo visual do final do
 Reel da semana. Áreas de segurança do Instagram respeitadas e faixa com o endereço do site.
 Uso: python3 scripts/story_semana.py [saida.png] [--data AAAA-MM-DD]   (a data é o domingo; padrão: hoje em Brasília)
-Com TELEGRAM_BOT_TOKEN e TELEGRAM_ADMIN_CHAT_ID no ambiente, envia a imagem.
+Com TELEGRAM_BOT_TOKEN e TELEGRAM_ADMIN_CHAT_ID no ambiente, envia a imagem e, em seguida, um texto pronto para o X
+(postado à mão, sem pagar a API).
 """
 import datetime as dt
 import json
+import os
 import re
 import sys
-import os
+import urllib.request
 
 from PIL import Image, ImageDraw
 
@@ -83,6 +85,34 @@ def gerar(dom, evs, saida):
     return saida
 
 
+LINK = 'https://lectnex.com.br/#ms-agenda'
+
+
+def texto_x(dom, evs):
+    """Até 280 caracteres (o X conta qualquer link como 23): tira os eventos menos fortes até caber."""
+    seg, sex = dom + dt.timedelta(days=1), dom + dt.timedelta(days=5)
+    lista = list(evs)
+    while True:
+        linhas = [f'{SIG[dt.date.fromisoformat(e["data"]).weekday()].lower()}' + (f' {e["hora"]}' if e.get('hora') else '') + ': '
+                  + re.sub(r'\s*\([^)]*\)', '', e['evento']).strip() for e in lista]
+        txt = f'📅 A semana do WIN e do WDO ({seg:%d/%m} a {sex:%d/%m}):\n\n' + '\n'.join(linhas) + f'\n\nAgenda completa, com horários: {LINK}'
+        if len(txt) - len(LINK) + 23 <= 280 or len(lista) <= 1:
+            return txt
+        lista.remove(min(lista, key=lambda e: (e.get('importancia') or 0, 'encimento' in e['evento'])))  # vencimento fica: mexe direto no WIN/WDO
+
+
+def enviar_x(texto):
+    tok, chat = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ.get('TELEGRAM_ADMIN_CHAT_ID', '').strip()
+    if not tok or not chat or chat.startswith('@'):
+        print('Texto para o X (não enviado, sem chat privado):\n' + texto)
+        return
+    for msg in ('🐦 <b>Post para o X</b> (anexe a imagem do story acima): copie a próxima mensagem.', texto):
+        dados = {'chat_id': chat, 'text': msg, 'disable_web_page_preview': True, **({'parse_mode': 'HTML'} if msg.startswith('🐦') else {})}
+        urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=json.dumps(dados).encode(),
+                                                      headers={'Content-Type': 'application/json'}), timeout=30).read()
+    print('Texto para o X enviado no Telegram privado.')
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if '--data' in sys.argv:
@@ -100,6 +130,10 @@ def main():
     legenda = (f'📲 <b>Story de domingo pronto</b> · semana de {seg:%d/%m}\n'
                f'{len(evs)} eventos fortes da semana que vem. Pode pôr uma enquete: "Qual dado mais te preocupa?"')
     enviar(saida, legenda)
+    try:
+        enviar_x(texto_x(dom, evs))
+    except Exception as e:
+        print(f'::warning::Texto para o X: {e.__class__.__name__}')
 
 
 if __name__ == '__main__':
