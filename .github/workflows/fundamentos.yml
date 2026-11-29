@@ -1,0 +1,35 @@
+# Fundamentos das companhias abertas (CVM DFP/ITR + cotação) → data/fundamentos/, usado pelo Research do Lectnex PRO.
+name: Fundamentos (CVM)
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [coletor/cvm_fundamentos.py, coletor/fii_indicadores.py, .github/workflows/fundamentos.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fundamentos das empresas
+        continue-on-error: true
+        run: mkdir -p data/fundamentos && python3 coletor/cvm_fundamentos.py 2>&1 | tail -60 | tee data/fundamentos/_log-empresas.txt; exit ${PIPESTATUS[0]}
+      - name: Indicadores dos FIIs
+        continue-on-error: true
+        run: python3 coletor/fii_indicadores.py 2>&1 | tail -60 | tee data/fundamentos/_log-fiis.txt; exit ${PIPESTATUS[0]}
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/fundamentos
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -q -m "fundamentos: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
