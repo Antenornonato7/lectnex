@@ -13,6 +13,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0001_fundacao.sql
 \i supabase/migrations/0001_fundacao.sql
 \i supabase/migrations/0002_so_google.sql
+\i supabase/migrations/0003_patrimonio.sql
+\i supabase/migrations/0003_patrimonio.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -87,5 +89,29 @@ select pg_temp.espera('select count(*)::text from public.pro_config', '0', 'dono
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal2"}', false);
 select pg_temp.espera('select public.lx_autorizado()::text', 'true', 'dono com 2º fator, sessão aal2');
 select pg_temp.espera('select count(*)::text from public.pro_config', '1', 'dono aal2 vê preferências');
+reset role;
+
+-- 6. patrimônio (0003): dono sem 2º fator de novo
+delete from auth.mfa_factors;
+insert into public.pro_carteiras (id, user_id, nome) values ('aaaaaaaa-0000-0000-0000-000000000002', '22222222-2222-2222-2222-222222222222', 'carteira do intruso');
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+insert into public.pro_carteiras (id, nome, instituicao) values ('aaaaaaaa-0000-0000-0000-000000000001', 'Toro ações', 'Santander Toro');
+insert into public.pro_ativos (id, codigo, classe) values ('bbbbbbbb-0000-0000-0000-000000000001', 'PETR4', 'acao');
+insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade, preco, taxas) values ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001', '2026-11-03', 'compra', 100, 36.5, 0.5);
+select pg_temp.espera('select count(*)::text from public.pro_movimentacoes', '1', 'dono grava movimentação');
+select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade, preco, taxas) values (''aaaaaaaa-0000-0000-0000-000000000001'', ''bbbbbbbb-0000-0000-0000-000000000001'', ''2026-11-03'', ''compra'', 100, 36.5, 0.5)', 'movimentação duplicada');
+select pg_temp.espera('select count(*)::text from public.pro_carteiras', '1', 'dono vê só a própria carteira');
+select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade, preco) values (''aaaaaaaa-0000-0000-0000-000000000002'', ''bbbbbbbb-0000-0000-0000-000000000001'', ''2026-11-04'', ''compra'', 1, 1)', 'dono aponta para carteira de outro usuário');
+select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade) values (''aaaaaaaa-0000-0000-0000-000000000001'', ''bbbbbbbb-0000-0000-0000-000000000001'', ''2026-11-04'', ''compra'', -5)', 'quantidade negativa');
+update public.pro_movimentacoes set preco = 36.6;
+select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '2', 'histórico registra inserção e alteração');
+select pg_temp.espera_erro('delete from public.pro_mov_historico', 'apagar o histórico pela API');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_movimentacoes', '0', 'intruso vê movimentações');
+select pg_temp.espera('select count(*)::text from public.pro_carteiras', '0', 'intruso vê carteiras (até a dele)');
+select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '0', 'intruso vê histórico');
+select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe) values (''X'', ''acao'')', 'intruso cadastra ativo');
+select pg_temp.espera('with d as (delete from public.pro_movimentacoes returning 1) select count(*)::text from d', '0', 'intruso apaga movimentações do dono');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

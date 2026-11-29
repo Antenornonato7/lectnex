@@ -9,7 +9,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u }; };
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
-    async function pagina({ config = true, email = null, autorizado = false, largura = 1440 }) {
+    async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
         const ctx = await br.newContext({ viewport: { width: largura, height: 900 } }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
@@ -20,6 +20,12 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/auth/v1/logout')) return r.fulfill({ status: 204, body: '' });
             if (u.includes('/auth/v1/user')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(user(email || 'x@x.com')) });
             if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
+            if (u.includes('/rest/v1/pro_carteiras')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }]) });
+            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL' }]) });
+            if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
+                { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
+                { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
+                { id: 'm3', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-05', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null }] : []) });
             if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
             return r.fulfill({ contentType: 'application/json', body: '{}' });
         });
@@ -58,6 +64,20 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         }
         await ctx.close();
     }
+    // 4b. patrimônio com dados (PETR4 tem cotação no arquivo do site; Tesouro entra pelo custo)
+    { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
+      await p.route('https://brapi.dev/**', r => r.abort());
+      await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
+      const t = await p.textContent('#main'); t.includes('R$ 8.000,00') ? ok('patrimônio: capital investido R$ 8.000,00 (100×30 + 5.000)') : erro('patrimônio: ' + t.slice(0, 300));
+      t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
+      t.includes('pelo custo') ? ok('ativo sem cotação sinalizado') : erro('sem cotação não sinalizado');
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png` });
+      await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('PETR4') ? ok('Meus ativos lista PETR4') : erro('meus ativos');
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });
+      await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
+      await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });
+      await ctx.close(); }
     // 5. a página não é indexável e o site não guarda /pro no cache
     { const ctx = await br.newContext(), p = await ctx.newPage(); await p.route(/fonts\./, r => r.abort()); await p.goto(BASE + '/pro/');
       (await p.getAttribute('meta[name=robots]', 'content')).includes('noindex') ? ok('meta noindex') : erro('noindex'); await ctx.close(); }

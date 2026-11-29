@@ -150,3 +150,11 @@ tr:last-child td { border-bottom: 0; }
     .main { padding: 16px 16px 60px; }
     .seg { margin-left: 0; }
 }
+
+/* formulário de movimentações */
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.fgrid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+.fgrid label.full { grid-column: 1 / -1; }
+.fgrid input, .fgrid select { min-height: 40px; background: var(--bg); border: 1px solid var(--line2); border-radius: 6px; color: var(--text); font: 14px var(--sans); padding: 0 10px; }
+.fgrid input:focus, .fgrid select:focus { border-color: var(--gold); outline: none; }
+@media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
