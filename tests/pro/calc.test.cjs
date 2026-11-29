@@ -32,6 +32,14 @@ igual(p.pm, 50, 'preço médio recomeça após zerar'); igual(p.realizado, -3, '
 // precisão decimal (frações de cotas)
 p = posicoes([m('2026-01-10', 'compra', { quantidade: 0.1, preco: 0.2 }), m('2026-01-11', 'compra', { quantidade: 0.2, preco: 0.1 })]).get('A');
 igual(p.qtd, 0.3, 'soma 0,1 + 0,2 sem erro de ponto flutuante');
+// avaliação de renda fixa: valor informado e ajuste por aporte posterior
+p = posicoes([m('2026-01-10', 'compra', { quantidade: 1, preco: 10000 }), m('2026-06-30', 'avaliacao', { valor: 10650 })]).get('A');
+igual(p.custo, 10000, 'avaliação não mexe no custo'); igual(p.valorInformado, 10650, 'valor informado');
+p = posicoes([m('2026-01-10', 'compra', { quantidade: 1, preco: 10000 }), m('2026-06-30', 'avaliacao', { valor: 10650 }), m('2026-07-05', 'compra', { quantidade: 1, preco: 2000 })]).get('A');
+igual(p.valorInformado, 12650, 'aporte depois da avaliação soma ao valor informado');
+p = posicoes([m('2026-01-10', 'compra', { quantidade: 2, preco: 5000 }), m('2026-06-30', 'avaliacao', { valor: 10600 }), m('2026-07-05', 'venda', { quantidade: 1, preco: 5300 })]).get('A');
+igual(p.valorInformado, 5600, 'resgate parcial depois da avaliação sai ao preço médio');
+igual(totais(posicoes([m('2026-01-10', 'compra', { quantidade: 1, preco: 10000 }), m('2026-06-30', 'avaliacao', { valor: 10650 })]), () => null).mercado, 10650, 'total usa o valor informado');
 // totais com e sem cotação
 const pos = posicoes([m('2026-01-10', 'compra', { quantidade: 10, preco: 10 }), Object.assign(m('2026-01-10', 'compra', { quantidade: 1, preco: 500 }), { ativo_id: 'B' })]);
 const t = totais(pos, id => id === 'A' ? 12 : null);

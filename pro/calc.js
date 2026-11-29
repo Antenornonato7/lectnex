@@ -8,12 +8,14 @@
    - dividendo, JCP e rendimento: somam em proventos (o valor informado, já líquido de IR quando for o caso)
    - amortização: devolve capital, reduz o custo (sem ficar negativo)
    - taxa e imposto avulsos: somam em custos e reduzem o resultado
+   - avaliação (valor atual informado, ex.: saldo do extrato do Tesouro/CDB): não mexe no custo; o valor de mercado passa a ser
+     o valor informado + o custo do que entrou/saiu depois dele (compras somam ao custo, vendas tiram ao preço médio)
    Arredondamento: quantidades a 10 casas e valores a centavos em cada passo (o banco guarda tudo em numeric exato). */
 (function (raiz) {
     'use strict';
     const R2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
     const RQ = v => Math.round(v * 1e10) / 1e10;
-    const ORDEM = { saldo_inicial: 0, transferencia_entrada: 1, compra: 2, bonificacao: 3, desdobramento: 4, grupamento: 4, venda: 5, transferencia_saida: 6, amortizacao: 7, dividendo: 8, jcp: 8, rendimento: 8, taxa: 9, imposto: 9 };
+    const ORDEM = { saldo_inicial: 0, transferencia_entrada: 1, compra: 2, bonificacao: 3, desdobramento: 4, grupamento: 4, venda: 5, transferencia_saida: 6, amortizacao: 7, dividendo: 8, jcp: 8, rendimento: 8, taxa: 9, imposto: 9, avaliacao: 10 };
     function posicoes(movs) {
         const por = new Map();
         const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
@@ -41,9 +43,14 @@
                 case 'dividendo': case 'jcp': case 'rendimento': p.proventos = R2(p.proventos + v); break;
                 case 'amortizacao': p.custo = R2(Math.max(0, p.custo - v)); break;
                 case 'taxa': case 'imposto': p.custos = R2(p.custos + v); p.realizado = R2(p.realizado - v); break;
+                case 'avaliacao': p.avaliacao = { valor: v, data: m.data, custoNaData: p.custo }; break;
             }
         }
-        for (const p of por.values()) p.pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+        for (const p of por.values()) {
+            p.pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+            // valor de mercado informado, ajustado pelo que entrou/saiu (ao custo) depois da avaliação
+            p.valorInformado = p.avaliacao && p.qtd > 0 ? R2(Math.max(0, p.avaliacao.valor + (p.custo - p.avaliacao.custoNaData))) : null;
+        }
         return por;
     }
     function totais(pos, cotacao) {
@@ -51,7 +58,7 @@
         let custo = 0, mercado = 0, semCot = 0, realizado = 0, proventos = 0;
         for (const p of pos.values()) {
             custo += p.custo; realizado += p.realizado; proventos += p.proventos;
-            if (p.qtd > 0) { const c = cotacao ? cotacao(p.ativo_id) : null; if (c != null) mercado += p.qtd * c; else { mercado += p.custo; semCot++; } }
+            if (p.qtd > 0) { const c = cotacao ? cotacao(p.ativo_id) : null; if (c != null) mercado += p.qtd * c; else if (p.valorInformado != null) mercado += p.valorInformado; else { mercado += p.custo; semCot++; } }
         }
         return { custo: R2(custo), mercado: R2(mercado), naoRealizado: R2(mercado - custo), realizado: R2(realizado), proventos: R2(proventos), semCotacao: semCot };
     }

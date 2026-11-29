@@ -216,9 +216,9 @@
     const CLASSES = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', debenture: 'Debêntures', previdencia: 'Previdência',
         acao_us: 'Ações EUA', etf_us: 'ETFs EUA', reit: 'REITs', cripto: 'Cripto', caixa: 'Caixa', outro: 'Outros' };
     const TIPOS = { compra: 'Compra', venda: 'Venda', saldo_inicial: 'Saldo inicial', dividendo: 'Dividendo', jcp: 'JCP', rendimento: 'Rendimento (FII)', amortizacao: 'Amortização',
-        desdobramento: 'Desdobramento', grupamento: 'Grupamento', bonificacao: 'Bonificação', taxa: 'Taxa', imposto: 'Imposto', transferencia_entrada: 'Transferência (entrada)', transferencia_saida: 'Transferência (saída)' };
+        desdobramento: 'Desdobramento', grupamento: 'Grupamento', bonificacao: 'Bonificação', taxa: 'Taxa', imposto: 'Imposto', transferencia_entrada: 'Transferência (entrada)', transferencia_saida: 'Transferência (saída)', avaliacao: 'Atualizar valor (saldo atual)' };
     const COM_QTD = ['compra', 'venda', 'saldo_inicial', 'bonificacao', 'transferencia_entrada', 'transferencia_saida'];
-    const COM_VALOR = ['dividendo', 'jcp', 'rendimento', 'amortizacao', 'taxa', 'imposto'];
+    const COM_VALOR = ['dividendo', 'jcp', 'rendimento', 'amortizacao', 'taxa', 'imposto', 'avaliacao'];
     const COTAVEL = ['acao', 'fii', 'etf', 'bdr'];
     let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
@@ -260,7 +260,7 @@
     const precoBRL = id => { const c = DB.cot[id], a = ativoPor(id); if (!c || !c.preco) return null; return a && a.moeda === 'USD' ? (usdbrl() ? c.preco * usdbrl() : null) : c.preco; };
     const fx = a => a && a.moeda === 'USD' ? (usdbrl() || null) : 1;
     function resumoPat() {
-        let custo = 0, mercado = 0, realizado = 0, proventos = 0, semCot = 0, erros = [];
+        let custo = 0, mercado = 0, realizado = 0, proventos = 0, semCot = 0, erros = [], velhos = [];
         const porClasse = {}, porMoeda = {}, porCarteira = {}, linhas = [];
         for (const p of DB.pos.values()) {
             const a = ativoPor(p.ativo_id); if (!a) continue;
@@ -268,14 +268,16 @@
             realizado += p.realizado * f; proventos += p.proventos * f;
             p.erros.forEach(e => erros.push(`${a.codigo} · ${e}`));
             if (p.qtd <= 0) continue;
-            const pr = precoBRL(a.id), cst = p.custo * f, val = pr != null ? p.qtd * pr : cst;
-            if (pr == null) semCot++;
+            const pr = precoBRL(a.id), cst = p.custo * f, inf = pr == null && p.valorInformado != null ? p.valorInformado * f : null;
+            const val = pr != null ? p.qtd * pr : inf != null ? inf : cst;
+            if (pr == null && inf == null) semCot++;
+            if (inf != null) { const dias = Math.round((Date.now() - new Date(p.avaliacao.data + 'T12:00:00-03:00')) / 864e5); if (dias > 45) velhos.push(`${a.codigo} (há ${dias} dias)`); }
             custo += cst; mercado += val;
             porClasse[a.classe] = (porClasse[a.classe] || 0) + val; porMoeda[a.moeda] = (porMoeda[a.moeda] || 0) + val;
             Object.entries(p.porCarteira).forEach(([cid, q]) => { if (q > 0) porCarteira[cid] = (porCarteira[cid] || 0) + val * q / p.qtd; });
-            linhas.push({ a, p, pr, cst, val });
+            linhas.push({ a, p, pr, cst, val, inf });
         }
-        return { custo, mercado, realizado, proventos, semCot, erros, porClasse, porMoeda, porCarteira, linhas: linhas.sort((x, y) => y.val - x.val) };
+        return { custo, mercado, realizado, proventos, semCot, velhos, erros, porClasse, porMoeda, porCarteira, linhas: linhas.sort((x, y) => y.val - x.val) };
     }
     const barras = (obj, nomes, total) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:minmax(0,9rem) 1fr 4.5rem;gap:10px;align-items:center;margin:7px 0">
         <span class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nomes(k))}</span><span style="height:8px;background:var(--surface);border-radius:2px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${(v / total * 100).toFixed(1)}%;background:var(--gold);border-radius:2px"></span></span><span class="num small" style="text-align:right">${num(v / total * 100, 1)}%</span></div>`).join('');
@@ -324,8 +326,10 @@
             const k = (lbl, v, sub, c) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv ${c || ''}">${v}</div><div class="sub">${sub}</div></div></div>`;
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div><div class="panel build"><h2>Comece pelo cadastro</h2><p class="muted">Ainda não há movimentações. Cadastre a primeira em <a href="#/movimentacoes">Movimentações</a>: escolha (ou crie) a carteira, o ativo e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.</p></div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
-            <div class="grid kpis">${k('Patrimônio', brl(r.mercado), r.semCot ? `${r.semCot} ativo(s) pelo custo (sem cotação)` : 'a preço de mercado')}${k('Capital investido', brl(r.custo), 'custo das posições abertas')}${k('Resultado não realizado', brl(nr), r.custo ? pct(nr / r.custo * 100) : '—', cls(nr))}${k('Resultado realizado', brl(r.realizado), 'vendas − custo médio − taxas', cls(r.realizado))}${k('Proventos recebidos', brl(r.proventos), 'dividendos, JCP e rendimentos')}</div>
+            <div class="grid kpis">${k('Patrimônio', brl(r.mercado), r.semCot ? `${r.semCot} ativo(s) pelo custo (sem cotação)` : 'cotação ou valor informado')}${k('Capital investido', brl(r.custo), 'custo das posições abertas')}${k('Resultado não realizado', brl(nr), r.custo ? pct(nr / r.custo * 100) : '—', cls(nr))}${k('Resultado realizado', brl(r.realizado), 'vendas − custo médio − taxas', cls(r.realizado))}${k('Proventos recebidos', brl(r.proventos), 'dividendos, JCP e rendimentos')}</div>
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
+            ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
+            ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
             <div class="grid g3" style="margin-top:14px">
                 <div class="panel"><h2>Por classe</h2>${barras(r.porClasse, k2 => CLASSES[k2] || k2, total)}</div>
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
@@ -338,12 +342,12 @@
             if (!r.linhas.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div><div class="empty">Nenhuma posição aberta. Lance movimentações em <a href="#/movimentacoes">Movimentações</a>.</div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div>
             <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
-            ${r.linhas.map(({ a, p, pr, cst, val }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
+            ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
-                <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : '<span class="muted small">sem cotação</span>'}</td>
-                <td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null ? cls(res) : 'muted'}">${pr != null ? `${brl(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
+                <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
+                <td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null || inf != null ? cls(res) : 'muted'}">${pr != null || inf != null ? `${brl(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
             </tbody></table></div>
-            <p class="small muted" style="margin-top:10px">Preço médio ponderado com taxas, somando todas as carteiras. Sem cotação (renda fixa, previdência, ativos dos EUA por enquanto): o valor entra pelo custo, sem inventar rendimento.</p>`;
+            <p class="small muted" style="margin-top:10px">Preço médio ponderado com taxas, somando todas as carteiras. Sem cotação pública (renda fixa, previdência, EUA por enquanto): vale o último valor que você informou (saldo do extrato); sem ele, entra pelo custo, sem inventar rendimento.</p>`;
         },
         movimentacoes() {
             const filtro = new URLSearchParams(location.hash.split('?')[1] || '').get('ativo');
@@ -456,10 +460,14 @@
             $('mv-cl-l').hidden = $('mv-mo-l').hidden = !novoAtivo;
             f.querySelectorAll('label.q').forEach(l => l.hidden = !COM_QTD.includes(t));
             f.querySelector('label.v').hidden = !COM_VALOR.includes(t);
+            f.querySelector('label.v').firstChild.textContent = t === 'avaliacao' ? 'Valor atual da posição inteira (saldo bruto do extrato)' : 'Valor recebido/pago (R$)';
             f.querySelector('label.f').hidden = !['desdobramento', 'grupamento'].includes(t);
             if (t === 'bonificacao') f.querySelectorAll('label.q')[2].hidden = true;
         };
         if (!DB.carteiras.length) $('mv-cart').value = '__nova';
+        const qs = new URLSearchParams(location.hash.split('?')[1] || '');
+        if (qs.get('novo') && TIPOS[qs.get('novo')]) $('mv-tipo').value = qs.get('novo');
+        if (qs.get('cod')) { $('mv-cod').value = qs.get('cod'); const at = DB.ativos.find(a => a.codigo === qs.get('cod')), mv = at && DB.movs.find(m => m.ativo_id === at.id); if (mv) $('mv-cart').value = mv.carteira_id; }
         ['mv-tipo', 'mv-cart', 'mv-cod'].forEach(id => $(id).addEventListener('input', vis)); vis();
         const n = id => { const v = $(id).value; return v === '' ? null : Number(v); };
         f.onsubmit = async e => {
@@ -484,6 +492,7 @@
                 if (COM_QTD.includes(t)) { reg.quantidade = n('mv-q'); reg.preco = n('mv-p'); reg.taxas = n('mv-t') || 0; if (!reg.quantidade) return msg('<div class="alert">Informe a quantidade.</div>'); if (t !== 'transferencia_saida' && t !== 'transferencia_entrada' && reg.preco == null) return msg('<div class="alert">Informe o preço unitário.</div>'); }
                 if (COM_VALOR.includes(t)) { reg.valor = n('mv-v'); if (!reg.valor) return msg('<div class="alert">Informe o valor.</div>'); }
                 if (['desdobramento', 'grupamento'].includes(t)) { reg.fator = n('mv-f'); if (!reg.fator) return msg('<div class="alert">Informe o fator.</div>'); }
+                if (t === 'avaliacao' && !((DB.pos.get(at.id) || {}).qtd > 0)) return msg(`<div class="alert">${esc(cod)} não tem posição aberta. Lance antes a compra ou o saldo inicial.</div>`);
                 // venda maior que a posição: avisa antes de gravar
                 if (t === 'venda' || t === 'transferencia_saida') { const p = DB.pos.get(at.id); if (!p || reg.quantidade > p.qtd + 1e-9) return msg(`<div class="alert">A posição atual de ${esc(cod)} é ${num(p ? p.qtd : 0, 4)}. Lance antes as compras ou o saldo inicial.</div>`); }
                 const { error } = await sb.from('pro_movimentacoes').insert(reg);

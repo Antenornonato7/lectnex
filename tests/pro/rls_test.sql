@@ -15,6 +15,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0002_so_google.sql
 \i supabase/migrations/0003_patrimonio.sql
 \i supabase/migrations/0003_patrimonio.sql
+\i supabase/migrations/0004_avaliacao.sql
+\i supabase/migrations/0004_avaliacao.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -103,8 +105,10 @@ select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, a
 select pg_temp.espera('select count(*)::text from public.pro_carteiras', '1', 'dono vê só a própria carteira');
 select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade, preco) values (''aaaaaaaa-0000-0000-0000-000000000002'', ''bbbbbbbb-0000-0000-0000-000000000001'', ''2026-11-04'', ''compra'', 1, 1)', 'dono aponta para carteira de outro usuário');
 select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, quantidade) values (''aaaaaaaa-0000-0000-0000-000000000001'', ''bbbbbbbb-0000-0000-0000-000000000001'', ''2026-11-04'', ''compra'', -5)', 'quantidade negativa');
-update public.pro_movimentacoes set preco = 36.6;
-select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '2', 'histórico registra inserção e alteração');
+insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, valor) values ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001', '2026-11-20', 'avaliacao', 3800);
+select pg_temp.espera('select count(*)::text from public.pro_movimentacoes where tipo = ''avaliacao''', '1', 'dono grava avaliação (0004)');
+update public.pro_movimentacoes set preco = 36.6 where tipo = 'compra';
+select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '3', 'histórico registra inserções e alteração');
 select pg_temp.espera_erro('delete from public.pro_mov_historico', 'apagar o histórico pela API');
 reset role;
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
