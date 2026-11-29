@@ -51,8 +51,8 @@
                 ${kpi('ROE', pc(ctx, e.roe), 'setor ' + pc(ctx, med('roe')))}${kpi('Dividend yield', pc(ctx, e.dy), '12 meses, pago')}${kpi('Margem líquida', pc(ctx, e.ml), '12 meses')}${kpi('Dív. líq./EBITDA', x(ctx, e.dlebitda), e.fin ? 'não se aplica' : 'setor ' + x(ctx, med('dlebitda')))}
             </div>
             <div class="grid g2" style="align-items:start;margin-bottom:14px">
-                <div class="panel"><h2>Anual</h2><div style="margin-bottom:6px">${leg('#5AA9E6', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, A, ['receita', 'lucro'], ['#5AA9E6', 'var(--gold)'], 'Receita e lucro anuais')}</div>
-                <div class="panel"><h2>Trimestral</h2><div style="margin-bottom:6px">${leg('#5AA9E6', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, T, ['receita', 'lucro'], ['#5AA9E6', 'var(--gold)'], 'Receita e lucro trimestrais')}</div>
+                <div class="panel"><h2>Anual</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, A, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro anuais')}</div>
+                <div class="panel"><h2>Trimestral</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, T, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro trimestrais')}</div>
             </div>
             <div class="grid g2" style="align-items:start">
                 <div class="panel" style="overflow-x:auto"><h2>Indicadores × mediana do setor <span class="src">${setor.length} EMPRESAS</span></h2><table><thead><tr><th></th><th class="r">${ctx.esc(e.tk)}</th><th class="r">Setor</th></tr></thead><tbody>

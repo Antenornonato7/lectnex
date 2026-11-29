@@ -96,7 +96,7 @@
                     <label>Ativo<select id="td-ativo">${Object.keys(ATIVOS).map(a => `<option>${a}</option>`).join('')}<option value="__outro">Outro…</option></select></label>
                     <label id="td-cod-l" hidden>Código<input id="td-cod" maxlength="20" style="text-transform:uppercase" placeholder="Ex.: PETR4"></label>
                     <label>R$ por ponto por contrato<input id="td-mult" type="number" step="any" min="0" value="0.2" inputmode="decimal"></label>
-                    <label>Direção<select id="td-dir"><option value="compra">Compra</option><option value="venda">Venda</option></select></label>
+                    <label>Direção<select id="td-dir" hidden><option value="compra">Compra</option><option value="venda">Venda</option></select><span class="seg td-dir" style="margin:0;width:100%"><button type="button" data-dir="compra" class="on" style="flex:1">Compra</button><button type="button" data-dir="venda" style="flex:1">Venda</button></span></label>
                     <label>Contratos<input id="td-q" type="number" step="any" min="0" value="1" inputmode="decimal" required></label>
                     <label>Entrada<input id="td-e" type="number" step="any" inputmode="decimal" required></label>
                     <label>Saída<input id="td-s" type="number" step="any" inputmode="decimal" required></label>
@@ -135,6 +135,8 @@
                 const t = calc({ entrada: e, saida: s, stop: st, multiplicador: m, contratos: q, custos: c, direcao: $('td-dir').value });
                 $('td-prev').innerHTML = `Prévia: <b class="num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)} pts</b> · líquido <b class="num ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</b>${t.R != null ? ` · <b class="num ${ctx.cls(t.R)}">${ctx.num(t.R, 2)}R</b> (risco ${ctx.brl(t.riscoRS)})` : ''}`;
             };
+            const dirVis = () => document.querySelectorAll('[data-dir]').forEach(b => { const on = b.dataset.dir === $('td-dir').value; b.classList.toggle('on', on); b.style.color = on ? (b.dataset.dir === 'compra' ? 'var(--pos)' : 'var(--neg)') : ''; });
+            document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { $('td-dir').value = b.dataset.dir; dirVis(); prev(); }); dirVis();
             $('td-ativo').onchange = ativoVis; ['td-e', 'td-s', 'td-q', 'td-mult', 'td-st', 'td-c', 'td-dir'].forEach(id => $(id).addEventListener('input', prev)); ativoVis();
             f.onsubmit = async e => {
                 e.preventDefault();
@@ -159,7 +161,7 @@
                 f.dataset.edit = t.id;
                 if (ATIVOS[t.ativo]) put('td-ativo', t.ativo); else { put('td-ativo', '__outro'); put('td-cod', t.ativo); }
                 $('td-cod-l').hidden = !!ATIVOS[t.ativo];
-                put('td-data', t.data); put('td-mult', t.multiplicador); put('td-dir', t.direcao); put('td-q', t.contratos); put('td-e', t.entrada); put('td-s', t.saida); put('td-st', t.stop); put('td-al', t.alvo);
+                put('td-data', t.data); put('td-mult', t.multiplicador); put('td-dir', t.direcao); document.querySelectorAll('[data-dir]').forEach(b => { const on = b.dataset.dir === t.direcao; b.classList.toggle('on', on); b.style.color = on ? (t.direcao === 'compra' ? 'var(--pos)' : 'var(--neg)') : ''; }); put('td-q', t.contratos); put('td-e', t.entrada); put('td-s', t.saida); put('td-st', t.stop); put('td-al', t.alvo);
                 put('td-c', t.custos); put('td-he', t.hora_entrada ? t.hora_entrada.slice(0, 5) : ''); put('td-hs', t.hora_saida ? t.hora_saida.slice(0, 5) : ''); put('td-est', t.estrategia); put('td-n', t.nota); $('td-ok').checked = t.regras_ok !== false;
                 $('td-tit').textContent = `Editar operação · ${t.ativo} ${ctx.dBR(t.data)}`; $('td-btn').textContent = 'Salvar alteração'; $('td-cancel').hidden = false; prev();
                 f.scrollIntoView({ behavior: 'smooth', block: 'start' });

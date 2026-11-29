@@ -375,7 +375,7 @@
             const big = CL.slice(0, 2), rest = CL.slice(2);
             const tree = CL.length ? `<div class="m-tree" style="grid-template-columns:${[...big.map(c => c[1]), rest.reduce((a, c) => a + c[1], 0)].filter(v => v > 0).map(v => (v / total * 100).toFixed(1) + 'fr').join(' ')};grid-template-rows:repeat(${Math.max(1, rest.length)},1fr)">
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
-            return `<div class="page-h"><h1>Visão geral</h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
+            return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
                 <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
             <div class="mesa">
                 <section class="panel m8">
@@ -417,13 +417,13 @@
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
                 <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar a R$ ${num(usdbrl() || 0, 4)} (${esc(fxFonte())}).</p>` : ''}</div>
             </div>
+            <div id="evo" class="panel" style="margin-top:14px"><h2>Evolução patrimonial</h2><p class="muted small">Carregando o histórico de cotações…</p></div>
             ${(() => { const fiis = r.linhas.filter(l => l.a.classe === 'fii'); if (!fiis.length) return ''; const tv = fiis.reduce((a, l) => a + l.val, 0), tc = fiis.reduce((a, l) => a + l.cst, 0), tr = fiis.reduce((a, l) => a + prov12m(l.a.id), 0);
                 return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Fundos imobiliários (FIIs) <span class="src">${fiis.length} FII(s) · ${num(tv / total * 100, 1)}% DO PATRIMÔNIO</span></h2>
                 <table><thead><tr><th>FII</th><th class="r">Cotas</th><th class="r">Preço médio</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Rendimentos 12m</th><th class="r">Yield on cost 12m</th><th class="r">% dos FIIs</th></tr></thead><tbody>
                 ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${brl(val)}</td><td class="r num pv">${rd ? brl(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
                 <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${brl(tv)}</b></td><td class="r num pv"><b>${tr ? brl(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
                 <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
-            <div id="evo" class="panel" style="margin-top:14px"><h2>Evolução patrimonial</h2><p class="muted small">Carregando o histórico de cotações…</p></div>
             ${painelSugestoes()}`;
         },
         ativos() {
@@ -751,7 +751,7 @@
         const idx = H.idx || {}, mesesN = n => { const L = []; let k = atual; for (let i = 0; i < n; i++) { L.unshift(k); k = mesAntK(k); } return L; }, M12 = mesesN(12);
         const taxa = T => M12.some(k => k in T) ? M12.reduce((a, k) => a * (1 + (T[k] || 0)), 1) - 1 : null, nivel = S0 => { const b = S0[mesAntK(M12[0])], f = S0[atual] || S0[mesAntK(atual)]; return b && f ? f / b - 1 : null; };
         const L12 = sm.slice(-12), cart = L12.reduce((a, x) => a * (1 + x.r), 1) - 1;
-        const B = [[`Sua carteira${L12.length < 12 ? ' (' + L12.length + ' m)' : ''}`, cart, '#4FA3F7'], ['CDI', taxa(H.cdi), '#9B7BF2'], ['IPCA', taxa(H.ipca), '#5C6577'], ['Ibovespa', nivel(idx.IBOV || {}), '#5C7CA8'], ['IFIX', nivel(idx.IFIX || {}), '#5C7CA8']].filter(b => b[1] != null);
+        const B = [[`Carteira${L12.length < 12 ? " (" + L12.length + "m)" : ""}`, cart, '#4FA3F7'], ['CDI', taxa(H.cdi), '#9B7BF2'], ['IPCA', taxa(H.ipca), '#5C6577'], ['Ibovespa', nivel(idx.IBOV || {}), '#5C7CA8'], ['IFIX', nivel(idx.IFIX || {}), '#5C7CA8']].filter(b => b[1] != null);
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
     }
