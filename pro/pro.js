@@ -34,7 +34,7 @@
         { id: 'terminal', nome: 'Terminal', ico: I.terminal, itens: [
             ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
-            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2],
+            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
             ['renda-fixa', 'Renda fixa', 2], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
         { id: 'research', nome: 'Research', ico: I.research, itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
@@ -452,6 +452,48 @@
                 <td class="r num pv">${m.quantidade != null ? num(m.quantidade, m.quantidade % 1 ? 4 : 0) : ''}</td><td class="r num pv">${m.preco != null ? num(m.preco, 2) : ''}</td><td class="r num pv">${m.valor != null ? num(m.valor, 2) : ''}</td><td class="r num pv">${Number(m.taxas) ? num(m.taxas, 2) : ''}</td><td class="small">${esc(c.nome)}</td>
                 <td class="r"><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
+        },
+        dividendos() {
+            const PROV = ['dividendo', 'jcp', 'rendimento'];
+            const movs = DB.movs.filter(m => PROV.includes(m.tipo));
+            const hoje = new Date(), iso = d => d.toLocaleDateString('sv-SE', BRT), h = iso(hoje);
+            const lim12 = iso(new Date(Date.now() - 365 * 864e5)), ano = h.slice(0, 4);
+            const emBRL = m => Number(m.valor || 0) * (fx(ativoPor(m.ativo_id)) || 0);
+            const r12 = movs.filter(m => m.data >= lim12 && m.data <= h).reduce((a, m) => a + emBRL(m), 0);
+            const rAno = movs.filter(m => m.data.slice(0, 4) === ano && m.data <= h).reduce((a, m) => a + emBRL(m), 0);
+            const rTot = movs.filter(m => m.data <= h).reduce((a, m) => a + emBRL(m), 0);
+            const sug = sugestoesFII(), aReceber = sug.filter(x => x.futuro), pendentes = sug.filter(x => !x.futuro);
+            const custoAtual = resumoPat().custo;
+            // por mês, 24 meses
+            const meses = []; for (let i = 23; i >= 0; i--) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); meses.push(iso(d).slice(0, 7)); }
+            const porMes = Object.fromEntries(meses.map(k => [k, { dividendo: 0, jcp: 0, rendimento: 0 }]));
+            movs.forEach(m => { const k = m.data.slice(0, 7); if (porMes[k] && m.data <= h) porMes[k][m.tipo] += emBRL(m); });
+            const tot = k => porMes[k].dividendo + porMes[k].jcp + porMes[k].rendimento, mx = Math.max(1, ...meses.map(tot));
+            const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+            const W = 720, H = 180, bw = W / meses.length;
+            const grafico = `<svg viewBox="0 0 ${W} ${H + 24}" style="width:100%;height:auto" role="img" aria-label="Proventos por mês">
+                ${meses.map((k, i) => { const t = tot(k), hh = t / mx * H, x = i * bw; return `<rect x="${(x + 3).toFixed(1)}" y="${(H - hh).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(0, hh).toFixed(1)}" fill="${k.slice(0, 4) === ano ? 'var(--gold)' : '#6f5e38'}" rx="1"><title>${MES[+k.slice(5) - 1]}/${k.slice(2, 4)}: R$ ${num(t, 2)} (dividendos ${num(porMes[k].dividendo, 2)} · JCP ${num(porMes[k].jcp, 2)} · FII ${num(porMes[k].rendimento, 2)})</title></rect>
+                    ${i % 3 === 0 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${H + 16}" fill="var(--muted)" font-size="10" text-anchor="middle" font-family="JetBrains Mono, monospace">${MES[+k.slice(5) - 1]}/${k.slice(2, 4)}</text>` : ''}`; }).join('')}
+                <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line2)"/></svg>`;
+            // por ativo
+            const porAtivo = {};
+            movs.filter(m => m.data <= h).forEach(m => { const o = porAtivo[m.ativo_id] = porAtivo[m.ativo_id] || { t12: 0, tot: 0, ult: null }; const v = emBRL(m); o.tot += v; if (m.data >= lim12) o.t12 += v; if (!o.ult || m.data > o.ult.data) o.ult = m; });
+            const linhasAt = Object.entries(porAtivo).map(([id, o]) => { const a = ativoPor(id) || {}, p = DB.pos.get(id), cst = p ? p.custo * (fx(a) || 0) : 0; return { a, o, yoc: cst ? o.t12 / cst * 100 : null }; }).sort((x, y) => y.o.t12 - x.o.t12);
+            const k = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv">${v}</div><div class="sub">${sub}</div></div></div>`;
+            if (!movs.length && !sug.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div><div class="empty">Nenhum provento lançado ainda. Lance dividendos, JCP e rendimentos em Movimentações; os rendimentos dos FIIs do IFIX aparecem como sugestão para você conferir e lançar.</div>`;
+            return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div>
+            <div class="grid kpis">${k('Recebidos em 12 meses', brl(r12), 'dividendos + JCP + FIIs')}${k('Renda passiva média', brl(r12 / 12), 'por mês, últimos 12 meses')}${k(`Recebidos em ${ano}`, brl(rAno), 'no ano')}${k('Yield on cost 12m', custoAtual ? pct(r12 / custoAtual * 100) : '—', 'recebido ÷ custo das posições')}${k('A receber (anunciado)', brl(aReceber.reduce((a, x) => a + x.total, 0)), aReceber.length ? `${aReceber.length} pagamento(s) de FII` : 'nenhum anunciado')}</div>
+            ${pendentes.length ? `<div class="note" style="margin-top:14px">${pendentes.length} rendimento(s) de FII já pago(s) ainda não lançado(s). Confira em <a href="#/movimentacoes">Movimentações</a>.</div>` : ''}
+            <div class="panel" style="margin-top:14px"><h2>Proventos por mês <span class="src">24 MESES · ${ano} EM DESTAQUE</span></h2><div class="pv">${grafico}</div><p class="small muted" style="margin:6px 0 0">Passe o cursor numa barra para ver o detalhe por tipo.</p></div>
+            <div class="grid g2" style="margin-top:14px">
+                <div class="panel" style="overflow-x:auto"><h2>Por ativo</h2>${linhasAt.length ? `<table><thead><tr><th>Ativo</th><th class="r">12 meses</th><th class="r">Desde o início</th><th class="r">YoC 12m</th><th class="r">Último</th></tr></thead><tbody>
+                    ${linhasAt.map(({ a, o, yoc }) => `<tr><td class="mono"><b>${esc(a.codigo)}</b></td><td class="r num pv">${brl(o.t12)}</td><td class="r num pv">${brl(o.tot)}</td><td class="r num">${yoc != null ? pct(yoc) : '—'}</td><td class="r num small">${dBR(o.ult.data)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nada recebido ainda.</div>'}</div>
+                <div class="panel" style="overflow-x:auto"><h2>Anunciados (a receber) <span class="src">B3 · FIIs DO IFIX</span></h2>${aReceber.length ? `<table><thead><tr><th>FII</th><th>Data com</th><th>Pagamento</th><th class="r">Valor</th></tr></thead><tbody>
+                    ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${brl(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
+                    <p class="small muted" style="margin:10px 0 0">Só o que o fundo já anunciou oficialmente. Projeções estatísticas (sempre separadas do anunciado) entram numa etapa seguinte. Datas com e pagamentos de ações (dividendos e JCP) entram com a importação.</p></div>
+            </div>
+            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Histórico de recebimentos</h2><table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Valor</th><th>Observação</th></tr></thead><tbody>
+                ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${brl(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
         },
         fases() {
             const NOMES = { 2: 'Patrimônio e importador', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
