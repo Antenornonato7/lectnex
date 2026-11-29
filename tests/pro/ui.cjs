@@ -100,6 +100,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });
+      { let patch = null; p.on('request', rq => { if (rq.method() === 'PATCH' && rq.url().includes('pro_movimentacoes')) patch = { url: rq.url(), body: rq.postData() }; });
+        await p.click('[data-edit="m5"]'); await p.waitForTimeout(400);
+        const tit = await p.textContent('#mv-tit'), q = await p.inputValue('#mv-q'), d0 = await p.inputValue('#mv-data');
+        tit.includes('Editar') && q === '100' && d0 === '2026-10-01' ? ok('editar preenche o formulário com o lançamento') : erro(`editar: ${tit} q=${q} d=${d0}`);
+        await p.fill('#mv-data', '2025-03-10'); await p.click('#mv-btn'); await p.waitForTimeout(800);
+        patch && patch.url.includes('id=eq.m5') && patch.body.includes('"data":"2025-03-10"') && patch.body.includes('"quantidade":100') ? ok('salvar alteração envia o UPDATE do mesmo lançamento') : erro('update: ' + JSON.stringify(patch));
+        (await p.textContent('#mv-tit')).includes('Nova movimentação') ? ok('depois de salvar o formulário volta a "Nova movimentação"') : erro('formulário não voltou'); }
       let apagou = false; p.on('request', rq => { if (rq.method() === 'DELETE' && rq.url().includes('pro_movimentacoes')) apagou = true; });
       await p.click('[data-del="m1"]'); await p.waitForTimeout(200); await p.click('[data-sim]'); await p.waitForTimeout(800);
       apagou ? ok('excluir com confirmação na linha envia o DELETE') : erro('exclusão não enviada');

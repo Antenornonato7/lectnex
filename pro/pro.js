@@ -433,7 +433,7 @@
             const opCart = DB.carteiras.map(c => `<option value="${c.id}">${esc(c.nome)}${c.instituicao ? ' · ' + esc(c.instituicao) : ''}</option>`).join('');
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Movimentações</em></h1></div>
             <div class="grid g2">
-            <form id="mv-form" class="panel" autocomplete="off"><h2>Nova movimentação</h2>
+            <form id="mv-form" class="panel" autocomplete="off"><h2 id="mv-tit">Nova movimentação</h2>
                 <div class="fgrid">
                     <label>Carteira<select id="mv-cart" required>${opCart}<option value="__nova">+ nova carteira…</option></select></label>
                     <label id="mv-nc-l" hidden>Nome da nova carteira<input id="mv-nc" maxlength="60" placeholder="Ex.: Toro · ações"></label>
@@ -453,7 +453,7 @@
                     <label class="full">Observação<input id="mv-o" maxlength="300"></label>
                 </div>
                 <div id="mv-msg" style="margin:10px 0 0"></div>
-                <button class="btn btn-gold" type="submit" style="margin-top:10px">Gravar</button>
+                <button class="btn btn-gold" id="mv-btn" type="submit" style="margin-top:10px">Gravar</button> <button class="btn btn-ghost" id="mv-cancel" type="button" style="margin-top:10px" hidden>Cancelar edição</button>
                 <p class="small muted" style="margin:10px 0 0">Movimentação igual a uma já gravada (mesma carteira, ativo, data, tipo e valores) é recusada pelo banco. Tudo fica no histórico de alterações.</p>
             </form>
             <div class="panel"><h2>Resumo</h2><p>${DB.movs.length} movimentação(ões) · ${DB.ativos.length} ativo(s) · ${DB.carteiras.length} carteira(s)</p>
@@ -465,7 +465,7 @@
             ${lista.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th class="r">Taxas</th><th>Carteira</th><th></th></tr></thead><tbody>
             ${lista.map(m => { const a = ativoPor(m.ativo_id) || {}; const c = DB.carteiras.find(x => x.id === m.carteira_id) || {}; return `<tr><td class="num">${esc(m.data.split('-').reverse().join('/'))}</td><td class="mono">${esc(a.codigo)}</td><td>${esc(TIPOS[m.tipo])}${m.fator ? ` ×${num(m.fator, 2)}` : ''}${m.observacao ? `<div class="muted small">${esc(m.observacao)}</div>` : ''}</td>
                 <td class="r num pv">${m.quantidade != null ? num(m.quantidade, m.quantidade % 1 ? 4 : 0) : ''}</td><td class="r num pv">${m.preco != null ? num(m.preco, 2) : ''}</td><td class="r num pv">${m.valor != null ? num(m.valor, 2) : ''}</td><td class="r num pv">${Number(m.taxas) ? num(m.taxas, 2) : ''}</td><td class="small">${esc(c.nome)}</td>
-                <td class="r"><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
+                <td class="r" style="white-space:nowrap"><button class="icon-btn" data-edit="${m.id}" title="Editar este lançamento" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
         },
         internacional() {
@@ -765,19 +765,37 @@
                     const { data, error } = await sb.from('pro_ativos').insert({ codigo: cod, nome: ($('mv-cl').dataset.nome || '').slice(0, 120) || null, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }).select().single();
                     if (error) throw error; at = data;
                 }
+                const ed = f.dataset.edit ? DB.movs.find(x => x.id === f.dataset.edit) : null;
                 const reg = { carteira_id: cid, ativo_id: at.id, data: $('mv-data').value, tipo: t, observacao: $('mv-o').value.trim() || null };
+                if (ed) Object.assign(reg, { quantidade: null, preco: null, valor: null, fator: null, taxas: 0 });
                 if (COM_QTD.includes(t)) { reg.quantidade = n('mv-q'); reg.preco = n('mv-p'); reg.taxas = n('mv-t') || 0; if (!reg.quantidade) return msg('<div class="alert">Informe a quantidade.</div>'); if (t !== 'transferencia_saida' && t !== 'transferencia_entrada' && reg.preco == null) return msg('<div class="alert">Informe o preço unitário.</div>'); }
                 if (COM_VALOR.includes(t)) { reg.valor = n('mv-v'); if (!reg.valor) return msg('<div class="alert">Informe o valor.</div>'); }
                 if (['desdobramento', 'grupamento'].includes(t)) { reg.fator = n('mv-f'); if (!reg.fator) return msg('<div class="alert">Informe o fator.</div>'); }
                 if (t === 'avaliacao' && !((DB.pos.get(at.id) || {}).qtd > 0)) return msg(`<div class="alert">${esc(cod)} não tem posição aberta. Lance antes a compra ou o saldo inicial.</div>`);
                 // venda maior que a posição: avisa antes de gravar
-                if (t === 'venda' || t === 'transferencia_saida') { const p = DB.pos.get(at.id); if (!p || reg.quantidade > p.qtd + 1e-9) return msg(`<div class="alert">A posição atual de ${esc(cod)} é ${num(p ? p.qtd : 0, 4)}. Lance antes as compras ou o saldo inicial.</div>`); }
-                const { error } = await sb.from('pro_movimentacoes').insert(reg);
+                if (t === 'venda' || t === 'transferencia_saida') { const p = DB.pos.get(at.id), dev = ed && ed.ativo_id === at.id && ['venda', 'transferencia_saida'].includes(ed.tipo) ? Number(ed.quantidade || 0) : 0; if (!p || reg.quantidade > p.qtd + dev + 1e-9) return msg(`<div class="alert">A posição atual de ${esc(cod)} é ${num(p ? p.qtd : 0, 4)}. Lance antes as compras ou o saldo inicial.</div>`); }
+                const { error } = ed ? await sb.from('pro_movimentacoes').update(reg).eq('id', ed.id) : await sb.from('pro_movimentacoes').insert(reg);
                 if (error) { if (/assinatura|duplicate/i.test(error.message)) return msg('<div class="alert">Essa movimentação já está gravada (duplicada).</div>'); throw error; }
-                await carregarPatrimonio(); render();
-                setTimeout(() => { const el = $('mv-msg'); if (el) el.innerHTML = `<div class="note">Gravado: ${esc(TIPOS[t])} de ${esc(cod)}.</div>`; }, 50);
+                await carregarPatrimonio();
+                // trocou o ativo na edição: o antigo sem nenhuma movimentação sai da lista de ativos
+                if (ed && ed.ativo_id !== at.id && !DB.movs.some(x => x.ativo_id === ed.ativo_id)) { await sb.from('pro_ativos').delete().eq('id', ed.ativo_id); await carregarPatrimonio(); }
+                render();
+                setTimeout(() => { const el = $('mv-msg'); if (el) el.innerHTML = `<div class="note">${ed ? 'Alterado' : 'Gravado'}: ${esc(TIPOS[t])} de ${esc(cod)}${ed ? ' (a versão anterior fica no histórico)' : ''}.</div>`; }, 50);
             } catch (err) { msg(`<div class="alert">${esc(err.message || err)}</div>`); }
         };
+        // editar: preenche o formulário com o lançamento e grava por cima (o banco guarda a versão anterior no histórico)
+        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+            const m = DB.movs.find(x => x.id === b.dataset.edit); if (!m) return;
+            const a = ativoPor(m.ativo_id) || {}, put = (id, v) => { const el = $(id); if (el) el.value = v == null ? '' : v; };
+            put('mv-tipo', m.tipo); put('mv-cart', m.carteira_id); put('mv-cod', a.codigo); put('mv-data', m.data);
+            put('mv-q', m.quantidade); put('mv-p', m.preco); put('mv-t', Number(m.taxas) ? m.taxas : ''); put('mv-v', m.valor); put('mv-f', m.fator); put('mv-o', m.observacao);
+            ['mv-tipo', 'mv-cart', 'mv-cod'].forEach(id => $(id).dispatchEvent(new Event('input')));
+            f.dataset.edit = m.id; $('mv-tit').textContent = `Editar movimentação · ${a.codigo || ''}`; $('mv-btn').textContent = 'Salvar alteração'; $('mv-cancel').hidden = false;
+            $('mv-msg').innerHTML = `<div class="note">Editando o lançamento de ${esc(m.data.split('-').reverse().join('/'))}. Troque o que precisar (a data, por exemplo) e salve.</div>`;
+            document.querySelectorAll('tr.editando').forEach(tr => tr.classList.remove('editando')); b.closest('tr').classList.add('editando');
+            f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('mv-data').focus(), 300);
+        });
+        $('mv-cancel').onclick = () => render();
         // confirmação na própria linha (sem janela do navegador, que alguns navegadores bloqueiam)
         document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
             const m = DB.movs.find(x => x.id === b.dataset.del); if (!m) return;

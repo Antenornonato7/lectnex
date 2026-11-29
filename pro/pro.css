@@ -159,3 +159,5 @@ tr:last-child td { border-bottom: 0; }
 .fgrid input:focus, .fgrid select:focus { border-color: var(--gold); outline: none; }
 @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
 .fgrid p.full { grid-column: 1 / -1; }
+
+tr.editando td { background: rgba(212, 179, 106, .08); }
