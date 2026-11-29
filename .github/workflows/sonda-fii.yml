@@ -1,0 +1,17 @@
+name: Sonda FII (temporário)
+on:
+  push:
+    branches: [sonda/fii]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - name: brapi dividends
+        run: curl -s -m 30 "https://brapi.dev/api/quote/BTLG11?dividends=true&token=uRJnTfjL6jypdHfJ8b5LJd" | python3 -c "import json,sys;j=json.load(sys.stdin);x=(j.get('results') or [{}])[0];print(j.get('message'),x.get('longName'));print(json.dumps((x.get('dividendsData') or {}).get('cashDividends',[])[:3]))"
+      - name: B3 fundos listados
+        run: |
+          q=$(printf '{"typeFund":7,"identifierFund":"BTLG","language":"pt-br"}' | base64 -w0)
+          curl -s -m 30 "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/GetListedSupplementFunds/$q" | head -c 1500; echo
+      - name: CVM informe mensal FII
+        run: |
+          curl -s -m 60 -o f.zip https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip && unzip -l f.zip && unzip -o -q f.zip && for f in *complemento*.csv; do iconv -f latin1 -t utf8 "$f" | head -2; done
