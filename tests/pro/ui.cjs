@@ -66,6 +66,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, largura });
         (await p.isVisible('#app')) ? ok(`dono (${largura}px): terminal aberto`) : erro(`dono (${largura}px): terminal não abriu`);
         const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ov > 0 ? erro(`${largura}px vaza ${ov}px`) : ok(`${largura}px sem rolagem lateral`);
+        if (largura === 390) { await p.click('#menu-btn'); await p.waitForTimeout(300); await p.click('[data-grp="research"]'); await p.waitForTimeout(300);
+            const vis = await p.isVisible('.grp[data-g="research"] .item[data-go="screener"]'); if (vis) { await p.click('.grp[data-g="research"] .item[data-go="screener"]'); await p.waitForTimeout(1200); }
+            vis && (await p.evaluate(() => location.hash)) === '#/screener' ? ok('celular: tocar no grupo abre as abas e tocar na aba navega') : erro('celular: menu não abre as abas do grupo'); }
         if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
         if (largura === 1440) {
             (await p.textContent('#main')).includes('Mercado') ? ok('visão geral com o bloco Mercado') : erro('visão geral');

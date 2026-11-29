@@ -271,7 +271,7 @@ html[data-tema="novo"] details.como[open] summary { margin-bottom: 6px; }
 @media (max-width: 860px) {
     html[data-tema="novo"] .side { top: 0; height: 100vh; padding: 14px 10px 40px; overflow-y: auto; display: block; background: #0D1016; }
     html[data-tema="novo"] .grp-h { width: 100%; justify-content: flex-start; padding: 10px; } html[data-tema="novo"] .grp-h span { display: inline; } html[data-tema="novo"] .grp-h .car { display: block; margin-left: auto; }
-    html[data-tema="novo"] .grp.aberto .itens, html[data-tema="novo"] .grp.atual .itens { display: block; position: static; box-shadow: none; border: 0; background: none; padding: 2px 0 8px 30px; min-width: 0; }
+    html[data-tema="novo"] .grp:not(.fechado) .itens, html[data-tema="novo"] .grp.aberto .itens { display: block; position: static; box-shadow: none; border: 0; background: none; padding: 2px 0 8px 30px; min-width: 0; }
     html[data-tema="novo"] .grp.aberto .itens::before { display: none; }
     html[data-tema="novo"] .pregao span, html[data-tema="novo"] .contratos { display: none; }
     .m-calor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
