@@ -18,11 +18,15 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - name: Coletar
-        run: python3 coletor/cvm_fundamentos.py && python3 coletor/fii_indicadores.py
+      - name: Fundamentos das empresas
+        continue-on-error: true
+        run: mkdir -p data/fundamentos && python3 coletor/cvm_fundamentos.py 2>&1 | tail -60 | tee data/fundamentos/_log-empresas.txt; exit ${PIPESTATUS[0]}
+      - name: Indicadores dos FIIs
+        continue-on-error: true
+        run: python3 coletor/fii_indicadores.py 2>&1 | tail -60 | tee data/fundamentos/_log-fiis.txt; exit ${PIPESTATUS[0]}
       - name: Publicar se mudou
         run: |
           git config user.name "lectnex-bot"
