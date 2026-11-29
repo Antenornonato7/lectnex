@@ -68,7 +68,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ov > 0 ? erro(`${largura}px vaza ${ov}px`) : ok(`${largura}px sem rolagem lateral`);
         if (largura === 390) { await p.click('#menu-btn'); await p.waitForTimeout(300); await p.click('[data-grp="research"]'); await p.waitForTimeout(300);
             const vis = await p.isVisible('.grp[data-g="research"] .item[data-go="screener"]'); if (vis) { await p.click('.grp[data-g="research"] .item[data-go="screener"]'); await p.waitForTimeout(1200); }
-            vis && (await p.evaluate(() => location.hash)) === '#/screener' ? ok('celular: tocar no grupo abre as abas e tocar na aba navega') : erro('celular: menu não abre as abas do grupo'); }
+            vis && (await p.evaluate(() => location.hash)) === '#/screener' ? ok('celular: tocar no grupo abre as abas e tocar na aba navega') : erro('celular: menu não abre as abas do grupo');
+            await p.click('[data-tb="diario"]'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)) === '#/diario' && (await p.isVisible('#tabbar')) ? ok('celular: barra inferior leva ao Diário') : erro('barra inferior'); }
         if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
         if (largura === 1440) {
             (await p.textContent('#main')).includes('Mercado') ? ok('visão geral com o bloco Mercado') : erro('visão geral');
@@ -186,6 +187,18 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });
+      { let postAt = null; p.on('request', rq => { if (rq.method() === 'POST' && rq.url().includes('pro_ativos')) postAt = rq.postData(); });
+        await p.selectOption('#mv-tipo', 'compra');
+        await p.fill('#mv-cod', 'CDB Banco X 110% CDI 2028'); await p.waitForTimeout(900);
+        const cl = await p.inputValue('#mv-cl'), idx = await p.inputValue('#mv-rf-idx'), tx = await p.inputValue('#mv-rf-taxa'), vis = await p.isVisible('#mv-rf'), lb = await p.textContent('label.q:nth-of-type(2)').catch(() => '');
+        cl === 'cdb' && idx === 'cdi' && tx === '110' && vis ? ok('renda fixa: "CDB … 110% CDI" vira CDB, indexador CDI 110%, com o bloco de dados do título') : erro(`renda fixa: ${cl} ${idx} ${tx} ${vis}`);
+        { const fx = await p.evaluate(() => [...document.querySelectorAll('#mv-form label.q')].map(l => (l.hidden ? '[oculto]' : '') + l.firstChild.textContent).join(' | ')); fx.includes('Valor aplicado (R$)') ? ok('CDB pede "Valor aplicado" em vez de quantidade × preço') : erro('rótulo valor aplicado: ' + fx); }
+        await p.fill('#mv-rf-venc', '2028-03-10'); await p.fill('#mv-p', '5000'); await p.click('#mv-btn'); await p.waitForTimeout(800);
+        postAt && postAt.includes('"classe":"cdb"') && postAt.includes('"rf_indexador":"cdi"') && postAt.includes('"rf_vencimento":"2028-03-10"') ? ok('grava o CDB já com indexador, taxa e vencimento') : erro('post ativo: ' + postAt);
+        await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(900);
+        await p.fill('#mv-cod', 'Tesouro Prefixado 2029'); await p.waitForTimeout(900);
+        (await p.inputValue('#mv-cl')) === 'tesouro' && (await p.inputValue('#mv-rf-idx')) === 'pre' && (await p.inputValue('#mv-rf-venc')) === '2029-01-01' ? ok('Tesouro Prefixado 2029: classe, indexador e vencimento 01/01/2029') : erro('tesouro prefixado');
+        await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(900); }
       { let patch = null; p.on('request', rq => { if (rq.method() === 'PATCH' && rq.url().includes('pro_movimentacoes')) patch = { url: rq.url(), body: rq.postData() }; });
         await p.click('[data-edit="m5"]'); await p.waitForTimeout(400);
         const tit = await p.textContent('#mv-tit'), q = await p.inputValue('#mv-q'), d0 = await p.inputValue('#mv-data');

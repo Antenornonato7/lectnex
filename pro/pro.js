@@ -206,7 +206,7 @@
     };
 
     /* ---------- patrimônio: dados do banco privado + cotações ---------- */
-    const CLASSES = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', debenture: 'Debêntures', previdencia: 'Previdência',
+    const CLASSES = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', cri_cra: 'CRI/CRA', lc: 'LC', debenture: 'Debêntures', poupanca: 'Poupança', fundo_rf: 'Fundo de renda fixa', previdencia: 'Previdência',
         acao_us: 'Ações EUA', etf_us: 'ETFs EUA', reit: 'REITs', cripto: 'Cripto', caixa: 'Caixa', outro: 'Outros' };
     const TIPOS = { compra: 'Compra', venda: 'Venda', saldo_inicial: 'Saldo inicial', dividendo: 'Dividendo', jcp: 'JCP', rendimento: 'Rendimento (FII)', amortizacao: 'Amortização',
         desdobramento: 'Desdobramento', grupamento: 'Grupamento', bonificacao: 'Bonificação', taxa: 'Taxa', imposto: 'Imposto', transferencia_entrada: 'Transferência (entrada)', transferencia_saida: 'Transferência (saída)', avaliacao: 'Atualizar valor (saldo atual)' };
@@ -266,6 +266,26 @@
     }
     // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome que a brapi devolve (só o código sai do navegador)
     const regraClasse = cod => /^[A-Z]{4}(3|4|5|6|7|8)$/.test(cod) ? 'acao' : /^[A-Z]{4}3[2-5]$/.test(cod) ? 'bdr' : /^[A-Z]{4}11B?$/.test(cod) ? '11' : null;
+    const RF_CLASSES = ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf', 'previdencia'];
+    // renda fixa pelo nome digitado: classe, indexador, taxa e (quando a regra é fixa) vencimento
+    function lerRendaFixa(cod) {
+        const t = cod.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const classe = /TESOURO|\bNTN|\bLTN|\bLFT/.test(t) ? 'tesouro' : /\bCDB\b|\bRDB\b/.test(t) ? 'cdb' : /\bLCI\b|\bLCA\b|\bLIG\b/.test(t) ? 'lci_lca' : /\bCRI\b|\bCRA\b/.test(t) ? 'cri_cra'
+            : /\bLC\b/.test(t) ? 'lc' : /DEBENTURE|\bDEB\b/.test(t) ? 'debenture' : /POUPANCA/.test(t) ? 'poupanca' : /PGBL|VGBL|PREVID/.test(t) ? 'previdencia' : /\bFUNDO\b|\bFIC\b|\bFI\b|RENDA FIXA|\bDI\b/.test(t) ? 'fundo_rf' : null;
+        if (!classe) return null;
+        const o = { classe };
+        const pctCdi = t.match(/(\d{2,3}(?:[.,]\d+)?)\s*%\s*(?:DO\s*)?(?:CDI|DI)\b/), ipca = t.match(/IPCA\s*\+?\s*(\d{1,2}(?:[.,]\d+)?)/), pre = t.match(/(?:PRE|PREFIXADO)?\s*(\d{1,2}(?:[.,]\d+)?)\s*%\s*(?:A\.?A\.?|AO ANO)/), ano = t.match(/\b(20[2-6]\d)\b/);
+        if (pctCdi) { o.rf_indexador = 'cdi'; o.rf_taxa = Number(pctCdi[1].replace(',', '.')); }
+        else if (/IPCA/.test(t)) { o.rf_indexador = 'ipca'; if (ipca) o.rf_taxa = Number(ipca[1].replace(',', '.')); }
+        else if (/SELIC|\bLFT\b/.test(t)) { o.rf_indexador = 'selic'; o.rf_taxa = 0; }
+        else if (/PREFIXADO|\bPRE\b|\bLTN\b/.test(t) || pre) { o.rf_indexador = 'pre'; if (pre) o.rf_taxa = Number(pre[1].replace(',', '.')); }
+        else if (/\bCDI\b|\bDI\b/.test(t)) { o.rf_indexador = 'cdi'; o.rf_taxa = 100; }
+        if (classe === 'tesouro' && ano) { if (o.rf_indexador === 'pre') o.rf_vencimento = `${ano[1]}-01-01`; else if (o.rf_indexador === 'selic') o.rf_vencimento = `${ano[1]}-03-01`; }
+        if (classe === 'poupanca') { o.rf_indexador = 'outro'; o.rf_liquidez = 'diaria'; }
+        if (['cdb', 'lci_lca', 'lc', 'poupanca'].includes(classe)) o.rf_fgc = true;
+        if (classe === 'tesouro') { o.rf_emissor = 'Tesouro Nacional'; o.rf_liquidez = 'diaria'; o.rf_fgc = false; }
+        return o;
+    }
     async function identificar(cod) {
         const r = regraClasse(cod);
         if (r && r !== '11') return { classe: r, motivo: r === 'acao' ? 'código de ação (final 3 a 8)' : 'código de BDR (final 32 a 35)' };
@@ -457,6 +477,14 @@
                     <datalist id="mv-cods">${DB.ativos.map(a => `<option value="${esc(a.codigo)}">`).join('')}</datalist>
                     <label id="mv-cl-l" hidden>Classe (ativo novo)<select id="mv-cl">${Object.entries(CLASSES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                     <label id="mv-mo-l" hidden>Moeda<select id="mv-mo"><option>BRL</option><option>USD</option></select></label>
+                    <div id="mv-rf" class="full rf-bloco" hidden><div class="rf-tit">Dados da renda fixa <span class="muted">(dá para editar depois em Renda fixa)</span></div><div class="fgrid">
+                        <label>Indexador<select id="mv-rf-idx"><option value="">—</option><option value="cdi">% do CDI</option><option value="ipca">IPCA +</option><option value="pre">Prefixado</option><option value="selic">Selic +</option><option value="outro">Outro</option></select></label>
+                        <label>Taxa<input id="mv-rf-taxa" type="number" step="0.01" min="0" inputmode="decimal" placeholder="110 (CDI) · 6,2 (IPCA+)"></label>
+                        <label>Vencimento<input id="mv-rf-venc" type="date"></label>
+                        <label>Emissor<input id="mv-rf-emi" maxlength="80" placeholder="Banco, empresa ou Tesouro"></label>
+                        <label>Liquidez<select id="mv-rf-liq"><option value="">—</option><option value="diaria">Diária</option><option value="vencimento">No vencimento</option><option value="carencia">Com carência</option></select></label>
+                        <label>Garantia do FGC<select id="mv-rf-fgc"><option value="">—</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+                    </div></div>
                     <label>Tipo<select id="mv-tipo">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                     <label>Data<input id="mv-data" type="date" required value="${new Date().toLocaleDateString('sv-SE', BRT)}"></label>
                     <label class="q">Quantidade<input id="mv-q" type="number" step="any" min="0" inputmode="decimal"></label>
@@ -509,7 +537,7 @@
             <p class="small muted" style="margin:10px 0 0">Preço médio e resultado em dólar (moeda do ativo). O valor em reais usa o dólar atual; o efeito do câmbio desde a compra entra quando você informar o câmbio de cada compra (próxima etapa, junto com a importação).</p></div>`;
         },
         'renda-fixa'() {
-            const RF = ['tesouro', 'cdb', 'lci_lca', 'debenture', 'previdencia'], FGC_ELEG = ['cdb', 'lci_lca'];
+            const RF = RF_CLASSES, FGC_ELEG = ['cdb', 'lci_lca', 'lc', 'poupanca'];
             const IDX = { pre: 'Prefixado', cdi: 'CDI', ipca: 'IPCA+', selic: 'Selic', outro: 'Outro' };
             const r = resumoPat(), linhas = r.linhas.filter(l => RF.includes(l.a.classe));
             const hoje = new Date(new Date().toLocaleDateString('sv-SE', BRT) + 'T12:00:00-03:00');
@@ -905,20 +933,34 @@
             f.querySelector('label.v').hidden = !COM_VALOR.includes(t);
             f.querySelector('label.v').firstChild.textContent = t === 'avaliacao' ? 'Valor atual da posição inteira (saldo bruto do extrato)' : 'Valor recebido/pago (R$)';
             f.querySelector('label.f').hidden = !['desdobramento', 'grupamento'].includes(t);
+            // renda fixa: dados do título quando o ativo é novo; valor aplicado no lugar de quantidade × preço (menos Tesouro, que tem preço por título)
+            const clRf = novoAtivo ? $('mv-cl').value : ((DB.ativos.find(a => a.codigo === cod) || {}).classe), ehRf = RF_CLASSES.includes(clRf);
+            $('mv-rf').hidden = !(novoAtivo && ehRf);
+            const valorAplicado = ehRf && clRf !== 'tesouro' && ['compra', 'saldo_inicial', 'venda'].includes(t);
+            const lq = f.querySelectorAll('label.q');
+            lq[0].hidden = lq[0].hidden || valorAplicado; if (valorAplicado && !$('mv-q').value) $('mv-q').value = 1;
+            lq[1].firstChild.textContent = valorAplicado ? (t === 'venda' ? 'Valor resgatado (R$)' : 'Valor aplicado (R$)') : 'Preço unitário';
             if (t === 'bonificacao') f.querySelectorAll('label.q')[2].hidden = true;
         };
         if (!DB.carteiras.length) $('mv-cart').value = '__nova';
         const qs = new URLSearchParams(location.hash.split('?')[1] || '');
         if (qs.get('novo') && TIPOS[qs.get('novo')]) $('mv-tipo').value = qs.get('novo');
         if (qs.get('cod')) { $('mv-cod').value = qs.get('cod'); const at = DB.ativos.find(a => a.codigo === qs.get('cod')), mv = at && DB.movs.find(m => m.ativo_id === at.id); if (mv) $('mv-cart').value = mv.carteira_id; }
-        ['mv-tipo', 'mv-cart', 'mv-cod'].forEach(id => $(id).addEventListener('input', vis)); vis();
+        ['mv-tipo', 'mv-cart', 'mv-cod', 'mv-cl'].forEach(id => $(id).addEventListener('input', vis)); vis();
         let idT, ultimo = '';
         $('mv-cod').addEventListener('input', () => {
             clearTimeout(idT);
             idT = setTimeout(async () => {
                 const cod = $('mv-cod').value.trim().toUpperCase(), el = $('mv-id');
                 if (!el || cod === ultimo) return; ultimo = cod;
-                if (!cod || DB.ativos.some(a => a.codigo === cod) || !/^[A-Z]{4}\d{1,2}B?$/.test(cod)) { el.textContent = ''; return; }
+                if (!cod || DB.ativos.some(a => a.codigo === cod)) { el.textContent = ''; return; }
+                if (!/^[A-Z]{4}\d{1,2}B?$/.test(cod)) {
+                    const rf = lerRendaFixa(cod); if (!rf) { el.textContent = ''; return; }
+                    $('mv-cl').value = rf.classe; const put = (id, v) => { if (v != null && $(id) && !$(id).value) $(id).value = String(v); };
+                    put('mv-rf-idx', rf.rf_indexador); put('mv-rf-taxa', rf.rf_taxa); put('mv-rf-venc', rf.rf_vencimento); put('mv-rf-emi', rf.rf_emissor); put('mv-rf-liq', rf.rf_liquidez); put('mv-rf-fgc', rf.rf_fgc);
+                    el.innerHTML = `Identificado: <b class="gold">${esc(CLASSES[rf.classe])}</b>${rf.rf_indexador ? ' · ' + ({ cdi: (rf.rf_taxa || 100) + '% do CDI', ipca: 'IPCA+' + (rf.rf_taxa != null ? ' ' + num(rf.rf_taxa, 2) + '%' : ''), pre: 'prefixado' + (rf.rf_taxa ? ' ' + num(rf.rf_taxa, 2) + '% a.a.' : ''), selic: 'Selic', outro: '' }[rf.rf_indexador] || '') : ''}. Confira os dados abaixo.`;
+                    vis(); return;
+                }
                 el.textContent = 'identificando…';
                 const r = await identificar(cod);
                 if ($('mv-cod').value.trim().toUpperCase() !== cod) return;
@@ -942,7 +984,8 @@
                 let at = DB.ativos.find(a => a.codigo === cod);
                 if (!at) {
                     const cl = $('mv-cl').value;
-                    const { data, error } = await sb.from('pro_ativos').insert({ codigo: cod, nome: ($('mv-cl').dataset.nome || '').slice(0, 120) || null, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }).select().single();
+                    const rfx = RF_CLASSES.includes(cl) ? { rf_indexador: $('mv-rf-idx').value || null, rf_taxa: n('mv-rf-taxa'), rf_vencimento: $('mv-rf-venc').value || null, rf_emissor: $('mv-rf-emi').value.trim() || null, rf_liquidez: $('mv-rf-liq').value || null, rf_fgc: $('mv-rf-fgc').value === '' ? null : $('mv-rf-fgc').value === 'true' } : {};
+                    const { data, error } = await sb.from('pro_ativos').insert(Object.assign({ codigo: cod, nome: ($('mv-cl').dataset.nome || '').slice(0, 120) || null, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }, rfx)).select().single();
                     if (error) throw error; at = data;
                 }
                 const ed = f.dataset.edit ? DB.movs.find(x => x.id === f.dataset.edit) : null;
@@ -1034,6 +1077,7 @@
     function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
     function posRender(m) {
         menu(); abas(m.id);
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', b.dataset.tb === m.id || (b.dataset.tb === 'menu' && $('app').classList.contains('menu-aberto'))));
         if (temaAtual() === 'novo') setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;
@@ -1160,6 +1204,7 @@
         await carregarPatrimonio();
         render();
         window.addEventListener('hashchange', () => render(true));
+        $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'menu') { $('app').classList.toggle('menu-aberto'); b.classList.toggle('on', $('app').classList.contains('menu-aberto')); } else { $('app').classList.remove('menu-aberto'); ir(b.dataset.tb); } });
         // atalhos de abas: Alt+1…9 troca, Alt+W fecha a aba atual
         document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey) return; const L = PREFS.abas || []; if (/^Digit[1-9]$/.test(e.code)) { const id = L[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } } else if (e.code === 'KeyW') { e.preventDefault(); fecharAba(rota()); } });
         document.addEventListener('click', e => { const x = e.target.closest('[data-fecha]'); if (x) { e.preventDefault(); e.stopPropagation(); fecharAba(x.dataset.fecha); return; } if (e.target.closest('#aba-mais')) abrirBusca(); }, true);

@@ -21,6 +21,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0005_renda_fixa.sql
 \i supabase/migrations/0006_diario.sql
 \i supabase/migrations/0006_diario.sql
+\i supabase/migrations/0007_mais_renda_fixa.sql
+\i supabase/migrations/0007_mais_renda_fixa.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -125,6 +127,12 @@ select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '0'
 select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe) values (''X'', ''acao'')', 'intruso cadastra ativo');
 select pg_temp.espera('with u as (update public.pro_ativos set rf_taxa = 1 returning 1) select count(*)::text from u', '0', 'intruso altera renda fixa do dono');
 select pg_temp.espera('with d as (delete from public.pro_movimentacoes returning 1) select count(*)::text from d', '0', 'intruso apaga movimentações do dono');
+reset role;
+-- 0007 · novas classes de renda fixa
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+insert into public.pro_ativos (codigo, classe, rf_indexador, rf_taxa, rf_vencimento) values ('CRA EMPRESA X 2029', 'cri_cra', 'ipca', 7.1, '2029-06-15');
+select pg_temp.espera('select count(*)::text from public.pro_ativos where classe = ''cri_cra''', '1', 'dono cadastra CRA (0007)');
+select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe) values (''X1'', ''inventada'')', 'classe inexistente');
 reset role;
 -- 0006 · diário operacional
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);

@@ -7,7 +7,7 @@
     const pub = n => fetch('../data/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
     const cab = (g, t) => `<div class="page-h"><h1>${g}<span class="dot">·</span><em>${t}</em></h1></div>`;
     const kpi = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
-    const CLASSE = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', previdencia: 'Previdência', acao_us: 'Ações EUA', etf_us: 'ETFs EUA', reit: 'REITs', caixa: 'Caixa', outro: 'Outros' };
+    const CLASSE = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', cri_cra: 'CRI/CRA', lc: 'LC', debenture: 'Debêntures', poupanca: 'Poupança', fundo_rf: 'Fundo de renda fixa', previdencia: 'Previdência', acao_us: 'Ações EUA', etf_us: 'ETFs EUA', reit: 'REITs', caixa: 'Caixa', outro: 'Outros' };
 
     /* ---------- Relatórios personalizados ---------- */
     const PER = [['mes', 'Mês atual'], ['mesant', 'Mês anterior'], ['ano', 'Ano'], ['12m', '12 meses']];

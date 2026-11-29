@@ -340,3 +340,16 @@ html[data-tema="novo"] .aba-mais:hover { background: var(--surface); color: var(
 @keyframes lx-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (max-width: 860px) { html[data-tema="novo"] .abas-bar { grid-column: 1; top: 90px; padding: 6px 12px 0; } .app > .main { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+.rf-bloco { border: 1px solid var(--line2); border-radius: 10px; padding: 12px; background: rgba(79, 163, 247, .04); }
+.rf-tit { font: 600 12px var(--sans); margin-bottom: 10px; color: var(--text); } .rf-tit span { font-weight: 400; }
+/* barra inferior no celular */
+.tabbar { display: none; }
+@media (max-width: 860px) {
+    .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(13, 16, 22, .97); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-right, 0px)); }
+    .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 10px; color: var(--muted); font: 600 10.5px var(--sans); position: relative; }
+    .tabbar button svg { width: 22px; height: 22px; }
+    .tabbar button.on { color: var(--gold); }
+    .tabbar button.on::before { content: ""; position: absolute; top: -7px; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--gold); }
+    .main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; }
+    .app.menu-aberto .side { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
