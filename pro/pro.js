@@ -82,6 +82,8 @@
     const FERRAMENTAS = [];
     const ATALHOS = {};  // sem links para o site público: tudo acontece dentro do terminal
     const MOD = {}; GRUPOS.forEach(g => g.itens.forEach(([id, nome, fase, ok]) => MOD[id] = { id, nome, fase, ok: !!ok, grupo: g }));
+    // módulos em arquivos separados (pro/mod-*.js, carregados antes deste): cada um registra {id, html(ctx), ligar(ctx)}
+    const EXT = {}; (window.LXPRO_MODS || []).forEach(x => { if (x && MOD[x.id]) { EXT[x.id] = x; MOD[x.id].ok = true; } });
 
     /* ---------- portão ---------- */
     const gate = html => { $('app').hidden = true; $('gate').hidden = false; $('gate-body').innerHTML = html; };
@@ -886,10 +888,17 @@
             <div class="itens">${g.itens.map(([id, nome, fase, ok]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
+    // o que os módulos externos enxergam do terminal
+    const CTX = {
+        sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
+        $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
+        recarregarPatrimonio: () => carregarPatrimonio(), cache: {}
+    };
     async function render() {
         const id = rota(), m = MOD[id] || MOD.visao;
-        const html = paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m);
+        const html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m);
         $('main').innerHTML = html;
+        if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') ligarFormulario();
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });

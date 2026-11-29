@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8766', OUT = process.argv[3];
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
-const exp = Math.floor(Date.now() / 1000) + 3600;
+const exp = Math.floor(Date.now() / 1000) + 3600, trades = [];
 const user = email => ({ id: email.startsWith('dono') ? '11111111-1111-1111-1111-111111111111' : '22222222-2222-2222-2222-222222222222', aud: 'authenticated', role: 'authenticated', email, factors: [], app_metadata: { provider: 'google' }, user_metadata: {} });
 const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.x`;
     return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u }; };
@@ -22,6 +22,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
             if (u.includes('/rest/v1/pro_carteiras')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }]) });
             if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca', rf_taxa: 6.2, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a4', codigo: 'AAPL', classe: 'acao_us', moeda: 'USD', pais: 'US' }]) });
+            if (u.includes('/rest/v1/pro_trades')) { if (r.request().method() !== 'GET') { trades.push(r.request().method() + ' ' + (r.request().postData() || '')); return r.fulfill({ status: 201, contentType: 'application/json', body: '[]' }); }
+                return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? Array.from({ length: 14 }, (_, i) => ({ id: 't' + i, data: `2026-11-${String(10 + i).padStart(2, '0')}`, hora_entrada: i % 2 ? '09:15:00' : '10:40:00', hora_saida: null, ativo: i % 3 ? 'WIN' : 'WDO', multiplicador: i % 3 ? 0.2 : 10, direcao: i % 2 ? 'compra' : 'venda', contratos: 2, entrada: 128000, saida: i % 3 ? 128000 + (i % 4 === 0 ? -150 : 200) * (i % 2 ? 1 : -1) : 128000 + (i % 2 ? 5 : -5) * (i % 4 === 0 ? -1 : 1), stop: i % 3 ? 128000 - 100 * (i % 2 ? 1 : -1) : 128000 - 4 * (i % 2 ? 1 : -1), alvo: null, custos: 2, estrategia: i % 2 ? 'Âncora' : 'Rompimento', regras_ok: i % 5 !== 0, nota: null })) : []) }); }
             if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
                 { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
                 { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
@@ -105,6 +107,24 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         tx.includes('AAPL') && tx.includes('US$ 200,00') && tx.includes('PETR4') && tx.includes('na carteira') && nota === 'comprar abaixo de 180' ? ok('Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)') : erro('favoritos: ' + tx.replace(/\s+/g, ' ').slice(0, 700)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-fav-1440.png`, fullPage: true });
       await p.click('[data-fv-del="AAPL"]'); await p.waitForTimeout(300); (await p.textContent('#fv-tab')).includes('AAPL') ? erro('remover favorito') : ok('tirar da lista remove o ativo');
+      // Trader PRO
+      await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(900);
+      { const tx = await p.textContent('#main'); tx.includes('Resultado líquido') && tx.includes('Âncora') && tx.includes('Nova operação') ? ok('Diário: indicadores, operações e formulário') : erro('diário: ' + tx.slice(0, 300)); }
+      await p.fill('#td-e', '128000'); await p.fill('#td-s', '128250'); await p.fill('#td-st', '127900'); await p.fill('#td-q', '3'); await p.fill('#td-c', '3');
+      { const pv = await p.textContent('#td-prev'); pv.includes('250 pts') && pv.includes('147,00') && pv.includes('2,45R') ? ok('prévia: 250 pts × 0,20 × 3 − 3 = R$ 147,00 = 2,45R') : erro('prévia: ' + pv); }
+      await p.click('#td-btn'); await p.waitForTimeout(700);
+      trades.some(x => x.startsWith('POST') && x.includes('"entrada":128000') && x.includes('"multiplicador":0.2')) ? ok('gravar operação envia o INSERT') : erro('insert do diário: ' + trades.join(' | '));
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-diario-1440.png`, fullPage: true });
+      await p.goto(BASE + '/pro/#/estatisticas'); await p.waitForTimeout(900);
+      { const tx = await p.textContent('#main'); tx.includes('Profit factor') && tx.includes('Por estratégia') && tx.includes('Seguindo as regras') && !/acerto/i.test(tx) ? ok('Estatísticas: payoff, profit factor, por estratégia, regras (sem taxa de acerto)') : erro('estatísticas: ' + tx.slice(0, 300)); }
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-estat-1440.png`, fullPage: true });
+      await p.goto(BASE + '/pro/#/risco'); await p.waitForTimeout(800);
+      await p.fill('#rk-stop', '150'); await p.fill('#rk-rs', '300'); { const o = await p.textContent('#rk-out'); o.includes('10 contrato') ? ok('calculadora: R$ 300 ÷ (150 pts × 0,20) = 10 contratos') : erro('calculadora: ' + o); }
+      await p.fill('#rk-cap', '20000'); await p.fill('#rk-pct', '1'); await p.fill('#rk-dia', '400'); await p.fill('#rk-reg', 'Parar depois de 2 stops'); await p.click('#rk-form button[type=submit]'); await p.waitForTimeout(500);
+      { const tx = await p.textContent('#main'); tx.includes('R$ 200,00') && tx.includes('Checklist antes de operar') ? ok('regras salvas: risco R$ 200 por operação e checklist') : erro('regras: ' + tx.slice(0, 300)); }
+      await p.goto(BASE + '/pro/#/montecarlo'); await p.waitForTimeout(1200);
+      { const tx = await p.textContent('#main'); tx.includes('Fração de Kelly') && tx.includes('14 OPERAÇÕES REAIS') ? ok('Monte Carlo com as 14 operações do diário') : erro('monte carlo: ' + tx.slice(0, 300)); }
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-mc-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });

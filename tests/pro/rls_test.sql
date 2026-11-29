@@ -19,6 +19,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0004_avaliacao.sql
 \i supabase/migrations/0005_renda_fixa.sql
 \i supabase/migrations/0005_renda_fixa.sql
+\i supabase/migrations/0006_diario.sql
+\i supabase/migrations/0006_diario.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -123,5 +125,23 @@ select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '0'
 select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe) values (''X'', ''acao'')', 'intruso cadastra ativo');
 select pg_temp.espera('with u as (update public.pro_ativos set rf_taxa = 1 returning 1) select count(*)::text from u', '0', 'intruso altera renda fixa do dono');
 select pg_temp.espera('with d as (delete from public.pro_movimentacoes returning 1) select count(*)::text from d', '0', 'intruso apaga movimentações do dono');
+reset role;
+-- 0006 · diário operacional
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida, stop, custos) values ('2026-11-27', 'WIN', 0.2, 'compra', 2, 128000, 128150, 127900, 1.5);
+select pg_temp.espera('select count(*)::text from public.pro_trades', '1', 'dono grava operação no diário');
+update public.pro_trades set saida = 128200;
+select pg_temp.espera('select count(*)::text from public.pro_trades_historico', '2', 'diário guarda histórico (insert + update)');
+select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida) values (''2026-11-27'', ''WIN'', 0.2, ''lado'', 1, 1, 1)', 'direção inválida');
+select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida) values (''2026-11-27'', ''WIN'', 0.2, ''compra'', 0, 1, 1)', 'contratos zero');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from public.pro_trades', '0', 'intruso vê o diário do dono');
+select pg_temp.espera('select count(*)::text from public.pro_trades_historico', '0', 'intruso vê o histórico do diário');
+select pg_temp.espera('with d as (delete from public.pro_trades returning 1) select count(*)::text from d', '0', 'intruso apaga o diário do dono');
+select pg_temp.espera_erro('insert into public.pro_trades (data, ativo, multiplicador, direcao, contratos, entrada, saida) values (''2026-11-27'', ''WIN'', 0.2, ''compra'', 1, 1, 1)', 'intruso grava no diário');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.pro_trades', 'anônimo lê o diário');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM
