@@ -70,10 +70,13 @@ def tickers(anos):
 def main():
     hoje = date.today()
     anos = sorted({hoje.year, (hoje.replace(day=1) - timedelta(days=200)).year})
-    linhas = []
+    linhas, docs = [], {}
     for a in anos:
         try:
-            linhas += ler(baixar(URL_VLMO.format(a=a)), '_con_')
+            z = baixar(URL_VLMO.format(a=a))
+            linhas += ler(z, '_con_')
+            for d in ler(z, f'vlmo_cia_aberta_{a}.csv'):  # link do documento entregue (para conferir na fonte)
+                docs[(d['CNPJ_Companhia'], d['Data_Referencia'], d.get('Versao'))] = d.get('Link_Download')
         except Exception as e:
             print(f'::warning title=VLMO {a}::{e}')
     if not linhas:
@@ -83,7 +86,7 @@ def main():
     for r in linhas:
         k = (r['CNPJ_Companhia'], r['Data_Referencia'])
         versao[k] = max(versao[k], int(r.get('Versao') or 1))
-    agg = defaultdict(lambda: {'compras': 0.0, 'vendas': 0.0, 'adm': 0.0, 'ctrl': 0.0, 'n': 0})
+    agg = defaultdict(lambda: {'compras': 0.0, 'vendas': 0.0, 'adm': 0.0, 'ctrl': 0.0, 'n': 0, 'doc': None})
     nomes, entregas = {}, defaultdict(set)
     for r in linhas:
         k = (r['CNPJ_Companhia'], r['Data_Referencia'])
@@ -101,6 +104,7 @@ def main():
         a['compras' if sinal > 0 else 'vendas'] += vol
         a[grupo] += sinal * vol
         a['n'] += 1
+        a['doc'] = a['doc'] or docs.get((k[0], k[1], r.get('Versao')))
         nomes[r['CNPJ_Companhia']] = r['Nome_Companhia'].strip()
     # meses fechados: o prazo de entrega (dia 10 do mês seguinte) já passou e há entregas
     def prazo(m):
@@ -111,21 +115,21 @@ def main():
         print('::error::nenhum mês fechado'); sys.exit(1)
     tks = tickers(anos)
     r2 = lambda v: round(v, 0)
-    por_ticker, ranking = {}, []
+    por_ticker, empresas, ranking = {}, {}, []
     for cnpj in {c for c, m in agg if m in meses}:
         lista = tks.get(cnpj)
         if not lista:
             continue
         hist = [{'mes': m, 'compras': r2(agg[(cnpj, m)]['compras']), 'vendas': r2(agg[(cnpj, m)]['vendas']),
-                 'adm': r2(agg[(cnpj, m)]['adm']), 'ctrl': r2(agg[(cnpj, m)]['ctrl'])}
+                 'adm': r2(agg[(cnpj, m)]['adm']), 'ctrl': r2(agg[(cnpj, m)]['ctrl']), 'doc': agg[(cnpj, m)]['doc']}
                 for m in meses if (cnpj, m) in agg]
-        info = {'empresa': nomes[cnpj], 'tickers': lista, 'meses': hist}
+        empresas[lista[0]] = {'empresa': nomes[cnpj], 'tickers': lista, 'meses': hist}
         for t in lista:
-            por_ticker[t] = info
+            por_ticker[t] = lista[0]
         u = agg.get((cnpj, meses[0]))
         if u:
             ranking.append({'empresa': nomes[cnpj], 'ticker': lista[0], 'liquido': r2(u['compras'] - u['vendas']),
-                            'compras': r2(u['compras']), 'vendas': r2(u['vendas']), 'adm': r2(u['adm']), 'ctrl': r2(u['ctrl'])})
+                            'compras': r2(u['compras']), 'vendas': r2(u['vendas']), 'adm': r2(u['adm']), 'ctrl': r2(u['ctrl']), 'doc': u['doc']})
     ranking.sort(key=lambda x: x['liquido'])
     out = {'gerado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'mes': meses[0], 'meses': meses,
            'fonte': 'CVM · Valores Mobiliários Negociados e Detidos (art. 11 da Resolução CVM 44)',
@@ -133,9 +137,9 @@ def main():
            'empresas_mes': len(entregas[meses[0]]),
            'compras': [x for x in reversed(ranking) if x['liquido'] > 0][:TOP],
            'vendas': [x for x in ranking if x['liquido'] < 0][:TOP],
-           'por_ticker': dict(sorted(por_ticker.items()))}
+           'empresas': dict(sorted(empresas.items())), 'por_ticker': dict(sorted(por_ticker.items()))}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f"mês {meses[0]}: {len(out['compras'])} compras líquidas, {len(out['vendas'])} vendas líquidas, {len(por_ticker)} tickers")
+    print(f"mês {meses[0]}: {len(out['compras'])} compras líquidas, {len(out['vendas'])} vendas líquidas, {len(empresas)} empresas")
     for x in out['compras'][:5] + out['vendas'][:5]:
         print(f"  {x['ticker']:7s} {x['empresa'][:30]:30s} líquido R$ {x['liquido']:>15,.0f}")
 
