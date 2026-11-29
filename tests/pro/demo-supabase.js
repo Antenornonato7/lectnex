@@ -1,0 +1,109 @@
+/* Lectnex PRO · cliente Supabase de DEMONSTRAÇÃO (só na prévia; nunca vai para /pro).
+   Substitui vendor/supabase.js: sem login, sem banco, sem rede. Operações, carteira e cotações são inventadas,
+   geradas com sementes fixas relativas à data de hoje, para o dono testar a navegação no celular. */
+(function () {
+    'use strict';
+    const rng = seed => { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
+    const isoBRT = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+    const util = d => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
+    const diasUteis = n => { const out = []; let t = Date.now(); while (out.length < n) { const k = isoBRT(t); if (util(k) && !out.includes(k)) out.unshift(k); t -= 864e5; } return out; };
+    const ULT = diasUteis(1)[0];
+    function trades() {
+        const r = rng(7), est = ['Rompimento', 'Pullback', 'Reversão', 'Fluxo', 'Âncora'], out = []; let id = 0;
+        diasUteis(24).forEach(d => {
+            const n = 2 + Math.floor(r() * 3);
+            for (let k = 0; k < n; k++) {
+                const h = 9 + Math.floor(r() * 8), mi = Math.floor(r() * 50), e = 128000 + Math.round(r() * 600) * 5, dir = r() < .55 ? 'compra' : 'venda', s = est[Math.floor(r() * est.length)];
+                const ganha = r() < (h === 12 ? .35 : .66), pts = ganha ? 150 + Math.round(r() * 60) * 5 : -(100 + Math.round(r() * 26) * 5), sg = dir === 'compra' ? 1 : -1;
+                out.push({ id: 't' + (id++), data: d, hora_entrada: `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:00`, hora_saida: `${String(h).padStart(2, '0')}:${String(mi + 8).padStart(2, '0')}:00`,
+                    ativo: 'WINZ26', multiplicador: 0.2, direcao: dir, contratos: 5, entrada: e, saida: e + pts * sg, stop: e - 140 * sg, alvo: e + 300 * sg, custos: 3.5, estrategia: s, regras_ok: r() < .9, nota: null, criado_em: d + 'T12:00:00Z' });
+            }
+        });
+        return out;
+    }
+    const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
+        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8] };
+    const ultFech = (() => { const d = new Date(ULT + 'T20:00:00Z'); return Math.min(Date.now() - 15 * 6e4, d.getTime()); })();
+    function intraday() {
+        const out = {}, ini = Date.parse(ULT + 'T13:00:00Z'), fim = Math.min(Date.now() - 15 * 6e4, Date.parse(ULT + 'T20:00:00Z'));
+        Object.entries(Q).slice(0, 11).forEach(([s, [p, v]], j) => {
+            const prev = p / (1 + v / 100), r = rng(31 + j), pts = [], n = Math.max(3, Math.floor((fim - ini) / 3e5)); let x = prev;
+            for (let i = 0; i <= n; i++) { const alvo = prev + (p - prev) * (i / n); x = x + (alvo - x) * .25 + prev * (r() - .5) * .0016; pts.push([ini + i * 3e5, i === n ? p : x]); }
+            out[s] = { pts, prev, estado: 'fechado', fonte: 'demonstração' };
+        });
+        return out;
+    }
+    function historico(syms, anos) {
+        const out = {}, n = 260 * (anos || 1);
+        syms.forEach((s, j) => {
+            const r = rng(j + 3), tend = s === '^VIX' ? -.0004 : s === 'BRL=X' || s === 'DX-Y.NYB' ? -.0002 : .0006; let v = Q[s] ? Q[s][0] : 100 + j * 10;
+            const vals = []; for (let i = 0; i < n; i++) { vals.push(v); v /= 1 + tend + (r() - .5) * .022; }
+            const m = {}; let i = 0, t = Date.parse(ULT + 'T12:00:00Z'); while (i < n) { const k = new Date(t).toISOString().slice(0, 10); if (util(k)) m[k] = vals[i++]; t -= 864e5; }
+            out[s] = m;
+        });
+        return out;
+    }
+    const DB = {
+        pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' } } }],
+        pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }],
+        pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
+            { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true }],
+        pro_movimentacoes: [
+            { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-09-03', tipo: 'compra', quantidade: 300, preco: 34, taxas: 0, valor: null },
+            { id: 'm2', carteira_id: 'c1', ativo_id: 'a2', data: '2026-08-01', tipo: 'compra', quantidade: 60, preco: 155, taxas: 0, valor: null },
+            { id: 'm3', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-10', tipo: 'compra', quantidade: 200, preco: 33.5, taxas: 0, valor: null },
+            { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
+            { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 }],
+        pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],
+        pro_trades_historico: [], pro_movimentacoes_historico: []
+    };
+    let uid = 1000;
+    function consulta(tabela) {
+        const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
+        const exec = () => {
+            const T = DB[tabela] = DB[tabela] || [];
+            const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
+            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++) }, x)); T.push(...L); return { data: L, error: null }; }
+            if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
+            if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados)); return { data: null, error: null }; }
+            if (st.op === 'delete') { DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
+            let L = T.filter(casa).map(x => JSON.parse(JSON.stringify(x)));
+            st.ordem.slice().reverse().forEach(([k, asc]) => L.sort((a, b) => (a[k] == null ? '' : String(a[k])).localeCompare(b[k] == null ? '' : String(b[k])) * (asc ? 1 : -1)));
+            return { data: st.uma ? (L[0] || null) : L, error: null };
+        };
+        const q = {
+            select() { return q; }, order(k, o) { st.ordem.push([k, !o || o.ascending !== false]); return q; }, limit() { return q; }, range() { return q; },
+            eq(k, v) { st.filtros.push([k, v]); return q; }, gte() { return q; }, lte() { return q; }, in() { return q; }, is() { return q; },
+            maybeSingle() { st.uma = true; return q; }, single() { st.uma = true; return q; },
+            insert(d) { st.op = 'insert'; st.dados = d; return q; }, upsert(d) { st.op = 'upsert'; st.dados = d; return q; }, update(d) { st.op = 'update'; st.dados = d; return q; }, delete() { st.op = 'delete'; return q; },
+            then(ok, ko) { return new Promise(res => setTimeout(() => res(exec()), 60)).then(ok, ko); }
+        };
+        return q;
+    }
+    const sessao = { access_token: 'demo', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'demo', email: 'demonstracao@lectnex' } };
+    window.supabase = {
+        createClient() {
+            return {
+                auth: {
+                    getSession: async () => ({ data: { session: sessao } }), signOut: async () => ({}), signInWithOAuth: async () => ({ error: null }),
+                    onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
+                    mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: 'aal1' } }), listFactors: async () => ({ data: { totp: [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
+                },
+                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? true : null, error: null }),
+                from: t => consulta(t),
+                functions: {
+                    invoke: async (nome, { body } = {}) => {
+                        await new Promise(r => setTimeout(r, 120));
+                        const syms = (body && body.simbolos) || [];
+                        if (body && body.intraday) return { data: { intraday: intraday() } };
+                        if (body && body.historico && body.diario) return { data: { historico: historico(syms, body.anos) } };
+                        if (body && body.historico) { const h = historico(syms, 5), out = {}; Object.entries(h).forEach(([s, m]) => { out[s] = {}; Object.keys(m).forEach(k => { out[s][k.slice(0, 7)] = m[k]; }); }); return { data: { historico: out } }; }
+                        const out = {}; syms.forEach(s => { const q = Q[s]; if (q) out[s] = { preco: q[0], var: q[1], quando: ultFech }; }); return { data: { cotacoes: out } };
+                    }
+                }
+            };
+        }
+    };
+    // faixa fixa avisando que é demonstração
+    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; document.body.appendChild(d); });
+})();

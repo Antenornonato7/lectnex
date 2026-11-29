@@ -2,6 +2,7 @@
 // Só responde para quem o banco confirma como autorizado (lx_autorizado) — a página não consegue usar a função sem login.
 // Recebe só os códigos dos ativos (nunca quantidade ou valor). Até 40 códigos por chamada.
 // Com {historico:true} devolve o fechamento mensal (sem ajuste) dos últimos 5 anos: {historico:{SYM:{'AAAA-MM':close}}}.
+// Com {intraday:true} devolve o pregão atual de 5 em 5 minutos: {intraday:{SYM:{pts:[[ms,close]],prev,estado,fonte}}}; estado = pre | regular | pos | fechado.
 // Com {historico:true, diario:true, anos?:1..10} devolve o fechamento diário (padrão: último ano): {historico:{SYM:{'AAAA-MM-DD':close}}} (data local da bolsa).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -20,9 +21,24 @@ Deno.serve(async (req) => {
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
     const { data: ok, error } = await sb.rpc('lx_autorizado');
     if (error || ok !== true) return json({ erro: 'não autorizado' }, 403);
-    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean; anos?: number } = {};
+    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean; anos?: number; intraday?: boolean } = {};
     try { corpo = await req.json(); } catch (_) { /* vazio */ }
     const lista = (Array.isArray(corpo.simbolos) ? corpo.simbolos : []).map(String).filter((s) => /^[A-Z0-9.\-^=]{1,15}$/.test(s)).slice(0, 40);
+    if (corpo.intraday) {
+        const out: Record<string, unknown> = {}, agora = Date.now() / 1000;
+        await Promise.all(lista.slice(0, 12).map(async (s) => {
+            try {
+                const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=5m&range=1d&includePrePost=false`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+                const res = (await r.json())?.chart?.result?.[0]; if (!res) return;
+                const ts: number[] = res.timestamp ?? [], cl: (number | null)[] = res.indicators?.quote?.[0]?.close ?? [], m = res.meta ?? {}, p = m.currentTradingPeriod ?? {};
+                const pts = ts.map((t, i) => [t * 1000, cl[i]]).filter((x) => x[1] != null);
+                const dentro = (q: { start?: number; end?: number } | undefined) => q && q.start != null && q.end != null && agora >= q.start && agora < q.end;
+                const estado = dentro(p.regular) ? 'regular' : dentro(p.pre) ? 'pre' : dentro(p.post) ? 'pos' : 'fechado';
+                if (pts.length) out[s] = { pts, prev: m.chartPreviousClose ?? m.previousClose ?? null, estado, fonte: 'Yahoo Finance (5 min, atraso de ~15 min)' };
+            } catch (_) { /* ignora o símbolo */ }
+        }));
+        return json({ intraday: out });
+    }
     if (corpo.historico) {
         const hist: Record<string, Record<string, number>> = {};
         await Promise.all(lista.map(async (s) => {

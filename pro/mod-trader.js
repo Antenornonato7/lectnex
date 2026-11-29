@@ -333,4 +333,5 @@
             f.onsubmit = e => { e.preventDefault(); const n = id => Number(ctx.$(id).value); ctx.cache.mc = { n: Math.min(1000, Math.max(10, n('mc-n'))), s: Math.min(10000, Math.max(200, n('mc-s'))), cap: n('mc-cap'), ddLim: Math.min(100, Math.max(1, n('mc-dd'))) }; ctx.render(); };
         }
     });
+    window.LXPRO_TRADER = { trades, metricas, risco, calc, ATIVOS };
 })();

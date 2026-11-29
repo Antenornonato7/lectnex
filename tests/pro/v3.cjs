@@ -1,0 +1,69 @@
+// Lectnex PRO 3.0: prints e verificações (Market Intelligence, Trading Desk, menu, celular, PWA) com dados de demonstração.
+// Uso: node tests/pro/v3.cjs http://localhost:8766 [pasta-prints]
+const { chromium, devices } = require('playwright');
+const M = require('./mock.cjs');
+const BASE = process.argv[2] || 'http://localhost:8766', OUT = process.argv[3];
+const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Brasília
+(async () => {
+    const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
+    async function abrir(w, h, rota, extra = {}) {
+        const ctx = await br.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: OUT ? 2 : 1 }, extra)), p = await ctx.newPage(), errs = [];
+        p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errs.push(m.text()); });
+        await p.clock.install({ time: new Date(AGORA) });
+        await M.instalar(ctx, p, { agoraMs: AGORA });
+        await p.goto(BASE + '/pro/#/' + rota); await p.clock.runFor(2500); await p.waitForTimeout(600);
+        return { ctx, p, errs };
+    }
+    const vazaX = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    const DESK = [[1920, 1080], [1536, 960], [1440, 900], [1366, 768]], CEL = [[360, 800], [390, 844], [393, 852], [412, 915], [430, 932]];
+    for (const rota of ['market', 'desk']) {
+        for (const [w, h] of DESK.concat(CEL)) {
+            const { ctx, p, errs } = await abrir(w, h, rota);
+            const v = await vazaX(p); v > 0 ? erro(`${rota} ${w}px vaza ${v}px para a direita`) : ok(`${rota} ${w}×${h} sem rolagem lateral`);
+            errs.length ? erro(`${rota} ${w}px erros: ${errs.join(' | ').slice(0, 300)}`) : null;
+            const txt = await p.textContent('#main');
+            if (rota === 'market') ['Monitor Intermercados', 'Regime de Mercado', 'Lectnex Market Score', 'Heatmap Brasil', 'Correlação', 'Agenda Macro', 'Leitura de Mercado'].forEach(t => txt.includes(t) || erro(`${rota} ${w}px sem "${t}"`));
+            else ['Resultado do Dia', 'Taxa de Acerto', 'Profit Factor', 'Curva de Capital', 'Status Operacional', 'Trading Score', 'Calendário de Resultados', 'Performance por Estratégia', 'Performance por Horário', 'Trades Recentes', 'Leitura Operacional'].forEach(t => txt.includes(t) || erro(`${rota} ${w}px sem "${t}"`));
+            const svgs = await p.$$eval('.d-graf', l => l.length); svgs ? ok(`${rota} ${w}px gráfico desenhado`) : erro(`${rota} ${w}px sem gráfico principal`);
+            if (w <= 430) {
+                const peq = await p.$$eval('#main *', l => l.filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().width > 0 && parseFloat(getComputedStyle(e).fontSize) < 10).map(e => e.textContent.trim().slice(0, 20)));
+                peq.length > 12 ? erro(`${rota} ${w}px: ${peq.length} textos abaixo de 10px (${peq.slice(0, 4).join(', ')})`) : ok(`${rota} ${w}px textos legíveis (${peq.length} rótulos de eixo < 10px)`);
+                const toque = await p.$$eval('#tabbar button', l => l.every(b => b.getBoundingClientRect().height >= 44)); toque ? ok(`${rota} ${w}px barra inferior com toque ≥ 44px`) : erro(`${rota} ${w}px botões da barra < 44px`);
+            }
+            if (OUT) await p.screenshot({ path: `${OUT}/${rota}-${w}x${h}.png`, fullPage: true });
+            await ctx.close();
+        }
+    }
+    // menu lateral: recolher, tooltip, categorias, favoritos e recentes
+    { const { ctx, p } = await abrir(1440, 900, 'market');
+      (await p.isVisible('.side .item.ativo[data-go="market"]')) ? ok('menu: Market Overview marcado em dourado') : erro('menu: item ativo');
+      await p.click('[data-cat="research"]'); await p.waitForTimeout(200); (await p.isVisible('.item[data-go="screener"]')) ? ok('menu: categoria Research abre') : erro('menu: categoria não abre');
+      await p.click('#fav-mod'); await p.waitForTimeout(200); (await p.textContent('#side')).includes('Favoritos') ? ok('favoritar módulo aparece no menu') : erro('favoritos no menu');
+      await p.click('.item[data-go="correlacoes"]'); await p.clock.runFor(1500); await p.click('[data-cat="trader"]'); await p.waitForTimeout(150); await p.click('.item[data-go="desk"]'); await p.clock.runFor(1500); await p.waitForFunction(() => document.querySelector('#crumb').textContent.includes('Trading Desk'), null, { timeout: 8000 }).catch(() => { }); (await p.textContent('#side')).includes('Recentes') ? ok('módulos recentes no menu') : erro('recentes');
+      (await p.textContent('#crumb')).includes('Trading Desk') ? ok('cabeçalho mostra Trading Desk') : erro('cabeçalho');
+      await p.click('#side-recolher'); await p.waitForTimeout(300); const wSide = await p.$eval('#side', e => e.getBoundingClientRect().width); wSide < 80 ? ok(`menu recolhido (${Math.round(wSide)}px)`) : erro('menu não recolheu');
+      await p.hover('[data-cat="mi"]'); await p.waitForTimeout(200); (await p.isVisible('.side-tip')) ? ok('tooltip no menu recolhido') : erro('tooltip');
+      if (OUT) await p.screenshot({ path: `${OUT}/menu-recolhido-1440.png` });
+      await p.click('#side-recolher'); await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('Ctrl+K');
+      await p.fill('#search-q', 'monitor'); await p.waitForTimeout(100); const rb = await p.textContent('#search-res'); rb.includes('Market') ? ok('busca encontra o Market Overview') : erro('busca: ' + rb.slice(0, 100));
+      await p.keyboard.press('Escape');
+      await p.goto(BASE + '/pro/#/correlacoes'); await p.clock.runFor(2000); (await p.textContent('#crumb')).includes('Matriz de correlação') ? ok('rota antiga #/correlacoes continua funcionando') : erro('rota antiga');
+      await ctx.close(); }
+    // celular: barra inferior e central "Mais"
+    { const { ctx, p } = await abrir(390, 844, 'visao', { hasTouch: true, isMobile: true });
+      for (const [tb, h] of [['market', '#/market'], ['desk', '#/desk'], ['favoritos', '#/favoritos'], ['visao', '#/visao']]) { await p.tap(`[data-tb="${tb}"]`); await p.clock.runFor(1500); (await p.evaluate(() => location.hash)) === h ? ok(`barra inferior: ${tb}`) : erro(`barra inferior ${tb}`); }
+      await p.tap('[data-tb="mais"]'); await p.waitForTimeout(300); (await p.isVisible('#mais')) ? ok('Mais abre a central de módulos') : erro('Mais');
+      if (OUT) await p.screenshot({ path: `${OUT}/mais-390.png` });
+      const cats = await p.$$eval('#mais-body h3', l => l.map(x => x.textContent)); cats.length >= 6 ? ok('central com ' + cats.length + ' categorias: ' + cats.join(', ')) : erro('categorias: ' + cats);
+      await p.tap('#mais-body [data-go="patrimonio"]'); await p.clock.runFor(1500); (await p.evaluate(() => location.hash)) === '#/patrimonio' && !(await p.isVisible('#mais')) ? ok('Mais → Patrimônio navega e fecha') : erro('Mais → navegação');
+      await p.tap('#privacy-btn'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('modo privacidade no celular') : erro('privacidade');
+      await ctx.close(); }
+    // PWA: manifesto e service worker
+    { const { ctx, p } = await abrir(1440, 900, 'visao');
+      const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json())); man.display === 'standalone' && man.scope === '/pro/' && man.icons.length >= 3 ? ok('manifesto: standalone, escopo /pro/, ícones') : erro('manifesto');
+      const sw = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.scope : null; }); sw && sw.endsWith('/pro/') ? ok('service worker registrado no escopo /pro/') : console.log('aviso: service worker não registrou neste navegador de teste (' + sw + ')');
+      const swTxt = await p.evaluate(() => fetch('sw.js').then(r => r.text())); /supabase|\/data\//.test(swTxt) && swTxt.includes("!url.pathname.startsWith('/pro/')") ? ok('service worker não guarda Supabase nem /data/') : erro('service worker: regra de cache');
+      await ctx.close(); }
+    await br.close();
+    console.log(falhas.length ? `\n${falhas.length} FALHA(S)` : '\nTUDO OK'); process.exit(falhas.length ? 1 : 0);
+})();
