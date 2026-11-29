@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectnex PRO · Private Terminal</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+    <meta name="theme-color" content="#0B0D11">
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="pro.css?v=20261128a">
+</head>
+<body>
+    <!-- telas fora do terminal: carregando, configuração pendente, login, 2º fator, acesso negado -->
+    <div id="gate" class="gate">
+        <div class="gate-card">
+            <div class="brand"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span><b>LECTNEX</b> <em>PRO</em></div>
+            <p class="gate-sub">PRIVATE TERMINAL</p>
+            <div id="gate-body"><p class="muted">Carregando…</p></div>
+        </div>
+    </div>
+
+    <!-- terminal (só aparece depois que o banco confirma que o usuário é autorizado) -->
+    <div id="app" class="app" hidden>
+        <header class="topbar">
+            <button id="menu-btn" class="icon-btn" aria-label="Recolher ou abrir o menu" title="Menu ( [ )"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <div class="brand"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span><b>LECTNEX</b> <em>PRO</em><span class="brand-sep"></span><span class="brand-pt">PRIVATE TERMINAL</span></div>
+            <button id="search-open" class="search" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar módulo, ferramenta, indicador…</span><kbd>Ctrl + K</kbd></button>
+            <div class="top-actions">
+                <span id="fresh" class="fresh" title="Atualização dos dados públicos usados no terminal"></span>
+                <button id="privacy-btn" class="icon-btn" aria-pressed="false" title="Modo privacidade: ocultar valores ( P )"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="icon-btn" data-go="alertas" title="Central de alertas"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+                <button class="icon-btn" data-go="config" title="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+                <div class="user"><button id="user-btn" class="avatar" aria-haspopup="true" aria-expanded="false" title="Conta"></button>
+                    <div id="user-menu" class="user-menu" hidden><p id="user-mail" class="muted mono"></p><button data-go="seguranca">Segurança e acessos</button><button id="logout">Sair</button></div>
+                </div>
+            </div>
+        </header>
+        <nav id="side" class="side" aria-label="Módulos"></nav>
+        <main id="main" class="main" tabindex="-1"></main>
+    </div>
+
+    <!-- busca global -->
+    <div id="search" class="search-modal" hidden role="dialog" aria-modal="true" aria-label="Busca global">
+        <div class="search-box"><input id="search-q" type="search" placeholder="Digite: patrimônio, diário, correlação, Ibovespa…" autocomplete="off"><ul id="search-res"></ul><p class="muted small">↑ ↓ para escolher · Enter para abrir · Esc para fechar</p></div>
+    </div>
+
+    <script src="config.js?v=20261128a"></script>
+    <script src="vendor/supabase.js?v=2.45.4"></script>
+    <script src="pro.js?v=20261128a"></script>
+</body>
+</html>

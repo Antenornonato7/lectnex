@@ -1,0 +1,91 @@
+-- Teste das regras de segurança do Lectnex PRO num Postgres local que imita o Supabase (auth.uid, auth.jwt, papéis).
+-- Rodado por tests/pro/rls.sh. Qualquer falha aborta com erro.
+\set ON_ERROR_STOP on
+create role anon nologin; create role authenticated nologin;
+create schema auth;
+grant usage on schema auth to anon, authenticated;
+create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
+create table auth.mfa_factors (id serial, user_id uuid, status text);
+create table auth.identities (user_id uuid, provider text, identity_data jsonb);
+create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
+grant usage on schema public to anon, authenticated;
+\i supabase/migrations/0001_fundacao.sql
+\i supabase/migrations/0001_fundacao.sql
+\i supabase/migrations/0002_so_google.sql
+-- dono, intruso e e-mail não confirmado
+insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
+                              ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
+                              ('33333333-3333-3333-3333-333333333333', 'naoconf@gmail.com', null);
+insert into public.pro_autorizados values ('dono@gmail.com'), ('naoconf@gmail.com'), ('falso@gmail.com');
+insert into auth.identities values ('11111111-1111-1111-1111-111111111111', 'google', '{"email":"dono@gmail.com","email_verified":true}'),
+                                  ('22222222-2222-2222-2222-222222222222', 'google', '{"email":"intruso@gmail.com","email_verified":true}'),
+                                  ('33333333-3333-3333-3333-333333333333', 'google', '{"email":"naoconf@gmail.com","email_verified":true}');
+-- conta criada por e-mail/senha com um endereço autorizado (sem identidade Google): não pode valer
+insert into auth.users values ('44444444-4444-4444-4444-444444444444', 'falso@gmail.com', now());
+insert into auth.identities values ('44444444-4444-4444-4444-444444444444', 'email', '{"email":"falso@gmail.com","email_verified":true}');
+insert into public.pro_config (user_id, prefs) values ('22222222-2222-2222-2222-222222222222', '{"segredo": "do intruso"}');
+
+create function pg_temp.espera_erro(sql text, rotulo text) returns void language plpgsql as $$
+begin execute sql; raise exception 'FALHOU: % (deveria ser bloqueado)', rotulo;
+exception when others then if sqlerrm like 'FALHOU:%' then raise; end if; raise notice 'ok  bloqueado: % (%)', rotulo, sqlerrm; end $$;
+create function pg_temp.espera(sql text, esperado text, rotulo text) returns void language plpgsql as $$
+declare r text; begin execute sql into r; if r is distinct from esperado then raise exception 'FALHOU: % → % (esperado %)', rotulo, r, esperado; end if; raise notice 'ok  %: %', rotulo, r; end $$;
+grant execute on function pg_temp.espera_erro(text, text), pg_temp.espera(text, text, text) to anon, authenticated;
+
+-- 1. visitante anônimo (só a chave pública)
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.pro_config', 'anônimo lê preferências');
+select pg_temp.espera_erro('select count(*) from public.pro_acessos', 'anônimo lê acessos');
+select pg_temp.espera_erro('select count(*) from public.pro_autorizados', 'anônimo lê lista de autorizados');
+select pg_temp.espera_erro('select public.lx_registrar_acesso(''x'')', 'anônimo grava acesso');
+select pg_temp.espera_erro('select public.lx_autorizado()::text', 'anônimo chama lx_autorizado');
+select pg_temp.espera('select public.lx_ping()', 'ok', 'anônimo faz ping');
+reset role;
+
+-- 2. intruso logado com outra conta Google
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'intruso é autorizado?');
+select pg_temp.espera('select public.lx_registrar_acesso(''login'')::text', 'false', 'intruso registra login');
+select pg_temp.espera('select count(*)::text from public.pro_config', '0', 'intruso vê preferências (até as dele)');
+select pg_temp.espera('select count(*)::text from public.pro_acessos', '0', 'intruso vê acessos');
+select pg_temp.espera_erro('insert into public.pro_config (prefs) values (''{}'')', 'intruso cria preferências');
+select pg_temp.espera_erro('select count(*) from public.pro_autorizados', 'intruso lê lista de autorizados');
+select pg_temp.espera_erro('insert into public.pro_autorizados values (''intruso@gmail.com'')', 'intruso se autoriza');
+select pg_temp.espera_erro('delete from public.pro_acessos', 'intruso apaga o registro');
+reset role;
+
+-- 3. e-mail autorizado mas não confirmado
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'e-mail não confirmado é autorizado?');
+reset role;
+
+-- 3b. e-mail autorizado criado por e-mail/senha, sem Google
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'conta e-mail/senha com endereço autorizado');
+reset role;
+
+-- 4. dono
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'true', 'dono é autorizado?');
+select pg_temp.espera('select public.lx_registrar_acesso(''login'', ''teste'')::text', 'true', 'dono registra login');
+insert into public.pro_config (prefs) values ('{"privacidade": true}');
+select pg_temp.espera('select count(*)::text from public.pro_config', '1', 'dono vê só as próprias preferências');
+select pg_temp.espera_erro('update public.pro_config set user_id = ''22222222-2222-2222-2222-222222222222''', 'dono passa a linha para outro usuário');
+select pg_temp.espera('select count(*)::text from public.pro_acessos', '2', 'dono vê o registro de acessos (inclui a tentativa do intruso)');
+select pg_temp.espera_erro('delete from public.pro_acessos', 'dono apaga o registro pela API');
+-- limite de requisições
+do $$ begin for i in 1..19 loop perform public.lx_registrar_acesso('carga'); end loop; end $$;
+select pg_temp.espera_erro('select public.lx_registrar_acesso(''carga'')', '21º evento no mesmo minuto');
+reset role;
+
+-- 5. dono ativa o 2º fator: sessão sem 2º fator perde acesso
+insert into auth.mfa_factors (user_id, status) values ('11111111-1111-1111-1111-111111111111', 'verified');
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'dono com 2º fator, sessão aal1');
+select pg_temp.espera('select count(*)::text from public.pro_config', '0', 'dono aal1 vê preferências');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal2"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'true', 'dono com 2º fator, sessão aal2');
+select pg_temp.espera('select count(*)::text from public.pro_config', '1', 'dono aal2 vê preferências');
+reset role;
+\echo TODOS OS TESTES DE SEGURANÇA PASSARAM

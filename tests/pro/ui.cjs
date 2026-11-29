@@ -1,0 +1,66 @@
+// Teste da página /pro com o Supabase simulado na rede (só no teste): configuração pendente, sem login,
+// conta não autorizada (o banco responde false) e dono autorizado. Uso: node tests/pro/ui.cjs http://localhost:8766 [pasta-prints]
+const { chromium } = require('playwright');
+const BASE = process.argv[2] || 'http://localhost:8766', OUT = process.argv[3];
+const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const exp = Math.floor(Date.now() / 1000) + 3600;
+const user = email => ({ id: email.startsWith('dono') ? '11111111-1111-1111-1111-111111111111' : '22222222-2222-2222-2222-222222222222', aud: 'authenticated', role: 'authenticated', email, factors: [], app_metadata: { provider: 'google' }, user_metadata: {} });
+const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.x`;
+    return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u }; };
+(async () => {
+    const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
+    async function pagina({ config = true, email = null, autorizado = false, largura = 1440 }) {
+        const ctx = await br.newContext({ viewport: { width: largura, height: 900 } }), p = await ctx.newPage(), chamadas = [];
+        p.on('pageerror', e => erro('pageerror: ' + e.message));
+        await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+        await p.route('**/pro/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: config ? "window.LX_PRO_CONFIG={supabaseUrl:'https://teste.supabase.co',supabaseKey:'chave-publica-de-teste'};" : "window.LX_PRO_CONFIG={supabaseUrl:'',supabaseKey:''};" }));
+        await p.route('https://teste.supabase.co/**', async r => {
+            const u = r.request().url(); chamadas.push(u.replace('https://teste.supabase.co', ''));
+            if (u.includes('/rpc/lx_registrar_acesso')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(autorizado) });
+            if (u.includes('/auth/v1/logout')) return r.fulfill({ status: 204, body: '' });
+            if (u.includes('/auth/v1/user')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(user(email || 'x@x.com')) });
+            if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
+            if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
+            return r.fulfill({ contentType: 'application/json', body: '{}' });
+        });
+        if (email) await ctx.addInitScript(s => { localStorage.setItem('lx-pro-auth', s); }, JSON.stringify(sessao(email)));
+        await p.goto(BASE + '/pro/'); await p.waitForTimeout(1500);
+        return { p, ctx, chamadas };
+    }
+    // 1. sem configuração
+    { const { p, ctx } = await pagina({ config: false }); (await p.textContent('#gate')).includes('Configuração pendente') ? ok('sem configuração: mostra "configuração pendente"') : erro('sem configuração'); (await p.isVisible('#app')) && erro('terminal visível sem configuração'); await ctx.close(); }
+    // 2. sem login
+    { const { p, ctx } = await pagina({}); (await p.isVisible('#g-login')) ? ok('sem login: botão "Entrar com Google"') : erro('sem login'); (await p.isVisible('#app')) && erro('terminal visível sem login'); await ctx.close(); }
+    // 3. conta não autorizada
+    { const { p, ctx, chamadas } = await pagina({ email: 'intruso@gmail.com', autorizado: false });
+      const t = await p.textContent('#gate'); t.includes('Acesso negado') && t.includes('intruso@gmail.com') ? ok('conta não autorizada: "Acesso negado" com o e-mail') : erro('não autorizado: ' + t.slice(0, 120));
+      (await p.isVisible('#app')) ? erro('terminal visível para intruso') : ok('intruso não vê o terminal');
+      chamadas.some(c => c.includes('/auth/v1/logout')) ? ok('intruso é desconectado (logout no Supabase)') : erro('intruso não foi desconectado');
+      chamadas.some(c => c.includes('/rest/v1/pro_')) ? erro('página consultou tabela privada para intruso') : ok('nenhuma tabela privada consultada para o intruso');
+      await ctx.close(); }
+    // 4. dono autorizado (desktop e celular)
+    for (const largura of [1440, 390, 360]) {
+        const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, largura });
+        (await p.isVisible('#app')) ? ok(`dono (${largura}px): terminal aberto`) : erro(`dono (${largura}px): terminal não abriu`);
+        const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ov > 0 ? erro(`${largura}px vaza ${ov}px`) : ok(`${largura}px sem rolagem lateral`);
+        if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
+        if (largura === 1440) {
+            (await p.textContent('#main')).includes('Mercado hoje') ? ok('visão geral com "Mercado hoje"') : erro('visão geral');
+            await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
+            await p.fill('#search-q', 'diario'); const r = await p.textContent('#search-res'); r.includes('Diário operacional') ? ok('busca acha "Diário operacional"') : erro('busca: ' + r);
+            await p.keyboard.press('Enter'); await p.waitForTimeout(300); (await p.textContent('#main')).includes('Em construção') ? ok('módulo da Fase 5 aparece como "em construção"') : erro('em construção');
+            await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
+            await p.goto(BASE + '/pro/#/fontes'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('Fontes de dados') ? ok('página Fontes de dados') : erro('fontes');
+            if (OUT) await p.screenshot({ path: `${OUT}/pro-fontes-1440.png` });
+            await p.goto(BASE + '/pro/#/seguranca'); await p.waitForTimeout(1200); (await p.textContent('#main')).includes('Últimos acessos') ? ok('página Segurança com o registro de acessos') : erro('segurança');
+            if (OUT) await p.screenshot({ path: `${OUT}/pro-seguranca-1440.png` });
+        }
+        await ctx.close();
+    }
+    // 5. a página não é indexável e o site não guarda /pro no cache
+    { const ctx = await br.newContext(), p = await ctx.newPage(); await p.route(/fonts\./, r => r.abort()); await p.goto(BASE + '/pro/');
+      (await p.getAttribute('meta[name=robots]', 'content')).includes('noindex') ? ok('meta noindex') : erro('noindex'); await ctx.close(); }
+    await br.close();
+    console.log(falhas.length ? `\n${falhas.length} FALHA(S)` : '\nTODOS OS TESTES DA PÁGINA PASSARAM');
+    process.exit(falhas.length ? 1 : 0);
+})();
