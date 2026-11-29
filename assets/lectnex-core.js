@@ -1213,8 +1213,8 @@
     }
 
     /* ------------------------------------------------------------------ ALERTAS NO CELULAR (OneSignal) */
-    // Qualquer [data-lx-push] vira botão. As escolhas viram tags: surpresa, agenda (15 min antes), leitura (Leitura do Dia e Plano do Dia 8h45, ver scripts/plano_push.py).
-    const PUSH_OPTS = [['surpresa', 'Surpresas e manchetes fortes', 'Dado fora do consenso ou notícia de alto impacto (no máx. 5 por dia)'], ['agenda', 'Dado forte em 15 min', 'Payroll, IPCA, Copom, CPI…'], ['leitura', 'Leitura do Dia', 'Todo dia por volta das 7h45'], ['plano', 'Plano do Dia às 8h45', 'Nos dias de pregão: contrato vigente e dados fortes do dia']];
+    // Qualquer [data-lx-push] vira botão. As escolhas viram tags: surpresa, agenda (5 min antes), leitura (Leitura do Dia e Plano do Dia 8h45, ver scripts/plano_push.py).
+    const PUSH_OPTS = [['surpresa', 'Surpresas e manchetes fortes', 'Dado fora do consenso ou notícia de alto impacto (no máx. 5 por dia)'], ['agenda', 'Dado forte em 5 min', 'Payroll, IPCA, Copom, CPI… com horário e o que costuma mexer (WIN ▲, WDO ▼)'], ['leitura', 'Leitura do Dia', 'Todo dia por volta das 7h45'], ['plano', 'Plano do Dia às 8h45', 'Nos dias de pregão: contrato vigente e dados fortes do dia']];
     let osReady = null;
     function oneSignal() {
         if (osReady) return osReady;
