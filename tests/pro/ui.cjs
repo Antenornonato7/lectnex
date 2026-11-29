@@ -97,6 +97,14 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/dividendos'); await p.waitForTimeout(800); const td = await p.textContent('#main');
       td.includes('Proventos por mês') && td.includes('R$ 50,00') ? ok('Dividendos: gráfico e R$ 50,00 recebidos') : erro('dividendos: ' + td.slice(0, 300));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-div-1440.png`, fullPage: true });
+      await p.goto(BASE + '/pro/#/favoritos'); await p.waitForTimeout(800);
+      await p.fill('#fv-cod', 'aapl'); await p.fill('#fv-nota', 'comprar abaixo de 180'); await p.click('#fv-form button[type=submit]'); await p.waitForTimeout(900);
+      await p.keyboard.press('Control+k'); await p.fill('#search-q', 'petr4'); { const r = await p.textContent('#search-res'); r.includes('Adicionar PETR4 aos favoritos') ? ok('busca oferece "Adicionar PETR4 aos favoritos"') : erro('busca favoritos: ' + r); }
+      await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
+      { const tx = await p.textContent('#fv-tab'), nota = await p.inputValue('.fv-nota[data-cod="AAPL"]');
+        tx.includes('AAPL') && tx.includes('US$ 200,00') && tx.includes('PETR4') && tx.includes('na carteira') && nota === 'comprar abaixo de 180' ? ok('Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)') : erro('favoritos: ' + tx.replace(/\s+/g, ' ').slice(0, 700)); }
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-fav-1440.png`, fullPage: true });
+      await p.click('[data-fv-del="AAPL"]'); await p.waitForTimeout(300); (await p.textContent('#fv-tab')).includes('AAPL') ? erro('remover favorito') : ok('tirar da lista remove o ativo');
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });

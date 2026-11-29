@@ -32,7 +32,7 @@
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ---------- */
     const GRUPOS = [
         { id: 'terminal', nome: 'Terminal', ico: I.terminal, itens: [
-            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
+            ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2, true], ['busca', 'Busca global', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Internacional', 2, true], ['importacao', 'Importação de documentos', 2]] },
@@ -465,8 +465,18 @@
             ${lista.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th class="r">Taxas</th><th>Carteira</th><th></th></tr></thead><tbody>
             ${lista.map(m => { const a = ativoPor(m.ativo_id) || {}; const c = DB.carteiras.find(x => x.id === m.carteira_id) || {}; return `<tr><td class="num">${esc(m.data.split('-').reverse().join('/'))}</td><td class="mono">${esc(a.codigo)}</td><td>${esc(TIPOS[m.tipo])}${m.fator ? ` ×${num(m.fator, 2)}` : ''}${m.observacao ? `<div class="muted small">${esc(m.observacao)}</div>` : ''}</td>
                 <td class="r num pv">${m.quantidade != null ? num(m.quantidade, m.quantidade % 1 ? 4 : 0) : ''}</td><td class="r num pv">${m.preco != null ? num(m.preco, 2) : ''}</td><td class="r num pv">${m.valor != null ? num(m.valor, 2) : ''}</td><td class="r num pv">${Number(m.taxas) ? num(m.taxas, 2) : ''}</td><td class="small">${esc(c.nome)}</td>
-                <td class="r" style="white-space:nowrap"><button class="icon-btn" data-edit="${m.id}" title="Editar este lançamento" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
+                <td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-edit="${m.id}" title="Editar este lançamento" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
+        },
+        favoritos() {
+            const L = favLista();
+            return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Favoritos</em></h1></div>
+            <form id="fv-form" class="panel" autocomplete="off" style="margin-bottom:14px"><h2>Adicionar ativo <span class="src">${L.length}/${FAV_MAX}</span></h2>
+                <div class="fgrid"><label>Código<input id="fv-cod" required maxlength="12" placeholder="PETR4, HGLG11, AAPL…" style="text-transform:uppercase"></label>
+                <label>Anotação (opcional)<input id="fv-nota" maxlength="140" placeholder="Ex.: comprar abaixo de 30"></label></div>
+                <div id="fv-msg" style="margin-top:8px"></div><button class="btn btn-gold" type="submit" style="margin-top:8px">Adicionar</button>
+                <p class="small muted" style="margin:10px 0 0">Ações, FIIs, ETFs e BDRs da B3 pelo código (PETR4, HGLG11) e ativos dos EUA pelo ticker (AAPL, VOO). A lista fica só na sua conta. Também dá para adicionar pela busca (Ctrl+K): digite o código e escolha "Adicionar aos favoritos".</p></form>
+            <div id="fv-tab" class="panel" style="overflow-x:auto"><h2>Acompanhando</h2>${L.length ? '<p class="muted small">Carregando cotações…</p>' : '<div class="empty">Nenhum ativo na lista ainda. Adicione acima.</div>'}</div>`;
         },
         internacional() {
             const r = resumoPat(), us = r.linhas.filter(l => l.a.moeda === 'USD'), fxv = usdbrl();
@@ -714,6 +724,51 @@
             <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433). Ibovespa e IFIX: B3, fechamento do último dia do mês (os dois índices já incluem os proventos reinvestidos).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;
         box.querySelectorAll('[data-per]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('lx-pro-evo-per', b.dataset.per); } catch (_) { } montarEvolucao(); }));
     }
+    /* ---------- favoritos (lista guardada nas preferências da conta, protegida pelo RLS) ---------- */
+    const FAV_MAX = 60;
+    const favLista = () => Array.isArray(PREFS.favoritos) ? PREFS.favoritos : [];
+    const favSimb = cod => /^[A-Z]{4}\d{1,2}B?$/.test(cod) ? cod + '.SA' : cod;
+    function favAdd(cod, nota) {
+        cod = String(cod || '').trim().toUpperCase().replace(/\.SA$/, '');
+        if (!/^[A-Z0-9.\-]{1,12}$/.test(cod)) return 'Código inválido.';
+        const L = favLista(); if (L.some(x => x.cod === cod)) return `${cod} já está na lista.`;
+        if (L.length >= FAV_MAX) return `A lista tem o limite de ${FAV_MAX} ativos.`;
+        PREFS.favoritos = [...L, { cod, nota: (nota || '').trim().slice(0, 140), desde: new Date().toLocaleDateString('sv-SE', BRT) }]; DB.fav = null; salvarPrefs(); return null;
+    }
+    async function montarFavoritos() {
+        const box = $('fv-tab'), L = favLista();
+        if (box && L.length) {
+            if (!DB.fav || Date.now() - DB.fav.lido > 10 * 6e4) {
+                const simb = L.map(x => favSimb(x.cod));
+                const [q, h] = await Promise.all([sb.functions.invoke('cotacoes', { body: { simbolos: simb } }).then(r => (r.data && r.data.cotacoes) || {}).catch(() => ({})),
+                    sb.functions.invoke('cotacoes', { body: { simbolos: simb, historico: true } }).then(r => (r.data && r.data.historico) || {}).catch(() => ({}))]);
+                DB.fav = { lido: Date.now(), q, h };
+            }
+            if (!$('fv-tab')) return;
+            const { q, h } = DB.fav, atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+            const linhas = L.map(x => {
+                const s = favSimb(x.cod), at = DB.ativos.find(a => a.codigo === x.cod), cc = at && DB.cot[at.id], c = q[s] || (cc ? { preco: cc.preco, var: cc.var } : {}), H = h[s] || {}, meses = Object.keys(H).sort(), pr = c.preco;
+                const ant = meses.filter(k => k < atual).pop(), varMes = pr && ant ? (pr / H[ant] - 1) * 100 : null;
+                const ult12 = meses.filter(k => k < atual).slice(-12).map(k => H[k]).concat(pr ? [pr] : []);
+                const mx = ult12.length ? Math.max(...ult12) : null, mn = ult12.length ? Math.min(...ult12) : null;
+                const naCart = DB.ativos.some(a => a.codigo === x.cod && (DB.pos.get(a.id) || {}).qtd > 0);
+                return { x, pr, moeda: c.moeda || (s.endsWith('.SA') ? 'BRL' : 'USD'), dia: c.var, varMes, mx, mn, dist: pr && mx ? (pr / mx - 1) * 100 : null, naCart };
+            });
+            const faixa = l => l.pr && l.mx && l.mn && l.mx > l.mn ? `<div style="display:flex;align-items:center;gap:6px;min-width:150px"><span class="num small muted">${num(l.mn, 2)}</span><span style="position:relative;flex:1;height:4px;background:var(--line2);border-radius:2px"><span style="position:absolute;top:-3px;left:calc(${Math.max(0, Math.min(100, (l.pr - l.mn) / (l.mx - l.mn) * 100)).toFixed(1)}% - 5px);width:10px;height:10px;border-radius:50%;background:var(--gold)"></span></span><span class="num small muted">${num(l.mx, 2)}</span></div>` : '—';
+            box.innerHTML = `<h2>Acompanhando <span class="src">${L.length} ATIVO(S) · COTAÇÃO COM ATRASO</span></h2>
+            <table><thead><tr><th>Ativo</th><th class="r">Cotação</th><th class="r">Dia</th><th class="r">Mês</th><th>Faixa de 12 meses</th><th class="r">Da máxima</th><th>Anotação</th><th></th></tr></thead><tbody>
+            ${linhas.map(l => `<tr><td><span class="mono" style="font-weight:700">${esc(l.x.cod)}</span>${l.naCart ? ' <span class="small gold">· na carteira</span>' : ''}<div class="muted small">desde ${esc(l.x.desde.split('-').reverse().join('/'))}</div></td>
+                <td class="r num">${l.pr != null ? (l.moeda === 'USD' ? 'US$ ' : 'R$ ') + num(l.pr, 2) : '<span class="muted small">sem cotação</span>'}</td>
+                <td class="r num ${cls(l.dia)}">${pct(l.dia)}</td><td class="r num ${cls(l.varMes)}">${pct(l.varMes)}</td><td>${faixa(l)}</td><td class="r num ${cls(l.dist)}">${pct(l.dist)}</td>
+                <td><input class="fv-nota" data-cod="${esc(l.x.cod)}" value="${esc(l.x.nota)}" maxlength="140" placeholder="anotar…" style="min-width:160px;width:100%;background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 8px;font:inherit;font-size:13px"></td>
+                <td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-fv-mov="${esc(l.x.cod)}" title="Lançar compra deste ativo" aria-label="Lançar compra"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="icon-btn" data-fv-del="${esc(l.x.cod)}" title="Tirar da lista" aria-label="Tirar da lista"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:10px 0 0">Cotação e variação do dia: Yahoo Finance (atraso de ~15 min). Mês: contra o fechamento do mês anterior. Faixa de 12 meses e distância da máxima: pelos fechamentos mensais dos últimos 12 meses mais a cotação atual (não pega máximas dentro do mês). Não é recomendação.</p>`;
+        }
+        const f = $('fv-form'); if (f) f.onsubmit = e => { e.preventDefault(); const err = favAdd($('fv-cod').value, $('fv-nota').value); if (err) { $('fv-msg').innerHTML = `<div class="alert">${esc(err)}</div>`; return; } render(); };
+        document.querySelectorAll('.fv-nota').forEach(inp => inp.onchange = () => { const it = favLista().find(x => x.cod === inp.dataset.cod); if (it) { it.nota = inp.value.trim().slice(0, 140); salvarPrefs(); } });
+        document.querySelectorAll('[data-fv-del]').forEach(b => b.onclick = () => { PREFS.favoritos = favLista().filter(x => x.cod !== b.dataset.fvDel); salvarPrefs(); render(); });
+        document.querySelectorAll('[data-fv-mov]').forEach(b => b.onclick = () => { location.hash = `#/movimentacoes?novo=compra&cod=${encodeURIComponent(b.dataset.fvMov)}`; });
+    }
     function ligarFormulario() {
         const f = $('mv-form'); if (!f) return;
         const vis = () => {
@@ -849,6 +904,7 @@
                 await carregarPatrimonio(); render();
             });
         }
+        if (m.id === 'favoritos') montarFavoritos().catch(e => { const b = $('fv-tab'); if (b) b.innerHTML = `<h2>Acompanhando</h2><div class="alert">Não foi possível carregar as cotações: ${esc(e.message || e)}</div>`; });
         if (m.id === 'config') {
             $('cf-priv').onchange = e => { PREFS.privacidade = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
@@ -874,6 +930,10 @@
         const mods = Object.values(MOD).map(m => ({ t: m.nome, sub: m.ok ? m.grupo.nome : `${m.grupo.nome} · Fase ${m.fase}`, go: () => ir(m.id), k: norm(m.nome + ' ' + m.grupo.nome + ' ' + (PLANO[m.id] || []).join(' ')) }));
         const ext = FERRAMENTAS.map(([t, u]) => ({ t, sub: 'site Lectnex ↗', go: () => window.open(u, '_blank', 'noopener'), k: norm(t) }));
         resB = (n ? [...mods, ...ext].filter(x => n.split(/\s+/).every(p => x.k.includes(p))) : mods.filter(x => MOD[Object.keys(MOD).find(k => MOD[k].nome === x.t)].ok).concat(ext.slice(0, 6))).slice(0, 14);
+        const tk = q.trim().toUpperCase().replace(/\.SA$/, '');
+        const fvOp = { t: `Adicionar ${tk} aos favoritos`, sub: favLista().some(x => x.cod === tk) ? 'já está na lista · abrir' : 'Favoritos', go: () => { favAdd(tk, ''); location.hash = '#/favoritos'; render(); } };
+        // código da B3 (PETR4, HGLG11) vem primeiro; ticker curto dos EUA (AAPL) entra no fim, para não atrapalhar a busca por palavras
+        if (/^[A-Z]{4}\d{1,2}B?$/.test(tk)) resB = [fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
         selB = 0;
         $('search-res').innerHTML = resB.map((x, i) => `<li><button data-i="${i}" class="${i === 0 ? 'sel' : ''}"><span>${esc(x.t)}</span><span class="muted small">${esc(x.sub)}</span></button></li>`).join('') || '<li class="muted small" style="padding:8px">Nada encontrado.</li>';
         $('search-res').querySelectorAll('button').forEach(b => b.onclick = () => { fecharBusca(); resB[+b.dataset.i].go(); });
