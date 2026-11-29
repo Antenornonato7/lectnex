@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'sonda/**']
-    paths: [coletor/cvm_fundamentos.py]
+    paths: [coletor/cvm_fundamentos.py, coletor/fii_indicadores.py]
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Coletar
-        run: python3 coletor/cvm_fundamentos.py
+        run: python3 coletor/cvm_fundamentos.py && python3 coletor/fii_indicadores.py
       - name: Publicar se mudou
         run: |
           git config user.name "lectnex-bot"

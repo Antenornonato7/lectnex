@@ -240,6 +240,10 @@ def main():
 
     resumo, resultados = [], []
     alvo = [c for c in tks if c in cad and c in V.v]
+    vigia = {'B3SA3', 'BPAC11', 'EMBR3', 'EMBJ3', 'CPLE3', 'CPLE6', 'ITUB4'}
+    for c, l in tks.items():
+        if vigia & set(l):
+            print('diagnóstico', l[:3], 'cadastro' if c in cad else 'SEM CADASTRO', 'demonstrações' if c in V.v else 'SEM DEMONSTRAÇÕES', sorted({k[0] for k in V.v.get(c, {})})[-3:])
     print('empresas com demonstrações e ticker:', len(alvo))
     for n, cnpj in enumerate(alvo):
         fins = sorted({k[0] for k in V.v[cnpj]})
@@ -287,7 +291,7 @@ def main():
         cot = {t: yahoo(t) for t in lista[:3]}; time.sleep(0.15)
         prin = cot.get(tk) or next((cot[t] for t in lista if cot.get(t)), None)
         if not prin:
-            continue
+            print('sem cotação no Yahoo:', lista[:3]); continue
         t3 = next((t for t in lista if t.endswith('3') and cot.get(t)), None); t4 = next((t for t in lista if (t.endswith('4') or t.endswith('5') or t.endswith('6')) and cot.get(t)), None)
         if t3 and t4 and on and pn:
             mcap = cot[t3]['preco'] * on + cot[t4]['preco'] * pn
@@ -296,6 +300,9 @@ def main():
             mcap = base['preco'] * acoes if not tk.endswith('11') or not (on or pn) else (cot.get(t3) or prin)['preco'] * acoes
         else:
             mcap = None
+        # escala: parte das empresas informa a quantidade de ações em milhares; se o valor de mercado ficar irrisório perto do patrimônio, multiplica por mil
+        if mcap and B['pl'] and B['pl'] > 0 and mcap / B['pl'] < 0.02:
+            mcap *= 1000; acoes = acoes * 1000 if acoes else acoes
         fin = any(s in cad[cnpj]['setor'].lower() for s in ('banco', 'segur', 'financ', 'intermed', 'arrendamento', 'holding'))
         ebitda = (T['ebit'] + T['da']) if T['ebit'] is not None and T['da'] is not None else None
         ev = (mcap + B['divida'] - B['caixa']) if mcap is not None and not fin else None
