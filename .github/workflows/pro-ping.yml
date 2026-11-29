@@ -1,0 +1,26 @@
+# Lectnex PRO: chama a função pública lx_ping duas vezes por dia para o projeto gratuito do Supabase não ser pausado
+# por inatividade. Usa só a chave pública (de pro/config.js) e não lê dado nenhum.
+name: PRO · manter o banco acordado
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pro/config.js
+      - name: Ping
+        run: |
+          URL=$(grep -o "supabaseUrl: '[^']*'" pro/config.js | cut -d"'" -f2)
+          KEY=$(grep -o "supabaseKey: '[^']*'" pro/config.js | cut -d"'" -f2)
+          [ -n "$URL" ] || { echo "PRO ainda sem configuração."; exit 0; }
+          R=$(curl -s -m 20 -X POST "$URL/rest/v1/rpc/lx_ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          echo "resposta: $R"; [ "$R" = '"ok"' ]

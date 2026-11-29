@@ -6,16 +6,24 @@ create schema auth;
 grant usage on schema auth to anon, authenticated;
 create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
 create table auth.mfa_factors (id serial, user_id uuid, status text);
+create table auth.identities (user_id uuid, provider text, identity_data jsonb);
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
 grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0001_fundacao.sql
 \i supabase/migrations/0001_fundacao.sql
+\i supabase/migrations/0002_so_google.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
                               ('33333333-3333-3333-3333-333333333333', 'naoconf@gmail.com', null);
-insert into public.pro_autorizados values ('dono@gmail.com'), ('naoconf@gmail.com');
+insert into public.pro_autorizados values ('dono@gmail.com'), ('naoconf@gmail.com'), ('falso@gmail.com');
+insert into auth.identities values ('11111111-1111-1111-1111-111111111111', 'google', '{"email":"dono@gmail.com","email_verified":true}'),
+                                  ('22222222-2222-2222-2222-222222222222', 'google', '{"email":"intruso@gmail.com","email_verified":true}'),
+                                  ('33333333-3333-3333-3333-333333333333', 'google', '{"email":"naoconf@gmail.com","email_verified":true}');
+-- conta criada por e-mail/senha com um endereço autorizado (sem identidade Google): não pode valer
+insert into auth.users values ('44444444-4444-4444-4444-444444444444', 'falso@gmail.com', now());
+insert into auth.identities values ('44444444-4444-4444-4444-444444444444', 'email', '{"email":"falso@gmail.com","email_verified":true}');
 insert into public.pro_config (user_id, prefs) values ('22222222-2222-2222-2222-222222222222', '{"segredo": "do intruso"}');
 
 create function pg_temp.espera_erro(sql text, rotulo text) returns void language plpgsql as $$
@@ -50,6 +58,11 @@ reset role;
 -- 3. e-mail autorizado mas não confirmado
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', false);
 select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'e-mail não confirmado é autorizado?');
+reset role;
+
+-- 3b. e-mail autorizado criado por e-mail/senha, sem Google
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', false);
+select pg_temp.espera('select public.lx_autorizado()::text', 'false', 'conta e-mail/senha com endereço autorizado');
 reset role;
 
 -- 4. dono
