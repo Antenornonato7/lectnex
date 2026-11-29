@@ -35,7 +35,7 @@
             ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
-            ['renda-fixa', 'Renda fixa', 2], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
+            ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
         { id: 'research', nome: 'Research', ico: I.research, itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
             ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3]] },
@@ -453,6 +453,48 @@
                 <td class="r"><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
         },
+        'renda-fixa'() {
+            const RF = ['tesouro', 'cdb', 'lci_lca', 'debenture', 'previdencia'], FGC_ELEG = ['cdb', 'lci_lca'];
+            const IDX = { pre: 'Prefixado', cdi: 'CDI', ipca: 'IPCA+', selic: 'Selic', outro: 'Outro' };
+            const r = resumoPat(), linhas = r.linhas.filter(l => RF.includes(l.a.classe));
+            const hoje = new Date(new Date().toLocaleDateString('sv-SE', BRT) + 'T12:00:00-03:00');
+            const dias = d => d ? Math.round((new Date(d + 'T12:00:00-03:00') - hoje) / 864e5) : null;
+            const taxaTxt = a => a.rf_indexador == null ? '—' : a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, 1)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'pre' ? `${num(a.rf_taxa, 2)}% a.a.` : a.rf_indexador === 'selic' ? `Selic + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}`;
+            const tot = linhas.reduce((x, l) => x + l.val, 0);
+            const vencs = linhas.filter(l => l.a.rf_vencimento).sort((x, y) => x.a.rf_vencimento.localeCompare(y.a.rf_vencimento));
+            const prox = vencs.find(l => dias(l.a.rf_vencimento) >= 0), em90 = vencs.filter(l => { const d = dias(l.a.rf_vencimento); return d >= 0 && d <= 90; });
+            // FGC: até R$ 250 mil por CPF por instituição (CDB, LCI/LCA, LC); Tesouro e debênture não têm FGC
+            const porEmissor = {}; linhas.filter(l => FGC_ELEG.includes(l.a.classe) && l.a.rf_fgc !== false).forEach(l => { const e = (l.a.rf_emissor || 'emissor não informado').trim(); porEmissor[e] = (porEmissor[e] || 0) + l.val; });
+            const acima = Object.entries(porEmissor).filter(([e, v]) => v > 250000 && e !== 'emissor não informado');
+            const porIdx = {}; linhas.forEach(l => { const k = l.a.rf_indexador || 'nao'; porIdx[k] = (porIdx[k] || 0) + l.val; });
+            const semDados = linhas.filter(l => !l.a.rf_vencimento || !l.a.rf_indexador).length;
+            const k = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv">${v}</div><div class="sub">${sub}</div></div></div>`;
+            if (!linhas.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Renda fixa</em></h1></div><div class="empty">Nenhuma posição de renda fixa. Lance Tesouro, CDB, LCI/LCA, debêntures ou previdência em Movimentações (compra com quantidade 1 e o valor aplicado como preço, por exemplo) e depois preencha aqui vencimento e taxa.</div>`;
+            return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Renda fixa</em></h1></div>
+            <div class="grid kpis">${k('Total em renda fixa', brl(tot), `${num(tot / (r.mercado || 1) * 100, 1)}% do patrimônio`)}${k('Próximo vencimento', prox ? dBR(prox.a.rf_vencimento) : '—', prox ? `${esc(prox.a.codigo)} · em ${dias(prox.a.rf_vencimento)} dias` : 'preencha os vencimentos')}${k('Vencem em 90 dias', brl(em90.reduce((x, l) => x + l.val, 0)), `${em90.length} título(s)`)}${k('Títulos', String(linhas.length), semDados ? `${semDados} sem vencimento ou taxa` : 'todos com dados')}${k('Maior exposição no FGC', Object.keys(porEmissor).length ? brl(Math.max(...Object.values(porEmissor))) : '—', 'limite R$ 250 mil por instituição')}</div>
+            ${acima.length ? `<div class="alert" style="margin-top:14px">Acima do limite do FGC (R$ 250 mil por CPF por instituição): ${acima.map(([e, v]) => `${esc(e)} ${brl(v)}`).join(' · ')}. O valor acima do limite não tem garantia do FGC.</div>` : ''}
+            ${em90.filter(l => dias(l.a.rf_vencimento) <= 30).map(l => `<div class="note" style="margin-top:8px"><b>${esc(l.a.codigo)}</b> vence em ${dias(l.a.rf_vencimento)} dia(s) (${dBR(l.a.rf_vencimento)}).</div>`).join('')}
+            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Títulos</h2><table><thead><tr><th>Título</th><th>Emissor</th><th>Rentabilidade contratada</th><th>Vencimento</th><th>Liquidez</th><th class="r">Aplicado</th><th class="r">Valor atual</th><th class="r">Resultado</th><th></th></tr></thead><tbody>
+            ${linhas.map(({ a, p, cst, val, inf }) => { const d = dias(a.rf_vencimento), res = val - cst; return `<tr><td><b class="mono">${esc(a.codigo)}</b><div class="muted small">${esc(CLASSES[a.classe])}${FGC_ELEG.includes(a.classe) ? (a.rf_fgc === false ? ' · sem FGC' : ' · FGC') : ''}</div></td>
+                <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
+                <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
+                <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="muted small">${inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : 'pelo custo'}</div></td>
+                <td class="r num pv ${inf != null ? cls(res) : 'muted'}">${inf != null ? brl(res) : '—'}</td>
+                <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
+                <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+                    <label>Emissor<input data-k="rf_emissor" maxlength="80" value="${esc(a.rf_emissor || '')}" placeholder="Banco, Tesouro Nacional…"></label>
+                    <label>Indexador<select data-k="rf_indexador"><option value="">—</option>${Object.entries(IDX).map(([k2, v]) => `<option value="${k2}" ${a.rf_indexador === k2 ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+                    <label>Taxa (% do CDI, % a.a. ou spread)<input data-k="rf_taxa" type="number" step="0.01" min="0" value="${a.rf_taxa ?? ''}"></label>
+                    <label>Vencimento<input data-k="rf_vencimento" type="date" value="${a.rf_vencimento || ''}"></label>
+                    <label>Liquidez<select data-k="rf_liquidez"><option value="">—</option><option value="diaria" ${a.rf_liquidez === 'diaria' ? 'selected' : ''}>Diária</option><option value="vencimento" ${a.rf_liquidez === 'vencimento' ? 'selected' : ''}>No vencimento</option><option value="carencia" ${a.rf_liquidez === 'carencia' ? 'selected' : ''}>Com carência</option></select></label>
+                    <label>Fim da carência<input data-k="rf_carencia" type="date" value="${a.rf_carencia || ''}"></label>
+                    <label>Garantia do FGC<select data-k="rf_fgc"><option value="">—</option><option value="true" ${a.rf_fgc === true ? 'selected' : ''}>Sim</option><option value="false" ${a.rf_fgc === false ? 'selected' : ''}>Não</option></select></label>
+                    <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
+            </tbody></table></div>
+            <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
+                <p class="small muted" style="margin:8px 0 0">Valor atual = o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. O terminal não estima marcação a mercado nem rendimento.</p></div>`;
+        },
         dividendos() {
             const PROV = ['dividendo', 'jcp', 'rendimento'];
             const movs = DB.movs.filter(m => PROV.includes(m.tipo));
@@ -663,6 +705,17 @@
         $('main').innerHTML = html;
         if (m.id === 'movimentacoes') ligarFormulario();
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
+        if (m.id === 'renda-fixa') {
+            document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { const tr = $('rf-ed-' + b.dataset.rf); tr.hidden = !tr.hidden; });
+            document.querySelectorAll('[data-rf-salvar]').forEach(b => b.onclick = async () => {
+                const id = b.dataset.rfSalvar, upd = {};
+                $('rf-ed-' + id).querySelectorAll('[data-k]').forEach(el => { const v = el.value; upd[el.dataset.k] = v === '' ? null : el.dataset.k === 'rf_taxa' ? Number(v) : el.dataset.k === 'rf_fgc' ? v === 'true' : v; });
+                b.disabled = true;
+                const { error } = await sb.from('pro_ativos').update(upd).eq('id', id);
+                if (error) { alertar(error.message); b.disabled = false; return; }
+                await carregarPatrimonio(); render();
+            });
+        }
         if (m.id === 'config') {
             $('cf-priv').onchange = e => { PREFS.privacidade = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };

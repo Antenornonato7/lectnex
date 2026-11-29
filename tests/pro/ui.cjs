@@ -21,7 +21,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/auth/v1/user')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(user(email || 'x@x.com')) });
             if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
             if (u.includes('/rest/v1/pro_carteiras')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }]) });
-            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }]) });
+            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca', rf_taxa: 6.2, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }]) });
             if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
                 { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
                 { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
@@ -77,6 +77,10 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
       await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });
+      await p.goto(BASE + '/pro/#/renda-fixa'); await p.waitForTimeout(800); const trf = await p.textContent('#main');
+      trf.includes('IPCA + 6,20%') && trf.includes('15/05/2035') ? ok('Renda fixa: IPCA + 6,20%, vencimento 15/05/2035') : erro('renda fixa: ' + trf.slice(0, 300));
+      await p.click('[data-rf="a2"]'); (await p.isVisible('#rf-ed-a2')) ? ok('editar dados da renda fixa abre o formulário') : erro('editar rf');
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-rf-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/dividendos'); await p.waitForTimeout(800); const td = await p.textContent('#main');
       td.includes('Proventos por mês') && td.includes('R$ 50,00') ? ok('Dividendos: gráfico e R$ 50,00 recebidos') : erro('dividendos: ' + td.slice(0, 300));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-div-1440.png`, fullPage: true });

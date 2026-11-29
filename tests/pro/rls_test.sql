@@ -17,6 +17,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migrations/0003_patrimonio.sql
 \i supabase/migrations/0004_avaliacao.sql
 \i supabase/migrations/0004_avaliacao.sql
+\i supabase/migrations/0005_renda_fixa.sql
+\i supabase/migrations/0005_renda_fixa.sql
 -- dono, intruso e e-mail não confirmado
 insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'Dono@Gmail.com', now()),
                               ('22222222-2222-2222-2222-222222222222', 'intruso@gmail.com', now()),
@@ -108,6 +110,9 @@ select pg_temp.espera_erro('insert into public.pro_movimentacoes (carteira_id, a
 insert into public.pro_movimentacoes (carteira_id, ativo_id, data, tipo, valor) values ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001', '2026-11-20', 'avaliacao', 3800);
 select pg_temp.espera('select count(*)::text from public.pro_movimentacoes where tipo = ''avaliacao''', '1', 'dono grava avaliação (0004)');
 update public.pro_movimentacoes set preco = 36.6 where tipo = 'compra';
+update public.pro_ativos set rf_vencimento = '2028-01-03', rf_indexador = 'cdi', rf_taxa = 110, rf_emissor = 'Banco X', rf_fgc = true;
+select pg_temp.espera('select rf_indexador || rf_taxa::text from public.pro_ativos', 'cdi110.0000', 'dono grava dados de renda fixa (0005)');
+select pg_temp.espera_erro('update public.pro_ativos set rf_indexador = ''xyz''', 'indexador inválido');
 select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '3', 'histórico registra inserções e alteração');
 select pg_temp.espera_erro('delete from public.pro_mov_historico', 'apagar o histórico pela API');
 reset role;
@@ -116,6 +121,7 @@ select pg_temp.espera('select count(*)::text from public.pro_movimentacoes', '0'
 select pg_temp.espera('select count(*)::text from public.pro_carteiras', '0', 'intruso vê carteiras (até a dele)');
 select pg_temp.espera('select count(*)::text from public.pro_mov_historico', '0', 'intruso vê histórico');
 select pg_temp.espera_erro('insert into public.pro_ativos (codigo, classe) values (''X'', ''acao'')', 'intruso cadastra ativo');
+select pg_temp.espera('with u as (update public.pro_ativos set rf_taxa = 1 returning 1) select count(*)::text from u', '0', 'intruso altera renda fixa do dono');
 select pg_temp.espera('with d as (delete from public.pro_movimentacoes returning 1) select count(*)::text from d', '0', 'intruso apaga movimentações do dono');
 reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM
