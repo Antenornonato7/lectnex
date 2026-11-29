@@ -20,7 +20,7 @@ jobs:
             "https://www.tesourodireto.com.br/json/br/com/b3/tesourodireto/service/api/treasurybondsinfo.json" \
             "https://www.tesourodireto.com.br/o/rentabilidade/investir" \
             "https://api.radaropcoes.com/bonds.json" ; do
-            echo "== $u"; curl -sS -m 40 -A "Mozilla/5.0 (Lectnex-coletor)" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "$u" || true; head -c 300 /tmp/r 2>/dev/null; echo
+            echo "== $u"; curl -sS -m 40 -A "Mozilla/5.0 (Lectnex-coletor)" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "$u" || true; head -c 300 /tmp/r 2>/dev/null || true; echo; rm -f /tmp/r
           done
       - run: python3 coletor/tesouro.py || true
       - run: python3 coletor/cvm_cotas.py --meses 3 || true
