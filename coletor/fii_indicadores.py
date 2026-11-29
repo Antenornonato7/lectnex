@@ -29,6 +29,23 @@ def linhas(z, parte):
     return list(csv.DictReader(io.TextIOWrapper(z.open(nome), encoding='latin1'), delimiter=';')) if nome else []
 
 
+def cnpj(r):
+    k = next((c for c in r if c and c.upper().startswith('CNPJ')), None)
+    return (r.get(k) or '').strip() if k else ''
+
+
+def campo(r, *nomes):
+    for n in nomes:
+        for c in r:
+            if c and c.lower() == n.lower():
+                return r[c]
+    for n in nomes:
+        for c in r:
+            if c and n.lower() in c.lower():
+                return r[c]
+    return None
+
+
 def num(s):
     try:
         return float((s or '').replace(',', '.'))
@@ -56,14 +73,18 @@ def main():
             z = zipar(f'{FII}/INF_MENSAL/DADOS/inf_mensal_fii_{a}.zip')
         except Exception as e:
             print(f'::warning title=mensal {a}::{e}'); continue
-        for r in linhas(z, 'geral'):
-            isin = (r.get('Codigo_ISIN') or r.get('ISIN') or '').strip().upper()
+        G = linhas(z, 'geral'); C = linhas(z, 'complemento')
+        if G: print('colunas geral:', list(G[0].keys())[:30])
+        if C: print('colunas complemento:', list(C[0].keys())[:40])
+        for r in G:
+            isin = (campo(r, 'Codigo_ISIN', 'ISIN') or '').strip().upper()
             tk = isin[2:6] + '11' if len(isin) == 12 and isin.startswith('BR') else None
-            if tk in alvo and (r['CNPJ_Fundo'] not in geral or r['Data_Referencia'] > geral[r['CNPJ_Fundo']]['Data_Referencia']):
-                geral[r['CNPJ_Fundo']] = dict(r, tk=tk)
-        for r in linhas(z, 'complemento'):
-            c = r['CNPJ_Fundo']
-            comp.setdefault(c, []).append(r)
+            c = cnpj(r); r['Data_Referencia'] = campo(r, 'Data_Referencia') or ''
+            if tk in alvo and (c not in geral or r['Data_Referencia'] > geral[c]['Data_Referencia']):
+                geral[c] = dict(r, tk=tk)
+        for r in C:
+            r['Data_Referencia'] = campo(r, 'Data_Referencia') or ''
+            comp.setdefault(cnpj(r), []).append(r)
         print('mensal', a, 'ok')
     vac = defaultdict(lambda: [0.0, 0.0])
     for a in (hoje.year, hoje.year - 1):
@@ -75,17 +96,18 @@ def main():
         if not imv:
             continue
         ult = {}
+        print('colunas imóvel:', list(imv[0].keys())[:30])
         for r in imv:
-            c = r.get('CNPJ_Fundo'); d = r.get('Data_Referencia') or ''
+            c = cnpj(r); d = campo(r, 'Data_Referencia') or ''
             if c and d > ult.get(c, ''):
                 ult[c] = d
         for r in imv:
-            c = r.get('CNPJ_Fundo')
+            c = cnpj(r)
             if c in vac and vac[c][0] and a != hoje.year:
                 continue
-            if r.get('Data_Referencia') != ult.get(c):
+            if (campo(r, 'Data_Referencia') or '') != ult.get(c):
                 continue
-            area, pv = num(r.get('Area')) or 0, num(r.get('Percentual_Vacancia'))
+            area, pv = num(campo(r, 'Area')) or 0, num(campo(r, 'Percentual_Vacancia', 'Vacancia'))
             if pv is not None and area > 0:
                 vac[c][0] += area; vac[c][1] += area * (pv * 100 if pv <= 1 else pv)
         print('trimestral', a, 'ok')
@@ -97,18 +119,18 @@ def main():
         u = hist[-1]; y = yahoo(tk); time.sleep(0.15)
         evs = prov.get(tk, []); lim = (hoje - timedelta(days=365)).isoformat()
         r12 = sum(e['valor'] for e in evs if (e.get('com') or '') >= lim)
-        vpa = num(u.get('Valor_Patrimonial_Cotas'))
+        vpa = num(campo(u, 'Valor_Patrimonial_Cotas'))
         preco = y['preco'] if y else None
-        dym = [num(r.get('Percentual_Dividend_Yield_Mes')) for r in hist[-12:]]
+        dym = [num(campo(r, 'Percentual_Dividend_Yield_Mes')) for r in hist[-12:]]
         out.append({
-            'tk': tk, 'nome': (g.get('Nome_Fundo') or '').strip().title()[:70], 'segmento': (g.get('Segmento_Atuacao') or '').strip(), 'mandato': (g.get('Mandato') or '').strip(),
-            'gestao': (g.get('Tipo_Gestao') or '').strip(), 'ref': u['Data_Referencia'], 'pl': num(u.get('Patrimonio_Liquido')), 'vpa': vpa, 'cotistas': num(u.get('Total_Numero_Cotistas')),
-            'taxa_adm_mes': num(u.get('Percentual_Despesas_Taxa_Administracao')), 'dy_mes_cvm': num(u.get('Percentual_Dividend_Yield_Mes')),
-            'rent_mes': num(u.get('Percentual_Rentabilidade_Efetiva_Mes')),
+            'tk': tk, 'nome': (campo(g, 'Nome_Fundo') or '').strip().title()[:70], 'segmento': (campo(g, 'Segmento_Atuacao') or '').strip(), 'mandato': (campo(g, 'Mandato') or '').strip(),
+            'gestao': (campo(g, 'Tipo_Gestao') or '').strip(), 'ref': u['Data_Referencia'], 'pl': num(campo(u, 'Patrimonio_Liquido')), 'vpa': vpa, 'cotistas': num(campo(u, 'Total_Numero_Cotistas')),
+            'taxa_adm_mes': num(campo(u, 'Percentual_Despesas_Taxa_Administracao')), 'dy_mes_cvm': num(campo(u, 'Percentual_Dividend_Yield_Mes')),
+            'rent_mes': num(campo(u, 'Percentual_Rentabilidade_Efetiva_Mes')),
             'preco': preco, 'liq': round(y['liq']) if y and y['liq'] else None,
             'pvp': round(preco / vpa, 3) if preco and vpa else None, 'rend12': round(r12, 4) if r12 else None, 'dy12': round(r12 / preco, 4) if r12 and preco else None,
             'vacancia': round(vac[c][1] / vac[c][0], 2) if vac[c][0] else None,
-            'dy_hist': [{'ref': r['Data_Referencia'][:7], 'dy': num(r.get('Percentual_Dividend_Yield_Mes'))} for r in hist[-12:]],
+            'dy_hist': [{'ref': r['Data_Referencia'][:7], 'dy': num(campo(r, 'Percentual_Dividend_Yield_Mes'))} for r in hist[-12:]],
         })
     if len(out) < 40:
         print(f'::error::poucos FIIs ({len(out)})'); sys.exit(1)
