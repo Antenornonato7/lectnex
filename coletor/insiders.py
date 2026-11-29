@@ -64,7 +64,9 @@ def tickers(anos):
             if mercado and 'Bolsa' not in mercado and 'bolsa' not in mercado:
                 continue
             out[r['CNPJ_Companhia']].add(cod)
-    return {k: sorted(v, key=lambda t: (not t.endswith(('3', '4', '11')), t)) for k, v in out.items()}
+    # ordem de preferência para o ticker principal: unit, PN, ON (no Brasil a PN costuma ser a mais negociada), depois o resto
+    pref = lambda t: (0 if t.endswith('11') else 1 if t.endswith('4') else 2 if t.endswith('3') else 3, t)
+    return {k: sorted(v, key=pref) for k, v in out.items()}
 
 
 def main():

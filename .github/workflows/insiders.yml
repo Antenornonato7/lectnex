@@ -1,4 +1,5 @@
-# Compras e vendas de diretores e controladores (data/insiders.json): todo dia às 6h43; a CVM atualiza os dados toda semana.
+# Compras e vendas de diretores e controladores (data/insiders.json) + páginas insiders/<ticker>.html:
+# todo dia às 6h43 (Relógio); a CVM atualiza os dados toda semana, então quase sempre não há mudança.
 name: Insiders da CVM
 
 on:
@@ -15,14 +16,31 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Coletar
         run: python3 coletor/insiders.py
+      - name: Gerar páginas (insiders/ e link nas páginas de fundos)
+        id: paginas
+        run: |
+          python3 scripts/insiders_paginas.py | tee saida.txt
+          python3 scripts/acoes_paginas.py > /dev/null
+          echo "paginas=$(grep '^PAGINAS=' saida.txt | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          rm -f saida.txt
       - name: Publicar se mudou
+        id: pub
         run: |
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
-          git add data/insiders.json
-          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "insiders: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
+          git add data/insiders.json insiders acoes sitemap.xml
+          if git diff --cached --quiet; then echo "Sem mudança."; echo "ok=0" >> "$GITHUB_OUTPUT"; else
+            git commit -m "insiders: $(date -u +%Y-%m-%dT%H:%M)"
+            ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Avisar buscadores das páginas que mudaram (IndexNow)
+        if: steps.pub.outputs.ok == '1' && steps.paginas.outputs.paginas != ''
+        env:
+          PAGINAS: ${{ steps.paginas.outputs.paginas }}
+        run: sleep 90 && python3 coletor/indexnow.py
