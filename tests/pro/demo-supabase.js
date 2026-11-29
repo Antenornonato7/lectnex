@@ -55,7 +55,8 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 }],
         pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],
-        pro_trades_historico: [], pro_movimentacoes_historico: []
+        pro_trades_historico: [], pro_movimentacoes_historico: [], pro_webhook_tokens: [], pro_webhook_falhas: [],
+        pro_sinais: [{ id: 's1', indicador: 'ancora', ticker: 'BMFBOVESPA:WINZ2026', contrato: 'WINZ26', timeframe: '5', tipo: 'rompimento', direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, recebido_em: new Date(Date.now() - 36e5).toISOString() }]
     };
     let uid = 1000;
     function consulta(tabela) {
@@ -63,7 +64,7 @@
         const exec = () => {
             const T = DB[tabela] = DB[tabela] || [];
             const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
-            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++) }, x)); T.push(...L); return { data: L, error: null }; }
+            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: L, error: null }; }
             if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
             if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados)); return { data: null, error: null }; }
             if (st.op === 'delete') { DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
