@@ -219,7 +219,8 @@ def registrar_placar_historico(ad):
 
 
 def semana_em_eventos():
-    """Sexta: os eventos fortes da semana (Antes × Depois) e o placar acumulado, para o canal."""
+    """Desligada em 28/11/2026: o resumo "o histórico acertou?" não é mais publicado (pedido do Antenor)."""
+    return []
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
     from ultimo_pregao import ultimo_da_semana
     if not ultimo_da_semana(hoje):
@@ -330,7 +331,7 @@ def main():
             if not SO_STORY:
                 json.dump(placar, open('data/placar-termometro.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             if tot: resumo['placar'] = {'ok': ok, 'tot': tot, 'n': len(ult)}
-            linhas += ['', '🎯 <b>Viés do modelo na abertura</b>'] + partes + [(f'Placar dos últimos {len(ult)} pregões:' if len(ult) > 1 else 'Placar (1º pregão):') + f' <b>{ok}/{tot}</b> ({ok / tot * 100:.0f}%)' if tot else '']
+            # 28/11/2026: acerto e erro não são mais publicados (pedido do Antenor); o registro continua só como dado interno
 
     try:
         ad = antes_depois()

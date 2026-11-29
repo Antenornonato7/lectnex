@@ -1,5 +1,5 @@
 """Reel da semana (1080×1920, 20 s, sem áudio): o Ibovespa da semana se desenhando dia a dia, a manchete que mais mexeu
-em cada pregão, o resultado da semana (Ibovespa e dólar) e o placar "o histórico acertou?". Roda no fechamento de sexta.
+em cada pregão, o resultado da semana (Ibovespa e dólar) e a chamada para o site (sem placar de acerto, pedido de 28/11/2026). Roda no fechamento de sexta.
 Lê data/dias/AAAA-MM-DD.json (gravados pelo fechamento), data/placar-termometro.json e data/placar-historico.json.
 Uso: python3 scripts/reel_semana.py [saida.mp4] [--data AAAA-MM-DD] [--capa capa.png] [--legenda legenda.txt] [--quadros t1,t2 pasta] [--forcar]
 """
@@ -17,7 +17,7 @@ from og_leitura import CARD, LINE, MUTED, ORANGE, TEAL_L, VERDE, VERMELHO, WHITE
 from reel_dia import BG, M, eback, ease, mix  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-A, B, C, TOTAL = 1.8, 14.0, 17.0, 20.0  # gancho | semana dia a dia | resultado | placar e chamada
+A, B, C, TOTAL = 1.8, 14.0, 17.0, 20.0  # gancho | semana dia a dia | resultado | chamada
 BRT = dt.timezone(dt.timedelta(hours=-3))
 SIG = ['SEG', 'TER', 'QUA', 'QUI', 'SEX']
 
@@ -184,28 +184,16 @@ class Semana:
             return im
         k = t - C
         a = ease(k / 0.35)
-        self.centro(d, 520, 'O nosso placar da semana', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
-        y = 660
-        for rot, (n, ok) in (('Viés do modelo', self.pterm), ('Histórico nos eventos', self.phist)):
-            if not n:
-                continue
-            d.rectangle([M + 40, y, W - M - 40, y + 150], fill=mix(CARD, a), outline=mix(LINE, a), width=2)
-            d.text((M + 80, y + 50), rot, font=self.F['med'], fill=mix(MUTED, a))
-            t2 = f'{ok} de {n}'
-            f2 = fonte('InterDisplay-Bold.otf', 72)
-            d.text((W - M - 80 - d.textlength(t2, font=f2), y + 34), t2, font=f2, fill=mix(VERDE if ok / n >= 0.5 else VERMELHO, a))
-            y += 180
-        if y == 660:
-            self.centro(d, 700, 'Placar começa a contar nesta semana', self.F['med'], mix(MUTED, a))
-            y += 100
-        self.centro(d, y + 20, 'Com os erros também.', self.F['med'], mix(TEAL_L, a))
-        if k > 0.8:
-            e = eback((k - 0.8) / 0.4)
+        self.centro(d, 600, 'O que mexeu em cada dia,', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
+        self.centro(d, 690, 'todo pregão, no site', fonte('InterDisplay-Bold.otf', 70), mix(WHITE, a))
+        y = 760
+        if k > 0.6:
+            e = eback((k - 0.6) / 0.4)
             bw, bh = 820 * (0.85 + 0.15 * e), 140 * (0.85 + 0.15 * e)
             x0, y0 = (W - bw) / 2, y + 130 + (140 - bh) / 2
             d.rectangle([x0, y0, x0 + bw, y0 + bh], fill=ORANGE)
             f = fonte('InterDisplay-Bold.otf', 60 * (0.85 + 0.15 * e))
-            self.centro(d, y0 + (bh - 74 * (0.85 + 0.15 * e)) / 2, 'lectnex.com.br/placar', f, BG)
+            self.centro(d, y0 + (bh - 74 * (0.85 + 0.15 * e)) / 2, 'lectnex.com.br', f, BG)
         if k > 1.3:
             c = ease((k - 1.3) / 0.3)
             for i, l in enumerate(('Reação de 30 min depois da manchete; o movimento não prova causa.',
@@ -219,9 +207,6 @@ class Semana:
              + (f' · dólar {pct(self.vdol)}' if self.vdol is not None else ''), '']
         if top:
             l.append(f'A manchete que mais mexeu: {SIG[top["d"].weekday()].lower()} às {top["top"]["hora"]}, {pct(top["top"]["ibov30"])} em 30 min.')
-        n, ok = self.pterm
-        if n:
-            l.append(f'O viés do nosso modelo (experimental) acertou {ok} de {n} nesta semana. Placar completo, com os erros, em lectnex.com.br/placar.')
         l += ['Qual dia da semana você operou melhor? Comente.', '', 'Conteúdo educacional, não é recomendação.',
               '#ibovespa #dolar #daytrade #miniindice #minidolar #b3 #mercadofinanceiro']
         return '\n'.join(l)

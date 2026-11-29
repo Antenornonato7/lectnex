@@ -85,7 +85,7 @@
         const SET = { bullish: '▲ alta', bearish: '▼ baixa', neutro: '● neutro' };
         if (fech && (fech.win || fech.wdo)) {
             $('pg-term-t').textContent = LX.iso(ref) === today ? 'Fechamento de hoje' : `Fechamento de ${LX.weekday(ref)} ${LX.brShort(ref)}`;
-            $('pg-term').innerHTML = [['win', 'IBOVESPA · WIN'], ['wdo', 'DÓLAR · WDO']].filter(([k]) => fech[k]).map(([k, nome]) => { const x = fech[k]; return `<div class="flex-1 min-w-0"><span class="font-mono text-[11px] text-slate-500">${nome}</span><strong class="block font-mono text-lg">${pc(x.var_pct)}</strong><span class="block font-mono text-[11px] text-slate-500">viés ${SET[x.leitura] || ''} · <b class="${x.acerto ? 'text-emerald-500' : 'text-rose-500'}">${x.acerto ? '✓ acertou' : '✗ errou'}</b></span></div>`; }).join('');
+            $('pg-term').innerHTML = [['win', 'IBOVESPA · WIN'], ['wdo', 'DÓLAR · WDO']].filter(([k]) => fech[k]).map(([k, nome]) => { const x = fech[k]; return `<div class="flex-1 min-w-0"><span class="font-mono text-[11px] text-slate-500">${nome}</span><strong class="block font-mono text-lg">${pc(x.var_pct)}</strong></div>`; }).join('');
         } else {
             $('pg-term-t').textContent = 'Viés do modelo na abertura';
             $('pg-term').innerHTML = leitura && leitura.termometro && leitura.data === today

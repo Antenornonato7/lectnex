@@ -120,13 +120,6 @@ jobs:
           python3 scripts/reel_semana.py "$RUNNER_TEMP/reel-semana.mp4" --capa "$RUNNER_TEMP/reel-semana-capa.png" --legenda "$RUNNER_TEMP/reel-semana-legenda.txt" || { echo "::warning::Falha ao gerar o reel da semana."; exit 0; }
           [ -f "$RUNNER_TEMP/reel-semana.mp4" ] || exit 0
           python3 -c "import sys; sys.path.insert(0, 'scripts'); from kit import registrar_video; registrar_video(sys.argv[1], open(sys.argv[2], encoding='utf-8').read(), sys.argv[3], 'reel-semana', 'Reel da semana')" "$RUNNER_TEMP/reel-semana.mp4" "$RUNNER_TEMP/reel-semana-legenda.txt" "$RUNNER_TEMP/reel-semana-capa.png"
-      - name: Story do placar da semana (sextas) no Telegram privado
-        if: ${{ !inputs.previa_story }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
-          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/story_placar.py "$RUNNER_TEMP/placar-semana.png" || echo "::warning::Falha no story do placar da semana."
       - name: Salvar placar do termômetro
         id: salvar
         if: ${{ !inputs.previa_story }}

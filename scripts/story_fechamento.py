@@ -1,4 +1,4 @@
-"""Story do fechamento (1080×1920): Ibovespa, dólar, maiores altas e baixas, placar do termômetro e agenda de amanhã.
+"""Story do fechamento (1080×1920): Ibovespa, dólar, maiores altas e baixas e agenda de amanhã.
 Lê o resumo que coletor/fechamento.py grava (FECH_JSON) e envia no Telegram PRIVADO do dono.
 Uso: python3 scripts/story_fechamento.py resumo.json [saida.png] [--previa "texto da faixa de prévia"]
 """
@@ -110,29 +110,6 @@ def gerar(r, saida, previa=None):
             dr.text((M, y), 'Reação de hoje: medida na abertura de amanhã', font=fonte('Inter-Medium.otf', 26), fill=MUTED)
             y += 40
         y += 12
-
-    # termômetro da manhã × fechamento
-    term = r.get('termometro') or {}
-    if term and y + 150 < 1440:
-        y += 6
-        dr.text((M, y), 'VIÉS DO MODELO NA ABERTURA', font=fl, fill=ORANGE)
-        y += 48
-        ft = fonte('Inter-Medium.otf', 34)
-        for k in ('win', 'wdo'):
-            if k not in term:
-                continue
-            t = term[k]
-            ok = t.get('acerto')
-            txt = f'{k.upper()} {SETA.get(t.get("leitura"), "")}  →  '
-            fj = fonte('JetBrainsMono-Bold.ttf', 34)
-            dr.text((M, y), txt, font=fj, fill=WHITE)
-            dr.text((M + dr.textlength(txt, font=fj), y), 'acertou' if ok else 'errou', font=fj, fill=VERDE if ok else VERMELHO)
-            y += 50
-        p = r.get('placar')
-        if p and p.get('tot') and y + 48 < 1440:
-            s = f'Placar dos últimos {p["n"]} pregões: {p["ok"]}/{p["tot"]} ({p["ok"] / p["tot"] * 100:.0f}%)' if p['n'] > 1 else f'Placar do 1º pregão: {p["ok"]}/{p["tot"]}'
-            dr.text((M, y + 4), s, font=fonte('Inter-Medium.otf', 28), fill=MUTED)
-            y += 48
 
     # agenda do próximo pregão, se couber
     ag = r.get('agenda')

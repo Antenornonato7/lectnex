@@ -124,7 +124,6 @@ def main():
     if ib: t.append(f'Ibovespa <b>{br(ib, 0)}</b> ({pct(ibv)} na semana)')
     if us: t.append(f'Dólar <b>R$ {br(us, 3)}</b> ({pct(usv)} na semana)')
     if juros: t.append(f'Juro prefixado {juros[0]}: <b>{br(juros[1])}%</b> ({"+" if juros[2] >= 0 else "−"}{abs(round(juros[2]))} bps)')
-    if tot: t += ['', f'🎯 Viés do modelo: <b>{ok}/{tot}</b> acertos na semana']
     if top3: t += ['', '📰 <b>As notícias que mais mexeram</b>'] + [f'{dt.date.fromisoformat(d):%d/%m} {mk["hora"]} · {e(mk["titulo"][:90])} → {nome} {pct(v)} em 30 min' for d, mk, nome, v in top3]
     if surp: t += ['', '⚡ <b>Surpresas</b>'] + [f'{FLAG.get(x.get("pais"), "")} {e(x["evento"])}: {e(x["resultado"])} (cons. {e(x.get("consenso") or "—")})' for x in surp[:5]]
     if altos: t += ['', '📅 <b>Próxima semana</b>'] + [f'{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {e(x.get("hora") or "")} {FLAG.get(x.get("pais"), "")} {e(x["evento"])}' for x in altos]
@@ -138,7 +137,6 @@ def main():
     if ib: m.append(f'- **Ibovespa:** {br(ib, 0)} pontos ({pct(ibv)} na semana)')
     if us: m.append(f'- **Dólar à vista:** R$ {br(us, 3)} ({pct(usv)} na semana)')
     if juros: m.append(f'- **Juro prefixado {juros[0]} (Tesouro):** {br(juros[1])}% ao ano ({"+" if juros[2] >= 0 else "−"}{abs(round(juros[2]))} bps)')
-    if tot: m += ['', f'**Placar do viés do modelo (experimental):** {ok} de {tot} acertos na semana. [Ver o histórico]({SITE}#placar-term)']
     if top3: m += ['', '## As notícias que mais mexeram'] + [f'- **{dt.date.fromisoformat(d):%d/%m} {mk["hora"]}** · {mk["titulo"]} → {nome} **{pct(v)}** em 30 min ([o dia completo]({SITE}manchetes/{d}.html))' for d, mk, nome, v in top3]
     if surp: m += ['', '## Surpresas da semana'] + [f'- {x["evento"]}: **{x["resultado"]}** (consenso {x.get("consenso") or "—"}){" — " + x["surpresa"]["reacao"] if x["surpresa"].get("reacao") else ""}' for x in surp[:6]]
     if altos: m += ['', '## O que move WIN, WDO e DI na próxima semana'] + [f'- **{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {x.get("hora") or ""}** · {x["evento"]}' for x in altos]
@@ -157,7 +155,6 @@ def main():
         if juros: cards.append((f'PRÉ {juros[0]}', br(juros[1]) + '%', f'{"+" if juros[2] >= 0 else "−"}{abs(round(juros[2]))} bps', H.VERM if juros[2] > 0 else H.VERDE))
         bl = [H.paragrafo(f'Os números da semana de <strong>{seg:%d/%m} a {sex:%d/%m}</strong> e o que vem pela frente.')]
         if cards: bl.append(H.secao('Como fechou', H.numeros(cards)))
-        if tot: bl.append(H.paragrafo(f'🎯 <strong>Viés do modelo (experimental):</strong> {ok} de {tot} acertos na semana.', 14))
         if top3: bl.append(H.secao('As notícias que mais mexeram', H.lista([f'<strong>{dt.date.fromisoformat(d):%d/%m} {H.e(mk["hora"])}</strong> · {H.e(mk["titulo"])} → {nome} <strong style="color:{H.var(v)[1]}">{H.var(v)[0]}</strong> em 30 min · <a href="{SITE}manchetes/{d}.html" style="color:{H.TEAL_D}">o dia completo</a>' for d, mk, nome, v in top3])))
         if surp: bl.append(H.secao('Surpresas da semana', H.lista([f'<strong>{H.e(x["evento"])}:</strong> {H.e(x["resultado"])} (consenso {H.e(x.get("consenso") or "—")})' + (f'<br><span style="color:{H.CINZA};font-size:14px">{H.e(x["surpresa"]["reacao"])}</span>' if x["surpresa"].get("reacao") else '') for x in surp[:6]]), H.ORANGE))
         if altos: bl.append(H.secao('O que move WIN, WDO e DI na próxima semana', H.lista([f'<strong>{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {H.e(x.get("hora") or "")}</strong> · {H.e(x["evento"])}' for x in altos])))
