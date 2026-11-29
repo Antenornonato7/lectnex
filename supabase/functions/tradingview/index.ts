@@ -9,6 +9,9 @@
 //  6. anti-replay: "enviado_em" precisa estar a até 5 min do relógio do servidor; atrasado (barra fechada há mais de 2 períodos) é gravado e marcado;
 //  7. dedupe: o mesmo "id" do evento não entra duas vezes (unique no banco).
 // Toda recusa fica em pro_webhook_falhas (sem guardar o token).
+// Aviso no celular (opcional): alerta confirmado, no horário e do indicador escolhido em Configurações do PRO vira push do OneSignal
+// só para o aparelho ligado à conta do dono (external_id = id do usuário). Precisa dos segredos ONESIGNAL_APP_ID e ONESIGNAL_API_KEY
+// no Supabase; sem eles, nada é enviado. O push sai depois da resposta ao TradingView (não atrasa o webhook).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 export const IPS_TRADINGVIEW = ['52.89.214.238', '34.212.75.30', '54.218.53.128', '52.32.178.7'];
@@ -50,6 +53,21 @@ export function validar(corpo: unknown, agora: Date): { ok: true; sinal: Sinal }
         preco, stop, alvo, confirmado: !(conf === false || conf === 'false' || conf === 0), atrasado, barra_em: barra.toISOString(), enviado_em: enviado.toISOString(), bruto: c } };
 }
 
+export type PrefsPush = { ativo?: boolean; ini?: string; fim?: string; indicadores?: string[] };
+// decide se um sinal vira aviso no celular: confirmado, não atrasado, indicador escolhido, dia útil e dentro da janela (horário de Brasília)
+export function deveAvisar(s: Pick<Sinal, 'indicador' | 'confirmado' | 'atrasado'>, p: PrefsPush | null | undefined, agora: Date): boolean {
+    const P = Object.assign({ ativo: true, ini: '08:45', fim: '18:30', indicadores: ['ancora', 'smc', 'ancora_smc'] }, p || {});
+    if (!P.ativo || !s.confirmado || s.atrasado || !P.indicadores.includes(s.indicador)) return false;
+    const brt = new Date(agora.getTime() - 3 * 3600e3), dia = brt.getUTCDay(), hm = brt.toISOString().slice(11, 16);
+    return dia > 0 && dia < 6 && hm >= P.ini && hm <= P.fim;
+}
+const NOMES: Record<string, string> = { ancora: 'Âncora PRO', smc: 'SMC PRO', elefante: 'Barra Elefante', ancora_smc: 'Âncora + SMC 3.0', outro: 'Lectnex' };
+export function textoAviso(s: Sinal) {
+    const n = (v: number | null) => v == null ? '' : v.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    const dir = s.direcao === 'compra' ? '▲ Compra' : s.direcao === 'venda' ? '▼ Venda' : 'Neutro';
+    return { titulo: `${NOMES[s.indicador] || 'Lectnex'} · ${s.contrato || s.ticker} ${s.timeframe}`, corpo: `${dir} · ${s.tipo}${s.preco != null ? ` em ${n(s.preco)}` : ''}${s.stop != null ? ` · stop ${n(s.stop)}` : ''}${s.alvo != null ? ` · alvo ${n(s.alvo)}` : ''}` };
+}
+
 export async function sha256(s: string) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 
 export type Deps = {
@@ -59,6 +77,8 @@ export type Deps = {
     inserir: (row: Sinal & { user_id: string; token_id: string }) => Promise<'ok' | 'duplicado'>;
     falha: (motivo: string, ip: string, userId: string | null) => Promise<void>;
     usou: (tokenId: string) => Promise<void>;
+    avisar?: (row: Sinal & { user_id: string }) => Promise<void>;
+    depois?: (p: Promise<unknown>) => void;
 };
 export async function tratar(req: Request, d: Deps): Promise<Response> {
     const r = (status: number, o: unknown) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
@@ -78,6 +98,7 @@ export async function tratar(req: Request, d: Deps): Promise<Response> {
     if (!v.ok) { await d.falha(v.motivo, ip, tok.user_id); return r(422, { erro: v.motivo }); }
     const res = await d.inserir(Object.assign({}, v.sinal, { user_id: tok.user_id, token_id: tok.id }));
     await d.usou(tok.id);
+    if (res === 'ok' && d.avisar) { const p = d.avisar(Object.assign({}, v.sinal, { user_id: tok.user_id })).catch(() => { }); if (d.depois) d.depois(p); else await p; }
     return r(200, res === 'duplicado' ? { ok: true, duplicado: true } : { ok: true, atrasado: v.sinal.atrasado });
 }
 
@@ -89,7 +110,17 @@ function depsSupabase(): Deps {
         contarUltimoMinuto: async (tokenId) => { const { count } = await sb.from('pro_sinais').select('id', { count: 'exact', head: true }).eq('token_id', tokenId).gte('recebido_em', new Date(Date.now() - 60e3).toISOString()); return count ?? 0; },
         inserir: async (row) => { const { error } = await sb.from('pro_sinais').insert(row); if (error && error.code === '23505') return 'duplicado'; if (error) throw error; return 'ok'; },
         falha: async (motivo, ip, userId) => { await sb.from('pro_webhook_falhas').insert({ motivo: motivo.slice(0, 200), ip: ip.slice(0, 60), user_id: userId }); },
-        usou: async (tokenId) => { await sb.from('pro_webhook_tokens').update({ ultimo_uso: new Date().toISOString() }).eq('id', tokenId); }
+        usou: async (tokenId) => { await sb.from('pro_webhook_tokens').update({ ultimo_uso: new Date().toISOString() }).eq('id', tokenId); },
+        avisar: async (row) => {
+            const app = Deno.env.get('ONESIGNAL_APP_ID'), key = Deno.env.get('ONESIGNAL_API_KEY'); if (!app || !key) return;
+            const { data } = await sb.from('pro_config').select('prefs').eq('user_id', row.user_id).maybeSingle();
+            if (!deveAvisar(row, (data?.prefs as Record<string, unknown> | undefined)?.sinaisPush as PrefsPush, new Date())) return;
+            const t = textoAviso(row), h = await sha256(row.user_id + ':' + row.evento_id);
+            const idem = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;   // mesmo evento = mesmo aviso
+            await fetch('https://api.onesignal.com/notifications', { method: 'POST', signal: AbortSignal.timeout(4000), headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + key },
+                body: JSON.stringify({ app_id: app, target_channel: 'push', include_aliases: { external_id: [row.user_id] }, idempotency_key: idem, headings: { en: t.titulo, pt: t.titulo }, contents: { en: t.corpo, pt: t.corpo }, url: 'https://lectnex.com.br/pro/#/sinais', ttl: 900 }) });
+        },
+        depois: (p) => { const er = (globalThis as Record<string, unknown>).EdgeRuntime as { waitUntil?: (p: Promise<unknown>) => void } | undefined; if (er && er.waitUntil) er.waitUntil(p); }
     };
 }
 

@@ -16,6 +16,21 @@
     const quando = (ctx, s) => s ? new Date(s).toLocaleString('pt-BR', Object.assign({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }, ctx.BRT)) : '—';
     const copiar = async (txt, btn) => { try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copiado'; } catch (_) { btn.textContent = 'Selecione e copie'; } setTimeout(() => { btn.textContent = 'Copiar'; }, 1800); };
 
+    // aviso no celular: o aparelho é ligado à conta pelo OneSignal (mesmo app de notificações do site), com o id do usuário como external_id.
+    // O SDK do OneSignal só é carregado quando o dono toca em "Ativar neste aparelho".
+    const OS_APP = 'c0be7d93-6afb-4bb0-bf56-6f9171302071', OS_SAFARI = 'web.onesignal.auto.201c9c11-2835-4563-82b9-55a6f9094e87';
+    let osPronto = null;
+    function oneSignal() {
+        if (osPronto) return osPronto;
+        osPronto = new Promise((ok, falha) => {
+            window.OneSignalDeferred = window.OneSignalDeferred || [];
+            window.OneSignalDeferred.push(async OS => { try { await OS.init({ appId: OS_APP, safari_web_id: OS_SAFARI, serviceWorkerPath: 'push/OneSignalSDKWorker.js', serviceWorkerParam: { scope: '/push/' }, notifyButton: { enable: false } }); ok(OS); } catch (e) { falha(e); } });
+            const sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; sc.onerror = () => falha(new Error('não foi possível carregar o serviço de notificações')); document.head.appendChild(sc);
+        });
+        return osPronto;
+    }
+    const prefsPush = ctx => Object.assign({ ativo: true, ini: '08:45', fim: '18:30', indicadores: ['ancora', 'smc', 'ancora_smc'] }, ctx.PREFS.sinaisPush || {});
+
     MODS.push({
         id: 'sinais',
         async html(ctx) {
@@ -57,6 +72,16 @@
                         <li>Crie o alerta. O primeiro disparo aparece no histórico abaixo; no TradingView, a coluna "Webhook status" do log mostra se chegou.</li></ol></details>
                 </div>
             </div>
+            ${(() => { const P = prefsPush(ctx), ios = /iphone|ipad|ipod/i.test(navigator.userAgent), inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone; return `<div class="panel" style="margin-bottom:14px"><h2>Aviso no celular</h2>
+                <p class="small muted" style="margin:0 0 10px">Quando um alerta <b>confirmado</b> (barra fechada) e no horário chega, o aparelho ligado à sua conta recebe uma notificação. Alertas atrasados ou de barra aberta não avisam. O mesmo alerta nunca avisa duas vezes.</p>
+                <div class="fgrid" style="max-width:760px">
+                    <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input type="checkbox" id="sp-ativo" ${P.ativo ? 'checked' : ''}> Avisar no celular</label>
+                    <label>Das<input type="time" id="sp-ini" value="${ctx.esc(P.ini)}"></label><label>Até<input type="time" id="sp-fim" value="${ctx.esc(P.fim)}"></label>
+                    <p class="full small" style="margin:0;display:flex;flex-wrap:wrap;gap:6px 16px">${IND.map(i => `<label style="flex-direction:row;align-items:center;gap:6px;color:var(--text)"><input type="checkbox" data-sp-ind="${i[0]}" ${P.indicadores.includes(i[0]) ? 'checked' : ''}> ${i[1].replace('LECTNEX ', '')}</label>`).join('')}</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px"><button type="button" class="btn btn-ghost" id="sp-salvar">Salvar preferências</button><button type="button" class="btn btn-gold" id="sp-ligar">Ativar neste aparelho</button><span id="sp-msg" class="small muted"></span></div>
+                ${ios && !inst ? '<p class="small gold" style="margin:10px 0 0">No iPhone, a notificação só funciona com o PRO instalado na Tela de Início (Compartilhar → Adicionar à Tela de Início). Abra por lá e toque em "Ativar neste aparelho".</p>' : ''}
+                <p class="small muted" style="margin:8px 0 0">Dias úteis (feriados da B3 não são descontados), horário de Brasília. Ative em cada aparelho que deve receber.</p></div>`; })()}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px">${IND.map(([k, n, d]) => { const q = sin.filter(x => x.indicador === k).length; return `<div class="panel"><h2 style="font-size:13.5px">${n}</h2><p class="small muted" style="margin:0 0 8px">${d}</p><span class="pill">${q ? q + ' alerta(s) recebido(s)' : 'aguardando o código Pine original'}</span></div>`; }).join('')}</div>
             <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Histórico de alertas <div class="seg">${[['', 'Todos'], ...IND.map(i => [i[0], i[1].replace('LECTNEX ', '').replace(' PRO 3.0', ' 3.0').replace(' PRO', '')])].map(([k, n]) => `<button type="button" data-sg-f="${k}" class="${filtro === k ? 'on' : ''}">${n}</button>`).join('')}</div></h2>
                 ${L.length ? `<table><thead><tr><th>Recebido</th><th>Indicador</th><th>Ativo</th><th>TF</th><th>Evento</th><th>Direção</th><th class="r">Preço</th><th class="r">Stop</th><th class="r">Alvo</th><th>Estado</th></tr></thead><tbody>${L.map(x => `<tr><td class="num">${quando(ctx, x.recebido_em)}</td><td>${ctx.esc(NOME[x.indicador] || x.indicador)}</td><td>${ctx.esc(x.contrato || x.ticker)}</td><td class="num">${ctx.esc(x.timeframe)}</td><td>${ctx.esc(x.tipo)}</td><td><span class="d-dir ${x.direcao === 'compra' ? 'compra' : x.direcao === 'venda' ? 'venda' : ''}">${ctx.esc(x.direcao)}</span></td><td class="r num">${x.preco == null ? '—' : ctx.num(x.preco, 0)}</td><td class="r num">${x.stop == null ? '—' : ctx.num(x.stop, 0)}</td><td class="r num">${x.alvo == null ? '—' : ctx.num(x.alvo, 0)}</td><td class="small">${x.confirmado ? 'barra fechada' : '<span class="gold">barra aberta (pode repintar)</span>'}${x.atrasado ? ' · <span class="neg">atrasado</span>' : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum alerta recebido ainda. Gere o endereço, crie o alerta no TradingView e o primeiro disparo aparece aqui.</div>'}</div>
@@ -82,6 +107,21 @@
                         $('sg-copiar-url').onclick = e => copiar(url, e.target);
                     }
                 } catch (e) { ctx.alertar('Não foi possível gerar: ' + (e.message || e)); g.disabled = false; }
+            };
+            const sv = $('sp-salvar'); if (sv) sv.onclick = () => {
+                ctx.PREFS.sinaisPush = { ativo: $('sp-ativo').checked, ini: $('sp-ini').value || '08:45', fim: $('sp-fim').value || '18:30', indicadores: [...document.querySelectorAll('[data-sp-ind]:checked')].map(x => x.dataset.spInd) };
+                ctx.salvarPrefs(); $('sp-msg').textContent = 'Preferências salvas.';
+            };
+            const lg = $('sp-ligar'); if (lg) lg.onclick = async () => {
+                const msg = $('sp-msg'); lg.disabled = true; msg.textContent = 'Ligando…';
+                try {
+                    const id = ctx.usuario(); if (!id) throw new Error('sessão não encontrada');
+                    const OS = await oneSignal();
+                    await OS.Notifications.requestPermission();
+                    if (!OS.Notifications.permission) throw new Error('as notificações estão bloqueadas neste navegador; libere nas configurações do site');
+                    await OS.login(id);
+                    msg.textContent = 'Este aparelho vai receber os avisos.';
+                } catch (e) { msg.textContent = 'Não ativou: ' + (e.message || e); lg.disabled = false; }
             };
             document.querySelectorAll('[data-sg-revogar]').forEach(b => b.onclick = async () => { const { error } = await ctx.sb.from('pro_webhook_tokens').update({ ativo: false }).eq('id', b.dataset.sgRevogar); if (error) return ctx.alertar(error.message); ctx.render(); });
             document.querySelectorAll('[data-sg-apagar]').forEach(b => b.onclick = async () => { const { error } = await ctx.sb.from('pro_webhook_tokens').delete().eq('id', b.dataset.sgApagar); if (error) return ctx.alertar(error.message); ctx.render(); });

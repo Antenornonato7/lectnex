@@ -1115,7 +1115,7 @@
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        recarregarPatrimonio: () => carregarPatrimonio(), cache: {},
+        recarregarPatrimonio: () => carregarPatrimonio(), cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id)
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache

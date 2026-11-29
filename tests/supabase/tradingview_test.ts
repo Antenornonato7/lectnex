@@ -1,6 +1,6 @@
 // Testes da função "tradingview" (webhook). Uso: deno test tests/supabase/tradingview_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { tratar, validar, sha256, minutosTf } = await import('../../supabase/functions/tradingview/index.ts');
+const { tratar, validar, sha256, minutosTf, deveAvisar, textoAviso } = await import('../../supabase/functions/tradingview/index.ts');
 const ok = (c: boolean, m: string) => { if (!c) throw new Error(m); };
 const AGORA = new Date('2026-11-30T13:30:00Z'), TOKEN = 'a'.repeat(40), IP = '52.89.214.238';
 function cenario() {
@@ -29,3 +29,13 @@ Deno.test('limite de 30 por minuto', async () => { const c = cenario(); await c.
 Deno.test('corpo não-JSON, grande ou com campo de senha é recusado', async () => { const c = cenario(); await c.pronto(); ok((await tratar(req('LONG WIN agora'), c.d)).status === 400, 'texto'); ok((await tratar(req(corpo({ nota: 'x'.repeat(5000) })), c.d)).status === 413, 'grande'); ok((await tratar(req(corpo({ password: '123' })), c.d)).status === 422, 'senha'); ok(c.sinais.length === 0, 'gravou'); });
 Deno.test('validação de campos', () => { ok(!validar({ indicador: 'x' }, AGORA).ok, 'indicador'); ok(!validar(JSON.parse(corpo({ direcao: 'talvez' })), AGORA).ok, 'direcao'); ok(!validar(JSON.parse(corpo({ preco: 'abc' })), AGORA).ok, 'preco'); const v = validar(JSON.parse(corpo({ confirmado: 'false', barra_em: 1796045100 })), AGORA); ok(v.ok && !v.sinal.confirmado && v.sinal.barra_em === '2026-11-30T13:25:00.000Z', 'normaliza'); });
 Deno.test('timeframes', () => { ok(minutosTf('5') === 5 && minutosTf('1h') === 60 && minutosTf('1D') === 1440 && minutosTf('abc') === null, 'tf'); });
+Deno.test('aviso no celular: só confirmado, no horário, dia útil e indicador escolhido', () => {
+    const s = { indicador: 'ancora', confirmado: true, atrasado: false }, seg10h = new Date('2026-11-30T13:00:00Z'), seg20h = new Date('2026-11-30T23:00:00Z'), dom = new Date('2026-11-29T13:00:00Z');
+    ok(deveAvisar(s, null, seg10h), 'padrão avisa'); ok(!deveAvisar(s, null, seg20h), 'fora da janela'); ok(!deveAvisar(s, null, dom), 'domingo');
+    ok(!deveAvisar({ ...s, confirmado: false }, null, seg10h), 'barra aberta'); ok(!deveAvisar({ ...s, atrasado: true }, null, seg10h), 'atrasado');
+    ok(!deveAvisar({ ...s, indicador: 'elefante' }, null, seg10h), 'elefante fora do padrão'); ok(deveAvisar({ ...s, indicador: 'elefante' }, { indicadores: ['elefante'] }, seg10h), 'elefante escolhido');
+    ok(!deveAvisar(s, { ativo: false }, seg10h), 'desligado');
+});
+Deno.test('aviso: dispara uma vez, só para sinal novo', async () => { const c = cenario(); await c.pronto(); const av: unknown[] = []; const d = { ...c.d, avisar: async (r: unknown) => { av.push(r); } };
+    await tratar(req(corpo()), d); await tratar(req(corpo()), d); ok(av.length === 1, 'avisos: ' + av.length); });
+Deno.test('texto do aviso', () => { const v = validar(JSON.parse(corpo()), AGORA); ok(v.ok, 'v'); if (v.ok) { const t = textoAviso(v.sinal); ok(t.titulo.includes('Âncora PRO') && t.titulo.includes('WINZ26') && t.corpo.includes('▲ Compra') && t.corpo.includes('128.450') && t.corpo.includes('stop 128.300'), JSON.stringify(t)); } });
