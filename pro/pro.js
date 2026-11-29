@@ -933,11 +933,19 @@
     /* ---------- navegação ---------- */
     function menu() {
         const atual = rota();
-        $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${(PREFS.fechados || []).includes(g.id) ? 'fechado' : ''}" data-g="${g.id}">
+        const novo = temaAtual() === 'novo', fech = g => PREFS.fechados ? PREFS.fechados.includes(g.id) : novo && !g.itens.some(it => it[0] === atual);
+        $('side').innerHTML = GRUPOS.map(g => `<div class="grp ${fech(g) ? 'fechado' : ''}" data-g="${g.id}">
             <button class="grp-h" data-grp="${g.id}" title="${esc(g.nome)}">${g.ico}<span>${esc(g.nome)}</span>${I.car}</button>
             <div class="itens">${g.itens.map(([id, nome, fase]) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}"><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${fase}</span>`}</button>`).join('')}</div></div>`).join('');
     }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
+    function recolherNotas() {
+        document.querySelectorAll('#main .panel > p.small.muted, #main > p.small.muted').forEach(p => {
+            if (p.closest('details') || p.textContent.length < 140) return;
+            const d = document.createElement('details'); d.className = 'como'; d.innerHTML = '<summary>Como é calculado</summary>';
+            p.replaceWith(d); d.appendChild(p);
+        });
+    }
     // o que os módulos externos enxergam do terminal
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
@@ -977,11 +985,24 @@
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
         }
         menu();
+        if (temaAtual() === 'novo') setTimeout(recolherNotas, 1600);
+        faixa();
         document.title = `${m.nome} · Lectnex PRO`;
         $('app').classList.remove('menu-aberto');
     }
     const ir = id => { if (MOD[id]) { location.hash = '#/' + id; } };
+    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return q === 'novo' || q === 'classico' ? q : (PREFS.tema || 'classico'); }
+    function faixa() {
+        const f = $('faixa'); if (!f) return;
+        const d = PUB.dia, s = (PUB.sin && PUB.sin.ativos) || [], it = [];
+        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa', num(p[p.length - 1][1], 0), v]); }
+        if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push(['Dólar', num(p[p.length - 1][1], 4), v]); }
+        s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
+        let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat().linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
+        f.innerHTML = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span class="eu"><b>Sua carteira hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
+    }
     function aplicar() {
+        document.documentElement.dataset.tema = temaAtual(); faixa();
         $('app').classList.toggle('recolhido', !!PREFS.recolhido);
         $('app').classList.toggle('priv', !!PREFS.privacidade);
         $('privacy-btn').setAttribute('aria-pressed', PREFS.privacidade ? 'true' : 'false');
@@ -1027,7 +1048,7 @@
             const gh = e.target.closest('[data-go-h]'); if (gh) { location.hash = gh.dataset.goH; return; }
             const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); $('user-menu').hidden = true; ir(go.dataset.go); return; }
             const g = e.target.closest('[data-grp]');
-            if (g) { if ($('app').classList.contains('recolhido') && innerWidth > 860) { PREFS.recolhido = false; aplicar(); salvarPrefs(); return; } const f = new Set(PREFS.fechados || []); f.has(g.dataset.grp) ? f.delete(g.dataset.grp) : f.add(g.dataset.grp); PREFS.fechados = [...f]; salvarPrefs(); menu(); return; }
+            if (g) { if ($('app').classList.contains('recolhido') && innerWidth > 860) { PREFS.recolhido = false; aplicar(); salvarPrefs(); return; } const f = new Set(PREFS.fechados || (temaAtual() === 'novo' ? GRUPOS.filter(x => !x.itens.some(it => it[0] === rota())).map(x => x.id) : [])); f.has(g.dataset.grp) ? f.delete(g.dataset.grp) : f.add(g.dataset.grp); PREFS.fechados = [...f]; salvarPrefs(); menu(); return; }
             if (!e.target.closest('.user')) $('user-menu').hidden = true;
             if (e.target.id === 'search') fecharBusca();
         });
