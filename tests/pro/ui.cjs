@@ -72,13 +72,14 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     // 4b. patrimônio com dados (PETR4 tem cotação no arquivo do site; Tesouro entra pelo custo)
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
+      await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
       await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
       const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
       t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       await p.waitForTimeout(1200); const te = await p.textContent('#evo');
-      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') ? ok('evolução patrimonial com CDI e IPCA desde out/26') : erro('evolução: ' + te.slice(0, 300));
+      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.slice(0, 300));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
       await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
