@@ -21,13 +21,15 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/auth/v1/user')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(user(email || 'x@x.com')) });
             if (u.includes('/rest/v1/pro_config')) return r.fulfill({ contentType: 'application/json', body: r.request().method() === 'GET' ? 'null' : '[]', status: r.request().method() === 'GET' ? 406 : 201 });
             if (u.includes('/rest/v1/pro_carteiras')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }]) });
-            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca', rf_taxa: 6.2, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }]) });
+            if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca', rf_taxa: 6.2, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a4', codigo: 'AAPL', classe: 'acao_us', moeda: 'USD', pais: 'US' }]) });
             if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
                 { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
                 { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
                 { id: 'm3', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-05', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null },
                 { id: 'm4', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-25', tipo: 'avaliacao', quantidade: null, preco: null, valor: 5040, taxas: 0 },
-                { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null }] : []) });
+                { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null },
+                { id: 'm6', carteira_id: 'c1', ativo_id: 'a4', data: '2026-09-01', tipo: 'compra', quantidade: 10, preco: 150, taxas: 0, valor: null }] : []) });
+            if (u.includes('/functions/v1/cotacoes')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ cotacoes: { 'BRL=X': { preco: 5.5, var: -1, quando: Date.now() }, AAPL: { preco: 200, var: 1.2, quando: Date.now() } } }) });
             if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
             return r.fulfill({ contentType: 'application/json', body: '{}' });
         });
@@ -70,13 +72,16 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
-      const t = await p.textContent('#main'); t.includes('R$ 18.000,00') ? ok('patrimônio: capital investido R$ 18.000,00 (100×30 + 5.000 + 100×100)') : erro('patrimônio: ' + t.slice(0, 300));
+      const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
       t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png` });
       await p.goto(BASE + '/pro/#/ativos'); await p.waitForTimeout(800); const ta = await p.textContent('#main'); ta.includes('PETR4') && ta.includes('informado 25/11') ? ok('Meus ativos: PETR4 e Tesouro "informado 25/11"') : erro('meus ativos: ' + ta.slice(0, 300));
       await p.click('a[href*="cod=TESOURO"]'); await p.waitForTimeout(600); (await p.inputValue('#mv-tipo')) === 'avaliacao' && (await p.inputValue('#mv-cod')) === 'TESOURO IPCA 2035' ? ok('"Atualizar valor" abre o formulário já preenchido') : erro('atalho atualizar valor');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-ativos-1440.png` });
+      await p.goto(BASE + '/pro/#/internacional'); await p.waitForTimeout(800); const ti = await p.textContent('#main');
+      ti.includes('US$ 2.000,00') && ti.includes('R$ 11.000,00') && ti.includes('US$ 500,00') ? ok('Internacional: AAPL US$ 2.000 = R$ 11.000, resultado US$ 500') : erro('internacional: ' + ti.slice(0, 400));
+      if (OUT) await p.screenshot({ path: `${OUT}/pro-int-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/renda-fixa'); await p.waitForTimeout(800); const trf = await p.textContent('#main');
       trf.includes('IPCA + 6,20%') && trf.includes('15/05/2035') ? ok('Renda fixa: IPCA + 6,20%, vencimento 15/05/2035') : erro('renda fixa: ' + trf.slice(0, 300));
       await p.click('[data-rf="a2"]'); (await p.isVisible('#rf-ed-a2')) ? ok('editar dados da renda fixa abre o formulário') : erro('editar rf');

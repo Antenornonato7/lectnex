@@ -35,7 +35,7 @@
             ['visao', 'Visão geral', 1, true], ['alertas', 'Central de alertas', 6], ['favoritos', 'Favoritos', 2], ['busca', 'Busca global', 1, true]] },
         { id: 'investimentos', nome: 'Investimentos', ico: I.invest, itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Meus ativos', 2, true], ['movimentacoes', 'Movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
-            ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Internacional', 2], ['importacao', 'Importação de documentos', 2]] },
+            ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Internacional', 2, true], ['importacao', 'Importação de documentos', 2]] },
         { id: 'research', nome: 'Research', ico: I.research, itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Análise de FIIs', 3], ['etfs', 'Análise de ETFs', 3], ['screener', 'Screener', 3],
             ['rankings', 'Rankings', 3], ['comparador', 'Comparador', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3]] },
@@ -210,8 +210,8 @@
         desdobramento: 'Desdobramento', grupamento: 'Grupamento', bonificacao: 'Bonificação', taxa: 'Taxa', imposto: 'Imposto', transferencia_entrada: 'Transferência (entrada)', transferencia_saida: 'Transferência (saída)', avaliacao: 'Atualizar valor (saldo atual)' };
     const COM_QTD = ['compra', 'venda', 'saldo_inicial', 'bonificacao', 'transferencia_entrada', 'transferencia_saida'];
     const COM_VALOR = ['dividendo', 'jcp', 'rendimento', 'amortizacao', 'taxa', 'imposto', 'avaliacao'];
-    const COTAVEL = ['acao', 'fii', 'etf', 'bdr'];
-    let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null };
+    const COTAVEL = ['acao', 'fii', 'etf', 'bdr'], COTAVEL_US = ['acao_us', 'etf_us', 'reit'];
+    let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null, fx: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
     async function carregarPatrimonio() {
         const [c, a, m] = await Promise.all([
@@ -224,14 +224,29 @@
         await cotar();
     }
     const ativoPor = id => DB.ativos.find(x => x.id === id);
-    const usdbrl = () => { const d = PUB.dia; return d && d.dolar && d.dolar.pontos ? d.dolar.pontos[d.dolar.pontos.length - 1][1] : null; };
+    const usdbrl = () => { if (DB.fx && DB.fx.preco) return DB.fx.preco; const d = PUB.dia; return d && d.dolar && d.dolar.pontos ? d.dolar.pontos[d.dolar.pontos.length - 1][1] : null; };
+    const fxFonte = () => DB.fx && DB.fx.preco ? `Yahoo ${DB.fx.quando ? new Date(DB.fx.quando).toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}` : 'fechamento do site';
     async function cotar() {
         // ações, FIIs, ETFs e BDRs da B3: cotação pública com atraso (arquivo do site, senão brapi com o token público do site).
         // Só o código do ativo sai do navegador; quantidade e valores nunca.
         const cot = PUB.cot || {}, doSite = {};
         [...(cot.itens || []), ...(cot.mapa || [])].forEach(x => { if (x.ticker && x.preco) doSite[x.ticker] = { preco: x.preco, var: x.var_pct, quando: x.hora || cot.atualizado_em, fonte: 'site (brapi)' }; });
         const precisa = DB.ativos.filter(a => COTAVEL.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
+        const usa = DB.ativos.filter(a => COTAVEL_US.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
+        // 1) função privada do Supabase (Yahoo, só responde com login autorizado): EUA, B3 e dólar ao vivo
+        try {
+            const simb = [...usa.map(a => a.codigo.toUpperCase()), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'];
+            if (!DB.cache || Date.now() - DB.cache.lido > 10 * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
+                const { data, error } = await sb.functions.invoke('cotacoes', { body: { simbolos: simb } });
+                if (!error && data && data.cotacoes) DB.cache = { lido: Date.now(), cot: Object.assign(Object.fromEntries(simb.map(x => [x, null])), data.cotacoes) };
+            }
+        } catch (_) { }
+        const fc = (DB.cache && DB.cache.cot) || {};
+        if (fc['BRL=X']) DB.fx = fc['BRL=X'];
+        usa.forEach(a => { const c = fc[a.codigo.toUpperCase()]; if (c && c.preco) DB.cot[a.id] = { preco: c.preco, var: c.var, quando: c.quando, fonte: 'Yahoo · US$' }; });
         for (const a of precisa) {
+            const cf = fc[a.codigo.toUpperCase() + '.SA'];
+            if (cf && cf.preco) { DB.cot[a.id] = { preco: cf.preco, var: cf.var, quando: cf.quando, fonte: 'Yahoo' }; continue; }
             const k = a.codigo.toUpperCase();
             if (doSite[k]) { DB.cot[a.id] = doSite[k]; continue; }
             let c = null;
@@ -386,7 +401,7 @@
             <div class="grid g3" style="margin-top:14px">
                 <div class="panel"><h2>Por classe</h2>${barras(r.porClasse, k2 => CLASSES[k2] || k2, total)}</div>
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
-                <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar convertido a ${num(usdbrl() || 0, 4)} (fechamento do site).</p>` : ''}</div>
+                <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar a R$ ${num(usdbrl() || 0, 4)} (${esc(fxFonte())}).</p>` : ''}</div>
             </div>
             ${(() => { const fiis = r.linhas.filter(l => l.a.classe === 'fii'); if (!fiis.length) return ''; const tv = fiis.reduce((a, l) => a + l.val, 0), tc = fiis.reduce((a, l) => a + l.cst, 0), tr = fiis.reduce((a, l) => a + prov12m(l.a.id), 0);
                 return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Fundos imobiliários (FIIs) <span class="src">${fiis.length} FII(s) · ${num(tv / total * 100, 1)}% DO PATRIMÔNIO</span></h2>
@@ -452,6 +467,22 @@
                 <td class="r num pv">${m.quantidade != null ? num(m.quantidade, m.quantidade % 1 ? 4 : 0) : ''}</td><td class="r num pv">${m.preco != null ? num(m.preco, 2) : ''}</td><td class="r num pv">${m.valor != null ? num(m.valor, 2) : ''}</td><td class="r num pv">${Number(m.taxas) ? num(m.taxas, 2) : ''}</td><td class="small">${esc(c.nome)}</td>
                 <td class="r"><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
+        },
+        internacional() {
+            const r = resumoPat(), us = r.linhas.filter(l => l.a.moeda === 'USD'), fxv = usdbrl();
+            const k = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv">${v}</div><div class="sub">${sub}</div></div></div>`;
+            const usd = v => v == null || !isFinite(v) ? '—' : 'US$ ' + num(v, 2);
+            if (!us.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Internacional</em></h1></div><div class="empty">Nenhuma posição em dólar. Em Movimentações, cadastre o ativo com a classe "Ações EUA", "ETFs EUA" ou "REITs" e moeda USD (ex.: AAPL, VOO, O) e lance a compra com o preço em dólar.</div>`;
+            const totUSD = us.reduce((a, l) => a + (fxv ? l.val / fxv : 0), 0), totBRL = us.reduce((a, l) => a + l.val, 0), custoUSD = us.reduce((a, l) => a + l.p.custo, 0);
+            const provUSD = us.reduce((a, l) => a + prov12m(l.a.id), 0);
+            return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Internacional</em></h1></div>
+            <div class="grid kpis">${k('Total em dólar', usd(totUSD), `${us.length} ativo(s)`)}${k('Em reais', brl(totBRL), `${num(totBRL / (r.mercado || 1) * 100, 1)}% do patrimônio`)}${k('Resultado em dólar', usd(totUSD - custoUSD), custoUSD ? pct((totUSD - custoUSD) / custoUSD * 100) : '—')}${k('Dólar usado', fxv ? 'R$ ' + num(fxv, 4) : '—', esc(fxFonte()))}${k('Proventos 12m', usd(provUSD), 'dividendos lançados (US$)')}</div>
+            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Ativos em dólar <span class="src">COTAÇÃO YAHOO · ATRASO ~15 MIN</span></h2><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Cotação</th><th class="r">Valor (US$)</th><th class="r">Valor (R$)</th><th class="r">Resultado (US$)</th><th class="r">Dia</th></tr></thead><tbody>
+            ${us.map(({ a, p, pr, val }) => { const c = DB.cot[a.id], vu = fxv ? val / fxv : null, ru = vu != null ? vu - p.custo : null; return `<tr><td class="mono"><b>${esc(a.codigo)}</b>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}</td>
+                <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${usd(p.pm)}</td><td class="r num">${c && c.preco ? usd(c.preco) : '<span class="muted small">sem cotação</span>'}</td>
+                <td class="r num pv">${usd(vu)}</td><td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null ? cls(ru) : 'muted'}">${pr != null ? `${usd(ru)}<div class="small">${pct(p.custo ? ru / p.custo * 100 : 0)}</div>` : '—'}</td><td class="r num ${c ? cls(c.var) : ''}">${c && c.var != null ? pct(c.var) : '—'}</td></tr>`; }).join('')}
+            </tbody></table>
+            <p class="small muted" style="margin:10px 0 0">Preço médio e resultado em dólar (moeda do ativo). O valor em reais usa o dólar atual; o efeito do câmbio desde a compra entra quando você informar o câmbio de cada compra (próxima etapa, junto com a importação).</p></div>`;
         },
         'renda-fixa'() {
             const RF = ['tesouro', 'cdb', 'lci_lca', 'debenture', 'previdencia'], FGC_ELEG = ['cdb', 'lci_lca'];
