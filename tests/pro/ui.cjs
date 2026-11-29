@@ -31,6 +31,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
                 { id: 'm4', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-25', tipo: 'avaliacao', quantidade: null, preco: null, valor: 5040, taxas: 0 },
                 { id: 'm5', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-01', tipo: 'compra', quantidade: 100, preco: 100, taxas: 0, valor: null },
                 { id: 'm6', carteira_id: 'c1', ativo_id: 'a4', data: '2026-09-01', tipo: 'compra', quantidade: 10, preco: 150, taxas: 0, valor: null }] : []) });
+            if (u.includes('/functions/v1/cotacoes') && (r.request().postData() || '').includes('diario')) { const syms = JSON.parse(r.request().postData()).simbolos, out = {};
+                syms.forEach((s, j) => { let v = 100 + j * 10, seed = j + 1; const m = {}; for (let i = 0; i < 250; i++) { seed = (seed * 9301 + 49297) % 233280; v *= 1 + (seed / 233280 - 0.5) * 0.03 + (s === '^BVSP' ? 0.0015 : 0); const d = new Date(Date.UTC(2025, 11, 1) + i * 864e5 * 1.4); m[d.toISOString().slice(0, 10)] = +v.toFixed(2); } out[s] = m; });
+                return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ historico: out }) }); }
             if (u.includes('/functions/v1/cotacoes') && (r.request().postData() || '').includes('historico')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ historico: { 'PETR4.SA': { '2026-09': 30, '2026-10': 33, '2026-11': 36 }, AAPL: { '2026-09': 150, '2026-10': 160, '2026-11': 200 }, 'BRL=X': { '2026-09': 5.5, '2026-10': 5.5, '2026-11': 5.5 } } }) });
             if (u.includes('/functions/v1/cotacoes')) return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ cotacoes: { 'BRL=X': { preco: 5.5, var: -1, quando: Date.now() }, AAPL: { preco: 200, var: 1.2, quando: Date.now() } } }) });
             if (u.includes('/rest/v1/pro_acessos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ quando: new Date().toISOString(), email, autorizado: true, evento: 'login', navegador: 'teste' }]) });
@@ -75,6 +78,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.route('https://brapi.dev/**', r => r.abort());
       await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
+      await p.route('https://olinda.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ Indicador: 'IPCA', Data: '2026-11-21', DataReferencia: '2026', Mediana: 4.3 }] }) }));
       await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
       const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
@@ -136,6 +140,12 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#bk-json')]);
         if (dl) { const fs = require('fs'), cam = await dl.path(), j = JSON.parse(fs.readFileSync(cam, 'utf8')); j.app === 'Lectnex PRO' && j.tabelas.pro_movimentacoes.length === 6 && j.tabelas.pro_trades.length === 14 && j.prefs ? ok('backup .json com 6 movimentações, 14 operações e preferências') : erro('backup: conteúdo ' + Object.keys(j.tabelas || {})); }
         else erro('backup não baixou'); }
+      // Market Intelligence
+      for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Por setor'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
+          await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
+          const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
+          if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
+      }
       await p.goto(BASE + '/pro/#/movimentacoes'); await p.waitForTimeout(800); (await p.isVisible('#mv-form')) ? ok('formulário de movimentação') : erro('formulário');
       await p.selectOption('#mv-tipo', 'dividendo'); (await p.isVisible('#mv-v')) && !(await p.isVisible('#mv-q')) ? ok('tipo dividendo mostra só o valor') : erro('campos do dividendo');
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mov-1440.png`, fullPage: true });
