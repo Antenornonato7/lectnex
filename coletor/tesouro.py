@@ -23,14 +23,14 @@ def log(*a):
     print("[tesouro]", *a, file=sys.stderr, flush=True)
 
 
-def baixar(url, tentativas=3):
+def baixar(url, tentativas=6):
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=180) as r:
                 return r.read()
         except Exception as e:  # rede instável
             log(f"falha em {url}: {e} (tentativa {i + 1})")
-            time.sleep(5 * (i + 1))
+            time.sleep(10 * (i + 1))   # o servidor do Tesouro às vezes derruba a conexão; tenta de novo
     return None
 
 

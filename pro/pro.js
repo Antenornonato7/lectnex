@@ -344,7 +344,7 @@
             if (!CTX.cache.cotas[k]) CTX.cache.cotas[k] = await pub('cotas/' + k);
             const f = CTX.cache.cotas[k] && CTX.cache.cotas[k].fundos && CTX.cache.cotas[k].fundos[a.cnpj_fundo]; if (!f) continue;
             const r = valorPrevidencia(a, DB.pos.get(a.id), f);
-            if (r) DB.cot[a.id] = { preco: r.preco, var: null, quando: f.d + 'T12:00:00-03:00', fonte: `CVM · cota de ${dBR(f.d).slice(0, 5)}${r.aprox ? ' (aportes pela cota do fim do mês: aproximado)' : ''}`, cotas: r.cotas };
+            if (r) DB.cot[a.id] = { preco: r.preco, var: null, quando: f.d + 'T12:00:00-03:00', fonte: `CVM · cota de ${dBR(f.d).slice(0, 5)}${r.aprox ? ' · aprox.' : ''}`, det: `${f.n} · ${num(r.cotas, 4)} cotas × R$ ${num(f.c, 6)}${r.aprox ? ' · aportes antigos convertidos pela cota do fim do mês (aproximado)' : ''}`, cotas: r.cotas };
         }
     }
     // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome que a brapi devolve (só o código sai do navegador)
@@ -646,7 +646,7 @@
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small">${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div></td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div></td>
                 <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
                 <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
