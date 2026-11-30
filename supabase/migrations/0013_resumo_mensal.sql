@@ -23,7 +23,7 @@ select cron.unschedule('lx-resumo-mensal') where exists (select 1 from cron.job 
 select cron.schedule('lx-resumo-mensal', '7 12 1 * *', $cron$
   select net.http_post(
     url := 'https://eydeezhmozolbjlwbrvv.supabase.co/functions/v1/resumo-mensal',
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-lx-cron', (select decrypted_secret from vault.decrypted_secrets where name = 'lx_cron_resumo')),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'apikey', 'sb_publishable_Rjxg3ol_PH_7riCEr4DgVQ_pe7fog56', 'x-lx-cron', (select decrypted_secret from vault.decrypted_secrets where name = 'lx_cron_resumo')),
     body := '{}'::jsonb, timeout_milliseconds := 20000);
 $cron$);
 insert into public.pro_migracoes (versao) values ('0013_resumo_mensal') on conflict do nothing;
