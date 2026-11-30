@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-11-28T23:38-03:00",
+ "atualizado_em": "2026-11-30T10:20-03:00",
  "pregao": "2026-11-27",
  "fonte": "Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min",
  "carteira_data": "30/11/26",
@@ -92,7 +92,7 @@
  "com_mm200": 76,
  "acima_mm50": 33,
  "com_mm50": 76,
- "ibov_var": -0.13,
+ "ibov_var": null,
  "historico": [
   {
    "d": "2026-09-01",
@@ -200,23 +200,23 @@
    "total": 76,
    "max": 0,
    "min": 0,
-   "mm200": 42.1
+   "mm200": null
   },
   {
    "d": "2026-09-18",
    "sobem": 37,
    "caem": 39,
    "total": 76,
-   "max": 2,
-   "min": 2,
-   "mm200": 43.4
+   "max": 0,
+   "min": 0,
+   "mm200": null
   },
   {
    "d": "2026-09-21",
    "sobem": 51,
    "caem": 23,
    "total": 76,
-   "max": 4,
+   "max": 0,
    "min": 0,
    "mm200": 51.3
   },
@@ -343,7 +343,7 @@
    "caem": 16,
    "total": 76,
    "max": 15,
-   "min": 0,
+   "min": 1,
    "mm200": 80.3
   },
   {
@@ -352,7 +352,7 @@
    "caem": 60,
    "total": 76,
    "max": 4,
-   "min": 0,
+   "min": 1,
    "mm200": 76.3
   },
   {
