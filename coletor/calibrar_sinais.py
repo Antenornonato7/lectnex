@@ -111,7 +111,8 @@ def main():
              'pesos_atuais': {k: ATUAIS[alvo][k] for k in nomes}, 'limiar_atual': ATUAIS[alvo]['lim'],
              'correlacao_teste': {}, 'acerto_teste': {}, 'acerto_treino': {}}
         for nome, s_tr, s_te, L in (('atuais', Xt @ at, Xv @ at, ATUAIS[alvo]['lim']), ('medidos', Xt @ w_n, Xv @ w_n, lim_n),
-                                    ('so_sp', Xt[:, 0] * (1 if alvo == 'win' else -1), Xv[:, 0] * (1 if alvo == 'win' else -1), 0.1)):
+                                    ('so_sp', Xt[:, 0] * (1 if alvo == 'win' else -1), Xv[:, 0] * (1 if alvo == 'win' else -1), 0.1),
+                                    ('atuais_sem_neutro', Xt @ at, Xv @ at, 1e-9), ('medidos_limiar_atual', Xt @ w_n, Xv @ w_n, ATUAIS[alvo]['lim'])):
             a, k_, t_, neu = placar(s_te, yv, L, FAIXA[alvo])
             r['acerto_teste'][nome] = {'acerto': round(a * 100, 1), 'acertos': k_, 'dias': t_, 'neutro_pct': round(neu * 100, 1)}
             r['acerto_treino'][nome] = round(placar(s_tr, yt, L, FAIXA[alvo])[0] * 100, 1)
@@ -119,7 +120,7 @@ def main():
         r['sobe_teste_pct'] = round(float((yv > 0).mean() * 100), 1)
         res['alvos'][alvo] = r
         print(f'::notice::{alvo.upper()} n={n} · teste {r["teste"]} · acerto atuais {r["acerto_teste"]["atuais"]["acerto"]}% · '
-              f'medidos {r["acerto_teste"]["medidos"]["acerto"]}% · só S&P {r["acerto_teste"]["so_sp"]["acerto"]}% · '
+              f'medidos {r["acerto_teste"]["medidos"]["acerto"]}% · só S&P {r["acerto_teste"]["so_sp"]["acerto"]}% · atuais sem neutro {r["acerto_teste"]["atuais_sem_neutro"]["acerto"]}% · medidos c/ limiar atual {r["acerto_teste"]["medidos_limiar_atual"]["acerto"]}% · neutro atuais {r["acerto_teste"]["atuais"]["neutro_pct"]}% · '
               f'corr {r["correlacao_teste"]} · pesos {r["pesos_medidos"]} lim {r["limiar_medido"]}')
     json.dump(res, open('data/calibracao-sinais.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
