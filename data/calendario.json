@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-11-30T12:50:00-03:00",
+  "atualizado_em": "2026-11-30T16:45:00-03:00",
   "eventos": [
     {
       "data": "2026-11-30",
@@ -25,14 +25,17 @@
       "importancia": 2,
       "anterior": "121,3 mil (set)",
       "consenso": "100 mil",
-      "resultado": null,
+      "resultado": "3,3 mil (3.271 vagas; set revisado: 123,8 mil)",
       "impacto": {
         "di": "volatil",
         "win": "volatil"
       },
       "nota": "Consenso segundo o InfoMoney; outras projeções vão de 64,8 mil (Análise Econômica) a 77,5 mil. Emprego fraco reforça a leitura de desaceleração e mexe no DI curto.",
       "tipo": "caged",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Emprego bem abaixo do esperado costuma pressionar para baixo as taxas do DI curto, ao reforçar apostas de corte da Selic; no WIN o efeito tende a ser misto (juros menores ajudam, atividade fraca pesa)."
+      }
     },
     {
       "data": "2026-11-30",
