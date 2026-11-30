@@ -661,7 +661,8 @@
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
-                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). CDB, LCI/LCA e os demais: o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div><datalist id="lista-prev"></datalist>`;
+                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). CDB, LCI/LCA e os demais: o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
+            ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<datalist id="lista-prev"></datalist>`;
         },
         dividendos() {
             const PROV = ['dividendo', 'jcp', 'rendimento'];
@@ -892,6 +893,50 @@
         const B = [[`Carteira${L12.length < 12 ? " (" + L12.length + "m)" : ""}`, cart, '#4FA3F7'], ['CDI', taxa(H.cdi), '#9B7BF2'], ['IPCA', taxa(H.ipca), '#5C6577'], ['Ibovespa', nivel(idx.IBOV || {}), '#5C7CA8'], ['IFIX', nivel(idx.IFIX || {}), '#5C7CA8']].filter(b => b[1] != null);
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
+    }
+    /* ---------- previdência × CDI: a cota do fundo (já líquida da taxa de administração) contra o CDI acumulado, até 36 meses ---------- */
+    async function montarPrevCdi() {
+        const box = $('rf-prev'); if (!box) return;
+        CTX.cache.cotas = CTX.cache.cotas || {};
+        const L = DB.ativos.filter(a => a.classe === 'previdencia' && a.cnpj_fundo && (DB.pos.get(a.id) || {}).qtd > 0);
+        const F = [];
+        for (const a of L) { const k = a.cnpj_fundo.slice(0, 2); if (!CTX.cache.cotas[k]) CTX.cache.cotas[k] = await pub('cotas/' + k); const f = CTX.cache.cotas[k] && CTX.cache.cotas[k].fundos && CTX.cache.cotas[k].fundos[a.cnpj_fundo]; if (f && Object.keys(f.meses || {}).length > 2) F.push({ a, f }); }
+        if (!$('rf-prev')) return;
+        if (!F.length) { box.innerHTML = '<h2>Previdência × CDI</h2><p class="muted small">O histórico das cotas deste fundo ainda não está disponível. Ele é atualizado todo dia útil com os dados da CVM.</p>'; return; }
+        const ini = F.map(x => Object.keys(x.f.meses).sort()[0]).sort()[0];
+        if (!CTX.cache.cdiMes) {
+            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.4391/dados?formato=json&dataInicial=01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`).then(r => r.ok ? r.json() : []).catch(() => []);
+            CTX.cache.cdiMes = Object.fromEntries((Array.isArray(r) ? r : []).map(x => [x.data.slice(6, 10) + '-' + x.data.slice(3, 5), Number(x.valor) / 100]));
+        }
+        const CDI = CTX.cache.cdiMes, temCdi = Object.keys(CDI).length > 0;
+        const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = m => `${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}`;
+        const pct = v => v == null ? '—' : (v >= 0 ? '+' : '') + num(v * 100, 1) + '%';
+        const blocos = F.map(({ a, f }) => {
+            // a cota do fim de cada mês; o último mês só entra quando o CDI dele já saiu (o Banco Central publica após o fechamento)
+            let ms = Object.keys(f.meses).sort().slice(-37);
+            if (temCdi) { while (ms.length > 2 && !(ms[ms.length - 1] in CDI)) ms.pop(); }
+            const b = f.meses[ms[0]], cel = innerWidth < 640, W = cel ? 400 : 720, G = cel ? 210 : 170;
+            let c = 1; const s = ms.map((m, k) => { if (k) c *= 1 + (CDI[m] || 0); return { m, f: f.meses[m] / b - 1, cdi: temCdi ? c - 1 : null }; });
+            const per = (n) => { if (s.length <= n) return null; const x = s[s.length - 1], y = s[s.length - 1 - n], rf = (1 + x.f) / (1 + y.f) - 1, rc = temCdi ? (1 + x.cdi) / (1 + y.cdi) - 1 : null; return { rf, rc, pc: rc ? rf / rc * 100 : null }; };
+            const p12 = per(12), pT = per(s.length - 1), nT = s.length - 1;
+            const vals = s.flatMap(x => [x.f, x.cdi]).filter(v => v != null), lo = Math.min(0, ...vals), hi = Math.max(.01, ...vals);
+            const X = k => k / (s.length - 1) * W, Y = v => G - (v - lo) / (hi - lo) * G;
+            const pl = key => s.map((x, k) => `${X(k).toFixed(1)},${Y(x[key]).toFixed(1)}`).join(' ');
+            const passo = Math.max(1, Math.ceil(s.length / (cel ? 4 : 7)));
+            const eixo = s.map((x, k) => k % passo === 0 || k === s.length - 1 ? `<text x="${X(k).toFixed(1)}" y="${G + 20}" fill="var(--muted)" stroke="none" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">${rot(x.m)}</text>` : '').join('');
+            const fim = s[s.length - 1], abaixo = temCdi && pT && pT.pc != null && pT.pc < 100;
+            const card = (t, o) => `<div class="pc-k"><div class="muted small">${t}</div>${o ? `<div class="num"><b class="${cls(o.rf)}">${pct(o.rf)}</b> <span class="muted small">fundo</span></div><div class="num small">${pct(o.rc)} <span class="muted">CDI</span>${o.pc != null ? ` · <b class="${o.pc >= 100 ? 'pos' : 'neg'}">${num(o.pc, 0)}% do CDI</b>` : ''}</div>` : '<div class="muted small">histórico curto</div>'}</div>`;
+            return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><b class="mono">${esc(a.codigo)}</b><span class="muted small">${esc(f.n)}</span></div>
+                <svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto;margin-top:6px" role="img" aria-label="Cota do fundo contra o CDI acumulado">
+                    <line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+                    ${temCdi ? `<polyline points="${pl('cdi')}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>` : ''}
+                    <polyline points="${pl('f')}" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+                    <circle cx="${X(s.length - 1).toFixed(1)}" cy="${Y(fim.f).toFixed(1)}" r="4" fill="var(--gold)"/>${eixo}</svg>
+                <div class="small" style="display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 8px"><span><span style="display:inline-block;width:14px;height:3px;background:var(--gold);vertical-align:middle"></span> Cota do fundo</span>${temCdi ? '<span class="muted"><span style="display:inline-block;width:14px;border-top:2px dashed var(--muted);vertical-align:middle"></span> CDI acumulado</span>' : '<span class="muted">CDI indisponível agora (Banco Central)</span>'}</div>
+                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${card('12 meses', p12)}${card(`${nT} meses (${rot(s[0].m)} a ${rot(fim.m)})`, pT)}</div>
+                ${abaixo ? `<div class="note" style="margin-top:8px">No período, o fundo rendeu <b>${num(pT.pc, 0)}% do CDI</b>. Vale comparar com outros fundos da mesma seguradora ou pedir portabilidade (não paga IR nem muda a tabela).</div>` : ''}</div>`;
+        }).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+        box.innerHTML = `<h2>Previdência × CDI</h2>${blocos}<p class="small muted" style="margin:10px 0 0">Rentabilidade da cota do fundo (CVM, fim de cada mês), já líquida da taxa de administração e antes do IR. Não inclui taxa de carregamento cobrada pela seguradora sobre os aportes. CDI mensal do Banco Central (série 4391).</p>`;
     }
     async function montarEvolucao() {
         const box = $('evo'); if (!box) return;
@@ -1243,6 +1288,7 @@
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         if (m.id === 'renda-fixa') {
             ligarListaPrev();
+            montarPrevCdi().catch(e => { const b = $('rf-prev'); if (b) b.innerHTML = `<h2>Previdência × CDI</h2><div class="alert">Não foi possível montar a comparação: ${esc(e.message || e)}</div>`; });
             document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { const tr = $('rf-ed-' + b.dataset.rf); tr.hidden = !tr.hidden; });
             document.querySelectorAll('[data-rf-salvar]').forEach(b => b.onclick = async () => {
                 const id = b.dataset.rfSalvar, upd = {};

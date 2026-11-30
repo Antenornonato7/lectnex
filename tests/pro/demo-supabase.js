@@ -112,6 +112,12 @@
             };
         }
     };
+    // CDI mensal de demonstração (~0,9% ao mês) para a comparação Previdência × CDI, sem depender da rede
+    const fetchReal = window.fetch.bind(window);
+    window.fetch = (u, o) => {
+        if (String(u).includes('bcdata.sgs.4391')) { const out = []; let y = 2023, m = 11; for (let i = 0; i < 37; i++) { out.push({ data: `01/${String(m).padStart(2, '0')}/${y}`, valor: (0.85 + 0.1 * Math.sin(i / 5)).toFixed(2) }); if (++m > 12) { m = 1; y++; } if (y === 2026 && m === 11) break; } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
+        return fetchReal(u, o);
+    };
     // faixa fixa avisando que é demonstração
     document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; document.body.appendChild(d); });
 })();
