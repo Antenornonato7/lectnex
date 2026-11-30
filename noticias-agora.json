@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T16:50-03:00",
+  "atualizado_em": "2026-11-30T16:53-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -323,7 +323,11 @@
     ],
     [
      "16:35",
-     178001.0
+     177952.0
+    ],
+    [
+     "16:38",
+     177945.0
     ]
    ]
   },
@@ -708,7 +712,11 @@
     ],
     [
      "16:50",
-     5.5697
+     5.5709
+    ],
+    [
+     "16:53",
+     5.5708
     ]
    ]
   },
@@ -1165,7 +1173,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": 0.05
    }
   ]
  },
@@ -1874,7 +1882,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T16:50-03:00",
+ "atualizado_em": "2026-11-30T16:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1884,10 +1892,23 @@
   "Estadão",
   "Exame",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
+   "publicado": "2026-11-30T16:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "What's behind the surge in cybersecurity stocks. Plus, chip names extend their rebound",
    "fonte": "CNBC",
