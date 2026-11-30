@@ -386,6 +386,57 @@
         }
         return cotas > 0 && p.qtd > 0 ? { preco: cotas * f.c / p.qtd, cotas, aprox } : null;
     }
+    // CDI diário (série 12 do SGS, % ao dia) desde a aplicação mais antiga; guardado na sessão por 6 horas
+    async function cdiDiario(ativos) {
+        const ids = new Set(ativos.map(a => a.id)), ini = DB.movs.filter(m => ids.has(m.ativo_id)).reduce((x, m) => m.data < x ? m.data : x, '9999');
+        if (ini === '9999') return null;
+        let c = CTX.cache.cdiDia;
+        if (!c) { try { c = JSON.parse(sessionStorage.getItem('lx-pro-cdi12') || 'null'); } catch (_) { } }
+        if (c && c.ini <= ini && Date.now() - c.lido < 6 * 36e5) return (CTX.cache.cdiDia = c);
+        const pega = async (de, ate) => { const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=${de}&dataFinal=${ate}`); return r.ok ? r.json() : []; };
+        const br = d => d.split('-').reverse().join('/'), serie = {};
+        // a API devolve no máximo 10 anos por consulta
+        for (let y = +ini.slice(0, 4); y <= new Date().getFullYear(); y += 9) {
+            const de = y === +ini.slice(0, 4) ? ini : `${y}-01-01`, ate = `${Math.min(y + 8, new Date().getFullYear())}-12-31`;
+            try { (await pega(br(de), br(ate))).forEach(x => { serie[x.data.split('/').reverse().join('-')] = Number(x.valor); }); } catch (_) { return null; }
+        }
+        if (!Object.keys(serie).length) return null;
+        c = { ini, lido: Date.now(), dias: Object.keys(serie).sort(), tx: serie };
+        CTX.cache.cdiDia = c; try { sessionStorage.setItem('lx-pro-cdi12', JSON.stringify(c)); } catch (_) { }
+        return c;
+    }
+    // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
+    const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
+    // valor corrido: parte da última atualização de saldo informada (se houver) ou das aplicações; resgates saem pelo valor resgatado
+    function valorPos(a, cdi) {
+        const M = DB.movs.filter(m => m.ativo_id === a.id).sort((x, y) => x.data.localeCompare(y.data)), p = DB.pos.get(a.id);
+        if (!M.length || !p || !(p.qtd > 0)) return null;
+        const av = M.filter(m => m.tipo === 'avaliacao').pop(), taxa = Number(a.rf_taxa) / 100;
+        const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : Math.pow(1 + taxa, 1 / 252);
+        // lotes (para o IR por prazo): cada aplicação rende desde a sua data
+        let lotes = av ? [{ data: av.data, base: Number(av.valor), v: Number(av.valor) }] : [];
+        const fluxos = M.filter(m => (!av || m.data > av.data) && ['compra', 'saldo_inicial', 'transferencia_entrada', 'venda', 'transferencia_saida'].includes(m.tipo));
+        const ultimo = cdi.dias[cdi.dias.length - 1], venc = a.rf_vencimento;
+        let k = 0;
+        for (const d of cdi.dias) {
+            if (venc && d >= venc) break;                     // no vencimento o título para de render
+            while (k < fluxos.length && fluxos[k].data <= d) {
+                const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0);
+                if (['venda', 'transferencia_saida'].includes(m.tipo)) { let r = v; for (const l of lotes) { const t = Math.min(l.v, r); l.base *= l.v ? (l.v - t) / l.v : 0; l.v -= t; r -= t; } lotes = lotes.filter(l => l.v > 0.005); }
+                else lotes.push({ data: m.data, base: v, v });
+            }
+            if (!lotes.length) continue;
+            const f = fator(d); if (!isFinite(f)) continue;
+            lotes.forEach(l => { if (d >= l.data) l.v *= f; });
+        }
+        while (k < fluxos.length) { const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0); if (!['venda', 'transferencia_saida'].includes(m.tipo)) lotes.push({ data: m.data, base: v, v }); }
+        const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
+        const isento = a.classe === 'lci_lca', hojeD = new Date().toLocaleDateString('sv-SE', BRT);
+        const ir = isento ? 0 : lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * irRegressivo(Math.round((new Date(hojeD) - new Date(l.data)) / 864e5)), 0);
+        const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : `${num(a.rf_taxa, 2)}% a.a.`;
+        return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · CDI até ${dBR(ultimo).slice(0, 5)} · bruto`,
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''} · CDI diário do Banco Central (série 12)`, liquido: bruto - ir };
+    }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
         const tes = ab('tesouro');
@@ -393,6 +444,9 @@
             const T = await pub('tesouro');
             tes.forEach(a => { const t = tituloTesouro(a, T); if (t && t.pu_venda) DB.cot[a.id] = { preco: t.pu_venda, var: null, quando: t.data_base + 'T12:00:00-03:00', fonte: `${familiaIsin(a) || !tipoTesouro(a) ? t.tipo.replace('Tesouro ', '').replace(' com Juros Semestrais', ' c/ juros').replace(' Aposentadoria Extra', '') + ' ' + t.vencimento.slice(0, 4) + ' · ' : 'Tesouro Direto · '}PU de venda de ${dBR(t.data_base).slice(0, 5)}`, det: `${t.tipo} ${dBR(t.vencimento)} · taxa ${num(t.taxa_venda, 2)}% · Tesouro Transparente`, titulo: t }; });
         }
+        // CDB, LCI, LCA e LC pós (% do CDI) ou pré (% a.a.): valor bruto corrido pelo CDI diário do Banco Central
+        const pos = ['cdb', 'lci_lca', 'lc'].flatMap(ab).filter(a => (a.rf_indexador === 'cdi' || a.rf_indexador === 'pre') && Number(a.rf_taxa) > 0);
+        if (pos.length) { const cdi = await cdiDiario(pos); if (cdi) pos.forEach(a => { const r = valorPos(a, cdi); if (r) DB.cot[a.id] = r; }); }
         const prev = ab('previdencia').filter(a => a.cnpj_fundo);
         for (const a of prev) {
             const k = a.cnpj_fundo.slice(0, 2); CTX.cache.cotas = CTX.cache.cotas || {};
@@ -705,7 +759,7 @@
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div></td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${a.classe === 'lci_lca' ? 'isento de IR' : 'líquido de IR ≈ ' + brl(DB.cot[a.id].liquido)}</div>` : ''}</td>
                 <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
                 <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -720,7 +774,7 @@
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
-                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). CDB, LCI/LCA e os demais: o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
+                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA e LC</b> em % do CDI ou prefixados: valor bruto corrido pelo CDI diário do Banco Central desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
             ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<datalist id="lista-prev"></datalist>`;
         },
         dividendos() {

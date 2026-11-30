@@ -123,6 +123,7 @@
     // CDI mensal de demonstração (~0,9% ao mês) para a comparação Previdência × CDI, sem depender da rede
     const fetchReal = window.fetch.bind(window);
     window.fetch = (u, o) => {
+        if (String(u).includes('bcdata.sgs.12/')) { const out = []; for (let t = Date.UTC(2026, 0, 2); t < Date.now() - 864e5; t += 864e5) { const d = new Date(t), w = d.getUTCDay(); if (w === 0 || w === 6) continue; const k = d.toISOString().slice(0, 10).split('-'); out.push({ data: `${k[2]}/${k[1]}/${k[0]}`, valor: '0.055131' }); } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.4391')) { const out = []; let y = 2023, m = 11; for (let i = 0; i < 37; i++) { out.push({ data: `01/${String(m).padStart(2, '0')}/${y}`, valor: (0.85 + 0.1 * Math.sin(i / 5)).toFixed(2) }); if (++m > 12) { m = 1; y++; } if (y === 2026 && m === 11) break; } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         return fetchReal(u, o);
     };
