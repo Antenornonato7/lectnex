@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T18:08-03:00",
+  "atualizado_em": "2026-11-30T18:38-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     178356.0
+     178348.0
     ]
    ]
   },
@@ -788,11 +788,27 @@
     ],
     [
      "18:05",
-     5.5671
+     5.567
     ],
     [
-     "18:08",
-     5.5667
+     "18:10",
+     5.5679
+    ],
+    [
+     "18:15",
+     5.5663
+    ],
+    [
+     "18:20",
+     5.571
+    ],
+    [
+     "18:25",
+     5.5728
+    ],
+    [
+     "18:29",
+     5.5723
     ]
    ]
   },
@@ -1304,6 +1320,19 @@
     "dolar30": 0.08
    },
    {
+    "hora": "17:31",
+    "titulo": "Dólar alto? Veja como converter para real sem perder dinheiro",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPM0xFa0RkZkxZM0pKU3Q4MmFFVEtTUU1YcWRkdXR3aXRIUnhSSXM3ZkNJaTdvYzdVMGU0eDZXTDdnbDk2SkM4OFBRaWdOdjVyZHBsdVFHRXFaeGdESERRcUdweF9YazdMU29BTS1jV0Y1Qk1Ia3RsZVd4QmVkaWhNVXozSGNLLUxDN2s4VHgxVDZadDRIeXNJWmtoUVNIbDVXWVZoYllKMTd4cmRBMnhDTVJRYUk?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.12
+   },
+   {
     "hora": "17:45",
     "titulo": "Dólar termina novembro em R$ 5,56 e sobe 2,3% no mês; leilão do BC não deu alívio",
     "fonte": "Exame",
@@ -1314,7 +1343,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.01
    },
    {
     "hora": "17:52",
@@ -1328,7 +1357,22 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.08
+   },
+   {
+    "hora": "18:00",
+    "titulo": "Velas em navios, aproveitamento de rejeitos: as medidas da Vale para combater as mudanças climáticas",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/entrevista-grazielle-parenti-sustentabilidade-vale-mudancas-climaticas/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.08
    }
   ]
  },
@@ -2054,6 +2098,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar alto? Veja como converter para real sem perder dinheiro",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPM0xFa0RkZkxZM0pKU3Q4MmFFVEtTUU1YcWRkdXR3aXRIUnhSSXM3ZkNJaTdvYzdVMGU0eDZXTDdnbDk2SkM4OFBRaWdOdjVyZHBsdVFHRXFaeGdESERRcUdweF9YazdMU29BTS1jV0Y1Qk1Ia3RsZVd4QmVkaWhNVXozSGNLLUxDN2s4VHgxVDZadDRIeXNJWmtoUVNIbDVXWVZoYllKMTd4cmRBMnhDTVJRYUk?oc=5",
+   "publicado": "2026-11-30T17:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar termina novembro em R$ 5,56 e sobe 2,3% no mês; leilão do BC não deu alívio",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ3R2REZoaC1GUk9BQjV0cWN6SDZxQkZoUWgtempUZHlWXzNVeDNfSDhSQ0thRzhQaHduUjRNcnlHRUdvWkx1OU5VNGFuajlucndGYVBPbEtLRFZDV2V4Z2ZjZFBEUS0zRjRHUmtPRzVMNmk5Qm5ud1BZNUtWZ1doTTJjVGJqSWJkS1lnU1RuajBiU0poenIxanIyZ1h6cmc3cGF2ZUg3NHNUalR5czgzNA?oc=5",
@@ -2073,6 +2128,65 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Velas em navios, aproveitamento de rejeitos: as medidas da Vale para combater as mudanças climáticas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/entrevista-grazielle-parenti-sustentabilidade-vale-mudancas-climaticas/",
+   "publicado": "2026-11-30T18:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Dólar e Ibovespa: o que esperar do mercado em dezembro de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOSDUxRi1sVWl6c3JsNkl1WXVheEQ1ZXFoTzI0MnlLNVZHUm9OZmlHcl9mVHdvUWhPZUw1U0FzUklxT1JvblhKcGJEckhIUEl5TEFsUm1lcTN4TmpCamJvTWR6aldOcUhzOVl3X2I5VGlqOEl6UWhCSmRiWmNZNGQ2bkpIQXdPcC1Da2JmeXEyOF9vYXlfUFBmOE9JMFVLbFdaQUl5aS1YMllhWnIwR0JEZkRqMGp6Sm9XZlZFSE5XR0tIRS1PWGtacEUyRnpJbXYyTV95UUpaWXVjSXQ0OU5vQkVWdGZaLXQ0X2tGNE84Zw?oc=5",
+   "publicado": "2026-11-30T18:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "A virada de roteiro que fez o Ibovespa ter 2º melhor mês do ano – e os desafios agora",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMnAtZlAxMjlHaWhFQ0Exd1RyUHJOQWxLR05yWHNpWDhKdGcwdmI2eVVGbHhqQnNmQWxwa05aaTBhU1ZmaVE2NzlvMUs0U0xzZlktQ2pWN2NZejFEMWFWR2E1ZmZUbU9RejUwaVUtbTZ0TnlvOFptU2RfWFlpZmxwdWR0TmRGcml5c0l2ZDNoeV9qU3R2RGdBcXJWUWhvVEk3d3JBMEFJczJ3Ulg0elNGcnJTOEhfWEh0UVVkUWdoUdIBxAFBVV95cUxOUUpWaTF4NVNQdWFPZHNZR3NUNmI5bGN4aVhGUmlHTVRzSTE1a3AzME5qMVJFcFZuTk9lbE5hUVI1TjNSWkU0cGJ5NkVNbUlRTnlLbTFBeXVGXzNDWVM0ajhJY2xmV2lnTmlaTGRnMjZmLUU3STQ4NnhqQ3lIVlM2d2c4dDhmT1pJMmZERy1ncU1OT3JrcUt1eTJaWnRxbENkVkZKU201akxhUzZQSjRvZ0JqajVmN2w4QmNFRGF0NTBaSW5w?oc=5",
+   "publicado": "2026-11-30T18:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa acumula alta de mais de 6% em novembro e recupera os 178 mil pontos",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0TmZnT1gzamhVamExUmo0RHhkTEpJVW52cUdXVVIzYTA1RXphMFZXeXhFN3kwMFFoaV96TEpVMVRlUmRnTnM4LVJ4eWxxYTg5Q0tjVWxaS0VmT01GcnBVc3daVDJJZw?oc=5",
+   "publicado": "2026-11-30T18:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar e Ibovespa têm novembro turbulento e esperam sinais positivos da Fazenda em dezembro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPeEtTUEs2a2E4WTBndVkzaWNoSndHZVJsSnZISUdtMDQwc01HZ0FUQnh2MXZaZ0lwS0dwWS1JTW1nY0pHSWdGdnBxOUJKOHg5aURxejE2SF9sVnd4NmlnWE42SDVreDNKU0k3dVp4UGdWSktsdkQ2MEx2eWtaQlNlMHdDRy1xUUFSMnFFTWFDY3BLbExGVmxhenpNMEgxbWs0UmNJNXh5c3RCdUlEZ3UtODExbkRXbUFwYWtGUXF6N1RuSDFQYTV3bUJoRFEzVDlxLXdXMlZETUlyRHFya05GTVk2LUI2UTlsS25UaXNn?oc=5",
+   "publicado": "2026-11-30T18:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   }
@@ -2104,7 +2218,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T18:08-03:00",
+ "atualizado_em": "2026-11-30T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2119,6 +2233,77 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar e Ibovespa têm novembro turbulento e esperam sinais positivos da Fazenda em dezembro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPeEtTUEs2a2E4WTBndVkzaWNoSndHZVJsSnZISUdtMDQwc01HZ0FUQnh2MXZaZ0lwS0dwWS1JTW1nY0pHSWdGdnBxOUJKOHg5aURxejE2SF9sVnd4NmlnWE42SDVreDNKU0k3dVp4UGdWSktsdkQ2MEx2eWtaQlNlMHdDRy1xUUFSMnFFTWFDY3BLbExGVmxhenpNMEgxbWs0UmNJNXh5c3RCdUlEZ3UtODExbkRXbUFwYWtGUXF6N1RuSDFQYTV3bUJoRFEzVDlxLXdXMlZETUlyRHFya05GTVk2LUI2UTlsS25UaXNn?oc=5",
+   "publicado": "2026-11-30T18:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa acumula alta de mais de 6% em novembro e recupera os 178 mil pontos",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0TmZnT1gzamhVamExUmo0RHhkTEpJVW52cUdXVVIzYTA1RXphMFZXeXhFN3kwMFFoaV96TEpVMVRlUmRnTnM4LVJ4eWxxYTg5Q0tjVWxaS0VmT01GcnBVc3daVDJJZw?oc=5",
+   "publicado": "2026-11-30T18:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "A virada de roteiro que fez o Ibovespa ter 2º melhor mês do ano – e os desafios agora",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMnAtZlAxMjlHaWhFQ0Exd1RyUHJOQWxLR05yWHNpWDhKdGcwdmI2eVVGbHhqQnNmQWxwa05aaTBhU1ZmaVE2NzlvMUs0U0xzZlktQ2pWN2NZejFEMWFWR2E1ZmZUbU9RejUwaVUtbTZ0TnlvOFptU2RfWFlpZmxwdWR0TmRGcml5c0l2ZDNoeV9qU3R2RGdBcXJWUWhvVEk3d3JBMEFJczJ3Ulg0elNGcnJTOEhfWEh0UVVkUWdoUdIBxAFBVV95cUxOUUpWaTF4NVNQdWFPZHNZR3NUNmI5bGN4aVhGUmlHTVRzSTE1a3AzME5qMVJFcFZuTk9lbE5hUVI1TjNSWkU0cGJ5NkVNbUlRTnlLbTFBeXVGXzNDWVM0ajhJY2xmV2lnTmlaTGRnMjZmLUU3STQ4NnhqQ3lIVlM2d2c4dDhmT1pJMmZERy1ncU1OT3JrcUt1eTJaWnRxbENkVkZKU201akxhUzZQSjRvZ0JqajVmN2w4QmNFRGF0NTBaSW5w?oc=5",
+   "publicado": "2026-11-30T18:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar e Ibovespa: o que esperar do mercado em dezembro de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOSDUxRi1sVWl6c3JsNkl1WXVheEQ1ZXFoTzI0MnlLNVZHUm9OZmlHcl9mVHdvUWhPZUw1U0FzUklxT1JvblhKcGJEckhIUEl5TEFsUm1lcTN4TmpCamJvTWR6aldOcUhzOVl3X2I5VGlqOEl6UWhCSmRiWmNZNGQ2bkpIQXdPcC1Da2JmeXEyOF9vYXlfUFBmOE9JMFVLbFdaQUl5aS1YMllhWnIwR0JEZkRqMGp6Sm9XZlZFSE5XR0tIRS1PWGtacEUyRnpJbXYyTV95UUpaWXVjSXQ0OU5vQkVWdGZaLXQ0X2tGNE84Zw?oc=5",
+   "publicado": "2026-11-30T18:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança 1% e mantém fôlego após ‘efeito Trabuco’; dólar sobe a R$ 5,56",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
+   "publicado": "2026-11-30T18:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Velas em navios, aproveitamento de rejeitos: as medidas da Vale para combater as mudanças climáticas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/entrevista-grazielle-parenti-sustentabilidade-vale-mudancas-climaticas/",
+   "publicado": "2026-11-30T18:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
   {
    "titulo": "Juros futuros têm queda firme após Caged reforçar perspectiva de cortes da Selic",
    "fonte": "Valor",
@@ -2221,19 +2406,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Natura (NATU3) lidera perdas do Ibovespa após corte duplo do Santander; o que fazer agora?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRllDQ20tY1pYZFktekJDU05WbklxWUNWQng2YVl3MDdRbEVtR2lsTUpzQjJoNWRnYnF5OE1QRFpLWExqNVpLZHpXQTIyNjFSVXQ3TjNYdnNjZ0FzNkp2eXNrN3NXX1hkOTdZNjZ5RXlJUzRBMjZMc1E0ckpwRGNGSTVURzVYUE1zRUJweWRzaE5Rc3pkVGpMRWk2WkZlTHQtYzlPRVBVZGxCYms4aFp2M1BJcU10QUYw?oc=5",
-   "publicado": "2026-11-30T15:15-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "NATU3"
-   ]
   }
  ]
 }
