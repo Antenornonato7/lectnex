@@ -41,9 +41,13 @@ export async function tratar(req: Request): Promise<Response> {
     const app = Deno.env.get('ONESIGNAL_APP_ID'), key = Deno.env.get('ONESIGNAL_API_KEY');
     if (!app || !key) return Response.json({ erro: 'segredos do OneSignal ausentes' }, { status: 500 });
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
-    const { data: cfgs } = await sb.from('pro_config').select('user_id, prefs');
-    for (const c of cfgs || []) {
-        const prefs = (c.prefs || {}) as Record<string, unknown>;
+    // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
+    const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');
+    if (e1) return Response.json({ erro: 'leitura dos ativos: ' + e1.message }, { status: 500 });
+    for (const uid of [...new Set((donos || []).map((d) => d.user_id as string))]) {
+        const c = { user_id: uid };
+        const { data: cfg } = await sb.from('pro_config').select('prefs').eq('user_id', uid).maybeSingle();
+        const prefs = ((cfg && cfg.prefs) || {}) as Record<string, unknown>;
         if (prefs.resumoPush === false) { out[c.user_id] = 'desligado'; continue; }
         const [{ data: movs }, { data: ativos }] = await Promise.all([
             sb.from('pro_movimentacoes').select('user_id, ativo_id, data, tipo, quantidade, preco, valor').eq('user_id', c.user_id),
