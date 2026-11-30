@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T12:15-03:00",
+  "atualizado_em": "2026-11-30T12:18-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -103,7 +103,11 @@
     ],
     [
      "12:00",
-     177386.0
+     177312.0
+    ],
+    [
+     "12:03",
+     177271.0
     ]
    ]
   },
@@ -268,7 +272,11 @@
     ],
     [
      "12:15",
-     5.5114
+     5.5145
+    ],
+    [
+     "12:18",
+     5.5132
     ]
    ]
   },
@@ -546,7 +554,7 @@
      "EMBR3"
     ],
     "ibov30": null,
-    "dolar30": 0.16
+    "dolar30": 0.22
    },
    {
     "hora": "12:00",
@@ -1126,7 +1134,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T12:15-03:00",
+ "atualizado_em": "2026-11-30T12:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1137,7 +1145,8 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1232,6 +1241,17 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe e volta a acompanhar melhora dos ativos com ‘efeito Trabuco’",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbjVPMUFDQ004cUg3T0dFSE9DYklDdlRCOVA5cmFqWjBVa3AxNGtqVzVEeUN6ZEFOUW1CaUViYi1lcEs4OUtSZktJdjVXaWg4OGlZaGN2TFRJR3hfZDZqLXNSRlFZZnhRLTlyZlY5UDdIQ2ZkTU80bTJwaDk0anFFbXF5b21YLVRXMTByV25Pd2hDMjkzV0dUdWoxeWZmenVPeWxQR0Z0R051Zm1IVVRXYVNRM19BVGxMMTVvWlRwN2lVeVdnWUV5NmlMTXZpTlRzNXROWnhoaWzSAdgBQVVfeXFMUG41TzFBQ0NNOHFIN09HRUhPQ2JJQ3ZUQjlQOXJhalowVWtwMTRralc1RHlDemRBTlFtQmlFYmItZXBLODlLUmZLSXY1V2loODhpWWhjdkxUSUd4X2Q2ai1zUkZRWWZ4US05cmZWOVA3SENmZE1PNG0ycGg5NGpxRW1xeW9tWC1UVzEwclduT3doQzI5M1dHVHVqMXlmZnp1T3lsUEdGdEdOdWZtSFVUV2FTUTNfQVRsTDE1b1pUcDdpVXlXZ1lFeTZpTE12aU5UczV0Tlp4aGls?oc=5",
+   "publicado": "2026-11-30T10:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
