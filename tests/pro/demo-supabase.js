@@ -49,6 +49,7 @@
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
             { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a5', codigo: 'TESOURO IPCA+ 2035', classe: 'tesouro', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 7.1, rf_vencimento: '2035-05-15', rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' },
+            { id: 'a9', codigo: 'CDB BANCO DEMO IPCA+6% 2031', classe: 'cdb', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 6, rf_vencimento: '2031-03-03', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a7', codigo: 'BRSTNCNTB0O7', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca' },
             { id: 'a8', codigo: 'VANGUARD TARGET 2070', classe: 'etf_us', moeda: 'USD', pais: 'US' },
             { id: 'a6', codigo: 'VGBL PREV DEMO RF', classe: 'previdencia', moeda: 'BRL', rf_emissor: 'Seguradora Demo', rf_liquidez: 'diaria', cnpj_fundo: '99999999000191' }],
@@ -59,6 +60,7 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
             { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
+            { id: 'm15', carteira_id: 'c1', ativo_id: 'a9', data: '2026-03-02', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null },
             { id: 'm11', carteira_id: 'c1', ativo_id: 'a1', data: '2026-09-10', tipo: 'compra', quantidade: 800, preco: 33, taxas: 0, valor: null },
             { id: 'm12', carteira_id: 'c1', ativo_id: 'a1', data: '2026-10-15', tipo: 'venda', quantidade: 900, preco: 37, taxas: 0, valor: null },
             { id: 'm13', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-05', tipo: 'venda', quantidade: 20, preco: 162, taxas: 0, valor: null },
@@ -123,6 +125,7 @@
     // CDI mensal de demonstração (~0,9% ao mês) para a comparação Previdência × CDI, sem depender da rede
     const fetchReal = window.fetch.bind(window);
     window.fetch = (u, o) => {
+        if (String(u).includes('bcdata.sgs.433/')) { const out = []; for (let m = 1; m <= 10; m++) out.push({ data: `01/${String(m).padStart(2, '0')}/2026`, valor: (0.3 + 0.05 * Math.sin(m)).toFixed(2) }); return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.12/')) { const out = []; for (let t = Date.UTC(2026, 0, 2); t < Date.now() - 864e5; t += 864e5) { const d = new Date(t), w = d.getUTCDay(); if (w === 0 || w === 6) continue; const k = d.toISOString().slice(0, 10).split('-'); out.push({ data: `${k[2]}/${k[1]}/${k[0]}`, valor: '0.055131' }); } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.4391')) { const out = []; let y = 2023, m = 11; for (let i = 0; i < 37; i++) { out.push({ data: `01/${String(m).padStart(2, '0')}/${y}`, valor: (0.85 + 0.1 * Math.sin(i / 5)).toFixed(2) }); if (++m > 12) { m = 1; y++; } if (y === 2026 && m === 11) break; } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         return fetchReal(u, o);
