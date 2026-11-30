@@ -126,7 +126,7 @@
     }
     async function lerArquivo(file) {
         const buf = await file.arrayBuffer(), u = new Uint8Array(buf.slice(0, 4));
-        const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/�/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
+        const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
     window.LXImport = { lerArquivo, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
