@@ -3,8 +3,8 @@
    Nunca guarda respostas do Supabase (outro domínio, passa direto), arquivos de dados (/data/) nem cotações:
    sem internet, o terminal mostra a página "sem conexão" em vez de números antigos.
    Atualização controlada: a versão nova espera; a página oferece "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-pro-20261130b';
-const BASE = ['offline.html', 'offline.js', 'pro.css?v=20261130b', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'manifest.webmanifest'];
+const VERSAO = 'lx-pro-20261130c';
+const BASE = ['offline.html', 'offline.js', 'pro.css?v=20261130c', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).catch(() => { })); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lx-pro-') && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
