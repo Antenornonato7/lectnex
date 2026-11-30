@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T15:38-03:00",
+  "atualizado_em": "2026-11-30T16:08-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     178012.0
+     177912.0
     ],
     [
-     "15:23",
-     178000.0
+     "15:25",
+     177806.0
+    ],
+    [
+     "15:30",
+     177738.0
+    ],
+    [
+     "15:35",
+     177929.0
+    ],
+    [
+     "15:40",
+     177940.0
+    ],
+    [
+     "15:45",
+     177954.0
+    ],
+    [
+     "15:50",
+     177998.0
+    ],
+    [
+     "15:53",
+     178020.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.5734
+     5.5752
     ],
     [
-     "15:38",
-     5.5734
+     "15:40",
+     5.575
+    ],
+    [
+     "15:45",
+     5.5751
+    ],
+    [
+     "15:50",
+     5.5687
+    ],
+    [
+     "15:55",
+     5.5718
+    ],
+    [
+     "16:00",
+     5.571
+    ],
+    [
+     "16:05",
+     5.5713
+    ],
+    [
+     "16:08",
+     5.5706
     ]
    ]
   },
@@ -1012,8 +1060,8 @@
     "tickers": [
      "NATU3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.09,
+    "dolar30": 0.05
    },
    {
     "hora": "15:27",
@@ -1023,6 +1071,20 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.12,
+    "dolar30": -0.09
+   },
+   {
+    "hora": "15:48",
+    "titulo": "Ouro encerra com viés de queda em meio ao avanço dos juros dos Treasuries e do dólar",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOckY5RGVfbFZERWtHTE5CQ3R2UGVUYnY2N2ZOd3dmbWxVSHdyM0FOZURFOGlpR1VNckM1bkF1T1k2WjNxUXJMdWo3UzFMM2xjZDNmeTJ4YkVTdDExUzh1Q3FnSFgwV0VRLUpXWjZzWUJ0WVdtZDBmbjFlbDU5cUJyRGNSSlJOd1NpMVNlQ3lhLWpsUnp4RzVVZTJSMWEwa2NabkxMNE9KQ3MyYUtmczdjRWpvREptMTRoY3VnNnZmeGsyd0szUWJPUXRsbFNsM0hGWWxZUnFMRC1NbkNrUlNLM9IB7wFBVV95cUxQWVRQdW14NmdldExVOHhTVUhrZ281RmxOSWpvUlRORk5QUmYycDU3UDFMZDg3V2o5OEY1R3RTdzFYZjNvRkdqMXBJblgtQ1NSSk1NYjJmdzluRU1iZTV4QUZTZjRKaGNVbnpPTWdsOVllR2dFWnFSdjh6SDVVQTlXX1JWREFvZEQ3TDRCX1VKMjVLdi1oaXgtRU5kdW50NGhabEFRS3pJb19xTG1LNldPeE8xMEMtb2Vfblc4cTFseV9sZ19Gc1BtMW5JZVlJUFNyRzZQdnZEd2h0OTlSZWwzcTNQWjljalp2SlZ1b2liRQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1683,6 +1745,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro encerra com viés de queda em meio ao avanço dos juros dos Treasuries e do dólar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOckY5RGVfbFZERWtHTE5CQ3R2UGVUYnY2N2ZOd3dmbWxVSHdyM0FOZURFOGlpR1VNckM1bkF1T1k2WjNxUXJMdWo3UzFMM2xjZDNmeTJ4YkVTdDExUzh1Q3FnSFgwV0VRLUpXWjZzWUJ0WVdtZDBmbjFlbDU5cUJyRGNSSlJOd1NpMVNlQ3lhLWpsUnp4RzVVZTJSMWEwa2NabkxMNE9KQ3MyYUtmczdjRWpvREptMTRoY3VnNnZmeGsyd0szUWJPUXRsbFNsM0hGWWxZUnFMRC1NbkNrUlNLM9IB7wFBVV95cUxQWVRQdW14NmdldExVOHhTVUhrZ281RmxOSWpvUlRORk5QUmYycDU3UDFMZDg3V2o5OEY1R3RTdzFYZjNvRkdqMXBJblgtQ1NSSk1NYjJmdzluRU1iZTV4QUZTZjRKaGNVbnpPTWdsOVllR2dFWnFSdjh6SDVVQTlXX1JWREFvZEQ3TDRCX1VKMjVLdi1oaXgtRU5kdW50NGhabEFRS3pJb19xTG1LNldPeE8xMEMtb2Vfblc4cTFseV9sZ19Gc1BtMW5JZVlJUFNyRzZQdnZEd2h0OTlSZWwzcTNQWjljalp2SlZ1b2liRQ?oc=5",
+   "publicado": "2026-11-30T15:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1712,7 +1786,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T15:38-03:00",
+ "atualizado_em": "2026-11-30T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1720,12 +1794,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro encerra com viés de queda em meio ao avanço dos juros dos Treasuries e do dólar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOckY5RGVfbFZERWtHTE5CQ3R2UGVUYnY2N2ZOd3dmbWxVSHdyM0FOZURFOGlpR1VNckM1bkF1T1k2WjNxUXJMdWo3UzFMM2xjZDNmeTJ4YkVTdDExUzh1Q3FnSFgwV0VRLUpXWjZzWUJ0WVdtZDBmbjFlbDU5cUJyRGNSSlJOd1NpMVNlQ3lhLWpsUnp4RzVVZTJSMWEwa2NabkxMNE9KQ3MyYUtmczdjRWpvREptMTRoY3VnNnZmeGsyd0szUWJPUXRsbFNsM0hGWWxZUnFMRC1NbkNrUlNLM9IB7wFBVV95cUxQWVRQdW14NmdldExVOHhTVUhrZ281RmxOSWpvUlRORk5QUmYycDU3UDFMZDg3V2o5OEY1R3RTdzFYZjNvRkdqMXBJblgtQ1NSSk1NYjJmdzluRU1iZTV4QUZTZjRKaGNVbnpPTWdsOVllR2dFWnFSdjh6SDVVQTlXX1JWREFvZEQ3TDRCX1VKMjVLdi1oaXgtRU5kdW50NGhabEFRS3pJb19xTG1LNldPeE8xMEMtb2Vfblc4cTFseV9sZ19Gc1BtMW5JZVlJUFNyRzZQdnZEd2h0OTlSZWwzcTNQWjljalp2SlZ1b2liRQ?oc=5",
+   "publicado": "2026-11-30T15:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar global deve registrar melhor mês desde julho de 2025",
    "fonte": "CNN Brasil",
@@ -1773,42 +1859,6 @@
    "tickers": []
   },
   {
-   "titulo": "Magalu (MGLU3): ação sobe mais de 10% no dia e caminha para alta de 130% em novembro",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQVlObXlMOTBNZUpwVFlRcmpNTnR2TDVtcUZVbnNOc1R0M21ZRWZyVVBwbFJ0bkptR2tFeXBSTllfRUtBV2M1WE8wbkpvRVhTVDhjODdFeXpZRk03dk83Y3N0cGxkR29FSDVSbWxPSXAwYldQMmtvX0tjcU1vbUxONFRHQWN5LUlfVTU5TzVZOUZiWE1YQkJEc3RPYTdmZFJQWWhPNG43bmlGTWVWcVFlcHZrellwZXMybGfSAb8BQVVfeXFMUEkwYklqcEdOUi1JUk1ENndkMzU0RDNGVlFpbl9mNlRXb1JYY1ZLdEwwdXBZdlo1YTA2dDBuLV9nSkhYaElSMGh6cndORXRUUEQwNU5BbTROVXBrM3VzLW9VZFlEcDNmWGFxamloQ3lFMk94XzhYb0RBY1UwOXpnMU5MWHFWSjV6S0pnYVc1TG5MU2RNTlB1Q1FlMDZmUjhES1dPZFFpOGtEbkJZblg1SWdLTm1MYXRJUV9qVHZXWlE?oc=5",
-   "publicado": "2026-11-30T14:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
-  },
-  {
-   "titulo": "O que explica a alta do dólar em sessão de avanço do Ibovespa?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdUlmbUV5WHctdC1Zd2JRejZnNi1PN19PRU9yenFTUU94ZEl6ei12UHdwZmk5YVZOSk1waUhDcUd0S3ZRVnpBRm9FeXg1Mm1TNUNyeVJMc0N4ZjNsWlJwOTNRSVVUN01GZ1FsT0dlTXQ5VE1vTWEwOE1KQ1E2S1JjWGI4Tzd1cGROcEpIaUlNN2NGUUJtaGJpTmVyMTFGVEXSAaQBQVVfeXFMTmNXY1V6YjIzaDd2UTNZVFB4Y09fVHlhZ0hTRmVEQUEwQ2cwd05iZTllUFN3MGIyWDZFSERqRzA1V01zbjhlZmdBOXdIeTJQdTIxZWN3eWJDOTRkVURNVEhnRU1OZ1VRMTI0N3BrRWtsbF9pT1VBQnRtQTZvZjN6VEVnYUFtRGJ3aGxKYW5VTjZqQ2F5WGQ0X3pQM3NFaFZmVEVPclo?oc=5",
-   "publicado": "2026-11-30T14:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "5 condições para o dólar ficar abaixo de R$ 4, segundo economista da Polo Capital",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNa1lyeHZSQ2RjS3NPRVNWTTJyckFtcmZfUnRVMzNmQ0ZLaEozT2loLXFVd2JTaHRUNWtXTVVxNUdVNF9OQzRUYXhDUnUtbFZyYXp1WDNkb3B1V3VHMHZiSkZDc3cxNzc2N01LVWd1YjBLWlFGeFloM1ZJTGpRSXFuZTdqVl9JcUEtbnNaRUZHTGM3YVBmX1hVVHRUWHlCbVAta09iQlFCNUN5Y1haZTkzNkpmQmc?oc=5",
-   "publicado": "2026-11-30T14:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
@@ -1843,18 +1893,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central vende US$ 1,5 bilhão em dois leilões de linha",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/10/25/6568-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468081",
-   "publicado": "2026-11-30T13:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
