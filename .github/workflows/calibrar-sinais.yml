@@ -1,0 +1,27 @@
+# Calibração dos pesos do sinal da manhã com ~2 anos de dados (só à mão). Grava data/calibracao-sinais.json; não muda a regra.
+name: Calibrar sinais
+run-name: Calibrar sinais
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  calibrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - name: Calibrar
+        run: python3 coletor/calibrar_sinais.py
+      - name: Publicar resultado
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "bot@lectnex.com.br"
+          git add data/calibracao-sinais.json
+          git diff --cached --quiet && exit 0
+          git commit -m "sinais: calibração com 2 anos de dados"
+          git pull --rebase -q origin main && git push -q origin HEAD:main
