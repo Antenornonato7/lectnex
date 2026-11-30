@@ -1,0 +1,122 @@
+{
+ "gerado_em": "2026-11-30T15:15+00:00",
+ "metodo": "Calibração dos pesos do sinal quantitativo da manhã (coletor/sinais.py) com ~2 anos de dados do Yahoo Finance.\n\nPara cada pregão D do Ibovespa:\n  - variável da manhã de cada ativo = último preço até 10h30 UTC (7h30 de Brasília, mesma hora do sinal real) ÷ fechamento do\n    último pregão americano anterior a D − 1 (barras de 1 hora com pré-mercado; fechamento por barras diárias);\n  - alvo WIN = variação do dia do Ibovespa (fechamento D ÷ fechamento anterior); alvo WDO = variação do dólar (BRL=X, fechamento diário).\nEstimativa: regressão linear com leve encolhimento (ridge) nos primeiros 70% dos dias; teste nos últimos 30% (fora da amostra).\nAvaliação pela regra do placar: alta acerta se subiu, baixa se caiu, neutro se ficou dentro da faixa (±0,7% WIN, ±0,4% WDO).\nCompara: pesos atuais × pesos medidos × só o S&P futuro. Grava data/calibracao-sinais.json.",
+ "alvos": {
+  "win": {
+   "pregoes": 480,
+   "treino": [
+    "2024-12-03",
+    "2026-04-27"
+   ],
+   "teste": [
+    "2026-04-28",
+    "2026-11-30"
+   ],
+   "pesos_medidos": {
+    "sp": 0.151,
+    "ewz": 0.057,
+    "dxy": -1.003,
+    "brent": 0.04,
+    "vix": -0.05
+   },
+   "limiar_medido": 0.651,
+   "pesos_atuais": {
+    "sp": 0.5,
+    "ewz": 0.3,
+    "dxy": -0.4,
+    "brent": 0.1,
+    "vix": 0.0
+   },
+   "limiar_atual": 0.15,
+   "correlacao_teste": {
+    "atuais": 0.282,
+    "medidos": 0.175,
+    "so_sp": 0.093
+   },
+   "acerto_teste": {
+    "atuais": {
+     "acerto": 50.7,
+     "acertos": 73,
+     "dias": 144,
+     "neutro_pct": 33.3
+    },
+    "medidos": {
+     "acerto": 48.6,
+     "acertos": 70,
+     "dias": 144,
+     "neutro_pct": 92.4
+    },
+    "so_sp": {
+     "acerto": 48.6,
+     "acertos": 70,
+     "dias": 144,
+     "neutro_pct": 22.2
+    }
+   },
+   "acerto_treino": {
+    "atuais": 58.9,
+    "medidos": 58.6,
+    "so_sp": 55.1
+   },
+   "sobe_teste_pct": 43.1
+  },
+  "wdo": {
+   "pregoes": 423,
+   "treino": [
+    "2024-12-03",
+    "2026-04-09"
+   ],
+   "teste": [
+    "2026-04-13",
+    "2026-11-30"
+   ],
+   "pesos_medidos": {
+    "sp": -0.229,
+    "ewz": -0.338,
+    "dxy": 0.604,
+    "brent": 0.021,
+    "vix": -0.029
+   },
+   "limiar_medido": 0.0,
+   "pesos_atuais": {
+    "sp": -0.3,
+    "ewz": -0.3,
+    "dxy": 0.6,
+    "brent": 0.0,
+    "vix": 0.02
+   },
+   "limiar_atual": 0.12,
+   "correlacao_teste": {
+    "atuais": 0.345,
+    "medidos": 0.406,
+    "so_sp": 0.06
+   },
+   "acerto_teste": {
+    "atuais": {
+     "acerto": 59.1,
+     "acertos": 75,
+     "dias": 127,
+     "neutro_pct": 31.5
+    },
+    "medidos": {
+     "acerto": 53.5,
+     "acertos": 68,
+     "dias": 127,
+     "neutro_pct": 0.0
+    },
+    "so_sp": {
+     "acerto": 56.7,
+     "acertos": 72,
+     "dias": 127,
+     "neutro_pct": 24.4
+    }
+   },
+   "acerto_treino": {
+    "atuais": 53.4,
+    "medidos": 55.1,
+    "so_sp": 54.1
+   },
+   "sobe_teste_pct": 53.5
+  }
+ }
+}
