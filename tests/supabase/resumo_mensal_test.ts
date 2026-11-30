@@ -1,0 +1,18 @@
+// Uso: deno test tests/supabase/resumo_mensal_test.ts
+(globalThis as Record<string, unknown>).__LX_TESTE__ = true;
+const { mesFechado, montarTexto } = await import('../../supabase/functions/resumo-mensal/index.ts');
+function assertEquals(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); }
+Deno.test('mês fechado no horário de Brasília', () => {
+    assertEquals(mesFechado(new Date('2026-12-01T12:07:00Z')), { mes: '2026-11', prox: '2026-12' });
+    assertEquals(mesFechado(new Date('2027-01-01T12:07:00Z')), { mes: '2026-12', prox: '2027-01' });
+    assertEquals(mesFechado(new Date('2026-12-01T02:00:00Z')), { mes: '2026-10', prox: '2026-11' });   // ainda 30/11 em Brasília
+});
+Deno.test('texto do aviso', () => {
+    const at = [{ id: 'a', user_id: 'u', codigo: 'PETR4', moeda: 'BRL', rf_vencimento: null }, { id: 'c', user_id: 'u', codigo: 'CDB', moeda: 'BRL', rf_vencimento: '2026-12-15' }, { id: 'x', user_id: 'u', codigo: 'AAPL', moeda: 'USD', rf_vencimento: null }];
+    const mv = [{ user_id: 'u', ativo_id: 'a', data: '2026-11-03', tipo: 'compra', quantidade: 10, preco: 30, valor: null }, { user_id: 'u', ativo_id: 'a', data: '2026-11-20', tipo: 'venda', quantidade: 5, preco: 32, valor: null },
+        { user_id: 'u', ativo_id: 'a', data: '2026-11-25', tipo: 'dividendo', quantidade: null, preco: null, valor: 12.5 }, { user_id: 'u', ativo_id: 'c', data: '2026-06-01', tipo: 'compra', quantidade: 1, preco: 1000, valor: null },
+        { user_id: 'u', ativo_id: 'x', data: '2026-11-10', tipo: 'compra', quantidade: 1, preco: 200, valor: null }];
+    const t = montarTexto('2026-11', '2026-12', mv, at);
+    assertEquals(t.aporte, 140); assertEquals(t.prov, 12.5); assertEquals(t.venc, 1);
+    assertEquals(t.titulo, 'Lectnex PRO · Novembro fechado');
+});

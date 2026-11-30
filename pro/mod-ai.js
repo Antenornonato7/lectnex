@@ -33,6 +33,9 @@
             const total = R.mercado || 1;
             return `${cab('Lectnex AI', 'Relatórios personalizados')}
             <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 14px"><div class="seg" style="margin-left:0">${PER.map(([k, t]) => `<button type="button" data-rp="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div><button class="btn btn-gold" id="rp-print" type="button">Imprimir ou salvar em PDF</button></div>
+            ${(() => { const RS = ctx.PREFS.resumos || {}, ks = Object.keys(RS).sort().reverse(); if (!ks.length) return ''; const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + ctx.num(v * 100, 2) + '%';
+                return `<div class="panel noprint" style="margin-bottom:14px;overflow-x:auto"><h2>Resumos mensais <span class="src">MÊS A MÊS</span></h2><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Rentab.</th><th class="r">CDI</th><th class="r">Aportes</th><th class="r">Proventos</th><th class="r">DARF</th></tr></thead><tbody>
+                ${ks.map(k => { const r = RS[k]; return `<tr><td class="num">${k.slice(5)}/${k.slice(0, 4)}</td><td class="r num pv">${ctx.brl(r.pat)}</td><td class="r num ${ctx.cls(r.r)}">${pc(r.r)}</td><td class="r num">${pc(r.cdi)}</td><td class="r num pv">${ctx.brl(r.aporte)}</td><td class="r num pv">${ctx.brl(r.prov)}</td><td class="r num pv">${r.darf ? ctx.brl(r.darf) : '—'}</td></tr>`; }).join('')}</tbody></table></div>`; })()}
             <div id="rp-doc">
             <div class="panel" style="margin-bottom:14px"><h2>Relatório Lectnex PRO <span class="src">${ctx.dBR(ini)} A ${ctx.dBR(fim)}</span></h2><p class="small muted">Gerado em ${new Date().toLocaleString('pt-BR', ctx.BRT)} com os seus dados do terminal. Valores em reais; ativos em dólar convertidos pelo câmbio atual.</p></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">

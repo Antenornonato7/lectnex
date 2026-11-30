@@ -616,6 +616,7 @@
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
                 <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
+            <div id="vs-resumo"></div>
             <div class="mesa">
                 <section class="panel m8">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
@@ -870,6 +871,7 @@
             <div class="panel build"><h2>Preferências</h2>
                 <p><label><input type="checkbox" id="cf-priv" ${PREFS.privacidade ? 'checked' : ''}> Abrir o terminal com o <b>modo privacidade</b> ligado (valores borrados)</label></p>
                 <p><label><input type="checkbox" id="cf-rec" ${PREFS.recolhido ? 'checked' : ''}> Menu lateral recolhido</label></p>
+                <p><label><input type="checkbox" id="cf-resumo" ${PREFS.resumoPush === false ? '' : 'checked'}> Aviso no celular com o resumo do mês (todo dia 1º, 9h de Brasília)</label></p>
                 <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
@@ -1037,6 +1039,40 @@
         const B = [[`Carteira${L12.length < 12 ? " (" + L12.length + "m)" : ""}`, cart, '#4FA3F7'], ['CDI', taxa(H.cdi), '#9B7BF2'], ['IPCA', taxa(H.ipca), '#5C6577'], ['Ibovespa', nivel(idx.IBOV || {}), '#5C7CA8'], ['IFIX', nivel(idx.IFIX || {}), '#5C7CA8']].filter(b => b[1] != null);
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
+    }
+    /* ---------- resumo do mês que fechou: aparece na Visão geral nos primeiros dias do mês (o aviso no celular sai no dia 1º) ---------- */
+    const mesAnterior = () => { const h = new Date().toLocaleDateString('sv-SE', BRT), y = +h.slice(0, 4), m = +h.slice(5, 7); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
+    async function resumoDoMes(mes) {
+        const { H, sm } = await serieCarteira(), x = sm.find(e => e.mes === mes); if (!x) return null;
+        const i = sm.indexOf(x), ant = i > 0 ? sm[i - 1] : null;
+        const IR = window.LXCalc.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativoPor(id) || {}).classe] || null).meses.find(m => m.mes === mes);
+        const [y, m] = mes.split('-').map(Number), prox = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+        const venc = DB.ativos.filter(a => RF_CLASSES.includes(a.classe) && (a.rf_vencimento || '').startsWith(prox) && (DB.pos.get(a.id) || {}).qtd > 0);
+        return { mes, pat: x.patrimonio, patAnt: ant ? ant.patrimonio : null, r: x.r, cdi: H.cdi[mes] ?? null, aporte: x.aporte, prov: x.proventos, estimado: x.estimado,
+            darf: IR ? IR.darf : 0, darfVenc: IR && IR.darf ? IR.vencimento : null, venc: venc.map(a => ({ codigo: a.codigo, data: a.rf_vencimento })), prox };
+    }
+    async function montarResumoMensal() {
+        const box = $('vs-resumo'); if (!box || !DB.movs.length) return;
+        const mes = mesAnterior(), dia = +new Date().toLocaleDateString('sv-SE', BRT).slice(8, 10);
+        if (dia > 10 || PREFS.resumoVisto === mes) return;
+        const R = await resumoDoMes(mes); if (!R || !$('vs-resumo')) return;
+        // guarda um retrato pequeno do mês (histórico em Relatórios)
+        PREFS.resumos = PREFS.resumos || {};
+        if (!PREFS.resumos[mes]) { PREFS.resumos[mes] = { pat: R.pat, r: R.r, cdi: R.cdi, aporte: R.aporte, prov: R.prov, darf: R.darf }; const ks = Object.keys(PREFS.resumos).sort(); while (ks.length > 24) delete PREFS.resumos[ks.shift()]; salvarPrefs(); }
+        const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], nm = k => MES[+k.slice(5) - 1];
+        const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + num(v * 100, 2) + '%';
+        const k = (t, v, s, c) => `<div class="pc-k"><div class="muted small">${t}</div><div class="num pv ${c || ''}" style="font-size:18px;font-weight:700">${v}</div>${s ? `<div class="small muted">${s}</div>` : ''}</div>`;
+        box.innerHTML = `<section class="panel" style="margin-bottom:14px;border-color:var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                <h2 style="margin:0">Resumo de ${nm(mes)} <span class="src">MÊS FECHADO</span></h2>
+                <div style="display:flex;gap:8px"><a class="btn" href="#/relatorios" id="rs-rel">Relatório completo</a><button class="btn" id="rs-ok" type="button">Dispensar</button></div></div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px">
+                ${k('Patrimônio no fim do mês', brl(R.pat), R.patAnt != null ? `${R.pat - R.patAnt >= 0 ? '+' : ''}${brl(R.pat - R.patAnt)} no mês${R.estimado ? ' · parte pelo custo' : ''}` : '')}
+                ${k('Rentabilidade da carteira', pc(R.r), R.cdi != null ? `CDI ${pc(R.cdi)} · ${R.cdi ? num(R.r / R.cdi * 100, 0) + '% do CDI' : ''}` : 'CDI do mês ainda não saiu', R.r > 0 ? 'pos' : R.r < 0 ? 'neg' : '')}
+                ${k('Aportes líquidos', brl(R.aporte), '')}${k('Proventos recebidos', brl(R.prov), '', R.prov > 0 ? 'pos' : '')}
+                ${k('IR a pagar (DARF)', R.darf ? brl(R.darf) : 'nada', R.darf ? `vence ${dBR(R.darfVenc)} · código 6015` : 'sem imposto de renda variável', R.darf ? 'gold' : '')}
+                ${k(`Vencimentos em ${nm(R.prox)}`, String(R.venc.length), R.venc.length ? R.venc.map(v => `${esc(v.codigo)} (${dBR(v.data).slice(0, 5)})`).join(', ') : 'nenhum título vence')}</div></section>`;
+        $('rs-ok').onclick = () => { PREFS.resumoVisto = mes; salvarPrefs(); box.innerHTML = ''; };
+        $('rs-rel').onclick = () => { CTX.cache.relPer = 'mesant'; };
     }
     /* ---------- calendário dos próximos 12 meses: vencimentos de renda fixa, cupons do Tesouro e proventos de FIIs ---------- */
     function calendarioHTML() {
@@ -1628,6 +1664,7 @@
         if (m.id === 'visao') {
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });
             document.querySelectorAll('[data-vmoe]').forEach(b => b.onclick = () => { PREFS.visaoMoeda = b.dataset.vmoe; salvarPrefs(); render(); });
+            montarResumoMensal().catch(() => { });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
@@ -1651,6 +1688,7 @@
         if (m.id === 'config') {
             $('cf-priv').onchange = e => { PREFS.privacidade = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
+            $('cf-resumo').onchange = e => { PREFS.resumoPush = e.target.checked; salvarPrefs(); };
             document.querySelectorAll('#main button[data-tema]').forEach(b => b.onclick = () => { PREFS.tema = b.dataset.tema; salvarPrefs(); if (location.search.includes('tema=')) history.replaceState(null, '', location.pathname + location.hash); aplicar(); render(); });
         }
         posRender(m);
