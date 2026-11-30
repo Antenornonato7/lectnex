@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T12:30-03:00",
+  "atualizado_em": "2026-11-30T12:33-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -115,7 +115,11 @@
     ],
     [
      "12:15",
-     177966.0
+     177864.0
+    ],
+    [
+     "12:18",
+     177915.0
     ]
    ]
   },
@@ -292,7 +296,11 @@
     ],
     [
      "12:30",
-     5.5197
+     5.525
+    ],
+    [
+     "12:33",
+     5.5238
     ]
    ]
   },
@@ -569,7 +577,7 @@
     "tickers": [
      "EMBR3"
     ],
-    "ibov30": 0.31,
+    "ibov30": 0.25,
     "dolar30": 0.18
    },
    {
@@ -580,6 +588,19 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "12:00",
+    "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1121,6 +1142,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1150,7 +1182,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T12:30-03:00",
+ "atualizado_em": "2026-11-30T12:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1173,6 +1205,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
