@@ -11,7 +11,7 @@
         ['dia_encerrado', 'Dia encerrado', 'limite de perda do dia em R atingido'],
         ['elefante', 'Barra Elefante', 'desligado por padrão no script (muitos alertas)'],
         ['elefante_volume', 'Elefante + volume', 'Elefante com volume acima da média']];
-    const NOME = Object.fromEntries(TIPOS.map(t => [t[0], t[1]]));
+    const NOME = Object.assign(Object.fromEntries(TIPOS.map(t => [t[0], t[1]])), { teste: 'TESTE' });
     const PADRAO = ['entrada_smc', 'entrada_ancora_4h', 'ancora_rompimento', 'dia_encerrado'];
     const b64url = a => btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -62,7 +62,8 @@
                 <div class="panel"><h2>Conexão com o TradingView</h2>
                     <p class="small muted" style="margin:0 0 10px">O endereço leva um código aleatório (não é senha de nenhuma conta). Ele aparece <b>uma vez só</b>: cole no campo <b>Webhook URL</b> do alerta. Se vazar, revogue e gere outro.</p>
                     <div id="sg-novo"></div>
-                    <button type="button" class="btn btn-gold" id="sg-gerar">${ativos.length ? 'Gerar outro endereço' : 'Gerar endereço do webhook'}</button>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn btn-gold" id="sg-gerar">${ativos.length ? 'Gerar outro endereço' : 'Gerar endereço do webhook'}</button>${ativos.length ? '<button type="button" class="btn btn-ghost" id="sg-teste">Enviar alerta de teste</button>' : ''}</div>
+                    <div id="sg-teste-res" aria-live="polite"></div>
                     ${toks.length ? `<table style="margin-top:14px"><thead><tr><th>Endereço</th><th>Criado</th><th>Último uso</th><th></th></tr></thead><tbody>${toks.map(x => `<tr><td class="num">…${ctx.esc(x.final)} ${x.ativo ? '<span class="pill forte">ativo</span>' : '<span class="pill">revogado</span>'}</td><td class="num">${quando(ctx, x.criado_em)}</td><td class="num">${quando(ctx, x.ultimo_uso)}</td><td class="r">${x.ativo ? `<button class="btn btn-ghost" style="min-height:32px;padding:0 10px" data-sg-revogar="${x.id}">Revogar</button>` : `<button class="btn btn-ghost" style="min-height:32px;padding:0 10px" data-sg-apagar="${x.id}">Apagar</button>`}</td></tr>`).join('')}</tbody></table>` : ''}
                 </div>
                 <div class="panel"><h2>Configurar no TradingView</h2>
@@ -107,6 +108,21 @@
                         $('sg-copiar-url').onclick = e => copiar(url, e.target);
                     }
                 } catch (e) { ctx.alertar('Não foi possível gerar: ' + (e.message || e)); g.disabled = false; }
+            };
+            // alerta de teste: passa pelo servidor real (validação, gravação e aviso no celular), confere o histórico e apaga o teste
+            const te = $('sg-teste'); if (te) te.onclick = async () => {
+                const box = $('sg-teste-res'), linha = (ok, t) => `<div class="small" style="margin-top:6px">${ok === null ? '⏳' : ok ? '✅' : '❌'} ${t}</div>`;
+                te.disabled = true; box.innerHTML = linha(null, 'Enviando alerta de teste ao servidor…');
+                try {
+                    const { data, error } = await ctx.sb.functions.invoke('tradingview?teste=1', { body: { teste: true } });
+                    if (error) { let m = error.message; try { const j = await error.context.json(); if (j && j.erro) m = j.erro; } catch (_) { } throw new Error(m); }
+                    let achou = null; for (let i = 0; i < 8 && !achou; i++) { await new Promise(r => setTimeout(r, 600)); const q = await ctx.sb.from('pro_sinais').select('id').eq('evento_id', data.evento_id).maybeSingle(); achou = q.data; }
+                    const pushTxt = { 'enviado': 'Notificação enviada: confira o celular em alguns segundos.', 'nenhum aparelho ativado': 'Nenhum aparelho ligado: toque em "Ativar neste aparelho" no celular e teste de novo.', 'segredos do OneSignal ausentes': 'Aviso no celular desligado no servidor (faltam os segredos do OneSignal).' }[data.push] || ('Aviso no celular: ' + data.push);
+                    box.innerHTML = linha(true, 'Servidor recebeu e validou o alerta.') + linha(!!achou, achou ? 'Gravado no histórico.' : 'Não apareceu no histórico.') + linha(data.push === 'enviado', ctx.esc(pushTxt))
+                        + '<div class="small muted" style="margin-top:6px">O teste é apagado sozinho em 20 s.</div>';
+                    if (achou) setTimeout(async () => { await ctx.sb.from('pro_sinais').delete().eq('id', achou.id); if (ctx.$('sg-teste')) ctx.render(); }, 20000);
+                } catch (e) { box.innerHTML = linha(false, 'Teste falhou: ' + ctx.esc(e.message || String(e))); }
+                te.disabled = false;
             };
             const sv = $('sp-salvar'); if (sv) sv.onclick = () => {
                 ctx.PREFS.sinaisPush = { ativo: $('sp-ativo').checked, ini: $('sp-ini').value || '08:45', fim: $('sp-fim').value || '18:30', tipos: [...document.querySelectorAll('[data-sp-tipo]:checked')].map(x => x.dataset.spTipo) };

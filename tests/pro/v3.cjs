@@ -63,11 +63,29 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       const t = await p.textContent('#main'); t.includes('Conexão com o TradingView') && t.includes('LECTNEX PRO 3.6') && t.includes('Entrada SMC') && t.includes('A++') && !t.includes('SMC PRO') ? ok('Indicador LECTNEX: só o 3.6, conexão e histórico') : erro('sinais: ' + t.slice(0, 200));
       await p.click('#sg-gerar'); await p.clock.runFor(1500); await p.waitForSelector('#sg-url', { timeout: 5000 }).catch(() => { });
       const u = await p.textContent('#sg-url').catch(() => ''); /functions\/v1\/tradingview\?t=[A-Za-z0-9_-]{43}$/.test(u.trim()) ? ok('gera endereço do webhook com token de 256 bits (mostrado uma vez)') : erro('endereço: ' + u);
+      await p.click('#sg-teste'); await p.clock.runFor(6000); await p.waitForFunction(() => (document.querySelector('#sg-teste-res') || {}).textContent && document.querySelector('#sg-teste-res').textContent.includes('Gravado'), null, { timeout: 8000 }).catch(() => { });
+      { const tr = await p.textContent('#sg-teste-res'); tr.includes('Servidor recebeu') && tr.includes('Gravado no histórico') && tr.includes('Notificação enviada') ? ok('alerta de teste: servidor, histórico e notificação') : erro('teste: ' + tr); }
       (await p.$$('[data-sp-tipo]')).length === 6 ? ok('aviso no celular por tipo de evento (6)') : erro('tipos do aviso');
       errs.length ? erro('sinais erros: ' + errs.join('|').slice(0, 200)) : ok('sinais sem erros');
       if (OUT) await p.screenshot({ path: `${OUT}/sinais-1440.png`, fullPage: true });
       await ctx.close(); }
     { const { ctx, p } = await abrir(390, 844, 'sinais'); const v = await vazaX(p); v > 0 ? erro('sinais 390 vaza ' + v) : ok('sinais 390 sem rolagem lateral'); if (OUT) await p.screenshot({ path: `${OUT}/sinais-390.png`, fullPage: true }); await ctx.close(); }
+    // Painel LECTNEX ao vivo e Diário automático
+    { const { ctx, p, errs } = await abrir(1440, 900, 'lectnex'); const posts = []; p.on('request', q => { if (q.url().includes('/rest/v1/pro_trades') && q.method() === 'POST') posts.push(q.postData() || ''); });
+      const t = await p.textContent('#main');
+      t.includes('LECTNEX PRO 3.6') && t.includes('COMPRA') && t.includes('128.520 / 128.370') && t.includes('Fase normal') && t.includes('ALTA (só compra)') ? ok('painel ao vivo: status, entrada/stop, saúde e viés vindos do indicador') : erro('painel: ' + t.slice(0, 300));
+      (await p.$('#lx-graf svg')) ? ok('gráfico do pregão com os níveis') : erro('gráfico do painel');
+      t.includes('Entradas para confirmar') && (await p.$('[data-lx-operei]')) ? ok('diário automático: entrada pendente com "Operei"') : erro('pendentes');
+      if (OUT) await p.screenshot({ path: `${OUT}/lectnex-1440.png`, fullPage: true });
+      await p.click('[data-lx-operei]'); await p.clock.runFor(2500); await p.waitForSelector('#td-form', { timeout: 6000 }).catch(() => { });
+      (await p.inputValue('#td-e')) === '128450' && (await p.inputValue('#td-st')) === '128300' && (await p.textContent('#td-tit')).includes('Confirmar') && (await p.inputValue('#td-est')).includes('LECTNEX A++') ? ok('"Operei" abre o diário preenchido (entrada, stop, estratégia)') : erro('prefill: ' + (await p.inputValue('#td-e')) + ' ' + (await p.inputValue('#td-est')));
+      await p.fill('#td-s', '128750'); await p.click('#td-btn'); await p.clock.runFor(1500); await p.waitForTimeout(500);
+      posts.some(b => b.includes('"sinal_id":"s1"')) ? ok('operação gravada ligada ao sinal (sinal_id)') : erro('sinal_id: ' + posts.join(' | ').slice(0, 200));
+      await p.goto(BASE + '/pro/#/desk'); await p.clock.runFor(2500); await p.waitForSelector('.lx-faixa', { timeout: 6000 }).catch(() => { }); (await p.$('.lx-faixa')) ? ok('Trading Desk mostra a faixa do LECTNEX ao vivo') : erro('faixa no desk');
+      errs.length ? erro('painel erros: ' + errs.join('|').slice(0, 200)) : ok('painel sem erros');
+      await ctx.close(); }
+    { const { ctx, p } = await abrir(390, 844, 'lectnex'); const v = await vazaX(p); v > 0 ? erro('painel 390 vaza ' + v) : ok('painel 390 sem rolagem lateral'); if (OUT) await p.screenshot({ path: `${OUT}/lectnex-390.png`, fullPage: true });
+      await p.goto(BASE + '/pro/#/desk'); await p.clock.runFor(2500); if (OUT) await p.screenshot({ path: `${OUT}/desk-lectnex-390.png` }); await ctx.close(); }
     // PWA: manifesto e service worker
     { const { ctx, p } = await abrir(1440, 900, 'visao');
       const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json())); man.display === 'standalone' && man.scope === '/pro/' && man.icons.length >= 3 ? ok('manifesto: standalone, escopo /pro/, ícones') : erro('manifesto');

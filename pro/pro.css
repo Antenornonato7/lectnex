@@ -627,3 +627,14 @@ html.sheet-aberta { overflow: hidden; }
 @media (max-width: 860px) { html[data-tema] .search { min-width: 0; max-width: 44px; } }
 html[data-tema="ouro"] { --mono: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
 html[data-tema="ouro"] .main svg [stroke="var(--dado)"] { stroke: var(--gold2); }
+
+/* ---- Painel LECTNEX ao vivo ---- */
+.lx-g { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; }
+.lx-painel { border-color: rgba(212, 175, 55, .55) !important; }
+.lx-lin { display: flex; flex-direction: column; }
+.lx-l { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; } .lx-l:last-child { border-bottom: 0; }
+.lx-l span { color: var(--muted); } .lx-l b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.lx-faixa { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 14px; border: 1px solid rgba(212, 175, 55, .5); border-radius: 10px; background: linear-gradient(90deg, rgba(212, 175, 55, .10), rgba(212, 175, 55, .02)), var(--panel); color: var(--text) !important; text-decoration: none !important; font-size: 13px; }
+.lx-faixa:hover { border-color: var(--gold); } .lx-fx-t { font: 700 11px var(--sans); letter-spacing: .12em; color: var(--gold2); } .lx-faixa b { font: 800 14px var(--sans); letter-spacing: .04em; } .lx-faixa em { margin-left: auto; font-style: normal; color: var(--gold2); font-weight: 600; }
+@media (max-width: 1100px) { .lx-g { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .d-td .o-lectnex { order: 4; } .lx-faixa em { margin-left: 0; } }

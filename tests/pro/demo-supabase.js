@@ -47,16 +47,23 @@
         pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' } } }],
         pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }],
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
-            { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true }],
+            { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
+            { id: 'a5', codigo: 'TESOURO IPCA+ 2035', classe: 'tesouro', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 7.1, rf_vencimento: '2035-05-15', rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' },
+            { id: 'a6', codigo: 'VGBL PREV DEMO RF', classe: 'previdencia', moeda: 'BRL', rf_emissor: 'Seguradora Demo', rf_liquidez: 'diaria', cnpj_fundo: '99999999000191' }],
         pro_movimentacoes: [
             { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-09-03', tipo: 'compra', quantidade: 300, preco: 34, taxas: 0, valor: null },
             { id: 'm2', carteira_id: 'c1', ativo_id: 'a2', data: '2026-08-01', tipo: 'compra', quantidade: 60, preco: 155, taxas: 0, valor: null },
             { id: 'm3', carteira_id: 'c1', ativo_id: 'a3', data: '2026-10-10', tipo: 'compra', quantidade: 200, preco: 33.5, taxas: 0, valor: null },
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
-            { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 }],
+            { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
+            { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
+            { id: 'm7', carteira_id: 'c1', ativo_id: 'a6', data: '2026-03-20', tipo: 'compra', quantidade: 1, preco: 20000, taxas: 0, valor: null },
+            { id: 'm8', carteira_id: 'c1', ativo_id: 'a6', data: '2026-11-18', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null }],
         pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],
         pro_trades_historico: [], pro_movimentacoes_historico: [], pro_webhook_tokens: [], pro_webhook_falhas: [],
-        pro_sinais: [{ id: 's1', indicador: 'lectnex', ticker: 'WINZ2026', contrato: 'WINZ2026', timeframe: '9', tipo: 'entrada_smc', bruto: { grau: 'A++', setup: 'VARREDURA', vies: 'alta' }, direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, recebido_em: new Date(Date.now() - 36e5).toISOString() }]
+        pro_lectnex_estados: (() => { const out = [], base = Date.parse(ULT + 'T12:15:00Z'); for (let i = 0; i < 30; i++) { const t = base + i * 9 * 6e4, p0 = 128300 + Math.round(Math.sin(i / 4) * 180 + i * 12), lado = i >= 18 ? 1 : 0;
+            out.unshift({ barra_em: new Date(t).toISOString(), recebido_em: new Date(t + 9 * 6e4).toISOString(), dados: { ticker: 'WINZ2026', preco: p0, lado, grau: lado ? 'A++' : '', setup: lado ? 'VARREDURA' : '', entrada: lado ? 128520 : null, stop: lado ? 128370 : null, alvo: lado ? 128820 : null, contratos: lado ? 2 : 0, risco_rs: lado ? 60 : null, sinais_dia: lado ? 1 : 0, stops_dia: 0, dia_r: 0.5, dia_encerrado: false, anc_max: 128600, anc_min: 128250, anc_meio: 128425, proj_cima: 128950, proj_baixo: 127900, max4h: 128700, min4h: 128100, pdh: 128900, pdl: 127950, vies: 'alta', saude_n: 20, saude_r: 4.5, saude_pf: 1.6, saude_acerto: 50, saude_status: 'fase normal', grafico_9m: true } }); } return out; })(),
+        pro_sinais: [{ id: 's1', indicador: 'lectnex', ticker: 'WINZ2026', contrato: 'WINZ2026', timeframe: '9', tipo: 'entrada_smc', bruto: { grau: 'A++', setup: 'VARREDURA', vies: 'alta' }, direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, barra_em: new Date(Date.now() - 36e5).toISOString(), recebido_em: new Date(Date.now() - 36e5).toISOString() }]
     };
     let uid = 1000;
     function consulta(tabela) {

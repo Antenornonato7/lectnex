@@ -1,6 +1,6 @@
 // Testes da função "tradingview" (webhook). Uso: deno test tests/supabase/tradingview_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { tratar, validar, sha256, minutosTf, deveAvisar, textoAviso } = await import('../../supabase/functions/tradingview/index.ts');
+const { tratar, validar, sha256, minutosTf, deveAvisar, textoAviso, tratarTeste } = await import('../../supabase/functions/tradingview/index.ts');
 const ok = (c: boolean, m: string) => { if (!c) throw new Error(m); };
 const AGORA = new Date('2026-11-30T13:30:00Z'), TOKEN = 'a'.repeat(40), IP = '52.89.214.238';
 function cenario() {
@@ -39,3 +39,11 @@ Deno.test('aviso no celular: só confirmado, no horário, dia útil e tipo escol
 Deno.test('aviso: dispara uma vez, só para sinal novo', async () => { const c = cenario(); await c.pronto(); const av: unknown[] = []; const d = { ...c.d, avisar: async (r: unknown) => { av.push(r); } };
     await tratar(req(corpo()), d); await tratar(req(corpo()), d); ok(av.length === 1, 'avisos: ' + av.length); });
 Deno.test('texto do aviso', () => { const v = validar(JSON.parse(corpo()), AGORA); ok(v.ok, 'v'); if (v.ok) { const t = textoAviso(v.sinal); ok(t.titulo.includes('Entrada SMC A++') && t.titulo.includes('WINZ2026 9m') && t.corpo.includes('▲ COMPRA · varredura') && t.corpo.includes('entrada 128.450') && t.corpo.includes('stop 128.300'), JSON.stringify(t)); } });
+const reqTeste = (auth: string, m = 'POST') => new Request('https://x.supabase.co/functions/v1/tradingview?teste=1', { method: m, headers: { authorization: auth, origin: 'https://lectnex.com.br', 'x-forwarded-for': '200.1.2.3' } });
+function cenTeste(tokenOk = true) { const c = cenario(); const push: unknown[] = []; const d = { ...c.d, autenticar: async (a: string) => a === 'Bearer bom' ? 'u1' : null, tokenAtivo: async () => tokenOk ? { id: 'tk1' } : null, testesUltimoMinuto: async () => c.sinais.length, pushTeste: async (r: unknown) => { push.push(r); return 'enviado'; } }; return { c, d, push }; }
+Deno.test('teste pelo PRO: com login grava como teste e manda push, sem passar pelos IPs', async () => { const { c, d, push } = cenTeste(); const r = await tratar(reqTeste('Bearer bom'), d); const j = await r.json(); ok(r.status === 200 && j.ok && j.push === 'enviado' && String(j.evento_id).startsWith('teste-'), JSON.stringify(j)); ok(c.sinais[0].tipo === 'teste' && c.sinais[0].user_id === 'u1' && push.length === 1, 'gravou'); ok(r.headers.get('access-control-allow-origin') === 'https://lectnex.com.br', 'cors'); });
+Deno.test('teste pelo PRO: sem login, sem endereço ativo ou repetido demais é recusado', async () => { let x = cenTeste(); ok((await tratar(reqTeste('Bearer ruim'), x.d)).status === 401, 'sem login'); x = cenTeste(false); ok((await tratar(reqTeste('Bearer bom'), x.d)).status === 409, 'sem token'); x = cenTeste(); for (let i = 0; i < 5; i++) await tratar(reqTeste('Bearer bom'), x.d); ok((await tratar(reqTeste('Bearer bom'), x.d)).status === 429, 'limite'); ok((await tratarTeste(reqTeste('', 'OPTIONS'), x.d)).status === 200, 'preflight'); });
+Deno.test('estado do painel vai para a tabela de estados, sem aviso nem histórico de sinais', async () => { const c = cenario(); await c.pronto(); const est: Record<string, unknown>[] = [], av: unknown[] = [];
+    const d = { ...c.d, inserirEstado: async (r: Record<string, unknown>) => { est.push(r); }, avisar: async (r: unknown) => { av.push(r); } };
+    const r = await tratar(req(corpo({ id: 'WINZ2026-9-1796045100000-estado', tipo: 'estado', direcao: 'neutro', lado: 0, anc_max: 129000, anc_min: 128200 })), d);
+    ok(r.status === 200 && est.length === 1 && c.sinais.length === 0 && av.length === 0 && (est[0].dados as Record<string, unknown>).anc_max === 129000, 'estado'); });

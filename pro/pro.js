@@ -57,7 +57,7 @@
             ['market', 'Market Overview', 4], ['premarket', 'Pre-Market Intelligence', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
-            ['desk', 'Visão operacional', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
+            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
@@ -71,6 +71,7 @@
     ];
     // o que cada módulo vai ter (do documento do projeto) e o que do site atual será reaproveitado
     const PLANO = {
+        lectnex: ['Painel LECTNEX 3.6 ao vivo, níveis da Âncora, 4H, viés, saúde do setup, entradas para confirmar, diário automático'],
         sinais: ['LECTNEX PRO 3.6, webhook do TradingView, alertas SMC A+ A++, Âncora 4H, Barra Elefante, dia encerrado, histórico de sinais, recusas, aviso no celular'],
         market: ['Cards com sparklines, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Heatmap Brasil, Matriz de correlação, Agenda Macro e leitura de mercado'],
         desk: ['Resultado do dia e do mês, taxa de acerto, profit factor, drawdown, curva de capital, status operacional, Trading Score, calendário de resultados, performance por estratégia e por horário, trades recentes'],
@@ -284,6 +285,66 @@
                 } catch (_) { c = null; }
             }
             if (c && c.preco) DB.cot[a.id] = c;
+        }
+        try { await cotarRendaFixa(); } catch (_) { /* sem o arquivo do dia, vale o último valor informado */ }
+    }
+    /* ---------- Tesouro Direto e previdência: preço oficial do dia (arquivos públicos do site; nada da carteira sai do navegador) ---------- */
+    const semAcento = t => String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function tipoTesouro(a) {
+        const t = semAcento(a.codigo + ' ' + (a.nome || '')), juros = /JUROS|SEMESTR|NTN-?B(?!.*PRINC)|NTN-?F/.test(t);
+        if (/RENDA\s*\+|RENDA MAIS|APOSENTADORIA/.test(t)) return 'Tesouro Renda+ Aposentadoria Extra';
+        if (/EDUCA/.test(t)) return 'Tesouro Educa+';
+        if (/IGPM|IGP-M/.test(t)) return 'Tesouro IGPM+ com Juros Semestrais';
+        if (/IPCA|NTN-?B/.test(t)) return juros ? 'Tesouro IPCA+ com Juros Semestrais' : 'Tesouro IPCA+';
+        if (/SELIC|LFT/.test(t)) return 'Tesouro Selic';
+        if (/PREFIXADO|\bPRE\b|LTN|NTN-?F/.test(t)) return juros ? 'Tesouro Prefixado com Juros Semestrais' : 'Tesouro Prefixado';
+        return null;
+    }
+    function tituloTesouro(a, T) {
+        if (!T || !T.titulos) return null;
+        const tipo = tipoTesouro(a), ano = (a.rf_vencimento || '').slice(0, 4) || ((semAcento(a.codigo).match(/\b(20[2-8]\d)\b/) || [])[1]);
+        if (!tipo || !ano) return null;
+        // Renda+ e Educa+ têm no nome o ano em que começam os pagamentos; o vencimento do título é 19 (Renda+) ou 4 (Educa+) anos depois
+        const anos = [ano, /Renda/.test(tipo) ? String(+ano + 19) : /Educa/.test(tipo) ? String(+ano + 4) : ano];
+        const doTipo = T.titulos.filter(x => x.tipo.toUpperCase() === tipo.toUpperCase()), c0 = doTipo.filter(x => x.vencimento.startsWith(anos[0])), c = c0.length ? c0 : doTipo.filter(x => x.vencimento.startsWith(anos[1]));
+        return c.find(x => x.vencimento === a.rf_vencimento) || (c.length === 1 ? c[0] : null);
+    }
+    // cota do fundo numa data: exata se estiver nos últimos dias guardados; senão, a do fim do mês mais próximo (aproximada)
+    function cotaEm(f, data) {
+        const dias = f.dias || {}, ks = Object.keys(dias).sort();
+        if (ks.length && data >= ks[0]) { const k = ks.filter(x => x <= data).pop(); if (k) return { c: dias[k], exata: true }; }
+        const ms = f.meses || {}, mk = Object.keys(ms).sort(); if (!mk.length) return null;
+        const m = data.slice(0, 7), dia = +data.slice(8, 10), alvo = dia <= 15 ? mk.filter(x => x < m).pop() : (ms[m] != null ? m : mk.filter(x => x < m).pop());
+        return alvo && ms[alvo] != null ? { c: ms[alvo], exata: false } : null;
+    }
+    // previdência lançada como "valor aplicado" (quantidade 1): converte cada aporte e resgate em cotas pela cota da data
+    function valorPrevidencia(a, p, f) {
+        const M = DB.movs.filter(m => m.ativo_id === a.id).sort((x, y) => x.data.localeCompare(y.data));
+        const compras = M.filter(m => ['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo));
+        if (!compras.length) return null;
+        if (compras.some(m => Number(m.quantidade) !== 1)) return { preco: f.c, cotas: p.qtd, aprox: false };   // lançada em cotas
+        let cotas = 0, aprox = false;
+        for (const m of M) {
+            const s = ['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo) ? 1 : ['venda', 'transferencia_saida'].includes(m.tipo) ? -1 : 0; if (!s) continue;
+            const ce = cotaEm(f, m.data); if (!ce) return null;
+            cotas += s * Number(m.quantidade || 0) * Number(m.preco || 0) / ce.c; aprox = aprox || !ce.exata;
+        }
+        return cotas > 0 && p.qtd > 0 ? { preco: cotas * f.c / p.qtd, cotas, aprox } : null;
+    }
+    async function cotarRendaFixa() {
+        const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
+        const tes = ab('tesouro');
+        if (tes.length) {
+            const T = await pub('tesouro');
+            tes.forEach(a => { const t = tituloTesouro(a, T); if (t && t.pu_venda) DB.cot[a.id] = { preco: t.pu_venda, var: null, quando: t.data_base + 'T12:00:00-03:00', fonte: `Tesouro Direto · PU de venda de ${dBR(t.data_base).slice(0, 5)}`, titulo: t }; });
+        }
+        const prev = ab('previdencia').filter(a => a.cnpj_fundo);
+        for (const a of prev) {
+            const k = a.cnpj_fundo.slice(0, 2); CTX.cache.cotas = CTX.cache.cotas || {};
+            if (!CTX.cache.cotas[k]) CTX.cache.cotas[k] = await pub('cotas/' + k);
+            const f = CTX.cache.cotas[k] && CTX.cache.cotas[k].fundos && CTX.cache.cotas[k].fundos[a.cnpj_fundo]; if (!f) continue;
+            const r = valorPrevidencia(a, DB.pos.get(a.id), f);
+            if (r) DB.cot[a.id] = { preco: r.preco, var: null, quando: f.d + 'T12:00:00-03:00', fonte: `CVM · cota de ${dBR(f.d).slice(0, 5)}${r.aprox ? ' · aprox.' : ''}`, det: `${f.n} · ${num(r.cotas, 4)} cotas × R$ ${num(f.c, 6)}${r.aprox ? ' · aportes antigos convertidos pela cota do fim do mês (aproximado)' : ''}`, cotas: r.cotas };
         }
     }
     // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome que a brapi devolve (só o código sai do navegador)
@@ -507,6 +568,7 @@
                         <label>Liquidez<select id="mv-rf-liq"><option value="">—</option><option value="diaria">Diária</option><option value="vencimento">No vencimento</option><option value="carencia">Com carência</option></select></label>
                         <label>Garantia do FGC<select id="mv-rf-fgc"><option value="">—</option><option value="true">Sim</option><option value="false">Não</option></select></label>
                     </div></div>
+                    <label id="mv-rf-cnpj-l" class="full" hidden>CNPJ do fundo de previdência <span class="muted">(opcional: com ele o valor atualiza todo dia pela cota da CVM)</span><input id="mv-rf-cnpj" maxlength="120" list="lista-prev" inputmode="search" placeholder="Digite o nome do fundo ou o CNPJ"></label><datalist id="lista-prev"></datalist>
                     <label>Tipo<select id="mv-tipo">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                     <label>Data<input id="mv-data" type="date" required value="${new Date().toLocaleDateString('sv-SE', BRT)}"></label>
                     <label class="q">Quantidade<input id="mv-q" type="number" step="any" min="0" inputmode="decimal"></label>
@@ -584,8 +646,8 @@
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="muted small">${inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : 'pelo custo'}</div></td>
-                <td class="r num pv ${inf != null ? cls(res) : 'muted'}">${inf != null ? brl(res) : '—'}</td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div></td>
+                <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
                 <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
                     <label>Emissor<input data-k="rf_emissor" maxlength="80" value="${esc(a.rf_emissor || '')}" placeholder="Banco, Tesouro Nacional…"></label>
@@ -594,11 +656,12 @@
                     <label>Vencimento<input data-k="rf_vencimento" type="date" value="${a.rf_vencimento || ''}"></label>
                     <label>Liquidez<select data-k="rf_liquidez"><option value="">—</option><option value="diaria" ${a.rf_liquidez === 'diaria' ? 'selected' : ''}>Diária</option><option value="vencimento" ${a.rf_liquidez === 'vencimento' ? 'selected' : ''}>No vencimento</option><option value="carencia" ${a.rf_liquidez === 'carencia' ? 'selected' : ''}>Com carência</option></select></label>
                     <label>Fim da carência<input data-k="rf_carencia" type="date" value="${a.rf_carencia || ''}"></label>
+                    ${a.classe === 'previdencia' ? `<label>CNPJ do fundo (atualiza pela cota da CVM)<input data-k="cnpj_fundo" maxlength="120" inputmode="search" list="lista-prev" value="${esc(a.cnpj_fundo ? mascCnpj(a.cnpj_fundo) : '')}" placeholder="00.000.000/0000-00 ou nome"></label>` : ''}
                     <label>Garantia do FGC<select data-k="rf_fgc"><option value="">—</option><option value="true" ${a.rf_fgc === true ? 'selected' : ''}>Sim</option><option value="false" ${a.rf_fgc === false ? 'selected' : ''}>Não</option></select></label>
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
-                <p class="small muted" style="margin:8px 0 0">Valor atual = o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. O terminal não estima marcação a mercado nem rendimento.</p></div>`;
+                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). CDB, LCI/LCA e os demais: o último saldo que você informou (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div><datalist id="lista-prev"></datalist>`;
         },
         dividendos() {
             const PROV = ['dividendo', 'jcp', 'rendimento'];
@@ -958,6 +1021,8 @@
             // renda fixa: dados do título quando o ativo é novo; valor aplicado no lugar de quantidade × preço (menos Tesouro, que tem preço por título)
             const clRf = novoAtivo ? $('mv-cl').value : ((DB.ativos.find(a => a.codigo === cod) || {}).classe), ehRf = RF_CLASSES.includes(clRf);
             $('mv-rf').hidden = !(novoAtivo && ehRf);
+            const atPrev = !novoAtivo && DB.ativos.find(a => a.codigo === cod);
+            $('mv-rf-cnpj-l').hidden = clRf !== 'previdencia' || !!(atPrev && atPrev.cnpj_fundo);
             const valorAplicado = ehRf && clRf !== 'tesouro' && ['compra', 'saldo_inicial', 'venda'].includes(t);
             const lq = f.querySelectorAll('label.q');
             lq[0].hidden = lq[0].hidden || valorAplicado; if (valorAplicado && !$('mv-q').value) $('mv-q').value = 1;
@@ -969,6 +1034,7 @@
         if (qs.get('novo') && TIPOS[qs.get('novo')]) $('mv-tipo').value = qs.get('novo');
         if (qs.get('cod')) { $('mv-cod').value = qs.get('cod'); const at = DB.ativos.find(a => a.codigo === qs.get('cod')), mv = at && DB.movs.find(m => m.ativo_id === at.id); if (mv) $('mv-cart').value = mv.carteira_id; }
         ['mv-tipo', 'mv-cart', 'mv-cod', 'mv-cl'].forEach(id => $(id).addEventListener('input', vis)); vis();
+        ligarListaPrev();
         let idT, ultimo = '';
         $('mv-cod').addEventListener('input', () => {
             clearTimeout(idT);
@@ -1007,8 +1073,13 @@
                 if (!at) {
                     const cl = $('mv-cl').value;
                     const rfx = RF_CLASSES.includes(cl) ? { rf_indexador: $('mv-rf-idx').value || null, rf_taxa: n('mv-rf-taxa'), rf_vencimento: $('mv-rf-venc').value || null, rf_emissor: $('mv-rf-emi').value.trim() || null, rf_liquidez: $('mv-rf-liq').value || null, rf_fgc: $('mv-rf-fgc').value === '' ? null : $('mv-rf-fgc').value === 'true' } : {};
+                    if (cl === 'previdencia' && $('mv-rf-cnpj').value.trim()) { const c = cnpjDe($('mv-rf-cnpj').value); if (!c) return msg('<div class="alert">CNPJ do fundo inválido: escolha o fundo na lista ou digite os 14 números (ou deixe em branco).</div>'); rfx.cnpj_fundo = c; }
                     const { data, error } = await sb.from('pro_ativos').insert(Object.assign({ codigo: cod, nome: ($('mv-cl').dataset.nome || '').slice(0, 120) || null, classe: cl, moeda: $('mv-mo').value, pais: ['acao_us', 'etf_us', 'reit'].includes(cl) ? 'US' : 'BR' }, rfx)).select().single();
                     if (error) throw error; at = data;
+                }
+                if (at.classe === 'previdencia' && !at.cnpj_fundo && $('mv-rf-cnpj').value.trim()) {
+                    const c = cnpjDe($('mv-rf-cnpj').value); if (!c) return msg('<div class="alert">CNPJ do fundo inválido: escolha o fundo na lista ou digite os 14 números (ou deixe em branco).</div>');
+                    const { error } = await sb.from('pro_ativos').update({ cnpj_fundo: c }).eq('id', at.id); if (error) throw error; at.cnpj_fundo = c;
                 }
                 const ed = f.dataset.edit ? DB.movs.find(x => x.id === f.dataset.edit) : null;
                 const reg = { carteira_id: cid, ativo_id: at.id, data: $('mv-data').value, tipo: t, observacao: $('mv-o').value.trim() || null };
@@ -1057,6 +1128,23 @@
                 setTimeout(() => { const el = $('mv-msg'); if (el) el.innerHTML = '<div class="note">Lançamento excluído (fica registrado no histórico).</div>'; }, 50);
             };
         });
+    }
+    // CNPJ de fundo: 14 números, com ou sem máscara, ou "Nome · 00.000.000/0000-00" escolhido na lista
+    function cnpjDe(v) {
+        const t = String(v || '').trim(), m = t.match(/(\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2})\s*$/);
+        const d = (m ? m[1] : t).replace(/\D/g, '');
+        return /^\d{14}$/.test(d) ? d : null;
+    }
+    const mascCnpj = c => c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+    // a lista de fundos de previdência (nome + CNPJ) só é baixada quando o campo recebe foco
+    function ligarListaPrev() {
+        const dl = $('lista-prev'); if (!dl) return;
+        document.querySelectorAll('input[list="lista-prev"]').forEach(inp => inp.addEventListener('focus', async () => {
+            if (dl.childElementCount) return;
+            CTX.cache.indicePrev = CTX.cache.indicePrev || await pub('cotas/indice');
+            const L = (CTX.cache.indicePrev && CTX.cache.indicePrev.fundos) || [];
+            dl.innerHTML = L.map(([c, n]) => `<option value="${esc(n)} · ${mascCnpj(c)}">`).join('');
+        }, { once: true }));
     }
     const alertar = m => { const d = document.createElement('div'); d.className = 'alert'; d.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); };
     const FASE_NOME = { 2: 'Patrimônio', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
@@ -1154,10 +1242,13 @@
         }
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         if (m.id === 'renda-fixa') {
+            ligarListaPrev();
             document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { const tr = $('rf-ed-' + b.dataset.rf); tr.hidden = !tr.hidden; });
             document.querySelectorAll('[data-rf-salvar]').forEach(b => b.onclick = async () => {
                 const id = b.dataset.rfSalvar, upd = {};
-                $('rf-ed-' + id).querySelectorAll('[data-k]').forEach(el => { const v = el.value; upd[el.dataset.k] = v === '' ? null : el.dataset.k === 'rf_taxa' ? Number(v) : el.dataset.k === 'rf_fgc' ? v === 'true' : v; });
+                $('rf-ed-' + id).querySelectorAll('[data-k]').forEach(el => { const v = el.value; upd[el.dataset.k] = v === '' ? null : el.dataset.k === 'rf_taxa' ? Number(v) : el.dataset.k === 'rf_fgc' ? v === 'true' : el.dataset.k === 'cnpj_fundo' ? (cnpjDe(v) || null) : v; });
+                if ('cnpj_fundo' in upd && upd.cnpj_fundo == null && !('cnpj_fundo' in (DB.ativos.find(a => a.id === id) || {}))) delete upd.cnpj_fundo;   // coluna ainda não criada
+                if ('cnpj_fundo' in upd && $('rf-ed-' + id).querySelector('[data-k="cnpj_fundo"]').value && !upd.cnpj_fundo) { alertar('CNPJ inválido: use os 14 números ou escolha o fundo na lista.'); b.disabled = false; return; }
                 b.disabled = true;
                 const { error } = await sb.from('pro_ativos').update(upd).eq('id', id);
                 if (error) { alertar(error.message); b.disabled = false; return; }

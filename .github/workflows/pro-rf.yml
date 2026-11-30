@@ -1,0 +1,42 @@
+# Preços do Tesouro Direto (Tesouro Transparente) e cotas dos fundos de previdência (CVM) → data/tesouro.json e data/cotas/.
+# Usados pelo Lectnex PRO para avaliar Tesouro e previdência automaticamente. Só dados públicos; nada da carteira do dono.
+name: PRO · Tesouro e previdência
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: 'Meses de informe diário da CVM (2 no dia a dia; 36 na primeira carga)'
+        default: '2'
+  push:
+    branches: [main]
+    paths: [coletor/tesouro.py, coletor/cvm_cotas.py, .github/workflows/pro-rf.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pro-rf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tesouro Direto
+        continue-on-error: true
+        run: python3 coletor/tesouro.py
+      - name: Cotas de previdência (CVM)
+        continue-on-error: true
+        run: |
+          M="${{ github.event.inputs.meses }}"; if [ -z "$M" ]; then if [ -f data/cotas/indice.json ]; then M=2; else M=36; fi; fi
+          python3 coletor/cvm_cotas.py --meses "$M"
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/tesouro.json data/cotas 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -q -m "pro: tesouro e cotas $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
