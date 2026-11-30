@@ -781,6 +781,7 @@
         const dIni = `01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`, bcb = n => fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados?formato=json&dataInicial=${dIni}`).then(r => r.ok ? r.json() : []).catch(() => []);
         const [cdi, ipca, idx] = await Promise.all([bcb(4391), bcb(433), fetch('../data/indices-mensais.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
         const porMes = l => Object.fromEntries((Array.isArray(l) ? l : []).map(x => [x.data.slice(6, 10) + '-' + x.data.slice(3, 5), Number(x.valor) / 100]));
+        await carregarCotasPrev();
         DB.hist = { lido: Date.now(), px: hist, cdi: porMes(cdi), ipca: porMes(ipca), idx: (idx && idx.indices) || {} };
         return DB.hist;
     }
@@ -793,6 +794,7 @@
         const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
         const precoMes = (id, mes) => { const a = ativoPor(id); if (!a) return null; if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
             if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
+            if (a.classe === 'previdencia') return precoPrevMes(a, mes);
             if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; } return null; };
         return { H, atual, sm: window.LXCalc.serieMensal(movs, meses, precoMes) };
     }
@@ -894,6 +896,30 @@
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
     }
+    /* ---------- previdência no histórico mensal: valor de cada mês pela cota do fundo (CVM) no fim do mês ---------- */
+    async function carregarCotasPrev() {
+        CTX.cache.cotas = CTX.cache.cotas || {};
+        const ks = [...new Set(DB.ativos.filter(a => a.classe === 'previdencia' && a.cnpj_fundo).map(a => a.cnpj_fundo.slice(0, 2)))];
+        await Promise.all(ks.filter(k => !CTX.cache.cotas[k]).map(async k => { CTX.cache.cotas[k] = await pub('cotas/' + k); }));
+    }
+    // preço "por unidade" no fim do mês, coerente com a quantidade que a série mensal usa:
+    // lançada em cotas → a própria cota; lançada como valor aplicado (quantidade 1 por aporte) → cotas acumuladas × cota do mês ÷ quantidade
+    function precoPrevMes(a, mes) {
+        if (!a.cnpj_fundo) return null;
+        const sh = (CTX.cache.cotas || {})[a.cnpj_fundo.slice(0, 2)], f = sh && sh.fundos && sh.fundos[a.cnpj_fundo];
+        const cm = f && f.meses && f.meses[mes]; if (!cm) return null;
+        const fim = mes + '-31', E = ['compra', 'saldo_inicial', 'transferencia_entrada'], S = ['venda', 'transferencia_saida'];
+        const M = DB.movs.filter(m => m.ativo_id === a.id && m.data <= fim).sort((x, y) => x.data.localeCompare(y.data));
+        if (!M.length) return null;
+        if (M.filter(m => E.includes(m.tipo)).some(m => Number(m.quantidade) !== 1)) return cm;
+        let cotas = 0, qtd = 0;
+        for (const m of M) {
+            const s = E.includes(m.tipo) ? 1 : S.includes(m.tipo) ? -1 : 0; if (!s) continue;
+            const ce = cotaEm(f, m.data); if (!ce) return null;
+            cotas += s * Number(m.quantidade || 0) * Number(m.preco || 0) / ce.c; qtd += s * Number(m.quantidade || 0);
+        }
+        return cotas > 0 && qtd > 0 ? cotas * cm / qtd : null;
+    }
     /* ---------- previdência × CDI: a cota do fundo (já líquida da taxa de administração) contra o CDI acumulado, até 36 meses ---------- */
     async function montarPrevCdi() {
         const box = $('rf-prev'); if (!box) return;
@@ -951,6 +977,7 @@
             const a = ativoPor(id); if (!a) return null;
             if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
             if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
+            if (a.classe === 'previdencia') return precoPrevMes(a, mes);
             if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; }
             return null;
         };
