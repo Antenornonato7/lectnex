@@ -405,14 +405,33 @@
         CTX.cache.cdiDia = c; try { sessionStorage.setItem('lx-pro-cdi12', JSON.stringify(c)); } catch (_) { }
         return c;
     }
+    // IPCA mensal (série 433 do SGS, % no mês) desde o mês da aplicação mais antiga
+    async function ipcaMensal(ini) {
+        if (CTX.cache.ipcaMes && CTX.cache.ipcaMes.ini <= ini) return CTX.cache.ipcaMes;
+        try {
+            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`), j = r.ok ? await r.json() : [];
+            const m = {}; (Array.isArray(j) ? j : []).forEach(x => { m[x.data.slice(6, 10) + '-' + x.data.slice(3, 5)] = Number(x.valor) / 100; });
+            const ks = Object.keys(m).sort(); if (!ks.length) return null;
+            return (CTX.cache.ipcaMes = { ini, m, ult: ks[ks.length - 1] });
+        } catch (_) { return null; }
+    }
     // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
     const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
     // valor corrido: parte da última atualização de saldo informada (se houver) ou das aplicações; resgates saem pelo valor resgatado
-    function valorPos(a, cdi) {
+    function valorPos(a, cdi, ipca) {
         const M = DB.movs.filter(m => m.ativo_id === a.id).sort((x, y) => x.data.localeCompare(y.data)), p = DB.pos.get(a.id);
         if (!M.length || !p || !(p.qtd > 0)) return null;
         const av = M.filter(m => m.tipo === 'avaliacao').pop(), taxa = Number(a.rf_taxa) / 100;
-        const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : Math.pow(1 + taxa, 1 / 252);
+        // dias úteis por mês (calendário do CDI); mês em curso: 21
+        const duMes = {}; cdi.dias.forEach(d => { duMes[d.slice(0, 7)] = (duMes[d.slice(0, 7)] || 0) + 1; });
+        const mesAtual = cdi.dias[cdi.dias.length - 1].slice(0, 7);
+        let projetado = false;
+        const fatorIpca = d => {
+            const k = d.slice(0, 7); let i = ipca.m[k];
+            if (i == null) { i = ipca.m[ipca.ult]; projetado = true; }   // mês ainda sem IPCA divulgado: usa o último conhecido
+            return Math.pow(1 + i, 1 / (k === mesAtual ? Math.max(21, duMes[k]) : duMes[k] || 21));
+        };
+        const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : a.rf_indexador === 'ipca' ? fatorIpca(d) * Math.pow(1 + taxa, 1 / 252) : Math.pow(1 + taxa, 1 / 252);
         // lotes (para o IR por prazo): cada aplicação rende desde a sua data
         let lotes = av ? [{ data: av.data, base: Number(av.valor), v: Number(av.valor) }] : [];
         const fluxos = M.filter(m => (!av || m.data > av.data) && ['compra', 'saldo_inicial', 'transferencia_entrada', 'venda', 'transferencia_saida'].includes(m.tipo));
@@ -431,11 +450,13 @@
         }
         while (k < fluxos.length) { const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0); if (!['venda', 'transferencia_saida'].includes(m.tipo)) lotes.push({ data: m.data, base: v, v }); }
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
-        const isento = a.classe === 'lci_lca', hojeD = new Date().toLocaleDateString('sv-SE', BRT);
+        const isento = ['lci_lca', 'cri_cra'].includes(a.classe), hojeD = new Date().toLocaleDateString('sv-SE', BRT);
         const ir = isento ? 0 : lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * irRegressivo(Math.round((new Date(hojeD) - new Date(l.data)) / 864e5)), 0);
-        const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : `${num(a.rf_taxa, 2)}% a.a.`;
-        return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · CDI até ${dBR(ultimo).slice(0, 5)} · bruto`,
-            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''} · CDI diário do Banco Central (série 12)`, liquido: bruto - ir };
+        const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
+        const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
+        const ref = a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
+        return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · ${ref} · bruto${curva}`,
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
     }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
@@ -445,8 +466,12 @@
             tes.forEach(a => { const t = tituloTesouro(a, T); if (t && t.pu_venda) DB.cot[a.id] = { preco: t.pu_venda, var: null, quando: t.data_base + 'T12:00:00-03:00', fonte: `${familiaIsin(a) || !tipoTesouro(a) ? t.tipo.replace('Tesouro ', '').replace(' com Juros Semestrais', ' c/ juros').replace(' Aposentadoria Extra', '') + ' ' + t.vencimento.slice(0, 4) + ' · ' : 'Tesouro Direto · '}PU de venda de ${dBR(t.data_base).slice(0, 5)}`, det: `${t.tipo} ${dBR(t.vencimento)} · taxa ${num(t.taxa_venda, 2)}% · Tesouro Transparente`, titulo: t }; });
         }
         // CDB, LCI, LCA e LC pós (% do CDI) ou pré (% a.a.): valor bruto corrido pelo CDI diário do Banco Central
-        const pos = ['cdb', 'lci_lca', 'lc'].flatMap(ab).filter(a => (a.rf_indexador === 'cdi' || a.rf_indexador === 'pre') && Number(a.rf_taxa) > 0);
-        if (pos.length) { const cdi = await cdiDiario(pos); if (cdi) pos.forEach(a => { const r = valorPos(a, cdi); if (r) DB.cot[a.id] = r; }); }
+        // debêntures, CRI e CRA também, "na curva" (sem marcação a mercado); IPCA+: inflação mensal do IBGE (série 433) + taxa real
+        const pos = ['cdb', 'lci_lca', 'lc', 'debenture', 'cri_cra'].flatMap(ab).filter(a => ['cdi', 'pre', 'ipca'].includes(a.rf_indexador) && Number(a.rf_taxa) > 0);
+        if (pos.length) {
+            const cdi = await cdiDiario(pos), ipca = pos.some(a => a.rf_indexador === 'ipca') && cdi ? await ipcaMensal(cdi.ini) : null;
+            if (cdi) pos.forEach(a => { if (a.rf_indexador === 'ipca' && !ipca) return; const r = valorPos(a, cdi, ipca); if (r) DB.cot[a.id] = r; });
+        }
         const prev = ab('previdencia').filter(a => a.cnpj_fundo);
         for (const a of prev) {
             const k = a.cnpj_fundo.slice(0, 2); CTX.cache.cotas = CTX.cache.cotas || {};
@@ -774,7 +799,7 @@
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
-                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA e LC</b> em % do CDI ou prefixados: valor bruto corrido pelo CDI diário do Banco Central desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
+                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA, LC, debêntures, CRI e CRA</b> em % do CDI, prefixados ou IPCA+: valor bruto corrido pelo CDI diário ou pelo IPCA mensal do Banco Central (debêntures, CRI e CRA na curva, sem marcação a mercado) desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
             ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<datalist id="lista-prev"></datalist>`;
         },
         dividendos() {
