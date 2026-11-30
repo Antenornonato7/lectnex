@@ -13,6 +13,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.route('https://brapi.dev/**', r => r.abort());
+        // sem o preço oficial do Tesouro neste teste: ele confere o fluxo do valor informado (o preço automático é testado na prévia)
+        await p.route(/\/data\/(tesouro|cotas\/).*\.json/, r => r.fulfill({ status: 404, body: '' }));
         await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
         await p.route('**/data/fundamentos/*.json', r => { const fs = require('fs'), n = r.request().url().split('/').pop().split('?')[0], f = __dirname + '/fixtures/' + n;
         if (n === 'fiis.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-11-29', fiis: [{ tk: 'BTLG11', nome: 'Btg Pactual Logística', segmento: 'Logística', preco: 100, vpa: 98, pvp: 1.02, dy12: 0.0972, rend12: 9.72, vacancia: 2.1, liq: 9e6, cotistas: 300000, pl: 4e9, taxa_adm_mes: 0.07 }, { tk: 'HGLG11', nome: 'Cshg Logística', segmento: 'Logística', preco: 160, vpa: 160, pvp: 1, dy12: 0.085, rend12: 13.6, vacancia: 4, liq: 1e7, cotistas: 400000, pl: 6e9 }] }) });
