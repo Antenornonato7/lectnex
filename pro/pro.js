@@ -415,6 +415,8 @@
             return (CTX.cache.ipcaMes = { ini, m, ult: ks[ks.length - 1] });
         } catch (_) { return null; }
     }
+    // debênture incentivada (Lei 12.431): isenta de IR para pessoa física; marcada em Renda fixa → Editar dados ou pelo nome
+    const debIsenta = a => a.classe === 'debenture' && ((PREFS.rfIsentos || {})[a.id] ?? /INCENTIVAD|12\.?431/i.test(`${a.codigo} ${a.nome || ''}`));
     // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
     const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
     // valor corrido: parte da última atualização de saldo informada (se houver) ou das aplicações; resgates saem pelo valor resgatado
@@ -450,7 +452,7 @@
         }
         while (k < fluxos.length) { const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0); if (!['venda', 'transferencia_saida'].includes(m.tipo)) lotes.push({ data: m.data, base: v, v }); }
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
-        const isento = ['lci_lca', 'cri_cra'].includes(a.classe), hojeD = new Date().toLocaleDateString('sv-SE', BRT);
+        const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT);
         const ir = isento ? 0 : lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * irRegressivo(Math.round((new Date(hojeD) - new Date(l.data)) / 864e5)), 0);
         const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
         const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
@@ -637,7 +639,8 @@
                         <td class="r"><div class="m-peso"><span class="num">${num(l.val / total * 100, 1)}%</span><i><em style="width:${Math.min(100, l.val / total * 100 * 2.2).toFixed(1)}%"></em></i></div></td><td class="r num pv">${din(l.val)}</td>
                         <td class="r num ${cls(c && c.var)}">${c && c.var != null ? pct(c.var) : '—'}</td><td class="r num ${cls(l.val - l.cst)}">${l.cst ? pct((l.val / l.cst - 1) * 100) : '—'}</td><td class="r" data-spark="${esc(l.a.id)}"></td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Suas posições aparecem aqui.</div>'}</section>
                 <section class="panel m5"><h2>Alocação <span class="src">POR CLASSE</span></h2>${tree}<h2 style="margin-top:4px">Desempenho em 12 meses</h2><div class="m-bench" id="vs-bench">${rp ? '<p class="muted small">Carregando…</p>' : '<div class="empty">Aparece com as suas movimentações.</div>'}</div></section>
-            </div>`;
+            </div>
+            ${rp ? calendarioHTML() : ""}`;
         },
         patrimonio() {
             if (DB.erro) return `<div class="alert">Erro ao ler o banco: ${esc(DB.erro.message)}</div>`;
@@ -784,7 +787,7 @@
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${a.classe === 'lci_lca' ? 'isento de IR' : 'líquido de IR ≈ ' + brl(DB.cot[a.id].liquido)}</div>` : ''}</td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a) ? 'isento de IR' : 'líquido de IR ≈ ' + brl(DB.cot[a.id].liquido)}</div>` : ''}</td>
                 <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
                 <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -795,6 +798,7 @@
                     <label>Liquidez<select data-k="rf_liquidez"><option value="">—</option><option value="diaria" ${a.rf_liquidez === 'diaria' ? 'selected' : ''}>Diária</option><option value="vencimento" ${a.rf_liquidez === 'vencimento' ? 'selected' : ''}>No vencimento</option><option value="carencia" ${a.rf_liquidez === 'carencia' ? 'selected' : ''}>Com carência</option></select></label>
                     <label>Fim da carência<input data-k="rf_carencia" type="date" value="${a.rf_carencia || ''}"></label>
                     ${a.classe === 'previdencia' ? `<label>CNPJ do fundo (atualiza pela cota da CVM)<input data-k="cnpj_fundo" maxlength="120" inputmode="search" list="lista-prev" value="${esc(a.cnpj_fundo ? mascCnpj(a.cnpj_fundo) : '')}" placeholder="00.000.000/0000-00 ou nome"></label>` : ''}
+                    ${a.classe === 'debenture' ? `<label>Debênture incentivada (isenta de IR)<select data-p="isenta"><option value="nao"${debIsenta(a) ? '' : ' selected'}>Não</option><option value="sim"${debIsenta(a) ? ' selected' : ''}>Sim</option></select></label>` : ''}
                     <label>Garantia do FGC<select data-k="rf_fgc"><option value="">—</option><option value="true" ${a.rf_fgc === true ? 'selected' : ''}>Sim</option><option value="false" ${a.rf_fgc === false ? 'selected' : ''}>Não</option></select></label>
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
@@ -1033,6 +1037,51 @@
         const B = [[`Carteira${L12.length < 12 ? " (" + L12.length + "m)" : ""}`, cart, '#4FA3F7'], ['CDI', taxa(H.cdi), '#9B7BF2'], ['IPCA', taxa(H.ipca), '#5C6577'], ['Ibovespa', nivel(idx.IBOV || {}), '#5C7CA8'], ['IFIX', nivel(idx.IFIX || {}), '#5C7CA8']].filter(b => b[1] != null);
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
+    }
+    /* ---------- calendário dos próximos 12 meses: vencimentos de renda fixa, cupons do Tesouro e proventos de FIIs ---------- */
+    function calendarioHTML() {
+        const hoje = new Date().toLocaleDateString('sv-SE', BRT), fim = new Date(Date.now() + 366 * 864e5).toLocaleDateString('sv-SE', BRT), ev = [];
+        const qtd = a => (DB.pos.get(a.id) || {}).qtd || 0;
+        const valAtual = a => { const p = DB.pos.get(a.id), pr = precoBRL(a.id); return p && p.qtd > 0 ? (pr != null ? p.qtd * pr : p.valorInformado != null ? p.valorInformado : p.custo) : 0; };
+        const cdi = CTX.cache.cdiDia, cdiAA = cdi ? Math.pow(1 + cdi.tx[cdi.dias[cdi.dias.length - 1]] / 100, 252) - 1 : null;
+        const ip = CTX.cache.ipcaMes, ipAA = ip ? Math.pow(1 + ip.m[ip.ult], 12) - 1 : null;
+        // vencimentos: valor de hoje levado até o vencimento pela taxa contratada (CDI e IPCA de hoje mantidos)
+        DB.ativos.filter(a => RF_CLASSES.includes(a.classe) && a.rf_vencimento && a.rf_vencimento > hoje && a.rf_vencimento <= fim && qtd(a) > 0).forEach(a => {
+            const v = valAtual(a), anos = (new Date(a.rf_vencimento) - new Date(hoje)) / 864e5 / 365, t = Number(a.rf_taxa) / 100;
+            const aa = a.rf_indexador === 'cdi' && cdiAA != null && t ? cdiAA * t : a.rf_indexador === 'pre' && t ? t : a.rf_indexador === 'ipca' && ipAA != null && a.rf_taxa != null ? (1 + ipAA) * (1 + t) - 1 : null;
+            const titulo = DB.cot[a.id] && DB.cot[a.id].titulo;
+            const vf = titulo && /^Tesouro Prefixado$/.test(titulo.tipo) ? qtd(a) * 1000 : aa != null ? v * Math.pow(1 + aa, anos) : null;
+            ev.push({ data: a.rf_vencimento, tipo: 'Vencimento', a, valor: vf != null ? vf : v, est: vf == null ? 'valor de hoje' : 'estimado', ico: '⏳' });
+        });
+        // cupons semestrais do Tesouro: prefixado com juros (10% a.a. → R$ 48,81 por título); IPCA+ com juros (6% a.a. sobre o valor nominal atualizado)
+        DB.ativos.filter(a => a.classe === 'tesouro' && qtd(a) > 0 && DB.cot[a.id] && DB.cot[a.id].titulo).forEach(a => {
+            const t = DB.cot[a.id].titulo, v = t.vencimento; if (!/Juros Semestrais/.test(t.tipo)) return;
+            const mesV = +v.slice(5, 7), meses = [mesV, ((mesV + 5) % 12) + 1], dia = v.slice(8, 10);
+            for (let y = +hoje.slice(0, 4); y <= +fim.slice(0, 4); y++) meses.forEach(m => {
+                const d = `${y}-${String(m).padStart(2, '0')}-${dia}`; if (d <= hoje || d > fim || d > v) return;
+                const pf = /Prefixado/.test(t.tipo), valor = pf ? qtd(a) * 48.81 : qtd(a) * t.pu_base * 0.029563;
+                ev.push({ data: d, tipo: 'Cupom do Tesouro', a, valor, est: pf ? 'bruto' : '≈ bruto', ico: '💵' });
+            });
+        });
+        // FIIs: rendimentos já anunciados (B3) e, nos meses seguintes, o último valor por cota repetido como estimativa
+        const fundos = (PUB.fiip && PUB.fiip.fundos) || {};
+        DB.ativos.filter(a => a.classe === 'fii' && qtd(a) > 0).forEach(a => {
+            const evs = (fundos[a.codigo.toUpperCase()] || []).filter(e => e.pag).sort((x, y) => x.pag.localeCompare(y.pag));
+            const anunc = evs.filter(e => e.pag > hoje); anunc.forEach(e => ev.push({ data: e.pag, tipo: 'Rendimento anunciado', a, valor: qtd(a) * e.valor, est: 'anunciado', ico: '🏢' }));
+            const ult = evs[evs.length - 1]; if (!ult) return;
+            let d = new Date((anunc.length ? anunc[anunc.length - 1].pag : ult.pag) + 'T12:00:00Z');
+            for (let k = 0; k < 3; k++) { d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, Math.min(d.getUTCDate(), 28))); const ds = d.toISOString().slice(0, 10); if (ds > hoje && ds <= fim) ev.push({ data: ds, tipo: 'Rendimento estimado', a, valor: qtd(a) * ult.valor, est: 'pelo último valor', ico: '🏢' }); }
+        });
+        if (!ev.length) return '';
+        ev.sort((x, y) => x.data.localeCompare(y.data));
+        const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+        const porMes = {}; ev.forEach(e => (porMes[e.data.slice(0, 7)] = porMes[e.data.slice(0, 7)] || []).push(e));
+        const nomeA = a => esc(a.classe === 'tesouro' && nomeAtivo(a) ? nomeAtivo(a) : a.codigo);
+        return `<section class="panel" style="margin-top:14px"><h2>Próximos 12 meses <span class="src">VENCIMENTOS · CUPONS · PROVENTOS</span></h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px">
+            ${Object.entries(porMes).map(([m, L]) => `<div class="pc-k"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}</b><span class="num pv gold">${brl(L.reduce((x, e) => x + (e.valor || 0), 0))}</span></div>
+                ${L.map(e => `<div class="small" style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:4px"><span>${e.ico} ${dBR(e.data).slice(0, 5)} · <b class="mono">${nomeA(e.a)}</b><br><span class="muted">${e.tipo} · ${e.est}</span></span><span class="num pv">${brl(e.valor)}</span></div>`).join('')}</div>`).join('')}
+            </div><p class="small muted" style="margin:10px 0 0">Vencimentos: valor de hoje levado até a data pela taxa contratada, mantendo o CDI e o IPCA atuais (estimativa, antes do IR). Cupons do Tesouro com juros: prefixado R$ 48,81 por título; IPCA+ cerca de 2,96% do valor nominal atualizado, brutos. FIIs: rendimentos já anunciados pela B3 e, depois deles, o último valor por cota repetido (estimativa).</p></section>`;
     }
     /* ---------- previdência no histórico mensal: valor de cada mês pela cota do fundo (CVM) no fim do mês ---------- */
     async function carregarCotasPrev() {
@@ -1592,6 +1641,7 @@
                 if ('cnpj_fundo' in upd && upd.cnpj_fundo == null && !('cnpj_fundo' in (DB.ativos.find(a => a.id === id) || {}))) delete upd.cnpj_fundo;   // coluna ainda não criada
                 if ('cnpj_fundo' in upd && $('rf-ed-' + id).querySelector('[data-k="cnpj_fundo"]').value && !upd.cnpj_fundo) { alertar('CNPJ inválido: use os 14 números ou escolha o fundo na lista.'); b.disabled = false; return; }
                 b.disabled = true;
+                const isen = $('rf-ed-' + id).querySelector('[data-p="isenta"]'); if (isen) { PREFS.rfIsentos = PREFS.rfIsentos || {}; PREFS.rfIsentos[id] = isen.value === 'sim'; salvarPrefs(); }
                 const { error } = await sb.from('pro_ativos').update(upd).eq('id', id);
                 if (error) { alertar(error.message); b.disabled = false; return; }
                 await carregarPatrimonio(); render();
