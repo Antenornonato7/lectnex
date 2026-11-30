@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T12:08-03:00",
+  "atualizado_em": "2026-11-30T12:38-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     177290.0
+     177096.0
     ],
     [
-     "11:53",
-     177259.0
+     "11:55",
+     177261.0
+    ],
+    [
+     "12:00",
+     177441.0
+    ],
+    [
+     "12:05",
+     177916.0
+    ],
+    [
+     "12:10",
+     177976.0
+    ],
+    [
+     "12:15",
+     177761.0
+    ],
+    [
+     "12:20",
+     178119.0
+    ],
+    [
+     "12:23",
+     178087.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.5239
+     5.5203
     ],
     [
-     "12:08",
-     5.5235
+     "12:10",
+     5.5119
+    ],
+    [
+     "12:15",
+     5.5122
+    ],
+    [
+     "12:20",
+     5.5175
+    ],
+    [
+     "12:25",
+     5.519
+    ],
+    [
+     "12:30",
+     5.524
+    ],
+    [
+     "12:35",
+     5.5219
+    ],
+    [
+     "12:38",
+     5.5254
     ]
    ]
   },
@@ -537,8 +585,8 @@
     "tickers": [
      "EMBR3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.19,
+    "dolar30": 0.18
    },
    {
     "hora": "12:00",
@@ -551,7 +599,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
+   },
+   {
+    "hora": "12:00",
+    "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.08
    }
   ]
  },
@@ -1089,6 +1150,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1118,18 +1190,18 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T12:08-03:00",
+ "atualizado_em": "2026-11-30T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1140,6 +1212,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Liderança do País precisa estar ‘comprada’ no ajuste fiscal, diz Bruno Funchal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entrevista-bruno-funchal-bradesco-asset-management/",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1162,6 +1245,18 @@
    "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
    "publicado": "2026-11-30T11:40-03:00",
    "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar reduz alta; Ibovespa sobe e tenta manter fôlego após ‘efeito Trabuco’",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
+   "publicado": "2026-11-30T11:28-03:00",
+   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
@@ -1216,37 +1311,13 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe e vai a R$ 5,56; Ibovespa sobe e tenta manter fôlego após ‘efeito Trabuco’",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
-   "publicado": "2026-11-30T10:36-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Prefixados do Tesouro voltam abaixo do nível pré-eleição, enquanto IPCA+ sobe",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcXVSOEVnaHo1MXBoTFl2NTBUWDlFeng3dk1jYWY5UnJfUmlPaWhtU0liUlBkV0lwS2hDb3FhOFg4NHZFWGh6bmVERXZtd3RocUpHYlFQSWRPaWtpUlRmV0k3WnV2WkVWQ1FBZWh5SlJOWVBaSUZqcFZWa3JzUnpZeXM2TndNb1BvaldYMy1PYXJpYXdQS1c1ZFdPNGRfakFmTm56UXlQcHZUdWlIWFppdUhOcXRMTHM2RTBz0gHAAUFVX3lxTE1LYjhYcDBHRjRSWWhiYWthTVJGNDlId3BwNmRIM1pLT3J6UzFTa2k1VDE4VjZxa3NfWVgtM1BmZFEyV0Nva3BuN2R5NldwUkZ1aGswRTRKWVdXX3F6QW5zdVhQbHJnb015aE1kcTNtTW5QRjVKUTdNd0t3Y0RaUGNKRy1yNG5BM1J1WVhDblJILVpJbXlDN25ELXUxaWRzRlgtUVJpcVR0Z1pVeE9fTmZoRVJyNGFTcG91VFBacmhoVg?oc=5",
-   "publicado": "2026-11-30T10:20-03:00",
+   "titulo": "Ibovespa sobe e volta a acompanhar melhora dos ativos com ‘efeito Trabuco’",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbjVPMUFDQ004cUg3T0dFSE9DYklDdlRCOVA5cmFqWjBVa3AxNGtqVzVEeUN6ZEFOUW1CaUViYi1lcEs4OUtSZktJdjVXaWg4OGlZaGN2TFRJR3hfZDZqLXNSRlFZZnhRLTlyZlY5UDdIQ2ZkTU80bTJwaDk0anFFbXF5b21YLVRXMTByV25Pd2hDMjkzV0dUdWoxeWZmenVPeWxQR0Z0R051Zm1IVVRXYVNRM19BVGxMMTVvWlRwN2lVeVdnWUV5NmlMTXZpTlRzNXROWnhoaWzSAdgBQVVfeXFMUG41TzFBQ0NNOHFIN09HRUhPQ2JJQ3ZUQjlQOXJhalowVWtwMTRralc1RHlDemRBTlFtQmlFYmItZXBLODlLUmZLSXY1V2loODhpWWhjdkxUSUd4X2Q2ai1zUkZRWWZ4US05cmZWOVA3SENmZE1PNG0ycGg5NGpxRW1xeW9tWC1UVzEwclduT3doQzI5M1dHVHVqMXlmZnp1T3lsUEdGdEdOdWZtSFVUV2FTUTNfQVRsTDE1b1pUcDdpVXlXZ1lFeTZpTE12aU5UczV0Tlp4aGls?oc=5",
+   "publicado": "2026-11-30T10:39-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe de olho no Caged e em sinalizações de Trabuco sobre fiscal; 5 coisas para saber antes de investir hoje (30)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWXRweDFiN2xDMVJja2huY0h4SUJ6X0ZRT3pYVkFpY01KbWIyOXE4S2R2ZVlkcFktbTJNWDFBQWVDLTZWTTlDQnBmb05oYUVKTVFyeGVKdzFnT3ltSy0zaGtfbkFPVlpHWjZuYmFRR2t0NHF1bUVLNDZuU0V5ZjliSjZtU1pIWGUzemtsS2duY1NwM1F2dUIzVThtc05Zd3MxWlRDZGNBOTJ5SGhTdkcweV9DOHU0OTV0M3NZSnJhaURkN1VEUjlFQXFMaE1aVGphZ2dnTnFUODJjWjZlaFo3aVFGSEtqVzd1eUE?oc=5",
-   "publicado": "2026-11-30T10:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
+    "WIN"
    ],
    "tickers": []
   },
@@ -1259,17 +1330,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe com alta no exterior e correção após efeito Trabuco; Bolsa avança",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/11/dolar-abre-em-alta-com-avanco-no-exterior-e-correcao-apos-efeito-trabuco.shtml",
-   "publicado": "2026-11-30T09:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
