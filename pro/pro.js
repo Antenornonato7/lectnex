@@ -339,6 +339,9 @@
         if (/^BRSTNCNTB/.test(c)) return ['Tesouro IPCA+', 'Tesouro IPCA+ com Juros Semestrais', 'Tesouro Renda+ Aposentadoria Extra', 'Tesouro Educa+'];
         return null;
     }
+    // nome legível do título do Tesouro: "Tesouro IPCA+ 2050" (no lugar do código ISIN do extrato)
+    const nomeTitulo = t => `${t.tipo} ${t.vencimento.slice(0, 4)}`;
+    const nomeAtivo = a => a.nome || (DB.cot[a.id] && DB.cot[a.id].titulo ? nomeTitulo(DB.cot[a.id].titulo) : '');
     function tituloTesouro(a, T) {
         if (!T || !T.titulos) return null;
         // custo médio do título: desempata tipos com o mesmo vencimento (ex.: IPCA+ e IPCA+ com juros em 15/08/2050)
@@ -589,7 +592,7 @@
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1>
                 ${chips.length > 1 ? `<div class="seg"><button class="${fc ? '' : 'on'}" data-go-h="#/ativos">Todos</button>${chips.map(c => `<button class="${fc === c ? 'on' : ''}" data-go-h="#/ativos?classe=${c}">${esc(CLASSES[c])}</button>`).join('')}</div>` : ''}</div>
             <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
-            ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
+            ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${nomeAtivo(a) ? `<div class="muted small">${esc(nomeAtivo(a))}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
                 <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
                 <td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null || inf != null ? cls(res) : 'muted'}">${pr != null || inf != null ? `${brl(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
@@ -694,7 +697,7 @@
             ${acima.length ? `<div class="alert" style="margin-top:14px">Acima do limite do FGC (R$ 250 mil por CPF por instituição): ${acima.map(([e, v]) => `${esc(e)} ${brl(v)}`).join(' · ')}. O valor acima do limite não tem garantia do FGC.</div>` : ''}
             ${em90.filter(l => dias(l.a.rf_vencimento) <= 30).map(l => `<div class="note" style="margin-top:8px"><b>${esc(l.a.codigo)}</b> vence em ${dias(l.a.rf_vencimento)} dia(s) (${dBR(l.a.rf_vencimento)}).</div>`).join('')}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Títulos</h2><table><thead><tr><th>Título</th><th>Emissor</th><th>Rentabilidade contratada</th><th>Vencimento</th><th>Liquidez</th><th class="r">Aplicado</th><th class="r">Valor atual</th><th class="r">Resultado</th><th></th></tr></thead><tbody>
-            ${linhas.map(({ a, p, cst, val, inf }) => { const d = dias(a.rf_vencimento), res = val - cst; return `<tr><td><b class="mono">${esc(a.codigo)}</b><div class="muted small">${esc(CLASSES[a.classe])}${FGC_ELEG.includes(a.classe) ? (a.rf_fgc === false ? ' · sem FGC' : ' · FGC') : ''}</div></td>
+            ${linhas.map(({ a, p, cst, val, inf }) => { const d = dias(a.rf_vencimento), res = val - cst; return `<tr><td><b class="mono">${esc(a.codigo)}</b>${nomeAtivo(a) && nomeAtivo(a) !== a.codigo ? `<div class="small">${esc(nomeAtivo(a))}</div>` : ''}<div class="muted small">${esc(CLASSES[a.classe])}${FGC_ELEG.includes(a.classe) ? (a.rf_fgc === false ? ' · sem FGC' : ' · FGC') : ''}</div></td>
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
@@ -1200,6 +1203,28 @@
                 const cod = $('mv-cod').value.trim().toUpperCase(), el = $('mv-id');
                 if (!el || cod === ultimo) return; ultimo = cod;
                 if (!cod || DB.ativos.some(a => a.codigo === cod)) { el.textContent = ''; return; }
+                const fam = familiaIsin({ codigo: cod });
+                if (fam) {
+                    // código ISIN do Tesouro (extrato da corretora): mostra os títulos dessa família à venda hoje para escolher o vencimento
+                    el.textContent = 'identificando o título…';
+                    CTX.cache.tesouro = CTX.cache.tesouro || await pub('tesouro');
+                    if ($('mv-cod').value.trim().toUpperCase() !== cod) return;
+                    const L = ((CTX.cache.tesouro && CTX.cache.tesouro.titulos) || []).filter(x => fam.includes(x.tipo)).sort((x, y) => (x.tipo + x.vencimento).localeCompare(y.tipo + y.vencimento));
+                    $('mv-cl').value = 'tesouro';
+                    const put = (id, v) => { if (v != null && $(id)) $(id).value = String(v); };
+                    put('mv-rf-emi', 'Tesouro Nacional'); put('mv-rf-liq', 'diaria'); put('mv-rf-fgc', 'false');
+                    const aplicar = t => {
+                        if (!t) return;
+                        put('mv-rf-venc', t.vencimento); put('mv-rf-idx', /IPCA|Renda|Educa/.test(t.tipo) ? 'ipca' : /Selic/.test(t.tipo) ? 'selic' : /IGPM/.test(t.tipo) ? 'outro' : 'pre'); put('mv-rf-taxa', t.taxa_compra);
+                        $('mv-cl').dataset.nome = nomeTitulo(t);
+                        $('mv-isin-info').innerHTML = `<b class="gold">${esc(nomeTitulo(t))}</b> · vence ${dBR(t.vencimento)} · taxa hoje ${num(t.taxa_compra, 2)}% · PU de compra R$ ${num(t.pu_compra, 2)}, de venda R$ ${num(t.pu_venda, 2)}`;
+                    };
+                    el.innerHTML = `Código ISIN do <b class="gold">${esc(fam.length > 1 ? 'Tesouro IPCA+ (NTN-B)' : fam[0])}</b>. Qual título é?
+                        <select id="mv-isin" style="display:block;width:100%;margin:6px 0 4px">${L.length ? '<option value="">Escolha o vencimento…</option>' + L.map((t, i) => `<option value="${i}">${esc(nomeTitulo(t))} · vence ${dBR(t.vencimento)} · R$ ${num(t.pu_venda, 2)}</option>`).join('') : '<option value="">Lista do Tesouro indisponível agora; preencha o vencimento abaixo</option>'}</select>
+                        <span id="mv-isin-info" class="small muted">Dica: escolha pelo vencimento do extrato; o preço ao lado ajuda a confirmar.</span>`;
+                    $('mv-isin').onchange = e => aplicar(L[+e.target.value]);
+                    vis(); return;
+                }
                 if (!/^[A-Z]{4}\d{1,2}B?$/.test(cod)) {
                     const rf = lerRendaFixa(cod); if (!rf) { el.textContent = ''; return; }
                     $('mv-cl').value = rf.classe; const put = (id, v) => { if (v != null && $(id) && !$(id).value) $(id).value = String(v); };
@@ -1226,7 +1251,8 @@
                     const { data, error } = await sb.from('pro_carteiras').insert({ nome, instituicao: $('mv-ni').value.trim() || null }).select().single();
                     if (error) throw error; cid = data.id;
                 }
-                const cod = $('mv-cod').value.trim().toUpperCase();
+                let cod = $('mv-cod').value.trim().toUpperCase();
+                if (familiaIsin({ codigo: cod }) && !DB.ativos.some(a => a.codigo === cod)) cod = cod.replace(/[^A-Z0-9]/g, '');   // ISIN sem ponto ou espaço sobrando
                 let at = DB.ativos.find(a => a.codigo === cod);
                 if (!at) {
                     const cl = $('mv-cl').value;
