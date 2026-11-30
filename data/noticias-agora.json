@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T13:08-03:00",
+  "atualizado_em": "2026-11-30T13:38-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     178513.0
+     178751.0
     ],
     [
-     "12:53",
-     178621.0
+     "12:55",
+     178735.0
+    ],
+    [
+     "13:00",
+     178422.0
+    ],
+    [
+     "13:05",
+     178307.0
+    ],
+    [
+     "13:10",
+     178484.0
+    ],
+    [
+     "13:15",
+     178394.0
+    ],
+    [
+     "13:20",
+     178082.0
+    ],
+    [
+     "13:23",
+     178158.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.5589
+     5.5585
     ],
     [
-     "13:08",
-     5.5543
+     "13:10",
+     5.5611
+    ],
+    [
+     "13:15",
+     5.5591
+    ],
+    [
+     "13:20",
+     5.5605
+    ],
+    [
+     "13:25",
+     5.5633
+    ],
+    [
+     "13:30",
+     5.5616
+    ],
+    [
+     "13:35",
+     5.5613
+    ],
+    [
+     "13:38",
+     5.5627
     ]
    ]
   },
@@ -674,7 +722,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.09
    }
   ]
  },
@@ -1264,18 +1312,16 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T13:08-03:00",
+ "atualizado_em": "2026-11-30T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1287,6 +1333,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje volta a subir após chegar a zerar ganhos: o que explica volatilidade?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd0Ftek1YRFhmc2o2bDNtd3h2Sm9rZFdkU1lFaTV5WFVUZjhPSnIxbnhkWURVVFNJRGo1S2xheWpSSVRkYWtjOTFWS2EtS2pjdnJPX0NfNGdheDQ1UE1BMUsxd3VzLUROQnI2R1BQSzZfZVBvR0dkNkpNc0NHSmdHQ1daTndOcUQ1RzNkV0lJVzdxVXRLSnp0Rm1zT3DSAaIBQVVfeXFMTVRNbGF4Sm1yUUJXS01xaXhYS3hXVDF6blFiMDk5VEM3cXZvalNySXl3dllFVEJYN2FyUXRsUmJOZWVpWGlMcmZ1U1JtYVBLUkxsVno1T3pMQnJCZl9fLWgtT0c4bFotWlJPYW96eDEwNUVJWjloeS15WVJZUzk5dXJCX29BX0tCdFNiR3d5b1lCRUkyZ2dVckowYUVnRGtWaTlB?oc=5",
+   "publicado": "2026-11-30T12:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -1357,6 +1414,18 @@
    "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
    "publicado": "2026-11-30T11:40-03:00",
    "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar reduz alta; Ibovespa sobe e tenta manter fôlego após ‘efeito Trabuco’",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
+   "publicado": "2026-11-30T11:28-03:00",
+   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
