@@ -604,6 +604,10 @@
             const lista = DB.movs.filter(m => !filtro || m.ativo_id === filtro).slice(0, 400);
             const opCart = DB.carteiras.map(c => `<option value="${c.id}">${esc(c.nome)}${c.instituicao ? ' · ' + esc(c.instituicao) : ''}</option>`).join('');
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Movimentações</em></h1></div>
+            <div class="panel" id="imp" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                <div><h2 style="margin:0">Importar extrato da B3</h2><p class="small muted" style="margin:4px 0 0">Área do Investidor da B3 → Extratos → <b>Negociação</b> (compras e vendas) e <b>Movimentação</b> (proventos e Tesouro Direto). Baixe em Excel e escolha o arquivo aqui: ele é lido no seu aparelho e você confere tudo antes de gravar.</p></div>
+                <label class="btn btn-gold" style="cursor:pointer">Escolher arquivo<input id="imp-arq" type="file" accept=".xlsx,.csv" hidden></label></div>
+                <div id="imp-res"></div></div>
             <div class="grid g2">
             <form id="mv-form" class="panel" autocomplete="off"><h2 id="mv-tit">Nova movimentação</h2>
                 <div class="fgrid">
@@ -1330,6 +1334,62 @@
             dl.innerHTML = L.map(([c, n]) => `<option value="${esc(n)} · ${mascCnpj(c)}">`).join('');
         }, { once: true }));
     }
+    /* ---------- importação dos extratos da B3 (pro/importar.js lê o arquivo; aqui: conferência e gravação) ---------- */
+    function ligarImportacao() {
+        const inp = $('imp-arq'), box = $('imp-res'); if (!inp || !window.LXImport) return;
+        inp.onchange = async () => {
+            const f = inp.files && inp.files[0]; if (!f) return;
+            box.innerHTML = '<p class="small muted">Lendo o arquivo…</p>';
+            let R; try { R = await window.LXImport.lerArquivo(f); } catch (e) { box.innerHTML = `<div class="alert">Não consegui ler o arquivo: ${esc(e.message || e)}</div>`; return; }
+            inp.value = '';
+            if (!R.formato) { box.innerHTML = '<div class="alert">Não reconheci o arquivo. Use os extratos de Negociação ou Movimentação da Área do Investidor da B3 (Excel).</div>'; return; }
+            const codDe = c => (DB.ativos.find(a => a.codigo === c) || DB.ativos.find(a => a.codigo.replace(/[^A-Z0-9]/g, '') === c.replace(/[^A-Z0-9]/g, '')));
+            const cartDe = inst => { const t = String(inst || '').toUpperCase(); return t && DB.carteiras.find(c => { const n = `${c.instituicao || ''} ${c.nome}`.toUpperCase(); return t.split(/[\s.,-]+/).filter(w => w.length > 3 && !/LTDA|CORRETORA|DISTRIBUIDORA|TITULOS|VALORES|MOBILIARIOS|BANCO/.test(w)).some(w => n.includes(w)); }); };
+            // já lançada? mesmo ativo, data, tipo e quantidade (ou valor)
+            const repetida = r => { const a = codDe(r.codigo); return a && DB.movs.some(m => m.ativo_id === a.id && m.data === r.data && m.tipo === r.tipo && (r.quantidade != null && m.quantidade != null ? Math.abs(m.quantidade - r.quantidade) < 1e-6 : Math.abs((m.valor || 0) - (r.valor || 0)) < 0.01)); };
+            const temNeg = R.formato.startsWith('Negociação');
+            const L = R.linhas.map((r, i) => Object.assign(r, { i, rep: !r.ignorar && repetida(r), cart: cartDe(r.instituicao) }));
+            const validas = L.filter(r => !r.ignorar);
+            const tipoTxt = r => TIPOS[r.tipo] || r.mov || r.tipo;
+            const opC = DB.carteiras.map(c => `<option value="${c.id}">${esc(c.nome)}${c.instituicao ? ' · ' + esc(c.instituicao) : ''}</option>`).join('');
+            box.innerHTML = `<div class="note" style="margin-top:10px"><b>${esc(R.formato)}</b>: ${validas.length} movimentação(ões) para lançar, ${L.filter(r => r.rep).length} já lançada(s) (desmarcadas), ${L.length - validas.length} ignorada(s).
+                ${!temNeg && L.some(r => r.liquidacao) ? '<br>As compras e vendas deste extrato vêm das linhas de liquidação. Se você também importar o extrato de Negociação, as repetidas aparecem desmarcadas.' : ''}</div>
+                <div class="fgrid" style="margin-top:10px"><label>Carteira (quando a instituição não bater com nenhuma)<select id="imp-cart">${opC || '<option value="">crie uma carteira antes em Nova movimentação</option>'}</select></label></div>
+                <div style="overflow-x:auto;margin-top:8px;max-height:420px;overflow-y:auto"><table><thead><tr><th><input type="checkbox" id="imp-todos" checked></th><th>Data</th><th>Tipo</th><th>Ativo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th>Carteira</th></tr></thead><tbody>
+                ${L.map(r => `<tr class="${r.ignorar ? 'muted' : ''}"><td>${r.ignorar ? '' : `<input type="checkbox" data-imp="${r.i}" ${r.rep ? '' : 'checked'}>`}</td><td class="num small">${r.data ? dBR(r.data) : '—'}</td>
+                    <td class="small">${esc(tipoTxt(r))}${r.ignorar ? `<div class="small">${esc(r.ignorar)}</div>` : r.rep ? '<div class="small gold">já lançada</div>' : ''}</td>
+                    <td class="mono small"><b>${esc(r.codigo)}</b>${codDe(r.codigo) ? '' : r.ignorar ? '' : ' <span class="pill">novo</span>'}</td>
+                    <td class="r num small">${r.quantidade != null ? num(r.quantidade, r.quantidade % 1 ? 2 : 0) : '—'}</td><td class="r num small">${r.preco != null ? num(r.preco, 2) : '—'}</td><td class="r num small pv">${r.valor != null ? brl(r.valor) : '—'}</td>
+                    <td class="small">${r.cart ? esc(r.cart.nome) : '<span class="muted">a escolhida</span>'}</td></tr>`).join('')}
+                </tbody></table></div>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn btn-gold" id="imp-ok">Lançar selecionadas</button><span id="imp-msg" class="small muted"></span></div>`;
+            $('imp-todos').onchange = e => box.querySelectorAll('[data-imp]').forEach(c => { c.checked = e.target.checked; });
+            $('imp-ok').onclick = async () => {
+                const sel = [...box.querySelectorAll('[data-imp]:checked')].map(c => L[+c.dataset.imp]); if (!sel.length) return;
+                const cartPadrao = $('imp-cart').value; if (!cartPadrao && sel.some(r => !r.cart)) { $('imp-msg').textContent = 'Escolha a carteira.'; return; }
+                $('imp-ok').disabled = true; let ok = 0;
+                try {
+                    // ativos novos: classe pela regra da B3, Tesouro pelo nome do título
+                    for (const cod of [...new Set(sel.map(r => r.codigo))]) {
+                        if (codDe(cod)) continue;
+                        $('imp-msg').textContent = `cadastrando ${cod}…`;
+                        let reg = { codigo: cod, moeda: 'BRL', pais: 'BR' };
+                        const rf = /^TESOURO/.test(cod) ? lerRendaFixa(cod) : null;
+                        if (rf) { reg = Object.assign(reg, { classe: 'tesouro', rf_indexador: rf.rf_indexador || null, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria', nome: cod.replace(/^TESOURO/, 'Tesouro') }); }
+                        else { const r = await identificar(cod); reg.classe = (r && r.classe) || (/11B?$/.test(cod) ? 'fii' : 'acao'); if (r && r.nome) reg.nome = String(r.nome).slice(0, 120); }
+                        const { data, error } = await sb.from('pro_ativos').insert(reg).select().single(); if (error) throw error; DB.ativos.push(data);
+                    }
+                    const regs = sel.map(r => { const a = codDe(r.codigo), reg = { carteira_id: (r.cart && r.cart.id) || cartPadrao, ativo_id: a.id, data: r.data, tipo: r.tipo, observacao: `importado da B3 (${r.origem})`, taxas: 0 };
+                        if (COM_QTD.includes(r.tipo)) { reg.quantidade = r.quantidade; reg.preco = r.preco != null ? r.preco : (r.valor && r.quantidade ? r.valor / r.quantidade : null); }
+                        if (COM_VALOR.includes(r.tipo)) reg.valor = r.valor;
+                        return reg; });
+                    for (let i = 0; i < regs.length; i += 100) { $('imp-msg').textContent = `gravando ${Math.min(i + 100, regs.length)} de ${regs.length}…`; const { error } = await sb.from('pro_movimentacoes').insert(regs.slice(i, i + 100)); if (error) throw error; ok = Math.min(i + 100, regs.length); }
+                    await carregarPatrimonio(); render();
+                    alertar(`${ok} movimentação(ões) importada(s) da B3.`);
+                } catch (e) { $('imp-msg').textContent = `Parou com erro depois de ${ok} gravada(s): ${e.message || e}`; $('imp-ok').disabled = false; }
+            };
+        };
+    }
     const alertar = m => { const d = document.createElement('div'); d.className = 'alert'; d.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); };
     const FASE_NOME = { 2: 'Patrimônio', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
     function emConstrucao(m) {
@@ -1417,7 +1477,7 @@
         clearTimeout(sk); if (ATUAL_H !== h) return;
         $('main').innerHTML = html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
-        if (m.id === 'movimentacoes') ligarFormulario();
+        if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); }
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
         if (m.id === 'visao') {
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });
