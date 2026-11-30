@@ -8,6 +8,10 @@ Regra do sinal quantitativo (experimental, transparente, sem ajuste fino):
   WDO  = 0,6·DXY − 0,3·S&P fut − 0,3·EWZ + 0,2·VIX/10      → alta se ≥ +0,12; baixa se ≤ −0,12; senão neutro
 Os pesos refletem a relação usual (bolsa brasileira acompanha o apetite global por risco; dólar forte lá fora pesa no real).
 O fechamento confere este sinal à parte do termômetro, para mostrar com o tempo se ele ajuda.
+Calibração de 30/11/2026 (coletor/calibrar_sinais.py, ~2 anos de barras de 1 hora, teste fora da amostra nos últimos 30% dos dias):
+WDO: os pesos atuais acertaram 60,9% × 56,2% dos medidos → mantidos. WIN: atuais 51,7%; medidos com o mesmo limiar 56,6%, mas
+apoiados quase só no DXY e com correlação menor (0,18 × 0,28) → sinal de sobreajuste; mantidos e reavaliados com mais dados ao vivo.
+Resultado completo em data/calibracao-sinais.json. Nenhuma mudança vale para o passado.
 Grava data/sinais.json. Sem dados suficientes, grava o que tiver e o sinal fica 'sem dados'.
 """
 import datetime as dt
@@ -75,7 +79,8 @@ def main():
            'win': {'leitura': sinal(s_win, 0.15), 'score': s_win, 'motivos': motivos([('sp', 0.5), ('ewz', 0.3), ('dxy', -0.4), ('brent', 0.1)])},
            'wdo': {'leitura': sinal(s_wdo, 0.12), 'score': s_wdo, 'motivos': motivos([('dxy', 0.6), ('sp', -0.3), ('ewz', -0.3), ('vix', 0.02)])},
            'regra': 'WIN = 0,5·S&P fut + 0,3·EWZ − 0,4·DXY + 0,1·Brent (alta ≥ +0,15; baixa ≤ −0,15). '
-                    'WDO = 0,6·DXY − 0,3·S&P fut − 0,3·EWZ + 0,02·VIX (alta ≥ +0,12; baixa ≤ −0,12). Variações contra o fechamento anterior, Yahoo Finance.',
+                    'WDO = 0,6·DXY − 0,3·S&P fut − 0,3·EWZ + 0,02·VIX (alta ≥ +0,12; baixa ≤ −0,12). Variações contra o fechamento anterior, Yahoo Finance. '
+                    'Pesos conferidos em 30/11/2026 com 2 anos de dados e mantidos (acerto fora da amostra: WIN 52%, WDO 61%).',
            'experimental': True}
     json.dump(out, open('data/sinais.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'::notice::Sinais {out["hora"]}: WIN {out["win"]["leitura"]} ({s_win}) · WDO {out["wdo"]["leitura"]} ({s_wdo}) · '
