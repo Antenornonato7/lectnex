@@ -75,7 +75,7 @@
         const exec = () => {
             const T = DB[tabela] = DB[tabela] || [];
             const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
-            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: L, error: null }; }
+            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: st.uma ? L[0] : L, error: null }; }
             if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
             if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados)); return { data: null, error: null }; }
             if (st.op === 'delete') { DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
