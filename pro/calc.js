@@ -102,6 +102,63 @@
         }
         return out;
     }
-    const api = { posicoes, totais, serieMensal };
+    /* IR mensal da renda variável (operações comuns / swing trade, regras vigentes em 2026):
+       - ações (inclui units): lucro isento no mês em que o total de VENDAS de ações for de até R$ 20.000; acima, 15% sobre o lucro
+       - ETFs de ações e BDRs: 15%, sem isenção · FIIs: 20%, sem isenção
+       - prejuízo compensa lucro futuro: ações/ETFs/BDRs num bolso, FIIs em outro (prejuízo de mês isento também acumula)
+       - IRRF "dedo-duro" de 0,005% sobre as vendas abate do imposto; DARF abaixo de R$ 10 passa para o mês seguinte (código 6015)
+       - compra e venda do mesmo ativo no mesmo dia é day trade (20%) e fica de fora, com aviso
+       classeDe(ativo_id) → 'acao' | 'etf' | 'bdr' | 'fii' | outra (outras ficam de fora). */
+    function irMensal(movs, classeDe) {
+        const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
+        const pos = new Map(), meses = new Map(), dt = new Set();
+        const compraDia = new Set(lista.filter(m => m.tipo === 'compra').map(m => m.ativo_id + '|' + m.data));
+        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, ops: [], dayTrade: [] }); return meses.get(k); };
+        for (const m of lista) {
+            const cl = classeDe(m.ativo_id); if (!['acao', 'etf', 'bdr', 'fii'].includes(cl)) continue;
+            const p = pos.get(m.ativo_id) || { qtd: 0, custo: 0 }; pos.set(m.ativo_id, p);
+            const q = Number(m.quantidade || 0), pr = Number(m.preco || 0), tx = Number(m.taxas || 0), pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+            if (['compra', 'saldo_inicial', 'transferencia_entrada', 'bonificacao'].includes(m.tipo)) { p.qtd = RQ(p.qtd + q); p.custo = R2(p.custo + q * pr + tx); }
+            else if (m.tipo === 'desdobramento' && m.fator > 0) p.qtd = RQ(p.qtd * m.fator);
+            else if (m.tipo === 'grupamento' && m.fator > 0) p.qtd = RQ(p.qtd / m.fator);
+            else if (m.tipo === 'amortizacao') p.custo = Math.max(0, R2(p.custo - Number(m.valor || 0)));
+            else if (m.tipo === 'transferencia_saida') { p.custo = R2(p.custo - Math.min(q, p.qtd) * pm); p.qtd = RQ(Math.max(0, p.qtd - q)); }
+            else if (m.tipo === 'venda') {
+                const M = mes(m.data.slice(0, 7)), qv = Math.min(q, p.qtd), bruto = R2(q * pr), res = R2(qv * pr - tx - qv * pm);
+                if (compraDia.has(m.ativo_id + '|' + m.data)) { M.dayTrade.push({ ativo_id: m.ativo_id, data: m.data }); dt.add(m.ativo_id); }
+                else {
+                    if (cl === 'acao') { M.vendasAcoes = R2(M.vendasAcoes + bruto); M.lucroAcoes = R2(M.lucroAcoes + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
+                    else if (cl === 'fii') { M.lucroFii = R2(M.lucroFii + res); M.vendasFii = R2(M.vendasFii + bruto); }
+                    else { M.lucroEtf = R2(M.lucroEtf + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
+                    M.ops.push({ ativo_id: m.ativo_id, data: m.data, classe: cl, venda: bruto, resultado: res, quantidade: q, pm: R2(pm) });
+                }
+                p.custo = R2(p.custo - qv * pm); p.qtd = RQ(p.qtd - qv); if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
+            }
+        }
+        let prejComum = 0, prejFii = 0, acumulado = 0;
+        const out = [...meses.values()].sort((a, b) => a.mes.localeCompare(b.mes)).map(M => {
+            const isento = M.vendasAcoes <= 20000;
+            // base comum: ações (se não isento) + ETFs/BDRs; prejuízo de ações em mês isento também entra no acumulado
+            let baseComum = M.lucroEtf + (isento ? Math.min(0, M.lucroAcoes) : M.lucroAcoes), compComum = 0;
+            if (baseComum > 0 && prejComum > 0) { compComum = Math.min(baseComum, prejComum); baseComum -= compComum; prejComum -= compComum; }
+            if (baseComum < 0) { prejComum += -baseComum; baseComum = 0; }
+            let baseFii = M.lucroFii, compFii = 0;
+            if (baseFii > 0 && prejFii > 0) { compFii = Math.min(baseFii, prejFii); baseFii -= compFii; prejFii -= compFii; }
+            if (baseFii < 0) { prejFii += -baseFii; baseFii = 0; }
+            const impComum = R2(baseComum * 0.15), impFii = R2(baseFii * 0.20);
+            const irrf = R2((M.vendasComuns + M.vendasFii) * 0.00005), devido = Math.max(0, R2(impComum + impFii - irrf));
+            const total = R2(devido + acumulado), pagar = total >= 10 ? total : 0;
+            acumulado = total >= 10 ? 0 : total;
+            const [y, mm] = M.mes.split('-').map(Number), venc = ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1);
+            return Object.assign(M, { isento, lucroIsento: isento && M.lucroAcoes > 0 ? M.lucroAcoes : 0, compensado: R2(compComum + compFii), baseComum: R2(baseComum), baseFii: R2(baseFii), impComum, impFii, irrf, devido, darf: R2(pagar), acumuladoProximo: R2(acumulado), prejComum: R2(prejComum), prejFii: R2(prejFii), vencimento: venc });
+        });
+        return { meses: out, dayTradeAtivos: [...dt] };
+    }
+    // último dia útil do mês (segunda a sexta; feriados nacionais fixos considerados)
+    function ultimoDiaUtil(y, m) {
+        const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
+        for (let d = new Date(Date.UTC(y, m, 0)); ; d = new Date(d - 864e5)) { const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !fixos.includes(k.slice(5))) return k; }
+    }
+    const api = { posicoes, totais, serieMensal, irMensal };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LXCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,6 +6,7 @@ D="$1"; [ -n "$D" ] || { echo "uso: $0 <pasta>"; exit 1; }
 rm -rf "$D"; mkdir -p "$D/data/dias" "$D/data/fundamentos" "$D/icons"
 cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp pro/icons/* "$D/icons/"
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"
+mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 rm -f "$D/sw.js" "$D/pwa.js"   # a prévia não instala app nem service worker
 printf "window.LX_PRO_CONFIG={supabaseUrl:'https://demo.invalid',supabaseKey:'demo'};\n" > "$D/config.js"
 sed -i "s#\.\./data/#data/#g" "$D"/*.js

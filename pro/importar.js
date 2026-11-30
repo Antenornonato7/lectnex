@@ -124,10 +124,53 @@
         }
         return { formato: null, linhas: [] };
     }
+    /* ---------- notas de operação de renda fixa em PDF (ex.: nota de aplicação/resgate de CDB do C6) ---------- */
+    let pdfjs = null;
+    async function textoPdf(buf) {
+        if (!pdfjs) { pdfjs = await import('./vendor/pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; }
+        const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, linhas = [];
+        for (let n = 1; n <= Math.min(doc.numPages, 5); n++) {
+            const pg = await doc.getPage(n), tc = await pg.getTextContent(), porY = new Map();
+            tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; if (!porY.has(y)) porY.set(y, []); porY.get(y).push([it.transform[4], it.str]); });
+            [...porY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, L]) => linhas.push(L.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('  ')));
+        }
+        return linhas.join('\n');
+    }
+    const numPt = v => { let t = String(v || '').replace(/R\$|\s/g, ''); if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/,/g, ''); const n = Number(t); return isFinite(n) ? n : null; };
+    function lerNota(txt) {
+        const T = txt.replace(/\u00a0/g, ' '), up = T.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!/NOTA DE (APLICACAO|RESGATE|OPERAC)/.test(up)) return null;
+        const resgate = /NOTA DE RESGATE|\bRESGATE\b/.test(up) && !/NOTA DE APLICACAO/.test(up);
+        const cetip = (up.match(/CODIGO DO ATIVO[^:]*:\s*([A-Z0-9]{6,14})/) || [])[1] || null;
+        // o tipo vem do código CETIP ou da linha do produto (o rodapé lista vários tipos e não serve)
+        const prod = (T.match(/^\s*((?:CDB|LCI|LCA|LC|RDB|CRI|CRA|DEB[EÊ]NTURE)\b[^\n]{0,50}?)(?:\s{2,}|$)/mi) || [])[1] || '';
+        const ref = ((cetip || '').slice(0, 3) + ' ' + prod).toUpperCase();
+        const classe = /\bLCI|\bLCA/.test(ref) ? 'lci_lca' : /\bCDB|\bRDB/.test(ref) ? 'cdb' : /\bLC\b|^LC/.test(ref) ? 'lc' : /\bCRI|\bCRA/.test(ref) ? 'cri_cra' : /DEB/.test(ref) ? 'debenture' : 'cdb';
+        const emissor = ((T.match(/(Banco [A-Za-z0-9][^\n]{0,40}?S\.?\s?A\.?)/) || [])[1] || '').trim() || null;
+        let idx = null, taxa = null, m;
+        if ((m = up.match(/(\d{1,3}(?:[.,]\d{1,4})?)\s*%\s*(?:DO\s*)?(?:CDI|DI)\b/))) { idx = 'cdi'; taxa = numPt(m[1]); }
+        else if ((m = up.match(/IPCA\s*\+\s*(\d{1,2}(?:[.,]\d{1,4})?)\s*%/))) { idx = 'ipca'; taxa = numPt(m[1]); }
+        else if ((m = up.match(/(\d{1,2}(?:[.,]\d{1,4})?)\s*%\s*(?:A\.?\s?A\.?|AO ANO|PRE)/))) { idx = 'pre'; taxa = numPt(m[1]); }
+        // datas: aquisição = a mais antiga, vencimento = a mais distante
+        const ds = [...T.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b|\b(\d{2})\/(\d{2})\/(\d{4})\b/g)].map(x => x[1] ? `${x[1]}-${x[2]}-${x[3]}` : `${x[6]}-${x[5]}-${x[4]}`).filter(d => d > '1990' && d < '2100').sort();
+        const aq = (up.match(/AQUISICAO[\s\S]{0,200}?(\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})/) || [])[1];
+        const data = aq ? (aq.includes('/') ? aq.split('/').reverse().join('-') : aq) : ds[0], venc = ds.length > 1 ? ds[ds.length - 1] : null;
+        const valor = numPt((T.match(/(?:Aplica[cç][aã]o|Valor (?:l[ií]quido|bruto|do resgate|resgatado))\s+R\$\s*([\d.,]+)/i) || [])[1]);
+        if (!data || !valor) return null;
+        const banco = emissor ? emissor.replace(/^Banco\s+/i, '').replace(/\s*S\.?\s?A\.?$/i, '').trim() : '';
+        const venAno = venc ? venc.slice(0, 4) : '';
+        const codigo = [classe === 'lci_lca' ? (/\bLCA/.test(ref) ? 'LCA' : 'LCI') : classe.toUpperCase().replace('_', '/'), banco, idx === 'cdi' && taxa ? `${String(taxa).replace('.', ',')}% CDI` : idx === 'ipca' ? `IPCA+${String(taxa).replace('.', ',')}%` : idx === 'pre' ? `${String(taxa).replace('.', ',')}% a.a.` : '', venAno].filter(Boolean).join(' ').toUpperCase();
+        return { data, tipo: resgate ? 'venda' : 'compra', codigo, quantidade: 1, preco: valor, valor, instituicao: emissor || '', origem: 'Nota de operação', cetip,
+            ativo: { classe, nome: `${(prod || classe.toUpperCase()).trim()}${cetip ? ' · CETIP ' + cetip : ''}`.slice(0, 120), rf_indexador: idx, rf_taxa: taxa, rf_vencimento: venc, rf_emissor: emissor, rf_fgc: ['cdb', 'lci_lca', 'lc'].includes(classe) ? true : null } };
+    }
     async function lerArquivo(file) {
         const buf = await file.arrayBuffer(), u = new Uint8Array(buf.slice(0, 4));
+        if (u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46) {   // %PDF
+            const r = lerNota(await textoPdf(buf));
+            return r ? { formato: 'Nota de operação (renda fixa)', linhas: [r] } : { formato: null, linhas: [], motivo: 'PDF sem os dados de uma nota de aplicação ou resgate' };
+        }
         const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
-    window.LXImport = { lerArquivo, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
+    window.LXImport = { lerArquivo, lerNota, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
 })();
