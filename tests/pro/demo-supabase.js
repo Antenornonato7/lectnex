@@ -22,7 +22,7 @@
         return out;
     }
     const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
-        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8] };
+        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], VSVNX: [35.25, .4] };
     const ultFech = (() => { const d = new Date(ULT + 'T20:00:00Z'); return Math.min(Date.now() - 15 * 6e4, d.getTime()); })();
     function intraday() {
         const out = {}, ini = Date.parse(ULT + 'T13:00:00Z'), fim = Math.min(Date.now() - 15 * 6e4, Date.parse(ULT + 'T20:00:00Z'));
@@ -49,6 +49,8 @@
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
             { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a5', codigo: 'TESOURO IPCA+ 2035', classe: 'tesouro', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 7.1, rf_vencimento: '2035-05-15', rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' },
+            { id: 'a7', codigo: 'BRSTNCNTB0O7', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca' },
+            { id: 'a8', codigo: 'VANGUARD TARGET 2070', classe: 'etf_us', moeda: 'USD', pais: 'US' },
             { id: 'a6', codigo: 'VGBL PREV DEMO RF', classe: 'previdencia', moeda: 'BRL', rf_emissor: 'Seguradora Demo', rf_liquidez: 'diaria', cnpj_fundo: '99999999000191' }],
         pro_movimentacoes: [
             { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-09-03', tipo: 'compra', quantidade: 300, preco: 34, taxas: 0, valor: null },
@@ -57,6 +59,8 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
             { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
+            { id: 'm9', carteira_id: 'c1', ativo_id: 'a7', data: '2026-06-02', tipo: 'compra', quantidade: 0.5, preco: 1980, taxas: 0, valor: null },
+            { id: 'm10', carteira_id: 'c1', ativo_id: 'a8', data: '2026-11-27', tipo: 'compra', quantidade: 17.541, preco: 166.25, taxas: 0, valor: null },
             { id: 'm7', carteira_id: 'c1', ativo_id: 'a6', data: '2026-03-20', tipo: 'compra', quantidade: 1, preco: 20000, taxas: 0, valor: null },
             { id: 'm8', carteira_id: 'c1', ativo_id: 'a6', data: '2026-11-18', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null }],
         pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],

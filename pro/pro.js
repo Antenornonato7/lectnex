@@ -236,6 +236,14 @@
     const COM_QTD = ['compra', 'venda', 'saldo_inicial', 'bonificacao', 'transferencia_entrada', 'transferencia_saida'];
     const COM_VALOR = ['dividendo', 'jcp', 'rendimento', 'amortizacao', 'taxa', 'imposto', 'avaliacao'];
     const COTAVEL = ['acao', 'fii', 'etf', 'bdr'], COTAVEL_US = ['acao_us', 'etf_us', 'reit'];
+    // fundos dos EUA lançados pelo nome: o ticker público usado para a cotação (a posição continua com o nome que o dono deu)
+    const VANGUARD_TR = { 2020: 'VTWNX', 2025: 'VTTVX', 2030: 'VTHRX', 2035: 'VTTHX', 2040: 'VFORX', 2045: 'VTIVX', 2050: 'VFIFX', 2055: 'VFFVX', 2060: 'VTTSX', 2065: 'VLXVX', 2070: 'VSVNX' };
+    function symUS(a) {
+        const c = String(a.codigo || '').toUpperCase().trim(), t = c + ' ' + String(a.nome || '').toUpperCase();
+        const v = t.match(/VANGUARD.*TARGET.*?(20[2-7][05])/); if (v && VANGUARD_TR[v[1]]) return VANGUARD_TR[v[1]];
+        return c;
+    }
+    const escUS = id => (DB.escUS && DB.escUS[id]) || 1;   // ver "acompanha" em cotar()
     let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null, fx: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
     async function carregarPatrimonio() {
@@ -260,7 +268,7 @@
         const usa = DB.ativos.filter(a => COTAVEL_US.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
         // 1) função privada do Supabase (Yahoo, só responde com login autorizado): EUA, B3 e dólar ao vivo
         try {
-            const simb = [...usa.map(a => a.codigo.toUpperCase()), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'];
+            const simb = [...new Set([...usa.map(symUS), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'])];
             if (!DB.cache || Date.now() - DB.cache.lido > 10 * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
                 const { data, error } = await sb.functions.invoke('cotacoes', { body: { simbolos: simb } });
                 if (!error && data && data.cotacoes) DB.cache = { lido: Date.now(), cot: Object.assign(Object.fromEntries(simb.map(x => [x, null])), data.cotacoes) };
@@ -268,7 +276,28 @@
         } catch (_) { }
         const fc = (DB.cache && DB.cache.cot) || {};
         if (fc['BRL=X']) DB.fx = fc['BRL=X'];
-        usa.forEach(a => { const c = fc[a.codigo.toUpperCase()]; if (c && c.preco) DB.cot[a.id] = { preco: c.preco, var: c.var, quando: c.quando, fonte: 'Yahoo · US$' }; });
+        for (const a of usa) {
+            const sy = symUS(a), c = fc[sy]; if (!c || !c.preco) continue;
+            let k = 1;
+            if (sy !== a.codigo.toUpperCase().trim()) {
+                // lançado pelo nome: se o preço lançado não bate com a cota pública (outra classe, como o Trust do 401(k)),
+                // acompanha a variação do fundo desde a data de cada compra
+                const M = DB.movs.filter(m => m.ativo_id === a.id && ['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo) && Number(m.preco) > 0);
+                const pm = M.reduce((x, m) => x + m.quantidade * m.preco, 0) / (M.reduce((x, m) => x + Number(m.quantidade), 0) || 1);
+                if (pm && (c.preco / pm < 0.6 || c.preco / pm > 1.6)) {
+                    DB.escUS = DB.escUS || {};
+                    if (!DB.escUS[a.id]) {
+                        let H = {};
+                        try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [sy], historico: true, diario: true, anos: 5 } }); H = (data && data.historico && data.historico[sy]) || {}; } catch (_) { }
+                        const ks = Object.keys(H).sort(), q = d => { const k0 = ks.filter(x => x <= d).pop(); return k0 ? H[k0] : (d >= new Date().toLocaleDateString('sv-SE', BRT).slice(0, 10) ? c.preco : null); };
+                        let num_ = 0, den = 0; for (const m of M) { const qd = q(m.data) || (m.data >= (ks[ks.length - 1] || '9') ? c.preco : null); if (!qd) { num_ = 0; break; } num_ += m.quantidade * m.preco; den += m.quantidade * qd; }
+                        DB.escUS[a.id] = den ? num_ / den : pm / c.preco;
+                    }
+                    k = DB.escUS[a.id];
+                }
+            }
+            DB.cot[a.id] = { preco: c.preco * k, var: c.var, quando: c.quando, fonte: k !== 1 ? `acompanha ${sy} (Yahoo · US$)` : sy !== a.codigo.toUpperCase().trim() ? `${sy} · Yahoo · US$` : 'Yahoo · US$' };
+        }
         for (const a of precisa) {
             const cf = fc[a.codigo.toUpperCase() + '.SA'];
             if (cf && cf.preco) { DB.cot[a.id] = { preco: cf.preco, var: cf.var, quando: cf.quando, fonte: 'Yahoo' }; continue; }
@@ -300,10 +329,33 @@
         if (/PREFIXADO|\bPRE\b|LTN|NTN-?F/.test(t)) return juros ? 'Tesouro Prefixado com Juros Semestrais' : 'Tesouro Prefixado';
         return null;
     }
+    // código ISIN do título (como aparece no extrato da corretora): BRSTN + família (LTN, LFT, NTN-B, NTN-F, NTN-C) + série
+    function familiaIsin(a) {
+        const c = semAcento(a.codigo).replace(/[^A-Z0-9]/g, ''); if (!/^BRSTN/.test(c)) return null;
+        if (/^BRSTNCLTN/.test(c)) return ['Tesouro Prefixado'];
+        if (/^BRSTNCLF/.test(c)) return ['Tesouro Selic'];
+        if (/^BRSTNCNTF/.test(c)) return ['Tesouro Prefixado com Juros Semestrais'];
+        if (/^BRSTNCNTC/.test(c)) return ['Tesouro IGPM+ com Juros Semestrais'];
+        if (/^BRSTNCNTB/.test(c)) return ['Tesouro IPCA+', 'Tesouro IPCA+ com Juros Semestrais', 'Tesouro Renda+ Aposentadoria Extra', 'Tesouro Educa+'];
+        return null;
+    }
     function tituloTesouro(a, T) {
         if (!T || !T.titulos) return null;
+        // custo médio do título: desempata tipos com o mesmo vencimento (ex.: IPCA+ e IPCA+ com juros em 15/08/2050)
+        const p = DB.pos.get(a.id), pm = p && p.qtd > 0 ? p.custo / p.qtd : null;
+        const maisPerto = L => !L.length ? null : L.length === 1 || !pm ? (L.length === 1 ? L[0] : null) : L.slice().sort((x, y) => Math.abs(Math.log(x.pu_venda / pm)) - Math.abs(Math.log(y.pu_venda / pm)))[0];
+        const fam = familiaIsin(a);
+        if (fam) {
+            const doTipo = T.titulos.filter(x => fam.some(f => f.toUpperCase() === x.tipo.toUpperCase()));
+            if (a.rf_vencimento) { const t = maisPerto(doTipo.filter(x => x.vencimento === a.rf_vencimento)); if (t) return t; }
+            return null;
+        }
         const tipo = tipoTesouro(a), ano = (a.rf_vencimento || '').slice(0, 4) || ((semAcento(a.codigo).match(/\b(20[2-8]\d)\b/) || [])[1]);
-        if (!tipo || !ano) return null;
+        if (!tipo || !ano) {
+            // sem tipo no nome: usa o vencimento cadastrado e o preço médio para achar o título
+            if (a.rf_vencimento) return maisPerto(T.titulos.filter(x => x.vencimento === a.rf_vencimento));
+            return null;
+        }
         // Renda+ e Educa+ têm no nome o ano em que começam os pagamentos; o vencimento do título é 19 (Renda+) ou 4 (Educa+) anos depois
         const anos = [ano, /Renda/.test(tipo) ? String(+ano + 19) : /Educa/.test(tipo) ? String(+ano + 4) : ano];
         const doTipo = T.titulos.filter(x => x.tipo.toUpperCase() === tipo.toUpperCase()), c0 = doTipo.filter(x => x.vencimento.startsWith(anos[0])), c = c0.length ? c0 : doTipo.filter(x => x.vencimento.startsWith(anos[1]));
@@ -336,7 +388,7 @@
         const tes = ab('tesouro');
         if (tes.length) {
             const T = await pub('tesouro');
-            tes.forEach(a => { const t = tituloTesouro(a, T); if (t && t.pu_venda) DB.cot[a.id] = { preco: t.pu_venda, var: null, quando: t.data_base + 'T12:00:00-03:00', fonte: `Tesouro Direto · PU de venda de ${dBR(t.data_base).slice(0, 5)}`, titulo: t }; });
+            tes.forEach(a => { const t = tituloTesouro(a, T); if (t && t.pu_venda) DB.cot[a.id] = { preco: t.pu_venda, var: null, quando: t.data_base + 'T12:00:00-03:00', fonte: `${familiaIsin(a) || !tipoTesouro(a) ? t.tipo.replace('Tesouro ', '').replace(' com Juros Semestrais', ' c/ juros').replace(' Aposentadoria Extra', '') + ' ' + t.vencimento.slice(0, 4) + ' · ' : 'Tesouro Direto · '}PU de venda de ${dBR(t.data_base).slice(0, 5)}`, det: `${t.tipo} ${dBR(t.vencimento)} · taxa ${num(t.taxa_venda, 2)}% · Tesouro Transparente`, titulo: t }; });
         }
         const prev = ab('previdencia').filter(a => a.cnpj_fundo);
         for (const a of prev) {
@@ -774,7 +826,7 @@
     async function carregarHistorico() {
         if (DB.hist && Date.now() - DB.hist.lido < 30 * 6e4) return DB.hist;
         const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
-        const simb = [...new Set([...usados.filter(a => COTAVEL.includes(a.classe)).map(a => a.codigo.toUpperCase() + '.SA'), ...usados.filter(a => COTAVEL_US.includes(a.classe)).map(a => a.codigo.toUpperCase()), 'BRL=X', '^GSPC'])].slice(0, 40);
+        const simb = [...new Set([...usados.filter(a => COTAVEL.includes(a.classe)).map(a => a.codigo.toUpperCase() + '.SA'), ...usados.filter(a => COTAVEL_US.includes(a.classe)).map(symUS), 'BRL=X', '^GSPC'])].slice(0, 40);
         let hist = {};
         try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: simb, historico: true } }); hist = (data && data.historico) || {}; } catch (_) { }
         const ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
@@ -795,13 +847,13 @@
         const precoMes = (id, mes) => { const a = ativoPor(id); if (!a) return null; if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
             if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
             if (a.classe === 'previdencia') return precoPrevMes(a, mes);
-            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; } return null; };
+            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; } return null; };
         return { H, atual, sm: window.LXCalc.serieMensal(movs, meses, precoMes) };
     }
     async function serieDiaria() {
         if (DB.sd && Date.now() - DB.sd.lido < 15 * 6e4) return DB.sd;
         const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
-        const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? a.codigo.toUpperCase() : null;
+        const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null;
         let h = {}; try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [...new Set([...usados.map(sim).filter(Boolean), 'BRL=X', '^BVSP'])].slice(0, 40), historico: true, diario: true } }); h = (data && data.historico) || {}; } catch (_) { }
         const hoje = new Date().toLocaleDateString('sv-SE', BRT), ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
         const ks = {}; Object.keys(h).forEach(k => { ks[k] = Object.keys(h[k]).sort(); });
@@ -850,7 +902,7 @@
             box.innerHTML = `<h2>Alertas <span class="src">${n ? n + ' pedem atenção' : 'nada urgente'} · <a href="#/alertas">ver todos</a></span></h2><div style="display:grid;gap:8px">${A.slice(0, 4).map(a => `<a class="m-al" href="${a.ir}"><i style="background:${COR[a.nivel]}"></i><div><b>${esc(a.titulo)}</b><small>${esc(a.texto.slice(0, 90))}${a.texto.length > 90 ? '…' : ''}</small></div><span></span></a>`).join('') || '<p class="muted small">Nenhum alerta agora.</p>'}</div>`; })();
         // minigráficos de 30 dias das posições
         (async () => { const cel = [...document.querySelectorAll('[data-spark]')]; if (!cel.length) return;
-            const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? a.codigo.toUpperCase() : null;
+            const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null;
             const alvo = cel.map(c => ativoPor(c.dataset.spark)).filter(a => a && sim(a));
             if (!DB.spark || Date.now() - DB.spark.lido > 30 * 6e4) { try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [...new Set(alvo.map(sim))], historico: true, diario: true } }); DB.spark = { lido: Date.now(), h: (data && data.historico) || {} }; } catch (_) { DB.spark = { lido: Date.now(), h: {} }; } }
             cel.forEach(c => { const a = ativoPor(c.dataset.spark), S = a && sim(a) ? DB.spark.h[sim(a)] : null; if (!S) { c.innerHTML = '<span class="muted small">—</span>'; return; }
@@ -978,7 +1030,7 @@
             if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
             if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
             if (a.classe === 'previdencia') return precoPrevMes(a, mes);
-            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[a.codigo.toUpperCase()] || {})[mes], f = fxMes(mes); return p != null && f ? p * f : null; }
+            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; }
             return null;
         };
         const smTodo = window.LXCalc.serieMensal(movs, meses, precoMes);
