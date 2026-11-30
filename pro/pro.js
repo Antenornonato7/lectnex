@@ -1012,9 +1012,43 @@
                     <circle cx="${X(s.length - 1).toFixed(1)}" cy="${Y(fim.f).toFixed(1)}" r="4" fill="var(--gold)"/>${eixo}</svg>
                 <div class="small" style="display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 8px"><span><span style="display:inline-block;width:14px;height:3px;background:var(--gold);vertical-align:middle"></span> Cota do fundo</span>${temCdi ? '<span class="muted"><span style="display:inline-block;width:14px;border-top:2px dashed var(--muted);vertical-align:middle"></span> CDI acumulado</span>' : '<span class="muted">CDI indisponível agora (Banco Central)</span>'}</div>
                 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${card('12 meses', p12)}${card(`${nT} meses (${rot(s[0].m)} a ${rot(fim.m)})`, pT)}</div>
+                <div class="rx" data-rx="${a.id}" data-r12="${p12 ? p12.rf : temCdi && pT ? pT.rc / Math.max(1, nT / 12) : 0.1}" style="margin-top:10px"></div>
                 ${abaixo ? `<div class="note" style="margin-top:8px">No período, o fundo rendeu <b>${num(pT.pc, 0)}% do CDI</b>. Vale comparar com outros fundos da mesma seguradora ou pedir portabilidade (não paga IR nem muda a tabela).</div>` : ''}</div>`;
         }).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
-        box.innerHTML = `<h2>Previdência × CDI</h2>${blocos}<p class="small muted" style="margin:10px 0 0">Rentabilidade da cota do fundo (CVM, fim de cada mês), já líquida da taxa de administração e antes do IR. Não inclui taxa de carregamento cobrada pela seguradora sobre os aportes. CDI mensal do Banco Central (série 4391).</p>`;
+        box.innerHTML = `<h2>Previdência × CDI</h2>${blocos}`;
+        box.querySelectorAll('.rx').forEach(raioX);
+        box.insertAdjacentHTML('beforeend', `<p class="small muted" style="margin:10px 0 0">Rentabilidade da cota do fundo (CVM, fim de cada mês), já líquida da taxa de administração e antes do IR. Não inclui taxa de carregamento cobrada pela seguradora sobre os aportes. CDI mensal do Banco Central (série 4391).</p>`);
+    }
+    /* ---------- Raio-X de custos da previdência: quanto a taxa de administração consome por ano e em 10 anos (simulação) ---------- */
+    function raioX(el) {
+        const id = el.dataset.rx, a = ativoPor(id), p = DB.pos.get(id), pr = precoBRL(id);
+        const saldo = p && p.qtd > 0 ? (pr != null ? p.qtd * pr : p.custo) : 0;
+        PREFS.prevTaxas = PREFS.prevTaxas || {};
+        const cfg = Object.assign({ adm: null, alvo: 0.5 }, PREFS.prevTaxas[id] || {});
+        const liq12 = Number(el.dataset.r12) || 0.1;
+        const desenhar = () => {
+            const t1 = cfg.adm, t2 = cfg.alvo;
+            let res = '<span class="muted">Informe a taxa de administração do plano (está na lâmina ou no extrato da seguradora).</span>';
+            if (t1 != null && t1 >= 0 && saldo > 0) {
+                const bruto = (1 + liq12) * (1 + t1 / 100) - 1;          // rendimento antes da taxa, estimado pelo último ano da cota
+                const v1 = saldo * Math.pow(1 + bruto - t1 / 100, 10), v2 = saldo * Math.pow(1 + bruto - t2 / 100, 10);
+                const custoAno = saldo * t1 / 100;
+                res = `Hoje a taxa custa cerca de <b class="pv">${brl(custoAno)}</b> por ano sobre ${brl(saldo)} de saldo.
+                    ${t1 > t2 ? `Em 10 anos, sem novos aportes e com o mesmo rendimento bruto, um plano com taxa de ${num(t2, 2)}% teria cerca de <b class="pos pv">${brl(v2 - v1)}</b> a mais (${brl(v1)} contra ${brl(v2)}).` : `A taxa já está no nível do fundo comparado.`}`;
+            }
+            el.querySelector('.rx-res').innerHTML = res;
+        };
+        el.innerHTML = `<div class="rf-bloco" style="padding:10px 12px"><div class="rf-tit">Raio-X de custos <span class="pill">SIMULAÇÃO</span></div>
+            <div class="fgrid" style="margin-top:6px"><label>Taxa de administração do plano (% a.a.)<input type="number" step="0.01" min="0" max="10" inputmode="decimal" data-k="adm" value="${cfg.adm ?? ''}" placeholder="ex.: 1,5"></label>
+            <label>Comparar com taxa de (% a.a.)<input type="number" step="0.01" min="0" max="10" inputmode="decimal" data-k="alvo" value="${cfg.alvo}"></label></div>
+            <p class="small rx-res" style="margin:8px 0 0"></p>
+            <p class="small muted" style="margin:6px 0 0">Estimativa educacional: usa o rendimento da cota nos últimos 12 meses como base, não considera IR, carregamento nem novos aportes. Portabilidade entre planos não paga IR.</p></div>`;
+        el.querySelectorAll('input[data-k]').forEach(inp => inp.addEventListener('input', () => {
+            const v = inp.value === '' ? null : Number(String(inp.value).replace(',', '.'));
+            cfg[inp.dataset.k] = v == null || !isFinite(v) ? (inp.dataset.k === 'alvo' ? 0.5 : null) : v;
+            PREFS.prevTaxas[id] = cfg; clearTimeout(el._t); el._t = setTimeout(salvarPrefs, 800); desenhar();
+        }));
+        desenhar();
     }
     async function montarEvolucao() {
         const box = $('evo'); if (!box) return;
