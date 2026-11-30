@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T10:38-03:00",
+  "atualizado_em": "2026-11-30T11:08-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -23,11 +23,35 @@
     ],
     [
      "10:20",
-     177531.0
+     177426.0
     ],
     [
-     "10:23",
-     177479.0
+     "10:25",
+     177054.0
+    ],
+    [
+     "10:30",
+     177459.0
+    ],
+    [
+     "10:35",
+     177766.0
+    ],
+    [
+     "10:40",
+     177896.0
+    ],
+    [
+     "10:45",
+     177955.0
+    ],
+    [
+     "10:50",
+     177717.0
+    ],
+    [
+     "10:53",
+     177444.0
     ]
    ]
   },
@@ -112,11 +136,35 @@
     ],
     [
      "10:35",
-     5.5572
+     5.5623
     ],
     [
-     "10:38",
-     5.5617
+     "10:40",
+     5.5584
+    ],
+    [
+     "10:45",
+     5.5581
+    ],
+    [
+     "10:50",
+     5.5547
+    ],
+    [
+     "10:55",
+     5.5591
+    ],
+    [
+     "11:00",
+     5.5559
+    ],
+    [
+     "11:05",
+     5.5625
+    ],
+    [
+     "11:08",
+     5.565
     ]
    ]
   },
@@ -204,6 +252,19 @@
     "dolar30": 0.19
    },
    {
+    "hora": "09:23",
+    "titulo": "Dólar abre em alta com avanço no exterior e correção após efeito Trabuco",
+    "fonte": "Folha",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa2ptcjBHRGNPd3U5blJxenJNZm5UdEJweU50c2FMbGdMYmFqMTNDeWxtZzZBY3plR2hsUW5CV19QU3RhRVVaMjFnTVk2UTZxdEZEVDVYZ0hjUXpwcGozMjdwQTlpSENUS0pfTzdTTnVwQnFzdHdfWjNRNWRkLWlOWjB6M2puSzJ1OHNCamdxZjhub3F5S3E0Rkx4YlA0Y0V1Slk5djhfMTJhdHk1bFAxcmRZSnZ4OEdOOUZTX3BvRGkwdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.19
+   },
+   {
     "hora": "09:24",
     "titulo": "Mercado eleva projeção para o dólar no ano e espera inflação maior em 2027",
     "fonte": "Estadão",
@@ -283,8 +344,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.34,
+    "dolar30": -0.04
    },
    {
     "hora": "10:20",
@@ -296,8 +357,21 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": 0.3,
+    "dolar30": 0.04
+   },
+   {
+    "hora": "10:43",
+    "titulo": "IBGE inclui acessórios de celular e vacina no IPCA; correio e telefone fixo deixam índice de inflação",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/11/ibge-inclui-acessorios-de-celular-e-vacina-no-ipca-correio-e-telefone-fixo-deixam-indice-de-inflacao.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.12
    }
   ]
  },
@@ -661,6 +735,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar abre em alta com avanço no exterior e correção após efeito Trabuco",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa2ptcjBHRGNPd3U5blJxenJNZm5UdEJweU50c2FMbGdMYmFqMTNDeWxtZzZBY3plR2hsUW5CV19QU3RhRVVaMjFnTVk2UTZxdEZEVDVYZ0hjUXpwcGozMjdwQTlpSENUS0pfTzdTTnVwQnFzdHdfWjNRNWRkLWlOWjB6M2puSzJ1OHNCamdxZjhub3F5S3E0Rkx4YlA0Y0V1Slk5djhfMTJhdHk1bFAxcmRZSnZ4OEdOOUZTX3BvRGkwdw?oc=5",
+   "publicado": "2026-11-30T09:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Mercado eleva projeção para o dólar no ano e espera inflação maior em 2027",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRnFwNEpKWHoxYk9CRmlzd3ZaQlVKMkRIWHNZb2RwLXd5clhISlNRMjJTd05RMk5GNXZSb3hyczlOTlMyX080MkpEQW04QWpZVkJDd3NqUEFGM3M1UGZxOGNSZFlDQlJFUWRtZ3lfRUpxTTFVdnEwR2s0NlUwVGZza1k1N000ZTVncUs2Y1IwdEZHeExrZ0Q2YTk1YUcwWFprZ2E1VS130gGrAUFVX3lxTE5hak9Cb0NxQUpaQ3I3R0NweWc4SzJyaHBwRXJNZ2lsWnpTY25lMEl5bDBLbVkzeWg4cmpYX0pXNGxpOUV3Tnk4TDYySDhsRGFqNG1MSXRiSzBsTDdhSktNem9LdFc4VHVxZTNWRVdKM2hOX0RnVzZUQk9FNWJ0SlNWTk1nczlQWDdET2NuM0Z3UTcxcEV4MTA5bzc2THFFekQyZ2w2ZkVoLTRYRQ?oc=5",
@@ -741,6 +826,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "IBGE inclui acessórios de celular e vacina no IPCA; correio e telefone fixo deixam índice de inflação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/11/ibge-inclui-acessorios-de-celular-e-vacina-no-ipca-correio-e-telefone-fixo-deixam-indice-de-inflacao.shtml",
+   "publicado": "2026-11-30T10:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -775,7 +871,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T10:38-03:00",
+ "atualizado_em": "2026-11-30T11:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -783,13 +879,23 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "IBGE inclui acessórios de celular e vacina no IPCA; correio e telefone fixo deixam índice de inflação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/11/ibge-inclui-acessorios-de-celular-e-vacina-no-ipca-correio-e-telefone-fixo-deixam-indice-de-inflacao.shtml",
+   "publicado": "2026-11-30T10:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prefixados do Tesouro voltam abaixo do nível pré-eleição, enquanto IPCA+ sobe",
    "fonte": "InfoMoney",
@@ -875,7 +981,7 @@
   {
    "titulo": "Dólar abre em alta com avanço no exterior e correção após efeito Trabuco",
    "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/11/dolar-abre-em-alta-com-avanco-no-exterior-e-correcao-apos-efeito-trabuco.shtml",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa2ptcjBHRGNPd3U5blJxenJNZm5UdEJweU50c2FMbGdMYmFqMTNDeWxtZzZBY3plR2hsUW5CV19QU3RhRVVaMjFnTVk2UTZxdEZEVDVYZ0hjUXpwcGozMjdwQTlpSENUS0pfTzdTTnVwQnFzdHdfWjNRNWRkLWlOWjB6M2puSzJ1OHNCamdxZjhub3F5S3E0Rkx4YlA0Y0V1Slk5djhfMTJhdHk1bFAxcmRZSnZ4OEdOOUZTX3BvRGkwdw?oc=5",
    "publicado": "2026-11-30T09:23-03:00",
    "impacto": "medio",
    "ativos": [
@@ -896,25 +1002,14 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe no exterior se aproxima de máxima em 20 meses com IA e Fed no radar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMWNNT0hfd2Fud2t5UVZZbnFDVUtoU0ZuRERzRlVHWXJOdngzbjFXTXVDbWdoZWhjTGJ6Tk9FYlh1VDJadG8xQXphY1JsVFdObVhYb0d3cmtZck1XSnJiTWVQQkl4V0FSbHhMTnVzNGNoYUhYMkZwYmJ2b1phU2tacm16MGlTTkRJTS1sQTliRTVRaVNlZXRLZ3ZYeGZ4Z0ZEM2dvV1Q4bzlWQ292cE9fSG9YSTNkeHRNRzd0c2l3eThUWWlubGd3WEdfOEloM03SAd4BQVVfeXFMT0JOREExM0pZSTliUWd0dFQ0VU4zOXNzR2tQTndocU0wTTRNbFo4eFBSVDRlV0RreU1LXzVLaWF0NkRYdVdzZlJDMGc4ZVFNdlY1TVRocURRWnBfNldXbTlfdTFQZ0d2bEppN2ZiMW1CSGdQT1lMNEZ1UGZPcFZIXzd3TWxDNzNOSFRfb3VsRkpJRHdtQUpfV2RDYVhWVW5pYm5id1BiczI5OEg0Z3RtbDloU3FYWEEzdVNORnlUbHJFSWJIZEZuUDRVUWNwN0RieThVX3pHRTRpYUxpV25R?oc=5",
-   "publicado": "2026-11-30T09:08-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado prevê mais desaceleração da economia em 2027, mostra Focus",
+   "titulo": "Indústria da China registra contração em novembro pela 4ª vez em 5 meses",
    "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTTRVQ2s0c0oweXdPWU11Zm12b3JIc19kMm1zWHVTNmdDWmgyeE8xdTFDMllmWW0yNmJnYXM4dWY3UUVUNzVsMUJpSjRkUTZFaFMyVzRfU2Y0a3BQd2dGczhRYlhod3IwNmNTUmRQU1h2MUZmVTFjb3c1WXVFQXRybWYzdmFid0gxcUZkYnZBZ1RhSVU?oc=5",
-   "publicado": "2026-11-30T08:58-03:00",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONXBoMzBfbF9DTG02RkVZNmY3U09ESmN5bURpeXpadEx5bmJMMDhMWkZLSVphRzdUWEJ4Mk5mNkloUk9keDdqZWp3Yk50WUp3VG5PRWkwNThKRlZpaDh6WlBiZk5TZE9xb0dSdGNrd1lIOG90cGppelFmM3lNYzhYNkx3WndTRFh0MzdVdXlCVkRMd3AtWmV3cnpaUTZGZWw4Z2ZUbWNobHN3ejZaQzNwSS1QX0ZRXzhNaEFNclpLMHNRbU5GLTI4RXlLOA?oc=5",
+   "publicado": "2026-11-30T09:11-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -942,39 +1037,17 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe e vai a R$ 5,55; Ibovespa enfrenta teste de fôlego após ‘efeito Trabuco’",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
-   "publicado": "2026-11-30T08:46-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Boletim Focus: mercado eleva projeção do IPCA de 2026 para 5,17%",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVlg5OUxRYXBHMjhRcmtNQnNoelItc0syVjlZRDJoNjhUbC1JVHM5ZGgzWlYwU1JzeXhrRW5oVWZkd0Eta0s4SUI5aFNuTmFVNGJOa2RCSkFzTW0xdFVEdFNXT3AxTVJ6QTdRaWJrS3hlTkZWQ0puRGZRZThGWEJaN1dCUm04a09EOEdXQVo3cDY0d2c?oc=5",
-   "publicado": "2026-11-30T08:43-03:00",
+   "titulo": "Adeus, B3: Claro avança para fechar capital da Desktop após adesão de 70,2% dos acionistas à OPA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOckpXNW8xVldHcFJtbDQ0ZWJQMXlDRmFLVnlnZmxYZzNJUVdpTjhWZ3dkN1kxNVJVV3RvUUtoMlNjdXV5S3BpbWdNQmsyMEtQT0YzczA0ZUN5U2drSkp6MkFiRFRibzZhYnAtMUc3cE5HNEYyRDVDeERqNDlUNDFpREc5Nk51ZFZUMUI3RXFzVTRGTEZFX1lWbnNnMzNpaTRoaTRDWHNkd2tXM1Ryc0ZFNzlWUW9WelBWME9taENGa002dWlpaERn?oc=5",
+   "publicado": "2026-11-30T08:16-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
+    "WIN"
    ],
-   "tickers": []
-  },
-  {
-   "titulo": "India’s economy expands 7.9%, making room for a central bank rate hike",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
-   "publicado": "2026-11-30T08:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
+   "tickers": [
+    "B3SA3"
+   ]
   }
  ]
 }
