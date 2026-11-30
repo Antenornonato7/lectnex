@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T12:03-03:00",
+  "atualizado_em": "2026-11-30T12:05-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -91,11 +91,11 @@
     ],
     [
      "11:45",
-     177374.0
+     177417.0
     ],
     [
-     "11:48",
-     177383.0
+     "11:50",
+     177359.0
     ]
    ]
   },
@@ -248,11 +248,11 @@
     ],
     [
      "12:00",
-     5.5285
+     5.5234
     ],
     [
-     "12:03",
-     5.5262
+     "12:05",
+     5.5249
     ]
    ]
   },
@@ -529,6 +529,19 @@
     "tickers": [
      "EMBR3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:00",
+    "titulo": "Fabricantes de trens e concessionárias de ferrovias entram em choque por tarifas de importação",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/11/fabricantes-de-trens-e-concessionarias-de-ferrovias-entram-em-choque-por-tarifas-de-importacao.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1057,6 +1070,17 @@
    "tickers": [
     "EMBR3"
    ]
+  },
+  {
+   "titulo": "Fabricantes de trens e concessionárias de ferrovias entram em choque por tarifas de importação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/11/fabricantes-de-trens-e-concessionarias-de-ferrovias-entram-em-choque-por-tarifas-de-importacao.shtml",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1086,7 +1110,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T12:03-03:00",
+ "atualizado_em": "2026-11-30T12:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1097,10 +1121,20 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Fabricantes de trens e concessionárias de ferrovias entram em choque por tarifas de importação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/11/fabricantes-de-trens-e-concessionarias-de-ferrovias-entram-em-choque-por-tarifas-de-importacao.shtml",
+   "publicado": "2026-11-30T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa sobe com Embraer como suporte e investidor à espera de novidades de Brasília",
    "fonte": "InfoMoney",
@@ -1174,13 +1208,14 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe e volta a acompanhar melhora dos ativos com ‘efeito Trabuco’",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbjVPMUFDQ004cUg3T0dFSE9DYklDdlRCOVA5cmFqWjBVa3AxNGtqVzVEeUN6ZEFOUW1CaUViYi1lcEs4OUtSZktJdjVXaWg4OGlZaGN2TFRJR3hfZDZqLXNSRlFZZnhRLTlyZlY5UDdIQ2ZkTU80bTJwaDk0anFFbXF5b21YLVRXMTByV25Pd2hDMjkzV0dUdWoxeWZmenVPeWxQR0Z0R051Zm1IVVRXYVNRM19BVGxMMTVvWlRwN2lVeVdnWUV5NmlMTXZpTlRzNXROWnhoaWzSAdgBQVVfeXFMUG41TzFBQ0NNOHFIN09HRUhPQ2JJQ3ZUQjlQOXJhalowVWtwMTRralc1RHlDemRBTlFtQmlFYmItZXBLODlLUmZLSXY1V2loODhpWWhjdkxUSUd4X2Q2ai1zUkZRWWZ4US05cmZWOVA3SENmZE1PNG0ycGg5NGpxRW1xeW9tWC1UVzEwclduT3doQzI5M1dHVHVqMXlmZnp1T3lsUEdGdEdOdWZtSFVUV2FTUTNfQVRsTDE1b1pUcDdpVXlXZ1lFeTZpTE12aU5UczV0Tlp4aGls?oc=5",
-   "publicado": "2026-11-30T10:39-03:00",
-   "impacto": "medio",
+   "titulo": "Dólar sobe e vai a R$ 5,56; Ibovespa sobe e tenta manter fôlego após ‘efeito Trabuco’",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeXBHRmgtTmhzd05CcDRpdV9ZQnllb3huUG10RGloMVItWXJPQ2ZtT0ZHamVkYk15LTF4T05Hem1WUFhQSkpqTlZPM1R3N3JHcXZoMWhVaXJRa0ltcHA3cUNTTHZ2a2h3WF83dTRNVHp1OW5fSC03VG1MS1VkakRFT3VEX09ueEhpUFdBN0pSb1A1UEx6aEZIczhRNFAwYVF0NFFkS3VpQ2VIXzRfb3JGeDhjdlN3NG9jcHA2eF9GYmJWbTlwUWFQaEdR0gHPAUFVX3lxTFB0MzZLWGoxUlhpc0VIZ1R0Wi1vdkJoazFYZlp4N3NHdTE1V2JjWnViRW9rR0xvVHY4Nmt4NUplZzhRNl8tWWNaWFR4QjlLOW03QnBZNU43QzhPS1hxZ3EwLS1LbW9YNERZVHRGM0h1QWRpZHY1bktlT1VyTlZTSW43T1NuYkNvRzRnUWU3a051YWRneTNJSE1oXzF6MGV3ZVJoZlFOQ0dTc0F3TEduSXZmbU1LUk1PbkpFZ3NzaXBnQmxEcXR5dFlOMnN6QUVIdw?oc=5",
+   "publicado": "2026-11-30T10:36-03:00",
+   "impacto": "alto",
    "ativos": [
-    "WIN"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
