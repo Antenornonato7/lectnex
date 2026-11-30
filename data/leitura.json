@@ -1,122 +1,135 @@
 {
-  "tipo": "sem-pregao",
-  "data": "2026-11-29",
-  "gerado_em": "2026-11-29T07:50:00-03:00",
-  "titulo": "Domingo de OPEP+ e PMI chinês; Fazenda começa transição para Trabuco",
+  "tipo": "pregao",
+  "data": "2026-11-30",
+  "gerado_em": "2026-11-30T07:55:00-03:00",
+  "titulo": "Caged e transição na Fazenda; juros dos EUA sobem antes do Fed",
   "resumo": [
-    "Domingo sem pregão. No último pregão (sexta, 27), o dólar à vista caiu 4,03%, a R$ 5,5150, e acumulou queda de 7,03% na semana, segundo o InfoMoney; o Ibovespa fechou em leve baixa, mas teve a melhor semana desde o primeiro turno, com o alívio fiscal após a escolha de Trabuco para a Fazenda.",
-    "No sábado, Lula defendeu Trabuco como 'sério e de confiança' e disse que não convidaria Joaquim Levy, segundo o Estadão Conteúdo. A fala reforça o respaldo político ao futuro ministro, ponto que o mercado vinha cobrando e que pesa no DI longo e no WDO.",
-    "A transição na Fazenda deve começar nesta semana: detalhes na segunda (30) e primeiros contatos com Trabuco a partir de terça (1/12), segundo o Times Brasil. Qualquer sinal concreto sobre as novas medidas fiscais tende a mexer primeiro nos juros futuros.",
-    "Hoje a OPEP+ se reúne e deve manter as metas de produção no 1º trimestre de 2027, segundo fontes ouvidas pela Reuters; às 22h30 saem os PMIs oficiais da China (Reuters projeta indústria em 49,4). Os dois mexem com petróleo, minério, Petrobras e Vale na abertura de segunda.",
-    "A semana tem PIB do 3º trimestre na quarta (2/12), depois de o IBC-Br recuar 0,9% no trimestre, e payroll nos EUA na sexta (4/12; consenso de 90 mil vagas, segundo a Reuters), o último grande dado antes do Fed de 8 e 9/12."
+    "Depois de uma semana de alta de 6,13% no Ibovespa e queda de 4% do dólar, a R$ 5,515 na sexta, segundo o InfoMoney, a segunda abre testando se o alívio do efeito Trabuco se sustenta. A equipe da Fazenda alinha a transição hoje e Trabuco encontra Durigan na terça, no almoço da Febraban.",
+    "No exterior, os futuros de Nova York sobem (S&P +0,5%, Nasdaq +1%) com a volta das ações de IA, mas o DXY avança 0,3% e o Treasury de 10 anos sobe cerca de 9 pontos-base. Juros americanos mais altos pesam no DI e limitam o espaço para o real.",
+    "O Fed entrou em período de silêncio até 10/12 e traders esperam alta de 25 pontos-base na reunião de 8 e 9/12, segundo dados do CME citados pelo The National. É esse pano de fundo que deixa o payroll de sexta (consenso de 90 mil vagas) no centro da semana.",
+    "O Caged de outubro sai às 14h30, com projeções de 64,8 mil a 100 mil vagas, depois de 121,3 mil em setembro. Um número fraco reforça a leitura de economia desacelerando antes do PIB do 3º trimestre de quarta, que mexe nos vértices curtos do DI.",
+    "A OPEP+ manteve a produção no 1º trimestre de 2027 e adiou para junho a definição das cotas; o Brent sobe perto de 1,6%, a cerca de US$ 92, segundo a agência Anadolu. O PMI oficial da China veio em 49,4, em linha com o esperado: neutro para minério e Vale."
   ],
   "pontos": [
     {
-      "titulo": "OPEP+ e PMIs da China saem neste domingo",
-      "texto": "Petróleo e minério mexem com Petrobras e Vale, maiores pesos do WIN, e com o real na abertura de segunda."
+      "titulo": "Caged de outubro às 14h30",
+      "texto": "Projeções vão de 64,8 mil a 100 mil vagas; emprego fraco mexe nos vértices curtos do DI e no WIN."
     },
     {
-      "titulo": "Transição na Fazenda começa nesta semana",
-      "texto": "Sinais sobre o plano fiscal de Trabuco tendem a mexer primeiro no DI longo e no WDO."
+      "titulo": "Juros dos EUA sobem antes do Fed",
+      "texto": "Treasury 10 anos +9 pb e DXY +0,3%, com alta do Fed esperada em 9/12: pressão sobre WDO e DI."
     },
     {
-      "titulo": "Rolagem do WDO antes do vencimento de terça",
-      "texto": "Com vencimento em 1/12, a segunda concentra a troca para janeiro e pode distorcer o volume do mini dólar."
+      "titulo": "Transição na Fazenda começa hoje",
+      "texto": "Qualquer sinal sobre o plano fiscal de Trabuco tende a mexer primeiro no DI longo e no WDO."
     }
   ],
+  "termometro": {
+    "win": {
+      "leitura": "neutro",
+      "motivo": "Conflito: S&P futuro +0,51% e Brent em alta ajudam, mas DXY +0,30%, Treasury 10a +9 pb e EWZ parado (−0,06%) após semana de +6% seguram; o sinal quantitativo bearish está distorcido pela rolagem do Brent (o −3,91% é troca de contrato, não queda)."
+    },
+    "wdo": {
+      "leitura": "bullish",
+      "motivo": "DXY +0,30% e Treasury 10 anos +9 pb fortalecem o dólar global; diferente do sinal quantitativo neutro, pesam também a rolagem antes do vencimento de terça e os leilões de linha do BC (US$ 2 bi), que indicam demanda sazonal de fim de ano."
+    }
+  },
   "destaques": [
     {
-      "hora": "dom 22h30",
-      "evento": "PMIs oficiais da China — indústria e serviços (nov)",
-      "por_que": "Reuters projeta indústria em 49,4 (out: 49,3). Atividade chinesa mexe com minério, Vale e o real antes da abertura."
-    },
-    {
-      "hora": "seg 8h25",
+      "hora": "8h25",
       "evento": "Boletim Focus (BCB)",
-      "por_que": "Projeções de IPCA, Selic e câmbio depois da semana do efeito Trabuco; mexe nos vértices do DI."
+      "por_que": "Primeiras projeções de IPCA, Selic e câmbio após a semana do efeito Trabuco; mexe nos vértices do DI."
     },
     {
-      "hora": "seg 22h45",
-      "evento": "PMI industrial RatingDog/S&P Global (nov)",
-      "por_que": "Leitura privada da indústria chinesa; Reuters projeta 51,5 (out: 52,0)."
+      "hora": "10h30",
+      "evento": "Leilões de linha do BC (até US$ 2 bilhões)",
+      "por_que": "Oferta de dólar com compromisso de recompra para atender a demanda sazonal de fim de ano; mexe direto no WDO."
+    },
+    {
+      "hora": "14h30",
+      "evento": "Caged de outubro (MTE)",
+      "por_que": "Consenso de 100 mil vagas (InfoMoney); setembro teve 121,3 mil. Emprego fraco reforça aposta em juros menores no DI curto."
+    },
+    {
+      "hora": "22h45",
+      "evento": "PMI industrial RatingDog/S&P Global da China (nov)",
+      "por_que": "Leitura privada da indústria chinesa (out: 52,0); mexe com minério e Vale na abertura de terça."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 (sex)", "variacao": "+1,60%" },
-    { "ativo": "Nasdaq (sex)", "variacao": "+2,31%" },
-    { "ativo": "Dow Jones (sex)", "variacao": "+1,18%" },
-    { "ativo": "S&P 500 (semana)", "variacao": "+5,6%" }
+    { "ativo": "S&P 500 fut.", "variacao": "+0,51%" },
+    { "ativo": "Nasdaq fut.", "variacao": "+0,98%" },
+    { "ativo": "DXY", "variacao": "+0,30%" },
+    { "ativo": "EWZ (pré)", "variacao": "−0,06%" },
+    { "ativo": "Brent", "variacao": "+1,6%" },
+    { "ativo": "Treasury 10a", "variacao": "+0,09 p.p." }
   ],
   "noticias": [
     {
-      "titulo": "Lula chama Trabuco de 'sério e de confiança' e diz que não convidaria Levy",
-      "fonte": "Estadão Conteúdo",
-      "hora": "21h00 (sáb)",
-      "url": "https://correiodoestado.com.br/politica/2026/11/29/lula-diz-que-nao-convidaria-levy-para-fazenda-e-afirma-que-trabuco-e-serio-e-de-confianca.html",
-      "por_que": "Em live no sábado, Lula lembrou que Levy deixou a Fazenda após 11 meses em 2015; o respaldo público ao futuro ministro responde à principal dúvida do mercado e pode sustentar o alívio no DI longo e no WDO.",
-      "impacto": { "wdo": "baixa", "di": "baixa" }
+      "titulo": "OPEP+ mantém produção no 1º trimestre de 2027 e adia cotas para junho",
+      "fonte": "AFP (via O Tempo)",
+      "hora": "17h24 (dom)",
+      "url": "https://www.otempo.com.br/economia/2026/11/29/opep-adia-decisao-sobre-cotas-de-producao-de-petroleo-entenda",
+      "por_que": "Sem acordo sobre as cotas de 2027, o grupo ganhou tempo e o Brent sobe perto de 1,6% nesta manhã, a cerca de US$ 92, segundo a agência Anadolu; petróleo em alta ajuda Petrobras, peso relevante do WIN.",
+      "impacto": { "win": "alta" }
     },
     {
-      "titulo": "Fazenda deve iniciar transição para Trabuco nesta semana",
-      "fonte": "Times Brasil (CNBC)",
-      "hora": "08h06 (sáb)",
-      "url": "https://timesbrasil.com.br/brasil/ministerio-da-fazenda-deve-iniciar-transicao-para-gestao-de-trabuco-na-proxima-semana/",
-      "por_que": "Coordenada por Rogério Ceron, a transição deve ter detalhes acertados na segunda (30) e primeiros contatos com Trabuco a partir de terça; o almoço da Febraban no mesmo dia pode trazer falas que mexem com os juros futuros.",
-      "impacto": { "di": "neutro", "wdo": "neutro" }
-    },
-    {
-      "titulo": "OPEP+ deve manter metas de produção no 1º trimestre de 2027, dizem fontes",
+      "titulo": "PMI oficial da indústria chinesa sobe a 49,4, mas segue em contração",
       "fonte": "Reuters",
-      "hora": "dom",
-      "url": "https://www.brecorder.com/news/40451250/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist",
-      "por_que": "Segundo pessoas a par das discussões ouvidas pela Reuters, a reunião deste domingo deve manter as cotas, com Iraque e Cazaquistão contestando a revisão de capacidade; surpresa na decisão mexeria no petróleo e na Petrobras, peso relevante do WIN.",
-      "impacto": { "win": "neutro" }
-    },
-    {
-      "titulo": "Payroll e juros são os próximos testes de Wall Street, com Fed em 8 e 9/12",
-      "fonte": "Reuters",
-      "hora": "15h19 (sex)",
-      "url": "https://www.marketscreener.com/news/wall-st-week-ahead-volatile-stock-market-confronts-jobs-data-rate-view-as-next-tests-ce7851d9d189ff2c",
-      "por_que": "O mercado espera 90 mil vagas no payroll de sexta (4/12); um número fora disso mexe nas apostas para o Fed, nos Treasuries e no dólar global, com reflexo direto no WDO e no DI.",
-      "impacto": { "wdo": "neutro", "di": "neutro" }
-    },
-    {
-      "titulo": "Indústria da China deve seguir em contração em novembro, mostra pesquisa",
-      "fonte": "Reuters",
-      "hora": "sex",
-      "url": "https://www.investing.com/news/economic-indicators/chinas-factory-slump-likely-extends-to-november-despite-solid-exports-5053040",
-      "por_que": "Mediana de 49,4 para o PMI oficial que sai hoje às 22h30 (out: 49,3); leitura abaixo disso tende a pesar em minério, Vale e moedas de commodities como o real.",
+      "hora": "03h36",
+      "url": "https://www.brecorder.com/news/40451282/chinas-factory-sector-stays-in-reverse-contracts-for-fourth-time-in-five-months",
+      "por_que": "Em linha com a pesquisa da Reuters, com novos pedidos e exportações em queda pelo segundo mês; sem surpresa, o efeito sobre minério, Vale e o real tende a ser limitado.",
       "impacto": { "win": "neutro", "wdo": "neutro" }
+    },
+    {
+      "titulo": "Futuros de Nova York sobem com recuperação das ações de IA",
+      "fonte": "Forbes",
+      "hora": "07h22",
+      "url": "https://www.forbes.com/sites/siladityaray/2026/11/30/stock-futures-rise-as-ai-shares-extend-recovery-but-nvidia-dips-ahead-of-ceo-congressional-testimony/",
+      "por_que": "Nasdaq futuro perto de +0,8% e S&P +0,45% após a melhor semana do ano; a Nvidia cai cerca de 1% antes do depoimento de Jensen Huang ao Congresso nesta semana. Apetite a risco lá fora tende a favorecer o WIN.",
+      "impacto": { "win": "alta" }
+    },
+    {
+      "titulo": "Fed entra em silêncio com mercado esperando alta de juros em 9/12",
+      "fonte": "The National",
+      "hora": "14h17 (dom)",
+      "url": "https://www.thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening/",
+      "por_que": "Com a inflação preferida do Fed em 3,8% e Waller aberto a meio ponto, traders esperam alta de 25 pb, segundo o CME; juros americanos maiores fortalecem o dólar e pressionam o DI.",
+      "impacto": { "wdo": "alta", "di": "alta" }
+    },
+    {
+      "titulo": "Caged deve mostrar desaceleração do emprego; PIB do 3º tri visto estável",
+      "fonte": "Times Brasil (CNBC)",
+      "hora": "18h00 (dom)",
+      "url": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-estagnado-e-menos-empregos-devem-marcar-a-semana/",
+      "por_que": "A Análise Econômica projeta 64,8 mil vagas no Caged de hoje (set: 121,3 mil) e PIB estável no 3º tri; dados fracos reforçam a aposta em juros menores à frente, o que pesa nos vértices curtos do DI.",
+      "impacto": { "di": "baixa" }
     }
   ],
-  "proximo_pregao": {
-    "data": "2026-11-30",
-    "o_que_esperar": "Segunda abre depois da OPEP+ e dos PMIs da China (domingo) e com o Focus às 8h25; o mercado testa se o alívio da semana do efeito Trabuco se sustenta com o início da transição na Fazenda, e a rolagem do WDO antes do vencimento de terça concentra volume no mini dólar."
-  },
   "fontes": [
     {
-      "titulo": "InfoMoney — Ibovespa anda de lado, mas tem melhor semana desde o primeiro turno; dólar recua 4%",
-      "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/"
+      "titulo": "InfoMoney — Caged, Focus, dívida pública e outros destaques desta segunda-feira",
+      "url": "https://www.infomoney.com.br/mercados/caged-focus-divida-publica-agenda-30112026/"
     },
     {
-      "titulo": "Estadão Conteúdo (via Correio do Estado) — Lula diz que não convidaria Levy para Fazenda e afirma que Trabuco é sério e de confiança",
-      "url": "https://correiodoestado.com.br/politica/2026/11/29/lula-diz-que-nao-convidaria-levy-para-fazenda-e-afirma-que-trabuco-e-serio-e-de-confianca.html"
+      "titulo": "AFP (via O Tempo) — Opep+ adia decisão sobre cotas de produção de petróleo; entenda",
+      "url": "https://www.otempo.com.br/economia/2026/11/29/opep-adia-decisao-sobre-cotas-de-producao-de-petroleo-entenda"
     },
     {
-      "titulo": "Times Brasil — Ministério da Fazenda deve iniciar transição para gestão de Trabuco na próxima semana",
-      "url": "https://timesbrasil.com.br/brasil/ministerio-da-fazenda-deve-iniciar-transicao-para-gestao-de-trabuco-na-proxima-semana/"
+      "titulo": "Reuters (via Business Recorder) — China's factory sector stays in reverse",
+      "url": "https://www.brecorder.com/news/40451282/chinas-factory-sector-stays-in-reverse-contracts-for-fourth-time-in-five-months"
     },
     {
-      "titulo": "Reuters (via Business Recorder) — OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist",
-      "url": "https://www.brecorder.com/news/40451250/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist"
+      "titulo": "The National — US Fed enters quiet period as policymakers see inflation broadening",
+      "url": "https://www.thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening/"
     },
     {
-      "titulo": "Reuters (via Investing.com) — China's factory slump likely extends to November despite solid exports",
-      "url": "https://www.investing.com/news/economic-indicators/chinas-factory-slump-likely-extends-to-november-despite-solid-exports-5053040"
+      "titulo": "Times Brasil — PIB estagnado e menos empregos devem marcar a semana",
+      "url": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-estagnado-e-menos-empregos-devem-marcar-a-semana/"
     },
     {
-      "titulo": "Bora Investir (B3) / Agência Brasil — Atividade econômica tem queda de 0,9% no terceiro trimestre",
-      "url": "https://borainvestir.b3.com.br/noticias/atividade-economica-tem-queda-de-09-no-terceiro-trimestre/"
+      "titulo": "Yahoo Finance — Stock market today, Monday, November 30",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html"
     }
   ]
 }
