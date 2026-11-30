@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-11-30",
-  "atualizado_em": "2026-11-30T16:38-03:00",
+  "atualizado_em": "2026-11-30T17:08-03:00",
   "ibov": {
    "anterior": 176573.34,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     177828.0
+     177834.0
     ],
     [
-     "16:23",
-     177862.0
+     "16:25",
+     177880.0
+    ],
+    [
+     "16:30",
+     177885.0
+    ],
+    [
+     "16:35",
+     177989.0
+    ],
+    [
+     "16:40",
+     178164.0
+    ],
+    [
+     "16:45",
+     178263.0
+    ],
+    [
+     "16:50",
+     178248.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.571
+     5.5716
     ],
     [
-     "16:38",
-     5.5713
+     "16:40",
+     5.5738
+    ],
+    [
+     "16:45",
+     5.5701
+    ],
+    [
+     "16:50",
+     5.5702
+    ],
+    [
+     "16:55",
+     5.5688
+    ],
+    [
+     "17:00",
+     5.5668
+    ],
+    [
+     "17:05",
+     5.5642
+    ],
+    [
+     "17:08",
+     5.5619
     ]
    ]
   },
@@ -1146,6 +1190,32 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.21,
+    "dolar30": 0.04
+   },
+   {
+    "hora": "16:51",
+    "titulo": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:01",
+    "titulo": "Cacau recua 5,56% na bolsa de NY com dólar forte e aumento dos estoques",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQlpOdjFqWXVBYVBZMHJDczZuV1lPbW0yYTJ2WEVNR29LNWVvdHpJTWRMQnotLUxUT0lXd0d5aENsN2N2X1NVdDFkSGZ4TDZ4cUFMQWM5bUZpYWFxSnB0Y1hoSEpDLV90dzlMMUdBeFJfN1AxMmpMYXZLWUVqU3lUb2dnSHZOZ0s5TWZjRTJ3enF1WFBuNnRCTVVWdXBJc0I5NmJXbUo0QQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1829,6 +1899,28 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+   "publicado": "2026-11-30T16:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Cacau recua 5,56% na bolsa de NY com dólar forte e aumento dos estoques",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQlpOdjFqWXVBYVBZMHJDczZuV1lPbW0yYTJ2WEVNR29LNWVvdHpJTWRMQnotLUxUT0lXd0d5aENsN2N2X1NVdDFkSGZ4TDZ4cUFMQWM5bUZpYWFxSnB0Y1hoSEpDLV90dzlMMUdBeFJfN1AxMmpMYXZLWUVqU3lUb2dnSHZOZ0s5TWZjRTJ3enF1WFBuNnRCTVVWdXBJc0I5NmJXbUo0QQ?oc=5",
+   "publicado": "2026-11-30T17:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1858,7 +1950,7 @@
    "em": "2026-11-30T13:03:18+00:00"
   }
  ],
- "atualizado_em": "2026-11-30T16:38-03:00",
+ "atualizado_em": "2026-11-30T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1866,12 +1958,47 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Cacau recua 5,56% na bolsa de NY com dólar forte e aumento dos estoques",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQlpOdjFqWXVBYVBZMHJDczZuV1lPbW0yYTJ2WEVNR29LNWVvdHpJTWRMQnotLUxUT0lXd0d5aENsN2N2X1NVdDFkSGZ4TDZ4cUFMQWM5bUZpYWFxSnB0Y1hoSEpDLV90dzlMMUdBeFJfN1AxMmpMYXZLWUVqU3lUb2dnSHZOZ0s5TWZjRTJ3enF1WFBuNnRCTVVWdXBJc0I5NmJXbUo0QQ?oc=5",
+   "publicado": "2026-11-30T17:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
+   "publicado": "2026-11-30T16:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+   "publicado": "2026-11-30T16:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "What's behind the surge in cybersecurity stocks. Plus, chip names extend their rebound",
    "fonte": "CNBC",
@@ -1904,6 +2031,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa passa dos 178 mil pontos; dólar sobe mais de 1% e vai a R$ 5,58",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ScTFoZTFneXg4WThQM2Q5Q1VoNVBOVkFLZFZQMkh6MlZQeFBxYWdQSjJrTnRlc3dzOHBjWXZPT0hiM29RWGJBdFoxY1p0YTFCVU5VdWNucXVnUE55aUtqX2oyQ053VW5WekdZ?oc=5",
+   "publicado": "2026-11-30T15:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1951,44 +2090,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
-   "publicado": "2026-11-30T13:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Embraer: diretor vê China como mercado promissor e fala em crescimento de 9 vezes no país",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/negocios/embraer-diretor-china-mercado-promissor-crescimento-9-vezes/",
-   "publicado": "2026-11-30T13:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "EMBR3"
-   ]
-  },
-  {
-   "titulo": "China anuncia medidas para controlar exportação de robôs com pernas e com rodas",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/tec/2026/11/china-anuncia-medidas-para-controlar-exportacao-de-robos-com-pernas-e-com-rodas.shtml",
-   "publicado": "2026-11-30T13:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
