@@ -71,9 +71,27 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Consenso segundo a Trading Economics (projeções vão de 3,8% a 4,0%). Inflação europeia mexe nas apostas para o BCE e no dólar global (DXY).",
+   "nota": "Prévia do Eurostat; consenso de 3,9% segundo a Trading Economics (outras pesquisas: 3,8%). Inflação europeia mexe nas apostas para o BCE e no dólar global (DXY).",
    "tipo": "inflacao-zona-euro",
-   "consenso": "3,9%"
+   "consenso": "3,9%",
+   "resultado": "3,7% (núcleo: 2,4%)",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Inflação europeia abaixo do esperado costuma enfraquecer o euro frente ao dólar no primeiro momento, mas reduz a pressão sobre juros globais; para o real, o efeito tende a ser pequeno e passar pelo DXY."
+   }
+  },
+  {
+   "data": "2026-12-01",
+   "hora": "11h30",
+   "pais": "BR",
+   "evento": "Almoço anual da Febraban com Trabuco e Durigan",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Primeiro ato público da transição na Fazenda; sinais sobre o pacote fiscal mexem no DI longo e no WDO.",
+   "tipo": "fala-fazenda"
   },
   {
    "data": "2026-12-01",
@@ -100,10 +118,10 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Demanda por trabalho nos EUA antes do payroll e da reunião do Fed de 9/12.",
+   "nota": "Consenso segundo o Yahoo Finance (a XTB cita 7,43 milhões). Demanda por trabalho nos EUA antes do payroll e da reunião do Fed de 9/12.",
    "tipo": "jolts",
    "anterior": "7,52 milhões",
-   "consenso": "7,5 milhões"
+   "consenso": "7,33 milhões"
   },
   {
    "data": "2026-12-02",
@@ -116,7 +134,7 @@
     "wdo": "volatil",
     "win": "volatil"
    },
-   "nota": "Consenso segundo o InfoMoney; o IBC-Br recuou 0,9% no trimestre. Ritmo da atividade pesa na leitura do Copom de 9/12 e nos vértices do DI.",
+   "nota": "Mediana de 63 projeções em −0,2% (faixa de −0,07% a −0,3%), segundo a TV Sim; seria a primeira queda desde 2021. Ritmo da atividade pesa na leitura do Copom de 9/12 e nos vértices do DI.",
    "tipo": "pib-brasil",
    "anterior": "+0,5% (2º tri, ante 1º tri)",
    "consenso": "−0,2% (ante 2º tri)"

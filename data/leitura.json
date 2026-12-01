@@ -1,135 +1,164 @@
 {
   "tipo": "pregao",
-  "data": "2026-11-30",
-  "gerado_em": "2026-11-30T07:55:00-03:00",
-  "titulo": "Caged e transição na Fazenda; juros dos EUA sobem antes do Fed",
+  "data": "2026-12-01",
+  "gerado_em": "2026-12-01T07:50:00-03:00",
+  "titulo": "Inflação europeia abaixo do previsto; Trabuco na Febraban e PIB amanhã",
   "resumo": [
-    "Depois de uma semana de alta de 6,13% no Ibovespa e queda de 4% do dólar, a R$ 5,515 na sexta, segundo o InfoMoney, a segunda abre testando se o alívio do efeito Trabuco se sustenta. A equipe da Fazenda alinha a transição hoje e Trabuco encontra Durigan na terça, no almoço da Febraban.",
-    "No exterior, os futuros de Nova York sobem (S&P +0,5%, Nasdaq +1%) com a volta das ações de IA, mas o DXY avança 0,3% e o Treasury de 10 anos sobe cerca de 9 pontos-base. Juros americanos mais altos pesam no DI e limitam o espaço para o real.",
-    "O Fed entrou em período de silêncio até 10/12 e traders esperam alta de 25 pontos-base na reunião de 8 e 9/12, segundo dados do CME citados pelo The National. É esse pano de fundo que deixa o payroll de sexta (consenso de 90 mil vagas) no centro da semana.",
-    "O Caged de outubro sai às 14h30, com projeções de 64,8 mil a 100 mil vagas, depois de 121,3 mil em setembro. Um número fraco reforça a leitura de economia desacelerando antes do PIB do 3º trimestre de quarta, que mexe nos vértices curtos do DI.",
-    "A OPEP+ manteve a produção no 1º trimestre de 2027 e adiou para junho a definição das cotas; o Brent sobe perto de 1,6%, a cerca de US$ 92, segundo a agência Anadolu. O PMI oficial da China veio em 49,4, em linha com o esperado: neutro para minério e Vale."
+    "O Ibovespa fechou novembro a 178.348,24 pontos (+1,01% na segunda e +6,21% no mês, segundo a B3), mas o dólar subiu cerca de 1%, a R$ 5,57, segundo o InfoMoney, puxado pela Ptax de fim de mês e pela recomposição de posições depois da maior queda semanal desde 2008. Hoje vence o WDO de dezembro e o contrato de janeiro vira o principal.",
+    "A inflação da zona do euro desacelerou para 3,7% em novembro na prévia, abaixo do consenso (3,8% a 3,9%), e o núcleo caiu a 2,4%. Junto com o DXY em −0,23% e os futuros de Nova York em alta (S&P +0,33%), o exterior começa o dia mais favorável a ativos de risco.",
+    "Trabuco e Durigan vão juntos ao almoço anual da Febraban às 11h30, primeiro ato público da transição na Fazenda. Qualquer sinal sobre o tamanho do ajuste fiscal tende a mexer primeiro no DI longo e no WDO; o mercado ainda espera programa e equipe.",
+    "O Brent caiu quase 19% em novembro, mas o contrato de fevereiro sobe cerca de 1,35% nesta manhã, com ataques a navios no Estreito de Ormuz, segundo a Reuters. A queda de 6,31% que aparece nos sinais automáticos é troca de contrato, não movimento de preço.",
+    "Às 12h saem o ISM industrial (consenso 55,0) e o JOLTS dos EUA, os primeiros dados de atividade antes do payroll de sexta e do Fed de 9/12, quando o mercado espera alta de juros. Amanhã o PIB do 3º trimestre deve mostrar a primeira queda desde 2021 (mediana de −0,2%)."
   ],
   "pontos": [
     {
-      "titulo": "Caged de outubro às 14h30",
-      "texto": "Projeções vão de 64,8 mil a 100 mil vagas; emprego fraco mexe nos vértices curtos do DI e no WIN."
+      "titulo": "Trabuco e Durigan na Febraban às 11h30",
+      "texto": "Primeiro ato público da transição; sinais sobre o ajuste fiscal mexem no DI longo e no WDO."
     },
     {
-      "titulo": "Juros dos EUA sobem antes do Fed",
-      "texto": "Treasury 10 anos +9 pb e DXY +0,3%, com alta do Fed esperada em 9/12: pressão sobre WDO e DI."
+      "titulo": "ISM industrial e JOLTS dos EUA às 12h",
+      "texto": "Atividade e emprego antes do Fed de 9/12: dado forte reforça juros altos e pressiona WDO e DI."
     },
     {
-      "titulo": "Transição na Fazenda começa hoje",
-      "texto": "Qualquer sinal sobre o plano fiscal de Trabuco tende a mexer primeiro no DI longo e no WDO."
+      "titulo": "Vence hoje o WDO de dezembro",
+      "texto": "Contrato de janeiro vira o principal; dólar subiu 1% ontem com a Ptax de fim de mês."
     }
   ],
   "termometro": {
     "win": {
-      "leitura": "neutro",
-      "motivo": "Conflito: S&P futuro +0,51% e Brent em alta ajudam, mas DXY +0,30%, Treasury 10a +9 pb e EWZ parado (−0,06%) após semana de +6% seguram; o sinal quantitativo bearish está distorcido pela rolagem do Brent (o −3,91% é troca de contrato, não queda)."
+      "leitura": "bullish",
+      "motivo": "S&P futuro +0,33%, EWZ +0,81% e DXY −0,23%, com inflação europeia abaixo do esperado; diferente do sinal quantitativo neutro, que está distorcido pela rolagem do Brent (o −6,31% é troca de contrato — o Brent de fevereiro sobe cerca de 1,35%). ISM e JOLTS às 12h são o principal risco."
     },
     "wdo": {
-      "leitura": "bullish",
-      "motivo": "DXY +0,30% e Treasury 10 anos +9 pb fortalecem o dólar global; diferente do sinal quantitativo neutro, pesam também a rolagem antes do vencimento de terça e os leilões de linha do BC (US$ 2 bi), que indicam demanda sazonal de fim de ano."
+      "leitura": "bearish",
+      "motivo": "Em linha com o sinal quantitativo: DXY −0,23%, EWZ +0,81% e S&P futuro +0,33% antes da abertura, depois de o dólar subir 1% ontem por fatores técnicos de fim de mês (Ptax). Dados americanos fortes às 12h podem inverter."
     }
   },
   "destaques": [
     {
-      "hora": "8h25",
-      "evento": "Boletim Focus (BCB)",
-      "por_que": "Primeiras projeções de IPCA, Selic e câmbio após a semana do efeito Trabuco; mexe nos vértices do DI."
+      "hora": "7h",
+      "evento": "Inflação da zona do euro — prévia de nov (saiu: 3,7%)",
+      "por_que": "Veio abaixo do consenso (3,8%–3,9%); alivia o DXY e as apostas de alta do BCE."
     },
     {
-      "hora": "10h30",
-      "evento": "Leilões de linha do BC (até US$ 2 bilhões)",
-      "por_que": "Oferta de dólar com compromisso de recompra para atender a demanda sazonal de fim de ano; mexe direto no WDO."
+      "hora": "11h30",
+      "evento": "Almoço anual da Febraban com Trabuco e Durigan",
+      "por_que": "Primeiro ato público da transição na Fazenda; falas sobre o fiscal mexem no DI longo e no WDO."
     },
     {
-      "hora": "14h30",
-      "evento": "Caged de outubro (MTE)",
-      "por_que": "Consenso de 100 mil vagas (InfoMoney); setembro teve 121,3 mil. Emprego fraco reforça aposta em juros menores no DI curto."
+      "hora": "12h",
+      "evento": "ISM industrial de novembro (EUA)",
+      "por_que": "Consenso de 55,0 (out: 55,5); subíndice de preços pesa nas apostas para o Fed de 9/12."
     },
     {
-      "hora": "22h45",
-      "evento": "PMI industrial RatingDog/S&P Global da China (nov)",
-      "por_que": "Leitura privada da indústria chinesa (out: 52,0); mexe com minério e Vale na abertura de terça."
+      "hora": "12h",
+      "evento": "JOLTS — vagas abertas de outubro (EUA)",
+      "por_que": "Consenso de 7,33 a 7,43 milhões (set: 7,52 mi); mercado de trabalho forte sustenta juros altos lá fora."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 fut.", "variacao": "+0,51%" },
-    { "ativo": "Nasdaq fut.", "variacao": "+0,98%" },
-    { "ativo": "DXY", "variacao": "+0,30%" },
-    { "ativo": "EWZ (pré)", "variacao": "−0,06%" },
-    { "ativo": "Brent", "variacao": "+1,6%" },
-    { "ativo": "Treasury 10a", "variacao": "+0,09 p.p." }
+    {
+      "ativo": "S&P 500 fut.",
+      "variacao": "+0,33%"
+    },
+    {
+      "ativo": "Nasdaq fut.",
+      "variacao": "+0,41%"
+    },
+    {
+      "ativo": "DXY",
+      "variacao": "−0,23%"
+    },
+    {
+      "ativo": "EWZ (pré)",
+      "variacao": "+0,81%"
+    },
+    {
+      "ativo": "Brent (fev)",
+      "variacao": "+1,35%"
+    },
+    {
+      "ativo": "Treasury 10a",
+      "variacao": "−0,01 p.p."
+    }
   ],
   "noticias": [
     {
-      "titulo": "OPEP+ mantém produção no 1º trimestre de 2027 e adia cotas para junho",
-      "fonte": "AFP (via O Tempo)",
-      "hora": "17h24 (dom)",
-      "url": "https://www.otempo.com.br/economia/2026/11/29/opep-adia-decisao-sobre-cotas-de-producao-de-petroleo-entenda",
-      "por_que": "Sem acordo sobre as cotas de 2027, o grupo ganhou tempo e o Brent sobe perto de 1,6% nesta manhã, a cerca de US$ 92, segundo a agência Anadolu; petróleo em alta ajuda Petrobras, peso relevante do WIN.",
-      "impacto": { "win": "alta" }
+      "titulo": "Inflação da zona do euro desacelera a 3,7% em novembro, abaixo do esperado",
+      "fonte": "Eurostat (via SquawkNews)",
+      "hora": "07h00",
+      "url": "https://squawknews.com/news/998991-zone-euro-inflation-ipch-3-7-en-rythme-annuel-en-novembre-consensus-3-9-premi-re-estim",
+      "por_que": "Prévia ficou abaixo do consenso (3,8%–3,9%; out: 4,0%) e o núcleo caiu a 2,4%; menos pressão por alta do BCE tende a enfraquecer o dólar global, o que favorece o real.",
+      "impacto": {
+        "win": "alta",
+        "wdo": "baixa"
+      }
     },
     {
-      "titulo": "PMI oficial da indústria chinesa sobe a 49,4, mas segue em contração",
-      "fonte": "Reuters",
-      "hora": "03h36",
-      "url": "https://www.brecorder.com/news/40451282/chinas-factory-sector-stays-in-reverse-contracts-for-fourth-time-in-five-months",
-      "por_que": "Em linha com a pesquisa da Reuters, com novos pedidos e exportações em queda pelo segundo mês; sem surpresa, o efeito sobre minério, Vale e o real tende a ser limitado.",
-      "impacto": { "win": "neutro", "wdo": "neutro" }
+      "titulo": "Transição na Fazenda: Trabuco e Durigan vão juntos ao almoço da Febraban",
+      "fonte": "CNN Brasil",
+      "hora": "11h17 (seg)",
+      "url": "https://www.cnnbrasil.com.br/blogs/isabel-mega/politica/transicao-para-trabuco-na-fazenda-conta-com-tres-eixos-iniciais/",
+      "por_que": "Segundo a CNN Brasil, Ceron toca o grosso da transição e Durigan trata pessoalmente com Trabuco os temas sensíveis; o almoço de hoje, às 11h30, é a primeira aparição conjunta e qualquer sinal sobre o pacote fiscal mexe no DI longo e no WDO.",
+      "impacto": {
+        "di": "baixa"
+      }
     },
     {
-      "titulo": "Futuros de Nova York sobem com recuperação das ações de IA",
-      "fonte": "Forbes",
-      "hora": "07h22",
-      "url": "https://www.forbes.com/sites/siladityaray/2026/11/30/stock-futures-rise-as-ai-shares-extend-recovery-but-nvidia-dips-ahead-of-ceo-congressional-testimony/",
-      "por_que": "Nasdaq futuro perto de +0,8% e S&P +0,45% após a melhor semana do ano; a Nvidia cai cerca de 1% antes do depoimento de Jensen Huang ao Congresso nesta semana. Apetite a risco lá fora tende a favorecer o WIN.",
-      "impacto": { "win": "alta" }
+      "titulo": "Brent cai quase 19% em novembro com mais exportações do Golfo",
+      "fonte": "The Nation (com Reuters)",
+      "hora": "21h12 (seg)",
+      "url": "https://www.nationthailand.com/news/world/40074120",
+      "por_que": "O contrato de fevereiro fechou a US$ 90,44; nesta manhã sobe cerca de 1,35% com ataques a navios em Ormuz. Segundo fontes ouvidas pela Reuters, o Iraque avaliou deixar a OPEP, o que o governo iraquiano nega. Petróleo mexe com Petrobras, peso relevante do WIN.",
+      "impacto": {
+        "win": "alta"
+      }
     },
     {
-      "titulo": "Fed entra em silêncio com mercado esperando alta de juros em 9/12",
-      "fonte": "The National",
-      "hora": "14h17 (dom)",
-      "url": "https://www.thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening/",
-      "por_que": "Com a inflação preferida do Fed em 3,8% e Waller aberto a meio ponto, traders esperam alta de 25 pb, segundo o CME; juros americanos maiores fortalecem o dólar e pressionam o DI.",
-      "impacto": { "wdo": "alta", "di": "alta" }
+      "titulo": "PIB do 3º trimestre deve ter primeira queda desde 2021",
+      "fonte": "InfoMoney",
+      "hora": "05h00",
+      "url": "https://www.infomoney.com.br/economia/previa-pib-3-trimestre-2026-o-que-esperar/",
+      "por_que": "Projeções vão de −0,07% a −0,3% no trimestre (2º tri: +0,5%), com juros a 13,75%; atividade fraca antes do Copom de 9/12 reforça apostas de juros menores à frente nos vértices curtos do DI.",
+      "impacto": {
+        "di": "baixa"
+      }
     },
     {
-      "titulo": "Caged deve mostrar desaceleração do emprego; PIB do 3º tri visto estável",
-      "fonte": "Times Brasil (CNBC)",
-      "hora": "18h00 (dom)",
-      "url": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-estagnado-e-menos-empregos-devem-marcar-a-semana/",
-      "por_que": "A Análise Econômica projeta 64,8 mil vagas no Caged de hoje (set: 121,3 mil) e PIB estável no 3º tri; dados fracos reforçam a aposta em juros menores à frente, o que pesa nos vértices curtos do DI.",
-      "impacto": { "di": "baixa" }
+      "titulo": "Dólar fecha novembro a R$ 5,57; remessas de fim de ano seguem até o Natal",
+      "fonte": "InfoMoney",
+      "hora": "05h00",
+      "url": "https://www.infomoney.com.br/mercados/apos-alivio-com-trabuco-ate-onde-o-dolar-pode-ir-em-dezembro/",
+      "por_que": "A moeda subiu 2,28% no mês, com a perspectiva de alta do Fed; o período sazonal de remessas ao exterior costuma sustentar a demanda por dólar em dezembro, enquanto o alívio com Trabuco depende de medidas concretas.",
+      "impacto": {
+        "wdo": "alta"
+      }
     }
   ],
   "fontes": [
     {
-      "titulo": "InfoMoney — Caged, Focus, dívida pública e outros destaques desta segunda-feira",
-      "url": "https://www.infomoney.com.br/mercados/caged-focus-divida-publica-agenda-30112026/"
+      "titulo": "Bora Investir (B3) — Ibovespa B3 sobe e fecha novembro com valorização de 6,21%; dólar vai a R$ 5,56",
+      "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-e-fecha-novembro-com-valorizacao-de-621-dolar-vai-a-r-556/"
     },
     {
-      "titulo": "AFP (via O Tempo) — Opep+ adia decisão sobre cotas de produção de petróleo; entenda",
-      "url": "https://www.otempo.com.br/economia/2026/11/29/opep-adia-decisao-sobre-cotas-de-producao-de-petroleo-entenda"
+      "titulo": "InfoMoney — O que explica a alta do dólar em sessão de alta do Ibovespa?",
+      "url": "https://www.infomoney.com.br/mercados/o-que-explica-a-alta-do-dolar-em-sessao-de-alta-do-ibovespa/"
     },
     {
-      "titulo": "Reuters (via Business Recorder) — China's factory sector stays in reverse",
-      "url": "https://www.brecorder.com/news/40451282/chinas-factory-sector-stays-in-reverse-contracts-for-fourth-time-in-five-months"
+      "titulo": "Times Brasil — Trabuco e Durigan vão juntos a almoço anual da Febraban",
+      "url": "https://timesbrasil.com.br/brasil/economia-brasileira/primeiro-ato-da-transicao-na-fazenda-trabuco-e-durigan-vao-juntos-a-almoco-anual-da-febraban/"
     },
     {
-      "titulo": "The National — US Fed enters quiet period as policymakers see inflation broadening",
-      "url": "https://www.thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening/"
+      "titulo": "Yahoo Finance — Stock market today, Tuesday, December 1",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-1-dow-sp-500-nasdaq-nvidia-091513322.html"
     },
     {
-      "titulo": "Times Brasil — PIB estagnado e menos empregos devem marcar a semana",
-      "url": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-estagnado-e-menos-empregos-devem-marcar-a-semana/"
+      "titulo": "Trading Economics — China Manufacturing Growth at 3-Month Low",
+      "url": "https://tradingeconomics.com/china/manufacturing-pmi/news/605734"
     },
     {
-      "titulo": "Yahoo Finance — Stock market today, Monday, November 30",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html"
+      "titulo": "TV Sim Brasil — Por que o PIB deve cair pela primeira vez desde 2021",
+      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/01/por-que-pib-deve-cair-pela-primeira-vez"
     }
   ]
 }
