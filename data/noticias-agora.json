@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T17:08-03:00",
+  "atualizado_em": "2026-12-01T17:38-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     175026.0
+     175023.0
+    ],
+    [
+     "16:55",
+     175003.0
+    ],
+    [
+     "17:00",
+     175010.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.5812
+     5.5821
     ],
     [
-     "17:08",
+     "17:10",
+     5.5799
+    ],
+    [
+     "17:15",
      5.5811
+    ],
+    [
+     "17:20",
+     5.5786
+    ],
+    [
+     "17:25",
+     5.5804
+    ],
+    [
+     "17:30",
+     5.5813
+    ],
+    [
+     "17:35",
+     5.582
+    ],
+    [
+     "17:38",
+     5.5817
     ]
    ]
   },
@@ -1538,8 +1570,23 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.0,
     "dolar30": 0.06
+   },
+   {
+    "hora": "17:00",
+    "titulo": "Bancões sob pressão em 2027: BB inspira preocupação, mas Itaú segue como porto seguro",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU0R0Ym14cVhKR2syVEhGOE1JLS0tTGhTTkk3RzFhUHdIZWtvYkZ1UGtSa1BZX1JyclVoTGhzREhSYnJZcGxuYk1Mdmg3WnBLMU1mSzdsZTN4OXJiMEZoY2VIWUhHZVdiOE9qd292Ym95X0N0a1F1a1V3MjMyN0hMc3dHVVh2bE9GWkMtanBkMVo3TkFUbGJ6OHJFUUdSaHJyMURadVlRZ28wemVNUG1tRl9uUGI3dXR4LU42WFlmX3JMT0gwMFVZTEk0SXFnanfSAdQBQVVfeXFMT25UQlR1LTNwT1haZzhhZ3pzSFNFUDdVSmlNTEUwS3ZmNHp6WGJIOUFnUzItaW42ZDVPcTVHUkVIbVE3dlpGU0Naa3A3X0tTNWJTS3hBaV9iWDhKTHlFaTlwREczZFFlOE5iQm9VMVRWaW0zVTZUdWN3bWRfRGM5TVQ2Z0ZyVkg0RUNwQ0NoN09JYUdRamFjcERObHhabllzQTJlTE1DOU02SlUtZlQza3FNd3RoOEc2WE82Wm9uRndYZkZRcW9rcGM1cEZxdE5YR1EyMGM?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
+    "ibov30": null,
+    "dolar30": -0.01
    },
    {
     "hora": "17:04",
@@ -1555,59 +1602,53 @@
      "PETR4"
     ],
     "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "17:08",
+    "titulo": "Plataformas P-19 e P-26 da Petrobras, desativadas, serão leiloadas dia 7 para reciclagem",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/plataformas-p-19-e-p-26-da-petrobras-desativadas-serao-leiloadas-dia-7-para-reciclagem/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": -0.0
+   },
+   {
+    "hora": "17:15",
+    "titulo": "Dólar fecha em alta com pressão fiscal e fortalecimento global da moeda",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPelZOY0RXNTVaM1Fza1ZoaVFhNVVXWWRKMHo0UUcwTDF4ODRudWZJMVkxUEZOM1ZvQkxjLWtqYUt0MVpUZzY3TFg2M3hheEE5c24xb0FhYnBJWlZvMjgtWUVJLVJ2Y0RqYWFkLUs1d0hsbmJKa1REZFpEVENsME50enhUbTlUcE82LXUyTFZ6MnRtLVBBbzVtSFFGdzZ2SlNTUHpNNS1aM05ZcFE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:19",
+    "titulo": "Dólar à vista fecha em alta, em linha com ambiente externo adverso",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUJRSXpodFlsaENGNGhhX2pldEVjRzBRNkpBQzUxdjM1c3ZmMlg2aG9rOVIycHJDWFdlRGMzdkJMY0JKUXB0Nm1ERlZCMmFQRUJhN29ZXzFwa1cyYlVJMmtQWmh1MmhjRmF1Q25EYkczXzNYY3lfeE5mMkRWVWtydmhSNEpqOXZ3SDBwdkFUbDM3bllyU2Nyck1MSmYyak1TWXN2R25ubTRXci1RZVVfVXlWWDFwS0lNeE5iSVp1ck_SAc8BQVVfeXFMUDhvMU5LbGVSVjB5TTFWYmFNR0sxMmg4bGNsZi01clJ5eC1zT29KTXVkUjdVSlpGbW1BRFpoaWw5QlU4X1hibmlrWURqbHVHTG16NUdadkl2Y2FuclVBWXA3NUlmQ1BIZ0N2a1pxdEN0aU4ycGxERW56S1prSzBSMWNseVk1UjlWRm9scklFZEhfZDlFY2R4cUdCeHIxbVNXak9MVnNab0NRR0l4X0hyV2FZbHNGbTZXX0tvWUFIWmd2RUdxQXU0M3NUb05jZE5J?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Treasury yields inch higher as investors await jobs data",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-01T05:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa acompanha inflação no Brasil e relatório Jolts nos EUA; veja os destaques desta terça-feira (1)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
-   "publicado": "2026-12-01T06:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "A melhor política social é o equilíbrio fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/a-melhor-politica-social-e-o-equilibrio-fiscal.shtml",
-   "publicado": "2026-12-01T06:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Transpetro planeja novo terminal para o agro em MT e estuda apoio à Margem Equatorial",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/transpetro-planeja-novo-terminal-para-o-agro-em-mt-e-estuda-apoio-a-margem-equatorial.shtml",
-   "publicado": "2026-12-01T06:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "EQTL3"
-   ]
-  },
   {
    "titulo": "Trabuco, JOLTS, PMIs e Nvidia: o que movimenta os mercados nesta terça-feira",
    "fonte": "InfoMoney",
@@ -2519,6 +2560,19 @@
    "tickers": []
   },
   {
+   "titulo": "Bancões sob pressão em 2027: BB inspira preocupação, mas Itaú segue como porto seguro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU0R0Ym14cVhKR2syVEhGOE1JLS0tTGhTTkk3RzFhUHdIZWtvYkZ1UGtSa1BZX1JyclVoTGhzREhSYnJZcGxuYk1Mdmg3WnBLMU1mSzdsZTN4OXJiMEZoY2VIWUhHZVdiOE9qd292Ym95X0N0a1F1a1V3MjMyN0hMc3dHVVh2bE9GWkMtanBkMVo3TkFUbGJ6OHJFUUdSaHJyMURadVlRZ28wemVNUG1tRl9uUGI3dXR4LU42WFlmX3JMT0gwMFVZTEk0SXFnanfSAdQBQVVfeXFMT25UQlR1LTNwT1haZzhhZ3pzSFNFUDdVSmlNTEUwS3ZmNHp6WGJIOUFnUzItaW42ZDVPcTVHUkVIbVE3dlpGU0Naa3A3X0tTNWJTS3hBaV9iWDhKTHlFaTlwREczZFFlOE5iQm9VMVRWaW0zVTZUdWN3bWRfRGM5TVQ2Z0ZyVkg0RUNwQ0NoN09JYUdRamFjcERObHhabllzQTJlTE1DOU02SlUtZlQza3FNd3RoOEc2WE82Wm9uRndYZkZRcW9rcGM1cEZxdE5YR1EyMGM?oc=5",
+   "publicado": "2026-12-01T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
    "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
@@ -2531,6 +2585,42 @@
     "BPAC11",
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Plataformas P-19 e P-26 da Petrobras, desativadas, serão leiloadas dia 7 para reciclagem",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/plataformas-p-19-e-p-26-da-petrobras-desativadas-serao-leiloadas-dia-7-para-reciclagem/",
+   "publicado": "2026-12-01T17:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Dólar fecha em alta com pressão fiscal e fortalecimento global da moeda",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPelZOY0RXNTVaM1Fza1ZoaVFhNVVXWWRKMHo0UUcwTDF4ODRudWZJMVkxUEZOM1ZvQkxjLWtqYUt0MVpUZzY3TFg2M3hheEE5c24xb0FhYnBJWlZvMjgtWUVJLVJ2Y0RqYWFkLUs1d0hsbmJKa1REZFpEVENsME50enhUbTlUcE82LXUyTFZ6MnRtLVBBbzVtSFFGdzZ2SlNTUHpNNS1aM05ZcFE?oc=5",
+   "publicado": "2026-12-01T17:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista fecha em alta, em linha com ambiente externo adverso",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUJRSXpodFlsaENGNGhhX2pldEVjRzBRNkpBQzUxdjM1c3ZmMlg2aG9rOVIycHJDWFdlRGMzdkJMY0JKUXB0Nm1ERlZCMmFQRUJhN29ZXzFwa1cyYlVJMmtQWmh1MmhjRmF1Q25EYkczXzNYY3lfeE5mMkRWVWtydmhSNEpqOXZ3SDBwdkFUbDM3bllyU2Nyck1MSmYyak1TWXN2R25ubTRXci1RZVVfVXlWWDFwS0lNeE5iSVp1ck_SAc8BQVVfeXFMUDhvMU5LbGVSVjB5TTFWYmFNR0sxMmg4bGNsZi01clJ5eC1zT29KTXVkUjdVSlpGbW1BRFpoaWw5QlU4X1hibmlrWURqbHVHTG16NUdadkl2Y2FuclVBWXA3NUlmQ1BIZ0N2a1pxdEN0aU4ycGxERW56S1prSzBSMWNseVk1UjlWRm9scklFZEhfZDlFY2R4cUdCeHIxbVNXak9MVnNab0NRR0l4X0hyV2FZbHNGbTZXX0tvWUFIWmd2RUdxQXU0M3NUb05jZE5J?oc=5",
+   "publicado": "2026-12-01T17:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2560,19 +2650,67 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T17:08-03:00",
+ "atualizado_em": "2026-12-01T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar à vista fecha em alta, em linha com ambiente externo adverso",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUJRSXpodFlsaENGNGhhX2pldEVjRzBRNkpBQzUxdjM1c3ZmMlg2aG9rOVIycHJDWFdlRGMzdkJMY0JKUXB0Nm1ERlZCMmFQRUJhN29ZXzFwa1cyYlVJMmtQWmh1MmhjRmF1Q25EYkczXzNYY3lfeE5mMkRWVWtydmhSNEpqOXZ3SDBwdkFUbDM3bllyU2Nyck1MSmYyak1TWXN2R25ubTRXci1RZVVfVXlWWDFwS0lNeE5iSVp1ck_SAc8BQVVfeXFMUDhvMU5LbGVSVjB5TTFWYmFNR0sxMmg4bGNsZi01clJ5eC1zT29KTXVkUjdVSlpGbW1BRFpoaWw5QlU4X1hibmlrWURqbHVHTG16NUdadkl2Y2FuclVBWXA3NUlmQ1BIZ0N2a1pxdEN0aU4ycGxERW56S1prSzBSMWNseVk1UjlWRm9scklFZEhfZDlFY2R4cUdCeHIxbVNXak9MVnNab0NRR0l4X0hyV2FZbHNGbTZXX0tvWUFIWmd2RUdxQXU0M3NUb05jZE5J?oc=5",
+   "publicado": "2026-12-01T17:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em alta com pressão fiscal e fortalecimento global da moeda",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPelZOY0RXNTVaM1Fza1ZoaVFhNVVXWWRKMHo0UUcwTDF4ODRudWZJMVkxUEZOM1ZvQkxjLWtqYUt0MVpUZzY3TFg2M3hheEE5c24xb0FhYnBJWlZvMjgtWUVJLVJ2Y0RqYWFkLUs1d0hsbmJKa1REZFpEVENsME50enhUbTlUcE82LXUyTFZ6MnRtLVBBbzVtSFFGdzZ2SlNTUHpNNS1aM05ZcFE?oc=5",
+   "publicado": "2026-12-01T17:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Preço dos produtos agropecuários cai no atacado, mas ainda tem alta acumulada no ano",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/vaivem/2026/12/preco-dos-produtos-agropecuarios-cai-no-atacado-mas-ainda-tem-alta-acumulada-no-ano.shtml",
+   "publicado": "2026-12-01T17:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Plataformas P-19 e P-26 da Petrobras, desativadas, serão leiloadas dia 7 para reciclagem",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/plataformas-p-19-e-p-26-da-petrobras-desativadas-serao-leiloadas-dia-7-para-reciclagem/",
+   "publicado": "2026-12-01T17:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
    "fonte": "Estadão",
@@ -2602,7 +2740,7 @@
    "titulo": "Ibovespa cai quase 2% e dólar vai a R$ 5,58; mercado repercute falas de Trabuco na Febraban",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMzNvMHAtbGRkWWJVWmg1U0FwT2cyY1p0eHdmSDNqZEVnWFJuWEd1YUlGbGExem5MQ0dSWTRJU2ZhbGEtbEUxOGJlTE5VVW1RWTNxYzVhaDVOZnUzaDA4SHZZS2dfTEFhRmV6TWFyYllFNGQybmpKWDRoLTFPU1ZieW92RjR6ajdOWFFfT2RTRlg4UHhqWXBZblpFdlJmcXotdFdPUVVvSmViZW1vTEJPTmJQTnRXdklrT2ZmeUNjRXl1Qml4VTV0QWgwSjNpTGwtRzM4bVNpY21CVGlZVGfSAeMBQVVfeXFMTWkyVy1DSTJrLUNNdl9lcnNOUXhTNVprQVpacFVVWlVzRmlza094SEVVZUVoeTZEZjJCSjl6QnZEd1lBOG5pa3Yza3FTVWxvc2F0NjJvQWRyWUFiYmJFSmhFMUlKeVRYV2VSUlYxU0VLT19JVUl2eXN0NmJlaXpOdnZvd1NRSURQSkU1TmhCamVlSTlhZVQ5WjNmZEhRU05DRUxRdlVvclNrS085d3RWRUpGOWhKSEt2Sm1zb2dRQ2pIam1xaTI5RVN2VnA3dDJkQnVPSm50MTBlOW12VUxUZ2xKVkU?oc=5",
-   "publicado": "2026-12-01T15:53-03:00",
+   "publicado": "2026-12-01T15:55-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -2622,30 +2760,6 @@
    "tickers": []
   },
   {
-   "titulo": "Vale (VALE3) não trabalha em IPO para Vale Base Metals, diz CEO",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQS2ZKbjQyVE5FallZZkxkemdNMXJEb0pTTW83UTFrOUVKRUxHV1Z5MUJUN3NISno1MlppcElwMEQ3LVdkNzI3Q0pQbFBFcHloaEUtT05jVFpBb3Ywb3h3aURnemNSMDhRdzlOdDdJWDlUZ2wxSGhuckVGTk1CaUJweUtzX3l5UU4yZmtfOWluanpjekFEdUQwUEllejQ?oc=5",
-   "publicado": "2026-12-01T15:37-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
-   "publicado": "2026-12-01T15:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/bradesco-esclarece-que-trabuco-e-formado-em-historia-e-nao-em-filosofia-npr/",
@@ -2657,17 +2771,6 @@
    "tickers": [
     "BBDC4"
    ]
-  },
-  {
-   "titulo": "Ibovespa cai mais de 1% após frustração do mercado com fala de Trabuco",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
-   "publicado": "2026-12-01T15:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
   },
   {
    "titulo": "XP vê Ibovespa aos 205 mil pontos em 2027; confira as ações favoritas",
@@ -2704,30 +2807,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Vale espera que metais básicos cheguem a 45% da geração de caixa no médio e longo prazo",
-   "fonte": "Bloomberg Línea",
-   "url": "https://www.bloomberglinea.com.br/negocios/metais-basicos-devem-representar-quase-metade-da-geracao-de-caixa-da-vale/",
-   "publicado": "2026-12-01T14:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Trabuco defende responsabilidade fiscal e prega parceria com o Congresso e o Judiciário",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/trabuco-fazenda-febraban-responsabilidade-fiscal/",
-   "publicado": "2026-12-01T14:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
