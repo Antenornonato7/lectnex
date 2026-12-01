@@ -640,3 +640,22 @@ html[data-tema="ouro"] .main svg [stroke="var(--dado)"] { stroke: var(--gold2); 
 @media (max-width: 860px) { .d-td .o-lectnex { order: 4; } .lx-faixa em { margin-left: 0; } }
 /* previdência × CDI: resumo por período */
 .pc-k { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 3px; }
+/* Mapa de calor horário × dia (Estatísticas) */
+.hm{border-collapse:separate;border-spacing:3px;min-width:300px}
+.hm th.c{text-align:center}
+.hm td.hm-c{text-align:center;min-width:44px;height:30px;border-radius:4px;font-size:12px;border-bottom:0}
+/* Rebalanceamento */
+.rb .rb-in{width:70px;text-align:right;padding:4px 6px}
+.rb-bar{position:relative;height:8px;background:var(--line);border-radius:4px}
+.rb-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:4px;opacity:.8}
+.rb-bar b{position:absolute;top:-3px;width:2px;height:14px;background:var(--text,#e6edf3);margin-left:-1px}
+/* DARF pronto (IR do mês) */
+.dp{margin-bottom:10px}
+.dp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.dp-c{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.dp-v{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.dp-v b{font-size:16px}
+.dp-cp{min-height:30px;padding:0 10px;font-size:12px}
+@media (max-width: 600px) { .rb .rb-b { display: none; } .dp-g { grid-template-columns: 1fr 1fr; gap: 8px; } .dp-v { flex-wrap: wrap; } .dp-v b { font-size: 15px; } }
+.rb-dm { display: none; margin-top: 2px; }
+@media (max-width: 600px) { .rb .rb-d { display: none; } .rb-dm { display: block; } .rb .rb-in { width: 58px; } }

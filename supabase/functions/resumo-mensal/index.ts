@@ -3,6 +3,10 @@
 // Patrimônio, rentabilidade e IR são calculados no PRO ao abrir (com cotações); o aviso só traz números que dependem das movimentações.
 // "Verify JWT" desligado: a autenticação é o cabeçalho x-lx-cron (comparado por hash SHA-256 com public.pro_cron_segredo).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+// o mesmo cálculo do PRO (pro/calc.js, versão fixada): IR do swing trade e do day trade
+import 'https://raw.githubusercontent.com/Antenornonato7/lectnex/321dc9b8593c6aa98d9d8121efb3c504dd024901/pro/calc.js';
+// deno-lint-ignore no-explicit-any
+const LXCalc = (globalThis as any).LXCalc as { irMensal: (m: unknown[], c: (id: string) => string | null) => { meses: { mes: string; darf: number; vencimento: string }[] }; irDayTrade: (t: { data: string; liq: number }[]) => { mes: string; darf: number; vencimento: string }[] };
 
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const brl = (v: number) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -44,6 +48,43 @@ async function push(app: string, key: string, uid: string, idemTxt: string, titu
         body: JSON.stringify({ app_id: app, target_channel: 'push', include_aliases: { external_id: [uid] }, idempotency_key: idem, headings: { en: titulo, pt: titulo }, contents: { en: corpo, pt: corpo }, url, ttl: 21600 }) });
     return r.ok ? 'enviado' : `OneSignal recusou (${r.status})`;
 }
+// dias úteis bancários entre hoje e uma data (exclusive hoje, inclusive a data); mesmo calendário do vencimento em pro/calc.js
+const FERIADOS_BANCO = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25', '2026-02-16', '2026-02-17', '2026-04-03', '2026-06-04', '2027-02-08', '2027-02-09', '2027-03-26', '2027-05-27']);
+export function diasUteisAte(agora: Date, ate: string) {
+    let n = 0; const b = new Date(agora.getTime() - 3 * 3600e3); b.setUTCHours(12, 0, 0, 0);
+    for (let d = new Date(b.getTime() + 864e5); d.toISOString().slice(0, 10) <= ate; d = new Date(d.getTime() + 864e5)) {
+        const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !FERIADOS_BANCO.has(k.slice(5)) && !FERIADOS_BANCO.has(k)) n++;
+    }
+    return n;
+}
+// lembrete do DARF 6015 (swing + day trade do mês anterior): 5 dias úteis antes do vencimento e no dia do vencimento
+// deno-lint-ignore no-explicit-any
+async function lembreteDarf(sb: any, app: string, key: string) {
+    const agora = new Date(), { mes } = mesFechado(agora), hoje = new Date(agora.getTime() - 3 * 3600e3).toISOString().slice(0, 10), out: string[] = [];
+    const { data: donos } = await sb.from('pro_ativos').select('user_id');
+    const { data: dDt } = await sb.from('pro_trades').select('user_id');
+    for (const uid of [...new Set([...(donos || []), ...(dDt || [])].map((d: { user_id: string }) => d.user_id))]) {
+        const { data: cfg } = await sb.from('pro_config').select('prefs').eq('user_id', uid).maybeSingle();
+        if ((((cfg && cfg.prefs) || {}) as Record<string, unknown>).darfPush === false) { out.push('desligado'); continue; }
+        const [{ data: movs }, { data: ats }, { data: tr }] = await Promise.all([
+            sb.from('pro_movimentacoes').select('ativo_id, data, tipo, quantidade, preco, valor, taxas').eq('user_id', uid),
+            sb.from('pro_ativos').select('id, classe').eq('user_id', uid),
+            sb.from('pro_trades').select('data, direcao, entrada, saida, multiplicador, contratos, custos').eq('user_id', uid)]);
+        const cl = new Map((ats || []).map((a: { id: string; classe: string }) => [a.id, a.classe]));
+        const sw = LXCalc.irMensal(movs || [], (id: string) => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' } as Record<string, string>)[cl.get(id) as string] || null).meses.find((m) => m.mes === mes);
+        const liq = (t: { direcao: string; entrada: number; saida: number; multiplicador: number; contratos: number; custos: number }) => (Number(t.saida) - Number(t.entrada)) * (t.direcao === 'venda' ? -1 : 1) * Number(t.multiplicador) * Number(t.contratos) - (Number(t.custos) || 0);
+        const dt = LXCalc.irDayTrade((tr || []).map((t: { data: string } & Parameters<typeof liq>[0]) => ({ data: t.data, liq: liq(t) }))).find((m) => m.mes === mes);
+        const vSw = sw ? sw.darf : 0, vDt = dt ? dt.darf : 0, total = Math.round((vSw + vDt) * 100) / 100;
+        if (!total) { out.push('sem DARF'); continue; }
+        const venc = (sw && sw.darf ? sw.vencimento : null) || (dt ? dt.vencimento : ''), faltam = diasUteisAte(agora, venc);
+        if (!(faltam === 5 || venc === hoje)) { out.push(`faltam ${faltam} dias úteis`); continue; }
+        const nm = MES[+mes.slice(5) - 1], quando = venc === hoje ? 'vence HOJE' : `vence em ${venc.split('-').reverse().join('/')}`;
+        const partes = [vSw ? `swing trade ${brl(vSw)}` : '', vDt ? `day trade ${brl(vDt)}` : ''].filter(Boolean).join(' + ');
+        out.push(await push(app, key, uid, `darf:${uid}:${mes}:${venc === hoje ? 'dia' : '5d'}`, `Lectnex PRO · DARF de ${nm} ${quando}`, `${brl(total)} (${partes}), código 6015. Estimativa pelos seus lançamentos: confira com as notas antes de pagar.`, 'https://lectnex.com.br/pro/#/ir'));
+    }
+    return Response.json({ darf: out });
+}
+
 // "indicador mudo": dia de pregão, token ativo e nada do TradingView (estado do painel ou sinal) na última 1 h
 // deno-lint-ignore no-explicit-any
 async function vigiaIndicador(sb: any, app: string, key: string) {
@@ -65,6 +106,27 @@ async function vigiaIndicador(sb: any, app: string, key: string) {
     return Response.json({ vigia: out });
 }
 
+// lembrete da declaração anual do IR: dia 16/03 (temporada aberta) e 15/05 (reta final); o prazo exato sai todo ano em instrução da Receita
+export function textoIrpf(agora: Date) {
+    const b = new Date(agora.getTime() - 3 * 3600e3), y = b.getUTCFullYear(), ano = y - 1, final = b.getUTCMonth() + 1 === 5;
+    const titulo = final ? `Lectnex PRO · Reta final do IR ${y}` : `Lectnex PRO · Declaração do IR ${y} aberta`;
+    const corpo = ano >= 2027
+        ? `Bens e Direitos em 31/12/${ano}, rendimentos e renda variável mês a mês já estão montados em Declaração anual. ${final ? 'O prazo costuma terminar no fim de maio: confira a data na Receita.' : 'Entregar cedo adianta a restituição.'}`
+        : `O Lectnex monta a declaração a partir do ano de 2027. Para a de ${ano}, use os informes de rendimentos das corretoras. ${final ? 'O prazo costuma terminar no fim de maio: confira a data na Receita.' : ''}`.trim();
+    return { titulo, corpo, url: 'https://lectnex.com.br/pro/#/ir-anual', chave: `${y}:${final ? 'final' : 'abertura'}` };
+}
+// deno-lint-ignore no-explicit-any
+async function lembreteIrpf(sb: any, app: string, key: string) {
+    const T = textoIrpf(new Date()), out: string[] = [];
+    const { data: donos } = await sb.from('pro_ativos').select('user_id');
+    for (const uid of [...new Set((donos || []).map((d: { user_id: string }) => d.user_id))]) {
+        const { data: cfg } = await sb.from('pro_config').select('prefs').eq('user_id', uid).maybeSingle();
+        if ((((cfg && cfg.prefs) || {}) as Record<string, unknown>).irpfPush === false) { out.push('desligado'); continue; }
+        out.push(await push(app, key, uid as string, `irpf:${uid}:${T.chave}`, T.titulo, T.corpo, T.url));
+    }
+    return Response.json({ irpf: out });
+}
+
 export async function tratar(req: Request): Promise<Response> {
     if (req.method !== 'POST') return new Response('método não permitido', { status: 405 });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -76,6 +138,8 @@ export async function tratar(req: Request): Promise<Response> {
     if (!app || !key) return Response.json({ erro: 'segredos do OneSignal ausentes' }, { status: 500 });
     let corpo: { tipo?: string } = {}; try { corpo = await req.json(); } catch (_) { /* vazio */ }
     if (corpo.tipo === 'indicador') return vigiaIndicador(sb, app, key);
+    if (corpo.tipo === 'darf') return lembreteDarf(sb, app, key);
+    if (corpo.tipo === 'irpf') return lembreteIrpf(sb, app, key);
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
     // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
     const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');

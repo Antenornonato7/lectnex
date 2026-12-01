@@ -12,11 +12,74 @@
         } return out;
     }
     function baixar(nome, conteudo, tipo) {
-        const url = URL.createObjectURL(new Blob([conteudo], { type: tipo })), a = document.createElement('a');
+        const url = URL.createObjectURL(conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: tipo })), a = document.createElement('a');
         a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
     const csv = (cab, linhas) => '﻿' + [cab, ...linhas].map(l => l.map(v => { const s = v == null ? '' : String(v); return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(';')).join('\n');
 
+
+    /* ---------- planilha Excel (.xlsx) sem biblioteca: zip "store" + CRC32, planilhas com strings inline, datas e números formatados ---------- */
+    const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    function zipStore(arqs) {   // arqs: [{nome, txt}]
+        const enc = new TextEncoder(), partes = [], centrais = []; let off = 0;
+        const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+        arqs.forEach(({ nome, txt }) => {
+            const n = enc.encode(nome), d = enc.encode(txt), c = crc32(d);
+            const loc = new Uint8Array([0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)]);
+            partes.push(loc, n, d);
+            centrais.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), n);
+            off += loc.length + n.length + d.length;
+        });
+        const tamC = centrais.reduce((a, b) => a + b.length, 0);
+        const fim = new Uint8Array([0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(arqs.length), ...u16(arqs.length), ...u32(tamC), ...u32(off), ...u16(0)]);
+        return new Blob([...partes, ...centrais, fim], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    const xesc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+    const colL = i => { let s = ''; i++; while (i) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+    const serial = d => (Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(1899, 11, 30)) / 864e5;
+    // colunas: [titulo, tipo('t' texto | 'n' número | 'd' data | 'm' dinheiro | 'b' sim/não), largura]
+    function planilha(cols, linhas) {
+        const cel = (v, tp, r, c) => { const ref = colL(c) + r; if (v == null || v === '') return '';
+            if (tp === 'd' && /^\d{4}-\d{2}-\d{2}/.test(v)) return `<c r="${ref}" s="2"><v>${serial(String(v))}</v></c>`;
+            if ((tp === 'n' || tp === 'm') && isFinite(Number(v))) return `<c r="${ref}" s="${tp === 'm' ? 3 : 4}"><v>${Number(v)}</v></c>`;
+            if (tp === 'b') v = v === true ? 'sim' : v === false ? 'não' : v;
+            return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`; };
+        const cab = `<row r="1">${cols.map(([t], c) => `<c r="${colL(c)}1" t="inlineStr" s="1"><is><t>${xesc(t)}</t></is></c>`).join('')}</row>`;
+        const corpo = linhas.map((l, i) => `<row r="${i + 2}">${l.map((v, c) => cel(v, cols[c][1], i + 2, c)).join('')}</row>`).join('');
+        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+<cols>${cols.map(([, , w], c) => `<col min="${c + 1}" max="${c + 1}" width="${w || 14}" customWidth="1"/>`).join('')}</cols><sheetData>${cab}${corpo}</sheetData>${linhas.length ? `<autoFilter ref="A1:${colL(cols.length - 1)}${linhas.length + 1}"/>` : ''}</worksheet>`;
+    }
+    function xlsx(abas) {   // abas: [{nome, cols, linhas}]
+        const A = abas.map((a, i) => ({ ...a, i: i + 1, nome: a.nome.replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31) }));
+        return zipStore([
+            { nome: '[Content_Types].xml', txt: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${A.map(a => `<Override PartName="/xl/worksheets/sheet${a.i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+            { nome: '_rels/.rels', txt: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+            { nome: 'xl/workbook.xml', txt: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${A.map(a => `<sheet name="${xesc(a.nome)}" sheetId="${a.i}" r:id="rId${a.i}"/>`).join('')}</sheets></workbook>` },
+            { nome: 'xl/_rels/workbook.xml.rels', txt: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${A.map(a => `<Relationship Id="rId${a.i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${a.i}.xml"/>`).join('')}<Relationship Id="rId${A.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+            { nome: 'xl/styles.xml', txt: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0C1A2A"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="165" applyNumberFormat="1"/><xf numFmtId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+            ...A.map(a => ({ nome: `xl/worksheets/sheet${a.i}.xml`, txt: planilha(a.cols, a.linhas) }))]);
+    }
+    async function montarPlanilha(ctx) {
+        const [mv, at, ca, tr] = await Promise.all(['pro_movimentacoes', 'pro_ativos', 'pro_carteiras', 'pro_trades'].map(t => lerTudo(ctx, t)));
+        const A = Object.fromEntries(at.map(x => [x.id, x])), C = Object.fromEntries(ca.map(x => [x.id, x]));
+        const pos = window.LXCalc.posicoes(mv), R = ctx.resumoPat ? ctx.resumoPat() : null, val = {};
+        if (R) R.linhas.forEach(l => { val[l.a.id] = l.val; });
+        const liq = t => (t.saida - t.entrada) * (t.direcao === 'venda' ? -1 : 1) * t.multiplicador * t.contratos - (Number(t.custos) || 0);
+        const PROV = ['dividendo', 'jcp', 'rendimento'];
+        return xlsx([
+            { nome: 'Posições', cols: [['Ativo', 't', 14], ['Nome', 't', 30], ['Classe', 't', 16], ['Moeda', 't', 8], ['Quantidade', 'n', 14], ['Preço médio', 'm', 14], ['Custo', 'm', 16], ['Valor hoje (R$)', 'm', 16]],
+                linhas: [...pos.entries()].filter(([, p]) => p.qtd > 0).map(([id, p]) => { const a = A[id] || {}; return [a.codigo, a.nome, a.classe, a.moeda, p.qtd, p.pm, p.custo, val[id] != null ? Math.round(val[id] * 100) / 100 : null]; }).sort((x, y) => (y[7] || 0) - (x[7] || 0)) },
+            { nome: 'Movimentações', cols: [['Data', 'd', 12], ['Carteira', 't', 16], ['Ativo', 't', 14], ['Classe', 't', 14], ['Tipo', 't', 16], ['Quantidade', 'n', 12], ['Preço', 'm', 12], ['Valor', 'm', 14], ['Taxas', 'm', 10], ['Fator', 'n', 8], ['Observação', 't', 30]],
+                linhas: mv.slice().sort((x, y) => x.data.localeCompare(y.data)).map(x => [x.data, (C[x.carteira_id] || {}).nome, (A[x.ativo_id] || {}).codigo, (A[x.ativo_id] || {}).classe, x.tipo, x.quantidade, x.preco, x.valor, x.taxas, x.fator, x.observacao]) },
+            { nome: 'Proventos', cols: [['Data', 'd', 12], ['Ativo', 't', 14], ['Tipo', 't', 12], ['Valor', 'm', 14]],
+                linhas: mv.filter(x => PROV.includes(x.tipo)).sort((x, y) => x.data.localeCompare(y.data)).map(x => [x.data, (A[x.ativo_id] || {}).codigo, x.tipo, x.valor]) },
+            { nome: 'Ativos', cols: [['Código', 't', 14], ['Nome', 't', 30], ['Classe', 't', 14], ['Moeda', 't', 8], ['Indexador', 't', 10], ['Taxa', 'n', 10], ['Vencimento', 'd', 12], ['CNPJ do fundo', 't', 18]],
+                linhas: at.map(a => [a.codigo, a.nome, a.classe, a.moeda, a.rf_indexador, a.rf_taxa, a.rf_vencimento, a.cnpj_fundo]) },
+            { nome: 'Diário de trades', cols: [['Data', 'd', 12], ['Entrada', 't', 9], ['Saída', 't', 9], ['Ativo', 't', 9], ['Direção', 't', 9], ['Contratos', 'n', 10], ['Preço entrada', 'n', 13], ['Preço saída', 'n', 13], ['Stop', 'n', 10], ['Alvo', 'n', 10], ['Custos', 'm', 10], ['Resultado líquido', 'm', 16], ['Estratégia', 't', 18], ['Regras ok', 'b', 10], ['Nota', 't', 30]],
+                linhas: tr.slice().sort((x, y) => x.data.localeCompare(y.data)).map(x => [x.data, (x.hora_entrada || '').slice(0, 5), (x.hora_saida || '').slice(0, 5), x.ativo, x.direcao, x.contratos, x.entrada, x.saida, x.stop, x.alvo, x.custos, Math.round(liq(x) * 100) / 100, x.estrategia, x.regras_ok, x.nota]) },
+            { nome: 'Carteiras', cols: [['Nome', 't', 24], ['Instituição', 't', 24]], linhas: ca.map(c => [c.nome, c.instituicao]) }]);
+    }
     /* ---------- Backups ---------- */
     MODS.push({
         id: 'backups',
@@ -27,9 +90,9 @@
             <div class="panel"><h2>Exportar <span class="src">${ult ? 'ÚLTIMO: ' + ctx.dBR(ult) : 'NUNCA EXPORTADO'}</span></h2>
                 <p>Baixa um arquivo com <b>tudo</b>: carteiras, ativos, movimentações, diário operacional e preferências (favoritos, regras de risco, alertas). Guarde em lugar seguro: o arquivo tem os seus valores.</p>
                 <button class="btn btn-gold" id="bk-json" type="button">Baixar backup completo (.json)</button>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost" id="bk-csv-mov" type="button">Movimentações (.csv)</button><button class="btn btn-ghost" id="bk-csv-tr" type="button">Diário (.csv)</button></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost" id="bk-xlsx" type="button">Planilha completa (.xlsx)</button><button class="btn btn-ghost" id="bk-csv-mov" type="button">Movimentações (.csv)</button><button class="btn btn-ghost" id="bk-csv-tr" type="button">Diário (.csv)</button></div>
                 <div id="bk-msg" style="margin-top:10px"></div>
-                <p class="small muted" style="margin:10px 0 0">O CSV abre no Excel e no Google Planilhas (separador ponto e vírgula). O banco já guarda o histórico de alterações; este arquivo é a sua cópia fora dele.</p></div>
+                <p class="small muted" style="margin:10px 0 0">A planilha .xlsx traz 6 abas (Posições, Movimentações, Proventos, Ativos, Diário de trades e Carteiras) com datas e valores já formatados. O CSV abre no Excel e no Google Planilhas (separador ponto e vírgula). O banco já guarda o histórico de alterações; este arquivo é a sua cópia fora dele.</p></div>
             <div class="panel"><h2>Restaurar</h2>
                 <p>Escolha um backup .json do Lectnex PRO. Primeiro aparece uma prévia; nada é gravado antes de você confirmar. A restauração <b>só adiciona o que falta</b> (o que já existe com o mesmo identificador fica como está).</p>
                 <input id="bk-file" type="file" accept="application/json,.json" style="margin-top:6px">
@@ -48,6 +111,11 @@
                     ctx.PREFS.ultimoBackup = hoje; ctx.salvarPrefs(); if (ctx.contarAlertas) ctx.contarAlertas();
                     msg(`<div class="note">Backup baixado: ${TABELAS.map(([t, n]) => `${tabelas[t].length} ${n.toLowerCase()}`).join(' · ')}.</div>`);
                 } catch (e) { msg(`<div class="alert">${ctx.esc(e.message)}</div>`); }
+            };
+            $('bk-xlsx').onclick = async () => {
+                try { msg('<p class="muted small">Montando a planilha…</p>'); const b = await montarPlanilha(ctx); baixar(`lectnex-pro-${hoje}.xlsx`, b, b.type);
+                    ctx.PREFS.ultimoBackup = hoje; ctx.salvarPrefs(); msg('<div class="note">Planilha baixada: abre no Excel, no Numbers e no Google Planilhas.</div>'); }
+                catch (e) { msg(`<div class="alert">${ctx.esc(e.message)}</div>`); }
             };
             $('bk-csv-mov').onclick = async () => {
                 const [m, a, c] = await Promise.all([lerTudo(ctx, 'pro_movimentacoes'), lerTudo(ctx, 'pro_ativos'), lerTudo(ctx, 'pro_carteiras')]);

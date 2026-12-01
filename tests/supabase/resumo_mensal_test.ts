@@ -1,6 +1,6 @@
 // Uso: deno test tests/supabase/resumo_mensal_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { mesFechado, montarTexto, diaDePregao } = await import('../../supabase/functions/resumo-mensal/index.ts');
+const { mesFechado, montarTexto, diaDePregao, diasUteisAte, textoIrpf } = await import('../../supabase/functions/resumo-mensal/index.ts');
 function assertEquals(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); }
 Deno.test('mês fechado no horário de Brasília', () => {
     assertEquals(mesFechado(new Date('2026-12-01T12:07:00Z')), { mes: '2026-11', prox: '2026-12' });
@@ -21,4 +21,18 @@ Deno.test('dia de pregão', () => {
     assertEquals(diaDePregao(new Date('2026-12-05T13:07:00Z')), false);   // sábado
     assertEquals(diaDePregao(new Date('2026-12-25T13:07:00Z')), false);   // Natal
     assertEquals(diaDePregao(new Date('2027-02-08T13:07:00Z')), false);   // Carnaval
+});
+Deno.test('dias úteis até o vencimento do DARF', () => {
+    assertEquals(diasUteisAte(new Date('2026-12-23T12:00:00Z'), '2026-12-31'), 5);   // 24, 28, 29, 30, 31 (25 Natal, 26–27 fim de semana)
+    assertEquals(diasUteisAte(new Date('2026-12-21T12:00:00Z'), '2026-12-30'), 6);   // 22, 23, 24, 28, 29, 30
+});
+
+Deno.test('lembrete do IR: março abre, maio é reta final, antes de 2028 aponta os informes', () => {
+    const m27 = textoIrpf(new Date('2027-03-16T12:07:00Z'));
+    assertEquals(m27.titulo, 'Lectnex PRO · Declaração do IR 2027 aberta');
+    assertEquals(m27.corpo.includes('a partir do ano de 2027'), true);
+    const m28 = textoIrpf(new Date('2028-05-15T12:07:00Z'));
+    assertEquals(m28.titulo, 'Lectnex PRO · Reta final do IR 2028');
+    assertEquals(m28.corpo.includes('31/12/2027'), true);
+    assertEquals(m28.chave, '2028:final');
 });
