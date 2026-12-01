@@ -57,3 +57,85 @@
         }
     });
 })();
+/* Lectnex PRO · Declaração anual (IRPF): Bens e Direitos em 31/12, rendimentos e renda variável mês a mês, a partir das movimentações.
+   Valores pelo CUSTO de aquisição (como a Receita pede), não pelo valor de mercado. Apoio para preencher o programa; confira sempre. */
+(function () {
+    'use strict';
+    const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
+    // grupo e código da ficha Bens e Direitos (tabela vigente desde a declaração de 2024)
+    const COD = { acao: ['03', '01', 'Ações'], acao_us: ['03', '01', 'Ações (exterior)'], fii: ['07', '03', 'Fundo de Investimento Imobiliário (FII)'], etf: ['07', '09', 'Fundo de índice (ETF)'],
+        etf_us: ['07', '09', 'Fundo de índice no exterior (ETF) — confira o código'], reit: ['07', '99', 'REIT no exterior — confira o código'], bdr: ['04', '04', 'BDR / ativo negociado em bolsa no Brasil'],
+        tesouro: ['04', '02', 'Título público (Tesouro Direto)'], cdb: ['04', '02', 'Título privado sujeito a IR (CDB/RDB)'], lc: ['04', '02', 'Título privado sujeito a IR (LC)'],
+        debenture: ['04', '02', 'Debênture (incentivada isenta: 04-03)'], lci_lca: ['04', '03', 'Título isento (LCI/LCA)'], cri_cra: ['04', '03', 'Título isento (CRI/CRA)'], previdencia: ['99', '06', 'VGBL (PGBL vai em Pagamentos Efetuados)'],
+        cripto: ['08', '01', 'Criptoativo — 01 Bitcoin, 02 outras, 03 stablecoins'] };
+    const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    MODS.push({
+        id: 'ir-anual',
+        html(ctx) {
+            const { DB, esc, brl, num } = ctx, C = window.LXCalc;
+            const h = ctx.hoje(), padrao = +h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1, ano = ctx.cache.irAno || padrao;
+            const anos = [...new Set(DB.movs.map(m => +m.data.slice(0, 4)))].concat(padrao).sort((a, b) => b - a).filter((v, i, a) => a.indexOf(v) === i);
+            const at = id => DB.ativos.find(a => a.id === id) || {};
+            // dólar do mês de cada movimento (histórico mensal do Yahoo, se já carregado) para o custo em reais dos ativos dos EUA
+            const fxH = (DB.hist && DB.hist.px && DB.hist.px['BRL=X']) || {}, fxAtual = ctx.usdbrl();
+            let fxAprox = false;
+            const fxMes = d => { const k = d.slice(0, 7); if (fxH[k]) return fxH[k]; fxAprox = true; return fxAtual || 0; };
+            const brlMovs = ate => DB.movs.filter(m => m.data <= ate).map(m => at(m.ativo_id).moeda === 'USD' ? Object.assign({}, m, { preco: Number(m.preco || 0) * fxMes(m.data), valor: Number(m.valor || 0) * fxMes(m.data), taxas: Number(m.taxas || 0) * fxMes(m.data) }) : m);
+            const P1 = C.posicoes(brlMovs(`${ano}-12-31`)), P0 = C.posicoes(brlMovs(`${ano - 1}-12-31`));
+            const carteiraDe = id => { const p = P1.get(id) || P0.get(id); if (!p) return ''; const ids = Object.entries(p.porCarteira || {}).filter(([, q]) => q > 0).map(([c]) => c); return ids.map(c => (DB.carteiras.find(x => x.id === c) || {}).instituicao || (DB.carteiras.find(x => x.id === c) || {}).nome).filter(Boolean).join(', '); };
+            const ids = [...new Set([...P1.keys(), ...P0.keys()])].filter(id => ((P1.get(id) || {}).qtd > 0) || ((P0.get(id) || {}).qtd > 0));
+            const linhas = ids.map(id => { const a = at(id), p1 = P1.get(id) || { qtd: 0, custo: 0 }, p0 = P0.get(id) || { qtd: 0, custo: 0 }, cd = COD[a.classe] || ['99', '99', 'Outros — confira'];
+                const qt = p1.qtd > 0 ? p1.qtd : p0.qtd, unid = ['acao', 'acao_us', 'bdr'].includes(a.classe) ? 'ações' : ['fii', 'etf', 'etf_us', 'reit', 'previdencia'].includes(a.classe) ? 'cotas' : 'título(s)';
+                const disc = `${['cdb', 'lc', 'lci_lca', 'cri_cra', 'debenture', 'previdencia'].includes(a.classe) ? '' : num(qt, qt % 1 ? 4 : 0) + ' ' + unid + ' de '}${a.codigo}${a.nome && a.nome !== a.codigo ? ' (' + a.nome + ')' : ''}${a.rf_emissor ? ', emissor ' + a.rf_emissor : ''}${a.rf_vencimento ? ', vencimento ' + ctx.dBR(a.rf_vencimento) : ''}${carteiraDe(id) ? ', custódia em ' + carteiraDe(id) : ''}${p1.qtd > 0 && p1.qtd && ['acao', 'acao_us', 'bdr', 'fii', 'etf', 'etf_us', 'reit'].includes(a.classe) ? ', preço médio R$ ' + num(p1.custo / p1.qtd, 2) : ''}${a.moeda === 'USD' ? '. Ativo no exterior (EUA), custo convertido pelo dólar da data da compra' : ''}.`;
+                return { a, cd, disc, v0: p0.qtd > 0 ? p0.custo : 0, v1: p1.qtd > 0 ? p1.custo : 0 }; })
+                .sort((x, y) => (x.cd[0] + x.cd[1] + x.a.codigo).localeCompare(y.cd[0] + y.cd[1] + y.a.codigo));
+            // rendimentos do ano
+            const doAno = DB.movs.filter(m => m.data.startsWith(String(ano)));
+            const soma = (tipos, cl) => doAno.filter(m => tipos.includes(m.tipo) && (!cl || cl.includes(at(m.ativo_id).classe))).reduce((x, m) => x + Number(m.valor || 0) * (at(m.ativo_id).moeda === 'USD' ? fxMes(m.data) : 1), 0);
+            const divBR = soma(['dividendo'], ['acao', 'bdr', 'etf']), rendFii = soma(['rendimento'], ['fii']), jcp = soma(['jcp']), provUS = soma(['dividendo', 'rendimento'], ['acao_us', 'etf_us', 'reit']);
+            const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses.filter(m => m.mes.startsWith(String(ano)));
+            const isento = SW.reduce((x, m) => x + (m.lucroIsento || 0), 0);
+            const tot = k => linhas.reduce((x, l) => x + l[k], 0);
+            const cab = `<div class="page-h"><h1>Wealth Management<span class="dot">·</span><em>Declaração anual</em></h1></div>`;
+            return cab + `
+            <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">IRPF ${ano + 1} · ano-calendário ${ano}</h2>
+                <div class="seg">${anos.slice(0, 5).map(y => `<button type="button" data-irano="${y}" class="${y === ano ? 'on' : ''}">${y}</button>`).join('')}</div></div>
+                <p class="small muted" style="margin:6px 0 0">Valores pelo <b>custo de aquisição</b> (o que a Receita pede em Bens e Direitos), somando todas as carteiras. Copie a discriminação e confira com os informes de rendimentos das instituições antes de enviar.</p></div>
+            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Bens e Direitos <span class="src">${linhas.length} ITENS</span></h2>
+                <table><thead><tr><th>Grupo · código</th><th>Discriminação</th><th class="r">31/12/${ano - 1}</th><th class="r">31/12/${ano}</th><th></th></tr></thead><tbody>
+                ${linhas.map((l, i) => `<tr><td class="num small"><b>${l.cd[0]} · ${l.cd[1]}</b><div class="muted">${esc(l.cd[2])}</div></td><td class="small" style="min-width:260px">${esc(l.disc)}</td><td class="r num pv">${brl(l.v0)}</td><td class="r num pv">${brl(l.v1)}</td><td><button class="btn" type="button" data-copia="${i}" style="padding:4px 8px">Copiar</button></td></tr>`).join('')}
+                <tr><td></td><td class="small"><b>Total</b></td><td class="r num pv"><b>${brl(tot('v0'))}</b></td><td class="r num pv"><b>${brl(tot('v1'))}</b></td><td></td></tr></tbody></table>
+                ${fxAprox ? '<p class="small gold" style="margin:6px 0 0">Ativos dos EUA: parte das compras foi convertida pelo dólar de hoje (o histórico mensal ainda não carregou). Abra Patrimônio uma vez e volte aqui, ou use a cotação PTAX de venda da data de cada compra.</p>' : ''}</div>
+            <div class="grid g2" style="margin-top:14px;align-items:start">
+                <div class="panel"><h2>Rendimentos do ano</h2><table><tbody>
+                    <tr><td>Dividendos de ações (Brasil)<div class="small muted">Rendimentos isentos · lucros e dividendos</div></td><td class="r num pv">${brl(divBR)}</td></tr>
+                    <tr><td>Rendimentos de FII<div class="small muted">Rendimentos isentos (confira o código na ficha)</div></td><td class="r num pv">${brl(rendFii)}</td></tr>
+                    <tr><td>Lucro isento em vendas de ações (até R$ 20 mil/mês)<div class="small muted">Rendimentos isentos</div></td><td class="r num pv">${brl(isento)}</td></tr>
+                    <tr><td>Juros sobre capital próprio (JCP)<div class="small muted">Tributação exclusiva/definitiva (já retido)</div></td><td class="r num pv">${brl(jcp)}</td></tr>
+                    <tr><td>Dividendos e rendimentos dos EUA<div class="small muted">Aplicações no exterior (Lei 14.754/2023): apuração anual, ficha própria</div></td><td class="r num pv">${brl(provUS)}</td></tr>
+                </tbody></table><p class="small muted" style="margin:8px 0 0">Valores como você lançou (proventos já líquidos de IR quando for o caso). Renda fixa e previdência: use o informe de rendimentos do banco ou da seguradora.</p></div>
+                <div class="panel" style="overflow-x:auto"><h2>Renda variável · mês a mês</h2><div id="ira-rv"><p class="small muted">Calculando…</p></div></div>
+            </div>`;
+        },
+        async ligar(ctx) {
+            document.querySelectorAll('[data-irano]').forEach(b => b.onclick = () => { ctx.cache.irAno = +b.dataset.irano; ctx.render(); });
+            document.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => {
+                const td = b.closest('tr').children[1]; try { await navigator.clipboard.writeText(td.innerText.trim()); b.textContent = 'Copiado'; } catch (_) { b.textContent = 'Selecione'; } setTimeout(() => { b.textContent = 'Copiar'; }, 1500);
+            });
+            const box = ctx.$('ira-rv'); if (!box) return;
+            const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1);
+            const at = id => DB.ativos.find(a => a.id === id) || {};
+            const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses;
+            let DT = []; try { if (window.LXPRO_TRADER) DT = C.irDayTrade(await window.LXPRO_TRADER.trades(ctx)); } catch (_) { }
+            if (!ctx.$('ira-rv')) return;
+            const linhas = MES.map((nm, i) => { const k = `${ano}-${String(i + 1).padStart(2, '0')}`, s = SW.find(m => m.mes === k) || {}, d = DT.find(m => m.mes === k) || {};
+                const comum = (s.isento ? 0 : (s.lucroAcoes || 0)) + (s.lucroEtf || 0);
+                return { nm, comum, dt: d.resultado || 0, fii: s.lucroFii || 0, irrf: (s.irrf || 0) + (d.irrf || 0), darf: (s.darf || 0) + (d.darf || 0) }; });
+            const t = k => linhas.reduce((x, l) => x + l[k], 0);
+            box.innerHTML = `<table><thead><tr><th>Mês</th><th class="r">Operações comuns</th><th class="r">Day trade</th><th class="r">FII</th><th class="r">IRRF</th><th class="r">DARF</th></tr></thead><tbody>
+                ${linhas.map(l => `<tr><td>${l.nm}</td><td class="r num pv ${cls(l.comum)}">${l.comum ? brl(l.comum) : '—'}</td><td class="r num pv ${cls(l.dt)}">${l.dt ? brl(l.dt) : '—'}</td><td class="r num pv ${cls(l.fii)}">${l.fii ? brl(l.fii) : '—'}</td><td class="r num pv">${l.irrf ? brl(l.irrf) : '—'}</td><td class="r num pv">${l.darf ? brl(l.darf) : '—'}</td></tr>`).join('')}
+                <tr><td><b>Total</b></td><td class="r num pv"><b>${brl(t('comum'))}</b></td><td class="r num pv"><b>${brl(t('dt'))}</b></td><td class="r num pv"><b>${brl(t('fii'))}</b></td><td class="r num pv"><b>${brl(t('irrf'))}</b></td><td class="r num pv"><b>${brl(t('darf'))}</b></td></tr></tbody></table>
+                <p class="small muted" style="margin:8px 0 0">Para a ficha Renda Variável (operações comuns e day trade, mês a mês, e a de FII). Operações comuns: ações dos meses com vendas acima de R$ 20 mil, mais ETFs e BDRs. Day trade vem do Diário de trades. Os prejuízos acumulados o programa da Receita calcula sozinho a partir desses resultados.</p>`;
+        }
+    });
+})();
