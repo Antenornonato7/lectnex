@@ -2284,8 +2284,48 @@
    "surpresa": "abaixo",
    "win": 0.048,
    "wdo": 0.077
+  },
+  {
+   "id": "2026-12-01|07h|inflacao-zona-euro",
+   "data": "2026-12-01",
+   "hora": "07h",
+   "tipo": "inflacao-zona-euro",
+   "evento": "Inflação ao consumidor da zona do euro — prévia (nov, Eurostat)",
+   "pais": "EU",
+   "resultado": "3,7% (núcleo: 2,4%)",
+   "consenso": "3,9%",
+   "surpresa": "abaixo",
+   "win": 0.242,
+   "win_abertura": true,
+   "wdo": 0.07
+  },
+  {
+   "id": "2026-12-01|12h|ism-industrial",
+   "data": "2026-12-01",
+   "hora": "12h",
+   "tipo": "ism-industrial",
+   "evento": "ISM industrial (nov)",
+   "pais": "US",
+   "resultado": "55,4 (preços: 70,2)",
+   "consenso": "55,0",
+   "surpresa": null,
+   "win": -0.354,
+   "wdo": 0.04
+  },
+  {
+   "id": "2026-12-01|12h|jolts",
+   "data": "2026-12-01",
+   "hora": "12h",
+   "tipo": "jolts",
+   "evento": "JOLTS — vagas abertas (out, BLS)",
+   "pais": "US",
+   "resultado": "7,74 milhões (set revisado: 7,53 milhões)",
+   "consenso": "7,33 milhões",
+   "surpresa": "acima",
+   "win": -0.354,
+   "wdo": 0.04
   }
  ],
- "atualizado_em": "2026-11-30T19:50:25-03:00",
+ "atualizado_em": "2026-12-01T12:50:36-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
