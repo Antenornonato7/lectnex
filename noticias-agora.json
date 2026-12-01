@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T11:25-03:00",
+  "atualizado_em": "2026-12-01T11:28-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "11:10",
-     177389.0
+     177437.0
+    ],
+    [
+     "11:13",
+     177409.0
     ]
    ]
   },
@@ -188,7 +192,11 @@
     ],
     [
      "11:25",
-     5.5829
+     5.5871
+    ],
+    [
+     "11:28",
+     5.5866
     ]
    ]
   },
@@ -492,7 +500,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.49,
+    "ibov30": -0.47,
     "dolar30": 0.2
    },
    {
@@ -507,7 +515,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.45,
+    "ibov30": -0.42,
     "dolar30": 0.18
    },
    {
@@ -520,7 +528,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.45,
+    "ibov30": -0.42,
     "dolar30": 0.18
    },
    {
@@ -535,7 +543,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": null,
+    "ibov30": -0.44,
     "dolar30": 0.28
    },
    {
@@ -572,6 +580,22 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "11:20",
+    "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
     ],
     "tickers": [
      "VALE3"
@@ -1312,6 +1336,20 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
+   "publicado": "2026-12-01T11:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   }
  ],
  "enviadas": [
@@ -1334,9 +1372,14 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVkM5dFZJd1BmbXpkSDIxYmZaV0xJbkVtaDcwMFl1TFJTTU5NN21ZR252aDYwTm5QN3JzX2FGVzBid09TUFlyYzdPVWd3N1dxNWlVRk1sYzM4QnVZSXRJajJZN09qT3B2b3Vyem56S21YX0h6TC1PNTY5Q0FYcHExRW1zT002U1hLVDlfOVRyRzFsSGN1d210UmVBQjBheE1NeVlsRC0tNGx6c3c1X1ZjZUJLQ1B5VmFkVURrakZnRdIBxAFBVV95cUxPdzB5VkdneWd6TC1NWFlWTDZ3VGlwb1Q3MzlLb1VOaWktRHFkaTNodVJzeVo5bWNCVG5KNi1JMXZJSWpSbno0SnRtcXFEVjdaNlF6RF85eFZRQzdrbURxamRkWDlHaHpwNzVsN2RhQmw3MU1MeHN0XzF3cTRPMEN1aV90TU1XVDRfSTZhVmxuRXVTTnBMd1pOWXcybnh4bWJYMndmQWZ0QVhENFFzcVFaMElvOV9BNGRTNFAyY1Nldlc4VmpM?oc=5",
    "titulo": "Ibovespa Futuro sobe com atenção voltada para evento com Durigan, Trabuco e Galípolo",
    "em": "2026-12-01T12:20:30+00:00"
+  },
+  {
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
+   "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
+   "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T11:25-03:00",
+ "atualizado_em": "2026-12-01T11:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1362,6 +1405,20 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
+   "publicado": "2026-12-01T11:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   },
   {
    "titulo": "North Korea’s Kim Jong Un holds talks with China’s Xi in historic state visit",
@@ -1507,20 +1564,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "BB troca Alupar (ALUP11) e Caixa Seguridade (CXSE3) para encarar dezembro; veja as mudanças",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZXVaWHB2cWEyUk04SUEwU1dEdEY5aloteHBhWUxTNFo0Nnl1M1Q1UV9lNGI4N0VfWUotWFBDV3ZNYWk1cXZFdlZNTGEtUXE4bnBvenA1eXREZlc5WXhTUW9qN08yR1M5UXhNS3dKSERrYnNPZHpkbUQxN3VLVWF2TWJYUEpxVkZ0ZWw0R2ppTXFGeXJMdzFKS2lrYWxkMFNwR211SVBKbnI?oc=5",
-   "publicado": "2026-12-01T10:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "ALUP11",
-    "CXSE3"
-   ]
   },
   {
    "titulo": "‘Efeito Trabuco’: dólar tomba 4% e fecha em R$ 5,51; Ibovespa cai com pressão de Vale e Petrobras",
