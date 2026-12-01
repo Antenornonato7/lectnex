@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T12:23-03:00",
+  "atualizado_em": "2026-12-01T12:25-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -107,11 +107,11 @@
     ],
     [
      "12:05",
-     177092.0
+     176831.0
     ],
     [
-     "12:08",
-     176997.0
+     "12:10",
+     176911.0
     ]
    ]
   },
@@ -280,11 +280,11 @@
     ],
     [
      "12:20",
-     5.562
+     5.5679
     ],
     [
-     "12:23",
-     5.5618
+     "12:25",
+     5.5686
     ]
    ]
   },
@@ -729,7 +729,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.01,
+    "ibov30": -0.14,
     "dolar30": -0.18
    },
    {
@@ -743,7 +743,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.35
    },
    {
     "hora": "12:08",
@@ -1623,7 +1623,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T12:23-03:00",
+ "atualizado_em": "2026-12-01T12:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1638,6 +1638,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "China restricts exports of humanoid robots — and underlying tech",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
+   "publicado": "2026-12-01T12:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
    "fonte": "Estadão",
@@ -1728,7 +1740,7 @@
   {
    "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcjJuLTZRTDlXSS1TdmZIak14amZBbE54UG00clBaTENBVmk4Si1LZ3R4Y0Nkd1hfZ0pTMGJDcmV2N20wSl9fZWZJN3FPbGttRjgyR1RzYXJhMEtmUGJUTVkybzZ4UXc1NjR6WjBOTUZwRFFLQnU3enJRbUc0OWItdWdJS2t0SVY5eWVuS3hjZ2J6U2xoNElOVGdHeTRIYXdfSS1SakJ3Ul8zc0JLYllsS3hHV3FoY1ZKVFpwOW9zcUt2NHNxOUpaVUU5elBjNWxYTFU0U3JadVFyMXRxYlFiSWRRakRmZjlpam9KQ2dKTEI3MkxIN1dTX19R0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
    "publicado": "2026-12-01T10:55-03:00",
    "impacto": "medio",
    "ativos": [
@@ -1815,17 +1827,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
    "publicado": "2026-12-01T10:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar oscila e Bolsa cai com novo governo Lula e dados dos EUA no radar",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-formacao-de-novo-governo-lula-e-dados-dos-eua-no-radar.shtml",
-   "publicado": "2026-12-01T09:42-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
