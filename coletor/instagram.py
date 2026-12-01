@@ -417,6 +417,29 @@ def enviar_previa(x):
     x['msg_id'] = r['result']['message_id']
 
 
+def vigia_kit():
+    """09h05: confere se as prévias da manhã do Kit do dia chegaram (pedidos de hoje na fila).
+    Se não, roda o Kit da manhã uma vez e avisa o dono no Telegram; sem kit gerado, só avisa."""
+    dia = dt.datetime.now(BRT).date().isoformat(); d8 = dia.replace('-', '')
+    manha = ['leitura', 'termo', 'reel-aula']
+    f, _ = fila_ler()
+    if any(x['id'].startswith(f'{d8}-kit-') for x in f['pedidos']):
+        print('Kit da manhã já saiu.'); return
+    kit, _ = gh_ler(f'kit/{dia}/kit.json')
+    if not kit:
+        tg('sendMessage', chat_id=admin(), parse_mode='HTML', text=f'⚠️ <b>Kit do dia não foi gerado</b> ({dia}). Sem as peças da manhã para propor. Responda na conversa com o Claude para eu olhar.')
+        return
+    chaves = {pc['chave'] for pc in kit.get('pecas', [])} | set(kit.get('reels') or {})
+    if not chaves & set(manha):
+        print('Kit de hoje sem peças da manhã.'); return
+    try:
+        kit_instagram(dia, manha)
+        tg('sendMessage', chat_id=admin(), parse_mode='HTML', text='🔁 As prévias da manhã do Kit do dia não tinham chegado até as 9h; rodei de novo e elas estão aqui em cima.')
+    except Exception as e:
+        tg('sendMessage', chat_id=admin(), parse_mode='HTML', text=f'⚠️ <b>Kit da manhã não saiu</b>, nem na segunda tentativa das 9h: {esc(str(e))[:300]}')
+        raise
+
+
 STORIES_KIT = {'leitura': 'Story da Leitura do Dia', 'termo': 'Story do Termo do dia', 'fechamento': 'Story do fechamento',
                'placar': 'Story do placar da semana', 'antes': 'Story Antes do dado'}
 
@@ -881,5 +904,7 @@ if __name__ == '__main__':
         note('notice', f'Página do Facebook encontrada: {pid}')
     elif cmd == 'redes':
         relatorio_redes()
+    elif cmd == 'vigia-kit':
+        vigia_kit()
     elif cmd == 'kit':
         kit_instagram(os.environ.get('KIT_DIA') or None, [c for c in os.environ.get('KIT_PECAS', '').replace(',', ' ').split() if c] or None)
