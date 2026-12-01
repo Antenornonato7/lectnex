@@ -241,8 +241,13 @@
     function symUS(a) {
         const c = String(a.codigo || '').toUpperCase().trim(), t = c + ' ' + String(a.nome || '').toUpperCase();
         const v = t.match(/VANGUARD.*TARGET.*?(20[2-7][05])/); if (v && VANGUARD_TR[v[1]]) return VANGUARD_TR[v[1]];
-        return c;
+        // formas comuns de escrever o ticker: "NASDAQ:AAPL", "AAPL US", "BRK.B" / "BRK B" (no Yahoo, classe de ação vai com hífen: BRK-B)
+        let k = c.replace(/^(NASDAQ|NYSE|NYSEARCA|ARCA|AMEX|BATS|OTC)\s*[:\-]\s*/, '').replace(/\s+(US|UN|UW|UQ|UP|EQUITY)$/, '').trim();
+        const cls = k.match(/^([A-Z]{1,5})[.\s/]([A-Z])$/); if (cls) k = `${cls[1]}-${cls[2]}`;
+        return k;
     }
+    // ação ou ETF dos EUA cadastrado com classe da B3 (ex.: VOO como "ETF"): código sem número não existe na B3
+    const pareceUS = a => COTAVEL.includes(a.classe) && !/\d/.test(a.codigo) && /^[A-Z]{1,5}([.\-\s][A-Z])?$/.test(String(a.codigo).toUpperCase().trim());
     const escUS = id => (DB.escUS && DB.escUS[id]) || 1;   // ver "acompanha" em cotar()
     let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null, fx: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
@@ -270,8 +275,11 @@
         try {
             const simb = [...new Set([...usa.map(symUS), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'])];
             if (!DB.cache || Date.now() - DB.cache.lido > 10 * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
-                const { data, error } = await sb.functions.invoke('cotacoes', { body: { simbolos: simb } });
-                if (!error && data && data.cotacoes) DB.cache = { lido: Date.now(), cot: Object.assign(Object.fromEntries(simb.map(x => [x, null])), data.cotacoes) };
+                // a função atende até 40 símbolos por chamada: pede em lotes
+                const lotes = []; for (let i = 0; i < simb.length; i += 40) lotes.push(simb.slice(i, i + 40));
+                const R = await Promise.all(lotes.map(l => sb.functions.invoke('cotacoes', { body: { simbolos: l } }).catch(() => ({}))));
+                const cot = Object.assign({}, ...R.map(r => (!r.error && r.data && r.data.cotacoes) || {}));
+                if (R.some(r => !r.error && r.data && r.data.cotacoes)) DB.cache = { lido: Date.now(), cot: Object.assign(Object.fromEntries(simb.map(x => [x, null])), cot) };
             }
         } catch (_) { }
         const fc = (DB.cache && DB.cache.cot) || {};
@@ -677,7 +685,7 @@
             <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
             ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${nomeAtivo(a) ? `<div class="muted small">${esc(nomeAtivo(a))}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
-                <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
+                <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}${pareceUS(a) ? `<a class="small gold" href="#" data-viraus="${a.id}">É dos EUA? Corrigir</a><br>` : ''}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
                 <td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null || inf != null ? cls(res) : 'muted'}">${pr != null || inf != null ? `${brl(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
             </tbody></table></div>
             <p class="small muted" style="margin-top:10px">Preço médio ponderado com taxas, somando todas as carteiras. Sem cotação pública (renda fixa, previdência, EUA por enquanto): vale o último valor que você informou (saldo do extrato); sem ele, entra pelo custo, sem inventar rendimento.</p>`;
@@ -1660,6 +1668,15 @@
         $('main').innerHTML = html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); }
+        // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
+        document.querySelectorAll('[data-viraus]').forEach(el => el.addEventListener('click', async e => {
+            e.preventDefault(); const a = ativoPor(el.dataset.viraus); if (!a) return;
+            const nova = a.classe === 'etf' ? 'etf_us' : a.classe === 'fii' ? 'reit' : 'acao_us';
+            if (!confirm(`${a.codigo}: mudar para ${CLASSES[nova]} em dólar (US$)? Confira se os preços que você lançou estão em dólar.`)) return;
+            const { error } = await sb.from('pro_ativos').update({ classe: nova, moeda: 'USD', pais: 'US' }).eq('id', a.id);
+            if (error) return alertar('Não foi possível corrigir: ' + error.message);
+            Object.assign(a, { classe: nova, moeda: 'USD', pais: 'US' }); DB.cache = null; await carregarPatrimonio(); render();
+        }));
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
         if (m.id === 'visao') {
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });

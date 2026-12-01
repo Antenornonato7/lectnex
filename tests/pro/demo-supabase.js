@@ -22,7 +22,7 @@
         return out;
     }
     const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
-        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], VSVNX: [35.25, .4] };
+        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], VSVNX: [35.25, .4], 'BRK-B': [478.1, .3], MSFT: [431.2, .9], VOO: [552.4, .6] };
     const ultFech = (() => { const d = new Date(ULT + 'T20:00:00Z'); return Math.min(Date.now() - 15 * 6e4, d.getTime()); })();
     function intraday() {
         const out = {}, ini = Date.parse(ULT + 'T13:00:00Z'), fim = Math.min(Date.now() - 15 * 6e4, Date.parse(ULT + 'T20:00:00Z'));
@@ -52,6 +52,7 @@
             { id: 'a9', codigo: 'CDB BANCO DEMO IPCA+6% 2031', classe: 'cdb', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 6, rf_vencimento: '2031-03-03', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a10', codigo: 'CDB BANCO DEMO IPCA+9,75% 2027', classe: 'cdb', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 9.75, rf_vencimento: '2027-05-17', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a11', codigo: 'BRSTNCNTF1Q8', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2033-01-01', rf_indexador: 'pre' },
+            { id: 'a12', codigo: 'BRK.B', classe: 'acao_us', moeda: 'USD', pais: 'US' }, { id: 'a13', codigo: 'NASDAQ:MSFT', classe: 'acao_us', moeda: 'USD', pais: 'US' }, { id: 'a14', codigo: 'VOO', classe: 'etf', moeda: 'BRL', pais: 'BR' },
             { id: 'a7', codigo: 'BRSTNCNTB0O7', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca' },
             { id: 'a8', codigo: 'VANGUARD TARGET 2070', classe: 'etf_us', moeda: 'USD', pais: 'US' },
             { id: 'a6', codigo: 'VGBL PREV DEMO RF', classe: 'previdencia', moeda: 'BRL', rf_emissor: 'Seguradora Demo', rf_liquidez: 'diaria', cnpj_fundo: '99999999000191' }],
@@ -62,6 +63,7 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
             { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
+            { id: 'm18', carteira_id: 'c1', ativo_id: 'a12', data: '2026-10-01', tipo: 'compra', quantidade: 2, preco: 460, taxas: 0, valor: null }, { id: 'm19', carteira_id: 'c1', ativo_id: 'a13', data: '2026-10-01', tipo: 'compra', quantidade: 3, preco: 415, taxas: 0, valor: null }, { id: 'm20', carteira_id: 'c1', ativo_id: 'a14', data: '2026-10-01', tipo: 'compra', quantidade: 1, preco: 520, taxas: 0, valor: null },
             { id: 'm16', carteira_id: 'c1', ativo_id: 'a10', data: '2026-05-18', tipo: 'compra', quantidade: 1, preco: 4004, taxas: 0, valor: null },
             { id: 'm17', carteira_id: 'c1', ativo_id: 'a11', data: '2026-04-01', tipo: 'compra', quantidade: 2, preco: 860, taxas: 0, valor: null },
             { id: 'm15', carteira_id: 'c1', ativo_id: 'a9', data: '2026-03-02', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null },
