@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T13:35-03:00",
+  "atualizado_em": "2026-12-01T13:38-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -167,11 +167,11 @@
     ],
     [
      "13:20",
-     176573.0
+     176502.0
     ],
     [
-     "13:21",
-     176532.0
+     "13:23",
+     176524.0
     ]
    ]
   },
@@ -400,11 +400,11 @@
     ],
     [
      "13:35",
-     5.5574
+     5.5619
     ],
     [
-     "13:36",
-     5.5571
+     "13:38",
+     5.5614
     ]
    ]
   },
@@ -952,7 +952,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.09,
     "dolar30": -0.15
    },
    {
@@ -981,7 +981,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": 0.12
    }
   ]
  },
@@ -1907,7 +1907,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T13:35-03:00",
+ "atualizado_em": "2026-12-01T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1915,7 +1915,6 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
@@ -2045,18 +2044,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa a 204 mil ou abaixo de 140 mil? Para Kinea, a âncora fiscal decide",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaHFqSU9ZclU1OTJpWVR6LV9zbnZrQTAzYTh2Q2dyUTd4bGdxbjdVQThhZS1aeFp0ZG1hZktTSl9DNVNVbjhYLUN6eG9acXdtZUdsWUFOYU9tTGk0T3hBNjdfTExUZEVyZDZIQlo5Wnc0TmExc2FSTDlOT0Q5cHpBaFRkZ3Yyek9GY05ra3VoQVF3U0MyNEV5MjQ3d2FnblJSOGJ4MnliUF8tUFo2?oc=5",
-   "publicado": "2026-12-01T11:37-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
@@ -2081,6 +2068,18 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "North Korea’s Kim Jong Un holds talks with China’s Xi in historic state visit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/north-korea-kim-jong-un-china-xi-meeting.html",
+   "publicado": "2026-12-01T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ibovespa aos 244 mil pontos em 2027? BB revela o que pode destravar uma alta de até 37% da bolsa",
