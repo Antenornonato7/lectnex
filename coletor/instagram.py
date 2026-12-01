@@ -376,10 +376,22 @@ def enviar_previa(x):
              (f'\n\n<b>Legenda:</b>\n{esc(x["legenda"][:700])}' + ('…' if len(x['legenda']) > 700 else '') if x.get('legenda') else '') +
              f'\n\nToque em <b>{rot}</b> para postar agora (vale por 36 h).')
     botoes = {'inline_keyboard': [[{'text': f'✅ {rot}', 'callback_data': f'ig:pub:{x["id"]}'}, {'text': '🗑️ Descartar', 'callback_data': f'ig:del:{x["id"]}'}]]}
-    if x.get('video'):
-        tg('sendVideo', chat_id=admin(), video=x['video'], caption=f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}')
-    elif x.get('imagens'):
-        tg('sendPhoto', chat_id=admin(), photo=x['imagens'][0], caption=f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}')
+    # o arquivo acabou de ser gravado no branch ao-vivo e o cache do raw.githubusercontent pode ainda responder 404:
+    # pede com um parâmetro novo (fura o cache) e tenta de novo; se mesmo assim falhar, segue sem a prévia em imagem
+    midia = ('sendVideo', 'video', x['video']) if x.get('video') else ('sendPhoto', 'photo', x['imagens'][0]) if x.get('imagens') else None
+    if midia:
+        for tent in range(4):
+            try:
+                url = f'{midia[2]}{"&" if "?" in midia[2] else "?"}v={int(time.time())}'
+                tg(midia[0], chat_id=admin(), **{midia[1]: url}, caption=f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}')
+                break
+            except RuntimeError as e:
+                print(f'prévia ({midia[1]}) falhou na tentativa {tent + 1}: {e}')
+                if tent < 3:
+                    time.sleep(30 * (tent + 1))
+        else:
+            note('warning', f'Prévia sem imagem para {x["id"]}: o arquivo não abriu no Telegram; o link segue na mensagem.')
+            texto += f'\n\n🔗 <a href="{midia[2]}">abrir a {"prévia do vídeo" if midia[1] == "video" else "imagem"}</a>'
     r = tg('sendMessage', chat_id=admin(), text=texto, parse_mode='HTML', disable_web_page_preview=True, reply_markup=botoes)
     x['msg_id'] = r['result']['message_id']
 
