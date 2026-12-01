@@ -159,6 +159,30 @@
         const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
         for (let d = new Date(Date.UTC(y, m, 0)); ; d = new Date(d - 864e5)) { const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !fixos.includes(k.slice(5))) return k; }
     }
-    const api = { posicoes, totais, serieMensal, irMensal };
+    /* IR do day trade (minicontratos, ações no mesmo dia), regras de 2026: 20% sobre o resultado líquido do mês
+       (já descontadas as corretagens e emolumentos lançados em "custos"); prejuízo de day trade só compensa day trade;
+       IRRF de 1% sobre o resultado positivo de cada dia, retido pela corretora, abate do imposto; DARF 6015, mínimo R$ 10.
+       trades: [{data, liq}] (liq = resultado líquido em R$ da operação). */
+    function irDayTrade(trades) {
+        const porDia = new Map();
+        trades.forEach(t => { if (t && t.data && isFinite(t.liq)) porDia.set(t.data, (porDia.get(t.data) || 0) + t.liq); });
+        const meses = new Map();
+        [...porDia.entries()].sort().forEach(([d, v]) => {
+            const k = d.slice(0, 7); if (!meses.has(k)) meses.set(k, { mes: k, resultado: 0, irrf: 0, dias: 0, diasPos: 0 });
+            const M = meses.get(k); M.resultado = R2(M.resultado + v); M.dias++; if (v > 0) { M.irrf = R2(M.irrf + v * 0.01); M.diasPos++; }
+        });
+        let prej = 0, acum = 0, credito = 0;   // IRRF retido sem imposto no mês fica de crédito para os meses seguintes
+        return [...meses.values()].map(M => {
+            let base = M.resultado, comp = 0;
+            if (base > 0 && prej > 0) { comp = Math.min(base, prej); base -= comp; prej -= comp; }
+            if (base < 0) { prej += -base; base = 0; }
+            const imposto = R2(base * 0.20), abate = R2(M.irrf + credito), devido = Math.max(0, R2(imposto - abate)); credito = Math.max(0, R2(abate - imposto));
+            const total = R2(devido + acum), darf = total >= 10 ? total : 0;
+            acum = total >= 10 ? 0 : total;
+            const [y, mm] = M.mes.split('-').map(Number);
+            return Object.assign(M, { compensado: R2(comp), base: R2(base), imposto, devido, darf: R2(darf), acumuladoProximo: R2(acum), prejuizo: R2(prej), creditoIrrf: R2(credito), vencimento: ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1) });
+        });
+    }
+    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LXCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

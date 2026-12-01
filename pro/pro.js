@@ -414,15 +414,18 @@
         return c;
     }
     // IPCA mensal (série 433 do SGS, % no mês) desde o mês da aplicação mais antiga
-    async function ipcaMensal(ini) {
-        if (CTX.cache.ipcaMes && CTX.cache.ipcaMes.ini <= ini) return CTX.cache.ipcaMes;
+    // índice mensal do SGS (% no mês): 433 = IPCA, 189 = IGP-M
+    async function indiceMensal(cod, ini) {
+        const k = 'sgs' + cod; CTX.cache[k] = CTX.cache[k] || null;
+        if (CTX.cache[k] && CTX.cache[k].ini <= ini) return CTX.cache[k];
         try {
-            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`), j = r.ok ? await r.json() : [];
+            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cod}/dados?formato=json&dataInicial=01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`), j = r.ok ? await r.json() : [];
             const m = {}; (Array.isArray(j) ? j : []).forEach(x => { m[x.data.slice(6, 10) + '-' + x.data.slice(3, 5)] = Number(x.valor) / 100; });
             const ks = Object.keys(m).sort(); if (!ks.length) return null;
-            return (CTX.cache.ipcaMes = { ini, m, ult: ks[ks.length - 1] });
+            return (CTX.cache[k] = { ini, m, ult: ks[ks.length - 1] });
         } catch (_) { return null; }
     }
+    const ipcaMensal = async ini => (CTX.cache.ipcaMes = await indiceMensal(433, ini));
     // debênture incentivada (Lei 12.431): isenta de IR para pessoa física; marcada em Renda fixa → Editar dados ou pelo nome
     const debIsenta = a => a.classe === 'debenture' && ((PREFS.rfIsentos || {})[a.id] ?? /INCENTIVAD|12\.?431/i.test(`${a.codigo} ${a.nome || ''}`));
     // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
@@ -438,10 +441,10 @@
         let projetado = false;
         const fatorIpca = d => {
             const k = d.slice(0, 7); let i = ipca.m[k];
-            if (i == null) { i = ipca.m[ipca.ult]; projetado = true; }   // mês ainda sem IPCA divulgado: usa o último conhecido
+            if (i == null) { i = ipca.m[ipca.ult]; projetado = true; }   // mês ainda sem índice divulgado: usa o último conhecido
             return Math.pow(1 + i, 1 / (k === mesAtual ? Math.max(21, duMes[k]) : duMes[k] || 21));
         };
-        const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : a.rf_indexador === 'ipca' ? fatorIpca(d) * Math.pow(1 + taxa, 1 / 252) : Math.pow(1 + taxa, 1 / 252);
+        const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : ['ipca', 'igpm'].includes(a.rf_indexador) ? fatorIpca(d) * Math.pow(1 + taxa, 1 / 252) : Math.pow(1 + taxa, 1 / 252);
         // lotes (para o IR por prazo): cada aplicação rende desde a sua data
         let lotes = av ? [{ data: av.data, base: Number(av.valor), v: Number(av.valor) }] : [];
         const fluxos = M.filter(m => (!av || m.data > av.data) && ['compra', 'saldo_inicial', 'transferencia_entrada', 'venda', 'transferencia_saida'].includes(m.tipo));
@@ -462,11 +465,11 @@
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
         const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT);
         const ir = isento ? 0 : lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * irRegressivo(Math.round((new Date(hojeD) - new Date(l.data)) / 864e5)), 0);
-        const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
+        const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
         const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
-        const ref = a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
+        const ref = a.rf_indexador === 'igpm' ? `IGP-M até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
         return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · ${ref} · bruto${curva}`,
-            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
     }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
@@ -477,10 +480,11 @@
         }
         // CDB, LCI, LCA e LC pós (% do CDI) ou pré (% a.a.): valor bruto corrido pelo CDI diário do Banco Central
         // debêntures, CRI e CRA também, "na curva" (sem marcação a mercado); IPCA+: inflação mensal do IBGE (série 433) + taxa real
-        const pos = ['cdb', 'lci_lca', 'lc', 'debenture', 'cri_cra'].flatMap(ab).filter(a => ['cdi', 'pre', 'ipca'].includes(a.rf_indexador) && Number(a.rf_taxa) > 0);
+        const pos = ['cdb', 'lci_lca', 'lc', 'debenture', 'cri_cra'].flatMap(ab).filter(a => ['cdi', 'pre', 'ipca', 'igpm'].includes(a.rf_indexador) && Number(a.rf_taxa) >= 0 && a.rf_taxa != null);
         if (pos.length) {
-            const cdi = await cdiDiario(pos), ipca = pos.some(a => a.rf_indexador === 'ipca') && cdi ? await ipcaMensal(cdi.ini) : null;
-            if (cdi) pos.forEach(a => { if (a.rf_indexador === 'ipca' && !ipca) return; const r = valorPos(a, cdi, ipca); if (r) DB.cot[a.id] = r; });
+            const cdi = await cdiDiario(pos);
+            const ipca = pos.some(a => a.rf_indexador === 'ipca') && cdi ? await ipcaMensal(cdi.ini) : null, igpm = pos.some(a => a.rf_indexador === 'igpm') && cdi ? await indiceMensal(189, cdi.ini) : null;
+            if (cdi) pos.forEach(a => { const ix = a.rf_indexador === 'igpm' ? igpm : ipca; if (['ipca', 'igpm'].includes(a.rf_indexador) && !ix) return; if (a.rf_indexador === 'cdi' && !(Number(a.rf_taxa) > 0)) return; const r = valorPos(a, cdi, ix); if (r) DB.cot[a.id] = r; });
         }
         const prev = ab('previdencia').filter(a => a.cnpj_fundo);
         for (const a of prev) {
@@ -503,6 +507,7 @@
         const o = { classe };
         const pctCdi = t.match(/(\d{2,3}(?:[.,]\d+)?)\s*%\s*(?:DO\s*)?(?:CDI|DI)\b/), ipca = t.match(/IPCA\s*\+?\s*(\d{1,2}(?:[.,]\d+)?)/), pre = t.match(/(?:PRE|PREFIXADO)?\s*(\d{1,2}(?:[.,]\d+)?)\s*%\s*(?:A\.?A\.?|AO ANO)/), ano = t.match(/\b(20[2-6]\d)\b/);
         if (pctCdi) { o.rf_indexador = 'cdi'; o.rf_taxa = Number(pctCdi[1].replace(',', '.')); }
+        else if (/IGP-?M/.test(t)) { o.rf_indexador = 'igpm'; const g = t.match(/IGP-?M\s*\+?\s*(\d{1,2}(?:[.,]\d+)?)/); if (g) o.rf_taxa = Number(g[1].replace(',', '.')); }
         else if (/IPCA/.test(t)) { o.rf_indexador = 'ipca'; if (ipca) o.rf_taxa = Number(ipca[1].replace(',', '.')); }
         else if (/SELIC|\bLFT\b/.test(t)) { o.rf_indexador = 'selic'; o.rf_taxa = 0; }
         else if (/PREFIXADO|\bPRE\b|\bLTN\b/.test(t) || pre) { o.rf_indexador = 'pre'; if (pre) o.rf_taxa = Number(pre[1].replace(',', '.')); }
@@ -624,7 +629,7 @@
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
                 <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
-            <div id="vs-resumo"></div>
+            <div id="vs-resumo"></div>${paradasHTML()}
             <div class="mesa">
                 <section class="panel m8">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
@@ -666,6 +671,7 @@
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
                 <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar a R$ ${num(usdbrl() || 0, 4)} (${esc(fxFonte())}).</p>` : ''}</div>
             </div>
+            <div id="meta" class="panel" style="margin-top:14px"><h2>Meta de patrimônio</h2><p class="muted small">Calculando…</p></div>
             <div id="evo" class="panel" style="margin-top:14px"><h2>Evolução patrimonial</h2><p class="muted small">Carregando o histórico de cotações…</p></div>
             ${(() => { const fiis = r.linhas.filter(l => l.a.classe === 'fii'); if (!fiis.length) return ''; const tv = fiis.reduce((a, l) => a + l.val, 0), tc = fiis.reduce((a, l) => a + l.cst, 0), tr = fiis.reduce((a, l) => a + prov12m(l.a.id), 0);
                 return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Fundos imobiliários (FIIs) <span class="src">${fiis.length} FII(s) · ${num(tv / total * 100, 1)}% DO PATRIMÔNIO</span></h2>
@@ -711,7 +717,7 @@
                     <label id="mv-cl-l" hidden>Classe (ativo novo)<select id="mv-cl">${Object.entries(CLASSES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                     <label id="mv-mo-l" hidden>Moeda<select id="mv-mo"><option>BRL</option><option>USD</option></select></label>
                     <div id="mv-rf" class="full rf-bloco" hidden><div class="rf-tit">Dados da renda fixa <span class="muted">(dá para editar depois em Renda fixa)</span></div><div class="fgrid">
-                        <label>Indexador<select id="mv-rf-idx"><option value="">—</option><option value="cdi">% do CDI</option><option value="ipca">IPCA +</option><option value="pre">Prefixado</option><option value="selic">Selic +</option><option value="outro">Outro</option></select></label>
+                        <label>Indexador<select id="mv-rf-idx"><option value="">—</option><option value="cdi">% do CDI</option><option value="ipca">IPCA +</option><option value="igpm">IGP-M +</option><option value="pre">Prefixado</option><option value="selic">Selic +</option><option value="outro">Outro</option></select></label>
                         <label>Taxa<input id="mv-rf-taxa" type="number" step="0.01" min="0" inputmode="decimal" placeholder="110 (CDI) · 6,2 (IPCA+)"></label>
                         <label>Vencimento<input id="mv-rf-venc" type="date"></label>
                         <label>Emissor<input id="mv-rf-emi" maxlength="80" placeholder="Banco, empresa ou Tesouro"></label>
@@ -772,11 +778,11 @@
         },
         'renda-fixa'() {
             const RF = RF_CLASSES, FGC_ELEG = ['cdb', 'lci_lca', 'lc', 'poupanca'];
-            const IDX = { pre: 'Prefixado', cdi: 'CDI', ipca: 'IPCA+', selic: 'Selic', outro: 'Outro' };
+            const IDX = { pre: 'Prefixado', cdi: 'CDI', ipca: 'IPCA+', igpm: 'IGP-M+', selic: 'Selic', outro: 'Outro' };
             const r = resumoPat(), linhas = r.linhas.filter(l => RF.includes(l.a.classe));
             const hoje = new Date(new Date().toLocaleDateString('sv-SE', BRT) + 'T12:00:00-03:00');
             const dias = d => d ? Math.round((new Date(d + 'T12:00:00-03:00') - hoje) / 864e5) : null;
-            const taxaTxt = a => a.rf_indexador == null ? '—' : a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, 1)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'pre' ? `${num(a.rf_taxa, 2)}% a.a.` : a.rf_indexador === 'selic' ? `Selic + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}`;
+            const taxaTxt = a => a.rf_indexador == null ? '—' : a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, 1)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'pre' ? `${num(a.rf_taxa, 2)}% a.a.` : a.rf_indexador === 'selic' ? `Selic + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}`;
             const tot = linhas.reduce((x, l) => x + l.val, 0);
             const vencs = linhas.filter(l => l.a.rf_vencimento).sort((x, y) => x.a.rf_vencimento.localeCompare(y.a.rf_vencimento));
             const prox = vencs.find(l => dias(l.a.rf_vencimento) >= 0), em90 = vencs.filter(l => { const d = dias(l.a.rf_vencimento); return d >= 0 && d <= 90; });
@@ -813,7 +819,7 @@
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
                 <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA, LC, debêntures, CRI e CRA</b> em % do CDI, prefixados ou IPCA+: valor bruto corrido pelo CDI diário ou pelo IPCA mensal do Banco Central (debêntures, CRI e CRA na curva, sem marcação a mercado) desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
-            ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<datalist id="lista-prev"></datalist>`;
+            ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<div class="panel" id="rf-cmp" style="margin-top:14px"></div><datalist id="lista-prev"></datalist>`;
         },
         dividendos() {
             const PROV = ['dividendo', 'jcp', 'rendimento'];
@@ -1049,6 +1055,97 @@
         const bm = Math.max(.0001, ...B.map(b => Math.abs(b[1])));
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
     }
+    /* ---------- cotação parada: ativo de bolsa (B3 ou EUA) sem preço, ou com preço de mais de 1 dia útil atrás ---------- */
+    function paradasHTML() {
+        const agora = Date.now(), L = [];
+        const ms = q => q == null ? null : typeof q === 'number' ? (q < 1e12 ? q * 1000 : q) : Date.parse(q);
+        // limite: 1 dia útil (segunda olha a sexta) + folga de meio dia
+        const dow = new Date().getDay(), lim = (dow === 1 ? 3.5 : dow === 0 ? 2.5 : dow === 6 ? 1.5 : 1.5) * 864e5;
+        DB.ativos.filter(a => (COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe)) && (DB.pos.get(a.id) || {}).qtd > 0).forEach(a => {
+            const c = DB.cot[a.id], t = c ? ms(c.quando) : null, cod = String(a.codigo || '');
+            if (c && c.preco && (!t || isNaN(t) || agora - t < lim)) return;   // sem data conhecida: não acusa
+            const motivo = pareceUS(a) ? 'parece ser dos EUA, mas está com classe da B3 (toque em "É dos EUA? Corrigir" em Investimentos)'
+                : /\s/.test(cod.trim()) && COTAVEL_US.includes(a.classe) && symUS(a) === cod.toUpperCase().trim() ? 'o código tem espaços: use o ticker (ex.: VOO, BRK.B)'
+                : COTAVEL.includes(a.classe) && !/^[A-Z]{4}\d{1,2}B?$/.test(cod.toUpperCase().trim()) ? 'o código não segue o padrão da B3 (4 letras + número)'
+                : c && c.preco ? `último preço de ${new Date(t).toLocaleDateString('pt-BR', BRT)}: pode ter mudado de código, estar suspenso ou ter saído da bolsa`
+                : 'a fonte não devolveu preço: confira o código (pode ter mudado por fusão, grupamento ou saída da bolsa)';
+            L.push(`<li><b class="mono">${esc(cod)}</b> <span class="muted small">(${esc(CLASSES[a.classe] || a.classe)})</span>: ${esc(motivo)}</li>`);
+        });
+        if (!L.length) return '';
+        return `<div class="note" style="margin-bottom:14px"><b>Cotação parada em ${L.length} ativo${L.length > 1 ? 's' : ''}</b> (o valor usa o último preço ou o custo):<ul style="margin:6px 0 0 18px;padding:0">${L.join('')}</ul></div>`;
+    }
+    /* ---------- comparador de renda fixa: duas ofertas, mesmo prazo, valor líquido de IR no vencimento ---------- */
+    function montarComparador() {
+        const box = $('rf-cmp'); if (!box) return;
+        const cdi = CTX.cache.cdiDia, cdiAA = cdi ? (Math.pow(1 + cdi.tx[cdi.dias[cdi.dias.length - 1]] / 100, 252) - 1) * 100 : null;
+        const ip = CTX.cache.ipcaMes, ks = ip ? Object.keys(ip.m).sort().slice(-12) : [], ip12 = ks.length === 12 ? (ks.reduce((x, k) => x * (1 + ip.m[k]), 1) - 1) * 100 : null;
+        const C = Object.assign({ cdi: cdiAA != null ? +cdiAA.toFixed(2) : 14.9, ipca: ip12 != null ? +ip12.toFixed(2) : 4.5, dias: 720, valor: 10000,
+            a: { tipo: 'cdb', idx: 'cdi', taxa: 110 }, b: { tipo: 'lci_lca', idx: 'cdi', taxa: 92 } }, CTX.cache.cmp || {});
+        const anual = o => o.idx === 'cdi' ? C.cdi / 100 * o.taxa / 100 : o.idx === 'ipca' ? (1 + C.ipca / 100) * (1 + o.taxa / 100) - 1 : o.taxa / 100;
+        const calc = o => { const aa = anual(o), bruto = C.valor * Math.pow(1 + aa, C.dias / 365), ganho = bruto - C.valor, ir = o.tipo === 'isento' || o.tipo === 'lci_lca' ? 0 : ganho * irRegressivo(C.dias), liq = bruto - ir; return { aa, bruto, ir, liq, aaLiq: Math.pow(liq / C.valor, 365 / C.dias) - 1 }; };
+        const A = calc(C.a), B = calc(C.b), venceA = A.liq >= B.liq, dif = Math.abs(A.liq - B.liq);
+        // taxa que um CDB precisaria pagar (em % do CDI) para empatar com a oferta isenta, no mesmo prazo
+        const equiv = o => { const R = calc(o); if (o.tipo !== 'lci_lca') return null; const alvoAA = Math.pow(1 + (R.liq / C.valor - 1) / (1 - irRegressivo(C.dias)), 365 / C.dias) - 1; return alvoAA / (C.cdi / 100) * 100; };
+        const eqA = equiv(C.a), eqB = equiv(C.b);
+        const sel = (lado, k, ops) => `<select data-c="${lado}.${k}">${ops.map(([v, t]) => `<option value="${v}"${C[lado][k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+        const col = (lado, R, nome) => `<div class="pc-k${(lado === 'a') === venceA ? '" style="border-color:var(--gold)' : ''}"><b>${nome}</b>
+            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_lca', 'LCI, LCA, CRI, CRA (isento)']])}</label>
+            <label class="small">Indexador${sel(lado, 'idx', [['cdi', '% do CDI'], ['ipca', 'IPCA +'], ['pre', 'Prefixado (% a.a.)']])}</label>
+            <label class="small">Taxa<input data-c="${lado}.taxa" type="number" step="0.05" inputmode="decimal" value="${C[lado].taxa}"></label>
+            <div class="small" style="margin-top:6px">Bruto no vencimento: <b class="pv">${brl(R.bruto)}</b><br>IR: <span class="pv">${R.ir ? brl(R.ir) : 'isento'}</span><br>Líquido: <b class="pv ${(lado === 'a') === venceA ? 'pos' : ''}" style="font-size:16px">${brl(R.liq)}</b><br><span class="muted">${num(R.aaLiq * 100, 2)}% ao ano líquido</span>${(lado === 'a' ? eqA : eqB) != null ? `<br><span class="muted">equivale a um CDB de ${num(lado === 'a' ? eqA : eqB, 1)}% do CDI</span>` : ''}</div></div>`;
+        box.innerHTML = `<h2>Comparar ofertas de renda fixa <span class="pill">SIMULAÇÃO</span></h2>
+            <div class="fgrid" style="margin-top:8px"><label>Valor (R$)<input data-c="valor" type="number" step="1000" inputmode="decimal" value="${C.valor}"></label>
+                <label>Prazo (dias corridos)<input data-c="dias" type="number" step="30" min="30" inputmode="numeric" value="${C.dias}"></label>
+                <label>CDI ao ano (%)<input data-c="cdi" type="number" step="0.05" inputmode="decimal" value="${C.cdi}"></label>
+                <label>IPCA ao ano (%)<input data-c="ipca" type="number" step="0.05" inputmode="decimal" value="${C.ipca}"></label></div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">${col('a', A, 'Oferta A')}${col('b', B, 'Oferta B')}</div>
+            <p style="margin:10px 0 0"><b class="gold">${venceA ? 'Oferta A' : 'Oferta B'}</b> rende <b class="pv">${brl(dif)}</b> a mais no prazo, já descontado o IR${dif < C.valor * 0.001 ? ' (praticamente empatadas)' : ''}.</p>
+            <p class="small muted" style="margin:6px 0 0">Mantém o CDI e o IPCA informados durante todo o prazo (${cdiAA != null ? 'CDI de hoje pelo Banco Central' : 'CDI aproximado'}${ip12 != null ? ', IPCA dos últimos 12 meses' : ''}). IR pela tabela regressiva (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima). Não considera IOF (resgate antes de 30 dias), FGC nem liquidez. Educacional, não é recomendação.</p>`;
+        box.querySelectorAll('[data-c]').forEach(el => el.addEventListener('change', () => {
+            const [k1, k2] = el.dataset.c.split('.'), v = el.tagName === 'SELECT' ? el.value : Number(String(el.value).replace(',', '.'));
+            CTX.cache.cmp = JSON.parse(JSON.stringify(C)); if (k2) CTX.cache.cmp[k1][k2] = v; else CTX.cache.cmp[k1] = v;
+            montarComparador();
+        }));
+    }
+    /* ---------- meta de patrimônio: ritmo atual (aporte médio e rentabilidade dos últimos 12 meses) projetado até a data ---------- */
+    function projetarMeta(sm, meta) {
+        if (!meta || !(meta.valor > 0) || !meta.data || !sm.length) return null;
+        const ult = sm[sm.length - 1], ult12 = sm.slice(-12), P = ult.patrimonio;
+        const hoje = new Date(), alvo = new Date(meta.data + 'T12:00:00'), n = Math.max(0, (alvo.getFullYear() - hoje.getFullYear()) * 12 + alvo.getMonth() - hoje.getMonth());
+        const aporte = ult12.reduce((x, e) => x + e.aporte, 0) / ult12.length;
+        // rentabilidade mensal média (geométrica) dos últimos 12 meses, limitada a 0%–2% ao mês para a projeção não explodir
+        const g = Math.pow(ult12.reduce((x, e) => x * (1 + (e.r || 0)), 1), 1 / ult12.length) - 1, r = meta.taxa != null ? Math.pow(1 + meta.taxa / 100, 1 / 12) - 1 : Math.min(0.02, Math.max(0, g));
+        const fv = (a, nn) => r ? P * Math.pow(1 + r, nn) + a * (Math.pow(1 + r, nn) - 1) / r : P + a * nn;
+        const proj = fv(aporte, n), falta = meta.valor - P * Math.pow(1 + r, n);
+        const aporteNec = n ? (r ? falta * r / (Math.pow(1 + r, n) - 1) : falta / n) : Math.max(0, meta.valor - P);
+        let quando = null; for (let k = 0; k <= 600; k++) if (fv(aporte, k) >= meta.valor) { quando = k; break; }
+        return { P, n, aporte, r, rAno: Math.pow(1 + r, 12) - 1, proj, aporteNec: Math.max(0, aporteNec), ok: proj >= meta.valor, pct: Math.min(100, P / meta.valor * 100), quando, meses12: ult12.length };
+    }
+    function metaTexto(sm) {
+        const M = projetarMeta(sm, PREFS.meta); if (!M) return null;
+        return { v: `${num(M.pct, 0)}% de ${brl(PREFS.meta.valor)}`, s: M.ok ? `no ritmo para ${dBR(PREFS.meta.data).slice(3)}` : `faltam ${brl(M.aporteNec - M.aporte)}/mês de aporte`, ok: M.ok };
+    }
+    async function montarMeta() {
+        const box = $('meta'); if (!box) return;
+        const { sm } = await serieCarteira(); if (!$('meta')) return;
+        const meta = PREFS.meta || {}, M = projetarMeta(sm, meta);
+        const mesAno = k => { const [y, m] = [Math.floor(k / 12), k % 12], d = new Date(); d.setMonth(d.getMonth() + k); return d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }); };
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2 style="margin:0">Meta de patrimônio <span class="pill">SIMULAÇÃO</span></h2></div>
+            <div class="fgrid" style="margin-top:8px"><label>Quero chegar a (R$)<input id="mt-v" type="number" min="0" step="1000" inputmode="decimal" value="${meta.valor || ''}" placeholder="ex.: 500000"></label>
+                <label>Até<input id="mt-d" type="month" value="${(meta.data || '').slice(0, 7)}"></label>
+                <label>Rentabilidade anual da projeção (%)<input id="mt-t" type="number" step="0.1" inputmode="decimal" value="${meta.taxa ?? ''}" placeholder="vazio = a sua dos últimos 12 meses"></label></div>
+            ${!M ? '<p class="small muted" style="margin:8px 0 0">Informe o valor e a data para ver se o seu ritmo de aportes e de rentabilidade chega lá.</p>' : `
+            <div style="margin-top:12px;height:12px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${M.pct.toFixed(1)}%;background:var(--gold)"></div></div>
+            <div class="small" style="display:flex;justify-content:space-between;margin-top:4px"><span class="pv">${brl(M.P)} hoje (${num(M.pct, 1)}%)</span><span class="pv">meta ${brl(meta.valor)}</span></div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px">
+                <div class="pc-k"><div class="muted small">No ritmo atual, em ${mesAno(M.n)}</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${brl(M.proj)}</div><div class="small muted">${M.ok ? 'chega na meta' : `${num(M.proj / meta.valor * 100, 0)}% da meta`}</div></div>
+                <div class="pc-k"><div class="muted small">Aporte médio (${M.meses12} meses)</div><div class="num pv" style="font-size:18px;font-weight:700">${brl(M.aporte)}/mês</div><div class="small muted">rentabilidade ${num(M.rAno * 100, 1)}% ao ano${meta.taxa == null ? ' (a sua)' : ' (a informada)'}</div></div>
+                <div class="pc-k"><div class="muted small">Aporte necessário para a meta</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${brl(M.aporteNec)}/mês</div><div class="small muted">${M.ok ? 'você já aporta o suficiente' : `${brl(M.aporteNec - M.aporte)} a mais por mês`}</div></div>
+                <div class="pc-k"><div class="muted small">No ritmo atual, chega em</div><div class="num" style="font-size:18px;font-weight:700">${M.quando == null ? 'mais de 50 anos' : M.quando === 0 ? 'já chegou' : mesAno(M.quando)}</div><div class="small muted">mantendo aporte e rentabilidade</div></div></div>
+            <p class="small muted" style="margin:8px 0 0">Projeção educacional com juros compostos: patrimônio de hoje e o aporte médio dos últimos meses rendendo a taxa acima (a sua rentabilidade média mensal dos últimos 12 meses, limitada a 0%–2% ao mês, se você não informar outra). Não considera inflação nem IR futuro: para pensar em valores de hoje, informe uma rentabilidade real (descontada a inflação).</p>`}`;
+        const salvar = () => { const v = Number($('mt-v').value), d = $('mt-d').value, t = $('mt-t').value; PREFS.meta = v > 0 && d ? { valor: v, data: d + '-01', taxa: t === '' ? null : Number(t) } : null; clearTimeout(box._t); box._t = setTimeout(() => { salvarPrefs(); montarMeta(); }, 700); };
+        ['mt-v', 'mt-d', 'mt-t'].forEach(id => $(id).addEventListener('change', salvar));
+    }
     /* ---------- resumo do mês que fechou: aparece na Visão geral nos primeiros dias do mês (o aviso no celular sai no dia 1º) ---------- */
     const mesAnterior = () => { const h = new Date().toLocaleDateString('sv-SE', BRT), y = +h.slice(0, 4), m = +h.slice(5, 7); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
     async function resumoDoMes(mes) {
@@ -1057,8 +1154,12 @@
         const IR = window.LXCalc.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativoPor(id) || {}).classe] || null).meses.find(m => m.mes === mes);
         const [y, m] = mes.split('-').map(Number), prox = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
         const venc = DB.ativos.filter(a => RF_CLASSES.includes(a.classe) && (a.rf_vencimento || '').startsWith(prox) && (DB.pos.get(a.id) || {}).qtd > 0);
-        return { mes, pat: x.patrimonio, patAnt: ant ? ant.patrimonio : null, r: x.r, cdi: H.cdi[mes] ?? null, aporte: x.aporte, prov: x.proventos, estimado: x.estimado,
-            darf: IR ? IR.darf : 0, darfVenc: IR && IR.darf ? IR.vencimento : null, venc: venc.map(a => ({ codigo: a.codigo, data: a.rf_vencimento })), prox };
+        // day trade (Diário de trades): mesmo código de DARF (6015), soma com o swing trade
+        let DT = null; try { if (window.LXPRO_TRADER) DT = window.LXCalc.irDayTrade(await window.LXPRO_TRADER.trades(CTX)).find(m => m.mes === mes) || null; } catch (_) { }
+        const darfSw = IR ? IR.darf : 0, darfDt = DT ? DT.darf : 0;
+        return { darfSw, darfDt, dtRes: DT ? DT.resultado : null, metaTxt: metaTexto(sm),
+            mes, pat: x.patrimonio, patAnt: ant ? ant.patrimonio : null, r: x.r, cdi: H.cdi[mes] ?? null, aporte: x.aporte, prov: x.proventos, estimado: x.estimado,
+            darf: Math.round((darfSw + darfDt) * 100) / 100, darfVenc: (IR && IR.darf ? IR.vencimento : null) || (DT && DT.darf ? DT.vencimento : null), venc: venc.map(a => ({ codigo: a.codigo, data: a.rf_vencimento })), prox };
     }
     async function montarResumoMensal() {
         const box = $('vs-resumo'); if (!box || !DB.movs.length) return;
@@ -1078,7 +1179,8 @@
                 ${k('Patrimônio no fim do mês', brl(R.pat), R.patAnt != null ? `${R.pat - R.patAnt >= 0 ? '+' : ''}${brl(R.pat - R.patAnt)} no mês${R.estimado ? ' · parte pelo custo' : ''}` : '')}
                 ${k('Rentabilidade da carteira', pc(R.r), R.cdi != null ? `CDI ${pc(R.cdi)} · ${R.cdi ? num(R.r / R.cdi * 100, 0) + '% do CDI' : ''}` : 'CDI do mês ainda não saiu', R.r > 0 ? 'pos' : R.r < 0 ? 'neg' : '')}
                 ${k('Aportes líquidos', brl(R.aporte), '')}${k('Proventos recebidos', brl(R.prov), '', R.prov > 0 ? 'pos' : '')}
-                ${k('IR a pagar (DARF)', R.darf ? brl(R.darf) : 'nada', R.darf ? `vence ${dBR(R.darfVenc)} · código 6015` : 'sem imposto de renda variável', R.darf ? 'gold' : '')}
+                ${k('IR a pagar (DARF 6015)', R.darf ? brl(R.darf) : 'nada', R.darf ? `vence ${dBR(R.darfVenc)}${R.darfSw && R.darfDt ? ` · swing ${brl(R.darfSw)} + day trade ${brl(R.darfDt)}` : R.darfDt ? ' · day trade' : ' · swing trade'}` : R.dtRes != null ? `day trade no mês: ${brl(R.dtRes)}` : 'sem imposto de renda variável', R.darf ? 'gold' : '')}
+                ${R.metaTxt ? k('Meta de patrimônio', R.metaTxt.v, R.metaTxt.s, R.metaTxt.ok ? 'pos' : 'gold') : ''}
                 ${k(`Vencimentos em ${nm(R.prox)}`, String(R.venc.length), R.venc.length ? R.venc.map(v => `${esc(v.codigo)} (${dBR(v.data).slice(0, 5)})`).join(', ') : 'nenhum título vence')}</div></section>`;
         $('rs-ok').onclick = () => { PREFS.resumoVisto = mes; salvarPrefs(); box.innerHTML = ''; };
         $('rs-rel').onclick = () => { CTX.cache.relPer = 'mesant'; };
@@ -1693,9 +1795,10 @@
             montarResumoMensal().catch(() => { });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
+        if (m.id === 'patrimonio') montarMeta().catch(e => { const b = $('meta'); if (b) b.innerHTML = `<h2>Meta de patrimônio</h2><div class="alert">${esc(e.message || e)}</div>`; });
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         if (m.id === 'renda-fixa') {
-            ligarListaPrev();
+            ligarListaPrev(); montarComparador();
             montarPrevCdi().catch(e => { const b = $('rf-prev'); if (b) b.innerHTML = `<h2>Previdência × CDI</h2><div class="alert">Não foi possível montar a comparação: ${esc(e.message || e)}</div>`; });
             document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { const tr = $('rf-ed-' + b.dataset.rf); tr.hidden = !tr.hidden; });
             document.querySelectorAll('[data-rf-salvar]').forEach(b => b.onclick = async () => {
