@@ -106,7 +106,8 @@
    "nota": "Primeiro dado de atividade do mês nos EUA; subíndice de preços (out: 75,2) pesa nas apostas para o Fed de 9/12.",
    "tipo": "ism-industrial",
    "anterior": "55,5",
-   "consenso": "55,0"
+   "consenso": "55,0",
+   "resultado": "55,4 (preços: 70,2)"
   },
   {
    "data": "2026-12-01",
@@ -121,7 +122,12 @@
    "nota": "Consenso segundo o Yahoo Finance (a XTB cita 7,43 milhões). Demanda por trabalho nos EUA antes do payroll e da reunião do Fed de 9/12.",
    "tipo": "jolts",
    "anterior": "7,52 milhões",
-   "consenso": "7,33 milhões"
+   "consenso": "7,33 milhões",
+   "resultado": "7,74 milhões (set revisado: 7,53 milhões)",
+   "surpresa": {
+    "direcao": "acima",
+    "reacao": "Vagas acima do esperado costumam reduzir apostas de corte de juros pelo Fed, o que tende a fortalecer o dólar global e pressionar o WDO para cima e as taxas do DI, pesando no WIN."
+   }
   },
   {
    "data": "2026-12-02",
