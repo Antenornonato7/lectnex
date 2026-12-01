@@ -2215,7 +2215,9 @@
    "consenso": "3,2%",
    "surpresa": "acima",
    "win": -0.007,
-   "wdo": 0.194
+   "wdo": 0.194,
+   "di_bps": -35.5,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-11-25|10h30|pib-eua",
@@ -2228,7 +2230,9 @@
    "consenso": "3,5%",
    "surpresa": "acima",
    "win": -0.007,
-   "wdo": 0.194
+   "wdo": 0.194,
+   "di_bps": -35.5,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-11-25|10h|relatorio-bimestral",
@@ -2241,7 +2245,9 @@
    "consenso": null,
    "surpresa": null,
    "win": 0.167,
-   "wdo": -0.308
+   "wdo": -0.308,
+   "di_bps": -35.5,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-11-26|09h|ipca-15",
@@ -2255,7 +2261,9 @@
    "surpresa": "abaixo",
    "win": 0.068,
    "win_abertura": true,
-   "wdo": -0.125
+   "wdo": -0.125,
+   "di_bps": -76.3,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-11-27|09h|pnad",
@@ -2270,7 +2278,9 @@
    "win": 1.835,
    "win_abertura": true,
    "wdo": -2.13,
-   "wdo_abertura": true
+   "wdo_abertura": true,
+   "di_bps": -0.6,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-11-30|14h30|caged",
