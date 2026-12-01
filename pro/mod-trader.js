@@ -355,18 +355,31 @@
         inp.onchange = async () => {
             const fs = [...(inp.files || [])]; if (!fs.length) return; inp.value = '';
             box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
-            const T = await trades(ctx), L = [], avisos = [], confs = [];
+            const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [];
             for (const f of fs) {
-                try { const r = await window.LXImport.lerNotaCorretagem(f); if (!r) { avisos.push(`${f.name}: não reconheci uma nota de futuros`); continue; }
-                    r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
-                    confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); }
+                try { const notas = window.LXImport.lerNotasCorretagem ? await window.LXImport.lerNotasCorretagem(f) : [await window.LXImport.lerNotaCorretagem(f)].filter(Boolean);
+                    if (!notas.length) { avisos.push(`${f.name}: não reconheci uma nota de futuros`); continue; }
+                    for (const r of notas) { notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
+                    confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); } }
                 catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
             }
             // já lançada? mesmo dia, contrato, contratos, entrada e saída
             const igual = (a, b) => a.data === b.data && String(a.ativo).toUpperCase() === String(b.ativo).toUpperCase() && +a.contratos === +b.contratos && +a.entrada === +b.entrada && +a.saida === +b.saida;
             L.forEach(t => { t.rep = T.some(x => igual(x, t)); t.c = calc(t); });
             const esc = ctx.esc;
-            box.innerHTML = (confs.length ? `<div class="small" style="margin-top:10px">${confs.join('<br>')}</div>` : '') + (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
+            // fechamento por mês: soma das notas e o IR do day trade com o mês já completo (Diário sem os dias das notas + operações das notas)
+            const porMes = {}; notasLidas.forEach(r => { (porMes[r.data.slice(0, 7)] = porMes[r.data.slice(0, 7)] || []).push(r); });
+            const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+            const fech = Object.entries(porMes).sort().map(([mes, R]) => {
+                const dias = new Set(R.map(r => r.data)), liq = R.reduce((x, r) => x + r.bruto - r.totalCustos, 0), irrfN = R.reduce((x, r) => x + (r.irrf || 0), 0);
+                const base = T.filter(t => t.data.startsWith(mes) && !dias.has(t.data)).concat(L.filter(t => t.data.startsWith(mes)).map(t => t.c));
+                const M = window.LXCalc && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(T.filter(t => t.data < mes + '-01').concat(base)).find(m => m.mes === mes) : null;
+                const outros = T.filter(t => t.data.startsWith(mes) && !dias.has(t.data)).length;
+                return `<div class="pc-k"><b>Fechamento de ${NOMES[+mes.slice(5) - 1]}/${mes.slice(0, 4)}</b><div class="small">${R.length} nota(s) · ${dias.size} pregão(ões)${outros ? ` · + ${outros} operação(ões) já no Diário em outros dias` : ''}</div>
+                    <div class="small">Líquido das notas: <b class="pv ${ctx.cls(liq)}">${ctx.brl(liq)}</b> · IRRF nas notas: <span class="pv">${ctx.brl(irrfN)}</span></div>
+                    ${M ? `<div class="small">IR do day trade do mês: <b class="pv ${M.darf ? 'gold' : ''}">${M.darf ? ctx.brl(M.darf) : 'nada a pagar'}</b>${M.darf ? ` · DARF 6015 vence ${ctx.dBR(M.vencimento)}` : M.acumuladoProximo ? ` (${ctx.brl(M.acumuladoProximo)} vai para o mês seguinte)` : ''}${M.prejuizo ? ` · prejuízo a compensar ${ctx.brl(M.prejuizo)}` : ''}</div>` : ''}</div>`;
+            });
+            box.innerHTML = (fech.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px">${fech.join('')}</div>` : '') + (confs.length ? `<div class="small" style="margin-top:10px">${confs.join('<br>')}</div>` : '') + (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
                 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th><input type="checkbox" id="tn-todos" checked></th><th>Data</th><th>Contrato</th><th class="r">Qtd.</th><th class="r">Compra</th><th class="r">Venda</th><th class="r">Custos</th><th class="r">Resultado líq.</th></tr></thead><tbody>
                 ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.entrada, 2)}</td><td class="r num">${ctx.num(t.saida, 2)}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
                 </tbody></table></div><p class="small muted" style="margin:6px 0 0">A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.</p>
