@@ -127,13 +127,13 @@
     /* ---------- notas de operação de renda fixa em PDF (ex.: nota de aplicação/resgate de CDB do C6) ---------- */
     let pdfjs = null;
     // linhas do PDF com a posição de cada pedaço de texto: [{ itens: [[x, largura, texto]], texto }]
-    async function linhasPdf(buf) {
+    async function linhasPdf(buf, maxPag = 5) {
         if (!pdfjs) { pdfjs = await import('./vendor/pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; }
         const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, linhas = [];
-        for (let n = 1; n <= Math.min(doc.numPages, 5); n++) {
+        for (let n = 1; n <= Math.min(doc.numPages, maxPag); n++) {
             const pg = await doc.getPage(n), tc = await pg.getTextContent(), porY = new Map();
             tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; if (!porY.has(y)) porY.set(y, []); porY.get(y).push([it.transform[4], it.width || it.str.length * 4, it.str.trim()]); });
-            [...porY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, L]) => { L.sort((a, b) => a[0] - b[0]); linhas.push({ itens: L, texto: L.map(x => x[2]).join('  ') }); });
+            [...porY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, L]) => { L.sort((a, b) => a[0] - b[0]); linhas.push({ pag: n, itens: L, texto: L.map(x => x[2]).join('  ') }); });
         }
         return linhas;
     }
@@ -229,9 +229,19 @@
         const bruto = Math.round(trades.reduce((x, t) => x + (t.saida - t.entrada) * t.multiplicador * t.contratos, 0) * 100) / 100;
         return { data, trades, sobras, totalCustos, irrf, ops: ops.length, bruto, ajusteDT };
     }
-    async function lerNotaCorretagem(file) {
-        const L = await linhasPdf(await file.arrayBuffer()); return lerNotaBMF(L.map(l => l.texto).join('\n'), L);
+    // um PDF pode trazer várias notas (o extrato mensal da corretora: uma por pregão). Cada página é lida à parte e as páginas
+    // da mesma nota (mesmo número, "Folha 2"…) são juntadas antes de ler. Devolve uma lista de notas.
+    async function lerNotasCorretagem(file) {
+        const L = await linhasPdf(await file.arrayBuffer(), 120), grupos = [], porChave = new Map();
+        for (const pg of [...new Set(L.map(l => l.pag))]) {
+            const lp = L.filter(l => l.pag === pg), up = lp.map(l => l.texto).join('\n').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (!/NOTA DE (NEGOCIACAO|CORRETAGEM)/.test(up)) { if (grupos.length) grupos[grupos.length - 1].push(...lp); continue; }
+            const nr = (up.match(/(?:NR\.?|N[º°O]\.?|NUMERO)\s*(?:DA\s*)?NOTA[\s\S]{0,200}?(?<![\d\/.,])(\d{3,12})(?![\d\/.,])/) || [])[1] || `p${pg}`;
+            if (porChave.has(nr)) porChave.get(nr).push(...lp); else { const g = [...lp]; porChave.set(nr, g); grupos.push(g); }
+        }
+        return grupos.map(g => lerNotaBMF(g.map(l => l.texto).join('\n'), g)).filter(Boolean);
     }
+    async function lerNotaCorretagem(file) { return (await lerNotasCorretagem(file))[0] || null; }
     async function lerArquivo(file) {
         const buf = await file.arrayBuffer(), u = new Uint8Array(buf.slice(0, 4));
         if (u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46) {   // %PDF
@@ -241,5 +251,5 @@
         const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
-    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
+    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, lerNotasCorretagem, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
 })();
