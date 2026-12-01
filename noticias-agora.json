@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T15:55-03:00",
+  "atualizado_em": "2026-12-01T15:58-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -279,7 +279,11 @@
     ],
     [
      "15:40",
-     175144.0
+     175204.0
+    ],
+    [
+     "15:43",
+     175242.0
     ]
    ]
   },
@@ -620,7 +624,11 @@
     ],
     [
      "15:55",
-     5.5823
+     5.5819
+    ],
+    [
+     "15:58",
+     5.5813
     ]
    ]
   },
@@ -1342,6 +1350,21 @@
     "dolar30": 0.17
    },
    {
+    "hora": "15:25",
+    "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/bradesco-esclarece-que-trabuco-e-formado-em-historia-e-nao-em-filosofia-npr/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBDC4"
+    ],
+    "ibov30": null,
+    "dolar30": -0.11
+   },
+   {
     "hora": "15:28",
     "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
     "fonte": "Estadão",
@@ -1353,34 +1376,25 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.03
+   },
+   {
+    "hora": "15:37",
+    "titulo": "Vale (VALE3) não trabalha em IPO para Vale Base Metals, diz CEO",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQS2ZKbjQyVE5FallZZkxkemdNMXJEb0pTTW83UTFrOUVKRUxHV1Z5MUJUN3NISno1MlppcElwMEQ3LVdkNzI3Q0pQbFBFcHloaEUtT05jVFpBb3Ywb3h3aURnemNSMDhRdzlOdDdJWDlUZ2wxSGhuckVGTk1CaUJweUtzX3l5UU4yZmtfOWluanpjekFEdUQwUEllejQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Caged fraco dá alívio a juros e penaliza real; Ibovespa sobe 1%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOUw2YjktV2RYOEdkdWtwSzk1RWVsZFR3STNhSTJQTmdqdkxhQXdTRUFZbnBDek0taDRJUFlubDdrMFd2YkwyRHk3UENYaG5HYXlpS0pPMUNER2VvQkhCazVpb1N5eFVTTnlJSG9BbWJTdVNJVENEbUFyeWRPUzVacWcxcnd2T1I0MEFSdERCbi1PYWp4ZVN2XzZGMGdHRG1pZ0ZjVm9MbmtULWxGMVNrWUIyYVRSQnM2YmhkbXE3RTRwQTlBNkhfTl9B0gHKAUFVX3lxTE45TDZiOS1XZFg4R2R1a3BLOTVFZWxkVHdJM2FJMlBOZ2p2TGFBd1NFQVlucEN6TS1oNElQWW5sN2swV3ZiTDJEeTdQQ1hobkdheWlLSk8xQ0RHZW9CSEJrNWlvU3l4VVNOeUlIb0FtYlN1U0lUQ0RtQXJ5ZE9TNVpxZzFyd3ZPUjQwQVJ0REJuLU9hanhlU3ZfNkYwZ0dEbWlnRmNWb0xua1QtbEYxU2tZQjJhVFJCczZiaGRtcTdFNHBBOUE2SF9OX0E?oc=5",
-   "publicado": "2026-12-01T05:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje acompanha 1ª fala de Trabuco, PMIs e Jolts dos EUA nesta terça, 17",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
-   "publicado": "2026-12-01T05:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Transpetro planeja novo terminal para o agro em MT e estuda apoio à Margem Equatorial",
    "fonte": "Money Times",
@@ -2316,6 +2330,19 @@
    ]
   },
   {
+   "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bradesco-esclarece-que-trabuco-e-formado-em-historia-e-nao-em-filosofia-npr/",
+   "publicado": "2026-12-01T15:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBDC4"
+   ]
+  },
+  {
    "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
@@ -2325,6 +2352,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Vale (VALE3) não trabalha em IPO para Vale Base Metals, diz CEO",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQS2ZKbjQyVE5FallZZkxkemdNMXJEb0pTTW83UTFrOUVKRUxHV1Z5MUJUN3NISno1MlppcElwMEQ3LVdkNzI3Q0pQbFBFcHloaEUtT05jVFpBb3Ywb3h3aURnemNSMDhRdzlOdDdJWDlUZ2wxSGhuckVGTk1CaUJweUtzX3l5UU4yZmtfOWluanpjekFEdUQwUEllejQ?oc=5",
+   "publicado": "2026-12-01T15:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   }
  ],
  "enviadas": [
@@ -2354,7 +2394,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T15:55-03:00",
+ "atualizado_em": "2026-12-01T15:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2369,6 +2409,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Ibovespa cai quase 2% e dólar vai a R$ 5,58; mercado repercute falas de Trabuco na Febraban",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMzNvMHAtbGRkWWJVWmg1U0FwT2cyY1p0eHdmSDNqZEVnWFJuWEd1YUlGbGExem5MQ0dSWTRJU2ZhbGEtbEUxOGJlTE5VVW1RWTNxYzVhaDVOZnUzaDA4SHZZS2dfTEFhRmV6TWFyYllFNGQybmpKWDRoLTFPU1ZieW92RjR6ajdOWFFfT2RTRlg4UHhqWXBZblpFdlJmcXotdFdPUVVvSmViZW1vTEJPTmJQTnRXdklrT2ZmeUNjRXl1Qml4VTV0QWgwSjNpTGwtRzM4bVNpY21CVGlZVGfSAeMBQVVfeXFMTWkyVy1DSTJrLUNNdl9lcnNOUXhTNVprQVpacFVVWlVzRmlza094SEVVZUVoeTZEZjJCSjl6QnZEd1lBOG5pa3Yza3FTVWxvc2F0NjJvQWRyWUFiYmJFSmhFMUlKeVRYV2VSUlYxU0VLT19JVUl2eXN0NmJlaXpOdnZvd1NRSURQSkU1TmhCamVlSTlhZVQ5WjNmZEhRU05DRUxRdlVvclNrS085d3RWRUpGOWhKSEt2Sm1zb2dRQ2pIam1xaTI5RVN2VnA3dDJkQnVPSm50MTBlOW12VUxUZ2xKVkU?oc=5",
+   "publicado": "2026-12-01T15:53-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar hoje vira para alta com mercado reagindo a falas na Febraban",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ2ZjUzZETi1uYmtsei0zNDZ2VnNaMUJxMl9GWFdfdVFQNkJueXpRczY1ZFJGZ3N3N3Q0YjRHdzVrU2xwWGxPTWVSY2RnazhNeFh0c3gtUUNEVF9neldDSWZ3UG4xZnJRMEUxZVFiSTJramJBYmZ2MVBKWklKOUVHYThQaWx4dUJUdUF1cjRZYTdmZ3JWMER6bmtFbzPSAaIBQVVfeXFMTWwtYmtiYlFNUHFtV1BnMlRQeEstOF9JTk04MFFORVFURktNV051aG82VWxzV2NpNl9XQXJmQnV2ZmZ4OGxQUDdpUEx0Rmg3eXFBNElvbjJvc2JpMnBlamF5Z2otQUtYREY4QmxTME1sLXhvbHoycGlDNk9GTl9NZzRPTzVNZDJsR19qMzBrRFUzbzE0TGxaNGJLM05iWmhYLU5n?oc=5",
@@ -2380,6 +2432,19 @@
    "tickers": []
   },
   {
+   "titulo": "Vale (VALE3) não trabalha em IPO para Vale Base Metals, diz CEO",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQS2ZKbjQyVE5FallZZkxkemdNMXJEb0pTTW83UTFrOUVKRUxHV1Z5MUJUN3NISno1MlppcElwMEQ3LVdkNzI3Q0pQbFBFcHloaEUtT05jVFpBb3Ywb3h3aURnemNSMDhRdzlOdDdJWDlUZ2wxSGhuckVGTk1CaUJweUtzX3l5UU4yZmtfOWluanpjekFEdUQwUEllejQ?oc=5",
+   "publicado": "2026-12-01T15:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
    "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
@@ -2389,6 +2454,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bradesco-esclarece-que-trabuco-e-formado-em-historia-e-nao-em-filosofia-npr/",
+   "publicado": "2026-12-01T15:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBDC4"
+   ]
   },
   {
    "titulo": "Ibovespa cai mais de 1% após frustração do mercado com fala de Trabuco",
@@ -2517,19 +2595,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ações do Banco do Brasil sobem mais de 4% com rumores sobre sucessão na presidência",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/10/25/6568-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468085",
-   "publicado": "2026-12-01T12:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
   }
  ]
 }
