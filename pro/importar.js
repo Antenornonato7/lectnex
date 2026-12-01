@@ -163,6 +163,46 @@
         return { data, tipo: resgate ? 'venda' : 'compra', codigo, quantidade: 1, preco: valor, valor, instituicao: emissor || '', origem: 'Nota de operação', cetip,
             ativo: { classe, nome: `${(prod || classe.toUpperCase()).trim()}${cetip ? ' · CETIP ' + cetip : ''}`.slice(0, 120), rf_indexador: idx, rf_taxa: taxa, rf_vencimento: venc, rf_emissor: emissor, rf_fgc: ['cdb', 'lci_lca', 'lc'].includes(classe) ? true : null } };
     }
+    /* ---------- nota de corretagem de futuros (padrão SINACOR / BM&F: XP, Clear, Rico, Genial, Toro…) → operações do Diário ----------
+       Linhas "C/V  Mercadoria  Vencimento  Quantidade  Preço/Ajuste  Tipo do negócio  Vlr de operação  D/C  Taxa operacional".
+       A nota não diz a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem (FIFO) e o resultado
+       (venda − compra) é o mesmo da operação real. Custos da nota (taxas da B3, corretagem, ISS…) rateados por contrato. */
+    const MULT = { WIN: 0.2, IND: 1, WDO: 10, DOL: 50, BIT: 0.1, WSP: 2.5, ISP: 50 };
+    function lerNotaBMF(txt) {
+        const T = txt.replace(/\u00a0/g, ' '), up = T.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!/NOTA DE (NEGOCIACAO|CORRETAGEM)/.test(up) || !/(BM&F|BMF|C\/V\s+MERCADORIA|MERCADORIA)/.test(up)) return null;
+        const dm = up.match(/DATA\s*(?:DO\s*)?PREGAO[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/) || up.match(/(\d{2}\/\d{2}\/\d{4})/);
+        if (!dm) return null;
+        const data = dm[1].split('/').reverse().join('-'), num = v => Number(String(v).replace(/\./g, '').replace(',', '.'));
+        const ops = [];
+        for (const linha of up.split('\n')) {
+            const m = linha.match(/(?:^|\s)([CV])\s+(WIN|WDO|IND|DOL|BIT|WSP|ISP)\s*([FGHJKMNQUVXZ])\s*(\d{2})\b(?:\s+\d{2}\/\d{2}\/\d{4})?\s+(\d{1,5})\s+([\d.]+,\d{1,4})(?:\s+(DAY\s*TRADE|NORMAL))?/);
+            if (m) ops.push({ cv: m[1], merc: m[2], cod: `${m[2]}${m[3]}${m[4]}`, q: +m[5], p: num(m[6]), dt: !m[7] || /DAY/.test(m[7]) });
+        }
+        if (!ops.length) return null;
+        // custos: soma das linhas de taxa da nota (ou "total de custos/despesas" quando existir)
+        const val = re => { const x = up.match(re); return x ? num(x[1]) : 0; };
+        const totalCustos = val(/TOTAL\s+(?:DE\s+)?(?:CUSTOS\s+OPERACIONAIS|DESPESAS)[^0-9]{0,30}([\d.]+,\d{2})/) ||
+            [/TAXA\s+(?:DE\s+)?REGISTRO\s+BM&?F[^0-9]{0,20}([\d.]+,\d{2})/, /TAXAS?\s+BM&?F\s*\(EMOL\+F\.?\s*GAR\)[^0-9]{0,20}([\d.]+,\d{2})/, /TAXA\s+OPERACIONAL[^0-9]{0,20}([\d.]+,\d{2})/, /\bISS\b[^0-9]{0,20}([\d.]+,\d{2})/, /\bCORRETAGEM\b[^0-9]{0,20}([\d.]+,\d{2})/, /OUTROS\s+CUSTOS[^0-9]{0,20}([\d.]+,\d{2})/]
+                .reduce((x, re) => x + val(re), 0);
+        const irrf = val(/I\.?R\.?R\.?F\.?\s*(?:DAY\s*TRADE)?[^0-9]{0,40}([\d.]+,\d{2})/);
+        const trades = [], sobras = [];
+        for (const cod of [...new Set(ops.map(o => o.cod))]) {
+            const C = ops.filter(o => o.cod === cod && o.cv === 'C').map(o => ({ ...o })), V = ops.filter(o => o.cod === cod && o.cv === 'V').map(o => ({ ...o }));
+            while (C.length && V.length) {
+                const c = C[0], v = V[0], q = Math.min(c.q, v.q);
+                trades.push({ data, ativo: cod, multiplicador: MULT[c.merc] || 1, direcao: 'compra', contratos: q, entrada: c.p, saida: v.p });
+                c.q -= q; v.q -= q; if (!c.q) C.shift(); if (!v.q) V.shift();
+            }
+            [...C, ...V].forEach(o => sobras.push(`${o.cv === 'C' ? 'compra' : 'venda'} de ${o.q} ${cod} a ${o.p}`));
+        }
+        const totQ = trades.reduce((x, t) => x + t.contratos, 0) || 1;
+        trades.forEach(t => { t.custos = Math.round(totalCustos * t.contratos / totQ * 100) / 100; });
+        return { data, trades, sobras, totalCustos, irrf, ops: ops.length };
+    }
+    async function lerNotaCorretagem(file) {
+        const buf = await file.arrayBuffer(); return lerNotaBMF(await textoPdf(buf));
+    }
     async function lerArquivo(file) {
         const buf = await file.arrayBuffer(), u = new Uint8Array(buf.slice(0, 4));
         if (u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46) {   // %PDF
@@ -172,5 +212,5 @@
         const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
-    window.LXImport = { lerArquivo, lerNota, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
+    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
 })();

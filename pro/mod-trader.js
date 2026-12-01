@@ -90,6 +90,9 @@
                 ${kpi(ctx, 'Resultado em R', m.nR ? `<span class="${ctx.cls(m.somaR)}">${ctx.num(m.somaR, 1)}R</span>` : '—', m.nR ? `${m.nR} com stop informado` : 'informe o stop para medir em R')}
                 ${kpi(ctx, 'Hoje', `<span class="pv ${ctx.cls(resHoje)}">${ctx.brl(resHoje)}</span>`, `${hojeL.length} operação(ões)${r.dia ? ` · limite ${ctx.brl(-Math.abs(r.dia))}` : ''}`)}
             </div>
+            <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
+                <label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf" multiple hidden></label></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -156,6 +159,7 @@
                 setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${ed ? 'Operação alterada' : 'Operação gravada'}.</div>`; }, 50);
             };
             $('td-cancel').onclick = () => { delete ctx.cache.prefillSinal; ctx.render(); };
+            ligarNota(ctx);
             if (window.LXPRO_LECTNEX) window.LXPRO_LECTNEX.ligarPendentes(ctx);
             // veio de "Operei" numa entrada do LECTNEX: formulário já preenchido, só falta a saída real
             const pf = ctx.cache.prefillSinal; if (pf) {
@@ -345,5 +349,39 @@
             f.onsubmit = e => { e.preventDefault(); const n = id => Number(ctx.$(id).value); ctx.cache.mc = { n: Math.min(1000, Math.max(10, n('mc-n'))), s: Math.min(10000, Math.max(200, n('mc-s'))), cap: n('mc-cap'), ddLim: Math.min(100, Math.max(1, n('mc-dd'))) }; ctx.render(); };
         }
     });
+    /* ---------- importação das notas de corretagem (pro/importar.js lê o PDF) ---------- */
+    function ligarNota(ctx) {
+        const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
+        inp.onchange = async () => {
+            const fs = [...(inp.files || [])]; if (!fs.length) return; inp.value = '';
+            box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
+            const T = await trades(ctx), L = [], avisos = [];
+            for (const f of fs) {
+                try { const r = await window.LXImport.lerNotaCorretagem(f); if (!r) { avisos.push(`${f.name}: não reconheci uma nota de futuros`); continue; }
+                    r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`)); }
+                catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
+            }
+            // já lançada? mesmo dia, contrato, contratos, entrada e saída
+            const igual = (a, b) => a.data === b.data && String(a.ativo).toUpperCase() === String(b.ativo).toUpperCase() && +a.contratos === +b.contratos && +a.entrada === +b.entrada && +a.saida === +b.saida;
+            L.forEach(t => { t.rep = T.some(x => igual(x, t)); t.c = calc(t); });
+            const esc = ctx.esc;
+            box.innerHTML = (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
+                <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th><input type="checkbox" id="tn-todos" checked></th><th>Data</th><th>Contrato</th><th class="r">Qtd.</th><th class="r">Compra</th><th class="r">Venda</th><th class="r">Custos</th><th class="r">Resultado líq.</th></tr></thead><tbody>
+                ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.entrada, 2)}</td><td class="r num">${ctx.num(t.saida, 2)}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
+                </tbody></table></div><p class="small muted" style="margin:6px 0 0">A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.</p>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="btn btn-gold" id="tn-ok" type="button">Lançar no Diário</button><span id="tn-msg" class="small muted"></span></div>` : '');
+            if (!L.length) return;
+            $('tn-todos').onchange = e => box.querySelectorAll('[data-tn]').forEach(c => { c.checked = e.target.checked; });
+            $('tn-ok').onclick = async () => {
+                const sel = [...box.querySelectorAll('[data-tn]:checked')].map(c => L[+c.dataset.tn]); if (!sel.length) return;
+                $('tn-ok').disabled = true;
+                const regs = sel.map(t => ({ data: t.data, ativo: t.ativo, multiplicador: t.multiplicador, direcao: t.direcao, contratos: t.contratos, entrada: t.entrada, saida: t.saida, custos: t.custos, nota: `importado da nota de corretagem (${t.arq})` }));
+                const { error } = await ctx.sb.from('pro_trades').insert(regs);
+                if (error) { $('tn-msg').textContent = 'Erro: ' + error.message; $('tn-ok').disabled = false; return; }
+                await trades(ctx, true); ctx.cache.diarioMes = regs[regs.length - 1].data.slice(0, 7); await ctx.render();
+                setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${regs.length} operação(ões) importada(s) da nota de corretagem.</div>`; }, 50);
+            };
+        };
+    }
     window.LXPRO_TRADER = { trades, metricas, risco, calc, ATIVOS };
 })();
