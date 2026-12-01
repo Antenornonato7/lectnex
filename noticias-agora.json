@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T10:03-03:00",
+  "atualizado_em": "2026-12-01T10:05-03:00",
   "dolar": {
    "anterior": 5.5685,
    "pontos": [
@@ -55,11 +55,15 @@
     ],
     [
      "10:00",
-     5.5559
+     5.5605
     ],
     [
-     "10:03",
-     5.5599
+     "10:05",
+     5.5639
+    ],
+    [
+     "10:06",
+     5.5644
     ]
    ]
   },
@@ -166,6 +170,32 @@
      "WDO"
     ],
     "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:00",
+    "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:01",
+    "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em 0,8% em dezembro",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petrobras-eleva-preco-medio-do-querosene-de-aviacao-para-distribuidoras-em-08-em-dezembro.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
     "dolar30": null
    }
   ]
@@ -665,6 +695,30 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
+   "publicado": "2026-12-01T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em 0,8% em dezembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petrobras-eleva-preco-medio-do-querosene-de-aviacao-para-distribuidoras-em-08-em-dezembro.shtml",
+   "publicado": "2026-12-01T10:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -689,7 +743,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T10:03-03:00",
+ "atualizado_em": "2026-12-01T10:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -703,6 +757,30 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em 0,8% em dezembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petrobras-eleva-preco-medio-do-querosene-de-aviacao-para-distribuidoras-em-08-em-dezembro.shtml",
+   "publicado": "2026-12-01T10:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
+   "publicado": "2026-12-01T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar abre em queda com formação de novo governo Lula e dados dos EUA no radar",
    "fonte": "Folha",
@@ -863,18 +941,6 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
    "publicado": "2026-12-01T08:09-03:00",
    "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bolsas da China caem, enquanto outros mercados da Ásia têm alta",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/12/01/6570-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468082",
-   "publicado": "2026-12-01T07:47-03:00",
-   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
