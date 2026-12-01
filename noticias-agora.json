@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T17:10-03:00",
+  "atualizado_em": "2026-12-01T17:13-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -336,6 +336,10 @@
     [
      "16:50",
      175023.0
+    ],
+    [
+     "16:55",
+     174926.0
     ]
    ]
   },
@@ -736,7 +740,11 @@
     ],
     [
      "17:10",
-     5.5818
+     5.58
+    ],
+    [
+     "17:13",
+     5.5794
     ]
    ]
   },
@@ -1538,8 +1546,23 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.05,
     "dolar30": 0.06
+   },
+   {
+    "hora": "17:00",
+    "titulo": "Bancões sob pressão em 2027: BB inspira preocupação, mas Itaú segue como porto seguro",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU0R0Ym14cVhKR2syVEhGOE1JLS0tTGhTTkk3RzFhUHdIZWtvYkZ1UGtSa1BZX1JyclVoTGhzREhSYnJZcGxuYk1Mdmg3WnBLMU1mSzdsZTN4OXJiMEZoY2VIWUhHZVdiOE9qd292Ym95X0N0a1F1a1V3MjMyN0hMc3dHVVh2bE9GWkMtanBkMVo3TkFUbGJ6OHJFUUdSaHJyMURadVlRZ28wemVNUG1tRl9uUGI3dXR4LU42WFlmX3JMT0gwMFVZTEk0SXFnanfSAdQBQVVfeXFMT25UQlR1LTNwT1haZzhhZ3pzSFNFUDdVSmlNTEUwS3ZmNHp6WGJIOUFnUzItaW42ZDVPcTVHUkVIbVE3dlpGU0Naa3A3X0tTNWJTS3hBaV9iWDhKTHlFaTlwREczZFFlOE5iQm9VMVRWaW0zVTZUdWN3bWRfRGM5TVQ2Z0ZyVkg0RUNwQ0NoN09JYUdRamFjcERObHhabllzQTJlTE1DOU02SlUtZlQza3FNd3RoOEc2WE82Wm9uRndYZkZRcW9rcGM1cEZxdE5YR1EyMGM?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    },
    {
     "hora": "17:04",
@@ -1560,17 +1583,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Treasury yields inch higher as investors await jobs data",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-01T05:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Tempo real: Ibovespa acompanha inflação no Brasil e relatório Jolts nos EUA; veja os destaques desta terça-feira (1)",
    "fonte": "Money Times",
@@ -2519,6 +2531,19 @@
    "tickers": []
   },
   {
+   "titulo": "Bancões sob pressão em 2027: BB inspira preocupação, mas Itaú segue como porto seguro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU0R0Ym14cVhKR2syVEhGOE1JLS0tTGhTTkk3RzFhUHdIZWtvYkZ1UGtSa1BZX1JyclVoTGhzREhSYnJZcGxuYk1Mdmg3WnBLMU1mSzdsZTN4OXJiMEZoY2VIWUhHZVdiOE9qd292Ym95X0N0a1F1a1V3MjMyN0hMc3dHVVh2bE9GWkMtanBkMVo3TkFUbGJ6OHJFUUdSaHJyMURadVlRZ28wemVNUG1tRl9uUGI3dXR4LU42WFlmX3JMT0gwMFVZTEk0SXFnanfSAdQBQVVfeXFMT25UQlR1LTNwT1haZzhhZ3pzSFNFUDdVSmlNTEUwS3ZmNHp6WGJIOUFnUzItaW42ZDVPcTVHUkVIbVE3dlpGU0Naa3A3X0tTNWJTS3hBaV9iWDhKTHlFaTlwREczZFFlOE5iQm9VMVRWaW0zVTZUdWN3bWRfRGM5TVQ2Z0ZyVkg0RUNwQ0NoN09JYUdRamFjcERObHhabllzQTJlTE1DOU02SlUtZlQza3FNd3RoOEc2WE82Wm9uRndYZkZRcW9rcGM1cEZxdE5YR1EyMGM?oc=5",
+   "publicado": "2026-12-01T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
    "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
@@ -2560,7 +2585,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T17:10-03:00",
+ "atualizado_em": "2026-12-01T17:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2585,6 +2610,19 @@
    "tickers": [
     "BPAC11",
     "PETR4"
+   ]
+  },
+  {
+   "titulo": "Bancões sob pressão em 2027: BB inspira preocupação, mas Itaú segue como porto seguro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU0R0Ym14cVhKR2syVEhGOE1JLS0tTGhTTkk3RzFhUHdIZWtvYkZ1UGtSa1BZX1JyclVoTGhzREhSYnJZcGxuYk1Mdmg3WnBLMU1mSzdsZTN4OXJiMEZoY2VIWUhHZVdiOE9qd292Ym95X0N0a1F1a1V3MjMyN0hMc3dHVVh2bE9GWkMtanBkMVo3TkFUbGJ6OHJFUUdSaHJyMURadVlRZ28wemVNUG1tRl9uUGI3dXR4LU42WFlmX3JMT0gwMFVZTEk0SXFnanfSAdQBQVVfeXFMT25UQlR1LTNwT1haZzhhZ3pzSFNFUDdVSmlNTEUwS3ZmNHp6WGJIOUFnUzItaW42ZDVPcTVHUkVIbVE3dlpGU0Naa3A3X0tTNWJTS3hBaV9iWDhKTHlFaTlwREczZFFlOE5iQm9VMVRWaW0zVTZUdWN3bWRfRGM5TVQ2Z0ZyVkg0RUNwQ0NoN09JYUdRamFjcERObHhabllzQTJlTE1DOU02SlUtZlQza3FNd3RoOEc2WE82Wm9uRndYZkZRcW9rcGM1cEZxdE5YR1EyMGM?oc=5",
+   "publicado": "2026-12-01T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
    ]
   },
   {
