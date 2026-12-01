@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T11:15-03:00",
+  "atualizado_em": "2026-12-01T11:18-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -55,11 +55,11 @@
     ],
     [
      "11:00",
-     177573.0
+     177489.0
     ],
     [
-     "11:00",
-     177573.0
+     "11:03",
+     177476.0
     ]
    ]
   },
@@ -176,11 +176,11 @@
     ],
     [
      "11:15",
-     5.5861
+     5.587
     ],
     [
-     "11:16",
-     5.5856
+     "11:18",
+     5.5891
     ]
    ]
   },
@@ -454,7 +454,7 @@
      "ALUP11",
      "CXSE3"
     ],
-    "ibov30": -0.38,
+    "ibov30": -0.43,
     "dolar30": 0.35
    },
    {
@@ -526,7 +526,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.3
    },
    {
     "hora": "10:55",
@@ -1300,7 +1300,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T11:15-03:00",
+ "atualizado_em": "2026-12-01T11:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1341,6 +1341,18 @@
    ]
   },
   {
+   "titulo": "Tempo real: Ibovespa perde força e cai à espera de Trabuco; dólar ganha força e volta a se aproximar de R$ 5,60",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
+   "publicado": "2026-12-01T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
@@ -1352,10 +1364,10 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa perde força e cai à espera de Trabuco; dólar opera próximo da estabilidade",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
-   "publicado": "2026-12-01T10:54-03:00",
+   "titulo": "Ibovespa e dólar rondam estabilidade à espera de falas de Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
+   "publicado": "2026-12-01T10:52-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1461,27 +1473,18 @@
    "tickers": []
   },
   {
-   "titulo": "Prefixados do Tesouro têm leve alta em dia de primeira fala de Trabuco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSlJZZVFlQzdtQkNyYjAxLV9PSXNmZjF5Q1ZyT19ad2g3X0lRYjVCOXJtWk1ERGFQWDRzQm5RTDZpNTB1VG1wdjNiYjhSdlRDVGUtRDM4cUFqeVB1VllPdW1tYkFYVlc3OFRRMm8tM2cyQkFjTWM1MHhzaDBMTFI3S1lhaTE2SVByUzI3NFRMeTnSAZYBQVVfeXFMTVlFY1IyWVA3ZS1EZ1FqLU1Dc2pVUVUzcVFvZ0xVZ01ib3pJNUdJejlYQ3NfOGhsd2RSU3VoZ2NJTTEwLXprUnNpRHgyX0xLdXhRZ3VYazVwMkIzbUhVLWhabUljdnE2Y0hIVDgwZWFkMHR6RHZLV0RpV19wMUdFLWRXeDZDYnZHbHYycWlVaGdxNFRTdFF3?oc=5",
-   "publicado": "2026-12-01T10:16-03:00",
-   "impacto": "medio",
+   "titulo": "‘Efeito Trabuco’: dólar tomba 4% e fecha em R$ 5,51; Ibovespa cai com pressão de Vale e Petrobras",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWFpiZzA1bmVKS2JHXzhWcnhDMVdxd0hFSzZ1UEVEVUV5b0tYVW9LZGg1S3U4dDFrN19lallRczNieHNRV21xVF9EdHpQanhKdXd2M2JKLURXSHhhX2EzcjBzcTVYOFpMenBOWE41X21VOWQyR3lLUEhrSTQ0N29teFN5eHdqTThlRjZBdHVYZm4ya3dPSmgzREFFZjNPbV9JRDdDYmJQZXU1eWpPOUpydDZFcFRwRGNsbkhrSEhBX2hPc1liX2ptQVM3a0xpNVNDeFE?oc=5",
+   "publicado": "2026-12-01T09:48-03:00",
+   "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "B3 divulga 1ª prévia da nova carteira do Ibovespa com entrada de 2 ações",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDF2R0lsMHQ5d3NGcVdhVmRpY2c1QTUtSWJNTm9iY1BlNndJanF2OWRHTDhLeVo1QTJDVGpGNXpfbG5xS3JGOEdOWlF2U0NfNTBFS3BoakN4dHFLZElFYWhuc2ZmSEJ5dExnX01aWk9xTlV0RFRQOUkyNUpfY1N1TU13RVVzRnhYZDZZa3E5SElNMFZSMnZNUWZUb1o3c3AzTzBXLUJyUGVGY0xGQVNpctIBtgFBVV95cUxPUnVLSDczM29UekU1a19jMDNFa2NuRzYzdnpxcUR6UTdOc3FXLTZvWl84YzZQMWxLeGFvNE01U3NINUdDdEFTT2liMVNSaDNKalUtWmZyRU9GRTIwZGhMS2JkempWQ3lfa1l2WGVZQlFpb3RDWHM4VVBLMDE2OUJfY0c5Sm9oZlg0N1NxeFBXVko2MWFpckRLTndYaGgzdEo5azQ3djJNbklPSkctLTJzd2xIUVBQZw?oc=5",
-   "publicado": "2026-12-01T09:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
+    "WIN",
+    "WDO"
    ],
    "tickers": [
-    "B3SA3"
+    "PETR4",
+    "VALE3"
    ]
   },
   {
