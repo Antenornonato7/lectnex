@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T14:20-03:00",
+  "atualizado_em": "2026-12-01T14:23-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -203,7 +203,11 @@
     ],
     [
      "14:05",
-     176395.0
+     176346.0
+    ],
+    [
+     "14:08",
+     176357.0
     ]
    ]
   },
@@ -468,7 +472,11 @@
     ],
     [
      "14:20",
-     5.5735
+     5.572
+    ],
+    [
+     "14:23",
+     5.5701
     ]
    ]
   },
@@ -1074,7 +1082,7 @@
     "tickers": [
      "RENT3"
     ],
-    "ibov30": null,
+    "ibov30": -0.03,
     "dolar30": 0.08
    },
    {
@@ -1104,6 +1112,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.0
+   },
+   {
+    "hora": "14:16",
+    "titulo": "Trabuco defende responsabilidade fiscal e prega parceria com o Congresso e o Judiciário",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/trabuco-fazenda-febraban-responsabilidade-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -2050,6 +2071,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trabuco defende responsabilidade fiscal e prega parceria com o Congresso e o Judiciário",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/trabuco-fazenda-febraban-responsabilidade-fiscal/",
+   "publicado": "2026-12-01T14:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2079,7 +2111,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T14:20-03:00",
+ "atualizado_em": "2026-12-01T14:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2092,6 +2124,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Trabuco defende responsabilidade fiscal e prega parceria com o Congresso e o Judiciário",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/trabuco-fazenda-febraban-responsabilidade-fiscal/",
+   "publicado": "2026-12-01T14:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Nomeação de Trabuco para a Fazenda foi gesto de pragmatismo de Lula, diz Galípolo",
    "fonte": "InfoMoney",
@@ -2216,31 +2259,6 @@
    "tickers": [
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Vale projeta produzir 1 milhão de toneladas de cobre por ano até 2040",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSmdyZHBLaGlEQ0Z1SHFFaHVnbDV1cEM2WlpOako3bmswWjd0aDF3ZWVSMWRrLXBjWW5pbWFIUl9oVHpwV2pOX1lCSGs1T1RTaS00TjU1T2FTOUVvaUp4THg4a0hWa3NpNmVKSjEyZ1BWbllQM1BSS0dfalZ4STUtTFdhSXFyWkk4TVc1aktwMEp6WE1WMnc4Njlvb05oc252b0l6Sk9acW0?oc=5",
-   "publicado": "2026-12-01T12:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
-   "publicado": "2026-12-01T11:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
