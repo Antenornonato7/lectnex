@@ -6,6 +6,34 @@
     const CL = { acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' };
     const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     const nomeMes = k => `${MES[+k.slice(5) - 1]}/${k.slice(0, 4)}`;
+
+    /* DARF pronto: os campos do Sicalc (código, período de apuração, vencimento, valor) com botão de copiar, somando swing trade e day trade */
+    const SICALC = 'https://sicalc.receita.fazenda.gov.br/sicalc/principal';
+    function darfPronto(ctx, T) {
+        const box = ctx.$('ir-darf'); if (!box) return;
+        const { DB, brl, dBR, esc } = ctx, hoje = ctx.hoje(), at = id => DB.ativos.find(a => a.id === id) || {};
+        const SW = window.LXCalc.irMensal(DB.movs, id => CL[at(id).classe] || null).meses, DT = T && T.length && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(T) : [];
+        const meses = {}; SW.forEach(m => { if (m.darf > 0) (meses[m.mes] = meses[m.mes] || { sw: 0, dt: 0, venc: m.vencimento }).sw += m.darf; });
+        DT.forEach(m => { if (m.darf > 0) (meses[m.mes] = meses[m.mes] || { sw: 0, dt: 0, venc: m.vencimento }).dt += m.darf; });
+        const pago = ctx.PREFS.darfPago || {}, fechado = k => k < hoje.slice(0, 7) && !pago[k], abertos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc >= hoje).sort((a, b) => a[0].localeCompare(b[0]));
+        const vencidos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc < hoje).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 3);
+        if (!abertos.length && !vencidos.length) { box.innerHTML = ''; return; }
+        const fimMes = k => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
+        const cp = (rot, v, mostra) => `<div class="dp-c"><div class="muted small">${rot}</div><div class="dp-v"><b class="num pv">${esc(mostra || v)}</b><button type="button" class="btn btn-ghost dp-cp" data-cp="${esc(v)}" aria-label="Copiar ${esc(rot)}">Copiar</button></div></div>`;
+        const card = ([k, v], venc) => { const tot = Math.round((v.sw + v.dt) * 100) / 100, val = tot.toFixed(2).replace('.', ',');
+            return `<div class="panel dp" style="${venc ? 'border-color:rgba(229,72,77,.5)' : 'border-color:rgba(212,179,106,.5)'}">
+                <h2>DARF pronto · ${nomeMes(k)} ${venc ? '<span class="pill" style="background:rgba(229,72,77,.15);color:var(--neg)">VENCIDO</span>' : ''}</h2>
+                <div class="dp-g">${cp('Código da receita', '6015')}${cp('Período de apuração', dBR(fimMes(k)))}${cp('Vencimento', dBR(v.venc))}${cp('Valor principal (R$)', val, brl(tot))}</div>
+                ${v.sw && v.dt ? `<p class="small muted" style="margin:8px 0 0">Soma de swing trade (${brl(v.sw)}) e day trade (${brl(v.dt)}): os dois vão no mesmo DARF.</p>` : ''}
+                <p style="margin:8px 0 0"><button type="button" class="btn btn-ghost dp-cp" data-pago="${k}">Já paguei este DARF</button></p>
+                ${venc ? '<p class="small" style="margin:8px 0 0">Pago depois do vencimento: o Sicalc calcula multa (0,33% ao dia, até 20%) e juros Selic sozinho; use a data em que vai pagar.</p>' : ''}
+            </div>`; };
+        box.innerHTML = `${abertos.map(e => card(e, false)).join('')}${vencidos.map(e => card(e, true)).join('')}
+            <p class="small" style="margin:8px 0 0"><a class="btn btn-ghost" href="${SICALC}" target="_blank" rel="noopener">Abrir o Sicalc da Receita ↗</a>
+            <span class="muted">No Sicalc: Preenchimento rápido → código 6015 → período de apuração → valor. Confira os números antes de pagar.</span></p>`;
+        box.querySelectorAll('[data-pago]').forEach(b => b.onclick = () => { ctx.PREFS.darfPago = Object.assign({}, ctx.PREFS.darfPago || {}, { [b.dataset.pago]: hoje }); ctx.salvarPrefs(); darfPronto(ctx, T); });
+        box.querySelectorAll('.dp-cp[data-cp]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.cp); b.textContent = 'Copiado ✓'; } catch (_) { b.textContent = b.dataset.cp; } setTimeout(() => { b.textContent = 'Copiar'; }, 1600); });
+    }
     MODS.push({
         id: 'ir',
         html(ctx) {
@@ -20,11 +48,12 @@
             const nomeAt = id => esc(at(id).codigo || '?');
             const cab = `<div class="page-h"><h1>Wealth Management<span class="dot">·</span><em>IR do mês</em></h1></div>`;
             const dt = '<div id="ir-dt" style="margin-top:14px"></div>';
-            if (!L.length) return cab + `<div class="panel"><h2>Swing trade (ações, ETFs, BDRs e FIIs)</h2><p class="muted">Aparece quando houver vendas de ações, ETFs, BDRs ou FIIs nas suas movimentações (lance à mão ou importe o extrato de Negociação da B3).</p></div>` + dt;
+            if (!L.length) return cab + '<div id="ir-darf" style="margin-bottom:14px"></div>' + `<div class="panel"><h2>Swing trade (ações, ETFs, BDRs e FIIs)</h2><p class="muted">Aparece quando houver vendas de ações, ETFs, BDRs ou FIIs nas suas movimentações (lance à mão ou importe o extrato de Negociação da B3).</p></div>` + dt;
             return cab + `
             <div class="grid kpis">${k('Próximo DARF', prox ? brl(prox.darf) : 'nada a pagar', prox ? `${nomeMes(prox.mes)} · vence ${dBR(prox.vencimento)} · código 6015` : 'nenhum imposto em aberto')}
                 ${k('Prejuízo a compensar · ações/ETFs/BDRs', brl(ult.prejComum), 'abate lucros futuros')}${k('Prejuízo a compensar · FIIs', brl(ult.prejFii), 'só compensa com FIIs')}
                 ${k('Vendas de ações no mês atual', brl((R.meses.find(m => m.mes === hoje.slice(0, 7)) || { vendasAcoes: 0 }).vendasAcoes), 'isento até R$ 20.000 em vendas')}</div>
+            <div id="ir-darf" style="margin-top:14px"></div>
             ${R.dayTradeAtivos.length ? `<div class="note" style="margin-top:12px">Compra e venda do mesmo ativo no mesmo dia (day trade, 20%) ficou de fora deste cálculo: ${R.dayTradeAtivos.map(nomeAt).join(', ')}.</div>` : ''}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Mês a mês</h2><table><thead><tr><th>Mês</th><th class="r">Vendas de ações</th><th class="r">Resultado ações</th><th class="r">ETFs/BDRs</th><th class="r">FIIs</th><th class="r">Compensado</th><th class="r">IRRF (0,005%)</th><th class="r">DARF</th><th>Vencimento</th></tr></thead><tbody>
             ${L.map(m => `<tr><td><b>${nomeMes(m.mes)}</b>${m.isento && m.lucroAcoes > 0 ? '<div class="small pos">lucro de ações isento</div>' : ''}</td>
@@ -41,9 +70,11 @@
         },
         // day trade: operações do Diário de trades (WIN, WDO…), resultado líquido de custos
         async ligar(ctx) {
-            const box = ctx.$('ir-dt'); if (!box || !window.LXPRO_TRADER || !window.LXCalc.irDayTrade) return;
-            let T = []; try { T = await window.LXPRO_TRADER.trades(ctx); } catch (_) { box.innerHTML = '<div class="alert">Não foi possível ler o Diário de trades.</div>'; return; }
+            const box = ctx.$('ir-dt'); if (!box) return;
+            let T = []; if (window.LXPRO_TRADER && window.LXCalc.irDayTrade) { try { T = await window.LXPRO_TRADER.trades(ctx); } catch (_) { box.innerHTML = '<div class="alert">Não foi possível ler o Diário de trades.</div>'; } }
             if (!ctx.$('ir-dt')) return;
+            try { darfPronto(ctx, T); } catch (_) { }
+            if (!window.LXPRO_TRADER || !window.LXCalc.irDayTrade || box.innerHTML) return;
             const { brl, dBR, cls } = ctx, M = window.LXCalc.irDayTrade(T).reverse(), hoje = ctx.hoje();
             if (!M.length) { box.innerHTML = '<div class="panel"><h2>Day trade (Diário de trades)</h2><p class="muted">Aparece quando houver operações no Diário de trades.</p></div>'; return; }
             const prox = M.filter(m => m.darf > 0 && m.vencimento >= hoje).sort((a, b) => a.vencimento.localeCompare(b.vencimento))[0];

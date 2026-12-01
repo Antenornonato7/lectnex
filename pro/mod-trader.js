@@ -66,6 +66,32 @@
                 <td><div style="height:6px;background:var(--line);border-radius:3px"><div style="height:6px;width:${w.toFixed(1)}%;border-radius:3px;background:${m.liq >= 0 ? 'var(--pos)' : 'var(--neg)'}"></div></div></td>
                 <td class="r num pv ${ctx.cls(m.exp)}">${ctx.brl(m.exp)}</td><td class="r num">${m.payoff != null ? ctx.num(m.payoff, 2) : '—'}</td><td class="r num ${ctx.cls(m.expR)}">${m.expR != null ? ctx.num(m.expR, 2) + 'R' : '—'}</td></tr>`; }).join('')}</tbody></table></div>`;
     }
+    /* Tempo de operação (entrada → saída) em faixas; o dígito inicial só ordena e é removido na tabela */
+    function duracaoFaixa(t) {
+        if (!t.hora_entrada || !t.hora_saida) return null;
+        const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + (b || 0); };
+        const d = mn(t.hora_saida) - mn(t.hora_entrada); if (d < 0) return null;
+        return d < 5 ? '1 até 5 min' : d < 15 ? '2 5 a 15 min' : d < 60 ? '3 15 a 60 min' : '4 mais de 1 hora';
+    }
+    /* Mapa de calor: horário de entrada × dia da semana, com o melhor e o pior horário em destaque */
+    function mapaHorario(ctx, L) {
+        const C = {}, H = new Set(), porH = {};
+        L.forEach(t => { if (!t.hora_entrada) return; const h = +t.hora_entrada.slice(0, 2), d = new Date(t.data + 'T12:00:00').getDay(); if (d < 1 || d > 5) return;
+            H.add(h); const k = h + '-' + d; (C[k] = C[k] || []).push(t.liq); (porH[h] = porH[h] || []).push(t.liq); });
+        const hs = [...H].sort((a, b) => a - b); if (hs.length < 2) return '';
+        const mx = Math.max(...Object.values(C).map(v => Math.abs(soma(v))), 1);
+        const media = h => soma(porH[h]) / porH[h].length, elegiveis = hs.filter(h => porH[h].length >= 3);
+        const ord = (elegiveis.length >= 2 ? elegiveis : hs).slice().sort((a, b) => media(b) - media(a));
+        const melhor = ord[0], pior = ord[ord.length - 1];
+        const cel = (h, d) => { const v = C[h + '-' + d]; if (!v) return '<td class="hm-c" style="background:transparent"></td>';
+            const s = soma(v), a = (0.15 + 0.75 * Math.abs(s) / mx).toFixed(2), cor = s >= 0 ? `rgba(0,180,162,${a})` : `rgba(229,72,77,${a})`;
+            return `<td class="hm-c num" style="background:${cor}" title="${v.length} operações · ${ctx.esc(ctx.brl(s))}">${v.length}</td>`; };
+        return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Mapa de calor: horário × dia <span class="src">RESULTADO LÍQUIDO</span></h2>
+            <p class="small" style="margin:0 0 10px">Melhor horário: <b>${melhor}h</b> (média <span class="pv ${ctx.cls(media(melhor))}">${ctx.brl(media(melhor))}</span> por operação) · pior: <b>${pior}h</b> (média <span class="pv ${ctx.cls(media(pior))}">${ctx.brl(media(pior))}</span>)${elegiveis.length >= 2 ? '' : ' · <span class="muted">poucos dados, considere com cautela</span>'}</p>
+            <table class="hm"><thead><tr><th></th>${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map(d => `<th class="c">${d}</th>`).join('')}</tr></thead><tbody>
+            ${hs.map(h => `<tr><td class="num">${String(h).padStart(2, '0')}h</td>${[1, 2, 3, 4, 5].map(d => cel(h, d)).join('')}</tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Número = operações. Verde ganhou, vermelho perdeu; quanto mais forte a cor, maior o valor. Toque ou passe o mouse para ver o resultado.</p></div>`;
+    }
     const semanaDe = d => { const x = new Date(d + 'T12:00:00'); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return x.toISOString().slice(0, 10); };
     const risco = ctx => Object.assign({ capital: null, pct: 1, dia: null, semana: null, maxOps: null, regras: '' }, ctx.PREFS.risco || {});
 
@@ -230,7 +256,10 @@
                 ${tabelaGrupo(ctx, 'Por horário de entrada', L, t => t.hora_entrada ? t.hora_entrada.slice(0, 2) + 'h' : null, (a, b) => a.localeCompare(b))}
                 ${tabelaGrupo(ctx, 'Por dia da semana', L, t => { const d = new Date(t.data + 'T12:00:00').getDay(); return d + ' ' + SEM[d]; }, (a, b) => a.localeCompare(b)).replace(/<td>(\d) /g, '<td>')}
                 ${tabelaGrupo(ctx, 'Por ativo e direção', L, t => `${t.ativo} · ${t.direcao}`)}
+                ${tabelaGrupo(ctx, 'Por origem', L, t => t.sinal_id ? 'Entrada do LECTNEX' : 'Manual')}
+                ${tabelaGrupo(ctx, 'Por tempo de operação', L, duracaoFaixa, (a, b) => a.localeCompare(b)).replace(/<td>\d /g, '<td>')}
             </div>
+            ${mapaHorario(ctx, L)}
             <p class="small muted" style="margin:10px 0 0">Tudo líquido de custos. Expectativa = resultado médio por operação. Payoff e profit factor só aparecem quando há ganhos e perdas no período. Estatística do passado não garante o futuro.</p>`
             : '<div class="empty">Sem operações neste período.</div>'}`;
         },

@@ -581,6 +581,48 @@ def texto_placar(res, mes):
     return txt
 
 
+def placar_aprovacao(f=None, dias=7):
+    """Placar da semana na fila do Telegram: por peça, quantas foram aprovadas (publicadas), descartadas e expiradas.
+    Mostra o que o dono realmente usa, para cortar do kit o que vive sendo descartado."""
+    if f is None:
+        f, _ = fila_ler()
+    limite = dt.datetime.now(BRT) - dt.timedelta(days=dias)
+    grupos = {}
+    for x in f.get('pedidos', []):
+        if x.get('so_facebook'):
+            continue
+        try:
+            if dt.datetime.fromisoformat(x['criado']) < limite:
+                continue
+        except Exception:
+            continue
+        pid = x.get('id', '')
+        chave = pid.split('-kit-', 1)[1] if '-kit-' in pid else (x.get('tipo') or 'outro')
+        g = grupos.setdefault(chave, {'publicado': 0, 'descartado': 0, 'expirado': 0, 'aguardando': 0})
+        st = x.get('status')
+        if st in g:
+            g[st] += 1
+    if not grupos:
+        return []
+    tot = {k: sum(g[k] for g in grupos.values()) for k in ('publicado', 'descartado', 'expirado', 'aguardando')}
+    decididos = tot['publicado'] + tot['descartado'] + tot['expirado']
+    txt = ['', f'🗳️ <b>Aprovação da semana</b> ({tot["publicado"]} aprovados · {tot["descartado"]} descartados · {tot["expirado"]} sem resposta)']
+    def taxa(g):
+        d = g['publicado'] + g['descartado'] + g['expirado']
+        return g['publicado'] / d if d else -1
+    for chave, g in sorted(grupos.items(), key=lambda kv: (-taxa(kv[1]), kv[0])):
+        d = g['publicado'] + g['descartado'] + g['expirado']
+        pc = f'{taxa(g) * 100:.0f}%' if d else '—'
+        extra = f' · {g["aguardando"]} aguardando' if g['aguardando'] else ''
+        txt.append(f'• {esc(chave)}: ✅ {g["publicado"]} · 🗑️ {g["descartado"]} · ⏳ {g["expirado"]} ({pc}){extra}')
+    ruins = [c for c, g in grupos.items() if (g['descartado'] + g['expirado']) >= 3 and g['publicado'] == 0]
+    if ruins:
+        txt.append(f'💡 Nada aprovado em: {esc(", ".join(sorted(ruins)))}. Vale tirar do kit ou mudar o formato.')
+    elif decididos:
+        txt.append(f'💡 Taxa geral de aprovação: {tot["publicado"] / decididos * 100:.0f}%.')
+    return txt
+
+
 def relatorio_redes():
     """Relatório semanal no Telegram privado (domingo): seguidores no Instagram, Facebook e Discord com a variação da semana,
     e os posts dos últimos 7 dias ordenados por alcance, para saber o que repetir."""
@@ -691,6 +733,10 @@ def relatorio_redes():
             hist['formatos'] = hist['formatos'][-12:]
         except Exception as e:
             linhas.append(f'Placar dos formatos: sem dados ({str(e)[:80]})')
+    try:
+        txt += placar_aprovacao()
+    except Exception as e:
+        linhas.append(f'Aprovação da semana: sem dados ({str(e)[:80]})')
     txt += linhas and ['', '<i>' + esc(' · '.join(linhas)) + '</i>'] or []
     tg('sendMessage', chat_id=admin(), text='\n'.join(txt)[:4090], parse_mode='HTML', disable_web_page_preview=True)
     hist['ultimo'] = {k: v for k, v in atual.items() if v is not None}
@@ -906,5 +952,10 @@ if __name__ == '__main__':
         relatorio_redes()
     elif cmd == 'vigia-kit':
         vigia_kit()
+    elif cmd == 'placar-aprovacao':
+        linhas = placar_aprovacao()
+        if linhas and os.environ.get('TELEGRAM_BOT_TOKEN') and admin():
+            tg('sendMessage', chat_id=admin(), text='\n'.join(linhas).strip()[:4090], parse_mode='HTML')
+        print('\n'.join(linhas) or 'Sem pedidos na semana.')
     elif cmd == 'kit':
         kit_instagram(os.environ.get('KIT_DIA') or None, [c for c in os.environ.get('KIT_PECAS', '').replace(',', ' ').split() if c] or None)

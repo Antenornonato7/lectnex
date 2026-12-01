@@ -106,6 +106,27 @@ async function vigiaIndicador(sb: any, app: string, key: string) {
     return Response.json({ vigia: out });
 }
 
+// lembrete da declaração anual do IR: dia 16/03 (temporada aberta) e 15/05 (reta final); o prazo exato sai todo ano em instrução da Receita
+export function textoIrpf(agora: Date) {
+    const b = new Date(agora.getTime() - 3 * 3600e3), y = b.getUTCFullYear(), ano = y - 1, final = b.getUTCMonth() + 1 === 5;
+    const titulo = final ? `Lectnex PRO · Reta final do IR ${y}` : `Lectnex PRO · Declaração do IR ${y} aberta`;
+    const corpo = ano >= 2027
+        ? `Bens e Direitos em 31/12/${ano}, rendimentos e renda variável mês a mês já estão montados em Declaração anual. ${final ? 'O prazo costuma terminar no fim de maio: confira a data na Receita.' : 'Entregar cedo adianta a restituição.'}`
+        : `O Lectnex monta a declaração a partir do ano de 2027. Para a de ${ano}, use os informes de rendimentos das corretoras. ${final ? 'O prazo costuma terminar no fim de maio: confira a data na Receita.' : ''}`.trim();
+    return { titulo, corpo, url: 'https://lectnex.com.br/pro/#/ir-anual', chave: `${y}:${final ? 'final' : 'abertura'}` };
+}
+// deno-lint-ignore no-explicit-any
+async function lembreteIrpf(sb: any, app: string, key: string) {
+    const T = textoIrpf(new Date()), out: string[] = [];
+    const { data: donos } = await sb.from('pro_ativos').select('user_id');
+    for (const uid of [...new Set((donos || []).map((d: { user_id: string }) => d.user_id))]) {
+        const { data: cfg } = await sb.from('pro_config').select('prefs').eq('user_id', uid).maybeSingle();
+        if ((((cfg && cfg.prefs) || {}) as Record<string, unknown>).irpfPush === false) { out.push('desligado'); continue; }
+        out.push(await push(app, key, uid as string, `irpf:${uid}:${T.chave}`, T.titulo, T.corpo, T.url));
+    }
+    return Response.json({ irpf: out });
+}
+
 export async function tratar(req: Request): Promise<Response> {
     if (req.method !== 'POST') return new Response('método não permitido', { status: 405 });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -118,6 +139,7 @@ export async function tratar(req: Request): Promise<Response> {
     let corpo: { tipo?: string } = {}; try { corpo = await req.json(); } catch (_) { /* vazio */ }
     if (corpo.tipo === 'indicador') return vigiaIndicador(sb, app, key);
     if (corpo.tipo === 'darf') return lembreteDarf(sb, app, key);
+    if (corpo.tipo === 'irpf') return lembreteIrpf(sb, app, key);
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
     // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
     const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');
