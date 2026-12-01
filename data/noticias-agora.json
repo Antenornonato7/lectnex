@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T13:08-03:00",
+  "atualizado_em": "2026-12-01T13:38-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     176408.0
+     176245.0
     ],
     [
-     "12:53",
-     176336.0
+     "12:55",
+     176368.0
+    ],
+    [
+     "13:00",
+     176358.0
+    ],
+    [
+     "13:05",
+     176402.0
+    ],
+    [
+     "13:10",
+     176362.0
+    ],
+    [
+     "13:15",
+     176466.0
+    ],
+    [
+     "13:20",
+     176502.0
+    ],
+    [
+     "13:23",
+     176524.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.5593
+     5.5555
     ],
     [
-     "13:08",
-     5.5555
+     "13:10",
+     5.5543
+    ],
+    [
+     "13:15",
+     5.5506
+    ],
+    [
+     "13:20",
+     5.5523
+    ],
+    [
+     "13:25",
+     5.5536
+    ],
+    [
+     "13:30",
+     5.5568
+    ],
+    [
+     "13:35",
+     5.5619
+    ],
+    [
+     "13:38",
+     5.5614
     ]
    ]
   },
@@ -859,7 +907,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": 0.14,
+    "ibov30": 0.04,
     "dolar30": -0.2
    },
    {
@@ -874,7 +922,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.17
    },
    {
@@ -889,8 +937,8 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.09,
+    "dolar30": -0.15
    },
    {
     "hora": "12:58",
@@ -904,8 +952,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.09,
+    "dolar30": -0.15
    },
    {
     "hora": "13:02",
@@ -920,7 +968,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.05
+   },
+   {
+    "hora": "13:07",
+    "titulo": "Venezuelanos recorrem a dólares digitais, e transações com criptomoedas superam US$ 1 bi por mês",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/venezuelanos-recorrem-a-dolares-digitais-e-transacoes-com-criptomoedas-superam-us-1-bi-por-mes.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.12
    }
   ]
  },
@@ -1806,6 +1867,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Venezuelanos recorrem a dólares digitais, e transações com criptomoedas superam US$ 1 bi por mês",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/venezuelanos-recorrem-a-dolares-digitais-e-transacoes-com-criptomoedas-superam-us-1-bi-por-mes.shtml",
+   "publicado": "2026-12-01T13:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1835,7 +1907,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T13:08-03:00",
+ "atualizado_em": "2026-12-01T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1843,12 +1915,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Venezuelanos recorrem a dólares digitais, e transações com criptomoedas superam US$ 1 bi por mês",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/venezuelanos-recorrem-a-dolares-digitais-e-transacoes-com-criptomoedas-superam-us-1-bi-por-mes.shtml",
+   "publicado": "2026-12-01T13:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "'Sentar nessa cadeira é difícil em qualquer lugar do mundo', diz Galípolo a Trabuco; acompanhe ao vivo o almoço da Febraban",
    "fonte": "Folha",
@@ -1962,23 +2044,11 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa a 204 mil ou abaixo de 140 mil? Para Kinea, a âncora fiscal decide",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaHFqSU9ZclU1OTJpWVR6LV9zbnZrQTAzYTh2Q2dyUTd4bGdxbjdVQThhZS1aeFp0ZG1hZktTSl9DNVNVbjhYLUN6eG9acXdtZUdsWUFOYU9tTGk0T3hBNjdfTExUZEVyZDZIQlo5Wnc0TmExc2FSTDlOT0Q5cHpBaFRkZ3Yyek9GY05ra3VoQVF3U0MyNEV5MjQ3d2FnblJSOGJ4MnliUF8tUFo2?oc=5",
-   "publicado": "2026-12-01T11:37-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar volta a cair; Ibovespa recua 1% à espera de falas de Trabuco na Febraban",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMzNvMHAtbGRkWWJVWmg1U0FwT2cyY1p0eHdmSDNqZEVnWFJuWEd1YUlGbGExem5MQ0dSWTRJU2ZhbGEtbEUxOGJlTE5VVW1RWTNxYzVhaDVOZnUzaDA4SHZZS2dfTEFhRmV6TWFyYllFNGQybmpKWDRoLTFPU1ZieW92RjR6ajdOWFFfT2RTRlg4UHhqWXBZblpFdlJmcXotdFdPUVVvSmViZW1vTEJPTmJQTnRXdklrT2ZmeUNjRXl1Qml4VTV0QWgwSjNpTGwtRzM4bVNpY21CVGlZVGfSAeMBQVVfeXFMTWkyVy1DSTJrLUNNdl9lcnNOUXhTNVprQVpacFVVWlVzRmlza094SEVVZUVoeTZEZjJCSjl6QnZEd1lBOG5pa3Yza3FTVWxvc2F0NjJvQWRyWUFiYmJFSmhFMUlKeVRYV2VSUlYxU0VLT19JVUl2eXN0NmJlaXpOdnZvd1NRSURQSkU1TmhCamVlSTlhZVQ5WjNmZEhRU05DRUxRdlVvclNrS085d3RWRUpGOWhKSEt2Sm1zb2dRQ2pIam1xaTI5RVN2VnA3dDJkQnVPSm50MTBlOW12VUxUZ2xKVkU?oc=5",
-   "publicado": "2026-12-01T11:26-03:00",
-   "impacto": "alto",
+   "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
+   "publicado": "2026-12-01T11:21-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
@@ -1998,6 +2068,18 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "North Korea’s Kim Jong Un holds talks with China’s Xi in historic state visit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/north-korea-kim-jong-un-china-xi-meeting.html",
+   "publicado": "2026-12-01T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ibovespa aos 244 mil pontos em 2027? BB revela o que pode destravar uma alta de até 37% da bolsa",
@@ -2035,17 +2117,6 @@
    "tickers": [
     "BBAS3"
    ]
-  },
-  {
-   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
-   "publicado": "2026-12-01T10:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
