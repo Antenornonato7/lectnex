@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T10:08-03:00",
+  "atualizado_em": "2026-12-01T10:38-03:00",
+  "ibov": {
+   "anterior": 178348.23,
+   "pontos": [
+    [
+     "10:00",
+     178700.0
+    ],
+    [
+     "10:05",
+     178946.0
+    ],
+    [
+     "10:10",
+     178460.0
+    ],
+    [
+     "10:15",
+     178759.0
+    ],
+    [
+     "10:20",
+     178669.0
+    ],
+    [
+     "10:23",
+     178406.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.5685,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.5634
+     5.5564
     ],
     [
-     "10:08",
-     5.5602
+     "10:10",
+     5.5549
+    ],
+    [
+     "10:15",
+     5.5484
+    ],
+    [
+     "10:20",
+     5.556
+    ],
+    [
+     "10:25",
+     5.5557
+    ],
+    [
+     "10:30",
+     5.5609
+    ],
+    [
+     "10:35",
+     5.568
+    ],
+    [
+     "10:38",
+     5.5705
     ]
    ]
   },
@@ -80,6 +133,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.11
    },
    {
@@ -94,6 +148,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.11
    },
    {
@@ -106,6 +161,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.11
    },
    {
@@ -120,6 +176,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.01
    },
    {
@@ -132,6 +189,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.07
    },
    {
@@ -144,6 +202,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.07
    },
    {
@@ -158,6 +217,7 @@
     "tickers": [
      "CMIG4"
     ],
+    "ibov30": null,
     "dolar30": -0.02
    },
    {
@@ -170,7 +230,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": 0.25
+    "ibov30": null,
+    "dolar30": 0.16
    },
    {
     "hora": "10:00",
@@ -182,7 +243,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.09
    },
    {
     "hora": "10:01",
@@ -196,6 +258,63 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "10:12",
+    "titulo": "Citi mais que dobra preço-alvo de Magazine Luiza (MGLU3) mas mantém recomendação neutra/alto risco",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN2pLeUFETlFKM0lWNzMwdWNnVFQtYUwxMXdkU2VqSnhza1lfQ1lfT002S3BXSkVNa1p1R00xYklnbEk4bGVFTmpiZ3RiV3pZcnpPck4wcndsTUQwaU5JSWk0WXRIUWZaWVhIdk92MEY0YS1qUXFPa1hWRmlLUUJCdmYwNFFUMTdTbWV2azJSVlRCQWhVTzkyeDktT2VDZ042TUNNZ1JqTHJMb05od0ZsemxKS05vN2w4Tmdybmc5OVJySURxdllpUV9Ga0U?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "MGLU3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.28
+   },
+   {
+    "hora": "10:13",
+    "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em dezembro",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZzNFOVRFcTRRN1J5RW9fVWtXNTAwbElkZkYydEE4dTlremtpUk1UbW90WUlsaGxUWWFmOTE3VHVuX2F3T0R1ZENuTjBkcHZ5eEdDY3pjRHNGYnVBTnZtRlpGT2dvVFhJbVlmVkdmRk5YblpiZzV0eS1QWGx6VkRzMEd2THlaZUhwVVVHdEw3cEdSRUM2NWozZVp0eENIZ0VZVDl3NVNkeHFlZjFyNGpCbzYxN19IYV9pejZWNTRSQdIBxAFBVV95cUxOOUVfWktqYkRJT09HNjFEZ19ZNDhURm9WRWFSOW1ZYmc1LWVma2lmQWZ6dFFoY3ZTMEpyZTVpaTJTY3RpSEhjcklYeEdMRVdJWjI2WWRWR3EyMnBGY211cWM1X2prNzhmaG1CcHBQS3NLX29LQ0tqRjhFRnhjR21nTk5jVlU0OWdQYlJwMmlZa0lvTFV0c0MwRkVtSXJxaURzRi1YcllIcDNYLVYxNWM3NTdDNVc0NVIzV1ZvSnBpaS1YTml0?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.28
+   },
+   {
+    "hora": "10:16",
+    "titulo": "Prefixados do Tesouro têm leve alta em dia de primeira fala de Trabuco",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSlJZZVFlQzdtQkNyYjAxLV9PSXNmZjF5Q1ZyT19ad2g3X0lRYjVCOXJtWk1ERGFQWDRzQm5RTDZpNTB1VG1wdjNiYjhSdlRDVGUtRDM4cUFqeVB1VllPdW1tYkFYVlc3OFRRMm8tM2cyQkFjTWM1MHhzaDBMTFI3S1lhaTE2SVByUzI3NFRMeTnSAZYBQVVfeXFMTVlFY1IyWVA3ZS1EZ1FqLU1Dc2pVUVUzcVFvZ0xVZ01ib3pJNUdJejlYQ3NfOGhsd2RSU3VoZ2NJTTEwLXprUnNpRHgyX0xLdXhRZ3VYazVwMkIzbUhVLWhabUljdnE2Y0hIVDgwZWFkMHR6RHZLV0RpV19wMUdFLWRXeDZDYnZHbHYycWlVaGdxNFRTdFF3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:18",
+    "titulo": "Ibovespa mantém ritmo de alta à espera de Trabuco e apoio de exterior; 5 coisas para saber antes de investir hoje (1)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBzN2doUnMtZkdxMmItUEhyMXNzaTFOa1ZRU2ZzWnZhbHpnS2pOZ1h4Vmh5cHBxa1hNdUYzaGhScUlnOUt4VW5mNVZZOF9HQTIxMVpDM1hzTWg3Ym02ODVLdm1yeHJOdXNlbTNJWmt3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -719,6 +838,54 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Citi mais que dobra preço-alvo de Magazine Luiza (MGLU3) mas mantém recomendação neutra/alto risco",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN2pLeUFETlFKM0lWNzMwdWNnVFQtYUwxMXdkU2VqSnhza1lfQ1lfT002S3BXSkVNa1p1R00xYklnbEk4bGVFTmpiZ3RiV3pZcnpPck4wcndsTUQwaU5JSWk0WXRIUWZaWVhIdk92MEY0YS1qUXFPa1hWRmlLUUJCdmYwNFFUMTdTbWV2azJSVlRCQWhVTzkyeDktT2VDZ042TUNNZ1JqTHJMb05od0ZsemxKS05vN2w4Tmdybmc5OVJySURxdllpUV9Ga0U?oc=5",
+   "publicado": "2026-12-01T10:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
+  {
+   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em dezembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZzNFOVRFcTRRN1J5RW9fVWtXNTAwbElkZkYydEE4dTlremtpUk1UbW90WUlsaGxUWWFmOTE3VHVuX2F3T0R1ZENuTjBkcHZ5eEdDY3pjRHNGYnVBTnZtRlpGT2dvVFhJbVlmVkdmRk5YblpiZzV0eS1QWGx6VkRzMEd2THlaZUhwVVVHdEw3cEdSRUM2NWozZVp0eENIZ0VZVDl3NVNkeHFlZjFyNGpCbzYxN19IYV9pejZWNTRSQdIBxAFBVV95cUxOOUVfWktqYkRJT09HNjFEZ19ZNDhURm9WRWFSOW1ZYmc1LWVma2lmQWZ6dFFoY3ZTMEpyZTVpaTJTY3RpSEhjcklYeEdMRVdJWjI2WWRWR3EyMnBGY211cWM1X2prNzhmaG1CcHBQS3NLX29LQ0tqRjhFRnhjR21nTk5jVlU0OWdQYlJwMmlZa0lvTFV0c0MwRkVtSXJxaURzRi1YcllIcDNYLVYxNWM3NTdDNVc0NVIzV1ZvSnBpaS1YTml0?oc=5",
+   "publicado": "2026-12-01T10:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Prefixados do Tesouro têm leve alta em dia de primeira fala de Trabuco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSlJZZVFlQzdtQkNyYjAxLV9PSXNmZjF5Q1ZyT19ad2g3X0lRYjVCOXJtWk1ERGFQWDRzQm5RTDZpNTB1VG1wdjNiYjhSdlRDVGUtRDM4cUFqeVB1VllPdW1tYkFYVlc3OFRRMm8tM2cyQkFjTWM1MHhzaDBMTFI3S1lhaTE2SVByUzI3NFRMeTnSAZYBQVVfeXFMTVlFY1IyWVA3ZS1EZ1FqLU1Dc2pVUVUzcVFvZ0xVZ01ib3pJNUdJejlYQ3NfOGhsd2RSU3VoZ2NJTTEwLXprUnNpRHgyX0xLdXhRZ3VYazVwMkIzbUhVLWhabUljdnE2Y0hIVDgwZWFkMHR6RHZLV0RpV19wMUdFLWRXeDZDYnZHbHYycWlVaGdxNFRTdFF3?oc=5",
+   "publicado": "2026-12-01T10:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa mantém ritmo de alta à espera de Trabuco e apoio de exterior; 5 coisas para saber antes de investir hoje (1)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBzN2doUnMtZkdxMmItUEhyMXNzaTFOa1ZRU2ZzWnZhbHpnS2pOZ1h4Vmh5cHBxa1hNdUYzaGhScUlnOUt4VW5mNVZZOF9HQTIxMVpDM1hzTWg3Ym02ODVLdm1yeHJOdXNlbTNJWmt3?oc=5",
+   "publicado": "2026-12-01T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -743,7 +910,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T10:08-03:00",
+ "atualizado_em": "2026-12-01T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -758,10 +925,43 @@
  ],
  "noticias": [
   {
-   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em 0,8% em dezembro",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petrobras-eleva-preco-medio-do-querosene-de-aviacao-para-distribuidoras-em-08-em-dezembro.shtml",
-   "publicado": "2026-12-01T10:01-03:00",
+   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
+   "publicado": "2026-12-01T10:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa mantém ritmo de alta à espera de Trabuco e apoio de exterior; 5 coisas para saber antes de investir hoje (1)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBzN2doUnMtZkdxMmItUEhyMXNzaTFOa1ZRU2ZzWnZhbHpnS2pOZ1h4Vmh5cHBxa1hNdUYzaGhScUlnOUt4VW5mNVZZOF9HQTIxMVpDM1hzTWg3Ym02ODVLdm1yeHJOdXNlbTNJWmt3?oc=5",
+   "publicado": "2026-12-01T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Prefixados do Tesouro têm leve alta em dia de primeira fala de Trabuco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSlJZZVFlQzdtQkNyYjAxLV9PSXNmZjF5Q1ZyT19ad2g3X0lRYjVCOXJtWk1ERGFQWDRzQm5RTDZpNTB1VG1wdjNiYjhSdlRDVGUtRDM4cUFqeVB1VllPdW1tYkFYVlc3OFRRMm8tM2cyQkFjTWM1MHhzaDBMTFI3S1lhaTE2SVByUzI3NFRMeTnSAZYBQVVfeXFMTVlFY1IyWVA3ZS1EZ1FqLU1Dc2pVUVUzcVFvZ0xVZ01ib3pJNUdJejlYQ3NfOGhsd2RSU3VoZ2NJTTEwLXprUnNpRHgyX0xLdXhRZ3VYazVwMkIzbUhVLWhabUljdnE2Y0hIVDgwZWFkMHR6RHZLV0RpV19wMUdFLWRXeDZDYnZHbHYycWlVaGdxNFRTdFF3?oc=5",
+   "publicado": "2026-12-01T10:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em dezembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZzNFOVRFcTRRN1J5RW9fVWtXNTAwbElkZkYydEE4dTlremtpUk1UbW90WUlsaGxUWWFmOTE3VHVuX2F3T0R1ZENuTjBkcHZ5eEdDY3pjRHNGYnVBTnZtRlpGT2dvVFhJbVlmVkdmRk5YblpiZzV0eS1QWGx6VkRzMEd2THlaZUhwVVVHdEw3cEdSRUM2NWozZVp0eENIZ0VZVDl3NVNkeHFlZjFyNGpCbzYxN19IYV9pejZWNTRSQdIBxAFBVV95cUxOOUVfWktqYkRJT09HNjFEZ19ZNDhURm9WRWFSOW1ZYmc1LWVma2lmQWZ6dFFoY3ZTMEpyZTVpaTJTY3RpSEhjcklYeEdMRVdJWjI2WWRWR3EyMnBGY211cWM1X2prNzhmaG1CcHBQS3NLX29LQ0tqRjhFRnhjR21nTk5jVlU0OWdQYlJwMmlZa0lvTFV0c0MwRkVtSXJxaURzRi1YcllIcDNYLVYxNWM3NTdDNVc0NVIzV1ZvSnBpaS1YTml0?oc=5",
+   "publicado": "2026-12-01T10:13-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -771,18 +971,20 @@
    ]
   },
   {
-   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
-   "publicado": "2026-12-01T10:00-03:00",
+   "titulo": "Citi mais que dobra preço-alvo de Magazine Luiza (MGLU3) mas mantém recomendação neutra/alto risco",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN2pLeUFETlFKM0lWNzMwdWNnVFQtYUwxMXdkU2VqSnhza1lfQ1lfT002S3BXSkVNa1p1R00xYklnbEk4bGVFTmpiZ3RiV3pZcnpPck4wcndsTUQwaU5JSWk0WXRIUWZaWVhIdk92MEY0YS1qUXFPa1hWRmlLUUJCdmYwNFFUMTdTbWV2azJSVlRCQWhVTzkyeDktT2VDZ042TUNNZ1JqTHJMb05od0ZsemxKS05vN2w4Tmdybmc5OVJySURxdllpUV9Ga0U?oc=5",
+   "publicado": "2026-12-01T10:12-03:00",
    "impacto": "medio",
    "ativos": [
-    "WDO"
+    "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "MGLU3"
+   ]
   },
   {
-   "titulo": "Dólar abre em queda com formação de novo governo Lula e dados dos EUA no radar",
+   "titulo": "Dólar cai com formação de novo governo Lula e dados dos EUA no radar; Bolsa sobe",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-formacao-de-novo-governo-lula-e-dados-dos-eua-no-radar.shtml",
    "publicado": "2026-12-01T09:42-03:00",
@@ -791,19 +993,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cemig elege Otto Reis como presidente da companhia",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-elege-otto-reis-como-presidente-da-companhia.shtml",
-   "publicado": "2026-12-01T09:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CMIG4"
-   ]
   },
   {
    "titulo": "Inflação na zona do euro cai, mas alta de juros em dezembro é esperada",
@@ -922,30 +1111,6 @@
    "tickers": [
     "B3SA3"
    ]
-  },
-  {
-   "titulo": "Ibovespa avança 1% e mantém fôlego após ‘efeito Trabuco’; dólar sobe a R$ 5,56",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOYW1rX2tmRmMweHg3QzJxa3FCbG1rR0V5SW9HLWpZdS1sQWI4ZmZYSkpTVlBOSEpJak9RaE43OFFtdFZESGhybTc5NmJpYy1IZXVpTHF5d0pwdWM3MUJwZFVyUDlBQlE1eFJtZmd1VkNZNGlHT3k5T1d5a2VOYlRiMGlaX1FiWElXRWxWX1UwOGpCb011WF82cTE5RVU2Z3phMXdCX1VkX0RNSkJNWGFDNzRsQ1k2MFp0S1dYVmktMG4wd1ozOXZVS2JOeHMxOEdmclVkZw?oc=5",
-   "publicado": "2026-12-01T08:11-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa acompanha falas de Trabuco e relatório Jolts nos EUA; veja os destaques desta terça-feira (1)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
-   "publicado": "2026-12-01T08:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
