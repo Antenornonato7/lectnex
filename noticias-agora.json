@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T12:58-03:00",
+  "atualizado_em": "2026-12-01T13:00-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -135,11 +135,11 @@
     ],
     [
      "12:40",
-     176169.0
+     176206.0
     ],
     [
-     "12:43",
-     176190.0
+     "12:45",
+     176224.0
     ]
    ]
   },
@@ -336,11 +336,11 @@
     ],
     [
      "12:55",
-     5.5596
+     5.5618
     ],
     [
-     "12:58",
-     5.5606
+     "13:00",
+     5.5628
     ]
    ]
   },
@@ -828,7 +828,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": null,
+    "ibov30": -0.14,
     "dolar30": -0.14
    },
    {
@@ -859,7 +859,37 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": -0.16
+    "dolar30": -0.12
+   },
+   {
+    "hora": "12:56",
+    "titulo": "Ações do Banco do Brasil sobem mais de 4% com rumores sobre sucessão na presidência",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/10/25/6568-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468085",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:58",
+    "titulo": "Galípolo: 'Não consegui ficar na meta de 3% nem um mês' em 22 meses à frente do Banco Central",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPczhsMW9SV3lyQWRKV2x5NzgwRTE5YkxfWGJBeVNrT0lBVFVLVHlMNUd2RU83d2N1VlhCT01sOUFNN0tLMnpJWDYxNlpOMm1uV3RwRnZERlEzS2MyQk1kc2ZKOGxscDczU1ZyTEJxaEo3cWFkb1BHd1ByMjg3c1dqWEhqak9PVTBTUHJsanczWV9Rckw2Y2ExOVJMNnBfZzdqSlM3SmFJR0Z1YWEyYm1WYzJiaDlvX21kcEFkeQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1706,6 +1736,32 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Ações do Banco do Brasil sobem mais de 4% com rumores sobre sucessão na presidência",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/10/25/6568-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468085",
+   "publicado": "2026-12-01T12:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Galípolo: 'Não consegui ficar na meta de 3% nem um mês' em 22 meses à frente do Banco Central",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPczhsMW9SV3lyQWRKV2x5NzgwRTE5YkxfWGJBeVNrT0lBVFVLVHlMNUd2RU83d2N1VlhCT01sOUFNN0tLMnpJWDYxNlpOMm1uV3RwRnZERlEzS2MyQk1kc2ZKOGxscDczU1ZyTEJxaEo3cWFkb1BHd1ByMjg3c1dqWEhqak9PVTBTUHJsanczWV9Rckw2Y2ExOVJMNnBfZzdqSlM3SmFJR0Z1YWEyYm1WYzJiaDlvX21kcEFkeQ?oc=5",
+   "publicado": "2026-12-01T12:58-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1735,7 +1791,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T12:58-03:00",
+ "atualizado_em": "2026-12-01T13:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1749,6 +1805,32 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Galípolo: 'Não consegui ficar na meta de 3% nem um mês' em 22 meses à frente do Banco Central",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPczhsMW9SV3lyQWRKV2x5NzgwRTE5YkxfWGJBeVNrT0lBVFVLVHlMNUd2RU83d2N1VlhCT01sOUFNN0tLMnpJWDYxNlpOMm1uV3RwRnZERlEzS2MyQk1kc2ZKOGxscDczU1ZyTEJxaEo3cWFkb1BHd1ByMjg3c1dqWEhqak9PVTBTUHJsanczWV9Rckw2Y2ExOVJMNnBfZzdqSlM3SmFJR0Z1YWEyYm1WYzJiaDlvX21kcEFkeQ?oc=5",
+   "publicado": "2026-12-01T12:58-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ações do Banco do Brasil sobem mais de 4% com rumores sobre sucessão na presidência",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/10/25/6568-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468085",
+   "publicado": "2026-12-01T12:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
   {
    "titulo": "China restricts exports of humanoid robots — and underlying tech",
    "fonte": "CNBC",
@@ -1847,18 +1929,6 @@
    "tickers": []
   },
   {
-   "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
-   "publicado": "2026-12-01T11:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
@@ -1884,18 +1954,6 @@
    "tickers": [
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa perde força e cai à espera de Trabuco; dólar ganha força e volta a se aproximar de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
-   "publicado": "2026-12-01T11:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ibovespa aos 244 mil pontos em 2027? BB revela o que pode destravar uma alta de até 37% da bolsa",
