@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T17:53-03:00",
+  "atualizado_em": "2026-12-01T17:55-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     175137.0
+     175100.0
     ]
    ]
   },
@@ -776,11 +776,11 @@
     ],
     [
      "17:50",
-     5.5891
+     5.589
     ],
     [
-     "17:53",
-     5.589
+     "17:55",
+     5.5893
     ]
    ]
   },
@@ -1687,34 +1687,41 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": 0.04
+   },
+   {
+    "hora": "17:47",
+    "titulo": "Carteira de dezembro: Itaú BBA troca Petrobras por rival que pode estrear nos dividendos em 2026",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVENvdGNVaFdTRlBUQTE0TTZPVjFhZUJOZ0U1Z01sNEVwV0ctUk9sRGh4dk04djFTVzNCUVczSnZHcXpTcWt0Q254Y2hyVGFtcHVYMzJjdjlIemJnNTdWTFU3NUcxMWpqU21ZTVJlbmlINDRUdzNpVUJoSnQ3VUFBZTJkbV8wQmdfNWp3ZHdkSkRDczVwUGd1bFQxWE85a3cwYlFDbHNTTE40OVBvVzBWTXZxTHYzOGdta0JxdTBFSEdnS2ZDYXJoUE50V2lzZ21UcVZOMnltNnYyb1RZajNkUFZkWdIB6AFBVV95cUxNV2J6ekgxcjFCSEgzQl9QVXRvbzhCcXhmT1NKMlRBYUkyV0hPMlZRTlNfZjh4YXZfZjRPY25penBBMGsxMTItNzliQ2ZlektXaG1JVS04QTNzRVQzMW5RRDlyRS1OYW1CallicFREWW9rTTlBM0lCckZmeDRQM3FuT2JBZ0ROaFZaWF9Fb3dxaVV5WXQxcTdkUFhXbTN5dUItMmQzZ2pOSFVra0ZTLUMzTWUxTDJzTGZZanJPUkk3RFBsSWdTOF9oV0RoZEdBNWwyUkwtMFV2WEUzcjFRdmtSdURfOEZFNW1y?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4",
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:53",
+    "titulo": "Ação do Banco do Brasil lidera ganhos do Ibovespa com especulações sobre sucessão de Tarciana",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbHhkVXFkS1FPZUpSbkpUMVNaZlJZU0U5OGhGUU5Ic2FJOGdWZmNrQXJFZnNLMGNHbkJmcWRiQm5IWEZ2U29oelJ5d0NxMXNhRnFuN0lKVVFlbDdrT3h1T005MDVCN19CeVJQYTBqQkJ0UkhDd2VSb3NiODlXRk92UmhCa2ZSTEE2RjYtckNkR3VQaHlsdV9EV0JpS0lOb0NGNEgtTDNqd3dtXzJxMlpGbE5ER25EMlNKajVCb1p4Rms2MFdGajhF?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Tarifa da Sabesp subirá 6,2% em 2027; fundo do Governo de SP injetou R$ 4 bi para amortecer reajuste",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/tarifa-da-sabesp-subira-62-em-2027-fundo-do-governo-de-sp-injetou-r-4-bi-para-amortecer-reajuste.shtml",
-   "publicado": "2026-12-01T06:38-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": [
-    "SBSP3"
-   ]
-  },
-  {
-   "titulo": "Atividade mais fraca favorece queda dos juros futuros e põe à prova rali do real",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMnc0dS1VcTl2Nl9Qb1EyQkUxX2pzNWhKZmMtbGI0N3VhVHlCU0xYeEFjRzhEWEtMTlhLczZWNnZIdVJOUGVkUTlQRVdZSjlhdVE3Z2ItRUkxUVYzbjg5MWxQOXNObGZCVmUzbnZRNUpMbjRjRDlUYlo4cE9tOUpFQzdteXJPYXVLLVVpSnhabGkxS1RSOG5NaFdZalZBX3pta2tKZWZLbldGNE52dTIzd1lVM3I3MWlHZmJyYl92UDBNdEI4eHJtMGhYeDU2ZTRIbTUzRzZMazXSAecBQVVfeXFMT3NNbWVGclBRYm5GX1pYSUlCNmtpUk1fUlVyWm41bWRtUGhDTXItUU03S1dNUEREbThYMVlWeUhUQ3Z5cU9kWHFzLXdHd1RUVUl3ZUlXYUVsb1VrRmhraTh5UWRQa1RyOXZUcnhucGhYNkl3WThoeS1sYWwxNk9pcjZ1M1pEeUowYm9LbHR1VWR3VWw2ZDQ0dTVfS1M4UEt4NXdLUE1ad05qaXp2XzhIRWp2cGlQTWQ4V3F5ZGJ4OGJyVnhCSWFISVdXclJRcEphZHp6SHBzMm4tUEpTRzNJQWNJT0t6Z21F?oc=5",
-   "publicado": "2026-12-01T07:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Dólar e diversificação global: CIO da XP explica por que investir lá fora em 2027",
    "fonte": "InfoMoney",
@@ -2666,6 +2673,33 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Carteira de dezembro: Itaú BBA troca Petrobras por rival que pode estrear nos dividendos em 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVENvdGNVaFdTRlBUQTE0TTZPVjFhZUJOZ0U1Z01sNEVwV0ctUk9sRGh4dk04djFTVzNCUVczSnZHcXpTcWt0Q254Y2hyVGFtcHVYMzJjdjlIemJnNTdWTFU3NUcxMWpqU21ZTVJlbmlINDRUdzNpVUJoSnQ3VUFBZTJkbV8wQmdfNWp3ZHdkSkRDczVwUGd1bFQxWE85a3cwYlFDbHNTTE40OVBvVzBWTXZxTHYzOGdta0JxdTBFSEdnS2ZDYXJoUE50V2lzZ21UcVZOMnltNnYyb1RZajNkUFZkWdIB6AFBVV95cUxNV2J6ekgxcjFCSEgzQl9QVXRvbzhCcXhmT1NKMlRBYUkyV0hPMlZRTlNfZjh4YXZfZjRPY25penBBMGsxMTItNzliQ2ZlektXaG1JVS04QTNzRVQzMW5RRDlyRS1OYW1CallicFREWW9rTTlBM0lCckZmeDRQM3FuT2JBZ0ROaFZaWF9Fb3dxaVV5WXQxcTdkUFhXbTN5dUItMmQzZ2pOSFVra0ZTLUMzTWUxTDJzTGZZanJPUkk3RFBsSWdTOF9oV0RoZEdBNWwyUkwtMFV2WEUzcjFRdmtSdURfOEZFNW1y?oc=5",
+   "publicado": "2026-12-01T17:47-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4",
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ação do Banco do Brasil lidera ganhos do Ibovespa com especulações sobre sucessão de Tarciana",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbHhkVXFkS1FPZUpSbkpUMVNaZlJZU0U5OGhGUU5Ic2FJOGdWZmNrQXJFZnNLMGNHbkJmcWRiQm5IWEZ2U29oelJ5d0NxMXNhRnFuN0lKVVFlbDdrT3h1T005MDVCN19CeVJQYTBqQkJ0UkhDd2VSb3NiODlXRk92UmhCa2ZSTEE2RjYtckNkR3VQaHlsdV9EV0JpS0lOb0NGNEgtTDNqd3dtXzJxMlpGbE5ER25EMlNKajVCb1p4Rms2MFdGajhF?oc=5",
+   "publicado": "2026-12-01T17:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
   }
  ],
  "enviadas": [
@@ -2695,19 +2729,47 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T17:53-03:00",
+ "atualizado_em": "2026-12-01T17:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ação do Banco do Brasil lidera ganhos do Ibovespa com especulações sobre sucessão de Tarciana",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbHhkVXFkS1FPZUpSbkpUMVNaZlJZU0U5OGhGUU5Ic2FJOGdWZmNrQXJFZnNLMGNHbkJmcWRiQm5IWEZ2U29oelJ5d0NxMXNhRnFuN0lKVVFlbDdrT3h1T005MDVCN19CeVJQYTBqQkJ0UkhDd2VSb3NiODlXRk92UmhCa2ZSTEE2RjYtckNkR3VQaHlsdV9EV0JpS0lOb0NGNEgtTDNqd3dtXzJxMlpGbE5ER25EMlNKajVCb1p4Rms2MFdGajhF?oc=5",
+   "publicado": "2026-12-01T17:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Carteira de dezembro: Itaú BBA troca Petrobras por rival que pode estrear nos dividendos em 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVENvdGNVaFdTRlBUQTE0TTZPVjFhZUJOZ0U1Z01sNEVwV0ctUk9sRGh4dk04djFTVzNCUVczSnZHcXpTcWt0Q254Y2hyVGFtcHVYMzJjdjlIemJnNTdWTFU3NUcxMWpqU21ZTVJlbmlINDRUdzNpVUJoSnQ3VUFBZTJkbV8wQmdfNWp3ZHdkSkRDczVwUGd1bFQxWE85a3cwYlFDbHNTTE40OVBvVzBWTXZxTHYzOGdta0JxdTBFSEdnS2ZDYXJoUE50V2lzZ21UcVZOMnltNnYyb1RZajNkUFZkWdIB6AFBVV95cUxNV2J6ekgxcjFCSEgzQl9QVXRvbzhCcXhmT1NKMlRBYUkyV0hPMlZRTlNfZjh4YXZfZjRPY25penBBMGsxMTItNzliQ2ZlektXaG1JVS04QTNzRVQzMW5RRDlyRS1OYW1CallicFREWW9rTTlBM0lCckZmeDRQM3FuT2JBZ0ROaFZaWF9Fb3dxaVV5WXQxcTdkUFhXbTN5dUItMmQzZ2pOSFVra0ZTLUMzTWUxTDJzTGZZanJPUkk3RFBsSWdTOF9oV0RoZEdBNWwyUkwtMFV2WEUzcjFRdmtSdURfOEZFNW1y?oc=5",
+   "publicado": "2026-12-01T17:47-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4",
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Dólar à vista fecha em alta, em linha com ambiente externo adverso",
    "fonte": "Valor",
