@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T16:38-03:00",
+  "atualizado_em": "2026-12-01T17:08-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     175333.0
+     175296.0
     ],
     [
-     "16:23",
-     175334.0
+     "16:25",
+     175135.0
+    ],
+    [
+     "16:30",
+     175009.0
+    ],
+    [
+     "16:35",
+     175023.0
+    ],
+    [
+     "16:40",
+     175102.0
+    ],
+    [
+     "16:45",
+     175086.0
+    ],
+    [
+     "16:50",
+     175026.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.5824
+     5.582
     ],
     [
-     "16:38",
-     5.5814
+     "16:40",
+     5.5799
+    ],
+    [
+     "16:45",
+     5.5785
+    ],
+    [
+     "16:50",
+     5.5783
+    ],
+    [
+     "16:55",
+     5.5855
+    ],
+    [
+     "17:00",
+     5.5808
+    ],
+    [
+     "17:05",
+     5.5812
+    ],
+    [
+     "17:08",
+     5.5811
     ]
    ]
   },
@@ -1479,35 +1523,43 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": -0.09,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "16:30",
+    "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": 0.02
+    "dolar30": 0.06
+   },
+   {
+    "hora": "17:04",
+    "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BPAC11",
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Reforma tributária pode pressionar inflação em 2027 e colocar novo desafio ao BC no corte dos juros",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/reforma-tributaria-pode-pressionar-inflacao-em-2027-e-colocar-novo-desafio-ao-bc-no-corte-dos-juros/",
-   "publicado": "2026-12-01T05:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar em LatAm em 2027 dependerá do Fed, da situação fiscal e do risco global, diz UBS",
-   "fonte": "Bloomberg Línea",
-   "url": "https://www.bloomberglinea.com.br/mercados/dolar-em-latam-em-2027-dependera-do-fed-da-situacao-fiscal-e-do-risco-global-diz-ubs/",
-   "publicado": "2026-12-01T05:39-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Treasury yields inch higher as investors await jobs data",
    "fonte": "CNBC",
@@ -2452,6 +2504,33 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+   "publicado": "2026-12-01T16:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
+   "publicado": "2026-12-01T17:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11",
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -2481,7 +2560,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T16:38-03:00",
+ "atualizado_em": "2026-12-01T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2494,6 +2573,20 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
+   "publicado": "2026-12-01T17:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11",
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Ouro fecha em queda com dólar forte e expectativas de alta dos juros nos EUA",
    "fonte": "Money Times",
@@ -2588,17 +2681,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa segue em queda de mais de 1% após falas de Trabuco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYW0yV05Uem9tSUlBTDhMSWlMWmt5aUM5TjNWb1NzZ2hnNHJ5dWM4Vy10Z2JJMVhhakhmLVRtdzJoSzdYRkF3OEE2TlBlOTZfa1pBYTBFak9jMW1CT1VsNlhSQmhXOFVxcGtwLXFKT2N3d2tOcWoxMWduZlBtaFJFOXhWWTNSY2p3OUNjUF9VdXZPOFV00gGaAUFVX3lxTE5xYUVLWUZpNGJUVEJEbng1RmxTU1hrYTkyRnJwcnNiUzNtS3F3cjZoYlA2NkdSWUwzblRRWVpLU1g5NHJfa1V2ekZvdksza0RjTVRmWDJUdFd3aWdQcS1oSmkzY2oyWUFic1FYWGQ5cUdPckllZ2pKek9jRXhRMmdNSm9VN3VFbklKdE5XSG1DbWVwT2w5dkFJekE?oc=5",
-   "publicado": "2026-12-01T14:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Amazon releases open-weight AI model as potential China crackdown looms",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
@@ -2646,30 +2728,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Responsabilidade fiscal não é escolha de ocasião, é condição para crescimento sustentável, diz Trabuco",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/seremos-capazes-de-transformar-energia-produtiva-do-brasil-em-pib-e-crescimento-diz-trabuco.shtml",
-   "publicado": "2026-12-01T13:47-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Localiza e Movida: ações caem até 7% após alerta sobre risco de depreciação da frota",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPa0tPT3N5dGkzYmRhNnk2cnVXTHFrdnc0eHY2a1ZsenlELVdHWWpEd1gwT1E4VUh2S2dSZDJLQnZDaWFSVGJxckIzQ1hlc0FPWU9mRDkzUGk5bUI4RW02eHVfV0pyeERtTUNMUDhJU2otbjg4Uml3Q3N6eEYyWnRWd3gxRmRpNl9lTG0tdGg1VllHem1qX05KQ2tQQ25pU0R5NXBhN2Ewb25BNDhENklaQkRraUJkSjNHNVFrNVJ30gHDAUFVX3lxTFBkZXdPaEhGRmw5bTlCbFdIc3FsZDFWV2pDd1diTWRDbG4wM0FPemJnbmczaG1YakNMX3R4a1R0RThfN2lqeUpfczc2dXpQOHRnUmdpR0hwYXZ1Xy1fRnl4UHVVMkNYaHJIZllzQU9peEQzTXZTYjFiQ0VXSFpWU0FLTnYzQUlialRGMVZfUzVfZkZJNjhZQ2tGc1ZIcXdpakFSWml3Si1WN3V0d3o0R0lCaUk3dDJWUTZkQUVGOUwyLWY4Yw?oc=5",
-   "publicado": "2026-12-01T13:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "RENT3"
-   ]
   }
  ]
 }
