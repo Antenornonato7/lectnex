@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T15:58-03:00",
+  "atualizado_em": "2026-12-01T16:00-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -279,11 +279,11 @@
     ],
     [
      "15:40",
-     175204.0
+     175263.0
     ],
     [
-     "15:43",
-     175242.0
+     "15:45",
+     175301.0
     ]
    ]
   },
@@ -624,11 +624,11 @@
     ],
     [
      "15:55",
-     5.5819
+     5.5817
     ],
     [
-     "15:58",
-     5.5813
+     "16:00",
+     5.582
     ]
    ]
   },
@@ -1350,6 +1350,19 @@
     "dolar30": 0.17
    },
    {
+    "hora": "15:20",
+    "titulo": "Ibovespa cai mais de 1% após frustração do mercado com fala de Trabuco",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.1,
+    "dolar30": -0.06
+   },
+   {
     "hora": "15:25",
     "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
     "fonte": "Estadão",
@@ -1375,7 +1388,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.04
    },
    {
     "hora": "15:37",
@@ -1395,19 +1408,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Transpetro planeja novo terminal para o agro em MT e estuda apoio à Margem Equatorial",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcXRra2o4VHZXZDNuaHVMajZxNWZaNlRTZHB6aUxoZ3VhUzJ1MDRpRHBnNmVWUDdnbTY3VjNzQ2hMdkxsWVU5VkxXaHhmTWlrZlFLS3pLUG10elNEa0FoUkdJZ3hLWkVianB6OFE2djBvbUs3bzFXVFFzN0syTXlTbDdEUjBZMWJzczU5QWNrTXVsWkhUd0VmX1AtdVNHR1dzWEUxWUt6c1dPUzI0d1J4REYwVjY3ZENFSjBrSDdn?oc=5",
-   "publicado": "2026-12-01T05:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "EQTL3"
-   ]
-  },
   {
    "titulo": "Ibovespa dispara 6% com ‘efeito Trabuco’ e recupera os 176 mil pontos; dólar cai a R$ 5,74",
    "fonte": "Estadão",
@@ -2330,6 +2330,17 @@
    ]
   },
   {
+   "titulo": "Ibovespa cai mais de 1% após frustração do mercado com fala de Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
+   "publicado": "2026-12-01T15:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trabuco filósofo? Bradesco esclarece formação do futuro ministro da Fazenda de Lula após polêmica",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/bradesco-esclarece-que-trabuco-e-formado-em-historia-e-nao-em-filosofia-npr/",
@@ -2394,7 +2405,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T15:58-03:00",
+ "atualizado_em": "2026-12-01T16:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
