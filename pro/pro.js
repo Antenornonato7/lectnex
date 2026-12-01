@@ -880,6 +880,7 @@
                 <p><label><input type="checkbox" id="cf-priv" ${PREFS.privacidade ? 'checked' : ''}> Abrir o terminal com o <b>modo privacidade</b> ligado (valores borrados)</label></p>
                 <p><label><input type="checkbox" id="cf-rec" ${PREFS.recolhido ? 'checked' : ''}> Menu lateral recolhido</label></p>
                 <p><label><input type="checkbox" id="cf-resumo" ${PREFS.resumoPush === false ? '' : 'checked'}> Aviso no celular com o resumo do mês (todo dia 1º, 9h de Brasília)</label></p>
+                <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
@@ -1714,6 +1715,7 @@
             $('cf-priv').onchange = e => { PREFS.privacidade = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-rec').onchange = e => { PREFS.recolhido = e.target.checked; aplicar(); salvarPrefs(); };
             $('cf-resumo').onchange = e => { PREFS.resumoPush = e.target.checked; salvarPrefs(); };
+            $('cf-mudo').onchange = e => { PREFS.mudoPush = e.target.checked; salvarPrefs(); };
             document.querySelectorAll('#main button[data-tema]').forEach(b => b.onclick = () => { PREFS.tema = b.dataset.tema; salvarPrefs(); if (location.search.includes('tema=')) history.replaceState(null, '', location.pathname + location.hash); aplicar(); render(); });
         }
         posRender(m);
