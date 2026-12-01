@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T10:43-03:00",
+  "atualizado_em": "2026-12-01T10:45-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -27,11 +27,15 @@
     ],
     [
      "10:25",
-     178347.0
+     178575.0
     ],
     [
-     "10:28",
-     178443.0
+     "10:30",
+     178565.0
+    ],
+    [
+     "10:31",
+     178446.0
     ]
    ]
   },
@@ -120,11 +124,15 @@
     ],
     [
      "10:40",
-     5.5694
+     5.57
     ],
     [
-     "10:43",
-     5.568
+     "10:45",
+     5.5673
+    ],
+    [
+     "10:46",
+     5.5672
     ]
    ]
   },
@@ -229,6 +237,19 @@
     "dolar30": -0.02
    },
    {
+    "hora": "09:40",
+    "titulo": "Dólar à vista inicia sessão em queda, em linha com movimento externo",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcWZnb2lPYWxIRDBLdnpNUG9MUFltcXNsN0FwQXlOby0tUHdzZ05NakNIRnp2M0g5ck9ZX1Rxc3BpSEdic2NTRmRWelNldTRCQU1nUlJOUkoyZ05lOE0zajVqUjZjTEpxVzkzQzNzY0JjTGJ1RDNDR3pnbVZUMWpTaFhSd0JmUFYwYzdDYjhzSjlTbl9Cc3pkTEJXVUZOdnVHNUoyZmpETlRFT3B0elFGQXQtRzRpMC1oazhCZXoxTDhjWllRdmd4aXdYenNaMmVfUUHSAdIBQVVfeXFMTnFmZ29pT2FsSEQwS3Z6TVBvTFBZbXFzbDdBcEF5Tm8tLVB3c2dOTWpDSEZ6djNIOXJPWV9UcXNwaUhHYnNjU0ZkVnpTZXU0QkFNZ1JSTlJKMmdOZThNM2o1alI2Y0xKcVc5M0Mzc2NCY0xidUQzQ0d6Z21WVDFqU2hYUndCZlBWMGM3Q2I4c0o5U25fQnN6ZExCV1VGTnZ1RzVKMmZqRE5URU9wdHpRRkF0LUc0aTAtaGs4QmV6MUw4Y1pZUXZneGl3WHpzWjJlX1FB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.18
+   },
+   {
     "hora": "09:42",
     "titulo": "Dólar abre em queda com formação de novo governo Lula e dados dos EUA no radar",
     "fonte": "Folha",
@@ -251,7 +272,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.2,
+    "ibov30": -0.07,
     "dolar30": -0.09
    },
    {
@@ -266,7 +287,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.14,
+    "ibov30": -0.08,
     "dolar30": 0.01
    },
    {
@@ -282,7 +303,7 @@
      "MGLU3"
     ],
     "ibov30": null,
-    "dolar30": 0.26
+    "dolar30": 0.27
    },
    {
     "hora": "10:13",
@@ -297,7 +318,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.26
+    "dolar30": 0.27
    },
    {
     "hora": "10:16",
@@ -310,7 +331,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.35
+    "dolar30": 0.34
    },
    {
     "hora": "10:18",
@@ -323,7 +344,22 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.35
+    "dolar30": 0.34
+   },
+   {
+    "hora": "10:40",
+    "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/governo-avalia-paulo-caffarelli-comando-banco-do-brasil/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -813,6 +849,17 @@
    ]
   },
   {
+   "titulo": "Dólar à vista inicia sessão em queda, em linha com movimento externo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcWZnb2lPYWxIRDBLdnpNUG9MUFltcXNsN0FwQXlOby0tUHdzZ05NakNIRnp2M0g5ck9ZX1Rxc3BpSEdic2NTRmRWelNldTRCQU1nUlJOUkoyZ05lOE0zajVqUjZjTEpxVzkzQzNzY0JjTGJ1RDNDR3pnbVZUMWpTaFhSd0JmUFYwYzdDYjhzSjlTbl9Cc3pkTEJXVUZOdnVHNUoyZmpETlRFT3B0elFGQXQtRzRpMC1oazhCZXoxTDhjWllRdmd4aXdYenNaMmVfUUHSAdIBQVVfeXFMTnFmZ29pT2FsSEQwS3Z6TVBvTFBZbXFzbDdBcEF5Tm8tLVB3c2dOTWpDSEZ6djNIOXJPWV9UcXNwaUhHYnNjU0ZkVnpTZXU0QkFNZ1JSTlJKMmdOZThNM2o1alI2Y0xKcVc5M0Mzc2NCY0xidUQzQ0d6Z21WVDFqU2hYUndCZlBWMGM3Q2I4c0o5U25fQnN6ZExCV1VGTnZ1RzVKMmZqRE5URU9wdHpRRkF0LUc0aTAtaGs4QmV6MUw4Y1pZUXZneGl3WHpzWjJlX1FB?oc=5",
+   "publicado": "2026-12-01T09:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar abre em queda com formação de novo governo Lula e dados dos EUA no radar",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-formacao-de-novo-governo-lula-e-dados-dos-eua-no-radar.shtml",
@@ -894,6 +941,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-avalia-paulo-caffarelli-comando-banco-do-brasil/",
+   "publicado": "2026-12-01T10:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
   }
  ],
  "enviadas": [
@@ -918,7 +978,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T10:43-03:00",
+ "atualizado_em": "2026-12-01T10:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -929,9 +989,23 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-avalia-paulo-caffarelli-comando-banco-do-brasil/",
+   "publicado": "2026-12-01T10:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
   {
    "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
    "fonte": "CNBC",
@@ -1003,6 +1077,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista inicia sessão em queda, em linha com movimento externo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcWZnb2lPYWxIRDBLdnpNUG9MUFltcXNsN0FwQXlOby0tUHdzZ05NakNIRnp2M0g5ck9ZX1Rxc3BpSEdic2NTRmRWelNldTRCQU1nUlJOUkoyZ05lOE0zajVqUjZjTEpxVzkzQzNzY0JjTGJ1RDNDR3pnbVZUMWpTaFhSd0JmUFYwYzdDYjhzSjlTbl9Cc3pkTEJXVUZOdnVHNUoyZmpETlRFT3B0elFGQXQtRzRpMC1oazhCZXoxTDhjWllRdmd4aXdYenNaMmVfUUHSAdIBQVVfeXFMTnFmZ29pT2FsSEQwS3Z6TVBvTFBZbXFzbDdBcEF5Tm8tLVB3c2dOTWpDSEZ6djNIOXJPWV9UcXNwaUhHYnNjU0ZkVnpTZXU0QkFNZ1JSTlJKMmdOZThNM2o1alI2Y0xKcVc5M0Mzc2NCY0xidUQzQ0d6Z21WVDFqU2hYUndCZlBWMGM3Q2I4c0o5U25fQnN6ZExCV1VGTnZ1RzVKMmZqRE5URU9wdHpRRkF0LUc0aTAtaGs4QmV6MUw4Y1pZUXZneGl3WHpzWjJlX1FB?oc=5",
+   "publicado": "2026-12-01T09:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Inflação na zona do euro cai, mas alta de juros em dezembro é esperada",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQd1oycjZrb3FFU29qd0xQYUJ3R0NGbHdBSnJBZHpDb2pralJIOHBRbFJ0TUtRR0F1VHAxSVFOcUlQUjhTRXJSSnZ6bWpVTG51c2IyUU5YaUJ6WGJrUzFfWUNEM2FEU1hSTEMwRGprRDNQbm44R3FpSjBJRTRwdExpZFB2M0plWHpHbFUzNFpmcmxzUExwbklsZkhxazRlVk50a3ZmQzNSczBtci0wVzZ3eXB6SElWU2FMZ3BYOTRnb1J3d3J4Vmcw?oc=5",
@@ -1062,17 +1147,6 @@
    "tickers": []
   },
   {
-   "titulo": "XP vê espaço para alta de curto prazo da Bolsa e projeta Ibovespa a 205 mil para 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNYXM4ZFlsTzZiNWNBVE12SWdYa0JXdGZPNHBkUW5SdU5ibmFsbW56TGdQemMwTzRHeHBXSXNKS2JxVEROSzZHbzZ0TVFVbzVyTkJkTUNGWkl1MjFGT1lNd29YY014THlFOGd5emtEQWhLRENyc05BSXZmNGJxLUpJRGxmZ0c0cGVBWHBnNUVkN2FaX0tiSkpFVEFINE4zTENPMy1qT1dsYzN0N3FTNFYxUlJLcWFQcVBFUVpCV3p3UHVCblpMMjZIYlRmRQ?oc=5",
-   "publicado": "2026-12-01T08:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "S&P 500 bear market, AI defeats inflation? A fund manager's most 'outrageous' 2027 predictions",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/saxo-outrageous-2027-predictions.html",
@@ -1097,18 +1171,7 @@
    "tickers": []
   },
   {
-   "titulo": "Plano de saúde, gasolina e aluguel lideram pesos em nova cesta do IPCA",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/plano-saude-gasolina-aluguel-pesos-nova-cesta-ipca/",
-   "publicado": "2026-12-01T08:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa acompanha falas de Trabuco e relatório Jolts nos EUA; veja os destaques desta terça-feira (1)",
+   "titulo": "Tempo real: Ibovespa avança à espera de Trabuco; dólar ganha fôlego e vira para alta",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
    "publicado": "2026-12-01T08:09-03:00",
