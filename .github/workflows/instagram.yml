@@ -37,3 +37,24 @@ jobs:
         run: |
           if [ -z "$INSTAGRAM_TOKEN" ] && [ "${{ inputs.acao }}" = "teste" ]; then echo "::error::Falta o segredo INSTAGRAM_TOKEN."; exit 1; fi
           python3 coletor/instagram.py ${{ inputs.acao }}
+      # se o Kit do dia falhar, avisa no Telegram privado do dono na hora (com o motivo e o link da execução)
+      - name: Aviso de falha do Kit
+        if: failure() && inputs.acao == 'kit'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PECAS: ${{ inputs.pecas }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime as dt
+          hora = (dt.datetime.utcnow() - dt.timedelta(hours=3)).strftime('%H:%M')
+          pecas = os.environ.get('PECAS') or 'gráfico, Reels e story do fechamento'
+          txt = (f"⚠️ <b>Kit do Instagram não saiu</b> ({hora} de Brasília)\nPeças: {pecas}\n"
+                 f"O robô parou antes de mandar as prévias. Detalhes: <a href=\"{os.environ['RUN_URL']}\">execução no GitHub</a>.\n"
+                 "Responda na conversa com o Claude para eu olhar.")
+          tok, chat = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ.get('TELEGRAM_ADMIN_CHAT_ID', '').strip()
+          if tok and chat:
+              req = urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=json.dumps({'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': True}).encode(), headers={'Content-Type': 'application/json'})
+              urllib.request.urlopen(req, timeout=30).read()
+          PY
