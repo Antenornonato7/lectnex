@@ -45,6 +45,29 @@ def cotar(ticker):
             'mcap': None if mc in (None, 0) else float(mc), 'nome_longo': x.get('shortName') or x.get('longName')}
 
 
+def cotar_yahoo(ticker):
+    """Reserva quando a brapi recusa (HTTP 429 no plano gratuito): gráfico do Yahoo, mesmo atraso de ~15–30 min."""
+    sym = ticker if ticker.startswith('^') else ticker + '.SA'
+    erro = None
+    for host in ('query2', 'query1'):
+        try:
+            req = urllib.request.Request(f'https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=5m&range=1d',
+                                         headers={'User-Agent': 'Mozilla/5.0 (lectnex-coletor)'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                m = json.load(r)['chart']['result'][0]['meta']
+            preco = m.get('regularMarketPrice')
+            if preco is None:
+                raise ValueError('sem preço')
+            ant = m.get('previousClose') or m.get('chartPreviousClose')
+            t = m.get('regularMarketTime')
+            hora = datetime.fromtimestamp(t, timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z') if t else None
+            return {'preco': round(float(preco), 2), 'var_pct': round((float(preco) / float(ant) - 1) * 100, 2) if ant else None,
+                    'hora': hora, 'mcap': None, 'nome_longo': m.get('shortName') or m.get('longName')}
+        except Exception as e:
+            erro = e
+    raise erro
+
+
 def main():
     antigo = {}
     try:
@@ -54,7 +77,13 @@ def main():
     itens, falhas = [], []
     for tk, nome in ATIVOS:
         try:
-            d = cotar(tk)
+            try:
+                d = cotar(tk)
+            except Exception as e1:   # brapi recusou (429) ou sem preço: tenta a reserva
+                d = cotar_yahoo(tk)
+                if 'mcap' in antigo.get('IBOV' if tk == '^BVSP' else tk, {}):
+                    d['mcap'] = antigo['IBOV' if tk == '^BVSP' else tk].get('mcap')
+                print(f'{tk}: brapi falhou ({e1}); usado o Yahoo')
             itens.append({'ticker': 'IBOV' if tk == '^BVSP' else tk, 'nome': nome, **d})
         except Exception as e:
             falhas.append(f'{tk}: {e}')
