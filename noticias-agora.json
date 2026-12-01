@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T11:13-03:00",
+  "atualizado_em": "2026-12-01T11:15-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -51,11 +51,15 @@
     ],
     [
      "10:55",
-     177510.0
+     177452.0
     ],
     [
-     "10:58",
-     177389.0
+     "11:00",
+     177573.0
+    ],
+    [
+     "11:00",
+     177573.0
     ]
    ]
   },
@@ -168,11 +172,15 @@
     ],
     [
      "11:10",
-     5.5831
+     5.5813
     ],
     [
-     "11:13",
-     5.5828
+     "11:15",
+     5.5861
+    ],
+    [
+     "11:16",
+     5.5856
     ]
    ]
   },
@@ -446,7 +454,7 @@
      "ALUP11",
      "CXSE3"
     ],
-    "ibov30": -0.48,
+    "ibov30": -0.38,
     "dolar30": 0.35
    },
    {
@@ -477,7 +485,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.24
+    "dolar30": 0.2
    },
    {
     "hora": "10:45",
@@ -492,7 +500,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.21
+    "dolar30": 0.18
    },
    {
     "hora": "10:45",
@@ -505,7 +513,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.21
+    "dolar30": 0.18
    },
    {
     "hora": "10:52",
@@ -1292,7 +1300,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T11:13-03:00",
+ "atualizado_em": "2026-12-01T11:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1464,17 +1472,17 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje recua com atenções voltadas a encontro entre Durigan, Trabuco e Galípolo",
+   "titulo": "B3 divulga 1ª prévia da nova carteira do Ibovespa com entrada de 2 ações",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ2ZjUzZETi1uYmtsei0zNDZ2VnNaMUJxMl9GWFdfdVFQNkJueXpRczY1ZFJGZ3N3N3Q0YjRHdzVrU2xwWGxPTWVSY2RnazhNeFh0c3gtUUNEVF9neldDSWZ3UG4xZnJRMEUxZVFiSTJramJBYmZ2MVBKWklKOUVHYThQaWx4dUJUdUF1cjRZYTdmZ3JWMER6bmtFbzPSAaIBQVVfeXFMTWwtYmtiYlFNUHFtV1BnMlRQeEstOF9JTk04MFFORVFURktNV051aG82VWxzV2NpNl9XQXJmQnV2ZmZ4OGxQUDdpUEx0Rmg3eXFBNElvbjJvc2JpMnBlamF5Z2otQUtYREY4QmxTME1sLXhvbHoycGlDNk9GTl9NZzRPTzVNZDJsR19qMzBrRFUzbzE0TGxaNGJLM05iWmhYLU5n?oc=5",
-   "publicado": "2026-12-01T09:15-03:00",
-   "impacto": "alto",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDF2R0lsMHQ5d3NGcVdhVmRpY2c1QTUtSWJNTm9iY1BlNndJanF2OWRHTDhLeVo1QTJDVGpGNXpfbG5xS3JGOEdOWlF2U0NfNTBFS3BoakN4dHFLZElFYWhuc2ZmSEJ5dExnX01aWk9xTlV0RFRQOUkyNUpfY1N1TU13RVVzRnhYZDZZa3E5SElNMFZSMnZNUWZUb1o3c3AzTzBXLUJyUGVGY0xGQVNpctIBtgFBVV95cUxPUnVLSDczM29UekU1a19jMDNFa2NuRzYzdnpxcUR6UTdOc3FXLTZvWl84YzZQMWxLeGFvNE01U3NINUdDdEFTT2liMVNSaDNKalUtWmZyRU9GRTIwZGhMS2JkempWQ3lfa1l2WGVZQlFpb3RDWHM4VVBLMDE2OUJfY0c5Sm9oZlg0N1NxeFBXVko2MWFpckRLTndYaGgzdEo5azQ3djJNbklPSkctLTJzd2xIUVBQZw?oc=5",
+   "publicado": "2026-12-01T09:55-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
+    "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "B3SA3"
+   ]
   },
   {
    "titulo": "S&P 500 bear market, AI defeats inflation? A fund manager's most 'outrageous' 2027 predictions",
