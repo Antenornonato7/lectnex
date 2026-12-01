@@ -87,6 +87,23 @@ def fila_gravar(f, sha):
 
 
 # ---------- Telegram ----------
+def tg_arquivo(metodo, campo, nome, conteudo, **dados):
+    """Envia o arquivo em si (multipart), sem depender de o Telegram conseguir baixar a URL."""
+    tok, lim = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), f'----lectnex{int(time.time() * 1000)}'
+    corpo = io.BytesIO()
+    for k, v in dados.items():
+        corpo.write(f'--{lim}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    tipo = 'video/mp4' if nome.endswith('.mp4') else 'image/jpeg'
+    corpo.write(f'--{lim}\r\nContent-Disposition: form-data; name="{campo}"; filename="{nome}"\r\nContent-Type: {tipo}\r\n\r\n'.encode())
+    corpo.write(conteudo); corpo.write(f'\r\n--{lim}--\r\n'.encode())
+    req = urllib.request.Request(f'https://api.telegram.org/bot{tok}/{metodo}', data=corpo.getvalue(), headers={'Content-Type': f'multipart/form-data; boundary={lim}'})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Telegram {metodo} HTTP {e.code}: {e.read().decode()[:200]}') from None
+
+
 def tg(metodo, **dados):
     tok = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
     req = urllib.request.Request(f'https://api.telegram.org/bot{tok}/{metodo}', data=json.dumps(dados).encode(),
@@ -376,10 +393,26 @@ def enviar_previa(x):
              (f'\n\n<b>Legenda:</b>\n{esc(x["legenda"][:700])}' + ('…' if len(x['legenda']) > 700 else '') if x.get('legenda') else '') +
              f'\n\nToque em <b>{rot}</b> para postar agora (vale por 36 h).')
     botoes = {'inline_keyboard': [[{'text': f'✅ {rot}', 'callback_data': f'ig:pub:{x["id"]}'}, {'text': '🗑️ Descartar', 'callback_data': f'ig:del:{x["id"]}'}]]}
-    if x.get('video'):
-        tg('sendVideo', chat_id=admin(), video=x['video'], caption=f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}')
-    elif x.get('imagens'):
-        tg('sendPhoto', chat_id=admin(), photo=x['imagens'][0], caption=f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}')
+    # o arquivo acabou de ser gravado no branch ao-vivo e o cache do raw.githubusercontent pode ainda responder 404:
+    # pede com um parâmetro novo (fura o cache) e tenta de novo; se mesmo assim falhar, segue sem a prévia em imagem
+    midia = ('sendVideo', 'video', x['video']) if x.get('video') else ('sendPhoto', 'photo', x['imagens'][0]) if x.get('imagens') else None
+    if midia:
+        cap = f'Prévia: {TIPOS.get(x["tipo"], x["tipo"])}'
+        for tent in range(3):
+            try:
+                if tent == 0:   # 1º: o Telegram baixa a URL (rápido)
+                    tg(midia[0], chat_id=admin(), **{midia[1]: f'{midia[2]}{"&" if "?" in midia[2] else "?"}v={int(time.time())}'}, caption=cap)
+                else:           # depois: baixa aqui e envia o arquivo (não depende do Telegram alcançar o GitHub)
+                    with urllib.request.urlopen(urllib.request.Request(midia[2], headers={'User-Agent': 'lectnex'}), timeout=120) as r:
+                        tg_arquivo(midia[0], midia[1], midia[2].rsplit('/', 1)[-1].split('?')[0], r.read(), chat_id=admin(), caption=cap)
+                break
+            except Exception as e:
+                print(f'prévia ({midia[1]}) falhou na tentativa {tent + 1}: {e}')
+                if tent < 2:
+                    time.sleep(20 * (tent + 1))
+        else:
+            note('warning', f'Prévia sem imagem para {x["id"]}: o arquivo não abriu no Telegram; o link segue na mensagem.')
+            texto += f'\n\n🔗 <a href="{midia[2]}">abrir a {"prévia do vídeo" if midia[1] == "video" else "imagem"}</a>'
     r = tg('sendMessage', chat_id=admin(), text=texto, parse_mode='HTML', disable_web_page_preview=True, reply_markup=botoes)
     x['msg_id'] = r['result']['message_id']
 
