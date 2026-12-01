@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T15:35-03:00",
+  "atualizado_em": "2026-12-01T15:38-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -263,7 +263,11 @@
     ],
     [
      "15:20",
-     175243.0
+     175131.0
+    ],
+    [
+     "15:23",
+     175198.0
     ]
    ]
   },
@@ -588,7 +592,11 @@
     ],
     [
      "15:35",
-     5.5833
+     5.583
+    ],
+    [
+     "15:38",
+     5.5845
     ]
    ]
   },
@@ -2322,7 +2330,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T15:35-03:00",
+ "atualizado_em": "2026-12-01T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2454,6 +2462,19 @@
    "tickers": []
   },
   {
+   "titulo": "Localiza e Movida: ações caem até 7% após alerta sobre risco de depreciação da frota",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPa0tPT3N5dGkzYmRhNnk2cnVXTHFrdnc0eHY2a1ZsenlELVdHWWpEd1gwT1E4VUh2S2dSZDJLQnZDaWFSVGJxckIzQ1hlc0FPWU9mRDkzUGk5bUI4RW02eHVfV0pyeERtTUNMUDhJU2otbjg4Uml3Q3N6eEYyWnRWd3gxRmRpNl9lTG0tdGg1VllHem1qX05KQ2tQQ25pU0R5NXBhN2Ewb25BNDhENklaQkRraUJkSjNHNVFrNVJ30gHDAUFVX3lxTFBkZXdPaEhGRmw5bTlCbFdIc3FsZDFWV2pDd1diTWRDbG4wM0FPemJnbmczaG1YakNMX3R4a1R0RThfN2lqeUpfczc2dXpQOHRnUmdpR0hwYXZ1Xy1fRnl4UHVVMkNYaHJIZllzQU9peEQzTXZTYjFiQ0VXSFpWU0FLTnYzQUlialRGMVZfUzVfZkZJNjhZQ2tGc1ZIcXdpakFSWml3Si1WN3V0d3o0R0lCaUk3dDJWUTZkQUVGOUwyLWY4Yw?oc=5",
+   "publicado": "2026-12-01T13:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "RENT3"
+   ]
+  },
+  {
    "titulo": "Venezuelanos recorrem a dólares digitais, e transações com criptomoedas superam US$ 1 bi por mês",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/venezuelanos-recorrem-a-dolares-digitais-e-transacoes-com-criptomoedas-superam-us-1-bi-por-mes.shtml",
@@ -2489,18 +2510,6 @@
    "tickers": [
     "BBAS3"
    ]
-  },
-  {
-   "titulo": "China restricts exports of humanoid robots — and underlying tech",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
-   "publicado": "2026-12-01T12:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
