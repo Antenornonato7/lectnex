@@ -73,8 +73,10 @@
         id: 'ir-anual',
         html(ctx) {
             const { DB, esc, brl, num } = ctx, C = window.LXCalc;
-            const h = ctx.hoje(), padrao = +h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1, ano = ctx.cache.irAno || padrao;
-            const anos = [...new Set(DB.movs.map(m => +m.data.slice(0, 4)))].concat(padrao).sort((a, b) => b - a).filter((v, i, a) => a.indexOf(v) === i);
+            // combinado com o dono: a declaração começa pelo ano-calendário de 2027 (o histórico no PRO começou no fim de 2026)
+            const INICIO = 2027, h = ctx.hoje(), padrao = Math.max(INICIO, +h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1), ano = Math.max(INICIO, ctx.cache.irAno || padrao);
+            const anos = [...new Set(DB.movs.map(m => +m.data.slice(0, 4)))].concat(padrao).filter(y => y >= INICIO && y <= +h.slice(0, 4) + 1).sort((a, b) => b - a).filter((v, i, a) => a.indexOf(v) === i);
+            const emCurso = `${ano}-12-31` > h;
             const at = id => DB.ativos.find(a => a.id === id) || {};
             // dólar do mês de cada movimento (histórico mensal do Yahoo, se já carregado) para o custo em reais dos ativos dos EUA
             const fxH = (DB.hist && DB.hist.px && DB.hist.px['BRL=X']) || {}, fxAtual = ctx.usdbrl();
@@ -100,6 +102,7 @@
             return cab + `
             <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">IRPF ${ano + 1} · ano-calendário ${ano}</h2>
                 <div class="seg">${anos.slice(0, 5).map(y => `<button type="button" data-irano="${y}" class="${y === ano ? 'on' : ''}">${y}</button>`).join('')}</div></div>
+                ${emCurso ? `<div class="note" style="margin-top:8px">A declaração do PRO começa pelo ano de <b>${ano}</b> (IRPF ${ano + 1}, entregue em ${ano + 1}). O ano ainda está em curso: os números abaixo são <b>parciais</b> e se completam até 31/12/${ano}. A de 2026 faça como de costume, com os informes das instituições.</div>` : ''}
                 <p class="small muted" style="margin:6px 0 0">Valores pelo <b>custo de aquisição</b> (o que a Receita pede em Bens e Direitos), somando todas as carteiras. Copie a discriminação e confira com os informes de rendimentos das instituições antes de enviar.</p></div>
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Bens e Direitos <span class="src">${linhas.length} ITENS</span></h2>
                 <table><thead><tr><th>Grupo · código</th><th>Discriminação</th><th class="r">31/12/${ano - 1}</th><th class="r">31/12/${ano}</th><th></th></tr></thead><tbody>
@@ -123,7 +126,7 @@
                 const td = b.closest('tr').children[1]; try { await navigator.clipboard.writeText(td.innerText.trim()); b.textContent = 'Copiado'; } catch (_) { b.textContent = 'Selecione'; } setTimeout(() => { b.textContent = 'Copiar'; }, 1500);
             });
             const box = ctx.$('ira-rv'); if (!box) return;
-            const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1);
+            const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = Math.max(2027, ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1));
             const at = id => DB.ativos.find(a => a.id === id) || {};
             const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses;
             let DT = []; try { if (window.LXPRO_TRADER) DT = C.irDayTrade(await window.LXPRO_TRADER.trades(ctx)); } catch (_) { }

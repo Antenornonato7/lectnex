@@ -126,16 +126,18 @@
     }
     /* ---------- notas de operação de renda fixa em PDF (ex.: nota de aplicação/resgate de CDB do C6) ---------- */
     let pdfjs = null;
-    async function textoPdf(buf) {
+    // linhas do PDF com a posição de cada pedaço de texto: [{ itens: [[x, largura, texto]], texto }]
+    async function linhasPdf(buf) {
         if (!pdfjs) { pdfjs = await import('./vendor/pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; }
         const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, linhas = [];
         for (let n = 1; n <= Math.min(doc.numPages, 5); n++) {
             const pg = await doc.getPage(n), tc = await pg.getTextContent(), porY = new Map();
-            tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; if (!porY.has(y)) porY.set(y, []); porY.get(y).push([it.transform[4], it.str]); });
-            [...porY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, L]) => linhas.push(L.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('  ')));
+            tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; if (!porY.has(y)) porY.set(y, []); porY.get(y).push([it.transform[4], it.width || it.str.length * 4, it.str.trim()]); });
+            [...porY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, L]) => { L.sort((a, b) => a[0] - b[0]); linhas.push({ itens: L, texto: L.map(x => x[2]).join('  ') }); });
         }
-        return linhas.join('\n');
+        return linhas;
     }
+    async function textoPdf(buf) { return (await linhasPdf(buf)).map(l => l.texto).join('\n'); }
     const numPt = v => { let t = String(v || '').replace(/R\$|\s/g, ''); if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/,/g, ''); const n = Number(t); return isFinite(n) ? n : null; };
     function lerNota(txt) {
         const T = txt.replace(/\u00a0/g, ' '), up = T.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -168,10 +170,33 @@
        A nota não diz a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem (FIFO) e o resultado
        (venda − compra) é o mesmo da operação real. Custos da nota (taxas da B3, corretagem, ISS…) rateados por contrato. */
     const MULT = { WIN: 0.2, IND: 1, WDO: 10, DOL: 50, BIT: 0.1, WSP: 2.5, ISP: 50 };
-    function lerNotaBMF(txt) {
+    // valor da coluna embaixo de um rótulo (notas em que o rótulo e o valor ficam em linhas separadas)
+    function valorAbaixo(linhas, re) {
+        for (let i = 0; i < linhas.length - 1; i++) {
+            const it = linhas[i].itens.find(x => re.test(x[2].toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))); if (!it) continue;
+            const cx = it[0] + it[1] / 2, ehNum = x => /^-?[\d.]+,\d{2}$/.test(x[2]);
+            const rotulos = linhas[i].itens.filter(x => !ehNum(x) && !/^[CD]$/.test(x[2])), pos = rotulos.indexOf(it);
+            for (const prox of linhas.slice(i + 1, i + 3)) {
+                const nums = prox.itens.filter(ehNum); if (!nums.length) continue;
+                const v = nums.length === rotulos.length ? nums[pos][2]   // uma coluna por rótulo: casa pela ordem
+                    : nums.map(x => [Math.abs(x[0] + x[1] / 2 - cx), x[2]]).sort((a, b) => a[0] - b[0])[0][1];
+                return Number(v.replace(/\./g, '').replace(',', '.'));
+            }
+        }
+        return null;
+    }
+    function lerNotaBMF(txt, linhas) {
         const T = txt.replace(/\u00a0/g, ' '), up = T.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         if (!/NOTA DE (NEGOCIACAO|CORRETAGEM)/.test(up) || !/(BM&F|BMF|C\/V\s+MERCADORIA|MERCADORIA)/.test(up)) return null;
-        const dm = up.match(/DATA\s*(?:DO\s*)?PREGAO[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/) || up.match(/(\d{2}\/\d{2}\/\d{4})/);
+        // data do pregão: rótulo "Data pregão"; senão, entre as datas do cabeçalho (antes de "C/V"), a que não é a de liquidação
+        const cabec = up.split(/C\/V\s+MERCADORIA/)[0];
+        let dm = up.match(/DATA\s*(?:DO\s*)?PREGAO[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/);
+        if (!dm) {
+            const liq = (cabec.match(/LIQ[^0-9]{0,15}(\d{2}\/\d{2}\/\d{4})/) || [])[1];
+            const ds = [...cabec.matchAll(/(\d{2}\/\d{2}\/\d{4})/g)].map(x => x[1]).filter(d => d !== liq);
+            const iso = d => d.split('/').reverse().join('-');
+            if (ds.length) dm = [null, ds.sort((a, b) => iso(a).localeCompare(iso(b)))[0]]; else if (liq) dm = [null, liq];
+        }
         if (!dm) return null;
         const data = dm[1].split('/').reverse().join('-'), num = v => Number(String(v).replace(/\./g, '').replace(',', '.'));
         const ops = [];
@@ -182,10 +207,12 @@
         if (!ops.length) return null;
         // custos: soma das linhas de taxa da nota (ou "total de custos/despesas" quando existir)
         const val = re => { const x = up.match(re); return x ? num(x[1]) : 0; };
-        const totalCustos = val(/TOTAL\s+(?:DE\s+)?(?:CUSTOS\s+OPERACIONAIS|DESPESAS)[^0-9]{0,30}([\d.]+,\d{2})/) ||
+        const abx = re => linhas ? valorAbaixo(linhas, re) : null;
+        const totalCustos = abx(/^TOTAL\s+(DAS\s+)?DESPESAS$|^TOTAL\s+(DE\s+)?CUSTOS/) ?? (val(/TOTAL\s+(?:DE\s+)?(?:CUSTOS\s+OPERACIONAIS|DESPESAS)[^0-9\n]{0,30}([\d.]+,\d{2})/) ||
             [/TAXA\s+(?:DE\s+)?REGISTRO\s+BM&?F[^0-9]{0,20}([\d.]+,\d{2})/, /TAXAS?\s+BM&?F\s*\(EMOL\+F\.?\s*GAR\)[^0-9]{0,20}([\d.]+,\d{2})/, /TAXA\s+OPERACIONAL[^0-9]{0,20}([\d.]+,\d{2})/, /\bISS\b[^0-9]{0,20}([\d.]+,\d{2})/, /\bCORRETAGEM\b[^0-9]{0,20}([\d.]+,\d{2})/, /OUTROS\s+CUSTOS[^0-9]{0,20}([\d.]+,\d{2})/]
-                .reduce((x, re) => x + val(re), 0);
-        const irrf = val(/I\.?R\.?R\.?F\.?\s*(?:DAY\s*TRADE)?[^0-9]{0,40}([\d.]+,\d{2})/);
+                .reduce((x, re) => x + val(re), 0));
+        const irrf = abx(/^IRRF\s+DAY\s*TRADE/) ?? val(/I\.?R\.?R\.?F\.?\s*(?:DAY\s*TRADE)?[^0-9\n]{0,40}([\d.]+,\d{2})/);
+        const ajusteDT = abx(/^AJUSTE\s+DE\s+DAY\s*TRADE$/);
         const trades = [], sobras = [];
         for (const cod of [...new Set(ops.map(o => o.cod))]) {
             const C = ops.filter(o => o.cod === cod && o.cv === 'C').map(o => ({ ...o })), V = ops.filter(o => o.cod === cod && o.cv === 'V').map(o => ({ ...o }));
@@ -198,10 +225,12 @@
         }
         const totQ = trades.reduce((x, t) => x + t.contratos, 0) || 1;
         trades.forEach(t => { t.custos = Math.round(totalCustos * t.contratos / totQ * 100) / 100; });
-        return { data, trades, sobras, totalCustos, irrf, ops: ops.length };
+        // conferência: soma dos resultados casados × "Ajuste de day trade" da nota (quando a nota informa)
+        const bruto = Math.round(trades.reduce((x, t) => x + (t.saida - t.entrada) * t.multiplicador * t.contratos, 0) * 100) / 100;
+        return { data, trades, sobras, totalCustos, irrf, ops: ops.length, bruto, ajusteDT };
     }
     async function lerNotaCorretagem(file) {
-        const buf = await file.arrayBuffer(); return lerNotaBMF(await textoPdf(buf));
+        const L = await linhasPdf(await file.arrayBuffer()); return lerNotaBMF(L.map(l => l.texto).join('\n'), L);
     }
     async function lerArquivo(file) {
         const buf = await file.arrayBuffer(), u = new Uint8Array(buf.slice(0, 4));
