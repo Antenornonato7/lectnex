@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T10:28-03:00",
+  "atualizado_em": "2026-12-01T10:30-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -15,11 +15,11 @@
     ],
     [
      "10:10",
-     178269.0
+     178460.0
     ],
     [
-     "10:13",
-     178231.0
+     "10:15",
+     178477.0
     ]
    ]
   },
@@ -96,11 +96,11 @@
     ],
     [
      "10:25",
-     5.5568
+     5.5557
     ],
     [
-     "10:28",
-     5.5571
+     "10:30",
+     5.5546
     ]
    ]
   },
@@ -228,7 +228,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": -0.09
    },
    {
     "hora": "10:01",
@@ -243,7 +243,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.11
    },
    {
     "hora": "10:12",
@@ -894,7 +894,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T10:28-03:00",
+ "atualizado_em": "2026-12-01T10:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -977,19 +977,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cemig elege Otto Reis como presidente da companhia",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-elege-otto-reis-como-presidente-da-companhia.shtml",
-   "publicado": "2026-12-01T09:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CMIG4"
-   ]
   },
   {
    "titulo": "Inflação na zona do euro cai, mas alta de juros em dezembro é esperada",
@@ -1095,6 +1082,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa terá duas novas ações em 2027, de acordo com a primeira prévia da B3; veja quais",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdlZjSEtrb3FEZXEzUHFBMFRwNERoVnllN2ZlOUVDQy1TcGVPWTdVZFhiamxPdTRZdVJMR3lmZWE5SHBqUG0tQjZJbUxuUnI5eDVVN3dGZVo5MHdNYUtLSUlCRHlZYnpYR1dpQ1pqTFU5amFhTWFRS1hMaUNsNmVYUDFtaGdFXzJuTkZVTTNDcDQzSy1tdVJwenZvMGNnWDBpX09sTGVVOHBXQXg4NkJhTjFtUVJpa1diX3duM0V3Wlc?oc=5",
+   "publicado": "2026-12-01T08:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
   }
  ]
 }
