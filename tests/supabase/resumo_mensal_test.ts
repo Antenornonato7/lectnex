@@ -1,6 +1,6 @@
 // Uso: deno test tests/supabase/resumo_mensal_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { mesFechado, montarTexto } = await import('../../supabase/functions/resumo-mensal/index.ts');
+const { mesFechado, montarTexto, diaDePregao } = await import('../../supabase/functions/resumo-mensal/index.ts');
 function assertEquals(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); }
 Deno.test('mês fechado no horário de Brasília', () => {
     assertEquals(mesFechado(new Date('2026-12-01T12:07:00Z')), { mes: '2026-11', prox: '2026-12' });
@@ -15,4 +15,10 @@ Deno.test('texto do aviso', () => {
     const t = montarTexto('2026-11', '2026-12', mv, at);
     assertEquals(t.aporte, 140); assertEquals(t.prov, 12.5); assertEquals(t.venc, 1);
     assertEquals(t.titulo, 'Lectnex PRO · Novembro fechado');
+});
+Deno.test('dia de pregão', () => {
+    assertEquals(diaDePregao(new Date('2026-12-01T13:07:00Z')), true);    // terça
+    assertEquals(diaDePregao(new Date('2026-12-05T13:07:00Z')), false);   // sábado
+    assertEquals(diaDePregao(new Date('2026-12-25T13:07:00Z')), false);   // Natal
+    assertEquals(diaDePregao(new Date('2027-02-08T13:07:00Z')), false);   // Carnaval
 });

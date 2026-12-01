@@ -31,6 +31,40 @@ export function montarTexto(mes: string, prox: string, movs: Mov[], ativos: Ativ
     return { titulo, corpo: `${partes.join(' · ')}. Toque para ver patrimônio, rentabilidade contra o CDI e o IR do mês.`, aporte, prov, venc: venc.length };
 }
 
+// feriados nacionais da B3 (fixos) e os móveis de 2026–2027; fim de semana também não tem pregão
+const FERIADOS = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-24', '12-25', '12-31',
+    '2026-02-16', '2026-02-17', '2026-04-03', '2026-06-04', '2027-02-08', '2027-02-09', '2027-03-26', '2027-05-27']);
+export function diaDePregao(agora: Date) {
+    const b = new Date(agora.getTime() - 3 * 3600e3), d = b.toISOString().slice(0, 10), w = b.getUTCDay();
+    return w > 0 && w < 6 && !FERIADOS.has(d.slice(5)) && !FERIADOS.has(d);
+}
+async function push(app: string, key: string, uid: string, idemTxt: string, titulo: string, corpo: string, url: string) {
+    const h = await sha256(idemTxt), idem = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+    const r = await fetch('https://api.onesignal.com/notifications', { method: 'POST', signal: AbortSignal.timeout(6000), headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + key },
+        body: JSON.stringify({ app_id: app, target_channel: 'push', include_aliases: { external_id: [uid] }, idempotency_key: idem, headings: { en: titulo, pt: titulo }, contents: { en: corpo, pt: corpo }, url, ttl: 21600 }) });
+    return r.ok ? 'enviado' : `OneSignal recusou (${r.status})`;
+}
+// "indicador mudo": dia de pregão, token ativo e nada do TradingView (estado do painel ou sinal) na última 1 h
+// deno-lint-ignore no-explicit-any
+async function vigiaIndicador(sb: any, app: string, key: string) {
+    if (!diaDePregao(new Date())) return Response.json({ vigia: 'sem pregão hoje' });
+    const { data: toks } = await sb.from('pro_webhook_tokens').select('user_id, ativo, ultimo_uso').eq('ativo', true);
+    const desde = new Date(Date.now() - 3600e3).toISOString(), out: string[] = [];
+    for (const uid of [...new Set((toks || []).map((t: { user_id: string }) => t.user_id))]) {
+        const { data: cfg } = await sb.from('pro_config').select('prefs').eq('user_id', uid).maybeSingle();
+        if ((((cfg && cfg.prefs) || {}) as Record<string, unknown>).mudoPush === false) { out.push('desligado'); continue; }
+        const [{ count: ne }, { count: ns }] = await Promise.all([
+            sb.from('pro_lectnex_estados').select('id', { count: 'exact', head: true }).eq('user_id', uid).gte('recebido_em', desde),
+            sb.from('pro_sinais').select('id', { count: 'exact', head: true }).eq('user_id', uid).gte('recebido_em', desde)]);
+        if ((ne || 0) + (ns || 0) > 0) { out.push('ok'); continue; }
+        const ult = (toks || []).filter((t: { user_id: string }) => t.user_id === uid).map((t: { ultimo_uso: string | null }) => t.ultimo_uso).filter(Boolean).sort().pop();
+        const quando = ult ? `último contato em ${new Date(ult).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : 'nenhum dado recebido até hoje';
+        const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+        out.push(await push(app, key, uid as string, `mudo:${uid}:${dia}`, 'Lectnex PRO · Indicador sem sinal', `Nenhum dado do LECTNEX chegou do TradingView desde as 9h (${quando}). Confira se o alerta com webhook está ativo.`, 'https://lectnex.com.br/pro/#/sinais'));
+    }
+    return Response.json({ vigia: out });
+}
+
 export async function tratar(req: Request): Promise<Response> {
     if (req.method !== 'POST') return new Response('método não permitido', { status: 405 });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -40,6 +74,8 @@ export async function tratar(req: Request): Promise<Response> {
     if (!s || s.hash !== await sha256(seg)) return new Response('não autorizado', { status: 401 });
     const app = Deno.env.get('ONESIGNAL_APP_ID'), key = Deno.env.get('ONESIGNAL_API_KEY');
     if (!app || !key) return Response.json({ erro: 'segredos do OneSignal ausentes' }, { status: 500 });
+    let corpo: { tipo?: string } = {}; try { corpo = await req.json(); } catch (_) { /* vazio */ }
+    if (corpo.tipo === 'indicador') return vigiaIndicador(sb, app, key);
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
     // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
     const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');
