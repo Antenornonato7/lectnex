@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T17:03-03:00",
+  "atualizado_em": "2026-12-01T17:05-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -331,7 +331,11 @@
     ],
     [
      "16:45",
-     175027.0
+     175086.0
+    ],
+    [
+     "16:50",
+     175089.0
     ]
    ]
   },
@@ -724,11 +728,15 @@
     ],
     [
      "17:00",
-     5.5831
+     5.5808
     ],
     [
-     "17:03",
-     5.5827
+     "17:05",
+     5.5801
+    ],
+    [
+     "17:06",
+     5.58
     ]
    ]
   },
@@ -2534,34 +2542,19 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T17:03-03:00",
+ "atualizado_em": "2026-12-01T17:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
-  {
-   "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
-   "publicado": "2026-12-01T16:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Ouro fecha em queda com dólar forte e expectativas de alta dos juros nos EUA",
    "fonte": "Money Times",
