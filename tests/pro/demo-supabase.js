@@ -52,6 +52,7 @@
             { id: 'a9', codigo: 'CDB BANCO DEMO IPCA+6% 2031', classe: 'cdb', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 6, rf_vencimento: '2031-03-03', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a10', codigo: 'CDB BANCO DEMO IPCA+9,75% 2027', classe: 'cdb', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 9.75, rf_vencimento: '2027-05-17', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a11', codigo: 'BRSTNCNTF1Q8', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2033-01-01', rf_indexador: 'pre' },
+            { id: 'a15', codigo: 'DEB DEMO IGPM+6% 2030', classe: 'debenture', moeda: 'BRL', rf_indexador: 'igpm', rf_taxa: 6, rf_vencimento: '2030-07-15', rf_emissor: 'Empresa Demo' }, { id: 'a16', codigo: 'XYZW', classe: 'acao_us', moeda: 'USD', pais: 'US' },
             { id: 'a12', codigo: 'BRK.B', classe: 'acao_us', moeda: 'USD', pais: 'US' }, { id: 'a13', codigo: 'NASDAQ:MSFT', classe: 'acao_us', moeda: 'USD', pais: 'US' }, { id: 'a14', codigo: 'VOO', classe: 'etf', moeda: 'BRL', pais: 'BR' },
             { id: 'a7', codigo: 'BRSTNCNTB0O7', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca' },
             { id: 'a8', codigo: 'VANGUARD TARGET 2070', classe: 'etf_us', moeda: 'USD', pais: 'US' },
@@ -63,6 +64,7 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
             { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
+            { id: 'm21', carteira_id: 'c1', ativo_id: 'a15', data: '2026-02-03', tipo: 'compra', quantidade: 1, preco: 3000, taxas: 0, valor: null }, { id: 'm22', carteira_id: 'c1', ativo_id: 'a16', data: '2026-09-01', tipo: 'compra', quantidade: 4, preco: 50, taxas: 0, valor: null },
             { id: 'm18', carteira_id: 'c1', ativo_id: 'a12', data: '2026-10-01', tipo: 'compra', quantidade: 2, preco: 460, taxas: 0, valor: null }, { id: 'm19', carteira_id: 'c1', ativo_id: 'a13', data: '2026-10-01', tipo: 'compra', quantidade: 3, preco: 415, taxas: 0, valor: null }, { id: 'm20', carteira_id: 'c1', ativo_id: 'a14', data: '2026-10-01', tipo: 'compra', quantidade: 1, preco: 520, taxas: 0, valor: null },
             { id: 'm16', carteira_id: 'c1', ativo_id: 'a10', data: '2026-05-18', tipo: 'compra', quantidade: 1, preco: 4004, taxas: 0, valor: null },
             { id: 'm17', carteira_id: 'c1', ativo_id: 'a11', data: '2026-04-01', tipo: 'compra', quantidade: 2, preco: 860, taxas: 0, valor: null },
@@ -131,6 +133,7 @@
     // CDI mensal de demonstração (~0,9% ao mês) para a comparação Previdência × CDI, sem depender da rede
     const fetchReal = window.fetch.bind(window);
     window.fetch = (u, o) => {
+        if (String(u).includes('bcdata.sgs.189/')) { const out = []; for (let m = 1; m <= 10; m++) out.push({ data: `01/${String(m).padStart(2, '0')}/2026`, valor: (0.2 + 0.15 * Math.cos(m)).toFixed(2) }); return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.433/')) { const out = []; for (let m = 1; m <= 10; m++) out.push({ data: `01/${String(m).padStart(2, '0')}/2026`, valor: (0.3 + 0.05 * Math.sin(m)).toFixed(2) }); return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.12/')) { const out = []; for (let t = Date.UTC(2026, 0, 2); t < Date.now() - 864e5; t += 864e5) { const d = new Date(t), w = d.getUTCDay(); if (w === 0 || w === 6) continue; const k = d.toISOString().slice(0, 10).split('-'); out.push({ data: `${k[2]}/${k[1]}/${k[0]}`, valor: '0.055131' }); } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
         if (String(u).includes('bcdata.sgs.4391')) { const out = []; let y = 2023, m = 11; for (let i = 0; i < 37; i++) { out.push({ data: `01/${String(m).padStart(2, '0')}/${y}`, valor: (0.85 + 0.1 * Math.sin(i / 5)).toFixed(2) }); if (++m > 12) { m = 1; y++; } if (y === 2026 && m === 11) break; } return Promise.resolve(new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } })); }
