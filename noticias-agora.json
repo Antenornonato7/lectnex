@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T11:03-03:00",
+  "atualizado_em": "2026-12-01T11:05-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     178337.0
+     178190.0
     ],
     [
-     "10:48",
-     178307.0
+     "10:50",
+     178218.0
+    ],
+    [
+     "10:50",
+     178218.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.5782
+     5.5805
     ],
     [
-     "11:03",
-     5.5785
+     "11:05",
+     5.5823
+    ],
+    [
+     "11:06",
+     5.5823
     ]
    ]
   },
@@ -384,7 +392,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.32,
     "dolar30": 0.41
    },
    {
@@ -397,7 +405,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.32,
     "dolar30": 0.41
    },
    {
@@ -414,7 +422,7 @@
      "CXSE3"
     ],
     "ibov30": null,
-    "dolar30": 0.31
+    "dolar30": 0.35
    },
    {
     "hora": "10:40",
@@ -429,7 +437,7 @@
      "BBAS3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.22
    },
    {
     "hora": "10:44",
@@ -479,6 +487,19 @@
     "titulo": "ETFs do S&P 500 atraem mais investidores que os do Ibovespa, mas recebem menos dinheiro",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWVlFZC1xTW93NFpuUFMtNWg1VGVQV1hqQXNpN0llOFcwWVpJaFpDa1ZmX1NncHgxaTdteG9ESVIxZVBjb0VRV21lZlNlbnJEU2ZuTFpfc29NU2tWcEpBdXdBYzk0OTlFajBZN3BhNFJ5N3BYSzJBTzhjbW13UnR6RFlEWllQY3lvM2Q4QXBXbjlfZURsWFo2QlJJbV9pZ3JiZ3ZWakZoUExRRGp0YkFfZkNzcU80TGdsa2NqQ0JB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:55",
+    "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
     "impacto": "medio",
     "ativos": [
      "WIN"
@@ -1168,6 +1189,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
+   "publicado": "2026-12-01T10:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1192,7 +1224,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T11:03-03:00",
+ "atualizado_em": "2026-12-01T11:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1207,6 +1239,29 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
+   "publicado": "2026-12-01T10:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar rondam estabilidade à espera de falas de Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
+   "publicado": "2026-12-01T10:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "ETFs do S&P 500 atraem mais investidores que os do Ibovespa, mas recebem menos dinheiro",
    "fonte": "Money Times",
@@ -1329,19 +1384,6 @@
    ]
   },
   {
-   "titulo": "B3 divulga 1ª prévia da nova carteira do Ibovespa com entrada de 2 ações",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDF2R0lsMHQ5d3NGcVdhVmRpY2c1QTUtSWJNTm9iY1BlNndJanF2OWRHTDhLeVo1QTJDVGpGNXpfbG5xS3JGOEdOWlF2U0NfNTBFS3BoakN4dHFLZElFYWhuc2ZmSEJ5dExnX01aWk9xTlV0RFRQOUkyNUpfY1N1TU13RVVzRnhYZDZZa3E5SElNMFZSMnZNUWZUb1o3c3AzTzBXLUJyUGVGY0xGQVNpctIBtgFBVV95cUxPUnVLSDczM29UekU1a19jMDNFa2NuRzYzdnpxcUR6UTdOc3FXLTZvWl84YzZQMWxLeGFvNE01U3NINUdDdEFTT2liMVNSaDNKalUtWmZyRU9GRTIwZGhMS2JkempWQ3lfa1l2WGVZQlFpb3RDWHM4VVBLMDE2OUJfY0c5Sm9oZlg0N1NxeFBXVko2MWFpckRLTndYaGgzdEo5azQ3djJNbklPSkctLTJzd2xIUVBQZw?oc=5",
-   "publicado": "2026-12-01T09:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
    "titulo": "Dólar hoje recua com atenções voltadas a encontro entre Durigan, Trabuco e Galípolo",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ2ZjUzZETi1uYmtsei0zNDZ2VnNaMUJxMl9GWFdfdVFQNkJueXpRczY1ZFJGZ3N3N3Q0YjRHdzVrU2xwWGxPTWVSY2RnazhNeFh0c3gtUUNEVF9neldDSWZ3UG4xZnJRMEUxZVFiSTJramJBYmZ2MVBKWklKOUVHYThQaWx4dUJUdUF1cjRZYTdmZ3JWMER6bmtFbzPSAaIBQVVfeXFMTWwtYmtiYlFNUHFtV1BnMlRQeEstOF9JTk04MFFORVFURktNV051aG82VWxzV2NpNl9XQXJmQnV2ZmZ4OGxQUDdpUEx0Rmg3eXFBNElvbjJvc2JpMnBlamF5Z2otQUtYREY4QmxTME1sLXhvbHoycGlDNk9GTl9NZzRPTzVNZDJsR19qMzBrRFUzbzE0TGxaNGJLM05iWmhYLU5n?oc=5",
@@ -1388,18 +1430,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa perde força e cai à espera de Trabuco; dólar opera próximo da estabilidade",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HajF0cXd3aVpJQ3dVZUx5UkQwcjRxb2hzZ0Y4MEJuSTM4VXdrdGVBVFo5YUp4MzFoajVqRTFvLTRjTlFjc1l5cndOa0p0TGtBcmd5bEpMVjNvMWEyWXhseGFPVzQxbjlpQWFGaHZDQQ?oc=5",
-   "publicado": "2026-12-01T08:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
