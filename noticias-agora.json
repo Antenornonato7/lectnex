@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T14:30-03:00",
+  "atualizado_em": "2026-12-01T14:33-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -211,7 +211,11 @@
     ],
     [
      "14:15",
-     176347.0
+     176255.0
+    ],
+    [
+     "14:18",
+     176259.0
     ]
    ]
   },
@@ -484,7 +488,11 @@
     ],
     [
      "14:30",
-     5.5684
+     5.5698
+    ],
+    [
+     "14:33",
+     5.5698
     ]
    ]
   },
@@ -1103,7 +1111,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.09,
+    "ibov30": -0.14,
     "dolar30": -0.0
    },
    {
@@ -1118,7 +1126,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.09,
+    "ibov30": -0.14,
     "dolar30": -0.0
    },
    {
@@ -1131,6 +1139,21 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:25",
+    "titulo": "Metais básicos devem representar quase metade da geração de caixa da Vale",
+    "fonte": "Bloomberg Línea",
+    "url": "https://www.bloomberglinea.com.br/negocios/metais-basicos-devem-representar-quase-metade-da-geracao-de-caixa-da-vale/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -2090,6 +2113,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Metais básicos devem representar quase metade da geração de caixa da Vale",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/negocios/metais-basicos-devem-representar-quase-metade-da-geracao-de-caixa-da-vale/",
+   "publicado": "2026-12-01T14:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   }
  ],
  "enviadas": [
@@ -2119,7 +2155,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T14:30-03:00",
+ "atualizado_em": "2026-12-01T14:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2132,6 +2168,19 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Metais básicos devem representar quase metade da geração de caixa da Vale",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/negocios/metais-basicos-devem-representar-quase-metade-da-geracao-de-caixa-da-vale/",
+   "publicado": "2026-12-01T14:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
   {
    "titulo": "Trabuco defende responsabilidade fiscal e prega parceria com o Congresso e o Judiciário",
    "fonte": "Estadão",
