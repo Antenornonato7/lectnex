@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T10:48-03:00",
+  "atualizado_em": "2026-12-01T10:50-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -31,11 +31,11 @@
     ],
     [
      "10:30",
-     178562.0
+     178247.0
     ],
     [
-     "10:33",
-     178363.0
+     "10:35",
+     178409.0
     ]
    ]
   },
@@ -128,11 +128,11 @@
     ],
     [
      "10:45",
-     5.5668
+     5.5713
     ],
     [
-     "10:48",
-     5.5669
+     "10:50",
+     5.575
     ]
    ]
   },
@@ -287,7 +287,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.08,
+    "ibov30": -0.25,
     "dolar30": 0.01
    },
    {
@@ -331,7 +331,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.33
+    "dolar30": 0.41
    },
    {
     "hora": "10:18",
@@ -344,7 +344,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.33
+    "dolar30": 0.41
    },
    {
     "hora": "10:31",
@@ -373,6 +373,36 @@
     ],
     "tickers": [
      "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:44",
+    "titulo": "Petrobras reajusta preço médio do querosene de aviação em 0,8%",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/petrobras-reajusta-preco-medio-do-querosene-de-aviacao-em-08",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:45",
+    "titulo": "Petrobras eleva preço médio do QAV em 0,8% para distribuidoras em dezembro",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWVdxeU5DWnBXREFpOHoteTVBSDV5UmpFNkJNTkkwU2REb29MazRsSVJkVmJ5VllQelFaWlFCWEZicmFvelZySGJUaGdJcDFtdFBQSXExRTI0ZHJuV0Fkal9fdmlkMzRkbzlqTVo3azdrX19DUGgxM2pNTGJXaFRQWW9lUmgyX3BWSFVidTZJSmQ4WHB0YVgtcVRCZHdOeFdBdkQwUVhxYlMxR08x?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
     ],
     "ibov30": null,
     "dolar30": null
@@ -984,6 +1014,32 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Petrobras reajusta preço médio do querosene de aviação em 0,8%",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/petrobras-reajusta-preco-medio-do-querosene-de-aviacao-em-08",
+   "publicado": "2026-12-01T10:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Petrobras eleva preço médio do QAV em 0,8% para distribuidoras em dezembro",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWVdxeU5DWnBXREFpOHoteTVBSDV5UmpFNkJNTkkwU2REb29MazRsSVJkVmJ5VllQelFaWlFCWEZicmFvelZySGJUaGdJcDFtdFBQSXExRTI0ZHJuV0Fkal9fdmlkMzRkbzlqTVo3azdrX19DUGgxM2pNTGJXaFRQWW9lUmgyX3BWSFVidTZJSmQ4WHB0YVgtcVRCZHdOeFdBdkQwUVhxYlMxR08x?oc=5",
+   "publicado": "2026-12-01T10:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -1008,7 +1064,7 @@
    "em": "2026-12-01T12:20:30+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T10:48-03:00",
+ "atualizado_em": "2026-12-01T10:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1023,6 +1079,32 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Petrobras eleva preço médio do QAV em 0,8% para distribuidoras em dezembro",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWVdxeU5DWnBXREFpOHoteTVBSDV5UmpFNkJNTkkwU2REb29MazRsSVJkVmJ5VllQelFaWlFCWEZicmFvelZySGJUaGdJcDFtdFBQSXExRTI0ZHJuV0Fkal9fdmlkMzRkbzlqTVo3azdrX19DUGgxM2pNTGJXaFRQWW9lUmgyX3BWSFVidTZJSmQ4WHB0YVgtcVRCZHdOeFdBdkQwUVhxYlMxR08x?oc=5",
+   "publicado": "2026-12-01T10:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Petrobras reajusta preço médio do querosene de aviação em 0,8%",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/petrobras-reajusta-preco-medio-do-querosene-de-aviacao-em-08",
+   "publicado": "2026-12-01T10:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
    "fonte": "Estadão",
@@ -1084,19 +1166,6 @@
    "tickers": []
   },
   {
-   "titulo": "Petrobras eleva preço médio do querosene de aviação para distribuidoras em dezembro",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZzNFOVRFcTRRN1J5RW9fVWtXNTAwbElkZkYydEE4dTlremtpUk1UbW90WUlsaGxUWWFmOTE3VHVuX2F3T0R1ZENuTjBkcHZ5eEdDY3pjRHNGYnVBTnZtRlpGT2dvVFhJbVlmVkdmRk5YblpiZzV0eS1QWGx6VkRzMEd2THlaZUhwVVVHdEw3cEdSRUM2NWozZVp0eENIZ0VZVDl3NVNkeHFlZjFyNGpCbzYxN19IYV9pejZWNTRSQdIBxAFBVV95cUxOOUVfWktqYkRJT09HNjFEZ19ZNDhURm9WRWFSOW1ZYmc1LWVma2lmQWZ6dFFoY3ZTMEpyZTVpaTJTY3RpSEhjcklYeEdMRVdJWjI2WWRWR3EyMnBGY211cWM1X2prNzhmaG1CcHBQS3NLX29LQ0tqRjhFRnhjR21nTk5jVlU0OWdQYlJwMmlZa0lvTFV0c0MwRkVtSXJxaURzRi1YcllIcDNYLVYxNWM3NTdDNVc0NVIzV1ZvSnBpaS1YTml0?oc=5",
-   "publicado": "2026-12-01T10:13-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Citi mais que dobra preço-alvo de Magazine Luiza (MGLU3) mas mantém recomendação neutra/alto risco",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN2pLeUFETlFKM0lWNzMwdWNnVFQtYUwxMXdkU2VqSnhza1lfQ1lfT002S3BXSkVNa1p1R00xYklnbEk4bGVFTmpiZ3RiV3pZcnpPck4wcndsTUQwaU5JSWk0WXRIUWZaWVhIdk92MEY0YS1qUXFPa1hWRmlLUUJCdmYwNFFUMTdTbWV2azJSVlRCQWhVTzkyeDktT2VDZ042TUNNZ1JqTHJMb05od0ZsemxKS05vN2w4Tmdybmc5OVJySURxdllpUV9Ga0U?oc=5",
@@ -1139,17 +1208,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai diante de evento com Trabuco e dados dos EUA no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeml1dTFtbkttYUZqZHFqN3FveVJXM2dCYUtXSnNHSXNQZ2FQZkYyQWFON2p4aE8yWWUxSnFpYWROdGpQYkpvOXZtODNmQ2hDZko0S2hlWmxGSzVWNXVGaXd2amtMN2dURlFCdUNDS2gwb191TEhJcWc3V3FEb2ViR2NvQ1dFVVN6cVpHb0JxLWhjWFhHMzlyeEQ2M2hrTnUtamkxZHdR?oc=5",
-   "publicado": "2026-12-01T09:26-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
