@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T13:38-03:00",
+  "atualizado_em": "2026-12-01T14:08-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     176502.0
+     176539.0
     ],
     [
-     "13:23",
-     176524.0
+     "13:25",
+     176612.0
+    ],
+    [
+     "13:30",
+     176689.0
+    ],
+    [
+     "13:35",
+     176605.0
+    ],
+    [
+     "13:40",
+     176406.0
+    ],
+    [
+     "13:45",
+     176501.0
+    ],
+    [
+     "13:50",
+     176531.0
+    ],
+    [
+     "13:53",
+     176380.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.5619
+     5.5552
     ],
     [
-     "13:38",
-     5.5614
+     "13:40",
+     5.5647
+    ],
+    [
+     "13:45",
+     5.5702
+    ],
+    [
+     "13:50",
+     5.5701
+    ],
+    [
+     "13:55",
+     5.5696
+    ],
+    [
+     "14:00",
+     5.5692
+    ],
+    [
+     "14:05",
+     5.573
+    ],
+    [
+     "14:08",
+     5.5681
     ]
    ]
   },
@@ -937,7 +985,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": 0.09,
+    "ibov30": 0.14,
     "dolar30": -0.15
    },
    {
@@ -952,7 +1000,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.09,
+    "ibov30": 0.14,
     "dolar30": -0.15
    },
    {
@@ -967,7 +1015,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.19,
     "dolar30": -0.05
    },
    {
@@ -980,8 +1028,23 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.12
+    "ibov30": 0.11,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "13:15",
+    "titulo": "Galípolo reforça busca da meta de inflação e diz que projeta moderação da atividade",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFd1NkZjM3g2MnBVV2VoT3dqZWs4SGY5RUNkNlpkQmtSSWFKTFktZ1M1OFA4MklVdkx6UGxwaXY3TkVhb3V3ZlFjQy1wMllLMjkyNzEzczNXLThPS1BMdkM1NjZvV3g0blpRVGJObXhfYmdtMElCWldXeW1pcmJ3RE9LZ3otdURRSVdqakM4N3JwcTQ3Um9Ca3JneWRhX2lFdEs2SjNWVXhWZ2VfMzZyVzBmQkUzek1KbnZuZGdVZ9IBxAFBVV95cUxONEhzbm1McjZnTWdBdVJFaktGNHEwWmUtRGFORDN2VXpOS0FLZEw3M3ZSWVJxOFY2ZHJNc3ZfM2N4dnVXZXVfbkc4Y0VmcTdTRXRoMTNtaU8wTktfLWN0ZVRncThiNm9OLWxFNWw5NXdVRHM2T0kwSWExYU5md2FscjdOUWdXdXQzVDZyamFqWXpQOHNhRWZ1WVQ1MWp1Qy1VdFNpYjBHUWotMUdyaDFoczIzTzlnd21TWmsxdVBSY0dFZVlm?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.03,
+    "dolar30": 0.25
    }
   ]
  },
@@ -1878,6 +1941,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Galípolo reforça busca da meta de inflação e diz que projeta moderação da atividade",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFd1NkZjM3g2MnBVV2VoT3dqZWs4SGY5RUNkNlpkQmtSSWFKTFktZ1M1OFA4MklVdkx6UGxwaXY3TkVhb3V3ZlFjQy1wMllLMjkyNzEzczNXLThPS1BMdkM1NjZvV3g0blpRVGJObXhfYmdtMElCWldXeW1pcmJ3RE9LZ3otdURRSVdqakM4N3JwcTQ3Um9Ca3JneWRhX2lFdEs2SjNWVXhWZ2VfMzZyVzBmQkUzek1KbnZuZGdVZ9IBxAFBVV95cUxONEhzbm1McjZnTWdBdVJFaktGNHEwWmUtRGFORDN2VXpOS0FLZEw3M3ZSWVJxOFY2ZHJNc3ZfM2N4dnVXZXVfbkc4Y0VmcTdTRXRoMTNtaU8wTktfLWN0ZVRncThiNm9OLWxFNWw5NXdVRHM2T0kwSWExYU5md2FscjdOUWdXdXQzVDZyamFqWXpQOHNhRWZ1WVQ1MWp1Qy1VdFNpYjBHUWotMUdyaDFoczIzTzlnd21TWmsxdVBSY0dFZVlm?oc=5",
+   "publicado": "2026-12-01T13:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1907,7 +1983,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T13:38-03:00",
+ "atualizado_em": "2026-12-01T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1920,6 +1996,19 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Galípolo reforça busca da meta de inflação e diz que projeta moderação da atividade",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFd1NkZjM3g2MnBVV2VoT3dqZWs4SGY5RUNkNlpkQmtSSWFKTFktZ1M1OFA4MklVdkx6UGxwaXY3TkVhb3V3ZlFjQy1wMllLMjkyNzEzczNXLThPS1BMdkM1NjZvV3g0blpRVGJObXhfYmdtMElCWldXeW1pcmJ3RE9LZ3otdURRSVdqakM4N3JwcTQ3Um9Ca3JneWRhX2lFdEs2SjNWVXhWZ2VfMzZyVzBmQkUzek1KbnZuZGdVZ9IBxAFBVV95cUxONEhzbm1McjZnTWdBdVJFaktGNHEwWmUtRGFORDN2VXpOS0FLZEw3M3ZSWVJxOFY2ZHJNc3ZfM2N4dnVXZXVfbkc4Y0VmcTdTRXRoMTNtaU8wTktfLWN0ZVRncThiNm9OLWxFNWw5NXdVRHM2T0kwSWExYU5md2FscjdOUWdXdXQzVDZyamFqWXpQOHNhRWZ1WVQ1MWp1Qy1VdFNpYjBHUWotMUdyaDFoczIzTzlnd21TWmsxdVBSY0dFZVlm?oc=5",
+   "publicado": "2026-12-01T13:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Venezuelanos recorrem a dólares digitais, e transações com criptomoedas superam US$ 1 bi por mês",
    "fonte": "Folha",
@@ -2033,17 +2122,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa recua após rondar 179 mil pontos com investidor à espera da fala de Trabuco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYW0yV05Uem9tSUlBTDhMSWlMWmt5aUM5TjNWb1NzZ2hnNHJ5dWM4Vy10Z2JJMVhhakhmLVRtdzJoSzdYRkF3OEE2TlBlOTZfa1pBYTBFak9jMW1CT1VsNlhSQmhXOFVxcGtwLXFKT2N3d2tOcWoxMWduZlBtaFJFOXhWWTNSY2p3OUNjUF9VdXZPOFV00gGaAUFVX3lxTE5xYUVLWUZpNGJUVEJEbng1RmxTU1hrYTkyRnJwcnNiUzNtS3F3cjZoYlA2NkdSWUwzblRRWVpLU1g5NHJfa1V2ekZvdksza0RjTVRmWDJUdFd3aWdQcS1oSmkzY2oyWUFic1FYWGQ5cUdPckllZ2pKek9jRXhRMmdNSm9VN3VFbklKdE5XSG1DbWVwT2w5dkFJekE?oc=5",
-   "publicado": "2026-12-01T11:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
@@ -2080,43 +2158,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa aos 244 mil pontos em 2027? BB revela o que pode destravar uma alta de até 37% da bolsa",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOem9xOXJDekYyOTZEVmhSZ1RCY3RjemM0WnJzTzdjVHlYcElsYnpuNnp6dWdVQ2pyZzZYSngxaU1uZThWMjlIQjdKV29BVVRsT0sxUGJ1LXFET3Vxb0d6Wmk0ZGJ3OG5oZGZNeVhUM3I4eFRnZkl0alp0U0JLWXZyR3VYZWRibXo0N1NVazJIc0NmS0kyWVlkYW1hV0FlTnBNOE1RcVVmRGVnTzBmSG1mVlZCa0xVQkc0WF8wcWNacHpzOUE?oc=5",
-   "publicado": "2026-12-01T10:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petrobras reajusta preço médio do querosene de aviação em 0,8%",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/petrobras-reajusta-preco-medio-do-querosene-de-aviacao-em-08",
-   "publicado": "2026-12-01T10:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/governo-avalia-paulo-caffarelli-comando-banco-do-brasil/",
-   "publicado": "2026-12-01T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
   }
  ]
 }
