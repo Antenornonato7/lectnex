@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T16:45-03:00",
+  "atualizado_em": "2026-12-01T16:48-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -319,7 +319,11 @@
     ],
     [
      "16:30",
-     174951.0
+     175070.0
+    ],
+    [
+     "16:33",
+     175009.0
     ]
    ]
   },
@@ -700,7 +704,11 @@
     ],
     [
      "16:45",
-     5.58
+     5.5796
+    ],
+    [
+     "16:48",
+     5.5786
     ]
    ]
   },
@@ -1489,21 +1497,25 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.01
+   },
+   {
+    "hora": "16:30",
+    "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Reforma tributária pode pressionar inflação em 2027 e colocar novo desafio ao BC no corte dos juros",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/reforma-tributaria-pode-pressionar-inflacao-em-2027-e-colocar-novo-desafio-ao-bc-no-corte-dos-juros/",
-   "publicado": "2026-12-01T05:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Dólar em LatAm em 2027 dependerá do Fed, da situação fiscal e do risco global, diz UBS",
    "fonte": "Bloomberg Línea",
@@ -2460,6 +2472,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+   "publicado": "2026-12-01T16:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2489,7 +2514,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T16:45-03:00",
+ "atualizado_em": "2026-12-01T16:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2499,9 +2524,23 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+   "publicado": "2026-12-01T16:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro fecha em queda com dólar forte e expectativas de alta dos juros nos EUA",
    "fonte": "Money Times",
@@ -2638,17 +2677,6 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/trabuco-fazenda-febraban-responsabilidade-fiscal/",
    "publicado": "2026-12-01T14:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Responsabilidade fiscal não é escolha de ocasião, é condição para crescimento sustentável, diz Trabuco",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/seremos-capazes-de-transformar-energia-produtiva-do-brasil-em-pib-e-crescimento-diz-trabuco.shtml",
-   "publicado": "2026-12-01T13:47-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
