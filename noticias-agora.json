@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T13:00-03:00",
+  "atualizado_em": "2026-12-01T13:03-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -139,7 +139,11 @@
     ],
     [
      "12:45",
-     176224.0
+     176449.0
+    ],
+    [
+     "12:48",
+     176579.0
     ]
    ]
   },
@@ -340,7 +344,11 @@
     ],
     [
      "13:00",
-     5.5628
+     5.5603
+    ],
+    [
+     "13:03",
+     5.5592
     ]
    ]
   },
@@ -828,7 +836,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": -0.14,
+    "ibov30": -0.01,
     "dolar30": -0.14
    },
    {
@@ -843,7 +851,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
+    "ibov30": 0.23,
     "dolar30": -0.2
    },
    {
@@ -859,7 +867,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": -0.12
+    "dolar30": -0.17
    },
    {
     "hora": "12:56",
@@ -1791,7 +1799,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T13:00-03:00",
+ "atualizado_em": "2026-12-01T13:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1929,6 +1937,18 @@
    "tickers": []
   },
   {
+   "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
+   "publicado": "2026-12-01T11:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
@@ -1937,19 +1957,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Vale atualiza estimativas de produção e custos",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNX2ZFaXI0YjNZUGl4eEZZNmtfUGZoeUFqc1dqQVNxc2xHTlN4b05jbGsxbWFsTFNES09tXzZpLS1VbVZodUkwSkczdXpuVE90WENvb0NPZ21vNWF6SlBFTmp0M08zdTN2Qy1CSFRLZ2JrOUlfRDVXQjJGOFd1ekszbGo4MXpQcXMtVnc?oc=5",
-   "publicado": "2026-12-01T11:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": [
     "VALE3"
