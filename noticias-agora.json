@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T16:53-03:00",
+  "atualizado_em": "2026-12-01T16:55-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -323,11 +323,11 @@
     ],
     [
      "16:35",
-     175043.0
+     175023.0
     ],
     [
-     "16:38",
-     175027.0
+     "16:40",
+     175023.0
     ]
    ]
   },
@@ -712,11 +712,11 @@
     ],
     [
      "16:50",
-     5.5785
+     5.5783
     ],
     [
-     "16:53",
-     5.5783
+     "16:55",
+     5.5807
     ]
    ]
   },
@@ -1519,7 +1519,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
    }
   ]
  },
@@ -2522,7 +2522,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T16:53-03:00",
+ "atualizado_em": "2026-12-01T16:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2532,9 +2532,23 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro perde tração e cai, pressionado pelo salto nos juros dos Treasuries e no petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcXROMEI2ay1XX3hVcUNsaXhVMG1sZE1uMENtelNwRGlfR09BSk1pYlctVC14cW9aa1FsVWZQNm1vUnd5MXBTNkRoYXcxaW5VNDhUODE0ZmktUUxUX3lxRVlRMmNLWmJwLWg0NGdpZzFRbTFZTW9oRWRMTldxTGNsRnVpTmlTaWhnamMwbkFuNkwtbnktTnFwY0ZJdGhXd1drTzN4MjNSY2RBNjBMVlFTdGxyeTZKRERja0dhQk02U19oMjdPbHI2OV9VMmlxX2kwUFlWUzl6ZXFpTUnSAeoBQVVfeXFMTl9aMGhSN0swZ2dmMDVJLXdEclBBdmhIczlNUjFfS3NNSmlFdnBzSGg2bnVUSDNSNXNTaWJvYnk1NjF0bnVIeWxGOS1pdE9QTlMwSDk0bklHMDNNMlhFR3YxVGFWQjBPSVZDRHJJY25hQXo5cDM1aWU3OGs4S2UxcGt3ZDdEN25hWUdXdGZvRGpnOUtqcW84YmpWQXVQYjhEdjNWSWpZNjdmQlFBS1A5RDc5TVh2VE9kbDd4Wkc2MTh6d3Z6U2YyeTJjUEdURDVDY0V0eVZzdWdJR0N1dEFOY2hic2tRZU1EMnNR?oc=5",
+   "publicado": "2026-12-01T16:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro fecha em queda com dólar forte e expectativas de alta dos juros nos EUA",
    "fonte": "Money Times",
