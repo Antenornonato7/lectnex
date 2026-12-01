@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-01",
-  "atualizado_em": "2026-12-01T12:08-03:00",
+  "atualizado_em": "2026-12-01T12:38-03:00",
   "ibov": {
    "anterior": 178348.23,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     177096.0
+     177007.0
     ],
     [
-     "11:53",
-     176906.0
+     "11:55",
+     176877.0
+    ],
+    [
+     "12:00",
+     176841.0
+    ],
+    [
+     "12:05",
+     176831.0
+    ],
+    [
+     "12:10",
+     176677.0
+    ],
+    [
+     "12:15",
+     176465.0
+    ],
+    [
+     "12:20",
+     176324.0
+    ],
+    [
+     "12:23",
+     176064.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.5568
+     5.5586
     ],
     [
-     "12:08",
-     5.5579
+     "12:10",
+     5.5621
+    ],
+    [
+     "12:15",
+     5.5635
+    ],
+    [
+     "12:20",
+     5.5679
+    ],
+    [
+     "12:25",
+     5.5668
+    ],
+    [
+     "12:30",
+     5.5695
+    ],
+    [
+     "12:35",
+     5.5719
+    ],
+    [
+     "12:38",
+     5.5725
     ]
    ]
   },
@@ -705,8 +753,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.21
+    "ibov30": -0.14,
+    "dolar30": -0.18
    },
    {
     "hora": "11:57",
@@ -718,6 +766,51 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": -0.46,
+    "dolar30": 0.32
+   },
+   {
+    "hora": "12:08",
+    "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPa2s1cHc0TDNLeDduMjd5VEQ4VG5TUFozbjlhaXd1RVNVYlk3NDVPbFdBRnNvTXdvcG1wbi1mRzluZjd5ZW5FTWlFazdKdTAzMUJlUzM1WlJVYVNPWHQyeUh4anF0aEc2Y1FkZHE5LXFJRW5UamFxdzhBZG5Fb0VYYkhRejNkams1TVZYQWpaMU1mU003STJXdDZrUWQtTllWT2hmY2k0ZGxWb1U4bTkwME5HUEJkZE1CQjdjc05NVjh1RW50WXZndC0wdlA4TDk5dUF30gHYAUFVX3lxTE1ZdmhfXzFRM1ZVendwOU1OalJ0WmZlUHZsMUFVcVRCTHhGY3FqN2Z4VVF4VnhHVVZqT0E3RlVUc2YxQ1NUUWlxZ0RtQlJqQ2wwWEFSRmx3NW5NY1FwRGRwTTllY2xaVUUzcEhfMjlHSk1yeHgtdm0xejA1M2ZyTXNlaHUyaDU1TmZrSjg4WUZLRzFqOUZUUGcwU0FranBhM0RGenBWZ0tiY0FfVEVpSGlabXRSTWlmb1Y1TGRab3ZaNWtUMkxMYjUyV3N5OFU1ZmdUdl82RzlPYg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.24
+   },
+   {
+    "hora": "12:19",
+    "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOczRXQTFQS2lrOHBmX2F2SUhxNjZpVldoUElfMnZ4aG5sUXhTZm5semtlSExDSFFiYWFrd3pqUXRVczJ6SGpYUlpOV2VydjBKZjNwR2pEc2FyOVU0OTYwUU43LWRETzk1YU14Wkp0ZkZBYWhhQXM2cEVVMjRyUTlxQmtpYnZOT0xQZ0lBODZiX1ZiYzV5OWlfUlJpRWxvMFMyVVRFcG82elo4cXJWR09Pa0xTdGliVl9QODBJdEI3cDVubXVHZ0lPOFJYbzVWSEU4cXdCR1FEcVR5WUJKbUE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:21",
+    "titulo": "Vale projeta produzir 1 milhão de toneladas de cobre por ano até 2040",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSmdyZHBLaGlEQ0Z1SHFFaHVnbDV1cEM2WlpOako3bmswWjd0aDF3ZWVSMWRrLXBjWW5pbWFIUl9oVHpwV2pOX1lCSGs1T1RTaS00TjU1T2FTOUVvaUp4THg4a0hWa3NpNmVKSjEyZ1BWbllQM1BSS0dfalZ4STUtTFdhSXFyWkk4TVc1aktwMEp6WE1WMnc4Njlvb05oc252b0l6Sk9acW0?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -1514,6 +1607,45 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPa2s1cHc0TDNLeDduMjd5VEQ4VG5TUFozbjlhaXd1RVNVYlk3NDVPbFdBRnNvTXdvcG1wbi1mRzluZjd5ZW5FTWlFazdKdTAzMUJlUzM1WlJVYVNPWHQyeUh4anF0aEc2Y1FkZHE5LXFJRW5UamFxdzhBZG5Fb0VYYkhRejNkams1TVZYQWpaMU1mU003STJXdDZrUWQtTllWT2hmY2k0ZGxWb1U4bTkwME5HUEJkZE1CQjdjc05NVjh1RW50WXZndC0wdlA4TDk5dUF30gHYAUFVX3lxTE1ZdmhfXzFRM1ZVendwOU1OalJ0WmZlUHZsMUFVcVRCTHhGY3FqN2Z4VVF4VnhHVVZqT0E3RlVUc2YxQ1NUUWlxZ0RtQlJqQ2wwWEFSRmx3NW5NY1FwRGRwTTllY2xaVUUzcEhfMjlHSk1yeHgtdm0xejA1M2ZyTXNlaHUyaDU1TmZrSjg4WUZLRzFqOUZUUGcwU0FranBhM0RGenBWZ0tiY0FfVEVpSGlabXRSTWlmb1Y1TGRab3ZaNWtUMkxMYjUyV3N5OFU1ZmdUdl82RzlPYg?oc=5",
+   "publicado": "2026-12-01T12:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOczRXQTFQS2lrOHBmX2F2SUhxNjZpVldoUElfMnZ4aG5sUXhTZm5semtlSExDSFFiYWFrd3pqUXRVczJ6SGpYUlpOV2VydjBKZjNwR2pEc2FyOVU0OTYwUU43LWRETzk1YU14Wkp0ZkZBYWhhQXM2cEVVMjRyUTlxQmtpYnZOT0xQZ0lBODZiX1ZiYzV5OWlfUlJpRWxvMFMyVVRFcG82elo4cXJWR09Pa0xTdGliVl9QODBJdEI3cDVubXVHZ0lPOFJYbzVWSEU4cXdCR1FEcVR5WUJKbUE?oc=5",
+   "publicado": "2026-12-01T12:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Vale projeta produzir 1 milhão de toneladas de cobre por ano até 2040",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSmdyZHBLaGlEQ0Z1SHFFaHVnbDV1cEM2WlpOako3bmswWjd0aDF3ZWVSMWRrLXBjWW5pbWFIUl9oVHpwV2pOX1lCSGs1T1RTaS00TjU1T2FTOUVvaUp4THg4a0hWa3NpNmVKSjEyZ1BWbllQM1BSS0dfalZ4STUtTFdhSXFyWkk4TVc1aktwMEp6WE1WMnc4Njlvb05oc252b0l6Sk9acW0?oc=5",
+   "publicado": "2026-12-01T12:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   }
  ],
  "enviadas": [
@@ -1543,7 +1675,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T12:08-03:00",
+ "atualizado_em": "2026-12-01T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1558,6 +1690,44 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "China restricts exports of humanoid robots — and underlying tech",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
+   "publicado": "2026-12-01T12:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Vale projeta produzir 1 milhão de toneladas de cobre por ano até 2040",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSmdyZHBLaGlEQ0Z1SHFFaHVnbDV1cEM2WlpOako3bmswWjd0aDF3ZWVSMWRrLXBjWW5pbWFIUl9oVHpwV2pOX1lCSGs1T1RTaS00TjU1T2FTOUVvaUp4THg4a0hWa3NpNmVKSjEyZ1BWbllQM1BSS0dfalZ4STUtTFdhSXFyWkk4TVc1aktwMEp6WE1WMnc4Njlvb05oc252b0l6Sk9acW0?oc=5",
+   "publicado": "2026-12-01T12:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa terá duas novas ações em 2027, indica primeira prévia da B3; veja quais",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOczRXQTFQS2lrOHBmX2F2SUhxNjZpVldoUElfMnZ4aG5sUXhTZm5semtlSExDSFFiYWFrd3pqUXRVczJ6SGpYUlpOV2VydjBKZjNwR2pEc2FyOVU0OTYwUU43LWRETzk1YU14Wkp0ZkZBYWhhQXM2cEVVMjRyUTlxQmtpYnZOT0xQZ0lBODZiX1ZiYzV5OWlfUlJpRWxvMFMyVVRFcG82elo4cXJWR09Pa0xTdGliVl9QODBJdEI3cDVubXVHZ0lPOFJYbzVWSEU4cXdCR1FEcVR5WUJKbUE?oc=5",
+   "publicado": "2026-12-01T12:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
   {
    "titulo": "Ibovespa recua após rondar 179 mil pontos com investidor à espera da fala de Trabuco",
    "fonte": "InfoMoney",
@@ -1582,18 +1752,6 @@
    "tickers": []
   },
   {
-   "titulo": "União Europeia inclui mais 417 produtos em taxa de carbono; China questiona efeitos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/uniao-europeia-inclui-mais-417-produtos-em-taxa-de-carbono-china-questiona-efeitos.shtml",
-   "publicado": "2026-12-01T11:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Vale revê meta de minério para a década e projeta gastos maiores com alta do petróleo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/vale-reve-meta-de-minerio-para-a-decada-e-projeta-gastos-maiores-com-alta-do-petroleo.shtml",
@@ -1613,18 +1771,6 @@
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMzNvMHAtbGRkWWJVWmg1U0FwT2cyY1p0eHdmSDNqZEVnWFJuWEd1YUlGbGExem5MQ0dSWTRJU2ZhbGEtbEUxOGJlTE5VVW1RWTNxYzVhaDVOZnUzaDA4SHZZS2dfTEFhRmV6TWFyYllFNGQybmpKWDRoLTFPU1ZieW92RjR6ajdOWFFfT2RTRlg4UHhqWXBZblpFdlJmcXotdFdPUVVvSmViZW1vTEJPTmJQTnRXdklrT2ZmeUNjRXl1Qml4VTV0QWgwSjNpTGwtRzM4bVNpY21CVGlZVGfSAeMBQVVfeXFMTWkyVy1DSTJrLUNNdl9lcnNOUXhTNVprQVpacFVVWlVzRmlza094SEVVZUVoeTZEZjJCSjl6QnZEd1lBOG5pa3Yza3FTVWxvc2F0NjJvQWRyWUFiYmJFSmhFMUlKeVRYV2VSUlYxU0VLT19JVUl2eXN0NmJlaXpOdnZvd1NRSURQSkU1TmhCamVlSTlhZVQ5WjNmZEhRU05DRUxRdlVvclNrS085d3RWRUpGOWhKSEt2Sm1zb2dRQ2pIam1xaTI5RVN2VnA3dDJkQnVPSm50MTBlOW12VUxUZ2xKVkU?oc=5",
    "publicado": "2026-12-01T11:14-03:00",
    "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "North Korea’s Kim Jong Un holds talks with China’s Xi in historic state visit",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/north-korea-kim-jong-un-china-xi-meeting.html",
-   "publicado": "2026-12-01T11:10-03:00",
-   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
@@ -1659,7 +1805,7 @@
   {
    "titulo": "Ibovespa cai à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcjJuLTZRTDlXSS1TdmZIak14amZBbE54UG00clBaTENBVmk4Si1LZ3R4Y0Nkd1hfZ0pTMGJDcmV2N20wSl9fZWZJN3FPbGttRjgyR1RzYXJhMEtmUGJUTVkybzZ4UXc1NjR6WjBOTUZwRFFLQnU3enJRbUc0OWItdWdJS2t0SVY5eWVuS3hjZ2J6U2xoNElOVGdHeTRIYXdfSS1SakJ3Ul8zc0JLYllsS3hHV3FoY1ZKVFpwOW9zcUt2NHNxOUpaVUU5elBjNWxYTFU0U3JadVFyMXRxYlFiSWRRakRmZjlpam9KQ2dKTEI3MkxIN1dTX19R0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSmpWZ0lOajRINC1CcTFqa3RNTHpiR2NhWFh6X1pObTNTVE1QVkJwOFFtVnJpS3NyNVhhRzdtZXdTbnpoZ0o5TkVLTGMwVm8yX2Y4SFYyMldYMEZfb1g3bV9tRUd1RmpURkl2OG9VRkNyUl8zaXIwTFN0ZjF5bFhmbTB5WTVXQmo0dUd5LUUtMUVJTWpYamdMVFhSa1NRTnNweDFnVl8tMUY0NHUxb0Npa0lxQkFMUVJ6VE05SlpfbGtaMFhkQ0hYZWNLRmp3bVZMX3hlOVdtWlVMdWZybDBuNkxVa2QzcWNQWU1J0gH6AUFVX3lxTE9yMm4tNlFMOVdJLVN2ZkhqTXhqZkFsTnhQbTRyUFpMQ0FWaThKLUtndHhjQ2R3WF9nSlMwYkNyZXY3bTBKX19lZkk3cU9sa21GODJHVHNhcmEwS2ZQYlRNWTJvNnhRdzU2NHpaME5NRnBEUUtCdTd6clFtRzQ5Yi11Z0lLa3RJVjl5ZW5LeGNnYnpTbGg0SU5UZ0d5NEhhd19JLVJqQndSXzNzQktiWWxLeEdXcWhjVkpUWnA5b3NxS3Y0c3E5SlpVRTl6UGM1bFhMVTRTclp1UXIxdHFiUWJJZFFqRGZmOWlqb0pDZ0pMQjcyTEg3V1NfX1E?oc=5",
    "publicado": "2026-12-01T10:55-03:00",
    "impacto": "medio",
    "ativos": [
@@ -1679,10 +1825,10 @@
    "tickers": []
   },
   {
-   "titulo": "Banco do Brasil (BBAS3) sobe mais de 3% com possível volta de Paulo Caffarelli ao comando",
+   "titulo": "Banco do Brasil (BBAS3) sobe mais de 4% com possível volta de Paulo Caffarelli ao comando",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZE50eHlOdmRuYjdtTlZqd1pVUFRtTW5Ed2J2TG53Yl9rVk1MekR5TURxaVRpanUtZ2RPUnQ1MUx1cy0wMy0wanh5OHUzWkI0V2lTeWFWc2V1SDA1WmRhb1QxTDRTQlVNdGZDekRxTnZueWVtbGxQSGFZWFBsNnZ4S3B0QzNDbXdaZWNkX0JQa2xYc2EwUmp6T3poVTFKWWVCREhRYVA0UnlFVzFhVGlBV0lfTnNCdms3NjdyS3pfVmtVdFBvLU4zczk4TUVCU3VoRktxTA?oc=5",
-   "publicado": "2026-12-01T10:47-03:00",
+   "publicado": "2026-12-01T10:49-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1740,17 +1886,6 @@
    "tickers": [
     "BBAS3"
    ]
-  },
-  {
-   "titulo": "Bidding for commercial real estate weakens, despite ample credit. Here's why",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html",
-   "publicado": "2026-12-01T10:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
