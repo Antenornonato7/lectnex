@@ -118,7 +118,7 @@
             </div>
             <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
                 <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="small muted" title="Notas de pregões anteriores ficam de fora">A partir de <input id="td-desde" type="date" value="${ctx.esc(ctx.PREFS.notasDesde || '2026-12-01')}" style="width:auto;display:inline-block"></label><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -383,9 +383,10 @@
         const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
         inp.onchange = () => { const sel = [...(inp.files || [])]; inp.value = ''; tentou = false; if (sel.length) processar(sel); };
         const bg = $('td-gmail'); if (bg) bg.onclick = () => buscarGmail(ctx, box, processar);
+        const dd = $('td-desde'); if (dd) dd.onchange = () => { ctx.PREFS.notasDesde = dd.value || '2026-12-01'; ctx.salvarPrefs(); };
         async function processar(sel) {
             box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
-            const protegidas = [];
+            const protegidas = [], desde = ctx.PREFS.notasDesde || '2026-12-01', antes = [];
             const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [], fs = [], vistas = new Map();
             for (const f of sel) {   // .zip: abre no aparelho e lê cada PDF de dentro
                 if (!/\.zip$/i.test(f.name) && f.type !== 'application/zip' && f.type !== 'application/x-zip-compressed') { fs.push(f); continue; }
@@ -399,10 +400,13 @@
                     for (const r of notas) {
                         const ass = r.data + '|' + (r.numero || '') + '|' + r.trades.map(t => [t.ativo, t.direcao, t.contratos, t.entrada, t.saida].join(':')).join(',');
                         if (vistas.has(ass)) { avisos.push(`${f.name}: mesma nota de ${ctx.dBR(r.data)} já está em ${vistas.get(ass)}; não conta duas vezes`); continue; }
-                        vistas.set(ass, f.name); notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
+                        vistas.set(ass, f.name);
+                        if (r.data < desde) { antes.push(r.data); continue; }   // só importa a partir da data escolhida
+                        notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
                     confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); } }
                 catch (e) { if (e && e.senha) protegidas.push(f); else avisos.push(`${f.name}: ${e.message || e}`); }
             }
+            if (antes.length) avisos.push(`${antes.length} nota(s) de antes de ${ctx.dBR(desde)} ficaram de fora (pregões de ${ctx.dBR(antes.sort()[0])} a ${ctx.dBR(antes[antes.length - 1])}). Para incluir, mude a data em "A partir de".`);
             if (protegidas.length && !L.length && !notasLidas.length) { pedirSenha(protegidas, sel); return; }
             if (protegidas.length) avisos.push(`${protegidas.length} nota(s) com senha ficaram de fora: escolha só elas de novo para digitar a senha`);
             // já lançada? mesmo dia, contrato, contratos, entrada e saída
