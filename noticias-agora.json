@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T10:20-03:00",
+  "atualizado_em": "2026-12-02T10:23-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -11,7 +11,11 @@
     ],
     [
      "10:05",
-     174705.0
+     174484.0
+    ],
+    [
+     "10:08",
+     174383.0
     ]
    ]
   },
@@ -84,7 +88,11 @@
     ],
     [
      "10:20",
-     5.5873
+     5.5865
+    ],
+    [
+     "10:23",
+     5.5885
     ]
    ]
   },
@@ -697,7 +705,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T10:20-03:00",
+ "atualizado_em": "2026-12-02T10:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -712,10 +720,10 @@
  ],
  "noticias": [
   {
-   "titulo": "Huang accused of ‘willful blindness’ by lawmaker as another says he admitted chips were smuggled to China",
+   "titulo": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
-   "publicado": "2026-12-02T10:19-03:00",
+   "publicado": "2026-12-02T10:21-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -824,18 +832,6 @@
    "tickers": []
   },
   {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T09:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar tem leve baixa na abertura com exterior, PIB e leilões do BC no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
@@ -909,6 +905,18 @@
    "tickers": [
     "CMIN3"
    ]
+  },
+  {
+   "titulo": "Sem Warren Buffett, futuro do Woodstock dos capitalistas fica incerto",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-warren-buffett-futuro-do-woodstock-dos-capitalistas-fica-incerto.shtml",
+   "publicado": "2026-12-02T07:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ]
 }
