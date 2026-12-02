@@ -231,6 +231,31 @@
     }
     // um PDF pode trazer várias notas (o extrato mensal da corretora: uma por pregão). Cada página é lida à parte e as páginas
     // da mesma nota (mesmo número, "Folha 2"…) são juntadas antes de ler. Devolve uma lista de notas.
+
+    /* ---------- ZIP: abre no aparelho e devolve os PDFs de dentro (sem biblioteca: diretório central + DecompressionStream) ---------- */
+    async function abrirZip(file) {
+        const b = new Uint8Array(await file.arrayBuffer()), dv = new DataView(b.buffer, b.byteOffset, b.byteLength), dec = new TextDecoder();
+        let fim = -1; for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { fim = i; break; }
+        if (fim < 0) throw new Error('não parece um arquivo .zip');
+        const n = dv.getUint16(fim + 10, true); let p = dv.getUint32(fim + 16, true); const out = [];
+        for (let k = 0; k < n && dv.getUint32(p, true) === 0x02014b50; k++) {
+            const flag = dv.getUint16(p + 8, true), met = dv.getUint16(p + 10, true), tam = dv.getUint32(p + 20, true),
+                ln = dv.getUint16(p + 28, true), le = dv.getUint16(p + 30, true), lc = dv.getUint16(p + 32, true), loc = dv.getUint32(p + 42, true);
+            const nome = dec.decode(b.subarray(p + 46, p + 46 + ln)); p += 46 + ln + le + lc;
+            const base = nome.split('/').pop();
+            if (!/\.pdf$/i.test(base) || base.startsWith('._') || nome.includes('__MACOSX/')) continue;
+            if (flag & 1) throw new Error(`${base}: o .zip tem senha; extraia no aparelho e escolha os PDFs`);
+            const ini = loc + 30 + dv.getUint16(loc + 26, true) + dv.getUint16(loc + 28, true), dados = b.subarray(ini, ini + tam);
+            let bytes;
+            if (met === 0) bytes = dados;
+            else if (met === 8) {
+                if (typeof DecompressionStream === 'undefined') throw new Error('este navegador não abre .zip; atualize ou extraia os PDFs');
+                bytes = new Uint8Array(await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+            } else throw new Error(`${base}: compressão não suportada`);
+            out.push(new File([bytes], base, { type: 'application/pdf' }));
+        }
+        return out;
+    }
     async function lerNotasCorretagem(file) {
         const L = await linhasPdf(await file.arrayBuffer(), 120), grupos = [], porChave = new Map();
         for (const pg of [...new Set(L.map(l => l.pag))]) {
@@ -251,5 +276,5 @@
         const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
-    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, lerNotasCorretagem, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
+    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, lerNotasCorretagem, abrirZip, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
 })();
