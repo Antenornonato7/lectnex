@@ -260,7 +260,7 @@
                     return `<div class="d-hs" style="left:${sr.x.toFixed(1)}px;top:${sr.y.toFixed(1)}px;width:${sr.w.toFixed(1)}px;height:${sr.h.toFixed(1)}px"><div class="d-hs-h"><b>${ctx.esc(sr.nome)}</b><span style="color:${vm >= 0 ? COR.pos : COR.neg}">${pctS(ctx, vm)}</span></div>${TT.map(celula).join('')}</div>`;
                 }).join('');
                 function celula(t) { const it = t.it, g = t.w > 46 && t.h > 28, gg = t.w > 90 && t.h > 52; return `<div class="d-ht" title="${ctx.esc(it.ticker)} ${pctS(ctx, it.var_pct)} · R$ ${ctx.num(it.preco, 2)}" style="left:${(t.x + 1).toFixed(1)}px;top:${(t.y + 21).toFixed(1)}px;width:${Math.max(0, t.w - 2).toFixed(1)}px;height:${Math.max(0, t.h - 2).toFixed(1)}px;background:${corV(it.var_pct)}">${g ? `<b style="font-size:${gg ? 15 : 11}px">${ctx.esc(it.ticker)}</b><span style="font-size:${gg ? 13.5 : 10.5}px">${pctS(ctx, it.var_pct)}</span>` : ''}</div>`; }
-                ctx.$('d-heat-nota').textContent = `Tamanho pelo valor de mercado, cor pela variação do dia (até ±2,5%). ${Mp.length} maiores empresas · brapi.dev, atraso de ~30 min · ${String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16)}.`;
+                ctx.$('d-heat-nota').textContent = `Tamanho pelo valor de mercado, cor pela variação do dia (até ±2,5%). ${Mp.length} maiores empresas · Yahoo Finance, atraso de ~15–30 min · ${String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16)}.`;
             }
             const desenhar = () => { monitor(); heat(); };
             desenhar();
