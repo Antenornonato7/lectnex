@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:03-03:00",
+  "atualizado_em": "2026-12-02T14:05-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -187,11 +187,15 @@
     ],
     [
      "13:45",
-     174024.0
+     174002.0
     ],
     [
-     "13:48",
-     174038.0
+     "13:50",
+     174056.0
+    ],
+    [
+     "13:51",
+     174041.0
     ]
    ]
   },
@@ -440,11 +444,15 @@
     ],
     [
      "14:00",
-     5.5881
+     5.5871
     ],
     [
-     "14:03",
-     5.5861
+     "14:05",
+     5.5856
+    ],
+    [
+     "14:05",
+     5.5856
     ]
    ]
   },
@@ -840,7 +848,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": -0.01,
     "dolar30": 0.13
    },
    {
@@ -1540,7 +1548,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:03-03:00",
+ "atualizado_em": "2026-12-02T14:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1613,17 +1621,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-   "publicado": "2026-12-02T12:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
@@ -1745,6 +1742,18 @@
     "WIN",
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+   "publicado": "2026-12-02T11:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   }
