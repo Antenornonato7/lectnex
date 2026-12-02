@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:08-03:00",
+  "atualizado_em": "2026-12-02T12:38-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     173305.0
+     173308.0
     ],
     [
-     "11:53",
-     173252.0
+     "11:55",
+     173560.0
+    ],
+    [
+     "12:00",
+     173912.0
+    ],
+    [
+     "12:05",
+     174064.0
+    ],
+    [
+     "12:10",
+     173915.0
+    ],
+    [
+     "12:15",
+     173929.0
+    ],
+    [
+     "12:20",
+     174101.0
+    ],
+    [
+     "12:23",
+     174210.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.5861
+     5.5854
     ],
     [
-     "12:08",
-     5.5836
+     "12:10",
+     5.5904
+    ],
+    [
+     "12:15",
+     5.5936
+    ],
+    [
+     "12:20",
+     5.5916
+    ],
+    [
+     "12:25",
+     5.5919
+    ],
+    [
+     "12:30",
+     5.5946
+    ],
+    [
+     "12:35",
+     5.5971
+    ],
+    [
+     "12:38",
+     5.5991
     ]
    ]
   },
@@ -514,8 +562,51 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.32,
+    "ibov30": -0.14,
     "dolar30": -0.24
+   },
+   {
+    "hora": "12:09",
+    "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.21
+   },
+   {
+    "hora": "12:27",
+    "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:30",
+    "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/por-que-warren-buffett-recomendava-investir-no-sp-500.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1035,6 +1126,43 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
+   "publicado": "2026-12-02T12:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
+   "publicado": "2026-12-02T12:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/por-que-warren-buffett-recomendava-investir-no-sp-500.shtml",
+   "publicado": "2026-12-02T12:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1064,7 +1192,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:08-03:00",
+ "atualizado_em": "2026-12-02T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1072,12 +1200,99 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/por-que-warren-buffett-recomendava-investir-no-sp-500.shtml",
+   "publicado": "2026-12-02T12:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
+   "publicado": "2026-12-02T12:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai pressionado por bancos, e dólar sobe após 1ª queda do PIB desde 2021",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9PSG00QUF6V2M1d2lzc1dhSC1IWk96WERLczhvSEZqVGVfclJvQmY1bnQwN3U1WHFlSy1OeWctWUlmWllzcTNFSWREWGZVTDk3UjBnUDhJNDBWMzVXR2RSU0tja0llY0xzMVVJ?oc=5",
+   "publicado": "2026-12-02T12:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fortuna de Warren Buffett deve ser doada até 2034; entenda desejo do bilionário",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/fortuna-de-warren-buffett-deve-ser-doada-ate-2034-entenda-desejo-do-bilionario.shtml",
+   "publicado": "2026-12-02T12:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Servidores com chips restritos da Nvidia são encontrados em empresas ligadas a Alice Huang na China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/servidores-com-chips-restritos-da-nvidia-sao-encontrados-em-empresas-ligadas-a-alice-huang-na-china.shtml",
+   "publicado": "2026-12-02T12:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
+   "publicado": "2026-12-02T12:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
+   "publicado": "2026-12-02T12:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
    "fonte": "CNBC",
@@ -1126,29 +1341,6 @@
    "tickers": []
   },
   {
-   "titulo": "Warren Buffett: 3 investing lessons I learned from covering the 'Oracle of Omaha'",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-dead-investing-lessons.html",
-   "publicado": "2026-12-02T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVVB5LUhIVGlzbmxnelprSTVTeGVJVjVPbVVXSnQzTVBQSEJ5dzZ0R0I0cUNIR3FJRTlxLWdxV25mRkcwQUttQW16VkcyanI0eUdWVV9CWUFsV1MyalhYOGc4a1Y2d0Eya3VuTVBzNnBveGhxcGVBbzNWUGZiWEhkRkZFUnNBcGhGMHU0OGROaXd3TFJ5ejYwaGtaX0FiWmRMcU8tNTYtUmVxSnYzZTBLSTlpdnU1OXZhaDdUaXdXOFMzb055MllaWmVxMDQ0OUh2bXd6ZGh4X3DSAd4BQVVfeXFMTi13WVlWVVcyTWtIYzg0ZktUNHFaNEhWN1F4dUc2UFNvRUt6bEtwS1NLU3hQSS1hcHZUWExOVEpxOXRuYUpLRFgxREdBR0ZVaDlMRmJxRDFuVTE1WUdJTFZ2NFVTR3laS0ttM2NpZTBaOWpPMnZla3VmdlBJcEVLQ1RWZlRRT283Q1kxOFRUV2lMTkZUbk1tZTJzSENIbVBvTzNsTWd0RnBqOWdwdWtqOGtqNEdPNG9lRmh2a2FQMkxvT0tTTjgyclZpTThmUk9WaXpsaF9oVjZFYS1hdmd3?oc=5",
-   "publicado": "2026-12-02T10:59-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa firma queda aos 173 mil pontos com PIB mais fraco que o esperado; dólar tem leve alta",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVlRsejJOUThzN1BuX1N1emZOd2xlTUdBMy1jT2VkS1pKakNfUzlKdkQ1OHpQdHNvVEtBQUgydGJ5VEVpUVVmd1o0M21lYzNpOTk1MDZIdm5iWG5qcG1Hcy1fLVhBWkFNQ0ctLTNZS0xNdFBfa1QwOWFEUVBkRWFITnJMakxGLWFYdVRRT3dDUVhFVGdVbVpHMHlXNzE?oc=5",
@@ -1158,17 +1350,6 @@
     "WIN",
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai puxada por baixa de bancos, incluindo o BB",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc19JZk9tMWtVQjdHWFFJaGF0TGxndXpTOFFlWmZhY0pSTTJHYnRKOTBoQlBKZVFuZnRxM2lpRHlucXpqdXNOOUJmOFlBNDYwMUZpcHUxQmh6T2NOTTZCX29zc0JTWVRmX3R0ZFphZHdKUFRqRmJ6RjI3UXI4OWExcEd0SkNibHB0NE82TlNPNEh3Z1dkcHJjVHVvWG5hc3kzZkI4dXVMWnRMOU91R1l6WTR30gHAAUFVX3lxTE91Q3RJS2lPX0tRV3dCb3VmS3c1S2ZFTGZxeDNpZkhuSm12b0FPNmxKYmZLekpQMlZ0VDRpcktteFRqRHpMR2dEYy1qV2lBNWp2a01aMlQ2YlV5VGU1bWt4LXNjSmNNbWdsdlhSdXkzenIzN056UTZOeTJ1S0FHTGRBYm85Vnk3T1d5blpLcWZQVzNUUVJqTDBxRGUtMjN1ZGlYbVZudnVwOHFxV0hHaXlCRjNITm9LM2kzQWl0cW84TQ?oc=5",
-   "publicado": "2026-12-02T10:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1184,44 +1365,6 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
-   "publicado": "2026-12-02T10:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
-   "publicado": "2026-12-02T10:16-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
-   "publicado": "2026-12-02T10:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "BRAD3",
-    "CMIN3"
-   ]
-  },
-  {
    "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
@@ -1229,17 +1372,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
-   "publicado": "2026-12-02T09:59-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
