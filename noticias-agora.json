@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T10:50-03:00",
+  "atualizado_em": "2026-12-02T10:53-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -35,7 +35,11 @@
     ],
     [
      "10:35",
-     174586.0
+     174364.0
+    ],
+    [
+     "10:38",
+     174302.0
     ]
    ]
   },
@@ -132,7 +136,11 @@
     ],
     [
      "10:50",
-     5.5909
+     5.5885
+    ],
+    [
+     "10:53",
+     5.588
     ]
    ]
   },
@@ -308,7 +316,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.03
    }
   ]
  },
@@ -795,7 +803,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T10:50-03:00",
+ "atualizado_em": "2026-12-02T10:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -814,6 +822,18 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
    "publicado": "2026-12-02T10:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ações da China se consolidam; setor de chips impulsiona tecnologia",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUTV4aFJjQWd1RmhoX3FBQjRyTVozOXk1QldleDVUcTdpV2xUY2ZrWTZ4YlI4Vy1hXzVDMDhYNkYteFdzQjZzN1MweHgwUlJaQWc0YjVPRmQyODBrNlVQeTgwcmFyZ2RaTC1MbFcyN25YZUpIck9RemNGTjBua2pwcHRDWk9acnZkbHZ1ZEMtZkI5MnkwbjRCZVBhdmlEcGR5M2s5Q0ZjMGszTmxNNll3ak4wd0lwbGxkS1MtVDZHZERLRkJzZDdN?oc=5",
+   "publicado": "2026-12-02T10:39-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -989,18 +1009,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
-   "publicado": "2026-12-02T09:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
