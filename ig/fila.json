@@ -1,5 +1,5 @@
 {
- "offset": 575898484,
+ "offset": 575898487,
  "pedidos": [
   {
    "id": "20261123-kit-story-leitura",
@@ -533,9 +533,12 @@
    "imagens": [
     "https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/kit/2026-12-02/leitura.jpg"
    ],
-   "status": "aguardando",
+   "status": "publicado",
    "criado": "2026-12-02T08:30-03:00",
-   "msg_id": 937
+   "msg_id": 937,
+   "publicado": "2026-12-02T10:00-03:00",
+   "link": "https://www.instagram.com/stories/lectnex.oficial/4043279079905783399",
+   "link_fb": "https://www.facebook.com/1488930880968906"
   },
   {
    "id": "20261202-kit-story-termo",
@@ -545,9 +548,12 @@
    "imagens": [
     "https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/kit/2026-12-02/termo.jpg"
    ],
-   "status": "aguardando",
+   "status": "publicado",
    "criado": "2026-12-02T08:30-03:00",
-   "msg_id": 939
+   "msg_id": 939,
+   "publicado": "2026-12-02T10:00-03:00",
+   "link": "https://www.instagram.com/stories/lectnex.oficial/4043279209543317555",
+   "link_fb": "https://www.facebook.com/1488930880968906"
   },
   {
    "id": "20261202-kit-reel-aula",
@@ -558,7 +564,8 @@
    "video": "https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/kit/2026-12-02/reel-aula.mp4",
    "status": "aguardando",
    "criado": "2026-12-02T08:30-03:00",
-   "msg_id": 941
+   "msg_id": 941,
+   "erro": "Envio do vídeo recusado (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
   }
  ]
 }
