@@ -31,6 +31,7 @@ TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 CHAT = os.environ.get('TELEGRAM_ADMIN_CHAT_ID', '').strip()
 TESTE = os.environ.get('TESTE') == '1'
 ESTADO = '.monitor/estado.json'
+DADOS = {}
 UA = {'User-Agent': 'LectnexMonitor/1.0 (+https://lectnex.com.br/)', 'Cache-Control': 'no-cache'}
 
 
@@ -58,6 +59,58 @@ def idade_h(iso):
     if t.tzinfo is None:
         t = t.replace(tzinfo=BRT)
     return (AGORA - t).total_seconds() / 3600
+
+
+def dia_brt(iso):
+    """Data (em Brasília) de um horário ISO; aceita 'Z' e horário sem fuso (tratado como Brasília)."""
+    t = dt.datetime.fromisoformat(str(iso).replace('Z', '+00:00'))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=BRT)
+    return t.astimezone(BRT).date()
+
+
+def ultimo_pregao(fechados, incluir_hoje):
+    """Último dia útil da B3: pula fim de semana e os dias marcados como 'B3 fechada' no calendário."""
+    d = AGORA.date() if incluir_hoje else AGORA.date() - dt.timedelta(days=1)
+    while d.weekday() >= 5 or d.isoformat() in fechados:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def checar_dados(ler):
+    """Alarme de dado parado: cada dado tem que ser do último pregão já encerrado.
+    Fica em status.json ('dados') para o Lectnex PRO mostrar; não manda Telegram (o Telegram do dono é só para os posts)."""
+    r = {}
+    try:
+        cal = ler('calendario.json')
+        fechados = {e.get('data') for e in cal.get('eventos', []) if 'B3 fechada' in (e.get('evento') or '')}
+    except Exception:
+        fechados = set()
+    minutos = AGORA.hour * 60 + AGORA.minute
+    pregao_hoje = AGORA.weekday() < 5 and AGORA.date().isoformat() not in fechados
+    ref = ultimo_pregao(fechados, pregao_hoje and minutos >= 18 * 60 + 30)       # cotações de fechamento já saíram
+    ref_f = ultimo_pregao(fechados, pregao_hoje and minutos >= 19 * 60 + 45)     # fechamento roda às 19h05
+    br = lambda d: d.strftime('%d/%m')
+    try:
+        cot = ler('cotacoes.json')
+        itens = {i['ticker']: i for i in cot.get('itens', [])}
+        ib = itens.get('IBOV')
+        d = dia_brt(ib['hora']) if ib and ib.get('hora') else None
+        r['Ibovespa'] = (bool(d and d >= ref), f'cotação de {br(d)}' if d else 'sem cotação')
+        paradas = sorted((t, dia_brt(i['hora'])) for t, i in itens.items() if t != 'IBOV' and i.get('hora') and dia_brt(i['hora']) < ref)
+        r['Ações do painel'] = (not paradas, 'todas do último pregão' if not paradas else
+                                 f'{len(paradas)} parada(s): ' + ', '.join(f'{t} ({br(d)})' for t, d in paradas[:8]))
+        me = cot.get('mapa_em')
+        r['Mapa de calor'] = (bool(me and dia_brt(me) >= ref), f'atualizado em {br(dia_brt(me))}' if me else 'nunca atualizado')
+    except Exception as ex:
+        r['Ibovespa'] = (False, erro_legivel(ex))
+    try:
+        dias = ler('dias/indice.json').get('dias') or []
+        ult = dt.date.fromisoformat(str(dias[-1])[:10]) if dias else None
+        r['Fechamento do dia'] = (bool(ult and ult >= ref_f), f'último em {br(ult)}' if ult else 'nenhum')
+    except Exception as ex:
+        r['Fechamento do dia'] = (False, erro_legivel(ex))
+    return r
 
 
 def checar():
@@ -147,6 +200,11 @@ def checar():
         r['Curva de juros'] = (h < 96, f'atualizada há {h / 24:.1f} dias')
     except Exception as ex:
         r['Curva de juros'] = (False, erro_legivel(ex))
+    global DADOS
+    try:
+        DADOS = checar_dados(dados)
+    except Exception as ex:
+        DADOS = {'Alarme de dado parado': (False, erro_legivel(ex))}
     return r
 
 
@@ -213,6 +271,8 @@ def salvar_status(res, falhas):
         'atualizado_em': AGORA.isoformat(timespec='minutes'),
         'inicio': st.get('inicio') or AGORA.isoformat(timespec='minutes'),
         'agora': {k: [ok, det] for k, (ok, det) in res.items()},
+        'dados': {k: [ok, det] for k, (ok, det) in DADOS.items()},
+        'dados_em': AGORA.isoformat(timespec='minutes'),
         'checks': checks,
         'dias': historico(),
     }
@@ -240,6 +300,7 @@ def main():
     for k, (ok, det) in res.items():
         icone = '✅' if ok else ('⚪' if ok is None else '❌')
         linhas.append(f'{icone} {k}: {det}')
+    linhas += [f"{'✅' if ok else '❌'} [dado] {k}: {det}" for k, (ok, det) in DADOS.items()]
     print('\n'.join(linhas))
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
