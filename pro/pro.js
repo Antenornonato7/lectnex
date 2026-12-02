@@ -201,7 +201,7 @@
     function fontes() {
         const P = PUB;
         return [
-            ['Cotações (Ibovespa e ações)', 'brapi.dev, atraso ~30 min', P.cot && P.cot.atualizado_em, 60 * 26],
+            ['Cotações (Ibovespa e ações)', 'Yahoo Finance e brapi.dev, atraso ~15–30 min', P.cot && P.cot.atualizado_em, 60 * 26],
             ['Fechamento do dia (Ibovespa e dólar)', 'Yahoo Finance', P.dia && P.dia.atualizado_em, 60 * 80],
             ['Sinais pré-abertura (S&P, Nasdaq, EWZ, DXY, Brent, VIX)', 'Yahoo Finance', P.sin && P.sin.data ? `${P.sin.data}T${P.sin.hora || '07:30'}:00-03:00` : null, 60 * 80],
             ['Termômetro da bolsa (amplitude)', 'B3 (carteira) + Yahoo', P.amp && P.amp.atualizado_em, 60 * 80],
@@ -264,17 +264,19 @@
     const ativoPor = id => DB.ativos.find(x => x.id === id);
     const usdbrl = () => { if (DB.fx && DB.fx.preco) return DB.fx.preco; const d = PUB.dia; return d && d.dolar && d.dolar.pontos ? d.dolar.pontos[d.dolar.pontos.length - 1][1] : null; };
     const fxFonte = () => DB.fx && DB.fx.preco ? `Yahoo ${DB.fx.quando ? new Date(DB.fx.quando).toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}` : 'fechamento do site';
+    // pregão da B3 (com folga para o leilão e o atraso da fonte): 09h55–18h40 de Brasília, seg–sex
+    const pregaoAberto = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() > 0 && d.getDay() < 6 && m >= 595 && m <= 1120; };
     async function cotar() {
-        // ações, FIIs, ETFs e BDRs da B3: cotação pública com atraso (arquivo do site, senão brapi com o token público do site).
+        // ações, FIIs, ETFs e BDRs da B3: servidor do Lectnex (Yahoo, cache de 1 min); reserva: arquivo do site. Nada vai direto do navegador para a brapi.
         // Só o código do ativo sai do navegador; quantidade e valores nunca.
         const cot = PUB.cot || {}, doSite = {};
-        [...(cot.itens || []), ...(cot.mapa || [])].forEach(x => { if (x.ticker && x.preco) doSite[x.ticker] = { preco: x.preco, var: x.var_pct, quando: x.hora || cot.atualizado_em, fonte: 'site (brapi)' }; });
+        [...(cot.itens || []), ...(cot.mapa || [])].forEach(x => { if (x.ticker && x.preco) doSite[x.ticker] = { preco: x.preco, var: x.var_pct, quando: x.hora || cot.atualizado_em, fonte: 'site' }; });
         const precisa = DB.ativos.filter(a => COTAVEL.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
         const usa = DB.ativos.filter(a => COTAVEL_US.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
         // 1) função privada do Supabase (Yahoo, só responde com login autorizado): EUA, B3 e dólar ao vivo
         try {
             const simb = [...new Set([...usa.map(symUS), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'])];
-            if (!DB.cache || Date.now() - DB.cache.lido > 10 * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
+            if (!DB.cache || Date.now() - DB.cache.lido > (pregaoAberto() ? 2 : 10) * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
                 // a função atende até 40 símbolos por chamada: pede em lotes
                 const lotes = []; for (let i = 0; i < simb.length; i += 40) lotes.push(simb.slice(i, i + 40));
                 const R = await Promise.all(lotes.map(l => sb.functions.invoke('cotacoes', { body: { simbolos: l } }).catch(() => ({}))));
@@ -312,16 +314,7 @@
             const k = a.codigo.toUpperCase();
             if (doSite[k]) { DB.cot[a.id] = doSite[k]; continue; }
             let c = null;
-            try { c = JSON.parse(sessionStorage.getItem('lx-pro-cot-' + k) || 'null'); } catch (_) { }
-            if (!c || Date.now() - c.lido > 15 * 6e4) {
-                try {
-                    const j = await fetch(`https://brapi.dev/api/quote/${encodeURIComponent(k)}?token=uRJnTfjL6jypdHfJ8b5LJd`).then(r => r.ok ? r.json() : null);
-                    const r = j && j.results && j.results[0];
-                    c = r && r.regularMarketPrice ? { preco: r.regularMarketPrice, var: r.regularMarketChangePercent, quando: r.regularMarketTime, fonte: 'brapi', lido: Date.now() } : { preco: null, lido: Date.now() };
-                    try { sessionStorage.setItem('lx-pro-cot-' + k, JSON.stringify(c)); } catch (_) { }
-                } catch (_) { c = null; }
-            }
-            if (c && c.preco) DB.cot[a.id] = c;
+            if (c && c.preco) DB.cot[a.id] = c;   // sem servidor e sem arquivo: fica o último preço lançado
         }
         try { await cotarRendaFixa(); } catch (_) { /* sem o arquivo do dia, vale o último valor informado */ }
     }
@@ -495,7 +488,7 @@
             if (r) DB.cot[a.id] = { preco: r.preco, var: null, quando: f.d + 'T12:00:00-03:00', fonte: `CVM · cota de ${dBR(f.d).slice(0, 5)}${r.aprox ? ' · aprox.' : ''}`, det: `${f.n} · ${num(r.cotas, 4)} cotas × R$ ${num(f.c, 6)}${r.aprox ? ' · aportes antigos convertidos pela cota do fim do mês (aproximado)' : ''}`, cotas: r.cotas };
         }
     }
-    // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome que a brapi devolve (só o código sai do navegador)
+    // identifica a classe pelo código (regra da B3) e, se precisar, pelo nome registrado (servidor do Lectnex/Yahoo) (só o código sai do navegador)
     const regraClasse = cod => /^[A-Z]{4}(3|4|5|6|7|8)$/.test(cod) ? 'acao' : /^[A-Z]{4}3[2-5]$/.test(cod) ? 'bdr' : /^[A-Z]{4}11B?$/.test(cod) ? '11' : null;
     const RF_CLASSES = ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf', 'previdencia'];
     // renda fixa pelo nome digitado: classe, indexador, taxa e (quando a regra é fixa) vencimento
@@ -524,8 +517,9 @@
         if (r !== '11') return null;
         // final 11: pode ser FII, ETF ou unit → olha o nome registrado
         try {
-            const j = await fetch(`https://brapi.dev/api/quote/${encodeURIComponent(cod)}?token=uRJnTfjL6jypdHfJ8b5LJd`).then(x => x.ok ? x.json() : null);
-            const q = j && j.results && j.results[0]; if (!q) return null;
+            const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [cod.toUpperCase() + '.SA'] } });   // servidor do Lectnex (Yahoo)
+            const y = data && data.cotacoes && data.cotacoes[cod.toUpperCase() + '.SA']; if (!y || !y.nome) return null;
+            const q = { longName: y.nome, shortName: '' };
             const nome = `${q.longName || ''} ${q.shortName || ''}`.toUpperCase();
             if (/\bFII\b|IMOBILI|IMOB\b|FDO INV IMOB|REAL ESTATE|FUNDO IMOB/.test(nome)) return { classe: 'fii', motivo: 'fundo imobiliário', nome: q.longName || q.shortName };
             if (/\bETF\b|ISHARES|FUNDO DE [IÍ]NDICE|INDEX|IT NOW|TREND/.test(nome)) return { classe: 'etf', motivo: 'ETF', nome: q.longName || q.shortName };
@@ -2019,6 +2013,11 @@
         const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
         CTX.contarAlertas = contarAlertas; contarAlertas();
         setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
+        // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
+        setInterval(async () => {
+            if (!pregaoAberto() || document.hidden || !DB.ativos.length) return;
+            try { await cotar(); if (['visao', 'patrimonio', 'ativos', 'internacional'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus')) render(); } catch (_) { }
+        }, 2 * 6e4);
         setInterval(relogio, 30000); relogio();
         document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMais(false); });
         document.addEventListener('click', e => {

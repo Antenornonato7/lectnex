@@ -14,6 +14,21 @@ const cors = (o: string | null) => ({
     'Vary': 'Origin',
 });
 
+// Cache curto na própria função (vale enquanto a instância está quente): celular e computador abertos juntos fazem 1 consulta ao Yahoo por minuto.
+const CACHE = new Map<string, { t: number; v: unknown }>();
+const TTL = 60_000;
+async function yahoo(s: string, qs: string) {
+    for (const host of ['query2', 'query1']) {
+        try {
+            const r = await fetch(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?${qs}`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+            if (!r.ok) continue;
+            const res = (await r.json())?.chart?.result?.[0];
+            if (res) return res;
+        } catch (_) { /* tenta o outro host */ }
+    }
+    return null;
+}
+
 Deno.serve(async (req) => {
     const h = cors(req.headers.get('Origin'));
     if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
@@ -53,14 +68,20 @@ Deno.serve(async (req) => {
         }));
         return json({ historico: hist, fonte: corpo.diario ? 'Yahoo Finance (fechamento diário, 1 ano)' : 'Yahoo Finance (fechamento mensal, sem ajuste)' });
     }
-    const out: Record<string, unknown> = {};
+    const out: Record<string, unknown> = {}, agora = Date.now();
+    let doCache = 0;
     await Promise.all(lista.map(async (s) => {
+        const c = CACHE.get(s);
+        if (c && agora - c.t < TTL) { out[s] = c.v; doCache++; return; }
         try {
-            const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&range=1d`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-            const m = (await r.json())?.chart?.result?.[0]?.meta;
-            if (m?.regularMarketPrice) out[s] = { preco: m.regularMarketPrice, moeda: m.currency, quando: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
-                var: m.chartPreviousClose ? (m.regularMarketPrice / m.chartPreviousClose - 1) * 100 : null };
-        } catch (_) { /* ignora o símbolo */ }
+            const m = (await yahoo(s, 'interval=1d&range=1d'))?.meta;
+            if (m?.regularMarketPrice) {
+                const v = { preco: m.regularMarketPrice, moeda: m.currency, nome: m.longName || m.shortName || null, quando: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
+                    var: m.chartPreviousClose ? (m.regularMarketPrice / m.chartPreviousClose - 1) * 100 : null };
+                out[s] = v; CACHE.set(s, { t: agora, v });
+            } else if (c) out[s] = c.v;   // Yahoo sem resposta: vale a última leitura boa
+        } catch (_) { if (c) out[s] = c.v; }
     }));
-    return json({ cotacoes: out, fonte: 'Yahoo Finance (atraso de ~15 min)' });
+    if (CACHE.size > 2000) CACHE.clear();
+    return json({ cotacoes: out, fonte: 'Yahoo Finance via servidor Lectnex (atraso de ~15 min)', cache: doCache });
 });
