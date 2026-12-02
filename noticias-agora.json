@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:18-03:00",
+  "atualizado_em": "2026-12-02T14:20-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -199,11 +199,11 @@
     ],
     [
      "14:00",
-     173701.0
+     173692.0
     ],
     [
-     "14:03",
-     173685.0
+     "14:05",
+     173725.0
     ]
    ]
   },
@@ -464,11 +464,11 @@
     ],
     [
      "14:15",
-     5.5926
+     5.5894
     ],
     [
-     "14:18",
-     5.5921
+     "14:20",
+     5.5911
     ]
    ]
   },
@@ -1564,7 +1564,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:18-03:00",
+ "atualizado_em": "2026-12-02T14:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1573,7 +1573,8 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1647,6 +1648,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+   "publicado": "2026-12-02T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
