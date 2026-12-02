@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T17:25-03:00",
+  "atualizado_em": "2026-12-02T17:28-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     172973.0
+     173069.0
     ]
    ]
   },
@@ -759,8 +759,8 @@
      5.5831
     ],
     [
-     "17:26",
-     5.5834
+     "17:28",
+     5.5826
     ]
    ]
   },
@@ -1254,6 +1254,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:25",
+    "titulo": "Dólar fecha perto da estabilidade, a R$ 5,5873, após PIB fraco e intervenções do BC",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOWdYMjZ6RTFQOTZ4dGdkNFZVQmhwY2FoeERPejRDTmpWeEU3cXRrblhDLTJDWk4wRWJERWI2U0lCdTNhT1gxTWtEZEptTG9DczA5MmRkd0kxVDhQNEVTU0F0S0tRSktSYzQ4Z0x3U2Q0QnBiMkhZQm4zdk40YjEwMm9Oejc0Um84WmQ4STRjSHhWOVN1MEt6V0llZW5IdWFmLU9rMzNaVVIwNHoxb1RjdkZrUmhyQQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1985,6 +1999,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha perto da estabilidade, a R$ 5,5873, após PIB fraco e intervenções do BC",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOWdYMjZ6RTFQOTZ4dGdkNFZVQmhwY2FoeERPejRDTmpWeEU3cXRrblhDLTJDWk4wRWJERWI2U0lCdTNhT1gxTWtEZEptTG9DczA5MmRkd0kxVDhQNEVTU0F0S0tRSktSYzQ4Z0x3U2Q0QnBiMkhZQm4zdk40YjEwMm9Oejc0Um84WmQ4STRjSHhWOVN1MEt6V0llZW5IdWFmLU9rMzNaVVIwNHoxb1RjdkZrUmhyQQ?oc=5",
+   "publicado": "2026-12-02T17:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2014,7 +2040,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T17:25-03:00",
+ "atualizado_em": "2026-12-02T17:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2022,12 +2048,23 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar fecha perto da estabilidade, a R$ 5,5873, após PIB fraco e intervenções do BC",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOWdYMjZ6RTFQOTZ4dGdkNFZVQmhwY2FoeERPejRDTmpWeEU3cXRrblhDLTJDWk4wRWJERWI2U0lCdTNhT1gxTWtEZEptTG9DczA5MmRkd0kxVDhQNEVTU0F0S0tRSktSYzQ4Z0x3U2Q0QnBiMkhZQm4zdk40YjEwMm9Oejc0Um84WmQ4STRjSHhWOVN1MEt6V0llZW5IdWFmLU9rMzNaVVIwNHoxb1RjdkZrUmhyQQ?oc=5",
+   "publicado": "2026-12-02T17:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Why the Nasdaq's win streak is at risk — plus, a nice update from the Modelo brewer",
    "fonte": "CNBC",
@@ -2074,19 +2111,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Magazine Luiza e Vamos lideram viradas da bolsa no rali de novembro com Trabuco",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQklrZFJMTlpLRUp0dWUyeFllYndJbUpCSlBRbFB6Q0c2eUhqZnk5MEpHVXNqZDg1Y25jNmVteVFZSFA2Z1hyZ0QxbnJCdWtxSTN2QnZjUzVEemFBYjZyVHNfR3pSVDZOSnk1VXNSZUNhR1FkdWk5ZXlqWVJjWHFIUUtsU3BlVld0VFBRNUg4QjdTYlF6OUhqcGp4ZWFhQldjSTJ5aE5KUHlWUHhFUDZiSUMxSW0?oc=5",
-   "publicado": "2026-12-02T15:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
   },
   {
    "titulo": "'Proposta da GPT era muito mais interessante': Trígono vê R$ 7,50 do Mubadala como pouco para Kepler (KEPL3)",
