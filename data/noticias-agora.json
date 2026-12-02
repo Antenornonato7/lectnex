@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:08-03:00",
+  "atualizado_em": "2026-12-02T14:38-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     174015.0
+     174042.0
     ],
     [
-     "13:53",
-     174059.0
+     "13:55",
+     173953.0
+    ],
+    [
+     "14:00",
+     173692.0
+    ],
+    [
+     "14:05",
+     173615.0
+    ],
+    [
+     "14:10",
+     173585.0
+    ],
+    [
+     "14:15",
+     173550.0
+    ],
+    [
+     "14:20",
+     173481.0
+    ],
+    [
+     "14:23",
+     173463.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.585
+     5.5881
     ],
     [
-     "14:08",
-     5.5856
+     "14:10",
+     5.5911
+    ],
+    [
+     "14:15",
+     5.5894
+    ],
+    [
+     "14:20",
+     5.5911
+    ],
+    [
+     "14:25",
+     5.5881
+    ],
+    [
+     "14:30",
+     5.5886
+    ],
+    [
+     "14:35",
+     5.5896
+    ],
+    [
+     "14:38",
+     5.5891
     ]
    ]
   },
@@ -848,7 +896,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.0,
+    "ibov30": -0.06,
     "dolar30": 0.13
    },
    {
@@ -863,8 +911,21 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": -0.26,
+    "dolar30": 0.17
+   },
+   {
+    "hora": "14:35",
+    "titulo": "Macy's stock drops 15% as guidance underwhelms Wall Street",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": null
    }
   ]
  },
@@ -1519,6 +1580,17 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Macy's stock drops 15% as guidance underwhelms Wall Street",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
+   "publicado": "2026-12-02T14:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1548,7 +1620,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:08-03:00",
+ "atualizado_em": "2026-12-02T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1558,9 +1630,33 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Macy's stock drops 15% as guidance underwhelms Wall Street",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
+   "publicado": "2026-12-02T14:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "LeBron James and other sports superstars remember the lessons Warren Buffett taught them",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/lebron-james-and-alex-rodriguez-remember-warren-buffetts-lessons.html",
+   "publicado": "2026-12-02T14:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
    "fonte": "CNBC",
@@ -1624,6 +1720,17 @@
    "tickers": []
   },
   {
+   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+   "publicado": "2026-12-02T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
@@ -1644,18 +1751,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
-   "publicado": "2026-12-02T12:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
    ],
    "tickers": []
   },
@@ -1696,18 +1791,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ1ZzemRXNXQ0MjZtanJuQy1IX1lFazhmZDV4dGlPa2RtdlBEd0RTRGZBWC1WVVlDQTZrSUtXRjhOcFdhNzN3bmgzQ3dLWl96cWNJOWJZRUxwNEJXcnpLclBvblVnUXRoeTZBX0pDZnB0bU9PdS1OX3FYbHNuLUhCdTlnT1JITWJvbkpKQVoxTHB0VDA1NWhnZ1VmaG9Nb3dtZ0Q2YzU1ZFgtX015TmF2V2UwTGFpRDVKLXFVaVVUZW9sOVVtR2VOczJ4aUpkOTlQZ0lScWlsNlBKSXJhY2Z6NEFxanEyTnh3?oc=5",
-   "publicado": "2026-12-02T12:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Servidores com chips restritos da Nvidia são encontrados em empresas ligadas a Alice Huang na China",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/servidores-com-chips-restritos-da-nvidia-sao-encontrados-em-empresas-ligadas-a-alice-huang-na-china.shtml",
@@ -1720,10 +1803,10 @@
    "tickers": []
   },
   {
-   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
-   "publicado": "2026-12-02T12:14-03:00",
+   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+   "publicado": "2026-12-02T11:53-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1732,23 +1815,10 @@
    "tickers": []
   },
   {
-   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
-   "publicado": "2026-12-02T12:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T11:53-03:00",
+   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
+   "publicado": "2026-12-02T11:40-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
