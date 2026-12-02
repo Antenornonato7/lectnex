@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T16:13-03:00",
+  "atualizado_em": "2026-12-02T16:16-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -291,11 +291,15 @@
     ],
     [
      "15:55",
-     173924.0
+     173883.0
     ],
     [
-     "15:58",
-     173879.0
+     "16:00",
+     173901.0
+    ],
+    [
+     "16:01",
+     173936.0
     ]
    ]
   },
@@ -648,11 +652,15 @@
     ],
     [
      "16:10",
-     5.5719
+     5.5724
     ],
     [
-     "16:13",
-     5.5746
+     "16:15",
+     5.5741
+    ],
+    [
+     "16:16",
+     5.5741
     ]
    ]
   },
@@ -1105,7 +1113,7 @@
      "BBSE3",
      "WEGE3"
     ],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.05
    },
    {
@@ -1121,7 +1129,7 @@
      "KEPL3"
     ],
     "ibov30": null,
-    "dolar30": -0.05
+    "dolar30": -0.04
    },
    {
     "hora": "15:46",
@@ -1136,7 +1144,7 @@
      "MGLU3"
     ],
     "ibov30": null,
-    "dolar30": 0.0
+    "dolar30": -0.01
    }
   ]
  },
@@ -1882,7 +1890,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T16:13-03:00",
+ "atualizado_em": "2026-12-02T16:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1894,6 +1902,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/warren-wyden-nvidia-accounting-china-chip-smuggling.html",
+   "publicado": "2026-12-02T15:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "'Proposta da GPT era muito mais interessante': Trígono vê R$ 7,50 do Mubadala como pouco para Kepler (KEPL3)",
    "fonte": "Money Times",
@@ -1980,18 +2000,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
-   "publicado": "2026-12-02T14:31-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "LeBron James and other sports superstars remember the lessons Warren Buffett taught them",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/lebron-james-and-alex-rodriguez-remember-warren-buffetts-lessons.html",
@@ -2016,7 +2024,7 @@
    "tickers": []
   },
   {
-   "titulo": "Transição energética precisa caber no bolso da sociedade brasileira, diz CEO da Petrobras",
+   "titulo": "Transição energética precisa caber no bolso do brasileiro, diz CEO da Petrobras",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/transicao-energetica-precisa-caber-no-bolso-da-sociedade-brasileira-diz-ceo-da-petrobras.shtml",
    "publicado": "2026-12-02T13:43-03:00",
