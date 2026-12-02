@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T18:08-03:00",
+  "atualizado_em": "2026-12-02T18:38-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     172844.0
+     172625.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.5949
+     5.5931
     ],
     [
-     "18:08",
-     5.5949
+     "18:10",
+     5.5902
+    ],
+    [
+     "18:15",
+     5.5915
+    ],
+    [
+     "18:20",
+     5.5906
+    ],
+    [
+     "18:25",
+     5.5924
     ]
    ]
   },
@@ -1356,7 +1368,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.14
+    "dolar30": 0.11
    },
    {
     "hora": "17:54",
@@ -1369,7 +1381,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.01
    }
   ]
  },
@@ -2165,6 +2177,29 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml",
+   "publicado": "2026-12-02T18:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa fecha em queda de 1,15% com PIB abaixo das expectativas",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd1E5WGlZYWc3Zktnd05VS0JpREFlaXNQS3E0cUczRjBLRVNqV1VudzFMQ1FFSG0taEhsVFJjN1I5U29jS3JldjVUTE93OXpvb3otS2podHliSTBocGxrdVNsQWZjeF9NaGtrWURqbV9pcHU5NGlCOElKdE1XUHVOQW94QWl4VTlVeElnRGFCdFRQNU5oR2lLdEtNZEZjdkE?oc=5",
+   "publicado": "2026-12-02T18:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2194,7 +2229,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T18:08-03:00",
+ "atualizado_em": "2026-12-02T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2208,6 +2243,41 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa fecha em queda de 1,15% com PIB abaixo das expectativas",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd1E5WGlZYWc3Zktnd05VS0JpREFlaXNQS3E0cUczRjBLRVNqV1VudzFMQ1FFSG0taEhsVFJjN1I5U29jS3JldjVUTE93OXpvb3otS2podHliSTBocGxrdVNsQWZjeF9NaGtrWURqbV9pcHU5NGlCOElKdE1XUHVOQW94QWl4VTlVeElnRGFCdFRQNU5oR2lLdEtNZEZjdkE?oc=5",
+   "publicado": "2026-12-02T18:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml",
+   "publicado": "2026-12-02T18:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
+   "publicado": "2026-12-02T18:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Eleven traça três cenários para o Ibovespa e em um deles o índice supera os 240 mil pontos",
    "fonte": "Estadão",
@@ -2293,18 +2363,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/lebron-james-and-alex-rodriguez-remember-warren-buffetts-lessons.html",
    "publicado": "2026-12-02T17:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "China prorroga isenção de visto para 49 países até fim de 2028",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVXBwQVdrYUdsSkZ3MHByNVF5bXF3elFOeTRtVV9uT1BOVmlpZGcwU0pQNmZ0RFRHMVBIbXY4anFmSVZualBFbnJudHgybzdvLVBMcmxHVmRld0RmUlotODNpZlhhZkFIcUtydENQYUFPaFdJOWFfSllNZEZ4OTRPalFjaTRWd3VlRjBROUswNVNSbTd0X0xiRDQwaVRycUk4Q0h1dnEwWUZUZw?oc=5",
-   "publicado": "2026-12-02T16:17-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
