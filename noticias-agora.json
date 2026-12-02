@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T10:04-03:00",
+  "atualizado_em": "2026-12-02T10:07-03:00",
   "dolar": {
    "anterior": 5.5922,
    "pontos": [
@@ -55,11 +55,15 @@
     ],
     [
      "10:00",
-     5.5816
+     5.5824
     ],
     [
-     "10:04",
-     5.5809
+     "10:05",
+     5.5854
+    ],
+    [
+     "10:07",
+     5.5835
     ]
    ]
   },
@@ -102,7 +106,7 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.2
+    "dolar30": 0.28
    },
    {
     "hora": "09:42",
@@ -117,7 +121,7 @@
      "ITUB4",
      "PETR4"
     ],
-    "dolar30": null
+    "dolar30": 0.28
    },
    {
     "hora": "09:44",
@@ -144,6 +148,47 @@
      "DI"
     ],
     "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:59",
+    "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:03",
+    "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:04",
+    "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3",
+     "BRAD3",
+     "CMIN3"
+    ],
     "dolar30": null
    }
   ]
@@ -524,6 +569,44 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
+   "publicado": "2026-12-02T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
+   "publicado": "2026-12-02T10:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
+   "publicado": "2026-12-02T10:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3",
+    "BRAD3",
+    "CMIN3"
+   ]
   }
  ],
  "enviadas": [
@@ -558,7 +641,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T10:04-03:00",
+ "atualizado_em": "2026-12-02T10:07-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -572,6 +655,44 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
+   "publicado": "2026-12-02T10:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3",
+    "BRAD3",
+    "CMIN3"
+   ]
+  },
+  {
+   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
+   "publicado": "2026-12-02T10:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
+   "publicado": "2026-12-02T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar abre em queda com primeira baixa do PIB desde 2021; juros futuros também recuam",
    "fonte": "Folha",
@@ -717,17 +838,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Minidólar (WDOF27): superação de resistência pode abrir espaço para novas altas",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUHI0RTF2Zzh1WjhhWTNWZDEtbU1fLTdROU5ieWd2eVlQSjQ5VFhkTkx4b1Z0SUF4dXVSSmhZalJwSi1jLURDbXF0RklpWDNCb2xZSDFqV1ZLY0hnWU1fa2RDeHppY1JHSGtFWkJvSEZ5NWZrb1Vxa21FbUdnM1Z4cXhvdEhUSDZsZlAwaWJ30gGTAUFVX3lxTE0yWDRUZDR5aXZjZjRfQ1laYjlyNUtLODJ6clJXWkpqbEoyQUx4U1FRNmVETGNoaEZqNTNrcWx3S0lXWUZGS0Exd0FrZHV0bHBJOVV3U2o2ekN3OHl1M0MxbEFSTDc2ZHc2cUtfSTNPOXhyU1hxRFNXNk9kY3VpamhlamdOSGRVd2NTZllnb3dUTDNYbw?oc=5",
-   "publicado": "2026-12-02T07:07-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
