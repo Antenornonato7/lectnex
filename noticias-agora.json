@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:08-03:00",
+  "atualizado_em": "2026-12-02T14:10-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -191,11 +191,11 @@
     ],
     [
      "13:50",
-     174015.0
+     174042.0
     ],
     [
-     "13:53",
-     174059.0
+     "13:55",
+     174023.0
     ]
    ]
   },
@@ -448,11 +448,11 @@
     ],
     [
      "14:05",
-     5.585
+     5.5881
     ],
     [
-     "14:08",
-     5.5856
+     "14:10",
+     5.5876
     ]
    ]
   },
@@ -848,7 +848,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.0,
+    "ibov30": -0.02,
     "dolar30": 0.13
    },
    {
@@ -864,7 +864,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.11
    }
   ]
  },
@@ -1548,7 +1548,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:08-03:00",
+ "atualizado_em": "2026-12-02T14:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1732,23 +1732,22 @@
    "tickers": []
   },
   {
-   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
-   "publicado": "2026-12-02T12:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
    "publicado": "2026-12-02T11:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
+   "publicado": "2026-12-02T11:40-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
