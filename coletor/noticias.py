@@ -49,7 +49,7 @@ FONTES_OK = {'Reuters': 'Reuters', 'Valor Econômico': 'Valor', 'Valor': 'Valor'
              'Bloomberg Línea Brasil': 'Bloomberg Línea', 'Agência Brasil': 'Agência Brasil', 'Exame': 'Exame', 'CNBC': 'CNBC', 'Money Times': 'Money Times'}
 # empresas → código (para ligar a manchete à cotação do dia)
 EMPRESAS = {'petrobras': 'PETR4', 'itau unibanco': 'ITUB4', 'itau': 'ITUB4', 'itausa': 'ITSA4', 'bradesco': 'BBDC4',
-            'banco do brasil': 'BBAS3', 'b3': 'B3SA3', 'eletrobras': 'ELET3', 'ambev': 'ABEV3', 'weg': 'WEGE3', 'suzano': 'SUZB3',
+            'banco do brasil': 'BBAS3', 'b3': 'B3SA3', 'eletrobras': 'AXIA3', 'axia': 'AXIA3', 'ambev': 'ABEV3', 'weg': 'WEGE3', 'suzano': 'SUZB3',
             'localiza': 'RENT3', 'magazine luiza': 'MGLU3', 'magalu': 'MGLU3', 'gerdau': 'GGBR4', 'prio': 'PRIO3', 'petrorio': 'PRIO3',
             'rede d\'or': 'RDOR3', 'btg pactual': 'BPAC11', 'btg': 'BPAC11', 'hapvida': 'HAPV3', 'sabesp': 'SBSP3', 'cemig': 'CMIG4',
             'csn mineracao': 'CMIN3', 'cosan': 'CSAN3', 'equatorial': 'EQTL3', 'eneva': 'ENEV3', 'klabin': 'KLBN11', 'renner': 'LREN3',

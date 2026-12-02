@@ -11,14 +11,14 @@ from datetime import datetime, timezone, timedelta
 TOKEN = os.environ.get('BRAPI_TOKEN', '')
 # Ibovespa + 10 ações de maior peso no índice (ordem de exibição)
 ATIVOS = [('^BVSP', 'Ibovespa'), ('PETR4', 'Petrobras'), ('VALE3', 'Vale'), ('ITUB4', 'Itaú'), ('BBDC4', 'Bradesco'),
-          ('BBAS3', 'Banco do Brasil'), ('B3SA3', 'B3'), ('ELET3', 'Eletrobras'), ('WEGE3', 'WEG'), ('ABEV3', 'Ambev'), ('PRIO3', 'PRIO')]
+          ('BBAS3', 'Banco do Brasil'), ('B3SA3', 'B3'), ('AXIA3', 'Axia (ex-Eletrobras)'), ('WEGE3', 'WEG'), ('ABEV3', 'Ambev'), ('PRIO3', 'PRIO')]
 # Mapa de calor: ações líquidas do Ibovespa agrupadas por setor (o tamanho vem do valor de mercado informado pela brapi).
 # Coletado de hora em hora (rodadas com minuto < 30); as 10 da faixa acima são reaproveitadas.
 SETORES = {
     'Petróleo e gás': ['PETR4', 'PRIO3', 'VBBR3', 'UGPA3', 'CSAN3'],
     'Mineração e siderurgia': ['VALE3', 'GGBR4', 'CMIN3'],
     'Bancos e financeiro': ['ITUB4', 'BBDC4', 'BBAS3', 'ITSA4', 'BPAC11', 'B3SA3', 'BBSE3', 'CXSE3'],
-    'Energia e saneamento': ['ELET3', 'SBSP3', 'EQTL3', 'CMIG4', 'ENEV3'],
+    'Energia e saneamento': ['AXIA3', 'SBSP3', 'EQTL3', 'CMIG4', 'ENEV3'],
     'Consumo e varejo': ['ABEV3', 'LREN3', 'MGLU3', 'ASAI3', 'RADL3'],
     'Indústria e serviços': ['WEGE3', 'RENT3', 'TOTS3'],
     'Saúde': ['RDOR3', 'HAPV3'],
@@ -110,7 +110,12 @@ def main():
             for tk in tks:
                 try:
                     d = ja.get(tk) if ja.get(tk, {}).get('mcap') else None
-                    d = d or cotar(tk)
+                    if not d:
+                        try:
+                            d = cotar(tk)
+                        except Exception:   # brapi recusou: Yahoo, com o valor de mercado da última leitura boa (só dá o tamanho do quadrado)
+                            d = cotar_yahoo(tk)
+                            d['mcap'] = (velho.get(tk) or {}).get('mcap')
                     if tk not in ja:
                         time.sleep(0.4)
                     novo.append({'ticker': tk, 'setor': setor, 'preco': d['preco'], 'var_pct': d['var_pct'], 'mcap': d.get('mcap')})
