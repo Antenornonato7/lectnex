@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:55-03:00",
+  "atualizado_em": "2026-12-02T14:58-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -231,7 +231,11 @@
     ],
     [
      "14:40",
-     173481.0
+     173365.0
+    ],
+    [
+     "14:43",
+     173370.0
     ]
    ]
   },
@@ -524,7 +528,11 @@
     ],
     [
      "14:55",
-     5.5802
+     5.5756
+    ],
+    [
+     "14:58",
+     5.576
     ]
    ]
   },
@@ -946,6 +954,19 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:52",
+    "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1615,6 +1636,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+   "publicado": "2026-12-02T14:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1644,7 +1676,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:55-03:00",
+ "atualizado_em": "2026-12-02T14:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1657,6 +1689,17 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+   "publicado": "2026-12-02T14:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
    "fonte": "CNBC",
