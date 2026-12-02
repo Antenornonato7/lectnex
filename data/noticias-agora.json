@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:38-03:00",
+  "atualizado_em": "2026-12-02T15:08-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     173481.0
+     173477.0
     ],
     [
-     "14:23",
-     173463.0
+     "14:25",
+     173365.0
+    ],
+    [
+     "14:30",
+     173478.0
+    ],
+    [
+     "14:35",
+     173475.0
+    ],
+    [
+     "14:40",
+     173379.0
+    ],
+    [
+     "14:45",
+     173365.0
+    ],
+    [
+     "14:50",
+     173438.0
+    ],
+    [
+     "14:53",
+     173572.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.5896
+     5.5849
     ],
     [
-     "14:38",
-     5.5891
+     "14:40",
+     5.5881
+    ],
+    [
+     "14:45",
+     5.5821
+    ],
+    [
+     "14:50",
+     5.5801
+    ],
+    [
+     "14:55",
+     5.5785
+    ],
+    [
+     "15:00",
+     5.5741
+    ],
+    [
+     "15:05",
+     5.5761
+    ],
+    [
+     "15:08",
+     5.5779
     ]
    ]
   },
@@ -922,6 +970,19 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.19
+   },
+   {
+    "hora": "14:52",
+    "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1591,6 +1652,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+   "publicado": "2026-12-02T14:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1620,7 +1692,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:38-03:00",
+ "atualizado_em": "2026-12-02T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1630,15 +1702,49 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
+   "publicado": "2026-12-02T14:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+   "publicado": "2026-12-02T14:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Chovem homenagens a Warren Buffett após morte do lendário investidor",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQOGRUdjVsRkVSOFVTdWNrLW9zY2t5UlRkTlE3NjlVMU5ZeGRXYnFDQS1XeDlyNmlKbFdKYmdTRHlwY0N2clcyNHg2eVZ6a0FJZFpyM3hnQWNfWVlzenhQcVNJZUNZQlAwRVRHNC1WVVBKU3RpVkhJUkR3RDN1eTRaQVZ2U0J6QQ?oc=5",
+   "publicado": "2026-12-02T14:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Macy's stock drops 15% as guidance underwhelms Wall Street",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
-   "publicado": "2026-12-02T14:35-03:00",
+   "publicado": "2026-12-02T14:39-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1720,17 +1826,6 @@
    "tickers": []
   },
   {
-   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-   "publicado": "2026-12-02T12:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
@@ -1795,30 +1890,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/servidores-com-chips-restritos-da-nvidia-sao-encontrados-em-empresas-ligadas-a-alice-huang-na-china.shtml",
    "publicado": "2026-12-02T12:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T11:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
-   "publicado": "2026-12-02T11:40-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
