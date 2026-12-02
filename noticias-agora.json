@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:25-03:00",
+  "atualizado_em": "2026-12-02T14:28-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -207,7 +207,11 @@
     ],
     [
      "14:10",
-     173619.0
+     173653.0
+    ],
+    [
+     "14:13",
+     173600.0
     ]
    ]
   },
@@ -476,7 +480,11 @@
     ],
     [
      "14:25",
-     5.5926
+     5.5901
+    ],
+    [
+     "14:28",
+     5.5891
     ]
    ]
   },
@@ -887,7 +895,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.24,
+    "ibov30": -0.22,
     "dolar30": 0.17
    }
   ]
@@ -1572,7 +1580,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:25-03:00",
+ "atualizado_em": "2026-12-02T14:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1582,7 +1590,8 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1660,6 +1669,17 @@
    "tickers": []
   },
   {
+   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+   "publicado": "2026-12-02T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
@@ -1680,18 +1700,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
-   "publicado": "2026-12-02T12:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
    ],
    "tickers": []
   },
