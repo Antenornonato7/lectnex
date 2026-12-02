@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T10:07-03:00",
+  "atualizado_em": "2026-12-02T10:38-03:00",
+  "ibov": {
+   "anterior": 174631.19,
+   "pontos": [
+    [
+     "10:00",
+     174889.0
+    ],
+    [
+     "10:05",
+     174560.0
+    ],
+    [
+     "10:10",
+     174355.0
+    ],
+    [
+     "10:15",
+     174616.0
+    ],
+    [
+     "10:20",
+     174616.0
+    ],
+    [
+     "10:23",
+     174414.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.5922,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
+     5.5917
+    ],
+    [
+     "10:10",
+     5.5902
+    ],
+    [
+     "10:15",
      5.5854
     ],
     [
-     "10:07",
-     5.5835
+     "10:20",
+     5.5858
+    ],
+    [
+     "10:25",
+     5.5865
+    ],
+    [
+     "10:30",
+     5.588
+    ],
+    [
+     "10:35",
+     5.5915
+    ],
+    [
+     "10:38",
+     5.5891
     ]
    ]
   },
@@ -79,6 +132,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.1
    },
    {
@@ -92,6 +146,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.18
    },
    {
@@ -106,7 +161,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.28
+    "ibov30": null,
+    "dolar30": 0.39
    },
    {
     "hora": "09:42",
@@ -121,7 +177,8 @@
      "ITUB4",
      "PETR4"
     ],
-    "dolar30": 0.28
+    "ibov30": null,
+    "dolar30": 0.4
    },
    {
     "hora": "09:44",
@@ -135,7 +192,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.4
    },
    {
     "hora": "09:47",
@@ -148,7 +206,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.19
    },
    {
     "hora": "09:59",
@@ -160,7 +219,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.11
    },
    {
     "hora": "10:03",
@@ -173,7 +233,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "10:04",
@@ -189,6 +250,34 @@
      "BRAD3",
      "CMIN3"
     ],
+    "ibov30": null,
+    "dolar30": 0.1
+   },
+   {
+    "hora": "10:16",
+    "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:17",
+    "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -607,6 +696,29 @@
     "BRAD3",
     "CMIN3"
    ]
+  },
+  {
+   "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
+   "publicado": "2026-12-02T10:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
+   "publicado": "2026-12-02T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -641,7 +753,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T10:07-03:00",
+ "atualizado_em": "2026-12-02T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -655,6 +767,41 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+   "publicado": "2026-12-02T10:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
+   "publicado": "2026-12-02T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
+   "publicado": "2026-12-02T10:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
    "fonte": "Money Times",
@@ -744,18 +891,6 @@
    "tickers": []
   },
   {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T09:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar tem leve baixa na abertura com exterior, PIB e leilões do BC no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
@@ -829,18 +964,6 @@
    "tickers": [
     "CMIN3"
    ]
-  },
-  {
-   "titulo": "Sem Warren Buffett, futuro do Woodstock dos capitalistas fica incerto",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-warren-buffett-futuro-do-woodstock-dos-capitalistas-fica-incerto.shtml",
-   "publicado": "2026-12-02T07:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
