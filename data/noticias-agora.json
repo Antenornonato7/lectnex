@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:38-03:00",
+  "atualizado_em": "2026-12-02T13:08-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     174101.0
+     174228.0
     ],
     [
-     "12:23",
-     174210.0
+     "12:25",
+     174117.0
+    ],
+    [
+     "12:30",
+     174002.0
+    ],
+    [
+     "12:35",
+     173971.0
+    ],
+    [
+     "12:40",
+     174135.0
+    ],
+    [
+     "12:45",
+     173989.0
+    ],
+    [
+     "12:50",
+     174074.0
+    ],
+    [
+     "12:53",
+     174081.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.5971
+     5.5975
     ],
     [
-     "12:38",
-     5.5991
+     "12:40",
+     5.5854
+    ],
+    [
+     "12:45",
+     5.5881
+    ],
+    [
+     "12:50",
+     5.5851
+    ],
+    [
+     "12:55",
+     5.5851
+    ],
+    [
+     "13:00",
+     5.5777
+    ],
+    [
+     "13:05",
+     5.5776
+    ],
+    [
+     "13:08",
+     5.5776
     ]
    ]
   },
@@ -566,6 +614,20 @@
     "dolar30": -0.24
    },
    {
+    "hora": "11:35",
+    "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.56,
+    "dolar30": -0.36
+   },
+   {
     "hora": "12:09",
     "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
     "fonte": "CNN Brasil",
@@ -577,8 +639,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.21
+    "ibov30": -0.05,
+    "dolar30": 0.22
+   },
+   {
+    "hora": "12:22",
+    "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/paulo-pimenta-lider-governo-segunda-etapa-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.09,
+    "dolar30": -0.12
    },
    {
     "hora": "12:27",
@@ -591,8 +666,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.02,
+    "dolar30": -0.12
    },
    {
     "hora": "12:30",
@@ -603,6 +678,19 @@
     "ativos": [
      "WIN",
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.17
+   },
+   {
+    "hora": "12:52",
+    "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1128,6 +1216,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
+   "publicado": "2026-12-02T11:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
@@ -1136,6 +1236,17 @@
    "ativos": [
     "WIN",
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/paulo-pimenta-lider-governo-segunda-etapa-ajuste-fiscal/",
+   "publicado": "2026-12-02T12:22-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1161,6 +1272,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+   "publicado": "2026-12-02T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   }
@@ -1192,7 +1314,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:38-03:00",
+ "atualizado_em": "2026-12-02T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1203,10 +1325,32 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
+   "publicado": "2026-12-02T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
+   "publicado": "2026-12-02T12:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
    "fonte": "Folha",
@@ -1227,6 +1371,17 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/paulo-pimenta-lider-governo-segunda-etapa-ajuste-fiscal/",
+   "publicado": "2026-12-02T12:22-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1306,6 +1461,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar hoje muda de direção e avança em direção a R$ 5,60",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
+   "publicado": "2026-12-02T11:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
@@ -1314,6 +1480,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
+   "publicado": "2026-12-02T11:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1337,67 +1515,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa firma queda aos 173 mil pontos com PIB mais fraco que o esperado; dólar tem leve alta",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVlRsejJOUThzN1BuX1N1emZOd2xlTUdBMy1jT2VkS1pKakNfUzlKdkQ1OHpQdHNvVEtBQUgydGJ5VEVpUVVmd1o0M21lYzNpOTk1MDZIdm5iWG5qcG1Hcy1fLVhBWkFNQ0ctLTNZS0xNdFBfa1QwOWFEUVBkRWFITnJMakxGLWFYdVRRT3dDUVhFVGdVbVpHMHlXNzE?oc=5",
-   "publicado": "2026-12-02T10:56-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PIB encolhe mais que o esperado e Tesouro comprime taxas; IPCA+ 2050 cai a 7,10%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQeWRhZlhvWFpPRGNla2trRnpZLTRTY0RNb2ZVM3RfcTdLQlFZQTBNRm90YldCR0FCQnZnSnlqd1ZIVDNpT0tJb0FUM1Y0ZEZKVG54eklHNmYzTDJWc3JGN2dxbF9VZTkyQkxWSHJ1NHQ4ZXExLU90OFVaTzd3bWl4T0lmbzVtMGlDdTVtUzRreW43Y2NIczRaZTBqOGtOOHNQLUtKRE5EWEdQTWNxcmdXT3BQTHcxcElMNmtfb0E3UzNGeldfZDAyZUtaUEI4Z3V50gHWAUFVX3lxTFBaRFlYdjhlcFpQb3FZbFJQNWJQVjRFUjk5eHd4Zmg3QXozcVNLdGNhQ1dPUlVuLTBaTzFCbXlILTJRRUdPSVVreGNzbnptbWF3RTNIQ2RfQXVZMXRmamQzWmVvamFTMUdmSXdlQTNPOWhUNzhxaEdCZDRlMHpNcHRzQk1YUUM4djFnYWllY09HZDEyT1pmN2xOa2NMQ0p3a1N2Z1I0MDdRNUFKUDVUUjRwZFppNFAtSkV6WVVESlNLTGdCc1V3Ym9LQjBLM1BOd00zdmFHTFE?oc=5",
-   "publicado": "2026-12-02T10:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
-   "publicado": "2026-12-02T10:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe e Bolsa recua com queda do PIB e política econômica do governo Lula",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-primeira-baixa-do-pib-desde-2021-juros-futuros-tambem-recuam.shtml",
-   "publicado": "2026-12-02T09:47-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mesmo com clima adverso, PIB da agropecuária cresce 6,5% no 3º trimestre",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/mesmo-com-clima-adverso-pib-da-agropecuaria-cresce-65-no-3o-trimestre.shtml",
-   "publicado": "2026-12-02T09:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
