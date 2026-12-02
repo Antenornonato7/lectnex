@@ -117,8 +117,8 @@
                 ${kpi(ctx, 'Hoje', `<span class="pv ${ctx.cls(resHoje)}">${ctx.brl(resHoje)}</span>`, `${hojeL.length} operação(ões)${r.dia ? ` · limite ${ctx.brl(-Math.abs(r.dia))}` : ''}`)}
             </div>
             <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-                <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
-                <label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf" multiple hidden></label></div><div id="td-nota-res"></div></div>
+                <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
+                <label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -382,13 +382,22 @@
     function ligarNota(ctx) {
         const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
         inp.onchange = async () => {
-            const fs = [...(inp.files || [])]; if (!fs.length) return; inp.value = '';
+            const sel = [...(inp.files || [])]; if (!sel.length) return; inp.value = '';
             box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
-            const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [];
+            const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [], fs = [], vistas = new Map();
+            for (const f of sel) {   // .zip: abre no aparelho e lê cada PDF de dentro
+                if (!/\.zip$/i.test(f.name) && f.type !== 'application/zip' && f.type !== 'application/x-zip-compressed') { fs.push(f); continue; }
+                try { const pdfs = window.LXImport.abrirZip ? await window.LXImport.abrirZip(f) : [];
+                    if (!pdfs.length) avisos.push(`${f.name}: nenhum PDF dentro do .zip`); else { confs.push(`${ctx.esc(f.name)}: ${pdfs.length} PDF(s) dentro do .zip`); fs.push(...pdfs); } }
+                catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
+            }
             for (const f of fs) {
                 try { const notas = window.LXImport.lerNotasCorretagem ? await window.LXImport.lerNotasCorretagem(f) : [await window.LXImport.lerNotaCorretagem(f)].filter(Boolean);
                     if (!notas.length) { avisos.push(`${f.name}: não reconheci uma nota de futuros`); continue; }
-                    for (const r of notas) { notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
+                    for (const r of notas) {
+                        const ass = r.data + '|' + (r.numero || '') + '|' + r.trades.map(t => [t.ativo, t.direcao, t.contratos, t.entrada, t.saida].join(':')).join(',');
+                        if (vistas.has(ass)) { avisos.push(`${f.name}: mesma nota de ${ctx.dBR(r.data)} já está em ${vistas.get(ass)}; não conta duas vezes`); continue; }
+                        vistas.set(ass, f.name); notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
                     confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); } }
                 catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
             }
