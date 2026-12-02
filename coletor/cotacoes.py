@@ -1,4 +1,8 @@
-"""Coleta cotações (atraso ~30 min, plano gratuito da brapi) do Ibovespa e das ações de maior peso.
+"""Coleta cotações (atraso ~15–30 min) do Ibovespa e das ações de maior peso.
+
+Fontes (02/12/2026): preço pelo Yahoo Finance (gráfico v8, sem chave); a brapi gratuita fica de reserva para o preço
+e é usada para o valor de mercado (tamanho dos quadrados do mapa de calor) só UMA vez por dia, guardado em 'mcap'.
+Motivo: o plano grátis da brapi passou a recusar (HTTP 429) e o Ibovespa ficou parado de 27/11 a 01/12.
 
 Grava data/cotacoes.json, lido pela faixa "B3" e pelo mapa de calor do Mercado Hoje.
 Roda no GitHub Actions a cada 30 minutos durante o pregão (workflow "Cotações B3").
@@ -68,67 +72,97 @@ def cotar_yahoo(ticker):
     raise erro
 
 
-def main():
-    antigo = {}
+def preco(tk):
+    """Preço: Yahoo primeiro; se falhar, brapi. Devolve (dados, fonte)."""
     try:
-        antigo = {i['ticker']: i for i in json.load(open(SAIDA, encoding='utf-8')).get('itens', [])}
-    except Exception:
-        pass
-    itens, falhas = [], []
-    for tk, nome in ATIVOS:
+        return cotar_yahoo(tk), 'yahoo'
+    except Exception as e1:
         try:
-            try:
-                d = cotar(tk)
-            except Exception as e1:   # brapi recusou (429) ou sem preço: tenta a reserva
-                d = cotar_yahoo(tk)
-                if 'mcap' in antigo.get('IBOV' if tk == '^BVSP' else tk, {}):
-                    d['mcap'] = antigo['IBOV' if tk == '^BVSP' else tk].get('mcap')
-                print(f'{tk}: brapi falhou ({e1}); usado o Yahoo')
-            itens.append({'ticker': 'IBOV' if tk == '^BVSP' else tk, 'nome': nome, **d})
+            return cotar(tk), 'brapi'
+        except Exception as e2:
+            raise RuntimeError(f'Yahoo: {e1} | brapi: {e2}')
+
+
+def valores_de_mercado(antigo, tickers):
+    """Valor de mercado (só para o tamanho no mapa): brapi uma vez por dia; nos outros horários, o guardado."""
+    hoje = datetime.now(BRT).date().isoformat()
+    mc = dict(antigo.get('mcap') or {})
+    for m in antigo.get('mapa') or []:          # migração: arquivos antigos só tinham o mcap dentro do mapa
+        if m.get('mcap'):
+            mc.setdefault(m['ticker'], m['mcap'])
+    if 'ELET3' in mc:                            # Eletrobras virou Axia (AXIA3) em 10/11/2025
+        mc.setdefault('AXIA3', mc['ELET3'])
+    faltam = [t for t in tickers if not mc.get(t)]
+    if antigo.get('mcap_em') == hoje and not faltam:
+        return mc, antigo.get('mcap_em'), 0
+    alvo = tickers if antigo.get('mcap_em') != hoje else faltam
+    novos = 0
+    for tk in alvo:
+        try:
+            v = cotar(tk).get('mcap')
+            if v:
+                mc[tk] = v; novos += 1
         except Exception as e:
-            falhas.append(f'{tk}: {e}')
-            if ('IBOV' if tk == '^BVSP' else tk) in antigo:  # mantém o último valor bom
-                itens.append(antigo['IBOV' if tk == '^BVSP' else tk])
-        time.sleep(0.4)
-    for f in falhas:
-        print(f'::warning title=Cotação falhou::{f}')
-    if not itens:
-        print('::error::nenhuma cotação obtida'); sys.exit(1)
-    # Mapa de calor (de hora em hora, ou se ainda não existe / for disparo manual)
+            print(f'valor de mercado de {tk} pela brapi falhou ({e}); mantido o anterior')
+        time.sleep(0.5)
+    return mc, (hoje if novos else antigo.get('mcap_em')), novos
+
+
+def main():
     antigo_full = {}
     try:
         antigo_full = json.load(open(SAIDA, encoding='utf-8'))
     except Exception:
         pass
+    antigo = {i['ticker']: i for i in antigo_full.get('itens', [])}
+    if 'ELET3' in antigo:
+        antigo.setdefault('AXIA3', dict(antigo['ELET3'], ticker='AXIA3', nome='Axia (ex-Eletrobras)'))
+    itens, falhas, fontes = [], [], {'yahoo': 0, 'brapi': 0}
+    cache = {}
+    for tk, nome in ATIVOS:
+        nome_tk = 'IBOV' if tk == '^BVSP' else tk
+        try:
+            d, f = preco(tk)
+            fontes[f] += 1
+            cache[tk] = d
+            itens.append({'ticker': nome_tk, 'nome': nome, **{k: v for k, v in d.items() if k != 'mcap'}})
+        except Exception as e:
+            falhas.append(f'{tk}: {e}')
+            if nome_tk in antigo:  # mantém o último valor bom
+                itens.append(antigo[nome_tk])
+        time.sleep(0.3)
+    for f in falhas:
+        print(f'::warning title=Cotação falhou::{f}')
+    if not itens:
+        print('::error::nenhuma cotação obtida'); sys.exit(1)
+    todos = [t for tks in SETORES.values() for t in tks]
+    mc, mcap_em, novos = valores_de_mercado(antigo_full, todos)
+    # Mapa de calor (de hora em hora, ou se ainda não existe / for disparo manual)
     mapa = antigo_full.get('mapa') or []
     mapa_em = antigo_full.get('mapa_em')
     if datetime.now(timezone.utc).minute < 30 or not mapa or os.environ.get('FORCAR_MAPA'):
-        ja = {i['ticker']: i for i in itens}
         velho = {m['ticker']: m for m in mapa}
         novo = []
         for setor, tks in SETORES.items():
             for tk in tks:
                 try:
-                    d = ja.get(tk) if ja.get(tk, {}).get('mcap') else None
-                    if not d:
-                        try:
-                            d = cotar(tk)
-                        except Exception:   # brapi recusou: Yahoo, com o valor de mercado da última leitura boa (só dá o tamanho do quadrado)
-                            d = cotar_yahoo(tk)
-                            d['mcap'] = (velho.get(tk) or {}).get('mcap')
-                    if tk not in ja:
-                        time.sleep(0.4)
-                    novo.append({'ticker': tk, 'setor': setor, 'preco': d['preco'], 'var_pct': d['var_pct'], 'mcap': d.get('mcap')})
+                    if tk in cache:
+                        d = cache[tk]
+                    else:
+                        d, f = preco(tk); fontes[f] += 1
+                        time.sleep(0.3)
+                    novo.append({'ticker': tk, 'setor': setor, 'preco': d['preco'], 'var_pct': d['var_pct'], 'mcap': mc.get(tk)})
                 except Exception as e:
                     print(f'::warning title=Mapa: cotação falhou::{tk}: {e}')
                     if tk in velho:
-                        novo.append(velho[tk])
+                        novo.append(dict(velho[tk], mcap=mc.get(tk) or velho[tk].get('mcap')))
         if novo:
             mapa, mapa_em = novo, datetime.now(BRT).isoformat(timespec='minutes')
-    out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'brapi.dev (atraso de ~30 min)', 'itens': [{k: v for k, v in i.items() if k not in ('nome_longo',)} for i in itens],
-           'mapa_em': mapa_em, 'mapa': mapa}
+    out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'Yahoo Finance e brapi.dev (atraso de ~15–30 min)',
+           'itens': [{k: v for k, v in i.items() if k not in ('nome_longo', 'mcap')} for i in itens],
+           'mapa_em': mapa_em, 'mapa': mapa, 'mcap_em': mcap_em, 'mcap': {t: mc[t] for t in todos if mc.get(t)}}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'{len(itens)} cotações gravadas, {len(falhas)} falhas')
+    print(f'{len(itens)} cotações gravadas, {len(falhas)} falhas · preço: {fontes["yahoo"]} Yahoo, {fontes["brapi"]} brapi · valor de mercado: {novos} buscado(s) na brapi')
 
 
 if __name__ == '__main__':
