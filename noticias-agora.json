@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:48-03:00",
+  "atualizado_em": "2026-12-02T12:50-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -127,11 +127,11 @@
     ],
     [
      "12:30",
-     173999.0
+     174002.0
     ],
     [
-     "12:33",
-     173969.0
+     "12:35",
+     174001.0
     ]
    ]
   },
@@ -320,11 +320,11 @@
     ],
     [
      "12:45",
-     5.5861
+     5.5881
     ],
     [
-     "12:48",
-     5.5876
+     "12:50",
+     5.5891
     ]
    ]
   },
@@ -607,7 +607,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.04,
     "dolar30": 0.22
    },
    {
@@ -621,7 +621,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": -0.04
    },
    {
     "hora": "12:27",
@@ -1258,19 +1258,17 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:48-03:00",
+ "atualizado_em": "2026-12-02T12:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1346,31 +1344,6 @@
    "tickers": []
   },
   {
-   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
-   "publicado": "2026-12-02T12:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
-   "publicado": "2026-12-02T12:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
@@ -1383,14 +1356,14 @@
    "tickers": []
   },
   {
-   "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
-   "publicado": "2026-12-02T11:35-03:00",
-   "impacto": "alto",
+   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
+   "publicado": "2026-12-02T11:40-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1413,6 +1386,18 @@
    "publicado": "2026-12-02T11:27-03:00",
    "impacto": "medio",
    "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Warren Buffett: 3 investing lessons I learned from covering the 'Oracle of Omaha'",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-dead-investing-lessons.html",
+   "publicado": "2026-12-02T11:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
     "WDO"
    ],
    "tickers": []
@@ -1442,15 +1427,19 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa cai puxada por baixa de bancos, incluindo o BB",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc19JZk9tMWtVQjdHWFFJaGF0TGxndXpTOFFlWmZhY0pSTTJHYnRKOTBoQlBKZVFuZnRxM2lpRHlucXpqdXNOOUJmOFlBNDYwMUZpcHUxQmh6T2NOTTZCX29zc0JTWVRmX3R0ZFphZHdKUFRqRmJ6RjI3UXI4OWExcEd0SkNibHB0NE82TlNPNEh3Z1dkcHJjVHVvWG5hc3kzZkI4dXVMWnRMOU91R1l6WTR30gHAAUFVX3lxTE91Q3RJS2lPX0tRV3dCb3VmS3c1S2ZFTGZxeDNpZkhuSm12b0FPNmxKYmZLekpQMlZ0VDRpcktteFRqRHpMR2dEYy1qV2lBNWp2a01aMlQ2YlV5VGU1bWt4LXNjSmNNbWdsdlhSdXkzenIzN056UTZOeTJ1S0FHTGRBYm85Vnk3T1d5blpLcWZQVzNUUVJqTDBxRGUtMjN1ZGlYbVZudnVwOHFxV0hHaXlCRjNITm9LM2kzQWl0cW84TQ?oc=5",
-   "publicado": "2026-12-02T10:50-03:00",
+   "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
+   "publicado": "2026-12-02T10:04-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "BBAS3",
+    "BRAD3",
+    "CMIN3"
+   ]
   },
   {
    "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
@@ -1460,6 +1449,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
+   "publicado": "2026-12-02T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
