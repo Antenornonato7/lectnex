@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T13:18-03:00",
+  "atualizado_em": "2026-12-02T13:20-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -151,11 +151,11 @@
     ],
     [
      "13:00",
-     173981.0
+     173963.0
     ],
     [
-     "13:03",
-     174026.0
+     "13:05",
+     174074.0
     ]
    ]
   },
@@ -368,11 +368,11 @@
     ],
     [
      "13:15",
-     5.5826
+     5.5842
     ],
     [
-     "13:18",
-     5.5811
+     "13:20",
+     5.5845
     ]
    ]
   },
@@ -740,7 +740,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": -0.01
    }
   ]
  },
@@ -1386,7 +1386,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T13:18-03:00",
+ "atualizado_em": "2026-12-02T13:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1396,21 +1396,9 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
-  {
-   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-   "publicado": "2026-12-02T12:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
    "fonte": "CNBC",
@@ -1446,19 +1434,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Trabuco terá de evitar uma estagflação? BTG prevê economia quase parada, inflação acima de 6% e juros altos em 2027",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOLUVsRXNnN2xCbnRiVGhwTFBsRl9URmhwaGxSMjZYSkR0U1JjbE1yU1hrV1FHaWxKRmMyNS1FY3BIdzBDLVBRR005TTNyMW9DeF9uR1dDa0dmc011d3N1c1l5LW0zRnRkX29SaDdJOWFnMzVPRTNiTGhwZ1Vhbm8xd2tRUzZ2anN3Zm5Nc3pUYlF2TE5SV1NzUktLVW5EWmtJSEFPaTNhYVloX2Y2Z0NPcjcyRVlsSlVfUF9JT0JfRmhNZVdBdnlqZHh5TzBmS3hiWWhPMWl3Tm0xMWZRV3ptTkpB?oc=5",
-   "publicado": "2026-12-02T12:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
   },
   {
    "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
@@ -1534,15 +1509,14 @@
    "tickers": []
   },
   {
-   "titulo": "Wall Street tem direção mista com dados de emprego e Fed no radar; Nasdaq cai quase 1% puxado por Nvidia",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GcEhGczJ3bHU2TlprSTNEVlpOdTEtWVRLT1U2TFlrMGljQjhxUDF5eWtrcm4tb29lYk5YZ0FLRnF5aU9DVFZQY0duamdFbFUyZ3JKNTZsUmNaa192eUlSSVRqMkwxMVFBZnpob1JfNldIZw?oc=5",
-   "publicado": "2026-12-02T11:51-03:00",
-   "impacto": "alto",
+   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+   "publicado": "2026-12-02T11:53-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
@@ -1553,6 +1527,18 @@
    "publicado": "2026-12-02T11:42-03:00",
    "impacto": "medio",
    "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
+   "publicado": "2026-12-02T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
     "WDO"
    ],
    "tickers": []
