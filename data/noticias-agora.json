@@ -2783,7 +2783,7 @@
    "em": "2026-12-01T14:28:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-01T20:35-03:00",
+ "atualizado_em": "2026-12-01T21:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2791,17 +2791,26 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
-  "Folha",
-  "InfoMoney",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
   {
    "titulo": "Warren Buffett, the billionaire sage of investing, dies at age 96",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-   "publicado": "2026-12-01T20:33-03:00",
+   "publicado": "2026-12-01T21:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Relembre frases marcantes de Warren Buffett, megainvestidor morto aos 96 anos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/relembre-frases-marcantes-de-warren-buffett-megainvestidor-morto-aos-96-anos.shtml",
+   "publicado": "2026-12-01T20:47-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -2891,52 +2900,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa cai mais de 2% com bancos; ações do BB destoam e sobem 2,8%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZDdQVXlDNjRhTWpUVkEzWnhuMFFNMkh3RGRQelZXRjBXY1I1SF93UnNteXg3U0diaDVrSDVSSnpEWjhjQlE3MHZEaEZObVVUNEYzQ0RzMmRZYVpzVTdrdmF3RjVXeldhME1HRVVicmRLbHc3SGJXTFU5RFRwOF9SU3JBZ0JVZG9EUnRXcGNqX3E4a1R2ODBRXzQyMlo0UGlCdU9wREFwREw0bXNweXdsQXVlako0U29ZREF3WE5qUXNNZnNtRFdLeFg5bFhnUC1PMWfSAeABQVVfeXFMTmVWSVE5emxRR2wwUUpRWWhSdFFybUF4aVFmMld3ZWxkcUZSeEllTURwRTgtSHBJcUtGYzFCZ3VLODZTcldKeUt5NlZJc2RDSTFzQ1BjTFE1WldsNERONkJOZnRqNTVjc1oyZTd3Q2xCY21aS0V2NmMxbEcwZndJSkVab1VWMUs0TlpmbzRRX0N5VktPODExSmcxeUZjNDg5UGgzMndyNG9RNGN5eDNyNFhDWEpEYjg5STF4aTAyZUV6MDRQV1VIdndqM0hxcG81WGgyWWZEYm1peklpbWlSajg?oc=5",
-   "publicado": "2026-12-01T19:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Produção de petróleo do Brasil interrompe sequência de recordes em outubro, diz ANP",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSmtxNVpPRWhQNHdSNHl0TE5Ha2t2RmFWa19xb3FEQ19aU3E3UU5GTk1rcVBzUTdOZkJfZ1V2c1c1aUc2eDlPNHFwcENjVXN5cGJKUGhTMWtQSnluZmoxZTRueWVHbEVEMGU1ZURDSlBmX1BpZ2l2emJyeE1SWHhnQ082Y09CaWJvb0NlMk9fQ3FnV3lGOV9zT1hYMHZsS21KblNTS19wMDRuYWJDWEhYLWtUYUNyVWhTVHBnOThB0gHDAUFVX3lxTE9EcEptWjZjWE96ZWl2LV8tcXpxOUpBOUZlbzZyTEIxMEpqdkFGSElzNWE3dkJBQWN4R3ZNT1UwQVJyY19ONlE4bm4ya0RJbjhZTnV4MExMcjV6UEViQm80MUZWVzhhNkpWd01jYzgxM3VjOHc0R1MxWVpZcEhpNUgxWF9zVG1rYXMzT0N4VHE5MjNaSm9tNnFXeXdtY05ac19QOG5jVkRfdEJ6aXpsZ2dpV0R6Smk3eEo3T3lSVDZXTFBhUQ?oc=5",
-   "publicado": "2026-12-01T19:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa fecha em baixa de 2% sem sinais concretos de Trabuco; dólar vai a R$ 5,58",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmQmV5dmxFeDZucGNJdnlRdElCQVNFLUh5dGFMbnI2TWtXWTNLZDZnaHJCT3M3T0FsU0VLeTVaMWpjYlcyQi1SVTBMdjJTTWJadjBNbm04VlByR3JEUjZ3UVlZeE43YzJ1VWp3?oc=5",
-   "publicado": "2026-12-01T19:01-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Moedas Globais: dólar sobe e encosta em 161 ienes com aposta em alta de juros nos EUA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcXRlVGdFRVR4MUdsWXFaaXFEbERoaE5yUFVONlQybE1JNFlQRXFsd1dlUkFLVnJ5TWlFeGphZ3FxVHMzNVpKSmFMazJtVkFBR25fcWFhV2VTR1BSb0JzVHZYQ2wyd1ljbGlIX2QzWW1QZlJOeTZyVGo0Y2tQMVI3S3V1ZjZzdXMxbzhwQnlfNGhVb2tqRmVtcVRyQ1NOYWNqVUZSZS1sMTdtUGN3VTZkQ0FfX1BJSUhzb2hQaGVYY2vSAcYBQVVfeXFMTzk5NHNreVllNlg4V0xJNnpwV1Vxa28wVFl3bEpPQ3dpMzJMQXdVV3BqamFHZl9oaVNsamFCU2EwOHQ2WUs4NGxFdFlNbU12OEc5NDF1Yy1Zd1lNc0c4M244SFZaRG9EZURTTVNjdEhITGJrcXhzTEo1LTAtaV9lNVFTVm95RFB6dEppMFF2cHZUZnB5UGdfdURqNTRuTWx3alVvMU1naTBMMW1hZzI1NHoyY2JOUE02M1R6SFZKeWFXVGhSV3ZR?oc=5",
-   "publicado": "2026-12-01T18:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMzNvMHAtbGRkWWJVWmg1U0FwT2cyY1p0eHdmSDNqZEVnWFJuWEd1YUlGbGExem5MQ0dSWTRJU2ZhbGEtbEUxOGJlTE5VVW1RWTNxYzVhaDVOZnUzaDA4SHZZS2dfTEFhRmV6TWFyYllFNGQybmpKWDRoLTFPU1ZieW92RjR6ajdOWFFfT2RTRlg4UHhqWXBZblpFdlJmcXotdFdPUVVvSmViZW1vTEJPTmJQTnRXdklrT2ZmeUNjRXl1Qml4VTV0QWgwSjNpTGwtRzM4bVNpY21CVGlZVGfSAeMBQVVfeXFMTWkyVy1DSTJrLUNNdl9lcnNOUXhTNVprQVpacFVVWlVzRmlza094SEVVZUVoeTZEZjJCSjl6QnZEd1lBOG5pa3Yza3FTVWxvc2F0NjJvQWRyWUFiYmJFSmhFMUlKeVRYV2VSUlYxU0VLT19JVUl2eXN0NmJlaXpOdnZvd1NRSURQSkU1TmhCamVlSTlhZVQ5WjNmZEhRU05DRUxRdlVvclNrS085d3RWRUpGOWhKSEt2Sm1zb2dRQ2pIam1xaTI5RVN2VnA3dDJkQnVPSm50MTBlOW12VUxUZ2xKVkU?oc=5",
@@ -2947,30 +2910,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "A partir de qual renda vale a pena investir em PGBL?",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/blogs/de-grao-em-grao/2026/12/a-partir-de-qual-renda-vale-a-pena-investir-em-pgbl.shtml",
-   "publicado": "2026-12-01T18:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ação do Banco do Brasil lidera ganhos do Ibovespa com especulações sobre sucessão de Tarciana",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbHhkVXFkS1FPZUpSbkpUMVNaZlJZU0U5OGhGUU5Ic2FJOGdWZmNrQXJFZnNLMGNHbkJmcWRiQm5IWEZ2U29oelJ5d0NxMXNhRnFuN0lKVVFlbDdrT3h1T005MDVCN19CeVJQYTBqQkJ0UkhDd2VSb3NiODlXRk92UmhCa2ZSTEE2RjYtckNkR3VQaHlsdV9EV0JpS0lOb0NGNEgtTDNqd3dtXzJxMlpGbE5ER25EMlNKajVCb1p4Rms2MFdGajhF?oc=5",
-   "publicado": "2026-12-01T17:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
   }
  ]
 }
