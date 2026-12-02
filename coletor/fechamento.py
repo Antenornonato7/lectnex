@@ -282,7 +282,29 @@ def main():
         tg.note('notice', 'Hoje não tem pregão na B3; fechamento não enviado.')
         return
     if dia_ibov != hoje and not FORCAR:
-        tg.note('notice', f'Sem pregão hoje ou cotação não atualizada (Ibovespa de {dia_ibov}); fechamento não enviado.')
+        # Não desiste de primeira: busca o Ibovespa direto (brapi, depois Yahoo) até 4 vezes, de 10 em 10 min (~30 min no total).
+        import time
+        import cotacoes as cq
+        for tentativa in range(4):
+            if tentativa:
+                print(f'Ibovespa ainda de {dia_ibov}; nova tentativa em 10 min ({tentativa + 1}/4).', flush=True)
+                time.sleep(600)
+            novo = None
+            for fonte in (cq.cotar, cq.cotar_yahoo):
+                try:
+                    novo = fonte('^BVSP')
+                    if novo.get('hora') and dt.datetime.fromisoformat(novo['hora'].replace('Z', '+00:00')).astimezone(BRT).date() == hoje:
+                        break
+                except Exception as e:
+                    print(f'{fonte.__name__}: {e}', flush=True)
+                novo = None
+            if novo:
+                ibov = dict(ibov or {'ticker': 'IBOV', 'nome': 'Ibovespa'}, preco=novo['preco'], var_pct=novo['var_pct'], hora=novo['hora'])
+                dia_ibov = hoje
+                print(f'Ibovespa do dia obtido direto na fonte: {ibov["preco"]} ({ibov["var_pct"]}%).', flush=True)
+                break
+    if dia_ibov != hoje and not FORCAR:
+        tg.note('notice', f'Sem pregão hoje ou cotação não atualizada (Ibovespa de {dia_ibov}, mesmo depois de 4 tentativas em 30 min); fechamento não enviado.')
         return
     iv = ibov.get('var_pct') if ibov else None
     usd, uv = dolar()
