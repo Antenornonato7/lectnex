@@ -2312,6 +2312,19 @@
    "wdo": 0.07
   },
   {
+   "id": "2026-12-01|11h30|fala-fazenda",
+   "data": "2026-12-01",
+   "hora": "11h30",
+   "tipo": "fala-fazenda",
+   "evento": "Almoço anual da Febraban com Trabuco e Durigan",
+   "pais": "BR",
+   "resultado": "Trabuco prometeu \"cumprir as metas fiscais, conter o crescimento das despesas e estabilizar a dívida pública\" e falou em continuidade, sem anunciar medidas novas",
+   "consenso": null,
+   "surpresa": null,
+   "win": 0.09,
+   "wdo": -0.065
+  },
+  {
    "id": "2026-12-01|12h|ism-industrial",
    "data": "2026-12-01",
    "hora": "12h",
@@ -2336,8 +2349,22 @@
    "surpresa": "acima",
    "win": -0.354,
    "wdo": 0.04
+  },
+  {
+   "id": "2026-12-02|09h|pib-brasil",
+   "data": "2026-12-02",
+   "hora": "09h",
+   "tipo": "pib-brasil",
+   "evento": "PIB do Brasil — 3º trimestre (IBGE)",
+   "pais": "BR",
+   "resultado": "−0,4% (ante 2º tri; 2º tri revisado para +0,3%)",
+   "consenso": "−0,2% (ante 2º tri)",
+   "surpresa": "abaixo",
+   "win": -0.065,
+   "win_abertura": true,
+   "wdo": 0.09
   }
  ],
- "atualizado_em": "2026-12-01T12:50:36-03:00",
+ "atualizado_em": "2026-12-02T12:50:33-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
