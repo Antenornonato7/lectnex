@@ -1,5 +1,5 @@
 # Atualiza data/cotacoes.json (Ibovespa + 10 ações de maior peso) a cada 30 min durante o pregão da B3.
-# Faixa: 11 consultas a cada 30 min; mapa de calor: ~23 a mais de hora em hora ≈ 9.000/mês (plano gratuito da brapi: 15.000/mês).
+# Preço pelo Yahoo (brapi de reserva); valor de mercado pela brapi uma vez por dia (~35 consultas/dia, bem abaixo do plano grátis).
 name: Cotações B3
 
 on:
