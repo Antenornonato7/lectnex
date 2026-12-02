@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T16:08-03:00",
+  "atualizado_em": "2026-12-02T16:38-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     173984.0
+     173982.0
     ],
     [
-     "15:53",
-     173983.0
+     "15:55",
+     173883.0
+    ],
+    [
+     "16:00",
+     173893.0
+    ],
+    [
+     "16:05",
+     173943.0
+    ],
+    [
+     "16:10",
+     173932.0
+    ],
+    [
+     "16:15",
+     173874.0
+    ],
+    [
+     "16:20",
+     173894.0
+    ],
+    [
+     "16:23",
+     173890.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
-     5.5736
+     5.5726
     ],
     [
-     "16:08",
-     5.5706
+     "16:10",
+     5.5724
+    ],
+    [
+     "16:15",
+     5.5741
+    ],
+    [
+     "16:20",
+     5.5761
+    ],
+    [
+     "16:25",
+     5.5734
+    ],
+    [
+     "16:30",
+     5.5771
+    ],
+    [
+     "16:35",
+     5.5786
+    ],
+    [
+     "16:38",
+     5.5796
     ]
    ]
   },
@@ -1097,7 +1145,7 @@
      "BBSE3",
      "WEGE3"
     ],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.05
    },
    {
@@ -1112,8 +1160,8 @@
     "tickers": [
      "KEPL3"
     ],
-    "ibov30": null,
-    "dolar30": -0.07
+    "ibov30": 0.08,
+    "dolar30": -0.04
    },
    {
     "hora": "15:46",
@@ -1127,8 +1175,8 @@
     "tickers": [
      "MGLU3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.02,
+    "dolar30": -0.01
    }
   ]
  },
@@ -1874,7 +1922,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T16:08-03:00",
+ "atualizado_em": "2026-12-02T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1882,10 +1930,38 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "Money Times"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/02/warren-wyden-nvidia-accounting-china-chip-smuggling.html",
+   "publicado": "2026-12-02T15:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Magazine Luiza e Vamos lideram viradas da bolsa no rali de novembro com Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQklrZFJMTlpLRUp0dWUyeFllYndJbUpCSlBRbFB6Q0c2eUhqZnk5MEpHVXNqZDg1Y25jNmVteVFZSFA2Z1hyZ0QxbnJCdWtxSTN2QnZjUzVEemFBYjZyVHNfR3pSVDZOSnk1VXNSZUNhR1FkdWk5ZXlqWVJjWHFIUUtsU3BlVld0VFBRNUg4QjdTYlF6OUhqcGp4ZWFhQldjSTJ5aE5KUHlWUHhFUDZiSUMxSW0?oc=5",
+   "publicado": "2026-12-02T15:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
   {
    "titulo": "'Proposta da GPT era muito mais interessante': Trígono vê R$ 7,50 do Mubadala como pouco para Kepler (KEPL3)",
    "fonte": "Money Times",
@@ -1996,7 +2072,7 @@
    "tickers": []
   },
   {
-   "titulo": "Transição energética precisa caber no bolso da sociedade brasileira, diz CEO da Petrobras",
+   "titulo": "Transição energética precisa caber no bolso do brasileiro, diz CEO da Petrobras",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/transicao-energetica-precisa-caber-no-bolso-da-sociedade-brasileira-diz-ceo-da-petrobras.shtml",
    "publicado": "2026-12-02T13:43-03:00",
@@ -2007,18 +2083,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Jim Cramer: This is the ultimate takeaway from Warren Buffett's investing legacy",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/02/jim-cramer-this-is-the-ultimate-takeaway-from-warren-buffetts-investing-legacy-.html",
-   "publicado": "2026-12-02T13:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
