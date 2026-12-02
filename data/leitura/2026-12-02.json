@@ -1,0 +1,158 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-02",
+ "gerado_em": "2026-12-02T07:50:00-03:00",
+ "titulo": "PIB do 3º tri às 9h após tombo de 2% com Trabuco; Nasdaq cede",
+ "resumo": [
+  "O Ibovespa caiu 2,08% ontem, a 174.631 pontos, e o dólar subiu 0,33%, a R$ 5,5865, segundo o Times Brasil: o discurso de Trabuco na Febraban reforçou a responsabilidade fiscal, mas não trouxe equipe, tamanho do ajuste nem medidas. Os juros futuros interromperam uma sequência de seis quedas, segundo o InfoMoney.",
+  "Às 9h o IBGE divulga o PIB do 3º trimestre: as projeções vão de −0,07% a −0,3% ante o 2º tri (+0,5%), o que seria a primeira queda desde 2021. Número mais fraco que o esperado tende a puxar para baixo os vértices curtos do DI antes do Copom de 9/12.",
+  "Lá fora, o Treasury de 10 anos subiu 0,115 p.p. ontem, a 5,07%, depois de ISM industrial (55,4) e JOLTS (7,74 milhões) acima do esperado; o mercado já precifica quase toda a alta de 0,25 p.p. do Fed em 9/12. Juros americanos acima de 5% pesam sobre emergentes e sustentam o dólar.",
+  "Nesta manhã os futuros de Nova York recuam (S&P −0,31%, Nasdaq −1,14%), com vendas em tecnologia após a projeção fraca da Marvell, e o VIX sobe 2,65%. O DXY fica estável (+0,06%) e o EWZ, de lado (+0,03%).",
+  "O Brent sobe 1,67% nos sinais automáticos, perto de US$ 95, depois de o Irã relatar que três petroleiros atingiram minas no Estreito de Ormuz. Petróleo em alta ajuda Petrobras no WIN, mas reforça a pressão inflacionária global."
+ ],
+ "pontos": [
+  {
+   "titulo": "PIB do 3º trimestre sai às 9h",
+   "texto": "Projeções de −0,07% a −0,3%; surpresa mexe nos vértices curtos do DI e no WIN logo na abertura."
+  },
+  {
+   "titulo": "Fiscal sem detalhes derrubou o Ibov 2%",
+   "texto": "Trabuco não trouxe medidas; sem anúncio concreto, prêmio fiscal tende a seguir no DI longo e no WDO."
+  },
+  {
+   "titulo": "Treasury de 10 anos acima de 5%",
+   "texto": "ADP às 10h15 e payroll na sexta testam a alta do Fed em 9/12; juro alto lá fora sustenta o dólar."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "bearish",
+   "motivo": "S&P futuro −0,31%, Nasdaq −1,14%, VIX +2,65% e Treasury de 10 anos a 5,07%, com o prêmio fiscal ainda aberto depois da fala de Trabuco. O sinal quantitativo é neutro porque o Brent (+1,67%) compensa; o PIB às 9h é o principal risco e pode inverter se vier fraco e derrubar os juros."
+  },
+  "wdo": {
+   "leitura": "bullish",
+   "motivo": "Em linha com o sinal quantitativo: VIX +2,65%, S&P futuro −0,31% e DXY +0,06%, com o Treasury de 10 anos acima de 5% e a alta do Fed em 9/12 quase toda precificada; sem medidas fiscais concretas, o real segue sem apoio doméstico."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "9h",
+   "evento": "PIB do Brasil — 3º trimestre (IBGE)",
+   "por_que": "Projeções de −0,07% a −0,3% (2º tri: +0,5%); mexe nos vértices curtos do DI antes do Copom de 9/12."
+  },
+  {
+   "hora": "10h15",
+   "evento": "ADP — emprego privado de novembro (EUA)",
+   "por_que": "Consenso de 80 mil (out: 86 mil); prévia do payroll de sexta, mexe no DXY e no WDO."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "−0,31%"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "−1,14%"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "+0,06%"
+  },
+  {
+   "ativo": "EWZ (pré)",
+   "variacao": "+0,03%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "+1,67%"
+  },
+  {
+   "ativo": "Treasury 10a (ontem)",
+   "variacao": "+0,12 p.p."
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "PIB do 3º trimestre deve ter primeira queda desde 2021",
+   "fonte": "InfoMoney",
+   "hora": "05h00 (seg)",
+   "url": "https://www.infomoney.com.br/economia/previa-pib-3-trimestre-2026-o-que-esperar/",
+   "por_que": "Casas projetam de −0,07% (GO Associados) a −0,3% (4intelligence e ASA) no trimestre; atividade fraca com Selic a 13,75% reforça a leitura de juros menores à frente nos vértices curtos do DI.",
+   "impacto": {
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Efeito Trabuco se esgota e mercado cobra medidas fiscais concretas",
+   "fonte": "InfoMoney",
+   "hora": "05h00",
+   "url": "https://www.infomoney.com.br/mercados/efeito-trabuco-esgotou-mercado-olha-para-proxima-fase-apos-rali-de-bolsa-e-real/",
+   "por_que": "Analistas ouvidos pelo InfoMoney dizem que a mensagem de responsabilidade fiscal já estava nos preços; sem equipe e tamanho do ajuste, o prêmio de risco tende a seguir no DI longo e no câmbio.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Ibovespa cai 2,08% e dólar sobe a R$ 5,58 após fala de Trabuco",
+   "fonte": "Times Brasil",
+   "hora": "18h41 (ter)",
+   "url": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-despenca-208-apos-fala-de-trabuco-frustrar-mercado-dolar-sobe-a-r-558-com-pressao-dos-eua/",
+   "por_que": "O índice fechou a 174.631 pontos, perto da mínima do dia, com volume de R$ 22,5 bilhões; o JOLTS acima do esperado também pesou. A abertura de hoje parte de um nível bem abaixo do fim de novembro.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "Petróleo amplia alta depois de petroleiros atingirem minas em Ormuz",
+   "fonte": "Reuters (via The Express Tribune)",
+   "hora": "02h38",
+   "url": "https://tribune.com.pk/story/2643471/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz",
+   "por_que": "Segundo a Guarda Revolucionária do Irã, três petroleiros bateram em minas ao sair do estreito; o Brent passou de US$ 95. Petróleo em alta ajuda Petrobras, peso relevante do WIN, mas alimenta a inflação global e os juros.",
+   "impacto": {
+    "win": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Futuros da Nasdaq caem quase 1% com pressão em tecnologia",
+   "fonte": "Business Upturn",
+   "hora": "05h48",
+   "url": "https://businessupturn.com/usa/money/us-markets/nasdaq-futures-slide-nearly-1-while-dow-futures-rise-as-wall-street-faces-renewed-technology-pressure/",
+   "por_que": "Vendas concentradas em tecnologia e IA depois de a Nasdaq subir 1,31% ontem; aversão a risco em Nova York costuma pesar no EWZ e fortalecer o dólar contra emergentes.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Times Brasil — Ibovespa despenca 2,08% após fala de Trabuco frustrar mercado; dólar sobe a R$ 5,58",
+   "url": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-despenca-208-apos-fala-de-trabuco-frustrar-mercado-dolar-sobe-a-r-558-com-pressao-dos-eua/"
+  },
+  {
+   "titulo": "InfoMoney — Efeito Trabuco \"esgotou\"? Mercado olha para próxima fase após rali de Bolsa e real",
+   "url": "https://www.infomoney.com.br/mercados/efeito-trabuco-esgotou-mercado-olha-para-proxima-fase-apos-rali-de-bolsa-e-real/"
+  },
+  {
+   "titulo": "InfoMoney — PIB: economia deve ter primeira queda trimestral desde 2021",
+   "url": "https://www.infomoney.com.br/economia/previa-pib-3-trimestre-2026-o-que-esperar/"
+  },
+  {
+   "titulo": "Reuters (via The Express Tribune) — Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "url": "https://tribune.com.pk/story/2643471/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz"
+  },
+  {
+   "titulo": "PreMarket Daily — Marvell's soft outlook and $95 oil put Nasdaq futures on the defensive",
+   "url": "https://premarketdaily.com/2026/12/02/marvells-soft-outlook-and-95-oil-put-nasdaq-futures-on-the-defensive/"
+  },
+  {
+   "titulo": "Univest — US markets week ahead: ISM, ADP, jobs report and Fed hike odds",
+   "url": "https://univest.in/blogs/us-markets-week-ahead-30-november-4-december-2026-ism-adp-jobs-report-fed-8-9-december-hike-odds-ist-timings-india-impact"
+  }
+ ]
+}
