@@ -76,6 +76,7 @@ TAREFAS = [
     ('curva.yml', None, {}, ('horarios', ['10:23', '13:23', '16:23', '18:23'], 120), lambda: UTIL),
     ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '19:41'], 150), lambda: UTIL),
     ('fechamento.yml', None, {'forcar': 'false'}, ('horarios', ['19:05'], 180), lambda: PREGAO),
+    ('repor-dias.yml', None, {}, ('horarios', ['07:13'], 180), lambda: UTIL),
     ('resumo-dono.yml', 'Resumo do dia', {'teste': 'false'}, ('horarios', ['19:25'], 240), lambda: True),
     ('kit.yml', 'Kit do dia', {}, ('horarios', ['19:32'], 150), lambda: UTIL),
     ('plano-push.yml', 'Plano do Dia', {'teste': 'false'}, ('horarios', ['08:45'], 25), lambda: PREGAO),
@@ -181,7 +182,7 @@ def devida(regra, runs):
 
 
 NOMES = {'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
-         'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
+         'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'repor-dias.yml': 'Repor dias', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
          'lembrete.yml': 'Lembrete', 'checar-resultados.yml': 'Conferir resultados', 'telegram.yml': 'Contagem do Telegram', 'termo.yml': 'Termômetro',
          'sinais.yml': 'Sinais da manhã', 'primeira-tela.yml': 'Teste da primeira tela', 'instagram.yml': 'Instagram', 'antes.yml': 'Antes do dado', 'coletor-cvm.yml': 'Coletor CVM',
          'semanal.yml': 'Resumo semanal', 'carrossel.yml': 'Carrossel da semana', 'posts-semana.yml': 'Posts da semana', 'search-console.yml': 'Relatório do Google', 'teste-menu.yml': 'Teste do menu', 'resumo-site.yml': 'Resumo semanal do site', 'plano-push.yml': 'Lembrete do Plano do Dia (8h45)'}

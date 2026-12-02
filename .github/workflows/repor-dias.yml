@@ -1,0 +1,30 @@
+# Reposição automática de fechamento perdido (data/dias e registro interno do termômetro). Não envia nada a Telegram ou Discord.
+name: Repor dias
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fechamento
+  cancel-in-progress: false
+
+jobs:
+  repor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Histórico recente (main e ao-vivo)
+        run: git fetch -q --shallow-since="9 days ago" origin main ao-vivo:refs/remotes/origin/ao-vivo
+      - name: Repor
+        run: python3 coletor/repor_dias.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/dias data/placar-termometro.json
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "repor-dias: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
