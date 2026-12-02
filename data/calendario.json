@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-02T07:50:00-03:00",
+  "atualizado_em": "2026-12-02T12:45:00-03:00",
   "eventos": [
     {
       "data": "2026-12-02",
@@ -9,7 +9,7 @@
       "importancia": 3,
       "anterior": "+0,5% (2º tri, ante 1º tri)",
       "consenso": "−0,2% (ante 2º tri)",
-      "resultado": null,
+      "resultado": "−0,4% (ante 2º tri; 2º tri revisado para +0,3%)",
       "impacto": {
         "di": "volatil",
         "wdo": "volatil",
@@ -17,7 +17,10 @@
       },
       "nota": "Mediana de 63 projeções em −0,2% (faixa de −0,07% a −0,3%), segundo a TV Sim; seria a primeira queda desde 2021. Ritmo da atividade pesa na leitura do Copom de 9/12 e nos vértices do DI.",
       "tipo": "pib-brasil",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "PIB mais fraco que o esperado costuma reforçar apostas de cortes de juros, pressionando para baixo as taxas do DI; no WIN e no WDO a reação tende a ser mista, entre alívio nos juros e cautela com a atividade."
+      }
     },
     {
       "data": "2026-12-02",
@@ -27,7 +30,7 @@
       "importancia": 1,
       "anterior": "86 mil",
       "consenso": "80 mil",
-      "resultado": null,
+      "resultado": "76 mil (out revisado para 67 mil)",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
