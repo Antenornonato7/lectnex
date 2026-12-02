@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T17:20-03:00",
+  "atualizado_em": "2026-12-02T17:23-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     173115.0
+     173103.0
     ]
    ]
   },
@@ -748,11 +748,15 @@
     ],
     [
      "17:15",
-     5.5821
+     5.5816
     ],
     [
-     "17:17",
+     "17:20",
      5.5826
+    ],
+    [
+     "17:23",
+     5.5831
     ]
    ]
   },
@@ -1237,6 +1241,19 @@
     ],
     "ibov30": -0.02,
     "dolar30": -0.01
+   },
+   {
+    "hora": "17:18",
+    "titulo": "Why the Nasdaq's win streak is at risk — plus, a nice update from the Modelo brewer",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/02/why-the-nasdaqs-win-streak-is-risk-plus-a-nice-update-from-the-modelo-brewer.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1953,6 +1970,17 @@
    "tickers": [
     "MGLU3"
    ]
+  },
+  {
+   "titulo": "Why the Nasdaq's win streak is at risk — plus, a nice update from the Modelo brewer",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/02/why-the-nasdaqs-win-streak-is-risk-plus-a-nice-update-from-the-modelo-brewer.html",
+   "publicado": "2026-12-02T17:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1982,7 +2010,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T17:20-03:00",
+ "atualizado_em": "2026-12-02T17:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1992,10 +2020,22 @@
   "Estadão",
   "Exame",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Why the Nasdaq's win streak is at risk — plus, a nice update from the Modelo brewer",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/02/why-the-nasdaqs-win-streak-is-risk-plus-a-nice-update-from-the-modelo-brewer.html",
+   "publicado": "2026-12-02T17:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
    "fonte": "CNBC",
