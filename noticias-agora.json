@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T17:40-03:00",
+  "atualizado_em": "2026-12-02T17:43-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     172925.0
+     172905.0
     ]
    ]
   },
@@ -768,7 +768,11 @@
     ],
     [
      "17:40",
-     5.5871
+     5.5881
+    ],
+    [
+     "17:43",
+     5.5891
     ]
    ]
   },
@@ -1265,7 +1269,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.13
    },
    {
     "hora": "17:22",
@@ -1300,6 +1304,19 @@
     "fonte": "Agência Brasil",
     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-dividira-com-trabuco-decisoes-sobre-nova-pec-fiscal",
     "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:38",
+    "titulo": "PIB abaixo do esperado vira munição do PT contra ajuste fiscal, e partido apresenta proposta paralela",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-abaixo-do-esperado-vira-municao-do-pt-contra-ajuste-fiscal-e-partido-apresenta-proposta-paralela.shtml",
+    "impacto": "alto",
     "ativos": [
      "DI"
     ],
@@ -2067,6 +2084,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "PIB abaixo do esperado vira munição do PT contra ajuste fiscal, e partido apresenta proposta paralela",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-abaixo-do-esperado-vira-municao-do-pt-contra-ajuste-fiscal-e-partido-apresenta-proposta-paralela.shtml",
+   "publicado": "2026-12-02T17:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2096,7 +2124,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T17:40-03:00",
+ "atualizado_em": "2026-12-02T17:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2110,6 +2138,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "PIB abaixo do esperado vira munição do PT contra ajuste fiscal, e partido apresenta proposta paralela",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-abaixo-do-esperado-vira-municao-do-pt-contra-ajuste-fiscal-e-partido-apresenta-proposta-paralela.shtml",
+   "publicado": "2026-12-02T17:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar fecha perto da estabilidade, a R$ 5,5873, após PIB fraco e intervenções do BC",
    "fonte": "Money Times",
