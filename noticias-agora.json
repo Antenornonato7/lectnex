@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:15-03:00",
+  "atualizado_em": "2026-12-02T12:18-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -103,7 +103,11 @@
     ],
     [
      "12:00",
-     173473.0
+     173647.0
+    ],
+    [
+     "12:03",
+     173754.0
     ]
    ]
   },
@@ -268,7 +272,11 @@
     ],
     [
      "12:15",
-     5.5896
+     5.5899
+    ],
+    [
+     "12:18",
+     5.5902
     ]
    ]
   },
@@ -1100,7 +1108,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:15-03:00",
+ "atualizado_em": "2026-12-02T12:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1245,27 +1253,19 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
-   "publicado": "2026-12-02T10:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
+   "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
    "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
-   "publicado": "2026-12-02T10:16-03:00",
-   "impacto": "alto",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
+   "publicado": "2026-12-02T10:04-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "DI"
+    "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "BBAS3",
+    "BRAD3",
+    "CMIN3"
+   ]
   },
   {
    "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
@@ -1275,6 +1275,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
+   "publicado": "2026-12-02T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
