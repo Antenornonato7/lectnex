@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T14:20-03:00",
+  "atualizado_em": "2026-12-02T14:23-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -204,6 +204,10 @@
     [
      "14:05",
      173725.0
+    ],
+    [
+     "14:08",
+     173720.0
     ]
    ]
   },
@@ -468,7 +472,11 @@
     ],
     [
      "14:20",
-     5.5911
+     5.5906
+    ],
+    [
+     "14:23",
+     5.5916
     ]
    ]
   },
@@ -879,7 +887,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": -0.18,
     "dolar30": 0.17
    }
   ]
@@ -1564,7 +1572,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T14:20-03:00",
+ "atualizado_em": "2026-12-02T14:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1572,9 +1580,9 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "InfoMoney",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1652,17 +1660,6 @@
    "tickers": []
   },
   {
-   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-   "publicado": "2026-12-02T12:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
@@ -1705,6 +1702,19 @@
    "publicado": "2026-12-02T12:22-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai pressionado por bancos, e dólar sobe após 1ª queda do PIB desde 2021",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9PSG00QUF6V2M1d2lzc1dhSC1IWk96WERLczhvSEZqVGVfclJvQmY1bnQwN3U1WHFlSy1OeWctWUlmWllzcTNFSWREWGZVTDk3UjBnUDhJNDBWMzVXR2RSU0tja0llY0xzMVVJ?oc=5",
+   "publicado": "2026-12-02T12:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
