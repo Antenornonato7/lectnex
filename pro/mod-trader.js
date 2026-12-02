@@ -118,7 +118,7 @@
             </div>
             <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
                 <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
-                <label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div><div id="td-nota-res"></div></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -381,9 +381,11 @@
     /* ---------- importação das notas de corretagem (pro/importar.js lê o PDF) ---------- */
     function ligarNota(ctx) {
         const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
-        inp.onchange = async () => {
-            const sel = [...(inp.files || [])]; if (!sel.length) return; inp.value = '';
+        inp.onchange = () => { const sel = [...(inp.files || [])]; inp.value = ''; tentou = false; if (sel.length) processar(sel); };
+        const bg = $('td-gmail'); if (bg) bg.onclick = () => buscarGmail(ctx, box, processar);
+        async function processar(sel) {
             box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
+            const protegidas = [];
             const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [], fs = [], vistas = new Map();
             for (const f of sel) {   // .zip: abre no aparelho e lê cada PDF de dentro
                 if (!/\.zip$/i.test(f.name) && f.type !== 'application/zip' && f.type !== 'application/x-zip-compressed') { fs.push(f); continue; }
@@ -399,8 +401,10 @@
                         if (vistas.has(ass)) { avisos.push(`${f.name}: mesma nota de ${ctx.dBR(r.data)} já está em ${vistas.get(ass)}; não conta duas vezes`); continue; }
                         vistas.set(ass, f.name); notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
                     confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); } }
-                catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
+                catch (e) { if (e && e.senha) protegidas.push(f); else avisos.push(`${f.name}: ${e.message || e}`); }
             }
+            if (protegidas.length && !L.length && !notasLidas.length) { pedirSenha(protegidas, sel); return; }
+            if (protegidas.length) avisos.push(`${protegidas.length} nota(s) com senha ficaram de fora: escolha só elas de novo para digitar a senha`);
             // já lançada? mesmo dia, contrato, contratos, entrada e saída
             const igual = (a, b) => a.data === b.data && String(a.ativo).toUpperCase() === String(b.ativo).toUpperCase() && +a.contratos === +b.contratos && +a.entrada === +b.entrada && +a.saida === +b.saida;
             L.forEach(t => { t.rep = T.some(x => igual(x, t)); t.c = calc(t); });
@@ -433,7 +437,68 @@
                 await trades(ctx, true); ctx.cache.diarioMes = regs[regs.length - 1].data.slice(0, 7); await ctx.render();
                 setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${regs.length} operação(ões) importada(s) da nota de corretagem.</div>`; }, 50);
             };
+        }
+        let tentou = false;
+        function pedirSenha(protegidas, sel) {
+            box.innerHTML = `<div class="note" style="margin-top:10px"><b>${protegidas.length} nota(s) protegida(s) por senha.</b>${tentou ? ' <span class="neg">A senha digitada não abriu a nota; confira.</span>' : ''}
+                <div class="small muted" style="margin:4px 0 8px">Muitas corretoras usam os primeiros dígitos do CPF. A senha fica só nesta aba (some ao fechar) e não é gravada nem enviada.</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="tn-senha" type="password" autocomplete="off" inputmode="numeric" placeholder="senha da nota" style="max-width:200px"><button class="btn btn-gold" id="tn-senha-ok" type="button">Abrir notas</button></div></div>`;
+            const ir = () => { tentou = true; window.LXImport.definirSenhaPdf($('tn-senha').value); processar(sel); };
+            $('tn-senha-ok').onclick = ir; $('tn-senha').onkeydown = e => { if (e.key === 'Enter') ir(); }; $('tn-senha').focus();
+        }
+    }
+    /* ---------- notas direto do Gmail: login do Google na própria página (só leitura), tudo lido no aparelho ---------- */
+    let gisCarregado = null, tokenGmail = null;
+    function carregarGis() {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
+        return gisCarregado = gisCarregado || new Promise((ok, falha) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = ok; sc.onerror = () => { gisCarregado = null; falha(new Error('não consegui carregar o login do Google')); }; document.head.appendChild(sc); });
+    }
+    function pedirTokenGmail(clientId) {
+        if (tokenGmail && tokenGmail.expira > Date.now() + 60e3) return Promise.resolve(tokenGmail.v);
+        return new Promise((ok, falha) => {
+            const tc = window.google.accounts.oauth2.initTokenClient({ client_id: clientId, scope: 'https://www.googleapis.com/auth/gmail.readonly',
+                callback: r => { if (r && r.access_token) { tokenGmail = { v: r.access_token, expira: Date.now() + (Number(r.expires_in) || 3600) * 1000 }; ok(r.access_token); } else falha(new Error(r && r.error_description || 'login do Google cancelado')); },
+                error_callback: e => falha(new Error(e && e.type === 'popup_closed' ? 'janela do Google fechada antes de terminar' : 'login do Google não concluído')) });
+            tc.requestAccessToken({ prompt: '' });
+        });
+    }
+    const b64url = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+    async function buscarGmail(ctx, box, processar) {
+        const cid = (window.LX_PRO_CONFIG || {}).googleClientId;
+        if (!cid) { box.innerHTML = `<div class="note" style="margin-top:10px"><b>Falta ligar o Gmail.</b> <span class="small">É uma configuração de uma vez no Google (cerca de 5 minutos). Me peça no chat "como ligo o Gmail das notas" que eu te guio passo a passo.</span></div>`; return; }
+        const P = ctx.PREFS, filtro = P.gmailNotas || {}, dias = filtro.dias || 40;
+        box.innerHTML = `<div class="panel" style="margin-top:10px;padding:10px"><div class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+            <label>Remetente da corretora (opcional)<input id="gm-de" type="text" value="${ctx.esc(filtro.de || '')}" placeholder="ex.: santander.com.br" style="display:block;min-width:200px"></label>
+            <label>Últimos<select id="gm-dias" style="display:block">${[10, 40, 90].map(d => `<option value="${d}" ${d === dias ? 'selected' : ''}>${d} dias</option>`).join('')}</select></label>
+            <button class="btn btn-gold" id="gm-ir" type="button">Buscar notas</button></div>
+            <p class="small muted" style="margin:6px 0 0">O Google pede permissão só de leitura. O PRO procura e-mails com PDF de nota de corretagem e lê tudo neste aparelho: nada do seu e-mail vai para o servidor do Lectnex.</p></div>`;
+        $id('gm-ir').onclick = async () => {
+            const de = $id('gm-de').value.trim(), d = +$id('gm-dias').value;
+            P.gmailNotas = { de, dias: d }; ctx.salvarPrefs();
+            box.innerHTML = '<p class="small muted">Abrindo o login do Google…</p>';
+            try {
+                await carregarGis(); const tk = await pedirTokenGmail(cid);
+                const api = (u) => fetch('https://gmail.googleapis.com/gmail/v1/users/me/' + u, { headers: { Authorization: 'Bearer ' + tk } }).then(async r => { if (!r.ok) throw new Error(`Gmail respondeu ${r.status}`); return r.json(); });
+                const q = `has:attachment filename:pdf newer_than:${d}d ${de ? `from:${de}` : '(nota OR corretagem OR negociação OR "nota de negociacao")'}`;
+                box.innerHTML = '<p class="small muted">Procurando notas no Gmail…</p>';
+                const lista = (await api('messages?maxResults=60&q=' + encodeURIComponent(q))).messages || [];
+                if (!lista.length) { box.innerHTML = `<div class="note" style="margin-top:10px">Nenhum e-mail com PDF de nota nos últimos ${d} dias${de ? ` de ${ctx.esc(de)}` : ''}. Tente sem o remetente ou com mais dias.</div>`; return; }
+                const arqs = [];
+                for (const m of lista) {
+                    const msg = await api('messages/' + m.id + '?format=full');
+                    const quando = new Date(Number(msg.internalDate)).toLocaleDateString('sv-SE');
+                    const partes = []; (function anda(p) { if (!p) return; if (p.filename && /\.(pdf|zip)$/i.test(p.filename) && p.body && p.body.attachmentId) partes.push(p); (p.parts || []).forEach(anda); })(msg.payload);
+                    for (const p of partes) {
+                        box.innerHTML = `<p class="small muted">Baixando anexos… ${arqs.length + 1}</p>`;
+                        const a = await api(`messages/${m.id}/attachments/${p.body.attachmentId}`);
+                        arqs.push(new File([b64url(a.data)], `${quando} ${p.filename}`, { type: /zip$/i.test(p.filename) ? 'application/zip' : 'application/pdf' }));
+                    }
+                }
+                if (!arqs.length) { box.innerHTML = '<div class="note" style="margin-top:10px">Os e-mails encontrados não têm PDF anexado.</div>'; return; }
+                processar(arqs);
+            } catch (e) { box.innerHTML = `<div class="alert" style="margin-top:10px">${ctx.esc(e.message || e)}</div>`; }
         };
+        function $id(i) { return document.getElementById(i); }
     }
     window.LXPRO_TRADER = { trades, metricas, risco, calc, ATIVOS };
 })();
