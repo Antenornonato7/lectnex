@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T13:03-03:00",
+  "atualizado_em": "2026-12-02T13:06-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -139,11 +139,15 @@
     ],
     [
      "12:45",
-     174134.0
+     173989.0
     ],
     [
-     "12:48",
-     174114.0
+     "12:50",
+     174010.0
+    ],
+    [
+     "12:51",
+     174008.0
     ]
    ]
   },
@@ -344,10 +348,14 @@
     ],
     [
      "13:00",
-     5.5839
+     5.5777
     ],
     [
-     "13:03",
+     "13:05",
+     5.5791
+    ],
+    [
+     "13:06",
      5.5791
     ]
    ]
@@ -644,7 +652,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.07,
+    "ibov30": -0.13,
     "dolar30": -0.12
    },
    {
@@ -1282,7 +1290,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T13:03-03:00",
+ "atualizado_em": "2026-12-02T13:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1441,6 +1449,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
+   "publicado": "2026-12-02T11:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
@@ -1460,18 +1480,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
-   "publicado": "2026-12-02T10:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
