@@ -156,7 +156,7 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta.",
+   "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta. Consenso e anterior segundo a Univest.",
    "tipo": "adp",
    "anterior": "86 mil",
    "consenso": "80 mil"
@@ -200,8 +200,9 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Projeções divergem entre 54,0 e 54,6.",
-   "tipo": "ism-servicos"
+   "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a Univest.",
+   "tipo": "ism-servicos",
+   "consenso": "54,6"
   },
   {
    "data": "2026-12-04",
@@ -216,7 +217,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado espera alta de juros. Consenso FactSet; emprego forte tende a fortalecer o dólar global.",
+   "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado precifica quase toda uma alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); emprego forte tende a fortalecer o dólar global.",
    "tipo": "payroll"
   },
   {
@@ -248,6 +249,20 @@
    },
    "nota": "Pressão salarial pesa nas apostas para o Fed. Consenso segundo a Newsquawk.",
    "tipo": "salario-eua"
+  },
+  {
+   "data": "2026-12-04",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "Confiança do consumidor da Univ. de Michigan — preliminar (dez)",
+   "importancia": 1,
+   "anterior": "51,5",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed.",
+   "tipo": "umich-confianca"
   },
   {
    "data": "2026-12-04",
