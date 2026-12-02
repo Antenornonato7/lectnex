@@ -125,11 +125,17 @@
         return { formato: null, linhas: [] };
     }
     /* ---------- notas de operação de renda fixa em PDF (ex.: nota de aplicação/resgate de CDB do C6) ---------- */
-    let pdfjs = null;
+    let pdfjs = null, senhaPdf = '';   // senha só na memória desta aba; nunca é gravada nem enviada
     // linhas do PDF com a posição de cada pedaço de texto: [{ itens: [[x, largura, texto]], texto }]
     async function linhasPdf(buf, maxPag = 5) {
         if (!pdfjs) { pdfjs = await import('./vendor/pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; }
-        const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, linhas = [];
+        let doc;
+        try { doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, password: senhaPdf || undefined }).promise; }
+        catch (e) {   // nota protegida (muitas corretoras usam parte do CPF): quem chama pede a senha e tenta de novo
+            if (e && e.name === 'PasswordException') { const x = new Error(senhaPdf ? 'senha da nota não confere' : 'nota protegida por senha'); x.senha = true; throw x; }
+            throw e;
+        }
+        const linhas = [];
         for (let n = 1; n <= Math.min(doc.numPages, maxPag); n++) {
             const pg = await doc.getPage(n), tc = await pg.getTextContent(), porY = new Map();
             tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; if (!porY.has(y)) porY.set(y, []); porY.get(y).push([it.transform[4], it.width || it.str.length * 4, it.str.trim()]); });
@@ -172,6 +178,8 @@
     const MULT = { WIN: 0.2, IND: 1, WDO: 10, DOL: 50, BIT: 0.1, WSP: 2.5, ISP: 50 };
     // valor da coluna embaixo de um rótulo (notas em que o rótulo e o valor ficam em linhas separadas)
     function valorAbaixo(linhas, re) {
+        // nota com várias folhas: o resumo só vem preenchido na última, então vale a ÚLTIMA ocorrência do rótulo
+        let achado = null;
         for (let i = 0; i < linhas.length - 1; i++) {
             const it = linhas[i].itens.find(x => re.test(x[2].toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))); if (!it) continue;
             const cx = it[0] + it[1] / 2, ehNum = x => /^-?[\d.]+,\d{2}$/.test(x[2]);
@@ -180,10 +188,11 @@
                 const nums = prox.itens.filter(ehNum); if (!nums.length) continue;
                 const v = nums.length === rotulos.length ? nums[pos][2]   // uma coluna por rótulo: casa pela ordem
                     : nums.map(x => [Math.abs(x[0] + x[1] / 2 - cx), x[2]]).sort((a, b) => a[0] - b[0])[0][1];
-                return Number(v.replace(/\./g, '').replace(',', '.'));
+                achado = Number(v.replace(/\./g, '').replace(',', '.'));
+                break;
             }
         }
-        return null;
+        return achado;
     }
     function lerNotaBMF(txt, linhas) {
         const T = txt.replace(/\u00a0/g, ' '), up = T.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -276,5 +285,6 @@
         const M = u[0] === 0x50 && u[1] === 0x4b ? await lerXlsx(buf) : lerCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 2000))) ? 'windows-1252' : 'utf-8').decode(buf));
         return mapear(M);
     }
-    window.LXImport = { lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, lerNotasCorretagem, abrirZip, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
+    const definirSenhaPdf = v => { senhaPdf = String(v || ''); };
+    window.LXImport = { definirSenhaPdf, lerArquivo, lerNota, lerNotaBMF, lerNotaCorretagem, lerNotasCorretagem, abrirZip, mapear, lerCsv, lerXlsx, codigoDe, numBR, dataISO };
 })();
