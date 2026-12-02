@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:50-03:00",
+  "atualizado_em": "2026-12-02T12:53-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -131,7 +131,11 @@
     ],
     [
      "12:35",
-     174001.0
+     173948.0
+    ],
+    [
+     "12:38",
+     173949.0
     ]
    ]
   },
@@ -324,7 +328,11 @@
     ],
     [
      "12:50",
-     5.5891
+     5.5881
+    ],
+    [
+     "12:53",
+     5.5876
     ]
    ]
   },
@@ -607,7 +615,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.04,
+    "ibov30": -0.07,
     "dolar30": 0.22
    },
    {
@@ -621,7 +629,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.06
    },
    {
     "hora": "12:27",
@@ -635,7 +643,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
    },
    {
     "hora": "12:30",
@@ -1258,12 +1266,13 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:50-03:00",
+ "atualizado_em": "2026-12-02T12:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1271,6 +1280,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-best-lessons-advice-wisdom.html",
+   "publicado": "2026-12-02T12:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
    "fonte": "Folha",
@@ -1344,10 +1365,10 @@
    "tickers": []
   },
   {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T11:53-03:00",
+   "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUFdzOVI0NGxfY0JuTm5kY1FqRUNBVUVMYzh6WTB3bHJSQnFBX1FPNnJZZi1NcUVvNmFXRzRmdUpUeTFmbTFXMThWTnRWZVZIUk9fWmZSTGVIOHVrWFF5ZE54a3ZyZUNkOFdNMlgzMWwwcV9kV3ZadmR2UVBqUmtjX0o3V1EwMWEzM05rVk5WdmFnQWVCTGV5eXJHUTgyaFZqWjJVUXpOVVZoclhWS09DNnVENl90Vi1l?oc=5",
+   "publicado": "2026-12-02T12:14-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1356,10 +1377,23 @@
    "tickers": []
   },
   {
-   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+   "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
+   "publicado": "2026-12-02T12:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
-   "publicado": "2026-12-02T11:40-03:00",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+   "publicado": "2026-12-02T11:53-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1386,18 +1420,6 @@
    "publicado": "2026-12-02T11:27-03:00",
    "impacto": "medio",
    "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Warren Buffett: 3 investing lessons I learned from covering the 'Oracle of Omaha'",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/02/warren-buffett-dead-investing-lessons.html",
-   "publicado": "2026-12-02T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
@@ -1449,17 +1471,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
-   "publicado": "2026-12-02T09:59-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
