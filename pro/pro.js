@@ -191,11 +191,11 @@
     const pub = n => fetch(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     let PUB = {};
     async function carregarPublicos() {
-        const [cot, sin, cal, amp, ins, curva, idx, fiip] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos'].map(pub));
+        const [cot, sin, cal, amp, ins, curva, idx, fiip, status] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos', 'status'].map(pub));
         let dia = null;
         const ult = idx && (idx.dias || []).slice(-1)[0];
         if (ult) dia = await pub('dias/' + (ult.data || ult));
-        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip };
+        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip, status };
         frescor();
     }
     function fontes() {
@@ -629,7 +629,7 @@
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
                 <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
-            <div id="vs-resumo"></div>${irpfCardHTML()}${paradasHTML()}
+            <div id="vs-resumo"></div>${dadoParadoHTML()}${irpfCardHTML()}${paradasHTML()}
             <div class="mesa">
                 <section class="panel m8">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
@@ -1060,6 +1060,21 @@
         const be = $('vs-bench'); if (be) be.innerHTML = B.map(([n, v, c], i) => `<div><span style="${i ? 'color:var(--muted)' : 'font-weight:600'}">${n}</span><span class="barra"><em style="left:${v < 0 ? (50 - Math.abs(v) / bm * 50).toFixed(1) : 0}%;width:${(Math.abs(v) / bm * (B.some(b => b[1] < 0) ? 50 : 100)).toFixed(1)}%;background:${c};${B.some(b => b[1] < 0) && v >= 0 ? 'left:50%' : ''}"></em></span><span class="num r ${cls(v)}">${pct(v * 100)}</span></div>`).join('');
     }
     /* ---------- cotação parada: ativo de bolsa (B3 ou EUA) sem preço, ou com preço de mais de 1 dia útil atrás ---------- */
+    /* ---------- alarme de dado parado: lê o status.json do monitor (de hora em hora) e avisa aqui, não no Telegram ---------- */
+    function dadoParadoHTML() {
+        const st = PUB.status; if (!st) return '';
+        const idade = st.atualizado_em ? (Date.now() - Date.parse(st.atualizado_em)) / 36e5 : 99, L = [];
+        if (idade > 6) L.push(['Monitor do site', `sem verificar há ${Math.floor(idade)} h`]);
+        else {
+            Object.entries(st.dados || {}).forEach(([k, [ok, det]]) => { if (ok === false) L.push([k, det]); });
+            Object.entries(st.agora || {}).forEach(([k, [ok, det]]) => { if (ok === false) L.push([k, det]); });
+        }
+        if (!L.length) return '';
+        const dica = { 'Fechamento do dia': 'sem ele não sai o gráfico do dia para aprovar no Telegram', 'Ibovespa': 'o fechamento só roda com o Ibovespa do dia', 'Monitor do site': 'o robô que confere o site parou de rodar' };
+        return `<div class="note" style="margin-bottom:14px;border-color:rgba(229,72,77,.55)"><b>⚠️ Dado parado no site</b> <span class="muted small">(conferido às ${esc(new Date(st.atualizado_em).toLocaleTimeString('pt-BR', { ...BRT, hour: '2-digit', minute: '2-digit' }))})</span>
+            <ul style="margin:6px 0 0 18px;padding:0">${L.map(([k, d]) => `<li><b>${esc(k)}</b>: ${esc(d)}${dica[k] ? ` <span class="muted small">· ${esc(dica[k])}</span>` : ''}</li>`).join('')}</ul>
+            <div class="small muted" style="margin-top:6px">Me avise no chat que eu conserto.</div></div>`;
+    }
     function paradasHTML() {
         const agora = Date.now(), L = [];
         const ms = q => q == null ? null : typeof q === 'number' ? (q < 1e12 ? q * 1000 : q) : Date.parse(q);
