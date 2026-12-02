@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:18-03:00",
+  "atualizado_em": "2026-12-02T12:20-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -103,11 +103,11 @@
     ],
     [
      "12:00",
-     173647.0
+     173912.0
     ],
     [
-     "12:03",
-     173754.0
+     "12:05",
+     173800.0
     ]
    ]
   },
@@ -272,11 +272,11 @@
     ],
     [
      "12:15",
-     5.5899
+     5.5936
     ],
     [
-     "12:18",
-     5.5902
+     "12:20",
+     5.5926
     ]
    ]
   },
@@ -1108,7 +1108,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:18-03:00",
+ "atualizado_em": "2026-12-02T12:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1122,6 +1122,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Servidores com chips restritos da Nvidia são encontrados em empresas ligadas a Alice Huang na China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/servidores-com-chips-restritos-da-nvidia-sao-encontrados-em-empresas-ligadas-a-alice-huang-na-china.shtml",
+   "publicado": "2026-12-02T12:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "China amplia compras do agro brasileiro e quer mais diálogo, diz embaixador",
    "fonte": "CNN Brasil",
@@ -1275,17 +1287,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
-   "publicado": "2026-12-02T09:59-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
