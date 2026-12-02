@@ -366,9 +366,55 @@
      "acerto": true
     }
    }
+  },
+  {
+   "data": "2026-11-30",
+   "win": {
+    "leitura": "neutro",
+    "var_pct": 1.01,
+    "acerto": false,
+    "faixa": 0.7,
+    "sinal": {
+     "leitura": "bearish",
+     "acerto": false
+    }
+   },
+   "wdo": {
+    "leitura": "bullish",
+    "var_pct": 0.25,
+    "acerto": true,
+    "faixa": 0.4,
+    "sinal": {
+     "leitura": "neutro",
+     "acerto": true
+    }
+   }
+  },
+  {
+   "data": "2026-12-01",
+   "win": {
+    "leitura": "bullish",
+    "var_pct": -2.08,
+    "acerto": false,
+    "faixa": 0.7,
+    "sinal": {
+     "leitura": "neutro",
+     "acerto": false
+    }
+   },
+   "wdo": {
+    "leitura": "bearish",
+    "var_pct": 0.44,
+    "acerto": false,
+    "faixa": 0.4,
+    "sinal": {
+     "leitura": "bearish",
+     "acerto": false
+    }
+   }
   }
  ],
- "atualizado_em": "2026-11-27T19:10:26-03:00",
+ "atualizado_em": "2026-12-01T23:38:08-03:00",
  "faixas": [
   {
    "desde": "2026-11-03",
