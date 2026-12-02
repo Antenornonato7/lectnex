@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T13:08-03:00",
+  "atualizado_em": "2026-12-02T13:38-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     174074.0
+     174091.0
     ],
     [
-     "12:53",
-     174081.0
+     "12:55",
+     173914.0
+    ],
+    [
+     "13:00",
+     173963.0
+    ],
+    [
+     "13:05",
+     174089.0
+    ],
+    [
+     "13:10",
+     173985.0
+    ],
+    [
+     "13:15",
+     173892.0
+    ],
+    [
+     "13:20",
+     173924.0
+    ],
+    [
+     "13:23",
+     173865.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.5776
+     5.5786
     ],
     [
-     "13:08",
-     5.5776
+     "13:10",
+     5.5812
+    ],
+    [
+     "13:15",
+     5.5842
+    ],
+    [
+     "13:20",
+     5.584
+    ],
+    [
+     "13:25",
+     5.5786
+    ],
+    [
+     "13:30",
+     5.5831
+    ],
+    [
+     "13:35",
+     5.5835
+    ],
+    [
+     "13:38",
+     5.5852
     ]
    ]
   },
@@ -628,6 +676,21 @@
     "dolar30": -0.36
    },
    {
+    "hora": "11:51",
+    "titulo": "Wall Street tem direção mista com dados de emprego e Fed no radar; Nasdaq cai quase 1% puxado por Nvidia",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GcEhGczJ3bHU2TlprSTNEVlpOdTEtWVRLT1U2TFlrMGljQjhxUDF5eWtrcm4tb29lYk5YZ0FLRnF5aU9DVFZQY0duamdFbFUyZ3JKNTZsUmNaa192eUlSSVRqMkwxMVFBZnpob1JfNldIZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.53,
+    "dolar30": -0.08
+   },
+   {
     "hora": "12:09",
     "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
     "fonte": "CNN Brasil",
@@ -643,6 +706,20 @@
     "dolar30": 0.22
    },
    {
+    "hora": "12:17",
+    "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ1ZzemRXNXQ0MjZtanJuQy1IX1lFazhmZDV4dGlPa2RtdlBEd0RTRGZBWC1WVVlDQTZrSUtXRjhOcFdhNzN3bmgzQ3dLWl96cWNJOWJZRUxwNEJXcnpLclBvblVnUXRoeTZBX0pDZnB0bU9PdS1OX3FYbHNuLUhCdTlnT1JITWJvbkpKQVoxTHB0VDA1NWhnZ1VmaG9Nb3dtZ0Q2YzU1ZFgtX015TmF2V2UwTGFpRDVKLXFVaVVUZW9sOVVtR2VOczJ4aUpkOTlQZ0lScWlsNlBKSXJhY2Z6NEFxanEyTnh3?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.03,
+    "dolar30": -0.1
+   },
+   {
     "hora": "12:22",
     "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
     "fonte": "Estadão",
@@ -652,7 +729,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.09,
+    "ibov30": -0.08,
+    "dolar30": -0.12
+   },
+   {
+    "hora": "12:23",
+    "titulo": "Trabuco terá de evitar uma estagflação? BTG prevê economia quase parada, inflação acima de 6% e juros altos em 2027",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOLUVsRXNnN2xCbnRiVGhwTFBsRl9URmhwaGxSMjZYSkR0U1JjbE1yU1hrV1FHaWxKRmMyNS1FY3BIdzBDLVBRR005TTNyMW9DeF9uR1dDa0dmc011d3N1c1l5LW0zRnRkX29SaDdJOWFnMzVPRTNiTGhwZ1Vhbm8xd2tRUzZ2anN3Zm5Nc3pUYlF2TE5SV1NzUktLVW5EWmtJSEFPaTNhYVloX2Y2Z0NPcjcyRVlsSlVfUF9JT0JfRmhNZVdBdnlqZHh5TzBmS3hiWWhPMWl3Tm0xMWZRV3ptTkpB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [
+     "BPAC11"
+    ],
+    "ibov30": -0.08,
     "dolar30": -0.12
    },
    {
@@ -666,7 +758,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.02,
+    "ibov30": -0.12,
     "dolar30": -0.12
    },
    {
@@ -680,7 +772,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.05,
     "dolar30": -0.17
    },
    {
@@ -693,6 +785,21 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": -0.1,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "13:26",
+    "titulo": "Petrobras considera queda de ações como temporária e espera retorno dos investidores",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWEZLdGh2Q2JFeHozc2FpNXh1cmNDVE5BeXo0YTRLNE43b2hvWlo3V21qWTBjQVNxb0RXMWUzeEoxMWVMOVFXc2xlOG5iUVUtWFNSQ1ZRNXVkTEtlczdvVFVwT3NsQ251VUxfX1Q5dkZSZERBV1dfdjZoT1MwaVpjbmt0amp3NmkxS2wwZGFvZ0hBVFhoM21pMThINHp0NW9UMm5nYUd3c1U2dHVnRG96em9LVHlrdElERW41QmFFQU3SAcYBQVVfeXFMT1VSZFVHRnByMVF2VnNEbDJoM3NYQ0ducUR4X1ItZmRvTUUtMlVGalJhUm4xVl8wMEJvbjhOR3NJbkROZUh4VndMWXZFclkteDBXTlBmNlFhbW1wZm01Q3VmWGdnNTZhOE42YTlydkEyS3UzdHp2THlpN0JQenM0eXFjNm40YmVvOVFDdFRFNk9hVzI3VThINXJvMHFCMUJoQTA4R0s5YjlCbGQycF9nVEI3LU9qZ0dXdTk2X0Z5dFhFRzByNlpB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -1228,6 +1335,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street tem direção mista com dados de emprego e Fed no radar; Nasdaq cai quase 1% puxado por Nvidia",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GcEhGczJ3bHU2TlprSTNEVlpOdTEtWVRLT1U2TFlrMGljQjhxUDF5eWtrcm4tb29lYk5YZ0FLRnF5aU9DVFZQY0duamdFbFUyZ3JKNTZsUmNaa192eUlSSVRqMkwxMVFBZnpob1JfNldIZw?oc=5",
+   "publicado": "2026-12-02T11:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
@@ -1241,6 +1361,18 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ1ZzemRXNXQ0MjZtanJuQy1IX1lFazhmZDV4dGlPa2RtdlBEd0RTRGZBWC1WVVlDQTZrSUtXRjhOcFdhNzN3bmgzQ3dLWl96cWNJOWJZRUxwNEJXcnpLclBvblVnUXRoeTZBX0pDZnB0bU9PdS1OX3FYbHNuLUhCdTlnT1JITWJvbkpKQVoxTHB0VDA1NWhnZ1VmaG9Nb3dtZ0Q2YzU1ZFgtX015TmF2V2UwTGFpRDVKLXFVaVVUZW9sOVVtR2VOczJ4aUpkOTlQZ0lScWlsNlBKSXJhY2Z6NEFxanEyTnh3?oc=5",
+   "publicado": "2026-12-02T12:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/paulo-pimenta-lider-governo-segunda-etapa-ajuste-fiscal/",
@@ -1250,6 +1382,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trabuco terá de evitar uma estagflação? BTG prevê economia quase parada, inflação acima de 6% e juros altos em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOLUVsRXNnN2xCbnRiVGhwTFBsRl9URmhwaGxSMjZYSkR0U1JjbE1yU1hrV1FHaWxKRmMyNS1FY3BIdzBDLVBRR005TTNyMW9DeF9uR1dDa0dmc011d3N1c1l5LW0zRnRkX29SaDdJOWFnMzVPRTNiTGhwZ1Vhbm8xd2tRUzZ2anN3Zm5Nc3pUYlF2TE5SV1NzUktLVW5EWmtJSEFPaTNhYVloX2Y2Z0NPcjcyRVlsSlVfUF9JT0JfRmhNZVdBdnlqZHh5TzBmS3hiWWhPMWl3Tm0xMWZRV3ptTkpB?oc=5",
+   "publicado": "2026-12-02T12:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   },
   {
    "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
@@ -1285,6 +1430,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Petrobras considera queda de ações como temporária e espera retorno dos investidores",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWEZLdGh2Q2JFeHozc2FpNXh1cmNDVE5BeXo0YTRLNE43b2hvWlo3V21qWTBjQVNxb0RXMWUzeEoxMWVMOVFXc2xlOG5iUVUtWFNSQ1ZRNXVkTEtlczdvVFVwT3NsQ251VUxfX1Q5dkZSZERBV1dfdjZoT1MwaVpjbmt0amp3NmkxS2wwZGFvZ0hBVFhoM21pMThINHp0NW9UMm5nYUd3c1U2dHVnRG96em9LVHlrdElERW41QmFFQU3SAcYBQVVfeXFMT1VSZFVHRnByMVF2VnNEbDJoM3NYQ0ducUR4X1ItZmRvTUUtMlVGalJhUm4xVl8wMEJvbjhOR3NJbkROZUh4VndMWXZFclkteDBXTlBmNlFhbW1wZm01Q3VmWGdnNTZhOE42YTlydkEyS3UzdHp2THlpN0JQenM0eXFjNm40YmVvOVFDdFRFNk9hVzI3VThINXJvMHFCMUJoQTA4R0s5YjlCbGQycF9nVEI3LU9qZ0dXdTk2X0Z5dFhFRzByNlpB?oc=5",
+   "publicado": "2026-12-02T13:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -1314,7 +1472,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T13:08-03:00",
+ "atualizado_em": "2026-12-02T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1329,13 +1487,39 @@
  ],
  "noticias": [
   {
-   "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-   "publicado": "2026-12-02T12:52-03:00",
-   "impacto": "alto",
+   "titulo": "Jim Cramer: This is the ultimate takeaway from Warren Buffett's investing legacy",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/02/jim-cramer-this-is-the-ultimate-takeaway-from-warren-buffetts-investing-legacy-.html",
+   "publicado": "2026-12-02T13:31-03:00",
+   "impacto": "medio",
    "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras considera queda de ações como temporária e espera retorno dos investidores",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWEZLdGh2Q2JFeHozc2FpNXh1cmNDVE5BeXo0YTRLNE43b2hvWlo3V21qWTBjQVNxb0RXMWUzeEoxMWVMOVFXc2xlOG5iUVUtWFNSQ1ZRNXVkTEtlczdvVFVwT3NsQ251VUxfX1Q5dkZSZERBV1dfdjZoT1MwaVpjbmt0amp3NmkxS2wwZGFvZ0hBVFhoM21pMThINHp0NW9UMm5nYUd3c1U2dHVnRG96em9LVHlrdElERW41QmFFQU3SAcYBQVVfeXFMT1VSZFVHRnByMVF2VnNEbDJoM3NYQ0ducUR4X1ItZmRvTUUtMlVGalJhUm4xVl8wMEJvbjhOR3NJbkROZUh4VndMWXZFclkteDBXTlBmNlFhbW1wZm01Q3VmWGdnNTZhOE42YTlydkEyS3UzdHp2THlpN0JQenM0eXFjNm40YmVvOVFDdFRFNk9hVzI3VThINXJvMHFCMUJoQTA4R0s5YjlCbGQycF9nVEI3LU9qZ0dXdTk2X0Z5dFhFRzByNlpB?oc=5",
+   "publicado": "2026-12-02T13:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "China prorroga isenção de visto para 49 países até fim de 2028",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVXBwQVdrYUdsSkZ3MHByNVF5bXF3elFOeTRtVV9uT1BOVmlpZGcwU0pQNmZ0RFRHMVBIbXY4anFmSVZualBFbnJudHgybzdvLVBMcmxHVmRld0RmUlotODNpZlhhZkFIcUtydENQYUFPaFdJOWFfSllNZEZ4OTRPalFjaTRWd3VlRjBROUswNVNSbTd0X0xiRDQwaVRycUk4Q0h1dnEwWUZUZw?oc=5",
+   "publicado": "2026-12-02T13:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1412,6 +1596,18 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ1ZzemRXNXQ0MjZtanJuQy1IX1lFazhmZDV4dGlPa2RtdlBEd0RTRGZBWC1WVVlDQTZrSUtXRjhOcFdhNzN3bmgzQ3dLWl96cWNJOWJZRUxwNEJXcnpLclBvblVnUXRoeTZBX0pDZnB0bU9PdS1OX3FYbHNuLUhCdTlnT1JITWJvbkpKQVoxTHB0VDA1NWhnZ1VmaG9Nb3dtZ0Q2YzU1ZFgtX015TmF2V2UwTGFpRDVKLXFVaVVUZW9sOVVtR2VOczJ4aUpkOTlQZ0lScWlsNlBKSXJhY2Z6NEFxanEyTnh3?oc=5",
+   "publicado": "2026-12-02T12:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Servidores com chips restritos da Nvidia são encontrados em empresas ligadas a Alice Huang na China",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/servidores-com-chips-restritos-da-nvidia-sao-encontrados-em-empresas-ligadas-a-alice-huang-na-china.shtml",
@@ -1461,57 +1657,23 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje muda de direção e avança em direção a R$ 5,60",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
-   "publicado": "2026-12-02T11:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
-   "publicado": "2026-12-02T11:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
-   "publicado": "2026-12-02T11:35-03:00",
+   "titulo": "Wall Street tem direção mista com dados de emprego e Fed no radar; Nasdaq cai quase 1% puxado por Nvidia",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GcEhGczJ3bHU2TlprSTNEVlpOdTEtWVRLT1U2TFlrMGljQjhxUDF5eWtrcm4tb29lYk5YZ0FLRnF5aU9DVFZQY0duamdFbFUyZ3JKNTZsUmNaa192eUlSSVRqMkwxMVFBZnpob1JfNldIZw?oc=5",
+   "publicado": "2026-12-02T11:51-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
-   "publicado": "2026-12-02T11:31-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "No Japão, iene atinge mínima em 4 meses ante dólar e eleva alerta para intervenção",
+   "titulo": "Dólar hoje muda de direção e avança em direção a R$ 5,60",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcW0tTDV3RGZkSnc1dUlLRFh3RDdBQVRsMW9rUHpHYkJUQ1gzWnNWN0pRZEFEN1NzSm1qbnZNSmxSTDFmMnNBSkxmUEVVLXpWdWxxVUNIMlp5bVVKdHlZa1RYZTVZb0N2Sm80Y0t6ejgwTXF3WEgxdHlLTG03dHZENXZTSG5XOThmdW5BWHNnSTl4SlhLMHlJcWVXbUp2cENvZS1zZUVHampadmwyeGNTRjdiSDhsb3ZTc2p6SdIBwgFBVV95cUxPMURHUjNVLUtLTlVPeG42RWlRbkZmMWhQekt3WGRiZnM3YVFsalFzWXNiMUh3a3JzdjIzQmY0Y01MNlZjSkVSMmVyOTRTcG05bFRXX09kMGN4dFFLc0RHQnNWcXNsYWhickpTSVVWOFNkOGt5RWl1MEJ3SmZ1TkVONVlkcEpKN3BTaG9JbGt6TmU0SlpiUXoyT3NHSnpEOGRQTVRMNTEzZndwNnd5eXYwRjhhejRRb0xiTExZM1BhZGJ2UQ?oc=5",
-   "publicado": "2026-12-02T11:27-03:00",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
+   "publicado": "2026-12-02T11:42-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
