@@ -1,96 +1,6 @@
 {
-  "atualizado_em": "2026-12-01T21:30:00-03:00",
+  "atualizado_em": "2026-12-02T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-01",
-      "hora": null,
-      "pais": "BR",
-      "evento": "Vencimento do mini dólar (WDO)",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "1º dia útil do mês: rolagem para o contrato de janeiro costuma concentrar volume nos dias anteriores.",
-      "tipo": "vencimento-wdo",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-01",
-      "hora": "07h",
-      "pais": "EU",
-      "evento": "Inflação ao consumidor da zona do euro — prévia (nov, Eurostat)",
-      "importancia": 2,
-      "anterior": "4,0% em 12 meses",
-      "consenso": "3,9%",
-      "resultado": "3,7% (núcleo: 2,4%)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Prévia do Eurostat; consenso de 3,9% segundo a Trading Economics (outras pesquisas: 3,8%). Inflação europeia mexe nas apostas para o BCE e no dólar global (DXY).",
-      "tipo": "inflacao-zona-euro",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Inflação europeia abaixo do esperado costuma enfraquecer o euro frente ao dólar no primeiro momento, mas reduz a pressão sobre juros globais; para o real, o efeito tende a ser pequeno e passar pelo DXY."
-      }
-    },
-    {
-      "data": "2026-12-01",
-      "hora": "11h30",
-      "pais": "BR",
-      "evento": "Almoço anual da Febraban com Trabuco e Durigan",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Trabuco prometeu \"cumprir as metas fiscais, conter o crescimento das despesas e estabilizar a dívida pública\" e falou em continuidade, sem anunciar medidas novas",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Primeiro ato público da transição na Fazenda; sinais sobre o pacote fiscal mexem no DI longo e no WDO.",
-      "tipo": "fala-fazenda",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-01",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "ISM industrial (nov)",
-      "importancia": 2,
-      "anterior": "55,5",
-      "consenso": "55,0",
-      "resultado": "55,4 (preços: 70,2)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Primeiro dado de atividade do mês nos EUA; subíndice de preços (out: 75,2) pesa nas apostas para o Fed de 9/12.",
-      "tipo": "ism-industrial",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-01",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "JOLTS — vagas abertas (out, BLS)",
-      "importancia": 2,
-      "anterior": "7,52 milhões",
-      "consenso": "7,33 milhões",
-      "resultado": "7,74 milhões (set revisado: 7,53 milhões)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Consenso segundo o Yahoo Finance (a XTB cita 7,43 milhões). Demanda por trabalho nos EUA antes do payroll e da reunião do Fed de 9/12.",
-      "tipo": "jolts",
-      "surpresa": {
-        "direcao": "acima",
-        "reacao": "Vagas acima do esperado costumam reduzir apostas de corte de juros pelo Fed, o que tende a fortalecer o dólar global e pressionar o WDO para cima e as taxas do DI, pesando no WIN."
-      }
-    },
     {
       "data": "2026-12-02",
       "hora": "09h",
@@ -122,7 +32,7 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta.",
+      "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta. Consenso e anterior segundo a Univest.",
       "tipo": "adp",
       "surpresa": null
     },
@@ -167,13 +77,13 @@
       "evento": "ISM de serviços (nov)",
       "importancia": 2,
       "anterior": "54,5",
-      "consenso": null,
+      "consenso": "54,6",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Projeções divergem entre 54,0 e 54,6.",
+      "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a Univest.",
       "tipo": "ism-servicos",
       "surpresa": null
     },
@@ -191,7 +101,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado espera alta de juros. Consenso FactSet; emprego forte tende a fortalecer o dólar global.",
+      "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado precifica quase toda uma alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); emprego forte tende a fortalecer o dólar global.",
       "tipo": "payroll",
       "surpresa": null
     },
@@ -231,6 +141,23 @@
     },
     {
       "data": "2026-12-04",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Confiança do consumidor da Univ. de Michigan — preliminar (dez)",
+      "importancia": 1,
+      "anterior": "51,5",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed.",
+      "tipo": "umich-confianca",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-04",
       "hora": "15h",
       "pais": "BR",
       "evento": "Balança comercial (nov, MDIC)",
@@ -259,6 +186,58 @@
       },
       "nota": "Projeções do mercado para IPCA, Selic e câmbio às vésperas do Copom de 9/12.",
       "tipo": "focus",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-08",
+      "hora": "22h30",
+      "pais": "CN",
+      "evento": "Inflação ao consumidor da China (nov)",
+      "importancia": 1,
+      "anterior": "+0,7% em 12 meses",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil"
+      },
+      "nota": "Preços na China mexem com a leitura de demanda por commodities (minério e Vale no WIN). Divulgação na noite de terça no horário de Brasília.",
+      "tipo": "cpi-china",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-09",
+      "hora": "16h",
+      "pais": "US",
+      "evento": "Decisão de juros do Fed (FOMC)",
+      "importancia": 3,
+      "anterior": "3,75% a 4,00%",
+      "consenso": "Alta de 0,25 p.p.",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Mercado precifica perto de 95% de chance de alta de 0,25 p.p. (CME FedWatch e mercados de previsão); entrevista de Powell às 16h30. Projeções (dot plot) saem junto.",
+      "tipo": "fomc",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-09",
+      "hora": "18h30",
+      "pais": "BR",
+      "evento": "Decisão do Copom (última de 2026)",
+      "importancia": 3,
+      "anterior": "13,75%",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75% e encerrou o ciclo de cortes; analistas veem nova manutenção como o cenário mais provável.",
+      "tipo": "copom",
       "surpresa": null
     }
   ]
