@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T11:45-03:00",
+  "atualizado_em": "2026-12-02T11:48-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -79,7 +79,11 @@
     ],
     [
      "11:30",
-     173758.0
+     173681.0
+    ],
+    [
+     "11:33",
+     173571.0
     ]
    ]
   },
@@ -220,11 +224,11 @@
     ],
     [
      "11:45",
-     5.5966
+     5.597
     ],
     [
-     "11:46",
-     5.5967
+     "11:48",
+     5.596
     ]
    ]
   },
@@ -1028,7 +1032,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T11:45-03:00",
+ "atualizado_em": "2026-12-02T11:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1043,6 +1047,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+   "publicado": "2026-12-02T11:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html",
@@ -1051,6 +1067,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
+   "publicado": "2026-12-02T11:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
    ],
    "tickers": []
   },
@@ -1078,18 +1106,6 @@
    "tickers": []
   },
   {
-   "titulo": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-   "publicado": "2026-12-02T11:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVVB5LUhIVGlzbmxnelprSTVTeGVJVjVPbVVXSnQzTVBQSEJ5dzZ0R0I0cUNIR3FJRTlxLWdxV25mRkcwQUttQW16VkcyanI0eUdWVV9CWUFsV1MyalhYOGc4a1Y2d0Eya3VuTVBzNnBveGhxcGVBbzNWUGZiWEhkRkZFUnNBcGhGMHU0OGROaXd3TFJ5ejYwaGtaX0FiWmRMcU8tNTYtUmVxSnYzZTBLSTlpdnU1OXZhaDdUaXdXOFMzb055MllaWmVxMDQ0OUh2bXd6ZGh4X3DSAd4BQVVfeXFMTi13WVlWVVcyTWtIYzg0ZktUNHFaNEhWN1F4dUc2UFNvRUt6bEtwS1NLU3hQSS1hcHZUWExOVEpxOXRuYUpLRFgxREdBR0ZVaDlMRmJxRDFuVTE1WUdJTFZ2NFVTR3laS0ttM2NpZTBaOWpPMnZla3VmdlBJcEVLQ1RWZlRRT283Q1kxOFRUV2lMTkZUbk1tZTJzSENIbVBvTzNsTWd0RnBqOWdwdWtqOGtqNEdPNG9lRmh2a2FQMkxvT0tTTjgyclZpTThmUk9WaXpsaF9oVjZFYS1hdmd3?oc=5",
@@ -1101,7 +1117,7 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa firma queda com PIB mais fraco que o esperado; dólar tem leve alta",
+   "titulo": "Tempo real: Ibovespa firma queda e cai 1% com PIB mais fraco que o esperado; dólar tem leve alta",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVlRsejJOUThzN1BuX1N1emZOd2xlTUdBMy1jT2VkS1pKakNfUzlKdkQ1OHpQdHNvVEtBQUgydGJ5VEVpUVVmd1o0M21lYzNpOTk1MDZIdm5iWG5qcG1Hcy1fLVhBWkFNQ0ctLTNZS0xNdFBfa1QwOWFEUVBkRWFITnJMakxGLWFYdVRRT3dDUVhFVGdVbVpHMHlXNzE?oc=5",
    "publicado": "2026-12-02T10:56-03:00",
@@ -1131,18 +1147,6 @@
    "publicado": "2026-12-02T10:45-03:00",
    "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
-   "publicado": "2026-12-02T10:31-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
