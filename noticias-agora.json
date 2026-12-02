@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T12:45-03:00",
+  "atualizado_em": "2026-12-02T12:48-03:00",
   "ibov": {
    "anterior": 174631.19,
    "pontos": [
@@ -127,11 +127,11 @@
     ],
     [
      "12:30",
-     174025.0
+     173999.0
     ],
     [
-     "12:30",
-     174025.0
+     "12:33",
+     173969.0
     ]
    ]
   },
@@ -320,11 +320,11 @@
     ],
     [
      "12:45",
-     5.5851
+     5.5861
     ],
     [
-     "12:46",
-     5.5871
+     "12:48",
+     5.5876
     ]
    ]
   },
@@ -621,7 +621,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    },
    {
     "hora": "12:27",
@@ -1258,7 +1258,7 @@
    "em": "2026-12-02T12:48:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-02T12:45-03:00",
+ "atualizado_em": "2026-12-02T12:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1442,22 +1442,21 @@
    "tickers": []
   },
   {
-   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
-   "publicado": "2026-12-02T10:03-03:00",
-   "impacto": "alto",
+   "titulo": "Ibovespa cai puxada por baixa de bancos, incluindo o BB",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc19JZk9tMWtVQjdHWFFJaGF0TGxndXpTOFFlWmZhY0pSTTJHYnRKOTBoQlBKZVFuZnRxM2lpRHlucXpqdXNOOUJmOFlBNDYwMUZpcHUxQmh6T2NOTTZCX29zc0JTWVRmX3R0ZFphZHdKUFRqRmJ6RjI3UXI4OWExcEd0SkNibHB0NE82TlNPNEh3Z1dkcHJjVHVvWG5hc3kzZkI4dXVMWnRMOU91R1l6WTR30gHAAUFVX3lxTE91Q3RJS2lPX0tRV3dCb3VmS3c1S2ZFTGZxeDNpZkhuSm12b0FPNmxKYmZLekpQMlZ0VDRpcktteFRqRHpMR2dEYy1qV2lBNWp2a01aMlQ2YlV5VGU1bWt4LXNjSmNNbWdsdlhSdXkzenIzN056UTZOeTJ1S0FHTGRBYm85Vnk3T1d5blpLcWZQVzNUUVJqTDBxRGUtMjN1ZGlYbVZudnVwOHFxV0hHaXlCRjNITm9LM2kzQWl0cW84TQ?oc=5",
+   "publicado": "2026-12-02T10:50-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
+    "WIN"
    ],
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe e Bolsa recua com queda do PIB e política econômica do governo Lula",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-primeira-baixa-do-pib-desde-2021-juros-futuros-tambem-recuam.shtml",
-   "publicado": "2026-12-02T09:47-03:00",
+   "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
+   "publicado": "2026-12-02T10:03-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
