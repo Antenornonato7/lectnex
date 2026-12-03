@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T16:08-03:00",
+  "atualizado_em": "2026-12-03T16:38-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     170769.0
+     170839.0
     ],
     [
-     "15:53",
-     170800.0
+     "15:55",
+     171097.0
+    ],
+    [
+     "16:00",
+     171103.0
+    ],
+    [
+     "16:05",
+     171143.0
+    ],
+    [
+     "16:10",
+     170921.0
+    ],
+    [
+     "16:15",
+     170945.0
+    ],
+    [
+     "16:20",
+     170862.0
+    ],
+    [
+     "16:23",
+     170849.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
+     5.6462
+    ],
+    [
+     "16:10",
+     5.6512
+    ],
+    [
+     "16:15",
+     5.6513
+    ],
+    [
+     "16:20",
      5.6518
     ],
     [
-     "16:08",
-     5.6497
+     "16:25",
+     5.6538
+    ],
+    [
+     "16:30",
+     5.6532
+    ],
+    [
+     "16:35",
+     5.6543
+    ],
+    [
+     "16:38",
+     5.6543
     ]
    ]
   },
@@ -1087,8 +1135,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.01,
+    "dolar30": 0.05
    }
   ]
  },
@@ -1752,7 +1800,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T16:08-03:00",
+ "atualizado_em": "2026-12-03T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1762,7 +1810,6 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
   "Valor"
  ],
  "noticias": [
@@ -1820,31 +1867,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Caffarelli, Labuto ou Abreu? O que o BTG pensa sobre os nomes cotados para comandar o Banco do Brasil (BBAS3)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZ2hjTkZwLU1FanZmek0wRUtSN2VxWTd3dXc5MHE5Z0pZYzl2T2Fqc1RQYTZ6QmdrTjhHTGpMWHFqaHF3cEpJYzdlc1ZENmQwaktGTlM3NVVWVVI4LXVneFlVUFM4ZmhOSjJUV21zYmV2akdadTN2TVI1UjVQRW81ZUdFQVlLWWwzNmpLOU5PdF9xWmIwM3BRaTQtSDNLT0dNX3lrZVlQM2tmMV8xWkJvSlBTa3Qyd0YxdzFBeDQyNFh4bkFLbXo5Z0EwaUFscGtBNWdVVUNGWVk?oc=5",
-   "publicado": "2026-12-03T14:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "BPAC11"
-   ]
-  },
-  {
-   "titulo": "Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal nesta sexta-feira",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/lula-alcolumbre-motta-acordo-anunciar-ajuste-fiscal/",
-   "publicado": "2026-12-03T13:11-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
