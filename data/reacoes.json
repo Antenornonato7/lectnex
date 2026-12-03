@@ -2371,8 +2371,35 @@
    "win": -0.065,
    "win_abertura": true,
    "wdo": 0.09
+  },
+  {
+   "id": "2026-12-03|09h|producao-industrial",
+   "data": "2026-12-03",
+   "hora": "09h",
+   "tipo": "producao-industrial",
+   "evento": "Produção industrial (out, IBGE)",
+   "pais": "BR",
+   "resultado": "−0,2% no mês (out)",
+   "consenso": "+0,5% no mês",
+   "surpresa": "abaixo",
+   "win": -0.519,
+   "win_abertura": true,
+   "wdo": -0.102
+  },
+  {
+   "id": "2026-12-03|12h|ism-servicos",
+   "data": "2026-12-03",
+   "hora": "12h",
+   "tipo": "ism-servicos",
+   "evento": "ISM de serviços (nov)",
+   "pais": "US",
+   "resultado": "55,8",
+   "consenso": "54,5",
+   "surpresa": "acima",
+   "win": -0.246,
+   "wdo": -0.048
   }
  ],
- "atualizado_em": "2026-12-02T12:50:33-03:00",
+ "atualizado_em": "2026-12-03T12:50:35-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
