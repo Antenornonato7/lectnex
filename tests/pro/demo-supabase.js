@@ -19,6 +19,7 @@
                     ativo: 'WINZ26', multiplicador: 0.2, direcao: dir, contratos: 5, entrada: e, saida: e + pts * sg, stop: e - 140 * sg, alvo: e + 300 * sg, custos: 3.5, estrategia: s, regras_ok: r() < .9, nota: null, criado_em: d + 'T12:00:00Z' });
             }
         });
+        out.forEach((t, i) => { if (i % 4 === 3) { t.conta = 'Mesa Euroinvest'; t.ir = false; } else { t.conta = null; t.ir = true; } });   // demonstração: parte é da mesa
         return out;
     }
     const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
