@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T12:08-03:00",
+  "atualizado_em": "2026-12-03T12:38-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     172008.0
+     171993.0
     ],
     [
-     "11:53",
-     172039.0
+     "11:55",
+     171999.0
+    ],
+    [
+     "12:00",
+     172077.0
+    ],
+    [
+     "12:05",
+     171889.0
+    ],
+    [
+     "12:10",
+     171589.0
+    ],
+    [
+     "12:15",
+     171217.0
+    ],
+    [
+     "12:20",
+     171641.0
+    ],
+    [
+     "12:23",
+     171706.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.5933
+     5.5944
     ],
     [
-     "12:08",
-     5.594
+     "12:10",
+     5.6013
+    ],
+    [
+     "12:15",
+     5.6003
+    ],
+    [
+     "12:20",
+     5.5969
+    ],
+    [
+     "12:25",
+     5.5978
+    ],
+    [
+     "12:30",
+     5.5925
+    ],
+    [
+     "12:35",
+     5.5938
+    ],
+    [
+     "12:38",
+     5.5938
     ]
    ]
   },
@@ -508,6 +556,46 @@
     "tickers": [],
     "ibov30": 0.14,
     "dolar30": -0.17
+   },
+   {
+    "hora": "11:20",
+    "titulo": "Pedidos semanais de auxílio-desemprego nos EUA diminuem ainda mais",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdDdjVUE2UkJNR18wZExwVXJnd2RwTWdHV1h5YmxibXZjc0dWOWd5c1VjNWZsQ2hCWWlMcEVFdUZfRUd6SklzX1hRX0tNTVUxQTMzbmhHR1V3ZFVGQlN1cjNsMlgtOWFpTWhya0FBbWJuVWZnczVvdDQwNWFOYU1fWV9aMk4waUhxaVBoNGJqUG9oU1lkVml5RGU3ZXdNYTBFUVRfMmMzT29pMDZfcVHSAa4BQVVfeXFMUHQ3Y1VBNlJCTUdfMGRMcFVyZ3dkcE1nR1dYeWJsYm12Y3NHVjlneXNVYzVmbENoQllpTHBFRXVGX0VHekpJc19YUV9LTU1VMUEzM25oR0dVd2RVRkJTdXIzbDJYLTlhaU1ocmtBQW1iblVmZ3M1b3Q0MDVhTmFNX1lfWjJOMGlIcWlQaDRialBvaFNZZFZpeURlN2V3TWEwRVFUXzJjM09vaTA2X3FR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.23,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "12:08",
+    "titulo": "Além da credibilidade de Trabuco, é preciso apresentar propostas com urgência, diz ex-Tesouro",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/entrevista-jeferson-bittencourt-credibilidade-trabuco-propostas-urgencia/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "12:14",
+    "titulo": "Wall Street abre em baixa com expectativa por audiência do CEO da Nvidia",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYWpwS00xMlZURUtabk1rZ2wyS0prcGtIekVPLWJSNDNNNHloWldOWVQxWjR3U2lTSUdzcWRDM2d6UkxCaTdsVDIxY2YtbnVVNUE5Mm5xSDc4U1dlS1dpS1BUMG45dHZ1UjY3NjFsRHNZVlhSamNDRmNUaXkyLWloaHVrV2JZOHdmZC0zVUYxMGpJOC1mV09XSXRNSGppam1rVk9TTlVjQjZIeUJldThpTXgtT3k5em5CdnJYdmVLY21tVGM?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -973,6 +1061,40 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA diminuem ainda mais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdDdjVUE2UkJNR18wZExwVXJnd2RwTWdHV1h5YmxibXZjc0dWOWd5c1VjNWZsQ2hCWWlMcEVFdUZfRUd6SklzX1hRX0tNTVUxQTMzbmhHR1V3ZFVGQlN1cjNsMlgtOWFpTWhya0FBbWJuVWZnczVvdDQwNWFOYU1fWV9aMk4waUhxaVBoNGJqUG9oU1lkVml5RGU3ZXdNYTBFUVRfMmMzT29pMDZfcVHSAa4BQVVfeXFMUHQ3Y1VBNlJCTUdfMGRMcFVyZ3dkcE1nR1dYeWJsYm12Y3NHVjlneXNVYzVmbENoQllpTHBFRXVGX0VHekpJc19YUV9LTU1VMUEzM25oR0dVd2RVRkJTdXIzbDJYLTlhaU1ocmtBQW1iblVmZ3M1b3Q0MDVhTmFNX1lfWjJOMGlIcWlQaDRialBvaFNZZFZpeURlN2V3TWEwRVFUXzJjM09vaTA2X3FR?oc=5",
+   "publicado": "2026-12-03T11:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Além da credibilidade de Trabuco, é preciso apresentar propostas com urgência, diz ex-Tesouro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/entrevista-jeferson-bittencourt-credibilidade-trabuco-propostas-urgencia/",
+   "publicado": "2026-12-03T12:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street abre em baixa com expectativa por audiência do CEO da Nvidia",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYWpwS00xMlZURUtabk1rZ2wyS0prcGtIekVPLWJSNDNNNHloWldOWVQxWjR3U2lTSUdzcWRDM2d6UkxCaTdsVDIxY2YtbnVVNUE5Mm5xSDc4U1dlS1dpS1BUMG45dHZ1UjY3NjFsRHNZVlhSamNDRmNUaXkyLWloaHVrV2JZOHdmZC0zVUYxMGpJOC1mV09XSXRNSGppam1rVk9TTlVjQjZIeUJldThpTXgtT3k5em5CdnJYdmVLY21tVGM?oc=5",
+   "publicado": "2026-12-03T12:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -992,7 +1114,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T12:08-03:00",
+ "atualizado_em": "2026-12-03T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1007,6 +1129,28 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Wall Street abre em baixa com expectativa por audiência do CEO da Nvidia",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYWpwS00xMlZURUtabk1rZ2wyS0prcGtIekVPLWJSNDNNNHloWldOWVQxWjR3U2lTSUdzcWRDM2d6UkxCaTdsVDIxY2YtbnVVNUE5Mm5xSDc4U1dlS1dpS1BUMG45dHZ1UjY3NjFsRHNZVlhSamNDRmNUaXkyLWloaHVrV2JZOHdmZC0zVUYxMGpJOC1mV09XSXRNSGppam1rVk9TTlVjQjZIeUJldThpTXgtT3k5em5CdnJYdmVLY21tVGM?oc=5",
+   "publicado": "2026-12-03T12:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Além da credibilidade de Trabuco, é preciso apresentar propostas com urgência, diz ex-Tesouro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/entrevista-jeferson-bittencourt-credibilidade-trabuco-propostas-urgencia/",
+   "publicado": "2026-12-03T12:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
    "fonte": "CNBC",
@@ -1027,6 +1171,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje avança acima de R$ 5,60 com exterior e transição na Fazenda no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcTE5R29KLV9Fb0R6alY4WTB1TW9HMVhnS0RDS2FLQWJDcWs1bVpTVkR5SEJLSTJsenh5X2pXSGg3MUZ6c2xyOHR4NC1lX2FMT3BBc2VMMV9pWnlNYVB6d09tUEV0OEVSNFhkUVRYMjRicjlsczRxclpxVFFHdnZwRHhkSWpVaHdTcmlSV2YtQmM4TkRCVlV3MzRVdFLSAaIBQVVfeXFMTVJFYzFtM25oanRmTzVtSjFjTmdWVFlYNWNBa0gwRnNpMjkwWHZpOHdYakdkQTdicERFTl96ZHIxRDh0NXoybGIyNGR2Z3dPS19IdEZYLWxicDU5WDc5OGZYQ1VNR0EyTlFaRE5IejlTajlERlNQYjZJYWdnNElJci0zQUFnWkxYUzVTT0JhQXZnU05oOE5ZbEM5aDBmWFo4cFlB?oc=5",
+   "publicado": "2026-12-03T11:28-03:00",
+   "impacto": "medio",
+   "ativos": [
     "WDO"
    ],
    "tickers": []
@@ -1105,52 +1260,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro Direto: pré sobe e IPCA+ longo cai com mercado à espera de medidas fiscais",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcndOY0lLZDNPNWgtTlBja0NOb0kwRTgwRXBMcVYwcW1uUTB5ZTRkZ1k4RUl4bTRGT2tjbXNRRXNvOWJBSnRSMmM1UDNBMTJmZjYyZXdUcXFJNDZ5M0h0WkxSNWw3N09NVEthbzVkanZpcGVjRFJycUk5cFBUT2ltb2R1X2h5MWdOSWJMejhrbTXSAZYBQVVfeXFMTmNoTnlXNmpHWlpnWlJkYnBmdk5SeUowYkdLbEl5Z1pWV1V1VTB3VmcxbmNsWnU4eWhadVpZVDNjYXRGeHpRTUJ6NXlWZkVyNzM0Yk9abGszNU9Dd3ltaTFEM3dWZjNqbGhHQ2h0dXhjYXo4aWdjX19scEs3ZF9WU1BjN1h6V09WWVY3bVlYN0M2dldMMkdR?oc=5",
-   "publicado": "2026-12-03T10:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro se divide com fiscal no radar; prefixados sobem e IPCA+ recua",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS21rcG9DX3B6TlVBdlRoUHA1YVY5ZlhIa1VXMnFMNXh1OE9HZi1GUkFzbXl1c2hnYlItdURmcU11SWREd2RVb3hXN2F4d3Z2VWJjOXBuNlNseTVOVXk5dFRRT3dCSnY2STVrMmdFaDk2dTRNVnFMT3NyUUc3YzFFZ1VyMk5NRGVlNGVkUmJXOTdENTNiSGprNllQWXZRbUo4OWNkQlEzbG1scjduNVBIM2VVSGtPQzhUTG9HbXdRV2szcGY20gHKAUFVX3lxTE1WX1RxTHFMY1ZZN2FkVHdSbWhWZ1pRQkkybS1nNmR6X0JWX2E5aVlncjZ4MV9Kak9LaE9jLXJ3UjBWdGJCVFFhSHBJMlkxZTNRUklMcVhvc3BiSC1CUVI3b1dNb2FoNjhfTV9nRldHcktmbGlsRE5JMG5oemNMdFYzaDU4cXBtZV96djZLQUFWYUxRMW5TZVNSeGYyZFRnYVdIakVyVHJOeTB0VnRVTHo4cDQ4Wl9UbE5BdnItb1gyV0dCZXdVSkYtd0E?oc=5",
-   "publicado": "2026-12-03T10:18-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
-   "publicado": "2026-12-03T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar atinge maior nível em 21 meses com altas de juros pelo Fed no radar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLU5NRmw3X3dqYXB2bHpCTUlrQnUzTVY0LTVxRVJzQUdtLTdXVk45NVVra1o5RmtoWS1lanFBVmNQdDJRU0t0NTBndDlQNEN1eHBMLTZxMUROVGRYYmxSQ3NYRkhmUlhOTjBZbGxxQnpDcXBnaGFGbTBkRlJxMkROS1Y2U0JGb3V2eTZEQWVtQWk2RWJjX3lTSUlwZ1FqdEpXZS05X1dGN3VKTFBxQmFrX0Vtbjl2bEc5YWZMZldKck0zRkdsaXJEcdIB1wFBVV95cUxOT3drVHlaSVZ3aHlWY29rN3pldEExSEhoUnI1UkExeG9Uc205Y0ROdjdWOWJDdEF3QjQxSkpVbVJMM3VOU21qaHM1M3FuOXpKSWFaWlhFcGZOTTVUc3MtYkNCMlBWWENGMWEtY2RjX2hNZmhldUFzaDljdzd5YXRJY3AzUURCdE8wTDhTMnFBY2ZjMGJ1UmxzdkwzazBPLXEtelJMZk1XXzl6MG5zclJVZExueV9oc3hFdHl0a240MFpGTGx0WlptdzhHLVVsN0NxTUJMaDZ2dw?oc=5",
-   "publicado": "2026-12-03T10:12-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
