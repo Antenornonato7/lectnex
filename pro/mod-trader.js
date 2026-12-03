@@ -16,6 +16,40 @@
         ctx.cache.trades = (data || []).map(calc);
         return ctx.cache.trades;
     }
+    /* ---------- relatório de operações da plataforma (Profit e afins: "operações intradia" em .csv) → Diário com horário real ----------
+       Colunas: Ativo;Status;Abertura;Fechamento;Duração;Qtd Compra;Qtd Venda;Preço de Compra;Preço de Venda;Médio;P&L Intervalo;P&L Operação;P&L Total
+       Cada linha é uma operação completa (entrou e zerou). Custos = bruto (venda − compra) − P&L líquido da plataforma. */
+    const MULT_FUT = { WIN: 0.2, IND: 1, WDO: 10, DOL: 50, BIT: 0.1, WSP: 2.5, ISP: 50 };
+    function lerCsvOperacoes(txt) {
+        const linhas = txt.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+        if (linhas.length < 2) return null;
+        const sep = (linhas[0].match(/;/g) || []).length >= (linhas[0].match(/,/g) || []).length ? ';' : ',';
+        const norm = x => x.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        const cab = linhas[0].split(sep).map(norm), col = re => cab.findIndex(c => re.test(c));
+        const iA = col(/^ativo$/), iAb = col(/^abertura/), iF = col(/^fechamento/), iQc = col(/^qtd compra/), iQv = col(/^qtd venda/),
+            iPc = col(/^preco de compra/), iPv = col(/^preco de venda/), iPl = [col(/^p&l intervalo/), col(/^p&l operacao/), col(/^resultado/)].find(i => i >= 0);
+        if ([iA, iAb, iQc, iPc, iPv].some(i => i < 0)) return null;
+        const n = v => { v = String(v || '').split('|')[0].trim().replace(/[R$\s]/g, ''); if (!v) return NaN; return Number(/,\d{1,2}$/.test(v) || /\.\d{3}/.test(v) ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, '')); };
+        const quando = v => {   // "12/3/2026 2:26:27 PM" (mês/dia, inglês) ou "03/12/2026 14:26:27" (dia/mês)
+            const m = String(v || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i); if (!m) return null;
+            let [, a, b, y, h, mi, se, ap] = m; h = +h;
+            if (ap) { if (/pm/i.test(ap) && h < 12) h += 12; if (/am/i.test(ap) && h === 12) h = 0; }
+            const [mes, dia] = ap ? [a, b] : [b, a];
+            return { data: `${y}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`, hora: `${String(h).padStart(2, '0')}:${mi}:${se || '00'}` };
+        };
+        const out = [], avisos = [];
+        linhas.slice(1).forEach((l, k) => {
+            const c = l.split(sep), ativo = (c[iA] || '').trim().toUpperCase(), ab = quando(c[iAb]), fe = iF >= 0 ? quando(c[iF]) : null;
+            const qc = n(c[iQc]), qv = iQv >= 0 ? n(c[iQv]) : qc, pc = n(c[iPc]), pv = n(c[iPv]);
+            const mult = MULT_FUT[ativo.slice(0, 3)];
+            if (!ativo || !ab || !(qc > 0) || !(pc > 0) || !(pv > 0)) { avisos.push(`linha ${k + 2}: não entendi`); return; }
+            if (!mult) { avisos.push(`linha ${k + 2}: ${ativo} não é minicontrato/contrato de índice ou dólar`); return; }
+            if (qc !== qv) { avisos.push(`linha ${k + 2}: ${ativo} com compra (${qc}) diferente da venda (${qv}); ficou de fora`); return; }
+            const bruto = (pv - pc) * mult * qc, liq = iPl >= 0 ? n(c[iPl]) : NaN, custos = isFinite(liq) ? Math.max(0, Math.round((bruto - liq) * 100) / 100) : 0;
+            out.push({ data: ab.data, hora_entrada: ab.hora, hora_saida: fe ? fe.hora : null, ativo, multiplicador: mult, direcao: 'compra', contratos: qc, entrada: pc, saida: pv, custos, liqPlataforma: isFinite(liq) ? liq : null });
+        });
+        return { trades: out.sort((x, y) => (x.data + x.hora_entrada).localeCompare(y.data + y.hora_entrada)), avisos };
+    }
     function calc(t) {
         const n = v => v == null ? null : Number(v);
         const e = n(t.entrada), s = n(t.saida), st = n(t.stop), mult = n(t.multiplicador), q = n(t.contratos), c = n(t.custos) || 0;
@@ -117,8 +151,8 @@
                 ${kpi(ctx, 'Hoje', `<span class="pv ${ctx.cls(resHoje)}">${ctx.brl(resHoje)}</span>`, `${hojeL.length} operação(ões)${r.dia ? ` · limite ${ctx.brl(-Math.abs(r.dia))}` : ''}`)}
             </div>
             <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-                <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
+                <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Também aceita o relatório de operações da plataforma (Profit: "operações intradia" em .csv), que traz o horário de cada trade. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="small muted" title="Notas de pregões anteriores ficam de fora">A partir de <input id="td-desde" type="date" value="${ctx.esc(ctx.PREFS.notasDesde || '2026-12-01')}" style="width:auto;display:inline-block"></label><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,.csv,application/pdf,application/zip,text/csv" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -383,10 +417,24 @@
         const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
         inp.onchange = () => { const sel = [...(inp.files || [])]; inp.value = ''; tentou = false; if (sel.length) processar(sel); };
         const bg = $('td-gmail'); if (bg) bg.onclick = () => buscarGmail(ctx, box, processar);
-        async function processar(sel) {
+        const dd = $('td-desde'); if (dd) dd.onchange = () => { ctx.PREFS.notasDesde = dd.value || '2026-12-01'; ctx.salvarPrefs(); };
+        async function processar(entrada) {
+            let sel = [...entrada];
             box.innerHTML = '<p class="small muted">Lendo as notas…</p>';
-            const protegidas = [];
+            const protegidas = [], desde = ctx.PREFS.notasDesde || '2026-12-01', antes = [];
             const T = await trades(ctx), L = [], avisos = [], confs = [], notasLidas = [], fs = [], vistas = new Map();
+            const csvs = sel.filter(f => /\.csv$/i.test(f.name)); sel = sel.filter(f => !/\.csv$/i.test(f.name));
+            for (const f of csvs) {   // relatório de operações da plataforma: horário real, uma linha por operação
+                try { const r = lerCsvOperacoes(await f.text());
+                    if (!r) { avisos.push(`${f.name}: não reconheci o relatório (esperava colunas Ativo, Abertura, Qtd Compra, Preço de Compra, Preço de Venda)`); continue; }
+                    r.avisos.forEach(a => avisos.push(`${f.name}: ${a}`));
+                    const dentro = r.trades.filter(t => t.data >= desde), fora = r.trades.length - dentro.length;
+                    if (fora) avisos.push(`${f.name}: ${fora} operação(ões) de antes de ${ctx.dBR(desde)} ficaram de fora`);
+                    dentro.forEach(t => L.push(Object.assign(t, { arq: f.name, csv: true })));
+                    const bru = dentro.reduce((x, t) => x + (t.saida - t.entrada) * t.multiplicador * t.contratos, 0), cus = dentro.reduce((x, t) => x + t.custos, 0);
+                    confs.push(`${ctx.esc(f.name)}: ${dentro.length} operação(ões) com horário · bruto ${ctx.brl(bru)} · custos estimados pela plataforma ${ctx.brl(cus)}`);
+                } catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
+            }
             for (const f of sel) {   // .zip: abre no aparelho e lê cada PDF de dentro
                 if (!/\.zip$/i.test(f.name) && f.type !== 'application/zip' && f.type !== 'application/x-zip-compressed') { fs.push(f); continue; }
                 try { const pdfs = window.LXImport.abrirZip ? await window.LXImport.abrirZip(f) : [];
@@ -399,15 +447,19 @@
                     for (const r of notas) {
                         const ass = r.data + '|' + (r.numero || '') + '|' + r.trades.map(t => [t.ativo, t.direcao, t.contratos, t.entrada, t.saida].join(':')).join(',');
                         if (vistas.has(ass)) { avisos.push(`${f.name}: mesma nota de ${ctx.dBR(r.data)} já está em ${vistas.get(ass)}; não conta duas vezes`); continue; }
-                        vistas.set(ass, f.name); notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
+                        vistas.set(ass, f.name);
+                        if (r.data < desde) { antes.push(r.data); continue; }   // só importa a partir da data escolhida
+                        notasLidas.push(r); r.trades.forEach(t => L.push(Object.assign(t, { arq: f.name }))); r.sobras.forEach(x => avisos.push(`${f.name}: ${x} sem par no mesmo dia (posição que ficou aberta; não entra)`));
                     confs.push(`${ctx.esc(f.name)} (pregão ${ctx.dBR(r.data)}): ${r.trades.length} operação(ões), resultado bruto ${ctx.brl(r.bruto)}${r.ajusteDT != null ? (Math.abs(Math.abs(r.ajusteDT) - Math.abs(r.bruto)) < 0.05 ? ` <b class="pos">= ajuste de day trade da nota ✓</b>` : ` <b class="neg">≠ ajuste de day trade da nota (${ctx.brl(r.ajusteDT)}): confira</b>`) : ''} · custos ${ctx.brl(r.totalCustos)}${r.irrf ? ` · IRRF ${ctx.brl(r.irrf)}` : ''}`); } }
                 catch (e) { if (e && e.senha) protegidas.push(f); else avisos.push(`${f.name}: ${e.message || e}`); }
             }
-            if (protegidas.length && !L.length && !notasLidas.length) { pedirSenha(protegidas, sel); return; }
+            if (antes.length) avisos.push(`${antes.length} nota(s) de antes de ${ctx.dBR(desde)} ficaram de fora (pregões de ${ctx.dBR(antes.sort()[0])} a ${ctx.dBR(antes[antes.length - 1])}). Para incluir, mude a data em "A partir de".`);
+            if (protegidas.length && !L.length && !notasLidas.length) { pedirSenha(protegidas, entrada); return; }
             if (protegidas.length) avisos.push(`${protegidas.length} nota(s) com senha ficaram de fora: escolha só elas de novo para digitar a senha`);
             // já lançada? mesmo dia, contrato, contratos, entrada e saída
             const igual = (a, b) => a.data === b.data && String(a.ativo).toUpperCase() === String(b.ativo).toUpperCase() && +a.contratos === +b.contratos && +a.entrada === +b.entrada && +a.saida === +b.saida;
             L.forEach(t => { t.rep = T.some(x => igual(x, t)); t.c = calc(t); });
+            [...new Set(L.map(t => t.data))].forEach(d => { if (T.some(x => x.data === d && /^Resumo do dia pelo extrato/.test(x.nota || ''))) avisos.push(`O Diário já tem o resumo do extrato em ${ctx.dBR(d)}. Se estas operações são da mesma conta, apague o resumo depois de lançar para não contar duas vezes.`); });
             const esc = ctx.esc;
             // fechamento por mês: soma das notas e o IR do day trade com o mês já completo (Diário sem os dias das notas + operações das notas)
             const porMes = {}; notasLidas.forEach(r => { (porMes[r.data.slice(0, 7)] = porMes[r.data.slice(0, 7)] || []).push(r); });
@@ -423,15 +475,15 @@
             });
             box.innerHTML = (fech.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px">${fech.join('')}</div>` : '') + (confs.length ? `<div class="small" style="margin-top:10px">${confs.join('<br>')}</div>` : '') + (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
                 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th><input type="checkbox" id="tn-todos" checked></th><th>Data</th><th>Contrato</th><th class="r">Qtd.</th><th class="r">Compra</th><th class="r">Venda</th><th class="r">Custos</th><th class="r">Resultado líq.</th></tr></thead><tbody>
-                ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.entrada, 2)}</td><td class="r num">${ctx.num(t.saida, 2)}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
-                </tbody></table></div><p class="small muted" style="margin:6px 0 0">A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.</p>
+                ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted">${t.hora_entrada.slice(0, 5)}</div>` : ''}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.entrada, 2)}</td><td class="r num">${ctx.num(t.saida, 2)}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
+                </tbody></table></div><p class="small muted" style="margin:6px 0 0">${L.every(t => t.csv) ? 'Do relatório da plataforma: cada linha é uma operação completa, com o horário real de entrada e saída. Os custos são os estimados pela plataforma; a nota da corretora traz os exatos.' : `A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.`}</p>
                 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="btn btn-gold" id="tn-ok" type="button">Lançar no Diário</button><span id="tn-msg" class="small muted"></span></div>` : '');
             if (!L.length) return;
             $('tn-todos').onchange = e => box.querySelectorAll('[data-tn]').forEach(c => { c.checked = e.target.checked; });
             $('tn-ok').onclick = async () => {
                 const sel = [...box.querySelectorAll('[data-tn]:checked')].map(c => L[+c.dataset.tn]); if (!sel.length) return;
                 $('tn-ok').disabled = true;
-                const regs = sel.map(t => ({ data: t.data, ativo: t.ativo, multiplicador: t.multiplicador, direcao: t.direcao, contratos: t.contratos, entrada: t.entrada, saida: t.saida, custos: t.custos, nota: `importado da nota de corretagem (${t.arq})` }));
+                const regs = sel.map(t => ({ data: t.data, ativo: t.ativo, multiplicador: t.multiplicador, direcao: t.direcao, contratos: t.contratos, entrada: t.entrada, saida: t.saida, custos: t.custos, hora_entrada: t.hora_entrada || null, hora_saida: t.hora_saida || null, nota: t.csv ? `importado do relatório da plataforma (${t.arq}); custos estimados pela plataforma` : `importado da nota de corretagem (${t.arq})` }));
                 const { error } = await ctx.sb.from('pro_trades').insert(regs);
                 if (error) { $('tn-msg').textContent = 'Erro: ' + error.message; $('tn-ok').disabled = false; return; }
                 await trades(ctx, true); ctx.cache.diarioMes = regs[regs.length - 1].data.slice(0, 7); await ctx.render();
