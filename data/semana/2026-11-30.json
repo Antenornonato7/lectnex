@@ -177,7 +177,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "Consenso segundo o InfoMoney. Termômetro da atividade no 4º trimestre.",
+   "nota": "Projeção do Bradesco (+0,5% no mês, com ajuste), segundo a Gazeta Mercantil; setembro teve queda de 0,8%. Termômetro da atividade no 4º trimestre, depois do PIB negativo do 3º.",
    "tipo": "producao-industrial",
    "anterior": "−0,8% no mês (set)",
    "consenso": "+0,5% no mês"
@@ -192,8 +192,10 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll.",
-   "tipo": "seguro-desemprego"
+   "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll. Anterior e consenso segundo a TD Economics.",
+   "tipo": "seguro-desemprego",
+   "anterior": "189 mil",
+   "consenso": "193 mil"
   },
   {
    "data": "2026-12-03",
@@ -206,9 +208,23 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a Univest.",
+   "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a TD Economics.",
    "tipo": "ism-servicos",
-   "consenso": "54,6"
+   "consenso": "54,5"
+  },
+  {
+   "data": "2026-12-04",
+   "hora": "07h",
+   "pais": "EU",
+   "evento": "Vendas no varejo da zona do euro (out)",
+   "importancia": 1,
+   "anterior": "+0,4% em 12 meses",
+   "consenso": "+0,4% em 12 meses",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Consumo europeu mexe no euro e, por tabela, no DXY. Anterior e consenso segundo a TD Economics.",
+   "tipo": "varejo-zona-euro"
   },
   {
    "data": "2026-12-04",
@@ -267,8 +283,9 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed.",
-   "tipo": "umich-confianca"
+   "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed. Consenso segundo a ActionForex.",
+   "tipo": "umich-confianca",
+   "consenso": "52,6"
   },
   {
    "data": "2026-12-04",
