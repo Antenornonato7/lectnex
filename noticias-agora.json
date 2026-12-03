@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T12:55-03:00",
+  "atualizado_em": "2026-12-03T12:58-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -135,7 +135,11 @@
     ],
     [
      "12:40",
-     171732.0
+     171569.0
+    ],
+    [
+     "12:43",
+     171651.0
     ]
    ]
   },
@@ -332,7 +336,11 @@
     ],
     [
      "12:55",
-     5.6033
+     5.606
+    ],
+    [
+     "12:58",
+     5.6056
     ]
    ]
   },
@@ -633,7 +641,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.08,
+    "ibov30": -0.01,
     "dolar30": -0.08
    },
    {
@@ -646,7 +654,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.08,
+    "ibov30": -0.01,
     "dolar30": -0.08
    }
   ]
@@ -1190,7 +1198,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T12:55-03:00",
+ "atualizado_em": "2026-12-03T12:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1272,18 +1280,6 @@
    "tickers": []
   },
   {
-   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA diminuem ainda mais",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdDdjVUE2UkJNR18wZExwVXJnd2RwTWdHV1h5YmxibXZjc0dWOWd5c1VjNWZsQ2hCWWlMcEVFdUZfRUd6SklzX1hRX0tNTVUxQTMzbmhHR1V3ZFVGQlN1cjNsMlgtOWFpTWhya0FBbWJuVWZnczVvdDQwNWFOYU1fWV9aMk4waUhxaVBoNGJqUG9oU1lkVml5RGU3ZXdNYTBFUVRfMmMzT29pMDZfcVHSAa4BQVVfeXFMUHQ3Y1VBNlJCTUdfMGRMcFVyZ3dkcE1nR1dYeWJsYm12Y3NHVjlneXNVYzVmbENoQllpTHBFRXVGX0VHekpJc19YUV9LTU1VMUEzM25oR0dVd2RVRkJTdXIzbDJYLTlhaU1ocmtBQW1iblVmZ3M1b3Q0MDVhTmFNX1lfWjJOMGlIcWlQaDRialBvaFNZZFZpeURlN2V3TWEwRVFUXzJjM09vaTA2X3FR?oc=5",
-   "publicado": "2026-12-03T11:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa recua com Petrobras (PETR4) e NY; dólar sobe e opera no nível de R$ 5,60",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
@@ -1342,6 +1338,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe a R$ 5,61 e Ibovespa tem leve queda em meio à expectativa por novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNXzNGQzgySG50RS1wVUJLSWRvdHlGbF9WOGl2aG9RcVJrT0ZoRnRSb2tTZWU4Z0JYdFhWYllfRnVVay1qN0YwNEdGMkQ4TnZ1WEZlMk1UR2RIUlFFcTZZckxwVTMwNzVvM2pibEVmMjlTSnVJQ01RN0RxbkN5TDRXemk4LWx4STJmUDlJMnpib3JhcDI4YXJPS1RtbEt4U1R2VkJzbG1QYi01WkhSR2xtcXY0eFdpall6QWZNUHJpejk4OHA5ZnBfVU94UHl6VDdZdEtDejZqRUtyRFZ5TXZSRjF2SVHSAeoBQVVfeXFMTTVWZ3ZsZ3R3MFZfOGNSbTBUVHZ5bHpuVTVQU0pmeGRoX2M4aDZ0MHdEb3QtVnQ1X3BfMTVlU1RTRjVYTmFPNHBWUXNaZk5SbVdnT09DcWNpWFRxS0U5VVZoSU5zbExSZzZoUlEzWTNranhZaHh6WE1FZUVJM3UtNWVzb2t3MWwwdFJVaExmdXZOR2RsbExZbUV6bkkzU2tiRzVfdk94dC1MX1FpdTRqQTNBVERfN3NoOXNGWFc3cEN3QkF6bXJPczMxaEZRS2haeER5REQ3N1hVajdJZGNsQklKblBYTmNtQlJB?oc=5",
+   "publicado": "2026-12-03T10:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
