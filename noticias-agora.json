@@ -1,1285 +1,66 @@
 {
  "mercado": {
-  "data": "2026-12-02",
-  "atualizado_em": "2026-12-02T18:38-03:00",
-  "ibov": {
-   "anterior": 174631.19,
-   "pontos": [
-    [
-     "10:00",
-     174889.0
-    ],
-    [
-     "10:05",
-     174560.0
-    ],
-    [
-     "10:10",
-     174355.0
-    ],
-    [
-     "10:15",
-     174616.0
-    ],
-    [
-     "10:20",
-     174472.0
-    ],
-    [
-     "10:25",
-     174568.0
-    ],
-    [
-     "10:30",
-     174462.0
-    ],
-    [
-     "10:35",
-     174175.0
-    ],
-    [
-     "10:40",
-     174149.0
-    ],
-    [
-     "10:45",
-     174430.0
-    ],
-    [
-     "10:50",
-     174695.0
-    ],
-    [
-     "10:55",
-     174291.0
-    ],
-    [
-     "11:00",
-     174347.0
-    ],
-    [
-     "11:05",
-     174289.0
-    ],
-    [
-     "11:10",
-     174231.0
-    ],
-    [
-     "11:15",
-     174221.0
-    ],
-    [
-     "11:20",
-     173953.0
-    ],
-    [
-     "11:25",
-     173803.0
-    ],
-    [
-     "11:30",
-     173561.0
-    ],
-    [
-     "11:35",
-     172937.0
-    ],
-    [
-     "11:40",
-     172700.0
-    ],
-    [
-     "11:45",
-     173185.0
-    ],
-    [
-     "11:50",
-     173308.0
-    ],
-    [
-     "11:55",
-     173560.0
-    ],
-    [
-     "12:00",
-     173912.0
-    ],
-    [
-     "12:05",
-     174064.0
-    ],
-    [
-     "12:10",
-     173915.0
-    ],
-    [
-     "12:15",
-     173929.0
-    ],
-    [
-     "12:20",
-     174228.0
-    ],
-    [
-     "12:25",
-     174117.0
-    ],
-    [
-     "12:30",
-     174002.0
-    ],
-    [
-     "12:35",
-     173971.0
-    ],
-    [
-     "12:40",
-     174135.0
-    ],
-    [
-     "12:45",
-     173989.0
-    ],
-    [
-     "12:50",
-     174091.0
-    ],
-    [
-     "12:55",
-     173914.0
-    ],
-    [
-     "13:00",
-     173963.0
-    ],
-    [
-     "13:05",
-     174089.0
-    ],
-    [
-     "13:10",
-     173985.0
-    ],
-    [
-     "13:15",
-     173892.0
-    ],
-    [
-     "13:20",
-     173877.0
-    ],
-    [
-     "13:25",
-     174061.0
-    ],
-    [
-     "13:30",
-     174025.0
-    ],
-    [
-     "13:35",
-     174056.0
-    ],
-    [
-     "13:40",
-     174034.0
-    ],
-    [
-     "13:45",
-     174002.0
-    ],
-    [
-     "13:50",
-     174042.0
-    ],
-    [
-     "13:55",
-     173953.0
-    ],
-    [
-     "14:00",
-     173692.0
-    ],
-    [
-     "14:05",
-     173615.0
-    ],
-    [
-     "14:10",
-     173585.0
-    ],
-    [
-     "14:15",
-     173550.0
-    ],
-    [
-     "14:20",
-     173477.0
-    ],
-    [
-     "14:25",
-     173365.0
-    ],
-    [
-     "14:30",
-     173478.0
-    ],
-    [
-     "14:35",
-     173475.0
-    ],
-    [
-     "14:40",
-     173379.0
-    ],
-    [
-     "14:45",
-     173365.0
-    ],
-    [
-     "14:50",
-     173625.0
-    ],
-    [
-     "14:55",
-     173926.0
-    ],
-    [
-     "15:00",
-     173918.0
-    ],
-    [
-     "15:05",
-     173857.0
-    ],
-    [
-     "15:10",
-     173862.0
-    ],
-    [
-     "15:15",
-     173714.0
-    ],
-    [
-     "15:20",
-     173743.0
-    ],
-    [
-     "15:25",
-     173850.0
-    ],
-    [
-     "15:30",
-     173761.0
-    ],
-    [
-     "15:35",
-     173845.0
-    ],
-    [
-     "15:40",
-     173798.0
-    ],
-    [
-     "15:45",
-     173900.0
-    ],
-    [
-     "15:50",
-     173982.0
-    ],
-    [
-     "15:55",
-     173883.0
-    ],
-    [
-     "16:00",
-     173893.0
-    ],
-    [
-     "16:05",
-     173943.0
-    ],
-    [
-     "16:10",
-     173932.0
-    ],
-    [
-     "16:15",
-     173874.0
-    ],
-    [
-     "16:20",
-     173871.0
-    ],
-    [
-     "16:25",
-     173766.0
-    ],
-    [
-     "16:30",
-     173784.0
-    ],
-    [
-     "16:35",
-     173737.0
-    ],
-    [
-     "16:40",
-     173433.0
-    ],
-    [
-     "16:45",
-     173230.0
-    ],
-    [
-     "16:50",
-     173231.0
-    ],
-    [
-     "16:55",
-     173209.0
-    ],
-    [
-     "17:00",
-     172625.0
-    ]
-   ]
-  },
+  "data": "2026-12-03",
+  "atualizado_em": "2026-12-03T09:55-03:00",
   "dolar": {
-   "anterior": 5.5922,
+   "anterior": 5.5895,
    "pontos": [
     [
      "09:00",
-     5.5728
+     5.6144
     ],
     [
      "09:05",
-     5.5718
+     5.614
     ],
     [
      "09:10",
-     5.5657
+     5.615
     ],
     [
      "09:15",
-     5.5695
+     5.611
     ],
     [
      "09:20",
-     5.5646
+     5.6127
     ],
     [
      "09:25",
-     5.5779
-    ],
-    [
-     "09:30",
-     5.5778
-    ],
-    [
-     "09:35",
-     5.5697
-    ],
-    [
-     "09:40",
-     5.5678
-    ],
-    [
-     "09:45",
-     5.5749
-    ],
-    [
-     "09:50",
-     5.5747
-    ],
-    [
-     "09:55",
-     5.5803
-    ],
-    [
-     "10:00",
-     5.5824
-    ],
-    [
-     "10:05",
-     5.5917
-    ],
-    [
-     "10:10",
-     5.5902
-    ],
-    [
-     "10:15",
-     5.5854
-    ],
-    [
-     "10:20",
-     5.5858
-    ],
-    [
-     "10:25",
-     5.5865
-    ],
-    [
-     "10:30",
-     5.588
-    ],
-    [
-     "10:35",
-     5.5925
-    ],
-    [
-     "10:40",
-     5.5921
-    ],
-    [
-     "10:45",
-     5.5912
-    ],
-    [
-     "10:50",
-     5.5861
-    ],
-    [
-     "10:55",
-     5.5925
-    ],
-    [
-     "11:00",
-     5.5976
-    ],
-    [
-     "11:05",
-     5.6015
-    ],
-    [
-     "11:10",
-     5.6012
-    ],
-    [
-     "11:15",
-     5.5999
-    ],
-    [
-     "11:20",
-     5.6
-    ],
-    [
-     "11:25",
-     5.6046
-    ],
-    [
-     "11:30",
-     5.5991
-    ],
-    [
-     "11:35",
      5.607
     ],
     [
-     "11:40",
-     5.5996
+     "09:30",
+     5.6087
     ],
     [
-     "11:45",
-     5.5941
+     "09:35",
+     5.6069
     ],
     [
-     "11:50",
-     5.5963
+     "09:40",
+     5.6142
     ],
     [
-     "11:55",
-     5.5911
+     "09:45",
+     5.6193
     ],
     [
-     "12:00",
-     5.5866
+     "09:50",
+     5.6177
     ],
     [
-     "12:05",
-     5.5854
-    ],
-    [
-     "12:10",
-     5.5904
-    ],
-    [
-     "12:15",
-     5.5936
-    ],
-    [
-     "12:20",
-     5.5916
-    ],
-    [
-     "12:25",
-     5.5919
-    ],
-    [
-     "12:30",
-     5.5946
-    ],
-    [
-     "12:35",
-     5.5975
-    ],
-    [
-     "12:40",
-     5.5854
-    ],
-    [
-     "12:45",
-     5.5881
-    ],
-    [
-     "12:50",
-     5.5851
-    ],
-    [
-     "12:55",
-     5.5851
-    ],
-    [
-     "13:00",
-     5.5777
-    ],
-    [
-     "13:05",
-     5.5786
-    ],
-    [
-     "13:10",
-     5.5812
-    ],
-    [
-     "13:15",
-     5.5842
-    ],
-    [
-     "13:20",
-     5.584
-    ],
-    [
-     "13:25",
-     5.5786
-    ],
-    [
-     "13:30",
-     5.5831
-    ],
-    [
-     "13:35",
-     5.5846
-    ],
-    [
-     "13:40",
-     5.5816
-    ],
-    [
-     "13:45",
-     5.5822
-    ],
-    [
-     "13:50",
-     5.5801
-    ],
-    [
-     "13:55",
-     5.586
-    ],
-    [
-     "14:00",
-     5.5871
-    ],
-    [
-     "14:05",
-     5.5881
-    ],
-    [
-     "14:10",
-     5.5911
-    ],
-    [
-     "14:15",
-     5.5894
-    ],
-    [
-     "14:20",
-     5.5911
-    ],
-    [
-     "14:25",
-     5.5881
-    ],
-    [
-     "14:30",
-     5.5886
-    ],
-    [
-     "14:35",
-     5.5849
-    ],
-    [
-     "14:40",
-     5.5881
-    ],
-    [
-     "14:45",
-     5.5821
-    ],
-    [
-     "14:50",
-     5.5801
-    ],
-    [
-     "14:55",
-     5.5785
-    ],
-    [
-     "15:00",
-     5.5741
-    ],
-    [
-     "15:05",
-     5.5781
-    ],
-    [
-     "15:10",
-     5.5781
-    ],
-    [
-     "15:15",
-     5.5774
-    ],
-    [
-     "15:20",
-     5.5776
-    ],
-    [
-     "15:25",
-     5.5761
-    ],
-    [
-     "15:30",
-     5.5766
-    ],
-    [
-     "15:35",
-     5.5756
-    ],
-    [
-     "15:40",
-     5.5746
-    ],
-    [
-     "15:45",
-     5.5746
-    ],
-    [
-     "15:50",
-     5.5736
-    ],
-    [
-     "15:55",
-     5.5741
-    ],
-    [
-     "16:00",
-     5.5736
-    ],
-    [
-     "16:05",
-     5.5726
-    ],
-    [
-     "16:10",
-     5.5724
-    ],
-    [
-     "16:15",
-     5.5741
-    ],
-    [
-     "16:20",
-     5.5761
-    ],
-    [
-     "16:25",
-     5.5734
-    ],
-    [
-     "16:30",
-     5.5771
-    ],
-    [
-     "16:35",
-     5.5791
-    ],
-    [
-     "16:40",
-     5.5801
-    ],
-    [
-     "16:45",
-     5.5826
-    ],
-    [
-     "16:50",
-     5.5816
-    ],
-    [
-     "16:55",
-     5.5861
-    ],
-    [
-     "17:00",
-     5.5829
-    ],
-    [
-     "17:05",
-     5.5816
-    ],
-    [
-     "17:10",
-     5.5836
-    ],
-    [
-     "17:15",
-     5.5816
-    ],
-    [
-     "17:20",
-     5.5831
-    ],
-    [
-     "17:25",
-     5.5826
-    ],
-    [
-     "17:30",
-     5.5881
-    ],
-    [
-     "17:35",
-     5.5871
-    ],
-    [
-     "17:40",
-     5.5899
-    ],
-    [
-     "17:45",
-     5.5909
-    ],
-    [
-     "17:50",
-     5.5911
-    ],
-    [
-     "17:55",
-     5.5901
-    ],
-    [
-     "18:00",
-     5.5924
-    ],
-    [
-     "18:05",
-     5.5931
-    ],
-    [
-     "18:10",
-     5.5902
-    ],
-    [
-     "18:15",
-     5.5915
-    ],
-    [
-     "18:20",
-     5.5906
-    ],
-    [
-     "18:25",
-     5.5924
+     "09:55",
+     5.6233
     ]
    ]
   },
   "marcadores": [
    {
-    "hora": "09:19",
-    "titulo": "Ibovespa Futuro ensaia recuperação após tombo de 2% da véspera; PIB fica no radar",
+    "hora": "09:00",
+    "titulo": "Magazine Luiza sobe 40% e Tenda cai 43% desde as eleições; o que esperar agora?",
     "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMEZ1R1g5UGdYaW9Rc3Rycm13bnl4Z05BbUVPNlYyUlNHdFROYTd5S2FFUWpSTDBRVDhGb1VUVVVneGVGMmdwYk1peTRhcDRhLUVVM3JWblJnOElqSDUyeHdEam0yY080Yi1NeVlHUk42dWVkOXJSdHU0NDVnY2JMWjg4SmpIYUFBbl9iZDdDVVREclpBVjN2eGxCTmxVTEdod2dNdkxaUkxCVFptMWg1WVR6WTZPVlhzVFHSAb8BQVVfeXFMTWVpUHoyc0ptUjZVelFZMEpXLWpGU05tU044YzVBQjFRNDRsZ0FSSERtUmh6MllMRjZBWk54akh3MkJyQzFvNjdXSFlLT1JjdGk0encza2JSUDhJV0dCSTZqUjhtSnVsS3lKdmRLY1F3M29WR2FrR1ZBZGp0c3JCVUh4QUlJZWNHZVVNeG0wazVEN2RrTUFLMVhhZTNWNjF6TmZmY2swUk96QUNWdXEyTUYxWGhWSGtMMUFlUjM1NUU?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.1
-   },
-   {
-    "hora": "09:22",
-    "titulo": "Dólar tem leve baixa na abertura com exterior, PIB e leilões do BC no radar",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHFvVUs2T1dISXBWLVNQS2oySUtrLWs5cTlzU3BybkFrMnhfdU5wQ2h5ak9YRWo0Zzc1Z3VNV3RQWEtWeVVGSWxkYXNQRk5lNHJLRFBFbG5iS2o0RXRscG9iaS1GT2lsczhSQkZheWI1bGxIRnhLb2Z6R09GMXVtaTFIbV9zYllVWnAwWjlzcFF6SnU1SEJBSklrTEbSAaIBQVVfeXFMUEFkN2NXelBmcmgzVUV6bHJMcXRQbVQ4Tl9Dc191M1lFVWx6aXhFaFJlQk14OXZtazFFR0JwWXRreWRKMmw1SE45S2Rtb1U1RnVkTkEtcnhRekZBRm5aYmJkalpwRlNGeEtIM0FHTmZHUnhkY21lY0piN0hwSDBzaW45eVhDQ2ZZWEY4SEJiSlRTcVUydzhvLWktRUdVYjdaMzVR?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.18
-   },
-   {
-    "hora": "09:37",
-    "titulo": "Dólar tem queda com aval do exterior e resultado do PIB no radar",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPT3FpcXQwNUpuNXplbTZoTzlxWS1GSEhpR3ozNUJqbU00aVBwU3g5M0Z5VVh5ZFV3TDJ2M1VXWmZuYWh2dHBBa3hVazczRjN0M0xwbnhaRHc2TmxGY1ZuSUM5OXlIRFVWdnJaSlpJVUEtTFgxbUd1cmVrdHJZSWNUZnJZdVlkbG5HY2Q4QTRoZFhQV1FjUU4tSHdWNFpKMWN0X3Q0MQ?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.39
-   },
-   {
-    "hora": "09:41",
-    "titulo": "Dólar à vista inicia sessão em leve queda com exterior e medidas fiscais no radar",
-    "fonte": "Valor",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQXR3NXFaeVRLVFZJNHUzMFp2WjJVNFpHNW8tYmItUUhNcTRCWEZwUFlXYnVxU2lRdlJ3Q1dHRWRNWWVWNUJzSXg5Qlc5NmQ0ZGV0NUI0REhESkVicjZiQ3kwcXFuLWZSeTUxYUlvQXp0aWlsMzhQOWVIWFluRlRRRGRwWkE4RTZtYlduQllmYXp2OEMwZlV1b3pxdV8ydUZ1R3NlVkpxaHZCOGhaLTczLUhueDBpN3RYbXlvRWlONDNsR29wNUQtbmplSHZsSWVzTVJHeUxR0gHkAUFVX3lxTE03a1Q5RUFBZTgwQ2J2azV0anBoZmFCc0E5N09qQUtCWlJDdmlkd2dza19BU1NwWDBxQV9vbi1lTXprU21wZkpLUUF0clRPUmU5Q0RCd3ZxV21aMTZpQ3lIXy1yYUNrQ2FzZ0JXREtFTXZCLTNpeUVWbjJFV2NoWEhNdWltZmltOVJQY3haM0REbHZWcEtuZHNmd045czNiWU44OXZVMkFWWHZSR2NKemJHZnRoODhJb0YzbXJvZThvVE9tV0gtTXRYQ0Q5SVFaWE9HSFI5RUc5VlNFcGs2YzFvWkpnUg?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WDO"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.4
-   },
-   {
-    "hora": "09:42",
-    "titulo": "Itaú, Petrobras e mais 2 ações são as preferidas de 5 casas; veja as recomendações para dezembro",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPaHluM0Y5RHYyMmk2d2NhektWMTdYU2R3S21KV3MzX0F5ODAyR1BPanU2NmQ5Z1laR0hLUG9OaWFpSFZTVnR0dDc4Q281aVlXRXluV2x3ZzRUNThzRFc3emE0U1FsRlhMVE1iWG80dFZzU3dMQ3Y0NEY5WDJkQmYwaFNPeUpSQ05FSHJHQWM3SjZMUmF3NGVPVFlueFpmM3ZCMm9MRHEzb1dnRmRUbE04X3ZGRDUzVVNxS3MwY3ZGdWFQc0RhWG1IakEwcWNJZTNGMUF2bzBnVURnemlkS3FSenJR0gHnAUFVX3lxTFBZZjV1cHpGelF5SU9ZamxfVFgzSUNRYzVpQ0VPN3daWWViOFprOVEwTEJNMFhyWFVKTWh4ek1LWGtHZVUzVzFFZ0ptQWVBRC1tbWtnN3BOVE9LZ1hqS0VwWVJFQXVXZHAzU2lYdHZZUm1NRGxZMDFUdnptTTJURFMzQ0JpTkp6VXRKV055UU5aYk13NUZGM1V4VDdMX3NVWFpnMWRjd1k2ZWFnZ215NFlTNG5XejZwTkNGTVRHOHo4YzhaLWpqRXFhTTJTMnZxVDYtZE1WMWRQTzB2VTdmX0NORi1iMC1tdw?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "ITUB4",
-     "PETR4"
-    ],
-    "ibov30": null,
-    "dolar30": 0.4
-   },
-   {
-    "hora": "09:44",
-    "titulo": "Mesmo com clima adverso, PIB da agropecuária cresce 6,5% no 3º trimestre",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/mesmo-com-clima-adverso-pib-da-agropecuaria-cresce-65-no-3o-trimestre.shtml",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.4
-   },
-   {
-    "hora": "09:47",
-    "titulo": "Dólar abre em queda com primeira baixa do PIB desde 2021; juros futuros também recuam",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-primeira-baixa-do-pib-desde-2021-juros-futuros-tambem-recuam.shtml",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.19
-   },
-   {
-    "hora": "09:47",
-    "titulo": "Dólar abre em queda com primeira baixa do PIB desde 2021; juros futuros também recuam",
-    "fonte": "Folha",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNUJUcTcyZTg4U2VmOTlmVzRQOW5TMmtxUDNrTjN2S2hNcU15U1NpdDNlbkF4Q0FmTFBwemxscnZPT0NVZGE4TVFLeGJOYVVMX1hHb0FfRExhNktLMGkyWUxnVUYtVE5TcXkwNDNfRUVlQkhua2VXVzV3YXZCUDRsNnZLTFhRZGRPRHAtd2lsUDduNHptb2FOYWNfcDFaWnp6QnRMek5QY1ZDVFJNWWpzNndrUXMzczhvTTR2MHNEQ3dXOW5vblZrWGRqVS1aVDg2SVE?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.19
-   },
-   {
-    "hora": "09:59",
-    "titulo": "Fraude fiscal de R$ 1,2 bilhão usava créditos de homem morto e banco de fachada",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fraude-fiscal-de-r-12-bilhao-usava-creditos-de-homem-morto-e-banco-de-fachada.shtml",
-    "impacto": "medio",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.11
-   },
-   {
-    "hora": "10:03",
-    "titulo": "PIB negativo: taxa de juros acima de 10% há quase cinco anos derruba a economia",
-    "fonte": "Estadão",
-    "url": "https://www.estadao.com.br/economia/pib-negativo-taxa-de-juros-analise/",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.24,
-    "dolar30": 0.1
-   },
-   {
-    "hora": "10:04",
-    "titulo": "Banco do Brasil (BBAS3), CSN Mineração (CMIN3), Bradsaúde (BRAD3) e outros destaques desta quarta-feira (2)",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNhd1l2WW9ib2lnM1FrcHR4TzNGWFpRMk5Zb253Y1ZtcHBNNUlKMlJ3UnlFWWlFcGhDN3ZWRTI0X3o4dEhEeXU1X0dtdVdYVGxCbjFXaXhoVDlvczI1a3pWcGh6UWlhUVA1QmlLU0ZzLUNvSTdzTW8wZUlEaENkYVFXY1RpWmVLSDhVYi1xQzNmbno5a055azZ2cjA5Yml3bEN5OGJ0NDQ0ejl0akZ3ZkNFM09kYjFMa19TTXJwazFLRVlNQ19pNW11cw?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "BBAS3",
-     "BRAD3",
-     "CMIN3"
-    ],
-    "ibov30": -0.24,
-    "dolar30": 0.1
-   },
-   {
-    "hora": "10:16",
-    "titulo": "Ibovespa engata nova queda e ameaça perder os 174 mil pontos com PIB mais fraco; 5 coisas para saber antes de investir hoje (2)",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NLUtQaFIxdmtZZUlPenBEbmRxUFZscEVRV0FCQVlkeGZFVHVyaDlGX09CemUyUDR1VkZiRW00RTlfOGNuZ1o0M0xWRm1iV2R4eGFRUy1VQnVDdDhobmt1aF9xYmgxUTlIamU1RlJB?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.11,
-    "dolar30": 0.1
-   },
-   {
-    "hora": "10:17",
-    "titulo": "Taxas do Tesouro recuam em todos os vencimentos pós-PIB abaixo do esperado",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSTRyN1hpYVBFUmhWZlRlQ25TVTdqaFhDWGtPQ3pUeXhCaGVQcEZBTVF2MndpcTVqX3pKU2VtLUpYU241VGV0ZVNHQXljODhoRmVwdjVaaktyU250REw4cmt6endIUDR2ME5YUmtsLTlIZjdZeE5tYmlSNVVrblJ2cDZfODkyQ2Z2WGd4b21HczLSAZYBQVVfeXFMT1Rjb1I1Y3hJTndHWS1pUEFsUDRhaC0xbVJoY2NmX1d2d19EbEdCYTlFQ1R1dHZEdFQ1b1lqQ05nY3VaempUR1dONFloSXJiSTE4bDdOZnAtdGFGak9HREVRM0hmbThacU9hd1NDWjJKUTFEZ1dHTmRSdG56SExTYVhfaDE1c0ZLUXo5Nzk0clNZRC05YWRn?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.11,
-    "dolar30": 0.1
-   },
-   {
-    "hora": "10:28",
-    "titulo": "Ibovespa hoje recua após frustração com Trabuco e queda do PIB do País no 3º trimestre",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWndIQ0xSNjhQcTJfbGd5VUtGRTBwbmh5NThaZW5fYjNRbnlZazNxVkpDT3BfUDJqUm11LV9YUjhjVGFkZjV3eUtKc3ZYUDFoRllGWVg1bS1nYjdtcHJzbTE0elZ6bWNjMFIxVXdwRXhXTjdvdmxmUlk0d1BybVMta2VDY0owWjBHYnhYOGlTZU9NSndwNW84U0o3N1JJVzZqeE9vdmljZHdPbE1kUF9wZGtnenYxc2VSaUJ4YWJTSnNMelRLb2ZLUVVpQnpCaWZ2dmhDdndhaGlIOVl6d1ktMzJlSDRwZ2dtaFHSAe8BQVVfeXFMTlczQ1c5andybExnUUFCUS1SbDZQMjNNbmR4UktpMS1EVy11Q3pHNEVNSHcxRkphbk5nNHJTZ1ZfTXpYLWhmMU1fN25vS2JaN0M1TXlzOEVUaVhmVmRjeEJTT25pai16Q1pCaXVQS0VudHpqYmdPUExqNWVVc2NNbVNMS2tzckhselZ0RkVIZkhEWDFMZXh3bXQzMk9Cd2NRM1UzdmEtbDFDVnh0SWNQRlZzejBadVlaenNWWEZySXdPeUY3R2t4eGVwWG04bXNQM1dTVWNFTmkyVXJXVVNIbTVBYzRHZnc5bW9CaVU0YzQ?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.16,
-    "dolar30": 0.11
-   },
-   {
-    "hora": "10:45",
-    "titulo": "PIB encolhe mais que o esperado e Tesouro comprime taxas; IPCA+ 2050 cai a 7,10%",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQeWRhZlhvWFpPRGNla2trRnpZLTRTY0RNb2ZVM3RfcTdLQlFZQTBNRm90YldCR0FCQnZnSnlqd1ZIVDNpT0tJb0FUM1Y0ZEZKVG54eklHNmYzTDJWc3JGN2dxbF9VZTkyQkxWSHJ1NHQ4ZXExLU90OFVaTzd3bWl4T0lmbzVtMGlDdTVtUzRreW43Y2NIczRaZTBqOGtOOHNQLUtKRE5EWEdQTWNxcmdXT3BQTHcxcElMNmtfb0E3UzNGeldfZDAyZUtaUEI4Z3V50gHWAUFVX3lxTFBaRFlYdjhlcFpQb3FZbFJQNWJQVjRFUjk5eHd4Zmg3QXozcVNLdGNhQ1dPUlVuLTBaTzFCbXlILTJRRUdPSVVreGNzbnptbWF3RTNIQ2RfQXVZMXRmamQzWmVvamFTMUdmSXdlQTNPOWhUNzhxaEdCZDRlMHpNcHRzQk1YUUM4djFnYWllY09HZDEyT1pmN2xOa2NMQ0p3a1N2Z1I0MDdRNUFKUDVUUjRwZFppNFAtSkV6WVVESlNLTGdCc1V3Ym9LQjBLM1BOd00zdmFHTFE?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.11,
-    "dolar30": 0.18
-   },
-   {
-    "hora": "10:50",
-    "titulo": "Ibovespa cai puxada por baixa de bancos, incluindo o BB",
-    "fonte": "Valor",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc19JZk9tMWtVQjdHWFFJaGF0TGxndXpTOFFlWmZhY0pSTTJHYnRKOTBoQlBKZVFuZnRxM2lpRHlucXpqdXNOOUJmOFlBNDYwMUZpcHUxQmh6T2NOTTZCX29zc0JTWVRmX3R0ZFphZHdKUFRqRmJ6RjI3UXI4OWExcEd0SkNibHB0NE82TlNPNEh3Z1dkcHJjVHVvWG5hc3kzZkI4dXVMWnRMOU91R1l6WTR30gHAAUFVX3lxTE91Q3RJS2lPX0tRV3dCb3VmS3c1S2ZFTGZxeDNpZkhuSm12b0FPNmxKYmZLekpQMlZ0VDRpcktteFRqRHpMR2dEYy1qV2lBNWp2a01aMlQ2YlV5VGU1bWt4LXNjSmNNbWdsdlhSdXkzenIzN056UTZOeTJ1S0FHTGRBYm85Vnk3T1d5blpLcWZQVzNUUVJqTDBxRGUtMjN1ZGlYbVZudnVwOHFxV0hHaXlCRjNITm9LM2kzQWl0cW84TQ?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [],
-    "ibov30": -0.27,
-    "dolar30": 0.25
-   },
-   {
-    "hora": "10:59",
-    "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVVB5LUhIVGlzbmxnelprSTVTeGVJVjVPbVVXSnQzTVBQSEJ5dzZ0R0I0cUNIR3FJRTlxLWdxV25mRkcwQUttQW16VkcyanI0eUdWVV9CWUFsV1MyalhYOGc4a1Y2d0Eya3VuTVBzNnBveGhxcGVBbzNWUGZiWEhkRkZFUnNBcGhGMHU0OGROaXd3TFJ5ejYwaGtaX0FiWmRMcU8tNTYtUmVxSnYzZTBLSTlpdnU1OXZhaDdUaXdXOFMzb055MllaWmVxMDQ0OUh2bXd6ZGh4X3DSAd4BQVVfeXFMTi13WVlWVVcyTWtIYzg0ZktUNHFaNEhWN1F4dUc2UFNvRUt6bEtwS1NLU3hQSS1hcHZUWExOVEpxOXRuYUpLRFgxREdBR0ZVaDlMRmJxRDFuVTE1WUdJTFZ2NFVTR3laS0ttM2NpZTBaOWpPMnZla3VmdlBJcEVLQ1RWZlRRT283Q1kxOFRUV2lMTkZUbk1tZTJzSENIbVBvTzNsTWd0RnBqOWdwdWtqOGtqNEdPNG9lRmh2a2FQMkxvT0tTTjgyclZpTThmUk9WaXpsaF9oVjZFYS1hdmd3?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WDO"
-    ],
-    "tickers": [],
-    "ibov30": -0.28,
-    "dolar30": 0.22
-   },
-   {
-    "hora": "11:27",
-    "titulo": "No Japão, iene atinge mínima em 4 meses ante dólar e eleva alerta para intervenção",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcW0tTDV3RGZkSnc1dUlLRFh3RDdBQVRsMW9rUHpHYkJUQ1gzWnNWN0pRZEFEN1NzSm1qbnZNSmxSTDFmMnNBSkxmUEVVLXpWdWxxVUNIMlp5bVVKdHlZa1RYZTVZb0N2Sm80Y0t6ejgwTXF3WEgxdHlLTG03dHZENXZTSG5XOThmdW5BWHNnSTl4SlhLMHlJcWVXbUp2cENvZS1zZUVHampadmwyeGNTRjdiSDhsb3ZTc2p6SdIBwgFBVV95cUxPMURHUjNVLUtLTlVPeG42RWlRbkZmMWhQekt3WGRiZnM3YVFsalFzWXNiMUh3a3JzdjIzQmY0Y01MNlZjSkVSMmVyOTRTcG05bFRXX09kMGN4dFFLc0RHQnNWcXNsYWhickpTSVVWOFNkOGt5RWl1MEJ3SmZ1TkVONVlkcEpKN3BTaG9JbGt6TmU0SlpiUXoyT3NHSnpEOGRQTVRMNTEzZndwNnd5eXYwRjhhejRRb0xiTExZM1BhZGJ2UQ?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WDO"
-    ],
-    "tickers": [],
-    "ibov30": -0.14,
-    "dolar30": -0.24
-   },
-   {
-    "hora": "11:35",
-    "titulo": "Banco Central vende US$ 2 bilhões em leilões de linha",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoONIBmwFBVV95cUxQYXYwaUptUFlkb1JiYVlzZlAzaHV6TFRhOHgwTGtiQmlEajc1M1Y1RVE3bUNtRWtLZGIyZUxiU1pxMloyNHFEMk0tRS13ci1vVzJ3anNDbWpBczY2V2w3TE9GNHhKRHpkaGtZME45dHNMX1VhckxySUdLUk41YUl5NVI2NjBzem5BYV9tYXFKNHI1XzNlUnZUMXBoOA?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": 0.56,
-    "dolar30": -0.36
-   },
-   {
-    "hora": "11:51",
-    "titulo": "Wall Street tem direção mista com dados de emprego e Fed no radar; Nasdaq cai quase 1% puxado por Nvidia",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GcEhGczJ3bHU2TlprSTNEVlpOdTEtWVRLT1U2TFlrMGljQjhxUDF5eWtrcm4tb29lYk5YZ0FLRnF5aU9DVFZQY0duamdFbFUyZ3JKNTZsUmNaa192eUlSSVRqMkwxMVFBZnpob1JfNldIZw?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": 0.53,
-    "dolar30": -0.08
-   },
-   {
-    "hora": "12:09",
-    "titulo": "S&P 500 e Nasdaq abrem em queda com cautela sobre juros do Fed",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ3NPWkVQWllsd1NOOWM1bXlBcW9tNVhkN3BydHJLZy1rQ3ZfYjZuWHVPM0pXYUFBcDlZdW1kWk01eWh5UU5JZ2U2WW5VTS1Gb2p3SmpOMFNISHNUckFQWjEwa1k5bmVyUEs2ZW1WbzFua3c1b0FCUVZScE9xMEJSVmlzTW1NNFJqWnhVS2J3RF9nLWFuTzVpMkdFU3pOQWVhYUdvZ281MkpYM2hsRVIyUW50YUM?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.05,
-    "dolar30": 0.22
-   },
-   {
-    "hora": "12:17",
-    "titulo": "Ibovespa tomba 2% e dólar vai a R$ 5,58, com repercussão no mercado de falas de Trabuco na Febraban",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ1ZzemRXNXQ0MjZtanJuQy1IX1lFazhmZDV4dGlPa2RtdlBEd0RTRGZBWC1WVVlDQTZrSUtXRjhOcFdhNzN3bmgzQ3dLWl96cWNJOWJZRUxwNEJXcnpLclBvblVnUXRoeTZBX0pDZnB0bU9PdS1OX3FYbHNuLUhCdTlnT1JITWJvbkpKQVoxTHB0VDA1NWhnZ1VmaG9Nb3dtZ0Q2YzU1ZFgtX015TmF2V2UwTGFpRDVKLXFVaVVUZW9sOVVtR2VOczJ4aUpkOTlQZ0lScWlsNlBKSXJhY2Z6NEFxanEyTnh3?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO"
-    ],
-    "tickers": [],
-    "ibov30": 0.03,
-    "dolar30": -0.1
-   },
-   {
-    "hora": "12:22",
-    "titulo": "Não está claro se segunda etapa do ajuste fiscal será enviada ainda em 2026, diz líder do governo",
-    "fonte": "Estadão",
-    "url": "https://www.estadao.com.br/economia/paulo-pimenta-lider-governo-segunda-etapa-ajuste-fiscal/",
-    "impacto": "medio",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.08,
-    "dolar30": -0.12
-   },
-   {
-    "hora": "12:23",
-    "titulo": "Trabuco terá de evitar uma estagflação? BTG prevê economia quase parada, inflação acima de 6% e juros altos em 2027",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOLUVsRXNnN2xCbnRiVGhwTFBsRl9URmhwaGxSMjZYSkR0U1JjbE1yU1hrV1FHaWxKRmMyNS1FY3BIdzBDLVBRR005TTNyMW9DeF9uR1dDa0dmc011d3N1c1l5LW0zRnRkX29SaDdJOWFnMzVPRTNiTGhwZ1Vhbm8xd2tRUzZ2anN3Zm5Nc3pUYlF2TE5SV1NzUktLVW5EWmtJSEFPaTNhYVloX2Y2Z0NPcjcyRVlsSlVfUF9JT0JfRmhNZVdBdnlqZHh5TzBmS3hiWWhPMWl3Tm0xMWZRV3ptTkpB?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [
-     "BPAC11"
-    ],
-    "ibov30": -0.08,
-    "dolar30": -0.12
-   },
-   {
-    "hora": "12:27",
-    "titulo": "Ibovespa tem leve queda em pregão com PIB e Durigan e Trabuco no radar",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa2hQZGhLdkJ5eFo3NkpRdm12clJCY3h4QUdybzhyY3IyNks1TEpyel95eDhoc2FlQjMtUjgzSVZSWWNuS3BEUVYzNExfd3pLaWZBMlB5VENvWDd6VVRURXYxZUROM1FvOWpVZzZlNnJSeGJwLTNaQ1ZoUUZoUzhFeVdrR09ieVVqcGQyYzVUTWxyYTdlMUxMNDluVlZmNGNCUmtBcjdKZ3ZGV1HSAbABQVVfeXFMUHA1bUFiT19FSjc5c2Q3ajBkWnpIcWVwekpZdXpmU0x2amJTZzBZWkNXcVFrcEZmWVpOR1E1T3BKOWVfSXBSQXFKQzNRWFloVW96dFFYeURERHdESkczc3pmTUpDU2RfZlFJcWRzNnd3U2pHQXo2WnVhNmh5bC1UWXpvMEp3S2tnT2FFR21RVTgzRl9HaF9PMlBFOWZOZm9pTndoZUFvVzFoZjFwd1h1X08?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.12,
-    "dolar30": -0.12
-   },
-   {
-    "hora": "12:30",
-    "titulo": "Por que Warren Buffett recomendava investir no S&P 500",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/por-que-warren-buffett-recomendava-investir-no-sp-500.shtml",
-    "impacto": "alto",
-    "ativos": [
-     "WIN",
-     "WDO"
-    ],
-    "tickers": [],
-    "ibov30": -0.05,
-    "dolar30": -0.17
-   },
-   {
-    "hora": "12:52",
-    "titulo": "Durigan confirma novo pacote fiscal e diz ser ‘natural’ queda do PIB com juros altos",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRm54VlIwRjlCUElYcU5ycTl2aVVyZWh3V2NEQWhUaWRzYTgzME1UWExqamJ2cng1Ykl4QWVPQW11cm9kNmFMT1M0RzhRRkxPM0VLVm12YnloczBubmZSdzY2cXA1dHp3bmo1bHNCdFUwSV9xOGNqa3NxdC00WlF4TGxBZzlGMEY1WkN2WlVIN3NjTmRyMGktWGhRcUFxREV2NlJmbXVHVWx4TlJ1dmZ5bHdDTTJNTW5yaFZnLXRR0gHDAUFVX3lxTE1VelFMbVBEZHBvS0xudEdScTh1Wm1UcVVvMWpWRWNUV3BLQWtoNkVTQ2U5LU5nWFZRQ0F4YTlCLUUwUnVMZlBaN3BJOUd4M2dSelBBRW04VXpKYzk4Sk9pTmZrNVR5QmNqWDIzNm1KQ3ZvUlE4VEctR3puaXJ6dDE0ZXBDUXU1LTgwZF9aSHVTMHVxN1ljelJXUTN2WmQ1aFJvZ1djYThXeGZUdTdDNWhuQTBCQko4VXBVWFpRcUJGYkNIdw?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": -0.12,
-    "dolar30": -0.02
-   },
-   {
-    "hora": "13:26",
-    "titulo": "Petrobras considera queda de ações como temporária e espera retorno dos investidores",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWEZLdGh2Q2JFeHozc2FpNXh1cmNDVE5BeXo0YTRLNE43b2hvWlo3V21qWTBjQVNxb0RXMWUzeEoxMWVMOVFXc2xlOG5iUVUtWFNSQ1ZRNXVkTEtlczdvVFVwT3NsQ251VUxfX1Q5dkZSZERBV1dfdjZoT1MwaVpjbmt0amp3NmkxS2wwZGFvZ0hBVFhoM21pMThINHp0NW9UMm5nYUd3c1U2dHVnRG96em9LVHlrdElERW41QmFFQU3SAcYBQVVfeXFMT1VSZFVHRnByMVF2VnNEbDJoM3NYQ0ducUR4X1ItZmRvTUUtMlVGalJhUm4xVl8wMEJvbjhOR3NJbkROZUh4VndMWXZFclkteDBXTlBmNlFhbW1wZm01Q3VmWGdnNTZhOE42YTlydkEyS3UzdHp2THlpN0JQenM0eXFjNm40YmVvOVFDdFRFNk9hVzI3VThINXJvMHFCMUJoQTA4R0s5YjlCbGQycF9nVEI3LU9qZ0dXdTk2X0Z5dFhFRzByNlpB?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "PETR4"
-    ],
-    "ibov30": -0.06,
-    "dolar30": 0.13
-   },
-   {
-    "hora": "13:43",
-    "titulo": "Transição energética precisa caber no bolso da sociedade brasileira, diz CEO da Petrobras",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/transicao-energetica-precisa-caber-no-bolso-da-sociedade-brasileira-diz-ceo-da-petrobras.shtml",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "PETR4"
-    ],
-    "ibov30": -0.26,
-    "dolar30": 0.17
-   },
-   {
-    "hora": "14:35",
-    "titulo": "Macy's stock drops 15% as guidance underwhelms Wall Street",
-    "fonte": "CNBC",
-    "url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [],
-    "ibov30": 0.26,
-    "dolar30": -0.19
-   },
-   {
-    "hora": "14:52",
-    "titulo": "PIB em queda mostra perda de fôlego da economia, e pressão por ajuste fiscal aumenta",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-em-queda-mostra-perda-de-folego-da-economia-e-pressao-por-ajuste-fiscal-aumenta.shtml",
-    "impacto": "alto",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": 0.07,
-    "dolar30": -0.04
-   },
-   {
-    "hora": "15:34",
-    "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSUF0R0hwX3B0WEFjbWdJdUt3ZXNfd2k0SExWaTJxYjE4QWVJT2tUSmNuMU0tY3VHeXpfNGliTm91US1DajZXSXlIdmNXS1o3SDBxb3RLaWdDMkw5Qm9RYlBsc2FqR0UyTjh3Ujhwd1JxNDF6d3h4QU5BemRUWTg4M2dKbklnRUFCX1ZhSHp0QWNVaEpCa2VVbHg3WjFzVzRJRDV0RXFYdjc0a3VjQVpveEE4cTlTYS1IcHhWUXJSc2M4R0kzSjBqcUM2UWxWSlFVV2k3OHZPaWI3Y2gteVZKa3pPNlBRVEoybmMwOUlB?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "BBSE3",
-     "WEGE3"
-    ],
-    "ibov30": 0.08,
-    "dolar30": -0.05
-   },
-   {
-    "hora": "15:42",
-    "titulo": "'Proposta da GPT era muito mais interessante': Trígono vê R$ 7,50 do Mubadala como pouco para Kepler (KEPL3)",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNV9jY2VoSUJoUDI3UWlhUHZlSVNpb3JLcS1xSEowczl1WThlbHJ5bEtJQXlodFJ6Q05Ld0x6VmRkNk1lOEhNd2xmYjR3Sy11c3FIczI5VzJHMWFkdm1BMUZvXzRKWFBSZGUzczJPOGE2UE1fN18tOGtnUE1yRVhJd2h2YnVmUlRWMExXYWl4YU9QSjY0MHI2OFNpaUJXOXI3b2NrdzZvMGJjMzNvYVFTMER3aC1qdEt6UE56Umpob1RrcWhoclJMZzNTeWoybVppamFmdTNad011WlRwNEVXVW8tMA?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [
-     "KEPL3"
-    ],
-    "ibov30": 0.08,
-    "dolar30": -0.04
-   },
-   {
-    "hora": "15:46",
-    "titulo": "Magazine Luiza e Vamos lideram viradas da bolsa no rali de novembro com Trabuco",
-    "fonte": "Exame",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQklrZFJMTlpLRUp0dWUyeFllYndJbUpCSlBRbFB6Q0c2eUhqZnk5MEpHVXNqZDg1Y25jNmVteVFZSFA2Z1hyZ0QxbnJCdWtxSTN2QnZjUzVEemFBYjZyVHNfR3pSVDZOSnk1VXNSZUNhR1FkdWk5ZXlqWVJjWHFIUUtsU3BlVld0VFBRNUg4QjdTYlF6OUhqcGp4ZWFhQldjSTJ5aE5KUHlWUHhFUDZiSUMxSW0?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcmNjWkhrT1hyNWdCQUhMWmQxaG9zd25pTElfaExMWW9zS3FLM2Fvby1WY2pYZTFiVUVfRUJhMFlRWUJ0RnVTWDUwMEQ2ODl2OThBRldEdy1UZzVmOHpaVXJ2LXk5dGZsWjJDZExSSXl5d0Q3b3FRUHZOUUFpdi00U1RwakJFWVczd3RlTnNmVl9laTZKNlFCd2RQbTU3N1Z3b3JUSTZiQ2dzUVdOd2Vqcmg5ZGNXeWRxakxF0gG7AUFVX3lxTE1yY2NaSGtPWHI1Z0JBSExaZDFob3N3bmlMSV9oTExZb3NLcUszYW9vLVZjalhlMWJVRV9FQmEwWVFZQnRGdVNYNTAwRDY4OXY5OEFGV0R3LVRnNWY4elpVcnYteTl0ZmxaMkNkTFJJeXl3RDdvcVFQdk5RQWl2LTRTVHBqQkVZVzN3dGVOc2ZWX2VpNko2UUJ3ZFBtNTc3VndvclRJNmJDZ3NRV053ZWpyaDlkY1d5ZHFqTEU?oc=5",
     "impacto": "medio",
     "ativos": [
      "WIN"
@@ -1287,101 +68,68 @@
     "tickers": [
      "MGLU3"
     ],
-    "ibov30": -0.02,
-    "dolar30": -0.01
+    "dolar30": -0.13
    },
    {
-    "hora": "17:13",
-    "titulo": "Ouro fecha em alta, limitado por dólar forte e juros do Fed",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMXZ1UmdCaUNza1pLeXgyWjB3ZnZYa2VES0h6VzdzTDdQN3NPN0hwcW8yTF96ajMycHlzMUZqYWM0YURhVi1aVXhJZE5QLW5FUmN0YUVTdWozX0VDd24wRXNfZW12N0xJQ01xUG50LUttZjZkZnB3TmFVdDN5dVFaOHRxRkJHTXNBTUtRRWJUaG44MnlDSU9nWXRnQjljNEstYWFKb192cE04eEJDYUdoUW55R3lpeVRZS0NUeHZYUHJWZGxjZXZiYVQ3RnBORXo3MnRETmpxRQ?oc=5",
-    "impacto": "alto",
-    "ativos": [
-     "WDO",
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.11
-   },
-   {
-    "hora": "17:18",
-    "titulo": "Why the Nasdaq's win streak is at risk — plus, a nice update from the Modelo brewer",
-    "fonte": "CNBC",
-    "url": "https://www.cnbc.com/investingclub/2026/12/02/why-the-nasdaqs-win-streak-is-risk-plus-a-nice-update-from-the-modelo-brewer.html",
+    "hora": "09:10",
+    "titulo": "Ibovespa Futuro cai 1% com exterior negativo e expectativa por medidas econômicas",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOXFqX1RpWUNhQkFtcGdGOEQ0a3lUbktnSGdYWGJQYVlSNEN4TU1rd2RQM1QtTXZERWc3dE05VWJYcVcyT2tsX2JnYjJOQjdnSnRweFRxMk9ISGt2Q2R0eG5uYW5Sa0RDcXpfZGxGemNYb1U0TTlzVnpNQlI4TEI5Rnl5UWdYUnZBa01pZS1HdFlmak1ka2QyblZoaDduSVdlWWZWdXViUWZ2T0todHBXYkZ4NEdzNTRv0gG-AUFVX3lxTE1LLXNSLWJuTHc4Vm42Vm0wUTMtaHRSYWl5a2NBMWxJTThPUlEyTnRsSTVaVlJTdVpoWS1tTlk3Z2Z3dE90WjFFaUNFeXlBcjdxZGI1NktKOGdWM0t2dHZuYWx4UWt2M0lIejZkbnBlay1jV2RVSF9mVFhMSjZVUWRHcG9JZFJSSmlrNkEwdmNuSGZLLWR2SVJKSnNvRFNjT2dJcVVjX0NydDZiZzNMNlZfSWtqd1lMZWhOTk1RalE?oc=5",
     "impacto": "medio",
     "ativos": [
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.17
+    "dolar30": -0.14
    },
    {
-    "hora": "17:22",
-    "titulo": "Dólar à vista encerra estável com investidor à espera da nova equipe econômica e do ‘payroll’",
-    "fonte": "Valor",
-    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZlJ1cDh2bi0xTjBISlVYRk5VVmhCdnpoNFhiTzFCMjBxZTJzbHFQUDhuaWRLYnhTSG5IclVkQWtHS0hIazV3ajhtVlFmWEl1YktBYXl0b2M4eWtiRVRJdVFIVm9SUWhqbmQzWVltUGlPaE5qTlJhRW4ybHRMMVdlbzc1RWZJQTFOeXUxVmNhaDRTTE1RWXljQ18ydUYycEtzeXJNWEItWmZqeVlXQVpmMnlKUHpfbUFvbkthSm1ObElHMjBuNDJXYmtRVmdVM3ZiaUFpSGxxUGk0NjgzSi1VWTlBSdIB8gFBVV95cUxObjlqTmlWem9XaFpJaVZoQlB5Xy10R1BMcFgzLVdzU2dKVHg2MVp1RjRtelN5RW9FMmloUjB2blhlTDNDbGFMaFozVG5ERHZPNzlQWjQwblpuNUgyTHQ4M2w1Y3JWMjVGTG96YU1DVTdJZXFLMkZ0VjJKenVwNDIzZFBsWGFGcXBvS3l6UENiV1hKdkR0VFhTbnNIQk9jVXRlN1ZGOXhqMGF3U2hFRHRxTU9LYW1PMy11dTRMVndXZnhkbVF4T1Z4MDJDQ2xqd2ctaTV4WTFaNnBVMXotRGxpRjJlQkJSdnRERVVValR3RjQ1UQ?oc=5",
+    "hora": "09:15",
+    "titulo": "Dólar hoje avança acima de R$ 5,60 com exterior e transição na Fazenda no radar",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcTE5R29KLV9Fb0R6alY4WTB1TW9HMVhnS0RDS2FLQWJDcWs1bVpTVkR5SEJLSTJsenh5X2pXSGg3MUZ6c2xyOHR4NC1lX2FMT3BBc2VMMV9pWnlNYVB6d09tUEV0OEVSNFhkUVRYMjRicjlsczRxclpxVFFHdnZwRHhkSWpVaHdTcmlSV2YtQmM4TkRCVlV3MzRVdFLSAaIBQVVfeXFMTVJFYzFtM25oanRmTzVtSjFjTmdWVFlYNWNBa0gwRnNpMjkwWHZpOHdYakdkQTdicERFTl96ZHIxRDh0NXoybGIyNGR2Z3dPS19IdEZYLWxicDU5WDc5OGZYQ1VNR0EyTlFaRE5IejlTajlERlNQYjZJYWdnNElJci0zQUFnWkxYUzVTT0JhQXZnU05oOE5ZbEM5aDBmWFo4cFlB?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.14
+    "dolar30": 0.06
    },
    {
-    "hora": "17:25",
-    "titulo": "Dólar fecha perto da estabilidade, a R$ 5,5873, após PIB fraco e intervenções do BC",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOWdYMjZ6RTFQOTZ4dGdkNFZVQmhwY2FoeERPejRDTmpWeEU3cXRrblhDLTJDWk4wRWJERWI2U0lCdTNhT1gxTWtEZEptTG9DczA5MmRkd0kxVDhQNEVTU0F0S0tRSktSYzQ4Z0x3U2Q0QnBiMkhZQm4zdk40YjEwMm9Oejc0Um84WmQ4STRjSHhWOVN1MEt6V0llZW5IdWFmLU9rMzNaVVIwNHoxb1RjdkZrUmhyQQ?oc=5",
+    "hora": "09:24",
+    "titulo": "Juros futuros têm alta firme com liquidez baixa, alta do dólar e antes de leilão",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZWlhclM4OExrd2ZpNHVsazJwQUF5UTVZOWZUcThxQ09lR2VLTFJqeVJNQ0Rzd2VqelRmQWFsZ0NnUUNFM1RyVXdLYlkzd3V0TnlXWjFIMjM1bmhuNENlSmpNWjZmODBDNHZQc2syaDZVUTJHZlAzdWJvVXFDZUFwa0RMU25PQTZ3X05iVkpNMGhKalBqUTl2cDdsekRob2JEYzVWaUZqakM3X0dtUUVsOXZhUU4yb1VxU01aVnNGUEJWX3dzM2VPWFRrbTk0RHdzNkpn0gHiAUFVX3lxTFBmd2VfWHo2OE9XZEVDMjhMVVZZQktuRW1YSGtSbUlqNHVDQlNSWXJQd0haeTFkMUFfWW0zMnIzZ0pObW10WmNZUjNIRkp4TldwUjFJZjJ2Qmdna0Z0NTEwbHdiMlhrR1pJLWstbXpvRFlBQTRzcDMtb3YtRGRwV0x3RU5yZnNfeldmbGxVd1IzcWVMdVdsb3dtc0JjOUI2Zk90c0NRQzQ1c0l1dHJ2UDkwbjAxNnJqNnhhMUdNYkltNy1raEFWT3B2S1NmR1FfdXE5Rjl5bXJEVHZXbzhjR21ZZFE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "dolar30": 0.09
+   },
+   {
+    "hora": "09:36",
+    "titulo": "Dólar avança de olho em PEC de ajuste fiscal e baixo apetite por risco no exterior",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdTlxVWxJYlNfTTdNeldHaTdwX0hHYUlTWjItZTRfRGE2SkpxNUtjRnAxdUs2c01pRFpVUHcxZDZBZDEtUDE0VzdmU3IzX3RJZU1jR2FnYzdhVlJneDd1cFNOeGk3VHZwaHRwWDA2UnFmVlZDcEt4TDlhMERkWVZDbW5xa25kUFBFTC1xNDBLNGc0b0g2NFlkbGlVSERYLXhfY3lVSHBFOE05VTlMZXcwZTRDbnVLYmgwX1JlaWpzdGVtOHJad1g4TU04N3o2elN0bno2TUFRY9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
     "impacto": "alto",
     "ativos": [
      "WDO",
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.15
+    "dolar30": null
    },
    {
-    "hora": "17:25",
-    "titulo": "Durigan dividirá com Trabuco decisões sobre nova PEC fiscal",
-    "fonte": "Agência Brasil",
-    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-dividira-com-trabuco-decisoes-sobre-nova-pec-fiscal",
+    "hora": "09:43",
+    "titulo": "Inflação na Turquia ultrapassa os 30% em novembro, com alta nos alimentos",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOWhWd0F1Ym5ITll0ZVhqMUVQXzU2MXkzM2tERUlCLWJMYTg0RXNPWUVTbm5GUjV1NW9qMFJRdndXekNNMTNPU3hYTXFBUFladEFHa29TdnJZVEJhZjFtQkh2dkdzSmQwN3hsdkRQN3M2UnBJcDg2aDFmMVNGaFd0N2JUMDlWTGstemR6ald6UW82c3YxcnViSFFpYnAzM09hU3VlZXlQNEpEME1wZ0JFaWRlLWlwUzFIOVRiVl9GeTFYby1Jai1BVGxB?oc=5",
     "impacto": "medio",
     "ativos": [
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.15
-   },
-   {
-    "hora": "17:38",
-    "titulo": "PIB abaixo do esperado vira munição do PT contra ajuste fiscal, e partido apresenta proposta paralela",
-    "fonte": "Folha",
-    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pib-abaixo-do-esperado-vira-municao-do-pt-contra-ajuste-fiscal-e-partido-apresenta-proposta-paralela.shtml",
-    "impacto": "alto",
-    "ativos": [
-     "DI"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.11
-   },
-   {
-    "hora": "17:54",
-    "titulo": "Eleven traça três cenários para o Ibovespa e em um deles o índice supera os 240 mil pontos",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPVkpOckJ6NWdVS0RhdUFGajY3U0ZISkhjUUV6OFlZN0ZnRmYwVFEyVXBxZFZWTzEyUGl1R2RFMjVKU3hzM3NOUzhZMUh0LUgtS2lHRUMtT20zS3pqVkR6OFZBRXhwZG5TUHhuVFRvZHBKT3dMQVFLdVZQMVM4VDl4YTVFalE1azRxMlk1UTF5NmxzQzNFTU56amwwWnZmMlgxNXRFUUx2TnlSTmc3R0QxSzlhQ0drNHpCbGFBRjN1VUtJT190Q3Q2aGVIOGIzNVpzaGRpbFRINzRhWGRaMkgtZFcxT2ZzOUIyX3U2Rl93?oc=5",
-    "impacto": "medio",
-    "ativos": [
-     "WIN"
-    ],
-    "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": null
    }
   ]
  },
@@ -1722,7 +470,7 @@
    "em": "2026-12-03T12:45:54+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T09:53-03:00",
+ "atualizado_em": "2026-12-03T09:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1803,19 +551,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Magazine Luiza sobe 40% e Tenda cai 43% desde as eleições; o que esperar agora?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcmNjWkhrT1hyNWdCQUhMWmQxaG9zd25pTElfaExMWW9zS3FLM2Fvby1WY2pYZTFiVUVfRUJhMFlRWUJ0RnVTWDUwMEQ2ODl2OThBRldEdy1UZzVmOHpaVXJ2LXk5dGZsWjJDZExSSXl5d0Q3b3FRUHZOUUFpdi00U1RwakJFWVczd3RlTnNmVl9laTZKNlFCd2RQbTU3N1Z3b3JUSTZiQ2dzUVdOd2Vqcmg5ZGNXeWRxakxF0gG7AUFVX3lxTE1yY2NaSGtPWHI1Z0JBSExaZDFob3N3bmlMSV9oTExZb3NLcUszYW9vLVZjalhlMWJVRV9FQmEwWVFZQnRGdVNYNTAwRDY4OXY5OEFGV0R3LVRnNWY4elpVcnYteTl0ZmxaMkNkTFJJeXl3RDdvcVFQdk5RQWl2LTRTVHBqQkVZVzN3dGVOc2ZWX2VpNko2UUJ3ZFBtNTc3VndvclRJNmJDZ3NRV053ZWpyaDlkY1d5ZHFqTEU?oc=5",
-   "publicado": "2026-12-03T09:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
   },
   {
    "titulo": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
