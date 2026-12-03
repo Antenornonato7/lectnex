@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T12:23-03:00",
+  "atualizado_em": "2026-12-03T12:25-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -107,11 +107,15 @@
     ],
     [
      "12:05",
-     172107.0
+     171889.0
     ],
     [
-     "12:08",
-     172067.0
+     "12:10",
+     171988.0
+    ],
+    [
+     "12:11",
+     172056.0
     ]
    ]
   },
@@ -280,11 +284,15 @@
     ],
     [
      "12:20",
-     5.5954
+     5.5969
     ],
     [
-     "12:23",
-     5.596
+     "12:25",
+     5.598
+    ],
+    [
+     "12:26",
+     5.5959
     ]
    ]
   },
@@ -1090,13 +1098,12 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T12:23-03:00",
+ "atualizado_em": "2026-12-03T12:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1105,17 +1112,6 @@
   "Valor"
  ],
  "noticias": [
-  {
-   "titulo": "Wall Street abre em baixa com expectativa por audiência do CEO da Nvidia",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYWpwS00xMlZURUtabk1rZ2wyS0prcGtIekVPLWJSNDNNNHloWldOWVQxWjR3U2lTSUdzcWRDM2d6UkxCaTdsVDIxY2YtbnVVNUE5Mm5xSDc4U1dlS1dpS1BUMG45dHZ1UjY3NjFsRHNZVlhSamNDRmNUaXkyLWloaHVrV2JZOHdmZC0zVUYxMGpJOC1mV09XSXRNSGppam1rVk9TTlVjQjZIeUJldThpTXgtT3k5em5CdnJYdmVLY21tVGM?oc=5",
-   "publicado": "2026-12-03T12:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Além da credibilidade de Trabuco, é preciso apresentar propostas com urgência, diz ex-Tesouro",
    "fonte": "Estadão",
