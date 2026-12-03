@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T11:58-03:00",
+  "atualizado_em": "2026-12-03T12:00-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -87,11 +87,11 @@
     ],
     [
      "11:40",
-     172515.0
+     172501.0
     ],
     [
-     "11:43",
-     172550.0
+     "11:45",
+     172474.0
     ]
    ]
   },
@@ -240,11 +240,11 @@
     ],
     [
      "11:55",
-     5.5966
+     5.5962
     ],
     [
-     "11:58",
-     5.5962
+     "12:00",
+     5.5989
     ]
    ]
   },
@@ -976,7 +976,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T11:58-03:00",
+ "atualizado_em": "2026-12-03T12:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -991,6 +991,32 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+   "publicado": "2026-12-03T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa recua com Petrobras (PETR4) e NY; dólar sobe e opera no nível de R$ 5,60",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
+   "publicado": "2026-12-03T11:11-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Lockheed Martin unveils cheaper missile as wars strain weapons stockpiles",
    "fonte": "CNBC",
@@ -1077,19 +1103,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa recua pelo 3º pregão consecutivo com fiscal em foco; dólar sobe e opera acima de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
-   "publicado": "2026-12-03T10:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
@@ -1135,19 +1148,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Magazine Luiza sobe 40% e Tenda cai 43% desde as eleições; o que esperar agora?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPalljcTE2VzRaRzVHRWR4RTBWMlNpWEVCbTN5ajA4dkhKaEVCYU43TjZVOVBUOURralFhTTRlQkRMZHRvR2xoNXRMUVZlSS1McWhKd0VmRVNjaGtEUUY5bHExbkpMZzREUndDWEp5dkduWkhlZHIxclBSV29mcWl4dWhIWDhINWNpOXVCRDlzTHY1amJ3UklVVm9xVW8wN1dxamU2NVFZQ3dDNmt4ai1ITHJ6bnRVQdIBuwFBVV95cUxNcmNjWkhrT1hyNWdCQUhMWmQxaG9zd25pTElfaExMWW9zS3FLM2Fvby1WY2pYZTFiVUVfRUJhMFlRWUJ0RnVTWDUwMEQ2ODl2OThBRldEdy1UZzVmOHpaVXJ2LXk5dGZsWjJDZExSSXl5d0Q3b3FRUHZOUUFpdi00U1RwakJFWVczd3RlTnNmVl9laTZKNlFCd2RQbTU3N1Z3b3JUSTZiQ2dzUVdOd2Vqcmg5ZGNXeWRxakxF?oc=5",
-   "publicado": "2026-12-03T09:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
   }
  ]
 }
