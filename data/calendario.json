@@ -1,44 +1,6 @@
 {
-  "atualizado_em": "2026-12-02T12:45:00-03:00",
+  "atualizado_em": "2026-12-03T08:20:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-02",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "PIB do Brasil — 3º trimestre (IBGE)",
-      "importancia": 3,
-      "anterior": "+0,5% (2º tri, ante 1º tri)",
-      "consenso": "−0,2% (ante 2º tri)",
-      "resultado": "−0,4% (ante 2º tri; 2º tri revisado para +0,3%)",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Mediana de 63 projeções em −0,2% (faixa de −0,07% a −0,3%), segundo a TV Sim; seria a primeira queda desde 2021. Ritmo da atividade pesa na leitura do Copom de 9/12 e nos vértices do DI.",
-      "tipo": "pib-brasil",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "PIB mais fraco que o esperado costuma reforçar apostas de cortes de juros, pressionando para baixo as taxas do DI; no WIN e no WDO a reação tende a ser mista, entre alívio nos juros e cautela com a atividade."
-      }
-    },
-    {
-      "data": "2026-12-02",
-      "hora": "10h15",
-      "pais": "US",
-      "evento": "ADP — emprego privado (nov)",
-      "importancia": 1,
-      "anterior": "86 mil",
-      "consenso": "80 mil",
-      "resultado": "76 mil (out revisado para 67 mil)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Prévia privada do mercado de trabalho antes do payroll de sexta. Consenso e anterior segundo a Univest.",
-      "tipo": "adp",
-      "surpresa": null
-    },
     {
       "data": "2026-12-03",
       "hora": "09h",
@@ -52,7 +14,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Consenso segundo o InfoMoney. Termômetro da atividade no 4º trimestre.",
+      "nota": "Projeção do Bradesco (+0,5% no mês, com ajuste), segundo a Gazeta Mercantil; setembro teve queda de 0,8%. Termômetro da atividade no 4º trimestre, depois do PIB negativo do 3º.",
       "tipo": "producao-industrial",
       "surpresa": null
     },
@@ -62,14 +24,14 @@
       "pais": "US",
       "evento": "Pedidos de seguro-desemprego (semanal)",
       "importancia": 1,
-      "anterior": null,
-      "consenso": null,
+      "anterior": "189 mil",
+      "consenso": "193 mil",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll.",
+      "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll. Anterior e consenso segundo a TD Economics.",
       "tipo": "seguro-desemprego",
       "surpresa": null
     },
@@ -80,14 +42,30 @@
       "evento": "ISM de serviços (nov)",
       "importancia": 2,
       "anterior": "54,5",
-      "consenso": "54,6",
+      "consenso": "54,5",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a Univest.",
+      "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a TD Economics.",
       "tipo": "ism-servicos",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-04",
+      "hora": "07h",
+      "pais": "EU",
+      "evento": "Vendas no varejo da zona do euro (out)",
+      "importancia": 1,
+      "anterior": "+0,4% em 12 meses",
+      "consenso": "+0,4% em 12 meses",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Consumo europeu mexe no euro e, por tabela, no DXY. Anterior e consenso segundo a TD Economics.",
+      "tipo": "varejo-zona-euro",
       "surpresa": null
     },
     {
@@ -149,13 +127,13 @@
       "evento": "Confiança do consumidor da Univ. de Michigan — preliminar (dez)",
       "importancia": 1,
       "anterior": "51,5",
-      "consenso": null,
+      "consenso": "52,6",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed.",
+      "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed. Consenso segundo a ActionForex.",
       "tipo": "umich-confianca",
       "surpresa": null
     },
