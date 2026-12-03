@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T16:38-03:00",
+  "atualizado_em": "2026-12-03T17:08-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     170862.0
+     170858.0
     ],
     [
-     "16:23",
-     170849.0
+     "16:25",
+     170929.0
+    ],
+    [
+     "16:30",
+     170987.0
+    ],
+    [
+     "16:35",
+     171044.0
+    ],
+    [
+     "16:40",
+     171217.0
+    ],
+    [
+     "16:45",
+     170803.0
+    ],
+    [
+     "16:50",
+     170597.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.6543
+     5.6507
     ],
     [
-     "16:38",
-     5.6543
+     "16:40",
+     5.6583
+    ],
+    [
+     "16:45",
+     5.6665
+    ],
+    [
+     "16:50",
+     5.6707
+    ],
+    [
+     "16:55",
+     5.6782
+    ],
+    [
+     "17:00",
+     5.6823
+    ],
+    [
+     "17:05",
+     5.6802
+    ],
+    [
+     "17:08",
+     5.6827
     ]
    ]
   },
@@ -1137,6 +1181,34 @@
     "tickers": [],
     "ibov30": 0.01,
     "dolar30": 0.05
+   },
+   {
+    "hora": "16:37",
+    "titulo": "Cacau fecha em queda de 1,43% em NY pressionado pela valorização do dólar",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeEhpZUhZUnR3Y0lrd05CMEx0dWxvUUhscW9UbHJOME01VkNmSXloQkR5ZjNCdzhpNXdLUHdRQVBDaENRWG0wZkZOX2plbFJNdVNKdEhORHhQT183ZXFINUVsRzhnbkUxcTVmNHgyV09SSVA1UHpNQmFINGtMYlFqN0lhc2ZKUkxIdzVhMkUtRHpyRm1QRTJsamd3OGM0YWc0RTdXVE9yVjlIZw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.52
+   },
+   {
+    "hora": "16:39",
+    "titulo": "BofA eleva Smart Fit (SMFT3) para compra e vê potencial de 40% de valorização para as ações na bolsa",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVTlMOG9ILVRDbkQ0TXNzZkd0MmNPekZHN3ZTODVFZDk4MEtkaTJoNzUwcEF3NFB6VVZ5R3RaaGxMRU1ETDUzN2ZzUklsSTI4eDVCSllUUmtKdENSSkFXVmhXeXhUcDU3ZDQtSVU4MFBlZHU3RmUxT2lnbTA2MldrU0FhSlhuQUp4YlYyNWlmenJZb21NYjNTcTRHXy1EWExNWW93b2RLU2JtQzlkVXFrRkNMenVUSTJ1d3htbEVWc0JoSXBsblRHV3Y0Unctdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "SMFT3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.52
    }
   ]
  },
@@ -1771,6 +1843,30 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Cacau fecha em queda de 1,43% em NY pressionado pela valorização do dólar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeEhpZUhZUnR3Y0lrd05CMEx0dWxvUUhscW9UbHJOME01VkNmSXloQkR5ZjNCdzhpNXdLUHdRQVBDaENRWG0wZkZOX2plbFJNdVNKdEhORHhQT183ZXFINUVsRzhnbkUxcTVmNHgyV09SSVA1UHpNQmFINGtMYlFqN0lhc2ZKUkxIdzVhMkUtRHpyRm1QRTJsamd3OGM0YWc0RTdXVE9yVjlIZw?oc=5",
+   "publicado": "2026-12-03T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BofA eleva Smart Fit (SMFT3) para compra e vê potencial de 40% de valorização para as ações na bolsa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVTlMOG9ILVRDbkQ0TXNzZkd0MmNPekZHN3ZTODVFZDk4MEtkaTJoNzUwcEF3NFB6VVZ5R3RaaGxMRU1ETDUzN2ZzUklsSTI4eDVCSllUUmtKdENSSkFXVmhXeXhUcDU3ZDQtSVU4MFBlZHU3RmUxT2lnbTA2MldrU0FhSlhuQUp4YlYyNWlmenJZb21NYjNTcTRHXy1EWExNWW93b2RLU2JtQzlkVXFrRkNMenVUSTJ1d3htbEVWc0JoSXBsblRHV3Y0Unctdw?oc=5",
+   "publicado": "2026-12-03T16:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "SMFT3"
+   ]
   }
  ],
  "enviadas": [
@@ -1800,7 +1896,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T16:38-03:00",
+ "atualizado_em": "2026-12-03T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1808,11 +1904,49 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa acelera queda e dólar sobe a R$ 5,67 após Lula barrar corte de gastos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4ZnVaalVheUFnVmwwS3Y0ZS1tbkdGbXVQeERpellLQTBGMk5rUWd0V2M0UnlaZ0NMbVdOejdnS2l3Mk5xT21jME4tbXNfZXhZem9ILVBVbll1bHRjZ1JWYUZuOGQwUURfX0d3?oc=5",
+   "publicado": "2026-12-03T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BofA eleva Smart Fit (SMFT3) para compra e vê potencial de 40% de valorização para as ações na bolsa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVTlMOG9ILVRDbkQ0TXNzZkd0MmNPekZHN3ZTODVFZDk4MEtkaTJoNzUwcEF3NFB6VVZ5R3RaaGxMRU1ETDUzN2ZzUklsSTI4eDVCSllUUmtKdENSSkFXVmhXeXhUcDU3ZDQtSVU4MFBlZHU3RmUxT2lnbTA2MldrU0FhSlhuQUp4YlYyNWlmenJZb21NYjNTcTRHXy1EWExNWW93b2RLU2JtQzlkVXFrRkNMenVUSTJ1d3htbEVWc0JoSXBsblRHV3Y0Unctdw?oc=5",
+   "publicado": "2026-12-03T16:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "SMFT3"
+   ]
+  },
+  {
+   "titulo": "Cacau fecha em queda de 1,43% em NY pressionado pela valorização do dólar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeEhpZUhZUnR3Y0lrd05CMEx0dWxvUUhscW9UbHJOME01VkNmSXloQkR5ZjNCdzhpNXdLUHdRQVBDaENRWG0wZkZOX2plbFJNdVNKdEhORHhQT183ZXFINUVsRzhnbkUxcTVmNHgyV09SSVA1UHpNQmFINGtMYlFqN0lhc2ZKUkxIdzVhMkUtRHpyRm1QRTJsamd3OGM0YWc0RTdXVE9yVjlIZw?oc=5",
+   "publicado": "2026-12-03T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
    "fonte": "Estadão",
