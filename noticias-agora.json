@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T13:33-03:00",
+  "atualizado_em": "2026-12-03T13:36-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -163,11 +163,15 @@
     ],
     [
      "13:15",
-     171069.0
+     171091.0
     ],
     [
-     "13:18",
-     171101.0
+     "13:20",
+     171131.0
+    ],
+    [
+     "13:21",
+     171090.0
     ]
    ]
   },
@@ -392,11 +396,15 @@
     ],
     [
      "13:30",
-     5.6108
+     5.6093
     ],
     [
-     "13:33",
-     5.6093
+     "13:35",
+     5.6103
+    ],
+    [
+     "13:36",
+     5.6106
     ]
    ]
   },
@@ -756,7 +764,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.02
    }
   ]
  },
@@ -1343,7 +1351,7 @@
    "em": "2026-12-03T16:03:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T13:33-03:00",
+ "atualizado_em": "2026-12-03T13:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1452,6 +1460,19 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar sobe a R$ 5,59 e Ibovespa cai em meio à expectativa por novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNXzNGQzgySG50RS1wVUJLSWRvdHlGbF9WOGl2aG9RcVJrT0ZoRnRSb2tTZWU4Z0JYdFhWYllfRnVVay1qN0YwNEdGMkQ4TnZ1WEZlMk1UR2RIUlFFcTZZckxwVTMwNzVvM2pibEVmMjlTSnVJQ01RN0RxbkN5TDRXemk4LWx4STJmUDlJMnpib3JhcDI4YXJPS1RtbEt4U1R2VkJzbG1QYi01WkhSR2xtcXY0eFdpall6QWZNUHJpejk4OHA5ZnBfVU94UHl6VDdZdEtDejZqRUtyRFZ5TXZSRjF2SVHSAeoBQVVfeXFMTTVWZ3ZsZ3R3MFZfOGNSbTBUVHZ5bHpuVTVQU0pmeGRoX2M4aDZ0MHdEb3QtVnQ1X3BfMTVlU1RTRjVYTmFPNHBWUXNaZk5SbVdnT09DcWNpWFRxS0U5VVZoSU5zbExSZzZoUlEzWTNranhZaHh6WE1FZUVJM3UtNWVzb2t3MWwwdFJVaExmdXZOR2RsbExZbUV6bkkzU2tiRzVfdk94dC1MX1FpdTRqQTNBVERfN3NoOXNGWFc3cEN3QkF6bXJPczMxaEZRS2haeER5REQ3N1hVajdJZGNsQklKblBYTmNtQlJB?oc=5",
+   "publicado": "2026-12-03T11:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Lockheed Martin unveils cheaper missile as wars strain weapons stockpiles",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html",
@@ -1483,19 +1504,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe a R$ 5,61 e Ibovespa tem leve queda em meio à expectativa por novo pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNXzNGQzgySG50RS1wVUJLSWRvdHlGbF9WOGl2aG9RcVJrT0ZoRnRSb2tTZWU4Z0JYdFhWYllfRnVVay1qN0YwNEdGMkQ4TnZ1WEZlMk1UR2RIUlFFcTZZckxwVTMwNzVvM2pibEVmMjlTSnVJQ01RN0RxbkN5TDRXemk4LWx4STJmUDlJMnpib3JhcDI4YXJPS1RtbEt4U1R2VkJzbG1QYi01WkhSR2xtcXY0eFdpall6QWZNUHJpejk4OHA5ZnBfVU94UHl6VDdZdEtDejZqRUtyRFZ5TXZSRjF2SVHSAeoBQVVfeXFMTTVWZ3ZsZ3R3MFZfOGNSbTBUVHZ5bHpuVTVQU0pmeGRoX2M4aDZ0MHdEb3QtVnQ1X3BfMTVlU1RTRjVYTmFPNHBWUXNaZk5SbVdnT09DcWNpWFRxS0U5VVZoSU5zbExSZzZoUlEzWTNranhZaHh6WE1FZUVJM3UtNWVzb2t3MWwwdFJVaExmdXZOR2RsbExZbUV6bkkzU2tiRzVfdk94dC1MX1FpdTRqQTNBVERfN3NoOXNGWFc3cEN3QkF6bXJPczMxaEZRS2haeER5REQ3N1hVajdJZGNsQklKblBYTmNtQlJB?oc=5",
-   "publicado": "2026-12-03T10:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
