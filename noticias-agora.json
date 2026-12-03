@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T18:06-03:00",
+  "atualizado_em": "2026-12-03T18:08-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170720.0
+     170795.0
     ]
    ]
   },
@@ -788,11 +788,11 @@
     ],
     [
      "18:05",
-     5.6686
+     5.6661
     ],
     [
-     "18:06",
-     5.6683
+     "18:08",
+     5.6636
     ]
    ]
   },
@@ -1317,7 +1317,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.13
+    "dolar30": 0.08
    },
    {
     "hora": "17:40",
@@ -1330,7 +1330,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.06
+    "dolar30": 0.01
    }
   ]
  },
@@ -2074,7 +2074,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T18:06-03:00",
+ "atualizado_em": "2026-12-03T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2088,6 +2088,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/ceo-da-nvidia-admite-no-senado-dos-eua-que-chips-da-empresa-podem-ser-contrabandeados-para-a-china.shtml",
+   "publicado": "2026-12-03T18:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar fecha em alta de 1,77% após recuo de Lula sobre limite de gastos com saúde e educação",
    "fonte": "Money Times",
