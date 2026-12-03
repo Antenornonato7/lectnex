@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T10:58-03:00",
+  "atualizado_em": "2026-12-03T11:00-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -39,11 +39,11 @@
     ],
     [
      "10:40",
-     171755.0
+     171916.0
     ],
     [
-     "10:43",
-     171828.0
+     "10:45",
+     172016.0
     ]
    ]
   },
@@ -144,11 +144,11 @@
     ],
     [
      "10:55",
-     5.6079
+     5.6087
     ],
     [
-     "10:58",
-     5.6102
+     "11:00",
+     5.6082
     ]
    ]
   },
@@ -313,7 +313,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.43,
+    "ibov30": -0.34,
     "dolar30": -0.04
    },
    {
@@ -327,7 +327,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.43,
+    "ibov30": -0.34,
     "dolar30": -0.04
    },
    {
@@ -340,7 +340,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.27,
+    "ibov30": -0.16,
     "dolar30": -0.09
    },
    {
@@ -354,7 +354,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.1
+    "dolar30": -0.08
    }
   ]
  },
@@ -804,7 +804,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T10:58-03:00",
+ "atualizado_em": "2026-12-03T11:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -848,6 +848,19 @@
    "publicado": "2026-12-03T10:18-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa recua pelo 3º pregão consecutivo com fiscal em foco; dólar sobe e opera acima de R$ 5,60",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
+   "publicado": "2026-12-03T10:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -900,6 +913,17 @@
    "tickers": []
   },
   {
+   "titulo": "Interesse por investimentos no exterior dispara, mas exige atenção a taxas, impostos e dólar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWGlURGVuN3BSTnIzRHZqbXBxOG1tWTcwRjY4NTNkclVzSllQQ1pxM1ltZ1N0ZUpaejM3V1RZbEpCVThzSEN3WXVjRlJ5RmhwM3pVOG5IZUVral9kZDVCSlp6WGNORU4yNFNiWFdtdUNJTTRFSHlWUVNoaUc2czlHSW5qWVFOWUV1eXBGZENTOGFyYklHWUJiRFlaSzNJUDFSbExacVNEaXY2aVRPMWU4elhtSmVVbUpyVl9ub2JHclJSSkZJek5FX3JQVlU4YWo3WHMwblhLY0ZQdFpodWRocHQ1N0E4MFJLTFHSAe8BQVVfeXFMTXktTmlrSkZ1Qks4SElZbS1ZS2hpVld5SVBjUWNPZnJ2cU8yZ1JnemlkeGd0c2xGVjFSUHR6VnU3dV96VWdKV0NvbkxoaDNISlRYdFd0aWN3dGNJNEZaS3FYa1dVaC1Pb0NsVkpsb1dVdklsaElYemJhZzBlck1IYUtaNjNqdVdiNVphSTJNWkl4ajJ6cFhHNGRFUmNsRWRlcHI5NEdNUTZnZG9JSy1aTXpCcDZIeDRRREt1bndrM3JLOFBxczAyNTJnREIwZkxydUVvYnJlWFU2bnFoelN6WkhDQ2xuaC1pZHNlU1IxQ3M?oc=5",
+   "publicado": "2026-12-03T09:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar supera R$ 5,60 com exterior e transição na Fazenda no radar",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXlKWE9YNVp3RjNGMEZnTzZ5Z0h3ZDhqc1prbUE3SEtyTTU0VnVvNGV6cmh4SXpQUGZQa2hyTjdQREdHTW00MXdnRld6a19mb2s0UEdnSWVTZnBfdTBHMF9vTHUyRkFlU0I4MWdMLWRsTjl3V093OU9sT1dydlczYzdCeVpWRWZJX041cWNkRURXUVB5VmhENlhTQXIyUlRfREZJNw?oc=5",
@@ -941,30 +965,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcWZaanRxRW1YWmpYWHBVQ2VFSW01SGozZS1sWkl0c0FvUWtPWEdLNWp2NF85SG5zSi1vVjlHaGhWVS03SFRERUxydUJSZ0VaYkZGUDd3eVJVV0c0QTJpOWZ3Smp6Q1drcGxTVm1scDVoZnFhQzYwSHBZMXlpLV9Cb0M4NFBmWWFjaW81QXBzMHQ4TTdzSzI3T0lQVEFpRWRscmxQcnpVQzJEelYyelIwXzF6bFpaWk9QeUc4N055VExyaDNoS0Y3NHgzUmQxV3Zic0RQN1ctMUVrQU1mOGc1b1lMMA?oc=5",
-   "publicado": "2026-12-03T09:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa recua pelo 3º pregão consecutivo com fiscal em foco; dólar sobe e opera acima de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
-   "publicado": "2026-12-03T09:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
