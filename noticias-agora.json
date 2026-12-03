@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T11:03-03:00",
+  "atualizado_em": "2026-12-03T11:06-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     172080.0
+     172108.0
     ],
     [
-     "10:48",
-     172082.0
+     "10:50",
+     172115.0
+    ],
+    [
+     "10:51",
+     172043.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.6045
+     5.6053
     ],
     [
-     "11:03",
-     5.6053
+     "11:05",
+     5.6093
+    ],
+    [
+     "11:06",
+     5.6093
     ]
    ]
   },
@@ -348,7 +356,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.13,
+    "ibov30": -0.11,
     "dolar30": -0.09
    },
    {
@@ -363,6 +371,21 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.08
+   },
+   {
+    "hora": "10:44",
+    "titulo": "Ibovespa recua com queda de bancos e da Petrobras, em dia de baixa liquidez",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVGNuajd0RHNNX0I3cEttYXoyUTMta1lFZjducWtVcFQ1TExDVnRaOXlwVl9DYnlQTlp3NjJ6bnl1ZXN6ZGhmblRrWVFybE8zMS1yYlMxMkgyWG9wYUU3Sm1EQ0RETmZEWHczWU8zOVBBNXQ5RTluWnVEUEJpZm80VkFqenRWdnphMHZMZjFZWDNfc0d2UjF1UzROSEhWOHZkaVptdTA1WFJreHBZb0pseXp3dFRvYXdtYUYxUVdPTUdwVm5MV3hZaG9RMEnSAdsBQVVfeXFMTjFiZVNSRXdETkFmRGRhdEpkdkFvTkljYTVOMVpCVUhCVDM0TVZaOUNGdjlBbDdzQUd3bHhienozSFQ5a0FUTkNESTMwdjRXWXhhMlloOEw1WVdmZVdxUFVnbFA3SEdwaDhLMlRVZmlXVFdqbklKTTZvS1V0X0V2dlVJVE9xWUl3SUprbzJCeWtxdnVEamVRbm5jbUNJUzNwYm9Pa0tGLWg0R2pVcGtwZ2NNcWZlTDdsNXlGTUVKVUNqQ0VYeG1QbnhDZ2k2SVdxSWhmQTB5eksyTTBz?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -793,6 +816,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua com queda de bancos e da Petrobras, em dia de baixa liquidez",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVGNuajd0RHNNX0I3cEttYXoyUTMta1lFZjducWtVcFQ1TExDVnRaOXlwVl9DYnlQTlp3NjJ6bnl1ZXN6ZGhmblRrWVFybE8zMS1yYlMxMkgyWG9wYUU3Sm1EQ0RETmZEWHczWU8zOVBBNXQ5RTluWnVEUEJpZm80VkFqenRWdnphMHZMZjFZWDNfc0d2UjF1UzROSEhWOHZkaVptdTA1WFJreHBZb0pseXp3dFRvYXdtYUYxUVdPTUdwVm5MV3hZaG9RMEnSAdsBQVVfeXFMTjFiZVNSRXdETkFmRGRhdEpkdkFvTkljYTVOMVpCVUhCVDM0TVZaOUNGdjlBbDdzQUd3bHhienozSFQ5a0FUTkNESTMwdjRXWXhhMlloOEw1WVdmZVdxUFVnbFA3SEdwaDhLMlRVZmlXVFdqbklKTTZvS1V0X0V2dlVJVE9xWUl3SUprbzJCeWtxdnVEamVRbm5jbUNJUzNwYm9Pa0tGLWg0R2pVcGtwZ2NNcWZlTDdsNXlGTUVKVUNqQ0VYeG1QbnhDZ2k2SVdxSWhmQTB5eksyTTBz?oc=5",
+   "publicado": "2026-12-03T10:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -812,7 +848,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T11:03-03:00",
+ "atualizado_em": "2026-12-03T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -826,6 +862,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Lockheed Martin unveils cheaper missile as wars strain weapons stockpiles",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html",
+   "publicado": "2026-12-03T11:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua com queda de bancos e da Petrobras, em dia de baixa liquidez",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVGNuajd0RHNNX0I3cEttYXoyUTMta1lFZjducWtVcFQ1TExDVnRaOXlwVl9DYnlQTlp3NjJ6bnl1ZXN6ZGhmblRrWVFybE8zMS1yYlMxMkgyWG9wYUU3Sm1EQ0RETmZEWHczWU8zOVBBNXQ5RTluWnVEUEJpZm80VkFqenRWdnphMHZMZjFZWDNfc0d2UjF1UzROSEhWOHZkaVptdTA1WFJreHBZb0pseXp3dFRvYXdtYUYxUVdPTUdwVm5MV3hZaG9RMEnSAdsBQVVfeXFMTjFiZVNSRXdETkFmRGRhdEpkdkFvTkljYTVOMVpCVUhCVDM0TVZaOUNGdjlBbDdzQUd3bHhienozSFQ5a0FUTkNESTMwdjRXWXhhMlloOEw1WVdmZVdxUFVnbFA3SEdwaDhLMlRVZmlXVFdqbklKTTZvS1V0X0V2dlVJVE9xWUl3SUprbzJCeWtxdnVEamVRbm5jbUNJUzNwYm9Pa0tGLWg0R2pVcGtwZ2NNcWZlTDdsNXlGTUVKVUNqQ0VYeG1QbnhDZ2k2SVdxSWhmQTB5eksyTTBz?oc=5",
+   "publicado": "2026-12-03T10:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Apple was one of Warren Buffett's best investments. Here's what made it special",
    "fonte": "CNBC",
@@ -909,13 +970,12 @@
    "tickers": []
   },
   {
-   "titulo": "What will happen to Warren Buffett’s $158 billion fortune?",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/03/what-will-happen-to-warren-buffetts-158-billion-fortune.html",
-   "publicado": "2026-12-03T09:59-03:00",
+   "titulo": "Interesse por investimentos no exterior dispara, mas exige atenção a taxas, impostos e dólar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWGlURGVuN3BSTnIzRHZqbXBxOG1tWTcwRjY4NTNkclVzSllQQ1pxM1ltZ1N0ZUpaejM3V1RZbEpCVThzSEN3WXVjRlJ5RmhwM3pVOG5IZUVral9kZDVCSlp6WGNORU4yNFNiWFdtdUNJTTRFSHlWUVNoaUc2czlHSW5qWVFOWUV1eXBGZENTOGFyYklHWUJiRFlaSzNJUDFSbExacVNEaXY2aVRPMWU4elhtSmVVbUpyVl9ub2JHclJSSkZJek5FX3JQVlU4YWo3WHMwblhLY0ZQdFpodWRocHQ1N0E4MFJLTFHSAe8BQVVfeXFMTXktTmlrSkZ1Qks4SElZbS1ZS2hpVld5SVBjUWNPZnJ2cU8yZ1JnemlkeGd0c2xGVjFSUHR6VnU3dV96VWdKV0NvbkxoaDNISlRYdFd0aWN3dGNJNEZaS3FYa1dVaC1Pb0NsVkpsb1dVdklsaElYemJhZzBlck1IYUtaNjNqdVdiNVphSTJNWkl4ajJ6cFhHNGRFUmNsRWRlcHI5NEdNUTZnZG9JSy1aTXpCcDZIeDRRREt1bndrM3JLOFBxczAyNTJnREIwZkxydUVvYnJlWFU2bnFoelN6WkhDQ2xuaC1pZHNlU1IxQ3M?oc=5",
+   "publicado": "2026-12-03T09:58-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
@@ -945,7 +1005,7 @@
   {
    "titulo": "Dólar avança de olho em PEC de ajuste fiscal e baixo apetite por risco no exterior",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZ9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdTlxVWxJYlNfTTdNeldHaTdwX0hHYUlTWjItZTRfRGE2SkpxNUtjRnAxdUs2c01pRFpVUHcxZDZBZDEtUDE0VzdmU3IzX3RJZU1jR2FnYzdhVlJneDd1cFNOeGk3VHZwaHRwWDA2UnFmVlZDcEt4TDlhMERkWVZDbW5xa25kUFBFTC1xNDBLNGc0b0g2NFlkbGlVSERYLXhfY3lVSHBFOE05VTlMZXcwZTRDbnVLYmgwX1JlaWpzdGVtOHJad1g4TU04N3o2elN0bno2TUFRY9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
    "publicado": "2026-12-03T09:36-03:00",
    "impacto": "alto",
    "ativos": [
@@ -966,17 +1026,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcWZaanRxRW1YWmpYWHBVQ2VFSW01SGozZS1sWkl0c0FvUWtPWEdLNWp2NF85SG5zSi1vVjlHaGhWVS03SFRERUxydUJSZ0VaYkZGUDd3eVJVV0c0QTJpOWZ3Smp6Q1drcGxTVm1scDVoZnFhQzYwSHBZMXlpLV9Cb0M4NFBmWWFjaW81QXBzMHQ4TTdzSzI3T0lQVEFpRWRscmxQcnpVQzJEelYyelIwXzF6bFpaWk9QeUc4N055VExyaDNoS0Y3NHgzUmQxV3Zic0RQN1ctMUVrQU1mOGc1b1lMMA?oc=5",
-   "publicado": "2026-12-03T09:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa Futuro cai 1% com exterior negativo e expectativa por medidas econômicas",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOXFqX1RpWUNhQkFtcGdGOEQ0a3lUbktnSGdYWGJQYVlSNEN4TU1rd2RQM1QtTXZERWc3dE05VWJYcVcyT2tsX2JnYjJOQjdnSnRweFRxMk9ISGt2Q2R0eG5uYW5Sa0RDcXpfZGxGemNYb1U0TTlzVnpNQlI4TEI5Rnl5UWdYUnZBa01pZS1HdFlmak1ka2QyblZoaDduSVdlWWZWdXViUWZ2T0todHBXYkZ4NEdzNTRv0gG-AUFVX3lxTE1LLXNSLWJuTHc4Vm42Vm0wUTMtaHRSYWl5a2NBMWxJTThPUlEyTnRsSTVaVlJTdVpoWS1tTlk3Z2Z3dE90WjFFaUNFeXlBcjdxZGI1NktKOGdWM0t2dHZuYWx4UWt2M0lIejZkbnBlay1jV2RVSF9mVFhMSjZVUWRHcG9JZFJSSmlrNkEwdmNuSGZLLWR2SVJKSnNvRFNjT2dJcVVjX0NydDZiZzNMNlZfSWtqd1lMZWhOTk1RalE?oc=5",
@@ -986,19 +1035,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Magazine Luiza sobe 40% e Tenda cai 43% desde as eleições; o que esperar agora?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPalljcTE2VzRaRzVHRWR4RTBWMlNpWEVCbTN5ajA4dkhKaEVCYU43TjZVOVBUOURralFhTTRlQkRMZHRvR2xoNXRMUVZlSS1McWhKd0VmRVNjaGtEUUY5bHExbkpMZzREUndDWEp5dkduWkhlZHIxclBSV29mcWl4dWhIWDhINWNpOXVCRDlzTHY1amJ3UklVVm9xVW8wN1dxamU2NVFZQ3dDNmt4ai1ITHJ6bnRVQdIBuwFBVV95cUxNcmNjWkhrT1hyNWdCQUhMWmQxaG9zd25pTElfaExMWW9zS3FLM2Fvby1WY2pYZTFiVUVfRUJhMFlRWUJ0RnVTWDUwMEQ2ODl2OThBRldEdy1UZzVmOHpaVXJ2LXk5dGZsWjJDZExSSXl5d0Q3b3FRUHZOUUFpdi00U1RwakJFWVczd3RlTnNmVl9laTZKNlFCd2RQbTU3N1Z3b3JUSTZiQ2dzUVdOd2Vqcmg5ZGNXeWRxakxF?oc=5",
-   "publicado": "2026-12-03T09:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
   },
   {
    "titulo": "Ibovespa tem 81% das ações valendo menos do que antes do 1º turno das eleições",
