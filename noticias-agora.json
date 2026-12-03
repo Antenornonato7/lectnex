@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T14:20-03:00",
+  "atualizado_em": "2026-12-03T14:23-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -203,7 +203,11 @@
     ],
     [
      "14:05",
-     171530.0
+     171027.0
+    ],
+    [
+     "14:08",
+     171226.0
     ]
    ]
   },
@@ -468,7 +472,11 @@
     ],
     [
      "14:20",
-     5.6576
+     5.6663
+    ],
+    [
+     "14:23",
+     5.6624
     ]
    ]
   },
@@ -840,8 +848,24 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.09,
+    "ibov30": -0.38,
     "dolar30": 0.47
+   },
+   {
+    "hora": "14:17",
+    "titulo": "Caffarelli, Labuto ou Abreu? O que o BTG pensa sobre os nomes cotados para comandar o Banco do Brasil (BBAS3)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZ2hjTkZwLU1FanZmek0wRUtSN2VxWTd3dXc5MHE5Z0pZYzl2T2Fqc1RQYTZ6QmdrTjhHTGpMWHFqaHF3cEpJYzdlc1ZENmQwaktGTlM3NVVWVVI4LXVneFlVUFM4ZmhOSjJUV21zYmV2akdadTN2TVI1UjVQRW81ZUdFQVlLWWwzNmpLOU5PdF9xWmIwM3BRaTQtSDNLT0dNX3lrZVlQM2tmMV8xWkJvSlBTa3Qyd0YxdzFBeDQyNFh4bkFLbXo5Z0EwaUFscGtBNWdVVUNGWVk?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3",
+     "BPAC11"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1415,6 +1439,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Caffarelli, Labuto ou Abreu? O que o BTG pensa sobre os nomes cotados para comandar o Banco do Brasil (BBAS3)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZ2hjTkZwLU1FanZmek0wRUtSN2VxWTd3dXc5MHE5Z0pZYzl2T2Fqc1RQYTZ6QmdrTjhHTGpMWHFqaHF3cEpJYzdlc1ZENmQwaktGTlM3NVVWVVI4LXVneFlVUFM4ZmhOSjJUV21zYmV2akdadTN2TVI1UjVQRW81ZUdFQVlLWWwzNmpLOU5PdF9xWmIwM3BRaTQtSDNLT0dNX3lrZVlQM2tmMV8xWkJvSlBTa3Qyd0YxdzFBeDQyNFh4bkFLbXo5Z0EwaUFscGtBNWdVVUNGWVk?oc=5",
+   "publicado": "2026-12-03T14:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3",
+    "BPAC11"
+   ]
   }
  ],
  "enviadas": [
@@ -1439,7 +1477,7 @@
    "em": "2026-12-03T16:03:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T14:20-03:00",
+ "atualizado_em": "2026-12-03T14:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1447,9 +1485,23 @@
   "CNBC",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Caffarelli, Labuto ou Abreu? O que o BTG pensa sobre os nomes cotados para comandar o Banco do Brasil (BBAS3)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZ2hjTkZwLU1FanZmek0wRUtSN2VxWTd3dXc5MHE5Z0pZYzl2T2Fqc1RQYTZ6QmdrTjhHTGpMWHFqaHF3cEpJYzdlc1ZENmQwaktGTlM3NVVWVVI4LXVneFlVUFM4ZmhOSjJUV21zYmV2akdadTN2TVI1UjVQRW81ZUdFQVlLWWwzNmpLOU5PdF9xWmIwM3BRaTQtSDNLT0dNX3lrZVlQM2tmMV8xWkJvSlBTa3Qyd0YxdzFBeDQyNFh4bkFLbXo5Z0EwaUFscGtBNWdVVUNGWVk?oc=5",
+   "publicado": "2026-12-03T14:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3",
+    "BPAC11"
+   ]
+  },
   {
    "titulo": "Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal nesta sexta-feira",
    "fonte": "Estadão",
@@ -1511,7 +1563,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar se aproxima de R$ 5,60 e Ibovespa acentua queda em meio à expectativa por novo pacote fiscal",
+   "titulo": "Dólar sobe a R$ 5,59 e Ibovespa cai em meio à expectativa por novo pacote fiscal",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNXzNGQzgySG50RS1wVUJLSWRvdHlGbF9WOGl2aG9RcVJrT0ZoRnRSb2tTZWU4Z0JYdFhWYllfRnVVay1qN0YwNEdGMkQ4TnZ1WEZlMk1UR2RIUlFFcTZZckxwVTMwNzVvM2pibEVmMjlTSnVJQ01RN0RxbkN5TDRXemk4LWx4STJmUDlJMnpib3JhcDI4YXJPS1RtbEt4U1R2VkJzbG1QYi01WkhSR2xtcXY0eFdpall6QWZNUHJpejk4OHA5ZnBfVU94UHl6VDdZdEtDejZqRUtyRFZ5TXZSRjF2SVHSAeoBQVVfeXFMTTVWZ3ZsZ3R3MFZfOGNSbTBUVHZ5bHpuVTVQU0pmeGRoX2M4aDZ0MHdEb3QtVnQ1X3BfMTVlU1RTRjVYTmFPNHBWUXNaZk5SbVdnT09DcWNpWFRxS0U5VVZoSU5zbExSZzZoUlEzWTNranhZaHh6WE1FZUVJM3UtNWVzb2t3MWwwdFJVaExmdXZOR2RsbExZbUV6bkkzU2tiRzVfdk94dC1MX1FpdTRqQTNBVERfN3NoOXNGWFc3cEN3QkF6bXJPczMxaEZRS2haeER5REQ3N1hVajdJZGNsQklKblBYTmNtQlJB?oc=5",
    "publicado": "2026-12-03T11:27-03:00",
