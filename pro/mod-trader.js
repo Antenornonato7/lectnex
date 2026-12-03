@@ -160,6 +160,48 @@
     const semanaDe = d => { const x = new Date(d + 'T12:00:00'); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return x.toISOString().slice(0, 10); };
     const risco = ctx => Object.assign({ capital: null, pct: 1, dia: null, semana: null, maxOps: null, regras: '' }, ctx.PREFS.risco || {});
 
+    /* ---------- painel da mesa proprietária: regras da avaliação × o que já foi feito (só contas sem IR, com o filtro nela) ---------- */
+    function painelMesa(ctx, TT) {
+        const conta = ctx.PREFS.contaFiltro; if (!conta || contaIR(ctx, conta)) return '';
+        const R = Object.assign({ inicio: '', meta: null, perdaDia: null, perdaTotal: null, diasMin: null, contratosMax: null }, (ctx.PREFS.mesa || {})[conta] || {});
+        const T = TT.filter(t => contaDe(ctx, t) === conta && (!R.inicio || t.data >= R.inicio)), hoje = ctx.hoje();
+        const porDia = {}; T.forEach(t => { porDia[t.data] = (porDia[t.data] || 0) + t.liq; });
+        const dias = Object.keys(porDia).sort(), total = soma(Object.values(porDia)), hojeV = porDia[hoje] || 0;
+        const piorDia = dias.length ? Math.min(...dias.map(d => porDia[d])) : 0, maxCt = T.length ? Math.max(...T.map(t => +t.contratos)) : 0;
+        let pico = 0, acum = 0, dd = 0; dias.forEach(d => { acum += porDia[d]; pico = Math.max(pico, acum); dd = Math.min(dd, acum - pico); });
+        const barra = (v, lim, ruim) => { const p = lim ? Math.max(0, Math.min(100, v / lim * 100)) : 0, cor = ruim ? (p >= 80 ? 'var(--neg)' : p >= 50 ? 'var(--gold)' : 'var(--pos)') : 'var(--pos)';
+            return `<div class="rb-bar" style="margin-top:4px"><i style="width:${p.toFixed(1)}%;background:${cor}"></i></div>`; };
+        const item = (rot, txt, sub, b) => `<div class="pc-k"><div class="muted small">${rot}</div><div class="num" style="font-size:16px;font-weight:700">${txt}</div>${b || ''}<div class="small muted">${sub}</div></div>`;
+        const alertas = [];
+        if (R.perdaDia && hojeV < 0 && -hojeV >= 0.8 * R.perdaDia) alertas.push(`Hoje você perdeu ${ctx.brl(-hojeV)} de ${ctx.brl(R.perdaDia)} permitidos no dia${-hojeV >= R.perdaDia ? ': <b>limite atingido, pare por hoje</b>' : '. Cuidado.'}`);
+        if (R.perdaTotal && total < 0 && -total >= 0.8 * R.perdaTotal) alertas.push(`Perda acumulada de ${ctx.brl(-total)} de ${ctx.brl(R.perdaTotal)} permitidos${-total >= R.perdaTotal ? ': <b>limite total atingido</b>' : '.'}`);
+        if (R.contratosMax && maxCt > R.contratosMax) alertas.push(`Uma operação usou ${maxCt} contratos; o máximo da mesa é ${R.contratosMax}.`);
+        const vazio = !R.meta && !R.perdaDia && !R.perdaTotal && !R.diasMin && !R.contratosMax;
+        const campos = [['inicio', 'Início da avaliação', 'date', R.inicio], ['meta', 'Meta de lucro (R$)', 'number', R.meta], ['perdaDia', 'Perda máxima no dia (R$)', 'number', R.perdaDia],
+            ['perdaTotal', 'Perda máxima total (R$)', 'number', R.perdaTotal], ['diasMin', 'Mínimo de dias operados', 'number', R.diasMin], ['contratosMax', 'Máximo de contratos', 'number', R.contratosMax]];
+        return `<div class="panel" style="margin-bottom:14px" id="mesa-pn"><h2>Painel da mesa · ${ctx.esc(conta)} <span class="pill">REGRAS DA AVALIAÇÃO</span></h2>
+            ${alertas.map(a => `<div class="alert" style="margin-bottom:8px">⚠️ ${a}</div>`).join('')}
+            ${vazio ? '<p class="small muted" style="margin:0 0 8px">Preencha as regras da sua avaliação (estão no contrato ou no painel da mesa) para acompanhar quanto falta para cada uma.</p>' : `
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
+                ${item('Lucro acumulado', `<span class="pv ${ctx.cls(total)}">${ctx.brl(total)}</span>`, R.meta ? (total >= R.meta ? '<b class="pos">meta batida ✓</b>' : `faltam ${ctx.brl(R.meta - total)} para a meta`) : 'sem meta definida', R.meta ? barra(Math.max(0, total), R.meta) : '')}
+                ${item('Hoje', `<span class="pv ${ctx.cls(hojeV)}">${ctx.brl(hojeV)}</span>`, R.perdaDia ? `pode perder até ${ctx.brl(Math.max(0, R.perdaDia + Math.min(0, hojeV)))} hoje` : 'sem limite diário', R.perdaDia ? barra(Math.max(0, -hojeV), R.perdaDia, true) : '')}
+                ${item('Perda total usada', `<span class="pv">${ctx.brl(Math.max(0, -total))}</span>`, R.perdaTotal ? `de ${ctx.brl(R.perdaTotal)} · pior dia ${ctx.brl(piorDia)} · maior queda ${ctx.brl(dd)}` : `pior dia ${ctx.brl(piorDia)} · maior queda ${ctx.brl(dd)}`, R.perdaTotal ? barra(Math.max(0, -total), R.perdaTotal, true) : '')}
+                ${item('Dias operados', dias.length, R.diasMin ? (dias.length >= R.diasMin ? '<b class="pos">mínimo cumprido ✓</b>' : `faltam ${R.diasMin - dias.length} dia(s)`) : 'sem mínimo definido', R.diasMin ? barra(dias.length, R.diasMin) : '')}
+                ${item('Maior posição', `${maxCt} contrato(s)`, R.contratosMax ? `máximo da mesa: ${R.contratosMax}` : 'sem máximo definido')}
+            </div>`}
+            <details ${vazio || ctx.cache.mesaAberto ? 'open' : ''} id="mesa-det"><summary class="small">Regras da avaliação</summary>
+                <div class="form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px">
+                ${campos.map(([k, rot, tp, v]) => `<label class="small">${rot}<input data-mesa="${k}" type="${tp}" ${tp === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} value="${v == null ? '' : ctx.esc(String(v))}"></label>`).join('')}
+                </div><p class="small muted" style="margin:6px 0 0">Conta só as operações desta conta${R.inicio ? ` desde ${ctx.dBR(R.inicio)}` : ''}. Os valores são os do Diário (líquidos de custos); a mesa pode calcular um pouco diferente.</p></details></div>`;
+    }
+    function ligarMesa(ctx) {
+        const conta = ctx.PREFS.contaFiltro; if (!conta) return;
+        document.querySelectorAll('[data-mesa]').forEach(inp => inp.addEventListener('change', () => {
+            const M = Object.assign({}, ctx.PREFS.mesa || {}), R = Object.assign({}, M[conta] || {}), k = inp.dataset.mesa;
+            R[k] = inp.type === 'number' ? (inp.value === '' ? null : Math.abs(Number(inp.value))) : (inp.value || '');
+            M[conta] = R; ctx.PREFS.mesa = M; ctx.cache.mesaAberto = true; ctx.salvarPrefs(); ctx.render();
+        }));
+    }
     /* ---------- Diário operacional ---------- */
     MODS.push({
         id: 'diario',
@@ -174,7 +216,7 @@
                 : r.maxOps && hojeL.length >= r.maxOps ? `<div class="alert" style="margin-bottom:14px"><b>Máximo de ${r.maxOps} operações no dia atingido.</b></div>` : '';
             const nomeMes = k => k === 'tudo' ? 'Tudo' : new Date(k + '-15').toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('. de ', '/').replace('.', '');
             const pend = window.LXPRO_LECTNEX ? await window.LXPRO_LECTNEX.pendentesHTML(ctx).catch(() => '') : '';
-            return `${cab('Diário operacional')}${barraContas(ctx, TT)}${aviso}${pend}
+            return `${cab('Diário operacional')}${barraContas(ctx, TT)}${painelMesa(ctx, TT)}${aviso}${pend}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Resultado líquido', `<span class="pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</span>`, `${mes === 'tudo' ? 'todo o diário' : nomeMes(mes)} · custos ${ctx.brl(m.custos)}`)}
                 ${kpi(ctx, 'Operações', m.n, `${dias} dia(s) operado(s)`)}
@@ -252,7 +294,7 @@
                 setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${ed ? 'Operação alterada' : 'Operação gravada'}.</div>`; }, 50);
             };
             $('td-cancel').onclick = () => { delete ctx.cache.prefillSinal; ctx.render(); };
-            escolherConta(ctx, $('td-conta')); ligarContas(ctx);
+            escolherConta(ctx, $('td-conta')); ligarContas(ctx); ligarMesa(ctx);
             ligarNota(ctx);
             if (window.LXPRO_LECTNEX) window.LXPRO_LECTNEX.ligarPendentes(ctx);
             // veio de "Operei" numa entrada do LECTNEX: formulário já preenchido, só falta a saída real
