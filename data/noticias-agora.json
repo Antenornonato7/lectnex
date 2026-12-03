@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T10:09-03:00",
+  "atualizado_em": "2026-12-03T10:38-03:00",
+  "ibov": {
+   "anterior": 172625.31,
+   "pontos": [
+    [
+     "10:00",
+     172310.0
+    ],
+    [
+     "10:05",
+     172523.0
+    ],
+    [
+     "10:10",
+     172498.0
+    ],
+    [
+     "10:15",
+     172296.0
+    ],
+    [
+     "10:20",
+     172143.0
+    ],
+    [
+     "10:23",
+     172262.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.5895,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.6228
+     5.6223
     ],
     [
-     "10:09",
-     5.6262
+     "10:10",
+     5.6156
+    ],
+    [
+     "10:15",
+     5.6163
+    ],
+    [
+     "10:20",
+     5.6124
+    ],
+    [
+     "10:25",
+     5.6133
+    ],
+    [
+     "10:30",
+     5.6138
+    ],
+    [
+     "10:35",
+     5.6153
+    ],
+    [
+     "10:38",
+     5.6167
     ]
    ]
   },
@@ -80,6 +133,7 @@
     "tickers": [
      "MGLU3"
     ],
+    "ibov30": null,
     "dolar30": -0.13
    },
    {
@@ -92,6 +146,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.14
    },
    {
@@ -104,6 +159,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.06
    },
    {
@@ -116,6 +172,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.15
    },
    {
@@ -128,6 +185,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.09
    },
    {
@@ -141,7 +199,22 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.28
+    "ibov30": null,
+    "dolar30": 0.27
+   },
+   {
+    "hora": "09:36",
+    "titulo": "Dólar avança de olho em PEC de ajuste fiscal e baixo apetite por risco no exterior",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZ9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.27
    },
    {
     "hora": "09:43",
@@ -153,7 +226,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.21
+    "ibov30": null,
+    "dolar30": 0.02
    },
    {
     "hora": "09:52",
@@ -165,7 +239,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.09
    },
    {
     "hora": "10:03",
@@ -177,6 +252,61 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.19
+   },
+   {
+    "hora": "10:12",
+    "titulo": "Dólar atinge maior nível em 21 meses com altas de juros pelo Fed no radar",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLU5NRmw3X3dqYXB2bHpCTUlrQnUzTVY0LTVxRVJzQUdtLTdXVk45NVVra1o5RmtoWS1lanFBVmNQdDJRU0t0NTBndDlQNEN1eHBMLTZxMUROVGRYYmxSQ3NYRkhmUlhOTjBZbGxxQnpDcXBnaGFGbTBkRlJxMkROS1Y2U0JGb3V2eTZEQWVtQWk2RWJjX3lTSUlwZ1FqdEpXZS05X1dGN3VKTFBxQmFrX0Vtbjl2bEc5YWZMZldKck0zRkdsaXJEcdIB1wFBVV95cUxOT3drVHlaSVZ3aHlWY29rN3pldEExSEhoUnI1UkExeG9Uc205Y0ROdjdWOWJDdEF3QjQxSkpVbVJMM3VOU21qaHM1M3FuOXpKSWFaWlhFcGZOTTVUc3MtYkNCMlBWWENGMWEtY2RjX2hNZmhldUFzaDljdzd5YXRJY3AzUURCdE8wTDhTMnFBY2ZjMGJ1UmxzdkwzazBPLXEtelJMZk1XXzl6MG5zclJVZExueV9oc3hFdHl0a240MFpGTGx0WlptdzhHLVVsN0NxTUJMaDZ2dw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "10:13",
+    "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "10:18",
+    "titulo": "Tesouro se divide com fiscal no radar; prefixados sobem e IPCA+ recua",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS21rcG9DX3B6TlVBdlRoUHA1YVY5ZlhIa1VXMnFMNXh1OE9HZi1GUkFzbXl1c2hnYlItdURmcU11SWREd2RVb3hXN2F4d3Z2VWJjOXBuNlNseTVOVXk5dFRRT3dCSnY2STVrMmdFaDk2dTRNVnFMT3NyUUc3YzFFZ1VyMk5NRGVlNGVkUmJXOTdENTNiSGprNllQWXZRbUo4OWNkQlEzbG1scjduNVBIM2VVSGtPQzhUTG9HbXdRV2szcGY20gHKAUFVX3lxTE1WX1RxTHFMY1ZZN2FkVHdSbWhWZ1pRQkkybS1nNmR6X0JWX2E5aVlncjZ4MV9Kak9LaE9jLXJ3UjBWdGJCVFFhSHBJMlkxZTNRUklMcVhvc3BiSC1CUVI3b1dNb2FoNjhfTV9nRldHcktmbGlsRE5JMG5oemNMdFYzaDU4cXBtZV96djZLQUFWYUxRMW5TZVNSeGYyZFRnYVdIakVyVHJOeTB0VnRVTHo4cDQ4Wl9UbE5BdnItb1gyV0dCZXdVSkYtd0E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:28",
+    "titulo": "Tesouro Direto: pré sobe e IPCA+ longo cai com mercado à espera de medidas fiscais",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcndOY0lLZDNPNWgtTlBja0NOb0kwRTgwRXBMcVYwcW1uUTB5ZTRkZ1k4RUl4bTRGT2tjbXNRRXNvOWJBSnRSMmM1UDNBMTJmZjYyZXdUcXFJNDZ5M0h0WkxSNWw3N09NVEthbzVkanZpcGVjRFJycUk5cFBUT2ltb2R1X2h5MWdOSWJMejhrbTXSAZYBQVVfeXFMTmNoTnlXNmpHWlpnWlJkYnBmdk5SeUowYkdLbEl5Z1pWV1V1VTB3VmcxbmNsWnU4eWhadVpZVDNjYXRGeHpRTUJ6NXlWZkVyNzM0Yk9abGszNU9Dd3ltaTFEM3dWZjNqbGhHQ2h0dXhjYXo4aWdjX19scEs3ZF9WU1BjN1h6V09WWVY3bVlYN0M2dldMMkdR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -506,6 +636,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar avança de olho em PEC de ajuste fiscal e baixo apetite por risco no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZ9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
+   "publicado": "2026-12-03T09:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Inflação na Turquia ultrapassa os 30% em novembro, com alta nos alimentos",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOWhWd0F1Ym5ITll0ZVhqMUVQXzU2MXkzM2tERUlCLWJMYTg0RXNPWUVTbm5GUjV1NW9qMFJRdndXekNNMTNPU3hYTXFBUFladEFHa29TdnJZVEJhZjFtQkh2dkdzSmQwN3hsdkRQN3M2UnBJcDg2aDFmMVNGaFd0N2JUMDlWTGstemR6ald6UW82c3YxcnViSFFpYnAzM09hU3VlZXlQNEpEME1wZ0JFaWRlLWlwUzFIOVRiVl9GeTFYby1Jai1BVGxB?oc=5",
@@ -537,6 +679,52 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar atinge maior nível em 21 meses com altas de juros pelo Fed no radar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLU5NRmw3X3dqYXB2bHpCTUlrQnUzTVY0LTVxRVJzQUdtLTdXVk45NVVra1o5RmtoWS1lanFBVmNQdDJRU0t0NTBndDlQNEN1eHBMLTZxMUROVGRYYmxSQ3NYRkhmUlhOTjBZbGxxQnpDcXBnaGFGbTBkRlJxMkROS1Y2U0JGb3V2eTZEQWVtQWk2RWJjX3lTSUlwZ1FqdEpXZS05X1dGN3VKTFBxQmFrX0Vtbjl2bEc5YWZMZldKck0zRkdsaXJEcdIB1wFBVV95cUxOT3drVHlaSVZ3aHlWY29rN3pldEExSEhoUnI1UkExeG9Uc205Y0ROdjdWOWJDdEF3QjQxSkpVbVJMM3VOU21qaHM1M3FuOXpKSWFaWlhFcGZOTTVUc3MtYkNCMlBWWENGMWEtY2RjX2hNZmhldUFzaDljdzd5YXRJY3AzUURCdE8wTDhTMnFBY2ZjMGJ1UmxzdkwzazBPLXEtelJMZk1XXzl6MG5zclJVZExueV9oc3hFdHl0a240MFpGTGx0WlptdzhHLVVsN0NxTUJMaDZ2dw?oc=5",
+   "publicado": "2026-12-03T10:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
+   "publicado": "2026-12-03T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro se divide com fiscal no radar; prefixados sobem e IPCA+ recua",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS21rcG9DX3B6TlVBdlRoUHA1YVY5ZlhIa1VXMnFMNXh1OE9HZi1GUkFzbXl1c2hnYlItdURmcU11SWREd2RVb3hXN2F4d3Z2VWJjOXBuNlNseTVOVXk5dFRRT3dCSnY2STVrMmdFaDk2dTRNVnFMT3NyUUc3YzFFZ1VyMk5NRGVlNGVkUmJXOTdENTNiSGprNllQWXZRbUo4OWNkQlEzbG1scjduNVBIM2VVSGtPQzhUTG9HbXdRV2szcGY20gHKAUFVX3lxTE1WX1RxTHFMY1ZZN2FkVHdSbWhWZ1pRQkkybS1nNmR6X0JWX2E5aVlncjZ4MV9Kak9LaE9jLXJ3UjBWdGJCVFFhSHBJMlkxZTNRUklMcVhvc3BiSC1CUVI3b1dNb2FoNjhfTV9nRldHcktmbGlsRE5JMG5oemNMdFYzaDU4cXBtZV96djZLQUFWYUxRMW5TZVNSeGYyZFRnYVdIakVyVHJOeTB0VnRVTHo4cDQ4Wl9UbE5BdnItb1gyV0dCZXdVSkYtd0E?oc=5",
+   "publicado": "2026-12-03T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro Direto: pré sobe e IPCA+ longo cai com mercado à espera de medidas fiscais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcndOY0lLZDNPNWgtTlBja0NOb0kwRTgwRXBMcVYwcW1uUTB5ZTRkZ1k4RUl4bTRGT2tjbXNRRXNvOWJBSnRSMmM1UDNBMTJmZjYyZXdUcXFJNDZ5M0h0WkxSNWw3N09NVEthbzVkanZpcGVjRFJycUk5cFBUT2ltb2R1X2h5MWdOSWJMejhrbTXSAZYBQVVfeXFMTmNoTnlXNmpHWlpnWlJkYnBmdk5SeUowYkdLbEl5Z1pWV1V1VTB3VmcxbmNsWnU4eWhadVpZVDNjYXRGeHpRTUJ6NXlWZkVyNzM0Yk9abGszNU9Dd3ltaTFEM3dWZjNqbGhHQ2h0dXhjYXo4aWdjX19scEs3ZF9WU1BjN1h6V09WWVY3bVlYN0M2dldMMkdR?oc=5",
+   "publicado": "2026-12-03T10:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -549,9 +737,14 @@
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdTlxVWxJYlNfTTdNeldHaTdwX0hHYUlTWjItZTRfRGE2SkpxNUtjRnAxdUs2c01pRFpVUHcxZDZBZDEtUDE0VzdmU3IzX3RJZU1jR2FnYzdhVlJneDd1cFNOeGk3VHZwaHRwWDA2UnFmVlZDcEt4TDlhMERkWVZDbW5xa25kUFBFTC1xNDBLNGc0b0g2NFlkbGlVSERYLXhfY3lVSHBFOE05VTlMZXcwZTRDbnVLYmgwX1JlaWpzdGVtOHJad1g4TU04N3o2elN0bno2TUFRY9IB5gFBVV95cUxQTXMxRFgwaHZVcmJWRjNiYXgwSzdZSk5HM243WGZ3RjItM3BhN0pVcXNjR0hsRzRXcUxXdkVhLXNScEtha1pVUU16cEc3aWJkWUVWQlY3ZUNYSGlhamdQamVMYURKc3k4U29ySFRtOUs1RVlTeXV4bjg1WDkwLTdiajF5VnNVdnM3QWFYZW15R2huV0tQLVJTOE9uRnduR2FmZXZFWGRKVGNsT1Z5aExVaFhBenVXSUYxUjA5cUt0aTdzM1dqa3RNc2FqTnlnejk2eGhPTHBraTZfbF9OWUQ1WDdRaW1vZw?oc=5",
    "titulo": "Dólar avança de olho em PEC de ajuste fiscal e baixo apetite por risco no exterior",
    "em": "2026-12-03T12:45:54+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
+   "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
+   "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T10:09-03:00",
+ "atualizado_em": "2026-12-03T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -566,7 +759,53 @@
  ],
  "noticias": [
   {
-   "titulo": "Dólar sobe com valorização no exterior e espera pela definição da equipe de Trabuco na Fazenda",
+   "titulo": "Tesouro Direto: pré sobe e IPCA+ longo cai com mercado à espera de medidas fiscais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcndOY0lLZDNPNWgtTlBja0NOb0kwRTgwRXBMcVYwcW1uUTB5ZTRkZ1k4RUl4bTRGT2tjbXNRRXNvOWJBSnRSMmM1UDNBMTJmZjYyZXdUcXFJNDZ5M0h0WkxSNWw3N09NVEthbzVkanZpcGVjRFJycUk5cFBUT2ltb2R1X2h5MWdOSWJMejhrbTXSAZYBQVVfeXFMTmNoTnlXNmpHWlpnWlJkYnBmdk5SeUowYkdLbEl5Z1pWV1V1VTB3VmcxbmNsWnU4eWhadVpZVDNjYXRGeHpRTUJ6NXlWZkVyNzM0Yk9abGszNU9Dd3ltaTFEM3dWZjNqbGhHQ2h0dXhjYXo4aWdjX19scEs3ZF9WU1BjN1h6V09WWVY3bVlYN0M2dldMMkdR?oc=5",
+   "publicado": "2026-12-03T10:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro se divide com fiscal no radar; prefixados sobem e IPCA+ recua",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS21rcG9DX3B6TlVBdlRoUHA1YVY5ZlhIa1VXMnFMNXh1OE9HZi1GUkFzbXl1c2hnYlItdURmcU11SWREd2RVb3hXN2F4d3Z2VWJjOXBuNlNseTVOVXk5dFRRT3dCSnY2STVrMmdFaDk2dTRNVnFMT3NyUUc3YzFFZ1VyMk5NRGVlNGVkUmJXOTdENTNiSGprNllQWXZRbUo4OWNkQlEzbG1scjduNVBIM2VVSGtPQzhUTG9HbXdRV2szcGY20gHKAUFVX3lxTE1WX1RxTHFMY1ZZN2FkVHdSbWhWZ1pRQkkybS1nNmR6X0JWX2E5aVlncjZ4MV9Kak9LaE9jLXJ3UjBWdGJCVFFhSHBJMlkxZTNRUklMcVhvc3BiSC1CUVI3b1dNb2FoNjhfTV9nRldHcktmbGlsRE5JMG5oemNMdFYzaDU4cXBtZV96djZLQUFWYUxRMW5TZVNSeGYyZFRnYVdIakVyVHJOeTB0VnRVTHo4cDQ4Wl9UbE5BdnItb1gyV0dCZXdVSkYtd0E?oc=5",
+   "publicado": "2026-12-03T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
+   "publicado": "2026-12-03T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar atinge maior nível em 21 meses com altas de juros pelo Fed no radar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLU5NRmw3X3dqYXB2bHpCTUlrQnUzTVY0LTVxRVJzQUdtLTdXVk45NVVra1o5RmtoWS1lanFBVmNQdDJRU0t0NTBndDlQNEN1eHBMLTZxMUROVGRYYmxSQ3NYRkhmUlhOTjBZbGxxQnpDcXBnaGFGbTBkRlJxMkROS1Y2U0JGb3V2eTZEQWVtQWk2RWJjX3lTSUlwZ1FqdEpXZS05X1dGN3VKTFBxQmFrX0Vtbjl2bEc5YWZMZldKck0zRkdsaXJEcdIB1wFBVV95cUxOT3drVHlaSVZ3aHlWY29rN3pldEExSEhoUnI1UkExeG9Uc205Y0ROdjdWOWJDdEF3QjQxSkpVbVJMM3VOU21qaHM1M3FuOXpKSWFaWlhFcGZOTTVUc3MtYkNCMlBWWENGMWEtY2RjX2hNZmhldUFzaDljdzd5YXRJY3AzUURCdE8wTDhTMnFBY2ZjMGJ1UmxzdkwzazBPLXEtelJMZk1XXzl6MG5zclJVZExueV9oc3hFdHl0a240MFpGTGx0WlptdzhHLVVsN0NxTUJMaDZ2dw?oc=5",
+   "publicado": "2026-12-03T10:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar abre em alta com valorização no exterior e espera pela definição da equipe de Trabuco na Fazenda",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-sobe-com-valorizacao-no-exterior-e-espera-pela-definicao-da-equipe-de-trabuco-na-fazenda.shtml",
    "publicado": "2026-12-03T10:03-03:00",
@@ -634,6 +873,30 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcWZaanRxRW1YWmpYWHBVQ2VFSW01SGozZS1sWkl0c0FvUWtPWEdLNWp2NF85SG5zSi1vVjlHaGhWVS03SFRERUxydUJSZ0VaYkZGUDd3eVJVV0c0QTJpOWZ3Smp6Q1drcGxTVm1scDVoZnFhQzYwSHBZMXlpLV9Cb0M4NFBmWWFjaW81QXBzMHQ4TTdzSzI3T0lQVEFpRWRscmxQcnpVQzJEelYyelIwXzF6bFpaWk9QeUc4N055VExyaDNoS0Y3NHgzUmQxV3Zic0RQN1ctMUVrQU1mOGc1b1lMMA?oc=5",
+   "publicado": "2026-12-03T09:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa recua pelo 3º pregão consecutivo com fiscal em foco; dólar sobe e opera acima de R$ 5,60",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
+   "publicado": "2026-12-03T09:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa Futuro cai 1% com exterior negativo e expectativa por medidas econômicas",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOXFqX1RpWUNhQkFtcGdGOEQ0a3lUbktnSGdYWGJQYVlSNEN4TU1rd2RQM1QtTXZERWc3dE05VWJYcVcyT2tsX2JnYjJOQjdnSnRweFRxMk9ISGt2Q2R0eG5uYW5Sa0RDcXpfZGxGemNYb1U0TTlzVnpNQlI4TEI5Rnl5UWdYUnZBa01pZS1HdFlmak1ka2QyblZoaDduSVdlWWZWdXViUWZ2T0todHBXYkZ4NEdzNTRv0gG-AUFVX3lxTE1LLXNSLWJuTHc4Vm42Vm0wUTMtaHRSYWl5a2NBMWxJTThPUlEyTnRsSTVaVlJTdVpoWS1tTlk3Z2Z3dE90WjFFaUNFeXlBcjdxZGI1NktKOGdWM0t2dHZuYWx4UWt2M0lIejZkbnBlay1jV2RVSF9mVFhMSjZVUWRHcG9JZFJSSmlrNkEwdmNuSGZLLWR2SVJKSnNvRFNjT2dJcVVjX0NydDZiZzNMNlZfSWtqd1lMZWhOTk1RalE?oc=5",
@@ -643,6 +906,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Magazine Luiza sobe 40% e Tenda cai 43% desde as eleições; o que esperar agora?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcmNjWkhrT1hyNWdCQUhMWmQxaG9zd25pTElfaExMWW9zS3FLM2Fvby1WY2pYZTFiVUVfRUJhMFlRWUJ0RnVTWDUwMEQ2ODl2OThBRldEdy1UZzVmOHpaVXJ2LXk5dGZsWjJDZExSSXl5d0Q3b3FRUHZOUUFpdi00U1RwakJFWVczd3RlTnNmVl9laTZKNlFCd2RQbTU3N1Z3b3JUSTZiQ2dzUVdOd2Vqcmg5ZGNXeWRxakxF0gG7AUFVX3lxTE1yY2NaSGtPWHI1Z0JBSExaZDFob3N3bmlMSV9oTExZb3NLcUszYW9vLVZjalhlMWJVRV9FQmEwWVFZQnRGdVNYNTAwRDY4OXY5OEFGV0R3LVRnNWY4elpVcnYteTl0ZmxaMkNkTFJJeXl3RDdvcVFQdk5RQWl2LTRTVHBqQkVZVzN3dGVOc2ZWX2VpNko2UUJ3ZFBtNTc3VndvclRJNmJDZ3NRV053ZWpyaDlkY1d5ZHFqTEU?oc=5",
+   "publicado": "2026-12-03T09:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
   },
   {
    "titulo": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
@@ -661,29 +937,6 @@
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOHBJRHZTV0VkTVJQbVYyTWZfbmxVaE1Sb1pEMkZzY3JmUjhWZjY1ZnMyaDI5VEFkcFhCSjlsdV9vUi1OdnpXZ0JmdGlSZ3lVa0E5UmhtTENDRHVoUFp4eG9laGdJYWVEVW9lQ0duTXptRzcxNUxqTm5pbDlReWhBNFp5aUhYVGVIVFVidHR6MGRuTVlaNWpIM1l4OEVZeFhHZDZrZWlfeWxYbFpaRm9hQjZJaHdjVGPSAbwBQVVfeXFMUEJLbkd1a2Z2VF9lZVhfdDNLbzVac25DYmNIMzROOERoMmYzN0VEeHFlcUdMMWhjZUFmb3ZUR0xuSzlrTGxEMUlGeHZ4Y0F4U3AzRXZuY2s3TDcxem5ycHk0UGZDLTB6RTBHbFR5engzRjV0Y0VkSG1UbFpiaWFSLW93WmxNY29xN1ZGNUJqVWg0T1Nld3Fxb1lqRnlNN3doQTlsSzVKeE5mRUsxclFhTHp5cWNjZDVad3dSc1A?oc=5",
    "publicado": "2026-12-03T08:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Modi’s push to redraw India's electoral map gets parliamentary approval as rivals warn of power grab",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/03/india-modi-democracy-parliament-expansion.html",
-   "publicado": "2026-12-03T07:51-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Billionaires plan to double down on moonshots and stocks: New UBS survey",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/03/billionaires-plan-to-double-down-on-stocks-and-infrastructure.html",
-   "publicado": "2026-12-03T07:28-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
