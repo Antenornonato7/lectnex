@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T16:20-03:00",
+  "atualizado_em": "2026-12-03T16:23-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -299,7 +299,11 @@
     ],
     [
      "16:05",
-     171095.0
+     171041.0
+    ],
+    [
+     "16:08",
+     171069.0
     ]
    ]
   },
@@ -660,7 +664,11 @@
     ],
     [
      "16:20",
-     5.6518
+     5.6505
+    ],
+    [
+     "16:23",
+     5.6507
     ]
    ]
   },
@@ -1104,7 +1112,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.05
+    "dolar30": 0.02
    }
   ]
  },
@@ -1768,7 +1776,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T16:20-03:00",
+ "atualizado_em": "2026-12-03T16:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1802,6 +1810,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Negociações do Tesouro Direto são interrompidas após piora do mercado em relação ao pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS21rcG9DX3B6TlVBdlRoUHA1YVY5ZlhIa1VXMnFMNXh1OE9HZi1GUkFzbXl1c2hnYlItdURmcU11SWREd2RVb3hXN2F4d3Z2VWJjOXBuNlNseTVOVXk5dFRRT3dCSnY2STVrMmdFaDk2dTRNVnFMT3NyUUc3YzFFZ1VyMk5NRGVlNGVkUmJXOTdENTNiSGprNllQWXZRbUo4OWNkQlEzbG1scjduNVBIM2VVSGtPQzhUTG9HbXdRV2szcGY20gHKAUFVX3lxTE1WX1RxTHFMY1ZZN2FkVHdSbWhWZ1pRQkkybS1nNmR6X0JWX2E5aVlncjZ4MV9Kak9LaE9jLXJ3UjBWdGJCVFFhSHBJMlkxZTNRUklMcVhvc3BiSC1CUVI3b1dNb2FoNjhfTV9nRldHcktmbGlsRE5JMG5oemNMdFYzaDU4cXBtZV96djZLQUFWYUxRMW5TZVNSeGYyZFRnYVdIakVyVHJOeTB0VnRVTHo4cDQ4Wl9UbE5BdnItb1gyV0dCZXdVSkYtd0E?oc=5",
+   "publicado": "2026-12-03T15:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
