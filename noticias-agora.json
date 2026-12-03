@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T15:53-03:00",
+  "atualizado_em": "2026-12-03T15:55-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -275,11 +275,15 @@
     ],
     [
      "15:35",
-     170794.0
+     170834.0
     ],
     [
-     "15:38",
-     170812.0
+     "15:40",
+     170741.0
+    ],
+    [
+     "15:41",
+     170813.0
     ]
    ]
   },
@@ -616,11 +620,15 @@
     ],
     [
      "15:50",
-     5.6482
+     5.6492
     ],
     [
-     "15:53",
-     5.6502
+     "15:55",
+     5.6507
+    ],
+    [
+     "15:56",
+     5.6522
     ]
    ]
   },
@@ -1049,8 +1057,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.09,
     "dolar30": 0.07
+   },
+   {
+    "hora": "15:54",
+    "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1673,6 +1695,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+   "publicado": "2026-12-03T15:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1695,9 +1729,14 @@
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/surpresas-na-inflacao-afastam-expectativas-da-meta-e-prolongam-pressao-sobre-os-precos-diz-itau.shtml",
    "titulo": "Surpresas na inflação afastam expectativas da meta e prolongam pressão sobre os preços, diz Itaú",
    "em": "2026-12-03T16:03:20+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+   "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T15:53-03:00",
+ "atualizado_em": "2026-12-03T15:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1710,6 +1749,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+   "publicado": "2026-12-03T15:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Negociações do Tesouro Direto são interrompidas após piora do mercado em relação ao pacote fiscal",
    "fonte": "Estadão",
