@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T11:38-03:00",
+  "atualizado_em": "2026-12-03T12:08-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     172339.0
+     172424.0
     ],
     [
-     "11:23",
-     172339.0
+     "11:25",
+     172840.0
+    ],
+    [
+     "11:30",
+     173117.0
+    ],
+    [
+     "11:35",
+     172457.0
+    ],
+    [
+     "11:40",
+     172501.0
+    ],
+    [
+     "11:45",
+     172022.0
+    ],
+    [
+     "11:50",
+     172008.0
+    ],
+    [
+     "11:53",
+     172039.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.589
+     5.5913
     ],
     [
-     "11:38",
-     5.5923
+     "11:40",
+     5.5889
+    ],
+    [
+     "11:45",
+     5.5945
+    ],
+    [
+     "11:50",
+     5.5988
+    ],
+    [
+     "11:55",
+     5.5962
+    ],
+    [
+     "12:00",
+     5.5952
+    ],
+    [
+     "12:05",
+     5.5933
+    ],
+    [
+     "12:08",
+     5.594
     ]
    ]
   },
@@ -944,7 +992,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T11:38-03:00",
+ "atualizado_em": "2026-12-03T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -959,6 +1007,44 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+   "publicado": "2026-12-03T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Warren Buffett mourned as far more than a great investor",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/warren-buffett-mourned-as-far-more-than-a-great-investor.html",
+   "publicado": "2026-12-03T11:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa recua com Petrobras (PETR4) e NY; dólar sobe e opera no nível de R$ 5,60",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
+   "publicado": "2026-12-03T11:11-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Lockheed Martin unveils cheaper missile as wars strain weapons stockpiles",
    "fonte": "CNBC",
@@ -1045,19 +1131,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa recua pelo 3º pregão consecutivo com fiscal em foco; dólar sobe e opera acima de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
-   "publicado": "2026-12-03T10:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
@@ -1093,17 +1166,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre em alta com valorização no exterior e espera pela definição da equipe de Trabuco na Fazenda",
-   "fonte": "Folha",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPc2V2Nklpa1VmSHVsaERXakRJd2JIcVFPdEY4R29zQlBjVE1NamJCX1puRnVuTlg1LTRkSmN3QzFTcW4tbi1IWjNMV040LUhaaFFQdGRSNTBsbHc2dHl6T2doV1FERTVGMGdjY0dkbFNTczdZRl84elBmVEZLbnZfNVBlRDhzdEVKTVUzUkVVMXp0OFpWNnpZUndoRFF4Zl9OcDNaZGt5eTA0TEF1emtaR2t5TWxkQjhYaHZ0MjNleUM2WWIxZDdZdWZWa3hUcWpNdFNjb2FyOTA1VXZuQjk4?oc=5",
-   "publicado": "2026-12-03T10:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "What will happen to Warren Buffett’s $158 billion fortune?",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/03/what-will-happen-to-warren-buffetts-158-billion-fortune.html",
@@ -1112,39 +1174,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Interesse por investimentos no exterior dispara, mas exige atenção a taxas, impostos e dólar",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWGlURGVuN3BSTnIzRHZqbXBxOG1tWTcwRjY4NTNkclVzSllQQ1pxM1ltZ1N0ZUpaejM3V1RZbEpCVThzSEN3WXVjRlJ5RmhwM3pVOG5IZUVral9kZDVCSlp6WGNORU4yNFNiWFdtdUNJTTRFSHlWUVNoaUc2czlHSW5qWVFOWUV1eXBGZENTOGFyYklHWUJiRFlaSzNJUDFSbExacVNEaXY2aVRPMWU4elhtSmVVbUpyVl9ub2JHclJSSkZJek5FX3JQVlU4YWo3WHMwblhLY0ZQdFpodWRocHQ1N0E4MFJLTFHSAe8BQVVfeXFMTXktTmlrSkZ1Qks4SElZbS1ZS2hpVld5SVBjUWNPZnJ2cU8yZ1JnemlkeGd0c2xGVjFSUHR6VnU3dV96VWdKV0NvbkxoaDNISlRYdFd0aWN3dGNJNEZaS3FYa1dVaC1Pb0NsVkpsb1dVdklsaElYemJhZzBlck1IYUtaNjNqdVdiNVphSTJNWkl4ajJ6cFhHNGRFUmNsRWRlcHI5NEdNUTZnZG9JSy1aTXpCcDZIeDRRREt1bndrM3JLOFBxczAyNTJnREIwZkxydUVvYnJlWFU2bnFoelN6WkhDQ2xuaC1pZHNlU1IxQ3M?oc=5",
-   "publicado": "2026-12-03T09:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação na Turquia ultrapassa os 30% em novembro, com alta nos alimentos",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOWhWd0F1Ym5ITll0ZVhqMUVQXzU2MXkzM2tERUlCLWJMYTg0RXNPWUVTbm5GUjV1NW9qMFJRdndXekNNMTNPU3hYTXFBUFladEFHa29TdnJZVEJhZjFtQkh2dkdzSmQwN3hsdkRQN3M2UnBJcDg2aDFmMVNGaFd0N2JUMDlWTGstemR6ald6UW82c3YxcnViSFFpYnAzM09hU3VlZXlQNEpEME1wZ0JFaWRlLWlwUzFIOVRiVl9GeTFYby1Jai1BVGxB?oc=5",
-   "publicado": "2026-12-03T09:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem 81% das ações valendo menos do que antes do 1º turno das eleições",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOHBJRHZTV0VkTVJQbVYyTWZfbmxVaE1Sb1pEMkZzY3JmUjhWZjY1ZnMyaDI5VEFkcFhCSjlsdV9vUi1OdnpXZ0JmdGlSZ3lVa0E5UmhtTENDRHVoUFp4eG9laGdJYWVEVW9lQ0duTXptRzcxNUxqTm5pbDlReWhBNFp5aUhYVGVIVFVidHR6MGRuTVlaNWpIM1l4OEVZeFhHZDZrZWlfeWxYbFpaRm9hQjZJaHdjVGPSAbwBQVVfeXFMUEJLbkd1a2Z2VF9lZVhfdDNLbzVac25DYmNIMzROOERoMmYzN0VEeHFlcUdMMWhjZUFmb3ZUR0xuSzlrTGxEMUlGeHZ4Y0F4U3AzRXZuY2s3TDcxem5ycHk0UGZDLTB6RTBHbFR5engzRjV0Y0VkSG1UbFpiaWFSLW93WmxNY29xN1ZGNUJqVWg0T1Nld3Fxb1lqRnlNN3doQTlsSzVKeE5mRUsxclFhTHp5cWNjZDVad3dSc1A?oc=5",
-   "publicado": "2026-12-03T08:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
