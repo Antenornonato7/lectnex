@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T12:50-03:00",
+  "atualizado_em": "2026-12-03T12:53-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -131,7 +131,11 @@
     ],
     [
      "12:35",
-     171617.0
+     171537.0
+    ],
+    [
+     "12:38",
+     171578.0
     ]
    ]
   },
@@ -324,7 +328,11 @@
     ],
     [
      "12:50",
-     5.5994
+     5.5989
+    ],
+    [
+     "12:53",
+     5.6017
     ]
    ]
   },
@@ -612,7 +620,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.16,
+    "ibov30": -0.21,
     "dolar30": -0.06
    },
    {
@@ -1182,7 +1190,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T12:50-03:00",
+ "atualizado_em": "2026-12-03T12:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1260,6 +1268,18 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA diminuem ainda mais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdDdjVUE2UkJNR18wZExwVXJnd2RwTWdHV1h5YmxibXZjc0dWOWd5c1VjNWZsQ2hCWWlMcEVFdUZfRUd6SklzX1hRX0tNTVUxQTMzbmhHR1V3ZFVGQlN1cjNsMlgtOWFpTWhya0FBbWJuVWZnczVvdDQwNWFOYU1fWV9aMk4waUhxaVBoNGJqUG9oU1lkVml5RGU3ZXdNYTBFUVRfMmMzT29pMDZfcVHSAa4BQVVfeXFMUHQ3Y1VBNlJCTUdfMGRMcFVyZ3dkcE1nR1dYeWJsYm12Y3NHVjlneXNVYzVmbENoQllpTHBFRXVGX0VHekpJc19YUV9LTU1VMUEzM25oR0dVd2RVRkJTdXIzbDJYLTlhaU1ocmtBQW1iblVmZ3M1b3Q0MDVhTmFNX1lfWjJOMGlIcWlQaDRialBvaFNZZFZpeURlN2V3TWEwRVFUXzJjM09vaTA2X3FR?oc=5",
+   "publicado": "2026-12-03T11:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
