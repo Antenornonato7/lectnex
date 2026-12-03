@@ -194,6 +194,12 @@
                 ${campos.map(([k, rot, tp, v]) => `<label class="small">${rot}<input data-mesa="${k}" type="${tp}" ${tp === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} value="${v == null ? '' : ctx.esc(String(v))}"></label>`).join('')}
                 </div><p class="small muted" style="margin:6px 0 0">Conta só as operações desta conta${R.inicio ? ` desde ${ctx.dBR(R.inicio)}` : ''}. Os valores são os do Diário (líquidos de custos); a mesa pode calcular um pouco diferente.</p></details></div>`;
     }
+    function mesaHoje(ctx, conta, data, ignorarId) {   // regras da mesa e o resultado do dia até agora (sem a operação em edição)
+        if (!conta || contaIR(ctx, conta)) return null;
+        const R = ((ctx.PREFS.mesa || {})[conta]) || {}; if (!R.perdaDia && !R.contratosMax && !R.perdaTotal) return null;
+        const T = (ctx.cache.trades || []).filter(t => contaDe(ctx, t) === conta && t.id !== ignorarId && (!R.inicio || t.data >= R.inicio));
+        return { R, dia: soma(T.filter(t => t.data === data).map(t => t.liq)), total: soma(T.map(t => t.liq)) };
+    }
     function ligarMesa(ctx) {
         const conta = ctx.PREFS.contaFiltro; if (!conta) return;
         document.querySelectorAll('[data-mesa]').forEach(inp => inp.addEventListener('change', () => {
@@ -271,7 +277,11 @@
                 const e = n('td-e'), s = n('td-s'), q = n('td-q'), m = n('td-mult'), st = n('td-st'), c = n('td-c') || 0;
                 if (e == null || s == null || !q || !m) { $('td-prev').textContent = ''; return; }
                 const t = calc({ entrada: e, saida: s, stop: st, multiplicador: m, contratos: q, custos: c, direcao: $('td-dir').value });
-                $('td-prev').innerHTML = `Prévia: <b class="num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)} pts</b> · líquido <b class="num ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</b>${t.R != null ? ` · <b class="num ${ctx.cls(t.R)}">${ctx.num(t.R, 2)}R</b> (risco ${ctx.brl(t.riscoRS)})` : ''}`;
+                const mh = mesaHoje(ctx, $('td-conta') && $('td-conta').value, $('td-data').value, f.dataset.edit);
+                let mx = '';
+                if (mh) { const dia = mh.dia + t.liq, tot = mh.total + t.liq, R = mh.R, ruim = (R.perdaDia && -dia >= R.perdaDia) || (R.perdaTotal && -tot >= R.perdaTotal) || (R.contratosMax && q > R.contratosMax);
+                    mx = `<div class="${ruim ? 'neg' : 'muted'}" style="margin-top:4px">Mesa: o dia ficaria em <b>${ctx.brl(dia)}</b>${R.perdaDia ? ` (limite −${ctx.brl(R.perdaDia)})` : ''}${R.contratosMax ? ` · máximo ${R.contratosMax} contrato(s)` : ''}${ruim ? ' · <b>passa da regra da mesa</b>' : ''}</div>`; }
+                $('td-prev').innerHTML = mx + `Prévia: <b class="num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)} pts</b> · líquido <b class="num ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</b>${t.R != null ? ` · <b class="num ${ctx.cls(t.R)}">${ctx.num(t.R, 2)}R</b> (risco ${ctx.brl(t.riscoRS)})` : ''}`;
             };
             const dirVis = () => document.querySelectorAll('[data-dir]').forEach(b => { const on = b.dataset.dir === $('td-dir').value; b.classList.toggle('on', on); b.style.color = on ? (b.dataset.dir === 'compra' ? 'var(--pos)' : 'var(--neg)') : ''; });
             document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { $('td-dir').value = b.dataset.dir; dirVis(); prev(); }); dirVis();
@@ -285,7 +295,13 @@
                     custos: n('td-c') || 0, hora_entrada: $('td-he').value || null, hora_saida: $('td-hs').value || null, estrategia: $('td-est').value.trim() || null, regras_ok: $('td-ok').checked, nota: $('td-n').value.trim() || null };
                 const cta = $('td-conta').value; if (cta && cta !== '__nova') { reg.conta = cta; reg.ir = contaIR(ctx, cta); }
                 if (!reg.multiplicador || !reg.contratos || reg.entrada == null || reg.saida == null) return msg('<div class="alert">Preencha contratos, entrada, saída e R$ por ponto.</div>');
-                const ed = f.dataset.edit;
+                const ed = f.dataset.edit, mh = mesaHoje(ctx, reg.conta, reg.data, ed);
+                if (mh) { const liq = calc(reg).liq, dia = mh.dia + liq, R = mh.R, quebra = [];
+                    if (R.perdaDia && -dia >= R.perdaDia) quebra.push(`o dia fica em ${ctx.brl(dia)} (limite −${ctx.brl(R.perdaDia)})`);
+                    if (R.perdaTotal && -(mh.total + liq) >= R.perdaTotal) quebra.push(`a perda total passa de ${ctx.brl(R.perdaTotal)}`);
+                    if (R.contratosMax && reg.contratos > R.contratosMax) quebra.push(`${reg.contratos} contratos (máximo ${R.contratosMax})`);
+                    if (quebra.length && !confirm(`Esta operação quebra a regra da mesa: ${quebra.join('; ')}.\nGravar mesmo assim?`)) return;
+                }
                 if (!ed && f.dataset.sinal) reg.sinal_id = f.dataset.sinal;   // Diário automático: liga a operação à entrada do LECTNEX
                 const { error } = ed ? await ctx.sb.from('pro_trades').update(reg).eq('id', ed) : await ctx.sb.from('pro_trades').insert(reg);
                 if (error) return msg(`<div class="alert">${ctx.esc(error.message)}</div>`);
@@ -295,6 +311,7 @@
             };
             $('td-cancel').onclick = () => { delete ctx.cache.prefillSinal; ctx.render(); };
             escolherConta(ctx, $('td-conta')); ligarContas(ctx); ligarMesa(ctx);
+            ['td-conta', 'td-data'].forEach(id => $(id) && $(id).addEventListener('change', prev));
             ligarNota(ctx);
             if (window.LXPRO_LECTNEX) window.LXPRO_LECTNEX.ligarPendentes(ctx);
             // veio de "Operei" numa entrada do LECTNEX: formulário já preenchido, só falta a saída real
