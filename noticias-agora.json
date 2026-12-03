@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T17:06-03:00",
+  "atualizado_em": "2026-12-03T17:08-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     170714.0
+     170597.0
     ]
    ]
   },
@@ -732,11 +732,11 @@
     ],
     [
      "17:05",
-     5.6807
+     5.6802
     ],
     [
-     "17:06",
-     5.6812
+     "17:08",
+     5.6827
     ]
    ]
   },
@@ -1193,7 +1193,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.53
+    "dolar30": 0.52
    },
    {
     "hora": "16:39",
@@ -1208,7 +1208,7 @@
      "SMFT3"
     ],
     "ibov30": null,
-    "dolar30": 0.53
+    "dolar30": 0.52
    }
   ]
  },
@@ -1896,7 +1896,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T17:06-03:00",
+ "atualizado_em": "2026-12-03T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1904,12 +1904,25 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa acelera queda e dólar sobe a R$ 5,67 após Lula barrar corte de gastos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4ZnVaalVheUFnVmwwS3Y0ZS1tbkdGbXVQeERpellLQTBGMk5rUWd0V2M0UnlaZ0NMbVdOejdnS2l3Mk5xT21jME4tbXNfZXhZem9ILVBVbll1bHRjZ1JWYUZuOGQwUURfX0d3?oc=5",
+   "publicado": "2026-12-03T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "BofA eleva Smart Fit (SMFT3) para compra e vê potencial de 40% de valorização para as ações na bolsa",
    "fonte": "Money Times",
