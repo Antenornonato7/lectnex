@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T17:39-03:00",
+  "atualizado_em": "2026-12-03T18:08-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170690.0
+     170795.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.6623
+     5.6613
     ],
     [
-     "17:39",
-     5.6623
+     "17:40",
+     5.6653
+    ],
+    [
+     "17:45",
+     5.6671
+    ],
+    [
+     "17:50",
+     5.6678
+    ],
+    [
+     "17:55",
+     5.6688
+    ],
+    [
+     "18:00",
+     5.6711
+    ],
+    [
+     "18:05",
+     5.6661
+    ],
+    [
+     "18:08",
+     5.6636
     ]
    ]
   },
@@ -1267,7 +1291,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.0
    },
    {
     "hora": "17:22",
@@ -1280,7 +1304,33 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.01
+   },
+   {
+    "hora": "17:37",
+    "titulo": "Lula descarta limitar gastos com saúde e educação ao arcabouço fiscal, mas incerteza pesa sobre o mercado",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOS3ZnY0ZRQVdqeElvemZvbkZ1Y08xWlE1VGhWN3pXYnlXMW40N19aMjB4UzdMOHBOenFLM3p3Xy1pX3ViSV9KRlNTRElacU1CNk1pbzhJU19FU0tNWlQ2UURBdm9fTVp1ejBJdkhfZzhpMGw3My1HSGpoaktIZmFxcEZucDk5VzJ6MHlqUWhJVGpJbUhwMldETlo4VEFtdzF6TmctZUhWelZPSTJXeml5VUdpVmtTajhaNmVOeG5oRlZFQlVmcEVHN1FYUF8tTWZNRGZSbHpNOA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "17:40",
+    "titulo": "Dólar fecha em alta de 1,77% após recuo de Lula sobre limite de gastos com saúde e educação",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWDBBQ2ZROW4xcTBoUmUzX1ppa1J2Z0ZtZlJEcVFpQ1Z6MlkyTmx6aDd0cE9iMVZURG1BM1hlcXMzclZVMGphczJ6NXZiV0hZX2IwWVZsZ1FEaWVsVkpHY1hyQ3Q3X0RYMnctUVF1bWhDTXRHSDF0b3JaeVcyZVpxaGRrVFFfa0NZdF9FWnZlTWJ6RGpFQVdnT2xRdTA2SUhpOWdDdjJQNG1aU0t4YXdDdnBRbXYyZjlQSWZjM3RuQUNQZWVkc2NTWmItR01QWFU?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
    }
   ]
  },
@@ -1973,6 +2023,28 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Lula descarta limitar gastos com saúde e educação ao arcabouço fiscal, mas incerteza pesa sobre o mercado",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOS3ZnY0ZRQVdqeElvemZvbkZ1Y08xWlE1VGhWN3pXYnlXMW40N19aMjB4UzdMOHBOenFLM3p3Xy1pX3ViSV9KRlNTRElacU1CNk1pbzhJU19FU0tNWlQ2UURBdm9fTVp1ejBJdkhfZzhpMGw3My1HSGpoaktIZmFxcEZucDk5VzJ6MHlqUWhJVGpJbUhwMldETlo4VEFtdzF6TmctZUhWelZPSTJXeml5VUdpVmtTajhaNmVOeG5oRlZFQlVmcEVHN1FYUF8tTWZNRGZSbHpNOA?oc=5",
+   "publicado": "2026-12-03T17:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em alta de 1,77% após recuo de Lula sobre limite de gastos com saúde e educação",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWDBBQ2ZROW4xcTBoUmUzX1ppa1J2Z0ZtZlJEcVFpQ1Z6MlkyTmx6aDd0cE9iMVZURG1BM1hlcXMzclZVMGphczJ6NXZiV0hZX2IwWVZsZ1FEaWVsVkpHY1hyQ3Q3X0RYMnctUVF1bWhDTXRHSDF0b3JaeVcyZVpxaGRrVFFfa0NZdF9FWnZlTWJ6RGpFQVdnT2xRdTA2SUhpOWdDdjJQNG1aU0t4YXdDdnBRbXYyZjlQSWZjM3RuQUNQZWVkc2NTWmItR01QWFU?oc=5",
+   "publicado": "2026-12-03T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2002,7 +2074,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T17:39-03:00",
+ "atualizado_em": "2026-12-03T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2016,6 +2088,52 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/ceo-da-nvidia-admite-no-senado-dos-eua-que-chips-da-empresa-podem-ser-contrabandeados-para-a-china.shtml",
+   "publicado": "2026-12-03T18:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em alta de 1,77% após recuo de Lula sobre limite de gastos com saúde e educação",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWDBBQ2ZROW4xcTBoUmUzX1ppa1J2Z0ZtZlJEcVFpQ1Z6MlkyTmx6aDd0cE9iMVZURG1BM1hlcXMzclZVMGphczJ6NXZiV0hZX2IwWVZsZ1FEaWVsVkpHY1hyQ3Q3X0RYMnctUVF1bWhDTXRHSDF0b3JaeVcyZVpxaGRrVFFfa0NZdF9FWnZlTWJ6RGpFQVdnT2xRdTA2SUhpOWdDdjJQNG1aU0t4YXdDdnBRbXYyZjlQSWZjM3RuQUNQZWVkc2NTWmItR01QWFU?oc=5",
+   "publicado": "2026-12-03T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Warren Buffett fez da filantropia objetivo final de carreira bilionária",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUEktLWRPZVJNTW9fWENKYV9mbXlKR2ZCN1hIRUI0OHo2REVPTHZqTjFWV0pYdENCQ0NYV2RGX1NvWFNvQVhmdDIwMHhhcjJ3V1BoakZiQ0VjWHRBdzU1MWRsOFlxV01TbDBrME9MMDBnbVZCaHhuWDZxYW1obGg5WFFDNmlyWG1mOUdxNjI2dURCOC13cWpfWnBmLWtDZVRMSFpyczlkTjdibGo5bEJwRkNadEtMcmZCbnYzTzlJckp4dw?oc=5",
+   "publicado": "2026-12-03T17:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Lula descarta limitar gastos com saúde e educação ao arcabouço fiscal, mas incerteza pesa sobre o mercado",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOS3ZnY0ZRQVdqeElvemZvbkZ1Y08xWlE1VGhWN3pXYnlXMW40N19aMjB4UzdMOHBOenFLM3p3Xy1pX3ViSV9KRlNTRElacU1CNk1pbzhJU19FU0tNWlQ2UURBdm9fTVp1ejBJdkhfZzhpMGw3My1HSGpoaktIZmFxcEZucDk5VzJ6MHlqUWhJVGpJbUhwMldETlo4VEFtdzF6TmctZUhWelZPSTJXeml5VUdpVmtTajhaNmVOeG5oRlZFQlVmcEVHN1FYUF8tTWZNRGZSbHpNOA?oc=5",
+   "publicado": "2026-12-03T17:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Cyber stocks soar on new AI fears. How we view the moves in CrowdStrike and Palo Alto",
    "fonte": "CNBC",
@@ -2063,30 +2181,6 @@
    "tickers": [
     "SMFT3"
    ]
-  },
-  {
-   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
-   "publicado": "2026-12-03T15:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cede 1% enquanto dólar bate R$ 5,66 à espera por medidas fiscais",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXlKWE9YNVp3RjNGMEZnTzZ5Z0h3ZDhqc1prbUE3SEtyTTU0VnVvNGV6cmh4SXpQUGZQa2hyTjdQREdHTW00MXdnRld6a19mb2s0UEdnSWVTZnBfdTBHMF9vTHUyRkFlU0I4MWdMLWRsTjl3V093OU9sT1dydlczYzdCeVpWRWZJX041cWNkRURXUVB5VmhENlhTQXIyUlRfREZJNw?oc=5",
-   "publicado": "2026-12-03T15:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
