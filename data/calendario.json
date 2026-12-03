@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-03T08:20:00-03:00",
+  "atualizado_em": "2026-12-03T12:45:00-03:00",
   "eventos": [
     {
       "data": "2026-12-03",
@@ -9,14 +9,17 @@
       "importancia": 2,
       "anterior": "−0,8% no mês (set)",
       "consenso": "+0,5% no mês",
-      "resultado": null,
+      "resultado": "−0,2% no mês (out)",
       "impacto": {
         "di": "volatil",
         "win": "volatil"
       },
       "nota": "Projeção do Bradesco (+0,5% no mês, com ajuste), segundo a Gazeta Mercantil; setembro teve queda de 0,8%. Termômetro da atividade no 4º trimestre, depois do PIB negativo do 3º.",
       "tipo": "producao-industrial",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Atividade mais fraca que o esperado costuma reforçar apostas de cortes de juros, pressionando as taxas de DI para baixo; no WIN o efeito tende a ser misto (juros menores x economia fraca)."
+      }
     },
     {
       "data": "2026-12-03",
@@ -26,14 +29,17 @@
       "importancia": 1,
       "anterior": "189 mil",
       "consenso": "193 mil",
-      "resultado": null,
+      "resultado": "181 mil",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
       "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll. Anterior e consenso segundo a TD Economics.",
       "tipo": "seguro-desemprego",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Menos pedidos que o esperado indicam mercado de trabalho americano firme, o que costuma sustentar os juros dos Treasuries e o dólar global, pressionando WDO e DI para cima."
+      }
     },
     {
       "data": "2026-12-03",
@@ -43,14 +49,17 @@
       "importancia": 2,
       "anterior": "54,5",
       "consenso": "54,5",
-      "resultado": null,
+      "resultado": "55,8",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
       "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a TD Economics.",
       "tipo": "ism-servicos",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "acima",
+        "reacao": "Serviços mais fortes que o esperado nos EUA costumam elevar os juros americanos e fortalecer o dólar global, com pressão de alta em WDO e DI e de baixa no WIN."
+      }
     },
     {
       "data": "2026-12-04",
