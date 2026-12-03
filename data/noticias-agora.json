@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T13:08-03:00",
+  "atualizado_em": "2026-12-03T13:38-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     171254.0
+     171086.0
     ],
     [
-     "12:53",
-     171269.0
+     "12:55",
+     171402.0
+    ],
+    [
+     "13:00",
+     171575.0
+    ],
+    [
+     "13:05",
+     171423.0
+    ],
+    [
+     "13:10",
+     171303.0
+    ],
+    [
+     "13:15",
+     171091.0
+    ],
+    [
+     "13:20",
+     171049.0
+    ],
+    [
+     "13:23",
+     171092.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.6048
+     5.6068
     ],
     [
-     "13:08",
-     5.6048
+     "13:10",
+     5.6118
+    ],
+    [
+     "13:15",
+     5.6167
+    ],
+    [
+     "13:20",
+     5.6123
+    ],
+    [
+     "13:25",
+     5.6103
+    ],
+    [
+     "13:30",
+     5.6093
+    ],
+    [
+     "13:35",
+     5.6118
+    ],
+    [
+     "13:38",
+     5.6123
     ]
    ]
   },
@@ -703,7 +751,20 @@
      "ITUB4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.16
+   },
+   {
+    "hora": "13:11",
+    "titulo": "Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal nesta sexta-feira",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/lula-alcolumbre-motta-acordo-anunciar-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
    }
   ]
  },
@@ -1255,6 +1316,17 @@
    "tickers": [
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal nesta sexta-feira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/lula-alcolumbre-motta-acordo-anunciar-ajuste-fiscal/",
+   "publicado": "2026-12-03T13:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1279,7 +1351,7 @@
    "em": "2026-12-03T16:03:20+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T13:08-03:00",
+ "atualizado_em": "2026-12-03T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1288,10 +1360,20 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal nesta sexta-feira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/lula-alcolumbre-motta-acordo-anunciar-ajuste-fiscal/",
+   "publicado": "2026-12-03T13:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Surpresas na inflação afastam expectativas da meta e prolongam pressão sobre os preços, diz Itaú",
    "fonte": "Folha",
@@ -1304,20 +1386,6 @@
    ],
    "tickers": [
     "ITUB4"
-   ]
-  },
-  {
-   "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPU3pCbzJOZmx1TDQ0V00zMmdPVHV5M3k4bHlkTklFeC1IWFZsLVJCMUtld2thTFpiUnR3VDJXWjFkc3NCVUtsNU1kR05KM0hOOTBhWHdMRC1nMUxsX3RtR3UzZjRvM0tXUVRpUWR6SklqMDlIeHljM0pKams2TVZsZmlaajlyd0gwTE1Vc1E4T3kwMDVqcXJ1bGtpemRYOHdaS1NfalZTREFyU0xncXNSZHJGemNub0ZxNWs1eVlZdVdoRTNmTHBwSG1FLUdQM2ZWYm9NRkZsU21DWWdhWkpTWEpoUdIB6AFBVV95cUxOUnY3ZWZ4bnJSMWFfdExKa216bUtxWUdHVVo1b3h3TVM4ZjhFT29aRFdxNDlTbHYwMkltSmwwMlQ2U3hfOG16Z091MXJGNEJYSS05c1hueGR6MjhocWFiWmQ2Q25uVXh6MkZtVC1IVzNzSkpDNjRTOFdMWDZieWRvZEFsMnVSRk94NHZCQlpkY0V0NGRyZGp1cHRNemoxcV9jM1hXcEJlbmFCUmlCeEtEWU5OdGpLTmIybW52WmctOV96amJyVE1lc01wME9YbGZoTk5JQnZLYjA0YWs1RkJZeWFXVjVHLU1S?oc=5",
-   "publicado": "2026-12-03T12:15-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBSE3",
-    "WEGE3"
    ]
   },
   {
@@ -1378,41 +1446,17 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje avança acima de R$ 5,60 com exterior e transição na Fazenda no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcTE5R29KLV9Fb0R6alY4WTB1TW9HMVhnS0RDS2FLQWJDcWs1bVpTVkR5SEJLSTJsenh5X2pXSGg3MUZ6c2xyOHR4NC1lX2FMT3BBc2VMMV9pWnlNYVB6d09tUEV0OEVSNFhkUVRYMjRicjlsczRxclpxVFFHdnZwRHhkSWpVaHdTcmlSV2YtQmM4TkRCVlV3MzRVdFLSAaIBQVVfeXFMTVJFYzFtM25oanRmTzVtSjFjTmdWVFlYNWNBa0gwRnNpMjkwWHZpOHdYakdkQTdicERFTl96ZHIxRDh0NXoybGIyNGR2Z3dPS19IdEZYLWxicDU5WDc5OGZYQ1VNR0EyTlFaRE5IejlTajlERlNQYjZJYWdnNElJci0zQUFnWkxYUzVTT0JhQXZnU05oOE5ZbEM5aDBmWFo4cFlB?oc=5",
-   "publicado": "2026-12-03T11:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA diminuem ainda mais",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdDdjVUE2UkJNR18wZExwVXJnd2RwTWdHV1h5YmxibXZjc0dWOWd5c1VjNWZsQ2hCWWlMcEVFdUZfRUd6SklzX1hRX0tNTVUxQTMzbmhHR1V3ZFVGQlN1cjNsMlgtOWFpTWhya0FBbWJuVWZnczVvdDQwNWFOYU1fWV9aMk4waUhxaVBoNGJqUG9oU1lkVml5RGU3ZXdNYTBFUVRfMmMzT29pMDZfcVHSAa4BQVVfeXFMUHQ3Y1VBNlJCTUdfMGRMcFVyZ3dkcE1nR1dYeWJsYm12Y3NHVjlneXNVYzVmbENoQllpTHBFRXVGX0VHekpJc19YUV9LTU1VMUEzM25oR0dVd2RVRkJTdXIzbDJYLTlhaU1ocmtBQW1iblVmZ3M1b3Q0MDVhTmFNX1lfWjJOMGlIcWlQaDRialBvaFNZZFZpeURlN2V3TWEwRVFUXzJjM09vaTA2X3FR?oc=5",
-   "publicado": "2026-12-03T11:20-03:00",
+   "titulo": "Dólar sobe a R$ 5,59 e Ibovespa cai em meio à expectativa por novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNXzNGQzgySG50RS1wVUJLSWRvdHlGbF9WOGl2aG9RcVJrT0ZoRnRSb2tTZWU4Z0JYdFhWYllfRnVVay1qN0YwNEdGMkQ4TnZ1WEZlMk1UR2RIUlFFcTZZckxwVTMwNzVvM2pibEVmMjlTSnVJQ01RN0RxbkN5TDRXemk4LWx4STJmUDlJMnpib3JhcDI4YXJPS1RtbEt4U1R2VkJzbG1QYi01WkhSR2xtcXY0eFdpall6QWZNUHJpejk4OHA5ZnBfVU94UHl6VDdZdEtDejZqRUtyRFZ5TXZSRjF2SVHSAeoBQVVfeXFMTTVWZ3ZsZ3R3MFZfOGNSbTBUVHZ5bHpuVTVQU0pmeGRoX2M4aDZ0MHdEb3QtVnQ1X3BfMTVlU1RTRjVYTmFPNHBWUXNaZk5SbVdnT09DcWNpWFRxS0U5VVZoSU5zbExSZzZoUlEzWTNranhZaHh6WE1FZUVJM3UtNWVzb2t3MWwwdFJVaExmdXZOR2RsbExZbUV6bkkzU2tiRzVfdk94dC1MX1FpdTRqQTNBVERfN3NoOXNGWFc3cEN3QkF6bXJPczMxaEZRS2haeER5REQ3N1hVajdJZGNsQklKblBYTmNtQlJB?oc=5",
+   "publicado": "2026-12-03T11:27-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa recua com Petrobras (PETR4) e NY; dólar sobe e opera no nível de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEY0dtWGNFMS1yQWhYQlRTSS1rVjRmeVJMZ0szdlVhN1FTMzZqUFVFT0NlaUV3b0twaDVTWHlOWGRuNU43Uk5BUVhfcUc1bVduaElRT1U5dmZIUENhd2MyUTRpQmlTSjFDTTVsUUVJX3RfZjVvcEww?oc=5",
-   "publicado": "2026-12-03T11:11-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   },
   {
    "titulo": "Lockheed Martin unveils cheaper missile as wars strain weapons stockpiles",
