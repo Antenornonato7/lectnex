@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T11:10-03:00",
+  "atualizado_em": "2026-12-03T11:13-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -51,7 +51,11 @@
     ],
     [
      "10:55",
-     172221.0
+     172059.0
+    ],
+    [
+     "10:58",
+     172064.0
     ]
    ]
   },
@@ -164,7 +168,11 @@
     ],
     [
      "11:10",
-     5.6068
+     5.6012
+    ],
+    [
+     "11:13",
+     5.6044
     ]
    ]
   },
@@ -369,7 +377,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.16,
+    "ibov30": 0.07,
     "dolar30": -0.08
    },
    {
@@ -385,7 +393,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": -0.12
+    "dolar30": -0.22
    }
   ]
  },
@@ -848,7 +856,7 @@
    "em": "2026-12-03T13:15:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T11:10-03:00",
+ "atualizado_em": "2026-12-03T11:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -986,6 +994,17 @@
    "tickers": []
   },
   {
+   "titulo": "Interesse por investimentos no exterior dispara, mas exige atenção a taxas, impostos e dólar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQWGlURGVuN3BSTnIzRHZqbXBxOG1tWTcwRjY4NTNkclVzSllQQ1pxM1ltZ1N0ZUpaejM3V1RZbEpCVThzSEN3WXVjRlJ5RmhwM3pVOG5IZUVral9kZDVCSlp6WGNORU4yNFNiWFdtdUNJTTRFSHlWUVNoaUc2czlHSW5qWVFOWUV1eXBGZENTOGFyYklHWUJiRFlaSzNJUDFSbExacVNEaXY2aVRPMWU4elhtSmVVbUpyVl9ub2JHclJSSkZJek5FX3JQVlU4YWo3WHMwblhLY0ZQdFpodWRocHQ1N0E4MFJLTFHSAe8BQVVfeXFMTXktTmlrSkZ1Qks4SElZbS1ZS2hpVld5SVBjUWNPZnJ2cU8yZ1JnemlkeGd0c2xGVjFSUHR6VnU3dV96VWdKV0NvbkxoaDNISlRYdFd0aWN3dGNJNEZaS3FYa1dVaC1Pb0NsVkpsb1dVdklsaElYemJhZzBlck1IYUtaNjNqdVdiNVphSTJNWkl4ajJ6cFhHNGRFUmNsRWRlcHI5NEdNUTZnZG9JSy1aTXpCcDZIeDRRREt1bndrM3JLOFBxczAyNTJnREIwZkxydUVvYnJlWFU2bnFoelN6WkhDQ2xuaC1pZHNlU1IxQ3M?oc=5",
+   "publicado": "2026-12-03T09:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar supera R$ 5,60 com exterior e transição na Fazenda no radar",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXlKWE9YNVp3RjNGMEZnTzZ5Z0h3ZDhqc1prbUE3SEtyTTU0VnVvNGV6cmh4SXpQUGZQa2hyTjdQREdHTW00MXdnRld6a19mb2s0UEdnSWVTZnBfdTBHMF9vTHUyRkFlU0I4MWdMLWRsTjl3V093OU9sT1dydlczYzdCeVpWRWZJX041cWNkRURXUVB5VmhENlhTQXIyUlRfREZJNw?oc=5",
@@ -1031,21 +1050,10 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar perto de R$ 5 ou acima de R$ 6? Veja o que pode definir o câmbio na era Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcWZaanRxRW1YWmpYWHBVQ2VFSW01SGozZS1sWkl0c0FvUWtPWEdLNWp2NF85SG5zSi1vVjlHaGhWVS03SFRERUxydUJSZ0VaYkZGUDd3eVJVV0c0QTJpOWZ3Smp6Q1drcGxTVm1scDVoZnFhQzYwSHBZMXlpLV9Cb0M4NFBmWWFjaW81QXBzMHQ4TTdzSzI3T0lQVEFpRWRscmxQcnpVQzJEelYyelIwXzF6bFpaWk9QeUc4N055VExyaDNoS0Y3NHgzUmQxV3Zic0RQN1ctMUVrQU1mOGc1b1lMMA?oc=5",
-   "publicado": "2026-12-03T09:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro cai 1% com exterior negativo e expectativa por medidas econômicas",
+   "titulo": "Ibovespa tem 81% das ações valendo menos do que antes do 1º turno das eleições",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOXFqX1RpWUNhQkFtcGdGOEQ0a3lUbktnSGdYWGJQYVlSNEN4TU1rd2RQM1QtTXZERWc3dE05VWJYcVcyT2tsX2JnYjJOQjdnSnRweFRxMk9ISGt2Q2R0eG5uYW5Sa0RDcXpfZGxGemNYb1U0TTlzVnpNQlI4TEI5Rnl5UWdYUnZBa01pZS1HdFlmak1ka2QyblZoaDduSVdlWWZWdXViUWZ2T0todHBXYkZ4NEdzNTRv0gG-AUFVX3lxTE1LLXNSLWJuTHc4Vm42Vm0wUTMtaHRSYWl5a2NBMWxJTThPUlEyTnRsSTVaVlJTdVpoWS1tTlk3Z2Z3dE90WjFFaUNFeXlBcjdxZGI1NktKOGdWM0t2dHZuYWx4UWt2M0lIejZkbnBlay1jV2RVSF9mVFhMSjZVUWRHcG9JZFJSSmlrNkEwdmNuSGZLLWR2SVJKSnNvRFNjT2dJcVVjX0NydDZiZzNMNlZfSWtqd1lMZWhOTk1RalE?oc=5",
-   "publicado": "2026-12-03T09:10-03:00",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOHBJRHZTV0VkTVJQbVYyTWZfbmxVaE1Sb1pEMkZzY3JmUjhWZjY1ZnMyaDI5VEFkcFhCSjlsdV9vUi1OdnpXZ0JmdGlSZ3lVa0E5UmhtTENDRHVoUFp4eG9laGdJYWVEVW9lQ0duTXptRzcxNUxqTm5pbDlReWhBNFp5aUhYVGVIVFVidHR6MGRuTVlaNWpIM1l4OEVZeFhHZDZrZWlfeWxYbFpaRm9hQjZJaHdjVGPSAbwBQVVfeXFMUEJLbkd1a2Z2VF9lZVhfdDNLbzVac25DYmNIMzROOERoMmYzN0VEeHFlcUdMMWhjZUFmb3ZUR0xuSzlrTGxEMUlGeHZ4Y0F4U3AzRXZuY2s3TDcxem5ycHk0UGZDLTB6RTBHbFR5engzRjV0Y0VkSG1UbFpiaWFSLW93WmxNY29xN1ZGNUJqVWg0T1Nld3Fxb1lqRnlNN3doQTlsSzVKeE5mRUsxclFhTHp5cWNjZDVad3dSc1A?oc=5",
+   "publicado": "2026-12-03T08:45-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
