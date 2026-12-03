@@ -2309,7 +2309,9 @@
    "surpresa": "abaixo",
    "win": 0.242,
    "win_abertura": true,
-   "wdo": 0.07
+   "wdo": 0.07,
+   "di_bps": 5.1,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-01|11h30|fala-fazenda",
@@ -2322,7 +2324,9 @@
    "consenso": null,
    "surpresa": null,
    "win": 0.09,
-   "wdo": -0.065
+   "wdo": -0.065,
+   "di_bps": 5.1,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-01|12h|ism-industrial",
@@ -2335,7 +2339,9 @@
    "consenso": "55,0",
    "surpresa": null,
    "win": -0.354,
-   "wdo": 0.04
+   "wdo": 0.04,
+   "di_bps": 5.1,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-01|12h|jolts",
@@ -2348,7 +2354,9 @@
    "consenso": "7,33 milhões",
    "surpresa": "acima",
    "win": -0.354,
-   "wdo": 0.04
+   "wdo": 0.04,
+   "di_bps": 5.1,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-02|09h|pib-brasil",
