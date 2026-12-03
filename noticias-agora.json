@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-03",
-  "atualizado_em": "2026-12-03T18:10-03:00",
+  "atualizado_em": "2026-12-03T18:13-03:00",
   "ibov": {
    "anterior": 172625.31,
    "pontos": [
@@ -792,7 +792,11 @@
     ],
     [
      "18:10",
-     5.6648
+     5.6636
+    ],
+    [
+     "18:12",
+     5.6633
     ]
    ]
   },
@@ -2045,6 +2049,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+   "publicado": "2026-12-03T18:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2074,7 +2091,7 @@
    "em": "2026-12-03T18:55:57+00:00"
   }
  ],
- "atualizado_em": "2026-12-03T18:10-03:00",
+ "atualizado_em": "2026-12-03T18:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2088,6 +2105,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+   "publicado": "2026-12-03T18:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
    "fonte": "Folha",
