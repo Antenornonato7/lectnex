@@ -71,7 +71,7 @@
         // day trade: operações do Diário de trades (WIN, WDO…), resultado líquido de custos
         async ligar(ctx) {
             const box = ctx.$('ir-dt'); if (!box) return;
-            let T = []; if (window.LXPRO_TRADER && window.LXCalc.irDayTrade) { try { T = await window.LXPRO_TRADER.trades(ctx); } catch (_) { box.innerHTML = '<div class="alert">Não foi possível ler o Diário de trades.</div>'; } }
+            let T = []; if (window.LXPRO_TRADER && window.LXCalc.irDayTrade) { try { T = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx); } catch (_) { box.innerHTML = '<div class="alert">Não foi possível ler o Diário de trades.</div>'; } }
             if (!ctx.$('ir-dt')) return;
             try { darfPronto(ctx, T); } catch (_) { }
             if (!window.LXPRO_TRADER || !window.LXCalc.irDayTrade || box.innerHTML) return;
@@ -160,7 +160,7 @@
             const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = Math.max(2027, ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1));
             const at = id => DB.ativos.find(a => a.id === id) || {};
             const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses;
-            let DT = []; try { if (window.LXPRO_TRADER) DT = C.irDayTrade(await window.LXPRO_TRADER.trades(ctx)); } catch (_) { }
+            let DT = []; try { if (window.LXPRO_TRADER) DT = C.irDayTrade(await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx)); } catch (_) { }
             if (!ctx.$('ira-rv')) return;
             const linhas = MES.map((nm, i) => { const k = `${ano}-${String(i + 1).padStart(2, '0')}`, s = SW.find(m => m.mes === k) || {}, d = DT.find(m => m.mes === k) || {};
                 const comum = (s.isento ? 0 : (s.lucroAcoes || 0)) + (s.lucroEtf || 0);

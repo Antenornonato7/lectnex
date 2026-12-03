@@ -69,7 +69,8 @@ async function lembreteDarf(sb: any, app: string, key: string) {
         const [{ data: movs }, { data: ats }, { data: tr }] = await Promise.all([
             sb.from('pro_movimentacoes').select('ativo_id, data, tipo, quantidade, preco, valor, taxas').eq('user_id', uid),
             sb.from('pro_ativos').select('id, classe').eq('user_id', uid),
-            sb.from('pro_trades').select('data, direcao, entrada, saida, multiplicador, contratos, custos').eq('user_id', uid)]);
+        // .neq('ir', false): trades de mesa proprietária/simulador não entram no DARF
+            sb.from('pro_trades').select('data, direcao, entrada, saida, multiplicador, contratos, custos').eq('user_id', uid).neq('ir', false)]);
         const cl = new Map((ats || []).map((a: { id: string; classe: string }) => [a.id, a.classe]));
         const sw = LXCalc.irMensal(movs || [], (id: string) => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' } as Record<string, string>)[cl.get(id) as string] || null).meses.find((m) => m.mes === mes);
         const liq = (t: { direcao: string; entrada: number; saida: number; multiplicador: number; contratos: number; custos: number }) => (Number(t.saida) - Number(t.entrada)) * (t.direcao === 'venda' ? -1 : 1) * Number(t.multiplicador) * Number(t.contratos) - (Number(t.custos) || 0);

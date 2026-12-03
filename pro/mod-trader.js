@@ -16,6 +16,37 @@
         ctx.cache.trades = (data || []).map(calc);
         return ctx.cache.trades;
     }
+    /* ---------- contas (corretora × mesa proprietária…): filtro do Diário e o que entra no IR ---------- */
+    const CONTAS_PADRAO = [{ nome: 'Santander', ir: true }, { nome: 'Mesa Euroinvest', ir: false }];
+    const contas = ctx => (Array.isArray(ctx.PREFS.contas) && ctx.PREFS.contas.length ? ctx.PREFS.contas : CONTAS_PADRAO);
+    const contaPadrao = ctx => contas(ctx)[0].nome;
+    const contaDe = (ctx, t) => t.conta || contaPadrao(ctx);
+    const contaIR = (ctx, nome) => { const c = contas(ctx).find(x => x.nome === nome); return c ? c.ir !== false : true; };
+    function visiveis(ctx, T) { const f = ctx.PREFS.contaFiltro; return f ? T.filter(t => contaDe(ctx, t) === f) : T; }
+    async function tradesIR(ctx) { return (await trades(ctx)).filter(t => t.ir !== false); }   // mesa proprietária não entra no IR
+    function barraContas(ctx, T) {
+        const usadas = new Set(T.map(t => contaDe(ctx, t))), lista = contas(ctx).filter(c => usadas.has(c.nome) || c.nome === ctx.PREFS.contaFiltro);
+        if (lista.length < 2 && !ctx.PREFS.contaFiltro) return '';
+        const f = ctx.PREFS.contaFiltro || '';
+        return `<div class="seg" style="margin:-6px 0 14px;flex-wrap:wrap" role="group" aria-label="Conta">${[['', 'Todas as contas'], ...lista.map(c => [c.nome, c.nome + (c.ir === false ? ' · sem IR' : '')])].map(([k, t]) => `<button type="button" data-conta-f="${ctx.esc(k)}" class="${k === f ? 'on' : ''}">${ctx.esc(t)}</button>`).join('')}</div>`;
+    }
+    let contaLigado = false;
+    function ligarContas(ctx) {
+        if (contaLigado) return; contaLigado = true;
+        document.addEventListener('click', e => { const b = e.target.closest('[data-conta-f]'); if (!b) return;
+            ctx.PREFS.contaFiltro = b.dataset.contaF || ''; ctx.salvarPrefs(); ctx.render(); });
+    }
+    const opcoesConta = (ctx, sel) => contas(ctx).map(c => `<option value="${ctx.esc(c.nome)}" ${c.nome === sel ? 'selected' : ''}>${ctx.esc(c.nome)}${c.ir === false ? ' (sem IR)' : ''}</option>`).join('') + '<option value="__nova">Nova conta…</option>';
+    function escolherConta(ctx, selEl) {   // "Nova conta…": pergunta o nome e se entra no IR, grava em PREFS.contas
+        selEl.addEventListener('change', () => {
+            if (selEl.value !== '__nova') return;
+            const nome = (prompt('Nome da conta (ex.: XP, Mesa Atom):') || '').trim().slice(0, 40);
+            if (!nome) { selEl.value = contaPadrao(ctx); return; }
+            const ir = confirm(`"${nome}" é conta sua em corretora (entra no IR)?\nOK = sim · Cancelar = mesa proprietária / simulador (não entra no IR)`);
+            ctx.PREFS.contas = contas(ctx).filter(c => c.nome !== nome).concat([{ nome, ir }]); ctx.salvarPrefs();
+            selEl.innerHTML = opcoesConta(ctx, nome);
+        });
+    }
     /* ---------- relatório de operações da plataforma (Profit e afins: "operações intradia" em .csv) → Diário com horário real ----------
        Colunas: Ativo;Status;Abertura;Fechamento;Duração;Qtd Compra;Qtd Venda;Preço de Compra;Preço de Venda;Médio;P&L Intervalo;P&L Operação;P&L Total
        Cada linha é uma operação completa (entrou e zerou). Custos = bruto (venda − compra) − P&L líquido da plataforma. */
@@ -129,11 +160,53 @@
     const semanaDe = d => { const x = new Date(d + 'T12:00:00'); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return x.toISOString().slice(0, 10); };
     const risco = ctx => Object.assign({ capital: null, pct: 1, dia: null, semana: null, maxOps: null, regras: '' }, ctx.PREFS.risco || {});
 
+    /* ---------- painel da mesa proprietária: regras da avaliação × o que já foi feito (só contas sem IR, com o filtro nela) ---------- */
+    function painelMesa(ctx, TT) {
+        const conta = ctx.PREFS.contaFiltro; if (!conta || contaIR(ctx, conta)) return '';
+        const R = Object.assign({ inicio: '', meta: null, perdaDia: null, perdaTotal: null, diasMin: null, contratosMax: null }, (ctx.PREFS.mesa || {})[conta] || {});
+        const T = TT.filter(t => contaDe(ctx, t) === conta && (!R.inicio || t.data >= R.inicio)), hoje = ctx.hoje();
+        const porDia = {}; T.forEach(t => { porDia[t.data] = (porDia[t.data] || 0) + t.liq; });
+        const dias = Object.keys(porDia).sort(), total = soma(Object.values(porDia)), hojeV = porDia[hoje] || 0;
+        const piorDia = dias.length ? Math.min(...dias.map(d => porDia[d])) : 0, maxCt = T.length ? Math.max(...T.map(t => +t.contratos)) : 0;
+        let pico = 0, acum = 0, dd = 0; dias.forEach(d => { acum += porDia[d]; pico = Math.max(pico, acum); dd = Math.min(dd, acum - pico); });
+        const barra = (v, lim, ruim) => { const p = lim ? Math.max(0, Math.min(100, v / lim * 100)) : 0, cor = ruim ? (p >= 80 ? 'var(--neg)' : p >= 50 ? 'var(--gold)' : 'var(--pos)') : 'var(--pos)';
+            return `<div class="rb-bar" style="margin-top:4px"><i style="width:${p.toFixed(1)}%;background:${cor}"></i></div>`; };
+        const item = (rot, txt, sub, b) => `<div class="pc-k"><div class="muted small">${rot}</div><div class="num" style="font-size:16px;font-weight:700">${txt}</div>${b || ''}<div class="small muted">${sub}</div></div>`;
+        const alertas = [];
+        if (R.perdaDia && hojeV < 0 && -hojeV >= 0.8 * R.perdaDia) alertas.push(`Hoje você perdeu ${ctx.brl(-hojeV)} de ${ctx.brl(R.perdaDia)} permitidos no dia${-hojeV >= R.perdaDia ? ': <b>limite atingido, pare por hoje</b>' : '. Cuidado.'}`);
+        if (R.perdaTotal && total < 0 && -total >= 0.8 * R.perdaTotal) alertas.push(`Perda acumulada de ${ctx.brl(-total)} de ${ctx.brl(R.perdaTotal)} permitidos${-total >= R.perdaTotal ? ': <b>limite total atingido</b>' : '.'}`);
+        if (R.contratosMax && maxCt > R.contratosMax) alertas.push(`Uma operação usou ${maxCt} contratos; o máximo da mesa é ${R.contratosMax}.`);
+        const vazio = !R.meta && !R.perdaDia && !R.perdaTotal && !R.diasMin && !R.contratosMax;
+        const campos = [['inicio', 'Início da avaliação', 'date', R.inicio], ['meta', 'Meta de lucro (R$)', 'number', R.meta], ['perdaDia', 'Perda máxima no dia (R$)', 'number', R.perdaDia],
+            ['perdaTotal', 'Perda máxima total (R$)', 'number', R.perdaTotal], ['diasMin', 'Mínimo de dias operados', 'number', R.diasMin], ['contratosMax', 'Máximo de contratos', 'number', R.contratosMax]];
+        return `<div class="panel" style="margin-bottom:14px" id="mesa-pn"><h2>Painel da mesa · ${ctx.esc(conta)} <span class="pill">REGRAS DA AVALIAÇÃO</span></h2>
+            ${alertas.map(a => `<div class="alert" style="margin-bottom:8px">⚠️ ${a}</div>`).join('')}
+            ${vazio ? '<p class="small muted" style="margin:0 0 8px">Preencha as regras da sua avaliação (estão no contrato ou no painel da mesa) para acompanhar quanto falta para cada uma.</p>' : `
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
+                ${item('Lucro acumulado', `<span class="pv ${ctx.cls(total)}">${ctx.brl(total)}</span>`, R.meta ? (total >= R.meta ? '<b class="pos">meta batida ✓</b>' : `faltam ${ctx.brl(R.meta - total)} para a meta`) : 'sem meta definida', R.meta ? barra(Math.max(0, total), R.meta) : '')}
+                ${item('Hoje', `<span class="pv ${ctx.cls(hojeV)}">${ctx.brl(hojeV)}</span>`, R.perdaDia ? `pode perder até ${ctx.brl(Math.max(0, R.perdaDia + Math.min(0, hojeV)))} hoje` : 'sem limite diário', R.perdaDia ? barra(Math.max(0, -hojeV), R.perdaDia, true) : '')}
+                ${item('Perda total usada', `<span class="pv">${ctx.brl(Math.max(0, -total))}</span>`, R.perdaTotal ? `de ${ctx.brl(R.perdaTotal)} · pior dia ${ctx.brl(piorDia)} · maior queda ${ctx.brl(dd)}` : `pior dia ${ctx.brl(piorDia)} · maior queda ${ctx.brl(dd)}`, R.perdaTotal ? barra(Math.max(0, -total), R.perdaTotal, true) : '')}
+                ${item('Dias operados', dias.length, R.diasMin ? (dias.length >= R.diasMin ? '<b class="pos">mínimo cumprido ✓</b>' : `faltam ${R.diasMin - dias.length} dia(s)`) : 'sem mínimo definido', R.diasMin ? barra(dias.length, R.diasMin) : '')}
+                ${item('Maior posição', `${maxCt} contrato(s)`, R.contratosMax ? `máximo da mesa: ${R.contratosMax}` : 'sem máximo definido')}
+            </div>`}
+            <details ${vazio || ctx.cache.mesaAberto ? 'open' : ''} id="mesa-det"><summary class="small">Regras da avaliação</summary>
+                <div class="form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px">
+                ${campos.map(([k, rot, tp, v]) => `<label class="small">${rot}<input data-mesa="${k}" type="${tp}" ${tp === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} value="${v == null ? '' : ctx.esc(String(v))}"></label>`).join('')}
+                </div><p class="small muted" style="margin:6px 0 0">Conta só as operações desta conta${R.inicio ? ` desde ${ctx.dBR(R.inicio)}` : ''}. Os valores são os do Diário (líquidos de custos); a mesa pode calcular um pouco diferente.</p></details></div>`;
+    }
+    function ligarMesa(ctx) {
+        const conta = ctx.PREFS.contaFiltro; if (!conta) return;
+        document.querySelectorAll('[data-mesa]').forEach(inp => inp.addEventListener('change', () => {
+            const M = Object.assign({}, ctx.PREFS.mesa || {}), R = Object.assign({}, M[conta] || {}), k = inp.dataset.mesa;
+            R[k] = inp.type === 'number' ? (inp.value === '' ? null : Math.abs(Number(inp.value))) : (inp.value || '');
+            M[conta] = R; ctx.PREFS.mesa = M; ctx.cache.mesaAberto = true; ctx.salvarPrefs(); ctx.render();
+        }));
+    }
     /* ---------- Diário operacional ---------- */
     MODS.push({
         id: 'diario',
         async html(ctx) {
-            const L = await trades(ctx), hoje = ctx.hoje(), mesAtual = hoje.slice(0, 7);
+            const TT = await trades(ctx), L = visiveis(ctx, TT), hoje = ctx.hoje(), mesAtual = hoje.slice(0, 7), variasContas = new Set(TT.map(t => contaDe(ctx, t))).size > 1;
             const meses = [...new Set(L.map(t => t.data.slice(0, 7)))].sort().reverse();
             const mes = ctx.cache.diarioMes && (meses.includes(ctx.cache.diarioMes) || ctx.cache.diarioMes === 'tudo') ? ctx.cache.diarioMes : (meses[0] || mesAtual);
             const F = mes === 'tudo' ? L : L.filter(t => t.data.slice(0, 7) === mes), m = metricas(F), dias = new Set(F.map(t => t.data)).size;
@@ -143,7 +216,7 @@
                 : r.maxOps && hojeL.length >= r.maxOps ? `<div class="alert" style="margin-bottom:14px"><b>Máximo de ${r.maxOps} operações no dia atingido.</b></div>` : '';
             const nomeMes = k => k === 'tudo' ? 'Tudo' : new Date(k + '-15').toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('. de ', '/').replace('.', '');
             const pend = window.LXPRO_LECTNEX ? await window.LXPRO_LECTNEX.pendentesHTML(ctx).catch(() => '') : '';
-            return `${cab('Diário operacional')}${aviso}${pend}
+            return `${cab('Diário operacional')}${barraContas(ctx, TT)}${painelMesa(ctx, TT)}${aviso}${pend}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Resultado líquido', `<span class="pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</span>`, `${mes === 'tudo' ? 'todo o diário' : nomeMes(mes)} · custos ${ctx.brl(m.custos)}`)}
                 ${kpi(ctx, 'Operações', m.n, `${dias} dia(s) operado(s)`)}
@@ -152,7 +225,7 @@
             </div>
             <div class="panel" style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
                 <div><h2 style="margin:0">Importar nota de corretagem</h2><p class="small muted" style="margin:4px 0 0">PDF da nota de day trade de futuros (WIN, WDO…) da sua corretora, uma ou várias, ou a pasta .zip com as notas do mês. Também aceita o relatório de operações da plataforma (Profit: "operações intradia" em .csv), que traz o horário de cada trade. Lida no seu aparelho; você confere antes de gravar. Custos da nota rateados por contrato.</p></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="small muted" title="Notas de pregões anteriores ficam de fora">A partir de <input id="td-desde" type="date" value="${ctx.esc(ctx.PREFS.notasDesde || '2026-12-01')}" style="width:auto;display:inline-block"></label><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,.csv,application/pdf,application/zip,text/csv" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="small muted">Conta <select id="td-imp-conta" style="width:auto;display:inline-block">${opcoesConta(ctx, ctx.PREFS.contaImport || ctx.PREFS.contaFiltro || contaPadrao(ctx))}</select></label><label class="small muted" title="Notas de pregões anteriores ficam de fora">A partir de <input id="td-desde" type="date" value="${ctx.esc(ctx.PREFS.notasDesde || '2026-12-01')}" style="width:auto;display:inline-block"></label><button class="btn btn-ghost" id="td-gmail" type="button">Buscar no Gmail</button><label class="btn btn-gold" style="cursor:pointer">Escolher notas<input id="td-nota" type="file" accept=".pdf,.zip,.csv,application/pdf,application/zip,text/csv" multiple hidden></label></div></div><div id="td-nota-res"></div></div>
             <div class="grid g2" style="align-items:start">
             <form id="td-form" class="panel" autocomplete="off"><h2 id="td-tit">Nova operação</h2>
                 <div class="fgrid">
@@ -169,6 +242,7 @@
                     <label>Hora da entrada<input id="td-he" type="time"></label>
                     <label>Hora da saída<input id="td-hs" type="time"></label>
                     <label>Custos (R$)<input id="td-c" type="number" step="0.01" min="0" value="${ctx.PREFS.custoPadrao != null ? ctx.PREFS.custoPadrao : 0}" inputmode="decimal"></label>
+                    <label>Conta<select id="td-conta">${opcoesConta(ctx, ctx.PREFS.contaFiltro || contaPadrao(ctx))}</select></label>
                     <label>Estratégia<input id="td-est" maxlength="60" list="td-ests" placeholder="Ex.: Âncora, rompimento, SMC…"><datalist id="td-ests">${estr.map(e => `<option value="${ctx.esc(e)}">`).join('')}</datalist></label>
                     <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input id="td-ok" type="checkbox" checked style="width:auto"> Segui as minhas regras nesta operação</label>
                     <label class="full">Nota<input id="td-n" maxlength="2000" placeholder="O que viu, por que entrou, o que aprendeu"></label>
@@ -185,7 +259,7 @@
             ${F.slice().reverse().map(t => `<tr><td class="num">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted small">${t.hora_entrada.slice(0, 5)}${t.hora_saida ? '–' + t.hora_saida.slice(0, 5) : ''}</div>` : ''}</td><td class="mono">${ctx.esc(t.ativo)}</td><td>${t.direcao === 'compra' ? 'C' : 'V'}</td>
                 <td class="r num">${ctx.num(t.contratos, t.contratos % 1 ? 2 : 0)}</td><td class="r num">${ctx.num(t.entrada, t.entrada % 1 ? 2 : 0)}</td><td class="r num">${ctx.num(t.saida, t.saida % 1 ? 2 : 0)}</td>
                 <td class="r num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)}</td><td class="r num pv ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</td><td class="r num ${ctx.cls(t.R)}">${t.R != null ? ctx.num(t.R, 2) + 'R' : '—'}</td>
-                <td class="small">${ctx.esc(t.estrategia || '')}${t.nota ? `<div class="muted small" style="max-width:240px;white-space:normal">${ctx.esc(t.nota)}</div>` : ''}</td><td>${t.regras_ok === true ? '<span class="pos">sim</span>' : t.regras_ok === false ? '<span class="neg">não</span>' : '—'}</td>
+                <td class="small">${variasContas ? `<span class="pill" style="margin-right:4px">${ctx.esc(contaDe(ctx, t))}</span>` : ''}${ctx.esc(t.estrategia || '')}${t.nota ? `<div class="muted small" style="max-width:240px;white-space:normal">${ctx.esc(t.nota)}</div>` : ''}</td><td>${t.regras_ok === true ? '<span class="pos">sim</span>' : t.regras_ok === false ? '<span class="neg">não</span>' : '—'}</td>
                 <td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-td-ed="${t.id}" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-td-del="${t.id}" title="Excluir" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhuma operação neste período.</div>'}
             <p class="small muted" style="margin:10px 0 0">Líquido = pontos × R$ por ponto × contratos − custos. WIN: R$ 0,20 por ponto por contrato; WDO: R$ 10. R = líquido ÷ risco até o stop. Alterações ficam no histórico do banco.</p></div>`;
         },
@@ -209,6 +283,7 @@
                 if (!cod) return msg('<div class="alert">Informe o código do ativo.</div>');
                 const reg = { data: $('td-data').value, ativo: cod, multiplicador: n('td-mult'), direcao: $('td-dir').value, contratos: n('td-q'), entrada: n('td-e'), saida: n('td-s'), stop: n('td-st'), alvo: n('td-al'),
                     custos: n('td-c') || 0, hora_entrada: $('td-he').value || null, hora_saida: $('td-hs').value || null, estrategia: $('td-est').value.trim() || null, regras_ok: $('td-ok').checked, nota: $('td-n').value.trim() || null };
+                const cta = $('td-conta').value; if (cta && cta !== '__nova') { reg.conta = cta; reg.ir = contaIR(ctx, cta); }
                 if (!reg.multiplicador || !reg.contratos || reg.entrada == null || reg.saida == null) return msg('<div class="alert">Preencha contratos, entrada, saída e R$ por ponto.</div>');
                 const ed = f.dataset.edit;
                 if (!ed && f.dataset.sinal) reg.sinal_id = f.dataset.sinal;   // Diário automático: liga a operação à entrada do LECTNEX
@@ -219,6 +294,7 @@
                 setTimeout(() => { const el = $('td-msg'); if (el) el.innerHTML = `<div class="note">${ed ? 'Operação alterada' : 'Operação gravada'}.</div>`; }, 50);
             };
             $('td-cancel').onclick = () => { delete ctx.cache.prefillSinal; ctx.render(); };
+            escolherConta(ctx, $('td-conta')); ligarContas(ctx); ligarMesa(ctx);
             ligarNota(ctx);
             if (window.LXPRO_LECTNEX) window.LXPRO_LECTNEX.ligarPendentes(ctx);
             // veio de "Operei" numa entrada do LECTNEX: formulário já preenchido, só falta a saída real
@@ -234,7 +310,7 @@
             document.querySelectorAll('[data-td-ed]').forEach(b => b.onclick = () => {
                 const t = ctx.cache.trades.find(x => x.id === b.dataset.tdEd); if (!t) return;
                 const put = (id, v) => { $(id).value = v == null ? '' : v; };
-                f.dataset.edit = t.id;
+                f.dataset.edit = t.id; if ($('td-conta')) $('td-conta').innerHTML = opcoesConta(ctx, contaDe(ctx, t));
                 if (ATIVOS[t.ativo]) put('td-ativo', t.ativo); else { put('td-ativo', '__outro'); put('td-cod', t.ativo); }
                 $('td-cod-l').hidden = !!ATIVOS[t.ativo];
                 put('td-data', t.data); put('td-mult', t.multiplicador); put('td-dir', t.direcao); document.querySelectorAll('[data-dir]').forEach(b => { const on = b.dataset.dir === t.direcao; b.classList.toggle('on', on); b.style.color = on ? (t.direcao === 'compra' ? 'var(--pos)' : 'var(--neg)') : ''; }); put('td-q', t.contratos); put('td-e', t.entrada); put('td-s', t.saida); put('td-st', t.stop); put('td-al', t.alvo);
@@ -267,12 +343,12 @@
     MODS.push({
         id: 'estatisticas',
         async html(ctx) {
-            const T = await trades(ctx); if (!T.length) return cab('Estatísticas') + vazio();
+            const TT = await trades(ctx), T = visiveis(ctx, TT); if (!T.length) return cab('Estatísticas') + barraContas(ctx, TT) + vazio();
             const per = ctx.cache.estPer || 'tudo', L = filtraPer(ctx, T, per), m = metricas(L);
             const regrasSim = L.filter(t => t.regras_ok === true), regrasNao = L.filter(t => t.regras_ok === false);
             const mS = metricas(regrasSim), mN = metricas(regrasNao);
             const porDia = {}; L.forEach(t => { porDia[t.data] = (porDia[t.data] || 0) + t.liq; }); const dias = Object.values(porDia);
-            return `${cab('Estatísticas')}<div style="display:flex;margin:-6px 0 14px"><div class="seg" style="margin-left:0">${PER.map(([k, t]) => `<button type="button" data-est-per="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+            return `${cab('Estatísticas')}${barraContas(ctx, TT)}<div style="display:flex;margin:-6px 0 14px"><div class="seg" style="margin-left:0">${PER.map(([k, t]) => `<button type="button" data-est-per="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
             ${L.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Resultado líquido', `<span class="pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</span>`, `${m.n} operações · custos ${ctx.brl(m.custos)}`)}
                 ${kpi(ctx, 'Expectativa por operação', `<span class="pv ${ctx.cls(m.exp)}">${ctx.brl(m.exp)}</span>`, m.expR != null ? `${ctx.num(m.expR, 2)}R por operação` : 'informe o stop para ver em R')}
@@ -297,14 +373,14 @@
             <p class="small muted" style="margin:10px 0 0">Tudo líquido de custos. Expectativa = resultado médio por operação. Payoff e profit factor só aparecem quando há ganhos e perdas no período. Estatística do passado não garante o futuro.</p>`
             : '<div class="empty">Sem operações neste período.</div>'}`;
         },
-        ligar(ctx) { document.querySelectorAll('[data-est-per]').forEach(b => b.onclick = () => { ctx.cache.estPer = b.dataset.estPer; ctx.render(); }); }
+        ligar(ctx) { ligarContas(ctx); document.querySelectorAll('[data-est-per]').forEach(b => b.onclick = () => { ctx.cache.estPer = b.dataset.estPer; ctx.render(); }); }
     });
 
     /* ---------- Gerenciamento de risco ---------- */
     MODS.push({
         id: 'risco',
         async html(ctx) {
-            const T = await trades(ctx), r = risco(ctx), hoje = ctx.hoje(), sem = semanaDe(hoje);
+            const TT = await trades(ctx), T = visiveis(ctx, TT), r = risco(ctx), hoje = ctx.hoje(), sem = semanaDe(hoje);
             const dHoje = T.filter(t => t.data === hoje), dSem = T.filter(t => t.data >= sem && t.data <= hoje);
             const rH = soma(dHoje.map(t => t.liq)), rS = soma(dSem.map(t => t.liq)), riscoOp = r.capital && r.pct ? r.capital * r.pct / 100 : null;
             const barra = (titulo, usado, lim, sub) => {
@@ -316,7 +392,7 @@
             };
             const regras = String(r.regras || '').split('\n').map(x => x.trim()).filter(Boolean);
             const seg = T.filter(t => t.regras_ok != null), pctReg = seg.length ? seg.filter(t => t.regras_ok).length / seg.length * 100 : null;
-            return `${cab('Gerenciamento de risco')}
+            return `${cab('Gerenciamento de risco')}${barraContas(ctx, TT)}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px">
                 ${barra('Resultado de hoje', rH, r.dia, `${dHoje.length}${r.maxOps ? '/' + r.maxOps : ''} operações`)}
                 ${barra('Resultado da semana', rS, r.semana, `desde ${ctx.dBR(sem)}`)}
@@ -342,7 +418,7 @@
             ${regras.length ? `<div class="panel" style="margin-top:14px"><h2>Checklist antes de operar</h2>${regras.map((x, i) => `<label style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-ck="${i}" style="width:auto"> ${ctx.esc(x)}</label>`).join('')}<p class="small muted" style="margin:8px 0 0">O checklist zera a cada visita: é para conferir antes de cada pregão.</p></div>` : ''}
             <p class="small muted" style="margin:10px 0 0">Os limites usam o resultado líquido lançado no Diário. Os avisos aparecem aqui e no topo do Diário quando um limite é atingido.</p>`;
         },
-        ligar(ctx) {
+        ligar(ctx) { ligarContas(ctx);
             const $ = ctx.$, n = id => { const v = $(id).value; return v === '' ? null : Number(v); };
             const calcK = () => {
                 const st = n('rk-stop'), rs = n('rk-rs'), mult = ATIVOS[$('rk-ativo').value];
@@ -375,7 +451,7 @@
     MODS.push({
         id: 'montecarlo',
         async html(ctx) {
-            const T = await trades(ctx), r = risco(ctx), cfg = Object.assign({ n: 100, s: 2000, cap: r.capital || 10000, ddLim: 20 }, ctx.cache.mc || {});
+            const TT = await trades(ctx), T = visiveis(ctx, TT), r = risco(ctx), cfg = Object.assign({ n: 100, s: 2000, cap: r.capital || 10000, ddLim: 20 }, ctx.cache.mc || {});
             const res = T.map(t => t.liq);
             const form = `<form id="mc-form" class="panel" autocomplete="off" style="margin-bottom:14px"><h2>Parâmetros <span class="lx-demo src">SIMULAÇÃO</span></h2><div class="fgrid">
                 <label>Próximas operações<input id="mc-n" type="number" min="10" max="1000" step="1" value="${cfg.n}"></label>
@@ -383,7 +459,7 @@
                 <label>Capital inicial (R$)<input id="mc-cap" type="number" min="0" step="0.01" value="${cfg.cap}"></label>
                 <label>Drawdown que eu não aceito (% do capital)<input id="mc-dd" type="number" min="1" max="100" step="1" value="${cfg.ddLim}"></label></div>
                 <button class="btn btn-gold" type="submit" style="margin-top:10px">Simular</button></form>`;
-            if (res.length < 10) return `${cab('Monte Carlo')}${form}<div class="empty">A simulação usa os resultados reais do seu diário, sorteados com reposição. Precisa de pelo menos 10 operações (você tem ${res.length}).</div>`;
+            if (res.length < 10) return `${cab('Monte Carlo')}${barraContas(ctx, TT)}${form}<div class="empty">A simulação usa os resultados reais do seu diário, sorteados com reposição. Precisa de pelo menos 10 operações (você tem ${res.length}).</div>`;
             const S = simular(res, cfg.n, cfg.s, cfg.cap, 20261129), lim = cfg.cap * cfg.ddLim / 100;
             const pNeg = S.finais.filter(v => v < cfg.cap).length / S.finais.length, pDD = S.dds.filter(d => d >= lim).length / S.dds.length;
             const m = metricas(T), kelly = m.payoff && m.pGanho != null ? m.pGanho - (1 - m.pGanho) / m.payoff : null;
@@ -395,7 +471,7 @@
                 <polyline points="${F.map((x, k) => `${X(k).toFixed(1)},${Y(x.p50).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--gold)" stroke-width="2"/>
                 ${[hi, cfg.cap, lo].filter((v, i, arr) => i === 0 || Math.abs(Y(v) - Y(arr[i - 1])) > 16).map(v => `<text x="-8" y="${(Y(v) + 4).toFixed(1)}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">${ctx.num(v, 0)}</text>`).join('')}
                 <text x="0" y="${G + 22}" fill="var(--muted)" stroke="none" font-size="11" font-family="JetBrains Mono, monospace">operação 0</text><text x="${W}" y="${G + 22}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">operação ${cfg.n}</text></svg>`;
-            return `${cab('Monte Carlo')}${form}
+            return `${cab('Monte Carlo')}${barraContas(ctx, TT)}${form}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Capital no cenário do meio', `<span class="pv">${ctx.brl(S.q(S.finais, .5))}</span>`, `de ${ctx.brl(cfg.cap)} após ${cfg.n} operações`)}
                 ${kpi(ctx, 'Faixa de 90% dos cenários', `<span class="pv">${ctx.brl(S.q(S.finais, .05))}</span>`, `até <span class="pv">${ctx.brl(S.q(S.finais, .95))}</span>`)}
@@ -407,7 +483,7 @@
             <div class="panel"><h2>Leque de ${cfg.s} cenários <span class="src">${res.length} OPERAÇÕES REAIS SORTEADAS</span></h2><div class="pv">${svg}</div>
                 <p class="small muted" style="margin:8px 0 0">Linha: cenário do meio (mediana). Faixa escura: metade central dos cenários. Faixa clara: 90% dos cenários. Cada cenário sorteia, com reposição, resultados líquidos que você já teve, então supõe que o futuro se pareça com o seu diário (mesmo tamanho de posição, mesmas condições). Kelly = fração do capital que maximiza o crescimento no longo prazo, com a proporção de operações com ganho e o payoff do diário; na prática se usa meio Kelly ou menos. Não é previsão nem recomendação.</p></div>`;
         },
-        ligar(ctx) {
+        ligar(ctx) { ligarContas(ctx);
             const f = ctx.$('mc-form'); if (!f) return;
             f.onsubmit = e => { e.preventDefault(); const n = id => Number(ctx.$(id).value); ctx.cache.mc = { n: Math.min(1000, Math.max(10, n('mc-n'))), s: Math.min(10000, Math.max(200, n('mc-s'))), cap: n('mc-cap'), ddLim: Math.min(100, Math.max(1, n('mc-dd'))) }; ctx.render(); };
         }
@@ -417,6 +493,7 @@
         const $ = ctx.$, inp = $('td-nota'), box = $('td-nota-res'); if (!inp || !window.LXImport || !window.LXImport.lerNotaCorretagem) return;
         inp.onchange = () => { const sel = [...(inp.files || [])]; inp.value = ''; tentou = false; if (sel.length) processar(sel); };
         const bg = $('td-gmail'); if (bg) bg.onclick = () => buscarGmail(ctx, box, processar);
+        const ic = $('td-imp-conta'); if (ic) { escolherConta(ctx, ic); ic.addEventListener('change', () => { if (ic.value !== '__nova') { ctx.PREFS.contaImport = ic.value; ctx.salvarPrefs(); } }); }
         const dd = $('td-desde'); if (dd) dd.onchange = () => { ctx.PREFS.notasDesde = dd.value || '2026-12-01'; ctx.salvarPrefs(); };
         async function processar(entrada) {
             let sel = [...entrada];
@@ -466,12 +543,13 @@
             const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
             const fech = Object.entries(porMes).sort().map(([mes, R]) => {
                 const dias = new Set(R.map(r => r.data)), liq = R.reduce((x, r) => x + r.bruto - r.totalCustos, 0), irrfN = R.reduce((x, r) => x + (r.irrf || 0), 0);
-                const base = T.filter(t => t.data.startsWith(mes) && !dias.has(t.data)).concat(L.filter(t => t.data.startsWith(mes)).map(t => t.c));
-                const M = window.LXCalc && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(T.filter(t => t.data < mes + '-01').concat(base)).find(m => m.mes === mes) : null;
+                const TI = T.filter(t => t.ir !== false), irImp = contaIR(ctx, (ic && ic.value) || contaPadrao(ctx));
+                const base = TI.filter(t => t.data.startsWith(mes) && !dias.has(t.data)).concat(L.filter(t => t.data.startsWith(mes)).map(t => t.c));
+                const M = window.LXCalc && window.LXCalc.irDayTrade ? irImp && window.LXCalc.irDayTrade(TI.filter(t => t.data < mes + '-01').concat(base)).find(m => m.mes === mes) : null;
                 const outros = T.filter(t => t.data.startsWith(mes) && !dias.has(t.data)).length;
                 return `<div class="pc-k"><b>Fechamento de ${NOMES[+mes.slice(5) - 1]}/${mes.slice(0, 4)}</b><div class="small">${R.length} nota(s) · ${dias.size} pregão(ões)${outros ? ` · + ${outros} operação(ões) já no Diário em outros dias` : ''}</div>
                     <div class="small">Líquido das notas: <b class="pv ${ctx.cls(liq)}">${ctx.brl(liq)}</b> · IRRF nas notas: <span class="pv">${ctx.brl(irrfN)}</span></div>
-                    ${M ? `<div class="small">IR do day trade do mês: <b class="pv ${M.darf ? 'gold' : ''}">${M.darf ? ctx.brl(M.darf) : 'nada a pagar'}</b>${M.darf ? ` · DARF 6015 vence ${ctx.dBR(M.vencimento)}` : M.acumuladoProximo ? ` (${ctx.brl(M.acumuladoProximo)} vai para o mês seguinte)` : ''}${M.prejuizo ? ` · prejuízo a compensar ${ctx.brl(M.prejuizo)}` : ''}</div>` : ''}</div>`;
+                    ${M ? `<div class="small">IR do day trade do mês: <b class="pv ${M.darf ? 'gold' : ''}">${M.darf ? ctx.brl(M.darf) : 'nada a pagar'}</b>${M.darf ? ` · DARF 6015 vence ${ctx.dBR(M.vencimento)}` : M.acumuladoProximo ? ` (${ctx.brl(M.acumuladoProximo)} vai para o mês seguinte)` : (irImp ? '' : '<div class="small muted">Conta sem IR (mesa/simulador): não entra no DARF.</div>')}${M.prejuizo ? ` · prejuízo a compensar ${ctx.brl(M.prejuizo)}` : ''}</div>` : ''}</div>`;
             });
             box.innerHTML = (fech.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px">${fech.join('')}</div>` : '') + (confs.length ? `<div class="small" style="margin-top:10px">${confs.join('<br>')}</div>` : '') + (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
                 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th><input type="checkbox" id="tn-todos" checked></th><th>Data</th><th>Contrato</th><th class="r">Qtd.</th><th class="r">Compra</th><th class="r">Venda</th><th class="r">Custos</th><th class="r">Resultado líq.</th></tr></thead><tbody>
@@ -483,7 +561,8 @@
             $('tn-ok').onclick = async () => {
                 const sel = [...box.querySelectorAll('[data-tn]:checked')].map(c => L[+c.dataset.tn]); if (!sel.length) return;
                 $('tn-ok').disabled = true;
-                const regs = sel.map(t => ({ data: t.data, ativo: t.ativo, multiplicador: t.multiplicador, direcao: t.direcao, contratos: t.contratos, entrada: t.entrada, saida: t.saida, custos: t.custos, hora_entrada: t.hora_entrada || null, hora_saida: t.hora_saida || null, nota: t.csv ? `importado do relatório da plataforma (${t.arq}); custos estimados pela plataforma` : `importado da nota de corretagem (${t.arq})` }));
+                const cta = (ic && ic.value !== '__nova' ? ic.value : '') || contaPadrao(ctx);
+                const regs = sel.map(t => ({ data: t.data, ativo: t.ativo, multiplicador: t.multiplicador, direcao: t.direcao, contratos: t.contratos, entrada: t.entrada, saida: t.saida, custos: t.custos, conta: cta, ir: contaIR(ctx, cta), hora_entrada: t.hora_entrada || null, hora_saida: t.hora_saida || null, nota: t.csv ? `importado do relatório da plataforma (${t.arq}); custos estimados pela plataforma` : `importado da nota de corretagem (${t.arq})` }));
                 const { error } = await ctx.sb.from('pro_trades').insert(regs);
                 if (error) { $('tn-msg').textContent = 'Erro: ' + error.message; $('tn-ok').disabled = false; return; }
                 await trades(ctx, true); ctx.cache.diarioMes = regs[regs.length - 1].data.slice(0, 7); await ctx.render();
@@ -552,5 +631,5 @@
         };
         function $id(i) { return document.getElementById(i); }
     }
-    window.LXPRO_TRADER = { trades, metricas, risco, calc, ATIVOS };
+    window.LXPRO_TRADER = { trades, tradesIR, metricas, risco, calc, ATIVOS };
 })();
