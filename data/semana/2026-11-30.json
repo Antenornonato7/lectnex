@@ -255,7 +255,12 @@
     "win": "volatil"
    },
    "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o CME FedWatch mostra 92% de chance de alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); a pesquisa Reuters aponta 86 mil. Emprego forte tende a fortalecer o dólar global.",
-   "tipo": "payroll"
+   "tipo": "payroll",
+   "resultado": "−6 mil",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Payroll bem abaixo do consenso costuma enfraquecer o dólar global e aliviar os juros americanos, o que tende a pesar no WDO e no DI e a favorecer o WIN."
+   }
   },
   {
    "data": "2026-12-04",
@@ -270,7 +275,8 @@
     "di": "volatil"
    },
    "nota": "Sai junto com o payroll.",
-   "tipo": "desemprego-eua"
+   "tipo": "desemprego-eua",
+   "resultado": "4,0%"
   },
   {
    "data": "2026-12-04",
@@ -300,7 +306,12 @@
    },
    "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed. Consenso segundo a ActionForex.",
    "tipo": "umich-confianca",
-   "consenso": "52,6"
+   "consenso": "52,6",
+   "resultado": "55,7",
+   "surpresa": {
+    "direcao": "acima",
+    "reacao": "Confiança do consumidor acima do esperado tende a dar algum suporte ao dólar e às taxas americanas, com efeito costumeiramente limitado em WDO e DI."
+   }
   },
   {
    "data": "2026-12-04",
