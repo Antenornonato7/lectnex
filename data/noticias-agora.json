@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T16:38-03:00",
+  "atualizado_em": "2026-12-04T17:08-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     170829.0
+     170758.0
     ],
     [
-     "16:23",
-     170811.0
+     "16:25",
+     170827.0
+    ],
+    [
+     "16:30",
+     170791.0
+    ],
+    [
+     "16:35",
+     170736.0
+    ],
+    [
+     "16:40",
+     170708.0
+    ],
+    [
+     "16:45",
+     170616.0
+    ],
+    [
+     "16:50",
+     170637.0
     ]
    ]
   },
@@ -691,8 +711,32 @@
      5.7045
     ],
     [
-     "16:38",
-     5.705
+     "16:40",
+     5.7022
+    ],
+    [
+     "16:45",
+     5.707
+    ],
+    [
+     "16:50",
+     5.7027
+    ],
+    [
+     "16:55",
+     5.7052
+    ],
+    [
+     "17:00",
+     5.7085
+    ],
+    [
+     "17:05",
+     5.7095
+    ],
+    [
+     "17:08",
+     5.7095
     ]
    ]
   },
@@ -1182,8 +1226,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.11,
     "dolar30": 0.09
+   },
+   {
+    "hora": "16:49",
+    "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -2080,6 +2137,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
+   "publicado": "2026-12-04T16:49-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2109,7 +2177,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T16:38-03:00",
+ "atualizado_em": "2026-12-04T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2119,15 +2187,14 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
-   "titulo": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+   "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
-   "publicado": "2026-12-04T16:36-03:00",
+   "url": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
+   "publicado": "2026-12-04T16:49-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -2155,18 +2222,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Warren Buffett said buying his home was one of his best investments—but not because of how much money it made him",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/04/warren-buffet-rent-buy-home.html",
-   "publicado": "2026-12-04T14:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
