@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T11:25-03:00",
+  "atualizado_em": "2026-12-04T11:28-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "11:10",
-     171418.0
+     171375.0
+    ],
+    [
+     "11:13",
+     171432.0
     ]
    ]
   },
@@ -188,7 +192,11 @@
     ],
     [
      "11:25",
-     5.6879
+     5.6925
+    ],
+    [
+     "11:28",
+     5.6925
     ]
    ]
   },
@@ -443,7 +451,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.13
+    "dolar30": -0.05
    },
    {
     "hora": "11:01",
@@ -457,7 +465,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.05
    }
   ]
  },
@@ -1203,7 +1211,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T11:25-03:00",
+ "atualizado_em": "2026-12-04T11:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1381,6 +1389,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central liquida mais duas instituições financeiras; uma delas esteve no centro de ataque hacker bilionário",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMGkzRy1VLVpudS1sVkdxd3l4YWlxamxxd01FU2lhRG5SQ0dvdmxXQm9qWDZuaDRUNEcycVdWQWtCdDBvNWZmTEhaY2lvMEpFOVZQU09Bcm5nbWswRk84R3dGb05lM2I2SEVhVU9oa29ZRmIweEFNRFBmV1ZJeDIyZmo4S0dUUzNNSGI1SGhncjNQWGhRZ1lhcE5NNkxha3drZzYxU0MxWnYwbjBmTmVSMi1BbjdlOEFlbEs0djdNZlBCNG1tdWNwVm5DdklSaUlONXF0cTBXaFd6ZFFISFpYeQ?oc=5",
+   "publicado": "2026-12-04T09:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe e Bolsa avança após divulgação de dados do emprego nos EUA",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
@@ -1400,18 +1420,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro cai com cautela antes de dados de emprego dos EUA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd213SkFBRnBDTUx3T25aMHc5THM1UmdCdHN2emNKRk5waHJsa3AwZGhXWUJlSkNSY1d2dkVhU25fMGpSeUliZndwYmMxLUNNWG9hS3AzMVU4NnRCWmZwSGhKSkJWUTNiWDhCLWFFSmNtVWJoSHBxbklWVTZpQ25ndWlLemUzVlhxRno0dzh0OUwxYUNMWGRzcW1PRWNHRk1JQlc1bmR1TdIBrAFBVV95cUxOUV9fTW9JaTFDbFBGVEhPRlQzcnJCRS1nbnJ6ek1mYV9vX1R3c2JYNnRGMnktQ21WRnI3OUtSRDlXVk42LWtCdU1vTHA2b3FXTVhIbC1LUTFWYUxIY1N3VW1qUFJoQ3Q4LXhGdHo3X3VwT1JnbTUyUnFfeVhhcjU0QllCWDA4VVc0Nld3ZDhLQTExZ0d1VWltc20zMDJfcDRKWE9TTXFmenlRQTBH?oc=5",
-   "publicado": "2026-12-04T09:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
