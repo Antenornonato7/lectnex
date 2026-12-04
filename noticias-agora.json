@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T17:55-03:00",
+  "atualizado_em": "2026-12-04T17:58-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170311.0
+     170233.0
     ]
    ]
   },
@@ -780,6 +780,10 @@
     ],
     [
      "17:55",
+     5.705
+    ],
+    [
+     "17:58",
      5.7045
     ]
    ]
@@ -1380,22 +1384,24 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": null
+   },
+   {
+    "hora": "17:51",
+    "titulo": "Juros futuros têm forte alta com estresse sobre fiscal, apesar de ‘payroll’ fraco",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQSjlHZXRqMUJlcm1tQjk0NEdfU0xMYVlqUUp2UjZYN1FPdld4eVpfSFo2bnBmU2wyaGNwQmhvaExVQ3EwQkpEMVR0RDAyNm4wMlhxM3lYN19sSDdvWmFIcFZ2X0pEYWlyLXd6MG9obmlKbk51U1lzenFRdHRGbkpmLWwyOXZZOUI3cmVsbldnWmFjQzVJSkFmRFBVWE9VcGNCdUFGWVc1d21kbU8yd3NrSjNGeEVWR0IxeUU3YWtHbHpjdlpzREFTMzlWWl9VcDBHY1HSAeABQVVfeXFMTWlMY1hsSkFCVnBaQVd5UzlxSzBVUjc0WE1CWHV0QkQ4UjV0SE84azJDRGQ1emQwZG5tdlBoRE5XbHV5T0ZSQlFFV2szaWlVUnRacjkxQzVpRExUQ3ZudVBObFBHR1YyS20yTWh5NF9OLVRMRzdCMjJjX1p4U1hzYXhyM3p4MXdBdVlrZ0RjYjNnR2ppb3NtWmZHVGhSclZZS18ybUNiQnJKdGNUcmdnRnFoUzN3NXJTUDhteHRKOXppMkk3S0VZMVBvZEFSTmRVeG90NWxMSnYzM19lRmk1WTE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa hoje: risco fiscal no governo Lula e dados de emprego nos EUA pressionam juros",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQ0NOa0tYcXZsay1LeHN0OXJSVzBNZERncko0SHl3OUtLZnlucjFmMGtsdGdWd2RjNTRHUDBBUWtMNUk4REU2ZlNUTVFDaDVSZi1LeTRiQW5zeDFtSHlSQmxYaXkwOVlaNlVhMU9NOUpJZTh1ZW1JSU55VzNfelpRS1RTNHFJdXJpaGNDTy1xYUdCSHJONHdzSVVONFRIcktMMjc1TVdncXdfQW4xM1BDMFpZa21BS2RiZklZMWRRdHhFQzN6NzFvbHhSRmVWbVgtMW1SSHFNYmt4UndqeV8weGJqZE8zQlRQ?oc=5",
-   "publicado": "2026-12-04T04:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Dow Jones hoje: Nasdaq lidera queda dos futuros de NY após relatos sobre a OpenAI",
    "fonte": "Estadão",
@@ -2333,6 +2339,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm forte alta com estresse sobre fiscal, apesar de ‘payroll’ fraco",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQSjlHZXRqMUJlcm1tQjk0NEdfU0xMYVlqUUp2UjZYN1FPdld4eVpfSFo2bnBmU2wyaGNwQmhvaExVQ3EwQkpEMVR0RDAyNm4wMlhxM3lYN19sSDdvWmFIcFZ2X0pEYWlyLXd6MG9obmlKbk51U1lzenFRdHRGbkpmLWwyOXZZOUI3cmVsbldnWmFjQzVJSkFmRFBVWE9VcGNCdUFGWVc1d21kbU8yd3NrSjNGeEVWR0IxeUU3YWtHbHpjdlpzREFTMzlWWl9VcDBHY1HSAeABQVVfeXFMTWlMY1hsSkFCVnBaQVd5UzlxSzBVUjc0WE1CWHV0QkQ4UjV0SE84azJDRGQ1emQwZG5tdlBoRE5XbHV5T0ZSQlFFV2szaWlVUnRacjkxQzVpRExUQ3ZudVBObFBHR1YyS20yTWh5NF9OLVRMRzdCMjJjX1p4U1hzYXhyM3p4MXdBdVlrZ0RjYjNnR2ppb3NtWmZHVGhSclZZS18ybUNiQnJKdGNUcmdnRnFoUzN3NXJTUDhteHRKOXppMkk3S0VZMVBvZEFSTmRVeG90NWxMSnYzM19lRmk1WTE?oc=5",
+   "publicado": "2026-12-04T17:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2362,7 +2380,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T17:55-03:00",
+ "atualizado_em": "2026-12-04T17:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2377,6 +2395,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Juros futuros têm forte alta com estresse sobre fiscal, apesar de ‘payroll’ fraco",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQSjlHZXRqMUJlcm1tQjk0NEdfU0xMYVlqUUp2UjZYN1FPdld4eVpfSFo2bnBmU2wyaGNwQmhvaExVQ3EwQkpEMVR0RDAyNm4wMlhxM3lYN19sSDdvWmFIcFZ2X0pEYWlyLXd6MG9obmlKbk51U1lzenFRdHRGbkpmLWwyOXZZOUI3cmVsbldnWmFjQzVJSkFmRFBVWE9VcGNCdUFGWVc1d21kbU8yd3NrSjNGeEVWR0IxeUU3YWtHbHpjdlpzREFTMzlWWl9VcDBHY1HSAeABQVVfeXFMTWlMY1hsSkFCVnBaQVd5UzlxSzBVUjc0WE1CWHV0QkQ4UjV0SE84azJDRGQ1emQwZG5tdlBoRE5XbHV5T0ZSQlFFV2szaWlVUnRacjkxQzVpRExUQ3ZudVBObFBHR1YyS20yTWh5NF9OLVRMRzdCMjJjX1p4U1hzYXhyM3p4MXdBdVlrZ0RjYjNnR2ppb3NtWmZHVGhSclZZS18ybUNiQnJKdGNUcmdnRnFoUzN3NXJTUDhteHRKOXppMkk3S0VZMVBvZEFSTmRVeG90NWxMSnYzM19lRmk1WTE?oc=5",
+   "publicado": "2026-12-04T17:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
    "fonte": "Exame",
@@ -2478,30 +2508,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
-   "publicado": "2026-12-04T16:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa oscila e dólar sobe com fiscal, payroll e Mercosul no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ0hKSVE1RmxjVkk2SWM2aV83QVRiQ090ODRxRDIwQ0hVYWIyakJNNU1pZi1saVhmTWVYbFJxVEVpM2I5OFAzdWx0SmM2bFg4R290V3ZUQzdvVVdscWplVzU0NGNJTW8tbG54MGdLQUFNRENZRnZQc2xZd1R3V2tvYVhOMlFpSUpvMWFLQ0plNF9TX0dWYnZNeXBucnlZRHlMMVhscw?oc=5",
-   "publicado": "2026-12-04T16:08-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
