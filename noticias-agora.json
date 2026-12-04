@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T14:45-03:00",
+  "atualizado_em": "2026-12-04T14:48-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -223,7 +223,11 @@
     ],
     [
      "14:30",
-     171428.0
+     171440.0
+    ],
+    [
+     "14:33",
+     171561.0
     ]
    ]
   },
@@ -508,6 +512,10 @@
     ],
     [
      "14:45",
+     5.6815
+    ],
+    [
+     "14:48",
      5.6815
     ]
    ]
@@ -1876,7 +1884,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T14:45-03:00",
+ "atualizado_em": "2026-12-04T14:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1912,6 +1920,18 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Warren Buffett said buying his home was one of his best investments—but not because of how much money it made him",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/04/warren-buffet-rent-buy-home.html",
+   "publicado": "2026-12-04T14:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Dólar volta a zerar alta, em dia volátil após dados fracos de emprego nos EUA",
@@ -1960,6 +1980,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa reduz alta com receio fiscal, enquanto payroll fica em segundo plano; dólar sobe",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
+   "publicado": "2026-12-04T12:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Taxas dos DIs têm altas firmes em meio a preocupações com a política fiscal",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZFhzWk80RVdoUkxENktCV00tUk1XMjdma2JqdmdrVzBJZzBmZ1hwbW5FdWRONEo0VHNudTdBTy1uX3A4V2d6aUo4Vm1TTWtRNEZ5VHpCSS05VEFNOFR2dTVOUWhINWJicnFlaV9vRy1Oal9NXzJ2Y2tfWkEtLVZ4aVdzYURDNncwUkVfRUVoN05iRWZkMi1XVTBCMEN1dFZnX1FDT3JzeFJTMENUZVEwQWhweXY1UFZmdnQwYmlkZHhUcXRXVkNV?oc=5",
@@ -1991,19 +2024,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe após payroll, enquanto mercado aguarda pacote fiscal do governo; dólar tem leve alta",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
-   "publicado": "2026-12-04T11:47-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
