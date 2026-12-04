@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T11:23-03:00",
+  "atualizado_em": "2026-12-04T11:25-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -59,11 +59,11 @@
     ],
     [
      "11:05",
-     171288.0
+     171293.0
     ],
     [
-     "11:08",
-     171305.0
+     "11:10",
+     171418.0
     ]
    ]
   },
@@ -184,11 +184,11 @@
     ],
     [
      "11:20",
-     5.6899
+     5.6907
     ],
     [
-     "11:23",
-     5.6917
+     "11:25",
+     5.6879
     ]
    ]
   },
@@ -443,7 +443,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.13
    },
    {
     "hora": "11:01",
@@ -1203,7 +1203,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T11:23-03:00",
+ "atualizado_em": "2026-12-04T11:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1381,6 +1381,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar sobe e Bolsa avança após divulgação de dados do emprego nos EUA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
+   "publicado": "2026-12-04T09:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar tem leve alta de olho em fiscal e à espera do ‘payroll’",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeEYxc3JRVkl3S3N1STdpOXBIVTdVQlduYTdWWXQ1eElVZ3hfRExkY0ozZFNWNFpZN3VpdERCU0tVWkFYUlZEbFd1TVZtaG02V0xPdDdCQV8zMkw5VXB5Vm8wU2wyN1paNEJMMUp6a3JYRHZKdFRtbE9nWEVYYTVtY256RlVLdnRDQzhHeGpzWDZCX0FxU1FRM3dJbURxT3hVWGQ1UUplWDRnWVNHMV9CVzJHV3JuS0st0gHHAUFVX3lxTE9mNWJ4cFBBQWdnUWI3RzdHY2F4U3hOVHR5WlREN3gxX0pNaGxtOElnZWxad2x3WE1RbURYVkRtNGIzS2ZibzJJeERob25tN2MyQ0ZpdjFsREpNYzhZYVRJaEdDV0dOVTgteEluU1JqYmNCWUtENGcwdzFlSlpVdlpVQmZiU0plMy1xRGExT3lqdXVNMjVrcU1MV1JtUHNXQjQzS2pyQ0o4eUlTRjNaYjVCQm9PQXlMZkwyWFN6eDZrREhVeXQ0S3c?oc=5",
@@ -1400,18 +1412,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar avança com dados de emprego nos EUA e reunião do Mercosul no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ0hKSVE1RmxjVkk2SWM2aV83QVRiQ090ODRxRDIwQ0hVYWIyakJNNU1pZi1saVhmTWVYbFJxVEVpM2I5OFAzdWx0SmM2bFg4R290V3ZUQzdvVVdscWplVzU0NGNJTW8tbG54MGdLQUFNRENZRnZQc2xZd1R3V2tvYVhOMlFpSUpvMWFLQ0plNF9TX0dWYnZNeXBucnlZRHlMMVhscw?oc=5",
-   "publicado": "2026-12-04T09:23-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
