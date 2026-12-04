@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T12:50-03:00",
+  "atualizado_em": "2026-12-04T12:53-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -131,7 +131,11 @@
     ],
     [
      "12:35",
-     171007.0
+     171050.0
+    ],
+    [
+     "12:38",
+     171045.0
     ]
    ]
   },
@@ -324,7 +328,11 @@
     ],
     [
      "12:50",
-     5.687
+     5.6849
+    ],
+    [
+     "12:53",
+     5.6854
     ]
    ]
   },
@@ -649,7 +657,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.3
+    "dolar30": -0.33
    },
    {
     "hora": "12:33",
@@ -1469,7 +1477,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T12:50-03:00",
+ "atualizado_em": "2026-12-04T12:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1479,15 +1487,14 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
    "titulo": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
-   "publicado": "2026-12-04T12:43-03:00",
+   "publicado": "2026-12-04T12:52-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1592,7 +1599,7 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa ensaia recuperação com dado de emprego nos EUA; dolar toca R$ 5,70",
+   "titulo": "Ibovespa ensaia recuperação com dado de emprego nos EUA; dólar toca R$ 5,70",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56cC1SSmhKM0Y5eGFZdDRzRmkxam1oOXc4Q0ZnYkItN0h4MTZzdWlTYmVKb3NUZ1JDdC1SZ1dLa051dlQ5Mkt2X21lTkRvVjh0ME1HOXp1cXZ0eXczOVk1cnFrWFNKMXB6UTc4?oc=5",
    "publicado": "2026-12-04T10:59-03:00",
@@ -1610,18 +1617,6 @@
    "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
    "publicado": "2026-12-04T10:57-03:00",
    "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa ganha fôlego com payroll mais fraco do que o esperado; dólar retoma alta e opera a R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Nci0yMmZ1blY5WFdSNlFuQ0JTbmJjeWNtZUZJaVlUOUc1U0J3WV9XcmJBekYyNkxaNHIzM280Yjh6dUdWZWpaQWNWVXh2dTNwbDBvUnExT0hXQ1Vqa2puZzd0eVMyUFQ1QWxmZkpmdTU2QmFtWkpF?oc=5",
-   "publicado": "2026-12-04T10:52-03:00",
-   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
@@ -1648,30 +1643,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe e Bolsa avança após divulgação de dados do emprego nos EUA",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
-   "publicado": "2026-12-04T09:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central decreta liquidação extrajudicial de duas instituições do grupo BMP",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/banco-central-decreta-liquidacao-extrajudicial-de-duas-instituicoes-do-grupo-bmp-npr/",
-   "publicado": "2026-12-04T09:50-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
