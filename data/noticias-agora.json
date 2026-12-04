@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T17:08-03:00",
+  "atualizado_em": "2026-12-04T17:38-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     170637.0
+     170664.0
+    ],
+    [
+     "16:55",
+     170530.0
+    ],
+    [
+     "17:00",
+     170510.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.7095
+     5.7042
     ],
     [
-     "17:08",
-     5.7095
+     "17:10",
+     5.7081
+    ],
+    [
+     "17:15",
+     5.7045
+    ],
+    [
+     "17:20",
+     5.7105
+    ],
+    [
+     "17:25",
+     5.7107
+    ],
+    [
+     "17:30",
+     5.71
+    ],
+    [
+     "17:35",
+     5.7085
+    ],
+    [
+     "17:38",
+     5.706
     ]
    ]
   },
@@ -1237,6 +1269,62 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.04
+   },
+   {
+    "hora": "16:51",
+    "titulo": "Ouro fecha em alta após payroll pressionar dólar e Treasuries",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV19WRnB3M0hRR3hPZGVmdzNQQXdVNnh1OTRDOUZIMVdCeG5mSlZBbVd0SDFFWTRqaTJlZVY3MzFFRFVRQnZLX0hqaVNUbGJXeDRHZEY5ZEp1NkxMUEZBOXdHSjdzUlhEVExYR09UWlptcnNxbXo3QWxodEJKMl9TZDNfTk10c3RCeDFONEJvZEx0MTNwQ040ZGtSRUtSYm1vOUNwZTNTSjEzaW16eUVwbjk5QV95TER2ZHIzSXladk1Oc2tKWEN2VmZ0Xzk?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.14
+   },
+   {
+    "hora": "17:06",
+    "titulo": "Ibovespa hoje (4/12) tenta evitar 4ª queda seguida, com payroll dos EUA e risco fiscal no radar",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "17:08",
+    "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "17:21",
+    "titulo": "Dólar à vista avança para R$ 5,70 com fortalecimento global da moeda americana",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNG1YOHJDbmdOTTdYSWpKcm5qRlZLYVU1SDlyTGFhb3VNYlNiRC1pOGREeHNBSkpCSzlqdzY1TlBTdFFkUTNLTXNKMURkS1g3STZsNHNPWGxNdWxJa2I4TmpaUXVkNkdmQ2U4SWNjMGZIZ2ZZZnBKREVNZWlsMXpqUjlILXRFWDd0UkpLYTFVT0h4QzBzOUJLMG5VU2JmV3ZOM1VaQlpFbjROd01vQmlXcHRmNGVITkFqSEQ4d2Q1T29nSFJkb2Ewa3c2dXRxdmfSAd4BQVVfeXFMUHpraDFPemFTY0FINHN2dkdUVzdRU3E1N2FZZkdObURWb25DWjhVU0lQcXU4bjdfNTBreWo2cU41dHVQTTlxSHNYeWswTjhuREo2eGhOdDJYdktBSmw3Vjk0NTRVQ2ZTeGtXNWQ2YXdiZ2Z3bEhKWWFEX05KRXlQeU5uUmlMckhpb0kzajdLZC1ZZGc4X2pRbGlBM3BqS25IS2NlRUg5VGlBOVBZRUJaRFV5UDRPa0JEYm94OGhQd2ZScU16NnV5VzV3RmZLNko1bzk3UmJJT01oNm8ySkJR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2148,6 +2236,54 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em alta após payroll pressionar dólar e Treasuries",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV19WRnB3M0hRR3hPZGVmdzNQQXdVNnh1OTRDOUZIMVdCeG5mSlZBbVd0SDFFWTRqaTJlZVY3MzFFRFVRQnZLX0hqaVNUbGJXeDRHZEY5ZEp1NkxMUEZBOXdHSjdzUlhEVExYR09UWlptcnNxbXo3QWxodEJKMl9TZDNfTk10c3RCeDFONEJvZEx0MTNwQ040ZGtSRUtSYm1vOUNwZTNTSjEzaW16eUVwbjk5QV95TER2ZHIzSXladk1Oc2tKWEN2VmZ0Xzk?oc=5",
+   "publicado": "2026-12-04T16:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje (4/12) tenta evitar 4ª queda seguida, com payroll dos EUA e risco fiscal no radar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVE?oc=5",
+   "publicado": "2026-12-04T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+   "publicado": "2026-12-04T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista avança para R$ 5,70 com fortalecimento global da moeda americana",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNG1YOHJDbmdOTTdYSWpKcm5qRlZLYVU1SDlyTGFhb3VNYlNiRC1pOGREeHNBSkpCSzlqdzY1TlBTdFFkUTNLTXNKMURkS1g3STZsNHNPWGxNdWxJa2I4TmpaUXVkNkdmQ2U4SWNjMGZIZ2ZZZnBKREVNZWlsMXpqUjlILXRFWDd0UkpLYTFVT0h4QzBzOUJLMG5VU2JmV3ZOM1VaQlpFbjROd01vQmlXcHRmNGVITkFqSEQ4d2Q1T29nSFJkb2Ewa3c2dXRxdmfSAd4BQVVfeXFMUHpraDFPemFTY0FINHN2dkdUVzdRU3E1N2FZZkdObURWb25DWjhVU0lQcXU4bjdfNTBreWo2cU41dHVQTTlxSHNYeWswTjhuREo2eGhOdDJYdktBSmw3Vjk0NTRVQ2ZTeGtXNWQ2YXdiZ2Z3bEhKWWFEX05KRXlQeU5uUmlMckhpb0kzajdLZC1ZZGc4X2pRbGlBM3BqS25IS2NlRUg5VGlBOVBZRUJaRFV5UDRPa0JEYm94OGhQd2ZScU16NnV5VzV3RmZLNko1bzk3UmJJT01oNm8ySkJR?oc=5",
+   "publicado": "2026-12-04T17:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2177,7 +2313,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T17:08-03:00",
+ "atualizado_em": "2026-12-04T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2187,9 +2323,82 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield slides after unexpected November decline in jobs",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-04T17:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista avança para R$ 5,70 com fortalecimento global da moeda americana",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNG1YOHJDbmdOTTdYSWpKcm5qRlZLYVU1SDlyTGFhb3VNYlNiRC1pOGREeHNBSkpCSzlqdzY1TlBTdFFkUTNLTXNKMURkS1g3STZsNHNPWGxNdWxJa2I4TmpaUXVkNkdmQ2U4SWNjMGZIZ2ZZZnBKREVNZWlsMXpqUjlILXRFWDd0UkpLYTFVT0h4QzBzOUJLMG5VU2JmV3ZOM1VaQlpFbjROd01vQmlXcHRmNGVITkFqSEQ4d2Q1T29nSFJkb2Ewa3c2dXRxdmfSAd4BQVVfeXFMUHpraDFPemFTY0FINHN2dkdUVzdRU3E1N2FZZkdObURWb25DWjhVU0lQcXU4bjdfNTBreWo2cU41dHVQTTlxSHNYeWswTjhuREo2eGhOdDJYdktBSmw3Vjk0NTRVQ2ZTeGtXNWQ2YXdiZ2Z3bEhKWWFEX05KRXlQeU5uUmlMckhpb0kzajdLZC1ZZGc4X2pRbGlBM3BqS25IS2NlRUg5VGlBOVBZRUJaRFV5UDRPa0JEYm94OGhQd2ZScU16NnV5VzV3RmZLNko1bzk3UmJJT01oNm8ySkJR?oc=5",
+   "publicado": "2026-12-04T17:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Warren Buffett said buying his home was one of his best investments—but not because of how much money it made him",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/04/warren-buffet-rent-buy-home.html",
+   "publicado": "2026-12-04T17:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+   "publicado": "2026-12-04T17:11-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje (4/12) tenta evitar 4ª queda seguida, com payroll dos EUA e risco fiscal no radar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVE?oc=5",
+   "publicado": "2026-12-04T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em alta após payroll pressionar dólar e Treasuries",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV19WRnB3M0hRR3hPZGVmdzNQQXdVNnh1OTRDOUZIMVdCeG5mSlZBbVd0SDFFWTRqaTJlZVY3MzFFRFVRQnZLX0hqaVNUbGJXeDRHZEY5ZEp1NkxMUEZBOXdHSjdzUlhEVExYR09UWlptcnNxbXo3QWxodEJKMl9TZDNfTk10c3RCeDFONEJvZEx0MTNwQ040ZGtSRUtSYm1vOUNwZTNTSjEzaW16eUVwbjk5QV95TER2ZHIzSXladk1Oc2tKWEN2VmZ0Xzk?oc=5",
+   "publicado": "2026-12-04T16:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
    "fonte": "CNBC",
@@ -2202,10 +2411,10 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tem alta limitada por receio fiscal e piora em NY, enquanto payroll fica em segundo plano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
-   "publicado": "2026-12-04T16:14-03:00",
+   "titulo": "Ibovespa oscila e dólar sobe com fiscal, payroll e Mercosul no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ0hKSVE1RmxjVkk2SWM2aV83QVRiQ090ODRxRDIwQ0hVYWIyakJNNU1pZi1saVhmTWVYbFJxVEVpM2I5OFAzdWx0SmM2bFg4R290V3ZUQzdvVVdscWplVzU0NGNJTW8tbG54MGdLQUFNRENZRnZQc2xZd1R3V2tvYVhOMlFpSUpvMWFLQ0plNF9TX0dWYnZNeXBucnlZRHlMMVhscw?oc=5",
+   "publicado": "2026-12-04T16:08-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
