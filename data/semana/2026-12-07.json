@@ -39,7 +39,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "Mercado precifica perto de 95% de chance de alta de 0,25 p.p. (CME FedWatch e mercados de previsão); entrevista de Powell às 16h30. Projeções (dot plot) saem junto.",
+   "nota": "CME FedWatch mostra 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); entrevista do presidente do Fed às 16h30. Projeções (dot plot) saem junto.",
    "tipo": "fomc"
   },
   {
@@ -54,8 +54,53 @@
     "wdo": "volatil",
     "win": "volatil"
    },
-   "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75% e encerrou o ciclo de cortes; analistas veem nova manutenção como o cenário mais provável.",
-   "tipo": "copom"
+   "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75%; o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, e a manutenção é o consenso.",
+   "tipo": "copom",
+   "consenso": "Manutenção em 13,75%"
+  },
+  {
+   "data": "2026-12-10",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Inflação ao consumidor — CPI (nov, BLS)",
+   "importancia": 3,
+   "anterior": "+0,4% no mês (núcleo: +0,3%)",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Sai no dia seguinte à decisão do Fed. Em outubro não houve taxa anual (sem coleta em out/2025, por causa da paralisação do governo americano).",
+   "tipo": "cpi-eua"
+  },
+  {
+   "data": "2026-12-10",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Pedidos de seguro-desemprego (semanal)",
+   "importancia": 1,
+   "anterior": "181 mil",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Leitura semanal do mercado de trabalho americano.",
+   "tipo": "seguro-desemprego"
+  },
+  {
+   "data": "2026-12-11",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "IPCA de novembro (IBGE)",
+   "importancia": 3,
+   "anterior": "+0,14% no mês (4,63% em 12 meses)",
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
+   "tipo": "ipca"
   }
  ]
 }

@@ -254,7 +254,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado precifica quase toda uma alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); emprego forte tende a fortalecer o dólar global.",
+   "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o CME FedWatch mostra 92% de chance de alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); a pesquisa Reuters aponta 86 mil. Emprego forte tende a fortalecer o dólar global.",
    "tipo": "payroll"
   },
   {
@@ -313,6 +313,20 @@
    },
    "nota": "Fluxo comercial de fim de ano afeta a oferta de dólares; a Análise Econômica projeta superávit acima de US$ 8 bi.",
    "tipo": "balanca-comercial"
+  },
+  {
+   "data": "2026-12-04",
+   "hora": "A definir",
+   "pais": "BR",
+   "evento": "Apresentação do novo pacote fiscal (PEC e projeto de lei)",
+   "importancia": 3,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Lula, Alcolumbre e Motta acertaram o anúncio para esta sexta, segundo o Broadcast; valor e horário não divulgados. Tamanho e credibilidade das medidas mexem no prêmio do DI longo e no câmbio.",
+   "tipo": "pacote-fiscal"
   }
  ]
 }
