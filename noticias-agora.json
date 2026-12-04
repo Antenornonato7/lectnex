@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T17:43-03:00",
+  "atualizado_em": "2026-12-04T17:45-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170534.0
+     170561.0
     ]
    ]
   },
@@ -768,11 +768,11 @@
     ],
     [
      "17:40",
-     5.708
+     5.7065
     ],
     [
-     "17:43",
-     5.708
+     "17:45",
+     5.706
     ]
    ]
   },
@@ -1348,6 +1348,19 @@
     "dolar30": null
    },
    {
+    "hora": "17:39",
+    "titulo": "Taxas fecham em alta, mas distantes dos picos da sessão, com pacote fiscal no foco",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWjNUSHVHU21vVjI2aWRRbWFDdVRlWnQxZHhjY09PMy13SVBHWFg5dXR0LUZXS09FME81WTIxcUZlSWxfUlRsdERUd0tBa2MybHVQSUFIVjRFSXlmVXpqXzdoZmtmc0gzazlKMlBQY210WHZadktlNzJRalFlbkE3Nk9IN25Sa2VqWUlqd1VLQlFHcnREWDdLQ3E3aW9TVDR2YnFqWmRweU14UTFsZFRlX0ctR1IteGthakVR0gHAAUFVX3lxTE5XcDRldF96V2lJN0x4LWdyaFBXSUFNMGVBR0pOSWJqWEtwR3Q5UzVZckxCWnM4alRmS3oyaE5rMEVfNXVtczcyN2lXdkJoNUdjTnpYc0FFcWlBYmpRN1hfUjFWblNYUTdlaUtvX2c5LWZpcEJkczNGMEtLWG5Rb0NldUxra2EtcUpWdHREZm9jNm9mNmlCbW5KcEZNX2RJLVJUZnJMcnRRWGVIVXdhaHp6VmRfS2xBSmlBMjBDYVZsYg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
     "hora": "17:42",
     "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
     "fonte": "Exame",
@@ -1363,19 +1376,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Muse, a IA da Meta, terá acesso à Shopee e Magazine Luiza para ajudar em compras",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/muse-a-ia-da-meta-tera-acesso-a-shopee-e-magazine-luiza-para-ajudar-em-compras.shtml",
-   "publicado": "2026-12-04T04:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
-  },
   {
    "titulo": "Ibovespa hoje: risco fiscal no governo Lula e dados de emprego nos EUA pressionam juros",
    "fonte": "Estadão",
@@ -2305,6 +2305,17 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas fecham em alta, mas distantes dos picos da sessão, com pacote fiscal no foco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWjNUSHVHU21vVjI2aWRRbWFDdVRlWnQxZHhjY09PMy13SVBHWFg5dXR0LUZXS09FME81WTIxcUZlSWxfUlRsdERUd0tBa2MybHVQSUFIVjRFSXlmVXpqXzdoZmtmc0gzazlKMlBQY210WHZadktlNzJRalFlbkE3Nk9IN25Sa2VqWUlqd1VLQlFHcnREWDdLQ3E3aW9TVDR2YnFqWmRweU14UTFsZFRlX0ctR1IteGthakVR0gHAAUFVX3lxTE5XcDRldF96V2lJN0x4LWdyaFBXSUFNMGVBR0pOSWJqWEtwR3Q5UzVZckxCWnM4alRmS3oyaE5rMEVfNXVtczcyN2lXdkJoNUdjTnpYc0FFcWlBYmpRN1hfUjFWblNYUTdlaUtvX2c5LWZpcEJkczNGMEtLWG5Rb0NldUxra2EtcUpWdHREZm9jNm9mNmlCbW5KcEZNX2RJLVJUZnJMcnRRWGVIVXdhaHp6VmRfS2xBSmlBMjBDYVZsYg?oc=5",
+   "publicado": "2026-12-04T17:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR1JuYno1QTQzdlNLSjRaTEhvZEZyY3V3bnRSSHV2dTRtMDRvQlN2UFh6YVp4RnV4Zzl4V3AwQnlpcklhUko3RnQzNE5WV25zQWZkNi1TX094Zjd6REJnd2dXX2lHUXZ2VkZTb0hvZDJvc25LbGJCY0M1TVoxd1FNMlExYVVsVjk1eVNKaVo0X1U0YWN5TUg0MTR2Z0RUNnFlSlFZd29qcmlPUQ?oc=5",
@@ -2343,7 +2354,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T17:43-03:00",
+ "atualizado_em": "2026-12-04T17:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2366,6 +2377,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas fecham em alta, mas distantes dos picos da sessão, com pacote fiscal no foco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWjNUSHVHU21vVjI2aWRRbWFDdVRlWnQxZHhjY09PMy13SVBHWFg5dXR0LUZXS09FME81WTIxcUZlSWxfUlRsdERUd0tBa2MybHVQSUFIVjRFSXlmVXpqXzdoZmtmc0gzazlKMlBQY210WHZadktlNzJRalFlbkE3Nk9IN25Sa2VqWUlqd1VLQlFHcnREWDdLQ3E3aW9TVDR2YnFqWmRweU14UTFsZFRlX0ctR1IteGthakVR0gHAAUFVX3lxTE5XcDRldF96V2lJN0x4LWdyaFBXSUFNMGVBR0pOSWJqWEtwR3Q5UzVZckxCWnM4alRmS3oyaE5rMEVfNXVtczcyN2lXdkJoNUdjTnpYc0FFcWlBYmpRN1hfUjFWblNYUTdlaUtvX2c5LWZpcEJkczNGMEtLWG5Rb0NldUxra2EtcUpWdHREZm9jNm9mNmlCbW5KcEZNX2RJLVJUZnJMcnRRWGVIVXdhaHp6VmRfS2xBSmlBMjBDYVZsYg?oc=5",
+   "publicado": "2026-12-04T17:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
