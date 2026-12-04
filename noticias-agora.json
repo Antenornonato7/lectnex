@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T11:08-03:00",
+  "atualizado_em": "2026-12-04T11:10-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -47,11 +47,11 @@
     ],
     [
      "10:50",
-     171281.0
+     171207.0
     ],
     [
-     "10:53",
-     171161.0
+     "10:55",
+     171120.0
     ]
    ]
   },
@@ -160,11 +160,11 @@
     ],
     [
      "11:05",
-     5.6912
+     5.6854
     ],
     [
-     "11:08",
-     5.6942
+     "11:10",
+     5.6829
     ]
    ]
   },
@@ -362,7 +362,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.3,
+    "ibov30": 0.28,
     "dolar30": -0.02
    },
    {
@@ -375,7 +375,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.11,
     "dolar30": 0.41
    },
    {
@@ -1125,7 +1125,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T11:08-03:00",
+ "atualizado_em": "2026-12-04T11:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1278,6 +1278,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar abre em alta com investidores à espera de dados do mercado de trabalho dos EUA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
+   "publicado": "2026-12-04T09:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Banco Central decreta liquidação extrajudicial de duas instituições do grupo BMP",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/banco-central-decreta-liquidacao-extrajudicial-de-duas-instituicoes-do-grupo-bmp-npr/",
@@ -1320,19 +1331,6 @@
    "publicado": "2026-12-04T09:23-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PIB global em 2026: OCDE eleva previsão para 3,2%, apesar de guerra e inflação alta; saiba por quê",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pib-global-em-2026-ocde-eleva-previsao-para-32-apesar-de-guerra-e-inflacao-alta-saiba-por-que/",
-   "publicado": "2026-12-04T08:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
