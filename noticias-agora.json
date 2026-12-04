@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T10:23-03:00",
+  "atualizado_em": "2026-12-04T10:25-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -11,11 +11,11 @@
     ],
     [
      "10:05",
-     170623.0
+     170660.0
     ],
     [
-     "10:08",
-     170527.0
+     "10:10",
+     170775.0
     ]
    ]
   },
@@ -88,11 +88,11 @@
     ],
     [
      "10:20",
-     5.7031
+     5.706
     ],
     [
-     "10:23",
-     5.7045
+     "10:25",
+     5.7017
     ]
    ]
   },
@@ -190,7 +190,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.2
+    "dolar30": 0.25
    },
    {
     "hora": "09:55",
@@ -204,7 +204,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.27
+    "dolar30": 0.32
    },
    {
     "hora": "09:56",
@@ -217,7 +217,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.29
+    "dolar30": 0.24
    },
    {
     "hora": "09:56",
@@ -230,7 +230,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.29
+    "dolar30": 0.24
    },
    {
     "hora": "10:08",
@@ -951,7 +951,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T10:23-03:00",
+ "atualizado_em": "2026-12-04T10:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -959,12 +959,26 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+   "publicado": "2026-12-04T10:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Selic em 13,75% e inflação em 6%: Itaú BBA revisa projeções para 2027",
    "fonte": "Money Times",
@@ -985,19 +999,6 @@
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE16VzhqUFBPdjlnWk9LQWt6b0NWZWVhdXlBZmd4VWU4d2E3QlJBNEM2dE92RnJscTl0cXFwWTl0dzRCR3pGY0NvM0FrU3FlTkI1Q3k3M2ZET1NlM1lHbDBFN1J5OHViejdBYXNWWldn?oc=5",
    "publicado": "2026-12-04T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-   "publicado": "2026-12-04T10:11-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1135,13 +1136,14 @@
    "tickers": []
   },
   {
-   "titulo": "Futuros da Nasdaq e Bolsas da Ásia têm forte queda; Europa opera em alta",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/futuros-da-nasdaq-e-bolsas-da-asia-tem-forte-queda-europa-opera-em-alta.shtml",
-   "publicado": "2026-12-04T08:37-03:00",
-   "impacto": "medio",
+   "titulo": "Tempo real: Ibovespa opera próximo da estabilidade à espera de payroll; dólar sobe a R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Nci0yMmZ1blY5WFdSNlFuQ0JTbmJjeWNtZUZJaVlUOUc1U0J3WV9XcmJBekYyNkxaNHIzM280Yjh6dUdWZWpaQWNWVXh2dTNwbDBvUnExT0hXQ1Vqa2puZzd0eVMyUFQ1QWxmZkpmdTU2QmFtWkpF?oc=5",
+   "publicado": "2026-12-04T08:35-03:00",
+   "impacto": "alto",
    "ativos": [
-    "WIN"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
