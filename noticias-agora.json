@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T16:38-03:00",
+  "atualizado_em": "2026-12-04T16:40-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -311,11 +311,11 @@
     ],
     [
      "16:20",
-     170829.0
+     170758.0
     ],
     [
-     "16:23",
-     170811.0
+     "16:25",
+     170754.0
     ]
    ]
   },
@@ -691,8 +691,8 @@
      5.7045
     ],
     [
-     "16:38",
-     5.705
+     "16:40",
+     5.7057
     ]
    ]
   },
@@ -1182,7 +1182,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.06,
     "dolar30": 0.09
    }
   ]
@@ -2109,7 +2109,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T16:38-03:00",
+ "atualizado_em": "2026-12-04T16:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2123,17 +2123,6 @@
   "Money Times"
  ],
  "noticias": [
-  {
-   "titulo": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
-   "publicado": "2026-12-04T16:36-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Ibovespa tem alta limitada por receio fiscal e piora em NY, enquanto payroll fica em segundo plano",
    "fonte": "Estadão",
