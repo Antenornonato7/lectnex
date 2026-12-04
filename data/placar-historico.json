@@ -144,7 +144,31 @@
     "win": null,
     "wdo": true
    }
+  },
+  {
+   "data": "2026-12-04",
+   "tipo": "payroll",
+   "evento": "Payroll",
+   "hora": "10h30",
+   "surpresa": "abaixo",
+   "base": "surpresa",
+   "sobe": {
+    "win": 56,
+    "wdo": 33
+   },
+   "n": {
+    "win": 9,
+    "wdo": 9
+   },
+   "reacao": {
+    "win": -0.019,
+    "wdo": 0.312
+   },
+   "acerto": {
+    "win": null,
+    "wdo": false
+   }
   }
  ],
- "atualizado_em": "2026-12-03T19:10:32-03:00"
+ "atualizado_em": "2026-12-04T19:10:29-03:00"
 }
