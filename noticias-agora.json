@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T18:25-03:00",
+  "atualizado_em": "2026-12-04T18:28-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -804,7 +804,11 @@
     ],
     [
      "18:25",
-     5.704
+     5.703
+    ],
+    [
+     "18:28",
+     5.702
     ]
    ]
   },
@@ -1431,22 +1435,11 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": 0.02
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Dow Jones hoje: Nasdaq lidera queda dos futuros de NY após relatos sobre a OpenAI",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdDZiV25LUU9URDBJSGM1NkRtOFNaNk1pemotdHJPVXFMSzAwWjBrQUNnSHZRWDV6OElRbEtOMDBEcEx0bmpmbEk3aFNWZ1dEM2Q0bTRZdUdmUXB0VDA2eElXeThHczRPdWVibmFZdFRVa0ZtcC1SWmx4RzkwUHFDSXZBaTBiSEgyNTRJRXYxeGxvSVIxUERvZ2FVS0JVUlhyVXJwTjRDWXBDcjdXMHI0Sk9yZW1kSTlXWGY1MU5wdFd0Z1pmOXRsVFN6anhkT3BRRnRTaklB0gHbAUFVX3lxTE5SNF9Cb3ZRcGlLZVEtN1JoME8ySEdoMW9HQzZ3UzhIaXhScnRSc1BDVl9BWGFVNGpwNkpsQ05FMWZYUVg4VEliLUxVZlpvVWlTR1JhTnE1OG5wWXJNa3FxbkpFb2FWNlpNaGJFYlZ3OG9xcDVabTkzbGZQQk1LdkdvbGFVVU9kelE0ang1ZG1PNmNwYUVMMGQ0SFdGUzNTek9WcmNFeTYxem1XdnVlS2lua2lZNWNndFBXWEJEbEVLRTVaaTJhT1dhckhxQjQ2YXNfY2ZzSkRVU1pJQQ?oc=5",
-   "publicado": "2026-12-04T04:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Dow Jones hoje: Nasdaq lidera queda dos futuros de NY após relatos sobre a OpenAI",
    "fonte": "Estadão",
@@ -2386,6 +2379,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LSXN3ZUtLV3dKMXp3aHlwbzdCOFpLeXJwRUtxRGUwcUpJNldGRFVsTjNZN1MyT1U1eUJURVg5WjlJaTlOQXJLTTk5SlFZbEQ5NEhFOHlTQVZrX1VrQTVkSzZn?oc=5",
+   "publicado": "2026-12-04T18:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2415,7 +2420,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T18:25-03:00",
+ "atualizado_em": "2026-12-04T18:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2430,6 +2435,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LSXN3ZUtLV3dKMXp3aHlwbzdCOFpLeXJwRUtxRGUwcUpJNldGRFVsTjNZN1MyT1U1eUJURVg5WjlJaTlOQXJLTTk5SlFZbEQ5NEhFOHlTQVZrX1VrQTVkSzZn?oc=5",
+   "publicado": "2026-12-04T18:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "10-year Treasury yield slides after unexpected November decline in jobs",
    "fonte": "CNBC",
