@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T17:40-03:00",
+  "atualizado_em": "2026-12-04T17:43-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170455.0
+     170534.0
     ]
    ]
   },
@@ -768,7 +768,11 @@
     ],
     [
      "17:40",
-     5.7095
+     5.708
+    ],
+    [
+     "17:43",
+     5.708
     ]
    ]
   },
@@ -1262,6 +1266,19 @@
     "dolar30": 0.09
    },
    {
+    "hora": "16:24",
+    "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": -0.06,
+    "dolar30": -0.04
+   },
+   {
     "hora": "16:49",
     "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
     "fonte": "CNBC",
@@ -1329,32 +1346,23 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": null
+   },
+   {
+    "hora": "17:42",
+    "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR1JuYno1QTQzdlNLSjRaTEhvZEZyY3V3bnRSSHV2dTRtMDRvQlN2UFh6YVp4RnV4Zzl4V3AwQnlpcklhUko3RnQzNE5WV25zQWZkNi1TX094Zjd6REJnd2dXX2lHUXZ2VkZTb0hvZDJvc25LbGJCY0M1TVoxd1FNMlExYVVsVjk1eVNKaVo0X1U0YWN5TUg0MTR2Z0RUNnFlSlFZd29qcmlPUQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
-   "publicado": "2026-12-04T03:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fiscalização resgata 28 vigilantes em situação análoga à escravidão no interior de SP",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fiscalizacao-resgata-28-vigilantes-em-situacao-analoga-a-escravidao-no-interior-de-sp.shtml",
-   "publicado": "2026-12-04T03:26-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Muse, a IA da Meta, terá acesso à Shopee e Magazine Luiza para ajudar em compras",
    "fonte": "Folha",
@@ -2227,6 +2235,17 @@
    "tickers": []
   },
   {
+   "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
+   "publicado": "2026-12-04T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
@@ -2284,6 +2303,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR1JuYno1QTQzdlNLSjRaTEhvZEZyY3V3bnRSSHV2dTRtMDRvQlN2UFh6YVp4RnV4Zzl4V3AwQnlpcklhUko3RnQzNE5WV25zQWZkNi1TX094Zjd6REJnd2dXX2lHUXZ2VkZTb0hvZDJvc25LbGJCY0M1TVoxd1FNMlExYVVsVjk1eVNKaVo0X1U0YWN5TUg0MTR2Z0RUNnFlSlFZd29qcmlPUQ?oc=5",
+   "publicado": "2026-12-04T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2313,7 +2343,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T17:40-03:00",
+ "atualizado_em": "2026-12-04T17:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2328,6 +2358,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar sobe 3,5% na semana e devolve quase todo o alívio do efeito Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR1JuYno1QTQzdlNLSjRaTEhvZEZyY3V3bnRSSHV2dTRtMDRvQlN2UFh6YVp4RnV4Zzl4V3AwQnlpcklhUko3RnQzNE5WV25zQWZkNi1TX094Zjd6REJnd2dXX2lHUXZ2VkZTb0hvZDJvc25LbGJCY0M1TVoxd1FNMlExYVVsVjk1eVNKaVo0X1U0YWN5TUg0MTR2Z0RUNnFlSlFZd29qcmlPUQ?oc=5",
+   "publicado": "2026-12-04T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "10-year Treasury yield slides after unexpected November decline in jobs",
    "fonte": "CNBC",
@@ -2407,6 +2448,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
+   "publicado": "2026-12-04T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
