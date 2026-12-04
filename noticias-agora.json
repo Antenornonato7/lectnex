@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T10:55-03:00",
+  "atualizado_em": "2026-12-04T10:58-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -39,7 +39,11 @@
     ],
     [
      "10:40",
-     171147.0
+     171258.0
+    ],
+    [
+     "10:43",
+     171331.0
     ]
    ]
   },
@@ -140,7 +144,11 @@
     ],
     [
      "10:55",
-     5.6909
+     5.6925
+    ],
+    [
+     "10:58",
+     5.6937
     ]
    ]
   },
@@ -307,7 +315,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.18,
+    "ibov30": 0.25,
     "dolar30": -0.14
    },
    {
@@ -339,7 +347,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.21
+    "dolar30": -0.18
    },
    {
     "hora": "10:30",
@@ -352,7 +360,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.26
    },
    {
     "hora": "10:49",
@@ -1075,7 +1083,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T10:55-03:00",
+ "atualizado_em": "2026-12-04T10:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1099,6 +1107,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa bate máxima e dólar passa a cair após payroll; mercado aguarda pacote fiscal do governo",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
+   "publicado": "2026-12-04T10:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1208,19 +1229,6 @@
    "publicado": "2026-12-04T09:50-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar vai a R$ 5,69 e Ibovespa tenta evitar 4ª queda com expectativa por pacote fiscal do governo",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
-   "publicado": "2026-12-04T09:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
