@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T10:28-03:00",
+  "atualizado_em": "2026-12-04T10:30-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -15,11 +15,11 @@
     ],
     [
      "10:10",
-     170872.0
+     170839.0
     ],
     [
-     "10:13",
-     170907.0
+     "10:15",
+     170738.0
     ]
    ]
   },
@@ -96,11 +96,11 @@
     ],
     [
      "10:25",
-     5.7065
+     5.7026
     ],
     [
-     "10:28",
-     5.706
+     "10:30",
+     5.6859
     ]
    ]
   },
@@ -225,7 +225,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.33
+    "dolar30": 0.26
    },
    {
     "hora": "09:56",
@@ -238,7 +238,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.33
+    "dolar30": 0.26
    },
    {
     "hora": "10:08",
@@ -284,6 +284,20 @@
     "tickers": [
      "ITUB4"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:27",
+    "titulo": "Banco Central da Índia eleva taxa básica de juros para 6% ao ano",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcHFTUzNyZXBVNlVZMnhpMFM2c0h4cC1KVmlrdWxjS2hyYVplNzZkazhmRmJKY0g4Q29PalhuZ2huY0FGR1R3eDZ6Qllvc2dua2I2RmFoR1VKc25WaTQ4WDRNRm1VSU5wYnZUV1h3TmltMjU5bVJDM01YOWt1YzNEb1V4aWFsYjZHT1NreTZlbWhydmNJSnBjUDRtSUM5WUI0QTZwODlyc3o0X2lkOTBsZzBHUnVhSWdwUkNGZ1RoRQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -920,6 +934,18 @@
    "tickers": [
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Banco Central da Índia eleva taxa básica de juros para 6% ao ano",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcHFTUzNyZXBVNlVZMnhpMFM2c0h4cC1KVmlrdWxjS2hyYVplNzZkazhmRmJKY0g4Q29PalhuZ2huY0FGR1R3eDZ6Qllvc2dua2I2RmFoR1VKc25WaTQ4WDRNRm1VSU5wYnZUV1h3TmltMjU5bVJDM01YOWt1YzNEb1V4aWFsYjZHT1NreTZlbWhydmNJSnBjUDRtSUM5WUI0QTZwODlyc3o0X2lkOTBsZzBHUnVhSWdwUkNGZ1RoRQ?oc=5",
+   "publicado": "2026-12-04T10:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -959,7 +985,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T10:28-03:00",
+ "atualizado_em": "2026-12-04T10:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -974,6 +1000,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Banco Central da Índia eleva taxa básica de juros para 6% ao ano",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcHFTUzNyZXBVNlVZMnhpMFM2c0h4cC1KVmlrdWxjS2hyYVplNzZkazhmRmJKY0g4Q29PalhuZ2huY0FGR1R3eDZ6Qllvc2dua2I2RmFoR1VKc25WaTQ4WDRNRm1VSU5wYnZUV1h3TmltMjU5bVJDM01YOWt1YzNEb1V4aWFsYjZHT1NreTZlbWhydmNJSnBjUDRtSUM5WUI0QTZwODlyc3o0X2lkOTBsZzBHUnVhSWdwUkNGZ1RoRQ?oc=5",
+   "publicado": "2026-12-04T10:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
    "fonte": "CNBC",
@@ -1128,17 +1166,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Índia realiza maior aumento dos juros em quatro anos após inflação superar 6%",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/12/01/6570-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468092",
-   "publicado": "2026-12-04T08:57-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
