@@ -2400,8 +2400,34 @@
    "surpresa": "acima",
    "win": -0.246,
    "wdo": -0.048
+  },
+  {
+   "id": "2026-12-04|10h30|desemprego-eua",
+   "data": "2026-12-04",
+   "hora": "10h30",
+   "tipo": "desemprego-eua",
+   "evento": "Taxa de desemprego dos EUA (nov, BLS)",
+   "pais": "US",
+   "resultado": "4,0%",
+   "consenso": "4,1%",
+   "surpresa": null,
+   "win": -0.019,
+   "wdo": 0.312
+  },
+  {
+   "id": "2026-12-04|10h30|payroll",
+   "data": "2026-12-04",
+   "hora": "10h30",
+   "tipo": "payroll",
+   "evento": "Payroll — criação de vagas (nov, BLS)",
+   "pais": "US",
+   "resultado": "−6 mil",
+   "consenso": "90 mil",
+   "surpresa": "abaixo",
+   "win": -0.019,
+   "wdo": 0.312
   }
  ],
- "atualizado_em": "2026-12-03T12:50:35-03:00",
+ "atualizado_em": "2026-12-04T12:50:37-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
