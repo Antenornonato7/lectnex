@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T11:03-03:00",
+  "atualizado_em": "2026-12-04T11:05-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -43,11 +43,11 @@
     ],
     [
      "10:45",
-     171435.0
+     171236.0
     ],
     [
-     "10:48",
-     171400.0
+     "10:50",
+     171248.0
     ]
    ]
   },
@@ -152,11 +152,11 @@
     ],
     [
      "11:00",
-     5.6975
+     5.6954
     ],
     [
-     "11:03",
-     5.6987
+     "11:05",
+     5.6917
     ]
    ]
   },
@@ -340,7 +340,7 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": 0.46,
+    "ibov30": 0.34,
     "dolar30": -0.23
    },
    {
@@ -379,6 +379,20 @@
     "ativos": [
      "WIN",
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:01",
+    "titulo": "Desemprego nos EUA cai a 4%, mas número de vagas também reduz em novembro",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-nos-eua-cai-a-4-mas-numero-de-vagas-tambem-reduz-em-novembro.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1052,6 +1066,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Desemprego nos EUA cai a 4%, mas número de vagas também reduz em novembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-nos-eua-cai-a-4-mas-numero-de-vagas-tambem-reduz-em-novembro.shtml",
+   "publicado": "2026-12-04T11:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1091,7 +1117,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T11:03-03:00",
+ "atualizado_em": "2026-12-04T11:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1106,6 +1132,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Desemprego nos EUA cai a 4%, mas número de vagas também reduz em novembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-nos-eua-cai-a-4-mas-numero-de-vagas-tambem-reduz-em-novembro.shtml",
+   "publicado": "2026-12-04T11:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa muda de direção e passa a subir após dados do ‘payroll’",
    "fonte": "Valor",
@@ -1228,17 +1266,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar abre em alta com investidores à espera de dados do mercado de trabalho dos EUA",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
-   "publicado": "2026-12-04T09:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
