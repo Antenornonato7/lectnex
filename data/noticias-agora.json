@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T11:08-03:00",
+  "atualizado_em": "2026-12-04T11:38-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     171281.0
+     171207.0
     ],
     [
-     "10:53",
-     171161.0
+     "10:55",
+     170969.0
+    ],
+    [
+     "11:00",
+     171284.0
+    ],
+    [
+     "11:05",
+     171293.0
+    ],
+    [
+     "11:10",
+     171307.0
+    ],
+    [
+     "11:15",
+     171386.0
+    ],
+    [
+     "11:20",
+     171408.0
+    ],
+    [
+     "11:23",
+     171391.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.6912
+     5.6854
     ],
     [
-     "11:08",
-     5.6942
+     "11:10",
+     5.6872
+    ],
+    [
+     "11:15",
+     5.6844
+    ],
+    [
+     "11:20",
+     5.6907
+    ],
+    [
+     "11:25",
+     5.6894
+    ],
+    [
+     "11:30",
+     5.6893
+    ],
+    [
+     "11:35",
+     5.6934
+    ],
+    [
+     "11:38",
+     5.6961
     ]
    ]
   },
@@ -362,7 +410,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.3,
+    "ibov30": 0.19,
     "dolar30": -0.02
    },
    {
@@ -375,8 +423,24 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.2,
     "dolar30": 0.41
+   },
+   {
+    "hora": "10:33",
+    "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BPAC11",
+     "PETR4"
+    ],
+    "ibov30": -0.02,
+    "dolar30": 0.31
    },
    {
     "hora": "10:49",
@@ -389,8 +453,21 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": 0.09,
+    "dolar30": -0.15
+   },
+   {
+    "hora": "11:00",
+    "titulo": "Congresso quer novo calendário de emendas e blindagem a fundo partidário em meio a ajuste fiscal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/congresso-quer-novo-calendario-de-emendas-e-blindagem-a-fundo-partidario-em-meio-a-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
    },
    {
     "hora": "11:01",
@@ -404,7 +481,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
    }
   ]
  },
@@ -1064,6 +1141,20 @@
    "tickers": []
   },
   {
+   "titulo": "BTG supera Ibovespa, tira Petrobras da carteira e aumenta risco; veja as novas apostas para dezembro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOMGdvN1lkdEJRYUIzMnRIWkhCZlo0UDE0b3E5ZUV6S1QzSVc3bVo1MENzdHl2Nkw0Q2hBX05yak1waTl2U05xakdrTVZkSnJEalNSdE5rMTY5NGo1TTB5Sks0OU9ycW92dTVEMHZaN1VUMWpsREoxMjEtWW1ha3BaT0VPYTJXMzZHb1ZDRFlEci1tYllSQVVEUkRjVFFkVXJaaFZWRDNQUXRxLXFmYlFsSkVYclZBRFI5MlM5dW9YR0pNd3hsdy11ZW1fNWU2TEVDbU91cE5sM2R4cTlaRFZjejdJOVptRm1QWGt0ZmhnWFQ2Zw?oc=5",
+   "publicado": "2026-12-04T10:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11",
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ibovespa muda de direção e passa a subir após dados do ‘payroll’",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbFdJUnY0akxvWlZpbXo2NGNCTnJyS1hQMWVrdW5JNjlfb000eHQ3UUtQM1JFTnZTM2JvNk9fUmlFVElqcHMzWEhUNU1CT0gxekhybVJuTzVGVUNGbE83QlZxS2IwM1QzZk5vLVBRV21JNzdMdGtfYVJaS2lzQVRnVWpLUGI5WnpIbXplczQ5ZURFa1dmMm1senBPaVV0aldKYlM0ZDRqbTY4eGwxYWYzbGVfOTlMUW96VWFWTNIBywFBVV95cUxNTDcxRWRSMHd3MDZMLVlLUlBwa09CSVVraUhGdHNoVDdwS0xHLUpGRzBBc2JuS0VzXy1jVzUwWERvWU0xaEh5VTFPM1d5OUlfWm5xd3ZUdi1POV94aWZCTWhqWU0yRUVZbkxXTEtIcjBYSUhYLXNVMTgxMkVocWN6YUUxT2k0Uno0WlJtNWhUZWNmQ05qcExPdjVyYUgyQ04tNThWaVJibWRfOUEwaWp5Rk01SkNVQnQ3THdyajktbjY3b1hPR3ZoeUtpbw?oc=5",
@@ -1072,6 +1163,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Congresso quer novo calendário de emendas e blindagem a fundo partidário em meio a ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-quer-novo-calendario-de-emendas-e-blindagem-a-fundo-partidario-em-meio-a-ajuste-fiscal/",
+   "publicado": "2026-12-04T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1125,7 +1227,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T11:08-03:00",
+ "atualizado_em": "2026-12-04T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1141,6 +1243,31 @@
  ],
  "noticias": [
   {
+   "titulo": "Jobs market hits the brakes with 6,000 drop in November, clouding the picture for the Fed",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+   "publicado": "2026-12-04T11:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe e dólar passa a cair após payroll; mercado aguarda pacote fiscal do governo",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
+   "publicado": "2026-12-04T11:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Desemprego nos EUA cai a 4%, mas número de vagas também reduz em novembro",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-nos-eua-cai-a-4-mas-numero-de-vagas-tambem-reduz-em-novembro.shtml",
@@ -1149,6 +1276,42 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Congresso quer novo calendário de emendas e blindagem a fundo partidário em meio a ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-quer-novo-calendario-de-emendas-e-blindagem-a-fundo-partidario-em-meio-a-ajuste-fiscal/",
+   "publicado": "2026-12-04T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa ensaia recuperação com dado de emprego nos EUA; dolar toca R$ 5,70",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56cC1SSmhKM0Y5eGFZdDRzRmkxam1oOXc4Q0ZnYkItN0h4MTZzdWlTYmVKb3NUZ1JDdC1SZ1dLa051dlQ5Mkt2X21lTkRvVjh0ME1HOXp1cXZ0eXczOVk1cnFrWFNKMXB6UTc4?oc=5",
+   "publicado": "2026-12-04T10:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+   "publicado": "2026-12-04T10:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1173,19 +1336,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa bate máxima e dólar passa a cair após payroll; mercado aguarda pacote fiscal do governo",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
-   "publicado": "2026-12-04T10:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1255,21 +1405,22 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro disparam e prefixado volta ao maior nível desde o anúncio de Trabuco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSkdPNFVnNXMxclE3QjZuSks1bXdwdEU5X3hUZWlCSTZ3Yng1NDhLLVFheEZOQUNWZ0UwQ0JVdHo4Z1h4WFNfNEJWcV9uSW5kVFEyUGdMVkhUY0RhdFVJYmpiTXJ5TUYxV0pDbjRSbTBpREFBbVdsSFNRYzliQ0JqTXpocGZyWDVyLUtTazFyX1rSAZYBQVVfeXFMTjVkN005VlpOdklMbnAyMndUcnNtU2l0N0gtWk1UY05yamxWb1k4OGI2LWNyVElQRkVfSTJtLTJtZWgxTElLNHJaR3hxU29VTTBKQlZZUDZtbHhRWXZXa2FnZmdqaHJuSTBWUmNFYlR2LURSZndBVG1YUWVlT3M0aF9RbHhfSTBYcTFHN1J3WGwzZVB5cFJB?oc=5",
-   "publicado": "2026-12-04T09:56-03:00",
-   "impacto": "medio",
+   "titulo": "Banco Central liquida mais duas instituições financeiras; uma delas esteve no centro de ataque hacker bilionário",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMGkzRy1VLVpudS1sVkdxd3l4YWlxamxxd01FU2lhRG5SQ0dvdmxXQm9qWDZuaDRUNEcycVdWQWtCdDBvNWZmTEhaY2lvMEpFOVZQU09Bcm5nbWswRk84R3dGb05lM2I2SEVhVU9oa29ZRmIweEFNRFBmV1ZJeDIyZmo4S0dUUzNNSGI1SGhncjNQWGhRZ1lhcE5NNkxha3drZzYxU0MxWnYwbjBmTmVSMi1BbjdlOEFlbEs0djdNZlBCNG1tdWNwVm5DdklSaUlONXF0cTBXaFd6ZFFISFpYeQ?oc=5",
+   "publicado": "2026-12-04T09:55-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Banco Central liquida mais duas instituições financeiras; uma delas esteve no centro de ataque hacker bilionário",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMGkzRy1VLVpudS1sVkdxd3l4YWlxamxxd01FU2lhRG5SQ0dvdmxXQm9qWDZuaDRUNEcycVdWQWtCdDBvNWZmTEhaY2lvMEpFOVZQU09Bcm5nbWswRk84R3dGb05lM2I2SEVhVU9oa29ZRmIweEFNRFBmV1ZJeDIyZmo4S0dUUzNNSGI1SGhncjNQWGhRZ1lhcE5NNkxha3drZzYxU0MxWnYwbjBmTmVSMi1BbjdlOEFlbEs0djdNZlBCNG1tdWNwVm5DdklSaUlONXF0cTBXaFd6ZFFISFpYeQ?oc=5",
-   "publicado": "2026-12-04T09:55-03:00",
+   "titulo": "Dólar sobe e Bolsa avança após divulgação de dados do emprego nos EUA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-investidores-a-espera-de-dados-do-mercado-de-trabalho-dos-eua.shtml",
+   "publicado": "2026-12-04T09:52-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1284,55 +1435,6 @@
    "publicado": "2026-12-04T09:50-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar tem leve alta de olho em fiscal e à espera do ‘payroll’",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeEYxc3JRVkl3S3N1STdpOXBIVTdVQlduYTdWWXQ1eElVZ3hfRExkY0ozZFNWNFpZN3VpdERCU0tVWkFYUlZEbFd1TVZtaG02V0xPdDdCQV8zMkw5VXB5Vm8wU2wyN1paNEJMMUp6a3JYRHZKdFRtbE9nWEVYYTVtY256RlVLdnRDQzhHeGpzWDZCX0FxU1FRM3dJbURxT3hVWGQ1UUplWDRnWVNHMV9CVzJHV3JuS0st0gHHAUFVX3lxTE9mNWJ4cFBBQWdnUWI3RzdHY2F4U3hOVHR5WlREN3gxX0pNaGxtOElnZWxad2x3WE1RbURYVkRtNGIzS2ZibzJJeERob25tN2MyQ0ZpdjFsREpNYzhZYVRJaEdDV0dOVTgteEluU1JqYmNCWUtENGcwdzFlSlpVdlpVQmZiU0plMy1xRGExT3lqdXVNMjVrcU1MV1JtUHNXQjQzS2pyQ0o4eUlTRjNaYjVCQm9PQXlMZkwyWFN6eDZrREhVeXQ0S3c?oc=5",
-   "publicado": "2026-12-04T09:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro cai com cautela antes de dados de emprego dos EUA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd213SkFBRnBDTUx3T25aMHc5THM1UmdCdHN2emNKRk5waHJsa3AwZGhXWUJlSkNSY1d2dkVhU25fMGpSeUliZndwYmMxLUNNWG9hS3AzMVU4NnRCWmZwSGhKSkJWUTNiWDhCLWFFSmNtVWJoSHBxbklWVTZpQ25ndWlLemUzVlhxRno0dzh0OUwxYUNMWGRzcW1PRWNHRk1JQlc1bmR1TdIBrAFBVV95cUxOUV9fTW9JaTFDbFBGVEhPRlQzcnJCRS1nbnJ6ek1mYV9vX1R3c2JYNnRGMnktQ21WRnI3OUtSRDlXVk42LWtCdU1vTHA2b3FXTVhIbC1LUTFWYUxIY1N3VW1qUFJoQ3Q4LXhGdHo3X3VwT1JnbTUyUnFfeVhhcjU0QllCWDA4VVc0Nld3ZDhLQTExZ0d1VWltc20zMDJfcDRKWE9TTXFmenlRQTBH?oc=5",
-   "publicado": "2026-12-04T09:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar avança com dados de emprego nos EUA e reunião do Mercosul no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ0hKSVE1RmxjVkk2SWM2aV83QVRiQ090ODRxRDIwQ0hVYWIyakJNNU1pZi1saVhmTWVYbFJxVEVpM2I5OFAzdWx0SmM2bFg4R290V3ZUQzdvVVdscWplVzU0NGNJTW8tbG54MGdLQUFNRENZRnZQc2xZd1R3V2tvYVhOMlFpSUpvMWFLQ0plNF9TX0dWYnZNeXBucnlZRHlMMVhscw?oc=5",
-   "publicado": "2026-12-04T09:23-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PIB global em 2026: OCDE eleva previsão para 3,2%, apesar de guerra e inflação alta; saiba por quê",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pib-global-em-2026-ocde-eleva-previsao-para-32-apesar-de-guerra-e-inflacao-alta-saiba-por-que/",
-   "publicado": "2026-12-04T08:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
