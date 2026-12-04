@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T10:06-03:00",
+  "atualizado_em": "2026-12-04T10:08-03:00",
   "dolar": {
    "anterior": 5.647,
    "pontos": [
@@ -59,11 +59,11 @@
     ],
     [
      "10:05",
-     5.695
+     5.7011
     ],
     [
-     "10:06",
-     5.6931
+     "10:08",
+     5.7017
     ]
    ]
   },
@@ -150,6 +150,32 @@
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMGkzRy1VLVpudS1sVkdxd3l4YWlxamxxd01FU2lhRG5SQ0dvdmxXQm9qWDZuaDRUNEcycVdWQWtCdDBvNWZmTEhaY2lvMEpFOVZQU09Bcm5nbWswRk84R3dGb05lM2I2SEVhVU9oa29ZRmIweEFNRFBmV1ZJeDIyZmo4S0dUUzNNSGI1SGhncjNQWGhRZ1lhcE5NNkxha3drZzYxU0MxWnYwbjBmTmVSMi1BbjdlOEFlbEs0djdNZlBCNG1tdWNwVm5DdklSaUlONXF0cTBXaFd6ZFFISFpYeQ?oc=5",
     "impacto": "alto",
     "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:56",
+    "titulo": "Taxas do Tesouro disparam e prefixado volta ao maior nível desde o anúncio de Trabuco",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSkdPNFVnNXMxclE3QjZuSks1bXdwdEU5X3hUZWlCSTZ3Yng1NDhLLVFheEZOQUNWZ0UwQ0JVdHo4Z1h4WFNfNEJWcV9uSW5kVFEyUGdMVkhUY0RhdFVJYmpiTXJ5TUYxV0pDbjRSbTBpREFBbVdsSFNRYzliQ0JqTXpocGZyWDVyLUtTazFyX1rSAZYBQVVfeXFMTjVkN005VlpOdklMbnAyMndUcnNtU2l0N0gtWk1UY05yamxWb1k4OGI2LWNyVElQRkVfSTJtLTJtZWgxTElLNHJaR3hxU29VTTBKQlZZUDZtbHhRWXZXa2FnZmdqaHJuSTBWUmNFYlR2LURSZndBVG1YUWVlT3M0aF9RbHhfSTBYcTFHN1J3WGwzZVB5cFJB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:08",
+    "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
      "WDO",
      "DI"
     ],
@@ -714,6 +740,30 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro disparam e prefixado volta ao maior nível desde o anúncio de Trabuco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSkdPNFVnNXMxclE3QjZuSks1bXdwdEU5X3hUZWlCSTZ3Yng1NDhLLVFheEZOQUNWZ0UwQ0JVdHo4Z1h4WFNfNEJWcV9uSW5kVFEyUGdMVkhUY0RhdFVJYmpiTXJ5TUYxV0pDbjRSbTBpREFBbVdsSFNRYzliQ0JqTXpocGZyWDVyLUtTazFyX1rSAZYBQVVfeXFMTjVkN005VlpOdklMbnAyMndUcnNtU2l0N0gtWk1UY05yamxWb1k4OGI2LWNyVElQRkVfSTJtLTJtZWgxTElLNHJaR3hxU29VTTBKQlZZUDZtbHhRWXZXa2FnZmdqaHJuSTBWUmNFYlR2LURSZndBVG1YUWVlT3M0aF9RbHhfSTBYcTFHN1J3WGwzZVB5cFJB?oc=5",
+   "publicado": "2026-12-04T09:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+   "publicado": "2026-12-04T10:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -758,7 +808,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T10:06-03:00",
+ "atualizado_em": "2026-12-04T10:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -773,6 +823,30 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+   "publicado": "2026-12-04T10:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro disparam e prefixado volta ao maior nível desde o anúncio de Trabuco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSkdPNFVnNXMxclE3QjZuSks1bXdwdEU5X3hUZWlCSTZ3Yng1NDhLLVFheEZOQUNWZ0UwQ0JVdHo4Z1h4WFNfNEJWcV9uSW5kVFEyUGdMVkhUY0RhdFVJYmpiTXJ5TUYxV0pDbjRSbTBpREFBbVdsSFNRYzliQ0JqTXpocGZyWDVyLUtTazFyX1rSAZYBQVVfeXFMTjVkN005VlpOdklMbnAyMndUcnNtU2l0N0gtWk1UY05yamxWb1k4OGI2LWNyVElQRkVfSTJtLTJtZWgxTElLNHJaR3hxU29VTTBKQlZZUDZtbHhRWXZXa2FnZmdqaHJuSTBWUmNFYlR2LURSZndBVG1YUWVlT3M0aF9RbHhfSTBYcTFHN1J3WGwzZVB5cFJB?oc=5",
+   "publicado": "2026-12-04T09:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Banco Central liquida mais duas instituições financeiras; uma delas esteve no centro de ataque hacker bilionário",
    "fonte": "Money Times",
@@ -915,17 +989,6 @@
    "tickers": []
   },
   {
-   "titulo": "Futuros da Nasdaq e Bolsas da Ásia têm forte queda; Europa opera em alta",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/futuros-da-nasdaq-e-bolsas-da-asia-tem-forte-queda-europa-opera-em-alta.shtml",
-   "publicado": "2026-12-04T08:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "OCDE: Brasil resistiu às instabilidades, mas Selic, inflação e dívida pesam no crescimento",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQX0FaejVodW5PWDlQZ3kxalR3eXNEaS1jTVJwLVpUaEhfNVJEejFUUUZSbE5HelhDSWVSc193Rjk0MHhKU2tqSnFUdFFGUTE5TFhSWG9NanlackFUdlJuNlM1QzZQRUFnRmIxTENfQzQ0aHU3bVlFekFwakozSFhYalN4Mm1WekVHZXppaUZ2Qm1qQlpmWUtSTFJfMWlDMG9WWVA1dG44UUlVVjloaE96bEFPV0Z4Zw?oc=5",
@@ -947,17 +1010,6 @@
     "WIN",
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
-   "publicado": "2026-12-04T07:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
