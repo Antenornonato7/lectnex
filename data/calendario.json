@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T07:50:00-03:00",
+  "atualizado_em": "2026-12-04T12:50:00-03:00",
   "eventos": [
     {
       "data": "2026-12-04",
@@ -25,7 +25,7 @@
       "importancia": 3,
       "anterior": "165 mil",
       "consenso": "90 mil",
-      "resultado": null,
+      "resultado": "−6 mil",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil",
@@ -33,7 +33,10 @@
       },
       "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o CME FedWatch mostra 92% de chance de alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); a pesquisa Reuters aponta 86 mil. Emprego forte tende a fortalecer o dólar global.",
       "tipo": "payroll",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Payroll bem abaixo do consenso costuma enfraquecer o dólar global e aliviar os juros americanos, o que tende a pesar no WDO e no DI e a favorecer o WIN."
+      }
     },
     {
       "data": "2026-12-04",
@@ -43,7 +46,7 @@
       "importancia": 2,
       "anterior": "4,1%",
       "consenso": "4,1%",
-      "resultado": null,
+      "resultado": "4,0%",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
@@ -77,14 +80,17 @@
       "importancia": 1,
       "anterior": "51,5",
       "consenso": "52,6",
-      "resultado": null,
+      "resultado": "55,7",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
       "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed. Consenso segundo a ActionForex.",
       "tipo": "umich-confianca",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "acima",
+        "reacao": "Confiança do consumidor acima do esperado tende a dar algum suporte ao dólar e às taxas americanas, com efeito costumeiramente limitado em WDO e DI."
+      }
     },
     {
       "data": "2026-12-04",
