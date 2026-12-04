@@ -1,7 +1,16 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T10:13-03:00",
+  "atualizado_em": "2026-12-04T10:15-03:00",
+  "ibov": {
+   "anterior": 170703.08,
+   "pontos": [
+    [
+     "10:00",
+     170697.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.647,
    "pontos": [
@@ -63,11 +72,11 @@
     ],
     [
      "10:10",
-     5.7017
+     5.6961
     ],
     [
-     "10:13",
-     5.6974
+     "10:15",
+     5.7042
     ]
    ]
   },
@@ -83,6 +92,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.02
    },
    {
@@ -96,6 +106,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.03
    },
    {
@@ -108,6 +119,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.03
    },
    {
@@ -120,6 +132,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.06
    },
    {
@@ -133,6 +146,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.11
    },
    {
@@ -146,7 +160,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.21
    },
    {
     "hora": "09:52",
@@ -158,6 +173,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -171,6 +187,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -183,6 +200,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -195,6 +213,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -209,6 +228,22 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:13",
+    "titulo": "Ibovespa tenta engatar alta com fiscal em foco e à espera de payroll; 5 coisas para saber antes de investir hoje (4)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE16VzhqUFBPdjlnWk9LQWt6b0NWZWVhdXlBZmd4VWU4d2E3QlJBNEM2dE92RnJscTl0cXFwWTl0dzRCR3pGY0NvM0FrU3FlTkI1Q3k3M2ZET1NlM1lHbDBFN1J5OHViejdBYXNWWldn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -816,14 +851,22 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tenta engatar alta com fiscal em foco e à espera de payroll; 5 coisas para saber antes de investir hoje (4)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE16VzhqUFBPdjlnWk9LQWt6b0NWZWVhdXlBZmd4VWU4d2E3QlJBNEM2dE92RnJscTl0cXFwWTl0dzRCR3pGY0NvM0FrU3FlTkI1Q3k3M2ZET1NlM1lHbDBFN1J5OHViejdBYXNWWldn?oc=5",
+   "publicado": "2026-12-04T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82Si11RERBNmhQMDdINmltM2dWZ2xkcS1pOVRlc2VqNmpZRTBONmZqUXRlWlZaaTcybTZBaGIzdjhBQkFBZUlUMm5pdnhvRnBJZFRTNzBzTlBfZzlxUDJoNTgxeU9qYm5HYVE0WVVB?oc=5",
-   "titulo": "Ibovespa tem leve queda com novo pacote fiscal no radar; 5 coisas para saber antes de investir hoje (3)",
-   "em": "2026-12-03T13:15:44+00:00"
-  },
   {
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/surpresas-na-inflacao-afastam-expectativas-da-meta-e-prolongam-pressao-sobre-os-precos-diz-itau.shtml",
    "titulo": "Surpresas na inflação afastam expectativas da meta e prolongam pressão sobre os preços, diz Itaú",
@@ -860,7 +903,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T10:13-03:00",
+ "atualizado_em": "2026-12-04T10:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -875,6 +918,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa tenta engatar alta com fiscal em foco e à espera de payroll; 5 coisas para saber antes de investir hoje (4)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE16VzhqUFBPdjlnWk9LQWt6b0NWZWVhdXlBZmd4VWU4d2E3QlJBNEM2dE92RnJscTl0cXFwWTl0dzRCR3pGY0NvM0FrU3FlTkI1Q3k3M2ZET1NlM1lHbDBFN1J5OHViejdBYXNWWldn?oc=5",
+   "publicado": "2026-12-04T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trump says he received phone call from Warsh ahead of Fed meeting",
    "fonte": "CNBC",
@@ -1026,17 +1082,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Índia realiza maior aumento dos juros em quatro anos após inflação superar 6%",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/12/01/6570-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468092",
-   "publicado": "2026-12-04T08:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
