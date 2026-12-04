@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T18:08-03:00",
+  "atualizado_em": "2026-12-04T18:38-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     170361.0
+     170284.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.7064
+     5.7054
     ],
     [
-     "18:08",
-     5.706
+     "18:10",
+     5.7044
+    ],
+    [
+     "18:15",
+     5.702
+    ],
+    [
+     "18:20",
+     5.704
+    ],
+    [
+     "18:25",
+     5.7035
     ]
    ]
   },
@@ -1378,7 +1390,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.05
    },
    {
     "hora": "17:42",
@@ -1391,7 +1403,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": -0.04
    },
    {
     "hora": "17:51",
@@ -1405,7 +1417,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.02
    },
    {
     "hora": "17:56",
@@ -1419,22 +1431,11 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.02
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Dow Jones hoje: Nasdaq lidera queda dos futuros de NY após relatos sobre a OpenAI",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdDZiV25LUU9URDBJSGM1NkRtOFNaNk1pemotdHJPVXFMSzAwWjBrQUNnSHZRWDV6OElRbEtOMDBEcEx0bmpmbEk3aFNWZ1dEM2Q0bTRZdUdmUXB0VDA2eElXeThHczRPdWVibmFZdFRVa0ZtcC1SWmx4RzkwUHFDSXZBaTBiSEgyNTRJRXYxeGxvSVIxUERvZ2FVS0JVUlhyVXJwTjRDWXBDcjdXMHI0Sk9yZW1kSTlXWGY1MU5wdFd0Z1pmOXRsVFN6anhkT3BRRnRTaklB0gHbAUFVX3lxTE5SNF9Cb3ZRcGlLZVEtN1JoME8ySEdoMW9HQzZ3UzhIaXhScnRSc1BDVl9BWGFVNGpwNkpsQ05FMWZYUVg4VEliLUxVZlpvVWlTR1JhTnE1OG5wWXJNa3FxbkpFb2FWNlpNaGJFYlZ3OG9xcDVabTkzbGZQQk1LdkdvbGFVVU9kelE0ang1ZG1PNmNwYUVMMGQ0SFdGUzNTek9WcmNFeTYxem1XdnVlS2lua2lZNWNndFBXWEJEbEVLRTVaaTJhT1dhckhxQjQ2YXNfY2ZzSkRVU1pJQQ?oc=5",
-   "publicado": "2026-12-04T04:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Dow Jones hoje: Nasdaq lidera queda dos futuros de NY após relatos sobre a OpenAI",
    "fonte": "Estadão",
@@ -2374,6 +2375,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LSXN3ZUtLV3dKMXp3aHlwbzdCOFpLeXJwRUtxRGUwcUpJNldGRFVsTjNZN1MyT1U1eUJURVg5WjlJaTlOQXJLTTk5SlFZbEQ5NEhFOHlTQVZrX1VrQTVkSzZn?oc=5",
+   "publicado": "2026-12-04T18:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2403,7 +2416,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T18:08-03:00",
+ "atualizado_em": "2026-12-04T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2418,6 +2431,42 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LSXN3ZUtLV3dKMXp3aHlwbzdCOFpLeXJwRUtxRGUwcUpJNldGRFVsTjNZN1MyT1U1eUJURVg5WjlJaTlOQXJLTTk5SlFZbEQ5NEhFOHlTQVZrX1VrQTVkSzZn?oc=5",
+   "publicado": "2026-12-04T18:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem 4ª queda seguida com receio fiscal e piora em NY; dólar sobe e fecha semana a R$ 5,70",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVHSAeMBQVVfeXFMTnk1c1hTMGRja05uRGluVjRsWVZzXzdsRndlS1lSb3duOEhEd0tfVnJKSWlDVzJqQV9pNDBkaFhhYkRIbjRmRllJZTBES0kzQXdyU0Q4NHp6YzNlRHpBbjFDNWU3T3FuTXNLYW9lUlFWMTBadXF3aEFjS3VUbUw1S3dPa253XzZKVm1sVWpQYTFqdGFMNGQzUGg4VWZTT1RiUE02ZlNBWlRyZDByT2JaQUtQaHkwOU9VQnZiWDZ4YmVIN1VJY1NtQm1xandpcC13NHh0OHJKNlFlVWFkTHdsNE93VVU?oc=5",
+   "publicado": "2026-12-04T18:26-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "10-year Treasury yield slides after unexpected November decline in jobs",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-04T18:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ajuste fiscal crível no Brasil pode fazer dólar cair a R$ 5,45, aponta Goldman Sachs",
    "fonte": "InfoMoney",
@@ -2465,17 +2514,6 @@
    "tickers": []
   },
   {
-   "titulo": "10-year Treasury yield slides after unexpected November decline in jobs",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-04T17:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar fecha semana em alta de 3,5% com mercado à espera de ajuste fiscal",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ0hKSVE1RmxjVkk2SWM2aV83QVRiQ090ODRxRDIwQ0hVYWIyakJNNU1pZi1saVhmTWVYbFJxVEVpM2I5OFAzdWx0SmM2bFg4R290V3ZUQzdvVVdscWplVzU0NGNJTW8tbG54MGdLQUFNRENZRnZQc2xZd1R3V2tvYVhOMlFpSUpvMWFLQ0plNF9TX0dWYnZNeXBucnlZRHlMMVhscw?oc=5",
@@ -2511,19 +2549,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje (4/12) tenta evitar 4ª queda seguida, com payroll dos EUA e risco fiscal no radar",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGxscHdZaklFSS1nOVo1S3RnNjZxOVRuRERCSkx6bDJQUEhZdnZLUFhsQUpqMlIzUUdBVU56VTR0RUFEVHh3WTZFS2hpVm12Q3BOSnBtcm9UNDdOdm9BVTFvUlFiT2ZxSnhWWklWUWpXUDBLeDAzOFZSTlNMbTBjdFVXcS1ENzFqZzhwLUlFdHhyU3Z2T0o2OElOeWJBVWdfUUZvOW1JZk9CT1A3NFU5LTFQbUUxaWgyc05FelFucnIwdG1LZUpwVWF5Q1FyYWtyanZoMzNiZUxKcTBmcVE?oc=5",
-   "publicado": "2026-12-04T17:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ouro fecha em alta após payroll pressionar dólar e Treasuries",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV19WRnB3M0hRR3hPZGVmdzNQQXdVNnh1OTRDOUZIMVdCeG5mSlZBbVd0SDFFWTRqaTJlZVY3MzFFRFVRQnZLX0hqaVNUbGJXeDRHZEY5ZEp1NkxMUEZBOXdHSjdzUlhEVExYR09UWlptcnNxbXo3QWxodEJKMl9TZDNfTk10c3RCeDFONEJvZEx0MTNwQ040ZGtSRUtSYm1vOUNwZTNTSjEzaW16eUVwbjk5QV95TER2ZHIzSXladk1Oc2tKWEN2VmZ0Xzk?oc=5",
@@ -2543,17 +2568,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Alívio do dólar pode esbarrar em Lula; banco alemão coloca à prova otimismo com Trabuco",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeS10dDBndnQyVTNjOWlHRjdTVXZrTU9iTV91cDdLc255Ny1uTE1uT3ZSMkg4ME1JMHlMMmd5MW1oUjBhYU80WWZ4UElXbzIwb2JDLWRrYVduMkE3MXBQaFJqUUVGNkYtYzNDNUIyTXdmcHlnNWo4OVoteWRJTWJYS1JZamZEenR1UlhldU1qeno2dTE5MWN0M2QxX1RQaG8xTl9OdXMxN013Q0lvcnhadmpfd0hiNkt1YnN4V3ZWNFd2ODAyVWx3Umh0OFoxSzdOcC1yMzcxLWRPa1d5MUp3bEtxeDhtYTRu?oc=5",
-   "publicado": "2026-12-04T16:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
