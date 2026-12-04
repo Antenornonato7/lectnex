@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-04",
-  "atualizado_em": "2026-12-04T17:10-03:00",
+  "atualizado_em": "2026-12-04T17:13-03:00",
   "ibov": {
    "anterior": 170703.08,
    "pontos": [
@@ -336,6 +336,10 @@
     [
      "16:50",
      170664.0
+    ],
+    [
+     "16:55",
+     170512.0
     ]
    ]
   },
@@ -736,7 +740,11 @@
     ],
     [
      "17:10",
-     5.708
+     5.707
+    ],
+    [
+     "17:13",
+     5.707
     ]
    ]
   },
@@ -1237,6 +1245,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:08",
+    "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2148,6 +2170,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+   "publicado": "2026-12-04T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2177,7 +2211,7 @@
    "em": "2026-12-04T13:00:44+00:00"
   }
  ],
- "atualizado_em": "2026-12-04T17:10-03:00",
+ "atualizado_em": "2026-12-04T17:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2188,9 +2222,34 @@
   "Exame",
   "Folha",
   "InfoMoney",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Warren Buffett said buying his home was one of his best investments—but not because of how much money it made him",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/04/warren-buffet-rent-buy-home.html",
+   "publicado": "2026-12-04T17:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha a R$ 5,70 com pacote fiscal no radar; moeda salta 3% na semana",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE51RThfWEZVV0t1ak5TYjdMNWRYX1pHUDRUYU4tbmxqUkdBRThtbmY2YVBmZVV4RjFHUWtUU0xxQjRjSHhQRzczUXU3QmpZZHFYOUs3akxzcUdpV20wbFE?oc=5",
+   "publicado": "2026-12-04T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
    "fonte": "CNBC",
