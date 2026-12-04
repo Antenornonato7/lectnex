@@ -1,66 +1,6 @@
 {
-  "atualizado_em": "2026-12-03T12:45:00-03:00",
+  "atualizado_em": "2026-12-04T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-03",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "Produção industrial (out, IBGE)",
-      "importancia": 2,
-      "anterior": "−0,8% no mês (set)",
-      "consenso": "+0,5% no mês",
-      "resultado": "−0,2% no mês (out)",
-      "impacto": {
-        "di": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Projeção do Bradesco (+0,5% no mês, com ajuste), segundo a Gazeta Mercantil; setembro teve queda de 0,8%. Termômetro da atividade no 4º trimestre, depois do PIB negativo do 3º.",
-      "tipo": "producao-industrial",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Atividade mais fraca que o esperado costuma reforçar apostas de cortes de juros, pressionando as taxas de DI para baixo; no WIN o efeito tende a ser misto (juros menores x economia fraca)."
-      }
-    },
-    {
-      "data": "2026-12-03",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Pedidos de seguro-desemprego (semanal)",
-      "importancia": 1,
-      "anterior": "189 mil",
-      "consenso": "193 mil",
-      "resultado": "181 mil",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Leitura semanal do mercado de trabalho americano na véspera do payroll. Anterior e consenso segundo a TD Economics.",
-      "tipo": "seguro-desemprego",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Menos pedidos que o esperado indicam mercado de trabalho americano firme, o que costuma sustentar os juros dos Treasuries e o dólar global, pressionando WDO e DI para cima."
-      }
-    },
-    {
-      "data": "2026-12-03",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "ISM de serviços (nov)",
-      "importancia": 2,
-      "anterior": "54,5",
-      "consenso": "54,5",
-      "resultado": "55,8",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Serviços são a maior parte da economia americana; dado forte reforça juros altos nos EUA. Consenso segundo a TD Economics.",
-      "tipo": "ism-servicos",
-      "surpresa": {
-        "direcao": "acima",
-        "reacao": "Serviços mais fortes que o esperado nos EUA costumam elevar os juros americanos e fortalecer o dólar global, com pressão de alta em WDO e DI e de baixa no WIN."
-      }
-    },
     {
       "data": "2026-12-04",
       "hora": "07h",
@@ -91,7 +31,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o mercado precifica quase toda uma alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); emprego forte tende a fortalecer o dólar global.",
+      "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o CME FedWatch mostra 92% de chance de alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); a pesquisa Reuters aponta 86 mil. Emprego forte tende a fortalecer o dólar global.",
       "tipo": "payroll",
       "surpresa": null
     },
@@ -163,6 +103,24 @@
       "surpresa": null
     },
     {
+      "data": "2026-12-04",
+      "hora": "A definir",
+      "pais": "BR",
+      "evento": "Apresentação do novo pacote fiscal (PEC e projeto de lei)",
+      "importancia": 3,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Lula, Alcolumbre e Motta acertaram o anúncio para esta sexta, segundo o Broadcast; valor e horário não divulgados. Tamanho e credibilidade das medidas mexem no prêmio do DI longo e no câmbio.",
+      "tipo": "pacote-fiscal",
+      "surpresa": null
+    },
+    {
       "data": "2026-12-07",
       "hora": "08h25",
       "pais": "BR",
@@ -208,7 +166,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Mercado precifica perto de 95% de chance de alta de 0,25 p.p. (CME FedWatch e mercados de previsão); entrevista de Powell às 16h30. Projeções (dot plot) saem junto.",
+      "nota": "CME FedWatch mostra 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); entrevista do presidente do Fed às 16h30. Projeções (dot plot) saem junto.",
       "tipo": "fomc",
       "surpresa": null
     },
@@ -219,6 +177,59 @@
       "evento": "Decisão do Copom (última de 2026)",
       "importancia": 3,
       "anterior": "13,75%",
+      "consenso": "Manutenção em 13,75%",
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75%; o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, e a manutenção é o consenso.",
+      "tipo": "copom",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-10",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Inflação ao consumidor — CPI (nov, BLS)",
+      "importancia": 3,
+      "anterior": "+0,4% no mês (núcleo: +0,3%)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Sai no dia seguinte à decisão do Fed. Em outubro não houve taxa anual (sem coleta em out/2025, por causa da paralisação do governo americano).",
+      "tipo": "cpi-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-10",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Pedidos de seguro-desemprego (semanal)",
+      "importancia": 1,
+      "anterior": "181 mil",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Leitura semanal do mercado de trabalho americano.",
+      "tipo": "seguro-desemprego",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-11",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "IPCA de novembro (IBGE)",
+      "importancia": 3,
+      "anterior": "+0,14% no mês (4,63% em 12 meses)",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -226,8 +237,8 @@
         "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75% e encerrou o ciclo de cortes; analistas veem nova manutenção como o cenário mais provável.",
-      "tipo": "copom",
+      "nota": "Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
+      "tipo": "ipca",
       "surpresa": null
     }
   ]
