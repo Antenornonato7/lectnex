@@ -58,7 +58,8 @@
         return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">
             <div class="pc-k"><div class="muted small">Melhor posição</div><div class="num" style="font-size:16px;font-weight:700"><span class="mono">${ctx.esc(m.c)}</span> <span class="${cor(m.v)}">${pc(m.v)}</span></div></div>
             <div class="pc-k"><div class="muted small">Pior posição</div><div class="num" style="font-size:16px;font-weight:700"><span class="mono">${ctx.esc(p.c)}</span> <span class="${cor(p.v)}">${pc(p.v)}</span></div></div>
-            <div class="pc-k"><div class="muted small">Posições no lucro</div><div class="num" style="font-size:16px;font-weight:700">${lucro} de ${L.length}</div><div class="rb-bar" style="margin-top:4px"><i style="width:${(lucro / L.length * 100).toFixed(0)}%;background:var(--pos)"></i></div></div>
+            <div class="pc-k"><div class="muted small">Posições no lucro</div><div class="num" style="font-size:16px;font-weight:700">${lucro} de ${L.length}</div><div class="rb-bar" style="margin-top:4px"><i style="width:${(lucro / L.length * 100).toFixed(0)}%;background:var(--pos)"></i></div><div class="small muted" style="margin-top:3px">${lucro} no lucro · ${L.length - lucro} no prejuízo</div></div>
+            ${(() => { const op = oportunidades(ctx); return `<div class="pc-k"><div class="muted small">Oportunidades de compra</div><div class="num" style="font-size:16px;font-weight:700">${op.length} ativo(s)</div><div class="small" style="margin-top:3px">${op.length ? op.slice(0, 4).map(l => `<a class="mono" href="#/ativo?id=${l.a.id}">${ctx.esc(l.a.codigo)}</a>`).join(' · ') : '<a href="#/ativos">Configurar % ideal</a>'}</div></div>`; })()}
         </div>`;
     }
 
@@ -254,9 +255,9 @@
 
 
     /* ---------- Resumo no formato de plataforma: 4 cartões, evolução + alocação, ativos agrupados por classe ---------- */
-    const GRUPOS = [['br', 'Ações e ETFs Brasil', ['acao', 'etf', 'bdr'], '#00756C'], ['fii', 'FIIs', ['fii'], '#2E90FA'], ['us', 'Exterior', ['acao_us', 'etf_us', 'reit'], '#7A5AF8'],
-        ['rf', 'Renda fixa', ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf'], '#F39200'], ['prev', 'Previdência', ['previdencia'], '#0C1A2A'],
-        ['cripto', 'Cripto', ['cripto'], '#DC6803'], ['outro', 'Caixa e outros', ['caixa', 'outro'], '#98A2B3']];
+    const GRUPOS = [['br', 'Ações e ETFs Brasil', ['acao', 'etf', 'bdr'], '#37A2DA'], ['us', 'Exterior', ['acao_us', 'etf_us', 'reit'], '#32C5E9'], ['fii', 'FIIs', ['fii'], '#67E0E3'],
+        ['cripto', 'Cripto', ['cripto'], '#9FE6B8'], ['rf', 'Renda fixa', ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf'], '#FFDB5C'], ['prev', 'Previdência', ['previdencia'], '#FF9F7F'],
+        ['outro', 'Caixa e outros', ['caixa', 'outro'], '#E7BCF3']];
     const grupoDe = classe => GRUPOS.find(g => g[2].includes(classe)) || GRUPOS[GRUPOS.length - 1];
     function donut(fatias, tam = 168) {
         const tot = fatias.reduce((x, f) => x + f.v, 0) || 1, r = tam / 2 - 14, c = 2 * Math.PI * r; let ac = 0;
@@ -283,48 +284,62 @@
                 <div class="rs-don">${donut(porG)}<div class="rs-leg">${porG.map(g => `<div><i style="background:${g.cor}"></i><span>${esc(g.nome)}</span><b class="num">${(g.v / tot * 100).toFixed(1).replace('.', ',')}%</b></div>`).join('')}</div></div></div>
         </div>`;
     }
-    async function montarResumoEvo(ctx) {
-        const box = ctx.$('rs-evo'); if (!box) return;
+    async function montarResumoEvo(ctx, opt = {}) {
+        const bid = opt.box || 'rs-evo', box = ctx.$(bid); if (!box) return;
         let S; try { S = await serie(ctx); } catch (_) { box.innerHTML = '<p class="small muted">Histórico indisponível agora.</p>'; return; }
-        if (!ctx.$('rs-evo')) return;
-        const sm = (S.sm || []).slice(-12); if (!sm.length) { box.innerHTML = '<p class="small muted">Aparece com o histórico de movimentações.</p>'; return; }
+        if (!ctx.$(bid)) return;
+        const n = opt.n == null ? 12 : opt.n, sm = n ? (S.sm || []).slice(-n) : (S.sm || []).slice(); if (!sm.length) { box.innerHTML = '<p class="small muted">Aparece com o histórico de movimentações.</p>'; return; }
         const all = S.sm, u = all.slice(-12), r12 = acumula(u, x => x.r), rt = acumula(all, x => x.r), c12 = acumula(u, x => S.H.cdi[x.mes]);
         const set = (id, v) => { const e = ctx.$(id); if (e) { e.textContent = pc(v); e.className = 'rs-v ' + cor(v); } };
-        set('rs-r12', r12); set('rs-rt', rt); const rc = ctx.$('rs-rcdi'); if (rc && c12 > 0) rc.textContent = `${(r12 / c12 * 100).toFixed(0)}% do CDI em 12 meses (CDI ${pc(c12)})`;
-        const W = 640, H = 210, pad = 46, bw = (W - pad - 6) / sm.length, mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
+        if (bid === 'rs-evo') set('rs-r12', r12), set('rs-rt', rt); const rc = bid === 'rs-evo' && ctx.$('rs-rcdi'); if (rc && c12 > 0) rc.textContent = `${(r12 / c12 * 100).toFixed(0)}% do CDI em 12 meses (CDI ${pc(c12)})`;
+        const W = Math.max(480, Math.min(1200, box.clientWidth || 640)), H = W > 800 ? 260 : 210, pad = 46, bw = (W - pad - 6) / sm.length, mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
         const Y = v => 8 + (H - 30) * (1 - v / mx), fmtK = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : Math.round(v);
         const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
         box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Valor aplicado e ganho de capital por mês">
             ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">R$ ${fmtK(mx * f)}</text>`).join('')}
             ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = pad + i * bw + bw * .18, w = bw * .64;
                 return `<g><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
-                <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--gold)"/>
-                ${g > 0 ? `<rect x="${x0.toFixed(1)}" y="${Y(ap + g).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(ap) - Y(ap + g)).toFixed(1)}" rx="2" style="fill:var(--gold2);opacity:.45"/>` : ''}
-                <text x="${(x0 + w / 2).toFixed(1)}" y="${H - 6}" font-size="12" text-anchor="middle" style="fill:var(--faint)">${MS[+x.mes.slice(5) - 1]}</text></g>`; }).join('')}
-        </svg><div class="small" style="display:flex;gap:16px;margin-top:4px"><span><i class="rs-sw" style="background:var(--gold)"></i>Valor aplicado</span><span><i class="rs-sw" style="background:var(--gold2);opacity:.45"></i>Ganho de capital</span></div>`;
+                <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--evo1,var(--gold))"/>
+                ${g > 0 ? `<rect x="${x0.toFixed(1)}" y="${Y(ap + g).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(ap) - Y(ap + g)).toFixed(1)}" rx="2" style="fill:var(--evo2,var(--gold2));opacity:var(--evo2o,.45)"/>` : ''}
+                ${i % Math.ceil(sm.length / 13) === 0 ? `<text x="${(x0 + w / 2).toFixed(1)}" y="${H - 6}" font-size="12" text-anchor="middle" style="fill:var(--faint)">${MS[+x.mes.slice(5) - 1]}${sm.length > 13 ? '/' + x.mes.slice(2, 4) : ''}</text>` : ''}</g>`; }).join('')}
+        </svg><div class="small" style="display:flex;gap:16px;margin-top:4px"><span><i class="rs-sw" style="background:var(--evo1,var(--gold))"></i>Valor aplicado</span><span><i class="rs-sw" style="background:var(--evo2,var(--gold2));opacity:var(--evo2o,.45)"></i>Ganho de capital</span></div>`;
     }
     /* ativos agrupados por classe, com cabeçalho do grupo (ativos, valor, rentabilidade, % na carteira / % ideal) */
+    /* comprar? = abaixo do % ideal e com nota ≥ 5 (quando há nota) */
+    function compra(ctx, l, tot) {
+        const id = Number((ctx.PREFS.alvoAtivo || {})[l.a.id]) || 0, nota = (ctx.PREFS.nota || {})[l.a.id];
+        if (!id) return null; if (nota != null && nota !== '' && Number(nota) < 5) return false;
+        return l.val < tot * id / 100 * 0.995;
+    }
+    function oportunidades(ctx) { const r = ctx.resumoPat(), tot = r.mercado || 1; return r.linhas.filter(l => compra(ctx, l, tot) === true); }
     function gruposHTML(ctx, linhas, completo) {
-        const r = ctx.resumoPat(), tot = r.mercado || 1, alvo = ctx.PREFS.alvo || {}, { brl, esc, num } = ctx;
-        const aberto = ctx.cache.gruposAbertos || {};
+        const r = ctx.resumoPat(), tot = r.mercado || 1, alvo = ctx.PREFS.alvo || {}, { brl, esc, num } = ctx, NOTA = ctx.PREFS.nota || {};
+        const aberto = ctx.cache.gruposAbertos || {}, vd = l => ctx.varDia ? ctx.varDia(l.a) : null;
         return GRUPOS.map(g => {
             const L = linhas.filter(l => g[2].includes(l.a.classe)); if (!L.length) return '';
             const v = L.reduce((x, l) => x + l.val, 0), c = L.reduce((x, l) => x + l.cst, 0), rent = c ? v / c - 1 : 0, ideal = Number(alvo[g[0]]) || 0, fechado = aberto[g[0]] === false;
+            const comV = L.filter(l => vd(l) != null), pv = comV.reduce((x, l) => x + l.val, 0), vdG = pv ? comV.reduce((x, l) => x + vd(l) * l.val, 0) / pv : null;
             return `<div class="panel gr-cls" style="margin-top:12px;padding:0;overflow:hidden">
                 <button type="button" class="gr-h" data-gr="${g[0]}" aria-expanded="${!fechado}"><span class="gr-t"><i style="background:${g[3]}"></i>${esc(g[1])}</span>
-                    <span class="gr-m"><span><small>Ativos</small>${L.length}</span><span><small>Valor total</small><b class="pv">${brl(v)}</b></span><span><small>Rentabilidade</small><b class="${cor(rent)}">${pc(rent)}</b></span><span><small>% na carteira</small>${(v / tot * 100).toFixed(0)}%${ideal ? ` / ${ideal}%` : ''}</span></span><span class="gr-x">${fechado ? '▸' : '▾'}</span></button>
-                ${fechado ? '' : `<div style="overflow-x:auto"><table class="gr-tb"><thead><tr><th>Ativo</th><th class="r">Quant.</th><th class="r">Preço médio</th><th class="r">Preço atual</th><th class="r">Rentabilidade</th><th class="r">Saldo</th><th class="r">% carteira</th>${completo ? '<th class="r">% no grupo</th><th class="r" title="Quanto você quer deste ativo, em % da carteira toda">% ideal</th><th class="r">Ajuste</th>' : ''}</tr></thead><tbody>
-                ${L.sort((a, b) => b.val - a.val).map(l => { const rr = l.cst ? l.val / l.cst - 1 : null, temP = l.pr != null || l.inf != null;
+                    <span class="gr-m"><span><small>Ativos</small>${L.length}</span><span><small>Valor total</small><b class="pv">${brl(v)}</b></span>${vdG != null ? `<span><small>Variação hoje</small><b class="${cor(vdG / 100)}">${pc(vdG / 100)}</b></span>` : ''}<span><small>Rentabilidade</small><b class="${cor(rent)}">${pc(rent)}</b></span><span><small>% na carteira</small>${(v / tot * 100).toFixed(0)}%${ideal ? ` / ${ideal}%` : ''}</span></span><span class="gr-x">${fechado ? '▸' : '▾'}</span></button>
+                ${fechado ? '' : `<div style="overflow-x:auto"><table class="gr-tb"><thead><tr><th>Ativo</th><th class="r">Quant.</th><th class="r">Preço médio</th><th class="r">Preço atual</th><th class="r" title="Variação do preço hoje">Variação</th><th class="r">Rentabilidade</th><th class="r">Saldo</th>${completo ? '<th class="r" title="Sua nota para o ativo, de 0 a 10">Nota</th>' : ''}<th class="r">% carteira</th>${completo ? '<th class="r">% no grupo</th><th class="r" title="Quanto você quer deste ativo, em % da carteira toda">% ideal</th><th class="r">Ajuste</th>' : ''}<th class="r" title="Sim quando está abaixo do % ideal (e a nota, se houver, é 5 ou mais)">Comprar?</th></tr></thead><tbody>
+                ${L.sort((a, b) => b.val - a.val).map(l => { const rr = l.cst ? l.val / l.cst - 1 : null, temP = l.pr != null || l.inf != null, d = vd(l), cp = compra(ctx, l, tot), nt = NOTA[l.a.id];
                     return `<tr><td><a href="#/ativo?id=${l.a.id}" class="mono" style="font-weight:700">${esc(l.a.codigo)}</a>${l.a.nome && completo ? `<div class="small muted" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.a.nome)}</div>` : ''}</td>
                     <td class="r num pv">${num(l.p.qtd, l.p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${brl(l.p.pm * (l.cst && l.p.custo ? l.cst / l.p.custo : 1))}</td><td class="r num">${l.pr != null ? brl(l.pr) : `<span class="muted small">${l.inf != null ? 'valor informado' : 'sem cotação'}</span><div><a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(l.a.codigo)}">Atualizar valor</a></div>`}</td>
-                    <td class="r num">${temP && rr != null ? `<span class="chip-r ${cor(rr)}">${pc(rr)}</span>` : '—'}</td><td class="r num pv">${brl(l.val)}</td><td class="r num">${(l.val / tot * 100).toFixed(2).replace('.', ',')}%</td>${completo ? (() => { const id = Number((ctx.PREFS.alvoAtivo || {})[l.a.id]) || 0, dif = id ? tot * id / 100 - l.val : 0;
+                    <td class="r num">${d != null ? `<span class="chip-r ${cor(d / 100)}">${pc(d / 100)}</span>` : '<span class="muted">—</span>'}</td>
+                    <td class="r num">${temP && rr != null ? `<span class="chip-r ${cor(rr)}">${pc(rr)}</span>` : '—'}</td><td class="r num pv">${brl(l.val)}</td>
+                    ${completo ? `<td class="r"><select class="nt-in" data-nota="${l.a.id}" aria-label="Nota de ${esc(l.a.codigo)}"><option value="">—</option>${[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(n => `<option ${String(nt) === String(n) ? 'selected' : ''}>${n}</option>`).join('')}</select></td>` : ''}
+                    <td class="r num">${(l.val / tot * 100).toFixed(2).replace('.', ',')}%</td>${completo ? (() => { const id = Number((ctx.PREFS.alvoAtivo || {})[l.a.id]) || 0, dif = id ? tot * id / 100 - l.val : 0;
                         return `<td class="r num">${(l.val / v * 100).toFixed(1).replace('.', ',')}%</td><td class="r"><input class="al-in" data-al="${l.a.id}" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${id || ''}" placeholder="—" aria-label="% ideal de ${esc(l.a.codigo)}"></td>
-                        <td class="r num small">${id ? (Math.abs(dif) < tot * 0.002 ? '<span class="muted">no alvo</span>' : dif > 0 ? `<span class="gold">faltam ${brl(dif)}</span>` : `<span class="neg">acima ${brl(-dif)}</span>`) : '<span class="muted">—</span>'}</td>`; })() : ''}</tr>`; }).join('')}
+                        <td class="r num small">${id ? (Math.abs(dif) < tot * 0.002 ? '<span class="muted">no alvo</span>' : dif > 0 ? `<span class="gold">faltam ${brl(dif)}</span>` : `<span class="neg">acima ${brl(-dif)}</span>`) : '<span class="muted">—</span>'}</td>`; })() : ''}
+                    <td class="r">${cp == null ? '<span class="muted small" title="Defina o % ideal em Posições → Tabela completa">—</span>' : `<span class="cp ${cp ? 'sim' : 'nao'}">${cp ? 'Sim' : 'Não'}</span>`}</td></tr>`; }).join('')}
                 </tbody></table></div>`}
             </div>`;
         }).join('');
     }
     function ligarGrupos(ctx) {
+        document.querySelectorAll('[data-nota]').forEach(sel => sel.addEventListener('change', () => { const N = Object.assign({}, ctx.PREFS.nota || {});
+            if (sel.value === '') delete N[sel.dataset.nota]; else N[sel.dataset.nota] = Number(sel.value); ctx.PREFS.nota = N; ctx.salvarPrefs(); ctx.render(); }));
         document.querySelectorAll('[data-al]').forEach(inp => inp.addEventListener('change', () => { const A = Object.assign({}, ctx.PREFS.alvoAtivo || {}), v = Number(inp.value);
             if (v > 0) A[inp.dataset.al] = Math.min(100, v); else delete A[inp.dataset.al]; ctx.PREFS.alvoAtivo = A; ctx.salvarPrefs(); ctx.render(); }));
         document.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { const A = Object.assign({}, ctx.cache.gruposAbertos || {}); A[b.dataset.gr] = A[b.dataset.gr] === false; ctx.cache.gruposAbertos = A; ctx.render(); });
@@ -386,5 +401,97 @@
             </svg><div class="small" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px"><span><i class="rs-sw" style="background:var(--gold)"></i>Preço no fim do mês</span>${pm ? '<span><i class="rs-sw" style="background:var(--laranja,#F39200)"></i>Seu preço médio</span>' : ''}<span><i class="rs-sw" style="background:var(--pos);border-radius:50%"></i>Compra</span><span><i class="rs-sw" style="background:var(--neg);border-radius:50%"></i>Venda</span></div>`;
         }
     });
-    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos };
+
+
+    /* ---------- Patrimônio: evolução por período + consolidação (tipo, ativos, exterior) com posição ideal ---------- */
+    function barras(ctx, itens, tot, comIdeal) {
+        comIdeal = comIdeal && itens.some(i => i.ideal);
+        const mx = Math.max(...itens.map(i => Math.max(i.v / tot * 100, comIdeal && i.ideal ? i.ideal : 0)), 1);
+        return `<div class="cs-bars">${itens.map(i => { const p = i.v / tot * 100, dif = i.ideal ? i.ideal - p : null;
+            return `<div class="cs-b"><span class="cs-n">${i.href ? `<a href="${i.href}" class="mono">${ctx.esc(i.nome)}</a>` : ctx.esc(i.nome)}</span><span class="cs-v num pv">${ctx.brl(i.v)}</span><span class="cs-p num">${p.toFixed(2).replace('.', ',')}%</span>
+                <span class="cs-t"><i style="width:${(p / mx * 100).toFixed(1)}%;background:${i.cor}"></i>${comIdeal && i.ideal ? `<em style="left:${(i.ideal / mx * 100).toFixed(1)}%" title="ideal ${i.ideal}%"></em>` : ''}</span>
+                ${comIdeal ? `<span class="cs-i small">${i.ideal ? `ideal ${String(i.ideal).replace('.', ',')}% · <b class="${Math.abs(dif) < 0.5 ? 'muted' : dif > 0 ? 'gold' : 'neg'}">${Math.abs(dif) < 0.5 ? 'no alvo' : dif > 0 ? 'comprar ' + ctx.brl(tot * dif / 100) : 'acima ' + ctx.brl(-tot * dif / 100)}</b>` : '<span class="muted">sem ideal</span>'}</span>` : ''}</div>`; }).join('')}</div>`;
+    }
+    const PAL = ['#37A2DA', '#32C5E9', '#67E0E3', '#9FE6B8', '#FFDB5C', '#FF9F7F', '#FB7293', '#E062AE', '#E690D1', '#E7BCF3', '#9D96F5', '#8378EA', '#96BFFF'];
+    MODS.push({
+        id: 'consolidacao',
+        html(ctx) {
+            if (!ctx.DB.movs.length) return cab('Patrimônio') + '<div class="empty">Aparece quando houver movimentações lançadas.</div>';
+            const r = ctx.resumoPat(), tot = r.mercado || 1, vis = ctx.cache.csVis || 'tipo', ide = !!ctx.cache.csIdeal, per = ctx.cache.csPer == null ? 12 : ctx.cache.csPer;
+            const alvo = ctx.PREFS.alvo || {}, AA = ctx.PREFS.alvoAtivo || {};
+            const porG = GRUPOS.map(g => ({ g, nome: g[1], cor: g[3], ideal: Number(alvo[g[0]]) || 0, L: r.linhas.filter(l => g[2].includes(l.a.classe)) })).map(x => Object.assign(x, { v: x.L.reduce((a, l) => a + l.val, 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+            let itens;
+            if (vis === 'tipo') itens = porG;
+            else if (vis === 'ativos') itens = r.linhas.map((l, i) => ({ nome: l.a.codigo, v: l.val, cor: grupoDe(l.a.classe)[3], ideal: Number(AA[l.a.id]) || 0, href: `#/ativo?id=${l.a.id}` }));
+            else { const ex = r.linhas.filter(l => EXT.includes(l.a.classe) || l.a.moeda === 'USD').reduce((a, l) => a + l.val, 0); itens = [{ nome: 'Brasil', v: tot - ex, cor: '#37A2DA' }, { nome: 'Exterior (dólar)', v: ex, cor: '#FFDB5C' }].filter(x => x.v > 0); }
+            const seg = (k, v, t, at) => `<button type="button" data-${k}="${v}" class="${at ? 'on' : ''}">${t}</button>`;
+            const top = itens.slice(0, 12);
+            return `${cab('Patrimônio', 'Como o dinheiro está distribuído hoje e como cresceu. Ative a posição ideal para ver quanto falta em cada parte.')}
+            <div class="panel"><div class="rs-ph"><h2>Evolução do patrimônio</h2><div class="seg">${seg('cs-per', 12, '12 meses', per === 12)}${seg('cs-per', 24, '24 meses', per === 24)}${seg('cs-per', 0, 'Tudo', per === 0)}</div></div><div id="cs-evo"><div class="lx-skel" style="height:200px"></div></div></div>
+            <h2 style="margin:20px 0 10px">Consolidação do patrimônio</h2>
+            <div class="panel"><div class="rs-ph" style="flex-wrap:wrap;gap:10px"><div class="seg">${seg('cs-vis', 'tipo', 'Tipo de ativos', vis === 'tipo')}${seg('cs-vis', 'ativos', 'Ativos', vis === 'ativos')}${seg('cs-vis', 'ext', 'Exposição ao exterior', vis === 'ext')}</div>
+                <label class="cs-tg small"><input type="checkbox" id="cs-ideal" ${ide ? 'checked' : ''}> Exibir posição ideal</label></div>
+                <div class="cs-wrap">${donut(top.map((i, k) => ({ nome: i.nome, v: i.v, cor: vis === 'ativos' ? PAL[k % PAL.length] : i.cor })), 190)}${barras(ctx, vis === 'ativos' ? itens.map((i, k) => Object.assign({}, i, { cor: k < 12 ? PAL[k % PAL.length] : '#CBD5E1' })) : itens, tot, ide && vis !== 'ext')}</div>
+                ${ide && vis !== 'ext' && !(vis === 'tipo' ? Object.keys(alvo).length : Object.keys(AA).length) ? `<p class="small muted" style="margin:8px 0 0">Nenhuma posição ideal definida ainda. ${vis === 'tipo' ? 'Defina o % por classe em <a href="#/analise">Análise</a>.' : 'Defina o % de cada ativo em <a href="#/ativos">Posições → Tabela completa</a>.'}</p>` : ''}</div>
+            ${porG.filter(x => x.L.length > 1).map(x => { const tg = x.v; return `<div class="panel" style="margin-top:12px"><div class="rs-ph"><h2><i class="cs-dot" style="background:${x.cor}"></i>${ctx.esc(x.nome)}</h2><span class="src">${x.L.length} ATIVOS · ${ctx.brl(tg)}</span></div>
+                ${barras(ctx, x.L.map((l, k) => ({ nome: l.a.codigo, v: l.val, cor: PAL[k % PAL.length], ideal: AA[l.a.id] ? +(Number(AA[l.a.id]) / (tg / tot)).toFixed(1) : 0, href: `#/ativo?id=${l.a.id}` })), tg, ide)}</div>`; }).join('')}`;
+        },
+        ligar(ctx) {
+            document.querySelectorAll('[data-cs-vis]').forEach(b => b.onclick = () => { ctx.cache.csVis = b.dataset.csVis; ctx.render(); });
+            document.querySelectorAll('[data-cs-per]').forEach(b => b.onclick = () => { ctx.cache.csPer = +b.dataset.csPer; ctx.render(); });
+            const t = ctx.$('cs-ideal'); if (t) t.onchange = () => { ctx.cache.csIdeal = t.checked; ctx.render(); };
+            montarResumoEvo(ctx, { box: 'cs-evo', n: ctx.cache.csPer == null ? 12 : ctx.cache.csPer });
+        }
+    });
+    /* ---------- Assistente de recomeço: 1) carteiras  2) importar  3) conferir o que faltou ---------- */
+    const INST = ['Ágora', 'Santander', 'C6', 'WeBull', 'XP', 'Itaú', 'BTG', 'Nubank', 'Inter', 'Avenue'];
+    function conferencia(ctx) {
+        const r = ctx.resumoPat(), { DB } = ctx, P = [];
+        const semPreco = r.linhas.filter(l => l.pr == null && l.inf == null).map(l => l.a);
+        const rfSemSaldo = semPreco.filter(a => ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf', 'previdencia', 'caixa'].includes(a.classe));
+        const outrosSem = semPreco.filter(a => !rfSemSaldo.includes(a));
+        if (rfSemSaldo.length) P.push({ t: `${rfSemSaldo.length} renda(s) fixa(s)/previdência sem saldo atual`, d: 'Use "Atualizar valor" com o saldo do app do banco para o patrimônio ficar certo.', itens: rfSemSaldo, acao: a => `#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}`, rot: 'Atualizar valor' });
+        if (outrosSem.length) P.push({ t: `${outrosSem.length} ativo(s) sem cotação`, d: 'Confira o código e a classe (ex.: um ETF dos EUA cadastrado como ação da B3).', itens: outrosSem, acao: a => `#/ativo?id=${a.id}`, rot: 'Abrir ficha' });
+        if (r.velhos.length) P.push({ t: 'Saldos informados há mais de 45 dias', d: r.velhos.join(', '), itens: [] });
+        const vazias = DB.carteiras.filter(c => !DB.movs.some(m => m.carteira_id === c.id));
+        if (vazias.length) P.push({ t: `${vazias.length} carteira(s) sem lançamentos`, d: vazias.map(c => c.nome).join(', ') + ': importe o extrato ou lance o saldo inicial.', itens: [] });
+        const semProv = r.linhas.filter(l => ['fii'].includes(l.a.classe) && !DB.movs.some(m => m.ativo_id === l.a.id && m.tipo === 'rendimento')).map(l => l.a);
+        if (semProv.length) P.push({ t: `${semProv.length} FII(s) sem rendimentos lançados`, d: 'Importe o extrato de Movimentação da B3 para trazer os rendimentos (ou confira os anunciados em Proventos).', itens: [] });
+        return P;
+    }
+    function assistenteHTML(ctx) {
+        const { DB, esc } = ctx, temCart = DB.carteiras.length > 0, temMov = DB.movs.length > 0, P = temMov ? conferencia(ctx) : [];
+        if (temMov && !P.length) return '';
+        if (temMov && ctx.PREFS.assistenteOk === DB.movs.length) return '';
+        const passo = !temCart ? 1 : !temMov ? 2 : 3, st = n => n < passo ? 'ok' : n === passo ? 'on' : '';
+        const cab = `<div class="as-passos">${[['1', 'Carteiras'], ['2', 'Importar e lançar'], ['3', 'Conferir']].map(([n, t]) => `<div class="as-p ${st(+n)}"><b>${st(+n) === 'ok' ? '✓' : n}</b><span>${t}</span></div>`).join('<i></i>')}</div>`;
+        let corpo = '';
+        if (passo <= 2) corpo += `<div class="as-bloco"><h3>1. Suas carteiras ${temCart ? `<span class="pill">${DB.carteiras.length} criada(s)</span>` : ''}</h3>
+            ${temCart ? `<div class="as-chips">${DB.carteiras.map(c => `<span class="pill">${esc(c.nome)}${c.instituicao && c.instituicao !== c.nome ? ' · ' + esc(c.instituicao) : ''}</span>`).join('')}</div>` : '<p class="small muted">Uma carteira para cada corretora ou banco. Toque para criar:</p>'}
+            <div class="as-chips">${INST.filter(n => !DB.carteiras.some(c => (c.instituicao || c.nome) === n)).map(n => `<button type="button" class="btn btn-ghost as-inst" data-inst="${esc(n)}">+ ${esc(n)}</button>`).join('')}
+                <span class="as-outra"><input id="as-nova" type="text" maxlength="60" placeholder="outra instituição"><button type="button" class="btn btn-ghost" id="as-criar">Criar</button></span></div><div id="as-msg" class="small"></div></div>`;
+        if (passo >= 2 && !temMov) corpo += `<div class="as-bloco"><h3>2. Traga os investimentos</h3>
+            <div class="as-opcoes"><a class="as-op" href="#/movimentacoes"><b>Extrato da B3</b><span>Área do Investidor → Extratos → Negociação e Movimentação (.xlsx). Traz ações, FIIs, ETFs e proventos de uma vez.</span></a>
+            <a class="as-op" href="#/movimentacoes"><b>PDF da corretora</b><span>Nota de corretagem ou extrato em PDF (C6, Ágora…), lido no seu aparelho.</span></a>
+            <a class="as-op" href="#/movimentacoes"><b>Lançar à mão</b><span>Renda fixa, previdência e ações dos EUA: saldo inicial ou compras, depois "Atualizar valor" com o saldo do app.</span></a></div></div>`;
+        if (passo === 3) corpo += `<div class="as-bloco"><h3>3. Conferência: o que ainda falta</h3>${P.map(x => `<div class="as-item"><div><b>${esc(x.t)}</b><div class="small muted">${esc(x.d)}</div>
+            ${x.itens.length ? `<div class="as-chips" style="margin-top:6px">${x.itens.slice(0, 12).map(a => `<a class="pill" href="${x.acao(a)}" title="${esc(x.rot)}">${esc(a.codigo)} →</a>`).join('')}</div>` : ''}</div></div>`).join('')}
+            <p style="margin:10px 0 0"><button type="button" class="btn btn-ghost" id="as-ok">Está tudo certo, esconder</button></p></div>`;
+        return `<div class="panel as" style="margin-bottom:14px"><div class="rs-ph"><h2>${passo < 3 ? 'Monte sua carteira em 3 passos' : 'Quase lá: confira a carteira'}</h2><span class="src">ASSISTENTE</span></div>${cab}${corpo}</div>`;
+    }
+    function ligarAssistente(ctx) {
+        const msg = t => { const e = ctx.$('as-msg'); if (e) e.innerHTML = t; };
+        const criar = async inst => {
+            inst = (inst || '').trim().slice(0, 60); if (!inst) return;
+            msg('<span class="muted">Criando…</span>');
+            const { data, error } = await ctx.sb.from('pro_carteiras').insert({ nome: inst, instituicao: inst }).select().single();
+            if (error) { msg(`<span class="neg">${ctx.esc(error.message)}</span>`); return; }
+            ctx.DB.carteiras.push(data); ctx.render();
+        };
+        document.querySelectorAll('.as-inst').forEach(b => b.onclick = () => criar(b.dataset.inst));
+        const c = ctx.$('as-criar'); if (c) c.onclick = () => criar(ctx.$('as-nova').value);
+        const n = ctx.$('as-nova'); if (n) n.onkeydown = e => { if (e.key === 'Enter') criar(n.value); };
+        const ok = ctx.$('as-ok'); if (ok) ok.onclick = () => { ctx.PREFS.assistenteOk = ctx.DB.movs.length; ctx.salvarPrefs(); ctx.render(); };
+    }
+    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos, assistenteHTML, ligarAssistente };
 })();

@@ -59,7 +59,7 @@
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
-            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
+            ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
         { id: 'research', secao: 'rc', nome: 'Research Center', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
@@ -654,9 +654,10 @@
             if (DB.erro) return `<div class="alert">Erro ao ler o banco: ${esc(DB.erro.message)}</div>`;
             const r = resumoPat(), total = r.mercado || 1, nr = r.mercado - r.custo;
             const k = (lbl, v, sub, c) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv ${c || ''}">${v}</div><div class="sub">${sub}</div></div></div>`;
+            if (!DB.movs.length && window.LXPRO_CARTEIRA) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>${window.LXPRO_CARTEIRA.assistenteHTML(CTX)}`;
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div><div class="panel build"><h2>Comece pelo cadastro</h2><p class="muted">Ainda não há movimentações. Cadastre a primeira em <a href="#/movimentacoes">Movimentações</a>: escolha (ou crie) a carteira, o ativo e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.</p></div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
-            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.assistenteHTML(CTX) + window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
             ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
@@ -1865,7 +1866,7 @@
     const icA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const ABAS_CART = [['patrimonio', 'Resumo', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'], ['ativos', 'Posições', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'],
         ['dividendos', 'Proventos', '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/>'],
-        ['rentabilidade', 'Rentabilidade', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'], ['analise', 'Análise', '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],
+        ['consolidacao', 'Patrimônio', '<path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/>'], ['rentabilidade', 'Rentabilidade', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'], ['analise', 'Análise', '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],
         ['movimentacoes', 'Lançamentos', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'], ['ir', 'DARF', '<path d="M7 3h10l4 4v14H7z"/><path d="M11 12h6M11 16h6"/>'],
         ['ir-anual', 'IRPF', '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'], ['metas', 'Metas', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],
         ['renda-fixa', 'Renda fixa', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'], ['internacional', 'Câmbio', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>']];
@@ -1876,7 +1877,7 @@
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        recarregarPatrimonio: () => carregarPatrimonio(), cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
+        recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira(), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
@@ -1924,6 +1925,7 @@
             montarResumoMensal().catch(() => { });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
+        if (m.id === 'patrimonio' && window.LXPRO_CARTEIRA) window.LXPRO_CARTEIRA.ligarAssistente(CTX);
         if ((m.id === 'patrimonio' || m.id === 'ativos') && window.LXPRO_CARTEIRA) { window.LXPRO_CARTEIRA.ligarGrupos(CTX); if (m.id === 'patrimonio') window.LXPRO_CARTEIRA.montarResumoEvo(CTX); }
         document.querySelectorAll('#main [data-vis-pos]').forEach(b => b.onclick = () => { PREFS.visPos = b.dataset.visPos; salvarPrefs(); render(); });
         if (m.id === 'patrimonio') { try { montarRebal(); } catch (e) { const b = $('rebal'); if (b) b.innerHTML = `<h2>Rebalanceamento</h2><div class="alert">${esc(e.message || e)}</div>`; } }
