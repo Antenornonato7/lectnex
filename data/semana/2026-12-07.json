@@ -14,6 +14,32 @@
    "tipo": "focus"
   },
   {
+   "data": "2026-12-07",
+   "hora": "A definir",
+   "pais": "BR",
+   "evento": "Envio do novo pacote fiscal ao Congresso (PEC e projeto de lei)",
+   "importancia": 3,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Adiado da sexta (4/12). Hugo Motta disse ao Globo que deve vir na segunda; o blog de Valdo Cruz (G1) fala em segunda ou terça. Impacto estimado de R$ 50 bi a R$ 80 bi, segundo pessoas envolvidas; sem número oficial.",
+   "tipo": "pacote-fiscal"
+  },
+  {
+   "data": "2026-12-08",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Balança comercial dos EUA (out)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Dado de comércio exterior americano, no primeiro dia da reunião do Fed.",
+   "tipo": "balanca-comercial-eua"
+  },
+  {
    "data": "2026-12-08",
    "hora": "22h30",
    "pais": "CN",
@@ -39,7 +65,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "CME FedWatch mostra 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); entrevista do presidente do Fed às 16h30. Projeções (dot plot) saem junto.",
+   "nota": "Antes do payroll, o CME FedWatch mostrava 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); o payroll de novembro veio negativo (−6 mil). Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto.",
    "tipo": "fomc"
   },
   {
