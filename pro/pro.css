@@ -836,3 +836,4 @@ html:not([data-tema="claro"]) .cp.sim { background: rgba(0, 180, 162, .15); colo
 .cs-tg { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; } .cs-tg input { width: 16px; height: 16px; min-height: 0; accent-color: var(--gold); }
 .cs-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
 @media (max-width: 600px) { .cs-b { grid-template-columns: 1fr auto 52px; } .cs-t { grid-column: 1 / -1; } .cs-i { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .cs-seg { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .cs-seg button { white-space: nowrap; flex: 0 0 auto; } }

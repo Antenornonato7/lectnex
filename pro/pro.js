@@ -657,7 +657,7 @@
             if (!DB.movs.length && window.LXPRO_CARTEIRA) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>${window.LXPRO_CARTEIRA.assistenteHTML(CTX)}`;
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div><div class="panel build"><h2>Comece pelo cadastro</h2><p class="muted">Ainda não há movimentações. Cadastre a primeira em <a href="#/movimentacoes">Movimentações</a>: escolha (ou crie) a carteira, o ativo e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.</p></div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
-            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.assistenteHTML(CTX) + window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.assistenteHTML(CTX) + window.LXPRO_CARTEIRA.alertaSetorHTML(CTX) + window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
             ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
