@@ -525,8 +525,9 @@
         const criar = async inst => {
             inst = (inst || '').trim().slice(0, 60); if (!inst) return;
             msg('<span class="muted">Criando…</span>');
+            if (ctx.DB.carteiras.some(c => c.nome.toLowerCase() === inst.toLowerCase())) { msg(`<span class="muted">A carteira ${ctx.esc(inst)} já existe.</span>`); return; }
             const { data, error } = await ctx.sb.from('pro_carteiras').insert({ nome: inst, instituicao: inst }).select().single();
-            if (error) { msg(`<span class="neg">${ctx.esc(error.message)}</span>`); return; }
+            if (error) { msg(`<span class="neg">${/duplicate|23505/i.test(error.message + error.code) ? 'Essa carteira já existe. Atualize a página.' : ctx.esc(error.message)}</span>`); return; }
             ctx.DB.carteiras.push(data); ctx.render();
         };
         document.querySelectorAll('.as-inst').forEach(b => b.onclick = () => criar(b.dataset.inst));
