@@ -59,7 +59,7 @@
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
-            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
+            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
         { id: 'research', secao: 'rc', nome: 'Research Center', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
@@ -656,10 +656,12 @@
             const k = (lbl, v, sub, c) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv ${c || ''}">${v}</div><div class="sub">${sub}</div></div></div>`;
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div><div class="panel build"><h2>Comece pelo cadastro</h2><p class="muted">Ainda não há movimentações. Cadastre a primeira em <a href="#/movimentacoes">Movimentações</a>: escolha (ou crie) a carteira, o ativo e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.</p></div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
-            <div class="grid kpis">${k('Patrimônio', brl(r.mercado), r.semCot ? `${r.semCot} ativo(s) pelo custo (sem cotação)` : 'cotação ou valor informado')}${k('Capital investido', brl(r.custo), 'custo das posições abertas')}${k('Resultado não realizado', brl(nr), r.custo ? pct(nr / r.custo * 100) : '—', cls(nr))}${k('Resultado realizado', brl(r.realizado), 'vendas − custo médio − taxas', cls(r.realizado))}${k('Proventos recebidos', brl(r.proventos), 'dividendos, JCP e rendimentos')}</div>
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
             ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
+            <div class="rs-ph" style="margin:22px 0 0"><h2 style="margin:0;font-size:18px">Meus ativos <span class="muted" style="font-weight:400">(${r.linhas.length})</span></h2><a class="small" href="#/ativos">ver posições completas →</a></div>
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.gruposHTML(CTX, r.linhas, false) : ''}
             <div class="grid g3" style="margin-top:14px">
                 <div class="panel"><h2>Por classe</h2>${barras(r.porClasse, k2 => CLASSES[k2] || k2, total)}</div>
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
@@ -683,7 +685,10 @@
             if (!r.linhas.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div><div class="empty">Nenhuma posição aberta. Lance movimentações em <a href="#/movimentacoes">Movimentações</a>.</div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1>
                 ${chips.length > 1 ? `<div class="seg"><button class="${fc ? '' : 'on'}" data-go-h="#/ativos">Todos</button>${chips.map(c => `<button class="${fc === c ? 'on' : ''}" data-go-h="#/ativos?classe=${c}">${esc(CLASSES[c])}</button>`).join('')}</div>` : ''}</div>
-            <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
+            ${!fc && window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.destaquesHTML(CTX) : ''}
+            ${window.LXPRO_CARTEIRA && !fc ? `<div class="seg" style="margin:0 0 4px"><button type="button" data-vis-pos="grupos" class="${(PREFS.visPos || 'grupos') === 'grupos' ? 'on' : ''}">Por classe</button><button type="button" data-vis-pos="tabela" class="${PREFS.visPos === 'tabela' ? 'on' : ''}">Tabela completa</button></div>` : ''}
+            ${window.LXPRO_CARTEIRA && !fc && (PREFS.visPos || 'grupos') === 'grupos' ? window.LXPRO_CARTEIRA.gruposHTML(CTX, r.linhas, true) : ''}
+            <div class="panel" style="overflow-x:auto;${window.LXPRO_CARTEIRA && !fc && (PREFS.visPos || 'grupos') === 'grupos' ? 'display:none' : ''}"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
             ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${nomeAtivo(a) ? `<div class="muted small">${esc(nomeAtivo(a))}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
                 <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}${pareceUS(a) ? `<a class="small gold" href="#" data-viraus="${a.id}">É dos EUA? Corrigir</a><br>` : ''}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
@@ -855,6 +860,7 @@
                     ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${brl(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
                     <p class="small muted" style="margin:10px 0 0">Só o que o fundo já anunciou oficialmente. Projeções estatísticas (sempre separadas do anunciado) entram numa etapa seguinte. Datas com e pagamentos de ações (dividendos e JCP) entram com a importação.</p></div>
             </div>
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.proventosHTML(CTX) : ''}
             ${previsaoDividendos()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Histórico de recebimentos</h2><table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Valor</th><th>Observação</th></tr></thead><tbody>
                 ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${brl(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
@@ -885,7 +891,7 @@
                 <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p><label><input type="checkbox" id="cf-darf" ${PREFS.darfPush === false ? '' : 'checked'}> Lembrete do DARF 6015 (5 dias úteis antes e no dia do vencimento)</label></p>
                 <p><label><input type="checkbox" id="cf-irpf" ${PREFS.irpfPush === false ? '' : 'checked'}> Lembrete da declaração anual do IR (16 de março e 15 de maio)</label></p>
-                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
+                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Profissional (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
                 <table><tbody><tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Busca global</td></tr><tr><td><kbd>[</kbd></td><td>Recolher/abrir o menu</td></tr><tr><td><kbd>P</kbd></td><td>Modo privacidade</td></tr><tr><td><kbd>G</kbd> depois <kbd>V</kbd> / <kbd>F</kbd> / <kbd>S</kbd></td><td>Visão geral / Fontes / Segurança</td></tr></tbody></table></div>`;
@@ -1844,11 +1850,33 @@
         });
     }
     // o que os módulos externos enxergam do terminal
+    /* visual profissional: navegação toda no topo (seções + abas da seção), sem menu lateral no computador */
+    const SEC_CURTO = { inicio: 'Visão geral', mi: 'Mercado', trader: 'Trading', investimentos: 'Carteira', research: 'Research', ai: 'Lab', sistema: 'Sistema' };
+    function navTopo(m) {
+        const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || [])[0];
+        const secs = GRUPOS.map(g => ({ g, id: prim(g) })).filter(x => x.id);
+        const sec = `<nav class="nav-sec" aria-label="Seções">${secs.map(({ g, id }) => `<a href="#/${id}" class="${m.grupo === g ? 'on' : ''}" ${m.grupo === g ? 'aria-current="true"' : ''}>${g.ico || ''}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></a>`).join('')}</nav>`;
+        let sub = '';
+        if (m.grupo.id === 'investimentos') sub = abasCarteira(m.id);
+        else { const itens = m.grupo.itens.filter(([id]) => MOD[id] && MOD[id].ok); if (itens.length > 1) sub = `<nav class="abas-cart" aria-label="${esc(m.grupo.nome)}">${itens.map(([id, nome]) => `<a href="#/${id}" class="${id === m.id ? 'on' : ''}" ${id === m.id ? 'aria-current="page"' : ''}>${esc(nome)}</a>`).join('')}</nav>`; }
+        return sec + sub;
+    }
+    /* abas da carteira no topo das telas de Wealth Management (rolam na horizontal no celular) */
+    const icA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ABAS_CART = [['patrimonio', 'Resumo', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'], ['ativos', 'Posições', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'],
+        ['dividendos', 'Proventos', '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/>'],
+        ['rentabilidade', 'Rentabilidade', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'], ['analise', 'Análise', '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],
+        ['movimentacoes', 'Lançamentos', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'], ['ir', 'DARF', '<path d="M7 3h10l4 4v14H7z"/><path d="M11 12h6M11 16h6"/>'],
+        ['ir-anual', 'IRPF', '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'], ['metas', 'Metas', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],
+        ['renda-fixa', 'Renda fixa', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'], ['internacional', 'Câmbio', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>']];
+    function abasCarteira(id) {
+        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>`;
+    }
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
-        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id)
+        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira()
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -1875,7 +1903,7 @@
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = html; if (nav === true) window.scrollTo(0, 0);
+        $('main').innerHTML = (temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
@@ -1895,6 +1923,8 @@
             montarResumoMensal().catch(() => { });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
+        if ((m.id === 'patrimonio' || m.id === 'ativos') && window.LXPRO_CARTEIRA) { window.LXPRO_CARTEIRA.ligarGrupos(CTX); if (m.id === 'patrimonio') window.LXPRO_CARTEIRA.montarResumoEvo(CTX); }
+        document.querySelectorAll('#main [data-vis-pos]').forEach(b => b.onclick = () => { PREFS.visPos = b.dataset.visPos; salvarPrefs(); render(); });
         if (m.id === 'patrimonio') { try { montarRebal(); } catch (e) { const b = $('rebal'); if (b) b.innerHTML = `<h2>Rebalanceamento</h2><div class="alert">${esc(e.message || e)}</div>`; } }
         if (m.id === 'patrimonio') montarMeta().catch(e => { const b = $('meta'); if (b) b.innerHTML = `<h2>Meta de patrimônio</h2><div class="alert">${esc(e.message || e)}</div>`; });
         if (m.id === 'patrimonio') montarEvolucao().catch(e => { const b = $('evo'); if (b) b.innerHTML = `<h2>Evolução patrimonial</h2><div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
@@ -1927,7 +1957,8 @@
         posRender(m);
     }
     const ir = id => { if (MOD[id]) { if (location.hash === '#/' + id) render(); else location.hash = '#/' + id; } };
-    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return ['ouro', 'novo', 'classico'].includes(q) ? q : ['ouro', 'novo', 'classico'].includes(PREFS.tema) ? PREFS.tema : 'ouro'; }
+    const TEMAS = ['claro', 'ouro', 'novo', 'classico'];
+    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return TEMAS.includes(q) ? q : TEMAS.includes(PREFS.tema) ? PREFS.tema : 'claro'; }
     const LETRA = 'FGHJKMNQUVXZ';
     function contratosVigentes() {
         const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
@@ -1962,6 +1993,7 @@
         relogio();
     }
     function aplicar() {
+        if (!PREFS.temaV2 && PREFS.tema !== undefined) { PREFS.temaV2 = 1; PREFS.temaAntes = PREFS.tema; PREFS.tema = 'claro'; salvarPrefs(); }   // 04/12/2026: visual profissional claro vira o padrão (volta em Configurações)
         document.documentElement.dataset.tema = temaAtual(); faixa();
         $('app').classList.toggle('recolhido', !!PREFS.recolhido); if ($('side').innerHTML) menu();
         $('app').classList.toggle('priv', !!PREFS.privacidade);
