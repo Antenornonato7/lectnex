@@ -1739,14 +1739,18 @@
             if (!R.linhas.length) { box.innerHTML = avisoFalha || '<div class="alert">Nada para importar nesses arquivos.</div>'; return; }
             // nota de renda fixa: o mesmo título pode já existir pelo código CETIP guardado no nome
             const codDe = (c, cetip) => (DB.ativos.find(a => a.codigo === c) || DB.ativos.find(a => a.codigo.replace(/[^A-Z0-9]/g, '') === String(c).replace(/[^A-Z0-9]/g, '')) || (cetip ? DB.ativos.find(a => (a.nome || '').includes(cetip)) : null));
-            const cartDe = inst => { const t = String(inst || '').toUpperCase(); return t && DB.carteiras.find(c => { const n = `${c.instituicao || ''} ${c.nome}`.toUpperCase(); return t.split(/[\s.,-]+/).filter(w => w.length > 3 && !/LTDA|CORRETORA|DISTRIBUIDORA|TITULOS|VALORES|MOBILIARIOS|BANCO/.test(w)).some(w => n.includes(w)); }); };
+            const semAc = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+            const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
+            // a carteira certa para a instituição do extrato: mesmo nome curto (C6, XP, Ágora = AGORA) ou palavra marcante em comum
+            const cartDe = inst => { const t = semAc(inst), curto = semAc(nomeInst(inst)); if (!t) return null;
+                return DB.carteiras.find(c => [semAc(c.nome), semAc(c.instituicao)].some(n => n && (n === curto || n === t)))
+                    || DB.carteiras.find(c => { const n = semAc(`${c.instituicao || ''} ${c.nome}`); return t.split(/[\s.,-]+/).filter(w => w.length > 3 && !/LTDA|CORRETORA|DISTRIBUIDORA|TITULOS|VALORES|MOBILIARIOS|BANCO|INVESTIMENTOS/.test(w)).some(w => n.split(/[\s.,-]+/).includes(w)); }) || null; };
             // já lançada? mesmo ativo, data, tipo e quantidade (ou valor)
             const repetida = r => { const a = codDe(r.codigo, r.cetip); return a && DB.movs.some(m => m.ativo_id === a.id && m.data === r.data && m.tipo === r.tipo && (r.quantidade != null && m.quantidade != null ? Math.abs(m.quantidade - r.quantidade) < 1e-6 : Math.abs((m.valor || 0) - (r.valor || 0)) < 0.01)); };
             const temNeg = R.formato.includes('Negociação');
             const L = R.linhas.map((r, i) => Object.assign(r, { i, rep: !r.ignorar && repetida(r), cart: cartDe(r.instituicao) }));
             const validas = L.filter(r => !r.ignorar);
             const tipoTxt = r => TIPOS[r.tipo] || r.mov || r.tipo;
-            const nomeInst = i => String(i || '').replace(/\b(banco|s\.?\s?a\.?|corretora|distribuidora|de|titulos|t[ií]tulos|valores|mobili[aá]rios|cctvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
             const novasInst = [...new Set(L.filter(r => !r.ignorar && !r.cart && r.instituicao).map(r => r.instituicao.trim()))];
             const opC = DB.carteiras.map(c => `<option value="${c.id}">${esc(c.nome)}${c.instituicao ? ' · ' + esc(c.instituicao) : ''}</option>`).join('');
             box.innerHTML = avisoFalha + `<div class="note" style="margin-top:10px"><b>${esc(R.formato)}</b>: ${validas.length} movimentação(ões) para lançar, ${L.filter(r => r.rep).length} já lançada(s) (desmarcadas), ${L.length - validas.length} ignorada(s).
@@ -1770,10 +1774,14 @@
                 $('imp-ok').disabled = true; let ok = 0;
                 try {
                     if (porInst) for (const inst of [...new Set(sel.filter(r => !r.cart && r.instituicao).map(r => r.instituicao.trim()))]) {
-                        const { data, error } = await sb.from('pro_carteiras').insert({ nome: nomeInst(inst).slice(0, 60), instituicao: inst.slice(0, 60) }).select().single(); if (error) throw error;
-                        DB.carteiras.push(data); sel.filter(r => !r.cart && r.instituicao.trim() === inst).forEach(r => { r.cart = data; });
+                        // reaproveita a carteira que já existe com esse nome (evita "duplicate key" em pro_carteiras_user_id_nome_key)
+                        let data = cartDe(inst) || DB.carteiras.find(c => semAc(c.nome) === semAc(nomeInst(inst).slice(0, 60)));
+                        if (!data) { const q = await sb.from('pro_carteiras').insert({ nome: nomeInst(inst).slice(0, 60), instituicao: inst.slice(0, 60) }).select().single();
+                            if (q.error && /duplicate|23505/i.test(q.error.message + q.error.code)) { const g = await sb.from('pro_carteiras').select('*').eq('nome', nomeInst(inst).slice(0, 60)).single(); if (g.error) throw g.error; data = g.data; }
+                            else if (q.error) throw q.error; else data = q.data;
+                            if (!DB.carteiras.some(c => c.id === data.id)) DB.carteiras.push(data); } sel.filter(r => !r.cart && r.instituicao.trim() === inst).forEach(r => { r.cart = data; });
                     }
-                    if (!cartPadrao && sel.some(r => !r.cart)) { const { data, error } = await sb.from('pro_carteiras').insert({ nome: 'Importada da B3' }).select().single(); if (error) throw error; DB.carteiras.push(data); cartPadrao = data.id; }
+                    if (!cartPadrao && sel.some(r => !r.cart)) { let data = DB.carteiras.find(c => c.nome === 'Importada da B3'); if (!data) { const q = await sb.from('pro_carteiras').insert({ nome: 'Importada da B3' }).select().single(); if (q.error) throw q.error; data = q.data; DB.carteiras.push(data); } cartPadrao = data.id; }
                     // ativos novos: classe pela regra da B3, Tesouro pelo nome do título
                     for (const cod of [...new Set(sel.map(r => r.codigo))]) {
                         const r0 = sel.find(r => r.codigo === cod);
