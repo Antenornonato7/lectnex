@@ -1740,7 +1740,7 @@
             // nota de renda fixa: o mesmo título pode já existir pelo código CETIP guardado no nome
             const codDe = (c, cetip) => (DB.ativos.find(a => a.codigo === c) || DB.ativos.find(a => a.codigo.replace(/[^A-Z0-9]/g, '') === String(c).replace(/[^A-Z0-9]/g, '')) || (cetip ? DB.ativos.find(a => (a.nome || '').includes(cetip)) : null));
             const semAc = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
-            const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
+            const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|ccvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
             // a carteira certa para a instituição do extrato: mesmo nome curto (C6, XP, Ágora = AGORA) ou palavra marcante em comum
             const cartDe = inst => { const t = semAc(inst), curto = semAc(nomeInst(inst)); if (!t) return null;
                 return DB.carteiras.find(c => [semAc(c.nome), semAc(c.instituicao)].some(n => n && (n === curto || n === t || (curto.length >= 2 && n.startsWith(curto + ' ') && n.length <= curto.length + 2))))
