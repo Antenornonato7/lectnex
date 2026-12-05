@@ -1,0 +1,151 @@
+{
+ "tipo": "sem-pregao",
+ "data": "2026-12-05",
+ "gerado_em": "2026-12-05T08:20:00-03:00",
+ "titulo": "Pacote fiscal deve chegar na segunda, às vésperas da superquarta",
+ "resumo": [
+  "O Ibovespa fechou a sexta em queda de 0,25%, a 170.284,48 pontos, na quarta baixa seguida, e acumulou −3,56% na semana; o dólar à vista subiu 0,39%, a R$ 5,708, quinta alta seguida e +3,50% na semana, segundo a Agência Brasil.",
+  "Os juros futuros fecharam em alta, mas longe das máximas: o DI para janeiro de 2035 foi a 14,465% (+15 pontos-base no dia e +33 na semana), segundo a Reuters, publicada no InfoMoney. O motivo foi o adiamento do novo pacote fiscal.",
+  "O presidente da Câmara, Hugo Motta, disse ao Globo que foi avisado pelo governo de que o pacote “deve vir na segunda-feira”; o blog de Valdo Cruz (G1), citado pela SpaceMoney, fala em envio na segunda ou na terça. Pessoas envolvidas nas conversas estimam impacto de R$ 50 bi a R$ 80 bi. O conteúdo é o principal vetor para o DI longo e o WDO na abertura.",
+  "O payroll americano mostrou perda de 6 mil vagas em novembro (consenso: +90 mil) e o Treasury de 10 anos recuou a 5,02%, mas o alívio externo não chegou ao real; em Nova York, o S&P 500 caiu 1,47% e o Nasdaq 2,37%.",
+  "A semana que vem concentra eventos: superquarta com Fed (16h) e Copom (18h30) no dia 9, CPI americano no dia 10 e IPCA de novembro no dia 11. O mercado espera manutenção da Selic em 13,75%."
+ ],
+ "pontos": [
+  {
+   "titulo": "Pacote fiscal pode sair seg. ou ter.",
+   "texto": "PEC e projeto de lei de R$ 50 bi a 80 bi, segundo fontes; composição mexe no DI longo e no WDO."
+  },
+  {
+   "titulo": "Superquarta: Fed e Copom no dia 9",
+   "texto": "Fed às 16h e Copom às 18h30; mercado espera Selic mantida em 13,75%. Dia de volatilidade em WDO e DI."
+  },
+  {
+   "titulo": "CPI dos EUA (10/12) e IPCA (11/12)",
+   "texto": "Inflação logo depois das decisões de juros; os dois dados mexem nos vértices curtos e no dólar."
+  }
+ ],
+ "destaques": [
+  {
+   "hora": "seg 8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Projeções de IPCA, Selic e câmbio às vésperas do Copom de 9/12."
+  },
+  {
+   "hora": "seg/ter",
+   "evento": "Envio do novo pacote fiscal ao Congresso (horário a definir)",
+   "por_que": "PEC e projeto de lei; tamanho e composição definem o prêmio de risco no DI longo e no câmbio."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 (sex)",
+   "variacao": "−1,47%"
+  },
+  {
+   "ativo": "Nasdaq (sex)",
+   "variacao": "−2,37%"
+  },
+  {
+   "ativo": "Dow Jones (sex)",
+   "variacao": "−0,77%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "−5 bps (5,02%)"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "−0,13%"
+  },
+  {
+   "ativo": "Brent fev.",
+   "variacao": "−1,41%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Anúncio do novo pacote fiscal fica para a próxima semana, diz Motta",
+   "fonte": "InfoMoney (Agência O Globo)",
+   "hora": "12h48 (sex)",
+   "url": "https://www.infomoney.com.br/politica/anuncio-de-novo-pacote-fiscal-do-governo-deve-acontecer-na-proxima-semana/",
+   "por_que": "Hugo Motta disse ao Globo que o pacote “deve vir na segunda-feira”; pessoas envolvidas estimam impacto de R$ 50 bi a R$ 80 bi, com emendas, precatórios e meta de corte de despesas. Medidas críveis tendem a aliviar o prêmio no DI longo e no câmbio na abertura.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Juros futuros fecham em alta, longe das máximas, com pacote fiscal no foco",
+   "fonte": "InfoMoney (Reuters)",
+   "hora": "17h39 (sex)",
+   "url": "https://www.infomoney.com.br/mercados/taxas-fecham-em-alta-mas-distantes-dos-picos-da-sessao-com-pacote-fiscal-no-foco/",
+   "por_que": "DI jan/35 a 14,465% (+15 bps) e jan/28 a 13,76% (+8 bps); segundo o blog de Valdo Cruz (G1), citado pela Reuters, as medidas seriam discutidas no fim de semana com Luiz Carlos Trabuco. A curva longa entra na semana com prêmio fiscal alto.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Dólar fecha a R$ 5,708 e sobe 3,5% na semana; Ibovespa tem 4ª queda",
+   "fonte": "Agência Brasil",
+   "hora": "19h43 (sex)",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana",
+   "por_que": "Quinta alta seguida do dólar, mesmo com o DXY em queda depois do payroll fraco; o Ibovespa caiu 0,25%, a 170.284,48 pontos (−3,56% na semana). Sinal de que o vetor do câmbio é local, à espera do fiscal.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "Moretti descarta envio do pacote na sexta e diz que ainda não há números",
+   "fonte": "CNN Brasil",
+   "hora": "09h24 (sex)",
+   "url": "https://www.cnnbrasil.com.br/economia/pacote-fiscal-do-governo-deve-ser-enviado-ao-congresso-na-proxima-semana/",
+   "por_que": "O ministro do Planejamento, Bruno Moretti, descartou o envio na sexta e disse que ainda não há números concretos; as medidas são elaboradas com Trabuco e devem vir por PEC. Sem valor oficial, o mercado segue cobrando prêmio no DI e no WDO até o anúncio.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Balança comercial tem superávit de US$ 7,66 bi em novembro",
+   "fonte": "Agência Brasil",
+   "hora": "17h20 (sex)",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/balanca-comercial-tem-segundo-maior-superavit-para-meses-de-novembro",
+   "por_que": "Segundo maior saldo para novembro na série do MDIC, com exportações de petróleo em forte alta; fluxo comercial positivo ajuda a oferta de dólares, mas o MDIC reduziu a projeção de superávit de 2026 para US$ 84,4 bi.",
+   "impacto": {
+    "wdo": "baixa"
+   }
+  }
+ ],
+ "proximo_pregao": {
+  "data": "2026-12-07",
+  "o_que_esperar": "A abertura de segunda deve girar em torno do pacote fiscal, que pode ser enviado ao Congresso na segunda ou na terça, e do Focus às 8h25. Em Nova York, a queda de sexta com o temor sobre IA e o payroll negativo seguem no radar antes da superquarta de 9/12."
+ },
+ "fontes": [
+  {
+   "titulo": "Agência Brasil — Dólar fecha acima de R$ 5,70 e sobe 3,5% na semana",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana"
+  },
+  {
+   "titulo": "InfoMoney — Anúncio de novo pacote fiscal do governo deve acontecer na próxima semana",
+   "url": "https://www.infomoney.com.br/politica/anuncio-de-novo-pacote-fiscal-do-governo-deve-acontecer-na-proxima-semana/"
+  },
+  {
+   "titulo": "InfoMoney (Reuters) — Taxas fecham em alta, mas distantes dos picos da sessão, com pacote fiscal no foco",
+   "url": "https://www.infomoney.com.br/mercados/taxas-fecham-em-alta-mas-distantes-dos-picos-da-sessao-com-pacote-fiscal-no-foco/"
+  },
+  {
+   "titulo": "CNN Brasil — Pacote fiscal do governo deve ser enviado ao Congresso na próxima semana",
+   "url": "https://www.cnnbrasil.com.br/economia/pacote-fiscal-do-governo-deve-ser-enviado-ao-congresso-na-proxima-semana/"
+  },
+  {
+   "titulo": "SpaceMoney — Envio de novo pacote fiscal fica para a próxima semana",
+   "url": "https://www.spacemoney.com.br/politica/ajuste-fiscal-congresso-adiado/"
+  },
+  {
+   "titulo": "Money Times — Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+   "url": "https://www.moneytimes.com.br/ibovespa-4-12-26-lils/"
+  }
+ ]
+}
