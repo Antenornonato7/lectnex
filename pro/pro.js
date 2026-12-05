@@ -706,6 +706,10 @@
                 <div><h2 style="margin:0">Importar extrato da B3</h2><p class="small muted" style="margin:4px 0 0">Área do Investidor da B3 → Extratos → <b>Negociação</b> (compras e vendas) e <b>Movimentação</b> (proventos e Tesouro Direto), em Excel. Também aceita <b>notas de aplicação e resgate</b> de CDB, LCI e LCA em PDF (ex.: C6), várias de uma vez. Os arquivos são lidos no seu aparelho e você confere tudo antes de gravar.</p></div>
                 <label class="btn btn-gold" style="cursor:pointer">Escolher arquivos<input id="imp-arq" type="file" accept=".xlsx,.csv,.pdf" multiple hidden></label></div>
                 <div id="imp-res"></div></div>
+            <div class="panel" id="pr" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                <div><h2 style="margin:0">Lançar pelo print</h2><p class="small muted" style="margin:4px 0 0">Print da tela de posições do app da corretora (Ágora, C6, WeBull, Fidelity…). A leitura é feita <b>no seu aparelho</b>: a imagem não sai dele. Você confere e corrige tudo antes de gravar.</p></div>
+                <label class="btn btn-gold" style="cursor:pointer">Escolher prints<input id="pr-arq" type="file" accept="image/*" multiple hidden></label></div>
+                <div id="pr-res"></div></div>
             <div class="grid g2">
             <form id="mv-form" class="panel" autocomplete="off"><h2 id="mv-tit">Nova movimentação</h2>
                 <div class="fgrid">
@@ -1725,6 +1729,106 @@
     }
     /* ---------- importação dos extratos da B3 (pro/importar.js lê o arquivo; aqui: conferência e gravação) ---------- */
 
+
+    /* ---------- Lançar pelo print (pro/print.js lê a imagem no aparelho; aqui: conferência e gravação) ---------- */
+    const CL_PRINT = [['', 'automática'], ['acao', 'Ação'], ['fii', 'FII'], ['etf', 'ETF'], ['bdr', 'BDR'], ['acao_us', 'Ação EUA'], ['etf_us', 'ETF/fundo EUA'], ['tesouro', 'Tesouro'], ['cdb', 'CDB'], ['lci_lca', 'LCI/LCA'], ['cri_cra', 'CRI/CRA'], ['lc', 'LC'], ['debenture', 'Debênture'], ['caixa', 'Caixa']];
+    function codPrint(t) { t = semAcento(t).replace(/[^A-Z0-9+/()., -]/g, '').replace(/\s+/g, ' ').trim(); if (t.length <= 40) return t; const k = t.replace(/\s+COM\s+JUROS\s+SEMESTRAIS/, ' JUROS SEMESTRAIS').replace(/\s+APOSENTADORIA\s+EXTRA/, ''); return (k.length <= 40 ? k : k.slice(0, 40)).trim(); }
+    function ligarPrint() {
+        const inp = $('pr-arq'), box = $('pr-res'); if (!inp) return;
+        inp.onchange = async () => {
+            const fs = [...inp.files]; inp.value = ''; if (!fs.length || !window.LXPrint) return;
+            const st = t => { box.innerHTML = `<p class="small muted" style="margin:10px 0 0">${t}</p>`; };
+            st('Preparando o leitor (a primeira vez baixa ~12 MB; depois fica guardado no aparelho)…');
+            const [E, F, T] = await Promise.all([pub('fundamentos/resumo'), pub('fundamentos/fiis'), pub('tesouro')]);
+            const conhecidos = [...new Set([...((E && E.empresas) || []).flatMap(e => e.tks || [e.tk]), ...((F && F.fiis) || []).map(f => f.tk)])];
+            const linhas = []; let corretora = '';
+            for (let k = 0; k < fs.length; k++) {
+                try {
+                    const txt = await window.LXPrint.lerImagem(fs[k], m => { if (m.status === 'recognizing text') st(`Lendo print ${k + 1} de ${fs.length}… ${Math.round((m.progress || 0) * 100)}%`); else if (/load|initializ/i.test(m.status)) st(`Preparando o leitor… ${m.status}`); });
+                    const r = window.LXPrint.interpretar(txt, { conhecidos }); corretora = corretora || r.corretora;
+                    r.itens.forEach(x => linhas.push(Object.assign({ arq: fs[k].name, corretora: r.corretora }, x)));
+                } catch (e) { linhas.push({ erro: `${fs[k].name}: ${e.message || e}` }); }
+            }
+            const hj = new Date().toLocaleDateString('sv-SE', BRT), titulos = (T && (T.titulos || Object.values(T).find(Array.isArray))) || [];
+            const R = linhas.filter(x => !x.erro).map((x, i) => {
+                const r = { i, corretora: x.corretora || '', incl: true, cod: '', classe: '', moeda: x.moeda || 'BRL', qtd: x.qtd, preco: x.preco, saldo: null, data: x.data || hj, tipo: x.tipo === 'compra' ? (x.venda ? 'venda' : 'compra') : 'saldo_inicial', nome: x.nome || null, idx: x.indexador || null, venc: x.venc || null, obs: '' };
+                if (x.tipo === 'pos' || x.tipo === 'compra') { r.cod = codPrint(x.codigo || ''); if (r.moeda === 'USD' && !r.classe) r.classe = /VANGUARD|TARGET|FUND|TRUST/.test(r.cod) ? 'etf_us' : ''; }
+                if (x.tipo === 'rf') {
+                    r.classe = x.classe; r.saldo = x.saldo;
+                    if (x.classe === 'tesouro') {
+                        r.cod = codPrint(x.nome.replace(/^Tesouro\s+/i, 'TESOURO '));
+                        const fam = tipoTesouro({ codigo: r.cod }), t = titulos.find(y => y.tipo === fam && x.venc && y.vencimento === x.venc);
+                        if (t && t.pu_venda) { r.qtd = Math.max(0.01, Math.round(x.saldo / t.pu_venda * 100) / 100); r.preco = +((x.aplicado || x.saldo) / r.qtd).toFixed(2); r.obs = `qtd. estimada: saldo ÷ PU de ${t.data_base.split('-').reverse().join('/')}`; }
+                        else r.obs = 'informe a quantidade';
+                        r.saldo = null;
+                    } else { r.cod = codPrint(x.nome); r.qtd = 1; r.preco = x.aplicado != null ? x.aplicado : x.saldo; r.obs = 'aplicado + saldo atual'; }
+                }
+                const at = DB.ativos.find(a => a.codigo === r.cod), p = at && DB.pos.get(at.id);
+                if (p && p.qtd > 0 && r.tipo === 'saldo_inicial') { r.incl = false; r.obs = 'já tem posição: gravar soma'; }
+                if (at && r.tipo === 'compra' && DB.movs.some(m => m.ativo_id === at.id && m.data === r.data && m.tipo === 'compra' && Math.abs(Number(m.quantidade) - r.qtd) < 1e-6)) { r.incl = false; r.obs = 'já lançada'; }
+                return r;
+            });
+            const erros = linhas.filter(x => x.erro);
+            if (!R.length) { box.innerHTML = `<div class="alert" style="margin-top:10px">Não encontrei posições nesse print.${erros.length ? ' ' + esc(erros.map(e => e.erro).join(' · ')) : ''} Dica: use a tela que mostra quantidade e preço médio de cada ativo.</div>`; return; }
+            const cartDe = nome => DB.carteiras.find(c => nome && semAcento(c.nome) === semAcento(nome));
+            const novas = [...new Set(R.map(r => r.corretora).filter(n => n && !cartDe(n)))];
+            const cartIgual = cartDe(corretora);
+            const opC = `<option value="__nova">Nova carteira…</option>${DB.carteiras.map(c => `<option value="${c.id}" ${cartIgual && cartIgual.id === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}`;
+            const opR = r => { const c = cartDe(r.corretora), alvo = c ? c.id : r.corretora ? '__nova:' + r.corretora : '';
+                return `<option value="" ${alvo === '' ? 'selected' : ''}>a de cima</option>${novas.map(n => `<option value="__nova:${esc(n)}" ${alvo === '__nova:' + n ? 'selected' : ''}>nova: ${esc(n)}</option>`).join('')}${DB.carteiras.map(c => `<option value="${c.id}" ${alvo === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}`; };
+            const sel = (v) => CL_PRINT.map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join('');
+            box.innerHTML = `<div class="note" style="margin-top:10px">${R.length} linha(s) lida(s)${corretora ? ` · parece ser <b>${esc(corretora)}</b>` : ''}. Confira código, quantidade e preço: o leitor pode errar um número.${erros.length ? `<br><span class="neg">${esc(erros.map(e => e.erro).join(' · '))}</span>` : ''}</div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0"><label class="small">Carteira (para as linhas sem corretora reconhecida)<br><select id="pr-cart">${opC}</select></label>
+                <label class="small" id="pr-nova-l" ${cartIgual ? 'hidden' : ''}>Nome da nova carteira<br><input id="pr-nova" type="text" maxlength="60" value="${esc(corretora || '')}" placeholder="ex.: Ágora"></label></div>
+                <div style="overflow-x:auto"><table class="pr-tb"><thead><tr><th><input type="checkbox" id="pr-all" checked aria-label="Marcar todas"></th><th>Código</th><th>Classe</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Preço médio / aplicado</th><th class="r">Saldo atual</th><th>Data</th><th>Moeda</th><th>Carteira</th><th></th></tr></thead><tbody>
+                ${R.map(r => `<tr data-pr="${r.i}"><td data-l="Incluir"><input type="checkbox" data-f="incl" ${r.incl ? 'checked' : ''}></td><td data-l="Código" class="pr-cod"><input data-f="cod" value="${esc(r.cod)}" maxlength="40" placeholder="${esc(r.nome || 'código')}" style="min-width:150px">${r.nome && r.nome !== r.cod ? `<div class="small muted">${esc(r.nome)}</div>` : ''}</td>
+                    <td data-l="Classe"><select data-f="classe">${sel(r.classe)}</select></td><td data-l="Tipo" class="small">${r.tipo === 'saldo_inicial' ? 'Saldo' : r.tipo === 'compra' ? 'Compra' : 'Venda'}</td>
+                    <td data-l="Qtd." class="r"><input data-f="qtd" type="number" step="any" min="0" inputmode="decimal" value="${r.qtd ?? ''}" style="width:96px"></td><td data-l="Preço médio / aplicado" class="r"><input data-f="preco" type="number" step="any" min="0" inputmode="decimal" value="${r.preco ?? ''}" style="width:110px"></td>
+                    <td data-l="Saldo atual" class="r"><input data-f="saldo" type="number" step="any" min="0" inputmode="decimal" value="${r.saldo ?? ''}" style="width:110px" ${['tesouro', ''].includes(r.classe) && r.saldo == null ? 'placeholder="—"' : ''}></td>
+                    <td data-l="Data"><input data-f="data" type="date" value="${r.data}"></td><td data-l="Moeda"><select data-f="moeda"><option ${r.moeda === 'BRL' ? 'selected' : ''}>BRL</option><option ${r.moeda === 'USD' ? 'selected' : ''}>USD</option></select></td><td data-l="Carteira"><select data-f="cart">${opR(r)}</select></td><td class="small muted" data-obs>${esc(r.obs)}</td></tr>`).join('')}
+                </tbody></table></div>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn btn-gold" id="pr-ok">Gravar selecionadas</button><span id="pr-msg" class="small"></span></div>
+                <p class="small muted" style="margin:8px 0 0">"Saldo" entra como saldo inicial na data escolhida. Em renda fixa, o saldo atual vira "Atualizar valor". Tesouro usa o preço oficial do dia.</p>`;
+            $('pr-cart').onchange = () => { $('pr-nova-l').hidden = $('pr-cart').value !== '__nova'; };
+            $('pr-all').onchange = e => box.querySelectorAll('[data-f="incl"]').forEach(c => { c.checked = e.target.checked; });
+            $('pr-ok').onclick = async () => {
+                const btn = $('pr-ok'), msg = $('pr-msg'); btn.disabled = true;
+                const val = (tr, f) => { const e = tr.querySelector(`[data-f="${f}"]`); return e.type === 'checkbox' ? e.checked : e.value.trim(); };
+                const sel = [...box.querySelectorAll('tr[data-pr]')].map(tr => ({ tr, r: Object.assign({}, R[+tr.dataset.pr], { incl: val(tr, 'incl'), cod: codPrint(val(tr, 'cod').toUpperCase()), classe: val(tr, 'classe'), qtd: Number(val(tr, 'qtd')), preco: Number(val(tr, 'preco')), saldo: val(tr, 'saldo') === '' ? null : Number(val(tr, 'saldo')), data: val(tr, 'data'), moeda: val(tr, 'moeda'), cart: val(tr, 'cart') }) })).filter(x => x.r.incl);
+                const falta = sel.find(x => !x.r.cod || !(x.r.qtd > 0) || !(x.r.preco >= 0) || !x.r.data); if (falta) { msg.className = 'small neg'; msg.textContent = 'Preencha código, quantidade, preço e data das linhas marcadas.'; btn.disabled = false; return; }
+                let ok = 0, ruins = 0;
+                try {
+                    const garante = async nome => { nome = (nome || 'Nova carteira').trim().slice(0, 60); const ex = DB.carteiras.find(c => semAcento(c.nome) === semAcento(nome)); if (ex) return ex.id;
+                        const { data, error } = await sb.from('pro_carteiras').insert({ nome, instituicao: nome }).select().single(); if (error) throw error; DB.carteiras.push(data); return data.id; };
+                    let cidTopo = null;
+                    for (const { tr, r } of sel) {
+                        let cid = r.cart;
+                        if (!cid) { if (!cidTopo) cidTopo = $('pr-cart').value === '__nova' ? await garante($('pr-nova').value) : $('pr-cart').value; cid = cidTopo; }
+                        else if (cid.startsWith('__nova:')) cid = await garante(cid.slice(7));
+                        const obs = tr.querySelector('[data-obs]');
+                        try {
+                            msg.textContent = `gravando ${r.cod}…`;
+                            let at = DB.ativos.find(a => a.codigo === r.cod);
+                            if (!at) {
+                                let classe = r.classe, nome = r.nome ? String(r.nome).slice(0, 120) : null;
+                                if (!classe) { if (r.moeda === 'USD') classe = 'acao_us'; else { const id = await identificar(r.cod); classe = (id && id.classe) || (/11$/.test(r.cod) ? 'fii' : 'acao'); if (id && id.nome && !nome) nome = String(id.nome).slice(0, 120); } }
+                                const reg = { codigo: r.cod, nome, classe, moeda: r.moeda, pais: r.moeda === 'USD' ? 'US' : 'BR' };
+                                if (RF_CLASSES.includes(classe)) Object.assign(reg, { rf_indexador: r.idx, rf_vencimento: r.venc, rf_emissor: classe === 'tesouro' ? 'Tesouro Nacional' : null, rf_liquidez: classe === 'tesouro' ? 'diaria' : null });
+                                const { data, error } = await sb.from('pro_ativos').insert(reg).select().single(); if (error) throw error; DB.ativos.push(data); at = data;
+                            }
+                            const base = { carteira_id: cid, ativo_id: at.id, data: r.data, origem: 'manual', observacao: `Lançado pelo print (${r.arq || 'imagem'})`.slice(0, 300) };
+                            const { error } = await sb.from('pro_movimentacoes').insert(Object.assign({}, base, { tipo: r.tipo, quantidade: r.qtd, preco: r.preco, taxas: 0 })); if (error) throw error;
+                            if (r.saldo != null && r.saldo > 0 && at.classe !== 'tesouro') { const e2 = (await sb.from('pro_movimentacoes').insert(Object.assign({}, base, { tipo: 'avaliacao', valor: r.saldo }))).error; if (e2) throw e2; }
+                            ok++; tr.querySelector('[data-f="incl"]').checked = false; if (obs) { obs.className = 'small pos'; obs.textContent = 'gravado'; }
+                        } catch (e) { ruins++; if (obs) { obs.className = 'small neg'; obs.textContent = /duplicate|23505/i.test(e.message + e.code) ? 'já existia igual' : (e.message || String(e)); } }
+                    }
+                } catch (e) { msg.className = 'small neg'; msg.textContent = 'Erro: ' + (e.message || e); btn.disabled = false; return; }
+                await carregarPatrimonio();
+                msg.className = ruins ? 'small neg' : 'small pos'; msg.textContent = `${ok} gravada(s)${ruins ? ` · ${ruins} com problema (veja o motivo na linha)` : ''}.`; btn.disabled = false;
+                if (!ruins) alertar(`${ok} lançamento(s) gravado(s) pelo print.`);
+            };
+        };
+    }
     /* ---------- Minhas carteiras: renomear, apagar uma, ou apagar tudo para recomeçar (sempre baixa um backup antes) ---------- */
     function painelCarteiras() {
         if (!DB.carteiras.length) return '<p class="small muted">Nenhuma carteira ainda. Importe um extrato ou crie uma ao lançar.</p>';
@@ -1967,7 +2071,7 @@
         clearTimeout(sk); if (ATUAL_H !== h) return;
         $('main').innerHTML = (temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
-        if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); }
+        if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
         document.querySelectorAll('[data-viraus]').forEach(el => el.addEventListener('click', async e => {
             e.preventDefault(); const a = ativoPor(el.dataset.viraus); if (!a) return;

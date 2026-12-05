@@ -7,6 +7,7 @@ rm -rf "$D"; mkdir -p "$D/data/dias" "$D/data/fundamentos" "$D/icons"
 cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp pro/icons/* "$D/icons/"
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
+mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"
 rm -f "$D/sw.js" "$D/pwa.js"   # a prévia não instala app nem service worker
 printf "window.LX_PRO_CONFIG={supabaseUrl:'https://demo.invalid',supabaseKey:'demo'};\n" > "$D/config.js"
 sed -i "s#\.\./data/#data/#g" "$D"/*.js
