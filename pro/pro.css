@@ -774,7 +774,7 @@ html[data-tema="claro"] .m-tile { color: var(--text); } html[data-tema="claro"] 
   html[data-tema="claro"] .app > .side { display: none !important; }
   html[data-tema="claro"] #menu-btn { display: none !important; }
   html[data-tema="claro"] .brand { width: auto; }
-  html[data-tema="claro"] .nav-sec { display: flex; gap: 4px; margin: -22px -24px 16px; padding: 0 20px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 64px; z-index: 15; overflow-x: auto; scrollbar-width: none; }
+  html[data-tema="claro"] .nav-sec { display: flex; gap: 4px; margin: -22px 0 16px; padding: 0 4px; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); border-bottom: 1px solid var(--line); position: sticky; top: 64px; z-index: 15; overflow-x: auto; scrollbar-width: none; }
   html[data-tema="claro"] .nav-sec a { display: flex; align-items: center; gap: 8px; padding: 13px 14px; color: var(--muted); font-weight: 600; font-size: 13.5px; white-space: nowrap; border-bottom: 2px solid transparent; text-decoration: none; }
   html[data-tema="claro"] .nav-sec a svg { width: 17px; height: 17px; }
   html[data-tema="claro"] .nav-sec a:hover { color: var(--text); }

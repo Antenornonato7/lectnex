@@ -1,4 +1,5 @@
 // Lectnex PRO 3.0: prints e verificações (Market Intelligence, Trading Desk, menu, celular, PWA) com dados de demonstração.
+// 04/12/2026: o padrão virou o visual claro com navegação no topo; esta suíte testa o shell com menu lateral (tema "ouro"). O claro é testado em ui.cjs.
 // Uso: node tests/pro/v3.cjs http://localhost:8766 [pasta-prints]
 const { chromium, devices } = require('playwright');
 const M = require('./mock.cjs');
@@ -11,7 +12,7 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
         p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errs.push(m.text()); });
         await p.clock.install({ time: new Date(AGORA) });
         await M.instalar(ctx, p, { agoraMs: AGORA });
-        await p.goto(BASE + '/pro/#/' + rota); await p.clock.runFor(2500); await p.waitForTimeout(600);
+        await p.goto(BASE + '/pro/?tema=ouro#/' + rota); await p.clock.runFor(2500); await p.waitForTimeout(600);
         return { ctx, p, errs };
     }
     const vazaX = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -47,7 +48,7 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       await p.click('#side-recolher'); await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('Ctrl+K');
       await p.fill('#search-q', 'monitor'); await p.waitForTimeout(100); const rb = await p.textContent('#search-res'); rb.includes('Market') ? ok('busca encontra o Market Overview') : erro('busca: ' + rb.slice(0, 100));
       await p.keyboard.press('Escape');
-      await p.goto(BASE + '/pro/#/correlacoes'); await p.clock.runFor(2000); (await p.textContent('#crumb')).includes('Matriz de correlação') ? ok('rota antiga #/correlacoes continua funcionando') : erro('rota antiga');
+      await p.goto(BASE + '/pro/?tema=ouro#/correlacoes'); await p.clock.runFor(2000); (await p.textContent('#crumb')).includes('Matriz de correlação') ? ok('rota antiga #/correlacoes continua funcionando') : erro('rota antiga');
       await ctx.close(); }
     // celular: barra inferior e central "Mais"
     { const { ctx, p } = await abrir(390, 844, 'visao', { hasTouch: true, isMobile: true });
@@ -81,11 +82,11 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       (await p.inputValue('#td-e')) === '128450' && (await p.inputValue('#td-st')) === '128300' && (await p.textContent('#td-tit')).includes('Confirmar') && (await p.inputValue('#td-est')).includes('LECTNEX A++') ? ok('"Operei" abre o diário preenchido (entrada, stop, estratégia)') : erro('prefill: ' + (await p.inputValue('#td-e')) + ' ' + (await p.inputValue('#td-est')));
       await p.fill('#td-s', '128750'); await p.click('#td-btn'); await p.clock.runFor(1500); await p.waitForTimeout(500);
       posts.some(b => b.includes('"sinal_id":"s1"')) ? ok('operação gravada ligada ao sinal (sinal_id)') : erro('sinal_id: ' + posts.join(' | ').slice(0, 200));
-      await p.goto(BASE + '/pro/#/desk'); await p.clock.runFor(2500); await p.waitForSelector('.lx-faixa', { timeout: 6000 }).catch(() => { }); (await p.$('.lx-faixa')) ? ok('Trading Desk mostra a faixa do LECTNEX ao vivo') : erro('faixa no desk');
+      await p.goto(BASE + '/pro/?tema=ouro#/desk'); await p.clock.runFor(2500); await p.waitForSelector('.lx-faixa', { timeout: 6000 }).catch(() => { }); (await p.$('.lx-faixa')) ? ok('Trading Desk mostra a faixa do LECTNEX ao vivo') : erro('faixa no desk');
       errs.length ? erro('painel erros: ' + errs.join('|').slice(0, 200)) : ok('painel sem erros');
       await ctx.close(); }
     { const { ctx, p } = await abrir(390, 844, 'lectnex'); const v = await vazaX(p); v > 0 ? erro('painel 390 vaza ' + v) : ok('painel 390 sem rolagem lateral'); if (OUT) await p.screenshot({ path: `${OUT}/lectnex-390.png`, fullPage: true });
-      await p.goto(BASE + '/pro/#/desk'); await p.clock.runFor(2500); if (OUT) await p.screenshot({ path: `${OUT}/desk-lectnex-390.png` }); await ctx.close(); }
+      await p.goto(BASE + '/pro/?tema=ouro#/desk'); await p.clock.runFor(2500); if (OUT) await p.screenshot({ path: `${OUT}/desk-lectnex-390.png` }); await ctx.close(); }
     // PWA: manifesto e service worker
     { const { ctx, p } = await abrir(1440, 900, 'visao');
       const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json())); man.display === 'standalone' && man.scope === '/pro/' && man.icons.length >= 3 ? ok('manifesto: standalone, escopo /pro/, ícones') : erro('manifesto');
