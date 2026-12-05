@@ -386,5 +386,56 @@
             </svg><div class="small" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px"><span><i class="rs-sw" style="background:var(--gold)"></i>Preço no fim do mês</span>${pm ? '<span><i class="rs-sw" style="background:var(--laranja,#F39200)"></i>Seu preço médio</span>' : ''}<span><i class="rs-sw" style="background:var(--pos);border-radius:50%"></i>Compra</span><span><i class="rs-sw" style="background:var(--neg);border-radius:50%"></i>Venda</span></div>`;
         }
     });
-    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos };
+
+    /* ---------- Assistente de recomeço: 1) carteiras  2) importar  3) conferir o que faltou ---------- */
+    const INST = ['Ágora', 'Santander', 'C6', 'WeBull', 'XP', 'Itaú', 'BTG', 'Nubank', 'Inter', 'Avenue'];
+    function conferencia(ctx) {
+        const r = ctx.resumoPat(), { DB } = ctx, P = [];
+        const semPreco = r.linhas.filter(l => l.pr == null && l.inf == null).map(l => l.a);
+        const rfSemSaldo = semPreco.filter(a => ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf', 'previdencia', 'caixa'].includes(a.classe));
+        const outrosSem = semPreco.filter(a => !rfSemSaldo.includes(a));
+        if (rfSemSaldo.length) P.push({ t: `${rfSemSaldo.length} renda(s) fixa(s)/previdência sem saldo atual`, d: 'Use "Atualizar valor" com o saldo do app do banco para o patrimônio ficar certo.', itens: rfSemSaldo, acao: a => `#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}`, rot: 'Atualizar valor' });
+        if (outrosSem.length) P.push({ t: `${outrosSem.length} ativo(s) sem cotação`, d: 'Confira o código e a classe (ex.: um ETF dos EUA cadastrado como ação da B3).', itens: outrosSem, acao: a => `#/ativo?id=${a.id}`, rot: 'Abrir ficha' });
+        if (r.velhos.length) P.push({ t: 'Saldos informados há mais de 45 dias', d: r.velhos.join(', '), itens: [] });
+        const vazias = DB.carteiras.filter(c => !DB.movs.some(m => m.carteira_id === c.id));
+        if (vazias.length) P.push({ t: `${vazias.length} carteira(s) sem lançamentos`, d: vazias.map(c => c.nome).join(', ') + ': importe o extrato ou lance o saldo inicial.', itens: [] });
+        const semProv = r.linhas.filter(l => ['fii'].includes(l.a.classe) && !DB.movs.some(m => m.ativo_id === l.a.id && m.tipo === 'rendimento')).map(l => l.a);
+        if (semProv.length) P.push({ t: `${semProv.length} FII(s) sem rendimentos lançados`, d: 'Importe o extrato de Movimentação da B3 para trazer os rendimentos (ou confira os anunciados em Proventos).', itens: [] });
+        return P;
+    }
+    function assistenteHTML(ctx) {
+        const { DB, esc } = ctx, temCart = DB.carteiras.length > 0, temMov = DB.movs.length > 0, P = temMov ? conferencia(ctx) : [];
+        if (temMov && !P.length) return '';
+        if (temMov && ctx.PREFS.assistenteOk === DB.movs.length) return '';
+        const passo = !temCart ? 1 : !temMov ? 2 : 3, st = n => n < passo ? 'ok' : n === passo ? 'on' : '';
+        const cab = `<div class="as-passos">${[['1', 'Carteiras'], ['2', 'Importar e lançar'], ['3', 'Conferir']].map(([n, t]) => `<div class="as-p ${st(+n)}"><b>${st(+n) === 'ok' ? '✓' : n}</b><span>${t}</span></div>`).join('<i></i>')}</div>`;
+        let corpo = '';
+        if (passo <= 2) corpo += `<div class="as-bloco"><h3>1. Suas carteiras ${temCart ? `<span class="pill">${DB.carteiras.length} criada(s)</span>` : ''}</h3>
+            ${temCart ? `<div class="as-chips">${DB.carteiras.map(c => `<span class="pill">${esc(c.nome)}${c.instituicao && c.instituicao !== c.nome ? ' · ' + esc(c.instituicao) : ''}</span>`).join('')}</div>` : '<p class="small muted">Uma carteira para cada corretora ou banco. Toque para criar:</p>'}
+            <div class="as-chips">${INST.filter(n => !DB.carteiras.some(c => (c.instituicao || c.nome) === n)).map(n => `<button type="button" class="btn btn-ghost as-inst" data-inst="${esc(n)}">+ ${esc(n)}</button>`).join('')}
+                <span class="as-outra"><input id="as-nova" type="text" maxlength="60" placeholder="outra instituição"><button type="button" class="btn btn-ghost" id="as-criar">Criar</button></span></div><div id="as-msg" class="small"></div></div>`;
+        if (passo >= 2 && !temMov) corpo += `<div class="as-bloco"><h3>2. Traga os investimentos</h3>
+            <div class="as-opcoes"><a class="as-op" href="#/movimentacoes"><b>Extrato da B3</b><span>Área do Investidor → Extratos → Negociação e Movimentação (.xlsx). Traz ações, FIIs, ETFs e proventos de uma vez.</span></a>
+            <a class="as-op" href="#/movimentacoes"><b>PDF da corretora</b><span>Nota de corretagem ou extrato em PDF (C6, Ágora…), lido no seu aparelho.</span></a>
+            <a class="as-op" href="#/movimentacoes"><b>Lançar à mão</b><span>Renda fixa, previdência e ações dos EUA: saldo inicial ou compras, depois "Atualizar valor" com o saldo do app.</span></a></div></div>`;
+        if (passo === 3) corpo += `<div class="as-bloco"><h3>3. Conferência: o que ainda falta</h3>${P.map(x => `<div class="as-item"><div><b>${esc(x.t)}</b><div class="small muted">${esc(x.d)}</div>
+            ${x.itens.length ? `<div class="as-chips" style="margin-top:6px">${x.itens.slice(0, 12).map(a => `<a class="pill" href="${x.acao(a)}" title="${esc(x.rot)}">${esc(a.codigo)} →</a>`).join('')}</div>` : ''}</div></div>`).join('')}
+            <p style="margin:10px 0 0"><button type="button" class="btn btn-ghost" id="as-ok">Está tudo certo, esconder</button></p></div>`;
+        return `<div class="panel as" style="margin-bottom:14px"><div class="rs-ph"><h2>${passo < 3 ? 'Monte sua carteira em 3 passos' : 'Quase lá: confira a carteira'}</h2><span class="src">ASSISTENTE</span></div>${cab}${corpo}</div>`;
+    }
+    function ligarAssistente(ctx) {
+        const msg = t => { const e = ctx.$('as-msg'); if (e) e.innerHTML = t; };
+        const criar = async inst => {
+            inst = (inst || '').trim().slice(0, 60); if (!inst) return;
+            msg('<span class="muted">Criando…</span>');
+            const { data, error } = await ctx.sb.from('pro_carteiras').insert({ nome: inst, instituicao: inst }).select().single();
+            if (error) { msg(`<span class="neg">${ctx.esc(error.message)}</span>`); return; }
+            ctx.DB.carteiras.push(data); ctx.render();
+        };
+        document.querySelectorAll('.as-inst').forEach(b => b.onclick = () => criar(b.dataset.inst));
+        const c = ctx.$('as-criar'); if (c) c.onclick = () => criar(ctx.$('as-nova').value);
+        const n = ctx.$('as-nova'); if (n) n.onkeydown = e => { if (e.key === 'Enter') criar(n.value); };
+        const ok = ctx.$('as-ok'); if (ok) ok.onclick = () => { ctx.PREFS.assistenteOk = ctx.DB.movs.length; ctx.salvarPrefs(); ctx.render(); };
+    }
+    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos, assistenteHTML, ligarAssistente };
 })();

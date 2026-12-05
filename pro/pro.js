@@ -654,9 +654,10 @@
             if (DB.erro) return `<div class="alert">Erro ao ler o banco: ${esc(DB.erro.message)}</div>`;
             const r = resumoPat(), total = r.mercado || 1, nr = r.mercado - r.custo;
             const k = (lbl, v, sub, c) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv ${c || ''}">${v}</div><div class="sub">${sub}</div></div></div>`;
+            if (!DB.movs.length && window.LXPRO_CARTEIRA) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>${window.LXPRO_CARTEIRA.assistenteHTML(CTX)}`;
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div><div class="panel build"><h2>Comece pelo cadastro</h2><p class="muted">Ainda não há movimentações. Cadastre a primeira em <a href="#/movimentacoes">Movimentações</a>: escolha (ou crie) a carteira, o ativo e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.</p></div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
-            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.assistenteHTML(CTX) + window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
             ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
@@ -1924,6 +1925,7 @@
             montarResumoMensal().catch(() => { });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
+        if (m.id === 'patrimonio' && window.LXPRO_CARTEIRA) window.LXPRO_CARTEIRA.ligarAssistente(CTX);
         if ((m.id === 'patrimonio' || m.id === 'ativos') && window.LXPRO_CARTEIRA) { window.LXPRO_CARTEIRA.ligarGrupos(CTX); if (m.id === 'patrimonio') window.LXPRO_CARTEIRA.montarResumoEvo(CTX); }
         document.querySelectorAll('#main [data-vis-pos]').forEach(b => b.onclick = () => { PREFS.visPos = b.dataset.visPos; salvarPrefs(); render(); });
         if (m.id === 'patrimonio') { try { montarRebal(); } catch (e) { const b = $('rebal'); if (b) b.innerHTML = `<h2>Rebalanceamento</h2><div class="alert">${esc(e.message || e)}</div>`; } }
