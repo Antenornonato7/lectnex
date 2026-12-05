@@ -403,12 +403,44 @@
     });
 
 
+
+    /* ---------- setor (ações, cadastro da CVM) e segmento (FIIs, informe da CVM), dos arquivos públicos do site ---------- */
+    async function carregarSetores(ctx) {
+        if (ctx.cache.setores) return ctx.cache.setores;
+        if (ctx.cache.setoresP) return ctx.cache.setoresP;
+        const pub = n => fetch('../data/fundamentos/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        ctx.cache.setoresP = Promise.all([pub('resumo'), pub('fiis')]).then(([E, F]) => {
+            const acao = {}, fii = {};
+            ((E && E.empresas) || []).forEach(e => { const st = (e.setor || '').replace(/^Emp\. Adm\. Part\. - /i, '').trim(); if (!st) return; (e.tks || [e.tk]).forEach(t => { acao[t] = st; acao[t.slice(0, 4)] = acao[t.slice(0, 4)] || st; }); });
+            ((F && F.fiis) || []).forEach(f => { if (f.segmento) fii[f.tk] = f.segmento; });
+            return (ctx.cache.setores = { acao, fii, ok: !!(E || F) });
+        });
+        return ctx.cache.setoresP;
+    }
+    function setorDe(ctx, a) {
+        const S = ctx.cache.setores || { acao: {}, fii: {} }, c = (a.codigo || '').toUpperCase().trim();
+        if (a.classe === 'acao' || a.classe === 'bdr') return S.acao[c] || S.acao[c.slice(0, 4)] || 'Sem setor no cadastro';
+        if (a.classe === 'etf') return 'ETFs (vários setores)';
+        if (a.classe === 'fii') return S.fii[c] || 'Sem segmento no informe';
+        return null;
+    }
+    function porSetor(ctx, classes) {
+        const r = ctx.resumoPat(), m = {};
+        r.linhas.filter(l => classes.includes(l.a.classe)).forEach(l => { const k = setorDe(ctx, l.a); if (!k) return; (m[k] = m[k] || { nome: k, v: 0, L: [] }).v += l.val; m[k].L.push(l.a.codigo); });
+        return Object.values(m).sort((a, b) => b.v - a.v);
+    }
+    function alertaSetorHTML(ctx) {
+        const lim = Number(ctx.PREFS.limiteSetor) || 0; if (!lim || !ctx.cache.setores) return '';
+        const tot = ctx.resumoPat().mercado || 1, acima = porSetor(ctx, ['acao', 'bdr', 'fii']).filter(x => !/^Sem |^ETFs|^Multicategoria$|^Outros$/.test(x.nome) && x.v / tot * 100 > lim);
+        if (!acima.length) return '';
+        return `<div class="alert" style="margin-bottom:14px"><b>Concentração acima do seu limite de ${String(lim).replace('.', ',')}%:</b> ${acima.map(x => `${ctx.esc(x.nome)} ${(x.v / tot * 100).toFixed(1).replace('.', ',')}% (${ctx.esc(x.L.slice(0, 4).join(', '))})`).join(' · ')}. <a href="#/consolidacao">Ver no Patrimônio</a></div>`;
+    }
     /* ---------- Patrimônio: evolução por período + consolidação (tipo, ativos, exterior) com posição ideal ---------- */
     function barras(ctx, itens, tot, comIdeal) {
         comIdeal = comIdeal && itens.some(i => i.ideal);
         const mx = Math.max(...itens.map(i => Math.max(i.v / tot * 100, comIdeal && i.ideal ? i.ideal : 0)), 1);
         return `<div class="cs-bars">${itens.map(i => { const p = i.v / tot * 100, dif = i.ideal ? i.ideal - p : null;
-            return `<div class="cs-b"><span class="cs-n">${i.href ? `<a href="${i.href}" class="mono">${ctx.esc(i.nome)}</a>` : ctx.esc(i.nome)}</span><span class="cs-v num pv">${ctx.brl(i.v)}</span><span class="cs-p num">${p.toFixed(2).replace('.', ',')}%</span>
+            return `<div class="cs-b"><span class="cs-n" ${i.tip ? `title="${ctx.esc(i.tip)}"` : ''}>${i.href ? `<a href="${i.href}" class="mono">${ctx.esc(i.nome)}</a>` : ctx.esc(i.nome)}${i.tip ? `<div class="small muted" style="font-weight:400;overflow:hidden;text-overflow:ellipsis">${ctx.esc(i.tip)}</div>` : ''}</span><span class="cs-v num pv">${ctx.brl(i.v)}</span><span class="cs-p num">${p.toFixed(2).replace('.', ',')}%</span>
                 <span class="cs-t"><i style="width:${(p / mx * 100).toFixed(1)}%;background:${i.cor}"></i>${comIdeal && i.ideal ? `<em style="left:${(i.ideal / mx * 100).toFixed(1)}%" title="ideal ${i.ideal}%"></em>` : ''}</span>
                 ${comIdeal ? `<span class="cs-i small">${i.ideal ? `ideal ${String(i.ideal).replace('.', ',')}% · <b class="${Math.abs(dif) < 0.5 ? 'muted' : dif > 0 ? 'gold' : 'neg'}">${Math.abs(dif) < 0.5 ? 'no alvo' : dif > 0 ? 'comprar ' + ctx.brl(tot * dif / 100) : 'acima ' + ctx.brl(-tot * dif / 100)}</b>` : '<span class="muted">sem ideal</span>'}</span>` : ''}</div>`; }).join('')}</div>`;
     }
@@ -423,16 +455,21 @@
             let itens;
             if (vis === 'tipo') itens = porG;
             else if (vis === 'ativos') itens = r.linhas.map((l, i) => ({ nome: l.a.codigo, v: l.val, cor: grupoDe(l.a.classe)[3], ideal: Number(AA[l.a.id]) || 0, href: `#/ativo?id=${l.a.id}` }));
+            else if (vis === 'setor' || vis === 'segmento') { const lim = Number(ctx.PREFS.limiteSetor) || 0;
+                itens = porSetor(ctx, vis === 'setor' ? ['acao', 'bdr', 'etf'] : ['fii']).map((x, k) => ({ nome: x.nome + (lim && !/^Sem |^ETFs|^Multicategoria$|^Outros$/.test(x.nome) && x.v / tot * 100 > lim ? '  ⚠' : ''), v: x.v, cor: PAL[k % PAL.length], tip: x.L.join(', ') })); }
             else { const ex = r.linhas.filter(l => EXT.includes(l.a.classe) || l.a.moeda === 'USD').reduce((a, l) => a + l.val, 0); itens = [{ nome: 'Brasil', v: tot - ex, cor: '#37A2DA' }, { nome: 'Exterior (dólar)', v: ex, cor: '#FFDB5C' }].filter(x => x.v > 0); }
             const seg = (k, v, t, at) => `<button type="button" data-${k}="${v}" class="${at ? 'on' : ''}">${t}</button>`;
             const top = itens.slice(0, 12);
             return `${cab('Patrimônio', 'Como o dinheiro está distribuído hoje e como cresceu. Ative a posição ideal para ver quanto falta em cada parte.')}
             <div class="panel"><div class="rs-ph"><h2>Evolução do patrimônio</h2><div class="seg">${seg('cs-per', 12, '12 meses', per === 12)}${seg('cs-per', 24, '24 meses', per === 24)}${seg('cs-per', 0, 'Tudo', per === 0)}</div></div><div id="cs-evo"><div class="lx-skel" style="height:200px"></div></div></div>
             <h2 style="margin:20px 0 10px">Consolidação do patrimônio</h2>
-            <div class="panel"><div class="rs-ph" style="flex-wrap:wrap;gap:10px"><div class="seg">${seg('cs-vis', 'tipo', 'Tipo de ativos', vis === 'tipo')}${seg('cs-vis', 'ativos', 'Ativos', vis === 'ativos')}${seg('cs-vis', 'ext', 'Exposição ao exterior', vis === 'ext')}</div>
-                <label class="cs-tg small"><input type="checkbox" id="cs-ideal" ${ide ? 'checked' : ''}> Exibir posição ideal</label></div>
-                <div class="cs-wrap">${donut(top.map((i, k) => ({ nome: i.nome, v: i.v, cor: vis === 'ativos' ? PAL[k % PAL.length] : i.cor })), 190)}${barras(ctx, vis === 'ativos' ? itens.map((i, k) => Object.assign({}, i, { cor: k < 12 ? PAL[k % PAL.length] : '#CBD5E1' })) : itens, tot, ide && vis !== 'ext')}</div>
-                ${ide && vis !== 'ext' && !(vis === 'tipo' ? Object.keys(alvo).length : Object.keys(AA).length) ? `<p class="small muted" style="margin:8px 0 0">Nenhuma posição ideal definida ainda. ${vis === 'tipo' ? 'Defina o % por classe em <a href="#/analise">Análise</a>.' : 'Defina o % de cada ativo em <a href="#/ativos">Posições → Tabela completa</a>.'}</p>` : ''}</div>
+            <div class="panel"><div class="rs-ph" style="flex-wrap:wrap;gap:10px"><div class="seg cs-seg">${seg('cs-vis', 'tipo', 'Tipo de ativos', vis === 'tipo')}${seg('cs-vis', 'ativos', 'Ativos', vis === 'ativos')}${seg('cs-vis', 'ext', 'Exposição ao exterior', vis === 'ext')}${seg('cs-vis', 'setor', 'Ações por setor', vis === 'setor')}${seg('cs-vis', 'segmento', 'FIIs por segmento', vis === 'segmento')}</div>
+                ${vis === 'setor' || vis === 'segmento' ? `<label class="cs-tg small">Avisar quando um setor passar de <input id="cs-lim" type="number" min="0" max="100" step="1" inputmode="numeric" value="${ctx.PREFS.limiteSetor || ''}" placeholder="—" style="width:64px;min-height:30px"> % da carteira</label>` : `<label class="cs-tg small"><input type="checkbox" id="cs-ideal" ${ide ? 'checked' : ''}> Exibir posição ideal</label>`}</div>
+                ${(vis === 'setor' || vis === 'segmento') && !ctx.cache.setores ? '<p class="small muted">Carregando o cadastro da CVM…</p>' : ''}
+                ${(vis === 'setor' || vis === 'segmento') && ctx.cache.setores && !itens.length ? `<p class="small muted">Nenhum${vis === 'setor' ? 'a ação' : ' FII'} na carteira.</p>` : ''}
+                <div class="cs-wrap">${donut(top.map((i, k) => ({ nome: i.nome, v: i.v, cor: vis === 'ativos' ? PAL[k % PAL.length] : i.cor })), 190)}${vis === 'setor' || vis === 'segmento' ? barras(ctx, itens, tot, false) : barras(ctx, vis === 'ativos' ? itens.map((i, k) => Object.assign({}, i, { cor: k < 12 ? PAL[k % PAL.length] : '#CBD5E1' })) : itens, tot, ide && vis !== 'ext')}</div>
+                ${vis === 'setor' || vis === 'segmento' ? `<p class="small muted" style="margin:10px 0 0">% sobre a carteira toda. Fonte: ${vis === 'setor' ? 'cadastro de companhias abertas da CVM (setor de atividade)' : 'informe mensal de FIIs da CVM (segmento de atuação declarado pelo fundo; muitos se declaram "Multicategoria")'}.</p>` : ''}
+                ${ide && !['ext', 'setor', 'segmento'].includes(vis) && !(vis === 'tipo' ? Object.keys(alvo).length : Object.keys(AA).length) ? `<p class="small muted" style="margin:8px 0 0">Nenhuma posição ideal definida ainda. ${vis === 'tipo' ? 'Defina o % por classe em <a href="#/analise">Análise</a>.' : 'Defina o % de cada ativo em <a href="#/ativos">Posições → Tabela completa</a>.'}</p>` : ''}</div>
             ${porG.filter(x => x.L.length > 1).map(x => { const tg = x.v; return `<div class="panel" style="margin-top:12px"><div class="rs-ph"><h2><i class="cs-dot" style="background:${x.cor}"></i>${ctx.esc(x.nome)}</h2><span class="src">${x.L.length} ATIVOS · ${ctx.brl(tg)}</span></div>
                 ${barras(ctx, x.L.map((l, k) => ({ nome: l.a.codigo, v: l.val, cor: PAL[k % PAL.length], ideal: AA[l.a.id] ? +(Number(AA[l.a.id]) / (tg / tot)).toFixed(1) : 0, href: `#/ativo?id=${l.a.id}` })), tg, ide)}</div>`; }).join('')}`;
         },
@@ -440,6 +477,9 @@
             document.querySelectorAll('[data-cs-vis]').forEach(b => b.onclick = () => { ctx.cache.csVis = b.dataset.csVis; ctx.render(); });
             document.querySelectorAll('[data-cs-per]').forEach(b => b.onclick = () => { ctx.cache.csPer = +b.dataset.csPer; ctx.render(); });
             const t = ctx.$('cs-ideal'); if (t) t.onchange = () => { ctx.cache.csIdeal = t.checked; ctx.render(); };
+            const on = document.querySelector('.cs-seg .on'); if (on && on.parentElement.scrollWidth > on.parentElement.clientWidth) on.parentElement.scrollLeft = on.offsetLeft - 12;
+            const li = ctx.$('cs-lim'); if (li) li.onchange = () => { const v = Number(li.value); if (v > 0) ctx.PREFS.limiteSetor = Math.min(100, v); else delete ctx.PREFS.limiteSetor; ctx.salvarPrefs(); ctx.render(); };
+            if (!ctx.cache.setores && ['setor', 'segmento'].includes(ctx.cache.csVis)) carregarSetores(ctx).then(() => { if (location.hash.startsWith('#/consolidacao')) ctx.render(); });
             montarResumoEvo(ctx, { box: 'cs-evo', n: ctx.cache.csPer == null ? 12 : ctx.cache.csPer });
         }
     });
@@ -480,6 +520,7 @@
         return `<div class="panel as" style="margin-bottom:14px"><div class="rs-ph"><h2>${passo < 3 ? 'Monte sua carteira em 3 passos' : 'Quase lá: confira a carteira'}</h2><span class="src">ASSISTENTE</span></div>${cab}${corpo}</div>`;
     }
     function ligarAssistente(ctx) {
+        if (Number(ctx.PREFS.limiteSetor) > 0 && !ctx.cache.setores) carregarSetores(ctx).then(() => { if (location.hash === '' || location.hash.startsWith('#/patrimonio')) ctx.render(); });
         const msg = t => { const e = ctx.$('as-msg'); if (e) e.innerHTML = t; };
         const criar = async inst => {
             inst = (inst || '').trim().slice(0, 60); if (!inst) return;
@@ -493,5 +534,5 @@
         const n = ctx.$('as-nova'); if (n) n.onkeydown = e => { if (e.key === 'Enter') criar(n.value); };
         const ok = ctx.$('as-ok'); if (ok) ok.onclick = () => { ctx.PREFS.assistenteOk = ctx.DB.movs.length; ctx.salvarPrefs(); ctx.render(); };
     }
-    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos, assistenteHTML, ligarAssistente };
+    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos, assistenteHTML, ligarAssistente, alertaSetorHTML };
 })();
