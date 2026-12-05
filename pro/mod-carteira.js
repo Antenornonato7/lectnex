@@ -10,7 +10,7 @@
     const PROV = ['dividendo', 'jcp', 'rendimento'];
     const cab = (t, s) => `<div class="page-h"><h1>Carteira<span class="dot">·</span><em>${t}</em></h1>${s ? `<p class="muted small" style="margin:4px 0 0">${s}</p>` : ''}</div>`;
     const pc = (v, d = 2) => { if (v == null || !isFinite(v)) return '—'; if (Math.abs(v) < 0.5 * Math.pow(10, -d - 2)) v = 0; return `${v > 0 ? '+' : ''}${(v * 100).toFixed(d).replace('.', ',')}%`; };
-    const cor = v => v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+    const cor = v => v == null || Math.abs(v) < 5e-5 ? '' : v > 0 ? 'pos' : 'neg';
     const mesK = d => d.slice(0, 7);
     const somaObj = o => Object.values(o).reduce((a, b) => a + b, 0);
 
