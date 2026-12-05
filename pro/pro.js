@@ -1743,11 +1743,14 @@
             const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
             // a carteira certa para a instituição do extrato: mesmo nome curto (C6, XP, Ágora = AGORA) ou palavra marcante em comum
             const cartDe = inst => { const t = semAc(inst), curto = semAc(nomeInst(inst)); if (!t) return null;
-                return DB.carteiras.find(c => [semAc(c.nome), semAc(c.instituicao)].some(n => n && (n === curto || n === t)))
+                return DB.carteiras.find(c => [semAc(c.nome), semAc(c.instituicao)].some(n => n && (n === curto || n === t || (curto.length >= 2 && n.startsWith(curto + ' ') && n.length <= curto.length + 2))))
                     || DB.carteiras.find(c => { const n = semAc(`${c.instituicao || ''} ${c.nome}`); return t.split(/[\s.,-]+/).filter(w => w.length > 3 && !/LTDA|CORRETORA|DISTRIBUIDORA|TITULOS|VALORES|MOBILIARIOS|BANCO|INVESTIMENTOS/.test(w)).some(w => n.split(/[\s.,-]+/).includes(w)); }) || null; };
             // já lançada? mesmo ativo, data, tipo e quantidade (ou valor)
             const repetida = r => { const a = codDe(r.codigo, r.cetip); return a && DB.movs.some(m => m.ativo_id === a.id && m.data === r.data && m.tipo === r.tipo && (r.quantidade != null && m.quantidade != null ? Math.abs(m.quantidade - r.quantidade) < 1e-6 : Math.abs((m.valor || 0) - (r.valor || 0)) < 0.01)); };
             const temNeg = R.formato.includes('Negociação');
+            // o banco só aceita código de até 40 letras: "TESOURO PREFIXADO COM JUROS SEMESTRAIS 2037" (43) vira "TESOURO PREFIXADO JUROS SEMESTRAIS 2037"; o nome completo vai para o nome do ativo
+            const curto = c => { c = String(c || '').trim(); if (c.length <= 40) return c; const k = c.replace(/\s+COM\s+JUROS\s+SEMESTRAIS/i, ' JUROS SEMESTRAIS').replace(/\s+APOSENTADORIA\s+EXTRA/i, ''); return (k.length <= 40 ? k : k.slice(0, 40)).trim(); };
+            R.linhas.forEach(r => { const c = curto(r.codigo); if (c !== r.codigo) { r.nomeLongo = String(r.codigo).trim(); r.codigo = c; } });
             const L = R.linhas.map((r, i) => Object.assign(r, { i, rep: !r.ignorar && repetida(r), cart: cartDe(r.instituicao) }));
             const validas = L.filter(r => !r.ignorar);
             const tipoTxt = r => TIPOS[r.tipo] || r.mov || r.tipo;
@@ -1787,10 +1790,10 @@
                         const r0 = sel.find(r => r.codigo === cod);
                         if (codDe(cod, r0.cetip)) continue;
                         $('imp-msg').textContent = `cadastrando ${cod}…`;
-                        let reg = { codigo: cod, moeda: 'BRL', pais: 'BR' };
+                        let reg = { codigo: cod, moeda: 'BRL', pais: 'BR' }; if (r0.nomeLongo) reg.nome = r0.nomeLongo.slice(0, 120);
                         const rf = /^TESOURO/.test(cod) ? lerRendaFixa(cod) : null;
                         if (r0.ativo) { reg = Object.assign(reg, r0.ativo); }
-                        else if (rf) { reg = Object.assign(reg, { classe: 'tesouro', rf_indexador: rf.rf_indexador || null, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria', nome: cod.replace(/^TESOURO/, 'Tesouro') }); }
+                        else if (rf) { reg = Object.assign(reg, { classe: 'tesouro', rf_indexador: rf.rf_indexador || null, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria', nome: (r0.nomeLongo || cod).replace(/^TESOURO/, 'Tesouro').slice(0, 120) }); }
                         else { const r = await identificar(cod); reg.classe = (r && r.classe) || (/11B?$/.test(cod) ? 'fii' : 'acao'); if (r && r.nome) reg.nome = String(r.nome).slice(0, 120); }
                         const { data, error } = await sb.from('pro_ativos').insert(reg).select().single(); if (error) throw error; DB.ativos.push(data);
                     }
