@@ -252,5 +252,78 @@
         }
     });
 
-    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML };
+
+    /* ---------- Resumo no formato de plataforma: 4 cartões, evolução + alocação, ativos agrupados por classe ---------- */
+    const GRUPOS = [['br', 'Ações e ETFs Brasil', ['acao', 'etf', 'bdr'], '#00756C'], ['fii', 'FIIs', ['fii'], '#2E90FA'], ['us', 'Exterior', ['acao_us', 'etf_us', 'reit'], '#7A5AF8'],
+        ['rf', 'Renda fixa', ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf'], '#F39200'], ['prev', 'Previdência', ['previdencia'], '#0C1A2A'],
+        ['cripto', 'Cripto', ['cripto'], '#DC6803'], ['outro', 'Caixa e outros', ['caixa', 'outro'], '#98A2B3']];
+    const grupoDe = classe => GRUPOS.find(g => g[2].includes(classe)) || GRUPOS[GRUPOS.length - 1];
+    function donut(fatias, tam = 168) {
+        const tot = fatias.reduce((x, f) => x + f.v, 0) || 1, r = tam / 2 - 14, c = 2 * Math.PI * r; let ac = 0;
+        return `<svg width="${tam}" height="${tam}" style="width:${tam}px;height:${tam}px;max-width:none;flex:0 0 auto" viewBox="0 0 ${tam} ${tam}" role="img" aria-label="Alocação por classe">
+            ${fatias.map(f => { const l = c * f.v / tot, o = `<circle cx="${tam / 2}" cy="${tam / 2}" r="${r}" fill="none" stroke="${f.cor}" stroke-width="24" stroke-dasharray="${Math.max(0, l - 1.5).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-ac).toFixed(2)}" transform="rotate(-90 ${tam / 2} ${tam / 2})"><title>${f.nome}: ${(f.v / tot * 100).toFixed(1)}%</title></circle>`; ac += l; return o; }).join('')}
+        </svg>`;
+    }
+    function resumoTopoHTML(ctx) {
+        const r = ctx.resumoPat(), P = proventos(ctx), { brl, esc } = ctx, tot = r.mercado || 0;
+        const ganho = tot - r.custo, lucro = ganho + r.realizado + r.proventos;
+        const card = (ico, rot, val, linhas) => `<div class="rs-card"><div class="rs-h">${ico}<span>${rot}</span></div><div class="rs-v pv">${val}</div>${linhas}</div>`;
+        const ln = (a, b) => `<div class="rs-l"><span class="muted small">${a}</span><span class="pv small">${b}</span></div>`;
+        const I = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+        const porG = GRUPOS.map(g => ({ k: g[0], nome: g[1], cor: g[3], v: g[2].reduce((x, c) => x + (r.porClasse[c] || 0), 0) })).filter(g => g.v > 0).sort((a, b) => b.v - a.v);
+        return `<div class="rs-cards">
+            ${card(I('<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'), 'Patrimônio total', `${brl(tot)} <span class="small ${cor(r.custo ? ganho / r.custo : 0)}">${pc(r.custo ? ganho / r.custo : 0)}</span>`, ln('Valor investido', brl(r.custo)))}
+            ${card(I('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'), 'Lucro total', `<span class="${cor(lucro)}">${brl(lucro)}</span>`, `<div class="rs-2">${ln('Ganho de capital', brl(ganho + r.realizado))}${ln('Proventos recebidos', brl(r.proventos))}</div>`)}
+            ${card(I('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6"/>'), 'Proventos (12 meses)', brl(P.tot12), ln('Média mensal', brl(P.media12)))}
+            <div class="rs-card" id="rs-rent"><div class="rs-h">${I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<span>Rentabilidade</span></div><div class="rs-2"><div><div class="muted small">Últimos 12 meses</div><div class="rs-v" id="rs-r12">…</div></div><div><div class="muted small">Desde o início</div><div class="rs-v" id="rs-rt">…</div></div></div><div class="small muted" id="rs-rcdi"></div></div>
+        </div>
+        <div class="rs-row">
+            <div class="panel"><div class="rs-ph"><h2>Evolução do patrimônio</h2><span class="src">12 MESES</span></div><div id="rs-evo"><div class="lx-skel" style="height:200px"></div></div></div>
+            <div class="panel"><div class="rs-ph"><h2>Ativos na carteira</h2><span class="src">POR CLASSE</span></div>
+                <div class="rs-don">${donut(porG)}<div class="rs-leg">${porG.map(g => `<div><i style="background:${g.cor}"></i><span>${esc(g.nome)}</span><b class="num">${(g.v / tot * 100).toFixed(1).replace('.', ',')}%</b></div>`).join('')}</div></div></div>
+        </div>`;
+    }
+    async function montarResumoEvo(ctx) {
+        const box = ctx.$('rs-evo'); if (!box) return;
+        let S; try { S = await serie(ctx); } catch (_) { box.innerHTML = '<p class="small muted">Histórico indisponível agora.</p>'; return; }
+        if (!ctx.$('rs-evo')) return;
+        const sm = (S.sm || []).slice(-12); if (!sm.length) { box.innerHTML = '<p class="small muted">Aparece com o histórico de movimentações.</p>'; return; }
+        const all = S.sm, u = all.slice(-12), r12 = acumula(u, x => x.r), rt = acumula(all, x => x.r), c12 = acumula(u, x => S.H.cdi[x.mes]);
+        const set = (id, v) => { const e = ctx.$(id); if (e) { e.textContent = pc(v); e.className = 'rs-v ' + cor(v); } };
+        set('rs-r12', r12); set('rs-rt', rt); const rc = ctx.$('rs-rcdi'); if (rc && c12 > 0) rc.textContent = `${(r12 / c12 * 100).toFixed(0)}% do CDI em 12 meses (CDI ${pc(c12)})`;
+        const W = 640, H = 210, pad = 46, bw = (W - pad - 6) / sm.length, mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
+        const Y = v => 8 + (H - 30) * (1 - v / mx), fmtK = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : Math.round(v);
+        const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Valor aplicado e ganho de capital por mês">
+            ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">R$ ${fmtK(mx * f)}</text>`).join('')}
+            ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = pad + i * bw + bw * .18, w = bw * .64;
+                return `<g><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
+                <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--gold)"/>
+                ${g > 0 ? `<rect x="${x0.toFixed(1)}" y="${Y(ap + g).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(ap) - Y(ap + g)).toFixed(1)}" rx="2" style="fill:var(--gold2);opacity:.45"/>` : ''}
+                <text x="${(x0 + w / 2).toFixed(1)}" y="${H - 6}" font-size="12" text-anchor="middle" style="fill:var(--faint)">${MS[+x.mes.slice(5) - 1]}</text></g>`; }).join('')}
+        </svg><div class="small" style="display:flex;gap:16px;margin-top:4px"><span><i class="rs-sw" style="background:var(--gold)"></i>Valor aplicado</span><span><i class="rs-sw" style="background:var(--gold2);opacity:.45"></i>Ganho de capital</span></div>`;
+    }
+    /* ativos agrupados por classe, com cabeçalho do grupo (ativos, valor, rentabilidade, % na carteira / % ideal) */
+    function gruposHTML(ctx, linhas, completo) {
+        const r = ctx.resumoPat(), tot = r.mercado || 1, alvo = ctx.PREFS.alvo || {}, { brl, esc, num } = ctx;
+        const aberto = ctx.cache.gruposAbertos || {};
+        return GRUPOS.map(g => {
+            const L = linhas.filter(l => g[2].includes(l.a.classe)); if (!L.length) return '';
+            const v = L.reduce((x, l) => x + l.val, 0), c = L.reduce((x, l) => x + l.cst, 0), rent = c ? v / c - 1 : 0, ideal = Number(alvo[g[0]]) || 0, fechado = aberto[g[0]] === false;
+            return `<div class="panel gr-cls" style="margin-top:12px;padding:0;overflow:hidden">
+                <button type="button" class="gr-h" data-gr="${g[0]}" aria-expanded="${!fechado}"><span class="gr-t"><i style="background:${g[3]}"></i>${esc(g[1])}</span>
+                    <span class="gr-m"><span><small>Ativos</small>${L.length}</span><span><small>Valor total</small><b class="pv">${brl(v)}</b></span><span><small>Rentabilidade</small><b class="${cor(rent)}">${pc(rent)}</b></span><span><small>% na carteira</small>${(v / tot * 100).toFixed(0)}%${ideal ? ` / ${ideal}%` : ''}</span></span><span class="gr-x">${fechado ? '▸' : '▾'}</span></button>
+                ${fechado ? '' : `<div style="overflow-x:auto"><table class="gr-tb"><thead><tr><th>Ativo</th><th class="r">Quant.</th><th class="r">Preço médio</th><th class="r">Preço atual</th><th class="r">Rentabilidade</th><th class="r">Saldo</th><th class="r">% carteira</th>${completo ? '<th class="r">% no grupo</th>' : ''}</tr></thead><tbody>
+                ${L.sort((a, b) => b.val - a.val).map(l => { const rr = l.cst ? l.val / l.cst - 1 : null, temP = l.pr != null || l.inf != null;
+                    return `<tr><td><a href="#/movimentacoes?ativo=${l.a.id}" class="mono" style="font-weight:700">${esc(l.a.codigo)}</a>${l.a.nome && completo ? `<div class="small muted" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.a.nome)}</div>` : ''}</td>
+                    <td class="r num pv">${num(l.p.qtd, l.p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${brl(l.p.pm * (l.cst && l.p.custo ? l.cst / l.p.custo : 1))}</td><td class="r num">${l.pr != null ? brl(l.pr) : `<span class="muted small">${l.inf != null ? 'valor informado' : 'sem cotação'}</span><div><a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(l.a.codigo)}">Atualizar valor</a></div>`}</td>
+                    <td class="r num">${temP && rr != null ? `<span class="chip-r ${cor(rr)}">${pc(rr)}</span>` : '—'}</td><td class="r num pv">${brl(l.val)}</td><td class="r num">${(l.val / tot * 100).toFixed(2).replace('.', ',')}%</td>${completo ? `<td class="r num">${(l.val / v * 100).toFixed(1).replace('.', ',')}%</td>` : ''}</tr>`; }).join('')}
+                </tbody></table></div>`}
+            </div>`;
+        }).join('');
+    }
+    function ligarGrupos(ctx) {
+        document.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { const A = Object.assign({}, ctx.cache.gruposAbertos || {}); A[b.dataset.gr] = A[b.dataset.gr] === false; ctx.cache.gruposAbertos = A; ctx.render(); });
+    }
+    window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos };
 })();
