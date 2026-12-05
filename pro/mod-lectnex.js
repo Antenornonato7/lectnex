@@ -5,7 +5,9 @@
 (function () {
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
-    const COR = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', azul: '#38BDF8', roxo: '#A855F7', muted: '#9CA3AF', line: '#232D38', txt: '#E2E8F0' };
+    const COR_ESC = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', azul: '#38BDF8', roxo: '#A855F7', muted: '#9CA3AF', line: '#232D38', txt: '#E2E8F0' };
+    const COR_CLA = { pos: '#079455', neg: '#D92D20', ouro: '#00756C', ouro2: '#DC6803', azul: '#2E90FA', roxo: '#7A5AF8', muted: '#5D6B82', line: '#E4E7EC', txt: '#101828' };
+    const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const ENTRADAS = ['entrada_smc', 'entrada_ancora_4h'];
     const brtParts = d => { const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(d), g = t => f.find(x => x.type === t).value; return { data: `${g('year')}-${g('month')}-${g('day')}`, hm: `${g('hour')}:${g('minute')}`, wd: g('weekday') }; };
     const hora = s => s ? brtParts(new Date(s)).hm : '—';
@@ -63,9 +65,9 @@
             s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cor}" stroke-opacity="${tr === 1 ? .55 : .9}" stroke-dasharray="${tr === 1 ? '4 4' : tr === 2 ? '1 4' : '0'}" stroke-width="${tr === 0 ? 1.4 : 1}"/>
                 <text x="${W - R + 6}" y="${(ly + 4).toFixed(1)}" fill="${cor}" stroke="none" font-size="10.5" font-family="Inter, sans-serif">${nome} ${ctx.num(v, 0)}</text>`; });
         const d = est.map((e, i) => e.dados.preco == null ? '' : `${i && est[i - 1].dados.preco != null ? 'L' : 'M'}${X(i).toFixed(1)},${Y(e.dados.preco).toFixed(1)}`).join('');
-        s += `<path d="${d}" fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linejoin="round"/>`;
+        s += `<path d="${d}" fill="none" stroke="${document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'}" stroke-width="1.8" stroke-linejoin="round"/>`;
         est.forEach((e, i) => { if (i && e.dados.lado && !est[i - 1].dados.lado) { const c = e.dados.lado > 0 ? COR.pos : COR.neg, x = X(i), y = Y(e.dados.preco || e.dados.entrada); s += `<path d="M${x - 6},${y + (e.dados.lado > 0 ? 14 : -14)} L${x + 6},${y + (e.dados.lado > 0 ? 14 : -14)} L${x},${y + (e.dados.lado > 0 ? 4 : -4)} Z" fill="${c}" stroke="none"/>`; } });
-        const ul = est[est.length - 1]; s += `<circle cx="${X(est.length - 1).toFixed(1)}" cy="${Y(ul.dados.preco).toFixed(1)}" r="4" fill="#F1F5F9" stroke="none"/>`;
+        const ul = est[est.length - 1]; s += `<circle cx="${X(est.length - 1).toFixed(1)}" cy="${Y(ul.dados.preco).toFixed(1)}" r="4" fill="${document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'}" stroke="none"/>`;
         [0, Math.floor(est.length / 2), est.length - 1].forEach((i, k) => { s += `<text x="${X(i).toFixed(1)}" y="${H - 6}" fill="#9CA3AF" stroke="none" font-size="11" text-anchor="${k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}" font-family="Inter, sans-serif">${hora(est[i].barra_em)}</text>`; });
         el.innerHTML = s + '</svg>';
     }

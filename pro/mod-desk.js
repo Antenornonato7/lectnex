@@ -6,7 +6,10 @@
 (function () {
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
-    const COR = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', roxo: '#A855F7', laranja: '#FF6B35', muted: '#9CA3AF', faint: '#6B7280', line: '#232D38' };
+    // cores do Trading Desk: no visual claro, tons sóbrios (os neon foram feitos para o fundo preto)
+    const COR_ESC = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', roxo: '#A855F7', laranja: '#FF6B35', muted: '#9CA3AF', faint: '#6B7280', line: '#232D38' };
+    const COR_CLA = { pos: '#079455', neg: '#D92D20', ouro: '#00756C', ouro2: '#DC6803', roxo: '#7A5AF8', laranja: '#F39200', muted: '#5D6B82', faint: '#98A2B3', line: '#E4E7EC' };
+    const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const soma = a => a.reduce((x, y) => x + y, 0);
 
@@ -303,14 +306,14 @@
             const spAc = rol(a => a.filter(t => t.liq > 0).length / a.length * 100), spPf = rol(a => { const g = soma(a.filter(t => t.liq > 0).map(t => t.liq)), p = -soma(a.filter(t => t.liq < 0).map(t => t.liq)); return p ? g / p : null; });
             const cv = curvaDe(L), spDd = cv.slice(-40).map(p => p.dd), spRr = rol(a => { const g = a.filter(t => t.liq > 0), p = a.filter(t => t.liq < 0); return g.length && p.length ? (soma(g.map(t => t.liq)) / g.length) / (-soma(p.map(t => t.liq)) / p.length) : null; });
             const ddMax = Math.min(0, ...cv.map(p => p.dd));
-            const k = (cls, ico, lbl, v, sub, serie, cor, ord) => `<div class="d-card d-kpi ${cls}" style="--o:${ord}"><div class="d-card-h">${ico}<b>${lbl}</b></div><div class="d-card-v" style="color:${cor}">${v}</div><div class="d-card-s" style="color:${cor === '#F1F5F9' ? COR.muted : cor}">${sub}</div>${sparkline(serie, cor)}</div>`;
-            const corV = v => v == null ? '#F1F5F9' : v > 0 ? COR.pos : v < 0 ? COR.neg : '#F1F5F9';
+            const k = (cls, ico, lbl, v, sub, serie, cor, ord) => `<div class="d-card d-kpi ${cls}" style="--o:${ord}"><div class="d-card-h">${ico}<b>${lbl}</b></div><div class="d-card-v" style="color:${cor}">${v}</div><div class="d-card-s" style="color:${cor === (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9') ? COR.muted : cor}">${sub}</div>${sparkline(serie, cor)}</div>`;
+            const corV = v => v == null ? (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9') : v > 0 ? COR.pos : v < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9');
             const kpis = k('o-k-dia', IC.barras, 'Resultado do Dia', `<span class="pv">${brlS(ctx, mtD.liq)}</span>`, D.length ? `${pctCap(mtD.liq) || D.length + ' operaç' + (D.length > 1 ? 'ões' : 'ão')}` : 'sem operações hoje', spDia, corV(mtD.liq))
                 + k('o-k-mes', IC.cifrao, 'Resultado do Mês', `<span class="pv">${brlS(ctx, mtM.liq)}</span>`, Mm.length ? (pctCap(mtM.liq) || `${Mm.length} operações`) : 'sem operações no mês', spMes, corV(mtM.liq))
-                + k('o-k-ac', IC.alvo, 'Taxa de Acerto', mt.pGanho == null ? '—' : ctx.num(mt.pGanho * 100, 1) + '%', `${mt.n} operaç${mt.n === 1 ? 'ão' : 'ões'}${Mm.length ? ' no mês' : ''}`, spAc, '#F1F5F9')
-                + k('o-k-pf', IC.camadas, 'Profit Factor', mt.pf == null ? '—' : ctx.num(mt.pf, 2), mt.pf == null ? 'precisa de ganhos e perdas' : mt.pf >= 1 ? 'ganhos maiores que perdas' : 'perdas maiores que ganhos', spPf, '#F1F5F9')
-                + k('o-k-dd', IC.queda, 'Drawdown Máx.', cap ? pctS(ctx, ddMax / cap * 100) : `<span class="pv">${brlS(ctx, ddMax)}</span>`, cap ? `<span class="pv">${brlS(ctx, ddMax)}</span> desde o início` : 'configure o capital em Gestão de risco', spDd, ddMax < 0 ? COR.neg : '#F1F5F9')
-                + k('o-k-rr', IC.balanca, 'R/R Médio', mt.payoff == null ? '—' : ctx.num(mt.payoff, 2), 'ganho médio ÷ perda média', spRr, '#F1F5F9');
+                + k('o-k-ac', IC.alvo, 'Taxa de Acerto', mt.pGanho == null ? '—' : ctx.num(mt.pGanho * 100, 1) + '%', `${mt.n} operaç${mt.n === 1 ? 'ão' : 'ões'}${Mm.length ? ' no mês' : ''}`, spAc, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
+                + k('o-k-pf', IC.camadas, 'Profit Factor', mt.pf == null ? '—' : ctx.num(mt.pf, 2), mt.pf == null ? 'precisa de ganhos e perdas' : mt.pf >= 1 ? 'ganhos maiores que perdas' : 'perdas maiores que ganhos', spPf, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
+                + k('o-k-dd', IC.queda, 'Drawdown Máx.', cap ? pctS(ctx, ddMax / cap * 100) : `<span class="pv">${brlS(ctx, ddMax)}</span>`, cap ? `<span class="pv">${brlS(ctx, ddMax)}</span> desde o início` : 'configure o capital em Gestão de risco', spDd, ddMax < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
+                + k('o-k-rr', IC.balanca, 'R/R Médio', mt.payoff == null ? '—' : ctx.num(mt.payoff, 2), 'ganho médio ÷ perda média', spRr, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'));
             // status operacional
             const perdaDia = -Math.min(0, mtD.liq), seqHoje = (() => { let s = 0, m = 0; D.forEach(t => { if (t.liq < 0) { s++; m = Math.max(m, s); } else s = 0; }); return m; })();
             let st, stc, stt;
