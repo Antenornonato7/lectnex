@@ -659,3 +659,19 @@ html[data-tema="ouro"] .main svg [stroke="var(--dado)"] { stroke: var(--gold2); 
 @media (max-width: 600px) { .rb .rb-b { display: none; } .dp-g { grid-template-columns: 1fr 1fr; gap: 8px; } .dp-v { flex-wrap: wrap; } .dp-v b { font-size: 15px; } }
 .rb-dm { display: none; margin-top: 2px; }
 @media (max-width: 600px) { .rb .rb-d { display: none; } .rb-dm { display: block; } .rb .rb-in { width: 58px; } }
+/* Abas da carteira (Wealth Management) */
+.abas-cart{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 16px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.abas-cart::-webkit-scrollbar{display:none}
+.abas-cart a{flex:0 0 auto;padding:10px 14px;font-size:13px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.abas-cart a:hover{color:var(--text,#e6edf3)}
+.abas-cart a.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}
+/* tabelas ano × mês */
+.tb-ano th,.tb-ano td{padding:6px 7px;white-space:nowrap}
+.tb-ano td:first-child,.tb-ano th:first-child{position:sticky;left:0;background:var(--panel,#0f1b2b);z-index:1}
+/* Análise: botões de pilar */
+.an-pil{background:none;border:1px solid transparent;border-radius:10px;padding:6px 8px;color:inherit;cursor:pointer;text-align:center;min-width:92px}
+.an-pil:hover{border-color:var(--line)}.an-pil.on{border-color:var(--gold)}
+.an-lista{display:flex;flex-direction:column}
+.an-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.an-item:last-child{border-bottom:0}
+.an-item .pill{flex:0 0 auto}

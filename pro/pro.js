@@ -59,7 +59,7 @@
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
-            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
+            ['patrimonio', 'Patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
         { id: 'research', secao: 'rc', nome: 'Research Center', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
@@ -683,6 +683,7 @@
             if (!r.linhas.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1></div><div class="empty">Nenhuma posição aberta. Lance movimentações em <a href="#/movimentacoes">Movimentações</a>.</div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Meus ativos</em></h1>
                 ${chips.length > 1 ? `<div class="seg"><button class="${fc ? '' : 'on'}" data-go-h="#/ativos">Todos</button>${chips.map(c => `<button class="${fc === c ? 'on' : ''}" data-go-h="#/ativos?classe=${c}">${esc(CLASSES[c])}</button>`).join('')}</div>` : ''}</div>
+            ${!fc && window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.destaquesHTML(CTX) : ''}
             <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
             ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${nomeAtivo(a) ? `<div class="muted small">${esc(nomeAtivo(a))}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
@@ -855,6 +856,7 @@
                     ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${brl(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
                     <p class="small muted" style="margin:10px 0 0">Só o que o fundo já anunciou oficialmente. Projeções estatísticas (sempre separadas do anunciado) entram numa etapa seguinte. Datas com e pagamentos de ações (dividendos e JCP) entram com a importação.</p></div>
             </div>
+            ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.proventosHTML(CTX) : ''}
             ${previsaoDividendos()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Histórico de recebimentos</h2><table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Valor</th><th>Observação</th></tr></thead><tbody>
                 ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${brl(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
@@ -1844,11 +1846,16 @@
         });
     }
     // o que os módulos externos enxergam do terminal
+    /* abas da carteira no topo das telas de Wealth Management (rolam na horizontal no celular) */
+    const ABAS_CART = [['patrimonio', 'Resumo'], ['ativos', 'Posições'], ['dividendos', 'Proventos'], ['rentabilidade', 'Rentabilidade'], ['analise', 'Análise'], ['movimentacoes', 'Lançamentos'], ['ir', 'IR do mês'], ['ir-anual', 'IRPF'], ['metas', 'Metas'], ['renda-fixa', 'Renda fixa'], ['internacional', 'Câmbio']];
+    function abasCarteira(id) {
+        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+    }
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
-        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id)
+        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira()
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -1875,7 +1882,7 @@
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = html; if (nav === true) window.scrollTo(0, 0);
+        $('main').innerHTML = (m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
