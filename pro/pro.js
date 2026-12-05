@@ -739,9 +739,9 @@
                 <button class="btn btn-gold" id="mv-btn" type="submit" style="margin-top:10px">Gravar</button> <button class="btn btn-ghost" id="mv-cancel" type="button" style="margin-top:10px" hidden>Cancelar edição</button>
                 <p class="small muted" style="margin:10px 0 0">Movimentação igual a uma já gravada (mesma carteira, ativo, data, tipo e valores) é recusada pelo banco. Tudo fica no histórico de alterações.</p>
             </form>
-            <div class="panel"><h2>Resumo</h2><p>${DB.movs.length} movimentação(ões) · ${DB.ativos.length} ativo(s) · ${DB.carteiras.length} carteira(s)</p>
+            <div class="panel" id="gc"><h2>Minhas carteiras</h2><p class="small muted" style="margin:0 0 8px">${DB.movs.length} movimentação(ões) · ${DB.ativos.length} ativo(s) · ${DB.carteiras.length} carteira(s)</p>
                 ${filtro ? `<p class="note">Filtrando: <b>${esc((ativoPor(filtro) || {}).codigo)}</b> · <a href="#/movimentacoes">ver todas</a></p>` : ''}
-                <p class="small muted">Importar notas e extratos da Toro (PDF/CSV/XLSX) é a próxima etapa desta fase.</p></div>
+                ${painelCarteiras()}</div>
             </div>
             ${painelSugestoes()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Lançamentos ${filtro ? '' : '(mais recentes)'}</h2>
@@ -1724,6 +1724,55 @@
         }, { once: true }));
     }
     /* ---------- importação dos extratos da B3 (pro/importar.js lê o arquivo; aqui: conferência e gravação) ---------- */
+
+    /* ---------- Minhas carteiras: renomear, apagar uma, ou apagar tudo para recomeçar (sempre baixa um backup antes) ---------- */
+    function painelCarteiras() {
+        if (!DB.carteiras.length) return '<p class="small muted">Nenhuma carteira ainda. Importe um extrato ou crie uma ao lançar.</p>';
+        const n = id => DB.movs.filter(m => m.carteira_id === id).length;
+        return `<div class="gc-l">${DB.carteiras.map(c => `<div class="gc-i" data-gc="${c.id}"><div class="gc-n"><b>${esc(c.nome)}</b>${c.instituicao && c.instituicao !== c.nome ? `<div class="small muted">${esc(c.instituicao)}</div>` : ''}</div>
+            <span class="small muted num">${n(c.id)} mov.</span><span class="gc-b"><button type="button" class="btn btn-ghost" data-gc-ren="${c.id}">Renomear</button><button type="button" class="btn btn-ghost gc-del" data-gc-del="${c.id}">Apagar</button></span></div>`).join('')}</div>
+            <div class="gc-tudo"><button type="button" class="btn btn-ghost gc-del" data-gc-del="__tudo">Apagar toda a carteira de investimentos</button><span class="small muted">Para recomeçar do zero. Os trades do Trading Desk não são tocados.</span></div>
+            <div id="gc-conf"></div>`;
+    }
+    function ligarCarteiras() {
+        const box = $('gc'); if (!box) return;
+        const conf = $('gc-conf'), baixar = (nome, obj) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }));
+            a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); };
+        box.querySelectorAll('[data-gc-ren]').forEach(b => b.onclick = () => {
+            const c = DB.carteiras.find(x => x.id === b.dataset.gcRen), cel = box.querySelector(`[data-gc="${c.id}"] .gc-n`);
+            cel.innerHTML = `<input type="text" maxlength="60" value="${esc(c.nome)}" aria-label="Novo nome"> <button type="button" class="btn btn-gold">Salvar</button> <span class="small"></span>`;
+            const inp = cel.querySelector('input'), msg = cel.querySelector('span'); inp.focus(); inp.select();
+            const salvar = async () => { const nome = inp.value.trim().slice(0, 60); if (!nome || nome === c.nome) { render(); return; }
+                const { error } = await sb.from('pro_carteiras').update({ nome }).eq('id', c.id);
+                if (error) { msg.className = 'small neg'; msg.textContent = /duplicate|23505/i.test(error.message + error.code) ? 'Já existe uma carteira com esse nome.' : error.message; return; }
+                c.nome = nome; render(); };
+            cel.querySelector('button').onclick = salvar; inp.onkeydown = e => { if (e.key === 'Enter') salvar(); if (e.key === 'Escape') render(); };
+        });
+        box.querySelectorAll('[data-gc-del]').forEach(b => b.onclick = () => {
+            const tudo = b.dataset.gcDel === '__tudo', alvo = tudo ? DB.carteiras.slice() : DB.carteiras.filter(c => c.id === b.dataset.gcDel), ids = alvo.map(c => c.id);
+            const movs = DB.movs.filter(m => ids.includes(m.carteira_id)), usados = new Set(DB.movs.filter(m => !ids.includes(m.carteira_id)).map(m => m.ativo_id));
+            const ativos = tudo ? DB.ativos.slice() : DB.ativos.filter(a => movs.some(m => m.ativo_id === a.id) && !usados.has(a.id));
+            conf.innerHTML = `<div class="gc-c"><b>${tudo ? 'Apagar toda a carteira de investimentos?' : `Apagar a carteira ${esc(alvo[0].nome)}?`}</b>
+                <p class="small" style="margin:6px 0">Vai apagar ${alvo.length} carteira(s), ${movs.length} movimentação(ões) e ${ativos.length} ativo(s)${tudo ? '' : ' que só existiam nela'}. Antes, o PRO baixa um arquivo de backup (.json) no seu aparelho. Os trades do Trading Desk ficam.</p>
+                <label class="small">Para confirmar, digite <b>APAGAR</b>: <input id="gc-txt" type="text" autocomplete="off" style="width:120px"></label>
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn gc-go" id="gc-go" disabled>Baixar backup e apagar</button><button type="button" class="btn btn-ghost" id="gc-cancel">Cancelar</button></div><div id="gc-msg" class="small" style="margin-top:6px"></div></div>`;
+            conf.scrollIntoView({ block: 'nearest' });
+            const txt = $('gc-txt'), go = $('gc-go'), msg = $('gc-msg'); txt.focus();
+            txt.oninput = () => { go.disabled = txt.value.trim().toUpperCase() !== 'APAGAR'; };
+            $('gc-cancel').onclick = () => { conf.innerHTML = ''; };
+            go.onclick = async () => {
+                go.disabled = true; txt.disabled = true;
+                try {
+                    baixar(`lectnex-backup-carteira-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`, { versao: 1, criado_em: new Date().toISOString(), carteiras: alvo, ativos, movimentacoes: movs });
+                    msg.textContent = 'Backup baixado. Apagando…';
+                    for (const id of ids) { const { error } = await sb.from('pro_movimentacoes').delete().eq('carteira_id', id); if (error) throw error; }
+                    for (let i = 0; i < ativos.length; i += 100) { const { error } = await sb.from('pro_ativos').delete().in('id', ativos.slice(i, i + 100).map(a => a.id)); if (error) throw error; }
+                    for (const id of ids) { const { error } = await sb.from('pro_carteiras').delete().eq('id', id); if (error) throw error; }
+                    await carregarPatrimonio(); alertar && alertar(tudo ? 'Carteira apagada. Pronto para importar de novo.' : 'Carteira apagada.'); render();
+                } catch (e) { msg.className = 'small neg'; msg.textContent = 'Parou com erro: ' + (e.message || e) + '. O backup já foi baixado; recarregue a página para ver o que ficou.'; await carregarPatrimonio().catch(() => {}); }
+            };
+        });
+    }
     function ligarImportacao() {
         const inp = $('imp-arq'), box = $('imp-res'); if (!inp || !window.LXImport) return;
         inp.onchange = async () => {
@@ -1740,7 +1789,7 @@
             // nota de renda fixa: o mesmo título pode já existir pelo código CETIP guardado no nome
             const codDe = (c, cetip) => (DB.ativos.find(a => a.codigo === c) || DB.ativos.find(a => a.codigo.replace(/[^A-Z0-9]/g, '') === String(c).replace(/[^A-Z0-9]/g, '')) || (cetip ? DB.ativos.find(a => (a.nome || '').includes(cetip)) : null));
             const semAc = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
-            const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
+            const nomeInst = i => String(i || '').replace(/\(brasil\)|\bs\s*[\/.]\s*a\b\.?|\bsa\b/gi, ' ').replace(/\b(banco|corretora|distribuidora|de|e|titulos|t[ií]tulos|valores|mobili[aá]rios|ctvm|cctvm|ccvm|dtvm|ltda|investimentos)\b/gi, ' ').replace(/[^\wÀ-ú ]/g, ' ').replace(/\s+/g, ' ').trim() || String(i).trim();
             // a carteira certa para a instituição do extrato: mesmo nome curto (C6, XP, Ágora = AGORA) ou palavra marcante em comum
             const cartDe = inst => { const t = semAc(inst), curto = semAc(nomeInst(inst)); if (!t) return null;
                 return DB.carteiras.find(c => [semAc(c.nome), semAc(c.instituicao)].some(n => n && (n === curto || n === t || (curto.length >= 2 && n.startsWith(curto + ' ') && n.length <= curto.length + 2))))
@@ -1918,7 +1967,7 @@
         clearTimeout(sk); if (ATUAL_H !== h) return;
         $('main').innerHTML = (temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
-        if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); }
+        if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
         document.querySelectorAll('[data-viraus]').forEach(el => el.addEventListener('click', async e => {
             e.preventDefault(); const a = ativoPor(el.dataset.viraus); if (!a) return;
