@@ -1,117 +1,151 @@
 {
-  "tipo": "pregao",
-  "data": "2026-12-04",
-  "gerado_em": "2026-12-04T07:50:00-03:00",
-  "titulo": "Pacote fiscal e payroll no mesmo dia; Nasdaq futuro cai quase 2%",
+  "tipo": "sem-pregao",
+  "data": "2026-12-05",
+  "gerado_em": "2026-12-05T08:20:00-03:00",
+  "titulo": "Pacote fiscal deve chegar na segunda, às vésperas da superquarta",
   "resumo": [
-    "O Ibovespa caiu 1,11% ontem, a 170.703 pontos, na terceira queda seguida, e o dólar à vista subiu 1,64%, a R$ 5,679, segundo a CNN Brasil; os juros futuros subiram em todos os vencimentos. Segundo a Exame, citando o Estadão, a piora veio depois que Lula barrou a proposta de limitar o crescimento dos gastos com saúde e educação.",
-    "Lula, Alcolumbre e Motta acertaram que o novo pacote fiscal será apresentado hoje, por PEC e ao menos um projeto de lei, informou o InfoMoney com base no Broadcast; valor e horário do anúncio não foram divulgados. É o evento local que pode mexer no prêmio do DI longo e no WDO ao longo do dia.",
-    "Às 10h30 sai o payroll de novembro: consenso perto de 90 mil vagas (pesquisa Reuters: 86 mil; anterior: 165 mil) e desemprego em 4,1%. É o último grande dado de emprego antes do Fed de 9/12, que tem 92% de chance de alta de 0,25 p.p. no CME FedWatch.",
-    "Nas últimas três divulgações do emprego americano, o WIN variou +0,10%, +0,23% e −0,38% nos 30 minutos seguintes, e o WDO +0,26%, −0,04% e +0,14%. Desde 2024, quando o payroll veio acima do consenso, a mediana foi de −0,21% no WIN e +0,07% no WDO.",
-    "Lá fora, os futuros de Nova York caem (S&P −0,79%, Nasdaq −1,85%) depois que o Wall Street Journal informou que a receita anualizada da OpenAI ficou cerca de 20% abaixo da meta interna, reacendendo o temor com IA; o VIX sobe 11,97% e o Brent recua 2,21%."
+    "O Ibovespa fechou a sexta em queda de 0,25%, a 170.284,48 pontos, na quarta baixa seguida, e acumulou −3,56% na semana; o dólar à vista subiu 0,39%, a R$ 5,708, quinta alta seguida e +3,50% na semana, segundo a Agência Brasil.",
+    "Os juros futuros fecharam em alta, mas longe das máximas: o DI para janeiro de 2035 foi a 14,465% (+15 pontos-base no dia e +33 na semana), segundo a Reuters, publicada no InfoMoney. O motivo foi o adiamento do novo pacote fiscal.",
+    "O presidente da Câmara, Hugo Motta, disse ao Globo que foi avisado pelo governo de que o pacote “deve vir na segunda-feira”; o blog de Valdo Cruz (G1), citado pela SpaceMoney, fala em envio na segunda ou na terça. Pessoas envolvidas nas conversas estimam impacto de R$ 50 bi a R$ 80 bi. O conteúdo é o principal vetor para o DI longo e o WDO na abertura.",
+    "O payroll americano mostrou perda de 6 mil vagas em novembro (consenso: +90 mil) e o Treasury de 10 anos recuou a 5,02%, mas o alívio externo não chegou ao real; em Nova York, o S&P 500 caiu 1,47% e o Nasdaq 2,37%.",
+    "A semana que vem concentra eventos: superquarta com Fed (16h) e Copom (18h30) no dia 9, CPI americano no dia 10 e IPCA de novembro no dia 11. O mercado espera manutenção da Selic em 13,75%."
   ],
   "pontos": [
     {
-      "titulo": "Governo apresenta pacote fiscal hoje",
-      "texto": "PEC e projeto de lei; valor ainda não divulgado. O conteúdo mexe no prêmio do DI longo e no WDO."
+      "titulo": "Pacote fiscal pode sair seg. ou ter.",
+      "texto": "PEC e projeto de lei de R$ 50 bi a 80 bi, segundo fontes; composição mexe no DI longo e no WDO."
     },
     {
-      "titulo": "Payroll de novembro às 10h30",
-      "texto": "Consenso perto de 90 mil vagas (ant.: 165 mil); último dado de emprego antes do Fed de 9/12."
+      "titulo": "Superquarta: Fed e Copom no dia 9",
+      "texto": "Fed às 16h e Copom às 18h30; mercado espera Selic mantida em 13,75%. Dia de volatilidade em WDO e DI."
     },
     {
-      "titulo": "Nasdaq futuro cai 1,85% com OpenAI",
-      "texto": "Receita abaixo da meta, segundo o WSJ; aversão a risco tende a pesar no EWZ e no WIN."
+      "titulo": "CPI dos EUA (10/12) e IPCA (11/12)",
+      "texto": "Inflação logo depois das decisões de juros; os dois dados mexem nos vértices curtos e no dólar."
     }
   ],
-  "termometro": {
-    "win": {
-      "leitura": "bearish",
-      "motivo": "Em linha com o sinal quantitativo: S&P futuro −0,79%, Nasdaq futuro −1,85%, EWZ −0,45% e Brent −2,21% antes da abertura, depois de três quedas seguidas do Ibovespa. Um pacote fiscal crível hoje e o payroll às 10h30 são os riscos de inversão."
-    },
-    "wdo": {
-      "leitura": "bullish",
-      "motivo": "Em linha com o sinal quantitativo: VIX +11,97%, DXY +0,19% e S&P futuro −0,79%, depois de alta de 1,64% do dólar ontem com a frustração fiscal. Medidas fiscais convincentes ou payroll fraco às 10h30 podem limitar a alta."
-    }
-  },
   "destaques": [
     {
-      "hora": "10h30",
-      "evento": "Payroll, desemprego e salários de novembro (EUA)",
-      "por_que": "Consenso perto de 90 mil vagas, desemprego de 4,1% e salário +0,3% no mês; define o tom para o Fed de 9/12."
+      "hora": "seg 8h25",
+      "evento": "Boletim Focus (BCB)",
+      "por_que": "Projeções de IPCA, Selic e câmbio às vésperas do Copom de 9/12."
     },
     {
-      "hora": "12h",
-      "evento": "Confiança do consumidor de Michigan, preliminar de dezembro (EUA)",
-      "por_que": "Anterior de 51,5; as expectativas de inflação mexem nas apostas para o Fed."
-    },
-    {
-      "hora": "15h",
-      "evento": "Balança comercial de novembro (MDIC)",
-      "por_que": "Fluxo comercial de fim de ano afeta a oferta de dólares no WDO."
-    },
-    {
-      "hora": "A definir",
-      "evento": "Apresentação do novo pacote fiscal (governo e Congresso)",
-      "por_que": "PEC e projeto de lei; tamanho e medidas definem o prêmio de risco no DI longo e no câmbio."
+      "hora": "seg/ter",
+      "evento": "Envio do novo pacote fiscal ao Congresso (horário a definir)",
+      "por_que": "PEC e projeto de lei; tamanho e composição definem o prêmio de risco no DI longo e no câmbio."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 fut.", "variacao": "−0,79%" },
-    { "ativo": "Nasdaq fut.", "variacao": "−1,85%" },
-    { "ativo": "DXY", "variacao": "+0,19%" },
-    { "ativo": "EWZ (pré)", "variacao": "−0,45%" },
-    { "ativo": "VIX", "variacao": "+11,97%" },
-    { "ativo": "Brent", "variacao": "−2,21%" }
+    {
+      "ativo": "S&P 500 (sex)",
+      "variacao": "−1,47%"
+    },
+    {
+      "ativo": "Nasdaq (sex)",
+      "variacao": "−2,37%"
+    },
+    {
+      "ativo": "Dow Jones (sex)",
+      "variacao": "−0,77%"
+    },
+    {
+      "ativo": "Treasury 10 anos",
+      "variacao": "−5 bps (5,02%)"
+    },
+    {
+      "ativo": "DXY",
+      "variacao": "−0,13%"
+    },
+    {
+      "ativo": "Brent fev.",
+      "variacao": "−1,41%"
+    }
   ],
   "noticias": [
     {
-      "titulo": "Lula, Alcolumbre e Motta acertam anúncio do pacote fiscal para esta sexta",
-      "fonte": "InfoMoney (Estadão Conteúdo)",
-      "hora": "14h42 (qui)",
-      "url": "https://www.infomoney.com.br/politica/lula-alcolumbre-e-motta-fazem-acordo-para-anunciar-ajuste-fiscal-na-sexta-feira/",
-      "por_que": "Segundo o Broadcast, o pacote deve vir por PEC e ao menos um projeto de lei, com corte e contenção de despesas e aumento de receitas; pessoas ouvidas citam redução de emendas e gatilhos no BPC. Medidas concretas podem aliviar o prêmio no DI longo e no câmbio.",
-      "impacto": { "win": "alta", "wdo": "baixa", "di": "baixa" }
+      "titulo": "Anúncio do novo pacote fiscal fica para a próxima semana, diz Motta",
+      "fonte": "InfoMoney (Agência O Globo)",
+      "hora": "12h48 (sex)",
+      "url": "https://www.infomoney.com.br/politica/anuncio-de-novo-pacote-fiscal-do-governo-deve-acontecer-na-proxima-semana/",
+      "por_que": "Hugo Motta disse ao Globo que o pacote “deve vir na segunda-feira”; pessoas envolvidas estimam impacto de R$ 50 bi a R$ 80 bi, com emendas, precatórios e meta de corte de despesas. Medidas críveis tendem a aliviar o prêmio no DI longo e no câmbio na abertura.",
+      "impacto": {
+        "win": "alta",
+        "wdo": "baixa",
+        "di": "baixa"
+      }
     },
     {
-      "titulo": "Ibovespa cai 1,11% e dólar sobe 1,64%, a R$ 5,679, à espera de medidas fiscais",
+      "titulo": "Juros futuros fecham em alta, longe das máximas, com pacote fiscal no foco",
+      "fonte": "InfoMoney (Reuters)",
+      "hora": "17h39 (sex)",
+      "url": "https://www.infomoney.com.br/mercados/taxas-fecham-em-alta-mas-distantes-dos-picos-da-sessao-com-pacote-fiscal-no-foco/",
+      "por_que": "DI jan/35 a 14,465% (+15 bps) e jan/28 a 13,76% (+8 bps); segundo o blog de Valdo Cruz (G1), citado pela Reuters, as medidas seriam discutidas no fim de semana com Luiz Carlos Trabuco. A curva longa entra na semana com prêmio fiscal alto.",
+      "impacto": {
+        "di": "alta"
+      }
+    },
+    {
+      "titulo": "Dólar fecha a R$ 5,708 e sobe 3,5% na semana; Ibovespa tem 4ª queda",
+      "fonte": "Agência Brasil",
+      "hora": "19h43 (sex)",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana",
+      "por_que": "Quinta alta seguida do dólar, mesmo com o DXY em queda depois do payroll fraco; o Ibovespa caiu 0,25%, a 170.284,48 pontos (−3,56% na semana). Sinal de que o vetor do câmbio é local, à espera do fiscal.",
+      "impacto": {
+        "win": "baixa",
+        "wdo": "alta"
+      }
+    },
+    {
+      "titulo": "Moretti descarta envio do pacote na sexta e diz que ainda não há números",
       "fonte": "CNN Brasil",
-      "hora": "20h06 (qui)",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-3-dezembro-2026/",
-      "por_que": "Terceira queda seguida do índice, a 170.703 pontos, com o mercado cobrando os planos oficiais da nova equipe da Fazenda; o WIN abre de um nível mais baixo e o WDO, de um patamar mais alto.",
-      "impacto": { "win": "baixa", "wdo": "alta" }
+      "hora": "09h24 (sex)",
+      "url": "https://www.cnnbrasil.com.br/economia/pacote-fiscal-do-governo-deve-ser-enviado-ao-congresso-na-proxima-semana/",
+      "por_que": "O ministro do Planejamento, Bruno Moretti, descartou o envio na sexta e disse que ainda não há números concretos; as medidas são elaboradas com Trabuco e devem vir por PEC. Sem valor oficial, o mercado segue cobrando prêmio no DI e no WDO até o anúncio.",
+      "impacto": {
+        "wdo": "alta",
+        "di": "alta"
+      }
     },
     {
-      "titulo": "Lula barra limite para gastos com saúde e educação no pacote, diz Estadão",
-      "fonte": "Exame",
-      "hora": "18h47 (qui)",
-      "url": "https://exame.com/invest/mercados/ibovespa-hoje-03-12-2026/",
-      "por_que": "Segundo o Estadão, citado pela Exame, a Fazenda enviou 35 medidas e Lula vetou a que limitava essas despesas a 2,5% ao ano; os juros futuros subiram em todos os vencimentos com o receio de um pacote mais tímido.",
-      "impacto": { "wdo": "alta", "di": "alta" }
-    },
-    {
-      "titulo": "Futuros de NY caem após reportagem sobre receita da OpenAI, com payroll no radar",
-      "fonte": "Yahoo Finance",
-      "hora": "06h04",
-      "url": "https://sg.finance.yahoo.com/news/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html",
-      "por_que": "Segundo o Wall Street Journal, a receita anualizada da OpenAI ficou em cerca de US$ 50 bi, 20% abaixo da meta interna; Nvidia, AMD e Micron caem mais de 3% no pré-mercado. Aversão a risco em NY costuma pesar no EWZ e favorecer o dólar contra emergentes.",
-      "impacto": { "win": "baixa", "wdo": "alta" }
-    },
-    {
-      "titulo": "Brent cai a US$ 90,93 e Fed tem 92% de chance de alta, mostra FedWatch",
-      "fonte": "TipRanks",
-      "hora": "07h36",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment",
-      "por_que": "Brent recua 2,19% com estoques maiores nos EUA, apesar dos ataques a petroleiros em Ormuz, o que tira apoio de Petrobras no WIN; a pesquisa Reuters projeta 86 mil vagas no payroll, e um número forte reforça a alta de juros nos EUA.",
-      "impacto": { "win": "baixa" }
+      "titulo": "Balança comercial tem superávit de US$ 7,66 bi em novembro",
+      "fonte": "Agência Brasil",
+      "hora": "17h20 (sex)",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/balanca-comercial-tem-segundo-maior-superavit-para-meses-de-novembro",
+      "por_que": "Segundo maior saldo para novembro na série do MDIC, com exportações de petróleo em forte alta; fluxo comercial positivo ajuda a oferta de dólares, mas o MDIC reduziu a projeção de superávit de 2026 para US$ 84,4 bi.",
+      "impacto": {
+        "wdo": "baixa"
+      }
     }
   ],
+  "proximo_pregao": {
+    "data": "2026-12-07",
+    "o_que_esperar": "A abertura de segunda deve girar em torno do pacote fiscal, que pode ser enviado ao Congresso na segunda ou na terça, e do Focus às 8h25. Em Nova York, a queda de sexta com o temor sobre IA e o payroll negativo seguem no radar antes da superquarta de 9/12."
+  },
   "fontes": [
-    { "titulo": "CNN Brasil — Dólar tem alta firme e vai a R$ 5,67 à espera de medidas fiscais; Bolsa cai", "url": "https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-3-dezembro-2026/" },
-    { "titulo": "InfoMoney — Lula, Alcolumbre e Motta fazem acordo para anunciar ajuste fiscal na sexta-feira", "url": "https://www.infomoney.com.br/politica/lula-alcolumbre-e-motta-fazem-acordo-para-anunciar-ajuste-fiscal-na-sexta-feira/" },
-    { "titulo": "Exame — Ibovespa perde os 171 mil pontos e dólar dispara após governo descartar cortes na Saúde e Educação", "url": "https://exame.com/invest/mercados/ibovespa-hoje-03-12-2026/" },
-    { "titulo": "Correio Braziliense — Governo prepara anúncio de novo pacote de ajuste fiscal nesta sexta-feira", "url": "https://www.correiobraziliense.com.br/economia/2026/12/7548789-governo-prepara-anuncio-de-novo-pacote-de-ajuste-fiscal-nesta-sexta-feira.html" },
-    { "titulo": "Yahoo Finance — Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck", "url": "https://sg.finance.yahoo.com/news/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html" },
-    { "titulo": "TipRanks — Markets Await Jobs Report; OpenAI Revenue Miss Weighs on Sentiment", "url": "https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment" }
+    {
+      "titulo": "Agência Brasil — Dólar fecha acima de R$ 5,70 e sobe 3,5% na semana",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana"
+    },
+    {
+      "titulo": "InfoMoney — Anúncio de novo pacote fiscal do governo deve acontecer na próxima semana",
+      "url": "https://www.infomoney.com.br/politica/anuncio-de-novo-pacote-fiscal-do-governo-deve-acontecer-na-proxima-semana/"
+    },
+    {
+      "titulo": "InfoMoney (Reuters) — Taxas fecham em alta, mas distantes dos picos da sessão, com pacote fiscal no foco",
+      "url": "https://www.infomoney.com.br/mercados/taxas-fecham-em-alta-mas-distantes-dos-picos-da-sessao-com-pacote-fiscal-no-foco/"
+    },
+    {
+      "titulo": "CNN Brasil — Pacote fiscal do governo deve ser enviado ao Congresso na próxima semana",
+      "url": "https://www.cnnbrasil.com.br/economia/pacote-fiscal-do-governo-deve-ser-enviado-ao-congresso-na-proxima-semana/"
+    },
+    {
+      "titulo": "SpaceMoney — Envio de novo pacote fiscal fica para a próxima semana",
+      "url": "https://www.spacemoney.com.br/politica/ajuste-fiscal-congresso-adiado/"
+    },
+    {
+      "titulo": "Money Times — Ibovespa tem 4º dia seguido de perdas com pressão de NY; dólar sobe a R$ 5,70",
+      "url": "https://www.moneytimes.com.br/ibovespa-4-12-26-lils/"
+    }
   ]
 }

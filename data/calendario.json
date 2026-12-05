@@ -1,118 +1,11 @@
 {
-  "atualizado_em": "2026-12-04T21:25:00-03:00",
+  "atualizado_em": "2026-12-05T08:20:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-04",
-      "hora": "07h",
-      "pais": "EU",
-      "evento": "Vendas no varejo da zona do euro (out)",
-      "importancia": 1,
-      "anterior": "+0,4% em 12 meses",
-      "consenso": "+0,4% em 12 meses",
-      "resultado": "+0,1% em 12 meses",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Consumo europeu mexe no euro e, por tabela, no DXY. Anterior e consenso segundo a TD Economics.",
-      "tipo": "varejo-zona-euro",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-04",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Payroll — criação de vagas (nov, BLS)",
-      "importancia": 3,
-      "anterior": "165 mil",
-      "consenso": "90 mil",
-      "resultado": "−6 mil",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Último grande dado de emprego antes do Fed de 8 e 9/12, quando o CME FedWatch mostra 92% de chance de alta de 0,25 p.p. Consenso de 90 mil (FactSet e pesquisa Bloomberg); a pesquisa Reuters aponta 86 mil. Emprego forte tende a fortalecer o dólar global.",
-      "tipo": "payroll",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Payroll bem abaixo do consenso costuma enfraquecer o dólar global e aliviar os juros americanos, o que tende a pesar no WDO e no DI e a favorecer o WIN."
-      }
-    },
-    {
-      "data": "2026-12-04",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Taxa de desemprego dos EUA (nov, BLS)",
-      "importancia": 2,
-      "anterior": "4,1%",
-      "consenso": "4,1%",
-      "resultado": "4,0%",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Sai junto com o payroll.",
-      "tipo": "desemprego-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-04",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Salário médio por hora nos EUA (nov, BLS)",
-      "importancia": 2,
-      "anterior": "+0,4% no mês",
-      "consenso": "+0,3% no mês",
-      "resultado": "+0,2% no mês",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Pressão salarial pesa nas apostas para o Fed. Consenso segundo a Newsquawk.",
-      "tipo": "salario-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-04",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "Confiança do consumidor da Univ. de Michigan — preliminar (dez)",
-      "importancia": 1,
-      "anterior": "51,5",
-      "consenso": "52,6",
-      "resultado": "55,7",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Expectativa de inflação para 12 meses caiu a 3,7% em novembro (out: 4,7%); mexe nas apostas para o Fed. Consenso segundo a ActionForex.",
-      "tipo": "umich-confianca",
-      "surpresa": {
-        "direcao": "acima",
-        "reacao": "Confiança do consumidor acima do esperado tende a dar algum suporte ao dólar e às taxas americanas, com efeito costumeiramente limitado em WDO e DI."
-      }
-    },
-    {
-      "data": "2026-12-04",
-      "hora": "15h",
-      "pais": "BR",
-      "evento": "Balança comercial (nov, MDIC)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Superávit de US$ 7,66 bi",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Fluxo comercial de fim de ano afeta a oferta de dólares; a Análise Econômica projeta superávit acima de US$ 8 bi.",
-      "tipo": "balanca-comercial",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-04",
+      "data": "2026-12-07",
       "hora": "A definir",
       "pais": "BR",
-      "evento": "Apresentação do novo pacote fiscal (PEC e projeto de lei)",
+      "evento": "Envio do novo pacote fiscal ao Congresso (PEC e projeto de lei)",
       "importancia": 3,
       "anterior": null,
       "consenso": null,
@@ -122,7 +15,7 @@
         "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Lula, Alcolumbre e Motta acertaram o anúncio para esta sexta, segundo o Broadcast; valor e horário não divulgados. Tamanho e credibilidade das medidas mexem no prêmio do DI longo e no câmbio.",
+      "nota": "Adiado da sexta (4/12). Hugo Motta disse ao Globo que deve vir na segunda; o blog de Valdo Cruz (G1) fala em segunda ou terça. Impacto estimado de R$ 50 bi a R$ 80 bi, segundo pessoas envolvidas; sem número oficial.",
       "tipo": "pacote-fiscal",
       "surpresa": null
     },
@@ -140,6 +33,22 @@
       },
       "nota": "Projeções do mercado para IPCA, Selic e câmbio às vésperas do Copom de 9/12.",
       "tipo": "focus",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-08",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Balança comercial dos EUA (out)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Dado de comércio exterior americano, no primeiro dia da reunião do Fed.",
+      "tipo": "balanca-comercial-eua",
       "surpresa": null
     },
     {
@@ -172,7 +81,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "CME FedWatch mostra 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); entrevista do presidente do Fed às 16h30. Projeções (dot plot) saem junto.",
+      "nota": "Antes do payroll, o CME FedWatch mostrava 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); o payroll de novembro veio negativo (−6 mil). Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto.",
       "tipo": "fomc",
       "surpresa": null
     },
