@@ -44,7 +44,7 @@
         });
         return out;
     }
-    const DB = {
+    const DB = window.__DEMO_DB = {
         pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' } } }],
         pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }],
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },

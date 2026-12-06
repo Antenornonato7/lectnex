@@ -182,10 +182,22 @@
         const { data } = await sb.from('pro_config').select('prefs').maybeSingle();
         PREFS = (data && data.prefs) || {};
     }
-    function salvarPrefs() {
-        clearTimeout(salvaT);
-        salvaT = setTimeout(() => sb.from('pro_config').upsert({ user_id: SESSAO.user.id, prefs: PREFS, atualizado_em: new Date().toISOString() }), 600);
+    // O cliente do Supabase só envia quando a consulta é aguardada (.then/await): antes, o upsert ficava montado e nunca saía,
+    // e nenhuma preferência (metas, tema, favoritos…) era gravada. Agora grava de verdade, avisa se falhar e não perde nada ao fechar a página.
+    let prefsPend = false;
+    async function gravarPrefs() {
+        clearTimeout(salvaT); if (!prefsPend || !SESSAO) return; prefsPend = false;
+        const { error } = await sb.from('pro_config').upsert({ user_id: SESSAO.user.id, prefs: PREFS, atualizado_em: new Date().toISOString() });
+        if (error) { prefsPend = true; avisoPrefs('Não consegui salvar suas preferências: ' + (error.message || 'erro') + '. Vou tentar de novo.'); salvaT = setTimeout(gravarPrefs, 5000); }
     }
+    function salvarPrefs() { prefsPend = true; clearTimeout(salvaT); salvaT = setTimeout(gravarPrefs, 600); }
+    function avisoPrefs(t) {
+        let el = document.getElementById('prefs-aviso');
+        if (!el) { el = document.createElement('div'); el.id = 'prefs-aviso'; el.className = 'prefs-aviso'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+        el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 6000);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') gravarPrefs(); });
+    window.addEventListener('pagehide', () => { gravarPrefs(); });
 
     /* ---------- dados públicos do site (os mesmos do Mercado Hoje) ---------- */
     const pub = n => fetch(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
