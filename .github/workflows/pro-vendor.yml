@@ -17,9 +17,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar @supabase/supabase-js@2.45.4 (UMD)
+      - name: Baixar @supabase/supabase-js@2.120.0 (UMD)
         run: |
-          cd "$RUNNER_TEMP" && npm pack @supabase/supabase-js@2.45.4 --silent && tar xzf supabase-supabase-js-2.45.4.tgz
+          cd "$RUNNER_TEMP" && npm pack @supabase/supabase-js@2.120.0 --silent && tar xzf supabase-supabase-js-2.120.0.tgz
           cp package/dist/umd/supabase.js "$GITHUB_WORKSPACE/pro/vendor/supabase.js"
           cp package/LICENSE "$GITHUB_WORKSPACE/pro/vendor/LICENSE-supabase-js" 2>/dev/null || true
           sha256sum "$GITHUB_WORKSPACE/pro/vendor/supabase.js"
@@ -27,4 +27,4 @@ jobs:
         run: |
           git config user.name lectnex-bot; git config user.email lectnex-bot@users.noreply.github.com
           git add pro/vendor
-          if ! git diff --cached --quiet; then git commit -m "pro: biblioteca supabase-js 2.45.4" && git push; fi
+          if ! git diff --cached --quiet; then git commit -m "pro: biblioteca supabase-js 2.120.0" && git push; fi

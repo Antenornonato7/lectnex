@@ -19,7 +19,7 @@ python3 - "$D" <<'PY'
 import sys,re
 d=sys.argv[1]; p=d+'/index.html'; s=open('pro/index.html').read()
 s=re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
-s=s.replace('<script src="vendor/supabase.js?v=2.45.4"></script>','<script src="demo-supabase.js"></script>')
+s=s.replace('<script src="vendor/supabase.js?v=2.120.0"></script>','<script src="demo-supabase.js"></script>')
 s=re.sub(r'\s*<script src="pwa\.js[^"]*"></script>','',s)
 s=re.sub(r'\s*<link rel="manifest"[^>]*>','',s)
 s=s.replace('<title>Lectnex PRO · Private Terminal</title>','<title>Lectnex PRO Prévia</title>')

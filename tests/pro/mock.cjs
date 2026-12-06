@@ -3,7 +3,7 @@
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 function sessao(email, agoraMs) {
     const exp = Math.floor(agoraMs / 1000) + 3600, u = { id: '11111111-1111-1111-1111-111111111111', aud: 'authenticated', role: 'authenticated', email, factors: [], app_metadata: { provider: 'google' }, user_metadata: {} };
-    const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.x`;
+    const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.YXNzaW5hdHVyYS1kZS10ZXN0ZQ`;
     return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u };
 }
 function rng(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }

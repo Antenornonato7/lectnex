@@ -5,7 +5,7 @@ const BASE = process.argv[2] || 'http://localhost:8766', OUT = process.argv[3];
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const exp = Math.floor(Date.now() / 1000) + 3600, trades = [];
 const user = email => ({ id: email.startsWith('dono') ? '11111111-1111-1111-1111-111111111111' : '22222222-2222-2222-2222-222222222222', aud: 'authenticated', role: 'authenticated', email, factors: [], app_metadata: { provider: 'google' }, user_metadata: {} });
-const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.x`;
+const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: u.id, email, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.YXNzaW5hdHVyYS1kZS10ZXN0ZQ`;
     return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u }; };
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };

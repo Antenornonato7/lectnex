@@ -6,7 +6,7 @@ const BASE = process.argv[2] || 'http://localhost:8766';
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const exp = Math.floor(Date.now() / 1000) + 3600, EMAIL = 'dono@teste.com';
 const USER = { id: '11111111-1111-1111-1111-111111111111', aud: 'authenticated', role: 'authenticated', email: EMAIL, factors: [], app_metadata: { provider: 'google' }, user_metadata: {} };
-const SESSAO = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER.id, email: EMAIL, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: USER };
+const SESSAO = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER.id, email: EMAIL, role: 'authenticated', aal: 'aal1', amr: [{ method: 'oauth', timestamp: exp - 3600 }], exp })}.YXNzaW5hdHVyYS1kZS10ZXN0ZQ`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: USER };
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
     let guardado = null, envios = 0;   // o "banco": o que o PRO gravou em pro_config
