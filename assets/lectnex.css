@@ -290,3 +290,8 @@ html.lx-sheet-aberta { overflow: hidden; }
 .lx-mp-hot { background: #F39200 !important; color: #0C1A2A !important; }
 .lx-mp-hot .lx-mp-st, .lx-mp-hot .lx-mp-plano, .lx-mp-hot .lx-mp-dado i, .lx-mp-hot b, .lx-mp-hot strong { color: #0C1A2A !important; }
 @media (max-width: 639px) { .lx-mp-ct, .lx-mp-plano, .lx-mp-st .lx-mp-op { display: none; } .lx-mp-ag .lx-mp-op { display: none; } }
+/* Mercado Hoje no celular: a Leitura em tópicos curtos (o texto inteiro fica em "Ler análise completa") */
+@media (max-width: 640px) {
+    #ms-resumo-sub, #ms-pontos > li { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    #ms-resumo-t { font-size: 1.15rem; }
+}
