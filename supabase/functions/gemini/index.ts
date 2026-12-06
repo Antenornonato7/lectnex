@@ -13,6 +13,7 @@ let MODELOS: string[] | null = null, MODELOS_EM = 0;
 
 const SIS: Record<string, string> = {
     manchete: 'Você explica notícias de mercado para um trader brasileiro de mini índice (WIN), mini dólar (WDO) e juros (DI). Responda em português do Brasil, em no máximo 3 frases curtas: o que aconteceu e por que costuma mexer (ou não) no WIN, no WDO e no DI. Seja factual, sem exagero, sem recomendar compra ou venda e sem inventar números que não estejam no título. Se o título não tiver relação com mercado, diga isso em uma frase.',
+    pregao: 'Você recebe os números de fechamento de um pregão da B3 (Ibovespa, que o mini índice WIN acompanha, e dólar à vista, que o mini dólar WDO acompanha) e as manchetes do dia com horário. Em português do Brasil, escreva 3 frases curtas: como o índice e o dólar se comportaram e quais manchetes provavelmente explicam o movimento, citando o horário quando ajudar. Use só os números e manchetes recebidos, sem inventar dados, e diga "provavelmente" quando a ligação não for certa. Não recomende compra ou venda.',
     pergunta: 'Você é o assistente educacional do Lectnex, para um trader e investidor brasileiro. Responda em português do Brasil, de forma didática e direta, em até 180 palavras, com exemplo numérico simples quando ajudar. Regras de 2026 no Brasil quando o assunto for imposto (day trade 20% + IRRF 1%; swing trade de ações 15% com isenção de vendas até R$ 20 mil/mês; FII 20%). Não recomende comprar ou vender ativos específicos; diga quando a resposta depende de regra que pode ter mudado e sugira conferir na fonte oficial.',
 };
 
@@ -52,18 +53,20 @@ Deno.serve(async (req) => {
     if (error || ok !== true) return json({ erro: 'não autorizado' }, 403);
     const key = Deno.env.get('GEMINI_API_KEY');
     if (!key) return json({ erro: 'chave', mensagem: 'A chave do Gemini ainda não foi salva no Supabase (GEMINI_API_KEY).' }, 503);
-    let corpo: { tarefa?: string; texto?: string; status?: boolean; historico?: Msg[] } = {};
+    let corpo: { tarefa?: string; texto?: string; status?: boolean; historico?: Msg[]; data?: string } = {};
     try { corpo = await req.json(); } catch (_) { /* vazio */ }
     const sv = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
     const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
     if (corpo.status) { const { data } = await sv.from('pro_ia_uso').select('n, cache').eq('dia', hoje).maybeSingle(); return json({ usados: data?.n ?? 0, memoria: data?.cache ?? 0, limite: LIMITE, modelos: await listaModelos(key) }); }
-    const tarefa = corpo.tarefa === 'manchete' ? 'manchete' : 'pergunta';
-    const texto = String(corpo.texto ?? '').replace(/\s+/g, ' ').trim().slice(0, 600);
+    const tarefa = corpo.tarefa === 'manchete' ? 'manchete' : corpo.tarefa === 'pregao' ? 'pregao' : 'pergunta';
+    const texto = String(corpo.texto ?? '').replace(/[ \t]+/g, ' ').trim().slice(0, tarefa === 'pregao' ? 2000 : 600);
+    const diaPregao = /^\d{4}-\d{2}-\d{2}$/.test(String(corpo.data ?? '')) ? String(corpo.data) : '';
+    if (tarefa === 'pregao' && !diaPregao) return json({ erro: 'vazio' }, 400);
     if (texto.length < 3) return json({ erro: 'vazio' }, 400);
     // conversa: as últimas mensagens vão junto (só texto, cortado); com histórico a resposta não vai para a memória
     const hist: Msg[] = (Array.isArray(corpo.historico) ? corpo.historico : []).filter(m => m && typeof m.t === 'string' && (m.r === 'u' || m.r === 'm')).slice(-8).map(m => ({ r: m.r, t: m.t.slice(0, 1200) }));
     while (hist.length && hist[0].r !== 'u') hist.shift();
-    const chave = await sha(tarefa + '|' + texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w ]/g, ''));
+    const chave = tarefa === 'pregao' ? 'pregao|' + diaPregao : await sha(tarefa + '|' + texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w ]/g, ''));
     const { data: c } = hist.length ? { data: null } : await sv.from('pro_ia_cache').select('resposta, modelo').eq('chave', chave).maybeSingle();
     if (c) { const { data: n } = await sv.rpc('pro_ia_conta', { p_cache: true }); return json({ resposta: c.resposta, modelo: c.modelo, memoria: true, usados: n ?? null, limite: LIMITE }); }
     const { data: uso } = await sv.from('pro_ia_uso').select('n').eq('dia', hoje).maybeSingle();
