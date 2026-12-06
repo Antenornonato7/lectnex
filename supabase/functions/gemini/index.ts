@@ -8,7 +8,8 @@ const ORIGENS = ['https://lectnex.com.br', 'https://www.lectnex.com.br', 'https:
 const cors = (o: string | null) => ({ 'Access-Control-Allow-Origin': o && ORIGENS.includes(o) ? o : ORIGENS[0], 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Vary': 'Origin' });
 const LIMITE = 300;   // chamadas novas ao Gemini por dia (as da memória não contam)
 // preferência: o que tem mais cota grátis primeiro; a lista real vem da própria API (os nomes mudam com o tempo)
-const PREFERE = [/gemma-4-31b/, /gemma-4-26b/, /gemini-[\d.]+-flash-lite(?!.*(tts|image|live))/, /gemini-[\d.]+-flash(?!.*(lite|tts|image|live|robotics))/];
+// Flash Lite primeiro (responde direto, 500/dia no grátis); Gemma só de reserva (tende a mostrar o raciocínio)
+const PREFERE = [/^gemini-[\d.]+-flash-lite(-preview)?(-\d+)?$/, /^gemini-[\d.]+-flash(-preview)?(-\d+)?$/, /gemma-4-31b/, /gemma-4-26b/];
 let MODELOS: string[] | null = null, MODELOS_EM = 0;
 
 const SIS: Record<string, string> = {
@@ -33,12 +34,15 @@ type Msg = { r: string; t: string };
 async function gerar(key: string, modelo: string, sistema: string, texto: string, hist: Msg[] = []) {
     const gemma = /gemma/.test(modelo);   // Gemma não aceita instrução de sistema separada: vai junto da primeira mensagem
     const msgs = [...hist, { r: 'u', t: texto }].map(m => ({ role: m.r === 'm' ? 'model' : 'user', parts: [{ text: m.t }] }));
-    if (gemma) msgs[0].parts[0].text = sistema + '\n\n' + msgs[0].parts[0].text;
-    const generationConfig = { maxOutputTokens: 520, temperature: 0.3 };
+    if (gemma) msgs[0].parts[0].text = sistema + '\nResponda somente com o texto final em português, sem mostrar raciocínio, rascunho ou lista de requisitos.\n\n' + msgs[0].parts[0].text;
+    const generationConfig = { maxOutputTokens: 1024, temperature: 0.3 };
     const body = gemma ? { contents: msgs, generationConfig } : { systemInstruction: { parts: [{ text: sistema }] }, contents: msgs, generationConfig };
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) return { status: r.status, texto: null };
-    const j = await r.json(); const t = (j.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('').trim();
+    const j = await r.json(); const cand = j.candidates?.[0];
+    if (cand?.finishReason === 'MAX_TOKENS') return { status: 502, texto: null };   // cortada no meio: tenta o próximo modelo
+    const t = (cand?.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? '').join('').trim();
+    if (/^\s*\*\s*(Inputs?|Input|Output Format|Constraints|Task|Role)\s*:/im.test(t) || /\bSentence \d:/.test(t)) return { status: 502, texto: null };   // veio o raciocínio em vez da resposta
     return { status: t ? 200 : 502, texto: t || null };
 }
 
