@@ -917,7 +917,7 @@
                 <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p><label><input type="checkbox" id="cf-darf" ${PREFS.darfPush === false ? '' : 'checked'}> Lembrete do DARF 6015 (5 dias úteis antes e no dia do vencimento)</label></p>
                 <p><label><input type="checkbox" id="cf-irpf" ${PREFS.irpfPush === false ? '' : 'checked'}> Lembrete da declaração anual do IR (16 de março e 15 de maio)</label></p>
-                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Profissional (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Institucional (preto e dourado)</button><button type="button" data-tema="novo" class="${temaAtual() === 'novo' ? 'on' : ''}">Mesa</button><button type="button" data-tema="classico" class="${temaAtual() === 'classico' ? 'on' : ''}">Clássico</button></span></p>
+                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Profissional (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Escuro (preto e dourado)</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
                 <table><tbody><tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Busca global</td></tr><tr><td><kbd>[</kbd></td><td>Recolher/abrir o menu</td></tr><tr><td><kbd>P</kbd></td><td>Modo privacidade</td></tr><tr><td><kbd>G</kbd> depois <kbd>V</kbd> / <kbd>F</kbd> / <kbd>S</kbd></td><td>Visão geral / Fontes / Segurança</td></tr></tbody></table></div>`;
@@ -2153,8 +2153,9 @@
         posRender(m);
     }
     const ir = id => { if (MOD[id]) { if (location.hash === '#/' + id) render(); else location.hash = '#/' + id; } };
-    const TEMAS = ['claro', 'ouro', 'novo', 'classico'];
-    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'); return TEMAS.includes(q) ? q : TEMAS.includes(PREFS.tema) ? PREFS.tema : 'claro'; }
+    // dois visuais: claro (padrão) e escuro "ouro"; os antigos "Mesa" e "Clássico" (aposentados em 06/12/2026) abrem no escuro
+    const TEMAS = ['claro', 'ouro'], LEGADO = { novo: 'ouro', classico: 'ouro' };
+    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'), t = LEGADO[q] || q, pr = LEGADO[PREFS.tema] || PREFS.tema; return TEMAS.includes(t) ? t : TEMAS.includes(pr) ? pr : 'claro'; }
     const LETRA = 'FGHJKMNQUVXZ';
     function contratosVigentes() {
         const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
