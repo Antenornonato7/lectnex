@@ -1,11 +1,11 @@
 {
-  "atualizado_em": "2026-12-05T08:20:00-03:00",
+  "atualizado_em": "2026-12-06T08:05:00-03:00",
   "eventos": [
     {
       "data": "2026-12-07",
       "hora": "A definir",
       "pais": "BR",
-      "evento": "Envio do novo pacote fiscal ao Congresso (PEC e projeto de lei)",
+      "evento": "Protocolo da PEC do ajuste fiscal no Senado",
       "importancia": 3,
       "anterior": null,
       "consenso": null,
@@ -15,7 +15,7 @@
         "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Adiado da sexta (4/12). Hugo Motta disse ao Globo que deve vir na segunda; o blog de Valdo Cruz (G1) fala em segunda ou terça. Impacto estimado de R$ 50 bi a R$ 80 bi, segundo pessoas envolvidas; sem número oficial.",
+      "nota": "Segundo o Metrópoles, Lula aprovou o texto no sábado (5/12) e o protocolo deve ocorrer na segunda, pelo Senado; autor Jaques Wagner, relator Camilo Santana. Corte de despesas de até R$ 50 bi e até R$ 80 bi com receitas, segundo o Estadão/Broadcast; sem número oficial.",
       "tipo": "pacote-fiscal",
       "surpresa": null
     },
@@ -31,7 +31,7 @@
       "impacto": {
         "di": "volatil"
       },
-      "nota": "Projeções do mercado para IPCA, Selic e câmbio às vésperas do Copom de 9/12.",
+      "nota": "Projeções às vésperas do Copom de 9/12. No Focus de 30/11: IPCA 2026 em 5,17%, Selic de fim de 2026 em 13,75% e dólar em R$ 5,60.",
       "tipo": "focus",
       "surpresa": null
     },
@@ -81,7 +81,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Antes do payroll, o CME FedWatch mostrava 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); o payroll de novembro veio negativo (−6 mil). Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto.",
+      "nota": "Antes do payroll, o CME FedWatch mostrava 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); o payroll de novembro veio negativo (−6 mil). Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto. Broadcom e Adobe divulgam balanço depois do fechamento.",
       "tipo": "fomc",
       "surpresa": null
     },
@@ -154,6 +154,23 @@
       },
       "nota": "Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
       "tipo": "ipca",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-11",
+      "hora": "16h",
+      "pais": "US",
+      "evento": "Falas de diretores do Fed (Waller e Cook)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Primeiras falas de diretores depois da decisão de 9/12 (Waller às 16h e Cook às 16h15, horário de Brasília, segundo a agenda do Fed).",
+      "tipo": "fala-fed",
       "surpresa": null
     }
   ]
