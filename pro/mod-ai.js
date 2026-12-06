@@ -9,6 +9,53 @@
     const kpi = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
     const CLASSE = { acao: 'Ações', fii: 'FIIs', etf: 'ETFs', bdr: 'BDRs', tesouro: 'Tesouro Direto', cdb: 'CDB', lci_lca: 'LCI/LCA', cri_cra: 'CRI/CRA', lc: 'LC', debenture: 'Debêntures', poupanca: 'Poupança', fundo_rf: 'Fundo de renda fixa', previdencia: 'Previdência', acao_us: 'Ações EUA', etf_us: 'ETFs EUA', reit: 'REITs', caixa: 'Caixa', outro: 'Outros' };
 
+
+    /* ---------- Assistente (Gemini, plano gratuito): perguntas e explicação de manchetes públicas ---------- */
+    async function gemini(ctx, corpo) {
+        try {
+            const { data, error } = await ctx.sb.functions.invoke('gemini', { body: corpo });
+            if (!error) return data || {};
+            let j = {}; try { j = await error.context.json(); } catch (_) { }
+            return Object.assign({ erro: 'falha', mensagem: 'Não consegui falar com o assistente agora.' }, j);
+        } catch (e) { return { erro: 'falha', mensagem: 'Sem conexão com o servidor.' }; }
+    }
+    const fmtIA = (ctx, t) => ctx.esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+    function contadorIA(ctx, r) { const el = ctx.$('ia-uso'); if (el && r && r.usados != null) el.textContent = `${r.usados} de ${r.limite || 300} respostas novas hoje${r.memoria != null && typeof r.memoria === 'number' ? ` · ${r.memoria} da memória` : ''}`; }
+    function erroIA(ctx, r) {
+        if (r.erro === 'chave') return `<div class="note">A chave grátis do Gemini ainda não foi salva no Supabase. Em <b>Edge Functions → Secrets</b>, crie <code>GEMINI_API_KEY</code> com a chave do Google AI Studio.</div>`;
+        return `<div class="note">${ctx.esc(r.mensagem || 'O assistente não respondeu agora.')}</div>`;
+    }
+    MODS.push({
+        id: 'assistente',
+        async html(ctx) {
+            const N = await pub('noticias-agora'), L = ((N && N.noticias) || []).slice().sort((a, b) => (b.impacto === 'alto') - (a.impacto === 'alto') || String(b.publicado).localeCompare(String(a.publicado))).slice(0, 12);
+            ctx.cache.iaNews = L;
+            return `${cab('Lectnex AI', 'Gemini')}
+            <div class="note" style="margin-bottom:14px">Usa o <b>Gemini</b> (Google), plano gratuito. <b>Não escreva dados pessoais</b> (carteira, valores, CPF): no plano gratuito o Google pode usar as perguntas para melhorar os produtos dele. Contas, IR e preço médio continuam no próprio PRO, sem IA. <span class="muted small" id="ia-uso"></span></div>
+            <div class="panel"><h2>Pergunte</h2>
+                <textarea id="ia-q" rows="3" maxlength="600" placeholder="Ex.: o que é ajuste diário do WIN? Como funciona o come-cotas? Por que o payroll mexe no dólar?" style="width:100%;margin-top:8px"></textarea>
+                <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn btn-gold" id="ia-ok">Perguntar</button><span class="small muted">Respostas repetidas vêm da memória e não gastam a cota.</span></div>
+                <div id="ia-r" style="margin-top:10px"></div></div>
+            <div class="panel" style="margin-top:14px"><div class="rs-ph"><h2>Manchetes de agora</h2><span class="src">${N && N.atualizado_em ? 'ATUALIZADO ' + ctx.esc(String(N.atualizado_em).slice(11, 16)) : ''}</span></div>
+                ${L.length ? `<ul class="ia-news">${L.map((n, i) => `<li><div class="ia-n"><a href="${ctx.esc(n.url)}" target="_blank" rel="noopener">${ctx.esc(n.titulo)}</a><div class="small muted">${ctx.esc(n.fonte || '')}${n.publicado ? ' · ' + ctx.esc(String(n.publicado).slice(8, 10) + '/' + String(n.publicado).slice(5, 7) + ' ' + String(n.publicado).slice(11, 16)) : ''}${n.impacto === 'alto' ? ' · <b class="neg">alto impacto</b>' : ''}</div></div>
+                    <button type="button" class="btn btn-ghost" data-ia-n="${i}">Explicar</button><div class="ia-x" id="ia-x${i}"></div></li>`).join('')}</ul>` : '<p class="muted small">Sem manchetes no momento.</p>'}</div>`;
+        },
+        async ligar(ctx) {
+            gemini(ctx, { status: true }).then(r => contadorIA(ctx, r));
+            const ok = ctx.$('ia-ok'), q = ctx.$('ia-q'), out = ctx.$('ia-r');
+            const pergunta = async () => { const t = (q.value || '').trim(); if (t.length < 3) return; ok.disabled = true; out.innerHTML = '<p class="muted small">Pensando…</p>';
+                const r = await gemini(ctx, { tarefa: 'pergunta', texto: t }); ok.disabled = false;
+                out.innerHTML = r.resposta ? `<div class="ia-resp"><p>${fmtIA(ctx, r.resposta)}</p><div class="small muted">${r.memoria ? 'da memória · ' : ''}${ctx.esc(r.modelo || '')} · educacional, confira dados que mudam</div></div>` : erroIA(ctx, r); contadorIA(ctx, r); };
+            if (ok) ok.onclick = pergunta;
+            if (q) q.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) pergunta(); };
+            document.querySelectorAll('[data-ia-n]').forEach(b => b.onclick = async () => {
+                const n = (ctx.cache.iaNews || [])[+b.dataset.iaN], box = ctx.$('ia-x' + b.dataset.iaN); if (!n || !box) return;
+                b.disabled = true; box.innerHTML = '<p class="muted small">Explicando…</p>';
+                const r = await gemini(ctx, { tarefa: 'manchete', texto: `${n.titulo}${n.fonte ? ' (' + n.fonte + ')' : ''}` }); b.disabled = false;
+                box.innerHTML = r.resposta ? `<p class="ia-resp">${fmtIA(ctx, r.resposta)}</p>` : erroIA(ctx, r); contadorIA(ctx, r);
+            });
+        }
+    });
     /* ---------- Relatórios personalizados ---------- */
     const PER = [['mes', 'Mês atual'], ['mesant', 'Mês anterior'], ['ano', 'Ano'], ['12m', '12 meses']];
     function intervalo(ctx, p) {

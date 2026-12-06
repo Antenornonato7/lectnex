@@ -98,7 +98,6 @@
         risco: ['Risco por operação, contratos, limites diário e semanal, risco de ruína; regras pessoais com aviso visual ao atingir limites'],
         backtest: ['Só com histórico real e licenciado; para o WIN intradiário falta fonte gratuita de barras de minuto', 'Regras do Âncora e do SMC só a partir do código que você fornecer'],
         montecarlo: ['Monte Carlo e curva de Kelly ligados ao seu diário'], quantlab: ['Walk-forward, fora da amostra, sensibilidade e bootstrap, sem look-ahead'],
-        assistente: ['Precisa de chave de API paga (só com sua autorização e limite de gasto)', 'Responde com fonte, data e metodologia; você escolhe o que pode ser enviado'],
         documentos: ['Leitura de balanços e relatórios com cálculo determinístico'], inteligencia: ['Resumo de mercado com dados do próprio terminal'], relatorios: ['Relatórios periódicos do patrimônio e do diário'],
         backups: ['Exportação completa dos seus dados e restauração']
     };
@@ -2228,6 +2227,7 @@
         await carregarPublicos();
         await carregarPatrimonio();
         render();
+        if (window.LXPRO_CHAT) window.LXPRO_CHAT(CTX);   // conversa flutuante com o Lectnex AI (Gemini)
         window.addEventListener('hashchange', () => render(true));
         $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'mais') abrirMais($('mais').hidden); else { abrirMais(false); ir(b.dataset.tb); } });
         // Alt+1…9 abre os módulos favoritos na ordem do menu
