@@ -53,4 +53,42 @@ igual(t.custo, 600, 'capital investido'); igual(t.mercado, 620, 'patrimônio (B 
   igual(Math.round(sd[1].r * 1e4) / 1e4, 0.1, 'série diária: +10% no 2º dia'); igual(Math.round(sd[2].r * 1e4) / 1e4, -0.05, 'série diária: −5% no 3º dia');
   const usd = serieMensal([Object.assign(m('2026-01-10', 'compra', { quantidade: 1, preco: 100 }), { fx: 5 })], ['2026-01'], () => 500);
   igual(usd[0].aporte, 500, 'compra em dólar convertida pelo câmbio'); }
+// ---------- auditoria do IR (dez/2026): achados da revisão com o Gemini, conferidos ----------
+{
+    const C = require('../../pro/calc.js'), cl = () => 'acao';
+    const mv = (data, tipo, extra) => Object.assign({ ativo_id: 'P', carteira_id: 'C1', data, tipo }, extra);
+    // 1) day trade parcial na mesma corretora: 100 casadas viram day trade, 400 são swing ao PM antigo; PM das 600 restantes fica 30
+    let R = C.irMensal([mv('2026-01-10', 'compra', { quantidade: 1000, preco: 30 }), mv('2026-03-15', 'compra', { quantidade: 100, preco: 40 }), mv('2026-03-15', 'venda', { quantidade: 500, preco: 42 })], cl);
+    let M = R.meses.find(x => x.mes === '2026-03');
+    igual(M.dtResultado, 200, 'day trade parcial: 100 × (42 − 40)'); igual(M.lucroAcoes, 4800, 'swing: 400 × (42 − 30)'); igual(M.vendasAcoes, 16800, 'vendas de swing: 400 × 42');
+    R = C.irMensal([mv('2026-01-10', 'compra', { quantidade: 1000, preco: 30 }), mv('2026-03-15', 'compra', { quantidade: 100, preco: 40 }), mv('2026-03-15', 'venda', { quantidade: 500, preco: 42 }), mv('2026-04-10', 'venda', { quantidade: 600, preco: 31 })], cl);
+    igual(R.meses.find(x => x.mes === '2026-04').lucroAcoes, 600, 'PM das 600 restantes continua 30 (600 × (31 − 30))');
+    igual(R.dtOps.length, 1, 'day trade vira lançamento para o IR de 20%');
+    // compra e venda no mesmo dia em corretoras diferentes NÃO é day trade
+    R = C.irMensal([mv('2026-01-10', 'compra', { quantidade: 100, preco: 10 }), mv('2026-05-05', 'compra', { quantidade: 100, preco: 12, carteira_id: 'C2' }), mv('2026-05-05', 'venda', { quantidade: 100, preco: 13 })], cl);
+    igual(R.meses.find(x => x.mes === '2026-05').dtResultado, 0, 'corretoras diferentes: sem day trade');
+    // 2) DARF único: swing R$ 6,50 + day trade R$ 5,50 = R$ 12,00 a pagar
+    const D = C.darfMensal([{ mes: '2026-03', devido: 6.5 }], [{ mes: '2026-03', devido: 5.5 }]);
+    igual(D[0].darf, 12, 'DARF soma swing + day trade para o mínimo de R$ 10');
+    const D2 = C.darfMensal([{ mes: '2026-03', devido: 4 }, { mes: '2026-04', devido: 7 }], []);
+    igual(D2[0].darf, 0, 'abaixo de R$ 10 não paga'); igual(D2[1].darf, 11, 'acumula para o mês seguinte');
+    // 3) vencimento: 31/12 sem expediente bancário → 30/12; Sexta-feira Santa antecipa
+    console.log(C.ultimoDiaUtil(2026, 12) === '2026-12-30' ? 'ok  DARF de nov/2026 vence 30/12/2026' : (falhas++, 'ERRO vencimento dezembro ' + C.ultimoDiaUtil(2026, 12)));
+    console.log(C.ultimoDiaUtil(2029, 3) === '2029-03-29' ? 'ok  Sexta-feira Santa 30/03/2029 antecipa para 29/03' : (falhas++, 'ERRO Sexta-feira Santa ' + C.ultimoDiaUtil(2029, 3)));
+    // 4) IRRF 0,005%: dispensa até R$ 1 e crédito no mesmo ano
+    R = C.irMensal([mv('2026-01-02', 'compra', { quantidade: 1000, preco: 102 }), mv('2026-04-10', 'venda', { quantidade: 1000, preco: 100 }), mv('2026-04-20', 'compra', { quantidade: 400, preco: 90 }), mv('2026-05-10', 'venda', { quantidade: 400, preco: 100 })], cl);
+    M = R.meses.find(x => x.mes === '2026-05');
+    igual(M.irrf, 2, 'IRRF de maio (R$ 40 mil × 0,005%)'); igual(M.devido, 293, 'maio: 15% × (4.000 − 2.000) − 2 − 5 de crédito de abril');
+    // 5) desdobramento na data-ex com compra no mesmo dia: a compra já está ajustada
+    const P = C.posicoes([mv('2026-01-10', 'compra', { quantidade: 100, preco: 20 }), mv('2026-06-01', 'compra', { quantidade: 100, preco: 10 }), mv('2026-06-01', 'desdobramento', { fator: 2 })]).get('P');
+    igual(P.qtd, 300, 'desdobramento na data-ex antes da compra do dia'); igual(P.pm, 10, 'PM 10');
+    // 6) day trade (futuros): crédito de IRRF de dezembro não passa para janeiro
+    const T = C.irDayTrade([{ data: '2026-12-02', liq: 2000 }, { data: '2026-12-03', liq: -2500 }, { data: '2027-01-05', liq: 1500 }]);
+    igual(T.find(x => x.mes === '2027-01').devido, 185, 'jan/2027: 20% × 1.000 − 15 (sem o crédito de dez)');
+    // 7) PM não sobe com arredondamento em vendas parciais
+    const Q = C.posicoes([mv('2026-01-10', 'compra', { quantidade: 3, preco: 10.003333333 }), mv('2026-02-10', 'venda', { quantidade: 1, preco: 11 }), mv('2026-03-10', 'venda', { quantidade: 1, preco: 11 })]).get('P');
+    igual(Q.custo, 10, 'custo da última cota continua ~10,00');
+    if (falhas) { console.log(`\n${falhas} FALHA(S)`); process.exit(1); } else console.log('\nTODOS OS TESTES DA AUDITORIA PASSARAM');
+}
+
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTODOS OS TESTES DE CÁLCULO PASSARAM'); process.exit(falhas ? 1 : 0);

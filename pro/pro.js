@@ -1261,15 +1261,18 @@
     async function resumoDoMes(mes) {
         const { H, sm } = await serieCarteira(), x = sm.find(e => e.mes === mes); if (!x) return null;
         const i = sm.indexOf(x), ant = i > 0 ? sm[i - 1] : null;
-        const IR = window.LXCalc.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativoPor(id) || {}).classe] || null).meses.find(m => m.mes === mes);
+        const RM = window.LXCalc.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativoPor(id) || {}).classe] || null), IR = RM.meses.find(m => m.mes === mes);
         const [y, m] = mes.split('-').map(Number), prox = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
         const venc = DB.ativos.filter(a => RF_CLASSES.includes(a.classe) && (a.rf_vencimento || '').startsWith(prox) && (DB.pos.get(a.id) || {}).qtd > 0);
         // day trade (Diário de trades): mesmo código de DARF (6015), soma com o swing trade
-        let DT = null; try { if (window.LXPRO_TRADER) DT = window.LXCalc.irDayTrade(await window.LXPRO_TRADER.trades(CTX)).find(m => m.mes === mes) || null; } catch (_) { }
-        const darfSw = IR ? IR.darf : 0, darfDt = DT ? DT.darf : 0;
+        let TT = []; try { if (window.LXPRO_TRADER) TT = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(CTX); } catch (_) { }
+        const DTs = window.LXCalc.irDayTrade((TT || []).concat(RM.dtOps || [])), DT = DTs.find(m => m.mes === mes) || null;
+        // DARF único (swing + day trade, mínimo de R$ 10 sobre a soma)
+        const DF = window.LXCalc.darfMensal(RM.meses, DTs).find(m => m.mes === mes) || { darf: 0 };
+        const darfSw = DF.darf ? DF.sw + (DF.acumAnterior || 0) : 0, darfDt = DF.darf ? DF.dt : 0;
         return { darfSw, darfDt, dtRes: DT ? DT.resultado : null, metaTxt: metaTexto(sm),
             mes, pat: x.patrimonio, patAnt: ant ? ant.patrimonio : null, r: x.r, cdi: H.cdi[mes] ?? null, aporte: x.aporte, prov: x.proventos, estimado: x.estimado,
-            darf: Math.round((darfSw + darfDt) * 100) / 100, darfVenc: (IR && IR.darf ? IR.vencimento : null) || (DT && DT.darf ? DT.vencimento : null), venc: venc.map(a => ({ codigo: a.codigo, data: a.rf_vencimento })), prox };
+            darf: Math.round((darfSw + darfDt) * 100) / 100, darfVenc: DF.vencimento || null, venc: venc.map(a => ({ codigo: a.codigo, data: a.rf_vencimento })), prox };
     }
     async function montarResumoMensal() {
         const box = $('vs-resumo'); if (!box || !DB.movs.length) return;

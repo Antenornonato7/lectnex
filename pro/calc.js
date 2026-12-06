@@ -15,7 +15,7 @@
     'use strict';
     const R2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
     const RQ = v => Math.round(v * 1e10) / 1e10;
-    const ORDEM = { saldo_inicial: 0, transferencia_entrada: 1, compra: 2, bonificacao: 3, desdobramento: 4, grupamento: 4, venda: 5, transferencia_saida: 6, amortizacao: 7, dividendo: 8, jcp: 8, rendimento: 8, taxa: 9, imposto: 9, avaliacao: 10 };
+    const ORDEM = { desdobramento: -1, grupamento: -1, bonificacao: -1, saldo_inicial: 0, transferencia_entrada: 1, compra: 2, venda: 5, transferencia_saida: 6, amortizacao: 7, dividendo: 8, jcp: 8, rendimento: 8, taxa: 9, imposto: 9, avaliacao: 10 };
     function posicoes(movs) {
         const por = new Map();
         const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
@@ -28,13 +28,13 @@
             const pm = p.qtd > 0 ? p.custo / p.qtd : 0;
             switch (m.tipo) {
                 case 'compra': case 'saldo_inicial': case 'transferencia_entrada':
-                    p.qtd = RQ(p.qtd + q); p.custo = R2(p.custo + q * pr + tx); p.porCarteira[m.carteira_id] = RQ(pc + q);
+                    p.qtd = RQ(p.qtd + q); p.custo = p.custo + q * pr + tx; p.porCarteira[m.carteira_id] = RQ(pc + q);
                     if (m.tipo === 'compra') p.compras = R2(p.compras + q * pr + tx);
                     break;
                 case 'venda': case 'transferencia_saida':
                     if (q > p.qtd + 1e-9) { p.erros.push(`${m.data}: ${m.tipo === 'venda' ? 'venda' : 'saída'} de ${q} maior que a posição de ${p.qtd}`); break; }
                     if (m.tipo === 'venda') { p.realizado = R2(p.realizado + q * pr - tx - q * pm); p.vendas = R2(p.vendas + q * pr - tx); }
-                    p.custo = R2(p.custo - q * pm); p.qtd = RQ(p.qtd - q); p.porCarteira[m.carteira_id] = RQ(pc - q);
+                    p.custo = p.custo - q * pm; p.qtd = RQ(p.qtd - q); p.porCarteira[m.carteira_id] = RQ(pc - q);
                     if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
                     break;
                 case 'desdobramento': if (m.fator > 0) { p.qtd = RQ(p.qtd * m.fator); for (const c in p.porCarteira) p.porCarteira[c] = RQ(p.porCarteira[c] * m.fator); } break;
@@ -47,7 +47,7 @@
             }
         }
         for (const p of por.values()) {
-            p.pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+            p.pm = p.qtd > 0 ? p.custo / p.qtd : 0; p.custo = R2(p.custo); if (p.avaliacao) p.avaliacao.custoNaData = R2(p.avaliacao.custoNaData);
             // valor de mercado informado, ajustado pelo que entrou/saiu (ao custo) depois da avaliação
             p.valorInformado = p.avaliacao && p.qtd > 0 ? R2(Math.max(0, p.avaliacao.valor + (p.custo - p.avaliacao.custoNaData))) : null;
         }
@@ -111,31 +111,44 @@
        classeDe(ativo_id) → 'acao' | 'etf' | 'bdr' | 'fii' | outra (outras ficam de fora). */
     function irMensal(movs, classeDe) {
         const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
-        const pos = new Map(), meses = new Map(), dt = new Set();
-        const compraDia = new Set(lista.filter(m => m.tipo === 'compra').map(m => m.ativo_id + '|' + m.data));
-        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, ops: [], dayTrade: [] }); return meses.get(k); };
+        const pos = new Map(), meses = new Map(), dt = new Set(), dtOps = [];
+        // day trade = compra e venda do mesmo ativo, no mesmo dia, NA MESMA corretora (carteira); só a quantidade casada (o menor dos dois lados)
+        const G = new Map(), gk = m => m.ativo_id + '|' + m.data + '|' + (m.carteira_id || '');
+        lista.forEach(m => { if (m.tipo !== 'compra' && m.tipo !== 'venda') return; const g = G.get(gk(m)) || { qc: 0, vc: 0, tc: 0, qv: 0, vv: 0, tv: 0 }; G.set(gk(m), g);
+            const q = Number(m.quantidade || 0), v = q * Number(m.preco || 0), t = Number(m.taxas || 0); if (m.tipo === 'compra') { g.qc += q; g.vc += v; g.tc += t; } else { g.qv += q; g.vv += v; g.tv += t; } });
+        G.forEach(g => { g.dq = Math.min(g.qc, g.qv); g.fc = g.qc ? g.dq / g.qc : 0; g.fv = g.qv ? g.dq / g.qv : 0; });
+        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, ops: [], dayTrade: [], dtResultado: 0 }); return meses.get(k); };
+        const feitoDT = new Set();
         for (const m of lista) {
             const cl = classeDe(m.ativo_id); if (!['acao', 'etf', 'bdr', 'fii'].includes(cl)) continue;
             const p = pos.get(m.ativo_id) || { qtd: 0, custo: 0 }; pos.set(m.ativo_id, p);
-            const q = Number(m.quantidade || 0), pr = Number(m.preco || 0), tx = Number(m.taxas || 0), pm = p.qtd > 0 ? p.custo / p.qtd : 0;
-            if (['compra', 'saldo_inicial', 'transferencia_entrada', 'bonificacao'].includes(m.tipo)) { p.qtd = RQ(p.qtd + q); p.custo = R2(p.custo + q * pr + tx); }
+            let q = Number(m.quantidade || 0), tx = Number(m.taxas || 0); const pr = Number(m.preco || 0), pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+            const g = (m.tipo === 'compra' || m.tipo === 'venda') ? G.get(gk(m)) : null;
+            if (g && g.dq > 0) {
+                const key = gk(m);
+                if (!feitoDT.has(key)) {   // resultado do day trade do grupo, uma vez: vendas − compras da parte casada, com as taxas proporcionais
+                    feitoDT.add(key); const res = R2(g.dq * (g.vv / g.qv) - g.dq * (g.vc / g.qc) - g.tv * g.fv - g.tc * g.fc);
+                    const M = mes(m.data.slice(0, 7)); M.dayTrade.push({ ativo_id: m.ativo_id, data: m.data, quantidade: g.dq, resultado: res }); M.dtResultado = R2(M.dtResultado + res);
+                    dt.add(m.ativo_id); dtOps.push({ data: m.data, liq: res, ativo_id: m.ativo_id });
+                }
+                const f = m.tipo === 'compra' ? g.fc : g.fv; q = q * (1 - f); tx = tx * (1 - f);   // só o que sobra entra no swing trade (e no preço médio)
+                if (q <= 1e-12) continue;
+            }
+            if (['compra', 'saldo_inicial', 'transferencia_entrada', 'bonificacao'].includes(m.tipo)) { p.qtd = RQ(p.qtd + q); p.custo = p.custo + q * pr + tx; }
             else if (m.tipo === 'desdobramento' && m.fator > 0) p.qtd = RQ(p.qtd * m.fator);
             else if (m.tipo === 'grupamento' && m.fator > 0) p.qtd = RQ(p.qtd / m.fator);
-            else if (m.tipo === 'amortizacao') p.custo = Math.max(0, R2(p.custo - Number(m.valor || 0)));
-            else if (m.tipo === 'transferencia_saida') { p.custo = R2(p.custo - Math.min(q, p.qtd) * pm); p.qtd = RQ(Math.max(0, p.qtd - q)); }
+            else if (m.tipo === 'amortizacao') p.custo = Math.max(0, p.custo - Number(m.valor || 0));
+            else if (m.tipo === 'transferencia_saida') { p.custo = p.custo - Math.min(q, p.qtd) * pm; p.qtd = RQ(Math.max(0, p.qtd - q)); }
             else if (m.tipo === 'venda') {
                 const M = mes(m.data.slice(0, 7)), qv = Math.min(q, p.qtd), bruto = R2(q * pr), res = R2(qv * pr - tx - qv * pm);
-                if (compraDia.has(m.ativo_id + '|' + m.data)) { M.dayTrade.push({ ativo_id: m.ativo_id, data: m.data }); dt.add(m.ativo_id); }
-                else {
-                    if (cl === 'acao') { M.vendasAcoes = R2(M.vendasAcoes + bruto); M.lucroAcoes = R2(M.lucroAcoes + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
-                    else if (cl === 'fii') { M.lucroFii = R2(M.lucroFii + res); M.vendasFii = R2(M.vendasFii + bruto); }
-                    else { M.lucroEtf = R2(M.lucroEtf + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
-                    M.ops.push({ ativo_id: m.ativo_id, data: m.data, classe: cl, venda: bruto, resultado: res, quantidade: q, pm: R2(pm) });
-                }
-                p.custo = R2(p.custo - qv * pm); p.qtd = RQ(p.qtd - qv); if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
+                if (cl === 'acao') { M.vendasAcoes = R2(M.vendasAcoes + bruto); M.lucroAcoes = R2(M.lucroAcoes + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
+                else if (cl === 'fii') { M.lucroFii = R2(M.lucroFii + res); M.vendasFii = R2(M.vendasFii + bruto); }
+                else { M.lucroEtf = R2(M.lucroEtf + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
+                M.ops.push({ ativo_id: m.ativo_id, data: m.data, classe: cl, venda: bruto, resultado: res, quantidade: q, pm: R2(pm), descoberto: q > p.qtd + 1e-9 });
+                p.custo = p.custo - qv * pm; p.qtd = RQ(p.qtd - qv); if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
             }
         }
-        let prejComum = 0, prejFii = 0, acumulado = 0;
+        let prejComum = 0, prejFii = 0, acumulado = 0, credito = 0, anoCred = null;
         const out = [...meses.values()].sort((a, b) => a.mes.localeCompare(b.mes)).map(M => {
             const isento = M.vendasAcoes <= 20000;
             // base comum: ações (se não isento) + ETFs/BDRs; prejuízo de ações em mês isento também entra no acumulado
@@ -146,18 +159,23 @@
             if (baseFii > 0 && prejFii > 0) { compFii = Math.min(baseFii, prejFii); baseFii -= compFii; prejFii -= compFii; }
             if (baseFii < 0) { prejFii += -baseFii; baseFii = 0; }
             const impComum = R2(baseComum * 0.15), impFii = R2(baseFii * 0.20);
-            const irrf = R2((M.vendasComuns + M.vendasFii) * 0.00005), devido = Math.max(0, R2(impComum + impFii - irrf));
+            // IRRF "dedo-duro" 0,005%: a corretora não retém quando dá até R$ 1,00 no mês; o que sobrar sem imposto vira crédito dentro do mesmo ano
+            if (anoCred !== M.mes.slice(0, 4)) { credito = 0; anoCred = M.mes.slice(0, 4); }
+            const irrfBruto = R2((M.vendasComuns + M.vendasFii) * 0.00005), irrf = irrfBruto > 1 ? irrfBruto : 0;
+            const abate = R2(irrf + credito), devido = Math.max(0, R2(impComum + impFii - abate)); credito = Math.max(0, R2(abate - impComum - impFii));
             const total = R2(devido + acumulado), pagar = total >= 10 ? total : 0;
             acumulado = total >= 10 ? 0 : total;
             const [y, mm] = M.mes.split('-').map(Number), venc = ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1);
-            return Object.assign(M, { isento, lucroIsento: isento && M.lucroAcoes > 0 ? M.lucroAcoes : 0, compensado: R2(compComum + compFii), baseComum: R2(baseComum), baseFii: R2(baseFii), impComum, impFii, irrf, devido, darf: R2(pagar), acumuladoProximo: R2(acumulado), prejComum: R2(prejComum), prejFii: R2(prejFii), vencimento: venc });
+            return Object.assign(M, { isento, lucroIsento: isento && M.lucroAcoes > 0 ? M.lucroAcoes : 0, compensado: R2(compComum + compFii), baseComum: R2(baseComum), baseFii: R2(baseFii), impComum, impFii, irrf, creditoIrrf: R2(credito), devido, darf: R2(pagar), acumuladoProximo: R2(acumulado), prejComum: R2(prejComum), prejFii: R2(prejFii), vencimento: venc });
         });
-        return { meses: out, dayTradeAtivos: [...dt] };
+        return { meses: out, dayTradeAtivos: [...dt], dtOps };
     }
-    // último dia útil do mês (segunda a sexta; feriados nacionais fixos considerados)
+    // último dia útil bancário do mês: fins de semana, feriados nacionais fixos, 31/12 (sem expediente bancário: o DARF vence dia 30),
+    // Carnaval (segunda e terça) e Sexta-feira Santa (Resolução CMN 4.880/2020: vencimento em dia sem expediente antecipa)
+    function pascoa(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mes - 1, dia); }
     function ultimoDiaUtil(y, m) {
-        const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
-        for (let d = new Date(Date.UTC(y, m, 0)); ; d = new Date(d - 864e5)) { const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !fixos.includes(k.slice(5))) return k; }
+        const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25', '12-31'], P = pascoa(y), moveis = [-48, -47, -2].map(n => new Date(P + n * 864e5).toISOString().slice(0, 10));
+        for (let d = new Date(Date.UTC(y, m, 0)); ; d = new Date(d - 864e5)) { const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !fixos.includes(k.slice(5)) && !moveis.includes(k)) return k; }
     }
     /* IR do day trade (minicontratos, ações no mesmo dia), regras de 2026: 20% sobre o resultado líquido do mês
        (já descontadas as corretagens e emolumentos lançados em "custos"); prejuízo de day trade só compensa day trade;
@@ -171,8 +189,9 @@
             const k = d.slice(0, 7); if (!meses.has(k)) meses.set(k, { mes: k, resultado: 0, irrf: 0, dias: 0, diasPos: 0 });
             const M = meses.get(k); M.resultado = R2(M.resultado + v); M.dias++; if (v > 0) { M.irrf = R2(M.irrf + v * 0.01); M.diasPos++; }
         });
-        let prej = 0, acum = 0, credito = 0;   // IRRF retido sem imposto no mês fica de crédito para os meses seguintes
+        let prej = 0, acum = 0, credito = 0, anoCred = null;   // IRRF retido sem imposto no mês fica de crédito para os meses seguintes do MESMO ano
         return [...meses.values()].map(M => {
+            if (anoCred !== M.mes.slice(0, 4)) { credito = 0; anoCred = M.mes.slice(0, 4); }
             let base = M.resultado, comp = 0;
             if (base > 0 && prej > 0) { comp = Math.min(base, prej); base -= comp; prej -= comp; }
             if (base < 0) { prej += -base; base = 0; }
@@ -183,6 +202,15 @@
             return Object.assign(M, { compensado: R2(comp), base: R2(base), imposto, devido, darf: R2(darf), acumuladoProximo: R2(acum), prejuizo: R2(prej), creditoIrrf: R2(credito), vencimento: ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1) });
         });
     }
-    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade };
+    /* DARF 6015 do mês: swing trade e day trade vão na MESMA guia, e o mínimo de R$ 10 vale para a soma (o que não chega acumula). */
+    function darfMensal(sw, dt) {
+        const ks = [...new Set([...(sw || []).map(m => m.mes), ...(dt || []).map(m => m.mes)])].sort();
+        let acum = 0;
+        return ks.map(k => { const a = (sw || []).find(m => m.mes === k) || {}, b = (dt || []).find(m => m.mes === k) || {};
+            const dSw = a.devido || 0, dDt = b.devido || 0, anterior = acum, total = R2(dSw + dDt + acum), darf = total >= 10 ? total : 0; acum = darf ? 0 : total;
+            const [y, mm] = k.split('-').map(Number);
+            return { mes: k, sw: R2(dSw), dt: R2(dDt), acumAnterior: R2(anterior), total, darf: R2(darf), acumuladoProximo: R2(acum), vencimento: ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1) }; });
+    }
+    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade, darfMensal, ultimoDiaUtil };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LXCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);
