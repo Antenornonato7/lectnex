@@ -792,3 +792,7 @@ html[data-tema="claro"] .seg button { border-radius: 6px; }
 html[data-tema="claro"] .chip-r, html[data-tema="claro"] .pill, html[data-tema="claro"] .cp, html[data-tema="claro"] .d-chip { border-radius: 6px; }
 html[data-tema="claro"] .panel, html[data-tema="claro"] .kpi, html[data-tema="claro"] .rs-card, html[data-tema="claro"] .d-card { border-radius: 12px; }
 @media (max-width: 600px) { html[data-tema] .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } html[data-tema] .seg button { white-space: nowrap; flex: 0 0 auto; } }
+/* Assistente (Gemini) */
+.ia-news { list-style: none; margin: 8px 0 0; padding: 0; } .ia-news li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.ia-news .ia-n a { font-weight: 600; color: var(--text) !important; } .ia-news .btn { min-height: 32px; } .ia-x { grid-column: 1 / -1; } .ia-x:empty { display: none; }
+.ia-resp { margin: 0; padding: 10px 12px; border-left: 3px solid var(--gold); background: var(--gold-bg); border-radius: 0 8px 8px 0; line-height: 1.55; } .ia-resp p { margin: 0 0 6px; }

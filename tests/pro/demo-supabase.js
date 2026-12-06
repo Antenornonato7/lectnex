@@ -121,6 +121,11 @@
                 functions: {
                     invoke: async (nome, { body } = {}) => {
                         await new Promise(r => setTimeout(r, 120));
+                        if (nome === 'gemini') {   // prévia: resposta de exemplo (a real vem da função "gemini" com a chave do Google)
+                            if (body && body.status) return { data: { usados: 3, memoria: 5, limite: 300 } };
+                            const t = body && body.tarefa === 'manchete' ? 'Exemplo de explicação: a notícia mexe com a expectativa de juros, o que costuma pesar no DI longo e no dólar (WDO); no WIN o efeito vem pelo humor do investidor estrangeiro.' : 'Exemplo de resposta: o **ajuste diário** é a liquidação em dinheiro, todo dia, da diferença entre o preço de ajuste de hoje e o de ontem (ou o preço da sua entrada).\n\nNo WIN, cada ponto vale R$ 0,20 por contrato.';
+                            return { data: { resposta: t, modelo: 'gemma-4-31b-it (prévia)', memoria: false, usados: 4, limite: 300 } };
+                        }
                         const syms = (body && body.simbolos) || [];
                         if (body && body.intraday) return { data: { intraday: intraday() } };
                         if (body && body.historico && body.diario) return { data: { historico: historico(syms, body.anos) } };
