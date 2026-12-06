@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=219114a8") format("woff");
+  src: url("./Phosphor.woff?v=871077b1") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -90,6 +90,9 @@
 }
 .ph.ph-calculator:before {
   content: "\e538";
+}
+.ph.ph-calendar:before {
+  content: "\e108";
 }
 .ph.ph-calendar-check:before {
   content: "\e712";
@@ -438,7 +441,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=219114a8") format("woff");
+  src: url("./Phosphor-Bold.woff?v=871077b1") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -526,6 +529,9 @@
 }
 .ph-bold.ph-calculator:before {
   content: "\e538";
+}
+.ph-bold.ph-calendar:before {
+  content: "\e108";
 }
 .ph-bold.ph-calendar-check:before {
   content: "\e712";
@@ -874,7 +880,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=219114a8") format("woff");
+  src: url("./Phosphor-Fill.woff?v=871077b1") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -962,6 +968,9 @@
 }
 .ph-fill.ph-calculator:before {
   content: "\e538";
+}
+.ph-fill.ph-calendar:before {
+  content: "\e108";
 }
 .ph-fill.ph-calendar-check:before {
   content: "\e712";
@@ -1310,7 +1319,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=219114a8") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=871077b1") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1487,6 +1496,14 @@
 }
 .ph-duotone.ph-calculator:after {
   content: "\e539";
+  margin-left: -1em;
+}
+.ph-duotone.ph-calendar:before {
+  content: "\e108";
+  opacity: 0.2;
+}
+.ph-duotone.ph-calendar:after {
+  content: "\e109";
   margin-left: -1em;
 }
 .ph-duotone.ph-calendar-check:before {
