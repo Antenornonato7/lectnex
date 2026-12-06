@@ -19,7 +19,7 @@ const W = 360, H = 780;
     return {
       b3: !!b3 && vis(b3) && /Aberta|Fechada|Pré-abertura|Encerrada/.test(b3.innerText), b3t: b3 ? b3.innerText.replace(/\s+/g, ' ') : '',
       manchete: !!man && vis(man) && man.innerText.trim().length > 10 && !/Carregando/.test(man.innerText), mt: man ? man.innerText : '',
-      horario: !!ev && vis(ev, true) && /\d{1,2}h|aguardando|Nenhum evento/i.test(ev.innerText), ht: ev ? ev.innerText.replace(/\s+/g, ' ').slice(0, 90) : ''
+      horario: !!ev && vis(ev, true) && /\d{1,2}h|aguardando|Nenhum evento|a definir/i.test(ev.innerText), ht: ev ? ev.innerText.replace(/\s+/g, ' ').slice(0, 90) : ''
     };
   }, H);
   await p.screenshot({ path: PNG });
