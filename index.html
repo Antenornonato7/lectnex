@@ -34,7 +34,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-mercado.jpg">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebSite", "@id": "https://lectnex.com.br/#site", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://lectnex.com.br/#org"}}, {"@type": "WebPage", "name": "Mercado Hoje: Selic, Dólar, Agenda e Notícias | Lectnex", "url": "https://lectnex.com.br/", "description": "Painel do mercado brasileiro em segundos: Selic, CDI, IPCA e PTAX do Banco Central, câmbio ao vivo, agenda de Copom, payroll e vencimentos B3, mercados globais.", "isPartOf": {"@id": "https://lectnex.com.br/#site"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261128b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261206a">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261128b">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261129b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261206a">
 </head>
 <body data-page="mercado" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -70,6 +70,22 @@
                 <!-- COLUNA PRINCIPAL: manchete → próximo evento → preparar → gráfico → agenda curta → notícias -->
                 <div class="flex flex-col gap-5 min-w-0">
 
+                    <!-- COCKPIT DE ABERTURA: contratos vigentes (com aviso de rolagem) + próximo dado forte, antes de qualquer texto -->
+                    <div id="ms-cockpit" class="grid gap-3 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:items-stretch">
+                        <section id="ms-contratos" class="min-w-0 border border-slate-200 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark px-4 py-3" aria-labelledby="ms-contratos-t">
+                            <div class="flex items-baseline justify-between gap-2"><h2 id="ms-contratos-t" class="term-label font-bold !mb-0">Contratos vigentes</h2><a href="futuros.html#vencimentos" class="font-mono text-[11px] text-lect-teal hover:underline">vencimentos →</a></div>
+                            <ul id="ms-ct" class="mt-1.5 grid grid-cols-2 gap-3 font-mono tabular-nums"><li class="text-sm text-slate-500">…</li></ul>
+                        </section>
+                    <!-- Próximo evento de alto impacto (mesmo status e resultado da agenda completa) -->
+                    <section id="ms-evento" class="min-w-0 lg:h-full border-l-4 border-lect-orange bg-white dark:bg-lect-cardDark border-y border-r border-y-slate-200 border-r-slate-200 dark:border-y-lect-borderDark dark:border-r-lect-borderDark px-4 py-3" aria-labelledby="ms-evento-t">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h2 id="ms-evento-t" class="term-label font-bold !mb-0">Próximo evento · alto impacto</h2>
+                            <span id="ms-ev-cd" class="font-mono text-xs font-bold text-slate-600 dark:text-slate-400"></span>
+                        </div>
+                        <div id="ms-ev" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Carregando agenda…</div>
+                    </section>
+                    </div>
+
                     <!-- Resumo do dia: manchete + até dois destaques (texto longo no arquivo da Leitura) -->
                     <article id="ms-resumo" class="min-w-0" aria-labelledby="ms-resumo-t">
                         <span id="ms-resumo-quando" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-lect-orange">Leitura do Dia</span>
@@ -82,14 +98,6 @@
                         </div>
                     </article>
 
-                    <!-- Próximo evento de alto impacto (mesmo status e resultado da agenda completa) -->
-                    <section id="ms-evento" class="min-w-0 border-l-4 border-lect-orange bg-white dark:bg-lect-cardDark border-y border-r border-y-slate-200 border-r-slate-200 dark:border-y-lect-borderDark dark:border-r-lect-borderDark px-4 py-3" aria-labelledby="ms-evento-t">
-                        <div class="flex items-baseline justify-between gap-2">
-                            <h2 id="ms-evento-t" class="term-label font-bold !mb-0">Próximo evento · alto impacto</h2>
-                            <span id="ms-ev-cd" class="font-mono text-xs font-bold text-slate-600 dark:text-slate-400"></span>
-                        </div>
-                        <div id="ms-ev" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Carregando agenda…</div>
-                    </section>
 
                     <!-- Preparar meu pregão: as ferramentas que já existem, em sequência -->
                     <nav id="ms-preparar" aria-label="Preparar meu pregão" class="min-w-0">
@@ -165,7 +173,6 @@
 
     <!-- Navegação da página e personalização -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="hidden mb-5" data-lx-news="chamada" data-titulo="Receba o resumo do dia às 7h40, antes da abertura"></div>
         <div id="pn-acoes" class="hidden mb-4 term-panel px-4 py-2 font-mono text-xs flex items-center gap-x-4 gap-y-1 flex-wrap"></div>
         <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 border-y border-slate-200 dark:border-lect-borderDark font-mono text-xs" aria-label="Seções e ferramentas">
             <a href="#setores" class="hover:text-lect-teal">Setores</a>
@@ -863,6 +870,23 @@
         document.addEventListener('lx:macro', renderSummary);
         document.addEventListener('lx:mesa', () => { renderSummary(); if (LX.data.fxOk) document.dispatchEvent(new Event('lx:fx')); });
 
+    })();
+    </script>
+
+    <script>
+    /* Cockpit: contrato vigente de WIN e WDO, pregões até o vencimento e aviso de rolagem (mesmas regras de LX.upcoming*) */
+    (function () {
+        function ct() {
+            const box = document.getElementById('ms-ct'); if (!box || !window.LX || !LX.upcomingWIN) return;
+            const w = LX.upcomingWIN(2), d = LX.upcomingWDO(3);
+            const wv = w[0], wn = w[1], dv = d[0].du <= 1 ? d[1] : d[0], dn = d[0].du <= 1 ? d[2] : d[1];
+            const cel = (nome, v, prox, rola) => `<li class="min-w-0"><span class="block text-[11px] text-slate-600 dark:text-slate-400">${nome}</span>
+                <strong class="block text-lg leading-tight ${rola ? 'text-lect-orange' : ''}">${v.code}</strong>
+                <span class="block text-[11px] text-slate-600 dark:text-slate-400">vence ${LX.weekday(v.expiry)} ${LX.brShort(v.expiry)} · ${v.du} pregão${v.du === 1 ? '' : 'ões'}</span>
+                ${rola ? `<span class="mt-1 inline-block px-1.5 py-0.5 bg-lect-orange/15 text-lect-orange text-[10px] font-bold">ROLAGEM → ${prox.code}</span>` : ''}</li>`;
+            box.innerHTML = cel('Mini Índice', wv, wn, wv.du <= 5) + cel('Mini Dólar', dv, dn, dv.du <= 3);
+        }
+        if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
