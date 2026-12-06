@@ -855,3 +855,20 @@ html:not([data-tema="claro"]) .cp.sim { background: rgba(0, 180, 162, .15); colo
   .pr-tb td[data-obs] { grid-column: 1 / -1; } .pr-tb td[data-obs]:empty { display: none; }
   .pr-tb input:not([type="checkbox"]), .pr-tb select { width: 100% !important; min-width: 0 !important; }
 }
+/* ---------- Primeira dobra no celular (revisão de design com o Gemini, dez/2026) ---------- */
+.abas-sel { display: none; }
+details.aviso-dobra > summary, details.as-mini > summary { cursor: pointer; list-style: none; } details.aviso-dobra > summary::-webkit-details-marker, details.as-mini > summary::-webkit-details-marker { display: none; }
+details.as-mini[open] > summary { margin-bottom: 8px; }
+.rs-mes-ab { display: none; background: none; border: 0; color: var(--gold); font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
+.gr-cards { display: none; list-style: none; margin: 0; padding: 0 12px 6px; }
+.gr-cards li a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--line); color: var(--text) !important; text-decoration: none !important; }
+.gr-cards .gc-e, .gr-cards .gc-d { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .gr-cards .gc-d { align-items: flex-end; text-align: right; }
+.gr-cards .gc-e small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+    .abas-cart { display: none !important; }
+    .abas-sel { display: block; margin: 0 0 12px; } .abas-sel select { width: 100%; min-height: 44px; font-weight: 600; font-size: 15px; padding: 0 12px; border-radius: 10px; }
+    .rs-mes-ab { display: inline-block; } .rs-mes:not(.aberto) > .grid { display: none; } .rs-mes:not(.aberto) .btn { display: none; }
+    .gr-cards { display: block; } .gr-tab:not(.sempre) { display: none; }
+    #vs-per [data-vper="5D"], #vs-per [data-vper="15D"], #vs-per [data-vper="3M"], #vs-per [data-vper="6M"] { display: none; }
+    .mesa.em-pregao > #vs-dia { order: -3; } .mesa.em-pregao > .vs-mkt { order: -2; }
+}

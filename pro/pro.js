@@ -624,8 +624,8 @@
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
                 <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
             <div id="vs-resumo"></div>${dadoParadoHTML()}${irpfCardHTML()}${paradasHTML()}
-            <div class="mesa">
-                <section class="panel m8">
+            <div class="mesa${(() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() > 0 && d.getDay() < 6 && m >= 530 && m <= 1095 ? ' em-pregao' : ''; })()}">
+                <section class="panel m8 vs-pat">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
                         <div><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Patrimônio</div><div class="m-big num pv"><small>${moe === 'USD' ? 'US$' : 'R$'}</small>${num(cv(rp.mercado), 2)}</div></div>
                         <div class="m-delta"><div><span>Hoje</span><b class="pv ${cls(hoje)}">${baseH ? din(hoje) + ' · ' + pct(hoje / (baseH - hoje) * 100) : '—'}</b></div><div><span>No período</span><b id="vs-rent">…</b></div><div><span>CDI no período</span><b id="vs-cdi" class="muted">…</b></div><div><span>Resultado total</span><b class="pv ${cls(rp.mercado - rp.custo + rp.realizado)}">${din(rp.mercado - rp.custo + rp.realizado)}</b></div></div>
@@ -638,7 +638,7 @@
                 <section class="panel m3"><h2>Próximo evento <span class="src">AGENDA</span></h2>
                     ${prox ? `<div><div class="m-quando" id="vs-cont" data-alvo="${quando(prox).getTime()}">--:--:--</div><div style="margin-top:6px;font-weight:600">${esc(prox.evento.replace(/\s*\([^)]*\)/g, ''))}</div><div class="small muted">${esc(prox.data.slice(8, 10))}/${esc(prox.data.slice(5, 7))} ${esc(prox.hora || '')} · ${esc(prox.pais || '')}${prox.nota ? ' · ' + esc(prox.nota.slice(0, 90)) + (prox.nota.length > 90 ? '…' : '') : ''}</div></div>` : '<p class="muted small">Sem evento com horário marcado nos próximos dias.</p>'}
                     <div class="m-lista">${resto.map(e => `<div><span class="num muted">${esc(e.data.slice(8, 10))}/${esc(e.data.slice(5, 7))}</span><span>${esc(e.evento.replace(/\s*\([^)]*\)/g, '').slice(0, 48))}</span><span class="m-imp ${(e.importancia || 0) >= 3 ? 'a' : 'm'}">${(e.importancia || 0) >= 3 ? 'ALTO' : 'MÉDIO'}</span></div>`).join('')}</div></section>
-                <section class="panel m5"><h2>Mercado <span class="src">${P.amp ? `${P.amp.sobem} sobem · ${P.amp.caem} caem` : ''}</span></h2>
+                <section class="panel m5 vs-mkt"><h2>Mercado <span class="src">${P.amp ? `${P.amp.sobem} sobem · ${P.amp.caem} caem` : ''}</span></h2>
                     <div class="m-calor">${T.slice(0, 8).map(([n, v, p]) => `<a class="m-tile" href="#/premarket" style="background:${corC(p)}"><span class="n">${esc(n)}</span><span class="v">${v === 'pré' ? '<span class="small">pré-abertura</span>' : v}</span><span class="p">${pct(p)}</span></a>`).join('') || '<p class="muted small">Sem dados agora.</p>'}</div></section>
                 <section class="panel m4" id="vs-al"><h2>Alertas <span class="src"><a href="#/alertas">ver todos</a></span></h2><p class="muted small">Carregando…</p></section>
                 <section class="panel m7"><h2>Posições <span class="src">${rp ? rp.linhas.length + ' ATIVO(S) · POR PESO' : ''}</span></h2>
@@ -1096,7 +1096,7 @@
             L.push(`<li><b class="mono">${esc(cod)}</b> <span class="muted small">(${esc(CLASSES[a.classe] || a.classe)})</span>: ${esc(motivo)}</li>`);
         });
         if (!L.length) return '';
-        return `<div class="note" style="margin-bottom:14px"><b>Cotação parada em ${L.length} ativo${L.length > 1 ? 's' : ''}</b> (o valor usa o último preço ou o custo):<ul style="margin:6px 0 0 18px;padding:0">${L.join('')}</ul></div>`;
+        return `<details class="note aviso-dobra" style="margin-bottom:14px"><summary><b>⚠ Cotação parada em ${L.length} ativo${L.length > 1 ? 's' : ''}</b> <span class="muted small">· ver quais</span></summary><p class="small muted" style="margin:6px 0 0">O valor usa o último preço ou o custo:</p><ul style="margin:6px 0 0 18px;padding:0">${L.join('')}</ul></details>`;
     }
     /* ---------- comparador de renda fixa: duas ofertas, mesmo prazo, valor líquido de IR no vencimento ---------- */
     function montarComparador() {
@@ -1282,8 +1282,9 @@
         const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], nm = k => MES[+k.slice(5) - 1];
         const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + num(v * 100, 2) + '%';
         const k = (t, v, s, c) => `<div class="pc-k"><div class="muted small">${t}</div><div class="num pv ${c || ''}" style="font-size:18px;font-weight:700">${v}</div>${s ? `<div class="small muted">${s}</div>` : ''}</div>`;
-        box.innerHTML = `<section class="panel" style="margin-bottom:14px;border-color:var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        box.innerHTML = `<section class="panel rs-mes" style="margin-bottom:14px;border-color:var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
                 <h2 style="margin:0">Resumo de ${nm(mes)} <span class="src">MÊS FECHADO</span></h2>
+                <button type="button" class="rs-mes-ab" aria-expanded="false" onclick="const s=this.closest('.rs-mes');s.classList.toggle('aberto');this.setAttribute('aria-expanded',s.classList.contains('aberto'));this.textContent=s.classList.contains('aberto')?'Fechar':'${brl(R.pat).replace(/'/g, '')} · ${pc(R.r)} ▸'">${brl(R.pat)} · ${pc(R.r)} ▸</button>
                 <div style="display:flex;gap:8px"><a class="btn" href="#/relatorios" id="rs-rel">Relatório completo</a><button class="btn" id="rs-ok" type="button">Dispensar</button></div></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px">
                 ${k('Patrimônio no fim do mês', brl(R.pat), R.patAnt != null ? `${R.pat - R.patAnt >= 0 ? '+' : ''}${brl(R.pat - R.patAnt)} no mês${R.estimado ? ' · parte pelo custo' : ''}` : '')}
@@ -2036,7 +2037,11 @@
         ['renda-fixa', 'Renda fixa', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'], ['internacional', 'Câmbio', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>']];
     function abasCarteira(id) {
         if (id === 'ativo') id = 'ativos';
-        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>`;
+        const nomes = Object.fromEntries(ABAS_CART.map(([k, t]) => [k, t]));
+        const G = [['Posição', ['patrimonio', 'ativos', 'consolidacao']], ['Renda e caixa', ['dividendos', 'rf', 'internacional']], ['Desempenho', ['rentabilidade', 'analise', 'metas']], ['Registros e impostos', ['movimentacoes', 'ir', 'irpf']]];
+        const usados = new Set(G.flatMap(g => g[1])), resto = ABAS_CART.map(a => a[0]).filter(k => !usados.has(k));
+        const sel = `<label class="abas-sel"><span class="sr-only">Seção da carteira</span><select onchange="location.hash='#/'+this.value" aria-label="Seção da carteira">${G.map(([g, ks]) => `<optgroup label="${g}">${ks.filter(k => nomes[k]).map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${nomes[k]}</option>`).join('')}</optgroup>`).join('')}${resto.length ? `<optgroup label="Mais">${resto.map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${nomes[k]}</option>`).join('')}</optgroup>` : ''}</select></label>`;
+        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>${sel}`;
     }
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
