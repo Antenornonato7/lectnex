@@ -3,7 +3,7 @@ name: Teste do site
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
 
