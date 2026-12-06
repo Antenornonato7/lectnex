@@ -2227,6 +2227,7 @@
         await carregarPublicos();
         await carregarPatrimonio();
         render();
+        if (window.LXPRO_CHAT) window.LXPRO_CHAT(CTX);   // conversa flutuante com o Lectnex AI (Gemini)
         window.addEventListener('hashchange', () => render(true));
         $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'mais') abrirMais($('mais').hidden); else { abrirMais(false); ir(b.dataset.tb); } });
         // Alt+1…9 abre os módulos favoritos na ordem do menu
