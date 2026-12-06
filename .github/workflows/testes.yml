@@ -33,6 +33,11 @@ jobs:
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
           node tests/smoke.cjs http://localhost:8766
+      - name: PRO · gravação das preferências e cálculos
+        run: |
+          node tests/pro/gravacao.cjs http://localhost:8766
+          node tests/pro/calc.test.cjs
+          node tests/pro/rf.test.cjs
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:
