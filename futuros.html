@@ -95,8 +95,19 @@
             </nav>
             <section id="placar" class="grid grid-cols-1 md:grid-cols-2 gap-3 scroll-mt-28 min-h-[492px] md:min-h-[244px] lg:min-h-[228px]"></section>
 
+
+            <!-- ABAS DA MESA: uma ferramenta por vez (antes era um rolar sem fim). Links antigos (#risco, #diario, #specs…) abrem a aba certa. -->
+            <nav id="fu-abas" aria-label="Ferramentas de futuros" class="sticky z-30 -mx-4 sm:mx-0 px-4 sm:px-0 bg-slate-50/95 dark:bg-lect-bgDark/95 backdrop-blur border-b border-slate-200 dark:border-lect-borderDark">
+                <div role="tablist" class="flex gap-1 overflow-x-auto thin-scroll font-mono text-xs font-bold">
+                    <button type="button" role="tab" data-aba="plano" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-clipboard-text mr-1"></i>Plano &amp; risco</button>
+                    <button type="button" role="tab" data-aba="venc" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-calendar mr-1"></i>Vencimentos &amp; rolagem</button>
+                    <button type="button" role="tab" data-aba="diario" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-notebook mr-1"></i>Diário &amp; DARF</button>
+                    <button type="button" role="tab" data-aba="ref" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-book-open mr-1"></i>Especificações &amp; dólar justo</button>
+                </div>
+            </nav>
+
             <!-- PLANO DO DIA -->
-            <section id="plano" class="term-panel overflow-hidden scroll-mt-28">
+            <section id="plano" data-aba="plano" class="term-panel overflow-hidden scroll-mt-28">
                 <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-lect-navy text-white">
                     <div class="flex items-center gap-3">
                         <i class="ph-duotone ph-clipboard-text text-2xl text-lect-orange"></i>
@@ -144,7 +155,7 @@
             </section>
 
             <!-- DIÁRIO DE TRADES -->
-            <section id="diario" class="term-panel overflow-hidden scroll-mt-28">
+            <section id="diario" data-aba="diario" class="term-panel overflow-hidden scroll-mt-28">
                 <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-slate-200 dark:border-lect-borderDark">
                     <div class="flex items-center gap-3">
                         <i class="ph-duotone ph-notebook text-2xl text-lect-teal"></i>
@@ -216,7 +227,7 @@
             <div id="roll-alert"></div>
 
             <!-- ESPECIFICAÇÕES -->
-            <section id="specs" class="term-panel overflow-hidden scroll-mt-28">
+            <section id="specs" data-aba="ref" class="term-panel overflow-hidden scroll-mt-28">
                 <div class="panel-head">
                     <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-list-checks text-lect-orange"></i>Especificações dos Contratos</span>
                     <span class="font-mono text-[10px] text-slate-300">RESUMO — CONSULTE O REGULAMENTO B3</span>
@@ -246,7 +257,7 @@
             </section>
 
             <!-- CALENDÁRIO DE VENCIMENTOS -->
-            <section id="vencimentos" class="scroll-mt-28">
+            <section id="vencimentos" data-aba="venc" class="scroll-mt-28">
                 <div class="mb-4">
                     <span class="term-label text-lect-orange font-bold">CALENDÁRIO CALCULADO · FERIADOS NACIONAIS E B3 INCLUSOS</span>
                     <h2 class="font-display text-2xl font-bold">Vencimentos e Rolagem</h2>
@@ -256,7 +267,7 @@
             </section>
 
             <!-- CALCULADORA DE RISCO -->
-            <section id="risco" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-28">
+            <section id="risco" data-aba="plano" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-28">
                 <div class="lg:col-span-5 term-panel p-6 space-y-4">
                     <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
                         <span class="term-label text-lect-teal font-bold">GESTÃO DE RISCO · <span id="rk-rotulo">DAY TRADE</span></span>
@@ -382,7 +393,7 @@
             </section>
 
             <!-- PARIDADE DO DÓLAR -->
-            <section id="paridade" class="term-panel p-6 scroll-mt-28">
+            <section id="paridade" data-aba="ref" class="term-panel p-6 scroll-mt-28">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-5">
                         <span class="term-label text-lect-orange font-bold">PARIDADE COBERTA DE JUROS</span>
@@ -1401,6 +1412,31 @@
         document.addEventListener('lx:macro', () => { syncParDI(); calcPar(); });
         syncParDI(); calcPar();
 
+    })();
+    </script>
+
+    <script>
+    /* Abas da página de Futuros: mostra só as seções da aba escolhida; o endereço (#plano, #risco, #diario, #registrar, #vencimentos, #specs, #paridade) abre a aba certa */
+    (function () {
+        const nav = document.getElementById('fu-abas'); if (!nav) return;
+        const secs = [...document.querySelectorAll('section[data-aba]')], bts = [...nav.querySelectorAll('[data-aba]')];
+        const ajustaTopo = () => { const h = document.querySelector('header'); nav.style.top = (h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'; };
+        function abrir(aba, alvo, rolar) {
+            secs.forEach(s => s.classList.toggle('hidden', s.dataset.aba !== aba));
+            bts.forEach(b => { const on = b.dataset.aba === aba; b.setAttribute('aria-selected', on); b.classList.toggle('border-lect-teal', on); b.classList.toggle('text-lect-teal', on); b.classList.toggle('text-slate-500', !on); });
+            try { localStorage.setItem('lx-fu-aba', aba); } catch (_) { }
+            window.dispatchEvent(new Event('resize'));   // gráficos que mediram a largura escondidos se redesenham
+            if (rolar) requestAnimationFrame(() => { const el = alvo || secs.find(x => x.dataset.aba === aba), topo = (parseFloat(nav.style.top) || 0) + nav.offsetHeight + 8;
+                window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo) }); });
+        }
+        const deHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!id) return null; const el = document.getElementById(id); const s = el && el.closest('section[data-aba]'); return s ? { aba: s.dataset.aba, el } : null; };
+        bts.forEach(b => b.addEventListener('click', () => { const s = secs.find(x => x.dataset.aba === b.dataset.aba); history.replaceState(null, '', '#' + s.id); abrir(b.dataset.aba, null, true); }));
+        window.addEventListener('hashchange', () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); });
+        document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.getElementById(a.getAttribute('href').slice(1)); const s = el && el.closest('section[data-aba]'); if (s && s.classList.contains('hidden')) abrir(s.dataset.aba, el, false); }, true);
+        ajustaTopo(); window.addEventListener('resize', ajustaTopo, { passive: true });
+        const h = deHash(); let ini = 'plano'; try { ini = localStorage.getItem('lx-fu-aba') || 'plano'; } catch (_) { }
+        if (!bts.some(b => b.dataset.aba === ini)) ini = 'plano';
+        abrir(h ? h.aba : ini, h ? h.el : null, !!h);
     })();
     </script>
 </body>
