@@ -12,19 +12,19 @@
     function darfPronto(ctx, T) {
         const box = ctx.$('ir-darf'); if (!box) return;
         const { DB, brl, dBR, esc } = ctx, hoje = ctx.hoje(), at = id => DB.ativos.find(a => a.id === id) || {};
-        const SW = window.LXCalc.irMensal(DB.movs, id => CL[at(id).classe] || null).meses, DT = T && T.length && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(T) : [];
-        const meses = {}; SW.forEach(m => { if (m.darf > 0) (meses[m.mes] = meses[m.mes] || { sw: 0, dt: 0, venc: m.vencimento }).sw += m.darf; });
-        DT.forEach(m => { if (m.darf > 0) (meses[m.mes] = meses[m.mes] || { sw: 0, dt: 0, venc: m.vencimento }).dt += m.darf; });
+        const RM = window.LXCalc.irMensal(DB.movs, id => CL[at(id).classe] || null), SW = RM.meses, TT = (T || []).concat(RM.dtOps || []);
+        const DT = TT.length && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(TT) : [];
+        const meses = {}; window.LXCalc.darfMensal(SW, DT).forEach(m => { if (m.darf > 0) meses[m.mes] = { sw: m.sw, dt: m.dt, ant: m.acumAnterior, venc: m.vencimento }; });
         const pago = ctx.PREFS.darfPago || {}, fechado = k => k < hoje.slice(0, 7) && !pago[k], abertos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc >= hoje).sort((a, b) => a[0].localeCompare(b[0]));
         const vencidos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc < hoje).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 3);
         if (!abertos.length && !vencidos.length) { box.innerHTML = ''; return; }
         const fimMes = k => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
         const cp = (rot, v, mostra) => `<div class="dp-c"><div class="muted small">${rot}</div><div class="dp-v"><b class="num pv">${esc(mostra || v)}</b><button type="button" class="btn btn-ghost dp-cp" data-cp="${esc(v)}" aria-label="Copiar ${esc(rot)}">Copiar</button></div></div>`;
-        const card = ([k, v], venc) => { const tot = Math.round((v.sw + v.dt) * 100) / 100, val = tot.toFixed(2).replace('.', ',');
+        const card = ([k, v], venc) => { const tot = Math.round((v.sw + v.dt + (v.ant || 0)) * 100) / 100, val = tot.toFixed(2).replace('.', ',');
             return `<div class="panel dp" style="${venc ? 'border-color:rgba(229,72,77,.5)' : 'border-color:rgba(212,179,106,.5)'}">
                 <h2>DARF pronto · ${nomeMes(k)} ${venc ? '<span class="pill" style="background:rgba(229,72,77,.15);color:var(--neg)">VENCIDO</span>' : ''}</h2>
                 <div class="dp-g">${cp('Código da receita', '6015')}${cp('Período de apuração', dBR(fimMes(k)))}${cp('Vencimento', dBR(v.venc))}${cp('Valor principal (R$)', val, brl(tot))}</div>
-                ${v.sw && v.dt ? `<p class="small muted" style="margin:8px 0 0">Soma de swing trade (${brl(v.sw)}) e day trade (${brl(v.dt)}): os dois vão no mesmo DARF.</p>` : ''}
+                ${(v.sw && v.dt) || v.ant ? `<p class="small muted" style="margin:8px 0 0">${[v.sw ? `swing trade ${brl(v.sw)}` : '', v.dt ? `day trade ${brl(v.dt)}` : '', v.ant ? `${brl(v.ant)} acumulado de meses abaixo de R$ 10` : ''].filter(Boolean).join(' + ')}: tudo no mesmo DARF 6015.</p>` : ''}
                 <p style="margin:8px 0 0"><button type="button" class="btn btn-ghost dp-cp" data-pago="${k}">Já paguei este DARF</button></p>
                 ${venc ? '<p class="small" style="margin:8px 0 0">Pago depois do vencimento: o Sicalc calcula multa (0,33% ao dia, até 20%) e juros Selic sozinho; use a data em que vai pagar.</p>' : ''}
             </div>`; };
@@ -54,7 +54,7 @@
                 ${k('Prejuízo a compensar · ações/ETFs/BDRs', brl(ult.prejComum), 'abate lucros futuros')}${k('Prejuízo a compensar · FIIs', brl(ult.prejFii), 'só compensa com FIIs')}
                 ${k('Vendas de ações no mês atual', brl((R.meses.find(m => m.mes === hoje.slice(0, 7)) || { vendasAcoes: 0 }).vendasAcoes), 'isento até R$ 20.000 em vendas')}</div>
             <div id="ir-darf" style="margin-top:14px"></div>
-            ${R.dayTradeAtivos.length ? `<div class="note" style="margin-top:12px">Compra e venda do mesmo ativo no mesmo dia (day trade, 20%) ficou de fora deste cálculo: ${R.dayTradeAtivos.map(nomeAt).join(', ')}.</div>` : ''}
+            ${R.dayTradeAtivos.length ? `<div class="note" style="margin-top:12px">Compra e venda do mesmo ativo, no mesmo dia e na mesma corretora (day trade, 20%): ${R.dayTradeAtivos.map(nomeAt).join(', ')}. Só a quantidade casada sai deste cálculo; o resultado entra no day trade abaixo e no DARF.</div>` : ''}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Mês a mês</h2><table><thead><tr><th>Mês</th><th class="r">Vendas de ações</th><th class="r">Resultado ações</th><th class="r">ETFs/BDRs</th><th class="r">FIIs</th><th class="r">Compensado</th><th class="r">IRRF (0,005%)</th><th class="r">DARF</th><th>Vencimento</th></tr></thead><tbody>
             ${L.map(m => `<tr><td><b>${nomeMes(m.mes)}</b>${m.isento && m.lucroAcoes > 0 ? '<div class="small pos">lucro de ações isento</div>' : ''}</td>
                 <td class="r num pv">${brl(m.vendasAcoes)}${m.vendasAcoes > 20000 ? '<div class="small gold">acima de R$ 20 mil</div>' : ''}</td>
@@ -74,8 +74,9 @@
             let T = []; if (window.LXPRO_TRADER && window.LXCalc.irDayTrade) { try { T = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx); } catch (_) { box.innerHTML = '<div class="alert">Não foi possível ler o Diário de trades.</div>'; } }
             if (!ctx.$('ir-dt')) return;
             try { darfPronto(ctx, T); } catch (_) { }
-            if (!window.LXPRO_TRADER || !window.LXCalc.irDayTrade || box.innerHTML) return;
-            const { brl, dBR, cls } = ctx, M = window.LXCalc.irDayTrade(T).reverse(), hoje = ctx.hoje();
+            if (!window.LXCalc.irDayTrade || box.innerHTML) return;
+            const atI = id => ctx.DB.ativos.find(a => a.id === id) || {}, dtAc = window.LXCalc.irMensal(ctx.DB.movs, id => CL[atI(id).classe] || null).dtOps || [];
+            const { brl, dBR, cls } = ctx, M = window.LXCalc.irDayTrade((T || []).concat(dtAc)).reverse(), hoje = ctx.hoje();
             if (!M.length) { box.innerHTML = '<div class="panel"><h2>Day trade (Diário de trades)</h2><p class="muted">Aparece quando houver operações no Diário de trades.</p></div>'; return; }
             const prox = M.filter(m => m.darf > 0 && m.vencimento >= hoje).sort((a, b) => a.vencimento.localeCompare(b.vencimento))[0];
             box.innerHTML = `<div class="panel" style="overflow-x:auto"><h2>Day trade <span class="src">DIÁRIO DE TRADES · 20%</span></h2>
@@ -159,17 +160,19 @@
             const box = ctx.$('ira-rv'); if (!box) return;
             const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = Math.max(2027, ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1));
             const at = id => DB.ativos.find(a => a.id === id) || {};
-            const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses;
-            let DT = []; try { if (window.LXPRO_TRADER) DT = C.irDayTrade(await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx)); } catch (_) { }
+            const RM = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null), SW = RM.meses;
+            let TT = []; try { if (window.LXPRO_TRADER) TT = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx); } catch (_) { }
+            const DT = C.irDayTrade((TT || []).concat(RM.dtOps || [])), DF = C.darfMensal(SW, DT);
             if (!ctx.$('ira-rv')) return;
             const linhas = MES.map((nm, i) => { const k = `${ano}-${String(i + 1).padStart(2, '0')}`, s = SW.find(m => m.mes === k) || {}, d = DT.find(m => m.mes === k) || {};
-                const comum = (s.isento ? 0 : (s.lucroAcoes || 0)) + (s.lucroEtf || 0);
-                return { nm, comum, dt: d.resultado || 0, fii: s.lucroFii || 0, irrf: (s.irrf || 0) + (d.irrf || 0), darf: (s.darf || 0) + (d.darf || 0) }; });
+                // prejuízo de ações em mês isento continua na ficha (a declaração acumula); lucro isento vai em "Rendimentos isentos"
+                const comum = (s.isento ? Math.min(0, s.lucroAcoes || 0) : (s.lucroAcoes || 0)) + (s.lucroEtf || 0), f = DF.find(m => m.mes === k) || {};
+                return { nm, comum, dt: d.resultado || 0, fii: s.lucroFii || 0, irrfC: s.irrf || 0, irrfD: d.irrf || 0, irrf: (s.irrf || 0) + (d.irrf || 0), darf: f.darf || 0 }; });
             const t = k => linhas.reduce((x, l) => x + l[k], 0);
-            box.innerHTML = `<table><thead><tr><th>Mês</th><th class="r">Operações comuns</th><th class="r">Day trade</th><th class="r">FII</th><th class="r">IRRF</th><th class="r">DARF</th></tr></thead><tbody>
-                ${linhas.map(l => `<tr><td>${l.nm}</td><td class="r num pv ${cls(l.comum)}">${l.comum ? brl(l.comum) : '—'}</td><td class="r num pv ${cls(l.dt)}">${l.dt ? brl(l.dt) : '—'}</td><td class="r num pv ${cls(l.fii)}">${l.fii ? brl(l.fii) : '—'}</td><td class="r num pv">${l.irrf ? brl(l.irrf) : '—'}</td><td class="r num pv">${l.darf ? brl(l.darf) : '—'}</td></tr>`).join('')}
-                <tr><td><b>Total</b></td><td class="r num pv"><b>${brl(t('comum'))}</b></td><td class="r num pv"><b>${brl(t('dt'))}</b></td><td class="r num pv"><b>${brl(t('fii'))}</b></td><td class="r num pv"><b>${brl(t('irrf'))}</b></td><td class="r num pv"><b>${brl(t('darf'))}</b></td></tr></tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Para a ficha Renda Variável (operações comuns e day trade, mês a mês, e a de FII). Operações comuns: ações dos meses com vendas acima de R$ 20 mil, mais ETFs e BDRs. Day trade vem do Diário de trades. Os prejuízos acumulados o programa da Receita calcula sozinho a partir desses resultados.</p>`;
+            box.innerHTML = `<table><thead><tr><th>Mês</th><th class="r">Operações comuns</th><th class="r">Day trade</th><th class="r">FII</th><th class="r">IRRF comuns</th><th class="r">IRRF day trade</th><th class="r">DARF</th></tr></thead><tbody>
+                ${linhas.map(l => `<tr><td>${l.nm}</td><td class="r num pv ${cls(l.comum)}">${l.comum ? brl(l.comum) : '—'}</td><td class="r num pv ${cls(l.dt)}">${l.dt ? brl(l.dt) : '—'}</td><td class="r num pv ${cls(l.fii)}">${l.fii ? brl(l.fii) : '—'}</td><td class="r num pv">${l.irrfC ? brl(l.irrfC) : '—'}</td><td class="r num pv">${l.irrfD ? brl(l.irrfD) : '—'}</td><td class="r num pv">${l.darf ? brl(l.darf) : '—'}</td></tr>`).join('')}
+                <tr><td><b>Total</b></td><td class="r num pv"><b>${brl(t('comum'))}</b></td><td class="r num pv"><b>${brl(t('dt'))}</b></td><td class="r num pv"><b>${brl(t('fii'))}</b></td><td class="r num pv"><b>${brl(t('irrfC'))}</b></td><td class="r num pv"><b>${brl(t('irrfD'))}</b></td><td class="r num pv"><b>${brl(t('darf'))}</b></td></tr></tbody></table>
+                <p class="small muted" style="margin:8px 0 0">Para a ficha Renda Variável (operações comuns e day trade, mês a mês, e a de FII). Operações comuns: ações (lucro só nos meses com vendas acima de R$ 20 mil; prejuízo em qualquer mês), mais ETFs e BDRs. Day trade: Diário de trades e compra e venda no mesmo dia na mesma corretora. Cada IRRF vai na sua ficha. Os prejuízos acumulados o programa da Receita calcula sozinho a partir desses resultados.</p>`;
         }
     });
 })();
