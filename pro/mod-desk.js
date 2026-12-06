@@ -8,7 +8,7 @@
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     // cores do Trading Desk: no visual claro, tons sóbrios (os neon foram feitos para o fundo preto)
     const COR_ESC = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', roxo: '#A855F7', laranja: '#FF6B35', muted: '#9CA3AF', faint: '#6B7280', line: '#232D38' };
-    const COR_CLA = { pos: '#079455', neg: '#D92D20', ouro: '#00756C', ouro2: '#DC6803', roxo: '#7A5AF8', laranja: '#F39200', muted: '#5D6B82', faint: '#98A2B3', line: '#E4E7EC' };
+    const COR_CLA = { pos: '#067647', neg: '#B42318', ouro: '#00756C', ouro2: '#B54708', roxo: '#6938EF', laranja: '#B54708', muted: '#475467', faint: '#667085', line: '#E4E7EC' };
     const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const soma = a => a.reduce((x, y) => x + y, 0);

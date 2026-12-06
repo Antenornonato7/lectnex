@@ -267,7 +267,7 @@
             bind: () => live(['w-l-pct', 'w-l-prazo'], () => {
                 const p = v('w-l-pct'), ir = v('w-l-prazo');
                 $('w-l-pct-v').textContent = p + '% do CDI';
-                $('w-l-tab').innerHTML = [['22.5', 'até 180d'], ['20', '181–360d'], ['17.5', '361–720d'], ['15', '+720d']].map(([a, l]) => `<div class="p-2 ${+a === ir ? 'bg-lect-teal text-white font-bold' : 'bg-white dark:bg-lect-cardDark'}"><span class="block text-[9px] opacity-70">${l}</span>${a.replace('.', ',')}%</div>`).join('');
+                $('w-l-tab').innerHTML = [['22.5', 'até 180d'], ['20', '181–360d'], ['17.5', '361–720d'], ['15', '+720d']].map(([a, l]) => `<div class="p-2 ${+a === ir ? 'bg-lect-teal text-white font-bold' : 'bg-white dark:bg-lect-cardDark'}"><span class="block text-[10px] opacity-70">${l}</span>${a.replace('.', ',')}%</div>`).join('');
                 $('w-l-out').innerHTML = `Uma LCI de <strong>${p}% do CDI</strong> equivale a um CDB de <strong class="text-lect-orange text-lg">${n2(p / (1 - ir / 100), 1)}% do CDI</strong> nesse prazo. Só vale trocar pelo CDB se ele pagar mais que isso.`;
             })
         },

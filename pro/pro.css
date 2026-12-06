@@ -682,8 +682,8 @@ html[data-tema="ouro"] .main svg [stroke="var(--dado)"] { stroke: var(--gold2); 
    ===================================================================================== */
 html[data-tema="claro"] {
     --bg: #F3F5F8; --bg2: #FFFFFF; --panel: #FFFFFF; --surface: #F6F8FA; --sidebg: #FFFFFF;
-    --line: #E4E7EC; --line2: #D0D5DD; --gold: #008577; --gold2: #00B3A0; --gold-d: #006B60; --gold-bg: rgba(0, 179, 160, .1);
-    --text: #101828; --muted: #5D6B82; --faint: #98A2B3; --pos: #00875F; --neg: #E11D48; --warn: #F79009;
+    --line: #E4E7EC; --line2: #D0D5DD; --gold: #00796C; --gold2: #008577; --gold-d: #005E55; --gold-bg: rgba(0, 150, 134, .1);
+    --text: #101828; --muted: #475467; --faint: #667085; --pos: #067647; --neg: #B42318; --warn: #B54708;
     --dado: #7A5AF8; --roxo: #7A5AF8; --laranja: #F39200; --navy: #0B0E14;
     --evo1: #3CB371; --evo2: #A8E6C1; --evo2o: 1;
     --disp: Inter, system-ui, sans-serif; --side: 232px; color-scheme: light;
@@ -816,14 +816,14 @@ html[data-tema="claro"] [stroke="#4B5563"] { stroke: #98A2B3; }
 
 /* Visual vivo (claro): cabeçalho preto, chips coloridos, comprar?, nota, consolidação */
 html[data-tema="claro"] .topbar { background: #0B0E14; }
-html[data-tema="claro"] .chip-r.pos { background: #DDFBF1; color: #00875F; } html[data-tema="claro"] .chip-r.neg { background: #FFE4EA; color: #E11D48; }
-html[data-tema="claro"] .rs-card .rs-v.pos, html[data-tema="claro"] b.pos { color: #00875F; }
+html[data-tema="claro"] .chip-r.pos { background: #DCFAE6; color: #067647; } html[data-tema="claro"] .chip-r.neg { background: #FEE4E2; color: #B42318; }
+html[data-tema="claro"] .rs-card .rs-v.pos, html[data-tema="claro"] b.pos { color: #067647; }
 html[data-tema="claro"] .rs-card:nth-child(1) { border-top: 3px solid #37A2DA; } html[data-tema="claro"] .rs-card:nth-child(2) { border-top: 3px solid #3CB371; }
 html[data-tema="claro"] .rs-card:nth-child(3) { border-top: 3px solid #FFDB5C; } html[data-tema="claro"] .rs-card:nth-child(4) { border-top: 3px solid #9D96F5; }
 html[data-tema="claro"] .btn-gold { background: #0B0E14; } html[data-tema="claro"] .btn-gold:hover { background: #272B35; }
 html[data-tema="claro"] .rb-bar i { background: linear-gradient(90deg, #00B3A0, #3CB371); }
 .cp { display: inline-block; min-width: 38px; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-.cp.sim { background: #DDFBF1; color: #00875F; } .cp.nao { background: #FFE4EA; color: #E11D48; }
+.cp.sim { background: #DCFAE6; color: #067647; } .cp.nao { background: #FEE4E2; color: #B42318; }
 html:not([data-tema="claro"]) .cp.sim { background: rgba(0, 180, 162, .15); color: #3DDBC8; } html:not([data-tema="claro"]) .cp.nao { background: rgba(244, 63, 94, .15); color: #FB7185; }
 .nt-in { min-height: 30px; padding: 0 4px; width: 56px; font-weight: 700; }
 .cs-wrap { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 10px; } .cs-wrap > svg { margin: 0 auto; }
@@ -872,3 +872,13 @@ details.as-mini[open] > summary { margin-bottom: 8px; }
     #vs-per [data-vper="5D"], #vs-per [data-vper="15D"], #vs-per [data-vper="3M"], #vs-per [data-vper="6M"] { display: none; }
     .mesa.em-pregao > #vs-dia { order: -3; } .mesa.em-pregao > .vs-mkt { order: -2; }
 }
+
+/* ---------- Padrão visual (auditoria de design, dez/2026): contraste AA, escala de fonte enxuta, alvos de toque ---------- */
+html[data-tema="claro"] body { font-size: 14px; }
+html[data-tema="claro"] .src, html[data-tema="claro"] .small, html[data-tema="claro"] .muted.small { font-size: 12px; }
+@media (max-width: 600px) {
+    html[data-tema] .seg button { min-height: 44px; min-width: 44px; }
+    html[data-tema] .topbar button, html[data-tema] .icon-btn { min-width: 40px; min-height: 40px; }
+}
+html[data-tema="claro"] .d-txt, html[data-tema="claro"] .d-leit-txt, html[data-tema="claro"] .d-leit-b li, html[data-tema="claro"] .d-cal td span { color: var(--text); }
+html[data-tema="claro"] .search kbd, html[data-tema="claro"] .search .k { color: #CDD5DF; border-color: #475467; }
