@@ -56,7 +56,7 @@
             ['visao', 'Visão geral', 1, true]] },
         { id: 'mi', secao: 'ws', nome: 'Market Intelligence', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
             ['market', 'Market Overview', 4], ['premarket', 'Pre-Market Intelligence', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
-            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6]] },
+            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
@@ -184,17 +184,19 @@
     }
     // O cliente do Supabase só envia quando a consulta é aguardada (.then/await): antes, o upsert ficava montado e nunca saía,
     // e nenhuma preferência (metas, tema, favoritos…) era gravada. Agora grava de verdade, avisa se falhar e não perde nada ao fechar a página.
-    let prefsPend = false;
+    let prefsPend = false, prefsAviso = false;
     async function gravarPrefs() {
-        clearTimeout(salvaT); if (!prefsPend || !SESSAO) return; prefsPend = false;
+        clearTimeout(salvaT); if (!prefsPend || !SESSAO) return; prefsPend = false; const avisar = prefsAviso; prefsAviso = false;
         const { error } = await sb.from('pro_config').upsert({ user_id: SESSAO.user.id, prefs: PREFS, atualizado_em: new Date().toISOString() });
-        if (error) { prefsPend = true; avisoPrefs('Não consegui salvar suas preferências: ' + (error.message || 'erro') + '. Vou tentar de novo.'); salvaT = setTimeout(gravarPrefs, 5000); }
+        if (!error) { if (avisar) avisoPrefs('✓ Salvo', true); return; }
+        if (error) { prefsPend = true; prefsAviso = avisar; avisoPrefs('Não consegui salvar suas preferências: ' + (error.message || 'erro') + '. Vou tentar de novo.'); salvaT = setTimeout(gravarPrefs, 5000); }
     }
-    function salvarPrefs() { prefsPend = true; clearTimeout(salvaT); salvaT = setTimeout(gravarPrefs, 600); }
-    function avisoPrefs(t) {
+    // salvarPrefs(true): mudança feita de propósito pelo usuário (meta, nota, favorito…) → mostra "✓ Salvo" quando o banco confirmar
+    function salvarPrefs(aviso) { prefsPend = true; if (aviso === true) prefsAviso = true; clearTimeout(salvaT); salvaT = setTimeout(gravarPrefs, 600); }
+    function avisoPrefs(t, bom) {
         let el = document.getElementById('prefs-aviso');
         if (!el) { el = document.createElement('div'); el.id = 'prefs-aviso'; el.className = 'prefs-aviso'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-        el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 6000);
+        el.textContent = t; el.classList.toggle('ok', !!bom); el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, bom ? 1800 : 6000);
     }
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') gravarPrefs(); });
     window.addEventListener('pagehide', () => { gravarPrefs(); });
@@ -1211,19 +1213,26 @@
         return p ? p.qtd : 0;
     }
     // "Por que o mercado mexeu": números do fechamento (calculados aqui) + manchetes do dia; o Lectnex AI só escreve o texto. 1 resposta por pregão (memória por data).
-    async function montarPregao() {
-        const box = $('vs-pregao'), D = PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
-        const agora = new Date().toLocaleString('sv-SE', BRT), hoje = agora.slice(0, 10), fechado = D.data < hoje || agora.slice(11, 16) >= '18:00';
-        const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
+    // números do fechamento + manchetes de um dia (data/dias/AAAA-MM-DD.json) → texto enviado ao Lectnex AI; também usado no Diário do mercado
+    function dadosPregao(D) {
+        if (!D || !D.ibov || !D.dolar || !D.data) return null;
         const resumo = (s, casas) => { const P = (s.pontos || []).map(p => p[1]).filter(v => v > 0); if (!P.length) return null; const f = P[P.length - 1], ant = s.anterior || P[0];
             return { ab: P[0], f, max: Math.max(...P), min: Math.min(...P), v: (f / ant - 1) * 100, t: `abertura ${num(P[0], casas)}, máxima ${num(Math.max(...P), casas)}, mínima ${num(Math.min(...P), casas)}, fechamento ${num(f, casas)} (${pct((f / ant - 1) * 100)} sobre o dia anterior)` }; };
-        const ib = resumo(D.ibov, 0), us = resumo(D.dolar, 4); if (!ib || !us) return;
+        const ib = resumo(D.ibov, 0), us = resumo(D.dolar, 4); if (!ib || !us) return null;
+        const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
+        const M = (D.marcadores || []).slice(0, 10).map(m => `${m.hora} — ${m.titulo}${m.fonte ? ' (' + m.fonte + ')' : ''}`);
+        return { ib, us, dd, texto: `Pregão de ${dd}/${D.data.slice(0, 4)}.\nIbovespa: ${ib.t}.\nDólar à vista: ${us.t}.\nManchetes do dia:\n${M.join('\n') || '(sem manchetes registradas)'}` };
+    }
+    async function montarPregao() {
+        const box = $('vs-pregao'), D = PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
+        const agora = new Date().toLocaleString('sv-SE', BRT), hoje = agora.slice(0, 10), fechado = D.data < hoje || agora.slice(11, 16) >= '18:45';
+        const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
+        const P0 = dadosPregao(D); if (!P0) return; const { ib, us } = P0;
         const kp = `<div class="vs-pg-k"><span>Ibovespa <b class="num ${cls(ib.v)}">${pct(ib.v)}</b></span><span>Dólar <b class="num ${cls(us.v)}">${pct(us.v)}</b></span></div>`;
         box.hidden = false;
-        if (!fechado) { box.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO EM ANDAMENTO</span></h2>${kp}<p class="muted small" style="margin:8px 0 0">O Lectnex AI escreve a explicação depois do fechamento (18h de Brasília).</p>`; return; }
+        if (!fechado) { box.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO EM ANDAMENTO</span></h2>${kp}<p class="muted small" style="margin:8px 0 0">O Lectnex AI escreve a explicação depois do fechamento (perto das 18h45 de Brasília, quando os dados do dia fecham).</p>`; return; }
         box.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO DE ${esc(dd)} · LECTNEX AI</span></h2>${kp}<p class="muted small" style="margin:8px 0 0">Escrevendo…</p>`;
-        const M = (D.marcadores || []).slice(0, 10).map(m => `${m.hora} — ${m.titulo}${m.fonte ? ' (' + m.fonte + ')' : ''}`);
-        const texto = `Pregão de ${dd}/${D.data.slice(0, 4)}.\nIbovespa: ${ib.t}.\nDólar à vista: ${us.t}.\nManchetes do dia:\n${M.join('\n') || '(sem manchetes registradas)'}`;
+        const texto = P0.texto;
         let r = {};
         try { const { data, error } = await sb.functions.invoke('gemini', { body: { tarefa: 'pregao', texto, data: D.data } }); if (error) { try { r = await error.context.json(); } catch (_) { } } else r = data || {}; } catch (_) { }
         const alvo = $('vs-pregao'); if (!alvo) return;
@@ -1321,7 +1330,7 @@
                 <div class="pc-k"><div class="muted small">Aporte necessário para a meta</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${brl(M.aporteNec)}/mês</div><div class="small muted">${M.ok ? 'você já aporta o suficiente' : `${brl(M.aporteNec - M.aporte)} a mais por mês`}</div></div>
                 <div class="pc-k"><div class="muted small">No ritmo atual, chega em</div><div class="num" style="font-size:18px;font-weight:700">${M.quando == null ? 'mais de 50 anos' : M.quando === 0 ? 'já chegou' : mesAno(M.quando)}</div><div class="small muted">mantendo aporte e rentabilidade</div></div></div>
             <p class="small muted" style="margin:8px 0 0">Projeção educacional com juros compostos: patrimônio de hoje e o aporte médio dos últimos meses rendendo a taxa acima (a sua rentabilidade média mensal dos últimos 12 meses, limitada a 0%–2% ao mês, se você não informar outra). Não considera inflação nem IR futuro: para pensar em valores de hoje, informe uma rentabilidade real (descontada a inflação).</p>`}`;
-        const salvar = () => { const v = Number($('mt-v').value), d = $('mt-d').value, t = $('mt-t').value; PREFS.meta = v > 0 && d ? { valor: v, data: d + '-01', taxa: t === '' ? null : Number(t) } : null; clearTimeout(box._t); box._t = setTimeout(() => { salvarPrefs(); montarMeta(); }, 700); };
+        const salvar = () => { const v = Number($('mt-v').value), d = $('mt-d').value, t = $('mt-t').value; PREFS.meta = v > 0 && d ? { valor: v, data: d + '-01', taxa: t === '' ? null : Number(t) } : null; clearTimeout(box._t); box._t = setTimeout(() => { salvarPrefs(true); montarMeta(); }, 700); };
         ['mt-v', 'mt-d', 'mt-t'].forEach(id => $(id).addEventListener('change', salvar));
     }
     /* ---------- resumo do mês que fechou: aparece na Visão geral nos primeiros dias do mês (o aviso no celular sai no dia 1º) ---------- */
@@ -1593,7 +1602,7 @@
         if (!/^[A-Z0-9.\-]{1,12}$/.test(cod)) return 'Código inválido.';
         const L = favLista(); if (L.some(x => x.cod === cod)) return `${cod} já está na lista.`;
         if (L.length >= FAV_MAX) return `A lista tem o limite de ${FAV_MAX} ativos.`;
-        PREFS.favoritos = [...L, { cod, nota: (nota || '').trim().slice(0, 140), desde: new Date().toLocaleDateString('sv-SE', BRT) }]; DB.fav = null; salvarPrefs(); return null;
+        PREFS.favoritos = [...L, { cod, nota: (nota || '').trim().slice(0, 140), desde: new Date().toLocaleDateString('sv-SE', BRT) }]; DB.fav = null; salvarPrefs(true); return null;
     }
     async function montarFavoritos() {
         const box = $('fv-tab'), L = favLista();
@@ -1625,7 +1634,7 @@
             <p class="small muted" style="margin:10px 0 0">Cotação e variação do dia: Yahoo Finance (atraso de ~15 min). Mês: contra o fechamento do mês anterior. Faixa de 12 meses e distância da máxima: pelos fechamentos mensais dos últimos 12 meses mais a cotação atual (não pega máximas dentro do mês). Não é recomendação.</p>`;
         }
         const f = $('fv-form'); if (f) f.onsubmit = e => { e.preventDefault(); const err = favAdd($('fv-cod').value, $('fv-nota').value); if (err) { $('fv-msg').innerHTML = `<div class="alert">${esc(err)}</div>`; return; } render(); };
-        document.querySelectorAll('.fv-nota').forEach(inp => inp.onchange = () => { const it = favLista().find(x => x.cod === inp.dataset.cod); if (it) { it.nota = inp.value.trim().slice(0, 140); salvarPrefs(); } });
+        document.querySelectorAll('.fv-nota').forEach(inp => inp.onchange = () => { const it = favLista().find(x => x.cod === inp.dataset.cod); if (it) { it.nota = inp.value.trim().slice(0, 140); salvarPrefs(true); } });
         document.querySelectorAll('[data-fv-del]').forEach(b => b.onclick = () => { PREFS.favoritos = favLista().filter(x => x.cod !== b.dataset.fvDel); salvarPrefs(); render(); });
         document.querySelectorAll('[data-fv-mov]').forEach(b => b.onclick = () => { location.hash = `#/movimentacoes?novo=compra&cod=${encodeURIComponent(b.dataset.fvMov)}`; });
     }
@@ -2115,7 +2124,7 @@
         return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>${sel}`;
     }
     const CTX = {
-        sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: () => salvarPrefs(), render: () => render(), alertar: m => alertar(m),
+        sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira(), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
@@ -2291,6 +2300,7 @@
         // contador de alertas no sino (módulo de alertas, quando existir)
         const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
         CTX.contarAlertas = contarAlertas; contarAlertas();
+        CTX.dadosPregao = dadosPregao;
         setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
         // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
         setInterval(async () => {

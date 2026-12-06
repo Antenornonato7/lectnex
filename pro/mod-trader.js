@@ -622,7 +622,7 @@
             <p class="small muted" style="margin:6px 0 0">O Google pede permissão só de leitura. O PRO procura e-mails com PDF de nota de corretagem e lê tudo neste aparelho: nada do seu e-mail vai para o servidor do Lectnex.</p></div>`;
         $id('gm-ir').onclick = async () => {
             const de = $id('gm-de').value.trim(), d = +$id('gm-dias').value;
-            P.gmailNotas = { de, dias: d }; ctx.salvarPrefs();
+            P.gmailNotas = { de, dias: d }; ctx.salvarPrefs(true);
             box.innerHTML = '<p class="small muted">Abrindo o login do Google…</p>';
             try {
                 await carregarGis(); const tk = await pedirTokenGmail(cid);

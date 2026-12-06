@@ -249,7 +249,7 @@
                 if (!/^[A-Z0-9.\-]{1,12}$/.test(cod) || !(preco > 0)) return;
                 const L = Array.isArray(ctx.PREFS.alertasPreco) ? ctx.PREFS.alertasPreco : [];
                 if (L.length >= 50) return ctx.alertar('Limite de 50 alertas de preço.');
-                ctx.PREFS.alertasPreco = [...L, { cod, cond: $('al-cond').value, preco, nota: $('al-nota').value.trim().slice(0, 100) }]; ctx.salvarPrefs(); ctx.render();
+                ctx.PREFS.alertasPreco = [...L, { cod, cond: $('al-cond').value, preco, nota: $('al-nota').value.trim().slice(0, 100) }]; ctx.salvarPrefs(true); ctx.render();
             };
             document.querySelectorAll('[data-al-del]').forEach(b => b.onclick = () => { const L = (ctx.PREFS.alertasPreco || []).slice(); L.splice(+b.dataset.alDel, 1); ctx.PREFS.alertasPreco = L; ctx.salvarPrefs(); ctx.render(); });
         }

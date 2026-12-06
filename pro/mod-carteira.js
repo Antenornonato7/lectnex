@@ -245,11 +245,11 @@
                 const alvo = Number($('mt-alvo').value); if (!(alvo > 0)) { $('mt-msg').innerHTML = '<span class="neg">Informe o objetivo.</span>'; return; }
                 if (t.value === 'renda') { ctx.PREFS.metaRenda = alvo; }
                 else { const M = (Array.isArray(ctx.PREFS.metas) ? ctx.PREFS.metas : []).slice(0, 19); M.push({ id: Math.random().toString(36).slice(2, 9), tipo: t.value, alvo, aporte: Number($('mt-ap').value) || 0, ativo_id: t.value === 'ativo' ? $('mt-at').value : null }); ctx.PREFS.metas = M; }
-                ctx.salvarPrefs(); ctx.render();
+                ctx.salvarPrefs(true); ctx.render();
             };
             document.querySelectorAll('[data-mt-del]').forEach(b => b.onclick = e => { e.preventDefault(); const id = b.dataset.mtDel;
                 if (id === '_renda') delete ctx.PREFS.metaRenda; else ctx.PREFS.metas = (ctx.PREFS.metas || []).filter(m => m.id !== id);
-                ctx.salvarPrefs(); ctx.render(); });
+                ctx.salvarPrefs(true); ctx.render(); });
         }
     });
 
@@ -342,9 +342,9 @@
     }
     function ligarGrupos(ctx) {
         document.querySelectorAll('[data-nota]').forEach(sel => sel.addEventListener('change', () => { const N = Object.assign({}, ctx.PREFS.nota || {});
-            if (sel.value === '') delete N[sel.dataset.nota]; else N[sel.dataset.nota] = Number(sel.value); ctx.PREFS.nota = N; ctx.salvarPrefs(); ctx.render(); }));
+            if (sel.value === '') delete N[sel.dataset.nota]; else N[sel.dataset.nota] = Number(sel.value); ctx.PREFS.nota = N; ctx.salvarPrefs(true); ctx.render(); }));
         document.querySelectorAll('[data-al]').forEach(inp => inp.addEventListener('change', () => { const A = Object.assign({}, ctx.PREFS.alvoAtivo || {}), v = Number(inp.value);
-            if (v > 0) A[inp.dataset.al] = Math.min(100, v); else delete A[inp.dataset.al]; ctx.PREFS.alvoAtivo = A; ctx.salvarPrefs(); ctx.render(); }));
+            if (v > 0) A[inp.dataset.al] = Math.min(100, v); else delete A[inp.dataset.al]; ctx.PREFS.alvoAtivo = A; ctx.salvarPrefs(true); ctx.render(); }));
         document.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { const A = Object.assign({}, ctx.cache.gruposAbertos || {}); A[b.dataset.gr] = A[b.dataset.gr] === false; ctx.cache.gruposAbertos = A; ctx.render(); });
     }
 
@@ -481,7 +481,7 @@
             document.querySelectorAll('[data-cs-per]').forEach(b => b.onclick = () => { ctx.cache.csPer = +b.dataset.csPer; ctx.render(); });
             const t = ctx.$('cs-ideal'); if (t) t.onchange = () => { ctx.cache.csIdeal = t.checked; ctx.render(); };
             const on = document.querySelector('.cs-seg .on'); if (on && on.parentElement.scrollWidth > on.parentElement.clientWidth) on.parentElement.scrollLeft = on.offsetLeft - 12;
-            const li = ctx.$('cs-lim'); if (li) li.onchange = () => { const v = Number(li.value); if (v > 0) ctx.PREFS.limiteSetor = Math.min(100, v); else delete ctx.PREFS.limiteSetor; ctx.salvarPrefs(); ctx.render(); };
+            const li = ctx.$('cs-lim'); if (li) li.onchange = () => { const v = Number(li.value); if (v > 0) ctx.PREFS.limiteSetor = Math.min(100, v); else delete ctx.PREFS.limiteSetor; ctx.salvarPrefs(true); ctx.render(); };
             if (!ctx.cache.setores && ['setor', 'segmento'].includes(ctx.cache.csVis)) carregarSetores(ctx).then(() => { if (location.hash.startsWith('#/consolidacao')) ctx.render(); });
             montarResumoEvo(ctx, { box: 'cs-evo', n: ctx.cache.csPer == null ? 12 : ctx.cache.csPer });
         }
@@ -538,7 +538,7 @@
         document.querySelectorAll('.as-inst').forEach(b => b.onclick = () => criar(b.dataset.inst));
         const c = ctx.$('as-criar'); if (c) c.onclick = () => criar(ctx.$('as-nova').value);
         const n = ctx.$('as-nova'); if (n) n.onkeydown = e => { if (e.key === 'Enter') criar(n.value); };
-        const ok = ctx.$('as-ok'); if (ok) ok.onclick = () => { ctx.PREFS.assistenteOk = ctx.DB.movs.length; ctx.salvarPrefs(); ctx.render(); };
+        const ok = ctx.$('as-ok'); if (ok) ok.onclick = () => { ctx.PREFS.assistenteOk = ctx.DB.movs.length; ctx.salvarPrefs(true); ctx.render(); };
     }
     window.LXPRO_CARTEIRA = { proventosHTML, destaquesHTML, resumoTopoHTML, montarResumoEvo, gruposHTML, ligarGrupos, assistenteHTML, ligarAssistente, alertaSetorHTML };
 })();

@@ -35,6 +35,7 @@ const SESSAO = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub
     else {
         await p.fill('#mt-alvo', '123456'); await p.click('#mt-criar'); await p.waitForTimeout(1600);
         envios > 0 ? ok('a meta foi enviada ao banco') : erro('a meta NÃO foi enviada ao banco (preferências não gravam)');
+        (await p.evaluate(() => { const e = document.getElementById('prefs-aviso'); return !!e && !e.hidden && e.textContent.includes('Salvo'); })) ? ok('aparece "✓ Salvo" depois que o banco confirma') : erro('não apareceu "✓ Salvo"');
         const metas = (guardado && guardado.metas) || [];
         metas.some(x => Number(x.alvo) === 123456) ? ok('o banco recebeu a meta com o valor certo') : erro('o banco não recebeu a meta: ' + JSON.stringify(guardado));
         await p.reload(); await p.waitForTimeout(2500);
