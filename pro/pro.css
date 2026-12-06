@@ -882,3 +882,18 @@ html[data-tema="claro"] .src, html[data-tema="claro"] .small, html[data-tema="cl
 }
 html[data-tema="claro"] .d-txt, html[data-tema="claro"] .d-leit-txt, html[data-tema="claro"] .d-leit-b li, html[data-tema="claro"] .d-cal td span { color: var(--text); }
 html[data-tema="claro"] .search kbd, html[data-tema="claro"] .search .k { color: #CDD5DF; border-color: #475467; }
+/* ---------- Padrão visual · fase 2: escala de fontes (11 · 12 · 13 · 14 · 16 · 20 · 24 · 32) e cantos (6 · 8 · 12) no PRO claro ---------- */
+html[data-tema="claro"] th { font-size: 12px; font-weight: 500; }
+html[data-tema="claro"] small, html[data-tema="claro"] .gc-e small, html[data-tema="claro"] .crumb-s, html[data-tema="claro"] .relogios b { font-size: 12px; }
+html[data-tema="claro"] .side .sec, html[data-tema="claro"] .tabbar button, html[data-tema="claro"] .d-card-f { font-size: 11px; }
+html[data-tema="claro"] .chip-r { font-size: 12px; }
+html[data-tema="claro"] .panel h2, html[data-tema="claro"] .rs-ph h2, html[data-tema="claro"] section.panel > h2 { font-size: 16px; }
+html[data-tema="claro"] .gr-t { font-size: 16px; }
+html[data-tema="claro"] .nav-sec a span, html[data-tema="claro"] .abas-cart a { font-size: 14px; }
+html[data-tema="claro"] .d-card-s { font-size: 13px; } html[data-tema="claro"] .d-card-v { font-size: 20px; }
+html[data-tema="claro"] .d-chip, html[data-tema="claro"] .tag, html[data-tema="claro"] .d-hb small, html[data-tema="claro"] .bell-n { font-size: 10px; }
+html[data-tema="claro"] .crumb-t b { font-size: 20px; }
+html[data-tema="claro"] .btn, html[data-tema="claro"] input:not([type="checkbox"]):not([type="radio"]), html[data-tema="claro"] select, html[data-tema="claro"] textarea, html[data-tema="claro"] .seg { border-radius: 8px; }
+html[data-tema="claro"] .seg button { border-radius: 6px; }
+html[data-tema="claro"] .chip-r, html[data-tema="claro"] .pill, html[data-tema="claro"] .cp, html[data-tema="claro"] .d-chip { border-radius: 6px; }
+html[data-tema="claro"] .panel, html[data-tema="claro"] .kpi, html[data-tema="claro"] .rs-card, html[data-tema="claro"] .d-card { border-radius: 12px; }

@@ -75,7 +75,7 @@
 
 /* KPIs compactos do Mercado Hoje (o bloco "Agora" é o destaque) */
 .lx-kpis > .term-panel { padding: .55rem .75rem; border-top-width: 2px; }
-.lx-kpis strong.text-2xl { font-size: 1.05rem; line-height: 1.4rem; margin-top: .1rem; }
+.lx-kpis strong.text-2xl { font-size: 1rem; line-height: 1.375rem; margin-top: .1rem; }
 .lx-kpis .src-tag { font-size: 10px; margin-top: .3rem; }
 .lx-kpis .term-label { font-size: 10px; }
 .lx-kpis > .term-panel > span.text-\[11px\] { font-size: 11px; }
@@ -207,7 +207,7 @@ p, li, dd { text-wrap: pretty; }
 .lx-conv-x { position: absolute; top: .4rem; right: .4rem; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #94A3B8; }
 .lx-conv-x:hover { color: #fff; }
 .lx-conv-tag { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #F39200; }
-.lx-conv-tit { display: block; font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 1.15rem; margin-top: .35rem; padding-right: 1.5rem; }
+.lx-conv-tit { display: block; font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 1.25rem; margin-top: .35rem; padding-right: 1.5rem; }
 .lx-conv-txt { font-size: .8rem; line-height: 1.45; color: #CBD5E1; margin-top: .35rem; }
 .lx-conv-form { display: flex; gap: .5rem; margin-top: .75rem; }
 .lx-conv-form .lx-input { flex: 1; min-width: 0; }
@@ -293,7 +293,7 @@ html.lx-sheet-aberta { overflow: hidden; }
 /* Mercado Hoje no celular: a Leitura em tópicos curtos (o texto inteiro fica em "Ler análise completa") */
 @media (max-width: 640px) {
     #ms-resumo-sub, #ms-pontos > li { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    #ms-resumo-t { font-size: 1.15rem; }
+    #ms-resumo-t { font-size: 1.25rem; }
 }
 /* ---------- Padrão visual (auditoria de design, dez/2026) ----------
    Contraste AA (≥ 4,5:1) no texto pequeno dos dois temas: laranja e âmbar escurecem no tema claro;
