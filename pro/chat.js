@@ -40,13 +40,15 @@
             box.hidden = !sim; fab.classList.toggle('on', sim); fab.innerHTML = sim ? FECHA : BRILHO; document.documentElement.classList.toggle('ia-aberto', sim);
             if (sim) { desenhar(); if (innerWidth > 860) setTimeout(() => $in.focus(), 50); }
         }
-        async function enviar(texto) {
+        // mostra: o que aparece no balão; corpo: o que vai para o servidor (manchete sem conversa anterior usa a memória compartilhada)
+        async function enviar(texto, extra) {
             texto = String(texto || '').trim(); if (texto.length < 2 || ocupado) return;
             const historico = msgs.filter(m => !m.erro).slice(-8).map(m => ({ r: m.r, t: m.t }));
+            const corpo = extra && extra.manchete && !historico.length ? { tarefa: 'manchete', texto: extra.manchete } : { tarefa: 'pergunta', texto, historico };
             msgs.push({ r: 'u', t: texto }); ocupado = true; $in.value = ''; ajustar(); desenhar(); gravar(msgs);
             let r = {};
             try {
-                const { data, error } = await ctx.sb.functions.invoke('gemini', { body: { tarefa: 'pergunta', texto, historico } });
+                const { data, error } = await ctx.sb.functions.invoke('gemini', { body: corpo });
                 if (error) { try { r = await error.context.json(); } catch (_) { r = { mensagem: 'Não consegui falar com o assistente agora.' }; } } else r = data || {};
             } catch (_) { r = { mensagem: 'Sem conexão com o servidor.' }; }
             ocupado = false;
@@ -64,5 +66,9 @@
         $in.addEventListener('input', ajustar);
         $in.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar($in.value); } });
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) abrir(false); });
+        window.LXPRO_CHAT_MANCHETE = n => {
+            const t = `${n.titulo}${n.fonte ? ' (' + n.fonte + ')' : ''}`;
+            abrir(true); enviar(`Explique esta manchete e como ela costuma mexer no WIN, no WDO e no DI: "${t}"`, { manchete: t });
+        };
     };
 })();

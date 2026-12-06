@@ -15,6 +15,7 @@
     const VAZIO = '<span class="vazio">— — —</span>';
     const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
     const I = {
+        faisca: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.9 4.6 9 9.5 9.5-4.9.5-9 4.6-9.5 9.5-.5-4.9-4.6-9-9.5-9.5 4.9-.5 9-4.6 9.5-9.5Z" fill="currentColor"/></svg>',
         terminal: ic('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'),
         invest: ic('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
         research: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
@@ -668,6 +669,8 @@
                         <td class="r num ${cls(c && c.var)}">${c && c.var != null ? pct(c.var) : '—'}</td><td class="r num ${cls(l.val - l.cst)}">${l.cst ? pct((l.val / l.cst - 1) * 100) : '—'}</td><td class="r" data-spark="${esc(l.a.id)}"></td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Suas posições aparecem aqui.</div>'}</section>
                 <section class="panel m5"><h2>Alocação <span class="src">POR CLASSE</span></h2>${tree}<h2 style="margin-top:4px">Desempenho em 12 meses</h2><div class="m-bench" id="vs-bench">${rp ? '<p class="muted small">Carregando…</p>' : '<div class="empty">Aparece com as suas movimentações.</div>'}</div></section>
             </div>
+            <section class="panel vs-pregao" id="vs-pregao" style="margin-top:14px" hidden></section>
+            <section class="panel vs-news" id="vs-news" style="margin-top:14px"><h2>Manchetes de agora <span class="src">TOQUE EM <b>PERGUNTAR</b> PARA O LECTNEX AI EXPLICAR</span></h2><p class="muted small">Carregando…</p></section>
             ${rp ? calendarioHTML() : ""}`;
         },
         patrimonio() {
@@ -1194,6 +1197,39 @@
     function qtdEm(id, data) {
         const p = window.LXCalc.posicoes(DB.movs.filter(m => m.ativo_id === id && m.data <= data)).get(id);   // respeita desdobramento e grupamento
         return p ? p.qtd : 0;
+    }
+    // "Por que o mercado mexeu": números do fechamento (calculados aqui) + manchetes do dia; o Lectnex AI só escreve o texto. 1 resposta por pregão (memória por data).
+    async function montarPregao() {
+        const box = $('vs-pregao'), D = PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
+        const agora = new Date().toLocaleString('sv-SE', BRT), hoje = agora.slice(0, 10), fechado = D.data < hoje || agora.slice(11, 16) >= '18:00';
+        const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
+        const resumo = (s, casas) => { const P = (s.pontos || []).map(p => p[1]).filter(v => v > 0); if (!P.length) return null; const f = P[P.length - 1], ant = s.anterior || P[0];
+            return { ab: P[0], f, max: Math.max(...P), min: Math.min(...P), v: (f / ant - 1) * 100, t: `abertura ${num(P[0], casas)}, máxima ${num(Math.max(...P), casas)}, mínima ${num(Math.min(...P), casas)}, fechamento ${num(f, casas)} (${pct((f / ant - 1) * 100)} sobre o dia anterior)` }; };
+        const ib = resumo(D.ibov, 0), us = resumo(D.dolar, 4); if (!ib || !us) return;
+        const kp = `<div class="vs-pg-k"><span>Ibovespa <b class="num ${cls(ib.v)}">${pct(ib.v)}</b></span><span>Dólar <b class="num ${cls(us.v)}">${pct(us.v)}</b></span></div>`;
+        box.hidden = false;
+        if (!fechado) { box.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO EM ANDAMENTO</span></h2>${kp}<p class="muted small" style="margin:8px 0 0">O Lectnex AI escreve a explicação depois do fechamento (18h de Brasília).</p>`; return; }
+        box.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO DE ${esc(dd)} · LECTNEX AI</span></h2>${kp}<p class="muted small" style="margin:8px 0 0">Escrevendo…</p>`;
+        const M = (D.marcadores || []).slice(0, 10).map(m => `${m.hora} — ${m.titulo}${m.fonte ? ' (' + m.fonte + ')' : ''}`);
+        const texto = `Pregão de ${dd}/${D.data.slice(0, 4)}.\nIbovespa: ${ib.t}.\nDólar à vista: ${us.t}.\nManchetes do dia:\n${M.join('\n') || '(sem manchetes registradas)'}`;
+        let r = {};
+        try { const { data, error } = await sb.functions.invoke('gemini', { body: { tarefa: 'pregao', texto, data: D.data } }); if (error) { try { r = await error.context.json(); } catch (_) { } } else r = data || {}; } catch (_) { }
+        const alvo = $('vs-pregao'); if (!alvo) return;
+        const corpo = r.resposta ? `<p class="vs-pg-t">${esc(r.resposta).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n+/g, ' ')}</p><div class="small muted">Explicação gerada por IA (Gemini) a partir dos números do fechamento e das manchetes do dia; os números acima são calculados pelo PRO. ${r.modelo ? esc(r.modelo) : ''}</div>`
+            : `<p class="muted small" style="margin:8px 0 0">${esc(r.mensagem || 'O Lectnex AI não respondeu agora; tente mais tarde.')}</p>`;
+        alvo.innerHTML = `<h2>Por que o mercado mexeu <span class="src">PREGÃO DE ${esc(dd)} · LECTNEX AI</span></h2>${kp}${corpo}`;
+    }
+    // Manchetes públicas na Visão geral; "Perguntar" abre a conversa do Lectnex AI já com a notícia
+    async function montarManchetes() {
+        const box = $('vs-news'); if (!box) return;
+        const N = await pub('noticias-agora');
+        const L = ((N && N.noticias) || []).slice().sort((a, b) => (b.impacto === 'alto') - (a.impacto === 'alto') || String(b.publicado).localeCompare(String(a.publicado))).slice(0, 6);
+        if (!L.length) { box.hidden = true; return; }
+        const hm = t => t ? String(t).slice(8, 10) + '/' + String(t).slice(5, 7) + ' ' + String(t).slice(11, 16) : '';
+        box.innerHTML = `<h2>Manchetes de agora <span class="src">${N.atualizado_em ? 'ATUALIZADO ' + esc(String(N.atualizado_em).slice(11, 16)) : ''}</span></h2>
+            <ul class="vs-nl">${L.map((n, i) => `<li><div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><div class="small muted">${esc(n.fonte || '')}${n.publicado ? ' · ' + esc(hm(n.publicado)) : ''}${n.impacto === 'alto' ? ' · <b class="neg">alto impacto</b>' : ''}</div></div>
+                <button type="button" class="vs-ask" data-vs-ask="${i}" aria-label="Perguntar ao Lectnex AI sobre esta manchete">${I.faisca}<span>Perguntar</span></button></li>`).join('')}</ul>`;
+        box.querySelectorAll('[data-vs-ask]').forEach(b => b.onclick = () => { const n = L[+b.dataset.vsAsk]; if (n && window.LXPRO_CHAT_MANCHETE) window.LXPRO_CHAT_MANCHETE(n); });
     }
     function previsaoDividendos() {
         const h = new Date().toLocaleDateString('sv-SE', BRT), lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', BRT);
@@ -2115,6 +2151,8 @@
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });
             document.querySelectorAll('[data-vmoe]').forEach(b => b.onclick = () => { PREFS.visaoMoeda = b.dataset.vmoe; salvarPrefs(); render(); });
             montarResumoMensal().catch(() => { });
+            montarPregao().catch(() => { const b = $('vs-pregao'); if (b) b.hidden = true; });
+            montarManchetes().catch(() => { const b = $('vs-news'); if (b) b.hidden = true; });
             montarVisao().catch(e => { const b = $('vs-evo'); if (b) b.innerHTML = `<div class="alert">Não foi possível montar o histórico: ${esc(e.message || e)}</div>`; });
         }
         if (m.id === 'patrimonio' && window.LXPRO_CARTEIRA) window.LXPRO_CARTEIRA.ligarAssistente(CTX);
