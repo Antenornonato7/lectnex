@@ -362,7 +362,7 @@
         }
         // Renda+ e Educa+ têm no nome o ano em que começam os pagamentos; o vencimento do título é 19 (Renda+) ou 4 (Educa+) anos depois
         const anos = [ano, /Renda/.test(tipo) ? String(+ano + 19) : /Educa/.test(tipo) ? String(+ano + 4) : ano];
-        const doTipo = T.titulos.filter(x => x.tipo.toUpperCase() === tipo.toUpperCase()), c0 = doTipo.filter(x => x.vencimento.startsWith(anos[0])), c = c0.length ? c0 : doTipo.filter(x => x.vencimento.startsWith(anos[1]));
+        const doTipo = T.titulos.filter(x => x.tipo.toUpperCase() === tipo.toUpperCase()), ord = !a.rf_vencimento && anos[1] !== anos[0] ? [anos[1], anos[0]] : anos, c0 = doTipo.filter(x => x.vencimento.startsWith(ord[0])), c = c0.length ? c0 : doTipo.filter(x => x.vencimento.startsWith(ord[1]));
         return c.find(x => x.vencimento === a.rf_vencimento) || (c.length === 1 ? c[0] : null);
     }
     // cota do fundo numa data: exata se estiver nos últimos dias guardados; senão, a do fim do mês mais próximo (aproximada)
@@ -412,7 +412,8 @@
         const k = 'sgs' + cod; CTX.cache[k] = CTX.cache[k] || null;
         if (CTX.cache[k] && CTX.cache[k].ini <= ini) return CTX.cache[k];
         try {
-            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cod}/dados?formato=json&dataInicial=01/${ini.slice(5, 7)}/${ini.slice(0, 4)}`), j = r.ok ? await r.json() : [];
+            const de = new Date(Date.UTC(+ini.slice(0, 4), +ini.slice(5, 7) - 13, 1)).toISOString();   // 12 meses antes: compra recente ainda tem índice publicado para projetar
+            const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cod}/dados?formato=json&dataInicial=01/${de.slice(5, 7)}/${de.slice(0, 4)}`), j = r.ok ? await r.json() : [];
             const m = {}; (Array.isArray(j) ? j : []).forEach(x => { m[x.data.slice(6, 10) + '-' + x.data.slice(3, 5)] = Number(x.valor) / 100; });
             const ks = Object.keys(m).sort(); if (!ks.length) return null;
             return (CTX.cache[k] = { ini, m, ult: ks[ks.length - 1] });
@@ -423,46 +424,66 @@
     const debIsenta = a => a.classe === 'debenture' && ((PREFS.rfIsentos || {})[a.id] ?? /INCENTIVAD|12\.?431/i.test(`${a.codigo} ${a.nome || ''}`));
     // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
     const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
+    // IOF regressivo sobre o rendimento nos primeiros 29 dias corridos (dia 1 = 96% … dia 29 = 3%; do 30º em diante, zero)
+    const IOF = [96, 93, 90, 86, 83, 80, 76, 73, 70, 66, 63, 60, 56, 53, 50, 46, 43, 40, 36, 33, 30, 26, 23, 20, 16, 13, 10, 6, 3];
+    const iofRegressivo = dias => dias >= 1 && dias <= 29 ? IOF[dias - 1] / 100 : 0;
+    // dias úteis (seg a sex) de um mês do calendário: denominador da inflação mensal mesmo quando a série do CDI começa no meio do mês
+    const duCalendario = k => { const [y, m] = k.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(); let c = 0; for (let d = 1; d <= n; d++) { const w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); if (w > 0 && w < 6) c++; } return c; };
     // valor corrido: parte da última atualização de saldo informada (se houver) ou das aplicações; resgates saem pelo valor resgatado
     function valorPos(a, cdi, ipca) {
-        const M = DB.movs.filter(m => m.ativo_id === a.id).sort((x, y) => x.data.localeCompare(y.data)), p = DB.pos.get(a.id);
+        const ORD = { saldo_inicial: 0, transferencia_entrada: 1, compra: 2, venda: 3, transferencia_saida: 4, amortizacao: 5, avaliacao: 9 };
+        const M = DB.movs.filter(m => m.ativo_id === a.id).sort((x, y) => x.data.localeCompare(y.data) || (ORD[x.tipo] ?? 6) - (ORD[y.tipo] ?? 6)), p = DB.pos.get(a.id);
         if (!M.length || !p || !(p.qtd > 0)) return null;
         const av = M.filter(m => m.tipo === 'avaliacao').pop(), taxa = Number(a.rf_taxa) / 100;
-        // dias úteis por mês (calendário do CDI); mês em curso: 21
+        // dias úteis por mês: os da série do CDI quando o mês está inteiro nela; senão (1º mês, mês corrente) os dias úteis do calendário
         const duMes = {}; cdi.dias.forEach(d => { duMes[d.slice(0, 7)] = (duMes[d.slice(0, 7)] || 0) + 1; });
-        const mesAtual = cdi.dias[cdi.dias.length - 1].slice(0, 7);
+        const mesIni = cdi.dias[0].slice(0, 7), mesAtual = cdi.dias[cdi.dias.length - 1].slice(0, 7);
+        const du = k => k === mesIni || k === mesAtual || !duMes[k] ? duCalendario(k) : duMes[k];
         let projetado = false;
         const fatorIpca = d => {
             const k = d.slice(0, 7); let i = ipca.m[k];
             if (i == null) { i = ipca.m[ipca.ult]; projetado = true; }   // mês ainda sem índice divulgado: usa o último conhecido
-            return Math.pow(1 + i, 1 / (k === mesAtual ? Math.max(21, duMes[k]) : duMes[k] || 21));
+            return Math.pow(1 + i, 1 / du(k));
         };
         const fator = d => a.rf_indexador === 'cdi' ? 1 + (cdi.tx[d] / 100) * taxa : ['ipca', 'igpm'].includes(a.rf_indexador) ? fatorIpca(d) * Math.pow(1 + taxa, 1 / 252) : Math.pow(1 + taxa, 1 / 252);
-        // lotes (para o IR por prazo): cada aplicação rende desde a sua data
-        let lotes = av ? [{ data: av.data, base: Number(av.valor), v: Number(av.valor) }] : [];
-        const fluxos = M.filter(m => (!av || m.data > av.data) && ['compra', 'saldo_inicial', 'transferencia_entrada', 'venda', 'transferencia_saida'].includes(m.tipo));
+        // lotes (para o IR e o IOF por prazo): cada aplicação rende desde a sua data; resgates e amortizações baixam pelo PEPS
+        let lotes = [];
+        const fluxos = M.filter(m => ['compra', 'saldo_inicial', 'transferencia_entrada', 'venda', 'transferencia_saida', 'amortizacao'].includes(m.tipo));
+        const aplica = m => {
+            const v = m.tipo === 'amortizacao' ? Number(m.valor || 0) : Number(m.quantidade || 0) * Number(m.preco || 0);
+            if (['venda', 'transferencia_saida', 'amortizacao'].includes(m.tipo)) { let r = v; for (const l of lotes) { const t = Math.min(l.v, r); l.base *= l.v ? (l.v - t) / l.v : 0; l.v -= t; r -= t; } lotes = lotes.filter(l => l.v > 0.005); }
+            else lotes.push({ data: m.data, base: v, v, inicial: m.tipo !== 'compra' });   // saldo inicial/transferência: a data real da aplicação é desconhecida (sem IOF)
+        };
+        // saldo informado (avaliação): é o valor no fim daquele dia; os lotes guardam a data e o valor aplicado (o IR continua sobre todo o rendimento)
+        let avFeita = !av;
+        const ajustaAv = () => { avFeita = true; const tot = lotes.reduce((x, l) => x + l.v, 0), alvo = Number(av.valor);
+            if (tot > 0.005) lotes.forEach(l => { l.v *= alvo / tot; }); else lotes = [{ data: av.data, base: alvo, v: alvo }]; };
         const ultimo = cdi.dias[cdi.dias.length - 1], venc = a.rf_vencimento;
         let k = 0;
         for (const d of cdi.dias) {
+            if (!avFeita && d > av.data) { while (k < fluxos.length && fluxos[k].data <= av.data) aplica(fluxos[k++]); ajustaAv(); }
             if (venc && d >= venc) break;                     // no vencimento o título para de render
-            while (k < fluxos.length && fluxos[k].data <= d) {
-                const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0);
-                if (['venda', 'transferencia_saida'].includes(m.tipo)) { let r = v; for (const l of lotes) { const t = Math.min(l.v, r); l.base *= l.v ? (l.v - t) / l.v : 0; l.v -= t; r -= t; } lotes = lotes.filter(l => l.v > 0.005); }
-                else lotes.push({ data: m.data, base: v, v });
-            }
+            while (k < fluxos.length && fluxos[k].data <= d) aplica(fluxos[k++]);
             if (!lotes.length) continue;
             const f = fator(d); if (!isFinite(f)) continue;
             lotes.forEach(l => { if (d >= l.data) l.v *= f; });
         }
-        while (k < fluxos.length) { const m = fluxos[k++], v = Number(m.quantidade || 0) * Number(m.preco || 0); if (!['venda', 'transferencia_saida'].includes(m.tipo)) lotes.push({ data: m.data, base: v, v }); }
+        // fluxos depois do último CDI divulgado (ou do vencimento): aplicações entram pelo valor, resgates e amortizações baixam
+        if (!avFeita) { while (k < fluxos.length && fluxos[k].data <= av.data) aplica(fluxos[k++]); ajustaAv(); }
+        while (k < fluxos.length) aplica(fluxos[k++]);
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
-        const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT);
-        const ir = isento ? 0 : lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * irRegressivo(Math.round((new Date(hojeD) - new Date(l.data)) / 864e5)), 0);
+        const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
+        const dias = l => Math.round((new Date(ate) - new Date(l.data)) / 864e5);
+        // IOF (CDB, LC e debênture não isenta) sobre o rendimento; o IR incide sobre o rendimento já sem o IOF
+        const temIof = ['cdb', 'lc', 'debenture'].includes(a.classe) && !isento;
+        const iofL = l => temIof && !l.inicial ? iofRegressivo(dias(l)) : 0;
+        const iof = lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * iofL(l), 0);
+        const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * irRegressivo(dias(l)); }, 0);
         const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
         const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
         const ref = a.rf_indexador === 'igpm' ? `IGP-M até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
         return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · ${ref} · bruto${curva}`,
-            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR ≈ ${brl(bruto - ir)} (tabela regressiva)`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR${iof > 0.005 ? ' e IOF' : ''} ≈ ${brl(bruto - ir - iof)} (tabela regressiva${iof > 0.005 ? `; IOF ${brl(iof)} nos primeiros 30 dias` : ''})`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
     }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
