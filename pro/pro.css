@@ -841,3 +841,7 @@ html[data-tema="ouro"] .ia-av { color: #0B1119; }
 .vs-pregao { border-left: 3px solid var(--gold); }
 .vs-pg-k { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; font-size: 13px; color: var(--muted); } .vs-pg-k b { margin-left: 4px; font-size: 14px; }
 .vs-pg-t { margin: 10px 0 6px; font-size: 15px; line-height: 1.6; color: var(--text); max-width: 980px; }
+/* aviso de falha ao salvar preferências */
+.prefs-aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 90; max-width: min(520px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 10px; background: var(--neg); color: #fff; font: 600 13px/1.4 var(--sans); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.prefs-aviso[hidden] { display: none; }
+@media (max-width: 860px) { .prefs-aviso { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
