@@ -59,9 +59,9 @@ Deno.serve(async (req) => {
     if (!key) return json({ erro: 'chave', mensagem: 'A chave do Gemini ainda não foi salva no Supabase (GEMINI_API_KEY).' }, 503);
     let corpo: { tarefa?: string; texto?: string; status?: boolean; historico?: Msg[]; data?: string } = {};
     try { corpo = await req.json(); } catch (_) { /* vazio */ }
-    const sv = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-    if (corpo.status) { const { data } = await sv.from('pro_ia_uso').select('n, cache').eq('dia', hoje).maybeSingle(); return json({ usados: data?.n ?? 0, memoria: data?.cache ?? 0, limite: LIMITE, modelos: await listaModelos(key) }); }
+    // memória e contador: funções do banco chamadas com o login do usuário (cada uma confere lx_autorizado)
+    const um = async (fn: string, args: Record<string, unknown> = {}) => { const { data, error } = await u.rpc(fn, args); if (error) console.error(fn, error.message); return Array.isArray(data) ? data[0] ?? null : data; };
+    if (corpo.status) { const d = await um('pro_ia_status'); return json({ usados: d?.n ?? 0, memoria: d?.cache ?? 0, limite: LIMITE, modelos: await listaModelos(key) }); }
     const tarefa = corpo.tarefa === 'manchete' ? 'manchete' : corpo.tarefa === 'pregao' ? 'pregao' : 'pergunta';
     const texto = String(corpo.texto ?? '').replace(/[ \t]+/g, ' ').trim().slice(0, tarefa === 'pregao' ? 2000 : 600);
     const diaPregao = /^\d{4}-\d{2}-\d{2}$/.test(String(corpo.data ?? '')) ? String(corpo.data) : '';
@@ -71,17 +71,17 @@ Deno.serve(async (req) => {
     const hist: Msg[] = (Array.isArray(corpo.historico) ? corpo.historico : []).filter(m => m && typeof m.t === 'string' && (m.r === 'u' || m.r === 'm')).slice(-8).map(m => ({ r: m.r, t: m.t.slice(0, 1200) }));
     while (hist.length && hist[0].r !== 'u') hist.shift();
     const chave = tarefa === 'pregao' ? 'pregao|' + diaPregao : await sha(tarefa + '|' + texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w ]/g, ''));
-    const { data: c } = hist.length ? { data: null } : await sv.from('pro_ia_cache').select('resposta, modelo').eq('chave', chave).maybeSingle();
-    if (c) { const { data: n } = await sv.rpc('pro_ia_conta', { p_cache: true }); return json({ resposta: c.resposta, modelo: c.modelo, memoria: true, usados: n ?? null, limite: LIMITE }); }
-    const { data: uso } = await sv.from('pro_ia_uso').select('n').eq('dia', hoje).maybeSingle();
+    const c = hist.length ? null : await um('pro_ia_ler', { p_chave: chave });
+    if (c) { const n = await um('pro_ia_somar', { p_cache: true }); return json({ resposta: c.resposta, modelo: c.modelo, memoria: true, usados: n ?? null, limite: LIMITE }); }
+    const uso = await um('pro_ia_status');
     if ((uso?.n ?? 0) >= LIMITE) return json({ erro: 'limite', mensagem: `O assistente usou as ${LIMITE} respostas novas de hoje. Volta amanhã (as respostas já guardadas continuam valendo).` }, 429);
     const modelos = await listaModelos(key);
     if (!modelos.length) return json({ erro: 'modelos', mensagem: 'Não consegui listar os modelos do Gemini com esta chave.' }, 502);
     for (const m of modelos) {
         const r = await gerar(key, m, SIS[tarefa], texto, hist);
         if (r.status === 200 && r.texto) {
-            const { data: n } = await sv.rpc('pro_ia_conta', { p_cache: false });
-            if (!hist.length) await sv.from('pro_ia_cache').upsert({ chave, tarefa, pergunta: texto, resposta: r.texto, modelo: m });
+            const n = await um('pro_ia_somar', { p_cache: false });
+            if (!hist.length) await um('pro_ia_gravar', { p_chave: chave, p_tarefa: tarefa, p_pergunta: texto, p_resposta: r.texto, p_modelo: m });
             return json({ resposta: r.texto, modelo: m, memoria: false, usados: n ?? null, limite: LIMITE });
         }
         if (![429, 404, 400, 503, 502].includes(r.status)) break;   // erro de verdade: para; cota esgotada ou modelo indisponível: tenta o próximo
