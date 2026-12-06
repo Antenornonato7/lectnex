@@ -20,6 +20,7 @@
         } catch (e) { return { erro: 'falha', mensagem: 'Sem conexão com o servidor.' }; }
     }
     const fmtIA = (ctx, t) => ctx.esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+    const BR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.9 4.6 9 9.5 9.5-4.9.5-9 4.6-9.5 9.5-.5-4.9-4.6-9-9.5-9.5 4.9-.5 9-4.6 9.5-9.5Z" fill="currentColor"/></svg>';
     function contadorIA(ctx, r) { const el = ctx.$('ia-uso'); if (el && r && r.usados != null) el.textContent = `${r.usados} de ${r.limite || 300} respostas novas hoje${r.memoria != null && typeof r.memoria === 'number' ? ` · ${r.memoria} da memória` : ''}`; }
     function erroIA(ctx, r) {
         if (r.erro === 'chave') return `<div class="note">A chave grátis do Gemini ainda não foi salva no Supabase. Em <b>Edge Functions → Secrets</b>, crie <code>GEMINI_API_KEY</code> com a chave do Google AI Studio.</div>`;
@@ -53,6 +54,40 @@
                 b.disabled = true; box.innerHTML = '<p class="muted small">Explicando…</p>';
                 const r = await gemini(ctx, { tarefa: 'manchete', texto: `${n.titulo}${n.fonte ? ' (' + n.fonte + ')' : ''}` }); b.disabled = false;
                 box.innerHTML = r.resposta ? `<p class="ia-resp">${fmtIA(ctx, r.resposta)}</p>` : erroIA(ctx, r); contadorIA(ctx, r);
+            });
+        }
+    });
+
+    /* ---------- Diário do mercado: resumos "Por que o mercado mexeu" guardados, um por pregão ---------- */
+    MODS.push({
+        id: 'pregoes',
+        async html(ctx) {
+            const idx = await pub('dias/indice'), dias = ((idx && idx.dias) || []).map(d => d.data || d).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-30).reverse();
+            let G = {}; try { const { data } = await ctx.sb.rpc('pro_ia_pregoes', { p_n: 60 }); (data || []).forEach(x => { G[String(x.dia).slice(0, 10)] = x; }); } catch (_) { }
+            const D = await Promise.all(dias.map(d => pub('dias/' + d).catch(() => null)));
+            const agora = new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }), hoje = agora.slice(0, 10), depois = agora.slice(11, 16) >= '18:45';
+            const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+            ctx.cache.pgDias = {};
+            const linhas = dias.map((d, i) => {
+                const P = ctx.dadosPregao ? ctx.dadosPregao(D[i]) : null; if (P) ctx.cache.pgDias[d] = P;
+                const g = G[d], fechado = d < hoje || depois, wd = SEM[new Date(d + 'T12:00:00Z').getUTCDay()];
+                const kp = P ? `<span>Ibovespa <b class="num ${ctx.cls(P.ib.v)}">${ctx.pct(P.ib.v)}</b></span><span>Dólar <b class="num ${ctx.cls(P.us.v)}">${ctx.pct(P.us.v)}</b></span>` : '<span class="muted">sem dados do fechamento</span>';
+                const corpo = g ? `<p class="vs-pg-t">${fmtIA(ctx, g.resposta).replace(/<\/p><p>|<br>/g, ' ')}</p>`
+                    : P && fechado ? `<button type="button" class="vs-ask" data-pg="${d}">${BR}<span>Gerar resumo</span></button><span class="small muted"> usa 1 resposta da cota grátis</span>`
+                    : `<p class="small muted">${P ? 'Sai depois do fechamento.' : ''}</p>`;
+                return `<article class="pg-item" id="pg-${d}"><div class="pg-h"><b>${d.slice(8, 10)}/${d.slice(5, 7)}</b> <span class="muted small">${wd}</span><div class="vs-pg-k">${kp}</div></div><div class="pg-c">${corpo}</div></article>`;
+            });
+            const n = Object.keys(G).length;
+            return `${cab('Diário do mercado', 'Lectnex AI')}
+                <div class="note" style="margin-bottom:14px">Um resumo por pregão: os números são calculados pelo PRO (Ibovespa, referência do WIN, e dólar à vista, referência do WDO) e o texto é do Lectnex AI (Gemini), a partir das manchetes do dia. Compare com o seu diário de trades do mesmo dia. ${n ? `<b>${n}</b> resumo(s) guardado(s).` : ''}</div>
+                <div class="panel">${linhas.length ? linhas.join('') : '<p class="muted small">Ainda não há pregões registrados.</p>'}</div>`;
+        },
+        ligar(ctx) {
+            document.querySelectorAll('[data-pg]').forEach(b => b.onclick = async () => {
+                const d = b.dataset.pg, P = (ctx.cache.pgDias || {})[d], box = b.closest('.pg-c'); if (!P || !box) return;
+                box.innerHTML = '<p class="muted small">Escrevendo…</p>';
+                const r = await gemini(ctx, { tarefa: 'pregao', texto: P.texto, data: d });
+                box.innerHTML = r.resposta ? `<p class="vs-pg-t">${fmtIA(ctx, r.resposta).replace(/<\/p><p>|<br>/g, ' ')}</p>` : erroIA(ctx, r);
             });
         }
     });

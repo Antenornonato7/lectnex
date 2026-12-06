@@ -845,3 +845,10 @@ html[data-tema="ouro"] .ia-av { color: #0B1119; }
 .prefs-aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 90; max-width: min(520px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 10px; background: var(--neg); color: #fff; font: 600 13px/1.4 var(--sans); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .prefs-aviso[hidden] { display: none; }
 @media (max-width: 860px) { .prefs-aviso { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
+.prefs-aviso.ok { left: auto; right: 22px; bottom: 92px; transform: none; background: var(--pos); padding: 7px 12px; font-size: 12.5px; }
+@media (max-width: 860px) { .prefs-aviso.ok { right: 50%; transform: translateX(50%); } }
+/* Diário do mercado */
+.pg-item { padding: 12px 0; border-top: 1px solid var(--line); } .pg-item:first-child { border-top: 0; padding-top: 2px; }
+.pg-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } .pg-h > b { font-size: 15px; } .pg-h .vs-pg-k { margin: 0 0 0 auto; }
+.pg-c { margin-top: 4px; } .pg-c .vs-pg-t { margin: 6px 0 0; font-size: 14px; } .pg-c .vs-ask { margin-top: 6px; }
+@media (max-width: 860px) { .pg-h .vs-pg-k { margin: 2px 0 0; width: 100%; } .pg-c .vs-ask span { display: inline; } }
