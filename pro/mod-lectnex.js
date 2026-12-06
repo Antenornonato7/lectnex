@@ -6,7 +6,7 @@
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     const COR_ESC = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', azul: '#38BDF8', roxo: '#A855F7', muted: '#9CA3AF', line: '#232D38', txt: '#E2E8F0' };
-    const COR_CLA = { pos: '#079455', neg: '#D92D20', ouro: '#00756C', ouro2: '#DC6803', azul: '#2E90FA', roxo: '#7A5AF8', muted: '#5D6B82', line: '#E4E7EC', txt: '#101828' };
+    const COR_CLA = { pos: '#067647', neg: '#B42318', ouro: '#00756C', ouro2: '#B54708', azul: '#1570EF', roxo: '#6938EF', muted: '#475467', line: '#E4E7EC', txt: '#101828' };
     const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const ENTRADAS = ['entrada_smc', 'entrada_ancora_4h'];
     const brtParts = d => { const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(d), g = t => f.find(x => x.type === t).value; return { data: `${g('year')}-${g('month')}-${g('day')}`, hm: `${g('hour')}:${g('minute')}`, wd: g('weekday') }; };

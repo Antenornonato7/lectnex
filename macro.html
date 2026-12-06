@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-macro.jpg">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Macro & Juros: Copom, Focus e Curva DI | Lectnex", "url": "https://lectnex.com.br/macro.html", "description": "Entenda o porquê do preço: ciclo da Selic, Boletim Focus ao vivo, leitura da curva DI, regimes de risco e o mapa “E se…?” de como cada notícia chega ao WIN e ao WDO.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261206a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261206b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261128b">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261206a">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261206b">
 </head>
 <body data-page="macro" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -250,7 +250,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261202a"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261206a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
@@ -392,7 +392,7 @@
         let txSel = 0;
         function txRender() {
             const e = TX[txSel];
-            document.getElementById('tx-events').innerHTML = TX.map((x, i) => `<button onclick="txPick(${i})" class="flex items-center gap-3 px-3 py-2.5 text-left border-l-4 transition-colors ${i === txSel ? 'bg-lect-navy text-white border-lect-orange' : 'bg-white dark:bg-lect-cardDark border-transparent hover:border-lect-teal'}"><i class="ph-duotone ${x.icon} text-xl ${i === txSel ? 'text-lect-orange' : 'text-lect-teal'}"></i><span class="min-w-0"><span class="block text-[9px] font-mono font-bold ${i === txSel ? 'text-slate-300' : 'text-slate-400'}">${x.tag}</span><span class="block text-xs font-bold leading-tight">${x.title}</span></span></button>`).join('');
+            document.getElementById('tx-events').innerHTML = TX.map((x, i) => `<button onclick="txPick(${i})" class="flex items-center gap-3 px-3 py-2.5 text-left border-l-4 transition-colors ${i === txSel ? 'bg-lect-navy text-white border-lect-orange' : 'bg-white dark:bg-lect-cardDark border-transparent hover:border-lect-teal'}"><i class="ph-duotone ${x.icon} text-xl ${i === txSel ? 'text-lect-orange' : 'text-lect-teal'}"></i><span class="min-w-0"><span class="block text-[10px] font-mono font-bold ${i === txSel ? 'text-slate-300' : 'text-slate-400'}">${x.tag}</span><span class="block text-xs font-bold leading-tight">${x.title}</span></span></button>`).join('');
             const w = e.when(), dates = [];
             for (let k = 0; k < w.length; k += 2) dates.push(`<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-lect-bgDark font-mono text-[10px]"><i class="ph-bold ph-calendar-dots text-lect-teal"></i>${w[k]}${w[k + 1] ? `: <strong>${LX.weekday(w[k + 1])} ${LX.brShort(w[k + 1])}</strong>` : ''}</span>`);
             document.getElementById('tx-head').innerHTML = `<div class="flex flex-wrap items-start justify-between gap-3"><div><span class="term-label font-bold text-lect-orange">E SE…</span><h3 class="font-display text-xl font-bold">${e.title}?</h3></div><div class="flex flex-wrap gap-1.5">${dates.join('')}</div></div>`;
@@ -529,7 +529,7 @@
             svg += `<circle cx="${X(n - 1)}" cy="${Y(vs[n - 1])}" r="3.5" class="fill-[#009988] dark:fill-[#00B4A2]"/></svg>`;
             $('ct-tl').innerHTML = svg;
             $('ct-tl-ev').innerHTML = evs.length ? evs.map(({ e, i, num }) => { const ant = i > 0 ? serie[i - 1][1] : null, mv = ant != null ? serie[i][1] - ant : null;
-                return `<li class="flex items-center gap-1.5" title="${LX.esc(e[3])}"><span class="w-4 h-4 rounded-full grid place-items-center text-[9px] font-bold text-white" style="background:${COR[e[1]]}">${num}</span>${lbl(e[0])} ${e[4] ? `<a href="${LX.esc(e[4])}" target="_blank" rel="noopener nofollow" class="underline decoration-dotted hover:text-lect-teal">${LX.esc(e[2])}</a>` : LX.esc(e[2])}${e[1] === 'auto' ? ' <span class="text-[9px] text-slate-400">automático</span>' : ''}${mv != null ? ` <strong class="${cls(mv)}">${bp(mv)}</strong>` : ''}</li>`; }).join('')
+                return `<li class="flex items-center gap-1.5" title="${LX.esc(e[3])}"><span class="w-4 h-4 rounded-full grid place-items-center text-[10px] font-bold text-white" style="background:${COR[e[1]]}">${num}</span>${lbl(e[0])} ${e[4] ? `<a href="${LX.esc(e[4])}" target="_blank" rel="noopener nofollow" class="underline decoration-dotted hover:text-lect-teal">${LX.esc(e[2])}</a>` : LX.esc(e[2])}${e[1] === 'auto' ? ' <span class="text-[10px] text-slate-400">automático</span>' : ''}${mv != null ? ` <strong class="${cls(mv)}">${bp(mv)}</strong>` : ''}</li>`; }).join('')
                 : '<li class="text-slate-500">Nenhum evento marcado neste período.</li>';
         }
         const cls = v => v > 0.005 ? 'text-rose-600 dark:text-rose-400' : v < -0.005 ? 'text-emerald-600 dark:text-emerald-400' : '';

@@ -295,3 +295,19 @@ html.lx-sheet-aberta { overflow: hidden; }
     #ms-resumo-sub, #ms-pontos > li { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     #ms-resumo-t { font-size: 1.15rem; }
 }
+/* ---------- Padrão visual (auditoria de design, dez/2026) ----------
+   Contraste AA (≥ 4,5:1) no texto pequeno dos dois temas: laranja e âmbar escurecem no tema claro;
+   selos com texto branco usam o teal escuro da marca (#00796C, 5,3:1); links pequenos ganham área de toque no celular. */
+html:not(.dark) :is(#mesa, #faixa, .term-panel, section, article) :is(.text-lect-orange, .text-amber-600, .text-amber-500):not(.bg-lect-navy *, [class*='bg-lect-navy'] *) { color: #B45309; }
+.bg-lect-teal.text-white, .bg-lect-teal .text-white, .text-white.bg-lect-teal { background-color: #00796C; }
+.dark .text-slate-500 { color: #8A9BB0; }
+@media (max-width: 640px) {
+    a.font-mono.text-\[11px\], button.font-mono.text-\[11px\], #ms-analise, #ms-agenda-tudo { display: inline-flex; align-items: center; min-height: 32px; }
+}
+.dark .text-white[class~="dark:bg-lect-teal"] { background-color: #00796C; }
+.bg-lect-orange.text-white { color: #0C1A2A; }
+html:not(.dark) .text-slate-400:not(footer *, #lx-footer *, .bg-lect-navy *) { color: #64748B; }
+html:not(.dark) .src-tag:not(footer *, #lx-footer *, .bg-lect-navy *) { color: #64748B; }
+#lx-footer .text-slate-500 { color: #94A3B8; }
+html:not(.dark) .bg-lect-navy .text-lect-orange, html:not(.dark) footer .text-lect-orange { color: #F7A93B; }
+html:not(.dark) .text-lect-teal:not(.bg-lect-navy *, footer *) { color: #00796C; }
