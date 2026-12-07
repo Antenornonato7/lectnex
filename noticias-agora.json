@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T14:40-03:00",
+  "atualizado_em": "2026-12-07T14:43-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -219,7 +219,11 @@
     ],
     [
      "14:25",
-     170615.0
+     170654.0
+    ],
+    [
+     "14:28",
+     170664.0
     ]
    ]
   },
@@ -500,7 +504,11 @@
     ],
     [
      "14:40",
-     5.6573
+     5.6604
+    ],
+    [
+     "14:43",
+     5.6579
     ]
    ]
   },
@@ -961,7 +969,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.08
    }
   ]
  },
@@ -1655,7 +1663,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T14:40-03:00",
+ "atualizado_em": "2026-12-07T14:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1664,7 +1672,6 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
   "Money Times"
  ],
  "noticias": [
@@ -1754,25 +1761,14 @@
    "tickers": []
   },
   {
-   "titulo": "Cautela com novo pacote fiscal do governo faz Ibovespa cair mais 1,1%; dólar dispara a R$ 5,68",
+   "titulo": "Ibovespa sobe e dólar cai quase 1% com expectativa por pacote fiscal do governo",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdDJDQTFMZkJlRXBRSC15dlhSeEtZbnZ5WnBiVkI0U1FNd29LUUx5TDRMU2xYT1Bhdk1PNEg4TElQalFwb1ZKbUV0aGE3Q1lLVVUyN0dTSFpNcWNPYVJ3Y3Jwcm9SazhpVHBXM2FWLUg1UllGUXRlSExfZnVZeEhqMkVSOFA3dUVpNjZiRFJhbHFWOFNZaDYwN0JxNVhPeEpUNzJua2JQQUZuNkNHenF1dV9ONmVpWTlRTDc4RUZmd25WYzJoOEJyMnZkWmM5YnRzVm5iLUNBeTFibDdCVmNqNE1vMVdoRGU4bExrc1R5Yw?oc=5",
-   "publicado": "2026-12-07T13:03-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T12:29-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro passam a cair forte em meio ao noticiário sobre fiscal e Fazenda",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
-   "publicado": "2026-12-07T12:43-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
