@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:33-03:00",
+  "atualizado_em": "2026-12-07T13:36-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -163,11 +163,15 @@
     ],
     [
      "13:15",
-     170806.0
+     170841.0
     ],
     [
-     "13:18",
-     170813.0
+     "13:20",
+     170851.0
+    ],
+    [
+     "13:21",
+     170700.0
     ]
    ]
   },
@@ -392,11 +396,15 @@
     ],
     [
      "13:30",
-     5.6558
+     5.6574
     ],
     [
-     "13:33",
-     5.6543
+     "13:35",
+     5.6573
+    ],
+    [
+     "13:36",
+     5.6594
     ]
    ]
   },
@@ -1495,13 +1503,12 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:33-03:00",
+ "atualizado_em": "2026-12-07T13:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1583,17 +1590,6 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
-   "publicado": "2026-12-07T12:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOEJqeUNPczhTaHlzUWlZbWtkVmljRkJmVVZmcTlpem1WZHJqQnRIOG5zN3RraDRzVzBuaER5U3MwMTR1Um1JZHJkZGNxR2h1MV9OeC1HLUFaZ211dDU1eWZJMFlzMDVaNm8zY2JUTmV2TWw0OThFTi1hN1E2alFwX1JoY0FRWUVv0gGOAUFVX3lxTE1QMGplSUNaRHpfb3AzYlU1bzJlRzZ4bEVXdm1fRGtBcHdPa3hmVDZ3aHktLWlYaTd0c1ZSYnoyaEpUdURuc3FuTWUwbkZXR0RwSDdnZThJNHA0MFZtbXJyeWpadHQtSVR0OVBzRVB2MWhPdFdERGRNMUc1VzVQN1BkYVNleml4RmNoWXBielE?oc=5",
@@ -1666,13 +1662,14 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas dos DIs têm poucas oscilações enquanto mercado aguarda pacote fiscal",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX0RmN0p5Sk5ncEpXRmkzeWtBLWwweFdpS3Q5UVYwTzdyQlRpNkEzMGVSVVllUTBMX040OFBDQksyZG96MUNJSDBwN3FpeVZaQlFOaHZINm1BeDBOM3VSTFY0dWk1LU9TZ1otN1JGcE1MNV9MeWZmLUdwb0J3MnBWcG8tOUwxblYyMlB5bDBjR2NMWUo3U0RhN1RiZ2NtZWQ1S0MteUM4dU5iR3BhaUVIRVhhMVBCUzRJbDRLNk9LYXFnZDRtc3c?oc=5",
-   "publicado": "2026-12-07T11:40-03:00",
+   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
+   "publicado": "2026-12-07T11:34-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1685,6 +1682,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
+   "publicado": "2026-12-07T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
