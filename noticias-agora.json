@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T11:45-03:00",
+  "atualizado_em": "2026-12-07T11:48-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -79,7 +79,11 @@
     ],
     [
      "11:30",
-     171863.0
+     172103.0
+    ],
+    [
+     "11:33",
+     172133.0
     ]
    ]
   },
@@ -220,11 +224,11 @@
     ],
     [
      "11:45",
-     5.6459
+     5.6427
     ],
     [
-     "11:46",
-     5.6429
+     "11:48",
+     5.6419
     ]
    ]
   },
@@ -459,7 +463,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.07
    },
    {
     "hora": "11:26",
@@ -500,6 +504,20 @@
     "ativos": [
      "WDO",
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:45",
+    "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1012,14 +1030,21 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+   "publicado": "2026-12-07T11:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeWtfSUhkTWtLZzRXYTBKcGdxQW5RclBtOWtxVDNtQ3JjTURGWkc0S3pwUk9YUEstcWFreWNGdXk0NnRuX2ZoT1JvbkRmc1o4ajVLckFNdUVhcFhuSmprY0hxSEtNZzFRbWIza2tUSWNrdVlVVU8yVEFTY2dZVWFfbU1qZEJDX0lqSHVzRW1vWkJNQVNHaDlvU2FnRVZ2MWIwc1Q2enBITE52U1VrLVowTmhfOHo?oc=5",
-   "titulo": "A última Super Quarta do ano chegou: Copom, Fed e IPCA dominam a agenda da semana",
-   "em": "2026-12-06T14:48:14+00:00"
-  },
   {
    "url": "https://www.cnbc.com/2026/12/07/treasury-yields-bonds-fed.html",
    "titulo": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
@@ -1046,7 +1071,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T11:45-03:00",
+ "atualizado_em": "2026-12-07T11:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1061,6 +1086,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+   "publicado": "2026-12-07T11:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
@@ -1100,7 +1137,7 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro voltam a subir com mercado à espera do novo ajuste fiscal",
+   "titulo": "Tesouro Direto suspende negociações com taxas em alta à espera do novo ajuste fiscal",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
    "publicado": "2026-12-07T11:23-03:00",
@@ -1229,19 +1266,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Axia Energia acerta venda de projeto de data center à Ascenty",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/axia-energia-acerta-venda-de-projeto-de-data-center-a-ascenty.shtml",
-   "publicado": "2026-12-07T09:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
   },
   {
    "titulo": "Economistas aumentam previsão da inflação neste ano e reduzem a do PIB em 2027",
