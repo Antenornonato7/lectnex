@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T11:16-03:00",
+  "atualizado_em": "2026-12-07T11:19-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -55,11 +55,11 @@
     ],
     [
      "11:00",
-     169955.0
+     170280.0
     ],
     [
-     "11:01",
-     170110.0
+     "11:04",
+     170227.0
     ]
    ]
   },
@@ -176,11 +176,11 @@
     ],
     [
      "11:15",
-     5.6517
+     5.646
     ],
     [
-     "11:16",
-     5.6469
+     "11:19",
+     5.6425
     ]
    ]
   },
@@ -360,7 +360,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.1,
     "dolar30": -0.61
    },
    {
@@ -388,7 +388,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.95
+    "dolar30": -1.03
    }
   ]
  },
@@ -870,7 +870,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T11:16-03:00",
+ "atualizado_em": "2026-12-07T11:19-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -910,6 +910,21 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera de novo pacote fiscal; dólar cai 1%",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
+   "publicado": "2026-12-07T10:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Mercado Pago lança cartão global com saldo em sua stablecoin Meli Dólar",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR0lDUGNQMzVxS2FsUl8ybFFJZ2tlaVlDS01pTEFkN280NUQtX1dkdVdBZFVfVHVrQ015ZTk4Q2Zrb25aeFZEQ25Id0NpZW1SS1dBcFZlTGlGT045ejZuUUkyWGc5MC1kYXFDZy1HdG9UVDNpc3k5b0V4dmZ6QlV0X2tEX0ZkTkJiLTBRbzhfU0pnOFZoeHNveUoyR1lZb2xCX3NUZ1Bzc0d2VVU?oc=5",
@@ -944,21 +959,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera de novo pacote fiscal; dólar cai",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
-   "publicado": "2026-12-07T10:29-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   },
   {
    "titulo": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
