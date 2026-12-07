@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T11:38-03:00",
+  "atualizado_em": "2026-12-07T12:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     171542.0
+     171504.0
     ],
     [
-     "11:23",
-     171535.0
+     "11:25",
+     171642.0
+    ],
+    [
+     "11:30",
+     172230.0
+    ],
+    [
+     "11:35",
+     171812.0
+    ],
+    [
+     "11:40",
+     171467.0
+    ],
+    [
+     "11:45",
+     171325.0
+    ],
+    [
+     "11:50",
+     171405.0
+    ],
+    [
+     "11:53",
+     171336.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.6369
+     5.6385
     ],
     [
-     "11:38",
-     5.6364
+     "11:40",
+     5.6447
+    ],
+    [
+     "11:45",
+     5.643
+    ],
+    [
+     "11:50",
+     5.6398
+    ],
+    [
+     "11:55",
+     5.6409
+    ],
+    [
+     "12:00",
+     5.6439
+    ],
+    [
+     "12:05",
+     5.6414
+    ],
+    [
+     "12:08",
+     5.6428
     ]
    ]
   },
@@ -433,7 +481,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.87,
+    "ibov30": 0.85,
     "dolar30": -1.11
    },
    {
@@ -446,8 +494,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.06,
+    "dolar30": 0.03
    },
    {
     "hora": "11:26",
@@ -461,8 +509,23 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": -0.18,
+    "dolar30": 0.04
+   },
+   {
+    "hora": "11:29",
+    "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BPAC11"
+    ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.04
    },
    {
     "hora": "11:30",
@@ -472,6 +535,34 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "11:45",
+    "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:50",
+    "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
      "DI"
     ],
     "tickers": [],
@@ -962,6 +1053,19 @@
    "tickers": []
   },
   {
+   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
+   "publicado": "2026-12-07T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
+  },
+  {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-duas-altas-consecutivas-de-juros-pelo-fed.shtml",
@@ -972,14 +1076,33 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+   "publicado": "2026-12-07T11:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
+   "publicado": "2026-12-07T11:50-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeWtfSUhkTWtLZzRXYTBKcGdxQW5RclBtOWtxVDNtQ3JjTURGWkc0S3pwUk9YUEstcWFreWNGdXk0NnRuX2ZoT1JvbkRmc1o4ajVLckFNdUVhcFhuSmprY0hxSEtNZzFRbWIza2tUSWNrdVlVVU8yVEFTY2dZVWFfbU1qZEJDX0lqSHVzRW1vWkJNQVNHaDlvU2FnRVZ2MWIwc1Q2enBITE52U1VrLVowTmhfOHo?oc=5",
-   "titulo": "A última Super Quarta do ano chegou: Copom, Fed e IPCA dominam a agenda da semana",
-   "em": "2026-12-06T14:48:14+00:00"
-  },
   {
    "url": "https://www.cnbc.com/2026/12/07/treasury-yields-bonds-fed.html",
    "titulo": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
@@ -1006,13 +1129,12 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T11:38-03:00",
+ "atualizado_em": "2026-12-07T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1021,6 +1143,42 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
+   "publicado": "2026-12-07T11:50-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
+   "publicado": "2026-12-07T11:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
+   "publicado": "2026-12-07T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
@@ -1032,6 +1190,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
+   "publicado": "2026-12-07T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   },
   {
    "titulo": "Ibovespa passa a subir e dólar amplia baixa com expectativa de limite de 1,5% de gastos na PEC de ajuste fiscal",
@@ -1047,7 +1218,7 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro voltam a subir com mercado à espera do novo ajuste fiscal",
+   "titulo": "Tesouro Direto suspende negociações com taxas em alta à espera do novo ajuste fiscal",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
    "publicado": "2026-12-07T11:23-03:00",
@@ -1070,6 +1241,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T10:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Governo quer limitar alta real do gasto a até 1,5% com PEC e projeto do ajuste fiscal; veja medidas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
@@ -1082,19 +1266,16 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera de novo pacote fiscal; dólar cai 1%",
+   "titulo": "Tempo real: Ibovespa sobe e volta aos 171 mil pontos com Salto na Fazenda; dólar cai e volta ao nível de R$ 5,60",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
    "publicado": "2026-12-07T10:43-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
+    "WDO"
    ],
-   "tickers": [
-    "PETR4"
-   ]
+   "tickers": []
   },
   {
    "titulo": "Mercado Pago lança cartão global com saldo em sua stablecoin Meli Dólar",
@@ -1120,18 +1301,6 @@
    "tickers": []
   },
   {
-   "titulo": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html",
-   "publicado": "2026-12-07T10:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
@@ -1140,17 +1309,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
-   "publicado": "2026-12-07T10:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1166,37 +1324,13 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar cai e Bolsa oscila com investidores à espera de PEC do ajuste fiscal",
+   "titulo": "Dólar cai a R$ 5,63 e Bolsa sobe mais de 1% à espera de PEC do ajuste fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-perto-da-estabilidade-com-investidores-a-espera-de-pec-do-ajuste-fiscal.shtml",
    "publicado": "2026-12-07T09:50-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Axia Energia acerta venda de projeto de data center à Ascenty",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/axia-energia-acerta-venda-de-projeto-de-data-center-a-ascenty.shtml",
-   "publicado": "2026-12-07T09:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
-  },
-  {
-   "titulo": "Economistas aumentam previsão da inflação neste ano e reduzem a do PIB em 2027",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-aumentam-previsao-da-inflacao-neste-ano-e-reduzem-a-do-pib-em-2027.shtml",
-   "publicado": "2026-12-07T08:52-03:00",
-   "impacto": "alto",
-   "ativos": [
     "DI"
    ],
    "tickers": []
