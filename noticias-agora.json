@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:30-03:00",
+  "atualizado_em": "2026-12-07T13:33-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -163,7 +163,11 @@
     ],
     [
      "13:15",
-     170714.0
+     170806.0
+    ],
+    [
+     "13:18",
+     170813.0
     ]
    ]
   },
@@ -388,7 +392,11 @@
     ],
     [
      "13:30",
-     5.6585
+     5.6558
+    ],
+    [
+     "13:33",
+     5.6543
     ]
    ]
   },
@@ -793,6 +801,20 @@
     "tickers": [],
     "ibov30": -0.24,
     "dolar30": 0.04
+   },
+   {
+    "hora": "13:23",
+    "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    },
    {
     "hora": "13:25",
@@ -1423,6 +1445,18 @@
    "tickers": []
   },
   {
+   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publicado": "2026-12-07T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
@@ -1461,7 +1495,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:30-03:00",
+ "atualizado_em": "2026-12-07T13:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1477,12 +1511,36 @@
  ],
  "noticias": [
   {
+   "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
+   "publicado": "2026-12-07T13:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
    "publicado": "2026-12-07T13:25-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publicado": "2026-12-07T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1619,18 +1677,6 @@
    "tickers": []
   },
   {
-   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
-   "publicado": "2026-12-07T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-duas-altas-consecutivas-de-juros-pelo-fed.shtml",
@@ -1639,18 +1685,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
-   "publicado": "2026-12-07T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
