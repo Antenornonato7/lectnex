@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T14:03-03:00",
+  "atualizado_em": "2026-12-07T14:06-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -187,11 +187,15 @@
     ],
     [
      "13:45",
-     170343.0
+     170277.0
     ],
     [
-     "13:48",
-     170304.0
+     "13:50",
+     170305.0
+    ],
+    [
+     "13:51",
+     170311.0
     ]
    ]
   },
@@ -440,11 +444,15 @@
     ],
     [
      "14:00",
-     5.6567
+     5.6562
     ],
     [
-     "14:03",
-     5.6592
+     "14:05",
+     5.655
+    ],
+    [
+     "14:06",
+     5.6567
     ]
    ]
   },
@@ -874,7 +882,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.19,
     "dolar30": 0.05
    }
   ]
@@ -1543,7 +1551,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T14:03-03:00",
+ "atualizado_em": "2026-12-07T14:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1651,6 +1659,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSUF0R0hwX3B0WEFjbWdJdUt3ZXNfd2k0SExWaTJxYjE4QWVJT2tUSmNuMU0tY3VHeXpfNGliTm91US1DajZXSXlIdmNXS1o3SDBxb3RLaWdDMkw5Qm9RYlBsc2FqR0UyTjh3Ujhwd1JxNDF6d3h4QU5BemRUWTg4M2dKbklnRUFCX1ZhSHp0QWNVaEpCa2VVbHg3WjFzVzRJRDV0RXFYdjc0a3VjQVpveEE4cTlTYS1IcHhWUXJSc2M4R0kzSjBqcUM2UWxWSlFVV2k3OHZPaWI3Y2gteVZKa3pPNlBRVEoybmMwOUlB?oc=5",
+   "publicado": "2026-12-07T12:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBSE3",
+    "WEGE3"
+   ]
   },
   {
    "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
