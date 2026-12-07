@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T12:45-03:00",
+  "atualizado_em": "2026-12-07T12:48-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -127,11 +127,11 @@
     ],
     [
      "12:30",
-     171114.0
+     171188.0
     ],
     [
-     "12:31",
-     171152.0
+     "12:33",
+     171252.0
     ]
    ]
   },
@@ -320,7 +320,11 @@
     ],
     [
      "12:45",
-     5.6492
+     5.6502
+    ],
+    [
+     "12:48",
+     5.6517
     ]
    ]
   },
@@ -681,7 +685,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.09
    },
    {
     "hora": "12:34",
@@ -1315,7 +1319,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T12:45-03:00",
+ "atualizado_em": "2026-12-07T12:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1330,6 +1334,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T12:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
    "fonte": "InfoMoney",
@@ -1468,19 +1485,6 @@
    "publicado": "2026-12-07T11:14-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T10:59-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
