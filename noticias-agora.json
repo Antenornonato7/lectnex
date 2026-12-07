@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:48-03:00",
+  "atualizado_em": "2026-12-07T13:50-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -175,11 +175,11 @@
     ],
     [
      "13:30",
-     170515.0
+     170505.0
     ],
     [
-     "13:33",
-     170459.0
+     "13:35",
+     170461.0
     ]
    ]
   },
@@ -416,11 +416,11 @@
     ],
     [
      "13:45",
-     5.6603
+     5.6626
     ],
     [
-     "13:48",
-     5.6631
+     "13:50",
+     5.6635
     ]
    ]
   },
@@ -838,7 +838,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.16
+    "dolar30": 0.17
    },
    {
     "hora": "13:25",
@@ -851,7 +851,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.1
    }
   ]
  },
@@ -1519,7 +1519,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:48-03:00",
+ "atualizado_em": "2026-12-07T13:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1533,6 +1533,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T13:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
    "fonte": "CNBC",
@@ -1592,19 +1605,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T12:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUy1lcEhTVS00YTEtTWVuemk2VllQTzItUnllTEFNSjVIeWd3S0NKbWNNc0x2SUdweW5RdXc5X1QyYl9oeXJ5ejVkcHM0Z1NYcUxqek91cTYzTW83UEFhWk84Yk4xRG54TFB5eGlkUjBKcDdTUFFHTFdUSTNSdW9qTE1USmRkcTF3Y2Zz0gGQAUFVX3lxTE1NTWJvVGxkSi10LXpVTHZBeXpfVmxXYVE0M24zYnRwY3Fwd1BlcGdERTRTcjQ2RUJsZ2pUbnVJQkY5Y1laVDRmSTBRN05uRXdCQ3Q4U3VHYW5Dd3ZjMFpia3RBSDZKQWZrYzFuR1o5c28zNUFaQnhCZDJuUVRrSVFNYTBWZy1TWE5Gd2VJR0EwZg?oc=5",
@@ -1612,17 +1612,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
-   "publicado": "2026-12-07T12:31-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1678,26 +1667,14 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
-   "publicado": "2026-12-07T11:50-03:00",
-   "impacto": "alto",
+   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
+   "publicado": "2026-12-07T11:34-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje recua 1% com mercado à espera de nova proposta fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLVpoOERTdGdRTVV0Q3F6dUpiNmhZeE9ZUVZuZWNUd2lheERUSEE0RVVoSVVScEl0V0pLaGhRcHR2LXE0M3N3OGZqazFEcVpIdXZBMzRVVzZyWnJseERjOHd3OHJYM2dfTXFhOHJoc1ZLMjMwc1VvemRqLS1nd3NNZmlOXzBaYzkyN0tPYXpNd0NHVEZPa1A2Y1lCMEhiQdIBowFBVV95cUxOdzRPa2Nsb3l3WTdQUzV4N2ZONF9sQ1ZIdUFZVGZUNnRMQmltaHFvMlVUUTZnZkRHZjN6cDM0TGpFdzRlQnNOSXd4VmRUVVpnZ1dzdXZrZzh0XzF5MUh2blBFdEt4a2ZtN25yd2RpQVA2a2NaQnVmT21LNHprMVJISjM2Y2w1WEFtV2lsRmNmU0ZRaVhuYUlhS1oycEhZeDBUNm1v?oc=5",
-   "publicado": "2026-12-07T11:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
@@ -1710,6 +1687,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
+   "publicado": "2026-12-07T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
