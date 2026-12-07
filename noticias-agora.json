@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T14:59-03:00",
+  "atualizado_em": "2026-12-07T15:00-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -235,7 +235,7 @@
     ],
     [
      "14:45",
-     170413.0
+     170473.0
     ]
    ]
   },
@@ -532,7 +532,7 @@
     ],
     [
      "15:00",
-     5.6624
+     5.6602
     ]
    ]
   },
@@ -992,7 +992,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.17,
+    "ibov30": -0.13,
     "dolar30": 0.08
    }
   ]
@@ -1687,13 +1687,14 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T14:59-03:00",
+ "atualizado_em": "2026-12-07T15:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
+  "Exame",
   "Folha"
  ],
  "noticias": [
@@ -1719,6 +1720,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T13:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1766,6 +1780,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Cautela com novo pacote fiscal do governo faz Ibovespa cair mais 1,1%; dólar dispara a R$ 5,68",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdDJDQTFMZkJlRXBRSC15dlhSeEtZbnZ5WnBiVkI0U1FNd29LUUx5TDRMU2xYT1Bhdk1PNEg4TElQalFwb1ZKbUV0aGE3Q1lLVVUyN0dTSFpNcWNPYVJ3Y3Jwcm9SazhpVHBXM2FWLUg1UllGUXRlSExfZnVZeEhqMkVSOFA3dUVpNjZiRFJhbHFWOFNZaDYwN0JxNVhPeEpUNzJua2JQQUZuNkNHenF1dV9ONmVpWTlRTDc4RUZmd25WYzJoOEJyMnZkWmM5YnRzVm5iLUNBeTFibDdCVmNqNE1vMVdoRGU4bExrc1R5Yw?oc=5",
+   "publicado": "2026-12-07T13:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   }
