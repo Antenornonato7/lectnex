@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T14:00-03:00",
+  "atualizado_em": "2026-12-07T14:03-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -187,7 +187,11 @@
     ],
     [
      "13:45",
-     170303.0
+     170343.0
+    ],
+    [
+     "13:48",
+     170304.0
     ]
    ]
   },
@@ -436,7 +440,11 @@
     ],
     [
      "14:00",
-     5.657
+     5.6567
+    ],
+    [
+     "14:03",
+     5.6592
     ]
    ]
   },
@@ -853,7 +861,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.24,
     "dolar30": 0.11
    },
    {
@@ -1535,7 +1543,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T14:00-03:00",
+ "atualizado_em": "2026-12-07T14:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1549,6 +1557,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Warren Buffett destinou bilhões a grupos de esquerda e movimentos anticapitalistas, diz jornal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/warren-buffett-destinou-bilhoes-a-grupos-de-esquerda-e-movimentos-anticapitalistas-diz-jornal.shtml",
+   "publicado": "2026-12-07T14:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
    "fonte": "Exame",
