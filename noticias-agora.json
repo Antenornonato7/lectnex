@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T12:35-03:00",
+  "atualizado_em": "2026-12-07T12:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -119,7 +119,11 @@
     ],
     [
      "12:20",
-     171346.0
+     171218.0
+    ],
+    [
+     "12:23",
+     171204.0
     ]
    ]
   },
@@ -300,11 +304,11 @@
     ],
     [
      "12:35",
-     5.6447
+     5.6464
     ],
     [
-     "12:36",
-     5.644
+     "12:38",
+     5.647
     ]
    ]
   },
@@ -1273,7 +1277,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T12:35-03:00",
+ "atualizado_em": "2026-12-07T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1359,18 +1363,6 @@
    "tickers": []
   },
   {
-   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
-   "publicado": "2026-12-07T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-duas-altas-consecutivas-de-juros-pelo-fed.shtml",
@@ -1402,6 +1394,19 @@
    "publicado": "2026-12-07T11:23-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T11:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
