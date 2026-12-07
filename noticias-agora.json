@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T11:53-03:00",
+  "atualizado_em": "2026-12-07T11:56-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -83,11 +83,15 @@
     ],
     [
      "11:35",
-     172064.0
+     171812.0
     ],
     [
-     "11:38",
-     171960.0
+     "11:40",
+     171914.0
+    ],
+    [
+     "11:41",
+     171948.0
     ]
    ]
   },
@@ -232,11 +236,15 @@
     ],
     [
      "11:50",
-     5.6426
+     5.6398
     ],
     [
-     "11:53",
-     5.6414
+     "11:55",
+     5.6332
+    ],
+    [
+     "11:56",
+     5.6327
     ]
    ]
   },
@@ -471,7 +479,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.08
+    "dolar30": 0.03
    },
    {
     "hora": "11:26",
@@ -486,7 +494,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": -0.1
    },
    {
     "hora": "11:29",
@@ -501,7 +509,7 @@
      "BPAC11"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.1
    },
    {
     "hora": "11:30",
@@ -515,7 +523,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.16
    },
    {
     "hora": "11:45",
@@ -1079,7 +1087,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T11:53-03:00",
+ "atualizado_em": "2026-12-07T11:56-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1180,19 +1188,16 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera de novo pacote fiscal; dólar cai 1%",
+   "titulo": "Tempo real: Ibovespa sobe e volta aos 171 mil pontos com Salto na Fazenda; dólar cai e volta ao nível de R$ 5,60",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
    "publicado": "2026-12-07T10:43-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
+    "WDO"
    ],
-   "tickers": [
-    "PETR4"
-   ]
+   "tickers": []
   },
   {
    "titulo": "Mercado Pago lança cartão global com saldo em sua stablecoin Meli Dólar",
