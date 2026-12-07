@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:08-03:00",
+  "atualizado_em": "2026-12-07T17:10-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     168446.0
+     168547.0
     ]
    ]
   },
@@ -732,11 +732,11 @@
     ],
     [
      "17:05",
-     5.6903
+     5.6909
     ],
     [
-     "17:08",
-     5.6901
+     "17:10",
+     5.6904
     ]
    ]
   },
@@ -1296,7 +1296,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.11
+    "dolar30": -0.09
    },
    {
     "hora": "16:47",
@@ -1306,6 +1306,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:04",
+    "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2070,6 +2084,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
+   "publicado": "2026-12-07T17:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2099,7 +2125,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:08-03:00",
+ "atualizado_em": "2026-12-07T17:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2108,9 +2134,22 @@
   "CNN Brasil",
   "Estadão",
   "Exame",
-  "Folha"
+  "Folha",
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
+   "publicado": "2026-12-07T17:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Bitcoin volatility surpasses FTX collapse turmoil",
    "fonte": "CNBC",
@@ -2166,18 +2205,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa bate mínima e cai quase 1% após governo apresentar novo pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T16:28-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
    ],
    "tickers": []
   },
