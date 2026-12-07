@@ -1,6 +1,39 @@
 {
-  "atualizado_em": "2026-12-06T08:05:00-03:00",
+  "atualizado_em": "2026-12-07T08:15:00-03:00",
   "eventos": [
+    {
+      "data": "2026-12-07",
+      "hora": "08h25",
+      "pais": "BR",
+      "evento": "Boletim Focus (BCB)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "Último boletim antes do Copom de 9/12. No Focus de 30/11: IPCA 2026 em 5,17%, Selic de fim de 2026 em 13,75% e dólar em R$ 5,60.",
+      "tipo": "focus",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-07",
+      "hora": "15h",
+      "pais": "US",
+      "evento": "Leilão de títulos de 3 anos do Tesouro dos EUA (US$ 58 bi)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Abre a semana de leilões de 3, 10 e 30 anos; demanda fraca pressiona os Treasuries, com o 10 anos perto de 5%.",
+      "tipo": "leilao-treasury",
+      "surpresa": null
+    },
     {
       "data": "2026-12-07",
       "hora": "A definir",
@@ -15,24 +48,8 @@
         "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Segundo o Metrópoles, Lula aprovou o texto no sábado (5/12) e o protocolo deve ocorrer na segunda, pelo Senado; autor Jaques Wagner, relator Camilo Santana. Corte de despesas de até R$ 50 bi e até R$ 80 bi com receitas, segundo o Estadão/Broadcast; sem número oficial.",
+      "nota": "Segundo a CNN Brasil, a PEC começa a tramitar na segunda no Senado, com relatoria de Camilo Santana; o governo quer aprová-la antes da votação do Orçamento de 2027, em 17/12. No domingo, Lula descartou cortes em saúde, educação e benefícios sociais. Sem horário de protocolo e sem número oficial.",
       "tipo": "pacote-fiscal",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-07",
-      "hora": "08h25",
-      "pais": "BR",
-      "evento": "Boletim Focus (BCB)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Projeções às vésperas do Copom de 9/12. No Focus de 30/11: IPCA 2026 em 5,17%, Selic de fim de 2026 em 13,75% e dólar em R$ 5,60.",
-      "tipo": "focus",
       "surpresa": null
     },
     {
@@ -49,6 +66,23 @@
       },
       "nota": "Dado de comércio exterior americano, no primeiro dia da reunião do Fed.",
       "tipo": "balanca-comercial-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-08",
+      "hora": "15h",
+      "pais": "US",
+      "evento": "Leilão de títulos de 10 anos do Tesouro dos EUA (US$ 39 bi)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Reabertura do papel de 10 anos na véspera do Fed; mexe na taxa longa americana e no dólar global.",
+      "tipo": "leilao-treasury",
       "surpresa": null
     },
     {
@@ -81,7 +115,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Antes do payroll, o CME FedWatch mostrava 92% de chance de alta de 0,25 p.p. (TipRanks, 4/12); o payroll de novembro veio negativo (−6 mil). Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto. Broadcom e Adobe divulgam balanço depois do fechamento.",
+      "nota": "Depois do payroll negativo de novembro (−6 mil), o CME FedWatch mostrava 94,6% de chance de alta de 0,25 p.p. (para 4,00%–4,25%) e 5,4% de alta de 0,50 p.p. Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto. Broadcom e Adobe divulgam balanço depois do fechamento.",
       "tipo": "fomc",
       "surpresa": null
     },
@@ -110,14 +144,14 @@
       "evento": "Inflação ao consumidor — CPI (nov, BLS)",
       "importancia": 3,
       "anterior": "+0,4% no mês (núcleo: +0,3%)",
-      "consenso": null,
+      "consenso": "−0,1% no mês (núcleo: +0,3%)",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Sai no dia seguinte à decisão do Fed. Em outubro não houve taxa anual (sem coleta em out/2025, por causa da paralisação do governo americano).",
+      "nota": "Consenso da pesquisa do WSJ (via FatTail); a taxa em 12 meses projetada é de 3,7% (núcleo 2,9%), segundo a RBC. Sai no dia seguinte à decisão do Fed.",
       "tipo": "cpi-eua",
       "surpresa": null
     },
