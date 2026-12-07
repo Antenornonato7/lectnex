@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T10:08-03:00",
+  "atualizado_em": "2026-12-07T10:36-03:00",
+  "ibov": {
+   "anterior": 170284.48,
+   "pontos": [
+    [
+     "10:00",
+     170555.0
+    ],
+    [
+     "10:05",
+     170315.0
+    ],
+    [
+     "10:10",
+     170656.0
+    ],
+    [
+     "10:15",
+     170614.0
+    ],
+    [
+     "10:20",
+     170382.0
+    ],
+    [
+     "10:22",
+     170331.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7034,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.6895
+     5.6856
     ],
     [
-     "10:08",
-     5.6904
+     "10:10",
+     5.6822
+    ],
+    [
+     "10:15",
+     5.6855
+    ],
+    [
+     "10:20",
+     5.6863
+    ],
+    [
+     "10:25",
+     5.6838
+    ],
+    [
+     "10:30",
+     5.6818
+    ],
+    [
+     "10:35",
+     5.6832
+    ],
+    [
+     "10:37",
+     5.6827
     ]
    ]
   },
@@ -79,6 +132,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.45
    },
    {
@@ -93,6 +147,7 @@
     "tickers": [
      "AXIA3"
     ],
+    "ibov30": null,
     "dolar30": -0.23
    },
    {
@@ -106,6 +161,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.23
    },
    {
@@ -119,6 +175,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.23
    },
    {
@@ -132,6 +189,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.39
    },
    {
@@ -144,6 +202,20 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.28
+   },
+   {
+    "hora": "09:33",
+    "titulo": "Dólar inicia sessão perto da estabilidade apesar de moeda americana fraca no exterior",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNREN4VXRxVDFnMHR3bmRIcmx4dTNCb1VSbmxmMjE4UjlpXzZRbGdBU0l2dW9MbmlJWVZNNEtlNnpRX3h4TFpEUXRqMmVQZ3hLZjZLUV91SFAwNHFEUzRWSlBWYlpIbU85SzNVcnNtRUpBNW01cVNCbGZpY0VNU0hkRHNNQzlCcUNkcTNUZXhPV2xWS25XTWNoTC1uNThnRmJGclpaUXJsM3dZR3VuaDlBS3o4QWlHakxPRk1yM25vVUZhNHNmR3d6eVpDTFYxLWY4dU5VSmd0S0JDNjJzb0hTNmp0VHVLVmxDdUHSAeoBQVVfeXFMTURDeFV0cVQxZzB0d25kSHJseHUzQm9VUm5sZjIxOFI5aV82UWxnQVNJdnVvTG5pSVlWTTRLZTZ6UV94eExaRFF0ajJlUGd4S2Y2S1FfdUhQMDRxRFM0VkpQVmJaSG1POUszVXJzbUVKQTVtNXFTQmxmaWNFTVNIZERzTUM5QnFDZHEzVGV4T1dsVktuV01jaEwtbjU4Z0ZiRnJaWlFybDN3WUd1bmg5QUt6OEFpR2pMT0ZNcjNub1VGYTRzZkd3enlaQ0xWMS1mOHVOVUpndEtCQzYyc29IUzZqdFR1S1ZsQ3VB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": -0.28
    },
    {
@@ -157,7 +229,21 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.13
+   },
+   {
+    "hora": "09:54",
+    "titulo": "Mercado eleva projeção para a inflação e prevê PIB menor em 2027",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027/",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.11
    },
    {
     "hora": "10:02",
@@ -169,7 +255,22 @@
      "WIN"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.05
+   },
+   {
+    "hora": "10:12",
+    "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
    }
   ]
  },
@@ -516,6 +617,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar inicia sessão perto da estabilidade apesar de moeda americana fraca no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNREN4VXRxVDFnMHR3bmRIcmx4dTNCb1VSbmxmMjE4UjlpXzZRbGdBU0l2dW9MbmlJWVZNNEtlNnpRX3h4TFpEUXRqMmVQZ3hLZjZLUV91SFAwNHFEUzRWSlBWYlpIbU85SzNVcnNtRUpBNW01cVNCbGZpY0VNU0hkRHNNQzlCcUNkcTNUZXhPV2xWS25XTWNoTC1uNThnRmJGclpaUXJsM3dZR3VuaDlBS3o4QWlHakxPRk1yM25vVUZhNHNmR3d6eVpDTFYxLWY4dU5VSmd0S0JDNjJzb0hTNmp0VHVLVmxDdUHSAeoBQVVfeXFMTURDeFV0cVQxZzB0d25kSHJseHUzQm9VUm5sZjIxOFI5aV82UWxnQVNJdnVvTG5pSVlWTTRLZTZ6UV94eExaRFF0ajJlUGd4S2Y2S1FfdUhQMDRxRFM0VkpQVmJaSG1POUszVXJzbUVKQTVtNXFTQmxmaWNFTVNIZERzTUM5QnFDZHEzVGV4T1dsVktuV01jaEwtbjU4Z0ZiRnJaWlFybDN3WUd1bmg5QUt6OEFpR2pMT0ZNcjNub1VGYTRzZkd3enlaQ0xWMS1mOHVOVUpndEtCQzYyc29IUzZqdFR1S1ZsQ3VB?oc=5",
+   "publicado": "2026-12-07T09:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar abre perto da estabilidade com investidores à espera de PEC do ajuste fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-perto-da-estabilidade-com-investidores-a-espera-de-pec-do-ajuste-fiscal.shtml",
@@ -528,6 +640,17 @@
    "tickers": []
   },
   {
+   "titulo": "Mercado eleva projeção para a inflação e prevê PIB menor em 2027",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027/",
+   "publicado": "2026-12-07T09:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
@@ -535,6 +658,18 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
+   "publicado": "2026-12-07T10:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
    ],
    "tickers": []
   }
@@ -571,7 +706,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T10:08-03:00",
+ "atualizado_em": "2026-12-07T10:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -587,13 +722,48 @@
  ],
  "noticias": [
   {
+   "titulo": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html",
+   "publicado": "2026-12-07T10:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
+   "publicado": "2026-12-07T10:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
-   "publicado": "2026-12-07T10:02-03:00",
+   "publicado": "2026-12-07T10:03-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mercado eleva projeção para a inflação e prevê PIB menor em 2027",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027/",
+   "publicado": "2026-12-07T09:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -617,6 +787,19 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa entra na semana da Superquarta em meio à preocupação fiscal; dólar tem leve baixa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T09:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -676,54 +859,6 @@
    "publicado": "2026-12-07T08:52-03:00",
    "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa entra na semana da Superquarta com uma conta fiscal que ainda preocupa o mercado",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T08:36-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Focus: mercado mantém Selic em 13,75% e eleva projeções de inflação para 2026",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbmlYb1NzQkYtRTFPZVlpUWNReTJZV0MwQzd6dlVBVnBpZU9xRkhVZmVUQmpLOW91M1NJYnhTSlhveTJXZ0JIbUJmTEpveVBSQ2FXVy1IcTV5SWpWdG5jdUdCM0xQdHRiTHNoV2o5bHRtZzVZQk5FMGh4NHVGLU1STUZnWE91Q3F6Si05X1NtYnjSAZYBQVVfeXFMTkZXNXFDQTB4ODhtZXphQnNhYzJtS3p2aXUwUU5WUVJqNW9hVWFlRkhvWVQ4RU1Jb3UtZEwxU2dHdHBGVDdvbFM3RHZEZHFpcjJLeVNKbGZZdkVQeVdfMU1nQnFyY0lxVXpfWUxFU1pzcmt4b1plZUprN0EtZFNUanRDT0dqMTBYcHRlY3ExM19DLUJkUi1R?oc=5",
-   "publicado": "2026-12-07T08:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump volta a atacar Fed e pede ‘corte gigantesco’ às vésperas de decisão sobre juros",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdTlUU05vUmZOYWlyN2htR0xQTEF5Z3M3SkJoV0NvU0wyWGtpVUFKcW83aG5lMlZRSnNmVFc0TTlmZTMyVXFOdTZOVXBqdTFyWWJwQjI1TXFkalI1eXljX3hGaWlxZEVvMVdsRmtycExBRzFKMG5seHk0OW9yOXJlYUItcFJBT2RJYmFndzZIa05pNFdrbGV0Rm91azhPS1diMllld3prS2VQM2h5aW1kaUVZc0U?oc=5",
-   "publicado": "2026-12-07T08:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa divide atenções com Focus e segunda etapa do pacote fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
-   "publicado": "2026-12-07T08:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
