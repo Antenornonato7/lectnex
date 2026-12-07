@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:50-03:00",
+  "atualizado_em": "2026-12-07T13:53-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -179,7 +179,11 @@
     ],
     [
      "13:35",
-     170461.0
+     170424.0
+    ],
+    [
+     "13:38",
+     170368.0
     ]
    ]
   },
@@ -420,7 +424,11 @@
     ],
     [
      "13:50",
-     5.6635
+     5.6647
+    ],
+    [
+     "13:53",
+     5.6642
     ]
    ]
   },
@@ -838,7 +846,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.17
+    "dolar30": 0.19
    },
    {
     "hora": "13:25",
@@ -851,7 +859,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.1
+    "dolar30": 0.12
    }
   ]
  },
@@ -1519,7 +1527,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:50-03:00",
+ "atualizado_em": "2026-12-07T13:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1617,18 +1625,15 @@
    "tickers": []
   },
   {
-   "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSUF0R0hwX3B0WEFjbWdJdUt3ZXNfd2k0SExWaTJxYjE4QWVJT2tUSmNuMU0tY3VHeXpfNGliTm91US1DajZXSXlIdmNXS1o3SDBxb3RLaWdDMkw5Qm9RYlBsc2FqR0UyTjh3Ujhwd1JxNDF6d3h4QU5BemRUWTg4M2dKbklnRUFCX1ZhSHp0QWNVaEpCa2VVbHg3WjFzVzRJRDV0RXFYdjc0a3VjQVpveEE4cTlTYS1IcHhWUXJSc2M4R0kzSjBqcUM2UWxWSlFVV2k3OHZPaWI3Y2gteVZKa3pPNlBRVEoybmMwOUlB?oc=5",
-   "publicado": "2026-12-07T12:20-03:00",
+   "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
+   "publicado": "2026-12-07T12:31-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN"
+    "DI"
    ],
-   "tickers": [
-    "BBSE3",
-    "WEGE3"
-   ]
+   "tickers": []
   },
   {
    "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
@@ -1699,18 +1704,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Governo quer limitar alta real do gasto a até 1,5% com PEC e projeto do ajuste fiscal; veja medidas",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
-   "publicado": "2026-12-07T10:51-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
