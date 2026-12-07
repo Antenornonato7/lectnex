@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T11:13-03:00",
+  "atualizado_em": "2026-12-07T11:16-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -51,11 +51,15 @@
     ],
     [
      "10:55",
-     169862.0
+     169952.0
     ],
     [
-     "10:58",
-     169820.0
+     "11:00",
+     169955.0
+    ],
+    [
+     "11:01",
+     170110.0
     ]
    ]
   },
@@ -168,11 +172,15 @@
     ],
     [
      "11:10",
-     5.6519
+     5.6541
     ],
     [
-     "11:13",
-     5.6485
+     "11:15",
+     5.6517
+    ],
+    [
+     "11:16",
+     5.6469
     ]
    ]
   },
@@ -380,7 +388,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.95
    }
   ]
  },
@@ -862,7 +870,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T11:13-03:00",
+ "atualizado_em": "2026-12-07T11:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -877,6 +885,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
+   "publicado": "2026-12-07T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Governo quer alta real do gasto até 1,5% ao ano com PEC e projeto do ajuste fiscal; veja medidas",
    "fonte": "Estadão",
@@ -1045,18 +1065,6 @@
    "tickers": [
     "AXIA3"
    ]
-  },
-  {
-   "titulo": "Ibovespa Futuro cai com expectativa por anúncio de medidas de ajuste fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNERwR2ZMRFNITW51WXNuR2lMRUdKd2t3b0ZaRmMxOWFZSVdocEJYUnpkOU9lU0NPc1g5clpSUEc2dUlRbjlIdmlxYmFoQWhOQmJMZ0lyb1hWUTFjcmtweEJ4bFA4UVdrUDdnVzhKbk9wV3Y4NXJULWpXZVJNcExPb0dGcXFfcHRxWGloWDgwVjhsQzhUNTBuc0VYNTFGSkp5WG0wUWVUMmd0SW5adEY5NHo3VWjSAboBQVVfeXFMTktjeEhxZ3pJZ2JwdVB3NjVZYXBwdWpqLUx1S19XYkhvRjdxVVFRMFZjMG5wZ19PTlJTRUg2ZkgxbjVwZ1hhdzc2ZGhUTDNBUk8tajBzWXo2azVobGdWSG1rbW45T0RfUWVDSmtldG96c18zX2NkbXFnLTdjR1NrR0JHc2dYZm0wN1A4dWxnMXloa2p6MHE3bXIzM0hYb2lYd3YtajNVRGNfZDg1UDU4VVN1LVViQ0JybFlB?oc=5",
-   "publicado": "2026-12-07T09:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Economistas aumentam previsão da inflação neste ano e reduzem a do PIB em 2027",
