@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:35-03:00",
+  "atualizado_em": "2026-12-07T17:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     169323.0
+     169234.0
     ]
    ]
   },
@@ -764,7 +764,11 @@
     ],
     [
      "17:35",
-     5.6904
+     5.6913
+    ],
+    [
+     "17:38",
+     5.6906
     ]
    ]
   },
@@ -1365,6 +1369,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.02
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
    },
    {
     "hora": "17:15",
@@ -2164,6 +2181,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+   "publicado": "2026-12-07T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
@@ -2203,7 +2231,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:35-03:00",
+ "atualizado_em": "2026-12-07T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2225,6 +2253,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+   "publicado": "2026-12-07T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
