@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:08-03:00",
+  "atualizado_em": "2026-12-07T17:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     168446.0
+     168547.0
+    ],
+    [
+     "16:55",
+     168834.0
+    ],
+    [
+     "17:00",
+     169234.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.6903
+     5.6909
     ],
     [
-     "17:08",
-     5.6901
+     "17:10",
+     5.6879
+    ],
+    [
+     "17:15",
+     5.6829
+    ],
+    [
+     "17:20",
+     5.6849
+    ],
+    [
+     "17:25",
+     5.6852
+    ],
+    [
+     "17:30",
+     5.6897
+    ],
+    [
+     "17:35",
+     5.6913
+    ],
+    [
+     "17:38",
+     5.6906
     ]
    ]
   },
@@ -1296,7 +1328,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.11
+    "dolar30": -0.09
+   },
+   {
+    "hora": "16:45",
+    "titulo": "Cobrança de IOF sobre títulos isentos pode encarecer crédito, mas reduzir competição com o Tesouro",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/cobranca-de-iof-sobre-titulos-isentos-pode-encarecer-credito-para-empresas-dizem-analistas.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.17
    },
    {
     "hora": "16:47",
@@ -1306,6 +1351,47 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.25
+   },
+   {
+    "hora": "17:04",
+    "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "17:15",
+    "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2061,6 +2147,17 @@
    "tickers": []
   },
   {
+   "titulo": "Cobrança de IOF sobre títulos isentos pode encarecer crédito, mas reduzir competição com o Tesouro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/cobranca-de-iof-sobre-titulos-isentos-pode-encarecer-credito-para-empresas-dizem-analistas.shtml",
+   "publicado": "2026-12-07T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/investingclub/2026/12/07/lilly-makes-case-for-growth-beyond-obesity-as-cyclical-fears-hit-ai-stocks.html",
@@ -2068,6 +2165,41 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
+   "publicado": "2026-12-07T17:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+   "publicado": "2026-12-07T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+   "publicado": "2026-12-07T17:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   }
@@ -2099,7 +2231,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:08-03:00",
+ "atualizado_em": "2026-12-07T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2108,9 +2240,34 @@
   "CNN Brasil",
   "Estadão",
   "Exame",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+   "publicado": "2026-12-07T17:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal: Congresso não deve aceitar corte de 30% em emendas, diz relator do Orçamento",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-congresso-nao-deve-aceitar-corte-de-30-em-emendas-diz-relator-do-orcamento/",
+   "publicado": "2026-12-07T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Bitcoin volatility surpasses FTX collapse turmoil",
    "fonte": "CNBC",
@@ -2131,6 +2288,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Cobrança de IOF sobre títulos isentos pode encarecer crédito, mas reduzir competição com o Tesouro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/cobranca-de-iof-sobre-titulos-isentos-pode-encarecer-credito-para-empresas-dizem-analistas.shtml",
+   "publicado": "2026-12-07T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -2166,18 +2334,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa bate mínima e cai quase 1% após governo apresentar novo pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T16:28-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
    ],
    "tickers": []
   },
@@ -2239,19 +2395,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Plataforma gigante chega ao pré-sal, e Petrobras quer ampliar produção",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-gigante-chega-ao-pre-sal-e-petrobras-quer-ampliar-producao",
-   "publicado": "2026-12-07T14:18-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
