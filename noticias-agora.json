@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T09:58-03:00",
+  "atualizado_em": "2026-12-07T10:00-03:00",
   "dolar": {
    "anterior": 5.7034,
    "pontos": [
@@ -51,11 +51,11 @@
     ],
     [
      "09:55",
-     5.6872
+     5.6835
     ],
     [
-     "09:58",
-     5.6827
+     "10:00",
+     5.6811
     ]
    ]
   },
@@ -124,7 +124,7 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.32
+    "dolar30": -0.39
    },
    {
     "hora": "09:33",
@@ -136,7 +136,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.31
+    "dolar30": -0.34
    },
    {
     "hora": "09:50",
@@ -540,7 +540,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T09:58-03:00",
+ "atualizado_em": "2026-12-07T10:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -549,9 +549,7 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -559,29 +557,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-perto-da-estabilidade-com-investidores-a-espera-de-pec-do-ajuste-fiscal.shtml",
    "publicado": "2026-12-07T09:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar inicia sessão perto da estabilidade apesar de moeda americana fraca no exterior",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSmt6MnVrSmNVX0NxZ0hxVkRrOVB0d2plMmV2ZzBlRGQtZ3YyMk1OUU4xblFHc0V4aXhfcGIweU53bmMtT212cHlvREF3Tm43SC1WeEhFY215a1BIclRnV1lWbVUtQlkyb1Z0ZFkzZExESUpiUzEtS21jV29IUzhkM0g0SXgyWF96b21PbjdOc3RCbFNqNnliZ2ZnVzBpaEtvVWJCUFJDYTFpTDZSMFkwQmtaYkFiWlk2NzFNdkZBanpkT1RJYlJ2d0tFdTVPT19WUVNZVTVNNW1vQ0XSAeoBQVVfeXFMTURDeFV0cVQxZzB0d25kSHJseHUzQm9VUm5sZjIxOFI5aV82UWxnQVNJdnVvTG5pSVlWTTRLZTZ6UV94eExaRFF0ajJlUGd4S2Y2S1FfdUhQMDRxRFM0VkpQVmJaSG1POUszVXJzbUVKQTVtNXFTQmxmaWNFTVNIZERzTUM5QnFDZHEzVGV4T1dsVktuV01jaEwtbjU4Z0ZiRnJaWlFybDN3WUd1bmg5QUt6OEFpR2pMT0ZNcjNub1VGYTRzZkd3enlaQ0xWMS1mOHVOVUpndEtCQzYyc29IUzZqdFR1S1ZsQ3VB?oc=5",
-   "publicado": "2026-12-07T09:33-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Boletim Focus: mercado piora previsão de inflação às vésperas da última decisão do Copom do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRDNJYVQyOHhQc2N5OWYxel96TjFyUW5FX1JiUm91S2lTN1RqWkpHMS1ySFVvcHMySnJQQ0NIaXBtOVR1VGVTSUR5a0RQMG12ZFJBeUNuTjFlVlZGVlJELWJHaEtGQ1dQeDM0MWZWQjVwNTRJMVFyRUYzN0FBY2J1ZWxrb1M0SGZnQlVNaXQ0RG0wRVRMc0VwMjVEMElTaVB3UXUwMzdHRHFiT1dXM0RPY1Vodjd5MmtKS0gtRFY4M1p4X3pJajQ3a1NvcEw0X0V3dVVTV1p4R2JSODNPRjVBcFFZa2w3YlRE0gHuAUFVX3lxTE9IMWNkbnNRdmdVTXJ2aEdvYjBTLWhscmJIVndNRDM4c3JNOWU0REJDWkp4X0hqd1VNblhURUZNTVEzMlUtVTktNVFTelkzZ0ZGbFUzVXJpZzVURjJqSzUybE40WWh5My14UUNoazJiNGl2ZVd6bS16YzFVVGdYRThwUEt2VjhVZDYycThHb3BZRzZtaWo2YlVxZHh0QW9sdU9waG95TW9WbU9VU01adDg3OVAzMnpITU9qMy1leGdTV0ZIZ2hUaEZUcVUtT1BiUXJFaVE3bTJNelRTY29UUVlveVVLR2o3NFVlcllyeEE?oc=5",
-   "publicado": "2026-12-07T09:22-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -615,72 +590,12 @@
    ]
   },
   {
-   "titulo": "Ibovespa Futuro cai com expectativa por anúncio de medidas de ajuste fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNERwR2ZMRFNITW51WXNuR2lMRUdKd2t3b0ZaRmMxOWFZSVdocEJYUnpkOU9lU0NPc1g5clpSUEc2dUlRbjlIdmlxYmFoQWhOQmJMZ0lyb1hWUTFjcmtweEJ4bFA4UVdrUDdnVzhKbk9wV3Y4NXJULWpXZVJNcExPb0dGcXFfcHRxWGloWDgwVjhsQzhUNTBuc0VYNTFGSkp5WG0wUWVUMmd0SW5adEY5NHo3VWjSAboBQVVfeXFMTktjeEhxZ3pJZ2JwdVB3NjVZYXBwdWpqLUx1S19XYkhvRjdxVVFRMFZjMG5wZ19PTlJTRUg2ZkgxbjVwZ1hhdzc2ZGhUTDNBUk8tajBzWXo2azVobGdWSG1rbW45T0RfUWVDSmtldG96c18zX2NkbXFnLTdjR1NrR0JHc2dYZm0wN1A4dWxnMXloa2p6MHE3bXIzM0hYb2lYd3YtajNVRGNfZDg1UDU4VVN1LVViQ0JybFlB?oc=5",
-   "publicado": "2026-12-07T09:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas aumentam previsão da inflação neste ano e reduzem a do PIB em 2027",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-aumentam-previsao-da-inflacao-neste-ano-e-reduzem-a-do-pib-em-2027.shtml",
    "publicado": "2026-12-07T08:52-03:00",
    "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa entra na semana da Superquarta com uma conta fiscal que ainda preocupa o mercado",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T08:36-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Focus: mercado mantém Selic em 13,75% e eleva projeções de inflação para 2026",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbmlYb1NzQkYtRTFPZVlpUWNReTJZV0MwQzd6dlVBVnBpZU9xRkhVZmVUQmpLOW91M1NJYnhTSlhveTJXZ0JIbUJmTEpveVBSQ2FXVy1IcTV5SWpWdG5jdUdCM0xQdHRiTHNoV2o5bHRtZzVZQk5FMGh4NHVGLU1STUZnWE91Q3F6Si05X1NtYnjSAZYBQVVfeXFMTkZXNXFDQTB4ODhtZXphQnNhYzJtS3p2aXUwUU5WUVJqNW9hVWFlRkhvWVQ4RU1Jb3UtZEwxU2dHdHBGVDdvbFM3RHZEZHFpcjJLeVNKbGZZdkVQeVdfMU1nQnFyY0lxVXpfWUxFU1pzcmt4b1plZUprN0EtZFNUanRDT0dqMTBYcHRlY3ExM19DLUJkUi1R?oc=5",
-   "publicado": "2026-12-07T08:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump volta a atacar Fed e pede ‘corte gigantesco’ às vésperas de decisão sobre juros",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdTlUU05vUmZOYWlyN2htR0xQTEF5Z3M3SkJoV0NvU0wyWGtpVUFKcW83aG5lMlZRSnNmVFc0TTlmZTMyVXFOdTZOVXBqdTFyWWJwQjI1TXFkalI1eXljX3hGaWlxZEVvMVdsRmtycExBRzFKMG5seHk0OW9yOXJlYUItcFJBT2RJYmFndzZIa05pNFdrbGV0Rm91azhPS1diMllld3prS2VQM2h5aW1kaUVZc0U?oc=5",
-   "publicado": "2026-12-07T08:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa divide atenções com Focus e segunda etapa do pacote fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
-   "publicado": "2026-12-07T08:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
