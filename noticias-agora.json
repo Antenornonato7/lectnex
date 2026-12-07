@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:10-03:00",
+  "atualizado_em": "2026-12-07T13:13-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -147,7 +147,11 @@
     ],
     [
      "12:55",
-     170879.0
+     170835.0
+    ],
+    [
+     "12:58",
+     170815.0
     ]
    ]
   },
@@ -356,7 +360,11 @@
     ],
     [
      "13:10",
-     5.6512
+     5.6498
+    ],
+    [
+     "13:13",
+     5.6509
     ]
    ]
   },
@@ -1351,7 +1359,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:10-03:00",
+ "atualizado_em": "2026-12-07T13:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1366,6 +1374,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+   "publicado": "2026-12-07T13:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
    "fonte": "Exame",
@@ -1497,19 +1517,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
-   "publicado": "2026-12-07T11:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
   },
   {
    "titulo": "Ibovespa passa a subir e dólar amplia baixa com expectativa de limite de 1,5% de gastos na PEC de ajuste fiscal",
