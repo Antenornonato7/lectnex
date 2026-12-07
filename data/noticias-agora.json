@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:08-03:00",
+  "atualizado_em": "2026-12-07T13:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     170715.0
+     170856.0
     ],
     [
-     "12:53",
-     170847.0
+     "12:55",
+     170770.0
+    ],
+    [
+     "13:00",
+     170865.0
+    ],
+    [
+     "13:05",
+     170731.0
+    ],
+    [
+     "13:10",
+     170714.0
+    ],
+    [
+     "13:15",
+     170841.0
+    ],
+    [
+     "13:20",
+     170763.0
+    ],
+    [
+     "13:23",
+     170696.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.6468
+     5.6498
     ],
     [
-     "13:08",
-     5.6493
+     "13:10",
+     5.6551
+    ],
+    [
+     "13:15",
+     5.6508
+    ],
+    [
+     "13:20",
+     5.6539
+    ],
+    [
+     "13:25",
+     5.6577
+    ],
+    [
+     "13:30",
+     5.6574
+    ],
+    [
+     "13:35",
+     5.6588
+    ],
+    [
+     "13:38",
+     5.6613
     ]
    ]
   },
@@ -720,6 +768,35 @@
     "dolar30": 0.03
    },
    {
+    "hora": "12:20",
+    "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSUF0R0hwX3B0WEFjbWdJdUt3ZXNfd2k0SExWaTJxYjE4QWVJT2tUSmNuMU0tY3VHeXpfNGliTm91US1DajZXSXlIdmNXS1o3SDBxb3RLaWdDMkw5Qm9RYlBsc2FqR0UyTjh3Ujhwd1JxNDF6d3h4QU5BemRUWTg4M2dKbklnRUFCX1ZhSHp0QWNVaEpCa2VVbHg3WjFzVzRJRDV0RXFYdjc0a3VjQVpveEE4cTlTYS1IcHhWUXJSc2M4R0kzSjBqcUM2UWxWSlFVV2k3OHZPaWI3Y2gteVZKa3pPNlBRVEoybmMwOUlB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBSE3",
+     "WEGE3"
+    ],
+    "ibov30": -0.24,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "12:31",
+    "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.24,
+    "dolar30": 0.04
+   },
+   {
     "hora": "12:34",
     "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
     "fonte": "InfoMoney",
@@ -730,8 +807,35 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.24,
     "dolar30": 0.04
+   },
+   {
+    "hora": "13:23",
+    "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:25",
+    "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1312,6 +1416,31 @@
    "tickers": []
   },
   {
+   "titulo": "Carteira que rendeu o dobro do Ibovespa em novembro tira WEG e BB Seguridade; quais ações entram?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSUF0R0hwX3B0WEFjbWdJdUt3ZXNfd2k0SExWaTJxYjE4QWVJT2tUSmNuMU0tY3VHeXpfNGliTm91US1DajZXSXlIdmNXS1o3SDBxb3RLaWdDMkw5Qm9RYlBsc2FqR0UyTjh3Ujhwd1JxNDF6d3h4QU5BemRUWTg4M2dKbklnRUFCX1ZhSHp0QWNVaEpCa2VVbHg3WjFzVzRJRDV0RXFYdjc0a3VjQVpveEE4cTlTYS1IcHhWUXJSc2M4R0kzSjBqcUM2UWxWSlFVV2k3OHZPaWI3Y2gteVZKa3pPNlBRVEoybmMwOUlB?oc=5",
+   "publicado": "2026-12-07T12:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBSE3",
+    "WEGE3"
+   ]
+  },
+  {
+   "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
+   "publicado": "2026-12-07T12:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUy1lcEhTVS00YTEtTWVuemk2VllQTzItUnllTEFNSjVIeWd3S0NKbWNNc0x2SUdweW5RdXc5X1QyYl9oeXJ5ejVkcHM0Z1NYcUxqek91cTYzTW83UEFhWk84Yk4xRG54TFB5eGlkUjBKcDdTUFFHTFdUSTNSdW9qTE1USmRkcTF3Y2Zz0gGQAUFVX3lxTE1NTWJvVGxkSi10LXpVTHZBeXpfVmxXYVE0M24zYnRwY3Fwd1BlcGdERTRTcjQ2RUJsZ2pUbnVJQkY5Y1laVDRmSTBRN05uRXdCQ3Q4U3VHYW5Dd3ZjMFpia3RBSDZKQWZrYzFuR1o5c28zNUFaQnhCZDJuUVRrSVFNYTBWZy1TWE5Gd2VJR0EwZg?oc=5",
@@ -1319,6 +1448,29 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publicado": "2026-12-07T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
+   "publicado": "2026-12-07T13:25-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1351,7 +1503,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:08-03:00",
+ "atualizado_em": "2026-12-07T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1366,6 +1518,53 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
+   "publicado": "2026-12-07T13:36-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
+   "publicado": "2026-12-07T13:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publicado": "2026-12-07T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+   "publicado": "2026-12-07T13:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
    "fonte": "Exame",
@@ -1387,6 +1586,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas dos DIs têm quedas firmes com noticiário sobre pacote fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcDZpZm5NZkZUVWFNLVlXWHNfQi12NGNHTWd2Z1FCOF9OREx1S2s2dklmVl9ZYTlVVy00eEpYYk5lMkJuV0w0ZkJQUlNiY2dmeXMtdVYyZ3ZGVktXbXJKcUdNVDIwSTdrckdMNXVONmhPMUVyLTBpQjVid3lXbEtkSGw5aUNBQUxzV2s3MkVTdUhxZlA4d2NsWDJiRFRrSXlqRGl0eTZoc0NaUmNSM1HSAa4BQVVfeXFMTnA2aWZuTWZGVFVhTS1ZV1hzX0ItdjRjR01ndmdRQjhfTkRMdUtrNnZJZlZfWWE5VVctNHhKWGJOZTJCbldMNGZCUFJTYmNnZnlzLXVWMmd2RlZLV21ySnFHTVQyMEk3a3JHTDV1TjZoTzFFci0waUI1Ynd5V2xLZEhsOWlDQUFMc1drNzJFU3VIcWZQOHdjbFgyYkRUa0l5akRpdHk2aHNDWlJjUjNR?oc=5",
+   "publicado": "2026-12-07T12:31-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1475,71 +1685,10 @@
    "tickers": []
   },
   {
-   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
-   "publicado": "2026-12-07T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-duas-altas-consecutivas-de-juros-pelo-fed.shtml",
    "publicado": "2026-12-07T11:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
-   "publicado": "2026-12-07T11:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
-  },
-  {
-   "titulo": "Ibovespa passa a subir e dólar amplia baixa com expectativa de limite de 1,5% de gastos na PEC de ajuste fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOLTNpYTFnbzdwNlMxMmVpZHFBd2gtNHhPbFQzRUFzTFJJbk5mVWpqSWExSUhsdEdSNkpfQ0dsQkhndlpsOW15cmJHUGFJR2dfVjhOTmx2WFBCb3ZKblNaYUlmeDBVRFd1MVd1eXhXeU1LZmlzb0szeHdCZ3NvMlpjOXZiQlpubUJISjVmWWV0VmRvZWdkNUhzZEFFZEtiNjh0X1J3cWx6ZE5GSy1MRThLNmlHRlptVEY1QkJlZm5MbFF5VlNGUzczckNBc1BtZzVPUm12SGdoVnBiWHBObzE1dFA1ZkgtVTJJTk9yNnVDcGxHcDBQcHNMU3hmVTdkcHBKeVN4RNIBkwJBVV95cUxPQlJlVFdCUHYxN0JFNC1TMkNsMlRELXMyT2ppeUZBTVdGXzBZUjRFRzljV3FsOE9RV0V2b2JGOGZRRjI3VC04WUZMZ1hvT3pxRVNGUjR4WXFBZ0ZONGIwTEdNRWw0RFhZdmNVSGo5QmlTMHFQT0pOa0dvaDNJOEdvUFpDbW05YmZDc2xYbnhfVDlySTN5SzJmaTRqUk9MLWZFelFYdmQ5d1N1Qk1RNEdHQ0Z6TWdqMDlYbU1RWllhUFdzclNXWll6NXlJZjRUMndiaTFPeU9abHBfX21lUlR1QW5fSkt1VXB0czgtSXVwMkROdzYyNGJCY1pwbC1zX1B6bUZfaGp1UkNiSzFzaGdyZUxpSQ?oc=5",
-   "publicado": "2026-12-07T11:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro Direto suspende negociações com taxas em alta à espera do novo ajuste fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
-   "publicado": "2026-12-07T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
-   "publicado": "2026-12-07T11:14-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
