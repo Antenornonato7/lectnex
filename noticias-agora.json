@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:18-03:00",
+  "atualizado_em": "2026-12-07T17:20-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     169074.0
+     168972.0
     ]
    ]
   },
@@ -748,11 +748,11 @@
     ],
     [
      "17:15",
-     5.6864
+     5.6829
     ],
     [
-     "17:18",
-     5.6839
+     "17:20",
+     5.6827
     ]
    ]
   },
@@ -1325,7 +1325,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.19
+    "dolar30": -0.25
    },
    {
     "hora": "17:04",
@@ -1335,6 +1335,20 @@
     "impacto": "alto",
     "ativos": [
      "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:15",
+    "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -2112,6 +2126,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+   "publicado": "2026-12-07T17:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2141,7 +2167,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:18-03:00",
+ "atualizado_em": "2026-12-07T17:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2154,13 +2180,13 @@
  ],
  "noticias": [
   {
-   "titulo": "Ibovespa vai do céu ao inferno e cai 1% com novo pacote fiscal",
+   "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
    "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xNVJ2eTVRWDBMUU5ZUEozVnhOUDZ6am9ieEdPTXZJR0dQTU40b29aMTdMTHRBOU5nTUs4WVBMbTdWaEtQaF9ydXJvbmFhV0J6NmgycUN2NTh6ZzRoZU44eGNVV1ZhTGRZLTFMN25B?oc=5",
-   "publicado": "2026-12-07T17:04-03:00",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
+   "publicado": "2026-12-07T17:15-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
