@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T13:38-03:00",
+  "atualizado_em": "2026-12-07T14:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     170763.0
+     170720.0
     ],
     [
-     "13:23",
-     170696.0
+     "13:25",
+     170626.0
+    ],
+    [
+     "13:30",
+     170505.0
+    ],
+    [
+     "13:35",
+     170252.0
+    ],
+    [
+     "13:40",
+     170309.0
+    ],
+    [
+     "13:45",
+     170277.0
+    ],
+    [
+     "13:50",
+     170350.0
+    ],
+    [
+     "13:53",
+     170377.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6588
+     5.6651
     ],
     [
-     "13:38",
-     5.6613
+     "13:40",
+     5.6616
+    ],
+    [
+     "13:45",
+     5.6626
+    ],
+    [
+     "13:50",
+     5.6603
+    ],
+    [
+     "13:55",
+     5.6572
+    ],
+    [
+     "14:00",
+     5.6562
+    ],
+    [
+     "14:05",
+     5.6522
+    ],
+    [
+     "14:08",
+     5.6528
     ]
    ]
   },
@@ -821,8 +869,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.22,
+    "dolar30": 0.11
    },
    {
     "hora": "13:25",
@@ -834,8 +882,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.16,
+    "dolar30": 0.05
    }
   ]
  },
@@ -1503,13 +1551,12 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T13:38-03:00",
+ "atualizado_em": "2026-12-07T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1518,6 +1565,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Warren Buffett destinou bilhões a grupos de esquerda e movimentos anticapitalistas, diz jornal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/warren-buffett-destinou-bilhoes-a-grupos-de-esquerda-e-movimentos-anticapitalistas-diz-jornal.shtml",
+   "publicado": "2026-12-07T14:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T13:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
    "fonte": "CNBC",
@@ -1531,7 +1603,7 @@
    "tickers": []
   },
   {
-   "titulo": "Novo pacote fiscal do governo prevê aumento da CSLL dos bancos e criação de Cide para bigs techs",
+   "titulo": "Novo pacote fiscal prevê aumento de tributação de bancos e criação de contribuição para big techs",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
    "publicado": "2026-12-07T13:25-03:00",
@@ -1566,14 +1638,12 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "titulo": "Taxas do Tesouro passam a cair forte em meio ao noticiário sobre fiscal e Fazenda",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
    "publicado": "2026-12-07T12:43-03:00",
-   "impacto": "alto",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1638,49 +1708,14 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
-   "publicado": "2026-12-07T11:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje recua 1% com mercado à espera de nova proposta fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLVpoOERTdGdRTVV0Q3F6dUpiNmhZeE9ZUVZuZWNUd2lheERUSEE0RVVoSVVScEl0V0pLaGhRcHR2LXE0M3N3OGZqazFEcVpIdXZBMzRVVzZyWnJseERjOHd3OHJYM2dfTXFhOHJoc1ZLMjMwc1VvemRqLS1nd3NNZmlOXzBaYzkyN0tPYXpNd0NHVEZPa1A2Y1lCMEhiQdIBowFBVV95cUxOdzRPa2Nsb3l3WTdQUzV4N2ZONF9sQ1ZIdUFZVGZUNnRMQmltaHFvMlVUUTZnZkRHZjN6cDM0TGpFdzRlQnNOSXd4VmRUVVpnZ1dzdXZrZzh0XzF5MUh2blBFdEt4a2ZtN25yd2RpQVA2a2NaQnVmT21LNHprMVJISjM2Y2w1WEFtV2lsRmNmU0ZRaVhuYUlhS1oycEhZeDBUNm1v?oc=5",
-   "publicado": "2026-12-07T11:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
-   "publicado": "2026-12-07T11:45-03:00",
-   "impacto": "alto",
+   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
+   "publicado": "2026-12-07T11:34-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas dos DIs têm poucas oscilações enquanto mercado aguarda pacote fiscal",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX0RmN0p5Sk5ncEpXRmkzeWtBLWwweFdpS3Q5UVYwTzdyQlRpNkEzMGVSVVllUTBMX040OFBDQksyZG96MUNJSDBwN3FpeVZaQlFOaHZINm1BeDBOM3VSTFY0dWk1LU9TZ1otN1JGcE1MNV9MeWZmLUdwb0J3MnBWcG8tOUwxblYyMlB5bDBjR2NMWUo3U0RhN1RiZ2NtZWQ1S0MteUM4dU5iR3BhaUVIRVhhMVBCUzRJbDRLNk9LYXFnZDRtc3c?oc=5",
-   "publicado": "2026-12-07T11:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
@@ -1697,14 +1732,14 @@
    "tickers": []
   },
   {
-   "titulo": "Governo quer limitar alta real do gasto a até 1,5% com PEC e projeto do ajuste fiscal; veja medidas",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
-   "publicado": "2026-12-07T10:51-03:00",
-   "impacto": "alto",
+   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
+   "publicado": "2026-12-07T11:10-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   }
