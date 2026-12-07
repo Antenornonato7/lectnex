@@ -65,7 +65,7 @@ def seguidores():
 
 
 FALHA = ('failure', 'timed_out', 'startup_failure')
-NOMES = {'pages build and deployment': 'publicação do site'}
+NOMES = {'pages build and deployment': 'publicação do site', 'Publicar site': 'publicação do site'}
 
 
 def robos():

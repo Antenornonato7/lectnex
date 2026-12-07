@@ -1,0 +1,133 @@
+name: Publicar site
+
+# Publica o site no GitHub Pages SÓ depois dos testes passarem.
+# - Mudança de código (push de pessoa ou do Claude): roda os testes; se algum falhar, NÃO publica e a versão anterior continua no ar.
+# - Robôs de dados (commits com o token do próprio Actions não disparam "push"): publica quando o robô termina, sem a bateria de testes
+#   (eles só gravam arquivos de dados), e só se o último commit da main mexeu apenas em data/ ou em arquivos gerados.
+# Para funcionar, o Pages precisa estar em Settings → Pages → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    branches: [main]
+    types: [completed]
+    workflows:
+      - Antes do dado
+      - Arquivo da Leitura
+      - Calibrar sinais
+      - Coletor CVM
+      - Compilar CSS
+      - Cotações B3
+      - Curva de juros
+      - Fechamento
+      - Fundamentos (CVM)
+      - Índices mensais
+      - Insiders da CVM
+      - Monitor do site
+      - Newsletter
+      - Notícias agora
+      - PRO · biblioteca de login
+      - PRO · Tesouro e previdência
+      - Reação aos dados
+      - Reação histórica (1 hora)
+      - Rendimentos dos FIIs
+      - Repor dias
+      - Semana
+      - Simulador historico
+      - Sinais da manhã
+      - Telegram
+      - Termômetro da bolsa
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# uma publicação por vez; a mais nova pendente substitui as anteriores (não cancela a que está no ar)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      precisa: ${{ steps.tipo.outputs.precisa }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - name: Ver o que mudou
+        id: tipo
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          # robôs e publicação manual: testes completos só se algum commit recente não-robô ainda não foi testado aqui
+          if [ "$EVENTO" = "push" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
+            ARQ=$(git diff --name-only "$ANTES" HEAD)
+          else
+            ARQ=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "*")
+          fi
+          echo "$ARQ" | head -40
+          # só dados/gerados: data/, ig/, status, CSS compilado, ícones, arquivo da leitura e semana gerados
+          if [ -n "$ARQ" ] && ! echo "$ARQ" | grep -vqE '^(data/|ig/|assets/tailwind\.css$|assets/icons/|leitura/[0-9]|semana/[0-9]|sitemap\.xml$|feed\.xml$)'; then
+            echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Só dados: publica sem a bateria de testes."
+          else
+            echo "precisa=sim" >> "$GITHUB_OUTPUT"; echo "Mudou código: roda os testes antes de publicar."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.tipo.outputs.precisa == 'sim'
+        with:
+          node-version: 22
+      - name: Instalar Chromium
+        if: steps.tipo.outputs.precisa == 'sim'
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Testes (site inteiro + PRO)
+        if: steps.tipo.outputs.precisa == 'sim'
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/smoke.cjs http://localhost:8766
+          node tests/pro/gravacao.cjs http://localhost:8766
+          node tests/pro/calc.test.cjs
+          node tests/pro/rf.test.cjs
+      - name: Avisar no Telegram se a publicação foi barrada
+        if: failure()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
+          case "$CHAT" in @*) exit 0;; esac
+          TXT=$(printf '🛑 Publicação barrada: um teste falhou, então o site NÃO foi atualizado (a versão anterior continua no ar).\nÚltima mudança: %s\n\nDetalhes: %s' "$(git log -1 --format=%s | head -c 140)" "$LINK")
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TXT" --data "disable_web_page_preview=true"
+
+  publicar:
+    needs: testar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      # mesmo processamento do Pages "pela branch" (Jekyll), para o site sair idêntico ao de hoje
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
