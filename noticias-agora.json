@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T12:03-03:00",
+  "atualizado_em": "2026-12-07T12:06-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -91,11 +91,15 @@
     ],
     [
      "11:45",
-     171323.0
+     171325.0
     ],
     [
-     "11:48",
-     171246.0
+     "11:50",
+     171258.0
+    ],
+    [
+     "11:51",
+     171388.0
     ]
    ]
   },
@@ -248,11 +252,15 @@
     ],
     [
      "12:00",
-     5.6442
+     5.6439
     ],
     [
-     "12:03",
-     5.6445
+     "12:05",
+     5.6414
+    ],
+    [
+     "12:06",
+     5.6412
     ]
    ]
   },
@@ -486,7 +494,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.15,
+    "ibov30": -0.14,
     "dolar30": 0.03
    },
    {
@@ -501,7 +509,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.15,
     "dolar30": 0.04
    },
    {
@@ -1121,13 +1129,12 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T12:03-03:00",
+ "atualizado_em": "2026-12-07T12:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1234,6 +1241,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T10:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Governo quer limitar alta real do gasto a até 1,5% com PEC e projeto do ajuste fiscal; veja medidas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
@@ -1289,17 +1309,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
-   "publicado": "2026-12-07T10:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
