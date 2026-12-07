@@ -3,7 +3,7 @@ name: Publicar site
 # Publica o site no GitHub Pages SÓ depois dos testes passarem.
 # - Mudança de código (push de pessoa ou do Claude): roda os testes; se algum falhar, NÃO publica e a versão anterior continua no ar.
 # - Robôs de dados (commits com o token do próprio Actions não disparam "push"): o Relógio chama esta publicação a cada 10 min;
-#   ela publica sem a bateria de testes SÓ se, desde a última publicação, a main mudou apenas em data/ ou em arquivos gerados.
+#   ela publica sem a bateria de testes SÓ se, desde a última publicação, nada de CÓDIGO mudou (ver a lista CODIGO abaixo).
 #   Se houver código ainda não publicado (barrado por teste ou com teste em andamento), espera: quem publica código é o "push".
 # Para funcionar, o Pages precisa estar em Settings → Pages → Source: "GitHub Actions".
 
@@ -51,7 +51,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          SO_DADOS='^(data/|ig/|assets/tailwind\.css$|assets/icons/|leitura/[0-9]|semana/[0-9]|sitemap\.xml$|feed\.xml$)'
+          # CÓDIGO = o que pessoas/Claude escrevem e precisa de teste. Todo o resto (data/, páginas geradas por robôs em acoes/, dados/,
+          # insiders/, juros/, manchetes/, glossario/, leitura/, semana/, imagens em assets/og/ etc.) é dado e publica direto.
+          CODIGO='^(\.github/|pro/|tests/|scripts/|coletor/|supabase/|[^/]+\.html$|sw\.js$|manifest\.webmanifest$|tailwind\.config\.js$|_config\.yml$|assets/[^/]+\.(js|css)$)'
+          eh_codigo() { echo "$1" | grep -vE '^assets/tailwind\.css$' | grep -qE "$CODIGO"; }
           HEAD=$(git rev-parse HEAD); echo "sha=$HEAD" >> "$GITHUB_OUTPUT"
           if [ "$EVENTO" = "push" ]; then
             if [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then ARQ=$(git diff --name-only "$ANTES" HEAD); else ARQ="*"; fi
@@ -66,14 +69,14 @@ jobs:
             echo "Última publicação: ${ULT:-desconhecida} · main: $HEAD"
             if [ "$ULT" = "$HEAD" ] && [ "$FORCAR" != "true" ]; then echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo."; exit 0; fi
             if [ -n "$ULT" ] && git cat-file -e "$ULT" 2>/dev/null; then ARQ=$(git diff --name-only "$ULT" HEAD); else ARQ="*"; fi
-            if [ "$FORCAR" != "true" ] && echo "$ARQ" | grep -vqE "$SO_DADOS"; then
+            if [ "$FORCAR" != "true" ] && { [ "$ARQ" = "*" ] || eh_codigo "$ARQ"; }; then
               echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"
               echo "Há código ainda não publicado (o push dele testa e publica, ou foi barrado). Robôs esperam."; exit 0
             fi
             echo "publicar=sim" >> "$GITHUB_OUTPUT"
           fi
           echo "$ARQ" | head -40
-          if [ -n "$ARQ" ] && [ "$ARQ" != "*" ] && ! echo "$ARQ" | grep -vqE "$SO_DADOS"; then
+          if [ -n "$ARQ" ] && [ "$ARQ" != "*" ] && ! eh_codigo "$ARQ"; then
             echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Só dados: publica sem a bateria de testes."
           else
             echo "precisa=sim" >> "$GITHUB_OUTPUT"; echo "Mudou código: roda os testes antes de publicar."
