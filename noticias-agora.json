@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:15-03:00",
+  "atualizado_em": "2026-12-07T17:18-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168929.0
+     169074.0
     ]
    ]
   },
@@ -748,7 +748,11 @@
     ],
     [
      "17:15",
-     5.6914
+     5.6864
+    ],
+    [
+     "17:18",
+     5.6839
     ]
    ]
   },
@@ -1321,7 +1325,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.11
+    "dolar30": -0.19
    },
    {
     "hora": "17:04",
@@ -2137,7 +2141,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:15-03:00",
+ "atualizado_em": "2026-12-07T17:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2145,7 +2149,6 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "Money Times"
  ],
@@ -2221,18 +2224,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe com pacote de Lula, mas cai no detalhamento; dólar também recua",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T16:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Não há crise fiscal estrita no Brasil, diz Felipe Salto, cotado para equipe de Trabuco na Fazenda",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/nao-ha-crise-fiscal-estrita-no-brasil-diz-felipe-salto-cotado-para-equipe-de-trabuco-na-fazenda.shtml",
@@ -2278,19 +2269,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Plataforma gigante chega ao pré-sal, e Petrobras quer ampliar produção",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-gigante-chega-ao-pre-sal-e-petrobras-quer-ampliar-producao",
-   "publicado": "2026-12-07T14:18-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
