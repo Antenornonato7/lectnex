@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T16:58-03:00",
+  "atualizado_em": "2026-12-07T17:00-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -327,11 +327,7 @@
     ],
     [
      "16:40",
-     168486.0
-    ],
-    [
-     "16:43",
-     168547.0
+     168553.0
     ]
    ]
   },
@@ -720,11 +716,11 @@
     ],
     [
      "16:55",
-     5.6958
+     5.6929
     ],
     [
-     "16:58",
-     5.6922
+     "17:00",
+     5.6889
     ]
    ]
   },
@@ -2087,7 +2083,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T16:58-03:00",
+ "atualizado_em": "2026-12-07T17:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2096,10 +2092,21 @@
   "CNN Brasil",
   "Estadão",
   "Exame",
-  "Folha",
-  "InfoMoney"
+  "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "Bitcoin volatility surpasses FTX collapse turmoil",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/bitcoin-volatility-surpasses-ftx-collapse-turmoil.html",
+   "publicado": "2026-12-07T16:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
    "fonte": "CNBC",
@@ -2218,19 +2225,6 @@
    "tickers": []
   },
   {
-   "titulo": "Banco do Brasil (BBAS3) se torna aposta controversa entre os bancões para 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTGNCbmFMT2s5NklNZDNzZ2xtT3R2b2dqY2VRSURjWE5EVXFNbDNCanBUS3ZMT0E3N005SDN3VHVna2E4Z3ZObE0taTJQUXYtRXduQXdfcnh5UkFrbHVJazByeDJuWWNYZ18wZW1lSHgxSW9GRzdQMFozamNrVFBGaEdhSTFwcWxobW1NN2FiWVhmMDRoYnExd3hqR0czZTVraWI3SHdOR0h4Nm45Q3YxY1A2U3dYZ9IBuwFBVV95cUxObi1WeEdKeHl1ZklkUk1CY0hpZDZKdUlBSUFkcXF0NG1QckJweHFCd0doZktLOEphaWVHTmplZG5vQXhJN2dwUVo0REF6dy1PSWlSQUtPa3N1LU85cGdGXzFvZkxOYmpLMDhHOGdobXRNdGNfVE5zclhUU1UtS0h0Z2ZGTFRiRWNHaW5KOGdENzV2T1ZReVRJdkotajhlZGhnVm5fd2VibEtleW5VY003emlVVGl1U3NUTTRj?oc=5",
-   "publicado": "2026-12-07T15:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
    "titulo": "Plataforma gigante chega ao pré-sal, e Petrobras quer ampliar produção",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-gigante-chega-ao-pre-sal-e-petrobras-quer-ampliar-producao",
@@ -2242,18 +2236,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Warren Buffett destinou bilhões a grupos de esquerda e movimentos anticapitalistas, diz jornal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/warren-buffett-destinou-bilhoes-a-grupos-de-esquerda-e-movimentos-anticapitalistas-diz-jornal.shtml",
-   "publicado": "2026-12-07T14:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
