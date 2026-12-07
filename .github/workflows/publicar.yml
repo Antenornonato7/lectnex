@@ -2,48 +2,27 @@ name: Publicar site
 
 # Publica o site no GitHub Pages SÓ depois dos testes passarem.
 # - Mudança de código (push de pessoa ou do Claude): roda os testes; se algum falhar, NÃO publica e a versão anterior continua no ar.
-# - Robôs de dados (commits com o token do próprio Actions não disparam "push"): publica quando o robô termina, sem a bateria de testes
-#   (eles só gravam arquivos de dados), e só se o último commit da main mexeu apenas em data/ ou em arquivos gerados.
+# - Robôs de dados (commits com o token do próprio Actions não disparam "push"): o Relógio chama esta publicação a cada 10 min;
+#   ela publica sem a bateria de testes SÓ se, desde a última publicação, a main mudou apenas em data/ ou em arquivos gerados.
+#   Se houver código ainda não publicado (barrado por teste ou com teste em andamento), espera: quem publica código é o "push".
 # Para funcionar, o Pages precisa estar em Settings → Pages → Source: "GitHub Actions".
 
 on:
   push:
     branches: [main]
+  # chamado pelo Relógio a cada 10 minutos para publicar o que os robôs de dados gravaram (commits do robô não disparam "push")
   workflow_dispatch:
-  workflow_run:
-    branches: [main]
-    types: [completed]
-    workflows:
-      - Antes do dado
-      - Arquivo da Leitura
-      - Calibrar sinais
-      - Coletor CVM
-      - Compilar CSS
-      - Cotações B3
-      - Curva de juros
-      - Fechamento
-      - Fundamentos (CVM)
-      - Índices mensais
-      - Insiders da CVM
-      - Monitor do site
-      - Newsletter
-      - Notícias agora
-      - PRO · biblioteca de login
-      - PRO · Tesouro e previdência
-      - Reação aos dados
-      - Reação histórica (1 hora)
-      - Rendimentos dos FIIs
-      - Repor dias
-      - Semana
-      - Simulador historico
-      - Sinais da manhã
-      - Telegram
-      - Termômetro da bolsa
+    inputs:
+      forcar:
+        description: 'Publicar mesmo com mudança de código pendente (roda os testes antes)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: read
 
 # uma publicação por vez; a mais nova pendente substitui as anteriores (não cancela a que está no ar)
 concurrency:
@@ -56,26 +35,45 @@ jobs:
     timeout-minutes: 20
     outputs:
       precisa: ${{ steps.tipo.outputs.precisa }}
+      publicar: ${{ steps.tipo.outputs.publicar }}
+      sha: ${{ steps.tipo.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 50
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+          fetch-depth: 200
       - name: Ver o que mudou
         id: tipo
         env:
           EVENTO: ${{ github.event_name }}
           ANTES: ${{ github.event.before }}
+          FORCAR: ${{ inputs.forcar }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          # robôs e publicação manual: testes completos só se algum commit recente não-robô ainda não foi testado aqui
-          if [ "$EVENTO" = "push" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
-            ARQ=$(git diff --name-only "$ANTES" HEAD)
+          SO_DADOS='^(data/|ig/|assets/tailwind\.css$|assets/icons/|leitura/[0-9]|semana/[0-9]|sitemap\.xml$|feed\.xml$)'
+          HEAD=$(git rev-parse HEAD); echo "sha=$HEAD" >> "$GITHUB_OUTPUT"
+          if [ "$EVENTO" = "push" ]; then
+            if [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then ARQ=$(git diff --name-only "$ANTES" HEAD); else ARQ="*"; fi
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
           else
-            ARQ=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "*")
+            # último commit publicado com sucesso no Pages
+            ULT=""
+            for id in $(gh api "repos/$REPO/deployments?environment=github-pages&per_page=15" --jq '.[].id'); do
+              st=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].state' 2>/dev/null)
+              if [ "$st" = "success" ]; then ULT=$(gh api "repos/$REPO/deployments/$id" --jq .sha); break; fi
+            done
+            echo "Última publicação: ${ULT:-desconhecida} · main: $HEAD"
+            if [ "$ULT" = "$HEAD" ] && [ "$FORCAR" != "true" ]; then echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo."; exit 0; fi
+            if [ -n "$ULT" ] && git cat-file -e "$ULT" 2>/dev/null; then ARQ=$(git diff --name-only "$ULT" HEAD); else ARQ="*"; fi
+            if [ "$FORCAR" != "true" ] && echo "$ARQ" | grep -vqE "$SO_DADOS"; then
+              echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"
+              echo "Há código ainda não publicado (o push dele testa e publica, ou foi barrado). Robôs esperam."; exit 0
+            fi
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
           fi
           echo "$ARQ" | head -40
-          # só dados/gerados: data/, ig/, status, CSS compilado, ícones, arquivo da leitura e semana gerados
-          if [ -n "$ARQ" ] && ! echo "$ARQ" | grep -vqE '^(data/|ig/|assets/tailwind\.css$|assets/icons/|leitura/[0-9]|semana/[0-9]|sitemap\.xml$|feed\.xml$)'; then
+          if [ -n "$ARQ" ] && [ "$ARQ" != "*" ] && ! echo "$ARQ" | grep -vqE "$SO_DADOS"; then
             echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Só dados: publica sem a bateria de testes."
           else
             echo "precisa=sim" >> "$GITHUB_OUTPUT"; echo "Mudou código: roda os testes antes de publicar."
@@ -113,6 +111,7 @@ jobs:
 
   publicar:
     needs: testar
+    if: needs.testar.outputs.publicar == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -121,7 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.testar.outputs.sha }}
       # mesmo processamento do Pages "pela branch" (Jekyll), para o site sair idêntico ao de hoje
       - uses: actions/configure-pages@v5
       - uses: actions/jekyll-build-pages@v1
