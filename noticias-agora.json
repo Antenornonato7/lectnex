@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T10:53-03:00",
+  "atualizado_em": "2026-12-07T10:56-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -35,11 +35,15 @@
     ],
     [
      "10:35",
-     170234.0
+     170064.0
     ],
     [
-     "10:38",
-     170122.0
+     "10:40",
+     169961.0
+    ],
+    [
+     "10:41",
+     169980.0
     ]
    ]
   },
@@ -136,11 +140,15 @@
     ],
     [
      "10:50",
-     5.6986
+     5.7011
     ],
     [
-     "10:53",
-     5.6984
+     "10:55",
+     5.6989
+    ],
+    [
+     "10:56",
+     5.7011
     ]
    ]
   },
@@ -283,6 +291,19 @@
     "dolar30": -0.05
    },
    {
+    "hora": "10:08",
+    "titulo": "Mercado eleva previsão da inflação para 5,18% em 2026",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-eleva-previsao-da-inflacao-para-518-em-2026",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.15,
+    "dolar30": 0.03
+   },
+   {
     "hora": "10:12",
     "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
     "fonte": "Money Times",
@@ -293,7 +314,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.31,
+    "ibov30": -0.41,
     "dolar30": 0.12
    },
    {
@@ -304,6 +325,20 @@
     "impacto": "alto",
     "ativos": [
      "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:51",
+    "titulo": "Governo quer alta real do gasto até 1,5% ao ano com PEC e projeto do ajuste fiscal; veja medidas",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -700,6 +735,17 @@
    "tickers": []
   },
   {
+   "titulo": "Mercado eleva previsão da inflação para 5,18% em 2026",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-eleva-previsao-da-inflacao-para-518-em-2026",
+   "publicado": "2026-12-07T10:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
@@ -719,6 +765,18 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Governo quer alta real do gasto até 1,5% ao ano com PEC e projeto do ajuste fiscal; veja medidas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
+   "publicado": "2026-12-07T10:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -756,7 +814,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T10:53-03:00",
+ "atualizado_em": "2026-12-07T10:56-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -771,6 +829,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Governo quer alta real do gasto até 1,5% ao ano com PEC e projeto do ajuste fiscal; veja medidas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
+   "publicado": "2026-12-07T10:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa inicia estável à espera de segundo pacote de ajuste fiscal do governo",
    "fonte": "Valor",
@@ -823,6 +893,17 @@
    "tickers": []
   },
   {
+   "titulo": "Mercado eleva previsão da inflação para 5,18% em 2026",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-eleva-previsao-da-inflacao-para-518-em-2026",
+   "publicado": "2026-12-07T10:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
@@ -830,17 +911,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado eleva projeção para a inflação e prevê PIB menor em 2027",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027/",
-   "publicado": "2026-12-07T09:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
@@ -859,11 +929,24 @@
   {
    "titulo": "Dólar inicia sessão perto da estabilidade apesar de moeda americana fraca no exterior",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNREN4VXRxVDFnMHR3bmRIcmx4dTNCb1VSbmxmMjE4UjlpXzZRbGdBU0l2dW9MbmlJWVZNNEtlNnpRX3h4TFpEUXRqMmVQZ3hLZjZLUV91SFAwNHFEUzRWSlBWYlpIbU85SzNVcnNtRUpBNW01cVNCbGZpY0VNU0hkRHNNQzlCcUNkcTNUZXhPV2xWS25XTWNoTC1uNThnRmJGclpaUXJsM3dZR3VuaDlBS3o4QWlHakxPRk1yM25vVUZhNHNmR3d6eVpDTFYxLWY4dU5VSmd0S0JDNjJzb0hTNmp0VHVLVmxDdUHSAeoBQVVfeXFMTURDeFV0cVQxZzB0d25kSHJseHUzQm9VUm5sZjIxOFI5aV82UWxnQVNJdnVvTG5pSVlWTTRLZTZ6UV94eExaRFF0ajJlUGd4S2Y2S1FfdUhQMDRxRFM0VkpQVmJaSG1POUszVXJzbUVKQTVtNXFTQmxmaWNFTVNIZERzTUM5QnFDZHEzVGV4T1dsVktuV01jaEwtbjU4Z0ZiRnJaWlFybDN3WUd1bmg5QUt6OEFpR2pMT0ZNcjNub1VGYTRzZkd3enlaQ0xWMS1mOHVOVUpndEtCQzYyc29IUzZqdFR1S1ZsQ3VB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSmt6MnVrSmNVX0NxZ0hxVkRrOVB0d2plMmV2ZzBlRGQtZ3YyMk1OUU4xblFHc0V4aXhfcGIweU53bmMtT212cHlvREF3Tm43SC1WeEhFY215a1BIclRnV1lWbVUtQlkyb1Z0ZFkzZExESUpiUzEtS21jV29IUzhkM0g0SXgyWF96b21PbjdOc3RCbFNqNnliZ2ZnVzBpaEtvVWJCUFJDYTFpTDZSMFkwQmtaYkFiWlk2NzFNdkZBanpkT1RJYlJ2d0tFdTVPT19WUVNZVTVNNW1vQ0XSAeoBQVVfeXFMTURDeFV0cVQxZzB0d25kSHJseHUzQm9VUm5sZjIxOFI5aV82UWxnQVNJdnVvTG5pSVlWTTRLZTZ6UV94eExaRFF0ajJlUGd4S2Y2S1FfdUhQMDRxRFM0VkpQVmJaSG1POUszVXJzbUVKQTVtNXFTQmxmaWNFTVNIZERzTUM5QnFDZHEzVGV4T1dsVktuV01jaEwtbjU4Z0ZiRnJaWlFybDN3WUd1bmg5QUt6OEFpR2pMT0ZNcjNub1VGYTRzZkd3enlaQ0xWMS1mOHVOVUpndEtCQzYyc29IUzZqdFR1S1ZsQ3VB?oc=5",
    "publicado": "2026-12-07T09:33-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa entra na semana da Superquarta em meio à preocupação fiscal; dólar tem leve baixa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T09:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
