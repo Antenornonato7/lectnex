@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T16:42-03:00",
+  "atualizado_em": "2026-12-07T16:50-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -315,11 +315,15 @@
     ],
     [
      "16:25",
-     169028.0
+     169015.0
     ],
     [
-     "16:27",
-     169003.0
+     "16:30",
+     168911.0
+    ],
+    [
+     "16:35",
+     168918.0
     ]
    ]
   },
@@ -696,11 +700,15 @@
     ],
     [
      "16:40",
-     5.6917
+     5.6963
     ],
     [
-     "16:42",
-     5.6929
+     "16:45",
+     5.6974
+    ],
+    [
+     "16:50",
+     5.6973
     ]
    ]
   },
@@ -1248,6 +1256,19 @@
     "tickers": [],
     "ibov30": -0.75,
     "dolar30": 0.63
+   },
+   {
+    "hora": "16:40",
+    "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1986,6 +2007,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+   "publicado": "2026-12-07T16:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2015,7 +2047,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T16:42-03:00",
+ "atualizado_em": "2026-12-07T16:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2027,6 +2059,17 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+   "publicado": "2026-12-07T16:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
    "fonte": "CNBC",
@@ -2040,14 +2083,25 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe e dólar cai enquanto mercado acompanha apresentação de pacote fiscal do governo",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T15:53-03:00",
+   "titulo": "Ibovespa perde os 170 mil pontos diante de novos ajustes fiscais; dólar cai",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
+   "publicado": "2026-12-07T16:33-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa bate mínima e cai quase 1% após governo apresentar novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T16:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
@@ -2095,19 +2149,6 @@
    "publicado": "2026-12-07T15:23-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa perde fôlego à espera de nova proposta fiscal; dólar cede",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
-   "publicado": "2026-12-07T15:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
