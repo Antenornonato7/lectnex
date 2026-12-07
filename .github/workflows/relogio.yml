@@ -32,3 +32,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 coletor/relogio.py
+      - name: Publicar o que os robôs gravaram
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --repo "${{ github.repository }}" --ref main || echo "não consegui pedir a publicação"
