@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T16:50-03:00",
+  "atualizado_em": "2026-12-07T16:53-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -323,7 +323,11 @@
     ],
     [
      "16:35",
-     168918.0
+     168617.0
+    ],
+    [
+     "16:38",
+     168622.0
     ]
    ]
   },
@@ -708,7 +712,11 @@
     ],
     [
      "16:50",
-     5.6973
+     5.6962
+    ],
+    [
+     "16:53",
+     5.6962
     ]
    ]
   },
@@ -2047,7 +2055,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T16:50-03:00",
+ "atualizado_em": "2026-12-07T16:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2055,6 +2063,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney"
  ],
@@ -2103,6 +2112,18 @@
    "ativos": [
     "WIN",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe com pacote de Lula, mas cai no detalhamento; dólar também recua",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T16:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -2164,21 +2185,6 @@
    ],
    "tickers": [
     "BBAS3"
-   ]
-  },
-  {
-   "titulo": "Petrobras e Prio arrematam cargas de petróleo do campo de Búzios em leilão, diz PPSA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbl9UcnZDQU4tV0I3OEt3ZXFvR3FkQXFvS001cE93ZGJxalhJdWktdzNLTHh3QkdKWGZMeEJ3YjlSWjdXeVhIMUdGbG5HUVk5NVRUUkR3Yll0d2ZUYVVhRDZNQy10djVFd3Ata2E2Vy1LZGJ2UnR3cHpDcmtvcVJXMGpQc1hJMDBRaE53WVBNQ0VXUDNHYVdtYjc1SlR0WWdubVlBQ3BmeURNVE52Q3Nodm51Q3c1elpMYjNHYWpVa9IBxAFBVV95cUxOakFWN2h5TTl5SkI3R0NBMnZjemxmMl9lUkRrLTMxZU1DXzB3Zl9HUDJzV2RzYm9VVHhOT24wWEtkSmRxdWU1VUcyTHFQZmlETkJEcHpocUhjY2pkLVRfYS1oUVVId2IweEczbjZoUjBjRXdubVBVdWZxWF9WLVN2N0djcmhPY1ZaUlUzeG1Sa3luTEppdzFBUHpWRkdYX0xaa3hLTjFIVEMyMm9qSk9TZG56bDkxS1huT0RNQ0NERmw1UzVw?oc=5",
-   "publicado": "2026-12-07T14:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4",
-    "PRIO3"
    ]
   },
   {
