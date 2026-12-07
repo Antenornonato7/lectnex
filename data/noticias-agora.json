@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T12:08-03:00",
+  "atualizado_em": "2026-12-07T12:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     171405.0
+     171349.0
     ],
     [
-     "11:53",
-     171336.0
+     "11:55",
+     171352.0
+    ],
+    [
+     "12:00",
+     171099.0
+    ],
+    [
+     "12:05",
+     170941.0
+    ],
+    [
+     "12:10",
+     171243.0
+    ],
+    [
+     "12:15",
+     171241.0
+    ],
+    [
+     "12:20",
+     171218.0
+    ],
+    [
+     "12:23",
+     171204.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.6414
+     5.6449
     ],
     [
-     "12:08",
+     "12:10",
+     5.6439
+    ],
+    [
+     "12:15",
+     5.6438
+    ],
+    [
+     "12:20",
+     5.645
+    ],
+    [
+     "12:25",
+     5.6448
+    ],
+    [
+     "12:30",
      5.6428
+    ],
+    [
+     "12:35",
+     5.6464
+    ],
+    [
+     "12:38",
+     5.647
     ]
    ]
   },
@@ -485,6 +533,20 @@
     "dolar30": -1.11
    },
    {
+    "hora": "11:14",
+    "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.09,
+    "dolar30": -0.17
+   },
+   {
     "hora": "11:23",
     "titulo": "Taxas do Tesouro voltam a subir com mercado à espera do novo ajuste fiscal",
     "fonte": "InfoMoney",
@@ -494,7 +556,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.06,
+    "ibov30": -0.09,
     "dolar30": 0.03
    },
    {
@@ -509,7 +571,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.18,
+    "ibov30": -0.17,
     "dolar30": 0.04
    },
    {
@@ -524,7 +586,7 @@
     "tickers": [
      "BPAC11"
     ],
-    "ibov30": null,
+    "ibov30": -0.17,
     "dolar30": 0.04
    },
    {
@@ -538,8 +600,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.51,
     "dolar30": -0.02
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Taxas dos DIs têm poucas oscilações enquanto mercado aguarda pacote fiscal",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX0RmN0p5Sk5ncEpXRmkzeWtBLWwweFdpS3Q5UVYwTzdyQlRpNkEzMGVSVVllUTBMX040OFBDQksyZG96MUNJSDBwN3FpeVZaQlFOaHZINm1BeDBOM3VSTFY0dWk1LU9TZ1otN1JGcE1MNV9MeWZmLUdwb0J3MnBWcG8tOUwxblYyMlB5bDBjR2NMWUo3U0RhN1RiZ2NtZWQ1S0MteUM4dU5iR3BhaUVIRVhhMVBCUzRJbDRLNk9LYXFnZDRtc3c?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.31,
+    "dolar30": 0.0
    },
    {
     "hora": "11:45",
@@ -552,8 +627,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.05,
+    "dolar30": 0.02
    },
    {
     "hora": "11:50",
@@ -563,6 +638,33 @@
     "impacto": "alto",
     "ativos": [
      "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.06,
+    "dolar30": 0.07
+   },
+   {
+    "hora": "12:14",
+    "titulo": "Mercado Pago lança cartão global com pagamentos via stablecoin Meli Dólar",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2JlbUNyYXY4WGNsQjlVMHRQUEoyZkdralJ1ZmVDXzBhTFAxNE1tRHVzRHRmSnYxb3A1NG01cy1sVzFHSHZnTnFMYk1maThLNTFiUEtoTnhrU1llSGc5R1RWbUtHSWZGVjQzWWk1X0VFT0JDNThSWFBjR0NvTUlOM19mUmxDT0ZiZy1UN3RWU0xjT1U0aW5YUkxPN1Y1VFplaFQtUFZoTGRiM3pkd283b09LVEJzQnpSUFcydUlrczRJekp2cERB0gHWAUFVX3lxTFBlaGZIckxuUGVqYWRpOFg1RHlTRDZCWnpibDgtOXZ2SmdObVZDR1dBYnYwMk5ZUlB0SjcwWWNZSndCOHBRN1o4djRHbk5FZXNZUVJXTERRUlN3UGJWQklyRkFfRm5KRF9oQXFKUFNUUERSQ1AtTDBNZ2dIUjNHTXgzU2Q3RkZTR1puM1ZfcUFHWkF4WkJoT0R1OVNTMFhZSVZ1S21GSlFHTkJxV19uTXdMdVlTSlhzRHdSMmtVMEZ1UlNaX0xtMWx3V25NNTlEV01HVmU5bWc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:20",
+    "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOEJqeUNPczhTaHlzUWlZbWtkVmljRkJmVVZmcTlpem1WZHJqQnRIOG5zN3RraDRzVzBuaER5U3MwMTR1Um1JZHJkZGNxR2h1MV9OeC1HLUFaZ211dDU1eWZJMFlzMDVaNm8zY2JUTmV2TWw0OThFTi1hN1E2alFwX1JoY0FRWUVv0gGOAUFVX3lxTE1QMGplSUNaRHpfb3AzYlU1bzJlRzZ4bEVXdm1fRGtBcHdPa3hmVDZ3aHktLWlYaTd0c1ZSYnoyaEpUdURuc3FuTWUwbkZXR0RwSDdnZThJNHA0MFZtbXJyeWpadHQtSVR0OVBzRVB2MWhPdFdERGRNMUc1VzVQN1BkYVNleml4RmNoWXBielE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -1029,6 +1131,18 @@
    "tickers": []
   },
   {
+   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+   "publicado": "2026-12-07T11:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Taxas do Tesouro voltam a subir com mercado à espera do novo ajuste fiscal",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbUxvaGRSMHVJWTFzSFI0UVhXc2dMNVMwWXBac2RTdmlLVTl1WjgtbHdEX1oyMS1ESXI2R0dHdU9aa043ckVSTUZGc2JHMmNWbjFKMkh6TWV3NU0xVFFYaUsyMlQzZnRFNnY0QzEtVmlUQ1B0aTljbWFPbTF6SzhXZXdlNVFfSllGaWpBQjdqNkfSAZYBQVVfeXFMT1hLQlN0bmdTSThiOUpFanAxSy0ySjcyMFZDajJHaWJjQzlmM2VHS2xMbEVzRVZJbWk2UTZCSlM4SGF0cWQzckxDSTYzQm5YRllSMEdteHhQU1plekNKSW5BWHFGSG9fZlVRTEQzbHlUS2ZyS05zY3lHVGR0NGZXc1RzSU9HZV96a09jdlcyM21VMkpPUW5B?oc=5",
@@ -1078,6 +1192,17 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas dos DIs têm poucas oscilações enquanto mercado aguarda pacote fiscal",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX0RmN0p5Sk5ncEpXRmkzeWtBLWwweFdpS3Q5UVYwTzdyQlRpNkEzMGVSVVllUTBMX040OFBDQksyZG96MUNJSDBwN3FpeVZaQlFOaHZINm1BeDBOM3VSTFY0dWk1LU9TZ1otN1JGcE1MNV9MeWZmLUdwb0J3MnBWcG8tOUwxblYyMlB5bDBjR2NMWUo3U0RhN1RiZ2NtZWQ1S0MteUM4dU5iR3BhaUVIRVhhMVBCUzRJbDRLNk9LYXFnZDRtc3c?oc=5",
+   "publicado": "2026-12-07T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar cai mais de 1% e volta a casa de R$ 5,60 com Salto na Fazenda; Ibovespa e juros futuros também reagem",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KcWRJOFJFMkpCVmZhaExUTFBQNG1UbEIzampCdHZlRHlDVmdNT2NFcm1LYVdRVFdIOXVzZVFXQXI4LVNzR1lSM0FDRUxDYkd1bEFYTjV1dTNIY2V5RHl4ZjdZRENxUFE0MlE?oc=5",
@@ -1097,6 +1222,29 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mercado Pago lança cartão global com pagamentos via stablecoin Meli Dólar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2JlbUNyYXY4WGNsQjlVMHRQUEoyZkdralJ1ZmVDXzBhTFAxNE1tRHVzRHRmSnYxb3A1NG01cy1sVzFHSHZnTnFMYk1maThLNTFiUEtoTnhrU1llSGc5R1RWbUtHSWZGVjQzWWk1X0VFT0JDNThSWFBjR0NvTUlOM19mUmxDT0ZiZy1UN3RWU0xjT1U0aW5YUkxPN1Y1VFplaFQtUFZoTGRiM3pkd283b09LVEJzQnpSUFcydUlrczRJekp2cERB0gHWAUFVX3lxTFBlaGZIckxuUGVqYWRpOFg1RHlTRDZCWnpibDgtOXZ2SmdObVZDR1dBYnYwMk5ZUlB0SjcwWWNZSndCOHBRN1o4djRHbk5FZXNZUVJXTERRUlN3UGJWQklyRkFfRm5KRF9oQXFKUFNUUERSQ1AtTDBNZ2dIUjNHTXgzU2Q3RkZTR1puM1ZfcUFHWkF4WkJoT0R1OVNTMFhZSVZ1S21GSlFHTkJxV19uTXdMdVlTSlhzRHdSMmtVMEZ1UlNaX0xtMWx3V25NNTlEV01HVmU5bWc?oc=5",
+   "publicado": "2026-12-07T12:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOEJqeUNPczhTaHlzUWlZbWtkVmljRkJmVVZmcTlpem1WZHJqQnRIOG5zN3RraDRzVzBuaER5U3MwMTR1Um1JZHJkZGNxR2h1MV9OeC1HLUFaZ211dDU1eWZJMFlzMDVaNm8zY2JUTmV2TWw0OThFTi1hN1E2alFwX1JoY0FRWUVv0gGOAUFVX3lxTE1QMGplSUNaRHpfb3AzYlU1bzJlRzZ4bEVXdm1fRGtBcHdPa3hmVDZ3aHktLWlYaTd0c1ZSYnoyaEpUdURuc3FuTWUwbkZXR0RwSDdnZThJNHA0MFZtbXJyeWpadHQtSVR0OVBzRVB2MWhPdFdERGRNMUc1VzVQN1BkYVNleml4RmNoWXBielE?oc=5",
+   "publicado": "2026-12-07T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1129,12 +1277,13 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T12:08-03:00",
+ "atualizado_em": "2026-12-07T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1144,6 +1293,29 @@
  ],
  "noticias": [
   {
+   "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOEJqeUNPczhTaHlzUWlZbWtkVmljRkJmVVZmcTlpem1WZHJqQnRIOG5zN3RraDRzVzBuaER5U3MwMTR1Um1JZHJkZGNxR2h1MV9OeC1HLUFaZ211dDU1eWZJMFlzMDVaNm8zY2JUTmV2TWw0OThFTi1hN1E2alFwX1JoY0FRWUVv0gGOAUFVX3lxTE1QMGplSUNaRHpfb3AzYlU1bzJlRzZ4bEVXdm1fRGtBcHdPa3hmVDZ3aHktLWlYaTd0c1ZSYnoyaEpUdURuc3FuTWUwbkZXR0RwSDdnZThJNHA0MFZtbXJyeWpadHQtSVR0OVBzRVB2MWhPdFdERGRNMUc1VzVQN1BkYVNleml4RmNoWXBielE?oc=5",
+   "publicado": "2026-12-07T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mercado Pago lança cartão global com pagamentos via stablecoin Meli Dólar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2JlbUNyYXY4WGNsQjlVMHRQUEoyZkdralJ1ZmVDXzBhTFAxNE1tRHVzRHRmSnYxb3A1NG01cy1sVzFHSHZnTnFMYk1maThLNTFiUEtoTnhrU1llSGc5R1RWbUtHSWZGVjQzWWk1X0VFT0JDNThSWFBjR0NvTUlOM19mUmxDT0ZiZy1UN3RWU0xjT1U0aW5YUkxPN1Y1VFplaFQtUFZoTGRiM3pkd283b09LVEJzQnpSUFcydUlrczRJekp2cERB0gHWAUFVX3lxTFBlaGZIckxuUGVqYWRpOFg1RHlTRDZCWnpibDgtOXZ2SmdObVZDR1dBYnYwMk5ZUlB0SjcwWWNZSndCOHBRN1o4djRHbk5FZXNZUVJXTERRUlN3UGJWQklyRkFfRm5KRF9oQXFKUFNUUERSQ1AtTDBNZ2dIUjNHTXgzU2Q3RkZTR1puM1ZfcUFHWkF4WkJoT0R1OVNTMFhZSVZ1S21GSlFHTkJxV19uTXdMdVlTSlhzRHdSMmtVMEZ1UlNaX0xtMWx3V25NNTlEV01HVmU5bWc?oc=5",
+   "publicado": "2026-12-07T12:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa avança com mercado atento a mais detalhes sobre novo pacote de ajuste fiscal",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
@@ -1151,6 +1323,18 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje recua 1% com mercado à espera de nova proposta fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLVpoOERTdGdRTVV0Q3F6dUpiNmhZeE9ZUVZuZWNUd2lheERUSEE0RVVoSVVScEl0V0pLaGhRcHR2LXE0M3N3OGZqazFEcVpIdXZBMzRVVzZyWnJseERjOHd3OHJYM2dfTXFhOHJoc1ZLMjMwc1VvemRqLS1nd3NNZmlOXzBaYzkyN0tPYXpNd0NHVEZPa1A2Y1lCMEhiQdIBowFBVV95cUxOdzRPa2Nsb3l3WTdQUzV4N2ZONF9sQ1ZIdUFZVGZUNnRMQmltaHFvMlVUUTZnZkRHZjN6cDM0TGpFdzRlQnNOSXd4VmRUVVpnZ1dzdXZrZzh0XzF5MUh2blBFdEt4a2ZtN25yd2RpQVA2a2NaQnVmT21LNHprMVJISjM2Y2w1WEFtV2lsRmNmU0ZRaVhuYUlhS1oycEhZeDBUNm1v?oc=5",
+   "publicado": "2026-12-07T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1168,14 +1352,13 @@
    "tickers": []
   },
   {
-   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
-   "publicado": "2026-12-07T11:34-03:00",
+   "titulo": "Taxas dos DIs têm poucas oscilações enquanto mercado aguarda pacote fiscal",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX0RmN0p5Sk5ncEpXRmkzeWtBLWwweFdpS3Q5UVYwTzdyQlRpNkEzMGVSVVllUTBMX040OFBDQksyZG96MUNJSDBwN3FpeVZaQlFOaHZINm1BeDBOM3VSTFY0dWk1LU9TZ1otN1JGcE1MNV9MeWZmLUdwb0J3MnBWcG8tOUwxblYyMlB5bDBjR2NMWUo3U0RhN1RiZ2NtZWQ1S0MteUM4dU5iR3BhaUVIRVhhMVBCUzRJbDRLNk9LYXFnZDRtc3c?oc=5",
+   "publicado": "2026-12-07T11:40-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO"
+    "DI"
    ],
    "tickers": []
   },
@@ -1190,19 +1373,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
-   "publicado": "2026-12-07T11:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
   },
   {
    "titulo": "Ibovespa passa a subir e dólar amplia baixa com expectativa de limite de 1,5% de gastos na PEC de ajuste fiscal",
@@ -1229,22 +1399,10 @@
    "tickers": []
   },
   {
-   "titulo": "União Europeia flexibiliza regras sobre fusões para competir com EUA e China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/uniao-europeia-flexibiliza-regras-sobre-fusoes-para-competir-com-eua-e-china.shtml",
-   "publicado": "2026-12-07T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T10:59-03:00",
+   "publicado": "2026-12-07T11:15-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1278,17 +1436,6 @@
    "tickers": []
   },
   {
-   "titulo": "Mercado Pago lança cartão global com saldo em sua stablecoin Meli Dólar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR0lDUGNQMzVxS2FsUl8ybFFJZ2tlaVlDS01pTEFkN280NUQtX1dkdVdBZFVfVHVrQ015ZTk4Q2Zrb25aeFZEQ25Id0NpZW1SS1dBcFZlTGlGT045ejZuUUkyWGc5MC1kYXFDZy1HdG9UVDNpc3k5b0V4dmZ6QlV0X2tEX0ZkTkJiLTBRbzhfU0pnOFZoeHNveUoyR1lZb2xCX3NUZ1Bzc0d2VVU?oc=5",
-   "publicado": "2026-12-07T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa inicia estável à espera de segundo pacote de ajuste fiscal do governo",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdHFMOENUbGJLUmN6NUhsYlpLMm5wTzZkejNxVWRLcmpyOW8xX0dLbFlRbUxZV1FaZHlxekR6cU9kNjBwZUpoNUxnMVJZZWZxT3hBNVNldURLampoQ3h1RUcxQXZwRTMxcFpVWEZFLTFGUFVpQ2wzblZSV1F2RktlVVRlTFFoejBmajVzc2lndEZqakMxV3lPV0tob2xYOEVoLWJHczBYeTg4SHlFYk50TDhmUEdwVWRyWnhuNjJuckQ3TUxkNEp6UmRaSHJkY1d2NEHSAeABQVVfeXFMTnpvYXAzSzJRend2VFFjU0xzQ19QRWdEMlEzNUlyRG5rcDNFQnBXdi1tOWExNXF5VWJTRG44XzI4QmFjd21rWlFWdV9DYVFxNHNSODJOTFpXcTNTWmF3M01DQXF1ZnFia1lUM3Z6T01ObkV0d18yNTB5MTNTTE9vSWxVMGRPMUNsZDFrVUVNempVRDJlcjdJbjVxT3NvNWpGWFVVbkFfaEdKWTlXN3VOQXViT09GdHhSUm5udFdQVm13UjNsOUEtcmZIMVg4elhHTkd1bVlkLWwweWNPRm9Wczk?oc=5",
@@ -1301,14 +1448,13 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tem leve alta à espera novo pacote fiscal; 5 coisas para saber antes de investir hoje (7)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0OXFBMFhyVm8yMjNlUUJLZEtVdFlwQ1VfQU5HclhBYzg4LXFzWHZ1TmRibHpyTk9Wb0gzWjFqNW5WZmJ2MjRzdm9LVnRYdlZBdFA2M2pNb0J6dHNhaDVlZWY2cUZHMF9ZWGZhcE93?oc=5",
-   "publicado": "2026-12-07T10:12-03:00",
-   "impacto": "alto",
+   "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
+   "publicado": "2026-12-07T10:03-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "DI"
+    "WIN"
    ],
    "tickers": []
   },
