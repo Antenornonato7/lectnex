@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T12:38-03:00",
+  "atualizado_em": "2026-12-07T13:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     171218.0
+     171219.0
     ],
     [
-     "12:23",
-     171204.0
+     "12:25",
+     171336.0
+    ],
+    [
+     "12:30",
+     171280.0
+    ],
+    [
+     "12:35",
+     171111.0
+    ],
+    [
+     "12:40",
+     170975.0
+    ],
+    [
+     "12:45",
+     170816.0
+    ],
+    [
+     "12:50",
+     170715.0
+    ],
+    [
+     "12:53",
+     170847.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.6464
+     5.6463
     ],
     [
-     "12:38",
-     5.647
+     "12:40",
+     5.6499
+    ],
+    [
+     "12:45",
+     5.6468
+    ],
+    [
+     "12:50",
+     5.6473
+    ],
+    [
+     "12:55",
+     5.6458
+    ],
+    [
+     "13:00",
+     5.6452
+    ],
+    [
+     "13:05",
+     5.6468
+    ],
+    [
+     "13:08",
+     5.6493
     ]
    ]
   },
@@ -654,8 +702,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.16,
+    "dolar30": 0.11
    },
    {
     "hora": "12:20",
@@ -668,8 +716,22 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": -0.24,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "12:34",
+    "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUy1lcEhTVS00YTEtTWVuemk2VllQTzItUnllTEFNSjVIeWd3S0NKbWNNc0x2SUdweW5RdXc5X1QyYl9oeXJ5ejVkcHM0Z1NYcUxqek91cTYzTW83UEFhWk84Yk4xRG54TFB5eGlkUjBKcDdTUFFHTFdUSTNSdW9qTE1USmRkcTF3Y2Zz0gGQAUFVX3lxTE1NTWJvVGxkSi10LXpVTHZBeXpfVmxXYVE0M24zYnRwY3Fwd1BlcGdERTRTcjQ2RUJsZ2pUbnVJQkY5Y1laVDRmSTBRN05uRXdCQ3Q4U3VHYW5Dd3ZjMFpia3RBSDZKQWZrYzFuR1o5c28zNUFaQnhCZDJuUVRrSVFNYTBWZy1TWE5Gd2VJR0EwZg?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.04
    }
   ]
  },
@@ -1248,6 +1310,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUy1lcEhTVS00YTEtTWVuemk2VllQTzItUnllTEFNSjVIeWd3S0NKbWNNc0x2SUdweW5RdXc5X1QyYl9oeXJ5ejVkcHM0Z1NYcUxqek91cTYzTW83UEFhWk84Yk4xRG54TFB5eGlkUjBKcDdTUFFHTFdUSTNSdW9qTE1USmRkcTF3Y2Zz0gGQAUFVX3lxTE1NTWJvVGxkSi10LXpVTHZBeXpfVmxXYVE0M24zYnRwY3Fwd1BlcGdERTRTcjQ2RUJsZ2pUbnVJQkY5Y1laVDRmSTBRN05uRXdCQ3Q4U3VHYW5Dd3ZjMFpia3RBSDZKQWZrYzFuR1o5c28zNUFaQnhCZDJuUVRrSVFNYTBWZy1TWE5Gd2VJR0EwZg?oc=5",
+   "publicado": "2026-12-07T12:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1277,7 +1351,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T12:38-03:00",
+ "atualizado_em": "2026-12-07T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1292,6 +1366,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T12:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "XP volta a ver corte da Selic em junho de 2027 com alívio no dólar e “ressaca” do PIB",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUy1lcEhTVS00YTEtTWVuemk2VllQTzItUnllTEFNSjVIeWd3S0NKbWNNc0x2SUdweW5RdXc5X1QyYl9oeXJ5ejVkcHM0Z1NYcUxqek91cTYzTW83UEFhWk84Yk4xRG54TFB5eGlkUjBKcDdTUFFHTFdUSTNSdW9qTE1USmRkcTF3Y2Zz0gGQAUFVX3lxTE1NTWJvVGxkSi10LXpVTHZBeXpfVmxXYVE0M24zYnRwY3Fwd1BlcGdERTRTcjQ2RUJsZ2pUbnVJQkY5Y1laVDRmSTBRN05uRXdCQ3Q4U3VHYW5Dd3ZjMFpia3RBSDZKQWZrYzFuR1o5c28zNUFaQnhCZDJuUVRrSVFNYTBWZy1TWE5Gd2VJR0EwZg?oc=5",
+   "publicado": "2026-12-07T12:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Além da Selic: o que pode destravar um retorno de 25% nos fundos imobiliários?",
    "fonte": "InfoMoney",
@@ -1312,6 +1411,19 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe e dólar cai mais de 1% com expectativa por pacote fiscal do governo",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T12:11-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1363,6 +1475,18 @@
    "tickers": []
   },
   {
+   "titulo": "Use Warren Buffett’s powerful trick to explain complex ideas and project confidence, says expert",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/07/warren-buffett-object-lesson-communication.html",
+   "publicado": "2026-12-07T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Economistas preveem duas altas consecutivas de juros pelo Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-duas-altas-consecutivas-de-juros-pelo-fed.shtml",
@@ -1373,6 +1497,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BTG tira Exxon Mobil e Nubank da carteira de BDRs de dezembro; veja quem entra no lugar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGQzV2pxenAxMFZPXzJCUGpsaV96SGNSM1pvTldyWUVlcVZrWl81WWhJTTdmdEE3T3gxN2czaDFkNEFiUzZTUmdFNWs4U3I1dktqdVl0YjRoMEhERWxBN3ZUMUVTVDZrcGI3U0lCMGI4ODhJZUphWFgwX1VUZXE5eUNfc180RGtCM1V3MVlERnVHWUFsWm9DRnpTZG9fbjhZRmRQdG5YQWVMdnF3dlhRdUgyMWQ3aGM?oc=5",
+   "publicado": "2026-12-07T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   },
   {
    "titulo": "Ibovespa passa a subir e dólar amplia baixa com expectativa de limite de 1,5% de gastos na PEC de ajuste fiscal",
@@ -1399,13 +1536,12 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T11:15-03:00",
+   "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
+   "publicado": "2026-12-07T11:14-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -1416,64 +1552,6 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/governo-quer-alta-real-do-gasto-ate-15-ao-ano-com-pec-e-projeto-do-ajuste-fiscal-veja-medidas/",
    "publicado": "2026-12-07T10:51-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe e volta aos 171 mil pontos com Salto na Fazenda; dólar cai e volta ao nível de R$ 5,60",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42OXFjM2Q4UDFuN3ZfeU5JSGFqeEtKN3hraU1FNmRNMEJVb0cwd1ZPTTFZZ0xLelBOalZpcmJ1ZkdCLWpxbmZ4ZG41WXhoMFBiRE50TUFsbmhvODl5NVlnWTJ5VmdRdUlZUVp1eDhaaDM0dHJNdFJTeg?oc=5",
-   "publicado": "2026-12-07T10:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa inicia estável à espera de segundo pacote de ajuste fiscal do governo",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdHFMOENUbGJLUmN6NUhsYlpLMm5wTzZkejNxVWRLcmpyOW8xX0dLbFlRbUxZV1FaZHlxekR6cU9kNjBwZUpoNUxnMVJZZWZxT3hBNVNldURLampoQ3h1RUcxQXZwRTMxcFpVWEZFLTFGUFVpQ2wzblZSV1F2RktlVVRlTFFoejBmajVzc2lndEZqakMxV3lPV0tob2xYOEVoLWJHczBYeTg4SHlFYk50TDhmUEdwVWRyWnhuNjJuckQ3TUxkNEp6UmRaSHJkY1d2NEHSAeABQVVfeXFMTnpvYXAzSzJRend2VFFjU0xzQ19QRWdEMlEzNUlyRG5rcDNFQnBXdi1tOWExNXF5VWJTRG44XzI4QmFjd21rWlFWdV9DYVFxNHNSODJOTFpXcTNTWmF3M01DQXF1ZnFia1lUM3Z6T01ObkV0d18yNTB5MTNTTE9vSWxVMGRPMUNsZDFrVUVNempVRDJlcjdJbjVxT3NvNWpGWFVVbkFfaEdKWTlXN3VOQXViT09GdHhSUm5udFdQVm13UjNsOUEtcmZIMVg4elhHTkd1bVlkLWwweWNPRm9Wczk?oc=5",
-   "publicado": "2026-12-07T10:39-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe em média 2,3% no rali de Natal; o que esperar da bolsa neste fim de ano",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSkh1SnZQeEQ5Y182OHhqZTVhNzE5Y0F6NzljTjNNMFdfQ2NRQVJSYmxBYUx5dGVLZHBmWjlVemxNMHA3WkQxdjVsanFVSktPN3Z4OUVyVDc1VnQ1OHFCY1lUUGNqRVJkNUQ2UWhvYjBnT1FfY21DbWJQamlTYW5LU181VlZ6dXpsRTNOOGVCelFzUnFxM0JFYVM2TFlWZERqZkpBZWFyalNGV0dxTXlDbUNKbmJxNHhK?oc=5",
-   "publicado": "2026-12-07T10:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado eleva projeção para a inflação e prevê PIB menor em 2027",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027/",
-   "publicado": "2026-12-07T09:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai a R$ 5,63 e Bolsa sobe mais de 1% à espera de PEC do ajuste fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-perto-da-estabilidade-com-investidores-a-espera-de-pec-do-ajuste-fiscal.shtml",
-   "publicado": "2026-12-07T09:50-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
