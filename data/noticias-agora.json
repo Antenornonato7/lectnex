@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T18:08-03:00",
+  "atualizado_em": "2026-12-07T18:38-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168852.0
+     168867.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.6889
+     5.6874
     ],
     [
-     "18:08",
-     5.6887
+     "18:10",
+     5.6833
+    ],
+    [
+     "18:15",
+     5.6814
+    ],
+    [
+     "18:20",
+     5.6839
+    ],
+    [
+     "18:25",
+     5.6854
     ]
    ]
   },
@@ -1301,6 +1313,19 @@
     "dolar30": 0.18
    },
    {
+    "hora": "15:39",
+    "titulo": "Teto de 1,8% para alta do gasto, taxação a bancos, agro e big tech: o novo pacote fiscal do governo",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/governo-apresenta-2-etapa-de-ajuste-com-pec-com-impacto-de-ate-r-78-bi-em-2027-veja-medidas/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.51,
+    "dolar30": 0.24
+   },
+   {
     "hora": "15:42",
     "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
     "fonte": "Money Times",
@@ -1436,6 +1461,21 @@
     "dolar30": -0.02
    },
    {
+    "hora": "17:32",
+    "titulo": "Ibovespa bate mínima e cai 1% após governo apresentar novo pacote fiscal; dólar fecha em queda",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.03
+   },
+   {
     "hora": "17:42",
     "titulo": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
     "fonte": "CNBC",
@@ -1447,7 +1487,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": -0.08
    },
    {
     "hora": "17:52",
@@ -1460,7 +1500,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.0
    }
   ]
  },
@@ -2166,6 +2206,17 @@
    "tickers": []
   },
   {
+   "titulo": "Teto de 1,8% para alta do gasto, taxação a bancos, agro e big tech: o novo pacote fiscal do governo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-apresenta-2-etapa-de-ajuste-com-pec-com-impacto-de-ate-r-78-bi-em-2027-veja-medidas/",
+   "publicado": "2026-12-07T15:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTUJtWk54bC1LN21ZUVZMU2VTVUJBdV85TnRpTzh4elprZnRqOWRZdDRYWlM2VkQteV8tRk80dk11N2IxSWZybXE0ZEotT0R2cnVGbWhmNDEyWGRKOWZNTXh6bWI2anFhVDEtaW84bHZIUmxtQlVzSE1NdWJRS0htdXp6ZzRRemNtTVg4c2JDdGc5c09PSlBLaldpNlNpbnRnRjhydHdOVjY4T1FVbTJiOTBoMUxHdw?oc=5",
@@ -2281,6 +2332,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa bate mínima e cai 1% após governo apresentar novo pacote fiscal; dólar fecha em queda",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn?oc=5",
+   "publicado": "2026-12-07T17:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
@@ -2299,6 +2363,19 @@
    "publicado": "2026-12-07T17:52-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa completa 5º pregão negativo com tombo de bancos após novo pacote fiscal; dólar cai a R$ 5,69",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56dElCYzhnQVA3WWx4cC1tN1k5ZDRWZG45TWNGM2t3QlZXVTB1d2dfUmNHbm1vLVhtWkRockkxaXlGeURlUHBvWGxLME9CWHRyTE5aOVIzZmdBVWlTUzBBNUJR?oc=5",
+   "publicado": "2026-12-07T18:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2331,7 +2408,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T18:08-03:00",
+ "atualizado_em": "2026-12-07T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2345,6 +2422,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa completa 5º pregão negativo com tombo de bancos após novo pacote fiscal; dólar cai a R$ 5,69",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56dElCYzhnQVA3WWx4cC1tN1k5ZDRWZG45TWNGM2t3QlZXVTB1d2dfUmNHbm1vLVhtWkRockkxaXlGeURlUHBvWGxLME9CWHRyTE5aOVIzZmdBVWlTUzBBNUJR?oc=5",
+   "publicado": "2026-12-07T18:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa: após subir 1%, por que índice fechou em queda com anúncio do pacote fiscal?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVE9Oc3hMQ2VZV19BNldyZGxIQ0JEZlFYek5nTUhTZm9ZdEhTcDdUT2M1Y1NLVm1ySXFOYjROLTZZUjM3VGRKdVlvcXhfdUlMMm5pdDZYVEZBXzNqRUtNZEV5UllGRWJ1X2lIaGJ5NzNkOERUQlBFa3RXUGJJakFfU29KMGN4REhwSVEzZk83ZUhDOHFkZVZEQTBUbG1mUmvSAaQBQVVfeXFMT1gtbk5WczRjbXg0d181c3dRWW9uZ25pWnVmczlBQ1JmLWNJRXd1UVNwbW03ZHowR1NMOHFzSUtHWGVZVmhSdTBpTlJLOXRPQ0gwdFYxZGV3SkpkVkk4M0MxQzlXcUZhTEZfcDYyM3ljeDFVazI2amdlVkVPLW5RNU10R1pLZWE1NTJ0Z2pJNkxVeFZtU3BYZGpPd2dJa19FODVSWUk?oc=5",
+   "publicado": "2026-12-07T18:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Juros futuros recuam, mas ficam distantes das mínimas com decepção sobre fiscal",
    "fonte": "Valor",
@@ -2373,18 +2475,6 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOX0kxS0ItWmNicUl0TmNYNmxFQ1phM2R6SVdnRlE1cndCc2kyNTV4cjNJVXJfYVR6aXpGaHBxODBVTktqQ05QQk1rdVlEVVhQVHNwNEtmNVBBSTZCQ1ZQRHNkbUlvOHo5Mi1XS3pHVk4tQkF5Nm5lZnpqZ1hTQ280UW41OU56el9WcG5PSWNZSkpmWEhDdXN2ZjFNVVItR1owcHJyeVdDLVFybEFRLXh2LUJLWldpaS1JNm53SEJld3N2M3JzTmh5SFgtS1lEcEJhaW1RR3hXOHNaNkxqNFRpcUd5RnnSAfMBQVVfeXFMTVVDMmxxSGZuMFNFbU1QWlhsNWVmTmN6aVlUT0FMSnZfRnRueFNBd01hcUU1MjNZZl93bTN5ZWJ2Tmp2OEQtQzQ3dmZTTHNBV0JrRXEwZlJNUldnWE9JakE1N0pqWGlhcU8yY1d0cXR3aEpLZU5RdXMyb1RJY1pxbW9xQmdCeXBQSW9WX3NVLUNXeG52VlFTMTlhMXBLRm1oUWd0WWh2OHQ0SWs1bC14RXZvTnY1YWNDSzJUQ2ZhNGxEQ2JSSlJBUk1Tcm1qNjhmTF9YaFUwVFVaNWIwaUR5clBPN0JWNkQ1ZURqWWsxNWlyX0hJ?oc=5",
    "publicado": "2026-12-07T17:29-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WU2NGcjdXU0dyN2sxdjFFR2t2Nk1BT1M4T082b2wtU3ZKQzZidkVMcGxfWkNLLW1RVk5oMlJUSk41VE9BeXhnMmt6Z0NQS2FOMEFhVDZueFoyaFgwc1E?oc=5",
-   "publicado": "2026-12-07T17:19-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2461,14 +2551,14 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa perde os 170 mil pontos diante de novos ajustes fiscais; dólar cai",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
-   "publicado": "2026-12-07T16:33-03:00",
+   "titulo": "Ibovespa bate mínima e cai quase 1% após governo apresentar novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T16:28-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
+    "DI"
    ],
    "tickers": []
   },
@@ -2497,6 +2587,17 @@
    ]
   },
   {
+   "titulo": "Teto de 1,8% para alta do gasto, taxação a bancos, agro e big tech: o novo pacote fiscal do governo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-apresenta-2-etapa-de-ajuste-com-pec-com-impacto-de-ate-r-78-bi-em-2027-veja-medidas/",
+   "publicado": "2026-12-07T15:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
@@ -2504,17 +2605,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Entenda 2ª fase do ajuste fiscal de Lula, que tem trava mais dura para gastos e corte de emendas",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/entenda-2a-fase-do-ajuste-fiscal-de-lula-que-tem-trava-mais-dura-para-gastos-e-corte-de-emendas.shtml",
-   "publicado": "2026-12-07T15:23-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
