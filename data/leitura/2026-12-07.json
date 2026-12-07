@@ -1,0 +1,169 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-07",
+ "gerado_em": "2026-12-07T08:15:00-03:00",
+ "titulo": "PEC fiscal chega ao Senado com Lula vetando cortes sociais",
+ "resumo": [
+  "A PEC da segunda etapa do ajuste fiscal deve começar a tramitar hoje no Senado, com relatoria de Camilo Santana, segundo a CNN Brasil; não há horário definido nem número oficial. O texto é o principal vetor do dia para o DI longo e o WDO.",
+  "No domingo, Lula disse que não haverá cortes na saúde, na educação nem mudança nos benefícios sociais, admitindo só fiscalização mais rígida (Agência O Globo, via InfoMoney). Isso limita o tamanho do corte de gastos e mantém o mercado atento ao risco de desidratação.",
+  "O Ibovespa vem de quatro quedas seguidas: na sexta, recuou 0,25%, a 170.284,48 pontos, e o dólar à vista subiu 0,39%, a R$ 5,708, segundo a Agência Brasil. Antes da abertura, o real perde 0,46% no exterior.",
+  "Lá fora, o Brent sobe cerca de 1,5%, perto de US$ 93, depois de ataques a petroleiros na costa dos Emirados, o que ajuda Petrobras no WIN; os futuros de Nova York andam de lado (S&P +0,04%, Nasdaq −0,28%) e o DXY cai 0,16%.",
+  "A semana tem superquarta (Fed às 16h e Copom às 18h30 no dia 9), CPI americano no dia 10 e IPCA no dia 11. Hoje, o Focus sai às 8h25, último antes do Copom."
+ ],
+ "pontos": [
+  {
+   "titulo": "PEC fiscal deve chegar hoje ao Senado",
+   "texto": "Sem horário nem número oficial; tamanho e detalhes do texto mexem no DI longo e no WDO."
+  },
+  {
+   "titulo": "Lula descarta cortes em saúde e educação",
+   "texto": "Limita o corte de gastos da PEC; mercado teme desidratação, o que pesa no prêmio do DI e no dólar."
+  },
+  {
+   "titulo": "Brent sobe ~1,5% com ataques a petroleiros",
+   "texto": "Petróleo perto de US$ 93 favorece Petrobras no WIN, mas pressiona a inflação e os juros futuros."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "neutro",
+   "motivo": "Sinal quantitativo positivo (Brent +1,01%, EWZ +0,22%, DXY −0,16%), mas o protocolo da PEC sem horário e a fala de Lula contra cortes podem inverter o pregão a qualquer momento."
+  },
+  "wdo": {
+   "leitura": "bullish",
+   "motivo": "Contra o sinal quantitativo (DXY −0,16%): o real cai 0,46% no exterior antes da abertura e a fala de Lula contra cortes mantém o prêmio fiscal à espera do texto da PEC."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Último antes do Copom; no Focus anterior, IPCA 2026 em 5,17%, Selic em 13,75% e dólar em R$ 5,60."
+  },
+  {
+   "hora": "9h",
+   "evento": "Dario Durigan (Fazenda) no XP Fórum Político Macro",
+   "por_que": "Pode dar os primeiros detalhes oficiais do pacote fiscal antes do protocolo da PEC."
+  },
+  {
+   "hora": "15h",
+   "evento": "Leilão de títulos de 3 anos do Tesouro dos EUA (US$ 58 bi)",
+   "por_que": "Primeiro dos três leilões da semana (3, 10 e 30 anos); demanda fraca pressiona os Treasuries e o dólar global."
+  },
+  {
+   "hora": "A definir",
+   "evento": "Protocolo da PEC do ajuste fiscal no Senado",
+   "por_que": "Primeiro texto oficial do pacote; define o prêmio de risco no DI longo e no câmbio."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "+0,04%"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "−0,28%"
+  },
+  {
+   "ativo": "EWZ (pré-mercado)",
+   "variacao": "+0,22%"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "−0,16%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "+1,01%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "≈ estável (5,02%)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Governo prepara nova etapa do ajuste fiscal com corte de emendas",
+   "fonte": "CNN Brasil",
+   "hora": "22h24 (sáb)",
+   "url": "https://www.cnnbrasil.com.br/economia/money/governo-prepara-nova-etapa-do-ajuste-fiscal-com-corte-de-emendas/",
+   "por_que": "Segundo fontes ouvidas pela CNN, a PEC começa a tramitar hoje no Senado, prevê redução de emendas e contenção de gastos obrigatórios se a dívida atingir certos patamares, e o governo quer aprová-la antes da votação do Orçamento, em 17/12. Um texto crível tende a aliviar o DI longo e o dólar; um texto fraco teria o efeito oposto.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Lula diz que não haverá cortes na saúde, na educação e nos benefícios",
+   "fonte": "InfoMoney (Agência O Globo)",
+   "hora": "15h11 (dom)",
+   "url": "https://www.infomoney.com.br/politica/lula-diz-que-nao-havera-cortes-na-saude-e-na-educacao-as-vesperas-de-ajuste-fiscal/",
+   "por_que": "Lula também descartou mexer nas regras da Previdência, do BPC e do salário mínimo, admitindo só um pente-fino nos benefícios. Com menos espaço para cortar despesas, cresce o risco de um pacote menor que o esperado, o que pesa no prêmio do DI e no câmbio.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Ataques a petroleiros nos Emirados levam o Brent a US$ 93",
+   "fonte": "Trading and Investment News (com Reuters)",
+   "hora": "06h51",
+   "url": "https://www.tradingandinvestmentnews.co.uk/oil-tanker-attacks-brent-93/",
+   "por_que": "O Brent subia 1,55%, a US$ 93,05, interrompendo três quedas seguidas, depois de seis possíveis ataques a navios na costa leste dos Emirados em cerca de 48 horas. Petróleo mais caro ajuda Petrobras no WIN, mas pressiona a inflação e os vértices do DI.",
+   "impacto": {
+    "win": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Futuros de NY recuam na semana do Fed; mercado vê 94,6% de chance de alta de juros",
+   "fonte": "Trading and Investment News",
+   "hora": "06h28",
+   "url": "https://www.tradingandinvestmentnews.co.uk/fed-decision-cpi-futures-slide/",
+   "por_que": "Pelo CME FedWatch, o mercado precifica 94,6% de chance de alta de 0,25 p.p. na quarta (para 4,00%–4,25%), apesar do payroll negativo de novembro. Juros americanos mais altos tendem a fortalecer o dólar global e a pesar no DI.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Agenda de hoje: Focus, Durigan e balança com superávit de US$ 7,66 bi em novembro",
+   "fonte": "SpaceMoney",
+   "hora": "06h20",
+   "url": "https://www.spacemoney.com.br/economia/macroeconomia/agenda-pacote-fiscal-focus-pib-zona-do-euro",
+   "por_que": "O superávit comercial de novembro foi o segundo maior para o mês desde 1989, um fluxo que ajuda o real; Durigan fala às 9h e às 14h e pode antecipar detalhes do pacote fiscal.",
+   "impacto": {
+    "wdo": "baixa"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "CNN Brasil — Governo prepara nova etapa do ajuste fiscal com corte de emendas",
+   "url": "https://www.cnnbrasil.com.br/economia/money/governo-prepara-nova-etapa-do-ajuste-fiscal-com-corte-de-emendas/"
+  },
+  {
+   "titulo": "InfoMoney (Agência O Globo) — Lula diz que não haverá cortes na Saúde e na Educação às vésperas de ajuste fiscal",
+   "url": "https://www.infomoney.com.br/politica/lula-diz-que-nao-havera-cortes-na-saude-e-na-educacao-as-vesperas-de-ajuste-fiscal/"
+  },
+  {
+   "titulo": "SpaceMoney — Pacote fiscal e Focus movimentam a agenda desta segunda",
+   "url": "https://www.spacemoney.com.br/economia/macroeconomia/agenda-pacote-fiscal-focus-pib-zona-do-euro"
+  },
+  {
+   "titulo": "Trading and Investment News — Oil Tanker Attacks Lift Brent Over $1 to $93 a Barrel",
+   "url": "https://www.tradingandinvestmentnews.co.uk/oil-tanker-attacks-brent-93/"
+  },
+  {
+   "titulo": "Trading and Investment News — Fed Decision CPI Week Starts With US Futures Down 0.2%",
+   "url": "https://www.tradingandinvestmentnews.co.uk/fed-decision-cpi-futures-slide/"
+  },
+  {
+   "titulo": "FatTail — Economic Calendar December 7-11 2026: Fed First, Then CPI",
+   "url": "https://fattail.ai/fattail-week-ahead-dec-7-11-2026/"
+  }
+ ]
+}
