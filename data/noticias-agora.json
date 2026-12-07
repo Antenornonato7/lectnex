@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T17:38-03:00",
+  "atualizado_em": "2026-12-07T18:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     169234.0
+     168852.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.6913
+     5.6903
     ],
     [
-     "17:38",
-     5.6906
+     "17:40",
+     5.6879
+    ],
+    [
+     "17:45",
+     5.6868
+    ],
+    [
+     "17:50",
+     5.6841
+    ],
+    [
+     "17:55",
+     5.6842
+    ],
+    [
+     "18:00",
+     5.6879
+    ],
+    [
+     "18:05",
+     5.6889
+    ],
+    [
+     "18:08",
+     5.6887
     ]
    ]
   },
@@ -1381,7 +1405,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": -0.01
    },
    {
     "hora": "17:15",
@@ -1391,6 +1415,47 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.09
+   },
+   {
+    "hora": "17:29",
+    "titulo": "Dólar fecha em queda, mas fica distante das mínimas após apresentação da PEC de ajuste fiscal",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOX0kxS0ItWmNicUl0TmNYNmxFQ1phM2R6SVdnRlE1cndCc2kyNTV4cjNJVXJfYVR6aXpGaHBxODBVTktqQ05QQk1rdVlEVVhQVHNwNEtmNVBBSTZCQ1ZQRHNkbUlvOHo5Mi1XS3pHVk4tQkF5Nm5lZnpqZ1hTQ280UW41OU56el9WcG5PSWNZSkpmWEhDdXN2ZjFNVVItR1owcHJyeVdDLVFybEFRLXh2LUJLWldpaS1JNm53SEJld3N2M3JzTmh5SFgtS1lEcEJhaW1RR3hXOHNaNkxqNFRpcUd5RnnSAfMBQVVfeXFMTVVDMmxxSGZuMFNFbU1QWlhsNWVmTmN6aVlUT0FMSnZfRnRueFNBd01hcUU1MjNZZl93bTN5ZWJ2Tmp2OEQtQzQ3dmZTTHNBV0JrRXEwZlJNUldnWE9JakE1N0pqWGlhcU8yY1d0cXR3aEpLZU5RdXMyb1RJY1pxbW9xQmdCeXBQSW9WX3NVLUNXeG52VlFTMTlhMXBLRm1oUWd0WWh2OHQ0SWs1bC14RXZvTnY1YWNDSzJUQ2ZhNGxEQ2JSSlJBUk1Tcm1qNjhmTF9YaFUwVFVaNWIwaUR5clBPN0JWNkQ1ZURqWWsxNWlyX0hJ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:42",
+    "titulo": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "17:52",
+    "titulo": "Juros futuros recuam, mas ficam distantes das mínimas com decepção sobre fiscal",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTm1oalZfcURlaDdpRnlVdmNkTGpiUDNnNlJqUlAtSTRjRDNfemJBa3FPNk9SLV9sM0c3MjJ4NEdMRkhSZjAwb05MY2VTM0Y3YTk5cHZsdm16ZnZ4VThBV1ZPQ1p6a0d2YlFfT1JWaVZWdkpSU1RGRzRJUkhRYlVST2JPMW9KX1V6T1F5Z0I5UmwxMENyVGd0eU9abFJCUmphRlg0dVNQelZtTGFueklTcGlJTmRCU1I5RTNUdUpVM1RIelMwZWx3cHRybEc3RzlFU0HSAeABQVVfeXFMUG1yRTg1N2lEUmxVNDRicWtoa2FKSm5EN2tCSDN0TUdvMzJjRHM5empRaEJQNUhfajRDRTE3Q2IxU2hsSlUtSkRjQ3NaZkhJcm4zYUFyRE01X2kyUjJLNlUtRkw4ck1fM1BLUDJmZDVPRWg4aGtONUhmWnRINnp4b2dHT2xRY3R5SHc1eUpFTzZfXzJZbGZxWHJocVpyUGRQRmE4NTBpMVEzaHc4S2JlbFgySktxWXdxVi1HX0pQX2phTFlLRmotLWVMT3g3MmdGbUwzSmJ6STRxRGRvbm5nNkE?oc=5",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -2202,6 +2267,41 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em queda, mas fica distante das mínimas após apresentação da PEC de ajuste fiscal",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOX0kxS0ItWmNicUl0TmNYNmxFQ1phM2R6SVdnRlE1cndCc2kyNTV4cjNJVXJfYVR6aXpGaHBxODBVTktqQ05QQk1rdVlEVVhQVHNwNEtmNVBBSTZCQ1ZQRHNkbUlvOHo5Mi1XS3pHVk4tQkF5Nm5lZnpqZ1hTQ280UW41OU56el9WcG5PSWNZSkpmWEhDdXN2ZjFNVVItR1owcHJyeVdDLVFybEFRLXh2LUJLWldpaS1JNm53SEJld3N2M3JzTmh5SFgtS1lEcEJhaW1RR3hXOHNaNkxqNFRpcUd5RnnSAfMBQVVfeXFMTVVDMmxxSGZuMFNFbU1QWlhsNWVmTmN6aVlUT0FMSnZfRnRueFNBd01hcUU1MjNZZl93bTN5ZWJ2Tmp2OEQtQzQ3dmZTTHNBV0JrRXEwZlJNUldnWE9JakE1N0pqWGlhcU8yY1d0cXR3aEpLZU5RdXMyb1RJY1pxbW9xQmdCeXBQSW9WX3NVLUNXeG52VlFTMTlhMXBLRm1oUWd0WWh2OHQ0SWs1bC14RXZvTnY1YWNDSzJUQ2ZhNGxEQ2JSSlJBUk1Tcm1qNjhmTF9YaFUwVFVaNWIwaUR5clBPN0JWNkQ1ZURqWWsxNWlyX0hJ?oc=5",
+   "publicado": "2026-12-07T17:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+   "publicado": "2026-12-07T17:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros recuam, mas ficam distantes das mínimas com decepção sobre fiscal",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTm1oalZfcURlaDdpRnlVdmNkTGpiUDNnNlJqUlAtSTRjRDNfemJBa3FPNk9SLV9sM0c3MjJ4NEdMRkhSZjAwb05MY2VTM0Y3YTk5cHZsdm16ZnZ4VThBV1ZPQ1p6a0d2YlFfT1JWaVZWdkpSU1RGRzRJUkhRYlVST2JPMW9KX1V6T1F5Z0I5UmwxMENyVGd0eU9abFJCUmphRlg0dVNQelZtTGFueklTcGlJTmRCU1I5RTNUdUpVM1RIelMwZWx3cHRybEc3RzlFU0HSAeABQVVfeXFMUG1yRTg1N2lEUmxVNDRicWtoa2FKSm5EN2tCSDN0TUdvMzJjRHM5empRaEJQNUhfajRDRTE3Q2IxU2hsSlUtSkRjQ3NaZkhJcm4zYUFyRE01X2kyUjJLNlUtRkw4ck1fM1BLUDJmZDVPRWg4aGtONUhmWnRINnp4b2dHT2xRY3R5SHc1eUpFTzZfXzJZbGZxWHJocVpyUGRQRmE4NTBpMVEzaHc4S2JlbFgySktxWXdxVi1HX0pQX2phTFlLRmotLWVMT3g3MmdGbUwzSmJ6STRxRGRvbm5nNkE?oc=5",
+   "publicado": "2026-12-07T17:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2231,7 +2331,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T17:38-03:00",
+ "atualizado_em": "2026-12-07T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2239,12 +2339,47 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Juros futuros recuam, mas ficam distantes das mínimas com decepção sobre fiscal",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTm1oalZfcURlaDdpRnlVdmNkTGpiUDNnNlJqUlAtSTRjRDNfemJBa3FPNk9SLV9sM0c3MjJ4NEdMRkhSZjAwb05MY2VTM0Y3YTk5cHZsdm16ZnZ4VThBV1ZPQ1p6a0d2YlFfT1JWaVZWdkpSU1RGRzRJUkhRYlVST2JPMW9KX1V6T1F5Z0I5UmwxMENyVGd0eU9abFJCUmphRlg0dVNQelZtTGFueklTcGlJTmRCU1I5RTNUdUpVM1RIelMwZWx3cHRybEc3RzlFU0HSAeABQVVfeXFMUG1yRTg1N2lEUmxVNDRicWtoa2FKSm5EN2tCSDN0TUdvMzJjRHM5empRaEJQNUhfajRDRTE3Q2IxU2hsSlUtSkRjQ3NaZkhJcm4zYUFyRE01X2kyUjJLNlUtRkw4ck1fM1BLUDJmZDVPRWg4aGtONUhmWnRINnp4b2dHT2xRY3R5SHc1eUpFTzZfXzJZbGZxWHJocVpyUGRQRmE4NTBpMVEzaHc4S2JlbFgySktxWXdxVi1HX0pQX2phTFlLRmotLWVMT3g3MmdGbUwzSmJ6STRxRGRvbm5nNkE?oc=5",
+   "publicado": "2026-12-07T17:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+   "publicado": "2026-12-07T17:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em queda, mas fica distante das mínimas após apresentação da PEC de ajuste fiscal",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOX0kxS0ItWmNicUl0TmNYNmxFQ1phM2R6SVdnRlE1cndCc2kyNTV4cjNJVXJfYVR6aXpGaHBxODBVTktqQ05QQk1rdVlEVVhQVHNwNEtmNVBBSTZCQ1ZQRHNkbUlvOHo5Mi1XS3pHVk4tQkF5Nm5lZnpqZ1hTQ280UW41OU56el9WcG5PSWNZSkpmWEhDdXN2ZjFNVVItR1owcHJyeVdDLVFybEFRLXh2LUJLWldpaS1JNm53SEJld3N2M3JzTmh5SFgtS1lEcEJhaW1RR3hXOHNaNkxqNFRpcUd5RnnSAfMBQVVfeXFMTVVDMmxxSGZuMFNFbU1QWlhsNWVmTmN6aVlUT0FMSnZfRnRueFNBd01hcUU1MjNZZl93bTN5ZWJ2Tmp2OEQtQzQ3dmZTTHNBV0JrRXEwZlJNUldnWE9JakE1N0pqWGlhcU8yY1d0cXR3aEpLZU5RdXMyb1RJY1pxbW9xQmdCeXBQSW9WX3NVLUNXeG52VlFTMTlhMXBLRm1oUWd0WWh2OHQ0SWs1bC14RXZvTnY1YWNDSzJUQ2ZhNGxEQ2JSSlJBUk1Tcm1qNjhmTF9YaFUwVFVaNWIwaUR5clBPN0JWNkQ1ZURqWWsxNWlyX0hJ?oc=5",
+   "publicado": "2026-12-07T17:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar cai a R$ 5,69 com novo pacote fiscal",
    "fonte": "Money Times",
@@ -2292,7 +2427,7 @@
    "tickers": []
   },
   {
-   "titulo": "Cobrança de IOF sobre títulos isentos pode encarecer crédito, mas reduzir competição com o Tesouro",
+   "titulo": "Cobrança de IOF sobre títulos isentos pode encarecer crédito, mas reduz competição com o Tesouro",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/cobranca-de-iof-sobre-titulos-isentos-pode-encarecer-credito-para-empresas-dizem-analistas.shtml",
    "publicado": "2026-12-07T16:45-03:00",
@@ -2330,18 +2465,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
    "publicado": "2026-12-07T16:33-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe com pacote de Lula, mas cai no detalhamento; dólar também recua",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T16:02-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
