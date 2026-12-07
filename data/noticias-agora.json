@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T15:38-03:00",
+  "atualizado_em": "2026-12-07T16:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     170512.0
+     171197.0
     ],
     [
-     "15:23",
-     170495.0
+     "15:25",
+     171119.0
+    ],
+    [
+     "15:30",
+     171145.0
+    ],
+    [
+     "15:35",
+     170911.0
+    ],
+    [
+     "15:40",
+     170848.0
+    ],
+    [
+     "15:45",
+     170485.0
+    ],
+    [
+     "15:50",
+     170455.0
+    ],
+    [
+     "15:53",
+     170405.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.6582
+     5.6564
     ],
     [
-     "15:38",
-     5.6557
+     "15:40",
+     5.657
+    ],
+    [
+     "15:45",
+     5.6559
+    ],
+    [
+     "15:50",
+     5.6565
+    ],
+    [
+     "15:55",
+     5.6732
+    ],
+    [
+     "16:00",
+     5.6724
+    ],
+    [
+     "16:05",
+     5.673
+    ],
+    [
+     "16:08",
+     5.6734
     ]
    ]
   },
@@ -1088,7 +1136,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": null,
+    "ibov30": 0.4,
     "dolar30": -0.16
    },
    {
@@ -1096,6 +1144,47 @@
     "titulo": "Entenda 2ª fase do ajuste fiscal de Lula, que tem trava mais dura para gastos e corte de emendas",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/entenda-2a-fase-do-ajuste-fiscal-de-lula-que-tem-trava-mais-dura-para-gastos-e-corte-de-emendas.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.43,
+    "dolar30": 0.18
+   },
+   {
+    "hora": "15:42",
+    "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTUJtWk54bC1LN21ZUVZMU2VTVUJBdV85TnRpTzh4elprZnRqOWRZdDRYWlM2VkQteV8tRk80dk11N2IxSWZybXE0ZEotT0R2cnVGbWhmNDEyWGRKOWZNTXh6bWI2anFhVDEtaW84bHZIUmxtQlVzSE1NdWJRS0htdXp6ZzRRemNtTVg4c2JDdGc5c09PSlBLaldpNlNpbnRnRjhydHdOVjY4T1FVbTJiOTBoMUxHdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.29
+   },
+   {
+    "hora": "15:44",
+    "titulo": "Com apoio de Vale e BNDES, primeiro fundo brasileiro para minerais críticos capta R$ 400 milhões",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/com-apoio-de-vale-e-bndes-primeiro-fundo-brasileiro-para-minerais-criticos-capta-r-400-milhoes.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:47",
+    "titulo": "Não há crise fiscal estrita no Brasil, diz Felipe Salto, cotado para equipe de Trabuco na Fazenda",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/nao-ha-crise-fiscal-estrita-no-brasil-diz-felipe-salto-cotado-para-equipe-de-trabuco-na-fazenda.shtml",
     "impacto": "medio",
     "ativos": [
      "DI"
@@ -1806,6 +1895,41 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTUJtWk54bC1LN21ZUVZMU2VTVUJBdV85TnRpTzh4elprZnRqOWRZdDRYWlM2VkQteV8tRk80dk11N2IxSWZybXE0ZEotT0R2cnVGbWhmNDEyWGRKOWZNTXh6bWI2anFhVDEtaW84bHZIUmxtQlVzSE1NdWJRS0htdXp6ZzRRemNtTVg4c2JDdGc5c09PSlBLaldpNlNpbnRnRjhydHdOVjY4T1FVbTJiOTBoMUxHdw?oc=5",
+   "publicado": "2026-12-07T15:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Com apoio de Vale e BNDES, primeiro fundo brasileiro para minerais críticos capta R$ 400 milhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/com-apoio-de-vale-e-bndes-primeiro-fundo-brasileiro-para-minerais-criticos-capta-r-400-milhoes.shtml",
+   "publicado": "2026-12-07T15:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Não há crise fiscal estrita no Brasil, diz Felipe Salto, cotado para equipe de Trabuco na Fazenda",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/nao-ha-crise-fiscal-estrita-no-brasil-diz-felipe-salto-cotado-para-equipe-de-trabuco-na-fazenda.shtml",
+   "publicado": "2026-12-07T15:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1835,7 +1959,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T15:38-03:00",
+ "atualizado_em": "2026-12-07T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1843,11 +1967,58 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Não há crise fiscal estrita no Brasil, diz Felipe Salto, cotado para equipe de Trabuco na Fazenda",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/nao-ha-crise-fiscal-estrita-no-brasil-diz-felipe-salto-cotado-para-equipe-de-trabuco-na-fazenda.shtml",
+   "publicado": "2026-12-07T15:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Com apoio de Vale e BNDES, primeiro fundo brasileiro para minerais críticos capta R$ 400 milhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/com-apoio-de-vale-e-bndes-primeiro-fundo-brasileiro-para-minerais-criticos-capta-r-400-milhoes.shtml",
+   "publicado": "2026-12-07T15:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTUJtWk54bC1LN21ZUVZMU2VTVUJBdV85TnRpTzh4elprZnRqOWRZdDRYWlM2VkQteV8tRk80dk11N2IxSWZybXE0ZEotT0R2cnVGbWhmNDEyWGRKOWZNTXh6bWI2anFhVDEtaW84bHZIUmxtQlVzSE1NdWJRS0htdXp6ZzRRemNtTVg4c2JDdGc5c09PSlBLaldpNlNpbnRnRjhydHdOVjY4T1FVbTJiOTBoMUxHdw?oc=5",
+   "publicado": "2026-12-07T15:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publicado": "2026-12-07T15:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Entenda 2ª fase do ajuste fiscal de Lula, que tem trava mais dura para gastos e corte de emendas",
    "fonte": "Folha",
@@ -1938,19 +2109,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T13:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
@@ -1969,18 +2127,6 @@
    "publicado": "2026-12-07T13:25-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
-   "publicado": "2026-12-07T13:23-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
