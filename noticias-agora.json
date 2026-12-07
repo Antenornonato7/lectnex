@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T14:48-03:00",
+  "atualizado_em": "2026-12-07T14:50-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -223,11 +223,15 @@
     ],
     [
      "14:30",
-     170583.0
+     170611.0
     ],
     [
-     "14:33",
-     170639.0
+     "14:35",
+     170576.0
+    ],
+    [
+     "14:36",
+     170579.0
     ]
    ]
   },
@@ -512,11 +516,15 @@
     ],
     [
      "14:45",
+     5.6576
+    ],
+    [
+     "14:50",
      5.6553
     ],
     [
-     "14:48",
-     5.6549
+     "14:51",
+     5.6558
     ]
    ]
   },
@@ -977,7 +985,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.08
    }
   ]
  },
@@ -1671,16 +1679,14 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T14:48-03:00",
+ "atualizado_em": "2026-12-07T14:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
-  "Folha",
-  "Money Times"
+  "Folha"
  ],
  "noticias": [
   {
@@ -1705,19 +1711,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa e dólar: novo pacote fiscal de Lula deixa mercado em compasso de espera",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
-   "publicado": "2026-12-07T13:41-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1765,19 +1758,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe e dólar cai quase 1% com expectativa por pacote fiscal do governo",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
-   "publicado": "2026-12-07T12:29-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
