@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-07",
-  "atualizado_em": "2026-12-07T16:08-03:00",
+  "atualizado_em": "2026-12-07T17:08-03:00",
   "ibov": {
    "anterior": 170284.48,
    "pontos": [
@@ -287,11 +287,55 @@
     ],
     [
      "15:50",
-     170455.0
+     170294.0
     ],
     [
-     "15:53",
-     170405.0
+     "15:55",
+     170187.0
+    ],
+    [
+     "16:00",
+     170084.0
+    ],
+    [
+     "16:05",
+     170044.0
+    ],
+    [
+     "16:10",
+     169712.0
+    ],
+    [
+     "16:15",
+     169212.0
+    ],
+    [
+     "16:20",
+     169047.0
+    ],
+    [
+     "16:25",
+     169015.0
+    ],
+    [
+     "16:30",
+     168911.0
+    ],
+    [
+     "16:35",
+     168492.0
+    ],
+    [
+     "16:40",
+     168553.0
+    ],
+    [
+     "16:45",
+     168363.0
+    ],
+    [
+     "16:50",
+     168446.0
     ]
    ]
   },
@@ -640,11 +684,59 @@
     ],
     [
      "16:05",
-     5.673
+     5.6699
     ],
     [
-     "16:08",
-     5.6734
+     "16:10",
+     5.6824
+    ],
+    [
+     "16:15",
+     5.6917
+    ],
+    [
+     "16:20",
+     5.6962
+    ],
+    [
+     "16:25",
+     5.6897
+    ],
+    [
+     "16:30",
+     5.6947
+    ],
+    [
+     "16:35",
+     5.6904
+    ],
+    [
+     "16:40",
+     5.6963
+    ],
+    [
+     "16:45",
+     5.6974
+    ],
+    [
+     "16:50",
+     5.6974
+    ],
+    [
+     "16:55",
+     5.6929
+    ],
+    [
+     "17:00",
+     5.6909
+    ],
+    [
+     "17:05",
+     5.6903
+    ],
+    [
+     "17:08",
+     5.6901
     ]
    ]
   },
@@ -1149,7 +1241,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.43,
+    "ibov30": -0.53,
     "dolar30": 0.18
    },
    {
@@ -1162,8 +1254,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.29
+    "ibov30": -0.66,
+    "dolar30": 0.45
    },
    {
     "hora": "15:44",
@@ -1177,8 +1269,8 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.66,
+    "dolar30": 0.45
    },
    {
     "hora": "15:47",
@@ -1188,6 +1280,32 @@
     "impacto": "medio",
     "ativos": [
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.75,
+    "dolar30": 0.63
+   },
+   {
+    "hora": "16:40",
+    "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.11
+   },
+   {
+    "hora": "16:47",
+    "titulo": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/07/lilly-makes-case-for-growth-beyond-obesity-as-cyclical-fears-hit-ai-stocks.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1930,6 +2048,28 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+   "publicado": "2026-12-07T16:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/07/lilly-makes-case-for-growth-beyond-obesity-as-cyclical-fears-hit-ai-stocks.html",
+   "publicado": "2026-12-07T16:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1959,7 +2099,7 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-07T16:08-03:00",
+ "atualizado_em": "2026-12-07T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1967,11 +2107,92 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha",
-  "InfoMoney",
-  "Money Times"
+  "Exame",
+  "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "Bitcoin volatility surpasses FTX collapse turmoil",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/bitcoin-volatility-surpasses-ftx-collapse-turmoil.html",
+   "publicado": "2026-12-07T16:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/07/lilly-makes-case-for-growth-beyond-obesity-as-cyclical-fears-hit-ai-stocks.html",
+   "publicado": "2026-12-07T16:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+   "publicado": "2026-12-07T16:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
+   "publicado": "2026-12-07T16:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa perde os 170 mil pontos diante de novos ajustes fiscais; dólar cai",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
+   "publicado": "2026-12-07T16:33-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa bate mínima e cai quase 1% após governo apresentar novo pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdzFVLUZnS3FBZEpCMlQyYldVS2ViNUJjY3JycGhRaHRmaWxEQ3JKR0FPSWo0MFVyOGZNMmJXZmFZM0dXVzRCa0ptVWVtbUJuUlZoWkVFT3RLTDJuOFlxM0hUbjRqOU5NV0tlNzBGb0ZXNGQzRU9DVjhQUXBkQXlsa0pqdXdpUHRhRlBkRnhqeVp2Qmo1cG04Y2hDWnlHYzVDc3JMMkktMkFwQnRpLUo0UjhwcTd2NWkyTTRublFmNGNrX0lKb1UzZExpU284WjFBQS10WGdfRFVZM0JQcWdsaDRn0gHnAUFVX3lxTE54djVsQTY1UG45NHVMQndGc0ZmODgzTXNvNjg5eWprblZweFhuamhnbVNNeVQ3cWlCSE1tenFFdzduNUl1dHNQNEJYNElYb0kzM3gySUdtRzU4dWpZOHJvWlBFMTZra1U1MnVJVEFBbmZDY1paeURvZjdic2d3MHhseGFDQnAxNWlVLUFHNDBtakRqNEdybEZyNUpxNEFaLV9DTDBmemR2YVVTMDFJa2FPMWZLS3UzWVp1VndFWE1ObzRTWExqcnctYlpucU9tY1lhOFBDLXh4UVAwaUdvSlUxb0lCZHpsNA?oc=5",
+   "publicado": "2026-12-07T16:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe com pacote de Lula, mas cai no detalhamento; dólar também recua",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84ZHRyNDlIcWl4Tk55cGJTWWJlUWlmTzluVXlUdWFGVzJianRMMHRZeGhBM0xjMExLU2dQR1g4WlczQ292d0FxOVhhbW9jaTVMc1NMSHAwVl9zMERiVUt3bFQ1WnpiVVMyZWFJ?oc=5",
+   "publicado": "2026-12-07T16:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Não há crise fiscal estrita no Brasil, diz Felipe Salto, cotado para equipe de Trabuco na Fazenda",
    "fonte": "Folha",
@@ -1997,17 +2218,6 @@
    ]
   },
   {
-   "titulo": "Economia de R$ 75,5 bi: Governo bate martelo sobre pacote fiscal; veja principais pontos",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTUJtWk54bC1LN21ZUVZMU2VTVUJBdV85TnRpTzh4elprZnRqOWRZdDRYWlM2VkQteV8tRk80dk11N2IxSWZybXE0ZEotT0R2cnVGbWhmNDEyWGRKOWZNTXh6bWI2anFhVDEtaW84bHZIUmxtQlVzSE1NdWJRS0htdXp6ZzRRemNtTVg4c2JDdGc5c09PSlBLaldpNlNpbnRnRjhydHdOVjY4T1FVbTJiOTBoMUxHdw?oc=5",
-   "publicado": "2026-12-07T15:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
@@ -2031,59 +2241,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa perde fôlego à espera de nova proposta fiscal; dólar cede",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS0pmamVHS2gyOTBncmVlal9UZ3l0S2tMaHdiZDFXcmIwcmxoVkNaX19LVWtYSURBeVpFSFR4WXVJV2ZSWDZHd2kyMFI0eU9ENlVFeFY1dld5R25CaGd1eV90SlBQcE05d0tvaHJuRmZGQXVjTEhmcGlxcDc1SGc1dmtHMExIMnM5WkE2ZEt1c2FCcjNScm1RRWpwc0NDRm90cnpGMA?oc=5",
-   "publicado": "2026-12-07T15:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco do Brasil (BBAS3) se torna aposta controversa entre os bancões para 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTGNCbmFMT2s5NklNZDNzZ2xtT3R2b2dqY2VRSURjWE5EVXFNbDNCanBUS3ZMT0E3N005SDN3VHVna2E4Z3ZObE0taTJQUXYtRXduQXdfcnh5UkFrbHVJazByeDJuWWNYZ18wZW1lSHgxSW9GRzdQMFozamNrVFBGaEdhSTFwcWxobW1NN2FiWVhmMDRoYnExd3hqR0czZTVraWI3SHdOR0h4Nm45Q3YxY1A2U3dYZ9IBuwFBVV95cUxObi1WeEdKeHl1ZklkUk1CY0hpZDZKdUlBSUFkcXF0NG1QckJweHFCd0doZktLOEphaWVHTmplZG5vQXhJN2dwUVo0REF6dy1PSWlSQUtPa3N1LU85cGdGXzFvZkxOYmpLMDhHOGdobXRNdGNfVE5zclhUU1UtS0h0Z2ZGTFRiRWNHaW5KOGdENzV2T1ZReVRJdkotajhlZGhnVm5fd2VibEtleW5VY003emlVVGl1U3NUTTRj?oc=5",
-   "publicado": "2026-12-07T15:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
-   "titulo": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
-   "publicado": "2026-12-07T15:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petrobras e Prio arrematam cargas de petróleo do campo de Búzios em leilão, diz PPSA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbl9UcnZDQU4tV0I3OEt3ZXFvR3FkQXFvS001cE93ZGJxalhJdWktdzNLTHh3QkdKWGZMeEJ3YjlSWjdXeVhIMUdGbG5HUVk5NVRUUkR3Yll0d2ZUYVVhRDZNQy10djVFd3Ata2E2Vy1LZGJ2UnR3cHpDcmtvcVJXMGpQc1hJMDBRaE53WVBNQ0VXUDNHYVdtYjc1SlR0WWdubVlBQ3BmeURNVE52Q3Nodm51Q3c1elpMYjNHYWpVa9IBxAFBVV95cUxOakFWN2h5TTl5SkI3R0NBMnZjemxmMl9lUkRrLTMxZU1DXzB3Zl9HUDJzV2RzYm9VVHhOT24wWEtkSmRxdWU1VUcyTHFQZmlETkJEcHpocUhjY2pkLVRfYS1oUVVId2IweEczbjZoUjBjRXdubVBVdWZxWF9WLVN2N0djcmhPY1ZaUlUzeG1Sa3luTEppdzFBUHpWRkdYX0xaa3hLTjFIVEMyMm9qSk9TZG56bDkxS1huT0RNQ0NERmw1UzVw?oc=5",
-   "publicado": "2026-12-07T14:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4",
-    "PRIO3"
-   ]
-  },
-  {
    "titulo": "Plataforma gigante chega ao pré-sal, e Petrobras quer ampliar produção",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-gigante-chega-ao-pre-sal-e-petrobras-quer-ampliar-producao",
@@ -2095,53 +2252,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Warren Buffett destinou bilhões a grupos de esquerda e movimentos anticapitalistas, diz jornal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/warren-buffett-destinou-bilhoes-a-grupos-de-esquerda-e-movimentos-anticapitalistas-diz-jornal.shtml",
-   "publicado": "2026-12-07T14:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
-   "publicado": "2026-12-07T13:36-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Novo pacote fiscal prevê aumento de tributação de bancos e criação de contribuição para big techs",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-fiscal-do-governo-preve-aumento-da-csll-dos-bancos-e-criacao-de-cide-para-bigs-techs.shtml",
-   "publicado": "2026-12-07T13:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
-   "publicado": "2026-12-07T13:12-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
