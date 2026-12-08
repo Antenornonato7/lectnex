@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T10:08-03:00",
+  "atualizado_em": "2026-12-08T10:37-03:00",
+  "ibov": {
+   "anterior": 168866.78,
+   "pontos": [
+    [
+     "10:00",
+     167777.0
+    ],
+    [
+     "10:05",
+     168008.0
+    ],
+    [
+     "10:10",
+     167492.0
+    ],
+    [
+     "10:15",
+     167206.0
+    ],
+    [
+     "10:20",
+     166961.0
+    ],
+    [
+     "10:22",
+     166974.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6872,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.7648
+     5.762
     ],
     [
-     "10:08",
-     5.7625
+     "10:10",
+     5.7608
+    ],
+    [
+     "10:15",
+     5.7652
+    ],
+    [
+     "10:20",
+     5.7656
+    ],
+    [
+     "10:25",
+     5.7709
+    ],
+    [
+     "10:30",
+     5.7725
+    ],
+    [
+     "10:35",
+     5.7742
+    ],
+    [
+     "10:37",
+     5.7765
     ]
    ]
   },
@@ -79,6 +132,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.62
    },
    {
@@ -92,6 +146,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.4
    },
    {
@@ -105,6 +160,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.41
    },
    {
@@ -118,7 +174,23 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.4
+   },
+   {
+    "hora": "09:26",
+    "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.39
    },
    {
     "hora": "09:30",
@@ -130,6 +202,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.37
    },
    {
@@ -142,6 +215,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.41
    },
    {
@@ -155,6 +229,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.41
    },
    {
@@ -169,7 +244,8 @@
     "tickers": [
      "BBAS3"
     ],
-    "dolar30": 0.38
+    "ibov30": null,
+    "dolar30": 0.33
    },
    {
     "hora": "09:42",
@@ -182,7 +258,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.21
+    "ibov30": null,
+    "dolar30": 0.18
    },
    {
     "hora": "09:43",
@@ -195,7 +272,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.21
+    "ibov30": null,
+    "dolar30": 0.18
    },
    {
     "hora": "09:43",
@@ -208,7 +286,62 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.21
+    "ibov30": null,
+    "dolar30": 0.18
+   },
+   {
+    "hora": "10:13",
+    "titulo": "Ibovespa cai 1% com pacote fiscal na véspera da 'Super Quarta'; 5 coisas para saber antes de investir hoje (8)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBITGN1ME1WMnRJYWxXOHUtemkxSWo4X2JSTTBpY3BETFpvWFB6cnU1XzZRX2o2UnNtcnF5SzdxYjF1a1c3M3k1QmVJeE1Xb1MzdU12aHd0WE5aNC1pQU9JY3c5RVE3LWZXYTEtY1lB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:27",
+    "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:29",
+    "titulo": "Tesouro sobe com PL do ajuste fiscal e dólar no radar; Prefixado 2032 paga 14,61%",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVhsc2xmNzBEQld4OVVxZ3FQYjlsbTlSRkxrM3dFTWZta1FnY3FBWXhhLUNqaHBzaTh0OHlkajZQNzRNejRQQkhTeWRyTTVZV2ZNZVpNUDZyWVFvTUtxUWs0eDhwejlsMm1qSDZQTnpJLWpxaVpWYzl0SE1reVVNMEQwTzJEb0VaQ2xocTg1UDQzN1oyZXktS1VKcnFmZURMTHY3RGFsQ2toN2x1UXA2X0lXUE1rRnRNaXpOXzk1a0ludTJsMXV4b3ZBbDV1MGQ2Y3JGb0RpR1QxQTRwZWc?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:30",
+    "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -563,6 +696,19 @@
    "tickers": []
   },
   {
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-08T09:26-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Juros futuros têm alta firme diante da desconfiança do mercado com o novo pacote fiscal",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQWkwZlhBUk9nZ1pPcWVSTGJ3SXVORU1qY21mYVJnaXl6ZUVlSEhKTElUT2c4STJBdXVGVjhoOTFUN0RpY1NERzVtLVFZcGZ6cmVwVjB1OXpHSHF4ZFR3M2x6R0FQRTlhZG5qOHAydVdqUmFUS3ZqbVRod0dpdGgtUy1wR1VRcDlYZjJDMWI5dVhabWdsaVkwejJqakxodVI3bVhsSkdVMjVYb2ctWHd1dXdGZDZDQnkwdjhwajR5ZWhzalhPRGFUUVdkU3FFMWp1Z3hWb0VEVlFwTGI2ckHSAewBQVVfeXFMTkthbnRXblRycXdpTm1LeElFU19FektZcTRtcHZzbkJ3bUxIbDVWVkl1T3NnN1BoOGRVY21JZ3p5MDJVN3dMam5uR1VvTHUxeDVXVWM3WGJGaktVRkdLMUN4RG5mVl9scHkyVmJnMEptYXFRUHdoMjlsSHpPeXdzMFpQZ3p2ZDlnd1lIUTZCZ29xVGFXZVNnbDFZaW9xM1RfWmUxcVlVX2Ita0RTVzdZZHkwRW9RcUV0cUZwemZSWkZ5WFdLWF8zRXJmT2xtRzZTdm4tTzhkY0VGdlhNYkMtZjEzQTYxR1RTNjhEckE?oc=5",
@@ -644,6 +790,52 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com pacote fiscal na véspera da 'Super Quarta'; 5 coisas para saber antes de investir hoje (8)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBITGN1ME1WMnRJYWxXOHUtemkxSWo4X2JSTTBpY3BETFpvWFB6cnU1XzZRX2o2UnNtcnF5SzdxYjF1a1c3M3k1QmVJeE1Xb1MzdU12aHd0WE5aNC1pQU9JY3c5RVE3LWZXYTEtY1lB?oc=5",
+   "publicado": "2026-12-08T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
+   "publicado": "2026-12-08T10:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro sobe com PL do ajuste fiscal e dólar no radar; Prefixado 2032 paga 14,61%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVhsc2xmNzBEQld4OVVxZ3FQYjlsbTlSRkxrM3dFTWZta1FnY3FBWXhhLUNqaHBzaTh0OHlkajZQNzRNejRQQkhTeWRyTTVZV2ZNZVpNUDZyWVFvTUtxUWs0eDhwejlsMm1qSDZQTnpJLWpxaVpWYzl0SE1reVVNMEQwTzJEb0VaQ2xocTg1UDQzN1oyZXktS1VKcnFmZURMTHY3RGFsQ2toN2x1UXA2X0lXUE1rRnRNaXpOXzk1a0ludTJsMXV4b3ZBbDV1MGQ2Y3JGb0RpR1QxQTRwZWc?oc=5",
+   "publicado": "2026-12-08T10:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
+   "publicado": "2026-12-08T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -666,9 +858,14 @@
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSVRSWWd6dUkzVDI5NmR4YTV0TkV0b1pWNlJSR1FjeV96TFRjRzBjYTZheDJmNjBSdm9uTXA4UTcwamp3aXp6ekxhQ01YMWd6OW5qYW9MWnpyOXpiUWNWR3ZDMWU5eWlKb0dUdkc2RHI1dHkwUXFNeE4zRTljYnNZS0pUckVmaTRTcW5RXzNqNlZUY1FoUkxqLXowRGtNcGRWdFB5ag?oc=5",
    "titulo": "Dólar abre em alta com reação negativa ao pacote fiscal do governo",
    "em": "2026-12-08T12:50:30+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
+   "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T10:08-03:00",
+ "atualizado_em": "2026-12-08T10:37-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -682,6 +879,77 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
+   "publicado": "2026-12-08T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro sobe com PL do ajuste fiscal e dólar no radar; Prefixado 2032 paga 14,61%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVhsc2xmNzBEQld4OVVxZ3FQYjlsbTlSRkxrM3dFTWZta1FnY3FBWXhhLUNqaHBzaTh0OHlkajZQNzRNejRQQkhTeWRyTTVZV2ZNZVpNUDZyWVFvTUtxUWs0eDhwejlsMm1qSDZQTnpJLWpxaVpWYzl0SE1reVVNMEQwTzJEb0VaQ2xocTg1UDQzN1oyZXktS1VKcnFmZURMTHY3RGFsQ2toN2x1UXA2X0lXUE1rRnRNaXpOXzk1a0ludTJsMXV4b3ZBbDV1MGQ2Y3JGb0RpR1QxQTRwZWc?oc=5",
+   "publicado": "2026-12-08T10:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
+   "publicado": "2026-12-08T10:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China responde CEO da Anthropic e diz que apoia estrutura global para ter IA 'sob controle'",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/china-responde-ceo-da-anthropic-e-diz-que-apoia-estrutura-global-para-ter-ia-sob-controle.shtml",
+   "publicado": "2026-12-08T10:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com pacote fiscal na véspera da 'Super Quarta'; 5 coisas para saber antes de investir hoje (8)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBITGN1ME1WMnRJYWxXOHUtemkxSWo4X2JSTTBpY3BETFpvWFB6cnU1XzZRX2o2UnNtcnF5SzdxYjF1a1c3M3k1QmVJeE1Xb1MzdU12aHd0WE5aNC1pQU9JY3c5RVE3LWZXYTEtY1lB?oc=5",
+   "publicado": "2026-12-08T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar abre em alta com reação negativa ao pacote fiscal do governo",
    "fonte": "CNN Brasil",
@@ -699,18 +967,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaE56QU1NU1Y2YlNLYkJMX0FiWVo2TFUyTUU3M1VwVU43ZmdzOG5IdnlSNGxFekZBTGVfWnFTT29lSVkyMDFMREEzblNRcUdVQmtXaGpWMV9PRklobXQyNXlTdzlOVXlfaXNNSmVzaGFtTnpzVEhKeDBLREc3TGdUMzI3azM1MFhZd2c1NVVLam5idEVnY3ZxSkVIcXRNWUhtdHpCc09FMExfS0hWeFh0ZWI3bWgwN0tMa1NLV3ZLSQ?oc=5",
    "publicado": "2026-12-08T09:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Peterson: Kevin Warsh wants a more open debate behind the Fed's closed doors",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T09:37-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -756,18 +1012,6 @@
    "tickers": []
   },
   {
-   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
-   "publicado": "2026-12-08T09:33-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Agenda econômica: o que pode mexer com a Bolsa e o dólar nesta terça-feira (8)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWEpCLUVONC01X2xvTmk0TVR0cEx6am1FOEVTZm1CNUdEVlkyY0ZYRnhkcW1iSWNUa1hmVkNYaHp3bUVjZWZTTmF2U2tUY1BGSUJMWGNOYUhwN1JxMnFuQ2dPRHNjeHdiR19XbjlJMUFBZ1RXMzhESml0QVhPWm9yRFk1ZkU5UFY1T2gzeWIyVXpYVGRrMlRzcEtkdHZBc1lKdWc1MlJBSFlPT2lpengwUA?oc=5",
@@ -779,12 +1023,14 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros têm alta firme diante da desconfiança do mercado com o novo pacote fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQWkwZlhBUk9nZ1pPcWVSTGJ3SXVORU1qY21mYVJnaXl6ZUVlSEhKTElUT2c4STJBdXVGVjhoOTFUN0RpY1NERzVtLVFZcGZ6cmVwVjB1OXpHSHF4ZFR3M2x6R0FQRTlhZG5qOHAydVdqUmFUS3ZqbVRod0dpdGgtUy1wR1VRcDlYZjJDMWI5dVhabWdsaVkwejJqakxodVI3bVhsSkdVMjVYb2ctWHd1dXdGZDZDQnkwdjhwajR5ZWhzalhPRGFUUVdkU3FFMWp1Z3hWb0VEVlFwTGI2ckHSAewBQVVfeXFMTkthbnRXblRycXdpTm1LeElFU19FektZcTRtcHZzbkJ3bUxIbDVWVkl1T3NnN1BoOGRVY21JZ3p5MDJVN3dMam5uR1VvTHUxeDVXVWM3WGJGaktVRkdLMUN4RG5mVl9scHkyVmJnMEptYXFRUHdoMjlsSHpPeXdzMFpQZ3p2ZDlnd1lIUTZCZ29xVGFXZVNnbDFZaW9xM1RfWmUxcVlVX2Ita0RTVzdZZHkwRW9RcUV0cUZwemZSWkZ5WFdLWF8zRXJmT2xtRzZTdm4tTzhkY0VGdlhNYkMtZjEzQTYxR1RTNjhEckE?oc=5",
-   "publicado": "2026-12-08T09:30-03:00",
-   "impacto": "medio",
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-08T09:26-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -814,18 +1060,6 @@
    "tickers": []
   },
   {
-   "titulo": "Exportações da China sobem 30,2% e superávit comercial atinge US$ 1,16 trilhão",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/exportacoes-da-china-sobem-302-e-superavit-comercial-atinge-us-116-trilhao.shtml",
-   "publicado": "2026-12-08T08:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Kinea volta a aplicar juros no Brasil após indicação de Trabuco, com expectativa de Selic menor",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOTFmRUs3TzNEekZsX1RQaU5Ia25TYTJpLXo3TEZNbERxLThlemo1dDVYXzBMTXBWN1p2bW1HQWl0S1g0UDkzaEZxTWpQaDY5bEI5R2NwME9BRDBXcGRZMVVINkJYUGNMSHQ5eHo0ckNyOThuN2xWMWxZNmdZLTF5QzVtSjJaQ1YwRWU0elV0dldab0p4dzZyRlExTHRJakpnQW1JMnl1MTlnalktU2Zub0lBTDhfN0pBU3QzNnlLUU9rX3ByaFJmOHRZUmk0UUhkM2xUNXRaRTlUVVJHUXdGRHpsenBIUTFGckNsNk9BU2Ffc2FiMVE?oc=5",
@@ -833,41 +1067,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Manhã no mercado: Pacote fiscal segue no radar na véspera das decisões do Copom e do Fed",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPc0gxcmxVOFJzOU9SbGJUUmJVS2RaMFhDZjRCeWU2bWl0RU42dHZfbHVYMzk5UFhxRG5ETHJRRFdNeGRteVRvRzR5S0hrd2JuWENiNDhlOXE3bWpjTkZuSW82VE95NmhneTUxUlloeVZHR2R1aXJpU2R3cDBNYWpmdHNYUWFNMDdOODRQYmNEUkt0WVRUVWdKTlJlYjJQSHdYaE8wV3g1bjZBbi1HMWtTd01rd1ZPcnFRRzVBR0pLNW92c3NpcDdRS3lkZFBnU0dVR3haOGVLM244cjZUcFHSAewBQVVfeXFMT2kxekNwd1hDQzNoNFpiSWFyem1kMU9XYno5cDZFaWtRS3ZzeW1iTFU4Vm9wSEZuTldXemF0ajJ1NU5JcFpnYk40anRmd1FsOHhNUEMxMUh4Q0NYWlVqUVI2Y3llQXlKM2ZaUnB3b21GeWVJRlp1eEE5aFlkdHBxWjhaRVdQSGVMVi14VEsweFhGbFhRNW55MmpRbTBSUjdaTkRfZ1pKajlhUk5PSm5Xbnc4WFkzdTA2VjAyaHpyVDh5MHUwQ0d4VXBtaU9PT0pFd2tmeDdESElzdzVKVi1GaFROZ2IxcE5mVF9yTzk?oc=5",
-   "publicado": "2026-12-08T08:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Brasil anuncia emissão de US$ 750 milhões em 'panda bonds' na China",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZ19lN01TZzJ6ckkyWDNsT1ptNEpwZUtycGloVzdOaXJyLW85aE82Yk5NMzFlLVFleUlnbVFtem9zcVFSdUdrbHlxUmxlT1ZCWm1JX3Q4NVFFNDFLUEFHMWdLTTVWMGFYZlVuMTE4TkRrd3Z6WnU5UXVkMFpMTUJHZTY3SFpCcU8tc19LamxvbG8zNzBpZ25iejVReWZ1cTZZTXlvdlNSUkhkMnRxME5nT2JSVjlRYUZVbHZrYUROVjU0NDRFSFNZTm9kTTV2VzUyaE56RDhZNDjSAecBQVVfeXFMT0ZEemlzTTFrY3ZtdXN0Z1M0M0FEc0loY0N4cGtfeTR4STB2dXotMHFwSnVXMHhlZFc1YWt0Ry04UGR2LVhxcXg2c010SGh3cExndHhTVWo1SE94UXFrZlBQLTVnZFg5c2tfMmcwZ0xENVh1OGNQQVpLRnZ4cWszQVZ3OHQ2MFN4b3lJSndfSUx2TjRGakhRX3R6dU5UTVhIbERGRFJTUHN4b2YzUThLRzJMbFdrMkZiV2lKSEFOY3Q5ZWc1YjIyXzBEVGlCNHJEeU1LYXVyQlRVSkczWlcxTThINVVWNFVF?oc=5",
-   "publicado": "2026-12-08T08:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros ainda refletem desconfiança do mercado sobre desafio fiscal de Trabuco; entenda",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/juros-futuros-ainda-refletem-desconfianca-do-mercado-sobre-desafio-fiscal-de-trabuco-entenda.shtml",
-   "publicado": "2026-12-08T08:00-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
