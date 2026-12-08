@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T16:03-03:00",
+  "atualizado_em": "2026-12-08T16:05-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -283,11 +283,15 @@
     ],
     [
      "15:45",
-     167618.0
+     167686.0
     ],
     [
-     "15:48",
-     167619.0
+     "15:50",
+     167654.0
+    ],
+    [
+     "15:51",
+     167671.0
     ]
    ]
   },
@@ -632,11 +636,15 @@
     ],
     [
      "16:00",
-     5.7259
+     5.7239
     ],
     [
-     "16:03",
-     5.7246
+     "16:05",
+     5.7219
+    ],
+    [
+     "16:06",
+     5.7219
     ]
    ]
   },
@@ -1134,6 +1142,19 @@
     "tickers": [],
     "ibov30": 0.11,
     "dolar30": -0.13
+   },
+   {
+    "hora": "16:03",
+    "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1860,6 +1881,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+   "publicado": "2026-12-08T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1889,18 +1921,29 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T16:03-03:00",
+ "atualizado_em": "2026-12-08T16:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+   "publicado": "2026-12-08T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
    "fonte": "CNBC",
@@ -1910,6 +1953,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T15:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1963,18 +2019,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/bonds-federal-reserve-kevin-warsh-rates.html",
    "publicado": "2026-12-08T13:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T13:05-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
