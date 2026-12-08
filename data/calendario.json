@@ -1,55 +1,21 @@
 {
-  "atualizado_em": "2026-12-07T16:45:00-03:00",
+  "atualizado_em": "2026-12-08T07:45:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-07",
-      "hora": "08h25",
+      "data": "2026-12-08",
+      "hora": "09h",
       "pais": "BR",
-      "evento": "Boletim Focus (BCB)",
-      "importancia": 1,
+      "evento": "Vendas no varejo (out, IBGE)",
+      "importancia": 2,
       "anterior": null,
-      "consenso": null,
-      "resultado": "IPCA 2026: 5,18% (de 5,17%); IPCA 2027: 5,32% (de 5,19%); Selic fim de 2026: 13,75% e de 2027: 13,00% (estáveis); dólar fim de 2026: R$ 5,60; PIB 2027: 0,71% (de 0,90%)",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Último boletim antes do Copom de 9/12. No Focus de 30/11: IPCA 2026 em 5,17%, Selic de fim de 2026 em 13,75% e dólar em R$ 5,60.",
-      "tipo": "focus",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-07",
-      "hora": "15h",
-      "pais": "US",
-      "evento": "Leilão de títulos de 3 anos do Tesouro dos EUA (US$ 58 bi)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Taxa máxima de 4,819% (4,637% no leilão de novembro); demanda de 2,74 vezes a oferta, acima da média de 2,62 dos 10 leilões anteriores; estrangeiros e fundos (indiretos) levaram 70,2%",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Abre a semana de leilões de 3, 10 e 30 anos; demanda fraca pressiona os Treasuries, com o 10 anos perto de 5%.",
-      "tipo": "leilao-treasury",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-07",
-      "hora": "A definir",
-      "pais": "BR",
-      "evento": "Protocolo da PEC do ajuste fiscal no Senado",
-      "importancia": 3,
-      "anterior": null,
-      "consenso": null,
+      "consenso": "−0,5% no mês",
       "resultado": null,
       "impacto": {
         "di": "volatil",
-        "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Segundo a CNN Brasil, a PEC começa a tramitar na segunda no Senado, com relatoria de Camilo Santana; o governo quer aprová-la antes da votação do Orçamento de 2027, em 17/12. No domingo, Lula descartou cortes em saúde, educação e benefícios sociais. Sem horário de protocolo e sem número oficial.",
-      "tipo": "pacote-fiscal",
+      "nota": "Previsão citada pelo InfoMoney. Último dado de atividade antes da decisão do Copom de 9/12.",
+      "tipo": "varejo-brasil",
       "surpresa": null
     },
     {
@@ -58,7 +24,7 @@
       "pais": "US",
       "evento": "Balança comercial dos EUA (out)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "Déficit de US$ 105,0 bi",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -89,7 +55,7 @@
       "data": "2026-12-08",
       "hora": "22h30",
       "pais": "CN",
-      "evento": "Inflação ao consumidor da China (nov)",
+      "evento": "Inflação ao consumidor e ao produtor da China (nov)",
       "importancia": 1,
       "anterior": "+0,7% em 12 meses",
       "consenso": null,
@@ -205,6 +171,23 @@
       },
       "nota": "Primeiras falas de diretores depois da decisão de 9/12 (Waller às 16h e Cook às 16h15, horário de Brasília, segundo a agenda do Fed).",
       "tipo": "fala-fed",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-15",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Inflação ao produtor — PPI (nov)",
+      "importancia": 2,
+      "anterior": "+0,3% no mês",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros esperada do Fed.",
+      "tipo": "ppi-eua",
       "surpresa": null
     }
   ]
