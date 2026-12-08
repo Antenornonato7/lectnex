@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:38-03:00",
+  "atualizado_em": "2026-12-08T12:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     166943.0
+     166966.0
     ],
     [
-     "11:23",
-     167018.0
+     "11:25",
+     167193.0
+    ],
+    [
+     "11:30",
+     167079.0
+    ],
+    [
+     "11:35",
+     167374.0
+    ],
+    [
+     "11:40",
+     167147.0
+    ],
+    [
+     "11:45",
+     166789.0
+    ],
+    [
+     "11:50",
+     167092.0
+    ],
+    [
+     "11:53",
+     167122.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
+     5.7681
+    ],
+    [
+     "11:40",
      5.7675
     ],
     [
-     "11:38",
-     5.7673
+     "11:45",
+     5.7667
+    ],
+    [
+     "11:50",
+     5.7627
+    ],
+    [
+     "11:55",
+     5.7643
+    ],
+    [
+     "12:00",
+     5.7652
+    ],
+    [
+     "12:05",
+     5.7672
+    ],
+    [
+     "12:08",
+     5.7696
     ]
    ]
   },
@@ -533,7 +581,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.29,
     "dolar30": -0.2
    },
    {
@@ -547,14 +595,55 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.13,
+    "dolar30": -0.43
    },
    {
     "hora": "11:19",
     "titulo": "Projeto de ajuste fiscal permite a bancos quitar tributos com créditos",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/projeto-de-ajuste-fiscal-permite-a-bancos-quitar-tributos-com-creditos.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.01,
+    "dolar30": -0.39
+   },
+   {
+    "hora": "11:37",
+    "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "11:57",
+    "titulo": "PT reivindica relatoria do ajuste na Câmara, em 'recado ao mercado' sobre responsabilidade fiscal",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pt-reivindica-relatoria-do-ajuste-na-camara-em-recado-ao-mercado-sobre-responsabilidade-fiscal.shtml",
     "impacto": "medio",
     "ativos": [
      "DI"
@@ -1162,6 +1251,41 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
+   "publicado": "2026-12-08T11:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+   "publicado": "2026-12-08T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PT reivindica relatoria do ajuste na Câmara, em 'recado ao mercado' sobre responsabilidade fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pt-reivindica-relatoria-do-ajuste-na-camara-em-recado-ao-mercado-sobre-responsabilidade-fiscal.shtml",
+   "publicado": "2026-12-08T11:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1191,7 +1315,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:38-03:00",
+ "atualizado_em": "2026-12-08T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1207,6 +1331,53 @@
  ],
  "noticias": [
   {
+   "titulo": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/trafigura-earnings-oil-iran-war.html",
+   "publicado": "2026-12-08T12:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PT reivindica relatoria do ajuste na Câmara, em 'recado ao mercado' sobre responsabilidade fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pt-reivindica-relatoria-do-ajuste-na-camara-em-recado-ao-mercado-sobre-responsabilidade-fiscal.shtml",
+   "publicado": "2026-12-08T11:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+   "publicado": "2026-12-08T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
+   "publicado": "2026-12-08T11:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
    "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
@@ -1215,18 +1386,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trafigura to pay a record $8 billion to its 1,400 traders on Iran war windfall",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/trafigura-earnings-oil-iran-war.html",
-   "publicado": "2026-12-08T11:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -1290,31 +1449,6 @@
    "tickers": []
   },
   {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T10:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Lula deve escolher Rossano Maranhão para presidir Banco do Brasil diante de crise",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-deve-escolher-rossano-maranhao-para-presidir-banco-do-brasil-diante-de-crise.shtml",
-   "publicado": "2026-12-08T10:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
    "titulo": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/sp-500-on-pace-for-average-2026-return.html",
@@ -1371,18 +1505,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar abre em alta com reação negativa ao pacote fiscal do governo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSVRSWWd6dUkzVDI5NmR4YTV0TkV0b1pWNlJSR1FjeV96TFRjRzBjYTZheDJmNjBSdm9uTXA4UTcwamp3aXp6ekxhQ01YMWd6OW5qYW9MWnpyOXpiUWNWR3ZDMWU5eWlKb0dUdkc2RHI1dHkwUXFNeE4zRTljYnNZS0pUckVmaTRTcW5RXzNqNlZUY1FoUkxqLXowRGtNcGRWdFB5ag?oc=5",
-   "publicado": "2026-12-08T09:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
