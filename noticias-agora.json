@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:10-03:00",
+  "atualizado_em": "2026-12-08T11:13-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -51,7 +51,11 @@
     ],
     [
      "10:55",
-     166521.0
+     166711.0
+    ],
+    [
+     "10:58",
+     166822.0
     ]
    ]
   },
@@ -164,7 +168,11 @@
     ],
     [
      "11:10",
-     5.7862
+     5.7942
+    ],
+    [
+     "11:13",
+     5.7947
     ]
    ]
   },
@@ -374,7 +382,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.22,
+    "ibov30": -0.11,
     "dolar30": 0.17
    },
    {
@@ -388,7 +396,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.22,
+    "ibov30": -0.11,
     "dolar30": 0.17
    },
    {
@@ -401,7 +409,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.22,
+    "ibov30": -0.11,
     "dolar30": 0.17
    },
    {
@@ -414,7 +422,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.14,
+    "ibov30": -0.02,
     "dolar30": 0.15
    },
    {
@@ -457,7 +465,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.15
    },
    {
     "hora": "10:44",
@@ -472,7 +480,7 @@
      "BBAS3"
     ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.15
    },
    {
     "hora": "11:00",
@@ -1093,7 +1101,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:10-03:00",
+ "atualizado_em": "2026-12-08T11:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1108,6 +1116,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
+   "publicado": "2026-12-08T11:11-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa segue frustração com novo pacote fiscal e cai mais de 1%",
    "fonte": "InfoMoney",
@@ -1205,6 +1225,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
+   "publicado": "2026-12-08T10:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
@@ -1254,18 +1285,6 @@
    "tickers": []
   },
   {
-   "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
-   "publicado": "2026-12-08T09:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
@@ -1283,18 +1302,6 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbWt0cFEtZG1Day1KQzdVdmtsejJ1eE5XellfdGhFenZDc0NBYTlvZDBRLWh2aDUxeEhWV2NwdWRlZWgzTjZvc3p4V0pPS3ZKWFZkOHBERXBkdzhJbnFPc2RBSEFIcG8xLXRuZGRGVW1USnA4Q3lUVnNldHVOaXJzcnc2UFBqaUYwVkJOQkY5U2Y2OXBxMDlwVjZpUnJVR1g3c0NnUExpSmZYMlRlUnVieUVMZUhpSndIN0ZncklxVWN1R2E4QlhaOVdUMnBVNGp1YV9ZeGZybFRBX2vSAeoBQVVfeXFMT1JHeTFNYk9jWnlpdXRTUzRPcGZId2s3ZTVmV2haVGc0MUhpOUF4anV0VGJ5RVFjQWhqZWhuam01RVJiZlAyM0hRa1NoOExpT2IydFlGc19acXNmcmFUY0xEV2UzckNRbVBvYVNpVzlvRkxtSFpSdWhGX2RtMW1aLWRsVzZDNmxldDc0QkdEeDBUTlJPVDNwTmhWTk9pOXliSlVfQ3FDaXFOZTFrZFo1VTR6Slh0VHFVQTZHZThDS1hUOEFfT1FaM3lteHhyMXkzazMxa0dhajAzaXhUN0gtek9yVzkwSnVuanFR?oc=5",
    "publicado": "2026-12-08T09:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje sobe a R$ 5,70 com pacote fiscal e expectativa pela Super Quarta",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcm5yVVktMHNBdDRtd3NCdVk1bGt6QjVyZERYVlJVMzRQRmpNakt5YWg2ejVtZXZKU2hxQThSMmJoekxqWVV3ckR4R1dUcVhWQlgtWmc5WTdYb3BSOUhmanlnbFB5Sm9VUVFOODhiOFhtSm1fWXFCdUJDSmplbDRrU3FZeFVYT0tXRGZzV1RVME5URzlqNENLMnlmaUHSAaIBQVVfeXFMUFZHSzI1VkJmaE13Y1VzVmNud092cXRnMU90UjZUb3lzRzNaV1JaMUpEOEhGbDVsVUtwbWV2aGZ5MGtUX2pxdlYyNlpVNHVaMXFRcEpGaUN4VGJGMjV2QTkyYzdVY0cyY0NJaGZ2X3h2US1raGgzbjJ5MzhhTHN3YWtIQkVleHlFMXg4WS1naVhUa2szY3V5ZWhjcjZxS01yQlZ3?oc=5",
-   "publicado": "2026-12-08T09:12-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
