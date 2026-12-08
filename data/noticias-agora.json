@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T13:38-03:00",
+  "atualizado_em": "2026-12-08T14:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     167403.0
+     167453.0
     ],
     [
-     "13:23",
-     167446.0
+     "13:25",
+     167621.0
+    ],
+    [
+     "13:30",
+     167575.0
+    ],
+    [
+     "13:35",
+     167549.0
+    ],
+    [
+     "13:40",
+     167274.0
+    ],
+    [
+     "13:45",
+     167621.0
+    ],
+    [
+     "13:50",
+     167579.0
+    ],
+    [
+     "13:53",
+     167521.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.7599
+     5.7584
     ],
     [
-     "13:38",
-     5.7589
+     "13:40",
+     5.7608
+    ],
+    [
+     "13:45",
+     5.7594
+    ],
+    [
+     "13:50",
+     5.7536
+    ],
+    [
+     "13:55",
+     5.7518
+    ],
+    [
+     "14:00",
+     5.7529
+    ],
+    [
+     "14:05",
+     5.7471
+    ],
+    [
+     "14:08",
+     5.7446
     ]
    ]
   },
@@ -819,8 +867,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.57,
     "dolar30": -0.28
+   },
+   {
+    "hora": "13:27",
+    "titulo": "‘Take your 5%’: Why the market may keep moving into bonds through the Fed's next rate hike",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/bonds-federal-reserve-kevin-warsh-rates.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.06,
+    "dolar30": -0.12
    }
   ]
  },
@@ -1478,6 +1540,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "‘Take your 5%’: Why the market may keep moving into bonds through the Fed's next rate hike",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/bonds-federal-reserve-kevin-warsh-rates.html",
+   "publicado": "2026-12-08T13:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1507,7 +1581,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T13:38-03:00",
+ "atualizado_em": "2026-12-08T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1517,9 +1591,45 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Chinese CEO charged in conspiracy to divert Nvidia tech to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+   "publicado": "2026-12-08T13:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+   "publicado": "2026-12-08T13:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "‘Take your 5%’: Why the market may keep moving into bonds through the Fed's next rate hike",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/bonds-federal-reserve-kevin-warsh-rates.html",
+   "publicado": "2026-12-08T13:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
    "fonte": "Money Times",
@@ -1534,10 +1644,10 @@
    "tickers": []
   },
   {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T13:05-03:00",
+   "titulo": "Desconfiança com pacote fiscal leva dólar a ficar acima de R$ 5,75",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaktmSENESkVaYjJSdTdkV0FEczZjTFgtWlBnb25QT0E4UVozblJ5UHhKU2VscV9qZFpLQmZHQVpySV9SeUhpMUpobTRQVWpLUTZyekRJTmpfb0h5YnNuV2hMUGw5eUoySE1LUUpOOEhtQ2hDaUhuWjVMQm50dW1DaXpibVZVckpsd0U0X3poSjl2cW1Ib21UaFQ3Mm9lUGdUTHFUOWQ1WmZreVlJMmNENlEyQWNHbHFKM25vSNIBywFBVV95cUxOX000aW1PSUJSTElROThUTy1EMGd4RXhUMV9FWFpJYVdUaEhLUkx3aXktaGV2aVRKd3NlRjlDNHNoUHo4ZE5sQUw1WUxRSnpCWi1ka0pBRUlqckllY1pZTTZPa2pVTFBaaWhaWVZCSXJ3SFFDZnNJQmp1RzBXWEpOUzlXT2U1bWhsTllHdktqM2t3YzVBTkl0M2loZ3ZkVjR4Z2ZyaGpTeC12cVNYTUtWckNWMExUQ3lBaEtBNlZ6ZlliMGcwZW9vWVlVZw?oc=5",
+   "publicado": "2026-12-08T13:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1546,12 +1656,13 @@
    "tickers": []
   },
   {
-   "titulo": "Big techs entram no radar fiscal do governo Lula; entenda o que está em jogo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbWZMRWhVa3dfVnNWZUVTdXlvbUZoOUR4clFnZEdYZ1BXQVVORzhDeHI1N2JUaWtMVzZhU2V5b0pCVzNwM1BwSHVDRmJ4aHZ6QWp1LVFFM2Eta0hSOEtEd3o1LTI3MTRPSHNmU0twMXI3WHVXc1JvbzZScEg2eGNEblFWQ0U?oc=5",
-   "publicado": "2026-12-08T12:59-03:00",
-   "impacto": "medio",
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T13:05-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1576,17 +1687,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
-   "publicado": "2026-12-08T11:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1636,19 +1736,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Lula deve escolher Rossano Maranhão para presidir Banco do Brasil diante de crise",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-deve-escolher-rossano-maranhao-para-presidir-banco-do-brasil-diante-de-crise.shtml",
-   "publicado": "2026-12-08T10:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
   }
  ]
 }
