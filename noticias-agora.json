@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T15:28-03:00",
+  "atualizado_em": "2026-12-08T15:30-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -255,11 +255,11 @@
     ],
     [
      "15:10",
-     167532.0
+     167538.0
     ],
     [
-     "15:13",
-     167529.0
+     "15:15",
+     167570.0
     ]
    ]
   },
@@ -576,11 +576,11 @@
     ],
     [
      "15:25",
-     5.7304
+     5.7294
     ],
     [
-     "15:28",
-     5.7311
+     "15:30",
+     5.7262
     ]
    ]
   },
@@ -1049,7 +1049,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.16
    },
    {
     "hora": "15:09",
@@ -1833,7 +1833,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T15:28-03:00",
+ "atualizado_em": "2026-12-08T15:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1842,7 +1842,8 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1854,6 +1855,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T15:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
