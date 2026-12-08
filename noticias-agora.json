@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T12:23-03:00",
+  "atualizado_em": "2026-12-08T12:25-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -107,11 +107,11 @@
     ],
     [
      "12:05",
-     167291.0
+     167214.0
     ],
     [
-     "12:08",
-     167336.0
+     "12:10",
+     167066.0
     ]
    ]
   },
@@ -280,11 +280,11 @@
     ],
     [
      "12:20",
-     5.7775
+     5.7767
     ],
     [
-     "12:23",
-     5.7795
+     "12:25",
+     5.7785
     ]
    ]
   },
@@ -647,7 +647,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": -0.05,
+    "ibov30": -0.1,
     "dolar30": 0.06
    },
    {
@@ -660,7 +660,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.09,
+    "ibov30": 0.04,
     "dolar30": 0.07
    },
    {
@@ -674,7 +674,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.22
    },
    {
     "hora": "11:57",
@@ -687,7 +687,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.26
+    "dolar30": 0.25
    }
   ]
  },
@@ -1363,7 +1363,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T12:23-03:00",
+ "atualizado_em": "2026-12-08T12:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1449,18 +1449,6 @@
    "tickers": []
   },
   {
-   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
-   "publicado": "2026-12-08T11:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar hoje sobe mais de 1% e se aproxima dos R$ 5,80 com pacote fiscal e exterior",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcm5yVVktMHNBdDRtd3NCdVk1bGt6QjVyZERYVlJVMzRQRmpNakt5YWg2ejVtZXZKU2hxQThSMmJoekxqWVV3ckR4R1dUcVhWQlgtWmc5WTdYb3BSOUhmanlnbFB5Sm9VUVFOODhiOFhtSm1fWXFCdUJDSmplbDRrU3FZeFVYT0tXRGZzV1RVME5URzlqNENLMnlmaUHSAaIBQVVfeXFMUFZHSzI1VkJmaE13Y1VzVmNud092cXRnMU90UjZUb3lzRzNaV1JaMUpEOEhGbDVsVUtwbWV2aGZ5MGtUX2pxdlYyNlpVNHVaMXFRcEpGaUN4VGJGMjV2QTkyYzdVY0cyY0NJaGZ2X3h2US1raGgzbjJ5MzhhTHN3YWtIQkVleHlFMXg4WS1naVhUa2szY3V5ZWhjcjZxS01yQlZ3?oc=5",
@@ -1505,6 +1493,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T10:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
