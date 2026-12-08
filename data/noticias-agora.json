@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T12:08-03:00",
+  "atualizado_em": "2026-12-08T12:38-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     167092.0
+     167069.0
     ],
     [
-     "11:53",
-     167122.0
+     "11:55",
+     167512.0
+    ],
+    [
+     "12:00",
+     167669.0
+    ],
+    [
+     "12:05",
+     167214.0
+    ],
+    [
+     "12:10",
+     167412.0
+    ],
+    [
+     "12:15",
+     167233.0
+    ],
+    [
+     "12:20",
+     167396.0
+    ],
+    [
+     "12:23",
+     167411.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.7672
+     5.7713
     ],
     [
-     "12:08",
-     5.7696
+     "12:10",
+     5.7707
+    ],
+    [
+     "12:15",
+     5.7762
+    ],
+    [
+     "12:20",
+     5.7767
+    ],
+    [
+     "12:25",
+     5.779
+    ],
+    [
+     "12:30",
+     5.7707
+    ],
+    [
+     "12:35",
+     5.7763
+    ],
+    [
+     "12:38",
+     5.7737
     ]
    ]
   },
@@ -623,8 +671,8 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": null,
-    "dolar30": -0.02
+    "ibov30": -0.1,
+    "dolar30": 0.06
    },
    {
     "hora": "11:40",
@@ -636,8 +684,21 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.01
+    "ibov30": 0.04,
+    "dolar30": 0.07
+   },
+   {
+    "hora": "11:55",
+    "titulo": "Veja as medidas propostas pelo governo Lula no projeto de lei do ajuste fiscal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/veja-medidas-governo-projeto-de-lei-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.07,
+    "dolar30": 0.22
    },
    {
     "hora": "11:57",
@@ -649,8 +710,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.06,
+    "dolar30": 0.26
    }
   ]
  },
@@ -1277,6 +1338,17 @@
    "tickers": []
   },
   {
+   "titulo": "Veja as medidas propostas pelo governo Lula no projeto de lei do ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/veja-medidas-governo-projeto-de-lei-ajuste-fiscal/",
+   "publicado": "2026-12-08T11:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "PT reivindica relatoria do ajuste na Câmara, em 'recado ao mercado' sobre responsabilidade fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pt-reivindica-relatoria-do-ajuste-na-camara-em-recado-ao-mercado-sobre-responsabilidade-fiscal.shtml",
@@ -1315,7 +1387,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T12:08-03:00",
+ "atualizado_em": "2026-12-08T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1326,15 +1398,14 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
    "titulo": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/trafigura-earnings-oil-iran-war.html",
-   "publicado": "2026-12-08T12:03-03:00",
+   "publicado": "2026-12-08T12:27-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1343,10 +1414,10 @@
    "tickers": []
   },
   {
-   "titulo": "PT reivindica relatoria do ajuste na Câmara, em 'recado ao mercado' sobre responsabilidade fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pt-reivindica-relatoria-do-ajuste-na-camara-em-recado-ao-mercado-sobre-responsabilidade-fiscal.shtml",
-   "publicado": "2026-12-08T11:57-03:00",
+   "titulo": "Veja as medidas propostas pelo governo Lula no projeto de lei do ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/veja-medidas-governo-projeto-de-lei-ajuste-fiscal/",
+   "publicado": "2026-12-08T11:55-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1365,19 +1436,6 @@
    "tickers": []
   },
   {
-   "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
-   "publicado": "2026-12-08T11:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
    "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
@@ -1390,14 +1448,14 @@
    "tickers": []
   },
   {
-   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
-   "publicado": "2026-12-08T11:24-03:00",
-   "impacto": "medio",
+   "titulo": "Dólar hoje sobe mais de 1% e se aproxima dos R$ 5,80 com pacote fiscal e exterior",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcm5yVVktMHNBdDRtd3NCdVk1bGt6QjVyZERYVlJVMzRQRmpNakt5YWg2ejVtZXZKU2hxQThSMmJoekxqWVV3ckR4R1dUcVhWQlgtWmc5WTdYb3BSOUhmanlnbFB5Sm9VUVFOODhiOFhtSm1fWXFCdUJDSmplbDRrU3FZeFVYT0tXRGZzV1RVME5URzlqNENLMnlmaUHSAaIBQVVfeXFMUFZHSzI1VkJmaE13Y1VzVmNud092cXRnMU90UjZUb3lzRzNaV1JaMUpEOEhGbDVsVUtwbWV2aGZ5MGtUX2pxdlYyNlpVNHVaMXFRcEpGaUN4VGJGMjV2QTkyYzdVY0cyY0NJaGZ2X3h2US1raGgzbjJ5MzhhTHN3YWtIQkVleHlFMXg4WS1naVhUa2szY3V5ZWhjcjZxS01yQlZ3?oc=5",
+   "publicado": "2026-12-08T11:21-03:00",
+   "impacto": "alto",
    "ativos": [
-    "WIN",
-    "WDO"
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1449,6 +1507,31 @@
    "tickers": []
   },
   {
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T10:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Lula deve escolher Rossano Maranhão para presidir Banco do Brasil diante de crise",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-deve-escolher-rossano-maranhao-para-presidir-banco-do-brasil-diante-de-crise.shtml",
+   "publicado": "2026-12-08T10:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
    "titulo": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/sp-500-on-pace-for-average-2026-return.html",
@@ -1461,25 +1544,23 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa recua mais de 1% diante de incertezas sobre o ajuste fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWFZKbkhUSjVMNDhTMXk0Q2sxTWpCZTh1SDVYeFVBNGF5cDg2V2ozRkhtdnFRZWRYSXNyMzFIVXpOaGhjaFRaUm9uSFR5emxTZEcxWmJsYWVTUkFKeHV6NVFUVDNmSHBBMW92SXctTEtpVV9CS3NKdEotZzMzejM1NTduTUNNSExHVmpVQ1UwcV9WT1EwRlJhaUxiZ3hGUFhMV0NucUVVOTIzNDZHQ1ItWHVmZDRKVFNDbi03ODNuUnFKZzNQd1RuSVdHUlHSAdsBQVVfeXFMUGs3bFBuczZmM3Q2Y3B6a25ra25mN0IzeF9MeGZPbkVYalFYeldacU9tR1E5ZlRick1VU3RtdlZydjVQT3g1Y1oxN2JaaE5IandHVmYtNzBoS2pxNXVWdFZtTW5KZU1pelpWdGFTOEM0ck1oUlR5WWV2Y3liWHNVOUlwLWRlRHVVVm1NSExSZVRJM195N1VrTlNDQzdfSXNnVmVGLUVLY2luLUdOZlFNZDZHSHRFOEF6ZVNBR1dRTi11bWExREhVU1FIYS04TUIwZzZuY1J3T2RXM0ZJ?oc=5",
-   "publicado": "2026-12-08T10:35-03:00",
-   "impacto": "alto",
+   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
+   "publicado": "2026-12-08T10:30-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Tesouro sobe com PL do ajuste fiscal e dólar no radar; Prefixado 2032 paga 14,61%",
+   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVhsc2xmNzBEQld4OVVxZ3FQYjlsbTlSRkxrM3dFTWZta1FnY3FBWXhhLUNqaHBzaTh0OHlkajZQNzRNejRQQkhTeWRyTTVZV2ZNZVpNUDZyWVFvTUtxUWs0eDhwejlsMm1qSDZQTnpJLWpxaVpWYzl0SE1reVVNMEQwTzJEb0VaQ2xocTg1UDQzN1oyZXktS1VKcnFmZURMTHY3RGFsQ2toN2x1UXA2X0lXUE1rRnRNaXpOXzk1a0ludTJsMXV4b3ZBbDV1MGQ2Y3JGb0RpR1QxQTRwZWc?oc=5",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
    "publicado": "2026-12-08T10:29-03:00",
-   "impacto": "alto",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1498,19 +1579,7 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa cai 1% com pacote fiscal na véspera da 'Super Quarta'; 5 coisas para saber antes de investir hoje (8)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBITGN1ME1WMnRJYWxXOHUtemkxSWo4X2JSTTBpY3BETFpvWFB6cnU1XzZRX2o2UnNtcnF5SzdxYjF1a1c3M3k1QmVJeE1Xb1MzdU12aHd0WE5aNC1pQU9JY3c5RVE3LWZXYTEtY1lB?oc=5",
-   "publicado": "2026-12-08T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe a até R$ 5,79, e Bolsa cai mais de 1% após frustração com pacote fiscal",
+   "titulo": "Dólar sobe a até R$ 5,80, e Bolsa cai após frustração com pacote fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-frustracao-com-pacote-fiscal-e-avanco-da-moeda-no-exterior.shtml",
    "publicado": "2026-12-08T09:42-03:00",
