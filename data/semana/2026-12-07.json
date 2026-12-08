@@ -44,6 +44,20 @@
   },
   {
    "data": "2026-12-08",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "Vendas no varejo (out, IBGE)",
+   "importancia": 2,
+   "consenso": "−0,5% no mês",
+   "impacto": {
+    "di": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Previsão citada pelo InfoMoney. Último dado de atividade antes da decisão do Copom de 9/12.",
+   "tipo": "varejo-brasil"
+  },
+  {
+   "data": "2026-12-08",
    "hora": "10h30",
    "pais": "US",
    "evento": "Balança comercial dos EUA (out)",
@@ -52,7 +66,8 @@
     "wdo": "volatil"
    },
    "nota": "Dado de comércio exterior americano, no primeiro dia da reunião do Fed.",
-   "tipo": "balanca-comercial-eua"
+   "tipo": "balanca-comercial-eua",
+   "anterior": "Déficit de US$ 105,0 bi"
   },
   {
    "data": "2026-12-08",
@@ -71,7 +86,7 @@
    "data": "2026-12-08",
    "hora": "22h30",
    "pais": "CN",
-   "evento": "Inflação ao consumidor da China (nov)",
+   "evento": "Inflação ao consumidor e ao produtor da China (nov)",
    "importancia": 1,
    "anterior": "+0,7% em 12 meses",
    "impacto": {
