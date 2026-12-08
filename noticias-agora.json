@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:43-03:00",
+  "atualizado_em": "2026-12-08T11:45-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -75,11 +75,11 @@
     ],
     [
      "11:25",
-     167041.0
+     167193.0
     ],
     [
-     "11:28",
-     167130.0
+     "11:30",
+     167290.0
     ]
    ]
   },
@@ -216,11 +216,11 @@
     ],
     [
      "11:40",
-     5.7637
+     5.7675
     ],
     [
-     "11:43",
-     5.7642
+     "11:45",
+     5.765
     ]
    ]
   },
@@ -541,7 +541,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.19,
+    "ibov30": 0.29,
     "dolar30": -0.2
    },
    {
@@ -556,7 +556,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.49
+    "dolar30": -0.43
    },
    {
     "hora": "11:19",
@@ -569,7 +569,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.42
    }
   ]
  },
@@ -1199,7 +1199,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:43-03:00",
+ "atualizado_em": "2026-12-08T11:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1347,6 +1347,17 @@
    "tickers": []
   },
   {
+   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
+   "publicado": "2026-12-08T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Tesouro sobe com PL do ajuste fiscal e dólar no radar; Prefixado 2032 paga 14,61%",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVhsc2xmNzBEQld4OVVxZ3FQYjlsbTlSRkxrM3dFTWZta1FnY3FBWXhhLUNqaHBzaTh0OHlkajZQNzRNejRQQkhTeWRyTTVZV2ZNZVpNUDZyWVFvTUtxUWs0eDhwejlsMm1qSDZQTnpJLWpxaVpWYzl0SE1reVVNMEQwTzJEb0VaQ2xocTg1UDQzN1oyZXktS1VKcnFmZURMTHY3RGFsQ2toN2x1UXA2X0lXUE1rRnRNaXpOXzk1a0ludTJsMXV4b3ZBbDV1MGQ2Y3JGb0RpR1QxQTRwZWc?oc=5",
@@ -1379,18 +1390,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar abre em alta com reação negativa ao pacote fiscal do governo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSVRSWWd6dUkzVDI5NmR4YTV0TkV0b1pWNlJSR1FjeV96TFRjRzBjYTZheDJmNjBSdm9uTXA4UTcwamp3aXp6ekxhQ01YMWd6OW5qYW9MWnpyOXpiUWNWR3ZDMWU5eWlKb0dUdkc2RHI1dHkwUXFNeE4zRTljYnNZS0pUckVmaTRTcW5RXzNqNlZUY1FoUkxqLXowRGtNcGRWdFB5ag?oc=5",
-   "publicado": "2026-12-08T09:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
