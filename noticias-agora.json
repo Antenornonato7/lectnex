@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T17:35-03:00",
+  "atualizado_em": "2026-12-08T17:38-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167642.0
+     167714.0
     ]
    ]
   },
@@ -764,10 +764,10 @@
     ],
     [
      "17:35",
-     5.7163
+     5.7166
     ],
     [
-     "17:36",
+     "17:38",
      5.7163
     ]
    ]
@@ -1305,7 +1305,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.02,
+    "ibov30": 0.06,
     "dolar30": 0.03
    },
    {
@@ -1373,7 +1373,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": -0.06
    },
    {
     "hora": "17:09",
@@ -1387,13 +1387,26 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": -0.06
    },
    {
     "hora": "17:17",
     "titulo": "Dólar termina sessão em alta, mas se afasta da máxima de R$ 5,80",
     "fonte": "Valor",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSnZvNHNFQ2pXRjE5STAzS2FROVNqcElqTzU4TWxFc1BYcHV1c1hlVlMzNWVlT1ZRQ185d2huSkI2TG1tRjA1Y2FPbGc4d2Q5Y0VnUDVRREZRQjVLOHVJTkkxd3gzdGt4VjloR0RmWC1CNExrMzlCZGxzempQTkMtYWtCZUxwaUlfLXoycUpaUnI0Umh3ZHFQZ2lsbEZhMXJfcTNCUU81d3dnLW9xZ2pmd1VQV3VhZ1hIVnRj0gHKAUFVX3lxTE5GTG1BTU9faTByTk1QeGEyWnFpTTVneC1Cb052TzBwRjUwdDRzdTQ5RXVHYVlob0ZRXzBfZVBKaS1mUmg5ak9Fbk9tc1p6ZTBJdVFvOFVBZ0stbWNLWkY1Q041Y3lTUktBT3lFNUVJamtvdFV6ZWZaYno4VzVHWUVvM2VvSlhWa3hBc1lKV183SXZiQ0t4TjBkMjNWSE81d2k1SjA5bzY1d2ZhQUlrZnpxUFVOZURZdGlMa0paNEVwak5IUWs4eWw2X0E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:17",
+    "titulo": "Dólar termina sessão em alta, mas se afasta da máxima de R$ 5,80",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSnZvNHNFQ2pXRjE5STAzS2FROVNqcElqTzU4TWxFc1BYcHV1c1hlVlMzNWVlT1ZRQ185d2huSkI2TG1tRjA1Y2FPbGc4d2Q5Y0VnUDVRREZRQjVLOHVJTkkxd3gzdGt4VjloR0RmWC1CNExrMzlCZGxzempQTkMtYWtCZUxwaUlfLXoycUpaUnI0Umh3ZHFQZ2lsbEZhMXJfcTNCUU81d3dnLW9xZ2pmd1VQV3VhZ1hIVnRj?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -2258,6 +2271,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar termina sessão em alta, mas se afasta da máxima de R$ 5,80",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSnZvNHNFQ2pXRjE5STAzS2FROVNqcElqTzU4TWxFc1BYcHV1c1hlVlMzNWVlT1ZRQ185d2huSkI2TG1tRjA1Y2FPbGc4d2Q5Y0VnUDVRREZRQjVLOHVJTkkxd3gzdGt4VjloR0RmWC1CNExrMzlCZGxzempQTkMtYWtCZUxwaUlfLXoycUpaUnI0Umh3ZHFQZ2lsbEZhMXJfcTNCUU81d3dnLW9xZ2pmd1VQV3VhZ1hIVnRj?oc=5",
+   "publicado": "2026-12-08T17:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXV6T1N0OTBMNzVWdTFqcnJCUG9peGNjNWstQTMwQ1RJNmt6WS1DTXZ0SlZXamwwaC1JelA0V296cm1OUDB5b18yTTZTOV9qbmhyTm9WNmUwZjhpTzM3M0FQV1hWSzJqVkRWVGdZSzZKbmZ3ZWNBbS1UQ3l6N2s1MnFMOVdBeEg1eHktZ05aeXpTa0VGcnlHcENCRQ?oc=5",
@@ -2297,7 +2321,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T17:35-03:00",
+ "atualizado_em": "2026-12-08T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2325,7 +2349,7 @@
   {
    "titulo": "Dólar termina sessão em alta, mas se afasta da máxima de R$ 5,80",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSnZvNHNFQ2pXRjE5STAzS2FROVNqcElqTzU4TWxFc1BYcHV1c1hlVlMzNWVlT1ZRQ185d2huSkI2TG1tRjA1Y2FPbGc4d2Q5Y0VnUDVRREZRQjVLOHVJTkkxd3gzdGt4VjloR0RmWC1CNExrMzlCZGxzempQTkMtYWtCZUxwaUlfLXoycUpaUnI0Umh3ZHFQZ2lsbEZhMXJfcTNCUU81d3dnLW9xZ2pmd1VQV3VhZ1hIVnRj0gHKAUFVX3lxTE5GTG1BTU9faTByTk1QeGEyWnFpTTVneC1Cb052TzBwRjUwdDRzdTQ5RXVHYVlob0ZRXzBfZVBKaS1mUmg5ak9Fbk9tc1p6ZTBJdVFvOFVBZ0stbWNLWkY1Q041Y3lTUktBT3lFNUVJamtvdFV6ZWZaYno4VzVHWUVvM2VvSlhWa3hBc1lKV183SXZiQ0t4TjBkMjNWSE81d2k1SjA5bzY1d2ZhQUlrZnpxUFVOZURZdGlMa0paNEVwak5IUWs4eWw2X0E?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSnZvNHNFQ2pXRjE5STAzS2FROVNqcElqTzU4TWxFc1BYcHV1c1hlVlMzNWVlT1ZRQ185d2huSkI2TG1tRjA1Y2FPbGc4d2Q5Y0VnUDVRREZRQjVLOHVJTkkxd3gzdGt4VjloR0RmWC1CNExrMzlCZGxzempQTkMtYWtCZUxwaUlfLXoycUpaUnI0Umh3ZHFQZ2lsbEZhMXJfcTNCUU81d3dnLW9xZ2pmd1VQV3VhZ1hIVnRj?oc=5",
    "publicado": "2026-12-08T17:17-03:00",
    "impacto": "medio",
    "ativos": [
