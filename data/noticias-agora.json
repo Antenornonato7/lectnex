@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T13:08-03:00",
+  "atualizado_em": "2026-12-08T13:38-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     166824.0
+     166833.0
     ],
     [
-     "12:53",
-     166805.0
+     "12:55",
+     166675.0
+    ],
+    [
+     "13:00",
+     167040.0
+    ],
+    [
+     "13:05",
+     167122.0
+    ],
+    [
+     "13:10",
+     167324.0
+    ],
+    [
+     "13:15",
+     167504.0
+    ],
+    [
+     "13:20",
+     167403.0
+    ],
+    [
+     "13:23",
+     167446.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.7711
+     5.7698
     ],
     [
-     "13:08",
-     5.7688
+     "13:10",
+     5.765
+    ],
+    [
+     "13:15",
+     5.7612
+    ],
+    [
+     "13:20",
+     5.7625
+    ],
+    [
+     "13:25",
+     5.7589
+    ],
+    [
+     "13:30",
+     5.7602
+    ],
+    [
+     "13:35",
+     5.7599
+    ],
+    [
+     "13:38",
+     5.7589
     ]
    ]
   },
@@ -772,7 +820,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.28
    }
   ]
  },
@@ -1459,7 +1507,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T13:08-03:00",
+ "atualizado_em": "2026-12-08T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1472,6 +1520,19 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T13:26-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Peterson: Why this could be the last boring Fed meeting",
    "fonte": "CNBC",
@@ -1530,19 +1591,6 @@
    "tickers": []
   },
   {
-   "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
-   "publicado": "2026-12-08T11:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
    "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
@@ -1590,18 +1638,6 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas de juros avançam com dólar em meio à preocupação fiscal",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPek9GS19mbjBidW5QSzFkVHpKVU9DQUV0RDVkdE5Zdm85dzNnZ25CMXRhVFZ1dW1ya0xHUWJlSkJOX1lyUktTclRGSVpXWDVEQ3IwaUdfZFFkMllYX0pRSlhRaVkzajFDZ09SVFZpX2tMT29RVVFCOGlnd3p3X0ZtbEZOY0tQNmlKamVDNVNUY2RNbENLR3o3X2NMRWRzdloyRHp0NU5vdmJUMnFid1VKV3J2eGE?oc=5",
-   "publicado": "2026-12-08T11:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Lula deve escolher Rossano Maranhão para presidir Banco do Brasil diante de crise",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-deve-escolher-rossano-maranhao-para-presidir-banco-do-brasil-diante-de-crise.shtml",
@@ -1613,53 +1649,6 @@
    "tickers": [
     "BBAS3"
    ]
-  },
-  {
-   "titulo": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/sp-500-on-pace-for-average-2026-return.html",
-   "publicado": "2026-12-08T10:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
-   "publicado": "2026-12-08T10:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
-   "publicado": "2026-12-08T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
-   "publicado": "2026-12-08T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
