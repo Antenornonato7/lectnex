@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T15:23-03:00",
+  "atualizado_em": "2026-12-08T15:25-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -251,11 +251,15 @@
     ],
     [
      "15:05",
-     167457.0
+     167470.0
     ],
     [
-     "15:08",
-     167446.0
+     "15:10",
+     167466.0
+    ],
+    [
+     "15:11",
+     167468.0
     ]
    ]
   },
@@ -568,11 +572,15 @@
     ],
     [
      "15:20",
-     5.7334
+     5.7314
     ],
     [
-     "15:23",
-     5.7354
+     "15:25",
+     5.7299
+    ],
+    [
+     "15:26",
+     5.7299
     ]
    ]
   },
@@ -1825,7 +1833,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T15:23-03:00",
+ "atualizado_em": "2026-12-08T15:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1834,10 +1842,21 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+   "publicado": "2026-12-08T15:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "XP prevê juro real alto até 2028 e faz alerta a quem quer comprar IPCA+",
    "fonte": "InfoMoney",
@@ -1873,18 +1892,6 @@
    "tickers": []
   },
   {
-   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-   "publicado": "2026-12-08T14:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
@@ -1902,19 +1909,6 @@
    "publicado": "2026-12-08T13:27-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
-   "publicado": "2026-12-08T13:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
