@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:50-03:00",
+  "atualizado_em": "2026-12-08T11:53-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -83,7 +83,11 @@
     ],
     [
      "11:35",
-     166861.0
+     167188.0
+    ],
+    [
+     "11:38",
+     167122.0
     ]
    ]
   },
@@ -228,7 +232,11 @@
     ],
     [
      "11:50",
-     5.7672
+     5.7595
+    ],
+    [
+     "11:53",
+     5.7597
     ]
    ]
   },
@@ -591,6 +599,19 @@
     "tickers": [
      "BBAS3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1206,6 +1227,17 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+   "publicado": "2026-12-08T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1235,7 +1267,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:50-03:00",
+ "atualizado_em": "2026-12-08T11:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1250,6 +1282,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+   "publicado": "2026-12-08T11:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
    "fonte": "InfoMoney",
@@ -1357,19 +1400,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Lula deve escolher Rossano Maranhão para presidir Banco do Brasil diante de crise",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-deve-escolher-rossano-maranhao-para-presidir-banco-do-brasil-diante-de-crise.shtml",
-   "publicado": "2026-12-08T10:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
   },
   {
    "titulo": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
