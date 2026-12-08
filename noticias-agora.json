@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T13:33-03:00",
+  "atualizado_em": "2026-12-08T13:36-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -163,11 +163,15 @@
     ],
     [
      "13:15",
-     167546.0
+     167504.0
     ],
     [
-     "13:18",
-     167524.0
+     "13:20",
+     167566.0
+    ],
+    [
+     "13:21",
+     167585.0
     ]
    ]
   },
@@ -392,11 +396,15 @@
     ],
     [
      "13:30",
-     5.7594
+     5.7602
     ],
     [
-     "13:33",
-     5.7615
+     "13:35",
+     5.7626
+    ],
+    [
+     "13:36",
+     5.7626
     ]
    ]
   },
@@ -1499,7 +1507,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T13:33-03:00",
+ "atualizado_em": "2026-12-08T13:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1513,25 +1521,25 @@
  ],
  "noticias": [
   {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T13:05-03:00",
+   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T13:26-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
-   "publicado": "2026-12-08T13:03-03:00",
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T13:05-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -1654,18 +1662,6 @@
    "tickers": [
     "BBAS3"
    ]
-  },
-  {
-   "titulo": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/sp-500-on-pace-for-average-2026-return.html",
-   "publicado": "2026-12-08T10:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
