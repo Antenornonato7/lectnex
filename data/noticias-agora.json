@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T16:38-03:00",
+  "atualizado_em": "2026-12-08T17:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     167834.0
+     167835.0
     ],
     [
-     "16:23",
-     167874.0
+     "16:25",
+     167879.0
+    ],
+    [
+     "16:30",
+     167611.0
+    ],
+    [
+     "16:35",
+     167615.0
+    ],
+    [
+     "16:40",
+     167524.0
+    ],
+    [
+     "16:45",
+     167322.0
+    ],
+    [
+     "16:50",
+     167442.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.7229
+     5.7213
     ],
     [
-     "16:38",
-     5.7231
+     "16:40",
+     5.7213
+    ],
+    [
+     "16:45",
+     5.7213
+    ],
+    [
+     "16:50",
+     5.7248
+    ],
+    [
+     "16:55",
+     5.7237
+    ],
+    [
+     "17:00",
+     5.7241
+    ],
+    [
+     "17:05",
+     5.7211
+    ],
+    [
+     "17:08",
+     5.7196
     ]
    ]
   },
@@ -1201,7 +1245,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.03,
     "dolar30": -0.03
    },
    {
@@ -1216,8 +1260,8 @@
     "tickers": [
      "BBSA3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.32,
+    "dolar30": 0.03
    },
    {
     "hora": "16:31",
@@ -1227,6 +1271,59 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "16:48",
+    "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdHlLT2ZZMUJ5NjIwSF9Ja0VCVWVxemJCVmZYdTB4Zk8xdVlPNnZacjdKZ0ZmVnpuYnZ0dGpDbzBBRkV4RVktT3hhZ0Z2UTRqTlZUaFh3X0gwQmVvTlhLejd0R3NRcUF3WmFYZmpxVERZMnpBSDkwMUo1U3lQTzAzNzg2dGJ6aVdYcG5LSXNONUpjcE9HTkswekNYekhxc1NYd2xsOWV4eGotdW90cDNkRXRkajJmMFFGWnhNVXllM3F3NlFHUm9TbDE3MU9jUlJWeUdORndtd1JyYmYtbWlobUhB0gHnAUFVX3lxTFBId21iRExjRWI2anRDTVQ3ZXl6UXpGSXZUMjRtV3doOTJVN0F5OFE0NzF2RDJHNENLWmZhSGZ3UTBmZWdZbVkwY2ZWYWVxOUlaUnV3Q1dpMnBJU193TVpoU3ZvSnd6bEs0TmJ5WXE3T0hTTmU0aVhiQzdodWVnX0w1VVUyM0hZbHNLcFdZaml3SnBENGljeFp0WldsQmowQkNPdGl2TWZhNFVUakRGaEoyelFFUjlDVUpCZnVnQ1FqOGM5b0h1Sk1SeTVYbWE5SE15cFV4bUpJNVhBN25OeF9jaWlSZm9PYw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:52",
+    "titulo": "Ajuste fiscal: Motta anuncia como relatores Cajado para projeto de lei e Mauro Benevides para PEC",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-motta-anuncia-como-relatores-cajado-para-projeto-de-lei-e-mauro-benevides-para-pec/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:54",
+    "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWEtkMDhuckJKcU5NSE5tVWpnMjFYQTZUUGN4NnllMmpobUlxNjFQMDlOeUZjdndLYzFwS1ViZW1pYnBjby11elRSelRCdGUxcGVYN3VXMUNWLUVwdld0M0trQVBLY3QydzlBLXFEYVBRcnhOdnE0QV91ZGVaRzlaNGxFa1FLWVNBNnJDaF9Sb01HYWhlY1BpSGxCZ192UlFQanptUF90ZFlVWUw4Y2ExdkQzZ2NCWURYSGdoUjgwLUNKNHhXUEpzUDNZTWZFOFBIYi1ReFZKQk1udjdrLUd1bEVrUFBNSFhGdFRVSA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:00",
+    "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1992,6 +2089,51 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdHlLT2ZZMUJ5NjIwSF9Ja0VCVWVxemJCVmZYdTB4Zk8xdVlPNnZacjdKZ0ZmVnpuYnZ0dGpDbzBBRkV4RVktT3hhZ0Z2UTRqTlZUaFh3X0gwQmVvTlhLejd0R3NRcUF3WmFYZmpxVERZMnpBSDkwMUo1U3lQTzAzNzg2dGJ6aVdYcG5LSXNONUpjcE9HTkswekNYekhxc1NYd2xsOWV4eGotdW90cDNkRXRkajJmMFFGWnhNVXllM3F3NlFHUm9TbDE3MU9jUlJWeUdORndtd1JyYmYtbWlobUhB0gHnAUFVX3lxTFBId21iRExjRWI2anRDTVQ3ZXl6UXpGSXZUMjRtV3doOTJVN0F5OFE0NzF2RDJHNENLWmZhSGZ3UTBmZWdZbVkwY2ZWYWVxOUlaUnV3Q1dpMnBJU193TVpoU3ZvSnd6bEs0TmJ5WXE3T0hTTmU0aVhiQzdodWVnX0w1VVUyM0hZbHNLcFdZaml3SnBENGljeFp0WldsQmowQkNPdGl2TWZhNFVUakRGaEoyelFFUjlDVUpCZnVnQ1FqOGM5b0h1Sk1SeTVYbWE5SE15cFV4bUpJNVhBN25OeF9jaWlSZm9PYw?oc=5",
+   "publicado": "2026-12-08T16:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal: Motta anuncia como relatores Cajado para projeto de lei e Mauro Benevides para PEC",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-motta-anuncia-como-relatores-cajado-para-projeto-de-lei-e-mauro-benevides-para-pec/",
+   "publicado": "2026-12-08T16:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWEtkMDhuckJKcU5NSE5tVWpnMjFYQTZUUGN4NnllMmpobUlxNjFQMDlOeUZjdndLYzFwS1ViZW1pYnBjby11elRSelRCdGUxcGVYN3VXMUNWLUVwdld0M0trQVBLY3QydzlBLXFEYVBRcnhOdnE0QV91ZGVaRzlaNGxFa1FLWVNBNnJDaF9Sb01HYWhlY1BpSGxCZ192UlFQanptUF90ZFlVWUw4Y2ExdkQzZ2NCWURYSGdoUjgwLUNKNHhXUEpzUDNZTWZFOFBIYi1ReFZKQk1udjdrLUd1bEVrUFBNSFhGdFRVSA?oc=5",
+   "publicado": "2026-12-08T16:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+   "publicado": "2026-12-08T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2021,7 +2163,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T16:38-03:00",
+ "atualizado_em": "2026-12-08T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2033,6 +2175,52 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+   "publicado": "2026-12-08T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWEtkMDhuckJKcU5NSE5tVWpnMjFYQTZUUGN4NnllMmpobUlxNjFQMDlOeUZjdndLYzFwS1ViZW1pYnBjby11elRSelRCdGUxcGVYN3VXMUNWLUVwdld0M0trQVBLY3QydzlBLXFEYVBRcnhOdnE0QV91ZGVaRzlaNGxFa1FLWVNBNnJDaF9Sb01HYWhlY1BpSGxCZ192UlFQanptUF90ZFlVWUw4Y2ExdkQzZ2NCWURYSGdoUjgwLUNKNHhXUEpzUDNZTWZFOFBIYi1ReFZKQk1udjdrLUd1bEVrUFBNSFhGdFRVSA?oc=5",
+   "publicado": "2026-12-08T16:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal: Motta anuncia como relatores Cajado para projeto de lei e Mauro Benevides para PEC",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-motta-anuncia-como-relatores-cajado-para-projeto-de-lei-e-mauro-benevides-para-pec/",
+   "publicado": "2026-12-08T16:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+   "publicado": "2026-12-08T16:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Stocks are in a rocky patch as 2026 winds down. Revamp your bond holdings to boost returns",
    "fonte": "CNBC",
@@ -2069,18 +2257,6 @@
    "tickers": []
   },
   {
-   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-   "publicado": "2026-12-08T15:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança e opera acima de R$ 5,70",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
@@ -2106,17 +2282,6 @@
    "tickers": []
   },
   {
-   "titulo": "XP projeta Ibovespa aos 205 mil pontos em 2027, mas mantém cautela com a Bolsa",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQR3RWczdNRkxWTXR3YS11VmNhaHZxcmIxMGRhQXM1andkMUJ0X1ZNM2V2Y2NJa3haU0d2RXNOU3lwek5jVTZNZ1RuN0xPVkRZOWlfdU4xeUd5WmxzTWhtV2dhaGU5ZkItc0pOb05iSHhrX3Myc3Bnc0FEOFFWcHdsa1RyRTlvdTAyYXU5Z2RvVFJISElEODZiZ1Y0NFF0NGZJY1FKVkliT2dHWXh0Z0IxZ3Z6YS1TSTBqM2ZHYktEM2dfY0VndWtlTzlqbFkycDFMbk9vRTZR?oc=5",
-   "publicado": "2026-12-08T15:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Com direita dividida, oposição não tem reação a novo pacote fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/com-direita-dividida-oposicao-nao-tem-reacao-a-novo-pacote-fiscal.shtml",
@@ -2124,17 +2289,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
-   "publicado": "2026-12-08T13:48-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
