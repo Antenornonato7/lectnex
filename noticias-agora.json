@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T10:50-03:00",
+  "atualizado_em": "2026-12-08T10:53-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -35,7 +35,11 @@
     ],
     [
      "10:35",
-     166776.0
+     166739.0
+    ],
+    [
+     "10:38",
+     166717.0
     ]
    ]
   },
@@ -132,7 +136,11 @@
     ],
     [
      "10:50",
-     5.7849
+     5.7836
+    ],
+    [
+     "10:53",
+     5.7856
     ]
    ]
   },
@@ -329,7 +337,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.46,
     "dolar30": 0.43
    },
    {
@@ -343,7 +351,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.25
    },
    {
     "hora": "10:29",
@@ -1035,7 +1043,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T10:50-03:00",
+ "atualizado_em": "2026-12-08T10:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1169,17 +1177,6 @@
    "tickers": []
   },
   {
-   "titulo": "Why one CEO argues that this real estate sector is 'almost immune to the economic cycle'",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/ceo-says-this-real-estate-sector-is-almost-immune-to-economic-cycle.html",
-   "publicado": "2026-12-08T10:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar abre em alta com reação negativa ao pacote fiscal do governo",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSVRSWWd6dUkzVDI5NmR4YTV0TkV0b1pWNlJSR1FjeV96TFRjRzBjYTZheDJmNjBSdm9uTXA4UTcwamp3aXp6ekxhQ01YMWd6OW5qYW9MWnpyOXpiUWNWR3ZDMWU5eWlKb0dUdkc2RHI1dHkwUXFNeE4zRTljYnNZS0pUckVmaTRTcW5RXzNqNlZUY1FoUkxqLXowRGtNcGRWdFB5ag?oc=5",
@@ -1210,6 +1207,19 @@
    "publicado": "2026-12-08T09:34-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-08T09:26-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
