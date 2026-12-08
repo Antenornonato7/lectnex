@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:03-03:00",
+  "atualizado_em": "2026-12-08T11:05-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     166476.0
+     166509.0
     ],
     [
-     "10:48",
-     166446.0
+     "10:50",
+     166411.0
+    ],
+    [
+     "10:51",
+     166472.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.78
+     5.7815
     ],
     [
-     "11:03",
-     5.7814
+     "11:05",
+     5.7851
+    ],
+    [
+     "11:06",
+     5.784
     ]
    ]
   },
@@ -421,7 +429,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.02
    },
    {
     "hora": "10:35",
@@ -435,7 +443,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.02
    },
    {
     "hora": "10:44",
@@ -1085,7 +1093,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:03-03:00",
+ "atualizado_em": "2026-12-08T11:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1195,6 +1203,17 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
+   "publicado": "2026-12-08T10:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
@@ -1276,18 +1295,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro cai com pacote fiscal no radar e expectativa por decisões de juros",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSmk5clhpQlVSVUVwTWlFM1Zrc1ZiTHBmSHNuLVNTY19ZU1Nad1BFWHM0b2Y0SE1YbExBX0pyZkY2YVpENnRYNDd6YjJCaGNyN2w5Y0h3cnltS1R6cjVMbVphSXFBNXo2Q0lnUy1wTk80Q2dJdGxiVkRnUEN5WllEaVhGMXhWczhsZU8wLXlUYlphc2hudVRmSVBTaDZ5MU4yUGxfOWJlS0gzZ2ZqUTBUVG9RYVc1X1dPU2Z0bUFB0gHDAUFVX3lxTE9xcXFTa2d2OGdmOFlJY2lGcDF6Mm9fLVRMV2pyUnhnUGRNc1M5eFl5UXRxMF9vWE9WZEtrVW92X1FKRHM1MDg0bmEtZHd4SmRnOEp2VkdkcVdzZTY4Q1ktTWpsTC1YN0NCTFk0TW9DNGFmXzNLQmJlTV90Qkc0c1Q5YUdYQ0h1ZmN5bEN4TW5hV2VDZ3lhMHpLaU5RYm5zSDh6Rm9Vak8zSXBzdjhQMU5FZzVXMHhTak5ZZ0pqZEw0WHhhOA?oc=5",
-   "publicado": "2026-12-08T09:05-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
