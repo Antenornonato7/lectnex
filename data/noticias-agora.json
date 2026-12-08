@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T12:38-03:00",
+  "atualizado_em": "2026-12-08T13:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     167396.0
+     167422.0
     ],
     [
-     "12:23",
-     167411.0
+     "12:25",
+     167222.0
+    ],
+    [
+     "12:30",
+     166982.0
+    ],
+    [
+     "12:35",
+     166838.0
+    ],
+    [
+     "12:40",
+     166753.0
+    ],
+    [
+     "12:45",
+     166852.0
+    ],
+    [
+     "12:50",
+     166824.0
+    ],
+    [
+     "12:53",
+     166805.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.7763
+     5.7775
     ],
     [
-     "12:38",
-     5.7737
+     "12:40",
+     5.7765
+    ],
+    [
+     "12:45",
+     5.7712
+    ],
+    [
+     "12:50",
+     5.7733
+    ],
+    [
+     "12:55",
+     5.775
+    ],
+    [
+     "13:00",
+     5.7743
+    ],
+    [
+     "13:05",
+     5.7711
+    ],
+    [
+     "13:08",
+     5.7688
     ]
    ]
   },
@@ -697,7 +745,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.07,
+    "ibov30": -0.05,
     "dolar30": 0.22
    },
    {
@@ -710,8 +758,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.06,
+    "ibov30": -0.17,
     "dolar30": 0.26
+   },
+   {
+    "hora": "12:59",
+    "titulo": "Big techs entram no radar fiscal do governo Lula; entenda o que está em jogo",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbWZMRWhVa3dfVnNWZUVTdXlvbUZoOUR4clFnZEdYZ1BXQVVORzhDeHI1N2JUaWtMVzZhU2V5b0pCVzNwM1BwSHVDRmJ4aHZ6QWp1LVFFM2Eta0hSOEtEd3o1LTI3MTRPSHNmU0twMXI3WHVXc1JvbzZScEg2eGNEblFWQ0U?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1358,6 +1419,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Big techs entram no radar fiscal do governo Lula; entenda o que está em jogo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbWZMRWhVa3dfVnNWZUVTdXlvbUZoOUR4clFnZEdYZ1BXQVVORzhDeHI1N2JUaWtMVzZhU2V5b0pCVzNwM1BwSHVDRmJ4aHZ6QWp1LVFFM2Eta0hSOEtEd3o1LTI3MTRPSHNmU0twMXI3WHVXc1JvbzZScEg2eGNEblFWQ0U?oc=5",
+   "publicado": "2026-12-08T12:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1387,7 +1459,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T12:38-03:00",
+ "atualizado_em": "2026-12-08T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1395,12 +1467,34 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T13:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Big techs entram no radar fiscal do governo Lula; entenda o que está em jogo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbWZMRWhVa3dfVnNWZUVTdXlvbUZoOUR4clFnZEdYZ1BXQVVORzhDeHI1N2JUaWtMVzZhU2V5b0pCVzNwM1BwSHVDRmJ4aHZ6QWp1LVFFM2Eta0hSOEtEd3o1LTI3MTRPSHNmU0twMXI3WHVXc1JvbzZScEg2eGNEblFWQ0U?oc=5",
+   "publicado": "2026-12-08T12:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
    "fonte": "CNBC",
@@ -1436,6 +1530,19 @@
    "tickers": []
   },
   {
+   "titulo": "BBAS3: ação do BB sobe forte com nome de Rossano Maranhão no radar para CEO",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb1JHVUg2aDBzUGFHcTIydGVtNkJlR0VoRllwTVltSnVkLWtXMHF3cXZ6UFNlU01zalZxM2RfLUt1blREVGVLZEdKOHQ5eFdTRXE4c3JmUTdJeWY4Ry1GajlPYmFCY3VmNXdmcF9WSFFWb3k2NGxtdWlQQlhOMHU0LUE3ZE8xNG0xZTNMRm5Tc0pxNGh1V2ViSElfdlJVMkotTUh4V3dGaGc2NmxETGxJOV9KSXhWUUFWUTgwZGFhcDRadlJy0gHKAUFVX3lxTE5RVGM3MV9tUUhodFVVczRmbWE5d0pLUW8zRDFnTThOZ1I4MGJOTWNzYVU0OS10OVZYdVdsRGx5ajV6TWZ5Rm1hcEFvb3lfc1ZsU1VvMExoTW9IMl96QnVHU3hqMElEamVYdkJ4dlhMemVPLVVrM3Q1a1VZYlpZVEh4U29lRXJHRUtkRXA5X1RLd3pWeTNCa1BiYlg1ZmllVVRvMi1UczdWODlneEtTdHBsS2JMbEx3b3o5Yi1DcmRNNGhwOUpxS0ZScGc?oc=5",
+   "publicado": "2026-12-08T11:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
    "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
@@ -1444,6 +1551,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
+   "publicado": "2026-12-08T11:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1475,42 +1594,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPek9GS19mbjBidW5QSzFkVHpKVU9DQUV0RDVkdE5Zdm85dzNnZ25CMXRhVFZ1dW1ya0xHUWJlSkJOX1lyUktTclRGSVpXWDVEQ3IwaUdfZFFkMllYX0pRSlhRaVkzajFDZ09SVFZpX2tMT29RVVFCOGlnd3p3X0ZtbEZOY0tQNmlKamVDNVNUY2RNbENLR3o3X2NMRWRzdloyRHp0NU5vdmJUMnFid1VKV3J2eGE?oc=5",
    "publicado": "2026-12-08T11:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa segue frustração com novo pacote fiscal e cai mais de 1%",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS0ZmaEZQZ3RYQWZmdGl3dUFtSW9TR3V3dHdENWl0OE9VeHhkNXR6eGlicHBjMnBDVDRwbkk3eUZrQnE0akVsYXhmWHQxQ2xFbEUxT1VpbW91TldVbUoxbUJfUGo3OVFDeXNyaGcwMWVyRWg3UDMyMkd2WVd4NGoxcjJITEpxY3h0LVQ4LWtRYlRDai1mTzNodFRQY1ExWEI4SlHSAacBQVVfeXFMUFJHNGhmQnFwQ2VDY1VnZFI2YVpubml0WVA0enFVNHpEdUkyVjViUGREaTc1MTAtdkoxRjdvMjlBY1FGNEpkWlBvN3FVYnd2MTM5SHNZVFhKVEt0MkJpTDZRRk5BVlFCUzdLSEg1N3RLLXBqV1FPS0dMaktKY25BV2xxLThZVkdoN045MUw1YXZsZjNSM1pKODNkaVRCa1ZzSk9JM01aczA?oc=5",
-   "publicado": "2026-12-08T11:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai pelo 6º dia seguido e dólar dispara 1,60% antes da Superquarta",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yeWhxQnZTR2RiSlBPSU8ybDROS00wUVd4TWRFU2J0V3RCOEpBNlFfZFVFQUp3b0tLSzZkcGhUZzRFd2otMVdSV0dwU3hfUmF5cU5rUzRVSHBuYzV3dVJzSVB1UU5nNlM4T1Vv?oc=5",
-   "publicado": "2026-12-08T10:57-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T10:44-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1573,18 +1656,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe a até R$ 5,80, e Bolsa cai após frustração com pacote fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-frustracao-com-pacote-fiscal-e-avanco-da-moeda-no-exterior.shtml",
-   "publicado": "2026-12-08T09:42-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
