@@ -1701,16 +1701,54 @@
    "em": "2026-12-07T12:23:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T06:23-03:00",
+ "atualizado_em": "2026-12-08T06:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Folha"
+  "Exame",
+  "Folha",
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Pacote fiscal, varejo e balança dos EUA movimentam mercado antes da Super Quarta",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYS1xRGx0T3RrSVA4X25uUVNHZ2NrejRyMFlKSHpzSGpmT0FCTU9TSnl3VjFORENJbV9kaHBaci1OczM2Mm9xLVhRNURGZUVMVFpKRUswM2lpT1VwaWczQ2ZWaERTb0N1d1ByTHhwSlBxWnFoMTNyeU5iX3VtM21uNllaT2FEQmtRZFZtQ1pOZ3NpaHZoX3dxcWFOVmQyNkJT0gGmAUFVX3lxTE5yXzVjTm5zVVhEbGV1MHFGSXIzUFV6ZUJTZkUwclkzY3JPZDJKWi1MQVV4OGN6Xy1VMEhLUWMtNUVBN2FHRFg4LVcycUI5OWQwTTdyTV8tRzk2YXo0YXhBNUZyOE9KcEMzVGxBdDltdmZhZ0VLaFBVdTZaYjZFN3FtZm53RzQyOXplbFNoQjVGNFB3cWZJbHF2QjAwMTZLdjRPSkZoVFE?oc=5",
+   "publicado": "2026-12-08T06:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Copom deve manter Selic em 13,75% e encerrar 2026 sem sinalizar novos cortes",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVERUU1plazI4Z210M3VnbVhrQ2FrQnlMcF95ZzRYUGNtUlkyc3RieTNlbHRMWEE5bWgyamxLYmxERkN0YTlyeHFRVDZxZ20yNEVTYnRmX043SFU2MDBPeTVuc2ZYbDU1MU1IeTBLZnVhSG5hUldISGxwdi1jQlBmdWgwUk5pZVRHanRfU08yLURzaE9YTUFLRmNIb1ZsRnVEUndwdA?oc=5",
+   "publicado": "2026-12-08T06:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa reage a dados do varejo na véspera da ‘Super Quarta’",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T06:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Com guerra, juros e IA, investidores perdem referência para avaliar ações",
    "fonte": "Folha",
@@ -1724,10 +1762,59 @@
    "tickers": []
   },
   {
+   "titulo": "WEG (WEGE3) diz que participa de fornecimento de 3,4 GWh em projetos de baterias após leilão",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQRklTc2VXdFFkSXZpVUFncWtFSzd2TXJMX1YxVFRqc0trd0F6c3FjU3oyX2V4SkRqV3VmNXNHYXRZTkhseERRQUMwN2VUamd1T3Q3cXNsWFlsT2RjNEg4M1RFVzZDSnFDVEhCSGF6bjV0VUlseGlxWEFyUXZZdno1U2NCRDF4MUswcGVMeTRjczNNRTZTMnhFWkRsUXdRV0RObl9IdHRjZTRqUlJhSlp2ODNGTjlvWEJxclhkWXRxY1RiYWM?oc=5",
+   "publicado": "2026-12-08T05:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "WEGE3"
+   ]
+  },
+  {
    "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
    "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/reuniao-copom-selic-manutencao-questao-fiscal/",
-   "publicado": "2026-12-08T05:30-03:00",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
+   "publicado": "2026-12-08T05:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central fará leilões de linha no total de até US$ 2 bilhões nesta terça-feira",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQemhfMnRhTlFnUDNTbFczRFI0SHo0YjluYlAxeE1vU2lPc2o2NUZ1VWgwTFR3Rms4QjdNdkNSWkpGVzF4a2xraVZPV0U0bkVhb2hpMjdWM21QbEZHSktSZmtDakM5LUxCVnd5dWtNeWJrQ29UbXltZkh4eEZsQUZ6cDNVaWhHejlqLU1XUUUzb1gxQ1BRb2Z5Wm0wb0JjODB3NVhyTlpNWmktUUo0aHJiR0k1QjBpWTlHMEE?oc=5",
+   "publicado": "2026-12-08T05:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petróleo opera em alta mesmo com redução de preocupações de excesso de oferta",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcmpEcWgxb0pmekt6aUdFZFJvNnpjd0NUUUFNVVFnekthRU1iQ2YwVnlYZ3BfZXY5Wl9QSWpGY2dxZ3lYZzY1X24zTjRKN045dER4QXp0TXdDV2xYSVRIQ0FsRjVSYTkxcXlJd0ZRTlRoWVZwQlNyblpoYS1NZHJvOWtxM3hTUXJXeUNFZHlxazEwX253Wi1UREZNUkdJTHN2dmYyRGc3WXM4eG9NREVRNFRtWQ?oc=5",
+   "publicado": "2026-12-08T05:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Super Quarta: com Fed subindo juros e PIB em queda, o que esperar do recado do Copom?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcW5SOHZnYWJrMFpfZHpCMWdxQk1zdGZyb0tDYjMzZ09yYl9panZZcE9BQkcxN3QtYTh0a0NrVG0yNUJiQlFCakZmemFGLTJJNnJtdmk2a2JBSDk1YzZkMkkzdEdoQTZETGNjeHVSX04xMGlOdGNqMFZIcUppSkZTcUdnNHAtRDJIanNkQm4yM25oeFpqam4yTEJOWVVaWVVRaTgtOUl5WHhrZk5fb3E5eU9HdU9IZlNjNVVQNGZB0gHDAUFVX3lxTE4wWGZldkUwTGpBRHIwLVdOYm5TbDgtcTZ2VW0wZEtwYUI5Z1dZZ3NDY2IzSTNRcHNKeWc4b2RMUkFkQm00UEJIVXp4OHo0RURYMkF0ZEgwX1E5Y3pPTnZ5NGdnTjc4Z2NLUjMwSDBHVmNjbnQwQnR4eUFzd1pwSlhfbk8xbnNra3JVZ0wtbmo3ZnpnTjlyVFZNTGdkRFFQSUJzbk9zSlJxRjBsT3huVHczM2QxaWdmQzdfeFJubmktWllTTQ?oc=5",
+   "publicado": "2026-12-08T05:00-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
