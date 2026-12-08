@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T10:25-03:00",
+  "atualizado_em": "2026-12-08T10:28-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -15,7 +15,11 @@
     ],
     [
      "10:10",
-     167085.0
+     167363.0
+    ],
+    [
+     "10:13",
+     167366.0
     ]
    ]
   },
@@ -92,7 +96,11 @@
     ],
     [
      "10:25",
-     5.7678
+     5.764
+    ],
+    [
+     "10:28",
+     5.7702
     ]
    ]
   },
@@ -767,7 +775,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T10:25-03:00",
+ "atualizado_em": "2026-12-08T10:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -781,6 +789,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "China responde CEO da Anthropic e diz que apoia estrutura global para ter IA 'sob controle'",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/china-responde-ceo-da-anthropic-e-diz-que-apoia-estrutura-global-para-ter-ia-sob-controle.shtml",
+   "publicado": "2026-12-08T10:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
    "fonte": "Money Times",
@@ -934,18 +954,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Exportações da China sobem 30,2% e superávit comercial atinge US$ 1,16 trilhão",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/exportacoes-da-china-sobem-302-e-superavit-comercial-atinge-us-116-trilhao.shtml",
-   "publicado": "2026-12-08T08:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
