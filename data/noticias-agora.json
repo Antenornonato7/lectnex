@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T18:08-03:00",
+  "atualizado_em": "2026-12-08T18:38-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167814.0
+     167726.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.7166
+     5.7171
     ],
     [
-     "18:08",
-     5.7171
+     "18:10",
+     5.7144
+    ],
+    [
+     "18:15",
+     5.7121
+    ],
+    [
+     "18:20",
+     5.7091
+    ],
+    [
+     "18:25",
+     5.7094
     ]
    ]
   },
@@ -1329,7 +1341,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.12,
+    "ibov30": 0.07,
     "dolar30": 0.03
    },
    {
@@ -1440,6 +1452,19 @@
     "dolar30": -0.08
    },
    {
+    "hora": "17:30",
+    "titulo": "Juros futuros têm alta firme com má recepção a novo pacote fiscal",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTDZqRXV4czNpaWVKdVF5c3N5Umpoc2s0dlA5QXBWcjViRmUzZG82eFg0WTItdGt6aHFBZmV5UkxCSDRJckhKOS1XQWZVLWxZYWF2UzkyQy1PZzVPd1ZHdGVZNDU2OXhpQW5BbXBWSnJvam5PWm9zb0c1Q1VnWnJFUEVMSVN1cHF5b3B0THZ4VFFpeDRMN0EwcnV1Y3lhLU9rX2UybzhZWUhteWFqLU5DU1NTX3JDWUxMbklrUXYtejV2MWVlQUx3ZDl2SHplaVHSAc8BQVVfeXFMTkw2akV1eHMzaWllSnVReXNzeVJqaHNrNHZQOUFwVnI1YkZlM2RvNnhYNFkyLXRremhxQWZleVJMQkg0SXJISjktV0FmVS1sWWFhdlM5MkMtT2c1T3dWR3RlWTQ1Njl4aUFuQW1wVkpyb2puT1pvc29HNUNVZ1pyRVBFTElTdXBxeW9wdEx2eFRRaXg0TDdBMHJ1dWN5YS1Pa19lMm84WVlIbXlhai1OQ1NTU19yQ1lMTG5Ja1F2LXo1djFlZUFMd2Q5dkh6ZWlR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.03
+   },
+   {
     "hora": "17:32",
     "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
     "fonte": "Money Times",
@@ -1465,6 +1490,20 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.02
+   },
+   {
+    "hora": "18:00",
+    "titulo": "Selo de bom pagador depende de ajuste fiscal forte e crescimento robusto, diz executivo da Moody’s",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/entrevista-willian-foster-vice-presidente-moodys-ajuste-crescimento/",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.12
    }
   ]
  },
@@ -2319,6 +2358,17 @@
    "tickers": []
   },
   {
+   "titulo": "Juros futuros têm alta firme com má recepção a novo pacote fiscal",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTDZqRXV4czNpaWVKdVF5c3N5Umpoc2s0dlA5QXBWcjViRmUzZG82eFg0WTItdGt6aHFBZmV5UkxCSDRJckhKOS1XQWZVLWxZYWF2UzkyQy1PZzVPd1ZHdGVZNDU2OXhpQW5BbXBWSnJvam5PWm9zb0c1Q1VnWnJFUEVMSVN1cHF5b3B0THZ4VFFpeDRMN0EwcnV1Y3lhLU9rX2UybzhZWUhteWFqLU5DU1NTX3JDWUxMbklrUXYtejV2MWVlQUx3ZDl2SHplaVHSAc8BQVVfeXFMTkw2akV1eHMzaWllSnVReXNzeVJqaHNrNHZQOUFwVnI1YkZlM2RvNnhYNFkyLXRremhxQWZleVJMQkg0SXJISjktV0FmVS1sWWFhdlM5MkMtT2c1T3dWR3RlWTQ1Njl4aUFuQW1wVkpyb2puT1pvc29HNUNVZ1pyRVBFTElTdXBxeW9wdEx2eFRRaXg0TDdBMHJ1dWN5YS1Pa19lMm84WVlIbXlhai1OQ1NTU19yQ1lMTG5Ja1F2LXo1djFlZUFMd2Q5dkh6ZWlR?oc=5",
+   "publicado": "2026-12-08T17:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXV6T1N0OTBMNzVWdTFqcnJCUG9peGNjNWstQTMwQ1RJNmt6WS1DTXZ0SlZXamwwaC1JelA0V296cm1OUDB5b18yTTZTOV9qbmhyTm9WNmUwZjhpTzM3M0FQV1hWSzJqVkRWVGdZSzZKbmZ3ZWNBbS1UQ3l6N2s1MnFMOVdBeEg1eHktZ05aeXpTa0VGcnlHcENCRQ?oc=5",
@@ -2337,6 +2387,66 @@
    "publicado": "2026-12-08T17:35-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Selo de bom pagador depende de ajuste fiscal forte e crescimento robusto, diz executivo da Moody’s",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/entrevista-willian-foster-vice-presidente-moodys-ajuste-crescimento/",
+   "publicado": "2026-12-08T18:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Copom encerra primeiro dia de reuniões em Brasília",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb3d3SjVfVW41cU9pQVI2NXNGRXA1dWdlOUdNS1ctY2dTOW9fV3dpSDAyTkJtQTROZEJfcHVTYUVJM3hQT25iaGhURGZ5RFlnUzlpcENmNEhabERqU3JoMWRCdmR2eWpPekw4VmhENGVqR3hUQlA2b1BRbm9iMF9rSUlMOVkzMm5ydnRGNmJFYVFGcVk4TEkwVkVkTHRfbTdVQ0I1MzVJVlo3RS1t0gG7AUFVX3lxTE1ZeXNoVmpRM014bWNhSS1yYkw1V0tsYjEtWWd6RU9iUk10QkNESFB0eDB1ZGU5RUswVEhBMUhPT01DZ1M2dkdkSkRfYUV3TkNmZ09BM2I4VS1ST3YybXEySGVNVkptZ0JzYXByV3FvTWNJak12blNTY2c2Nlo3RzJfSUhQbTg4X3h1X05pVkFXVXAtV2JxSUZ4R01NTWFRTkFLWUhNN2xZcWFFVnhwbFktbFdkY0NnLVdvYUU?oc=5",
+   "publicado": "2026-12-08T18:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Câmara deve votar projeto de ajuste fiscal nesta quarta-feira e depois PEC, dizem Motta e relator",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/camara-deve-votar-projeto-do-ajuste-fiscal-nesta-quarta-feira-e-depois-pec-dizem-motta-e-relator/",
+   "publicado": "2026-12-08T18:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco do Brasil (BBAS3): o ‘combo’ que fez ação virar foguete e liderar ganhos do Ibovespa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1FXam0tbW9oTTc5SC1fc0JLVWpMQm03WkJYZUxjemlqUjlFeVFqc0dSM3VUdldfZ1lVOUJDbVc3SUt2YlZHbmc5TzZpMHR3S2lSTnFJQXlGbEI3MXpSYlVNREp4b0RIZy1XMWYyVDRadDZIRzZGX2RIQ1ZPWlV5RXFKeW5vZml5RnBUYUlCVWFUTTM3YllMaER4dDVRY0JzM09nN3dEcm1Wb1R4WFEyUzNMU0RKNTQ?oc=5",
+   "publicado": "2026-12-08T18:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa fecha em queda de 0,68% na esteira do pacote fiscal e completa 6º pregão com perdas",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVGlXNm85bnA4dzJ6QXN6V00zYlFydHdEV0FOVHFTN2NWSEFnSmtDQWszS2ZkZXA1ME1QOFZrOGpSaGl1RzMtcTVWY1VCTGNPcEw4SDdIOVRMV3gzN0Y4QjhNOFlpbEczTFpGN1N4ZzBabEVsbWxUTHVYZnFXZXFtM0l1aFR5T1VxVW9uRFRMOURMUDBxNkk4bFJ5STEtQmJ3Z01BLVg3eVZkZjJFNUVDYkZtdmtVQmtlWHNB?oc=5",
+   "publicado": "2026-12-08T18:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
@@ -2369,7 +2479,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T18:08-03:00",
+ "atualizado_em": "2026-12-08T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2382,6 +2492,66 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa fecha em queda de 0,68% na esteira do pacote fiscal e completa 6º pregão com perdas",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVGlXNm85bnA4dzJ6QXN6V00zYlFydHdEV0FOVHFTN2NWSEFnSmtDQWszS2ZkZXA1ME1QOFZrOGpSaGl1RzMtcTVWY1VCTGNPcEw4SDdIOVRMV3gzN0Y4QjhNOFlpbEczTFpGN1N4ZzBabEVsbWxUTHVYZnFXZXFtM0l1aFR5T1VxVW9uRFRMOURMUDBxNkk4bFJ5STEtQmJ3Z01BLVg3eVZkZjJFNUVDYkZtdmtVQmtlWHNB?oc=5",
+   "publicado": "2026-12-08T18:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco do Brasil (BBAS3): o ‘combo’ que fez ação virar foguete e liderar ganhos do Ibovespa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1FXam0tbW9oTTc5SC1fc0JLVWpMQm03WkJYZUxjemlqUjlFeVFqc0dSM3VUdldfZ1lVOUJDbVc3SUt2YlZHbmc5TzZpMHR3S2lSTnFJQXlGbEI3MXpSYlVNREp4b0RIZy1XMWYyVDRadDZIRzZGX2RIQ1ZPWlV5RXFKeW5vZml5RnBUYUlCVWFUTTM3YllMaER4dDVRY0JzM09nN3dEcm1Wb1R4WFEyUzNMU0RKNTQ?oc=5",
+   "publicado": "2026-12-08T18:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Câmara deve votar projeto de ajuste fiscal nesta quarta-feira e depois PEC, dizem Motta e relator",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/camara-deve-votar-projeto-do-ajuste-fiscal-nesta-quarta-feira-e-depois-pec-dizem-motta-e-relator/",
+   "publicado": "2026-12-08T18:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Copom encerra primeiro dia de reuniões em Brasília",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb3d3SjVfVW41cU9pQVI2NXNGRXA1dWdlOUdNS1ctY2dTOW9fV3dpSDAyTkJtQTROZEJfcHVTYUVJM3hQT25iaGhURGZ5RFlnUzlpcENmNEhabERqU3JoMWRCdmR2eWpPekw4VmhENGVqR3hUQlA2b1BRbm9iMF9rSUlMOVkzMm5ydnRGNmJFYVFGcVk4TEkwVkVkTHRfbTdVQ0I1MzVJVlo3RS1t0gG7AUFVX3lxTE1ZeXNoVmpRM014bWNhSS1yYkw1V0tsYjEtWWd6RU9iUk10QkNESFB0eDB1ZGU5RUswVEhBMUhPT01DZ1M2dkdkSkRfYUV3TkNmZ09BM2I4VS1ST3YybXEySGVNVkptZ0JzYXByV3FvTWNJak12blNTY2c2Nlo3RzJfSUhQbTg4X3h1X05pVkFXVXAtV2JxSUZ4R01NTWFRTkFLWUhNN2xZcWFFVnhwbFktbFdkY0NnLVdvYUU?oc=5",
+   "publicado": "2026-12-08T18:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Selo de bom pagador depende de ajuste fiscal forte e crescimento robusto, diz executivo da Moody’s",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/entrevista-willian-foster-vice-presidente-moodys-ajuste-crescimento/",
+   "publicado": "2026-12-08T18:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Líder do governo na Câmara quer votar pacote fiscal esta semana; Alcolumbre fala em cronograma",
    "fonte": "Estadão",
@@ -2496,19 +2666,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "BB (BBSA3): possível sucessor de Tarciana, Maranhão é visto como nome para 'arrumar a casa'; 'ombro a ombro com pares privados'",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQWWp3blJyenFWczRhVFBYYXBrblhVR2FfVWNFOUJYVWJDS0dGQlB5LXJkcEp0UUYyZl95YU1KSEVJRUpKY1doeFNvUXBuMUF6WHhVTGs3TnBKY0o3Z1RWc2Z5dXFIeDc4SEVrUkh1UGVfUVVtSUN1SGdCSzhYX2tkWWYyRm9zV2c3cmlUSmpMX0t5VHBLMTRPTUxkeFJyMnB2NXFBTU1Sa3QzWVZiWVBXbnRHWGRvSGlWN3FSMmlBSmdMSVJnZXhEZm9zYWpTNE84azRaNEFmd1N3NFByNjcwaUNIMA?oc=5",
-   "publicado": "2026-12-08T16:19-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBSA3"
-   ]
   }
  ]
 }
