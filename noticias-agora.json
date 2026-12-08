@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T17:33-03:00",
+  "atualizado_em": "2026-12-08T17:35-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167567.0
+     167642.0
     ]
    ]
   },
@@ -760,11 +760,15 @@
     ],
     [
      "17:30",
-     5.7148
+     5.7153
     ],
     [
-     "17:33",
-     5.7153
+     "17:35",
+     5.7163
+    ],
+    [
+     "17:36",
+     5.7163
     ]
    ]
   },
@@ -1301,7 +1305,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.03,
+    "ibov30": 0.02,
     "dolar30": 0.03
    },
    {
@@ -1369,7 +1373,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    },
    {
     "hora": "17:09",
@@ -1383,7 +1387,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    },
    {
     "hora": "17:17",
@@ -1393,6 +1397,20 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:32",
+    "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXV6T1N0OTBMNzVWdTFqcnJCUG9peGNjNWstQTMwQ1RJNmt6WS1DTXZ0SlZXamwwaC1JelA0V296cm1OUDB5b18yTTZTOV9qbmhyTm9WNmUwZjhpTzM3M0FQV1hWSzJqVkRWVGdZSzZKbmZ3ZWNBbS1UQ3l6N2s1MnFMOVdBeEg1eHktZ05aeXpTa0VGcnlHcENCRQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2238,6 +2256,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXV6T1N0OTBMNzVWdTFqcnJCUG9peGNjNWstQTMwQ1RJNmt6WS1DTXZ0SlZXamwwaC1JelA0V296cm1OUDB5b18yTTZTOV9qbmhyTm9WNmUwZjhpTzM3M0FQV1hWSzJqVkRWVGdZSzZKbmZ3ZWNBbS1UQ3l6N2s1MnFMOVdBeEg1eHktZ05aeXpTa0VGcnlHcENCRQ?oc=5",
+   "publicado": "2026-12-08T17:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2267,7 +2297,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T17:33-03:00",
+ "atualizado_em": "2026-12-08T17:35-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2280,6 +2310,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar fecha em alta de 0,58%, a R$ 5,7246, com novo pacote fiscal",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXV6T1N0OTBMNzVWdTFqcnJCUG9peGNjNWstQTMwQ1RJNmt6WS1DTXZ0SlZXamwwaC1JelA0V296cm1OUDB5b18yTTZTOV9qbmhyTm9WNmUwZjhpTzM3M0FQV1hWSzJqVkRWVGdZSzZKbmZ3ZWNBbS1UQ3l6N2s1MnFMOVdBeEg1eHktZ05aeXpTa0VGcnlHcENCRQ?oc=5",
+   "publicado": "2026-12-08T17:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar termina sessão em alta, mas se afasta da máxima de R$ 5,80",
    "fonte": "Valor",
