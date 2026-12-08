@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:23-03:00",
+  "atualizado_em": "2026-12-08T11:25-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -59,11 +59,15 @@
     ],
     [
      "11:05",
-     166963.0
+     167091.0
     ],
     [
-     "11:08",
-     167101.0
+     "11:10",
+     167066.0
+    ],
+    [
+     "11:11",
+     166925.0
     ]
    ]
   },
@@ -184,11 +188,15 @@
     ],
     [
      "11:20",
+     5.7776
+    ],
+    [
+     "11:25",
      5.78
     ],
     [
-     "11:23",
-     5.7815
+     "11:26",
+     5.7765
     ]
    ]
   },
@@ -480,7 +488,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.28,
     "dolar30": 0.11
    },
    {
@@ -495,7 +503,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": null,
+    "ibov30": 0.28,
     "dolar30": 0.11
    },
    {
@@ -506,6 +514,19 @@
     "impacto": "alto",
     "ativos": [
      "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.03
+   },
+   {
+    "hora": "11:19",
+    "titulo": "Projeto de ajuste fiscal permite a bancos quitar tributos com créditos",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/projeto-de-ajuste-fiscal-permite-a-bancos-quitar-tributos-com-creditos.shtml",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1088,6 +1109,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Projeto de ajuste fiscal permite a bancos quitar tributos com créditos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/projeto-de-ajuste-fiscal-permite-a-bancos-quitar-tributos-com-creditos.shtml",
+   "publicado": "2026-12-08T11:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1117,7 +1149,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:23-03:00",
+ "atualizado_em": "2026-12-08T11:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1133,6 +1165,18 @@
  ],
  "noticias": [
   {
+   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
+   "publicado": "2026-12-08T11:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
@@ -1140,6 +1184,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Projeto de ajuste fiscal permite a bancos quitar tributos com créditos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/projeto-de-ajuste-fiscal-permite-a-bancos-quitar-tributos-com-creditos.shtml",
+   "publicado": "2026-12-08T11:19-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1236,28 +1291,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
-   "publicado": "2026-12-08T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
-   "publicado": "2026-12-08T10:27-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
