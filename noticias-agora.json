@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T13:03-03:00",
+  "atualizado_em": "2026-12-08T13:05-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -139,11 +139,15 @@
     ],
     [
      "12:45",
-     166859.0
+     166852.0
     ],
     [
-     "12:48",
-     166852.0
+     "12:50",
+     166911.0
+    ],
+    [
+     "12:51",
+     166904.0
     ]
    ]
   },
@@ -347,8 +351,12 @@
      5.7743
     ],
     [
-     "13:03",
-     5.776
+     "13:05",
+     5.7737
+    ],
+    [
+     "13:06",
+     5.7758
     ]
    ]
   },
@@ -1427,7 +1435,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T13:03-03:00",
+ "atualizado_em": "2026-12-08T13:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1440,6 +1448,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Peterson: Why this could be the last boring Fed meeting",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+   "publicado": "2026-12-08T13:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
    "fonte": "CNBC",
@@ -1539,18 +1559,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPek9GS19mbjBidW5QSzFkVHpKVU9DQUV0RDVkdE5Zdm85dzNnZ25CMXRhVFZ1dW1ya0xHUWJlSkJOX1lyUktTclRGSVpXWDVEQ3IwaUdfZFFkMllYX0pRSlhRaVkzajFDZ09SVFZpX2tMT29RVVFCOGlnd3p3X0ZtbEZOY0tQNmlKamVDNVNUY2RNbENLR3o3X2NMRWRzdloyRHp0NU5vdmJUMnFid1VKV3J2eGE?oc=5",
    "publicado": "2026-12-08T11:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T10:44-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
