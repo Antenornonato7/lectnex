@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T15:38-03:00",
+  "atualizado_em": "2026-12-08T16:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     167574.0
+     167604.0
     ],
     [
-     "15:23",
-     167573.0
+     "15:25",
+     167637.0
+    ],
+    [
+     "15:30",
+     167837.0
+    ],
+    [
+     "15:35",
+     167651.0
+    ],
+    [
+     "15:40",
+     167672.0
+    ],
+    [
+     "15:45",
+     167686.0
+    ],
+    [
+     "15:50",
+     167737.0
+    ],
+    [
+     "15:53",
+     167742.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.7286
+     5.7279
     ],
     [
-     "15:38",
-     5.7274
+     "15:40",
+     5.7267
+    ],
+    [
+     "15:45",
+     5.7262
+    ],
+    [
+     "15:50",
+     5.7227
+    ],
+    [
+     "15:55",
+     5.7237
+    ],
+    [
+     "16:00",
+     5.7239
+    ],
+    [
+     "16:05",
+     5.7219
+    ],
+    [
+     "16:08",
+     5.7209
     ]
    ]
   },
@@ -1064,7 +1112,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.22,
     "dolar30": -0.13
    },
    {
@@ -1078,8 +1126,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.12
+    "ibov30": 0.11,
+    "dolar30": -0.13
    },
    {
     "hora": "15:09",
@@ -1092,8 +1140,21 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": 0.11,
+    "dolar30": -0.13
+   },
+   {
+    "hora": "16:03",
+    "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": -0.12
+    "dolar30": null
    }
   ]
  },
@@ -1820,6 +1881,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+   "publicado": "2026-12-08T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1849,13 +1921,12 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T15:38-03:00",
+ "atualizado_em": "2026-12-08T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -1863,27 +1934,25 @@
  ],
  "noticias": [
   {
-   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-   "publicado": "2026-12-08T15:25-03:00",
+   "titulo": "Bolsa descontada, juros nas alturas: BB-BI vê Ibovespa abaixo dos 200 mil pontos em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazdZZENJZVJxQzh1UzEyT01ySEFZWjJ4Zlh1V25BRkRTZ3k4V1JrSV9KanhxdVVzMzNoand2TGE0QlF3aldncXU3SHVmZEo2eG5qTlp5QXc0YXFhR0VjNmY3SzdQR19BZXBWc3FtSGljUG1zMG9SaUNLbU9kcFpwUURIdHRUMlFWTnY1M2RlNldwM0FNZ21hS0V1MDBvRjI1SWxRdmxjRFVvN2dGNmhhS1gwUFlHbEJFa3hHRVFWaw?oc=5",
+   "publicado": "2026-12-08T16:03-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO"
+    "WIN"
    ],
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
-   "publicado": "2026-12-08T15:10-03:00",
-   "impacto": "alto",
+   "titulo": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+   "publicado": "2026-12-08T15:44-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
@@ -1937,18 +2006,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/bonds-federal-reserve-kevin-warsh-rates.html",
    "publicado": "2026-12-08T13:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Peterson: Why this could be the last boring Fed meeting",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-   "publicado": "2026-12-08T13:05-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
