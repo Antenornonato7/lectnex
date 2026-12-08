@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T13:28-03:00",
+  "atualizado_em": "2026-12-08T13:30-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -159,11 +159,11 @@
     ],
     [
      "13:10",
-     167114.0
+     167324.0
     ],
     [
-     "13:13",
-     167149.0
+     "13:15",
+     167360.0
     ]
    ]
   },
@@ -384,11 +384,11 @@
     ],
     [
      "13:25",
-     5.7634
+     5.7589
     ],
     [
-     "13:28",
-     5.7592
+     "13:30",
+     5.7599
     ]
    ]
   },
@@ -804,7 +804,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.2
+    "dolar30": -0.28
    }
   ]
  },
@@ -1491,7 +1491,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T13:28-03:00",
+ "atualizado_em": "2026-12-08T13:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1511,6 +1511,19 @@
    "publicado": "2026-12-08T13:05-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai com pacote fiscal; dólar avança 1% e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
+   "publicado": "2026-12-08T13:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -1643,28 +1656,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro anuncia primeira oferta de títulos da dívida no mercado chinês",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tesouro-anuncia-primeira-oferta-de-titulos-da-divida-no-mercado-chines",
-   "publicado": "2026-12-08T10:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
-   "publicado": "2026-12-08T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
