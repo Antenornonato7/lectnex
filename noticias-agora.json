@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T12:08-03:00",
+  "atualizado_em": "2026-12-08T12:10-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -95,11 +95,11 @@
     ],
     [
      "11:50",
-     167092.0
+     167069.0
     ],
     [
-     "11:53",
-     167122.0
+     "11:55",
+     167456.0
     ]
    ]
   },
@@ -256,11 +256,11 @@
     ],
     [
      "12:05",
-     5.7672
+     5.7713
     ],
     [
-     "12:08",
-     5.7696
+     "12:10",
+     5.7725
     ]
    ]
   },
@@ -624,7 +624,7 @@
      "BBAS3"
     ],
     "ibov30": null,
-    "dolar30": -0.02
+    "dolar30": 0.06
    },
    {
     "hora": "11:40",
@@ -637,7 +637,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": 0.07
    },
    {
     "hora": "11:57",
@@ -1315,7 +1315,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T12:08-03:00",
+ "atualizado_em": "2026-12-08T12:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1386,18 +1386,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
-   "publicado": "2026-12-08T11:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -1510,10 +1498,22 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe a até R$ 5,79, e Bolsa cai mais de 1% após frustração com pacote fiscal",
+   "titulo": "Dólar sobe a até R$ 5,80, e Bolsa cai após frustração com pacote fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-frustracao-com-pacote-fiscal-e-avanco-da-moeda-no-exterior.shtml",
    "publicado": "2026-12-08T09:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje sobe mais de 1% e se aproxima dos R$ 5,80 com pacote fiscal e exterior",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcm5yVVktMHNBdDRtd3NCdVk1bGt6QjVyZERYVlJVMzRQRmpNakt5YWg2ejVtZXZKU2hxQThSMmJoekxqWVV3ckR4R1dUcVhWQlgtWmc5WTdYb3BSOUhmanlnbFB5Sm9VUVFOODhiOFhtSm1fWXFCdUJDSmplbDRrU3FZeFVYT0tXRGZzV1RVME5URzlqNENLMnlmaUHSAaIBQVVfeXFMUFZHSzI1VkJmaE13Y1VzVmNud092cXRnMU90UjZUb3lzRzNaV1JaMUpEOEhGbDVsVUtwbWV2aGZ5MGtUX2pxdlYyNlpVNHVaMXFRcEpGaUN4VGJGMjV2QTkyYzdVY0cyY0NJaGZ2X3h2US1raGgzbjJ5MzhhTHN3YWtIQkVleHlFMXg4WS1naVhUa2szY3V5ZWhjcjZxS01yQlZ3?oc=5",
+   "publicado": "2026-12-08T09:12-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
