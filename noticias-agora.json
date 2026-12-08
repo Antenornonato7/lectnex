@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T11:05-03:00",
+  "atualizado_em": "2026-12-08T11:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -47,11 +47,11 @@
     ],
     [
      "10:50",
-     166411.0
+     166468.0
     ],
     [
-     "10:51",
-     166472.0
+     "10:53",
+     166562.0
     ]
    ]
   },
@@ -160,11 +160,11 @@
     ],
     [
      "11:05",
-     5.7851
+     5.7859
     ],
     [
-     "11:06",
-     5.784
+     "11:08",
+     5.7875
     ]
    ]
   },
@@ -374,7 +374,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.2,
     "dolar30": 0.17
    },
    {
@@ -1093,7 +1093,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T11:05-03:00",
+ "atualizado_em": "2026-12-08T11:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1101,6 +1101,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
@@ -1116,6 +1117,18 @@
    "ativos": [
     "WIN",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai pelo 6º dia seguido e dólar dispara 1,60% antes da Superquarta",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yeWhxQnZTR2RiSlBPSU8ybDROS00wUVd4TWRFU2J0V3RCOEpBNlFfZFVFQUp3b0tLSzZkcGhUZzRFd2otMVdSV0dwU3hfUmF5cU5rUzRVSHBuYzV3dVJzSVB1UU5nNlM4T1Vv?oc=5",
+   "publicado": "2026-12-08T10:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1192,28 +1205,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ajuste fiscal: PEC coloca dinheiro de  emendas em fundo de investimento compensando parte do corte",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-pec-destina-emendas-para-fundo-de-investimento-compensando-parte-do-corte-de-30/",
-   "publicado": "2026-12-08T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro sobem após pacote fiscal e atingem maior nível desde novembro",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGFLeGNfR09CUVQzT0Eza3IydllBS01fSHNlRGVFNEdZeVduS295V0oyWkZXb0lVekJDQWVMc1BKMmcxVkNKRW55THNvYzlfR3FvT2xhWEw4Q0hiX2RuZXQ1YTNoTzhpOVB0Vzh5b1J5NlkzVnN2UEVLRWc4LUQ4YmJxWTZuR3dsN2ljRThjcknSAZYBQVVfeXFMT29oX0Jlek5kNzFxNjRuUXFJRk9hOElCZjZ2dWF2Tkx0Y1hta2RSMzJfQ3N2ZUQydlRMNGljUm03Y09pWkk0SHdYSnhDb183emZnZVNfXzlSTjVXdlRSUEE4c2kxUGVmLWFZSnBKVl85ajQyc19IUTVKVm54Uk9fM3FYYlpGQW1fY25YcWl6WHA4THg0WnRB?oc=5",
-   "publicado": "2026-12-08T10:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa cai 1% com pacote fiscal; dólar avança e opera acima de R$ 5,70",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9BYVA0Zk9pMXhkbHRQMlNCSG95ZThrSXg1TEhuWWNfUkFoS1YzX0lMTDd5Mm9TTkhvQXZfOGkta3hFVUljdHVHSFM5MDRGM1FGUHUyd1owdFJHTkh4NUYwb29CS05HS0U2QkFLeFFtUk1MWnUwbnZ3?oc=5",
@@ -1251,10 +1242,10 @@
    "tickers": []
   },
   {
-   "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
-   "publicado": "2026-12-08T09:35-03:00",
+   "titulo": "Dólar sobe a até R$ 5,79 e Bolsa cai mais de 1% após frustração com pacote fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-frustracao-com-pacote-fiscal-e-avanco-da-moeda-no-exterior.shtml",
+   "publicado": "2026-12-08T09:42-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1263,10 +1254,10 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe a R$ 5,74 com exterior e frustração com pacote fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaktmSENESkVaYjJSdTdkV0FEczZjTFgtWlBnb25QT0E4UVozblJ5UHhKU2VscV9qZFpLQmZHQVpySV9SeUhpMUpobTRQVWpLUTZyekRJTmpfb0h5YnNuV2hMUGw5eUoySE1LUUpOOEhtQ2hDaUhuWjVMQm50dW1DaXpibVZVckpsd0U0X3poSjl2cW1Ib21UaFQ3Mm9lUGdUTHFUOWQ1WmZreVlJMmNENlEyQWNHbHFKM25vSNIBywFBVV95cUxOX000aW1PSUJSTElROThUTy1EMGd4RXhUMV9FWFpJYVdUaEhLUkx3aXktaGV2aVRKd3NlRjlDNHNoUHo4ZE5sQUw1WUxRSnpCWi1ka0pBRUlqckllY1pZTTZPa2pVTFBaaWhaWVZCSXJ3SFFDZnNJQmp1RzBXWEpOUzlXT2U1bWhsTllHdktqM2t3YzVBTkl0M2loZ3ZkVjR4Z2ZyaGpTeC12cVNYTUtWckNWMExUQ3lBaEtBNlZ6ZlliMGcwZW9vWVlVZw?oc=5",
-   "publicado": "2026-12-08T09:34-03:00",
+   "titulo": "Fed survey: After a December hike, inflation worries point to another one by spring",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
+   "publicado": "2026-12-08T09:35-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1292,6 +1283,18 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbWt0cFEtZG1Day1KQzdVdmtsejJ1eE5XellfdGhFenZDc0NBYTlvZDBRLWh2aDUxeEhWV2NwdWRlZWgzTjZvc3p4V0pPS3ZKWFZkOHBERXBkdzhJbnFPc2RBSEFIcG8xLXRuZGRGVW1USnA4Q3lUVnNldHVOaXJzcnc2UFBqaUYwVkJOQkY5U2Y2OXBxMDlwVjZpUnJVR1g3c0NnUExpSmZYMlRlUnVieUVMZUhpSndIN0ZncklxVWN1R2E4QlhaOVdUMnBVNGp1YV9ZeGZybFRBX2vSAeoBQVVfeXFMT1JHeTFNYk9jWnlpdXRTUzRPcGZId2s3ZTVmV2haVGc0MUhpOUF4anV0VGJ5RVFjQWhqZWhuam01RVJiZlAyM0hRa1NoOExpT2IydFlGc19acXNmcmFUY0xEV2UzckNRbVBvYVNpVzlvRkxtSFpSdWhGX2RtMW1aLWRsVzZDNmxldDc0QkdEeDBUTlJPVDNwTmhWTk9pOXliSlVfQ3FDaXFOZTFrZFo1VTR6Slh0VHFVQTZHZThDS1hUOEFfT1FaM3lteHhyMXkzazMxa0dhajAzaXhUN0gtek9yVzkwSnVuanFR?oc=5",
    "publicado": "2026-12-08T09:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje sobe a R$ 5,70 com pacote fiscal e expectativa pela Super Quarta",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcm5yVVktMHNBdDRtd3NCdVk1bGt6QjVyZERYVlJVMzRQRmpNakt5YWg2ejVtZXZKU2hxQThSMmJoekxqWVV3ckR4R1dUcVhWQlgtWmc5WTdYb3BSOUhmanlnbFB5Sm9VUVFOODhiOFhtSm1fWXFCdUJDSmplbDRrU3FZeFVYT0tXRGZzV1RVME5URzlqNENLMnlmaUHSAaIBQVVfeXFMUFZHSzI1VkJmaE13Y1VzVmNud092cXRnMU90UjZUb3lzRzNaV1JaMUpEOEhGbDVsVUtwbWV2aGZ5MGtUX2pxdlYyNlpVNHVaMXFRcEpGaUN4VGJGMjV2QTkyYzdVY0cyY0NJaGZ2X3h2US1raGgzbjJ5MzhhTHN3YWtIQkVleHlFMXg4WS1naVhUa2szY3V5ZWhjcjZxS01yQlZ3?oc=5",
+   "publicado": "2026-12-08T09:12-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
