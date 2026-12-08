@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-08",
-  "atualizado_em": "2026-12-08T17:06-03:00",
+  "atualizado_em": "2026-12-08T17:08-03:00",
   "ibov": {
    "anterior": 168866.78,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     167396.0
+     167442.0
     ]
    ]
   },
@@ -732,11 +732,11 @@
     ],
     [
      "17:05",
-     5.7209
+     5.7211
     ],
     [
-     "17:06",
-     5.7212
+     "17:08",
+     5.7196
     ]
    ]
   },
@@ -1310,6 +1310,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:00",
+    "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2108,6 +2122,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+   "publicado": "2026-12-08T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2137,7 +2163,7 @@
    "em": "2026-12-08T13:15:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-08T17:06-03:00",
+ "atualizado_em": "2026-12-08T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2149,6 +2175,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "PIB negativo, inflação acima do teto e emprego: os dados que o BC tem em mãos para decidir a Selic",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPS1V3UEJ0SFk1MjNjWlVvSlRmeEJBU3R4ZUt6Qm9ranVBVWxhNWJNU2VVcFI5WEZJdEFXNUdLcG8zSF9LNUZEV3d1bUxUa05Ba0dMbXlsbk54R0Z1eXdWYVFtVHVzaEkzc2VDU1dXbWxEVnl4OFFhbFl6R21XVU5WZWdjb1gwLXEyMzAyVDFBYlZfZ0NFX0dZXzFtRTVNVUJzN21Ic2dOc3FBVnZFUURQM05JM01vS0N1MWNZS3dHckVNdFpWTVViMVBiRWc?oc=5",
+   "publicado": "2026-12-08T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
    "fonte": "Estadão",
