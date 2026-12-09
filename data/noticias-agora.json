@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T12:08-03:00",
+  "atualizado_em": "2026-12-09T12:38-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     168762.0
+     168918.0
     ],
     [
-     "11:53",
-     168817.0
+     "11:55",
+     169014.0
+    ],
+    [
+     "12:00",
+     168886.0
+    ],
+    [
+     "12:05",
+     168820.0
+    ],
+    [
+     "12:10",
+     168993.0
+    ],
+    [
+     "12:15",
+     168806.0
+    ],
+    [
+     "12:20",
+     168734.0
+    ],
+    [
+     "12:23",
+     168715.0
     ]
    ]
   },
@@ -256,10 +280,34 @@
     ],
     [
      "12:05",
-     5.6766
+     5.6786
     ],
     [
-     "12:08",
+     "12:10",
+     5.6733
+    ],
+    [
+     "12:15",
+     5.679
+    ],
+    [
+     "12:20",
+     5.68
+    ],
+    [
+     "12:25",
+     5.6813
+    ],
+    [
+     "12:30",
+     5.679
+    ],
+    [
+     "12:35",
+     5.68
+    ],
+    [
+     "12:38",
      5.6778
     ]
    ]
@@ -654,8 +702,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.15
+    "ibov30": 0.4,
+    "dolar30": -0.23
    },
    {
     "hora": "11:49",
@@ -668,8 +716,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.11,
+    "dolar30": 0.01
    }
   ]
  },
@@ -1505,7 +1553,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T12:08-03:00",
+ "atualizado_em": "2026-12-09T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1513,13 +1561,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+   "publicado": "2026-12-09T12:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
    "fonte": "CNN Brasil",
@@ -1568,9 +1627,20 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T11:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar eleitoral em 2026: o que a mesa da GX publicou antes e o método que fica",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOejRHVUl3ek1rMHRqRGowUkVYbzQzSURka3JqbDBiRjE2b2R1RGRKMmRJcjU1Q2J6RTQ4MDROU0VDVFJCbkQxZFAxUDRiaUZMX2R0NDZ5UUNJZkpfc2FXNmNvdE9PWm8tTXNtNnJOQ3ptdXRuN3RseC1PYVlGMG54b0lpMTFxS3YtNHpJRnNZMlk5b0RVdkc2VHd6dnozMmRDWFZoRUg5TUd2MjBOMi1KdnZmRGl1aC1kZVNqVkdYc3Q4R3RhQktwLVUwN19pVjBzdmhVb21qa1dxYmVzeTFFQThSYWdJSDTSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZjJ0T2lnOW96U255cFVtT2syZHhJdnRUT3EtU3ZZMUUxMWl1TURGdWxabEdNdVRCWkRSZ1Jpb244R1V6ZEtOM3poM0JqdF9WZGFNTlQzZl95RUlJZm5UQTJFX1Q1TW8yMWtycmVDekF4cWNmNHJLcTZHOENlSFIyb0Nmc1RHdXZoUU1EYVEwcGt5am9Rd20zbjBIN3hjOEVaM19weHB2WEN0cnJSV2tBaUE5Q21YWDJNdlp1QXNqeEoxMXNlLU5EVEc4SzA5Qlo4WjljZTgyNWJUQTJFNkl6X0JQUDBnMXFLeU40elRtUDJyOU92SFHSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
    "publicado": "2026-12-09T10:58-03:00",
    "impacto": "medio",
    "ativos": [
@@ -1602,19 +1672,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tem leve alta com alívio nos juros futuros antes das decisões do Fed e do Copom",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNSngyWEtlVjgyRkg1c1VCVjBsOUt0M21DNFdqS1VWdUpRNzdVUXBhd1BBdGx1bkxQY1FESTBkZk9LRElzTE05cXpIb0FZTXJueGhOaEFxdVQ2V3VHRk42bTFmb0hUaGdvUkIyTC1QT2R3REc0b1dRNmk5TVl2SnV3S2VFa19SOFdDU0JEX0piMVRrZm9rQW9sRU8yUzFkLTY3SFdOSE5EeXg4N1JXTlFFRkRjejZ3UFFiMG1IVWp0eG1DQkVaTllxdnI3VFFpSWI5Zk5VNmxvRHJtcVFYaHdvRE1hdklocGh5aUFtb1lR0gHuAUFVX3lxTE1KeDJYS2VWODJGSDVzVUJWMGw5S3QzbUM0V2pLVVZ1SlE3N1VRcGF3UEF0bHVuTFBjUURJMGRmT0tESXNMTTlxekhvQVlNcm54aE5oQXF1VDZXdUdGTjZtMWZvSFRoZ29SQjJMLVBPZHdERzRvV1E2aTlNWXZKdXdLZUVrX1I4V0NTQkRfSmIxVGtmb2tBb2xFTzJTMWQtNjdIV05ITkR5eDg3UldOUUVGRGN6NndQUWIwbUhVanR4bUNCRVpOWXF2cjdUUWlJYjlmTlU2bG9Ecm1xUVhod29ETWF2SWhwaHlpQW1vWVE?oc=5",
-   "publicado": "2026-12-09T10:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Cosan vende fatia da Rumo por R$ 3,4 bi e ações caem; Vibra e Ultrapar sobem na Bolsa",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQTlBbm9Pb0Y1LWxkVHhJMjN6ZjF5Q2hWMkY3aWs2eHgwcU9oblI1VGI2TGJWUjNkOFc2ZG1lc0htX29RY3ZpNkEwUjJaeHhyckJmdzRkRFNtT1Q4aHE2cWlSRzM4NEdvT0JoRWsyUllUb3l6TVpUWHZLU2lydFh1M3RsUGRLamxkRlEwMkE4Sm5BbHpGMl8xN2lLWFRaLWlUaXAtVXhJWXpZXzlRQnNoeElqWkNPVkV0Rmd3ZmJHTVg3Q1U0M1RYUjgyWXNNYzA1UmYxbjFZZ2FRVmotVDBTRdIB5gFBVV95cUxOYzdOS2g1YlgyQjlqSEVJMXdZNXhyX1ZOYXlxWkNLeDdmWEFlcEFFQV9aQ2txdGRRMm0zVlREZGdPYkpVUjVET2xfWldad2RYLTNsRGR0VjVPclg0WmF5M3E3NGVtLXV5REtidnJWQks2N01vZHVEemgxU3hveFZwRDFpNm4tM1JodGNYREhlVURDSzRxcG1KMUZTTy1uamtVRlg3UURCLW1kbzAya1FnRE95MDdRX1hpdDFrSmVmTGE0SVg2bFAxX3lfalBxWWNsaEJyUXUxSDZHbmhyM042NndpN1JTZw?oc=5",
@@ -1641,41 +1698,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe e dólar cai antes das últimas decisões de juros em 2026",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1NQ3UzMjZmY2ptTkxxbXNpY1Z2bGtjSDh5RGJXREhQNDR2a2dwb2J2NnNjV2NxMDFKSWFsRVNRaklvLUlFdmQ2NEc5ME5QVjRQaExMZzk3ZlNfSzBYdDJFRGx2Zklqd2RNeWZB?oc=5",
-   "publicado": "2026-12-09T10:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa avança em dia de 'Super Quarta' e tenta interromper sequência negativa; 5 coisas para saber antes de investir hoje (9)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xRUlrcDBua0h1dGE2Y01hUXhHTXdPWkEtZENfR2NrcW9kZGNsTkRIUjFOMmhjVmdERUlSV1JwSHpsS2tCU2hLNnFNVnFvSVQyYUJFUU4xQXNTSUZrZ3FzVlFPLXg4enhTYkFKbThB?oc=5",
-   "publicado": "2026-12-09T10:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
-   "publicado": "2026-12-09T10:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Liesman: Fed's Warsh is set to defy Trump on rates…again",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
@@ -1695,17 +1717,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "XP projeta Ibovespa a 205 mil pontos em 2027, mas recomenda cautela com ações",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/xp-projeta-ibovespa-a-205-mil-pontos-em-2027-mas-recomenda-cautela-com-acoes.shtml",
-   "publicado": "2026-12-09T09:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
