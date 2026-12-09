@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T11:15-03:00",
+  "atualizado_em": "2026-12-09T11:18-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -55,7 +55,11 @@
     ],
     [
      "11:00",
-     168493.0
+     168375.0
+    ],
+    [
+     "11:03",
+     168267.0
     ]
    ]
   },
@@ -172,11 +176,11 @@
     ],
     [
      "11:15",
-     5.6994
+     5.6988
     ],
     [
-     "11:16",
-     5.6994
+     "11:18",
+     5.6985
     ]
    ]
   },
@@ -446,7 +450,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.12,
+    "ibov30": 0.05,
     "dolar30": 0.05
    },
    {
@@ -471,6 +475,19 @@
     "ativos": [
      "WDO",
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:58",
+    "titulo": "Dólar eleitoral em 2026: o que a mesa da GX publicou antes e o método que fica",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOejRHVUl3ek1rMHRqRGowUkVYbzQzSURka3JqbDBiRjE2b2R1RGRKMmRJcjU1Q2J6RTQ4MDROU0VDVFJCbkQxZFAxUDRiaUZMX2R0NDZ5UUNJZkpfc2FXNmNvdE9PWm8tTXNtNnJOQ3ptdXRuN3RseC1PYVlGMG54b0lpMTFxS3YtNHpJRnNZMlk5b0RVdkc2VHd6dnozMmRDWFZoRUg5TUd2MjBOMi1KdnZmRGl1aC1kZVNqVkdYc3Q4R3RhQktwLVUwN19pVjBzdmhVb21qa1dxYmVzeTFFQThSYWdJSDTSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1186,6 +1203,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar eleitoral em 2026: o que a mesa da GX publicou antes e o método que fica",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOejRHVUl3ek1rMHRqRGowUkVYbzQzSURka3JqbDBiRjE2b2R1RGRKMmRJcjU1Q2J6RTQ4MDROU0VDVFJCbkQxZFAxUDRiaUZMX2R0NDZ5UUNJZkpfc2FXNmNvdE9PWm8tTXNtNnJOQ3ptdXRuN3RseC1PYVlGMG54b0lpMTFxS3YtNHpJRnNZMlk5b0RVdkc2VHd6dnozMmRDWFZoRUg5TUd2MjBOMi1KdnZmRGl1aC1kZVNqVkdYc3Q4R3RhQktwLVUwN19pVjBzdmhVb21qa1dxYmVzeTFFQThSYWdJSDTSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
+   "publicado": "2026-12-09T10:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1215,7 +1243,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T11:15-03:00",
+ "atualizado_em": "2026-12-09T11:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1230,6 +1258,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar eleitoral em 2026: o que a mesa da GX publicou antes e o método que fica",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOejRHVUl3ek1rMHRqRGowUkVYbzQzSURka3JqbDBiRjE2b2R1RGRKMmRJcjU1Q2J6RTQ4MDROU0VDVFJCbkQxZFAxUDRiaUZMX2R0NDZ5UUNJZkpfc2FXNmNvdE9PWm8tTXNtNnJOQ3ptdXRuN3RseC1PYVlGMG54b0lpMTFxS3YtNHpJRnNZMlk5b0RVdkc2VHd6dnozMmRDWFZoRUg5TUd2MjBOMi1KdnZmRGl1aC1kZVNqVkdYc3Q4R3RhQktwLVUwN19pVjBzdmhVb21qa1dxYmVzeTFFQThSYWdJSDTSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
+   "publicado": "2026-12-09T10:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas do Tesouro caem após duas altas seguidas, à espera de Copom e Fed",
    "fonte": "InfoMoney",
@@ -1331,17 +1370,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T10:11-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
@@ -1402,7 +1430,7 @@
   {
    "titulo": "Juros futuros operam em queda com alívio nos Treasuries em dia de Fed e Copom",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUFg4YlZUSnRXa2tJaEFvUWR1MmlGX0J0bmZlVXQtZzl2UVlRM1V5X1BKZTlibHF6NVBxQzZMUVotUHRtbzFtRlVSUHl3WmcxU3RNem82SzVVcDQ0YTJHQ1p6dzVhdG9FTkxSX0xja0gyazJVUVVaWDBFbGkyVmVnYzlxc0FxRTMzbXNkcFJETmIxVGhPclpQTllmSlpsNFhxdjNGQmFISlV4TE9MSWRvN2U5VkJ5QUNHTEhlUGFSanNLaFhIYzQ0VDFvNmc3Njhw0gHfAUFVX3lxTE1UNFAtWjRRS3dycXNveUxXUWI3emJFLXNSX1ZTZDFKWHJJZGNtT0RtTHJaektQNnNQZWQ2eFZwZFUtaG8xNi1veURsUEFxV1pSVDZNU2RqMVJzZEl6RG1oSE0wVkQ4aW9zWmFTZC1LWklvbVJCbXNzYkR4R2xoM2JFWDdQeTg3Z2t6VG96YW5yMkVlbEpwNHY4YjZ6Rm9sb0swNkdvemNIZ3kyRkh3RlpydTR5NGNZem1PSEJ0UkdNb1cxMDBDZ0paS2tSd1RKYzhvUDJUa19rbTl3eThSaTQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVDRQLVo0UUt3cnFzb3lMV1FiN3piRS1zUl9WU2QxSlhySWRjbU9EbUxyWnpLUDZzUGVkNnhWcGRVLWhvMTYtb3lEbFBBcVdaUlQ2TVNkajFSc2RJekRtaEhNMFZEOGlvc1phU2QtS1pJb21SQm1zc2JEeEdsaDNiRVg3UHk4N2drelRvemFucjJFZWxKcDR2OGI2ekZvbG9LMDZHb3pjSGd5MkZId0ZacnU0eTRjWXptT0hCdFJHTW9XMTAwQ2dKWktrUndUSmM4b1AyVGtfa205d3k4Umk00gHfAUFVX3lxTE1UNFAtWjRRS3dycXNveUxXUWI3emJFLXNSX1ZTZDFKWHJJZGNtT0RtTHJaektQNnNQZWQ2eFZwZFUtaG8xNi1veURsUEFxV1pSVDZNU2RqMVJzZEl6RG1oSE0wVkQ4aW9zWmFTZC1LWklvbVJCbXNzYkR4R2xoM2JFWDdQeTg3Z2t6VG96YW5yMkVlbEpwNHY4YjZ6Rm9sb0swNkdvemNIZ3kyRkh3RlpydTR5NGNZem1PSEJ0UkdNb1cxMDBDZ0paS2tSd1RKYzhvUDJUa19rbTl3eThSaTQ?oc=5",
    "publicado": "2026-12-09T09:22-03:00",
    "impacto": "alto",
    "ativos": [
