@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:38-03:00",
+  "atualizado_em": "2026-12-09T14:08-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     169060.0
+     169057.0
     ],
     [
-     "13:23",
-     169053.0
+     "13:25",
+     169120.0
+    ],
+    [
+     "13:30",
+     169196.0
+    ],
+    [
+     "13:35",
+     169350.0
+    ],
+    [
+     "13:40",
+     169360.0
+    ],
+    [
+     "13:45",
+     169407.0
+    ],
+    [
+     "13:50",
+     169280.0
+    ],
+    [
+     "13:54",
+     169293.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6875
+     5.6867
     ],
     [
-     "13:38",
-     5.6866
+     "13:40",
+     5.686
+    ],
+    [
+     "13:45",
+     5.6885
+    ],
+    [
+     "13:50",
+     5.6886
+    ],
+    [
+     "13:55",
+     5.6887
+    ],
+    [
+     "14:00",
+     5.6898
+    ],
+    [
+     "14:05",
+     5.6891
+    ],
+    [
+     "14:09",
+     5.6893
     ]
    ]
   },
@@ -880,7 +928,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.14,
     "dolar30": 0.2
    },
    {
@@ -896,8 +944,64 @@
     "tickers": [
      "B3SA3"
     ],
+    "ibov30": 0.32,
+    "dolar30": 0.12
+   },
+   {
+    "hora": "13:34",
+    "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": 0.13
+    "dolar30": 0.11
+   },
+   {
+    "hora": "13:45",
+    "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:53",
+    "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabuco-entra-em-campo-nas-negociacoes-pela-aprovacao-do-pacote-fiscal.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:05",
+    "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VBBR3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1776,6 +1880,54 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+   "publicado": "2026-12-09T13:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabuco-entra-em-campo-nas-negociacoes-pela-aprovacao-do-pacote-fiscal.shtml",
+   "publicado": "2026-12-09T13:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
+   "publicado": "2026-12-09T14:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VBBR3"
+   ]
   }
  ],
  "enviadas": [
@@ -1805,7 +1957,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:38-03:00",
+ "atualizado_em": "2026-12-09T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1820,10 +1972,58 @@
  ],
  "noticias": [
   {
+   "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
+   "publicado": "2026-12-09T14:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VBBR3"
+   ]
+  },
+  {
+   "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabuco-entra-em-campo-nas-negociacoes-pela-aprovacao-do-pacote-fiscal.shtml",
+   "publicado": "2026-12-09T13:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+   "publicado": "2026-12-09T13:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:23-03:00",
+   "publicado": "2026-12-09T13:26-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1905,6 +2105,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+   "publicado": "2026-12-09T12:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar hoje cai abaixo de R$ 5,70 antes de decisões de juros no Brasil e nos EUA",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUlqSHh2SzdqWlZjSHB0cW5lejdqUTBNZmo3RTMxUU95UGlzZ3NCbGQ4Yk5neDhTWWtFa1AxVFFnOUxNbnVUcEtoWUw3N3lCVW9RS0VFVEdNNG9GVGdTYkNxSl9wYUoxQVZSWWdNQmk1STVDaFl4WFFBNVU4OHozcVdhZzRQRUQ0YXZoZUIza3RnVDdWX3lFTjBXTknSAaIBQVVfeXFMTXdlNURndnloTjRUWUN4ZnpqSFY3dk5fRTNqSk5oODBjaWlJMy1jaXNNMzhfbW9Hc1AtLWFYTjhKOXpqQVZkQlZJLUhEZ2dLSFZNWnE3bjlxREluQ2lGY3pfTS1lSmJfbFVzSG43YVNzdHdGVFZKQ2VFT3lFZmUwOHJEZHQ5dzhHNDYtd0E4UmtGVFIzNzl1a3JTNVo0MDFsdXlB?oc=5",
@@ -1916,30 +2127,6 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
-   "publicado": "2026-12-09T11:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem leve alta com atenção ao pacote fiscal e Super Quarta em foco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMHZRTDJGdmlDX2JRbWNZbnp6NGtEa0dzRFdLd1VBQnNnRFBXckQzNWVsT2c4TEZGdWF3Z2ZfMDFXUDNOcEE3QTJBSVREQXltWXQwUUI4X3ZrYnphLVBmakhQU1IzZVFzQm1iSks2c0xuRFlXVG9JdjhXd09jRUQ3em5TMzdyN3I2UkZUNzVmU0VZZDhzcTVXdkp3SEJVUnpE0gGmAUFVX3lxTFAtVGxHU3NoMl9ROGxVYWJleVoyOXF2ZVhUYldZeVRUT1dvNG1kejBRcXlNRkxON0VrX0t4eEJ5bldQOXZxaUtuQmpycUNIbmVVaDBvVTYtQWdmTzdIdGVUN05UOGdTUHYzMVJEQWxwaDNUUGQwWEVwTEJDM2hkdGt3bGNzc2hlX0JmNmhMN3F3RU9wVXNxSzJlVE9KemxRV2d2cUZpX0E?oc=5",
-   "publicado": "2026-12-09T11:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
@@ -1947,17 +2134,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
-   "publicado": "2026-12-09T10:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
