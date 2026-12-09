@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T17:13-03:00",
+  "atualizado_em": "2026-12-09T17:15-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -339,7 +339,11 @@
     ],
     [
      "16:55",
-     167825.0
+     167890.0
+    ],
+    [
+     "17:00",
+     167781.0
     ]
    ]
   },
@@ -740,11 +744,11 @@
     ],
     [
      "17:10",
-     5.6861
+     5.6924
     ],
     [
-     "17:13",
-     5.6859
+     "17:15",
+     5.6911
     ]
    ]
   },
@@ -1418,7 +1422,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.26,
     "dolar30": -0.41
    },
    {
@@ -1433,7 +1437,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": 0.05
    },
    {
     "hora": "16:53",
@@ -1443,6 +1447,19 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:54",
+    "titulo": "Fundo de investimentos da PEC do ajuste reduz transparência do Orçamento e é visto como ‘parafiscal'",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/fundo-de-investimentos-da-pec-do-ajuste-reduz-transparencia-do-orcamento-e-e-visto-como-parafiscal/",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1479,19 +1496,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa acompanha decisões do Fed e Copom e votação do ajuste fiscal nesta superquarta",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1NQ3UzMjZmY2ptTkxxbXNpY1Z2bGtjSDh5RGJXREhQNDR2a2dwb2J2NnNjV2NxMDFKSWFsRVNRaklvLUlFdmQ2NEc5ME5QVjRQaExMZzk3ZlNfSzBYdDJFRGx2Zklqd2RNeWZB?oc=5",
-   "publicado": "2026-12-09T05:07-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Super Quarta: Copom e Fed devem seguir rumos diferentes na última decisão de juros do ano",
    "fonte": "Estadão",
@@ -2419,6 +2423,17 @@
    "tickers": []
   },
   {
+   "titulo": "Fundo de investimentos da PEC do ajuste reduz transparência do Orçamento e é visto como ‘parafiscal'",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/fundo-de-investimentos-da-pec-do-ajuste-reduz-transparencia-do-orcamento-e-e-visto-como-parafiscal/",
+   "publicado": "2026-12-09T16:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
@@ -2469,7 +2484,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T17:13-03:00",
+ "atualizado_em": "2026-12-09T17:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2513,6 +2528,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fundo de investimentos da PEC do ajuste reduz transparência do Orçamento e é visto como ‘parafiscal'",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/fundo-de-investimentos-da-pec-do-ajuste-reduz-transparencia-do-orcamento-e-e-visto-como-parafiscal/",
+   "publicado": "2026-12-09T16:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
