@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:10-03:00",
+  "atualizado_em": "2026-12-09T16:13-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -291,7 +291,11 @@
     ],
     [
      "15:55",
-     167950.0
+     168031.0
+    ],
+    [
+     "15:58",
+     167941.0
     ]
    ]
   },
@@ -644,7 +648,11 @@
     ],
     [
      "16:10",
-     5.7087
+     5.7079
+    ],
+    [
+     "16:13",
+     5.7097
     ]
    ]
   },
@@ -1265,21 +1273,24 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": null
+   },
+   {
+    "hora": "16:05",
+    "titulo": "Here is what changed in the new Fed statement",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T04:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
    "fonte": "Estadão",
@@ -2228,6 +2239,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Here is what changed in the new Fed statement",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+   "publicado": "2026-12-09T16:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2257,7 +2280,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:10-03:00",
+ "atualizado_em": "2026-12-09T16:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2269,6 +2292,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Here is what changed in the new Fed statement",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+   "publicado": "2026-12-09T16:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fed eleva juros nos EUA para faixa entre 4% e 4,25% e mantém atenção à inflação",
    "fonte": "Folha",
