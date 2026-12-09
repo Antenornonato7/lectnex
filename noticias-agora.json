@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:46-03:00",
+  "atualizado_em": "2026-12-09T13:48-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -175,11 +175,11 @@
     ],
     [
      "13:30",
-     169091.0
+     169056.0
     ],
     [
-     "13:31",
-     169152.0
+     "13:33",
+     169104.0
     ]
    ]
   },
@@ -416,11 +416,11 @@
     ],
     [
      "13:45",
-     5.6853
+     5.6865
     ],
     [
-     "13:46",
-     5.6875
+     "13:48",
+     5.688
     ]
    ]
   },
@@ -912,8 +912,36 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": null,
+    "ibov30": 0.18,
     "dolar30": 0.12
+   },
+   {
+    "hora": "13:34",
+    "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:45",
+    "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1792,6 +1820,30 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+   "publicado": "2026-12-09T13:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -1821,7 +1873,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:46-03:00",
+ "atualizado_em": "2026-12-09T13:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1835,6 +1887,30 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+   "publicado": "2026-12-09T13:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
    "fonte": "Money Times",
