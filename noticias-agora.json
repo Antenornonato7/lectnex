@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:00-03:00",
+  "atualizado_em": "2026-12-09T16:03-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -283,7 +283,11 @@
     ],
     [
      "15:45",
-     167987.0
+     168216.0
+    ],
+    [
+     "15:48",
+     168121.0
     ]
    ]
   },
@@ -628,7 +632,11 @@
     ],
     [
      "16:00",
-     5.6936
+     5.6961
+    ],
+    [
+     "16:03",
+     5.6946
     ]
    ]
   },
@@ -1221,22 +1229,24 @@
     ],
     "ibov30": -0.58,
     "dolar30": 0.03
+   },
+   {
+    "hora": "16:01",
+    "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Fed e Copom definem rumo da política monetária nos EUA e no Brasil nesta 'superquarta'",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-e-copom-definem-rumo-da-politica-monetaria-nos-eua-e-no-brasil-nesta-superquarta.shtml",
-   "publicado": "2026-12-09T04:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "BC e Fed decidem juros em meio a pressões fiscais e inflacionárias",
    "fonte": "CNN Brasil",
@@ -2184,6 +2194,18 @@
    "tickers": [
     "CSAN3"
    ]
+  },
+  {
+   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+   "publicado": "2026-12-09T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2213,7 +2235,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:00-03:00",
+ "atualizado_em": "2026-12-09T16:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2225,6 +2247,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+   "publicado": "2026-12-09T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
    "fonte": "CNBC",
@@ -2345,6 +2379,19 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Fed eleva juros como o esperado; Ibovespa inverte sinal e cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
@@ -2356,19 +2403,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
