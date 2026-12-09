@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T18:28-03:00",
+  "atualizado_em": "2026-12-09T18:30-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -804,11 +804,7 @@
     ],
     [
      "18:25",
-     5.6776
-    ],
-    [
-     "18:28",
-     5.6773
+     5.6766
     ]
    ]
   },
@@ -1621,7 +1617,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": -0.02
    },
    {
     "hora": "17:57",
@@ -1636,7 +1632,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": -0.02
    }
   ]
  },
@@ -2632,7 +2628,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T18:28-03:00",
+ "atualizado_em": "2026-12-09T18:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2761,32 +2757,22 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
-   "publicado": "2026-12-09T17:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fundo de investimentos da PEC do ajuste reduz transparência do Orçamento e é visto como ‘parafiscal'",
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
    "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fundo-de-investimentos-da-pec-do-ajuste-reduz-transparencia-do-orcamento-e-e-visto-como-parafiscal/",
-   "publicado": "2026-12-09T16:54-03:00",
-   "impacto": "medio",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+   "publicado": "2026-12-09T16:48-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
-   "publicado": "2026-12-09T16:48-03:00",
+   "titulo": "Para onde vai o dólar? Eleição e Fed colocam câmbio no centro das atenções",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzJvVmNOMmtxcmdEMGE3cmNEd1Z3RThfcWs5cFlkSGtPYnJ1Unh4TlYyRElNTm0wa2lZTFBzX1V2dXlUOUpqa2tHRmd2TG9uSHFVbC1MYUlLdzFubndHZ3o0aXAwTjRoV1JrNmVLbUhWbVNrSWlfbWluX2llU0pBbDVlbnlpNTJkcHp0U2dDalBlWkUtbUxVQjNWbFEwQ2tCSkkza1VvYW9YZVltUkwyUGd6Q1N6UlBpNDROM2NqR05aSDFO?oc=5",
+   "publicado": "2026-12-09T16:44-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2801,6 +2787,19 @@
    "publicado": "2026-12-09T16:41-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa vira para queda com projeção do Fed para 2027. O que pesou?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T16:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
