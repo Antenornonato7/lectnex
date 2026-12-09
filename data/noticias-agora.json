@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:38-03:00",
+  "atualizado_em": "2026-12-09T17:08-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     167329.0
+     167161.0
     ],
     [
-     "16:23",
-     167359.0
+     "16:25",
+     167159.0
+    ],
+    [
+     "16:30",
+     167352.0
+    ],
+    [
+     "16:35",
+     167822.0
+    ],
+    [
+     "16:40",
+     167750.0
+    ],
+    [
+     "16:45",
+     167631.0
+    ],
+    [
+     "16:50",
+     167676.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.6931
+     5.6944
     ],
     [
-     "16:38",
-     5.6936
+     "16:40",
+     5.6861
+    ],
+    [
+     "16:45",
+     5.6884
+    ],
+    [
+     "16:50",
+     5.6876
+    ],
+    [
+     "16:55",
+     5.6836
+    ],
+    [
+     "17:00",
+     5.6796
+    ],
+    [
+     "17:05",
+     5.6806
+    ],
+    [
+     "17:08",
+     5.6826
     ]
    ]
   },
@@ -1300,6 +1344,20 @@
     "dolar30": 0.03
    },
    {
+    "hora": "15:55",
+    "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.52,
+    "dolar30": 0.36
+   },
+   {
     "hora": "16:01",
     "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
     "fonte": "CNBC",
@@ -1310,7 +1368,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.27,
     "dolar30": 0.07
    },
    {
@@ -1324,7 +1382,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.27,
     "dolar30": 0.07
    },
    {
@@ -1338,82 +1396,81 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.04,
     "dolar30": -0.02
+   },
+   {
+    "hora": "16:31",
+    "titulo": "Dólar se fortalece e bolsas firmam queda após decisão do Fed",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnZXeEZ2ZUR6azFybWFCbnNicWlUVklDQTdGQVlqaXc2S0M1T2VaVXpmOE9WRGtrUTVCNWxfendFMy15b09jY25Td0w2WV9Ma2pOVjBuLUlaVkhZbUZuU3l2cHN0aEphY3ZrNGtMZ0FmM29YeWxsU3ptT1AyTGFSVEhZbmJhTkJLdXotQ0RFRXFHZXctZENoN1g0dFpjdHpzX1pITGk0SUdxcGoya2JMNnIxcEYwdmFwNmfSAcgBQVVfeXFMT0VScmdPVGduV1Q0WTRxaVRDOUxKYkp0dGIwZ1lMRGZGRDQ0cnBOcl9vMHcwX2p4bVJGQ0xUV0hJN3RQNTF2dmJERmlRbUlNeVBHRDNwNVY0bzFXbEt2UGdJTk9fRFM4Q0JaSjI0YWozb0pqTkFhUmRUOUdrTHhFb0ZhQ0h3MDNURkxfVmhibE5KOTJTUFlGajFqb3J0UG80dVBscmt0ejZlR1VFbHMyMDQ4cEt1OHY3TmFWTl9nUGJGMWJ5OVBqRVY?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.41
+   },
+   {
+    "hora": "16:48",
+    "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:53",
+    "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOc1IwaVVQUzc2VG1qb3NSNDQzbEtpbG5KeFVwd0tuSExlYTNLOW9BWXBUSldhSGx0c2U4czBPNmcwOC1SVmN2YmdUZk9hdEVjNXNlb1FVUkN2X3ZJX3MtdlBQZkVyX3lWUjNYbE9KemRjcEYyRk0wMVJQMFE5aTNyT1dVNUhwMkE1eTVQWXk0aFdQb0ZlM0NacE03STFPTHcxQlBUM21janhDbV9ta0pobl9mb0JDUTNLTVBYaTJ0Z05QMlBVTzBPeWVWbjdyaWRBbWM0bGlWdU5ZVWNuOUhkM1JQTjM2YWs?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:03",
+    "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:06",
+    "titulo": "The Fed comes out more hawkish — plus, we're making 2 price target hikes",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/09/the-fed-comes-out-more-hawkish-plus-were-making-2-price-target-hikes.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Copom vai fazer preço? O que fazer com renda fixa, Bolsa e dólar após pacote fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON0Vuc01idDVBVjVPbnRxUzBEUFNUZzIyb1VKYm5JaUdpalV3UEZtZEw5blp5aUZ1eG5DZXdQSGFiTWhuWDlMdUxmYjhnaFR5Q2Q0NGQtVkd1QjdiNEliYjdEakM2NGZUMzlya2pJY1ZzNmo2Q2tuWGJqdkdUbEZOVFFkTng5QTlPeUg3c2RRZi0xU2c5WDBtd1o3VTNaSU3SAaQBQVVfeXFMTTl5cnlQUnM1TzhaWmdRcWVqeTdrRmZZYjR4Vlp0RUctT3JGVEFTZmhBdF9fT25LbzlCd0F6VkVNWkJxUzR0bGtyWWYyQjFGV1MzSHpDZWhXbTdyeTFnWjIxWDlpZFc4b0xqTVo4elBiSmJvZTE5dkZpOUxLUkZPOFFwNklRU05td2Rtd3dacTg0VTllSDlXQUsyU0d6dTlmamJZRzU?oc=5",
-   "publicado": "2026-12-09T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed deve elevar juros nos EUA sob pressão da inflação, limitando corte da Selic",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQkEtc3d0QXg2SWRzM01ndjJ1UE1iMm9CSFRldWszR0REdExiT2JKWkpkc3dWbGw4RElzWHFYMWJjTzh3MG54Q3Q3aGVwVWVQUVRMcmZhWXFUMWtvcnZfZFlLemdIUWxIZXIxUlVfRUp0WjY4RVhfdDZmQng1cEltTmFVZnRVMHRnX1hvTzJKY1E3RWFfUjhkdGdEQTR2TVpQSHd6cjN30gGrAUFVX3lxTE5pNmR2S0NETDZvZVVxZ0tUdFhUVmdhVHFVekpYZ2xucFpHVVJmS3JkUnVwaXNwaHo0ZnMxeTBYMmtlX1lRM3JpN01Fa05qbTR1SzZuNk9ORldIWjBybU1fWXgxNlVwRnJ4WGViZ2xwQm5JYU1Ja2JSYTU4eHJ6UnptUHBYc1ZJZGR1QU9WNlFHX3NKTEF2UjFIMExHUWFna3dVU1pqdWgzSUUzbw?oc=5",
-   "publicado": "2026-12-09T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Última “Super Quarta” de 2026: como decisões de Fed e Copom podem afetar o mercado",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNT2dXZDdkZXFNS2FxSVB2dGhMeFJKMzB3VnZBWXBkU3Y1ZlgxOVc0ZVBzTTdHVXE2dFBRNWpqcXc3b01DRFY1OS1fMWhpMUd3VUJTUDN5TzhhR2Jlbm5UbWtmenI0VW5pdHkyNk4wMFJxb2xmZURsaUpaNlpNZ29fdHVEOXRKdmdOalVfaWF6SDJva1VFUkVHNWZMaVJTNG4xX3dIUlBfMVdkMHMzdWNpc0N4T0YzeGJoY3lxckJmMNIBxAFBVV95cUxOZVRQTXJlRHlEZkVoY2JHeW5UQV9EMFp3Njk0SjNHZE4zemdhcENjeDBwS2hFVVJZT2RiTHBUSUMtU0pLVHl2WlJhbGJkaG9qcXlLME9GMW9oUXQxWTVXVUgyd2trNFhnS2hOQnB0cGdVczlZRk1YaEE0X0NURXlUZE1WWHRQbWxVY0JYTFJXbEg3Wkc5S0N4N00wNTBhdF9QVkhZenVVc09yOHRVUUxmLXlXaXdpQmwyanRaMHdLaE52aVph?oc=5",
-   "publicado": "2026-12-09T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar ou renda fixa em 2027? XP e Monte Bravo respondem nesta Super Quarta, ao vivo",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdGZBLUpuMzdwajU2TGZHTUhzTGZJM3JpOFVCTXdxTXJ2Qk1mQ2FfYTRTbWRPZUpuejg4c1VwVHZaNDh1QTJzQWlFeDc3bDJIWk1NVEZlbE1taTlYNzJPNDd3Q25RZ0RVZmxKV0RiZDB0QVJ6MWlyZmNSU1pYdnNqaXJvR2x1aXpSM0HSAY8BQVVfeXFMTkVkYk1FU1I2QkRTSGE4LVlIa3EySXNZR3RhVG5idGRidVlIZFZVYUY0cDRpd2JkXy1CZzZ4aEk2WG4wQmpnQWstOWN2ME51ZHpNblZfZWd0cVZOcExYZ2NNc1VCLWs3YjVsTzNWQVJyZ09aOUJJNklfajlzbURkdGJ1cjNQSTN6LUhTMEd1Wlk?oc=5",
-   "publicado": "2026-12-09T05:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Superquarta com Fed em alta e Selic parada pode levar o dólar a R$ 5,80",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMzBIREsyUHdqbERKTjlqNEppOUhzQzlzUmtNZlVsUTZwbHRQbXA2WnlvalFpRmYyMDBNMDExdzlwRXAtMlF5Y3p5dkdlOTU0anZ4N3g2cmIzdndmZWhjdG9UR2pFWmFsTXVZU2JYdTVlcjFjMEpvakljU1g3dnN3ODNEa2cwakR4LUFtZFVmaWpvYVl0THQyNVVQQXdkcjlRSnhDODRtYw?oc=5",
-   "publicado": "2026-12-09T05:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "JPMorgan prevê Ibovespa a 210 mil pontos em 2027: 'visão conservadora'",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaDVVbHpVZms2Ukc5d0JweTBORWEtQnJtazR6b3JwX3diSk1XTjlPaTBiOVpwYmpobkphSkdHc1pwaUdxTk12SDB4WWFUOWhLREk3QzFpVzdveUU0eFpnLUhvTmdWQ3Y2c1hfNkM0ZnJjSE1kVTFCVm1jSnREb1BaR2tLTThkTW9IdXhLVHlNdFVpbHpGNjR6SzI1bEV3Z3ZHZ0oweHBnVFBaUGJwV0k4?oc=5",
-   "publicado": "2026-12-09T05:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Ibovespa acompanha decisões do Fed e Copom e votação do ajuste fiscal nesta superquarta",
    "fonte": "Exame",
@@ -2270,6 +2327,18 @@
    ]
   },
   {
+   "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
+   "publicado": "2026-12-09T15:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
@@ -2298,6 +2367,65 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
    "publicado": "2026-12-09T16:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar se fortalece e bolsas firmam queda após decisão do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnZXeEZ2ZUR6azFybWFCbnNicWlUVklDQTdGQVlqaXc2S0M1T2VaVXpmOE9WRGtrUTVCNWxfendFMy15b09jY25Td0w2WV9Ma2pOVjBuLUlaVkhZbUZuU3l2cHN0aEphY3ZrNGtMZ0FmM29YeWxsU3ptT1AyTGFSVEhZbmJhTkJLdXotQ0RFRXFHZXctZENoN1g0dFpjdHpzX1pITGk0SUdxcGoya2JMNnIxcEYwdmFwNmfSAcgBQVVfeXFMT0VScmdPVGduV1Q0WTRxaVRDOUxKYkp0dGIwZ1lMRGZGRDQ0cnBOcl9vMHcwX2p4bVJGQ0xUV0hJN3RQNTF2dmJERmlRbUlNeVBHRDNwNVY0bzFXbEt2UGdJTk9fRFM4Q0JaSjI0YWozb0pqTkFhUmRUOUdrTHhFb0ZhQ0h3MDNURkxfVmhibE5KOTJTUFlGajFqb3J0UG80dVBscmt0ejZlR1VFbHMyMDQ4cEt1OHY3TmFWTl9nUGJGMWJ5OVBqRVY?oc=5",
+   "publicado": "2026-12-09T16:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+   "publicado": "2026-12-09T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOc1IwaVVQUzc2VG1qb3NSNDQzbEtpbG5KeFVwd0tuSExlYTNLOW9BWXBUSldhSGx0c2U4czBPNmcwOC1SVmN2YmdUZk9hdEVjNXNlb1FVUkN2X3ZJX3MtdlBQZkVyX3lWUjNYbE9KemRjcEYyRk0wMVJQMFE5aTNyT1dVNUhwMkE1eTVQWXk0aFdQb0ZlM0NacE03STFPTHcxQlBUM21janhDbV9ta0pobl9mb0JDUTNLTVBYaTJ0Z05QMlBVTzBPeWVWbjdyaWRBbWM0bGlWdU5ZVWNuOUhkM1JQTjM2YWs?oc=5",
+   "publicado": "2026-12-09T16:53-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
+   "publicado": "2026-12-09T17:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "The Fed comes out more hawkish — plus, we're making 2 price target hikes",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/09/the-fed-comes-out-more-hawkish-plus-were-making-2-price-target-hikes.html",
+   "publicado": "2026-12-09T17:06-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2333,7 +2461,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:38-03:00",
+ "atualizado_em": "2026-12-09T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2341,10 +2469,81 @@
   "CNBC",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "The Fed comes out more hawkish — plus, we're making 2 price target hikes",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/09/the-fed-comes-out-more-hawkish-plus-were-making-2-price-target-hikes.html",
+   "publicado": "2026-12-09T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
+   "publicado": "2026-12-09T17:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+   "publicado": "2026-12-09T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rubio warns Venezuela opposition against cancelling U.S. oil deals",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html",
+   "publicado": "2026-12-09T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+   "publicado": "2026-12-09T16:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar se fortalece e bolsas firmam queda após decisão do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnZXeEZ2ZUR6azFybWFCbnNicWlUVklDQTdGQVlqaXc2S0M1T2VaVXpmOE9WRGtrUTVCNWxfendFMy15b09jY25Td0w2WV9Ma2pOVjBuLUlaVkhZbUZuU3l2cHN0aEphY3ZrNGtMZ0FmM29YeWxsU3ptT1AyTGFSVEhZbmJhTkJLdXotQ0RFRXFHZXctZENoN1g0dFpjdHpzX1pITGk0SUdxcGoya2JMNnIxcEYwdmFwNmfSAcgBQVVfeXFMT0VScmdPVGduV1Q0WTRxaVRDOUxKYkp0dGIwZ1lMRGZGRDQ0cnBOcl9vMHcwX2p4bVJGQ0xUV0hJN3RQNTF2dmJERmlRbUlNeVBHRDNwNVY0bzFXbEt2UGdJTk9fRFM4Q0JaSjI0YWozb0pqTkFhUmRUOUdrTHhFb0ZhQ0h3MDNURkxfVmhibE5KOTJTUFlGajFqb3J0UG80dVBscmt0ejZlR1VFbHMyMDQ4cEt1OHY3TmFWTl9nUGJGMWJ5OVBqRVY?oc=5",
+   "publicado": "2026-12-09T16:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Here is what changed in the new Fed statement",
    "fonte": "CNBC",
@@ -2370,10 +2569,10 @@
    "tickers": []
   },
   {
-   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
-   "publicado": "2026-12-09T16:01-03:00",
+   "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
+   "publicado": "2026-12-09T15:55-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2451,67 +2650,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
-   "publicado": "2026-12-09T14:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VBBR3"
-   ]
-  },
-  {
-   "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T14:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabuco-entra-em-campo-nas-negociacoes-pela-aprovacao-do-pacote-fiscal.shtml",
-   "publicado": "2026-12-09T13:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Fed eleva juros e prevê duas novas altas em 2027; Ibovespa inverte sinal e cai na esteira de NY",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
-   "publicado": "2026-12-09T13:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
