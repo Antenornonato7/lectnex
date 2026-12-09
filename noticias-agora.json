@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:23-03:00",
+  "atualizado_em": "2026-12-09T13:25-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -155,11 +155,11 @@
     ],
     [
      "13:05",
-     168799.0
+     168803.0
     ],
     [
-     "13:08",
-     168779.0
+     "13:10",
+     168815.0
     ]
    ]
   },
@@ -376,11 +376,11 @@
     ],
     [
      "13:20",
-     5.6865
+     5.6833
     ],
     [
-     "13:23",
-     5.6866
+     "13:25",
+     5.687
     ]
    ]
   },
@@ -801,7 +801,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": 0.06,
+    "ibov30": 0.07,
     "dolar30": 0.01
    },
    {
@@ -816,7 +816,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.21
+    "dolar30": 0.16
    },
    {
     "hora": "13:00",
@@ -829,7 +829,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.2
    },
    {
     "hora": "13:07",
@@ -1729,7 +1729,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:23-03:00",
+ "atualizado_em": "2026-12-09T13:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1896,18 +1896,6 @@
     "CSAN3",
     "UGPA3"
    ]
-  },
-  {
-   "titulo": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-   "publicado": "2026-12-09T10:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
