@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T09:55-03:00",
+  "atualizado_em": "2026-12-09T09:58-03:00",
   "dolar": {
    "anterior": 5.7107,
    "pontos": [
@@ -51,7 +51,11 @@
     ],
     [
      "09:55",
-     5.7029
+     5.702
+    ],
+    [
+     "09:58",
+     5.7013
     ]
    ]
   },
@@ -193,6 +197,19 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:52",
+    "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "dolar30": null
@@ -784,6 +801,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+   "publicado": "2026-12-09T09:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -818,7 +847,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T09:55-03:00",
+ "atualizado_em": "2026-12-09T09:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -831,6 +860,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+   "publicado": "2026-12-09T09:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar abre em queda à espera de decisões de juros no Brasil e nos EUA",
    "fonte": "Folha",
@@ -944,19 +985,6 @@
    "publicado": "2026-12-09T08:50-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
-   "publicado": "2026-12-09T08:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
