@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:43-03:00",
+  "atualizado_em": "2026-12-09T10:45-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -27,11 +27,15 @@
     ],
     [
      "10:25",
-     168107.0
+     168219.0
     ],
     [
-     "10:28",
-     168070.0
+     "10:30",
+     168241.0
+    ],
+    [
+     "10:31",
+     168249.0
     ]
    ]
   },
@@ -120,11 +124,15 @@
     ],
     [
      "10:40",
+     5.6925
+    ],
+    [
+     "10:45",
      5.691
     ],
     [
-     "10:43",
-     5.6914
+     "10:46",
+     5.6913
     ]
    ]
   },
@@ -336,7 +344,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.18,
+    "ibov30": 0.25,
     "dolar30": -0.11
    },
    {
@@ -350,7 +358,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.12
+    "dolar30": 0.11
    },
    {
     "hora": "10:29",
@@ -365,6 +373,21 @@
      "CSAN3",
      "UGPA3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:35",
+    "titulo": "Ibovespa tem leve alta com alívio nos juros futuros antes das decisões do Fed e do Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPem9wbnFQbTdNQTZzVmpuQ0l4Qnpla2RFU1FEX1NlaHBkaFhfTG5kSWRQQzVTTXBMTW1MWUdzSi1rbUZhZml4WjFKZzhIblEzSm50MnNsSEVHcFhYWktRRTBUQ2JfTy1nUk8zNG4zdGx1NFhJTDNVdUNkLTJsekZHWXNZM0VXVnJvT01rOW9lOTA5R3B2aGpqLUR2YXVIR3RTN0ZqQ2RvbC00bVh0dEV5RmE0Nm9wOFkxV3RMclJJMUFpSjRTaVAxSUZodm5yQ1pnTUYyNlZGNlJjOElNMi1J0gHuAUFVX3lxTE1KeDJYS2VWODJGSDVzVUJWMGw5S3QzbUM0V2pLVVZ1SlE3N1VRcGF3UEF0bHVuTFBjUURJMGRmT0tESXNMTTlxekhvQVlNcm54aE5oQXF1VDZXdUdGTjZtMWZvSFRoZ29SQjJMLVBPZHdERzRvV1E2aTlNWXZKdXdLZUVrX1I4V0NTQkRfSmIxVGtmb2tBb2xFTzJTMWQtNjdIV05ITkR5eDg3UldOUUVGRGN6NndQUWIwbUhVanR4bUNCRVpOWXF2cjdUUWlJYjlmTlU2bG9Ecm1xUVhod29ETWF2SWhwaHlpQW1vWVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1030,6 +1053,19 @@
     "CSAN3",
     "UGPA3"
    ]
+  },
+  {
+   "titulo": "Ibovespa tem leve alta com alívio nos juros futuros antes das decisões do Fed e do Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPem9wbnFQbTdNQTZzVmpuQ0l4Qnpla2RFU1FEX1NlaHBkaFhfTG5kSWRQQzVTTXBMTW1MWUdzSi1rbUZhZml4WjFKZzhIblEzSm50MnNsSEVHcFhYWktRRTBUQ2JfTy1nUk8zNG4zdGx1NFhJTDNVdUNkLTJsekZHWXNZM0VXVnJvT01rOW9lOTA5R3B2aGpqLUR2YXVIR3RTN0ZqQ2RvbC00bVh0dEV5RmE0Nm9wOFkxV3RMclJJMUFpSjRTaVAxSUZodm5yQ1pnTUYyNlZGNlJjOElNMi1J0gHuAUFVX3lxTE1KeDJYS2VWODJGSDVzVUJWMGw5S3QzbUM0V2pLVVZ1SlE3N1VRcGF3UEF0bHVuTFBjUURJMGRmT0tESXNMTTlxekhvQVlNcm54aE5oQXF1VDZXdUdGTjZtMWZvSFRoZ29SQjJMLVBPZHdERzRvV1E2aTlNWXZKdXdLZUVrX1I4V0NTQkRfSmIxVGtmb2tBb2xFTzJTMWQtNjdIV05ITkR5eDg3UldOUUVGRGN6NndQUWIwbUhVanR4bUNCRVpOWXF2cjdUUWlJYjlmTlU2bG9Ecm1xUVhod29ETWF2SWhwaHlpQW1vWVE?oc=5",
+   "publicado": "2026-12-09T10:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1059,7 +1095,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:43-03:00",
+ "atualizado_em": "2026-12-09T10:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1073,6 +1109,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa tem leve alta com alívio nos juros futuros antes das decisões do Fed e do Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPem9wbnFQbTdNQTZzVmpuQ0l4Qnpla2RFU1FEX1NlaHBkaFhfTG5kSWRQQzVTTXBMTW1MWUdzSi1rbUZhZml4WjFKZzhIblEzSm50MnNsSEVHcFhYWktRRTBUQ2JfTy1nUk8zNG4zdGx1NFhJTDNVdUNkLTJsekZHWXNZM0VXVnJvT01rOW9lOTA5R3B2aGpqLUR2YXVIR3RTN0ZqQ2RvbC00bVh0dEV5RmE0Nm9wOFkxV3RMclJJMUFpSjRTaVAxSUZodm5yQ1pnTUYyNlZGNlJjOElNMi1J0gHuAUFVX3lxTE1KeDJYS2VWODJGSDVzVUJWMGw5S3QzbUM0V2pLVVZ1SlE3N1VRcGF3UEF0bHVuTFBjUURJMGRmT0tESXNMTTlxekhvQVlNcm54aE5oQXF1VDZXdUdGTjZtMWZvSFRoZ29SQjJMLVBPZHdERzRvV1E2aTlNWXZKdXdLZUVrX1I4V0NTQkRfSmIxVGtmb2tBb2xFTzJTMWQtNjdIV05ITkR5eDg3UldOUUVGRGN6NndQUWIwbUhVanR4bUNCRVpOWXF2cjdUUWlJYjlmTlU2bG9Ecm1xUVhod29ETWF2SWhwaHlpQW1vWVE?oc=5",
+   "publicado": "2026-12-09T10:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Cosan vende fatia da Rumo por R$ 3,4 bi e ações caem; Vibra e Ultrapar sobem na Bolsa",
    "fonte": "InfoMoney",
@@ -1103,7 +1152,7 @@
    "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera do Fed e Copom; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T10:16-03:00",
+   "publicado": "2026-12-09T10:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1187,7 +1236,7 @@
    ]
   },
   {
-   "titulo": "Dólar abre em queda à espera de decisões de juros no Brasil e nos EUA",
+   "titulo": "Dólar recua à espera de decisões de juros no Brasil e nos EUA; Bolsa avança",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-a-espera-de-decisoes-de-juros-no-brasil-e-nos-eua.shtml",
    "publicado": "2026-12-09T09:51-03:00",
@@ -1253,19 +1302,6 @@
    "publicado": "2026-12-09T08:50-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
-   "publicado": "2026-12-09T08:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
