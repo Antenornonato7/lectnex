@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-09T11:20-03:00",
+ "atualizado_em": "2026-12-09T12:20-03:00",
  "pregao": "2026-12-09",
  "fonte": "Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min",
  "carteira_data": "09/12/26",
@@ -82,21 +82,22 @@
   "YDUQ3"
  ],
  "sem_dados": [],
- "sobem": 42,
- "caem": 28,
- "estaveis": 6,
+ "sobem": 54,
+ "caem": 19,
+ "estaveis": 3,
  "total": 76,
  "maximas": [],
  "minimas": [
   "CSNA3",
   "TEND3",
+  "USIM5",
   "VIVA3"
  ],
- "acima_mm200": 20,
+ "acima_mm200": 19,
  "com_mm200": 76,
- "acima_mm50": 12,
+ "acima_mm50": 14,
  "com_mm50": 76,
- "ibov_var": 0.26,
+ "ibov_var": 0.75,
  "historico": [
   {
    "d": "2026-09-14",
@@ -631,12 +632,12 @@
   },
   {
    "d": "2026-12-09",
-   "sobem": 42,
-   "caem": 28,
+   "sobem": 54,
+   "caem": 19,
    "total": 76,
    "max": 0,
-   "min": 3,
-   "mm200": 26.3
+   "min": 4,
+   "mm200": 25.0
   }
  ],
  "nota": "Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás)."
