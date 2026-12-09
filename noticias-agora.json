@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:25-03:00",
+  "atualizado_em": "2026-12-09T10:28-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -15,7 +15,11 @@
     ],
     [
      "10:10",
-     168007.0
+     168046.0
+    ],
+    [
+     "10:13",
+     168037.0
     ]
    ]
   },
@@ -92,7 +96,11 @@
     ],
     [
      "10:25",
-     5.6925
+     5.692
+    ],
+    [
+     "10:28",
+     5.6914
     ]
    ]
   },
@@ -277,7 +285,7 @@
      "ISAE3"
     ],
     "ibov30": null,
-    "dolar30": -0.1
+    "dolar30": -0.11
    },
    {
     "hora": "10:00",
@@ -291,7 +299,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.07
    },
    {
     "hora": "10:16",
@@ -971,7 +979,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:25-03:00",
+ "atualizado_em": "2026-12-09T10:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -986,10 +994,10 @@
  ],
  "noticias": [
   {
-   "titulo": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI",
+   "titulo": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-   "publicado": "2026-12-09T10:23-03:00",
+   "publicado": "2026-12-09T10:25-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -998,10 +1006,36 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e à espera do Fed e Copom; dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T10:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ibovespa avança em dia de 'Super Quarta' e tenta interromper sequência negativa; 5 coisas para saber antes de investir hoje (9)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xRUlrcDBua0h1dGE2Y01hUXhHTXdPWkEtZENfR2NrcW9kZGNsTkRIUjFOMmhjVmdERUlSV1JwSHpsS2tCU2hLNnFNVnFvSVQyYUJFUU4xQXNTSUZrZ3FzVlFPLXg4enhTYkFKbThB?oc=5",
    "publicado": "2026-12-09T10:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T10:11-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1151,30 +1185,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed e Copom têm decisões previsíveis, mas trajetória incerta para os juros",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYkRtbnlzNFBtZ1FIOElwM1BtOTJpcUp5WEo4NkdleWs1MDEyLW9oN2tFSnpwSEN4b3BYTExWSThjQzZxZkkxM1RzR2RCb1lFUGZ3VjZRRXk4eHJlUjVJejJua1Q0b3NnYjdjYmFlMkpBSHdvc1hvd0tWR3duY2E5STdzT2Fvck13MmVWMEZoY2IyUTFjYllVR2lyb2NDUFRGN3ExdUNTSm91ZlNaX2I5X0ZPZjk5UW5YcUh0bmcyUDRZc3haUWxFNkZpZ9IB2gFBVV95cUxNYXRpTG8wYngxZXlkaUNxSXRvVnp0QkFqWWZoWFJLX21KcllnZmh4VHRnT1JUWGE4RXg4bGp3TU12VEtIcGc4cjZUR014dkwxR3FHS2Fkd0NOR3FaS21ZVVU5Y3JlTlZEaUZaejJuT1FNLVdtalRQVUJuV0thTVZPVXpUTndNdzlYTk9OWHhOblY1NHRHZUJSYU0tVjF2bFc2Y1hXWmEtWjhseUI0UmItOTBBT3pTa196bHE4Qy1VWVRWTTlINnFpQ0VMMnNnOEwtQVJZc244dXhMZw?oc=5",
-   "publicado": "2026-12-09T08:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed deve elevar juros dos EUA nesta quarta, apesar da pressão de Trump por corte",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-cobra-diretores-do-fed-para-reduzir-juros-mas-previsao-e-de-aumento-nesta-quarta-feira.shtml",
-   "publicado": "2026-12-09T07:53-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
