@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:08-03:00",
+  "atualizado_em": "2026-12-09T16:38-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     168037.0
+     168135.0
     ],
     [
-     "15:53",
-     168151.0
+     "15:55",
+     168042.0
+    ],
+    [
+     "16:00",
+     167801.0
+    ],
+    [
+     "16:05",
+     167411.0
+    ],
+    [
+     "16:10",
+     167262.0
+    ],
+    [
+     "16:15",
+     167212.0
+    ],
+    [
+     "16:20",
+     167329.0
+    ],
+    [
+     "16:23",
+     167359.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
-     5.7054
+     5.7041
     ],
     [
-     "16:08",
-     5.7014
+     "16:10",
+     5.7106
+    ],
+    [
+     "16:15",
+     5.7046
+    ],
+    [
+     "16:20",
+     5.7096
+    ],
+    [
+     "16:25",
+     5.7073
+    ],
+    [
+     "16:30",
+     5.7032
+    ],
+    [
+     "16:35",
+     5.6931
+    ],
+    [
+     "16:38",
+     5.6936
     ]
    ]
   },
@@ -1181,6 +1229,19 @@
     "dolar30": -0.04
    },
    {
+    "hora": "14:03",
+    "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.01,
+    "dolar30": -0.0
+   },
+   {
     "hora": "14:05",
     "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
     "fonte": "Money Times",
@@ -1250,7 +1311,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.07
    },
    {
     "hora": "16:02",
@@ -1264,33 +1325,25 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.07
+   },
+   {
+    "hora": "16:05",
+    "titulo": "Here is what changed in the new Fed statement",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T04:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0NrUUZWaFRGbzBsZ09WdUFjVzdNeXotVEk4U01tMXdZWExsNnQ3TksweWxHQW9GdGxrVGh3ZDVsdHcwZFlRQTUxZE02V1ZmZkU4UVZsZ3JOS1A1VTZRX25hRnJXWHMtam81bFFhWk1xbVFVdkxKUTNxWGc2UjlFaWlNZ3FycVpacWNCZ1NoSlhRZHRFNFdzdHVKa2hkb2tMWTRYVXo4VTl1dnVXcDdZcVlQQm9RdzVidDZzcExmbnFINWQxX3ozVk13ZGpqckVpM2duMg?oc=5",
-   "publicado": "2026-12-09T04:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Copom vai fazer preço? O que fazer com renda fixa, Bolsa e dólar após pacote fiscal",
    "fonte": "InfoMoney",
@@ -2156,6 +2209,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T14:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
@@ -2228,6 +2292,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Here is what changed in the new Fed statement",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+   "publicado": "2026-12-09T16:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2257,7 +2333,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:08-03:00",
+ "atualizado_em": "2026-12-09T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2269,6 +2345,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Here is what changed in the new Fed statement",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+   "publicado": "2026-12-09T16:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fed eleva juros nos EUA para faixa entre 4% e 4,25% e mantém atenção à inflação",
    "fonte": "Folha",
@@ -2354,19 +2442,6 @@
    "tickers": []
   },
   {
-   "titulo": "A dívida aperta, os ativos estão à venda e o mercado quer saber: qual é o plano da CSN (CSNA3)?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMndOX1pkOXRjUWFnTl9NNVN0SExLWGxHQU81VXRYUzRzTGxrMkRRZGdsVENoOFlYYmVGSk1OakNvT0xVc3hHYkpQV2wwQUZ6RW0yNFdTRHhXWVllcmlmb2ZiazBlN1g2TmU1V2ZaWG5WSnVBRm1haEhtUWt1VnAyRFlNVlI3anBMX19ueDBOamwxcUdpZWFoV1pCQXBsTG1lRzRhZl9PUQ?oc=5",
-   "publicado": "2026-12-09T14:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSNA3"
-   ]
-  },
-  {
    "titulo": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
@@ -2413,7 +2488,7 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Fed eleva juros como o esperado; Ibovespa inverte sinal e cai",
+   "titulo": "Tempo real: Fed eleva juros e prevê duas novas altas em 2027; Ibovespa inverte sinal e cai na esteira de NY",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
    "publicado": "2026-12-09T13:45-03:00",
