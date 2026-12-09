@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:28-03:00",
+  "atualizado_em": "2026-12-09T13:30-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -159,11 +159,11 @@
     ],
     [
      "13:10",
-     168857.0
+     168868.0
     ],
     [
-     "13:13",
-     168881.0
+     "13:15",
+     168864.0
     ]
    ]
   },
@@ -384,11 +384,11 @@
     ],
     [
      "13:25",
-     5.6856
+     5.687
     ],
     [
-     "13:28",
-     5.6861
+     "13:30",
+     5.6863
     ]
    ]
   },
@@ -837,7 +837,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.18
+    "dolar30": 0.2
    },
    {
     "hora": "13:07",
@@ -1737,7 +1737,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:28-03:00",
+ "atualizado_em": "2026-12-09T13:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1751,6 +1751,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T13:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
    "fonte": "InfoMoney",
@@ -1835,17 +1848,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos com confirmação de Salto na Fazenda",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T12:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
@@ -1890,20 +1892,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cosan vende fatia da Rumo por R$ 3,4 bi e ações caem; Vibra e Ultrapar sobem na Bolsa",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNcXVsSnZlVGdZanNfVk0zSGdScDdQdlZWTWZ3T084Vkt0Vi1USXBYS2RBQW95X05NeVBCc2tpR25uTElvSm10eHRrZzNYWHVudVBHRVY3djF2eW1YdS1kb2pWdllvN2hoM1h5UjItYVpoOWFBNnNkeVc1cWJ4S0FFY3FQTEZZRVZYdmlqNEZJRDJCQXYxQ1BrZG55RkhXRFpSZWliUV9JNU1Sd1luamhieTJRRkdhUGM4bDlZdHhiYzdQRWRQYzZqQ1daUzNPVG9wemQtUngyZVVDbXlXa1Bv0gHmAUFVX3lxTE5jN05LaDViWDJCOWpIRUkxd1k1eHJfVk5heXFaQ0t4N2ZYQWVwQUVBX1pDa3F0ZFEybTNWVERkZ09iSlVSNURPbF9aV1p3ZFgtM2xEZHRWNU9yWDRaYXkzcTc0ZW0tdXlES2J2clZCSzY3TW9kdUR6aDFTeG94VnBEMWk2bi0zUmh0Y1hESGVVRENLNHFwbUoxRlNPLW5qa1VGWDdRREItbWRvMDJrUWdET3kwN1FfWGl0MWtKZWZMYTRJWDZsUDFfeV9qUHFZY2xoQnJRdTFINkduaHIzTjY2d2k3UlNn?oc=5",
-   "publicado": "2026-12-09T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSAN3",
-    "UGPA3"
-   ]
   }
  ]
 }
