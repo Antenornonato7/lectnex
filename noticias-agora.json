@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:10-03:00",
+  "atualizado_em": "2026-12-09T10:13-03:00",
   "dolar": {
    "anterior": 5.7107,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "10:10",
-     5.6894
+     5.6875
+    ],
+    [
+     "10:14",
+     5.688
     ]
    ]
   },
@@ -195,7 +199,7 @@
     "tickers": [
      "CSAN3"
     ],
-    "dolar30": null
+    "dolar30": -0.38
    },
    {
     "hora": "09:51",
@@ -909,7 +913,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:10-03:00",
+ "atualizado_em": "2026-12-09T10:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -926,11 +930,23 @@
    "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
-   "publicado": "2026-12-09T10:00-03:00",
+   "publicado": "2026-12-09T10:10-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Liesman: Fed's Warsh is set to defy Trump on rates…again",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
+   "publicado": "2026-12-09T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1062,19 +1078,6 @@
    "publicado": "2026-12-09T08:50-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
-   "publicado": "2026-12-09T08:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
