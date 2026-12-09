@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:50-03:00",
+  "atualizado_em": "2026-12-09T10:53-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -35,7 +35,11 @@
     ],
     [
      "10:35",
-     168251.0
+     168327.0
+    ],
+    [
+     "10:38",
+     168283.0
     ]
    ]
   },
@@ -132,7 +136,11 @@
     ],
     [
      "10:50",
-     5.6885
+     5.696
+    ],
+    [
+     "10:53",
+     5.6964
     ]
    ]
   },
@@ -385,6 +393,19 @@
     "ativos": [
      "WIN",
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:45",
+    "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1066,6 +1087,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
+   "publicado": "2026-12-09T10:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1095,7 +1127,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:50-03:00",
+ "atualizado_em": "2026-12-09T10:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1109,6 +1141,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
+   "publicado": "2026-12-09T10:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa tem leve alta com alívio nos juros futuros antes das decisões do Fed e do Copom",
    "fonte": "Valor",
@@ -1288,18 +1331,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/weekly-mortgage-demand-stalls-ahead-of-fed-interest-rate-decision.html",
    "publicado": "2026-12-09T09:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed deve elevar juros dos EUA nesta quarta, apesar da pressão de Trump por corte",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-cobra-diretores-do-fed-para-reduzir-juros-mas-previsao-e-de-aumento-nesta-quarta-feira.shtml",
-   "publicado": "2026-12-09T07:53-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
