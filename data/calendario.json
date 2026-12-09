@@ -1,72 +1,6 @@
 {
-  "atualizado_em": "2026-12-08T16:40:00-03:00",
+  "atualizado_em": "2026-12-09T08:15:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-08",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "Vendas no varejo (out, IBGE)",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": "−0,5% no mês",
-      "resultado": "+0,1% no mês (+1,7% em 12 meses)",
-      "impacto": {
-        "di": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Previsão citada pelo InfoMoney. Último dado de atividade antes da decisão do Copom de 9/12.",
-      "tipo": "varejo-brasil",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-08",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Balança comercial dos EUA (out)",
-      "importancia": 1,
-      "anterior": "Déficit de US$ 105,0 bi",
-      "consenso": null,
-      "resultado": "Déficit de US$ 120,3 bi",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Dado de comércio exterior americano, no primeiro dia da reunião do Fed.",
-      "tipo": "balanca-comercial-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-08",
-      "hora": "15h",
-      "pais": "US",
-      "evento": "Leilão de títulos de 10 anos do Tesouro dos EUA (US$ 39 bi)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Taxa máxima de 4,977% (0,9 p.b. abaixo da negociada antes do leilão); demanda de 2,64 vezes a oferta",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Reabertura do papel de 10 anos na véspera do Fed; mexe na taxa longa americana e no dólar global.",
-      "tipo": "leilao-treasury",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-08",
-      "hora": "22h30",
-      "pais": "CN",
-      "evento": "Inflação ao consumidor e ao produtor da China (nov)",
-      "importancia": 1,
-      "anterior": "+0,7% em 12 meses",
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "volatil"
-      },
-      "nota": "Preços na China mexem com a leitura de demanda por commodities (minério e Vale no WIN). Divulgação na noite de terça no horário de Brasília.",
-      "tipo": "cpi-china",
-      "surpresa": null
-    },
     {
       "data": "2026-12-09",
       "hora": "16h",
@@ -81,7 +15,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Depois do payroll negativo de novembro (−6 mil), o CME FedWatch mostrava 94,6% de chance de alta de 0,25 p.p. (para 4,00%–4,25%) e 5,4% de alta de 0,50 p.p. Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto. Broadcom e Adobe divulgam balanço depois do fechamento.",
+      "nota": "O CME FedWatch mostra cerca de 95% de chance de alta de 0,25 p.p. (para 4,00%–4,25%). Projeções (dot plot) saem junto e a entrevista de Kevin Warsh é às 16h30. Broadcom e Adobe divulgam balanço depois do fechamento.",
       "tipo": "fomc",
       "surpresa": null
     },
@@ -101,6 +35,23 @@
       },
       "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75%; o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, e a manutenção é o consenso.",
       "tipo": "copom",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-10",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "Volume de serviços — PMS (out, IBGE)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": "0,0% no mês",
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Previsão citada pelo InfoMoney. Serviços pesam na leitura de inflação de serviços acompanhada pelo Copom.",
+      "tipo": "servicos-brasil",
       "surpresa": null
     },
     {
@@ -145,15 +96,32 @@
       "evento": "IPCA de novembro (IBGE)",
       "importancia": 3,
       "anterior": "+0,14% no mês (4,63% em 12 meses)",
-      "consenso": null,
+      "consenso": "+0,37% no mês",
       "resultado": null,
       "impacto": {
         "di": "volatil",
         "wdo": "volatil",
         "win": "volatil"
       },
-      "nota": "Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
+      "nota": "Previsão citada pelo InfoMoney. Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
       "tipo": "ipca",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-11",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "IBC-Br — prévia do PIB do BC (out)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": "+0,5% no mês",
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
+      "tipo": "ibc-br",
       "surpresa": null
     },
     {
@@ -174,6 +142,22 @@
       "surpresa": null
     },
     {
+      "data": "2026-12-14",
+      "hora": "23h",
+      "pais": "CN",
+      "evento": "Produção industrial e vendas no varejo da China (nov)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil"
+      },
+      "nota": "Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
+      "tipo": "atividade-china",
+      "surpresa": null
+    },
+    {
       "data": "2026-12-15",
       "hora": "10h30",
       "pais": "US",
@@ -188,6 +172,39 @@
       },
       "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros esperada do Fed.",
       "tipo": "ppi-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-16",
+      "hora": "dia todo",
+      "pais": "BR",
+      "evento": "Vencimento do mini índice (WIN) e opções sobre Ibovespa",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil"
+      },
+      "nota": "Quarta-feira mais próxima do dia 15 dos meses pares; a rolagem para o contrato de fevereiro concentra volume nos dias anteriores.",
+      "tipo": "vencimento-win",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-16",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Vendas no varejo dos EUA (nov)",
+      "importancia": 2,
+      "anterior": "+0,2% no mês",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Consumo americano forte tende a sustentar juros altos nos EUA e o dólar global.",
+      "tipo": "varejo-eua",
       "surpresa": null
     }
   ]

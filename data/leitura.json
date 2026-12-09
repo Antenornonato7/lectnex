@@ -1,117 +1,161 @@
 {
   "tipo": "pregao",
-  "data": "2026-12-08",
-  "gerado_em": "2026-12-08T07:45:00-03:00",
-  "titulo": "Mercado digere pacote fiscal na véspera da superquarta",
+  "data": "2026-12-09",
+  "gerado_em": "2026-12-09T08:15:00-03:00",
+  "titulo": "Superquarta: Fed às 16h, Copom às 18h30 e pacote fiscal na Câmara",
   "resumo": [
-    "O governo apresentou ontem o pacote fiscal: PEC que limita o crescimento real dos gastos a 1,8% (o mercado esperava 1,5%), CSLL dos bancos de 20% para 25% e corte de 30% nas emendas, segundo o Estadão Conteúdo. A frustração com o desenho é o pano de fundo do dia para o DI longo e o WDO.",
-    "O Ibovespa caiu 0,83%, a 168.866,78 pontos, na quinta queda seguida, com os bancos entre as maiores pressões (InfoMoney); o dólar à vista recuou 0,30%, a R$ 5,691 (Exame). Os DIs fecharam em leve baixa, com o Jan/31 a 14,165%.",
-    "Antes da abertura, o exterior ajuda: S&P 500 futuro sobe cerca de 0,5% e Nasdaq futuro 0,9%, com recuperação dos papéis de chips, e o EWZ ganha 0,48% no pré-mercado. O DXY sobe 0,12% e o Treasury de 10 anos está perto de 5,00%.",
-    "A China informou exportações 30,2% maiores em novembro e importações 41,8% acima de um ano antes, um sinal de demanda que favorece commodities, Vale no WIN e o real.",
-    "Fed e Copom começam hoje suas reuniões; as decisões saem amanhã (Fed às 16h, Copom às 18h30). Hoje, às 9h, sai o varejo de outubro (IBGE), com previsão de queda de 0,5% no mês, segundo o InfoMoney."
+    "É dia de decisão de juros nos dois países: o Fed anuncia às 16h, com entrevista de Kevin Warsh às 16h30, e o mercado precifica cerca de 95% de chance de alta de 0,25 p.p. (para 4,00%–4,25%); o Copom anuncia às 18h30, com consenso de manutenção da Selic em 13,75%.",
+    "Como o Copom sai depois do fechamento, a reação dele fica para a abertura de amanhã. Nas últimas decisões, o movimento na abertura seguinte foi pequeno: em 16/9 (em linha com o consenso), WIN +0,27% e WDO +0,09%; em 5/8, WIN −0,05% e WDO −0,04%.",
+    "O Ibovespa caiu 0,68%, a 167.726,17 pontos, na sexta queda seguida, e o dólar à vista subiu 0,53%, a R$ 5,7245, segundo a Agência Brasil, com o mercado ainda digerindo o pacote fiscal.",
+    "A Câmara deve votar hoje o PL 6155/2026, a parte arrecadatória do pacote (CSLL dos bancos de 20% para 25% e CIDE de 5% sobre big techs), depois de aprovar a urgência por 318 votos a 153; o placar e eventuais mudanças no texto mexem com bancos no WIN e com o prêmio no DI.",
+    "Lá fora, o humor piorou antes do Fed: S&P 500 futuro −0,62%, Nasdaq futuro −1,10% e VIX +5,5%, com nova pressão sobre chips; o DXY está estável e o Brent recua 0,33%."
   ],
   "pontos": [
     {
-      "titulo": "Pacote fiscal frustra com teto de 1,8%",
-      "texto": "Mercado esperava limite de 1,5%; CSLL maior pesa nos bancos do WIN e o prêmio fiscal segue no DI e no WDO."
+      "titulo": "Fed decide às 16h; alta de 0,25 p.p. esperada",
+      "texto": "Dot plot e fala de Warsh às 16h30 mexem no dólar global, nos Treasuries e no WDO na última hora do pregão."
     },
     {
-      "titulo": "Futuros de NY sobem com chips em recuperação",
-      "texto": "S&P futuro +0,5% e EWZ +0,48% antes da abertura ajudam o WIN depois de cinco quedas seguidas."
+      "titulo": "Copom às 18h30; consenso é Selic em 13,75%",
+      "texto": "Sai após o fechamento: o tom do comunicado pesa no DI e no WDO na abertura de amanhã."
     },
     {
-      "titulo": "Fed e Copom começam reuniões hoje",
-      "texto": "Decisões amanhã; mercado vê ~95% de chance de alta nos EUA e manutenção da Selic, o que limita apostas no DI."
+      "titulo": "Câmara vota hoje PL arrecadatório do pacote",
+      "texto": "CSLL maior atinge bancos, maior peso do WIN; o resultado da votação mexe no prêmio fiscal do DI e do câmbio."
     }
   ],
   "termometro": {
     "win": {
-      "leitura": "bullish",
-      "motivo": "Em linha com o sinal quantitativo: S&P futuro +0,33% (+0,5% às 6h), EWZ +0,48% e VIX −4,47%; o risco é o pacote fiscal voltar a pesar nos bancos ao longo do dia."
+      "leitura": "bearish",
+      "motivo": "Em linha com o sinal quantitativo: S&P futuro −0,62%, Nasdaq futuro −1,10% e VIX +5,5% antes da abertura, com o fiscal ainda pesando após seis quedas; o Fed às 16h pode mudar o fim do pregão."
     },
     "wdo": {
-      "leitura": "bearish",
-      "motivo": "Em linha com o sinal quantitativo: EWZ +0,48%, S&P futuro em alta e VIX −4,47%, além das exportações fortes da China; o DXY +0,12% e o prêmio fiscal limitam a queda."
+      "leitura": "bullish",
+      "motivo": "Em linha com o sinal quantitativo: aversão a risco lá fora (S&P futuro −0,62%, VIX +5,5%) e prêmio fiscal após a alta de 0,53% ontem; DXY estável e a decisão do Fed às 16h são o principal risco à leitura."
     }
   },
   "destaques": [
     {
-      "hora": "9h",
-      "evento": "Vendas no varejo de outubro (IBGE)",
-      "por_que": "Previsão de −0,5% no mês; atividade mais fraca tende a aliviar os vértices curtos do DI na véspera do Copom."
+      "hora": "ao longo do dia",
+      "evento": "Câmara vota o PL 6155/2026 (parte arrecadatória do pacote fiscal)",
+      "por_que": "CSLL dos bancos e taxação de big techs; o resultado mexe com bancos no WIN e com o prêmio fiscal no DI."
     },
     {
-      "hora": "10h30",
-      "evento": "Balança comercial dos EUA (out)",
-      "por_que": "Déficit anterior de US$ 105,0 bi; dado de comércio no primeiro dia da reunião do Fed."
+      "hora": "16h",
+      "evento": "Decisão do Fed (FOMC) e projeções; entrevista de Kevin Warsh às 16h30",
+      "por_que": "Alta de 0,25 p.p. é o consenso; o dot plot de 2027 define o rumo do dólar global e do WDO no fim do pregão."
     },
     {
-      "hora": "15h",
-      "evento": "Leilão de títulos de 10 anos do Tesouro dos EUA (US$ 39 bi)",
-      "por_que": "Com o 10 anos perto de 5%, demanda fraca pressionaria os Treasuries e o dólar global."
-    },
-    {
-      "hora": "22h30",
-      "evento": "Inflação ao consumidor e ao produtor da China (nov)",
-      "por_que": "Sai à noite e mexe com a leitura de demanda por commodities na abertura de amanhã."
+      "hora": "18h30",
+      "evento": "Decisão do Copom (última de 2026)",
+      "por_que": "Consenso de manutenção em 13,75%; o tom do comunicado mexe nos vértices do DI e no WDO na abertura de amanhã."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 fut.", "variacao": "+0,55%" },
-    { "ativo": "Nasdaq fut.", "variacao": "+0,89%" },
-    { "ativo": "EWZ (pré-mercado)", "variacao": "+0,48%" },
-    { "ativo": "DXY", "variacao": "+0,12%" },
-    { "ativo": "Brent", "variacao": "+0,23%" },
-    { "ativo": "Treasury 10 anos", "variacao": "−0,02 p.p. (5,00%)" }
+    {
+      "ativo": "S&P 500 fut.",
+      "variacao": "−0,62%"
+    },
+    {
+      "ativo": "Nasdaq fut.",
+      "variacao": "−1,10%"
+    },
+    {
+      "ativo": "EWZ (pré-mercado)",
+      "variacao": "−0,03%"
+    },
+    {
+      "ativo": "DXY",
+      "variacao": "+0,00%"
+    },
+    {
+      "ativo": "Brent",
+      "variacao": "−0,33%"
+    },
+    {
+      "ativo": "VIX",
+      "variacao": "+5,50%"
+    }
   ],
   "noticias": [
     {
-      "titulo": "Pacote fiscal limita gastos a 1,8% e eleva CSLL dos bancos; DIs fecham em leve baixa",
-      "fonte": "Times Brasil (com Estadão Conteúdo)",
-      "hora": "21h08 (seg)",
-      "url": "https://timesbrasil.com.br/brasil/juros-futuros-encerram-sessao-em-queda-apos-mercado-avaliar-pacote-fiscal-do-governo/",
-      "por_que": "O governo estima economia de R$ 78,4 bi em 2027; o teto de 1,8% ficou acima dos 1,5% esperados e há tributação de títulos incentivados e big techs. O Jan/31 fechou a 14,165% (de 14,214%), mas o mercado segue cobrando um ajuste maior, o que mantém o prêmio no DI longo e no câmbio.",
-      "impacto": { "win": "baixa", "wdo": "alta", "di": "alta" }
+      "titulo": "Câmara aprova urgência do PL do ajuste fiscal por 318 a 153; votação deve ser hoje",
+      "fonte": "InfoMoney (Estadão Conteúdo)",
+      "hora": "20h39 (ter)",
+      "url": "https://www.infomoney.com.br/politica/camara-aprova-urgencia-para-pl-do-ajuste-fiscal-por-318-votos-a-153/",
+      "por_que": "O PL 6155/2026 eleva a CSLL dos bancos de 20% para 25% e cria CIDE de 5% sobre big techs; bancos são o maior peso do WIN, e a aprovação (ou desidratação) do texto mexe no prêmio fiscal do DI.",
+      "impacto": {
+        "win": "baixa"
+      }
     },
     {
-      "titulo": "Ibovespa cai pela quinta sessão seguida, pressionado por bancos",
-      "fonte": "InfoMoney",
-      "hora": "06h04",
-      "url": "https://www.infomoney.com.br/mercados/pacote-fiscal-varejo-balanca-eua-antes-super-quarta-08122026/",
-      "por_que": "O índice fechou a 168.866,78 pontos (−0,83%) com a alta da CSLL atingindo os bancos, maior peso do WIN; a agenda de hoje tem varejo às 9h, com previsão de −0,5%, e a balança dos EUA às 10h30.",
-      "impacto": { "win": "baixa" }
+      "titulo": "Ibovespa cai pela sexta sessão seguida e dólar sobe a R$ 5,72 com reação ao pacote fiscal",
+      "fonte": "Agência Brasil",
+      "hora": "21h25 (ter)",
+      "url": "https://www.acessa.com/economia/2026/12/345752-dolar-sobe-a-rs-572-com-reacao-ao-pacote-fiscal.html",
+      "por_que": "O índice fechou a 167.726,17 pontos (−0,68%), menor nível desde 25/11, e o dólar subiu 0,53%, a R$ 5,7245, depois de bater R$ 5,80 pela manhã; o BC fez dois leilões de linha somando US$ 2 bi. O mercado segue cobrando prêmio pelo fiscal.",
+      "impacto": {
+        "win": "baixa",
+        "wdo": "alta",
+        "di": "alta"
+      }
     },
     {
-      "titulo": "Exportações da China sobem 30,2% em novembro e superávit chega perto de recorde",
-      "fonte": "Euronews",
-      "hora": "02h50",
-      "url": "https://www.euronews.com/2026/12/08/chinas-exports-surge-nearly-a-third-as-trade-surplus-nears-another-record",
-      "por_que": "As importações chinesas subiram 41,8% e o superávit foi de US$ 117,5 bi; demanda chinesa forte favorece minério, Vale e o real.",
-      "impacto": { "win": "alta", "wdo": "baixa" }
-    },
-    {
-      "titulo": "Futuros de NY sobem com recuperação dos chips; Fed começa reunião",
+      "titulo": "Futuros de NY caem antes da decisão do Fed, com nova pressão sobre chips",
       "fonte": "Yahoo Finance",
-      "hora": "06h14",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html",
-      "por_que": "S&P futuro +0,5% e Nasdaq futuro +0,9% depois de dois dias de queda puxada por tecnologia; o apetite a risco lá fora tende a ajudar o WIN e o real na abertura.",
-      "impacto": { "win": "alta", "wdo": "baixa" }
+      "hora": "06h17",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html",
+      "por_que": "O ETF de semicondutores SOXX caiu quase 2% e a Nasdaq lidera as perdas; o foco é o dot plot de 2027. Aversão a risco lá fora tende a pesar no WIN e a favorecer o dólar na abertura.",
+      "impacto": {
+        "win": "baixa",
+        "wdo": "alta"
+      }
     },
     {
-      "titulo": "Mercado precifica 95% de chance de alta de juros pelo Fed amanhã",
-      "fonte": "Kiplinger",
-      "hora": "18h53 (seg)",
-      "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
-      "por_que": "Pelo CME FedWatch, a aposta é de alta de 0,25 p.p., para 4,00%–4,25%, apesar do payroll negativo de novembro (−6 mil). Juros americanos mais altos tendem a fortalecer o dólar global e pressionar o DI.",
-      "impacto": { "wdo": "alta", "di": "alta" }
+      "titulo": "Super Quarta: Copom deve manter Selic em 13,75% e Fed deve subir juros em 0,25 p.p.",
+      "fonte": "InfoMoney",
+      "hora": "06h17",
+      "url": "https://www.infomoney.com.br/mercados/super-quarta-decisoes-juros-brasil-eua-industria-nvidia-09122026/",
+      "por_que": "Segundo o Bradesco, o foco do Copom é o tom do comunicado e os sinais para os próximos passos; o Itaú aponta moderação mais forte da atividade. Juro americano mais alto com Selic parada estreita o diferencial e tende a pressionar o real.",
+      "impacto": {
+        "wdo": "alta"
+      }
+    },
+    {
+      "titulo": "Inflação ao consumidor da China desacelera para 0,6% em novembro; preços ao produtor sobem 5,3%",
+      "fonte": "SMM (dados do NBS)",
+      "hora": "22h50 (ter)",
+      "url": "https://news.metal.com/newscontent/RBKUETTKJRHNKO4DPFFZP2OJBHGZ4VZ53KMIHRY-nbs-november-cpi-up-06-yoy-ppi-up-53-yoy",
+      "por_que": "O CPI caiu 0,2% no mês e o PPI recuou da alta de 5,7% de outubro, com carvão e petróleo puxando os preços; demanda interna morna na China limita o apoio de minério e Vale ao WIN.",
+      "impacto": {
+        "win": "neutro"
+      }
     }
   ],
   "fontes": [
-    { "titulo": "Times Brasil (Estadão Conteúdo) — Juros futuros encerram sessão em queda após mercado avaliar pacote fiscal do governo", "url": "https://timesbrasil.com.br/brasil/juros-futuros-encerram-sessao-em-queda-apos-mercado-avaliar-pacote-fiscal-do-governo/" },
-    { "titulo": "InfoMoney — Pacote fiscal, varejo e balança dos EUA movimentam mercado antes da Super Quarta", "url": "https://www.infomoney.com.br/mercados/pacote-fiscal-varejo-balanca-eua-antes-super-quarta-08122026/" },
-    { "titulo": "Exame — Ibovespa hoje acompanha repercussão do pacote fiscal, varejo e início do Copom", "url": "https://exame.com/invest/mercados/ibovespa-hoje-08-12-2026/" },
-    { "titulo": "Euronews — China's exports surge nearly a third as trade surplus nears another record", "url": "https://www.euronews.com/2026/12/08/chinas-exports-surge-nearly-a-third-as-trade-surplus-nears-another-record" },
-    { "titulo": "Yahoo Finance — Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed meeting looms", "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html" },
-    { "titulo": "Kiplinger — December Fed Meeting: Live Updates and Commentary", "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary" }
+    {
+      "titulo": "InfoMoney (Estadão Conteúdo) — Câmara aprova urgência para PL do ajuste fiscal por 318 votos a 153",
+      "url": "https://www.infomoney.com.br/politica/camara-aprova-urgencia-para-pl-do-ajuste-fiscal-por-318-votos-a-153/"
+    },
+    {
+      "titulo": "Agência Brasil (via Acessa.com) — Dólar sobe a R$ 5,72 com reação ao pacote fiscal",
+      "url": "https://www.acessa.com/economia/2026/12/345752-dolar-sobe-a-rs-572-com-reacao-ao-pacote-fiscal.html"
+    },
+    {
+      "titulo": "InfoMoney — Super Quarta tem decisões de juros no Brasil e nos EUA, indústria, Nvidia e mais",
+      "url": "https://www.infomoney.com.br/mercados/super-quarta-decisoes-juros-brasil-eua-industria-nvidia-09122026/"
+    },
+    {
+      "titulo": "Yahoo Finance — Dow, S&P 500, Nasdaq futures slump ahead of Fed interest rate decision",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+    },
+    {
+      "titulo": "Correio Braziliense — Câmara vota projeto de lei para elevar arrecadação",
+      "url": "https://www.correiobraziliense.com.br/politica/2026/12/7551299-camara-vota-projeto-de-lei-para-elevar-arrecadacao.html"
+    },
+    {
+      "titulo": "Money Times — Agenda econômica: o que pode mexer com a Bolsa e o dólar nesta quarta-feira (9)",
+      "url": "https://www.moneytimes.com.br/agenda-economica-o-que-pode-mexer-com-a-bolsa-e-o-dolar-nesta-quarta-feira-mlem-5/"
+    }
   ]
 }
