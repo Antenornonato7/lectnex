@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T14:29-03:00",
+  "atualizado_em": "2026-12-09T14:38-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -207,11 +207,19 @@
     ],
     [
      "14:10",
-     169485.0
+     169490.0
     ],
     [
-     "14:14",
-     169490.0
+     "14:15",
+     169462.0
+    ],
+    [
+     "14:20",
+     169497.0
+    ],
+    [
+     "14:23",
+     169463.0
     ]
    ]
   },
@@ -480,11 +488,19 @@
     ],
     [
      "14:25",
-     5.6876
+     5.6866
     ],
     [
-     "14:29",
-     5.6866
+     "14:30",
+     5.6896
+    ],
+    [
+     "14:35",
+     5.6895
+    ],
+    [
+     "14:38",
+     5.6909
     ]
    ]
   },
@@ -1017,7 +1033,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.11,
     "dolar30": -0.04
    },
    {
@@ -1033,7 +1049,7 @@
      "VBBR3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.02
    },
    {
     "hora": "14:10",
@@ -1046,7 +1062,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.0
    }
   ]
  },
@@ -2013,14 +2029,16 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T14:29-03:00",
+ "atualizado_em": "2026-12-09T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -2033,6 +2051,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
+   "publicado": "2026-12-09T14:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VBBR3"
+   ]
   },
   {
    "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
@@ -2070,12 +2101,51 @@
    ]
   },
   {
+   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T13:26-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tLWQ0OWFiTDRjU0FpenBaeHRCanB3Xy1iRHlYWmR1bkctTk41RnFGdzZwcGoyWDJSMkNvU2ZHdFdPXzJ3VVJFZDJja2xrbV91YlMzUzZVOUw2QlRTUkNwOVQyQU9YVzZXX0s2ZXp0bUZjRFFtV0NkWtIBfkFVX3lxTE80Q1FOYUt5SnIwa3dxTE5LX1FVcXMzbkUzZlBlVmZTSXY5cS1sSkd5YURsYmZudnhrbzJEXzVyVWhFN0dOV3FlS1lZUlhSTG5QWE9xUkFXRmVsekc3dnRRanR5T1BIRlNMZEtBSVpTajdXWUdhcDloZkQ4MWtDZw?oc=5",
+   "publicado": "2026-12-09T13:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
    "titulo": "Juros globais mais altos tornam ajuste fiscal brasileiro mais urgente, diz economista-chefe do Citi Brasil",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/juros-globais-mais-altos-tornam-ajuste-fiscal-brasileiro-mais-urgente-diz-economista-chefe-do-citi-brasil.shtml",
    "publicado": "2026-12-09T13:00-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mercado bate o martelo sobre último Copom de 2026, mas diverge sobre juros em 2027; veja projeções",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOU2JUSHB1UWx4WWRud1VPYXE3clQ4Uy1xTW1EY3IyS2lyNmktY2FjRFl3dE0zZGRjbFRRTzg5SmtjYmlPZzlXbzBVRl92cUFIYnUwSDZ4MWZZbmxtSWFicTktb0cwcl9sblExSkZqZGxUQm9mLWc0bjljUS1kQ2NoTy0zQ3F6Y3R1bWI4YzNlaHU1cjB5ZW5IdjRBbm1MZ2prS2Y5OWRkVFc2ZV9rWTF2eTkyaGhhUjkweUxDR0NjMjk2NXBzSW1fTTh4QVg?oc=5",
+   "publicado": "2026-12-09T12:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2101,6 +2171,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje cai abaixo de R$ 5,70 antes de decisões de juros no Brasil e nos EUA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUlqSHh2SzdqWlZjSHB0cW5lejdqUTBNZmo3RTMxUU95UGlzZ3NCbGQ4Yk5neDhTWWtFa1AxVFFnOUxNbnVUcEtoWUw3N3lCVW9RS0VFVEdNNG9GVGdTYkNxSl9wYUoxQVZSWWdNQmk1STVDaFl4WFFBNVU4OHozcVdhZzRQRUQ0YXZoZUIza3RnVDdWX3lFTjBXTknSAaIBQVVfeXFMTXdlNURndnloTjRUWUN4ZnpqSFY3dk5fRTNqSk5oODBjaWlJMy1jaXNNMzhfbW9Hc1AtLWFYTjhKOXpqQVZkQlZJLUhEZ2dLSFZNWnE3bjlxREluQ2lGY3pfTS1lSmJfbFVzSG43YVNzdHdGVFZKQ2VFT3lFZmUwOHJEZHQ5dzhHNDYtd0E4UmtGVFIzNzl1a3JTNVo0MDFsdXlB?oc=5",
+   "publicado": "2026-12-09T12:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   }
