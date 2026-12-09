@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T11:23-03:00",
+  "atualizado_em": "2026-12-09T11:25-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -59,11 +59,11 @@
     ],
     [
      "11:05",
-     167982.0
+     167995.0
     ],
     [
-     "11:08",
-     167927.0
+     "11:10",
+     168036.0
     ]
    ]
   },
@@ -187,8 +187,8 @@
      5.6929
     ],
     [
-     "11:23",
-     5.6935
+     "11:25",
+     5.693
     ]
    ]
   },
@@ -484,7 +484,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.03,
     "dolar30": 0.17
    },
    {
@@ -499,7 +499,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.06
    },
    {
     "hora": "10:58",
@@ -512,7 +512,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.06
    }
   ]
  },
@@ -1275,7 +1275,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T11:23-03:00",
+ "atualizado_em": "2026-12-09T11:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1318,17 +1318,6 @@
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
    "publicado": "2026-12-09T10:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro Direto hoje: Prefixado 2029 cai para 13,97%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNTFVTLVd0M29MYmlPT2tmYU5xMEh5TVZvdnFLb2FQNGVLN0hsdHA0bzgzMDRWcUhMZ3BLVTBBOUhvMVEwU2M1VG9fU3ZPRUJLbkl4S0I1ZXV0ai02ZkxWTGltU0Vza0tYZ2lDTHdRZ0J5MWNuVEI0MElTZmxlQlNFVGFuMGFjdEhRRGY5SWVlMlJreVpuRHk2Rjk1WHFlZnU0WXR2U3RsQUlFbm4ycDFkekx3MmNST1l3TUpTQkEtN25iZGJiY0JTVUJvR2ctYVVGeXFGYmFCZUdsdWNJaXQySW52Zk1kQnl6T1BRalhB?oc=5",
-   "publicado": "2026-12-09T10:35-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1425,6 +1414,18 @@
    "tickers": []
   },
   {
+   "titulo": "Liesman: Fed's Warsh is set to defy Trump on rates…again",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
+   "publicado": "2026-12-09T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Efeito Trabuco leva gestores a retomarem ‘Kit Brasil’ antes do Copom, aponta XP",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdm5jRDBjVmxiUjRIWW9sLVNJMHVsbnFyU29IUVRrQ29CQ1FiQUVCT0xFQ3hVUnBnNmtSbFpxTVY1dUwxTTl4Q081VWJYLWxPT1lpYVlkcmlMYVlDdTNvRE9VZ09nT2NlWjUwdUZCWE1Id0pwSVdnWlVhenRpeXN3TTRMZERKaFUyVnVSRkFwWEhvUdIBlwFBVV95cUxQbjFPdUZtb2RfSFJ0bmZGX3UxWkh1czdUMXBfd21rSXZmenR2bnM3MXFyTHQyNWJOcDZWQU52QW1OTnZEcVBqbnNvTXZtcHVBa3pieWlHSWNuZ3Q3SDJnWnpwRE5jX3dHQVlkUkdPa1E3QkFlWEkzWVRkY052bTVJOElWZ3BrN3RvdEsxNmRHNGtyYVpXaHRJ?oc=5",
@@ -1437,6 +1438,20 @@
    "tickers": []
   },
   {
+   "titulo": "XP revisa utilities, eleva Isa Energia (ISAE3) para compra e CPFL (CPFE3) para neutra",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQzNzUHJyTzctbHhnbEtMQ3JqMGJtdnV1QzBHUjVOSTBBeU92Qkp5S1NNWVl5bjdjay1fRWlsc0tKc2I5ZlRQT2hzUENkZlFnRld6YkV6TjFBSHJHcFl2Wm1HdWJoeWFhWk00Q19rMWlPUUxjVVJWN1d3UlVLNVVNYzNrNzZqWENCNTZia2ptN1pwMzdEcDd5QW45VERZTVhaQ2ktbGhQeU9qMWJuODkwSzNNbXRhajJDVUNr0gHAAUFVX3lxTE93TTQybEdnd0Y5WUV0Q2tITW9YMGRYSkhMVHdkZGl5RzVEeHFzZDkwR1J6Q0NCWEw2VkFVWHp1RGQzejJZeFB5VjFKZmJ5Z29nVFp6OVZ2NVNxT2tBX1l6M3hmai1VaDFfTDlfSWE3V1BlUm9fWEdCUW5Ld0dXV1V3MkcwQ0RxYnVwQWtJQ0JuTWY0RnVwcE9HTGNPRkRGdUFoU3dVb01Kak9WYlYzWTJRN3B5YW5oYVo2TktuSFhWZQ?oc=5",
+   "publicado": "2026-12-09T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CPFE3",
+    "ISAE3"
+   ]
+  },
+  {
    "titulo": "Dólar recua à espera de decisões de juros no Brasil e nos EUA; Bolsa avança",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-a-espera-de-decisoes-de-juros-no-brasil-e-nos-eua.shtml",
@@ -1444,18 +1459,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar opera em queda com mercado à espera das reuniões de Fed e Copom",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeUI5Zk5nTEpFZGZuMjZNSldBTkFYYmJ2TVltNVNlSzhudURQN2k5aTd4YjJOa0Fac21rejEtY2ZXMUF0VkpUQmViaERISjEyVl9JaUdSaWFfd3I3MTRYS1dEay1kTmRadEhkVkRRdF9kUjFzejN2NVVFNTdsXzk4MUtzTVN1d0FrOVQ5NE9XWHA2VG0tRHNnR3JlOHpCZGdrM096Sms4U0s4TkN4d0NoY2F3S3hyVEEza0tBc3NZUkREOGxlY3fSAdQBQVVfeXFMTm0zcTJJYzlHWmNaT3VscGZVTWxRUEZCd1VSaTdJdk5xcVhULUZ1S2lxMGJqYzU1dWxWRWctTmowZ3JzZ2JfdFZLZTBqLU00QXVETW9OSk1xUWRLekJSRERaTlFNWXQ3VlpXWU8xZVlrOGR1bFVSSnRLWVk4RzdjTTVabzN1bXNlb0VtTkppSXVLV202TlplekRnWE1zX00xR2J4VWhMaUVfaTZyQnY5bTV3bk9jd3l5N0trbFJKNkRZNEh3dmZ4QjhQZXpoMFMwZXBVLU8?oc=5",
-   "publicado": "2026-12-09T09:25-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
