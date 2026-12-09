@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:43-03:00",
+  "atualizado_em": "2026-12-09T16:46-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -315,11 +315,15 @@
     ],
     [
      "16:25",
-     167266.0
+     167159.0
     ],
     [
-     "16:28",
-     167247.0
+     "16:30",
+     167256.0
+    ],
+    [
+     "16:31",
+     167236.0
     ]
    ]
   },
@@ -696,11 +700,15 @@
     ],
     [
      "16:40",
-     5.6934
+     5.6861
     ],
     [
-     "16:43",
-     5.6936
+     "16:45",
+     5.6912
+    ],
+    [
+     "16:46",
+     5.6891
     ]
    ]
   },
@@ -1318,7 +1326,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.33,
+    "ibov30": -0.32,
     "dolar30": 0.07
    },
    {
@@ -1332,7 +1340,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.33,
+    "ibov30": -0.32,
     "dolar30": 0.07
    },
    {
@@ -1346,7 +1354,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.09,
     "dolar30": -0.02
    },
    {
@@ -2355,7 +2363,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:43-03:00",
+ "atualizado_em": "2026-12-09T16:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2521,32 +2529,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Fed eleva juros e prevê duas novas altas em 2027; Ibovespa inverte sinal e cai na esteira de NY",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
-   "publicado": "2026-12-09T13:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
