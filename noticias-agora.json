@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T17:00-03:00",
+  "atualizado_em": "2026-12-09T17:03-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -328,6 +328,10 @@
     [
      "16:40",
      167750.0
+    ],
+    [
+     "16:45",
+     167717.0
     ]
    ]
   },
@@ -720,7 +724,11 @@
     ],
     [
      "17:00",
-     5.6841
+     5.6804
+    ],
+    [
+     "17:03",
+     5.6791
     ]
    ]
   },
@@ -1395,7 +1403,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.33
+    "dolar30": -0.4
    },
    {
     "hora": "16:48",
@@ -2418,7 +2426,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T17:00-03:00",
+ "atualizado_em": "2026-12-09T17:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2496,18 +2504,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-eleva-juros-nos-eua-para-faixa-entre-4-e-425-e-mantem-atencao-a-inflacao.shtml",
    "publicado": "2026-12-09T16:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
-   "publicado": "2026-12-09T15:55-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2598,17 +2594,6 @@
    "tickers": [
     "VBBR3"
    ]
-  },
-  {
-   "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T14:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
   }
  ]
 }
