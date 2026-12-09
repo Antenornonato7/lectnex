@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T14:38-03:00",
+  "atualizado_em": "2026-12-09T15:08-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     169497.0
+     169518.0
     ],
     [
-     "14:23",
-     169463.0
+     "14:25",
+     169418.0
+    ],
+    [
+     "14:30",
+     169399.0
+    ],
+    [
+     "14:35",
+     169235.0
+    ],
+    [
+     "14:40",
+     169263.0
+    ],
+    [
+     "14:45",
+     169284.0
+    ],
+    [
+     "14:50",
+     169301.0
+    ],
+    [
+     "14:53",
+     169310.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.6895
+     5.6901
     ],
     [
-     "14:38",
-     5.6909
+     "14:40",
+     5.6918
+    ],
+    [
+     "14:45",
+     5.6906
+    ],
+    [
+     "14:50",
+     5.6918
+    ],
+    [
+     "14:55",
+     5.6924
+    ],
+    [
+     "15:00",
+     5.6918
+    ],
+    [
+     "15:05",
+     5.6946
+    ],
+    [
+     "15:08",
+     5.6931
     ]
    ]
   },
@@ -1033,7 +1081,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.11,
+    "ibov30": 0.13,
     "dolar30": -0.04
    },
    {
@@ -1048,7 +1096,7 @@
     "tickers": [
      "VBBR3"
     ],
-    "ibov30": null,
+    "ibov30": 0.02,
     "dolar30": 0.02
    },
    {
@@ -1061,8 +1109,8 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.0
+    "ibov30": -0.15,
+    "dolar30": 0.01
    }
   ]
  },
@@ -2029,7 +2077,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T14:38-03:00",
+ "atualizado_em": "2026-12-09T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2041,6 +2089,42 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Incertezas com UE, EUA e China tornam 2027 desafiador para o agronegócio no exterior",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/agro/2026/12/incertezas-com-ue-eua-e-china-tornam-2027-desafiador-para-o-agronegocio-no-exterior.shtml",
+   "publicado": "2026-12-09T15:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Liesman: Amid renewed pressure, Warsh is set to defy Trump on rates…again",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
+   "publicado": "2026-12-09T14:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Weekly mortgage demand stalls ahead of Fed interest rate decision",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/weekly-mortgage-demand-stalls-ahead-of-fed-interest-rate-decision.html",
+   "publicado": "2026-12-09T14:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
    "fonte": "CNBC",
@@ -2064,6 +2148,17 @@
    "tickers": [
     "VBBR3"
    ]
+  },
+  {
+   "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T14:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Trabuco entra em campo nas negociações pela aprovação do pacote fiscal",
@@ -2114,38 +2209,12 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tLWQ0OWFiTDRjU0FpenBaeHRCanB3Xy1iRHlYWmR1bkctTk41RnFGdzZwcGoyWDJSMkNvU2ZHdFdPXzJ3VVJFZDJja2xrbV91YlMzUzZVOUw2QlRTUkNwOVQyQU9YVzZXX0s2ZXp0bUZjRFFtV0NkWtIBfkFVX3lxTE80Q1FOYUt5SnIwa3dxTE5LX1FVcXMzbkUzZlBlVmZTSXY5cS1sSkd5YURsYmZudnhrbzJEXzVyVWhFN0dOV3FlS1lZUlhSTG5QWE9xUkFXRmVsekc3dnRRanR5T1BIRlNMZEtBSVpTajdXWUdhcDloZkQ4MWtDZw?oc=5",
-   "publicado": "2026-12-09T13:07-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
    "titulo": "Juros globais mais altos tornam ajuste fiscal brasileiro mais urgente, diz economista-chefe do Citi Brasil",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/juros-globais-mais-altos-tornam-ajuste-fiscal-brasileiro-mais-urgente-diz-economista-chefe-do-citi-brasil.shtml",
    "publicado": "2026-12-09T13:00-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado bate o martelo sobre último Copom de 2026, mas diverge sobre juros em 2027; veja projeções",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOU2JUSHB1UWx4WWRud1VPYXE3clQ4Uy1xTW1EY3IyS2lyNmktY2FjRFl3dE0zZGRjbFRRTzg5SmtjYmlPZzlXbzBVRl92cUFIYnUwSDZ4MWZZbmxtSWFicTktb0cwcl9sblExSkZqZGxUQm9mLWc0bjljUS1kQ2NoTy0zQ3F6Y3R1bWI4YzNlaHU1cjB5ZW5IdjRBbm1MZ2prS2Y5OWRkVFc2ZV9rWTF2eTkyaGhhUjkweUxDR0NjMjk2NXBzSW1fTTh4QVg?oc=5",
-   "publicado": "2026-12-09T12:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2159,18 +2228,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
-   "publicado": "2026-12-09T12:29-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
