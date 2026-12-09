@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T14:15-03:00",
+  "atualizado_em": "2026-12-09T14:18-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -199,11 +199,11 @@
     ],
     [
      "14:00",
-     169277.0
+     169384.0
     ],
     [
-     "14:01",
-     169285.0
+     "14:03",
+     169393.0
     ]
    ]
   },
@@ -464,11 +464,11 @@
     ],
     [
      "14:15",
-     5.6883
+     5.6872
     ],
     [
-     "14:16",
-     5.6886
+     "14:18",
+     5.6903
     ]
    ]
   },
@@ -973,7 +973,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": 0.11,
     "dolar30": 0.11
    },
    {
@@ -1002,7 +1002,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.03
    },
    {
     "hora": "14:05",
@@ -1016,6 +1016,19 @@
     "tickers": [
      "VBBR3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:10",
+    "titulo": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+    "impacto": "alto",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1944,6 +1957,17 @@
    "tickers": [
     "VBBR3"
    ]
+  },
+  {
+   "titulo": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+   "publicado": "2026-12-09T14:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1973,7 +1997,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T14:15-03:00",
+ "atualizado_em": "2026-12-09T14:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1987,6 +2011,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+   "publicado": "2026-12-09T14:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
    "fonte": "Money Times",
@@ -2121,17 +2156,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
-   "publicado": "2026-12-09T12:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar hoje cai abaixo de R$ 5,70 antes de decisões de juros no Brasil e nos EUA",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUlqSHh2SzdqWlZjSHB0cW5lejdqUTBNZmo3RTMxUU95UGlzZ3NCbGQ4Yk5neDhTWWtFa1AxVFFnOUxNbnVUcEtoWUw3N3lCVW9RS0VFVEdNNG9GVGdTYkNxSl9wYUoxQVZSWWdNQmk1STVDaFl4WFFBNVU4OHozcVdhZzRQRUQ0YXZoZUIza3RnVDdWX3lFTjBXTknSAaIBQVVfeXFMTXdlNURndnloTjRUWUN4ZnpqSFY3dk5fRTNqSk5oODBjaWlJMy1jaXNNMzhfbW9Hc1AtLWFYTjhKOXpqQVZkQlZJLUhEZ2dLSFZNWnE3bjlxREluQ2lGY3pfTS1lSmJfbFVzSG43YVNzdHdGVFZKQ2VFT3lFZmUwOHJEZHQ5dzhHNDYtd0E4UmtGVFIzNzl1a3JTNVo0MDFsdXlB?oc=5",
@@ -2139,17 +2163,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T11:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
