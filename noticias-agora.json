@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T12:43-03:00",
+  "atualizado_em": "2026-12-09T12:45-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -123,11 +123,11 @@
     ],
     [
      "12:25",
-     168738.0
+     168744.0
     ],
     [
-     "12:28",
-     168738.0
+     "12:30",
+     168777.0
     ]
    ]
   },
@@ -312,11 +312,11 @@
     ],
     [
      "12:40",
-     5.6818
+     5.6798
     ],
     [
-     "12:43",
-     5.68
+     "12:45",
+     5.6768
     ]
    ]
   },
@@ -1585,7 +1585,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T12:43-03:00",
+ "atualizado_em": "2026-12-09T12:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1594,39 +1594,14 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
-  {
-   "titulo": "Dólar a R$ 5,70: o que fazer se você vai para o exterior no fim do ano",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQb0p6VWx5VW9NYVdrLUVlakhNVTVyN180LVE3aGNtbG44VHRZWTlQSDNSN25Pckl5WlVCVDhNMEEzdm5EY3Q2QmFoMkw0NGtQSlFsUFg3R0p1WHZWX244LTJfbFVOaGY2c1RtQmxheUpGUFVzeDNPRDRPX3dtR0xHaE81MnA1OTcxMzR5amxjZndDQy1XblVKT2pnSUFiaUVES1c1T2lVWGNIS0g3WHdqMnhWTdIBuAFBVV95cUxOS1VQVDVzYWdyU3VZVHNaa1FJSXhLa2JDRjgyRDdjeDZaeGpaWGdmMnVXRjNwLVJZMkJ4M1J6anM2UjlMSkN5WEpjdVNZaVY1ZUFsN3NDazdQZ3ZjMkxQcHpTWUhIYzV4QTBZY3pqTFNiSEUzb2p6QzFydktzeXhZODB1bGZKWDJ0a09GSDZ6QWJBc2tQcjk0WVd4MmU5aXBZTjVkSXNIN3hhalpSQ2hlTjV4TUM1eWlR?oc=5",
-   "publicado": "2026-12-09T12:36-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
    "publicado": "2026-12-09T12:29-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
-   "publicado": "2026-12-09T11:49-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1647,63 +1622,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos com confirmação de Salto na Fazenda",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T11:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tem leve alta com atenção ao pacote fiscal e Super Quarta em foco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMHZRTDJGdmlDX2JRbWNZbnp6NGtEa0dzRFdLd1VBQnNnRFBXckQzNWVsT2c4TEZGdWF3Z2ZfMDFXUDNOcEE3QTJBSVREQXltWXQwUUI4X3ZrYnphLVBmakhQU1IzZVFzQm1iSks2c0xuRFlXVG9JdjhXd09jRUQ3em5TMzdyN3I2UkZUNzVmU0VZZDhzcTVXdkp3SEJVUnpE0gGmAUFVX3lxTFAtVGxHU3NoMl9ROGxVYWJleVoyOXF2ZVhUYldZeVRUT1dvNG1kejBRcXlNRkxON0VrX0t4eEJ5bldQOXZxaUtuQmpycUNIbmVVaDBvVTYtQWdmTzdIdGVUN05UOGdTUHYzMVJEQWxwaDNUUGQwWEVwTEJDM2hkdGt3bGNzc2hlX0JmNmhMN3F3RU9wVXNxSzJlVE9KemxRV2d2cUZpX0E?oc=5",
-   "publicado": "2026-12-09T11:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa interrompe sequência de seis quedas e ensaia recuperação na última Super Quarta do ano",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
-   "publicado": "2026-12-09T11:16-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar eleitoral em 2026: o que a mesa da GX publicou antes e o método que fica",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZjJ0T2lnOW96U255cFVtT2syZHhJdnRUT3EtU3ZZMUUxMWl1TURGdWxabEdNdVRCWkRSZ1Jpb244R1V6ZEtOM3poM0JqdF9WZGFNTlQzZl95RUlJZm5UQTJFX1Q1TW8yMWtycmVDekF4cWNmNHJLcTZHOENlSFIyb0Nmc1RHdXZoUU1EYVEwcGt5am9Rd20zbjBIN3hjOEVaM19weHB2WEN0cnJSV2tBaUE5Q21YWDJNdlp1QXNqeEoxMXNlLU5EVEc4SzA5Qlo4WjljZTgyNWJUQTJFNkl6X0JQUDBnMXFLeU40elRtUDJyOU92SFHSAfYBQVVfeXFMTWYydE9pZzlvelNueXBVbU9rMmR4SXZ0VE9xLVN2WTFFMTFpdU1ERnVsWmxHTXVUQlpEUmdSaW9uOEdVemRLTjN6aDNCanRfVmRhTU5UM2ZfeUVJSWZuVEEyRV9UNU1vMjFrcnJlQ3pBeHFjZjRyS3E2RzhDZUhSMm9DZnNUR3V2aFFNRGFRMHBreWpvUXdtM24wSDd4YzhFWjNfcHhwdlhDdHJyUldrQWlBOUNtWFgyTXZadUFzanhKMTFzZS1ORFRHOEswOUJaOFo5Y2U4MjViVEEyRTZJel9CUFAwZzFxS3lONHpUbVAycjlPdkhR?oc=5",
-   "publicado": "2026-12-09T10:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro caem após duas altas seguidas, à espera de Copom e Fed",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVzU2SXNHVE5kTFJkWjUwSVpvNXBNZ1JTVzFITkxzckVZU0l6dVVjUlZpMlZOVnRuYk1laS00ODNUQXJvR1UzcWVTOFFGTVBiODJiRWZYNUp0UEx2aUswaEJoSHJOV3lyU1lnVW10VGQ3RXZVTWJwMlEyOUwxdWtzcC1rVFRiMW5uNHhfQmdqcGnSAZYBQVVfeXFMTW45RVVweFNlRE9yZzhMRjNRWExiME95Slh2NWdoRkozUkJDd21DWldEeWNzckU1R053dnlzeVN5V1VRUGgxc2JaYnJPOFlXbjhScmdlcGcyNkhORG93X3FDSGRaQUxVUHpCTmozLUdJazFRaHczUVp2Um03dEw0bVZ1Y2d1U3NQR0trTEpnVnNoWXJYNS1R?oc=5",
-   "publicado": "2026-12-09T10:56-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
@@ -1713,20 +1631,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cosan vende fatia da Rumo por R$ 3,4 bi e ações caem; Vibra e Ultrapar sobem na Bolsa",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQTlBbm9Pb0Y1LWxkVHhJMjN6ZjF5Q2hWMkY3aWs2eHgwcU9oblI1VGI2TGJWUjNkOFc2ZG1lc0htX29RY3ZpNkEwUjJaeHhyckJmdzRkRFNtT1Q4aHE2cWlSRzM4NEdvT0JoRWsyUllUb3l6TVpUWHZLU2lydFh1M3RsUGRLamxkRlEwMkE4Sm5BbHpGMl8xN2lLWFRaLWlUaXAtVXhJWXpZXzlRQnNoeElqWkNPVkV0Rmd3ZmJHTVg3Q1U0M1RYUjgyWXNNYzA1UmYxbjFZZ2FRVmotVDBTRdIB5gFBVV95cUxOYzdOS2g1YlgyQjlqSEVJMXdZNXhyX1ZOYXlxWkNLeDdmWEFlcEFFQV9aQ2txdGRRMm0zVlREZGdPYkpVUjVET2xfWldad2RYLTNsRGR0VjVPclg0WmF5M3E3NGVtLXV5REtidnJWQks2N01vZHVEemgxU3hveFZwRDFpNm4tM1JodGNYREhlVURDSzRxcG1KMUZTTy1uamtVRlg3UURCLW1kbzAya1FnRE95MDdRX1hpdDFrSmVmTGE0SVg2bFAxX3lfalBxWWNsaEJyUXUxSDZHbmhyM042NndpN1JTZw?oc=5",
-   "publicado": "2026-12-09T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSAN3",
-    "UGPA3"
-   ]
   },
   {
    "titulo": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
@@ -1762,6 +1666,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Cosan vende 10% da Rumo à Cofco por R$ 3,4 bilhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/cosan-vende-fatia-da-rumo-a-cofco-por-r-34-bilhoes.shtml",
+   "publicado": "2026-12-09T09:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
   }
  ]
 }
