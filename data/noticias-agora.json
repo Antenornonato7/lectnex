@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T18:08-03:00",
+  "atualizado_em": "2026-12-09T18:38-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168086.0
+     168112.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.6781
+     5.6809
     ],
     [
-     "18:08",
-     5.6781
+     "18:10",
+     5.6779
+    ],
+    [
+     "18:15",
+     5.6761
+    ],
+    [
+     "18:20",
+     5.6776
+    ],
+    [
+     "18:25",
+     5.6766
     ]
    ]
   },
@@ -1466,8 +1478,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.44,
+    "ibov30": 0.45,
     "dolar30": -0.41
+   },
+   {
+    "hora": "16:44",
+    "titulo": "Para onde vai o dólar? Eleição e Fed colocam câmbio no centro das atenções",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzJvVmNOMmtxcmdEMGE3cmNEd1Z3RThfcWs5cFlkSGtPYnJ1Unh4TlYyRElNTm0wa2lZTFBzX1V2dXlUOUpqa2tHRmd2TG9uSHFVbC1MYUlLdzFubndHZ3o0aXAwTjRoV1JrNmVLbUhWbVNrSWlfbWluX2llU0pBbDVlbnlpNTJkcHp0U2dDalBlWkUtbUxVQjNWbFEwQ2tCSkkza1VvYW9YZVltUkwyUGd6Q1N6UlBpNDROM2NqR05aSDFO?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.11
    },
    {
     "hora": "16:48",
@@ -1577,7 +1603,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.14
    },
    {
     "hora": "17:56",
@@ -1591,59 +1617,26 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:57",
+    "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Agenda econômica: o que pode mexer com a Bolsa e o dólar nesta quarta-feira (9)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdG1FWEpRNFdsdENVTUhVUGcwbXlYZmtCQlE3dEdQcWljZFJSTDFKWkpXTEFhb2xnNkluUXA1UmdkUlZXczkyYUkwaGJ2R2ktM0JJQ1VjQkkwN3pXWEUtVXM2WE5LRy1zM2cwb3NOTTdyQ21hTUt3alJ2YnZvMGhWRWRPdlVyd09EMVlxMzF3eGpfZU1rUEVMRC1mSm16S2w1N0h1M3BLRmpLa2t6eUhVZDFR?oc=5",
-   "publicado": "2026-12-09T06:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Treasury yields edge lower ahead of the Federal Reserve's interest rate decision",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-09T06:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Último Copom de 2026 deve manter Selic em 13,75%; quando os juros voltarão a cair?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVm1XSkR6X2JmbHlxTnZTdGVJZWpoYVlSQUxHUVlrajlTcjExOGJzQkZXWGlxVTltMVlXT0Nxb2VKU2VpcS1aYnpXZFFhdXV1OWxoMW5Bd29qVm9pVl9FaTNUVHdFYVBpeFN4UEhEcVEzcmRSVC1GcXAxYnlEWXNobk9YTlVrX2xTX3p1NWY4TFVGYzM0QUZSb243UTUwWW9HVzhjUXA1cGRRT2VQZmNKSzdiSmU?oc=5",
-   "publicado": "2026-12-09T07:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Day Trade hoje (09): Ibovespa sob pressão em Superquarta com decisões do Fed e Copom",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaEFKZDVMNW5tNzZvWnpaRGRIdXVxemtsVnIzX05QLW5WUkczSWk3d0k0eWs0UzZOb2JONXdzVHVMMGZVT0kwYUVsRmFYeXNJeU8tNzJRVDBmTUcxRXNIZG9PV0JkWnF0TGk5eTZZMG40Zy1tUG5Lc1ViRlpFWDNQd0V4UkJiVkxr0gGOAUFVX3lxTE80TDEyR0w3LUVObmVuRjlKSl83cVN6Y2NWUHVKWXEweV9MQ1pkaEpTMTJPSHdveFBBa1AxcXk3aWc0bGtfX0d6ajBjTlEzQkZlWm1LejVZbExoSEZQY2pIZjA2ZE5MVm1fcnFONWdMdmhONVRnNFBmc05XbWlSWERoYWt4N3kwV0Z3MEtNZkE?oc=5",
-   "publicado": "2026-12-09T07:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Day Trade hoje (09): Ibovespa sob pressão em Superquarta com decisões do Fed e Copom",
    "fonte": "InfoMoney",
@@ -2449,6 +2442,18 @@
    "tickers": []
   },
   {
+   "titulo": "Para onde vai o dólar? Eleição e Fed colocam câmbio no centro das atenções",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzJvVmNOMmtxcmdEMGE3cmNEd1Z3RThfcWs5cFlkSGtPYnJ1Unh4TlYyRElNTm0wa2lZTFBzX1V2dXlUOUpqa2tHRmd2TG9uSHFVbC1MYUlLdzFubndHZ3o0aXAwTjRoV1JrNmVLbUhWbVNrSWlfbWluX2llU0pBbDVlbnlpNTJkcHp0U2dDalBlWkUtbUxVQjNWbFEwQ2tCSkkza1VvYW9YZVltUkwyUGd6Q1N6UlBpNDROM2NqR05aSDFO?oc=5",
+   "publicado": "2026-12-09T16:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
@@ -2553,6 +2558,47 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+   "publicado": "2026-12-09T17:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe após seis quedas com sinais positivos sobre pacote fiscal e fala de Warsh",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTnp5eFBWTjFVNEo3S0ZiWHdVV2dhd3ljN0hDVWlUTmcwd2lmempRS2pxbm51V1hBYkhDLXFLUk1uUS1ObUdRN3hWLUw5TmwwZ09xLXJlc0RfcVhIeF9UUUx4ek5KVm9fQVdEWDRLZk1xY1hGQmJ4RFBJa2hBYS1Ldnk1MWJQRkwwZGdWaDlrV0FxVGVKTnB3UWlyX0pFeWpsdXVzOUlzRVNoVkJLNnZOQXNvd20wZkM0SjNmclRhNG13VzMybHJyR3cwdWJRcHc0bFMwaEhsdUdSRzN0dEHSAewBQVVfeXFMUEpSX0NvT011c21pMkl0UGFnQUFrbDh3RUFEX0hlYXpPOU1OLUlYc2tyX0pZa3ZUMWdobjRXQ0pVZGotdDlGLW5PWHV6cXlubGZfN3FYQi1rbFF3bnNFOTNJX2I3U0FmME9ESGhreWhIei13SU1YQWRscGlQNEh3aU5Qckp5RExxTkR5X3ZQcDIwUnFRXzdCekxlTUZXVENGSEVNUXJ1UXVnWXA3bktUbzQ2bHF4ZW1FSk9QU0l0S2hUbjhUbVIzdUs5YndCS3p3VE9Ya2lkWDF5ZUtVTGk1bTNMWG1YaTlaRDJqOXg?oc=5",
+   "publicado": "2026-12-09T18:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa ganha fôlego com Petrobras (PETR4) e fecha em alta; dólar cai à espera de Copom",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1SdDUxV29ucHVEdzZlMm96X3lYYjhwVHBZdGtEZWx0b2xWQmJWRlRmQVZOMmw4Qk1RSGZ3ZFpZWG5mV20tM2dvQUs3R0R2dkZhdV82MmZqcDFDT0V5aERzdXRR?oc=5",
+   "publicado": "2026-12-09T18:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -2582,7 +2628,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T18:08-03:00",
+ "atualizado_em": "2026-12-09T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2593,9 +2639,64 @@
   "Folha",
   "InfoMoney",
   "Money Times",
+  "Reuters",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa ganha fôlego com Petrobras (PETR4) e fecha em alta; dólar cai à espera de Copom",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1SdDUxV29ucHVEdzZlMm96X3lYYjhwVHBZdGtEZWx0b2xWQmJWRlRmQVZOMmw4Qk1RSGZ3ZFpZWG5mV20tM2dvQUs3R0R2dkZhdV82MmZqcDFDT0V5aERzdXRR?oc=5",
+   "publicado": "2026-12-09T18:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa sobe após seis quedas com sinais positivos sobre pacote fiscal e fala de Warsh",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTnp5eFBWTjFVNEo3S0ZiWHdVV2dhd3ljN0hDVWlUTmcwd2lmempRS2pxbm51V1hBYkhDLXFLUk1uUS1ObUdRN3hWLUw5TmwwZ09xLXJlc0RfcVhIeF9UUUx4ek5KVm9fQVdEWDRLZk1xY1hGQmJ4RFBJa2hBYS1Ldnk1MWJQRkwwZGdWaDlrV0FxVGVKTnB3UWlyX0pFeWpsdXVzOUlzRVNoVkJLNnZOQXNvd20wZkM0SjNmclRhNG13VzMybHJyR3cwdWJRcHc0bFMwaEhsdUdSRzN0dEHSAewBQVVfeXFMUEpSX0NvT011c21pMkl0UGFnQUFrbDh3RUFEX0hlYXpPOU1OLUlYc2tyX0pZa3ZUMWdobjRXQ0pVZGotdDlGLW5PWHV6cXlubGZfN3FYQi1rbFF3bnNFOTNJX2I3U0FmME9ESGhreWhIei13SU1YQWRscGlQNEh3aU5Qckp5RExxTkR5X3ZQcDIwUnFRXzdCekxlTUZXVENGSEVNUXJ1UXVnWXA3bktUbzQ2bHF4ZW1FSk9QU0l0S2hUbjhUbVIzdUs5YndCS3p3VE9Ya2lkWDF5ZUtVTGk1bTNMWG1YaTlaRDJqOXg?oc=5",
+   "publicado": "2026-12-09T18:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa fecha em alta e quebra sequência de 6 quedas após Fomc e à espera do Copom",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMHZRTDJGdmlDX2JRbWNZbnp6NGtEa0dzRFdLd1VBQnNnRFBXckQzNWVsT2c4TEZGdWF3Z2ZfMDFXUDNOcEE3QTJBSVREQXltWXQwUUI4X3ZrYnphLVBmakhQU1IzZVFzQm1iSks2c0xuRFlXVG9JdjhXd09jRUQ3em5TMzdyN3I2UkZUNzVmU0VZZDhzcTVXdkp3SEJVUnpE0gGmAUFVX3lxTFAtVGxHU3NoMl9ROGxVYWJleVoyOXF2ZVhUYldZeVRUT1dvNG1kejBRcXlNRkxON0VrX0t4eEJ5bldQOXZxaUtuQmpycUNIbmVVaDBvVTYtQWdmTzdIdGVUN05UOGdTUHYzMVJEQWxwaDNUUGQwWEVwTEJDM2hkdGt3bGNzc2hlX0JmNmhMN3F3RU9wVXNxSzJlVE9KemxRV2d2cUZpX0E?oc=5",
+   "publicado": "2026-12-09T18:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+   "publicado": "2026-12-09T17:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas dos DIs fecham em baixa após Fed subir juros e antes de decisão do Copom",
    "fonte": "InfoMoney",
@@ -2625,18 +2726,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/martinwolf/2026/12/china-amplia-dominio-industrial-e-pressiona-economias-europeias.shtml",
    "publicado": "2026-12-09T17:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Rubio warns Venezuela opposition against cancelling U.S. oil deals",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html",
-   "publicado": "2026-12-09T17:26-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -2681,18 +2770,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar cai a R$ 5,68 com Fed e à espera de decisão do BC; Bolsa sobe",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU01yX19jSDVOMU5Xc2dMaUZJd3VheHhzNU96alNvRkl5WmhQZkZQSEJpZlozZENmdVB1Tl8xcTJwa0d2OU5nM1VaR0t1VFRjNjMxYWRqSjRnYXBPbUR5UG5uNHhiTzdYV01ER01RWUpiYUVSVEZDSWJOdE5YbURXOFlMNjIyczduSWd1aGIwenN4V0ZEbmxFSE9Qd045VUlhTmRSSw?oc=5",
-   "publicado": "2026-12-09T17:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar cai a R$ 5,68 na última 'Super Quarta' do ano com novas altas nos juros nos EUA no radar",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NeEpva3QtQnpaVXFDMlFsUGxtblNSWjl2ajd3U3dTdkVHbXRKV2NyVkM1QVZxdlVfNHlmTjhxMWZjWHJPejZlMXl5cnJHVlhyOVk4Rnd0bWh6RngxQ1E?oc=5",
@@ -2700,17 +2777,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fundo de investimentos da PEC do ajuste reduz transparência do Orçamento e é visto como ‘parafiscal'",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fundo-de-investimentos-da-pec-do-ajuste-reduz-transparencia-do-orcamento-e-e-visto-como-parafiscal/",
-   "publicado": "2026-12-09T16:54-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
@@ -2727,37 +2793,24 @@
    "tickers": []
   },
   {
+   "titulo": "Para onde vai o dólar? Eleição e Fed colocam câmbio no centro das atenções",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzJvVmNOMmtxcmdEMGE3cmNEd1Z3RThfcWs5cFlkSGtPYnJ1Unh4TlYyRElNTm0wa2lZTFBzX1V2dXlUOUpqa2tHRmd2TG9uSHFVbC1MYUlLdzFubndHZ3o0aXAwTjRoV1JrNmVLbUhWbVNrSWlfbWluX2llU0pBbDVlbnlpNTJkcHp0U2dDalBlWkUtbUxVQjNWbFEwQ2tCSkkza1VvYW9YZVltUkwyUGd6Q1N6UlBpNDROM2NqR05aSDFO?oc=5",
+   "publicado": "2026-12-09T16:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
    "publicado": "2026-12-09T16:41-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar se fortalece e bolsas firmam queda após decisão do Fed",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnZXeEZ2ZUR6azFybWFCbnNicWlUVklDQTdGQVlqaXc2S0M1T2VaVXpmOE9WRGtrUTVCNWxfendFMy15b09jY25Td0w2WV9Ma2pOVjBuLUlaVkhZbUZuU3l2cHN0aEphY3ZrNGtMZ0FmM29YeWxsU3ptT1AyTGFSVEhZbmJhTkJLdXotQ0RFRXFHZXctZENoN1g0dFpjdHpzX1pITGk0SUdxcGoya2JMNnIxcEYwdmFwNmfSAcgBQVVfeXFMT0VScmdPVGduV1Q0WTRxaVRDOUxKYkp0dGIwZ1lMRGZGRDQ0cnBOcl9vMHcwX2p4bVJGQ0xUV0hJN3RQNTF2dmJERmlRbUlNeVBHRDNwNVY0bzFXbEt2UGdJTk9fRFM4Q0JaSjI0YWozb0pqTkFhUmRUOUdrTHhFb0ZhQ0h3MDNURkxfVmhibE5KOTJTUFlGajFqb3J0UG80dVBscmt0ejZlR1VFbHMyMDQ4cEt1OHY3TmFWTl9nUGJGMWJ5OVBqRVY?oc=5",
-   "publicado": "2026-12-09T16:31-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa vira para queda após Fed elevar juros e projetar mais altas em 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMHZRTDJGdmlDX2JRbWNZbnp6NGtEa0dzRFdLd1VBQnNnRFBXckQzNWVsT2c4TEZGdWF3Z2ZfMDFXUDNOcEE3QTJBSVREQXltWXQwUUI4X3ZrYnphLVBmakhQU1IzZVFzQm1iSks2c0xuRFlXVG9JdjhXd09jRUQ3em5TMzdyN3I2UkZUNzVmU0VZZDhzcTVXdkp3SEJVUnpE0gGmAUFVX3lxTFAtVGxHU3NoMl9ROGxVYWJleVoyOXF2ZVhUYldZeVRUT1dvNG1kejBRcXlNRkxON0VrX0t4eEJ5bldQOXZxaUtuQmpycUNIbmVVaDBvVTYtQWdmTzdIdGVUN05UOGdTUHYzMVJEQWxwaDNUUGQwWEVwTEJDM2hkdGt3bGNzc2hlX0JmNmhMN3F3RU9wVXNxSzJlVE9KemxRV2d2cUZpX0E?oc=5",
-   "publicado": "2026-12-09T16:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
