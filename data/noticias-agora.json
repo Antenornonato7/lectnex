@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T15:38-03:00",
+  "atualizado_em": "2026-12-09T16:08-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     168724.0
+     168746.0
     ],
     [
-     "15:23",
-     168714.0
+     "15:25",
+     168618.0
+    ],
+    [
+     "15:30",
+     168337.0
+    ],
+    [
+     "15:35",
+     168061.0
+    ],
+    [
+     "15:40",
+     167939.0
+    ],
+    [
+     "15:45",
+     168124.0
+    ],
+    [
+     "15:50",
+     168037.0
+    ],
+    [
+     "15:53",
+     168151.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.6931
+     5.6934
     ],
     [
-     "15:38",
-     5.6933
+     "15:40",
+     5.6955
+    ],
+    [
+     "15:45",
+     5.6935
+    ],
+    [
+     "15:50",
+     5.6923
+    ],
+    [
+     "15:55",
+     5.689
+    ],
+    [
+     "16:00",
+     5.6991
+    ],
+    [
+     "16:05",
+     5.7054
+    ],
+    [
+     "16:08",
+     5.7014
     ]
    ]
   },
@@ -1174,34 +1222,53 @@
     ],
     "ibov30": -0.1,
     "dolar30": -0.01
+   },
+   {
+    "hora": "15:10",
+    "titulo": "Cosan levanta R$ 8,5 bi ao se desfazer de fatias na Rumo, Compass e Radar e planeja novas vendas",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/cosan-venda-fatias-rumo-compass-radar/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "CSAN3"
+    ],
+    "ibov30": -0.58,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "16:01",
+    "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:02",
+    "titulo": "Fed eleva juros nos EUA para faixa entre 4% e 4,25% e mantém atenção à inflação",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-eleva-juros-nos-eua-para-faixa-entre-4-e-425-e-mantem-atencao-a-inflacao.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Fed e Copom definem rumo da política monetária nos EUA e no Brasil nesta 'superquarta'",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-e-copom-definem-rumo-da-politica-monetaria-nos-eua-e-no-brasil-nesta-superquarta.shtml",
-   "publicado": "2026-12-09T04:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BC e Fed decidem juros em meio a pressões fiscais e inflacionárias",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUFk0Ym9CLTQ5YXI5TmNpVFE1cjZoX1dfMWRyYVVzc0tLLUNlT2FlbU96ZHlvMHp3UmRjb1VsNWRHY09GYmJqcXZoSnM5cFRzQ3NXaXdSTnZvb2gxeVEteEFCM1U5bWRKNmJDSm9ma196QVlDeGs3bjAzVEhTaFhzY1ctVVdydU9EV0RUb1ZvRUh5MWFMNkxDOVNodjdTbVFmUnN6Rk4zYU82a1BGR241NjNMalJtT2ZzVjA1NlBJX0pMbkE?oc=5",
-   "publicado": "2026-12-09T04:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
    "fonte": "Estadão",
@@ -2124,6 +2191,43 @@
    "tickers": [
     "CSNA3"
    ]
+  },
+  {
+   "titulo": "Cosan levanta R$ 8,5 bi ao se desfazer de fatias na Rumo, Compass e Radar e planeja novas vendas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/cosan-venda-fatias-rumo-compass-radar/",
+   "publicado": "2026-12-09T15:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
+  },
+  {
+   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+   "publicado": "2026-12-09T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed eleva juros nos EUA para faixa entre 4% e 4,25% e mantém atenção à inflação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-eleva-juros-nos-eua-para-faixa-entre-4-e-425-e-mantem-atencao-a-inflacao.shtml",
+   "publicado": "2026-12-09T16:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2153,7 +2257,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T15:38-03:00",
+ "atualizado_em": "2026-12-09T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2166,6 +2270,30 @@
  ],
  "noticias": [
   {
+   "titulo": "Fed eleva juros nos EUA para faixa entre 4% e 4,25% e mantém atenção à inflação",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-eleva-juros-nos-eua-para-faixa-entre-4-e-425-e-mantem-atencao-a-inflacao.shtml",
+   "publicado": "2026-12-09T16:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+   "publicado": "2026-12-09T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
@@ -2175,6 +2303,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Cosan levanta R$ 8,5 bi ao se desfazer de fatias na Rumo, Compass e Radar e planeja novas vendas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/cosan-venda-fatias-rumo-compass-radar/",
+   "publicado": "2026-12-09T15:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
   },
   {
    "titulo": "Incertezas com UE, EUA e China tornam 2027 desafiador para o agronegócio no exterior",
@@ -2272,6 +2413,19 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Fed eleva juros como o esperado; Ibovespa inverte sinal e cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T13:45-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Petrobras diz que Logum chegou a 'ponto de inflexão' após anos de prejuízo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-diz-que-logum-chegou-a-ponto-de-inflexao-apos-anos-de-prejuizo.shtml",
@@ -2283,42 +2437,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros globais mais altos tornam ajuste fiscal brasileiro mais urgente, diz economista-chefe do Citi Brasil",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/juros-globais-mais-altos-tornam-ajuste-fiscal-brasileiro-mais-urgente-diz-economista-chefe-do-citi-brasil.shtml",
-   "publicado": "2026-12-09T13:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Felipe Salto deixa cargo de economista-chefe da Warren para integrar equipe de transição na Fazenda",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/felipe-salto-deixa-cargo-economista-chefe-warren-equipe-transicao-fazenda/",
-   "publicado": "2026-12-09T12:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
