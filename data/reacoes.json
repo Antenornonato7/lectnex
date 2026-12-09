@@ -2463,8 +2463,34 @@
    "win": -0.626,
    "win_abertura": true,
    "wdo": 0.651
+  },
+  {
+   "id": "2026-12-09|16h|fomc",
+   "data": "2026-12-09",
+   "hora": "16h",
+   "tipo": "fomc",
+   "evento": "Decisão de juros do Fed (FOMC)",
+   "pais": "US",
+   "resultado": "Alta de 0,25 p.p., para 4,00% a 4,25% (12 a 0)",
+   "consenso": "Alta de 0,25 p.p.",
+   "surpresa": null,
+   "win": -0.268,
+   "wdo": 0.072
+  },
+  {
+   "id": "2026-12-09|18h30|copom",
+   "data": "2026-12-09",
+   "hora": "18h30",
+   "tipo": "copom",
+   "evento": "Decisão do Copom (última de 2026)",
+   "pais": "BR",
+   "resultado": "Manutenção em 13,75% (unânime)",
+   "consenso": "Manutenção em 13,75%",
+   "surpresa": null,
+   "win": null,
+   "wdo": 0.102
   }
  ],
- "atualizado_em": "2026-12-08T12:50:34-03:00",
+ "atualizado_em": "2026-12-09T19:50:28-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
