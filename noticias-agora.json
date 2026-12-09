@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T17:23-03:00",
+  "atualizado_em": "2026-12-09T17:25-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168241.0
+     167971.0
     ]
    ]
   },
@@ -752,11 +752,15 @@
     ],
     [
      "17:20",
-     5.6991
+     5.6984
     ],
     [
-     "17:23",
-     5.7018
+     "17:25",
+     5.6974
+    ],
+    [
+     "17:26",
+     5.6961
     ]
    ]
   },
@@ -1430,7 +1434,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.53,
+    "ibov30": 0.37,
     "dolar30": -0.41
    },
    {
@@ -1459,7 +1463,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.2
+    "dolar30": 0.19
    },
    {
     "hora": "16:54",
@@ -1472,7 +1476,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.2
+    "dolar30": 0.19
    },
    {
     "hora": "17:03",
@@ -2492,7 +2496,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T17:23-03:00",
+ "atualizado_em": "2026-12-09T17:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2505,6 +2509,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Rubio warns Venezuela opposition against cancelling U.S. oil deals",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html",
+   "publicado": "2026-12-09T17:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "The Fed comes out more hawkish — plus, we're making 2 price target hikes",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/investingclub/2026/12/09/the-fed-comes-out-more-hawkish-plus-were-making-2-price-target-hikes.html",
@@ -2513,18 +2529,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Rubio warns Venezuela opposition against cancelling U.S. oil deals",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html",
-   "publicado": "2026-12-09T17:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -2616,6 +2620,18 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fed-eleva-juros-nos-eua-para-faixa-entre-4-e-425-e-mantem-atencao-a-inflacao.shtml",
    "publicado": "2026-12-09T16:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Copom deve manter Selic em 13,75% e volta dos cortes está condicionada à questão fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNmlHcExVTWFLUUo4N3hMV2hDcW9hbkFGZmMxNnlCci1peDlFTDZZamVYRmJzdlE1c1p6Ylp2Q3BWTjVWRnVmYVlQckk1b1BvYWR1V21kOERmUE4yVmFZb3luV0ZpeURMZ1hzVTNEOXFLNGJUTWNJOXlwcHV3eV8zV1JoNFU5Tk5VNG43ald4aUdtM1A0?oc=5",
+   "publicado": "2026-12-09T15:55-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
