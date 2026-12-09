@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T18:10-03:00",
+  "atualizado_em": "2026-12-09T18:13-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -792,7 +792,11 @@
     ],
     [
      "18:10",
-     5.6803
+     5.6766
+    ],
+    [
+     "18:13",
+     5.6768
     ]
    ]
   },
@@ -1577,7 +1581,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.1
+    "dolar30": -0.16
    },
    {
     "hora": "17:56",
@@ -2582,7 +2586,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T18:10-03:00",
+ "atualizado_em": "2026-12-09T18:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2593,6 +2597,7 @@
   "Folha",
   "InfoMoney",
   "Money Times",
+  "Reuters",
   "Valor"
  ],
  "noticias": [
@@ -2673,18 +2678,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/investingclub/2026/12/09/the-fed-comes-out-more-hawkish-plus-were-making-2-price-target-hikes.html",
    "publicado": "2026-12-09T17:11-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai a R$ 5,68 com Fed e à espera de decisão do BC; Bolsa sobe",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU01yX19jSDVOMU5Xc2dMaUZJd3VheHhzNU96alNvRkl5WmhQZkZQSEJpZlozZENmdVB1Tl8xcTJwa0d2OU5nM1VaR0t1VFRjNjMxYWRqSjRnYXBPbUR5UG5uNHhiTzdYV01ER01RWUpiYUVSVEZDSWJOdE5YbURXOFlMNjIyczduSWd1aGIwenN4V0ZEbmxFSE9Qd045VUlhTmRSSw?oc=5",
-   "publicado": "2026-12-09T17:10-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2784,6 +2777,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Crypto stocks rally as Google report eases quantum computing fears, bitcoin reclaims $50,000",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+   "publicado": "2026-12-09T15:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   }
