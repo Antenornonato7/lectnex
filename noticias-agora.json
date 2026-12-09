@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:05-03:00",
+  "atualizado_em": "2026-12-09T10:08-03:00",
   "dolar": {
    "anterior": 5.7107,
    "pontos": [
@@ -59,7 +59,11 @@
     ],
     [
      "10:05",
-     5.694
+     5.691
+    ],
+    [
+     "10:08",
+     5.6873
     ]
    ]
   },
@@ -177,7 +181,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.22
+    "dolar30": -0.28
    },
    {
     "hora": "09:47",
@@ -210,6 +214,34 @@
     "titulo": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
     "fonte": "CNBC",
     "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:59",
+    "titulo": "XP revisa utilities, eleva Isa Energia (ISAE3) para compra e CPFL (CPFE3) para neutra",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQzNzUHJyTzctbHhnbEtMQ3JqMGJtdnV1QzBHUjVOSTBBeU92Qkp5S1NNWVl5bjdjay1fRWlsc0tKc2I5ZlRQT2hzUENkZlFnRld6YkV6TjFBSHJHcFl2Wm1HdWJoeWFhWk00Q19rMWlPUUxjVVJWN1d3UlVLNVVNYzNrNzZqWENCNTZia2ptN1pwMzdEcDd5QW45VERZTVhaQ2ktbGhQeU9qMWJuODkwSzNNbXRhajJDVUNr0gHAAUFVX3lxTE93TTQybEdnd0Y5WUV0Q2tITW9YMGRYSkhMVHdkZGl5RzVEeHFzZDkwR1J6Q0NCWEw2VkFVWHp1RGQzejJZeFB5VjFKZmJ5Z29nVFp6OVZ2NVNxT2tBX1l6M3hmai1VaDFfTDlfSWE3V1BlUm9fWEdCUW5Ld0dXV1V3MkcwQ0RxYnVwQWtJQ0JuTWY0RnVwcE9HTGNPRkRGdUFoU3dVb01Kak9WYlYzWTJRN3B5YW5oYVo2TktuSFhWZQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "CPFE3",
+     "ISAE3"
+    ],
+    "dolar30": null
+   },
+   {
+    "hora": "10:00",
+    "titulo": "Efeito Trabuco leva gestores a retomarem ‘Kit Brasil’ antes do Copom, aponta XP",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdm5jRDBjVmxiUjRIWW9sLVNJMHVsbnFyU29IUVRrQ29CQ1FiQUVCT0xFQ3hVUnBnNmtSbFpxTVY1dUwxTTl4Q081VWJYLWxPT1lpYVlkcmlMYVlDdTNvRE9VZ09nT2NlWjUwdUZCWE1Id0pwSVdnWlVhenRpeXN3TTRMZERKaFUyVnVSRkFwWEhvUdIBlwFBVV95cUxQbjFPdUZtb2RfSFJ0bmZGX3UxWkh1czdUMXBfd21rSXZmenR2bnM3MXFyTHQyNWJOcDZWQU52QW1OTnZEcVBqbnNvTXZtcHVBa3pieWlHSWNuZ3Q3SDJnWnpwRE5jX3dHQVlkUkdPa1E3QkFlWEkzWVRkY052bTVJOElWZ3BrN3RvdEsxNmRHNGtyYVpXaHRJ?oc=5",
     "impacto": "alto",
     "ativos": [
      "WDO",
@@ -817,6 +849,32 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "XP revisa utilities, eleva Isa Energia (ISAE3) para compra e CPFL (CPFE3) para neutra",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQzNzUHJyTzctbHhnbEtMQ3JqMGJtdnV1QzBHUjVOSTBBeU92Qkp5S1NNWVl5bjdjay1fRWlsc0tKc2I5ZlRQT2hzUENkZlFnRld6YkV6TjFBSHJHcFl2Wm1HdWJoeWFhWk00Q19rMWlPUUxjVVJWN1d3UlVLNVVNYzNrNzZqWENCNTZia2ptN1pwMzdEcDd5QW45VERZTVhaQ2ktbGhQeU9qMWJuODkwSzNNbXRhajJDVUNr0gHAAUFVX3lxTE93TTQybEdnd0Y5WUV0Q2tITW9YMGRYSkhMVHdkZGl5RzVEeHFzZDkwR1J6Q0NCWEw2VkFVWHp1RGQzejJZeFB5VjFKZmJ5Z29nVFp6OVZ2NVNxT2tBX1l6M3hmai1VaDFfTDlfSWE3V1BlUm9fWEdCUW5Ld0dXV1V3MkcwQ0RxYnVwQWtJQ0JuTWY0RnVwcE9HTGNPRkRGdUFoU3dVb01Kak9WYlYzWTJRN3B5YW5oYVo2TktuSFhWZQ?oc=5",
+   "publicado": "2026-12-09T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CPFE3",
+    "ISAE3"
+   ]
+  },
+  {
+   "titulo": "Efeito Trabuco leva gestores a retomarem ‘Kit Brasil’ antes do Copom, aponta XP",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdm5jRDBjVmxiUjRIWW9sLVNJMHVsbnFyU29IUVRrQ29CQ1FiQUVCT0xFQ3hVUnBnNmtSbFpxTVY1dUwxTTl4Q081VWJYLWxPT1lpYVlkcmlMYVlDdTNvRE9VZ09nT2NlWjUwdUZCWE1Id0pwSVdnWlVhenRpeXN3TTRMZERKaFUyVnVSRkFwWEhvUdIBlwFBVV95cUxQbjFPdUZtb2RfSFJ0bmZGX3UxWkh1czdUMXBfd21rSXZmenR2bnM3MXFyTHQyNWJOcDZWQU52QW1OTnZEcVBqbnNvTXZtcHVBa3pieWlHSWNuZ3Q3SDJnWnpwRE5jX3dHQVlkUkdPa1E3QkFlWEkzWVRkY052bTVJOElWZ3BrN3RvdEsxNmRHNGtyYVpXaHRJ?oc=5",
+   "publicado": "2026-12-09T10:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -851,7 +909,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:05-03:00",
+ "atualizado_em": "2026-12-09T10:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -875,6 +933,32 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Efeito Trabuco leva gestores a retomarem ‘Kit Brasil’ antes do Copom, aponta XP",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdm5jRDBjVmxiUjRIWW9sLVNJMHVsbnFyU29IUVRrQ29CQ1FiQUVCT0xFQ3hVUnBnNmtSbFpxTVY1dUwxTTl4Q081VWJYLWxPT1lpYVlkcmlMYVlDdTNvRE9VZ09nT2NlWjUwdUZCWE1Id0pwSVdnWlVhenRpeXN3TTRMZERKaFUyVnVSRkFwWEhvUdIBlwFBVV95cUxQbjFPdUZtb2RfSFJ0bmZGX3UxWkh1czdUMXBfd21rSXZmenR2bnM3MXFyTHQyNWJOcDZWQU52QW1OTnZEcVBqbnNvTXZtcHVBa3pieWlHSWNuZ3Q3SDJnWnpwRE5jX3dHQVlkUkdPa1E3QkFlWEkzWVRkY052bTVJOElWZ3BrN3RvdEsxNmRHNGtyYVpXaHRJ?oc=5",
+   "publicado": "2026-12-09T10:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "XP revisa utilities, eleva Isa Energia (ISAE3) para compra e CPFL (CPFE3) para neutra",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQzNzUHJyTzctbHhnbEtMQ3JqMGJtdnV1QzBHUjVOSTBBeU92Qkp5S1NNWVl5bjdjay1fRWlsc0tKc2I5ZlRQT2hzUENkZlFnRld6YkV6TjFBSHJHcFl2Wm1HdWJoeWFhWk00Q19rMWlPUUxjVVJWN1d3UlVLNVVNYzNrNzZqWENCNTZia2ptN1pwMzdEcDd5QW45VERZTVhaQ2ktbGhQeU9qMWJuODkwSzNNbXRhajJDVUNr0gHAAUFVX3lxTE93TTQybEdnd0Y5WUV0Q2tITW9YMGRYSkhMVHdkZGl5RzVEeHFzZDkwR1J6Q0NCWEw2VkFVWHp1RGQzejJZeFB5VjFKZmJ5Z29nVFp6OVZ2NVNxT2tBX1l6M3hmai1VaDFfTDlfSWE3V1BlUm9fWEdCUW5Ld0dXV1V3MkcwQ0RxYnVwQWtJQ0JuTWY0RnVwcE9HTGNPRkRGdUFoU3dVb01Kak9WYlYzWTJRN3B5YW5oYVo2TktuSFhWZQ?oc=5",
+   "publicado": "2026-12-09T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CPFE3",
+    "ISAE3"
+   ]
   },
   {
    "titulo": "Dólar abre em queda à espera de decisões de juros no Brasil e nos EUA",
@@ -972,17 +1056,6 @@
    "tickers": []
   },
   {
-   "titulo": "Stefanini cresce em dólar com IA e consultoria e prepara avanço no Oriente Médio",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOU0dDSVpqOVhoQ2pLdWZrcUQtN0pjVEJnNDAwNHl3S2NHNlZhQ05xTDVuUXFXMVFiYV9kYVdQcm1OYS1vMVhFRTRweXRtQkxob1hzN3ktQldUNUJ2Nll0RDE1VjBpWmdqcGFQZXRMSmVIVGN5aWpSMl9wR203VkZGUEMxU0ZJX1pmcGtwLUV3MTdIWFp4MnUxS3ZyZ3FkbUhlRFlfZ1RncXFLMUVPV1MtOWVvN0xIaUdsTkhn0gHAAUFVX3lxTE82U2ZWVnRyYnJaN2hlLVJ6TXhEZDVDZmx4Rkt1V0F3aW5EUFkzRG0xUGNocFpJZUw5c2hQa2xHSkRUc180RVNIempJTGtzNWtJeS1QWngtVTJxRkJtZDU4M2pyczdnREVHcFFoYnlzZmpUME1YMmpRX0EwaHlsYXJTQ09sOVVsamVWc3BRdFgzRU01V0hDM09KMC1ZUklrWnB5SWp1QVFqMkdMVnNhSkpCelZPemp0Wm5mY3ZObFU3TA?oc=5",
-   "publicado": "2026-12-09T09:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Selic alta favorece fundos de renda fixa grau de investimento",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRld5WGZxVGN5YjQ2ZGhETmRFbXpnQ1NXdXgySVZFNmNnUXU5YXVaQ1Q3Ym9tVW1VblFzOXlmN1owTUZ3YkVBdEdJZlJfNHotUVh4anNmUXRoNk5saDZkeGVTMzVLd3ZHakFGcWZNRVQ5RkJiZUJhWFFfUC1OanlEZWl5OW1HeFNJY1N6TWtkdzkxUDEzQ18zai1TaDFuTDRmZkNiZDRwSDFfTVJEU2ZRb3NVNzhDeVlaUGswSTBoNUZMaXA2LXpmdjk1aHN5X3A4SWtDMnVOeTJqejdqdHJSTnFBbFFvME3SAfYBQVVfeXFMTTJlSU42VXpjV1pOVkVyTG1kdW5TWjZNdm8tZEZTWmNPYzZBbmZLRXMwUVNKd01TU3hMR1JRckpVaVFFZ0p6cTFOYjVuSDR1Z3ZpV3ZreFRPTE93SENqSW9DWWFQeUVob1FjZy1YRGJPZDV1Tjlsek9KNWRfU1dCTHNkUjllajFxOEh4Nk1EU2M0UjRaN3VES1ZpZUY4MnlteTFhMFFsVTVIazNHQnFLUWlIVjRmT0pDUjNiVm9ocjU4c1FjVjI1M0toM0gwR1c5R1pvejl4NFppZ25RWFQ3bmFJMTRnOENYbjl6Ml9xcWxRWDdwbkVn?oc=5",
@@ -991,17 +1064,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Decepção com pacote derruba bolsa e leva dólar a R$ 5,72",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaHdzd2VrNnVzNUY0dmpsZXc0X0Ixb1ctdEo5RzVadmtXYm5UUUt1SlZubWU2MF9wVll6dkYzYVY1RXhFeTdjUTlidk5ybmN1Q3A3OTVDWjNoWmw2WFRyb0dLSkVJY1BscHBjeHpqd2ZoaFUxeUdfVGpGU0JWb2ZycjRpT1FoRG1UUC1WbVFCREJPWnN5TE1SM1lvNEJOUDhsbXVDeEYtcnVDaDRWU0FSc3d30gHAAUFVX3lxTE1fTU5BVTF0QklYX1cyYkJWRFFRT1VWOFVmcTRITThhOEVXVUFIaXZrdW5rbXJFMWxJbWlISE4yVVZISzRtejZfZWdwaU1xTlloRFRiNjJOb3RJalB5dmpmZnoxMEhXU0h1S3dvX3lfd0NCYURMOTFNWHQ5eF9zdmNKY0JidmZOa1p3dUsxMV91eDN2WkpNVWF6SHNnd2lQbjU5SVJxdXhoVC1PcGNtbld5NU9adUdPQ0lwbHJMdXNxdw?oc=5",
-   "publicado": "2026-12-09T08:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
