@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:08-03:00",
+  "atualizado_em": "2026-12-09T13:38-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     169093.0
+     169006.0
     ],
     [
-     "12:53",
+     "12:55",
+     168976.0
+    ],
+    [
+     "13:00",
+     168880.0
+    ],
+    [
+     "13:05",
+     168803.0
+    ],
+    [
+     "13:10",
+     168868.0
+    ],
+    [
+     "13:15",
+     168883.0
+    ],
+    [
+     "13:20",
      169060.0
+    ],
+    [
+     "13:23",
+     169053.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.6796
+     5.6801
     ],
     [
-     "13:08",
-     5.6811
+     "13:10",
+     5.686
+    ],
+    [
+     "13:15",
+     5.6895
+    ],
+    [
+     "13:20",
+     5.6833
+    ],
+    [
+     "13:25",
+     5.687
+    ],
+    [
+     "13:30",
+     5.6833
+    ],
+    [
+     "13:35",
+     5.6875
+    ],
+    [
+     "13:38",
+     5.6866
     ]
    ]
   },
@@ -754,6 +802,21 @@
     "dolar30": -0.23
    },
    {
+    "hora": "11:48",
+    "titulo": "Dow Jones hoje recua antes da última decisão do Fed do ano; mercado mira futuro dos juros",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ29CNUpaaVprbW9zQ1I3N05DTjhORDJfZXRRVVo0Z2xjenlwRnN1THN4VU1iQTJILThTUFJiQU12OGp0a254c1VaVXNfZm40ZWM0MklzMGUwb01DOHJva2tJYkhNSUR2U2dqTVFRVFNrZUNCSW1hV2hqM25BRmtibzV0MVd4RnpralpENGl4SFE3VmRtb3lwbm5xYlZGcDJsclBrODV6Rl85TzNlMjkzSW1LQTZsVHFyLWRzaGFVd21IaFJzbUHSAcsBQVVfeXFMTlVyZ2xVaF9hZGx0bkpBM0IzUXlVMy1fV01WX3VKd296aGU3OWVjaVFRR2FwRnNvVGRWM3dHVFJrVDdzX3BiNmU2bUVYLXJsUjROQ0loU1hfZTNXYi1IUGdpRlNqcHRISFE4SUFjLW9UdDZzWk9vQlJCQndzVkRocFBNUlFWMElRVklfQlZ6MGJTd25kSWN1MzhLME5PVk55TG9xSkZtbVVmNDVRMkdSZWpma2ZTQmZaZ0lJQkUxOGNhbjV6M2RTSW15a1U?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.11,
+    "dolar30": 0.01
+   },
+   {
     "hora": "11:49",
     "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
     "fonte": "CNN Brasil",
@@ -768,6 +831,19 @@
     "dolar30": 0.01
    },
    {
+    "hora": "12:17",
+    "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.13,
+    "dolar30": -0.05
+   },
+   {
     "hora": "12:36",
     "titulo": "Dólar a R$ 5,70: o que fazer se você vai para o exterior no fim do ano",
     "fonte": "InfoMoney",
@@ -777,7 +853,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.07,
     "dolar30": 0.01
    },
    {
@@ -791,8 +867,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.03,
+    "dolar30": 0.16
    },
    {
     "hora": "13:00",
@@ -805,7 +881,23 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.2
+   },
+   {
+    "hora": "13:07",
+    "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tLWQ0OWFiTDRjU0FpenBaeHRCanB3Xy1iRHlYWmR1bkctTk41RnFGdzZwcGoyWDJSMkNvU2ZHdFdPXzJ3VVJFZDJja2xrbV91YlMzUzZVOUw2QlRTUkNwOVQyQU9YVzZXX0s2ZXp0bUZjRFFtV0NkWtIBfkFVX3lxTE80Q1FOYUt5SnIwa3dxTE5LX1FVcXMzbkUzZlBlVmZTSXY5cS1sSkd5YURsYmZudnhrbzJEXzVyVWhFN0dOV3FlS1lZUlhSTG5QWE9xUkFXRmVsekc3dnRRanR5T1BIRlNMZEtBSVpTajdXWUdhcDloZkQ4MWtDZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.13
    }
   ]
  },
@@ -1602,6 +1694,19 @@
    "tickers": []
   },
   {
+   "titulo": "Dow Jones hoje recua antes da última decisão do Fed do ano; mercado mira futuro dos juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ29CNUpaaVprbW9zQ1I3N05DTjhORDJfZXRRVVo0Z2xjenlwRnN1THN4VU1iQTJILThTUFJiQU12OGp0a254c1VaVXNfZm40ZWM0MklzMGUwb01DOHJva2tJYkhNSUR2U2dqTVFRVFNrZUNCSW1hV2hqM25BRmtibzV0MVd4RnpralpENGl4SFE3VmRtb3lwbm5xYlZGcDJsclBrODV6Rl85TzNlMjkzSW1LQTZsVHFyLWRzaGFVd21IaFJzbUHSAcsBQVVfeXFMTlVyZ2xVaF9hZGx0bkpBM0IzUXlVMy1fV01WX3VKd296aGU3OWVjaVFRR2FwRnNvVGRWM3dHVFJrVDdzX3BiNmU2bUVYLXJsUjROQ0loU1hfZTNXYi1IUGdpRlNqcHRISFE4SUFjLW9UdDZzWk9vQlJCQndzVkRocFBNUlFWMElRVklfQlZ6MGJTd25kSWN1MzhLME5PVk55TG9xSkZtbVVmNDVRMkdSZWpma2ZTQmZaZ0lJQkUxOGNhbjV6M2RTSW15a1U?oc=5",
+   "publicado": "2026-12-09T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
@@ -1610,6 +1715,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+   "publicado": "2026-12-09T12:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1646,6 +1762,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tLWQ0OWFiTDRjU0FpenBaeHRCanB3Xy1iRHlYWmR1bkctTk41RnFGdzZwcGoyWDJSMkNvU2ZHdFdPXzJ3VVJFZDJja2xrbV91YlMzUzZVOUw2QlRTUkNwOVQyQU9YVzZXX0s2ZXp0bUZjRFFtV0NkWtIBfkFVX3lxTE80Q1FOYUt5SnIwa3dxTE5LX1FVcXMzbkUzZlBlVmZTSXY5cS1sSkd5YURsYmZudnhrbzJEXzVyVWhFN0dOV3FlS1lZUlhSTG5QWE9xUkFXRmVsekc3dnRRanR5T1BIRlNMZEtBSVpTajdXWUdhcDloZkQ4MWtDZw?oc=5",
+   "publicado": "2026-12-09T13:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
   }
  ],
  "enviadas": [
@@ -1675,7 +1805,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:08-03:00",
+ "atualizado_em": "2026-12-09T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1689,6 +1819,33 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
+   "publicado": "2026-12-09T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar a R$ 6,20 em 2027? O que R$ 1,2 bi em opções na B3 revelam sobre o câmbio",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tLWQ0OWFiTDRjU0FpenBaeHRCanB3Xy1iRHlYWmR1bkctTk41RnFGdzZwcGoyWDJSMkNvU2ZHdFdPXzJ3VVJFZDJja2xrbV91YlMzUzZVOUw2QlRTUkNwOVQyQU9YVzZXX0s2ZXp0bUZjRFFtV0NkWtIBfkFVX3lxTE80Q1FOYUt5SnIwa3dxTE5LX1FVcXMzbkUzZlBlVmZTSXY5cS1sSkd5YURsYmZudnhrbzJEXzVyVWhFN0dOV3FlS1lZUlhSTG5QWE9xUkFXRmVsekc3dnRRanR5T1BIRlNMZEtBSVpTajdXWUdhcDloZkQ4MWtDZw?oc=5",
+   "publicado": "2026-12-09T13:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
   {
    "titulo": "Juros globais mais altos tornam ajuste fiscal brasileiro mais urgente, diz economista-chefe do Citi Brasil",
    "fonte": "Folha",
@@ -1759,17 +1916,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos com confirmação de Salto na Fazenda",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T12:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
@@ -1812,32 +1958,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Cosan vende fatia da Rumo por R$ 3,4 bi e ações caem; Vibra e Ultrapar sobem na Bolsa",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNcXVsSnZlVGdZanNfVk0zSGdScDdQdlZWTWZ3T084Vkt0Vi1USXBYS2RBQW95X05NeVBCc2tpR25uTElvSm10eHRrZzNYWHVudVBHRVY3djF2eW1YdS1kb2pWdllvN2hoM1h5UjItYVpoOWFBNnNkeVc1cWJ4S0FFY3FQTEZZRVZYdmlqNEZJRDJCQXYxQ1BrZG55RkhXRFpSZWliUV9JNU1Sd1luamhieTJRRkdhUGM4bDlZdHhiYzdQRWRQYzZqQ1daUzNPVG9wemQtUngyZVVDbXlXa1Bv0gHmAUFVX3lxTE5jN05LaDViWDJCOWpIRUkxd1k1eHJfVk5heXFaQ0t4N2ZYQWVwQUVBX1pDa3F0ZFEybTNWVERkZ09iSlVSNURPbF9aV1p3ZFgtM2xEZHRWNU9yWDRaYXkzcTc0ZW0tdXlES2J2clZCSzY3TW9kdUR6aDFTeG94VnBEMWk2bi0zUmh0Y1hESGVVRENLNHFwbUoxRlNPLW5qa1VGWDdRREItbWRvMDJrUWdET3kwN1FfWGl0MWtKZWZMYTRJWDZsUDFfeV9qUHFZY2xoQnJRdTFINkduaHIzTjY2d2k3UlNn?oc=5",
-   "publicado": "2026-12-09T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSAN3",
-    "UGPA3"
-   ]
-  },
-  {
-   "titulo": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-   "publicado": "2026-12-09T10:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
