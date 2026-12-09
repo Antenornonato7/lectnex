@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:53-03:00",
+  "atualizado_em": "2026-12-09T16:55-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -323,11 +323,15 @@
     ],
     [
      "16:35",
-     167283.0
+     167822.0
     ],
     [
-     "16:38",
-     167559.0
+     "16:40",
+     167778.0
+    ],
+    [
+     "16:41",
+     167733.0
     ]
    ]
   },
@@ -715,8 +719,12 @@
      5.6876
     ],
     [
-     "16:53",
-     5.6846
+     "16:55",
+     5.6806
+    ],
+    [
+     "16:56",
+     5.6809
     ]
    ]
   },
@@ -1377,23 +1385,25 @@
     ],
     "tickers": [],
     "ibov30": null,
+    "dolar30": -0.39
+   },
+   {
+    "hora": "16:48",
+    "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Fed deve elevar juros nos EUA sob pressão da inflação, limitando corte da Selic",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQkEtc3d0QXg2SWRzM01ndjJ1UE1iMm9CSFRldWszR0REdExiT2JKWkpkc3dWbGw4RElzWHFYMWJjTzh3MG54Q3Q3aGVwVWVQUVRMcmZhWXFUMWtvcnZfZFlLemdIUWxIZXIxUlVfRUp0WjY4RVhfdDZmQng1cEltTmFVZnRVMHRnX1hvTzJKY1E3RWFfUjhkdGdEQTR2TVpQSHd6cjN30gGrAUFVX3lxTE5pNmR2S0NETDZvZVVxZ0tUdFhUVmdhVHFVekpYZ2xucFpHVVJmS3JkUnVwaXNwaHo0ZnMxeTBYMmtlX1lRM3JpN01Fa05qbTR1SzZuNk9ORldIWjBybU1fWXgxNlVwRnJ4WGViZ2xwQm5JYU1Ja2JSYTU4eHJ6UnptUHBYc1ZJZGR1QU9WNlFHX3NKTEF2UjFIMExHUWFna3dVU1pqdWgzSUUzbw?oc=5",
-   "publicado": "2026-12-09T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Última “Super Quarta” de 2026: como decisões de Fed e Copom podem afetar o mercado",
    "fonte": "InfoMoney",
@@ -2342,6 +2352,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+   "publicado": "2026-12-09T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2371,7 +2393,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:53-03:00",
+ "atualizado_em": "2026-12-09T16:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2384,6 +2406,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Fed sobe juros nos EUA e endurece o tom do discurso para 2027. O que muda para o Copom?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWkpkblVCOEpNaEwzeGN1NThoV04wYWU3Z29tQXpoRE1lbE5oR0lJTXI5cjRjMmlxSkhUbDFGMUZ2MDhiQjJrT0h5dkY1ZzZSMWlNcy1aUm91RlNnZlE1Nk55eFVnQmdqUk9GZC1TTnNNTy04QlpUTGUzZWVnZDFoSlM0Snp0SDY4Uks5VVhZV2h6RDMzd0ZNNUxpY19rT1JLNFowU1BsclpOZVQyMG5Qd2JXeTE3OUxyNk5oUWpOMXFaR3Q4d3lGcGh2cmNVUG1kclBzZmpIU1R0MXdC0gHiAUFVX3lxTE9xRkNzb1Y1X21COXdJUE0wNkhaNDU1cW9xSnFra1VaZW9RcU41Nk5WVlM3c2pVOTlBd1pZVDdHeS1DWG1YM01kNG5tVVpVZXNZUkUwU1BMY1N4S2ZoS0FEVlhEYWZVUVhDVmx6YWx6WXhHaEpWVE80d1hENmF1TzVIUUNaTGFIcXYyTVNiQk0weHdNNDRpalBtWmtsRjBLUGZVMXh4SWU1RDZ4TXN4VHVQN0tGNDRtbmpXeTlmR01WM3dDVDBDbTd4MXZESWxTU2tySlNsdzNsbVBxUDRKZWNfM3c?oc=5",
+   "publicado": "2026-12-09T16:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rubio warns Venezuela opposition against cancelling U.S. oil deals",
    "fonte": "CNBC",
