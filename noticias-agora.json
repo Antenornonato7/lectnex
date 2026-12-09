@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T16:13-03:00",
+  "atualizado_em": "2026-12-09T16:15-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -291,11 +291,15 @@
     ],
     [
      "15:55",
-     168031.0
+     168042.0
     ],
     [
-     "15:58",
-     167941.0
+     "16:00",
+     167725.0
+    ],
+    [
+     "16:01",
+     167687.0
     ]
    ]
   },
@@ -648,11 +652,15 @@
     ],
     [
      "16:10",
-     5.7079
+     5.7106
     ],
     [
-     "16:13",
-     5.7097
+     "16:15",
+     5.7094
+    ],
+    [
+     "16:16",
+     5.7091
     ]
    ]
   },
@@ -1189,6 +1197,19 @@
     "dolar30": -0.04
    },
    {
+    "hora": "14:03",
+    "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.01,
+    "dolar30": -0.0
+   },
+   {
     "hora": "14:05",
     "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
     "fonte": "Money Times",
@@ -1291,17 +1312,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa encara a última Super Quarta de 2026 após seis quedas seguidas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0NrUUZWaFRGbzBsZ09WdUFjVzdNeXotVEk4U01tMXdZWExsNnQ3TksweWxHQW9GdGxrVGh3ZDVsdHcwZFlRQTUxZE02V1ZmZkU4UVZsZ3JOS1A1VTZRX25hRnJXWHMtam81bFFhWk1xbVFVdkxKUTNxWGc2UjlFaWlNZ3FycVpacWNCZ1NoSlhRZHRFNFdzdHVKa2hkb2tMWTRYVXo4VTl1dnVXcDdZcVlQQm9RdzVidDZzcExmbnFINWQxX3ozVk13ZGpqckVpM2duMg?oc=5",
-   "publicado": "2026-12-09T04:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Copom vai fazer preço? O que fazer com renda fixa, Bolsa e dólar após pacote fiscal",
    "fonte": "InfoMoney",
@@ -2167,6 +2177,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa interrompe sequência de seis quedas e sobe na última Super Quarta do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcms4RDBfekc2U1RTT3R6cHJuT2xUbU9hdHQ2MTliUEJZN0gxRldqMmY4eU9vY1RtVHU4TGhoUV95eWhIeW4xUXZCbWtTY0lsWENyMGdyUU9kbC0yY3YwclROVkFpRFpNY2tBdDdFMGwtbGxTLUFuQkwzS19VSlZCWUZjZWFjTG9OeFY4RnpNVG01dWc3QmpZUHhaT3M4SWdVaGlRb3JrMnBPRFRSTWNyVGw4WTE4M3BjcWtueTV2Njl6RHFTYThlcEJB0gHPAUFVX3lxTFBfODJnZ2tfeWp4SlRveFRRSl9RNzN3YllFNWIxd2E5eFZRYlkyeXZ4UUFyM045dS1fNVp0dTlwUGZNNGxmWFcyYmk3NzdWc3g5bEJZZ0JfZV9qeGdsblVGX3RKd190MTQ4b0VUb2tlOFN4Wm0zNXZ6MnVqUlNMNmNkT3ZWaUVhSzhYSl9vcmVLVDhtaVVrNndDOGFBaVY1ZWl3X3piOUtQNXdXS01vV1lRc0E1Q19ucDVmR2VwWWxNRUdZOW5KamFWSnJnT2JUaw?oc=5",
+   "publicado": "2026-12-09T14:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Vibra (VBBR3) sobe até 5% e ganha otimismo de bancos após Investidor Day; é hora de comprar?",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWnpYWHZ3RGx2RVE5N1NQcENzakt5dUJqTmJ0bW56R3FQam14TmNldm1sN3lWakczRVRwS2MxSzFPeGVKekcwNV9WemdKRHhvbW1GSFh6ZTh4SDU1dVNGT2lLNUU5bzdQVUpBWmU3aUtMQmVpTkRvQ0VRd3dvc0xGVm9PWmYtc0JYMFZxcmtGYzlwcHU2MGpJaC03MGxPMkc4RVFlM0JVM19BVmxKczBwNXAyZF94YXNFM2JrWlp1a0c?oc=5",
@@ -2280,7 +2301,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T16:13-03:00",
+ "atualizado_em": "2026-12-09T16:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
