@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T18:23-03:00",
+  "atualizado_em": "2026-12-09T18:25-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168076.0
+     168112.0
     ]
    ]
   },
@@ -803,8 +803,8 @@
      5.6776
     ],
     [
-     "18:23",
-     5.6781
+     "18:25",
+     5.6774
     ]
    ]
   },
@@ -1478,7 +1478,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.43,
+    "ibov30": 0.45,
     "dolar30": -0.41
    },
    {
@@ -1617,23 +1617,26 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.0
+    "dolar30": -0.01
+   },
+   {
+    "hora": "17:57",
+    "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.01
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Treasury yields edge lower ahead of the Federal Reserve's interest rate decision",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-09T06:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Último Copom de 2026 deve manter Selic em 13,75%; quando os juros voltarão a cair?",
    "fonte": "Money Times",
@@ -2580,6 +2583,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+   "publicado": "2026-12-09T17:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2609,7 +2625,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T18:23-03:00",
+ "atualizado_em": "2026-12-09T18:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2624,6 +2640,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+   "publicado": "2026-12-09T17:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas dos DIs fecham em baixa após Fed subir juros e antes de decisão do Copom",
    "fonte": "InfoMoney",
