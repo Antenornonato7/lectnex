@@ -111,7 +111,7 @@
     "di": "volatil",
     "win": "volatil"
    },
-   "nota": "Depois do payroll negativo de novembro (−6 mil), o CME FedWatch mostrava 94,6% de chance de alta de 0,25 p.p. (para 4,00%–4,25%) e 5,4% de alta de 0,50 p.p. Entrevista do presidente do Fed às 16h30; projeções (dot plot) saem junto. Broadcom e Adobe divulgam balanço depois do fechamento.",
+   "nota": "O CME FedWatch mostra cerca de 95% de chance de alta de 0,25 p.p. (para 4,00%–4,25%). Projeções (dot plot) saem junto e a entrevista de Kevin Warsh é às 16h30. Broadcom e Adobe divulgam balanço depois do fechamento.",
    "tipo": "fomc"
   },
   {
@@ -129,6 +129,20 @@
    "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75%; o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, e a manutenção é o consenso.",
    "tipo": "copom",
    "consenso": "Manutenção em 13,75%"
+  },
+  {
+   "data": "2026-12-10",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "Volume de serviços — PMS (out, IBGE)",
+   "importancia": 2,
+   "consenso": "0,0% no mês",
+   "impacto": {
+    "di": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Previsão citada pelo InfoMoney. Serviços pesam na leitura de inflação de serviços acompanhada pelo Copom.",
+   "tipo": "servicos-brasil"
   },
   {
    "data": "2026-12-10",
@@ -172,8 +186,23 @@
     "wdo": "volatil",
     "win": "volatil"
    },
-   "nota": "Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
-   "tipo": "ipca"
+   "nota": "Previsão citada pelo InfoMoney. Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
+   "tipo": "ipca",
+   "consenso": "+0,37% no mês"
+  },
+  {
+   "data": "2026-12-11",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "IBC-Br — prévia do PIB do BC (out)",
+   "importancia": 2,
+   "consenso": "+0,5% no mês",
+   "impacto": {
+    "di": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
+   "tipo": "ibc-br"
   },
   {
    "data": "2026-12-11",

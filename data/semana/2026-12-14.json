@@ -2,6 +2,18 @@
  "semana": "2026-12-14",
  "eventos": [
   {
+   "data": "2026-12-14",
+   "hora": "23h",
+   "pais": "CN",
+   "evento": "Produção industrial e vendas no varejo da China (nov)",
+   "importancia": 2,
+   "impacto": {
+    "win": "volatil"
+   },
+   "nota": "Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
+   "tipo": "atividade-china"
+  },
+  {
    "data": "2026-12-15",
    "hora": "10h30",
    "pais": "US",
@@ -14,6 +26,32 @@
    },
    "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros esperada do Fed.",
    "tipo": "ppi-eua"
+  },
+  {
+   "data": "2026-12-16",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Vendas no varejo dos EUA (nov)",
+   "importancia": 2,
+   "anterior": "+0,2% no mês",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Consumo americano forte tende a sustentar juros altos nos EUA e o dólar global.",
+   "tipo": "varejo-eua"
+  },
+  {
+   "data": "2026-12-16",
+   "hora": "dia todo",
+   "pais": "BR",
+   "evento": "Vencimento do mini índice (WIN) e opções sobre Ibovespa",
+   "importancia": 2,
+   "impacto": {
+    "win": "volatil"
+   },
+   "nota": "Quarta-feira mais próxima do dia 15 dos meses pares; a rolagem para o contrato de fevereiro concentra volume nos dias anteriores.",
+   "tipo": "vencimento-win"
   }
  ]
 }
