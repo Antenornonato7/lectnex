@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T10:38-03:00",
+  "atualizado_em": "2026-12-09T10:40-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -23,11 +23,11 @@
     ],
     [
      "10:20",
-     167992.0
+     167997.0
     ],
     [
-     "10:23",
-     167897.0
+     "10:25",
+     168020.0
     ]
    ]
   },
@@ -112,11 +112,11 @@
     ],
     [
      "10:35",
-     5.6915
+     5.6908
     ],
     [
-     "10:38",
-     5.6925
+     "10:40",
+     5.692
     ]
    ]
   },
@@ -233,6 +233,20 @@
     "dolar30": -0.14
    },
    {
+    "hora": "09:25",
+    "titulo": "Dólar opera em queda com mercado à espera das reuniões de Fed e Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtT9IB1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtTw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.14
+   },
+   {
     "hora": "09:40",
     "titulo": "Dólar oscila com mercado à espera por decisões de juros no Brasil e EUA",
     "fonte": "CNN Brasil",
@@ -314,7 +328,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.13,
     "dolar30": -0.11
    },
    {
@@ -884,6 +898,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar opera em queda com mercado à espera das reuniões de Fed e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtT9IB1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtTw?oc=5",
+   "publicado": "2026-12-09T09:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar oscila com mercado à espera por decisões de juros no Brasil e EUA",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU01yX19jSDVOMU5Xc2dMaUZJd3VheHhzNU96alNvRkl5WmhQZkZQSEJpZlozZENmdVB1Tl8xcTJwa0d2OU5nM1VaR0t1VFRjNjMxYWRqSjRnYXBPbUR5UG5uNHhiTzdYV01ER01RWUpiYUVSVEZDSWJOdE5YbURXOFlMNjIyczduSWd1aGIwenN4V0ZEbmxFSE9Qd045VUlhTmRSSw?oc=5",
@@ -995,7 +1021,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T10:38-03:00",
+ "atualizado_em": "2026-12-09T10:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1135,7 +1161,7 @@
   {
    "titulo": "Dólar opera em queda com mercado à espera das reuniões de Fed e Copom",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeUI5Zk5nTEpFZGZuMjZNSldBTkFYYmJ2TVltNVNlSzhudURQN2k5aTd4YjJOa0Fac21rejEtY2ZXMUF0VkpUQmViaERISjEyVl9JaUdSaWFfd3I3MTRYS1dEay1kTmRadEhkVkRRdF9kUjFzejN2NVVFNTdsXzk4MUtzTVN1d0FrOVQ5NE9XWHA2VG0tRHNnR3JlOHpCZGdrM096Sms4U0s4TkN4d0NoY2F3S3hyVEEza0tBc3NZUkREOGxlY3fSAdQBQVVfeXFMTm0zcTJJYzlHWmNaT3VscGZVTWxRUEZCd1VSaTdJdk5xcVhULUZ1S2lxMGJqYzU1dWxWRWctTmowZ3JzZ2JfdFZLZTBqLU00QXVETW9OSk1xUWRLekJSRERaTlFNWXQ3VlpXWU8xZVlrOGR1bFVSSnRLWVk4RzdjTTVabzN1bXNlb0VtTkppSXVLV202TlplekRnWE1zX00xR2J4VWhMaUVfaTZyQnY5bTV3bk9jd3l5N0trbFJKNkRZNEh3dmZ4QjhQZXpoMFMwZXBVLU8?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtT9IB1AFBVV95cUxObTNxMkljOUdaY1pPdWxwZlVNbFFQRkJ3VVJpN0l2TnFxWFQtRnVLaXEwYmpjNTV1bFZFZy1OajBncnNnYl90VktlMGotTTRBdURNb05KTXFRZEt6QlJERFpOUU1ZdDdWWldZTzFlWWs4ZHVsVVJKdEtZWThHN2NNNVpvM3Vtc2VvRW1OSmlJdUtXbTZOWmV6RGdYTXNfTTFHYnhVaExpRV9pNnJCdjltNXduT2N3eXk3S2tsUko2RFk0SHd2ZnhCOFBlemgwUzBlcFUtTw?oc=5",
    "publicado": "2026-12-09T09:25-03:00",
    "impacto": "alto",
    "ativos": [
