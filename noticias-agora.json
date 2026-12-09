@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-09",
-  "atualizado_em": "2026-12-09T13:30-03:00",
+  "atualizado_em": "2026-12-09T13:33-03:00",
   "ibov": {
    "anterior": 167726.17,
    "pontos": [
@@ -163,7 +163,11 @@
     ],
     [
      "13:15",
-     168864.0
+     168915.0
+    ],
+    [
+     "13:18",
+     168883.0
     ]
    ]
   },
@@ -388,6 +392,10 @@
     ],
     [
      "13:30",
+     5.6875
+    ],
+    [
+     "13:33",
      5.6863
     ]
    ]
@@ -786,6 +794,21 @@
     "dolar30": -0.23
    },
    {
+    "hora": "11:48",
+    "titulo": "Dow Jones hoje recua antes da última decisão do Fed do ano; mercado mira futuro dos juros",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ29CNUpaaVprbW9zQ1I3N05DTjhORDJfZXRRVVo0Z2xjenlwRnN1THN4VU1iQTJILThTUFJiQU12OGp0a254c1VaVXNfZm40ZWM0MklzMGUwb01DOHJva2tJYkhNSUR2U2dqTVFRVFNrZUNCSW1hV2hqM25BRmtibzV0MVd4RnpralpENGl4SFE3VmRtb3lwbm5xYlZGcDJsclBrODV6Rl85TzNlMjkzSW1LQTZsVHFyLWRzaGFVd21IaFJzbUHSAcsBQVVfeXFMTlVyZ2xVaF9hZGx0bkpBM0IzUXlVMy1fV01WX3VKd296aGU3OWVjaVFRR2FwRnNvVGRWM3dHVFJrVDdzX3BiNmU2bUVYLXJsUjROQ0loU1hfZTNXYi1IUGdpRlNqcHRISFE4SUFjLW9UdDZzWk9vQlJCQndzVkRocFBNUlFWMElRVklfQlZ6MGJTd25kSWN1MzhLME5PVk55TG9xSkZtbVVmNDVRMkdSZWpma2ZTQmZaZ0lJQkUxOGNhbjV6M2RTSW15a1U?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.11,
+    "dolar30": 0.01
+   },
+   {
     "hora": "11:49",
     "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
     "fonte": "CNN Brasil",
@@ -798,6 +821,19 @@
     "tickers": [],
     "ibov30": 0.11,
     "dolar30": 0.01
+   },
+   {
+    "hora": "12:17",
+    "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.13,
+    "dolar30": -0.05
    },
    {
     "hora": "12:36",
@@ -853,7 +889,7 @@
      "B3SA3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.11
    }
   ]
  },
@@ -1650,6 +1686,19 @@
    "tickers": []
   },
   {
+   "titulo": "Dow Jones hoje recua antes da última decisão do Fed do ano; mercado mira futuro dos juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ29CNUpaaVprbW9zQ1I3N05DTjhORDJfZXRRVVo0Z2xjenlwRnN1THN4VU1iQTJILThTUFJiQU12OGp0a254c1VaVXNfZm40ZWM0MklzMGUwb01DOHJva2tJYkhNSUR2U2dqTVFRVFNrZUNCSW1hV2hqM25BRmtibzV0MVd4RnpralpENGl4SFE3VmRtb3lwbm5xYlZGcDJsclBrODV6Rl85TzNlMjkzSW1LQTZsVHFyLWRzaGFVd21IaFJzbUHSAcsBQVVfeXFMTlVyZ2xVaF9hZGx0bkpBM0IzUXlVMy1fV01WX3VKd296aGU3OWVjaVFRR2FwRnNvVGRWM3dHVFJrVDdzX3BiNmU2bUVYLXJsUjROQ0loU1hfZTNXYi1IUGdpRlNqcHRISFE4SUFjLW9UdDZzWk9vQlJCQndzVkRocFBNUlFWMElRVklfQlZ6MGJTd25kSWN1MzhLME5PVk55TG9xSkZtbVVmNDVRMkdSZWpma2ZTQmZaZ0lJQkUxOGNhbjV6M2RTSW15a1U?oc=5",
+   "publicado": "2026-12-09T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Juros futuros recuam com dólar e Treasuries à espera de Fed e Copom",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb0dWQnRvOGR5b1ZVRzJ2TTdkUkVtWjVwUlU4ZzZKcm4yMUZXdGRXMkJ1NDFzZ1NVbjdCTDU1ajJELUZrV1E1d1dacVFTdkw4UDVHajQ3eGlMd09LOEt5bzZFbS1kdV9taHlNTjhtOUFNNTNHY2NTRDY2Mkd4RlV4THRqV1RRa1BMVmc?oc=5",
@@ -1658,6 +1707,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+   "publicado": "2026-12-09T12:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1737,7 +1797,7 @@
    "em": "2026-12-09T11:58:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-09T13:30-03:00",
+ "atualizado_em": "2026-12-09T13:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1755,7 +1815,7 @@
    "titulo": "Tempo real: Ibovespa acelera ganhos e encosta nos 170 mil pontos à espera de Fed e Copom; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwcDFlTDRWMUowbkFEUHlSdUo4UWtydGo3TWJGNl9ENFhRT0hYYlpSZnNkZlVGbzM2dTFMcHpXc0xQa3hIcjZjenl0Wm5PeGU5dWRESjMzaTl5ME5IVU1KSXpXY3B6aWlYbS1kY21pRXZfVFNOZGVscw?oc=5",
-   "publicado": "2026-12-09T13:18-03:00",
+   "publicado": "2026-12-09T13:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1837,6 +1897,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa na semana tomba mais de 3,5%; veja as ações que se destacaram",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeXRlbXoyNnBOaEI5bS1OMllOMUxYYnhVYlpIS3ZwWm1waW5xTlZwcFY0aXJsd1k5VVJCWm16ZXJLa0ZYR0lZcERKeFh2MWhqZmNlZGdEZF8wbGtxOVdrRTNNbHpTYUN6U2NtVVlncmxPMjJlVG1xSmxOR1h5ODBVc2dSdDhNbkxNUDdTN0djaVFITlBSMTdQM3dUclFvMk5RcTFSdnpEajg3cWdLa0VFakdmVWtBZmMteno5TlJMM19wNHd6blZ1RFRTV011WFU?oc=5",
+   "publicado": "2026-12-09T12:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar hoje cai abaixo de R$ 5,70 antes de decisões de juros no Brasil e nos EUA",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUlqSHh2SzdqWlZjSHB0cW5lejdqUTBNZmo3RTMxUU95UGlzZ3NCbGQ4Yk5neDhTWWtFa1AxVFFnOUxNbnVUcEtoWUw3N3lCVW9RS0VFVEdNNG9GVGdTYkNxSl9wYUoxQVZSWWdNQmk1STVDaFl4WFFBNVU4OHozcVdhZzRQRUQ0YXZoZUIza3RnVDdWX3lFTjBXTknSAaIBQVVfeXFMTXdlNURndnloTjRUWUN4ZnpqSFY3dk5fRTNqSk5oODBjaWlJMy1jaXNNMzhfbW9Hc1AtLWFYTjhKOXpqQVZkQlZJLUhEZ2dLSFZNWnE3bjlxREluQ2lGY3pfTS1lSmJfbFVzSG43YVNzdHdGVFZKQ2VFT3lFZmUwOHJEZHQ5dzhHNDYtd0E4UmtGVFIzNzl1a3JTNVo0MDFsdXlB?oc=5",
@@ -1854,6 +1925,19 @@
    "publicado": "2026-12-09T11:49-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dow Jones hoje recua antes da última decisão do Fed do ano; mercado mira futuro dos juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ29CNUpaaVprbW9zQ1I3N05DTjhORDJfZXRRVVo0Z2xjenlwRnN1THN4VU1iQTJILThTUFJiQU12OGp0a254c1VaVXNfZm40ZWM0MklzMGUwb01DOHJva2tJYkhNSUR2U2dqTVFRVFNrZUNCSW1hV2hqM25BRmtibzV0MVd4RnpralpENGl4SFE3VmRtb3lwbm5xYlZGcDJsclBrODV6Rl85TzNlMjkzSW1LQTZsVHFyLWRzaGFVd21IaFJzbUHSAcsBQVVfeXFMTlVyZ2xVaF9hZGx0bkpBM0IzUXlVMy1fV01WX3VKd296aGU3OWVjaVFRR2FwRnNvVGRWM3dHVFJrVDdzX3BiNmU2bUVYLXJsUjROQ0loU1hfZTNXYi1IUGdpRlNqcHRISFE4SUFjLW9UdDZzWk9vQlJCQndzVkRocFBNUlFWMElRVklfQlZ6MGJTd25kSWN1MzhLME5PVk55TG9xSkZtbVVmNDVRMkdSZWpma2ZTQmZaZ0lJQkUxOGNhbjV6M2RTSW15a1U?oc=5",
+   "publicado": "2026-12-09T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
