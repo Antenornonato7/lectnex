@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T15:23-03:00",
+  "atualizado_em": "2026-12-10T15:25-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -251,11 +251,11 @@
     ],
     [
      "15:05",
-     165323.0
+     165343.0
     ],
     [
-     "15:08",
-     165337.0
+     "15:10",
+     165321.0
     ]
    ]
   },
@@ -568,11 +568,11 @@
     ],
     [
      "15:20",
-     5.7605
+     5.7615
     ],
     [
-     "15:23",
-     5.7601
+     "15:25",
+     5.7619
     ]
    ]
   },
@@ -1136,7 +1136,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.17,
+    "ibov30": -0.18,
     "dolar30": 0.22
    },
    {
@@ -1151,7 +1151,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.16
+    "dolar30": 0.17
    },
    {
     "hora": "14:54",
@@ -1164,7 +1164,21 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.16
+    "dolar30": 0.17
+   },
+   {
+    "hora": "15:22",
+    "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1988,6 +2002,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+   "publicado": "2026-12-10T15:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2017,7 +2043,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T15:23-03:00",
+ "atualizado_em": "2026-12-10T15:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2029,6 +2055,18 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+   "publicado": "2026-12-10T15:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "PEC do ajuste fiscal prevê que INSS pode deixar de pagar atrasados mesmo após determinação da Justiça; entenda",
    "fonte": "Folha",
@@ -2097,6 +2135,17 @@
     "WIN",
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "O que faz o gestor do fundo de ações mais antigo da XP acreditar que ainda pode superar o Ibovespa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPcEl1WjJhOVF1YXg4MzNjRTlid3RPb255TWtxd3NJOGRMdlp2clZJZFkwMFQtbVhURVA4VkdQMEJxeXA3c1dNU0ZZUGZRSnBLV2prdlNBSUJfbG9iUEZIeThzVWxlV0VSYzllM3pjUVFkaF9CbldkMDZvWFhMRUZDOU00Y3l4UnhFV0NxR1pDanotOFA1NzBWbUhlSENXYTJHZWFXRks3QVB6TjZHWmFkME9DM0x1UUhWUk1nNktmRC1TendTVFpnY2hzRU9mZ0RHRHJ3M3ZFbmE2cjdKNW5nYlBYaW9wU2k1OC05TTVDOUtVZ0c2YkdPRWo5bw?oc=5",
+   "publicado": "2026-12-10T14:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -2178,18 +2227,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Estatal do pré-sal vira terceira maior produtora de petróleo do país",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/estatal-do-pre-sal-vira-terceira-maior-produtora-de-petroleo-do-pais.shtml",
-   "publicado": "2026-12-10T12:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
