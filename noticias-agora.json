@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:20-03:00",
+  "atualizado_em": "2026-12-10T11:23-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -59,7 +59,11 @@
     ],
     [
      "11:05",
-     165797.0
+     165888.0
+    ],
+    [
+     "11:08",
+     165938.0
     ]
    ]
   },
@@ -180,7 +184,11 @@
     ],
     [
      "11:20",
-     5.73
+     5.733
+    ],
+    [
+     "11:23",
+     5.7354
     ]
    ]
   },
@@ -391,7 +399,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.01,
+    "ibov30": 0.05,
     "dolar30": 0.12
    },
    {
@@ -405,7 +413,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.01,
+    "ibov30": 0.05,
     "dolar30": 0.12
    },
    {
@@ -419,7 +427,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.11,
     "dolar30": 0.21
    },
    {
@@ -997,7 +1005,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:20-03:00",
+ "atualizado_em": "2026-12-10T11:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1145,6 +1153,19 @@
    "tickers": []
   },
   {
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-10T10:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe a R$ 5,73 e Bolsa cai mais de 1% após aprovação de projeto fiscal na Câmara",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
@@ -1161,18 +1182,6 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQY0R3NThDTXNlM0RpbzJHU2VRUFowdWtFX0p6Vm9iTFcxYXBEQlJJMkVaSGdMdnhON1R6MThzbGxIcktzazRSTy1OdEg5bnd6Zmt3dGZ3bUY5RlMxVGZoNGFsVGpWbVQ1SXR1Wkg4eFhpbmtjc3VlNTAtRzZmRFBMS2JVT054RU42SUhvUWVRTjJyTTJFS09MOHhLNl9oUkd5MmpjVnBONHQ4bG80bk9EalNJd19FQ2VWSlhFMmd6b29VN1llUUVteDhwSkjSAdsBQVVfeXFMTUdZTVZZYTNxWlhCaTZFemR6UXYtWHd6blZLNUNnWjJZNm1lclVkZXYzbEpXb3FHeHVJb25lc3BRblFtXzNRNGtEc3d0VTh4TlNJX1FEX3hqTTZLN1BMLVQtSUdoLUQzMldFYnVJSjFLVTFtYV9kanRhb1BRelU2LTV4WEZRU3M5YUdSdXdpaXlBcy1QMXBJU1lxS1RqSUhiOFNaNTVVMV9YRFQ2NWowTjhkekZlRnM5bHRRV1J6TTdBTHItSGloSi1JbmRfd2YyRHlBZFpuV3J5MEZ3?oc=5",
    "publicado": "2026-12-10T09:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
-   "publicado": "2026-12-10T09:41-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
