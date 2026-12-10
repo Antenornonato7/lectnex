@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:53-03:00",
+  "atualizado_em": "2026-12-10T11:55-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -83,11 +83,11 @@
     ],
     [
      "11:35",
-     166056.0
+     166052.0
     ],
     [
-     "11:38",
-     166209.0
+     "11:40",
+     166134.0
     ]
    ]
   },
@@ -232,11 +232,11 @@
     ],
     [
      "11:50",
-     5.735
+     5.7382
     ],
     [
-     "11:53",
-     5.7369
+     "11:55",
+     5.735
     ]
    ]
   },
@@ -517,7 +517,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.15
+    "dolar30": 0.12
    },
    {
     "hora": "11:34",
@@ -554,6 +554,20 @@
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:51",
+    "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -1152,6 +1166,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+   "publicado": "2026-12-10T11:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1181,7 +1207,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:53-03:00",
+ "atualizado_em": "2026-12-10T11:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1196,6 +1222,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+   "publicado": "2026-12-10T11:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
    "fonte": "CNBC",
@@ -1241,18 +1279,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Brasil emite quase R$ 4 bilhões em títulos no mercado da China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brasil-emite-quase-r-4-bilhoes-em-titulos-no-mercado-da-china.shtml",
-   "publicado": "2026-12-10T11:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
