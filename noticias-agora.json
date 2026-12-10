@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T13:58-03:00",
+  "atualizado_em": "2026-12-10T14:00-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -183,11 +183,11 @@
     ],
     [
      "13:40",
-     165200.0
+     165230.0
     ],
     [
-     "13:43",
-     165206.0
+     "13:45",
+     165178.0
     ]
    ]
   },
@@ -432,11 +432,11 @@
     ],
     [
      "13:55",
-     5.7449
+     5.7451
     ],
     [
-     "13:58",
-     5.7444
+     "14:00",
+     5.7432
     ]
    ]
   },
@@ -949,7 +949,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": -0.03
    },
    {
     "hora": "13:40",
@@ -1783,7 +1783,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T13:58-03:00",
+ "atualizado_em": "2026-12-10T14:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1901,6 +1901,18 @@
    "tickers": []
   },
   {
+   "titulo": "Boletim Focus: mercado piora previsão de inflação às vésperas da última decisão do Copom do ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPblljdVpwM0k2UUZmdGp6ZVFyRm5WMDVrbU1ZQnJkaEVySGJJZU9jbUJwN1BYWjUxOThrc2VVdThBRGZCdTNLRGk2UDZjaTh6RFNqeTJfbnQ2R0hyNTAtNWJfQWZyTWw4X0ZLZENoNlZ0M0tZbnVONmtueC1ZZ0I2ZFBNZWhVT0huVW8wMlJ6MEFMTk1xbUU3MXZoWW1PVWN0R0VwX2d2RTg0NFdVc0J5MFNmdHc3dlJDQ3cyYVRPTzh2T0pyTjI1U2dQSXdleWNQSWJEWG5LNkZxX2xCT2tlbEM3U3dTRll6eXFwU1BGaE11X2M?oc=5",
+   "publicado": "2026-12-10T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
@@ -1969,17 +1981,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação nos EUA segue alta apesar de queda dos preços ao consumidor em novembro",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-segue-alta-apesar-de-queda-dos-precos-ao-consumidor-em-novembro.shtml",
-   "publicado": "2026-12-10T12:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
