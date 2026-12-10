@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T10:08-03:00",
+  "atualizado_em": "2026-12-10T10:38-03:00",
+  "ibov": {
+   "anterior": 168112.33,
+   "pontos": [
+    [
+     "10:00",
+     167240.0
+    ],
+    [
+     "10:05",
+     166727.0
+    ],
+    [
+     "10:10",
+     166756.0
+    ],
+    [
+     "10:15",
+     166352.0
+    ],
+    [
+     "10:20",
+     166535.0
+    ],
+    [
+     "10:23",
+     166519.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6774,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.7073
+     5.7114
     ],
     [
-     "10:08",
-     5.7089
+     "10:10",
+     5.7183
+    ],
+    [
+     "10:15",
+     5.727
+    ],
+    [
+     "10:20",
+     5.7143
+    ],
+    [
+     "10:25",
+     5.7141
+    ],
+    [
+     "10:30",
+     5.7248
+    ],
+    [
+     "10:35",
+     5.7259
+    ],
+    [
+     "10:38",
+     5.7218
     ]
    ]
   },
@@ -79,6 +132,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.23
    },
    {
@@ -92,7 +146,36 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.16
+   },
+   {
+    "hora": "09:39",
+    "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+    "fonte": "Agência Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.14
+   },
+   {
+    "hora": "09:41",
+    "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:42",
@@ -104,7 +187,8 @@
      "WIN"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:42",
@@ -117,7 +201,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:43",
@@ -130,7 +215,77 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
+   },
+   {
+    "hora": "09:54",
+    "titulo": "Dólar abre em alta após aprovação de projeto fiscal na Câmara",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.14
+   },
+   {
+    "hora": "10:17",
+    "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:22",
+    "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:30",
+    "titulo": "Alta de juros pelo Fed mostra influência cada vez menor de Trump sobre banco central",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdThTODhseWNydkltOF9rMlEzM09mZXJ0cnV5NmZ5NWRHMlBYWld1SjhrcTF3b3VyZkJVQXN2TFVmUlBVWG9MeHB1VUF1MHprV2ZrNXVxRFc0ZUZ3WDV2ZzA3bHNJVFM0NE1LV0tEUkcwcnoxZk1kU25hODVGX2VVd0VyMkhhZDMzWjE1eHpnNlltY3M5WVVDVVZOVTZkaWh0MnZGdDBDUG1kY3BZekpRd3NRdHhQQ0lZdmRwbGZ5MFTSAcYBQVVfeXFMTU1CNjZMRTF0U2dBX09jcEhXeWtOT2lzejkxODhwNmJzZXdfNllUbGJfcUlzWEZ2VVhpTFN3R2xkWGRKZzdZZnpqV2VHWVBIU0dSZXNDMFlIWXFvS1JxRFVZOXRyenhCQl9mWGxRNG9JeDJTcncxYmVZUVliX3Zib20tRVNLMWx0Rlh4U3pyOEYzNkROM2JNcmI0dXE0TGp4QldTVGdCcDRyVjAyMVhWOFBoc3htR2pBcXUtSUlCRG04WFFORHJn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:30",
+    "titulo": "Ibovespa recua 1% com BC cauteloso e ajustes em medidas fiscais",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnZ1c0tfTUtvUGxxLXJRSHJXNEx1RXl6SmVnb080ellVcFJqdFhMekdQY1Z5MGQ2RkRYam9oR0pNYnVoaTRSWmtTb2N0bVlxTnNNZEhZSDJ3cWcwZmdGcE1FcWVxbTN4UHBubVRmWWc5dlM0MVh1R0M0RTdENUc0STRqTlhxeTBrREYzckprNUdEVmxhUGU2YXhJbllpRi1OWDJvWVpWUVJIQUp1c0FmMW5OVkNuQdIBuwFBVV95cUxQMy1OeHplZ01OYUpWMUdTODNWejFTUW9jR3R4MTl6d3A3OU9rNkNLZWZFZ1JKUS1TMUVSTHJSZVNwaDNPeEtVVTVaZXZEZVRoQUYxR1NkVXBOUi1ob2hWQWFZOWFNSkVWdTU1UEFXMnNEbVVHS1FqUHFYQzdfQ0twTFM5X0tkVW5kTGtsYWVTUEpTMllFWXowRks2ZlBIVlpYSWR0dFc4RzhHWUx6czJ4MnNya3FTaERVTGRj?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -477,6 +632,30 @@
    "tickers": []
   },
   {
+   "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+   "publicado": "2026-12-10T09:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
+   "publicado": "2026-12-10T09:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "JPMorgan vê Ibovespa a 200 mil pontos em 2027 e coloca BB como ação “para evitar”",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLWM1eERpQzlyRzVnblQ2ZzlYS1gtSGVVZ0lINzU3cDFIcEhWaTE1SzlqeEIwUlIxTjZhY2hEcVRqZkFvU2oxMm9PZW01ZEkwa1JNSXBJcnJmemxPcnVFTTBsS0FxQl9MZ2Rma1BvRm9xLTdhOEluY1hldTIyTzBYR080amtybnZEMXVhSTRtVGJyWHhlZ0ZIaXZ2TVJ3dWhxQW9LTXNQLV9nV2ZZNzdtTHBIb2dfUkZDWUHSAb8BQVVfeXFMTTA5OGJiX3RIbXhWUFN6WlExZ0hySHB6ZW0yZHZXTktDWEgtNjBwLW1rTzFGSXVBTGRaUldaU1k0UDlnOWlFREthRXJLZWRkR0ZzVVI3cDRreVR6MU1OZTc4R20zM3pEeXIzOC1YTG8zUlVxRmJ6WV9uNGstSHpHN0tNa0dXNW1QX1JXaG1IT0thSVlfX3ZrRkxQdnNSXzU5WGtuVE1rYlc0VHJxVDFZMFR3SjVyS3ZvSllUNDVacEE?oc=5",
@@ -508,6 +687,65 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar abre em alta após aprovação de projeto fiscal na Câmara",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
+   "publicado": "2026-12-10T09:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+   "publicado": "2026-12-10T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
+   "publicado": "2026-12-10T10:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Alta de juros pelo Fed mostra influência cada vez menor de Trump sobre banco central",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdThTODhseWNydkltOF9rMlEzM09mZXJ0cnV5NmZ5NWRHMlBYWld1SjhrcTF3b3VyZkJVQXN2TFVmUlBVWG9MeHB1VUF1MHprV2ZrNXVxRFc0ZUZ3WDV2ZzA3bHNJVFM0NE1LV0tEUkcwcnoxZk1kU25hODVGX2VVd0VyMkhhZDMzWjE1eHpnNlltY3M5WVVDVVZOVTZkaWh0MnZGdDBDUG1kY3BZekpRd3NRdHhQQ0lZdmRwbGZ5MFTSAcYBQVVfeXFMTU1CNjZMRTF0U2dBX09jcEhXeWtOT2lzejkxODhwNmJzZXdfNllUbGJfcUlzWEZ2VVhpTFN3R2xkWGRKZzdZZnpqV2VHWVBIU0dSZXNDMFlIWXFvS1JxRFVZOXRyenhCQl9mWGxRNG9JeDJTcncxYmVZUVliX3Zib20tRVNLMWx0Rlh4U3pyOEYzNkROM2JNcmI0dXE0TGp4QldTVGdCcDRyVjAyMVhWOFBoc3htR2pBcXUtSUlCRG04WFFORHJn?oc=5",
+   "publicado": "2026-12-10T10:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua 1% com BC cauteloso e ajustes em medidas fiscais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnZ1c0tfTUtvUGxxLXJRSHJXNEx1RXl6SmVnb080ellVcFJqdFhMekdQY1Z5MGQ2RkRYam9oR0pNYnVoaTRSWmtTb2N0bVlxTnNNZEhZSDJ3cWcwZmdGcE1FcWVxbTN4UHBubVRmWWc5dlM0MVh1R0M0RTdENUc0STRqTlhxeTBrREYzckprNUdEVmxhUGU2YXhJbllpRi1OWDJvWVpWUVJIQUp1c0FmMW5OVkNuQdIBuwFBVV95cUxQMy1OeHplZ01OYUpWMUdTODNWejFTUW9jR3R4MTl6d3A3OU9rNkNLZWZFZ1JKUS1TMUVSTHJSZVNwaDNPeEtVVTVaZXZEZVRoQUYxR1NkVXBOUi1ob2hWQWFZOWFNSkVWdTU1UEFXMnNEbVVHS1FqUHFYQzdfQ0twTFM5X0tkVW5kTGtsYWVTUEpTMllFWXowRks2ZlBIVlpYSWR0dFc4RzhHWUx6czJ4MnNya3FTaERVTGRj?oc=5",
+   "publicado": "2026-12-10T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   }
@@ -539,7 +777,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T10:08-03:00",
+ "atualizado_em": "2026-12-10T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -554,22 +792,70 @@
  ],
  "noticias": [
   {
-   "titulo": "Ex-empresas de Odebrecht e Queiroz Galvão anunciam fusão bilionária no setor de petróleo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/ex-empresas-de-odebrecht-e-queiroz-galvao-anunciam-fusao-bilionaria-no-setor-de-petroleo.shtml",
-   "publicado": "2026-12-10T09:56-03:00",
-   "impacto": "medio",
+   "titulo": "Alta de juros pelo Fed mostra influência cada vez menor de Trump sobre banco central",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdThTODhseWNydkltOF9rMlEzM09mZXJ0cnV5NmZ5NWRHMlBYWld1SjhrcTF3b3VyZkJVQXN2TFVmUlBVWG9MeHB1VUF1MHprV2ZrNXVxRFc0ZUZ3WDV2ZzA3bHNJVFM0NE1LV0tEUkcwcnoxZk1kU25hODVGX2VVd0VyMkhhZDMzWjE1eHpnNlltY3M5WVVDVVZOVTZkaWh0MnZGdDBDUG1kY3BZekpRd3NRdHhQQ0lZdmRwbGZ5MFTSAcYBQVVfeXFMTU1CNjZMRTF0U2dBX09jcEhXeWtOT2lzejkxODhwNmJzZXdfNllUbGJfcUlzWEZ2VVhpTFN3R2xkWGRKZzdZZnpqV2VHWVBIU0dSZXNDMFlIWXFvS1JxRFVZOXRyenhCQl9mWGxRNG9JeDJTcncxYmVZUVliX3Zib20tRVNLMWx0Rlh4U3pyOEYzNkROM2JNcmI0dXE0TGp4QldTVGdCcDRyVjAyMVhWOFBoc3htR2pBcXUtSUlCRG04WFFORHJn?oc=5",
+   "publicado": "2026-12-10T10:30-03:00",
+   "impacto": "alto",
    "ativos": [
-    "WIN",
-    "WDO"
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Five takeaways from Putin's year-end press conference, from the Ukraine war to Coca-Cola",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/russia-putin-annual-news-conference-ukraine-war.html",
-   "publicado": "2026-12-10T09:46-03:00",
+   "titulo": "Ibovespa recua 1% com BC cauteloso e ajustes em medidas fiscais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnZ1c0tfTUtvUGxxLXJRSHJXNEx1RXl6SmVnb080ellVcFJqdFhMekdQY1Z5MGQ2RkRYam9oR0pNYnVoaTRSWmtTb2N0bVlxTnNNZEhZSDJ3cWcwZmdGcE1FcWVxbTN4UHBubVRmWWc5dlM0MVh1R0M0RTdENUc0STRqTlhxeTBrREYzckprNUdEVmxhUGU2YXhJbllpRi1OWDJvWVpWUVJIQUp1c0FmMW5OVkNuQdIBuwFBVV95cUxQMy1OeHplZ01OYUpWMUdTODNWejFTUW9jR3R4MTl6d3A3OU9rNkNLZWZFZ1JKUS1TMUVSTHJSZVNwaDNPeEtVVTVaZXZEZVRoQUYxR1NkVXBOUi1ob2hWQWFZOWFNSkVWdTU1UEFXMnNEbVVHS1FqUHFYQzdfQ0twTFM5X0tkVW5kTGtsYWVTUEpTMllFWXowRks2ZlBIVlpYSWR0dFc4RzhHWUx6czJ4MnNya3FTaERVTGRj?oc=5",
+   "publicado": "2026-12-10T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
+   "publicado": "2026-12-10T10:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
+   "publicado": "2026-12-10T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+   "publicado": "2026-12-10T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ex-empresas de Odebrecht e Queiroz Galvão anunciam fusão bilionária no setor de petróleo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/ex-empresas-de-odebrecht-e-queiroz-galvao-anunciam-fusao-bilionaria-no-setor-de-petroleo.shtml",
+   "publicado": "2026-12-10T09:56-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -613,10 +899,10 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar avança após decisões de Fed e Copom e aprovação de projeto fiscal na Câmara",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRzlWRXNnRVVTN2c3LU9oSzYzUDFqQkVoSWdsVWJsaWNmcFFPV1d3NDgwR2N3dzVac3ZLOGhPX2Zsb2tIRzJrOGtiM3hsNEI1dXFfN1V3cDRwbV96ZzhRWjdtQklhY1o1bkNpLW1LQWlVWTdQYjNobkNweWU1QnJlUVFha2haTXZXVFkxdURyTjFlY3dQbmxNdkRnTWzSAaIBQVVfeXFMTklJLUpmMTRDbVpWOFFaQ01yT3RudjROZ1Zvd01aNUVzRldjQ1NveVBFQzFGSGNLMVYwcms5U2dPcWRqRURycE9xTXJTanZTVjFrVW95UjVxemhrSzBISlRuWW85Z0pCZl9zWXVwazZqSTU1TnhndE9VODcyWFZEQkVUUEtzazY0QTMwcWRBQy1NdXl0MHlkem5YTzlabk9qdTh3?oc=5",
-   "publicado": "2026-12-10T09:31-03:00",
+   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
+   "publicado": "2026-12-10T09:41-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -625,13 +911,24 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa reage à decisão do Copom e à aprovação do pacote fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
+   "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+   "publicado": "2026-12-10T09:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar avança após decisões de Fed e Copom e aprovação de projeto fiscal na Câmara",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRzlWRXNnRVVTN2c3LU9oSzYzUDFqQkVoSWdsVWJsaWNmcFFPV1d3NDgwR2N3dzVac3ZLOGhPX2Zsb2tIRzJrOGtiM3hsNEI1dXFfN1V3cDRwbV96ZzhRWjdtQklhY1o1bkNpLW1LQWlVWTdQYjNobkNweWU1QnJlUVFha2haTXZXVFkxdURyTjFlY3dQbmxNdkRnTWzSAaIBQVVfeXFMTklJLUpmMTRDbVpWOFFaQ01yT3RudjROZ1Zvd01aNUVzRldjQ1NveVBFQzFGSGNLMVYwcms5U2dPcWRqRURycE9xTXJTanZTVjFrVW95UjVxemhrSzBISlRuWW85Z0pCZl9zWXVwazZqSTU1TnhndE9VODcyWFZEQkVUUEtzazY0QTMwcWRBQy1NdXl0MHlkem5YTzlabk9qdTh3?oc=5",
    "publicado": "2026-12-10T09:31-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -673,29 +970,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ajuste fiscal tem cavalo de Troia e aritmética que não fecha",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ajuste-fiscal-cavalo-de-troia-e-aritmetica-que-nao-fecha.shtml",
-   "publicado": "2026-12-10T08:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar tem leve alta no exterior, ainda com decisão do Fed no radar do mercado",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSEZRNG9Zbk1uZUVWOUt0X3B2TG81b0NNYVlkcGg0V29NQ1V0VkdUd0s4dDVrUEJyOF9FMld3UnhfM0dVeGZJVkZDekNJU01uekVzdVE2QlEwNjRTWXE3ZTd6MW01NUVOQ2dYSm41ajR4OEhqcGV0RmM1WExURHgxMGdQZ1Jac0hLRlllb0xnekdBUjdXS180ajkxNkc3S2FIRHg2bDJmX0xxMjFPLTNRYlVBNGczN1lYRXZtbVhnZDM2cmp3VE9ITExnOFrSAdsBQVVfeXFMTjRuUkdyamctUHlVa3F4aTQ2eGdENThWMmswc1JNX29nRU9TUmpQZ193TW5pM3ZlWDFZdXlPVzhLcnhTdllrYTU0eGtmTTRJT29OT2dTOFF2Sk9RS0pmcWtBOURCX1FpNk41aVRUU2tLTENOMzQ1bVRYZElMMnItN01xZ3VmRWNUcE5KN3NOZXB5NXIyVVh6bmNVM2ZISHJ4YTlacDZ3YnRNb0tXZmp4Y2xJWDY1MGZadklUQ0UxdU45bVljQndQVkxndUh3cjVuYzJ0V3J2MUQyS1hN?oc=5",
-   "publicado": "2026-12-10T08:33-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Relator da PEC do ajuste deve retirar artigo sobre receita do petróleo após alerta de drible fiscal",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/relator-da-pec-do-ajuste-deve-retirar-artigo-visto-como-drible-a-regras-fiscais-apos-alerta-do-governo.shtml",
@@ -703,30 +977,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Manhã no mercado: Fed sinaliza novas altas, Copom deixa cortes em aberto e Senado retoma ajuste fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxON0xGNEVZSklJMnptNVhZZDNlQkNWbm9paXV3UGlzaTZIcURCa19hNjFjd2ZpLXRYQ3h4OUpBeEpYZUdRTWJYbGxzalN1Q0d6SEVJTTlIdnJmZS1ublctR2VwaXFjZ2d4U0hCY3NjbzkyRl9wbGZjcW1TQ2p5U21kWEVzNFNkNFItQUxRTDZsTlNtT3ZtWld4UVNuWVhrT0lEa2xyOG0tSG5yTHFOczZTTDJRNmhULUFJVkRNTm56ZE1ZdkRKSDh3ajAxRXVZdDZ1Z1d1dFkwSUdvRzRTYjQwV3Vvc1h0cUQtSmtzQXhHZ9IB_gFBVV95cUxOeXEydVpaU3N1ZUk0X001ZXNsRGxtWGd4aXl5eXhWSW9DVkNOdzFvZ0s1OUItTnYxX2lWN09MbTlLcFRHckduOWNOZ0ZLMWQxTk5UVnFnMVpaVGVET0VTdElCQVk4MVBRV1QtN3BxUzFoZDdJQ0FhSUM3cHVWQ3hMRkF2eHItNk1JakMwX1cwVXRvR0U4d2ZEV1M1eXhEM0VweUtZanhXeTNwRjBfdXpOWlh0SDBpdi1ILTlJNmtXSEZxWm8tSjZNZkVvWTAyYlIwamp1ME1oRWUzXzJGSjNqRW52TUUtRjNjbFF4cDVqUGdoWDNhSW5pU1dVQXk5dw?oc=5",
-   "publicado": "2026-12-10T08:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BNP Paribas: Copom quer observar riscos antes de se mexer",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZ3ZfOENuS3R2NVE3T0ZKdUcyNmh6M190a29vMG5rTnk1alpxdVc5M0pNMGZ1Y25RR2NPSEVRWUYxVzV3bFV6NnRJekFiSXA4VVM4S3RrSXpkOTA1Qi1heG0xd1Qtal9sbXA0MFRlS29tb0tzZV84a084bmMydnMtcU14SDVPUlFiYkRnR19QdV9tMVg1TTBiS1BwbWREdkRjaFFZVFF2LS1RMG9TV3c1Tkg0S001MXJjM2txcXFFNU5CNnfSAdIBQVVfeXFMTnhsbjlFZ0Y2TUlQTWNYcjU0VnlaQXJTUklreFRmX21pNmttUWMwOG9xZk1iTzZPa25wb0pqbEQxZkRoOFZodWpwWFBtal9ta2RHbzhKRjFNVVMxeVcwNm5VbUVMcUNMaXh0X3d2V05tamF6bWt3NEJmVnRrYmdJZ1dfam9saGRhd254Y3d5SmJnT0NYMGFGRWhWbW96d1F0bzlESE1INGNBaS11NlNQcGVHM1p1dEpna0F0cl9DTHp4RXdCM0M1a0wzWVVSWmJIXzNn?oc=5",
-   "publicado": "2026-12-10T08:18-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
