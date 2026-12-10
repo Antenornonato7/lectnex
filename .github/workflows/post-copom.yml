@@ -1,0 +1,42 @@
+# Carrossel do Copom (4 lâminas + legenda) → Telegram privado do dono, para postar no Instagram. Rode depois que a decisão
+# estiver em LX.copom2026 (a rotina da noite preenche com o comunicado oficial).
+name: Post do Copom
+run-name: Post do Copom ${{ inputs.data }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data da reunião AAAA-MM-DD (vazio = última com resultado)'
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar e enviar
+        env:
+          DATA: ${{ inputs.data }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
+        run: |
+          pip install -q pillow==12.0.0 || pip install -q pillow
+          T="$RUNNER_TEMP/copom"
+          python3 scripts/post_copom.py "$T" $DATA
+          python3 - "$T" <<'PY'
+          import html, io, sys
+          sys.path.insert(0, 'scripts')
+          from kit import tg_album, tg_texto
+          from PIL import Image
+          t = sys.argv[1]
+          fotos = []
+          for i in range(1, 5):
+              b = io.BytesIO(); Image.open(f'{t}/lamina-{i}.png').convert('RGB').save(b, 'JPEG', quality=92); fotos.append(b.getvalue())
+          tg_album(fotos, '🏦 <b>Carrossel do Copom</b> (4 lâminas, nesta ordem). Legenda na próxima mensagem.')
+          tg_texto('📝 <b>Legenda</b> (toque e segure para copiar):\n\n' + html.escape(open(f'{t}/legenda.txt', encoding='utf-8').read()))
+          PY
