@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T16:25-03:00",
+  "atualizado_em": "2026-12-10T16:28-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -303,11 +303,11 @@
     ],
     [
      "16:10",
-     165204.0
+     165120.0
     ],
     [
-     "16:11",
-     165185.0
+     "16:13",
+     165123.0
     ]
    ]
   },
@@ -672,11 +672,11 @@
     ],
     [
      "16:25",
-     5.7719
+     5.7729
     ],
     [
-     "16:26",
-     5.7716
+     "16:28",
+     5.7739
     ]
    ]
   },
@@ -1309,7 +1309,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": 0.15
    },
    {
@@ -2247,7 +2247,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T16:25-03:00",
+ "atualizado_em": "2026-12-10T16:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2329,6 +2329,18 @@
    "tickers": []
   },
   {
+   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA têm leve alta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNenhFcHEtX1h5N2R0Q2JqZjBvOTRrRmhSTmVFTmdlR0ROQ0VROUF1UWxzRUM5cWtndkhZNGFOQndUZ1B3elY5Y01lcVl6OG5iRGhNMWd0LUN5R0xGT0VCdjlVSG0zbEV4dlR2TGN0SHpqTjRBRUtqc2pZTWdKR3lvUEZmM3hnUl9mTS0zQ3NhWkFGaGtrSEdpNGg2RzJqNTJJdDFOLWNSR1F5TDJBdnN2VGs2bnVZTmJzTS1fOTAycw?oc=5",
+   "publicado": "2026-12-10T14:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Sullivan: Four power-related stocks to play the next stage of the AI buildout",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/sullivan-power-insider-four-power-ai-stocks.html",
@@ -2385,17 +2397,6 @@
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Senado aprova projeto de ajuste fiscal com modificações e texto voltará à Câmara",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
-   "publicado": "2026-12-10T13:40-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
