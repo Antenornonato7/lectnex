@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T16:00-03:00",
+  "atualizado_em": "2026-12-10T16:03-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -283,7 +283,11 @@
     ],
     [
      "15:45",
-     164992.0
+     164982.0
+    ],
+    [
+     "15:48",
+     164978.0
     ]
    ]
   },
@@ -628,7 +632,11 @@
     ],
     [
      "16:00",
-     5.7639
+     5.7674
+    ],
+    [
+     "16:03",
+     5.7664
     ]
    ]
   },
@@ -1233,7 +1241,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.14,
     "dolar30": 0.1
    },
    {
@@ -1248,7 +1256,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.02
+    "dolar30": 0.08
    },
    {
     "hora": "15:47",
@@ -2175,7 +2183,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T16:00-03:00",
+ "atualizado_em": "2026-12-10T16:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2184,7 +2192,6 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
   "Money Times"
  ],
  "noticias": [
@@ -2230,18 +2237,6 @@
    "publicado": "2026-12-10T14:54-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA têm leve alta",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNenhFcHEtX1h5N2R0Q2JqZjBvOTRrRmhSTmVFTmdlR0ROQ0VROUF1UWxzRUM5cWtndkhZNGFOQndUZ1B3elY5Y01lcVl6OG5iRGhNMWd0LUN5R0xGT0VCdjlVSG0zbEV4dlR2TGN0SHpqTjRBRUtqc2pZTWdKR3lvUEZmM3hnUl9mTS0zQ3NhWkFGaGtrSEdpNGg2RzJqNTJJdDFOLWNSR1F5TDJBdnN2VGs2bnVZTmJzTS1fOTAycw?oc=5",
-   "publicado": "2026-12-10T14:51-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2295,21 +2290,21 @@
    "tickers": []
   },
   {
-   "titulo": "O que faz o gestor do fundo de ações mais antigo da XP acreditar que ainda pode superar o Ibovespa",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPcEl1WjJhOVF1YXg4MzNjRTlid3RPb255TWtxd3NJOGRMdlp2clZJZFkwMFQtbVhURVA4VkdQMEJxeXA3c1dNU0ZZUGZRSnBLV2prdlNBSUJfbG9iUEZIeThzVWxlV0VSYzllM3pjUVFkaF9CbldkMDZvWFhMRUZDOU00Y3l4UnhFV0NxR1pDanotOFA1NzBWbUhlSENXYTJHZWFXRks3QVB6TjZHWmFkME9DM0x1UUhWUk1nNktmRC1TendTVFpnY2hzRU9mZ0RHRHJ3M3ZFbmE2cjdKNW5nYlBYaW9wU2k1OC05TTVDOUtVZ0c2YkdPRWo5bw?oc=5",
-   "publicado": "2026-12-10T14:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
    "publicado": "2026-12-10T13:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Senado aprova projeto de ajuste fiscal com modificações e texto voltará à Câmara",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
+   "publicado": "2026-12-10T13:40-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
