@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T13:45-03:00",
+  "atualizado_em": "2026-12-10T13:48-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -175,7 +175,11 @@
     ],
     [
      "13:30",
-     165236.0
+     165226.0
+    ],
+    [
+     "13:33",
+     165267.0
     ]
    ]
   },
@@ -412,7 +416,11 @@
     ],
     [
      "13:45",
-     5.7475
+     5.7491
+    ],
+    [
+     "13:48",
+     5.7489
     ]
    ]
   },
@@ -838,6 +846,21 @@
     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPblljdVpwM0k2UUZmdGp6ZVFyRm5WMDVrbU1ZQnJkaEVySGJJZU9jbUJwN1BYWjUxOThrc2VVdThBRGZCdTNLRGk2UDZjaTh6RFNqeTJfbnQ2R0hyNTAtNWJfQWZyTWw4X0ZLZENoNlZ0M0tZbnVONmtueC1ZZ0I2ZFBNZWhVT0huVW8wMlJ6MEFMTk1xbUU3MXZoWW1PVWN0R0VwX2d2RTg0NFdVc0J5MFNmdHc3dlJDQ3cyYVRPTzh2T0pyTjI1U2dQSXdleWNQSWJEWG5LNkZxX2xCT2tlbEM3U3dTRll6eXFwU1BGaE11X2M?oc=5",
     "impacto": "alto",
     "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.01,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "12:20",
+    "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
      "WDO",
      "DI"
     ],
@@ -1612,6 +1635,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Selic em 13,75% de novo: o financiamento imobiliário pode ficar mais barato?",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN1pBaVBCUFFBN1ZodUswdnJSYWNFMktuMUdsdmZ2Q0VuR0V6ODg0Y2U3MVk5SlAtTkRWYmFKR2k5cXZjMWJlTHFIZVRfYmpqMUZ2SWQ0MEk4eTlfUjVxSWladk9Qd0s2bVNzWUgyNDVDZF8zMTVSVENRWVpyaGhSUUYtNG90LUpqRmtYVDFDM1dOTm8xRngzVHY0LTV4NDQxaG5waER3WVJYcDJLWEgwZ9IBtgFBVV95cUxOVWdhOGVSZTM2Z1paZ1VGblFuU3d1X3pYNGhlcWo1bHc2VGlfY2dRaC1meXV3Ui1VT3l4aUFUZ3RiN3NaVGs5WU5zR0dJMVF3YnllT01vZFFEbU4xSU9GbndIdG8xTnRsZU0wRlgyVGkzeUkxYVFMSUlLNEZfbU5vRjd0TnJ6ZEVhRHFGaUFUdUNCV2p0U3ZYb0VlUHB6dVc5bld2VzdmbVdxVVZVNHl4cWFRQmVSQQ?oc=5",
@@ -1707,7 +1743,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T13:45-03:00",
+ "atualizado_em": "2026-12-10T13:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1814,6 +1850,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "BofA vê Ibovespa aos 190 mil pontos em 2027, mas reduz exposição ao Brasil e à América Latina; entenda",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONVpMM0VtOVlabzFINGtidUI3WC02aS1DaG9CRUJQbE5BajViaFpVR0ZUMHNQNEhBT3YyR1dEN21KS2hSRmtBS3ZkNjN3VmlKUFN4MEYzR0NESy1KemVwOHBKOXFlY3BYSldxbWVaWUpramhnb253d1d4NDlES09FUXN2em9sV3NxQnpmSkxpMmRDOWp5cGlrTEJoTmlNMEVlZUpTUG1GVFhxYVh0N3c?oc=5",
@@ -1857,18 +1906,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petróleo ultrapassa os US$ 90 com expectativa de maior oferta e dólar forte",
-   "fonte": "Bloomberg Línea",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQXgwT2JWRnhxZFhpdTVYVTdYYzJ4NXM3YVVzcE1oM0dkbmQzaXlUSzRtV3Zjc0FyRFR1SlZSTFJGYV9OcmlnaVpDTmtFZVBkbnRLT01iaDA3d3F4bURNM0VZbmNpZmM2cTRmU3ZDR3dDLWZQbG5sS1p1SmxRUmhmMlZSSXI2ZnlyWFJnNXVNWjNYTXNZbDBaZDBrUEV5elM3R0daa0VuQ0Y4YjNkOEF3Q3Rma3FaQk90dWfSAc4BQVVfeXFMTlREcUV6YzZpRi1CRlJYRHNzZVUtZGF0QXRzaFoxcDZtRlYzb25SRDRjREc2NWZEN3JYZHRZcHVLcnUydUR1eUR3blVvRk5XSXAyelVpMXBaWV93dlFzM2ZtY2tMR25raG81OUhBNElGSHdaT09hc3JrZVRFNnh6QTVoUkxCeWdrS09TcVBUVXViSWtmZ0dYNzNZaF9GejRzdFdkTVVfeVpvVEk3VE1janNvbWdXUmp3cWFzZXNZZW1HQzFZU0RUdUNKdWhzVHc?oc=5",
-   "publicado": "2026-12-10T12:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
