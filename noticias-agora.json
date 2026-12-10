@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:40-03:00",
+  "atualizado_em": "2026-12-10T11:43-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -75,7 +75,11 @@
     ],
     [
      "11:25",
-     165939.0
+     166178.0
+    ],
+    [
+     "11:28",
+     166169.0
     ]
    ]
   },
@@ -212,7 +216,11 @@
     ],
     [
      "11:40",
-     5.7295
+     5.7319
+    ],
+    [
+     "11:43",
+     5.7305
     ]
    ]
   },
@@ -464,7 +472,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.19,
     "dolar30": -0.05
    },
    {
@@ -1105,7 +1113,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:40-03:00",
+ "atualizado_em": "2026-12-10T11:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1134,7 +1142,7 @@
    "tickers": []
   },
   {
-   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
    "publicado": "2026-12-10T11:34-03:00",
@@ -1253,6 +1261,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa recua 1% com BC cauteloso e ajustes em medidas fiscais",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnZ1c0tfTUtvUGxxLXJRSHJXNEx1RXl6SmVnb080ellVcFJqdFhMekdQY1Z5MGQ2RkRYam9oR0pNYnVoaTRSWmtTb2N0bVlxTnNNZEhZSDJ3cWcwZmdGcE1FcWVxbTN4UHBubVRmWWc5dlM0MVh1R0M0RTdENUc0STRqTlhxeTBrREYzckprNUdEVmxhUGU2YXhJbllpRi1OWDJvWVpWUVJIQUp1c0FmMW5OVkNuQdIBuwFBVV95cUxQMy1OeHplZ01OYUpWMUdTODNWejFTUW9jR3R4MTl6d3A3OU9rNkNLZWZFZ1JKUS1TMUVSTHJSZVNwaDNPeEtVVTVaZXZEZVRoQUYxR1NkVXBOUi1ob2hWQWFZOWFNSkVWdTU1UEFXMnNEbVVHS1FqUHFYQzdfQ0twTFM5X0tkVW5kTGtsYWVTUEpTMllFWXowRks2ZlBIVlpYSWR0dFc4RzhHWUx6czJ4MnNya3FTaERVTGRj?oc=5",
+   "publicado": "2026-12-10T10:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
@@ -1289,25 +1308,12 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar tem alta firme em meio à desconfiança do mercado com o pacote fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQY0R3NThDTXNlM0RpbzJHU2VRUFowdWtFX0p6Vm9iTFcxYXBEQlJJMkVaSGdMdnhON1R6MThzbGxIcktzazRSTy1OdEg5bnd6Zmt3dGZ3bUY5RlMxVGZoNGFsVGpWbVQ1SXR1Wkg4eFhpbmtjc3VlNTAtRzZmRFBMS2JVT054RU42SUhvUWVRTjJyTTJFS09MOHhLNl9oUkd5MmpjVnBONHQ4bG80bk9EalNJd19FQ2VWSlhFMmd6b29VN1llUUVteDhwSkjSAdsBQVVfeXFMTUdZTVZZYTNxWlhCaTZFemR6UXYtWHd6blZLNUNnWjJZNm1lclVkZXYzbEpXb3FHeHVJb25lc3BRblFtXzNRNGtEc3d0VTh4TlNJX1FEX3hqTTZLN1BMLVQtSUdoLUQzMldFYnVJSjFLVTFtYV9kanRhb1BRelU2LTV4WEZRU3M5YUdSdXdpaXlBcy1QMXBJU1lxS1RqSUhiOFNaNTVVMV9YRFQ2NWowTjhkekZlRnM5bHRRV1J6TTdBTHItSGloSi1JbmRfd2YyRHlBZFpuV3J5MEZ3?oc=5",
-   "publicado": "2026-12-10T09:43-03:00",
-   "impacto": "alto",
+   "titulo": "Camilo Santana volta atrás e avisa que vai tirar mudança sobre folga na escala 5x2 da PEC do ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camilo-santana-volta-atras-e-avisa-que-vai-tirar-mudanca-sobre-folga-na-escala-5x2-do-pec-do-ajuste-fiscal.shtml",
+   "publicado": "2026-12-10T08:51-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
-   "publicado": "2026-12-10T09:41-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
