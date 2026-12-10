@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:33-03:00",
+  "atualizado_em": "2026-12-10T12:36-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -115,11 +115,15 @@
     ],
     [
      "12:15",
-     165656.0
+     165579.0
     ],
     [
-     "12:18",
-     165634.0
+     "12:20",
+     165610.0
+    ],
+    [
+     "12:21",
+     165668.0
     ]
    ]
   },
@@ -296,11 +300,15 @@
     ],
     [
      "12:30",
-     5.7512
+     5.7505
     ],
     [
-     "12:33",
-     5.748
+     "12:35",
+     5.7499
+    ],
+    [
+     "12:36",
+     5.7504
     ]
    ]
   },
@@ -636,7 +644,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.12,
+    "ibov30": -0.17,
     "dolar30": 0.14
    },
    {
@@ -650,7 +658,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.2,
+    "ibov30": -0.22,
     "dolar30": 0.19
    },
    {
@@ -664,7 +672,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.03
    },
    {
     "hora": "12:06",
@@ -677,7 +685,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.06
+    "dolar30": 0.1
    },
    {
     "hora": "12:13",
@@ -1395,7 +1403,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:33-03:00",
+ "atualizado_em": "2026-12-10T12:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1406,8 +1414,7 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1454,6 +1461,30 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mapping Nvidia's China problem: A visualization from the indictments",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
+   "publicado": "2026-12-10T12:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/rubio-zelenskyy-ukraine-war-peace-talks.html",
+   "publicado": "2026-12-10T12:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1516,17 +1547,6 @@
    "tickers": []
   },
   {
-   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
-   "publicado": "2026-12-10T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
@@ -1573,18 +1593,6 @@
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua 1% em meio a preocupações com pacote fiscal e de olho na inflação dos EUA",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPYm1VaWctdHkxc3FmaGVQeVBYUDcwVXpENGszMndHTlNFTWJja3FCSnRqRjBDMTZIMTRKc3ZwWUpRcWRqbDdXRlVsSE4tOE1DOWU5WUVBanhRYkdCSnM4VVRYLVVyNzQyVlBwZlpPN0ZuT2NXdExqbUZXTWg5RjY0b21neklNTlJvR2w0bXByaGF0TktiTHhzZVpxaG9GMTFyMklBSHpIVDRERUxLenhPN2R2NVRiT1VmNFRzbFJOR2J2MUxuNzRhSmh5WGEydEwtVnp2cFhmWmRvbmxUa0twM0xLcXEtcFHSAfYBQVVfeXFMTmNRc194NEJiVTJ5NW5md0o0cUhaeDQtdEZ5Zy04eVFlOFZTU2cyeDBZbDZVekluRTRjeFlCWWlXQVdvS1BNdjJEd3cwUzdCTUpiNzlCdTJRbmRYbWNFS1JNSUtxV21kMnNXUGZVaC1mTnkzWDF4dV96QUZydGUwb05pMUg3eTh4MVJMZS1SczNzckJUREU3ZHVVeUEyTGU3LXBZbENlSTI1ZENQekxENFNQYnZiMXVURVRybjFGQzlxVzJJWWh5NEFQVzZCaG5lQW5nRzBSTTVuS1hwLXN1em5IMWlkSmN4TWNvZEhvdFRibGxOSDVR?oc=5",
-   "publicado": "2026-12-10T10:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
