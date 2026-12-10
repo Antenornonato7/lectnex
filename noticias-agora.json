@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:03-03:00",
+  "atualizado_em": "2026-12-10T12:06-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -91,11 +91,15 @@
     ],
     [
      "11:45",
-     165898.0
+     165856.0
     ],
     [
-     "11:48",
-     165816.0
+     "11:50",
+     165827.0
+    ],
+    [
+     "11:51",
+     165848.0
     ]
    ]
   },
@@ -248,11 +252,15 @@
     ],
     [
      "12:00",
-     5.745
+     5.7489
     ],
     [
-     "12:03",
-     5.7433
+     "12:05",
+     5.7474
+    ],
+    [
+     "12:06",
+     5.7459
     ]
    ]
   },
@@ -547,7 +555,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.25,
     "dolar30": 0.21
    },
    {
@@ -561,7 +569,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.3
+    "dolar30": 0.37
    },
    {
     "hora": "11:38",
@@ -576,7 +584,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.14
+    "dolar30": 0.21
    },
    {
     "hora": "11:46",
@@ -1275,7 +1283,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:03-03:00",
+ "atualizado_em": "2026-12-10T12:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1283,13 +1291,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
+   "publicado": "2026-12-10T12:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
    "fonte": "CNBC",
@@ -1309,19 +1328,6 @@
    "publicado": "2026-12-10T12:01-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T11:56-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1350,23 +1356,33 @@
    "tickers": []
   },
   {
-   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
-   "publicado": "2026-12-10T11:38-03:00",
-   "impacto": "alto",
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
+   "titulo": "Brasil emite quase R$ 4 bilhões em títulos no mercado da China",
    "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
-   "publicado": "2026-12-10T11:34-03:00",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brasil-emite-quase-r-4-bilhoes-em-titulos-no-mercado-da-china.shtml",
+   "publicado": "2026-12-10T11:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas dos DIs têm quedas leves com decisões sobre juros e pacote fiscal no foco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ0ZIVzhnZjRETGZITUdLQVp3LWhYenV4UGZhbGZ2U0JzWk5vcXdWcWhUWG1NV1IydzNkM3o2VTU5UXVyc0V3NXlMMUtZbmVSMWxmOXo4SUJla3Q4WGhKT0Vndkd6MVdjbE9aQWJudC1aVG9VX011NzZLUlpIcGVmZG9GVm5pa0NoemtOQy1NZUdmSHZHZjBscXNQSDFJODJnS0drN3RwOGlVbGxKTllIdTdWU2RaS25JX2fSAb8BQVVfeXFMUDhoNnE1RlpjYUE0NUpVODBhZ1h2ZHFWZzhtTW95MjYxQnlQcnFiRWoyQVdaTmRjeG9xRmJvaGR1aUlrN3h5Nk9tNldic2h1cmNvTW5vVmJLZ2VuVmxrSk13VjNGQmRCbHhlX3Q1bGdmdTNZd2FCNlk4SXVXYU02UmFKcFpHRWc1ZHFaa0VDWUdVMUk1S3NyNlVlVkZkMFVDUDRaalNtZGtpTGw0SnpMbWRzNDFSMDJDRUN1MUFJZ3c?oc=5",
+   "publicado": "2026-12-10T11:08-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1386,89 +1402,25 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
-   "publicado": "2026-12-10T11:01-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
-   "publicado": "2026-12-10T10:56-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
+   "titulo": "PEC do ajuste fiscal devolve poder ao Executivo",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
-   "publicado": "2026-12-10T10:39-03:00",
-   "impacto": "alto",
+   "url": "https://www.estadao.com.br/economia/fernando-dantas/pec-do-ajuste-fiscal-devolve-poder-ao-executivo/",
+   "publicado": "2026-12-10T11:03-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
-   "publicado": "2026-12-10T10:38-03:00",
-   "impacto": "alto",
+   "titulo": "Ex-empresas de Odebrecht e Queiroz Galvão anunciam fusão bilionária no setor de petróleo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/ex-empresas-de-odebrecht-e-queiroz-galvao-anunciam-fusao-bilionaria-no-setor-de-petroleo.shtml",
+   "publicado": "2026-12-10T09:56-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua 1% em meio a preocupações com pacote fiscal e de olho na inflação dos EUA",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPYm1VaWctdHkxc3FmaGVQeVBYUDcwVXpENGszMndHTlNFTWJja3FCSnRqRjBDMTZIMTRKc3ZwWUpRcWRqbDdXRlVsSE4tOE1DOWU5WUVBanhRYkdCSnM4VVRYLVVyNzQyVlBwZlpPN0ZuT2NXdExqbUZXTWg5RjY0b21neklNTlJvR2w0bXByaGF0TktiTHhzZVpxaG9GMTFyMklBSHpIVDRERUxLenhPN2R2NVRiT1VmNFRzbFJOR2J2MUxuNzRhSmh5WGEydEwtVnp2cFhmWmRvbmxUa0twM0xLcXEtcFHSAfYBQVVfeXFMTmNRc194NEJiVTJ5NW5md0o0cUhaeDQtdEZ5Zy04eVFlOFZTU2cyeDBZbDZVekluRTRjeFlCWWlXQVdvS1BNdjJEd3cwUzdCTUpiNzlCdTJRbmRYbWNFS1JNSUtxV21kMnNXUGZVaC1mTnkzWDF4dV96QUZydGUwb05pMUg3eTh4MVJMZS1SczNzckJUREU3ZHVVeUEyTGU3LXBZbENlSTI1ZENQekxENFNQYnZiMXVURVRybjFGQzlxVzJJWWh5NEFQVzZCaG5lQW5nRzBSTTVuS1hwLXN1em5IMWlkSmN4TWNvZEhvdFRibGxOSDVR?oc=5",
-   "publicado": "2026-12-10T10:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
-   "publicado": "2026-12-10T10:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
-   "publicado": "2026-12-10T10:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
