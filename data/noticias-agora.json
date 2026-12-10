@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T17:38-03:00",
+  "atualizado_em": "2026-12-10T18:08-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165480.0
+     165671.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.7659
+     5.7646
     ],
     [
-     "17:38",
-     5.7666
+     "17:40",
+     5.7711
+    ],
+    [
+     "17:45",
+     5.7729
+    ],
+    [
+     "17:50",
+     5.7716
+    ],
+    [
+     "17:55",
+     5.7751
+    ],
+    [
+     "18:00",
+     5.7729
+    ],
+    [
+     "18:05",
+     5.7694
+    ],
+    [
+     "18:08",
+     5.7696
     ]
    ]
   },
@@ -1507,7 +1531,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.22
+    "dolar30": -0.24
    },
    {
     "hora": "17:12",
@@ -1520,7 +1544,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.2
+    "dolar30": -0.12
    },
    {
     "hora": "17:21",
@@ -1534,7 +1558,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    },
    {
     "hora": "17:24",
@@ -1548,7 +1572,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    },
    {
     "hora": "17:24",
@@ -1562,7 +1586,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    },
    {
     "hora": "17:25",
@@ -1575,7 +1599,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.06
    }
   ]
  },
@@ -2550,7 +2574,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T17:38-03:00",
+ "atualizado_em": "2026-12-10T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2565,6 +2589,17 @@
  ],
  "noticias": [
   {
+   "titulo": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/nasdaq-cboe-tokenized-securities.html",
+   "publicado": "2026-12-10T17:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
@@ -2576,7 +2611,7 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom | Finanças",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQQ?oc=5",
    "publicado": "2026-12-10T17:24-03:00",
@@ -2667,17 +2702,6 @@
    "tickers": []
   },
   {
-   "titulo": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/nasdaq-cboe-tokenized-securities.html",
-   "publicado": "2026-12-10T16:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
@@ -2696,18 +2720,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "‘2027 é um ano perdido’: Bank of America vê risco de recessão no Brasil e Ibovespa a 190 mil pontos",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQlF0VmZYTEhHMnhPU2JTeEhxYU5XYzVYOTJLZU9FU3Fpam5Tb1N4SC12VnlUVzdIMjl1RnFNUEMweTN1VVFQazd6TzZGWjc3TC1qRl9fRTRaeV9JRWZQNExPVjd5VmJ2blF4dWdXNDlwVHd2RHZCMHlQYlJxc3hldXNHREZua3k2aVMtUm9WUExUcFd2dWNJN3FNb09wNHdsN2lCZDNBT0xmLW9pcnNneHRWRFYxUUNLOWtDVmdhdk9NQS11X2N2cU9Oc1lHUXJNb1ZNM3Fzby1ORWhfcDg4Q2loQmhxYlU4Ni1iNF9YcEZlQzF4c0E?oc=5",
-   "publicado": "2026-12-10T15:46-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -2732,17 +2744,6 @@
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PEC do ajuste fiscal prevê que INSS pode deixar de pagar atrasados mesmo após determinação da Justiça; entenda",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-preve-que-inss-pode-deixar-de-pagar-atrasados-mesmo-apos-determinacao-da-justica-entenda.shtml",
-   "publicado": "2026-12-10T14:54-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
