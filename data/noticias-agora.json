@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T18:08-03:00",
+  "atualizado_em": "2026-12-10T18:38-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165671.0
+     165566.0
     ]
    ]
   },
@@ -788,11 +788,23 @@
     ],
     [
      "18:05",
-     5.7694
+     5.7719
     ],
     [
-     "18:08",
-     5.7696
+     "18:10",
+     5.7711
+    ],
+    [
+     "18:15",
+     5.7719
+    ],
+    [
+     "18:20",
+     5.7759
+    ],
+    [
+     "18:25",
+     5.7791
     ]
    ]
   },
@@ -1547,6 +1559,21 @@
     "dolar30": -0.12
    },
    {
+    "hora": "17:16",
+    "titulo": "Ibovespa fecha em alta apesar de projeções mais duras do Fed para 2027; dólar cai a R$ 5,68",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0NrUUZWaFRGbzBsZ09WdUFjVzdNeXotVEk4U01tMXdZWExsNnQ3TksweWxHQW9GdGxrVGh3ZDVsdHcwZFlRQTUxZE02V1ZmZkU4UVZsZ3JOS1A1VTZRX25hRnJXWHMtam81bFFhWk1xbVFVdkxKUTNxWGc2UjlFaWlNZ3FycVpacWNCZ1NoSlhRZHRFNFdzdHVKa2hkb2tMWTRYVXo4VTl1dnVXcDdZcVlQQm9RdzVidDZzcExmbnFINWQxX3ozVk13ZGpqckVpM2duMg?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.01
+   },
+   {
     "hora": "17:21",
     "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
     "fonte": "Money Times",
@@ -1604,66 +1631,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Copom mantém Selic em 13,75%: onde investir antes que os juros voltem a cair",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaGxrZWppTTY1cU5NZ0FfcG9FaXBiQ3BzaHNCbnZ1T2tWWklxV1VIOFVmVDRNTFBXTXYzQ3JlMDdnbnl5U3Y4RktJX3BRQmlLcU1yaklHNktoOVNrNGJ2X1VkR0E4ckxBNFFnRjRtak9KbGJDVVk2aVBFNV9yVmdEWEcxWWtEbElDQ2VjNlVfUG5oUGlzZko0QTBQcGppZU1vbnV2OFhMMEJEeDF5ckNmbHF5VQ?oc=5",
-   "publicado": "2026-12-10T05:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje repercute decisões de juros, inflação nos EUA e pacote fiscal nesta quinta",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
-   "publicado": "2026-12-10T05:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Setor produtivo e centrais sindicais criticam manutenção da Taxa Selic",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWnVOcXBXaEtjdnR3dXRhZWNQUFRsX1ltTmlBRmFLbVpkdUZ5WHY5Tkp4ZEpBSExvekZVUTU2VkR4VUlOd0pzT0R5TXhzSm5hckJrV3NQUmVtbXNzZEUzbFc4ZjB3Nk1GaE1DdEVKR0NaYnlYSkJjYU13Y1hmOXptNTNQRTItRkxrb3djbEZEWktBMkp3TVAxbVFBb18xMVM3ZWRxNXFsRkV3QQ?oc=5",
-   "publicado": "2026-12-10T05:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Após Copom manter Selic, desafio na renda fixa é dosar riscos, dizem XP e Monte Bravo",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOSTRvQjgxcFVGVjdSSzdDRkRPcXFkd3U3YVl4UFZObFc2aC1RTDhfWldyMXBkbmhRZGUzLUp1UE1mR05zQVVZWkxqTWFrZWN6U09INFg2Njh5bkRjWkVmb1QxQ1dES0pmMi1Oc2wtWW56REtsY0tBRkw0RWZvbkh4b1ZILXhMajJKWEc2VDVGdTQ0dEVsRElvbktWUklTSFQxRHVNa1RiYndjTmJNSHBHczBlMDNhSE10ajg0WGNDQWhySWhqYUHSAcsBQVVfeXFMTUVfQXNYb3BwQ3FzQ2xHRnJFRFdJdHF2QzVCdFdZdnBEbzNEaDZPME44aW5LendZVDlocXVCQXhlRkNHamVqV1ViVXZETkJSVFRVY0xYMzFKbWlsVGJfbHFURDhZNlliYWNQZHI2cmQ3em5HeW01cVpSZTZVUGhpOFVSekF4ZG91SThxaWhERHl3SWVSNG1NRm5pSi1tb3VEaGp6S0Nvbk1zR0tMeHNkRnNyY0pXZi0yMVNacmpUM2wxQkFieURMcWU3UDQ?oc=5",
-   "publicado": "2026-12-10T06:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercados repercutem Copom e Fed e acompanham inflação nos EUA nesta quinta",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObmVvOG4yQWJKczFZa2RCRnl1a1NoRldWSFdSa3J1MzhaUTNfZFdSM3NULXFfSUdNQWZEWkNnWGs3X28zcG9yTkRLUmRGY3ZPZmRGY0hONWFHcEgtUGpxTGhoSzk5cVZ3RFlqT3NmNGNvaXlHc1F4a0s3X2NyaEUtZWl6akg4QmFuVkJfOW9JbFlZV3ZYaGE5ZDFqMNIBmwFBVV95cUxObmVvOG4yQWJKczFZa2RCRnl1a1NoRldWSFdSa3J1MzhaUTNfZFdSM3NULXFfSUdNQWZEWkNnWGs3X28zcG9yTkRLUmRGY3ZPZmRGY0hONWFHcEgtUGpxTGhoSzk5cVZ3RFlqT3NmNGNvaXlHc1F4a0s3X2NyaEUtZWl6akg4QmFuVkJfOW9JbFlZV3ZYaGE5ZDFqMA?oc=5",
-   "publicado": "2026-12-10T06:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Day Trade hoje (10): Ibovespa reage após seis quedas e inflação dos EUA está no radar",
    "fonte": "InfoMoney",
@@ -2500,6 +2467,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa fecha em alta apesar de projeções mais duras do Fed para 2027; dólar cai a R$ 5,68",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0NrUUZWaFRGbzBsZ09WdUFjVzdNeXotVEk4U01tMXdZWExsNnQ3TksweWxHQW9GdGxrVGh3ZDVsdHcwZFlRQTUxZE02V1ZmZkU4UVZsZ3JOS1A1VTZRX25hRnJXWHMtam81bFFhWk1xbVFVdkxKUTNxWGc2UjlFaWlNZ3FycVpacWNCZ1NoSlhRZHRFNFdzdHVKa2hkb2tMWTRYVXo4VTl1dnVXcDdZcVlQQm9RdzVidDZzcExmbnFINWQxX3ozVk13ZGpqckVpM2duMg?oc=5",
+   "publicado": "2026-12-10T17:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
@@ -2545,6 +2525,57 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa volta a ceder com mau humor em torno da nova PEC fiscal e queda em Wall Street",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMXBQZ2JqdGN2aExTeW1JM2o0Yl94Z2UxWTJTVlRueFNaa3ViWTU4NFJMeUNmMTlKVFlSSWhEeDZKRW1aN19aLVEyVjQ4MzdMQ3AwUGRrTk9TVG5aLWVGWXhWZmo2NHpPMXh0LVhVMllicTlwUjE2Y08xWkhMaHQxazBlbUR0R3hFOUZXdEpjQU82TWdOOTJTQThBZXJaTzk2dlptZ1BkR0FFcVZTY2tVS0VqVjZkUFJLMmFJTE1Vc3hNYmZZT3hrdXlQQ2NkZEtxRXR1LXVUTnRNM1JLMFHSAewBQVVfeXFMTUJleVJqLVlRWHY1UDV2X2lfQkg4b3B6RHA3WV9XckRtM1dJV1dYRGxXOThLUmZMU0hXcVFpeE1qU2ZfdHhFTUZfbmNfMUhyVVZPTEdYc0pKTGViOUtkZ053Q2tEZWF2d3FYQTFIcFh1d1RZU3JuOXlrUXVlTktIUkJBY1ZLbmdlcTFtczJiREUyc21xQnBUamoxV08wRUtvU0RFdUJmYktxUEdsZEV4ZlFTbGFyUTJFbnFPSWZranhoZHp1dmdaZzV6YUZaVlB3TFNzSnNnLXdUNF9GOW8xM2hDYnkteFFHQk1uV0E?oc=5",
+   "publicado": "2026-12-10T18:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Itaú obtém aprovação nos EUA para criar banco e amplia estratégia de investimentos no exterior",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/itau-obtem-aprovacao-nos-eua-para-criar-banco-e-amplia-estrategia-de-investimentos-no-exterior.shtml",
+   "publicado": "2026-12-10T18:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa cai 1,5% com pacote fiscal 'desidratado' e tombo de Wall Street; dólar sobe a R$ 5,78",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1uekctWDI4SmNDenhiU1VzQWljRG5ITmtWOWZ0YndZdU5mZXV6NFdNYmZZZVZWV2hmLS0tRTZzYVZuQzVMSUdldHM1VllSQkFUZDVXaDFMd3l4LWplUFU2VFNiNA?oc=5",
+   "publicado": "2026-12-10T18:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Em revés para a Totvs, Justiça reverte decisão sobre laudo em disputa de R$ 14 bilhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/em-reves-para-a-totvs-justica-reverte-decisao-sobre-laudo-em-disputa-de-r-14-bilhoes.shtml",
+   "publicado": "2026-12-10T18:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "TOTS3"
+   ]
   }
  ],
  "enviadas": [
@@ -2574,20 +2605,105 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T18:08-03:00",
+ "atualizado_em": "2026-12-10T18:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai 1,5% com pacote fiscal 'desidratado' e tombo de Wall Street; dólar sobe a R$ 5,78",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1uekctWDI4SmNDenhiU1VzQWljRG5ITmtWOWZ0YndZdU5mZXV6NFdNYmZZZVZWV2hmLS0tRTZzYVZuQzVMSUdldHM1VllSQkFUZDVXaDFMd3l4LWplUFU2VFNiNA?oc=5",
+   "publicado": "2026-12-10T18:33-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Em revés para a Totvs, Justiça reverte decisão sobre laudo em disputa de R$ 14 bilhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/em-reves-para-a-totvs-justica-reverte-decisao-sobre-laudo-em-disputa-de-r-14-bilhoes.shtml",
+   "publicado": "2026-12-10T18:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "TOTS3"
+   ]
+  },
+  {
+   "titulo": "Itaú obtém aprovação nos EUA para criar banco e amplia estratégia de investimentos no exterior",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/itau-obtem-aprovacao-nos-eua-para-criar-banco-e-amplia-estrategia-de-investimentos-no-exterior.shtml",
+   "publicado": "2026-12-10T18:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa volta a ceder com mau humor em torno da nova PEC fiscal e queda em Wall Street",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMXBQZ2JqdGN2aExTeW1JM2o0Yl94Z2UxWTJTVlRueFNaa3ViWTU4NFJMeUNmMTlKVFlSSWhEeDZKRW1aN19aLVEyVjQ4MzdMQ3AwUGRrTk9TVG5aLWVGWXhWZmo2NHpPMXh0LVhVMllicTlwUjE2Y08xWkhMaHQxazBlbUR0R3hFOUZXdEpjQU82TWdOOTJTQThBZXJaTzk2dlptZ1BkR0FFcVZTY2tVS0VqVjZkUFJLMmFJTE1Vc3hNYmZZT3hrdXlQQ2NkZEtxRXR1LXVUTnRNM1JLMFHSAewBQVVfeXFMTUJleVJqLVlRWHY1UDV2X2lfQkg4b3B6RHA3WV9XckRtM1dJV1dYRGxXOThLUmZMU0hXcVFpeE1qU2ZfdHhFTUZfbmNfMUhyVVZPTEdYc0pKTGViOUtkZ053Q2tEZWF2d3FYQTFIcFh1d1RZU3JuOXlrUXVlTktIUkJBY1ZLbmdlcTFtczJiREUyc21xQnBUamoxV08wRUtvU0RFdUJmYktxUEdsZEV4ZlFTbGFyUTJFbnFPSWZranhoZHp1dmdaZzV6YUZaVlB3TFNzSnNnLXdUNF9GOW8xM2hDYnkteFFHQk1uV0E?oc=5",
+   "publicado": "2026-12-10T18:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street despenca 3% com perspectiva de novas altas dos juros e pressão do setor de tecnologia",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T18:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petróleo fecha sem direção entre tensões geopolíticas e perspectivas de oferta",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM2l1UWRYajY5S0pPUHVRekRpdkozekFXR2p0b3pYMmt2dUJ1b3ByMnhpWDRfRWRXTWlOdFNHNVhIQTU0Vjl0Q2hGWUY1ZlNvUkFUV1ExMHN5M0VOYTJYbzdpVV9XOFJGQ3o2djNqOHoxTWdiQzNkOWxrOFRxTzV0emJURmgtaVFCUVlrMNIBkgFBVV95cUxQZWlEOWFhS1JhUUJMOVltR2FybW91dUU2Y1FUR0djQUhla3AtamRCMm9iUldLOXkwajRkeGxQa3dHT1dyYVRQOGdtOERZQkhIU2E4cER3cFhTYlA4d2w4bWx1SG5XeElSVV9sSWhBTl95NEctdW5VV0RZMjUzczNVdEtCaWFROFp1cHFZS1VwNHJ5UQ?oc=5",
+   "publicado": "2026-12-10T18:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Michigan auto industry under pressure from China, Southern states",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/michigan-auto-industry-competition.html",
+   "publicado": "2026-12-10T18:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
    "fonte": "CNBC",
@@ -2611,7 +2727,7 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom | Finanças",
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQQ?oc=5",
    "publicado": "2026-12-10T17:24-03:00",
@@ -2680,70 +2796,12 @@
    "tickers": []
   },
   {
-   "titulo": "Cacau perde 3,44% em Nova York com avanço dos estoques e dólar forte",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3NEX1ozNDBJbmRjOVh6OTZrd3VNZ2V2VThZWTdpS0FtdlRyOU1zWTRvamlsM0xMa2ZmWkxpTnhRWWJBaTFocEtETG5RVGQwSW5jQkRVUy14aF8ycE1SUTNRMEVtOTF1aU9XQkFJNV9RVzg2ZzN2ZFBlV2ZYUG1lRWJlWDFJQk9ZMFN1Qk5iMmwzdURwOXNyT3Z3cDNDZnhRSURZ?oc=5",
-   "publicado": "2026-12-10T16:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Queda do real está perto do limite e dólar tende a R$ 5,50 em 2027, projeta estrategista",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWFELTg0UWR1RmlYZmkyLXFuUnJBWWJSNXdFdXE5S3l4SE1vaWhCV016WTJRUGJTSXE5ZFJMaTBBZWpoTXdmQUExT1JBdFNOWWVUZVpja0R6bHBOSE5vdTNJeXprbkJKOUo5RTZtcEdaSmJhN3Jvem5OZEtUTkdtNFJrMXNzVjlhVmlsNExmVG1VSmRxVklHWmlJU2hEZ1ctTzFJVnpIbUNiTXBEUmFZ?oc=5",
-   "publicado": "2026-12-10T16:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
    "publicado": "2026-12-10T16:05-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "No vermelho: Ibovespa perde 3 mil pontos com PEC ‘desidratada’ e tombo de Wall Street",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNzFPMWh5N2xKWHdTS2pjRU9ocV9EaE9ZTjNKNE9CNE94X2NESGFtMHF4eEw4Y2Fkb0E2RVk4Ujl2U2JtQlAzRlNBVnZ6ejNUYldSR0xDTHdvY05fOEF4NzFnTVY4a183blM0SkxLUEFWVnVIUHVDaHhBT1hXLWQyU0NwaEJzOS1lSWh6Wl9NZXV3a0swZG5icm1CQ014VXY4TlhyQUFMZjVMTnl2WjFGWW56Yw?oc=5",
-   "publicado": "2026-12-10T15:54-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
-   "publicado": "2026-12-10T15:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
-   "publicado": "2026-12-10T15:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
