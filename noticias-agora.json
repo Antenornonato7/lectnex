@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:53-03:00",
+  "atualizado_em": "2026-12-10T12:56-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -131,11 +131,15 @@
     ],
     [
      "12:35",
-     165523.0
+     165520.0
     ],
     [
-     "12:38",
-     165475.0
+     "12:40",
+     165535.0
+    ],
+    [
+     "12:41",
+     165476.0
     ]
    ]
   },
@@ -328,11 +332,15 @@
     ],
     [
      "12:50",
-     5.7443
+     5.7445
     ],
     [
-     "12:53",
-     5.741
+     "12:55",
+     5.7478
+    ],
+    [
+     "12:56",
+     5.7488
     ]
    ]
   },
@@ -708,7 +716,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.07,
+    "ibov30": -0.08,
     "dolar30": 0.04
    },
    {
@@ -721,7 +729,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.15,
+    "ibov30": -0.12,
     "dolar30": 0.05
    },
    {
@@ -759,6 +767,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:49",
+    "titulo": "Análise: Por que a escolha de Trabuco ainda não mudou os planos do Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeUE4T18yZ2t0Tm5jWnNJTDJzZlhObHJJZjNtdFhUbFg0TGVZRG9QbmVDcUNuTkVoaU9WNDBFMUVRcW1fUFl1U3J6Mm5OT201eFRFenZIbXE1bS16NmdibEZLcGxVdVNTcGxxYmxoY3c1M3ktcy1iSzZSTV96amppWWlQckV1dWhaZ0hwNGV3Qm9WX2lXMGdxMjNNNkRkeW1mQ2hwSlJKa1pXU2NQM2drNnZrZ2NCU2FvWDIzTVV3OTAyNjhRR0V4YtIB1wFBVV95cUxOWmZ2c0dHV3ZMZWI5aXZGQVd1TGpERUplUkR3V1otcVhCcTNpTWVNZkZTUXhpb1FwMXhlSGNDR1ZHak9taXJXQnA5R18xRS14Q3k4OXM2X0d5T2ktcTVGR0lhckJBX1lrYUktSGtib0hCNFB3LTMwMm90c1dJR0dYc3RsQzFBRG1pcmRXVm9Dc092dVpwOGxmWE44aGIzN2J1a25FSkFUb2VVZVZPODJwX2NTa1J0cGJuWDBLQUNpWG9fT3RxN3hIeExNbUtLZkYzODdOako2QQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1448,6 +1470,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Análise: Por que a escolha de Trabuco ainda não mudou os planos do Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeUE4T18yZ2t0Tm5jWnNJTDJzZlhObHJJZjNtdFhUbFg0TGVZRG9QbmVDcUNuTkVoaU9WNDBFMUVRcW1fUFl1U3J6Mm5OT201eFRFenZIbXE1bS16NmdibEZLcGxVdVNTcGxxYmxoY3c1M3ktcy1iSzZSTV96amppWWlQckV1dWhaZ0hwNGV3Qm9WX2lXMGdxMjNNNkRkeW1mQ2hwSlJKa1pXU2NQM2drNnZrZ2NCU2FvWDIzTVV3OTAyNjhRR0V4YtIB1wFBVV95cUxOWmZ2c0dHV3ZMZWI5aXZGQVd1TGpERUplUkR3V1otcVhCcTNpTWVNZkZTUXhpb1FwMXhlSGNDR1ZHak9taXJXQnA5R18xRS14Q3k4OXM2X0d5T2ktcTVGR0lhckJBX1lrYUktSGtib0hCNFB3LTMwMm90c1dJR0dYc3RsQzFBRG1pcmRXVm9Dc092dVpwOGxmWE44aGIzN2J1a25FSkFUb2VVZVZPODJwX2NTa1J0cGJuWDBLQUNpWG9fT3RxN3hIeExNbUtLZkYzODdOako2QQ?oc=5",
+   "publicado": "2026-12-10T12:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1477,7 +1511,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:53-03:00",
+ "atualizado_em": "2026-12-10T12:56-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1488,9 +1522,22 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Análise: Por que a escolha de Trabuco ainda não mudou os planos do Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeUE4T18yZ2t0Tm5jWnNJTDJzZlhObHJJZjNtdFhUbFg0TGVZRG9QbmVDcUNuTkVoaU9WNDBFMUVRcW1fUFl1U3J6Mm5OT201eFRFenZIbXE1bS16NmdibEZLcGxVdVNTcGxxYmxoY3c1M3ktcy1iSzZSTV96amppWWlQckV1dWhaZ0hwNGV3Qm9WX2lXMGdxMjNNNkRkeW1mQ2hwSlJKa1pXU2NQM2drNnZrZ2NCU2FvWDIzTVV3OTAyNjhRR0V4YtIB1wFBVV95cUxOWmZ2c0dHV3ZMZWI5aXZGQVd1TGpERUplUkR3V1otcVhCcTNpTWVNZkZTUXhpb1FwMXhlSGNDR1ZHak9taXJXQnA5R18xRS14Q3k4OXM2X0d5T2ktcTVGR0lhckJBX1lrYUktSGtib0hCNFB3LTMwMm90c1dJR0dYc3RsQzFBRG1pcmRXVm9Dc092dVpwOGxmWE44aGIzN2J1a25FSkFUb2VVZVZPODJwX2NTa1J0cGJuWDBLQUNpWG9fT3RxN3hIeExNbUtLZkYzODdOako2QQ?oc=5",
+   "publicado": "2026-12-10T12:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Our top and bottom stocks over what has been a stunningly wild month in the market",
    "fonte": "CNBC",
@@ -1633,6 +1680,17 @@
    "tickers": []
   },
   {
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
@@ -1652,31 +1710,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
-   "publicado": "2026-12-10T10:56-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe a R$ 5,74 e Bolsa cai mais de 1% após aprovação de projeto fiscal na Câmara",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
-   "publicado": "2026-12-10T09:54-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
