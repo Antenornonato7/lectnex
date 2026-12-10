@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T13:38-03:00",
+  "atualizado_em": "2026-12-10T14:08-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     165153.0
+     165176.0
     ],
     [
-     "13:23",
-     165158.0
+     "13:25",
+     165206.0
+    ],
+    [
+     "13:30",
+     165294.0
+    ],
+    [
+     "13:35",
+     165230.0
+    ],
+    [
+     "13:40",
+     165230.0
+    ],
+    [
+     "13:45",
+     165083.0
+    ],
+    [
+     "13:50",
+     165123.0
+    ],
+    [
+     "13:53",
+     165235.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.746
+     5.7466
     ],
     [
-     "13:38",
-     5.744
+     "13:40",
+     5.7506
+    ],
+    [
+     "13:45",
+     5.745
+    ],
+    [
+     "13:50",
+     5.7448
+    ],
+    [
+     "13:55",
+     5.7451
+    ],
+    [
+     "14:00",
+     5.7425
+    ],
+    [
+     "14:05",
+     5.7446
+    ],
+    [
+     "14:08",
+     5.743
     ]
    ]
   },
@@ -838,6 +886,21 @@
     "dolar30": -0.08
    },
    {
+    "hora": "12:20",
+    "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.01,
+    "dolar30": -0.08
+   },
+   {
     "hora": "12:34",
     "titulo": "Selic em 13,75% de novo: o financiamento imobiliário pode ficar mais barato?",
     "fonte": "InfoMoney",
@@ -888,14 +951,40 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.02
+    "ibov30": 0.08,
+    "dolar30": -0.01
    },
    {
     "hora": "13:31",
     "titulo": "Veja como cada senador votou na PEC do ajuste fiscal",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-como-cada-senador-votou-a-pec-do-ajuste-fiscal.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.04
+   },
+   {
+    "hora": "13:40",
+    "titulo": "Senado começa a analisar projeto de lei do ajuste fiscal, que já passou pela Câmara",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.1
+   },
+   {
+    "hora": "13:46",
+    "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
     "impacto": "medio",
     "ativos": [
      "DI"
@@ -1591,6 +1680,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Selic em 13,75% de novo: o financiamento imobiliário pode ficar mais barato?",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN1pBaVBCUFFBN1ZodUswdnJSYWNFMktuMUdsdmZ2Q0VuR0V6ODg0Y2U3MVk5SlAtTkRWYmFKR2k5cXZjMWJlTHFIZVRfYmpqMUZ2SWQ0MEk4eTlfUjVxSWladk9Qd0s2bVNzWUgyNDVDZF8zMTVSVENRWVpyaGhSUUYtNG90LUpqRmtYVDFDM1dOTm8xRngzVHY0LTV4NDQxaG5waER3WVJYcDJLWEgwZ9IBtgFBVV95cUxOVWdhOGVSZTM2Z1paZ1VGblFuU3d1X3pYNGhlcWo1bHc2VGlfY2dRaC1meXV3Ui1VT3l4aUFUZ3RiN3NaVGs5WU5zR0dJMVF3YnllT01vZFFEbU4xSU9GbndIdG8xTnRsZU0wRlgyVGkzeUkxYVFMSUlLNEZfbU5vRjd0TnJ6ZEVhRHFGaUFUdUNCV2p0U3ZYb0VlUHB6dVc5bld2VzdmbVdxVVZVNHl4cWFRQmVSQQ?oc=5",
@@ -1646,6 +1748,28 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Senado começa a analisar projeto de lei do ajuste fiscal, que já passou pela Câmara",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
+   "publicado": "2026-12-10T13:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
+   "publicado": "2026-12-10T13:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1675,7 +1799,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T13:38-03:00",
+ "atualizado_em": "2026-12-10T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1689,6 +1813,41 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
+   "publicado": "2026-12-10T14:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html",
+   "publicado": "2026-12-10T13:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Senado começa a analisar projeto de lei do ajuste fiscal, que já passou pela Câmara",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
+   "publicado": "2026-12-10T13:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Veja como cada senador votou na PEC do ajuste fiscal",
    "fonte": "Folha",
@@ -1783,6 +1942,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; dólar e petróleo sobem",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T12:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "BofA vê Ibovespa aos 190 mil pontos em 2027, mas reduz exposição ao Brasil e à América Latina; entenda",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONVpMM0VtOVlabzFINGtidUI3WC02aS1DaG9CRUJQbE5BajViaFpVR0ZUMHNQNEhBT3YyR1dEN21KS2hSRmtBS3ZkNjN3VmlKUFN4MEYzR0NESy1KemVwOHBKOXFlY3BYSldxbWVaWUpramhnb253d1d4NDlES09FUXN2em9sV3NxQnpmSkxpMmRDOWp5cGlrTEJoTmlNMEVlZUpTUG1GVFhxYVh0N3c?oc=5",
@@ -1806,19 +1978,6 @@
    "tickers": []
   },
   {
-   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T12:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa pode chegar a 190 mil pontos em 2027, mas alta será seletiva, diz BofA",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzNmVTRQMXROVDYza0FOc1RxRXpseHA4MFprZWxsRUd1T0xXbVBKMW9SdDJGLU5BZVZGbWhxakhrMldZcFBmaXZfTzlZXzZub2VWQzVRNG5XWFpXb01ZQjgyVURKbHljdDRwZGl2cm12RjM5Zk5GRzhDSkxnOUpJbXdhZ0JudWJKZk9yOHJoTTVHVnBGVS1DOXNXZnNwZ1YzUVI3VzNqbHNkRzRZS0Y4QnJhQjBYN2PSAbwBQVVfeXFMTmtGcDJlQ0QzelQyMTZxa0YySEsyVDZvdkZtNEJqR0V6QVYzSTdoY2hpMzZBOVZCQ2c1UHpWMzNZcTBoTmJJQl8xbjdTdTU5VldPdnVIcHVoRDJWRmRxbldwazdFYWNuYzMxZUpncmJ0TEN4WlJpaGJ2NnNtTGpBdk5BWVpGdl9HWGdCaW04VTFSUUpod1RMRnI0UUpwZHFVakQwdXlQS0xrWXZlNkpHdWp4NUY2YnoxLWhyUHM?oc=5",
@@ -1830,45 +1989,10 @@
    "tickers": []
   },
   {
-   "titulo": "Petróleo ultrapassa os US$ 90 com expectativa de maior oferta e dólar forte",
-   "fonte": "Bloomberg Línea",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQXgwT2JWRnhxZFhpdTVYVTdYYzJ4NXM3YVVzcE1oM0dkbmQzaXlUSzRtV3Zjc0FyRFR1SlZSTFJGYV9OcmlnaVpDTmtFZVBkbnRLT01iaDA3d3F4bURNM0VZbmNpZmM2cTRmU3ZDR3dDLWZQbG5sS1p1SmxRUmhmMlZSSXI2ZnlyWFJnNXVNWjNYTXNZbDBaZDBrUEV5elM3R0daa0VuQ0Y4YjNkOEF3Q3Rma3FaQk90dWfSAc4BQVVfeXFMTlREcUV6YzZpRi1CRlJYRHNzZVUtZGF0QXRzaFoxcDZtRlYzb25SRDRjREc2NWZEN3JYZHRZcHVLcnUydUR1eUR3blVvRk5XSXAyelVpMXBaWV93dlFzM2ZtY2tMR25raG81OUhBNElGSHdaT09hc3JrZVRFNnh6QTVoUkxCeWdrS09TcVBUVXViSWtmZ0dYNzNZaF9GejRzdFdkTVVfeVpvVEk3VE1janNvbWdXUmp3cWFzZXNZZW1HQzFZU0RUdUNKdWhzVHc?oc=5",
-   "publicado": "2026-12-10T12:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Inflação nos EUA segue alta apesar de queda dos preços ao consumidor em novembro",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-segue-alta-apesar-de-queda-dos-precos-ao-consumidor-em-novembro.shtml",
    "publicado": "2026-12-10T12:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
-   "publicado": "2026-12-10T11:51-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
-   "publicado": "2026-12-10T11:46-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
