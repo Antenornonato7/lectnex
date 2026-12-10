@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:20-03:00",
+  "atualizado_em": "2026-12-10T12:23-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -107,7 +107,11 @@
     ],
     [
      "12:05",
-     165534.0
+     165558.0
+    ],
+    [
+     "12:08",
+     165551.0
     ]
    ]
   },
@@ -276,7 +280,11 @@
     ],
     [
      "12:20",
-     5.7424
+     5.7408
+    ],
+    [
+     "12:23",
+     5.7415
     ]
    ]
   },
@@ -599,7 +607,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.31,
+    "ibov30": -0.3,
     "dolar30": 0.16
    },
    {
@@ -627,7 +635,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.05
    },
    {
     "hora": "12:01",
@@ -1347,7 +1355,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:20-03:00",
+ "atualizado_em": "2026-12-10T12:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1468,6 +1476,18 @@
    "tickers": []
   },
   {
+   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+   "publicado": "2026-12-10T11:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
@@ -1526,18 +1546,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Prefixados do Tesouro sobem após Copom e Fed, enquanto IPCA+ recuam",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdXNmV3VKS1ZkaU1sTl9EbWVpOXplVGYxRWJjU2JrQkx1bGRiT0R1LWh5NC1xRmdUcmJkOFhOTDZtQy1jWUNuYVFQOWVueFlueDQ0eG9ueGI5d1VQQ3ZOd2x5eDY0Yk1ER3g0dFlXZFJheHFIdjYtNTJwMFBRcEI3UG43VlNqeVFzTU5zSkEtc23SAZYBQVVfeXFMTU8xN1ozbm5VQ2R6TEg0d2NILWR0RWZTQk96SDVqZGRJQ3dTNGR1QzA3anBHUjc3WlFfeHRob3pYSFdjaW9uMGdDWTdTTzRxa292RnU3QkJPUXVFdUYxWWZHdnFLVUsyVFpvSnpYbEFEOXVQaHRXV0Q4Rnl6eWlINDZkOXBDY24zWjBmMF9vVG1ZZTZ5Snhn?oc=5",
-   "publicado": "2026-12-10T10:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
