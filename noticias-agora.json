@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T16:55-03:00",
+  "atualizado_em": "2026-12-10T16:58-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -327,7 +327,11 @@
     ],
     [
      "16:40",
-     165208.0
+     165216.0
+    ],
+    [
+     "16:43",
+     165169.0
     ]
    ]
   },
@@ -716,7 +720,11 @@
     ],
     [
      "16:55",
-     5.7799
+     5.7792
+    ],
+    [
+     "16:58",
+     5.7802
     ]
    ]
   },
@@ -1390,6 +1398,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": 0.13
+   },
+   {
+    "hora": "16:37",
+    "titulo": "Cacau perde 3,44% em Nova York com avanço dos estoques e dólar forte",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3NEX1ozNDBJbmRjOVh6OTZrd3VNZ2V2VThZWTdpS0FtdlRyOU1zWTRvamlsM0xMa2ZmWkxpTnhRWWJBaTFocEtETG5RVGQwSW5jQkRVUy14aF8ycE1SUTNRMEVtOTF1aU9XQkFJNV9RVzg2ZzN2ZFBlV2ZYUG1lRWJlWDFJQk9ZMFN1Qk5iMmwzdURwOXNyT3Z3cDNDZnhRSURZ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -2282,6 +2303,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Cacau perde 3,44% em Nova York com avanço dos estoques e dólar forte",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3NEX1ozNDBJbmRjOVh6OTZrd3VNZ2V2VThZWTdpS0FtdlRyOU1zWTRvamlsM0xMa2ZmWkxpTnhRWWJBaTFocEtETG5RVGQwSW5jQkRVUy14aF8ycE1SUTNRMEVtOTF1aU9XQkFJNV9RVzg2ZzN2ZFBlV2ZYUG1lRWJlWDFJQk9ZMFN1Qk5iMmwzdURwOXNyT3Z3cDNDZnhRSURZ?oc=5",
+   "publicado": "2026-12-10T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2311,18 +2343,30 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T16:55-03:00",
+ "atualizado_em": "2026-12-10T16:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Cacau perde 3,44% em Nova York com avanço dos estoques e dólar forte",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3NEX1ozNDBJbmRjOVh6OTZrd3VNZ2V2VThZWTdpS0FtdlRyOU1zWTRvamlsM0xMa2ZmWkxpTnhRWWJBaTFocEtETG5RVGQwSW5jQkRVUy14aF8ycE1SUTNRMEVtOTF1aU9XQkFJNV9RVzg2ZzN2ZFBlV2ZYUG1lRWJlWDFJQk9ZMFN1Qk5iMmwzdURwOXNyT3Z3cDNDZnhRSURZ?oc=5",
+   "publicado": "2026-12-10T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Queda do real está perto do limite e dólar tende a R$ 5,50 em 2027, projeta estrategista",
    "fonte": "Exame",
