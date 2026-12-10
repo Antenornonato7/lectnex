@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T17:08-03:00",
+  "atualizado_em": "2026-12-10T17:38-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     165234.0
+     165210.0
+    ],
+    [
+     "16:55",
+     165225.0
+    ],
+    [
+     "17:00",
+     165480.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.7782
+     5.7786
     ],
     [
-     "17:08",
-     5.7782
+     "17:10",
+     5.7781
+    ],
+    [
+     "17:15",
+     5.7732
+    ],
+    [
+     "17:20",
+     5.769
+    ],
+    [
+     "17:25",
+     5.7682
+    ],
+    [
+     "17:30",
+     5.7636
+    ],
+    [
+     "17:35",
+     5.7659
+    ],
+    [
+     "17:38",
+     5.7666
     ]
    ]
   },
@@ -1408,7 +1440,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": 0.03,
     "dolar30": 0.13
    },
    {
@@ -1422,7 +1454,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.02
    },
    {
     "hora": "16:59",
@@ -1435,7 +1467,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.2
+   },
+   {
+    "hora": "16:59",
+    "titulo": "Ajuste fiscal menor pode deixar menos seguro o crescimento",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ajuste-fiscal-menor-pode-deixar-menos-seguro-o-crescimento/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.2
    },
    {
     "hora": "17:00",
@@ -1448,72 +1493,93 @@
     ],
     "tickers": [],
     "ibov30": null,
+    "dolar30": -0.22
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.22
+   },
+   {
+    "hora": "17:12",
+    "titulo": "Dólar à vista avança com perspectiva de juros elevados nos EUA",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONldiMzlQVmNDSjloN0l6M3JkWTV2VXNJbkE3UDF3T2tRQ3ZPNDhnZTI4WmpMVS1tbFJVWkExRlY0dzE2UnFQWTJ6b3FpaFRnbFRRR1FLLUl0UXNQWjd3YkVpYjNfaTFGTmVVLV92a3liY2Z6NGxyUzUtUGttcnRvV0FGZGROb2VNNkc0TGk1Q3R6Y01lNUxYbnpobDNsbk5PWFJFVXhiODdKU3VZRmgxRDc4Q1U4dF82SUtqbNIBywFBVV95cUxQaHRQT1ItRWpuYnBMT2I1dmZnOTIyRXR1RG1TMXlDSWNwOFlqaFRiLTdKdWs5QkJqZEE1RUVmWkV6MlplYkhMT0RYNjZ5R3c0Y1BadXZIOUtoSHJVdVd1M0huZWNhYWZtRk9wWEVDbUE1TEYzc1JjOG8wS1p6NDNBXzBoUnM0MFNLRjRKa3YtdG5XOGFGUDRraXdzaFhOZVY3MTlXQ2Q3bUpQV1ExNW0wOW9uWHFhUXhaUl85OFpzR2c2RUtYR2tYUEZWUQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.2
+   },
+   {
+    "hora": "17:21",
+    "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:24",
+    "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQdIB6AFBVV95cUxQZEsxaE0xNzZfYVM3UGZ6Nzl6b1JhdkV4STdhcGJITjhxM3gwTnYyVzYwVklZMTZha3pDSnV1MU92bTgyVF9LUmZ0M213dVZobWNGdXY0WVFMUTNabnBvTTVjcFRVYzBKYS1FWDdTS0xKQktPcV9qRG1hWWpPS3NXaERPdWQ3bEZmOER4UjRMRUt2NWRoa2haYzVDWDBKYXotTU43aWMxU2NfbnRkdjl2NjlSWjl0bldpYkFMQ2xhUk8zaHRqWmRjMzM3eXJxbXdVbnR6SjBlbWJjOGJEazJXMW9jdElxdlVa?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:24",
+    "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:25",
+    "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa mira inflação dos EUA após a Superquarta. O que está em jogo para os juros?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQOGZUS19mVVpOTTdqeHg1NUFfbWJ2anhkQ0prYVRaWDlwWVcwRnNXM001X0Q4NUptUThzQkdIOFFnSk5zVTVESkliZTJUaGlYbEdsY1pLQ1ZNVVVTYUNMaU00NS1kNjVsZjJpbmtuRl9fWDhXeW96d2d4aHBNRUFhM0J0Mm0zQ1RvMV9BTVBienhjMm5vT3hBX1dQelUxMHhjZWxPZ0twajVVSEdoT1RWTHpudkVPNkZHREViRHp0eU5ZR0VkME4zSzA1MF96V1RJVU10dEZ5b09BNU05dk5KU2lHQQ?oc=5",
-   "publicado": "2026-12-10T04:38-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed sobe juros, Copom mantém Selic: como Ibovespa e dólar podem reagir após decisões?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdnAtRjZkanpBYVRBVE9xUzB0M3JvcmxjbDVRMzNCcGxFRFdEYWNPY1RxQVdnY2RiRFdxLTM0YUdBdV9HU0pfd2hfZGNVSVRIUmZQWjh5SVRGT1pkdjZyS3c0TDRmeGNJSVR5eHIxR19EaUlBQlg4WXVyRjd5ZjM5X2xMUXFMbTk4cEs3TU9iSXFpeG52RnBzbENLNUwwZnFwWGl4X3A2YTk0VTI0WkpjcC1UaFphUTROcWtFYlJ30gHDAUFVX3lxTFB1OHJZQmRxUWJPRkJtWURHSU9kTHF6cGx6OUplUGp2UldJZ3BzYXlOdzZJckVJaWpodGZGR0loV3FjZWlqOEJVQk1CaFI0a0w2RDFJb1A2NWM4Y0ZQcWZBcU5PemFrNUxuNktxMkJIbUVpLWNSQ0ZJcURldkgtcGk4MXVQeWZrMF9YbTdsSGJxVTREUWE0MFhjakdpRE15SDRPUFhPOHozSGFpelBVYnQydmlWMWc1WWhLajFzbWVCR0c3MA?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Com inflação na mira, Copom mantém Selic em 13,75% ao ano, e Fed eleva os juros dos EUA em 0,25 ponto",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOdXRuNERnMlZ5dE5jQzFWdm5aTmlFek4zbXEtNU14cURfUUNrbGU3WmNyb1VIRUF4dkZrVVd5dF9rbTdIRnFJS05qcHdIR1VKcE9rVk1hclJlb0FVbDVGemgySy1WZk55cU10anVRMTFSa25BbVhQSm5heGtmeUw5ZERvRUNPNkFSSHNKOGE5RVphc2p0dXpHQm8tYTlodUxkTWhpcjlNOWxndXllQ1NlbFFVOEw0VENsQzdEYVdXX3BqRFNjUFIwemN4dU80eHVpTjVqZnFUWjVLanZtV3ZJeVRlU29NWE5malHSAfgBQVVfeXFMUFV1R2xNOENBY1ZIWENuX1AxdlA5OTRFVlV0OUlKQjhUcFJsUnVjVVhzUVdKRURKOTNISFFSSUVCWmFXSWhvUU10VmtNcnZYbXFpeHJUUWFXUHFHbXlZNkFCLWFDZjJqei1Ed2czVVdCQ3hlOWFDVTZMbTNfV0tzeWJOZU0xLW1XWjN4bFdyYUJDY3lFdWd1S3g1Z2FuY3FUVVZHdFpWM0txMkw3MGRoTnZlRktmVzBkMktVMkh1ZVNteWI4X09uWWVERFk2eERBUS1JcVBoTHAzWFVmNTBXQTctVi03dllia0d4T21mOUxiekJib3pkeUQ?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Copom quer observar riscos antes de se mexer, diz Guardado, do BNP",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM0stbm12NWJEZFgtbkF2cE5IT1J0SUlvdExRUlUwczFfd0F0UkFyNWJxamxyb2tHZFFyeUVuVHI4Z0NRYzRSdzJfeUVzN2U1dkpkMGo2SkctVVJDQ1VwWWd5YmZGMXdJZEZuOG5SZnM1WTVwV2VaZzB3cDV6RGQ1OUlKYlZveFE1TmdkTlZmTDc0ZXNtN2g4dkd3XzlvRzVmeThjT0g0WjVFN1BfbFRkWEJJeUs3ekdMaXJ3Y3E3OA?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Copom quer observar riscos antes de se mexer, diz Guardado, do BNP",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUkZabW5GVjB2d2NtMHFWbHFGU2F1WDEydUdCZ3ZjRFdzOS1tYkZ1aHloV2FDX2J6WnFZUWFKMjhtSXJrS2tYUnlITU12YllhZ0hKZzNkWlZWdTJ0TVdwbzZyZFQ2b1hrR3ZYVGd6ZmppV1QtTmpWUHNKanEyVW1LZVFKQWJvOUNzTEI1TmhDM0VMM0pyenVWVUItZ0xLTjRJSV94U3hXVWdiRnM2YVBZRXlhSngxa0ZHWDdzN3p0Qm9pOWRKU2NCT2R3aXgzQdIBzgFBVV95cUxQUkZabW5GVjB2d2NtMHFWbHFGU2F1WDEydUdCZ3ZjRFdzOS1tYkZ1aHloV2FDX2J6WnFZUWFKMjhtSXJrS2tYUnlITU12YllhZ0hKZzNkWlZWdTJ0TVdwbzZyZFQ2b1hrR3ZYVGd6ZmppV1QtTmpWUHNKanEyVW1LZVFKQWJvOUNzTEI1TmhDM0VMM0pyenVWVUItZ0xLTjRJSV94U3hXVWdiRnM2YVBZRXlhSngxa0ZHWDdzN3p0Qm9pOWRKU2NCT2R3aXgzQQ?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Copom mantém Selic em 13,75%: onde investir antes que os juros voltem a cair",
    "fonte": "Exame",
@@ -2365,10 +2431,91 @@
    "tickers": []
   },
   {
+   "titulo": "Ajuste fiscal menor pode deixar menos seguro o crescimento",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-menor-pode-deixar-menos-seguro-o-crescimento/",
+   "publicado": "2026-12-10T16:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Quem tem a maior taxa de inflação entre os países do G-20?",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/pedro-fernando-nery/quem-tem-a-maior-taxa-de-inflacao-entre-os-paises-do-g-20/",
    "publicado": "2026-12-10T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+   "publicado": "2026-12-10T17:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista avança com perspectiva de juros elevados nos EUA",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONldiMzlQVmNDSjloN0l6M3JkWTV2VXNJbkE3UDF3T2tRQ3ZPNDhnZTI4WmpMVS1tbFJVWkExRlY0dzE2UnFQWTJ6b3FpaFRnbFRRR1FLLUl0UXNQWjd3YkVpYjNfaTFGTmVVLV92a3liY2Z6NGxyUzUtUGttcnRvV0FGZGROb2VNNkc0TGk1Q3R6Y01lNUxYbnpobDNsbk5PWFJFVXhiODdKU3VZRmgxRDc4Q1U4dF82SUtqbNIBywFBVV95cUxQaHRQT1ItRWpuYnBMT2I1dmZnOTIyRXR1RG1TMXlDSWNwOFlqaFRiLTdKdWs5QkJqZEE1RUVmWkV6MlplYkhMT0RYNjZ5R3c0Y1BadXZIOUtoSHJVdVd1M0huZWNhYWZtRk9wWEVDbUE1TEYzc1JjOG8wS1p6NDNBXzBoUnM0MFNLRjRKa3YtdG5XOGFGUDRraXdzaFhOZVY3MTlXQ2Q3bUpQV1ExNW0wOW9uWHFhUXhaUl85OFpzR2c2RUtYR2tYUEZWUQ?oc=5",
+   "publicado": "2026-12-10T17:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+   "publicado": "2026-12-10T17:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQdIB6AFBVV95cUxQZEsxaE0xNzZfYVM3UGZ6Nzl6b1JhdkV4STdhcGJITjhxM3gwTnYyVzYwVklZMTZha3pDSnV1MU92bTgyVF9LUmZ0M213dVZobWNGdXY0WVFMUTNabnBvTTVjcFRVYzBKYS1FWDdTS0xKQktPcV9qRG1hWWpPS3NXaERPdWQ3bEZmOER4UjRMRUt2NWRoa2haYzVDWDBKYXotTU43aWMxU2NfbnRkdjl2NjlSWjl0bldpYkFMQ2xhUk8zaHRqWmRjMzM3eXJxbXdVbnR6SjBlbWJjOGJEazJXMW9jdElxdlVa?oc=5",
+   "publicado": "2026-12-10T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQQ?oc=5",
+   "publicado": "2026-12-10T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+   "publicado": "2026-12-10T17:25-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -2403,7 +2550,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T17:08-03:00",
+ "atualizado_em": "2026-12-10T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2413,9 +2560,68 @@
   "Estadão",
   "Exame",
   "Folha",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+   "publicado": "2026-12-10T17:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQQ?oc=5",
+   "publicado": "2026-12-10T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+   "publicado": "2026-12-10T17:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista avança com perspectiva de juros elevados nos EUA",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONldiMzlQVmNDSjloN0l6M3JkWTV2VXNJbkE3UDF3T2tRQ3ZPNDhnZTI4WmpMVS1tbFJVWkExRlY0dzE2UnFQWTJ6b3FpaFRnbFRRR1FLLUl0UXNQWjd3YkVpYjNfaTFGTmVVLV92a3liY2Z6NGxyUzUtUGttcnRvV0FGZGROb2VNNkc0TGk1Q3R6Y01lNUxYbnpobDNsbk5PWFJFVXhiODdKU3VZRmgxRDc4Q1U4dF82SUtqbNIBywFBVV95cUxQaHRQT1ItRWpuYnBMT2I1dmZnOTIyRXR1RG1TMXlDSWNwOFlqaFRiLTdKdWs5QkJqZEE1RUVmWkV6MlplYkhMT0RYNjZ5R3c0Y1BadXZIOUtoSHJVdVd1M0huZWNhYWZtRk9wWEVDbUE1TEYzc1JjOG8wS1p6NDNBXzBoUnM0MFNLRjRKa3YtdG5XOGFGUDRraXdzaFhOZVY3MTlXQ2Q3bUpQV1ExNW0wOW9uWHFhUXhaUl85OFpzR2c2RUtYR2tYUEZWUQ?oc=5",
+   "publicado": "2026-12-10T17:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+   "publicado": "2026-12-10T17:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Quem tem a maior taxa de inflação entre os países do G-20?",
    "fonte": "Estadão",
@@ -2430,7 +2636,7 @@
   {
    "titulo": "Ajuste fiscal menor pode deixar menos seguro o crescimento",
    "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/tipo_conteudo/analise/ajuste-fiscal-menor-pode-deixar-menos-seguro-o-crescimento/",
+   "url": "https://www.estadao.com.br/economia/ajuste-fiscal-menor-pode-deixar-menos-seguro-o-crescimento/",
    "publicado": "2026-12-10T16:59-03:00",
    "impacto": "medio",
    "ativos": [
@@ -2486,7 +2692,7 @@
    "titulo": "No vermelho: Ibovespa perde 3 mil pontos com PEC ‘desidratada’ e tombo de Wall Street",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNzFPMWh5N2xKWHdTS2pjRU9ocV9EaE9ZTjNKNE9CNE94X2NESGFtMHF4eEw4Y2Fkb0E2RVk4Ujl2U2JtQlAzRlNBVnZ6ejNUYldSR0xDTHdvY05fOEF4NzFnTVY4a183blM0SkxLUEFWVnVIUHVDaHhBT1hXLWQyU0NwaEJzOS1lSWh6Wl9NZXV3a0swZG5icm1CQ014VXY4TlhyQUFMZjVMTnl2WjFGWW56Yw?oc=5",
-   "publicado": "2026-12-10T15:49-03:00",
+   "publicado": "2026-12-10T15:54-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -2518,18 +2724,6 @@
    "tickers": []
   },
   {
-   "titulo": "Brasil emite 4,5 bi de iuanes em títulos no mercado da China",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONWdRY1lzNFRzdFJJYjRLV0x3T0ZmZExsM1JMeDFuZlVQVkFRTW9MTjE2NWNrdlhjLThHVmkzOHJjT0ptX0tNVTRjSW4xSU5jY3ZuZzJIZU1mbVF0NUtjVmhabEU4WVc4NjN4eXFOdzlBejc5dFM1OFdzelRKRkJZZGo1SEJ4aGY4VnlBcUduaEsyNVlEYkRvZ2NjZUFvMlpJUFZFUU9TeHA5RkdWT1NoakhicUFJN3BZX3c?oc=5",
-   "publicado": "2026-12-10T15:12-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
@@ -2550,41 +2744,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Sullivan: Four power-related stocks to play the next stage of the AI buildout",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/sullivan-power-insider-four-power-ai-stocks.html",
-   "publicado": "2026-12-10T14:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nvidia’s China problem: A map through the indictments",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
-   "publicado": "2026-12-10T14:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump diz que EUA vão prorrogar trégua comercial com a China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-diz-que-eua-vao-prorrogar-tregua-comercial-com-a-china.shtml",
-   "publicado": "2026-12-10T14:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
