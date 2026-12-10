@@ -1,0 +1,45 @@
+# Reel pessoal do mês no trade (resultado do próprio dono, registrado no Lectnex PRO) → Telegram privado, com capa e legenda.
+# Os dados chegam já em escala 0–100 (sem valores em reais), porque as entradas de execução ficam visíveis no repositório público.
+name: Reel pessoal
+run-name: Reel pessoal ${{ inputs.titulo }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      titulo:
+        description: 'Rótulo da execução (ex.: dezembro)'
+        default: 'do mês'
+      dados:
+        description: 'JSON: {"mes","dias":[["dd/mm",0-100],...],"acerto","ops"}'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar e enviar
+        env:
+          REEL_DADOS: ${{ inputs.dados }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
+        run: |
+          pip install -q pillow==12.0.0 numpy || pip install -q pillow numpy
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
+          T="$RUNNER_TEMP"
+          python3 scripts/reel_pessoal.py "$T/reel.mp4" --capa "$T/capa.png" --legenda "$T/leg.txt"
+          python3 - "$T" <<'PY'
+          import io, os, sys, html
+          sys.path.insert(0, 'scripts')
+          from kit import tg_album, tg_texto, tg_video
+          from PIL import Image
+          t = sys.argv[1]
+          tg_video(open(f'{t}/reel.mp4', 'rb').read(), '🎬 <b>Reel pessoal: seu mês no trade</b> · legenda e capa logo abaixo')
+          buf = io.BytesIO(); Image.open(f'{t}/capa.png').convert('RGB').save(buf, 'JPEG', quality=90)
+          tg_album([buf.getvalue()], '🖼️ <b>Capa do Reel</b>. No Instagram, em "Editar capa", toque em "Adicionar da galeria" e escolha esta imagem.')
+          tg_texto('📝 <b>Legenda</b> (toque e segure para copiar):\n\n' + html.escape(open(f'{t}/leg.txt', encoding='utf-8').read()))
+          PY
