@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:18-03:00",
+  "atualizado_em": "2026-12-10T12:20-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -103,11 +103,11 @@
     ],
     [
      "12:00",
-     165340.0
+     165361.0
     ],
     [
-     "12:03",
-     165346.0
+     "12:05",
+     165534.0
     ]
    ]
   },
@@ -272,11 +272,11 @@
     ],
     [
      "12:15",
-     5.74
+     5.7434
     ],
     [
-     "12:18",
-     5.7435
+     "12:20",
+     5.7424
     ]
    ]
   },
@@ -584,7 +584,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.46,
+    "ibov30": -0.45,
     "dolar30": 0.37
    },
    {
@@ -599,7 +599,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.43,
+    "ibov30": -0.31,
     "dolar30": 0.16
    },
    {
@@ -613,7 +613,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.08
+    "dolar30": 0.14
    },
    {
     "hora": "11:51",
@@ -627,7 +627,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.09
+    "dolar30": 0.07
    },
    {
     "hora": "12:01",
@@ -650,6 +650,19 @@
     "impacto": "medio",
     "ativos": [
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:13",
+    "titulo": "Ibovespa pode chegar a 190 mil pontos em 2027, mas alta será seletiva, diz BofA",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzNmVTRQMXROVDYza0FOc1RxRXpseHA4MFprZWxsRUd1T0xXbVBKMW9SdDJGLU5BZVZGbWhxakhrMldZcFBmaXZfTzlZXzZub2VWQzVRNG5XWFpXb01ZQjgyVURKbHljdDRwZGl2cm12RjM5Zk5GRzhDSkxnOUpJbXdhZ0JudWJKZk9yOHJoTTVHVnBGVS1DOXNXZnNwZ1YzUVI3VzNqbHNkRzRZS0Y4QnJhQjBYN2PSAbwBQVVfeXFMTmtGcDJlQ0QzelQyMTZxa0YySEsyVDZvdkZtNEJqR0V6QVYzSTdoY2hpMzZBOVZCQ2c1UHpWMzNZcTBoTmJJQl8xbjdTdTU5VldPdnVIcHVoRDJWRmRxbldwazdFYWNuYzMxZUpncmJ0TEN4WlJpaGJ2NnNtTGpBdk5BWVpGdl9HWGdCaW04VTFSUUpod1RMRnI0UUpwZHFVakQwdXlQS0xrWXZlNkpHdWp4NUY2YnoxLWhyUHM?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1294,6 +1307,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode chegar a 190 mil pontos em 2027, mas alta será seletiva, diz BofA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzNmVTRQMXROVDYza0FOc1RxRXpseHA4MFprZWxsRUd1T0xXbVBKMW9SdDJGLU5BZVZGbWhxakhrMldZcFBmaXZfTzlZXzZub2VWQzVRNG5XWFpXb01ZQjgyVURKbHljdDRwZGl2cm12RjM5Zk5GRzhDSkxnOUpJbXdhZ0JudWJKZk9yOHJoTTVHVnBGVS1DOXNXZnNwZ1YzUVI3VzNqbHNkRzRZS0Y4QnJhQjBYN2PSAbwBQVVfeXFMTmtGcDJlQ0QzelQyMTZxa0YySEsyVDZvdkZtNEJqR0V6QVYzSTdoY2hpMzZBOVZCQ2c1UHpWMzNZcTBoTmJJQl8xbjdTdTU5VldPdnVIcHVoRDJWRmRxbldwazdFYWNuYzMxZUpncmJ0TEN4WlJpaGJ2NnNtTGpBdk5BWVpGdl9HWGdCaW04VTFSUUpod1RMRnI0UUpwZHFVakQwdXlQS0xrWXZlNkpHdWp4NUY2YnoxLWhyUHM?oc=5",
+   "publicado": "2026-12-10T12:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1323,7 +1347,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:18-03:00",
+ "atualizado_em": "2026-12-10T12:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1348,6 +1372,17 @@
     "WIN",
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode chegar a 190 mil pontos em 2027, mas alta será seletiva, diz BofA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzNmVTRQMXROVDYza0FOc1RxRXpseHA4MFprZWxsRUd1T0xXbVBKMW9SdDJGLU5BZVZGbWhxakhrMldZcFBmaXZfTzlZXzZub2VWQzVRNG5XWFpXb01ZQjgyVURKbHljdDRwZGl2cm12RjM5Zk5GRzhDSkxnOUpJbXdhZ0JudWJKZk9yOHJoTTVHVnBGVS1DOXNXZnNwZ1YzUVI3VzNqbHNkRzRZS0Y4QnJhQjBYN2PSAbwBQVVfeXFMTmtGcDJlQ0QzelQyMTZxa0YySEsyVDZvdkZtNEJqR0V6QVYzSTdoY2hpMzZBOVZCQ2c1UHpWMzNZcTBoTmJJQl8xbjdTdTU5VldPdnVIcHVoRDJWRmRxbldwazdFYWNuYzMxZUpncmJ0TEN4WlJpaGJ2NnNtTGpBdk5BWVpGdl9HWGdCaW04VTFSUUpod1RMRnI0UUpwZHFVakQwdXlQS0xrWXZlNkpHdWp4NUY2YnoxLWhyUHM?oc=5",
+   "publicado": "2026-12-10T12:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1433,18 +1468,6 @@
    "tickers": []
   },
   {
-   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
-   "publicado": "2026-12-10T11:05-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
@@ -1473,10 +1496,23 @@
   {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYXU1SFMtc0t2QUJWUWVLenNWZjV3b1NGbmg5amJ3aDFZZWZMbVlCU3NIUjZvUDlDSkFyVDFhdkVNQ05lSldyakpKNGFCZGw3LWZPR0RhMjdJc3V4amRsTUNpalNfa3NucFZ2Z2M0d2xsYktaY09qVFUxUk1ZRFhyQm84cXhiQ3BZWko4UlJwaExjVkVBcERjQldsLUVLS21Yd201VDBqSXc4TXNBWDBvOHdwV25kdjNFYnFtVVZSUEc2cE11VEdjOGlQT1RScUdBR3RYWVo1SkI5LXNZRkhRWGduMXI2NnZaekxMM3pPdW9wMXN6?oc=5",
-   "publicado": "2026-12-10T10:41-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
+   "publicado": "2026-12-10T10:39-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-10T10:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -1502,18 +1538,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
-   "publicado": "2026-12-10T10:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
