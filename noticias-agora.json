@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T13:25-03:00",
+  "atualizado_em": "2026-12-10T13:28-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -159,7 +159,11 @@
     ],
     [
      "13:10",
-     165174.0
+     165281.0
+    ],
+    [
+     "13:13",
+     165294.0
     ]
    ]
   },
@@ -381,6 +385,10 @@
     [
      "13:25",
      5.7433
+    ],
+    [
+     "13:28",
+     5.7455
     ]
    ]
   },
@@ -823,7 +831,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.18,
     "dolar30": 0.05
    },
    {
@@ -839,6 +847,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.08
+   },
+   {
+    "hora": "13:09",
+    "titulo": "Congresso altera pacote de ajuste fiscal e desidratação chega a R$ 25 bi; entenda as mudanças",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/congresso-pacote-ajuste-fiscal-desidratacao-entenda-mudancas/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1548,6 +1569,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Congresso altera pacote de ajuste fiscal e desidratação chega a R$ 25 bi; entenda as mudanças",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-pacote-ajuste-fiscal-desidratacao-entenda-mudancas/",
+   "publicado": "2026-12-10T13:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1577,7 +1609,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T13:25-03:00",
+ "atualizado_em": "2026-12-10T13:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1599,6 +1631,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Congresso altera pacote de ajuste fiscal e desidratação chega a R$ 25 bi; entenda as mudanças",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-pacote-ajuste-fiscal-desidratacao-entenda-mudancas/",
+   "publicado": "2026-12-10T13:09-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1761,17 +1804,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
    "publicado": "2026-12-10T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "PEC do ajuste fiscal devolve poder ao Executivo",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fernando-dantas/pec-do-ajuste-fiscal-devolve-poder-ao-executivo/",
-   "publicado": "2026-12-10T11:03-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
