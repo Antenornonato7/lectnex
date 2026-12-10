@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:33-03:00",
+  "atualizado_em": "2026-12-10T11:36-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -67,11 +67,15 @@
     ],
     [
      "11:15",
-     165864.0
+     165767.0
     ],
     [
-     "11:18",
-     165840.0
+     "11:20",
+     165795.0
+    ],
+    [
+     "11:21",
+     165961.0
     ]
    ]
   },
@@ -200,11 +204,15 @@
     ],
     [
      "11:30",
-     5.7229
+     5.7279
     ],
     [
-     "11:33",
-     5.72
+     "11:35",
+     5.7283
+    ],
+    [
+     "11:36",
+     5.728
     ]
    ]
   },
@@ -457,7 +465,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.14
+    "dolar30": -0.05
    },
    {
     "hora": "11:08",
@@ -470,7 +478,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.17
+    "dolar30": -0.03
    },
    {
     "hora": "11:26",
@@ -481,6 +489,19 @@
     "ativos": [
      "WIN",
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:34",
+    "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1044,6 +1065,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1073,7 +1105,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:33-03:00",
+ "atualizado_em": "2026-12-10T11:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1092,11 +1124,22 @@
    "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T11:29-03:00",
+   "publicado": "2026-12-10T11:34-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1262,18 +1305,6 @@
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
    "publicado": "2026-12-10T09:41-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
-   "fonte": "Agência Brasil",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
-   "publicado": "2026-12-10T09:39-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
