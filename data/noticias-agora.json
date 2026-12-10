@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:39-03:00",
+  "atualizado_em": "2026-12-10T12:08-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     165889.0
+     165924.0
     ],
     [
-     "11:24",
-     165960.0
+     "11:25",
+     166267.0
+    ],
+    [
+     "11:30",
+     166105.0
+    ],
+    [
+     "11:35",
+     166052.0
+    ],
+    [
+     "11:40",
+     166110.0
+    ],
+    [
+     "11:45",
+     165856.0
+    ],
+    [
+     "11:50",
+     165905.0
+    ],
+    [
+     "11:53",
+     165950.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
+     5.7352
+    ],
+    [
+     "11:40",
+     5.735
+    ],
+    [
+     "11:45",
      5.7355
     ],
     [
-     "11:39",
-     5.7324
+     "11:50",
+     5.7382
+    ],
+    [
+     "11:55",
+     5.7405
+    ],
+    [
+     "12:00",
+     5.7489
+    ],
+    [
+     "12:05",
+     5.7477
+    ],
+    [
+     "12:08",
+     5.7467
     ]
    ]
   },
@@ -427,6 +475,21 @@
     "dolar30": 0.12
    },
    {
+    "hora": "10:38",
+    "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.15,
+    "dolar30": 0.12
+   },
+   {
     "hora": "10:39",
     "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
     "fonte": "Estadão",
@@ -464,7 +527,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.15,
     "dolar30": -0.05
    },
    {
@@ -477,8 +540,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.1
+    "ibov30": -0.0,
+    "dolar30": 0.09
    },
    {
     "hora": "11:26",
@@ -492,14 +555,82 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.19,
+    "dolar30": 0.21
    },
    {
     "hora": "11:34",
     "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.37
+   },
+   {
+    "hora": "11:38",
+    "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.22
+   },
+   {
+    "hora": "11:46",
+    "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:51",
+    "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:01",
+    "titulo": "Senado retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:06",
+    "titulo": "Inflação nos EUA segue alta apesar de queda dos preços ao consumidor em novembro",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-segue-alta-apesar-de-queda-dos-precos-ao-consumidor-em-novembro.shtml",
     "impacto": "medio",
     "ativos": [
      "DI"
@@ -1008,6 +1139,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-10T10:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
@@ -1076,6 +1220,64 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
+   "publicado": "2026-12-10T11:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+   "publicado": "2026-12-10T11:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+   "publicado": "2026-12-10T11:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Senado retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+   "publicado": "2026-12-10T12:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Inflação nos EUA segue alta apesar de queda dos preços ao consumidor em novembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-segue-alta-apesar-de-queda-dos-precos-ao-consumidor-em-novembro.shtml",
+   "publicado": "2026-12-10T12:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1105,7 +1307,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:39-03:00",
+ "atualizado_em": "2026-12-10T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1121,34 +1323,10 @@
  ],
  "noticias": [
   {
-   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T11:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz BofA",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
-   "publicado": "2026-12-10T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Brasil emite quase R$ 4 bilhões em títulos no mercado da China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brasil-emite-quase-r-4-bilhoes-em-titulos-no-mercado-da-china.shtml",
-   "publicado": "2026-12-10T11:09-03:00",
+   "url": "https://www.cnbc.com/2026/12/10/rubio-zelenskyy-ukraine-war-peace-talks.html",
+   "publicado": "2026-12-10T12:06-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1157,10 +1335,10 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas dos DIs têm quedas leves com decisões sobre juros e pacote fiscal no foco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ0ZIVzhnZjRETGZITUdLQVp3LWhYenV4UGZhbGZ2U0JzWk5vcXdWcWhUWG1NV1IydzNkM3o2VTU5UXVyc0V3NXlMMUtZbmVSMWxmOXo4SUJla3Q4WGhKT0Vndkd6MVdjbE9aQWJudC1aVG9VX011NzZLUlpIcGVmZG9GVm5pa0NoemtOQy1NZUdmSHZHZjBscXNQSDFJODJnS0drN3RwOGlVbGxKTllIdTdWU2RaS25JX2fSAb8BQVVfeXFMUDhoNnE1RlpjYUE0NUpVODBhZ1h2ZHFWZzhtTW95MjYxQnlQcnFiRWoyQVdaTmRjeG9xRmJvaGR1aUlrN3h5Nk9tNldic2h1cmNvTW5vVmJLZ2VuVmxrSk13VjNGQmRCbHhlX3Q1bGdmdTNZd2FCNlk4SXVXYU02UmFKcFpHRWc1ZHFaa0VDWUdVMUk1S3NyNlVlVkZkMFVDUDRaalNtZGtpTGw0SnpMbWRzNDFSMDJDRUN1MUFJZ3c?oc=5",
-   "publicado": "2026-12-10T11:08-03:00",
+   "titulo": "Inflação nos EUA segue alta apesar de queda dos preços ao consumidor em novembro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-segue-alta-apesar-de-queda-dos-precos-ao-consumidor-em-novembro.shtml",
+   "publicado": "2026-12-10T12:06-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1168,10 +1346,34 @@
    "tickers": []
   },
   {
-   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
-   "publicado": "2026-12-10T11:05-03:00",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
+   "publicado": "2026-12-10T12:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Senado retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+   "publicado": "2026-12-10T12:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
+   "publicado": "2026-12-10T11:51-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1180,10 +1382,34 @@
    "tickers": []
   },
   {
-   "titulo": "PEC do ajuste fiscal devolve poder ao Executivo",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fernando-dantas/pec-do-ajuste-fiscal-devolve-poder-ao-executivo/",
-   "publicado": "2026-12-10T11:03-03:00",
+   "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+   "publicado": "2026-12-10T11:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
+   "publicado": "2026-12-10T11:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1219,10 +1445,23 @@
   {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYXU1SFMtc0t2QUJWUWVLenNWZjV3b1NGbmg5amJ3aDFZZWZMbVlCU3NIUjZvUDlDSkFyVDFhdkVNQ05lSldyakpKNGFCZGw3LWZPR0RhMjdJc3V4amRsTUNpalNfa3NucFZ2Z2M0d2xsYktaY09qVFUxUk1ZRFhyQm84cXhiQ3BZWko4UlJwaExjVkVBcERjQldsLUVLS21Yd201VDBqSXc4TXNBWDBvOHdwV25kdjNFYnFtVVZSUEc2cE11VEdjOGlQT1RScUdBR3RYWVo1SkI5LXNZRkhRWGduMXI2NnZaekxMM3pPdW9wMXN6?oc=5",
-   "publicado": "2026-12-10T10:41-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
+   "publicado": "2026-12-10T10:39-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-10T10:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -1236,18 +1475,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Alta de juros pelo Fed mostra influência cada vez menor de Trump sobre banco central",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdThTODhseWNydkltOF9rMlEzM09mZXJ0cnV5NmZ5NWRHMlBYWld1SjhrcTF3b3VyZkJVQXN2TFVmUlBVWG9MeHB1VUF1MHprV2ZrNXVxRFc0ZUZ3WDV2ZzA3bHNJVFM0NE1LV0tEUkcwcnoxZk1kU25hODVGX2VVd0VyMkhhZDMzWjE1eHpnNlltY3M5WVVDVVZOVTZkaWh0MnZGdDBDUG1kY3BZekpRd3NRdHhQQ0lZdmRwbGZ5MFTSAcYBQVVfeXFMTU1CNjZMRTF0U2dBX09jcEhXeWtOT2lzejkxODhwNmJzZXdfNllUbGJfcUlzWEZ2VVhpTFN3R2xkWGRKZzdZZnpqV2VHWVBIU0dSZXNDMFlIWXFvS1JxRFVZOXRyenhCQl9mWGxRNG9JeDJTcncxYmVZUVliX3Zib20tRVNLMWx0Rlh4U3pyOEYzNkROM2JNcmI0dXE0TGp4QldTVGdCcDRyVjAyMVhWOFBoc3htR2pBcXUtSUlCRG04WFFORHJn?oc=5",
-   "publicado": "2026-12-10T10:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1281,30 +1508,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
    "publicado": "2026-12-10T09:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar tem alta firme em meio à desconfiança do mercado com o pacote fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQY0R3NThDTXNlM0RpbzJHU2VRUFowdWtFX0p6Vm9iTFcxYXBEQlJJMkVaSGdMdnhON1R6MThzbGxIcktzazRSTy1OdEg5bnd6Zmt3dGZ3bUY5RlMxVGZoNGFsVGpWbVQ1SXR1Wkg4eFhpbmtjc3VlNTAtRzZmRFBMS2JVT054RU42SUhvUWVRTjJyTTJFS09MOHhLNl9oUkd5MmpjVnBONHQ4bG80bk9EalNJd19FQ2VWSlhFMmd6b29VN1llUUVteDhwSkjSAdsBQVVfeXFMTUdZTVZZYTNxWlhCaTZFemR6UXYtWHd6blZLNUNnWjJZNm1lclVkZXYzbEpXb3FHeHVJb25lc3BRblFtXzNRNGtEc3d0VTh4TlNJX1FEX3hqTTZLN1BMLVQtSUdoLUQzMldFYnVJSjFLVTFtYV9kanRhb1BRelU2LTV4WEZRU3M5YUdSdXdpaXlBcy1QMXBJU1lxS1RqSUhiOFNaNTVVMV9YRFQ2NWowTjhkekZlRnM5bHRRV1J6TTdBTHItSGloSi1JbmRfd2YyRHlBZFpuV3J5MEZ3?oc=5",
-   "publicado": "2026-12-10T09:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
-   "publicado": "2026-12-10T09:41-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
