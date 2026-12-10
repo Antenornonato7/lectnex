@@ -1,42 +1,6 @@
 {
-  "atualizado_em": "2026-12-09T19:40:00-03:00",
+  "atualizado_em": "2026-12-10T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-09",
-      "hora": "16h",
-      "pais": "US",
-      "evento": "Decisão de juros do Fed (FOMC)",
-      "importancia": 3,
-      "anterior": "3,75% a 4,00%",
-      "consenso": "Alta de 0,25 p.p.",
-      "resultado": "Alta de 0,25 p.p., para 4,00% a 4,25% (12 a 0)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil",
-        "win": "volatil"
-      },
-      "nota": "O CME FedWatch mostra cerca de 95% de chance de alta de 0,25 p.p. (para 4,00%–4,25%). Projeções (dot plot) saem junto e a entrevista de Kevin Warsh é às 16h30. Broadcom e Adobe divulgam balanço depois do fechamento.",
-      "tipo": "fomc",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-09",
-      "hora": "18h30",
-      "pais": "BR",
-      "evento": "Decisão do Copom (última de 2026)",
-      "importancia": 3,
-      "anterior": "13,75%",
-      "consenso": "Manutenção em 13,75%",
-      "resultado": "Manutenção em 13,75% (unânime)",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Superquarta com o Fed. Em novembro o Copom manteve a Selic em 13,75%; o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, e a manutenção é o consenso.",
-      "tipo": "copom",
-      "surpresa": null
-    },
     {
       "data": "2026-12-10",
       "hora": "09h",
@@ -68,7 +32,7 @@
         "di": "volatil",
         "win": "volatil"
       },
-      "nota": "Consenso da pesquisa do WSJ (via FatTail); a taxa em 12 meses projetada é de 3,7% (núcleo 2,9%), segundo a RBC. Sai no dia seguinte à decisão do Fed.",
+      "nota": "Consenso da pesquisa do WSJ (via FatTail); a FactSet projeta 3,7% em 12 meses (núcleo 2,9%). Primeiro dado de inflação depois da alta do Fed para 4,00%–4,25%.",
       "tipo": "cpi-eua",
       "surpresa": null
     },
@@ -155,6 +119,23 @@
       },
       "nota": "Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
       "tipo": "atividade-china",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-15",
+      "hora": "08h",
+      "pais": "BR",
+      "evento": "Ata do Copom (reunião de 9/12)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Detalha a manutenção da Selic em 13,75%; o mercado busca pistas sobre quando o ciclo de cortes pode ser retomado.",
+      "tipo": "ata-copom",
       "surpresa": null
     },
     {
