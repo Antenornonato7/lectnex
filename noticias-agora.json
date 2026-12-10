@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T17:25-03:00",
+  "atualizado_em": "2026-12-10T17:28-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165298.0
+     165231.0
     ]
    ]
   },
@@ -756,7 +756,11 @@
     ],
     [
      "17:25",
-     5.7716
+     5.7714
+    ],
+    [
+     "17:28",
+     5.7692
     ]
    ]
   },
@@ -1496,35 +1500,37 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": null
+   },
+   {
+    "hora": "17:21",
+    "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:25",
+    "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
  "hoje": [
-  {
-   "titulo": "Ibovespa mira inflação dos EUA após a Superquarta. O que está em jogo para os juros?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQOGZUS19mVVpOTTdqeHg1NUFfbWJ2anhkQ0prYVRaWDlwWVcwRnNXM001X0Q4NUptUThzQkdIOFFnSk5zVTVESkliZTJUaGlYbEdsY1pLQ1ZNVVVTYUNMaU00NS1kNjVsZjJpbmtuRl9fWDhXeW96d2d4aHBNRUFhM0J0Mm0zQ1RvMV9BTVBienhjMm5vT3hBX1dQelUxMHhjZWxPZ0twajVVSEdoT1RWTHpudkVPNkZHREViRHp0eU5ZR0VkME4zSzA1MF96V1RJVU10dEZ5b09BNU05dk5KU2lHQQ?oc=5",
-   "publicado": "2026-12-10T04:38-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fed sobe juros, Copom mantém Selic: como Ibovespa e dólar podem reagir após decisões?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdnAtRjZkanpBYVRBVE9xUzB0M3JvcmxjbDVRMzNCcGxFRFdEYWNPY1RxQVdnY2RiRFdxLTM0YUdBdV9HU0pfd2hfZGNVSVRIUmZQWjh5SVRGT1pkdjZyS3c0TDRmeGNJSVR5eHIxR19EaUlBQlg4WXVyRjd5ZjM5X2xMUXFMbTk4cEs3TU9iSXFpeG52RnBzbENLNUwwZnFwWGl4X3A2YTk0VTI0WkpjcC1UaFphUTROcWtFYlJ30gHDAUFVX3lxTFB1OHJZQmRxUWJPRkJtWURHSU9kTHF6cGx6OUplUGp2UldJZ3BzYXlOdzZJckVJaWpodGZGR0loV3FjZWlqOEJVQk1CaFI0a0w2RDFJb1A2NWM4Y0ZQcWZBcU5PemFrNUxuNktxMkJIbUVpLWNSQ0ZJcURldkgtcGk4MXVQeWZrMF9YbTdsSGJxVTREUWE0MFhjakdpRE15SDRPUFhPOHozSGFpelBVYnQydmlWMWc1WWhLajFzbWVCR0c3MA?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Com inflação na mira, Copom mantém Selic em 13,75% ao ano, e Fed eleva os juros dos EUA em 0,25 ponto",
    "fonte": "Valor",
@@ -2444,6 +2450,29 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+   "publicado": "2026-12-10T17:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+   "publicado": "2026-12-10T17:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2473,7 +2502,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T17:25-03:00",
+ "atualizado_em": "2026-12-10T17:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2487,6 +2516,29 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
+   "publicado": "2026-12-10T17:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,47% com expectativa de juros mais altos pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTkZsMG9CUThKTTBMUzR0N3Rvc0ktdW5JeGJndGtpdS05TnhhVXY4ZjVlV2tJemVuSEtIMkFFTDMzVjVEVVBJXzhSNzgzekg3NE1iTWgzR3RRb0F1V1dkTDFhRmdqNkJNOG9aUW1mV2RpM0ZiQmpUZ09Vdzh6OF84bGZycWJmLVBaVXEtZ2tUUTE4em44bGJrYlVVWTBrV0hYSTN5S1JoeG1YVVE?oc=5",
+   "publicado": "2026-12-10T17:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar à vista avança com perspectiva de juros elevados nos EUA",
    "fonte": "Valor",
@@ -2643,18 +2695,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nvidia’s China problem: A map through the indictments",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
-   "publicado": "2026-12-10T14:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
