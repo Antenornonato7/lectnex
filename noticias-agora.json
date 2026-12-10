@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:18-03:00",
+  "atualizado_em": "2026-12-10T11:20-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -55,11 +55,11 @@
     ],
     [
      "11:00",
-     165888.0
+     165853.0
     ],
     [
-     "11:03",
-     165886.0
+     "11:05",
+     165797.0
     ]
    ]
   },
@@ -176,11 +176,11 @@
     ],
     [
      "11:15",
-     5.7324
+     5.73
     ],
     [
-     "11:18",
-     5.7327
+     "11:20",
+     5.73
     ]
    ]
   },
@@ -376,7 +376,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.01,
+    "ibov30": -0.01,
     "dolar30": 0.1
    },
    {
@@ -391,7 +391,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": -0.01,
     "dolar30": 0.12
    },
    {
@@ -405,7 +405,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.01,
     "dolar30": 0.12
    },
    {
@@ -997,7 +997,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:18-03:00",
+ "atualizado_em": "2026-12-10T11:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1076,23 +1076,10 @@
   {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
-   "publicado": "2026-12-10T10:39-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYXU1SFMtc0t2QUJWUWVLenNWZjV3b1NGbmg5amJ3aDFZZWZMbVlCU3NIUjZvUDlDSkFyVDFhdkVNQ05lSldyakpKNGFCZGw3LWZPR0RhMjdJc3V4amRsTUNpalNfa3NucFZ2Z2M0d2xsYktaY09qVFUxUk1ZRFhyQm84cXhiQ3BZWko4UlJwaExjVkVBcERjQldsLUVLS21Yd201VDBqSXc4TXNBWDBvOHdwV25kdjNFYnFtVVZSUEc2cE11VEdjOGlQT1RScUdBR3RYWVo1SkI5LXNZRkhRWGduMXI2NnZaekxMM3pPdW9wMXN6?oc=5",
+   "publicado": "2026-12-10T10:41-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
-   "publicado": "2026-12-10T10:37-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -1174,6 +1161,18 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQY0R3NThDTXNlM0RpbzJHU2VRUFowdWtFX0p6Vm9iTFcxYXBEQlJJMkVaSGdMdnhON1R6MThzbGxIcktzazRSTy1OdEg5bnd6Zmt3dGZ3bUY5RlMxVGZoNGFsVGpWbVQ1SXR1Wkg4eFhpbmtjc3VlNTAtRzZmRFBMS2JVT054RU42SUhvUWVRTjJyTTJFS09MOHhLNl9oUkd5MmpjVnBONHQ4bG80bk9EalNJd19FQ2VWSlhFMmd6b29VN1llUUVteDhwSkjSAdsBQVVfeXFMTUdZTVZZYTNxWlhCaTZFemR6UXYtWHd6blZLNUNnWjJZNm1lclVkZXYzbEpXb3FHeHVJb25lc3BRblFtXzNRNGtEc3d0VTh4TlNJX1FEX3hqTTZLN1BMLVQtSUdoLUQzMldFYnVJSjFLVTFtYV9kanRhb1BRelU2LTV4WEZRU3M5YUdSdXdpaXlBcy1QMXBJU1lxS1RqSUhiOFNaNTVVMV9YRFQ2NWowTjhkekZlRnM5bHRRV1J6TTdBTHItSGloSi1JbmRfd2YyRHlBZFpuV3J5MEZ3?oc=5",
    "publicado": "2026-12-10T09:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
+   "publicado": "2026-12-10T09:41-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
