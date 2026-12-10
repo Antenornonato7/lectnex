@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T16:08-03:00",
+  "atualizado_em": "2026-12-10T16:38-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     165148.0
+     165114.0
     ],
     [
-     "15:53",
-     165119.0
+     "15:55",
+     165236.0
+    ],
+    [
+     "16:00",
+     165068.0
+    ],
+    [
+     "16:05",
+     165166.0
+    ],
+    [
+     "16:10",
+     165126.0
+    ],
+    [
+     "16:15",
+     165161.0
+    ],
+    [
+     "16:20",
+     165048.0
+    ],
+    [
+     "16:23",
+     165097.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
-     5.7692
+     5.7706
     ],
     [
-     "16:08",
-     5.7724
+     "16:10",
+     5.7722
+    ],
+    [
+     "16:15",
+     5.7725
+    ],
+    [
+     "16:20",
+     5.7702
+    ],
+    [
+     "16:25",
+     5.7736
+    ],
+    [
+     "16:30",
+     5.7764
+    ],
+    [
+     "16:35",
+     5.7771
+    ],
+    [
+     "16:38",
+     5.775
     ]
    ]
   },
@@ -1249,7 +1297,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.04,
+    "ibov30": -0.06,
     "dolar30": 0.1
    },
    {
@@ -1263,7 +1311,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.02,
     "dolar30": 0.08
    },
    {
@@ -1277,8 +1325,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.11,
+    "dolar30": 0.15
    },
    {
     "hora": "15:49",
@@ -1288,6 +1336,19 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.11,
+    "dolar30": 0.15
+   },
+   {
+    "hora": "16:23",
+    "titulo": "Queda do real está perto do limite e dólar tende a R$ 5,50 em 2027, projeta estrategista",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWFELTg0UWR1RmlYZmkyLXFuUnJBWWJSNXdFdXE5S3l4SE1vaWhCV016WTJRUGJTSXE5ZFJMaTBBZWpoTXdmQUExT1JBdFNOWWVUZVpja0R6bHBOSE5vdTNJeXprbkJKOUo5RTZtcEdaSmJhN3Jvem5OZEtUTkdtNFJrMXNzVjlhVmlsNExmVG1VSmRxVklHWmlJU2hEZ1ctTzFJVnpIbUNiTXBEUmFZ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2162,6 +2223,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Queda do real está perto do limite e dólar tende a R$ 5,50 em 2027, projeta estrategista",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWFELTg0UWR1RmlYZmkyLXFuUnJBWWJSNXdFdXE5S3l4SE1vaWhCV016WTJRUGJTSXE5ZFJMaTBBZWpoTXdmQUExT1JBdFNOWWVUZVpja0R6bHBOSE5vdTNJeXprbkJKOUo5RTZtcEdaSmJhN3Jvem5OZEtUTkdtNFJrMXNzVjlhVmlsNExmVG1VSmRxVklHWmlJU2hEZ1ctTzFJVnpIbUNiTXBEUmFZ?oc=5",
+   "publicado": "2026-12-10T16:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2191,7 +2263,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T16:08-03:00",
+ "atualizado_em": "2026-12-10T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2199,10 +2271,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Queda do real está perto do limite e dólar tende a R$ 5,50 em 2027, projeta estrategista",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWFELTg0UWR1RmlYZmkyLXFuUnJBWWJSNXdFdXE5S3l4SE1vaWhCV016WTJRUGJTSXE5ZFJMaTBBZWpoTXdmQUExT1JBdFNOWWVUZVpja0R6bHBOSE5vdTNJeXprbkJKOUo5RTZtcEdaSmJhN3Jvem5OZEtUTkdtNFJrMXNzVjlhVmlsNExmVG1VSmRxVklHWmlJU2hEZ1ctTzFJVnpIbUNiTXBEUmFZ?oc=5",
+   "publicado": "2026-12-10T16:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Here's the inflation breakdown for November 2026 — in one chart",
    "fonte": "CNBC",
@@ -2250,12 +2334,37 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
+   "publicado": "2026-12-10T15:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "PEC do ajuste fiscal prevê que INSS pode deixar de pagar atrasados mesmo após determinação da Justiça; entenda",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-preve-que-inss-pode-deixar-de-pagar-atrasados-mesmo-apos-determinacao-da-justica-entenda.shtml",
    "publicado": "2026-12-10T14:54-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA têm leve alta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNenhFcHEtX1h5N2R0Q2JqZjBvOTRrRmhSTmVFTmdlR0ROQ0VROUF1UWxzRUM5cWtndkhZNGFOQndUZ1B3elY5Y01lcVl6OG5iRGhNMWd0LUN5R0xGT0VCdjlVSG0zbEV4dlR2TGN0SHpqTjRBRUtqc2pZTWdKR3lvUEZmM3hnUl9mTS0zQ3NhWkFGaGtrSEdpNGg2RzJqNTJJdDFOLWNSR1F5TDJBdnN2VGs2bnVZTmJzTS1fOTAycw?oc=5",
+   "publicado": "2026-12-10T14:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2268,19 +2377,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
-   "publicado": "2026-12-10T14:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -2317,63 +2413,6 @@
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Senado aprova projeto de ajuste fiscal com modificações e texto voltará à Câmara",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-comeca-a-analisar-projeto-de-lei-do-ajuste-fiscal-que-ja-passou-pela-camara.shtml",
-   "publicado": "2026-12-10T13:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Veja como cada senador votou na PEC do ajuste fiscal",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-como-cada-senador-votou-a-pec-do-ajuste-fiscal.shtml",
-   "publicado": "2026-12-10T13:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/rubio-zelenskyy-ukraine-war-peace-talks.html",
-   "publicado": "2026-12-10T13:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
-   "publicado": "2026-12-10T13:11-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Congresso altera pacote de ajuste fiscal e desidratação chega a R$ 25 bi; entenda as mudanças",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/congresso-pacote-ajuste-fiscal-desidratacao-entenda-mudancas/",
-   "publicado": "2026-12-10T13:09-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
