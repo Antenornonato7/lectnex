@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T16:40-03:00",
+  "atualizado_em": "2026-12-10T16:43-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -315,7 +315,11 @@
     ],
     [
      "16:25",
-     165226.0
+     165258.0
+    ],
+    [
+     "16:28",
+     165259.0
     ]
    ]
   },
@@ -692,7 +696,11 @@
     ],
     [
      "16:40",
-     5.7779
+     5.7751
+    ],
+    [
+     "16:43",
+     5.7751
     ]
    ]
   },
@@ -2263,12 +2271,13 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T16:40-03:00",
+ "atualizado_em": "2026-12-10T16:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -2352,6 +2361,18 @@
    "publicado": "2026-12-10T14:54-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pedidos semanais de auxílio-desemprego nos EUA têm leve alta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNenhFcHEtX1h5N2R0Q2JqZjBvOTRrRmhSTmVFTmdlR0ROQ0VROUF1UWxzRUM5cWtndkhZNGFOQndUZ1B3elY5Y01lcVl6OG5iRGhNMWd0LUN5R0xGT0VCdjlVSG0zbEV4dlR2TGN0SHpqTjRBRUtqc2pZTWdKR3lvUEZmM3hnUl9mTS0zQ3NhWkFGaGtrSEdpNGg2RzJqNTJJdDFOLWNSR1F5TDJBdnN2VGs2bnVZTmJzTS1fOTAycw?oc=5",
+   "publicado": "2026-12-10T14:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
