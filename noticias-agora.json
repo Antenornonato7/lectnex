@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T17:28-03:00",
+  "atualizado_em": "2026-12-10T17:30-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165231.0
+     165239.0
     ]
    ]
   },
@@ -756,11 +756,11 @@
     ],
     [
      "17:25",
-     5.7714
+     5.7682
     ],
     [
-     "17:28",
-     5.7692
+     "17:30",
+     5.7644
     ]
    ]
   },
@@ -1459,7 +1459,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.14
+    "dolar30": -0.2
    },
    {
     "hora": "17:00",
@@ -1472,7 +1472,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.16
+    "dolar30": -0.22
    },
    {
     "hora": "17:07",
@@ -1516,6 +1516,20 @@
     "dolar30": null
    },
    {
+    "hora": "17:24",
+    "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQdIB6AFBVV95cUxQZEsxaE0xNzZfYVM3UGZ6Nzl6b1JhdkV4STdhcGJITjhxM3gwTnYyVzYwVklZMTZha3pDSnV1MU92bTgyVF9LUmZ0M213dVZobWNGdXY0WVFMUTNabnBvTTVjcFRVYzBKYS1FWDdTS0xKQktPcV9qRG1hWWpPS3NXaERPdWQ3bEZmOER4UjRMRUt2NWRoa2haYzVDWDBKYXotTU43aWMxU2NfbnRkdjl2NjlSWjl0bldpYkFMQ2xhUk8zaHRqWmRjMzM3eXJxbXdVbnR6SjBlbWJjOGJEazJXMW9jdElxdlVa?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
     "hora": "17:25",
     "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
     "fonte": "Folha",
@@ -1531,18 +1545,6 @@
   ]
  },
  "hoje": [
-  {
-   "titulo": "Com inflação na mira, Copom mantém Selic em 13,75% ao ano, e Fed eleva os juros dos EUA em 0,25 ponto",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOdXRuNERnMlZ5dE5jQzFWdm5aTmlFek4zbXEtNU14cURfUUNrbGU3WmNyb1VIRUF4dkZrVVd5dF9rbTdIRnFJS05qcHdIR1VKcE9rVk1hclJlb0FVbDVGemgySy1WZk55cU10anVRMTFSa25BbVhQSm5heGtmeUw5ZERvRUNPNkFSSHNKOGE5RVphc2p0dXpHQm8tYTlodUxkTWhpcjlNOWxndXllQ1NlbFFVOEw0VENsQzdEYVdXX3BqRFNjUFIwemN4dU80eHVpTjVqZnFUWjVLanZtV3ZJeVRlU29NWE5malHSAfgBQVVfeXFMUFV1R2xNOENBY1ZIWENuX1AxdlA5OTRFVlV0OUlKQjhUcFJsUnVjVVhzUVdKRURKOTNISFFSSUVCWmFXSWhvUU10VmtNcnZYbXFpeHJUUWFXUHFHbXlZNkFCLWFDZjJqei1Ed2czVVdCQ3hlOWFDVTZMbTNfV0tzeWJOZU0xLW1XWjN4bFdyYUJDY3lFdWd1S3g1Z2FuY3FUVVZHdFpWM0txMkw3MGRoTnZlRktmVzBkMktVMkh1ZVNteWI4X09uWWVERFk2eERBUS1JcVBoTHAzWFVmNTBXQTctVi03dllia0d4T21mOUxiekJib3pkeUQ?oc=5",
-   "publicado": "2026-12-10T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Copom quer observar riscos antes de se mexer, diz Guardado, do BNP",
    "fonte": "Valor",
@@ -2464,6 +2466,18 @@
    "tickers": []
   },
   {
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQdIB6AFBVV95cUxQZEsxaE0xNzZfYVM3UGZ6Nzl6b1JhdkV4STdhcGJITjhxM3gwTnYyVzYwVklZMTZha3pDSnV1MU92bTgyVF9LUmZ0M213dVZobWNGdXY0WVFMUTNabnBvTTVjcFRVYzBKYS1FWDdTS0xKQktPcV9qRG1hWWpPS3NXaERPdWQ3bEZmOER4UjRMRUt2NWRoa2haYzVDWDBKYXotTU43aWMxU2NfbnRkdjl2NjlSWjl0bldpYkFMQ2xhUk8zaHRqWmRjMzM3eXJxbXdVbnR6SjBlbWJjOGJEazJXMW9jdElxdlVa?oc=5",
+   "publicado": "2026-12-10T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "PEC do ajuste fiscal abre brecha para governo manter desoneração de combustíveis em 2027",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-abre-brecha-para-governo-manter-desoneracao-de-combustiveis-em-2027.shtml",
@@ -2502,7 +2516,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T17:28-03:00",
+ "atualizado_em": "2026-12-10T17:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2523,6 +2537,18 @@
    "publicado": "2026-12-10T17:25-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm leve queda e destoam de ativos locais, de olho em atividade e Copom",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT1JCR1VzRXNlUnl1UlRSRVhfczZJM3RRcjRqbkdzRHVvNzlqTzFVQnV0ODJHTVo1ZmhNaUV3dUJTZUhIb0NoZXhxdXhJNWFkTUE1MGNVX3ZDQ3phWnBTTi1RYW8yUmVFamxrVVBjdTBncjlnbm02ZmIyYXRLalRDX1VFWEFCSUNFcVQzakR0Q2dvczNRWmxaUU5nXy1LRk5tbE1BNGFBMDg2eFpOUm1QWFJSeW9xR1FGVHJwS2JpWVU2d0EydGxtUDBmbmhlcDF1Y3hFTlB4X0FJQdIB6AFBVV95cUxQZEsxaE0xNzZfYVM3UGZ6Nzl6b1JhdkV4STdhcGJITjhxM3gwTnYyVzYwVklZMTZha3pDSnV1MU92bTgyVF9LUmZ0M213dVZobWNGdXY0WVFMUTNabnBvTTVjcFRVYzBKYS1FWDdTS0xKQktPcV9qRG1hWWpPS3NXaERPdWQ3bEZmOER4UjRMRUt2NWRoa2haYzVDWDBKYXotTU43aWMxU2NfbnRkdjl2NjlSWjl0bldpYkFMQ2xhUk8zaHRqWmRjMzM3eXJxbXdVbnR6SjBlbWJjOGJEazJXMW9jdElxdlVa?oc=5",
+   "publicado": "2026-12-10T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -2684,17 +2710,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Sullivan: Four power-related stocks to play the next stage of the AI buildout",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/sullivan-power-insider-four-power-ai-stocks.html",
-   "publicado": "2026-12-10T14:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
