@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T13:00-03:00",
+  "atualizado_em": "2026-12-10T13:03-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -139,7 +139,11 @@
     ],
     [
      "12:45",
-     165612.0
+     165609.0
+    ],
+    [
+     "12:48",
+     165536.0
     ]
    ]
   },
@@ -340,7 +344,11 @@
     ],
     [
      "13:00",
-     5.7497
+     5.7468
+    ],
+    [
+     "13:03",
+     5.7479
     ]
    ]
   },
@@ -757,7 +765,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": -0.06
    },
    {
     "hora": "12:41",
@@ -1511,7 +1519,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T13:00-03:00",
+ "atualizado_em": "2026-12-10T13:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1519,7 +1527,6 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
@@ -1691,25 +1698,23 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas dos DIs têm quedas leves com decisões sobre juros e pacote fiscal no foco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ0ZIVzhnZjRETGZITUdLQVp3LWhYenV4UGZhbGZ2U0JzWk5vcXdWcWhUWG1NV1IydzNkM3o2VTU5UXVyc0V3NXlMMUtZbmVSMWxmOXo4SUJla3Q4WGhKT0Vndkd6MVdjbE9aQWJudC1aVG9VX011NzZLUlpIcGVmZG9GVm5pa0NoemtOQy1NZUdmSHZHZjBscXNQSDFJODJnS0drN3RwOGlVbGxKTllIdTdWU2RaS25JX2fSAb8BQVVfeXFMUDhoNnE1RlpjYUE0NUpVODBhZ1h2ZHFWZzhtTW95MjYxQnlQcnFiRWoyQVdaTmRjeG9xRmJvaGR1aUlrN3h5Nk9tNldic2h1cmNvTW5vVmJLZ2VuVmxrSk13VjNGQmRCbHhlX3Q1bGdmdTNZd2FCNlk4SXVXYU02UmFKcFpHRWc1ZHFaa0VDWUdVMUk1S3NyNlVlVkZkMFVDUDRaalNtZGtpTGw0SnpMbWRzNDFSMDJDRUN1MUFJZ3c?oc=5",
+   "publicado": "2026-12-10T11:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
    "publicado": "2026-12-10T11:05-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
-   "publicado": "2026-12-10T11:01-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
