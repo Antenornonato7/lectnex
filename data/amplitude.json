@@ -1,8 +1,8 @@
 {
- "atualizado_em": "2026-12-09T18:20-03:00",
+ "atualizado_em": "2026-12-10T10:20-03:00",
  "pregao": "2026-12-09",
  "fonte": "Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min",
- "carteira_data": "09/12/26",
+ "carteira_data": "10/12/26",
  "carteira": [
   "ALOS3",
   "ABEV3",
@@ -83,8 +83,8 @@
  ],
  "sem_dados": [],
  "sobem": 41,
- "caem": 35,
- "estaveis": 0,
+ "caem": 34,
+ "estaveis": 1,
  "total": 76,
  "maximas": [],
  "minimas": [
@@ -97,9 +97,9 @@
  ],
  "acima_mm200": 20,
  "com_mm200": 76,
- "acima_mm50": 12,
+ "acima_mm50": 11,
  "com_mm50": 76,
- "ibov_var": 0.16,
+ "ibov_var": null,
  "historico": [
   {
    "d": "2026-09-14",
@@ -207,14 +207,14 @@
    "total": 76,
    "max": 0,
    "min": 0,
-   "mm200": 38.2
+   "mm200": null
   },
   {
    "d": "2026-09-30",
    "sobem": 56,
    "caem": 18,
    "total": 76,
-   "max": 2,
+   "max": 0,
    "min": 0,
    "mm200": 47.4
   },
@@ -241,7 +241,7 @@
    "sobem": 69,
    "caem": 7,
    "total": 76,
-   "max": 26,
+   "max": 27,
    "min": 0,
    "mm200": 72.4
   },
@@ -305,7 +305,7 @@
    "caem": 66,
    "total": 76,
    "max": 1,
-   "min": 1,
+   "min": 2,
    "mm200": 73.7
   },
   {
@@ -368,7 +368,7 @@
    "caem": 68,
    "total": 76,
    "max": 2,
-   "min": 35,
+   "min": 36,
    "mm200": 23.7
   },
   {
@@ -635,7 +635,7 @@
   {
    "d": "2026-12-09",
    "sobem": 41,
-   "caem": 35,
+   "caem": 34,
    "total": 76,
    "max": 0,
    "min": 6,
