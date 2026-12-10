@@ -1,7 +1,20 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T10:08-03:00",
+  "atualizado_em": "2026-12-10T10:20-03:00",
+  "ibov": {
+   "anterior": 168112.33,
+   "pontos": [
+    [
+     "10:00",
+     167240.0
+    ],
+    [
+     "10:05",
+     167258.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6774,
    "pontos": [
@@ -59,11 +72,19 @@
     ],
     [
      "10:05",
-     5.7073
+     5.7114
     ],
     [
-     "10:08",
-     5.7089
+     "10:10",
+     5.7183
+    ],
+    [
+     "10:15",
+     5.727
+    ],
+    [
+     "10:20",
+     5.7216
     ]
    ]
   },
@@ -79,6 +100,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.23
    },
    {
@@ -92,7 +114,22 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.16
+   },
+   {
+    "hora": "09:39",
+    "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+    "fonte": "Agência Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.14
    },
    {
     "hora": "09:42",
@@ -104,7 +141,8 @@
      "WIN"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:42",
@@ -117,7 +155,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:43",
@@ -130,7 +169,22 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "ibov30": null,
+    "dolar30": 0.05
+   },
+   {
+    "hora": "10:17",
+    "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -477,6 +531,18 @@
    "tickers": []
   },
   {
+   "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+   "publicado": "2026-12-10T09:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "JPMorgan vê Ibovespa a 200 mil pontos em 2027 e coloca BB como ação “para evitar”",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLWM1eERpQzlyRzVnblQ2ZzlYS1gtSGVVZ0lINzU3cDFIcEhWaTE1SzlqeEIwUlIxTjZhY2hEcVRqZkFvU2oxMm9PZW01ZEkwa1JNSXBJcnJmemxPcnVFTTBsS0FxQl9MZ2Rma1BvRm9xLTdhOEluY1hldTIyTzBYR080amtybnZEMXVhSTRtVGJyWHhlZ0ZIaXZ2TVJ3dWhxQW9LTXNQLV9nV2ZZNzdtTHBIb2dfUkZDWUHSAb8BQVVfeXFMTTA5OGJiX3RIbXhWUFN6WlExZ0hySHB6ZW0yZHZXTktDWEgtNjBwLW1rTzFGSXVBTGRaUldaU1k0UDlnOWlFREthRXJLZWRkR0ZzVVI3cDRreVR6MU1OZTc4R20zM3pEeXIzOC1YTG8zUlVxRmJ6WV9uNGstSHpHN0tNa0dXNW1QX1JXaG1IT0thSVlfX3ZrRkxQdnNSXzU5WGtuVE1rYlc0VHJxVDFZMFR3SjVyS3ZvSllUNDVacEE?oc=5",
@@ -510,6 +576,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+   "publicado": "2026-12-10T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -539,7 +617,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T10:08-03:00",
+ "atualizado_em": "2026-12-10T10:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -553,6 +631,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Pós-Super Quarta, Ibovespa cai quase 1% com pacote fiscal em foco; 5 coisas para saber antes de investir hoje (10)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzSXdCMTlZQWZRLXpwR1hTaXAtWVB2YjJXVzg2dElzUkhMaUlBbU9hcjNmWXZOVXFwdWZuTlRJNE84ckVkX1BqNkp2MHlKUmRJRnpJdWIzOHd6SVhwd1ZTYzNoVUpKb0QxRk1wYV9qYw?oc=5",
+   "publicado": "2026-12-10T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ex-empresas de Odebrecht e Queiroz Galvão anunciam fusão bilionária no setor de petróleo",
    "fonte": "Folha",
@@ -605,6 +695,18 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR0pMU1J4OHhrbmxoVnJOdFBTVS0yYVdmUnQzN2dOUUJRX0s2WEZQQUI2NWhpV1RScE4zTmZSbENfcnhVeTlzNVhfSWpiWjBsSHd6RkdScXF2WFR5cFpMa3haWDNXX0FwOGc4UHNSdVBsZlA2akd1cG5GSVlMWHZ6Y1dSUlVkZ0hKcUpwUjByVmxmV2VaeEVmQkpZdmRyaHg2WkM4bm9EYkUxR3hPeUE?oc=5",
    "publicado": "2026-12-10T09:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
+   "publicado": "2026-12-10T09:39-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -713,18 +815,6 @@
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxON0xGNEVZSklJMnptNVhZZDNlQkNWbm9paXV3UGlzaTZIcURCa19hNjFjd2ZpLXRYQ3h4OUpBeEpYZUdRTWJYbGxzalN1Q0d6SEVJTTlIdnJmZS1ublctR2VwaXFjZ2d4U0hCY3NjbzkyRl9wbGZjcW1TQ2p5U21kWEVzNFNkNFItQUxRTDZsTlNtT3ZtWld4UVNuWVhrT0lEa2xyOG0tSG5yTHFOczZTTDJRNmhULUFJVkRNTm56ZE1ZdkRKSDh3ajAxRXVZdDZ1Z1d1dFkwSUdvRzRTYjQwV3Vvc1h0cUQtSmtzQXhHZ9IB_gFBVV95cUxOeXEydVpaU3N1ZUk0X001ZXNsRGxtWGd4aXl5eXhWSW9DVkNOdzFvZ0s1OUItTnYxX2lWN09MbTlLcFRHckduOWNOZ0ZLMWQxTk5UVnFnMVpaVGVET0VTdElCQVk4MVBRV1QtN3BxUzFoZDdJQ0FhSUM3cHVWQ3hMRkF2eHItNk1JakMwX1cwVXRvR0U4d2ZEV1M1eXhEM0VweUtZanhXeTNwRjBfdXpOWlh0SDBpdi1ILTlJNmtXSEZxWm8tSjZNZkVvWTAyYlIwamp1ME1oRWUzXzJGSjNqRW52TUUtRjNjbFF4cDVqUGdoWDNhSW5pU1dVQXk5dw?oc=5",
    "publicado": "2026-12-10T08:26-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BNP Paribas: Copom quer observar riscos antes de se mexer",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZ3ZfOENuS3R2NVE3T0ZKdUcyNmh6M190a29vMG5rTnk1alpxdVc5M0pNMGZ1Y25RR2NPSEVRWUYxVzV3bFV6NnRJekFiSXA4VVM4S3RrSXpkOTA1Qi1heG0xd1Qtal9sbXA0MFRlS29tb0tzZV84a084bmMydnMtcU14SDVPUlFiYkRnR19QdV9tMVg1TTBiS1BwbWREdkRjaFFZVFF2LS1RMG9TV3c1Tkg0S001MXJjM2txcXFFNU5CNnfSAdIBQVVfeXFMTnhsbjlFZ0Y2TUlQTWNYcjU0VnlaQXJTUklreFRmX21pNmttUWMwOG9xZk1iTzZPa25wb0pqbEQxZkRoOFZodWpwWFBtal9ta2RHbzhKRjFNVVMxeVcwNm5VbUVMcUNMaXh0X3d2V05tamF6bWt3NEJmVnRrYmdJZ1dfam9saGRhd254Y3d5SmJnT0NYMGFGRWhWbW96d1F0bzlESE1INGNBaS11NlNQcGVHM1p1dEpna0F0cl9DTHp4RXdCM0M1a0wzWVVSWmJIXzNn?oc=5",
-   "publicado": "2026-12-10T08:18-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
