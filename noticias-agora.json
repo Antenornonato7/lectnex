@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:13-03:00",
+  "atualizado_em": "2026-12-10T12:15-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -99,11 +99,11 @@
     ],
     [
      "11:55",
-     165588.0
+     165347.0
     ],
     [
-     "11:58",
-     165534.0
+     "12:00",
+     165318.0
     ]
    ]
   },
@@ -264,11 +264,11 @@
     ],
     [
      "12:10",
-     5.7393
+     5.7373
     ],
     [
-     "12:13",
-     5.7379
+     "12:15",
+     5.7395
     ]
    ]
   },
@@ -563,7 +563,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.41,
+    "ibov30": -0.55,
     "dolar30": 0.21
    },
    {
@@ -576,7 +576,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.47,
     "dolar30": 0.37
    },
    {
@@ -605,7 +605,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.07
    },
    {
     "hora": "11:51",
@@ -1315,7 +1315,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:13-03:00",
+ "atualizado_em": "2026-12-10T12:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1330,6 +1330,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
+   "publicado": "2026-12-10T12:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
    "fonte": "CNBC",
@@ -1349,19 +1362,6 @@
    "publicado": "2026-12-10T12:06-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T12:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1512,7 +1512,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe a R$ 5,73 e Bolsa cai mais de 1% após aprovação de projeto fiscal na Câmara",
+   "titulo": "Dólar sobe a R$ 5,74 e Bolsa cai mais de 1% após aprovação de projeto fiscal na Câmara",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-aprovacao-de-projeto-fiscal-na-camara.shtml",
    "publicado": "2026-12-10T09:54-03:00",
