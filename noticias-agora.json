@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:58-03:00",
+  "atualizado_em": "2026-12-10T12:00-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -87,11 +87,11 @@
     ],
     [
      "11:40",
-     166184.0
+     166110.0
     ],
     [
-     "11:43",
-     166128.0
+     "11:45",
+     166149.0
     ]
    ]
   },
@@ -240,11 +240,11 @@
     ],
     [
      "11:55",
-     5.7412
+     5.7405
     ],
     [
-     "11:58",
-     5.7435
+     "12:00",
+     5.7454
     ]
    ]
   },
@@ -540,7 +540,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.22
+    "dolar30": 0.21
    },
    {
     "hora": "11:34",
@@ -553,7 +553,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.31
    },
    {
     "hora": "11:38",
@@ -1243,7 +1243,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:58-03:00",
+ "atualizado_em": "2026-12-10T12:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1295,6 +1295,19 @@
    "tickers": []
   },
   {
+   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
+   "publicado": "2026-12-10T11:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
@@ -1302,18 +1315,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Brasil emite quase R$ 4 bilhões em títulos no mercado da China",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brasil-emite-quase-r-4-bilhoes-em-titulos-no-mercado-da-china.shtml",
-   "publicado": "2026-12-10T11:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
