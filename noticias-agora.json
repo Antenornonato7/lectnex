@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T14:26-03:00",
+  "atualizado_em": "2026-12-10T14:28-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -207,11 +207,11 @@
     ],
     [
      "14:10",
-     165323.0
+     165344.0
     ],
     [
-     "14:11",
-     165358.0
+     "14:13",
+     165207.0
     ]
    ]
   },
@@ -480,11 +480,11 @@
     ],
     [
      "14:25",
-     5.7393
+     5.7419
     ],
     [
-     "14:26",
-     5.7395
+     "14:28",
+     5.74
     ]
    ]
   },
@@ -1022,7 +1022,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.17,
+    "ibov30": 0.07,
     "dolar30": -0.09
    }
   ]
@@ -1831,7 +1831,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T14:26-03:00",
+ "atualizado_em": "2026-12-10T14:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1844,6 +1844,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump diz que EUA vão prorrogar trégua comercial com a China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-diz-que-eua-vao-prorrogar-tregua-comercial-com-a-china.shtml",
+   "publicado": "2026-12-10T14:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
    "fonte": "CNBC",
@@ -1982,18 +1994,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Estatal do pré-sal vira terceira maior produtora de petróleo do país",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/estatal-do-pre-sal-vira-terceira-maior-produtora-de-petroleo-do-pais.shtml",
-   "publicado": "2026-12-10T12:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
