@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T12:40-03:00",
+  "atualizado_em": "2026-12-10T12:43-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -123,7 +123,11 @@
     ],
     [
      "12:25",
-     165435.0
+     165346.0
+    ],
+    [
+     "12:28",
+     165430.0
     ]
    ]
   },
@@ -308,7 +312,11 @@
     ],
     [
      "12:40",
-     5.7463
+     5.7469
+    ],
+    [
+     "12:43",
+     5.7469
     ]
    ]
   },
@@ -671,7 +679,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.04,
     "dolar30": 0.03
    },
    {
@@ -698,7 +706,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.16
+    "dolar30": 0.17
    },
    {
     "hora": "12:20",
@@ -1429,7 +1437,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T12:40-03:00",
+ "atualizado_em": "2026-12-10T12:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1538,17 +1546,6 @@
    "tickers": []
   },
   {
-   "titulo": "Senado retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
-   "publicado": "2026-12-10T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Banco Central da Suíça mantém juro básico em 0%, com inflação sob controle",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2YyQ2JfMlQ1cmNCNDAxN1pLR0EtZUhDTzdtdmptRHdOQ3RkOUxuaFJJSFY2b1Jrc2xZTDhhdm94eGFzUUNVWVRnOWF5SkM0QmV1MEM0ckQ5UTZ1NzYzRUIwWjFRQmt1VnM3QjZZWElGTEszX0w1S090NElvS1NhS3lwQUxjYXNWaWhKZ3pnS3Z2YmNLRUlMNGFSbk1obHlla1BZUmwycXZlRDZETk81Tm1LejlnS2dwSmRVR1JoZ3dqSm9kSTVVYU1DZw?oc=5",
@@ -1585,6 +1582,29 @@
    "tickers": []
   },
   {
+   "titulo": "2027 é um ano perdido para o Brasil, com baixo crescimento e alta inflação, diz Bank of America",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/2027-e-um-ano-perdido-para-o-brasil-com-baixo-crescimento-e-alta-inflacao-diz-bofa.shtml",
+   "publicado": "2026-12-10T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+   "publicado": "2026-12-10T11:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai com fiscal no radar após Copom; dólar passa de R$ 5,70",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlR0hVMThpNGhCQ3p0aHBLQUYzOTBtc2FBOWYzNGpTRTZ4bEY2bXM4alRJM1FwTE05alB1aDl1clNDQ3BkdHdpVjVCTXh1RzlGQlVpZ254eUtoVkdaMlFranltUFByNC1TWG13?oc=5",
@@ -1605,18 +1625,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYXU1SFMtc0t2QUJWUWVLenNWZjV3b1NGbmg5amJ3aDFZZWZMbVlCU3NIUjZvUDlDSkFyVDFhdkVNQ05lSldyakpKNGFCZGw3LWZPR0RhMjdJc3V4amRsTUNpalNfa3NucFZ2Z2M0d2xsYktaY09qVFUxUk1ZRFhyQm84cXhiQ3BZWko4UlJwaExjVkVBcERjQldsLUVLS21Yd201VDBqSXc4TXNBWDBvOHdwV25kdjNFYnFtVVZSUEc2cE11VEdjOGlQT1RScUdBR3RYWVo1SkI5LXNZRkhRWGduMXI2NnZaekxMM3pPdW9wMXN6?oc=5",
-   "publicado": "2026-12-10T10:41-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
