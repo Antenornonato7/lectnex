@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T17:08-03:00",
+  "atualizado_em": "2026-12-10T17:10-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     165234.0
+     165210.0
     ]
    ]
   },
@@ -732,11 +732,11 @@
     ],
     [
      "17:05",
-     5.7782
+     5.7786
     ],
     [
-     "17:08",
-     5.7782
+     "17:10",
+     5.7752
     ]
    ]
   },
@@ -1408,7 +1408,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": 0.03,
     "dolar30": 0.13
    },
    {
@@ -1422,7 +1422,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.02
    },
    {
     "hora": "16:59",
@@ -1444,6 +1444,20 @@
     "url": "https://www.estadao.com.br/economia/pedro-fernando-nery/quem-tem-a-maior-taxa-de-inflacao-entre-os-paises-do-g-20/",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -2374,6 +2388,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+   "publicado": "2026-12-10T17:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2403,7 +2429,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T17:08-03:00",
+ "atualizado_em": "2026-12-10T17:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2416,6 +2442,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar sobe mais de 1% e encosta em R$ 5,80 com perspectiva de Fed mais agressivo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RcWtnX1dZSEtpUXZ4VmJibGktaVRwanRkQlFpWVRaZXlxVEMzVjlrOF9ZeEo5WmlVSG1Kb0RzcW1WZU1ZWW5EMEE3cnFvT2V5VWxmVWJnOEdoWjRNUldB?oc=5",
+   "publicado": "2026-12-10T17:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Quem tem a maior taxa de inflação entre os países do G-20?",
    "fonte": "Estadão",
@@ -2486,7 +2524,7 @@
    "titulo": "No vermelho: Ibovespa perde 3 mil pontos com PEC ‘desidratada’ e tombo de Wall Street",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNzFPMWh5N2xKWHdTS2pjRU9ocV9EaE9ZTjNKNE9CNE94X2NESGFtMHF4eEw4Y2Fkb0E2RVk4Ujl2U2JtQlAzRlNBVnZ6ejNUYldSR0xDTHdvY05fOEF4NzFnTVY4a183blM0SkxLUEFWVnVIUHVDaHhBT1hXLWQyU0NwaEJzOS1lSWh6Wl9NZXV3a0swZG5icm1CQ014VXY4TlhyQUFMZjVMTnl2WjFGWW56Yw?oc=5",
-   "publicado": "2026-12-10T15:49-03:00",
+   "publicado": "2026-12-10T15:54-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
