@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T10:53-03:00",
+  "atualizado_em": "2026-12-10T10:55-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -35,11 +35,11 @@
     ],
     [
      "10:35",
-     165713.0
+     165808.0
     ],
     [
-     "10:38",
-     165708.0
+     "10:40",
+     165936.0
     ]
    ]
   },
@@ -136,11 +136,11 @@
     ],
     [
      "10:50",
-     5.7239
+     5.7279
     ],
     [
-     "10:53",
-     5.7247
+     "10:55",
+     5.7246
     ]
    ]
   },
@@ -296,7 +296,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.17
+    "dolar30": 0.24
    },
    {
     "hora": "10:30",
@@ -310,7 +310,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.0
    },
    {
     "hora": "10:30",
@@ -323,7 +323,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.0
    },
    {
     "hora": "10:34",
@@ -879,7 +879,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T10:53-03:00",
+ "atualizado_em": "2026-12-10T10:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -893,6 +893,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+   "publicado": "2026-12-10T10:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
@@ -1014,6 +1026,18 @@
    "tickers": []
   },
   {
+   "titulo": "Super Quarta é destaque na agenda da semana: Copom e Fed tomam a última decisão sobre juros de 2026",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOQzdERGowY3hjT1JaT203SkNrcFI2azFfMzUzTldTS2paUmEtbWZLbmpOM1RXNGg0SjN1VWFhc3JPMG5rN1NXNjFyVThzOE5wNlJoYTBJanJhSE5GbWhBM0d2czNhSU1DZ2xWLW5WU2o4VnRDdkJqV1gzNzhKVUQ5Z1hiOWhrYWFRMEUtZWRkVk9Ncjl1emhoUE9BRklyVHJaV1hsYkh1MlBrS1hCc2RtX0VLTms2bWh5TVdVazZNZUNhTzVySUtnM0ZnRVUxajRZRWRoQ09UYl9UNk1kc0lFMlFySlJ0Y3dDb2xOS09jN1phcEZyWldFNQ?oc=5",
+   "publicado": "2026-12-10T09:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Brazil’s Central Bank keeps benchmark interest rate at 13.75% a year",
    "fonte": "Agência Brasil",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHJ1MXFFMHNScjFtSUtwU1FyQUdqdHo1T01FUkN4QXhHV3hVUjBmWW5PWjN4cF90NElHLWJQRXBXZm82aktOaUYwREVpU1ZDenRPY0VySHZ0Y1JqckdoeEhHZHRyVmRfWU1UNlFPeWhidTcyaFhweUJmSmc5Wk13OWF3NlZMQktJVEc2SUw1amNqOFc5OHhKNmltaGp3ZmNhdGxfazNZUFZHWHNWSnlJR082c2hNUTEzMTNTWWRR?oc=5",
@@ -1026,34 +1050,10 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros se ajustam em leve queda ao exterior e ao Copom",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY3hqcmpUM2p1WmpnaFd2RnU3QUU3OVFtYmtoWVpqUF9qLVNEbnNHYWd0Vk15bEgxRkJJN2QzWmZRQkN2VHFHSENKVmJjaVUtQnNjU2ZYY01nTXVaUXR4MlVaUDNpdDg3dmNjYWo4VG5LelF3aWJQOVJPaWgxajlHMF9pVmQteTJRd19fOW83SE5CU1JRM21Ma1pFSnJTZkdpNk42TjRTVGNIT0xOMUNyM1Nfc1k1QUROWHZvZ3hTWkpMYXdtdFJyUU930gHKAUFVX3lxTE1jeGpyalQzanVaamdoV3ZGdTdBRTc5UW1ia2hZWmpQX2otU0Ruc0dhZ3RWTXlsSDFGQkk3ZDNaZlFCQ3ZUcUdIQ0pWYmNpVS1Cc2NTZlhjTWdNdVpRdHgyVVpQM2l0ODd2Y2NhajhUbkt6UXdpYlA5Uk9paDFqOUcwX2lWZC15MlF3X185bzdITkJTUlEzbUxrWkVKclNmR2k2TjZONFNUY0hPTE4xQ3IzU19zWTVBRE5Ydm9neFNaSkxhd210UnJRT3c?oc=5",
-   "publicado": "2026-12-10T09:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar avança após decisões de Fed e Copom e aprovação de projeto fiscal na Câmara",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRzlWRXNnRVVTN2c3LU9oSzYzUDFqQkVoSWdsVWJsaWNmcFFPV1d3NDgwR2N3dzVac3ZLOGhPX2Zsb2tIRzJrOGtiM3hsNEI1dXFfN1V3cDRwbV96ZzhRWjdtQklhY1o1bkNpLW1LQWlVWTdQYjNobkNweWU1QnJlUVFha2haTXZXVFkxdURyTjFlY3dQbmxNdkRnTWzSAaIBQVVfeXFMTklJLUpmMTRDbVpWOFFaQ01yT3RudjROZ1Zvd01aNUVzRldjQ1NveVBFQzFGSGNLMVYwcms5U2dPcWRqRURycE9xTXJTanZTVjFrVW95UjVxemhrSzBISlRuWW85Z0pCZl9zWXVwazZqSTU1TnhndE9VODcyWFZEQkVUUEtzazY0QTMwcWRBQy1NdXl0MHlkem5YTzlabk9qdTh3?oc=5",
    "publicado": "2026-12-10T09:31-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
-   "publicado": "2026-12-10T09:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
