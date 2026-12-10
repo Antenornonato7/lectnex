@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T07:50:00-03:00",
+  "atualizado_em": "2026-12-10T12:45:00-03:00",
   "eventos": [
     {
       "data": "2026-12-10",
@@ -9,14 +9,17 @@
       "importancia": 2,
       "anterior": null,
       "consenso": "0,0% no mês",
-      "resultado": null,
+      "resultado": "−0,3% no mês (12 meses: −1,3%)",
       "impacto": {
         "di": "volatil",
         "win": "volatil"
       },
       "nota": "Previsão citada pelo InfoMoney. Serviços pesam na leitura de inflação de serviços acompanhada pelo Copom.",
       "tipo": "servicos-brasil",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Atividade de serviços mais fraca que o esperado costuma aliviar as taxas do DI e tende a pesar pouco no WIN, com efeito limitado no dólar."
+      }
     },
     {
       "data": "2026-12-10",
@@ -26,7 +29,7 @@
       "importancia": 3,
       "anterior": "+0,4% no mês (núcleo: +0,3%)",
       "consenso": "−0,1% no mês (núcleo: +0,3%)",
-      "resultado": null,
+      "resultado": "−0,1% no mês (núcleo: +0,2%); 12 meses: 3,7% (núcleo 2,9%)",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil",
@@ -34,7 +37,10 @@
       },
       "nota": "Consenso da pesquisa do WSJ (via FatTail); a FactSet projeta 3,7% em 12 meses (núcleo 2,9%). Primeiro dado de inflação depois da alta do Fed para 4,00%–4,25%.",
       "tipo": "cpi-eua",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Núcleo abaixo do esperado costuma enfraquecer o dólar global e derrubar os juros americanos, o que tende a pressionar o WDO para baixo, aliviar o DI e favorecer o WIN."
+      }
     },
     {
       "data": "2026-12-10",
@@ -44,7 +50,7 @@
       "importancia": 1,
       "anterior": "181 mil",
       "consenso": null,
-      "resultado": null,
+      "resultado": "193 mil",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
