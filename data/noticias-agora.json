@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T15:08-03:00",
+  "atualizado_em": "2026-12-10T15:38-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -239,11 +239,35 @@
     ],
     [
      "14:50",
-     165533.0
+     165416.0
     ],
     [
-     "14:53",
-     165501.0
+     "14:55",
+     165270.0
+    ],
+    [
+     "15:00",
+     165199.0
+    ],
+    [
+     "15:05",
+     165343.0
+    ],
+    [
+     "15:10",
+     165210.0
+    ],
+    [
+     "15:15",
+     165191.0
+    ],
+    [
+     "15:20",
+     165256.0
+    ],
+    [
+     "15:23",
+     165256.0
     ]
    ]
   },
@@ -544,11 +568,35 @@
     ],
     [
      "15:05",
-     5.7576
+     5.7566
     ],
     [
-     "15:08",
-     5.7575
+     "15:10",
+     5.7599
+    ],
+    [
+     "15:15",
+     5.7584
+    ],
+    [
+     "15:20",
+     5.7615
+    ],
+    [
+     "15:25",
+     5.761
+    ],
+    [
+     "15:30",
+     5.7626
+    ],
+    [
+     "15:35",
+     5.7639
+    ],
+    [
+     "15:38",
+     5.7646
     ]
    ]
   },
@@ -1112,8 +1160,8 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.17
+    "ibov30": -0.25,
+    "dolar30": 0.22
    },
    {
     "hora": "14:51",
@@ -1126,8 +1174,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.1,
+    "dolar30": 0.17
    },
    {
     "hora": "14:54",
@@ -1136,6 +1184,20 @@
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-preve-que-inss-pode-deixar-de-pagar-atrasados-mesmo-apos-determinacao-da-justica-entenda.shtml",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.1,
+    "dolar30": 0.17
+   },
+   {
+    "hora": "15:22",
+    "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -1964,6 +2026,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+   "publicado": "2026-12-10T15:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1993,7 +2067,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T15:08-03:00",
+ "atualizado_em": "2026-12-10T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2005,6 +2079,18 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+   "publicado": "2026-12-10T15:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "PEC do ajuste fiscal prevê que INSS pode deixar de pagar atrasados mesmo após determinação da Justiça; entenda",
    "fonte": "Folha",
@@ -2036,6 +2122,19 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-10T14:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -2073,6 +2172,17 @@
     "WIN",
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "O que faz o gestor do fundo de ações mais antigo da XP acreditar que ainda pode superar o Ibovespa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPcEl1WjJhOVF1YXg4MzNjRTlid3RPb255TWtxd3NJOGRMdlp2clZJZFkwMFQtbVhURVA4VkdQMEJxeXA3c1dNU0ZZUGZRSnBLV2prdlNBSUJfbG9iUEZIeThzVWxlV0VSYzllM3pjUVFkaF9CbldkMDZvWFhMRUZDOU00Y3l4UnhFV0NxR1pDanotOFA1NzBWbUhlSENXYTJHZWFXRks3QVB6TjZHWmFkME9DM0x1UUhWUk1nNktmRC1TendTVFpnY2hzRU9mZ0RHRHJ3M3ZFbmE2cjdKNW5nYlBYaW9wU2k1OC05TTVDOUtVZ0c2YkdPRWo5bw?oc=5",
+   "publicado": "2026-12-10T14:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -2154,29 +2264,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Our top and bottom stocks over what has been a stunningly wild month in the market",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/10/our-top-and-bottom-stocks-over-what-has-been-a-stunningly-wild-month-in-the-market.html",
-   "publicado": "2026-12-10T12:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Estatal do pré-sal vira terceira maior produtora de petróleo do país",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/estatal-do-pre-sal-vira-terceira-maior-produtora-de-petroleo-do-pais.shtml",
-   "publicado": "2026-12-10T12:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
