@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T14:23-03:00",
+  "atualizado_em": "2026-12-10T14:26-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -203,11 +203,15 @@
     ],
     [
      "14:05",
-     165544.0
+     165429.0
     ],
     [
-     "14:08",
-     165528.0
+     "14:10",
+     165323.0
+    ],
+    [
+     "14:11",
+     165358.0
     ]
    ]
   },
@@ -472,11 +476,15 @@
     ],
     [
      "14:20",
-     5.7385
+     5.7393
     ],
     [
-     "14:23",
-     5.7408
+     "14:25",
+     5.7393
+    ],
+    [
+     "14:26",
+     5.7395
     ]
    ]
   },
@@ -1001,7 +1009,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.19,
+    "ibov30": 0.12,
     "dolar30": -0.07
    },
    {
@@ -1014,7 +1022,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.17,
     "dolar30": -0.09
    }
   ]
@@ -1823,7 +1831,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T14:23-03:00",
+ "atualizado_em": "2026-12-10T14:26-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1841,6 +1849,19 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
    "publicado": "2026-12-10T14:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street recua após Fed sinalizar mais aumentos de juros em 2027; petróleo também perde força",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ1VWc0wwZWd2VUtrbjQweTRNWlJiNTBGQUl1RzJ4dDFQWFZwLUhEZnVKcmFqQ0VCb1M1YWVfeG9hR0JfSVNzVlJzZFJsQi0wcG9ZcDI0OW1zdnBHOE9GWVRqV1ZPaGpUdFk1WG12RWpoZFJWVWVBdUJucXdFWENNVnpXV3NsR19pNml2bzZBX3Vwb2tiZ0NpZW9FVHZTYnJLLTNnT3pNbllhc0pTNFdkN2FEVXdFa01CUkpYTFpYbnhVSFY5djJDUVVZeVrSAdIBQVVfeXFMTWs1NEYtOG9UR2lmZFdmZndZcWZjTzBZZFpuWExTQmhkMnJKRGJxSngtZHFlcTlPX1NqQWlHcjhzSGdDazBuUzdhVUVxb2tBVE9IcWUteG45LVlRVDF4Z0NERTQyVzdCRUJoeGdUbXpxcUhrQlcyX3ZLeGpPVEZjNjNxeWhHbVBMX1NvT3U2VVdRTzBudkt5VktDZG1EV1RrODhyOUtKWERMdG9YQ2tmVHI5RFp2djA5VUFzZi1WcE9ReG9SSHFHM2MtSHk3QWRHS1ZB?oc=5",
+   "publicado": "2026-12-10T13:56-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
