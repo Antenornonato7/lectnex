@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:00-03:00",
+  "atualizado_em": "2026-12-10T11:03-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -43,7 +43,11 @@
     ],
     [
      "10:45",
-     166182.0
+     166155.0
+    ],
+    [
+     "10:48",
+     166143.0
     ]
    ]
   },
@@ -148,7 +152,11 @@
     ],
     [
      "11:00",
-     5.7344
+     5.7308
+    ],
+    [
+     "11:03",
+     5.7301
     ]
    ]
   },
@@ -289,7 +297,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.1,
+    "ibov30": -0.12,
     "dolar30": -0.06
    },
    {
@@ -303,7 +311,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.21,
     "dolar30": 0.24
    },
    {
@@ -345,7 +353,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.17
+    "dolar30": 0.1
    },
    {
     "hora": "10:41",
@@ -887,7 +895,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:00-03:00",
+ "atualizado_em": "2026-12-10T11:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -902,25 +910,25 @@
  ],
  "noticias": [
   {
-   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
-   "publicado": "2026-12-10T10:54-03:00",
+   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
+   "publicado": "2026-12-10T10:56-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai 1% com foco em fiscal e pós-Super Quarta; dólar sobe e opera acima de R$ 5,70",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ2YyZC1jbXNyUlhhSnV2YmtVNk05ZUNmeXZSeVRJWEZPZ3R2LWFLRVNYbXBPemNqLW9SUDBtTmtDVzNVSmNwS0FhSG1JcV84bV93N0ZaNmJ0MVBlZ1RhZVhGOVRyRzRFVWRXMjhPQmhwUWpKaUxJSTNsZVhZUnZFRVhyazdOc1pLbFZYX3lzWWduRzAxZ2g4emdveXZfVGd6bWw3TmVucjktMXhGUUQ0Z3dFTDc1NURSQWhrc1luUDdSOXc?oc=5",
-   "publicado": "2026-12-10T10:41-03:00",
+   "titulo": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+   "publicado": "2026-12-10T10:54-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
