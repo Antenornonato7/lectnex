@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T15:45-03:00",
+  "atualizado_em": "2026-12-10T15:48-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -271,7 +271,11 @@
     ],
     [
      "15:30",
-     165152.0
+     165160.0
+    ],
+    [
+     "15:33",
+     165123.0
     ]
    ]
   },
@@ -604,7 +608,11 @@
     ],
     [
      "15:45",
-     5.7659
+     5.7669
+    ],
+    [
+     "15:48",
+     5.765
     ]
    ]
   },
@@ -1210,13 +1218,27 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.06
    },
    {
     "hora": "15:34",
     "titulo": "‘2027 é um ano perdido’: Bank of America vê risco de recessão no Brasil e Ibovespa a 190 mil pontos",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQN0szYmJleVVibG5rSUxLUTE1VE9majlydVNoUHVTMV9tZzBzQ3VqeFRmeGhtR21DUE5TXzJKRzZEalB1VVZLZXh2VXluZEpGQ0t4OTMzQlptNGdwRlpyMHVNai1acTVqaW9qUERuNGh3SU5ta3dlWnd6YU4xaEdwYTdOSWZVTzJ1dzA3UjB3Nk9MRUlhV1p0X2FzQXdmTEZFa3h2Q1MxWUJhcnFZeHZyYWtPVGVoYUpJQS1KMXVHQ1RYUW0zZTBHSUhSR1l0QjdXY0daeGpzNHFabk9uLXRlV0FCQ3VGZEJuT1FJ0gHwAUFVX3lxTE5ieXZxeWluVFZ5ZFRUSTQyc09GTkszYklDNnVJR2I5OTRSM0Q5U1RwbFBSSWM0b0YtVzRLUmY3cUNibGFfbkhJcHpwbTduWGZCYlhHY09XTHFLLS1VZjFhdi1LVXY2OGtWYmdWODFiRmNreEJ5b2pMUEJqN09fTmZISW5CSnh6ZXVtLUdoNGJjSzUyUEZlaDZWWm1kMWkxdzAtWnBvSXpJSTdtVFJiSGVUY05nRGVCUnVuMk9aZXdabVhfbTVoWF9BbFdoMWlkVVY4SW5lcXJXamlxNW9kdWFvVjRPMVlfdExVSmVkRXhWSw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:47",
+    "titulo": "‘2027 é um ano perdido’: Bank of America vê risco de recessão no Brasil e Ibovespa a 190 mil pontos",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQlF0VmZYTEhHMnhPU2JTeEhxYU5XYzVYOTJLZU9FU3Fpam5Tb1N4SC12VnlUVzdIMjl1RnFNUEMweTN1VVFQazd6TzZGWjc3TC1qRl9fRTRaeV9JRWZQNExPVjd5VmJ2blF4dWdXNDlwVHd2RHZCMHlQYlJxc3hldXNHREZua3k2aVMtUm9WUExUcFd2dWNJN3FNb09wNHdsN2lCZDNBT0xmLW9pcnNneHRWRFYxUUNLOWtDVmdhdk9NQS11X2N2cU9Oc1lHUXJNb1ZNM3Fzby1ORWhfcDg4Q2loQmhxYlU4Ni1iNF9YcEZlQzF4c0E?oc=5",
     "impacto": "alto",
     "ativos": [
      "WIN",
@@ -2072,6 +2094,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "‘2027 é um ano perdido’: Bank of America vê risco de recessão no Brasil e Ibovespa a 190 mil pontos",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQlF0VmZYTEhHMnhPU2JTeEhxYU5XYzVYOTJLZU9FU3Fpam5Tb1N4SC12VnlUVzdIMjl1RnFNUEMweTN1VVFQazd6TzZGWjc3TC1qRl9fRTRaeV9JRWZQNExPVjd5VmJ2blF4dWdXNDlwVHd2RHZCMHlQYlJxc3hldXNHREZua3k2aVMtUm9WUExUcFd2dWNJN3FNb09wNHdsN2lCZDNBT0xmLW9pcnNneHRWRFYxUUNLOWtDVmdhdk9NQS11X2N2cU9Oc1lHUXJNb1ZNM3Fzby1ORWhfcDg4Q2loQmhxYlU4Ni1iNF9YcEZlQzF4c0E?oc=5",
+   "publicado": "2026-12-10T15:47-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2101,7 +2135,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T15:45-03:00",
+ "atualizado_em": "2026-12-10T15:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2116,8 +2150,8 @@
   {
    "titulo": "‘2027 é um ano perdido’: Bank of America vê risco de recessão no Brasil e Ibovespa a 190 mil pontos",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQN0szYmJleVVibG5rSUxLUTE1VE9majlydVNoUHVTMV9tZzBzQ3VqeFRmeGhtR21DUE5TXzJKRzZEalB1VVZLZXh2VXluZEpGQ0t4OTMzQlptNGdwRlpyMHVNai1acTVqaW9qUERuNGh3SU5ta3dlWnd6YU4xaEdwYTdOSWZVTzJ1dzA3UjB3Nk9MRUlhV1p0X2FzQXdmTEZFa3h2Q1MxWUJhcnFZeHZyYWtPVGVoYUpJQS1KMXVHQ1RYUW0zZTBHSUhSR1l0QjdXY0daeGpzNHFabk9uLXRlV0FCQ3VGZEJuT1FJ0gHwAUFVX3lxTE5ieXZxeWluVFZ5ZFRUSTQyc09GTkszYklDNnVJR2I5OTRSM0Q5U1RwbFBSSWM0b0YtVzRLUmY3cUNibGFfbkhJcHpwbTduWGZCYlhHY09XTHFLLS1VZjFhdi1LVXY2OGtWYmdWODFiRmNreEJ5b2pMUEJqN09fTmZISW5CSnh6ZXVtLUdoNGJjSzUyUEZlaDZWWm1kMWkxdzAtWnBvSXpJSTdtVFJiSGVUY05nRGVCUnVuMk9aZXdabVhfbTVoWF9BbFdoMWlkVVY4SW5lcXJXamlxNW9kdWFvVjRPMVlfdExVSmVkRXhWSw?oc=5",
-   "publicado": "2026-12-10T15:34-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQlF0VmZYTEhHMnhPU2JTeEhxYU5XYzVYOTJLZU9FU3Fpam5Tb1N4SC12VnlUVzdIMjl1RnFNUEMweTN1VVFQazd6TzZGWjc3TC1qRl9fRTRaeV9JRWZQNExPVjd5VmJ2blF4dWdXNDlwVHd2RHZCMHlQYlJxc3hldXNHREZua3k2aVMtUm9WUExUcFd2dWNJN3FNb09wNHdsN2lCZDNBT0xmLW9pcnNneHRWRFYxUUNLOWtDVmdhdk9NQS11X2N2cU9Oc1lHUXJNb1ZNM3Fzby1ORWhfcDg4Q2loQmhxYlU4Ni1iNF9YcEZlQzF4c0E?oc=5",
+   "publicado": "2026-12-10T15:47-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
