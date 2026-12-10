@@ -2491,8 +2491,35 @@
    "surpresa": null,
    "win": null,
    "wdo": 0.102
+  },
+  {
+   "id": "2026-12-10|09h|servicos-brasil",
+   "data": "2026-12-10",
+   "hora": "09h",
+   "tipo": "servicos-brasil",
+   "evento": "Volume de serviços — PMS (out, IBGE)",
+   "pais": "BR",
+   "resultado": "−0,3% no mês (12 meses: −1,3%)",
+   "consenso": "0,0% no mês",
+   "surpresa": "abaixo",
+   "win": -0.387,
+   "win_abertura": true,
+   "wdo": 0.189
+  },
+  {
+   "id": "2026-12-10|10h30|cpi-eua",
+   "data": "2026-12-10",
+   "hora": "10h30",
+   "tipo": "cpi-eua",
+   "evento": "Inflação ao consumidor — CPI (nov, BLS)",
+   "pais": "US",
+   "resultado": "−0,1% no mês (núcleo: +0,2%); 12 meses: 3,7% (núcleo 2,9%)",
+   "consenso": "−0,1% no mês (núcleo: +0,3%)",
+   "surpresa": "abaixo",
+   "win": -0.01,
+   "wdo": 0.105
   }
  ],
- "atualizado_em": "2026-12-09T19:50:28-03:00",
+ "atualizado_em": "2026-12-10T12:50:52-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
