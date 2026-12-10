@@ -185,14 +185,38 @@
     "wdo": 16
    },
    "reacao": {
-    "win": null,
+    "win": -0.387,
     "wdo": 0.102
    },
    "acerto": {
-    "win": null,
+    "win": false,
     "wdo": null
+   }
+  },
+  {
+   "data": "2026-12-10",
+   "tipo": "cpi-eua",
+   "evento": "CPI",
+   "hora": "10h30",
+   "surpresa": "abaixo",
+   "base": "surpresa",
+   "sobe": {
+    "win": 62,
+    "wdo": 25
+   },
+   "n": {
+    "win": 8,
+    "wdo": 8
+   },
+   "reacao": {
+    "win": -0.01,
+    "wdo": 0.105
+   },
+   "acerto": {
+    "win": false,
+    "wdo": false
    }
   }
  ],
- "atualizado_em": "2026-12-09T19:10:38-03:00"
+ "atualizado_em": "2026-12-10T19:10:34-03:00"
 }
