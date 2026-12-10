@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-10",
-  "atualizado_em": "2026-12-10T11:48-03:00",
+  "atualizado_em": "2026-12-10T11:50-03:00",
   "ibov": {
    "anterior": 168112.33,
    "pontos": [
@@ -79,11 +79,11 @@
     ],
     [
      "11:30",
-     166220.0
+     166105.0
     ],
     [
-     "11:33",
-     166313.0
+     "11:35",
+     166155.0
     ]
    ]
   },
@@ -224,11 +224,11 @@
     ],
     [
      "11:45",
-     5.736
+     5.7355
     ],
     [
-     "11:48",
-     5.7414
+     "11:50",
+     5.7374
     ]
    ]
   },
@@ -480,7 +480,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.22,
+    "ibov30": 0.15,
     "dolar30": -0.05
    },
    {
@@ -493,7 +493,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.15,
+    "ibov30": 0.06,
     "dolar30": 0.09
    },
    {
@@ -533,6 +533,19 @@
     "ativos": [
      "WIN",
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:46",
+    "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1120,6 +1133,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+   "publicado": "2026-12-10T11:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1149,7 +1173,7 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-10T11:48-03:00",
+ "atualizado_em": "2026-12-10T11:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1165,10 +1189,10 @@
  ],
  "noticias": [
   {
-   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
-   "publicado": "2026-12-10T11:38-03:00",
+   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
+   "publicado": "2026-12-10T11:49-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1178,10 +1202,21 @@
    "tickers": []
   },
   {
-   "titulo": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-   "publicado": "2026-12-10T11:34-03:00",
+   "titulo": "'É miopia tratar a ansiedade do mercado como se fosse especulação', diz gestor sobre ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/e-miopia-tratar-a-ansiedade-do-mercado-como-se-fosse-especulacao-diz-gestor-sobre-ajuste-fiscal.shtml",
+   "publicado": "2026-12-10T11:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street cai com após inflação reforçar expectativa de mais aperto pelo Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtbkUwUjdrbzhwYzdrVkdiNlJxYUhPTzJlRGx3VlJDT25qUUstOEZ5Mk1LNWMwaXl5Z0d1c1VPYUpuaGJzY3pmOW0wNDlCbFoyTVlyRUJuVkJudXVmaEYzNkI1N1hmWkYxQlhSVnI4VVo0VXM?oc=5",
+   "publicado": "2026-12-10T11:38-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1276,10 +1311,23 @@
   {
    "titulo": "Prefixado em alta e IPCA+ indefinido: como o Tesouro Direto reage à decisão do BC de Selic a 13,75%",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYXU1SFMtc0t2QUJWUWVLenNWZjV3b1NGbmg5amJ3aDFZZWZMbVlCU3NIUjZvUDlDSkFyVDFhdkVNQ05lSldyakpKNGFCZGw3LWZPR0RhMjdJc3V4amRsTUNpalNfa3NucFZ2Z2M0d2xsYktaY09qVFUxUk1ZRFhyQm84cXhiQ3BZWko4UlJwaExjVkVBcERjQldsLUVLS21Yd201VDBqSXc4TXNBWDBvOHdwV25kdjNFYnFtVVZSUEc2cE11VEdjOGlQT1RScUdBR3RYWVo1SkI5LXNZRkhRWGduMXI2NnZaekxMM3pPdW9wMXN6?oc=5",
-   "publicado": "2026-12-10T10:41-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTmZ1aE1Xakl6VkRNUTVJNWlRMW12dHoxSEdZNTZkNDFBS29JUS1TVGxwV0RURW5zZmlPSnQwN0c3U19zWGdEcDhNOFJUVHVhMXNTdkRuRGJTT1E2cVdITF9UVmFIMnhVakdJN1VHSlJ4U3lkVndjOFI4bXB5dkdxZEJRRy1zeVdxbHYwRkEzSzZCcVRBekRFZGZ0aUVhWUlGbWZtOFRGWjNGS3o5NnBkQ0IwYzN5UUw0MWs4OGI5RDdGUjQzRV9vTkxHNEpKU2QtTHlQU2Y4aVpOSmlKdkY4WnpFRUE0OFotQmfSAe8BQVVfeXFMTkhaa1U0aFJjY0RINHFIYzlldWdqblJnbTFWMDRlZ0xwS2tEdDl5UTdlWHhyVlVzRmhZV2NuYUthS0FpUG1aOG9UbFozWDJqS0I1QVFRUUUxV2xHcW1IR1ZjRGtBSzlkSFdFU2FubXdOMjVTblZqSzlvYmxRVmloREFJV1VXdVRjT0c5ajJ2VmQtRDI4YV9kRVhQb2pJQWVabVJuQXVtcTNvN1pwSjBMVkVZb1R3cTNOWUk2MUozbm9xQTBwUUVaQW5oMk5RTzcyOHBPRVJBbDl3WDVxTXlNX0VZTWNPakdjZnkzZ2o4Vkk?oc=5",
+   "publicado": "2026-12-10T10:39-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bancos pesam e Ibovespa fecha em queda com novo pacote fiscal do governo; dólar recua a R$ 5,69",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmMtWUtYQlJXQnRwa3c4bHNsaC03MjdraFZraXlHSGhrMGthZGw2QWFYS2VRUjEwbmo2TVpua0d2NGV0enA5dVVNZDBDcElUUDI0Z2xYZF9IMUZRMDhETDE0ZU1NWkU5cUk2MjdvdU5OWk5tMEZhaDZjWGdlRGNHVU5LbW5LZWVRdEVrc1FycGozbjllMUhKOW1aNlVfeE1ZVDBsU04zZ2dsYTNlVk1Bd1Z6MkJ4SGYzNkRHOWZXQkd4NHdia0U1QXJZY2NhOE4yOXZHREpFam5BdThYcUxvUXdjTnRKVXIxcGxGbg?oc=5",
+   "publicado": "2026-12-10T10:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -1294,29 +1342,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Alta de juros pelo Fed mostra influência cada vez menor de Trump sobre banco central",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdThTODhseWNydkltOF9rMlEzM09mZXJ0cnV5NmZ5NWRHMlBYWld1SjhrcTF3b3VyZkJVQXN2TFVmUlBVWG9MeHB1VUF1MHprV2ZrNXVxRFc0ZUZ3WDV2ZzA3bHNJVFM0NE1LV0tEUkcwcnoxZk1kU25hODVGX2VVd0VyMkhhZDMzWjE1eHpnNlltY3M5WVVDVVZOVTZkaWh0MnZGdDBDUG1kY3BZekpRd3NRdHhQQ0lZdmRwbGZ5MFTSAcYBQVVfeXFMTU1CNjZMRTF0U2dBX09jcEhXeWtOT2lzejkxODhwNmJzZXdfNllUbGJfcUlzWEZ2VVhpTFN3R2xkWGRKZzdZZnpqV2VHWVBIU0dSZXNDMFlIWXFvS1JxRFVZOXRyenhCQl9mWGxRNG9JeDJTcncxYmVZUVliX3Zib20tRVNLMWx0Rlh4U3pyOEYzNkROM2JNcmI0dXE0TGp4QldTVGdCcDRyVjAyMVhWOFBoc3htR2pBcXUtSUlCRG04WFFORHJn?oc=5",
-   "publicado": "2026-12-10T10:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua 1% com BC cauteloso e ajustes em medidas fiscais",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnZ1c0tfTUtvUGxxLXJRSHJXNEx1RXl6SmVnb080ellVcFJqdFhMekdQY1Z5MGQ2RkRYam9oR0pNYnVoaTRSWmtTb2N0bVlxTnNNZEhZSDJ3cWcwZmdGcE1FcWVxbTN4UHBubVRmWWc5dlM0MVh1R0M0RTdENUc0STRqTlhxeTBrREYzckprNUdEVmxhUGU2YXhJbllpRi1OWDJvWVpWUVJIQUp1c0FmMW5OVkNuQdIBuwFBVV95cUxQMy1OeHplZ01OYUpWMUdTODNWejFTUW9jR3R4MTl6d3A3OU9rNkNLZWZFZ1JKUS1TMUVSTHJSZVNwaDNPeEtVVTVaZXZEZVRoQUYxR1NkVXBOUi1ob2hWQWFZOWFNSkVWdTU1UEFXMnNEbVVHS1FqUHFYQzdfQ0twTFM5X0tkVW5kTGtsYWVTUEpTMllFWXowRks2ZlBIVlpYSWR0dFc4RzhHWUx6czJ4MnNya3FTaERVTGRj?oc=5",
-   "publicado": "2026-12-10T10:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
