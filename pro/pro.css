@@ -852,3 +852,37 @@ html[data-tema="ouro"] .ia-av { color: #0B1119; }
 .pg-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } .pg-h > b { font-size: 15px; } .pg-h .vs-pg-k { margin: 0 0 0 auto; }
 .pg-c { margin-top: 4px; } .pg-c .vs-pg-t { margin: 6px 0 0; font-size: 14px; } .pg-c .vs-ask { margin-top: 6px; }
 @media (max-width: 860px) { .pg-h .vs-pg-k { margin: 2px 0 0; width: 100%; } .pg-c .vs-ask span { display: inline; } }
+
+/* ===== Revisão de design (dez/2026): login ilustrado, faixa de status, cantos e títulos padronizados ===== */
+/* Login: fundo ilustrado (gerado no Gemini) e cartão de vidro */
+.gate { position: relative; overflow: hidden; background: #070E17; }
+.gate::before { content: ''; position: absolute; inset: 0; background: url('img/login-1600.webp') center / cover no-repeat; opacity: .55; }
+@media (max-width: 860px) { .gate::before { background-image: url('img/login-960.webp'); } }
+.gate::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(7, 14, 23, .15) 0%, rgba(7, 14, 23, .85) 75%); }
+.gate-card { position: relative; z-index: 1; max-width: 400px; padding: 36px 32px; border-radius: 6px; background: rgba(12, 26, 42, .82); border: 1px solid rgba(0, 180, 162, .28); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+html[data-tema] .gate-card, html[data-tema="claro"] .gate-card { background: rgba(12, 26, 42, .82); color: #E6EDF5; border-color: rgba(0, 180, 162, .28); }
+/* Barra de cima mais baixa e limpa; relógios, contratos e atualização vão para a faixa de status embaixo */
+@media (min-width: 861px) { html[data-tema] .app { grid-template-rows: 52px 1fr; } html[data-tema] .topbar { height: 52px; } }
+.statusbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; height: 28px; display: flex; align-items: center; gap: 18px; padding: 0 16px 0 calc(var(--side) + 16px); font: 500 11.5px var(--mono); color: var(--muted); background: var(--panel); border-top: 1px solid var(--line); }
+.statusbar .relogios { display: inline-flex !important; font-family: var(--mono); }
+.statusbar .contratos { display: inline-flex !important; color: var(--text); }
+.statusbar .fresh { display: inline-flex !important; align-items: center; margin: 0; }
+.statusbar .sb-esp { flex: 1; }
+.main { padding-bottom: 72px; }
+.ia-fab { bottom: 44px; } .ia-chat { bottom: 110px; }
+@media (max-width: 860px) { .statusbar { display: none; } .ia-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } .ia-chat { bottom: 0; } }
+@media print { .statusbar { display: none !important; } }
+/* Cantos padronizados (estilo terminal): contêineres 6px, controles 4px */
+html[data-tema] .panel, html[data-tema] .search-box, html[data-tema] .user-menu, html[data-tema] .note, html[data-tema] .kpi { border-radius: 6px; }
+html[data-tema] .btn, html[data-tema] .search, html[data-tema] input, html[data-tema] select, html[data-tema] textarea, html[data-tema] .seg, html[data-tema] .seg button { border-radius: 4px; }
+/* Space Grotesk (já carregada) nos títulos de página e nos números principais */
+:root { --display: 'Space Grotesk', var(--sans); }
+html[data-tema] .page-h h1 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+html[data-tema] .kpi .val { font-family: var(--display); letter-spacing: -.01em; }
+/* faixa de status no tema claro: contraste certo (as cores antigas eram para a barra escura de cima) */
+html[data-tema="claro"] .statusbar { background: #fff; }
+html[data-tema="claro"] .statusbar .relogios { color: var(--muted); } html[data-tema="claro"] .statusbar .relogios b, html[data-tema="claro"] .statusbar .contratos { color: var(--text); }
+/* login: marca sempre visível e textos legíveis sobre o vidro */
+.gate-card .brand b, .gate-card .brand em { display: inline !important; }
+.gate-card .brand b { color: #F3F6FA; } .gate-card .muted, .gate-card .gate-sub { color: #9FB0C3 !important; }
+.gate-card .brand { display: flex; align-items: center; gap: 8px; } .gate-card .brand em { margin-left: 2px; }

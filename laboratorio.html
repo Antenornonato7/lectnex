@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-academia.jpg">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "Course", "name": "Academia Lectnex", "description": "Lições curtas e interativas sobre Selic, renda fixa, ações, dividendos e day trade de WIN e WDO, com quiz, glossário e simuladores. Gratuito e no seu ritmo.", "url": "https://lectnex.com.br/laboratorio.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "provider": {"@id": "https://lectnex.com.br/#org"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261210a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261210b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +57,9 @@
             <section class="relative overflow-hidden bg-lect-navy text-white border-l-4 border-lect-orange mb-6">
                 <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
                 <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-lect-teal/20 blur-3xl pointer-events-none"></div>
+                <!-- ilustração do topo (gerada no Gemini, estilo das capas da Academia) -->
+                <img src="assets/hero/laboratorio-1200.webp" srcset="assets/hero/laboratorio-800.webp 800w, assets/hero/laboratorio-1200.webp 1200w" sizes="60vw" width="1200" height="675" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()"
+                    class="hidden md:block absolute right-0 top-0 h-full w-[62%] object-cover object-[60%_50%] opacity-70 pointer-events-none [mask-image:linear-gradient(to_right,transparent,black_45%)]">
                 <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8">
                     <div class="lg:col-span-8">
                         <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-white/10 font-mono text-[10px] font-bold tracking-widest"><i class="ph-fill ph-graduation-cap text-lect-orange"></i>LECTNEX ACADEMIA</span>
@@ -75,7 +78,7 @@
                         </div>
                     </div>
                     <div class="lg:col-span-4 flex lg:justify-end">
-                        <div class="w-full max-w-xs bg-white/5 border border-white/10 p-5">
+                        <div class="w-full max-w-xs bg-lect-navy/85 backdrop-blur-md border border-white/10 p-5">
                             <div class="flex items-center gap-4">
                                 <div id="ac-ring" class="shrink-0"></div>
                                 <div><span class="term-label !text-slate-400 block">Seu progresso</span><strong id="ac-progress-txt" class="font-display text-xl block">0 de 11</strong><span class="text-[11px] text-slate-400">lições concluídas</span></div>
@@ -141,7 +144,7 @@
             <div id="lab-panel-trade" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-                    <div class="lg:col-span-5 term-panel p-6 space-y-4">
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
                         <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
                             <div>
                                 <span class="term-label text-lect-teal font-bold">SIMULADOR PRÁTICO DE OPERAÇÃO B3</span>
@@ -286,7 +289,7 @@
             <div id="lab-panel-proventos" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-                    <div class="lg:col-span-5 term-panel p-6 space-y-4">
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
                         <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
                             <div>
                                 <span class="term-label text-lect-orange font-bold">PROJEÇÃO DE RENDA PASSIVA &amp; BOLA DE NEVE</span>
@@ -430,7 +433,7 @@
             <div id="lab-panel-valuation" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-                    <div class="lg:col-span-5 term-panel p-6 space-y-4">
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
                         <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
                             <span class="term-label text-lect-orange font-bold">MÉTODOS CLÁSSICOS DE VALUATION</span>
                             <h3 class="font-display text-lg font-bold">Calculadora de Preço Teto (Décio Bazin) &amp; Valor Intrínseco (Benjamin Graham)</h3>
@@ -509,7 +512,7 @@
             <!-- ======================================================================================== -->
             <div id="lab-panel-rf" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-5 term-panel p-6 space-y-4">
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
                         <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
                             <span class="term-label text-lect-teal font-bold">COMPARADOR DE EQUIVALÊNCIA TRIBUTÁRIA</span>
                             <h3 class="font-display text-lg font-bold">CDB Tributado vs. LCI/LCA Isenta vs. Tesouro IPCA+</h3>
