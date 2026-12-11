@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:40-03:00",
+  "atualizado_em": "2026-12-11T12:43-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -123,7 +123,11 @@
     ],
     [
      "12:25",
-     165995.0
+     166070.0
+    ],
+    [
+     "12:28",
+     166100.0
     ]
    ]
   },
@@ -308,7 +312,11 @@
     ],
     [
      "12:40",
-     5.7352
+     5.7321
+    ],
+    [
+     "12:43",
+     5.7315
     ]
    ]
   },
@@ -734,7 +742,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.09,
+    "ibov30": -0.04,
     "dolar30": -0.34
    }
   ]
@@ -1398,7 +1406,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:40-03:00",
+ "atualizado_em": "2026-12-11T12:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1408,8 +1416,7 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1539,18 +1546,16 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
-   "publicado": "2026-12-11T10:42-03:00",
-   "impacto": "alto",
+   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
+   "publicado": "2026-12-11T10:20-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
    ],
-   "tickers": [
-    "PETR4"
-   ]
+   "tickers": []
   },
   {
    "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
