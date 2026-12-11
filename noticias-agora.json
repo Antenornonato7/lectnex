@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:10-03:00",
+  "atualizado_em": "2026-12-11T10:13-03:00",
   "dolar": {
    "anterior": 5.7779,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "10:10",
-     5.7354
+     5.7382
+    ],
+    [
+     "10:13",
+     5.7389
     ]
    ]
   },
@@ -197,7 +201,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.25
+    "dolar30": -0.2
    },
    {
     "hora": "09:41",
@@ -209,7 +213,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.25
+    "dolar30": -0.2
    },
    {
     "hora": "09:42",
@@ -221,7 +225,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.25
+    "dolar30": -0.2
    },
    {
     "hora": "09:42",
@@ -233,7 +237,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.25
+    "dolar30": -0.2
    },
    {
     "hora": "09:51",
@@ -243,6 +247,19 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:55",
+    "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "dolar30": null
@@ -696,6 +713,18 @@
    "tickers": []
   },
   {
+   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+   "publicado": "2026-12-11T09:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "BofA diz ter decifrado o que vai acontecer com juros e inflação em 2027: ‘Cenário certo para o BC’",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSndEMUxha1dmM2ZNWS1SOHgyZmNobmJtMUpTdzVFVFVpM2UyOFRmLUI2TFZtUldqSVUwcnpqY25qcm1jVnV5RDJMbGdKdWhQaVV1cThQTTVxelVXcWEyVlRoYUxuMjBETUF3bWdTMXU3Wkl5SDFGMmpmOTFLVXZMUEl5SGQxYlVONERZZklhRVpwdU90MFJpVWdjV2RRSEVjNFVMejMxVDVCTkw5U2ZqcG4xbldsNlFzbl96U2FaRldKMWVmNFRpYnFVRW84dUpHYkNOOWc2ZFN4RVZRS24tR3RmS0VHaTBGT3fSAe8BQVVfeXFMTnUxNEZkaHlhOEpnbG8tMTNuSEZQQzRpeUFwbWVTWjBHME9DU3JfLTNSSU1UTEFuLXA4RWFHRFFMaDloaUJpczVGUkNCWjgzRXEyeGM0RElWNkgyX2R1WEU1Qkk0MTJXMmRDeE4ySXdZeUtmaV9HdWJzZmNlaDFkbTNoVEEySXFfTWdIUkNhcnpaWGNFSWNhYm1WVmZGaXg4T3ZBbGg2MTB5dkNaUkt0Zk51Z05vNUdzOFU0aW1ndENWekg5dW96U19GZ0gwdEU5bmZnSldTZF96OFdQUUxzU0JpQTVVcEY3QWU2VVhKUkE?oc=5",
@@ -734,7 +763,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:10-03:00",
+ "atualizado_em": "2026-12-11T10:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -767,6 +796,18 @@
    "publicado": "2026-12-11T10:02-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+   "publicado": "2026-12-11T09:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -842,34 +883,6 @@
    "tickers": []
   },
   {
-   "titulo": "Itaú (ITUB4), Petrobras (PETR4), Banco do Brasil (BBAS3) e outros destaques desta sexta-feira (11)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbmE5T254UXV3YTdGcnNKR1h1ek15Tlc0dG9yX2RwR3NwdzRvVE1mZk1HOFEtZ1IwZTZVbXpURWpydkE2a041Y3U4UlUwOTBiRkw5bTBOT3QtRHpoUG02ZEdxRnRUY09CYlBHWWtuOXlFUFQ5ODlXX1JiVFBPc0tJQnJydW9xZXpvY09kOVBNNXZ2ck1BRlZtM3N0LXlGcjR4eDNVajItZTRqTXRvcVpZMVRxa09TZHAwajVmMFZR?oc=5",
-   "publicado": "2026-12-11T09:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "ITUB4",
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Axia Energia aprova nova operação de resgate de R$ 4 bi em ações PNC",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/axia-energia-aprova-nova-operacao-de-resgate-de-r-4-bi-em-acoes-pnc.shtml",
-   "publicado": "2026-12-11T09:13-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
-  },
-  {
    "titulo": "Ibovespa Futuro sobe após tombo da véspera com pacote fiscal e dados no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSGZoLTR3WjVFYm1LeHR1dWF0TmJOemFCUWhoRTl0Y05IcG5uYmdMdnJ1QUNxNDlhVnVLeUd0OTByWjNkeVZXdW0zTTNUOU9vVEl1RzAxeUFQbzVWN0gwYldITHlpSlB6N1Y3QlhINVgyejNyeWdldGM5REIxMW83UnR2N2RaRTdJVFJjYTJtZ0IyclNXaG9Wdk1HTnRRakRFSDE0RUU1X21VenhVVVdvR1Y4VExnbnfSAbwBQVVfeXFMTXF2TE01RjJ5OXNDZzh1ZFBmYTdBU09waUN3M3FBQmlDa2ItcHIzU3Z0YVVEelJjSDZtUkJEMFVJVDlEaEUyUDY3aGlJdmdGYkc0WnBNQXpQaGFiOGNsaGN5Z2xYYVh4VHpxSkVHVlVDWDlqckZJZlNULU9iS3BSbVExdnFFVENLUnhSRmtlTVJzbFhPc2xtUFY1Z3RFNXR6UW5FVE8xdHhRc1BHZ3JSVkg0bFFlclZlaUcxZ1U?oc=5",
@@ -912,6 +925,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Inflação acelera a 0,36% em novembro, e alimentos têm maior alta desde 2022",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-acelera-a-036-com-alta-de-alimentos-em-novembro.shtml",
+   "publicado": "2026-12-11T09:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
