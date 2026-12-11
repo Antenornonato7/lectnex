@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:33-03:00",
+  "atualizado_em": "2026-12-11T11:35-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -67,11 +67,15 @@
     ],
     [
      "11:15",
-     166212.0
+     166273.0
     ],
     [
-     "11:18",
-     166238.0
+     "11:20",
+     166206.0
+    ],
+    [
+     "11:21",
+     166202.0
     ]
    ]
   },
@@ -200,11 +204,15 @@
     ],
     [
      "11:30",
-     5.7399
+     5.7445
     ],
     [
-     "11:33",
-     5.7394
+     "11:35",
+     5.7461
+    ],
+    [
+     "11:36",
+     5.746
     ]
    ]
   },
@@ -496,7 +504,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.17,
+    "ibov30": 0.21,
     "dolar30": -0.18
    },
    {
@@ -509,7 +517,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.17,
+    "ibov30": 0.21,
     "dolar30": -0.18
    },
    {
@@ -522,7 +530,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.21,
+    "ibov30": 0.19,
     "dolar30": -0.29
    },
    {
@@ -536,7 +544,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": 0.01
+   },
+   {
+    "hora": "11:33",
+    "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1089,6 +1110,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
+   "publicado": "2026-12-11T11:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1118,7 +1150,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:33-03:00",
+ "atualizado_em": "2026-12-11T11:35-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1132,6 +1164,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
+   "publicado": "2026-12-11T11:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
    "fonte": "CNBC",
@@ -1244,17 +1287,6 @@
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
    "publicado": "2026-12-11T10:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BofA diz ter decifrado o que vai acontecer com juros e inflação em 2027: ‘Cenário certo para o BC’",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSndEMUxha1dmM2ZNWS1SOHgyZmNobmJtMUpTdzVFVFVpM2UyOFRmLUI2TFZtUldqSVUwcnpqY25qcm1jVnV5RDJMbGdKdWhQaVV1cThQTTVxelVXcWEyVlRoYUxuMjBETUF3bWdTMXU3Wkl5SDFGMmpmOTFLVXZMUEl5SGQxYlVONERZZklhRVpwdU90MFJpVWdjV2RRSEVjNFVMejMxVDVCTkw5U2ZqcG4xbldsNlFzbl96U2FaRldKMWVmNFRpYnFVRW84dUpHYkNOOWc2ZFN4RVZRS24tR3RmS0VHaTBGT3fSAe8BQVVfeXFMTnUxNEZkaHlhOEpnbG8tMTNuSEZQQzRpeUFwbWVTWjBHME9DU3JfLTNSSU1UTEFuLXA4RWFHRFFMaDloaUJpczVGUkNCWjgzRXEyeGM0RElWNkgyX2R1WEU1Qkk0MTJXMmRDeE4ySXdZeUtmaV9HdWJzZmNlaDFkbTNoVEEySXFfTWdIUkNhcnpaWGNFSWNhYm1WVmZGaXg4T3ZBbGg2MTB5dkNaUkt0Zk51Z05vNUdzOFU0aW1ndENWekg5dW96U19GZ0gwdEU5bmZnSldTZF96OFdQUUxzU0JpQTVVcEY3QWU2VVhKUkE?oc=5",
-   "publicado": "2026-12-11T10:02-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
