@@ -1,17 +1,17 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:18-03:00",
+  "atualizado_em": "2026-12-11T10:20-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
     [
      "10:00",
-     165714.0
+     166584.0
     ],
     [
-     "10:03",
-     165766.0
+     "10:05",
+     166598.0
     ]
    ]
   },
@@ -80,11 +80,11 @@
     ],
     [
      "10:15",
-     5.7364
+     5.7366
     ],
     [
-     "10:18",
-     5.7354
+     "10:20",
+     5.7368
     ]
    ]
   },
@@ -280,7 +280,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.01
+    "dolar30": 0.01
    },
    {
     "hora": "09:55",
@@ -294,7 +294,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.2
    },
    {
     "hora": "10:02",
@@ -846,7 +846,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:18-03:00",
+ "atualizado_em": "2026-12-11T10:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -860,6 +860,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
+   "publicado": "2026-12-11T10:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
    "fonte": "Money Times",
@@ -965,12 +977,13 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Dólar cai com IPCA em linha com o esperado; fiscal segue no radar",
+   "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
    "publicado": "2026-12-11T09:38-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -987,21 +1000,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Itaú (ITUB4), Petrobras (PETR4), Banco do Brasil (BBAS3) e outros destaques desta sexta-feira (11)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbmE5T254UXV3YTdGcnNKR1h1ek15Tlc0dG9yX2RwR3NwdzRvVE1mZk1HOFEtZ1IwZTZVbXpURWpydkE2a041Y3U4UlUwOTBiRkw5bTBOT3QtRHpoUG02ZEdxRnRUY09CYlBHWWtuOXlFUFQ5ODlXX1JiVFBPc0tJQnJydW9xZXpvY09kOVBNNXZ2ck1BRlZtM3N0LXlGcjR4eDNVajItZTRqTXRvcVpZMVRxa09TZHAwajVmMFZR?oc=5",
-   "publicado": "2026-12-11T09:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "ITUB4",
-    "PETR4"
-   ]
   },
   {
    "titulo": "Ibovespa Futuro sobe após tombo da véspera com pacote fiscal e dados no radar",
