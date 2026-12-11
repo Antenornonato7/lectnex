@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T13:18-03:00",
+  "atualizado_em": "2026-12-11T13:20-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -151,11 +151,11 @@
     ],
     [
      "13:00",
-     165601.0
+     165589.0
     ],
     [
-     "13:03",
-     165593.0
+     "13:05",
+     165607.0
     ]
    ]
   },
@@ -368,11 +368,11 @@
     ],
     [
      "13:15",
-     5.7272
+     5.7281
     ],
     [
-     "13:18",
-     5.7291
+     "13:20",
+     5.7262
     ]
    ]
   },
@@ -840,7 +840,7 @@
      "B3SA3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.15
    },
    {
     "hora": "12:55",
@@ -855,7 +855,7 @@
      "B3SA3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.15
    }
   ]
  },
@@ -1566,7 +1566,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T13:18-03:00",
+ "atualizado_em": "2026-12-11T13:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1696,34 +1696,10 @@
    "tickers": []
   },
   {
-   "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
-   "publicado": "2026-12-11T11:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
    "publicado": "2026-12-11T10:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
-   "publicado": "2026-12-11T10:20-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
