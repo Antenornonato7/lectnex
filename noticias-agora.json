@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T14:30-03:00",
+  "atualizado_em": "2026-12-11T14:33-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -211,7 +211,11 @@
     ],
     [
      "14:15",
-     165627.0
+     165512.0
+    ],
+    [
+     "14:18",
+     165490.0
     ]
    ]
   },
@@ -484,7 +488,11 @@
     ],
     [
      "14:30",
-     5.733
+     5.7347
+    ],
+    [
+     "14:33",
+     5.7357
     ]
    ]
   },
@@ -1782,7 +1790,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T14:30-03:00",
+ "atualizado_em": "2026-12-11T14:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1952,17 +1960,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
-   "publicado": "2026-12-11T11:33-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
