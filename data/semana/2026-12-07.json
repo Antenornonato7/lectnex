@@ -201,7 +201,8 @@
    },
    "nota": "Previsão citada pelo InfoMoney (o Itaú projeta 0,34% no mês e 4,8% em 12 meses). Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
    "tipo": "ipca",
-   "consenso": "+0,37% no mês"
+   "consenso": "+0,37% no mês",
+   "resultado": "+0,36% no mês (4,82% em 12 meses)"
   },
   {
    "data": "2026-12-11",
@@ -216,7 +217,12 @@
    },
    "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
    "tipo": "ibc-br",
-   "anterior": "−0,20% no mês (set)"
+   "anterior": "−0,20% no mês (set)",
+   "resultado": "+0,12% no mês",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Atividade mais fraca que o esperado costuma aliviar os vértices curtos do DI e pesar pouco no WIN, que tende a reagir mais ao IPCA divulgado no mesmo horário."
+   }
   },
   {
    "data": "2026-12-11",
