@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11T08:15:00-03:00",
+  "atualizado_em": "2026-12-11T12:45:00-03:00",
   "eventos": [
     {
       "data": "2026-12-11",
@@ -9,7 +9,7 @@
       "importancia": 3,
       "anterior": "+0,14% no mês (4,63% em 12 meses)",
       "consenso": "+0,37% no mês",
-      "resultado": null,
+      "resultado": "+0,36% no mês (4,82% em 12 meses)",
       "impacto": {
         "di": "volatil",
         "wdo": "volatil",
@@ -27,14 +27,17 @@
       "importancia": 2,
       "anterior": "−0,20% no mês (set)",
       "consenso": "+0,5% no mês",
-      "resultado": null,
+      "resultado": "+0,12% no mês",
       "impacto": {
         "di": "volatil",
         "win": "volatil"
       },
       "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
       "tipo": "ibc-br",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Atividade mais fraca que o esperado costuma aliviar os vértices curtos do DI e pesar pouco no WIN, que tende a reagir mais ao IPCA divulgado no mesmo horário."
+      }
     },
     {
       "data": "2026-12-11",
