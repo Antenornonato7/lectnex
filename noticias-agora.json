@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T16:15-03:00",
+  "atualizado_em": "2026-12-11T16:18-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -295,7 +295,11 @@
     ],
     [
      "16:00",
-     165930.0
+     166020.0
+    ],
+    [
+     "16:03",
+     166024.0
     ]
    ]
   },
@@ -653,6 +657,10 @@
     [
      "16:15",
      5.746
+    ],
+    [
+     "16:18",
+     5.7434
     ]
    ]
   },
@@ -1978,7 +1986,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T16:15-03:00",
+ "atualizado_em": "2026-12-11T16:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1989,6 +1997,17 @@
   "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publicado": "2026-12-11T16:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
    "fonte": "CNBC",
