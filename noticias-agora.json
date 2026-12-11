@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T16:58-03:00",
+  "atualizado_em": "2026-12-11T17:00-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -328,10 +328,6 @@
     [
      "16:40",
      166003.0
-    ],
-    [
-     "16:43",
-     166026.0
     ]
    ]
   },
@@ -580,7 +576,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -720,11 +716,11 @@
     ],
     [
      "16:55",
-     5.749
+     5.7494
     ],
     [
-     "16:58",
-     5.7464
+     "17:00",
+     5.749
     ]
    ]
   },
@@ -1250,7 +1246,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -2152,17 +2148,30 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T16:58-03:00",
+ "atualizado_em": "2026-12-11T17:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "publicado": "2026-12-11T16:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
    "fonte": "CNBC",
@@ -2220,6 +2229,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-11T15:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "OpenAI abre unidade na China em meio a planos de expansão no hardware",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/openai-abre-unidade-na-china-em-meio-a-planos-de-expansao-no-hardware.shtml",
@@ -2257,6 +2279,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa e dólar recuam com ajuste fiscal e petróleo no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTTRIMVY1ckgwYlZ6SHRDRmtieFNMTmV3RXRqMTdxdFB6T09MaU8yMkUyOU5Tdk9yVkJxcXJ6RWU1YS1VbXYyVndBajQta29McDVqMmM3UnB3NUNBMXdIVkdDSk1vbEUxcUJvbzlobFRWd1lkTnVyQWREVWk5LUZsdnU2NFU2Y0pKSlFMVVUtUklJbGpPNXhYcmNMVTAyVndxbnR0U1l3?oc=5",
+   "publicado": "2026-12-11T15:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Petrobras tomba mais de 4% e pressiona o Ibovespa",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQVk1jUWZLZExxdFN3RHBaQnA1VEVqbzhXQndZOFVtMFJuRGlMbGZxWWNpQk10SllvaDlIN2xDVmRPbDYwSVB5UHl6b1JaMUlUWWlhRElvSDJqMm5VWW1HOHZmVmoxQi01WFNDNUh2aXE0S0JPSm1rM3dRZVE0QXoyZ1REdm9IOW03cS1raVJwLU55b3NLaFRBRkZMRjktN2VOUmJfTU1vLTBXVm01UkZlZHlXZ3ZLNFJ6VFhQWXJLSmp3dnB0UWhnYklKYlZxUHozMlBrU2hLWExXNUkwQ0duekt30gHnAUFVX3lxTE5WWnJSVlNhcWxkSTRLXzA2M1U0Uldwa0J2anNBLXN2SGNlUDN5b0pNdERKTVN3YzBDYmtNT3BlZ0JWcFNhaHpHX0lYNlB0ajBPSzY3Y2VJRnhra1o2aEFfa0ZXcURPc1JLRzVSTmprNUFoQ0NpOTVDSVFnUlVwOHQyX3NJX1ZHNEsyUWxHdDlOLW05bkJRdWlXYW1uUHJwR2J3aWN0QnJQTXlRZ3E2bDJ6Y0VwMXVvd1BaVi1sRDV0N3RRdWY0b0lIM1B5WjZSZ1h2QWFWNzJaN1BnWDRUTGJiSnRsaVhLYw?oc=5",
@@ -2278,18 +2313,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-   "publicado": "2026-12-11T14:51-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
