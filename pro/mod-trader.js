@@ -49,20 +49,33 @@
     }
     /* ---------- relatório de operações da plataforma (Profit e afins: "operações intradia" em .csv) → Diário com horário real ----------
        Colunas: Ativo;Status;Abertura;Fechamento;Duração;Qtd Compra;Qtd Venda;Preço de Compra;Preço de Venda;Médio;P&L Intervalo;P&L Operação;P&L Total
+       Também lê o "OperationReport" do Profit Pro: cabeçalho com Conta/Titular/Data inicial/Data final antes da tabela e colunas
+       Ativo;Abertura;Fechamento;Tempo Operação;Qtd Compra;Qtd Venda;Lado;Preço Compra;Preço Venda;…;Res. Operação;…  (operações do
+       dia corrente vêm só com a hora: a data é a "Data final" do cabeçalho).
        Cada linha é uma operação completa (entrou e zerou). Custos = bruto (venda − compra) − P&L líquido da plataforma. */
     const MULT_FUT = { WIN: 0.2, IND: 1, WDO: 10, DOL: 50, BIT: 0.1, WSP: 2.5, ISP: 50 };
     function lerCsvOperacoes(txt) {
-        const linhas = txt.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+        const todas = txt.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+        const norm = x => x.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        // cabeçalho da tabela: primeira linha com "Ativo" e "Abertura" (o OperationReport do Profit tem Conta/Titular/Datas antes)
+        const ic = todas.findIndex(l => /(^|[;,])\s*ativo\s*([;,]|$)/i.test(norm(l)) && /abertura/.test(norm(l)));
+        if (ic < 0) return null;
+        const meta = {};
+        todas.slice(0, ic).forEach(l => { const m = l.match(/^\s*([^:;]+):\s*([^;]*)/); if (m) meta[norm(m[1])] = m[2].trim(); });
+        const dataFinal = (meta['data final'] || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        const linhas = todas.slice(ic);
         if (linhas.length < 2) return null;
         const sep = (linhas[0].match(/;/g) || []).length >= (linhas[0].match(/,/g) || []).length ? ';' : ',';
-        const norm = x => x.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
         const cab = linhas[0].split(sep).map(norm), col = re => cab.findIndex(c => re.test(c));
-        const iA = col(/^ativo$/), iAb = col(/^abertura/), iF = col(/^fechamento/), iQc = col(/^qtd compra/), iQv = col(/^qtd venda/),
-            iPc = col(/^preco de compra/), iPv = col(/^preco de venda/), iPl = [col(/^p&l intervalo/), col(/^p&l operacao/), col(/^resultado/)].find(i => i >= 0);
+        const iA = col(/^ativo$/), iAb = col(/^abertura/), iF = col(/^fechamento/), iQc = col(/^qtd\.? compra/), iQv = col(/^qtd\.? venda/), iLado = col(/^lado$/),
+            iPc = col(/^preco (de |medio de )?compra/), iPv = col(/^preco (de |medio de )?venda/),
+            iPl = [col(/^p&l intervalo/), col(/^p&l operacao/), col(/^res\.? operacao$/), col(/^res\.? intervalo$/), col(/^resultado$/)].find(i => i >= 0);
         if ([iA, iAb, iQc, iPc, iPv].some(i => i < 0)) return null;
         const n = v => { v = String(v || '').split('|')[0].trim().replace(/[R$\s]/g, ''); if (!v) return NaN; return Number(/,\d{1,2}$/.test(v) || /\.\d{3}/.test(v) ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, '')); };
-        const quando = v => {   // "12/3/2026 2:26:27 PM" (mês/dia, inglês) ou "03/12/2026 14:26:27" (dia/mês)
-            const m = String(v || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i); if (!m) return null;
+        const quando = v => {   // "12/3/2026 2:26:27 PM" (mês/dia, inglês) ou "03/12/2026 14:26:27" (dia/mês); só "10:40:03" = dia da "Data final"
+            let t = String(v || '').trim();
+            if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(t) && dataFinal) t = `${dataFinal[1]}/${dataFinal[2]}/${dataFinal[3]} ${t}`;
+            const m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i); if (!m) return null;
             let [, a, b, y, h, mi, se, ap] = m; h = +h;
             if (ap) { if (/pm/i.test(ap) && h < 12) h += 12; if (/am/i.test(ap) && h === 12) h = 0; }
             const [mes, dia] = ap ? [a, b] : [b, a];
@@ -76,10 +89,15 @@
             if (!ativo || !ab || !(qc > 0) || !(pc > 0) || !(pv > 0)) { avisos.push(`linha ${k + 2}: não entendi`); return; }
             if (!mult) { avisos.push(`linha ${k + 2}: ${ativo} não é minicontrato/contrato de índice ou dólar`); return; }
             if (qc !== qv) { avisos.push(`linha ${k + 2}: ${ativo} com compra (${qc}) diferente da venda (${qv}); ficou de fora`); return; }
-            const bruto = (pv - pc) * mult * qc, liq = iPl >= 0 ? n(c[iPl]) : NaN, custos = isFinite(liq) ? Math.max(0, Math.round((bruto - liq) * 100) / 100) : 0;
-            out.push({ data: ab.data, hora_entrada: ab.hora, hora_saida: fe ? fe.hora : null, ativo, multiplicador: mult, direcao: 'compra', contratos: qc, entrada: pc, saida: pv, custos, liqPlataforma: isFinite(liq) ? liq : null });
+            const bruto = (pv - pc) * mult * qc, liq = iPl >= 0 ? n(c[iPl]) : NaN;
+            // custos = bruto − líquido da plataforma; diferença menor que R$ 1 por contrato é arredondamento do preço médio do relatório, não custo
+            let custos = isFinite(liq) ? Math.max(0, Math.round((bruto - liq) * 100) / 100) : 0; if (custos < qc) custos = 0;
+            // Lado V = vendeu primeiro (entrada no preço de venda, saída no de compra); o resultado é o mesmo, o Diário fica fiel ao trade
+            const vendido = iLado >= 0 && /^v/i.test((c[iLado] || '').trim());
+            out.push({ data: ab.data, hora_entrada: ab.hora, hora_saida: fe ? fe.hora : null, ativo, multiplicador: mult, direcao: vendido ? 'venda' : 'compra', contratos: qc,
+                entrada: vendido ? pv : pc, saida: vendido ? pc : pv, custos, liqPlataforma: isFinite(liq) ? liq : null });
         });
-        return { trades: out.sort((x, y) => (x.data + x.hora_entrada).localeCompare(y.data + y.hora_entrada)), avisos };
+        return { trades: out.sort((x, y) => (x.data + x.hora_entrada).localeCompare(y.data + y.hora_entrada)), avisos, conta: meta.conta || '', titular: meta.titular || '' };
     }
     function calc(t) {
         const n = v => v == null ? null : Number(v);
@@ -520,12 +538,16 @@
             const csvs = sel.filter(f => /\.csv$/i.test(f.name)); sel = sel.filter(f => !/\.csv$/i.test(f.name));
             for (const f of csvs) {   // relatório de operações da plataforma: horário real, uma linha por operação
                 try { const r = lerCsvOperacoes(await f.text());
-                    if (!r) { avisos.push(`${f.name}: não reconheci o relatório (esperava colunas Ativo, Abertura, Qtd Compra, Preço de Compra, Preço de Venda)`); continue; }
+                    if (!r) { avisos.push(`${f.name}: não reconheci o relatório (esperava colunas Ativo, Abertura, Qtd Compra, Preço Compra, Preço Venda)`); continue; }
                     r.avisos.forEach(a => avisos.push(`${f.name}: ${a}`));
                     const dentro = r.trades.filter(t => t.data >= desde), fora = r.trades.length - dentro.length;
                     if (fora) avisos.push(`${f.name}: ${fora} operação(ões) de antes de ${ctx.dBR(desde)} ficaram de fora`);
                     dentro.forEach(t => L.push(Object.assign(t, { arq: f.name, csv: true })));
-                    const bru = dentro.reduce((x, t) => x + (t.saida - t.entrada) * t.multiplicador * t.contratos, 0), cus = dentro.reduce((x, t) => x + t.custos, 0);
+                    // conta de simulador da mesa (Titular "EURO Simulador…") → escolhe a conta da mesa, que não entra no IR
+                    if (/euro|simulador|mesa/i.test(r.titular || '') && ic) { const op = [...ic.options].find(o => /mesa|euro/i.test(o.value + ' ' + o.textContent));
+                        if (op && ic.value !== op.value) { ic.value = op.value; ctx.PREFS.contaImport = op.value; ctx.salvarPrefs(); }
+                        if (op) confs.push(`${ctx.esc(f.name)}: relatório da conta "${ctx.esc(r.titular)}" → lançado na conta <b>${ctx.esc(op.textContent.trim())}</b>`); }
+                    const bru = dentro.reduce((x, t) => x + (t.saida - t.entrada) * (t.direcao === 'venda' ? -1 : 1) * t.multiplicador * t.contratos, 0), cus = dentro.reduce((x, t) => x + t.custos, 0);
                     confs.push(`${ctx.esc(f.name)}: ${dentro.length} operação(ões) com horário · bruto ${ctx.brl(bru)} · custos estimados pela plataforma ${ctx.brl(cus)}`);
                 } catch (e) { avisos.push(`${f.name}: ${e.message || e}`); }
             }
@@ -570,8 +592,8 @@
             });
             box.innerHTML = (fech.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px">${fech.join('')}</div>` : '') + (confs.length ? `<div class="small" style="margin-top:10px">${confs.join('<br>')}</div>` : '') + (avisos.length ? `<div class="note" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : '') + (L.length ? `
                 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th><input type="checkbox" id="tn-todos" checked></th><th>Data</th><th>Contrato</th><th class="r">Qtd.</th><th class="r">Compra</th><th class="r">Venda</th><th class="r">Custos</th><th class="r">Resultado líq.</th></tr></thead><tbody>
-                ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted">${t.hora_entrada.slice(0, 5)}</div>` : ''}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.entrada, 2)}</td><td class="r num">${ctx.num(t.saida, 2)}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
-                </tbody></table></div><p class="small muted" style="margin:6px 0 0">${L.every(t => t.csv) ? 'Do relatório da plataforma: cada linha é uma operação completa, com o horário real de entrada e saída. Os custos são os estimados pela plataforma; a nota da corretora traz os exatos.' : `A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.`}</p>
+                ${L.map((t, i) => `<tr><td><input type="checkbox" data-tn="${i}" ${t.rep ? '' : 'checked'}></td><td class="num small">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted">${t.hora_entrada.slice(0, 5)}</div>` : ''}</td><td class="mono"><b>${esc(t.ativo)}</b>${t.rep ? '<div class="small gold">já lançada</div>' : ''}</td><td class="r num">${t.contratos}</td><td class="r num">${ctx.num(t.direcao === 'venda' ? t.saida : t.entrada, 2)}</td><td class="r num">${ctx.num(t.direcao === 'venda' ? t.entrada : t.saida, 2)}${t.direcao === 'venda' ? '<div class="small muted">vendeu antes</div>' : ''}</td><td class="r num pv">${ctx.brl(t.custos)}</td><td class="r num pv ${ctx.cls(t.c.liq)}">${ctx.brl(t.c.liq)}</td></tr>`).join('')}
+                </tbody></table></div><p class="small muted" style="margin:6px 0 0">${L.every(t => t.csv) ? 'Do relatório da plataforma: cada linha é uma operação completa, com o horário real de entrada e saída. Os custos são os estimados pela plataforma; a nota da corretora traz os exatos. Diferenças de poucos reais em relação ao total da plataforma vêm do preço médio arredondado no relatório.' : `A nota não informa a ordem das execuções: compras e vendas do mesmo contrato são casadas na ordem e lançadas como compra → venda (o resultado em reais é o mesmo). Horário, stop e estratégia você completa depois, se quiser.`}</p>
                 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="btn btn-gold" id="tn-ok" type="button">Lançar no Diário</button><span id="tn-msg" class="small muted"></span></div>` : '');
             if (!L.length) return;
             $('tn-todos').onchange = e => box.querySelectorAll('[data-tn]').forEach(c => { c.checked = e.target.checked; });
