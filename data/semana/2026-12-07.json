@@ -199,7 +199,7 @@
     "wdo": "volatil",
     "win": "volatil"
    },
-   "nota": "Previsão citada pelo InfoMoney. Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
+   "nota": "Previsão citada pelo InfoMoney (o Itaú projeta 0,34% no mês e 4,8% em 12 meses). Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
    "tipo": "ipca",
    "consenso": "+0,37% no mês"
   },
@@ -215,20 +215,34 @@
     "win": "volatil"
    },
    "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
-   "tipo": "ibc-br"
+   "tipo": "ibc-br",
+   "anterior": "−0,20% no mês (set)"
   },
   {
    "data": "2026-12-11",
-   "hora": "16h",
+   "hora": "11h40",
    "pais": "US",
-   "evento": "Falas de diretores do Fed (Waller e Cook)",
+   "evento": "Falas do Fed (Goolsbee e Barkin às 11h40; Waller às 16h; Cook às 16h15)",
    "importancia": 1,
    "impacto": {
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Primeiras falas de diretores depois da decisão de 9/12 (Waller às 16h e Cook às 16h15, horário de Brasília, segundo a agenda do Fed).",
+   "nota": "Primeiras falas de dirigentes depois da alta de juros de 9/12, segundo a agenda do InfoMoney.",
    "tipo": "fala-fed"
+  },
+  {
+   "data": "2026-12-11",
+   "hora": "dia",
+   "pais": "BR",
+   "evento": "Câmara vota destaques e 2º turno da PEC do ajuste fiscal",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Texto aprovado no Senado (66 a 8) e em 1º turno na Câmara (356 a 116); precisa de 308 votos. Recuos no texto elevam o prêmio fiscal.",
+   "tipo": "votacao-fiscal"
   }
  ]
 }

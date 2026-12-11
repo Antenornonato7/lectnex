@@ -42,6 +42,18 @@
   },
   {
    "data": "2026-12-16",
+   "hora": "06h",
+   "pais": "EU",
+   "evento": "PMIs preliminares da zona do euro (dez)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Atividade europeia mexe com o euro e o DXY às vésperas da decisão do BCE.",
+   "tipo": "pmi-zona-euro"
+  },
+  {
+   "data": "2026-12-16",
    "hora": "10h30",
    "pais": "US",
    "evento": "Vendas no varejo dos EUA (nov)",
@@ -56,6 +68,31 @@
   },
   {
    "data": "2026-12-16",
+   "hora": "11h15",
+   "pais": "US",
+   "evento": "Produção industrial dos EUA (nov)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Complementa a leitura de atividade americana na semana do varejo.",
+   "tipo": "producao-industrial-eua"
+  },
+  {
+   "data": "2026-12-16",
+   "hora": "11h45",
+   "pais": "US",
+   "evento": "PMIs preliminares S&P Global dos EUA (dez)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
+   "tipo": "pmi-eua"
+  },
+  {
+   "data": "2026-12-16",
    "hora": "dia todo",
    "pais": "BR",
    "evento": "Vencimento do mini índice (WIN) e opções sobre Ibovespa",
@@ -65,6 +102,70 @@
    },
    "nota": "Quarta-feira mais próxima do dia 15 dos meses pares; a rolagem para o contrato de fevereiro concentra volume nos dias anteriores.",
    "tipo": "vencimento-win"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "09h",
+   "pais": "UK",
+   "evento": "Decisão de juros do Banco da Inglaterra",
+   "importancia": 2,
+   "anterior": "4,00%",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Juros mais altos lá fora reduzem o diferencial a favor do real.",
+   "tipo": "boe"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "10h15",
+   "pais": "EU",
+   "evento": "Decisão de juros do BCE",
+   "importancia": 3,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Segundo a Agência Estado, o BCE deve elevar os juros; mexe no euro, no DXY e no apetite por emergentes.",
+   "tipo": "bce"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Pedidos de seguro-desemprego (semanal)",
+   "importancia": 1,
+   "anterior": "193 mil",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Leitura semanal do mercado de trabalho americano.",
+   "tipo": "seguro-desemprego"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Índice de atividade do Fed da Filadélfia (dez)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Sai junto com os pedidos de seguro-desemprego.",
+   "tipo": "philly-fed"
+  },
+  {
+   "data": "2026-12-18",
+   "hora": "madrugada",
+   "pais": "JP",
+   "evento": "Decisão de juros do Banco do Japão",
+   "importancia": 2,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
+   "tipo": "boj"
   }
  ]
 }
