@@ -216,7 +216,31 @@
     "win": false,
     "wdo": false
    }
+  },
+  {
+   "data": "2026-12-11",
+   "tipo": "ipca",
+   "evento": "IPCA",
+   "hora": "09h",
+   "surpresa": null,
+   "base": "geral",
+   "sobe": {
+    "win": 44,
+    "wdo": 36
+   },
+   "n": {
+    "win": 25,
+    "wdo": 25
+   },
+   "reacao": {
+    "win": 0.823,
+    "wdo": -0.049
+   },
+   "acerto": {
+    "win": null,
+    "wdo": true
+   }
   }
  ],
- "atualizado_em": "2026-12-10T19:10:34-03:00"
+ "atualizado_em": "2026-12-11T19:10:32-03:00"
 }
