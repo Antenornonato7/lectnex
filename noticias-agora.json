@@ -1,7 +1,16 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:13-03:00",
+  "atualizado_em": "2026-12-11T10:15-03:00",
+  "ibov": {
+   "anterior": 165566.44,
+   "pontos": [
+    [
+     "10:01",
+     165613.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7779,
    "pontos": [
@@ -63,11 +72,15 @@
     ],
     [
      "10:10",
-     5.7382
+     5.7355
     ],
     [
-     "10:13",
-     5.7389
+     "10:15",
+     5.7358
+    ],
+    [
+     "10:16",
+     5.7344
     ]
    ]
   },
@@ -82,6 +95,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -94,6 +108,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -107,6 +122,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -119,6 +135,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -132,6 +149,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -146,6 +164,7 @@
     "tickers": [
      "AXIA3"
     ],
+    "ibov30": null,
     "dolar30": 0.05
    },
    {
@@ -162,6 +181,7 @@
      "ITUB4",
      "PETR4"
     ],
+    "ibov30": null,
     "dolar30": -0.09
    },
    {
@@ -175,6 +195,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.09
    },
    {
@@ -189,6 +210,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.16
    },
    {
@@ -201,7 +223,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.2
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:41",
@@ -213,7 +236,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.2
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:42",
@@ -225,7 +249,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.2
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:42",
@@ -237,7 +262,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.2
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:51",
@@ -249,7 +275,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.03
    },
    {
     "hora": "09:55",
@@ -262,6 +289,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -274,6 +302,20 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:09",
+    "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -734,6 +776,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+   "publicado": "2026-12-11T10:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -763,7 +816,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:13-03:00",
+ "atualizado_em": "2026-12-11T10:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -777,6 +830,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+   "publicado": "2026-12-11T10:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Minério de ferro cai 6,3% na semana e tem menor valor em quatro anos",
    "fonte": "Folha",
@@ -883,6 +947,21 @@
    "tickers": []
   },
   {
+   "titulo": "Itaú (ITUB4), Petrobras (PETR4), Banco do Brasil (BBAS3) e outros destaques desta sexta-feira (11)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbmE5T254UXV3YTdGcnNKR1h1ek15Tlc0dG9yX2RwR3NwdzRvVE1mZk1HOFEtZ1IwZTZVbXpURWpydkE2a041Y3U4UlUwOTBiRkw5bTBOT3QtRHpoUG02ZEdxRnRUY09CYlBHWWtuOXlFUFQ5ODlXX1JiVFBPc0tJQnJydW9xZXpvY09kOVBNNXZ2ck1BRlZtM3N0LXlGcjR4eDNVajItZTRqTXRvcVpZMVRxa09TZHAwajVmMFZR?oc=5",
+   "publicado": "2026-12-11T09:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3",
+    "ITUB4",
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ibovespa Futuro sobe após tombo da véspera com pacote fiscal e dados no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSGZoLTR3WjVFYm1LeHR1dWF0TmJOemFCUWhoRTl0Y05IcG5uYmdMdnJ1QUNxNDlhVnVLeUd0OTByWjNkeVZXdW0zTTNUOU9vVEl1RzAxeUFQbzVWN0gwYldITHlpSlB6N1Y3QlhINVgyejNyeWdldGM5REIxMW83UnR2N2RaRTdJVFJjYTJtZ0IyclNXaG9Wdk1HTnRRakRFSDE0RUU1X21VenhVVVdvR1Y4VExnbnfSAbwBQVVfeXFMTXF2TE01RjJ5OXNDZzh1ZFBmYTdBU09waUN3M3FBQmlDa2ItcHIzU3Z0YVVEelJjSDZtUkJEMFVJVDlEaEUyUDY3aGlJdmdGYkc0WnBNQXpQaGFiOGNsaGN5Z2xYYVh4VHpxSkVHVlVDWDlqckZJZlNULU9iS3BSbVExdnFFVENLUnhSRmtlTVJzbFhPc2xtUFY1Z3RFNXR6UW5FVE8xdHhRc1BHZ3JSVkg0bFFlclZlaUcxZ1U?oc=5",
@@ -890,17 +969,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA: inflação acelera em novembro e fica em 0,36%, puxada pelo preço dos alimentos",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/inflacao-ipca-ibge-novembro-2026/",
-   "publicado": "2026-12-11T09:07-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -925,17 +993,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação acelera a 0,36% em novembro, e alimentos têm maior alta desde 2022",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-acelera-a-036-com-alta-de-alimentos-em-novembro.shtml",
-   "publicado": "2026-12-11T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
