@@ -1834,19 +1834,30 @@
    "em": "2026-12-11T10:38:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T07:53-03:00",
+ "atualizado_em": "2026-12-11T07:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Petróleo despenca mais de 5% e tem menor valor em duas semanas",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petroleo-despenca-mais-de-5-e-tem-menor-valor-em-duas-semanas.shtml",
+   "publicado": "2026-12-11T07:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Oil prices fall 4% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
@@ -1917,19 +1928,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Petrobras compra transportadora de combustíveis por R$ 620 milhões",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOelhuWkJjY1NweFRnVDQyNTRHanRoSmQzXzZqd3M5Sk5aWGRRYUo5YlF0VDM2Q3puV1NCUjlwcGlyck93OEFzdjJ5R0JRYWxfWkhIM2U1QXUwckF3YUpha005eXU4UzRXeG1FLVFpakpKZjFJUjhaajUtM3RPSGJkMXhxZXcxWU1KNGR4LXRVT1RKNWliZWNsVzRJOFhmTnF1Sjkw?oc=5",
-   "publicado": "2026-12-11T06:22-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   },
   {
    "titulo": "Tempo real: Ibovespa reage a novos dados de inflação e prévia do PIB, enquanto fiscal segue no radar",
