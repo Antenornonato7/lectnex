@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T17:38-03:00",
+  "atualizado_em": "2026-12-11T18:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165271.0
+     165108.0
     ]
    ]
   },
@@ -592,7 +592,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.7539
+     5.7554
     ],
     [
-     "17:38",
-     5.7544
+     "17:40",
+     5.7543
+    ],
+    [
+     "17:45",
+     5.7545
+    ],
+    [
+     "17:50",
+     5.7558
+    ],
+    [
+     "17:55",
+     5.7545
+    ],
+    [
+     "18:00",
+     5.754
+    ],
+    [
+     "18:05",
+     5.7538
+    ],
+    [
+     "18:08",
+     5.7528
     ]
    ]
   },
@@ -1294,7 +1318,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -1395,6 +1419,20 @@
     "dolar30": 0.12
    },
    {
+    "hora": "17:08",
+    "titulo": "Banco Central mantém juros em 13,75% ao ano em decisão unânime, como esperado pelo mercado",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdnh1TjVYTjl6TEdZZnhvOTFnVVVfRkhpbm9JQW81UHQ4UjMzaG4wYUdTeWJVSXNjYzJmbU1xSGZMenRidktaNUhINDdsY2tDU3JSOVFYQTJROEJEQ3ROUnNNb2ljSTRlYThaOGVXanNtYVdCaFVGUU9QZTMwTDBLUkt3?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.07
+   },
+   {
     "hora": "17:24",
     "titulo": "Dólar fecha em queda de 0,54% com alívio externo; na semana, moeda americana subiu",
     "fonte": "Money Times",
@@ -1405,7 +1443,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.04
    },
    {
     "hora": "17:28",
@@ -1418,13 +1456,39 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.01
+   },
+   {
+    "hora": "17:28",
+    "titulo": "Dólar à vista recua em ajuste de risco global, mas termina distante das mínimas",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMndlTG1qaGxCeVRhUTJ1M3ZXdE5LRWNSUGYwcVYwU0w4d1d1TmtpX3I5dENlMFVsSmRwZW1odFBtNUdNakUyT0VRdVBfN1JLSXlDdUtSNEE3V3VJMGpqckN5U05Xb0VYLWd2OTFEYk5OT2xwQXdwY1Y3QXd4TE85aWc2b0kwQTFPSFpidXNiNUtITU1CcmwwVnA2UUlCN1hmdG1Ya0dtczNHWU1lZ2xfS3NoTnhlNDN6dThMT1BzY1FxNVF2UUJjc3BJT3VkSXIwalE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
    },
    {
     "hora": "17:30",
     "titulo": "Taxas dos DIs caem sob influência do exterior em dia de IPCA e IBC-Br",
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcmMzUG5Lc1QyRWdEcFMtbU13N0NuOU9aVUU3aU9vQTJVaENTRllaSUlCYzlUNXlKWnhvaEhIYXdGS0hMREdwOC1RNlpobXVmRngxZEJnSTF3Um1BaUtEaTVyMUxCc3NvZ1AtQ2xUNDRtVTk4b21BRkhHWTVNeWFXWmlGZkdacWEwZDdLQTk0UFQwYVJIOWRsT3JFeHJtekdScHRoS0tpcFR1blln0gGyAUFVX3lxTE54dzkwWWlDc1BpQ2VxWU9rRU10akE2OUFxbTJmY3J4UnFvNW5YNlNhUUlfdVVpWUJkdDNzcDIxeXRZZThlMWx4bFRaaDlIWnJBYm5vYVVOd2FCajBzcGdGMlhyWGhnLUoxWk13LUt4cUs3a1pDX3c2TjFqQXBRWUxJYjV0b1JmSGZqSW5YTlVpZk5VVnZ0bWxWR0tKeEJ5MGNCZnJwc0hTRFUzSGE0S0tiRnc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "17:55",
+    "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
     "impacto": "medio",
     "ativos": [
      "DI"
@@ -2236,6 +2300,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central mantém juros em 13,75% ao ano em decisão unânime, como esperado pelo mercado",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdnh1TjVYTjl6TEdZZnhvOTFnVVVfRkhpbm9JQW81UHQ4UjMzaG4wYUdTeWJVSXNjYzJmbU1xSGZMenRidktaNUhINDdsY2tDU3JSOVFYQTJROEJEQ3ROUnNNb2ljSTRlYThaOGVXanNtYVdCaFVGUU9QZTMwTDBLUkt3?oc=5",
+   "publicado": "2026-12-11T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar fecha em queda de 0,54% com alívio externo; na semana, moeda americana subiu",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUluZm9xVlhHUFh2LThaR0VsRUQzdEJDN3RreWZqNE1CeWFkXzRFZkowbGNqeC1hMkpyZGRvWXZyTWthVi1oSVlKZkc0dTBCRzdaVkljVWI5S0lTLWUtT2JfWTRCdWFaU3lacTVsbkdHTzVKMjVTaFQ4SXhORzRFMTFVMTZhY0tQdlA3S2E5ZWNmOW5tNk14eGpHc0t5eklJZ3Ffb2p3?oc=5",
@@ -2258,10 +2334,32 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista recua em ajuste de risco global, mas termina distante das mínimas",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMndlTG1qaGxCeVRhUTJ1M3ZXdE5LRWNSUGYwcVYwU0w4d1d1TmtpX3I5dENlMFVsSmRwZW1odFBtNUdNakUyT0VRdVBfN1JLSXlDdUtSNEE3V3VJMGpqckN5U05Xb0VYLWd2OTFEYk5OT2xwQXdwY1Y3QXd4TE85aWc2b0kwQTFPSFpidXNiNUtITU1CcmwwVnA2UUlCN1hmdG1Ya0dtczNHWU1lZ2xfS3NoTnhlNDN6dThMT1BzY1FxNVF2UUJjc3BJT3VkSXIwalE?oc=5",
+   "publicado": "2026-12-11T17:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Taxas dos DIs caem sob influência do exterior em dia de IPCA e IBC-Br",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcmMzUG5Lc1QyRWdEcFMtbU13N0NuOU9aVUU3aU9vQTJVaENTRllaSUlCYzlUNXlKWnhvaEhIYXdGS0hMREdwOC1RNlpobXVmRngxZEJnSTF3Um1BaUtEaTVyMUxCc3NvZ1AtQ2xUNDRtVTk4b21BRkhHWTVNeWFXWmlGZkdacWEwZDdLQTk0UFQwYVJIOWRsT3JFeHJtekdScHRoS0tpcFR1blln0gGyAUFVX3lxTE54dzkwWWlDc1BpQ2VxWU9rRU10akE2OUFxbTJmY3J4UnFvNW5YNlNhUUlfdVVpWUJkdDNzcDIxeXRZZThlMWx4bFRaaDlIWnJBYm5vYVVOd2FCajBzcGdGMlhyWGhnLUoxWk13LUt4cUs3a1pDX3c2TjFqQXBRWUxJYjV0b1JmSGZqSW5YTlVpZk5VVnZ0bWxWR0tKeEJ5MGNCZnJwc0hTRFUzSGE0S0tiRnc?oc=5",
    "publicado": "2026-12-11T17:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
+   "publicado": "2026-12-11T17:55-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -2296,7 +2394,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T17:38-03:00",
+ "atualizado_em": "2026-12-11T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2310,6 +2408,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
+   "publicado": "2026-12-11T17:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas dos DIs caem sob influência do exterior em dia de IPCA e IBC-Br",
    "fonte": "InfoMoney",
@@ -2364,6 +2473,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central mantém juros em 13,75% ao ano em decisão unânime, como esperado pelo mercado",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdnh1TjVYTjl6TEdZZnhvOTFnVVVfRkhpbm9JQW81UHQ4UjMzaG4wYUdTeWJVSXNjYzJmbU1xSGZMenRidktaNUhINDdsY2tDU3JSOVFYQTJROEJEQ3ROUnNNb2ljSTRlYThaOGVXanNtYVdCaFVGUU9QZTMwTDBLUkt3?oc=5",
+   "publicado": "2026-12-11T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -2438,19 +2559,6 @@
    ]
   },
   {
-   "titulo": "Ibovespa fecha em alta apesar de projeções mais duras do Fed para 2027; dólar cai a R$ 5,68",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0NrUUZWaFRGbzBsZ09WdUFjVzdNeXotVEk4U01tMXdZWExsNnQ3TksweWxHQW9GdGxrVGh3ZDVsdHcwZFlRQTUxZE02V1ZmZkU4UVZsZ3JOS1A1VTZRX25hRnJXWHMtam81bFFhWk1xbVFVdkxKUTNxWGc2UjlFaWlNZ3FycVpacWNCZ1NoSlhRZHRFNFdzdHVKa2hkb2tMWTRYVXo4VTl1dnVXcDdZcVlQQm9RdzVidDZzcExmbnFINWQxX3ozVk13ZGpqckVpM2duMg?oc=5",
-   "publicado": "2026-12-11T16:05-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "OpenAI abre unidade na China em meio a planos de expansão no hardware",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/openai-abre-unidade-na-china-em-meio-a-planos-de-expansao-no-hardware.shtml",
@@ -2473,31 +2581,6 @@
    ],
    "tickers": [
     "ITUB4"
-   ]
-  },
-  {
-   "titulo": "Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html",
-   "publicado": "2026-12-11T15:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa volta a subir, mas tem ganhos limitados por tombo da Petrobras",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQVk1jUWZLZExxdFN3RHBaQnA1VEVqbzhXQndZOFVtMFJuRGlMbGZxWWNpQk10SllvaDlIN2xDVmRPbDYwSVB5UHl6b1JaMUlUWWlhRElvSDJqMm5VWW1HOHZmVmoxQi01WFNDNUh2aXE0S0JPSm1rM3dRZVE0QXoyZ1REdm9IOW03cS1raVJwLU55b3NLaFRBRkZMRjktN2VOUmJfTU1vLTBXVm01UkZlZHlXZ3ZLNFJ6VFhQWXJLSmp3dnB0UWhnYklKYlZxUHozMlBrU2hLWExXNUkwQ0duekt30gHnAUFVX3lxTE5WWnJSVlNhcWxkSTRLXzA2M1U0Uldwa0J2anNBLXN2SGNlUDN5b0pNdERKTVN3YzBDYmtNT3BlZ0JWcFNhaHpHX0lYNlB0ajBPSzY3Y2VJRnhra1o2aEFfa0ZXcURPc1JLRzVSTmprNUFoQ0NpOTVDSVFnUlVwOHQyX3NJX1ZHNEsyUWxHdDlOLW05bkJRdWlXYW1uUHJwR2J3aWN0QnJQTXlRZ3E2bDJ6Y0VwMXVvd1BaVi1sRDV0N3RRdWY0b0lIM1B5WjZSZ1h2QWFWNzJaN1BnWDRUTGJiSnRsaVhLYw?oc=5",
-   "publicado": "2026-12-11T15:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
    ]
   }
  ]
