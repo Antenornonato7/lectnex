@@ -1,13 +1,17 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:15-03:00",
+  "atualizado_em": "2026-12-11T10:18-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
     [
-     "10:01",
-     165613.0
+     "10:00",
+     165714.0
+    ],
+    [
+     "10:03",
+     165766.0
     ]
    ]
   },
@@ -76,11 +80,11 @@
     ],
     [
      "10:15",
-     5.7358
+     5.7364
     ],
     [
-     "10:16",
-     5.7344
+     "10:18",
+     5.7354
     ]
    ]
   },
@@ -276,7 +280,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.01
    },
    {
     "hora": "09:55",
@@ -312,6 +316,20 @@
     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:15",
+    "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
      "DI"
     ],
     "tickers": [],
@@ -787,6 +805,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+   "publicado": "2026-12-11T10:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -816,7 +846,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:15-03:00",
+ "atualizado_em": "2026-12-11T10:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -830,6 +860,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+   "publicado": "2026-12-11T10:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
    "fonte": "Agência Brasil",
@@ -982,17 +1024,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar corrige excessos no exterior, mas se encaminha para a sétima alta semanal consecutiva",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOcWZTd3dQVTNRUjR1ajdIU3lXQTNNdldwckhRWXZMVFZjRTFWLTN2aFZJMGxSYmg1REpmd2xoU0pKZkdTaUM1a2V6VzBkSFN4V0lGVHdTbHl5VEU5Nk9SeEZaN3A0RjFWQlFzcTZBOVJhcFFHXzhQUTMxTWQ1OWVSS1VtTkhGRE1TVUxhRUNJUmdVZWVFT0RLdlprM0R0Q3Z4MWNDeFFyVE5CX0lxZnVBU2EzamVHUWVFVGh6bmJCUDR0RWlTOXYxSGV0Q2EwUnBsWUs5V0p5WUxZQkNiUDdv0gHuAUFVX3lxTE42b3VoY2FQTTBDTHpaU1c0c01JNzFobmVaUmw2R05kYXpVMFhZYlR5dGhuRVpoa2p0V05PT080RGJVR0RpMGZJOGNEcHhvVDU4V3pURHdUb1lZRUx5SUxpTTBma2ljdnBkTmhicVdVWjBoVGZXMXlmWGRCcnlaV1pLWkFlWVY5dUtxSFBKU0tzOXh6QTRNaUxranVfUWdzUDhYeU02MmxmckZBZC1nbDRENEE1RHQwMm8wSnpqc2FHQ1ZvZmhWOEExUDliOE1zWFJub3J1Z193N3R3WktvV0RxV0JOX2t6TV9YbVpvWmc?oc=5",
-   "publicado": "2026-12-11T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
