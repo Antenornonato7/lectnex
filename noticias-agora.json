@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:58-03:00",
+  "atualizado_em": "2026-12-11T12:00-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -87,11 +87,11 @@
     ],
     [
      "11:40",
-     166336.0
+     166186.0
     ],
     [
-     "11:43",
-     166330.0
+     "11:45",
+     166144.0
     ]
    ]
   },
@@ -240,11 +240,11 @@
     ],
     [
      "11:55",
-     5.7523
+     5.7536
     ],
     [
-     "11:58",
-     5.7506
+     "12:00",
+     5.7492
     ]
    ]
   },
@@ -603,7 +603,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.11
+    "dolar30": 0.08
    },
    {
     "hora": "11:54",
@@ -1236,7 +1236,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:58-03:00",
+ "atualizado_em": "2026-12-11T12:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1416,6 +1416,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar cai com exterior e Bolsa sobe após divulgação de indicadores econômicos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-desvalorizacao-da-moeda-no-exterior.shtml",
+   "publicado": "2026-12-11T09:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
@@ -1426,19 +1437,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "B3 (B3SA3) prepara recompra de até 195 milhões de ações e prevê distribuir até 110% do lucro em 2027",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYmc5dlprMld6ZFNPZE5UYTZUVXE5UXNaTjFPLURYRUFmdnFSY1BNYUhjVFN5SVFSanAzRzlWeDV3QXNnNEl0NkNmc3VIbVR3LVNSSzBGSDU5MjVuVkpDczM3dTFjTTBMVW5WeHpwdkJYYkRkcEJreFBsSlNjRm9kYWdvYXBpbGRsRzIzbGRYNWJMT1hQT2w2TV9vdG9sNGk3UTJiV2xvU2s5VlhrSGZtME1kdFJWM1c2S0sydUtOTm9GSWlNZjFUQjFGel9sQQ?oc=5",
-   "publicado": "2026-12-11T08:59-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   }
  ]
 }
