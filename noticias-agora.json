@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:03-03:00",
+  "atualizado_em": "2026-12-11T11:06-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     165779.0
+     165929.0
     ],
     [
-     "10:48",
-     165782.0
+     "10:50",
+     165819.0
+    ],
+    [
+     "10:51",
+     165698.0
     ]
    ]
   },
@@ -155,8 +159,12 @@
      5.7439
     ],
     [
-     "11:03",
-     5.745
+     "11:05",
+     5.7442
+    ],
+    [
+     "11:06",
+     5.7443
     ]
    ]
   },
@@ -1046,7 +1054,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:03-03:00",
+ "atualizado_em": "2026-12-11T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1180,18 +1188,6 @@
    "tickers": []
   },
   {
-   "titulo": "Minério de ferro cai 6,3% na semana e tem menor valor em quatro anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/minerio-de-ferro-cai-63-na-semana-e-tem-menor-valor-em-quatro-anos.shtml",
-   "publicado": "2026-12-11T10:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
@@ -1236,6 +1232,18 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
+   "publicado": "2026-12-11T09:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
