@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T15:00-03:00",
+  "atualizado_em": "2026-12-11T15:03-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -235,7 +235,11 @@
     ],
     [
      "14:45",
-     165446.0
+     165477.0
+    ],
+    [
+     "14:48",
+     165477.0
     ]
    ]
   },
@@ -532,7 +536,11 @@
     ],
     [
      "15:00",
-     5.7414
+     5.7423
+    ],
+    [
+     "15:03",
+     5.7423
     ]
    ]
   },
@@ -1830,7 +1838,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T15:00-03:00",
+ "atualizado_em": "2026-12-11T15:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1961,18 +1969,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/agronegocios/china-habilita-frigorificos-brasil-exportacao-carne-bovina/",
-   "publicado": "2026-12-11T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
