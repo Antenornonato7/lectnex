@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T14:38-03:00",
+  "atualizado_em": "2026-12-11T15:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     165200.0
+     165236.0
     ],
     [
-     "14:23",
-     165251.0
+     "14:25",
+     165177.0
+    ],
+    [
+     "14:30",
+     165252.0
+    ],
+    [
+     "14:35",
+     165342.0
+    ],
+    [
+     "14:40",
+     165418.0
+    ],
+    [
+     "14:45",
+     165438.0
+    ],
+    [
+     "14:50",
+     165404.0
+    ],
+    [
+     "14:53",
+     165399.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.7348
+     5.7369
     ],
     [
-     "14:38",
-     5.7335
+     "14:40",
+     5.7368
+    ],
+    [
+     "14:45",
+     5.7388
+    ],
+    [
+     "14:50",
+     5.7414
+    ],
+    [
+     "14:55",
+     5.7433
+    ],
+    [
+     "15:00",
+     5.7427
+    ],
+    [
+     "15:05",
+     5.7438
+    ],
+    [
+     "15:08",
+     5.7434
     ]
    ]
   },
@@ -1038,8 +1086,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.05
+    "ibov30": -0.19,
+    "dolar30": 0.11
    }
   ]
  },
@@ -1798,20 +1846,42 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T14:38-03:00",
+ "atualizado_em": "2026-12-11T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html",
+   "publicado": "2026-12-11T15:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "publicado": "2026-12-11T14:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
    "fonte": "CNBC",
@@ -1887,18 +1957,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança enquanto dólar cai junto do exterior; petróleo bate mínima",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTTRIMVY1ckgwYlZ6SHRDRmtieFNMTmV3RXRqMTdxdFB6T09MaU8yMkUyOU5Tdk9yVkJxcXJ6RWU1YS1VbXYyVndBajQta29McDVqMmM3UnB3NUNBMXdIVkdDSk1vbEUxcUJvbzlobFRWd1lkTnVyQWREVWk5LUZsdnU2NFU2Y0pKSlFMVVUtUklJbGpPNXhYcmNMVTAyVndxbnR0U1l3?oc=5",
-   "publicado": "2026-12-11T12:57-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
@@ -1912,18 +1970,6 @@
    ]
   },
   {
-   "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWTBQWE5SMzQ4MnpZclRoclU1Mlp5RU8wT1g5UVFqZVpxTFZIazVBd3ZLNkZ0R09YS1BpTHdnR3NmT0RNTVBVaUpDR2tCTUMxT0x5NElpamh0eno4angzNExnU1duQUxacDA3RFdpOExZLXRPQ2E5ems1UkpwY3VtN3pxc3BFbFlDZW9PU3p0NlEzSUJJQUJkNVJmcXNoeDMwTmFBRWN2NjFQU2w4V0VISQ?oc=5",
-   "publicado": "2026-12-11T12:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Câmara conclui votação da PEC do ajuste fiscal e libera doações de empresas a campanhas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
@@ -1933,41 +1979,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
-   "publicado": "2026-12-11T11:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
-   "publicado": "2026-12-11T11:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa reduz ganhos com Petrobras em queda acima de 4%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQVk1jUWZLZExxdFN3RHBaQnA1VEVqbzhXQndZOFVtMFJuRGlMbGZxWWNpQk10SllvaDlIN2xDVmRPbDYwSVB5UHl6b1JaMUlUWWlhRElvSDJqMm5VWW1HOHZmVmoxQi01WFNDNUh2aXE0S0JPSm1rM3dRZVE0QXoyZ1REdm9IOW03cS1raVJwLU55b3NLaFRBRkZMRjktN2VOUmJfTU1vLTBXVm01UkZlZHlXZ3ZLNFJ6VFhQWXJLSmp3dnB0UWhnYklKYlZxUHozMlBrU2hLWExXNUkwQ0duekt30gHnAUFVX3lxTE5WWnJSVlNhcWxkSTRLXzA2M1U0Uldwa0J2anNBLXN2SGNlUDN5b0pNdERKTVN3YzBDYmtNT3BlZ0JWcFNhaHpHX0lYNlB0ajBPSzY3Y2VJRnhra1o2aEFfa0ZXcURPc1JLRzVSTmprNUFoQ0NpOTVDSVFnUlVwOHQyX3NJX1ZHNEsyUWxHdDlOLW05bkJRdWlXYW1uUHJwR2J3aWN0QnJQTXlRZ3E2bDJ6Y0VwMXVvd1BaVi1sRDV0N3RRdWY0b0lIM1B5WjZSZ1h2QWFWNzJaN1BnWDRUTGJiSnRsaVhLYw?oc=5",
-   "publicado": "2026-12-11T11:39-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
