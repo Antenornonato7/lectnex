@@ -1,36 +1,36 @@
 {
- "data": "2026-12-10",
- "hora": "07:30",
+ "data": "2026-12-11",
+ "hora": "07:28",
  "ativos": [
   {
    "id": "sp",
    "nome": "S&P 500 fut.",
-   "var": -0.66
+   "var": -0.12
   },
   {
    "id": "nq",
    "nome": "Nasdaq fut.",
-   "var": -1.05
+   "var": -0.06
   },
   {
    "id": "ewz",
    "nome": "EWZ (Brasil em NY)",
-   "var": -0.83
+   "var": -0.13
   },
   {
    "id": "dxy",
    "nome": "DXY",
-   "var": 0.11
+   "var": -0.59
   },
   {
    "id": "brent",
    "nome": "Brent",
-   "var": 0.76
+   "var": -6.49
   },
   {
    "id": "vix",
    "nome": "VIX",
-   "var": 4.0
+   "var": 1.18
   },
   {
    "id": "brl",
@@ -40,20 +40,20 @@
  ],
  "win": {
   "leitura": "bearish",
-  "score": -0.547,
+  "score": -0.512,
   "motivos": [
-   "S&P 500 fut. −0,66%",
-   "EWZ (Brasil em NY) −0,83%",
-   "Brent +0,76%"
+   "Brent −6,49%",
+   "DXY −0,59%",
+   "S&P 500 fut. −0,12%"
   ]
  },
  "wdo": {
-  "leitura": "bullish",
-  "score": 0.593,
+  "leitura": "bearish",
+  "score": -0.255,
   "motivos": [
-   "EWZ (Brasil em NY) −0,83%",
-   "S&P 500 fut. −0,66%",
-   "VIX +4,00%"
+   "DXY −0,59%",
+   "EWZ (Brasil em NY) −0,13%",
+   "S&P 500 fut. −0,12%"
   ]
  },
  "regra": "WIN = 0,5·S&P fut + 0,3·EWZ − 0,4·DXY + 0,1·Brent (alta ≥ +0,15; baixa ≤ −0,15). WDO = 0,6·DXY − 0,3·S&P fut − 0,3·EWZ + 0,02·VIX (alta ≥ +0,12; baixa ≤ −0,12). Variações contra o fechamento anterior, Yahoo Finance. Pesos conferidos em 30/11/2026 com 2 anos de dados e mantidos (acerto fora da amostra: WIN 52%, WDO 61%).",
