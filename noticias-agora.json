@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T15:53-03:00",
+  "atualizado_em": "2026-12-11T15:55-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -275,11 +275,11 @@
     ],
     [
      "15:35",
-     165700.0
+     165679.0
     ],
     [
-     "15:38",
-     165681.0
+     "15:40",
+     165649.0
     ]
    ]
   },
@@ -616,11 +616,11 @@
     ],
     [
      "15:50",
-     5.7453
+     5.7468
     ],
     [
-     "15:53",
-     5.7454
+     "15:55",
+     5.7467
     ]
    ]
   },
@@ -1173,7 +1173,7 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": 0.16,
+    "ibov30": 0.14,
     "dolar30": 0.02
    }
   ]
@@ -1946,7 +1946,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T15:53-03:00",
+ "atualizado_em": "2026-12-11T15:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1954,10 +1954,21 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha",
-  "InfoMoney"
+  "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
+   "publicado": "2026-12-11T15:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "OpenAI abre unidade na China em meio a planos de expansão no hardware",
    "fonte": "Folha",
@@ -2067,19 +2078,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
-   "publicado": "2026-12-11T12:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   }
  ]
 }
