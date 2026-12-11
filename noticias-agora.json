@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:58-03:00",
+  "atualizado_em": "2026-12-11T11:00-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -39,11 +39,11 @@
     ],
     [
      "10:40",
-     166135.0
+     166025.0
     ],
     [
-     "10:43",
-     166135.0
+     "10:45",
+     166003.0
     ]
    ]
   },
@@ -144,11 +144,11 @@
     ],
     [
      "10:55",
-     5.7479
+     5.7475
     ],
     [
-     "10:58",
-     5.7499
+     "11:00",
+     5.7467
     ]
    ]
   },
@@ -397,7 +397,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.3,
     "dolar30": 0.27
    },
    {
@@ -449,6 +449,19 @@
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQblpJUDhxWGFLTURwcl9nZi1XTXFCd3RtOE9YSHNpenJZVjB1SnhTR2ltOEdGSkNkN0J3a2lMM3VBOC1aN00zOWxFUmNRcDhfZzBIVHZmcGZlc2RHdGhsc3BWWldILW5mZm5vM2JORFRGVjdLWXRNc2V5dXZfYmk2Ni10d3lubDhobFhyVTFUQ1FvUTlzYkJBeEtOemtrYVR40gGmAUFVX3lxTE9pWFZIcVpXRFJKZHZlcnRWQXplQTdpa2ZROHNfSl9PSWlNWUNYTTZaVGpjMnBLclpmRDlPN3k4VG9HQkljVG4zeGMxaTk2TEtwOXJYZFF1MWdHY3V6Z2RLVUZQMTdaV3pJMi1xczliY3U2cFhNOVY3bkdNaVlXY3FZVVFrV29fU0lMN0U3OGNOSlZjaDY5UHU5WDdRR3lRR0Z1UWJKNlE?oc=5",
     "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:52",
+    "titulo": "Taxas do Tesouro Direto recuam em meio a IPCA em linha e avanço do pacote fiscal",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
+    "impacto": "medio",
     "ativos": [
      "DI"
     ],
@@ -985,6 +998,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro Direto recuam em meio a IPCA em linha e avanço do pacote fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
+   "publicado": "2026-12-11T10:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1014,7 +1038,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:58-03:00",
+ "atualizado_em": "2026-12-11T11:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1037,6 +1061,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro Direto recuam em meio a IPCA em linha e avanço do pacote fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
+   "publicado": "2026-12-11T10:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1133,18 +1168,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Minério de ferro cai 6,3% na semana e tem menor valor em quatro anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/minerio-de-ferro-cai-63-na-semana-e-tem-menor-valor-em-quatro-anos.shtml",
-   "publicado": "2026-12-11T10:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
