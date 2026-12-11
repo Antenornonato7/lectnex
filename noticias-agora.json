@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T17:25-03:00",
+  "atualizado_em": "2026-12-11T17:28-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165265.0
+     165429.0
     ]
    ]
   },
@@ -756,7 +756,11 @@
     ],
     [
      "17:25",
-     5.7535
+     5.7529
+    ],
+    [
+     "17:28",
+     5.7538
     ]
    ]
   },
@@ -1381,6 +1385,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": 0.12
+   },
+   {
+    "hora": "17:24",
+    "titulo": "Dólar fecha em queda de 0,54% com alívio externo; na semana, moeda americana subiu",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUluZm9xVlhHUFh2LThaR0VsRUQzdEJDN3RreWZqNE1CeWFkXzRFZkowbGNqeC1hMkpyZGRvWXZyTWthVi1oSVlKZkc0dTBCRzdaVkljVWI5S0lTLWUtT2JfWTRCdWFaU3lacTVsbkdHTzVKMjVTaFQ4SXhORzRFMTFVMTZhY0tQdlA3S2E5ZWNmOW5tNk14eGpHc0t5eklJZ3Ffb2p3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -2183,6 +2200,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha em queda de 0,54% com alívio externo; na semana, moeda americana subiu",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUluZm9xVlhHUFh2LThaR0VsRUQzdEJDN3RreWZqNE1CeWFkXzRFZkowbGNqeC1hMkpyZGRvWXZyTWthVi1oSVlKZkc0dTBCRzdaVkljVWI5S0lTLWUtT2JfWTRCdWFaU3lacTVsbkdHTzVKMjVTaFQ4SXhORzRFMTFVMTZhY0tQdlA3S2E5ZWNmOW5tNk14eGpHc0t5eklJZ3Ffb2p3?oc=5",
+   "publicado": "2026-12-11T17:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2212,7 +2240,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T17:25-03:00",
+ "atualizado_em": "2026-12-11T17:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2221,14 +2249,39 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar fecha em queda de 0,54% com alívio externo; na semana, moeda americana subiu",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUluZm9xVlhHUFh2LThaR0VsRUQzdEJDN3RreWZqNE1CeWFkXzRFZkowbGNqeC1hMkpyZGRvWXZyTWthVi1oSVlKZkc0dTBCRzdaVkljVWI5S0lTLWUtT2JfWTRCdWFaU3lacTVsbkdHTzVKMjVTaFQ4SXhORzRFMTFVMTZhY0tQdlA3S2E5ZWNmOW5tNk14eGpHc0t5eklJZ3Ffb2p3?oc=5",
+   "publicado": "2026-12-11T17:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
    "publicado": "2026-12-11T17:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm queda em dia de tombo dos preços do petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMHhIcl9QX3YyS0pHY1FyWWl5SFdEU1BBRVJlTTRlVE1HcTlaTExzN1hRdEJmam85YWg0ZXMyV2lrOWY4YTV4bVRpLUlsTGVCNE9FTFZ4d3M3RGo5OFg2WEdwcDVPX09CNTlkaWQwU2d2NjIxckZWbUxzWmF3V1V5SDF1bUxEMnA5ZGVIQk1yc082V24tSGg1dnU4TGZVckhDV1pSZk5Yd2lBazRyM2FGcW9zRXdIdklueTVSaNIBywFBVV95cUxPcktNZTFGQWJPREluNjNfcUc1eHB3dFYxdlJVRWJmYzJ0b0IyMVpBRTlWNS1rNURmb2QyblA1UnhXMHVBdHZBYzd1Q0xoUHRJWUxZanRxQjJ4ODR5UFp3TkRUSnM5aHRPaDBNNHQ4RGxBWXpEWGkyUDBEOENSTzZrWU9rS0JfV2FUMm1feHUwVk1NYVY5QzdyMnZxZzgzVTIxRk9iNFhvMVlpczNBNnY5cWZRTUItSnhiQ0otY2FLN3djZnZ3Q1MtSFotSQ?oc=5",
+   "publicado": "2026-12-11T17:19-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
