@@ -226,7 +226,7 @@
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Central de alertas</em></h1></div>
             <div class="panel" style="margin-bottom:14px"><h2>Agora <span class="src">${A.length} ALERTA(S)</span></h2>
             ${A.length ? A.map(a => `<a href="${a.ir}" style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
-                <span class="mono small" style="flex:none;min-width:74px;color:${COR[a.nivel]};font-weight:700">${NOME[a.nivel]}</span><span><b>${ctx.esc(a.titulo)}</b><div class="small muted">${ctx.esc(a.texto)}</div></span></a>`).join('') : '<div class="empty">Nenhum alerta agora.</div>'}
+                <span class="mono small" style="flex:none;min-width:74px;color:${COR[a.nivel]};font-weight:700">${NOME[a.nivel]}</span><span><b>${ctx.esc(a.titulo)}</b><div class="small muted">${ctx.esc(a.texto)}</div></span></a>`).join('') : (window.LXVazio ? window.LXVazio('alertas', 'Tudo calmo por aqui', 'Nenhum alerta agora. Quando algo pedir atenção (DARF, vencimento, preço-alvo, backup), aparece nesta lista.', '', '') : '<div class="empty">Nenhum alerta agora.</div>')}
             </div>
             <div class="grid g2" style="align-items:start">
             <div class="panel"><h2>Alertas de preço</h2>

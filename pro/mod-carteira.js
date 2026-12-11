@@ -228,7 +228,7 @@
                     <div class="small" style="margin-top:6px">${e.alvo > e.atual ? `Faltam <b class="pv">${brl(e.alvo - e.atual)}</b>` : '<b class="pos">Meta atingida ✓</b>'}${m.aporte ? ` · aporte de ${brl(m.aporte)}/mês` : ''}</div>
                     <div class="small muted">${esc(conclusao(ctx, m, e, S))}</div></div>`; };
             return `${cab('Metas', 'Acompanhe quanto falta para cada objetivo e quando ele deve ser alcançado no seu ritmo.')}
-                ${lista.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${lista.map(card).join('')}</div>` : '<div class="empty">Nenhuma meta ainda. Crie a primeira abaixo.</div>'}
+                ${lista.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${lista.map(card).join('')}</div>` : (window.LXVazio ? window.LXVazio('metas', 'Qual é o seu próximo objetivo?', 'Reserva de emergência, aposentadoria, uma viagem: crie a primeira meta abaixo e o PRO acompanha quanto falta e o ritmo de aportes.', '', '') : '<div class="empty">Nenhuma meta ainda. Crie a primeira abaixo.</div>')}
                 <div class="panel" style="margin-top:14px"><h2>Nova meta</h2>
                     <div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
                         <label>Tipo<select id="mt-tipo">${Object.entries(TIPOS_META).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -508,7 +508,7 @@
         if (temMov && ctx.PREFS.assistenteOk === DB.movs.length) return '';
         const passo = !temCart ? 1 : !temMov ? 2 : 3, st = n => n < passo ? 'ok' : n === passo ? 'on' : '';
         const cab = `<div class="as-passos">${[['1', 'Carteiras'], ['2', 'Importar e lançar'], ['3', 'Conferir']].map(([n, t]) => `<div class="as-p ${st(+n)}"><b>${st(+n) === 'ok' ? '✓' : n}</b><span>${t}</span></div>`).join('<i></i>')}</div>`;
-        let corpo = '';
+        let corpo = !temMov && window.LXVazio ? window.LXVazio('carteira', 'Vamos montar sua carteira', 'Três passos: crie uma carteira por corretora, traga os lançamentos (extrato da B3, PDF ou à mão) e confira.', '', '') : '';
         if (passo <= 2) corpo += `<div class="as-bloco"><h3>1. Suas carteiras ${temCart ? `<span class="pill">${DB.carteiras.length} criada(s)</span>` : ''}</h3>
             ${temCart ? `<div class="as-chips">${DB.carteiras.map(c => `<span class="pill">${esc(c.nome)}${c.instituicao && c.instituicao !== c.nome ? ' · ' + esc(c.instituicao) : ''}</span>`).join('')}</div>` : '<p class="small muted">Uma carteira para cada corretora ou banco. Toque para criar:</p>'}
             <div class="as-chips">${INST.filter(n => !DB.carteiras.some(c => (c.instituicao || c.nome) === n)).map(n => `<button type="button" class="btn btn-ghost as-inst" data-inst="${esc(n)}">+ ${esc(n)}</button>`).join('')}

@@ -1,3 +1,5 @@
+/* estado vazio ilustrado (ilustrações da série Lectnex, geradas no Gemini; sem imagem, cai no texto puro) */
+window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src="img/vazio-${img}-240.webp" srcset="img/vazio-${img}-240.webp 240w, img/vazio-${img}-480.webp 480w" sizes="160px" width="480" height="480" alt="" loading="lazy" decoding="async" onerror="this.remove()"><b>${titulo}</b><p>${texto}</p>${href ? `<a class="btn" href="${href}">${rotulo}</a>` : ''}</div>`;
 /* Lectnex PRO · Private Terminal (Fase 1: fundação).
    Segurança: a página só decide o que MOSTRAR. Quem protege os dados é o banco (Row Level Security em
    supabase/migrations/0001_fundacao.sql): sem e-mail autorizado, nenhuma consulta devolve dado privado.

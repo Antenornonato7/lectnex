@@ -124,7 +124,7 @@
     /* ---------- pedaços de tela ---------- */
     const kpi = (c, lbl, v, sub, k) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val ${k || ''}">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
     const cab = (t) => `<div class="page-h"><h1>Trader PRO<span class="dot">·</span><em>${t}</em></h1></div>`;
-    const vazio = () => `<div class="empty">Nenhuma operação no diário ainda. Lance a primeira em <a href="#/diario">Diário operacional</a>.</div>`;
+    const vazio = () => window.LXVazio ? window.LXVazio('diario', 'Seu diário começa aqui', 'Lance a primeira operação (ou importe o relatório do Profit) e esta tela passa a mostrar resultado, disciplina e horários.', '#/diario', 'Registrar operação') : `<div class="empty">Nenhuma operação no diário ainda. Lance a primeira em <a href="#/diario">Diário operacional</a>.</div>`;
     function curva(ctx, L, opts = {}) {
         if (L.length < 2) return '<p class="muted small">A curva aparece a partir de duas operações.</p>';
         const W = 720, G = opts.h || 200; let eq = 0, pico = 0; const pts = [{ eq: 0, dd: 0 }];
