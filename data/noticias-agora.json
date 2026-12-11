@@ -1754,11 +1754,6 @@
  ],
  "enviadas": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWC1yLS1xZTRyb09VZWtpSXp3eTl2SGtEUW05VF9TeGJKaDZ1NlVld1l0TVBoTW96Q0ZZMENmci1RLVBiZFVqSE1oekFZeVZVeHBDeXlqczZLM2RxT3lIRXdmaDJnWDV3Nnk2Y0JaSDMwanIydmN5dnFyVkdyV21XcWFWWGxEcnVz0gGOAUFVX3lxTFBhQks2TVdnaEtxM0thbWdfc0p5MkEyaTFaaHI4NHBKVUFONzZUdG5iaEszaHVPVTBtM2otTjhEdjlBZmY5Z3BnUGNidnYyeENfYmM1eTUwWUdfT0l1c3VsNUFYVXBCYlBkaXQ5V1ZRUWJ0U0VmbzBlYnJJWWpWQTFJVWFmZ0dyVVVEOXBzb0E?oc=5",
-   "titulo": "Day Trade hoje (10): Ibovespa reage após seis quedas e inflação dos EUA está no radar",
-   "em": "2026-12-10T10:05:58+00:00"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONHdBZ3ZXSW8weDJUNmhjdVB5WjlQWmVxNUFjbTJLeHRwZlJmN2dUanZjLURNbHBsRHdrRVBwM1FtaVdCdjh6OVRHemI3NnFMeGJ6RWllMjBqR25abEpwNEV1QllMRndGS3JOSFVGS0JHX1ZnUFhRbnhKTElBNGVPcURGbjZZamZsRWRnSzRFQ3A5cjhTU0xQMFIybGRkUjJFaDUwQ0hqUjJVdzZFYmxQMlZOSWFYa0xHN2dwTnkwc1dXN1N5ZjNqbNIB1wFBVV95cUxQTkRvNFZ0MEdUTXVhazA5OTVDMlc3RUVBeXhLMmdsMV9wNHdJaVluSzRrY0N6UWhZZldzN0Nqelkwam5PY0pPYmRCQ1VhMkdTWHlqeHgxRUw2N3hIODlLQXlrYjA0Zjc5MG5Kc29ZS0ZPdEZDUi0wd2JXNkNadEl3ZHFuS2ZUbW1KbmZlbnMzRGtCN0w4LVNhRUJvamVFUzdHTVFBUzN4UnZMaGo5YlJLVm5Ca3dYaFdWVWMzS3B4Q0p5X3lDVlRLbXJUYkhJMFQ5blpnNHVTMA?oc=5",
    "titulo": "Mais que a Selic, composição futura do Copom concentra atenção do mercado",
    "em": "2026-12-10T10:28:26+00:00"
@@ -1779,17 +1774,16 @@
    "em": "2026-12-10T11:55:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T06:38-03:00",
+ "atualizado_em": "2026-12-11T07:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
-  "Money Times",
-  "Valor"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1800,6 +1794,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "IPCA, IBC-Br e avanço do ajuste fiscal são destaques desta sexta",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNb1pLV2tHQzNVdFlsa3lBdmZCZVAxRFdvMnhUYmR2b19KQ2lMLUdDM1dSVGNFTzIzNkozVVBaQmY1MGJqYkJBV3J5dFEzTURnS2JEcEpSdmhkWjFOOG82V1hnR3FMOG5aQ3k3R0RvRHJLSUhoZHFtaXYyeUFEVzY4Wjhaa1JfSXdoZWZza2FFV1I4d9IBlwFBVV95cUxOc1Y1VC1aVzRQWEJRRHdiMVd6Ul82cWlYd0NMamxMdFFndTlmS3EzNmpkSTBiNl9rOVJpN0dPU0dHWGl5YTU4dENnSkpwaThPSERzOS1kUU5rc18zdnlXMWhHV2ItQmppV0U1em1LcHRabkNXRWZjNGFXUHkwRzZ6Vmt2Y2x1QkI3ellHeV85WlR1azBHX1RB?oc=5",
+   "publicado": "2026-12-11T06:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1834,65 +1839,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
    "publicado": "2026-12-11T05:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje acompanha IPCA, prévia do PIB e discursos do Fed nesta sexta, 11",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBvaEZld2FVVjhnUmlBM2lySTRSQ3JBLUNzWXhpd3lrb1pCaTZjVDJoMDlvUDdvTHpCSk5nOUVqNi1Wcy1scWpORE9OcmpLeThleHpxMXFRemFoLUlJNTVpaFdmc1padkpyREZn?oc=5",
-   "publicado": "2026-12-11T05:06-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Exterior pesa sobre câmbio e bolsa, mas juros recuam após Copom",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUnBHczNJWUF3WWNReV94Z19NSFRMSDJLYzY3ZHZ4S1FuTXlUeF96UkY1bFhSOEVXMDVKbWlEU2liV3BFNm5wOFIxazRibGZ3WE9vN1ZDS21HNkFoNnd3Y3d6VUdGNXR6R1VKOXhZV0hBMkV0NDlEN0dobjBzcXQ4SlJUSnoybnFnLWdHUTEwUnBEa1NSa0FKLWFvNzRvRUtFUXZCRlEyTXhJbjY3YVp0LVZiZzFUUW9HVzdtONIBywFBVV95cUxPdFctbERqam45dUNualJybElFSU00VEN0dW5aRzE2SHk3TlViYkNTWHJGVk92cU9LRFozWkNwd2dmckxfTmVIZkk4YWQtc3phQm5uZ1pXZkJpSUtJV3hqZ24yRlJhRFlKRDdGWUVvX0JONlBoRU43ZE5odFQ3VnNFT2JaNDZQYUdfUzRxSDVWUUh2TjI1c1cwUUFLUXNLeEhzUFUtNWtkdXFUbmpzRDNzNnZJWVRrM09mSW1CS3VHdFY4N3Q4YnVhT0gzQQ?oc=5",
-   "publicado": "2026-12-11T05:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bolsa cai e dólar vai a R$ 5,78 com pacote e exterior",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNnFpZV9sOFozRF9UcDNOUm5YODBGTHJKZEMzSW5jSHdzR1ZxNlZpdXVMMmdfWVBzdTY5b2JnYUxTY3I3ZUhleUVmX01ZLVRQYlBZVy1qb3p3Z2dMc2QxekZFZHZyOEpzTU82TEFnVGJaYVVtb0o2ei10UGxaQ191UzN1RVViV1R0NHBHT1Znb3g1UXJjakpOUXFkTnNCbnJqN095ZDgyMUlKU0o2WXfSAbwBQVVfeXFMT1pQTHNJN2FyeWotS3VaMndzSjRqWkhMbHMxcGFuaFQ3YnFUX1Etclkxd19QdFMtb3pYRTZkMnhSOURXdXF2eUpMMVRiVEJmTjZRdFBtN2J3MElwN245RjYwRU9FRGl4ZG1zbjRhRU9JMmhBc1RGS01iU1A0RGxTdS16Y0pKSWVzdE5xRFF5SVRCZHhZZ2d5T3lqQzlodWVQX0JpNkhiSENELTRUanBZb3V0bHYzQTR3d0ZxelE?oc=5",
-   "publicado": "2026-12-11T05:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dow Jones hoje: futuros de NY apontam novas perdas após tombo em Wall Street",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQanQ5QlFCLVBqbV9JNjBNU09VQjJuVGpoX2tZWk1qeGJnbTkwZVduUG05blllYXFCN0dIaXJJa3Nsc2ZYQ0MxRUFCTk1pTVVGcHRiZS1qaWp5TDlnVy00bzM1cXpIUjgyOENiczhkZ3drd1lHZzNkc2NtZnJzX2VueGZTVVNodDVLXzc0a1Y1cEFzVFdDMnZyWWVna3JvRkd4M0M4M2tDZU50ZE1QX0Jva19JYmF1M3dRczhQS1M3NnpTT25tYmVveGlPSFN2aW5DZUNmbVVtY2E1Zw?oc=5",
-   "publicado": "2026-12-11T04:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
-   "publicado": "2026-12-11T04:26-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
