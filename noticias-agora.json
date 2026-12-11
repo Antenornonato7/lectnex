@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:45-03:00",
+  "atualizado_em": "2026-12-11T10:48-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -31,7 +31,11 @@
     ],
     [
      "10:30",
-     166230.0
+     166064.0
+    ],
+    [
+     "10:33",
+     166078.0
     ]
    ]
   },
@@ -124,7 +128,11 @@
     ],
     [
      "10:45",
-     5.7529
+     5.7504
+    ],
+    [
+     "10:48",
+     5.7538
     ]
    ]
   },
@@ -346,7 +354,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.21,
+    "ibov30": -0.31,
     "dolar30": 0.31
    },
    {
@@ -375,6 +383,35 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": 0.27
+   },
+   {
+    "hora": "10:42",
+    "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:43",
+    "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -857,6 +894,31 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
+   "publicado": "2026-12-11T10:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+   "publicado": "2026-12-11T10:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -886,7 +948,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:45-03:00",
+ "atualizado_em": "2026-12-11T10:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -900,6 +962,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
+   "publicado": "2026-12-11T10:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
+   "publicado": "2026-12-11T10:42-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
    "fonte": "CNBC",
@@ -988,28 +1075,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-desvalorizacao-da-moeda-no-exterior.shtml",
    "publicado": "2026-12-11T09:51-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros caem em dia de alívio no câmbio",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVDVremVVdUJBXzJWdE4zUk1YX0FJQmo0Mm5QMWdPN2dZWnp4dmtZUUJ2SVRfVXVxQWtieWhNYmNraVNhSXVtb0xMVk9NdTBqc25PaHFpWGpodGpPZFI2NWZtNEJXeW1WaTRJNGpYLXBGdk5WcnBib3hSTUhra3U2U0hLZzU4bjZXMzdQV1FjWkNrdEhFam1fakZJUi15OTJiSFFXcUh30gG0AUFVX3lxTE5rZ3hBR3lYb18zcS1NclN1V2NKczUwWVFHaUNHUVRPdzF2cFB5VkdTdEdaNnEzLWZJNXBxUDlQOGloNWk2cHRWUDkzWi12cnhpU2tHTUx0TUF1TDZ6U3RnSlh2dUlMWnEtbFNFRVdmVjZfYnNQNTE0bzE0bGZYcjQzVFJhVERPQXpVSzRHTlVxZ2k5LVAxWHRoS3dOckVsdkVRT0NxMWpLeU1QTUU4MnJ5eENsdw?oc=5",
-   "publicado": "2026-12-11T09:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar acompanha alívio externo e cai a R$ 5,74",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcUZMVHRkVmVYMTFPU1JkOUFEcGl0aGVXUnNrQ1BIN1BpZUVBamNGeHdrTlM2bWk3ZzN0Z3FtUWFYd3djUm1WSXZDZlA0cmNfcEZxOE9oUVJSTEVKMUwya2pYeU1RWUozMzZJaTFiX3czd0l6MDlaTUM5MlVYbDAyVGFPWUlnVWFralhUWTBTSmJ0aWRvdk9yMFZFRDhDS3MwcDhNONIBswFBVV95cUxNNUV1cUtpdklSaklYa0sxOFI1Y2JxQmZLTENUeEtzT1JxdGk4TWFINUswQmxueWVDSDlxOGVSWktHV19KZm5uck9mcVYzNEZQdG1LNjk1aG1oQl9VM0o2YkN1bFo5R0dTZzM0ZVZfNzBqZ2RVY1pQMnNMcmhwQ2tHQnNINzFkcTl0LThhVkxUNHRTWUtXM01pcTkyWjRVaXRIc1JGTHQ1NGxoQVRfZEtzMlhqMA?oc=5",
-   "publicado": "2026-12-11T09:41-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
