@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:03-03:00",
+  "atualizado_em": "2026-12-11T12:05-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -91,11 +91,15 @@
     ],
     [
      "11:45",
-     166291.0
+     166404.0
     ],
     [
-     "11:48",
-     166353.0
+     "11:50",
+     166274.0
+    ],
+    [
+     "11:51",
+     166349.0
     ]
    ]
   },
@@ -248,11 +252,15 @@
     ],
     [
      "12:00",
-     5.747
+     5.7464
     ],
     [
-     "12:03",
-     5.7471
+     "12:05",
+     5.7491
+    ],
+    [
+     "12:06",
+     5.7501
     ]
    ]
   },
@@ -611,7 +619,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.03
    },
    {
     "hora": "11:54",
@@ -1268,7 +1276,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:03-03:00",
+ "atualizado_em": "2026-12-11T12:05-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1337,6 +1345,18 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "publicado": "2026-12-11T10:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1455,18 +1475,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
-   "publicado": "2026-12-11T09:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
