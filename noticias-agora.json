@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:55-03:00",
+  "atualizado_em": "2026-12-11T11:58-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -87,11 +87,11 @@
     ],
     [
      "11:40",
-     166303.0
+     166336.0
     ],
     [
-     "11:40",
-     166303.0
+     "11:43",
+     166330.0
     ]
    ]
   },
@@ -240,11 +240,11 @@
     ],
     [
      "11:55",
-     5.7492
+     5.7523
     ],
     [
-     "11:56",
-     5.7487
+     "11:58",
+     5.7506
     ]
    ]
   },
@@ -599,6 +599,21 @@
     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "11:54",
+    "titulo": "Juros têm viés de baixa após IPCA, em meio à quedas no dólar e petróleo",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORHRFVWNUcnNjcTFkZG9CRkQ1bzd4cFZ3U1JmaFBhMW1lQUhqT3VyTTRaOUR4aHRqU1llNVZ1dUVvS2VXbmV5VkNkQ2Y1UWplU0dWNmxGM2dNM3RiRm8xcF85c0M0VnJMWk91YU1JTlhIZTBsemFqSEtPLWRCUnVmUFE0SXR1VnNwNVV5eV9KNThCeEQ2ZmdTT3pRNmN5R0dZN0hLc3ZnVVlqNXZ0emVhYnQ4VFlrajRaRFRnM0xhOVVMaDYyNllraGhwZTZ2Zw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -1179,6 +1194,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Juros têm viés de baixa após IPCA, em meio à quedas no dólar e petróleo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORHRFVWNUcnNjcTFkZG9CRkQ1bzd4cFZ3U1JmaFBhMW1lQUhqT3VyTTRaOUR4aHRqU1llNVZ1dUVvS2VXbmV5VkNkQ2Y1UWplU0dWNmxGM2dNM3RiRm8xcF85c0M0VnJMWk91YU1JTlhIZTBsemFqSEtPLWRCUnVmUFE0SXR1VnNwNVV5eV9KNThCeEQ2ZmdTT3pRNmN5R0dZN0hLc3ZnVVlqNXZ0emVhYnQ4VFlrajRaRFRnM0xhOVVMaDYyNllraGhwZTZ2Zw?oc=5",
+   "publicado": "2026-12-11T11:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1208,12 +1236,13 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:55-03:00",
+ "atualizado_em": "2026-12-11T11:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -1221,6 +1250,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
+   "publicado": "2026-12-11T11:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros têm viés de baixa após IPCA, em meio à quedas no dólar e petróleo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORHRFVWNUcnNjcTFkZG9CRkQ1bzd4cFZ3U1JmaFBhMW1lQUhqT3VyTTRaOUR4aHRqU1llNVZ1dUVvS2VXbmV5VkNkQ2Y1UWplU0dWNmxGM2dNM3RiRm8xcF85c0M0VnJMWk91YU1JTlhIZTBsemFqSEtPLWRCUnVmUFE0SXR1VnNwNVV5eV9KNThCeEQ2ZmdTT3pRNmN5R0dZN0hLc3ZnVVlqNXZ0emVhYnQ4VFlrajRaRFRnM0xhOVVMaDYyNllraGhwZTZ2Zw?oc=5",
+   "publicado": "2026-12-11T11:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
    "fonte": "CNBC",
@@ -1233,18 +1287,6 @@
    "tickers": []
   },
   {
-   "titulo": "Companies including American Express, McCormick warn of ongoing Principal benefits disruptions",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T11:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
@@ -1252,18 +1294,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-   "publicado": "2026-12-11T10:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
