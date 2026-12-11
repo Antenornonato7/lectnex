@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T10:08-03:00",
+  "atualizado_em": "2026-12-11T10:38-03:00",
+  "ibov": {
+   "anterior": 165566.44,
+   "pontos": [
+    [
+     "10:00",
+     166584.0
+    ],
+    [
+     "10:05",
+     166640.0
+    ],
+    [
+     "10:10",
+     166434.0
+    ],
+    [
+     "10:15",
+     166531.0
+    ],
+    [
+     "10:20",
+     166498.0
+    ],
+    [
+     "10:23",
+     166592.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7779,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.7299
+     5.7354
     ],
     [
-     "10:08",
-     5.7328
+     "10:10",
+     5.7355
+    ],
+    [
+     "10:15",
+     5.7366
+    ],
+    [
+     "10:20",
+     5.7379
+    ],
+    [
+     "10:25",
+     5.7438
+    ],
+    [
+     "10:30",
+     5.7499
+    ],
+    [
+     "10:35",
+     5.7527
+    ],
+    [
+     "10:38",
+     5.7429
     ]
    ]
   },
@@ -78,6 +131,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -90,6 +144,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -103,6 +158,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -115,6 +171,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -128,6 +185,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -142,6 +200,7 @@
     "tickers": [
      "AXIA3"
     ],
+    "ibov30": null,
     "dolar30": 0.05
    },
    {
@@ -158,6 +217,7 @@
      "ITUB4",
      "PETR4"
     ],
+    "ibov30": null,
     "dolar30": -0.09
    },
    {
@@ -171,6 +231,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.09
    },
    {
@@ -185,7 +246,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.26
+    "ibov30": null,
+    "dolar30": -0.16
    },
    {
     "hora": "09:41",
@@ -197,7 +259,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.29
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:41",
@@ -209,7 +272,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.29
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:42",
@@ -221,7 +285,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.29
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:42",
@@ -233,7 +298,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.29
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:51",
@@ -245,7 +311,22 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "09:55",
+    "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.22
    },
    {
     "hora": "10:02",
@@ -257,6 +338,34 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.31
+   },
+   {
+    "hora": "10:09",
+    "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.3
+   },
+   {
+    "hora": "10:15",
+    "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -696,12 +805,47 @@
    "tickers": []
   },
   {
+   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+   "publicado": "2026-12-11T09:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "BofA diz ter decifrado o que vai acontecer com juros e inflação em 2027: ‘Cenário certo para o BC’",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSndEMUxha1dmM2ZNWS1SOHgyZmNobmJtMUpTdzVFVFVpM2UyOFRmLUI2TFZtUldqSVUwcnpqY25qcm1jVnV5RDJMbGdKdWhQaVV1cThQTTVxelVXcWEyVlRoYUxuMjBETUF3bWdTMXU3Wkl5SDFGMmpmOTFLVXZMUEl5SGQxYlVONERZZklhRVpwdU90MFJpVWdjV2RRSEVjNFVMejMxVDVCTkw5U2ZqcG4xbldsNlFzbl96U2FaRldKMWVmNFRpYnFVRW84dUpHYkNOOWc2ZFN4RVZRS24tR3RmS0VHaTBGT3fSAe8BQVVfeXFMTnUxNEZkaHlhOEpnbG8tMTNuSEZQQzRpeUFwbWVTWjBHME9DU3JfLTNSSU1UTEFuLXA4RWFHRFFMaDloaUJpczVGUkNCWjgzRXEyeGM0RElWNkgyX2R1WEU1Qkk0MTJXMmRDeE4ySXdZeUtmaV9HdWJzZmNlaDFkbTNoVEEySXFfTWdIUkNhcnpaWGNFSWNhYm1WVmZGaXg4T3ZBbGg2MTB5dkNaUkt0Zk51Z05vNUdzOFU0aW1ndENWekg5dW96U19GZ0gwdEU5bmZnSldTZF96OFdQUUxzU0JpQTVVcEY3QWU2VVhKUkE?oc=5",
    "publicado": "2026-12-11T10:02-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+   "publicado": "2026-12-11T10:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+   "publicado": "2026-12-11T10:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
@@ -734,7 +878,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T10:08-03:00",
+ "atualizado_em": "2026-12-11T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -748,6 +892,54 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
+   "publicado": "2026-12-11T10:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
+   "publicado": "2026-12-11T10:17-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
+   "publicado": "2026-12-11T10:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
+   "publicado": "2026-12-11T10:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Minério de ferro cai 6,3% na semana e tem menor valor em quatro anos",
    "fonte": "Folha",
@@ -767,6 +959,18 @@
    "publicado": "2026-12-11T10:02-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
+   "publicado": "2026-12-11T09:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -818,18 +1022,6 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Dólar cai com IPCA em linha com o esperado; fiscal segue no radar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
-   "publicado": "2026-12-11T09:38-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar hoje devolve parte dos ganhos da véspera com IPCA e fiscal no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUTFORGlBZ3c2Zm00Zm92dGVSNnZNUjR0dkJSbm5ZMDl3QXFMcVBHTzR4akxoMTdkM0FPX1NiX3FRSF9BS3hnVkk3LXFraDVCeEQtMHc0V0NBN3p5SFhZVFhWaE82cDF0aTMwRW1wQU9aczZpSFQ2THpvc1FxUUkySDJDVFRkcnNDQUVlc1VYZkFUdUhVTERWWEV4cXHSAaIBQVVfeXFMT19QS0hNcnJtcjM3OXh5XzNHZlhhc3hxeHBhWEtHYXJ0SnJiUDBYOGxuOEItWHVUclN4RFpMYTg4dDlWRFhrbUpFejNhdDBQbzNCSnpHaHlDRlNNYkx4ZlQ2TW5JelpYRWhQenhIRGE4amthQURwTWdwT1owVmctY3NhMzlYY1JLWFJXcHNhNGhuT3lvUkJBcjRZQVZLZDQxWW5B?oc=5",
@@ -840,34 +1032,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Itaú (ITUB4), Petrobras (PETR4), Banco do Brasil (BBAS3) e outros destaques desta sexta-feira (11)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbmE5T254UXV3YTdGcnNKR1h1ek15Tlc0dG9yX2RwR3NwdzRvVE1mZk1HOFEtZ1IwZTZVbXpURWpydkE2a041Y3U4UlUwOTBiRkw5bTBOT3QtRHpoUG02ZEdxRnRUY09CYlBHWWtuOXlFUFQ5ODlXX1JiVFBPc0tJQnJydW9xZXpvY09kOVBNNXZ2ck1BRlZtM3N0LXlGcjR4eDNVajItZTRqTXRvcVpZMVRxa09TZHAwajVmMFZR?oc=5",
-   "publicado": "2026-12-11T09:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "ITUB4",
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Axia Energia aprova nova operação de resgate de R$ 4 bi em ações PNC",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/axia-energia-aprova-nova-operacao-de-resgate-de-r-4-bi-em-acoes-pnc.shtml",
-   "publicado": "2026-12-11T09:13-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
   },
   {
    "titulo": "Ibovespa Futuro sobe após tombo da véspera com pacote fiscal e dados no radar",
@@ -882,17 +1046,6 @@
    "tickers": []
   },
   {
-   "titulo": "IPCA: inflação acelera em novembro e fica em 0,36%, puxada pelo preço dos alimentos",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/inflacao-ipca-ibge-novembro-2026/",
-   "publicado": "2026-12-11T09:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
@@ -901,17 +1054,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar corrige excessos no exterior, mas se encaminha para a sétima alta semanal consecutiva",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOcWZTd3dQVTNRUjR1ajdIU3lXQTNNdldwckhRWXZMVFZjRTFWLTN2aFZJMGxSYmg1REpmd2xoU0pKZkdTaUM1a2V6VzBkSFN4V0lGVHdTbHl5VEU5Nk9SeEZaN3A0RjFWQlFzcTZBOVJhcFFHXzhQUTMxTWQ1OWVSS1VtTkhGRE1TVUxhRUNJUmdVZWVFT0RLdlprM0R0Q3Z4MWNDeFFyVE5CX0lxZnVBU2EzamVHUWVFVGh6bmJCUDR0RWlTOXYxSGV0Q2EwUnBsWUs5V0p5WUxZQkNiUDdv0gHuAUFVX3lxTE42b3VoY2FQTTBDTHpaU1c0c01JNzFobmVaUmw2R05kYXpVMFhZYlR5dGhuRVpoa2p0V05PT080RGJVR0RpMGZJOGNEcHhvVDU4V3pURHdUb1lZRUx5SUxpTTBma2ljdnBkTmhicVdVWjBoVGZXMXlmWGRCcnlaV1pLWkFlWVY5dUtxSFBKU0tzOXh6QTRNaUxranVfUWdzUDhYeU02MmxmckZBZC1nbDRENEE1RHQwMm8wSnpqc2FHQ1ZvZmhWOEExUDliOE1zWFJub3J1Z193N3R3WktvV0RxV0JOX2t6TV9YbVpvWmc?oc=5",
-   "publicado": "2026-12-11T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
