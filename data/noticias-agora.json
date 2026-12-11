@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T16:08-03:00",
+  "atualizado_em": "2026-12-11T16:38-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     165828.0
+     165872.0
     ],
     [
-     "15:53",
-     165845.0
+     "15:55",
+     165952.0
+    ],
+    [
+     "16:00",
+     166048.0
+    ],
+    [
+     "16:05",
+     165962.0
+    ],
+    [
+     "16:10",
+     166039.0
+    ],
+    [
+     "16:15",
+     166024.0
+    ],
+    [
+     "16:20",
+     166053.0
+    ],
+    [
+     "16:23",
+     166020.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
-     5.7449
+     5.7465
     ],
     [
-     "16:08",
-     5.745
+     "16:10",
+     5.7458
+    ],
+    [
+     "16:15",
+     5.746
+    ],
+    [
+     "16:20",
+     5.7444
+    ],
+    [
+     "16:25",
+     5.7444
+    ],
+    [
+     "16:30",
+     5.7463
+    ],
+    [
+     "16:35",
+     5.7439
+    ],
+    [
+     "16:38",
+     5.7439
     ]
    ]
   },
@@ -1199,6 +1247,34 @@
     ],
     "ibov30": 0.14,
     "dolar30": 0.02
+   },
+   {
+    "hora": "15:44",
+    "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.22,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "16:22",
+    "titulo": "Pacote fiscal: veja o que propôs o governo Lula e o que foi modificado pelo Congresso",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/pacote-fiscal-veja-o-que-propos-o-governo-lula-e-o-que-foi-modificado-pelo-congresso/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1941,6 +2017,30 @@
    "tickers": [
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-11T15:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal: veja o que propôs o governo Lula e o que foi modificado pelo Congresso",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pacote-fiscal-veja-o-que-propos-o-governo-lula-e-o-que-foi-modificado-pelo-congresso/",
+   "publicado": "2026-12-11T16:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1970,17 +2070,38 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T16:08-03:00",
+ "atualizado_em": "2026-12-11T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "Pacote fiscal: veja o que propôs o governo Lula e o que foi modificado pelo Congresso",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pacote-fiscal-veja-o-que-propos-o-governo-lula-e-o-que-foi-modificado-pelo-congresso/",
+   "publicado": "2026-12-11T16:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publicado": "2026-12-11T16:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
    "fonte": "CNBC",
@@ -1990,6 +2111,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-11T15:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -2027,19 +2161,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa e dólar recuam com ajuste fiscal e petróleo no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTTRIMVY1ckgwYlZ6SHRDRmtieFNMTmV3RXRqMTdxdFB6T09MaU8yMkUyOU5Tdk9yVkJxcXJ6RWU1YS1VbXYyVndBajQta29McDVqMmM3UnB3NUNBMXdIVkdDSk1vbEUxcUJvbzlobFRWd1lkTnVyQWREVWk5LUZsdnU2NFU2Y0pKSlFMVVUtUklJbGpPNXhYcmNMVTAyVndxbnR0U1l3?oc=5",
-   "publicado": "2026-12-11T15:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -2087,18 +2208,6 @@
    "publicado": "2026-12-11T14:11-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-   "publicado": "2026-12-11T13:23-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
