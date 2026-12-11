@@ -39,9 +39,9 @@
                     break;
                 case 'desdobramento': if (m.fator > 0) { p.qtd = RQ(p.qtd * m.fator); for (const c in p.porCarteira) p.porCarteira[c] = RQ(p.porCarteira[c] * m.fator); } break;
                 case 'grupamento': if (m.fator > 0) { p.qtd = RQ(p.qtd / m.fator); for (const c in p.porCarteira) p.porCarteira[c] = RQ(p.porCarteira[c] / m.fator); } break;
-                case 'bonificacao': p.qtd = RQ(p.qtd + q); p.custo = R2(p.custo + q * pr); p.porCarteira[m.carteira_id] = RQ(pc + q); break;
+                case 'bonificacao': p.qtd = RQ(p.qtd + q); p.custo = p.custo + q * pr; p.porCarteira[m.carteira_id] = RQ(pc + q); break;
                 case 'dividendo': case 'jcp': case 'rendimento': p.proventos = R2(p.proventos + v); break;
-                case 'amortizacao': p.custo = R2(Math.max(0, p.custo - v)); break;
+                case 'amortizacao': p.custo = Math.max(0, p.custo - v); break;   // sem arredondar no meio: igual ao irMensal (arredonda só no fim)
                 case 'taxa': case 'imposto': p.custos = R2(p.custos + v); p.realizado = R2(p.realizado - v); break;
                 case 'avaliacao': p.avaliacao = { valor: v, data: m.data, custoNaData: p.custo }; break;
             }
@@ -117,7 +117,7 @@
         lista.forEach(m => { if (m.tipo !== 'compra' && m.tipo !== 'venda') return; const g = G.get(gk(m)) || { qc: 0, vc: 0, tc: 0, qv: 0, vv: 0, tv: 0 }; G.set(gk(m), g);
             const q = Number(m.quantidade || 0), v = q * Number(m.preco || 0), t = Number(m.taxas || 0); if (m.tipo === 'compra') { g.qc += q; g.vc += v; g.tc += t; } else { g.qv += q; g.vv += v; g.tv += t; } });
         G.forEach(g => { g.dq = Math.min(g.qc, g.qv); g.fc = g.qc ? g.dq / g.qc : 0; g.fv = g.qv ? g.dq / g.qv : 0; });
-        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, ops: [], dayTrade: [], dtResultado: 0 }); return meses.get(k); };
+        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, notas: {}, ops: [], dayTrade: [], dtResultado: 0 }); return meses.get(k); };
         const feitoDT = new Set();
         for (const m of lista) {
             const cl = classeDe(m.ativo_id); if (!['acao', 'etf', 'bdr', 'fii'].includes(cl)) continue;
@@ -144,6 +144,7 @@
                 if (cl === 'acao') { M.vendasAcoes = R2(M.vendasAcoes + bruto); M.lucroAcoes = R2(M.lucroAcoes + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
                 else if (cl === 'fii') { M.lucroFii = R2(M.lucroFii + res); M.vendasFii = R2(M.vendasFii + bruto); }
                 else { M.lucroEtf = R2(M.lucroEtf + res); M.vendasComuns = R2(M.vendasComuns + bruto); }
+                const kn = m.data + '|' + (m.carteira_id || ''); M.notas[kn] = R2((M.notas[kn] || 0) + bruto);   // vendas por nota (dia + corretora) para o IRRF
                 M.ops.push({ ativo_id: m.ativo_id, data: m.data, classe: cl, venda: bruto, resultado: res, quantidade: q, pm: R2(pm), descoberto: q > p.qtd + 1e-9 });
                 p.custo = p.custo - qv * pm; p.qtd = RQ(p.qtd - qv); if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
             }
@@ -159,9 +160,10 @@
             if (baseFii > 0 && prejFii > 0) { compFii = Math.min(baseFii, prejFii); baseFii -= compFii; prejFii -= compFii; }
             if (baseFii < 0) { prejFii += -baseFii; baseFii = 0; }
             const impComum = R2(baseComum * 0.15), impFii = R2(baseFii * 0.20);
-            // IRRF "dedo-duro" 0,005%: a corretora não retém quando dá até R$ 1,00 no mês; o que sobrar sem imposto vira crédito dentro do mesmo ano
+            // IRRF "dedo-duro" 0,005% (IN RFB 1.585/2015, art. 63): calculado em cada nota (dia + corretora) e dispensado quando a nota dá até R$ 1,00;
+            // o que sobrar sem imposto vira crédito dentro do mesmo ano
             if (anoCred !== M.mes.slice(0, 4)) { credito = 0; anoCred = M.mes.slice(0, 4); }
-            const irrfBruto = R2((M.vendasComuns + M.vendasFii) * 0.00005), irrf = irrfBruto > 1 ? irrfBruto : 0;
+            const irrf = R2(Object.values(M.notas).reduce((a, v) => { const r = R2(v * 0.00005); return a + (r > 1 ? r : 0); }, 0));
             const abate = R2(irrf + credito), devido = Math.max(0, R2(impComum + impFii - abate)); credito = Math.max(0, R2(abate - impComum - impFii));
             const total = R2(devido + acumulado), pagar = total >= 10 ? total : 0;
             acumulado = total >= 10 ? 0 : total;
@@ -179,16 +181,18 @@
     }
     /* IR do day trade (minicontratos, ações no mesmo dia), regras de 2026: 20% sobre o resultado líquido do mês
        (já descontadas as corretagens e emolumentos lançados em "custos"); prejuízo de day trade só compensa day trade;
-       IRRF de 1% sobre o resultado positivo de cada dia, retido pela corretora, abate do imposto; DARF 6015, mínimo R$ 10.
-       trades: [{data, liq}] (liq = resultado líquido em R$ da operação). */
+       IRRF de 1% sobre o resultado positivo de cada dia EM CADA CORRETORA (cada nota), retido pela corretora, abate do imposto; DARF 6015, mínimo R$ 10.
+       trades: [{data, liq, conta?}] (liq = resultado líquido em R$ da operação; conta = corretora/conta, para o IRRF por nota). */
     function irDayTrade(trades) {
         const porDia = new Map();
-        trades.forEach(t => { if (t && t.data && isFinite(t.liq)) porDia.set(t.data, (porDia.get(t.data) || 0) + t.liq); });
-        const meses = new Map();
-        [...porDia.entries()].sort().forEach(([d, v]) => {
-            const k = d.slice(0, 7); if (!meses.has(k)) meses.set(k, { mes: k, resultado: 0, irrf: 0, dias: 0, diasPos: 0 });
-            const M = meses.get(k); M.resultado = R2(M.resultado + v); M.dias++; if (v > 0) { M.irrf = R2(M.irrf + v * 0.01); M.diasPos++; }
+        trades.forEach(t => { if (t && t.data && isFinite(t.liq)) { const kd = t.data + '|' + (t.conta || t.carteira_id || ''); porDia.set(kd, (porDia.get(kd) || 0) + t.liq); } });
+        const meses = new Map(), diasVistos = new Map();
+        [...porDia.entries()].sort().forEach(([kd, v]) => {
+            const d = kd.split('|')[0], k = d.slice(0, 7); if (!meses.has(k)) { meses.set(k, { mes: k, resultado: 0, irrf: 0, dias: 0, diasPos: 0 }); diasVistos.set(k, new Map()); }
+            const M = meses.get(k), dv = diasVistos.get(k); M.resultado = R2(M.resultado + v); if (v > 0) M.irrf = R2(M.irrf + v * 0.01);
+            dv.set(d, (dv.get(d) || 0) + v);
         });
+        meses.forEach((M, k) => { const dv = diasVistos.get(k); M.dias = dv.size; M.diasPos = [...dv.values()].filter(v => v > 0).length; });
         let prej = 0, acum = 0, credito = 0, anoCred = null;   // IRRF retido sem imposto no mês fica de crédito para os meses seguintes do MESMO ano
         return [...meses.values()].map(M => {
             if (anoCred !== M.mes.slice(0, 4)) { credito = 0; anoCred = M.mes.slice(0, 4); }
