@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T14:45-03:00",
+  "atualizado_em": "2026-12-11T14:48-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -224,6 +224,10 @@
     [
      "14:30",
      165205.0
+    ],
+    [
+     "14:33",
+     165231.0
     ]
    ]
   },
@@ -508,7 +512,11 @@
     ],
     [
      "14:45",
-     5.7347
+     5.7383
+    ],
+    [
+     "14:48",
+     5.7388
     ]
    ]
   },
@@ -1806,7 +1814,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T14:45-03:00",
+ "atualizado_em": "2026-12-11T14:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1816,8 +1824,7 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1943,18 +1950,6 @@
    ]
   },
   {
-   "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWTBQWE5SMzQ4MnpZclRoclU1Mlp5RU8wT1g5UVFqZVpxTFZIazVBd3ZLNkZ0R09YS1BpTHdnR3NmT0RNTVBVaUpDR2tCTUMxT0x5NElpamh0eno4angzNExnU1duQUxacDA3RFdpOExZLXRPQ2E5ems1UkpwY3VtN3pxc3BFbFlDZW9PU3p0NlEzSUJJQUJkNVJmcXNoeDMwTmFBRWN2NjFQU2w4V0VISQ?oc=5",
-   "publicado": "2026-12-11T12:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Câmara conclui votação da PEC do ajuste fiscal e libera doações de empresas a campanhas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
@@ -1966,6 +1961,18 @@
    "tickers": []
   },
   {
+   "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/agronegocios/china-habilita-frigorificos-brasil-exportacao-carne-bovina/",
+   "publicado": "2026-12-11T12:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
@@ -1973,17 +1980,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
-   "publicado": "2026-12-11T11:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
