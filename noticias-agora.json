@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:20-03:00",
+  "atualizado_em": "2026-12-11T11:23-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -59,7 +59,11 @@
     ],
     [
      "11:05",
-     166005.0
+     166108.0
+    ],
+    [
+     "11:08",
+     166127.0
     ]
    ]
   },
@@ -180,7 +184,11 @@
     ],
     [
      "11:20",
-     5.7372
+     5.7388
+    ],
+    [
+     "11:23",
+     5.7385
     ]
    ]
   },
@@ -445,7 +453,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": 0.06,
     "dolar30": -0.31
    },
    {
@@ -458,7 +466,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.06,
     "dolar30": -0.31
    },
    {
@@ -499,7 +507,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.3
+    "dolar30": -0.27
    },
    {
     "hora": "11:04",
@@ -1094,7 +1102,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:20-03:00",
+ "atualizado_em": "2026-12-11T11:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1104,8 +1112,7 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1132,28 +1139,6 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro Direto recuam em meio a IPCA em linha e avanço do pacote fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
-   "publicado": "2026-12-11T10:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA estoura teto da meta e coloca BC em dilema entre juros altos e PIB fraco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQblpJUDhxWGFLTURwcl9nZi1XTXFCd3RtOE9YSHNpenJZVjB1SnhTR2ltOEdGSkNkN0J3a2lMM3VBOC1aN00zOWxFUmNRcDhfZzBIVHZmcGZlc2RHdGhsc3BWWldILW5mZm5vM2JORFRGVjdLWXRNc2V5dXZfYmk2Ni10d3lubDhobFhyVTFUQ1FvUTlzYkJBeEtOemtrYVR40gGmAUFVX3lxTE9pWFZIcVpXRFJKZHZlcnRWQXplQTdpa2ZROHNfSl9PSWlNWUNYTTZaVGpjMnBLclpmRDlPN3k4VG9HQkljVG4zeGMxaTk2TEtwOXJYZFF1MWdHY3V6Z2RLVUZQMTdaV3pJMi1xczliY3U2cFhNOVY3bkdNaVlXY3FZVVFrV29fU0lMN0U3OGNOSlZjaDY5UHU5WDdRR3lRR0Z1UWJKNlE?oc=5",
-   "publicado": "2026-12-11T10:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
@@ -1165,20 +1150,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
-   "publicado": "2026-12-11T10:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Dólar hoje devolve parte dos ganhos da véspera com IPCA e fiscal no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUTFORGlBZ3c2Zm00Zm92dGVSNnZNUjR0dkJSbm5ZMDl3QXFMcVBHTzR4akxoMTdkM0FPX1NiX3FRSF9BS3hnVkk3LXFraDVCeEQtMHc0V0NBN3p5SFhZVFhWaE82cDF0aTMwRW1wQU9aczZpSFQ2THpvc1FxUUkySDJDVFRkcnNDQUVlc1VYZkFUdUhVTERWWEV4cXHSAaIBQVVfeXFMT19QS0hNcnJtcjM3OXh5XzNHZlhhc3hxeHBhWEtHYXJ0SnJiUDBYOGxuOEItWHVUclN4RFpMYTg4dDlWRFhrbUpFejNhdDBQbzNCSnpHaHlDRlNNYkx4ZlQ2TW5JelpYRWhQenhIRGE4amthQURwTWdwT1owVmctY3NhMzlYY1JLWFJXcHNhNGhuT3lvUkJBcjRZQVZLZDQxWW5B?oc=5",
@@ -1187,6 +1158,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
+   "publicado": "2026-12-11T10:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1204,18 +1187,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
-   "publicado": "2026-12-11T10:15-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
@@ -1227,13 +1198,14 @@
    "tickers": []
   },
   {
-   "titulo": "BofA diz ter decifrado o que vai acontecer com juros e inflação em 2027: ‘Cenário certo para o BC’",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSndEMUxha1dmM2ZNWS1SOHgyZmNobmJtMUpTdzVFVFVpM2UyOFRmLUI2TFZtUldqSVUwcnpqY25qcm1jVnV5RDJMbGdKdWhQaVV1cThQTTVxelVXcWEyVlRoYUxuMjBETUF3bWdTMXU3Wkl5SDFGMmpmOTFLVXZMUEl5SGQxYlVONERZZklhRVpwdU90MFJpVWdjV2RRSEVjNFVMejMxVDVCTkw5U2ZqcG4xbldsNlFzbl96U2FaRldKMWVmNFRpYnFVRW84dUpHYkNOOWc2ZFN4RVZRS24tR3RmS0VHaTBGT3fSAe8BQVVfeXFMTnUxNEZkaHlhOEpnbG8tMTNuSEZQQzRpeUFwbWVTWjBHME9DU3JfLTNSSU1UTEFuLXA4RWFHRFFMaDloaUJpczVGUkNCWjgzRXEyeGM0RElWNkgyX2R1WEU1Qkk0MTJXMmRDeE4ySXdZeUtmaV9HdWJzZmNlaDFkbTNoVEEySXFfTWdIUkNhcnpaWGNFSWNhYm1WVmZGaXg4T3ZBbGg2MTB5dkNaUkt0Zk51Z05vNUdzOFU0aW1ndENWekg5dW96U19GZ0gwdEU5bmZnSldTZF96OFdQUUxzU0JpQTVVcEY3QWU2VVhKUkE?oc=5",
-   "publicado": "2026-12-11T10:02-03:00",
+   "titulo": "Minério de ferro cai 6,3% na semana e tem menor valor em quatro anos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/minerio-de-ferro-cai-63-na-semana-e-tem-menor-valor-em-quatro-anos.shtml",
+   "publicado": "2026-12-11T10:06-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1246,6 +1218,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar abre em queda com desvalorização da moeda no exterior",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-desvalorizacao-da-moeda-no-exterior.shtml",
+   "publicado": "2026-12-11T09:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -1275,6 +1258,17 @@
    "tickers": []
   },
   {
+   "titulo": "Inflação acelera a 0,36% em novembro, e alimentos têm maior alta desde 2022 sob efeito do El Niño",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-acelera-a-036-com-alta-de-alimentos-em-novembro.shtml",
+   "publicado": "2026-12-11T09:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "B3 (B3SA3) prepara recompra de até 195 milhões de ações e prevê distribuir até 110% do lucro em 2027",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYmc5dlprMld6ZFNPZE5UYTZUVXE5UXNaTjFPLURYRUFmdnFSY1BNYUhjVFN5SVFSanAzRzlWeDV3QXNnNEl0NkNmc3VIbVR3LVNSSzBGSDU5MjVuVkpDczM3dTFjTTBMVW5WeHpwdkJYYkRkcEJreFBsSlNjRm9kYWdvYXBpbGRsRzIzbGRYNWJMT1hQT2w2TV9vdG9sNGk3UTJiV2xvU2s5VlhrSGZtME1kdFJWM1c2S0sydUtOTm9GSWlNZjFUQjFGel9sQQ?oc=5",
@@ -1299,6 +1293,21 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Raízen, Ambev, Petrobras, Embraer, Americanas, B3 e mais ações para acompanhar hoje",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOem5jbnpkVjFuZXljUzVyMllUT2I2Vmg5ek9WV1ZRNktZbHdvVC1TMjRPNnpENGhIMFlvaUxES3p1aFR2ZFJkR05wWmVYd3VsT0k5NmZFeUVJZnFWeVExX0ZiX0R2bTRrSDh2aExnRDVsSkQ3YjROTjZtUlBTdjl3RmlWdWZFN09TRlQzUTEzcFBZT0VELVVseG1xWHp0YlpCSFU0TU5QN3RaS2VqaVlRbzBIWDVPM2910gG-AUFVX3lxTFBQS1RNV3h3a1JWS2k5YUxUcFo5WUlKUG5XYWZNenJuXzJsN09qTDJVWHo1VDIzUExpZzRLN1B5UXlDRmlBaHptdTdzQU5MMF9mZHNVX2IzbmdrRU1IN3hBUkxObWhROWplYXROeEIxRmtXRFBOMlJIbk5UYTVVc0V5a3J4d2RyQ3dmQlp6MUhLcjlMNDIzZ0Y5NXpoT24zazR0WDVxMzhVR01qN0JCbEZ4VXh2S05HT1NfbnpYUHc?oc=5",
+   "publicado": "2026-12-11T08:49-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ABEV3",
+    "B3SA3",
+    "EMBR3"
+   ]
   }
  ]
 }
