@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T13:08-03:00",
+  "atualizado_em": "2026-12-11T13:10-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -143,11 +143,11 @@
     ],
     [
      "12:50",
-     165908.0
+     165926.0
     ],
     [
-     "12:53",
-     165972.0
+     "12:55",
+     166001.0
     ]
    ]
   },
@@ -352,11 +352,11 @@
     ],
     [
      "13:05",
-     5.7346
+     5.7335
     ],
     [
-     "13:08",
-     5.7334
+     "13:10",
+     5.7331
     ]
    ]
   },
@@ -808,7 +808,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.03,
+    "ibov30": -0.01,
     "dolar30": 0.02
    },
    {
@@ -1522,7 +1522,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T13:08-03:00",
+ "atualizado_em": "2026-12-11T13:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1569,6 +1569,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+   "publicado": "2026-12-11T12:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1673,17 +1684,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
-   "publicado": "2026-12-11T10:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
