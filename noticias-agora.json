@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T17:58-03:00",
+  "atualizado_em": "2026-12-11T18:00-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165164.0
+     165130.0
     ]
    ]
   },
@@ -780,11 +780,11 @@
     ],
     [
      "17:55",
-     5.753
+     5.7545
     ],
     [
-     "17:58",
-     5.7539
+     "18:00",
+     5.7541
     ]
    ]
   },
@@ -1434,7 +1434,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.02
+    "dolar30": 0.01
    },
    {
     "hora": "17:28",
@@ -1447,7 +1447,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.02
+    "dolar30": 0.01
    },
    {
     "hora": "17:30",
@@ -1460,7 +1460,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.01
+   },
+   {
+    "hora": "17:55",
+    "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -2307,6 +2320,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
+   "publicado": "2026-12-11T17:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2336,7 +2360,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T17:58-03:00",
+ "atualizado_em": "2026-12-11T18:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2350,6 +2374,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/congresso-promulga-pec-do-ajuste-fiscal-que-libera-doacoes-de-empresas-a-campanhas/",
+   "publicado": "2026-12-11T17:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas dos DIs caem sob influência do exterior em dia de IPCA e IBC-Br",
    "fonte": "InfoMoney",
