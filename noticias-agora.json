@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:10-03:00",
+  "atualizado_em": "2026-12-11T11:13-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -51,7 +51,11 @@
     ],
     [
      "10:55",
-     165948.0
+     165951.0
+    ],
+    [
+     "10:58",
+     165930.0
     ]
    ]
   },
@@ -164,7 +168,11 @@
     ],
     [
      "11:10",
-     5.7417
+     5.7347
+    ],
+    [
+     "11:13",
+     5.7388
     ]
    ]
   },
@@ -430,7 +438,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": -0.18
+    "dolar30": -0.3
    },
    {
     "hora": "10:43",
@@ -443,7 +451,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.18
+    "dolar30": -0.3
    },
    {
     "hora": "10:47",
@@ -457,7 +465,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.15
    },
    {
     "hora": "10:49",
@@ -1054,7 +1062,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:10-03:00",
+ "atualizado_em": "2026-12-11T11:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1103,18 +1111,6 @@
    "tickers": []
   },
   {
-   "titulo": "We're trimming our position in a stock that is in the Federal Reserve's crosshairs",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/11/were-trimming-our-position-in-a-stock-that-is-in-the-federal-reserves-crosshairs.html",
-   "publicado": "2026-12-11T10:47-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
@@ -1138,6 +1134,18 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Dólar hoje devolve parte dos ganhos da véspera com IPCA e fiscal no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUTFORGlBZ3c2Zm00Zm92dGVSNnZNUjR0dkJSbm5ZMDl3QXFMcVBHTzR4akxoMTdkM0FPX1NiX3FRSF9BS3hnVkk3LXFraDVCeEQtMHc0V0NBN3p5SFhZVFhWaE82cDF0aTMwRW1wQU9aczZpSFQ2THpvc1FxUUkySDJDVFRkcnNDQUVlc1VYZkFUdUhVTERWWEV4cXHSAaIBQVVfeXFMT19QS0hNcnJtcjM3OXh5XzNHZlhhc3hxeHBhWEtHYXJ0SnJiUDBYOGxuOEItWHVUclN4RFpMYTg4dDlWRFhrbUpFejNhdDBQbzNCSnpHaHlDRlNNYkx4ZlQ2TW5JelpYRWhQenhIRGE4amthQURwTWdwT1owVmctY3NhMzlYY1JLWFJXcHNhNGhuT3lvUkJBcjRZQVZLZDQxWW5B?oc=5",
+   "publicado": "2026-12-11T10:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
@@ -1188,6 +1196,17 @@
    "tickers": []
   },
   {
+   "titulo": "BofA diz ter decifrado o que vai acontecer com juros e inflação em 2027: ‘Cenário certo para o BC’",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSndEMUxha1dmM2ZNWS1SOHgyZmNobmJtMUpTdzVFVFVpM2UyOFRmLUI2TFZtUldqSVUwcnpqY25qcm1jVnV5RDJMbGdKdWhQaVV1cThQTTVxelVXcWEyVlRoYUxuMjBETUF3bWdTMXU3Wkl5SDFGMmpmOTFLVXZMUEl5SGQxYlVONERZZklhRVpwdU90MFJpVWdjV2RRSEVjNFVMejMxVDVCTkw5U2ZqcG4xbldsNlFzbl96U2FaRldKMWVmNFRpYnFVRW84dUpHYkNOOWc2ZFN4RVZRS24tR3RmS0VHaTBGT3fSAe8BQVVfeXFMTnUxNEZkaHlhOEpnbG8tMTNuSEZQQzRpeUFwbWVTWjBHME9DU3JfLTNSSU1UTEFuLXA4RWFHRFFMaDloaUJpczVGUkNCWjgzRXEyeGM0RElWNkgyX2R1WEU1Qkk0MTJXMmRDeE4ySXdZeUtmaV9HdWJzZmNlaDFkbTNoVEEySXFfTWdIUkNhcnpaWGNFSWNhYm1WVmZGaXg4T3ZBbGg2MTB5dkNaUkt0Zk51Z05vNUdzOFU0aW1ndENWekg5dW96U19GZ0gwdEU5bmZnSldTZF96OFdQUUxzU0JpQTVVcEY3QWU2VVhKUkE?oc=5",
+   "publicado": "2026-12-11T10:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
@@ -1207,18 +1226,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje devolve parte dos ganhos da véspera com IPCA e fiscal no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUTFORGlBZ3c2Zm00Zm92dGVSNnZNUjR0dkJSbm5ZMDl3QXFMcVBHTzR4akxoMTdkM0FPX1NiX3FRSF9BS3hnVkk3LXFraDVCeEQtMHc0V0NBN3p5SFhZVFhWaE82cDF0aTMwRW1wQU9aczZpSFQ2THpvc1FxUUkySDJDVFRkcnNDQUVlc1VYZkFUdUhVTERWWEV4cXHSAaIBQVVfeXFMT19QS0hNcnJtcjM3OXh5XzNHZlhhc3hxeHBhWEtHYXJ0SnJiUDBYOGxuOEItWHVUclN4RFpMYTg4dDlWRFhrbUpFejNhdDBQbzNCSnpHaHlDRlNNYkx4ZlQ2TW5JelpYRWhQenhIRGE4amthQURwTWdwT1owVmctY3NhMzlYY1JLWFJXcHNhNGhuT3lvUkJBcjRZQVZLZDQxWW5B?oc=5",
-   "publicado": "2026-12-11T09:18-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
