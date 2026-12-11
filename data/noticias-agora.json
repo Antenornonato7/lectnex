@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T13:38-03:00",
+  "atualizado_em": "2026-12-11T14:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     165980.0
+     166006.0
     ],
     [
-     "13:23",
-     166016.0
+     "13:25",
+     165888.0
+    ],
+    [
+     "13:30",
+     165967.0
+    ],
+    [
+     "13:35",
+     165841.0
+    ],
+    [
+     "13:40",
+     165844.0
+    ],
+    [
+     "13:45",
+     165674.0
+    ],
+    [
+     "13:50",
+     165729.0
+    ],
+    [
+     "13:53",
+     165691.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.7256
+     5.7251
     ],
     [
-     "13:38",
-     5.725
+     "13:40",
+     5.7252
+    ],
+    [
+     "13:45",
+     5.7297
+    ],
+    [
+     "13:50",
+     5.7277
+    ],
+    [
+     "13:55",
+     5.7303
+    ],
+    [
+     "14:00",
+     5.727
+    ],
+    [
+     "14:05",
+     5.7293
+    ],
+    [
+     "14:08",
+     5.7302
     ]
    ]
   },
@@ -871,7 +919,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": 0.25,
+    "ibov30": 0.26,
     "dolar30": -0.14
    },
    {
@@ -886,7 +934,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": 0.25,
+    "ibov30": 0.26,
     "dolar30": -0.14
    },
    {
@@ -900,8 +948,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.17,
+    "dolar30": 0.02
    },
    {
     "hora": "13:30",
@@ -915,7 +963,22 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.1
+   },
+   {
+    "hora": "13:33",
+    "titulo": "Ibovespa Hoje Ao Vivo: Bolsa sobe após aprovação do pacote fiscal; PETR4 cai 4%",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdm1DZ2pFWWJqUjk5dkFSQjhJSjQ0LXlQUGtQMHFqZW8zWTZ4Z2RqNGhOREZpYjZWLWxRVV81M3gyS1NuX1JxZEtNdFk2WGlrcWVZT3Fod2tKaE54QzNQbXEwUXhWelBVOTZQb05DWHFTenNka1dVWUNNYTFJMTFzR1kyUmZxdkNldE1LekVEYw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.04
    }
   ]
  },
@@ -1621,6 +1684,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa sobe após aprovação do pacote fiscal; PETR4 cai 4%",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdm1DZ2pFWWJqUjk5dkFSQjhJSjQ0LXlQUGtQMHFqZW8zWTZ4Z2RqNGhOREZpYjZWLWxRVV81M3gyS1NuX1JxZEtNdFk2WGlrcWVZT3Fod2tKaE54QzNQbXEwUXhWelBVOTZQb05DWHFTenNka1dVWUNNYTFJMTFzR1kyUmZxdkNldE1LekVEYw?oc=5",
+   "publicado": "2026-12-11T13:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -1650,7 +1726,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T13:38-03:00",
+ "atualizado_em": "2026-12-11T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1658,11 +1734,39 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa tenta virar após tombo de 1,5%, mas Petrobras segura alta; dólar cai",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBvaEZld2FVVjhnUmlBM2lySTRSQ3JBLUNzWXhpd3lrb1pCaTZjVDJoMDlvUDdvTHpCSk5nOUVqNi1Wcy1scWpORE9OcmpLeThleHpxMXFRemFoLUlJNTVpaFdmc1padkpyREZn?oc=5",
+   "publicado": "2026-12-11T13:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa sobe após aprovação do pacote fiscal; PETR4 cai 4%",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdm1DZ2pFWWJqUjk5dkFSQjhJSjQ0LXlQUGtQMHFqZW8zWTZ4Z2RqNGhOREZpYjZWLWxRVV81M3gyS1NuX1JxZEtNdFk2WGlrcWVZT3Fod2tKaE54QzNQbXEwUXhWelBVOTZQb05DWHFTenNka1dVWUNNYTFJMTFzR1kyUmZxdkNldE1LekVEYw?oc=5",
+   "publicado": "2026-12-11T13:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Dólar sobe por pressão externa e risco fiscal; alta pode favorecer ajuste no Brasil?",
    "fonte": "InfoMoney",
@@ -1737,6 +1841,17 @@
    "tickers": []
   },
   {
+   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+   "publicado": "2026-12-11T12:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Câmara aprova em 2º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
@@ -1759,30 +1874,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa ensaia recuperação após forte queda na véspera, mas mercado externo limita",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZlNvYllHU1dRSEpiaUZKTzktUm9JaklCZWdIUUZXRlhQVE4zSUdjVjZUUGxvZnNPT2czMlpDLW96Ym1kWFhXZzdEQ2Z6cUNJUmtURWU5Tnl6eHdINzdDMnF2anpHMVdQSzdLS0RMTXFxY1VKLVFDYUNkV0JQLURxbXlBNkp3T0ZfZHI2UHlFb2FsbGxwZEd3M2tPNXo2OWkxdkt0aE1yRElWdkYxSHEyM0ktam5DWWNRYk1YTXF30gHDAUFVX3lxTE5aTDJtLW55LWMySENaNDRwcW55cGFRR2hyNmZaclNzNzJGa1RIdDIzajlPY2VYbkk2WUNkck9UNDk4WXBjUUtSb0xFeVk3Z0FOaEZNVlFvMl8xa1VDcmdsTEJ6RHdaQUJWeXd2MUlNblU3ZWxITldRc3lkeEhrdHVWYTk0VG5OTmZkV2tLS0NyM1g2WHpvTnJFeTRzYnFvQVd5TzZEVHFKMXl3ZGk1Zm5XVzFiNHM0TUZ2eXd1elZhaXpfaw?oc=5",
-   "publicado": "2026-12-11T11:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros têm viés de baixa após IPCA, em meio à quedas no dólar e petróleo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORHRFVWNUcnNjcTFkZG9CRkQ1bzd4cFZ3U1JmaFBhMW1lQUhqT3VyTTRaOUR4aHRqU1llNVZ1dUVvS2VXbmV5VkNkQ2Y1UWplU0dWNmxGM2dNM3RiRm8xcF85c0M0VnJMWk91YU1JTlhIZTBsemFqSEtPLWRCUnVmUFE0SXR1VnNwNVV5eV9KNThCeEQ2ZmdTT3pRNmN5R0dZN0hLc3ZnVVlqNXZ0emVhYnQ4VFlrajRaRFRnM0xhOVVMaDYyNllraGhwZTZ2Zw?oc=5",
-   "publicado": "2026-12-11T11:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
@@ -1794,6 +1885,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa reduz ganhos com Petrobras em queda acima de 4%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQVk1jUWZLZExxdFN3RHBaQnA1VEVqbzhXQndZOFVtMFJuRGlMbGZxWWNpQk10SllvaDlIN2xDVmRPbDYwSVB5UHl6b1JaMUlUWWlhRElvSDJqMm5VWW1HOHZmVmoxQi01WFNDNUh2aXE0S0JPSm1rM3dRZVE0QXoyZ1REdm9IOW03cS1raVJwLU55b3NLaFRBRkZMRjktN2VOUmJfTU1vLTBXVm01UkZlZHlXZ3ZLNFJ6VFhQWXJLSmp3dnB0UWhnYklKYlZxUHozMlBrU2hLWExXNUkwQ0duekt30gHnAUFVX3lxTE5WWnJSVlNhcWxkSTRLXzA2M1U0Uldwa0J2anNBLXN2SGNlUDN5b0pNdERKTVN3YzBDYmtNT3BlZ0JWcFNhaHpHX0lYNlB0ajBPSzY3Y2VJRnhra1o2aEFfa0ZXcURPc1JLRzVSTmprNUFoQ0NpOTVDSVFnUlVwOHQyX3NJX1ZHNEsyUWxHdDlOLW05bkJRdWlXYW1uUHJwR2J3aWN0QnJQTXlRZ3E2bDJ6Y0VwMXVvd1BaVi1sRDV0N3RRdWY0b0lIM1B5WjZSZ1h2QWFWNzJaN1BnWDRUTGJiSnRsaVhLYw?oc=5",
+   "publicado": "2026-12-11T11:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
@@ -1801,18 +1905,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-   "publicado": "2026-12-11T10:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
