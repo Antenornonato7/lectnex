@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T18:18-03:00",
+  "atualizado_em": "2026-12-11T18:20-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -592,7 +592,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -796,11 +796,11 @@
     ],
     [
      "18:15",
-     5.752
+     5.7513
     ],
     [
-     "18:18",
-     5.7518
+     "18:20",
+     5.7513
     ]
    ]
   },
@@ -1326,7 +1326,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -1543,7 +1543,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.06
    }
   ]
  },
@@ -2447,6 +2447,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Aneel aprova tarifa por horário para unidades com alto consumo",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/aneel-aprova-tarifa-por-horario-para-unidades-com-alto-consumo",
+   "publicado": "2026-12-11T18:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2476,13 +2487,12 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T18:18-03:00",
+ "atualizado_em": "2026-12-11T18:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -2490,6 +2500,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Aneel aprova tarifa por horário para unidades com alto consumo",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/aneel-aprova-tarifa-por-horario-para-unidades-com-alto-consumo",
+   "publicado": "2026-12-11T18:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Congresso promulga PEC do ajuste fiscal que libera doações de empresas a campanhas",
    "fonte": "Estadão",
@@ -2570,6 +2591,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central mantém juros em 13,75% ao ano em decisão unânime, como esperado pelo mercado",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdnh1TjVYTjl6TEdZZnhvOTFnVVVfRkhpbm9JQW81UHQ4UjMzaG4wYUdTeWJVSXNjYzJmbU1xSGZMenRidktaNUhINDdsY2tDU3JSOVFYQTJROEJEQ3ROUnNNb2ljSTRlYThaOGVXanNtYVdCaFVGUU9QZTMwTDBLUkt3?oc=5",
+   "publicado": "2026-12-11T17:08-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
@@ -2600,17 +2633,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "O que faz o gestor do fundo de ações mais antigo da XP acreditar que ainda pode superar o Ibovespa",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPcEl1WjJhOVF1YXg4MzNjRTlid3RPb255TWtxd3NJOGRMdlp2clZJZFkwMFQtbVhURVA4VkdQMEJxeXA3c1dNU0ZZUGZRSnBLV2prdlNBSUJfbG9iUEZIeThzVWxlV0VSYzllM3pjUVFkaF9CbldkMDZvWFhMRUZDOU00Y3l4UnhFV0NxR1pDanotOFA1NzBWbUhlSENXYTJHZWFXRks3QVB6TjZHWmFkME9DM0x1UUhWUk1nNktmRC1TendTVFpnY2hzRU9mZ0RHRHJ3M3ZFbmE2cjdKNW5nYlBYaW9wU2k1OC05TTVDOUtVZ0c2YkdPRWo5bw?oc=5",
-   "publicado": "2026-12-11T16:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
