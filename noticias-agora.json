@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T13:23-03:00",
+  "atualizado_em": "2026-12-11T13:25-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -155,11 +155,11 @@
     ],
     [
      "13:05",
-     165721.0
+     165881.0
     ],
     [
-     "13:08",
-     165736.0
+     "13:10",
+     165826.0
     ]
    ]
   },
@@ -376,11 +376,11 @@
     ],
     [
      "13:20",
-     5.7246
+     5.7268
     ],
     [
-     "13:23",
-     5.7207
+     "13:25",
+     5.7271
     ]
    ]
   },
@@ -848,7 +848,7 @@
      "B3SA3"
     ],
     "ibov30": null,
-    "dolar30": -0.18
+    "dolar30": -0.14
    },
    {
     "hora": "12:55",
@@ -863,7 +863,21 @@
      "B3SA3"
     ],
     "ibov30": null,
-    "dolar30": -0.18
+    "dolar30": -0.14
+   },
+   {
+    "hora": "13:23",
+    "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1545,6 +1559,18 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publicado": "2026-12-11T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1574,7 +1600,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T13:23-03:00",
+ "atualizado_em": "2026-12-11T13:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1587,6 +1613,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publicado": "2026-12-11T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
    "fonte": "InfoMoney",
@@ -1621,17 +1659,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
-   "publicado": "2026-12-11T12:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
