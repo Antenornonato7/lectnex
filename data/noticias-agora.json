@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T15:38-03:00",
+  "atualizado_em": "2026-12-11T16:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     165604.0
+     165586.0
     ],
     [
-     "15:23",
-     165609.0
+     "15:25",
+     165458.0
+    ],
+    [
+     "15:30",
+     165576.0
+    ],
+    [
+     "15:35",
+     165679.0
+    ],
+    [
+     "15:40",
+     165670.0
+    ],
+    [
+     "15:45",
+     165762.0
+    ],
+    [
+     "15:50",
+     165828.0
+    ],
+    [
+     "15:53",
+     165845.0
     ]
    ]
   },
@@ -516,7 +540,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.7429
+     5.7453
     ],
     [
-     "15:38",
+     "15:40",
+     5.7443
+    ],
+    [
+     "15:45",
      5.7458
+    ],
+    [
+     "15:50",
+     5.7468
+    ],
+    [
+     "15:55",
+     5.7444
+    ],
+    [
+     "16:00",
+     5.7419
+    ],
+    [
+     "16:05",
+     5.7449
+    ],
+    [
+     "16:08",
+     5.745
     ]
    ]
   },
@@ -1122,7 +1170,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -1149,8 +1197,8 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": null,
-    "dolar30": -0.02
+    "ibov30": 0.14,
+    "dolar30": 0.02
    }
   ]
  },
@@ -1922,17 +1970,41 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T15:38-03:00",
+ "atualizado_em": "2026-12-11T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha",
-  "InfoMoney"
+  "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
+   "publicado": "2026-12-11T15:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "OpenAI abre unidade na China em meio a planos de expansão no hardware",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/openai-abre-unidade-na-china-em-meio-a-planos-de-expansao-no-hardware.shtml",
+   "publicado": "2026-12-11T15:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Itaú adota IA para renegociar dívidas e ampliar recuperação de crédito",
    "fonte": "Estadão",
@@ -1955,6 +2027,19 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar recuam com ajuste fiscal e petróleo no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTTRIMVY1ckgwYlZ6SHRDRmtieFNMTmV3RXRqMTdxdFB6T09MaU8yMkUyOU5Tdk9yVkJxcXJ6RWU1YS1VbXYyVndBajQta29McDVqMmM3UnB3NUNBMXdIVkdDSk1vbEUxcUJvbzlobFRWd1lkTnVyQWREVWk5LUZsdnU2NFU2Y0pKSlFMVVUtUklJbGpPNXhYcmNMVTAyVndxbnR0U1l3?oc=5",
+   "publicado": "2026-12-11T15:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -2017,19 +2102,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
-   "publicado": "2026-12-11T12:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   }
  ]
 }
