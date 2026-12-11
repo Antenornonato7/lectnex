@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T11:06-03:00",
+  "atualizado_em": "2026-12-11T11:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -47,11 +47,11 @@
     ],
     [
      "10:50",
-     165819.0
+     166055.0
     ],
     [
-     "10:51",
-     165698.0
+     "10:53",
+     165998.0
     ]
    ]
   },
@@ -160,11 +160,11 @@
     ],
     [
      "11:05",
-     5.7442
+     5.7417
     ],
     [
-     "11:06",
-     5.7443
+     "11:08",
+     5.7418
     ]
    ]
   },
@@ -430,7 +430,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.18
    },
    {
     "hora": "10:43",
@@ -443,7 +443,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.18
    },
    {
     "hora": "10:47",
@@ -1054,7 +1054,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T11:06-03:00",
+ "atualizado_em": "2026-12-11T11:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1225,18 +1225,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa Futuro sobe após tombo da véspera com pacote fiscal e dados no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSGZoLTR3WjVFYm1LeHR1dWF0TmJOemFCUWhoRTl0Y05IcG5uYmdMdnJ1QUNxNDlhVnVLeUd0OTByWjNkeVZXdW0zTTNUOU9vVEl1RzAxeUFQbzVWN0gwYldITHlpSlB6N1Y3QlhINVgyejNyeWdldGM5REIxMW83UnR2N2RaRTdJVFJjYTJtZ0IyclNXaG9Wdk1HTnRRakRFSDE0RUU1X21VenhVVVdvR1Y4VExnbnfSAbwBQVVfeXFMTXF2TE01RjJ5OXNDZzh1ZFBmYTdBU09waUN3M3FBQmlDa2ItcHIzU3Z0YVVEelJjSDZtUkJEMFVJVDlEaEUyUDY3aGlJdmdGYkc0WnBNQXpQaGFiOGNsaGN5Z2xYYVh4VHpxSkVHVlVDWDlqckZJZlNULU9iS3BSbVExdnFFVENLUnhSRmtlTVJzbFhPc2xtUFY1Z3RFNXR6UW5FVE8xdHhRc1BHZ3JSVkg0bFFlclZlaUcxZ1U?oc=5",
-   "publicado": "2026-12-11T09:08-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
@@ -1260,6 +1248,19 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "Ibovespa sobe e dólar cai a R$ 5,73 com mercado de olho em inflação e tramitação do pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQVk1jUWZLZExxdFN3RHBaQnA1VEVqbzhXQndZOFVtMFJuRGlMbGZxWWNpQk10SllvaDlIN2xDVmRPbDYwSVB5UHl6b1JaMUlUWWlhRElvSDJqMm5VWW1HOHZmVmoxQi01WFNDNUh2aXE0S0JPSm1rM3dRZVE0QXoyZ1REdm9IOW03cS1raVJwLU55b3NLaFRBRkZMRjktN2VOUmJfTU1vLTBXVm01UkZlZHlXZ3ZLNFJ6VFhQWXJLSmp3dnB0UWhnYklKYlZxUHozMlBrU2hLWExXNUkwQ0duekt30gHnAUFVX3lxTE5WWnJSVlNhcWxkSTRLXzA2M1U0Uldwa0J2anNBLXN2SGNlUDN5b0pNdERKTVN3YzBDYmtNT3BlZ0JWcFNhaHpHX0lYNlB0ajBPSzY3Y2VJRnhra1o2aEFfa0ZXcURPc1JLRzVSTmprNUFoQ0NpOTVDSVFnUlVwOHQyX3NJX1ZHNEsyUWxHdDlOLW05bkJRdWlXYW1uUHJwR2J3aWN0QnJQTXlRZ3E2bDJ6Y0VwMXVvd1BaVi1sRDV0N3RRdWY0b0lIM1B5WjZSZ1h2QWFWNzJaN1BnWDRUTGJiSnRsaVhLYw?oc=5",
+   "publicado": "2026-12-11T08:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ]
 }
