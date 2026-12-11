@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T13:08-03:00",
+  "atualizado_em": "2026-12-11T13:38-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     165908.0
+     165926.0
     ],
     [
-     "12:53",
-     165972.0
+     "12:55",
+     165572.0
+    ],
+    [
+     "13:00",
+     165589.0
+    ],
+    [
+     "13:05",
+     165881.0
+    ],
+    [
+     "13:10",
+     165798.0
+    ],
+    [
+     "13:15",
+     165872.0
+    ],
+    [
+     "13:20",
+     165980.0
+    ],
+    [
+     "13:23",
+     166016.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.7346
+     5.7335
     ],
     [
-     "13:08",
-     5.7334
+     "13:10",
+     5.7321
+    ],
+    [
+     "13:15",
+     5.7281
+    ],
+    [
+     "13:20",
+     5.7268
+    ],
+    [
+     "13:25",
+     5.7262
+    ],
+    [
+     "13:30",
+     5.7245
+    ],
+    [
+     "13:35",
+     5.7256
+    ],
+    [
+     "13:38",
+     5.725
     ]
    ]
   },
@@ -808,7 +856,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.03,
+    "ibov30": -0.27,
     "dolar30": 0.02
    },
    {
@@ -823,6 +871,49 @@
     "tickers": [
      "B3SA3"
     ],
+    "ibov30": 0.25,
+    "dolar30": -0.14
+   },
+   {
+    "hora": "12:55",
+    "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": 0.25,
+    "dolar30": -0.14
+   },
+   {
+    "hora": "13:23",
+    "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:30",
+    "titulo": "Dólar sobe por pressão externa e risco fiscal; alta pode favorecer ajuste no Brasil?",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObFJsQWNrU01lbU5VbjJvQWJmSzI4WnZrSjFQQjVwNC1ER0hxYk1oc2hrNTVYU2E3Zi10UzhXbG5UY0FXWTIwMVlsUmpmcVpXNnRxbFc3cWpFRzRyWHNGeGxTS2lWWUtfVF9WVmRhS1ZacDV0Ri1CbDBIVXhERkdkMTBXYTBEcEw5d0ZldWxHSDY2RkxNY3JaYS1rUlVkUWpybzVsalV4TlBleHp4UE1oVXdfVkhWcE1FMGNKY2VB0gHDAUFVX3lxTE02WnNidEo5M0ptM3dBbGotTmd5THoyanRzb1lPcmE2MFpyNDB0ZUZ2azBZLVRVNFBjaVFZWXNFNEhwRm1UNklyWGdtenZwTTNOMEJCWnZhUU01dDBMN1pOWlhjV1dLVU41NGkyUzQ5NHZCVTRKQmdDd1YyU28tRFBwMDNhdDhxN3JUMURpREw1a2VOdVc2WXZLb21mbE05bEVNQUVXWjlxTzlQLUFDbTdIRU90RjdfYktodjNmaU1JdXhVcw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1493,6 +1584,43 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
+   "publicado": "2026-12-11T12:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publicado": "2026-12-11T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe por pressão externa e risco fiscal; alta pode favorecer ajuste no Brasil?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObFJsQWNrU01lbU5VbjJvQWJmSzI4WnZrSjFQQjVwNC1ER0hxYk1oc2hrNTVYU2E3Zi10UzhXbG5UY0FXWTIwMVlsUmpmcVpXNnRxbFc3cWpFRzRyWHNGeGxTS2lWWUtfVF9WVmRhS1ZacDV0Ri1CbDBIVXhERkdkMTBXYTBEcEw5d0ZldWxHSDY2RkxNY3JaYS1rUlVkUWpybzVsalV4TlBleHp4UE1oVXdfVkhWcE1FMGNKY2VB0gHDAUFVX3lxTE02WnNidEo5M0ptM3dBbGotTmd5THoyanRzb1lPcmE2MFpyNDB0ZUZ2azBZLVRVNFBjaVFZWXNFNEhwRm1UNklyWGdtenZwTTNOMEJCWnZhUU01dDBMN1pOWlhjV1dLVU41NGkyUzQ5NHZCVTRKQmdDd1YyU28tRFBwMDNhdDhxN3JUMURpREw1a2VOdVc2WXZLb21mbE05bEVNQUVXWjlxTzlQLUFDbTdIRU90RjdfYktodjNmaU1JdXhVcw?oc=5",
+   "publicado": "2026-12-11T13:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1522,7 +1650,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T13:08-03:00",
+ "atualizado_em": "2026-12-11T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1536,9 +1664,45 @@
  ],
  "noticias": [
   {
+   "titulo": "Dólar sobe por pressão externa e risco fiscal; alta pode favorecer ajuste no Brasil?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObFJsQWNrU01lbU5VbjJvQWJmSzI4WnZrSjFQQjVwNC1ER0hxYk1oc2hrNTVYU2E3Zi10UzhXbG5UY0FXWTIwMVlsUmpmcVpXNnRxbFc3cWpFRzRyWHNGeGxTS2lWWUtfVF9WVmRhS1ZacDV0Ri1CbDBIVXhERkdkMTBXYTBEcEw5d0ZldWxHSDY2RkxNY3JaYS1rUlVkUWpybzVsalV4TlBleHp4UE1oVXdfVkhWcE1FMGNKY2VB0gHDAUFVX3lxTE02WnNidEo5M0ptM3dBbGotTmd5THoyanRzb1lPcmE2MFpyNDB0ZUZ2azBZLVRVNFBjaVFZWXNFNEhwRm1UNklyWGdtenZwTTNOMEJCWnZhUU01dDBMN1pOWlhjV1dLVU41NGkyUzQ5NHZCVTRKQmdDd1YyU28tRFBwMDNhdDhxN3JUMURpREw1a2VOdVc2WXZLb21mbE05bEVNQUVXWjlxTzlQLUFDbTdIRU90RjdfYktodjNmaU1JdXhVcw?oc=5",
+   "publicado": "2026-12-11T13:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publicado": "2026-12-11T13:23-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança enquanto dólar cai junto do exterior; petróleo bate mínima",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTTRIMVY1ckgwYlZ6SHRDRmtieFNMTmV3RXRqMTdxdFB6T09MaU8yMkUyOU5Tdk9yVkJxcXJ6RWU1YS1VbXYyVndBajQta29McDVqMmM3UnB3NUNBMXdIVkdDSk1vbEUxcUJvbzlobFRWd1lkTnVyQWREVWk5LUZsdnU2NFU2Y0pKSlFMVVUtUklJbGpPNXhYcmNMVTAyVndxbnR0U1l3?oc=5",
+   "publicado": "2026-12-11T12:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU930gG-AUFVX3lxTFBwRzFWaUpBTFM1WXpVdzdBNXM4Q1lPV3VINzRWREU2bFlwbUN3cjBIOE1CTjNFcG1TMWFlTms2TVdfZkVNcFAzRlkxNU9IaEVUQXpCR1dzSTRJVV85bUtEZklLR2lKSUZ4ZXY2TGttV1hKbUh1NFRqWVhsNVVuMy1PWUhyWnpvNjA4OHItQkpVZHZQNDJkcGE5TUxxbXltUmNMWUE4c2UxY2lrTElEdmlxa29tcGlIUU9Gb0t4RVE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU93?oc=5",
    "publicado": "2026-12-11T12:55-03:00",
    "impacto": "medio",
    "ativos": [
@@ -1573,7 +1737,7 @@
    "tickers": []
   },
   {
-   "titulo": "Câmara aprova em 1º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
+   "titulo": "Câmara aprova em 2º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
    "publicado": "2026-12-11T12:20-03:00",
@@ -1641,18 +1805,6 @@
    "tickers": []
   },
   {
-   "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
-   "publicado": "2026-12-11T11:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
@@ -1661,29 +1813,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
-   "publicado": "2026-12-11T10:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação oficial fica em 0,36% em novembro, puxada por alimentos",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inflacao-oficial-fica-em-036-em-novembro-puxada-por-alimentos",
-   "publicado": "2026-12-11T10:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
