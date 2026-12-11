@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T15:23-03:00",
+  "atualizado_em": "2026-12-11T15:25-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -251,11 +251,11 @@
     ],
     [
      "15:05",
-     165429.0
+     165485.0
     ],
     [
-     "15:08",
-     165470.0
+     "15:10",
+     165452.0
     ]
    ]
   },
@@ -568,11 +568,11 @@
     ],
     [
      "15:20",
-     5.7448
+     5.7442
     ],
     [
-     "15:23",
-     5.7453
+     "15:25",
+     5.7478
     ]
    ]
   },
@@ -1112,6 +1112,21 @@
     "tickers": [],
     "ibov30": -0.19,
     "dolar30": 0.11
+   },
+   {
+    "hora": "15:10",
+    "titulo": "Itaú adota IA para renegociar dívidas e ampliar recuperação de crédito",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/itau-adota-ia-para-renegociar-dividas-e-ampliar-recuperacao-de-credito/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1841,6 +1856,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Itaú adota IA para renegociar dívidas e ampliar recuperação de crédito",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/itau-adota-ia-para-renegociar-dividas-e-ampliar-recuperacao-de-credito/",
+   "publicado": "2026-12-11T15:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
   }
  ],
  "enviadas": [
@@ -1870,7 +1898,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T15:23-03:00",
+ "atualizado_em": "2026-12-11T15:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1882,6 +1910,19 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Itaú adota IA para renegociar dívidas e ampliar recuperação de crédito",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/itau-adota-ia-para-renegociar-dividas-e-ampliar-recuperacao-de-credito/",
+   "publicado": "2026-12-11T15:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
   {
    "titulo": "Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine",
    "fonte": "CNBC",
