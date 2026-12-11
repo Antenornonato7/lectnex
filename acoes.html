@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-acoes.jpg">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Ações B3: Cotação, Fundos Donos e Opções | Lectnex", "url": "https://lectnex.com.br/acoes.html", "description": "Cotação e gráfico de ações da B3, quais fundos são donos de cada ação (dados abertos da CVM), laboratório de opções com gregas e fluxo do investidor estrangeiro.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261206b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261210b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -668,12 +668,13 @@
         (function () {
             const box = document.getElementById('mp-box'); if (!box) return;
             let data = null;
-            // escala de cor divergente (vermelho ← cinza → verde), saturando em ±3%
+            // escala de cor divergente (vinho ← cinza → verde), saturando em ±3%
             const color = p => {
                 if (p == null) return '#475569';
                 const t = Math.max(-1, Math.min(1, p / 3)), a = Math.abs(t);
                 const mix = (c1, c2) => c1.map((v, i) => Math.round(v + (c2[i] - v) * a));
-                const base = [51, 65, 85], [r, g, b] = mix(base, t >= 0 ? [5, 150, 105] : [225, 29, 72]);
+                // tons institucionais (menos neon): verde-floresta e vinho, partindo de um cinza-azulado neutro
+                const base = [44, 56, 74], [r, g, b] = mix(base, t >= 0 ? [22, 122, 82] : [168, 40, 56]);
                 return `rgb(${r},${g},${b})`;
             };
             // treemap "squarified" (Bruls et al.): itens [{v}] dentro do retângulo {x,y,w,h}

@@ -5,6 +5,7 @@ set -e
 D="$1"; [ -n "$D" ] || { echo "uso: $0 <pasta>"; exit 1; }
 rm -rf "$D"; mkdir -p "$D/data/dias" "$D/data/fundamentos" "$D/icons"
 cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp pro/icons/* "$D/icons/"
+mkdir -p "$D/img"; cp pro/img/* "$D/img/" 2>/dev/null || true
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"
