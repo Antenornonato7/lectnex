@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:48-03:00",
+  "atualizado_em": "2026-12-11T12:50-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -127,11 +127,11 @@
     ],
     [
      "12:30",
-     166246.0
+     166129.0
     ],
     [
-     "12:33",
-     166123.0
+     "12:35",
+     166160.0
     ]
    ]
   },
@@ -320,11 +320,11 @@
     ],
     [
      "12:45",
-     5.7327
+     5.7367
     ],
     [
-     "12:48",
-     5.7343
+     "12:50",
+     5.7388
     ]
    ]
   },
@@ -764,7 +764,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": 0.03
    }
   ]
  },
@@ -1438,7 +1438,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:48-03:00",
+ "atualizado_em": "2026-12-11T12:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1455,7 +1455,7 @@
    "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T12:47-03:00",
+   "publicado": "2026-12-11T12:49-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1544,6 +1544,18 @@
    "tickers": []
   },
   {
+   "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
+   "publicado": "2026-12-11T11:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
@@ -1561,17 +1573,6 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
    "publicado": "2026-12-11T10:52-03:00",
    "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA estoura teto da meta e coloca BC em dilema entre juros altos e PIB fraco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQblpJUDhxWGFLTURwcl9nZi1XTXFCd3RtOE9YSHNpenJZVjB1SnhTR2ltOEdGSkNkN0J3a2lMM3VBOC1aN00zOWxFUmNRcDhfZzBIVHZmcGZlc2RHdGhsc3BWWldILW5mZm5vM2JORFRGVjdLWXRNc2V5dXZfYmk2Ni10d3lubDhobFhyVTFUQ1FvUTlzYkJBeEtOemtrYVR40gGmAUFVX3lxTE9pWFZIcVpXRFJKZHZlcnRWQXplQTdpa2ZROHNfSl9PSWlNWUNYTTZaVGpjMnBLclpmRDlPN3k4VG9HQkljVG4zeGMxaTk2TEtwOXJYZFF1MWdHY3V6Z2RLVUZQMTdaV3pJMi1xczliY3U2cFhNOVY3bkdNaVlXY3FZVVFrV29fU0lMN0U3OGNOSlZjaDY5UHU5WDdRR3lRR0Z1UWJKNlE?oc=5",
-   "publicado": "2026-12-11T10:49-03:00",
-   "impacto": "alto",
    "ativos": [
     "DI"
    ],
