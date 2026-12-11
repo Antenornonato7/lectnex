@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T14:19-03:00",
+  "atualizado_em": "2026-12-11T14:20-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -199,11 +199,11 @@
     ],
     [
      "14:00",
-     165636.0
+     165642.0
     ],
     [
-     "14:04",
-     165642.0
+     "14:05",
+     165696.0
     ]
    ]
   },
@@ -452,7 +452,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -464,11 +464,11 @@
     ],
     [
      "14:15",
-     5.7297
+     5.7282
     ],
     [
-     "14:19",
-     5.7307
+     "14:20",
+     5.7316
     ]
    ]
   },
@@ -994,7 +994,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -1766,7 +1766,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T14:19-03:00",
+ "atualizado_em": "2026-12-11T14:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1780,6 +1780,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
+   "publicado": "2026-12-11T14:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Veja como cada deputado votou na PEC do ajuste fiscal",
    "fonte": "Folha",
@@ -1866,18 +1878,6 @@
    "tickers": [
     "B3SA3"
    ]
-  },
-  {
-   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T12:49-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
