@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T14:08-03:00",
+  "atualizado_em": "2026-12-11T14:38-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     165729.0
+     165709.0
     ],
     [
-     "13:53",
-     165691.0
+     "13:55",
+     165676.0
+    ],
+    [
+     "14:00",
+     165642.0
+    ],
+    [
+     "14:05",
+     165681.0
+    ],
+    [
+     "14:10",
+     165738.0
+    ],
+    [
+     "14:15",
+     165311.0
+    ],
+    [
+     "14:20",
+     165200.0
+    ],
+    [
+     "14:23",
+     165251.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.7293
+     5.7291
     ],
     [
-     "14:08",
-     5.7302
+     "14:10",
+     5.7306
+    ],
+    [
+     "14:15",
+     5.7282
+    ],
+    [
+     "14:20",
+     5.7315
+    ],
+    [
+     "14:25",
+     5.7352
+    ],
+    [
+     "14:30",
+     5.7377
+    ],
+    [
+     "14:35",
+     5.7348
+    ],
+    [
+     "14:38",
+     5.7335
     ]
    ]
   },
@@ -948,7 +996,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.17,
+    "ibov30": -0.18,
     "dolar30": 0.02
    },
    {
@@ -962,7 +1010,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.18,
     "dolar30": 0.1
    },
    {
@@ -977,8 +1025,21 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": -0.2,
     "dolar30": 0.04
+   },
+   {
+    "hora": "14:11",
+    "titulo": "Veja como cada deputado votou na PEC do ajuste fiscal",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-como-cada-deputado-votou-na-pec-do-ajuste-fiscal.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.05
    }
   ]
  },
@@ -1697,6 +1758,17 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Veja como cada deputado votou na PEC do ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-como-cada-deputado-votou-na-pec-do-ajuste-fiscal.shtml",
+   "publicado": "2026-12-11T14:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1726,7 +1798,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T14:08-03:00",
+ "atualizado_em": "2026-12-11T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1740,6 +1812,29 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
+   "publicado": "2026-12-11T14:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Veja como cada deputado votou na PEC do ajuste fiscal",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-como-cada-deputado-votou-na-pec-do-ajuste-fiscal.shtml",
+   "publicado": "2026-12-11T14:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa tenta virar após tombo de 1,5%, mas Petrobras segura alta; dólar cai",
    "fonte": "Exame",
@@ -1817,18 +1912,6 @@
    ]
   },
   {
-   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T12:49-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWTBQWE5SMzQ4MnpZclRoclU1Mlp5RU8wT1g5UVFqZVpxTFZIazVBd3ZLNkZ0R09YS1BpTHdnR3NmT0RNTVBVaUpDR2tCTUMxT0x5NElpamh0eno4angzNExnU1duQUxacDA3RFdpOExZLXRPQ2E5ems1UkpwY3VtN3pxc3BFbFlDZW9PU3p0NlEzSUJJQUJkNVJmcXNoeDMwTmFBRWN2NjFQU2w4V0VISQ?oc=5",
@@ -1841,18 +1924,7 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
-   "publicado": "2026-12-11T12:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Câmara aprova em 2º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
+   "titulo": "Câmara conclui votação da PEC do ajuste fiscal e libera doações de empresas a campanhas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
    "publicado": "2026-12-11T12:20-03:00",
@@ -1896,17 +1968,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
-   "publicado": "2026-12-11T11:33-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
