@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:53-03:00",
+  "atualizado_em": "2026-12-11T12:55-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -131,11 +131,11 @@
     ],
     [
      "12:35",
-     166111.0
+     165898.0
     ],
     [
-     "12:38",
-     166111.0
+     "12:40",
+     165918.0
     ]
    ]
   },
@@ -328,11 +328,11 @@
     ],
     [
      "12:50",
-     5.7361
+     5.7322
     ],
     [
-     "12:53",
-     5.7346
+     "12:55",
+     5.7339
     ]
    ]
   },
@@ -773,6 +773,19 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": 0.03
+   },
+   {
+    "hora": "12:27",
+    "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.0
    }
   ]
  },
@@ -1417,6 +1430,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+   "publicado": "2026-12-11T12:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1446,7 +1470,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:53-03:00",
+ "atualizado_em": "2026-12-11T12:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1480,6 +1504,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+   "publicado": "2026-12-11T12:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1619,18 +1654,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
-   "publicado": "2026-12-11T09:55-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
