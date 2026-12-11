@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T17:38-03:00",
+  "atualizado_em": "2026-12-11T17:40-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165271.0
+     165103.0
     ]
    ]
   },
@@ -592,7 +592,7 @@
     ],
     [
      "14:00",
-     5.7262
+     5.727
     ],
     [
      "14:05",
@@ -764,11 +764,11 @@
     ],
     [
      "17:35",
-     5.7539
+     5.7554
     ],
     [
-     "17:38",
-     5.7544
+     "17:40",
+     5.755
     ]
    ]
   },
@@ -1294,7 +1294,7 @@
      "PETR4"
     ],
     "ibov30": -0.2,
-    "dolar30": 0.03
+    "dolar30": 0.04
    },
    {
     "hora": "14:11",
@@ -2296,7 +2296,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T17:38-03:00",
+ "atualizado_em": "2026-12-11T17:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2451,6 +2451,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa cai e dólar fecha em R$ 5,72 diante de cautela do mercado com o pacote fiscal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGU3by1uWnlNMWZlb0s0dFpmRTVFWUJPRTJuOVpzUkI5TTc5LXBGUXhOYVlIaUY0MDFPRlQ5NVlibklPMjNWenVRbTRFMWU0WW5UUGQwVFFRcEE0WUdPQnRnd0hHV1FsRUxLVGctV1BhYmZjYmlYMFp5QVBZamE3cHhHS0ZCc1dkanJHeWpCaWZPN1pYUDFCUUN3N2t4N2pJZ0ZXLTdfdXAwb0Y0LTQxOHF6UWRNak55US1vN05oMXc4Z0U0WlhYdDl3cGd0SS12cWE5NEh1UE5UbFQtQktqS1kyRE9iVmJUOXc?oc=5",
+   "publicado": "2026-12-11T15:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "OpenAI abre unidade na China em meio a planos de expansão no hardware",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/openai-abre-unidade-na-china-em-meio-a-planos-de-expansao-no-hardware.shtml",
@@ -2474,18 +2487,6 @@
    "tickers": [
     "ITUB4"
    ]
-  },
-  {
-   "titulo": "Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html",
-   "publicado": "2026-12-11T15:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ibovespa volta a subir, mas tem ganhos limitados por tombo da Petrobras",
