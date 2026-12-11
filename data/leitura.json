@@ -1,162 +1,117 @@
 {
   "tipo": "pregao",
-  "data": "2026-12-10",
-  "gerado_em": "2026-12-10T07:50:00-03:00",
-  "titulo": "CPI dos EUA às 10h30 após Fed e Copom; Senado vota PEC fiscal",
+  "data": "2026-12-11",
+  "gerado_em": "2026-12-11T08:15:00-03:00",
+  "titulo": "IPCA às 9h e PEC na Câmara após tombo global; Brent cai 6%",
   "resumo": [
-    "O Ibovespa subiu 0,23%, a 168.112,33 pontos, na primeira alta de dezembro, e o dólar à vista caiu 0,70%, a R$ 5,6843, segundo a Agência Brasil; depois do fechamento, o Copom manteve a Selic em 13,75% por unanimidade, sem sinalizar data para cortes.",
-    "O Fed subiu os juros em 0,25 p.p., para 4,00%–4,25% (12 a 0), e as projeções indicam pelo menos mais duas altas em 2027; juro americano subindo com a Selic parada estreita o diferencial e pesa no WDO e no DI.",
-    "O CPI de novembro sai às 10h30, com consenso de −0,1% no mês (núcleo +0,3%). Nas últimas divulgações, a reação em 30 minutos variou: em 10/11 (acima do consenso) WIN −0,26% e WDO +0,18%; em 14/7 (abaixo) WIN +0,65% e WDO −1,17%.",
-    "No fiscal, a Câmara concluiu o PL 6155 (CSLL dos bancos de 20% para 25% e CIDE de 5% sobre big techs) por 361 a 122, e o Senado retoma às 10h a votação da PEC do ajuste fiscal; a conclusão das duas frentes mexe no prêmio do DI e do câmbio.",
-    "Lá fora o humor piorou: S&P 500 futuro −0,66%, Nasdaq futuro −1,05%, EWZ −0,83% e VIX +4%, depois que a Nscale pausou um data center de US$ 45 bi da Anthropic por falta de financiamento, reacendendo a dúvida sobre o crédito para IA."
+    "O Ibovespa caiu 1,51% ontem, a 165.566,43 pontos, e o dólar à vista subiu 1,68%, a R$ 5,78, maior cotação desde 25 de novembro, com o Fed indicando juros altos por mais tempo e a desidratação do ajuste fiscal no Senado.",
+    "O IPCA de novembro sai às 9h, com previsão de +0,37% no mês (o Itaú projeta 0,34% e 4,8% em 12 meses, ante 4,63%); junto sai o IBC-Br de outubro. Nas três últimas divulgações a reação em 30 minutos variou: em 12/11 (abaixo do consenso) WIN −0,65% e WDO +0,22%; em 9/10 (acima) WIN +0,47% e WDO +0,10%.",
+    "Na Câmara, a PEC do ajuste fiscal, aprovada pelo Senado por 66 a 8, passou em primeiro turno por 356 a 116 e deve ter destaques e segundo turno votados hoje; a conclusão mexe no prêmio do DI e do câmbio.",
+    "O pânico com IA e juros americanos atravessou a noite: depois de S&P 500 −2,9% e Nasdaq −3% ontem, Kospi e Taiex caíram 5,3%, Nikkei 3,8% e o Stoxx 600 recua perto de 2%; os futuros de NY estão estáveis (S&P −0,12%).",
+    "O Brent cai 6,49% com a saída de prêmio de risco do Irã, o que pesa em Petrobras e PRIO no WIN, enquanto o DXY recua 0,59% e alivia o dólar global."
   ],
   "pontos": [
     {
-      "titulo": "CPI dos EUA às 10h30; consenso de −0,1%",
-      "texto": "Primeiro dado depois da alta do Fed; surpresa mexe nos Treasuries, no dólar global e no WDO."
+      "titulo": "IPCA de novembro às 9h; previsão de 0,37%",
+      "texto": "Primeiro dado de inflação após o Copom manter a Selic; surpresa mexe nos vértices curtos do DI e no WDO."
     },
     {
-      "titulo": "Senado retoma PEC do ajuste fiscal às 10h",
-      "texto": "Conclusão do pacote (PEC e PL 6155) pesa no prêmio fiscal do DI e no câmbio ao longo do pregão."
+      "titulo": "Câmara conclui PEC do ajuste fiscal hoje",
+      "texto": "Destaques e 2º turno de um pacote já desidratado; o desfecho pesa no prêmio do DI e no câmbio."
     },
     {
-      "titulo": "Nscale pausa obra e derruba futuros de tech",
-      "texto": "Nasdaq futuro cai mais de 1% e EWZ recua; aversão a risco lá fora pesa na abertura do WIN."
+      "titulo": "Brent despenca e Ásia cai até 5%",
+      "texto": "Petróleo em queda pesa em Petrobras no WIN; aversão a risco global contrasta com o DXY mais fraco."
     }
   ],
   "termometro": {
     "win": {
       "leitura": "bearish",
-      "motivo": "Em linha com o sinal quantitativo: S&P futuro −0,66%, Nasdaq futuro −1,05% e EWZ −0,83% antes da abertura; o avanço do fiscal ajuda, mas o CPI às 10h30 pode inverter o dia."
+      "motivo": "Em linha com o sinal quantitativo: Brent −6,49% pesa em Petrobras e PRIO, Europa cai perto de 2% e EWZ −0,13%; o DXY −0,59% ajuda, e IPCA às 9h e PEC na Câmara podem mudar o rumo."
     },
     "wdo": {
-      "leitura": "bullish",
-      "motivo": "Em linha com o sinal quantitativo: DXY +0,11%, EWZ −0,83% e VIX +4% com o Fed sinalizando mais altas; o principal risco à leitura é um CPI fraco às 10h30, que derrubou o WDO 1,17% em julho."
+      "leitura": "bearish",
+      "motivo": "Em linha com o sinal quantitativo: DXY −0,59% depois da alta de 1,68% do dólar ontem; o risco à leitura é a aversão global (Ásia e Europa em queda) e o petróleo em queda, que costumam pesar no real."
     }
   },
   "destaques": [
     {
       "hora": "9h",
-      "evento": "Volume de serviços — PMS de outubro (IBGE)",
-      "por_que": "Consenso de estabilidade no mês; serviços fortes pressionam a inflação de serviços e os vértices curtos do DI."
+      "evento": "IPCA de novembro (IBGE)",
+      "por_que": "Previsão de +0,37% no mês; surpresa mexe direto nos vértices curtos do DI e no WDO."
     },
     {
-      "hora": "10h",
-      "evento": "Senado retoma votação da PEC do ajuste fiscal (texto-base e dois destaques)",
-      "por_que": "Limita o crescimento real das despesas e corta emendas; a aprovação mexe no prêmio fiscal do DI e do câmbio."
+      "hora": "9h",
+      "evento": "IBC-Br de outubro (BC)",
+      "por_que": "Prévia do PIB; atividade mais fraca tende a aliviar o DI, que já pesa a Selic em 13,75% por mais tempo."
     },
     {
-      "hora": "10h30",
-      "evento": "CPI de novembro e pedidos de seguro-desemprego (EUA)",
-      "por_que": "Consenso de −0,1% no mês (núcleo +0,3%); define o rumo dos Treasuries e do dólar global logo depois da alta do Fed."
+      "hora": "dia",
+      "evento": "Câmara vota destaques e 2º turno da PEC do ajuste fiscal",
+      "por_que": "Precisa de 308 votos; concluir o pacote tende a aliviar o prêmio fiscal, e novos recuos no texto o elevam."
+    },
+    {
+      "hora": "16h",
+      "evento": "Falas de Waller e Cook (Fed); Goolsbee às 11h40",
+      "por_que": "Primeiras falas após a alta de juros; tom duro sustenta o dólar global e pesa no WIN."
     }
   ],
   "exterior": [
-    {
-      "ativo": "S&P 500 fut.",
-      "variacao": "−0,66%"
-    },
-    {
-      "ativo": "Nasdaq fut.",
-      "variacao": "−1,05%"
-    },
-    {
-      "ativo": "EWZ (pré-mercado)",
-      "variacao": "−0,83%"
-    },
-    {
-      "ativo": "DXY",
-      "variacao": "+0,11%"
-    },
-    {
-      "ativo": "Brent",
-      "variacao": "+0,76%"
-    },
-    {
-      "ativo": "VIX",
-      "variacao": "+4,00%"
-    }
+    { "ativo": "S&P 500 fut.", "variacao": "−0,12%" },
+    { "ativo": "Nasdaq fut.", "variacao": "−0,06%" },
+    { "ativo": "DXY", "variacao": "−0,59%" },
+    { "ativo": "Brent", "variacao": "−6,49%" },
+    { "ativo": "Stoxx 600", "variacao": "−1,98%" },
+    { "ativo": "Nikkei (fech.)", "variacao": "−3,76%" }
   ],
   "noticias": [
     {
-      "titulo": "Câmara conclui PL do ajuste fiscal, que eleva CSLL de bancos e taxa big techs; texto vai ao Senado",
+      "titulo": "Câmara aprova PEC do ajuste fiscal em 1º turno por 356 a 116; 2º turno fica para hoje",
       "fonte": "CNN Brasil",
-      "hora": "22h23 (qua)",
-      "url": "https://www.cnnbrasil.com.br/politica/camara-aprova-projeto-de-lei-do-ajuste-fiscal/",
-      "por_que": "Texto-base aprovado por 361 a 122: CSLL dos bancos de 20% para 25% (maior peso do WIN) e CIDE de 5% sobre big techs, mas o relator retirou a tributação da renda rural e o parecer não atualiza a estimativa de arrecadação. O avanço tende a aliviar o prêmio fiscal.",
-      "impacto": {
-        "wdo": "baixa",
-        "di": "baixa"
-      }
+      "hora": "23h46 (qui)",
+      "url": "https://www.cnnbrasil.com.br/politica/como-votaram-os-deputados-na-analise-do-texto-base-da-pec-do-ajuste-fiscal/",
+      "por_que": "O texto já passou no Senado por 66 a 8 e precisa de 308 votos em cada turno; faltam os destaques, que podem mudar trechos. Concluir o pacote tende a reduzir o prêmio fiscal, mas o mercado já reagiu mal à desidratação.",
+      "impacto": { "wdo": "baixa", "di": "baixa" }
     },
     {
-      "titulo": "Copom mantém Selic em 13,75% por unanimidade e não dá sinais sobre próximos passos",
-      "fonte": "CNN Brasil",
-      "hora": "18h54 (qua)",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/copom-9-12-2026/",
-      "por_que": "O comunicado cita desaceleração da atividade e do emprego, mas expectativas ainda longe da meta, e repete que vai \"manter a restrição adequada\". Sem pista de corte, a reação fica concentrada nos vértices curtos do DI na abertura de hoje.",
-      "impacto": {
-        "di": "neutro"
-      }
+      "titulo": "S&P 500 cai 2,9% e Dow perde 1.586 pontos com inflação alta e dúvidas sobre IA",
+      "fonte": "AP (via Spectrum News)",
+      "hora": "18h29 (qui)",
+      "url": "https://spectrumlocalnews.com/us/snplus/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high",
+      "por_que": "CPI de 3,7% em 12 meses e Fed projetando mais duas altas em 2027 levaram o Treasury de 10 anos a 4,92%; Nvidia caiu 5,5%. Juro americano alto reduz o apetite por emergentes.",
+      "impacto": { "win": "baixa", "wdo": "alta", "di": "alta" }
     },
     {
-      "titulo": "Fed sobe juros para 4,00%–4,25% e projeta pelo menos mais duas altas em 2027",
-      "fonte": "Yahoo Finance",
-      "hora": "16h01 (qua)",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html",
-      "por_que": "Decisão por 12 a 0; Warsh disse que o comitê \"will deliver price stability\". Juro americano mais alto com a Selic parada reduz o diferencial de juros e tende a favorecer o dólar contra o real.",
-      "impacto": {
-        "wdo": "alta",
-        "di": "alta"
-      }
+      "titulo": "Bolsas da Ásia desabam: Kospi e Taiex caem 5,3% e Nikkei recua 3,8%",
+      "fonte": "Euronews (com AP)",
+      "hora": "04h20",
+      "url": "https://pt.euronews.com/2026/12/11/mercados-castigam-tecnologicas-num-clima-de-incerteza-sobre-o-futuro-da-ia",
+      "por_que": "Segundo o Mizuho, citado pela reportagem, a mistura de aperto financeiro e dúvida sobre o financiamento da IA derrubou as tecnológicas. A aversão a risco global tende a pesar no WIN na abertura.",
+      "impacto": { "win": "baixa", "wdo": "alta" }
     },
     {
-      "titulo": "Nscale pausa data center de US$ 45 bi para a Anthropic e derruba futuros de Nasdaq",
-      "fonte": "Investing.com / Bloomberg",
-      "hora": "madrugada",
-      "url": "https://www.investing.com/news/stock-market-news/neocloud-stocks-fall-afterhours-as-nscale-delays-45-bln-anthropic-project-5078184",
-      "por_que": "A empresa citou um aperto no financiamento; CoreWeave e Nebius caíram e, segundo a Bloomberg, o Nasdaq futuro recua 1,3%. Aversão a risco lá fora tende a pesar no WIN e a favorecer o dólar na abertura.",
-      "impacto": {
-        "win": "baixa",
-        "wdo": "alta"
-      }
+      "titulo": "Petróleo cai mais de 4% com recuo do prêmio de risco ligado ao Irã",
+      "fonte": "SpaceMoney",
+      "hora": "06h21",
+      "url": "https://www.spacemoney.com.br/economia/exterior/futuros-nova-york-caem-ia-fed-petroleo-recua",
+      "por_que": "Segundo a reportagem, a votação na Câmara dos EUA para limitar o envolvimento na guerra com o Irã e a saída de Netanyahu do cargo de premiê tiraram prêmio geopolítico; minério em Dalian caiu 1,86%. Pesa em Petrobras, PRIO e Vale, que têm grande peso no WIN.",
+      "impacto": { "win": "baixa", "di": "baixa" }
     },
     {
-      "titulo": "Senado retoma às 10h votação da PEC do ajuste fiscal após impasse sobre o Fundeb",
-      "fonte": "Agência Senado",
-      "hora": "01h37",
-      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/votacao-da-pec-do-ajuste-fiscal-deve-ser-retomada-as-10h-desta-quinta-feira",
-      "por_que": "A PEC limita o crescimento real das despesas a menos de 1,8% ao ano quando a dívida crescer e proíbe novas vinculações até 2030; o governo estima R$ 78 bi por ano de economia. A sessão foi suspensa de madrugada, e um novo atraso reabriria o prêmio fiscal.",
-      "impacto": {
-        "di": "baixa",
-        "wdo": "baixa"
-      }
+      "titulo": "Bolsas da Europa caem perto de 2% com temor de juros nos EUA; BCE deve subir juros dia 17",
+      "fonte": "Agência Estado (via O Povo)",
+      "hora": "07h22",
+      "url": "https://www.opovo.com.br/noticias/economia/2026/12/11/bolsas-da-europa-recuam-com-temor-de-juros-nos-eua-e-duvidas-sobre-ia.html",
+      "por_que": "Stoxx 600 −1,98% com bancos −3,6% e petróleo e gás −4,4%; o índice caminha para perda semanal acima de 3%. Juros subindo nos EUA e na Europa reforçam o ambiente de cautela para emergentes.",
+      "impacto": { "win": "baixa" }
     }
   ],
   "fontes": [
-    {
-      "titulo": "Agência Brasil (via Aciara) — Dólar recua 0,70% e fecha a R$ 5,6843 em dia de reunião do Copom",
-      "url": "https://aciara.com.br/dolar-recua-fecha-em-dia-de-reuniao-do-copom/"
-    },
-    {
-      "titulo": "CNN Brasil — BC mantém juros em 13,75%, com mercado à espera de ajustes fiscais",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/copom-9-12-2026/"
-    },
-    {
-      "titulo": "CNN Brasil — Câmara aprova projeto do ajuste com taxação de big techs e alívio ao agro",
-      "url": "https://www.cnnbrasil.com.br/politica/camara-aprova-projeto-de-lei-do-ajuste-fiscal/"
-    },
-    {
-      "titulo": "Agência Senado — Votação da PEC do ajuste fiscal deve ser retomada às 10h desta quinta-feira",
-      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/votacao-da-pec-do-ajuste-fiscal-deve-ser-retomada-as-10h-desta-quinta-feira"
-    },
-    {
-      "titulo": "Bloomberg (via Swissinfo) — Stocks Fall as Nscale Highlights AI Funding Strain: Markets Wrap",
-      "url": "https://www.swissinfo.ch/eng/stocks-fall-as-nscale-highlights-ai-funding-strain:-markets-wrap/92516573"
-    },
-    {
-      "titulo": "Benzinga — Dow Jones, S&P 500 futures fall ahead of CPI report",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
-    }
+    { "titulo": "Investidor Institucional — Ibovespa cai 1,51% com Fed e fiscal e dólar fecha em R$ 5,78", "url": "https://investidorinstitucional.com.br/investidores/fundos-de-pensao/ibovespa-cai-151-com-fed-e-fiscal-e-dolar-fecha-em-r-578" },
+    { "titulo": "InfoMoney — IPCA, IBC-Br e votação do ajuste fiscal em segundo turno são destaques desta sexta", "url": "https://www.infomoney.com.br/mercados/ipca-ibc-br-ajuste-fiscal-segundo-turno-111220026/" },
+    { "titulo": "SBT News — Câmara deve concluir votação da PEC do ajuste fiscal nesta sexta-feira (11)", "url": "https://sbtnews.sbt.com.br/noticia/politica/camara-deve-concluir-votacao-da-pec-do-ajuste-fiscal-nesta-sexta-feira-11" },
+    { "titulo": "Exame — Ibovespa hoje acompanha IPCA, prévia do PIB e discursos do Fed", "url": "https://exame.com/invest/mercados/ibovespa-hoje-11-12-2026/" },
+    { "titulo": "AP (via Spectrum News) — The S&P 500 sinks 2.9% as inflation stays high", "url": "https://spectrumlocalnews.com/us/snplus/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high" },
+    { "titulo": "Euronews — Mercados castigam tecnológicas num clima de incerteza sobre o futuro da IA", "url": "https://pt.euronews.com/2026/12/11/mercados-castigam-tecnologicas-num-clima-de-incerteza-sobre-o-futuro-da-ia" }
   ]
 }
