@@ -370,6 +370,8 @@
 
     /* ------------------------------------------------------------ RENDER */
     let current = null;
+    // capas ilustradas (geradas com IA no estilo da marca; ficam em assets/academia/<id>-640|1200.webp)
+    const capa = (id, alt, cls, eager) => `<img src="assets/academia/${id}-640.webp" srcset="assets/academia/${id}-640.webp 640w, assets/academia/${id}-1200.webp 1200w" sizes="(min-width: 1024px) 800px, 100vw" width="1200" height="675" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="${cls}" onerror="this.remove()">`;
     const trailOf = id => TRAILS.find(t => t.id === id);
     const lessonsOf = tid => LESSONS.filter(l => l.trail === tid);
     const doneCount = tid => (tid ? lessonsOf(tid) : LESSONS).filter(l => state.done[l.id]).length;
@@ -414,6 +416,7 @@
         $('ac-trails').innerHTML = TRAILS.map((t, i) => {
             const ls = lessonsOf(t.id), k = doneCount(t.id), mins = ls.reduce((a, l) => a + l.min, 0), on = current && current.trail === t.id;
             return `<button type="button" data-trail="${t.id}" class="group text-left term-panel p-5 border-t-4 transition-all hover:-translate-y-0.5 ${on ? 'ring-2 ring-offset-2 ring-offset-[#F4F6F9] dark:ring-offset-lect-bgDark' : ''}" style="border-top-color:${t.color};${on ? '--tw-ring-color:' + t.color : ''}">
+                <div class="-mx-5 -mt-5 mb-4 overflow-hidden bg-lect-navy">${capa('t' + t.id, 'Ilustração da trilha ' + t.title, 'w-full aspect-[16/8] object-cover object-[70%_50%] transition-transform duration-500 group-hover:scale-[1.03]')}</div>
                 <div class="flex items-start justify-between"><span class="w-11 h-11 grid place-items-center" style="background:${t.color}1A"><i class="ph-duotone ${t.icon} text-2xl" style="color:${t.color}"></i></span><span class="font-mono text-[10px] font-bold text-slate-400">TRILHA ${String(i + 1).padStart(2, '0')}</span></div>
                 <strong class="block font-display text-lg mt-3">${t.title}</strong>
                 <span class="block text-xs text-slate-500 mt-1 min-h-[32px]">${t.desc}</span>
@@ -444,6 +447,7 @@
         const l = current, t = trailOf(l.trail), ls = lessonsOf(t.id), idx = ls.indexOf(l), w = WIDGETS[l.widget], ok = state.done[l.id];
         const gi = LESSONS.indexOf(l), prev = LESSONS[gi - 1], next = LESSONS[gi + 1];
         $('ac-lesson').innerHTML = `
+            <div class="relative overflow-hidden bg-lect-navy">${capa(l.id, 'Ilustração da lição ' + l.title, 'w-full aspect-[16/7] sm:aspect-[16/5] object-cover object-[75%_50%]', true)}<div class="absolute inset-0 bg-gradient-to-r from-lect-navy/70 via-transparent to-transparent pointer-events-none"></div></div>
             <div class="p-6 border-b border-slate-200 dark:border-lect-borderDark">
                 <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold"><span class="px-2 py-0.5 text-white" style="background:${t.color}">${t.title.toUpperCase()}</span><span class="text-slate-400">LIÇÃO ${idx + 1} DE ${ls.length} · ${l.min} MIN</span>${ok ? `<span class="text-emerald-600"><i class="ph-bold ph-check-circle"></i> CONCLUÍDA</span>` : ''}</div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">${l.title}</h2>
