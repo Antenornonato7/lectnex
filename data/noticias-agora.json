@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:38-03:00",
+  "atualizado_em": "2026-12-11T13:08-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     166021.0
+     165964.0
     ],
     [
-     "12:23",
-     166047.0
+     "12:25",
+     166017.0
+    ],
+    [
+     "12:30",
+     166129.0
+    ],
+    [
+     "12:35",
+     165898.0
+    ],
+    [
+     "12:40",
+     165903.0
+    ],
+    [
+     "12:45",
+     165865.0
+    ],
+    [
+     "12:50",
+     165908.0
+    ],
+    [
+     "12:53",
+     165972.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.7327
+     5.7322
     ],
     [
-     "12:38",
+     "12:40",
+     5.7351
+    ],
+    [
+     "12:45",
+     5.7367
+    ],
+    [
+     "12:50",
+     5.7322
+    ],
+    [
+     "12:55",
+     5.735
+    ],
+    [
+     "13:00",
+     5.7362
+    ],
+    [
+     "13:05",
      5.7346
+    ],
+    [
+     "13:08",
+     5.7334
     ]
    ]
   },
@@ -693,7 +741,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.22,
+    "ibov30": -0.25,
     "dolar30": -0.26
    },
    {
@@ -708,7 +756,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.22,
+    "ibov30": -0.25,
     "dolar30": -0.26
    },
    {
@@ -721,7 +769,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.07,
+    "ibov30": -0.1,
     "dolar30": -0.32
    },
    {
@@ -734,8 +782,49 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.05,
+    "ibov30": -0.07,
     "dolar30": -0.34
+   },
+   {
+    "hora": "12:20",
+    "titulo": "Câmara aprova em 1º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.06,
+    "dolar30": 0.03
+   },
+   {
+    "hora": "12:27",
+    "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.03,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "12:55",
+    "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU930gG-AUFVX3lxTFBwRzFWaUpBTFM1WXpVdzdBNXM4Q1lPV3VINzRWREU2bFlwbUN3cjBIOE1CTjNFcG1TMWFlTms2TVdfZkVNcFAzRlkxNU9IaEVUQXpCR1dzSTRJVV85bUtEZklLR2lKSUZ4ZXY2TGttV1hKbUh1NFRqWVhsNVVuMy1PWUhyWnpvNjA4OHItQkpVZHZQNDJkcGE5TUxxbXltUmNMWUE4c2UxY2lrTElEdmlxa29tcGlIUU9Gb0t4RVE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1369,6 +1458,41 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Câmara aprova em 1º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
+   "publicado": "2026-12-11T12:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros sobem com críticas ao pacote fiscal e exterior negativo",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEswcGliaXJIVDJJaGMyaWxhLWJlVVpqTFhucmhoTl9qUExYSXlMUlpaTlNWajdoT0xTbFJVb3VZNTNxUlRNNlg4cmdBLXlWUUx5cFRzT2hZcVpZQ01ScG1hQjdrOXlmTzFoaWN4WWVWelV2ZGxJY1p3VDZDcXBkQ0N6VGFmZUdIZzdOb1RHazhsVmxaZURXQ2R2c2lwbElyeXZsYl9tZ2RBT081VTZKcjZXQmZ0UW9EUm9jaHRTdw?oc=5",
+   "publicado": "2026-12-11T12:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU930gG-AUFVX3lxTFBwRzFWaUpBTFM1WXpVdzdBNXM4Q1lPV3VINzRWREU2bFlwbUN3cjBIOE1CTjNFcG1TMWFlTms2TVdfZkVNcFAzRlkxNU9IaEVUQXpCR1dzSTRJVV85bUtEZklLR2lKSUZ4ZXY2TGttV1hKbUh1NFRqWVhsNVVuMy1PWUhyWnpvNjA4OHItQkpVZHZQNDJkcGE5TUxxbXltUmNMWUE4c2UxY2lrTElEdmlxa29tcGlIUU9Gb0t4RVE?oc=5",
+   "publicado": "2026-12-11T12:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
   }
  ],
  "enviadas": [
@@ -1398,7 +1522,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:38-03:00",
+ "atualizado_em": "2026-12-11T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1408,15 +1532,27 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "B3 surpreende em derivativos e mantém perspectiva positiva para o 4º trimestre",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVGcybmtacHB1YldGRlNuSldYZ2duSnFyWVdHSmxaNEhBcWMzZnZreWJTbzY1VERwN2syUDJwUGYzaGR2ek9vd0dBTk1hMVBqNXd2ZXZfZkNOQUVmVGpENGxOTzA5WWRaR20xSnFUMjgxT1NlbnFsMUNFbjF1NnlrRjl0bGtUc2Q5MmdIZG1WZmxNWWxqekdEcl9uNmRQVVVWX1F3d2d5eC03UHdhNV9SdF8tTzZhdU930gG-AUFVX3lxTFBwRzFWaUpBTFM1WXpVdzdBNXM4Q1lPV3VINzRWREU2bFlwbUN3cjBIOE1CTjNFcG1TMWFlTms2TVdfZkVNcFAzRlkxNU9IaEVUQXpCR1dzSTRJVV85bUtEZklLR2lKSUZ4ZXY2TGttV1hKbUh1NFRqWVhsNVVuMy1PWUhyWnpvNjA4OHItQkpVZHZQNDJkcGE5TUxxbXltUmNMWUE4c2UxY2lrTElEdmlxa29tcGlIUU9Gb0t4RVE?oc=5",
+   "publicado": "2026-12-11T12:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
   {
    "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T12:32-03:00",
+   "publicado": "2026-12-11T12:49-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1426,13 +1562,24 @@
   },
   {
    "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/agronegocios/china-habilita-frigorificos-brasil-exportacao-carne-bovina/",
-   "publicado": "2026-12-11T12:01-03:00",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWTBQWE5SMzQ4MnpZclRoclU1Mlp5RU8wT1g5UVFqZVpxTFZIazVBd3ZLNkZ0R09YS1BpTHdnR3NmT0RNTVBVaUpDR2tCTUMxT0x5NElpamh0eno4angzNExnU1duQUxacDA3RFdpOExZLXRPQ2E5ems1UkpwY3VtN3pxc3BFbFlDZW9PU3p0NlEzSUJJQUJkNVJmcXNoeDMwTmFBRWN2NjFQU2w4V0VISQ?oc=5",
+   "publicado": "2026-12-11T12:46-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Câmara aprova em 1º turno PEC do ajuste fiscal e derruba travas a financiamento empresarial",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/camara-pec-ajuste-fiscal-derruba-travas-financiamento-empresarial/",
+   "publicado": "2026-12-11T12:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1494,6 +1641,18 @@
    "tickers": []
   },
   {
+   "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
+   "publicado": "2026-12-11T11:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
@@ -1506,62 +1665,14 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro Direto recuam em meio a IPCA em linha e avanço do pacote fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNF96Z2pNQndPV0xZN3dvOEJQQTl6SDlUMURwcThmekd4VWRXekc4UUI0T1RpNTZLYUIyWDZ1WlBDUUhCdGtpMnhHZWRXM0lBamEyaE13anllZl9QQ0pQYnJIcURQNUU1S1lnX3VDRUNhd3F5SWhKeUNqQUVSbXdMUkNEejBHYVFjWFBrMldxXzLSAZYBQVVfeXFMT2VXdkp3VlRURUkxYzJfUUd5WG9UTEQ5THdnZERGaGR4U0xYaVY3d3dXU19DbU5rMkhfNXhpdmp3U2hLZmx1NFZUY2lwdHJmMloyWk9rWDZCVl91S1NlZUlLRk1LbnpoN0hmcjMwWUVHaXhOemZCRDhuUHhNTmdUNTdKQ2p2aUJMTFYxV1Y2MURrWTZJUmh3?oc=5",
-   "publicado": "2026-12-11T10:52-03:00",
+   "titulo": "U.S. House advances resolution to halt Iran war as government shutdown looms",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html",
+   "publicado": "2026-12-11T10:20-03:00",
    "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA estoura teto da meta e coloca BC em dilema entre juros altos e PIB fraco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQblpJUDhxWGFLTURwcl9nZi1XTXFCd3RtOE9YSHNpenJZVjB1SnhTR2ltOEdGSkNkN0J3a2lMM3VBOC1aN00zOWxFUmNRcDhfZzBIVHZmcGZlc2RHdGhsc3BWWldILW5mZm5vM2JORFRGVjdLWXRNc2V5dXZfYmk2Ni10d3lubDhobFhyVTFUQ1FvUTlzYkJBeEtOemtrYVR40gGmAUFVX3lxTE9pWFZIcVpXRFJKZHZlcnRWQXplQTdpa2ZROHNfSl9PSWlNWUNYTTZaVGpjMnBLclpmRDlPN3k4VG9HQkljVG4zeGMxaTk2TEtwOXJYZFF1MWdHY3V6Z2RLVUZQMTdaV3pJMi1xczliY3U2cFhNOVY3bkdNaVlXY3FZVVFrV29fU0lMN0U3OGNOSlZjaDY5UHU5WDdRR3lRR0Z1UWJKNlE?oc=5",
-   "publicado": "2026-12-11T10:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Câmara começa a discutir segundo turno da PEC do ajuste fiscal; acompanhe ao vivo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
-   "publicado": "2026-12-11T10:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa avança com alívio no petróleo e nos juros futuros; Petrobras cai mais de 2%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDg0R2VnYVl6U3E3dFp2anRGamhaa3JiaGpjV3hKai01SlZZdUs5M2NodU11aHlwYlI5aGFYVHoteHd5QWtWZVlaYVFCS0RIVWJkRDlFTGxYYUJtazdpa25OSEhTR0kwb1MwT2ctYVhtUGJybUUxTHpiMVlIZGhhNHgtR3Rxcy1nWlRXQ1NOc2tRaUt4Yk05V0NLaW8zWURxVGp1cjEzZ0pybmNzMUVONVN4VXRZd3lHYUM0b0tlc1lKM0dybUhiaFA2WS1pbTZCOUJvRU55VGtHb1VZeFhCUNIB7wFBVV95cUxQaUZ4SC1JVGk2dHZ2NFotYmRNM3lHSTR4bnVSbzFaQ3l3MUJZSy1fY19OY3ptWU9GeUktM3dIUUxfMG4zc0NLSGl4NzU5WVFHUWVPY3JCbEdEUEpoMlJ0T01OTEE1bk93dlpEZ2ZIQ0FLeS1TV3A2SW9GRkRQRExpWG82eTdQeVFWS2ptdV9hemZqLVNyWmlTakpsZXJtaUd6dGhqTFBuWVdrMlBsOFJIY3E4VEdOZm9aWXFUQnM3c3ZIRVhjRVhYaGNwY0FTTVQ3T2JVR1NVbUF3ekE0VUpGMThoeXB0M3pCcUxxdENjVQ?oc=5",
-   "publicado": "2026-12-11T10:42-03:00",
-   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
-   "publicado": "2026-12-11T10:17-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1573,29 +1684,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IBC-Br: prévia do PIB do Banco Central sobe 0,12% em outubro",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/ibc-br-previa-pib-banco-central-sobe-outubro-2026/",
-   "publicado": "2026-12-11T09:55-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai com exterior e Bolsa sobe após divulgação de indicadores econômicos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-desvalorizacao-da-moeda-no-exterior.shtml",
-   "publicado": "2026-12-11T09:51-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
