@@ -88,6 +88,17 @@ igual(t.custo, 600, 'capital investido'); igual(t.mercado, 620, 'patrimônio (B 
     // 7) PM não sobe com arredondamento em vendas parciais
     const Q = C.posicoes([mv('2026-01-10', 'compra', { quantidade: 3, preco: 10.003333333 }), mv('2026-02-10', 'venda', { quantidade: 1, preco: 11 }), mv('2026-03-10', 'venda', { quantidade: 1, preco: 11 })]).get('P');
     igual(Q.custo, 10, 'custo da última cota continua ~10,00');
+    // 8) Auditoria Gemini (dez/2026): IRRF 0,005% por nota — 3 vendas de R$ 10 mil em dias diferentes → R$ 0,50 cada, dispensado
+    let R8 = C.irMensal([mv('2026-05-02', 'compra', { quantidade: 3000, preco: 10 }), mv('2026-05-10', 'venda', { quantidade: 1000, preco: 10 }), mv('2026-05-17', 'venda', { quantidade: 1000, preco: 10 }), mv('2026-05-24', 'venda', { quantidade: 1000, preco: 10 })], cl);
+    igual(R8.meses.find(x => x.mes === '2026-05').irrf, 0, 'IRRF por nota: 3 × R$ 0,50 dispensados (não R$ 1,50 no mês)');
+    R8 = C.irMensal([mv('2026-05-02', 'compra', { quantidade: 4000, preco: 10 }), mv('2026-05-10', 'venda', { quantidade: 3000, preco: 10 })], cl);
+    igual(R8.meses.find(x => x.mes === '2026-05').irrf, 1.5, 'IRRF por nota: venda de R$ 30 mil numa nota retém R$ 1,50');
+    // 9) IRRF de 1% do day trade por corretora no mesmo dia: +1.000 numa, −1.000 na outra → R$ 10 retidos
+    const D9 = C.irDayTrade([{ data: '2026-06-03', liq: 1000, conta: 'A' }, { data: '2026-06-03', liq: -1000, conta: 'B' }]);
+    igual(D9[0].irrf, 10, 'IRRF day trade por corretora: R$ 10 (não zero)'); igual(D9[0].dias, 1, 'conta 1 pregão');
+    // 10) amortizações sem arredondar no meio: 1000 − 4 × 10,124 = 959,504 → 959,50
+    const P10 = C.posicoes([mv('2026-01-10', 'compra', { quantidade: 100, preco: 10 }), ...[1, 2, 3, 4].map(i => mv(`2026-0${i + 1}-01`, 'amortizacao', { valor: 10.124 }))]).get('P');
+    igual(P10.custo, 959.5, 'amortizações sem arredondar a cada evento');
     if (falhas) { console.log(`\n${falhas} FALHA(S)`); process.exit(1); } else console.log('\nTODOS OS TESTES DA AUDITORIA PASSARAM');
 }
 
