@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:30-03:00",
+  "atualizado_em": "2026-12-11T12:33-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -115,7 +115,11 @@
     ],
     [
      "12:15",
-     165924.0
+     165958.0
+    ],
+    [
+     "12:18",
+     165947.0
     ]
    ]
   },
@@ -292,7 +296,11 @@
     ],
     [
      "12:30",
-     5.7315
+     5.7331
+    ],
+    [
+     "12:33",
+     5.7339
     ]
    ]
   },
@@ -1358,7 +1366,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:30-03:00",
+ "atualizado_em": "2026-12-11T12:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1372,6 +1380,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
+   "publicado": "2026-12-11T12:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
    "fonte": "Estadão",
@@ -1392,18 +1412,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T11:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -1513,18 +1521,6 @@
    "tickers": []
   },
   {
-   "titulo": "IA pode provocar forte turbulência no mercado de trabalho dos EUA, diz Fed",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWFRMUldSeEQzRW82aHV4eWVPalQ0MzhCQURkMjk5dE5tT28zbVM3bzZMY3MzeTB0ZEd1ZFhyNW5yT3pTeWtKekZGRmNGSG9halhkOW9KbG9RRURwRVZvbXpEVTZBVF8zRzZFTGl4bjBHSjFXMUgweWJVMVdaLW16U2FLNA?oc=5",
-   "publicado": "2026-12-11T10:33-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
@@ -1557,6 +1553,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai com exterior e Bolsa sobe após divulgação de indicadores econômicos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-com-desvalorizacao-da-moeda-no-exterior.shtml",
+   "publicado": "2026-12-11T09:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   }
