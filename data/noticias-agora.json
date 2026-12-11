@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-11",
-  "atualizado_em": "2026-12-11T12:08-03:00",
+  "atualizado_em": "2026-12-11T12:38-03:00",
   "ibov": {
    "anterior": 165566.44,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     166361.0
+     166379.0
     ],
     [
-     "11:53",
-     166374.0
+     "11:55",
+     166138.0
+    ],
+    [
+     "12:00",
+     166251.0
+    ],
+    [
+     "12:05",
+     166163.0
+    ],
+    [
+     "12:10",
+     166011.0
+    ],
+    [
+     "12:15",
+     165962.0
+    ],
+    [
+     "12:20",
+     166021.0
+    ],
+    [
+     "12:23",
+     166047.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.7494
+     5.7437
     ],
     [
-     "12:08",
-     5.7477
+     "12:10",
+     5.7416
+    ],
+    [
+     "12:15",
+     5.7404
+    ],
+    [
+     "12:20",
+     5.7352
+    ],
+    [
+     "12:25",
+     5.7341
+    ],
+    [
+     "12:30",
+     5.7327
+    ],
+    [
+     "12:35",
+     5.7327
+    ],
+    [
+     "12:38",
+     5.7346
     ]
    ]
   },
@@ -609,6 +657,20 @@
     "dolar30": 0.01
    },
    {
+    "hora": "11:19",
+    "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.08,
+    "dolar30": 0.2
+   },
+   {
     "hora": "11:33",
     "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
     "fonte": "Agência Brasil",
@@ -618,8 +680,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.01,
     "dolar30": 0.03
+   },
+   {
+    "hora": "11:53",
+    "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWEtkMDhuckJKcU5NSE5tVWpnMjFYQTZUUGN4NnllMmpobUlxNjFQMDlOeUZjdndLYzFwS1ViZW1pYnBjby11elRSelRCdGUxcGVYN3VXMUNWLUVwdld0M0trQVBLY3QydzlBLXFEYVBRcnhOdnE0QV91ZGVaRzlaNGxFa1FLWVNBNnJDaF9Sb01HYWhlY1BpSGxCZ192UlFQanptUF90ZFlVWUw4Y2ExdkQzZ2NCWURYSGdoUjgwLUNKNHhXUEpzUDNZTWZFOFBIYi1ReFZKQk1udjdrLUd1bEVrUFBNSFhGdFRVSA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.22,
+    "dolar30": -0.26
    },
    {
     "hora": "11:54",
@@ -633,8 +708,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.22,
+    "dolar30": -0.26
    },
    {
     "hora": "11:55",
@@ -646,8 +721,21 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.07,
+    "dolar30": -0.32
+   },
+   {
+    "hora": "11:56",
+    "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.05,
+    "dolar30": -0.34
    }
   ]
  },
@@ -1214,6 +1302,18 @@
    "tickers": []
   },
   {
+   "titulo": "Indefinição da política fiscal do governo Lula 4 põe o Copom na retranca sobre a taxa de juro",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYjdBYnpKRHY4U1VtY3VYYlJXNnY4SXl0TGFHRG1ZdzhkX1gwaVhnNzFmREt6WDE0UlZHOVFDUTB1a0wxTkpNRjhPVVdNalU0MmE3OEtHLVdQZkhjaXNtTTRtRjNFeXdLYlNGRmhtbVd2cFNSUlVOc29ULTVJdHF1dVVqRGxRcmo2ZWFGTWI1VW9UQWh0cVl2Y042UXVBQ2N2WjFnZlFOeVpkdUFYZzdUSXFUS2h0V1hkaGxRaHFIaF9mNHBueDFiSUZNV19qSFJnZ0V4Ty0zWDM2WHUyU2xzb05aQUg?oc=5",
+   "publicado": "2026-12-11T11:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses",
@@ -1221,6 +1321,17 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa pode terminar 2027 abaixo dos 200 mil pontos; BB-BI aposta em 10 ações para o ano",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWEtkMDhuckJKcU5NSE5tVWpnMjFYQTZUUGN4NnllMmpobUlxNjFQMDlOeUZjdndLYzFwS1ViZW1pYnBjby11elRSelRCdGUxcGVYN3VXMUNWLUVwdld0M0trQVBLY3QydzlBLXFEYVBRcnhOdnE0QV91ZGVaRzlaNGxFa1FLWVNBNnJDaF9Sb01HYWhlY1BpSGxCZ192UlFQanptUF90ZFlVWUw4Y2ExdkQzZ2NCWURYSGdoUjgwLUNKNHhXUEpzUDNZTWZFOFBIYi1ReFZKQk1udjdrLUd1bEVrUFBNSFhGdFRVSA?oc=5",
+   "publicado": "2026-12-11T11:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1242,6 +1353,17 @@
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZlNvYllHU1dRSEpiaUZKTzktUm9JaklCZWdIUUZXRlhQVE4zSUdjVjZUUGxvZnNPT2czMlpDLW96Ym1kWFhXZzdEQ2Z6cUNJUmtURWU5Tnl6eHdINzdDMnF2anpHMVdQSzdLS0RMTXFxY1VKLVFDYUNkV0JQLURxbXlBNkp3T0ZfZHI2UHlFb2FsbGxwZEd3M2tPNXo2OWkxdkt0aE1yRElWdkYxSHEyM0ktam5DWWNRYk1YTXF30gHDAUFVX3lxTE5aTDJtLW55LWMySENaNDRwcW55cGFRR2hyNmZaclNzNzJGa1RIdDIzajlPY2VYbkk2WUNkck9UNDk4WXBjUUtSb0xFeVk3Z0FOaEZNVlFvMl8xa1VDcmdsTEJ6RHdaQUJWeXd2MUlNblU3ZWxITldRc3lkeEhrdHVWYTk0VG5OTmZkV2tLS0NyM1g2WHpvTnJFeTRzYnFvQVd5TzZEVHFKMXl3ZGk1Zm5XVzFiNHM0TUZ2eXd1elZhaXpfaw?oc=5",
    "publicado": "2026-12-11T11:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publicado": "2026-12-11T11:56-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1276,7 +1398,7 @@
    "em": "2026-12-11T12:48:29+00:00"
   }
  ],
- "atualizado_em": "2026-12-11T12:08-03:00",
+ "atualizado_em": "2026-12-11T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1294,11 +1416,34 @@
    "titulo": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
-   "publicado": "2026-12-11T11:56-03:00",
+   "publicado": "2026-12-11T12:32-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China habilita três novos frigoríficos do Brasil para exportação de carne bovina",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/agronegocios/china-habilita-frigorificos-brasil-exportacao-carne-bovina/",
+   "publicado": "2026-12-11T12:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publicado": "2026-12-11T11:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1383,7 +1528,7 @@
    "tickers": []
   },
   {
-   "titulo": "Câmara retoma votação da PEC do ajuste fiscal; acompanhe ao vivo",
+   "titulo": "Câmara começa a discutir segundo turno da PEC do ajuste fiscal; acompanhe ao vivo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-retoma-votacao-da-pec-do-ajuste-fiscal-acompanhe-ao-vivo.shtml",
    "publicado": "2026-12-11T10:43-03:00",
@@ -1408,18 +1553,6 @@
    ]
   },
   {
-   "titulo": "Dólar hoje devolve parte dos ganhos da véspera com IPCA e fiscal no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUTFORGlBZ3c2Zm00Zm92dGVSNnZNUjR0dkJSbm5ZMDl3QXFMcVBHTzR4akxoMTdkM0FPX1NiX3FRSF9BS3hnVkk3LXFraDVCeEQtMHc0V0NBN3p5SFhZVFhWaE82cDF0aTMwRW1wQU9aczZpSFQ2THpvc1FxUUkySDJDVFRkcnNDQUVlc1VYZkFUdUhVTERWWEV4cXHSAaIBQVVfeXFMT19QS0hNcnJtcjM3OXh5XzNHZlhhc3hxeHBhWEtHYXJ0SnJiUDBYOGxuOEItWHVUclN4RFpMYTg4dDlWRFhrbUpFejNhdDBQbzNCSnpHaHlDRlNNYkx4ZlQ2TW5JelpYRWhQenhIRGE4amthQURwTWdwT1owVmctY3NhMzlYY1JLWFJXcHNhNGhuT3lvUkJBcjRZQVZLZDQxWW5B?oc=5",
-   "publicado": "2026-12-11T10:36-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa sobe com IPCA e melhora do humor externo; dólar cai",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrQm9LQTltWnhZdW12LTBqSU1LcDFwbGotRW9kWERCREJwVXVFYTJRazUwZGV0bFJ4MU5lVUF5a3IyQk9YcFJVYzNRaVZSOU1mbTZQSVNCa2tFaUVUN3NyYVNjOFlOOHk1bk5WdnFyQjZ6RUtCZ0t6Sw?oc=5",
@@ -1428,18 +1561,6 @@
    "ativos": [
     "WIN",
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa avança com IPCA 'sem surpresas' e melhora do humor global; 5 coisas para saber antes de investir hoje (11)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92dWk3b3FPWGQwWmI5YWNFX2pzenZCV0JIbUVvZm1JLWhldXFZOXlOWUVBUXNQQU9WY2g5ejV2bzZCTXAzWEY3bUJMVHJxdEtqUXZlYlhSaGtrN21FRlZaT1VuNU5GLUFULUZyV2xicw?oc=5",
-   "publicado": "2026-12-11T10:15-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
