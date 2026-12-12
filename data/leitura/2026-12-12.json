@@ -1,0 +1,145 @@
+{
+ "tipo": "sem-pregao",
+ "data": "2026-12-12",
+ "gerado_em": "2026-12-12T07:50:00-03:00",
+ "titulo": "PEC promulgada; semana tem ata do Copom, RPM e vencimento do WIN",
+ "resumo": [
+  "Na sexta, o Ibovespa caiu 0,24%, a 165.174,38 pontos (cerca de −3% na semana), pressionado pela Petrobras (PN −3,94%) com o petróleo em queda; o dólar à vista recuou 0,54%, a R$ 5,7503, mas subiu 0,74% na semana.",
+  "O Congresso promulgou na sexta a PEC do ajuste fiscal; segundo a CNN Brasil, a economia anual estimada caiu de R$ 78,4 bi para R$ 70 bi depois das mudanças na Câmara. O tamanho menor do ajuste continua no preço do DI longo e do câmbio.",
+  "Lá fora, o S&P 500 subiu 0,28% e o Nasdaq 1,09% na sexta, com a recuperação dos chips, mas fecharam a semana em queda de 3,2% e 2,5%; o Treasury de 10 anos recuou a 4,88% e o petróleo WTI caiu 6,06%, a cerca de US$ 77.",
+  "A semana tem ata do Copom na terça (8h), vencimento do WIN na quarta (16), Relatório de Política Monetária do BC e decisões do BCE e do Banco da Inglaterra na quinta, e Banco do Japão na sexta.",
+  "Até a manhã de sábado não encontramos fato novo relevante para o mercado brasileiro no fim de semana; a abertura de segunda tende a depender do exterior, do Focus das 8h25 e da rolagem do WIN."
+ ],
+ "pontos": [
+  {
+   "titulo": "Ata do Copom sai terça às 8h",
+   "texto": "Detalha a Selic mantida em 13,75%; pistas sobre o próximo passo mexem nos vértices curtos do DI."
+  },
+  {
+   "titulo": "Vencimento do WIN na quarta (16)",
+   "texto": "A rolagem para fevereiro concentra volume no início da semana e pode ampliar oscilações no mini índice."
+  },
+  {
+   "titulo": "PEC fiscal promulgada com economia menor",
+   "texto": "Economia anual caiu de R$ 78,4 bi para R$ 70 bi; o tamanho do ajuste segue no prêmio do DI e do dólar."
+  }
+ ],
+ "destaques": [
+  {
+   "hora": "seg 8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Primeiras projeções depois do IPCA de novembro (+0,36%) e da Selic mantida; revisões de inflação mexem no DI."
+  },
+  {
+   "hora": "seg dia",
+   "evento": "Rolagem do WIN para o contrato de fevereiro",
+   "por_que": "Vencimento na quarta (16); a migração de posições concentra volume e pode distorcer a leitura de fluxo."
+  },
+  {
+   "hora": "seg 23h",
+   "evento": "Produção industrial e varejo da China (nov)",
+   "por_que": "Em outubro, produção +4,8% e varejo +0,4% em 12 meses; dado fraco pesa em minério e Vale no pregão de terça."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 (sex)",
+   "variacao": "+0,28%"
+  },
+  {
+   "ativo": "Nasdaq (sex)",
+   "variacao": "+1,09%"
+  },
+  {
+   "ativo": "Dow Jones (sex)",
+   "variacao": "−0,31%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "−4,6 bps (4,88%)"
+  },
+  {
+   "ativo": "Petróleo WTI",
+   "variacao": "−6,06%"
+  },
+  {
+   "ativo": "DXY (sex, 17h16)",
+   "variacao": "−0,18%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Congresso promulga PEC do ajuste fiscal; economia anual cai para R$ 70 bi",
+   "fonte": "CNN Brasil",
+   "hora": "17h52 (sex)",
+   "url": "https://www.cnnbrasil.com.br/politica/congresso-promulga-pec-do-ajuste-fiscal-proposta-pelo-governo-lula/",
+   "por_que": "A PEC cria gatilho ligado à dívida e limita o crescimento real das despesas a 1,8% ao ano, mas o corte de emendas caiu de 30% para 10% e a trava de repasses a estados e municípios saiu. Um ajuste menor que o desenhado mantém o prêmio de risco no DI longo e no câmbio.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,75 na sexta, seguindo o exterior, mas sobe 0,74% na semana",
+   "fonte": "InfoMoney",
+   "hora": "17h18 (sex)",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-11122026/",
+   "por_que": "O dólar global devolveu parte da alta que veio com a elevação de juros do Fed, e os Treasuries recuaram; IPCA e IBC-Br tiveram efeito limitado. O WDO entra na semana com o câmbio perto de R$ 5,75 e o DXY em 105,5.",
+   "impacto": {
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "S&P 500 sobe 0,3% e Nasdaq 1,1% com chips, mas Wall Street tem a pior semana desde novembro",
+   "fonte": "AP (via Yahoo Finance)",
+   "hora": "18h25 (sex)",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html",
+   "por_que": "Na semana, S&P 500 −3,2%, Dow −3,5% e Nasdaq −2,5%, depois da alta de juros do Fed e das dúvidas sobre o financiamento da IA. A trégua de sexta e o juro americano mais baixo aliviam um pouco o ambiente para emergentes.",
+   "impacto": {
+    "win": "alta",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Petróleo cai quase 6% e Brent vai à mínima em quatro meses; mercado vê chance de alta do Fed em janeiro",
+   "fonte": "Yahoo Finance",
+   "hora": "18h13 (sex)",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html",
+   "por_que": "O Brent caiu para perto de US$ 83 com a votação na Câmara dos EUA para limitar a guerra com o Irã e a saída de Netanyahu do cargo; segundo o diretor do Fed Christopher Waller, a precificação de alta em janeiro subiu para cerca de 75%. Petróleo mais barato pesa em Petrobras e PRIO no WIN e alivia a inflação.",
+   "impacto": {
+    "win": "baixa",
+    "di": "baixa"
+   }
+  }
+ ],
+ "proximo_pregao": {
+  "data": "2026-12-14",
+  "o_que_esperar": "A segunda abre a última semana cheia do ano, com a rolagem do WIN antes do vencimento de quarta e o Focus às 8h25; sem fato novo no fim de semana, o exterior e o petróleo tendem a dar o tom até a ata do Copom na terça."
+ },
+ "fontes": [
+  {
+   "titulo": "Canal Rural (Estadão Conteúdo) — Ibovespa fecha em queda de 0,24% e dólar comercial recua 0,54%",
+   "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-em-queda-de-024-e-dolar-comercial-recua-054/"
+  },
+  {
+   "titulo": "InfoMoney — Dólar hoje cai a R$ 5,75, seguindo queda no exterior; na semana, alta é de 0,74%",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-11122026/"
+  },
+  {
+   "titulo": "CNN Brasil — Congresso promulga PEC do ajuste fiscal proposta pelo governo Lula",
+   "url": "https://www.cnnbrasil.com.br/politica/congresso-promulga-pec-do-ajuste-fiscal-proposta-pelo-governo-lula/"
+  },
+  {
+   "titulo": "AP (via Yahoo Finance) — How major US stock indexes fared Friday 12/11/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "titulo": "Yahoo Finance — Stock market today: Dow, S&P 500, Nasdaq post weekly losses after volatile sell-off",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+  },
+  {
+   "titulo": "Suno — Ibovespa perde 13 mil pontos em dezembro e Petrobras despenca 4%",
+   "url": "https://www.suno.com.br/noticias/ibovespa-hoje-11-dezembro-queda-semanal-petrobras/"
+  }
+ ]
+}
