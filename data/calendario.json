@@ -1,76 +1,20 @@
 {
-  "atualizado_em": "2026-12-11T16:45:00-03:00",
+  "atualizado_em": "2026-12-12T07:50:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-11",
-      "hora": "09h",
+      "data": "2026-12-14",
+      "hora": "08h25",
       "pais": "BR",
-      "evento": "IPCA de novembro (IBGE)",
-      "importancia": 3,
-      "anterior": "+0,14% no mês (4,63% em 12 meses)",
-      "consenso": "+0,37% no mês",
-      "resultado": "+0,36% no mês (4,82% em 12 meses)",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Previsão citada pelo InfoMoney (o Itaú projeta 0,34% no mês e 4,8% em 12 meses). Primeiro dado de inflação depois do Copom de 9/12; o IPCA-15 de novembro subiu 0,22%. Mexe direto nos vértices curtos do DI.",
-      "tipo": "ipca",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-11",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "IBC-Br — prévia do PIB do BC (out)",
-      "importancia": 2,
-      "anterior": "−0,20% no mês (set)",
-      "consenso": "+0,5% no mês",
-      "resultado": "+0,12% no mês",
-      "impacto": {
-        "di": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Previsão citada pelo InfoMoney. Sai junto com o IPCA; atividade mais fraca tende a aliviar os vértices curtos do DI.",
-      "tipo": "ibc-br",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Atividade mais fraca que o esperado costuma aliviar os vértices curtos do DI e pesar pouco no WIN, que tende a reagir mais ao IPCA divulgado no mesmo horário."
-      }
-    },
-    {
-      "data": "2026-12-11",
-      "hora": "dia",
-      "pais": "BR",
-      "evento": "Câmara vota destaques e 2º turno da PEC do ajuste fiscal",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Aprovada em 2º turno por 362 a 121; destaques retiraram a trava de repasses a estados e municípios, o teto de doações de empresas e o trecho de precatórios (economia estimada cai de R$ 78,4 bi para R$ 70 bi/ano). Promulgação às 17h.",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Texto aprovado no Senado (66 a 8) e em 1º turno na Câmara (356 a 116); precisa de 308 votos. Recuos no texto elevam o prêmio fiscal.",
-      "tipo": "votacao-fiscal",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-11",
-      "hora": "11h40",
-      "pais": "US",
-      "evento": "Falas do Fed (Goolsbee e Barkin às 11h40; Waller às 16h; Cook às 16h15)",
+      "evento": "Boletim Focus (BCB)",
       "importancia": 1,
       "anterior": null,
       "consenso": null,
-      "resultado": "Goolsbee disse que a inflação parou de cair e piora em algumas áreas; Barkin vê pressões de preços amplas repassadas pelas empresas, mas prefere altas de juros lentas e graduais. Falas de Waller e Cook ainda sem registro confirmado.",
+      "resultado": null,
       "impacto": {
-        "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Primeiras falas de dirigentes depois da alta de juros de 9/12, segundo a agenda do InfoMoney.",
-      "tipo": "fala-fed",
+      "nota": "Primeiras projeções do mercado depois do IPCA de novembro (+0,36%) e da Selic mantida em 13,75%.",
+      "tipo": "focus",
       "surpresa": null
     },
     {
@@ -79,13 +23,13 @@
       "pais": "CN",
       "evento": "Produção industrial e vendas no varejo da China (nov)",
       "importancia": 2,
-      "anterior": null,
+      "anterior": "produção +4,8% e varejo +0,4% em 12 meses (out)",
       "consenso": null,
       "resultado": null,
       "impacto": {
         "win": "volatil"
       },
-      "nota": "Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
+      "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS). Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
       "tipo": "atividade-china",
       "surpresa": null
     },
@@ -119,24 +63,8 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros esperada do Fed.",
+      "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros do Fed em 9/12.",
       "tipo": "ppi-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "06h",
-      "pais": "EU",
-      "evento": "PMIs preliminares da zona do euro (dez)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Atividade europeia mexe com o euro e o DXY às vésperas da decisão do BCE.",
-      "tipo": "pmi-zona-euro",
       "surpresa": null
     },
     {
@@ -153,6 +81,22 @@
       },
       "nota": "Quarta-feira mais próxima do dia 15 dos meses pares; a rolagem para o contrato de fevereiro concentra volume nos dias anteriores.",
       "tipo": "vencimento-win",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-16",
+      "hora": "06h",
+      "pais": "EU",
+      "evento": "PMIs preliminares da zona do euro (dez)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Atividade europeia mexe com o euro e o DXY às vésperas da decisão do BCE.",
+      "tipo": "pmi-zona-euro",
       "surpresa": null
     },
     {
@@ -203,6 +147,39 @@
       },
       "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
       "tipo": "pmi-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-17",
+      "hora": "07h",
+      "pais": "EU",
+      "evento": "Inflação ao consumidor da zona do euro — final (nov)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Sai no dia da decisão do BCE; confirma a leitura preliminar de novembro.",
+      "tipo": "inflacao-zona-euro",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-17",
+      "hora": "08h",
+      "pais": "BR",
+      "evento": "Relatório de Política Monetária (BCB)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Relatório trimestral do BC com projeções de inflação e atividade; data citada pela Suno. Complementa a ata do Copom de terça.",
+      "tipo": "rpm",
       "surpresa": null
     },
     {
@@ -285,6 +262,22 @@
       },
       "nota": "Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
       "tipo": "boj",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-18",
+      "hora": "09h30",
+      "pais": "BR",
+      "evento": "Estatísticas do setor externo (BCB, nov)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Transações correntes e investimento direto no país; fluxo externo mexe no câmbio.",
+      "tipo": "setor-externo",
       "surpresa": null
     }
   ]
