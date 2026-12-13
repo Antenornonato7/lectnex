@@ -148,7 +148,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       { const tx = await p.textContent('#main'); tx.includes('Profit factor') && tx.includes('Por estratégia') && tx.includes('Seguindo as regras') && !/acerto/i.test(tx) ? ok('Estatísticas: payoff, profit factor, por estratégia, regras (sem taxa de acerto)') : erro('estatísticas: ' + tx.slice(0, 300)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-estat-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/risco'); await p.waitForTimeout(800);
-      await p.fill('#rk-stop', '150'); await p.fill('#rk-rs', '300'); { const o = await p.textContent('#rk-out'); o.includes('10 contrato') ? ok('calculadora: R$ 300 ÷ (150 pts × 0,20) = 10 contratos') : erro('calculadora: ' + o); }
+      await p.fill('#rk-custo', '0'); await p.fill('#rk-stop', '150'); await p.fill('#rk-rs', '300'); { const o = await p.textContent('#rk-out'); o.includes('10 contrato') ? ok('calculadora: R$ 300 ÷ (150 pts × 0,20) = 10 contratos') : erro('calculadora: ' + o); }
+      await p.fill('#rk-custo', '1'); { const o = await p.textContent('#rk-out'); o.includes('9 contrato') && o.includes('5,0 pts') && o.includes('199 pts') ? ok('calculadora com custo: 9 contratos, 5 pts para empatar, 199 pts para 1R líquido') : erro('calculadora com custo: ' + o); }
       await p.fill('#rk-cap', '20000'); await p.fill('#rk-pct', '1'); await p.fill('#rk-dia', '400'); await p.fill('#rk-reg', 'Parar depois de 2 stops'); await p.click('#rk-form button[type=submit]'); await p.waitForTimeout(500);
       { const tx = await p.textContent('#main'); tx.includes('R$ 200,00') && tx.includes('Checklist antes de operar') ? ok('regras salvas: risco R$ 200 por operação e checklist') : erro('regras: ' + tx.slice(0, 300)); }
       await p.goto(BASE + '/pro/#/montecarlo'); await p.waitForTimeout(1200);

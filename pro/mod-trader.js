@@ -426,6 +426,8 @@
                     <div class="small ${p >= 100 ? 'neg' : 'muted'}">${p >= 100 ? '<b>Limite atingido: pare.</b>' : `${ctx.num(p, 0)}% do limite de perda (${ctx.brl(-Math.abs(lim))})`}${sub ? ' · ' + sub : ''}</div></div>`;
             };
             const regras = String(r.regras || '').split('\n').map(x => x.trim()).filter(Boolean);
+            // custo médio por contrato, por ativo, tirado do seu próprio diário (custos ÷ contratos)
+            const custoCt = {}; Object.keys(ATIVOS).forEach(a => { const X = T.filter(t => String(t.ativo || '').toUpperCase().startsWith(a) && Number(t.contratos) > 0 && Number(t.custos) > 0); const c = soma(X.map(t => Number(t.custos))), q = soma(X.map(t => Number(t.contratos))); if (q) custoCt[a] = c / q; });
             const seg = T.filter(t => t.regras_ok != null), pctReg = seg.length ? seg.filter(t => t.regras_ok).length / seg.length * 100 : null;
             return `${cab('Gerenciamento de risco')}${barraContas(ctx, TT)}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px">
@@ -438,7 +440,8 @@
             <div class="panel"><h2>Calculadora de contratos</h2>
                 <div class="fgrid"><label>Ativo<select id="rk-ativo">${Object.keys(ATIVOS).map(a => `<option>${a}</option>`).join('')}</select></label>
                 <label>Stop (pontos)<input id="rk-stop" type="number" step="any" min="0" inputmode="decimal" placeholder="Ex.: 150"></label>
-                <label>Risco em R$<input id="rk-rs" type="number" step="0.01" min="0" inputmode="decimal" value="${riscoOp ? riscoOp.toFixed(2) : ''}"></label></div>
+                <label>Risco em R$<input id="rk-rs" type="number" step="0.01" min="0" inputmode="decimal" value="${riscoOp ? riscoOp.toFixed(2) : ''}"></label>
+                <label>Custo por contrato, ida e volta (R$)<input id="rk-custo" type="number" step="0.01" min="0" inputmode="decimal" data-hist='${JSON.stringify(custoCt)}' placeholder="Ex.: 0,50"></label></div>
                 <div id="rk-out" style="margin-top:10px" class="muted small">Informe o stop em pontos.</div></div>
             <form id="rk-form" class="panel" autocomplete="off"><h2>Minhas regras de risco</h2>
                 <div class="fgrid">
@@ -458,11 +461,18 @@
             const calcK = () => {
                 const st = n('rk-stop'), rs = n('rk-rs'), mult = ATIVOS[$('rk-ativo').value];
                 if (!st || !rs) { $('rk-out').innerHTML = 'Informe o stop em pontos e o risco em R$.'; return; }
-                const porContrato = st * mult, q = Math.floor(rs / porContrato);
-                $('rk-out').innerHTML = q >= 1 ? `<div style="font-size:26px;font-weight:700" class="num gold">${q} contrato(s)</div><div class="small muted">Cada contrato arrisca ${ctx.brl(porContrato)} (${ctx.num(st, 0)} pts × R$ ${ctx.num(mult, 2)}). Risco total: ${ctx.brl(q * porContrato)}.</div>`
+                const cu = n('rk-custo') || 0, porContrato = st * mult + cu, q = Math.floor(rs / porContrato);
+                // quantos pontos o trade precisa andar: só para empatar os custos, e para o lucro LÍQUIDO (depois do IR de 20%) igualar o risco (1R)
+                const dec = mult >= 10 ? 1 : 0, ptsBE = cu / mult, ptsR = q >= 1 ? ((q * porContrato) / 0.8 / q + cu) / mult : null;
+                const pontos = cu || q >= 1 ? `<div class="rk-pts"><div><span class="muted small">Pontos só para empatar os custos</span><b class="num">${ctx.num(ptsBE, dec + 1)} pts</b></div>${ptsR ? `<div><span class="muted small">Pontos para o lucro líquido de IR igualar o risco (1R)</span><b class="num">${ctx.num(ptsR, dec)} pts</b></div>` : ''}</div>` : '';
+                $('rk-out').innerHTML = q >= 1 ? `<div style="font-size:26px;font-weight:700" class="num gold">${q} contrato(s)</div><div class="small muted">Cada contrato arrisca ${ctx.brl(porContrato)} (${ctx.num(st, 0)} pts × R$ ${ctx.num(mult, 2)}${cu ? ` + ${ctx.brl(cu)} de custo` : ''}). Risco total: ${ctx.brl(q * porContrato)}.</div>${pontos}`
                     : `<div class="alert">Nem 1 contrato cabe: 1 contrato com esse stop arrisca ${ctx.brl(porContrato)}, acima de ${ctx.brl(rs)}.</div>`;
             };
-            ['rk-stop', 'rk-rs'].forEach(id => $(id).addEventListener('input', calcK)); $('rk-ativo').onchange = calcK;
+            const custoHist = () => { let H = {}; try { H = JSON.parse($('rk-custo').dataset.hist || '{}'); } catch (_) { } const v = H[$('rk-ativo').value]; const ci = $('rk-custo');
+                if (v && !ci.dataset.manual) ci.value = (Math.round(v * 100) / 100).toFixed(2);
+                ci.title = v ? `Média do seu diário para ${$('rk-ativo').value}: ${ctx.brl(v)} por contrato` : 'Sem custos no diário para este ativo: informe o da sua corretora'; };
+            $('rk-custo').addEventListener('input', () => { $('rk-custo').dataset.manual = '1'; calcK(); });
+            ['rk-stop', 'rk-rs'].forEach(id => $(id).addEventListener('input', calcK)); $('rk-ativo').onchange = () => { custoHist(); calcK(); }; custoHist();
             $('rk-form').onsubmit = e => {
                 e.preventDefault();
                 ctx.PREFS.risco = { capital: n('rk-cap'), pct: n('rk-pct'), dia: n('rk-dia'), semana: n('rk-sem'), maxOps: n('rk-max'), regras: $('rk-reg').value.slice(0, 3000) };
