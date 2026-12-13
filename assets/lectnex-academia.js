@@ -491,8 +491,8 @@
             if (k === i) b.classList.add(right ? 'border-emerald-500' : 'border-rose-500', right ? 'bg-emerald-50' : 'bg-rose-50', 'dark:bg-transparent');
         });
         fb.classList.remove('hidden');
-        fb.className = 'mt-3 p-3 text-sm border-l-4 ' + (right ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 'border-rose-500 bg-rose-50 dark:bg-rose-500/10');
-        fb.innerHTML = right ? `<strong class="text-emerald-700 dark:text-emerald-400"><i class="ph-bold ph-check-circle"></i> Isso mesmo!</strong> ${l.quiz.why}` : `<strong class="text-rose-700 dark:text-rose-400">Ainda não.</strong> Releia “O essencial” e tente de novo.`;
+        fb.className = 'lx-lex-fb mt-3 p-3 text-sm border-l-4 ' + (right ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 'border-rose-500 bg-rose-50 dark:bg-rose-500/10');
+        fb.innerHTML = `<img src="assets/lex/p/lex-${right ? 'comemorando' : 'pensando'}.webp" width="256" height="256" alt="" class="lx-lex-quiz${right ? ' lx-lex-pula' : ''}">` + (right ? `<strong class="text-emerald-700 dark:text-emerald-400"><i class="ph-bold ph-check-circle"></i> Isso mesmo!</strong> ${l.quiz.why}` : `<strong class="text-rose-700 dark:text-rose-400">Ainda não.</strong> Releia “O essencial” e tente de novo.`);
         if (right && !state.done[l.id]) {
             state.done[l.id] = Date.now(); save(state);
             renderHero(); renderTrails(); renderSide();
