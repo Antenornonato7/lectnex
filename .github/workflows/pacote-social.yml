@@ -9,7 +9,7 @@ on:
         description: 'Pasta do pacote (ex.: social/2026-12-14) ou auto (semana corrente)'
         required: true
       partes:
-        description: 'tudo, x, carrossel, discord, reel ou publicar (Reel aprovado: Instagram + Facebook + TikTok)'
+        description: 'tudo, x, carrossel, discord, reel, publicar (Reel aprovado: Instagram + Facebook + TikTok) ou tiktok (só o rascunho do TikTok)'
         default: 'tudo'
 
 permissions:
@@ -34,6 +34,6 @@ jobs:
           PASTA: ${{ inputs.pasta }}
           PARTES: ${{ inputs.partes }}
         run: |
-          pip install -q pillow==12.0.0 || pip install -q pillow
+          pip install -q pillow==12.0.0 cryptography || pip install -q pillow cryptography
           [ "$PARTES" = reel ] && { command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null; }
           python3 scripts/pacote_social.py "$PASTA" "$PARTES"
