@@ -31,7 +31,7 @@
     <meta name="twitter:description" content="Termos de uso do Lectnex: conteúdo educacional, sem recomendação de investimento, fontes dos dados, ferramentas gratuitas, redes sociais e contato.">
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-sobre.jpg">
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261206b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213a">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
         box.innerHTML = '<p class="font-bold text-emerald-600">Autorizado! Falta um passo.</p>' +
             '<p class="text-sm">1. Copie o código abaixo (vale poucos minutos):</p>' +
             '<textarea id="tk-code" readonly class="lx-input font-mono text-xs w-full h-24">' + esc(code) + '</textarea>' +
-            '<button id="tk-copy" class="min-h-[44px] px-4 bg-lect-teal text-white font-mono text-xs font-bold">COPIAR CÓDIGO</button>' +
+            '<button id="tk-copy" class="min-h-[44px] px-4 bg-lect-tealDark text-white font-mono text-xs font-bold">COPIAR CÓDIGO</button>' +
             '<p class="text-sm">2. No GitHub, abra <a class="text-lect-teal underline" href="https://github.com/Antenornonato7/lectnex/actions/workflows/tiktok.yml" target="_blank" rel="noopener">Actions → TikTok</a>, clique em <strong>Run workflow</strong>, escolha <strong>conectar</strong>, cole o código e rode.</p>';
         document.getElementById('tk-copy').onclick = async () => { try { await navigator.clipboard.writeText(code); } catch (e) { document.getElementById('tk-code').select(); document.execCommand('copy'); } document.getElementById('tk-copy').textContent = 'COPIADO ✓'; };
     })();
