@@ -71,6 +71,13 @@ if os.path.exists(xs) and partes in ('reel',):
         kit.registrar_video(mp4, legenda=legenda, chave='reel-post', nome='Reel do post do dia', x=P[chave])
         ig.kit_instagram(so=['reel-post'])
 rs = os.path.join(pasta, 'reel.json')
+if os.path.exists(rs) and partes == 'video-telegram':
+    # o MP4 em si no Telegram do dono, para postar à mão pelo celular (TikTok ou onde quiser)
+    R = json.load(open(rs, encoding='utf-8'))
+    ig.tg_arquivo('sendVideo', 'video', 'lectnex.mp4', open(os.path.join(pasta, 'reel.mp4'), 'rb').read(), chat_id=ig.admin(),
+                  caption='🎵 Vídeo pronto para o TikTok: salve no celular (⋯ → Salvar na galeria) e publique pelo app. Legenda na próxima mensagem.')
+    tg('sendMessage', chat_id=ig.admin(), text=R.get('tiktok') or R['legenda'])
+    print('::notice::Vídeo e legenda enviados ao Telegram.')
 if os.path.exists(rs) and partes in ('publicar', 'tiktok'):
     # Reel aprovado pelo dono no chat: publica direto no Instagram e no Facebook e manda para o TikTok (rascunho na caixa de entrada)
     R = json.load(open(rs, encoding='utf-8'))
