@@ -17,7 +17,7 @@
         const meses = {}; window.LXCalc.darfMensal(SW, DT).forEach(m => { if (m.darf > 0) meses[m.mes] = { sw: m.sw, dt: m.dt, ant: m.acumAnterior, venc: m.vencimento }; });
         const pago = ctx.PREFS.darfPago || {}, fechado = k => k < hoje.slice(0, 7) && !pago[k], abertos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc >= hoje).sort((a, b) => a[0].localeCompare(b[0]));
         const vencidos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc < hoje).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 3);
-        if (!abertos.length && !vencidos.length) { box.innerHTML = ''; return; }
+        if (!abertos.length && !vencidos.length) { box.innerHTML = ''; const kp0 = ctx.$('ir-k-prox'); if (kp0) { kp0.querySelector('.val').textContent = 'nada a pagar'; kp0.querySelector('.sub').textContent = 'nenhum DARF em aberto'; } return; }
         const fimMes = k => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
         const cp = (rot, v, mostra) => `<div class="dp-c"><div class="muted small">${rot}</div><div class="dp-v"><b class="num pv">${esc(mostra || v)}</b><button type="button" class="btn btn-ghost dp-cp" data-cp="${esc(v)}" aria-label="Copiar ${esc(rot)}">Copiar</button></div></div>`;
         const card = ([k, v], venc) => { const tot = Math.round((v.sw + v.dt + (v.ant || 0)) * 100) / 100, val = tot.toFixed(2).replace('.', ',');
@@ -28,7 +28,13 @@
                 <p style="margin:8px 0 0"><button type="button" class="btn btn-ghost dp-cp" data-pago="${k}">Já paguei este DARF</button></p>
                 ${venc ? '<p class="small" style="margin:8px 0 0">Pago depois do vencimento: o Sicalc calcula multa (0,33% ao dia, até 20%) e juros Selic sozinho; use a data em que vai pagar.</p>' : ''}
             </div>`; };
-        box.innerHTML = `${abertos.map(e => card(e, false)).join('')}${vencidos.map(e => card(e, true)).join('')}
+        // o KPI do topo mostra o MESMO valor do DARF pronto (swing + day trade), nunca só uma parte
+        const kp = ctx.$('ir-k-prox'), tot = v => Math.round((v.sw + v.dt + (v.ant || 0)) * 100) / 100;
+        if (kp) { const a = abertos[0], vv = vencidos.length ? vencidos.reduce((s, [, v]) => s + tot(v), 0) : 0;
+            kp.querySelector('.val').innerHTML = a ? brl(tot(a[1])) : (vencidos.length ? `<span class="neg">${brl(vv)}</span>` : 'nada a pagar');
+            kp.querySelector('.sub').innerHTML = (a ? `${nomeMes(a[0])} · vence ${dBR(a[1].venc)} · ${[a[1].sw ? 'swing ' + brl(a[1].sw) : '', a[1].dt ? 'day trade ' + brl(a[1].dt) : ''].filter(Boolean).join(' + ')}` : (vencidos.length ? 'vencido · pague com multa e juros no Sicalc' : 'nenhum imposto em aberto'))
+                + (a && vencidos.length ? `<div class="neg" style="margin-top:3px">+ ${vencidos.length} vencido(s): ${brl(vv)}</div>` : ''); }
+        box.innerHTML = `${vencidos.map(e => card(e, true)).join('')}${abertos.map(e => card(e, false)).join('')}
             <p class="small" style="margin:8px 0 0"><a class="btn btn-ghost" href="${SICALC}" target="_blank" rel="noopener">Abrir o Sicalc da Receita ↗</a>
             <span class="muted">No Sicalc: Preenchimento rápido → código 6015 → período de apuração → valor. Confira os números antes de pagar.</span></p>`;
         box.querySelectorAll('[data-pago]').forEach(b => b.onclick = () => { ctx.PREFS.darfPago = Object.assign({}, ctx.PREFS.darfPago || {}, { [b.dataset.pago]: hoje }); ctx.salvarPrefs(); darfPronto(ctx, T); });
@@ -44,13 +50,13 @@
             const L = R.meses.slice().reverse(), hoje = ctx.hoje();
             const prox = R.meses.filter(m => m.darf > 0 && m.vencimento >= hoje).sort((a, b) => a.vencimento.localeCompare(b.vencimento))[0];
             const ult = R.meses[R.meses.length - 1];
-            const k = (t, v, s) => `<div class="panel kpi"><div><div class="lbl">${t}</div><div class="val pv">${v}</div><div class="sub">${s || ''}</div></div></div>`;
+            const k = (t, v, s, id) => `<div class="panel kpi"${id ? ` id="${id}"` : ''}><div><div class="lbl">${t}</div><div class="val pv">${v}</div><div class="sub">${s || ''}</div></div></div>`;
             const nomeAt = id => esc(at(id).codigo || '?');
-            const cab = `<div class="page-h"><h1>Wealth Management<span class="dot">·</span><em>IR do mês</em></h1></div>`;
+            const cab = `<div class="page-h"><h1>Carteira<span class="dot">·</span><em>IR do mês</em></h1></div>`;
             const dt = '<div id="ir-dt" style="margin-top:14px"></div>';
             if (!L.length) return cab + '<div id="ir-darf" style="margin-bottom:14px"></div>' + `<div class="panel"><h2>Swing trade (ações, ETFs, BDRs e FIIs)</h2><p class="muted">Aparece quando houver vendas de ações, ETFs, BDRs ou FIIs nas suas movimentações (lance à mão ou importe o extrato de Negociação da B3).</p></div>` + dt;
             return cab + `
-            <div class="grid kpis">${k('Próximo DARF', prox ? brl(prox.darf) : 'nada a pagar', prox ? `${nomeMes(prox.mes)} · vence ${dBR(prox.vencimento)} · código 6015` : 'nenhum imposto em aberto')}
+            <div class="grid kpis">${k('Próximo DARF · código 6015', prox ? brl(prox.darf) : 'nada a pagar', prox ? `${nomeMes(prox.mes)} · vence ${dBR(prox.vencimento)}` : 'nenhum imposto em aberto', 'ir-k-prox')}
                 ${k('Prejuízo a compensar · ações/ETFs/BDRs', brl(ult.prejComum), 'abate lucros futuros')}${k('Prejuízo a compensar · FIIs', brl(ult.prejFii), 'só compensa com FIIs')}
                 ${k('Vendas de ações no mês atual', brl((R.meses.find(m => m.mes === hoje.slice(0, 7)) || { vendasAcoes: 0 }).vendasAcoes), 'isento até R$ 20.000 em vendas')}</div>
             <div id="ir-darf" style="margin-top:14px"></div>
@@ -130,7 +136,7 @@
             const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses.filter(m => m.mes.startsWith(String(ano)));
             const isento = SW.reduce((x, m) => x + (m.lucroIsento || 0), 0);
             const tot = k => linhas.reduce((x, l) => x + l[k], 0);
-            const cab = `<div class="page-h"><h1>Wealth Management<span class="dot">·</span><em>Declaração anual</em></h1></div>`;
+            const cab = `<div class="page-h"><h1>Carteira<span class="dot">·</span><em>Declaração anual</em></h1></div>`;
             return cab + `
             <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">IRPF ${ano + 1} · ano-calendário ${ano}</h2>
                 <div class="seg">${anos.slice(0, 5).map(y => `<button type="button" data-irano="${y}" class="${y === ano ? 'on' : ''}">${y}</button>`).join('')}</div></div>

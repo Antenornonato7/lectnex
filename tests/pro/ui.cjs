@@ -78,7 +78,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
             await p.fill('#search-q', 'assistente'); const r = await p.textContent('#search-res'); r.includes('Lectnex AI') ? ok('busca acha o Lectnex AI (assistente)') : erro('busca: ' + r);
             await p.keyboard.press('Enter'); await p.waitForTimeout(300); await p.waitForTimeout(1200); (await p.textContent('#main')).includes('Não escreva dados pessoais') ? ok('Lectnex AI abre o assistente (Gemini) com o aviso de privacidade') : erro('Lectnex AI');
-            const menuTxt = await p.textContent('#side'); menuTxt.includes('Valuation') && menuTxt.includes('Análise quantitativa') && menuTxt.includes('Research Center') && !menuTxt.includes('SITE') ? ok('menu com todas as abas do plano, sem links para o site') : erro('menu: ' + menuTxt.slice(0, 200));
+            const menuTxt = await p.textContent('#side'); menuTxt.includes('Valuation') && menuTxt.includes('Análise quantitativa') && menuTxt.includes('Análises') && !menuTxt.includes('SITE') ? ok('menu com todas as abas do plano, sem links para o site') : erro('menu: ' + menuTxt.slice(0, 200));
             await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
             await p.goto(BASE + '/pro/#/fontes'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('Fontes de dados') ? ok('página Fontes de dados') : erro('fontes');
             if (OUT) await p.screenshot({ path: `${OUT}/pro-fontes-1440.png` });
@@ -132,7 +132,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.click('[data-vper="Máx."]'); await p.waitForTimeout(800);
       await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(1200); await p.goto(BASE + '/pro/#/visao'); await p.waitForTimeout(1500);
       { await p.click('#fav-mod'); await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(1200); await p.click('#fav-mod'); await p.waitForTimeout(300);
-        const fav = await p.textContent('#side'); fav.includes('Favoritos') && fav.includes('Diário de trading') ? ok('favoritos no menu (Visão geral e Diário)') : erro('favoritos: ' + fav.slice(0, 120));
+        const fav = await p.textContent('#side'); fav.includes('Favoritos') && fav.includes('Diário') ? ok('favoritos no menu (Visão geral e Diário)') : erro('favoritos: ' + fav.slice(0, 120));
         await p.keyboard.press('Alt+1'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)).includes('visao') ? ok('Alt+1 abre o 1º favorito') : erro('Alt+1');
         const t0 = Date.now(); await p.keyboard.press('Alt+2'); await p.waitForTimeout(200); await p.keyboard.press('Alt+1'); await p.waitForSelector('#vs-graf', { timeout: 3000 }); const dt = Date.now() - t0; dt < 1200 ? ok('volta para a Visão geral rápido (' + dt + ' ms)') : erro('troca lenta: ' + dt + ' ms'); }
       await p.click('[data-vmoe="BRL"]'); await p.waitForTimeout(500);

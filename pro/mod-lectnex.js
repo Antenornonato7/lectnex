@@ -31,11 +31,11 @@
     }
     function linhaPend(ctx, x) {
         const g = extra(x, 'grau'), st = extra(x, 'setup');
-        return `<tr><td class="num">${ctx.dBR(brtParts(new Date(x.recebido_em)).data).slice(0, 5)} ${hora(x.barra_em)}</td><td><b class="gold">${ctx.esc(g === '4H' ? 'Âncora 4H' : g || '')}</b> <span class="small muted">${ctx.esc(st || '')}</span></td>
-            <td><span class="d-dir ${x.direcao}">${ctx.esc(x.direcao)}</span></td><td class="r num">${n0(ctx, x.preco)}</td><td class="r num">${n0(ctx, x.stop)}</td><td class="r num">${n0(ctx, x.alvo)}</td>
-            <td class="r" style="white-space:nowrap"><button type="button" class="btn btn-gold" style="min-height:34px;padding:0 12px" data-lx-operei="${x.id}">Operei</button> <button type="button" class="btn btn-ghost" style="min-height:34px;padding:0 10px" data-lx-ignorar="${x.id}">Não operei</button></td></tr>`;
+        return `<tr><td class="num lp-q">${ctx.dBR(brtParts(new Date(x.recebido_em)).data).slice(0, 5)} ${hora(x.barra_em)}</td><td class="lp-s"><b class="gold">${ctx.esc(g === '4H' ? 'Âncora 4H' : g || '')}</b> <span class="small muted">${ctx.esc(st || '')}</span></td>
+            <td class="lp-d"><span class="d-dir ${x.direcao}">${ctx.esc(x.direcao)}</span></td><td class="r num lp-n" data-l="Entrada">${n0(ctx, x.preco)}</td><td class="r num lp-n" data-l="Stop">${n0(ctx, x.stop)}</td><td class="r num lp-n" data-l="Alvo">${n0(ctx, x.alvo)}</td>
+            <td class="r lp-a" style="white-space:nowrap"><button type="button" class="btn btn-gold" style="min-height:34px;padding:0 12px" data-lx-operei="${x.id}">Operei</button> <button type="button" class="btn btn-ghost" style="min-height:34px;padding:0 10px" data-lx-ignorar="${x.id}">Não operei</button></td></tr>`;
     }
-    const tabelaPend = (ctx, P) => `<table><thead><tr><th>Quando</th><th>Sinal</th><th>Direção</th><th class="r">Entrada</th><th class="r">Stop</th><th class="r">Alvo</th><th></th></tr></thead><tbody>${P.slice(0, 8).map(x => linhaPend(ctx, x)).join('')}</tbody></table>`;
+    const tabelaPend = (ctx, P) => `<table class="lx-pend"><thead><tr><th>Quando</th><th>Sinal</th><th>Direção</th><th class="r">Entrada</th><th class="r">Stop</th><th class="r">Alvo</th><th></th></tr></thead><tbody>${P.slice(0, 8).map(x => linhaPend(ctx, x)).join('')}</tbody></table>`;
     function ligarPendentes(ctx, ent) {
         document.querySelectorAll('[data-lx-operei]').forEach(b => b.onclick = () => {
             const x = (ent || ctx.cache.lxEnt || []).find(y => y.id === b.dataset.lxOperei); if (!x) return;
@@ -114,7 +114,7 @@
                 linha(`Saúde (últ. ${D.saude_n})`, D.saude_n ? `${D.saude_r >= 0 ? '+' : ''}${ctx.num(D.saude_r, 1)}R | PF ${D.saude_pf == null ? '--' : ctx.num(D.saude_pf, 2)} | ${ctx.num(D.saude_acerto, 0)}%` : '--', D.saude_r >= 0 ? COR.pos : COR.neg),
                 linha('Status do setup', D.saude_status === 'fase ruim' ? '⚠️ Fase ruim: reduza a mão' : D.saude_status === 'fase normal' ? '✅ Fase normal' : 'Pouca amostra', D.saude_status === 'fase ruim' ? COR.neg : D.saude_status === 'fase normal' ? COR.pos : COR.muted),
                 linha('Gráfico', `${ctx.esc(D.ticker || '')} | ${D.grafico_9m ? '9m OK' : 'use 9m'}`, D.grafico_9m ? COR.pos : '#FFD54F')].join('') : '<div class="empty">Sem dados do indicador.</div>';
-            return `<div class="page-h"><h1>Trading Desk<span class="dot">·</span><em>Painel LECTNEX</em></h1></div>
+            return `<div class="page-h"><h1>Trading<span class="dot">·</span><em>Painel LECTNEX</em></h1></div>
             <div style="margin-bottom:14px">${aviso}</div>
             <div class="grid lx-g" style="margin-bottom:14px">
                 <section class="panel lx-painel"><div class="d-tit"><div><h2>LECTNEX PRO 3.6</h2><p>${D ? `candle das ${hora(u.barra_em)} · ${ctx.dBR(ultDia)}` : 'aguardando o indicador'}</p></div></div>

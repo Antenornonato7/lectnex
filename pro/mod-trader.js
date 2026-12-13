@@ -387,7 +387,7 @@
             ${L.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
                 ${kpi(ctx, 'Resultado líquido', `<span class="pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</span>`, `${m.n} operações · custos ${ctx.brl(m.custos)}`)}
                 ${kpi(ctx, 'Expectativa por operação', `<span class="pv ${ctx.cls(m.exp)}">${ctx.brl(m.exp)}</span>`, m.expR != null ? `${ctx.num(m.expR, 2)}R por operação` : 'informe o stop para ver em R')}
-                ${kpi(ctx, 'Payoff', m.payoff != null ? ctx.num(m.payoff, 2) : '—', 'ganho médio ÷ perda média')}
+                ${kpi(ctx, 'Payoff', m.payoff != null ? ctx.num(m.payoff, 2) : '—', 'ganho médio ÷ perda média (razão)')}
                 ${kpi(ctx, 'Profit factor', m.pf != null ? ctx.num(m.pf, 2) : '—', 'soma dos ganhos ÷ soma das perdas')}
                 ${kpi(ctx, 'Drawdown máximo', `<span class="pv neg">${ctx.brl(m.dd)}</span>`, `maior sequência de perdas: ${m.maxSeq}`)}
                 ${kpi(ctx, 'Dias operados', dias.length, dias.length ? `melhor <span class="pv pos">${ctx.brl(Math.max(...dias))}</span> · pior <span class="pv neg">${ctx.brl(Math.min(...dias))}</span>` : '')}
