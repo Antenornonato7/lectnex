@@ -1,5 +1,5 @@
 """Pacote social da semana montado pelo Claude (com Grok, ChatGPT e Gemini) e entregue no Telegram privado do dono.
-Pasta social/AAAA-MM-DD/: x.json ({"seg 14/12 · 8h40": "texto", ...}) e, se houver, carrossel/*.jpg + carrossel/legenda.txt.
+Pasta social/AAAA-MM-DD/: discord.json ({"canal": "texto markdown"}), x.json ({"seg 14/12 · 8h40": "texto", ...}) e, se houver, carrossel/*.jpg + carrossel/legenda.txt.
 Uso: python3 scripts/pacote_social.py social/2026-12-14"""
 import glob
 import json
@@ -34,4 +34,9 @@ if os.path.exists(xs) and partes in ('tudo', 'x'):
     for quando, texto in P.items():
         tg('sendMessage', chat_id=ig.admin(), text=f'⏰ {quando}')
         tg('sendMessage', chat_id=ig.admin(), text=texto, disable_web_page_preview=True)
+dcs = os.path.join(pasta, 'discord.json')
+if os.path.exists(dcs) and partes in ('tudo', 'discord'):
+    import discord_post as dc
+    for canal, texto in json.load(open(dcs, encoding='utf-8')).items():
+        dc.postar(canal, md=texto)
 print('ok', len(car), 'imagens')
