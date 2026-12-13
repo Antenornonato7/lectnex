@@ -22,9 +22,23 @@
    "impacto": {
     "win": "volatil"
    },
-   "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS). Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
+   "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS); consenso da Trading Economics. Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
    "tipo": "atividade-china",
-   "anterior": "produção +4,8% e varejo +0,4% em 12 meses (out)"
+   "anterior": "produção +4,8% e varejo +0,4% em 12 meses (out)",
+   "consenso": "produção +4,9% e varejo +0,7% em 12 meses"
+  },
+  {
+   "data": "2026-12-14",
+   "hora": "dia todo",
+   "pais": "US",
+   "evento": "Cúpula do G20 em Miami (14 e 15/12), com encontro Trump–Xi",
+   "importancia": 2,
+   "impacto": {
+    "win": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "A trégua comercial EUA–China de Busan vence em 10/1; Lula terá bilateral com Xi Jinping. Sinais sobre tarifas mexem em minério, Vale e no dólar global.",
+   "tipo": "g20"
   },
   {
    "data": "2026-12-15",
@@ -89,7 +103,8 @@
     "wdo": "volatil"
    },
    "nota": "Complementa a leitura de atividade americana na semana do varejo.",
-   "tipo": "producao-industrial-eua"
+   "tipo": "producao-industrial-eua",
+   "anterior": "−0,4% no mês"
   },
   {
    "data": "2026-12-16",
@@ -102,7 +117,8 @@
     "di": "volatil"
    },
    "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
-   "tipo": "pmi-eua"
+   "tipo": "pmi-eua",
+   "anterior": "indústria 53,8; serviços 53,8"
   },
   {
    "data": "2026-12-16",
@@ -126,7 +142,8 @@
     "wdo": "volatil"
    },
    "nota": "Sai no dia da decisão do BCE; confirma a leitura preliminar de novembro.",
-   "tipo": "inflacao-zona-euro"
+   "tipo": "inflacao-zona-euro",
+   "anterior": "prévia de nov: 3,7% em 12 meses"
   },
   {
    "data": "2026-12-17",
@@ -151,7 +168,7 @@
    "impacto": {
     "wdo": "volatil"
    },
-   "nota": "Juros mais altos lá fora reduzem o diferencial a favor do real.",
+   "nota": "Mercado dividido entre alta de 0,25 p.p. e manutenção em 4,00%. Juros mais altos lá fora reduzem o diferencial a favor do real.",
    "tipo": "boe"
   },
   {
@@ -164,8 +181,10 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Segundo a Agência Estado, o BCE deve elevar os juros; mexe no euro, no DXY e no apetite por emergentes.",
-   "tipo": "bce"
+   "nota": "Newsquawk, Trading Economics e FXStreet apontam alta de 0,25 p.p.; mexe no euro, no DXY e no apetite por emergentes.",
+   "tipo": "bce",
+   "anterior": "2,50% (taxa de depósito)",
+   "consenso": "alta para 2,75%"
   },
   {
    "data": "2026-12-17",
@@ -191,7 +210,21 @@
     "wdo": "volatil"
    },
    "nota": "Sai junto com os pedidos de seguro-desemprego.",
-   "tipo": "philly-fed"
+   "tipo": "philly-fed",
+   "anterior": "6,3"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "a definir",
+   "pais": "BR",
+   "evento": "Votação do Orçamento 2027 (LOA) no Congresso — previsão",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Calendário da CMO prevê votar o relatório final em 16/12 e o plenário do Congresso em 17/12 (Agência Câmara); a meta fiscal de 2027 mexe no DI longo.",
+   "tipo": "orcamento"
   },
   {
    "data": "2026-12-18",
@@ -214,8 +247,10 @@
    "impacto": {
     "wdo": "volatil"
    },
-   "nota": "Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
-   "tipo": "boj"
+   "nota": "Segundo a Newsquawk, todos os 70 economistas da pesquisa Reuters esperam alta. Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
+   "tipo": "boj",
+   "anterior": "1,25%",
+   "consenso": "alta para 1,50%"
   }
  ]
 }
