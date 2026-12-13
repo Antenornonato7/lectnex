@@ -469,7 +469,7 @@
         // Faixa de cotações (topo): carrega quando o navegador estiver livre, depois da primeira pintura
         if (!now && type === 'ticker-tape') {
             if (!host.dataset.tvWaiting) {
-                host.dataset.tvWaiting = '1'; host.innerHTML = '<div class="lx-skel-block"></div>';
+                host.dataset.tvWaiting = '1'; host.innerHTML = '<div class="lx-skel-block lx-lex-carrega" role="status" aria-label="Carregando gráfico"></div>';
                 const go = () => LX.tv(id, type, cfg, true);
                 const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200));
                 if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
@@ -477,7 +477,7 @@
             return;
         }
         if (!now && tvIO) {
-            if (!host.dataset.tvWaiting) { host.dataset.tvWaiting = '1'; host.innerHTML = '<div class="lx-skel-block"></div>'; tvIO.observe(host); }
+            if (!host.dataset.tvWaiting) { host.dataset.tvWaiting = '1'; host.innerHTML = '<div class="lx-skel-block lx-lex-carrega" role="status" aria-label="Carregando gráfico"></div>'; tvIO.observe(host); }
             return;
         }
         host.dataset.tvLoaded = '1';
@@ -809,7 +809,7 @@
             if (res.length) {
                 let last = null;
                 res.forEach(r => { const g = qRaw.trim() ? 'RESULTADOS' : (catLabel[r.cat] || ''); if (g !== last) { html += sec(g); last = g; } html += rowHTML(r, rows.length); rows.push(r); });
-            } else if (!ans) html += `<div class="p-6 text-center text-xs text-slate-500">Nada encontrado para “${LX.esc(qRaw)}”. Tente um ticker (PETR4), um código (VENC, RISCO) ou uma conta (150 win).</div>`;
+            } else if (!ans) html += `<div class="p-6 text-center text-xs text-slate-500"><img src="assets/lex/p/lex-investigando.webp" width="256" height="256" alt="" class="lx-lex-vazio" loading="lazy">Nada encontrado para “${LX.esc(qRaw)}”. Tente um ticker (PETR4), um código (VENC, RISCO) ou uma conta (150 win).</div>`;
         }
         pal.rows = rows; if (pal.sel >= rows.length) pal.sel = Math.max(0, rows.length - 1);
         list.innerHTML = html;
