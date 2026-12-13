@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-mercado.jpg">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Comece por aqui", "description": "O Lectnex em 1 minuto: leitura de mercado diária, calculadora de risco e calendário que mexe no WIN e WDO. Grátis, educacional, direto ao ponto.", "url": "https://lectnex.com.br/comece.html", "inLanguage": "pt-BR", "publisher": {"@id": "https://lectnex.com.br/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lectnex", "item": "https://lectnex.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Comece por aqui", "item": "https://lectnex.com.br/comece.html"}]}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261210i">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,8 @@
         <section class="border-y border-slate-300 dark:border-lect-borderDark bg-white dark:bg-[#08111F]">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <h2 class="font-display text-2xl font-bold text-center">Seu dia com o Lectnex</h2>
-                <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
+                <p id="dia-prog" class="text-center font-mono text-xs text-slate-500 mt-2">Marque o que já fez hoje · fica salvo só neste aparelho e zera amanhã</p>
+                <ol id="dia-lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
                     <li class="term-panel p-4"><span class="font-mono text-sm font-bold text-lect-teal">7h45</span><strong class="block mt-1">Leitura do Dia</strong><span class="text-sm text-slate-600 dark:text-slate-400">No site, no seu e-mail e no Telegram.</span></li>
                     <li class="term-panel p-4"><span class="font-mono text-sm font-bold text-lect-teal">8h45</span><strong class="block mt-1">Plano do Dia</strong><span class="text-sm text-slate-600 dark:text-slate-400">Aviso no celular com o contrato vigente e os dados fortes do dia. No site, defina seu limite de perda e faça o checklist antes de abrir. <a href="futuros.html#plano" class="text-lect-teal underline">Abrir o Plano</a></span></li>
                     <li class="term-panel p-4"><span class="font-mono text-sm font-bold text-lect-teal">Durante o pregão</span><strong class="block mt-1">Alertas de surpresa</strong><span class="text-sm text-slate-600 dark:text-slate-400">Dado fora do consenso? Aviso na hora, e 5 min antes de cada dado forte.</span></li>
@@ -134,5 +135,23 @@
     <div id="lx-footer"></div>
 
     <script src="assets/lectnex-core.js?v=20261206a"></script><span id="lx-pronto" hidden></span>
+    <script>
+    /* "Seu dia com o Lectnex" como checklist do dia (localStorage, zera a cada dia) */
+    (function () {
+        const ol = document.getElementById('dia-lista'), pg = document.getElementById('dia-prog'); if (!ol) return;
+        const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }), KEY = 'lectnex-dia-checklist';
+        let st = {}; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); st = o.d === hoje ? o.m || {} : {}; } catch (_) { }
+        const lis = [...ol.children];
+        const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify({ d: hoje, m: st })); } catch (_) { } };
+        const prog = () => { const n = lis.filter((_, i) => st[i]).length; pg.innerHTML = n ? `<b class="text-lect-teal">${n} de ${lis.length}</b> feitos hoje${n === lis.length ? ' · dia completo ✓' : ''}` : 'Marque o que já fez hoje · fica salvo só neste aparelho e zera amanhã'; };
+        lis.forEach((li, i) => {
+            li.classList.add('relative', 'pr-12');
+            li.insertAdjacentHTML('beforeend', `<label class="absolute top-3 right-3 cursor-pointer"><span class="sr-only">Feito</span><input type="checkbox" class="w-5 h-5 accent-[#00756C] cursor-pointer"></label>`);
+            const cb = li.querySelector('input'); cb.checked = !!st[i]; li.classList.toggle('opacity-60', cb.checked);
+            cb.onchange = () => { st[i] = cb.checked; if (!cb.checked) delete st[i]; li.classList.toggle('opacity-60', cb.checked); salvar(); prog(); };
+        });
+        prog();
+    })();
+    </script>
 </body>
 </html>

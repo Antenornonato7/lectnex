@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex", "url": "https://lectnex.com.br/futuros.html", "description": "Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261213a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1126,7 +1126,10 @@
             window.__rkUlt = { a: asset, stop, alvo: tgt, qtd: qty, risco: Math.round(loss * 100) / 100 };
             $('rk-o-qtynote').textContent = num('rk-qty') > 0 ? `sugerido: ${auto}` : 'pelo risco definido';
             $('rk-o-loss').textContent = '−' + LX.brl(loss);
-            $('rk-o-losspct').textContent = `${LX.pct(cap ? loss / cap * 100 : 0)} do capital`;
+            const rkPct = cap ? loss / cap * 100 : 0, rkAlto = rkPct > 2;
+            $('rk-o-losspct').innerHTML = `${LX.pct(rkPct)} do capital${rkAlto ? ' · <b class="text-lect-orange">acima de 2%: risco alto para um trade só</b>' : ''}`;
+            $('rk-riskpct').classList.toggle('!border-lect-orange', num('rk-riskpct') > 2);
+            $('rk-riskpct').title = num('rk-riskpct') > 2 ? 'Acima de 2% por trade, poucas perdas seguidas já levam a conta a um drawdown grande' : '';
             $('rk-o-gain').textContent = '+' + LX.brl(gain);
             $('rk-o-gainnet').textContent = `líquido de custos · IR 20% → ${LX.brl(gain * 0.8)}`;
             const rr = lossPer > 0 ? gainPer / lossPer : 0;
