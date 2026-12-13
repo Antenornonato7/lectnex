@@ -38,5 +38,14 @@ dcs = os.path.join(pasta, 'discord.json')
 if os.path.exists(dcs) and partes in ('tudo', 'discord'):
     import discord_post as dc
     for canal, texto in json.load(open(dcs, encoding='utf-8')).items():
-        dc.postar(canal, md=texto)
+        if canal.startswith('forum:'):  # canal de fórum: cria um tópico com título (primeira linha) e o resto como mensagem
+            titulo, _, corpo = texto.partition('\n')
+            try:
+                cid = dc.canal(canal[6:])
+                dc._req('POST', f'/channels/{cid}/threads', {'name': titulo.replace('*', '').strip()[:95], 'message': {'content': corpo.strip()[:1990]}})
+                print(f'::notice::Discord: tópico criado em #{canal[6:]}')
+            except Exception as e:
+                print(f'::warning::Discord: falha no fórum #{canal[6:]}: {e}')
+        else:
+            dc.postar(canal, md=texto)
 print('ok', len(car), 'imagens')
