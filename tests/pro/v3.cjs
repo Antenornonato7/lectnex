@@ -41,12 +41,12 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
       await p.click('[data-cat="research"]'); await p.waitForTimeout(200); (await p.isVisible('.item[data-go="screener"]')) ? ok('menu: categoria Research abre') : erro('menu: categoria não abre');
       await p.click('#fav-mod'); await p.waitForTimeout(200); (await p.textContent('#side')).includes('Favoritos') ? ok('favoritar módulo aparece no menu') : erro('favoritos no menu');
       await p.click('.item[data-go="correlacoes"]'); await p.clock.runFor(1500); await p.click('[data-cat="trader"]'); await p.waitForTimeout(150); await p.click('.item[data-go="desk"]'); await p.clock.runFor(1500); await p.waitForFunction(() => document.querySelector('#crumb').textContent.includes('Trading Desk'), null, { timeout: 8000 }).catch(() => { }); (await p.textContent('#side')).includes('Recentes') ? ok('módulos recentes no menu') : erro('recentes');
-      (await p.textContent('#crumb')).includes('Trading Desk') ? ok('cabeçalho mostra Trading Desk') : erro('cabeçalho');
+      (await p.textContent('#crumb')).includes('Trading') ? ok('cabeçalho mostra Trading') : erro('cabeçalho');
       await p.click('#side-recolher'); await p.waitForTimeout(300); const wSide = await p.$eval('#side', e => e.getBoundingClientRect().width); wSide < 80 ? ok(`menu recolhido (${Math.round(wSide)}px)`) : erro('menu não recolheu');
       await p.hover('[data-cat="mi"]'); await p.waitForTimeout(200); (await p.isVisible('.side-tip')) ? ok('tooltip no menu recolhido') : erro('tooltip');
       if (OUT) await p.screenshot({ path: `${OUT}/menu-recolhido-1440.png` });
       await p.click('#side-recolher'); await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('Ctrl+K');
-      await p.fill('#search-q', 'monitor'); await p.waitForTimeout(100); const rb = await p.textContent('#search-res'); rb.includes('Market') ? ok('busca encontra o Market Overview') : erro('busca: ' + rb.slice(0, 100));
+      await p.fill('#search-q', 'monitor'); await p.waitForTimeout(100); const rb = await p.textContent('#search-res'); rb.includes('Visão do mercado') ? ok('busca encontra a Visão do mercado') : erro('busca: ' + rb.slice(0, 100));
       await p.keyboard.press('Escape');
       await p.goto(BASE + '/pro/?tema=ouro#/correlacoes'); await p.clock.runFor(2000); (await p.textContent('#crumb')).includes('Matriz de correlação') ? ok('rota antiga #/correlacoes continua funcionando') : erro('rota antiga');
       await ctx.close(); }

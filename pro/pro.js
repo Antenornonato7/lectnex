@@ -1,5 +1,5 @@
 /* estado vazio ilustrado (ilustrações da série Lectnex, geradas no Gemini; sem imagem, cai no texto puro) */
-window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src="img/vazio-${img}-240.webp" srcset="img/vazio-${img}-240.webp 240w, img/vazio-${img}-480.webp 480w" sizes="160px" width="480" height="480" alt="" loading="lazy" decoding="async" onerror="this.remove()"><b>${titulo}</b><p>${texto}</p>${href ? `<a class="btn" href="${href}">${rotulo}</a>` : ''}</div>`;
+window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src="img/vazio-${img}-240.webp" srcset="img/vazio-${img}-240.webp 240w, img/vazio-${img}-480.webp 480w" sizes="160px" width="480" height="480" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div><b>${titulo}</b><p>${texto}</p>${href ? `<a class="btn" href="${href}">${rotulo}</a>` : ''}</div></div>`;
 /* Lectnex PRO · Private Terminal (Fase 1: fundação).
    Segurança: a página só decide o que MOSTRAR. Quem protege os dados é o banco (Row Level Security em
    supabase/migrations/0001_fundacao.sql): sem e-mail autorizado, nenhuma consulta devolve dado privado.
@@ -52,24 +52,24 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ----------
        Arquitetura 3.0: seções (Workspace, Research Center, Intelligence Lab, System) → categorias → páginas.
        Os ids das páginas antigas não mudam: links e favoritos salvos continuam funcionando. */
-    const SECOES = { ws: 'Workspace', rc: 'Research Center', il: 'Intelligence Lab', sy: 'System' };
+    const SECOES = { ws: 'Área de trabalho', rc: 'Análises', il: 'Laboratório', sy: 'Sistema' };
     const GRUPOS = [
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
             ['visao', 'Visão geral', 1, true]] },
-        { id: 'mi', secao: 'ws', nome: 'Market Intelligence', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
-            ['market', 'Market Overview', 4], ['premarket', 'Pre-Market Intelligence', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
+        { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
+            ['market', 'Visão do mercado', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
-        { id: 'trader', secao: 'ws', nome: 'Trading Desk', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
-            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário de trading', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
-        { id: 'investimentos', secao: 'ws', nome: 'Wealth Management', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
+        { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
+            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
+        { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
-        { id: 'research', secao: 'rc', nome: 'Research Center', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
+        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
             ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
             ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
-        { id: 'ai', secao: 'il', nome: 'Intelligence Lab', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
+        { id: 'ai', secao: 'il', nome: 'Laboratório', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
             ['assistente', 'Lectnex AI', 6], ['backtest', 'Backtests', 5], ['quantlab', 'Análise quantitativa', 5], ['documentos', 'Documentos', 6], ['importacao', 'Importação', 2], ['alertas', 'Central de alertas', 6]] },
-        { id: 'sistema', secao: 'sy', nome: 'System', ico: I.sistema, sub: 'Configurações · Fontes · Segurança · Backup', itens: [
+        { id: 'sistema', secao: 'sy', nome: 'Sistema', ico: I.sistema, sub: 'Configurações · Fontes · Segurança · Backup', itens: [
             ['config', 'Configurações', 1, true], ['fontes', 'Fontes de dados', 1, true], ['seguranca', 'Segurança', 1, true], ['backups', 'Backup e exportação', 7], ['busca', 'Busca global', 1, true]] }
     ];
     // o que cada módulo vai ter (do documento do projeto) e o que do site atual será reaproveitado

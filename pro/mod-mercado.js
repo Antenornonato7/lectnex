@@ -251,7 +251,7 @@
             for (let i = 1; i < ds.length; i++) { const r = (sp[ds[i]] / sp[ds[i - 1]] - 1) * 100; if (Math.abs(r) < 1) continue; const j = di.findIndex(k => k > ds[i]); if (j <= 0) continue; est[r < 0 ? 'cai' : 'sobe'].push((ib[di[j]] / ib[di[j - 1]] - 1) * 100); }
             const resumo = a => { if (!a.length) return '—'; const b = a.slice().sort((x, y) => x - y), md = b[Math.floor((b.length - 1) / 2)], m = a.reduce((x, y) => x + y, 0) / a.length; return `mediana <b class="${ctx.cls(md)}">${ctx.pct(md)}</b> · média ${ctx.pct(m)} · de ${ctx.pct(b[0])} a ${ctx.pct(b[b.length - 1])}`; };
             const quando = Object.values(q).map(x => x.quando).filter(Boolean).sort().pop();
-            return `${cab('Market Intelligence', 'Pre-Market Intelligence')}
+            return `${cab('Mercado', 'Pré-mercado')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
                 ${kpi('Ibovespa (último fechamento)', ibU ? ctx.num(ibU, 0) : '—', ibU && ibA ? `<span class="${ctx.cls(ibU - ibA)}">${ctx.pct((ibU / ibA - 1) * 100)}</span> em ${ctx.dBR(di[di.length - 1])}` : '')}
                 ${kpi('Cotações', quando ? new Date(quando).toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, ctx.BRT)) : '—', 'horário de Brasília, atraso de ~15 min')}

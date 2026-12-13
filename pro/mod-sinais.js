@@ -41,14 +41,14 @@
                 ctx.sb.from('pro_webhook_tokens').select('id,nome,final,ativo,criado_em,ultimo_uso').order('criado_em', { ascending: false }),
                 ctx.sb.from('pro_sinais').select('*').order('recebido_em', { ascending: false }).limit(200),
                 ctx.sb.from('pro_webhook_falhas').select('*').order('quando', { ascending: false }).limit(20)]);
-            if (t.error || s.error) return `<div class="page-h"><h1>Trading Desk<span class="dot">·</span><em>Indicador LECTNEX</em></h1></div><div class="alert">Não foi possível ler os alertas (${ctx.esc((t.error || s.error).message || '')}).</div>`;
+            if (t.error || s.error) return `<div class="page-h"><h1>Trading<span class="dot">·</span><em>Indicador LECTNEX</em></h1></div><div class="alert">Não foi possível ler os alertas (${ctx.esc((t.error || s.error).message || '')}).</div>`;
             const toks = t.data || [], sin = s.data || [], fal = f.data || [], hoje = new Date().toLocaleDateString('sv-SE', ctx.BRT);
             const ativos = toks.filter(x => x.ativo), deHoje = sin.filter(x => new Date(x.recebido_em).toLocaleDateString('sv-SE', ctx.BRT) === hoje), f24 = fal.filter(x => Date.now() - new Date(x.quando) < 864e5);
             const filtro = ctx.cache.sinFiltro || '', L = filtro ? sin.filter(x => x.tipo === filtro) : sin;
             const card = (lbl, v, sub, cor) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val" ${cor ? `style="color:${cor}"` : ''}>${v}</div><div class="sub">${sub}</div></div></div>`;
             const P = prefsPush(ctx), ios = /iphone|ipad|ipod/i.test(navigator.userAgent), inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
             const evento = x => `${ctx.esc(NOME[x.tipo] || x.tipo)}${extra(x, 'grau') && extra(x, 'grau') !== '4H' && x.tipo.startsWith('entrada') ? ` <b class="gold">${ctx.esc(extra(x, 'grau'))}</b>` : ''}`;
-            return `<div class="page-h"><h1>Trading Desk<span class="dot">·</span><em>Indicador LECTNEX</em></h1></div>
+            return `<div class="page-h"><h1>Trading<span class="dot">·</span><em>Indicador LECTNEX</em></h1></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:14px">
                 ${card('Webhook', ativos.length ? 'Ativo' : 'Sem endereço', ativos.length ? `${ativos.length} endereço(s) válido(s)` : 'gere o endereço abaixo', ativos.length ? 'var(--pos)' : 'var(--gold2)')}
                 ${card('Último alerta', sin[0] ? quando(ctx, sin[0].recebido_em) : '—', sin[0] ? `${ctx.esc(NOME[sin[0].tipo] || sin[0].tipo)} · ${ctx.esc(sin[0].contrato || sin[0].ticker)}` : 'nenhum recebido ainda')}
