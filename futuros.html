@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex", "url": "https://lectnex.com.br/futuros.html", "description": "Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261210i">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213a">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -367,7 +367,7 @@
                                 <span class="term-label block">Curva de capital e drawdown · 100 trades <span class="lx-demo">SIMULAÇÃO</span></span>
                                 <span class="text-[11px] text-slate-500">Um caminho possível com seus parâmetros. Embaixo, em vermelho, o quanto a conta fica abaixo do último topo.</span>
                             </div>
-                            <button id="rk-play" type="button" class="px-3 py-1.5 bg-lect-orange hover:bg-orange-600 text-white font-mono text-[11px] font-bold inline-flex items-center gap-1.5"><i class="ph-bold ph-shuffle"></i>SORTEAR OUTRA SEQUÊNCIA</button>
+                            <button id="rk-play" type="button" class="px-3 py-1.5 bg-lect-orange hover:bg-orange-400 text-lect-navy font-mono text-[11px] font-bold inline-flex items-center gap-1.5"><i class="ph-bold ph-shuffle"></i>SORTEAR OUTRA SEQUÊNCIA</button>
                         </div>
                         <div id="rk-chart" class="relative bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-2"></div>
                         <div id="rk-run" class="mt-2 font-mono text-[11px] text-slate-600 dark:text-slate-300"></div>
@@ -595,7 +595,7 @@
                 const head = (sub) => `<div class="flex items-center justify-between gap-2"><span class="term-label font-bold text-lect-teal flex items-center gap-1.5"><i class="ph-bold ph-flag-checkered"></i>FECHAMENTO DO DIA</span>${sub || ''}</div>`;
                 if (cl) {
                     box.innerHTML = `<div class="p-5 space-y-3">${head(`<button type="button" id="pd-reopen" class="font-mono text-[10px] text-slate-500 hover:text-lect-teal"><i class="ph-bold ph-arrow-counter-clockwise"></i> reabrir</button>`)}
-                        <div class="p-3 ${cl.ok ? 'bg-emerald-600' : 'bg-lect-orange'} text-white text-sm font-bold flex items-center gap-2"><i class="ph-fill ${cl.ok ? 'ph-seal-check' : 'ph-warning'} text-xl"></i>Dia encerrado às ${LX.esc(cl.at)} · ${cl.ok ? 'plano seguido' : 'plano não seguido'} · disciplina ${cl.nota}/5</div>
+                        <div class="p-3 ${cl.ok ? 'bg-emerald-700 text-white' : 'bg-lect-orange text-lect-navy'} text-sm font-bold flex items-center gap-2"><i class="ph-fill ${cl.ok ? 'ph-seal-check' : 'ph-warning'} text-xl"></i>Dia encerrado às ${LX.esc(cl.at)} · ${cl.ok ? 'plano seguido' : 'plano não seguido'} · disciplina ${cl.nota}/5</div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${resumo}${regras}</div>
                         ${cl.licao ? `<p class="text-sm border-l-4 border-lect-teal pl-3 text-slate-600 dark:text-slate-300"><span class="term-label block">LIÇÃO DO DIA</span>${LX.esc(cl.licao)}</p>` : ''}
                         <a href="#diario" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-lect-teal hover:underline">Ver no Diário de Trades e no IR do mês <i class="ph-bold ph-arrow-down"></i></a></div>`;
@@ -606,7 +606,7 @@
                     box.innerHTML = `<div class="px-5 py-3 flex items-center gap-2 text-xs text-slate-500"><i class="ph-bold ph-flag-checkered text-lect-teal"></i>Ao fim do pregão, encerre o dia aqui: resultado, regras seguidas e a lição do dia. As operações do placar já vão sozinhas para o Diário e o IR.</div>`;
                     return;
                 }
-                const notas = [1, 2, 3, 4, 5].map(n => `<button type="button" data-nota="${n}" aria-pressed="${pdDraft.nota === n}" class="w-9 h-9 font-mono font-bold border ${pdDraft.nota === n ? 'bg-lect-teal text-white border-lect-teal' : 'border-slate-300 dark:border-lect-borderDark hover:border-lect-teal'}">${n}</button>`).join('');
+                const notas = [1, 2, 3, 4, 5].map(n => `<button type="button" data-nota="${n}" aria-pressed="${pdDraft.nota === n}" class="w-9 h-9 font-mono font-bold border ${pdDraft.nota === n ? 'bg-lect-tealDark text-white border-lect-teal' : 'border-slate-300 dark:border-lect-borderDark hover:border-lect-teal'}">${n}</button>`).join('');
                 box.innerHTML = `<div class="p-5 space-y-4">${head(nowM >= 18 * 60 + 25 ? '<span class="font-mono text-[10px] text-lect-orange font-bold">PREGÃO ENCERRADO</span>' : '')}
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${resumo}${regras}</div>
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
@@ -634,7 +634,7 @@
                 $('pd-lbl-loss').textContent = lim ? '−' + LX.brl(lim, 0) : ''; $('pd-lbl-gain').textContent = goal ? '+' + LX.brl(goal, 0) : '';
                 const hitLoss = lim > 0 && pnl <= -lim, hitTr = maxtr && n >= maxtr, hitGoal = goal && pnl >= goal;
                 const msg = hitLoss ? `<div class="p-2.5 bg-rose-600 text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Limite diário atingido. Pare de operar hoje; o registro continua liberado para anotar tudo.</div>`
-                    : hitTr ? `<div class="p-2.5 bg-lect-orange text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Você chegou ao máximo de ${maxtr} operações. Pare por hoje.</div>`
+                    : hitTr ? `<div class="p-2.5 bg-lect-orange text-lect-navy text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Você chegou ao máximo de ${maxtr} operações. Pare por hoje.</div>`
                     : hitGoal ? `<div class="p-2.5 bg-emerald-600 text-white text-xs font-bold"><i class="ph-fill ph-trophy"></i> Meta batida! Proteja o resultado: pare ou reduza a mão.</div>` : '';
                 $('pd-score').innerHTML = `<div class="flex items-baseline justify-between font-mono"><span class="text-[11px] text-slate-500">${n} operaç${n === 1 ? 'ão' : 'ões'}${n ? ` · ${hoje.trades.filter(x => tv(x) > 0).length} ganhos` : ''}</span><strong class="text-xl ${LX.signClass(pnl)}">${pnl >= 0 ? '+' : '−'}${LX.brl(Math.abs(pnl))}</strong></div>` + (lim > 0 ? `<div class="mt-1 font-mono text-[11px] ${hitLoss ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-500'}">${hitLoss ? `Limite diário atingido (${LX.brl(lim, 0)})` : `Faltam ${LX.brl(lim + Math.min(0, pnl), 0)} até o limite de perda do dia`}</div>` : '') + (msg ? `<div class="mt-2">${msg}</div>` : '');
                 const np = (hoje.planos || []).length;
