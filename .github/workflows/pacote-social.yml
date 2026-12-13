@@ -8,6 +8,9 @@ on:
       pasta:
         description: 'Pasta do pacote (ex.: social/2026-12-14)'
         required: true
+      partes:
+        description: 'tudo, x ou carrossel'
+        default: 'tudo'
 
 permissions:
   contents: write
@@ -26,6 +29,7 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           PASTA: ${{ inputs.pasta }}
+          PARTES: ${{ inputs.partes }}
         run: |
           pip install -q pillow==12.0.0 || pip install -q pillow
-          python3 scripts/pacote_social.py "$PASTA"
+          python3 scripts/pacote_social.py "$PASTA" "$PARTES"

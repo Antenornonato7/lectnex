@@ -10,14 +10,28 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'coletor'))
 import instagram as ig  # noqa: E402
 
 pasta = sys.argv[1]
+partes = (sys.argv[2] if len(sys.argv) > 2 else 'tudo').strip() or 'tudo'
+
+
+def tg(*a, **k):
+    # a rede do runner às vezes derruba a conexão com o Telegram: tenta de novo antes de desistir
+    import time
+    for i in range(4):
+        try:
+            return ig.tg(*a, **k)
+        except Exception:
+            if i == 3: raise
+            time.sleep(3 * (i + 1))
+
+
 car = sorted(glob.glob(os.path.join(pasta, 'carrossel', '*.jpg')))
-if car:
+if car and partes in ('tudo', 'carrossel'):
     ig.propor('carrossel', os.path.join(pasta, 'carrossel', 'legenda.txt'), car)
 xs = os.path.join(pasta, 'x.json')
-if os.path.exists(xs):
+if os.path.exists(xs) and partes in ('tudo', 'x'):
     P = json.load(open(xs, encoding='utf-8'))
-    ig.tg('sendMessage', chat_id=ig.admin(), text=f'🐦 Posts da semana para o X ({len(P)}): um por mensagem, com o dia e o horário sugeridos. Números conferidos no BCB, IBGE e B3.')
+    tg('sendMessage', chat_id=ig.admin(), text=f'🐦 Posts da semana para o X ({len(P)}): um por mensagem, com o dia e o horário sugeridos. Números conferidos no BCB, IBGE e B3.')
     for quando, texto in P.items():
-        ig.tg('sendMessage', chat_id=ig.admin(), text=f'⏰ {quando}')
-        ig.tg('sendMessage', chat_id=ig.admin(), text=texto, disable_web_page_preview=True)
+        tg('sendMessage', chat_id=ig.admin(), text=f'⏰ {quando}')
+        tg('sendMessage', chat_id=ig.admin(), text=texto, disable_web_page_preview=True)
 print('ok', len(car), 'imagens')
