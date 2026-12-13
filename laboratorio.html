@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-academia.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "Course", "name": "Academia Lectnex", "description": "Lições curtas e interativas sobre Selic, renda fixa, ações, dividendos e day trade de WIN e WDO, com quiz, glossário e simuladores. Gratuito e no seu ritmo.", "url": "https://lectnex.com.br/laboratorio.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "provider": {"@id": "https://lectnex.com.br/#org"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261213a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,9 @@
                 <button onclick="switchLabTab('valuation')" id="lab-tab-btn-valuation" data-lab-tab><i class="ph-bold ph-scales"></i>Preço teto</button>
                 <button onclick="switchLabTab('rf')" id="lab-tab-btn-rf" data-lab-tab><i class="ph-bold ph-bank"></i>Renda fixa</button>
             </nav>
+
+            <!-- últimas simulações salvas neste aparelho (localStorage) -->
+            <div id="lab-salvas" class="hidden mb-6 term-panel p-4"></div>
 
             <!-- ======================================================================================== -->
             <!-- ACADEMIA: TRILHAS, LIÇÕES INTERATIVAS E GLOSSÁRIO (conteúdo em assets/lectnex-academia.js) -->
@@ -943,6 +946,41 @@
 
         if (paramTab && ['academia', 'sistema', 'acoes', 'trade', 'proventos', 'valuation', 'rf'].includes(paramTab)) switchLabTab(paramTab);
         else switchLabTab('academia');
+    </script>
+    <script>
+    /* Salvar simulação: guarda até 5 simulações neste aparelho e reabre com um clique */
+    (function () {
+        const KEY = 'lectnex-lab-salvas', NOME = { trade: 'Compra & venda', proventos: 'Dividendos & JCP', valuation: 'Preço teto', rf: 'Renda fixa' };
+        const ler = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+        const gravar = L => { try { localStorage.setItem(KEY, JSON.stringify(L.slice(0, 5))); } catch (_) { } };
+        const campos = t => [...document.querySelectorAll(`#lab-panel-${t} input[id], #lab-panel-${t} select[id]`)].filter(el => el.type !== 'button' && el.type !== 'file');
+        const resumo = (t, v) => { const c = campos(t).slice(0, 3).map(el => { const x = v[el.id]; if (x == null || x === '') return ''; return el.tagName === 'SELECT' ? (el.querySelector(`option[value="${CSS.escape(x)}"]`) || {}).textContent || x : x; }).filter(Boolean); return c.join(' · '); };
+        const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function lista() {
+            const box = document.getElementById('lab-salvas'), L = ler(); if (!box) return;
+            box.classList.toggle('hidden', !L.length); if (!L.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="term-label font-bold flex items-center gap-1.5"><i class="ph-bold ph-bookmark-simple text-lect-teal"></i>SUAS ÚLTIMAS SIMULAÇÕES · NESTE APARELHO</span><button type="button" id="lab-salvas-limpar" class="font-mono text-[10px] text-slate-500 hover:text-rose-600">limpar</button></div>
+                <div class="flex flex-wrap gap-2">${L.map((x, i) => `<button type="button" data-sv="${i}" class="text-left px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark hover:border-lect-teal"><b class="block text-xs">${esc(NOME[x.t] || x.t)}</b><span class="font-mono text-[10px] text-slate-500">${esc(x.r || '')} · ${esc(x.d)}</span></button>`).join('')}</div>`;
+            box.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => abrir(ler()[+b.dataset.sv]));
+            document.getElementById('lab-salvas-limpar').onclick = () => { gravar([]); lista(); };
+        }
+        function abrir(x) {
+            if (!x) return; switchLabTab(x.t);
+            campos(x.t).forEach(el => { if (x.v[el.id] == null) return; if (el.type === 'checkbox') el.checked = !!x.v[el.id]; else el.value = x.v[el.id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+            document.getElementById('lab-panel-' + x.t).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        Object.keys(NOME).forEach(t => {
+            const p = document.getElementById('lab-panel-' + t); if (!p) return;
+            p.insertAdjacentHTML('afterbegin', `<div class="flex justify-end"><button type="button" data-salvar="${t}" class="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal"><i class="ph-bold ph-bookmark-simple"></i><span>Salvar esta simulação</span></button></div>`);
+        });
+        document.querySelectorAll('[data-salvar]').forEach(b => b.onclick = () => {
+            const t = b.dataset.salvar, v = {}; campos(t).forEach(el => { v[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+            const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            gravar([{ t, v, r: resumo(t, v), d }].concat(ler())); lista();
+            const sp = b.querySelector('span'); sp.textContent = 'Salva ✓'; setTimeout(() => { sp.textContent = 'Salvar esta simulação'; }, 1600);
+        });
+        lista();
+    })();
     </script>
 </body>
 </html>

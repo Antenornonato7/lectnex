@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-macro.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Macro & Juros: Copom, Focus e Curva DI | Lectnex", "url": "https://lectnex.com.br/macro.html", "description": "Entenda o porquê do preço: ciclo da Selic, Boletim Focus ao vivo, leitura da curva DI, regimes de risco e o mapa “E se…?” de como cada notícia chega ao WIN e ao WDO.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261210b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261213b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,6 +407,18 @@
                 <div class="mt-4" style="animation:txIn .45s ease .5s both"><span class="term-label font-bold flex items-center gap-1.5"><i class="ph-bold ph-monitor text-lect-orange"></i>NA SUA TELA</span><div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 mt-2">${chips}</div></div>`;
             document.getElementById('tx-watch').innerHTML = e.watch.map(x => `<li class="flex gap-2"><i class="ph-bold ph-check text-lect-teal mt-0.5 shrink-0"></i><span>${x}</span></li>`).join('');
             document.getElementById('tx-fail').textContent = e.fail;
+            // copiar o caminho em texto (para mandar no WhatsApp/Telegram durante o pregão)
+            const txH = document.getElementById('tx-head');
+            txH.insertAdjacentHTML('beforeend', `<button type="button" id="tx-copy" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal"><i class="ph-bold ph-copy"></i><span>Copiar resumo</span></button>`);
+            document.getElementById('tx-copy').onclick = async ev => {
+                const seta = v => v >= 2 ? '▲▲' : v === 1 ? '▲' : v <= -2 ? '▼▼' : v === -1 ? '▼' : '=';
+                const txt = [`E SE… ${e.title}`, '', ...e.steps.map((st, i) => `${i + 1}. ${st[0]}: ${st[1]}`), '',
+                    'Na tela: ' + TX_ASSETS.map(([k, l]) => `${k} ${seta(e.m[k])}`).join(' · '), '', 'O que observar:', ...e.watch.map(w => '• ' + w.replace(/<[^>]+>/g, '')), '',
+                    'Quando falha: ' + e.fail, '', 'Reação típica, não é garantia nem recomendação.', 'lectnex.com.br/macro.html#educacao'].join('\n');
+                const b = ev.currentTarget.querySelector('span');
+                try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado ✓'; } catch (_) { b.textContent = 'Não deu para copiar'; }
+                setTimeout(() => { b.textContent = 'Copiar resumo'; }, 1800);
+            };
             document.getElementById('tx-thead').innerHTML = `<tr class="text-[10px] text-slate-500 uppercase"><th class="text-left font-bold px-5 py-2">Evento</th>${TX_ASSETS.map(a => `<th class="font-bold px-2 py-2 text-center">${a[1]}</th>`).join('')}</tr>`;
             document.getElementById('tx-tbody').innerHTML = TX.map((x, i) => `<tr onclick="txPick(${i}, true)" class="cursor-pointer border-t border-slate-100 dark:border-lect-borderDark ${i === txSel ? 'bg-lect-teal/10' : 'hover:bg-slate-50 dark:hover:bg-lect-bgDark'}"><td class="px-5 py-2 font-sans font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="ph-bold ${x.icon} text-lect-teal mr-1.5"></i>${x.short}</td>${TX_ASSETS.map(a => `<td class="text-center px-2 py-2">${txArrow(x.m[a[0]])}</td>`).join('')}</tr>`).join('');
         }
