@@ -70,4 +70,28 @@ if os.path.exists(xs) and partes in ('reel',):
         legenda = P[chave].strip() + '\n\nSiga @lectnex.oficial e salve para revisar.\nConteúdo educacional, não é recomendação.\n\n#daytrade #miniindice #minidolar #B3 #mercadofinanceiro'
         kit.registrar_video(mp4, legenda=legenda, chave='reel-post', nome='Reel do post do dia', x=P[chave])
         ig.kit_instagram(so=['reel-post'])
+rs = os.path.join(pasta, 'reel.json')
+if os.path.exists(rs) and partes == 'publicar':
+    # Reel aprovado pelo dono no chat: publica direto no Instagram e no Facebook e manda para o TikTok (rascunho na caixa de entrada)
+    R = json.load(open(rs, encoding='utf-8'))
+    sha = os.environ.get('GITHUB_SHA', 'main')
+    url = R.get('video_url') or f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')}/{sha}/{pasta}/reel.mp4"
+    p = {'video': url, 'legenda': R['legenda'], 'tipo': 'reel'}
+    msgs = []
+    link = ig.publicar(p); msgs.append(f'✅ Instagram: {link}'); print(f'::notice::Instagram publicado: {link}')
+    try:
+        msgs.append(f'✅ Facebook: {ig.publicar_facebook(p)}')
+    except Exception as e:
+        msgs.append(f'⚠️ Facebook: {str(e)[:150]}')
+    if os.environ.get('TIKTOK_CLIENT_KEY'):
+        try:
+            import tiktok
+            tiktok.rascunho(url); msgs.append('🎵 TikTok: rascunho na caixa de entrada do app (abra o TikTok e toque em publicar; a legenda vem na próxima mensagem)')
+            tg('sendMessage', chat_id=ig.admin(), text='\n'.join(msgs), disable_web_page_preview=True)
+            tiktok.enviar_legenda(R['legenda'])
+            msgs = []
+        except Exception as e:
+            msgs.append(f'⚠️ TikTok: {(str(e) or e.__class__.__name__)[:150]}')
+    if msgs:
+        tg('sendMessage', chat_id=ig.admin(), text='\n'.join(msgs), disable_web_page_preview=True)
 print('ok', len(car), 'imagens')
