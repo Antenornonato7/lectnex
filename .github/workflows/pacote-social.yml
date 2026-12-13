@@ -1,15 +1,15 @@
 # Pacote social da semana (X + carrossel) montado pelo Claude e mandado no Telegram privado do dono para aprovar e postar.
 name: Pacote social
-run-name: "Pacote social ${{ inputs.pasta }}"
+run-name: "${{ inputs.partes == 'reel' && 'Reel do post do dia' || format('Pacote social {0}', inputs.pasta) }}"
 
 on:
   workflow_dispatch:
     inputs:
       pasta:
-        description: 'Pasta do pacote (ex.: social/2026-12-14)'
+        description: 'Pasta do pacote (ex.: social/2026-12-14) ou auto (semana corrente)'
         required: true
       partes:
-        description: 'tudo, x, carrossel ou discord'
+        description: 'tudo, x, carrossel, discord ou reel'
         default: 'tudo'
 
 permissions:
@@ -33,4 +33,5 @@ jobs:
           PARTES: ${{ inputs.partes }}
         run: |
           pip install -q pillow==12.0.0 || pip install -q pillow
+          [ "$PARTES" = reel ] && { command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null; }
           python3 scripts/pacote_social.py "$PASTA" "$PARTES"

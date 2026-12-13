@@ -10,6 +10,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'coletor'))
 import instagram as ig  # noqa: E402
 
 pasta = sys.argv[1]
+if pasta in ('auto', 'social/auto'):  # pasta da semana corrente (segunda-feira, horário de Brasília)
+    import datetime as _dt
+    _h = _dt.datetime.now(ig.BRT).date()
+    pasta = f'social/{_h - _dt.timedelta(days=_h.weekday())}'
 partes = (sys.argv[2] if len(sys.argv) > 2 else 'tudo').strip() or 'tudo'
 
 
@@ -48,4 +52,22 @@ if os.path.exists(dcs) and partes in ('tudo', 'discord'):
                 print(f'::warning::Discord: falha no fórum #{canal[6:]}: {e}')
         else:
             dc.postar(canal, md=texto)
+if os.path.exists(xs) and partes in ('reel',):
+    # Reel/TikTok do post do dia: vídeo do texto do X de hoje, guardado no kit e proposto no Telegram com o botão de publicar
+    import datetime as _dt
+    import subprocess
+    sys.path.insert(0, os.path.dirname(__file__))
+    import kit
+    hoje = _dt.datetime.now(ig.BRT)
+    P = json.load(open(xs, encoding='utf-8'))
+    chave = next((k for k in P if f'{hoje:%d/%m}' in k), None)
+    if not chave:
+        print(f'::notice::Sem post do X para {hoje:%d/%m} em {pasta}: sem Reel hoje.')
+    else:
+        txt = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'post.txt'); open(txt, 'w', encoding='utf-8').write(P[chave])
+        mp4 = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'reel-post.mp4')
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'reel_post.py'), txt, mp4, chave.split('·')[0].strip()], check=True)
+        legenda = P[chave].strip() + '\n\nSiga @lectnex.oficial e salve para revisar.\nConteúdo educacional, não é recomendação.\n\n#daytrade #miniindice #minidolar #B3 #mercadofinanceiro'
+        kit.registrar_video(mp4, legenda=legenda, chave='reel-post', nome='Reel do post do dia', x=P[chave])
+        ig.kit_instagram(so=['reel-post'])
 print('ok', len(car), 'imagens')
