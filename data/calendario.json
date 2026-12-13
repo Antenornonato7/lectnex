@@ -1,6 +1,23 @@
 {
-  "atualizado_em": "2026-12-12T07:50:00-03:00",
+  "atualizado_em": "2026-12-13T07:55:00-03:00",
   "eventos": [
+    {
+      "data": "2026-12-14",
+      "hora": "dia todo",
+      "pais": "US",
+      "evento": "Cúpula do G20 em Miami (14 e 15/12), com encontro Trump–Xi",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "A trégua comercial EUA–China de Busan vence em 10/1; Lula terá bilateral com Xi Jinping. Sinais sobre tarifas mexem em minério, Vale e no dólar global.",
+      "tipo": "g20",
+      "surpresa": null
+    },
     {
       "data": "2026-12-14",
       "hora": "08h25",
@@ -24,12 +41,12 @@
       "evento": "Produção industrial e vendas no varejo da China (nov)",
       "importancia": 2,
       "anterior": "produção +4,8% e varejo +0,4% em 12 meses (out)",
-      "consenso": null,
+      "consenso": "produção +4,9% e varejo +0,7% em 12 meses",
       "resultado": null,
       "impacto": {
         "win": "volatil"
       },
-      "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS). Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
+      "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS); consenso da Trading Economics. Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
       "tipo": "atividade-china",
       "surpresa": null
     },
@@ -122,7 +139,7 @@
       "pais": "US",
       "evento": "Produção industrial dos EUA (nov)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "−0,4% no mês",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -138,7 +155,7 @@
       "pais": "US",
       "evento": "PMIs preliminares S&P Global dos EUA (dez)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "indústria 53,8; serviços 53,8",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -155,7 +172,7 @@
       "pais": "EU",
       "evento": "Inflação ao consumidor da zona do euro — final (nov)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "prévia de nov: 3,7% em 12 meses",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -194,7 +211,7 @@
       "impacto": {
         "wdo": "volatil"
       },
-      "nota": "Juros mais altos lá fora reduzem o diferencial a favor do real.",
+      "nota": "Mercado dividido entre alta de 0,25 p.p. e manutenção em 4,00%. Juros mais altos lá fora reduzem o diferencial a favor do real.",
       "tipo": "boe",
       "surpresa": null
     },
@@ -204,14 +221,14 @@
       "pais": "EU",
       "evento": "Decisão de juros do BCE",
       "importancia": 3,
-      "anterior": null,
-      "consenso": null,
+      "anterior": "2,50% (taxa de depósito)",
+      "consenso": "alta para 2,75%",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Segundo a Agência Estado, o BCE deve elevar os juros; mexe no euro, no DXY e no apetite por emergentes.",
+      "nota": "Newsquawk, Trading Economics e FXStreet apontam alta de 0,25 p.p.; mexe no euro, no DXY e no apetite por emergentes.",
       "tipo": "bce",
       "surpresa": null
     },
@@ -238,7 +255,7 @@
       "pais": "US",
       "evento": "Índice de atividade do Fed da Filadélfia (dez)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "6,3",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -249,18 +266,35 @@
       "surpresa": null
     },
     {
-      "data": "2026-12-18",
-      "hora": "madrugada",
-      "pais": "JP",
-      "evento": "Decisão de juros do Banco do Japão",
+      "data": "2026-12-17",
+      "hora": "a definir",
+      "pais": "BR",
+      "evento": "Votação do Orçamento 2027 (LOA) no Congresso — previsão",
       "importancia": 2,
       "anterior": null,
       "consenso": null,
       "resultado": null,
       "impacto": {
+        "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
+      "nota": "Calendário da CMO prevê votar o relatório final em 16/12 e o plenário do Congresso em 17/12 (Agência Câmara); a meta fiscal de 2027 mexe no DI longo.",
+      "tipo": "orcamento",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-18",
+      "hora": "madrugada",
+      "pais": "JP",
+      "evento": "Decisão de juros do Banco do Japão",
+      "importancia": 2,
+      "anterior": "1,25%",
+      "consenso": "alta para 1,50%",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Segundo a Newsquawk, todos os 70 economistas da pesquisa Reuters esperam alta. Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
       "tipo": "boj",
       "surpresa": null
     },

@@ -1,44 +1,44 @@
 {
   "tipo": "sem-pregao",
-  "data": "2026-12-12",
-  "gerado_em": "2026-12-12T07:50:00-03:00",
-  "titulo": "PEC promulgada; semana tem ata do Copom, RPM e vencimento do WIN",
+  "data": "2026-12-13",
+  "gerado_em": "2026-12-13T07:55:00-03:00",
+  "titulo": "Lula vai ao G20 sem fechar ministério; petróleo na mínima desde agosto",
   "resumo": [
-    "Na sexta, o Ibovespa caiu 0,24%, a 165.174,38 pontos (cerca de −3% na semana), pressionado pela Petrobras (PN −3,94%) com o petróleo em queda; o dólar à vista recuou 0,54%, a R$ 5,7503, mas subiu 0,74% na semana.",
-    "O Congresso promulgou na sexta a PEC do ajuste fiscal; segundo a CNN Brasil, a economia anual estimada caiu de R$ 78,4 bi para R$ 70 bi depois das mudanças na Câmara. O tamanho menor do ajuste continua no preço do DI longo e do câmbio.",
-    "Lá fora, o S&P 500 subiu 0,28% e o Nasdaq 1,09% na sexta, com a recuperação dos chips, mas fecharam a semana em queda de 3,2% e 2,5%; o Treasury de 10 anos recuou a 4,88% e o petróleo WTI caiu 6,06%, a cerca de US$ 77.",
-    "A semana tem ata do Copom na terça (8h), vencimento do WIN na quarta (16), Relatório de Política Monetária do BC e decisões do BCE e do Banco da Inglaterra na quinta, e Banco do Japão na sexta.",
-    "Até a manhã de sábado não encontramos fato novo relevante para o mercado brasileiro no fim de semana; a abertura de segunda tende a depender do exterior, do Focus das 8h25 e da rolagem do WIN."
+    "No último pregão (sexta), o Ibovespa caiu 0,24%, a 165.174,38 pontos (cerca de −3% na semana), e o dólar à vista recuou 0,54%, a R$ 5,7503, mas subiu 0,74% na semana; é desse ponto que WIN e WDO partem na segunda.",
+    "No sábado, Lula adiou o anúncio dos novos ministros para depois da viagem ao G20 em Miami (14 e 15/12), onde terá encontro bilateral com Xi Jinping; o nome da Fazenda para 2027 (Luiz Carlos Trabuco) já estava definido desde 26/11, e o restante da equipe segue em aberto.",
+    "O petróleo fechou a sexta na mínima desde agosto: segundo a Reuters, o Brent caiu 6%, a US$ 84,77, e o WTI 5,75%, a US$ 77,20, com a votação na Câmara dos EUA para limitar a guerra com o Irã e a troca de governo em Israel. Petróleo mais barato pesa em Petrobras e PRIO no WIN e alivia a inflação no DI.",
+    "O risco no Golfo não sumiu: segundo a agência marítima britânica UKMTO, um petroleiro foi atingido por um projétil no Estreito de Ormuz na sexta, e o Irã alega que outro navio bateu numa mina no sábado; a reabertura do petróleo na noite de domingo pode refletir isso.",
+    "A semana tem G20 com Trump e Xi (seg e ter), ata do Copom (ter 8h), vencimento do WIN (qua 16), votação prevista do Orçamento 2027 e decisões do BCE e do Banco da Inglaterra (qui) e do Banco do Japão (sex), com BCE e BoJ esperados em alta de juros."
   ],
   "pontos": [
     {
-      "titulo": "Ata do Copom sai terça às 8h",
-      "texto": "Detalha a Selic mantida em 13,75%; pistas sobre o próximo passo mexem nos vértices curtos do DI."
+      "titulo": "G20 em Miami com encontro Trump–Xi",
+      "texto": "Trégua comercial EUA–China vence em 10/1; sinais sobre tarifas mexem em minério, Vale e no dólar global."
     },
     {
-      "titulo": "Vencimento do WIN na quarta (16)",
-      "texto": "A rolagem para fevereiro concentra volume no início da semana e pode ampliar oscilações no mini índice."
+      "titulo": "Petróleo na mínima desde agosto",
+      "texto": "Brent a US$ 84,77 pesa em Petrobras e PRIO no WIN e alivia a inflação esperada nos juros do DI."
     },
     {
-      "titulo": "PEC fiscal promulgada com economia menor",
-      "texto": "Economia anual caiu de R$ 78,4 bi para R$ 70 bi; o tamanho do ajuste segue no prêmio do DI e do dólar."
+      "titulo": "Rolagem do WIN antes do vencimento de quarta",
+      "texto": "Migração para o contrato de fevereiro concentra volume na segunda e pode distorcer a leitura de fluxo."
     }
   ],
   "destaques": [
     {
       "hora": "seg 8h25",
       "evento": "Boletim Focus (BCB)",
-      "por_que": "Primeiras projeções depois do IPCA de novembro (+0,36%) e da Selic mantida; revisões de inflação mexem no DI."
+      "por_que": "Primeiras projeções depois do IPCA de novembro (+0,36%) e da Selic mantida em 13,75%; revisões de inflação mexem no DI."
     },
     {
-      "hora": "seg dia",
-      "evento": "Rolagem do WIN para o contrato de fevereiro",
-      "por_que": "Vencimento na quarta (16); a migração de posições concentra volume e pode distorcer a leitura de fluxo."
+      "hora": "seg/ter",
+      "evento": "Cúpula do G20 em Miami (Trump, Xi e Lula)",
+      "por_que": "Encontro Trump–Xi e bilateral Lula–Xi; qualquer sinal sobre a trégua comercial mexe em minério, Vale e no apetite por emergentes."
     },
     {
       "hora": "seg 23h",
       "evento": "Produção industrial e varejo da China (nov)",
-      "por_que": "Em outubro, produção +4,8% e varejo +0,4% em 12 meses; dado fraco pesa em minério e Vale no pregão de terça."
+      "por_que": "Consenso de +4,9% na produção e +0,7% no varejo em 12 meses; dado fraco pesa em minério e Vale no pregão de terça."
     }
   ],
   "exterior": [
@@ -46,53 +46,61 @@
     { "ativo": "Nasdaq (sex)", "variacao": "+1,09%" },
     { "ativo": "Dow Jones (sex)", "variacao": "−0,31%" },
     { "ativo": "Treasury 10 anos", "variacao": "−4,6 bps (4,88%)" },
-    { "ativo": "Petróleo WTI", "variacao": "−6,06%" },
-    { "ativo": "DXY (sex, 17h16)", "variacao": "−0,18%" }
+    { "ativo": "Brent (sex)", "variacao": "−6,00% (US$ 84,77)" },
+    { "ativo": "WTI (sex)", "variacao": "−5,75% (US$ 77,20)" }
   ],
   "noticias": [
     {
-      "titulo": "Congresso promulga PEC do ajuste fiscal; economia anual cai para R$ 70 bi",
-      "fonte": "CNN Brasil",
-      "hora": "17h52 (sex)",
-      "url": "https://www.cnnbrasil.com.br/politica/congresso-promulga-pec-do-ajuste-fiscal-proposta-pelo-governo-lula/",
-      "por_que": "A PEC cria gatilho ligado à dívida e limita o crescimento real das despesas a 1,8% ao ano, mas o corte de emendas caiu de 30% para 10% e a trava de repasses a estados e municípios saiu. Um ajuste menor que o desenhado mantém o prêmio de risco no DI longo e no câmbio.",
+      "titulo": "Lula adia anúncio de ministros para depois do G20 e terá bilateral com Xi em Miami",
+      "fonte": "Correio Braziliense",
+      "hora": "13h12 (sáb)",
+      "url": "https://www.correiobraziliense.com.br/politica/2026/12/7553520-lula-adia-anuncio-de-novos-ministros-para-depois-de-viagem-aos-eua.html",
+      "por_que": "Lula disse em live que só fecha o ministério e os partidos aliados na volta dos EUA; viaja domingo e terá encontros com Xi Jinping e com os líderes de Canadá e México. A demora mantém em aberto a base no Congresso na semana da votação do Orçamento, um ponto de atenção para o DI longo.",
+      "impacto": { "di": "neutro" }
+    },
+    {
+      "titulo": "Petróleo cai 6% e vai à mínima desde agosto com menor tensão no Irã",
+      "fonte": "Reuters (via Business Standard)",
+      "hora": "00h48 (dom)",
+      "url": "https://www.business-standard.com/markets/commodities/oil-prices-slump-6-to-lowest-since-august-on-easing-iran-war-concerns-126121300144_1.html",
+      "por_que": "Brent a US$ 84,77 e WTI a US$ 77,20 depois da votação na Câmara dos EUA para limitar a guerra e da posse de Gadi Eisenkot como premiê de Israel; analistas citados lembram que o mercado precifica a chance de paz, não a paz. Petróleo em queda pesa em Petrobras no WIN e alivia a inflação.",
+      "impacto": { "win": "baixa", "di": "baixa" }
+    },
+    {
+      "titulo": "Navio é atingido no Estreito de Ormuz, segundo a agência marítima britânica",
+      "fonte": "Times of Israel",
+      "hora": "sáb",
+      "url": "https://www.timesofisrael.com/liveblog-december-12-2026/",
+      "por_que": "Segundo a UKMTO, um petroleiro foi atingido por projétil desconhecido a cerca de 15 milhas náuticas de Khasab (Omã), sem feridos. Novos ataques na rota do petróleo podem devolver parte do prêmio de risco na reabertura de domingo à noite.",
       "impacto": { "wdo": "alta", "di": "alta" }
     },
     {
-      "titulo": "Dólar cai a R$ 5,75 na sexta, seguindo o exterior, mas sobe 0,74% na semana",
-      "fonte": "InfoMoney",
-      "hora": "17h18 (sex)",
-      "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-11122026/",
-      "por_que": "O dólar global devolveu parte da alta que veio com a elevação de juros do Fed, e os Treasuries recuaram; IPCA e IBC-Br tiveram efeito limitado. O WDO entra na semana com o câmbio perto de R$ 5,75 e o DXY em 105,5.",
-      "impacto": { "wdo": "baixa" }
+      "titulo": "G20 em Miami começa segunda com Trump e Xi; trégua comercial vence em 10 de janeiro",
+      "fonte": "Trading Economics",
+      "hora": "sex",
+      "url": "https://tradingeconomics.com/articles/12112026162654.htm",
+      "por_que": "A cúpula de 14 e 15/12 deve ter encontro entre Trump e Xi; a trégua comercial de Busan expira em 10/1. Sinal de prorrogação tende a ajudar minério e emergentes; impasse pesa em Vale e favorece o dólar.",
+      "impacto": { "win": "neutro", "wdo": "neutro" }
     },
     {
-      "titulo": "S&P 500 sobe 0,3% e Nasdaq 1,1% com chips, mas Wall Street tem a pior semana desde novembro",
-      "fonte": "AP (via Yahoo Finance)",
-      "hora": "18h25 (sex)",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html",
-      "por_que": "Na semana, S&P 500 −3,2%, Dow −3,5% e Nasdaq −2,5%, depois da alta de juros do Fed e das dúvidas sobre o financiamento da IA. A trégua de sexta e o juro americano mais baixo aliviam um pouco o ambiente para emergentes.",
-      "impacto": { "win": "alta", "di": "baixa" }
-    },
-    {
-      "titulo": "Petróleo cai quase 6% e Brent vai à mínima em quatro meses; mercado vê chance de alta do Fed em janeiro",
-      "fonte": "Yahoo Finance",
-      "hora": "18h13 (sex)",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html",
-      "por_que": "O Brent caiu para perto de US$ 83 com a votação na Câmara dos EUA para limitar a guerra com o Irã e a saída de Netanyahu do cargo; segundo o diretor do Fed Christopher Waller, a precificação de alta em janeiro subiu para cerca de 75%. Petróleo mais barato pesa em Petrobras e PRIO no WIN e alivia a inflação.",
-      "impacto": { "win": "baixa", "di": "baixa" }
+      "titulo": "Depois do Fed, BCE e Banco do Japão devem subir juros nesta semana",
+      "fonte": "Newsquawk",
+      "hora": "sex",
+      "url": "https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation",
+      "por_que": "BCE deve levar a taxa de depósito de 2,50% para 2,75% (qui) e o BoJ de 1,25% para 1,50% (sex), com o Banco da Inglaterra dividido; o Fed subiu para 4,00%–4,25% em 9/12. Juros mais altos lá fora estreitam o diferencial a favor do real.",
+      "impacto": { "wdo": "alta", "di": "alta" }
     }
   ],
   "proximo_pregao": {
     "data": "2026-12-14",
-    "o_que_esperar": "A segunda abre a última semana cheia do ano, com a rolagem do WIN antes do vencimento de quarta e o Focus às 8h25; sem fato novo no fim de semana, o exterior e o petróleo tendem a dar o tom até a ata do Copom na terça."
+    "o_que_esperar": "A segunda abre com o petróleo na mínima desde agosto, a rolagem do WIN antes do vencimento de quarta e o Focus às 8h25; o G20 em Miami e qualquer novidade sobre o ministério de Lula ou sobre Ormuz podem mexer no dólar e no DI ao longo do dia."
   },
   "fontes": [
-    { "titulo": "Canal Rural (Estadão Conteúdo) — Ibovespa fecha em queda de 0,24% e dólar comercial recua 0,54%", "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-em-queda-de-024-e-dolar-comercial-recua-054/" },
     { "titulo": "InfoMoney — Dólar hoje cai a R$ 5,75, seguindo queda no exterior; na semana, alta é de 0,74%", "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-11122026/" },
-    { "titulo": "CNN Brasil — Congresso promulga PEC do ajuste fiscal proposta pelo governo Lula", "url": "https://www.cnnbrasil.com.br/politica/congresso-promulga-pec-do-ajuste-fiscal-proposta-pelo-governo-lula/" },
-    { "titulo": "AP (via Yahoo Finance) — How major US stock indexes fared Friday 12/11/2026", "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html" },
-    { "titulo": "Yahoo Finance — Stock market today: Dow, S&P 500, Nasdaq post weekly losses after volatile sell-off", "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html" },
-    { "titulo": "Suno — Ibovespa perde 13 mil pontos em dezembro e Petrobras despenca 4%", "url": "https://www.suno.com.br/noticias/ibovespa-hoje-11-dezembro-queda-semanal-petrobras/" }
+    { "titulo": "Canal Rural (Estadão Conteúdo) — Ibovespa fecha em queda de 0,24% e dólar comercial recua 0,54%", "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-em-queda-de-024-e-dolar-comercial-recua-054/" },
+    { "titulo": "Correio Braziliense — Lula adia anúncio de novos ministros para depois de viagem aos EUA", "url": "https://www.correiobraziliense.com.br/politica/2026/12/7553520-lula-adia-anuncio-de-novos-ministros-para-depois-de-viagem-aos-eua.html" },
+    { "titulo": "Reuters (via Business Standard) — Oil prices slump 6% to lowest since August on easing Iran war concerns", "url": "https://www.business-standard.com/markets/commodities/oil-prices-slump-6-to-lowest-since-august-on-easing-iran-war-concerns-126121300144_1.html" },
+    { "titulo": "Newsquawk — Week in Focus 14–18th Dec 2026", "url": "https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation" },
+    { "titulo": "Trading Economics — Week Ahead, Dec 14th", "url": "https://tradingeconomics.com/articles/12112026162654.htm" }
   ]
 }
