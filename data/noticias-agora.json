@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T15:08-03:00",
+  "atualizado_em": "2026-12-14T15:38-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -239,11 +239,35 @@
     ],
     [
      "14:50",
-     163460.0
+     163436.0
     ],
     [
-     "14:53",
-     163467.0
+     "14:55",
+     163351.0
+    ],
+    [
+     "15:00",
+     163459.0
+    ],
+    [
+     "15:05",
+     163534.0
+    ],
+    [
+     "15:10",
+     163681.0
+    ],
+    [
+     "15:15",
+     163452.0
+    ],
+    [
+     "15:20",
+     163505.0
+    ],
+    [
+     "15:23",
+     163484.0
     ]
    ]
   },
@@ -544,11 +568,35 @@
     ],
     [
      "15:05",
-     5.7848
+     5.7858
     ],
     [
-     "15:08",
-     5.7842
+     "15:10",
+     5.7861
+    ],
+    [
+     "15:15",
+     5.7878
+    ],
+    [
+     "15:20",
+     5.7863
+    ],
+    [
+     "15:25",
+     5.7827
+    ],
+    [
+     "15:30",
+     5.7817
+    ],
+    [
+     "15:35",
+     5.7792
+    ],
+    [
+     "15:38",
+     5.7772
     ]
    ]
   },
@@ -979,8 +1027,36 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.25,
     "dolar30": 0.03
+   },
+   {
+    "hora": "15:30",
+    "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:36",
+    "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1586,14 +1662,33 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+   "publicado": "2026-12-14T15:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+   "publicado": "2026-12-14T15:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQV8xaHZKTE5ydXdadjE1VjZuTHlaRVNpNHFpR3h6M0EtMnJNNEc4S3hESmtMT01nMmlaanFDMlBYQkJxNDlNSGtvcDItVGo4WWU2clB0Vlo4ekxGaVM0OHVKRDN5Nko4Sk9Gb0lnc1BFTDVWMFZEM0Z4NHNjUE1NYXBqWVRQNE85MHhzRzllVXQzbGQwU0lDYjhnVFRjcEFibEFnMUp2aUFKYXV5V2R2MWZPS2pvbnBNZm12RHNyRmJLSlRxMWI3NG9aQVI4SXZUNGhXeQ?oc=5",
-   "titulo": "Líder do Fed descarta bolha de IA e aposta em \"impulso para a economia\"",
-   "em": "2026-12-13T18:33:08+00:00"
-  },
   {
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPVENQcjdXY2ctUXI4VUxSN2llMDRpQm9keE02UTdURXVYU1ZodXRIN0s0R1NIdFRlY0J0aERWU21aM2tzWlp5aVd1YmFuVVlFVmNWck80RngxUS11OGRiVEtuelBxWjNpSFJRMld5M2F0T3pTc28xM09Dam9uYnFQTkJab2R5WGg4ZUlYWnliT3pkNERMcG1oMFd0VzZSUG5BWUhKcjc1dkpJYmtXS2czcTZRMlVFdzdOVTBXOGhjc215aWVBd2tkdUM3eXQ4RjQ?oc=5",
    "titulo": "Ibovespa tenta reverter maré vermelha de olho no G20; Ibovespa em dólar sobe nesta segunda-feira (14)",
@@ -1620,18 +1715,42 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T15:08-03:00",
+ "atualizado_em": "2026-12-14T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+   "publicado": "2026-12-14T15:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+   "publicado": "2026-12-14T15:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ajuste fiscal não admite exceções",
    "fonte": "Folha",
@@ -1658,17 +1777,6 @@
    ]
   },
   {
-   "titulo": "Jim Cramer says these are two stocks to buy for your kids",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/14/jim-cramer-says-these-are-two-stocks-to-buy-for-your-kids.html",
-   "publicado": "2026-12-14T13:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa começa a semana sob pressão e dólar vai a R$ 5,78; Vale cai mais de 3% com tombo do minério",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
@@ -1692,21 +1800,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua com pressão da Vale e temor fiscal; dólar avança",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFBGSTc0Wl9raFNOZVE4eWhEQ0oxUkNydXV4X3Z5WnJORllmRXF3STQ5OTFOZjNEenAzZXJ5c1ZmOHBvX2hnQS1hOXlYOXJEUWJzTDVVZjhXWnJ5bUVFbDA3bFg2NWdYTHVFS2VuS2NkYVFHNjJtY2FSOEVQaVIzeHZDZWZ4dzZPLUQ3SHB2NjhicDZNVTkyQVBEeXBWVUx2cGxVVkhR?oc=5",
-   "publicado": "2026-12-14T13:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   }
  ]
 }
