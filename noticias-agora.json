@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:06-03:00",
+  "atualizado_em": "2026-12-14T11:08-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -47,11 +47,11 @@
     ],
     [
      "10:50",
-     163804.0
+     163828.0
     ],
     [
-     "10:51",
-     163813.0
+     "10:53",
+     163866.0
     ]
    ]
   },
@@ -160,11 +160,11 @@
     ],
     [
      "11:05",
-     5.7648
+     5.7743
     ],
     [
-     "11:06",
-     5.7653
+     "11:08",
+     5.7762
     ]
    ]
   },
@@ -358,7 +358,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.12,
+    "ibov30": -0.11,
     "dolar30": -0.12
    },
    {
@@ -401,6 +401,19 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:06",
+    "titulo": "Empresários veem inflação maior e pioram previsões para PIB, aponta BC",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdWNQRnB3aDZ3bmxHUUZPZldzWGl4LXY3a1NrWk1KVFRMZ2szMGs1UFpjM2NjOU1hWi1NSFBScURyQUhmMXBORjR4N2liR0pKRkQ0cF9lems0M2p0NWVVWDBzMmpjS2UxdENsT1RVd0dtUExJdk9IRHpXWmJhM2NrakdZSzRXYUxQeHl1VFhDTm5LUUViRm5kTUNFQi1uSVhNdmE2YXFnc1llV1ZnWFpJQlk5aUtqUGlEVG8xZ2NYRXhRamwwdzFV?oc=5",
+    "impacto": "alto",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -848,6 +861,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Empresários veem inflação maior e pioram previsões para PIB, aponta BC",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdWNQRnB3aDZ3bmxHUUZPZldzWGl4LXY3a1NrWk1KVFRMZ2szMGs1UFpjM2NjOU1hWi1NSFBScURyQUhmMXBORjR4N2liR0pKRkQ0cF9lems0M2p0NWVVWDBzMmpjS2UxdENsT1RVd0dtUExJdk9IRHpXWmJhM2NrakdZSzRXYUxQeHl1VFhDTm5LUUViRm5kTUNFQi1uSVhNdmE2YXFnc1llV1ZnWFpJQlk5aUtqUGlEVG8xZ2NYRXhRamwwdzFV?oc=5",
+   "publicado": "2026-12-14T11:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -892,7 +916,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:06-03:00",
+ "atualizado_em": "2026-12-14T11:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -900,10 +924,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "Money Times"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Empresários veem inflação maior e pioram previsões para PIB, aponta BC",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdWNQRnB3aDZ3bmxHUUZPZldzWGl4LXY3a1NrWk1KVFRMZ2szMGs1UFpjM2NjOU1hWi1NSFBScURyQUhmMXBORjR4N2liR0pKRkQ0cF9lems0M2p0NWVVWDBzMmpjS2UxdENsT1RVd0dtUExJdk9IRHpXWmJhM2NrakdZSzRXYUxQeHl1VFhDTm5LUUViRm5kTUNFQi1uSVhNdmE2YXFnc1llV1ZnWFpJQlk5aUtqUGlEVG8xZ2NYRXhRamwwdzFV?oc=5",
+   "publicado": "2026-12-14T11:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
    "fonte": "CNBC",
@@ -917,14 +955,80 @@
    "tickers": []
   },
   {
-   "titulo": "Fed's Warsh may not be able to avoid the Cook case much longer",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
-   "publicado": "2026-12-14T10:08-03:00",
-   "impacto": "medio",
+   "titulo": "Ibovespa cai na contramão do exterior com tombo de Vale; dólar sobe",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DVGxqOUJJNkRabFpuRDdYTFJURHczWXFaV0NhcmtzaXNmd05kelNQakxJYmNmbWdxNklZYldWenpzbWxmckVqOHhOLXNWLU5LRjhEb3NYelZ2ZXl0LTVCR2Z1a042aXJtcDJv?oc=5",
+   "publicado": "2026-12-14T10:52-03:00",
+   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida | Finanças",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNA?oc=5",
+   "publicado": "2026-12-14T10:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Corrida global pelo dólar substitui ‘Sell America’ com alta da IA e dos juros nos EUA",
+   "fonte": "Bloomberg Línea",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTDBKWWFxSTVKZGZESGxIQmU2djVFYTF0UDBHYWtQV25RRzNhYzlMTUtUcUpwZzFrdEFaVUlfUUZ5eFNPSW1aeVhYWmNTZzJGTUNlYmMwbnl2UUNxeXc3Tk9CSjJjMkFyUVBxVnUwWS1ZT2FKZXBZUkVyaXBOZkRYUG92ZkNsazU4N3p6U2NxMzBtcHB5aTdfYm5NOW5vUlhXbXJZZ2t2aVlMblp6YXlLYldkZHlvS05tTmhvYUZhU01ZSi1UT2fSAdoBQVVfeXFMUG5kcEhnNnVvdnpucEZTNkNFWGZpSnZHS19VQnA0Q1NrcVRMM19WaGZFVEIxLWJpM3Z4NW1GWE91ZEItcWxtcng0YzdJVVBPUnpNWDJYYjdWVGt2T2JqalpJNDVWZTkxX2lhWFh3anJ3dWhxM2RRMkJOYm9nck8zWVVObGFLdEhRc2FHbHZhWC1Qekg2UUJkeEZjb0EyXzJpTFpNRklMdFBnMXlycFppSjdVUk82R1Z2emk3RlZYRzBTUklSaVdiUFlmOFJrS0U4ZXo2SndKenRUcHc?oc=5",
+   "publicado": "2026-12-14T10:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
+   "publicado": "2026-12-14T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
+  },
+  {
+   "titulo": "Tesouro Direto oscila com impulso de dólar e petróleo após 3 dias de queda; IPCA+ 2050 recua a 7,15%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQcVRCeDM1QVNFSlh5NGRYR05OMEFNbEdMVDdZZHkzQ3JYSHc1eUtWYnhoVy01QTdxNnhoODMwZC1lczNrb0xxYUFFdUhidGlSY3NkbHRiUm9RY0VSd296WERMSE1JUFhWWGlVTVBQNFFhWHo3OHNJdGp5TWFYQ2RBS0VkZ2tER0w4dmNGcWQ2Wkxja3RPQVBoSU5JdTlBbVlNUE92Tk80c3BUaEYxNEczTkZCdTMyLWtLbDJLV1RFZVpoMU9qbzE2QWIydkR4ME9idWRiRkx6ZGdWc2lBZDEzdFZQY0s0Sk1DekZVTkhub2ZCSzVnSVE?oc=5",
+   "publicado": "2026-12-14T10:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
+   "publicado": "2026-12-14T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
    ],
    "tickers": []
   },
@@ -936,6 +1040,18 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros iniciam sessão em alta com risco fiscal e dólar mais forte no radar",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMUlPQlo0VUlOS0tFc3p5cHcwS1ZhMUtLaS1UQ1E0RXVZOGtNWXJWUXd2cmZjdkF2OWlkUmZfMUlhMENnZXJScENrc1Y2eEY4eEFuZDJ4UVFibV9SU2swRUlBTWpaN0lMY1FvbmtxaTVxaEd0Nkl1ZnpnOXRJUXdxMmdrYmtpaHV4MVQzQ0VIcWRLdmo1OTd1OEhkN1hENUhIWGY0WWJmZTVYeVF6eGtQMzBuV3NMcUdLeTNIazFZaTcweG9Rb3k5MmNWSWFKMEpMUi15YnR30gHkAUFVX3lxTE9xOFd5NzkwOVZ0c1BHQUpLX0x0OGN6UDJSSFAzbXRfUEFhQWRfUU5WU3EwVGdxd0E0Tk1Ld0lXSC1hOF9BZ2J3UUt6ckI2R2t4eUpQWGNZTGVmNElLQ0hpQmdLZVB6MWpuc2MyOTJ5MTgzVHRlZ3YxTVJmY01IMG1ONHI4blNSX0NtdzdWcFNqbDJ4SHpzTEpOVXFfSTJ6WHlRX0hFbkNhMDhhWjRzQmgtME1TcWtPMlE0WHE2M2Y4NERrXzlmX191c3ZXVmVMZnNvNHljcGpERndmVk1TV2VlczZMMQ?oc=5",
+   "publicado": "2026-12-14T09:44-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -952,12 +1068,35 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista volta a subir em linha com dinâmica externa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ1l0YjR1N0pNbmd3TFFwWDdwRktDcW5CV1NfbHJyc2ZyR2FmakJvcm9xdW1Ec0VZcmFnMW92dnpBRGRIZkhFQkdzeFpGNTVTRzJuOGFVcnhlWUlZdTJoTDQ0X1pZYkFDc3ZLbTFCb1dsM2ZablpWell3V2hPMU1CUERiWEY0bTBhdEJPMUszSzJlOHIyRTNjU1NIakJqVFRxcE9vUE02dnU2bVJkR3VPWll3ajYyQdIBxAFBVV95cUxQcVZoZkRnb0VfRmN4X2JXS0pEYXh1aVdwbmRYMzhpYkc1WnpEeVA4SF9XdXVlUGptazFYSWJGYzJ5S0xNanRlb0NIMzNMWEtnekl1dlUtVl95dHJmQ0pzcU01RTFPQjUyYXhhOHpGd0hBaS1naTRnbEh2Z1djLUhYcjl1cE15VW5IMHBXSlNBdWxpeWhnenhjZm9SX2NRQ010YlpiRDhOVElrUUJhTkNVeVdwRWhJSWNZYWZJYlZSeU12ZFM0?oc=5",
+   "publicado": "2026-12-14T09:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Mercado eleva projeção para a inflação no ano e espera PIB menor em 2027",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027-2/",
    "publicado": "2026-12-14T09:32-03:00",
    "impacto": "alto",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje acompanha exterior e opera em alta; fiscal segue no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWlBPLUlFX2pwUVk1ZFR6N0dvT21aWDlWdHpRdUxJSEVsY0t1a2p0d1d3SXIzLUtFY0d3ejN2b1hUZ3lmbHVZN2RpUVVvU1BaWG1LRFVIMnkyNDhTRE5YT1pkNzZMQXNJRERvck56bzF1bzhjY3dIMXBmZVc4ZUdTdVBaYXVwcU40NUlkOHZZMzVxVjEwX1JIc0IxMjDSAaIBQVVfeXFMTTdpTU15M3ZzZ2ZyWWcxYjQ2eEVVMEZnY1l5R0tjdDdOOVR5dWhiZWpQeUhuMjVQc1dobDZrcWc3U2tXOUZHX0Y0MzVyeFN3MVlPWUxMRmwyTEM0d1hZVFdDLXRxbzRmbHNGbUpjR2twSjFTclNYeHdWOWZzYnJ5MVlsbDh5dF94THVjZS1KYmt3bWxtbmp1YWFEamVuTU0wRHRn?oc=5",
+   "publicado": "2026-12-14T09:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -980,42 +1119,6 @@
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-aumentam-previsao-da-inflacao-no-ano-e-reduzem-a-do-pib-em-2027.shtml",
    "publicado": "2026-12-14T08:51-03:00",
    "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Yduqs (YDUQ3) anuncia R$ 190 milhões em dividendos; veja quando o dinheiro cai na conta",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPamdCdElqS2xjSk9qMkxaOXk3cDdEaFJfN0JrSTh0M0JtdVB0dlUzYmpXNk41SlBxWnZ0cWFFWHV4SVRsb3AxLXl4ZnpvV09nTVRaQ1lCaG9ocUl3RTJENnJKZ3U1cTZjMUpCcHhIaWpEMkJ1STVMeUUyeFEtWFIyb0liSkUzRFVzUXhaMVF2X3V4UmI1UVp5NVdBVmhsbDNnVGZMaS0tU3AyWHV1V2tYczVlSlgwWmgwUG1z?oc=5",
-   "publicado": "2026-12-14T08:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "YDUQ3"
-   ]
-  },
-  {
-   "titulo": "BP vende últimos polos de petróleo no Reino Unido para Serica por US$ 3,6 bilhões",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/bp-vende-ultimos-polos-de-petroleo-no-reino-unido-para-serica-por-us-36-bilhoes.shtml",
-   "publicado": "2026-12-14T08:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
-   "publicado": "2026-12-14T08:07-03:00",
-   "impacto": "medio",
    "ativos": [
     "DI"
    ],
