@@ -924,7 +924,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const f = fontes();
             return `<div class="page-h"><h1>Sistema<span class="dot">·</span><em>Fontes de dados</em></h1></div>
             <div class="panel"><table><thead><tr><th>Dado</th><th>Origem</th><th class="r">Atualizado</th><th class="r">Situação</th></tr></thead><tbody>
-            ${f.map(x => `<tr><td>${esc(x.nome)}</td><td class="muted">${esc(x.origem)}</td><td class="r num">${x.quando ? dataHora(x.quando) : '—'}</td><td class="r">${x.quando == null ? '<span class="neg">sem dado</span>' : x.ok ? '<span class="pos">em dia</span>' : '<span class="gold">atrasado</span>'}</td></tr>`).join('')}
+            ${f.map(x => `<tr><td>${esc(x.nome)}</td><td class="muted">${esc(x.origem)}</td><td class="r num">${x.quando ? dataHora(x.quando) : '—'}</td><td class="r">${x.quando == null ? '<span class="st-chip st-indisp">Indisponível</span>' : x.ok ? '<span class="st-chip st-ok">Em dia</span>' : '<span class="st-chip st-atraso">Atrasado</span>'}</td></tr>`).join('')}
             </tbody></table><p class="small muted" style="margin:12px 0 0">Todos são dados públicos já coletados pelos robôs do site. Fins de semana e feriados aparecem como atrasados, porque não há pregão. Dados privados (carteira, diário) ficam só no banco protegido.</p></div>`;
         },
         config() {
@@ -1080,10 +1080,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const u = S[S.length - 1], r1 = $('vs-rent'), r2 = $('vs-cdi'); if (r1) { r1.textContent = pct(u.acum * 100); r1.className = cls(u.acum); } if (r2) r2.textContent = pct((cdiAc - 1) * 100);
         const Pts = [{ mes: base ? antes(S[0].mes) : null, pat: base, apo: base, cdi: base }, ...S].filter(x => x.mes || base === 0);
         if (!base) Pts[0] = { mes: null, pat: 0, apo: 0, cdi: 0 };
-        const W = 760, Hh = 250, pl = 56, vals = Pts.flatMap(x => [x.pat, x.apo, x.cdi]), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.03 || 1;
+        // v2.2: o desenho acompanha a largura real (no celular os eixos ficam em ~11 px e a área útil passa de 200 px)
+        const larg = ($('vs-graf') && $('vs-graf').clientWidth) || 760, W = Math.round(Math.max(300, Math.min(900, larg))), Hh = innerWidth <= 767 ? 240 : 250, pl = W < 500 ? 46 : 56, vals = Pts.flatMap(x => [x.pat, x.apo, x.cdi]), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.03 || 1;
         const X = j => pl + j / Math.max(1, Pts.length - 1) * (W - pl - 8), Y = v => 10 + (1 - (v - lo) / ((hi - lo) || 1)) * (Hh - 40), lin = k => Pts.map((x, j) => `${X(j).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ');
-        const grid = [0, .25, .5, .75, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - 8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="var(--faint,#5C6577)" stroke="none" font-family="JetBrains Mono, monospace" font-size="10.5">${v >= 1e6 ? num(cv(v) / 1e6, 1) + ' mi' : num(cv(v) / 1e3, hi < 2e4 ? 1 : 0) + ' mil'}</text>`; }).join('');
-        const marcas = Pts.map((x, j) => x.mes && (j === 0 || j === Pts.length - 1 || Pts.length <= 7 || j % Math.ceil(Pts.length / 6) === 0) ? `<text x="${X(j).toFixed(1)}" y="${Hh - 8}" text-anchor="${j === 0 ? 'start' : j === Pts.length - 1 ? 'end' : 'middle'}" fill="var(--faint,#5C6577)" stroke="none" font-family="JetBrains Mono, monospace" font-size="10.5">${rot(x.mes)}</text>` : '').join('');
+        const grid = [0, .25, .5, .75, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - 8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="var(--faint,#5C6577)" stroke="none" font-family="Inter, sans-serif" font-size="11">${v >= 1e6 ? num(cv(v) / 1e6, 1) + ' mi' : num(cv(v) / 1e3, hi < 2e4 ? 1 : 0) + ' mil'}</text>`; }).join('');
+        const marcas = Pts.map((x, j) => x.mes && (j === 0 || j === Pts.length - 1 || Pts.length <= 7 || j % Math.ceil(Pts.length / 6) === 0) ? `<text x="${X(j).toFixed(1)}" y="${Hh - 8}" text-anchor="${j === 0 ? 'start' : j === Pts.length - 1 ? 'end' : 'middle'}" fill="var(--faint,#5C6577)" stroke="none" font-family="Inter, sans-serif" font-size="11">${rot(x.mes)}</text>` : '').join('');
         const g = $('vs-graf'); g.querySelectorAll('svg,p').forEach(e => e.remove());
         g.insertAdjacentHTML('afterbegin', `<svg class="pv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Patrimônio, aportes e CDI no período"><defs><linearGradient id="vs-ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--pro-chart-equity,#4FA3F7)" stop-color="#4FA3F7" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--pro-chart-equity,#4FA3F7)" stop-color="#4FA3F7" stop-opacity="0"/></linearGradient></defs>
             ${grid}<polygon fill="url(#vs-ar)" stroke="none" points="${X(0)},${Hh - 30} ${lin('pat')} ${X(Pts.length - 1)},${Hh - 30}"/>
@@ -2065,7 +2066,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         let h = '';
         if (V2) {
             const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
-            h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
+            h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
+            if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
             h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
             $('side').innerHTML = h; return;
         }

@@ -577,3 +577,49 @@ html:not(.dark) .lx-home-editorial.lx-editorial::after { background: linear-grad
 /* faixas de abertura com fundo marinho próprio (ex.: Academia) continuam escuras nos dois temas */
 section.lx-hero.bg-lect-navy { background: #0C1A2A !important; }
 @media (max-width: 639px) { .lx-academia-lex { width: 84px; } section:has(> .lx-academia-lex) h1 { padding-right: 76px; } }
+
+/* v1.3 RC — refinamentos da validação nº2 */
+@media (max-width: 767px) { .lx-ind-lista > li:nth-child(6) { display: block !important; } }
+.lx-ind-lista li, .lx-ind-lista li * { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; }
+.lx-ind-lista li span:not(:first-child), .lx-ind-lista li small { font-size: 12px; line-height: 18px; }
+#ms-ct, #ms-ct li { min-width: 0; } #ms-ct li * { white-space: normal !important; overflow-wrap: anywhere; }
+#ms-ct { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+/* primeira tela mais compacta (o Pulso do Mercado aparece na tela de 1440×900) */
+.lx-home-editorial.lx-editorial { min-height: 0; padding: 24px; }
+.lx-home-editorial.lx-editorial::before { height: 108px; }
+.lx-home-editorial.lx-editorial::after { background: linear-gradient(180deg, rgb(var(--lx-surface-rgb) / 0) 0, rgb(var(--lx-surface-rgb) / .35) 60px, var(--lx-surface) 108px) !important; }
+.lx-home-editorial #ms-resumo-quando { margin-top: 72px; }
+.lx-home-editorial #ms-resumo-t { font-size: 26px; line-height: 32px; margin-top: 8px; }
+.lx-home-editorial #ms-pontos { margin-top: 10px; gap: 8px !important; }
+.lx-home-editorial #ms-pontos, .lx-home-editorial #ms-pontos * { font-size: 14px; line-height: 21px; }
+.lx-home-editorial #ms-pontos li:nth-child(n+3) { display: none; }
+.lx-ind { padding: 20px; } .lx-ind-lista > li { padding-top: 8px !important; padding-bottom: 8px !important; }
+.lx-ind-lista strong, .lx-ind-lista b { font-size: 16px; line-height: 24px; }
+.lx-home-preparation { padding: 14px 20px; }
+.lx-home-preparation ol { margin-top: 8px !important; }
+#mesa { padding-top: 16px !important; }
+/* Daylight: fundo ambiente mais discreto */
+html:not(.dark) { --lx-ambient-1: #087F7906; --lx-ambient-2: #087D9E04; --lx-ambient-3: #FFB14A04; }
+/* Academia: cabeçalho escuro com tokens próprios nos dois temas */
+section.bg-lect-navy:has(> .lx-academia-lex) { --lx-primary-rgb: 25 211 197; --lx-accent-text: #19D3C5; --lx-text: #EAF2FF; color: #EAF2FF; }
+section.bg-lect-navy:has(> .lx-academia-lex) .text-lect-teal { color: #19D3C5 !important; }
+section.bg-lect-navy:has(> .lx-academia-lex) p { color: #95A9C6; }
+@media (min-width: 1024px) { .lx-academia-lex { width: 200px; right: calc(33.33% + 24px); bottom: -4px; } section:has(> .lx-academia-lex) .lg\:col-span-8 > p { max-width: 52%; } }
+/* celular: primeira tela precisa mostrar B3, manchete e próximo horário (teste dos 15 segundos) */
+@media (max-width: 767px) {
+  .lx-ind { padding: 12px 14px; }
+  .lx-ind .lx-card-h { margin-bottom: 4px; } .lx-ind .lx-card-h .lx-label { display: none; } .lx-ind .lx-card-h { position: absolute; right: 12px; top: 10px; }
+  .lx-ind { position: relative; }
+  .lx-ind-lista > li:nth-child(6), .lx-ind-lista > li:nth-child(7) { display: none !important; }
+  .lx-ind-lista > li { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .lx-ind-lista > li:first-child { padding-right: 48px !important; }
+  .lx-ind-lista li span, .lx-ind-lista li small { font-size: 11px !important; line-height: 15px !important; }
+  .lx-ind-lista strong, .lx-ind-lista b { font-size: 15px; line-height: 20px; }
+  #ms-evento { padding: 10px 14px !important; } #ms-evento #ms-ev { margin-top: 2px; }
+  #ms-evento #ms-ev > *:nth-child(n+3) { display: none; }
+  .lx-home-editorial.lx-editorial::before { display: none; }
+  .lx-home-editorial.lx-editorial::after { display: none; }
+  .lx-home-editorial #ms-resumo-quando { margin-top: 0; }
+  .lx-home-grid { gap: 12px; }
+}
+@media (max-width: 767px) { .lx-home-editorial #ms-resumo-t { font-size: 22px; line-height: 28px; } .lx-home-editorial.lx-editorial { padding: 16px; } }

@@ -109,7 +109,7 @@
                     ${kpi('Mês atual', ultimo.r, cdiM, `${MES[+ultimo.mes.slice(5) - 1]}/${ultimo.mes.slice(0, 4)} até hoje`)}
                 </div>
                 <div class="panel" style="margin-top:14px"><h2>Carteira × CDI × inflação <span class="src">${base} MES(ES) · ACUMULADO</span></h2>
-                    ${graficoLinhas([{ nome: 'Carteira', v: sC, cor: 'var(--gold)', w: 2.5 }, { nome: 'CDI', v: sD, cor: 'var(--teal, #00B4A2)' }, { nome: 'IPCA', v: sI, cor: 'var(--muted)', tr: true }], jan.map(x => x.mes))}</div>
+                    ${graficoLinhas([{ nome: 'Carteira', v: sC, cor: 'var(--pro-chart-equity, var(--gold))', w: 2.5 }, { nome: 'CDI', v: sD, cor: 'var(--pro-chart-benchmark, #00B4A2)' }, { nome: 'IPCA', v: sI, cor: 'var(--pro-chart-inflation, var(--muted))', tr: true }], jan.map(x => x.mes))}</div>
                 <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Rentabilidade por mês <span class="src">ANO × MÊS</span></h2>
                     <table class="tb-ano"><thead><tr><th>Ano</th>${MES.map(m => `<th class="r">${m}</th>`).join('')}<th class="r">No ano</th><th class="r">Acumulado</th></tr></thead><tbody>${linhas}</tbody></table>
                     <p class="small muted" style="margin:8px 0 0">Fundo verde: mês acima do CDI. Passe o dedo ou o mouse para ver o CDI do mês. * = parte dos preços do mês estimada pelo valor investido (ativos sem cotação pública).</p></div>`;

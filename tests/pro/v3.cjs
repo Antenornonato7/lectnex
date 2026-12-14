@@ -23,8 +23,8 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
             const v = await vazaX(p); v > 0 ? erro(`${rota} ${w}px vaza ${v}px para a direita`) : ok(`${rota} ${w}×${h} sem rolagem lateral`);
             errs.length ? erro(`${rota} ${w}px erros: ${errs.join(' | ').slice(0, 300)}`) : null;
             const txt = await p.textContent('#main');
-            if (rota === 'market') ['Monitor Intermercados', 'Regime de Mercado', 'Lectnex Market Score', 'Heatmap Brasil', 'Correlação', 'Agenda Macro', 'Leitura de Mercado'].forEach(t => txt.includes(t) || erro(`${rota} ${w}px sem "${t}"`));
-            else ['Resultado do Dia', 'Taxa de Acerto', 'Profit Factor', 'Curva de Capital', 'Status Operacional', 'Trading Score', 'Calendário de Resultados', 'Performance por Estratégia', 'Performance por Horário', 'Trades Recentes', 'Leitura Operacional'].forEach(t => txt.includes(t) || erro(`${rota} ${w}px sem "${t}"`));
+            if (rota === 'market') ['Monitor Intermercados', 'Regime de Mercado', 'Lectnex Market Score', 'Heatmap Brasil', 'Correlação', 'Agenda Macro', 'Leitura de Mercado'].forEach(t => txt.toLowerCase().includes(t.toLowerCase()) || erro(`${rota} ${w}px sem "${t}"`));
+            else ['Resultado do dia', 'Taxa de Acerto', 'Profit Factor', 'Curva de Capital', 'Status operacional', 'Trading Score', 'Calendário de Resultados', 'Performance por Estratégia', 'Performance por Horário', 'Trades Recentes', 'Leitura Operacional'].forEach(t => txt.toLowerCase().includes(t.toLowerCase()) || erro(`${rota} ${w}px sem "${t}"`));
             const svgs = await p.$$eval('.d-graf', l => l.length); svgs ? ok(`${rota} ${w}px gráfico desenhado`) : erro(`${rota} ${w}px sem gráfico principal`);
             if (w <= 430) {
                 const peq = await p.$$eval('#main *', l => l.filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().width > 0 && parseFloat(getComputedStyle(e).fontSize) < 10).map(e => e.textContent.trim().slice(0, 20)));
@@ -37,13 +37,14 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
     }
     // menu lateral: recolher, tooltip, categorias, favoritos e recentes
     { const { ctx, p } = await abrir(1440, 900, 'market');
-      (await p.isVisible('.side .item.ativo[data-go="market"]')) ? ok('menu: Market Overview marcado em dourado') : erro('menu: item ativo');
-      await p.click('[data-cat="research"]'); await p.waitForTimeout(200); (await p.isVisible('.item[data-go="screener"]')) ? ok('menu: categoria Research abre') : erro('menu: categoria não abre');
+      (await p.isVisible('.side .cat.ativo[aria-current="true"]')) && (await p.textContent('.side .cat.ativo')).includes('Mercado') ? ok('menu v2.0: seção Mercado marcada') : erro('menu: item ativo');
+      // menu v2.0: só as 7 seções; os módulos ficam na navegação contextual (abas) no topo do conteúdo
+      await p.click('[data-sec="research"]'); await p.clock.runFor(2500); await p.waitForTimeout(800); (await p.$$eval('#main .abas-cart a', l => l.map(a => a.getAttribute('href')).join(' '))).includes('#/screener') ? ok('menu v2.0: seção Research abre com o Screener nas abas') : erro('menu: seção não abre');
       await p.click('#fav-mod'); await p.waitForTimeout(200); (await p.textContent('#side')).includes('Favoritos') ? ok('favoritar módulo aparece no menu') : erro('favoritos no menu');
-      await p.click('.item[data-go="correlacoes"]'); await p.clock.runFor(1500); await p.click('[data-cat="trader"]'); await p.waitForTimeout(150); await p.click('.item[data-go="desk"]'); await p.clock.runFor(1500); await p.waitForFunction(() => document.querySelector('#crumb').textContent.includes('Trading Desk'), null, { timeout: 8000 }).catch(() => { }); (await p.textContent('#side')).includes('Recentes') ? ok('módulos recentes no menu') : erro('recentes');
+      await p.click('[data-sec="trader"]'); await p.clock.runFor(1500); await p.waitForFunction(() => document.querySelector('#crumb').textContent.includes('Trading'), null, { timeout: 8000 }).catch(() => { });
       (await p.textContent('#crumb')).includes('Trading') ? ok('cabeçalho mostra Trading') : erro('cabeçalho');
       await p.click('#side-recolher'); await p.waitForTimeout(300); const wSide = await p.$eval('#side', e => e.getBoundingClientRect().width); wSide < 80 ? ok(`menu recolhido (${Math.round(wSide)}px)`) : erro('menu não recolheu');
-      await p.hover('[data-cat="mi"]'); await p.waitForTimeout(200); (await p.isVisible('.side-tip')) ? ok('tooltip no menu recolhido') : erro('tooltip');
+      await p.hover('[data-sec="mi"]'); await p.waitForTimeout(200); (await p.isVisible('.side-tip')) ? ok('tooltip no menu recolhido') : erro('tooltip');
       if (OUT) await p.screenshot({ path: `${OUT}/menu-recolhido-1440.png` });
       await p.click('#side-recolher'); await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('Ctrl+K');
       await p.fill('#search-q', 'monitor'); await p.waitForTimeout(100); const rb = await p.textContent('#search-res'); rb.includes('Visão do mercado') ? ok('busca encontra a Visão do mercado') : erro('busca: ' + rb.slice(0, 100));
