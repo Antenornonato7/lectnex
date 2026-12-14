@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T15:36-03:00",
+  "atualizado_em": "2026-12-14T15:38-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -263,11 +263,11 @@
     ],
     [
      "15:20",
-     163468.0
+     163505.0
     ],
     [
-     "15:21",
-     163465.0
+     "15:23",
+     163484.0
     ]
    ]
   },
@@ -592,11 +592,11 @@
     ],
     [
      "15:35",
-     5.7807
+     5.7792
     ],
     [
-     "15:36",
-     5.7821
+     "15:38",
+     5.7772
     ]
    ]
   },
@@ -1039,6 +1039,20 @@
     "ativos": [
      "WIN",
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:36",
+    "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1660,6 +1674,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+   "publicado": "2026-12-14T15:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1689,17 +1715,30 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T15:36-03:00",
+ "atualizado_em": "2026-12-14T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
+  "Exame",
   "Folha",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+   "publicado": "2026-12-14T15:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
    "fonte": "Money Times",
