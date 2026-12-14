@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:00-03:00",
+  "atualizado_em": "2026-12-14T11:03-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -43,7 +43,11 @@
     ],
     [
      "10:45",
-     164280.0
+     163958.0
+    ],
+    [
+     "10:48",
+     163813.0
     ]
    ]
   },
@@ -148,7 +152,11 @@
     ],
     [
      "11:00",
-     5.7638
+     5.7663
+    ],
+    [
+     "11:03",
+     5.7667
     ]
    ]
   },
@@ -329,7 +337,7 @@
     "tickers": [
      "BPAC11"
     ],
-    "ibov30": 0.0,
+    "ibov30": -0.19,
     "dolar30": -0.06
    },
    {
@@ -359,7 +367,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": 0.01
    },
    {
     "hora": "10:32",
@@ -375,7 +383,21 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": 0.01
+   },
+   {
+    "hora": "11:00",
+    "titulo": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -806,6 +828,18 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publicado": "2026-12-14T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -850,7 +884,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:00-03:00",
+ "atualizado_em": "2026-12-14T11:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -858,12 +892,39 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publicado": "2026-12-14T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai na contramão do exterior com tombo de Vale; dólar sobe",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DVGxqOUJJNkRabFpuRDdYTFJURHczWXFaV0NhcmtzaXNmd05kelNQakxJYmNmbWdxNklZYldWenpzbWxmckVqOHhOLXNWLU5LRjhEb3NYelZ2ZXl0LTVCR2Z1a042aXJtcDJv?oc=5",
+   "publicado": "2026-12-14T10:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
   {
    "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida | Finanças",
    "fonte": "Valor",
@@ -976,17 +1037,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar à vista volta a subir em linha com dinâmica externa",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ1l0YjR1N0pNbmd3TFFwWDdwRktDcW5CV1NfbHJyc2ZyR2FmakJvcm9xdW1Ec0VZcmFnMW92dnpBRGRIZkhFQkdzeFpGNTVTRzJuOGFVcnhlWUlZdTJoTDQ0X1pZYkFDc3ZLbTFCb1dsM2ZablpWell3V2hPMU1CUERiWEY0bTBhdEJPMUszSzJlOHIyRTNjU1NIakJqVFRxcE9vUE02dnU2bVJkR3VPWll3ajYyQdIBxAFBVV95cUxQcVZoZkRnb0VfRmN4X2JXS0pEYXh1aVdwbmRYMzhpYkc1WnpEeVA4SF9XdXVlUGptazFYSWJGYzJ5S0xNanRlb0NIMzNMWEtnekl1dlUtVl95dHJmQ0pzcU01RTFPQjUyYXhhOHpGd0hBaS1naTRnbEh2Z1djLUhYcjl1cE15VW5IMHBXSlNBdWxpeWhnenhjZm9SX2NRQ010YlpiRDhOVElrUUJhTkNVeVdwRWhJSWNZYWZJYlZSeU12ZFM0?oc=5",
-   "publicado": "2026-12-14T09:38-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Mercado eleva projeção para a inflação no ano e espera PIB menor em 2027",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027-2/",
@@ -1010,28 +1060,6 @@
    "tickers": []
   },
   {
-   "titulo": "Focus: mercado eleva previsão de inflação e aposta em juros de dois dígitos até 2029",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVFUzZkhOT2gtRzJwNnozM1g4QUNkUldrUkhhNEk0NE1OVXprOHdOSFF2NEp5UzlRZmI1S3lsVkN1cnlFMDU0XzhEdFl0R0VxSnlnYk9yOFZEODIzX0xQeVZLVUcyMUw4UmN4OXp5YXN2ZVAtQnRPNlNObUJSYzE3UUF6MGo1SVlRLTFuMmotM0ZzN0REU2M5VlNhcXhFYjdPbFIzeHV3bFVlVWJZTTA4VXR0WWFMcVlLTElSV19oUmVObmh2amV4ei15WEMzYnpkVXVieWVhVHNKV1FDMjF1YlBZUdIB6AFBVV95cUxPcVZRUXN5Z2tCNU1YU2ZyUnAyOXBvNy1WMWJieEo4UmJBRWVpZlpSeUVJNW5rS1lpam9Rc2RNYnFjNTJNREhSVnNuQUpoYXlGSksybGx6RFBLZ1o4cHI0dGRlRWFtYlFmajdsUzdrT05OODdaRmRwUXZwVnk5dDNzNFE4N3FpemV6TnN1cG93S3dDWWpONWtyX3pIM3dYSjY5Mmw2ZjdoMlFPb2RTbHFIdDhUcEFUWEZiVlNwM1FtYWRVbWtxbWJMcm1CU084VlJxREc2V1doZmpKckxkNGs0QnlUZm02ZUxJ?oc=5",
-   "publicado": "2026-12-14T09:11-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro cai com G20 no centro das atenções; setor de tecnologia fica no foco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTFBpOFQzR1Z2TGFsaHpPY0pwNHFDNHNsV3FZMDg5Q0JUMVhJakFTWHFEbS03VlpOWHBzb3hCbHNxeGU3enZqOTIyVXdaSUxhUFFLZ2FpWm9YWDVEX1ROS240eF9OUmh5cngwZHVSY1NEOFd0NzRTMXBhbkRqdV9UM2phNl9uSkNDWDJkczJZMk1YTE9wMzl0SFdzSV9ZS2JfbmFmdmpYQTV4U3AyVGJwZmkxS3piMm13dE9pdXBNa9IBxAFBVV95cUxPQzJDeko2a200TWdxTzczd0x4SEU3Y1hFWEswbVRZWkQ2OGhCMFhUUmxwMkVzRWtSTVdveUtPWDFWb3lVaGY1YkpnMVJORmxqNXZVY3hqaHlWWndFS3Q0elhaMWVyT3ZNTzRrNXh2Y0pocDJ1YmNzcVpOdEtFZ2ZVdjJoalNzekZwYTJ4RFRjVEE3eFZRaTdicVRCUlJ3c3B4dmVsbUR0Y0YwVjlyamVmUm1YT01fUWlpZ2JTbW5GZWRlaTJm?oc=5",
-   "publicado": "2026-12-14T09:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar volta a atingir máxima de 21 meses com perspectivas de novas altas de juros pelo Fed",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMlB6RjR6TW0yb1lfeXJsdUNKbTlWbzhSYzRBRFJ2a1BIWlI4dVN6UE1qZ2JPWHNBTW1KdzBVeDlqU3MwZVMzZ01pemlfX2tUbTdaV0VHd0ZQX0V6dEVUek5LZk5WTm5mNnRYclpCR0xTXzdRa0tqXzZ6TXV3al9wN0U1dThzV0dvaTRCU3NLbjFaXzVJbWtkSkktcmh2X2Z6S1VEMGExLW16VkVZWW1sMVBXSFZ6bHlGN1JySXMxem0tUlJtdFFpSzFLYXZJdmMyaEdHQnZFWHkyRlpsTzhF0gHuAUFVX3lxTE92ZXBkRVRCZ25KdmpOcDZWTFhtRmhZYkw0dTExY1NMMHo1cEVCUWRnT0JTWXlmalE2RE5wQVREbENDd1paVmRyZFZURGhlU3lnckswcjZiSGc4OXBGRFhubUQ4WXd4WVd0NXdfYV8xRU9iU1duSjVzM21VWFI5WVNscTBWbnA2RElyZnBMSTh2bDdVNUtuc0VtbEt6TDhxMjQyazVmM3ktRzFITzljc0JMZ3lwZnVJdXpkcWNXWVYyM29NbXdUWmlrZE1GTkVoWkliTmF5UEUwc0JEUnctek56d19vR3d1NVJ1d3ZpY3c?oc=5",
@@ -1040,6 +1068,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai e ameaça perder os 164 mil pontos com blue chips; dólar acompanha exterior e sobe",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
+   "publicado": "2026-12-14T08:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
