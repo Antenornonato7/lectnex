@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:43-03:00",
+  "atualizado_em": "2026-12-14T11:45-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -75,11 +75,15 @@
     ],
     [
      "11:25",
-     164237.0
+     164313.0
     ],
     [
-     "11:28",
-     164232.0
+     "11:30",
+     164159.0
+    ],
+    [
+     "11:31",
+     164143.0
     ]
    ]
   },
@@ -216,11 +220,15 @@
     ],
     [
      "11:40",
-     5.7823
+     5.7818
     ],
     [
-     "11:43",
-     5.7811
+     "11:45",
+     5.7778
+    ],
+    [
+     "11:46",
+     5.7783
     ]
    ]
   },
@@ -475,7 +483,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.3,
+    "ibov30": 0.35,
     "dolar30": 0.08
    },
    {
@@ -488,7 +496,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.25,
     "dolar30": 0.11
    },
    {
@@ -504,7 +512,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": 0.19
+    "dolar30": 0.18
    },
    {
     "hora": "11:26",
@@ -1076,7 +1084,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:43-03:00",
+ "atualizado_em": "2026-12-14T11:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1228,6 +1236,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa cai com pressão de VALE3 e preocupações com inflação",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQazdPWVJEMEdaMWRrVkJQSTJheHVVYjJvbldPRnBfN0dqVE0wcVlBQ1NQbERWU3E0NXhvT1hnam1fc0hSZG9iOTd2QlMwN0VMMjRxQTdRaldkQnA2bExtNjRxemNjeEI2blRhZldvdmY0R1A0RzVRUVJTem1jSmRqZVhobV9aS3MySmY1SU8waw?oc=5",
+   "publicado": "2026-12-14T10:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
    "titulo": "Dólar sobe com avanço da moeda americana no exterior; Bolsa cai",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-acompanhando-avanco-da-moeda-americana-no-exterior.shtml",
@@ -1235,18 +1256,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros iniciam sessão em alta com risco fiscal e dólar mais forte no radar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMUlPQlo0VUlOS0tFc3p5cHcwS1ZhMUtLaS1UQ1E0RXVZOGtNWXJWUXd2cmZjdkF2OWlkUmZfMUlhMENnZXJScENrc1Y2eEY4eEFuZDJ4UVFibV9SU2swRUlBTWpaN0lMY1FvbmtxaTVxaEd0Nkl1ZnpnOXRJUXdxMmdrYmtpaHV4MVQzQ0VIcWRLdmo1OTd1OEhkN1hENUhIWGY0WWJmZTVYeVF6eGtQMzBuV3NMcUdLeTNIazFZaTcweG9Rb3k5MmNWSWFKMEpMUi15YnR30gHkAUFVX3lxTE9xOFd5NzkwOVZ0c1BHQUpLX0x0OGN6UDJSSFAzbXRfUEFhQWRfUU5WU3EwVGdxd0E0Tk1Ld0lXSC1hOF9BZ2J3UUt6ckI2R2t4eUpQWGNZTGVmNElLQ0hpQmdLZVB6MWpuc2MyOTJ5MTgzVHRlZ3YxTVJmY01IMG1ONHI4blNSX0NtdzdWcFNqbDJ4SHpzTEpOVXFfSTJ6WHlRX0hFbkNhMDhhWjRzQmgtME1TcWtPMlE0WHE2M2Y4NERrXzlmX191c3ZXVmVMZnNvNHljcGpERndmVk1TV2VlczZMMQ?oc=5",
-   "publicado": "2026-12-14T09:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
