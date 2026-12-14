@@ -1201,3 +1201,4 @@ html[data-tema] { --dado: var(--pro-chart-equity); --dado2: var(--pro-chart-benc
 @media (min-width: 1024px) and (max-width: 1279px) { html[data-tema] .main { padding: 20px; } html[data-tema] .abas-cart { margin: -20px -20px 20px; } }
 html[data-tema] .brand em { margin-left: 5px; }
 @media (max-width: 767px) { html[data-tema] #rs-evo svg, html[data-tema] .m-evo svg, html[data-tema] svg.pv { min-height: 220px; } }
+html[data-tema] .fgrid > *, html[data-tema] .fgrid input, html[data-tema] .fgrid select { min-width: 0; } html[data-tema] .fgrid input, html[data-tema] .fgrid select, html[data-tema] .fgrid textarea { width: 100%; box-sizing: border-box; } html[data-tema] .grid > .panel, html[data-tema] .main .panel { min-width: 0; }
