@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T15:33-03:00",
+  "atualizado_em": "2026-12-14T15:36-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -259,11 +259,15 @@
     ],
     [
      "15:15",
-     163589.0
+     163452.0
     ],
     [
-     "15:18",
-     163598.0
+     "15:20",
+     163468.0
+    ],
+    [
+     "15:21",
+     163465.0
     ]
    ]
   },
@@ -584,11 +588,15 @@
     ],
     [
      "15:30",
-     5.7837
+     5.7817
     ],
     [
-     "15:33",
+     "15:35",
      5.7807
+    ],
+    [
+     "15:36",
+     5.7821
     ]
    ]
   },
@@ -1021,6 +1029,20 @@
     "tickers": [],
     "ibov30": -0.25,
     "dolar30": 0.03
+   },
+   {
+    "hora": "15:30",
+    "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1626,6 +1648,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+   "publicado": "2026-12-14T15:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1655,7 +1689,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T15:33-03:00",
+ "atualizado_em": "2026-12-14T15:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1666,6 +1700,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
+   "publicado": "2026-12-14T15:30-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ajuste fiscal não admite exceções",
    "fonte": "Folha",
