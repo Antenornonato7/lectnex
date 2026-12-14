@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T14:38-03:00",
+  "atualizado_em": "2026-12-14T15:08-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     163737.0
+     163765.0
     ],
     [
-     "14:23",
-     163766.0
+     "14:25",
+     163792.0
+    ],
+    [
+     "14:30",
+     163759.0
+    ],
+    [
+     "14:35",
+     163771.0
+    ],
+    [
+     "14:40",
+     163710.0
+    ],
+    [
+     "14:45",
+     163556.0
+    ],
+    [
+     "14:50",
+     163460.0
+    ],
+    [
+     "14:53",
+     163467.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.7838
+     5.7803
     ],
     [
-     "14:38",
-     5.7811
+     "14:40",
+     5.7803
+    ],
+    [
+     "14:45",
+     5.7787
+    ],
+    [
+     "14:50",
+     5.7818
+    ],
+    [
+     "14:55",
+     5.7802
+    ],
+    [
+     "15:00",
+     5.7873
+    ],
+    [
+     "15:05",
+     5.7848
+    ],
+    [
+     "15:08",
+     5.7842
     ]
    ]
   },
@@ -932,7 +980,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.03
    }
   ]
  },
@@ -1572,7 +1620,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T14:38-03:00",
+ "atualizado_em": "2026-12-14T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1581,7 +1629,6 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
   "Money Times"
  ],
  "noticias": [
@@ -1597,7 +1644,7 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai e perde os 184 mil pontos com Vale (VALE3) e piora de NY; dólar sobe",
+   "titulo": "Tempo real: Ibovespa cai 1% e perde os 164 mil pontos com Vale (VALE3) e piora de NY; dólar sobe",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
    "publicado": "2026-12-14T14:03-03:00",
@@ -1660,64 +1707,6 @@
    "tickers": [
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa cai com pressão de VALE3 e preocupações com inflação",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQazdPWVJEMEdaMWRrVkJQSTJheHVVYjJvbldPRnBfN0dqVE0wcVlBQ1NQbERWU3E0NXhvT1hnam1fc0hSZG9iOTd2QlMwN0VMMjRxQTdRaldkQnA2bExtNjRxemNjeEI2blRhZldvdmY0R1A0RzVRUVJTem1jSmRqZVhobV9aS3MySmY1SU8waw?oc=5",
-   "publicado": "2026-12-14T13:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Juros altos, fiscal, menor liquidez: por que fim de ano é turbulento para o Ibovespa?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZVNfbGh2YmZXQkxVNjdLQzZHbUt2MjMtUnBtTDB4dzVQUkcya2hXV1lzdjZkQjZmQ2JkT1ZDVVo3VWZQWWZ3TXkzZnAyNTFtM0x1dy1Ua200TEF2Skh0OWExaC1OUzdIUU02Q091SGtfd3MtRDJpdEIyenlJajkyOTBJYksyNV91MThmUnJiMFA1cHJsblQ4TG1vVVltRU04cmx3cWRVVzdIZEVBZW9vX2VVUV9ZNmV4bHVFSzJZNzNwUzjSAcgBQVVfeXFMUEo3b3dLbWtyQWFtYjhkUFlGXzF6S29nbEtVblNrMkktN2J1SUx3d1pJcUdzNC1BR0JzdnBhZXVtRmFBY01faG9rVVNPMm84bFNnSElYOUw3TjdpOXBYZFRqNmZlSzJyMGNZaEVfMUZ4WjZjWlRXSG9QbjlGcGZnak1qZFlIWEl5Rl8xajlCMk9IRW85bDBJRm54QllTX0d4eTRMQjVUd1BrYjlYVUgwZ0sxamxxWF9yNE1xdlhUc2t0MjZUVUczazQ?oc=5",
-   "publicado": "2026-12-14T13:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Agora é o melhor momento para comprar a bolsa brasileira? Saiba o que diz sócia-fundadora da Elitte Capital",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSW5lV1ZlTWd3d2g4eVJzcmF2T19DZVRHU0hOcHc0ekhBQWZGZnNSWGlDdV9CN21Wc0tlNVdKQW5OTWtxeFl4UXhpcmo4bHh1TmRXNkRNckhZS19ZU3NncFRZTUJ0ckVHZ29DTWNGdGk3dFFlQ2c5LXlVVzM2aTMzM0dqLVU5SWxLX1B4Y0VXOU1FSWtKN2JrakR3N3UxdWRUTHZFUmFXaGFhNXVBTkpyLVNGXzNLTlJvVjZ3bjJqdkhkdnRFUy0wNA?oc=5",
-   "publicado": "2026-12-14T12:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
-   "publicado": "2026-12-14T12:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
-   "publicado": "2026-12-14T11:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
