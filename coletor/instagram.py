@@ -17,6 +17,7 @@ Sem INSTAGRAM_TOKEN, 'propor' ainda manda a prévia (sem botão) e nada é publi
 Uso: python3 coletor/instagram.py propor <tipo> <legenda.txt> <img1.png> [img2.png ...]
      python3 coletor/instagram.py processar | renovar | teste
 """
+import re
 import base64
 import datetime as dt
 import io
@@ -189,9 +190,21 @@ def subir_video(uid, video_url, **params):
     try:
         urllib.request.urlopen(req, timeout=300).read()
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f'Envio do vídeo recusado (HTTP {e.code}): {e.read().decode()[:200]}') from None
+        erro = e.read().decode()[:200]
+        # plano B: a Meta baixa o vídeo de um link público servido como video/mp4 (o site no GitHub Pages)
+        site = _link_site(video_url)
+        if not site:
+            raise RuntimeError(f'Envio do vídeo recusado (HTTP {e.code}): {erro}') from None
+        print(f'::warning::upload direto recusado ({erro}); tentando pelo link do site {site}')
+        c = ig('POST', f'{uid}/media', video_url=site, **params)
     esperar(c['id'], 60)
     return c['id']
+
+
+def _link_site(url):
+    """https://raw.githubusercontent.com/<dono>/<repo>/<sha>/social/... -> https://lectnex.com.br/social/..."""
+    m = re.match(r'https://raw\.githubusercontent\.com/[^/]+/[^/]+/[^/]+/(.+)$', url or '')
+    return f'https://lectnex.com.br/{m.group(1)}' if m else None
 
 
 def publicar(p):
