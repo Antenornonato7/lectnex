@@ -36,12 +36,9 @@
     <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v=20261213l">
     <link rel="expect" href="#lx-pronto" blocking="render">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
+    <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261128b">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214a">
     <link rel="stylesheet" href="assets/lectnex.css?v=20261213l">
 </head>
 <body data-page="mercado" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
@@ -87,7 +84,7 @@
                     </div>
 
                     <!-- Resumo do dia: manchete + até dois destaques (texto longo no arquivo da Leitura) -->
-                    <article id="ms-resumo" class="min-w-0" aria-labelledby="ms-resumo-t">
+                    <article id="ms-resumo" class="min-w-0 lx-editorial" aria-labelledby="ms-resumo-t">
                         <span id="ms-resumo-quando" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-lect-orange">Leitura do Dia</span>
                         <h2 id="ms-resumo-t" class="font-display text-xl sm:text-2xl font-bold leading-tight mt-1">Carregando a edição…</h2>
                         <p id="ms-resumo-sub" class="hidden mt-2 text-sm leading-snug text-slate-700 dark:text-slate-300"></p>
@@ -189,17 +186,20 @@
 
     <!-- Termômetro da bolsa: amplitude das ações do Ibovespa (data/amplitude.json, coletor/amplitude.py) -->
     <section id="termometro" class="hidden pt-8 scroll-mt-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="lx-card">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="font-display text-xl font-bold">Termômetro da bolsa</h2>
                 <span id="tm-quando" class="font-mono text-[11px] text-slate-500"></span>
             </div>
             <p class="text-xs text-slate-500 mt-1">Quantas das <span id="tm-total">—</span> ações do Ibovespa acompanham o índice. Mostra se o movimento é espalhado ou puxado por poucas ações.</p>
-            <div class="mt-3" role="img" id="tm-barra-wrap">
+            <div class="lx-tm-grade mt-4">
+            <div id="tm-gauge" class="lx-gauge" aria-hidden="true"><svg viewBox="0 0 200 112"><path d="M16 100 A84 84 0 0 1 184 100" class="lx-gauge-trilho"/><path id="tm-gauge-arco" d="M16 100 A84 84 0 0 1 184 100" class="lx-gauge-arco" pathLength="100" stroke-dasharray="0 100"/></svg><div class="lx-gauge-val"><strong id="tm-gauge-pct">—</strong><span>sobem</span></div></div>
+            <div class="min-w-0"><div role="img" id="tm-barra-wrap">
                 <div id="tm-barra" class="flex h-3 w-full overflow-hidden bg-slate-200 dark:bg-white/[0.06]"></div>
                 <div id="tm-legenda" class="mt-1.5 flex justify-between font-mono text-xs tabular-nums"></div>
             </div>
             <p id="tm-leitura" class="mt-3 text-sm leading-relaxed"></p>
+            </div></div>
             <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums">
                 <div class="term-panel p-3"><span class="term-label block">Ações subindo · 20 pregões</span><div class="flex items-end justify-between gap-3 mt-1"><strong id="tm-sobe" class="text-xl">—</strong><svg id="tm-sp-sobe" viewBox="0 0 100 28" class="w-32 h-7" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
                 <div class="term-panel p-3"><span class="term-label block">Acima da média de 200 dias</span><div class="flex items-end justify-between gap-3 mt-1"><strong id="tm-mm" class="text-xl">—</strong><svg id="tm-sp-mm" viewBox="0 0 100 28" class="w-32 h-7" preserveAspectRatio="none" aria-hidden="true"></svg></div><span id="tm-mm-sub" class="text-[11px] text-slate-500"></span></div>
@@ -213,12 +213,12 @@
                     <p class="lx-fonte"><b>Fonte</b><span>carteira teórica do Ibovespa (B3)</span><span>· preços diários do Yahoo Finance, atraso de ~15 min, atualizados de hora em hora no pregão</span><span>· histórico calculado com a carteira atual</span></p>
                 </div>
             </details>
-        </div>
+        </div></div>
     </section>
 
     <!-- Desempenho por setor (variação de preço, ponderada pelo valor de mercado) -->
-    <section id="setores" class="py-8 scroll-mt-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="setores" class="pt-6 pb-8 scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="lx-card">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="font-display text-xl font-bold">Desempenho da bolsa por setor</h2>
                 <span id="st-quando" class="font-mono text-[11px] text-slate-500"></span>
@@ -226,7 +226,7 @@
             <p class="text-xs text-slate-500 mt-1">Variação de preço no dia, média ponderada pelo valor de mercado das ações acompanhadas. Mostra preço, não entrada ou saída de dinheiro.</p>
             <ul id="st-lista" class="mt-3 grid gap-x-8 gap-y-1.5 md:grid-cols-2 tabular-nums"></ul>
             <p class="mt-3 font-mono text-[11px]"><a href="acoes.html#mapa" class="font-bold text-lect-teal hover:underline">Ver ação por ação no mapa da bolsa →</a></p>
-        </div>
+        </div></div>
     </section>
 
 
@@ -772,6 +772,7 @@
                 const T = a.total, pc = n => Math.round(100 * n / T), ps = pc(a.sobem), pq = pc(a.caem);
                 $('tm-total').textContent = T;
                 $('tm-barra').innerHTML = `<span class="bg-emerald-500" style="width:${(100 * a.sobem / T).toFixed(2)}%"></span><span class="bg-slate-400/70" style="width:${(100 * a.estaveis / T).toFixed(2)}%"></span><span class="bg-rose-500" style="width:${(100 * a.caem / T).toFixed(2)}%"></span>`;
+                { const pg = Math.round(100 * a.sobem / T); const arc = document.getElementById('tm-gauge-arco'); if (arc) { arc.setAttribute('stroke-dasharray', pg + ' 100'); arc.classList.toggle('neg', pg < 50); } const gp = document.getElementById('tm-gauge-pct'); if (gp) gp.textContent = pg + '%'; }
                 $('tm-barra-wrap').setAttribute('aria-label', `${a.sobem} ações sobem, ${a.estaveis} estáveis, ${a.caem} caem`);
                 $('tm-legenda').innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">${a.sobem} sobem · ${ps}%</span>${a.estaveis ? `<span class="text-slate-500">${a.estaveis} estáve${a.estaveis > 1 ? 'is' : 'l'}</span>` : ''}<span class="text-rose-600 dark:text-rose-400 font-bold">${a.caem} caem · ${pq}%</span>`;
                 // leitura: compara com o Ibovespa da própria página (mesmo pregão), senão descreve só a amplitude

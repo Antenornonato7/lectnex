@@ -543,6 +543,13 @@
         ['calculadora-ir-day-trade.html', 'Calculadora de IR do day trade', 'ph-calculator'], ['valor-do-ponto-mini-indice-mini-dolar.html', 'Valor do ponto (WIN/WDO)', 'ph-coins'],
         ['vencimento-mini-indice-mini-dolar.html', 'Vencimentos WIN e WDO', 'ph-calendar-check'], ['simulador.html', 'Simulador de pregão', 'ph-target'], ['glossario.html', 'Glossário do trader', 'ph-book-open']
     ];
+    // Lectnex Flow: ondas estáticas, desenhadas uma vez, atrás do conteúdo das faixas de abertura (.lx-hero)
+    LX.flow = function () {
+        const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 800 320'); svg.setAttribute('class', 'lx-flow'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+        for (let i = 0; i < 20; i++) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', `M -60 ${220 + i * 6} C 180 ${70 + i * 8}, 460 ${330 - i * 7}, 860 ${30 + i * 6}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1'); svg.appendChild(p); }
+        return svg;
+    };
     LX.renderChrome = function (active) {
         const top = document.getElementById('lx-topbar');
         if (top) top.innerHTML = `
@@ -554,6 +561,8 @@
               <span data-lx-session="b3f" class="inline-flex items-center gap-1"></span>
               <span data-lx-session="nyse" class="hidden sm:inline-flex items-center gap-1"></span>
               <span data-lx-session="lse" class="hidden md:inline-flex items-center gap-1"></span>
+              <span class="text-slate-700">|</span>
+              <span class="lx-atraso"><i class="ph ph-clock"></i>Cotações · atraso de ~15 min</span>
               <span class="text-slate-700">|</span>
               <span>SELIC <strong class="text-white" data-lx="selic"></strong></span>
               <span>CDI <strong class="text-lect-tealLight" data-lx="cdi"></strong></span>
@@ -573,17 +582,16 @@
             const ferr = FERRAMENTAS_NAV.map(([h, t, ic]) => `<a href="${h}" class="lx-drop-item"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('');
             head.innerHTML = `
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] lg:h-[72px] flex items-center justify-between gap-4">
-              <a href="index.html" class="flex items-center gap-3 min-w-0 lg:shrink-0 group">${LOGO}
-                <div class="min-w-0"><div class="flex items-center gap-2"><div class="text-2xl font-display font-bold tracking-tight leading-none"><span class="text-[#0C1A2A] dark:text-white">Lect</span><span class="text-[#009988] dark:text-[#00B4A2]">nex</span></div>
-                <span class="lx-tag px-1.5 py-0.5 bg-lect-navy text-white dark:bg-lect-teal/20 dark:text-lect-tealLight font-mono text-[10px] font-bold uppercase tracking-widest">TERMINAL</span></div>
-                <span class="lx-tag text-[11px] text-[#64748B] block mt-1 truncate">Inteligência de Mercado &amp; Educação Financeira</span></div></a>
+              <a href="index.html" class="flex items-center gap-3 min-w-0 lg:shrink-0 group" aria-label="Lectnex, página inicial">${LOGO}
+                <div class="min-w-0"><div class="lx-wordmark">Lect<b>nex</b></div>
+                <span class="lx-tag text-[12px] text-slate-500 dark:text-slate-400 block mt-1 truncate">Inteligência de Mercado &amp; Educação Financeira</span></div></a>
               <nav class="lx-nav" aria-label="Módulos">${NAV.map(link).join('')}
                 <div class="lx-drop"><button type="button" class="lx-nav-link" aria-haspopup="true" aria-expanded="false" id="lx-drop-btn"><i class="ph-bold ph-wrench"></i><span>Ferramentas</span><i class="ph-bold ph-caret-down lx-caret"></i></button>
-                  <div class="lx-drop-menu" id="lx-drop-menu" role="menu">${ferr}</div></div></nav>
+                  <div class="lx-drop-menu" id="lx-drop-menu" role="menu"><div class="lx-drop-tit lx-label text-slate-500">Ferramentas financeiras</div>${ferr}</div></div></nav>
               <div class="flex items-center gap-2">
-                <button onclick="LX.openPalette()" title="Buscar (Ctrl K)" class="lx-busca-larga hidden sm:flex shrink-0 whitespace-nowrap items-center justify-between gap-3 px-3 py-2 border border-slate-300 dark:border-lect-borderDark bg-slate-50 dark:bg-lect-cardDark text-xs font-mono text-slate-500 hover:border-lect-teal"><span class="inline-flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-lect-teal"></i><span class="lx-busca-txt">Buscar ativo, ferramenta…</span></span><kbd class="lx-busca-kbd text-[10px] px-1 border border-slate-300 dark:border-lect-borderDark">Ctrl K</kbd></button>
-                <button onclick="LX.openPalette()" title="Buscar" aria-label="Buscar ativo ou ferramenta" class="sm:hidden p-2.5 border border-slate-300 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark hover:border-lect-teal"><i class="ph-bold ph-magnifying-glass text-lg text-lect-teal"></i></button>
-                <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="p-2.5 border border-slate-300 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark hover:border-lect-teal"><i class="ph-fill ph-moon text-lg dark:hidden"></i><i class="ph-fill ph-sun text-lg hidden dark:block"></i></button>
+                <button onclick="LX.openPalette()" title="Buscar (Ctrl K)" class="lx-busca hidden lg:inline-flex"><i class="ph ph-magnifying-glass text-lg"></i><span>Buscar</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} K</kbd></button>
+                <button onclick="LX.openPalette()" title="Buscar" aria-label="Buscar ativo ou ferramenta" class="lx-hbtn lg:hidden"><i class="ph ph-magnifying-glass text-xl"></i></button>
+                <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="lx-hbtn"><i class="ph ph-moon text-xl dark:hidden"></i><i class="ph ph-sun text-xl hidden dark:block"></i></button>
               </div>
             </div>`;
             // celular: barra fixa no rodapé com os 4 módulos principais + "Mais" (Laboratório/Aprender e ferramentas)
@@ -1475,6 +1483,7 @@
     /* ------------------------------------------------------------------ BOOT */
     function boot() {
         LX.renderChrome(document.body.dataset.page || '');
+        try { const h1 = document.querySelector('main h1, body > section h1, h1'); const hero = h1 && h1.closest('section'); if (hero && !hero.querySelector('.lx-flow')) { hero.classList.add('lx-hero'); hero.appendChild(LX.flow()); } } catch (_) { }
         tickClock(); paintSessions(); LX.fill();
         nextSlot(); rollBanner(); setInterval(rollBanner, 60000);
         pwa(); pushButtons(); depoisDeVisto(analytics);
