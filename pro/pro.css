@@ -1199,3 +1199,5 @@ html[data-tema] { --dado: var(--pro-chart-equity); --dado2: var(--pro-chart-benc
 /* navegação contextual: 48 px no desktop, 44 no celular */
 @media (min-width: 1024px) { html[data-tema] .abas-cart a { min-height: 48px; } }
 @media (min-width: 1024px) and (max-width: 1279px) { html[data-tema] .main { padding: 20px; } html[data-tema] .abas-cart { margin: -20px -20px 20px; } }
+html[data-tema] .brand em { margin-left: 5px; }
+@media (max-width: 767px) { html[data-tema] #rs-evo svg, html[data-tema] .m-evo svg, html[data-tema] svg.pv { min-height: 220px; } }
