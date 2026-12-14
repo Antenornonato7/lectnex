@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T14:00-03:00",
+  "atualizado_em": "2026-12-14T14:03-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -187,7 +187,11 @@
     ],
     [
      "13:45",
-     164244.0
+     164256.0
+    ],
+    [
+     "13:48",
+     164188.0
     ]
    ]
   },
@@ -436,7 +440,11 @@
     ],
     [
      "14:00",
-     5.7839
+     5.7838
+    ],
+    [
+     "14:03",
+     5.7843
     ]
    ]
   },
@@ -1489,7 +1497,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T14:00-03:00",
+ "atualizado_em": "2026-12-14T14:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1511,6 +1519,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Focus: mercado eleva previsão de inflação e aposta em juros de dois dígitos até 2029",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVFUzZkhOT2gtRzJwNnozM1g4QUNkUldrUkhhNEk0NE1OVXprOHdOSFF2NEp5UzlRZmI1S3lsVkN1cnlFMDU0XzhEdFl0R0VxSnlnYk9yOFZEODIzX0xQeVZLVUcyMUw4UmN4OXp5YXN2ZVAtQnRPNlNObUJSYzE3UUF6MGo1SVlRLTFuMmotM0ZzN0REU2M5VlNhcXhFYjdPbFIzeHV3bFVlVWJZTTA4VXR0WWFMcVlLTElSV19oUmVObmh2amV4ei15WEMzYnpkVXVieWVhVHNKV1FDMjF1YlBZUdIB6AFBVV95cUxPcVZRUXN5Z2tCNU1YU2ZyUnAyOXBvNy1WMWJieEo4UmJBRWVpZlpSeUVJNW5rS1lpam9Rc2RNYnFjNTJNREhSVnNuQUpoYXlGSksybGx6RFBLZ1o4cHI0dGRlRWFtYlFmajdsUzdrT05OODdaRmRwUXZwVnk5dDNzNFE4N3FpemV6TnN1cG93S3dDWWpONWtyX3pIM3dYSjY5Mmw2ZjdoMlFPb2RTbHFIdDhUcEFUWEZiVlNwM1FtYWRVbWtxbWJMcm1CU084VlJxREc2V1doZmpKckxkNGs0QnlUZm02ZUxJ?oc=5",
+   "publicado": "2026-12-14T13:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1575,6 +1594,20 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa começa a semana sob pressão e dólar vai a R$ 5,76; Vale cai mais de 2% com tombo do minério",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
+   "publicado": "2026-12-14T12:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
    "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
@@ -1604,18 +1637,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai e ameaça perder os 164 mil pontos com blue chips; dólar acompanha exterior e sobe",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
-   "publicado": "2026-12-14T11:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
