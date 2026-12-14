@@ -623,3 +623,37 @@ section.bg-lect-navy:has(> .lx-academia-lex) p { color: #95A9C6; }
   .lx-home-grid { gap: 12px; }
 }
 @media (max-width: 767px) { .lx-home-editorial #ms-resumo-t { font-size: 22px; line-height: 28px; } .lx-home-editorial.lx-editorial { padding: 16px; } }
+
+/* v1.3.1 — menos área vazia na Mercado Hoje (pedido do Antenor, 14/12) */
+.lx-home-grid { align-items: stretch; }
+.lx-home-editorial, .lx-home-indicators { height: 100%; }
+.lx-home-context > #ms-evento { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.lx-home-watchlist { align-self: stretch; }
+.lx-home-chart { display: flex; flex-direction: column; }
+.lx-home-chart > #ms-info { flex: 1 1 auto; }
+/* Termômetro (6) ao lado de Setores + Agenda empilhados (6); Notícias em largura total com duas colunas */
+.lx-home-side { grid-column: span 6; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.lx-home-side > * { margin: 0 !important; }
+.lx-home-side > .lx-home-calendar { flex: 1 1 auto; }
+.lx-home-breadth { height: 100%; }
+.lx-home-news { grid-column: 1 / -1 !important; }
+@media (min-width: 1024px) {
+  #ms-news-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  #ms-news-lista > li { border-top: 1px solid var(--lx-border) !important; border-bottom: 0 !important; }
+  #ms-news-lista > li:nth-child(-n+2) { border-top: 0 !important; }
+}
+@media (min-width: 768px) and (max-width: 1199px) { .lx-home-side { grid-column: span 4; gap: 16px; } .lx-home-breadth { grid-column: span 4; } }
+@media (max-width: 1023px) and (min-width: 768px) { .lx-home-side { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .lx-home-side { display: contents; } .lx-home-grid { align-items: start; } .lx-home-editorial, .lx-home-indicators { height: auto; } }
+.lx-home-context > #ms-evento { justify-content: flex-start; }
+.lx-ev-depois { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--lx-border); }
+#ms-evento .lx-ev-depois { margin-top: 14px; }
+.lx-ev-depois ul { list-style: none; margin: 0; padding: 0; }
+.lx-ev-depois li { display: block !important; padding: 6px 0 !important; border: 0 !important; font-size: 12px; line-height: 17px; color: var(--lx-text-secondary); }
+.lx-ev-depois li * { font-size: 12px !important; line-height: 17px !important; }
+.lx-ev-depois li > * { display: inline !important; margin: 0 4px 0 0 !important; }
+@media (max-width: 1023px) { .lx-ev-depois { display: none !important; } }
+.lx-home-editorial.lx-editorial { display: flex; flex-direction: column; }
+
+.lx-home-indicators { display: flex; flex-direction: column; } .lx-home-indicators .lx-ind-lista { flex: 1 1 auto; align-content: space-between; }
+@media (max-width: 767px) { .lx-home-side > * { grid-column: 1 / -1 !important; } }

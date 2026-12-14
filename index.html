@@ -39,7 +39,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261128b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261214d">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261214e">
 </head>
 <body data-page="mercado" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -83,6 +83,7 @@
                             <span id="ms-ev-cd" class="font-mono text-xs font-bold text-slate-600 dark:text-slate-400"></span>
                         </div>
                         <div id="ms-ev" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Carregando agenda…</div>
+                        <div id="ms-ev-depois" class="lx-ev-depois" hidden><h3 class="term-label !mb-1">Depois na agenda</h3><ul></ul></div>
                     </section>
                 </div>
                 <nav id="ms-preparar" aria-label="Preparar meu pregão" class="lx-home-preparation min-w-0">
@@ -158,7 +159,8 @@
             </details>
         </div>
     </section>
-                <section id="setores" class="lx-home-sectors lx-card scroll-mt-28">
+                <div class="lx-home-side">
+                    <section id="setores" class="lx-home-sectors lx-card scroll-mt-28">
         <div>
             <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="font-display text-xl font-bold">Desempenho da bolsa por setor</h2>
@@ -169,13 +171,16 @@
             <p class="mt-3 font-mono text-[11px]"><a href="acoes.html#mapa" class="font-bold text-lect-teal hover:underline">Ver ação por ação no mapa da bolsa →</a></p>
         </div>
     </section>
-                <section id="ms-agenda" class="lx-home-calendar min-w-0 scroll-mt-28" aria-labelledby="ms-agenda-t"><span id="noticias" class="block scroll-mt-28"></span><span id="cal-wrap" class="block"></span>
+                    <section id="ms-agenda" class="lx-home-calendar min-w-0 scroll-mt-28" aria-labelledby="ms-agenda-t"><span id="noticias" class="block scroll-mt-28"></span><span id="cal-wrap" class="block"></span>
                         <div class="flex items-baseline justify-between gap-2">
                             <h2 id="ms-agenda-t" class="font-display text-base font-bold">Agenda <span class="font-mono text-[11px] font-normal text-slate-600 dark:text-slate-400">horário de Brasília</span></h2>
                             <button type="button" id="ms-agenda-tudo" data-atalho="agenda" aria-expanded="false" aria-controls="ms-agenda-lista" class="font-mono text-[11px] font-bold text-lect-teal hover:underline">Ver agenda completa ↓</button>
                         </div>
                         <ul id="ms-agenda-lista" class="mt-1 divide-y divide-slate-200 dark:divide-lect-borderDark"></ul>
                     </section>
+                </div>
+                
+                
                 <section id="ms-news" class="lx-home-news min-w-0" aria-labelledby="ms-news-t">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <h2 id="ms-news-t" class="font-display text-base font-bold flex items-center gap-2">Notícias recentes <span id="agora-badge" class="px-1.5 py-0.5 bg-slate-500 text-white text-[10px] font-mono tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>NOTICIÁRIO</span></h2>
@@ -874,5 +879,19 @@
     </script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
+<script>
+/* Próximo evento: completa o cartão com os itens seguintes da agenda (mesmos dados da Agenda, sem buscar nada novo) */
+(function () {
+    var lista = document.getElementById('ms-agenda-lista'), box = document.getElementById('ms-ev-depois');
+    if (!lista || !box) return;
+    function copia() {
+        var itens = [].slice.call(lista.children).filter(function (li) { return li.textContent.trim(); }).slice(0, 2);
+        var ul = box.querySelector('ul'); ul.innerHTML = '';
+        itens.forEach(function (li) { var n = li.cloneNode(true); n.removeAttribute('id'); [].forEach.call(n.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); }); ul.appendChild(n); });
+        box.hidden = !itens.length;
+    }
+    new MutationObserver(copia).observe(lista, { childList: true, subtree: true }); copia();
+})();
+</script>
 </body>
 </html>
