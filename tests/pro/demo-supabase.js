@@ -147,5 +147,5 @@
         return fetchReal(u, o);
     };
     // faixa fixa avisando que é demonstração
-    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; document.body.appendChild(d); document.documentElement.classList.add('com-demo'); });
+    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; d.classList.add('demo-cel'); document.body.appendChild(d); const esp = document.querySelector('#statusbar .sb-esp'); if (esp) { const d2 = d.cloneNode(true); d2.className = 'demo-faixa demo-desk'; esp.appendChild(d2); } document.documentElement.classList.add('com-demo'); });
 })();

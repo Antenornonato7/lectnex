@@ -562,7 +562,7 @@
               <span data-lx-session="nyse" class="hidden sm:inline-flex items-center gap-1"></span>
               <span data-lx-session="lse" class="hidden md:inline-flex items-center gap-1"></span>
               <span class="text-slate-700">|</span>
-              <span class="lx-atraso"><i class="ph ph-clock"></i>Cotações · atraso de ~15 min</span>
+              <span class="lx-atraso" title="Cada fonte tem o seu atraso; o horário de cada cotação aparece junto do valor"><i class="ph ph-clock"></i>Cotações com atraso · varia por fonte</span>
               <span class="text-slate-700">|</span>
               <span>SELIC <strong class="text-white" data-lx="selic"></strong></span>
               <span>CDI <strong class="text-lect-tealLight" data-lx="cdi"></strong></span>

@@ -394,7 +394,7 @@ h1.font-display, .lx-h1 { letter-spacing: var(--lx-h1-tracking); }
 .lx-nav-link { height: 40px; padding: 0 12px; border-radius: var(--lx-radius-md); color: var(--lx-text-secondary) !important; font-size: 14px; font-weight: 500; border: 1px solid transparent; box-shadow: none !important; transition: background-color 160ms ease-out, color 160ms ease-out; }
 .lx-nav-link i { font-size: 18px; color: inherit !important; }
 .lx-nav-link:hover, .dark .lx-nav-link:hover { background: var(--lx-surface-hover); color: var(--lx-text) !important; }
-.lx-nav-link.on, .dark .lx-nav-link.on { background: var(--lx-primary-soft); color: var(--lx-primary) !important; font-weight: 600; border-color: rgb(var(--lx-primary-rgb) / .25); }
+.lx-nav-link.on, .dark .lx-nav-link.on { background: var(--lx-primary-soft); color: var(--lx-accent-text) !important; font-weight: 600; border-color: rgb(var(--lx-primary-rgb) / .25); }
 .lx-nav-link[aria-expanded="true"] { background: var(--lx-surface-alt); }
 .lx-nav-link[aria-expanded="true"] .lx-caret { transform: rotate(180deg); }
 .lx-caret { transition: transform 160ms ease-out; }
@@ -484,3 +484,81 @@ html:not(.dark) .lx-editorial::before { opacity: .9; }
 .lx-gauge-val span { font-size: 12px; color: var(--lx-text-secondary); }
 #tm-barra { border-radius: 999px; }
 #ms-ct .whitespace-nowrap, #ms-ct span[class*="ROLAGEM"], #ms-ct li > span:last-child { white-space: nowrap; }
+
+/* v1.2: texto sobre fundo suave usa a cor de texto de destaque (contraste AA) */
+.lx-tabbar > .on, .lx-sheet-dest.on { color: var(--lx-accent-text) !important; }
+.lx-explica > summary, .dark .lx-explica > summary { color: var(--lx-accent-text); }
+html:not(.dark) .text-lect-teal, html:not(.dark) a.text-lect-teal { color: var(--lx-accent-text) !important; }
+
+/* =====================================================================================
+   v1.2 — grid da Mercado Hoje (validação do ChatGPT, 14/12/2026)
+   ===================================================================================== */
+.lx-home-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.lx-home-grid > * { min-width: 0; margin: 0 !important; }
+.lx-home-editorial { grid-column: span 5; } .lx-home-indicators { grid-column: span 4; } .lx-home-context { grid-column: span 3; }
+.lx-home-preparation { grid-column: span 12; } .lx-home-chart { grid-column: span 8; } .lx-home-watchlist { grid-column: span 4; }
+.lx-home-breadth { grid-column: span 6; } .lx-home-sectors { grid-column: span 6; } .lx-home-calendar { grid-column: span 5; } .lx-home-news { grid-column: span 7; }
+.lx-home-context { display: flex; flex-direction: column; gap: 16px; }
+.lx-home-context > section { height: auto !important; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .lx-home-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; }
+  .lx-home-editorial { grid-column: span 8; } .lx-home-indicators, .lx-home-context { grid-column: span 4; }
+  .lx-home-preparation, .lx-home-chart { grid-column: span 8; } .lx-home-watchlist { grid-column: span 4; } .lx-home-breadth { grid-column: span 4; }
+  .lx-home-sectors, .lx-home-calendar, .lx-home-news { grid-column: span 8; }
+}
+@media (max-width: 1023px) { .lx-home-watchlist { display: none; } .lx-home-chart, .lx-home-breadth { grid-column: 1 / -1; } }
+@media (max-width: 767px) {
+  .lx-home-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lx-home-grid > * { grid-column: 1 / -1 !important; }
+  /* celular: indicadores compactos → próximo evento → Leitura → contratos → preparar */
+  .lx-home-context { display: contents; }
+  .lx-home-indicators { order: 1; } #ms-evento { order: 2; } .lx-home-editorial { order: 3; } #ms-contratos { order: 4; } .lx-home-preparation { order: 5; }
+  .lx-home-chart { order: 6; } .lx-home-calendar { order: 7; } .lx-home-news { order: 8; } .lx-home-breadth { order: 9; } .lx-home-sectors { order: 10; }
+}
+/* cartões dos blocos que antes eram soltos */
+.lx-home-calendar, .lx-home-news, .lx-home-preparation { background: var(--lx-surface); border: 1px solid var(--lx-border); border-radius: var(--lx-radius-lg); box-shadow: var(--lx-shadow-sm); padding: 20px 24px; }
+@media (max-width: 639px) { .lx-home-calendar, .lx-home-news, .lx-home-preparation { padding: 16px; } }
+.lx-home-breadth, .lx-home-sectors { padding: 24px; }
+
+/* Indicadores (a antiga faixa, agora cartão) */
+.lx-card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lx-card-h .lx-label { color: var(--lx-text-secondary); margin: 0; }
+.lx-ind #pg-open { margin: 0 !important; min-height: 32px; border-radius: var(--lx-radius-sm); }
+.lx-ind-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; list-style: none; margin: 0; padding: 0; }
+.lx-ind-lista > li { display: block !important; padding: 12px 12px 12px 0 !important; border-top: 1px solid var(--lx-border); min-width: 0; }
+.lx-ind-lista > li:nth-child(2n) { padding-left: 12px !important; border-left: 1px solid var(--lx-border); }
+.lx-ind-lista > li:first-child { grid-column: 1 / -1; border-top: 0; padding-top: 0 !important; }
+.lx-ind-lista > li:first-child + li { border-left: 0; padding-left: 0 !important; }
+.lx-ind-lista > li:nth-child(odd):not(:first-child) { border-left: 1px solid var(--lx-border); padding-left: 12px !important; }
+.lx-ind-lista > li:nth-child(even) { border-left: 0; padding-left: 0 !important; }
+.lx-ind-lista strong, .lx-ind-lista b { font-size: 18px; line-height: 26px; }
+@media (max-width: 767px) { .lx-ind-lista > li:nth-child(6) { display: none !important; } .lx-ind { padding: 16px; } }
+
+/* Leitura do Dia em 5 colunas: ilustração em faixa no topo, texto abaixo */
+.lx-home-editorial.lx-editorial { min-height: 280px; padding: 24px; }
+.lx-home-editorial.lx-editorial::before { inset: 0 0 auto 0; width: 100%; height: 132px; }
+.lx-home-editorial.lx-editorial::after { background: linear-gradient(180deg, rgb(var(--lx-surface-rgb) / .05) 0, rgb(var(--lx-surface-rgb) / .55) 70px, var(--lx-surface) 132px); }
+html:not(.dark) .lx-home-editorial.lx-editorial::after { background: linear-gradient(180deg, rgb(var(--lx-surface-rgb) / 0) 0, rgb(var(--lx-surface-rgb) / .35) 80px, var(--lx-surface) 132px); }
+.lx-home-editorial #ms-resumo-quando { margin-top: 92px; }
+.lx-home-editorial #ms-resumo-t { font-size: 24px; line-height: 32px; max-width: none; }
+.lx-home-editorial #ms-pontos { grid-template-columns: 1fr !important; max-width: none; }
+@media (max-width: 767px) { .lx-home-editorial.lx-editorial { min-height: 0; padding: 16px; } .lx-home-editorial.lx-editorial::before { height: 110px; } .lx-home-editorial #ms-resumo-quando { margin-top: 74px; } .lx-home-editorial #ms-resumo-t { font-size: 20px; line-height: 28px; } }
+
+/* Pulso do mercado: gráfico de 320 px */
+@media (min-width: 640px) { .lx-home-chart #ms-chart { height: 320px !important; } }
+.lx-home-chart #ms-info { margin-top: -1px !important; border-top: 0; border-radius: 0 0 var(--lx-radius-lg) var(--lx-radius-lg); }
+.lx-home-chart #ms-grafico:has(+ #ms-info:not(.hidden)) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* Preparar meu pregão: sem reticências nos atalhos */
+.lx-home-preparation .truncate, .lx-home-preparation [class*="truncate"] { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+
+/* Próximo evento e contratos compactos */
+#ms-evento { padding: 16px 20px !important; }
+#ms-contratos { padding: 16px 20px !important; }
+/* ativos acompanhados: mesma altura do Pulso do Mercado, lista com rolagem própria */
+@media (min-width: 1024px) {
+  .lx-home-watchlist { align-self: stretch; position: relative; min-height: 420px; }
+  .lx-home-watchlist #ms-lista-box { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .lx-home-watchlist #ms-lista { flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 1024px) { .lx-home-breadth .lx-tm-grade { grid-template-columns: 1fr; } .lx-home-breadth .lx-tm-grade .lx-gauge { margin: 0 auto; } }

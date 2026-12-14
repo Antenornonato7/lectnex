@@ -2107,6 +2107,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // o que os módulos externos enxergam do terminal
     /* visual profissional: navegação toda no topo (seções + abas da seção), sem menu lateral no computador */
     const SEC_CURTO = { inicio: 'Visão geral', mi: 'Mercado', trader: 'Trading', investimentos: 'Carteira', research: 'Research', ai: 'Lab', sistema: 'Sistema' };
+    // v2.1: no celular o título completo da página fica na área de conteúdo (o cabeçalho mantém só marca e controles)
+    function tituloCel(m) {
+        const g = m.grupo; if (!g) return '';
+        const principal = g.itens[0][0] === m.id, sec = SEC_CURTO[g.id] || g.nome, tit = principal ? g.nome : m.nome;
+        return `<div class="pg-tit"><span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
+    }
     function navTopo(m) {
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || [])[0];
         const secs = GRUPOS.map(g => ({ g, id: prim(g) })).filter(x => x.id);
@@ -2163,7 +2169,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)

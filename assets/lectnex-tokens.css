@@ -16,7 +16,9 @@
   --lx-surface-hover: #E2EAF3;
   --lx-border: #DCE4EE;
   --lx-border-strong: #8A9CB1;
-  --lx-border-control: #8A9CB1;
+  --lx-border-control: #7C8EA4;
+  --lx-accent-text: #066D68;
+  --lx-info-text: #086B88;
 
   --lx-primary: #087F79;
   --lx-primary-hover: #066D68;
@@ -139,7 +141,9 @@ html.dark {
   --lx-surface-hover: #162C44;
   --lx-border: #19324D;
   --lx-border-strong: #2C4B65;
-  --lx-border-control: #536780;
+  --lx-border-control: #60758E;
+  --lx-accent-text: #19D3C5;
+  --lx-info-text: #6FE6FF;
 
   /* Identidade */
   --lx-primary: #19D3C5;

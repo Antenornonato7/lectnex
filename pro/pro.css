@@ -1077,7 +1077,7 @@ html[data-tema] .ia-fab { width: 48px; height: 48px; border-radius: 14px; backgr
 @media (prefers-reduced-motion: reduce) { html[data-tema] *, html[data-tema] *::before, html[data-tema] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* ---- v2.0: menu lateral também no tema claro (≥ 901 px); seções só no menu, módulos na navegação contextual ---- */
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   html[data-tema] .app { grid-template-columns: var(--side) minmax(0, 1fr) !important; }
   html[data-tema] .app > .side { display: flex !important; grid-column: 1; }
   html[data-tema] .app > .main { grid-column: 2 !important; max-width: none !important; margin: 0 !important; }
@@ -1087,7 +1087,7 @@ html[data-tema] .ia-fab { width: 48px; height: 48px; border-radius: 14px; backgr
   html[data-tema] .abas-cart { position: sticky; top: 64px; z-index: 15; margin: -24px -24px 24px; padding: 0 20px; background: var(--pro-card); box-shadow: none; clip-path: none; }
   html[data-tema] .statusbar { padding-left: calc(var(--side) + 16px); }
 }
-@media (min-width: 901px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   html[data-tema] .app { --side: 64px; }
   html[data-tema] .side .cat { justify-content: center; padding: 0; }
   html[data-tema] .side .cat span, html[data-tema] .side .recolher { display: none; }
@@ -1109,3 +1109,93 @@ html[data-tema] .side { height: calc(100vh - 64px - 28px) !important; }
   html[data-tema] .d-fab { background: var(--pro-primary) !important; color: #fff !important; box-shadow: var(--pro-shadow-lg); }
 }
 html[data-tema="ouro"] .ia-fab, html[data-tema="ouro"] .d-fab { color: #07111F !important; }
+
+/* =====================================================================================
+   PRO v2.1 — correções da validação do ChatGPT (14/12/2026)
+   ===================================================================================== */
+html[data-tema="claro"] { --pro-accent-text: #066D68; --pro-info-text: #086B88; --pro-control-border: #7C8EA4; --pro-focus: #087F79;
+  --pro-chart-equity: #087F79; --pro-chart-benchmark: #245FC5; --pro-chart-inflation: #7255BD; --pro-chart-contribution: #65768C; --pro-chart-extra: #A65A0A; --pro-chart-up: #087A4C; --pro-chart-down: #BE3451; --pro-chart-grid: #DCE4EE; --pro-chart-axis: #53657D; --pro-chart-crosshair: #65768C; --pro-gauge-trilho: #E2EAF3; }
+html[data-tema="ouro"] { --pro-accent-text: #19D3C5; --pro-info-text: #6FE6FF; --pro-control-border: #60758E; --pro-focus: #19D3C5;
+  --pro-chart-equity: #19D3C5; --pro-chart-benchmark: #78A8FF; --pro-chart-inflation: #A99BFF; --pro-chart-contribution: #95A9C6; --pro-chart-extra: #FFB14A; --pro-chart-up: #31D17C; --pro-chart-down: #FF6B81; --pro-chart-grid: #19324D; --pro-chart-axis: #95A9C6; --pro-chart-crosshair: #8196B1; --pro-gauge-trilho: #19324D; }
+html[data-tema] { --pro-gauge-cor: var(--pro-primary); }
+html[data-tema] input:not([type=checkbox]):not([type=radio]):not([type=range]), html[data-tema] select, html[data-tema] textarea, html[data-tema] .btn { border-color: var(--pro-control-border); }
+html[data-tema] :focus-visible { outline-color: var(--pro-focus); }
+/* texto sobre fundos suaves usa a cor de texto de destaque (contraste AA) */
+html[data-tema] .seg button.on, html[data-tema] .abas-cart a.on, html[data-tema] .side .tag, html[data-tema] .pill, html[data-tema] .tag { color: var(--pro-accent-text); }
+html[data-tema] .abas-cart a.on { border-bottom-color: var(--pro-primary); }
+
+/* ---- Risk First: faixa operacional no topo do Trading Desk ---- */
+.rf-faixa { grid-column: 1 / -1; order: -10; display: grid; grid-template-columns: minmax(260px, 1.5fr) repeat(4, minmax(0, 1fr)); background: var(--pro-card); border: 1px solid var(--pro-border); border-radius: 12px; box-shadow: var(--pro-shadow-sm); overflow: hidden; }
+.rf-faixa > div { padding: 16px 20px; min-width: 0; border-left: 1px solid var(--pro-border); display: flex; flex-direction: column; gap: 4px; }
+.rf-faixa > div:first-child { border-left: 0; }
+.rf-l { font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pro-text-2); }
+.rf-m b { font: 600 24px/32px var(--sans); letter-spacing: -0.025em; color: var(--pro-text); font-variant-numeric: tabular-nums; }
+.rf-m small { font-size: 12px; line-height: 18px; color: var(--pro-text-2); }
+.rf-de { font-size: 14px; font-weight: 500; color: var(--pro-text-2); }
+.rf-barra { height: 6px; border-radius: 3px; background: var(--pro-alt); overflow: hidden; margin-top: 4px; }
+.rf-barra i { display: block; height: 100%; background: var(--pro-pos); border-radius: 3px; transition: width 200ms ease; }
+.rf-barra.rf-uso i { background: var(--pro-primary); }
+.rf-st { background: var(--rf-bg); border-left: 0; box-shadow: inset 4px 0 0 var(--rf-c); }
+.rf-st .rf-selo { font: 700 20px/28px var(--display); letter-spacing: -0.02em; color: var(--rf-c); }
+.rf-st p { margin: 0; font-size: 13px; line-height: 20px; color: var(--pro-text); }
+.rf-st a { font: 600 13px/20px var(--sans); color: var(--pro-accent-text); margin-top: 4px; }
+.rf-ok { --rf-c: var(--pro-pos); --rf-bg: var(--pro-pos-soft); } .rf-warn { --rf-c: var(--pro-warn); --rf-bg: var(--pro-warn-soft); }
+.rf-neg { --rf-c: var(--pro-neg); --rf-bg: var(--pro-neg-soft); } .rf-neutro { --rf-c: var(--pro-text-2); --rf-bg: var(--pro-alt); }
+@media (max-width: 1279px) { .rf-faixa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf-faixa > .rf-st { grid-column: 1 / -1; } .rf-faixa > div:nth-child(n+2) { border-top: 1px solid var(--pro-border); } .rf-faixa > div:nth-child(2n) { border-left: 0; } }
+@media (max-width: 860px) { .d-td .o-rf { order: -10 !important; grid-column: 1 / -1 !important; } .rf-faixa > div { padding: 14px 16px; } .rf-m b { font-size: 20px; line-height: 28px; } }
+@media (max-width: 1100px) and (min-width: 861px) { .rf-faixa > div:nth-child(2n) { border-left: 0; } }
+
+/* ---- sem neon: selos, regime e medidores sóbrios ---- */
+html[data-tema] .d-selo { box-shadow: none !important; border-width: 1px; border-radius: 8px; padding: 4px 14px; font: 700 20px/28px var(--display) !important; letter-spacing: -0.01em; text-transform: none; background: color-mix(in srgb, var(--c) 10%, var(--pro-card)) !important; }
+html[data-tema] .d-regime, html[data-tema] .d-status, html[data-tema] .d-score, html[data-tema] .d-tscore, html[data-tema] .d-leitura { background: var(--pro-card) !important; border-color: var(--pro-border) !important; }
+html[data-tema] .d-gauge-arco { filter: none !important; }
+html[data-tema] .d-gauge-v { font-family: var(--sans); font-weight: 600; fill: var(--pro-text); } html[data-tema] .d-gauge-d { fill: var(--pro-text-2); }
+html[data-tema] .lx-faixa { box-shadow: none !important; background: var(--pro-card) !important; border: 1px solid var(--pro-border) !important; border-radius: 12px; }
+html[data-tema] .tabbar button.on::before { box-shadow: none !important; }
+html[data-tema] [class*="glow"], html[data-tema] .pulso { animation: none !important; }
+
+/* ---- gráficos: o card acompanha o gráfico (sem área vazia) ---- */
+@media (min-width: 1101px) { html[data-tema] .d-monitor, html[data-tema] .d-curva { grid-row: auto !important; } }
+html[data-tema] .d-graf-box { min-height: 280px; }
+@media (max-width: 767px) { html[data-tema] .d-graf-box { min-height: 220px; } }
+/* celular: assistente no cabeçalho, registrar operação dentro da faixa — nada flutua sobre o conteúdo */
+.ia-top { display: none !important; }
+.rf-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px; }
+.rf-acoes .rf-reg { min-height: 36px; padding: 0 14px; text-decoration: none !important; font-size: 13px; }
+@media (max-width: 860px) {
+  html[data-tema] .ia-top { display: inline-grid !important; place-items: center; }
+  html[data-tema] .ia-top svg { width: 20px; height: 20px; }
+  html[data-tema] .ia-fab:not(.on), html[data-tema] .d-fab { display: none !important; }
+  html[data-tema] .d-td .o-k-dia { display: none; }
+  html[data-tema] .rf-acoes .rf-reg { min-height: 44px; flex: 1 1 100%; justify-content: center; display: inline-flex; align-items: center; }
+}
+.pg-tit { display: none; }
+@media (max-width: 860px) {
+  html[data-tema] .pg-tit { display: block; margin: 0 0 12px; }
+  html[data-tema] .pg-tit-c { font: 500 12px/18px var(--sans); color: var(--pro-text-2); }
+  html[data-tema] .pg-tit h1 { font: 600 24px/32px var(--display); letter-spacing: -0.03em; margin: 2px 0 0; color: var(--pro-text); }
+  html[data-tema] .pg-tit p { margin: 2px 0 0; font-size: 13px; line-height: 20px; color: var(--pro-text-2); }
+  html[data-tema] .topbar .crumb { display: none !important; }
+  html[data-tema] .topbar .brand { width: auto !important; }
+  html[data-tema] .topbar .brand b, html[data-tema] .topbar .brand em { display: inline !important; font-size: 16px; }
+  html[data-tema] .abas-cart { margin: 0 -16px 16px; padding: 0 8px; }
+  html[data-tema] .abas-cart a { min-height: 44px; }
+}
+@media (max-width: 380px) { html[data-tema] .topbar .brand b, html[data-tema] .topbar .brand em { display: none !important; } }
+@media (max-width: 860px) { html[data-tema] #main .page-h > h1 { display: none; } html[data-tema] #main .page-h:not(:has(> :not(h1))) { display: none; } }
+/* celular: navegação contextual sempre disponível, com rolagem horizontal manual */
+@media (max-width: 600px) { html[data-tema] .abas-cart { display: flex !important; } html[data-tema] .abas-sel { display: none !important; } }
+/* séries dos gráficos com significado fixo: patrimônio teal, CDI/benchmark azul, inflação roxo, aportes cinza */
+html[data-tema] { --dado: var(--pro-chart-equity); --dado2: var(--pro-chart-benchmark); --roxo: var(--pro-chart-inflation); --evo1: var(--pro-chart-equity); }
+/* 861–1023 px (tablet): sem menu lateral; menu inferior como no celular */
+@media (min-width: 861px) and (max-width: 1023px) {
+  html[data-tema] .app { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-tema] .app > .side, html[data-tema] #menu-btn, html[data-tema] .nav-sec, html[data-tema] .statusbar { display: none !important; }
+  html[data-tema] .app > .main { grid-column: 1 / -1 !important; max-width: none !important; margin: 0 !important; padding: 20px 20px calc(88px + env(safe-area-inset-bottom, 0px)); }
+  html[data-tema] .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding: 6px 8px env(safe-area-inset-bottom, 0px); }
+  html[data-tema] .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; }
+  html[data-tema] .ia-fab { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+/* navegação contextual: 48 px no desktop, 44 no celular */
+@media (min-width: 1024px) { html[data-tema] .abas-cart a { min-height: 48px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { html[data-tema] .main { padding: 20px; } html[data-tema] .abas-cart { margin: -20px -20px 20px; } }
