@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T17:20-03:00",
+  "atualizado_em": "2026-12-14T17:23-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     163604.0
+     163558.0
     ]
    ]
   },
@@ -752,7 +752,11 @@
     ],
     [
      "17:20",
-     5.7722
+     5.7733
+    ],
+    [
+     "17:22",
+     5.773
     ]
    ]
   },
@@ -1281,6 +1285,19 @@
     "tickers": [],
     "ibov30": -0.13,
     "dolar30": 0.03
+   },
+   {
+    "hora": "17:18",
+    "titulo": "Ajuste fiscal eleva previsão de receitas no Orçamento em R$ 15,1 bi",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ajuste-fiscal-eleva-previsao-de-receitas-no-orcamento-em-r-151-bi",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1968,6 +1985,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ajuste fiscal eleva previsão de receitas no Orçamento em R$ 15,1 bi",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ajuste-fiscal-eleva-previsao-de-receitas-no-orcamento-em-r-151-bi",
+   "publicado": "2026-12-14T17:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1997,7 +2025,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T17:20-03:00",
+ "atualizado_em": "2026-12-14T17:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2011,6 +2039,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ajuste fiscal eleva previsão de receitas no Orçamento em R$ 15,1 bi",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ajuste-fiscal-eleva-previsao-de-receitas-no-orcamento-em-r-151-bi",
+   "publicado": "2026-12-14T17:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
    "fonte": "Money Times",
