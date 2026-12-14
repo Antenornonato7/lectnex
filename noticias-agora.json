@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T10:23-03:00",
+  "atualizado_em": "2026-12-14T10:25-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -11,11 +11,15 @@
     ],
     [
      "10:05",
-     164878.0
+     164925.0
     ],
     [
-     "10:08",
-     164827.0
+     "10:10",
+     164951.0
+    ],
+    [
+     "10:11",
+     164981.0
     ]
    ]
   },
@@ -88,11 +92,15 @@
     ],
     [
      "10:20",
-     5.7694
+     5.7709
     ],
     [
-     "10:23",
-     5.7684
+     "10:25",
+     5.7681
+    ],
+    [
+     "10:26",
+     5.7699
     ]
    ]
   },
@@ -216,7 +224,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.21
+    "dolar30": -0.18
    },
    {
     "hora": "10:13",
@@ -244,6 +252,22 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:19",
+    "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [
+     "BPAC11"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -612,6 +636,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
+   "publicado": "2026-12-14T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   }
  ],
  "enviadas": [
@@ -656,7 +694,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T10:23-03:00",
+ "atualizado_em": "2026-12-14T10:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -669,6 +707,20 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
+   "publicado": "2026-12-14T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
+  },
   {
    "titulo": "Tesouro Direto oscila com impulso de dólar e petróleo após 3 dias de queda; IPCA+ 2050 recua a 7,15%",
    "fonte": "Estadão",
@@ -831,19 +883,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Yduqs (YDUQ3) anuncia R$ 190 milhões em dividendos; veja quando o dinheiro cai na conta",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPamdCdElqS2xjSk9qMkxaOXk3cDdEaFJfN0JrSTh0M0JtdVB0dlUzYmpXNk41SlBxWnZ0cWFFWHV4SVRsb3AxLXl4ZnpvV09nTVRaQ1lCaG9ocUl3RTJENnJKZ3U1cTZjMUpCcHhIaWpEMkJ1STVMeUUyeFEtWFIyb0liSkUzRFVzUXhaMVF2X3V4UmI1UVp5NVdBVmhsbDNnVGZMaS0tU3AyWHV1V2tYczVlSlgwWmgwUG1z?oc=5",
-   "publicado": "2026-12-14T08:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "YDUQ3"
-   ]
   },
   {
    "titulo": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
