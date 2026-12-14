@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T13:23-03:00",
+  "atualizado_em": "2026-12-14T13:25-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -155,11 +155,11 @@
     ],
     [
      "13:05",
-     163990.0
+     163964.0
     ],
     [
-     "13:08",
-     163933.0
+     "13:10",
+     164026.0
     ]
    ]
   },
@@ -376,11 +376,11 @@
     ],
     [
      "13:20",
-     5.7763
+     5.7773
     ],
     [
-     "13:23",
-     5.7758
+     "13:25",
+     5.7778
     ]
    ]
   },
@@ -741,7 +741,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.03,
+    "ibov30": 0.08,
     "dolar30": -0.01
    },
    {
@@ -756,7 +756,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.16
    }
   ]
  },
@@ -1353,53 +1353,16 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T13:23-03:00",
+ "atualizado_em": "2026-12-14T13:25-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
-  {
-   "titulo": "Juros altos, fiscal, menor liquidez: por que fim de ano é turbulento para o Ibovespa?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZVNfbGh2YmZXQkxVNjdLQzZHbUt2MjMtUnBtTDB4dzVQUkcya2hXV1lzdjZkQjZmQ2JkT1ZDVVo3VWZQWWZ3TXkzZnAyNTFtM0x1dy1Ua200TEF2Skh0OWExaC1OUzdIUU02Q091SGtfd3MtRDJpdEIyenlJajkyOTBJYksyNV91MThmUnJiMFA1cHJsblQ4TG1vVVltRU04cmx3cWRVVzdIZEVBZW9vX2VVUV9ZNmV4bHVFSzJZNzNwUzjSAcgBQVVfeXFMUEo3b3dLbWtyQWFtYjhkUFlGXzF6S29nbEtVblNrMkktN2J1SUx3d1pJcUdzNC1BR0JzdnBhZXVtRmFBY01faG9rVVNPMm84bFNnSElYOUw3TjdpOXBYZFRqNmZlSzJyMGNZaEVfMUZ4WjZjWlRXSG9QbjlGcGZnak1qZFlIWEl5Rl8xajlCMk9IRW85bDBJRm54QllTX0d4eTRMQjVUd1BrYjlYVUgwZ0sxamxxWF9yNE1xdlhUc2t0MjZUVUczazQ?oc=5",
-   "publicado": "2026-12-14T13:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Agora é o melhor momento para comprar a bolsa brasileira? Saiba o que diz sócia-fundadora da Elitte Capital",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSW5lV1ZlTWd3d2g4eVJzcmF2T19DZVRHU0hOcHc0ekhBQWZGZnNSWGlDdV9CN21Wc0tlNVdKQW5OTWtxeFl4UXhpcmo4bHh1TmRXNkRNckhZS19ZU3NncFRZTUJ0ckVHZ29DTWNGdGk3dFFlQ2c5LXlVVzM2aTMzM0dqLVU5SWxLX1B4Y0VXOU1FSWtKN2JrakR3N3UxdWRUTHZFUmFXaGFhNXVBTkpyLVNGXzNLTlJvVjZ3bjJqdkhkdnRFUy0wNA?oc=5",
-   "publicado": "2026-12-14T12:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje volta a se fortalecer globalmente; no Brasil, moeda vai a R$ 5,77",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPakJhdGVZNEt4NUlobzBLUHdFdzFkZ0FnNWFQM0NJR1JLeThtcl8tdlhYMjRLUHdlOGt5ZHFVd3pJaGoyR3k0OThHMjJxaHM4MUl0c3E2RjREbjFpTVYxZER1VVA4NHZCVUN5WWcweDR4c2FPZXIySV9YUUdEZlBQa3JkdjlzZmtrY1Z5TXVlNXM1YWYzSEFUN0NEWTZvSkZqRklOMWJ5aUFYSEhJNTJMclBsZTlnQUpZamZpcVJCM0szMms1TEhiYmRB0gHYAUFVX3lxTE9JbEJJZUVTU0g0Y0hrTHRtVXFqWmhZX1BGdnBuVFpJTU5BTXNrYjI0dVBmUGtiUUZrRmJJYVQyNW1udFhoWlpwUEVHWmgwYV9qZVV0UmR3MHlpSlFvRXd6Q21FWGl0MnFIOWNkRlBDQjVCN1M1Mjh5N1pmNS1veFB5WV9XSHdWX2hGNkRTTDVWM1BWT2xkT1F2V05mS0lFeE00TFl2X2oxR2NudTJCWUdFZVZncldzbWxaaUR4TDRZQ1BnczV4eXJCTmlSN2J2b1ZmWkVOejk5Ug?oc=5",
-   "publicado": "2026-12-14T12:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
    "fonte": "Agência Brasil",
