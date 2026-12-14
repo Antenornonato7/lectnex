@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:03-03:00",
+  "atualizado_em": "2026-12-14T11:06-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -43,10 +43,14 @@
     ],
     [
      "10:45",
-     163958.0
+     163814.0
     ],
     [
-     "10:48",
+     "10:50",
+     163804.0
+    ],
+    [
+     "10:51",
      163813.0
     ]
    ]
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.7663
+     5.7667
     ],
     [
-     "11:03",
-     5.7667
+     "11:05",
+     5.7648
+    ],
+    [
+     "11:06",
+     5.7653
     ]
    ]
   },
@@ -337,7 +345,7 @@
     "tickers": [
      "BPAC11"
     ],
-    "ibov30": -0.19,
+    "ibov30": -0.28,
     "dolar30": -0.06
    },
    {
@@ -350,7 +358,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.12,
     "dolar30": -0.12
    },
    {
@@ -367,7 +375,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.02
    },
    {
     "hora": "10:32",
@@ -383,7 +391,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.02
    },
    {
     "hora": "11:00",
@@ -884,7 +892,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:03-03:00",
+ "atualizado_em": "2026-12-14T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -892,11 +900,8 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -907,84 +912,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai na contramão do exterior com tombo de Vale; dólar sobe",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DVGxqOUJJNkRabFpuRDdYTFJURHczWXFaV0NhcmtzaXNmd05kelNQakxJYmNmbWdxNklZYldWenpzbWxmckVqOHhOLXNWLU5LRjhEb3NYelZ2ZXl0LTVCR2Z1a042aXJtcDJv?oc=5",
-   "publicado": "2026-12-14T10:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida | Finanças",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNA?oc=5",
-   "publicado": "2026-12-14T10:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Corrida global pelo dólar substitui ‘Sell America’ com alta da IA e dos juros nos EUA",
-   "fonte": "Bloomberg Línea",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTDBKWWFxSTVKZGZESGxIQmU2djVFYTF0UDBHYWtQV25RRzNhYzlMTUtUcUpwZzFrdEFaVUlfUUZ5eFNPSW1aeVhYWmNTZzJGTUNlYmMwbnl2UUNxeXc3Tk9CSjJjMkFyUVBxVnUwWS1ZT2FKZXBZUkVyaXBOZkRYUG92ZkNsazU4N3p6U2NxMzBtcHB5aTdfYm5NOW5vUlhXbXJZZ2t2aVlMblp6YXlLYldkZHlvS05tTmhvYUZhU01ZSi1UT2fSAdoBQVVfeXFMUG5kcEhnNnVvdnpucEZTNkNFWGZpSnZHS19VQnA0Q1NrcVRMM19WaGZFVEIxLWJpM3Z4NW1GWE91ZEItcWxtcng0YzdJVVBPUnpNWDJYYjdWVGt2T2JqalpJNDVWZTkxX2lhWFh3anJ3dWhxM2RRMkJOYm9nck8zWVVObGFLdEhRc2FHbHZhWC1Qekg2UUJkeEZjb0EyXzJpTFpNRklMdFBnMXlycFppSjdVUk82R1Z2emk3RlZYRzBTUklSaVdiUFlmOFJrS0U4ZXo2SndKenRUcHc?oc=5",
-   "publicado": "2026-12-14T10:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
-   "publicado": "2026-12-14T10:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
-  },
-  {
-   "titulo": "Tesouro Direto oscila com impulso de dólar e petróleo após 3 dias de queda; IPCA+ 2050 recua a 7,15%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQcVRCeDM1QVNFSlh5NGRYR05OMEFNbEdMVDdZZHkzQ3JYSHc1eUtWYnhoVy01QTdxNnhoODMwZC1lczNrb0xxYUFFdUhidGlSY3NkbHRiUm9RY0VSd296WERMSE1JUFhWWGlVTVBQNFFhWHo3OHNJdGp5TWFYQ2RBS0VkZ2tER0w4dmNGcWQ2Wkxja3RPQVBoSU5JdTlBbVlNUE92Tk80c3BUaEYxNEczTkZCdTMyLWtLbDJLV1RFZVpoMU9qbzE2QWIydkR4ME9idWRiRkx6ZGdWc2lBZDEzdFZQY0s0Sk1DekZVTkhub2ZCSzVnSVE?oc=5",
-   "publicado": "2026-12-14T10:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
-   "publicado": "2026-12-14T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
@@ -1013,18 +940,6 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros iniciam sessão em alta com risco fiscal e dólar mais forte no radar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMUlPQlo0VUlOS0tFc3p5cHcwS1ZhMUtLaS1UQ1E0RXVZOGtNWXJWUXd2cmZjdkF2OWlkUmZfMUlhMENnZXJScENrc1Y2eEY4eEFuZDJ4UVFibV9SU2swRUlBTWpaN0lMY1FvbmtxaTVxaEd0Nkl1ZnpnOXRJUXdxMmdrYmtpaHV4MVQzQ0VIcWRLdmo1OTd1OEhkN1hENUhIWGY0WWJmZTVYeVF6eGtQMzBuV3NMcUdLeTNIazFZaTcweG9Rb3k5MmNWSWFKMEpMUi15YnR30gHkAUFVX3lxTE9xOFd5NzkwOVZ0c1BHQUpLX0x0OGN6UDJSSFAzbXRfUEFhQWRfUU5WU3EwVGdxd0E0Tk1Ld0lXSC1hOF9BZ2J3UUt6ckI2R2t4eUpQWGNZTGVmNElLQ0hpQmdLZVB6MWpuc2MyOTJ5MTgzVHRlZ3YxTVJmY01IMG1ONHI4blNSX0NtdzdWcFNqbDJ4SHpzTEpOVXFfSTJ6WHlRX0hFbkNhMDhhWjRzQmgtME1TcWtPMlE0WHE2M2Y4NERrXzlmX191c3ZXVmVMZnNvNHljcGpERndmVk1TV2VlczZMMQ?oc=5",
-   "publicado": "2026-12-14T09:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa começa a semana sob pressão após cair 3%; dólar sobe a R$ 5,76",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
@@ -1048,30 +963,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje acompanha exterior e opera em alta; fiscal segue no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWlBPLUlFX2pwUVk1ZFR6N0dvT21aWDlWdHpRdUxJSEVsY0t1a2p0d1d3SXIzLUtFY0d3ejN2b1hUZ3lmbHVZN2RpUVVvU1BaWG1LRFVIMnkyNDhTRE5YT1pkNzZMQXNJRERvck56bzF1bzhjY3dIMXBmZVc4ZUdTdVBaYXVwcU40NUlkOHZZMzVxVjEwX1JIc0IxMjDSAaIBQVVfeXFMTTdpTU15M3ZzZ2ZyWWcxYjQ2eEVVMEZnY1l5R0tjdDdOOVR5dWhiZWpQeUhuMjVQc1dobDZrcWc3U2tXOUZHX0Y0MzVyeFN3MVlPWUxMRmwyTEM0d1hZVFdDLXRxbzRmbHNGbUpjR2twSjFTclNYeHdWOWZzYnJ5MVlsbDh5dF94THVjZS1KYmt3bWxtbmp1YWFEamVuTU0wRHRn?oc=5",
-   "publicado": "2026-12-14T09:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar volta a atingir máxima de 21 meses com perspectivas de novas altas de juros pelo Fed",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMlB6RjR6TW0yb1lfeXJsdUNKbTlWbzhSYzRBRFJ2a1BIWlI4dVN6UE1qZ2JPWHNBTW1KdzBVeDlqU3MwZVMzZ01pemlfX2tUbTdaV0VHd0ZQX0V6dEVUek5LZk5WTm5mNnRYclpCR0xTXzdRa0tqXzZ6TXV3al9wN0U1dThzV0dvaTRCU3NLbjFaXzVJbWtkSkktcmh2X2Z6S1VEMGExLW16VkVZWW1sMVBXSFZ6bHlGN1JySXMxem0tUlJtdFFpSzFLYXZJdmMyaEdHQnZFWHkyRlpsTzhF0gHuAUFVX3lxTE92ZXBkRVRCZ25KdmpOcDZWTFhtRmhZYkw0dTExY1NMMHo1cEVCUWRnT0JTWXlmalE2RE5wQVREbENDd1paVmRyZFZURGhlU3lnckswcjZiSGc4OXBGRFhubUQ4WXd4WVd0NXdfYV8xRU9iU1duSjVzM21VWFI5WVNscTBWbnA2RElyZnBMSTh2bDdVNUtuc0VtbEt6TDhxMjQyazVmM3ktRzFITzljc0JMZ3lwZnVJdXpkcWNXWVYyM29NbXdUWmlrZE1GTkVoWkliTmF5UEUwc0JEUnctek56d19vR3d1NVJ1d3ZpY3c?oc=5",
-   "publicado": "2026-12-14T09:08-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Tempo real: Ibovespa cai e ameaça perder os 164 mil pontos com blue chips; dólar acompanha exterior e sobe",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
@@ -1089,6 +980,42 @@
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-aumentam-previsao-da-inflacao-no-ano-e-reduzem-a-do-pib-em-2027.shtml",
    "publicado": "2026-12-14T08:51-03:00",
    "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Yduqs (YDUQ3) anuncia R$ 190 milhões em dividendos; veja quando o dinheiro cai na conta",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPamdCdElqS2xjSk9qMkxaOXk3cDdEaFJfN0JrSTh0M0JtdVB0dlUzYmpXNk41SlBxWnZ0cWFFWHV4SVRsb3AxLXl4ZnpvV09nTVRaQ1lCaG9ocUl3RTJENnJKZ3U1cTZjMUpCcHhIaWpEMkJ1STVMeUUyeFEtWFIyb0liSkUzRFVzUXhaMVF2X3V4UmI1UVp5NVdBVmhsbDNnVGZMaS0tU3AyWHV1V2tYczVlSlgwWmgwUG1z?oc=5",
+   "publicado": "2026-12-14T08:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "YDUQ3"
+   ]
+  },
+  {
+   "titulo": "BP vende últimos polos de petróleo no Reino Unido para Serica por US$ 3,6 bilhões",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/bp-vende-ultimos-polos-de-petroleo-no-reino-unido-para-serica-por-us-36-bilhoes.shtml",
+   "publicado": "2026-12-14T08:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
+   "publicado": "2026-12-14T08:07-03:00",
+   "impacto": "medio",
    "ativos": [
     "DI"
    ],
