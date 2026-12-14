@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T12:08-03:00",
+  "atualizado_em": "2026-12-14T12:38-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     164474.0
+     164324.0
     ],
     [
-     "11:53",
-     164401.0
+     "11:55",
+     164536.0
+    ],
+    [
+     "12:00",
+     164620.0
+    ],
+    [
+     "12:05",
+     164583.0
+    ],
+    [
+     "12:10",
+     164362.0
+    ],
+    [
+     "12:15",
+     164341.0
+    ],
+    [
+     "12:20",
+     164242.0
+    ],
+    [
+     "12:23",
+     164261.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.7658
+     5.7698
     ],
     [
-     "12:08",
-     5.7683
+     "12:10",
+     5.7703
+    ],
+    [
+     "12:15",
+     5.7666
+    ],
+    [
+     "12:20",
+     5.7693
+    ],
+    [
+     "12:25",
+     5.7693
+    ],
+    [
+     "12:30",
+     5.7703
+    ],
+    [
+     "12:35",
+     5.7708
+    ],
+    [
+     "12:38",
+     5.7708
     ]
    ]
   },
@@ -556,7 +604,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": 0.14,
     "dolar30": -0.08
    },
    {
@@ -569,14 +617,40 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.23
+    "ibov30": 0.29,
+    "dolar30": -0.16
    },
    {
     "hora": "11:50",
     "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.01,
+    "dolar30": -0.16
+   },
+   {
+    "hora": "12:05",
+    "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "12:21",
+    "titulo": "Dólar hoje volta a se fortalecer globalmente; no Brasil, moeda vai a R$ 5,77",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPakJhdGVZNEt4NUlobzBLUHdFdzFkZ0FnNWFQM0NJR1JLeThtcl8tdlhYMjRLUHdlOGt5ZHFVd3pJaGoyR3k0OThHMjJxaHM4MUl0c3E2RjREbjFpTVYxZER1VVA4NHZCVUN5WWcweDR4c2FPZXIySV9YUUdEZlBQa3JkdjlzZmtrY1Z5TXVlNXM1YWYzSEFUN0NEWTZvSkZqRklOMWJ5aUFYSEhJNTJMclBsZTlnQUpZamZpcVJCM0szMms1TEhiYmRB0gHYAUFVX3lxTE9JbEJJZUVTU0g0Y0hrTHRtVXFqWmhZX1BGdnBuVFpJTU5BTXNrYjI0dVBmUGtiUUZrRmJJYVQyNW1udFhoWlpwUEVHWmgwYV9qZVV0UmR3MHlpSlFvRXd6Q21FWGl0MnFIOWNkRlBDQjVCN1M1Mjh5N1pmNS1veFB5WV9XSHdWX2hGNkRTTDVWM1BWT2xkT1F2V05mS0lFeE00TFl2X2oxR2NudTJCWUdFZVZncldzbWxaaUR4TDRZQ1BnczV4eXJCTmlSN2J2b1ZmWkVOejk5Ug?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -1096,6 +1170,28 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
+   "publicado": "2026-12-14T12:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje volta a se fortalecer globalmente; no Brasil, moeda vai a R$ 5,77",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPakJhdGVZNEt4NUlobzBLUHdFdzFkZ0FnNWFQM0NJR1JLeThtcl8tdlhYMjRLUHdlOGt5ZHFVd3pJaGoyR3k0OThHMjJxaHM4MUl0c3E2RjREbjFpTVYxZER1VVA4NHZCVUN5WWcweDR4c2FPZXIySV9YUUdEZlBQa3JkdjlzZmtrY1Z5TXVlNXM1YWYzSEFUN0NEWTZvSkZqRklOMWJ5aUFYSEhJNTJMclBsZTlnQUpZamZpcVJCM0szMms1TEhiYmRB0gHYAUFVX3lxTE9JbEJJZUVTU0g0Y0hrTHRtVXFqWmhZX1BGdnBuVFpJTU5BTXNrYjI0dVBmUGtiUUZrRmJJYVQyNW1udFhoWlpwUEVHWmgwYV9qZVV0UmR3MHlpSlFvRXd6Q21FWGl0MnFIOWNkRlBDQjVCN1M1Mjh5N1pmNS1veFB5WV9XSHdWX2hGNkRTTDVWM1BWT2xkT1F2V05mS0lFeE00TFl2X2oxR2NudTJCWUdFZVZncldzbWxaaUR4TDRZQ1BnczV4eXJCTmlSN2J2b1ZmWkVOejk5Ug?oc=5",
+   "publicado": "2026-12-14T12:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1135,7 +1231,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T12:08-03:00",
+ "atualizado_em": "2026-12-14T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1146,10 +1242,31 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar hoje volta a se fortalecer globalmente; no Brasil, moeda vai a R$ 5,77",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPakJhdGVZNEt4NUlobzBLUHdFdzFkZ0FnNWFQM0NJR1JLeThtcl8tdlhYMjRLUHdlOGt5ZHFVd3pJaGoyR3k0OThHMjJxaHM4MUl0c3E2RjREbjFpTVYxZER1VVA4NHZCVUN5WWcweDR4c2FPZXIySV9YUUdEZlBQa3JkdjlzZmtrY1Z5TXVlNXM1YWYzSEFUN0NEWTZvSkZqRklOMWJ5aUFYSEhJNTJMclBsZTlnQUpZamZpcVJCM0szMms1TEhiYmRB0gHYAUFVX3lxTE9JbEJJZUVTU0g0Y0hrTHRtVXFqWmhZX1BGdnBuVFpJTU5BTXNrYjI0dVBmUGtiUUZrRmJJYVQyNW1udFhoWlpwUEVHWmgwYV9qZVV0UmR3MHlpSlFvRXd6Q21FWGl0MnFIOWNkRlBDQjVCN1M1Mjh5N1pmNS1veFB5WV9XSHdWX2hGNkRTTDVWM1BWT2xkT1F2V05mS0lFeE00TFl2X2oxR2NudTJCWUdFZVZncldzbWxaaUR4TDRZQ1BnczV4eXJCTmlSN2J2b1ZmWkVOejk5Ug?oc=5",
+   "publicado": "2026-12-14T12:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
+   "publicado": "2026-12-14T12:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
    "fonte": "Folha",
@@ -1222,66 +1339,14 @@
    ]
   },
   {
-   "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNNIB2gFBVV95cUxQcXdabVdSamMtaUdocVRLT1pFSi1MaHJDeW43dXVzMTJQZ3ZQeVRfOExneElwY3pPNURDZVc3Q2ZMRTFSWk9Gb29sZXNROWw4UEUxeFpDc2ZUbkdaTm1wd2JNRHJxWF9GazZFam80Z1RjNGZOaUVoMXFsdjhTNzBFTjN1c0prUTNRWWtZQTRlRmgzME1GSWxDX0RMQS1DSmlJa1hWV01QMEJudmdIVDUwX2RoZmFlbzFkTkluc2pyX2lIVldGQnRVNGdRYUZ0ejBfQ1dnUHMxVHZXZw?oc=5",
-   "publicado": "2026-12-14T10:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Corrida global pelo dólar substitui ‘Sell America’ com alta da IA e dos juros nos EUA",
-   "fonte": "Bloomberg Línea",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTDBKWWFxSTVKZGZESGxIQmU2djVFYTF0UDBHYWtQV25RRzNhYzlMTUtUcUpwZzFrdEFaVUlfUUZ5eFNPSW1aeVhYWmNTZzJGTUNlYmMwbnl2UUNxeXc3Tk9CSjJjMkFyUVBxVnUwWS1ZT2FKZXBZUkVyaXBOZkRYUG92ZkNsazU4N3p6U2NxMzBtcHB5aTdfYm5NOW5vUlhXbXJZZ2t2aVlMblp6YXlLYldkZHlvS05tTmhvYUZhU01ZSi1UT2fSAdoBQVVfeXFMUG5kcEhnNnVvdnpucEZTNkNFWGZpSnZHS19VQnA0Q1NrcVRMM19WaGZFVEIxLWJpM3Z4NW1GWE91ZEItcWxtcng0YzdJVVBPUnpNWDJYYjdWVGt2T2JqalpJNDVWZTkxX2lhWFh3anJ3dWhxM2RRMkJOYm9nck8zWVVObGFLdEhRc2FHbHZhWC1Qekg2UUJkeEZjb0EyXzJpTFpNRklMdFBnMXlycFppSjdVUk82R1Z2emk3RlZYRzBTUklSaVdiUFlmOFJrS0U4ZXo2SndKenRUcHc?oc=5",
-   "publicado": "2026-12-14T10:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
-   "publicado": "2026-12-14T10:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
-  },
-  {
-   "titulo": "Tesouro Direto oscila com impulso de dólar e petróleo após 3 dias de queda; IPCA+ 2050 recua a 7,15%",
+   "titulo": "Ibovespa começa a semana sob pressão e fica perto de perder os 164 mil pontos; dólar sobe a R$ 5,76",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQcVRCeDM1QVNFSlh5NGRYR05OMEFNbEdMVDdZZHkzQ3JYSHc1eUtWYnhoVy01QTdxNnhoODMwZC1lczNrb0xxYUFFdUhidGlSY3NkbHRiUm9RY0VSd296WERMSE1JUFhWWGlVTVBQNFFhWHo3OHNJdGp5TWFYQ2RBS0VkZ2tER0w4dmNGcWQ2Wkxja3RPQVBoSU5JdTlBbVlNUE92Tk80c3BUaEYxNEczTkZCdTMyLWtLbDJLV1RFZVpoMU9qbzE2QWIydkR4ME9idWRiRkx6ZGdWc2lBZDEzdFZQY0s0Sk1DekZVTkhub2ZCSzVnSVE?oc=5",
-   "publicado": "2026-12-14T10:14-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
+   "publicado": "2026-12-14T10:40-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
-   "publicado": "2026-12-14T10:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
@@ -1298,35 +1363,13 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe com avanço da moeda americana no exterior; Bolsa cai",
+   "titulo": "Dólar sobe com avanço no exterior e cautela fiscal; Bolsa cai",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-acompanhando-avanco-da-moeda-americana-no-exterior.shtml",
    "publicado": "2026-12-14T09:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa começa a semana sob pressão após cair 3%; dólar sobe a R$ 5,76",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
-   "publicado": "2026-12-14T09:42-03:00",
    "impacto": "alto",
    "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Mercado eleva projeção para a inflação no ano e espera PIB menor em 2027",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/focus-bc-mercado-eleva-projecao-inflacao-pib-menor-2027-2/",
-   "publicado": "2026-12-14T09:32-03:00",
-   "impacto": "alto",
-   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
