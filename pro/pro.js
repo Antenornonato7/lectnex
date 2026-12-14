@@ -16,6 +16,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const INATIVIDADE_MIN = 30;
     const VAZIO = '<span class="vazio">— — —</span>';
     const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+    const V2 = true; // Design System PRO v2.0 (Command Workspace): menu lateral com as 7 seções + navegação contextual
     const I = {
         faisca: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.9 4.6 9 9.5 9.5-4.9.5-9 4.6-9.5 9.5-.5-4.9-4.6-9-9.5-9.5 4.9-.5 9-4.6 9.5-9.5Z" fill="currentColor"/></svg>',
         terminal: ic('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'),
@@ -923,7 +924,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const f = fontes();
             return `<div class="page-h"><h1>Sistema<span class="dot">·</span><em>Fontes de dados</em></h1></div>
             <div class="panel"><table><thead><tr><th>Dado</th><th>Origem</th><th class="r">Atualizado</th><th class="r">Situação</th></tr></thead><tbody>
-            ${f.map(x => `<tr><td>${esc(x.nome)}</td><td class="muted">${esc(x.origem)}</td><td class="r num">${x.quando ? dataHora(x.quando) : '—'}</td><td class="r">${x.quando == null ? '<span class="neg">sem dado</span>' : x.ok ? '<span class="pos">em dia</span>' : '<span class="gold">atrasado</span>'}</td></tr>`).join('')}
+            ${f.map(x => `<tr><td>${esc(x.nome)}</td><td class="muted">${esc(x.origem)}</td><td class="r num">${x.quando ? dataHora(x.quando) : '—'}</td><td class="r">${x.quando == null ? '<span class="st-chip st-indisp">Indisponível</span>' : x.ok ? '<span class="st-chip st-ok">Em dia</span>' : '<span class="st-chip st-atraso">Atrasado</span>'}</td></tr>`).join('')}
             </tbody></table><p class="small muted" style="margin:12px 0 0">Todos são dados públicos já coletados pelos robôs do site. Fins de semana e feriados aparecem como atrasados, porque não há pregão. Dados privados (carteira, diário) ficam só no banco protegido.</p></div>`;
         },
         config() {
@@ -935,7 +936,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p><label><input type="checkbox" id="cf-darf" ${PREFS.darfPush === false ? '' : 'checked'}> Lembrete do DARF 6015 (5 dias úteis antes e no dia do vencimento)</label></p>
                 <p><label><input type="checkbox" id="cf-irpf" ${PREFS.irpfPush === false ? '' : 'checked'}> Lembrete da declaração anual do IR (16 de março e 15 de maio)</label></p>
-                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Profissional (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Escuro (preto e dourado)</button></span></p>
+                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Daylight PRO (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Midnight PRO (escuro)</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
                 <table><tbody><tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Busca global</td></tr><tr><td><kbd>[</kbd></td><td>Recolher/abrir o menu</td></tr><tr><td><kbd>P</kbd></td><td>Modo privacidade</td></tr><tr><td><kbd>G</kbd> depois <kbd>V</kbd> / <kbd>F</kbd> / <kbd>S</kbd></td><td>Visão geral / Fontes / Segurança</td></tr></tbody></table></div>`;
@@ -1079,15 +1080,16 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const u = S[S.length - 1], r1 = $('vs-rent'), r2 = $('vs-cdi'); if (r1) { r1.textContent = pct(u.acum * 100); r1.className = cls(u.acum); } if (r2) r2.textContent = pct((cdiAc - 1) * 100);
         const Pts = [{ mes: base ? antes(S[0].mes) : null, pat: base, apo: base, cdi: base }, ...S].filter(x => x.mes || base === 0);
         if (!base) Pts[0] = { mes: null, pat: 0, apo: 0, cdi: 0 };
-        const W = 760, Hh = 250, pl = 56, vals = Pts.flatMap(x => [x.pat, x.apo, x.cdi]), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.03 || 1;
+        // v2.2: o desenho acompanha a largura real (no celular os eixos ficam em ~11 px e a área útil passa de 200 px)
+        const larg = ($('vs-graf') && $('vs-graf').clientWidth) || 760, W = Math.round(Math.max(300, Math.min(900, larg))), Hh = innerWidth <= 767 ? 240 : 250, pl = W < 500 ? 46 : 56, vals = Pts.flatMap(x => [x.pat, x.apo, x.cdi]), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.03 || 1;
         const X = j => pl + j / Math.max(1, Pts.length - 1) * (W - pl - 8), Y = v => 10 + (1 - (v - lo) / ((hi - lo) || 1)) * (Hh - 40), lin = k => Pts.map((x, j) => `${X(j).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ');
-        const grid = [0, .25, .5, .75, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - 8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="var(--faint,#5C6577)" stroke="none" font-family="JetBrains Mono, monospace" font-size="10.5">${v >= 1e6 ? num(cv(v) / 1e6, 1) + ' mi' : num(cv(v) / 1e3, hi < 2e4 ? 1 : 0) + ' mil'}</text>`; }).join('');
-        const marcas = Pts.map((x, j) => x.mes && (j === 0 || j === Pts.length - 1 || Pts.length <= 7 || j % Math.ceil(Pts.length / 6) === 0) ? `<text x="${X(j).toFixed(1)}" y="${Hh - 8}" text-anchor="${j === 0 ? 'start' : j === Pts.length - 1 ? 'end' : 'middle'}" fill="var(--faint,#5C6577)" stroke="none" font-family="JetBrains Mono, monospace" font-size="10.5">${rot(x.mes)}</text>` : '').join('');
+        const grid = [0, .25, .5, .75, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - 8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="var(--faint,#5C6577)" stroke="none" font-family="Inter, sans-serif" font-size="11">${v >= 1e6 ? num(cv(v) / 1e6, 1) + ' mi' : num(cv(v) / 1e3, hi < 2e4 ? 1 : 0) + ' mil'}</text>`; }).join('');
+        const marcas = Pts.map((x, j) => x.mes && (j === 0 || j === Pts.length - 1 || Pts.length <= 7 || j % Math.ceil(Pts.length / 6) === 0) ? `<text x="${X(j).toFixed(1)}" y="${Hh - 8}" text-anchor="${j === 0 ? 'start' : j === Pts.length - 1 ? 'end' : 'middle'}" fill="var(--faint,#5C6577)" stroke="none" font-family="Inter, sans-serif" font-size="11">${rot(x.mes)}</text>` : '').join('');
         const g = $('vs-graf'); g.querySelectorAll('svg,p').forEach(e => e.remove());
-        g.insertAdjacentHTML('afterbegin', `<svg class="pv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Patrimônio, aportes e CDI no período"><defs><linearGradient id="vs-ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4FA3F7" stop-opacity=".32"/><stop offset="1" stop-color="#4FA3F7" stop-opacity="0"/></linearGradient></defs>
+        g.insertAdjacentHTML('afterbegin', `<svg class="pv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Patrimônio, aportes e CDI no período"><defs><linearGradient id="vs-ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--pro-chart-equity,#4FA3F7)" stop-color="#4FA3F7" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--pro-chart-equity,#4FA3F7)" stop-color="#4FA3F7" stop-opacity="0"/></linearGradient></defs>
             ${grid}<polygon fill="url(#vs-ar)" stroke="none" points="${X(0)},${Hh - 30} ${lin('pat')} ${X(Pts.length - 1)},${Hh - 30}"/>
-            <polyline fill="none" stroke="#5C6577" stroke-width="1.4" stroke-dasharray="4 4" points="${lin('apo')}"/><polyline fill="none" stroke="#9B7BF2" stroke-width="1.4" points="${lin('cdi')}"/><polyline fill="none" stroke="#4FA3F7" stroke-width="2.2" points="${lin('pat')}"/>
-            ${Pts.map((x, j) => Pts.length > 26 && j !== Pts.length - 1 ? '' : `<circle cx="${X(j).toFixed(1)}" cy="${Y(x.pat).toFixed(1)}" r="${j === Pts.length - 1 ? 4 : 2.5}" fill="#4FA3F7" stroke="var(--panel)" stroke-width="2"/>`).join('')}${marcas}
+            <polyline fill="none" style="stroke:var(--pro-chart-contribution,#5C6577)" stroke="#5C6577" stroke-width="1.4" stroke-dasharray="4 4" points="${lin('apo')}"/><polyline fill="none" style="stroke:var(--pro-chart-benchmark,#9B7BF2)" stroke="#9B7BF2" stroke-width="1.4" points="${lin('cdi')}"/><polyline fill="none" style="stroke:var(--pro-chart-equity,#4FA3F7)" stroke="#4FA3F7" stroke-width="2.2" points="${lin('pat')}"/>
+            ${Pts.map((x, j) => Pts.length > 26 && j !== Pts.length - 1 ? '' : `<circle cx="${X(j).toFixed(1)}" cy="${Y(x.pat).toFixed(1)}" r="${j === Pts.length - 1 ? 4 : 2.5}" style="fill:var(--pro-chart-equity,#4FA3F7)" fill="#4FA3F7" stroke="var(--panel)" stroke-width="2"/>`).join('')}${marcas}
             <line id="vs-cx" x1="0" x2="0" y1="10" y2="${Hh - 30}" stroke="var(--line2)" stroke-dasharray="3 3" opacity="0"/><rect x="${pl}" y="0" width="${W - pl}" height="${Hh - 30}" fill="transparent" stroke="none" id="vs-hit"/></svg>`);
         const svg = g.querySelector('svg'), cx = svg.querySelector('#vs-cx'), tip = $('vs-tip');
         svg.querySelector('#vs-hit').addEventListener('pointermove', e => { const b = svg.getBoundingClientRect(), xx = (e.clientX - b.left) / b.width * W, j = Math.max(0, Math.min(Pts.length - 1, Math.round((xx - pl) / (W - pl - 8) * (Pts.length - 1)))), x = Pts[j];
@@ -2062,6 +2064,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const fav = (PREFS.favMods || []).filter(id => MOD[id]), recs = (PREFS.recentes || []).filter(id => MOD[id] && id !== atual && !fav.includes(id)).slice(0, 4);
         const item = (id, ico) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}">${ico || ''}<span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
         let h = '';
+        if (V2) {
+            const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
+            h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
+            if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
+            h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
+            $('side').innerHTML = h; return;
+        }
         if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
         if (recs.length) h += `<div class="sec">Recentes</div><div class="rapidos">${recs.map(id => item(id, I.relogio)).join('')}</div>`;
         Object.keys(SECOES).forEach(sc => {
@@ -2100,6 +2109,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // o que os módulos externos enxergam do terminal
     /* visual profissional: navegação toda no topo (seções + abas da seção), sem menu lateral no computador */
     const SEC_CURTO = { inicio: 'Visão geral', mi: 'Mercado', trader: 'Trading', investimentos: 'Carteira', research: 'Research', ai: 'Lab', sistema: 'Sistema' };
+    // v2.1: no celular o título completo da página fica na área de conteúdo (o cabeçalho mantém só marca e controles)
+    function tituloCel(m) {
+        const g = m.grupo; if (!g) return '';
+        const principal = g.itens[0][0] === m.id, sec = SEC_CURTO[g.id] || g.nome, tit = principal ? g.nome : m.nome;
+        return `<div class="pg-tit"><span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
+    }
     function navTopo(m) {
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || [])[0];
         const secs = GRUPOS.map(g => ({ g, id: prim(g) })).filter(x => x.id);
@@ -2107,7 +2122,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         let sub = '';
         if (m.grupo.id === 'investimentos') sub = abasCarteira(m.id);
         else { const itens = m.grupo.itens.filter(([id]) => MOD[id] && MOD[id].ok); if (itens.length > 1) sub = `<nav class="abas-cart" aria-label="${esc(m.grupo.nome)}">${itens.map(([id, nome]) => `<a href="#/${id}" class="${id === m.id ? 'on' : ''}" ${id === m.id ? 'aria-current="page"' : ''}>${esc(nome)}</a>`).join('')}</nav>`; }
-        return sec + sub;
+        return (V2 ? '' : sec) + sub;
     }
     /* abas da carteira no topo das telas de Wealth Management (rolam na horizontal no celular) */
     const icA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -2156,7 +2171,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0);
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)

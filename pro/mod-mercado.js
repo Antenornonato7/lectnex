@@ -24,7 +24,7 @@
     const ret = (sym, a, b) => sym === '^TNX' ? b - a : Math.log(b / a);
     function corr(x, y) { const n = x.length; if (n < 5) return null; const mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n; let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sx += dx * dx; sy += dy * dy; } return sx && sy ? sxy / Math.sqrt(sx * sy) : null; }
     function pares(H, a, b) { const A = H[a] || {}, B = H[b] || {}, d = datas(A).filter(k => k in B), ra = [], rb = [], dd = []; for (let i = 1; i < d.length; i++) { ra.push(ret(a, A[d[i - 1]], A[d[i]])); rb.push(ret(b, B[d[i - 1]], B[d[i]])); dd.push(d[i]); } return { ra, rb, d: dd }; }
-    const corCor = v => v == null ? 'transparent' : v >= 0 ? `rgba(77,198,154,${(Math.abs(v) * .75).toFixed(2)})` : `rgba(239,115,115,${(Math.abs(v) * .75).toFixed(2)})`;
+    const corCor = v => v == null ? 'transparent' : v >= 0 ? `rgba(36,95,197,${(Math.abs(v) * .65).toFixed(2)})` : `rgba(166,90,10,${(Math.abs(v) * .65).toFixed(2)})`; // divergente azul × âmbar
     const svgTxt = (x, y, t, anc) => `<text x="${x}" y="${y}" fill="var(--muted)" stroke="none" font-size="11" ${anc ? `text-anchor="${anc}"` : ''} font-family="JetBrains Mono, monospace">${t}</text>`;
     function linhas(series, cores, opts = {}) {
         const W = 720, G = opts.h || 180, n = Math.max(...series.map(s => s.length)); if (n < 2) return '';
@@ -51,6 +51,7 @@
             <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Matriz de correlação <div class="seg">${[20, 60, 120].map(j => `<button type="button" data-cj="${j}" class="${J === j ? 'on' : ''}">${j} pregões</button>`).join('')}</div></h2>
             <table style="font-size:12px"><thead><tr><th></th>${S.map(s => `<th class="r" style="white-space:nowrap">${s[1]}</th>`).join('')}</tr></thead><tbody>
             ${S.map((s, i) => `<tr><td style="white-space:nowrap"><b>${s[1]}</b></td>${M[i].map((v, j) => `<td class="r num" style="background:${i === j ? 'transparent' : corCor(v)}">${i === j ? '—' : v == null ? '' : ctx.num(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+            <div class="corr-leg" aria-label="Legenda da escala de correlação"><span>−1 · Inversa</span><i class="corr-barra" aria-hidden="true"></i><span>0 · Sem correlação linear</span><span>+1 · Direta</span></div>
             <p class="small muted" style="margin:10px 0 0">Correlação dos retornos diários (log) nos últimos ${J} dias em que as duas séries negociaram; juro de 10 anos dos EUA entra pela variação da taxa. Verde: andam juntos; vermelho: em sentidos opostos. Ásia fica de fora porque fecha antes do Brasil abrir (cruzar fechamentos de horários diferentes engana). Dólar e bitcoin negociam quase 24 h: o fechamento deles não é no mesmo minuto do Ibovespa.</p></div>
             <div class="panel"><h2>Correlação móvel: Ibovespa × <select id="cor-ref" style="margin-left:6px;background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:4px">${S.filter(s => s[0] !== '^BVSP').map(s => `<option value="${s[0]}" ${s[0] === ref ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></h2>
             <div style="margin-bottom:6px">${leg('var(--gold)', '20 pregões')}${leg('#5AA9E6', '60 pregões')}${leg('#B48CF0', '120 pregões')}</div>

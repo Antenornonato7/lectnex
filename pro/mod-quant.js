@@ -51,7 +51,7 @@
     }
     const leg = (cor, t) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:3px;background:${cor};display:inline-block"></span>${t}</span>`;
     function form(ctx, C, id) {
-        return `<form id="${id}" class="panel" autocomplete="off" style="margin-bottom:14px"><h2>Configuração <span class="lx-demo src">SIMULAÇÃO COM DADOS REAIS</span></h2>
+        return `<form id="${id}" class="panel" autocomplete="off" style="margin-bottom:14px"><h2>Configuração <span class="lx-demo src">SIMULAÇÃO · DADOS HISTÓRICOS DE MERCADO</span></h2>
             <div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
                 <label>Ativo<input name="ativo" value="${ctx.esc(C.ativo)}" maxlength="15" style="text-transform:uppercase" placeholder="^BVSP, PETR4, BOVA11, ^GSPC"></label>
                 <label>Anos de histórico<select name="anos">${[2, 3, 5, 10].map(a => `<option ${a === C.anos ? 'selected' : ''}>${a}</option>`).join('')}</select></label>

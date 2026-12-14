@@ -7,8 +7,8 @@
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     // cores do Trading Desk: no visual claro, tons sóbrios (os neon foram feitos para o fundo preto)
-    const COR_ESC = { pos: '#00E676', neg: '#FF4757', ouro: '#D4AF37', ouro2: '#F5CE68', roxo: '#A855F7', laranja: '#FF6B35', muted: '#9CA3AF', faint: '#6B7280', line: '#232D38' };
-    const COR_CLA = { pos: '#067647', neg: '#B42318', ouro: '#00756C', ouro2: '#B54708', roxo: '#6938EF', laranja: '#B54708', muted: '#475467', faint: '#667085', line: '#E4E7EC' };
+    const COR_ESC = { pos: '#31D17C', neg: '#FF6B81', ouro: '#19D3C5', ouro2: '#FFB14A', roxo: '#A855F7', laranja: '#FFB14A', muted: '#95A9C6', faint: '#8196B1', line: '#19324D' };
+    const COR_CLA = { pos: '#087A4C', neg: '#BE3451', ouro: '#087F79', ouro2: '#A65A0A', roxo: '#6938EF', laranja: '#A65A0A', muted: '#53657D', faint: '#5D6E84', line: '#DCE4EE' };
     const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const soma = a => a.reduce((x, y) => x + y, 0);
@@ -88,8 +88,8 @@
         const R = 70, cx = 90, cy = 88, ang = a => [cx + R * Math.cos(Math.PI * (1 - a)), cy - R * Math.sin(Math.PI * (1 - a))], arco = (a0, a1) => { const p0 = ang(a0), p1 = ang(a1); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
         const f = v == null ? 0 : clamp(v / 100, 0, 1), id = 'gg' + Math.random().toString(36).slice(2, 7);
         return `<svg class="d-gauge" viewBox="0 0 180 104" role="img" aria-label="${rot}: ${v == null ? 'sem dados' : Math.round(v) + ' de 100'}"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#00C853"/><stop offset=".55" stop-color="#00E676"/><stop offset=".8" stop-color="#C6F432"/><stop offset="1" stop-color="#F5CE68"/></linearGradient></defs>
-            <path d="${arco(0, 1)}" stroke="#2A3440" stroke-width="15" fill="none" stroke-linecap="round"/>
-            ${f > 0.005 ? `<path d="${arco(0, f)}" stroke="url(#${id})" stroke-width="15" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(0,230,118,.35))"/>` : ''}
+            <path d="${arco(0, 1)}" stroke="#2A3440" style="stroke:var(--pro-gauge-trilho,#2A3440)" stroke-width="15" fill="none" stroke-linecap="round"/>
+            ${f > 0.005 ? `<path d="${arco(0, f)}" stroke="url(#${id})" stroke-width="15" fill="none" stroke-linecap="round" class="d-gauge-arco" style="stroke:var(--pro-gauge-cor,url(#${id}))"/>` : ''}
             <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="d-gauge-v" stroke="none">${v == null ? '—' : Math.round(v)}<tspan class="d-gauge-d" dx="2">/100</tspan></text></svg>`;
     }
     // treemap "squarified" (Bruls et al.): itens {peso} → retângulos que preenchem w×h
@@ -197,7 +197,7 @@
             // correlação 30 dias
             const CS = [['^BVSP', 'WIN*'], ['BRL=X', 'WDO*'], ['EWZ', 'EWZ'], ['^GSPC', 'SPX'], ['^VIX', 'VIX'], ['DX-Y.NYB', 'DXY'], ['BZ=F', 'Petr.'], ['GC=F', 'Ouro']].filter(c => Object.keys(H[c[0]] || {}).length > 35);
             const corM = CS.map(([a]) => CS.map(([b]) => { if (a === b) return 1; const p = M.pares(H, a, b); return M.corr(p.ra.slice(-30), p.rb.slice(-30)); }));
-            const corCel = v => { if (v == null) return 'transparent'; const a = Math.min(1, Math.abs(v)); return v >= 0 ? `rgba(0,200,100,${(.12 + a * .55).toFixed(2)})` : `rgba(255,71,87,${(.12 + a * .55).toFixed(2)})`; };
+            const corCel = v => { if (v == null) return 'transparent'; const a = Math.min(1, Math.abs(v)); return v >= 0 ? `rgba(36,95,197,${(.10 + a * .55).toFixed(2)})` : `rgba(166,90,10,${(.10 + a * .55).toFixed(2)})`; }; // escala divergente azul × âmbar: correlação não é lucro nem prejuízo
             const matriz = CS.length > 2 ? `<div class="d-mat-w"><table class="d-mat"><thead><tr><th></th>${CS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CS.map((c, i) => `<tr><th>${c[1]}</th>${corM[i].map((v, j) => `<td style="background:${i === j ? 'rgba(0,200,100,.7)' : corCel(v)}">${v == null ? '' : ctx.num(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Histórico indisponível.</div>';
             const per = ctx.cache.mktPer || 'intraday';
             return `<div class="d-grid d-mi">
@@ -211,7 +211,7 @@
                     <div class="d-score-c">${gauge(SC.total, 'Market Score')}<div class="d-comp"><b>${SC.rot}</b>${SC.comp.map(c => `<div title="${ctx.esc(c[2])}"><i style="background:${dot(c[1])}"></i>${c[0]}<span>${c[1] == null ? '—' : Math.round(c[1])}</span></div>`).join('')}</div></div>
                     ${como('Média simples de quatro notas de 0 a 100. Fluxo global: 50 + 8 × variação média de S&amp;P 500 e EWZ em 20 pregões. Técnico: 20 + 30 (Ibovespa acima da MM50) + 30 (MM50 acima da MM200) + momento de 20 pregões (±20). Macro: 50 + 3 × (18 − VIX) − 5 × DXY 20 pregões − 3 × dólar/real 20 pregões. Commodities: 50 + 2,5 × Brent 20 pregões. Modelo experimental do Lectnex, sem validação estatística; mede contexto, não prevê direção.')}</section>
                 <section class="panel d-heat o-heat">${titulo(IC.grade, 'Heatmap Brasil', 'Variação diária por setor · maiores empresas da B3')}<div id="d-heat" class="d-heat-box"></div><p class="d-nota" id="d-heat-nota"></p></section>
-                <section class="panel d-corr o-corr"><details class="d-exp" ${innerWidth > 860 ? 'open' : ''}><summary>${titulo(IC.elo, 'Correlação', 'Matriz de correlação (30 pregões)')}</summary>${matriz}
+                <section class="panel d-corr o-corr"><details class="d-exp" ${innerWidth > 860 ? 'open' : ''}><summary>${titulo(IC.elo, 'Correlação', 'Matriz de correlação (30 pregões)')}</summary>${matriz}<div class="corr-leg" aria-label="Legenda da escala de correlação"><span>−1 · Inversa</span><i class="corr-barra" aria-hidden="true"></i><span>0 · Sem correlação linear</span><span>+1 · Direta</span></div>
                     <p class="d-nota">Retornos diários; *WIN e WDO pelas referências Ibovespa e dólar (a fonte aberta não tem os futuros). Correlação não é causalidade e muda com o tempo.</p></details></section>
                 <section class="panel d-agenda o-agenda">${titulo(IC.cal, 'Agenda Macro', `Principais eventos · ${ctx.dBR(diaAg)}${diaAg !== hj ? ' (próximo dia com agenda)' : ''}`)}${agenda}<p class="d-nota">Calendário do Lectnex (fontes oficiais); horários de Brasília.</p></section>
                 <section class="panel d-leitura o-leitura"><div class="d-leit-a">${titulo(IC.brilho, 'Lectnex AI — Leitura de Mercado', '')}<p class="d-leit-txt">${leitura}</p></div>
@@ -306,14 +306,14 @@
             const spAc = rol(a => a.filter(t => t.liq > 0).length / a.length * 100), spPf = rol(a => { const g = soma(a.filter(t => t.liq > 0).map(t => t.liq)), p = -soma(a.filter(t => t.liq < 0).map(t => t.liq)); return p ? g / p : null; });
             const cv = curvaDe(L), spDd = cv.slice(-40).map(p => p.dd), spRr = rol(a => { const g = a.filter(t => t.liq > 0), p = a.filter(t => t.liq < 0); return g.length && p.length ? (soma(g.map(t => t.liq)) / g.length) / (-soma(p.map(t => t.liq)) / p.length) : null; });
             const ddMax = Math.min(0, ...cv.map(p => p.dd));
-            const k = (cls, ico, lbl, v, sub, serie, cor, ord) => `<div class="d-card d-kpi ${cls}" style="--o:${ord}"><div class="d-card-h">${ico}<b>${lbl}</b></div><div class="d-card-v" style="color:${cor}">${v}</div><div class="d-card-s" style="color:${cor === (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9') ? COR.muted : cor}">${sub}</div>${sparkline(serie, cor)}</div>`;
-            const corV = v => v == null ? (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9') : v > 0 ? COR.pos : v < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9');
-            const kpis = k('o-k-dia', IC.barras, 'Resultado do Dia', `<span class="pv">${brlS(ctx, mtD.liq)}</span>`, D.length ? `${pctCap(mtD.liq) || D.length + ' operaç' + (D.length > 1 ? 'ões' : 'ão')}` : 'sem operações hoje', spDia, corV(mtD.liq))
-                + k('o-k-mes', IC.cifrao, 'Resultado do Mês', `<span class="pv">${brlS(ctx, mtM.liq)}</span>`, Mm.length ? (pctCap(mtM.liq) || `${Mm.length} operações`) : 'sem operações no mês', spMes, corV(mtM.liq))
-                + k('o-k-ac', IC.alvo, 'Taxa de Acerto', mt.pGanho == null ? '—' : ctx.num(mt.pGanho * 100, 1) + '%', `${mt.n} operaç${mt.n === 1 ? 'ão' : 'ões'} suas${Mm.length ? ' no mês' : ''} · diário`, spAc, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
-                + k('o-k-pf', IC.camadas, 'Profit Factor', mt.pf == null ? '—' : ctx.num(mt.pf, 2), mt.pf == null ? 'precisa de ganhos e perdas' : mt.pf >= 1 ? 'ganhos maiores que perdas' : 'perdas maiores que ganhos', spPf, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
-                + k('o-k-dd', IC.queda, 'Drawdown Máx.', cap ? pctS(ctx, ddMax / cap * 100) : `<span class="pv">${brlS(ctx, ddMax)}</span>`, cap ? `<span class="pv">${brlS(ctx, ddMax)}</span> desde o início` : 'configure o capital em Gestão de risco', spDd, ddMax < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'))
-                + k('o-k-rr', IC.balanca, 'R/R Médio', mt.payoff == null ? '—' : ctx.num(mt.payoff, 2), 'ganho médio ÷ perda média (razão)', spRr, (document.documentElement.dataset.tema === 'claro' ? '#101828' : '#F1F5F9'));
+            const k = (cls, ico, lbl, v, sub, serie, cor, ord) => `<div class="d-card d-kpi ${cls}" style="--o:${ord}"><div class="d-card-h">${ico}<b>${lbl}</b></div><div class="d-card-v" style="color:${cor}">${v}</div><div class="d-card-s" style="color:${cor === (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF') ? COR.muted : cor}">${sub}</div>${sparkline(serie, cor)}</div>`;
+            const corV = v => v == null ? (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF') : v > 0 ? COR.pos : v < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF');
+            const kpiDia = k('o-k-dia', IC.barras, 'Resultado do Dia', `<span class="pv">${brlS(ctx, mtD.liq)}</span>`, D.length ? `${pctCap(mtD.liq) || D.length + ' operaç' + (D.length > 1 ? 'ões' : 'ão')}` : 'sem operações hoje', spDia, corV(mtD.liq))
+                ; void kpiDia; const kpis = k('o-k-mes', IC.cifrao, 'Resultado do Mês', `<span class="pv">${brlS(ctx, mtM.liq)}</span>`, Mm.length ? (pctCap(mtM.liq) || `${Mm.length} operações`) : 'sem operações no mês', spMes, corV(mtM.liq))
+                + k('o-k-ac', IC.alvo, 'Taxa de Acerto', mt.pGanho == null ? '—' : ctx.num(mt.pGanho * 100, 1) + '%', `${mt.n} operaç${mt.n === 1 ? 'ão' : 'ões'} suas${Mm.length ? ' no mês' : ''} · diário`, spAc, (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF'))
+                + k('o-k-pf', IC.camadas, 'Profit Factor', mt.pf == null ? '—' : ctx.num(mt.pf, 2), mt.pf == null ? 'precisa de ganhos e perdas' : mt.pf >= 1 ? 'ganhos maiores que perdas' : 'perdas maiores que ganhos', spPf, (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF'))
+                + k('o-k-dd', IC.queda, 'Drawdown Máx.', cap ? pctS(ctx, ddMax / cap * 100) : `<span class="pv">${brlS(ctx, ddMax)}</span>`, cap ? `<span class="pv">${brlS(ctx, ddMax)}</span> desde o início` : 'configure o capital em Gestão de risco', spDd, ddMax < 0 ? COR.neg : (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF'))
+                + k('o-k-rr', IC.balanca, 'R/R Médio', mt.payoff == null ? '—' : ctx.num(mt.payoff, 2), 'ganho médio ÷ perda média (razão)', spRr, (document.documentElement.dataset.tema === 'claro' ? '#14243A' : '#EAF2FF'));
             // status operacional
             const perdaDia = -Math.min(0, mtD.liq), seqHoje = (() => { let s = 0, m = 0; D.forEach(t => { if (t.liq < 0) { s++; m = Math.max(m, s); } else s = 0; }); return m; })();
             let st, stc, stt;
@@ -367,13 +367,22 @@
             if (!R.capital || !R.dia) impl.push('Configurar capital e limite diário em Gestão de risco para o status e o drawdown em %');
             const per = ctx.cache.deskPer || (D.length > 1 ? 'hoje' : '1m');
             const faixaLx = window.LXPRO_LECTNEX ? await window.LXPRO_LECTNEX.faixa(ctx).catch(() => '') : '';
+            // v2.0 Risk First: a condição operacional vem antes do resultado (mesmos cálculos de status, limite e score acima)
+            const opsPct = R.maxOps ? Math.round(D.length / R.maxOps * 100) : null, dispPct = R.dia ? Math.round(disp / R.dia * 100) : null;
+            const tomStatus = stc === COR.pos ? 'ok' : stc === COR.neg ? 'neg' : stc === COR.muted ? 'neutro' : 'warn';
+            const riskFirst = `<section class="rf-faixa o-rf" aria-label="Condição operacional de hoje">
+                <div class="rf-st rf-${tomStatus}"><span class="rf-l">Status operacional</span><b class="rf-selo">${st.charAt(0) + st.slice(1).toLowerCase()}</b><p>${stt}</p><div class="rf-acoes">${tomStatus === 'ok' || tomStatus === 'neutro' ? `<a class="btn btn-gold rf-reg" href="#/diario">+ Registrar operação</a><a href="#/risco">Checklist e regras →</a>` : `<a class="btn btn-gold rf-rev" href="#/risco">Revisar operação e checklist</a><a class="btn rf-reg rf-sec" href="#/diario">+ Registrar operação</a>`}</div></div>
+                <div class="rf-m"><span class="rf-l">Limite de perda disponível</span><b class="pv">${disp == null ? '—' : brlS(ctx, disp)}</b><small>${dispPct == null ? 'configure em Gestão de risco' : dispPct + '% disponível'}</small>${R.dia ? `<div class="rf-barra"><i style="width:${clamp(dispPct, 0, 100)}%"></i></div>` : ''}</div>
+                <div class="rf-m"><span class="rf-l">Operações realizadas</span><b>${D.length}${R.maxOps ? ` de ${R.maxOps}` : ''}</b><small>${opsPct == null ? 'sem máximo definido' : opsPct + '% do limite utilizado'}</small>${R.maxOps ? `<div class="rf-barra rf-uso"><i style="width:${clamp(opsPct, 0, 100)}%"></i></div>` : ''}</div>
+                <div class="rf-m"><span class="rf-l">Resultado do dia</span><b class="pv" style="color:${corV(mtD.liq)}">${brlS(ctx, mtD.liq)}</b><small>${D.length ? (pctCap(mtD.liq) || D.length + ' operaç' + (D.length > 1 ? 'ões' : 'ão')) : 'sem operações hoje'}</small></div>
+                <div class="rf-m"><span class="rf-l">Trading Score</span><b>${SC ? Math.round(SC.total) + '<small class="rf-de">/100</small>' : '—'}</b><small>${SC ? `últimas ${SC.n} operações` : 'precisa de operações no diário'}</small></div>
+            </section>`;
             return `<div class="d-grid d-td">
+                ${riskFirst}
                 ${faixaLx}
                 ${kpis}
-                <div class="d-card d-limite o-limite so-cel-g">${limite}</div>
                 <section class="panel d-curva o-curva">${titulo(IC.tendencia, 'Curva de Capital', `Evolução do resultado${cap ? ' (base 100 do capital)' : ' acumulado em R$'} · ${ctx.esc((L[L.length - 1] || {}).ativo || 'Mini-Índice (WIN)')}`, `<div class="seg d-per">${[['hoje', 'Hoje'], ['5d', '5D'], ['1m', '1M'], ['ytd', 'YTD'], ['tudo', 'Tudo']].map(([kk, t]) => `<button type="button" data-dper="${kk}" class="${per === kk ? 'on' : ''}">${t}</button>`).join('')}</div>`)}
                     <div class="d-mon-corpo"><div id="d-cur" class="d-graf-box"></div><div id="d-cur-leg" class="d-leg"></div></div></section>
-                <section class="panel d-status o-status">${titulo(IC.camadas, 'Status Operacional', '')}<div class="d-selo" style="--c:${stc}">${st}</div><p class="d-txt">${stt}</p><div class="so-desk-b">${limite}</div></section>
                 <section class="panel d-tscore o-tscore">${titulo(IC.alvo, 'Trading Score', SC ? `últimas ${SC.n} operações` : '')}
                     ${SC ? `<div class="d-score-c">${gauge(SC.total, 'Trading Score')}<div class="d-comp d-comp-n">${SC.comp.map(c => `<div title="${ctx.esc(c[2])}"><i style="background:${c[1] == null ? COR.faint : c[1] >= 70 ? COR.pos : c[1] >= 50 ? COR.ouro2 : COR.neg}"></i>${c[0]}<span>${c[1] == null ? '—' : Math.round(c[1]) + '/100'}</span></div>`).join('')}</div></div>` : '<div class="empty">O score aparece a partir de 5 operações no diário.</div>'}
                     ${como('Últimas 30 operações. Disciplina: % das operações com "regras respeitadas" marcado. Gestão de risco: % com stop definido e risco até o seu limite por operação (capital × % de risco). Execução: % das perdas que não passaram de 110% do risco planejado no stop. Consistência: % de dias positivos. Score = média das notas disponíveis. Risco planejado (stop) e risco realizado (resultado) são medidos separadamente.')}</section>

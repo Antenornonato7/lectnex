@@ -28,6 +28,9 @@
             <button type="submit" class="ia-env" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
             <div class="ia-rod">Não escreva dados pessoais (carteira, valores, CPF). Respostas educacionais; confira dados que mudam.</div>`;
         document.body.append(fab, box);
+        // v2.1: no celular o assistente fica no cabeçalho (nenhum botão flutuante sobre valores)
+        const topo = document.querySelector('.top-actions'), priv = document.getElementById('privacy-btn');
+        if (topo && !document.getElementById('ia-top')) { const b = document.createElement('button'); b.id = 'ia-top'; b.type = 'button'; b.className = 'icon-btn ia-top'; b.setAttribute('aria-label', 'Conversar com o Lectnex AI'); b.title = 'Lectnex AI'; b.innerHTML = BRILHO; b.onclick = () => fab.click(); topo.insertBefore(b, priv || topo.firstChild); }
         const $m = box.querySelector('#ia-msgs'), $in = box.querySelector('#ia-in'), $f = box.querySelector('#ia-form');
 
         function desenhar() {
