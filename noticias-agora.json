@@ -1,7 +1,16 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T10:13-03:00",
+  "atualizado_em": "2026-12-14T10:16-03:00",
+  "ibov": {
+   "anterior": 165174.38,
+   "pontos": [
+    [
+     "10:01",
+     165145.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7445,
    "pontos": [
@@ -63,11 +72,15 @@
     ],
     [
      "10:10",
-     5.7668
+     5.7683
     ],
     [
-     "10:13",
-     5.7658
+     "10:15",
+     5.7678
+    ],
+    [
+     "10:16",
+     5.7695
     ]
    ]
   },
@@ -83,6 +96,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.32
    },
    {
@@ -95,6 +109,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.32
    },
    {
@@ -107,6 +122,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.09
    },
    {
@@ -119,6 +135,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.1
    },
    {
@@ -132,6 +149,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.1
    },
    {
@@ -145,6 +163,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.1
    },
    {
@@ -157,6 +176,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.31
    },
    {
@@ -170,7 +190,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.26
+    "ibov30": null,
+    "dolar30": -0.24
    },
    {
     "hora": "09:52",
@@ -182,6 +203,21 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:13",
+    "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -524,6 +560,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
+   "publicado": "2026-12-14T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -561,9 +609,14 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWlBPLUlFX2pwUVk1ZFR6N0dvT21aWDlWdHpRdUxJSEVsY0t1a2p0d1d3SXIzLUtFY0d3ejN2b1hUZ3lmbHVZN2RpUVVvU1BaWG1LRFVIMnkyNDhTRE5YT1pkNzZMQXNJRERvck56bzF1bzhjY3dIMXBmZVc4ZUdTdVBaYXVwcU40NUlkOHZZMzVxVjEwX1JIc0IxMjDSAaIBQVVfeXFMTTdpTU15M3ZzZ2ZyWWcxYjQ2eEVVMEZnY1l5R0tjdDdOOVR5dWhiZWpQeUhuMjVQc1dobDZrcWc3U2tXOUZHX0Y0MzVyeFN3MVlPWUxMRmwyTEM0d1hZVFdDLXRxbzRmbHNGbUpjR2twSjFTclNYeHdWOWZzYnJ5MVlsbDh5dF94THVjZS1KYmt3bWxtbmp1YWFEamVuTU0wRHRn?oc=5",
    "titulo": "Dólar hoje acompanha exterior e opera em alta; fiscal segue no radar",
    "em": "2026-12-14T12:43:07+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
+   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
+   "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T10:13-03:00",
+ "atualizado_em": "2026-12-14T10:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -576,6 +629,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
+   "publicado": "2026-12-14T10:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fed's Warsh may not be able to avoid the Cook case much longer",
    "fonte": "CNBC",
@@ -636,7 +701,7 @@
   {
    "titulo": "Dólar hoje acompanha exterior e opera em alta; fiscal segue no radar",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWlBPLUlFX2pwUVk1ZFR6N0dvT21aWDlWdHpRdUxJSEVsY0t1a2p0d1d3SXIzLUtFY0d3ejN2b1hUZ3lmbHVZN2RpUVVvU1BaWG1LRFVIMnkyNDhTRE5YT1pkNzZMQXNJRERvck56bzF1bzhjY3dIMXBmZVc4ZUdTdVBaYXVwcU40NUlkOHZZMzVxVjEwX1JIc0IxMjDSAaIBQVVfeXFMTTdpTU15M3ZzZ2ZyWWcxYjQ2eEVVMEZnY1l5R0tjdDdOOVR5dWhiZWpQeUhuMjVQc1dobDZrcWc3U2tXOUZHX0Y0MzVyeFN3MVlPWUxMRmwyTEM0d1hZVFdDLXRxbzRmbHNGbUpjR2twSjFTclNYeHdWOWZzYnJ5MVlsbDh5dF94THVjZS1KYmt3bWxtbmp1YWFEamVuTU0wRHRn?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWlBPLUlFX2pwUVk1ZFR6N0dvT21aWDlWdHpRdUxJSEVsY0t1a2p0d1d3SXIzLUtFY0d3ejN2b1hUZ3lmbHVZN2RpUVVvU1BaWG1LRFVIMnkyNDhTRE5YT1pkNzZMQXNJRERvck56bzF1bzhjY3dIMXBmZVc4ZUdTdVBaYXVwcU40NUlkOHZZMzVxVjEwX1JIc0IxMjA?oc=5",
    "publicado": "2026-12-14T09:32-03:00",
    "impacto": "alto",
    "ativos": [
@@ -736,17 +801,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bitcoin (BTC) cai e perde US$ 47 mil com volta da pressão do dólar, liquidações e temor sobre segurança; veja preços das criptomoedas hoje (14)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNTWNyQjNoZ2IxVUdkN1NDdEEyOEowOENwU0RJVzVmNkREZWQ3Xzl0VUY3R29pbVZBV2xxeDcyVG16VUx1N0hKSzlzVVFkcWdCVGttMXNBR0VuYXg4bmlBbWhURzhySW5IaTlqY2J5THNMSHFQX1NucWFjdlRwVDF3SEVvQXhUeEpQNklhaXgzSHNlNUVpbDFMRDVWNi00RWJXVUR0YlVXS0hKRXpiZ1FwUDNKWGpjdm0xWlF6dWJyR2gxczhHbWpYQnBIMnUtbDJrYmZSMDJOX3pBd21fb04zTEVPM203dTMyb2pyT0lvaWRDLWFpMXdMX2lHb2NEMzR2aFE?oc=5",
-   "publicado": "2026-12-14T08:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
