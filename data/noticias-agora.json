@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T16:08-03:00",
+  "atualizado_em": "2026-12-14T16:38-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -287,11 +287,35 @@
     ],
     [
      "15:50",
-     163624.0
+     163627.0
     ],
     [
-     "15:54",
-     163641.0
+     "15:55",
+     163630.0
+    ],
+    [
+     "16:00",
+     163695.0
+    ],
+    [
+     "16:05",
+     163651.0
+    ],
+    [
+     "16:10",
+     163687.0
+    ],
+    [
+     "16:15",
+     163736.0
+    ],
+    [
+     "16:20",
+     163733.0
+    ],
+    [
+     "16:23",
+     163776.0
     ]
    ]
   },
@@ -640,11 +664,35 @@
     ],
     [
      "16:05",
+     5.7797
+    ],
+    [
+     "16:10",
+     5.7773
+    ],
+    [
+     "16:15",
      5.7782
     ],
     [
-     "16:08",
-     5.7782
+     "16:20",
+     5.7712
+    ],
+    [
+     "16:25",
+     5.7727
+    ],
+    [
+     "16:30",
+     5.7728
+    ],
+    [
+     "16:35",
+     5.7723
+    ],
+    [
+     "16:38",
+     5.7727
     ]
    ]
   },
@@ -1089,7 +1137,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.03,
     "dolar30": -0.03
    },
    {
@@ -1103,8 +1151,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.02
+    "ibov30": -0.03,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "15:41",
+    "titulo": "Imposição de tarifas equivale a usar comércio como arma, diz Lula no G20",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWJLVFdkWVRXMGVuMk5uazg0dk9VbWZnRlI5cWJrUk1JdzhrY0NYV0lpb2NQaVoxME5Xb3A1N3dFQWZESUdNeUNudmdTbldfOW9KTzFfYUpyTml0WXJseUNRRy1jdVJvNXNQaXF0M2hoeVh0SXhpLWF0dEQ0YTVHLUZjNmlwOXBhU01pcUdUcV8yMm5JNmFCQ01vN2M5cHY4T0dfdWF2TDdYeGZ0Q2RmUUVheWFUWEt1YTJtM3NhVG4tSV84YW1UcXdn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.04,
+    "dolar30": -0.04
    },
    {
     "hora": "16:00",
@@ -1119,13 +1181,39 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
    },
    {
     "hora": "16:02",
     "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/frente-de-consumidores-cobra-de-lula-reducao-da-tarifa-de-itaipu-que-influencia-a-conta-de-luz.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "16:09",
+    "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.13
+   },
+   {
+    "hora": "16:24",
+    "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -1764,6 +1852,18 @@
    "tickers": []
   },
   {
+   "titulo": "Imposição de tarifas equivale a usar comércio como arma, diz Lula no G20",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWJLVFdkWVRXMGVuMk5uazg0dk9VbWZnRlI5cWJrUk1JdzhrY0NYV0lpb2NQaVoxME5Xb3A1N3dFQWZESUdNeUNudmdTbldfOW9KTzFfYUpyTml0WXJseUNRRy1jdVJvNXNQaXF0M2hoeVh0SXhpLWF0dEQ0YTVHLUZjNmlwOXBhU01pcUdUcV8yMm5JNmFCQ01vN2M5cHY4T0dfdWF2TDdYeGZ0Q2RmUUVheWFUWEt1YTJtM3NhVG4tSV84YW1UcXdn?oc=5",
+   "publicado": "2026-12-14T15:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHB3M0VSTC1DamtaaWpGV0NodFh2VDNVSHZqUG1HWElodGVIOFNrWlRDMEdfUEQ2VFlfc3FlaDRlNjc3b3hGVk1qb3pYcG80MmEweDNrYTI0VlNmc0pOTThnZUp0VmRhZTVqUmxKZGxfdHFGLVdWQkFrQ2ozUTBabmk5Nk85NWhqMGNKM2l0WTBzUmYyaFF5Wlo3THQtVG9vNkxiYy04SzQ0amlSY19iX1c5aw?oc=5",
@@ -1781,6 +1881,28 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/frente-de-consumidores-cobra-de-lula-reducao-da-tarifa-de-itaipu-que-influencia-a-conta-de-luz.shtml",
    "publicado": "2026-12-14T16:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
+   "publicado": "2026-12-14T16:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
+   "publicado": "2026-12-14T16:24-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
@@ -1815,18 +1937,42 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T16:08-03:00",
+ "atualizado_em": "2026-12-14T16:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
+   "publicado": "2026-12-14T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
+   "publicado": "2026-12-14T16:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
    "fonte": "Folha",
@@ -1852,6 +1998,18 @@
    ]
   },
   {
+   "titulo": "Imposição de tarifas equivale a usar comércio como arma, diz Lula no G20",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWJLVFdkWVRXMGVuMk5uazg0dk9VbWZnRlI5cWJrUk1JdzhrY0NYV0lpb2NQaVoxME5Xb3A1N3dFQWZESUdNeUNudmdTbldfOW9KTzFfYUpyTml0WXJseUNRRy1jdVJvNXNQaXF0M2hoeVh0SXhpLWF0dEQ0YTVHLUZjNmlwOXBhU01pcUdUcV8yMm5JNmFCQ01vN2M5cHY4T0dfdWF2TDdYeGZ0Q2RmUUVheWFUWEt1YTJtM3NhVG4tSV84YW1UcXdn?oc=5",
+   "publicado": "2026-12-14T15:41-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
@@ -1860,18 +2018,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio em arma",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVElGQS1xLVNiOWZ2bVZ6NjhtdDhjb3NKdWpHdk5Sb3hrekRSSF9wUEdfdUJGbVg3OGFFXzA2MmJxSzV3Q1M2a2w5SVFWVUN6UHFPLWVaODY3NFk5cnBMRWgxUF81bDdRYzVRV25ORnZCaEVnNXZjZlRnQjdqWGw5UWJPR2hNV2NPdHFzejNsNUhpdGJyRWdDNy1Fc1pCUzVmZ0xOUTQ2QWY?oc=5",
-   "publicado": "2026-12-14T15:30-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -1885,20 +2031,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% e perde os 164 mil pontos com Vale (VALE3) e piora de NY; dólar sobe",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
-   "publicado": "2026-12-14T14:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   },
   {
    "titulo": "Ibovespa começa a semana sob pressão e dólar vai a R$ 5,78; Vale cai mais de 3% com tombo do minério",
