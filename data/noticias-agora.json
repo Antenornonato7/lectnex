@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T15:38-03:00",
+  "atualizado_em": "2026-12-14T16:08-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     163505.0
+     163442.0
     ],
     [
-     "15:23",
-     163484.0
+     "15:25",
+     163474.0
+    ],
+    [
+     "15:30",
+     163573.0
+    ],
+    [
+     "15:35",
+     163697.0
+    ],
+    [
+     "15:40",
+     163626.0
+    ],
+    [
+     "15:45",
+     163610.0
+    ],
+    [
+     "15:50",
+     163624.0
+    ],
+    [
+     "15:54",
+     163641.0
     ]
    ]
   },
@@ -595,8 +619,32 @@
      5.7792
     ],
     [
-     "15:38",
+     "15:40",
+     5.7797
+    ],
+    [
+     "15:45",
+     5.7807
+    ],
+    [
+     "15:50",
+     5.7802
+    ],
+    [
+     "15:55",
+     5.7802
+    ],
+    [
+     "16:00",
      5.7772
+    ],
+    [
+     "16:05",
+     5.7782
+    ],
+    [
+     "16:08",
+     5.7782
     ]
    ]
   },
@@ -1042,7 +1090,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
    },
    {
     "hora": "15:36",
@@ -1053,6 +1101,34 @@
     "ativos": [
      "WDO",
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "16:00",
+    "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHB3M0VSTC1DamtaaWpGV0NodFh2VDNVSHZqUG1HWElodGVIOFNrWlRDMEdfUEQ2VFlfc3FlaDRlNjc3b3hGVk1qb3pYcG80MmEweDNrYTI0VlNmc0pOTThnZUp0VmRhZTVqUmxKZGxfdHFGLVdWQkFrQ2ozUTBabmk5Nk85NWhqMGNKM2l0WTBzUmYyaFF5Wlo3THQtVG9vNkxiYy04SzQ0amlSY19iX1c5aw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:02",
+    "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/frente-de-consumidores-cobra-de-lula-reducao-da-tarifa-de-itaipu-que-influencia-a-conta-de-luz.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1686,6 +1762,30 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHB3M0VSTC1DamtaaWpGV0NodFh2VDNVSHZqUG1HWElodGVIOFNrWlRDMEdfUEQ2VFlfc3FlaDRlNjc3b3hGVk1qb3pYcG80MmEweDNrYTI0VlNmc0pOTThnZUp0VmRhZTVqUmxKZGxfdHFGLVdWQkFrQ2ozUTBabmk5Nk85NWhqMGNKM2l0WTBzUmYyaFF5Wlo3THQtVG9vNkxiYy04SzQ0amlSY19iX1c5aw?oc=5",
+   "publicado": "2026-12-14T16:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/frente-de-consumidores-cobra-de-lula-reducao-da-tarifa-de-itaipu-que-influencia-a-conta-de-luz.shtml",
+   "publicado": "2026-12-14T16:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1715,7 +1815,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T15:38-03:00",
+ "atualizado_em": "2026-12-14T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1728,10 +1828,34 @@
  ],
  "noticias": [
   {
+   "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/frente-de-consumidores-cobra-de-lula-reducao-da-tarifa-de-itaipu-que-influencia-a-conta-de-luz.shtml",
+   "publicado": "2026-12-14T16:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHB3M0VSTC1DamtaaWpGV0NodFh2VDNVSHZqUG1HWElodGVIOFNrWlRDMEdfUEQ2VFlfc3FlaDRlNjc3b3hGVk1qb3pYcG80MmEweDNrYTI0VlNmc0pOTThnZUp0VmRhZTVqUmxKZGxfdHFGLVdWQkFrQ2ozUTBabmk5Nk85NWhqMGNKM2l0WTBzUmYyaFF5Wlo3THQtVG9vNkxiYy04SzQ0amlSY19iX1c5aw?oc=5",
+   "publicado": "2026-12-14T16:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
    "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
-   "publicado": "2026-12-14T15:36-03:00",
+   "publicado": "2026-12-14T15:38-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1789,17 +1913,6 @@
    "tickers": [
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Focus: mercado eleva previsão de inflação e aposta em juros de dois dígitos até 2029",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVFUzZkhOT2gtRzJwNnozM1g4QUNkUldrUkhhNEk0NE1OVXprOHdOSFF2NEp5UzlRZmI1S3lsVkN1cnlFMDU0XzhEdFl0R0VxSnlnYk9yOFZEODIzX0xQeVZLVUcyMUw4UmN4OXp5YXN2ZVAtQnRPNlNObUJSYzE3UUF6MGo1SVlRLTFuMmotM0ZzN0REU2M5VlNhcXhFYjdPbFIzeHV3bFVlVWJZTTA4VXR0WWFMcVlLTElSV19oUmVObmh2amV4ei15WEMzYnpkVXVieWVhVHNKV1FDMjF1YlBZUdIB6AFBVV95cUxPcVZRUXN5Z2tCNU1YU2ZyUnAyOXBvNy1WMWJieEo4UmJBRWVpZlpSeUVJNW5rS1lpam9Rc2RNYnFjNTJNREhSVnNuQUpoYXlGSksybGx6RFBLZ1o4cHI0dGRlRWFtYlFmajdsUzdrT05OODdaRmRwUXZwVnk5dDNzNFE4N3FpemV6TnN1cG93S3dDWWpONWtyX3pIM3dYSjY5Mmw2ZjdoMlFPb2RTbHFIdDhUcEFUWEZiVlNwM1FtYWRVbWtxbWJMcm1CU084VlJxREc2V1doZmpKckxkNGs0QnlUZm02ZUxJ?oc=5",
-   "publicado": "2026-12-14T13:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
