@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-13T07:55:00-03:00",
+  "atualizado_em": "2026-12-14T07:55:00-03:00",
   "eventos": [
     {
       "data": "2026-12-14",
@@ -36,6 +36,22 @@
     },
     {
       "data": "2026-12-14",
+      "hora": "15h",
+      "pais": "BR",
+      "evento": "Balança comercial semanal (MDIC)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Fluxo comercial ajuda a ler a entrada de dólares; efeito costuma ser pequeno no WDO.",
+      "tipo": "balanca-comercial",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-14",
       "hora": "23h",
       "pais": "CN",
       "evento": "Produção industrial e vendas no varejo da China (nov)",
@@ -65,6 +81,23 @@
       },
       "nota": "Detalha a manutenção da Selic em 13,75%; o mercado busca pistas sobre quando o ciclo de cortes pode ser retomado.",
       "tipo": "ata-copom",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-15",
+      "hora": "10h",
+      "pais": "BR",
+      "evento": "Votação da LDO de 2027 em sessão do Congresso",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Sessão remarcada após cancelamento em 10/12; a LDO fixa meta de superávit de R$ 73,22 bilhões (0,5% do PIB) para 2027 (O Tempo). Mudança na meta mexe no DI longo.",
+      "tipo": "ldo",
       "surpresa": null
     },
     {
@@ -167,6 +200,23 @@
       "surpresa": null
     },
     {
+      "data": "2026-12-16",
+      "hora": "a definir",
+      "pais": "BR",
+      "evento": "Votação do Orçamento 2027 (LOA) na CMO — previsão",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "A CMO vota o relatório final do Orçamento na quarta (O Tempo); depois segue ao plenário do Congresso. Emendas e meta fiscal de 2027 mexem no DI longo.",
+      "tipo": "orcamento",
+      "surpresa": null
+    },
+    {
       "data": "2026-12-17",
       "hora": "07h",
       "pais": "EU",
@@ -266,23 +316,6 @@
       "surpresa": null
     },
     {
-      "data": "2026-12-17",
-      "hora": "a definir",
-      "pais": "BR",
-      "evento": "Votação do Orçamento 2027 (LOA) no Congresso — previsão",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Calendário da CMO prevê votar o relatório final em 16/12 e o plenário do Congresso em 17/12 (Agência Câmara); a meta fiscal de 2027 mexe no DI longo.",
-      "tipo": "orcamento",
-      "surpresa": null
-    },
-    {
       "data": "2026-12-18",
       "hora": "madrugada",
       "pais": "JP",
@@ -312,6 +345,23 @@
       },
       "nota": "Transações correntes e investimento direto no país; fluxo externo mexe no câmbio.",
       "tipo": "setor-externo",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-18",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Confiança do consumidor — Universidade de Michigan (prévia de dez)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Inclui expectativas de inflação do consumidor americano, acompanhadas pelo Fed.",
+      "tipo": "umich",
       "surpresa": null
     }
   ]

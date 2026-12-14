@@ -1,106 +1,117 @@
 {
-  "tipo": "sem-pregao",
-  "data": "2026-12-13",
-  "gerado_em": "2026-12-13T07:55:00-03:00",
-  "titulo": "Lula vai ao G20 sem fechar ministério; petróleo na mínima desde agosto",
+  "tipo": "pregao",
+  "data": "2026-12-14",
+  "gerado_em": "2026-12-14T07:55:00-03:00",
+  "titulo": "Futuros dos EUA sobem e G20 abre; WIN rola antes do vencimento",
   "resumo": [
-    "No último pregão (sexta), o Ibovespa caiu 0,24%, a 165.174,38 pontos (cerca de −3% na semana), e o dólar à vista recuou 0,54%, a R$ 5,7503, mas subiu 0,74% na semana; é desse ponto que WIN e WDO partem na segunda.",
-    "No sábado, Lula adiou o anúncio dos novos ministros para depois da viagem ao G20 em Miami (14 e 15/12), onde terá encontro bilateral com Xi Jinping; o nome da Fazenda para 2027 (Luiz Carlos Trabuco) já estava definido desde 26/11, e o restante da equipe segue em aberto.",
-    "O petróleo fechou a sexta na mínima desde agosto: segundo a Reuters, o Brent caiu 6%, a US$ 84,77, e o WTI 5,75%, a US$ 77,20, com a votação na Câmara dos EUA para limitar a guerra com o Irã e a troca de governo em Israel. Petróleo mais barato pesa em Petrobras e PRIO no WIN e alivia a inflação no DI.",
-    "O risco no Golfo não sumiu: segundo a agência marítima britânica UKMTO, um petroleiro foi atingido por um projétil no Estreito de Ormuz na sexta, e o Irã alega que outro navio bateu numa mina no sábado; a reabertura do petróleo na noite de domingo pode refletir isso.",
-    "A semana tem G20 com Trump e Xi (seg e ter), ata do Copom (ter 8h), vencimento do WIN (qua 16), votação prevista do Orçamento 2027 e decisões do BCE e do Banco da Inglaterra (qui) e do Banco do Japão (sex), com BCE e BoJ esperados em alta de juros."
+    "No último pregão (sexta), o Ibovespa caiu 0,24%, a 165.174,38 pontos, e o dólar à vista recuou 0,54%, a R$ 5,7503; o WIN parte perto do suporte de 164 mil pontos citado pelo InfoMoney.",
+    "Lá fora o dia começa positivo: segundo a Bloomberg, os futuros do S&P 500 sobem 0,7% e os do Nasdaq 0,5%, depois de uma semana de queda de 3,2% no S&P; o Brent recupera cerca de 1%, perto de US$ 86, após cair 6% na sexta.",
+    "A cúpula do G20 em Miami começa hoje e vai até terça, com o encontro Trump–Xi; a trégua comercial EUA–China vence em 10/1, e qualquer sinal de prorrogação mexe em minério, Vale e no dólar global.",
+    "A agenda local é fraca (Focus às 8h25 e balança comercial às 15h), então o exterior e a rolagem do WIN para fevereiro, antes do vencimento de quarta, tendem a ditar o ritmo do pregão.",
+    "No fiscal, o Congresso marcou a votação da LDO de 2027 para terça às 10h, com meta de superávit de R$ 73,22 bilhões (0,5% do PIB), e a CMO vota o Orçamento na quarta; o tema mexe no DI longo durante a semana."
   ],
   "pontos": [
     {
-      "titulo": "G20 em Miami com encontro Trump–Xi",
+      "titulo": "S&P futuro +0,7% depois de semana ruim",
+      "texto": "Apetite por risco lá fora ajuda emergentes na abertura e tende a aliviar o dólar contra o real."
+    },
+    {
+      "titulo": "G20 em Miami com Trump, Xi e Lula",
       "texto": "Trégua comercial EUA–China vence em 10/1; sinais sobre tarifas mexem em minério, Vale e no dólar global."
     },
     {
-      "titulo": "Petróleo na mínima desde agosto",
-      "texto": "Brent a US$ 84,77 pesa em Petrobras e PRIO no WIN e alivia a inflação esperada nos juros do DI."
-    },
-    {
       "titulo": "Rolagem do WIN antes do vencimento de quarta",
-      "texto": "Migração para o contrato de fevereiro concentra volume na segunda e pode distorcer a leitura de fluxo."
+      "texto": "Migração para o contrato de fevereiro concentra volume e pode distorcer a leitura de fluxo no WIN."
     }
   ],
+  "termometro": {
+    "win": {
+      "leitura": "bullish",
+      "motivo": "S&P futuro +0,7% (Bloomberg) e Brent +1% depois de semana de queda, com agenda local fraca; o sinal quantitativo das 7h30 deu neutro com S&P só +0,33%, mas os futuros ganharam força depois."
+    },
+    "wdo": {
+      "leitura": "bearish",
+      "motivo": "Dólar no exterior −0,47% e futuros americanos em alta pesam mais que o DXY +0,2%; o sinal quantitativo deu neutro, mas o apetite por risco e a falta de evento forte cedo favorecem o real."
+    }
+  },
   "destaques": [
     {
-      "hora": "seg 8h25",
+      "hora": "8h25",
       "evento": "Boletim Focus (BCB)",
-      "por_que": "Primeiras projeções depois do IPCA de novembro (+0,36%) e da Selic mantida em 13,75%; revisões de inflação mexem no DI."
+      "por_que": "Primeiras projeções depois do IPCA de novembro e da Selic mantida em 13,75%; revisões de inflação mexem nos vértices curtos do DI."
     },
     {
-      "hora": "seg/ter",
-      "evento": "Cúpula do G20 em Miami (Trump, Xi e Lula)",
-      "por_que": "Encontro Trump–Xi e bilateral Lula–Xi; qualquer sinal sobre a trégua comercial mexe em minério, Vale e no apetite por emergentes."
+      "hora": "15h",
+      "evento": "Balança comercial semanal (MDIC)",
+      "por_que": "Fluxo comercial ajuda a ler a entrada de dólares; efeito costuma ser pequeno no WDO."
     },
     {
-      "hora": "seg 23h",
+      "hora": "após o fech. EUA",
+      "evento": "Balanço da Oracle",
+      "por_que": "Resultado de tecnologia mexe nos futuros americanos da noite e no humor da abertura de terça."
+    },
+    {
+      "hora": "23h",
       "evento": "Produção industrial e varejo da China (nov)",
       "por_que": "Consenso de +4,9% na produção e +0,7% no varejo em 12 meses; dado fraco pesa em minério e Vale no pregão de terça."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 (sex)", "variacao": "+0,28%" },
-    { "ativo": "Nasdaq (sex)", "variacao": "+1,09%" },
-    { "ativo": "Dow Jones (sex)", "variacao": "−0,31%" },
-    { "ativo": "Treasury 10 anos", "variacao": "−4,6 bps (4,88%)" },
-    { "ativo": "Brent (sex)", "variacao": "−6,00% (US$ 84,77)" },
-    { "ativo": "WTI (sex)", "variacao": "−5,75% (US$ 77,20)" }
+    { "ativo": "S&P 500 fut.", "variacao": "+0,7%" },
+    { "ativo": "Nasdaq 100 fut.", "variacao": "+0,5%" },
+    { "ativo": "Treasury 10 anos", "variacao": "estável (4,90%)" },
+    { "ativo": "DXY", "variacao": "+0,2%" },
+    { "ativo": "Brent", "variacao": "+1% (~US$ 86)" },
+    { "ativo": "WTI", "variacao": "+1% (US$ 78,01)" }
   ],
   "noticias": [
     {
-      "titulo": "Lula adia anúncio de ministros para depois do G20 e terá bilateral com Xi em Miami",
-      "fonte": "Correio Braziliense",
-      "hora": "13h12 (sáb)",
-      "url": "https://www.correiobraziliense.com.br/politica/2026/12/7553520-lula-adia-anuncio-de-novos-ministros-para-depois-de-viagem-aos-eua.html",
-      "por_que": "Lula disse em live que só fecha o ministério e os partidos aliados na volta dos EUA; viaja domingo e terá encontros com Xi Jinping e com os líderes de Canadá e México. A demora mantém em aberto a base no Congresso na semana da votação do Orçamento, um ponto de atenção para o DI longo.",
-      "impacto": { "di": "neutro" }
+      "titulo": "Futuros dos EUA sobem no início de semana cheia; petróleo recupera parte da queda",
+      "fonte": "Bloomberg (via swissinfo)",
+      "hora": "05h00",
+      "url": "https://www.swissinfo.ch/eng/stocks-rise-at-start-of-event-packed-week,-oil-up:-markets-wrap/92535621",
+      "por_que": "Futuros do S&P 500 +0,7% e do Nasdaq 100 +0,5%, bolsas da Ásia e emergentes em alta, Treasury de 10 anos estável em 4,90% e Brent perto de US$ 86. Melhora de humor lá fora costuma ajudar o Ibovespa e o real na abertura.",
+      "impacto": { "win": "alta", "wdo": "baixa" }
     },
     {
-      "titulo": "Petróleo cai 6% e vai à mínima desde agosto com menor tensão no Irã",
-      "fonte": "Reuters (via Business Standard)",
-      "hora": "00h48 (dom)",
-      "url": "https://www.business-standard.com/markets/commodities/oil-prices-slump-6-to-lowest-since-august-on-easing-iran-war-concerns-126121300144_1.html",
-      "por_que": "Brent a US$ 84,77 e WTI a US$ 77,20 depois da votação na Câmara dos EUA para limitar a guerra e da posse de Gadi Eisenkot como premiê de Israel; analistas citados lembram que o mercado precifica a chance de paz, não a paz. Petróleo em queda pesa em Petrobras no WIN e alivia a inflação.",
-      "impacto": { "win": "baixa", "di": "baixa" }
-    },
-    {
-      "titulo": "Navio é atingido no Estreito de Ormuz, segundo a agência marítima britânica",
-      "fonte": "Times of Israel",
-      "hora": "sáb",
-      "url": "https://www.timesofisrael.com/liveblog-december-12-2026/",
-      "por_que": "Segundo a UKMTO, um petroleiro foi atingido por projétil desconhecido a cerca de 15 milhas náuticas de Khasab (Omã), sem feridos. Novos ataques na rota do petróleo podem devolver parte do prêmio de risco na reabertura de domingo à noite.",
-      "impacto": { "wdo": "alta", "di": "alta" }
-    },
-    {
-      "titulo": "G20 em Miami começa segunda com Trump e Xi; trégua comercial vence em 10 de janeiro",
-      "fonte": "Trading Economics",
-      "hora": "sex",
-      "url": "https://tradingeconomics.com/articles/12112026162654.htm",
-      "por_que": "A cúpula de 14 e 15/12 deve ter encontro entre Trump e Xi; a trégua comercial de Busan expira em 10/1. Sinal de prorrogação tende a ajudar minério e emergentes; impasse pesa em Vale e favorece o dólar.",
+      "titulo": "Lula viaja ao G20 em Miami e prevê bilateral com Xi Jinping e trilateral com México e Canadá",
+      "fonte": "Agência Brasil",
+      "hora": "11h07 (dom)",
+      "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada",
+      "por_que": "A cúpula vai de hoje a terça; não há reunião formal com Trump na agenda, e a reportagem aponta divergências sobre tarifas e energia que podem impedir uma declaração final conjunta. Sinais sobre comércio mexem em minério e no dólar global.",
       "impacto": { "win": "neutro", "wdo": "neutro" }
     },
     {
-      "titulo": "Depois do Fed, BCE e Banco do Japão devem subir juros nesta semana",
-      "fonte": "Newsquawk",
-      "hora": "sex",
-      "url": "https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation",
-      "por_que": "BCE deve levar a taxa de depósito de 2,50% para 2,75% (qui) e o BoJ de 1,25% para 1,50% (sex), com o Banco da Inglaterra dividido; o Fed subiu para 4,00%–4,25% em 9/12. Juros mais altos lá fora estreitam o diferencial a favor do real.",
-      "impacto": { "wdo": "alta", "di": "alta" }
+      "titulo": "Congresso vota LDO de 2027 na terça e CMO vota o Orçamento na quarta",
+      "fonte": "O Tempo",
+      "hora": "16h49 (dom)",
+      "url": "https://www.otempo.com.br/politica/congresso/2026/12/13/congresso-vota-orcamento-de-2027-na-ultima-semana-do-ano-e-motta-decide-se-pauta-maioridade-penal",
+      "por_que": "A LDO fixa meta de superávit primário de R$ 73,22 bilhões (0,5% do PIB) para 2027, com margem de R$ 36,61 bilhões, e o Orçamento prevê até R$ 57,5 bilhões em emendas. Mudanças na meta ou atrasos na votação mexem no prêmio do DI longo.",
+      "impacto": { "di": "neutro" }
+    },
+    {
+      "titulo": "Agenda do dia: Focus, balança comercial e julgamento no STF sobre o fim da escala 6×1",
+      "fonte": "SpaceMoney",
+      "hora": "06h19",
+      "url": "https://www.spacemoney.com.br/economia/macroeconomia/agenda-mercado-focus-oracle-stf-escala-6x1",
+      "por_que": "O STF retoma o julgamento das regras de transição do fim da escala 6×1, e a PGR pediu adiar a primeira etapa, prevista para 16/12; o tema afeta custos de varejo e serviços. Segundo o Ministério do Planejamento, o salário mínimo de 2027 será R$ 1.743, um ponto de atenção para as contas públicas.",
+      "impacto": { "di": "neutro" }
+    },
+    {
+      "titulo": "Brasil concentra R$ 22,6 bilhões em leilões de infraestrutura nesta semana",
+      "fonte": "IntelliNews (via Yahoo Finance), citando o Valor",
+      "hora": "03h36",
+      "url": "https://finance.yahoo.com/economy/policy/articles/brazil-lines-3-9bn-infrastructure-063624667.html",
+      "por_que": "Saneamento no Ceará (qua), ferrovia Minas–Rio e aeroporto de Brasília (qui) e rodovia na Bahia (sex) fecham o ano de concessões; leilões com disputa sinalizam apetite por investimento no país e podem atrair fluxo estrangeiro.",
+      "impacto": { "wdo": "neutro" }
     }
   ],
-  "proximo_pregao": {
-    "data": "2026-12-14",
-    "o_que_esperar": "A segunda abre com o petróleo na mínima desde agosto, a rolagem do WIN antes do vencimento de quarta e o Focus às 8h25; o G20 em Miami e qualquer novidade sobre o ministério de Lula ou sobre Ormuz podem mexer no dólar e no DI ao longo do dia."
-  },
   "fontes": [
-    { "titulo": "InfoMoney — Dólar hoje cai a R$ 5,75, seguindo queda no exterior; na semana, alta é de 0,74%", "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-11122026/" },
-    { "titulo": "Canal Rural (Estadão Conteúdo) — Ibovespa fecha em queda de 0,24% e dólar comercial recua 0,54%", "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-em-queda-de-024-e-dolar-comercial-recua-054/" },
-    { "titulo": "Correio Braziliense — Lula adia anúncio de novos ministros para depois de viagem aos EUA", "url": "https://www.correiobraziliense.com.br/politica/2026/12/7553520-lula-adia-anuncio-de-novos-ministros-para-depois-de-viagem-aos-eua.html" },
-    { "titulo": "Reuters (via Business Standard) — Oil prices slump 6% to lowest since August on easing Iran war concerns", "url": "https://www.business-standard.com/markets/commodities/oil-prices-slump-6-to-lowest-since-august-on-easing-iran-war-concerns-126121300144_1.html" },
-    { "titulo": "Newsquawk — Week in Focus 14–18th Dec 2026", "url": "https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation" },
-    { "titulo": "Trading Economics — Week Ahead, Dec 14th", "url": "https://tradingeconomics.com/articles/12112026162654.htm" }
+    { "titulo": "InfoMoney — Day Trade hoje (14): Ibovespa ameaça suporte dos 164 mil pontos", "url": "https://www.infomoney.com.br/mercados/mercados-day-trade-hoje-analistas-14122026/" },
+    { "titulo": "Bloomberg (via swissinfo) — Stocks Rise at Start of Event-Packed Week, Oil Up", "url": "https://www.swissinfo.ch/eng/stocks-rise-at-start-of-event-packed-week,-oil-up:-markets-wrap/92535621" },
+    { "titulo": "Exame — Ibovespa acompanha hoje encontro do G20, Focus e relatório da Opep", "url": "https://exame.com/invest/mercados/ibovespa-hoje-14-12-2026/" },
+    { "titulo": "Agência Brasil — Lula viaja para o G20 e prevê reuniões com China, México e Canadá", "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada" },
+    { "titulo": "O Tempo — Congresso vota Orçamento de 2027 na última semana do ano", "url": "https://www.otempo.com.br/politica/congresso/2026/12/13/congresso-vota-orcamento-de-2027-na-ultima-semana-do-ano-e-motta-decide-se-pauta-maioridade-penal" },
+    { "titulo": "Saxo — Morning Brew, 14 de dezembro de 2026", "url": "https://www.home.saxo/en-ch/content/articles/morning-brew/morning-brew-december-14-2026-14122026" }
   ]
 }
