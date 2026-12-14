@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:38-03:00",
+  "atualizado_em": "2026-12-14T11:40-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -71,11 +71,11 @@
     ],
     [
      "11:20",
-     164133.0
+     164084.0
     ],
     [
-     "11:23",
-     164046.0
+     "11:25",
+     164166.0
     ]
    ]
   },
@@ -208,11 +208,11 @@
     ],
     [
      "11:35",
-     5.7768
+     5.7793
     ],
     [
-     "11:38",
-     5.7781
+     "11:40",
+     5.7821
     ]
    ]
   },
@@ -467,7 +467,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.26,
     "dolar30": 0.08
    },
    {
@@ -481,7 +481,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.11
    },
    {
     "hora": "11:14",
@@ -495,6 +495,19 @@
     "tickers": [
      "VALE3"
     ],
+    "ibov30": null,
+    "dolar30": 0.19
+   },
+   {
+    "hora": "11:26",
+    "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -976,6 +989,17 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+   "publicado": "2026-12-14T11:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1020,7 +1044,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:38-03:00",
+ "atualizado_em": "2026-12-14T11:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1035,6 +1059,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+   "publicado": "2026-12-14T11:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa recua abaixo de 164 mil pontos com pressão de Vale",
    "fonte": "InfoMoney",
@@ -1218,19 +1253,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Yduqs (YDUQ3) anuncia R$ 190 milhões em dividendos; veja quando o dinheiro cai na conta",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPamdCdElqS2xjSk9qMkxaOXk3cDdEaFJfN0JrSTh0M0JtdVB0dlUzYmpXNk41SlBxWnZ0cWFFWHV4SVRsb3AxLXl4ZnpvV09nTVRaQ1lCaG9ocUl3RTJENnJKZ3U1cTZjMUpCcHhIaWpEMkJ1STVMeUUyeFEtWFIyb0liSkUzRFVzUXhaMVF2X3V4UmI1UVp5NVdBVmhsbDNnVGZMaS0tU3AyWHV1V2tYczVlSlgwWmgwUG1z?oc=5",
-   "publicado": "2026-12-14T08:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "YDUQ3"
-   ]
   }
  ]
 }
