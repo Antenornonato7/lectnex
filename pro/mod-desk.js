@@ -197,7 +197,7 @@
             // correlação 30 dias
             const CS = [['^BVSP', 'WIN*'], ['BRL=X', 'WDO*'], ['EWZ', 'EWZ'], ['^GSPC', 'SPX'], ['^VIX', 'VIX'], ['DX-Y.NYB', 'DXY'], ['BZ=F', 'Petr.'], ['GC=F', 'Ouro']].filter(c => Object.keys(H[c[0]] || {}).length > 35);
             const corM = CS.map(([a]) => CS.map(([b]) => { if (a === b) return 1; const p = M.pares(H, a, b); return M.corr(p.ra.slice(-30), p.rb.slice(-30)); }));
-            const corCel = v => { if (v == null) return 'transparent'; const a = Math.min(1, Math.abs(v)); return v >= 0 ? `rgba(0,200,100,${(.12 + a * .55).toFixed(2)})` : `rgba(255,71,87,${(.12 + a * .55).toFixed(2)})`; };
+            const corCel = v => { if (v == null) return 'transparent'; const a = Math.min(1, Math.abs(v)); return v >= 0 ? `rgba(36,95,197,${(.10 + a * .55).toFixed(2)})` : `rgba(166,90,10,${(.10 + a * .55).toFixed(2)})`; }; // escala divergente azul × âmbar: correlação não é lucro nem prejuízo
             const matriz = CS.length > 2 ? `<div class="d-mat-w"><table class="d-mat"><thead><tr><th></th>${CS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CS.map((c, i) => `<tr><th>${c[1]}</th>${corM[i].map((v, j) => `<td style="background:${i === j ? 'rgba(0,200,100,.7)' : corCel(v)}">${v == null ? '' : ctx.num(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Histórico indisponível.</div>';
             const per = ctx.cache.mktPer || 'intraday';
             return `<div class="d-grid d-mi">

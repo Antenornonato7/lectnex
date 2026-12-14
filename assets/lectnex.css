@@ -454,7 +454,7 @@ body .font-mono.uppercase, body .term-label { letter-spacing: var(--lx-label-tra
 
 /* Leitura do Dia: cartão editorial com ilustração à direita */
 .lx-editorial { position: relative; isolation: isolate; overflow: hidden; padding: 28px; border-radius: var(--lx-radius-lg); border: 1px solid var(--lx-border); background: var(--lx-surface); box-shadow: var(--lx-shadow-sm); }
-.lx-editorial::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 46%; z-index: -2; background: url(hero/mercado-1200.webp) center/cover no-repeat; }
+.lx-editorial::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 46%; z-index: -2; background: url(hero/leitura-editorial.webp) center 60%/cover no-repeat; }
 .lx-editorial::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--lx-surface) 50%, rgb(var(--lx-surface-rgb) / .82) 66%, rgb(var(--lx-surface-rgb) / .25) 100%); }
 .lx-editorial #ms-resumo-quando { display: inline-block; padding: 4px 8px; border-radius: var(--lx-radius-sm); background: var(--lx-warning-soft); color: var(--lx-warning); font-family: var(--lx-font-body); font-size: 11px; line-height: 16px; letter-spacing: var(--lx-label-tracking); }
 .lx-editorial #ms-resumo-t { font-family: var(--lx-font-display); font-size: 28px; line-height: 36px; letter-spacing: -0.02em; margin-top: 12px; max-width: 34ch; }
@@ -562,3 +562,18 @@ html:not(.dark) .lx-home-editorial.lx-editorial::after { background: linear-grad
   .lx-home-watchlist #ms-lista { flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; }
 }
 @media (min-width: 1024px) { .lx-home-breadth .lx-tm-grade { grid-template-columns: 1fr; } .lx-home-breadth .lx-tm-grade .lx-gauge { margin: 0 auto; } }
+/* Academia: Lex no cabeçalho */
+.lx-academia-lex { position: absolute; z-index: 0; width: 200px; height: auto; right: 16px; top: 12px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.25)); }
+@media (min-width: 1024px) { .lx-academia-lex { width: 260px; right: calc(33.33% + 8px); top: auto; bottom: -8px; } }
+@media (max-width: 639px) { .lx-academia-lex { width: 112px; right: 8px; top: 8px; opacity: .95; } }
+
+/* Lectnex Geometry: ilustrações com fundo transparente, ajustadas ao tema */
+.lx-geo-box { background: transparent !important; border: 0 !important; overflow: visible !important; }
+.lx-geo { object-position: right center; }
+html:not(.dark) .lx-geo { filter: brightness(.58) saturate(1.35) contrast(1.15); }
+/* Leitura do Dia: fotografia editorial com sobreposição mais leve */
+html:not(.dark) .lx-home-editorial.lx-editorial::after { background: linear-gradient(180deg, rgb(var(--lx-surface-rgb) / 0) 0, rgb(var(--lx-surface-rgb) / .2) 70px, rgb(var(--lx-surface-rgb) / .85) 116px, var(--lx-surface) 132px); }
+.lx-home-editorial.lx-editorial::before { background-position: center 62%; }
+/* faixas de abertura com fundo marinho próprio (ex.: Academia) continuam escuras nos dois temas */
+section.lx-hero.bg-lect-navy { background: #0C1A2A !important; }
+@media (max-width: 639px) { .lx-academia-lex { width: 84px; } section:has(> .lx-academia-lex) h1 { padding-right: 76px; } }
