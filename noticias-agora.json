@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T10:50-03:00",
+  "atualizado_em": "2026-12-14T10:53-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -35,7 +35,11 @@
     ],
     [
      "10:35",
-     164394.0
+     164210.0
+    ],
+    [
+     "10:38",
+     164215.0
     ]
    ]
   },
@@ -132,7 +136,11 @@
     ],
     [
      "10:50",
-     5.7683
+     5.7643
+    ],
+    [
+     "10:53",
+     5.7657
     ]
    ]
   },
@@ -282,7 +290,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.1,
     "dolar30": -0.07
    },
    {
@@ -327,13 +335,29 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.0
+    "dolar30": -0.07
    },
    {
     "hora": "10:32",
     "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida",
     "fonte": "Valor",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNNIB2gFBVV95cUxQcXdabVdSamMtaUdocVRLT1pFSi1MaHJDeW43dXVzMTJQZ3ZQeVRfOExneElwY3pPNURDZVc3Q2ZMRTFSWk9Gb29sZXNROWw4UEUxeFpDc2ZUbkdaTm1wd2JNRHJxWF9GazZFam80Z1RjNGZOaUVoMXFsdjhTNzBFTjN1c0prUTNRWWtZQTRlRmgzME1GSWxDX0RMQS1DSmlJa1hWV01QMEJudmdIVDUwX2RoZmFlbzFkTkluc2pyX2lIVldGQnRVNGdRYUZ0ejBfQ1dnUHMxVHZXZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:32",
+    "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNA?oc=5",
     "impacto": "alto",
     "ativos": [
      "WIN",
@@ -760,6 +784,20 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNA?oc=5",
+   "publicado": "2026-12-14T10:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
   }
  ],
  "enviadas": [
@@ -804,7 +842,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T10:50-03:00",
+ "atualizado_em": "2026-12-14T10:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -821,7 +859,7 @@
   {
    "titulo": "Ibovespa recua com Vale e desconfiança fiscal em dia de liquidez reduzida",
    "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNNIB2gFBVV95cUxQcXdabVdSamMtaUdocVRLT1pFSi1MaHJDeW43dXVzMTJQZ3ZQeVRfOExneElwY3pPNURDZVc3Q2ZMRTFSWk9Gb29sZXNROWw4UEUxeFpDc2ZUbkdaTm1wd2JNRHJxWF9GazZFam80Z1RjNGZOaUVoMXFsdjhTNzBFTjN1c0prUTNRWWtZQTRlRmgzME1GSWxDX0RMQS1DSmlJa1hWV01QMEJudmdIVDUwX2RoZmFlbzFkTkluc2pyX2lIVldGQnRVNGdRYUZ0ejBfQ1dnUHMxVHZXZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb3VrZndXdllSNEw4Q0xjMzk3djdXQWV4WVhrVGp6ZzhPN0R6TGxDazBGNVI3ZUd6TWd3MnVWUkdGNENETGRWLUl2NEs4Q1MtRUl3ZTV3a2FJYk9jUGg1S0FPcmJZcXVDdG9TUjF0TFNzalhXTkpJZU9NMHlkUVdyNFBXTEkwV1hPaWVhVVpaY0Zxdjd5NW9wbmotMU1LeDNRQlJlSFB1bkhMQXB3Znk5RkR6SW5oRHVxUDN0em9UN2l0NFpxS0JlekZUNA?oc=5",
    "publicado": "2026-12-14T10:32-03:00",
    "impacto": "alto",
    "ativos": [
