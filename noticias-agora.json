@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:16-03:00",
+  "atualizado_em": "2026-12-14T11:18-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -55,11 +55,11 @@
     ],
     [
      "11:00",
-     163744.0
+     163711.0
     ],
     [
-     "11:01",
-     163681.0
+     "11:03",
+     163714.0
     ]
    ]
   },
@@ -176,11 +176,11 @@
     ],
     [
      "11:15",
-     5.7711
+     5.7722
     ],
     [
-     "11:16",
-     5.7723
+     "11:18",
+     5.7718
     ]
    ]
   },
@@ -390,7 +390,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": -0.33,
+    "ibov30": -0.36,
     "dolar30": 0.02
    },
    {
@@ -406,7 +406,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": -0.33,
+    "ibov30": -0.36,
     "dolar30": 0.02
    },
    {
@@ -932,7 +932,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:16-03:00",
+ "atualizado_em": "2026-12-14T11:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -954,18 +954,6 @@
    "publicado": "2026-12-14T11:06-03:00",
    "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
-   "publicado": "2026-12-14T11:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1126,6 +1114,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai e ameaça perder os 164 mil pontos com blue chips; dólar acompanha exterior e sobe",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGYnp4cl9jNHZWUW13a0ZSRlNad3lVWDZ2MGZybXJiZEthekZ3Ym1mTkMtVElpbUVDeDYtX3VydlVjMkJsWWdsNEphbW1ZV0dwcUtjYzQwOVN0N3V3aVZLRGVhTFBhWHVtVVdNdg?oc=5",
+   "publicado": "2026-12-14T08:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
