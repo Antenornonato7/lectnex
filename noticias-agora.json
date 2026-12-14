@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T16:26-03:00",
+  "atualizado_em": "2026-12-14T16:28-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -303,11 +303,11 @@
     ],
     [
      "16:10",
-     163652.0
+     163740.0
     ],
     [
-     "16:11",
-     163666.0
+     "16:13",
+     163728.0
     ]
    ]
   },
@@ -672,11 +672,11 @@
     ],
     [
      "16:25",
-     5.7717
+     5.7708
     ],
     [
-     "16:26",
-     5.7717
+     "16:28",
+     5.7708
     ]
    ]
   },
@@ -1151,7 +1151,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": -0.1
+    "dolar30": -0.11
    },
    {
     "hora": "16:02",
@@ -1164,13 +1164,26 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
    },
    {
     "hora": "16:09",
     "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
     "fonte": "Valor",
     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:24",
+    "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -1842,6 +1855,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
+   "publicado": "2026-12-14T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1871,7 +1895,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T16:26-03:00",
+ "atualizado_em": "2026-12-14T16:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1884,6 +1908,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
+   "publicado": "2026-12-14T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
    "fonte": "Valor",
