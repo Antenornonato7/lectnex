@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T12:18-03:00",
+  "atualizado_em": "2026-12-14T12:20-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -103,11 +103,11 @@
     ],
     [
      "12:00",
-     164720.0
+     164620.0
     ],
     [
-     "12:03",
-     164683.0
+     "12:05",
+     164639.0
     ]
    ]
   },
@@ -272,11 +272,11 @@
     ],
     [
      "12:15",
-     5.7658
+     5.7666
     ],
     [
-     "12:18",
-     5.7671
+     "12:20",
+     5.7678
     ]
    ]
   },
@@ -585,7 +585,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.36,
+    "ibov30": 0.33,
     "dolar30": -0.16
    },
    {
@@ -599,7 +599,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.17
+    "dolar30": -0.16
    },
    {
     "hora": "12:05",
@@ -1175,7 +1175,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T12:18-03:00",
+ "atualizado_em": "2026-12-14T12:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1186,7 +1186,6 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
   "Valor"
  ],
  "noticias": [
@@ -1310,20 +1309,6 @@
    "tickers": []
   },
   {
-   "titulo": "BTG Pactual vê Selic 'parada', inflação alta e baixo crescimento em 2027; onde investir neste cenário?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUktGdVVqc3RsMVJMa01ZMk9ZcE0ybFNJUG9WZ25RWmVSN1pVb0QwRTJWUHhDQ2s2clVsbnNVeXJsd1J5VW54VzZIR0RYLVZ4SlVOdEo5UHJ5c2E2TDJjVnNQNzRFY3NWRE1ocklaNTkxbU9oRlZtemRfS2dacXBwa2VRSm5ULXBfLVZWd3JRNkJhSnRfRnpOaWtrcjhFRkYzNTd5cFpITWJZam5DTXVVWGk0dlE2T3M5aVNBWVhBODJsU3lkNFpRbjEzdnlKdmh1Q0tWRg?oc=5",
-   "publicado": "2026-12-14T10:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
-  },
-  {
    "titulo": "Fed's Warsh may not be able to avoid the Cook case much longer",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
@@ -1336,13 +1321,14 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe com avanço da moeda americana no exterior; Bolsa cai",
+   "titulo": "Dólar sobe com avanço no exterior e cautela fiscal; Bolsa cai",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-acompanhando-avanco-da-moeda-americana-no-exterior.shtml",
    "publicado": "2026-12-14T09:52-03:00",
-   "impacto": "medio",
+   "impacto": "alto",
    "ativos": [
-    "WDO"
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
