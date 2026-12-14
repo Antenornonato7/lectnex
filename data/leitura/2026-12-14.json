@@ -1,0 +1,165 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-14",
+ "gerado_em": "2026-12-14T07:55:00-03:00",
+ "titulo": "Futuros dos EUA sobem e G20 abre; WIN rola antes do vencimento",
+ "resumo": [
+  "No último pregão (sexta), o Ibovespa caiu 0,24%, a 165.174,38 pontos, e o dólar à vista recuou 0,54%, a R$ 5,7503; o WIN parte perto do suporte de 164 mil pontos citado pelo InfoMoney.",
+  "Lá fora o dia começa positivo: segundo a Bloomberg, os futuros do S&P 500 sobem 0,7% e os do Nasdaq 0,5%, depois de uma semana de queda de 3,2% no S&P; o Brent recupera cerca de 1%, perto de US$ 86, após cair 6% na sexta.",
+  "A cúpula do G20 em Miami começa hoje e vai até terça, com o encontro Trump–Xi; a trégua comercial EUA–China vence em 10/1, e qualquer sinal de prorrogação mexe em minério, Vale e no dólar global.",
+  "A agenda local é fraca (Focus às 8h25 e balança comercial às 15h), então o exterior e a rolagem do WIN para fevereiro, antes do vencimento de quarta, tendem a ditar o ritmo do pregão.",
+  "No fiscal, o Congresso marcou a votação da LDO de 2027 para terça às 10h, com meta de superávit de R$ 73,22 bilhões (0,5% do PIB), e a CMO vota o Orçamento na quarta; o tema mexe no DI longo durante a semana."
+ ],
+ "pontos": [
+  {
+   "titulo": "S&P futuro +0,7% depois de semana ruim",
+   "texto": "Apetite por risco lá fora ajuda emergentes na abertura e tende a aliviar o dólar contra o real."
+  },
+  {
+   "titulo": "G20 em Miami com Trump, Xi e Lula",
+   "texto": "Trégua comercial EUA–China vence em 10/1; sinais sobre tarifas mexem em minério, Vale e no dólar global."
+  },
+  {
+   "titulo": "Rolagem do WIN antes do vencimento de quarta",
+   "texto": "Migração para o contrato de fevereiro concentra volume e pode distorcer a leitura de fluxo no WIN."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "bullish",
+   "motivo": "S&P futuro +0,7% (Bloomberg) e Brent +1% depois de semana de queda, com agenda local fraca; o sinal quantitativo das 7h30 deu neutro com S&P só +0,33%, mas os futuros ganharam força depois."
+  },
+  "wdo": {
+   "leitura": "bearish",
+   "motivo": "Dólar no exterior −0,47% e futuros americanos em alta pesam mais que o DXY +0,2%; o sinal quantitativo deu neutro, mas o apetite por risco e a falta de evento forte cedo favorecem o real."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Primeiras projeções depois do IPCA de novembro e da Selic mantida em 13,75%; revisões de inflação mexem nos vértices curtos do DI."
+  },
+  {
+   "hora": "15h",
+   "evento": "Balança comercial semanal (MDIC)",
+   "por_que": "Fluxo comercial ajuda a ler a entrada de dólares; efeito costuma ser pequeno no WDO."
+  },
+  {
+   "hora": "após o fech. EUA",
+   "evento": "Balanço da Oracle",
+   "por_que": "Resultado de tecnologia mexe nos futuros americanos da noite e no humor da abertura de terça."
+  },
+  {
+   "hora": "23h",
+   "evento": "Produção industrial e varejo da China (nov)",
+   "por_que": "Consenso de +4,9% na produção e +0,7% no varejo em 12 meses; dado fraco pesa em minério e Vale no pregão de terça."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "+0,7%"
+  },
+  {
+   "ativo": "Nasdaq 100 fut.",
+   "variacao": "+0,5%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "estável (4,90%)"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "+0,2%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "+1% (~US$ 86)"
+  },
+  {
+   "ativo": "WTI",
+   "variacao": "+1% (US$ 78,01)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Futuros dos EUA sobem no início de semana cheia; petróleo recupera parte da queda",
+   "fonte": "Bloomberg (via swissinfo)",
+   "hora": "05h00",
+   "url": "https://www.swissinfo.ch/eng/stocks-rise-at-start-of-event-packed-week,-oil-up:-markets-wrap/92535621",
+   "por_que": "Futuros do S&P 500 +0,7% e do Nasdaq 100 +0,5%, bolsas da Ásia e emergentes em alta, Treasury de 10 anos estável em 4,90% e Brent perto de US$ 86. Melhora de humor lá fora costuma ajudar o Ibovespa e o real na abertura.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "Lula viaja ao G20 em Miami e prevê bilateral com Xi Jinping e trilateral com México e Canadá",
+   "fonte": "Agência Brasil",
+   "hora": "11h07 (dom)",
+   "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada",
+   "por_que": "A cúpula vai de hoje a terça; não há reunião formal com Trump na agenda, e a reportagem aponta divergências sobre tarifas e energia que podem impedir uma declaração final conjunta. Sinais sobre comércio mexem em minério e no dólar global.",
+   "impacto": {
+    "win": "neutro",
+    "wdo": "neutro"
+   }
+  },
+  {
+   "titulo": "Congresso vota LDO de 2027 na terça e CMO vota o Orçamento na quarta",
+   "fonte": "O Tempo",
+   "hora": "16h49 (dom)",
+   "url": "https://www.otempo.com.br/politica/congresso/2026/12/13/congresso-vota-orcamento-de-2027-na-ultima-semana-do-ano-e-motta-decide-se-pauta-maioridade-penal",
+   "por_que": "A LDO fixa meta de superávit primário de R$ 73,22 bilhões (0,5% do PIB) para 2027, com margem de R$ 36,61 bilhões, e o Orçamento prevê até R$ 57,5 bilhões em emendas. Mudanças na meta ou atrasos na votação mexem no prêmio do DI longo.",
+   "impacto": {
+    "di": "neutro"
+   }
+  },
+  {
+   "titulo": "Agenda do dia: Focus, balança comercial e julgamento no STF sobre o fim da escala 6×1",
+   "fonte": "SpaceMoney",
+   "hora": "06h19",
+   "url": "https://www.spacemoney.com.br/economia/macroeconomia/agenda-mercado-focus-oracle-stf-escala-6x1",
+   "por_que": "O STF retoma o julgamento das regras de transição do fim da escala 6×1, e a PGR pediu adiar a primeira etapa, prevista para 16/12; o tema afeta custos de varejo e serviços. Segundo o Ministério do Planejamento, o salário mínimo de 2027 será R$ 1.743, um ponto de atenção para as contas públicas.",
+   "impacto": {
+    "di": "neutro"
+   }
+  },
+  {
+   "titulo": "Brasil concentra R$ 22,6 bilhões em leilões de infraestrutura nesta semana",
+   "fonte": "IntelliNews (via Yahoo Finance), citando o Valor",
+   "hora": "03h36",
+   "url": "https://finance.yahoo.com/economy/policy/articles/brazil-lines-3-9bn-infrastructure-063624667.html",
+   "por_que": "Saneamento no Ceará (qua), ferrovia Minas–Rio e aeroporto de Brasília (qui) e rodovia na Bahia (sex) fecham o ano de concessões; leilões com disputa sinalizam apetite por investimento no país e podem atrair fluxo estrangeiro.",
+   "impacto": {
+    "wdo": "neutro"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "InfoMoney — Day Trade hoje (14): Ibovespa ameaça suporte dos 164 mil pontos",
+   "url": "https://www.infomoney.com.br/mercados/mercados-day-trade-hoje-analistas-14122026/"
+  },
+  {
+   "titulo": "Bloomberg (via swissinfo) — Stocks Rise at Start of Event-Packed Week, Oil Up",
+   "url": "https://www.swissinfo.ch/eng/stocks-rise-at-start-of-event-packed-week,-oil-up:-markets-wrap/92535621"
+  },
+  {
+   "titulo": "Exame — Ibovespa acompanha hoje encontro do G20, Focus e relatório da Opep",
+   "url": "https://exame.com/invest/mercados/ibovespa-hoje-14-12-2026/"
+  },
+  {
+   "titulo": "Agência Brasil — Lula viaja para o G20 e prevê reuniões com China, México e Canadá",
+   "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada"
+  },
+  {
+   "titulo": "O Tempo — Congresso vota Orçamento de 2027 na última semana do ano",
+   "url": "https://www.otempo.com.br/politica/congresso/2026/12/13/congresso-vota-orcamento-de-2027-na-ultima-semana-do-ano-e-motta-decide-se-pauta-maioridade-penal"
+  },
+  {
+   "titulo": "Saxo — Morning Brew, 14 de dezembro de 2026",
+   "url": "https://www.home.saxo/en-ch/content/articles/morning-brew/morning-brew-december-14-2026-14122026"
+  }
+ ]
+}
