@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T11:38-03:00",
+  "atualizado_em": "2026-12-14T12:08-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     164133.0
+     164084.0
     ],
     [
-     "11:23",
-     164046.0
+     "11:25",
+     164313.0
+    ],
+    [
+     "11:30",
+     163972.0
+    ],
+    [
+     "11:35",
+     164100.0
+    ],
+    [
+     "11:40",
+     164089.0
+    ],
+    [
+     "11:45",
+     164399.0
+    ],
+    [
+     "11:50",
+     164474.0
+    ],
+    [
+     "11:53",
+     164401.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.7768
+     5.7793
     ],
     [
-     "11:38",
-     5.7781
+     "11:40",
+     5.7818
+    ],
+    [
+     "11:45",
+     5.7743
+    ],
+    [
+     "11:50",
+     5.7759
+    ],
+    [
+     "11:55",
+     5.7668
+    ],
+    [
+     "12:00",
+     5.7688
+    ],
+    [
+     "12:05",
+     5.7658
+    ],
+    [
+     "12:08",
+     5.7683
     ]
    ]
   },
@@ -467,7 +515,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.35,
     "dolar30": 0.08
    },
    {
@@ -480,8 +528,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.07
+    "ibov30": 0.22,
+    "dolar30": 0.11
    },
    {
     "hora": "11:14",
@@ -495,6 +543,45 @@
     "tickers": [
      "VALE3"
     ],
+    "ibov30": 0.19,
+    "dolar30": 0.18
+   },
+   {
+    "hora": "11:26",
+    "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.05,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "11:38",
+    "titulo": "Wall Street prevê alta de 20% para ações dos EUA em 2027",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-alta-de-20-para-acoes-dos-eua-em-2027.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.23
+   },
+   {
+    "hora": "11:50",
+    "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -976,14 +1063,42 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+   "publicado": "2026-12-14T11:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street prevê alta de 20% para ações dos EUA em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-alta-de-20-para-acoes-dos-eua-em-2027.shtml",
+   "publicado": "2026-12-14T11:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
+   "publicado": "2026-12-14T11:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUmJUc29lTFpsZXZrUTl6bmNwZ3doRVRLWDlhME03cmFwbXhJRUp1MW5MdmNxaEhQNkUxWGF2SkFzbFAtOHMyMHAwVWNOMFFBOXZHZDNIZEJaN2J3N3pON1hLcG11M05XTUc2cXpMTElpVEZ3R21EYUFSUHlYRHNKNFEzYjZfMUc0ZlZKSTIxQUprQ1JGWXRPUDROOVJ3eVVWeFJ3bHo3eVBuazRBMnN6eF9Eak43MWo2MUQ1S0QxU1pIcmJUY3c3Skhjaw?oc=5",
-   "titulo": "Ata do Copom e nova rodada de decisões de juros pelo mundo movimentam a semana; confira a agenda",
-   "em": "2026-12-13T14:50:30+00:00"
-  },
   {
    "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
    "titulo": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
@@ -1020,7 +1135,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T11:38-03:00",
+ "atualizado_em": "2026-12-14T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1035,6 +1150,39 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml",
+   "publicado": "2026-12-14T11:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street prevê alta de 20% para ações dos EUA em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-alta-de-20-para-acoes-dos-eua-em-2027.shtml",
+   "publicado": "2026-12-14T11:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Orçamento 2027: Congresso calcula ganho de R$ 15 bilhões em receitas com projeto de ajuste fiscal",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+   "publicado": "2026-12-14T11:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa recua abaixo de 164 mil pontos com pressão de Vale",
    "fonte": "InfoMoney",
@@ -1150,19 +1298,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa cai com pressão de VALE3 e preocupações com inflação",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQazdPWVJEMEdaMWRrVkJQSTJheHVVYjJvbldPRnBfN0dqVE0wcVlBQ1NQbERWU3E0NXhvT1hnam1fc0hSZG9iOTd2QlMwN0VMMjRxQTdRaldkQnA2bExtNjRxemNjeEI2blRhZldvdmY0R1A0RzVRUVJTem1jSmRqZVhobV9aS3MySmY1SU8waw?oc=5",
-   "publicado": "2026-12-14T10:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
    "titulo": "Dólar sobe com avanço da moeda americana no exterior; Bolsa cai",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-acompanhando-avanco-da-moeda-americana-no-exterior.shtml",
@@ -1170,18 +1305,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros iniciam sessão em alta com risco fiscal e dólar mais forte no radar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMUlPQlo0VUlOS0tFc3p5cHcwS1ZhMUtLaS1UQ1E0RXVZOGtNWXJWUXd2cmZjdkF2OWlkUmZfMUlhMENnZXJScENrc1Y2eEY4eEFuZDJ4UVFibV9SU2swRUlBTWpaN0lMY1FvbmtxaTVxaEd0Nkl1ZnpnOXRJUXdxMmdrYmtpaHV4MVQzQ0VIcWRLdmo1OTd1OEhkN1hENUhIWGY0WWJmZTVYeVF6eGtQMzBuV3NMcUdLeTNIazFZaTcweG9Rb3k5MmNWSWFKMEpMUi15YnR30gHkAUFVX3lxTE9xOFd5NzkwOVZ0c1BHQUpLX0x0OGN6UDJSSFAzbXRfUEFhQWRfUU5WU3EwVGdxd0E0Tk1Ld0lXSC1hOF9BZ2J3UUt6ckI2R2t4eUpQWGNZTGVmNElLQ0hpQmdLZVB6MWpuc2MyOTJ5MTgzVHRlZ3YxTVJmY01IMG1ONHI4blNSX0NtdzdWcFNqbDJ4SHpzTEpOVXFfSTJ6WHlRX0hFbkNhMDhhWjRzQmgtME1TcWtPMlE0WHE2M2Y4NERrXzlmX191c3ZXVmVMZnNvNHljcGpERndmVk1TV2VlczZMMQ?oc=5",
-   "publicado": "2026-12-14T09:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1207,30 +1330,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Economistas aumentam previsão da inflação no ano e reduzem a do PIB em 2027",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-aumentam-previsao-da-inflacao-no-ano-e-reduzem-a-do-pib-em-2027.shtml",
-   "publicado": "2026-12-14T08:51-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Yduqs (YDUQ3) anuncia R$ 190 milhões em dividendos; veja quando o dinheiro cai na conta",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPamdCdElqS2xjSk9qMkxaOXk3cDdEaFJfN0JrSTh0M0JtdVB0dlUzYmpXNk41SlBxWnZ0cWFFWHV4SVRsb3AxLXl4ZnpvV09nTVRaQ1lCaG9ocUl3RTJENnJKZ3U1cTZjMUpCcHhIaWpEMkJ1STVMeUUyeFEtWFIyb0liSkUzRFVzUXhaMVF2X3V4UmI1UVp5NVdBVmhsbDNnVGZMaS0tU3AyWHV1V2tYczVlSlgwWmgwUG1z?oc=5",
-   "publicado": "2026-12-14T08:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "YDUQ3"
-   ]
   }
  ]
 }
