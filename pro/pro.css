@@ -920,3 +920,192 @@ html[data-tema="claro"] .statusbar .relogios { color: var(--muted); } html[data-
 .rk-pts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
 .rk-pts > div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .rk-pts b { font-size: 18px; }
+
+/* =====================================================================================
+   LECTNEX PRO · COMMAND WORKSPACE — Design System PRO v2.0
+   Direção criativa: ChatGPT (delegada pelo Antenor, 13/12/2026) · implementação: Claude.
+   Daylight PRO = tema "claro" (padrão) · Midnight PRO = tema "ouro" (as chaves antigas continuam para não perder a preferência salva).
+   Sidebar e topbar ficam em azul-marinho #07111F nos dois temas.
+   ===================================================================================== */
+@font-face { font-family: 'Sora'; src: url(/assets/fonts/sora-latin-wght-normal.woff2) format('woff2-variations'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2-variations'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(/assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations'); font-weight: 100 800; font-display: swap; }
+
+html[data-tema="claro"] {
+    --pro-bg: #F3F6FA; --pro-card: #FFFFFF; --pro-alt: #EAF0F7; --pro-hover: #E2EAF3; --pro-border: #DCE4EE; --pro-border-strong: #8A9CB1; --pro-border-input: #7C8EA4;
+    --pro-text: #14243A; --pro-text-2: #53657D; --pro-text-3: #5D6E84;
+    --pro-primary: #087F79; --pro-primary-hover: #066D68; --pro-primary-press: #055C58; --pro-primary-soft: #DDF3F0;
+    --pro-pos: #087A4C; --pro-pos-soft: #DFF4E9; --pro-neg: #BE3451; --pro-neg-soft: #FCE8ED; --pro-warn: #A65A0A; --pro-warn-soft: #FFF0D9;
+    --pro-info: #087D9E; --pro-info-soft: #E1F2F8; --pro-dis: #A2AEBC; --pro-dis-bg: #E7ECF2;
+    --pro-shadow-sm: 0 1px 3px #14243A0D; --pro-shadow-md: 0 4px 16px #14243A14; --pro-shadow-lg: 0 12px 32px #14243A26; --pro-shadow-xl: 0 20px 64px #14243A33;
+    --pro-ch-capital: #087F79; --pro-ch-bench: #245FC5; --pro-ch-infl: #7255BD; --pro-ch-aporte: #65768C; --pro-ch-grid: #DCE4EE;
+    color-scheme: light;
+}
+html[data-tema="ouro"] {
+    --pro-bg: #07111F; --pro-card: #0D1B2E; --pro-alt: #11243A; --pro-hover: #162C44; --pro-border: #19324D; --pro-border-strong: #2C4B65; --pro-border-input: #536780;
+    --pro-text: #EAF2FF; --pro-text-2: #95A9C6; --pro-text-3: #8196B1;
+    --pro-primary: #19D3C5; --pro-primary-hover: #42E2D5; --pro-primary-press: #12B8AC; --pro-primary-soft: #102F38;
+    --pro-pos: #31D17C; --pro-pos-soft: #10352D; --pro-neg: #FF6B81; --pro-neg-soft: #3B2334; --pro-warn: #FFB14A; --pro-warn-soft: #362B25;
+    --pro-info: #6FE6FF; --pro-info-soft: #102E42; --pro-dis: #536780; --pro-dis-bg: #142235;
+    --pro-shadow-sm: 0 1px 3px #00000026; --pro-shadow-md: 0 4px 16px #00000038; --pro-shadow-lg: 0 12px 32px #00000059; --pro-shadow-xl: 0 20px 64px #00000080;
+    --pro-ch-capital: #19D3C5; --pro-ch-bench: #78A8FF; --pro-ch-infl: #A99BFF; --pro-ch-aporte: #95A9C6; --pro-ch-grid: #19324D;
+    color-scheme: dark;
+}
+html[data-tema] {
+    --pro-nav-bg: #07111F; --pro-nav-hover: #162C44; --pro-nav-sel: #10373D; --pro-nav-accent: #19D3C5; --pro-nav-text: #EAF2FF; --pro-nav-text-2: #95A9C6;
+    /* as variáveis antigas do PRO passam a apontar para a nova paleta: todos os módulos herdam sem reescrever cada um */
+    --bg: var(--pro-bg); --bg2: var(--pro-card); --panel: var(--pro-card); --surface: var(--pro-alt); --sidebg: var(--pro-nav-bg);
+    --line: var(--pro-border); --line2: var(--pro-border-strong); --text: var(--pro-text); --muted: var(--pro-text-2); --faint: var(--pro-text-3);
+    --gold: var(--pro-primary); --gold2: var(--pro-primary-hover); --gold-d: var(--pro-primary-press); --gold-bg: var(--pro-primary-soft);
+    --pos: var(--pro-pos); --neg: var(--pro-neg); --warn: var(--pro-warn); --laranja: var(--pro-warn);
+    --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --disp: Sora, Inter, sans-serif; --display: Sora, Inter, sans-serif; --side: 216px;
+}
+html[data-tema] .app.recolhido { --side: 64px; }
+html[data-tema] body { background: var(--pro-bg); color: var(--pro-text); font: 400 14px/21px var(--sans); font-feature-settings: "tnum" 1, "cv11" 1; transition: background-color 160ms ease, color 160ms ease; }
+html[data-tema] .num, html[data-tema] .mono, html[data-tema] td.num { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+html[data-tema] a { color: var(--pro-primary); }
+
+/* ---- topbar 64 px, marinho nos dois temas ---- */
+html[data-tema] .app { grid-template-rows: 64px 1fr; }
+html[data-tema] .topbar { height: 64px; background: var(--pro-nav-bg) !important; border-bottom: 1px solid #19324D; color: var(--pro-nav-text); backdrop-filter: none; }
+html[data-tema] .topbar .brand b, html[data-tema] .topbar .crumb-t b { color: var(--pro-nav-text); }
+html[data-tema] .brand { font-family: var(--display); font-weight: 700; letter-spacing: .01em; }
+html[data-tema] .brand em { color: var(--pro-nav-accent) !important; font-weight: 600; }
+html[data-tema] .brand-bars i { background: var(--pro-nav-accent) !important; border-radius: 2px; box-shadow: none; }
+html[data-tema] .topbar .crumb { border-left-color: #19324D !important; }
+html[data-tema] .topbar .crumb-s, html[data-tema] .topbar .crumb-s a, html[data-tema] .pregao, html[data-tema] .topbar .relogios { color: var(--pro-nav-text-2) !important; }
+html[data-tema] .search { height: 40px; min-width: 200px; max-width: 440px; border-radius: 8px; background: #0D1B2E !important; border: 1px solid #2C4B65 !important; color: var(--pro-nav-text-2) !important; transition: border-color 160ms ease; }
+html[data-tema] .search:hover { border-color: var(--pro-nav-accent) !important; }
+html[data-tema] .icon-btn { width: 40px; height: 40px; border-radius: 8px; color: #C7D4E6 !important; transition: background-color 160ms ease; }
+html[data-tema] .topbar .icon-btn:hover { background: var(--pro-nav-hover); color: #fff !important; }
+html[data-tema] .avatar { width: 32px; height: 32px; border: 1.5px solid var(--pro-nav-accent) !important; color: var(--pro-nav-accent) !important; background: rgba(25, 211, 197, .12) !important; font-weight: 600; }
+html[data-tema] .estrela { color: var(--pro-nav-text-2); }
+
+/* ---- sidebar 216/64 px, marinho, itens de 44 px ---- */
+html[data-tema] .side { background: var(--pro-nav-bg) !important; border-right: 1px solid #19324D !important; padding: 12px 10px 14px; }
+html[data-tema] .side .sec { color: #6F84A0; font: 600 11px/16px var(--sans); letter-spacing: .08em; }
+html[data-tema] .side .cat { min-height: 44px; padding: 0 12px; border-radius: 8px; font: 500 13px/20px var(--sans); color: var(--pro-nav-text-2) !important; transition: background-color 160ms ease, color 160ms ease; }
+html[data-tema] .side .cat svg { width: 20px; height: 20px; color: inherit !important; }
+html[data-tema] .side .cat:hover, html[data-tema] .side .item:hover { background: var(--pro-nav-hover) !important; color: var(--pro-nav-text) !important; }
+html[data-tema] .side .cat.ativo, html[data-tema] .side .cat-w.atual > .cat { color: var(--pro-nav-text) !important; }
+html[data-tema] .side .cat.ativo, html[data-tema] .side .cat-w.atual:not(.aberto) > .cat, html[data-tema] .app.recolhido .side .cat-w.atual > .cat { background: var(--pro-nav-sel) !important; }
+html[data-tema] .side .cat.ativo svg, html[data-tema] .side .cat-w.atual > .cat svg { color: var(--pro-nav-accent) !important; }
+html[data-tema] .side .cat.ativo::before, html[data-tema] .side .cat-w.atual:not(.aberto) > .cat::before, html[data-tema] .side .item.ativo::before { background: var(--pro-nav-accent) !important; box-shadow: none !important; width: 3px; }
+html[data-tema] .side .item { min-height: 36px; color: var(--pro-nav-text-2) !important; font-size: 13px; border-radius: 8px; }
+html[data-tema] .side .item.ativo { color: var(--pro-nav-text) !important; background: var(--pro-nav-sel) !important; font-weight: 600; }
+html[data-tema] .side .rapidos .item svg { color: var(--pro-nav-accent) !important; }
+html[data-tema] .side .recolher { color: var(--pro-nav-text-2) !important; border-top-color: #19324D !important; }
+html[data-tema] .side .tag, html[data-tema] .side .item .tag { background: rgba(25, 211, 197, .14); color: var(--pro-nav-accent); border: 0; border-radius: 6px; }
+html[data-tema] .side-tip { background: var(--pro-nav-bg); color: var(--pro-nav-text); border-color: #2C4B65; border-radius: 8px; }
+
+/* ---- área de trabalho: padding 24, gap 16, cards 12 px ---- */
+html[data-tema] .main { padding: 24px; }
+html[data-tema] .page-h { margin-bottom: 16px; gap: 12px; }
+html[data-tema] .page-h h1 { font: 600 28px/36px var(--display); letter-spacing: -0.03em; color: var(--pro-text); }
+html[data-tema] .page-h h1 em, html[data-tema] .page-h .dot { color: var(--pro-primary); }
+html[data-tema] .panel, html[data-tema] .kpi.panel, html[data-tema] .gate-card { background: var(--pro-card); border: 1px solid var(--pro-border); border-radius: 12px !important; padding: 20px; box-shadow: var(--pro-shadow-sm); }
+html[data-tema] .panel h2 { font: 600 16px/24px var(--sans); letter-spacing: -0.01em; color: var(--pro-text); }
+html[data-tema] .panel h2 .src { font: 500 11px/16px var(--sans); color: var(--pro-text-3); letter-spacing: 0; }
+html[data-tema] .kpi { border-radius: 12px !important; }
+html[data-tema] .kpi .lbl { font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pro-text-2); }
+html[data-tema] .kpi .val { font: 600 24px/32px var(--sans) !important; letter-spacing: -0.025em !important; color: var(--pro-text); font-variant-numeric: tabular-nums; }
+html[data-tema] .kpi .sub { font-size: 12px; line-height: 18px; color: var(--pro-text-2); }
+html[data-tema] .kpi .ico { color: var(--pro-primary); }
+html[data-tema] .pos, html[data-tema] .up { color: var(--pro-pos); } html[data-tema] .neg, html[data-tema] .down { color: var(--pro-neg); }
+
+/* ---- navegação contextual (abas): 44 px, indicador inferior ---- */
+html[data-tema] .abas-cart { gap: 4px; margin: -8px 0 16px; border-bottom: 1px solid var(--pro-border); }
+html[data-tema] .abas-cart a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; font: 500 13px/20px var(--sans); color: var(--pro-text-2); border-bottom: 2px solid transparent; transition: color 160ms ease, border-color 160ms ease; }
+html[data-tema] .abas-cart a:hover { color: var(--pro-text); text-decoration: none; }
+html[data-tema] .abas-cart a.on { color: var(--pro-primary); border-bottom-color: var(--pro-primary); font-weight: 600; }
+html[data-tema] .abas-cart a.on svg { color: var(--pro-primary); }
+
+/* ---- botões 40 px / raio 8, inputs 40 px / raio 8, chips 24 px / raio 6 ---- */
+html[data-tema] .btn { min-height: 40px; padding: 0 16px; border-radius: 8px !important; font: 600 14px/20px var(--sans); background: var(--pro-card); color: var(--pro-text); border: 1px solid var(--pro-border-input); transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+html[data-tema] .btn:hover { background: var(--pro-hover); }
+html[data-tema] .btn:active { background: var(--pro-alt); transition-duration: 100ms; }
+html[data-tema] .btn-gold, html[data-tema] .btn.primary, html[data-tema] .btn-primary { background: var(--pro-primary) !important; color: #fff !important; border-color: transparent !important; }
+html[data-tema="ouro"] .btn-gold, html[data-tema="ouro"] .btn.primary, html[data-tema="ouro"] .btn-primary { color: #07111F !important; }
+html[data-tema] .btn-gold:hover, html[data-tema] .btn.primary:hover { background: var(--pro-primary-hover) !important; }
+html[data-tema] input:not([type=checkbox]):not([type=radio]):not([type=range]), html[data-tema] select, html[data-tema] textarea { min-height: 40px; border-radius: 8px !important; background: var(--pro-card); color: var(--pro-text); border: 1px solid var(--pro-border-input); font: 500 14px/20px var(--sans); }
+html[data-tema] input:focus, html[data-tema] select:focus, html[data-tema] textarea:focus { outline: 2px solid var(--pro-primary); outline-offset: 2px; border-color: var(--pro-primary); }
+html[data-tema] :focus-visible { outline: 2px solid var(--pro-primary); outline-offset: 2px; }
+html[data-tema] .seg { border-radius: 8px !important; background: var(--pro-alt); border: 1px solid var(--pro-border); padding: 2px; }
+html[data-tema] .seg button { border-radius: 6px !important; min-height: 32px; color: var(--pro-text-2); font-weight: 500; }
+html[data-tema] .seg button.on { background: var(--pro-card); color: var(--pro-primary); font-weight: 600; box-shadow: var(--pro-shadow-sm); }
+html[data-tema] .pill, html[data-tema] .tag { min-height: 24px; border-radius: 6px; font: 600 11px/16px var(--sans); }
+
+/* ---- tabelas: cabeçalho 36, linhas 44 (48 no celular) ---- */
+html[data-tema] table th { height: 36px; font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pro-text-2); background: var(--pro-alt); border-bottom: 1px solid var(--pro-border); }
+html[data-tema] table td { height: 44px; border-bottom: 1px solid var(--pro-border); }
+html[data-tema] table tbody tr { transition: background-color 160ms ease; }
+html[data-tema] table tbody tr:hover { background: var(--pro-hover); }
+
+/* ---- busca (command palette), menus, modais ---- */
+html[data-tema] .search-box { max-width: 640px; border-radius: 16px !important; background: var(--pro-card); border: 1px solid var(--pro-border); box-shadow: var(--pro-shadow-xl); }
+html[data-tema] .search-box input { min-height: 56px; font-size: 16px; border-radius: 16px 16px 0 0 !important; }
+html[data-tema] .user-menu { border-radius: 12px !important; background: var(--pro-card); border: 1px solid var(--pro-border); box-shadow: var(--pro-shadow-lg); }
+html[data-tema] .note { border-radius: 8px !important; }
+
+/* ---- barra de status 28 px ---- */
+html[data-tema] .statusbar { height: 28px; background: var(--pro-card); border-top: 1px solid var(--pro-border); color: var(--pro-text-2); font: 500 12px/18px var(--sans); }
+html[data-tema] .statusbar .relogios { font-family: var(--mono); letter-spacing: -0.02em; }
+html[data-tema] .statusbar .contratos { border: 0; padding: 0; color: var(--pro-text); }
+html[data-tema] .statusbar .contratos span { color: var(--pro-primary); }
+
+/* ---- celular: header 56, menu inferior 64 + área segura, margens 16, gap 12 ---- */
+@media (max-width: 1023px) {
+    html[data-tema] .app { grid-template-rows: 56px 1fr; }
+    html[data-tema] .topbar { height: 56px; }
+    html[data-tema] .main { padding: 16px 16px calc(80px + env(safe-area-inset-bottom, 0px)); }
+    html[data-tema] .panel { padding: 16px; }
+    html[data-tema] .page-h h1 { font-size: 24px; line-height: 32px; }
+    html[data-tema] .kpi .val { font-size: 22px !important; line-height: 28px !important; }
+    html[data-tema] input:not([type=checkbox]):not([type=radio]):not([type=range]), html[data-tema] select, html[data-tema] textarea { min-height: 44px; font-size: 16px; line-height: 24px; }
+    html[data-tema] .btn { min-height: 44px; }
+    html[data-tema] table td { height: 48px; }
+}
+html[data-tema] .tabbar { background: var(--pro-card) !important; border-top: 1px solid var(--pro-border) !important; min-height: calc(64px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 16px rgba(20, 36, 58, .06); }
+html[data-tema] .tabbar button { color: var(--pro-text-2) !important; font: 500 11px/16px var(--sans); position: relative; }
+html[data-tema] .tabbar button svg { width: 24px; height: 24px; }
+html[data-tema] .tabbar button.on, html[data-tema] .tabbar button[aria-current] { color: var(--pro-primary) !important; font-weight: 600; }
+html[data-tema] .tabbar button.on::before, html[data-tema] .tabbar button[aria-current]::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--pro-primary); }
+html[data-tema] .ia-fab { width: 48px; height: 48px; border-radius: 14px; background: var(--pro-primary); color: #fff; box-shadow: var(--pro-shadow-lg); }
+
+/* ---- movimento: nada pisca, nada comemora; respeita reduzir movimento ---- */
+@media (prefers-reduced-motion: reduce) { html[data-tema] *, html[data-tema] *::before, html[data-tema] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* ---- v2.0: menu lateral também no tema claro (≥ 901 px); seções só no menu, módulos na navegação contextual ---- */
+@media (min-width: 901px) {
+  html[data-tema] .app { grid-template-columns: var(--side) minmax(0, 1fr) !important; }
+  html[data-tema] .app > .side { display: flex !important; grid-column: 1; }
+  html[data-tema] .app > .main { grid-column: 2 !important; max-width: none !important; margin: 0 !important; }
+  html[data-tema] #menu-btn { display: inline-flex !important; color: var(--pro-nav-text-2) !important; }
+  html[data-tema] .brand { width: calc(var(--side) - 66px) !important; min-width: max-content; }
+  html[data-tema] .nav-sec { display: none !important; }
+  html[data-tema] .abas-cart { position: sticky; top: 64px; z-index: 15; margin: -24px -24px 24px; padding: 0 20px; background: var(--pro-card); box-shadow: none; clip-path: none; }
+  html[data-tema] .statusbar { padding-left: calc(var(--side) + 16px); }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  html[data-tema] .app { --side: 64px; }
+  html[data-tema] .side .cat { justify-content: center; padding: 0; }
+  html[data-tema] .side .cat span, html[data-tema] .side .recolher { display: none; }
+  html[data-tema] .brand b, html[data-tema] .brand em { display: none; }
+}
+html[data-tema] .side .cat.solo { margin-bottom: 2px; }
+html[data-tema] .side .side-fim { margin-top: auto; }
+html[data-tema] .side .cat.ativo::before { left: -10px !important; top: 8px; bottom: 8px; border-radius: 0 3px 3px 0; content: ""; position: absolute; }
+/* Inter para interface e valores; JetBrains Mono só em dados técnicos (relógios, contratos, sinal do indicador) */
+html[data-tema] { --mono: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --pro-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+html[data-tema] #main, html[data-tema] #main * { font-variant-numeric: tabular-nums; }
+html[data-tema] .statusbar .relogios, html[data-tema] .statusbar .contratos, html[data-tema] .lx-faixa, html[data-tema] .lx-faixa * { font-family: var(--pro-mono) !important; letter-spacing: -0.02em; }
+html[data-tema] .side { height: calc(100vh - 64px - 28px) !important; }
+@media (max-width: 900px) { html[data-tema] .side { height: auto !important; } }
+/* celular: o botão do assistente fica acima do botão de lançar operação, sem se sobrepor */
+@media (max-width: 860px) {
+  html[data-tema] .ia-fab { width: 48px; height: 48px; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  html[data-tema] body:has(.d-fab) .ia-fab { bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+  html[data-tema] .d-fab { background: var(--pro-primary) !important; color: #fff !important; box-shadow: var(--pro-shadow-lg); }
+}
+html[data-tema="ouro"] .ia-fab, html[data-tema="ouro"] .d-fab { color: #07111F !important; }

@@ -147,5 +147,5 @@
         return fetchReal(u, o);
     };
     // faixa fixa avisando que é demonstração
-    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; document.body.appendChild(d); });
+    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'demo-faixa'; d.textContent = 'PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)'; document.body.appendChild(d); document.documentElement.classList.add('com-demo'); });
 })();

@@ -9,6 +9,7 @@ mkdir -p "$D/img"; cp pro/img/* "$D/img/" 2>/dev/null || true
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"
+mkdir -p "$D/assets/fonts"; cp assets/fonts/*.woff2 "$D/assets/fonts/"
 rm -f "$D/sw.js" "$D/pwa.js"   # a prévia não instala app nem service worker
 printf "window.LX_PRO_CONFIG={supabaseUrl:'https://demo.invalid',supabaseKey:'demo'};\n" > "$D/config.js"
 sed -i "s#\.\./data/#data/#g" "$D"/*.js
@@ -24,7 +25,7 @@ s=s.replace('<script src="vendor/supabase.js?v=2.45.4"></script>','<script src="
 s=re.sub(r'\s*<script src="pwa\.js[^"]*"></script>','',s)
 s=re.sub(r'\s*<link rel="manifest"[^>]*>','',s)
 s=s.replace('<title>Lectnex PRO · Private Terminal</title>','<title>Lectnex PRO Prévia</title>')
-s=s.replace('</head>','    <style>.demo-faixa{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:90;background:#D4AF37;color:#15110a;font:700 10px Inter,sans-serif;letter-spacing:.08em;padding:3px 10px;border-radius:6px;opacity:.92;pointer-events:none;white-space:nowrap}@media (max-width:860px){.demo-faixa{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}}</style>\n</head>')
+s=s.replace('</head>','    <style>.demo-faixa{position:fixed;left:50%;transform:translateX(-50%);bottom:5px;z-index:26;background:#FDE68A;color:#713F12;font:600 11px/16px Inter,sans-serif;letter-spacing:.06em;padding:2px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}@media (max-width:860px){.demo-faixa{transform:none;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:30;border-radius:0;text-align:center;padding:4px}html.com-demo .main{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px)) !important}html.com-demo .ia-fab{bottom:calc(100px + env(safe-area-inset-bottom,0px)) !important}html.com-demo body:has(.d-fab) .ia-fab{bottom:calc(164px + env(safe-area-inset-bottom,0px)) !important}html.com-demo .d-fab{bottom:calc(100px + env(safe-area-inset-bottom,0px)) !important}}</style>\n</head>')
 # a prévia publicada como artifact recebe o esqueleto da página pronto: sem doctype/html/head/body próprios
 s=re.sub(r'<!DOCTYPE html>\s*|</?html[^>]*>\s*|</?head>\s*|</?body>\s*','',s)
 open(p,'w').write(s)
