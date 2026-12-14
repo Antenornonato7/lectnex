@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T17:06-03:00",
+  "atualizado_em": "2026-12-14T17:08-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     163595.0
+     163601.0
     ]
    ]
   },
@@ -732,7 +732,11 @@
     ],
     [
      "17:05",
-     5.7736
+     5.7738
+    ],
+    [
+     "17:08",
+     5.7738
     ]
    ]
   },
@@ -1977,7 +1981,7 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T17:06-03:00",
+ "atualizado_em": "2026-12-14T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1985,10 +1989,34 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro fecha em queda de 1,45% com dólar forte perspectiva de alta dos juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSlpTTVFHRTlSazhzQXJCTW5nbGZrbUtMWUNkbEtjdHNpYjhpOVZFbm5Oa3FQUGc5Z3VhSTNNTjZUR3BTX3o0VVBKR05xalRoVFBRRWpjVkJmb0lVeUwydDF5cXVHR2lVRTlOWGZsV1RPNzd6RHh0dGFNaHhwajJhSDBBS3VMRHZPb2w2VExPZEdibmExQXlCNktTcC02TzNBSmNqS1pGNTc0bkJobVpSU2dqVEE4bU0?oc=5",
+   "publicado": "2026-12-14T16:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
+   "publicado": "2026-12-14T16:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Frente de Consumidores cobra de Lula redução da tarifa de Itaipu, que influencia a conta de luz",
    "fonte": "Folha",
@@ -2001,6 +2029,19 @@
    "tickers": []
   },
   {
+   "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHB3M0VSTC1DamtaaWpGV0NodFh2VDNVSHZqUG1HWElodGVIOFNrWlRDMEdfUEQ2VFlfc3FlaDRlNjc3b3hGVk1qb3pYcG80MmEweDNrYTI0VlNmc0pOTThnZUp0VmRhZTVqUmxKZGxfdHFGLVdWQkFrQ2ozUTBabmk5Nk85NWhqMGNKM2l0WTBzUmYyaFF5Wlo3THQtVG9vNkxiYy04SzQ0amlSY19iX1c5aw?oc=5",
+   "publicado": "2026-12-14T16:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
    "titulo": "Imposição de tarifas equivale a usar comércio como arma, diz Lula no G20",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWJLVFdkWVRXMGVuMk5uazg0dk9VbWZnRlI5cWJrUk1JdzhrY0NYV0lpb2NQaVoxME5Xb3A1N3dFQWZESUdNeUNudmdTbldfOW9KTzFfYUpyTml0WXJseUNRRy1jdVJvNXNQaXF0M2hoeVh0SXhpLWF0dEQ0YTVHLUZjNmlwOXBhU01pcUdUcV8yMm5JNmFCQ01vN2M5cHY4T0dfdWF2TDdYeGZ0Q2RmUUVheWFUWEt1YTJtM3NhVG4tSV84YW1UcXdn?oc=5",
@@ -2009,6 +2050,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Empresários veem inflação mais alta, dólar a R$ 5,50 e crescimento menor da economia em 2027",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEFnUTdwckh3dkZETi12U21EaERzZlV0blllang0T1pIX1Vqcl96N2FxWHV0ZHp1MUxkQl9FaFU0Zk04Qlg1czRpZWFlbWI5M3AyVWxSUlk2eHpWOUs0bmx1bFRKRHQyTTZVU3ctamlYZHY1ZkFHWW1CNGYtNGZ1WEplakRLLUxMOHlkVWdESmNOTVdRd0dXM3FPdE5MMTNseEZoejctdk5CaVpIWFBfdWRmSTJfeE5l?oc=5",
+   "publicado": "2026-12-14T15:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
