@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-14",
-  "atualizado_em": "2026-12-14T12:25-03:00",
+  "atualizado_em": "2026-12-14T12:28-03:00",
   "ibov": {
    "anterior": 165174.38,
    "pontos": [
@@ -111,7 +111,11 @@
     ],
     [
      "12:10",
-     164433.0
+     164392.0
+    ],
+    [
+     "12:13",
+     164444.0
     ]
    ]
   },
@@ -284,7 +288,11 @@
     ],
     [
      "12:25",
-     5.7706
+     5.7698
+    ],
+    [
+     "12:28",
+     5.7703
     ]
    ]
   },
@@ -1183,12 +1191,13 @@
    "em": "2026-12-14T13:16:00+00:00"
   }
  ],
- "atualizado_em": "2026-12-14T12:25-03:00",
+ "atualizado_em": "2026-12-14T12:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1254,6 +1263,17 @@
    ]
   },
   {
+   "titulo": "Empresários veem inflação maior e pioram previsões para PIB, aponta BC",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdWNQRnB3aDZ3bmxHUUZPZldzWGl4LXY3a1NrWk1KVFRMZ2szMGs1UFpjM2NjOU1hWi1NSFBScURyQUhmMXBORjR4N2liR0pKRkQ0cF9lems0M2p0NWVVWDBzMmpjS2UxdENsT1RVd0dtUExJdk9IRHpXWmJhM2NrakdZSzRXYUxQeHl1VFhDTm5LUUViRm5kTUNFQi1uSVhNdmE2YXFnc1llV1ZnWFpJQlk5aUtqUGlEVG8xZ2NYRXhRamwwdzFV?oc=5",
+   "publicado": "2026-12-14T11:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai na contramão do exterior com tombo de Vale; dólar sobe",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DVGxqOUJJNkRabFpuRDdYTFJURHczWXFaV0NhcmtzaXNmd05kelNQakxJYmNmbWdxNklZYldWenpzbWxmckVqOHhOLXNWLU5LRjhEb3NYelZ2ZXl0LTVCR2Z1a042aXJtcDJv?oc=5",
@@ -1282,6 +1302,18 @@
    ]
   },
   {
+   "titulo": "Ibovespa começa a semana sob pressão e fica perto de perder os 164 mil pontos; dólar sobe a R$ 5,76",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
+   "publicado": "2026-12-14T10:31-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Fed's Warsh may not be able to avoid the Cook case much longer",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
@@ -1302,18 +1334,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa começa a semana sob pressão após cair 3%; dólar sobe a R$ 5,76",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnA2NHYwQ1kydmtzc3Z1d081Wkt0UldyVjZoSXRQOVpSb2FTWnU1YzByTTRiaGZHY2FCcG1yOWNLRU9UamFCLTVRSW5TQ0xwQ1NoSEtRQWJQV3NteFRDNXkxR20yYU8wSHFfNk1BeVRnclo2ZS1ESFZQdjV4bmdlcDBMTXY4dGJyd0tRSWkzOGpVSXhIYlF2bnM0UGd4Z3IzZ3ZqWXFRYnk3OGEtRm55cHpUSy1oOWNLeWZyTkdnaE5aREtkbnFnQkFocV9CSmRTa2I2NXRGa3HSAd4BQVVfeXFMTUNWTUVKZHhsSjI2Z1RodjNJMzNyUTVVVG9NRlA4VWpLeXNWSXRMWV9FRkNNWi1VMzRQRG96QWVSRjg4cVN0dmJtdU9pelNRN2dob2t2dkZqbnBoLTFQcUdVYVBfQ3ZySUNYQWgyX1llbkhSWjhDU1JWbnducnlweGtfaXgwMjVLQ1pGNUJjVVhIT2NlM1VSbEF1akZTUDdWVXNnSVRtb2pELUk0WFlYOFVvT3Fzc09DbUxiSzZuSXFVX3FnNkJ2b1FzVUprMVYxOFBBTEN2bEcyd3prSXFR?oc=5",
-   "publicado": "2026-12-14T09:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
