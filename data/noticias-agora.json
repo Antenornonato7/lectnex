@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T15:08-03:00",
+  "atualizado_em": "2026-12-15T15:38-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -239,11 +239,35 @@
     ],
     [
      "14:50",
-     163373.0
+     163415.0
     ],
     [
-     "14:53",
-     163385.0
+     "14:55",
+     163449.0
+    ],
+    [
+     "15:00",
+     163491.0
+    ],
+    [
+     "15:05",
+     163620.0
+    ],
+    [
+     "15:10",
+     163429.0
+    ],
+    [
+     "15:15",
+     163277.0
+    ],
+    [
+     "15:20",
+     163252.0
+    ],
+    [
+     "15:23",
+     163271.0
     ]
    ]
   },
@@ -544,11 +568,35 @@
     ],
     [
      "15:05",
-     5.7746
+     5.7772
     ],
     [
-     "15:08",
-     5.7759
+     "15:10",
+     5.7811
+    ],
+    [
+     "15:15",
+     5.7849
+    ],
+    [
+     "15:20",
+     5.7836
+    ],
+    [
+     "15:25",
+     5.7861
+    ],
+    [
+     "15:30",
+     5.7859
+    ],
+    [
+     "15:35",
+     5.7852
+    ],
+    [
+     "15:38",
+     5.7823
     ]
    ]
   },
@@ -901,6 +949,51 @@
     "tickers": [],
     "ibov30": -0.12,
     "dolar30": 0.07
+   },
+   {
+    "hora": "15:15",
+    "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:19",
+    "titulo": "Empresas da B3 perdem R$ 179 bilhões em valor de mercado em 2026, montante superior ao do Bradesco",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZkN4bndWQVhhSjJ4UjFiUTkteU1Rei12RGdZOUU2aGV0LWVLd3pCM0dnTWU4QmtMeUs3X2lKdHhSR3pOZG42aG9HSkoxTVdoZVc4M19hZHFETmstTkJNcVZSRG1uMFZWTFptUGlMSnJJU2ZfeE9EWGFjbUVWdmpKTTZaVzBkNmxQNDFfVUkzbmozM3A1UjB0YWpZRUpBWGlDTEVpTkdDSV83cjVCaUx3eUExQ01KNjd4dnZOaEpCVVBsN3Zsajk0eEJXWU52WENKX2UwOEFkRjYwU0Zqc29n0gHkAUFVX3lxTFBuaDdmNy1YRWlnV1lRRFhfcEdQbWszWDBBZTJYWWZKWGgwR0ItSG5sNVZoSldwQmZhXzZ6bExWMFpwYWR6YzYzQXJKNm1UUW8xSnluR3lZU2k1TS1BVk9tQVBzOTgwOFY5em14c3Y4dEE1NXBKLWRPdVFsZE03QjVjZTdHckhCZ0JCbDNJSERvbkhwM01JazVwb1ZuME5vRU1pODlHbWpEblVfSW1VejJOZHJsTVlZY0ZzZ1FoTS1UREcxMkpxS1UzVWY5OV9zQkkxQ3JWM2Y2RVZRYW1YQTZrRmZQeg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3",
+     "BBDC4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:24",
+    "titulo": "Empresas da B3 perdem R$ 179 bi em valor de mercado em 2026; veja quem mais perdeu",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdGlFb3BWeFZPOWh2LU1hdmdrdXFGRU9fSHNGYzZad0xtclU4dUhzS1ZHYlNZNllXX1RmN2dwWlhhUGxJOGJWUEVtOHpEYnM4SHJYeE5JYVFlcDdlR0g1Tk4zdHVBTVZRdjE4R01aYXJ0eFZRaXgySTJwLTgzMDlRYzFiUHBINnpkNUJDUDFzcHNaYk1HVmNEVkx5LWRMQVYyZTZDLXM2c2ZTLXMxeUFsWmpxMkZmSkdVUmJR0gHAAUFVX3lxTE1CclZzQm15MGU0U0xDd0ZaWUprUVQ2VFJWQS1hT20yTEFHVlg3VU5FY0RpdHBxTzNLSlhnaXhPbVdqOGprbEY3eExMOWJNY256azM4b3ZVN0FJWDRUeHJFWl9VbXVLQ1Y5TS1aVkp3aXZKZnFDa1NJNFN0ajFMcExXaExKVDR0bVZSNFhGMG9JOGt5X1dQUVNRVEEyOFJqMXZGNlZjanlFelRaZkI4S3RGLTJORmlobk1hak44cEV5UQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1520,6 +1613,45 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T15:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Empresas da B3 perdem R$ 179 bilhões em valor de mercado em 2026, montante superior ao do Bradesco",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZkN4bndWQVhhSjJ4UjFiUTkteU1Rei12RGdZOUU2aGV0LWVLd3pCM0dnTWU4QmtMeUs3X2lKdHhSR3pOZG42aG9HSkoxTVdoZVc4M19hZHFETmstTkJNcVZSRG1uMFZWTFptUGlMSnJJU2ZfeE9EWGFjbUVWdmpKTTZaVzBkNmxQNDFfVUkzbmozM3A1UjB0YWpZRUpBWGlDTEVpTkdDSV83cjVCaUx3eUExQ01KNjd4dnZOaEpCVVBsN3Zsajk0eEJXWU52WENKX2UwOEFkRjYwU0Zqc29n0gHkAUFVX3lxTFBuaDdmNy1YRWlnV1lRRFhfcEdQbWszWDBBZTJYWWZKWGgwR0ItSG5sNVZoSldwQmZhXzZ6bExWMFpwYWR6YzYzQXJKNm1UUW8xSnluR3lZU2k1TS1BVk9tQVBzOTgwOFY5em14c3Y4dEE1NXBKLWRPdVFsZE03QjVjZTdHckhCZ0JCbDNJSERvbkhwM01JazVwb1ZuME5vRU1pODlHbWpEblVfSW1VejJOZHJsTVlZY0ZzZ1FoTS1UREcxMkpxS1UzVWY5OV9zQkkxQ3JWM2Y2RVZRYW1YQTZrRmZQeg?oc=5",
+   "publicado": "2026-12-15T15:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "BBDC4"
+   ]
+  },
+  {
+   "titulo": "Empresas da B3 perdem R$ 179 bi em valor de mercado em 2026; veja quem mais perdeu",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdGlFb3BWeFZPOWh2LU1hdmdrdXFGRU9fSHNGYzZad0xtclU4dUhzS1ZHYlNZNllXX1RmN2dwWlhhUGxJOGJWUEVtOHpEYnM4SHJYeE5JYVFlcDdlR0g1Tk4zdHVBTVZRdjE4R01aYXJ0eFZRaXgySTJwLTgzMDlRYzFiUHBINnpkNUJDUDFzcHNaYk1HVmNEVkx5LWRMQVYyZTZDLXM2c2ZTLXMxeUFsWmpxMkZmSkdVUmJR0gHAAUFVX3lxTE1CclZzQm15MGU0U0xDd0ZaWUprUVQ2VFJWQS1hT20yTEFHVlg3VU5FY0RpdHBxTzNLSlhnaXhPbVdqOGprbEY3eExMOWJNY256azM4b3ZVN0FJWDRUeHJFWl9VbXVLQ1Y5TS1aVkp3aXZKZnFDa1NJNFN0ajFMcExXaExKVDR0bVZSNFhGMG9JOGt5X1dQUVNRVEEyOFJqMXZGNlZjanlFelRaZkI4S3RGLTJORmlobk1hak44cEV5UQ?oc=5",
+   "publicado": "2026-12-15T15:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
   }
  ],
  "enviadas": [
@@ -1549,7 +1681,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T15:08-03:00",
+ "atualizado_em": "2026-12-15T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1562,10 +1694,60 @@
  ],
  "noticias": [
   {
-   "titulo": "Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
+   "titulo": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/startup-raises-41-million-to-help-deploy-mini-data-centers.html",
-   "publicado": "2026-12-15T13:17-03:00",
+   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+   "publicado": "2026-12-15T15:36-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Empresas da B3 perdem R$ 179 bi em valor de mercado em 2026; veja quem mais perdeu",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdGlFb3BWeFZPOWh2LU1hdmdrdXFGRU9fSHNGYzZad0xtclU4dUhzS1ZHYlNZNllXX1RmN2dwWlhhUGxJOGJWUEVtOHpEYnM4SHJYeE5JYVFlcDdlR0g1Tk4zdHVBTVZRdjE4R01aYXJ0eFZRaXgySTJwLTgzMDlRYzFiUHBINnpkNUJDUDFzcHNaYk1HVmNEVkx5LWRMQVYyZTZDLXM2c2ZTLXMxeUFsWmpxMkZmSkdVUmJR0gHAAUFVX3lxTE1CclZzQm15MGU0U0xDd0ZaWUprUVQ2VFJWQS1hT20yTEFHVlg3VU5FY0RpdHBxTzNLSlhnaXhPbVdqOGprbEY3eExMOWJNY256azM4b3ZVN0FJWDRUeHJFWl9VbXVLQ1Y5TS1aVkp3aXZKZnFDa1NJNFN0ajFMcExXaExKVDR0bVZSNFhGMG9JOGt5X1dQUVNRVEEyOFJqMXZGNlZjanlFelRaZkI4S3RGLTJORmlobk1hak44cEV5UQ?oc=5",
+   "publicado": "2026-12-15T15:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T15:22-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Empresas da B3 perdem R$ 179 bilhões em valor de mercado em 2026, montante superior ao do Bradesco",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZkN4bndWQVhhSjJ4UjFiUTkteU1Rei12RGdZOUU2aGV0LWVLd3pCM0dnTWU4QmtMeUs3X2lKdHhSR3pOZG42aG9HSkoxTVdoZVc4M19hZHFETmstTkJNcVZSRG1uMFZWTFptUGlMSnJJU2ZfeE9EWGFjbUVWdmpKTTZaVzBkNmxQNDFfVUkzbmozM3A1UjB0YWpZRUpBWGlDTEVpTkdDSV83cjVCaUx3eUExQ01KNjd4dnZOaEpCVVBsN3Zsajk0eEJXWU52WENKX2UwOEFkRjYwU0Zqc29n0gHkAUFVX3lxTFBuaDdmNy1YRWlnV1lRRFhfcEdQbWszWDBBZTJYWWZKWGgwR0ItSG5sNVZoSldwQmZhXzZ6bExWMFpwYWR6YzYzQXJKNm1UUW8xSnluR3lZU2k1TS1BVk9tQVBzOTgwOFY5em14c3Y4dEE1NXBKLWRPdVFsZE03QjVjZTdHckhCZ0JCbDNJSERvbkhwM01JazVwb1ZuME5vRU1pODlHbWpEblVfSW1VejJOZHJsTVlZY0ZzZ1FoTS1UREcxMkpxS1UzVWY5OV9zQkkxQ3JWM2Y2RVZRYW1YQTZrRmZQeg?oc=5",
+   "publicado": "2026-12-15T15:19-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "BBDC4"
+   ]
+  },
+  {
+   "titulo": "Gestores de US$ 37 bilhões pioram visão sobre o Brasil e já veem risco de recessão em 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQai1YUldLM1J2a1ZwZTE1TVBidW05OFc5SVJRcDBub0doOVVadTVpZWZFb1JPYmxUMkFDWVA3OXdxNjhvNllwbE5KWTlJdlNZbzBBQ0Z4WnZHeGhHVVRwZXpsVWR0bWxXdjZSQzdsWEdVYnBTV294dzNiaExRai00eE5nb1Q4WUZSRGROSVNXbkFNWTViUFZ2aS1vS3hRNVMzSENVaTkzTnFmLVJkNGR3UzVEb09YdDQtVW9nNmpqakFEX1FJaGMwS1BxeW45c0szRkxwb214S2JlMEJmNlZCaDFB0gHnAUFVX3lxTE03SlU1a0ZqQmNLMTFRbHlBWE1pWXlQTVZEV2l4SnVVM29PYWpHdzBRTTZVaGx5X0xFS2tBc1EyZXhZVTF0MnllcnQ0SUtIa3BxS0NLNXNsOGxIcjg3RUlxbG01SHJfOHRaVmdjSlJkN2VJM3hFYUZlajFkQmtMbVRERW1sSXdJbmJsMjdBWVIydW1kY3l0MUZBZGQ1ckZpY3phbHZYNlg5OXpaTmRpNktjOW9VQVNidW8zWWJXbzdtMDNGYmVicVhRejJ6d1FMWC05MktWUFpLMDNlb0U4c2NheEtBSkRtVQ?oc=5",
+   "publicado": "2026-12-15T15:04-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1574,27 +1756,14 @@
    "tickers": []
   },
   {
-   "titulo": "Ata do Copom diz que inflação está acelerando e cita cautela com juros",
-   "fonte": "Agência Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWG5CcUVwQmpUbU5SZVpoVG5TMmNiU05RalJCNFdVNGRQNTNqUVROVVEwVi04OW1jT20tN2hKYUxsWDV3Q2F1RUJpWkM4bUF2ODRoVDJxVXpyVV9GUlpkM2wtU2Y5cnFDVUUyajdLYVowZjFnTHg4YU5iR2RFSVdSTmJILWtSWi0tcXBvOVp5ODFxX2lmZkpaWlBzMmNtbUl0ZW9DS2t0bW5Na2ZRQnk0WXRmX0NlVjk2T3NjLTZnY2xyYUZBZkROSVFORlowY1ZwMmNjblVwM3d6allXcVotTHlR?oc=5",
-   "publicado": "2026-12-15T13:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje tem leve alta e dólar sobe a R$ 5,78 de olho em ata do Copom e inflação nos EUA",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTXRRY2Fqc3hsdkRaSTRZQlZFQTRvbDJReTR3UnFLZ2FQVFQydi1TSTIwelIyN0oxTXFxNC1QVmNsbWd2RVdTWDBXUm1hRzNiYkNkVEFvY213YlpZTGJDcDJPVy0tMHVFeXBZOFJOR0tzUHctQUJLUEI3cFBfcDZIdUNqRDdycXFzZmV2N3VLZDhXZHRuOEM2UEM3SnNScEkzRGlINjZEbU42YXdBNkJXNzJLNzh2RkNUMVQ1dDNLa09MX2dWdnNpaUZXUVpUS0c0WnVYd0JzNDnSAd4BQVVfeXFMTVVwN09aRG1jdHhqSzZiLU9iMWxjNk00d3g2NzJ0bWxFalBwTTJ6S1RDZDJhbGFOaVo1dVlCZ2FQSUoxT1NmMWRVbnF3cTkteTAxVUFHZU5SZUpkem5LYWRDTlMxX09jalBSQl9XZ09ZUHVxSGpEczZGX2pvSThDXzEyYzFNSk1WV3ROakh1MUhtQllBbmZORkJPdUpTOWlZRkJLS1Q2OWpaeWVmejN2S196WktzbnlScW9CczFOZGlBMnE1bEc4VkFqaHNObmFlcENaa2U4bENtWnUyeVdB?oc=5",
-   "publicado": "2026-12-15T12:11-03:00",
-   "impacto": "alto",
+   "titulo": "Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/startup-raises-41-million-to-help-deploy-mini-data-centers.html",
+   "publicado": "2026-12-15T13:17-03:00",
+   "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   }
