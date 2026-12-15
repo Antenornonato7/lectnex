@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T17:20-03:00",
+  "atualizado_em": "2026-12-15T17:23-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     163044.0
+     163037.0
     ]
    ]
   },
@@ -752,7 +752,11 @@
     ],
     [
      "17:20",
-     5.7712
+     5.7699
+    ],
+    [
+     "17:23",
+     5.7696
     ]
    ]
   },
@@ -1245,7 +1249,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.0
+    "dolar30": -0.02
    },
    {
     "hora": "17:00",
@@ -1293,6 +1297,19 @@
     "titulo": "Soja, milho e trigo caem em Chicago, mas dólar sustenta preços no Brasil",
     "fonte": "CNN Brasil",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1BsWnZ5WFRKcTIwSmFNVWNSb0dnOGZwUWw5cTdzSFBNbnZSRFF1bEgzdTZhWFhsVUVjT2tUY1BwYUJqd0F4VjY1OWFMYWU4c25RVTZmRl8wR09zaFMtU2N1ZC1lUW9OcDR0QU11cVlsQnU3UkZ4YVVFelVoT1hVRko2dlpsMW9TUEJRX3RFX0NDbXE4WTJtVlgzY2hxOHVwdUlneENVdFQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:13",
+    "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRQ?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -2086,6 +2103,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRQ?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2115,7 +2143,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T17:20-03:00",
+ "atualizado_em": "2026-12-15T17:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2129,6 +2157,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRQ?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Soja, milho e trigo caem em Chicago, mas dólar sustenta preços no Brasil",
    "fonte": "CNN Brasil",
