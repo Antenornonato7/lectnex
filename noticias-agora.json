@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T11:25-03:00",
+  "atualizado_em": "2026-12-15T11:28-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "11:10",
-     163130.0
+     163056.0
+    ],
+    [
+     "11:13",
+     163051.0
     ]
    ]
   },
@@ -188,7 +192,11 @@
     ],
     [
      "11:25",
-     5.7891
+     5.7911
+    ],
+    [
+     "11:28",
+     5.7902
     ]
    ]
   },
@@ -314,7 +322,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.39,
+    "ibov30": -0.44,
     "dolar30": 0.23
    },
    {
@@ -328,7 +336,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.39,
+    "ibov30": -0.44,
     "dolar30": 0.23
    },
    {
@@ -342,7 +350,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.35,
+    "ibov30": -0.39,
     "dolar30": 0.16
    },
    {
@@ -355,7 +363,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.4,
     "dolar30": 0.17
    },
    {
@@ -420,6 +428,20 @@
     "titulo": "Tesouro Direto hoje: juros dos prefixados sobem a 14,32% ao ano após ata do Copom",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQWkwODJHVkpKY1R5Q1VnN2hfUkFyZmdEckl3VXdJYTRUMXd0SGtla242MXg3QzRDMDRUeWxkTVY4cTNhenhwbk1zUVlRUG9lV0d1UmNnRTlJNFFfUGIyLTZVWjRObTNGTE5LTGd5dGJHNnBHRDdKUTNwYkdEUGlWSTRyVE9OWmlGZXNCT0Qzc0h0azI3N0hxS0ZLS3lyZDBtdWNJUHdieVBVdk5GbExLOUhfMFlqR2J0UEJCdlE2Uy1WeURNVm5MUFVRYkVaeDNveUNjQWs4QkpweGJqZUE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:21",
+    "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUGMyZWlyQXRqMmV0UzlDN2dhZlBpWWM5WVpvNnVzYmdubjR3SV9sR1BZcU54VnFubmVfNlRrSjVnNFRzOFZqaURwejlnbl9OTmdhb3dGbk1RX2lUQmNfWmVtMGRJdFpiMGFtM0dpbmR5dzR1UkdhU1dVc0QwQm5DNnBQcExaVGdzUEZBdDZXOVpwZjZSRFdiWXc1UU1mUdIBowFBVV95cUxQOHpfc1F5MEJwZTNFdVBtZHRfMUpQZk1ZVmZPLVY2UGpjNkNaQmRVQ0JSRklfcy11Y0RXcmo4WDRZRmhwMjFBczlLM3dCSy1PVUp0WW1UeGpfYjY5NWdCZEt1TjRFd0RfMkg1c2pvQWVSSWVFVS1pWjFXN1lqaXdkZUZsWTVJOXo5cUppVEh1dnF2STJWS3FNSVVDaHlScU5DMGRR?oc=5",
     "impacto": "alto",
     "ativos": [
      "WDO",
@@ -950,6 +972,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUGMyZWlyQXRqMmV0UzlDN2dhZlBpWWM5WVpvNnVzYmdubjR3SV9sR1BZcU54VnFubmVfNlRrSjVnNFRzOFZqaURwejlnbl9OTmdhb3dGbk1RX2lUQmNfWmVtMGRJdFpiMGFtM0dpbmR5dzR1UkdhU1dVc0QwQm5DNnBQcExaVGdzUEZBdDZXOVpwZjZSRFdiWXc1UU1mUdIBowFBVV95cUxQOHpfc1F5MEJwZTNFdVBtZHRfMUpQZk1ZVmZPLVY2UGpjNkNaQmRVQ0JSRklfcy11Y0RXcmo4WDRZRmhwMjFBczlLM3dCSy1PVUp0WW1UeGpfYjY5NWdCZEt1TjRFd0RfMkg1c2pvQWVSSWVFVS1pWjFXN1lqaXdkZUZsWTVJOXo5cUppVEh1dnF2STJWS3FNSVVDaHlScU5DMGRR?oc=5",
+   "publicado": "2026-12-15T11:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -979,7 +1013,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T11:25-03:00",
+ "atualizado_em": "2026-12-15T11:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -994,6 +1028,30 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
+   "publicado": "2026-12-15T11:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUGMyZWlyQXRqMmV0UzlDN2dhZlBpWWM5WVpvNnVzYmdubjR3SV9sR1BZcU54VnFubmVfNlRrSjVnNFRzOFZqaURwejlnbl9OTmdhb3dGbk1RX2lUQmNfWmVtMGRJdFpiMGFtM0dpbmR5dzR1UkdhU1dVc0QwQm5DNnBQcExaVGdzUEZBdDZXOVpwZjZSRFdiWXc1UU1mUdIBowFBVV95cUxQOHpfc1F5MEJwZTNFdVBtZHRfMUpQZk1ZVmZPLVY2UGpjNkNaQmRVQ0JSRklfcy11Y0RXcmo4WDRZRmhwMjFBczlLM3dCSy1PVUp0WW1UeGpfYjY5NWdCZEt1TjRFd0RfMkg1c2pvQWVSSWVFVS1pWjFXN1lqaXdkZUZsWTVJOXo5cUppVEh1dnF2STJWS3FNSVVDaHlScU5DMGRR?oc=5",
+   "publicado": "2026-12-15T11:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tesouro Direto hoje: juros dos prefixados sobem a 14,32% ao ano após ata do Copom",
    "fonte": "Estadão",
@@ -1053,17 +1111,6 @@
     "WIN",
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "As ações preferidas dos gestores para 2027, apesar da cautela com a Bolsa brasileira",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYTFaQmJFakhEdVo1LWdod0ZxdTNscWVtNDR0QkE5NzBEWWsxX1VZQ0JEang4Yl8yX3ZRQXVvWnRBV25TQ1Q1TTZra2R5bjJjX3FfSzRxaXlMZXNoUjQ4cGgxWkVqYXNQdlhua21ja05YaV9lU2cwNVlnc1AwV2Ffa0hRRTl0X01INmxyRmE3Q2pwNkNNTEg1bVlNdlpHQUkwTFdHWmJpdmc3LTR3RVZ6QzZBbFQwc3NuRkpHTzd3alk1Si03ZWFuc0NFQzVVMkx3RWc?oc=5",
-   "publicado": "2026-12-15T10:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1171,18 +1218,6 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/copom-ata-desaceleracao-economia-pressao-inflacao-juros/",
    "publicado": "2026-12-15T08:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Copom vê inflação acelerar e aponta percepção mais negativa do mercado sobre atividade, mostra ata",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/copom-ve-inflacao-acelerar-e-aponta-percepcao-mais-negativa-do-mercado-sobre-atividade-mostra-ata.shtml",
-   "publicado": "2026-12-15T08:26-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
