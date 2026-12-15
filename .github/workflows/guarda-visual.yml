@@ -1,0 +1,45 @@
+name: Guarda do visual
+
+# Confere se toda página carrega o visual novo e se a Mercado Hoje não tem buracos no desktop.
+# Roda a cada mudança no site e depois de cada robô que regera páginas (commits de robô não disparam push).
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'assets/**', 'scripts/**', 'tests/visual_guard.py', 'tests/espaco_vazio.cjs']
+  workflow_run:
+    workflows: ['Insiders da CVM', 'Semana', 'Coletor CVM', 'Fechamento', 'Posts da semana', 'Carrossel da semana', 'Story da semana que vem']
+    types: [completed]
+  schedule:
+    - cron: '23 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guarda-visual
+  cancel-in-progress: true
+
+jobs:
+  guarda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Toda página com o visual novo
+        run: python3 tests/visual_guard.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Espaço vazio no desktop
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/espaco_vazio.cjs http://localhost:8766
