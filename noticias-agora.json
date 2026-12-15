@@ -1,7 +1,20 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T10:13-03:00",
+  "atualizado_em": "2026-12-15T10:16-03:00",
+  "ibov": {
+   "anterior": 163550.44,
+   "pontos": [
+    [
+     "10:00",
+     163566.0
+    ],
+    [
+     "10:01",
+     163566.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7705,
    "pontos": [
@@ -63,11 +76,15 @@
     ],
     [
      "10:10",
-     5.7861
+     5.7834
     ],
     [
-     "10:13",
-     5.7837
+     "10:15",
+     5.7881
+    ],
+    [
+     "10:16",
+     5.7838
     ]
    ]
   },
@@ -84,6 +101,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.13
    },
    {
@@ -97,6 +115,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.18
    },
    {
@@ -109,6 +128,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.22
    },
    {
@@ -122,6 +142,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.22
    },
    {
@@ -134,6 +155,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    }
   ]
@@ -518,11 +540,6 @@
  ],
  "enviadas": [
   {
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
-   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
-   "em": "2026-12-14T13:16:00+00:00"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTmRxR01EbTVMU25Cdk1mREtJN2xWV1NqdGhja3p0XzYtMFJTbFZ3YVpuY3JLNFNkX0MzR1c3Mi01T0lVcmp0ZTh6Q0ZUSmZVc2k5d01kVEoyQ2h1ZGFXUkh2Z0dzdkY4ZWI4SnlsTGc5NHJraTlGVGdBUGtKNVM5LWJ6T0xEUXly0gGOAUFVX3lxTE9VREVfQVVsTEQ0eUM0ejRadnJtRHc0TFRUWDhPWldlczcxNnkzdlJMX1dXQU0tSV9oODFISHZVVWtnUlJhQVFEUVlHclR4Rll5X0tXZWpKVVRNVWlQdk9pVlV5d09CY3VzLUE2R0Y4Ny01UC1hb2RleWgyTWpJM0kwMVIyRmFtLVR6cWlKZnc?oc=5",
    "titulo": "Day Trade hoje (15): Ibovespa perde suporte e mercado monitora ata do Copom",
    "em": "2026-12-15T10:05:52+00:00"
@@ -548,7 +565,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T10:13-03:00",
+ "atualizado_em": "2026-12-15T10:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -728,18 +745,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
-   "publicado": "2026-12-15T07:15-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
