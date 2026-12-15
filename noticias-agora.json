@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T16:16-03:00",
+  "atualizado_em": "2026-12-15T16:18-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -295,11 +295,11 @@
     ],
     [
      "16:00",
-     163155.0
+     163135.0
     ],
     [
-     "16:01",
-     163150.0
+     "16:03",
+     163156.0
     ]
    ]
   },
@@ -656,11 +656,11 @@
     ],
     [
      "16:15",
-     5.7836
+     5.7806
     ],
     [
-     "16:16",
-     5.7836
+     "16:18",
+     5.7778
     ]
    ]
   },
@@ -1769,15 +1769,17 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T16:16-03:00",
+ "atualizado_em": "2026-12-15T16:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1788,6 +1790,17 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "O que impede a Bolsa de decolar? Citi aponta o vilão por trás do desconto do Ibovespa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQktoUlo4aGZZMVYzY2pBQjBZQ0ZZNTRBdmxLTDg2My1odXM5V0R5OTJqRlAtcm5KS0pDaVdKVWxVUTBfRnozVUtSVkNZRWJISmVPNS1UTGlIVEJmNl9KaFJMdjgzckhLN0RRck5Yd3JndFg2WkFEOUVTZ1dQQklvUlZ1eTVjTUtkd0h2ZUlaY3lsd28ybERBaTFWZktUX3gzbUdvSE1uLURlU2xnb1oyVVZ3QTIyNUFiVXN5Qw?oc=5",
+   "publicado": "2026-12-15T15:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1831,10 +1844,10 @@
    ]
   },
   {
-   "titulo": "Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/startup-raises-41-million-to-help-deploy-mini-data-centers.html",
-   "publicado": "2026-12-15T13:17-03:00",
+   "titulo": "Gestores de US$ 37 bilhões pioram visão sobre o Brasil e já veem risco de recessão em 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQai1YUldLM1J2a1ZwZTE1TVBidW05OFc5SVJRcDBub0doOVVadTVpZWZFb1JPYmxUMkFDWVA3OXdxNjhvNllwbE5KWTlJdlNZbzBBQ0Z4WnZHeGhHVVRwZXpsVWR0bWxXdjZSQzdsWEdVYnBTV294dzNiaExRai00eE5nb1Q4WUZSRGROSVNXbkFNWTViUFZ2aS1vS3hRNVMzSENVaTkzTnFmLVJkNGR3UzVEb09YdDQtVW9nNmpqakFEX1FJaGMwS1BxeW45c0szRkxwb214S2JlMEJmNlZCaDFB0gHnAUFVX3lxTE03SlU1a0ZqQmNLMTFRbHlBWE1pWXlQTVZEV2l4SnVVM29PYWpHdzBRTTZVaGx5X0xFS2tBc1EyZXhZVTF0MnllcnQ0SUtIa3BxS0NLNXNsOGxIcjg3RUlxbG01SHJfOHRaVmdjSlJkN2VJM3hFYUZlajFkQmtMbVRERW1sSXdJbmJsMjdBWVIydW1kY3l0MUZBZGQ1ckZpY3phbHZYNlg5OXpaTmRpNktjOW9VQVNidW8zWWJXbzdtMDNGYmVicVhRejJ6d1FMWC05MktWUFpLMDNlb0U4c2NheEtBSkRtVQ?oc=5",
+   "publicado": "2026-12-15T15:04-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
