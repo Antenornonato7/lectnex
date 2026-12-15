@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T11:28-03:00",
+  "atualizado_em": "2026-12-15T11:30-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -63,11 +63,11 @@
     ],
     [
      "11:10",
-     163056.0
+     163043.0
     ],
     [
-     "11:13",
-     163051.0
+     "11:15",
+     163077.0
     ]
    ]
   },
@@ -192,11 +192,11 @@
     ],
     [
      "11:25",
-     5.7911
+     5.7908
     ],
     [
-     "11:28",
-     5.7902
+     "11:30",
+     5.7926
     ]
    ]
   },
@@ -322,7 +322,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.44,
+    "ibov30": -0.45,
     "dolar30": 0.23
    },
    {
@@ -336,7 +336,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.44,
+    "ibov30": -0.45,
     "dolar30": 0.23
    },
    {
@@ -350,7 +350,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.39,
+    "ibov30": -0.4,
     "dolar30": 0.16
    },
    {
@@ -363,7 +363,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.4,
+    "ibov30": -0.38,
     "dolar30": 0.17
    },
    {
@@ -376,7 +376,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.18,
     "dolar30": 0.15
    },
    {
@@ -391,7 +391,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.17
    },
    {
     "hora": "11:05",
@@ -405,7 +405,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.17
    },
    {
     "hora": "11:10",
@@ -1013,7 +1013,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T11:28-03:00",
+ "atualizado_em": "2026-12-15T11:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1028,6 +1028,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Exxon told senators a proposed oil windfall tax would raise fuel costs",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/exxon-windfall-tax-iran-war-oil-profits.html",
+   "publicado": "2026-12-15T11:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
    "fonte": "CNBC",
@@ -1086,17 +1098,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação ainda pesa e analistas veem corte de juro no 2º semestre de 2027",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZHNsRTJ0cFdPWnNLT1I3YTNta0NUSkhGVFluY242UTRPbWJkNldBLUk1eURzeDJ1dlpwS2hGU0IwWW9sX3ktN29MQU50NlNMd2diSExxWm1NbTJWNUpOLTFvazFxMmQ0eHZIUE92MllEWk5GY1g3U1VoTFEyeUlwRkpLWkZRNWFGS2N0ZmdLTVRxMFB4Wl9nbFhEcWd6R2VqSTZVTUNaS25IMHFvZFhjRXE5Nm1uTGliQ2s4ZmdSUW40RHUwOW1IWXZ6UG8?oc=5",
-   "publicado": "2026-12-15T10:50-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
