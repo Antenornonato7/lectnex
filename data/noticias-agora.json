@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T12:38-03:00",
+  "atualizado_em": "2026-12-15T13:08-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     163836.0
+     163903.0
     ],
     [
-     "12:23",
-     163827.0
+     "12:25",
+     163930.0
+    ],
+    [
+     "12:30",
+     163806.0
+    ],
+    [
+     "12:35",
+     163754.0
+    ],
+    [
+     "12:40",
+     163714.0
+    ],
+    [
+     "12:45",
+     163519.0
+    ],
+    [
+     "12:50",
+     163568.0
+    ],
+    [
+     "12:53",
+     163521.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.7818
+     5.7826
     ],
     [
-     "12:38",
-     5.784
+     "12:40",
+     5.7843
+    ],
+    [
+     "12:45",
+     5.7896
+    ],
+    [
+     "12:50",
+     5.7878
+    ],
+    [
+     "12:55",
+     5.7936
+    ],
+    [
+     "13:00",
+     5.7901
+    ],
+    [
+     "13:05",
+     5.7866
+    ],
+    [
+     "13:08",
+     5.7871
     ]
    ]
   },
@@ -590,8 +638,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.16
+    "ibov30": -0.24,
+    "dolar30": 0.17
    },
    {
     "hora": "12:10",
@@ -604,8 +652,22 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.07
+    "ibov30": -0.12,
+    "dolar30": 0.09
+   },
+   {
+    "hora": "12:10",
+    "titulo": "Juros futuros têm variações modestas após Copom citar desaceleração em ata",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WM1lfeUt6UWRpdkZKb204OE1uQk5wSTBUaGNpZllWWkRwT1R0eWtQNlgweF9rS0FlemFIaFMzeVVDa1NlNk5WR19VZHNxazdlRkkwOGpBeDEyU19WLTNGemNhajU2RVZOWm9YeEdxSmtDYjFiVGNsbWJtSFQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.12,
+    "dolar30": 0.09
    }
   ]
  },
@@ -1178,6 +1240,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm variações modestas após Copom citar desaceleração em ata",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WM1lfeUt6UWRpdkZKb204OE1uQk5wSTBUaGNpZllWWkRwT1R0eWtQNlgweF9rS0FlemFIaFMzeVVDa1NlNk5WR19VZHNxazdlRkkwOGpBeDEyU19WLTNGemNhajU2RVZOWm9YeEdxSmtDYjFiVGNsbWJtSFQ?oc=5",
+   "publicado": "2026-12-15T12:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1207,7 +1281,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T12:38-03:00",
+ "atualizado_em": "2026-12-15T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1218,14 +1292,13 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
    "titulo": "Juros futuros têm variações modestas após Copom citar desaceleração em ata",
    "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOVpHVThIWVJ3OGdBVUFSMGJkRDZuWjFxNXQ3Y25xLTJXcHRRVWdnSERfS2FyUTdSN2hMcEFBa0h0MS15Z3ZwbWVqeEVhdmNmWk1uYUdRQnI2aXhPekd6RElNNGE0b01sVkQ0VFZTREw2TEtiQlpXWmRYb1dZTUZrV2dqYTNLY2kyZnF0TnRYMXNHTVJHU2FRSV9XUVRFU1J3ODFpZ2steVdvRFNzMEZBamZtTERBQlJlZER2ZzJGcmpYZEx3alE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WM1lfeUt6UWRpdkZKb204OE1uQk5wSTBUaGNpZllWWkRwT1R0eWtQNlgweF9rS0FlemFIaFMzeVVDa1NlNk5WR19VZHNxazdlRkkwOGpBeDEyU19WLTNGemNhajU2RVZOWm9YeEdxSmtDYjFiVGNsbWJtSFQ?oc=5",
    "publicado": "2026-12-15T12:10-03:00",
    "impacto": "alto",
    "ativos": [
@@ -1239,6 +1312,18 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaFVWcHdJTUhabXMwTDIxYmlLX3J3N25ydzJfcWZPRlJ2YVU4UU9HSHVXdFNnemZpbEpReG9lSmJCRU1zS2thNGtDb2RuMDFtVmtOQVJFeUZHVFB3cFZpdV94V0lDQzlub1VEdDFVQjZuaG5FS2YyNkpNNTJVOTFpbzE4NXlaRkRfMnd5elhjWEVtSkVmbE1jYW1iVldhdWFjTXpXQkNpYW55WjRFaVNRdlRSWkZFTUI3bEozdHhDSkE3SWZ4aGxpbmxtYS1qNy1T?oc=5",
    "publicado": "2026-12-15T12:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar toca R$ 5,80, mas reduz alta com ata do Copom e exterior no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdDNIbVk3UUV1LURsdEczNmlIZ3RYaUtJN0phTGZuNXBqeWkxakYtb2V1S3pIOW81MXJEVnRxaC0tTnc4dmV0XzdzNEpoSVJKdnhtVExnN3ljS0RVSVdrSDZnWVJLS2xTaDVFUERnRnRqZWx5anpZMnFXRE1waDRsemx2Wkh5ellXWDduaTVRQm9neTNFSmkxM1VHYS3SAaIBQVVfeXFMUDBzam5heVQ0U1RMcURNM2dFSkt6OTVIT2NxeENCYkNaUzVIaFo3ejhLNVFySGQxSTVrYVdOcjN6ZnNnR1ZEaDFWU2wyWi15Y19fYURieEJ3bmtWLVN3aFFkRnFIUzZqc3BCSjdyeU5uUUhfZlVGSkpXdHJfYS1jY042bGFndzlHWkJDczgwQlJaTEszbmRXTlQ3Rnl1ZTU4TVVR?oc=5",
+   "publicado": "2026-12-15T11:48-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1271,6 +1356,30 @@
     "BBAS3",
     "BBDC4"
    ]
+  },
+  {
+   "titulo": "Exxon told senators a proposed oil windfall tax would raise fuel costs",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/exxon-windfall-tax-iran-war-oil-profits.html",
+   "publicado": "2026-12-15T11:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
+   "publicado": "2026-12-15T11:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
@@ -1311,29 +1420,6 @@
    ]
   },
   {
-   "titulo": "Taxas do Tesouro Direto têm leve alta após ata do Copom; prefixado 2029 sobe a 13,74%",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNakViN2xWWFFrZ0pBZkRQRC1Pdl9pQjNZUVBUSUl5ek16OU1Ld2dXNlFwUTRqYXZJU3g3Q282WWctYU5aNEFLYVQ1b1MzZXV6RnpIMVdDU01QQXBfc0xzekFubXg1elY0RV9wS3ZjLWY0WWFsbTFUanUwZVRnemtFbHpSZTR1ZTEtSTl2b3pMUDR0YUUyZC1DM0hjVWpSZ0Z0bDVhZjhvOTc0azlQS1F3UFN6ZmlBMFF1RWRMWUd5TFgzQlAw?oc=5",
-   "publicado": "2026-12-15T11:05-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação ainda pesa e analistas veem corte de juro no 2º semestre de 2027",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZHNsRTJ0cFdPWnNLT1I3YTNta0NUSkhGVFluY242UTRPbWJkNldBLUk1eURzeDJ1dlpwS2hGU0IwWW9sX3ktN29MQU50NlNMd2diSExxWm1NbTJWNUpOLTFvazFxMmQ0eHZIUE92MllEWk5GY1g3U1VoTFEyeUlwRkpLWkZRNWFGS2N0ZmdLTVRxMFB4Wl9nbFhEcWd6R2VqSTZVTUNaS25IMHFvZFhjRXE5Nm1uTGliQ2s4ZmdSUW40RHUwOW1IWXZ6UG8?oc=5",
-   "publicado": "2026-12-15T10:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa tenta reação após mínima desde janeiro; petróleo volta a cair e fiscal preocupa",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPUUgwNjBFNDh6SUg2cHo5cEV4ZDg1SENFLWVBU3VFLURWa1ZhZ1BTVUpqbEFUZHlDZWJaZWtXRHI5c1JBMHFZOEQzTV9CM3g5UnVnT1NzT0RIQUZ1emk1d3Z1ZEFxWWttVElB?oc=5",
@@ -1360,41 +1446,6 @@
    "tickers": []
   },
   {
-   "titulo": "As ações preferidas dos gestores para 2027, apesar da cautela com a Bolsa brasileira",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYTFaQmJFakhEdVo1LWdod0ZxdTNscWVtNDR0QkE5NzBEWWsxX1VZQ0JEang4Yl8yX3ZRQXVvWnRBV25TQ1Q1TTZra2R5bjJjX3FfSzRxaXlMZXNoUjQ4cGgxWkVqYXNQdlhua21ja05YaV9lU2cwNVlnc1AwV2Ffa0hRRTl0X01INmxyRmE3Q2pwNkNNTEg1bVlNdlpHQUkwTFdHWmJpdmc3LTR3RVZ6QzZBbFQwc3NuRkpHTzd3alk1Si03ZWFuc0NFQzVVMkx3RWc?oc=5",
-   "publicado": "2026-12-15T10:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa oscila perto da estabilidade em sessão de baixa liquidez e cautela fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPV3ZJcG5aUGJBSXJ5NWt2ZzZTV1MyQUVPdTNyZkstN1ZIOXliRjRSSUFWZ1RKRWQyVGY0cWZlSk5PWGF4X01HbnRMcG9TaE9xQjktUXhMLWpxbXpfOXNyTlhSSjZhYkdlNmVHczVZUnRGT2xndnAzSF9wdkt3WE9NY0dhVVloR05SbWlDckhBUmNxSTR1N29ZM2xRR1dWSjZlYXB4cENNTC1SSzRyOW80NllDakJjaFQxdHZhSThuYWdjN0pfVFB2Wkh5UjJPZjhXZFZxYXBsQdIB5gFBVV95cUxNdC1HbjlQbFk1ZkFKWDU4d3R3V05FbC0zRlQtQ2k0NlBVbndSUE9iNDA1ZElFMEJMd211R01UdS1SRlF5UjJPaU1EVWtrbEc3aXJ1OHhxVW91V3k1TFlmOUdBZ01wZUJ1RXBOaE55Y1hwaTlsTDhzT1ZCZmJ5dzF1T2hNcHN5bXVGelJFTHpWY0swUWVqRzdKV1JhUk03c21Ienh5MlFCeFhuZG80d3hyaFNoVzJ3VFM0YU9yMktsRmJhd3Z6bDJ0SjNvNVVuMktyOUV5VzZmV0RsZFhhdlRraVF6SHJEQQ?oc=5",
-   "publicado": "2026-12-15T10:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Selic refém do fiscal? Economistas veem cortes em junho e alertam para fantasma da dominância fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZ291YjVnZ0R0bFQ3WnlYbC1ZTlo1M054NWJHOEJTVDZXSTB2RHN6VFZFTUlmdU1ORzZTZ0J1TmtfYm1jc3JMWktxNjJQYUxOajdtalpVdmFHYzBFYTlOQmEzU0ZEbm16Z3RYdFhfWGdTZVFvUEVxYkZxQUlhNjg5bkIxRVFQdzBxck5TdzJQcEQxN0xkYm1ZcmxDYzVPa01JNnZjLTBuZDNkWWJ6NE94RklseHM0MkVqcDVMOXoydHRhb1VXYkI1Q3poRlNZdkk?oc=5",
-   "publicado": "2026-12-15T10:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Canada inflation cools to 2.4%, boosting odds of a rate hike pause — for now",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/15/canada-inflation-bank-of-canada-interest-rates.html",
@@ -1402,17 +1453,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Pacote fiscal não freia dívida, que passará de 100% do PIB, diz estudo de consultoria da Câmara",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
-   "publicado": "2026-12-15T10:00-03:00",
-   "impacto": "alto",
-   "ativos": [
     "DI"
    ],
    "tickers": []
