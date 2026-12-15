@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T13:16-03:00",
+  "atualizado_em": "2026-12-15T13:18-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -151,11 +151,11 @@
     ],
     [
      "13:00",
-     163427.0
+     163388.0
     ],
     [
-     "13:01",
-     163370.0
+     "13:03",
+     163487.0
     ]
    ]
   },
@@ -368,11 +368,11 @@
     ],
     [
      "13:15",
-     5.7891
+     5.7873
     ],
     [
-     "13:16",
-     5.7873
+     "13:18",
+     5.7896
     ]
    ]
   },
@@ -1321,7 +1321,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T13:16-03:00",
+ "atualizado_em": "2026-12-15T13:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1331,9 +1331,33 @@
   "Estadão",
   "Exame",
   "Folha",
+  "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/startup-raises-41-million-to-help-deploy-mini-data-centers.html",
+   "publicado": "2026-12-15T13:17-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdGYtQlkybXZLazU2Mm9qUWJjcG5LZS1BRHRyMmplYjJ1NDktNHR6RDl4N0I3TEhwX3lna2hoaW5tV2ZnVWdpOEhSbWtjenc3RVR1RFE4azdqY3R5OElkbFQzZ19leDY3NjRvSEJSc3kteFByQlRtVGQwd1BfdGFqX3FMNzZ4WXVQZi1fcDA5T0tiNjh6UDdUVDZvMHN4MlBiZEExSzhfSml3NkkxV2dsczV0WHdhcjNSdm9TYVRRUVhXVVhteGNPYzRBcWJ6RWlfR1FfRFZEYXYxVXlEeW5EN2xR0gHnAUFVX3lxTFBVNmo4bnBmeDZBTlJfdzNuQkcwRFUxRnFFTkdKdWV3WTktZXNoMHlySWhkWXJkQ01ZMkZJQTQ4WjV1VC16UU5NNXBUdFBvUDltZ0pVVjd5TVpTbThHNzRmNFlRd0RhVWpqd29IODVNYVhSNklvN1g5MDhGQUw1dGdxRUxDZEQwZFlTSnp0dHhPbEJHUG1wZGc3VDZVVnplVnYtUkQ4U0hNenptWGFmYUF0ZzdSbVNaN2huY01xU2JnMDZxQmhZa3ZUTzBEY0k1UkRkak1ZaU9kLW1wMjN5RFZodmZfOV9EOA?oc=5",
+   "publicado": "2026-12-15T12:57-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa hoje tem leve alta e dólar sobe a R$ 5,78 de olho em ata do Copom e inflação nos EUA",
    "fonte": "Estadão",
@@ -1372,16 +1396,30 @@
    "tickers": []
   },
   {
-   "titulo": "Property Play: Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/startup-raises-41-million-to-help-deploy-mini-data-centers.html",
+   "titulo": "Dólar toca R$ 5,80, mas reduz alta com ata do Copom e exterior no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdDNIbVk3UUV1LURsdEczNmlIZ3RYaUtJN0phTGZuNXBqeWkxakYtb2V1S3pIOW81MXJEVnRxaC0tTnc4dmV0XzdzNEpoSVJKdnhtVExnN3ljS0RVSVdrSDZnWVJLS2xTaDVFUERnRnRqZWx5anpZMnFXRE1waDRsemx2Wkh5ellXWDduaTVRQm9neTNFSmkxM1VHYS3SAaIBQVVfeXFMUDBzam5heVQ0U1RMcURNM2dFSkt6OTVIT2NxeENCYkNaUzVIaFo3ejhLNVFySGQxSTVrYVdOcjN6ZnNnR1ZEaDFWU2wyWi15Y19fYURieEJ3bmtWLVN3aFFkRnFIUzZqc3BCSjdyeU5uUUhfZlVGSkpXdHJfYS1jY042bGFndzlHWkJDczgwQlJaTEszbmRXTlQ3Rnl1ZTU4TVVR?oc=5",
+   "publicado": "2026-12-15T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Projeto de lei pode dar novo fôlego ao capital do Banco do Brasil e do Bradesco; veja quem mais pode ganhar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU3V1VTFfeThqV1FyNkwzMUh6dDRqaUdtNVgxMTlyUFJPR0xCNUFNMzZnWVhxWGo5cTlJT3Ita1hoWDNFd0EzZmxjZWxKcVJkU3I3MXV4TFNfVURINTk5QVk0MGFZVm5nN3VMYmVuOWU2dncxakEtcHU4UW1GN0d2UkExNl9MUWJ4M2ctdjM3aV9kRUxGVjNoMEVrX2ZyTExDeXNVR1lDY29DeFItU1dCaGN1c2cybE9ocVU4elVRbFdMT3BZd0tCcl85a05Fdm9LdDlTT1BwMk5tZw?oc=5",
    "publicado": "2026-12-15T11:34-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO"
+    "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "BBAS3",
+    "BBDC4"
+   ]
   },
   {
    "titulo": "10-year Treasury yield ticks higher after November core producer prices were higher than expected",
@@ -1415,6 +1453,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUGMyZWlyQXRqMmV0UzlDN2dhZlBpWWM5WVpvNnVzYmdubjR3SV9sR1BZcU54VnFubmVfNlRrSjVnNFRzOFZqaURwejlnbl9OTmdhb3dGbk1RX2lUQmNfWmVtMGRJdFpiMGFtM0dpbmR5dzR1UkdhU1dVc0QwQm5DNnBQcExaVGdzUEZBdDZXOVpwZjZSRFdiWXc1UU1mUdIBowFBVV95cUxQOHpfc1F5MEJwZTNFdVBtZHRfMUpQZk1ZVmZPLVY2UGpjNkNaQmRVQ0JSRklfcy11Y0RXcmo4WDRZRmhwMjFBczlLM3dCSy1PVUp0WW1UeGpfYjY5NWdCZEt1TjRFd0RfMkg1c2pvQWVSSWVFVS1pWjFXN1lqaXdkZUZsWTVJOXo5cUppVEh1dnF2STJWS3FNSVVDaHlScU5DMGRR?oc=5",
+   "publicado": "2026-12-15T11:21-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
