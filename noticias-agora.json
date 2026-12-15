@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T16:38-03:00",
+  "atualizado_em": "2026-12-15T16:40-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -314,8 +314,8 @@
      163358.0
     ],
     [
-     "16:23",
-     163328.0
+     "16:25",
+     163315.0
     ]
    ]
   },
@@ -688,10 +688,10 @@
     ],
     [
      "16:35",
-     5.7748
+     5.7726
     ],
     [
-     "16:38",
+     "16:40",
      5.7743
     ]
    ]
@@ -1116,7 +1116,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.16
    },
    {
@@ -1140,6 +1140,19 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:37",
+    "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1848,6 +1861,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+   "publicado": "2026-12-15T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1877,7 +1901,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T16:38-03:00",
+ "atualizado_em": "2026-12-15T16:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1890,6 +1914,29 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T16:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+   "publicado": "2026-12-15T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prediction markets see a lower likelihood of the S&P 500 ending the year in positive territory",
    "fonte": "CNBC",
@@ -1959,18 +2006,6 @@
    "tickers": [
     "B3SA3"
    ]
-  },
-  {
-   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-   "publicado": "2026-12-15T15:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Empresas da B3 perdem R$ 179 bilhões em valor de mercado em 2026, montante superior ao do Bradesco",
