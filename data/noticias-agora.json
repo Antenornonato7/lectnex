@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T14:39-03:00",
+  "atualizado_em": "2026-12-15T15:08-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     163242.0
+     163240.0
     ],
     [
-     "14:24",
-     163225.0
+     "14:25",
+     163386.0
+    ],
+    [
+     "14:30",
+     163364.0
+    ],
+    [
+     "14:35",
+     163403.0
+    ],
+    [
+     "14:40",
+     163411.0
+    ],
+    [
+     "14:45",
+     163422.0
+    ],
+    [
+     "14:50",
+     163373.0
+    ],
+    [
+     "14:53",
+     163385.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.7872
+     5.7877
     ],
     [
-     "14:39",
-     5.7868
+     "14:40",
+     5.7851
+    ],
+    [
+     "14:45",
+     5.7848
+    ],
+    [
+     "14:50",
+     5.7834
+    ],
+    [
+     "14:55",
+     5.7829
+    ],
+    [
+     "15:00",
+     5.7808
+    ],
+    [
+     "15:05",
+     5.7746
+    ],
+    [
+     "15:08",
+     5.7759
     ]
    ]
   },
@@ -1501,13 +1549,12 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T14:39-03:00",
+ "atualizado_em": "2026-12-15T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -1535,44 +1582,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa opera instável com Petrobras (PETR4) e ata do Copom; dólar sobe",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDTWJIVEhIQmN4MFRhTURWQUJvRzkwd0J1VWUxNEFaMW9sV0JwNU5aZTRlYnlkYzBULTdOMzhRSHdqLXdQUVRvalcxSW1Pb0VMNUhUT2JKRWN3cm1iUjA1NFdPei1PeWo2ekp4TA?oc=5",
-   "publicado": "2026-12-15T13:02-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdGYtQlkybXZLazU2Mm9qUWJjcG5LZS1BRHRyMmplYjJ1NDktNHR6RDl4N0I3TEhwX3lna2hoaW5tV2ZnVWdpOEhSbWtjenc3RVR1RFE4azdqY3R5OElkbFQzZ19leDY3NjRvSEJSc3kteFByQlRtVGQwd1BfdGFqX3FMNzZ4WXVQZi1fcDA5T0tiNjh6UDdUVDZvMHN4MlBiZEExSzhfSml3NkkxV2dsczV0WHdhcjNSdm9TYVRRUVhXVVhteGNPYzRBcWJ6RWlfR1FfRFZEYXYxVXlEeW5EN2xR0gHnAUFVX3lxTFBVNmo4bnBmeDZBTlJfdzNuQkcwRFUxRnFFTkdKdWV3WTktZXNoMHlySWhkWXJkQ01ZMkZJQTQ4WjV1VC16UU5NNXBUdFBvUDltZ0pVVjd5TVpTbThHNzRmNFlRd0RhVWpqd29IODVNYVhSNklvN1g5MDhGQUw1dGdxRUxDZEQwZFlTSnp0dHhPbEJHUG1wZGc3VDZVVnplVnYtUkQ4U0hNenptWGFmYUF0ZzdSbVNaN2huY01xU2JnMDZxQmhZa3ZUTzBEY0k1UkRkak1ZaU9kLW1wMjN5RFZodmZfOV9EOA?oc=5",
-   "publicado": "2026-12-15T12:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dow Jones hoje: balanço da Oracle renova apetite por ações de inteligência artificial e petróleo cai",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRnlEZ2lkNWhjTUl1Wm42UDJGdWJOVndCUWVYaXBHVEtsOTFxQVBPWU5VZ2taV2hZZXp3akhDVXkzSERxcFdXRng3bXdHOEF5MTZYYUFiVHUwYkZKS1BRZG9FT0tZakhFM3A5d19TRVVlQnJ3LUFad0dadnlHbENqNXJ5WDJ6X001cWV4QTd3UHp6MUFFNTJaejhQMmpiLVlLb1BNc0tFMHExeHhaYWxTZWRIVUFqTzRiNXdJRWY3b215Q3NsZkRHelVyUU0tZ3po0gHWAUFVX3lxTE5BRXI3WWtqVFZudF9uU3RQTnV6R3ZLLXZyZURxRWdUWlJwV0pjdkozTVFDMHBtNk1URVo3cERRbVphczdrNkVyUXBRa3ctMzItaFNDNDRBcDNUWW95SGZKR3RSVWp4cVd1cHVrcW9kQ3lUV3VWV3I1ZVhfYTdBUVR5MFFSand5RlJ2bGFJajRKY01Jby03dW9ETU92eHJhczlycWg1OEpaelNtT0ItNXJmR0VLNURPeWRNN1RxQm5Rdnc1bGxJcWJMZ0hFeG1GRW5wV3lFbHc?oc=5",
-   "publicado": "2026-12-15T12:28-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
