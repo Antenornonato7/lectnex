@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T17:15-03:00",
+  "atualizado_em": "2026-12-15T17:18-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     163144.0
+     163020.0
     ]
    ]
   },
@@ -748,7 +748,11 @@
     ],
     [
      "17:15",
-     5.7719
+     5.7701
+    ],
+    [
+     "17:18",
+     5.7717
     ]
    ]
   },
@@ -1241,7 +1245,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.01
    },
    {
     "hora": "17:00",
@@ -2111,7 +2115,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T17:15-03:00",
+ "atualizado_em": "2026-12-15T17:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2227,6 +2231,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro sobe mais de 1% em recuperação e ignora valorização do dólar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jYUx3UUdpV0V4eTItV05fWXl0TXRJQ19IX0EydDlObUdHMXF1QkQ0QTdPempQTHRIT0lSZ0daSWt4aHNVWEpYNnU3X2hwdWVnV3h6bFhLckxZcDNXa0E?oc=5",
+   "publicado": "2026-12-15T16:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
