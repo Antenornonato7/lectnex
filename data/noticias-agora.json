@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T10:08-03:00",
+  "atualizado_em": "2026-12-15T10:38-03:00",
+  "ibov": {
+   "anterior": 163550.44,
+   "pontos": [
+    [
+     "10:00",
+     163767.0
+    ],
+    [
+     "10:05",
+     163462.0
+    ],
+    [
+     "10:10",
+     163477.0
+    ],
+    [
+     "10:15",
+     163509.0
+    ],
+    [
+     "10:20",
+     163538.0
+    ],
+    [
+     "10:23",
+     163557.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7705,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.781
+     5.7788
     ],
     [
-     "10:08",
-     5.7798
+     "10:10",
+     5.7834
+    ],
+    [
+     "10:15",
+     5.7847
+    ],
+    [
+     "10:20",
+     5.7833
+    ],
+    [
+     "10:25",
+     5.7791
+    ],
+    [
+     "10:30",
+     5.784
+    ],
+    [
+     "10:35",
+     5.7929
+    ],
+    [
+     "10:38",
+     5.7918
     ]
    ]
   },
@@ -80,6 +133,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.13
    },
    {
@@ -93,6 +147,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.18
    },
    {
@@ -105,6 +160,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.22
    },
    {
@@ -118,6 +174,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.22
    },
    {
@@ -130,7 +187,49 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": 0.06
+    "ibov30": null,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "10:00",
+    "titulo": "Pacote fiscal não freia dívida, que passará de 100% do PIB, diz estudo de consultoria da Câmara",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.07
+   },
+   {
+    "hora": "10:19",
+    "titulo": "Ibovespa cai com ata do Copom; 5 coisas para saber antes de investir hoje (15)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkTXNvckJORkRlTXFlYVA5M2xZNHBDQjZFRmdWOFFVNm11M2ppU09pYUJzMnllTDdxZ2dENzRxcFYzVWhwVmJzVnF0ZGtHdDhBcmYtVjIxVm4wTTFwZWJ6bDVJcnJybmFMS0VheFctWQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:25",
+    "titulo": "Citi vê Ibovespa a 182 mil pontos em 2027 e aponta que ações estão baratas com razão",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY1VfQ0N4RHdkVFFibFRRZzQ1dTc1OXZQYTU3MlFvXzVNbzNvbE01ZjZvZnVYMXVBRzFSdmVyaE40X2hobzNTT3B0U01weVVDTndteGYzbmtxNmhiZUxKdDcwSHNQQ0ZDamQ3UFBIRGdSeW5pR21FbDA4SGlLaHl6ODlSV29OZDBKQlk5RlMtdng5RjBxeVJ6akpja3BUVDFBTlotd09PanJJMGRKZFR1OVV2WWs3VDdMVVFDSGNVUHnSAcYBQVVfeXFMTjhJODBiSmNIc0FiQkVrTWlWNEFHaUl4M3cxcGY2a2llSHZHNFphNlVYbWZ1NzZEcjZUUGc0cmdGdlpna0NUU3dsTEZZbHhHaVRJTnFHdmgzbjN5cTFnRnowVy1EYTJqV2hCOVlnc1kxejM5Qjh3SExGam9SN1hteGdEQnh0UjMwZ0RGaGh4cGlTWi1RQ3hjTFJtV0lIblotVHRZRk1ETDY1RzktV1MyMDIxT1FNN1ZhdXpaejlvT3R2ZTJRYkN3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -510,14 +609,44 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal não freia dívida, que passará de 100% do PIB, diz estudo de consultoria da Câmara",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
+   "publicado": "2026-12-15T10:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com ata do Copom; 5 coisas para saber antes de investir hoje (15)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkTXNvckJORkRlTXFlYVA5M2xZNHBDQjZFRmdWOFFVNm11M2ppU09pYUJzMnllTDdxZ2dENzRxcFYzVWhwVmJzVnF0ZGtHdDhBcmYtVjIxVm4wTTFwZWJ6bDVJcnJybmFMS0VheFctWQ?oc=5",
+   "publicado": "2026-12-15T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Citi vê Ibovespa a 182 mil pontos em 2027 e aponta que ações estão baratas com razão",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY1VfQ0N4RHdkVFFibFRRZzQ1dTc1OXZQYTU3MlFvXzVNbzNvbE01ZjZvZnVYMXVBRzFSdmVyaE40X2hobzNTT3B0U01weVVDTndteGYzbmtxNmhiZUxKdDcwSHNQQ0ZDamQ3UFBIRGdSeW5pR21FbDA4SGlLaHl6ODlSV29OZDBKQlk5RlMtdng5RjBxeVJ6akpja3BUVDFBTlotd09PanJJMGRKZFR1OVV2WWs3VDdMVVFDSGNVUHnSAcYBQVVfeXFMTjhJODBiSmNIc0FiQkVrTWlWNEFHaUl4M3cxcGY2a2llSHZHNFphNlVYbWZ1NzZEcjZUUGc0cmdGdlpna0NUU3dsTEZZbHhHaVRJTnFHdmgzbjN5cTFnRnowVy1EYTJqV2hCOVlnc1kxejM5Qjh3SExGam9SN1hteGdEQnh0UjMwZ0RGaGh4cGlTWi1RQ3hjTFJtV0lIblotVHRZRk1ETDY1RzktV1MyMDIxT1FNN1ZhdXpaejlvT3R2ZTJRYkN3?oc=5",
+   "publicado": "2026-12-15T10:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nRmMxNEk3bTJhMVQ5SjhEUThRQ3pPaW5Sc2ZyM0NYZ3pUVlN6bzF4YTl6RV92LURUVmUxQkN1REhsZkdZdVAxUGJOU2N1UEtnNXVkQWI0VVdXWE9iV3d0WEhjVUxSU21HWFpsdkpLZw?oc=5",
-   "titulo": "Ibovespa cai com piora das expectativas para inflação; 5 coisas para saber antes de investir hoje (14)",
-   "em": "2026-12-14T13:16:00+00:00"
-  },
   {
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTmRxR01EbTVMU25Cdk1mREtJN2xWV1NqdGhja3p0XzYtMFJTbFZ3YVpuY3JLNFNkX0MzR1c3Mi01T0lVcmp0ZTh6Q0ZUSmZVc2k5d01kVEoyQ2h1ZGFXUkh2Z0dzdkY4ZWI4SnlsTGc5NHJraTlGVGdBUGtKNVM5LWJ6T0xEUXly0gGOAUFVX3lxTE9VREVfQVVsTEQ0eUM0ejRadnJtRHc0TFRUWDhPWldlczcxNnkzdlJMX1dXQU0tSV9oODFISHZVVWtnUlJhQVFEUVlHclR4Rll5X0tXZWpKVVRNVWlQdk9pVlV5d09CY3VzLUE2R0Y4Ny01UC1hb2RleWgyTWpJM0kwMVIyRmFtLVR6cWlKZnc?oc=5",
    "titulo": "Day Trade hoje (15): Ibovespa perde suporte e mercado monitora ata do Copom",
@@ -544,7 +673,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T10:08-03:00",
+ "atualizado_em": "2026-12-15T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -552,13 +681,36 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Citi vê Ibovespa a 182 mil pontos em 2027 e aponta que ações estão baratas com razão",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY1VfQ0N4RHdkVFFibFRRZzQ1dTc1OXZQYTU3MlFvXzVNbzNvbE01ZjZvZnVYMXVBRzFSdmVyaE40X2hobzNTT3B0U01weVVDTndteGYzbmtxNmhiZUxKdDcwSHNQQ0ZDamQ3UFBIRGdSeW5pR21FbDA4SGlLaHl6ODlSV29OZDBKQlk5RlMtdng5RjBxeVJ6akpja3BUVDFBTlotd09PanJJMGRKZFR1OVV2WWs3VDdMVVFDSGNVUHnSAcYBQVVfeXFMTjhJODBiSmNIc0FiQkVrTWlWNEFHaUl4M3cxcGY2a2llSHZHNFphNlVYbWZ1NzZEcjZUUGc0cmdGdlpna0NUU3dsTEZZbHhHaVRJTnFHdmgzbjN5cTFnRnowVy1EYTJqV2hCOVlnc1kxejM5Qjh3SExGam9SN1hteGdEQnh0UjMwZ0RGaGh4cGlTWi1RQ3hjTFJtV0lIblotVHRZRk1ETDY1RzktV1MyMDIxT1FNN1ZhdXpaejlvT3R2ZTJRYkN3?oc=5",
+   "publicado": "2026-12-15T10:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com ata do Copom; 5 coisas para saber antes de investir hoje (15)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkTXNvckJORkRlTXFlYVA5M2xZNHBDQjZFRmdWOFFVNm11M2ppU09pYUJzMnllTDdxZ2dENzRxcFYzVWhwVmJzVnF0ZGtHdDhBcmYtVjIxVm4wTTFwZWJ6bDVJcnJybmFMS0VheFctWQ?oc=5",
+   "publicado": "2026-12-15T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Investimentos na China reduzem quase 9% e refletem piora histórica",
    "fonte": "Folha",
@@ -568,6 +720,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal não freia dívida, que passará de 100% do PIB, diz estudo de consultoria da Câmara",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
+   "publicado": "2026-12-15T10:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -643,6 +806,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa hoje: ata do Copom e dado de inflação dos EUA podem mexer com as apostas para os juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTXRRY2Fqc3hsdkRaSTRZQlZFQTRvbDJReTR3UnFLZ2FQVFQydi1TSTIwelIyN0oxTXFxNC1QVmNsbWd2RVdTWDBXUm1hRzNiYkNkVEFvY213YlpZTGJDcDJPVy0tMHVFeXBZOFJOR0tzUHctQUJLUEI3cFBfcDZIdUNqRDdycXFzZmV2N3VLZDhXZHRuOEM2UEM3SnNScEkzRGlINjZEbU42YXdBNkJXNzJLNzh2RkNUMVQ1dDNLa09MX2dWdnNpaUZXUVpUS0c0WnVYd0JzNDnSAd4BQVVfeXFMTVVwN09aRG1jdHhqSzZiLU9iMWxjNk00d3g2NzJ0bWxFalBwTTJ6S1RDZDJhbGFOaVo1dVlCZ2FQSUoxT1NmMWRVbnF3cTkteTAxVUFHZU5SZUpkem5LYWRDTlMxX09jalBSQl9XZ09ZUHVxSGpEczZGX2pvSThDXzEyYzFNSk1WV3ROakh1MUhtQllBbmZORkJPdUpTOWlZRkJLS1Q2OWpaeWVmejN2S196WktzbnlScW9CczFOZGlBMnE1bEc4VkFqaHNObmFlcENaa2U4bENtWnUyeVdB?oc=5",
+   "publicado": "2026-12-15T08:53-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/copom-ata-desaceleracao-economia-pressao-inflacao-juros/",
@@ -668,18 +844,6 @@
    ]
   },
   {
-   "titulo": "Ata do Copom: BC vê inflação desancorada e defende juros altos por mais tempo",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPb3c4cWdDUWZCQW5tWTBvNy0zT1dqVFpkRUR1SzBXa083M2t2WXcxd3Rtd05IaVJocEtsUUVqM0N6Yml2cE53ZHdwTzFQYm5RanNrVmF2MGxjYndkeEozTmhtbW1uLVF5Mnp3YTdHdzdWbUhHQzhKVmtJNmw5NHIxRHoxWTY3SHowakZFalpEdTRWN1l4bTRRRzNuQ2tCeVZpU1JudEM5VQ?oc=5",
-   "publicado": "2026-12-15T08:28-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Copom vê inflação acelerar e aponta percepção mais negativa do mercado sobre atividade, mostra ata",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/copom-ve-inflacao-acelerar-e-aponta-percepcao-mais-negativa-do-mercado-sobre-atividade-mostra-ata.shtml",
@@ -688,54 +852,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Manhã no mercado: Ata do Copom, julgamento da escala 5x2 e PPI dos EUA devem guiar ativos",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPakJTaElBZFJBNEUxUHB2OEszUFdTMDM2Z2t1bGI3UUh4bDJ6bWhyOWFXaXY1bmI3Ml9RVGpwdDBWZy1qLVFVVTZhQjA5cTZJYVhrbE1BeUdYWEl5cTR2a1BzV0FyWTlrV212OWZLUk0ya0w5VmlqU2hSWmVWSHZxTzJCLU1KU3NxYmtDTTZNZDl1MXBaT3Z2N1J4QURlbFMwek03X0I1QWhVWHJsOWxYRERkN2ZCYXlJMUw1Y3NsZW5LTW1GWHBKbFFhczMtU1NPaGdIaS16STI2WVVSOWc?oc=5",
-   "publicado": "2026-12-15T08:21-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Economia esfria, mas inflação não da trégua: o recado do Copom sobre a Selic",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQb1E4MkkyaE5fMU1kRFZIajVBbmxaNDZ3VjRFN3phTW5wQi0wcVVyS09GVUZCUDhMY0VrRkZxa0dDeEZPOHRlMGJFYTlZZnl5c0ZZX0F2azZxRDJYbTlTX1BKbFpRU0R0b2UwMEJoVWtCMng4WFpqb3ZNdXZTdjd4Zm1DSm5uTlZvNndyTGtyZ04tSDV4eGg5TU9STkhIQ2N6eEM5T193?oc=5",
-   "publicado": "2026-12-15T08:21-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Copom defende firmeza para conter inflação e necessidade de juro restritivo",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUm5VVmY2OUFWVjEzRjlUZnphcXNxdFBFZlBRMlRPNi1rVjVjZW0xS0VqbE9mMy01VFRLcEY2YmxwVUZpdHIwZ2FGdzktdDZzYjBicmZ2UG8zcE9XRmxzVVd4dDFWMGRNM3ozYzRxX2RWSEVRbnBjbXZGeE5rY0pURlA2ckh1MkFKMlRlem01bk1LTlNVUmMyUWc2Mnczd29hUVI1V3dIaU1WNTlDMXFleU1iMkxKNE10dWxxcUdnc2V0V0hCREVfSnFyYVRxRXc?oc=5",
-   "publicado": "2026-12-15T08:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
-   "publicado": "2026-12-15T07:15-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
