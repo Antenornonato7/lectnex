@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T17:08-03:00",
+  "atualizado_em": "2026-12-15T17:10-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -335,7 +335,7 @@
     ],
     [
      "16:50",
-     162955.0
+     162895.0
     ]
    ]
   },
@@ -732,11 +732,11 @@
     ],
     [
      "17:05",
-     5.771
+     5.7696
     ],
     [
-     "17:08",
-     5.7712
+     "17:10",
+     5.7717
     ]
    ]
   },
@@ -1173,7 +1173,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.25,
+    "ibov30": -0.28,
     "dolar30": -0.1
    },
    {
@@ -1186,7 +1186,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.27,
     "dolar30": -0.08
    },
    {
@@ -1201,7 +1201,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.05
    },
    {
     "hora": "16:37",
@@ -1214,7 +1214,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.05
    },
    {
     "hora": "16:51",
@@ -1239,6 +1239,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:00",
+    "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2010,6 +2024,18 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
@@ -2049,7 +2075,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T17:08-03:00",
+ "atualizado_em": "2026-12-15T17:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2068,6 +2094,18 @@
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
    "publicado": "2026-12-15T17:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
