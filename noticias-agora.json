@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T11:50-03:00",
+  "atualizado_em": "2026-12-15T11:53-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -83,7 +83,11 @@
     ],
     [
      "11:35",
-     163808.0
+     164065.0
+    ],
+    [
+     "11:38",
+     164117.0
     ]
    ]
   },
@@ -228,7 +232,11 @@
     ],
     [
      "11:50",
-     5.7628
+     5.767
+    ],
+    [
+     "11:53",
+     5.7641
     ]
    ]
   },
@@ -452,7 +460,7 @@
      "FLRY3",
      "ITUB4"
     ],
-    "ibov30": 0.47,
+    "ibov30": 0.63,
     "dolar30": -0.34
    },
    {
@@ -466,7 +474,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.66,
     "dolar30": -0.42
    },
    {
@@ -481,7 +489,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.5
+    "dolar30": -0.43
    }
   ]
  },
@@ -1045,7 +1053,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T11:50-03:00",
+ "atualizado_em": "2026-12-15T11:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1077,6 +1085,18 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/15/exxon-windfall-tax-iran-war-oil-profits.html",
    "publicado": "2026-12-15T11:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
+   "publicado": "2026-12-15T11:25-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN",
@@ -1130,17 +1150,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Inflação ainda pesa e analistas veem corte de juro no 2º semestre de 2027",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZHNsRTJ0cFdPWnNLT1I3YTNta0NUSkhGVFluY242UTRPbWJkNldBLUk1eURzeDJ1dlpwS2hGU0IwWW9sX3ktN29MQU50NlNMd2diSExxWm1NbTJWNUpOLTFvazFxMmQ0eHZIUE92MllEWk5GY1g3U1VoTFEyeUlwRkpLWkZRNWFGS2N0ZmdLTVRxMFB4Wl9nbFhEcWd6R2VqSTZVTUNaS25IMHFvZFhjRXE5Nm1uTGliQ2s4ZmdSUW40RHUwOW1IWXZ6UG8?oc=5",
-   "publicado": "2026-12-15T10:50-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1244,7 +1253,7 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai com Petrobras (PETR4) e ata do Copom; dólar sobe e atinge R$ 5,80",
+   "titulo": "Tempo real: Ibovespa opera instável com Petrobras (PETR4) no vermelho e ata do Copom; dólar sobe e atinge R$ 5,80",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDTWJIVEhIQmN4MFRhTURWQUJvRzkwd0J1VWUxNEFaMW9sV0JwNU5aZTRlYnlkYzBULTdOMzhRSHdqLXdQUVRvalcxSW1Pb0VMNUhUT2JKRWN3cm1iUjA1NFdPei1PeWo2ekp4TA?oc=5",
    "publicado": "2026-12-15T08:59-03:00",
