@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T12:43-03:00",
+  "atualizado_em": "2026-12-15T12:46-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -123,11 +123,15 @@
     ],
     [
      "12:25",
-     163938.0
+     163930.0
     ],
     [
-     "12:28",
-     163957.0
+     "12:30",
+     163876.0
+    ],
+    [
+     "12:31",
+     163829.0
     ]
    ]
   },
@@ -312,11 +316,15 @@
     ],
     [
      "12:40",
-     5.7856
+     5.7843
     ],
     [
-     "12:43",
-     5.7849
+     "12:45",
+     5.7851
+    ],
+    [
+     "12:46",
+     5.7843
     ]
    ]
   },
@@ -1215,7 +1223,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T12:43-03:00",
+ "atualizado_em": "2026-12-15T12:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1226,8 +1234,7 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1281,6 +1288,30 @@
    ]
   },
   {
+   "titulo": "Exxon told senators a proposed oil windfall tax would raise fuel costs",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/exxon-windfall-tax-iran-war-oil-profits.html",
+   "publicado": "2026-12-15T11:28-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
+   "publicado": "2026-12-15T11:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic, vê mercado",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUGMyZWlyQXRqMmV0UzlDN2dhZlBpWWM5WVpvNnVzYmdubjR3SV9sR1BZcU54VnFubmVfNlRrSjVnNFRzOFZqaURwejlnbl9OTmdhb3dGbk1RX2lUQmNfWmVtMGRJdFpiMGFtM0dpbmR5dzR1UkdhU1dVc0QwQm5DNnBQcExaVGdzUEZBdDZXOVpwZjZSRFdiWXc1UU1mUdIBowFBVV95cUxQOHpfc1F5MEJwZTNFdVBtZHRfMUpQZk1ZVmZPLVY2UGpjNkNaQmRVQ0JSRklfcy11Y0RXcmo4WDRZRmhwMjFBczlLM3dCSy1PVUp0WW1UeGpfYjY5NWdCZEt1TjRFd0RfMkg1c2pvQWVSSWVFVS1pWjFXN1lqaXdkZUZsWTVJOXo5cUppVEh1dnF2STJWS3FNSVVDaHlScU5DMGRR?oc=5",
@@ -1303,20 +1334,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Fim da escala 6×1 entra na conta e Itaú BBA rebaixa Fleury (FLRY3); veja o que esperar da ação",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeGFyQ0ZqZEcxUHN5aDBGaGUwbmItcFM4ZEdUc0djY1hvTWtRMFNaRDYzMEdRY3ZEREgwalRCa2JUUEk3SGVzYTZNbFVmYU5GRHhiWlFJUXN2MUdER1FLY2JuU0ZSR0x3OHNlaGFEb0VrN1ZFb2dSaEV2cWhnbWVmZmlrMzA1c1hUR3VnSjhYZ3hnN2VWRlR6Y0YzRHFTMm5DTFpVSkVCZFRMbFY5eUgzdjU5NjI1Qk0xQ0hTc1I4RmlWRVlrNFE?oc=5",
-   "publicado": "2026-12-15T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "FLRY3",
-    "ITUB4"
-   ]
   },
   {
    "titulo": "Taxas do Tesouro Direto têm leve alta após ata do Copom; prefixado 2029 sobe a 13,74%",
@@ -1368,41 +1385,6 @@
    "tickers": []
   },
   {
-   "titulo": "As ações preferidas dos gestores para 2027, apesar da cautela com a Bolsa brasileira",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYTFaQmJFakhEdVo1LWdod0ZxdTNscWVtNDR0QkE5NzBEWWsxX1VZQ0JEang4Yl8yX3ZRQXVvWnRBV25TQ1Q1TTZra2R5bjJjX3FfSzRxaXlMZXNoUjQ4cGgxWkVqYXNQdlhua21ja05YaV9lU2cwNVlnc1AwV2Ffa0hRRTl0X01INmxyRmE3Q2pwNkNNTEg1bVlNdlpHQUkwTFdHWmJpdmc3LTR3RVZ6QzZBbFQwc3NuRkpHTzd3alk1Si03ZWFuc0NFQzVVMkx3RWc?oc=5",
-   "publicado": "2026-12-15T10:46-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa oscila perto da estabilidade em sessão de baixa liquidez e cautela fiscal",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPV3ZJcG5aUGJBSXJ5NWt2ZzZTV1MyQUVPdTNyZkstN1ZIOXliRjRSSUFWZ1RKRWQyVGY0cWZlSk5PWGF4X01HbnRMcG9TaE9xQjktUXhMLWpxbXpfOXNyTlhSSjZhYkdlNmVHczVZUnRGT2xndnAzSF9wdkt3WE9NY0dhVVloR05SbWlDckhBUmNxSTR1N29ZM2xRR1dWSjZlYXB4cENNTC1SSzRyOW80NllDakJjaFQxdHZhSThuYWdjN0pfVFB2Wkh5UjJPZjhXZFZxYXBsQdIB5gFBVV95cUxNdC1HbjlQbFk1ZkFKWDU4d3R3V05FbC0zRlQtQ2k0NlBVbndSUE9iNDA1ZElFMEJMd211R01UdS1SRlF5UjJPaU1EVWtrbEc3aXJ1OHhxVW91V3k1TFlmOUdBZ01wZUJ1RXBOaE55Y1hwaTlsTDhzT1ZCZmJ5dzF1T2hNcHN5bXVGelJFTHpWY0swUWVqRzdKV1JhUk03c21Ienh5MlFCeFhuZG80d3hyaFNoVzJ3VFM0YU9yMktsRmJhd3Z6bDJ0SjNvNVVuMktyOUV5VzZmV0RsZFhhdlRraVF6SHJEQQ?oc=5",
-   "publicado": "2026-12-15T10:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Selic refém do fiscal? Economistas veem cortes em junho e alertam para fantasma da dominância fiscal",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZ291YjVnZ0R0bFQ3WnlYbC1ZTlo1M054NWJHOEJTVDZXSTB2RHN6VFZFTUlmdU1ORzZTZ0J1TmtfYm1jc3JMWktxNjJQYUxOajdtalpVdmFHYzBFYTlOQmEzU0ZEbm16Z3RYdFhfWGdTZVFvUEVxYkZxQUlhNjg5bkIxRVFQdzBxck5TdzJQcEQxN0xkYm1ZcmxDYzVPa01JNnZjLTBuZDNkWWJ6NE94RklseHM0MkVqcDVMOXoydHRhb1VXYkI1Q3poRlNZdkk?oc=5",
-   "publicado": "2026-12-15T10:44-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Canada inflation cools to 2.4%, boosting odds of a rate hike pause — for now",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/15/canada-inflation-bank-of-canada-interest-rates.html",
@@ -1411,6 +1393,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Investimentos na China reduzem quase 9% e refletem piora histórica",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/investimentos-na-china-reduzem-quase-9-e-refletem-piora-historica.shtml",
+   "publicado": "2026-12-15T10:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
