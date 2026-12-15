@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T15:16-03:00",
+  "atualizado_em": "2026-12-15T15:18-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -247,11 +247,11 @@
     ],
     [
      "15:00",
-     163436.0
+     163464.0
     ],
     [
-     "15:01",
-     163435.0
+     "15:03",
+     163500.0
     ]
    ]
   },
@@ -560,11 +560,11 @@
     ],
     [
      "15:15",
-     5.7798
+     5.7826
     ],
     [
-     "15:16",
-     5.7817
+     "15:18",
+     5.7827
     ]
    ]
   },
@@ -917,6 +917,20 @@
     "tickers": [],
     "ibov30": -0.12,
     "dolar30": 0.07
+   },
+   {
+    "hora": "15:15",
+    "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1536,6 +1550,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T15:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1565,7 +1591,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T15:16-03:00",
+ "atualizado_em": "2026-12-15T15:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1577,6 +1603,30 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T15:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Gestores de US$ 37 bilhões pioram visão sobre o Brasil e já veem risco de recessão em 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQai1YUldLM1J2a1ZwZTE1TVBidW05OFc5SVJRcDBub0doOVVadTVpZWZFb1JPYmxUMkFDWVA3OXdxNjhvNllwbE5KWTlJdlNZbzBBQ0Z4WnZHeGhHVVRwZXpsVWR0bWxXdjZSQzdsWEdVYnBTV294dzNiaExRai00eE5nb1Q4WUZSRGROSVNXbkFNWTViUFZ2aS1vS3hRNVMzSENVaTkzTnFmLVJkNGR3UzVEb09YdDQtVW9nNmpqakFEX1FJaGMwS1BxeW45c0szRkxwb214S2JlMEJmNlZCaDFB0gHnAUFVX3lxTE03SlU1a0ZqQmNLMTFRbHlBWE1pWXlQTVZEV2l4SnVVM29PYWpHdzBRTTZVaGx5X0xFS2tBc1EyZXhZVTF0MnllcnQ0SUtIa3BxS0NLNXNsOGxIcjg3RUlxbG01SHJfOHRaVmdjSlJkN2VJM3hFYUZlajFkQmtMbVRERW1sSXdJbmJsMjdBWVIydW1kY3l0MUZBZGQ1ckZpY3phbHZYNlg5OXpaTmRpNktjOW9VQVNidW8zWWJXbzdtMDNGYmVicVhRejJ6d1FMWC05MktWUFpLMDNlb0U4c2NheEtBSkRtVQ?oc=5",
+   "publicado": "2026-12-15T15:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Startup raises $41 million to put mini data centers inside existing office buildings, hotels and warehouses",
    "fonte": "CNBC",
