@@ -1,71 +1,6 @@
 {
-  "atualizado_em": "2026-12-14T16:45:00-03:00",
+  "atualizado_em": "2026-12-15T08:10:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-14",
-      "hora": "dia todo",
-      "pais": "US",
-      "evento": "Cúpula do G20 em Miami (14 e 15/12), com encontro Trump–Xi",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "A trégua comercial EUA–China de Busan vence em 10/1; Lula terá bilateral com Xi Jinping. Sinais sobre tarifas mexem em minério, Vale e no dólar global.",
-      "tipo": "g20",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-14",
-      "hora": "08h25",
-      "pais": "BR",
-      "evento": "Boletim Focus (BCB)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "IPCA 2026 em 5,20% (de 5,18%, 4ª alta seguida); IPCA 2027 em 5,32%; Selic no fim de 2027 em 13%; PIB 2027 em 0,70% (de 0,71%); dólar em R$ 5,60 no fim de 2026",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Primeiras projeções do mercado depois do IPCA de novembro (+0,36%) e da Selic mantida em 13,75%.",
-      "tipo": "focus",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-14",
-      "hora": "15h",
-      "pais": "BR",
-      "evento": "Balança comercial semanal (MDIC)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Superávit de US$ 1,5 bi na 2ª semana de dezembro (exportações US$ 10 bi, importações US$ 8,5 bi); no mês, saldo de US$ 2,6 bi",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Fluxo comercial ajuda a ler a entrada de dólares; efeito costuma ser pequeno no WDO.",
-      "tipo": "balanca-comercial",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-14",
-      "hora": "23h",
-      "pais": "CN",
-      "evento": "Produção industrial e vendas no varejo da China (nov)",
-      "importancia": 2,
-      "anterior": "produção +4,8% e varejo +0,4% em 12 meses (out)",
-      "consenso": "produção +4,9% e varejo +0,7% em 12 meses",
-      "resultado": null,
-      "impacto": {
-        "win": "volatil"
-      },
-      "nota": "Em outubro a produção industrial subiu 4,8% e o varejo 0,4% em 12 meses (NBS); consenso da Trading Economics. Dados de atividade chinesa mexem com minério e Vale no WIN; divulgação na noite de segunda no horário de Brasília.",
-      "tipo": "atividade-china",
-      "surpresa": null
-    },
     {
       "data": "2026-12-15",
       "hora": "08h",
@@ -96,7 +31,7 @@
         "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Sessão remarcada após cancelamento em 10/12; a LDO fixa meta de superávit de R$ 73,22 bilhões (0,5% do PIB) para 2027 (O Tempo). Mudança na meta mexe no DI longo.",
+      "nota": "Sessão conjunta às 10h, com 34 vetos na pauta; a LDO fixa meta de superávit de R$ 73,22 bilhões (0,5% do PIB) para 2027, com margem de 0,25 p.p. Mudança na meta mexe no DI longo.",
       "tipo": "ldo",
       "surpresa": null
     },
@@ -106,15 +41,48 @@
       "pais": "US",
       "evento": "Inflação ao produtor — PPI (nov)",
       "importancia": 2,
-      "anterior": "+0,3% no mês",
+      "anterior": "+0,3% no mês (núcleo +0,3%)",
+      "consenso": "−0,2% no mês (núcleo +0,2%)",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Consenso compilado pelo Yahoo Finance; em 12 meses o PPI anterior foi de 6,5%. Complementa o CPI de 10/12 depois da alta de juros do Fed em 9/12.",
+      "tipo": "ppi-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-15",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Índice Empire State — indústria de Nova York (dez)",
+      "importancia": 1,
+      "anterior": "7,8",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Primeiro termômetro regional da indústria americana em dezembro; sai junto com o PPI.",
+      "tipo": "empire-state",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-15",
+      "hora": "15h15",
+      "pais": "US",
+      "evento": "Fala de John Williams (Fed de Nova York)",
+      "importancia": 1,
+      "anterior": null,
       "consenso": null,
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Complementa o CPI de 10/12 na leitura de inflação americana depois da alta de juros do Fed em 9/12.",
-      "tipo": "ppi-eua",
+      "nota": "Primeiras falas de dirigentes do Fed depois da alta de juros de 9/12; Michelle Bowman fala às 9h e às 12h.",
+      "tipo": "fala-fed",
       "surpresa": null
     },
     {
@@ -156,7 +124,7 @@
       "evento": "Vendas no varejo dos EUA (nov)",
       "importancia": 2,
       "anterior": "+0,2% no mês",
-      "consenso": null,
+      "consenso": "0,0% no mês",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
@@ -173,7 +141,7 @@
       "evento": "Produção industrial dos EUA (nov)",
       "importancia": 1,
       "anterior": "−0,4% no mês",
-      "consenso": null,
+      "consenso": "+0,1% no mês",
       "resultado": null,
       "impacto": {
         "wdo": "volatil"
@@ -189,7 +157,7 @@
       "evento": "PMIs preliminares S&P Global dos EUA (dez)",
       "importancia": 1,
       "anterior": "indústria 53,8; serviços 53,8",
-      "consenso": null,
+      "consenso": "indústria 54,0; serviços 54,4",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
@@ -203,7 +171,7 @@
       "data": "2026-12-16",
       "hora": "a definir",
       "pais": "BR",
-      "evento": "Votação do Orçamento 2027 (LOA) na CMO — previsão",
+      "evento": "Parecer do Orçamento 2027 (LOA) na CMO — previsão",
       "importancia": 2,
       "anterior": null,
       "consenso": null,
@@ -212,7 +180,7 @@
         "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "A CMO vota o relatório final do Orçamento na quarta (O Tempo); depois segue ao plenário do Congresso. Emendas e meta fiscal de 2027 mexem no DI longo.",
+      "nota": "O relator, senador Eduardo Braga, apresenta o parecer à Comissão Mista de Orçamento; votação em sessão do Congresso prevista para quinta (17).",
       "tipo": "orcamento",
       "surpresa": null
     },
@@ -223,7 +191,7 @@
       "evento": "Inflação ao consumidor da zona do euro — final (nov)",
       "importancia": 1,
       "anterior": "prévia de nov: 3,7% em 12 meses",
-      "consenso": null,
+      "consenso": "3,7% em 12 meses",
       "resultado": null,
       "impacto": {
         "wdo": "volatil"
@@ -256,7 +224,7 @@
       "evento": "Decisão de juros do Banco da Inglaterra",
       "importancia": 2,
       "anterior": "4,00%",
-      "consenso": null,
+      "consenso": "alta para 4,25%",
       "resultado": null,
       "impacto": {
         "wdo": "volatil"
@@ -289,7 +257,7 @@
       "evento": "Pedidos de seguro-desemprego (semanal)",
       "importancia": 1,
       "anterior": "193 mil",
-      "consenso": null,
+      "consenso": "195 mil",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
@@ -313,6 +281,22 @@
       },
       "nota": "Sai junto com os pedidos de seguro-desemprego.",
       "tipo": "philly-fed",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-17",
+      "hora": "a definir",
+      "pais": "BR",
+      "evento": "Votação do Orçamento 2027 (LOA) em sessão do Congresso — previsão",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "Votação prevista antes do recesso, que começa em 22/12; o tamanho das despesas e das emendas mexe no prêmio do DI longo.",
+      "tipo": "orcamento",
       "surpresa": null
     },
     {
@@ -362,6 +346,22 @@
       },
       "nota": "Inclui expectativas de inflação do consumidor americano, acompanhadas pelo Fed.",
       "tipo": "umich",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-22",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Confiança do consumidor — Conference Board (dez)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
+      "tipo": "conference-board",
       "surpresa": null
     }
   ]
