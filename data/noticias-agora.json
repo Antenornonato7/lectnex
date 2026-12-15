@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T11:38-03:00",
+  "atualizado_em": "2026-12-15T12:09-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     163331.0
+     163394.0
     ],
     [
-     "11:23",
-     163358.0
+     "11:25",
+     163534.0
+    ],
+    [
+     "11:30",
+     163772.0
+    ],
+    [
+     "11:35",
+     163964.0
+    ],
+    [
+     "11:40",
+     164237.0
+    ],
+    [
+     "11:45",
+     164135.0
+    ],
+    [
+     "11:50",
+     164610.0
+    ],
+    [
+     "11:54",
+     164648.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.7836
+     5.7821
     ],
     [
-     "11:38",
-     5.7803
+     "11:40",
+     5.7771
+    ],
+    [
+     "11:45",
+     5.7698
+    ],
+    [
+     "11:50",
+     5.7688
+    ],
+    [
+     "11:55",
+     5.7708
+    ],
+    [
+     "12:00",
+     5.7756
+    ],
+    [
+     "12:05",
+     5.7726
+    ],
+    [
+     "12:09",
+     5.7731
     ]
    ]
   },
@@ -406,7 +454,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.36,
     "dolar30": -0.22
    },
    {
@@ -420,7 +468,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.36,
     "dolar30": -0.22
    },
    {
@@ -436,8 +484,8 @@
      "FLRY3",
      "ITUB4"
     ],
-    "ibov30": null,
-    "dolar30": -0.31
+    "ibov30": 0.56,
+    "dolar30": -0.34
    },
    {
     "hora": "11:11",
@@ -450,8 +498,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.37
+    "ibov30": 0.73,
+    "dolar30": -0.42
    },
    {
     "hora": "11:21",
@@ -464,8 +512,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.74,
+    "dolar30": -0.4
    }
   ]
  },
@@ -1029,7 +1077,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T11:38-03:00",
+ "atualizado_em": "2026-12-15T12:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1131,6 +1179,17 @@
    "tickers": []
   },
   {
+   "titulo": "Inflação ainda pesa e analistas veem corte de juro no 2º semestre de 2027",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZHNsRTJ0cFdPWnNLT1I3YTNta0NUSkhGVFluY242UTRPbWJkNldBLUk1eURzeDJ1dlpwS2hGU0IwWW9sX3ktN29MQU50NlNMd2diSExxWm1NbTJWNUpOLTFvazFxMmQ0eHZIUE92MllEWk5GY1g3U1VoTFEyeUlwRkpLWkZRNWFGS2N0ZmdLTVRxMFB4Wl9nbFhEcWd6R2VqSTZVTUNaS25IMHFvZFhjRXE5Nm1uTGliQ2s4ZmdSUW40RHUwOW1IWXZ6UG8?oc=5",
+   "publicado": "2026-12-15T10:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa tenta reação após mínima desde janeiro; petróleo volta a cair e fiscal preocupa",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPUUgwNjBFNDh6SUg2cHo5cEV4ZDg1SENFLWVBU3VFLURWa1ZhZ1BTVUpqbEFUZHlDZWJaZWtXRHI5c1JBMHFZOEQzTV9CM3g5UnVnT1NzT0RIQUZ1emk1d3Z1ZEFxWWttVElB?oc=5",
@@ -1206,37 +1265,21 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar avança com ata do Copom e dados dos EUA; Bolsa recua",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/acompanhe-a-cotacao-do-dolar-nesta-terca-feira-15.shtml",
-   "publicado": "2026-12-15T09:32-03:00",
+   "titulo": "Pacote fiscal não freia dívida, que passará de 100% do PIB, diz estudo de consultoria da Câmara",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
+   "publicado": "2026-12-15T10:00-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai com Petrobras (PETR4) e ata do Copom; dólar sobe e atinge R$ 5,80",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDTWJIVEhIQmN4MFRhTURWQUJvRzkwd0J1VWUxNEFaMW9sV0JwNU5aZTRlYnlkYzBULTdOMzhRSHdqLXdQUVRvalcxSW1Pb0VMNUhUT2JKRWN3cm1iUjA1NFdPei1PeWo2ekp4TA?oc=5",
-   "publicado": "2026-12-15T08:59-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/copom-ata-desaceleracao-economia-pressao-inflacao-juros/",
-   "publicado": "2026-12-15T08:49-03:00",
+   "titulo": "Dólar avança com ata do Copom e dados dos EUA; Bolsa recua",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/acompanhe-a-cotacao-do-dolar-nesta-terca-feira-15.shtml",
+   "publicado": "2026-12-15T09:32-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
