@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T13:43-03:00",
+  "atualizado_em": "2026-12-15T13:45-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -171,11 +171,11 @@
     ],
     [
      "13:25",
-     163677.0
+     163497.0
     ],
     [
-     "13:28",
-     163655.0
+     "13:30",
+     163564.0
     ]
    ]
   },
@@ -408,11 +408,11 @@
     ],
     [
      "13:40",
-     5.7943
+     5.7934
     ],
     [
-     "13:43",
-     5.7956
+     "13:45",
+     5.7966
     ]
    ]
   },
@@ -749,7 +749,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.17,
+    "ibov30": 0.06,
     "dolar30": -0.13
    },
    {
@@ -764,7 +764,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.08
+    "dolar30": 0.07
    }
   ]
  },
@@ -1413,7 +1413,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T13:43-03:00",
+ "atualizado_em": "2026-12-15T13:45-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1421,10 +1421,8 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1459,18 +1457,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai 3% na semana com repercussão do pacote fiscal e decisões de juros",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZ3hiSTh4MUNaSkZpeWIyN3EyaTVjc2xLUVAzY0ZZRTl5SXdrTjMzNVpSVUliU0pmM2kwNDl2Vktfa1JrS1lNZWhwamNVRjV2Z1Qyb01vX0FpaGNGNUp3LTEyS1R6QUJpX2E4dVZkZVVJR2xMMDdub3I2WlBSVmE5dkRFR0VoTmN4TU8xbm05VGI5bTRpTldxVWNmU3ZjQzZnaW9qNHNJemljOUUweUlLRUdYOS1xYUtSczlINnBQUTdjZ29Vb3FkQUJFMGllRUJka1RlM2Z6XzZ5RWhV?oc=5",
-   "publicado": "2026-12-15T12:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
    ],
    "tickers": []
   },
@@ -1555,45 +1541,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fim da escala 6×1 entra na conta e Itaú BBA rebaixa Fleury (FLRY3); veja o que esperar da ação",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeGFyQ0ZqZEcxUHN5aDBGaGUwbmItcFM4ZEdUc0djY1hvTWtRMFNaRDYzMEdRY3ZEREgwalRCa2JUUEk3SGVzYTZNbFVmYU5GRHhiWlFJUXN2MUdER1FLY2JuU0ZSR0x3OHNlaGFEb0VrN1ZFb2dSaEV2cWhnbWVmZmlrMzA1c1hUR3VnSjhYZ3hnN2VWRlR6Y0YzRHFTMm5DTFpVSkVCZFRMbFY5eUgzdjU5NjI1Qk0xQ0hTc1I4RmlWRVlrNFE?oc=5",
-   "publicado": "2026-12-15T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "FLRY3",
-    "ITUB4"
-   ]
-  },
-  {
-   "titulo": "Ibovespa tenta reação após mínima desde janeiro; petróleo volta a cair e fiscal preocupa",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPUUgwNjBFNDh6SUg2cHo5cEV4ZDg1SENFLWVBU3VFLURWa1ZhZ1BTVUpqbEFUZHlDZWJaZWtXRHI5c1JBMHFZOEQzTV9CM3g5UnVnT1NzT0RIQUZ1emk1d3Z1ZEFxWWttVElB?oc=5",
-   "publicado": "2026-12-15T10:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Canada inflation cools to 2.4%, boosting odds of a rate hike pause — for now",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/canada-inflation-bank-of-canada-interest-rates.html",
-   "publicado": "2026-12-15T10:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
