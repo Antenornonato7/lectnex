@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T17:08-03:00",
+  "atualizado_em": "2026-12-15T17:38-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     162955.0
+     162895.0
+    ],
+    [
+     "16:55",
+     163042.0
+    ],
+    [
+     "17:00",
+     163055.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.771
+     5.7696
     ],
     [
-     "17:08",
-     5.7712
+     "17:10",
+     5.7716
+    ],
+    [
+     "17:15",
+     5.7723
+    ],
+    [
+     "17:20",
+     5.7706
+    ],
+    [
+     "17:25",
+     5.7725
+    ],
+    [
+     "17:30",
+     5.7746
+    ],
+    [
+     "17:35",
+     5.774
+    ],
+    [
+     "17:38",
+     5.7742
     ]
    ]
   },
@@ -1173,7 +1205,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.25,
+    "ibov30": -0.28,
     "dolar30": -0.1
    },
    {
@@ -1186,7 +1218,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.27,
     "dolar30": -0.08
    },
    {
@@ -1201,7 +1233,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.05
    },
    {
     "hora": "16:37",
@@ -1214,7 +1246,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.05
    },
    {
     "hora": "16:51",
@@ -1229,7 +1261,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.01
    },
    {
     "hora": "17:00",
@@ -1242,7 +1274,21 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.03
+   },
+   {
+    "hora": "17:00",
+    "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.03
    },
    {
     "hora": "17:05",
@@ -1256,7 +1302,46 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.09
+   },
+   {
+    "hora": "17:06",
+    "titulo": "Soja, milho e trigo caem em Chicago, mas dólar sustenta preços no Brasil",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1BsWnZ5WFRKcTIwSmFNVWNSb0dnOGZwUWw5cTdzSFBNbnZSRFF1bEgzdTZhWFhsVUVjT2tUY1BwYUJqd0F4VjY1OWFMYWU4c25RVTZmRl8wR09zaFMtU2N1ZC1lUW9OcDR0QU11cVlsQnU3UkZ4YVVFelVoT1hVRko2dlpsMW9TUEJRX3RFX0NDbXE4WTJtVlgzY2hxOHVwdUlneENVdFQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "17:13",
+    "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.05
+   },
+   {
+    "hora": "17:13",
+    "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRdIB2gFBVV95cUxQWFhTLTQ0c2ZsejNTbTlUWnJwWnViZEpmMzdZWkZhYUExM3B3eDRRdkFuYW5xbWVQbWNOc1JkZ2hoa2VkejNFYk9MUjZaWmtVUlEtX1VtSTFWUkdKZjVrZDUtbmp6cWtXWEdrVXhNSk5CVkhlRXNHVGFPN1BBWE5KM3A2VmlXVUh3RXNBMVdSYzN5U0JOXzFlbGhDblhaWUFsWFlfa1BmbGlrMC1VYlkyNlZ3a2xYbnJleThVZ0lPUnVxaGlhX2EzcFN2SjIzSWFkSndtMkU1bERjZw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.05
    }
   ]
  },
@@ -2010,6 +2095,18 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
@@ -2018,6 +2115,39 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Soja, milho e trigo caem em Chicago, mas dólar sustenta preços no Brasil",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1BsWnZ5WFRKcTIwSmFNVWNSb0dnOGZwUWw5cTdzSFBNbnZSRFF1bEgzdTZhWFhsVUVjT2tUY1BwYUJqd0F4VjY1OWFMYWU4c25RVTZmRl8wR09zaFMtU2N1ZC1lUW9OcDR0QU11cVlsQnU3UkZ4YVVFelVoT1hVRko2dlpsMW9TUEJRX3RFX0NDbXE4WTJtVlgzY2hxOHVwdUlneENVdFQ?oc=5",
+   "publicado": "2026-12-15T17:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRQ?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRdIB2gFBVV95cUxQWFhTLTQ0c2ZsejNTbTlUWnJwWnViZEpmMzdZWkZhYUExM3B3eDRRdkFuYW5xbWVQbWNOc1JkZ2hoa2VkejNFYk9MUjZaWmtVUlEtX1VtSTFWUkdKZjVrZDUtbmp6cWtXWEdrVXhNSk5CVkhlRXNHVGFPN1BBWE5KM3A2VmlXVUh3RXNBMVdSYzN5U0JOXzFlbGhDblhaWUFsWFlfa1BmbGlrMC1VYlkyNlZ3a2xYbnJleThVZ0lPUnVxaGlhX2EzcFN2SjIzSWFkSndtMkU1bERjZw?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   }
@@ -2049,7 +2179,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T17:08-03:00",
+ "atualizado_em": "2026-12-15T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2064,10 +2194,67 @@
  ],
  "noticias": [
   {
+   "titulo": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+   "publicado": "2026-12-15T17:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T17:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRdIB2gFBVV95cUxQWFhTLTQ0c2ZsejNTbTlUWnJwWnViZEpmMzdZWkZhYUExM3B3eDRRdkFuYW5xbWVQbWNOc1JkZ2hoa2VkejNFYk9MUjZaWmtVUlEtX1VtSTFWUkdKZjVrZDUtbmp6cWtXWEdrVXhNSk5CVkhlRXNHVGFPN1BBWE5KM3A2VmlXVUh3RXNBMVdSYzN5U0JOXzFlbGhDblhaWUFsWFlfa1BmbGlrMC1VYlkyNlZ3a2xYbnJleThVZ0lPUnVxaGlhX2EzcFN2SjIzSWFkSndtMkU1bERjZw?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Soja, milho e trigo caem em Chicago, mas dólar sustenta preços no Brasil",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1BsWnZ5WFRKcTIwSmFNVWNSb0dnOGZwUWw5cTdzSFBNbnZSRFF1bEgzdTZhWFhsVUVjT2tUY1BwYUJqd0F4VjY1OWFMYWU4c25RVTZmRl8wR09zaFMtU2N1ZC1lUW9OcDR0QU11cVlsQnU3UkZ4YVVFelVoT1hVRko2dlpsMW9TUEJRX3RFX0NDbXE4WTJtVlgzY2hxOHVwdUlneENVdFQ?oc=5",
+   "publicado": "2026-12-15T17:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
    "publicado": "2026-12-15T17:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -2094,18 +2281,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-   "publicado": "2026-12-15T16:39-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
@@ -2153,17 +2328,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
-   "publicado": "2026-12-15T16:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
