@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T18:15-03:00",
+  "atualizado_em": "2026-12-15T18:18-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -796,7 +796,11 @@
     ],
     [
      "18:15",
-     5.7778
+     5.7787
+    ],
+    [
+     "18:18",
+     5.7791
     ]
    ]
   },
@@ -2235,7 +2239,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T18:15-03:00",
+ "atualizado_em": "2026-12-15T18:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2245,9 +2249,23 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Mais da metade dos gestores veem o Ibovespa acima dos 180 mil pontos e apostam em queda da Selic em 2027, diz BofA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWmpXaWlOXzh5dkpNZVROdkR1aFc3UXp4MWFnMFpTQ1FUcTZIMzg4RnZ2SWVZbW9ER29oMDhKZ2ktTjFkVFBIZDZPNlNFYzBfNE1NSFFMUzZHeW1YUGlQRDZUdFZCLWF3ZWpZc0JjWVpncDhubVllU0VWb2FMNHljVlN5bEVYSE1fcGFTQmMtRWg2aHpxYzNrV2stOUcwRno3MEhNZ1V4U0tQUG94ckkyaGlwb2sxcWV5by00ZUw0YXo4cUxrb0l1NlRfek9oeV95MEllX3plVkRoLWVOUjBWTQ?oc=5",
+   "publicado": "2026-12-15T17:56-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
    "fonte": "CNBC",
@@ -2257,6 +2275,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista encerra perto da estabilidade em dia de liquidez mais baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUXZpZjl5R3JsbDgxdGVXd0w3T1hmVTYybm11NDYybTBoQ3d2elpFNTFBRGRWb09EYWdaWjJzTG5Nd0UyU0g1VE9sVFc2eWUzVFIyYXpZLUM5LXludUI1bWQ1Ym9Cd0x4MVhGblhMa05kTDFIM0x5ZTVMU1dyQmpud1Z5S2xyTjdNVmtabExzNVgzNWxfT0NKNTBhaUVzWGJnVUMxcmRvel9Eb2d4emZnVE5VaEpKemdqWEdkY2QxU0tTa3lpdFVmdVRRRdIB2gFBVV95cUxQWFhTLTQ0c2ZsejNTbTlUWnJwWnViZEpmMzdZWkZhYUExM3B3eDRRdkFuYW5xbWVQbWNOc1JkZ2hoa2VkejNFYk9MUjZaWmtVUlEtX1VtSTFWUkdKZjVrZDUtbmp6cWtXWEdrVXhNSk5CVkhlRXNHVGFPN1BBWE5KM3A2VmlXVUh3RXNBMVdSYzN5U0JOXzFlbGhDblhaWUFsWFlfa1BmbGlrMC1VYlkyNlZ3a2xYbnJleThVZ0lPUnVxaGlhX2EzcFN2SjIzSWFkSndtMkU1bERjZw?oc=5",
+   "publicado": "2026-12-15T17:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -2272,6 +2301,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
+   "publicado": "2026-12-15T17:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Taxas dos DIs caem em dia de ata do Copom e recuo dos rendimentos dos Treasuries",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSEpLM3hteXNaeFNuY3JWcThTTVE5UGZ6YS16UTZ6TkVwTXBLU1lhbl9BUjFiOHREcFFPT3RScWRESHVZWC1iQUhicWhtN043STFraTlzZUVyMjhBNTBZRWNMOWFYSWFxeGt1Q2lRSi1FajZldDA3RTdBRjRfTnJzakh4MlFBSm9rdTFfUVIwakwyem83OUlXLXNuWmV1YUlna0t3SDJHQ3pVdFRCSXpFM3ZiRG5XZExZSjVv0gHAAUFVX3lxTE9WUGxxTG1NYXAtZEtsaFJQQ0tyeDlyZWhEOEVVNnJiWnJuMFZuVUt1MFFNcThvNjkyM1dxYkw4ei0wSEF3YlhqLWxTWUZjbzlIZ01nUm9JNzhEQVJ4eEpqU2x1YW1KeWttMlpOOUpJQ19GVmFTYWFMSDlNWmhkaHZhTi1MYjRfcUNIV3RKSDhfdmh6VWVoaEx6Mm1GWHlXaXdmUksyWEU2cUxlSFJadEJXVWE4WUF2bFNROGF1bUxiMA?oc=5",
@@ -2280,6 +2321,17 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ações para 2027: Santander escala 7 papéis na bolsa brasileira, mas mantém pé atrás com Brasil",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMi11WUh3MHJ4WUpLSUxqUkQzek1nWTVyYUpTMjF4WXh5RW8tYkVqZDlHMFI4WnBwOUh2cTlEVVlqd3BsalFfanBFMHpNTnFreDZpRGZVQWFxeUVpRXM3WkctY0tUb05xUWJ2d1pMQ2YwYThoZFFRdnFZOGhxM0N1OEhWRnVXS3FLbjVJZXl5cWF0LVRLQWtwZ241dGRHdzBZekZGbFZXODVFbUsxVlROTXFfS2poSnlOWmYzdUpUNXh2aXZqQ2dN?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -2297,6 +2349,29 @@
    "tickers": []
   },
   {
+   "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+   "publicado": "2026-12-15T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
+   "publicado": "2026-12-15T16:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Prediction markets see a lower likelihood of the S&P 500 ending the year in positive territory",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/15/prediction-markets-sp-500-year-end-performance.html",
@@ -2304,6 +2379,17 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro sobe mais de 1% em recuperação e ignora valorização do dólar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jYUx3UUdpV0V4eTItV05fWXl0TXRJQ19IX0EydDlObUdHMXF1QkQ0QTdPempQTHRIT0lSZ0daSWt4aHNVWEpYNnU3X2hwdWVnV3h6bFhLckxZcDNXa0E?oc=5",
+   "publicado": "2026-12-15T16:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
