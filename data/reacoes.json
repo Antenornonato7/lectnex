@@ -2558,8 +2558,35 @@
    "wdo": -0.049,
    "di_bps": 0.2,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+  },
+  {
+   "id": "2026-12-15|08h|ata-copom",
+   "data": "2026-12-15",
+   "hora": "08h",
+   "tipo": "ata-copom",
+   "evento": "Ata do Copom (reunião de 9/12)",
+   "pais": "BR",
+   "resultado": "Tom duro: restrição monetária maior e por mais tempo; sem data nem tamanho para mexer na Selic; IPCA de 2027 projetado em 5,1%",
+   "consenso": null,
+   "surpresa": null,
+   "win": 0.081,
+   "win_abertura": true,
+   "wdo": -0.054
+  },
+  {
+   "id": "2026-12-15|10h30|ppi-eua",
+   "data": "2026-12-15",
+   "hora": "10h30",
+   "tipo": "ppi-eua",
+   "evento": "Inflação ao produtor — PPI (nov)",
+   "pais": "US",
+   "resultado": "−0,1% no mês (12 meses: +5,7%)",
+   "consenso": "−0,2% no mês (núcleo +0,2%)",
+   "surpresa": "acima",
+   "win": -0.324,
+   "wdo": 0.206
   }
  ],
- "atualizado_em": "2026-12-11T12:50:32-03:00",
+ "atualizado_em": "2026-12-15T12:50:33-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
