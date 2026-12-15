@@ -65,7 +65,8 @@
     "wdo": "volatil"
    },
    "nota": "Detalha a manutenção da Selic em 13,75%; o mercado busca pistas sobre quando o ciclo de cortes pode ser retomado.",
-   "tipo": "ata-copom"
+   "tipo": "ata-copom",
+   "resultado": "Tom duro: restrição monetária maior e por mais tempo; sem data nem tamanho para mexer na Selic; IPCA de 2027 projetado em 5,1%"
   },
   {
    "data": "2026-12-15",
@@ -93,7 +94,12 @@
    },
    "nota": "Consenso compilado pelo Yahoo Finance; em 12 meses o PPI anterior foi de 6,5%. Complementa o CPI de 10/12 depois da alta de juros do Fed em 9/12.",
    "tipo": "ppi-eua",
-   "consenso": "−0,2% no mês (núcleo +0,2%)"
+   "consenso": "−0,2% no mês (núcleo +0,2%)",
+   "resultado": "−0,1% no mês (12 meses: +5,7%)",
+   "surpresa": {
+    "direcao": "acima",
+    "reacao": "Inflação ao produtor acima do esperado costuma pressionar os juros americanos e o dólar global, com WDO e DI tendendo a subir e o WIN a sofrer."
+   }
   },
   {
    "data": "2026-12-15",
@@ -106,7 +112,8 @@
     "wdo": "volatil"
    },
    "nota": "Primeiro termômetro regional da indústria americana em dezembro; sai junto com o PPI.",
-   "tipo": "empire-state"
+   "tipo": "empire-state",
+   "resultado": "15,9"
   },
   {
    "data": "2026-12-15",
