@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T13:45-03:00",
+  "atualizado_em": "2026-12-15T13:48-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -175,7 +175,11 @@
     ],
     [
      "13:30",
-     163564.0
+     163567.0
+    ],
+    [
+     "13:33",
+     163600.0
     ]
    ]
   },
@@ -412,7 +416,11 @@
     ],
     [
      "13:45",
-     5.7966
+     5.7951
+    ],
+    [
+     "13:48",
+     5.7928
     ]
    ]
   },
@@ -1413,7 +1421,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T13:45-03:00",
+ "atualizado_em": "2026-12-15T13:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1421,8 +1429,10 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1448,6 +1458,21 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa opera instável com Petrobras (PETR4) e ata do Copom; dólar sobe",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDTWJIVEhIQmN4MFRhTURWQUJvRzkwd0J1VWUxNEFaMW9sV0JwNU5aZTRlYnlkYzBULTdOMzhRSHdqLXdQUVRvalcxSW1Pb0VMNUhUT2JKRWN3cm1iUjA1NFdPei1PeWo2ekp4TA?oc=5",
+   "publicado": "2026-12-15T13:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
@@ -1476,7 +1501,7 @@
   {
    "titulo": "Juros futuros têm variações modestas após Copom citar desaceleração em ata",
    "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WM1lfeUt6UWRpdkZKb204OE1uQk5wSTBUaGNpZllWWkRwT1R0eWtQNlgweF9rS0FlemFIaFMzeVVDa1NlNk5WR19VZHNxazdlRkkwOGpBeDEyU19WLTNGemNhajU2RVZOWm9YeEdxSmtDYjFiVGNsbWJtSFQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOVpHVThIWVJ3OGdBVUFSMGJkRDZuWjFxNXQ3Y25xLTJXcHRRVWdnSERfS2FyUTdSN2hMcEFBa0h0MS15Z3ZwbWVqeEVhdmNmWk1uYUdRQnI2aXhPekd6RElNNGE0b01sVkQ0VFZTREw2TEtiQlpXWmRYb1dZTUZrV2dqYTNLY2kyZnF0TnRYMXNHTVJHU2FRSV9XUVRFU1J3ODFpZ2steVdvRFNzMEZBamZtTERBQlJlZER2ZzJGcmpYZEx3alE?oc=5",
    "publicado": "2026-12-15T12:10-03:00",
    "impacto": "alto",
    "ativos": [
@@ -1490,18 +1515,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaFVWcHdJTUhabXMwTDIxYmlLX3J3N25ydzJfcWZPRlJ2YVU4UU9HSHVXdFNnemZpbEpReG9lSmJCRU1zS2thNGtDb2RuMDFtVmtOQVJFeUZHVFB3cFZpdV94V0lDQzlub1VEdDFVQjZuaG5FS2YyNkpNNTJVOTFpbzE4NXlaRkRfMnd5elhjWEVtSkVmbE1jYW1iVldhdWFjTXpXQkNpYW55WjRFaVNRdlRSWkZFTUI3bEozdHhDSkE3SWZ4aGxpbmxtYS1qNy1T?oc=5",
    "publicado": "2026-12-15T12:07-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar toca R$ 5,80, mas reduz alta com ata do Copom e exterior no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdDNIbVk3UUV1LURsdEczNmlIZ3RYaUtJN0phTGZuNXBqeWkxakYtb2V1S3pIOW81MXJEVnRxaC0tTnc4dmV0XzdzNEpoSVJKdnhtVExnN3ljS0RVSVdrSDZnWVJLS2xTaDVFUERnRnRqZWx5anpZMnFXRE1waDRsemx2Wkh5ellXWDduaTVRQm9neTNFSmkxM1VHYS3SAaIBQVVfeXFMUDBzam5heVQ0U1RMcURNM2dFSkt6OTVIT2NxeENCYkNaUzVIaFo3ejhLNVFySGQxSTVrYVdOcjN6ZnNnR1ZEaDFWU2wyWi15Y19fYURieEJ3bmtWLVN3aFFkRnFIUzZqc3BCSjdyeU5uUUhfZlVGSkpXdHJfYS1jY042bGFndzlHWkJDczgwQlJaTEszbmRXTlQ3Rnl1ZTU4TVVR?oc=5",
-   "publicado": "2026-12-15T11:48-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1541,6 +1554,33 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fim da escala 6×1 entra na conta e Itaú BBA rebaixa Fleury (FLRY3); veja o que esperar da ação",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeGFyQ0ZqZEcxUHN5aDBGaGUwbmItcFM4ZEdUc0djY1hvTWtRMFNaRDYzMEdRY3ZEREgwalRCa2JUUEk3SGVzYTZNbFVmYU5GRHhiWlFJUXN2MUdER1FLY2JuU0ZSR0x3OHNlaGFEb0VrN1ZFb2dSaEV2cWhnbWVmZmlrMzA1c1hUR3VnSjhYZ3hnN2VWRlR6Y0YzRHFTMm5DTFpVSkVCZFRMbFY5eUgzdjU5NjI1Qk0xQ0hTc1I4RmlWRVlrNFE?oc=5",
+   "publicado": "2026-12-15T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "FLRY3",
+    "ITUB4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa tenta reação após mínima desde janeiro; petróleo volta a cair e fiscal preocupa",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPUUgwNjBFNDh6SUg2cHo5cEV4ZDg1SENFLWVBU3VFLURWa1ZhZ1BTVUpqbEFUZHlDZWJaZWtXRHI5c1JBMHFZOEQzTV9CM3g5UnVnT1NzT0RIQUZ1emk1d3Z1ZEFxWWttVElB?oc=5",
+   "publicado": "2026-12-15T10:50-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   }
