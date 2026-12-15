@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T16:38-03:00",
+  "atualizado_em": "2026-12-15T17:08-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -314,8 +314,28 @@
      163358.0
     ],
     [
-     "16:23",
-     163328.0
+     "16:25",
+     163342.0
+    ],
+    [
+     "16:30",
+     163366.0
+    ],
+    [
+     "16:35",
+     163428.0
+    ],
+    [
+     "16:40",
+     163428.0
+    ],
+    [
+     "16:45",
+     163239.0
+    ],
+    [
+     "16:50",
+     162955.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.7748
+     5.7726
     ],
     [
-     "16:38",
-     5.7743
+     "16:40",
+     5.7739
+    ],
+    [
+     "16:45",
+     5.7724
+    ],
+    [
+     "16:50",
+     5.7711
+    ],
+    [
+     "16:55",
+     5.7723
+    ],
+    [
+     "17:00",
+     5.7708
+    ],
+    [
+     "17:05",
+     5.771
+    ],
+    [
+     "17:08",
+     5.7712
     ]
    ]
   },
@@ -1116,7 +1160,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": null,
+    "ibov30": 0.09,
     "dolar30": -0.16
    },
    {
@@ -1129,8 +1173,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.25,
+    "dolar30": -0.1
    },
    {
     "hora": "16:25",
@@ -1140,6 +1184,75 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.24,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "16:36",
+    "titulo": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.03
+   },
+   {
+    "hora": "16:37",
+    "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.03
+   },
+   {
+    "hora": "16:51",
+    "titulo": "How falling oil prices can take pressure off the Fed and help stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:00",
+    "titulo": "Ações para 2027: Santander escala 7 papéis na bolsa brasileira, mas mantém pé atrás com Brasil",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMi11WUh3MHJ4WUpLSUxqUkQzek1nWTVyYUpTMjF4WXh5RW8tYkVqZDlHMFI4WnBwOUh2cTlEVVlqd3BsalFfanBFMHpNTnFreDZpRGZVQWFxeUVpRXM3WkctY0tUb05xUWJ2d1pMQ2YwYThoZFFRdnFZOGhxM0N1OEhWRnVXS3FLbjVJZXl5cWF0LVRLQWtwZ241dGRHdzBZekZGbFZXODVFbUsxVlROTXFfS2poSnlOWmYzdUpUNXh2aXZqQ2dN?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:05",
+    "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1848,6 +1961,65 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
+   "publicado": "2026-12-15T16:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+   "publicado": "2026-12-15T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "How falling oil prices can take pressure off the Fed and help stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
+   "publicado": "2026-12-15T16:51-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ações para 2027: Santander escala 7 papéis na bolsa brasileira, mas mantém pé atrás com Brasil",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMi11WUh3MHJ4WUpLSUxqUkQzek1nWTVyYUpTMjF4WXh5RW8tYkVqZDlHMFI4WnBwOUh2cTlEVVlqd3BsalFfanBFMHpNTnFreDZpRGZVQWFxeUVpRXM3WkctY0tUb05xUWJ2d1pMQ2YwYThoZFFRdnFZOGhxM0N1OEhWRnVXS3FLbjVJZXl5cWF0LVRLQWtwZ241dGRHdzBZekZGbFZXODVFbUsxVlROTXFfS2poSnlOWmYzdUpUNXh2aXZqQ2dN?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
+   "publicado": "2026-12-15T17:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1877,7 +2049,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T16:38-03:00",
+ "atualizado_em": "2026-12-15T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1887,9 +2059,81 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar tem ligeira queda e fecha a R$ 5,77 em dia de ata de Copom e inflação nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JRkk2dkR0Q2lxSlpXT0luY2dETEQ5RkFHeDB4Uml5Y0RfNHFMaUk5bVZLUGNzVWxZRHU0TDFzZHA5cWxiQTdNUWtWejI5UFpHVXJmdF9Ua3pKenNGWkhV?oc=5",
+   "publicado": "2026-12-15T17:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ações para 2027: Santander escala 7 papéis na bolsa brasileira, mas mantém pé atrás com Brasil",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMi11WUh3MHJ4WUpLSUxqUkQzek1nWTVyYUpTMjF4WXh5RW8tYkVqZDlHMFI4WnBwOUh2cTlEVVlqd3BsalFfanBFMHpNTnFreDZpRGZVQWFxeUVpRXM3WkctY0tUb05xUWJ2d1pMQ2YwYThoZFFRdnFZOGhxM0N1OEhWRnVXS3FLbjVJZXl5cWF0LVRLQWtwZ241dGRHdzBZekZGbFZXODVFbUsxVlROTXFfS2poSnlOWmYzdUpUNXh2aXZqQ2dN?oc=5",
+   "publicado": "2026-12-15T17:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "How falling oil prices can take pressure off the Fed and help stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
+   "publicado": "2026-12-15T16:55-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publicado": "2026-12-15T16:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Maior oferta pressiona café e laranja, enquanto dólar sustenta algodão",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0doaGJVcUhwamgwb01UcWdlbDVWc0Q4NnNxZWJkMnlLbFd0UmFkN2dtenFjSGVzLTFOSHVDMzZFT2VQOTlDdlZ4MFBXMl9NeU05UTFwMXVfbnpoTm01ZDdYWko2emxCZGRUNnA3SGpNZURmVjlKcFltUzI0Sk5FQ29RM0daYzJNQ2doRmJSSXh3OVJoeXNMVzdYQ3ZGci1yaGRGUlhWNA?oc=5",
+   "publicado": "2026-12-15T16:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
+   "publicado": "2026-12-15T16:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prediction markets see a lower likelihood of the S&P 500 ending the year in positive territory",
    "fonte": "CNBC",
@@ -1961,18 +2205,6 @@
    ]
   },
   {
-   "titulo": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-   "publicado": "2026-12-15T15:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Empresas da B3 perdem R$ 179 bilhões em valor de mercado em 2026, montante superior ao do Bradesco",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZkN4bndWQVhhSjJ4UjFiUTkteU1Rei12RGdZOUU2aGV0LWVLd3pCM0dnTWU4QmtMeUs3X2lKdHhSR3pOZG42aG9HSkoxTVdoZVc4M19hZHFETmstTkJNcVZSRG1uMFZWTFptUGlMSnJJU2ZfeE9EWGFjbUVWdmpKTTZaVzBkNmxQNDFfVUkzbmozM3A1UjB0YWpZRUpBWGlDTEVpTkdDSV83cjVCaUx3eUExQ01KNjd4dnZOaEpCVVBsN3Zsajk0eEJXWU52WENKX2UwOEFkRjYwU0Zqc29n0gHkAUFVX3lxTFBuaDdmNy1YRWlnV1lRRFhfcEdQbWszWDBBZTJYWWZKWGgwR0ItSG5sNVZoSldwQmZhXzZ6bExWMFpwYWR6YzYzQXJKNm1UUW8xSnluR3lZU2k1TS1BVk9tQVBzOTgwOFY5em14c3Y4dEE1NXBKLWRPdVFsZE03QjVjZTdHckhCZ0JCbDNJSERvbkhwM01JazVwb1ZuME5vRU1pODlHbWpEblVfSW1VejJOZHJsTVlZY0ZzZ1FoTS1UREcxMkpxS1UzVWY5OV9zQkkxQ3JWM2Y2RVZRYW1YQTZrRmZQeg?oc=5",
@@ -1985,18 +2217,6 @@
     "B3SA3",
     "BBDC4"
    ]
-  },
-  {
-   "titulo": "Gestores de US$ 37 bilhões pioram visão sobre o Brasil e já veem risco de recessão em 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQai1YUldLM1J2a1ZwZTE1TVBidW05OFc5SVJRcDBub0doOVVadTVpZWZFb1JPYmxUMkFDWVA3OXdxNjhvNllwbE5KWTlJdlNZbzBBQ0Z4WnZHeGhHVVRwZXpsVWR0bWxXdjZSQzdsWEdVYnBTV294dzNiaExRai00eE5nb1Q4WUZSRGROSVNXbkFNWTViUFZ2aS1vS3hRNVMzSENVaTkzTnFmLVJkNGR3UzVEb09YdDQtVW9nNmpqakFEX1FJaGMwS1BxeW45c0szRkxwb214S2JlMEJmNlZCaDFB0gHnAUFVX3lxTE03SlU1a0ZqQmNLMTFRbHlBWE1pWXlQTVZEV2l4SnVVM29PYWpHdzBRTTZVaGx5X0xFS2tBc1EyZXhZVTF0MnllcnQ0SUtIa3BxS0NLNXNsOGxIcjg3RUlxbG01SHJfOHRaVmdjSlJkN2VJM3hFYUZlajFkQmtMbVRERW1sSXdJbmJsMjdBWVIydW1kY3l0MUZBZGQ1ckZpY3phbHZYNlg5OXpaTmRpNktjOW9VQVNidW8zWWJXbzdtMDNGYmVicVhRejJ6d1FMWC05MktWUFpLMDNlb0U4c2NheEtBSkRtVQ?oc=5",
-   "publicado": "2026-12-15T15:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
