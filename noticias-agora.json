@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T18:20-03:00",
+  "atualizado_em": "2026-12-15T18:23-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     162886.0
+     162508.0
     ]
    ]
   },
@@ -800,7 +800,11 @@
     ],
     [
      "18:20",
-     5.7803
+     5.7816
+    ],
+    [
+     "18:23",
+     5.7816
     ]
    ]
   },
@@ -1388,7 +1392,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.07
    }
   ]
  },
@@ -2210,6 +2214,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Juros futuros recuam com melhora externa e ata do Copom, em dia de liquidez baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYVIwVG1Ya1kxdUVlNkZRNWFlTHpPeVZOWXFlX3J1aWx3LWFwdkk4d0luMkxKZzE0TERyWjhhZWtVVU5DWmkyZlpoZktiTWNfdzhhNWlUY0dBcXB5X2lQSTlxRHhPd0tIN1J4X3BWd0dacEpNQWR4QVF6di02U0pFLW5BVmZPV2QtZkpQTE40Zlg0RXgxRURUTkFRc0hKTkVDbGhZWEQ2Sjg4b1pocVFTMG04eGFoQ1RRbmJGdWRFdTMyXzNJTlNzVXJjMHFEdWtqZ0tWZNIB4wFBVV95cUxNMGpOMDRCdTlnLVFsVEx1ekdIV3cwOXo4RGt5VmhNSmVXTTFPS1pCa2lWTWxvNlpONGFpTXAzWEN0WUwxYjJzZEt5RktwR2RiMm5ZcWlPTVQ2NU9YX1U3cEd4bWp1Qy1GMFJTajA5VkpKUEl3VE5NcllrRm5RVnV1TUNHNUR3ZXZsRGU2QU1mendZMVVnYmpfVU14WFVPNV9PeVk3eEdsS2NnRGF6b1RxVE14NHZVSlhZWDByYkgxa1F4X2YxTFRlaFdEOThuNmlkeU1Nd0FFZ3EtTllFUFF5WTZDaw?oc=5",
+   "publicado": "2026-12-15T18:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2239,7 +2255,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T18:20-03:00",
+ "atualizado_em": "2026-12-15T18:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2253,6 +2269,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Juros futuros recuam com melhora externa e ata do Copom, em dia de liquidez baixa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYVIwVG1Ya1kxdUVlNkZRNWFlTHpPeVZOWXFlX3J1aWx3LWFwdkk4d0luMkxKZzE0TERyWjhhZWtVVU5DWmkyZlpoZktiTWNfdzhhNWlUY0dBcXB5X2lQSTlxRHhPd0tIN1J4X3BWd0dacEpNQWR4QVF6di02U0pFLW5BVmZPV2QtZkpQTE40Zlg0RXgxRURUTkFRc0hKTkVDbGhZWEQ2Sjg4b1pocVFTMG04eGFoQ1RRbmJGdWRFdTMyXzNJTlNzVXJjMHFEdWtqZ0tWZNIB4wFBVV95cUxNMGpOMDRCdTlnLVFsVEx1ekdIV3cwOXo4RGt5VmhNSmVXTTFPS1pCa2lWTWxvNlpONGFpTXAzWEN0WUwxYjJzZEt5RktwR2RiMm5ZcWlPTVQ2NU9YX1U3cEd4bWp1Qy1GMFJTajA5VkpKUEl3VE5NcllrRm5RVnV1TUNHNUR3ZXZsRGU2QU1mendZMVVnYmpfVU14WFVPNV9PeVk3eEdsS2NnRGF6b1RxVE14NHZVSlhZWDByYkgxa1F4X2YxTFRlaFdEOThuNmlkeU1Nd0FFZ3EtTllFUFF5WTZDaw?oc=5",
+   "publicado": "2026-12-15T18:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Mais da metade dos gestores veem o Ibovespa acima dos 180 mil pontos e apostam em queda da Selic em 2027, diz BofA",
    "fonte": "Money Times",
@@ -2379,17 +2407,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ouro sobe mais de 1% em recuperação e ignora valorização do dólar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jYUx3UUdpV0V4eTItV05fWXl0TXRJQ19IX0EydDlObUdHMXF1QkQ0QTdPempQTHRIT0lSZ0daSWt4aHNVWEpYNnU3X2hwdWVnV3h6bFhLckxZcDNXa0E?oc=5",
-   "publicado": "2026-12-15T16:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
