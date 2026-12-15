@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-15",
-  "atualizado_em": "2026-12-15T11:35-03:00",
+  "atualizado_em": "2026-12-15T11:38-03:00",
   "ibov": {
    "anterior": 163550.44,
    "pontos": [
@@ -71,7 +71,11 @@
     ],
     [
      "11:20",
-     163119.0
+     163331.0
+    ],
+    [
+     "11:23",
+     163358.0
     ]
    ]
   },
@@ -204,7 +208,11 @@
     ],
     [
      "11:35",
-     5.7868
+     5.7836
+    ],
+    [
+     "11:38",
+     5.7803
     ]
    ]
   },
@@ -429,7 +437,7 @@
      "ITUB4"
     ],
     "ibov30": null,
-    "dolar30": -0.26
+    "dolar30": -0.31
    },
    {
     "hora": "11:11",
@@ -443,7 +451,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.37
    },
    {
     "hora": "11:21",
@@ -1021,7 +1029,7 @@
    "em": "2026-12-15T11:53:10+00:00"
   }
  ],
- "atualizado_em": "2026-12-15T11:35-03:00",
+ "atualizado_em": "2026-12-15T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1210,7 +1218,7 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa opera instável com ata do Copom; dólar sobe",
+   "titulo": "Tempo real: Ibovespa cai com Petrobras (PETR4) e ata do Copom; dólar sobe e atinge R$ 5,80",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDTWJIVEhIQmN4MFRhTURWQUJvRzkwd0J1VWUxNEFaMW9sV0JwNU5aZTRlYnlkYzBULTdOMzhRSHdqLXdQUVRvalcxSW1Pb0VMNUhUT2JKRWN3cm1iUjA1NFdPei1PeWo2ekp4TA?oc=5",
    "publicado": "2026-12-15T08:59-03:00",
@@ -1220,7 +1228,9 @@
     "WDO",
     "DI"
    ],
-   "tickers": []
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
