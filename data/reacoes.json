@@ -2585,8 +2585,34 @@
    "surpresa": "acima",
    "win": -0.324,
    "wdo": 0.206
+  },
+  {
+   "id": "2026-12-15|10h|ldo",
+   "data": "2026-12-15",
+   "hora": "10h",
+   "tipo": "ldo",
+   "evento": "Votação da LDO de 2027 em sessão do Congresso",
+   "pais": "BR",
+   "resultado": "Não houve votação: sessão conjunta remarcada por Alcolumbre para quinta (17), às 12h, sem acordo fechado (Estadão Conteúdo)",
+   "consenso": null,
+   "surpresa": null,
+   "win": 0.091,
+   "wdo": 0.01
+  },
+  {
+   "id": "2026-12-16|10h30|varejo-eua",
+   "data": "2026-12-16",
+   "hora": "10h30",
+   "tipo": "varejo-eua",
+   "evento": "Vendas no varejo dos EUA (nov)",
+   "pais": "US",
+   "resultado": "0,0% no mês",
+   "consenso": "0,0% no mês",
+   "surpresa": "em linha",
+   "win": 0.244,
+   "wdo": 0.016
   }
  ],
- "atualizado_em": "2026-12-15T12:50:33-03:00",
+ "atualizado_em": "2026-12-16T12:50:34-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
