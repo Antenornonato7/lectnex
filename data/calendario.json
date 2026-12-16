@@ -1,93 +1,6 @@
 {
-  "atualizado_em": "2026-12-15T21:30:00-03:00",
+  "atualizado_em": "2026-12-16T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-15",
-      "hora": "08h",
-      "pais": "BR",
-      "evento": "Ata do Copom (reunião de 9/12)",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Tom duro: restrição monetária maior e por mais tempo; sem data nem tamanho para mexer na Selic; IPCA de 2027 projetado em 5,1%",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Detalha a manutenção da Selic em 13,75%; o mercado busca pistas sobre quando o ciclo de cortes pode ser retomado.",
-      "tipo": "ata-copom",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-15",
-      "hora": "10h",
-      "pais": "BR",
-      "evento": "Votação da LDO de 2027 em sessão do Congresso",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Não houve votação: sessão conjunta remarcada por Alcolumbre para quinta (17), às 12h, sem acordo fechado (Estadão Conteúdo)",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Sessão conjunta às 10h, com 34 vetos na pauta; a LDO fixa meta de superávit de R$ 73,22 bilhões (0,5% do PIB) para 2027, com margem de 0,25 p.p. Mudança na meta mexe no DI longo.",
-      "tipo": "ldo",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-15",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Inflação ao produtor — PPI (nov)",
-      "importancia": 2,
-      "anterior": "+0,3% no mês (núcleo +0,3%)",
-      "consenso": "−0,2% no mês (núcleo +0,2%)",
-      "resultado": "−0,1% no mês (12 meses: +5,7%)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Consenso compilado pelo Yahoo Finance; em 12 meses o PPI anterior foi de 6,5%. Complementa o CPI de 10/12 depois da alta de juros do Fed em 9/12.",
-      "tipo": "ppi-eua",
-      "surpresa": {
-        "direcao": "acima",
-        "reacao": "Inflação ao produtor acima do esperado costuma pressionar os juros americanos e o dólar global, com WDO e DI tendendo a subir e o WIN a sofrer."
-      }
-    },
-    {
-      "data": "2026-12-15",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Índice Empire State — indústria de Nova York (dez)",
-      "importancia": 1,
-      "anterior": "7,8",
-      "consenso": null,
-      "resultado": "15,9",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Primeiro termômetro regional da indústria americana em dezembro; sai junto com o PPI.",
-      "tipo": "empire-state",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-15",
-      "hora": "15h15",
-      "pais": "US",
-      "evento": "Fala de John Williams (Fed de Nova York)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "Tom duro: vê \"algum aperto adicional\" provavelmente apropriado em 2027; inflação (3,75%) \"alta demais\", com riscos para cima (Fed de NY/Reuters)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Primeiras falas de dirigentes do Fed depois da alta de juros de 9/12; Michelle Bowman fala às 9h e às 12h.",
-      "tipo": "fala-fed",
-      "surpresa": null
-    },
     {
       "data": "2026-12-16",
       "hora": "dia todo",
@@ -174,7 +87,7 @@
       "data": "2026-12-16",
       "hora": "a definir",
       "pais": "BR",
-      "evento": "Parecer do Orçamento 2027 (LOA) na CMO — previsão",
+      "evento": "Relatório final do Orçamento 2027 (LOA) na CMO",
       "importancia": 2,
       "anterior": null,
       "consenso": null,
@@ -183,7 +96,7 @@
         "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "O relator, senador Eduardo Braga, apresenta o parecer à Comissão Mista de Orçamento; votação em sessão do Congresso prevista para quinta (17).",
+      "nota": "O relator, senador Eduardo Braga, leva o parecer final à Comissão Mista de Orçamento; votação em sessão do Congresso marcada para quinta (17), ao meio-dia.",
       "tipo": "orcamento",
       "surpresa": null
     },
@@ -288,17 +201,18 @@
     },
     {
       "data": "2026-12-17",
-      "hora": "a definir",
+      "hora": "12h",
       "pais": "BR",
-      "evento": "Votação do Orçamento 2027 (LOA) em sessão do Congresso — previsão",
+      "evento": "Sessão do Congresso: LDO e Orçamento 2027 (LOA) e vetos",
       "importancia": 2,
       "anterior": null,
       "consenso": null,
       "resultado": null,
       "impacto": {
-        "di": "volatil"
+        "di": "volatil",
+        "wdo": "volatil"
       },
-      "nota": "Votação prevista antes do recesso, que começa em 22/12; o tamanho das despesas e das emendas mexe no prêmio do DI longo.",
+      "nota": "Sessão conjunta remarcada de terça para quinta ao meio-dia, com LDO (meta de superávit de 0,5% do PIB), LOA 2027 e vetos na pauta; recesso começa em 22/12. Atraso ou mudança na meta mexe no DI longo.",
       "tipo": "orcamento",
       "surpresa": null
     },
@@ -365,6 +279,58 @@
       },
       "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
       "tipo": "conference-board",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "IPCA-15 de dezembro (IBGE)",
+      "importancia": 3,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
+      "tipo": "ipca-15",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
+      "importancia": 2,
+      "anterior": "4,3% anualizado (2ª estimativa)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Confirmado no calendário do BEA para 8h30 de Nova York (10h30 de Brasília).",
+      "tipo": "pib-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Inflação PCE e renda e gastos pessoais (nov)",
+      "importancia": 3,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12 e sinaliza mais altas em 2027; sai junto com o PIB.",
+      "tipo": "pce-eua",
       "surpresa": null
     }
   ]
