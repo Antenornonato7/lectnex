@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T13:55-03:00",
+  "atualizado_em": "2026-12-16T13:58-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -183,11 +183,11 @@
     ],
     [
      "13:40",
-     163042.0
+     163012.0
     ],
     [
-     "13:41",
-     163013.0
+     "13:43",
+     162877.0
     ]
    ]
   },
@@ -432,11 +432,11 @@
     ],
     [
      "13:55",
-     5.7733
+     5.7735
     ],
     [
-     "13:56",
-     5.7745
+     "13:58",
+     5.7699
     ]
    ]
   },
@@ -1308,18 +1308,31 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T13:55-03:00",
+ "atualizado_em": "2026-12-16T13:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Banco Central informa incidente de segurança envolvendo dados de Pix",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYUdQc1BsY0hkU19OT2hjVUZyMnR4b1Z5ZkNjck5lWkJHVF9lSW5JOEJKV2ctX19pVUJmcVB4cUpPNkhwamd2dFdqTW5oTkdUQzhRV2ViX2tkWUxZMjdlZUxaWk5IWlU2bnh2TUZoa0d3anFON2tEOVpKVjBNVHJFTXp5Q0ZiMkpmdFlUeDZwRnV3RGVrcllYRGJUMmJmZEx0NWg3aTVlMnFRN0ZRV0xCMEVyZlk5aUo5UFdSZjBBb0Q2WTF5bVE?oc=5",
+   "publicado": "2026-12-16T13:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rali de Natal? Ibovespa contraria “tradição” e já acumula queda histórica em dezembro",
    "fonte": "InfoMoney",
