@@ -1,7 +1,20 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T10:13-03:00",
+  "atualizado_em": "2026-12-16T10:16-03:00",
+  "ibov": {
+   "anterior": 162465.66,
+   "pontos": [
+    [
+     "10:00",
+     162470.0
+    ],
+    [
+     "10:01",
+     162491.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.78,
    "pontos": [
@@ -63,11 +76,15 @@
     ],
     [
      "10:10",
-     5.7585
+     5.7588
     ],
     [
-     "10:13",
-     5.7583
+     "10:15",
+     5.7625
+    ],
+    [
+     "10:16",
+     5.7632
     ]
    ]
   },
@@ -82,6 +99,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.73
    },
    {
@@ -94,6 +112,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.56
    },
    {
@@ -106,6 +125,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.44
    },
    {
@@ -120,6 +140,7 @@
     "tickers": [
      "WEGE3"
     ],
+    "ibov30": null,
     "dolar30": -0.42
    },
    {
@@ -132,6 +153,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.15
    },
    {
@@ -144,6 +166,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.08
    },
    {
@@ -156,6 +179,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.08
    },
    {
@@ -168,6 +192,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -180,6 +205,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -499,7 +525,7 @@
    "em": "2026-12-16T11:45:46+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T10:13-03:00",
+ "atualizado_em": "2026-12-16T10:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
