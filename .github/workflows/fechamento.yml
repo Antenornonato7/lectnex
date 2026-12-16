@@ -89,7 +89,8 @@ jobs:
           python3 scripts/reel_historia.py "$RUNNER_TEMP/mercado.json" "$RUNNER_TEMP/reel-dia.mp4" --capa "$RUNNER_TEMP/reel-capa.png" --legenda "$RUNNER_TEMP/reel-legenda.txt" --x "$RUNNER_TEMP/reel-x.txt" || { echo "::warning::Falha ao gerar o reel do dia."; exit 0; }
           python3 -c "import sys; sys.path.insert(0, 'scripts'); from kit import registrar_video; registrar_video(sys.argv[1], open(sys.argv[2], encoding='utf-8').read(), sys.argv[3], 'reel', 'Reels do dia', open(sys.argv[4], encoding='utf-8').read())" "$RUNNER_TEMP/reel-dia.mp4" "$RUNNER_TEMP/reel-legenda.txt" "$RUNNER_TEMP/reel-capa.png" "$RUNNER_TEMP/reel-x.txt"
       - name: Desafio SUBIU ou CAIU (Reels para viralizar) para o Kit do dia e no Discord
-        if: ${{ !inputs.previa_story }}
+        # Desligado em 16/12/2026 a pedido do Antenor (ele não posta mais esse Reels; o desafio do Discord também foi pausado).
+        if: ${{ false }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
