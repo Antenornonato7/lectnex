@@ -1,0 +1,156 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-16",
+ "gerado_em": "2026-12-16T07:50:00-03:00",
+ "titulo": "Vencimento do WIN, varejo dos EUA e dólar global forte no radar",
+ "resumo": [
+  "No último pregão (terça), o Ibovespa caiu 0,66%, a 162.465,66 pontos, quarta queda seguida e −8,91% em dezembro, e o dólar à vista fechou estável, a R$ 5,771 (−0,03%), segundo o InfoMoney; a ata do Copom reforçou a Selic de 13,75% por mais tempo.",
+  "Hoje vence o mini índice (WINZ26) e as opções sobre Ibovespa: a rolagem para fevereiro e o ajuste de posições costumam ampliar a volatilidade do WIN ao longo do dia.",
+  "Lá fora, os futuros de Nova York sobem (S&P 500 +0,7% e Nasdaq +1,0%) depois de dois dias de queda, com minério em Dalian (+0,3%) e Brent (+0,9%) em leve alta, o que tende a ajudar Vale e Petrobras na abertura.",
+  "O dólar global segue forte: o índice de dólar da Bloomberg sobe 0,3%, no maior nível em 20 meses, com euro e libra em queda depois de atividade europeia mais fraca; isso limita o alívio do real e mantém o WDO pressionado.",
+  "Às 10h30 saem as vendas no varejo dos EUA de novembro (consenso de estabilidade no mês); consumo forte reforça a aposta em nova alta do Fed em janeiro e mexe com Treasuries, dólar e DI."
+ ],
+ "pontos": [
+  {
+   "titulo": "Vencimento do WIN e de opções de Ibovespa",
+   "texto": "Rolagem para fevereiro e ajuste de posições tendem a ampliar a volatilidade do WIN ao longo do dia."
+  },
+  {
+   "titulo": "Varejo dos EUA às 10h30",
+   "texto": "Consenso de 0,0% no mês; consumo forte reforça alta do Fed em janeiro e pressiona WDO e DI."
+  },
+  {
+   "titulo": "Dólar global no maior nível em 20 meses",
+   "texto": "Índice da Bloomberg sobe 0,3% e limita o alívio do real, mesmo com futuros de NY em alta."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "bullish",
+   "motivo": "Futuros do S&P +0,7% e do Nasdaq +1,0%, minério (+0,3%) e Brent (+0,9%) em alta depois de quatro quedas seguidas do Ibovespa; o vencimento e o varejo dos EUA às 10h30 podem trazer oscilações fortes. Sinal quantitativo de hoje indisponível às 7h45."
+  },
+  "wdo": {
+   "leitura": "bullish",
+   "motivo": "Índice de dólar da Bloomberg +0,3%, no maior nível em 20 meses, com euro −0,4% e libra −0,5%; o apetite por risco em NY alivia, mas não compensa o dólar global. Sinal quantitativo de hoje indisponível às 7h45."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "dia todo",
+   "evento": "Vencimento do mini índice (WINZ26) e opções sobre Ibovespa",
+   "por_que": "Ajuste de posições e rolagem para o contrato de fevereiro concentram volume e volatilidade no WIN."
+  },
+  {
+   "hora": "10h30",
+   "evento": "Vendas no varejo dos EUA (nov)",
+   "por_que": "Consenso de 0,0% no mês (anterior: +0,2%); surpresa para cima fortalece o dólar global e os juros americanos."
+  },
+  {
+   "hora": "11h45",
+   "evento": "PMIs preliminares S&P Global dos EUA (dez)",
+   "por_que": "Consenso de 54,0 na indústria e 54,4 em serviços; atividade forte sustenta a aposta em mais altas do Fed."
+  },
+  {
+   "hora": "a definir",
+   "evento": "Comissão Mista de Orçamento vota o relatório final do Orçamento 2027",
+   "por_que": "Votação em plenário do Congresso marcada para quinta (17); o tamanho das despesas e das emendas mexe no DI longo."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "+0,7%"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "+1,0%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "estável (4,84%)"
+  },
+  {
+   "ativo": "Dólar global (Bloomberg)",
+   "variacao": "+0,3%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "+0,9% (US$ 83,88)"
+  },
+  {
+   "ativo": "Minério (Dalian)",
+   "variacao": "+0,3% (624 iuanes)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Ibovespa cai pela quarta vez seguida após ata do Copom; dólar fica estável",
+   "fonte": "InfoMoney",
+   "hora": "18h23 (ter)",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-15122026/",
+   "por_que": "O índice fechou a 162.465,66 pontos (−0,66%), com bancos e Petrobras em queda, e o dólar a R$ 5,771; a ata sinalizou Selic de 13,75% por mais tempo, o que mantém o DI curto travado e pesa sobre a bolsa.",
+   "impacto": {
+    "win": "baixa",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Futuros de Nova York sobem após dois dias de perdas, com impulso da tecnologia",
+   "fonte": "InfoMoney",
+   "hora": "05h58",
+   "url": "https://www.infomoney.com.br/mercados/futuros-de-ny-sobem-apos-dois-dias-de-perdas-com-impulso-de-acoes-de-tecnologia/",
+   "por_que": "S&P 500 futuro +0,68% e Nasdaq +1,03%, com Brent (+0,85%) e minério em Dalian (+0,32%) em leve alta. Apetite por risco lá fora tende a ajudar o WIN na abertura e aliviar o real.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "Dólar global sobe com atividade europeia mais fraca; futuros americanos se recuperam",
+   "fonte": "Bloomberg (via swissinfo)",
+   "hora": "madrugada",
+   "url": "https://www.swissinfo.ch/eng/us-futures-rise-as-tech-leads-fresh-recovery-bid:-markets-wrap/92549032",
+   "por_que": "O índice de dólar da Bloomberg sobe 0,3%, com euro a US$ 1,0718 (−0,4%) e libra no menor nível em 20 meses, depois de a atividade da zona do euro desacelerar de forma inesperada. Dólar forte lá fora limita a queda do WDO.",
+   "impacto": {
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "EUA avaliam prorrogação curta da trégua comercial com a China, diz Greer",
+   "fonte": "Reuters (via Yahoo)",
+   "hora": "18h24 (ter)",
+   "url": "https://www.yahoo.com/news/articles/us-trade-chief-eyes-short-212442786.html",
+   "por_que": "Segundo a Reuters, o representante comercial Jamieson Greer disse que há chance de estender a trégua que vence em 10/1, de preferência por prazos curtos, e que terras raras estariam na conversa de Trump e Xi. Extensão tende a ajudar minério, Vale e moedas emergentes.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "InfoMoney — Ibovespa cai pela quarta vez seguida, com ata do Copom e exterior; dólar anda de lado",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-15122026/"
+  },
+  {
+   "titulo": "InfoMoney — Futuros de NY sobem após dois dias de perdas, com impulso de ações de tecnologia",
+   "url": "https://www.infomoney.com.br/mercados/futuros-de-ny-sobem-apos-dois-dias-de-perdas-com-impulso-de-acoes-de-tecnologia/"
+  },
+  {
+   "titulo": "Bloomberg (via swissinfo) — US Futures Rise as Tech Leads Fresh Recovery Bid: Markets Wrap",
+   "url": "https://www.swissinfo.ch/eng/us-futures-rise-as-tech-leads-fresh-recovery-bid:-markets-wrap/92549032"
+  },
+  {
+   "titulo": "Reuters (via Yahoo) — US trade chief eyes short-term China truce extension ahead of Trump-Xi dinner",
+   "url": "https://www.yahoo.com/news/articles/us-trade-chief-eyes-short-212442786.html"
+  },
+  {
+   "titulo": "Money Times — Agenda econômica: o que pode mexer com a Bolsa e o dólar nesta quarta-feira (16)",
+   "url": "https://www.moneytimes.com.br/agenda-economica-o-que-pode-mexer-com-a-bolsa-e-o-dolar-nesta-quarta-feira-mlem-6/"
+  },
+  {
+   "titulo": "BEA — Release Schedule (PIB e PCE em 23/12)",
+   "url": "https://www.bea.gov/news/schedule"
+  }
+ ]
+}
