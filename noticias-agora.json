@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T13:03-03:00",
+  "atualizado_em": "2026-12-16T13:06-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -139,11 +139,15 @@
     ],
     [
      "12:45",
-     163197.0
+     163099.0
     ],
     [
-     "12:48",
-     163164.0
+     "12:50",
+     163081.0
+    ],
+    [
+     "12:51",
+     163092.0
     ]
    ]
   },
@@ -344,11 +348,15 @@
     ],
     [
      "13:00",
-     5.7796
+     5.7785
     ],
     [
-     "13:03",
-     5.7785
+     "13:05",
+     5.7745
+    ],
+    [
+     "13:06",
+     5.7719
     ]
    ]
   },
@@ -1094,32 +1102,18 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T13:03-03:00",
+ "atualizado_em": "2026-12-16T13:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
-  {
-   "titulo": "Santander muda de lado e vê na XP uma oportunidade antes da queda da Selic",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUnQ3YTFNMDRsNWhhcXNfcXE2SUJUSjZSWFNISktsRXNTOG12VnR4S21SbWhOSzRxY3ZSTGg4NVBUU2ZaSWg4OW1sbENhWWJlSU43YXo3bUVoUXhzZkNfNHBScUxibXRZLVpVdHpZeFV1VGJ1V2lOcHlRdmJPeWVaaS1KaHlHaHJkM0pDTEw4dVpSWTJBMlhxalVleGlMUlZGQ1h4MEN1U09aa3BaaVJrNFpocHlCWXVzRTVGblFMTjFPb0NLTkdIMVJYRTM5Qndyd3c?oc=5",
-   "publicado": "2026-12-16T12:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
   {
    "titulo": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
    "fonte": "CNBC",
@@ -1129,18 +1123,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcW1jMEEtU0VKZTFLOUdmWVBaOUlNN2I4LThOQTVGQ3psVnhtbzAtZy1yc2RmTjY1emZsRVhocU9CdDk2LUNrSXFJVUdaMnRvOW9kUXo3czRUV3FYUzlFTFcyS1Y4R3p0TTE1aHpoOHpsUXhPeERnUFMxeFB0cGtPVmRCVDZhZW1IWmpjVktLbzAxc284SnowTlV0cG54dl9UelJuLXk4aUdmZ2dmbWR2VlhpdGtnNUhRbjNWY1UxOTdLaE1nX0pUUzN1eDExX2c4QnFaakt6Q2pqUkt2VERsTkI4TFhUR1HSAewBQVVfeXFMTUpINm5iZTE4NkIwSWpwd3ZCM3VGdllzM1dPLVlENkNFVnRpMWliRlVjN0piYXNIZVBSOXhZUUFJbzZneTk5U0I1VmJZNVFNeHlmaXl4ODloUWtVSFF5UzhXZUpIWUtGZ1BVeU5XeUtwWmVaUXdaN1l4aDduMkhjeGdzUEpRMjVTcG42WjFRREdWdm1DYXloSWNVOEE1ZUR4TWtLY2Qtb0l6UWpDc09lXzFKWEt0Sm15eEc3cGZJRTB3Y3hpcG10S19zN2RhbElZVnY0MkdFeDFrNkVrZi1talpqZnBmaEZFdVQtQVA?oc=5",
-   "publicado": "2026-12-16T12:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1192,44 +1174,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
-   "publicado": "2026-12-16T11:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar cai ante real na contramão do exterior, apesar de pressão fiscal",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOelgtZ1ZuaUc3MWJvN2hpTEF5Uy1VVUpQNUd6M0o4eFQ0UUk2S3lZbkJMdllselVScmNHYV9hS29QZ3FBTkxlUFh4UU5aR2k1TnhoMHY1c3hiQVgzb3pncmpUeXFxMlpJZzdhV2FNZC1LQlozd0VaZy1GMHZDcE5JekRGVGxJWnJBQmlVZmwzTi02QU9GOHJVWXdveXLSAaIBQVVfeXFMTk9EX3ZZVkJYWW1nay1VVmV4ZzB6SGdiNkpLOUJ3SG5jQUFBNGpCT3hlYmVUTHgzOFBuVWlKdDFnWWlyTE9iUExqdGJqcWZxVXFvZGFIbXhISzgwdHZ3SHN2MGdrX0FmT3pfdU02ZVYyZnNrR2FJS2Q3bTZ5RlQ2bjFRY1BKT0hreDBxLS1vUXRJbkJEQm56VkdNLVJlb2N4UE53?oc=5",
-   "publicado": "2026-12-16T11:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa tenta frear 4ª queda com Petrobras em alta; dólar recua a R$ 5,76",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4yb01ndTBNMm9VSjN1bFVPR05OWlRlMXJvWUVDQWRoQmdKX3ZmcWJYR1ZURGhKMDEzZjFYWV9yQ3JnbzJVc3Zsc3o2Q244aDViY0RFZHhzQm9lTkhuX2ZuZmdTR3BHZ1BHNjZN?oc=5",
-   "publicado": "2026-12-16T11:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   },
   {
    "titulo": "Cosan pode subir mais de 50% na Bolsa; Citi enxerga alívio nas dívidas",
