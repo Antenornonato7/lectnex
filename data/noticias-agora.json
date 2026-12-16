@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T11:07-03:00",
+  "atualizado_em": "2026-12-16T11:38-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     163011.0
+     162986.0
     ],
     [
-     "10:52",
-     163010.0
+     "10:55",
+     163029.0
+    ],
+    [
+     "11:00",
+     162891.0
+    ],
+    [
+     "11:05",
+     163227.0
+    ],
+    [
+     "11:10",
+     163132.0
+    ],
+    [
+     "11:15",
+     162981.0
+    ],
+    [
+     "11:20",
+     163007.0
+    ],
+    [
+     "11:23",
+     163258.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.765
+     5.7643
     ],
     [
-     "11:07",
+     "11:10",
      5.7653
+    ],
+    [
+     "11:15",
+     5.767
+    ],
+    [
+     "11:20",
+     5.7678
+    ],
+    [
+     "11:25",
+     5.7671
+    ],
+    [
+     "11:30",
+     5.769
+    ],
+    [
+     "11:35",
+     5.7708
+    ],
+    [
+     "11:38",
+     5.7743
     ]
    ]
   },
@@ -276,6 +324,19 @@
     "dolar30": 0.12
    },
    {
+    "hora": "09:53",
+    "titulo": "Dólar opera em queda enquanto mercado aguarda indicadores de atividade dos EUA",
+    "fonte": "Folha",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRnp0NXFwX3pmeXo4TFpmVHF0ckZ4T21TYkRUZVBfZmFzV1NkWjY3bHBlQnlGWV9zZ2lwbGdSUm5LSEFCM25YSXViSnR1d1V2MTZiUWJudWU4alh5cnJzeGhFUW9XS3dBZWxCSnJrSDhXcHNNSTJWSUZJV3N5eFFDVWM3empaVnk1X3U3VWJWMTFoc0xuX0dLS3VTLVBZMzR2WnVvSXAyb3lPWVpyb2ladFllZjFET082QlFjMl8zNWFQdDAycWZEdWNB?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.12
+   },
+   {
     "hora": "10:00",
     "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
     "fonte": "Folha",
@@ -314,6 +375,48 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": 0.14,
+    "dolar30": 0.07
+   },
+   {
+    "hora": "11:07",
+    "titulo": "Cosan pode subir mais de 50% na Bolsa; Citi enxerga alívio nas dívidas",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUDFXcEp6Ul9OQTloUGxPSF9pOTdzZldCUUpuVDN1TkRvaWN4SDkxbGlRWE5IRGRySmg3U2ZTa3pqdlV4dUhTQUxKYjdlVTYzWUpLZXdrMXNvY29SM0ZrNmVaTHNSQWxnc2tCY1RGRWhkdjktS2JTdTI0ZGpvVGZRbmgxakFJWnluMXNzZTJnVXhJQ2l2N0RvaXg3VWRuRDRRWjZCZldKLV9rQ1lsT3dhelhZT0JKLUlxZVBzRXRoa9IBxAFBVV95cUxQeEQwRUtVaTBhNmxCSzRQUFpqU3lNcFRWd0luZFZiZmM4OHhNRW1YYTJ5cnQ4MURzbVVWOUJRRWM3dXdhcU43ZTZHNWkwZ0E3dVN1eEJ3WG9HTUxrWlAzYjQ1V1hlazVqV3VmcWZHaXpxN1NwRkRyV3VQaFptYV84dGdSdGFBTWNFY3NuODhEdWM2bERmSUY5dE1WTnhlZ2dOS3p6NDlZZ0RudHZzZmdSR3NSV1BVNHI3Z0xYMkc4NkU1S2xK?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "CSAN3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "11:18",
+    "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:25",
+    "titulo": "Ibovespa ensaia trégua com apoio de bancos",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNG0ycUhZNFZXSExkOG9mWkxQZS1mRExHb1M5VFFzY2JRVkcwRWlNN29TMlN2X3MtYTNPSnJoR3BISDM0azBoTkxDamt1Q0pvVV9mdUkyblloaVdTRFNjZ3hlQ21iM21LNy16SVRoWEFLY0JaNWhlUTc1d0tnNUE3SHd0YlN2b3pV0gGOAUFVX3lxTE1ja1ZOSUZRZHh6dEdtNnA1cmJuSU9TbmdzdzRsM1FKU3l0TkllY2tHMUFCS3Z5cVpCdVVFdVF5Q1YyZ3ZBYzZ2T2hvTzhaZG1YQ19JSGVoTkdfaHN3d2paa3RoNkhKS0JUel9uQm0yandHamx5Zmh2RVZxNWItY0J4bXozTzlXYjZPY1NQbHc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -611,6 +714,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar opera em queda enquanto mercado aguarda indicadores de atividade dos EUA",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRnp0NXFwX3pmeXo4TFpmVHF0ckZ4T21TYkRUZVBfZmFzV1NkWjY3bHBlQnlGWV9zZ2lwbGdSUm5LSEFCM25YSXViSnR1d1V2MTZiUWJudWU4alh5cnJzeGhFUW9XS3dBZWxCSnJrSDhXcHNNSTJWSUZJV3N5eFFDVWM3empaVnk1X3U3VWJWMTFoc0xuX0dLS3VTLVBZMzR2WnVvSXAyb3lPWVpyb2ladFllZjFET082QlFjMl8zNWFQdDAycWZEdWNB?oc=5",
+   "publicado": "2026-12-16T09:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/romulo-saraiva/2026/12/a-conta-do-ajuste-fiscal-chega-ao-balcao-do-inss.shtml",
@@ -645,6 +759,42 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Cosan pode subir mais de 50% na Bolsa; Citi enxerga alívio nas dívidas",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUDFXcEp6Ul9OQTloUGxPSF9pOTdzZldCUUpuVDN1TkRvaWN4SDkxbGlRWE5IRGRySmg3U2ZTa3pqdlV4dUhTQUxKYjdlVTYzWUpLZXdrMXNvY29SM0ZrNmVaTHNSQWxnc2tCY1RGRWhkdjktS2JTdTI0ZGpvVGZRbmgxakFJWnluMXNzZTJnVXhJQ2l2N0RvaXg3VWRuRDRRWjZCZldKLV9rQ1lsT3dhelhZT0JKLUlxZVBzRXRoa9IBxAFBVV95cUxQeEQwRUtVaTBhNmxCSzRQUFpqU3lNcFRWd0luZFZiZmM4OHhNRW1YYTJ5cnQ4MURzbVVWOUJRRWM3dXdhcU43ZTZHNWkwZ0E3dVN1eEJ3WG9HTUxrWlAzYjQ1V1hlazVqV3VmcWZHaXpxN1NwRkRyV3VQaFptYV84dGdSdGFBTWNFY3NuODhEdWM2bERmSUY5dE1WTnhlZ2dOS3p6NDlZZ0RudHZzZmdSR3NSV1BVNHI3Z0xYMkc4NkU1S2xK?oc=5",
+   "publicado": "2026-12-16T11:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
+  },
+  {
+   "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
+   "publicado": "2026-12-16T11:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa ensaia trégua com apoio de bancos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNG0ycUhZNFZXSExkOG9mWkxQZS1mRExHb1M5VFFzY2JRVkcwRWlNN29TMlN2X3MtYTNPSnJoR3BISDM0azBoTkxDamt1Q0pvVV9mdUkyblloaVdTRFNjZ3hlQ21iM21LNy16SVRoWEFLY0JaNWhlUTc1d0tnNUE3SHd0YlN2b3pV0gGOAUFVX3lxTE1ja1ZOSUZRZHh6dEdtNnA1cmJuSU9TbmdzdzRsM1FKU3l0TkllY2tHMUFCS3Z5cVpCdVVFdVF5Q1YyZ3ZBYzZ2T2hvTzhaZG1YQ19JSGVoTkdfaHN3d2paa3RoNkhKS0JUel9uQm0yandHamx5Zmh2RVZxNWItY0J4bXozTzlXYjZPY1NQbHc?oc=5",
+   "publicado": "2026-12-16T11:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -662,9 +812,14 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5aemdDUTN2anBhczJ3TklPODd6RXR5NlVHSlUwVHF0R2Ruc3hxcTN6aGU2dFFaZXpwTldQb3VoanlwS2x6TEVtbFVoRVQ0ZTZSWUtrd0p2dF9sUnF5NEFhOHNDSnltV19INFRqUUNFSQ?oc=5",
    "titulo": "Ibovespa ensaia recuperação com avança do petróleo; 5 coisas para saber antes de investir hoje (16)",
    "em": "2026-12-16T13:23:11+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
+   "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
+   "em": "2026-12-16T14:28:36+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T11:07-03:00",
+ "atualizado_em": "2026-12-16T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -672,12 +827,75 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa ensaia trégua com apoio de bancos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNG0ycUhZNFZXSExkOG9mWkxQZS1mRExHb1M5VFFzY2JRVkcwRWlNN29TMlN2X3MtYTNPSnJoR3BISDM0azBoTkxDamt1Q0pvVV9mdUkyblloaVdTRFNjZ3hlQ21iM21LNy16SVRoWEFLY0JaNWhlUTc1d0tnNUE3SHd0YlN2b3pV0gGOAUFVX3lxTE1ja1ZOSUZRZHh6dEdtNnA1cmJuSU9TbmdzdzRsM1FKU3l0TkllY2tHMUFCS3Z5cVpCdVVFdVF5Q1YyZ3ZBYzZ2T2hvTzhaZG1YQ19JSGVoTkdfaHN3d2paa3RoNkhKS0JUel9uQm0yandHamx5Zmh2RVZxNWItY0J4bXozTzlXYjZPY1NQbHc?oc=5",
+   "publicado": "2026-12-16T11:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
+   "publicado": "2026-12-16T11:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai ante real na contramão do exterior, apesar de pressão fiscal",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOelgtZ1ZuaUc3MWJvN2hpTEF5Uy1VVUpQNUd6M0o4eFQ0UUk2S3lZbkJMdllselVScmNHYV9hS29QZ3FBTkxlUFh4UU5aR2k1TnhoMHY1c3hiQVgzb3pncmpUeXFxMlpJZzdhV2FNZC1LQlozd0VaZy1GMHZDcE5JekRGVGxJWnJBQmlVZmwzTi02QU9GOHJVWXdveXLSAaIBQVVfeXFMTk9EX3ZZVkJYWW1nay1VVmV4ZzB6SGdiNkpLOUJ3SG5jQUFBNGpCT3hlYmVUTHgzOFBuVWlKdDFnWWlyTE9iUExqdGJqcWZxVXFvZGFIbXhISzgwdHZ3SHN2MGdrX0FmT3pfdU02ZVYyZnNrR2FJS2Q3bTZ5RlQ2bjFRY1BKT0hreDBxLS1vUXRJbkJEQm56VkdNLVJlb2N4UE53?oc=5",
+   "publicado": "2026-12-16T11:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tenta frear 4ª queda com Petrobras em alta; dólar recua a R$ 5,76",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4yb01ndTBNMm9VSjN1bFVPR05OWlRlMXJvWUVDQWRoQmdKX3ZmcWJYR1ZURGhKMDEzZjFYWV9yQ3JnbzJVc3Zsc3o2Q244aDViY0RFZHhzQm9lTkhuX2ZuZmdTR3BHZ1BHNjZN?oc=5",
+   "publicado": "2026-12-16T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Cosan pode subir mais de 50% na Bolsa; Citi enxerga alívio nas dívidas",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUDFXcEp6Ul9OQTloUGxPSF9pOTdzZldCUUpuVDN1TkRvaWN4SDkxbGlRWE5IRGRySmg3U2ZTa3pqdlV4dUhTQUxKYjdlVTYzWUpLZXdrMXNvY29SM0ZrNmVaTHNSQWxnc2tCY1RGRWhkdjktS2JTdTI0ZGpvVGZRbmgxakFJWnluMXNzZTJnVXhJQ2l2N0RvaXg3VWRuRDRRWjZCZldKLV9rQ1lsT3dhelhZT0JKLUlxZVBzRXRoa9IBxAFBVV95cUxQeEQwRUtVaTBhNmxCSzRQUFpqU3lNcFRWd0luZFZiZmM4OHhNRW1YYTJ5cnQ4MURzbVVWOUJRRWM3dXdhcU43ZTZHNWkwZ0E3dVN1eEJ3WG9HTUxrWlAzYjQ1V1hlazVqV3VmcWZHaXpxN1NwRkRyV3VQaFptYV84dGdSdGFBTWNFY3NuODhEdWM2bERmSUY5dE1WTnhlZ2dOS3p6NDlZZ0RudHZzZmdSR3NSV1BVNHI3Z0xYMkc4NkU1S2xK?oc=5",
+   "publicado": "2026-12-16T11:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
+  },
   {
    "titulo": "Ibovespa oscila próximo à estabilidade com apoio da Petrobras",
    "fonte": "Valor",
@@ -704,17 +922,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje cai ante o real apesar de alta da moeda no exterior",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOelgtZ1ZuaUc3MWJvN2hpTEF5Uy1VVUpQNUd6M0o4eFQ0UUk2S3lZbkJMdllselVScmNHYV9hS29QZ3FBTkxlUFh4UU5aR2k1TnhoMHY1c3hiQVgzb3pncmpUeXFxMlpJZzdhV2FNZC1LQlozd0VaZy1GMHZDcE5JekRGVGxJWnJBQmlVZmwzTi02QU9GOHJVWXdveXLSAaIBQVVfeXFMTk9EX3ZZVkJYWW1nay1VVmV4ZzB6SGdiNkpLOUJ3SG5jQUFBNGpCT3hlYmVUTHgzOFBuVWlKdDFnWWlyTE9iUExqdGJqcWZxVXFvZGFIbXhISzgwdHZ3SHN2MGdrX0FmT3pfdU02ZVYyZnNrR2FJS2Q3bTZ5RlQ2bjFRY1BKT0hreDBxLS1vUXRJbkJEQm56VkdNLVJlb2N4UE53?oc=5",
-   "publicado": "2026-12-16T10:11-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/romulo-saraiva/2026/12/a-conta-do-ajuste-fiscal-chega-ao-balcao-do-inss.shtml",
@@ -726,7 +933,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar opera em queda enquanto mercado aguarda indicadores de atividade dos EUA",
+   "titulo": "Dólar cai à espera de indicadores de atividade dos EUA; Bolsa sobe",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-opera-em-queda-enquanto-mercado-aguarda-indicadores-de-atividade-dos-eua.shtml",
    "publicado": "2026-12-16T09:53-03:00",
@@ -737,7 +944,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar à vista opera estável, mesmo com valorização global da moeda americana | Finanças",
+   "titulo": "Dólar à vista opera estável, mesmo com valorização global da moeda americana",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPR0MwMjRXRld0NHVZSm9KZFphRUNZR082V05FQ3p2SVpKSVZxOXQ1b3FhX1NwR2tuY3lBVlo3SWdLM2NwZ0lLdm81QkNobWVOQkp3dlc4bXJMUFN2bExZQVBaLW9VUVZFNnloZlFtcG9TUllVQlBjTmxYR1NNbnM0ME9VXzNuNDR4RGZHbWJLRnhTVlp1Z000VW9vNTlZWi1hcng0bm9VTHlFMFBtSWFFVktoODRodDRma3dwRVpESEFmU1JuRlJsYWRMX3BOdw?oc=5",
    "publicado": "2026-12-16T09:40-03:00",
@@ -770,17 +977,6 @@
    "tickers": [
     "WEGE3"
    ]
-  },
-  {
-   "titulo": "Dólar sobe com aval do exterior em dia de transição para escala 5x2",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVFduSzd5U09nZVY1V3V4NWppa0xKdzZGeVBYdElsYlMyU0RQVXBneEZMUTBPb2hfRGY1NUF5QXRoUW5qN2pKMkR6WHYydDh6ZmtyMGFQUF9hSXZzNlBpZWEyTFpoYUlob1R0QlVwZUcxUVhYYld1WXFRckEwMkJicTR3SlAyMEh1aFVwOG03SGRmN0FwX2ZRWnA2ZE1la2dPSFY3UXRR?oc=5",
-   "publicado": "2026-12-16T09:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ibovespa Futuro recua com incertezas no exterior e cenário de juros altos em 2027",
