@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T17:08-03:00",
+  "atualizado_em": "2026-12-16T17:38-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     163268.0
+     163370.0
+    ],
+    [
+     "16:55",
+     163436.0
+    ],
+    [
+     "17:00",
+     164076.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.7711
+     5.7728
     ],
     [
-     "17:08",
-     5.7711
+     "17:10",
+     5.7735
+    ],
+    [
+     "17:15",
+     5.771
+    ],
+    [
+     "17:20",
+     5.7695
+    ],
+    [
+     "17:25",
+     5.7687
+    ],
+    [
+     "17:30",
+     5.7706
+    ],
+    [
+     "17:35",
+     5.7675
+    ],
+    [
+     "17:38",
+     5.7675
     ]
    ]
   },
@@ -1195,6 +1227,21 @@
     "dolar30": -0.05
    },
    {
+    "hora": "15:58",
+    "titulo": "Ibovespa Hoje Ao Vivo: Bolsa avança com exterior, PETR4 e bancos",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaWdqbkZDVlRsX29lODJYRlV5WjVNaEY3dHF1RVUtT3k1ak5CeE1kb3d4YVVRbUxVSVUyWHFoZmFoQ0MwX2xsTjNCeFJHTmpMV1haQmx1MVlyMXhCSEwyeS1IX2ZfTmNPdTNBVFRCc1Y4a1pna2YwX0loWTFmVWRJODdFR1RPNWRBR085cUFoWQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": -0.2,
+    "dolar30": 0.2
+   },
+   {
     "hora": "16:16",
     "titulo": "Ouro fecha em queda de 2% com dólar forte e perspectiva de alta dos juros nos EUA",
     "fonte": "Money Times",
@@ -1230,7 +1277,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.52,
     "dolar30": -0.16
    },
    {
@@ -1246,7 +1293,33 @@
      "ITUB4"
     ],
     "ibov30": null,
-    "dolar30": -0.2
+    "dolar30": -0.16
+   },
+   {
+    "hora": "17:20",
+    "titulo": "Dólar tem leve alta e fecha o dia a R$ 5,7774 com avanço global da moeda e expectativa de aperto monetário nos EUA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMy1PNk50eXppZzdtS2pVcXN3QlVkejJ6S1Q4NFBPenhBOWlMYUZOMmkzM215dHZYU3lhQVVfRktDcHVmb1BLOVdUNWUwZkl6OTdBUl9pZGF5by1HaG5SOXUtSFFTYVBIYXYyZ0wyNWg1RENuQUl6OVM2TWxFSHIzT2oxV0x0aFlHNGZSOU9FTFYwTkc3OGFiekpXcmRzeXJmT0ItTDdRNGRRM0s0SExxTzZuQnNnYV8zbGprblhTNmFXeHdCaldDWmpWd1RTbkhqenc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:22",
+    "titulo": "Dólar à vista termina perto da estabilidade mesmo com moeda americana forte no exterior",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTnc0OUx0TTJBYWFPSGdZVVZxZFVEWi1NbzZwM0lUME1FdnJEOXA4Sl85YW5venVvZVVQRjAwcGpkMFpLMTNZWnVPNVRIVWZjZ2lyVnBpZ2JWVTg0Rzc1dFQ2T1RRTjltaUJmYWp6VjlwYkdzNWxac1JWTGRJUFlkVlc5aGIzTGpiRHFubUJjeW1nRmdCQ0stNEpJZXZLRk1qVWRYTjB6eW96NDZWRVIyek1YM3IyNUt4MEVxVnItN0U3bG9LdVVGbGJZMkRINUI5R1RpRzlMZ09HSkdzOEHSAewBQVVfeXFMUHZtV2xIVmtoWWdiUm5Vc1g4a2g5bzRreVE0S0VUNC1lenpEb1BkNmlrVDJQM2FlNDNEU1A5QzB0VUd0Qlg1UEk4VmVEbzZCVHl4SElQcVhEVmRCVW5jUk4zcGRuV3NZRXVxSHlOVmowdW15eDdFT3N5SGl3RVo3bUwyUS1YVzRKRHpvQy1kdk9KamJHbC0za3E2cFoxZjh3TEhFYmVjbWlsWTNoa3RrbVl4VzNHVUFkbEtyNk4weTBOWElFRURCRTdvYzN6LWNYTHVxdzhhSW9QZDU5d0o3cjFicC1EWTNYVmptd3A?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1839,6 +1912,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa avança com exterior, PETR4 e bancos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaWdqbkZDVlRsX29lODJYRlV5WjVNaEY3dHF1RVUtT3k1ak5CeE1kb3d4YVVRbUxVSVUyWHFoZmFoQ0MwX2xsTjNCeFJHTmpMV1haQmx1MVlyMXhCSEwyeS1IX2ZfTmNPdTNBVFRCc1Y4a1pna2YwX0loWTFmVWRJODdFR1RPNWRBR085cUFoWQ?oc=5",
+   "publicado": "2026-12-16T15:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ouro fecha em queda de 2% com dólar forte e perspectiva de alta dos juros nos EUA",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUXRaVklmZ3NzZHZzTUtDNjhvTFQ1UW1VWW9QZ2ZCMzJQc05ya0htLVZVQ2I2U1B1UHFsRXg4azYxb2ozaVdNRFVBOEJfbjVweVpjaFJ1eFpvazhmR0w0YVZDY3Q3d29qbXdNQmN4elRkYllWWC10bHFiQ3JNQ3MtOG1kRFRvc004NkNlZVQ4TmpTZ3pZMG5vWEh0Tzl2dE9JWHQxWWpESDY2a1ZueHp1NXRWYUNXbk0?oc=5",
@@ -1883,6 +1969,28 @@
    "tickers": [
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha o dia a R$ 5,7774 com avanço global da moeda e expectativa de aperto monetário nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMy1PNk50eXppZzdtS2pVcXN3QlVkejJ6S1Q4NFBPenhBOWlMYUZOMmkzM215dHZYU3lhQVVfRktDcHVmb1BLOVdUNWUwZkl6OTdBUl9pZGF5by1HaG5SOXUtSFFTYVBIYXYyZ0wyNWg1RENuQUl6OVM2TWxFSHIzT2oxV0x0aFlHNGZSOU9FTFYwTkc3OGFiekpXcmRzeXJmT0ItTDdRNGRRM0s0SExxTzZuQnNnYV8zbGprblhTNmFXeHdCaldDWmpWd1RTbkhqenc?oc=5",
+   "publicado": "2026-12-16T17:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista termina perto da estabilidade mesmo com moeda americana forte no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTnc0OUx0TTJBYWFPSGdZVVZxZFVEWi1NbzZwM0lUME1FdnJEOXA4Sl85YW5venVvZVVQRjAwcGpkMFpLMTNZWnVPNVRIVWZjZ2lyVnBpZ2JWVTg0Rzc1dFQ2T1RRTjltaUJmYWp6VjlwYkdzNWxac1JWTGRJUFlkVlc5aGIzTGpiRHFubUJjeW1nRmdCQ0stNEpJZXZLRk1qVWRYTjB6eW96NDZWRVIyek1YM3IyNUt4MEVxVnItN0U3bG9LdVVGbGJZMkRINUI5R1RpRzlMZ09HSkdzOEHSAewBQVVfeXFMUHZtV2xIVmtoWWdiUm5Vc1g4a2g5bzRreVE0S0VUNC1lenpEb1BkNmlrVDJQM2FlNDNEU1A5QzB0VUd0Qlg1UEk4VmVEbzZCVHl4SElQcVhEVmRCVW5jUk4zcGRuV3NZRXVxSHlOVmowdW15eDdFT3N5SGl3RVo3bUwyUS1YVzRKRHpvQy1kdk9KamJHbC0za3E2cFoxZjh3TEhFYmVjbWlsWTNoa3RrbVl4VzNHVUFkbEtyNk4weTBOWElFRURCRTdvYzN6LWNYTHVxdzhhSW9QZDU5d0o3cjFicC1EWTNYVmptd3A?oc=5",
+   "publicado": "2026-12-16T17:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1912,7 +2020,7 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T17:08-03:00",
+ "atualizado_em": "2026-12-16T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1927,6 +2035,40 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "O que a Europa deve fazer em relação à China?",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/martinwolf/2026/12/o-que-a-europa-deve-fazer-em-relacao-a-china.shtml",
+   "publicado": "2026-12-16T17:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista termina perto da estabilidade mesmo com moeda americana forte no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTnc0OUx0TTJBYWFPSGdZVVZxZFVEWi1NbzZwM0lUME1FdnJEOXA4Sl85YW5venVvZVVQRjAwcGpkMFpLMTNZWnVPNVRIVWZjZ2lyVnBpZ2JWVTg0Rzc1dFQ2T1RRTjltaUJmYWp6VjlwYkdzNWxac1JWTGRJUFlkVlc5aGIzTGpiRHFubUJjeW1nRmdCQ0stNEpJZXZLRk1qVWRYTjB6eW96NDZWRVIyek1YM3IyNUt4MEVxVnItN0U3bG9LdVVGbGJZMkRINUI5R1RpRzlMZ09HSkdzOEHSAewBQVVfeXFMUHZtV2xIVmtoWWdiUm5Vc1g4a2g5bzRreVE0S0VUNC1lenpEb1BkNmlrVDJQM2FlNDNEU1A5QzB0VUd0Qlg1UEk4VmVEbzZCVHl4SElQcVhEVmRCVW5jUk4zcGRuV3NZRXVxSHlOVmowdW15eDdFT3N5SGl3RVo3bUwyUS1YVzRKRHpvQy1kdk9KamJHbC0za3E2cFoxZjh3TEhFYmVjbWlsWTNoa3RrbVl4VzNHVUFkbEtyNk4weTBOWElFRURCRTdvYzN6LWNYTHVxdzhhSW9QZDU5d0o3cjFicC1EWTNYVmptd3A?oc=5",
+   "publicado": "2026-12-16T17:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar tem leve alta e fecha o dia a R$ 5,7774 com avanço global da moeda e expectativa de aperto monetário nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMy1PNk50eXppZzdtS2pVcXN3QlVkejJ6S1Q4NFBPenhBOWlMYUZOMmkzM215dHZYU3lhQVVfRktDcHVmb1BLOVdUNWUwZkl6OTdBUl9pZGF5by1HaG5SOXUtSFFTYVBIYXYyZ0wyNWg1RENuQUl6OVM2TWxFSHIzT2oxV0x0aFlHNGZSOU9FTFYwTkc3OGFiekpXcmRzeXJmT0ItTDdRNGRRM0s0SExxTzZuQnNnYV8zbGprblhTNmFXeHdCaldDWmpWd1RTbkhqenc?oc=5",
+   "publicado": "2026-12-16T17:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Segunda prévia do Ibovespa mantém Itaú ON e Movida e não tira nenhuma ação",
    "fonte": "Exame",
@@ -1974,6 +2116,19 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa avança com exterior, PETR4 e bancos",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaWdqbkZDVlRsX29lODJYRlV5WjVNaEY3dHF1RVUtT3k1ak5CeE1kb3d4YVVRbUxVSVUyWHFoZmFoQ0MwX2xsTjNCeFJHTmpMV1haQmx1MVlyMXhCSEwyeS1IX2ZfTmNPdTNBVFRCc1Y4a1pna2YwX0loWTFmVWRJODdFR1RPNWRBR085cUFoWQ?oc=5",
+   "publicado": "2026-12-16T15:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Justiça dá à Braskem mais 180 dias de proteção contra credores",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/justica-da-a-braskem-mais-180-dias-de-protecao-contra-credores.shtml",
@@ -1984,19 +2139,6 @@
    ],
    "tickers": [
     "BRKM5"
-   ]
-  },
-  {
-   "titulo": "Klabin (KLBN11): Após queda de 24% no ano, Genial eleva recomendação, mas dólar pode mudar tudo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNU1ctTG0xVldQVGRrTVlCNUQ0dVAzVEQ0YkpGdFdoY0hKQm9sbkl4QWd6Q2tVNHBLYnM5YjgwRERnMktqU3A1VTByV1V5dzZTRlBVLUhnV2U3NTViT08xUUtyMkpWckFnM19fdy15MzNpMjZxSHFFbElFQkhzTGM5NE4xcjNwclNDYlVRSTRNaUNDOG5jcUN5SWc3dExqTkpMSjJqSHRZdGp5ZG9pMHhDQkxGZXpQYVUzSW11TA?oc=5",
-   "publicado": "2026-12-16T15:21-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": [
-    "KLBN11"
    ]
   }
  ]
