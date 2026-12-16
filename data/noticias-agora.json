@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T11:38-03:00",
+  "atualizado_em": "2026-12-16T12:08-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     163007.0
+     163314.0
     ],
     [
-     "11:23",
-     163258.0
+     "11:25",
+     163213.0
+    ],
+    [
+     "11:30",
+     162975.0
+    ],
+    [
+     "11:35",
+     162634.0
+    ],
+    [
+     "11:40",
+     162946.0
+    ],
+    [
+     "11:45",
+     162754.0
+    ],
+    [
+     "11:50",
+     162666.0
+    ],
+    [
+     "11:53",
+     162665.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.7708
+     5.7745
     ],
     [
-     "11:38",
-     5.7743
+     "11:40",
+     5.7735
+    ],
+    [
+     "11:45",
+     5.7735
+    ],
+    [
+     "11:50",
+     5.7763
+    ],
+    [
+     "11:55",
+     5.776
+    ],
+    [
+     "12:00",
+     5.7753
+    ],
+    [
+     "12:05",
+     5.7738
+    ],
+    [
+     "12:08",
+     5.7756
     ]
    ]
   },
@@ -390,8 +438,8 @@
     "tickers": [
      "CSAN3"
     ],
-    "ibov30": null,
-    "dolar30": 0.11
+    "ibov30": -0.36,
+    "dolar30": 0.18
    },
    {
     "hora": "11:18",
@@ -404,8 +452,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.14,
+    "dolar30": 0.11
    },
    {
     "hora": "11:25",
@@ -415,6 +463,50 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.33,
+    "dolar30": 0.16
+   },
+   {
+    "hora": "11:50",
+    "titulo": "Citi eleva Cosan (CSAN3) para compra e aposta em valorização de 52% após venda de fatia da Rumo",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNDJhamNIR2hQYkJzS3pxdW1yR1ZhRWVjZ3o5VmtyS3NEZGZvaFNkNC01WW9Rd1ZXbW05bWYzREczeElOSWdtakVrU0NmaElYN3JMWUlHbUZQb0hKVk8tZ3VMRlpucmVuYTZsR0NVelB4ZUN1NHJCNzZRT2dmSllpRUJ0V2pJZThOdnN5TFE5TGdXVXFCTU1IMVN3WU5OSnl6cm9yR25OaXJjMVd3ZlBVUmc5UF83TTJZRGRKclNWeUFuNnNCOUNn?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "CSAN3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:54",
+    "titulo": "Wall Street tenta recuperar perdas e firmar alta com Micron; Fed continua no radar",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Hbmt1dnE3RFNHTV9LVW9LSFJZeG1uajRTRUwwZ2diSmNyZ0VrSjR2QjhBQTRGY1lMMi1DeHdxX1piWjBWV1ZjTmhheWo0MGJuRmdBeE5qeS1Db0NETFZ6UDRHM3R6WFFrem1OUF91cE5xT2s?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:07",
+    "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeUZtMmE3Q09jUEdsUWdlaUtPcW1NdFAwczYxNUpta3FRd0FqS1ItZEIyVDhBd0VneWkycW5OX19mYmFWOVhrOXU1SkIxYy1VRzZFU2NMMF95ajkwRTN3MEtlWnlnMEZoOFJCZU9rNWVIOWppOXIyb1I4ZDZiUUtiNVpPdTAzSkdUM2RjdkpRTG1qMTVwT210TXNTc1lFdGloYXd3VFJkZnBVT0gySXJ3YldVR1ZETVB1bktIU3JRTWxtR1dmN2QzWjNuNnRUOUlxWGpjYl8wc1g5S29nY2Uyb0JSYlprdVBTRXVGMGV3Zm1wdw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -795,6 +887,44 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Citi eleva Cosan (CSAN3) para compra e aposta em valorização de 52% após venda de fatia da Rumo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNDJhamNIR2hQYkJzS3pxdW1yR1ZhRWVjZ3o5VmtyS3NEZGZvaFNkNC01WW9Rd1ZXbW05bWYzREczeElOSWdtakVrU0NmaElYN3JMWUlHbUZQb0hKVk8tZ3VMRlpucmVuYTZsR0NVelB4ZUN1NHJCNzZRT2dmSllpRUJ0V2pJZThOdnN5TFE5TGdXVXFCTU1IMVN3WU5OSnl6cm9yR25OaXJjMVd3ZlBVUmc5UF83TTJZRGRKclNWeUFuNnNCOUNn?oc=5",
+   "publicado": "2026-12-16T11:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
+  },
+  {
+   "titulo": "Wall Street tenta recuperar perdas e firmar alta com Micron; Fed continua no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Hbmt1dnE3RFNHTV9LVW9LSFJZeG1uajRTRUwwZ2diSmNyZ0VrSjR2QjhBQTRGY1lMMi1DeHdxX1piWjBWV1ZjTmhheWo0MGJuRmdBeE5qeS1Db0NETFZ6UDRHM3R6WFFrem1OUF91cE5xT2s?oc=5",
+   "publicado": "2026-12-16T11:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeUZtMmE3Q09jUEdsUWdlaUtPcW1NdFAwczYxNUpta3FRd0FqS1ItZEIyVDhBd0VneWkycW5OX19mYmFWOVhrOXU1SkIxYy1VRzZFU2NMMF95ajkwRTN3MEtlWnlnMEZoOFJCZU9rNWVIOWppOXIyb1I4ZDZiUUtiNVpPdTAzSkdUM2RjdkpRTG1qMTVwT210TXNTc1lFdGloYXd3VFJkZnBVT0gySXJ3YldVR1ZETVB1bktIU3JRTWxtR1dmN2QzWjNuNnRUOUlxWGpjYl8wc1g5S29nY2Uyb0JSYlprdVBTRXVGMGV3Zm1wdw?oc=5",
+   "publicado": "2026-12-16T12:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -817,9 +947,14 @@
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
    "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
    "em": "2026-12-16T14:28:36+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Hbmt1dnE3RFNHTV9LVW9LSFJZeG1uajRTRUwwZ2diSmNyZ0VrSjR2QjhBQTRGY1lMMi1DeHdxX1piWjBWV1ZjTmhheWo0MGJuRmdBeE5qeS1Db0NETFZ6UDRHM3R6WFFrem1OUF91cE5xT2s?oc=5",
+   "titulo": "Wall Street tenta recuperar perdas e firmar alta com Micron; Fed continua no radar",
+   "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T11:38-03:00",
+ "atualizado_em": "2026-12-16T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -834,6 +969,56 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeUZtMmE3Q09jUEdsUWdlaUtPcW1NdFAwczYxNUpta3FRd0FqS1ItZEIyVDhBd0VneWkycW5OX19mYmFWOVhrOXU1SkIxYy1VRzZFU2NMMF95ajkwRTN3MEtlWnlnMEZoOFJCZU9rNWVIOWppOXIyb1I4ZDZiUUtiNVpPdTAzSkdUM2RjdkpRTG1qMTVwT210TXNTc1lFdGloYXd3VFJkZnBVT0gySXJ3YldVR1ZETVB1bktIU3JRTWxtR1dmN2QzWjNuNnRUOUlxWGpjYl8wc1g5S29nY2Uyb0JSYlprdVBTRXVGMGV3Zm1wdw?oc=5",
+   "publicado": "2026-12-16T12:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street tenta recuperar perdas e firmar alta com Micron; Fed continua no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Hbmt1dnE3RFNHTV9LVW9LSFJZeG1uajRTRUwwZ2diSmNyZ0VrSjR2QjhBQTRGY1lMMi1DeHdxX1piWjBWV1ZjTmhheWo0MGJuRmdBeE5qeS1Db0NETFZ6UDRHM3R6WFFrem1OUF91cE5xT2s?oc=5",
+   "publicado": "2026-12-16T11:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Citi eleva Cosan (CSAN3) para compra e aposta em valorização de 52% após venda de fatia da Rumo",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNDJhamNIR2hQYkJzS3pxdW1yR1ZhRWVjZ3o5VmtyS3NEZGZvaFNkNC01WW9Rd1ZXbW05bWYzREczeElOSWdtakVrU0NmaElYN3JMWUlHbUZQb0hKVk8tZ3VMRlpucmVuYTZsR0NVelB4ZUN1NHJCNzZRT2dmSllpRUJ0V2pJZThOdnN5TFE5TGdXVXFCTU1IMVN3WU5OSnl6cm9yR25OaXJjMVd3ZlBVUmc5UF83TTJZRGRKclNWeUFuNnNCOUNn?oc=5",
+   "publicado": "2026-12-16T11:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSAN3"
+   ]
+  },
+  {
+   "titulo": "Revendedores driblam bloqueio e vendem acesso ao Claude na China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/revendedores-driblam-bloqueio-e-vendem-acesso-ao-claude-na-china.shtml",
+   "publicado": "2026-12-16T11:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa ensaia trégua com apoio de bancos",
    "fonte": "InfoMoney",
@@ -944,17 +1129,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar à vista opera estável, mesmo com valorização global da moeda americana",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPR0MwMjRXRld0NHVZSm9KZFphRUNZR082V05FQ3p2SVpKSVZxOXQ1b3FhX1NwR2tuY3lBVlo3SWdLM2NwZ0lLdm81QkNobWVOQkp3dlc4bXJMUFN2bExZQVBaLW9VUVZFNnloZlFtcG9TUllVQlBjTmxYR1NNbnM0ME9VXzNuNDR4RGZHbWJLRnhTVlp1Z000VW9vNTlZWi1hcng0bm9VTHlFMFBtSWFFVktoODRodDRma3dwRVpESEFmU1JuRlJsYWRMX3BOdw?oc=5",
-   "publicado": "2026-12-16T09:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Da alta de 30% à ameaça dos 160 mil pontos: o que revelam os gráficos do Ibovespa?",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVzJGQXQtOUhhXzZTWGpOUkpLSWxlQl9jVU5ad2szeFRUOS1odHNVUFJ5MTA5Q1BiaF80ZWd1OFJkbGZ1Zi1MaS1RRklXQjRHUmFwc0t4RUZHLTdjejFaRGlkbXg5d0JtTXVrV1U5cW9USXlxa3ZhT3hXelA2bGQyTHNGekvSAYoBQVVfeXFMTjVKendfc01SOElWVEg3Y3NxSnN5Qm1aakloQUtWOHlDZlJsakx2TTlJMDBnNTM1SlJaOG9ra09tN2FUWVFLNEdvVGh3NGZDNEpsRWJOREc2TXpDSzFBRXA3Y01tUGNZbVVKSkw3cWVILUhjSkpwY0NEZnQ3STJpUXJyLUJpLWtWc0d3?oc=5",
@@ -988,33 +1162,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa firma alta com Petrobras (PETR4) e exterior positivo; dólar cai",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90LUZobkN1VDZkYTM3Q3ZwSk5MSVJLREhVbDh5UDZBUUlsYi1Cb1VIVkhuTjluQ2pWZGVNeFBHN2w5OWpieGVhRTB5ZWxnVVhodm9KcFF0VkoxM2NQb1VqR2NMQ1pxUQ?oc=5",
-   "publicado": "2026-12-16T08:50-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Ibovespa 2027: Vale (VALE3) ganha peso e duas ações entram na carteira",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMzR2aWxFS25Obk1rdWdIWFlWWFR0cU5IaVliem1maGtOcTJjZUl6SlVUa3V2cExNOVNXN252eDRsYmJmcExYZXhST0s0WVVBZGNTclhySl85ZFRjcWYxZUt6X1g4Z0lkRC1iMWtpSmJLeXBDeE1zMUZZS29iNFhMVHFzVExGVVJCQk1aMFJpRTlOX2FTT2lHVUJiOHB3MG95eXVpeVJB?oc=5",
-   "publicado": "2026-12-16T08:47-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   }
  ]
 }
