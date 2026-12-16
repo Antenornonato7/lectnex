@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T16:38-03:00",
+  "atualizado_em": "2026-12-16T17:08-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     163397.0
+     163388.0
     ],
     [
-     "16:23",
-     163375.0
+     "16:25",
+     163322.0
+    ],
+    [
+     "16:30",
+     163233.0
+    ],
+    [
+     "16:35",
+     163241.0
+    ],
+    [
+     "16:40",
+     163152.0
+    ],
+    [
+     "16:45",
+     163228.0
+    ],
+    [
+     "16:50",
+     163268.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.7789
+     5.7818
     ],
     [
-     "16:38",
-     5.7813
+     "16:40",
+     5.7825
+    ],
+    [
+     "16:45",
+     5.7815
+    ],
+    [
+     "16:50",
+     5.7781
+    ],
+    [
+     "16:55",
+     5.7768
+    ],
+    [
+     "17:00",
+     5.771
+    ],
+    [
+     "17:05",
+     5.7711
+    ],
+    [
+     "17:08",
+     5.7711
     ]
    ]
   },
@@ -1160,8 +1204,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.08,
+    "dolar30": 0.19
    },
    {
     "hora": "16:17",
@@ -1173,8 +1217,36 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": -0.08,
+    "dolar30": 0.19
+   },
+   {
+    "hora": "16:32",
+    "titulo": "Governo nega brecha em pacote fiscal e fala em ‘medidas legais’ após aprovação de jabutis na Câmara",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/governo-nega-brecha-em-pacote-fiscal-e-fala-em-medidas-legais-apos-aprovacao-de-jabutis-na-camara/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.16
+   },
+   {
+    "hora": "16:41",
+    "titulo": "Segunda prévia do Ibovespa mantém Itaú ON e Movida e não tira nenhuma ação",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNkdqeS0zR2NyTFRCdGcyZThMZ3BSWlhDSFRtQ3Mwd1luNWxyVThMeWR5SlVuemlUVW40UWF5VFIxSl9oWENsSW5naFNzNnFoNzlUREhndnhYWmVWUEdUVWw0UmptMUJ6cjRPY1p0TW1EY01Fcjd2a3ktaVVtOHdLSmQ1V3loa2Z2MGZDX3FEZXZHUkw5YS14MlZ5MVJvVFJYa2NzUmltVDNBczV3QWc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
+    "ibov30": null,
+    "dolar30": -0.2
    }
   ]
  },
@@ -1787,6 +1859,30 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Governo nega brecha em pacote fiscal e fala em ‘medidas legais’ após aprovação de jabutis na Câmara",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-nega-brecha-em-pacote-fiscal-e-fala-em-medidas-legais-apos-aprovacao-de-jabutis-na-camara/",
+   "publicado": "2026-12-16T16:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Segunda prévia do Ibovespa mantém Itaú ON e Movida e não tira nenhuma ação",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNkdqeS0zR2NyTFRCdGcyZThMZ3BSWlhDSFRtQ3Mwd1luNWxyVThMeWR5SlVuemlUVW40UWF5VFIxSl9oWENsSW5naFNzNnFoNzlUREhndnhYWmVWUEdUVWw0UmptMUJ6cjRPY1p0TW1EY01Fcjd2a3ktaVVtOHdLSmQ1V3loa2Z2MGZDX3FEZXZHUkw5YS14MlZ5MVJvVFJYa2NzUmltVDNBczV3QWc?oc=5",
+   "publicado": "2026-12-16T16:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
   }
  ],
  "enviadas": [
@@ -1816,7 +1912,7 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T16:38-03:00",
+ "atualizado_em": "2026-12-16T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1831,6 +1927,30 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Segunda prévia do Ibovespa mantém Itaú ON e Movida e não tira nenhuma ação",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNkdqeS0zR2NyTFRCdGcyZThMZ3BSWlhDSFRtQ3Mwd1luNWxyVThMeWR5SlVuemlUVW40UWF5VFIxSl9oWENsSW5naFNzNnFoNzlUREhndnhYWmVWUEdUVWw0UmptMUJ6cjRPY1p0TW1EY01Fcjd2a3ktaVVtOHdLSmQ1V3loa2Z2MGZDX3FEZXZHUkw5YS14MlZ5MVJvVFJYa2NzUmltVDNBczV3QWc?oc=5",
+   "publicado": "2026-12-16T16:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
+   "titulo": "Governo nega brecha em pacote fiscal e fala em ‘medidas legais’ após aprovação de jabutis na Câmara",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/governo-nega-brecha-em-pacote-fiscal-e-fala-em-medidas-legais-apos-aprovacao-de-jabutis-na-camara/",
+   "publicado": "2026-12-16T16:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa perde rali de Natal, devolve efeito Trabuco e se aproxima de zerar ganhos do ano",
    "fonte": "Exame",
