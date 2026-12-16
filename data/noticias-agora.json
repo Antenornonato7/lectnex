@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T13:38-03:00",
+  "atualizado_em": "2026-12-16T14:09-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     163258.0
+     163073.0
     ],
     [
-     "13:23",
-     163135.0
+     "13:25",
+     163033.0
+    ],
+    [
+     "13:30",
+     163040.0
+    ],
+    [
+     "13:35",
+     163021.0
+    ],
+    [
+     "13:40",
+     163018.0
+    ],
+    [
+     "13:45",
+     162958.0
+    ],
+    [
+     "13:50",
+     162951.0
+    ],
+    [
+     "13:54",
+     162978.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
+     5.7707
+    ],
+    [
+     "13:40",
+     5.768
+    ],
+    [
+     "13:45",
+     5.7655
+    ],
+    [
+     "13:50",
+     5.7682
+    ],
+    [
+     "13:55",
      5.771
     ],
     [
-     "13:38",
-     5.772
+     "14:00",
+     5.7665
+    ],
+    [
+     "14:05",
+     5.7665
+    ],
+    [
+     "14:09",
+     5.766
     ]
    ]
   },
@@ -643,6 +691,20 @@
     "dolar30": -0.08
    },
    {
+    "hora": "11:54",
+    "titulo": "Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUkJxcndzWHNrUUdEcXRUYTIxMjRXSThfNWxRal94VnBKczJPZjRIRVlxdzN0NWxyMVFpX2hVaGNPLWk4aHhTdWdhNENMbkNlQzNYd0U4akxzNURfV2JEN3JYa2xSTkwyVWJ0Q0pkdEhzV3k5VkZYdGNMOXJKZ0ZlY0VNcm5RcHdWVzhpMG44bEVXOXJadURoRWVSekR3bWRHTVBBemkzbHFTeFZXOHpVdFNiQmRDWC1CRklpRnY0TmVCYlQ5ck85RlJSVE0zZGFXQ3loeWtTOHRueGRScjJEYUo5cFI3dHJHeDdV?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.29,
+    "dolar30": -0.08
+   },
+   {
     "hora": "12:03",
     "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
     "fonte": "Estadão",
@@ -710,6 +772,46 @@
     "tickers": [],
     "ibov30": 0.07,
     "dolar30": -0.15
+   },
+   {
+    "hora": "13:48",
+    "titulo": "Banco Central informa incidente de segurança envolvendo dados de Pix",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYUdQc1BsY0hkU19OT2hjVUZyMnR4b1Z5ZkNjck5lWkJHVF9lSW5JOEJKV2ctX19pVUJmcVB4cUpPNkhwamd2dFdqTW5oTkdUQzhRV2ViX2tkWUxZMjdlZUxaWk5IWlU2bnh2TUZoa0d3anFON2tEOVpKVjBNVHJFTXp5Q0ZiMkpmdFlUeDZwRnV3RGVrcllYRGJUMmJmZEx0NWg3aTVlMnFRN0ZRV0xCMEVyZlk5aUo5UFdSZjBBb0Q2WTF5bVE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:48",
+    "titulo": "Rali de Natal? Ibovespa contraria “tradição” e já acumula queda histórica em dezembro",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWTN4TFk2czY2bjNucWZNZWhHWk1nV2QtV3lnZHhWZ0RHaU13YU45eEg0em1Pd2RwOVJxbU5CVHI3SWNRTGtBcjg2aXVGeXVYc3kyQmxCSlJQSnZsVGV0cHZsMjY2SVBUQ3dULWQxVkhzSzR4UDlRbkQzNWhEM3JGMFEtbXFLYUFVV016U2dSWDZrS0thbUJ6eU43R3VMSzdvSWVsOGhyTERlLUZUNUhGUUNZMWVQaG5OVGxEaHpn0gHDAUFVX3lxTFBMVDQtWDhFMi12Y09jTDRsenNnUnpYRk9lRFJqSUtYUWk1Tm5YZ0s0S2lZU0o3SE9HdTl4SkxDaFI4WUJ4LWJDUUJxalJoTFRQMm5WWXI3Q3oyNnRFaGI2dzFHSlVEVE80MzZXQTM1U29ucTlLY1FYX1l4VU1OV3M1cEN6Q3B4X212WVdoT0JXWTVzcEQ1RDlaU3BUTjJSSWZCSmJ5ckxpaW42VXZFUF9NRWRIaFRQcldsWEtZVXFnU2dTbw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:00",
+    "titulo": "Nova carteira do Ibovespa: gigante da Bolsa reforça presença em meio à chegada de um novo nome",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMHVRc0pCTHBQSWkybi1IMFc4ZFk2UTFLSEFCR0ppNzFvZXRCYklXZndBUGtrWXlIMS10ZXZyR3BKa09WYnBWeUhqNThUSXdCcm8wUEpuV3JPdXk3UWJLTDV4b0hjbE5NUnZMMGpRRC1RbzMzM2dTQThoMlZWb2w4aGdwemE4VUtsRkUtbkE5TlNWcXRkUkNHeU5WRE50WUw2S1M5MTdhRS13VVhuTU5sMTlDQUQzbDBDak1nT1RyYlY5LWNaSDZ6R0QyM29DdndJUnYxQkZEbGlQNS1ySEFqSzFXZE83MEHSAewBQVVfeXFMTm5qZ1dLNFVod2FkOEw1OFFub1E3OHloZFBYVGxUT1U1a3oyaW5JQVFxdURETnEzUHVyNVhXZXJ0dUhUZ1NFNXU5OG8wYzIyOEV1b05uZ2VCV3Qyc2h4ZjdPSGcxSzlsSkFmSFVmbUE5anVMVU1oWHNXU1RGM3ZVRkxuY09POTJoaXJmOGZBa2dub2ltQ3lRNEhPN2czbGZTWkZDQkd2NHdTZGhzS18yWGplal9KUVBtdjNraFV2VUkwOW5aTWRyUnhwVXl6TTJtWkJ5VUZNMDJvNDZHcUk5N0RHWUI0aEVrbUVIM1U?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1114,6 +1216,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUkJxcndzWHNrUUdEcXRUYTIxMjRXSThfNWxRal94VnBKczJPZjRIRVlxdzN0NWxyMVFpX2hVaGNPLWk4aHhTdWdhNENMbkNlQzNYd0U4akxzNURfV2JEN3JYa2xSTkwyVWJ0Q0pkdEhzV3k5VkZYdGNMOXJKZ0ZlY0VNcm5RcHdWVzhpMG44bEVXOXJadURoRWVSekR3bWRHTVBBemkzbHFTeFZXOHpVdFNiQmRDWC1CRklpRnY0TmVCYlQ5ck85RlJSVE0zZGFXQ3loeWtTOHRueGRScjJEYUo5cFI3dHJHeDdV?oc=5",
+   "publicado": "2026-12-16T11:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcW1jMEEtU0VKZTFLOUdmWVBaOUlNN2I4LThOQTVGQ3psVnhtbzAtZy1yc2RmTjY1emZsRVhocU9CdDk2LUNrSXFJVUdaMnRvOW9kUXo3czRUV3FYUzlFTFcyS1Y4R3p0TTE1aHpoOHpsUXhPeERnUFMxeFB0cGtPVmRCVDZhZW1IWmpjVktLbzAxc284SnowTlV0cG54dl9UelJuLXk4aUdmZ2dmbWR2VlhpdGtnNUhRbjNWY1UxOTdLaE1nX0pUUzN1eDExX2c4QnFaakt6Q2pqUkt2VERsTkI4TFhUR1HSAewBQVVfeXFMTUpINm5iZTE4NkIwSWpwd3ZCM3VGdllzM1dPLVlENkNFVnRpMWliRlVjN0piYXNIZVBSOXhZUUFJbzZneTk5U0I1VmJZNVFNeHlmaXl4ODloUWtVSFF5UzhXZUpIWUtGZ1BVeU5XeUtwWmVaUXdaN1l4aDduMkhjeGdzUEpRMjVTcG42WjFRREdWdm1DYXloSWNVOEE1ZUR4TWtLY2Qtb0l6UWpDc09lXzFKWEt0Sm15eEc3cGZJRTB3Y3hpcG10S19zN2RhbElZVnY0MkdFeDFrNkVrZi1talpqZnBmaEZFdVQtQVA?oc=5",
@@ -1171,6 +1285,40 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Banco Central informa incidente de segurança envolvendo dados de Pix",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYUdQc1BsY0hkU19OT2hjVUZyMnR4b1Z5ZkNjck5lWkJHVF9lSW5JOEJKV2ctX19pVUJmcVB4cUpPNkhwamd2dFdqTW5oTkdUQzhRV2ViX2tkWUxZMjdlZUxaWk5IWlU2bnh2TUZoa0d3anFON2tEOVpKVjBNVHJFTXp5Q0ZiMkpmdFlUeDZwRnV3RGVrcllYRGJUMmJmZEx0NWg3aTVlMnFRN0ZRV0xCMEVyZlk5aUo5UFdSZjBBb0Q2WTF5bVE?oc=5",
+   "publicado": "2026-12-16T13:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rali de Natal? Ibovespa contraria “tradição” e já acumula queda histórica em dezembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWTN4TFk2czY2bjNucWZNZWhHWk1nV2QtV3lnZHhWZ0RHaU13YU45eEg0em1Pd2RwOVJxbU5CVHI3SWNRTGtBcjg2aXVGeXVYc3kyQmxCSlJQSnZsVGV0cHZsMjY2SVBUQ3dULWQxVkhzSzR4UDlRbkQzNWhEM3JGMFEtbXFLYUFVV016U2dSWDZrS0thbUJ6eU43R3VMSzdvSWVsOGhyTERlLUZUNUhGUUNZMWVQaG5OVGxEaHpn0gHDAUFVX3lxTFBMVDQtWDhFMi12Y09jTDRsenNnUnpYRk9lRFJqSUtYUWk1Tm5YZ0s0S2lZU0o3SE9HdTl4SkxDaFI4WUJ4LWJDUUJxalJoTFRQMm5WWXI3Q3oyNnRFaGI2dzFHSlVEVE80MzZXQTM1U29ucTlLY1FYX1l4VU1OV3M1cEN6Q3B4X212WVdoT0JXWTVzcEQ1RDlaU3BUTjJSSWZCSmJ5ckxpaW42VXZFUF9NRWRIaFRQcldsWEtZVXFnU2dTbw?oc=5",
+   "publicado": "2026-12-16T13:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Nova carteira do Ibovespa: gigante da Bolsa reforça presença em meio à chegada de um novo nome",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMHVRc0pCTHBQSWkybi1IMFc4ZFk2UTFLSEFCR0ppNzFvZXRCYklXZndBUGtrWXlIMS10ZXZyR3BKa09WYnBWeUhqNThUSXdCcm8wUEpuV3JPdXk3UWJLTDV4b0hjbE5NUnZMMGpRRC1RbzMzM2dTQThoMlZWb2w4aGdwemE4VUtsRkUtbkE5TlNWcXRkUkNHeU5WRE50WUw2S1M5MTdhRS13VVhuTU5sMTlDQUQzbDBDak1nT1RyYlY5LWNaSDZ6R0QyM29DdndJUnYxQkZEbGlQNS1ySEFqSzFXZE83MEHSAewBQVVfeXFMTm5qZ1dLNFVod2FkOEw1OFFub1E3OHloZFBYVGxUT1U1a3oyaW5JQVFxdURETnEzUHVyNVhXZXJ0dUhUZ1NFNXU5OG8wYzIyOEV1b05uZ2VCV3Qyc2h4ZjdPSGcxSzlsSkFmSFVmbUE5anVMVU1oWHNXU1RGM3ZVRkxuY09POTJoaXJmOGZBa2dub2ltQ3lRNEhPN2czbGZTWkZDQkd2NHdTZGhzS18yWGplal9KUVBtdjNraFV2VUkwOW5aTWRyUnhwVXl6TTJtWkJ5VUZNMDJvNDZHcUk5N0RHWUI0aEVrbUVIM1U?oc=5",
+   "publicado": "2026-12-16T14:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1200,18 +1348,53 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T13:38-03:00",
+ "atualizado_em": "2026-12-16T14:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Nova carteira do Ibovespa: gigante da Bolsa reforça presença em meio à chegada de um novo nome",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMHVRc0pCTHBQSWkybi1IMFc4ZFk2UTFLSEFCR0ppNzFvZXRCYklXZndBUGtrWXlIMS10ZXZyR3BKa09WYnBWeUhqNThUSXdCcm8wUEpuV3JPdXk3UWJLTDV4b0hjbE5NUnZMMGpRRC1RbzMzM2dTQThoMlZWb2w4aGdwemE4VUtsRkUtbkE5TlNWcXRkUkNHeU5WRE50WUw2S1M5MTdhRS13VVhuTU5sMTlDQUQzbDBDak1nT1RyYlY5LWNaSDZ6R0QyM29DdndJUnYxQkZEbGlQNS1ySEFqSzFXZE83MEHSAewBQVVfeXFMTm5qZ1dLNFVod2FkOEw1OFFub1E3OHloZFBYVGxUT1U1a3oyaW5JQVFxdURETnEzUHVyNVhXZXJ0dUhUZ1NFNXU5OG8wYzIyOEV1b05uZ2VCV3Qyc2h4ZjdPSGcxSzlsSkFmSFVmbUE5anVMVU1oWHNXU1RGM3ZVRkxuY09POTJoaXJmOGZBa2dub2ltQ3lRNEhPN2czbGZTWkZDQkd2NHdTZGhzS18yWGplal9KUVBtdjNraFV2VUkwOW5aTWRyUnhwVXl6TTJtWkJ5VUZNMDJvNDZHcUk5N0RHWUI0aEVrbUVIM1U?oc=5",
+   "publicado": "2026-12-16T14:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central informa incidente de segurança envolvendo dados de Pix",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYUdQc1BsY0hkU19OT2hjVUZyMnR4b1Z5ZkNjck5lWkJHVF9lSW5JOEJKV2ctX19pVUJmcVB4cUpPNkhwamd2dFdqTW5oTkdUQzhRV2ViX2tkWUxZMjdlZUxaWk5IWlU2bnh2TUZoa0d3anFON2tEOVpKVjBNVHJFTXp5Q0ZiMkpmdFlUeDZwRnV3RGVrcllYRGJUMmJmZEx0NWg3aTVlMnFRN0ZRV0xCMEVyZlk5aUo5UFdSZjBBb0Q2WTF5bVE?oc=5",
+   "publicado": "2026-12-16T13:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Rali de Natal? Ibovespa contraria “tradição” e já acumula queda histórica em dezembro",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWTN4TFk2czY2bjNucWZNZWhHWk1nV2QtV3lnZHhWZ0RHaU13YU45eEg0em1Pd2RwOVJxbU5CVHI3SWNRTGtBcjg2aXVGeXVYc3kyQmxCSlJQSnZsVGV0cHZsMjY2SVBUQ3dULWQxVkhzSzR4UDlRbkQzNWhEM3JGMFEtbXFLYUFVV016U2dSWDZrS0thbUJ6eU43R3VMSzdvSWVsOGhyTERlLUZUNUhGUUNZMWVQaG5OVGxEaHpn0gHDAUFVX3lxTFBMVDQtWDhFMi12Y09jTDRsenNnUnpYRk9lRFJqSUtYUWk1Tm5YZ0s0S2lZU0o3SE9HdTl4SkxDaFI4WUJ4LWJDUUJxalJoTFRQMm5WWXI3Q3oyNnRFaGI2dzFHSlVEVE80MzZXQTM1U29ucTlLY1FYX1l4VU1OV3M1cEN6Q3B4X212WVdoT0JXWTVzcEQ1RDlaU3BUTjJSSWZCSmJ5ckxpaW42VXZFUF9NRWRIaFRQcldsWEtZVXFnU2dTbw?oc=5",
+   "publicado": "2026-12-16T13:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Santander muda de lado e vê na XP uma oportunidade antes da queda da Selic",
    "fonte": "Estadão",
@@ -1248,25 +1431,12 @@
    "tickers": []
   },
   {
-   "titulo": "Tesouro Direto hoje: taxas voltam a subir enquanto mercado digere os sinais do Copom para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeUZtMmE3Q09jUEdsUWdlaUtPcW1NdFAwczYxNUpta3FRd0FqS1ItZEIyVDhBd0VneWkycW5OX19mYmFWOVhrOXU1SkIxYy1VRzZFU2NMMF95ajkwRTN3MEtlWnlnMEZoOFJCZU9rNWVIOWppOXIyb1I4ZDZiUUtiNVpPdTAzSkdUM2RjdkpRTG1qMTVwT210TXNTc1lFdGloYXd3VFJkZnBVT0gySXJ3YldVR1ZETVB1bktIU3JRTWxtR1dmN2QzWjNuNnRUOUlxWGpjYl8wc1g5S29nY2Uyb0JSYlprdVBTRXVGMGV3Zm1wdw?oc=5",
-   "publicado": "2026-12-16T12:07-03:00",
+   "titulo": "Tesouro IPCA+ abre em alta, mas alivia acompanhando recuo do dólar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLWtRQ0JERlRQMHpNazlqMFpNSWNteEJEWUc0V0l6eFZrWmlfZk12R19FYjhsdGN4ZW9ia080Y0dHRzRiQk84dlBWYWQ3M0sxYVBiZlhuZDJLb2NmYmhqT3JTVE5xRkd0UVdXYjNiUlVlQmFlcWd1Uk5LUE9pZXlrRDFyczI2ZUNhSDVFeXpUNU3SAZYBQVVfeXFMTWFnMXFnaGtoV1JRYnQ2dHVtbFJiRmt3MFlkT2NDc3hnYVVad3lUYVAyZTJROVctekhtVFZLcmQtVkRWTEVyMG01dW9sN1ZTaEF0NzFETjhzVTdjbkUzTkZCUE5fTk9mTmlxek42bW84eEpqNVg3Tll3SnozbXhoVEJmNWkxaXNPdjRXaGNhM1U2cTg1YWVR?oc=5",
+   "publicado": "2026-12-16T12:13-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Wall Street tenta recuperar perdas e firmar alta com Micron; Fed continua no radar",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Hbmt1dnE3RFNHTV9LVW9LSFJZeG1uajRTRUwwZ2diSmNyZ0VrSjR2QjhBQTRGY1lMMi1DeHdxX1piWjBWV1ZjTmhheWo0MGJuRmdBeE5qeS1Db0NETFZ6UDRHM3R6WFFrem1OUF91cE5xT2s?oc=5",
-   "publicado": "2026-12-16T11:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -1296,19 +1466,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cosan pode subir mais de 50% na Bolsa; Citi enxerga alívio nas dívidas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUDFXcEp6Ul9OQTloUGxPSF9pOTdzZldCUUpuVDN1TkRvaWN4SDkxbGlRWE5IRGRySmg3U2ZTa3pqdlV4dUhTQUxKYjdlVTYzWUpLZXdrMXNvY29SM0ZrNmVaTHNSQWxnc2tCY1RGRWhkdjktS2JTdTI0ZGpvVGZRbmgxakFJWnluMXNzZTJnVXhJQ2l2N0RvaXg3VWRuRDRRWjZCZldKLV9rQ1lsT3dhelhZT0JKLUlxZVBzRXRoa9IBxAFBVV95cUxQeEQwRUtVaTBhNmxCSzRQUFpqU3lNcFRWd0luZFZiZmM4OHhNRW1YYTJ5cnQ4MURzbVVWOUJRRWM3dXdhcU43ZTZHNWkwZ0E3dVN1eEJ3WG9HTUxrWlAzYjQ1V1hlazVqV3VmcWZHaXpxN1NwRkRyV3VQaFptYV84dGdSdGFBTWNFY3NuODhEdWM2bERmSUY5dE1WTnhlZ2dOS3p6NDlZZ0RudHZzZmdSR3NSV1BVNHI3Z0xYMkc4NkU1S2xK?oc=5",
-   "publicado": "2026-12-16T11:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSAN3"
-   ]
   }
  ]
 }
