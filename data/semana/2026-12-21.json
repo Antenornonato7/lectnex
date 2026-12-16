@@ -12,6 +12,47 @@
    },
    "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
    "tipo": "conference-board"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "IPCA-15 de dezembro (IBGE)",
+   "importancia": 3,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
+   "tipo": "ipca-15"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
+   "importancia": 2,
+   "anterior": "4,3% anualizado (2ª estimativa)",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Confirmado no calendário do BEA para 8h30 de Nova York (10h30 de Brasília).",
+   "tipo": "pib-eua"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Inflação PCE e renda e gastos pessoais (nov)",
+   "importancia": 3,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12 e sinaliza mais altas em 2027; sai junto com o PIB.",
+   "tipo": "pce-eua"
   }
  ]
 }
