@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T07:50:00-03:00",
+  "atualizado_em": "2026-12-16T12:55:00-03:00",
   "eventos": [
     {
       "data": "2026-12-16",
@@ -25,7 +25,7 @@
       "importancia": 1,
       "anterior": null,
       "consenso": null,
-      "resultado": null,
+      "resultado": "composto 51,3; indústria 52,1; serviços 50,9",
       "impacto": {
         "wdo": "volatil"
       },
@@ -41,7 +41,7 @@
       "importancia": 2,
       "anterior": "+0,2% no mês",
       "consenso": "0,0% no mês",
-      "resultado": null,
+      "resultado": "0,0% no mês",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
@@ -74,14 +74,17 @@
       "importancia": 1,
       "anterior": "indústria 53,8; serviços 53,8",
       "consenso": "indústria 54,0; serviços 54,4",
-      "resultado": null,
+      "resultado": "indústria 52,2; serviços 51,7",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
       },
       "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
       "tipo": "pmi-eua",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "PMIs americanos mais fracos que o esperado costumam aliviar os juros dos Treasuries e o dólar global, o que tende a tirar pressão do WDO e dos DIs e favorecer o WIN."
+      }
     },
     {
       "data": "2026-12-16",
