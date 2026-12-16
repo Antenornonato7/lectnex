@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T10:00-03:00",
+  "atualizado_em": "2026-12-16T10:03-03:00",
   "dolar": {
    "anterior": 5.78,
    "pontos": [
@@ -55,7 +55,11 @@
     ],
     [
      "10:00",
-     5.7581
+     5.7573
+    ],
+    [
+     "10:03",
+     5.7533
     ]
    ]
   },
@@ -120,7 +124,7 @@
      "WIN"
     ],
     "tickers": [],
-    "dolar30": -0.11
+    "dolar30": -0.13
    },
    {
     "hora": "09:40",
@@ -154,6 +158,18 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:00",
+    "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/romulo-saraiva/2026/12/a-conta-do-ajuste-fiscal-chega-ao-balcao-do-inss.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "dolar30": null
@@ -450,6 +466,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/romulo-saraiva/2026/12/a-conta-do-ajuste-fiscal-chega-ao-balcao-do-inss.shtml",
+   "publicado": "2026-12-16T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -464,7 +491,7 @@
    "em": "2026-12-16T11:45:46+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T10:00-03:00",
+ "atualizado_em": "2026-12-16T10:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -479,10 +506,32 @@
  ],
  "noticias": [
   {
+   "titulo": "A conta do ajuste fiscal chega ao balcão do INSS",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/romulo-saraiva/2026/12/a-conta-do-ajuste-fiscal-chega-ao-balcao-do-inss.shtml",
+   "publicado": "2026-12-16T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar opera em queda enquanto mercado aguarda indicadores de atividade dos EUA",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-opera-em-queda-enquanto-mercado-aguarda-indicadores-de-atividade-dos-eua.shtml",
    "publicado": "2026-12-16T09:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista opera estável, mesmo com valorização global da moeda americana | Finanças",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPR0MwMjRXRld0NHVZSm9KZFphRUNZR082V05FQ3p2SVpKSVZxOXQ1b3FhX1NwR2tuY3lBVlo3SWdLM2NwZ0lLdm81QkNobWVOQkp3dlc4bXJMUFN2bExZQVBaLW9VUVZFNnloZlFtcG9TUllVQlBjTmxYR1NNbnM0ME9VXzNuNDR4RGZHbWJLRnhTVlp1Z000VW9vNTlZWi1hcng0bm9VTHlFMFBtSWFFVktoODRodDRma3dwRVpESEFmU1JuRlJsYWRMX3BOdw?oc=5",
+   "publicado": "2026-12-16T09:40-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
@@ -525,6 +574,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar hoje avança e se aproxima dos R$ 5,80 sob influência do exterior",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOelgtZ1ZuaUc3MWJvN2hpTEF5Uy1VVUpQNUd6M0o4eFQ0UUk2S3lZbkJMdllselVScmNHYV9hS29QZ3FBTkxlUFh4UU5aR2k1TnhoMHY1c3hiQVgzb3pncmpUeXFxMlpJZzdhV2FNZC1LQlozd0VaZy1GMHZDcE5JekRGVGxJWnJBQmlVZmwzTi02QU9GOHJVWXdveXLSAaIBQVVfeXFMTk9EX3ZZVkJYWW1nay1VVmV4ZzB6SGdiNkpLOUJ3SG5jQUFBNGpCT3hlYmVUTHgzOFBuVWlKdDFnWWlyTE9iUExqdGJqcWZxVXFvZGFIbXhISzgwdHZ3SHN2MGdrX0FmT3pfdU02ZVYyZnNrR2FJS2Q3bTZ5RlQ2bjFRY1BKT0hreDBxLS1vUXRJbkJEQm56VkdNLVJlb2N4UE53?oc=5",
+   "publicado": "2026-12-16T09:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa Futuro recua com incertezas no exterior e cenário de juros altos em 2027",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNS1h4SzIzMEhpZEVnS1FMZDQyLWJmMzJyVzFTaWJnRHRWZWNlNTNNYjVfaHp2akdnWG5YLUdnaFhnZzdZbEFsVFJweXE4Y016X0NwZmJ6czZicy00cTFNdkRNQVdhSGpvZzZIOHNvNlJtWVNmRDFlcXh4Zkpoay1kdmU4NzQtelNhUm9zcXN6cnZkd9IBlwFBVV95cUxOOTlhUGJ2OWRpa0FFaTNaVWp4cUNzVmljcG0zdDI5U2RfX1prMVVxT3BIbGFOR1dvRXU4NjdGRlI0RjNjWkQzQVVTRjRJTWs3RVFGWW1UMEdnNHZvYmhpZ0dqUF9hQ29yOWpsc29VSDd1Vy1LeWZlcldBU21aYW1xT3NqdnNTUVZPdm1wWDZUYzhTczdfemZR?oc=5",
@@ -547,6 +607,18 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Ouro cai mais de 1% com dólar forte e apostas em aumento de juros pelo Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQVmxTWFpscnBYd2dFcUo2cDZ4cW5zUXU1OFNsRnVYNWRHd1owX0JwLTlxUjE1YVh5Rm9SQ0RiSXQ5cEFPT0VDZGlsd0NYWEdRRnR2QnNwUmpCN2JzMGlCSVBYQ2tDMUV3bzJEdV9xMUo3emdoamptZUlpN0tKaEpLRWszaTYza3dRbW5KVlFfLTRSeVdpRDVQUXp4QzRHUzdrdDhOZGM3VlpNSWR2Nm5Rd083enQtSktiSGZwVE9LN0pvZU9hM3dwSEZETDhfOUdlU2tlN0hOcEtuMG1lQVVRSnB5a9IB8gFBVV95cUxOd3BpWmVVcHJ5WEhpQW00X2d2bUdFV2tfLVJIV09WbW9qTTduOEY2bGZCRnItNHRoWEJyVkh5NF9xb24xSXo1RkRQUVQxUjAzdjJORFFKZkg3dkVYUU9JdXUzS2x4RzRDckRyN0NhRGxwUXlqeHQwUFZzc3ZXV1F5b3FXUHdyT2MzaFAwcVd4Y1AzYVNlTFpib2NEQUw1NWdwcmNBajNGY3otSGxmNk5DQmxETHBscXJNdGhGM1I0bjZmSi05OEV1ekRRdlZTNElnUU9oRHo2ZFVzWDhIUi03NkZORm14ZmZsQm5oWWZ1dm5YZw?oc=5",
+   "publicado": "2026-12-16T08:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
