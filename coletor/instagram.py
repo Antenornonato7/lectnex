@@ -940,6 +940,20 @@ def teste():
     note('notice', f'Instagram conectado: @{u.get("username")}')
 
 
+def insights_teste():
+    """Diagnóstico da leitura de alcance: mostra o erro real da API de insights nas 3 últimas publicações."""
+    uid = ig_user()
+    midias = ig('GET', f'{uid}/media', fields='id,media_product_type,timestamp', limit=3).get('data', [])
+    for m in midias:
+        for lista in ('reach,saved,shares,views', 'reach,saved,shares', 'reach', 'views'):
+            try:
+                d = ig('GET', f'{m["id"]}/insights', metric=lista).get('data', [])
+                note('notice', f'{m["media_product_type"]} {m["timestamp"][:10]} [{lista}] ok: ' + ', '.join(f'{x["name"]}={(x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value"))}' for x in d))
+                break
+            except Exception as e:
+                note('warning', f'{m["media_product_type"]} {m["timestamp"][:10]} [{lista}] erro: {e}')
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'processar'
     if cmd == 'propor':
@@ -963,6 +977,8 @@ if __name__ == '__main__':
         note('notice', f'Página do Facebook encontrada: {pid}')
     elif cmd == 'redes':
         relatorio_redes()
+    elif cmd == 'insights-teste':
+        insights_teste()
     elif cmd == 'vigia-kit':
         vigia_kit()
     elif cmd == 'placar-aprovacao':
