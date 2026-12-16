@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T15:40-03:00",
+  "atualizado_em": "2026-12-16T15:43-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -267,7 +267,11 @@
     ],
     [
      "15:25",
-     162958.0
+     162784.0
+    ],
+    [
+     "15:28",
+     162765.0
     ]
    ]
   },
@@ -596,7 +600,11 @@
     ],
     [
      "15:40",
-     5.7733
+     5.7725
+    ],
+    [
+     "15:43",
+     5.7738
     ]
    ]
   },
@@ -1022,6 +1030,21 @@
     ],
     "tickers": [
      "KLBN11"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:36",
+    "titulo": "Justiça dá à Braskem mais 180 dias de proteção contra credores",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/justica-da-a-braskem-mais-180-dias-de-protecao-contra-credores.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BRKM5"
     ],
     "ibov30": null,
     "dolar30": null
@@ -1591,6 +1614,19 @@
    "tickers": [
     "KLBN11"
    ]
+  },
+  {
+   "titulo": "Justiça dá à Braskem mais 180 dias de proteção contra credores",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/justica-da-a-braskem-mais-180-dias-de-protecao-contra-credores.shtml",
+   "publicado": "2026-12-16T15:36-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BRKM5"
+   ]
   }
  ],
  "enviadas": [
@@ -1620,7 +1656,7 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T15:40-03:00",
+ "atualizado_em": "2026-12-16T15:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1634,6 +1670,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Justiça dá à Braskem mais 180 dias de proteção contra credores",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/justica-da-a-braskem-mais-180-dias-de-protecao-contra-credores.shtml",
+   "publicado": "2026-12-16T15:36-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BRKM5"
+   ]
+  },
   {
    "titulo": "Klabin (KLBN11): Após queda de 24% no ano, Genial eleva recomendação, mas dólar pode mudar tudo",
    "fonte": "Money Times",
