@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T14:38-03:00",
+  "atualizado_em": "2026-12-16T15:09-03:00",
   "ibov": {
    "anterior": 162465.66,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     163179.0
+     163228.0
     ],
     [
-     "14:23",
-     163196.0
+     "14:25",
+     163080.0
+    ],
+    [
+     "14:30",
+     162904.0
+    ],
+    [
+     "14:35",
+     162872.0
+    ],
+    [
+     "14:40",
+     162961.0
+    ],
+    [
+     "14:45",
+     162882.0
+    ],
+    [
+     "14:50",
+     162808.0
+    ],
+    [
+     "14:54",
+     162812.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.7656
+     5.765
     ],
     [
-     "14:38",
-     5.7662
+     "14:40",
+     5.7658
+    ],
+    [
+     "14:45",
+     5.7685
+    ],
+    [
+     "14:50",
+     5.7703
+    ],
+    [
+     "14:55",
+     5.7725
+    ],
+    [
+     "15:00",
+     5.776
+    ],
+    [
+     "15:05",
+     5.7768
+    ],
+    [
+     "15:09",
+     5.7768
     ]
    ]
   },
@@ -871,7 +919,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.06,
     "dolar30": -0.06
    },
    {
@@ -884,8 +932,8 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.0
+    "ibov30": -0.15,
+    "dolar30": -0.01
    },
    {
     "hora": "14:31",
@@ -900,7 +948,7 @@
      "ITUB4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.2
    }
   ]
  },
@@ -1472,7 +1520,7 @@
    "em": "2026-12-16T15:00:41+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T14:38-03:00",
+ "atualizado_em": "2026-12-16T15:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1482,7 +1530,6 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
   "Valor"
  ],
  "noticias": [
@@ -1534,18 +1581,6 @@
    "tickers": []
   },
   {
-   "titulo": "Santander muda de lado e vê na XP uma oportunidade antes da queda da Selic",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUnQ3YTFNMDRsNWhhcXNfcXE2SUJUSjZSWFNISktsRXNTOG12VnR4S21SbWhOSzRxY3ZSTGg4NVBUU2ZaSWg4OW1sbENhWWJlSU43YXo3bUVoUXhzZkNfNHBScUxibXRZLVpVdHpZeFV1VGJ1V2lOcHlRdmJPeWVaaS1KaHlHaHJkM0pDTEw4dVpSWTJBMlhxalVleGlMUlZGQ1h4MEN1U09aa3BaaVJrNFpocHlCWXVzRTVGblFMTjFPb0NLTkdIMVJYRTM5Qndyd3c?oc=5",
-   "publicado": "2026-12-16T12:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Fim da 6x1: mudança de jornada pode impactar em até 0,3 ponto no IPCA de 2027, projetam economistas",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/fim-6x1-mudanca-escala-impacto-ipca-2027-economistas/",
@@ -1553,17 +1588,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Fim da 6x1: Ministro do Trabalho diz que seria ‘mesquinharia’ empresa reduzir vale alimentação",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fim-da-6x1-marinho-alerta-empresas-contra-pejotizacao-e-diz-que-fraude-sera-punida/",
-   "publicado": "2026-12-16T12:36-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1578,19 +1602,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Citi eleva Cosan (CSAN3) para compra e aposta em valorização de 52% após venda de fatia da Rumo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNDJhamNIR2hQYkJzS3pxdW1yR1ZhRWVjZ3o5VmtyS3NEZGZvaFNkNC01WW9Rd1ZXbW05bWYzREczeElOSWdtakVrU0NmaElYN3JMWUlHbUZQb0hKVk8tZ3VMRlpucmVuYTZsR0NVelB4ZUN1NHJCNzZRT2dmSllpRUJ0V2pJZThOdnN5TFE5TGdXVXFCTU1IMVN3WU5OSnl6cm9yR25OaXJjMVd3ZlBVUmc5UF83TTJZRGRKclNWeUFuNnNCOUNn?oc=5",
-   "publicado": "2026-12-16T11:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CSAN3"
-   ]
   }
  ]
 }
