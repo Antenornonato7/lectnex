@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-16",
-  "atualizado_em": "2026-12-16T10:10-03:00",
+  "atualizado_em": "2026-12-16T10:13-03:00",
   "dolar": {
    "anterior": 5.78,
    "pontos": [
@@ -63,11 +63,11 @@
     ],
     [
      "10:10",
-     5.7571
+     5.7585
     ],
     [
-     "10:11",
-     5.7541
+     "10:13",
+     5.7583
     ]
    ]
   },
@@ -499,14 +499,18 @@
    "em": "2026-12-16T11:45:46+00:00"
   }
  ],
- "atualizado_em": "2026-12-16T10:10-03:00",
+ "atualizado_em": "2026-12-16T10:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -532,6 +536,28 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista opera estável, mesmo com valorização global da moeda americana | Finanças",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPR0MwMjRXRld0NHVZSm9KZFphRUNZR082V05FQ3p2SVpKSVZxOXQ1b3FhX1NwR2tuY3lBVlo3SWdLM2NwZ0lLdm81QkNobWVOQkp3dlc4bXJMUFN2bExZQVBaLW9VUVZFNnloZlFtcG9TUllVQlBjTmxYR1NNbnM0ME9VXzNuNDR4RGZHbWJLRnhTVlp1Z000VW9vNTlZWi1hcng0bm9VTHlFMFBtSWFFVktoODRodDRma3dwRVpESEFmU1JuRlJsYWRMX3BOdw?oc=5",
+   "publicado": "2026-12-16T09:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Da alta de 30% à ameaça dos 160 mil pontos: o que revelam os gráficos do Ibovespa?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVzJGQXQtOUhhXzZTWGpOUkpLSWxlQl9jVU5ad2szeFRUOS1odHNVUFJ5MTA5Q1BiaF80ZWd1OFJkbGZ1Zi1MaS1RRklXQjRHUmFwc0t4RUZHLTdjejFaRGlkbXg5d0JtTXVrV1U5cW9USXlxa3ZhT3hXelA2bGQyTHNGekvSAYoBQVVfeXFMTjVKendfc01SOElWVEg3Y3NxSnN5Qm1aakloQUtWOHlDZlJsakx2TTlJMDBnNTM1SlJaOG9ra09tN2FUWVFLNEdvVGh3NGZDNEpsRWJOREc2TXpDSzFBRXA3Y01tUGNZbVVKSkw3cWVILUhjSkpwY0NEZnQ3STJpUXJyLUJpLWtWc0d3?oc=5",
+   "publicado": "2026-12-16T09:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "WEG anuncia reestruturação após saída de familiares de fundadores de grupo de controle",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/weg-anuncia-reestruturacao-apos-saida-de-familiares-de-fundadores-de-grupo-de-controle.shtml",
@@ -545,6 +571,64 @@
    ]
   },
   {
+   "titulo": "Dólar sobe com aval do exterior em dia de transição para escala 5x2",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVFduSzd5U09nZVY1V3V4NWppa0xKdzZGeVBYdElsYlMyU0RQVXBneEZMUTBPb2hfRGY1NUF5QXRoUW5qN2pKMkR6WHYydDh6ZmtyMGFQUF9hSXZzNlBpZWEyTFpoYUlob1R0QlVwZUcxUVhYYld1WXFRckEwMkJicTR3SlAyMEh1aFVwOG03SGRmN0FwX2ZRWnA2ZE1la2dPSFY3UXRR?oc=5",
+   "publicado": "2026-12-16T09:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje avança e se aproxima dos R$ 5,80 sob influência do exterior",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOelgtZ1ZuaUc3MWJvN2hpTEF5Uy1VVUpQNUd6M0o4eFQ0UUk2S3lZbkJMdllselVScmNHYV9hS29QZ3FBTkxlUFh4UU5aR2k1TnhoMHY1c3hiQVgzb3pncmpUeXFxMlpJZzdhV2FNZC1LQlozd0VaZy1GMHZDcE5JekRGVGxJWnJBQmlVZmwzTi02QU9GOHJVWXdveXLSAaIBQVVfeXFMTk9EX3ZZVkJYWW1nay1VVmV4ZzB6SGdiNkpLOUJ3SG5jQUFBNGpCT3hlYmVUTHgzOFBuVWlKdDFnWWlyTE9iUExqdGJqcWZxVXFvZGFIbXhISzgwdHZ3SHN2MGdrX0FmT3pfdU02ZVYyZnNrR2FJS2Q3bTZ5RlQ2bjFRY1BKT0hreDBxLS1vUXRJbkJEQm56VkdNLVJlb2N4UE53?oc=5",
+   "publicado": "2026-12-16T09:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa Futuro recua com incertezas no exterior e cenário de juros altos em 2027",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNS1h4SzIzMEhpZEVnS1FMZDQyLWJmMzJyVzFTaWJnRHRWZWNlNTNNYjVfaHp2akdnWG5YLUdnaFhnZzdZbEFsVFJweXE4Y016X0NwZmJ6czZicy00cTFNdkRNQVdhSGpvZzZIOHNvNlJtWVNmRDFlcXh4Zkpoay1kdmU4NzQtelNhUm9zcXN6cnZkd9IBlwFBVV95cUxOOTlhUGJ2OWRpa0FFaTNaVWp4cUNzVmljcG0zdDI5U2RfX1prMVVxT3BIbGFOR1dvRXU4NjdGRlI0RjNjWkQzQVVTRjRJTWs3RVFGWW1UMEdnNHZvYmhpZ0dqUF9hQ29yOWpsc29VSDd1Vy1LeWZlcldBU21aYW1xT3NqdnNTUVZPdm1wWDZUYzhTczdfemZR?oc=5",
+   "publicado": "2026-12-16T09:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa 2027: Vale (VALE3) ganha peso e duas ações entram na carteira",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMzR2aWxFS25Obk1rdWdIWFlWWFR0cU5IaVliem1maGtOcTJjZUl6SlVUa3V2cExNOVNXN252eDRsYmJmcExYZXhST0s0WVVBZGNTclhySl85ZFRjcWYxZUt6X1g4Z0lkRC1iMWtpSmJLeXBDeE1zMUZZS29iNFhMVHFzVExGVVJCQk1aMFJpRTlOX2FTT2lHVUJiOHB3MG95eXVpeVJB?oc=5",
+   "publicado": "2026-12-16T08:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Ouro cai mais de 1% com dólar forte e apostas em aumento de juros pelo Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQVmxTWFpscnBYd2dFcUo2cDZ4cW5zUXU1OFNsRnVYNWRHd1owX0JwLTlxUjE1YVh5Rm9SQ0RiSXQ5cEFPT0VDZGlsd0NYWEdRRnR2QnNwUmpCN2JzMGlCSVBYQ2tDMUV3bzJEdV9xMUo3emdoamptZUlpN0tKaEpLRWszaTYza3dRbW5KVlFfLTRSeVdpRDVQUXp4QzRHUzdrdDhOZGM3VlpNSWR2Nm5Rd083enQtSktiSGZwVE9LN0pvZU9hM3dwSEZETDhfOUdlU2tlN0hOcEtuMG1lQVVRSnB5a9IB8gFBVV95cUxOd3BpWmVVcHJ5WEhpQW00X2d2bUdFV2tfLVJIV09WbW9qTTduOEY2bGZCRnItNHRoWEJyVkh5NF9xb24xSXo1RkRQUVQxUjAzdjJORFFKZkg3dkVYUU9JdXUzS2x4RzRDckRyN0NhRGxwUXlqeHQwUFZzc3ZXV1F5b3FXUHdyT2MzaFAwcVd4Y1AzYVNlTFpib2NEQUw1NWdwcmNBajNGY3otSGxmNk5DQmxETHBscXJNdGhGM1I0bjZmSi05OEV1ekRRdlZTNElnUU9oRHo2ZFVzWDhIUi03NkZORm14ZmZsQm5oWWZ1dm5YZw?oc=5",
+   "publicado": "2026-12-16T08:36-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
@@ -553,17 +637,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
-   "publicado": "2026-12-16T07:12-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
