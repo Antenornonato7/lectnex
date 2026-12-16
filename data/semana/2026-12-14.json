@@ -140,7 +140,8 @@
     "wdo": "volatil"
    },
    "nota": "Atividade europeia mexe com o euro e o DXY às vésperas da decisão do BCE.",
-   "tipo": "pmi-zona-euro"
+   "tipo": "pmi-zona-euro",
+   "resultado": "composto 51,3; indústria 52,1; serviços 50,9"
   },
   {
    "data": "2026-12-16",
@@ -155,7 +156,8 @@
    },
    "nota": "Consumo americano forte tende a sustentar juros altos nos EUA e o dólar global.",
    "tipo": "varejo-eua",
-   "consenso": "0,0% no mês"
+   "consenso": "0,0% no mês",
+   "resultado": "0,0% no mês"
   },
   {
    "data": "2026-12-16",
@@ -184,7 +186,12 @@
    "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
    "tipo": "pmi-eua",
    "anterior": "indústria 53,8; serviços 53,8",
-   "consenso": "indústria 54,0; serviços 54,4"
+   "consenso": "indústria 54,0; serviços 54,4",
+   "resultado": "indústria 52,2; serviços 51,7",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "PMIs americanos mais fracos que o esperado costumam aliviar os juros dos Treasuries e o dólar global, o que tende a tirar pressão do WDO e dos DIs e favorecer o WIN."
+   }
   },
   {
    "data": "2026-12-16",
