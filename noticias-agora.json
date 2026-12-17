@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T15:06-03:00",
+  "atualizado_em": "2026-12-17T15:08-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -239,11 +239,11 @@
     ],
     [
      "14:50",
-     165143.0
+     165091.0
     ],
     [
-     "14:51",
-     165141.0
+     "14:53",
+     165092.0
     ]
    ]
   },
@@ -544,11 +544,11 @@
     ],
     [
      "15:05",
-     5.6932
+     5.6938
     ],
     [
-     "15:06",
-     5.6927
+     "15:08",
+     5.6951
     ]
    ]
   },
@@ -1059,6 +1059,21 @@
     "titulo": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/subir-juros-nao-vai-sensibilizar-trump-a-abrir-estreito-de-hormuz-e-nao-vai-resolver-el-nino-diz-galipolo.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:04",
+    "titulo": "Galípolo vê risco em punir bancos por recusar serviços a políticos",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/galipolo-ve-risco-em-punir-bancos-por-recusar-servicos-politicos",
     "impacto": "alto",
     "ativos": [
      "WIN",
@@ -1722,6 +1737,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Galípolo vê risco em punir bancos por recusar serviços a políticos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/galipolo-ve-risco-em-punir-bancos-por-recusar-servicos-politicos",
+   "publicado": "2026-12-17T15:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1751,7 +1779,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T15:06-03:00",
+ "atualizado_em": "2026-12-17T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1763,6 +1791,31 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "A história do casamento pouco convencional de Warren Buffett e Susie",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/a-historia-do-casamento-pouco-convencional-de-warren-buffett-e-susie.shtml",
+   "publicado": "2026-12-17T15:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Galípolo vê risco em punir bancos por recusar serviços a políticos",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/galipolo-ve-risco-em-punir-bancos-por-recusar-servicos-politicos",
+   "publicado": "2026-12-17T15:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
    "fonte": "Folha",
