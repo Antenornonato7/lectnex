@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T17:40-03:00",
+  "atualizado_em": "2026-12-17T17:43-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165326.0
+     165289.0
     ]
    ]
   },
@@ -768,7 +768,11 @@
     ],
     [
      "17:40",
-     5.6711
+     5.6717
+    ],
+    [
+     "17:43",
+     5.6707
     ]
    ]
   },
@@ -1383,7 +1387,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.07,
+    "ibov30": 0.05,
     "dolar30": 0.0
    },
    {
@@ -1412,7 +1416,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.03
    },
    {
     "hora": "17:14",
@@ -1425,7 +1429,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.03
    },
    {
     "hora": "17:34",
@@ -1437,6 +1441,21 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:40",
+    "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "AXIA3"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -2222,6 +2241,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+   "publicado": "2026-12-17T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
   }
  ],
  "enviadas": [
@@ -2251,7 +2283,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T17:40-03:00",
+ "atualizado_em": "2026-12-17T17:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2265,6 +2297,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+   "publicado": "2026-12-17T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
   {
    "titulo": "Dólar fecha em queda de 1,72% com retorno do apetite por risco global",
    "fonte": "Money Times",
@@ -2372,18 +2417,6 @@
     "PETR4",
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Fim da 6x1: supermercados terão ‘guerra de contratação de pessoas’, diz presidente da Abras",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/fim-6x1-supermercados-guerra-contratacao-pessoas-abras/",
-   "publicado": "2026-12-17T16:07-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ouro recupera parte das perdas da véspera com preços descontados e recuo do dólar",
