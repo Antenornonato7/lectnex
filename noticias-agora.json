@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:55-03:00",
+  "atualizado_em": "2026-12-17T10:58-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -39,7 +39,11 @@
     ],
     [
      "10:40",
-     165351.0
+     165344.0
+    ],
+    [
+     "10:43",
+     165291.0
     ]
    ]
   },
@@ -141,6 +145,10 @@
     [
      "10:55",
      5.7343
+    ],
+    [
+     "10:58",
+     5.736
     ]
    ]
   },
@@ -719,7 +727,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:55-03:00",
+ "atualizado_em": "2026-12-17T10:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -734,24 +742,24 @@
  ],
  "noticias": [
   {
+   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publicado": "2026-12-17T10:56-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlA?oc=5",
    "publicado": "2026-12-17T10:50-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T10:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
