@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:11-03:00",
+  "atualizado_em": "2026-12-17T10:13-03:00",
   "dolar": {
    "anterior": 5.7613,
    "pontos": [
@@ -66,8 +66,8 @@
      5.7201
     ],
     [
-     "10:11",
-     5.7181
+     "10:13",
+     5.7206
     ]
    ]
   },
@@ -171,13 +171,25 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "dolar30": -0.24
    },
    {
     "hora": "09:53",
     "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-acompanhando-movimento-no-exterior.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:05",
+    "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -500,6 +512,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
+   "publicado": "2026-12-17T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -544,14 +567,18 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:11-03:00",
+ "atualizado_em": "2026-12-17T10:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -567,10 +594,32 @@
    "tickers": []
   },
   {
+   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
+   "publicado": "2026-12-17T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-acompanhando-movimento-no-exterior.shtml",
    "publicado": "2026-12-17T09:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar recua junto ao exterior e com política monetária no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNnllbmZwN0t1cFpsVVpkOGxMOVpHS0RzdDdKY1BvNU56XzlTMERqYjNtM21hLVd0TFZHdGlncVdqR1Z3VEluWTNfbFVPRFdkZkU5RWhacjZpNmphbzNqTjNZSldwNEkwRVQ2UEhabjQ0R01kVEp4eWU4V3AzdWoxaHFPdXA5cmRCeGJpY2ZNUkY5cUt3eEc2YjFLdmRrRnJaLXB5Tldn?oc=5",
+   "publicado": "2026-12-17T09:48-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
@@ -590,6 +639,17 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista tem queda firme e real é destaque em meio a ajuste global",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOME9CYmNDZnNrQ1N2R2d6WUJ2azdRa0JiNks2bWswRUV0UElueWdiTXpsd2EzN2ZyTkMyMk1DTDd5WXZGQ0U0cHdGVUpYTVZsbjRfeTJnaXB1N0xMQkdKTXVQUzJNclNHMDNuelR3czFmTFFGNHFCSlptdVJvTkg1NWZ1a1poRU9hb1ozSHFjQjV1MWZibi0zNWF3c0t6UGxYU2tYOWVPMzlCbjc4V0N3Xzg3UGlQRC0yUG4tTDlMMl9VWlNMVS02bdIB1wFBVV95cUxPeGdEOVFKVnV5THY0RWRYalpHbGdSVTNjZW04WDB2X1EwdHlNSFdmODZGaVBpUU4zblpXQmNGY3pGQTB0WGRkd0tyT3Y0azRFdXMxb3lRTnNnTmE2cndveUc1TVktZTQyVE9Rdk5wT1gwdHpsQlE4RERVbW1semlhTTUxV3dIUFFwRGlLYm13dzFKUEF4NTBCTWJSRHNabmVhb0VpZllSRFVMN3lRVHNGLWZWdm5qZkpJd25oTlFvYlFzM0RhcVRUN0hBdUN6S3RPeEFDWGdydw?oc=5",
+   "publicado": "2026-12-17T09:33-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Órgão da OMC aceita pedido do Brasil e cria painel para avaliar tarifas de Trump",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/orgao-da-omc-aceita-pedido-do-brasil-e-cria-painel-para-avaliar-tarifas-de-trump.shtml",
@@ -601,14 +661,50 @@
    "tickers": []
   },
   {
-   "titulo": "Senado dos EUA aprova proibição de importação de carros da China até 2042",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-dos-eua-aprova-proibicao-de-importacao-de-carros-da-china-ate-2042.shtml",
-   "publicado": "2026-12-17T09:13-03:00",
+   "titulo": "BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0JDVk1JRXRaZEZXaHZvWWdIWlJmTUZ6TVpBVVV1MUlETUhqSmpDOHlJMDdNQ2I4RFc3aWlLWEFobkpWTXc3WUlYcnNjV0dFN1VoZGZiMFhUdzNoOXk3akJiaGRLN24tYjBxN1NHV2RYYjRsaVU0bVNoZ0x0NDNYaFBXV1FMbmxSY2Rqc3VBdGVZb1ZyMDZBcVFZd1QtamtJdk53NHE2VHRJR2xFX0lXeXNtYV_SAboBQVVfeXFMTW9rVHBER0RZMmExYXNxbnppanNVREc0R01TNTY2WWpiNUtDOXRZOFJoWERrTDBJNVd2RXVKenA0dHhhclBjLXd1VjVpVlF0UkNzdFI2dndSMlk1SU40clJRYkFMVlVLUkJZOVp6bGh0WUhLODU2c0c4dnBoWFh1Z010Qi03Zkx0X0N3V2RyaFR1QnROZ1Y3UXNtMHBDS3RESVFlTFhtNHF4bjRYM3plbTFmbHR1MllURUV3?oc=5",
+   "publicado": "2026-12-17T09:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje recua ante o real acompanhando exterior",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNDdwdzliVjUzbUZxZ0JnOFpPYlR3OWx2OWZ0MWgxbm1fTmRpelo5SkNQYUdiWm0yV2xvRk5Ial9saHBJUnUyUTVFV0pVcEFZU2NnR29nQ0M1djBlTllNa3lFVTU4cnFMVXpRd3J6OXI3bmtxVkpjak1TXzRJSzRPaWhET3NYdGp4S1psbk1NUl9UY1BMTk00TVBmbU_SAaIBQVVfeXFMT251a3lRZEZPT05yZnBzOHNNYUo3ek5nS0J5TDBVcHBWMWk1bGttSENUeGN2eTlxUmptd2dkaDdKMkdVcVRfWHlwTE5FdVdXUzZqZU1vMjBKN2VyVXBvemEwdW1mcjRfb1hvNFpUWTdKTHBoZTY1emFEX1BjNG9ISFZaV3V5R1JENmdZaGp1RzVOa1VmU0VyQ19yWEpmdVlNUFBn?oc=5",
+   "publicado": "2026-12-17T09:22-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa Futuro sobe com Relatório de política monetária, Galípolo e Durigan no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNd1J2UWFsWDJiZURPd3JRWEQ0bmlheG1TWGdobHJTcGhKSUVqcU1fR0pxZzlLMktMWTgzNXBUNGxnZk55d1F5aUlNbnV4X05Yd3V5Y0hEcmFTTTg0b2hsNVNpMTRFVVA2UFpnZ2J3cE5yZHFUQXdDamJXbExZU1ViUkw5ai1wMEE3UUplZjh3cU1vMFJTYTYzNnJDWXRBazE4RFRxWUNvTHFVRndtT0dncFVlazNHZ1J6YjZwY2NPQUnSAcYBQVVfeXFMTUZGSzFiUmVSR09OQy1nb0JZSGpINmtvRFRmSC1xOS1tdEJlYnI3a2pKOGppSklQT3pHRElpRG1DdmtBRl84WFZnM0FHM3BMNTJxSVRHcmI1S1hPRjRZOTF1aVBLU1ZwMGFoMGI3bkJuUS0zRWlIMmZHNFBhNXRNcDFiYjFwSVNreUhEZnd4aEZDWlJnaGQ2OTdJZW1qMy1rbHVvc1UwMEFzWlh1VjVvMWRjUktMX0hVU2lxV1VjYkZUam9kTXZ3?oc=5",
+   "publicado": "2026-12-17T09:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central decreta nova liquidação extrajudicial nesta quinta-feira (17)",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNWhMZFh0NThlWXpJWC05MW1UaWxmcmp5S01MUXVxWGpqTVY3S2pWZUdRZVlCWkdEWF85cjdyRWxTMXlIdVdoamUyZV92MVdjUVN2SktZQ2tIb04xTzc3WUhXSzMtUFZrQlRsUFpTZllRelRmR0kyREMzMDlEcl9peWU5QTQ4NFVCejJJOW4tZ0JVeDR0bEF4ejQ2TFJRN0syWGNpUDFXOVpvZ1pZN3JLcXVFOF9tbGFjRkNqa2pleEhya1ZORU5RRTI2MmI?oc=5",
+   "publicado": "2026-12-17T09:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -626,26 +722,48 @@
    "tickers": []
   },
   {
-   "titulo": "Stellantis hits fresh low as China competition bites, investors question turnaround plan",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/stellantis-stla-market-value-renault-autos.html",
-   "publicado": "2026-12-17T08:40-03:00",
+   "titulo": "Dólar ensaia correção após alcançar maior nível em 21 meses no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbmNHak0zYVYxSlU4aVctMTdHQVVmMkJZRUlkNlVRQlY2YjdjVDRsMWNqMVo1QldMakhPU0ptU3Yydm1EOTBhRkdhM3p5MUdnT2ZhN05LczZhVmNHd3BMajdmWTdVeEg4dGRxRG9VOUpueWlad1ZCbU1TQ1J0dWx3V0dIRDBPWmFkeVliVzFIb0NHX1pfTEhfQ0xxMVVrQUZwOGJ2U3pHd1czdFB2NjZYclNqd3FmTF9WS3N2dGMtaUfSAc8BQVVfeXFMUDNRbXVPcTFTSkNhRExXY2tVdXF4UFl0VkRXbnlVOHV2NDE2bGZvWmdLWFFyOUlxUWdDbjlxbUVpOGZkYWFuUmRLU3pLNDhIVjBJelF4R3dVNUg0Qlh6eENQUXhpM1l5eU5XMEJiengwcFRaZzFlQ3ZNVm9WOUxVaUI3MVRMdklLQi0yMHM0OWNCU29rY08yZ3V2TnlCQm9PQ2pLVGJ4UHp0Y1pON1djaHlwc3d6ZHlrRFBadVVicm5QMFhqLUlydjVLSkRLTjNJ?oc=5",
+   "publicado": "2026-12-17T08:50-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
   },
   {
-   "titulo": "Governo prorroga por mais dois meses imposto de exportação sobre petróleo",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/governo-prorroga-mais-dois-meses-imposto-exportacao-petroleo/",
-   "publicado": "2026-12-17T07:42-03:00",
+   "titulo": "OMC concorda com painel para analisar tarifas dos EUA contra o Brasil",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcHJSYW54YmlWa1pUZ3hIQTRZYWE5RE1oQzlzQlRyNjVQZlNKMlN1STg0NEM0ZVFFRDhGNkR2TmppYXhLSm1LaTJCa3FJY2RYUy1XVnZhVmFwUFhqNDk3eEhFSmg1UmlSTV80OHJvc0ZlQ3NyZHpkUi1QbGhXbmdtVHNOSk85d1JxOGlCamx6VTVYbzRsRFNrYXRncGNSUjlmeVE0ajJUSmIzRzctNjRENG5LOWRHSE0zeXktUlNwWm9FRjloR2ZF?oc=5",
+   "publicado": "2026-12-17T08:45-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tesouro IPCA e dólar na carteira; o que a FGV recomenda comprar e evitar em 2027",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3p1SVdiMm1YV01wd0syN3RUZWNkSE9UTmVCVENUcmwzS3lFbmpPQ2U3RGItNTVscmFoRWhSWHZYeG9NMDFlVDgwOWFWV0ZGOENYZFVxMG5zX0h1TTBKMTFLMUlPNFNvSS1pR05oRGNYTXJRYTBWOW1vZDVqd3F2WVdERlRnNTFPUXFoVVhsTkRKSFJqZEhSRi10cHRVQS0ydE9kNTFNRDIyNHBVemhRczU5bmZEdw?oc=5",
+   "publicado": "2026-12-17T08:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central prevê que inflação deve se distanciar \"ainda mais\" da meta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSF9yWTVBOXVoVTlpT1N2Q0ZmVTlHTDA3R0w2aTlYMU5yNzJta0NqRDR6MkgzbUQtSy1jWlhRT25ROUlGaVlrWHBSLUNyUUJ2bm1oMEdFZ254Mk53VVI5N1Mwckg5N1E3Z3E4eGQ3UFZEUXdPdTBJSUx5RllSLVczSHhMSmNIVDFwaGN5NXMtRWdlRFBKdTNMbHBCd05EQXBLbWQxZXExRmdvRVN1NnRBSFUxcXFYaFZuQVFuaGhQa3NVNmNzMXUtYg?oc=5",
+   "publicado": "2026-12-17T08:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   }
