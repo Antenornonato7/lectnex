@@ -1,0 +1,41 @@
+name: Coerência noturna da home
+
+# Confere se o Ibovespa e o dólar aparecem iguais em todos os blocos da Mercado Hoje (faixa, lista, cabeçalho,
+# Modo Pregão, cartão "Fechamento de …" e números do resumo da Leitura). Roda depois do robô Fechamento e,
+# como reserva, às 21h17 de Brasília. Diferença encontrada = execução vermelha com a tabela no resumo do Actions.
+on:
+  workflow_run:
+    workflows: ['Fechamento']
+    types: [completed]
+  schedule:
+    - cron: '17 0 * * 2-6'   # 21h17 de Brasília, segunda a sexta
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coerencia-noturna
+  cancel-in-progress: true
+
+jobs:
+  coerencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Ibovespa e dólar iguais em todos os blocos
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/coerencia_home.cjs http://localhost:8766
