@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:46-03:00",
+  "atualizado_em": "2026-12-17T11:48-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -79,11 +79,11 @@
     ],
     [
      "11:30",
-     164494.0
+     164649.0
     ],
     [
-     "11:31",
-     164414.0
+     "11:33",
+     164578.0
     ]
    ]
   },
@@ -224,11 +224,11 @@
     ],
     [
      "11:45",
-     5.7458
+     5.7427
     ],
     [
-     "11:46",
-     5.7445
+     "11:48",
+     5.7356
     ]
    ]
   },
@@ -458,7 +458,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.38,
+    "ibov30": -0.28,
     "dolar30": 0.17
    },
    {
@@ -471,7 +471,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.43,
     "dolar30": 0.01
    },
    {
@@ -501,7 +501,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.21
    },
    {
     "hora": "11:25",
@@ -1062,7 +1062,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:46-03:00",
+ "atualizado_em": "2026-12-17T11:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1072,9 +1072,24 @@
   "Estadão",
   "Exame",
   "Folha",
-  "Money Times"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Galípolo ou Copom? XP mede o que mais movimenta os juros futuros",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFBzbjlXRzUwT2djc1hJeU1ZaW9xNGVSZHh6R3pUbWpBLVIyQVJ5c1JqeEdQNHZraU9jSC1yWUg1a0IzTFhSVG01dkwxOU0zX1dRaXBkLWxHVUVnd1hHNHNUekxXR0hKV2p2VDJUYThKTmRiQXJaOC1fR0ZGTmpPUmp4T3Q5dlppeG5NaXhUUGhlOHdDQWd1bEJVZWc4MHhfVkVoUlZNbENCajjSAbABQVVfeXFMUFhuS25NTE11UWkxc1l6dEN6NHB2QXJXd3Vmd2ZlY19MM2xiU09IQVpMbjUyY3lXYnNQN0tfaGFPdDJYWTZZSkNQM0RUcU9hck14VlVKelVMSERPXzRBZDNLU0NTQ0FGLXh0TjRraWFjb0s3YjN4UE9Bd0s4SG9DYklLUzNwX0VWdll3T2hXNVJja0ZYejhJV2Q4QW5mTW9SekVHV1dQRnkzMV8zVlcyUTM?oc=5",
+   "publicado": "2026-12-17T11:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Galípolo diz que diretores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
    "fonte": "Folha",
@@ -1096,6 +1111,18 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQODJrc2xGVkFkQ3BwYi1IMGU5eTV4M1BCTkN5Qnc4c2lodWd0cEc0ajRhMDB0Z0tRM2NiUU5nNm5sbVc4blZKamlqMWlFUE5ZaklnWUtjc3piRkVpZmhSSmg5RnpqNWpYc3ZCSEJQaXB2Wm5WTlY4UUdyNFVjQTdBSHJwSlA2Q3ZxRURvRHkwUXhxeTYwYXFMaUstVlEzZndHc0VlaDdtVG9jT3BDS1J0TVhnWGluY05MY2c0UTdIV0FzTi13VFhMUHVNbkR4VGpRQjc0Mzl0djNwOUNxRk5neXBuNEU2WkpmY29FWtIB-wFBVV95cUxPckQtNzE1R21xVFRjYjhxTVlwMGo4bG9jV04tTkVNRlhheF9raDd5MTlxSTEyN3NiTHoyTVRtNUVUN1BsU242WmVpMDJ4cVZJQ1VfdGNtdnRHUjZMQ09lMkhRelBsdXBXdFRYQ0I1SVYzcU9ieHl1V2VldEU4aWQ1QjdiSHZndHZjUEZwZWZxdlVwM3IzeFdvb2s3YmVvNlVnbVZKX0hmRkduek1hLUU0X3pCbXluVk1MZV9qZ2hXcFVISW1GYkd0M29hN19CWTczdVI5UG1WYUJ2THluaVlRV3FsNnNLaW5WMUd5b0s5WkpiNno2OUw4TzhNSQ?oc=5",
+   "publicado": "2026-12-17T11:21-03:00",
+   "impacto": "alto",
+   "ativos": [
     "WDO",
     "DI"
    ],
@@ -1150,6 +1177,51 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa avança em sessão positiva para ativos brasileiros",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNR0J5aFRuamdkbXlaRC1nOUpjR0FOSERxbV93dWl6TF9PckNGYWc4VHJOTTVyU2pZU1VzVGhsQXZ2SFYxXzIxNXVuUURSSWVKckZEeU1aWHl4blAzYzFBdE5zUEhSWHhvc0x1MzNFb2Q2cjU5bEtCQkxpOHI5TWJEd3prQkJ0enBwZzhjdGEtWi1fbEpPcUpQTFhPR01DWjlROE5SaG9ON0laMXRFdFhrMXVGMlBIbk3SAcYBQVVfeXFMT2V3Vlhva0E0dUE3S1ptMXI1TXA0RHN4ZUVTWFBxaDVvTC1zc3lNVGRuZnN6Nl9xUTFYQmctcEJqVFJqTkxZVEhoQXpVaUZOWlgta3h2aDhQSUlzWWViV0J4Wm5hX05PUDhIQ3NDVF9ZVkYzTTE5Y0U2VnpKU25CUDlITkFjS0ZOQVRQMWlXWmlkbVRQV2pkbVdQV2dqclpUbzVFeXhuQll3TGlLekJFdkRUR0NJX2doakJrOTZ0ZFBybFdJUGJR?oc=5",
+   "publicado": "2026-12-17T11:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
+   "publicado": "2026-12-17T10:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
+   "publicado": "2026-12-17T10:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe mais de 1% com apoio do petróleo; 5 coisas para saber antes de investir hoje (17)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
+   "publicado": "2026-12-17T10:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
@@ -1173,18 +1245,6 @@
    "tickers": []
   },
   {
-   "titulo": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
-   "publicado": "2026-12-17T09:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar opera em queda, em linha com exterior; Bolsa avança com ganhos de bancos, Vale e Petrobras",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-acompanhando-movimento-no-exterior.shtml",
@@ -1198,29 +1258,6 @@
     "PETR4",
     "VALE3"
    ]
-  },
-  {
-   "titulo": "Órgão da OMC aceita pedido do Brasil e cria painel para avaliar tarifas de Trump",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/orgao-da-omc-aceita-pedido-do-brasil-e-cria-painel-para-avaliar-tarifas-de-trump.shtml",
-   "publicado": "2026-12-17T09:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Senado dos EUA aprova proibição de importação de carros da China até 2042",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-dos-eua-aprova-proibicao-de-importacao-de-carros-da-china-ate-2042.shtml",
-   "publicado": "2026-12-17T09:13-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa",
