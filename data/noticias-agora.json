@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T13:08-03:00",
+  "atualizado_em": "2026-12-17T13:38-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     165751.0
+     165717.0
     ],
     [
-     "12:53",
-     165696.0
+     "12:55",
+     165553.0
+    ],
+    [
+     "13:00",
+     165419.0
+    ],
+    [
+     "13:05",
+     165421.0
+    ],
+    [
+     "13:10",
+     165477.0
+    ],
+    [
+     "13:15",
+     165461.0
+    ],
+    [
+     "13:20",
+     165320.0
+    ],
+    [
+     "13:23",
+     165384.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.7097
+     5.714
     ],
     [
-     "13:08",
-     5.7127
+     "13:10",
+     5.7128
+    ],
+    [
+     "13:15",
+     5.7121
+    ],
+    [
+     "13:20",
+     5.7133
+    ],
+    [
+     "13:25",
+     5.7111
+    ],
+    [
+     "13:30",
+     5.7112
+    ],
+    [
+     "13:35",
+     5.7103
+    ],
+    [
+     "13:38",
+     5.7106
     ]
    ]
   },
@@ -775,7 +823,7 @@
     "tickers": [
      "AZUL4"
     ],
-    "ibov30": 0.33,
+    "ibov30": 0.31,
     "dolar30": -0.31
    },
    {
@@ -789,8 +837,21 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": -0.24,
+    "dolar30": 0.13
+   },
+   {
+    "hora": "13:00",
+    "titulo": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU0lFX0REZUx3MHhZbm1YTUthV3RQd0g1enJuWHVCX1pQZFVhdFdTbmI2WjhtdXFodUI1aVJ6UTdSdDRsTzZHd0ZvS0RkdURBYmRVOVA1QXR6b0p1VXF1S1REajI5VjlhdjFKeTdZQTVCUlFyV1E5akRtdy1KaThaSnc4blFKVFRhT1dEdjdsS0I4SzloWmZ0RzZTR0FjV1FuV3BsMEVYYzRGOHNVWmlqRkMwWTliRjhJZ0VHemN2c3dHQQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    },
    {
     "hora": "13:03",
@@ -804,7 +865,22 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
+   },
+   {
+    "hora": "13:07",
+    "titulo": "Galípolo ironiza tese sobre juros e inflação defendida por Lara Resende",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/galipolo-ironiza-tese-juros-inflacao-lara-resende/",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.06
    }
   ]
  },
@@ -1388,12 +1464,36 @@
    "tickers": []
   },
   {
+   "titulo": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU0lFX0REZUx3MHhZbm1YTUthV3RQd0g1enJuWHVCX1pQZFVhdFdTbmI2WjhtdXFodUI1aVJ6UTdSdDRsTzZHd0ZvS0RkdURBYmRVOVA1QXR6b0p1VXF1S1REajI5VjlhdjFKeTdZQTVCUlFyV1E5akRtdy1KaThaSnc4blFKVFRhT1dEdjdsS0I4SzloWmZ0RzZTR0FjV1FuV3BsMEVYYzRGOHNVWmlqRkMwWTliRjhJZ0VHemN2c3dHQQ?oc=5",
+   "publicado": "2026-12-17T13:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "O que poderia fazer o Banco Central voltar a subir a Selic? Dirigentes explicam cenário para 2027",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeC1FQ0MzN0FaMlhJUTJ4amo2c240eWpGV0xzcnl3aHNZeVdJaEllUkxZSTA4TUxVZkM3UmZ4aUtyLUtOYURST3dwTHBnay1RMG9Hb1h3RklFdHhYdWhuTkp6M1U5NTh6TTQxaEEyeHIwb25tRmoyMnFYMkowUnNGRnBWYk1zWnNrZ3VYV3B6aUNoR0N1YjhMQTEwNllUdFpVVEcxaTdDNkYzMmUxYlYzSEdoSVUyaG5EcXg4Xzl3?oc=5",
    "publicado": "2026-12-17T13:03-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Galípolo ironiza tese sobre juros e inflação defendida por Lara Resende",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/galipolo-ironiza-tese-juros-inflacao-lara-resende/",
+   "publicado": "2026-12-17T13:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
@@ -1427,7 +1527,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T13:08-03:00",
+ "atualizado_em": "2026-12-17T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1438,10 +1538,47 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+   "publicado": "2026-12-17T13:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Galípolo ironiza tese sobre juros e inflação defendida por Lara Resende",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/galipolo-ironiza-tese-juros-inflacao-lara-resende/",
+   "publicado": "2026-12-17T13:07-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+   "publicado": "2026-12-17T13:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "O que poderia fazer o Banco Central voltar a subir a Selic? Dirigentes explicam cenário para 2027",
    "fonte": "Money Times",
@@ -1450,6 +1587,17 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU0lFX0REZUx3MHhZbm1YTUthV3RQd0g1enJuWHVCX1pQZFVhdFdTbmI2WjhtdXFodUI1aVJ6UTdSdDRsTzZHd0ZvS0RkdURBYmRVOVA1QXR6b0p1VXF1S1REajI5VjlhdjFKeTdZQTVCUlFyV1E5akRtdy1KaThaSnc4blFKVFRhT1dEdjdsS0I4SzloWmZ0RzZTR0FjV1FuV3BsMEVYYzRGOHNVWmlqRkMwWTliRjhJZ0VHemN2c3dHQQ?oc=5",
+   "publicado": "2026-12-17T13:00-03:00",
+   "impacto": "medio",
+   "ativos": [
     "DI"
    ],
    "tickers": []
@@ -1477,19 +1625,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Sem subsídio a combustíveis, contas do governo ficariam no azul, diz Durigan",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-subsidio-a-combustiveis-contas-do-governo-ficariam-no-azul-diz-durigan.shtml",
-   "publicado": "2026-12-17T12:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AZUL4"
-   ]
   },
   {
    "titulo": "Galípolo: Medidas são positivas, mas desafio fiscal é “muito difícil”",
@@ -1555,32 +1690,6 @@
    "tickers": []
   },
   {
-   "titulo": "Galípolo ou Copom? XP mede o que mais movimenta os juros futuros",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFBzbjlXRzUwT2djc1hJeU1ZaW9xNGVSZHh6R3pUbWpBLVIyQVJ5c1JqeEdQNHZraU9jSC1yWUg1a0IzTFhSVG01dkwxOU0zX1dRaXBkLWxHVUVnd1hHNHNUekxXR0hKV2p2VDJUYThKTmRiQXJaOC1fR0ZGTmpPUmp4T3Q5dlppeG5NaXhUUGhlOHdDQWd1bEJVZWc4MHhfVkVoUlZNbENCajjSAbABQVVfeXFMUFhuS25NTE11UWkxc1l6dEN6NHB2QXJXd3Vmd2ZlY19MM2xiU09IQVpMbjUyY3lXYnNQN0tfaGFPdDJYWTZZSkNQM0RUcU9hck14VlVKelVMSERPXzRBZDNLU0NTQ0FGLXh0TjRraWFjb0s3YjN4UE9Bd0s4SG9DYklLUzNwX0VWdll3T2hXNVJja0ZYejhJV2Q4QW5mTW9SekVHV1dQRnkzMV8zVlcyUTM?oc=5",
-   "publicado": "2026-12-17T11:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
-   "publicado": "2026-12-17T11:32-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Galípolo diz que diretores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/galipolo-diz-que-firetores-de-fiscalizacao-e-politica-monetaria-ficam-ate-decisao-de-lula-sobre-nomes-do-bc.shtml",
@@ -1601,18 +1710,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQODJrc2xGVkFkQ3BwYi1IMGU5eTV4M1BCTkN5Qnc4c2lodWd0cEc0ajRhMDB0Z0tRM2NiUU5nNm5sbVc4blZKamlqMWlFUE5ZaklnWUtjc3piRkVpZmhSSmg5RnpqNWpYc3ZCSEJQaXB2Wm5WTlY4UUdyNFVjQTdBSHJwSlA2Q3ZxRURvRHkwUXhxeTYwYXFMaUstVlEzZndHc0VlaDdtVG9jT3BDS1J0TVhnWGluY05MY2c0UTdIV0FzTi13VFhMUHVNbkR4VGpRQjc0Mzl0djNwOUNxRk5neXBuNEU2WkpmY29FWtIB-wFBVV95cUxPckQtNzE1R21xVFRjYjhxTVlwMGo4bG9jV04tTkVNRlhheF9raDd5MTlxSTEyN3NiTHoyTVRtNUVUN1BsU242WmVpMDJ4cVZJQ1VfdGNtdnRHUjZMQ09lMkhRelBsdXBXdFRYQ0I1SVYzcU9ieHl1V2VldEU4aWQ1QjdiSHZndHZjUEZwZWZxdlVwM3IzeFdvb2s3YmVvNlVnbVZKX0hmRkduek1hLUU0X3pCbXluVk1MZV9qZ2hXcFVISW1GYkd0M29hN19CWTczdVI5UG1WYUJ2THluaVlRV3FsNnNLaW5WMUd5b0s5WkpiNno2OUw4TzhNSQ?oc=5",
-   "publicado": "2026-12-17T11:21-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
