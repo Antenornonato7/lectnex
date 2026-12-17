@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:25-03:00",
+  "atualizado_em": "2026-12-17T11:28-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "11:10",
-     165313.0
+     165213.0
+    ],
+    [
+     "11:13",
+     165256.0
     ]
    ]
   },
@@ -188,7 +192,11 @@
     ],
     [
      "11:25",
-     5.7413
+     5.7444
+    ],
+    [
+     "11:28",
+     5.7432
     ]
    ]
   },
@@ -365,7 +373,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.05,
+    "ibov30": -0.01,
     "dolar30": 0.14
    },
    {
@@ -419,7 +427,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.21
    },
    {
     "hora": "11:08",
@@ -428,6 +436,21 @@
     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZXBLcGZkMFAtNGYycDd2M0k2X3FjVXNJSllEU1hGYmUtRTlGUmY3QkdBMVYzNVVtczFVLUxyR09YVEV3NVhQMDFxcW5BWGk3M3VhaDREd0RHaHlVZGJRS3AwRjFPMlh0bXprX2phV2JCbEc5MEZGdHItLUx0QWZOUl9sZ3otQXRYdGd2ZXVTSEZ5MHJPVk5uTFM0S0dYZjJkaUJKX0pOVUt5WDdUb2pFQW1FQlI2dVEwcHkydGFDWnpaQms4?oc=5",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:25",
+    "titulo": "BRB tem participação pequena no sistema, mas impacto em entes públicos preocupa, diz Galípolo",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/brb-tem-participacao-pequena-no-sistema-mas-impacto-em-entes-publicos-preocupa-diz-galipolo/",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -850,6 +873,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BRB tem participação pequena no sistema, mas impacto em entes públicos preocupa, diz Galípolo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/brb-tem-participacao-pequena-no-sistema-mas-impacto-em-entes-publicos-preocupa-diz-galipolo/",
+   "publicado": "2026-12-17T11:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -889,7 +925,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:25-03:00",
+ "atualizado_em": "2026-12-17T11:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -903,6 +939,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "BRB tem participação pequena no sistema, mas impacto em entes públicos preocupa, diz Galípolo",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/brb-tem-participacao-pequena-no-sistema-mas-impacto-em-entes-publicos-preocupa-diz-galipolo/",
+   "publicado": "2026-12-17T11:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
    "fonte": "CNBC",
@@ -1063,18 +1112,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0JDVk1JRXRaZEZXaHZvWWdIWlJmTUZ6TVpBVVV1MUlETUhqSmpDOHlJMDdNQ2I4RFc3aWlLWEFobkpWTXc3WUlYcnNjV0dFN1VoZGZiMFhUdzNoOXk3akJiaGRLN24tYjBxN1NHV2RYYjRsaVU0bVNoZ0x0NDNYaFBXV1FMbmxSY2Rqc3VBdGVZb1ZyMDZBcVFZd1QtamtJdk53NHE2VHRJR2xFX0lXeXNtYV_SAboBQVVfeXFMTW9rVHBER0RZMmExYXNxbnppanNVREc0R01TNTY2WWpiNUtDOXRZOFJoWERrTDBJNVd2RXVKenA0dHhhclBjLXd1VjVpVlF0UkNzdFI2dndSMlk1SU40clJRYkFMVlVLUkJZOVp6bGh0WUhLODU2c0c4dnBoWFh1Z010Qi03Zkx0X0N3V2RyaFR1QnROZ1Y3UXNtMHBDS3RESVFlTFhtNHF4bjRYM3plbTFmbHR1MllURUV3?oc=5",
-   "publicado": "2026-12-17T09:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
