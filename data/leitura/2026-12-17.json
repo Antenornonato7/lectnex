@@ -1,0 +1,162 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-17",
+ "gerado_em": "2026-12-17T07:50:00-03:00",
+ "titulo": "Chips puxam NY, BCE e BoE sobem juros e Congresso vota Orçamento",
+ "resumo": [
+  "No último pregão (quarta), o Ibovespa subiu 0,70%, a 163.610 pontos, e interrompeu quatro quedas seguidas, com bancos, vencimento de opções e alta em NY; o dólar à vista ficou praticamente estável, perto de R$ 5,77.",
+  "Antes da abertura, os futuros de Nova York sobem forte pelo segundo dia (S&P 500 +1,25% e Nasdaq +1,9% às 6h50, segundo a Reuters), com rali de chips; o DXY cai 0,36%, o que tende a ajudar o WIN e o real.",
+  "Às 9h o Banco da Inglaterra e às 10h15 o BCE decidem juros, com o mercado esperando alta de 0,25 p.p. nos dois (para 4,25% e 2,75%); surpresa ou tom mais duro mexe no euro, no DXY e, por tabela, no WDO.",
+  "Às 12h o Congresso faz sessão conjunta com a LDO 2027 (meta de superávit de 0,5% do PIB), vetos e o Orçamento 2027; atraso ou mudança na meta é o principal risco local para o DI longo e o câmbio.",
+  "O BC publica às 8h o Relatório de Política Monetária, com novas projeções de inflação e PIB; com a Selic em 13,75%, o texto mexe nos vértices curtos do DI."
+ ],
+ "pontos": [
+  {
+   "titulo": "BoE às 9h e BCE às 10h15",
+   "texto": "Mercado espera alta de 0,25 p.p. nos dois; surpresa mexe no euro, no DXY e no WDO."
+  },
+  {
+   "titulo": "Congresso vota LDO e Orçamento às 12h",
+   "texto": "Meta de superávit de 0,5% do PIB em 2027; atraso ou mudança pesa no DI longo e no real."
+  },
+  {
+   "titulo": "Futuros de NY sobem forte com chips",
+   "texto": "S&P +1,25% e Nasdaq +1,9% antes da abertura; apetite por risco tende a ajudar o WIN."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "bullish",
+   "motivo": "S&P 500 futuro em forte alta (+1,25% na Reuters; +2,05% no sinal das 7h30) e EWZ +0,97%, com DXY −0,33%; o sinal quantitativo também é bullish. Riscos: BCE às 10h15 e sessão do Orçamento ao meio-dia."
+  },
+  "wdo": {
+   "leitura": "bearish",
+   "motivo": "DXY −0,33%, VIX −8% e EWZ +0,97% antes da abertura, em linha com o sinal quantitativo bearish; decisões do BoE e do BCE e a votação do Orçamento podem inverter o movimento."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "8h",
+   "evento": "Relatório de Política Monetária (BCB)",
+   "por_que": "Projeções de inflação e PIB do BC complementam a ata do Copom e mexem no DI curto."
+  },
+  {
+   "hora": "9h",
+   "evento": "Decisão de juros do Banco da Inglaterra",
+   "por_que": "Derivativos apontam ~86% de chance de alta de 4,00% para 4,25%; mexe na libra e no dólar global."
+  },
+  {
+   "hora": "10h15",
+   "evento": "Decisão de juros do BCE (coletiva de Lagarde às 10h45)",
+   "por_que": "Consenso de alta da taxa de depósito de 2,50% para 2,75%; tom de Lagarde mexe no euro e no DXY."
+  },
+  {
+   "hora": "12h",
+   "evento": "Sessão do Congresso: LDO 2027, vetos e Orçamento 2027",
+   "por_que": "Meta de superávit de R$ 73,2 bi (0,5% do PIB); o resultado mexe no DI longo e no câmbio."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "+1,25%"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "+1,9%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "em alta (4,94%)"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "−0,36% (106,21)"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "+1,6% (US$ 87,58)"
+  },
+  {
+   "ativo": "VIX",
+   "variacao": "−7,8%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Ibovespa interrompe sequência de quatro quedas e sobe 0,70%",
+   "fonte": "InfoMoney (Estadão Conteúdo)",
+   "hora": "18h49 (qua)",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-interrompe-sequencia-de-4-quedas-e-tem-2a-alta-do-mes-o-que-explica/",
+   "por_que": "O índice fechou a 163.610 pontos com alta em NY, vencimento de opções e desmonte de proteção, mas com giro fraco de R$ 24 bi; o fiscal segue como freio, o que deixa a recuperação do WIN dependente do exterior.",
+   "impacto": {
+    "win": "alta"
+   }
+  },
+  {
+   "titulo": "Futuros de Wall Street sobem com rali de chips; Micron divulga balanço após o fechamento",
+   "fonte": "Reuters (via Investing.com)",
+   "hora": "07h18",
+   "url": "https://www.investing.com/news/economy-news/wall-st-futures-rise-as-chips-extend-rally-micron-results-awaited-5092050",
+   "por_que": "S&P 500 futuro +1,25% e Nasdaq +1,92%, com acordo de US$ 8,5 bi entre Micron e Apple e o DXY em queda; apetite por risco tende a ajudar o WIN e o real. O FedWatch aponta 80% de chance de nova alta do Fed em janeiro.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "China diz que Trump se dispôs a exportar mais chips; governo dos EUA nega mudança de política",
+   "fonte": "ABC News",
+   "hora": "22h18 (qua)",
+   "url": "https://abcnews.com/Politics/trump-tells-xi-us-export-chips-china-chinese/story?id=138974735",
+   "por_que": "Segundo a mídia estatal chinesa, Trump disse a Xi que os EUA estão dispostos a vender mais chips; uma autoridade americana disse à ABC que não há mudança na política de exportação. O tema ajuda o rali de tecnologia, e o secretário Lutnick depõe hoje no Senado.",
+   "impacto": {
+    "win": "alta"
+   }
+  },
+  {
+   "titulo": "Congresso vota LDO 2027, vetos e Orçamento em sessão às 12h",
+   "fonte": "Agência Senado",
+   "hora": "14/12",
+   "url": "https://www12.senado.leg.br/noticias/materias/2026/12/11/ldo-de-2027-e-vetos-presidenciais-estao-na-pauta-do-congresso-na-terca",
+   "por_que": "A LDO fixa meta de superávit de R$ 73,22 bi (0,5% do PIB) com tolerância de R$ 36,61 bi e limite de despesas de R$ 2,56 tri; a LOA ainda depende da CMO. Aprovação sem mudança na meta tende a tirar prêmio do DI longo; atraso faz o oposto.",
+   "impacto": {}
+  },
+  {
+   "titulo": "Banco da Inglaterra deve subir juros para 4,25% nesta quinta",
+   "fonte": "Morningstar",
+   "hora": "semana",
+   "url": "https://global.morningstar.com/en-gb/economy/will-bank-england-raise-interest-rates-425-this-week",
+   "por_que": "Derivativos implicam cerca de 86% de chance de alta, e o BCE deve fazer o mesmo às 10h15; juros subindo lá fora mexem no euro, na libra e no DXY, e reduzem o diferencial a favor do real.",
+   "impacto": {
+    "wdo": "alta"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "InfoMoney — Ibovespa interrompe sequência de 4 quedas e tem 2ª alta do mês: o que explica?",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-interrompe-sequencia-de-4-quedas-e-tem-2a-alta-do-mes-o-que-explica/"
+  },
+  {
+   "titulo": "Reuters (via Investing.com) — Wall St futures rise as chips extend rally; Micron results awaited",
+   "url": "https://www.investing.com/news/economy-news/wall-st-futures-rise-as-chips-extend-rally-micron-results-awaited-5092050"
+  },
+  {
+   "titulo": "ABC News — Trump admin says no change in chip policy after report of willingness to export more",
+   "url": "https://abcnews.com/Politics/trump-tells-xi-us-export-chips-china-chinese/story?id=138974735"
+  },
+  {
+   "titulo": "Agência Senado — LDO de 2027 e vetos presidenciais estão na pauta do Congresso na quinta",
+   "url": "https://www12.senado.leg.br/noticias/materias/2026/12/11/ldo-de-2027-e-vetos-presidenciais-estao-na-pauta-do-congresso-na-terca"
+  },
+  {
+   "titulo": "Money Times — Agenda econômica: o que pode mexer com a Bolsa e o dólar nesta quinta-feira (17)",
+   "url": "https://www.moneytimes.com.br/agenda-economica-o-que-pode-mexer-com-a-bolsa-e-o-dolar-nesta-quinta-feira-mlem-5/"
+  },
+  {
+   "titulo": "Yahoo Finance — Stock market today: Lutnick hearing, Micron earnings on deck",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+  }
+ ]
+}
