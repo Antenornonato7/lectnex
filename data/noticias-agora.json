@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T15:38-03:00",
+  "atualizado_em": "2026-12-17T16:08-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     165203.0
+     165143.0
     ],
     [
-     "15:23",
-     165187.0
+     "15:25",
+     165160.0
+    ],
+    [
+     "15:30",
+     165033.0
+    ],
+    [
+     "15:35",
+     165043.0
+    ],
+    [
+     "15:40",
+     164878.0
+    ],
+    [
+     "15:45",
+     165009.0
+    ],
+    [
+     "15:50",
+     165080.0
+    ],
+    [
+     "15:53",
+     165060.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.6848
+     5.6823
     ],
     [
-     "15:38",
-     5.6807
+     "15:40",
+     5.6846
+    ],
+    [
+     "15:45",
+     5.6793
+    ],
+    [
+     "15:50",
+     5.6702
+    ],
+    [
+     "15:55",
+     5.6736
+    ],
+    [
+     "16:00",
+     5.6761
+    ],
+    [
+     "16:05",
+     5.6738
+    ],
+    [
+     "16:08",
+     5.6731
     ]
    ]
   },
@@ -1114,7 +1162,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.04,
     "dolar30": -0.27
    },
    {
@@ -1129,7 +1177,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.04,
     "dolar30": -0.27
    },
    {
@@ -1142,8 +1190,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.21
+    "ibov30": 0.02,
+    "dolar30": -0.26
    }
   ]
  },
@@ -1851,7 +1899,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T15:38-03:00",
+ "atualizado_em": "2026-12-17T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1863,6 +1911,30 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
+   "publicado": "2026-12-17T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe quase 1% com blue chips e humor positivo em NY; dólar derrete 1,7% e cai a R$ 5,67",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
+   "publicado": "2026-12-17T15:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Durigan elogia decisão da OMC sobre tarifas dos EUA ao Brasil",
    "fonte": "Agência Brasil",
@@ -1947,31 +2019,6 @@
     "WIN",
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Galípolo ironiza tese sobre juros e inflação defendida por Lara Resende",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/galipolo-ironiza-tese-juros-inflacao-lara-resende/",
-   "publicado": "2026-12-17T13:07-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
-   "publicado": "2026-12-17T13:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
