@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:40-03:00",
+  "atualizado_em": "2026-12-17T10:43-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -27,7 +27,11 @@
     ],
     [
      "10:25",
-     165401.0
+     165567.0
+    ],
+    [
+     "10:28",
+     165560.0
     ]
    ]
   },
@@ -116,7 +120,11 @@
     ],
     [
      "10:40",
-     5.7285
+     5.7305
+    ],
+    [
+     "10:43",
+     5.732
     ]
    ]
   },
@@ -647,7 +655,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:40-03:00",
+ "atualizado_em": "2026-12-17T10:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -662,10 +670,10 @@
  ],
  "noticias": [
   {
-   "titulo": "European Central Bank follows Fed with interest rate hike",
+   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T10:34-03:00",
+   "publicado": "2026-12-17T10:42-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -841,14 +849,13 @@
    "tickers": []
   },
   {
-   "titulo": "Tesouro IPCA e dólar na carteira; o que a FGV recomenda comprar e evitar em 2027",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3p1SVdiMm1YV01wd0syN3RUZWNkSE9UTmVCVENUcmwzS3lFbmpPQ2U3RGItNTVscmFoRWhSWHZYeG9NMDFlVDgwOWFWV0ZGOENYZFVxMG5zX0h1TTBKMTFLMUlPNFNvSS1pR05oRGNYTXJRYTBWOW1vZDVqd3F2WVdERlRnNTFPUXFoVVhsTkRKSFJqZEhSRi10cHRVQS0ydE9kNTFNRDIyNHBVemhRczU5bmZEdw?oc=5",
-   "publicado": "2026-12-17T08:43-03:00",
-   "impacto": "alto",
+   "titulo": "OMC concorda com painel para analisar tarifas dos EUA contra o Brasil",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcHJSYW54YmlWa1pUZ3hIQTRZYWE5RE1oQzlzQlRyNjVQZlNKMlN1STg0NEM0ZVFFRDhGNkR2TmppYXhLSm1LaTJCa3FJY2RYUy1XVnZhVmFwUFhqNDk3eEhFSmg1UmlSTV80OHJvc0ZlQ3NyZHpkUi1QbGhXbmdtVHNOSk85d1JxOGlCamx6VTVYbzRsRFNrYXRncGNSUjlmeVE0ajJUSmIzRzctNjRENG5LOWRHSE0zeXktUlNwWm9FRjloR2ZF?oc=5",
+   "publicado": "2026-12-17T08:45-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   }
