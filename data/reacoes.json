@@ -2617,8 +2617,50 @@
    "surpresa": "em linha",
    "win": 0.244,
    "wdo": 0.016
+  },
+  {
+   "id": "2026-12-17|08h|rpm",
+   "data": "2026-12-17",
+   "hora": "08h",
+   "tipo": "rpm",
+   "evento": "Relatório de Política Monetária (BCB)",
+   "pais": "BR",
+   "resultado": "IPCA projetado: 5,5% em 2026, 5,1% em 2027 e 3,6% no 2º tri de 2028 (antes 3,1%); PIB 2027 cortado de 1,4% para 0,7%",
+   "consenso": null,
+   "surpresa": null,
+   "win": 0.563,
+   "win_abertura": true,
+   "wdo": -0.585,
+   "wdo_abertura": true
+  },
+  {
+   "id": "2026-12-17|09h|boe",
+   "data": "2026-12-17",
+   "hora": "09h",
+   "tipo": "boe",
+   "evento": "Decisão de juros do Banco da Inglaterra",
+   "pais": "UK",
+   "resultado": "mantida em 4,00% (5 votos a 4)",
+   "consenso": "alta para 4,25%",
+   "surpresa": "abaixo",
+   "win": 0.563,
+   "win_abertura": true,
+   "wdo": -0.122
+  },
+  {
+   "id": "2026-12-17|10h15|bce",
+   "data": "2026-12-17",
+   "hora": "10h15",
+   "tipo": "bce",
+   "evento": "Decisão de juros do BCE",
+   "pais": "EU",
+   "resultado": "alta para 2,75% (taxa de depósito)",
+   "consenso": "alta para 2,75%",
+   "surpresa": null,
+   "win": -0.119,
+   "wdo": 0.294
   }
  ],
- "atualizado_em": "2026-12-16T12:50:34-03:00",
+ "atualizado_em": "2026-12-17T12:43:29-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
