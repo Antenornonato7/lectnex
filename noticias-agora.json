@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:48-03:00",
+  "atualizado_em": "2026-12-17T11:50-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -79,11 +79,11 @@
     ],
     [
      "11:30",
-     164649.0
+     164492.0
     ],
     [
-     "11:33",
-     164578.0
+     "11:35",
+     164207.0
     ]
    ]
   },
@@ -224,11 +224,11 @@
     ],
     [
      "11:45",
-     5.7427
+     5.7359
     ],
     [
-     "11:48",
-     5.7356
+     "11:50",
+     5.7352
     ]
    ]
   },
@@ -458,7 +458,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.28,
+    "ibov30": -0.38,
     "dolar30": 0.17
    },
    {
@@ -471,7 +471,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.43,
+    "ibov30": -0.65,
     "dolar30": 0.01
    },
    {
@@ -486,7 +486,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.64,
     "dolar30": 0.0
    },
    {
@@ -501,7 +501,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.21
+    "dolar30": -0.22
    },
    {
     "hora": "11:25",
@@ -516,7 +516,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.16
    },
    {
     "hora": "11:29",
@@ -543,6 +543,19 @@
      "WIN",
      "WDO",
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:45",
+    "titulo": "Renda em dólar: Veja como se beneficiar de cenário com juros altos nos EUA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXZhTWRETTdCNDdWaGhzb244by1HeTM0Y3pzcEZxLTVPaHE2T2Zaa3dqbVJJeS15NUN6UDBFVXltYUpCMnJQN2JGdVg0ZURRN01HNktDLTgwSTZ3WElLV19RMHJMYkdoZ3B0NG9RSlk0T3ZTY09leWd3ZjBlOEx1WDY0aGV5Slp4LVBDLS1TX3NmZ3B2RTVrUTcxM0NEZHo4VnBXZml5WW1hMGV5RF93dkU0QXE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1028,6 +1041,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Renda em dólar: Veja como se beneficiar de cenário com juros altos nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXZhTWRETTdCNDdWaGhzb244by1HeTM0Y3pzcEZxLTVPaHE2T2Zaa3dqbVJJeS15NUN6UDBFVXltYUpCMnJQN2JGdVg0ZURRN01HNktDLTgwSTZ3WElLV19RMHJMYkdoZ3B0NG9RSlk0T3ZTY09leWd3ZjBlOEx1WDY0aGV5Slp4LVBDLS1TX3NmZ3B2RTVrUTcxM0NEZHo4VnBXZml5WW1hMGV5RF93dkU0QXE?oc=5",
+   "publicado": "2026-12-17T11:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1062,7 +1086,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:48-03:00",
+ "atualizado_em": "2026-12-17T11:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1077,6 +1101,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Renda em dólar: Veja como se beneficiar de cenário com juros altos nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXZhTWRETTdCNDdWaGhzb244by1HeTM0Y3pzcEZxLTVPaHE2T2Zaa3dqbVJJeS15NUN6UDBFVXltYUpCMnJQN2JGdVg0ZURRN01HNktDLTgwSTZ3WElLV19RMHJMYkdoZ3B0NG9RSlk0T3ZTY09leWd3ZjBlOEx1WDY0aGV5Slp4LVBDLS1TX3NmZ3B2RTVrUTcxM0NEZHo4VnBXZml5WW1hMGV5RF93dkU0QXE?oc=5",
+   "publicado": "2026-12-17T11:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Galípolo ou Copom? XP mede o que mais movimenta os juros futuros",
    "fonte": "InfoMoney",
@@ -1188,21 +1223,22 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
-   "publicado": "2026-12-17T10:50-03:00",
-   "impacto": "medio",
+   "titulo": "Banco da Inglaterra surpreende mercado e mantém taxa de juros",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPX1pHRXN2Z2NjeW9HNGRXU0NuMHpTcXhXOFlOR2VsOHhGSW9FTHlVZENQZ2pzZ2poaVZURDctY1lvVkNKTnR4TWs2by1aVnZycFhGRXY3OHh1MGJlN3IteFprZ2hnOEVWbzdJUTZmSUZFQmhueFJveTJXanNYQm9jb2VJaFA3cjhDZERWN0UxSlpaWmdOZmFueTNIWnBiZWN6UUFlcDVycGJVcjB0YkNpTlFNS3ZQUTJzN3hlLQ?oc=5",
+   "publicado": "2026-12-17T10:52-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
   },
   {
-   "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
-   "publicado": "2026-12-17T10:41-03:00",
+   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
+   "publicado": "2026-12-17T10:50-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1229,17 +1265,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
-   "publicado": "2026-12-17T10:05-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
