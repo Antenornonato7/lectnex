@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:29-03:00",
+  "atualizado_em": "2026-12-17T10:40-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -15,11 +15,19 @@
     ],
     [
      "10:10",
-     165312.0
+     165292.0
     ],
     [
-     "10:14",
-     165292.0
+     "10:15",
+     165314.0
+    ],
+    [
+     "10:20",
+     165393.0
+    ],
+    [
+     "10:25",
+     165401.0
     ]
    ]
   },
@@ -96,11 +104,19 @@
     ],
     [
      "10:25",
-     5.7174
+     5.7165
     ],
     [
-     "10:29",
-     5.716
+     "10:30",
+     5.719
+    ],
+    [
+     "10:35",
+     5.7233
+    ],
+    [
+     "10:40",
+     5.7285
     ]
    ]
   },
@@ -238,7 +254,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.01
    },
    {
     "hora": "10:20",
@@ -631,7 +647,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:29-03:00",
+ "atualizado_em": "2026-12-17T10:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -649,7 +665,7 @@
    "titulo": "European Central Bank follows Fed with interest rate hike",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T10:27-03:00",
+   "publicado": "2026-12-17T10:34-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -677,17 +693,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
-   "publicado": "2026-12-17T10:05-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
@@ -808,6 +813,21 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa sobe 1% com Petrobras (PETR4) e Vale (VALE3); dólar cai",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93MEd3d1RYYkE0aU9mVXZiOXMzQ2lOTUliT251NGN4elVreHVaOXd0aXphNURGLVItdEhxLWxXU0V2VGdLN280cmFNNVRBbUFNZXZXRHAxSkdMLUk3aFNYWmRHY3UyLUJUZGo3cw?oc=5",
+   "publicado": "2026-12-17T08:50-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4",
+    "VALE3"
+   ]
   },
   {
    "titulo": "Dólar ensaia correção após alcançar maior nível em 21 meses no exterior",
