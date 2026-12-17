@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T12:38-03:00",
+  "atualizado_em": "2026-12-17T12:40-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -119,11 +119,11 @@
     ],
     [
      "12:20",
-     165283.0
+     165307.0
     ],
     [
-     "12:23",
-     165291.0
+     "12:25",
+     165201.0
     ]
    ]
   },
@@ -304,11 +304,11 @@
     ],
     [
      "12:35",
-     5.7163
+     5.7129
     ],
     [
-     "12:38",
-     5.7178
+     "12:40",
+     5.7166
     ]
    ]
   },
@@ -667,7 +667,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.19,
+    "ibov30": 0.2,
     "dolar30": -0.21
    },
    {
@@ -683,7 +683,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.06
    },
    {
     "hora": "12:25",
@@ -1271,19 +1271,16 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T12:38-03:00",
+ "atualizado_em": "2026-12-17T12:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1319,42 +1316,6 @@
    "publicado": "2026-12-17T12:09-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Uma Selic, duas contas: como planejar negócio e vida financeira, segundo a Requin",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPb0JVcWJyd29RTXFOaGttbG9OMndzMlhBdDNnUWtqUktlb1o2Mm9QZDRrazJoMTA2Mkd4SGJWcUNGYmNjT19KR2lLNWRZQVFWQ0U0S1oxMkZ3bS1sZFpsZmFjMnBWOHhmRzJvamJLWkVBNS0zc1VGWmt2RFJZZmdzbjJYMWhlbS1mekHSAY8BQVVfeXFMTTVRT3pFdGdrTWM5a1BaWkFITXhDRF9CeTZObWhnZzFuODlqUi05WHpmOFRNSGhRUjVkbjVZbXNZSC1lZTg5RGVSeEgwMWVOSXhtdmZsM3ptVldLaFl0UW1PU1BueTZYdWJVR2RuX0VqdWxqVmNfTUpwTW9EX3RzOHVGREJsYXNDVnhYOHlyeDQ?oc=5",
-   "publicado": "2026-12-17T11:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Renda em dólar: Veja como se beneficiar de cenário com juros altos nos EUA",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXZhTWRETTdCNDdWaGhzb244by1HeTM0Y3pzcEZxLTVPaHE2T2Zaa3dqbVJJeS15NUN6UDBFVXltYUpCMnJQN2JGdVg0ZURRN01HNktDLTgwSTZ3WElLV19RMHJMYkdoZ3B0NG9RSlk0T3ZTY09leWd3ZjBlOEx1WDY0aGV5Slp4LVBDLS1TX3NmZ3B2RTVrUTcxM0NEZHo4VnBXZml5WW1hMGV5RF93dkU0QXE?oc=5",
-   "publicado": "2026-12-17T11:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Galípolo ou Copom? XP mede o que mais movimenta os juros futuros",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFBzbjlXRzUwT2djc1hJeU1ZaW9xNGVSZHh6R3pUbWpBLVIyQVJ5c1JqeEdQNHZraU9jSC1yWUg1a0IzTFhSVG01dkwxOU0zX1dRaXBkLWxHVUVnd1hHNHNUekxXR0hKV2p2VDJUYThKTmRiQXJaOC1fR0ZGTmpPUmp4T3Q5dlppeG5NaXhUUGhlOHdDQWd1bEJVZWc4MHhfVkVoUlZNbENCajjSAbABQVVfeXFMUFhuS25NTE11UWkxc1l6dEN6NHB2QXJXd3Vmd2ZlY19MM2xiU09IQVpMbjUyY3lXYnNQN0tfaGFPdDJYWTZZSkNQM0RUcU9hck14VlVKelVMSERPXzRBZDNLU0NTQ0FGLXh0TjRraWFjb0s3YjN4UE9Bd0s4SG9DYklLUzNwX0VWdll3T2hXNVJja0ZYejhJV2Q4QW5mTW9SekVHV1dQRnkzMV8zVlcyUTM?oc=5",
-   "publicado": "2026-12-17T11:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
@@ -1400,18 +1361,6 @@
    "tickers": []
   },
   {
-   "titulo": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQODJrc2xGVkFkQ3BwYi1IMGU5eTV4M1BCTkN5Qnc4c2lodWd0cEc0ajRhMDB0Z0tRM2NiUU5nNm5sbVc4blZKamlqMWlFUE5ZaklnWUtjc3piRkVpZmhSSmg5RnpqNWpYc3ZCSEJQaXB2Wm5WTlY4UUdyNFVjQTdBSHJwSlA2Q3ZxRURvRHkwUXhxeTYwYXFMaUstVlEzZndHc0VlaDdtVG9jT3BDS1J0TVhnWGluY05MY2c0UTdIV0FzTi13VFhMUHVNbkR4VGpRQjc0Mzl0djNwOUNxRk5neXBuNEU2WkpmY29FWtIB-wFBVV95cUxPckQtNzE1R21xVFRjYjhxTVlwMGo4bG9jV04tTkVNRlhheF9raDd5MTlxSTEyN3NiTHoyTVRtNUVUN1BsU242WmVpMDJ4cVZJQ1VfdGNtdnRHUjZMQ09lMkhRelBsdXBXdFRYQ0I1SVYzcU9ieHl1V2VldEU4aWQ1QjdiSHZndHZjUEZwZWZxdlVwM3IzeFdvb2s3YmVvNlVnbVZKX0hmRkduek1hLUU0X3pCbXluVk1MZV9qZ2hXcFVISW1GYkd0M29hN19CWTczdVI5UG1WYUJ2THluaVlRV3FsNnNLaW5WMUd5b0s5WkpiNno2OUw4TzhNSQ?oc=5",
-   "publicado": "2026-12-17T11:21-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa sobe pela 2ª sessão seguida e dólar cai: veja o que move os mercados",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9XMm1jbFVLUldoNkl2ZGc2TG0zNUU0NVZGN0VEdHVSMWkwc2NMbng0RXk2cUpUc1g4Sm0xQjB5UHdDb1JnaE5KQ3lUdjc4R1ZDWXdaWDN6NklWQWc0bTNuNWF1R3hUaTZlTEpj?oc=5",
@@ -1437,35 +1386,14 @@
    "tickers": []
   },
   {
-   "titulo": "BCE eleva juros novamente em meio a cenário de inflação persistente",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZXBLcGZkMFAtNGYycDd2M0k2X3FjVXNJSllEU1hGYmUtRTlGUmY3QkdBMVYzNVVtczFVLUxyR09YVEV3NVhQMDFxcW5BWGk3M3VhaDREd0RHaHlVZGJRS3AwRjFPMlh0bXprX2phV2JCbEc5MEZGdHItLUx0QWZOUl9sZ3otQXRYdGd2ZXVTSEZ5MHJPVk5uTFM0S0dYZjJkaUJKX0pOVUt5WDdUb2pFQW1FQlI2dVEwcHkydGFDWnpaQms4?oc=5",
-   "publicado": "2026-12-17T11:08-03:00",
+   "titulo": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
+   "publicado": "2026-12-17T09:55-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa avança em sessão positiva para ativos brasileiros",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNR0J5aFRuamdkbXlaRC1nOUpjR0FOSERxbV93dWl6TF9PckNGYWc4VHJOTTVyU2pZU1VzVGhsQXZ2SFYxXzIxNXVuUURSSWVKckZEeU1aWHl4blAzYzFBdE5zUEhSWHhvc0x1MzNFb2Q2cjU5bEtCQkxpOHI5TWJEd3prQkJ0enBwZzhjdGEtWi1fbEpPcUpQTFhPR01DWjlROE5SaG9ON0laMXRFdFhrMXVGMlBIbk3SAcYBQVVfeXFMT2V3Vlhva0E0dUE3S1ptMXI1TXA0RHN4ZUVTWFBxaDVvTC1zc3lNVGRuZnN6Nl9xUTFYQmctcEJqVFJqTkxZVEhoQXpVaUZOWlgta3h2aDhQSUlzWWViV0J4Wm5hX05PUDhIQ3NDVF9ZVkYzTTE5Y0U2VnpKU25CUDlITkFjS0ZOQVRQMWlXWmlkbVRQV2pkbVdQV2dqclpUbzVFeXhuQll3TGlLekJFdkRUR0NJX2doakJrOTZ0ZFBybFdJUGJR?oc=5",
-   "publicado": "2026-12-17T11:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
-   "publicado": "2026-12-17T10:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
