@@ -23,7 +23,9 @@ const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|goo
         for (const [a, ra] of rects) for (const [c, rc] of rects) {
           if (a === c || Math.abs(ra.top - rc.top) > 12 || ra.right > rc.left + 4 && rc.right > ra.left + 4) continue;  // só vizinhos lado a lado na mesma linha
           const sobra = rc.bottom - ra.bottom;
-          if (sobra > lim && !a.contains(c) && !c.contains(a)) out.push(`"${nome(a)}" termina ${Math.round(sobra)} px antes de "${nome(c)}"`);
+          // a área abaixo de "a" conta como preenchida se outro cartão da mesma coluna desce até perto do fim do vizinho
+          const fundoColuna = Math.max(ra.bottom, ...rects.filter(([d, rd]) => d !== a && d !== c && rd.top >= ra.bottom - 4 && rd.left < ra.right - 4 && rd.right > ra.left + 4).map(([, rd]) => rd.bottom));
+          if (rc.bottom - fundoColuna > lim && !a.contains(c) && !c.contains(a)) out.push(`"${nome(a)}" termina ${Math.round(sobra)} px antes de "${nome(c)}"`);
         }
       }
       if (document.documentElement.scrollWidth > innerWidth + 2) out.push(`rolagem lateral (${document.documentElement.scrollWidth}px)`);
