@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T17:03-03:00",
+  "atualizado_em": "2026-12-17T17:06-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -331,7 +331,11 @@
     ],
     [
      "16:45",
-     165206.0
+     165217.0
+    ],
+    [
+     "16:50",
+     165232.0
     ]
    ]
   },
@@ -724,10 +728,10 @@
     ],
     [
      "17:00",
-     5.6743
+     5.6733
     ],
     [
-     "17:03",
+     "17:05",
      5.6732
     ]
    ]
@@ -1314,7 +1318,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.01,
     "dolar30": 0.02
    },
    {
@@ -1328,7 +1332,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.02
+    "dolar30": 0.0
    },
    {
     "hora": "16:50",
@@ -2109,7 +2113,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T17:03-03:00",
+ "atualizado_em": "2026-12-17T17:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2117,9 +2121,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha",
-  "InfoMoney",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
   {
@@ -2161,29 +2163,6 @@
    "tickers": []
   },
   {
-   "titulo": "Empresas recompram 39% mais ações quando Ibovespa cai; veja destaques",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaXI5Y2hkeXUzYU5JSnN0YThnbVZ6OGJzVXRvZm45VHc4Z2h0emE3cFFUSndzZFhwNER3dEFFS2t4OGlPMjJ5WEdZOThaNUt2MjhsUWhfMXd5OUhHWHBRY1NORUwxVGp6NmFHc2NIdlUyQXNYa0NFR1NFZHpycEdLYzBwcHRfSE5NcE50bk9JUDZBLTFwQi1EZFZpVG9UZWk1Um5RcjJXNlJvUdIBrwFBVV95cUxOSE94ZS1YZ0NYMGlxam93RHhPQVdvVXNVWGllVlhocVNVYVpfZFVuY3NZdjJuTS1qb2dmREozNlNfT2lqQVozVVd2NmtBNFptbWswR1d2UDNEQzQ0eUNNVkZJQ3lVeHk1NVRIcEdWZll4aWhEWGo2cmtDbWRzWmN2bm82dlFRMzA3UXZVSVlFOUs1Ynk3amk0WEFHTVFMUXc2eWxaTmdCVUtJalc3cnVr?oc=5",
-   "publicado": "2026-12-17T16:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ouro fecha em alta com dólar mais fraco apesar das incertezas sobre Fed",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0h0bVRaZTAzcE5wSjZyVi1kZEtfVVRkZlluM2xwbFNjTDJySVNrZksyNm4tRnRZeUpoZ3ZGd3hydkFTajlEV05mSzFDQXFkendFdVpXSWxRdlF0bGN2cDdjX0pVUzkzem1zdkRPNFF1TzJZdy1WanM5SDQ2cFp3VHRTWnFhZnNTWHZPODlLbDdtVHZRYXoyQ3dIb3dRdEd1ZHN2TXVELUNkYjREUGxn0gG0AUFVX3lxTE52endFMGF6NU5nUUFSRERTT2lIV3QwdEVkOHNRSmhZSkk0NkpQdjBHbjBOTjZpWklqQzFIak53SVR2bzQ0ajVOOUFvU0l2eWY0dTJ0OFljM3BtOG1JTjRCRlZZMGg3Ql9nMVhtR21LMFUyU3REalUwV01QZzdCczB0VW5zM0NTOGJzcnd3YmVtbFlYcFRZRVlZZHh0enZsYS14UEw4WXBoZ3l4ay1lSzVEbUwzdg?oc=5",
-   "publicado": "2026-12-17T16:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Fim da 6x1: supermercados terão ‘guerra de contratação de pessoas’, diz presidente da Abras",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/fim-6x1-supermercados-guerra-contratacao-pessoas-abras/",
@@ -2191,17 +2170,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ouro recupera parte das perdas da véspera com preços descontados e recuo do dólar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcWxXUTZPQXpXVUlNRG11cHFKczhQM25HdHVZb2FkWkJ1eDlXXzlSTFpibTE1aGMycDR1TXAwaS1KVEl0bkJrbUhvakJWZ3JZWjgwSUo4SWhrVjNXbWx4akhfelhlbXJ0SDdqOGR4Mi1wQmFrUWdIQ210ZmRFSnh2Z2Y5NE85YVZGTXV2S0xVX0NiT1hnQmFxUE9GREZ6Q2MyTmxyZ2JyQkRqZEJBY3BlQWpxb084ZVNFU3hURkM4MzZwanFCX0ZtTmpKeHhvOV9WMEVnZjNn0gHkAUFVX3lxTE1xS2pWblVGOHFYdjhYRV9qSlVGVDdudkdUNkR3NXQ2aTQ0dUhsRkhnODFMSUpMa3U2TERZVm0tTGN1cnluTHV3cG15Tl9SbWRvTkVTS0pIbjFJajhpbTBZNTI3djA0ZFdpdWFMMU5QV2dBcS1yRTY4eHJCM1dBa0NTSnBhYW1Ha2pJTm9USUxhck9QeFc4bmZaQ052R1JfWVhISkhCLVRaNHBUc2x5VFhBZExIRE5ZR2ExWXd2TzNySl8yZ0Y4YmZGUEtjMmM1aUJXME9iQkZVdkJaZjhHNDN1WXJidQ?oc=5",
-   "publicado": "2026-12-17T16:05-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
@@ -2226,17 +2194,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bitcoin sob pressão: força do dólar alimenta temor de nova onda de vendas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUWVrVkFhZjN6RUw0N1I5LUYwMHlqSDFJUEo1c2tfc1M5czBUaWNoRm9HbTJQRUJ6VmExVnlpYlpsOU5CRWxHTmlMZ0RRV2FNRnhtWVdtSjVQeTF1MEc4STJneVlTeF85YWw0aTVzOXRjNlEzbEtGTWd6LVI5ZHVaM1BhUXhVWTVlbkk4NnNPTDRvcWZ5a3FLSkRGZVpmVGI4RGF6VHEyTE5USEhPMmI0QVIzUmxxQnJkQm1KaGROQlN1eE5yM3c?oc=5",
-   "publicado": "2026-12-17T15:32-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
