@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T12:08-03:00",
+  "atualizado_em": "2026-12-17T12:38-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     165054.0
+     164975.0
     ],
     [
-     "11:53",
-     164975.0
+     "11:55",
+     165324.0
+    ],
+    [
+     "12:00",
+     165094.0
+    ],
+    [
+     "12:05",
+     165233.0
+    ],
+    [
+     "12:10",
+     165593.0
+    ],
+    [
+     "12:15",
+     165355.0
+    ],
+    [
+     "12:20",
+     165283.0
+    ],
+    [
+     "12:23",
+     165291.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.7221
+     5.7253
     ],
     [
-     "12:08",
+     "12:10",
+     5.7199
+    ],
+    [
+     "12:15",
+     5.7248
+    ],
+    [
+     "12:20",
+     5.7263
+    ],
+    [
+     "12:25",
      5.7241
+    ],
+    [
+     "12:30",
+     5.7161
+    ],
+    [
+     "12:35",
+     5.7163
+    ],
+    [
+     "12:38",
+     5.7178
     ]
    ]
   },
@@ -532,7 +580,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.26,
+    "ibov30": 0.21,
     "dolar30": -0.17
    },
    {
@@ -547,7 +595,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.2,
+    "ibov30": 0.16,
     "dolar30": -0.11
    },
    {
@@ -562,7 +610,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.37,
     "dolar30": -0.22
    },
    {
@@ -577,7 +625,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.37,
     "dolar30": -0.25
    },
    {
@@ -592,7 +640,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.37,
     "dolar30": -0.25
    },
    {
@@ -605,8 +653,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.56,
+    "dolar30": -0.28
    },
    {
     "hora": "11:52",
@@ -619,6 +667,36 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": 0.19,
+    "dolar30": -0.21
+   },
+   {
+    "hora": "12:13",
+    "titulo": "Por que o Ibovespa avança mesmo com as perspectivas desanimadoras do Banco Central?",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeUZmdERkN2dhcVJxdFIxdEowaUhmeDJ6blN2Zy10Y1dCaHlpMzQzMDhLSHZxcVVHN2Y4cElId2NwMHhzaUV0M3VfSlJwa1BnbnhTTHd6ZmNwWW5HNDZhYkVma0dnT0twNXZYcHBxbkpjV3RGZ245V09vdWpsckR1Mlo4NkVZV2hBcWRCdmdJVnRPdnRGVGQ2eFdCRG0wVk1sVl9YTG5abmd4d2l5UzQ5TmdObE1qZVZkUzg5N3V2ZkV0bjJiZ2FuSzNR0gHPAUFVX3lxTFBCblJicXc4TmVCZ2Z4Z3hvbXEyOHV6enNlUU5lU1dYNEViMW1PNlpKVDR5NU1NYzZnVkpleTNDRy1NRUxOSXBjV1hYZlNIT2RsNWg0SE9ZS2VrUVpLbWZpN1FpM2pYS2k2TXNFb0RkeHZIOXFjbzd1RWpLT3Z1eHRBT2Y0QzBZa1FxT0haWHh2a09OSXN5U3BfbmVZUW10b1RjOVdhaHFkdE1yMFNuWDlqNHduT2lVQ0ZITHdMV0VFNm1JdUJlc2JzS0FSSTRwMA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.04
+   },
+   {
+    "hora": "12:25",
+    "titulo": "Sem subsídio a combustíveis, contas do governo ficariam no azul, diz Durigan",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-subsidio-a-combustiveis-contas-do-governo-ficariam-no-azul-diz-durigan.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "AZUL4"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -1138,6 +1216,32 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Por que o Ibovespa avança mesmo com as perspectivas desanimadoras do Banco Central?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeUZmdERkN2dhcVJxdFIxdEowaUhmeDJ6blN2Zy10Y1dCaHlpMzQzMDhLSHZxcVVHN2Y4cElId2NwMHhzaUV0M3VfSlJwa1BnbnhTTHd6ZmNwWW5HNDZhYkVma0dnT0twNXZYcHBxbkpjV3RGZ245V09vdWpsckR1Mlo4NkVZV2hBcWRCdmdJVnRPdnRGVGQ2eFdCRG0wVk1sVl9YTG5abmd4d2l5UzQ5TmdObE1qZVZkUzg5N3V2ZkV0bjJiZ2FuSzNR0gHPAUFVX3lxTFBCblJicXc4TmVCZ2Z4Z3hvbXEyOHV6enNlUU5lU1dYNEViMW1PNlpKVDR5NU1NYzZnVkpleTNDRy1NRUxOSXBjV1hYZlNIT2RsNWg0SE9ZS2VrUVpLbWZpN1FpM2pYS2k2TXNFb0RkeHZIOXFjbzd1RWpLT3Z1eHRBT2Y0QzBZa1FxT0haWHh2a09OSXN5U3BfbmVZUW10b1RjOVdhaHFkdE1yMFNuWDlqNHduT2lVQ0ZITHdMV0VFNm1JdUJlc2JzS0FSSTRwMA?oc=5",
+   "publicado": "2026-12-17T12:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Sem subsídio a combustíveis, contas do governo ficariam no azul, diz Durigan",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-subsidio-a-combustiveis-contas-do-governo-ficariam-no-azul-diz-durigan.shtml",
+   "publicado": "2026-12-17T12:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AZUL4"
+   ]
   }
  ],
  "enviadas": [
@@ -1167,7 +1271,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T12:08-03:00",
+ "atualizado_em": "2026-12-17T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1182,6 +1286,44 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Sem subsídio a combustíveis, contas do governo ficariam no azul, diz Durigan",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-subsidio-a-combustiveis-contas-do-governo-ficariam-no-azul-diz-durigan.shtml",
+   "publicado": "2026-12-17T12:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AZUL4"
+   ]
+  },
+  {
+   "titulo": "Por que o Ibovespa avança mesmo com as perspectivas desanimadoras do Banco Central?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeUZmdERkN2dhcVJxdFIxdEowaUhmeDJ6blN2Zy10Y1dCaHlpMzQzMDhLSHZxcVVHN2Y4cElId2NwMHhzaUV0M3VfSlJwa1BnbnhTTHd6ZmNwWW5HNDZhYkVma0dnT0twNXZYcHBxbkpjV3RGZ245V09vdWpsckR1Mlo4NkVZV2hBcWRCdmdJVnRPdnRGVGQ2eFdCRG0wVk1sVl9YTG5abmd4d2l5UzQ5TmdObE1qZVZkUzg5N3V2ZkV0bjJiZ2FuSzNR0gHPAUFVX3lxTFBCblJicXc4TmVCZ2Z4Z3hvbXEyOHV6enNlUU5lU1dYNEViMW1PNlpKVDR5NU1NYzZnVkpleTNDRy1NRUxOSXBjV1hYZlNIT2RsNWg0SE9ZS2VrUVpLbWZpN1FpM2pYS2k2TXNFb0RkeHZIOXFjbzd1RWpLT3Z1eHRBT2Y0QzBZa1FxT0haWHh2a09OSXN5U3BfbmVZUW10b1RjOVdhaHFkdE1yMFNuWDlqNHduT2lVQ0ZITHdMV0VFNm1JdUJlc2JzS0FSSTRwMA?oc=5",
+   "publicado": "2026-12-17T12:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publicado": "2026-12-17T12:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Uma Selic, duas contas: como planejar negócio e vida financeira, segundo a Requin",
    "fonte": "InfoMoney",
@@ -1295,18 +1437,6 @@
    "tickers": []
   },
   {
-   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T11:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "BCE eleva juros novamente em meio a cenário de inflação persistente",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZXBLcGZkMFAtNGYycDd2M0k2X3FjVXNJSllEU1hGYmUtRTlGUmY3QkdBMVYzNVVtczFVLUxyR09YVEV3NVhQMDFxcW5BWGk3M3VhaDREd0RHaHlVZGJRS3AwRjFPMlh0bXprX2phV2JCbEc5MEZGdHItLUx0QWZOUl9sZ3otQXRYdGd2ZXVTSEZ5MHJPVk5uTFM0S0dYZjJkaUJKX0pOVUt5WDdUb2pFQW1FQlI2dVEwcHkydGFDWnpaQms4?oc=5",
@@ -1336,29 +1466,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
-   "publicado": "2026-12-17T10:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe mais de 1% com apoio do petróleo; 5 coisas para saber antes de investir hoje (17)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
-   "publicado": "2026-12-17T10:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
