@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T13:38-03:00",
+  "atualizado_em": "2026-12-17T13:40-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -167,11 +167,11 @@
     ],
     [
      "13:20",
-     165320.0
+     165396.0
     ],
     [
-     "13:23",
-     165384.0
+     "13:25",
+     165350.0
     ]
    ]
   },
@@ -400,11 +400,11 @@
     ],
     [
      "13:35",
-     5.7103
+     5.7078
     ],
     [
-     "13:38",
-     5.7106
+     "13:40",
+     5.7063
     ]
    ]
   },
@@ -837,7 +837,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.24,
+    "ibov30": -0.19,
     "dolar30": 0.13
    },
    {
@@ -850,7 +850,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.04,
     "dolar30": 0.05
    },
    {
@@ -880,7 +880,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.11
    }
   ]
  },
@@ -1527,7 +1527,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T13:38-03:00",
+ "atualizado_em": "2026-12-17T13:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1627,6 +1627,18 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa sobe mais de 1% com blue chips e humor positivo em NY; dólar cai a R$ 5,72",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
+   "publicado": "2026-12-17T12:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Galípolo: Medidas são positivas, mas desafio fiscal é “muito difícil”",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQURpRGlnREg4SjFFYVdDQ1RSYzBJX29yc0Ezczg4bC1yTkJKUnJ1ZjluUnJYSGhwLXg0SUhGeXlGMUNXY2xPQ0JHRE85aXBIMnotTHcweU9kMlIzN0hLT3FoVUFCZVg2Vk1LRFlrNTVST3VrYXZWelhWeXJ0dEdMcVExaW5laGZVS2ZjbDQ5NEI1Mzl4STI5eEh1T0JrN1kzbzR5OEtublZwejcwWTdhSVk1WEZSOE1FTk95YzExUW1vZw?oc=5",
@@ -1671,19 +1683,6 @@
    "publicado": "2026-12-17T11:52-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Galípolo: medidas estão na direção correta, mas mercado segue olhando dificuldades",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmh4djBmR0lDRXJ2eVhqajBNTmVxOTVhcXMyWDdrOUx4eXNXRWxkMGRaMnJGaWlkWEJNVVRkNTQyTGFxUzVXSm9BR3REZkxNTzJxSGc4SzloVDh3WDdzVFd1ck5Vd3ZsRkc3RDdyUWNxSVZHUWJvbHBVRWNfMmdXXzlzZVhjNWlWMFM4aDNkbnFjR2NqR0UxWWxvWi12VGpQTlpnSk1YaWswdjZ6UEI4SUVxMkNDS01Eamh30gHAAUFVX3lxTFBnU2UyQmpjQVBLX2dEVF9admo3aVdRWDNhX0NnSTNRQTZ2SEd0c1RYeUNidmVIaHV3UDliWTJpcG56dG9CZ3lmSGZVR1QtcWVkQVp6b3JuT2hta1NYVDZxUm5pSWlVN1pTeDQ5WFB0REpHTURRYVJKZVZIWE1xdm9sQUJyRGdwbXA1QUcyZkdrdHFaSXZTQ3Z0OGlSSnhEcnYxR1dvdG1QeXVmZXBNSkdXOXNPU2dEWVZYVWprZ2h3Tg?oc=5",
-   "publicado": "2026-12-17T11:40-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
