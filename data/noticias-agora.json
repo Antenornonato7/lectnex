@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T17:38-03:00",
+  "atualizado_em": "2026-12-17T18:08-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165307.0
+     164910.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.6722
+     5.6702
     ],
     [
-     "17:38",
-     5.6722
+     "17:40",
+     5.6711
+    ],
+    [
+     "17:45",
+     5.6705
+    ],
+    [
+     "17:50",
+     5.6707
+    ],
+    [
+     "17:55",
+     5.6647
+    ],
+    [
+     "18:00",
+     5.666
+    ],
+    [
+     "18:05",
+     5.6644
+    ],
+    [
+     "18:08",
+     5.6643
     ]
    ]
   },
@@ -1383,7 +1407,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.06,
+    "ibov30": -0.18,
     "dolar30": 0.0
    },
    {
@@ -1412,7 +1436,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.02
+    "dolar30": -0.04
    },
    {
     "hora": "17:14",
@@ -1425,13 +1449,41 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.04
    },
    {
     "hora": "17:34",
     "titulo": "Dólar fecha em queda de 1,72% com retorno do apetite por risco global",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbzBJcXlEdnA5NWcwRS0wSXFCNjlRV19OT01ld2tZdWU5RjhlbWFyLUFsSnZwdVk3ejhNTEU1QnY2VFRmQkJTQzdHRzhJSmFkZWlHb0FVaVlJZ0ljejUzYXZmeVFvdjNJMjkxaUFlQ2xLVkdEeklkUHNoTTFoMkxFRVJIN0xuRUZVcUtpUkQ4NWlNWTA1WUZremgtYW1VaHVwUUNuSlI1X1VKdEVWNy02aTJfdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.14
+   },
+   {
+    "hora": "17:40",
+    "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "AXIA3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.12
+   },
+   {
+    "hora": "17:55",
+    "titulo": "Ouro sobe 2,63% com enfraquecimento do dólar, mas juros limitam ganhos",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVmtwbEZleG1sVzlWbXdKRFRfdk4xLXMzQjZqbWl6VDB3b09pYWx1RkVUT2tobkhfUE54dEF0ZTJrU0k0V3NBcE5LVl9hYVJNWHZBN25ZSHljQW1lWS0zOFRWcGVPOFhBTGRYTHNoN19mbGZnd0tnWldvWnBBOHFOOVNyWmJPY0Z6V3dXR3p1dzFEZzBEby1kanEtaHpYWkw2aEx4cTRjTENvRkhSX3EtTzI0RnAtcUlnSmY3UzcwbDNPcHR6QlRSVnVzLW5ZOURWcU9rcXVn?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -2222,6 +2274,30 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+   "publicado": "2026-12-17T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
+  {
+   "titulo": "Ouro sobe 2,63% com enfraquecimento do dólar, mas juros limitam ganhos",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVmtwbEZleG1sVzlWbXdKRFRfdk4xLXMzQjZqbWl6VDB3b09pYWx1RkVUT2tobkhfUE54dEF0ZTJrU0k0V3NBcE5LVl9hYVJNWHZBN25ZSHljQW1lWS0zOFRWcGVPOFhBTGRYTHNoN19mbGZnd0tnWldvWnBBOHFOOVNyWmJPY0Z6V3dXR3p1dzFEZzBEby1kanEtaHpYWkw2aEx4cTRjTENvRkhSX3EtTzI0RnAtcUlnSmY3UzcwbDNPcHR6QlRSVnVzLW5ZOURWcU9rcXVn?oc=5",
+   "publicado": "2026-12-17T17:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2251,12 +2327,13 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T17:38-03:00",
+ "atualizado_em": "2026-12-17T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -2264,6 +2341,30 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro sobe 2,63% com enfraquecimento do dólar, mas juros limitam ganhos",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVmtwbEZleG1sVzlWbXdKRFRfdk4xLXMzQjZqbWl6VDB3b09pYWx1RkVUT2tobkhfUE54dEF0ZTJrU0k0V3NBcE5LVl9hYVJNWHZBN25ZSHljQW1lWS0zOFRWcGVPOFhBTGRYTHNoN19mbGZnd0tnWldvWnBBOHFOOVNyWmJPY0Z6V3dXR3p1dzFEZzBEby1kanEtaHpYWkw2aEx4cTRjTENvRkhSX3EtTzI0RnAtcUlnSmY3UzcwbDNPcHR6QlRSVnVzLW5ZOURWcU9rcXVn?oc=5",
+   "publicado": "2026-12-17T17:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Axia, ex-Eletrobras, é alvo de ação de R$ 56 milhões por queda de torre com mortes",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-e-alvo-de-acao-de-r-56-milhoes-por-queda-de-torre-com-mortes.shtml",
+   "publicado": "2026-12-17T17:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
   {
    "titulo": "Dólar fecha em queda de 1,72% com retorno do apetite por risco global",
    "fonte": "Money Times",
@@ -2293,6 +2394,18 @@
    "publicado": "2026-12-17T17:13-03:00",
    "impacto": "medio",
    "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe quase 1% com blue chips e humor positivo em NY; dólar derrete 1,7% e cai a R$ 5,67",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
+   "publicado": "2026-12-17T17:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO"
    ],
    "tickers": []
@@ -2385,17 +2498,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ouro recupera parte das perdas da véspera com preços descontados e recuo do dólar",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcWxXUTZPQXpXVUlNRG11cHFKczhQM25HdHVZb2FkWkJ1eDlXXzlSTFpibTE1aGMycDR1TXAwaS1KVEl0bkJrbUhvakJWZ3JZWjgwSUo4SWhrVjNXbWx4akhfelhlbXJ0SDdqOGR4Mi1wQmFrUWdIQ210ZmRFSnh2Z2Y5NE85YVZGTXV2S0xVX0NiT1hnQmFxUE9GREZ6Q2MyTmxyZ2JyQkRqZEJBY3BlQWpxb084ZVNFU3hURkM4MzZwanFCX0ZtTmpKeHhvOV9WMEVnZjNn0gHkAUFVX3lxTE1xS2pWblVGOHFYdjhYRV9qSlVGVDdudkdUNkR3NXQ2aTQ0dUhsRkhnODFMSUpMa3U2TERZVm0tTGN1cnluTHV3cG15Tl9SbWRvTkVTS0pIbjFJajhpbTBZNTI3djA0ZFdpdWFMMU5QV2dBcS1yRTY4eHJCM1dBa0NTSnBhYW1Ha2pJTm9USUxhck9QeFc4bmZaQ052R1JfWVhISkhCLVRaNHBUc2x5VFhBZExIRE5ZR2ExWXd2TzNySl8yZ0Y4YmZGUEtjMmM1aUJXME9iQkZVdkJaZjhHNDN1WXJidQ?oc=5",
-   "publicado": "2026-12-17T16:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
@@ -2408,51 +2510,13 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe quase 1% com blue chips e humor positivo em NY; dólar derrete 1,7% e cai a R$ 5,67",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
-   "publicado": "2026-12-17T15:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Durigan elogia decisão da OMC sobre tarifas dos EUA ao Brasil",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-elogia-decisao-da-omc-sobre-tarifas-dos-eua-ao-brasil",
-   "publicado": "2026-12-17T15:07-03:00",
+   "titulo": "Bolsa sobe com blue chips e política monetária no radar; dólar recua",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNnllbmZwN0t1cFpsVVpkOGxMOVpHS0RzdDdKY1BvNU56XzlTMERqYjNtM21hLVd0TFZHdGlncVdqR1Z3VEluWTNfbFVPRFdkZkU5RWhacjZpNmphbzNqTjNZSldwNEkwRVQ2UEhabjQ0R01kVEp4eWU4V3AzdWoxaHFPdXA5cmRCeGJpY2ZNUkY5cUt3eEc2YjFLdmRrRnJaLXB5Tldn?oc=5",
+   "publicado": "2026-12-17T15:15-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Galípolo vê risco em punir bancos por recusar serviços a políticos",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/galipolo-ve-risco-em-punir-bancos-por-recusar-servicos-politicos",
-   "publicado": "2026-12-17T15:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/subir-juros-nao-vai-sensibilizar-trump-a-abrir-estreito-de-hormuz-e-nao-vai-resolver-el-nino-diz-galipolo.shtml",
-   "publicado": "2026-12-17T15:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
