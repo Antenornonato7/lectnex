@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T15:08-03:00",
+  "atualizado_em": "2026-12-17T15:38-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -239,11 +239,35 @@
     ],
     [
      "14:50",
-     165091.0
+     165105.0
     ],
     [
-     "14:53",
-     165092.0
+     "14:55",
+     165040.0
+    ],
+    [
+     "15:00",
+     164962.0
+    ],
+    [
+     "15:05",
+     165013.0
+    ],
+    [
+     "15:10",
+     165127.0
+    ],
+    [
+     "15:15",
+     165170.0
+    ],
+    [
+     "15:20",
+     165203.0
+    ],
+    [
+     "15:23",
+     165187.0
     ]
    ]
   },
@@ -544,11 +568,35 @@
     ],
     [
      "15:05",
-     5.6938
+     5.697
     ],
     [
-     "15:08",
-     5.6951
+     "15:10",
+     5.6943
+    ],
+    [
+     "15:15",
+     5.6926
+    ],
+    [
+     "15:20",
+     5.6841
+    ],
+    [
+     "15:25",
+     5.6821
+    ],
+    [
+     "15:30",
+     5.6804
+    ],
+    [
+     "15:35",
+     5.6848
+    ],
+    [
+     "15:38",
+     5.6807
     ]
    ]
   },
@@ -1067,7 +1115,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.27
    },
    {
     "hora": "15:04",
@@ -1082,7 +1130,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.27
+   },
+   {
+    "hora": "15:07",
+    "titulo": "Durigan elogia decisão da OMC sobre tarifas dos EUA ao Brasil",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-elogia-decisao-da-omc-sobre-tarifas-dos-eua-ao-brasil",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.21
    }
   ]
  },
@@ -1750,6 +1811,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Durigan elogia decisão da OMC sobre tarifas dos EUA ao Brasil",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-elogia-decisao-da-omc-sobre-tarifas-dos-eua-ao-brasil",
+   "publicado": "2026-12-17T15:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1779,7 +1851,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T15:08-03:00",
+ "atualizado_em": "2026-12-17T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1791,6 +1863,17 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Durigan elogia decisão da OMC sobre tarifas dos EUA ao Brasil",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/durigan-elogia-decisao-da-omc-sobre-tarifas-dos-eua-ao-brasil",
+   "publicado": "2026-12-17T15:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "A história do casamento pouco convencional de Warren Buffett e Susie",
    "fonte": "Folha",
@@ -1855,17 +1938,6 @@
    ]
   },
   {
-   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcFFkMWhmMzMyaFgwQTFLRWdSZTNVUGJjcEw0RGFEUmc0UHBhV3VOM3d1WFhVbHJ2V0pqXzktc2VBUDUtUDlvVWg2UE1WMnFmMTF2YWZhSlo4dFVDV3ROTEFNdlQxWDQweWVxZHdtck15R0gwNzJHa1M1QlRKejJIMVM5V1ZiOXUxc1RKb3YzeEZSR0Z6UnNLa2RnUTJXRG4wY3RpbGhMNFV3ZWJfUlQyN2o0ODBaZnVrUG9BZUwxWU1tYjZGYlpIcm9KNHRXd3RWWThaUC16Q0NodUNjbV83OV9fTzU4WGNETzdqMQ?oc=5",
-   "publicado": "2026-12-17T13:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
@@ -1900,56 +1972,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe mais de 1% com blue chips e humor positivo em NY; dólar cai a R$ 5,72",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
-   "publicado": "2026-12-17T12:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Sem subsídio a combustíveis, contas do governo ficariam no azul, diz Durigan",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/sem-subsidio-a-combustiveis-contas-do-governo-ficariam-no-azul-diz-durigan.shtml",
-   "publicado": "2026-12-17T12:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AZUL4"
-   ]
-  },
-  {
-   "titulo": "Por que o Ibovespa avança mesmo com as perspectivas desanimadoras do Banco Central?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeUZmdERkN2dhcVJxdFIxdEowaUhmeDJ6blN2Zy10Y1dCaHlpMzQzMDhLSHZxcVVHN2Y4cElId2NwMHhzaUV0M3VfSlJwa1BnbnhTTHd6ZmNwWW5HNDZhYkVma0dnT0twNXZYcHBxbkpjV3RGZ245V09vdWpsckR1Mlo4NkVZV2hBcWRCdmdJVnRPdnRGVGQ2eFdCRG0wVk1sVl9YTG5abmd4d2l5UzQ5TmdObE1qZVZkUzg5N3V2ZkV0bjJiZ2FuSzNR0gHPAUFVX3lxTFBCblJicXc4TmVCZ2Z4Z3hvbXEyOHV6enNlUU5lU1dYNEViMW1PNlpKVDR5NU1NYzZnVkpleTNDRy1NRUxOSXBjV1hYZlNIT2RsNWg0SE9ZS2VrUVpLbWZpN1FpM2pYS2k2TXNFb0RkeHZIOXFjbzd1RWpLT3Z1eHRBT2Y0QzBZa1FxT0haWHh2a09OSXN5U3BfbmVZUW10b1RjOVdhaHFkdE1yMFNuWDlqNHduT2lVQ0ZITHdMV0VFNm1JdUJlc2JzS0FSSTRwMA?oc=5",
-   "publicado": "2026-12-17T12:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T12:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
