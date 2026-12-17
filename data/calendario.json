@@ -1,108 +1,6 @@
 {
-  "atualizado_em": "2026-12-16T16:45:00-03:00",
+  "atualizado_em": "2026-12-17T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-16",
-      "hora": "dia todo",
-      "pais": "BR",
-      "evento": "Vencimento do mini índice (WIN) e opções sobre Ibovespa",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "volatil"
-      },
-      "nota": "Quarta-feira mais próxima do dia 15 dos meses pares; a rolagem para o contrato de fevereiro concentra volume nos dias anteriores.",
-      "tipo": "vencimento-win",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "06h",
-      "pais": "EU",
-      "evento": "PMIs preliminares da zona do euro (dez)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "composto 51,3; indústria 52,1; serviços 50,9",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Atividade europeia mexe com o euro e o DXY às vésperas da decisão do BCE.",
-      "tipo": "pmi-zona-euro",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Vendas no varejo dos EUA (nov)",
-      "importancia": 2,
-      "anterior": "+0,2% no mês",
-      "consenso": "0,0% no mês",
-      "resultado": "0,0% no mês",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Consumo americano forte tende a sustentar juros altos nos EUA e o dólar global.",
-      "tipo": "varejo-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "11h15",
-      "pais": "US",
-      "evento": "Produção industrial dos EUA (nov)",
-      "importancia": 1,
-      "anterior": "−0,4% no mês",
-      "consenso": "+0,1% no mês",
-      "resultado": "−0,1% no mês",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Complementa a leitura de atividade americana na semana do varejo.",
-      "tipo": "producao-industrial-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "11h45",
-      "pais": "US",
-      "evento": "PMIs preliminares S&P Global dos EUA (dez)",
-      "importancia": 1,
-      "anterior": "indústria 53,8; serviços 53,8",
-      "consenso": "indústria 54,0; serviços 54,4",
-      "resultado": "indústria 52,2; serviços 51,7",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Primeira leitura de atividade de dezembro depois da alta de juros do Fed.",
-      "tipo": "pmi-eua",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "PMIs americanos mais fracos que o esperado costumam aliviar os juros dos Treasuries e o dólar global, o que tende a tirar pressão do WDO e dos DIs e favorecer o WIN."
-      }
-    },
-    {
-      "data": "2026-12-16",
-      "hora": "a definir",
-      "pais": "BR",
-      "evento": "Relatório final do Orçamento 2027 (LOA) na CMO",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "O relator, senador Eduardo Braga, leva o parecer final à Comissão Mista de Orçamento; votação em sessão do Congresso marcada para quinta (17), ao meio-dia.",
-      "tipo": "orcamento",
-      "surpresa": null
-    },
     {
       "data": "2026-12-17",
       "hora": "07h",
@@ -132,7 +30,7 @@
         "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Relatório trimestral do BC com projeções de inflação e atividade; data citada pela Suno. Complementa a ata do Copom de terça.",
+      "nota": "Relatório trimestral do BC com projeções de inflação e atividade; complementa a ata do Copom.",
       "tipo": "rpm",
       "surpresa": null
     },
@@ -148,7 +46,7 @@
       "impacto": {
         "wdo": "volatil"
       },
-      "nota": "Mercado dividido entre alta de 0,25 p.p. e manutenção em 4,00%. Juros mais altos lá fora reduzem o diferencial a favor do real.",
+      "nota": "Derivativos implicam cerca de 86% de chance de alta (Morningstar), mas parte dos economistas vê votação apertada. Juros mais altos lá fora reduzem o diferencial a favor do real.",
       "tipo": "boe",
       "surpresa": null
     },
@@ -165,7 +63,7 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Newsquawk, Trading Economics e FXStreet apontam alta de 0,25 p.p.; mexe no euro, no DXY e no apetite por emergentes.",
+      "nota": "Consenso de alta de 0,25 p.p. (Danske Bank e pesquisas citadas na imprensa); coletiva de Lagarde às 10h45 e novas projeções. Mexe no euro, no DXY e no apetite por emergentes.",
       "tipo": "bce",
       "surpresa": null
     },
@@ -203,6 +101,23 @@
       "surpresa": null
     },
     {
+      "anterior": "+9,9% no mês",
+      "consenso": "−3,7% no mês",
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-17",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Construção de casas iniciadas nos EUA (nov)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Sai junto com o seguro-desemprego; indicador do setor imobiliário, sensível aos juros altos do Fed.",
+      "tipo": "casas-iniciadas-eua"
+    },
+    {
       "data": "2026-12-17",
       "hora": "12h",
       "pais": "BR",
@@ -215,7 +130,7 @@
         "di": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Sessão conjunta remarcada de terça para quinta ao meio-dia, com LDO (meta de superávit de 0,5% do PIB), LOA 2027 e vetos na pauta; recesso começa em 22/12. Atraso ou mudança na meta mexe no DI longo.",
+      "nota": "Sessão conjunta às 12h com LDO 2027 (meta de superávit de R$ 73,22 bi, 0,5% do PIB), 36 vetos e créditos; a LOA 2027 ainda depende de aprovação na CMO. Atraso ou mudança na meta mexe no DI longo.",
       "tipo": "orcamento",
       "surpresa": null
     },
@@ -335,6 +250,24 @@
       "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12 e sinaliza mais altas em 2027; sai junto com o PIB.",
       "tipo": "pce-eua",
       "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-24",
+      "hora": "dia todo",
+      "pais": "BR",
+      "evento": "Véspera de Natal — B3 fechada",
+      "importancia": 2,
+      "impacto": {
+        "win": "neutro",
+        "wdo": "neutro",
+        "di": "neutro"
+      },
+      "nota": "Sem pregão; liquidações ficam para o dia útil seguinte (28/12).",
+      "tipo": "feriado-b3"
     }
   ]
 }
