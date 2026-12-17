@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:30-03:00",
+  "atualizado_em": "2026-12-17T11:33-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -67,7 +67,11 @@
     ],
     [
      "11:15",
-     165154.0
+     165009.0
+    ],
+    [
+     "11:18",
+     165054.0
     ]
    ]
   },
@@ -196,7 +200,11 @@
     ],
     [
      "11:30",
-     5.7468
+     5.7412
+    ],
+    [
+     "11:33",
+     5.7388
     ]
    ]
   },
@@ -386,7 +394,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.16,
+    "ibov30": -0.25,
     "dolar30": 0.12
    },
    {
@@ -399,7 +407,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.16,
+    "ibov30": -0.25,
     "dolar30": 0.12
    },
    {
@@ -413,7 +421,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.22,
     "dolar30": 0.29
    },
    {
@@ -427,7 +435,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.27
+    "dolar30": 0.17
    },
    {
     "hora": "11:08",
@@ -436,6 +444,21 @@
     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZXBLcGZkMFAtNGYycDd2M0k2X3FjVXNJSllEU1hGYmUtRTlGUmY3QkdBMVYzNVVtczFVLUxyR09YVEV3NVhQMDFxcW5BWGk3M3VhaDREd0RHaHlVZGJRS3AwRjFPMlh0bXprX2phV2JCbEc5MEZGdHItLUx0QWZOUl9sZ3otQXRYdGd2ZXVTSEZ5MHJPVk5uTFM0S0dYZjJkaUJKX0pOVUt5WDdUb2pFQW1FQlI2dVEwcHkydGFDWnpaQms4?oc=5",
     "impacto": "medio",
     "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "11:10",
+    "titulo": "BRB reduziu de tamanho e virou problema menor para sistema financeiro, diz Galípolo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brb-reduziu-de-tamanho-e-virou-problema-menor-para-sistema-financeiro-diz-galipolo.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
      "DI"
     ],
     "tickers": [],
@@ -461,6 +484,21 @@
     "titulo": "BRB tem participação pequena no sistema, mas impacto em entes públicos preocupa, diz Galípolo",
     "fonte": "Estadão",
     "url": "https://www.estadao.com.br/economia/brb-tem-participacao-pequena-no-sistema-mas-impacto-em-entes-publicos-preocupa-diz-galipolo/",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:29",
+    "titulo": "Galípolo diz que firetores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/galipolo-diz-que-firetores-de-fiscalizacao-e-politica-monetaria-ficam-ate-decisao-de-lula-sobre-nomes-do-bc.shtml",
     "impacto": "alto",
     "ativos": [
      "WIN",
@@ -889,6 +927,19 @@
    "tickers": []
   },
   {
+   "titulo": "BRB reduziu de tamanho e virou problema menor para sistema financeiro, diz Galípolo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brb-reduziu-de-tamanho-e-virou-problema-menor-para-sistema-financeiro-diz-galipolo.shtml",
+   "publicado": "2026-12-17T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQODJrc2xGVkFkQ3BwYi1IMGU5eTV4M1BCTkN5Qnc4c2lodWd0cEc0ajRhMDB0Z0tRM2NiUU5nNm5sbVc4blZKamlqMWlFUE5ZaklnWUtjc3piRkVpZmhSSmg5RnpqNWpYc3ZCSEJQaXB2Wm5WTlY4UUdyNFVjQTdBSHJwSlA2Q3ZxRURvRHkwUXhxeTYwYXFMaUstVlEzZndHc0VlaDdtVG9jT3BDS1J0TVhnWGluY05MY2c0UTdIV0FzTi13VFhMUHVNbkR4VGpRQjc0Mzl0djNwOUNxRk5neXBuNEU2WkpmY29FWtIB-wFBVV95cUxPckQtNzE1R21xVFRjYjhxTVlwMGo4bG9jV04tTkVNRlhheF9raDd5MTlxSTEyN3NiTHoyTVRtNUVUN1BsU242WmVpMDJ4cVZJQ1VfdGNtdnRHUjZMQ09lMkhRelBsdXBXdFRYQ0I1SVYzcU9ieHl1V2VldEU4aWQ1QjdiSHZndHZjUEZwZWZxdlVwM3IzeFdvb2s3YmVvNlVnbVZKX0hmRkduek1hLUU0X3pCbXluVk1MZV9qZ2hXcFVISW1GYkd0M29hN19CWTczdVI5UG1WYUJ2THluaVlRV3FsNnNLaW5WMUd5b0s5WkpiNno2OUw4TzhNSQ?oc=5",
@@ -905,6 +956,19 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/brb-tem-participacao-pequena-no-sistema-mas-impacto-em-entes-publicos-preocupa-diz-galipolo/",
    "publicado": "2026-12-17T11:25-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Galípolo diz que firetores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/galipolo-diz-que-firetores-de-fiscalizacao-e-politica-monetaria-ficam-ate-decisao-de-lula-sobre-nomes-do-bc.shtml",
+   "publicado": "2026-12-17T11:29-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -946,7 +1010,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:30-03:00",
+ "atualizado_em": "2026-12-17T11:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -961,6 +1025,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Galípolo diz que firetores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/galipolo-diz-que-firetores-de-fiscalizacao-e-politica-monetaria-ficam-ate-decisao-de-lula-sobre-nomes-do-bc.shtml",
+   "publicado": "2026-12-17T11:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "BRB tem participação pequena no sistema, mas impacto em entes públicos preocupa, diz Galípolo",
    "fonte": "Estadão",
@@ -999,6 +1076,19 @@
    "tickers": []
   },
   {
+   "titulo": "BRB reduziu de tamanho e virou problema menor para sistema financeiro, diz Galípolo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/brb-reduziu-de-tamanho-e-virou-problema-menor-para-sistema-financeiro-diz-galipolo.shtml",
+   "publicado": "2026-12-17T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
@@ -1029,18 +1119,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco da Inglaterra surpreende mercado e mantém taxa de juros",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPX1pHRXN2Z2NjeW9HNGRXU0NuMHpTcXhXOFlOR2VsOHhGSW9FTHlVZENQZ2pzZ2poaVZURDctY1lvVkNKTnR4TWs2by1aVnZycFhGRXY3OHh1MGJlN3IteFprZ2hnOEVWbzdJUTZmSUZFQmhueFJveTJXanNYQm9jb2VJaFA3cjhDZERWN0UxSlpaWmdOZmFueTNIWnBiZWN6UUFlcDVycGJVcjB0YkNpTlFNS3ZQUTJzN3hlLQ?oc=5",
-   "publicado": "2026-12-17T10:52-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -1124,17 +1202,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista tem queda firme e real é destaque em meio a ajuste global",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOME9CYmNDZnNrQ1N2R2d6WUJ2azdRa0JiNks2bWswRUV0UElueWdiTXpsd2EzN2ZyTkMyMk1DTDd5WXZGQ0U0cHdGVUpYTVZsbjRfeTJnaXB1N0xMQkdKTXVQUzJNclNHMDNuelR3czFmTFFGNHFCSlptdVJvTkg1NWZ1a1poRU9hb1ozSHFjQjV1MWZibi0zNWF3c0t6UGxYU2tYOWVPMzlCbjc4V0N3Xzg3UGlQRC0yUG4tTDlMMl9VWlNMVS02bdIB1wFBVV95cUxPeGdEOVFKVnV5THY0RWRYalpHbGdSVTNjZW04WDB2X1EwdHlNSFdmODZGaVBpUU4zblpXQmNGY3pGQTB0WGRkd0tyT3Y0azRFdXMxb3lRTnNnTmE2cndveUc1TVktZTQyVE9Rdk5wT1gwdHpsQlE4RERVbW1semlhTTUxV3dIUFFwRGlLYm13dzFKUEF4NTBCTWJSRHNabmVhb0VpZllSRFVMN3lRVHNGLWZWdm5qZkpJd25oTlFvYlFzM0RhcVRUN0hBdUN6S3RPeEFDWGdydw?oc=5",
-   "publicado": "2026-12-17T09:33-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
