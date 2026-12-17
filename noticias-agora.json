@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:53-03:00",
+  "atualizado_em": "2026-12-17T11:56-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -83,11 +83,15 @@
     ],
     [
      "11:35",
-     164271.0
+     164328.0
     ],
     [
-     "11:38",
-     164303.0
+     "11:40",
+     164337.0
+    ],
+    [
+     "11:41",
+     164352.0
     ]
    ]
   },
@@ -232,11 +236,15 @@
     ],
     [
      "11:50",
-     5.7428
+     5.7381
     ],
     [
-     "11:53",
-     5.7413
+     "11:55",
+     5.7383
+    ],
+    [
+     "11:56",
+     5.7383
     ]
    ]
   },
@@ -479,7 +487,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.62,
+    "ibov30": -0.58,
     "dolar30": 0.01
    },
    {
@@ -494,7 +502,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.6,
+    "ibov30": -0.57,
     "dolar30": 0.0
    },
    {
@@ -509,7 +517,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.09
+    "dolar30": -0.17
    },
    {
     "hora": "11:25",
@@ -524,13 +532,28 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.03
+    "dolar30": -0.11
    },
    {
     "hora": "11:29",
     "titulo": "Galípolo diz que firetores de fiscalização e política monetária ficam até decisão de Lula sobre nomes do BC",
     "fonte": "Folha",
     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/galipolo-diz-que-firetores-de-fiscalizacao-e-politica-monetaria-ficam-ate-decisao-de-lula-sobre-nomes-do-bc.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.1
+   },
+   {
+    "hora": "11:32",
+    "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
     "impacto": "alto",
     "ativos": [
      "WIN",
@@ -1038,6 +1061,19 @@
    "tickers": []
   },
   {
+   "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+   "publicado": "2026-12-17T11:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Galípolo ou Copom? XP mede o que mais movimenta os juros futuros",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFBzbjlXRzUwT2djc1hJeU1ZaW9xNGVSZHh6R3pUbWpBLVIyQVJ5c1JqeEdQNHZraU9jSC1yWUg1a0IzTFhSVG01dkwxOU0zX1dRaXBkLWxHVUVnd1hHNHNUekxXR0hKV2p2VDJUYThKTmRiQXJaOC1fR0ZGTmpPUmp4T3Q5dlppeG5NaXhUUGhlOHdDQWd1bEJVZWc4MHhfVkVoUlZNbENCajjSAbABQVVfeXFMUFhuS25NTE11UWkxc1l6dEN6NHB2QXJXd3Vmd2ZlY19MM2xiU09IQVpMbjUyY3lXYnNQN0tfaGFPdDJYWTZZSkNQM0RUcU9hck14VlVKelVMSERPXzRBZDNLU0NTQ0FGLXh0TjRraWFjb0s3YjN4UE9Bd0s4SG9DYklLUzNwX0VWdll3T2hXNVJja0ZYejhJV2Q4QW5mTW9SekVHV1dQRnkzMV8zVlcyUTM?oc=5",
@@ -1094,7 +1130,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:53-03:00",
+ "atualizado_em": "2026-12-17T11:56-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1125,6 +1161,19 @@
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFBzbjlXRzUwT2djc1hJeU1ZaW9xNGVSZHh6R3pUbWpBLVIyQVJ5c1JqeEdQNHZraU9jSC1yWUg1a0IzTFhSVG01dkwxOU0zX1dRaXBkLWxHVUVnd1hHNHNUekxXR0hKV2p2VDJUYThKTmRiQXJaOC1fR0ZGTmpPUmp4T3Q5dlppeG5NaXhUUGhlOHdDQWd1bEJVZWc4MHhfVkVoUlZNbENCajjSAbABQVVfeXFMUFhuS25NTE11UWkxc1l6dEN6NHB2QXJXd3Vmd2ZlY19MM2xiU09IQVpMbjUyY3lXYnNQN0tfaGFPdDJYWTZZSkNQM0RUcU9hck14VlVKelVMSERPXzRBZDNLU0NTQ0FGLXh0TjRraWFjb0s3YjN4UE9Bd0s4SG9DYklLUzNwX0VWdll3T2hXNVJja0ZYejhJV2Q4QW5mTW9SekVHV1dQRnkzMV8zVlcyUTM?oc=5",
    "publicado": "2026-12-17T11:34-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+   "publicado": "2026-12-17T11:32-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1257,18 +1306,6 @@
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
    "publicado": "2026-12-17T10:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
-   "publicado": "2026-12-17T10:06-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
