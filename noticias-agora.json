@@ -1,7 +1,16 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:13-03:00",
+  "atualizado_em": "2026-12-17T10:16-03:00",
+  "ibov": {
+   "anterior": 163610.0,
+   "pontos": [
+    [
+     "10:01",
+     163644.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7613,
    "pontos": [
@@ -63,11 +72,15 @@
     ],
     [
      "10:10",
-     5.7201
+     5.7236
     ],
     [
-     "10:13",
-     5.7206
+     "10:15",
+     5.7223
+    ],
+    [
+     "10:16",
+     5.7237
     ]
    ]
   },
@@ -83,6 +96,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.14
    },
    {
@@ -96,6 +110,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.12
    },
    {
@@ -110,6 +125,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.17
    },
    {
@@ -122,6 +138,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.24
    },
    {
@@ -135,6 +152,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.1
    },
    {
@@ -147,6 +165,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -159,6 +178,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -171,7 +191,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.24
+    "ibov30": null,
+    "dolar30": -0.21
    },
    {
     "hora": "09:53",
@@ -183,6 +204,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -195,6 +217,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -567,7 +590,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:13-03:00",
+ "atualizado_em": "2026-12-17T10:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -581,6 +604,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "European Central Bank follows Fed with interest rate hike",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publicado": "2026-12-17T10:15-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
    "fonte": "CNBC",
@@ -623,18 +658,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bank of England holds interest rates at 4%, against expectations",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T09:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -697,6 +720,18 @@
    "tickers": []
   },
   {
+   "titulo": "Senado dos EUA aprova proibição de importação de carros da China até 2042",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-dos-eua-aprova-proibicao-de-importacao-de-carros-da-china-ate-2042.shtml",
+   "publicado": "2026-12-17T09:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Banco Central decreta nova liquidação extrajudicial nesta quinta-feira (17)",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNWhMZFh0NThlWXpJWC05MW1UaWxmcmp5S01MUXVxWGpqTVY3S2pWZUdRZVlCWkdEWF85cjdyRWxTMXlIdVdoamUyZV92MVdjUVN2SktZQ2tIb04xTzc3WUhXSzMtUFZrQlRsUFpTZllRelRmR0kyREMzMDlEcl9peWU5QTQ4NFVCejJJOW4tZ0JVeDR0bEF4ejQ2TFJRN0syWGNpUDFXOVpvZ1pZN3JLcXVFOF9tbGFjRkNqa2pleEhya1ZORU5RRTI2MmI?oc=5",
@@ -748,18 +783,6 @@
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3p1SVdiMm1YV01wd0syN3RUZWNkSE9UTmVCVENUcmwzS3lFbmpPQ2U3RGItNTVscmFoRWhSWHZYeG9NMDFlVDgwOWFWV0ZGOENYZFVxMG5zX0h1TTBKMTFLMUlPNFNvSS1pR05oRGNYTXJRYTBWOW1vZDVqd3F2WVdERlRnNTFPUXFoVVhsTkRKSFJqZEhSRi10cHRVQS0ydE9kNTFNRDIyNHBVemhRczU5bmZEdw?oc=5",
    "publicado": "2026-12-17T08:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central prevê que inflação deve se distanciar \"ainda mais\" da meta",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSF9yWTVBOXVoVTlpT1N2Q0ZmVTlHTDA3R0w2aTlYMU5yNzJta0NqRDR6MkgzbUQtSy1jWlhRT25ROUlGaVlrWHBSLUNyUUJ2bm1oMEdFZ254Mk53VVI5N1Mwckg5N1E3Z3E4eGQ3UFZEUXdPdTBJSUx5RllSLVczSHhMSmNIVDFwaGN5NXMtRWdlRFBKdTNMbHBCd05EQXBLbWQxZXExRmdvRVN1NnRBSFUxcXFYaFZuQVFuaGhQa3NVNmNzMXUtYg?oc=5",
-   "publicado": "2026-12-17T08:15-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
