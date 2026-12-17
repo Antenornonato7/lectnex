@@ -56,6 +56,7 @@ HEAD = '''<!DOCTYPE html>
             <span class="term-label text-lect-teal font-bold block mt-3">{{EYEBROW}}</span>
             <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight mt-1">{{H1}}</h1>
             <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">{{LEAD}}</p>
+            <p class="mt-2 font-mono text-[11px] text-slate-500">Revisado em <time datetime="{{REV}}">{{REVBR}}</time> · Fonte: {{FONTE}}</p>
         </div></section>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 {{BODY}}
@@ -92,11 +93,19 @@ def rel(*chaves):
     return ''.join(f'<a href="{TODAS[k][0]}" class="term-panel p-4 hover:border-lect-teal flex items-start gap-3"><i class="ph-bold {TODAS[k][3]} text-xl text-lect-teal"></i><span><strong class="font-display block leading-snug">{TODAS[k][1]}</strong><span class="text-xs text-slate-500">{TODAS[k][2]}</span></span></a>' for k in chaves)
 
 
+# Data da última revisão REAL dos fatos de cada página (mude só quando conferir de novo as regras na fonte) e a fonte citada.
+REVISAO = {
+    'calculadora-ir-day-trade.html': ('2026-12-17', '<a href="https://www.gov.br/receitafederal/pt-br" class="text-lect-teal underline" rel="noopener" target="_blank">Receita Federal</a> (day trade: 20% sobre o lucro líquido do mês, IRRF de 1%, DARF 6015)'),
+    'valor-do-ponto-mini-indice-mini-dolar.html': ('2026-12-17', '<a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/futuro-mini-de-ibovespa.htm" class="text-lect-teal underline" rel="noopener" target="_blank">especificações dos contratos da B3</a>'),
+    'vencimento-mini-indice-mini-dolar.html': ('2026-12-17', '<a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/futuro-mini-de-ibovespa.htm" class="text-lect-teal underline" rel="noopener" target="_blank">regras de vencimento da B3</a>; as datas da tabela são recalculadas todo dia'),
+}
+
+
 def pagina(arq, t, d, crumb, eyebrow, h1, lead, body, faq, relacionadas, nota, js):
     url = BASE + arq
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Lectnex', 'url': BASE, 'logo': BASE + 'assets/brand/icon-512.png'},
-        {'@type': 'WebPage', 'name': h1, 'description': d, 'url': url, 'inLanguage': 'pt-BR', 'publisher': {'@id': BASE + '#org'}},
+        {'@type': 'WebPage', 'name': h1, 'description': d, 'url': url, 'inLanguage': 'pt-BR', 'dateModified': REVISAO[arq][0], 'publisher': {'@id': BASE + '#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Futuros B3', 'item': BASE + 'futuros.html'},
             {'@type': 'ListItem', 'position': 2, 'name': crumb, 'item': url}]},
@@ -104,6 +113,7 @@ def pagina(arq, t, d, crumb, eyebrow, h1, lead, body, faq, relacionadas, nota, j
     faq_html = ''.join(f'<div><dt class="font-semibold">{q}</dt><dd class="mt-1 text-slate-600 dark:text-slate-300">{a}</dd></div>' for q, a in faq)
     out = HEAD
     for k, v in (('T', e(t)), ('D', e(d)), ('U', url), ('LD', json.dumps(ld, ensure_ascii=False)), ('V', VER), ('CRUMB', crumb), ('EYEBROW', eyebrow),
+                 ('REV', REVISAO[arq][0]), ('REVBR', '/'.join(reversed(REVISAO[arq][0].split('-')))), ('FONTE', REVISAO[arq][1]),
                  ('H1', h1), ('LEAD', lead), ('BODY', body), ('FAQ', faq_html), ('REL', rel(*relacionadas)), ('NOTA', nota), ('JS', js)):
         out = out.replace('{{' + k + '}}', v)
     open(arq, 'w', encoding='utf-8').write(out)

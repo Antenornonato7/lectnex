@@ -64,7 +64,7 @@ def pagina(d, datas):
     i = datas.index(d['data']); ant = datas[i - 1] if i > 0 else None; prox = datas[i + 1] if i + 1 < len(datas) else None
     nav = f'''<nav class="flex justify-between gap-3 font-mono text-xs">{f'<a href="leitura/{ant}.html" class="hover:text-lect-teal">← {br(dt.date.fromisoformat(ant))}</a>' if ant else '<span></span>'}<a href="leitura/" class="hover:text-lect-teal">todas as edições</a>{f'<a href="leitura/{prox}.html" class="hover:text-lect-teal">{br(dt.date.fromisoformat(prox))} →</a>' if prox else '<span></span>'}</nav>'''
     ld = [{'@type': 'Article', 'headline': titulo[:110], 'description': desc, 'url': url, 'inLanguage': 'pt-BR', 'datePublished': d.get('gerado_em') or d['data'],
-           'dateModified': d.get('gerado_em') or d['data'], 'author': {'@id': BASE + '#org'}, 'publisher': {'@id': BASE + '#org'}, 'image': BASE + 'assets/brand/og-mercado.jpg'}]
+           'dateModified': d.get('gerado_em') or d['data'], 'author': {'@id': BASE + '#org'}, 'accountablePerson': {'@type': 'Person', '@id': BASE + 'sobre.html#antenor', 'name': 'Antenor Nonato', 'url': BASE + 'sobre.html#antenor'}, 'publisher': {'@id': BASE + '#org'}, 'image': BASE + 'assets/brand/og-mercado.jpg'}]
     img = f'{BASE}assets/og/leitura-{d["data"]}.jpg' if os.path.exists(f'assets/og/leitura-{d["data"]}.jpg') else None
     if img: ld[0]['image'] = img
     ld.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Lectnex', 'item': BASE},
@@ -88,7 +88,7 @@ def pagina(d, datas):
             <p class="text-[11px] text-slate-500">Fontes: {fontes}</p>
             <div class="hidden" data-lx-news="chamada" data-titulo="Receba a Leitura do Dia todo dia às 7h40."></div>
             {nav}
-            <p class="text-[11px] text-slate-500">Gerado com IA (Claude) a partir de fontes públicas, pode conter imprecisões. Conteúdo educacional, não é recomendação de investimento. <a href="index.html" class="text-lect-teal hover:underline">Leitura de hoje no Mercado Hoje →</a></p>
+            <p class="text-[11px] text-slate-500">Gerado com IA (Claude) a partir de fontes públicas, pode conter imprecisões. Responsável: <a href="sobre.html#antenor" class="text-lect-teal hover:underline">Antenor Nonato</a>, fundador do Lectnex. Conteúdo educacional, não é recomendação de investimento. <a href="index.html" class="text-lect-teal hover:underline">Leitura de hoje no Mercado Hoje →</a></p>
         </div>
 ''' + foot()
 
