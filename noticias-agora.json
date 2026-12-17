@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T15:00-03:00",
+  "atualizado_em": "2026-12-17T15:03-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -235,7 +235,11 @@
     ],
     [
      "14:45",
-     165125.0
+     165146.0
+    ],
+    [
+     "14:48",
+     165184.0
     ]
    ]
   },
@@ -532,7 +536,11 @@
     ],
     [
      "15:00",
-     5.6976
+     5.6946
+    ],
+    [
+     "15:03",
+     5.6956
     ]
    ]
   },
@@ -1707,17 +1715,15 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T15:00-03:00",
+ "atualizado_em": "2026-12-17T15:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1779,29 +1785,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "O que poderia fazer o Banco Central voltar a subir a Selic? Dirigentes explicam cenário para 2027",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeC1FQ0MzN0FaMlhJUTJ4amo2c240eWpGV0xzcnl3aHNZeVdJaEllUkxZSTA4TUxVZkM3UmZ4aUtyLUtOYURST3dwTHBnay1RMG9Hb1h3RklFdHhYdWhuTkp6M1U5NTh6TTQxaEEyeHIwb25tRmoyMnFYMkowUnNGRnBWYk1zWnNrZ3VYV3B6aUNoR0N1YjhMQTEwNllUdFpVVEcxaTdDNkYzMmUxYlYzSEdoSVUyaG5EcXg4Xzl3?oc=5",
-   "publicado": "2026-12-17T13:03-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU0lFX0REZUx3MHhZbm1YTUthV3RQd0g1enJuWHVCX1pQZFVhdFdTbmI2WjhtdXFodUI1aVJ6UTdSdDRsTzZHd0ZvS0RkdURBYmRVOVA1QXR6b0p1VXF1S1REajI5VjlhdjFKeTdZQTVCUlFyV1E5akRtdy1KaThaSnc4blFKVFRhT1dEdjdsS0I4SzloWmZ0RzZTR0FjV1FuV3BsMEVYYzRGOHNVWmlqRkMwWTliRjhJZ0VHemN2c3dHQQ?oc=5",
-   "publicado": "2026-12-17T13:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
