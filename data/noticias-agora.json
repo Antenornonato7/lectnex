@@ -1,7 +1,60 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T10:08-03:00",
+  "atualizado_em": "2026-12-17T11:09-03:00",
+  "ibov": {
+   "anterior": 163610.0,
+   "pontos": [
+    [
+     "10:00",
+     164356.0
+    ],
+    [
+     "10:05",
+     165125.0
+    ],
+    [
+     "10:10",
+     165292.0
+    ],
+    [
+     "10:15",
+     165314.0
+    ],
+    [
+     "10:20",
+     165393.0
+    ],
+    [
+     "10:25",
+     165387.0
+    ],
+    [
+     "10:30",
+     165543.0
+    ],
+    [
+     "10:35",
+     165439.0
+    ],
+    [
+     "10:40",
+     165225.0
+    ],
+    [
+     "10:45",
+     165117.0
+    ],
+    [
+     "10:50",
+     165330.0
+    ],
+    [
+     "10:54",
+     165384.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.7613,
    "pontos": [
@@ -59,11 +112,59 @@
     ],
     [
      "10:05",
-     5.7178
+     5.7196
     ],
     [
-     "10:08",
-     5.721
+     "10:10",
+     5.7236
+    ],
+    [
+     "10:15",
+     5.7195
+    ],
+    [
+     "10:20",
+     5.7165
+    ],
+    [
+     "10:25",
+     5.7165
+    ],
+    [
+     "10:30",
+     5.719
+    ],
+    [
+     "10:35",
+     5.7233
+    ],
+    [
+     "10:40",
+     5.73
+    ],
+    [
+     "10:45",
+     5.7363
+    ],
+    [
+     "10:50",
+     5.731
+    ],
+    [
+     "10:55",
+     5.7352
+    ],
+    [
+     "11:00",
+     5.7313
+    ],
+    [
+     "11:05",
+     5.7357
+    ],
+    [
+     "11:09",
+     5.7378
     ]
    ]
   },
@@ -79,6 +180,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.14
    },
    {
@@ -92,6 +194,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.12
    },
    {
@@ -106,6 +209,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.17
    },
    {
@@ -118,6 +222,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.24
    },
    {
@@ -131,6 +236,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.1
    },
    {
@@ -143,6 +249,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -155,6 +262,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -167,7 +275,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.25
    },
    {
     "hora": "09:53",
@@ -179,6 +288,86 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.33
+   },
+   {
+    "hora": "09:53",
+    "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
+    "fonte": "Folha",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNem5Ma2p2TTJOdlJ6MFE3TXc5OWx6TVU4Si1QWHVJTF9ZbFVHT1NGOFlIUDgwQjdRNXdoQXhtamxzR0pBT0VzXzZHdV9tckZrY3JQWGhfRDhyM1VNeVp0aDJGQ2h4TDM0TGJEcHNkOWVmZFBIdDBiWDJReWJ1SHZ1a0VDclJSQW5hUzEyMUlLQnRmVnoxdXBnY0tJZUN1SXBraDlJZTA4QXNRZw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.33
+   },
+   {
+    "hora": "10:05",
+    "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.25,
+    "dolar30": -0.01
+   },
+   {
+    "hora": "10:20",
+    "titulo": "Ibovespa sobe mais de 1% com apoio do petróleo; 5 coisas para saber antes de investir hoje (17)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": -0.17,
+    "dolar30": 0.35
+   },
+   {
+    "hora": "10:41",
+    "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.14
+   },
+   {
+    "hora": "10:50",
+    "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:50",
+    "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -496,14 +685,76 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNem5Ma2p2TTJOdlJ6MFE3TXc5OWx6TVU4Si1QWHVJTF9ZbFVHT1NGOFlIUDgwQjdRNXdoQXhtamxzR0pBT0VzXzZHdV9tckZrY3JQWGhfRDhyM1VNeVp0aDJGQ2h4TDM0TGJEcHNkOWVmZFBIdDBiWDJReWJ1SHZ1a0VDclJSQW5hUzEyMUlLQnRmVnoxdXBnY0tJZUN1SXBraDlJZTA4QXNRZw?oc=5",
+   "publicado": "2026-12-17T09:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
+   "publicado": "2026-12-17T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe mais de 1% com apoio do petróleo; 5 coisas para saber antes de investir hoje (17)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
+   "publicado": "2026-12-17T10:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
+   "publicado": "2026-12-17T10:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlA?oc=5",
+   "publicado": "2026-12-17T10:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
+   "publicado": "2026-12-17T10:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5aemdDUTN2anBhczJ3TklPODd6RXR5NlVHSlUwVHF0R2Ruc3hxcTN6aGU2dFFaZXpwTldQb3VoanlwS2x6TEVtbFVoRVQ0ZTZSWUtrd0p2dF9sUnF5NEFhOHNDSnltV19INFRqUUNFSQ?oc=5",
-   "titulo": "Ibovespa ensaia recuperação com avança do petróleo; 5 coisas para saber antes de investir hoje (16)",
-   "em": "2026-12-16T13:23:11+00:00"
-  },
   {
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUGNXZkdXb2UyNXdZQXg5VFFDbzVGZGlQaTVtSjE0Mmk4c3Y1cmFndHdVTm1nNlFjRzhDNUVzRzlScWowUUtQTVkzRlQ2MjZKTmFKeGZRYl8wbnRHVGc0eVptbXpTZVR5b0E1bGtibzd1aHI0Z2NKSFJoSkFHQ0J0U1d3MExlVl9jQmpIcVhIeUlsak5HSl9uVlR6Z1J6VGQ0SS0zZnp4aDRMYVU2WGZudTVhMEw2RlZnSHUxYjdyU2xNeFZZMGFCaEJmV1lrRUZrMFpBVjRUT203eFVTSmFScWtBOGRJZW9f0gH3AUFVX3lxTE1uaHFYVjNEbndMZ0lmMVNwUElrVzRmYzY1dmhld1VlSWQ3M2dya3Y5dVU4alMyWHR1d1RlZ3kwUG5nWk1XUm9TR05oSkdkZktmNjhoMm0wVDFRMENOeVo5cXA3NGEzblVPeVN6S21LTVlJWEtHeVFrYjZmX1V1TWJxTnY0aDJPNG1oc0QwUllnQnVIMUVURDBqeFFySmtPdy1KTmZwWmJ1RnhVRFMxd3pobFFERi1kOHA1T2NSTVcxVU81emVJTnRGMnp1SjQyTGZ3ZkI0TzRZamZSOUZMbW1KSUtOLWZhMXFBYWlyMFk2OEpERFcwbzA?oc=5",
    "titulo": "Dólar hoje segue nas máximas de quase 2 anos no exterior com apostas em altas de juros pelo Fed",
@@ -540,7 +791,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T10:08-03:00",
+ "atualizado_em": "2026-12-17T11:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -555,6 +806,52 @@
  ],
  "noticias": [
   {
+   "titulo": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publicado": "2026-12-17T11:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro IPCA+ recuam com mercado digerindo projeções de inflação do BC",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOTd1aUdUYVZKY1YxSVhMa1ppaFhCUE9MdjZuLVA1VnVieUk2aXEwY2I4R2tiRjZFRlI2aFU5LVI2RXdpVzJneURnVVg5UGhES1pTUXpPT3VhOGt6cS1Gc3gxaHVqZkVERFg3d3hUYlYxeUpBN21ZcGZMWHdHOW8zcmh0bmx1b3JvRXViVFNvYlDSAZYBQVVfeXFMTjBMXzc2TlhHeXZEQVVIbU5LalBNRUF5MzVCaUttcFQ1Y281b01mY0xmakxmNm8zaDJ6Zi1EZFN2R3B1VFk4VG5OX0d1d3ZJY2FuOHpkUWRaT1c1RVpESjViaWpXc1NjN3FuUEtBTGVKU2Q3TVc0dENOcnFIamEyaTJDSnlWVHA4aWZ6SHZ3SWNDUTZRNUJ3?oc=5",
+   "publicado": "2026-12-17T10:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro caem após relatório do BC; Prefixado 2032 volta a 14,09%",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUU1jbWxIUUxIN2Q1YkUwRHVLRTdhTGxJUUNiZHJzR3FxUUptcnIwTDR6ek1WV0wtWGtWRFBnQVh0RVM5WkhGLXNEZUxUdXQzM09yYTdPVEh3aV93dU9tRU5aNHRUWWtUSVVFWG9QN3ZGLXhreER1WXJyNEJ1YUtaaXEzOFhPVGxmbHZMYm9jRGxXeVluN1BVRG1iSVMyWUFjUFJqZGV3ZldwTGVOdTR1T2JTeGJuREMybGdoSjZEdkNkbEJqVUlJMNIBzgFBVV95cUxQclpKM2hrSmowR1hsTjEwbEJ5cmxfVFROR09JNEQ2Z1JqeVlsS0tuYkt0WDNQNGxtQU5Xbkl2WFVHUEEzejdodGpMSzlibUZqNVRfUDhKeTQydldKTk9UM25hLWlLd2RTOU9HcnVta055ZDVVbGtpQlo0b0J5bkxtaG4tT1FVeWN1NFFMMkU2RHg2YTRxbUlEYmNRRG1QcHNnN29WdE9DaGx6T2JGdVAtOVZjUVRaNl9iR01RSWJDY0ZPZ3E2N2dpbjNmbGQ3Zw?oc=5",
+   "publicado": "2026-12-17T10:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe mais de 1% com apoio do petróleo; 5 coisas para saber antes de investir hoje (17)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WSmQyNWdUT2tQc3hYWkZMVVQxY2VOR3g2LWszTjdfYjZtNUFmQ3VBNkZNa2trWURDMEZQUm5va2pSc1hDeEtHLWxtUzlkM0wxMkIxYVhNeGVWNWpQLVlVM3NoZ3I2RjNXZzRFZXEzcw?oc=5",
+   "publicado": "2026-12-17T10:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
@@ -567,36 +864,51 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
+   "titulo": "OMC vai analisar tarifas adicionais dos EUA sobre produtos brasileiros",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWFYLXkwVUgyY0tUU3FUeTFiSWRLOG9BZ1BnZ3daQzBjQy1lSkdaUnpxN3BGaElKQ0pxQkdmM3pQVDdFd2pmLWVUcjFaLTBDeU1JcGVvWWVrUGdhVmpZNUszSlFDRFRQMHRFUEpRem9ESFN0QkhNV2VEaXFJdndhY1ZIM3VDQWZSRlVMd0oxekNza2dYMTJJTmdzYk0xT1ZycjlWeGVqSjZpdldpcHpsM0lYdw?oc=5",
+   "publicado": "2026-12-17T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
+   "publicado": "2026-12-17T09:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar opera em queda, em linha com exterior; Bolsa avança com ganhos de bancos, Vale e Petrobras",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-acompanhando-movimento-no-exterior.shtml",
+   "publicado": "2026-12-17T09:53-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4",
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Dólar abre em queda, acompanhando movimento no exterior",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNem5Ma2p2TTJOdlJ6MFE3TXc5OWx6TVU4Si1QWHVJTF9ZbFVHT1NGOFlIUDgwQjdRNXdoQXhtamxzR0pBT0VzXzZHdV9tckZrY3JQWGhfRDhyM1VNeVp0aDJGQ2h4TDM0TGJEcHNkOWVmZFBIdDBiWDJReWJ1SHZ1a0VDclJSQW5hUzEyMUlLQnRmVnoxdXBnY0tJZUN1SXBraDlJZTA4QXNRZw?oc=5",
    "publicado": "2026-12-17T09:53-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar recua junto ao exterior e com política monetária no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNnllbmZwN0t1cFpsVVpkOGxMOVpHS0RzdDdKY1BvNU56XzlTMERqYjNtM21hLVd0TFZHdGlncVdqR1Z3VEluWTNfbFVPRFdkZkU5RWhacjZpNmphbzNqTjNZSldwNEkwRVQ2UEhabjQ0R01kVEp4eWU4V3AzdWoxaHFPdXA5cmRCeGJpY2ZNUkY5cUt3eEc2YjFLdmRrRnJaLXB5Tldn?oc=5",
-   "publicado": "2026-12-17T09:48-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bank of England holds interest rates at 4%, against expectations",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "publicado": "2026-12-17T09:34-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -671,18 +983,6 @@
    "tickers": []
   },
   {
-   "titulo": "Banco Central decreta nova liquidação extrajudicial nesta quinta-feira (17)",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNWhMZFh0NThlWXpJWC05MW1UaWxmcmp5S01MUXVxWGpqTVY3S2pWZUdRZVlCWkdEWF85cjdyRWxTMXlIdVdoamUyZV92MVdjUVN2SktZQ2tIb04xTzc3WUhXSzMtUFZrQlRsUFpTZllRelRmR0kyREMzMDlEcl9peWU5QTQ4NFVCejJJOW4tZ0JVeDR0bEF4ejQ2TFJRN0syWGNpUDFXOVpvZ1pZN3JLcXVFOF9tbGFjRkNqa2pleEhya1ZORU5RRTI2MmI?oc=5",
-   "publicado": "2026-12-17T09:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5",
@@ -690,52 +990,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar ensaia correção após alcançar maior nível em 21 meses no exterior",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbmNHak0zYVYxSlU4aVctMTdHQVVmMkJZRUlkNlVRQlY2YjdjVDRsMWNqMVo1QldMakhPU0ptU3Yydm1EOTBhRkdhM3p5MUdnT2ZhN05LczZhVmNHd3BMajdmWTdVeEg4dGRxRG9VOUpueWlad1ZCbU1TQ1J0dWx3V0dIRDBPWmFkeVliVzFIb0NHX1pfTEhfQ0xxMVVrQUZwOGJ2U3pHd1czdFB2NjZYclNqd3FmTF9WS3N2dGMtaUfSAc8BQVVfeXFMUDNRbXVPcTFTSkNhRExXY2tVdXF4UFl0VkRXbnlVOHV2NDE2bGZvWmdLWFFyOUlxUWdDbjlxbUVpOGZkYWFuUmRLU3pLNDhIVjBJelF4R3dVNUg0Qlh6eENQUXhpM1l5eU5XMEJiengwcFRaZzFlQ3ZNVm9WOUxVaUI3MVRMdklLQi0yMHM0OWNCU29rY08yZ3V2TnlCQm9PQ2pLVGJ4UHp0Y1pON1djaHlwc3d6ZHlrRFBadVVicm5QMFhqLUlydjVLSkRLTjNJ?oc=5",
-   "publicado": "2026-12-17T08:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "OMC concorda com painel para analisar tarifas dos EUA contra o Brasil",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcHJSYW54YmlWa1pUZ3hIQTRZYWE5RE1oQzlzQlRyNjVQZlNKMlN1STg0NEM0ZVFFRDhGNkR2TmppYXhLSm1LaTJCa3FJY2RYUy1XVnZhVmFwUFhqNDk3eEhFSmg1UmlSTV80OHJvc0ZlQ3NyZHpkUi1QbGhXbmdtVHNOSk85d1JxOGlCamx6VTVYbzRsRFNrYXRncGNSUjlmeVE0ajJUSmIzRzctNjRENG5LOWRHSE0zeXktUlNwWm9FRjloR2ZF?oc=5",
-   "publicado": "2026-12-17T08:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tesouro IPCA e dólar na carteira; o que a FGV recomenda comprar e evitar em 2027",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3p1SVdiMm1YV01wd0syN3RUZWNkSE9UTmVCVENUcmwzS3lFbmpPQ2U3RGItNTVscmFoRWhSWHZYeG9NMDFlVDgwOWFWV0ZGOENYZFVxMG5zX0h1TTBKMTFLMUlPNFNvSS1pR05oRGNYTXJRYTBWOW1vZDVqd3F2WVdERlRnNTFPUXFoVVhsTkRKSFJqZEhSRi10cHRVQS0ydE9kNTFNRDIyNHBVemhRczU5bmZEdw?oc=5",
-   "publicado": "2026-12-17T08:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central prevê que inflação deve se distanciar \"ainda mais\" da meta",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSF9yWTVBOXVoVTlpT1N2Q0ZmVTlHTDA3R0w2aTlYMU5yNzJta0NqRDR6MkgzbUQtSy1jWlhRT25ROUlGaVlrWHBSLUNyUUJ2bm1oMEdFZ254Mk53VVI5N1Mwckg5N1E3Z3E4eGQ3UFZEUXdPdTBJSUx5RllSLVczSHhMSmNIVDFwaGN5NXMtRWdlRFBKdTNMbHBCd05EQXBLbWQxZXExRmdvRVN1NnRBSFUxcXFYaFZuQVFuaGhQa3NVNmNzMXUtYg?oc=5",
-   "publicado": "2026-12-17T08:15-03:00",
-   "impacto": "alto",
-   "ativos": [
     "WDO",
     "DI"
    ],
