@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T07:50:00-03:00",
+  "atualizado_em": "2026-12-17T12:50:00-03:00",
   "eventos": [
     {
       "data": "2026-12-17",
@@ -25,7 +25,7 @@
       "importancia": 2,
       "anterior": null,
       "consenso": null,
-      "resultado": null,
+      "resultado": "IPCA projetado: 5,5% em 2026, 5,1% em 2027 e 3,6% no 2º tri de 2028 (antes 3,1%); PIB 2027 cortado de 1,4% para 0,7%",
       "impacto": {
         "di": "volatil",
         "wdo": "volatil"
@@ -42,13 +42,16 @@
       "importancia": 2,
       "anterior": "4,00%",
       "consenso": "alta para 4,25%",
-      "resultado": null,
+      "resultado": "mantida em 4,00% (5 votos a 4)",
       "impacto": {
         "wdo": "volatil"
       },
       "nota": "Derivativos implicam cerca de 86% de chance de alta (Morningstar), mas parte dos economistas vê votação apertada. Juros mais altos lá fora reduzem o diferencial a favor do real.",
       "tipo": "boe",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Pausa inesperada no aperto britânico costuma enfraquecer a libra e aliviar um pouco a pressão de juros globais, efeito que tende a ser indireto e moderado no WDO e no DI."
+      }
     },
     {
       "data": "2026-12-17",
@@ -58,7 +61,7 @@
       "importancia": 3,
       "anterior": "2,50% (taxa de depósito)",
       "consenso": "alta para 2,75%",
-      "resultado": null,
+      "resultado": "alta para 2,75% (taxa de depósito)",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
@@ -75,7 +78,7 @@
       "importancia": 1,
       "anterior": "193 mil",
       "consenso": "195 mil",
-      "resultado": null,
+      "resultado": "181 mil",
       "impacto": {
         "wdo": "volatil",
         "di": "volatil"
@@ -92,7 +95,7 @@
       "importancia": 1,
       "anterior": "6,3",
       "consenso": null,
-      "resultado": null,
+      "resultado": "2,3",
       "impacto": {
         "wdo": "volatil"
       },
@@ -103,7 +106,7 @@
     {
       "anterior": "+9,9% no mês",
       "consenso": "−3,7% no mês",
-      "resultado": null,
+      "resultado": "−7,1% no mês (1,191 milhão anualizado)",
       "surpresa": null,
       "data": "2026-12-17",
       "hora": "10h30",
