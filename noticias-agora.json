@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-17",
-  "atualizado_em": "2026-12-17T11:13-03:00",
+  "atualizado_em": "2026-12-17T11:15-03:00",
   "ibov": {
    "anterior": 163610.0,
    "pontos": [
@@ -51,11 +51,11 @@
     ],
     [
      "10:55",
-     165295.0
+     165317.0
     ],
     [
-     "10:58",
-     165331.0
+     "11:00",
+     165248.0
     ]
    ]
   },
@@ -168,10 +168,10 @@
     ],
     [
      "11:10",
-     5.7413
+     5.7383
     ],
     [
-     "11:13",
+     "11:15",
      5.7371
     ]
    ]
@@ -350,7 +350,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.2
+    "dolar30": 0.14
    },
    {
     "hora": "10:50",
@@ -363,7 +363,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.11
    },
    {
     "hora": "10:50",
@@ -376,7 +376,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.11
    },
    {
     "hora": "11:03",
@@ -847,7 +847,7 @@
    "em": "2026-12-17T12:08:37+00:00"
   }
  ],
- "atualizado_em": "2026-12-17T11:13-03:00",
+ "atualizado_em": "2026-12-17T11:15-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -979,6 +979,18 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa sobe 1% com política monetária mundial no radar; dólar cai",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNnllbmZwN0t1cFpsVVpkOGxMOVpHS0RzdDdKY1BvNU56XzlTMERqYjNtM21hLVd0TFZHdGlncVdqR1Z3VEluWTNfbFVPRFdkZkU5RWhacjZpNmphbzNqTjNZSldwNEkwRVQ2UEhabjQ0R01kVEp4eWU4V3AzdWoxaHFPdXA5cmRCeGJpY2ZNUkY5cUt3eEc2YjFLdmRrRnJaLXB5Tldn?oc=5",
+   "publicado": "2026-12-17T09:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar à vista tem queda firme e real é destaque em meio a ajuste global",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOME9CYmNDZnNrQ1N2R2d6WUJ2azdRa0JiNks2bWswRUV0UElueWdiTXpsd2EzN2ZyTkMyMk1DTDd5WXZGQ0U0cHdGVUpYTVZsbjRfeTJnaXB1N0xMQkdKTXVQUzJNclNHMDNuelR3czFmTFFGNHFCSlptdVJvTkg1NWZ1a1poRU9hb1ozSHFjQjV1MWZibi0zNWF3c0t6UGxYU2tYOWVPMzlCbjc4V0N3Xzg3UGlQRC0yUG4tTDlMMl9VWlNMVS02bdIB1wFBVV95cUxPeGdEOVFKVnV5THY0RWRYalpHbGdSVTNjZW04WDB2X1EwdHlNSFdmODZGaVBpUU4zblpXQmNGY3pGQTB0WGRkd0tyT3Y0azRFdXMxb3lRTnNnTmE2cndveUc1TVktZTQyVE9Rdk5wT1gwdHpsQlE4RERVbW1semlhTTUxV3dIUFFwRGlLYm13dzFKUEF4NTBCTWJSRHNabmVhb0VpZllSRFVMN3lRVHNGLWZWdm5qZkpJd25oTlFvYlFzM0RhcVRUN0hBdUN6S3RPeEFDWGdydw?oc=5",
@@ -1020,19 +1032,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro sobe com Relatório de política monetária, Galípolo e Durigan no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNd1J2UWFsWDJiZURPd3JRWEQ0bmlheG1TWGdobHJTcGhKSUVqcU1fR0pxZzlLMktMWTgzNXBUNGxnZk55d1F5aUlNbnV4X05Yd3V5Y0hEcmFTTTg0b2hsNVNpMTRFVVA2UFpnZ2J3cE5yZHFUQXdDamJXbExZU1ViUkw5ai1wMEE3UUplZjh3cU1vMFJTYTYzNnJDWXRBazE4RFRxWUNvTHFVRndtT0dncFVlazNHZ1J6YjZwY2NPQUnSAcYBQVVfeXFMTUZGSzFiUmVSR09OQy1nb0JZSGpINmtvRFRmSC1xOS1tdEJlYnI3a2pKOGppSklQT3pHRElpRG1DdmtBRl84WFZnM0FHM3BMNTJxSVRHcmI1S1hPRjRZOTF1aVBLU1ZwMGFoMGI3bkJuUS0zRWlIMmZHNFBhNXRNcDFiYjFwSVNreUhEZnd4aEZDWlJnaGQ2OTdJZW1qMy1rbHVvc1UwMEFzWlh1VjVvMWRjUktMX0hVU2lxV1VjYkZUam9kTXZ3?oc=5",
-   "publicado": "2026-12-17T09:13-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
