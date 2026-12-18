@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T10:10-03:00",
+  "atualizado_em": "2026-12-18T10:13-03:00",
   "dolar": {
    "anterior": 5.6664,
    "pontos": [
@@ -63,7 +63,11 @@
     ],
     [
      "10:10",
-     5.672
+     5.6802
+    ],
+    [
+     "10:13",
+     5.6787
     ]
    ]
   },
@@ -128,7 +132,20 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.03
+    "dolar30": 0.12
+   },
+   {
+    "hora": "09:46",
+    "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": -0.04
    },
    {
     "hora": "09:49",
@@ -376,6 +393,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+   "publicado": "2026-12-18T09:46-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar abre próximo da estabilidade com fiscal e cenário externo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-proximo-da-estabilidade-com-fiscal-e-cenario-externo.shtml",
@@ -421,7 +450,7 @@
    "em": "2026-12-18T12:55:56+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T10:10-03:00",
+ "atualizado_em": "2026-12-18T10:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -463,6 +492,18 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-proximo-da-estabilidade-com-fiscal-e-cenario-externo.shtml",
    "publicado": "2026-12-18T09:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+   "publicado": "2026-12-18T09:46-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -534,18 +575,6 @@
    "publicado": "2026-12-18T08:33-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BC do Japão eleva taxa de juros a 1,5%, maior nível em 31 anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/bc-do-japao-eleva-taxa-de-juros-a-15-maior-nivel-em-31-anos.shtml",
-   "publicado": "2026-12-18T07:42-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
