@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T10:08-03:00",
+  "atualizado_em": "2026-12-18T10:38-03:00",
+  "ibov": {
+   "anterior": 165026.19,
+   "pontos": [
+    [
+     "10:00",
+     164677.0
+    ],
+    [
+     "10:05",
+     164599.0
+    ],
+    [
+     "10:10",
+     164470.0
+    ],
+    [
+     "10:15",
+     164253.0
+    ],
+    [
+     "10:20",
+     164006.0
+    ],
+    [
+     "10:23",
+     164006.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6664,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.6763
+     5.6753
     ],
     [
-     "10:08",
-     5.6723
+     "10:10",
+     5.6781
+    ],
+    [
+     "10:15",
+     5.674
+    ],
+    [
+     "10:20",
+     5.6817
+    ],
+    [
+     "10:25",
+     5.6842
+    ],
+    [
+     "10:30",
+     5.6847
+    ],
+    [
+     "10:35",
+     5.6818
+    ],
+    [
+     "10:39",
+     5.6819
     ]
    ]
   },
@@ -78,6 +131,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -91,6 +145,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.02
    },
    {
@@ -104,6 +159,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.06
    },
    {
@@ -116,6 +172,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.0
    },
    {
@@ -128,7 +185,22 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.02
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "09:46",
+    "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.12
    },
    {
     "hora": "09:49",
@@ -141,7 +213,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": -0.12
    },
    {
     "hora": "10:00",
@@ -153,6 +226,20 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.08
+   },
+   {
+    "hora": "10:15",
+    "titulo": "Ibovespa cai com Orçamento de 2027 em foco; 5 coisas para saber antes de investir hoje (18)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdkMxS0JyTkFUeHVPdC1aeUo0eTZJek5tYWk2MjhFZGF2dUFBbFRlRHZpaHlrZWE3ZFhVZnBEWS11MERnano4WWJuVWJGNlFpTTI1dG1QS2hhVFktWkZpY25MNllCeEpETXN2Y1lsSQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -376,6 +463,18 @@
    "tickers": []
   },
   {
+   "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+   "publicado": "2026-12-18T09:46-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar abre próximo da estabilidade com fiscal e cenário externo",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-proximo-da-estabilidade-com-fiscal-e-cenario-externo.shtml",
@@ -395,6 +494,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com Orçamento de 2027 em foco; 5 coisas para saber antes de investir hoje (18)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdkMxS0JyTkFUeHVPdC1aeUo0eTZJek5tYWk2MjhFZGF2dUFBbFRlRHZpaHlrZWE3ZFhVZnBEWS11MERnano4WWJuVWJGNlFpTTI1dG1QS2hhVFktWkZpY25MNllCeEpETXN2Y1lsSQ?oc=5",
+   "publicado": "2026-12-18T10:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   }
@@ -421,7 +531,7 @@
    "em": "2026-12-18T12:55:56+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T10:08-03:00",
+ "atualizado_em": "2026-12-18T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -435,6 +545,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai com Orçamento de 2027 em foco; 5 coisas para saber antes de investir hoje (18)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdkMxS0JyTkFUeHVPdC1aeUo0eTZJek5tYWk2MjhFZGF2dUFBbFRlRHZpaHlrZWE3ZFhVZnBEWS11MERnano4WWJuVWJGNlFpTTI1dG1QS2hhVFktWkZpY25MNllCeEpETXN2Y1lsSQ?oc=5",
+   "publicado": "2026-12-18T10:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Descubra como buscar renda semanal em dólar sem precisar sair do Brasil",
    "fonte": "Money Times",
@@ -463,6 +584,18 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-proximo-da-estabilidade-com-fiscal-e-cenario-externo.shtml",
    "publicado": "2026-12-18T09:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
+   "publicado": "2026-12-18T09:46-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -528,23 +661,13 @@
    "tickers": []
   },
   {
-   "titulo": "BC da Alemanha prevê forte alta da inflação no país",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNFJ0RFQ5cDd3bks3Z04xZDZrckxzUThENmJwdXBuM0R0aUxqNFNZRzJrbDJXUjlQcm1yN2dIaDZzNlE5aHVEeDU0MmlqZXZEZVBkZEpEZGl6MV83N0J2V3hPbUk3MjJGNHBpaXI1ZXozTE1VOTAtblV3R2E4dk1LcjdZQWZBRlU2YllmOTFvcG1UVG9ldlNFaUttTEdidVhuOWJCR0dOTnJCTGFKVlhv?oc=5",
-   "publicado": "2026-12-18T08:33-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "BC do Japão eleva taxa de juros a 1,5%, maior nível em 31 anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/bc-do-japao-eleva-taxa-de-juros-a-15-maior-nivel-em-31-anos.shtml",
-   "publicado": "2026-12-18T07:42-03:00",
+   "titulo": "Tempo real: Ibovespa cai com fiscal e tom negativo de NY; dólar ronda estabilidade",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQY2FINDEtZVA5bUVtYkFfUEUxT0FadW1MZDRFdEwySkFKMXlqOHl4QS13b1N2UTQtTXRodG5vNlpsUEFSRERQa2NsQ3hUekt0NzZGNGVvclFTWDNpYlFyaFpNMDFPSjdkeG9ZQUEyb1ZwUQ?oc=5",
+   "publicado": "2026-12-18T08:54-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
