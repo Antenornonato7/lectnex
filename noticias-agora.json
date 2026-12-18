@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T13:01-03:00",
+  "atualizado_em": "2026-12-18T13:03-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -139,11 +139,11 @@
     ],
     [
      "12:45",
-     164472.0
+     164449.0
     ],
     [
-     "12:46",
-     164464.0
+     "12:48",
+     164484.0
     ]
    ]
   },
@@ -344,11 +344,11 @@
     ],
     [
      "13:00",
-     5.6736
+     5.6738
     ],
     [
-     "13:01",
-     5.6717
+     "13:03",
+     5.6736
     ]
    ]
   },
@@ -1024,14 +1024,17 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T13:01-03:00",
+ "atualizado_em": "2026-12-18T13:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Exame",
+  "Folha",
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1047,6 +1050,18 @@
    "tickers": []
   },
   {
+   "titulo": "Cautela com fiscal no Brasil e também no exterior: o que faz Ibovespa registrar queda",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNzZIYVJxd3ZnRlpuRWZPdU1KOVQ5UUFhMDQ0QTV4MDRnUHpiMk0xSDRzQS0wZnZDaEg3UVpDRklzMXVCZE1xMk0zMjVZRnkzUjhsaUFMc0M1a056UjN0ejlWT0VXejJzeTJ3OEJoTHVnMzNNZVNlSmdhX0F2VXo3Z1VYekV5R1lUeEtEUy1JV3Q5ajYtbXFXNUNoMkU0cGNnODJmWTY0bXNpdWFNVEs4RjNoT1k2dWhkaFpadnhBSnPSAcYBQVVfeXFMTmQwdk16dmtQTzlCVThsUmluaS05M1EyUTd1bi1WZ1JDMFgtSHFQZXZXZEZXOG9NR3dsNHNua0ViQlhPSmJRTGZwRXVjdm9BY2hZVjlzTzJmWVR5TmYwcmNTU21ob2RHZHJxZkpCeEhSN2dNaFFldldCYjUzbUhPcnd4aEg3QmZMV0RMWXBGSlRCQjhSZmx1TWZzYldDQ1J3U25BWENXaXRRelpiZURVMVV0MS1STElsWkhMenJrWTRQb3ExVnZ3?oc=5",
+   "publicado": "2026-12-18T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
@@ -1055,6 +1070,29 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bitcoin hoje: dólar perde força, criptomoedas disparam, mas ameaça dos juros continua no radar",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMjhwVE02M1NGNTZVNVlOeFhpVmdicjhZa0N0SkhDVkFCNnEzZkM1U3J5eEZvQy1FbVp1djBHOGN1SGJlakF0Q19leElTNHNXWHo3WDVHUTVuRVpzLU1oMXRCaWp4MmNQV3MxTzlOeFZNQUdMWjV4Sm1raDVwdlJUQ0FIR09MMnBMMVFpWlZ6U2RCX1JHeFVXdmdVQVpqcmxQajhQTXJxVDJHQW9QQlUzR1BUTVpMQQ?oc=5",
+   "publicado": "2026-12-18T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa perde força com blue chips e cautela no Brasil e no exterior; dólar fica de lado",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CSVBYT2JsaV9HdmR2RHdacXo3WUd3VkZhMWhiZktyajQ4cmwtVWlMd1JkLWJkZkpqM212SDEwMEstbnZET19EVVozRVh1Yl9wNGcyTml3ZTczcHBSbEVzcUFGTVpfNl9wWXdv?oc=5",
+   "publicado": "2026-12-18T11:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
