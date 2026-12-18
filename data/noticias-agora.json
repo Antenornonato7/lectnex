@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T15:08-03:00",
+  "atualizado_em": "2026-12-18T15:38-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -239,11 +239,35 @@
     ],
     [
      "14:50",
-     164859.0
+     164908.0
     ],
     [
-     "14:54",
-     164901.0
+     "14:55",
+     164887.0
+    ],
+    [
+     "15:00",
+     164887.0
+    ],
+    [
+     "15:05",
+     164806.0
+    ],
+    [
+     "15:10",
+     164760.0
+    ],
+    [
+     "15:15",
+     164646.0
+    ],
+    [
+     "15:20",
+     164705.0
+    ],
+    [
+     "15:23",
+     164704.0
     ]
    ]
   },
@@ -544,11 +568,35 @@
     ],
     [
      "15:05",
-     5.6552
+     5.6558
     ],
     [
-     "15:09",
-     5.6558
+     "15:10",
+     5.6582
+    ],
+    [
+     "15:15",
+     5.6597
+    ],
+    [
+     "15:20",
+     5.6602
+    ],
+    [
+     "15:25",
+     5.662
+    ],
+    [
+     "15:30",
+     5.662
+    ],
+    [
+     "15:35",
+     5.6633
+    ],
+    [
+     "15:38",
+     5.6622
     ]
    ]
   },
@@ -934,6 +982,33 @@
     "dolar30": -0.18
    },
    {
+    "hora": "14:28",
+    "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWllMM0hJRVc1Qm1VazdOMHg5aVpFVDhDN1NCaXF0eXIwdXVPd1F0U3lqSG1KUmRkRGRsNlZvOGFFZWdjSEtzVUpYdmRoeEl1T1lkaExTQWF5alBxS1NhdWVCcUozeGltOWR4bHE0WFlMa012M1lGUEJxdURDMDJraUZmbUNXOTN5SlQ3RnhGelJUc3lXYjZLbW5zVEhscTBkOEE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.01,
+    "dolar30": -0.05
+   },
+   {
+    "hora": "14:41",
+    "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcFFkMWhmMzMyaFgwQTFLRWdSZTNVUGJjcEw0RGFEUmc0UHBhV3VOM3d1WFhVbHJ2V0pqXzktc2VBUDUtUDlvVWg2UE1WMnFmMTF2YWZhSlo4dFVDV3ROTEFNdlQxWDQweWVxZHdtck15R0gwNzJHa1M1QlRKejJIMVM5V1ZiOXUxc1RKb3YzeEZSR0Z6UnNLa2RnUTJXRG4wY3RpbGhMNFV3ZWJfUlQyN2o0ODBaZnVrUG9BZUwxWU1tYjZGYlpIcm9KNHRXd3RWWThaUC16Q0NodUNjbV83OV9fTzU4WGNETzdqMQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.07,
+    "dolar30": 0.01
+   },
+   {
     "hora": "14:50",
     "titulo": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
     "fonte": "CNBC",
@@ -943,8 +1018,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.16,
+    "dolar30": 0.07
    }
   ]
  },
@@ -1434,6 +1509,29 @@
    "tickers": []
   },
   {
+   "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWllMM0hJRVc1Qm1VazdOMHg5aVpFVDhDN1NCaXF0eXIwdXVPd1F0U3lqSG1KUmRkRGRsNlZvOGFFZWdjSEtzVUpYdmRoeEl1T1lkaExTQWF5alBxS1NhdWVCcUozeGltOWR4bHE0WFlMa012M1lGUEJxdURDMDJraUZmbUNXOTN5SlQ3RnhGelJUc3lXYjZLbW5zVEhscTBkOEE?oc=5",
+   "publicado": "2026-12-18T14:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcFFkMWhmMzMyaFgwQTFLRWdSZTNVUGJjcEw0RGFEUmc0UHBhV3VOM3d1WFhVbHJ2V0pqXzktc2VBUDUtUDlvVWg2UE1WMnFmMTF2YWZhSlo4dFVDV3ROTEFNdlQxWDQweWVxZHdtck15R0gwNzJHa1M1QlRKejJIMVM5V1ZiOXUxc1RKb3YzeEZSR0Z6UnNLa2RnUTJXRG4wY3RpbGhMNFV3ZWJfUlQyN2o0ODBaZnVrUG9BZUwxWU1tYjZGYlpIcm9KNHRXd3RWWThaUC16Q0NodUNjbV83OV9fTzU4WGNETzdqMQ?oc=5",
+   "publicado": "2026-12-18T14:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
@@ -1472,7 +1570,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T15:08-03:00",
+ "atualizado_em": "2026-12-18T15:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1481,7 +1579,6 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
   "Money Times",
   "Valor"
  ],
@@ -1494,6 +1591,29 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcFFkMWhmMzMyaFgwQTFLRWdSZTNVUGJjcEw0RGFEUmc0UHBhV3VOM3d1WFhVbHJ2V0pqXzktc2VBUDUtUDlvVWg2UE1WMnFmMTF2YWZhSlo4dFVDV3ROTEFNdlQxWDQweWVxZHdtck15R0gwNzJHa1M1QlRKejJIMVM5V1ZiOXUxc1RKb3YzeEZSR0Z6UnNLa2RnUTJXRG4wY3RpbGhMNFV3ZWJfUlQyN2o0ODBaZnVrUG9BZUwxWU1tYjZGYlpIcm9KNHRXd3RWWThaUC16Q0NodUNjbV83OV9fTzU4WGNETzdqMQ?oc=5",
+   "publicado": "2026-12-18T14:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Copom cita em ata desaceleração da economia, mas destaca pressão da inflação para justificar juros",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWllMM0hJRVc1Qm1VazdOMHg5aVpFVDhDN1NCaXF0eXIwdXVPd1F0U3lqSG1KUmRkRGRsNlZvOGFFZWdjSEtzVUpYdmRoeEl1T1lkaExTQWF5alBxS1NhdWVCcUozeGltOWR4bHE0WFlMa012M1lGUEJxdURDMDJraUZmbUNXOTN5SlQ3RnhGelJUc3lXYjZLbW5zVEhscTBkOEE?oc=5",
+   "publicado": "2026-12-18T14:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1577,17 +1697,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bolsa brasileira perde R$ 33,5 bi em capital estrangeiro desde as eleições; o que esperar de 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUmVMZjdWV0lDRzM0RFREZnUyQV9ZOFRBdVVzMlVOcmFSR2hlV3BqRnZ5MDNyaXFGVHE4T3laYXpiaV9HZzFpenpWNDNuazE1QlVZbFdhVUJ1YkJGbENPdm5YZkVtcV9lVW1FcWRxaUE5YWNGZFp4RlhmdWNHYjhERG5weHpyNElOeG9mbmR2OVU4MkQtWVFpTWhMUGNjZkRuUXFCVEF0T082bE1vRlB4elBhWWdCTHQ2QWVxVU9FUkx2a0MyODJMSHhVMFlxU192UmpLMDFIbDdUUGhsOVprTkoyZHJaTmR30gHuAUFVX3lxTE4zZ1J4djZwbWgwOV9vb3hSN0dEcVJ1aFJxTXNtb28tYl9lZ3c4VUFBdE5rbmVrVUJQc016Qjh4Tzk5VG1FdkVyZWt0UktHWHhkUmF1NUVhYWJvZXBzc1pxbERaVFN1ZFdvOTZkaGh4UFptbldudmwyYWdnYXZsU3cyR0JjODhqcjZzZ3VxaG5WNlkyU2dQTV9RTWxCblVGRlZ0ZTFOdlE2SkN1UjJ6TEZTbVBPV0JuZEdXQ2czTG94a1EzVEJNd2tFaWg4SEdua1ZET0prTXUwVEJNcVU4ZzNLRG5ISFczZ0l4WEwyZkE?oc=5",
-   "publicado": "2026-12-18T13:12-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
