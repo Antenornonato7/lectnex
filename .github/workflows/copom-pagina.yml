@@ -1,0 +1,38 @@
+# Página do Copom (copom.html): próxima reunião, Selic em vigor (BCB), calendário oficial, Focus por reunião e reação.
+name: Página do Copom
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copom-pagina
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar copom.html
+        run: python3 scripts/copom_pagina.py | tee "$RUNNER_TEMP/gerado.txt"
+      - name: Publicar
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "bot@lectnex.com.br"
+          git add copom.html
+          git diff --cached --quiet && exit 0
+          git commit -m "copom: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
+          ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]
+      - name: Avisar buscadores (IndexNow e Google)
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: |
+          grep -q '^PAGINAS=copom.html' "$RUNNER_TEMP/gerado.txt" || { echo "Sem mudança."; exit 0; }
+          pip install -q google-auth requests || true
+          sleep 60
+          PAGINAS="copom.html" python3 coletor/avisar_buscadores.py
