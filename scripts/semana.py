@@ -67,7 +67,7 @@ def head(titulo, desc, url, extra_ld, img=None):
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="stylesheet" href="assets/icons/phosphor.css?v={v}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261218a">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261218b">
 </head>
 <body data-page="semana" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/semana.py. Não edite à mão. -->

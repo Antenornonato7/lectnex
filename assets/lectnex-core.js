@@ -221,7 +221,10 @@
         let fase = !util ? 'sem' : min < f.open ? 'pre' : min < f.close ? 'aberto' : 'pos';
         const reabre = fase === 'pre' ? hoje : LX.nextBusinessDay(addDays(hoje, 1));
         const hh = m => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
-        return { fase, motivo: !util ? (fds ? 'fim de semana' : nome || 'feriado') : null, reabre, minAgora: min, abreFut: hh(f.open), abreAcoes: hh(a.open), fechaFut: hh(f.close), fechaAcoes: hh(a.close),
+        // cedo: dia de pregão antes da pré-abertura dos futuros (8h55). Nessa janela a B3 está FECHADA em todo o site
+        // (barra do topo, faixa e bloco do próximo evento), e só vira "Pré-abertura" a partir das 8h55.
+        const cedo = fase === 'pre' && min < f.pre;
+        return { fase, cedo, motivo: !util ? (fds ? 'fim de semana' : nome || 'feriado') : null, reabre, minAgora: min, abreFut: hh(f.open), abreAcoes: hh(a.open), fechaFut: hh(f.close), fechaAcoes: hh(a.close),
             faltaMin: fase === 'pre' ? f.open - min : null };
     };
     /* Status de um evento da agenda (o mesmo no topo da home, na agenda curta e no calendário completo).

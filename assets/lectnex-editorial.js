@@ -20,18 +20,31 @@
     /* ---------- classificação temática ---------- */
     const GLOBAL = /\b(EUA|Estados Unidos|Fed|Powell|Trump|China|Europa|BCE|Japão|BoJ|BoE|Wall Street|Nasdaq|S&P|Dow|Treasur|petróleo|brent|ouro|OPEP|Rússia|Ucrânia|Oriente Médio)\b/i;
     const INGLES = /\b(the|of|and|to|in|as|for|with)\b/i;
+    const FONTES_EN = /^(CNBC|Reuters|Bloomberg|Financial Times|FT|WSJ|Wall Street Journal|MarketWatch|AP|Associated Press)$/i;
+    const emIngles = n => FONTES_EN.test((n.fonte || '').trim()) || (INGLES.test(n.titulo || '') && !/[ãõçéáíóúâêô]/i.test(n.titulo || ''));
+    // selo de idioma: a matéria original é em inglês (o título fica como na fonte, sem tradução automática)
+    const seloEN = n => n.en ? '<span class="lx-ed-idioma" title="Matéria original em inglês">EN</span> ' : '';
+    const T_JUROS = /\b(DIs?|juros|Selic|Copom|curva|infla[cç][aã]o|IPCA|IGP|Focus|Gal[ií]polo|Banco Central|fiscal|Or[cç]amento|LDO|arcabou[cç]o|d[ií]vida p[uú]blica|Tesouro)\b/i;
+    const T_DOLAR = /\b(d[oó]lar|c[aâ]mbio|real|PTAX|moeda)\b/i;
+    const T_BOLSA = /\b(Ibovespa|bolsa|B3|a[cç][oõ]es)\b/i;
     function tema(n) {
         const a = n.ativos || [];
         if (n.tickers && n.tickers.length) return { k: 'empresas', rot: 'Empresas' };
-        if (GLOBAL.test(n.titulo) || INGLES.test(n.titulo) && !/[ãõçé]/i.test(n.titulo)) return { k: 'global', rot: 'Mercados globais' };
+        if (/\bIbovespa\b/i.test(n.titulo) && !emIngles(n)) return { k: 'bolsa', rot: 'Bolsa brasileira' };
+        if (GLOBAL.test(n.titulo) || emIngles(n)) return { k: 'global', rot: 'Mercados globais' };
+        // v3.1: o assunto do título decide antes da lista de ativos (notícia de DI marcada também com WDO é de juros)
+        if (T_JUROS.test(n.titulo)) return { k: 'juros', rot: 'Juros & Macro' };
+        if (T_DOLAR.test(n.titulo)) return { k: 'dolar', rot: 'Dólar & Câmbio' };
+        if (T_BOLSA.test(n.titulo)) return { k: 'bolsa', rot: 'Bolsa brasileira' };
         if (a.includes('DI') && !a.includes('WIN')) return { k: 'juros', rot: 'Juros & Macro' };
         if (a.includes('WDO')) return { k: 'dolar', rot: 'Dólar & Câmbio' };
         if (a.includes('WIN')) return { k: 'bolsa', rot: 'Bolsa brasileira' };
         return { k: 'juros', rot: 'Juros & Macro' };
     }
     // reação medida pelo robô de notícias (30 min após a publicação, barras de 5 min do Yahoo)
+    // série preferencial pela categoria (v3.1): Dólar & Câmbio → USD/BRL, Bolsa → Ibovespa; nas demais, o ativo ligado à notícia
     function reacao(n) {
-        const a = n.ativos || [], prefDolar = a.includes('WDO') && !a.includes('WIN');
+        const a = n.ativos || [], k = tema(n).k, prefDolar = k === 'dolar' || (k !== 'bolsa' && a.includes('WDO') && !a.includes('WIN'));
         const ib = typeof n.ibov30 === 'number' ? n.ibov30 : null, us = typeof n.dolar30 === 'number' ? n.dolar30 : null;
         if (prefDolar && us != null) return { ativo: 'USD/BRL', nome: 'Dólar comercial', v: us, serie: 'dolar' };
         if (ib != null) return { ativo: 'IBOV', nome: 'Ibovespa', v: ib, serie: 'ibov' };
@@ -58,7 +71,7 @@
         (m.marcadores || []).forEach(x => add(x, data && x.hora ? `${data}T${x.hora}:00-03:00` : null));
         (d.noticias || []).forEach(x => add(x, x.publicado));
         (d.hoje || []).forEach(x => add(x, x.publicado));
-        const lista = [...porT.values()].filter(n => n.quando).map(n => Object.assign(n, { t: new Date(n.quando).getTime(), tema: tema(n), reac: reacao(n) }))
+        const lista = [...porT.values()].filter(n => n.quando).map(n => Object.assign(n, { t: new Date(n.quando).getTime(), tema: tema(n), reac: reacao(n), en: emIngles(n) }))
             .sort((a, b) => b.t - a.t);
         return { lista: dedup(lista), data };
     }
@@ -66,13 +79,19 @@
     // assuntos que mexem no pregão de WIN, WDO e DI pesam mais; matérias de comportamento ou de marca pesam menos
     const MACRO = /\b(Ibovespa|bolsa|d[oó]lar|c[aâ]mbio|juros|DI|Copom|Selic|infla[cç][aã]o|IPCA|IGP|PIB|Focus|Galípolo|Banco Central|BC|Fed|Powell|payroll|Treasur|fiscal|arcabouço|LDO|Or[cç]amento|Haddad|Durigan|d[ií]vida|tarifa|petr[oó]leo)\b/i;
     const LEVE = /(divers[ai]|ranking|promo[cç]|Datafolha|lista d|curiosidade|celebridade|novela|futebol|carreira|LinkedIn)/i;
+    // pesos da curadoria v3.1: 30% relevância para WIN/WDO/DI · 25% importância · 20% atualidade · 15% fonte (português primeiro)
+    // · 10% diversidade (aplicada na escolha das secundárias). Matéria leve perde ponto; o movimento observado só desempata.
+    const FONTES_PT = /^(Valor|InfoMoney|Estadão|Folha|Agência Brasil|CNN Brasil|Money Times|Exame|O Globo|G1|Broadcast)$/i;
     function nota(n, agora) {
-        const h = (agora - n.t) / 36e5;
-        const imp = n.impacto === 'alto' ? 3 : n.impacto === 'medio' ? 1.5 : 0.5;
+        const h = Math.max(0, (agora - n.t) / 36e5);
         const liga = Math.min(2, (n.ativos || []).filter(a => /WIN|WDO|DI/.test(a)).length);
+        const rel = Math.min(1, liga * 0.3 + (MACRO.test(n.titulo) ? 0.4 : 0));
         const mov = n.reac ? Math.min(1, Math.abs(n.reac.v) / 0.4) : 0;
-        const tema = (MACRO.test(n.titulo) ? 1.6 : 0) - (LEVE.test(n.titulo) ? 3 : 0) - (n.tema.k === 'empresas' && !MACRO.test(n.titulo) ? 0.8 : 0);
-        return imp + liga * 0.8 + mov * 1.2 + tema + (n.reac ? 1 : 0) - Math.max(0, h) * 0.18;
+        const imp = Math.min(1, (n.impacto === 'alto' ? 0.85 : n.impacto === 'medio' ? 0.55 : 0.25) + mov * 0.15);
+        const atual = Math.exp(-h / 8);
+        const fonte = n.en ? 0.2 : FONTES_PT.test((n.fonte || '').trim()) ? 1 : 0.7;
+        const ajuste = (LEVE.test(n.titulo) ? -0.5 : 0) - (n.tema.k === 'empresas' && !MACRO.test(n.titulo) ? 0.1 : 0);
+        return 0.30 * rel + 0.25 * imp + 0.20 * atual + 0.15 * fonte + ajuste;
     }
 
     /* ---------- gráfico da manchete: série de 5 min do ativo medido, com a marca da publicação ---------- */
@@ -83,17 +102,25 @@
         const tp = t2m(hmDe(n.quando).replace('h', ':')), pts = s.pontos.filter(p => p && isFinite(p[1])).map(p => [t2m(p[0]), p[1]])
             .filter(p => p[0] >= tp - 45 && p[0] <= tp + 75);
         if (pts.length < 6 || !pts.some(p => p[0] <= tp) || !pts.some(p => p[0] >= tp + 30)) return '';
-        const W = 560, H = 170, L = 8, R = 8, T = 14, B = 22, x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+        // desenha na largura real do bloco (1 unidade = 1 px): textos de 11–12 px de verdade; altura 190 (165 no celular)
+        const larg = ($('ed-lead') && $('ed-lead').clientWidth) || 560, cel = window.innerWidth < 768;
+        const W = Math.max(280, Math.round(larg - 24)), H = cel ? 165 : 190, L = 4, R = 4, T = 20, B = 24, x0 = pts[0][0], x1 = pts[pts.length - 1][0];
         const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.12 || hi * 0.0005;
         const X = m => L + (m - x0) / Math.max(1, x1 - x0) * (W - L - R), Y = v => T + (hi + pad - v) / (hi - lo + 2 * pad) * (H - T - B);
         const linha = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
         const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
-        return `<figure class="lx-ed-graf"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.nome)} de ${hm(x0)} a ${hm(x1)}, com a marca da publicação às ${hm(tp)}">
-            <rect x="${X(tp).toFixed(1)}" y="${T}" width="${(X(tp + 30) - X(tp)).toFixed(1)}" height="${H - T - B}" class="lx-ed-graf-janela"/>
-            <path d="${linha}" class="lx-ed-graf-linha" fill="none" vector-effect="non-scaling-stroke"/>
-            <line x1="${X(tp).toFixed(1)}" x2="${X(tp).toFixed(1)}" y1="${T - 6}" y2="${H - B}" class="lx-ed-graf-marca"/>
-            <text x="${(X(tp) + 4).toFixed(1)}" y="${T - 2}" class="lx-ed-graf-txt">notícia ${hm(tp)}</text>
-            <text x="${L}" y="${H - 6}" class="lx-ed-graf-eixo">${hm(x0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="lx-ed-graf-eixo">${hm(x1)}</text></svg>
+        // ponto da série no momento da publicação (último ponto até a publicação)
+        const pp = pts.filter(p => p[0] <= tp).pop(), xp = X(tp), perto = (xp - L < 48) || (W - R - xp < 48);
+        const anc = xp > W - 90 ? 'end' : 'start', dx = anc === 'end' ? -6 : 6;
+        return `<figure class="lx-ed-graf"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(r.nome)} de ${hm(x0)} a ${hm(x1)}, com a marca da publicação às ${hm(tp)}">
+            <rect x="${xp.toFixed(1)}" y="${T}" width="${(X(tp + 30) - xp).toFixed(1)}" height="${H - T - B}" class="lx-ed-graf-janela"/>
+            <line x1="${xp.toFixed(1)}" x2="${xp.toFixed(1)}" y1="${T - 4}" y2="${H - B}" class="lx-ed-graf-marca"/>
+            <path d="${linha}" class="lx-ed-graf-linha" fill="none"/>
+            ${pp ? `<circle cx="${X(pp[0]).toFixed(1)}" cy="${Y(pp[1]).toFixed(1)}" r="4" class="lx-ed-graf-pt"/>` : ''}
+            <text x="${(xp + dx).toFixed(1)}" y="${T - 8}" text-anchor="${anc}" class="lx-ed-graf-txt">notícia</text>
+            <text x="${L}" y="${H - 6}" class="lx-ed-graf-eixo">${hm(x0)}</text>
+            ${perto ? '' : `<text x="${xp.toFixed(1)}" y="${H - 6}" text-anchor="middle" class="lx-ed-graf-eixo lx-ed-graf-eixo-pub">${hm(tp)}</text>`}
+            <text x="${W - R}" y="${H - 6}" text-anchor="end" class="lx-ed-graf-eixo">${hm(x1)}</text></svg>
             <figcaption>${esc(r.nome)} · barras de 5 min (Yahoo Finance, atraso de ~15 min) · faixa = 30 min após a publicação</figcaption></figure>`;
     }
 
@@ -117,29 +144,45 @@
         const fx = ST.destaque && ST.destaque.fixada;
         if (fx && fx.titulo && fx.url && (!fx.ate || new Date(fx.ate).getTime() > agora)) lead = Object.assign({ fixada: true, t: fx.quando ? new Date(fx.quando).getTime() : agora, quando: fx.quando, ativos: fx.ativos || [] }, fx, { tema: tema(fx), reac: null });
         const ord = base.slice().sort((a, b) => nota(b, agora) - nota(a, agora));
-        if (!lead) lead = ord[0];
-        const sec = []; for (const n of ord) { if (n === lead || n.titulo === lead.titulo) continue; if (sec.length < 2 && n.tema.k !== lead.tema.k && !sec.some(s => s.tema.k === n.tema.k) || sec.length < 2 && ord.indexOf(n) > 8) sec.push(n); if (sec.length === 2) break; }
-        const g = grafico(lead);
+        if (!lead) lead = ord.find(n => !n.en) || ord[0];
+        // secundárias: até 3, cada uma de uma categoria diferente da manchete e entre si (+10% de diversidade);
+        // a terceira só entra se for forte (nota ≥ 60% da manchete), para não encher a capa
+        const g = grafico(lead), temGraf = !!g;
+        const sec = [], usados = new Set([lead.tema.k]);
+        const resto = ord.filter(n => n !== lead && n.titulo !== lead.titulo && !LEVE.test(n.titulo));
+        while (sec.length < 3) {
+            const cand = resto.filter(n => !sec.includes(n)).map(n => ({ n, v: nota(n, agora) + (usados.has(n.tema.k) ? 0 : 0.10) - (n.en ? 0.05 : 0) }))
+                .filter(c => !usados.has(c.n.tema.k)).sort((a, b) => b.v - a.v)[0];
+            if (!cand) break;
+            // terceira secundária só quando há espaço (manchete com gráfico) e conteúdo forte
+            if (sec.length === 2 && (!temGraf || cand.v < nota(lead, agora) * 0.6)) break;
+            sec.push(cand.n); usados.add(cand.n.tema.k);
+        }
+        if (sec.length < 2) resto.filter(n => !sec.includes(n)).slice(0, 2 - sec.length).forEach(n => sec.push(n));
         $('ed-lead').innerHTML = `<span class="lx-ed-cat">${lead.fixada ? 'Destaque do editor · ' : 'Destaque · '}${esc(lead.tema.rot)}</span>
-            <h2 class="lx-ed-manchete"><a href="${esc(lead.url)}" target="_blank" rel="noopener nofollow">${esc(lead.titulo)}</a></h2>
+            <h2 class="lx-ed-manchete">${seloEN(lead)}<a href="${esc(lead.url)}" target="_blank" rel="noopener nofollow">${esc(lead.titulo)}</a></h2>
             <p class="lx-ed-meta"><time datetime="${esc(lead.quando || '')}">${hmDe(lead.quando)}${diaDe(lead.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(lead.quando)) : ''}</time> · ${fonteLink(lead)}${(lead.ativos || []).length ? ' · ' + lead.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}</p>
             <div class="lx-ed-reacbox">${reacaoTxt(lead, true)}${lead.reac ? '<p>Movimento observado depois da notícia; pode refletir outros acontecimentos do mercado.</p>' : ''}</div>${g}`;
+        $('ed-sec').className = 'lx-ed-sec lx-ed-sec-' + sec.length;
         $('ed-sec').innerHTML = sec.map(n => `<article class="lx-ed-secn"><span class="lx-ed-cat">${esc(n.tema.rot)}</span>
-            <h3 class="lx-ed-titulo"><a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
+            <h3 class="lx-ed-titulo">${seloEN(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
             <p class="lx-ed-meta">${hmDe(n.quando)} · ${fonteLink(n)}</p>${reacaoTxt(n, false) ? `<p class="lx-ed-meta">${reacaoTxt(n, false)}</p>` : ''}</article>`).join('')
             + '<a href="hoje.html" class="lx-ed-mais">Mais notícias →</a>';
+        ST.capa = new Set([lead, ...sec].map(n => n.titulo));
         return [lead, ...sec];
     }
 
     /* ---------- Pregão Hoje ---------- */
     function linha() {
-        const { lista, data } = noticias(), f = ST.filtro;
+        const { lista, data } = noticias(), f = ST.filtro, capaT = ST.capa || new Set();
         const doDia = lista.filter(n => diaDe(n.quando) === (data || hojeISO()) || Date.now() - n.t < 18 * 36e5);
-        const ver = doDia.filter(n => !LEVE.test(n.titulo) && (f === 'todos' || (n.ativos || []).includes(f))).slice(0, 6);
+        const elegiveis = doDia.filter(n => !LEVE.test(n.titulo) && (f === 'todos' || (n.ativos || []).includes(f)));
+        const semCapa = elegiveis.filter(n => !capaT.has(n.titulo));
+        const ver = (semCapa.length >= 4 ? semCapa : elegiveis).slice(0, 6);
         const pregaoDia = data && data !== hojeISO() ? `Pregão de ${LX.weekday(LX.parseISO(data))} ${LX.brShort(LX.parseISO(data))} · ` : '';
         $('ph-sub').textContent = `${pregaoDia}notícias que costumam mexer em WIN, WDO e DI · horário de Brasília`;
         $('ph-lista').innerHTML = ver.length ? ver.map(n => `<li><time datetime="${esc(n.quando)}">${hmDe(n.quando).replace('h', ':')}</time><div>
-            <a href="${esc(n.url)}" target="_blank" rel="noopener nofollow" class="lx-ed-tl-tit">${esc(n.titulo)}</a>
+            <a href="${esc(n.url)}" target="_blank" rel="noopener nofollow" class="lx-ed-tl-tit">${seloEN(n)}${esc(n.titulo)}</a>
             <p class="lx-ed-meta">${esc(n.fonte || '')}${(n.ativos || []).length ? ' · ' + n.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}${n.reac ? ' · ' + reacaoTxt(n, false) : ''}</p></div></li>`).join('')
             : `<li class="lx-ed-vazio">Nenhuma notícia ${f === 'todos' ? '' : 'ligada a ' + f + ' '}nas últimas horas.</li>`;
         // avisa quando chegam notícias novas, sem empurrar o que a pessoa está lendo
@@ -170,8 +213,8 @@
     // estado da B3 (mesma regra da faixa do Painel do pregão), no alto do bloco "Próximo evento"
     function b3() {
         const e = LX.estadoMercado(), dm = d => `${LX.weekday(d)} ${LX.brShort(d)}`;
-        const T = { aberto: ['Aberta', `futuros até ${e.fechaFut}`], pre: ['Pré-abertura', `abre às ${e.abreFut}`], pos: ['Encerrada', `reabre ${dm(e.reabre)}, ${e.abreFut}`], sem: ['Fechada hoje', `${e.motivo ? e.motivo + ' · ' : ''}reabre ${dm(e.reabre)}, ${e.abreFut}`] }[e.fase] || ['—', ''];
-        return `<p id="ed-b3" class="lx-ed-b3 lx-ed-b3-${e.fase}"><span class="lx-ed-b3-pt" aria-hidden="true"></span>B3 <strong>${T[0]}</strong> · ${esc(T[1])}</p>`;
+        const T = { aberto: ['Aberta', `futuros até ${e.fechaFut}`], pre: e.cedo ? ['Fechada', `abre hoje às ${e.abreFut}`] : ['Pré-abertura', `abre às ${e.abreFut}`], pos: ['Encerrada', `reabre ${dm(e.reabre)}, ${e.abreFut}`], sem: ['Fechada hoje', `${e.motivo ? e.motivo + ' · ' : ''}reabre ${dm(e.reabre)}, ${e.abreFut}`] }[e.fase] || ['—', ''];
+        return `<p id="ed-b3" class="lx-ed-b3 lx-ed-b3-${e.cedo ? 'cedo' : e.fase}"><span class="lx-ed-b3-pt" aria-hidden="true"></span>B3 <strong>${T[0]}</strong> · ${esc(T[1])}</p>`;
     }
     function proximo() {
         const evs = ((ST.cal && ST.cal.eventos) || []).map(e => ({ e, t: quando(e) })).filter(x => x.t && x.t > Date.now() && (x.e.importancia || 1) >= 2 && !((x.e.importancia || 1) >= 3 && x.t - Date.now() <= 90 * 6e4)).sort((a, b) => a.t - b.t);  // o que já está no Plantão não se repete aqui
@@ -206,13 +249,15 @@
 
     /* ---------- blocos por tema ---------- */
     function temas(usadas) {
-        const { lista } = noticias(), fora = new Set(usadas.map(n => n.titulo));
+        const { lista } = noticias(), fora = new Set(usadas.map(n => n.titulo)), agora = Date.now();
         const T = [['juros', 'Juros & Macro'], ['dolar', 'Dólar & Câmbio'], ['bolsa', 'Bolsa brasileira'], ['global', 'Mercados globais'], ['empresas', 'Empresas']];
         $('ed-temas').innerHTML = T.map(([k, rot]) => {
-            const ns = lista.filter(n => n.tema.k === k && !LEVE.test(n.titulo) && !fora.has(n.titulo) && Date.now() - n.t < 36 * 36e5).slice(0, 3);
+            const ns = lista.filter(n => n.tema.k === k && !LEVE.test(n.titulo) && !fora.has(n.titulo) && agora - n.t < 36 * 36e5)
+                .sort((a, b) => (a.en - b.en) || nota(b, agora) - nota(a, agora)).slice(0, 3);
             if (!ns.length) return '';
+            ns.forEach(n => fora.add(n.titulo));
             return `<section class="lx-ed-tema" aria-label="${rot}"><h2 class="lx-ed-h2">${rot}</h2><div class="lx-ed-tema-grade">${ns.map(n => `<article>
-                <h3 class="lx-ed-titulo lx-ed-titulo-p"><a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
+                <h3 class="lx-ed-titulo lx-ed-titulo-p">${seloEN(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
                 <p class="lx-ed-meta">${hmDe(n.quando)}${diaDe(n.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(n.quando)) : ''} · ${fonteLink(n)}</p></article>`).join('')}</div></section>`;
         }).join('');
     }
@@ -224,8 +269,12 @@
         const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
         el.innerHTML = `<div class="lx-ed-tl-head"><h2 id="ed-assista-t" class="lx-ed-h2">Assista · Lex e Tio Beto</h2><a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" class="lx-ed-mais">Todos os episódios →</a></div>
             <p class="lx-ed-meta">Série de educação financeira do Lectnex, um episódio por vez.</p>
-            <div class="lx-ed-videos">${eps.map(v => `<figure class="lx-ed-video"><video controls preload="none" playsinline ${v.capa ? `poster="${esc(v.capa)}"` : ''} src="${esc(v.video)}" aria-label="${esc(v.titulo)}"></video>
+            <div class="lx-ed-videos">${eps.map(v => `<figure class="lx-ed-video"><div class="lx-ed-video-tela"><video preload="none" playsinline ${v.capa ? `poster="${esc(v.capa)}"` : ''} src="${esc(v.video)}" aria-label="${esc(v.titulo)}"></video>
+                <button type="button" class="lx-ed-play" aria-label="Assistir: ${esc(v.titulo)}"><i class="ph-fill ph-play"></i></button></div>
                 <figcaption><strong>${esc(v.titulo)}</strong><span class="lx-ed-meta">${LX.weekday(LX.parseISO(v.data))} ${LX.brShort(LX.parseISO(v.data))}${v.duracao_s ? ' · ' + dur(v.duracao_s) : ''}</span></figcaption></figure>`).join('')}</div>`;
+        el.querySelectorAll('.lx-ed-play').forEach(b => b.addEventListener('click', () => {
+            const v = b.previousElementSibling; b.remove(); v.controls = true; v.play().catch(() => { });
+        }));
         el.hidden = false;
     }
 

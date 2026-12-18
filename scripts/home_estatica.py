@@ -50,6 +50,14 @@ def main():
             f'<li class="min-w-0 text-sm leading-snug text-slate-700 dark:text-slate-300 pl-3 border-l-2 border-lect-teal/60">'
             f'{forte(t)}<span class="line-clamp-3">{e(x)}</span></li>' for t, x in pts))
         s = re.sub(r'(<a id="ms-analise" href=")[^"]*(")', rf'\g<1>leitura/{lt["data"]}.html\g<2>', s)
+        # manchete estática da capa editorial (v3.1): a Leitura do Dia, com data e link para a edição arquivada.
+        # Ao abrir a página, o JavaScript troca pela manchete ao vivo do noticiário; sem JavaScript, fica esta.
+        tit = lt.get('titulo') or lt['resumo'][0]
+        sub = (lt.get('resumo') or [''])[0] if lt.get('titulo') else ''
+        s = troca(s, 'ed-lead', f'<span class="lx-ed-cat">Leitura do Dia · {d}/{m}/{a}</span>'
+                  f'<h2 class="lx-ed-manchete"><a href="leitura/{e(lt["data"])}.html">{e(tit)}</a></h2>'
+                  + (f'<p class="lx-ed-meta">{e(sub)}</p>' if sub else '')
+                  + '<p class="lx-ed-meta">Análise do Lectnex · <a href="leitura/" class="lx-ed-fonte">todas as edições</a></p>')
     # último pregão arquivado
     dias = sorted(glob.glob(os.path.join(R, 'data/dias/????-??-??.json')))
     itens = []
