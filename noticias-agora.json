@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T11:10-03:00",
+  "atualizado_em": "2026-12-18T11:13-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -51,11 +51,11 @@
     ],
     [
      "10:55",
-     164099.0
+     164154.0
     ],
     [
-     "10:56",
-     164051.0
+     "10:58",
+     164129.0
     ]
    ]
   },
@@ -168,11 +168,11 @@
     ],
     [
      "11:10",
-     5.6835
+     5.6785
     ],
     [
-     "11:11",
-     5.6837
+     "11:13",
+     5.6825
     ]
    ]
   },
@@ -335,6 +335,21 @@
     ],
     "tickers": [
      "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:10",
+    "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/fundo-do-btg-arremata-650-km-de-estradas-na-bahia.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BPAC11"
     ],
     "ibov30": null,
     "dolar30": null
@@ -639,6 +654,19 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/fundo-do-btg-arremata-650-km-de-estradas-na-bahia.shtml",
+   "publicado": "2026-12-18T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   }
  ],
  "enviadas": [
@@ -663,7 +691,7 @@
    "em": "2026-12-18T12:55:56+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T11:10-03:00",
+ "atualizado_em": "2026-12-18T11:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -677,6 +705,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/fundo-do-btg-arremata-650-km-de-estradas-na-bahia.shtml",
+   "publicado": "2026-12-18T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
+  },
   {
    "titulo": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
    "fonte": "CNBC",
