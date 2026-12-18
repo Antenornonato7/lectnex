@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T17:48-03:00",
+  "atualizado_em": "2026-12-18T17:51-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165001.0
+     164995.0
     ]
    ]
   },
@@ -772,11 +772,15 @@
     ],
     [
      "17:45",
-     5.6697
+     5.6719
     ],
     [
-     "17:48",
-     5.6709
+     "17:50",
+     5.6712
+    ],
+    [
+     "17:51",
+     5.6714
     ]
    ]
   },
@@ -1265,7 +1269,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.02,
+    "ibov30": 0.01,
     "dolar30": -0.02
    },
    {
@@ -1280,7 +1284,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.12
    },
    {
     "hora": "17:39",
@@ -1928,7 +1932,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T17:48-03:00",
+ "atualizado_em": "2026-12-18T17:51-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2032,17 +2036,6 @@
    "impacto": "alto",
    "ativos": [
     "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
-   "publicado": "2026-12-18T14:50-03:00",
-   "impacto": "medio",
-   "ativos": [
     "WDO"
    ],
    "tickers": []
