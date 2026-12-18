@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T16:38-03:00",
+  "atualizado_em": "2026-12-18T17:38-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -311,11 +311,39 @@
     ],
     [
      "16:20",
-     164875.0
+     164853.0
     ],
     [
-     "16:23",
-     164876.0
+     "16:25",
+     164911.0
+    ],
+    [
+     "16:30",
+     164975.0
+    ],
+    [
+     "16:35",
+     165025.0
+    ],
+    [
+     "16:40",
+     165183.0
+    ],
+    [
+     "16:45",
+     165179.0
+    ],
+    [
+     "16:50",
+     165134.0
+    ],
+    [
+     "16:55",
+     165112.0
+    ],
+    [
+     "17:00",
+     165045.0
     ]
    ]
   },
@@ -688,11 +716,59 @@
     ],
     [
      "16:35",
-     5.66
+     5.6594
     ],
     [
-     "16:38",
-     5.6597
+     "16:40",
+     5.656
+    ],
+    [
+     "16:45",
+     5.6589
+    ],
+    [
+     "16:50",
+     5.6582
+    ],
+    [
+     "16:55",
+     5.6565
+    ],
+    [
+     "17:00",
+     5.6585
+    ],
+    [
+     "17:05",
+     5.6634
+    ],
+    [
+     "17:10",
+     5.6624
+    ],
+    [
+     "17:15",
+     5.662
+    ],
+    [
+     "17:20",
+     5.6642
+    ],
+    [
+     "17:25",
+     5.6659
+    ],
+    [
+     "17:30",
+     5.6652
+    ],
+    [
+     "17:35",
+     5.6662
+    ],
+    [
+     "17:38",
+     5.6665
     ]
    ]
   },
@@ -1154,7 +1230,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.07,
+    "ibov30": 0.09,
     "dolar30": 0.07
    },
    {
@@ -1168,7 +1244,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.07,
     "dolar30": 0.04
    },
    {
@@ -1179,6 +1255,20 @@
     "impacto": "alto",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.04,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:24",
+    "titulo": "Dólar à vista cai 1,6% na semana com ajustes de fim de ano e ajuda do petróleo",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYUJ1R0hZN3JEMmc4cDZRdTAtMEVaZjdoaDdSVzFMQXNtUnNlakJrRmNjNTF6M1U1NGlSZkVkbHNsWHZadjBkUkN6U3VPR1dhaUI3QWVBWW51Y0IwVTlMOXVWLVpoNmpaTmNEX2NKYXpUdEs0eFM3N2liRVV4cVhqOC1PTmk3QkJIUXYyZGc4NkQxNHZCZHdJZFIzY3Q5dXdteklRa1pXRS1aYWxOS3BLWmptLWcyY3BuWjBUS1I4ZVRUeGF0NEVST04xYm5ER2pQTkRsLXg5LUrSAecBQVVfeXFMUG80Z0VuWUdickYtLVkwZHBOcnQ1TDJmM3BpbERCV3g5S1c0SlEwdGZyVC1aak5GMDZZdl9qT2xDUzI3akZOb0VHSUdPS0lCZERRLS1QNUVXSmJQXzBZSml5V0xKbEVXM3dtMVVmSXpBQTJrNF9veHA3aURsUFpQN2RDSHVnejdwampxdExvamlubXR4N2NfQTZocFExSk9zbk9jcmNxS25NYkViYWJ3eGktaWp2ZVVCcmx4aTVsREJENTJpY0Y4TWJlUWFHNjBVaWZrWVpxcERBTGd0ZVphSURlQzVXN1dR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1761,6 +1851,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista cai 1,6% na semana com ajustes de fim de ano e ajuda do petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYUJ1R0hZN3JEMmc4cDZRdTAtMEVaZjdoaDdSVzFMQXNtUnNlakJrRmNjNTF6M1U1NGlSZkVkbHNsWHZadjBkUkN6U3VPR1dhaUI3QWVBWW51Y0IwVTlMOXVWLVpoNmpaTmNEX2NKYXpUdEs0eFM3N2liRVV4cVhqOC1PTmk3QkJIUXYyZGc4NkQxNHZCZHdJZFIzY3Q5dXdteklRa1pXRS1aYWxOS3BLWmptLWcyY3BuWjBUS1I4ZVRUeGF0NEVST04xYm5ER2pQTkRsLXg5LUrSAecBQVVfeXFMUG80Z0VuWUdickYtLVkwZHBOcnQ1TDJmM3BpbERCV3g5S1c0SlEwdGZyVC1aak5GMDZZdl9qT2xDUzI3akZOb0VHSUdPS0lCZERRLS1QNUVXSmJQXzBZSml5V0xKbEVXM3dtMVVmSXpBQTJrNF9veHA3aURsUFpQN2RDSHVnejdwampxdExvamlubXR4N2NfQTZocFExSk9zbk9jcmNxS25NYkViYWJ3eGktaWp2ZVVCcmx4aTVsREJENTJpY0Y4TWJlUWFHNjBVaWZrWVpxcERBTGd0ZVphSURlQzVXN1dR?oc=5",
+   "publicado": "2026-12-18T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1790,18 +1892,66 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T16:38-03:00",
+ "atualizado_em": "2026-12-18T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
-  "Exame",
-  "Folha"
+  "Folha",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar à vista cai 1,6% na semana com ajustes de fim de ano e ajuda do petróleo",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYUJ1R0hZN3JEMmc4cDZRdTAtMEVaZjdoaDdSVzFMQXNtUnNlakJrRmNjNTF6M1U1NGlSZkVkbHNsWHZadjBkUkN6U3VPR1dhaUI3QWVBWW51Y0IwVTlMOXVWLVpoNmpaTmNEX2NKYXpUdEs0eFM3N2liRVV4cVhqOC1PTmk3QkJIUXYyZGc4NkQxNHZCZHdJZFIzY3Q5dXdteklRa1pXRS1aYWxOS3BLWmptLWcyY3BuWjBUS1I4ZVRUeGF0NEVST04xYm5ER2pQTkRsLXg5LUrSAecBQVVfeXFMUG80Z0VuWUdickYtLVkwZHBOcnQ1TDJmM3BpbERCV3g5S1c0SlEwdGZyVC1aak5GMDZZdl9qT2xDUzI3akZOb0VHSUdPS0lCZERRLS1QNUVXSmJQXzBZSml5V0xKbEVXM3dtMVVmSXpBQTJrNF9veHA3aURsUFpQN2RDSHVnejdwampxdExvamlubXR4N2NfQTZocFExSk9zbk9jcmNxS25NYkViYWJ3eGktaWp2ZVVCcmx4aTVsREJENTJpY0Y4TWJlUWFHNjBVaWZrWVpxcERBTGd0ZVphSURlQzVXN1dR?oc=5",
+   "publicado": "2026-12-18T17:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+   "publicado": "2026-12-18T17:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+   "publicado": "2026-12-18T16:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publicado": "2026-12-18T16:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
    "fonte": "CNBC",
@@ -1826,30 +1976,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dívida em yuan e G20: o que a desdolarização não explica",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNLS1VLUpRQUhIQmVrLXU1OGxJbXdPa0JZRGdkVGFySFY1VFdqdTFXdTlXWGstb3pXUk1wWktTLWpnam44WWV6eGdvY0RMNVhkd2xNdlhzZkVnWkNUelB5OUswcncxY0UyNFJlRE9LUGlZMW5OOUxYY3Y3TEZSVFdlOHBWLXlSSlBDTmpvc3RybWdZRUVSdGd6cEdabV9VbHRwVEVOOXg4QVV2aFVw0gGyAUFVX3lxTE9fMjRSRm5PRnc3b21XYkVmSG1SZWo5dUE0cDhQLS1DYndFWENpTWstUlFsbFBvUlo5ZmFVVERqVVpSb1ZENi01TG5McmVsaFNSZ190T28wSHZraDZLSW1JVDItS0tUQzY0OGtyS01LaDA2cmtOWHg0ajhiQlRaWkYtZkVyUUlPbTI2cW5JSi1NX1o4ZEszMHpQYkp1T3JRNGNNcWljVUwtelpDOVhjVDhJdEE?oc=5",
-   "publicado": "2026-12-18T15:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai com revisão do PIB e Orçamento de 2027 no radar; dólar sobe",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMmQ5X3F6YlpwaFYzMkJDUWppNmFuaWRaQS01R2g0aWIxWU5qVW5seWU0NzFuSHZZX2RBUkxpWGx3Mkotemlna0JlOUhGTDI5Nm96bmJ1OGwyb0xfa2w0ZnNMQVFJNlZETTJpNEJXdlFzUkxNOWRRd3RaRkNBb1d2YXNYRDdSaWNoZ0lNajdFZ0JJMUVxendKeFNNY0JjNmtGOWhoR25R?oc=5",
-   "publicado": "2026-12-18T15:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
@@ -1866,89 +1992,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
    "publicado": "2026-12-18T14:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Santander vê Ibovespa a 190 mil pontos e elege renda fixa como a estrela da carteira para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcFFkMWhmMzMyaFgwQTFLRWdSZTNVUGJjcEw0RGFEUmc0UHBhV3VOM3d1WFhVbHJ2V0pqXzktc2VBUDUtUDlvVWg2UE1WMnFmMTF2YWZhSlo4dFVDV3ROTEFNdlQxWDQweWVxZHdtck15R0gwNzJHa1M1QlRKejJIMVM5V1ZiOXUxc1RKb3YzeEZSR0Z6UnNLa2RnUTJXRG4wY3RpbGhMNFV3ZWJfUlQyN2o0ODBaZnVrUG9BZUwxWU1tYjZGYlpIcm9KNHRXd3RWWThaUC16Q0NodUNjbV83OV9fTzU4WGNETzdqMQ?oc=5",
-   "publicado": "2026-12-18T14:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Conta de luz sobe quase o dobro da inflação em 2026 apesar de alívios temporários",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/conta-de-luz-sobe-quase-o-dobro-da-inflacao-em-2026-apesar-de-alivios-temporarios.shtml",
-   "publicado": "2026-12-18T14:12-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
-   "publicado": "2026-12-18T14:11-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Embraer e Saab renovam acordo para a produção de 16 caças Gripen no Brasil",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/negocios/embraer-saab-acordo-producao-cacas-gripen-brasil/",
-   "publicado": "2026-12-18T13:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "EMBR3"
-   ]
-  },
-  {
-   "titulo": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
-   "publicado": "2026-12-18T13:57-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Petrobras: óleo de cozinha vai virar diesel coprocessado e combustível de aviação, diz Magda",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/negocios/petrobras-oleo-de-cozinha-vai-virar-diesel-coprocessado-e-combustivel-de-aviacao-diz-magda/",
-   "publicado": "2026-12-18T13:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Binance busca atrair investidor institucional no Brasil após obter licença de câmbio",
-   "fonte": "Bloomberg Línea",
-   "url": "https://www.bloomberglinea.com.br/crypto/binance-busca-atrair-investidor-institucional-no-brasil-apos-obter-licenca-de-cambio/",
-   "publicado": "2026-12-18T13:45-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
