@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T18:11-03:00",
+  "atualizado_em": "2026-12-18T18:13-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -792,6 +792,10 @@
     ],
     [
      "18:10",
+     5.6777
+    ],
+    [
+     "18:12",
      5.6782
     ]
    ]
@@ -1324,7 +1328,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.11
+    "dolar30": 0.1
    },
    {
     "hora": "17:54",
@@ -1992,7 +1996,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T18:11-03:00",
+ "atualizado_em": "2026-12-18T18:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2000,6 +2004,7 @@
   "CNBC",
   "Estadão",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
@@ -2107,18 +2112,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
-   "publicado": "2026-12-18T15:15-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   }
