@@ -136,9 +136,9 @@ def main():
             h = historico(ev.get('tipo'), s['direcao'])
             if h and not s.get('reacao'):
                 texto += f'. Antes, quando veio {h}'
-            enviar('surpresa', f'⚡ {ev["evento"]}: {seta} do consenso', texto, site + '#pregao', 'surpresa-' + tg.chave(ev))
+            enviar('surpresa', f'⚡ {ev["evento"]}: {seta} do consenso', texto, site + '#ed-plantao', 'surpresa-' + tg.chave(ev))
         elif ev.get('resultado') and forte(ev) and not s and ev.get('consenso') and tg.chave(ev) not in ja_res:
-            enviar('surpresa', f'📊 {ev["evento"]}: saiu {ev["resultado"]}', f'Em linha com o consenso ({ev["consenso"]}).', site + '#pregao', 'resultado-' + tg.chave(ev))
+            enviar('surpresa', f'📊 {ev["evento"]}: saiu {ev["resultado"]}', f'Em linha com o consenso ({ev["consenso"]}).', site + '#ed-plantao', 'resultado-' + tg.chave(ev))
         t = hora_evento(ev)
         if forte(ev) and t and not ev.get('resultado'):
             quando = t - dt.timedelta(minutes=5)
@@ -147,7 +147,7 @@ def main():
                 h = historico(ev.get('tipo'))
                 partes = [f'{ev.get("hora")} de Brasília'] + ([imp] if imp else []) + ([f'cons. {ev["consenso"]}'] if ev.get('consenso') else [])
                 texto = ' · '.join(partes) + (f'. Antes, quando veio {h}' if h else '')
-                enviar('agenda', f'⏱ {tg_bandeira(ev)}{ev["evento"]} em 5 min', texto[:240], site + '#pregao', f'agenda5-{tg.chave(ev)}', quando=quando)
+                enviar('agenda', f'⏱ {tg_bandeira(ev)}{ev["evento"]} em 5 min', texto[:240], site + '#ed-plantao', f'agenda5-{tg.chave(ev)}', quando=quando)
 
 
 if __name__ == '__main__':

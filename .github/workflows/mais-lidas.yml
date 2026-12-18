@@ -1,0 +1,42 @@
+# Mais lidas da semana (home do site): data/mais-lidas.json a partir do Google Analytics.
+# Horário: 6h55 de Brasília, todo dia, definido em coletor/relogio.py (workflow "Relógio").
+name: Mais lidas
+
+on:
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: 'Só mostrar o resultado no log, sem gravar'
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mais-lidas
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: pip install -q google-auth==2.38.0 requests==2.32.3
+      - name: Ler o Analytics
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID || vars.GA_PROPERTY_ID }}
+          TESTE: ${{ inputs.teste == 'true' && '1' || '0' }}
+        run: python3 coletor/mais_lidas.py
+      - name: Publicar se mudou
+        if: inputs.teste != 'true'
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          if [ -f data/mais-lidas.json ]; then git add data/mais-lidas.json; fi
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "mais lidas: $(date -u +%Y-%m-%d)" && (git push || (git pull --rebase && git push)); fi

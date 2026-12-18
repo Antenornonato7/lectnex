@@ -15,7 +15,11 @@
     const corV = v => v > 0 ? 'lx-ed-pos' : v < 0 ? 'lx-ed-neg' : '';
     const hmDe = iso => { try { return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: TZ }).replace(':', 'h'); } catch (_) { return ''; } };
     const diaDe = iso => { try { return new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }); } catch (_) { return ''; } };
-    const ST = { noticias: null, notas: null, destaque: null, cal: null, videos: null, filtro: 'todos', vistos: null };
+    const ST = { noticias: null, notas: null, frases: [], destaque: null, cal: null, videos: null, abertura: null, lidas: null, filtro: 'todos', vistos: null };
+    // Notas escritas no PRO (tabela pública site_notas: o site só enxerga o que está publicado). Chave "publishable", feita para o navegador.
+    const SB = { url: 'https://eydeezhmozolbjlwbrvv.supabase.co', key: 'sb_publishable_Rjxg3ol_PH_7riCEr4DgVQ_pe7fog56' };
+    const botaoPush = txt => `<button type="button" data-lx-push class="hidden lx-ed-push"><i class="ph-bold ph-bell-ringing" aria-hidden="true"></i>${txt}</button>`;
+    const ligarPush = () => { try { LX.pushButtons && LX.pushButtons(); } catch (_) { } };
 
     /* ---------- classificação temática ---------- */
     const GLOBAL = /\b(EUA|Estados Unidos|Fed|Powell|Trump|China|Europa|BCE|Japão|BoJ|BoE|Wall Street|Nasdaq|S&P|Dow|Treasur|petróleo|brent|ouro|OPEP|Rússia|Ucrânia|Oriente Médio)\b/i;
@@ -78,7 +82,7 @@
     // relevância para quem opera WIN, WDO e DI: impacto, mercados ligados, atualidade e (só como desempate) o movimento observado
     // assuntos que mexem no pregão de WIN, WDO e DI pesam mais; matérias de comportamento ou de marca pesam menos
     const MACRO = /\b(Ibovespa|bolsa|d[oó]lar|c[aâ]mbio|juros|DI|Copom|Selic|infla[cç][aã]o|IPCA|IGP|PIB|Focus|Galípolo|Banco Central|BC|Fed|Powell|payroll|Treasur|fiscal|arcabouço|LDO|Or[cç]amento|Haddad|Durigan|d[ií]vida|tarifa|petr[oó]leo)\b/i;
-    const LEVE = /(divers[ai]|ranking|promo[cç]|Datafolha|lista d|curiosidade|celebridade|novela|futebol|carreira|LinkedIn)/i;
+    const LEVE = /(divers[ai]|ranking|promo[cç]|Datafolha|lista d|curiosidade|celebridade|novela|futebol|carreira|LinkedIn|recomenda|o que comprar|onde investir|carteira recomendada|a[cç][oõ]es para (comprar|investir)|melhores a[cç][oõ]es)/i;  // matéria de "o que comprar" não vira manchete (o Lectnex não recomenda compra ou venda)
     // pesos da curadoria v3.1: 30% relevância para WIN/WDO/DI · 25% importância · 20% atualidade · 15% fonte (português primeiro)
     // · 10% diversidade (aplicada na escolha das secundárias). Matéria leve perde ponto; o movimento observado só desempata.
     const FONTES_PT = /^(Valor|InfoMoney|Estadão|Folha|Agência Brasil|CNN Brasil|Money Times|Exame|O Globo|G1|Broadcast)$/i;
@@ -224,14 +228,15 @@
 
     /* ---------- Nota do Antenor (só texto dele) ---------- */
     function notaAntenor() {
-        const n = ST.notas && (ST.notas.notas || [])[0], el = $('ed-nota');
+        const todas = (ST.notas && ST.notas.notas) || [], n = todas[0], el = $('ed-nota');
         if (!n || !n.texto) { el.hidden = true; return; }
         const dia = LX.parseISO(n.data);
         el.innerHTML = `<div class="lx-ed-nota-av" aria-hidden="true">${n.foto ? `<img src="${esc(n.foto)}" alt="" width="56" height="56">` : 'AN'}</div><div>
             <h2 id="ed-nota-t" class="lx-ed-nota-tit">Nota do Antenor</h2>
             <p class="lx-ed-meta">Antenor Nonato · fundador do Lectnex · <span class="lx-ed-op">Opinião</span></p>
             <blockquote class="lx-ed-nota-txt">${esc(n.texto)}</blockquote>
-            <p class="lx-ed-meta"><time datetime="${esc(n.data)}">${LX.weekday(dia)} ${LX.brShort(dia)}${n.hora ? ', ' + esc(n.hora) : ''}</time>${n.data !== hojeISO() ? ' · nota mais recente' : ''}</p></div>`;
+            <p class="lx-ed-meta"><time datetime="${esc(n.data)}">${LX.weekday(dia)} ${LX.brShort(dia)}${n.hora ? ', ' + esc(n.hora) : ''}</time>${n.data !== hojeISO() ? ' · nota mais recente' : ''}</p>
+            ${todas.length > 1 ? `<details class="lx-ed-nota-hist"><summary>Notas anteriores (${Math.min(todas.length - 1, 5)})</summary>${todas.slice(1, 6).map(x => { const d = LX.parseISO(x.data); return `<p><span class="lx-ed-meta">${LX.weekday(d)} ${LX.brShort(d)}</span> ${esc(x.texto)}</p>`; }).join('')}</details>` : ''}</div>`;
         el.hidden = false;
     }
 
@@ -251,8 +256,8 @@
         el.innerHTML = b3() + `<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2>
             <p class="lx-ed-prox-ev">${LX.calFlag && LX.calFlag[x.e.pais] || ''} ${esc(x.e.evento)}</p>
             <p class="lx-ed-meta">${dia}, ${esc(x.e.hora)} (Brasília) · consenso: ${x.e.consenso ? esc(x.e.consenso) : 'não disponível'}${x.e.anterior ? ' · anterior: ' + esc(x.e.anterior) : ''}</p>
-            <a href="semana/" class="lx-ed-mais">Ver agenda da semana →</a>`;
-        void d;
+            <a href="semana/" class="lx-ed-mais">Ver agenda da semana →</a>${(x.e.importancia || 1) >= 3 ? botaoPush('Avisar 5 min antes') : ''}`;
+        void d; ligarPush();
     }
 
     /* ---------- Plantão: dado forte de hoje (antes, aguardando, publicado) ---------- */
@@ -270,7 +275,43 @@
             <div class="lx-ed-pl-corpo"><h2 class="lx-ed-pl-tit">${LX.calFlag && LX.calFlag[e.pais] || ''} ${esc(e.evento)}</h2>
             <div class="lx-ed-pl-vals">${saiu ? v('Resultado', esc(e.resultado)) : agora < t ? v('Tempo para a divulgação', `<span data-pl-cont data-pl-alvo="${t}">${cont}</span>`) : v('Horário programado', esc(e.hora) + ' · aguardando a fonte oficial')}
             ${v('Consenso', e.consenso ? esc(e.consenso) : 'Não disponível')}${v('Anterior', e.anterior ? esc(e.anterior) : 'Não disponível')}</div></div>
-            <p class="lx-ed-meta">Horário oficial: ${esc(e.hora)}, Brasília${e.nota ? ' · ' + esc(e.nota) : ''}</p>`;
+            <p class="lx-ed-meta">Horário oficial: ${esc(e.hora)}, Brasília${e.nota ? ' · ' + esc(e.nota) : ''}</p>${saiu ? '' : botaoPush('Avisar no celular 5 min antes dos próximos dados')}`;
+        el.hidden = false; ligarPush();
+    }
+
+    /* ---------- Abertura em 1 minuto: dias de pregão, das 7h30 às 10h30 (o robô atualiza o exterior às 8h40) ---------- */
+    function abertura() {
+        const el = $('ed-abertura'); if (!el) return;
+        const forcar = /[?&]abertura=1\b/.test(location.search), e = LX.estadoMercado(), hoje = hojeISO(), min = e.minAgora;
+        if (!forcar && !(LX.isBusinessDay(LX.todayBRT()) && min >= 450 && min < 630)) { el.hidden = true; el.innerHTML = ''; return; }
+        const A = ST.abertura && ST.abertura.data === hoje ? ST.abertura : (forcar ? ST.abertura : null);
+        const ex = (A && A.exterior || []).filter(x => x && x.var != null);
+        const evs = ((ST.cal && ST.cal.eventos) || []).filter(x => x.data === hoje && (x.importancia || 1) >= 2)
+            .map(x => ({ x, t: quando(x) || 0 })).sort((a, b) => a.t - b.t).slice(0, 4);
+        const w = LX.upcomingWIN(1)[0], dd = LX.upcomingWDO(2), d = dd[0].du <= 1 ? dd[1] : dd[0];
+        const rol = [];
+        if (dd[0].du <= 5) rol.push(`${dd[0].du <= 1 ? 'hoje é o último pregão do ' + dd[0].code : `faltam ${dd[0].du} pregões para o vencimento do ${dd[0].code}`}`);
+        if (w.du <= 5) rol.push(`faltam ${w.du} pregões para o vencimento do ${w.code}`);
+        const frase = (ST.frases || []).find(f => f.data === hoje);
+        const dia = LX.todayBRT(), hora = A && A.gerado_em ? hmDe(A.gerado_em) : null;
+        el.innerHTML = `<div class="lx-ed-ab-cab"><h2 id="ed-ab-t" class="lx-ed-ab-selo">Abertura em 1 minuto</h2><span class="lx-ed-meta">${LX.weekday(dia)} ${LX.brShort(dia)}${hora ? ` · exterior às ${hora}` : ''} · ${e.fase === 'aberto' ? 'B3 aberta' : `B3 abre às ${e.abreFut}`}</span></div>
+            <div class="lx-ed-ab-grade">
+            ${ex.length ? `<div><h3 class="lx-ed-h3">De madrugada</h3><ul class="lx-ed-ab-lista lx-ed-ab-ext">${ex.map(x => `<li><span>${esc(x.nome)}</span> <strong class="${corV(x.var)}">${pct(x.var)}</strong></li>`).join('')}</ul></div>` : ''}
+            <div><h3 class="lx-ed-h3">Dados de hoje</h3>${evs.length ? `<ul class="lx-ed-ab-lista">${evs.map(({ x }) => `<li class="lx-ed-ab-ev"><span class="lx-ed-ab-h">${esc(x.hora || '')}</span><span>${LX.calFlag && LX.calFlag[x.pais] || ''} ${esc(x.evento)}${(x.importancia || 1) >= 3 ? ' <span class="lx-ed-tag">forte</span>' : ''}${x.consenso ? `<span class="lx-ed-meta lx-ed-ab-cons">consenso ${esc(x.consenso)}</span>` : ''}</span></li>`).join('')}</ul>` : '<p class="lx-ed-meta">Nenhum dado relevante na agenda de hoje.</p>'}</div>
+            <div><h3 class="lx-ed-h3">Contratos</h3><p class="lx-ed-ab-ct"><strong>${w.code}</strong> · <strong>${d.code}</strong></p>${rol.length ? `<p class="lx-ed-meta">${esc(rol.join(' · '))}</p>` : '<p class="lx-ed-meta">Sem vencimento nos próximos dias.</p>'}</div>
+            </div>
+            ${frase ? `<p class="lx-ed-ab-frase"><strong>Antenor:</strong> “${esc(frase.texto)}”</p>` : ''}
+            <div class="lx-ed-ab-pe"><span class="lx-ed-meta">Educacional, sem recomendação de compra ou venda.${ex.length ? ' Exterior: Yahoo Finance, atraso de ~15 min.' : ''}</span>${evs.some(({ x }) => (x.importancia || 1) >= 3) ? botaoPush('Avisar 5 min antes dos dados fortes') : ''}</div>`;
+        el.hidden = false; ligarPush();
+    }
+
+    /* ---------- Mais lidas da semana (Google Analytics, gerado por coletor/mais_lidas.py) ---------- */
+    function maisLidas() {
+        const el = $('ed-lidas'), L = (ST.lidas && ST.lidas.itens) || []; if (!el) return;
+        if (L.length < 3) { el.hidden = true; return; }
+        el.innerHTML = `<div class="lx-ed-tl-head"><h2 id="ed-lidas-t" class="lx-ed-h2">Mais lidas da semana</h2></div>
+            <ol class="lx-ed-lidas-lista">${L.slice(0, 5).map((x, i) => `<li><span class="lx-ed-lidas-n" aria-hidden="true">${i + 1}</span><div>
+                <a href="${esc(x.url)}" class="lx-ed-titulo lx-ed-titulo-p">${esc(x.titulo)}</a>${x.secao ? `<p class="lx-ed-meta">${esc(x.secao)}</p>` : ''}</div></li>`).join('')}</ol>`;
         el.hidden = false;
     }
 
@@ -308,12 +349,22 @@
     /* ---------- carregar e atualizar ---------- */
     const pegar = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
     const pegarNoticias = () => { const t = Math.floor(Date.now() / 6e4); return pegar(AOVIVO + '?t=' + t).then(n => n || pegar('data/noticias-agora.json?t=' + t)); };
-    function tudo() { let usadas = []; try { usadas = capa(); } catch (err) { console.error(err); } try { fechamento(); } catch (err) { console.error(err); } try { linha(); } catch (err) { console.error(err); } notaAntenor(); proximo(); plantao(); temas(usadas); assista(); }
-    Promise.all([pegarNoticias().then(n => ST.noticias = n), pegar('data/notas.json').then(n => ST.notas = n), pegar('data/destaque.json').then(n => ST.destaque = n),
+    function tudo() { try { abertura(); } catch (err) { console.error(err); } try { maisLidas(); } catch (err) { console.error(err); } let usadas = []; try { usadas = capa(); } catch (err) { console.error(err); } try { fechamento(); } catch (err) { console.error(err); } try { linha(); } catch (err) { console.error(err); } notaAntenor(); proximo(); plantao(); temas(usadas); assista(); }
+    // notas: primeiro as do PRO (Supabase); sem rede ou sem nota publicada, a de data/notas.json
+    const pegarNotas = () => fetch(`${SB.url}/rest/v1/site_notas?select=tipo,data,hora,texto&publicada=is.true&order=data.desc,criado_em.desc&limit=20`, { headers: { apikey: SB.key }, cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null).catch(() => null).then(rows => {
+            const L = Array.isArray(rows) ? rows : [];
+            ST.frases = L.filter(x => x.tipo === 'abertura');
+            const notas = L.filter(x => x.tipo === 'nota');
+            return notas.length ? { notas } : pegar('data/notas.json');
+        }).then(n => ST.notas = n);
+    Promise.all([pegarNoticias().then(n => ST.noticias = n), pegarNotas(), pegar('data/destaque.json').then(n => ST.destaque = n),
+                 pegar('data/abertura.json').then(a => ST.abertura = a), pegar('data/mais-lidas.json').then(l => ST.lidas = l),
                  LX.dados('calendario').then(c => ST.cal = c), pegar('data/videos.json').then(v => ST.videos = v)]).finally(tudo);
     setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
     // contagem regressiva: só o número muda a cada segundo; o bloco todo é refeito a cada 30 s (entra, muda de estado ou sai)
     setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (!s) plantao(); }, 1000);
-    setInterval(() => { plantao(); proximo(); }, 30000);
+    setInterval(() => { plantao(); proximo(); abertura(); }, 30000);
+    setInterval(() => pegarNotas().then(() => { notaAntenor(); abertura(); }), 5 * 6e4);
     setInterval(() => LX.dados('calendario', true).then(c => { if (c) { ST.cal = c; proximo(); plantao(); } }), 5 * 6e4);
 })();
