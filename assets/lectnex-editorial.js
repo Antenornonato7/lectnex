@@ -162,7 +162,7 @@
         $('ed-lead').innerHTML = `<span class="lx-ed-cat">${lead.fixada ? 'Destaque do editor · ' : 'Destaque · '}${esc(lead.tema.rot)}</span>
             <h2 class="lx-ed-manchete">${seloEN(lead)}<a href="${esc(lead.url)}" target="_blank" rel="noopener nofollow">${esc(lead.titulo)}</a></h2>
             <p class="lx-ed-meta"><time datetime="${esc(lead.quando || '')}">${hmDe(lead.quando)}${diaDe(lead.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(lead.quando)) : ''}</time> · ${fonteLink(lead)}${(lead.ativos || []).length ? ' · ' + lead.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}</p>
-            <div class="lx-ed-reacbox">${reacaoTxt(lead, true)}${lead.reac ? '<p>Movimento observado depois da notícia; pode refletir outros acontecimentos do mercado.</p>' : ''}</div>${g}`;
+            <div class="lx-ed-reacbox">${reacaoTxt(lead, true)}${lead.reac ? '<p>Movimento observado depois da notícia; pode refletir outros acontecimentos do mercado.</p>' : ''}</div>${g || '<div id="ed-fech" hidden></div>'}`;
         $('ed-sec').className = 'lx-ed-sec lx-ed-sec-' + sec.length;
         $('ed-sec').innerHTML = sec.map(n => `<article class="lx-ed-secn"><span class="lx-ed-cat">${esc(n.tema.rot)}</span>
             <h3 class="lx-ed-titulo">${seloEN(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
@@ -170,6 +170,33 @@
             + '<a href="hoje.html" class="lx-ed-mais">Mais notícias →</a>';
         ST.capa = new Set([lead, ...sec].map(n => n.titulo));
         return [lead, ...sec];
+    }
+
+    /* ---------- Fechamento do dia: fora do pregão, no lugar do gráfico da notícia ----------
+       Mesmos números e série do Painel do pregão e da faixa do topo (LX.mesaAtivo), para tudo bater. */
+    function spark(d, W, H) {
+        const pts = (d.pontos || []).filter(p => p && isFinite(p[1])); if (pts.length < 6) return '';
+        const vs = pts.map(p => p[1]).concat(d.anterior ? [d.anterior] : []), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.1 || hi * 0.0005;
+        const X = i => 2 + i / (pts.length - 1) * (W - 4), Y = v => 4 + (hi + pad - v) / (hi - lo + 2 * pad) * (H - 8);
+        const cor = d.var > 0 ? 'lx-ed-pos' : d.var < 0 ? 'lx-ed-neg' : '';
+        const base = d.anterior ? `<line x1="0" x2="${W}" y1="${Y(d.anterior).toFixed(1)}" y2="${Y(d.anterior).toFixed(1)}" class="lx-ed-fech-base" vector-effect="non-scaling-stroke"/>` : '';
+        return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" preserveAspectRatio="none" class="lx-ed-fech-svg">${base}<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" class="lx-ed-fech-linha ${cor}" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
+    }
+    function fechamento(tent) {
+        const el = $('ed-fech'); if (!el) return;
+        const e = LX.estadoMercado(); if (e.fase === 'aberto') { el.hidden = true; return; }
+        const ib = LX.mesaAtivo && LX.mesaAtivo('IBOV'), us = LX.mesaAtivo && LX.mesaAtivo('USDBRL');
+        const ok = x => x && x.preco != null && Array.isArray(x.pontos) && x.pontos.length >= 6;
+        if (!ok(ib) && !ok(us)) { if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), 1000); return; }
+        const dia = (ok(ib) ? ib : us).data, dd = dia ? LX.parseISO(dia) : null;
+        const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
+        const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}</span>
+            <strong class="lx-ed-fech-val">${txt}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
+            ${spark(d, larg, 56)}</div>` : '';
+        el.innerHTML = `<h3 class="lx-ed-h3">Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}</h3>
+            <div class="lx-ed-fech-grade">${item('Ibovespa', ib, ok(ib) ? LX.num(ib.preco, 0) + ' pts' : '')}${item('Dólar comercial', us, ok(us) ? 'R$ ' + LX.num(us.preco, 4) : '')}</div>
+            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance) · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
+        el.hidden = false;
     }
 
     /* ---------- Pregão Hoje ---------- */
@@ -193,7 +220,7 @@
     document.querySelectorAll('#pregao-hoje [data-f]').forEach(b => b.addEventListener('click', () => {
         ST.filtro = b.dataset.f; document.querySelectorAll('#pregao-hoje [data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); linha();
     }));
-    $('ph-novas').addEventListener('click', () => { ST.vistos = null; $('ph-novas').hidden = true; capa(); linha(); });
+    $('ph-novas').addEventListener('click', () => { ST.vistos = null; $('ph-novas').hidden = true; capa(); fechamento(); linha(); });
 
     /* ---------- Nota do Antenor (só texto dele) ---------- */
     function notaAntenor() {
@@ -281,7 +308,7 @@
     /* ---------- carregar e atualizar ---------- */
     const pegar = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
     const pegarNoticias = () => { const t = Math.floor(Date.now() / 6e4); return pegar(AOVIVO + '?t=' + t).then(n => n || pegar('data/noticias-agora.json?t=' + t)); };
-    function tudo() { let usadas = []; try { usadas = capa(); } catch (err) { console.error(err); } try { linha(); } catch (err) { console.error(err); } notaAntenor(); proximo(); plantao(); temas(usadas); assista(); }
+    function tudo() { let usadas = []; try { usadas = capa(); } catch (err) { console.error(err); } try { fechamento(); } catch (err) { console.error(err); } try { linha(); } catch (err) { console.error(err); } notaAntenor(); proximo(); plantao(); temas(usadas); assista(); }
     Promise.all([pegarNoticias().then(n => ST.noticias = n), pegar('data/notas.json').then(n => ST.notas = n), pegar('data/destaque.json').then(n => ST.destaque = n),
                  LX.dados('calendario').then(c => ST.cal = c), pegar('data/videos.json').then(v => ST.videos = v)]).finally(tudo);
     setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
