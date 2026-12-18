@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T11:20-03:00",
+  "atualizado_em": "2026-12-18T11:23-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -59,11 +59,11 @@
     ],
     [
      "11:05",
-     164300.0
+     164307.0
     ],
     [
-     "11:06",
-     164281.0
+     "11:08",
+     164234.0
     ]
    ]
   },
@@ -184,11 +184,11 @@
     ],
     [
      "11:20",
-     5.6815
+     5.6788
     ],
     [
-     "11:21",
-     5.6815
+     "11:23",
+     5.674
     ]
    ]
   },
@@ -731,14 +731,18 @@
    "em": "2026-12-18T12:55:56+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T11:20-03:00",
+ "atualizado_em": "2026-12-18T11:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -767,6 +771,41 @@
    "tickers": []
   },
   {
+   "titulo": "O que esperar do dólar em 2027? Projeções vão de R$ 5,30 a R$ 5,70",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB6dGRCUkR3S25TWWsxVXlfcGNRZDJIQk9NcVBCSVA0VFI5cXZraTRkQ09hcnN5NlYxNk0wRGlEMVVHRDU5REEtWjYxLVIwRWZGbERVakJCeTg2aFdwQ1lkYkpiQUIwSGpKVFFxSXhTN1pYSjlmYzJHadIBfkFVX3lxTE9NcnQ3eGRwRjBZUnV6dm1makFDUjI5MzVhNUJpazZJVjlPS2dpQjNMdUtmZG13THR5T3drR1o5clc5S2YwWi1uMXVXeVJFdnBnVU53M09ZUnY5VEJ6a3phTm1IUm1IWkpaa1RVRkRGM3pNRUF2d1c5WlY5UG0zZw?oc=5",
+   "publicado": "2026-12-18T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "CDI bateu todos os investimentos do Brasil em 2026. Vale deixar tudo nele em 2027?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNM1l6bkF3aC1NQ3ZqS21zMDBHNkotRVg0WE1WWjBrVXNuVmt0bzBLb1lBNjZCR0FOMU5XNVV4UUZBSFNkRGIxdlRobmJTbE9CUDdld0lkUFBjc1poUU5MUFZLblBZNURXOHBrSTJWUEZYZ3NrT04zTjhtTkpCWmNjU0ZuaWt1M21tQjNsWjQtaFZDdGd0QkZycTg3OFRjdndqcUNTQkxXbUhMZlNvamk0ODVUOElwOTNOalA0dlFsTGpyZ9IBxwFBVV95cUxNQkNtYXI2TTdic25JM2JYQTlsX05vX09wenRYY0VpbDVrd01iMmZwX2dFZkVITWI1Y2ZhdVRaQklIWVdOcmlWUEk5YlJ2MmRycWVONnBuUzFEWGxKZW1xb3NQc3JOcDRweHkwQXFaZWwtb1AzdkJvUEZ0RUM1VW9UelBXemRRSGlpNXlMcF9jVm1uTTdmandSc2txYjhFZUFCZXNUUFBZNFBzTU53OFhtUlZYSnNkdC1nLUdRZnpjRUFhcnRKWFU4?oc=5",
+   "publicado": "2026-12-18T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa recua em meio à liquidez reduzida e cautela no Brasil e no exterior",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOeFlTRm1lOWpNOGZDM05qS2J1WTUzbG5GOHQzWjRkeGliZnhvcG1jVWdwRjNWTnhyaWZJQXh4R3NLa0sxbS1nSTdXMU5VRk5LVFY5blg5bnEtMUoyM3NrY2FxbDdFY2pLWWpIMDFLbmFmTldRTTlXRDk4X0Jmd1pDYTRlSGFqbGVCTV83Q0lQNi04YklsRTgtano4RlRBZXJGWG5UTE14MnJuYjJjbGZDN2pCRGJiS1QtZUJKUGFpYzluVG02aUlRYWNiUTgweTjSAd4BQVVfeXFMTktNQjJraW94OEdwZjlHcXI3bXhzemJTOUhKTUNkRV9GLUU2WUtLT01qdmY4MmJYY25oUy1DcWVud3dHSG5qa0gwenNxZnNpTGsyNzc5YzV0UDBHZGpLYkZGdWQ3b1FxQWxSVDhaUW9sT2lJay1jMWxMWm9qRTRwaDVaQjlEdnhnYWJVa3RrX3lkeFNYY3JfbW1aU0t4am82bGpUZ3pGNEpna2JNRUpJRUVOLXdqc2xtSEhSQkF5aFFXNGVYY080Uk5VMWVfYnMxMGhveWtfamUzRlp3OTNn?oc=5",
+   "publicado": "2026-12-18T10:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
@@ -774,6 +813,28 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com Orçamento de 2027 em foco; 5 coisas para saber antes de investir hoje (18)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdkMxS0JyTkFUeHVPdC1aeUo0eTZJek5tYWk2MjhFZGF2dUFBbFRlRHZpaHlrZWE3ZFhVZnBEWS11MERnano4WWJuVWJGNlFpTTI1dG1QS2hhVFktWkZpY25MNllCeEpETXN2Y1lsSQ?oc=5",
+   "publicado": "2026-12-18T10:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Descubra como buscar renda semanal em dólar sem precisar sair do Brasil",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOREJhTlBrTTR3Vm4zajZTVUcwVnlJeDN0OFhlSlFiVlZnQ1JsZ0d0OEsycmlvNzh0Y2hwOTVTTEVvUVRQM2VNajVvb2NxQlpuUWpOZWFaeXBqbUNPZ1lMdUZxQzVGWHdRR1pZLXNTYkptRWt2V2hBRm0zOUhyTlpoRWFnUlpKYlJJUkNtOHpNemoyOHpQWnZfTTRhY0IwQnpOT0pWUUFyWTJvdVR3S2tyU01R?oc=5",
+   "publicado": "2026-12-18T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -794,6 +855,40 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
    "publicado": "2026-12-18T09:46-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe ante o real com aprovação do Orçamento de 2027 no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMmQ5X3F6YlpwaFYzMkJDUWppNmFuaWRaQS01R2g0aWIxWU5qVW5seWU0NzFuSHZZX2RBUkxpWGx3Mkotemlna0JlOUhGTDI5Nm96bmJ1OGwyb0xfa2w0ZnNMQVFJNlZETTJpNEJXdlFzUkxNOWRRd3RaRkNBb1d2YXNYRDdSaWNoZ0lNajdFZ0JJMUVxendKeFNNY0JjNmtGOWhoR25R?oc=5",
+   "publicado": "2026-12-18T09:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista opera perto da estabilidade em linha com dinâmica externa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObjNxcVVFNW42TGRsQW1JTXhWeXJFa2kyUWJZMS12dVVIbDFMR3BCdmpDT25mcXAzdG1YbElDSFlCbWt4MXJsbkp1a1Zpb0pUNXJ0MUxnWTBFTXpjSm4waFQzcVNCZ1duZnlTc0VRdjhBMUJFQUFLWGRCOFpPdy1LM3RkZGRUOXJrMmFfT3VYQTlaWUFzOV9jeDJXS1VfWWY4cFc4elZhV3UyXzhlbVlaMDhuLV9XQlQwTkw4UHFqT0I2a3AyNmJIbNIB1wFBVV95cUxQVVQyYWoyVFROdjg5dEVxVk43UzJLVXhRNG1YREVWX0hvYmJtSFBkVzNaQkNwZmpKYXBzcnN1ZGl5d2dGNHU3QVNFLW15dzA2VjFzcHkzZDc1cnREWnozWjVHcUR4dTVvalVkbE9DblB0VXl0TXRiVHdkUDVyRm9qeXo2RVBZQVAtWEJYX3BoaHp5c0VWOC0yYjFTWWRyOFI3YUNTNVhORWJhVWFIQnpiMHREX3JxUGpMdF83Y0lWVGxSd1pVeXV6X2dIVzBtUUphU040c3RPaw?oc=5",
+   "publicado": "2026-12-18T09:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje ronda estabilidade com exterior e quadro fiscal no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQX3NDNGRjaDFtVXN6aTlKYTBsaWtvZWV0NzctX1dWWTZIakpEdXl5dVBsNzhXSGlFZGJoVTZ5VmVmbmo2X0JIeFN2dFFzdmJpQ1JzS2ZqdU5NYmdfa19tU2tJNmVGRVNBLUU4cHFraUE0T0NBQTRnU0x4TzhoWDBoYU50VTN3LWJvRzJkcFhnOFE0cHhfMndqX3I0cXbSAaIBQVVfeXFMTkMtc1JzSUN0RDV1ckRfYjBmckp1TlFGcEQ5YzlSbEpRMVZRbDNobzVYSlM2eGlfTVlTT2xOUk1oMGVfV0FYakdfVnZRUDM4aDBfRldHZjdXd2NqOEs3N05WdE5mMHc3M0ZoWlJzT1dfQ0JKME5sZHRscl81dUxyMnJWcTlFVENkTE5nVndiUGV2OU0yZG9mNUpPS1RoaTJMdG13?oc=5",
+   "publicado": "2026-12-18T09:27-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
