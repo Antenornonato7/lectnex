@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T11:30-03:00",
+  "atualizado_em": "2026-12-18T11:33-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -67,7 +67,11 @@
     ],
     [
      "11:15",
-     164092.0
+     163944.0
+    ],
+    [
+     "11:18",
+     163958.0
     ]
    ]
   },
@@ -196,7 +200,11 @@
     ],
     [
      "11:30",
-     5.679
+     5.6767
+    ],
+    [
+     "11:33",
+     5.6792
     ]
    ]
   },
@@ -739,7 +747,7 @@
    "em": "2026-12-18T12:55:56+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T11:30-03:00",
+ "atualizado_em": "2026-12-18T11:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -747,12 +755,25 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa perde força com blue chips e cautela no Brasil e no exterior; dólar fica de lado",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CSVBYT2JsaV9HdmR2RHdacXo3WUd3VkZhMWhiZktyajQ4cmwtVWlMd1JkLWJkZkpqM212SDEwMEstbnZET19EVVozRVh1Yl9wNGcyTml3ZTczcHBSbEVzcUFGTVpfNl9wWXdv?oc=5",
+   "publicado": "2026-12-18T11:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
    "fonte": "Folha",
@@ -875,17 +896,6 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMmQ5X3F6YlpwaFYzMkJDUWppNmFuaWRaQS01R2g0aWIxWU5qVW5seWU0NzFuSHZZX2RBUkxpWGx3Mkotemlna0JlOUhGTDI5Nm96bmJ1OGwyb0xfa2w0ZnNMQVFJNlZETTJpNEJXdlFzUkxNOWRRd3RaRkNBb1d2YXNYRDdSaWNoZ0lNajdFZ0JJMUVxendKeFNNY0JjNmtGOWhoR25R?oc=5",
    "publicado": "2026-12-18T09:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista opera perto da estabilidade em linha com dinâmica externa",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObjNxcVVFNW42TGRsQW1JTXhWeXJFa2kyUWJZMS12dVVIbDFMR3BCdmpDT25mcXAzdG1YbElDSFlCbWt4MXJsbkp1a1Zpb0pUNXJ0MUxnWTBFTXpjSm4waFQzcVNCZ1duZnlTc0VRdjhBMUJFQUFLWGRCOFpPdy1LM3RkZGRUOXJrMmFfT3VYQTlaWUFzOV9jeDJXS1VfWWY4cFc4elZhV3UyXzhlbVlaMDhuLV9XQlQwTkw4UHFqT0I2a3AyNmJIbNIB1wFBVV95cUxQVVQyYWoyVFROdjg5dEVxVk43UzJLVXhRNG1YREVWX0hvYmJtSFBkVzNaQkNwZmpKYXBzcnN1ZGl5d2dGNHU3QVNFLW15dzA2VjFzcHkzZDc1cnREWnozWjVHcUR4dTVvalVkbE9DblB0VXl0TXRiVHdkUDVyRm9qeXo2RVBZQVAtWEJYX3BoaHp5c0VWOC0yYjFTWWRyOFI3YUNTNVhORWJhVWFIQnpiMHREX3JxUGpMdF83Y0lWVGxSd1pVeXV6X2dIVzBtUUphU040c3RPaw?oc=5",
-   "publicado": "2026-12-18T09:31-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
