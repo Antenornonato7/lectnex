@@ -2,6 +2,18 @@
  "semana": "2026-12-21",
  "eventos": [
   {
+   "data": "2026-12-21",
+   "hora": "08h25",
+   "pais": "BR",
+   "evento": "Boletim Focus (BCB)",
+   "importancia": 1,
+   "impacto": {
+    "di": "volatil"
+   },
+   "nota": "Projeções do mercado para IPCA, Selic, PIB e câmbio; primeira edição após o Relatório de Política Monetária.",
+   "tipo": "focus"
+  },
+  {
    "data": "2026-12-22",
    "hora": "12h",
    "pais": "US",
@@ -25,7 +37,8 @@
     "win": "volatil"
    },
    "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
-   "tipo": "ipca-15"
+   "tipo": "ipca-15",
+   "anterior": "0,22% em nov (4,64% em 12 meses)"
   },
   {
    "data": "2026-12-23",
@@ -66,6 +79,20 @@
     "di": "neutro"
    },
    "nota": "Sem pregão; liquidações ficam para o dia útil seguinte (28/12).",
+   "tipo": "feriado-b3"
+  },
+  {
+   "data": "2026-12-25",
+   "hora": "dia todo",
+   "pais": "BR",
+   "evento": "Natal — B3 fechada",
+   "importancia": 2,
+   "impacto": {
+    "win": "neutro",
+    "wdo": "neutro",
+    "di": "neutro"
+   },
+   "nota": "Sem pregão no Brasil e nos EUA; mercado volta em 28/12.",
    "tipo": "feriado-b3"
   }
  ]

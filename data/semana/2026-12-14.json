@@ -358,7 +358,7 @@
    "data": "2026-12-18",
    "hora": "12h",
    "pais": "US",
-   "evento": "Confiança do consumidor — Universidade de Michigan (prévia de dez)",
+   "evento": "Sentimento do consumidor — Universidade de Michigan (final de dez)",
    "importancia": 1,
    "impacto": {
     "wdo": "volatil",
@@ -366,6 +366,31 @@
    },
    "nota": "Inclui expectativas de inflação do consumidor americano, acompanhadas pelo Fed.",
    "tipo": "umich"
+  },
+  {
+   "data": "2026-12-18",
+   "hora": "13h",
+   "pais": "US",
+   "evento": "Fala de Michelle Bowman (Fed)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Diretora do Fed fala às 11h de Nova York, após a alta de juros de 9/12.",
+   "tipo": "fala-fed"
+  },
+  {
+   "data": "2026-12-18",
+   "hora": "dia todo",
+   "pais": "US",
+   "evento": "Vencimento trimestral de futuros e opções nos EUA",
+   "importancia": 2,
+   "impacto": {
+    "win": "volatil"
+   },
+   "nota": "Cerca de US$ 7,6 tri em opções vencem (dados do Citi citados pela Bloomberg); pode ampliar a volatilidade em NY.",
+   "tipo": "vencimento-eua"
   },
   {
    "data": "2026-12-18",
@@ -379,7 +404,8 @@
    "nota": "Segundo a Newsquawk, todos os 70 economistas da pesquisa Reuters esperam alta. Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
    "tipo": "boj",
    "anterior": "1,25%",
-   "consenso": "alta para 1,50%"
+   "consenso": "alta para 1,50%",
+   "resultado": "alta para 1,50% (7 votos a 2), maior nível desde 1995"
   }
  ]
 }
