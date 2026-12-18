@@ -904,3 +904,4 @@ html.dark .lx-gv-tema { border-color: #19324D; }
 .lx-ed-b3 strong { color: var(--ed-heading); font-weight: 700; }
 .lx-ed-b3-pt { width: 8px; height: 8px; border-radius: 50%; background: var(--ed-muted); flex: none; }
 .lx-ed-b3-aberto .lx-ed-b3-pt { background: var(--ed-positive); } .lx-ed-b3-pre .lx-ed-b3-pt { background: var(--ed-warning); } .lx-ed-b3-sem .lx-ed-b3-pt { background: var(--ed-breaking); }
+.lx-gv-busca { min-height: 44px !important; } @media (max-width: 767px) { .lx-gv-busca { min-height: 48px !important; } }
