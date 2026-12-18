@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T12:33-03:00",
+  "atualizado_em": "2026-12-18T12:36-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -115,11 +115,15 @@
     ],
     [
      "12:15",
-     164317.0
+     164237.0
     ],
     [
-     "12:18",
-     164332.0
+     "12:20",
+     164322.0
+    ],
+    [
+     "12:21",
+     164325.0
     ]
    ]
   },
@@ -296,11 +300,15 @@
     ],
     [
      "12:30",
-     5.6745
+     5.6756
     ],
     [
-     "12:33",
-     5.6732
+     "12:35",
+     5.6731
+    ],
+    [
+     "12:36",
+     5.6707
     ]
    ]
   },
@@ -535,7 +543,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.27
+    "dolar30": -0.25
    }
   ]
  },
@@ -926,7 +934,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T12:33-03:00",
+ "atualizado_em": "2026-12-18T12:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -934,10 +942,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
-  "Folha",
-  "InfoMoney",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
   {
@@ -976,18 +981,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa perde força com blue chips e cautela no Brasil e no exterior; dólar fica de lado",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CSVBYT2JsaV9HdmR2RHdacXo3WUd3VkZhMWhiZktyajQ4cmwtVWlMd1JkLWJkZkpqM212SDEwMEstbnZET19EVVozRVh1Yl9wNGcyTml3ZTczcHBSbEVzcUFGTVpfNl9wWXdv?oc=5",
-   "publicado": "2026-12-18T11:12-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/fundo-do-btg-arremata-650-km-de-estradas-na-bahia.shtml",
@@ -1013,42 +1006,7 @@
    "tickers": []
   },
   {
-   "titulo": "O que esperar do dólar em 2027? Projeções vão de R$ 5,30 a R$ 5,70",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB6dGRCUkR3S25TWWsxVXlfcGNRZDJIQk9NcVBCSVA0VFI5cXZraTRkQ09hcnN5NlYxNk0wRGlEMVVHRDU5REEtWjYxLVIwRWZGbERVakJCeTg2aFdwQ1lkYkpiQUIwSGpKVFFxSXhTN1pYSjlmYzJHadIBfkFVX3lxTE9NcnQ3eGRwRjBZUnV6dm1makFDUjI5MzVhNUJpazZJVjlPS2dpQjNMdUtmZG13THR5T3drR1o5clc5S2YwWi1uMXVXeVJFdnBnVU53M09ZUnY5VEJ6a3phTm1IUm1IWkpaa1RVRkRGM3pNRUF2d1c5WlY5UG0zZw?oc=5",
-   "publicado": "2026-12-18T11:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "CDI bateu todos os investimentos do Brasil em 2026. Vale deixar tudo nele em 2027?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNM1l6bkF3aC1NQ3ZqS21zMDBHNkotRVg0WE1WWjBrVXNuVmt0bzBLb1lBNjZCR0FOMU5XNVV4UUZBSFNkRGIxdlRobmJTbE9CUDdld0lkUFBjc1poUU5MUFZLblBZNURXOHBrSTJWUEZYZ3NrT04zTjhtTkpCWmNjU0ZuaWt1M21tQjNsWjQtaFZDdGd0QkZycTg3OFRjdndqcUNTQkxXbUhMZlNvamk0ODVUOElwOTNOalA0dlFsTGpyZ9IBxwFBVV95cUxNQkNtYXI2TTdic25JM2JYQTlsX05vX09wenRYY0VpbDVrd01iMmZwX2dFZkVITWI1Y2ZhdVRaQklIWVdOcmlWUEk5YlJ2MmRycWVONnBuUzFEWGxKZW1xb3NQc3JOcDRweHkwQXFaZWwtb1AzdkJvUEZ0RUM1VW9UelBXemRRSGlpNXlMcF9jVm1uTTdmandSc2txYjhFZUFCZXNUUFBZNFBzTU53OFhtUlZYSnNkdC1nLUdRZnpjRUFhcnRKWFU4?oc=5",
-   "publicado": "2026-12-18T11:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
-  },
-  {
-   "titulo": "Ibovespa recua em meio à liquidez reduzida e cautela no Brasil e no exterior",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOeFlTRm1lOWpNOGZDM05qS2J1WTUzbG5GOHQzWjRkeGliZnhvcG1jVWdwRjNWTnhyaWZJQXh4R3NLa0sxbS1nSTdXMU5VRk5LVFY5blg5bnEtMUoyM3NrY2FxbDdFY2pLWWpIMDFLbmFmTldRTTlXRDk4X0Jmd1pDYTRlSGFqbGVCTV83Q0lQNi04YklsRTgtano4RlRBZXJGWG5UTE14MnJuYjJjbGZDN2pCRGJiS1QtZUJKUGFpYzluVG02aUlRYWNiUTgweTjSAd4BQVVfeXFMTktNQjJraW94OEdwZjlHcXI3bXhzemJTOUhKTUNkRV9GLUU2WUtLT01qdmY4MmJYY25oUy1DcWVud3dHSG5qa0gwenNxZnNpTGsyNzc5YzV0UDBHZGpLYkZGdWQ3b1FxQWxSVDhaUW9sT2lJay1jMWxMWm9qRTRwaDVaQjlEdnhnYWJVa3RrX3lkeFNYY3JfbW1aU0t4am82bGpUZ3pGNEpna2JNRUpJRUVOLXdqc2xtSEhSQkF5aFFXNGVYY080Uk5VMWVfYnMxMGhveWtfamUzRlp3OTNn?oc=5",
-   "publicado": "2026-12-18T10:39-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bolsa recua com realização de lucros e incertezas fiscais; dólar sobe",
+   "titulo": "Bolsa recua com realização de lucros e incertezas fiscais; dólar oscila",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-proximo-da-estabilidade-com-fiscal-e-cenario-externo.shtml",
    "publicado": "2026-12-18T09:49-03:00",
