@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T14:08-03:00",
+  "atualizado_em": "2026-12-18T14:38-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     164817.0
+     164833.0
     ],
     [
-     "13:53",
-     164819.0
+     "13:55",
+     164835.0
+    ],
+    [
+     "14:00",
+     164919.0
+    ],
+    [
+     "14:05",
+     164911.0
+    ],
+    [
+     "14:10",
+     164866.0
+    ],
+    [
+     "14:15",
+     164870.0
+    ],
+    [
+     "14:20",
+     164972.0
+    ],
+    [
+     "14:23",
+     165037.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.667
+     5.6676
     ],
     [
-     "14:08",
-     5.6677
+     "14:10",
+     5.6681
+    ],
+    [
+     "14:15",
+     5.669
+    ],
+    [
+     "14:20",
+     5.6615
+    ],
+    [
+     "14:25",
+     5.6592
+    ],
+    [
+     "14:30",
+     5.6597
+    ],
+    [
+     "14:35",
+     5.6592
+    ],
+    [
+     "14:38",
+     5.6562
     ]
    ]
   },
@@ -778,8 +826,51 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": 0.02,
+    "dolar30": -0.07
+   },
+   {
+    "hora": "13:53",
+    "titulo": "Petrobras: óleo de cozinha vai virar diesel coprocessado e combustível de aviação, diz Magda",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/petrobras-oleo-de-cozinha-vai-virar-diesel-coprocessado-e-combustivel-de-aviacao-diz-magda/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": 0.08,
+    "dolar30": -0.15
+   },
+   {
+    "hora": "13:58",
+    "titulo": "Embraer e Saab renovam acordo para a produção de 16 caças Gripen no Brasil",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/embraer-saab-acordo-producao-cacas-gripen-brasil/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "EMBR3"
+    ],
+    "ibov30": 0.12,
+    "dolar30": -0.18
+   },
+   {
+    "hora": "14:12",
+    "titulo": "Conta de luz sobe quase o dobro da inflação em 2026 apesar de alívios temporários",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/conta-de-luz-sobe-quase-o-dobro-da-inflacao-em-2026-apesar-de-alivios-temporarios.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.21
    }
   ]
  },
@@ -1219,6 +1310,43 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Petrobras: óleo de cozinha vai virar diesel coprocessado e combustível de aviação, diz Magda",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/petrobras-oleo-de-cozinha-vai-virar-diesel-coprocessado-e-combustivel-de-aviacao-diz-magda/",
+   "publicado": "2026-12-18T13:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Embraer e Saab renovam acordo para a produção de 16 caças Gripen no Brasil",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/embraer-saab-acordo-producao-cacas-gripen-brasil/",
+   "publicado": "2026-12-18T13:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
+  },
+  {
+   "titulo": "Conta de luz sobe quase o dobro da inflação em 2026 apesar de alívios temporários",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/conta-de-luz-sobe-quase-o-dobro-da-inflacao-em-2026-apesar-de-alivios-temporarios.shtml",
+   "publicado": "2026-12-18T14:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1248,7 +1376,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T14:08-03:00",
+ "atualizado_em": "2026-12-18T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1256,21 +1384,48 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
+  "InfoMoney",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
   {
+   "titulo": "Conta de luz sobe quase o dobro da inflação em 2026 apesar de alívios temporários",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/conta-de-luz-sobe-quase-o-dobro-da-inflacao-em-2026-apesar-de-alivios-temporarios.shtml",
+   "publicado": "2026-12-18T14:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
-   "publicado": "2026-12-18T14:06-03:00",
+   "publicado": "2026-12-18T14:11-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Embraer e Saab renovam acordo para a produção de 16 caças Gripen no Brasil",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/embraer-saab-acordo-producao-cacas-gripen-brasil/",
+   "publicado": "2026-12-18T13:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
   },
   {
    "titulo": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
@@ -1283,6 +1438,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Petrobras: óleo de cozinha vai virar diesel coprocessado e combustível de aviação, diz Magda",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/petrobras-oleo-de-cozinha-vai-virar-diesel-coprocessado-e-combustivel-de-aviacao-diz-magda/",
+   "publicado": "2026-12-18T13:53-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Binance busca atrair investidor institucional no Brasil após obter licença de câmbio",
@@ -1314,6 +1482,19 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa cai com fiscal e fraqueza de Wall Street; dólar recua",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQY2FINDEtZVA5bUVtYkFfUEUxT0FadW1MZDRFdEwySkFKMXlqOHl4QS13b1N2UTQtTXRodG5vNlpsUEFSRERQa2NsQ3hUekt0NzZGNGVvclFTWDNpYlFyaFpNMDFPSjdkeG9ZQUEyb1ZwUQ?oc=5",
+   "publicado": "2026-12-18T13:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
@@ -1350,19 +1531,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Fundo do BTG arremata 650 km de estradas na Bahia",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/fundo-do-btg-arremata-650-km-de-estradas-na-bahia.shtml",
-   "publicado": "2026-12-18T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BPAC11"
-   ]
   }
  ]
 }
