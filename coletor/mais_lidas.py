@@ -18,7 +18,7 @@ from teste_menu import sessao, relatorio  # noqa: E402  (mesma chave do Google)
 
 R = os.path.join(os.path.dirname(__file__), '..')
 BRT = dt.timezone(dt.timedelta(hours=-3))
-FORA = re.compile(r'^/(index\.html)?$|^/(pro|push|social|tests|data|assets)/|^/(privacidade|termos|status|404|links|tiktok-callback|comece|sobre)\.html$|\?', re.I)
+FORA = re.compile(r'^/(index\.html)?$|^/(pro|push|social|tests|data|assets)/|^/(privacidade|termos|status|404|links|tiktok-callback|comece|sobre)\.html$|\?|^/(macro|futuros|acoes|laboratorio|simulador|ferramentas|glossario)\.html$', re.I)  # páginas do menu ficam de fora: a lista é de conteúdo
 SECOES = [(r'^/leitura/', 'Leitura do Dia'), (r'^/acoes/', 'Ações'), (r'^/insiders/', 'Insiders'), (r'^/glossario', 'Glossário'),
           (r'^/dados/', 'Dados econômicos'), (r'^/manchetes', 'Manchetes'), (r'^/semana/', 'Agenda da semana'), (r'^/juros/', 'Juros'),
           (r'^/(macro|copom)', 'Macro & Juros'), (r'^/(calculadora|valor-do-ponto|vencimento)', 'Ferramentas'), (r'^/(futuros|simulador|laboratorio)', 'Ferramentas')]
