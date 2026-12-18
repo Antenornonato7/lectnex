@@ -302,8 +302,8 @@
 
     /* ------------------------------------------------------------------ TEMA */
     LX.isDark = () => document.documentElement.classList.contains('dark');
-    // Modo escuro é o padrão; o claro só quando o visitante escolheu
-    try { if (localStorage.getItem('lectnex-theme') !== 'light') document.documentElement.classList.add('dark'); } catch (_) { document.documentElement.classList.add('dark'); }
+    // 17/12/2026 (direção editorial v3): tema claro é o padrão; o escuro só quando o visitante escolheu
+    try { if (localStorage.getItem('lectnex-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (_) { }
     window.toggleTheme = function () {
         const dark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('lectnex-theme', dark ? 'dark' : 'light'); } catch (_) { }
@@ -579,11 +579,13 @@
             if (val(D.cdi) != null) h.push(it('CDI', LX.num(val(D.cdi), 2) + '%', null, 'macro.html', 'CDI ao ano (Banco Central)'));
             if (!h.length) { el.innerHTML = ''; return; }
             const lista = h.join('<span class="lx-tk-sep" aria-hidden="true"></span>');
+            // 17/12/2026 (direção editorial v3): rolagem manual, sem movimento automático
             const html = `<span class="lx-tk-rot" title="Cada fonte tem o seu atraso: ações e Ibovespa ~15 a 30 min, câmbio em segundos"><i class="ph ph-clock"></i><span class="hidden sm:inline">Cotações </span>com atraso</span>
-                <div class="lx-tk-vp"><div class="lx-tk-trilho"><div class="lx-tk-grupo">${lista}<span class="lx-tk-sep" aria-hidden="true"></span></div><div class="lx-tk-grupo" aria-hidden="true" inert>${lista}<span class="lx-tk-sep"></span></div></div></div>`;
+                <div class="lx-tk-vp" tabindex="0" aria-label="Cotações (role para o lado para ver todas)"><div class="lx-tk-grupo">${lista}</div></div>`;
             if (el.dataset.html === html) return;
+            const vp0 = el.querySelector('.lx-tk-vp'), x0 = vp0 ? vp0.scrollLeft : 0;
             el.dataset.html = html; el.innerHTML = html;
-            const g = el.querySelector('.lx-tk-grupo'); if (g) el.querySelector('.lx-tk-trilho').style.animationDuration = Math.max(25, Math.round(g.scrollWidth / 45)) + 's';
+            const vp = el.querySelector('.lx-tk-vp'); if (vp) vp.scrollLeft = x0;
         };
         const carrega = fresco => LX.dados('cotacoes', fresco).then(c => { LX._tkCot = c; pinta(c); });
         carrega(false);
@@ -629,8 +631,41 @@
                 <button onclick="LX.openPalette()" title="Buscar (Ctrl K)" class="lx-busca hidden lg:inline-flex"><i class="ph ph-magnifying-glass text-lg"></i><span>Buscar</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} K</kbd></button>
                 <button onclick="LX.openPalette()" title="Buscar" aria-label="Buscar ativo ou ferramenta" class="lx-hbtn lg:hidden"><i class="ph ph-magnifying-glass text-xl"></i></button>
                 <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="lx-hbtn"><i class="ph ph-moon text-xl dark:hidden"></i><i class="ph ph-sun text-xl hidden dark:block"></i></button>
+                <button type="button" id="lx-gaveta-btn" title="Menu" aria-label="Abrir menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="lx-gaveta" class="lx-hbtn"><i class="ph ph-list text-xl"></i></button>
               </div>
             </div>`;
+            // menu lateral (gaveta): destaque, busca, todas as seções, tema e links institucionais
+            let gv = document.getElementById('lx-gaveta');
+            if (!gv) { gv = document.createElement('div'); gv.id = 'lx-gaveta'; gv.className = 'lx-gaveta'; gv.hidden = true; document.body.appendChild(gv); }
+            const gvLink = (h, t, ic, extra) => `<a href="${h}" class="lx-gv-item"${extra || ''}><i class="ph ${ic}"></i><span>${t}</span><i class="ph ph-caret-right lx-gv-seta"></i></a>`;
+            gv.innerHTML = `<div class="lx-gv-fundo" data-fecha-gaveta></div>
+              <aside class="lx-gv-painel" role="dialog" aria-modal="true" aria-label="Menu principal">
+                <div class="lx-gv-topo"><a href="index.html" class="lx-gv-marca">Lect<b>nex</b></a><button type="button" class="lx-gv-fechar" data-fecha-gaveta aria-label="Fechar menu"><i class="ph ph-x"></i></button></div>
+                <button type="button" class="lx-gv-busca" data-gv-busca><i class="ph ph-magnifying-glass"></i><span>Buscar no Lectnex</span></button>
+                <a href="index.html#pregao-hoje" class="lx-gv-destaque"><span class="lx-gv-rot">Destaque</span><strong>Pregão Hoje</strong><span>Notícias e acontecimentos do mercado, com horário</span></a>
+                <div class="lx-gv-rot lx-gv-sec">Navegue</div>
+                <nav aria-label="Seções">${gvLink('index.html#ed', 'Notícias', 'ph-newspaper')}${NAV.map(n => gvLink(n.href, n.label, n.icon)).join('')}</nav>
+                <div class="lx-gv-rot lx-gv-sec">Ferramentas</div>
+                <nav aria-label="Ferramentas">${FERRAMENTAS_NAV.map(([h, t, ic]) => gvLink(h, t, ic)).join('')}</nav>
+                <div class="lx-gv-rot lx-gv-sec">Aparência</div>
+                <button type="button" class="lx-gv-tema" onclick="toggleTheme()"><i class="ph ph-moon dark:hidden"></i><i class="ph ph-sun hidden dark:inline"></i><span>Tema da página: <b class="dark:hidden">claro</b><b class="hidden dark:inline">escuro</b></span></button>
+                <div class="lx-gv-pe"><a href="sobre.html">Sobre o Lectnex</a><a href="mailto:contato@lectnex.com.br">Contato</a><a href="privacidade.html">Privacidade</a></div>
+                <div class="lx-gv-redes">${canais.filter(c => c[0] !== 'sobre.html#newsletter').map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${t}"><i class="ph-bold ${ic}"></i></a>`).join('')}<a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a></div>
+              </aside>`;
+            const gvBtn = document.getElementById('lx-gaveta-btn');
+            const gvAbrir = v => {
+                gv.hidden = !v; gvBtn.setAttribute('aria-expanded', String(v)); document.documentElement.classList.toggle('lx-gaveta-aberta', v);
+                if (v) requestAnimationFrame(() => { gv.classList.add('on'); gv.querySelector('.lx-gv-fechar').focus(); }); else { gv.classList.remove('on'); gvBtn.focus(); }
+            };
+            gvBtn.onclick = () => gvAbrir(gv.hidden);
+            gv.querySelectorAll('[data-fecha-gaveta]').forEach(el => el.onclick = () => gvAbrir(false));
+            gv.querySelector('[data-gv-busca]').onclick = () => { gvAbrir(false); LX.openPalette && LX.openPalette(); };
+            gv.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!gv.hidden) gvAbrir(false); }));
+            gv.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { e.preventDefault(); gvAbrir(false); return; }
+                if (e.key !== 'Tab') return; const f = [...gv.querySelectorAll('a, button')].filter(x => x.offsetParent !== null); if (!f.length) return;
+                if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+            });
             let tk = document.getElementById('lx-ticker');
             if (!tk) { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
             // celular: barra fixa no rodapé com os 4 módulos principais + "Mais" (Laboratório/Aprender e ferramentas)

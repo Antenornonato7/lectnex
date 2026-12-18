@@ -1,0 +1,243 @@
+/* Lectnex — cobertura editorial da home (direção editorial v3 "A notícia que move o mercado", 17/12/2026).
+   Monta: Plantão · manchete principal · 2 secundárias · Pregão Hoje (linha do tempo com filtros) · Nota do Antenor ·
+   próximo evento · blocos por tema · Assista. Regras:
+   - nada inventado: bloco sem dado real fica escondido ("Reação indisponível", "Não disponível");
+   - a reação é "movimento observado depois da notícia", nunca causa; Ibovespa à vista não é WIN, dólar comercial não é WDO;
+   - só título, fonte, horário e link da matéria original (nada de texto ou foto de terceiros);
+   - a Nota do Antenor vem só de data/notas.json (escrita ou aprovada por ele). */
+(function () {
+    const $ = id => document.getElementById(id);
+    if (!$('ed') || !window.LX) return;
+    const esc = LX.esc, TZ = 'America/Sao_Paulo';
+    const AOVIVO = 'https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json';
+    const hojeISO = () => LX.iso(LX.todayBRT());
+    const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + LX.num(Math.abs(v), 2) + '%';
+    const corV = v => v > 0 ? 'lx-ed-pos' : v < 0 ? 'lx-ed-neg' : '';
+    const hmDe = iso => { try { return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: TZ }).replace(':', 'h'); } catch (_) { return ''; } };
+    const diaDe = iso => { try { return new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }); } catch (_) { return ''; } };
+    const ST = { noticias: null, notas: null, destaque: null, cal: null, videos: null, filtro: 'todos', vistos: null };
+
+    /* ---------- classificação temática ---------- */
+    const GLOBAL = /\b(EUA|Estados Unidos|Fed|Powell|Trump|China|Europa|BCE|Japão|BoJ|BoE|Wall Street|Nasdaq|S&P|Dow|Treasur|petróleo|brent|ouro|OPEP|Rússia|Ucrânia|Oriente Médio)\b/i;
+    const INGLES = /\b(the|of|and|to|in|as|for|with)\b/i;
+    function tema(n) {
+        const a = n.ativos || [];
+        if (n.tickers && n.tickers.length) return { k: 'empresas', rot: 'Empresas' };
+        if (GLOBAL.test(n.titulo) || INGLES.test(n.titulo) && !/[ãõçé]/i.test(n.titulo)) return { k: 'global', rot: 'Mercados globais' };
+        if (a.includes('DI') && !a.includes('WIN')) return { k: 'juros', rot: 'Juros & Macro' };
+        if (a.includes('WDO')) return { k: 'dolar', rot: 'Dólar & Câmbio' };
+        if (a.includes('WIN')) return { k: 'bolsa', rot: 'Bolsa brasileira' };
+        return { k: 'juros', rot: 'Juros & Macro' };
+    }
+    // reação medida pelo robô de notícias (30 min após a publicação, barras de 5 min do Yahoo)
+    function reacao(n) {
+        const a = n.ativos || [], prefDolar = a.includes('WDO') && !a.includes('WIN');
+        const ib = typeof n.ibov30 === 'number' ? n.ibov30 : null, us = typeof n.dolar30 === 'number' ? n.dolar30 : null;
+        if (prefDolar && us != null) return { ativo: 'USD/BRL', nome: 'Dólar comercial', v: us, serie: 'dolar' };
+        if (ib != null) return { ativo: 'IBOV', nome: 'Ibovespa', v: ib, serie: 'ibov' };
+        if (us != null) return { ativo: 'USD/BRL', nome: 'Dólar comercial', v: us, serie: 'dolar' };
+        return null;
+    }
+    const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
+    function dedup(lista) {
+        const out = [];
+        for (const n of lista) {
+            const a = new Set(norm(n.titulo)); if (!a.size) continue;
+            const rep = out.some(o => { const b = o._p; let c = 0; a.forEach(w => { if (b.has(w)) c++; }); return c / Math.min(a.size, b.size) >= 0.6; });
+            if (!rep) { n._p = a; out.push(n); }
+        }
+        return out;
+    }
+
+    /* ---------- dados ---------- */
+    // junta as três listas do robô: marcadores do pregão (com reação medida), as mais recentes e as do dia
+    function noticias() {
+        const d = ST.noticias; if (!d) return { lista: [], data: null };
+        const m = d.mercado || {}, data = m.data || null, porT = new Map();
+        const add = (n, quando) => { if (!n || !n.titulo || !n.url) return; const k = n.titulo.trim(); const v = porT.get(k) || {}; porT.set(k, Object.assign({}, n, v, { quando: v.quando || quando })); };
+        (m.marcadores || []).forEach(x => add(x, data && x.hora ? `${data}T${x.hora}:00-03:00` : null));
+        (d.noticias || []).forEach(x => add(x, x.publicado));
+        (d.hoje || []).forEach(x => add(x, x.publicado));
+        const lista = [...porT.values()].filter(n => n.quando).map(n => Object.assign(n, { t: new Date(n.quando).getTime(), tema: tema(n), reac: reacao(n) }))
+            .sort((a, b) => b.t - a.t);
+        return { lista: dedup(lista), data };
+    }
+    // relevância para quem opera WIN, WDO e DI: impacto, mercados ligados, atualidade e (só como desempate) o movimento observado
+    // assuntos que mexem no pregão de WIN, WDO e DI pesam mais; matérias de comportamento ou de marca pesam menos
+    const MACRO = /\b(Ibovespa|bolsa|d[oó]lar|c[aâ]mbio|juros|DI|Copom|Selic|infla[cç][aã]o|IPCA|IGP|PIB|Focus|Galípolo|Banco Central|BC|Fed|Powell|payroll|Treasur|fiscal|arcabouço|LDO|Or[cç]amento|Haddad|Durigan|d[ií]vida|tarifa|petr[oó]leo)\b/i;
+    const LEVE = /(divers[ai]|ranking|promo[cç]|Datafolha|lista d|curiosidade|celebridade|novela|futebol|carreira|LinkedIn)/i;
+    function nota(n, agora) {
+        const h = (agora - n.t) / 36e5;
+        const imp = n.impacto === 'alto' ? 3 : n.impacto === 'medio' ? 1.5 : 0.5;
+        const liga = Math.min(2, (n.ativos || []).filter(a => /WIN|WDO|DI/.test(a)).length);
+        const mov = n.reac ? Math.min(1, Math.abs(n.reac.v) / 0.4) : 0;
+        const tema = (MACRO.test(n.titulo) ? 1.6 : 0) - (LEVE.test(n.titulo) ? 3 : 0) - (n.tema.k === 'empresas' && !MACRO.test(n.titulo) ? 0.8 : 0);
+        return imp + liga * 0.8 + mov * 1.2 + tema + (n.reac ? 1 : 0) - Math.max(0, h) * 0.18;
+    }
+
+    /* ---------- gráfico da manchete: série de 5 min do ativo medido, com a marca da publicação ---------- */
+    function grafico(n) {
+        const r = n.reac, d = ST.noticias && ST.noticias.mercado; if (!r || !d) return '';
+        const s = d[r.serie]; if (!s || !Array.isArray(s.pontos) || diaDe(n.quando) !== d.data) return '';
+        const t2m = x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; };
+        const tp = t2m(hmDe(n.quando).replace('h', ':')), pts = s.pontos.filter(p => p && isFinite(p[1])).map(p => [t2m(p[0]), p[1]])
+            .filter(p => p[0] >= tp - 45 && p[0] <= tp + 75);
+        if (pts.length < 6 || !pts.some(p => p[0] <= tp) || !pts.some(p => p[0] >= tp + 30)) return '';
+        const W = 560, H = 170, L = 8, R = 8, T = 14, B = 22, x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+        const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.12 || hi * 0.0005;
+        const X = m => L + (m - x0) / Math.max(1, x1 - x0) * (W - L - R), Y = v => T + (hi + pad - v) / (hi - lo + 2 * pad) * (H - T - B);
+        const linha = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+        const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
+        return `<figure class="lx-ed-graf"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.nome)} de ${hm(x0)} a ${hm(x1)}, com a marca da publicação às ${hm(tp)}">
+            <rect x="${X(tp).toFixed(1)}" y="${T}" width="${(X(tp + 30) - X(tp)).toFixed(1)}" height="${H - T - B}" class="lx-ed-graf-janela"/>
+            <path d="${linha}" class="lx-ed-graf-linha" fill="none" vector-effect="non-scaling-stroke"/>
+            <line x1="${X(tp).toFixed(1)}" x2="${X(tp).toFixed(1)}" y1="${T - 6}" y2="${H - B}" class="lx-ed-graf-marca"/>
+            <text x="${(X(tp) + 4).toFixed(1)}" y="${T - 2}" class="lx-ed-graf-txt">notícia ${hm(tp)}</text>
+            <text x="${L}" y="${H - 6}" class="lx-ed-graf-eixo">${hm(x0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="lx-ed-graf-eixo">${hm(x1)}</text></svg>
+            <figcaption>${esc(r.nome)} · barras de 5 min (Yahoo Finance, atraso de ~15 min) · faixa = 30 min após a publicação</figcaption></figure>`;
+    }
+
+    const fonteLink = n => `<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow" class="lx-ed-fonte">${esc(n.fonte || 'Fonte')}<span class="sr-only"> (abre a matéria original)</span> ↗</a>`;
+    function reacaoTxt(n, longo) {
+        const r = n.reac, idade = (Date.now() - n.t) / 6e4;
+        if (r) return `<span class="lx-ed-reac"><span class="lx-ed-reac-at">${r.ativo}</span> <strong class="${corV(r.v)}">${pct(r.v)}</strong> <span>${longo ? 'nos 30 min após a publicação' : 'em 30 min'}</span></span>`;
+        if (!longo) return '';
+        if (idade < 35 && idade >= 0 && LX.sessionStatus && LX.sessionStatus('b3').state === 'open') return '<span class="lx-ed-reac lx-ed-reac-off">Reação em acompanhamento</span>';
+        const hm = n.quando ? +hmDe(n.quando).replace('h', '') : null, foraPregao = hm != null && (hm < 1000 || hm > 1755) || !LX.isBusinessDay(new Date(n.t));
+        return `<span class="lx-ed-reac lx-ed-reac-off">${foraPregao ? 'Publicada fora do pregão: sem reação medida' : 'Reação indisponível'}</span>`;
+    }
+
+    /* ---------- manchete principal + secundárias ---------- */
+    function capa() {
+        const { lista } = noticias(), agora = Date.now();
+        if (!lista.length) { $('ed-lead').innerHTML = '<p class="lx-ed-carregando">A cobertura volta com as primeiras notícias da manhã.</p>'; $('ed-sec').innerHTML = ''; return []; }
+        const recentes = lista.filter(n => agora - n.t < 30 * 36e5);
+        const base = recentes.length >= 3 ? recentes : lista;
+        let lead = null;
+        const fx = ST.destaque && ST.destaque.fixada;
+        if (fx && fx.titulo && fx.url && (!fx.ate || new Date(fx.ate).getTime() > agora)) lead = Object.assign({ fixada: true, t: fx.quando ? new Date(fx.quando).getTime() : agora, quando: fx.quando, ativos: fx.ativos || [] }, fx, { tema: tema(fx), reac: null });
+        const ord = base.slice().sort((a, b) => nota(b, agora) - nota(a, agora));
+        if (!lead) lead = ord[0];
+        const sec = []; for (const n of ord) { if (n === lead || n.titulo === lead.titulo) continue; if (sec.length < 2 && n.tema.k !== lead.tema.k && !sec.some(s => s.tema.k === n.tema.k) || sec.length < 2 && ord.indexOf(n) > 8) sec.push(n); if (sec.length === 2) break; }
+        const g = grafico(lead);
+        $('ed-lead').innerHTML = `<span class="lx-ed-cat">${lead.fixada ? 'Destaque do editor · ' : 'Destaque · '}${esc(lead.tema.rot)}</span>
+            <h2 class="lx-ed-manchete"><a href="${esc(lead.url)}" target="_blank" rel="noopener nofollow">${esc(lead.titulo)}</a></h2>
+            <p class="lx-ed-meta"><time datetime="${esc(lead.quando || '')}">${hmDe(lead.quando)}${diaDe(lead.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(lead.quando)) : ''}</time> · ${fonteLink(lead)}${(lead.ativos || []).length ? ' · ' + lead.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}</p>
+            <div class="lx-ed-reacbox">${reacaoTxt(lead, true)}${lead.reac ? '<p>Movimento observado depois da notícia; pode refletir outros acontecimentos do mercado.</p>' : ''}</div>${g}`;
+        $('ed-sec').innerHTML = sec.map(n => `<article class="lx-ed-secn"><span class="lx-ed-cat">${esc(n.tema.rot)}</span>
+            <h3 class="lx-ed-titulo"><a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
+            <p class="lx-ed-meta">${hmDe(n.quando)} · ${fonteLink(n)}</p>${reacaoTxt(n, false) ? `<p class="lx-ed-meta">${reacaoTxt(n, false)}</p>` : ''}</article>`).join('')
+            + '<a href="hoje.html" class="lx-ed-mais">Mais notícias →</a>';
+        return [lead, ...sec];
+    }
+
+    /* ---------- Pregão Hoje ---------- */
+    function linha() {
+        const { lista, data } = noticias(), f = ST.filtro;
+        const doDia = lista.filter(n => diaDe(n.quando) === (data || hojeISO()) || Date.now() - n.t < 18 * 36e5);
+        const ver = doDia.filter(n => !LEVE.test(n.titulo) && (f === 'todos' || (n.ativos || []).includes(f))).slice(0, 6);
+        const pregaoDia = data && data !== hojeISO() ? `Pregão de ${LX.weekday(LX.parseISO(data))} ${LX.brShort(LX.parseISO(data))} · ` : '';
+        $('ph-sub').textContent = `${pregaoDia}notícias que costumam mexer em WIN, WDO e DI · horário de Brasília`;
+        $('ph-lista').innerHTML = ver.length ? ver.map(n => `<li><time datetime="${esc(n.quando)}">${hmDe(n.quando).replace('h', ':')}</time><div>
+            <a href="${esc(n.url)}" target="_blank" rel="noopener nofollow" class="lx-ed-tl-tit">${esc(n.titulo)}</a>
+            <p class="lx-ed-meta">${esc(n.fonte || '')}${(n.ativos || []).length ? ' · ' + n.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}${n.reac ? ' · ' + reacaoTxt(n, false) : ''}</p></div></li>`).join('')
+            : `<li class="lx-ed-vazio">Nenhuma notícia ${f === 'todos' ? '' : 'ligada a ' + f + ' '}nas últimas horas.</li>`;
+        // avisa quando chegam notícias novas, sem empurrar o que a pessoa está lendo
+        const ids = doDia.map(n => n.titulo);
+        if (ST.vistos === null) ST.vistos = new Set(ids);
+        return ids.filter(t => !ST.vistos.has(t)).length;
+    }
+    document.querySelectorAll('#pregao-hoje [data-f]').forEach(b => b.addEventListener('click', () => {
+        ST.filtro = b.dataset.f; document.querySelectorAll('#pregao-hoje [data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); linha();
+    }));
+    $('ph-novas').addEventListener('click', () => { ST.vistos = null; $('ph-novas').hidden = true; capa(); linha(); });
+
+    /* ---------- Nota do Antenor (só texto dele) ---------- */
+    function notaAntenor() {
+        const n = ST.notas && (ST.notas.notas || [])[0], el = $('ed-nota');
+        if (!n || !n.texto) { el.hidden = true; return; }
+        const dia = LX.parseISO(n.data);
+        el.innerHTML = `<div class="lx-ed-nota-av" aria-hidden="true">${n.foto ? `<img src="${esc(n.foto)}" alt="" width="56" height="56">` : 'AN'}</div><div>
+            <h2 id="ed-nota-t" class="lx-ed-nota-tit">Nota do Antenor</h2>
+            <p class="lx-ed-meta">Antenor Nonato · fundador do Lectnex · <span class="lx-ed-op">Opinião</span></p>
+            <blockquote class="lx-ed-nota-txt">${esc(n.texto)}</blockquote>
+            <p class="lx-ed-meta"><time datetime="${esc(n.data)}">${LX.weekday(dia)} ${LX.brShort(dia)}${n.hora ? ', ' + esc(n.hora) : ''}</time>${n.data !== hojeISO() ? ' · nota mais recente' : ''}</p></div>`;
+        el.hidden = false;
+    }
+
+    /* ---------- próximo evento ---------- */
+    const quando = e => { const m = /^(\d{1,2})h(\d{2})?/.exec(e.hora || ''); return m ? new Date(`${e.data}T${String(m[1]).padStart(2, '0')}:${m[2] || '00'}:00-03:00`).getTime() : null; };
+    // estado da B3 (mesma regra da faixa do Painel do pregão), no alto do bloco "Próximo evento"
+    function b3() {
+        const e = LX.estadoMercado(), dm = d => `${LX.weekday(d)} ${LX.brShort(d)}`;
+        const T = { aberto: ['Aberta', `futuros até ${e.fechaFut}`], pre: ['Pré-abertura', `abre às ${e.abreFut}`], pos: ['Encerrada', `reabre ${dm(e.reabre)}, ${e.abreFut}`], sem: ['Fechada hoje', `${e.motivo ? e.motivo + ' · ' : ''}reabre ${dm(e.reabre)}, ${e.abreFut}`] }[e.fase] || ['—', ''];
+        return `<p id="ed-b3" class="lx-ed-b3 lx-ed-b3-${e.fase}"><span class="lx-ed-b3-pt" aria-hidden="true"></span>B3 <strong>${T[0]}</strong> · ${esc(T[1])}</p>`;
+    }
+    function proximo() {
+        const evs = ((ST.cal && ST.cal.eventos) || []).map(e => ({ e, t: quando(e) })).filter(x => x.t && x.t > Date.now() && (x.e.importancia || 1) >= 2 && !((x.e.importancia || 1) >= 3 && x.t - Date.now() <= 90 * 6e4)).sort((a, b) => a.t - b.t);  // o que já está no Plantão não se repete aqui
+        const x = evs[0], el = $('ed-prox');
+        if (!x) { el.innerHTML = b3() + '<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2><p class="lx-ed-meta">Nenhum dado relevante na agenda dos próximos dias.</p>'; return; }
+        const d = new Date(x.t), dia = x.e.data === hojeISO() ? 'hoje' : `${LX.weekday(LX.parseISO(x.e.data))} ${LX.brShort(LX.parseISO(x.e.data))}`;
+        el.innerHTML = b3() + `<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2>
+            <p class="lx-ed-prox-ev">${LX.calFlag && LX.calFlag[x.e.pais] || ''} ${esc(x.e.evento)}</p>
+            <p class="lx-ed-meta">${dia}, ${esc(x.e.hora)} (Brasília) · consenso: ${x.e.consenso ? esc(x.e.consenso) : 'não disponível'}${x.e.anterior ? ' · anterior: ' + esc(x.e.anterior) : ''}</p>
+            <a href="semana/" class="lx-ed-mais">Ver agenda da semana →</a>`;
+        void d;
+    }
+
+    /* ---------- Plantão: dado forte de hoje (antes, aguardando, publicado) ---------- */
+    function plantao() {
+        const el = $('ed-plantao'), agora = Date.now();
+        const c = ((ST.cal && ST.cal.eventos) || []).map(e => ({ e, t: quando(e) }))
+            .filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t - 90 * 6e4 <= agora && agora <= x.t + 3 * 36e5)
+            .sort((a, b) => Math.abs(a.t - agora) - Math.abs(b.t - agora))[0];
+        if (!c) { el.hidden = true; el.innerHTML = ''; return; }
+        const { e, t } = c, saiu = e.resultado != null && e.resultado !== '';
+        const estado = saiu ? 'Publicado' : agora < t ? 'Programado' : 'Aguardando o dado';
+        const s = Math.max(0, Math.floor((t - agora) / 1000)), cont = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        const v = (rot, x) => `<div><span class="lx-ed-pl-rot">${rot}</span><strong${x === 'Não disponível' ? ' class="lx-ed-pl-nd"' : ''}>${x}</strong></div>`;
+        el.innerHTML = `<div class="lx-ed-pl-cab"><span class="lx-ed-pl-selo">Plantão Lectnex</span><span class="lx-ed-pl-est">${estado}</span></div>
+            <div class="lx-ed-pl-corpo"><h2 class="lx-ed-pl-tit">${LX.calFlag && LX.calFlag[e.pais] || ''} ${esc(e.evento)}</h2>
+            <div class="lx-ed-pl-vals">${saiu ? v('Resultado', esc(e.resultado)) : agora < t ? v('Tempo para a divulgação', `<span data-pl-cont data-pl-alvo="${t}">${cont}</span>`) : v('Horário programado', esc(e.hora) + ' · aguardando a fonte oficial')}
+            ${v('Consenso', e.consenso ? esc(e.consenso) : 'Não disponível')}${v('Anterior', e.anterior ? esc(e.anterior) : 'Não disponível')}</div></div>
+            <p class="lx-ed-meta">Horário oficial: ${esc(e.hora)}, Brasília${e.nota ? ' · ' + esc(e.nota) : ''}</p>`;
+        el.hidden = false;
+    }
+
+    /* ---------- blocos por tema ---------- */
+    function temas(usadas) {
+        const { lista } = noticias(), fora = new Set(usadas.map(n => n.titulo));
+        const T = [['juros', 'Juros & Macro'], ['dolar', 'Dólar & Câmbio'], ['bolsa', 'Bolsa brasileira'], ['global', 'Mercados globais'], ['empresas', 'Empresas']];
+        $('ed-temas').innerHTML = T.map(([k, rot]) => {
+            const ns = lista.filter(n => n.tema.k === k && !LEVE.test(n.titulo) && !fora.has(n.titulo) && Date.now() - n.t < 36 * 36e5).slice(0, 3);
+            if (!ns.length) return '';
+            return `<section class="lx-ed-tema" aria-label="${rot}"><h2 class="lx-ed-h2">${rot}</h2><div class="lx-ed-tema-grade">${ns.map(n => `<article>
+                <h3 class="lx-ed-titulo lx-ed-titulo-p"><a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
+                <p class="lx-ed-meta">${hmDe(n.quando)}${diaDe(n.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(n.quando)) : ''} · ${fonteLink(n)}</p></article>`).join('')}</div></section>`;
+        }).join('');
+    }
+
+    /* ---------- Assista ---------- */
+    function assista() {
+        const eps = ((ST.videos && ST.videos.episodios) || []).slice(0, 3), el = $('ed-assista');
+        if (!eps.length) { el.hidden = true; return; }
+        const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+        el.innerHTML = `<div class="lx-ed-tl-head"><h2 id="ed-assista-t" class="lx-ed-h2">Assista · Lex e Tio Beto</h2><a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" class="lx-ed-mais">Todos os episódios →</a></div>
+            <p class="lx-ed-meta">Série de educação financeira do Lectnex, um episódio por vez.</p>
+            <div class="lx-ed-videos">${eps.map(v => `<figure class="lx-ed-video"><video controls preload="none" playsinline ${v.capa ? `poster="${esc(v.capa)}"` : ''} src="${esc(v.video)}" aria-label="${esc(v.titulo)}"></video>
+                <figcaption><strong>${esc(v.titulo)}</strong><span class="lx-ed-meta">${LX.weekday(LX.parseISO(v.data))} ${LX.brShort(LX.parseISO(v.data))}${v.duracao_s ? ' · ' + dur(v.duracao_s) : ''}</span></figcaption></figure>`).join('')}</div>`;
+        el.hidden = false;
+    }
+
+    /* ---------- carregar e atualizar ---------- */
+    const pegar = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
+    const pegarNoticias = () => { const t = Math.floor(Date.now() / 6e4); return pegar(AOVIVO + '?t=' + t).then(n => n || pegar('data/noticias-agora.json?t=' + t)); };
+    function tudo() { let usadas = []; try { usadas = capa(); } catch (err) { console.error(err); } try { linha(); } catch (err) { console.error(err); } notaAntenor(); proximo(); plantao(); temas(usadas); assista(); }
+    Promise.all([pegarNoticias().then(n => ST.noticias = n), pegar('data/notas.json').then(n => ST.notas = n), pegar('data/destaque.json').then(n => ST.destaque = n),
+                 LX.dados('calendario').then(c => ST.cal = c), pegar('data/videos.json').then(v => ST.videos = v)]).finally(tudo);
+    setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
+    // contagem regressiva: só o número muda a cada segundo; o bloco todo é refeito a cada 30 s (entra, muda de estado ou sai)
+    setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (!s) plantao(); }, 1000);
+    setInterval(() => { plantao(); proximo(); }, 30000);
+    setInterval(() => LX.dados('calendario', true).then(c => { if (c) { ST.cal = c; proximo(); plantao(); } }), 5 * 6e4);
+})();

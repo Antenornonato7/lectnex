@@ -62,12 +62,12 @@ def head(titulo, desc, url, extra_ld, img=None):
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{img}">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-    <script>try{{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}}catch(e){{document.documentElement.classList.add('dark')}}</script>
+    <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={v}">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="stylesheet" href="assets/icons/phosphor.css?v={v}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261217c">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261218a">
 </head>
 <body data-page="semana" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/semana.py. Não edite à mão. -->

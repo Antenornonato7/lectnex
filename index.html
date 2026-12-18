@@ -33,15 +33,15 @@
     <meta name="twitter:description" content="Painel do mercado brasileiro em segundos: Selic, CDI, IPCA e PTAX do Banco Central, câmbio ao vivo, agenda de Copom, payroll e vencimentos B3, mercados globais.">
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-mercado.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebSite", "@id": "https://lectnex.com.br/#site", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://lectnex.com.br/#org"}}, {"@type": "WebPage", "name": "Mercado Hoje: Selic, Dólar, Agenda e Notícias | Lectnex", "url": "https://lectnex.com.br/", "description": "Painel do mercado brasileiro em segundos: Selic, CDI, IPCA e PTAX do Banco Central, câmbio ao vivo, agenda de Copom, payroll e vencimentos B3, mercados globais.", "isPartOf": {"@id": "https://lectnex.com.br/#site"}}]}</script>
-    <script>try{if(localStorage.getItem('lectnex-theme')!=='light')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){document.documentElement.classList.add('dark')}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261217c">
+    <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261218a">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261217c">
-    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261217c">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218a">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261218a">
 </head>
-<body data-page="mercado" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
+<body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
@@ -53,9 +53,52 @@
     <div id="lx-next" style="display:none !important"></div>
     
 
-    <section id="mesa" data-sem-glossario class="py-5 sm:py-6" aria-label="Mesa de acompanhamento">
+    <!-- ================================================================================= -->
+    <!-- COBERTURA EDITORIAL (direção editorial v3, 17/12/2026): plantão · manchete · secundárias · Pregão Hoje ·    -->
+    <!-- Nota do Antenor · próximo evento · temas · Assista. Montada por assets/lectnex-editorial.js; nada inventado:  -->
+    <!-- bloco sem dado real fica escondido.                                                                          -->
+    <!-- ================================================================================= -->
+    <main id="ed" class="lx-ed" data-sem-glossario aria-labelledby="ed-h1">
+        <div class="lx-ed-wrap">
+            <h1 id="ed-h1" class="sr-only">Lectnex: a notícia que move o mercado. Mini índice (WIN), mini dólar (WDO) e juros (DI) hoje</h1>
+            <section id="ed-plantao" class="lx-ed-plantao" hidden aria-live="polite"></section>
+            <div class="lx-ed-grid">
+                <article id="ed-lead" class="lx-ed-lead" aria-label="Manchete principal"><p class="lx-ed-carregando">Carregando a cobertura do dia…</p></article>
+                <section id="ed-nota" class="lx-ed-nota" hidden aria-labelledby="ed-nota-t"></section>
+                <section id="pregao-hoje" class="lx-ed-timeline" aria-labelledby="ph-t">
+                    <div class="lx-ed-tl-head">
+                        <h2 id="ph-t" class="lx-ed-h2">Pregão Hoje</h2>
+                        <div class="lx-ed-filtros" role="group" aria-label="Filtrar por mercado">
+                            <button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="WIN" aria-pressed="false">WIN</button><button type="button" data-f="WDO" aria-pressed="false">WDO</button><button type="button" data-f="DI" aria-pressed="false">DI</button>
+                        </div>
+                    </div>
+                    <p id="ph-sub" class="lx-ed-meta"></p>
+                    <button type="button" id="ph-novas" class="lx-ed-novas" hidden></button>
+                    <ol id="ph-lista" class="lx-ed-tl"></ol>
+                    <a href="hoje.html" class="lx-ed-mais">Ver cobertura completa →</a>
+                </section>
+                <div id="ed-sec" class="lx-ed-sec" aria-label="Outras notícias em destaque"></div>
+                <section id="ed-prox" class="lx-ed-prox" aria-labelledby="ed-prox-t"></section>
+            </div>
+            <div id="ed-temas" class="lx-ed-temas"></div>
+            <section id="ed-assista" class="lx-ed-assista" hidden aria-labelledby="ed-assista-t"></section>
+            <nav class="lx-ed-acessos" aria-label="Ferramentas e páginas do Lectnex">
+                <h2 class="lx-ed-h2">Ferramentas</h2>
+                <div>
+                    <a href="semana/"><i class="ph ph-calendar-dots"></i>Agenda econômica</a>
+                    <a href="futuros.html#risco"><i class="ph ph-shield-check"></i>Calculadora de risco</a>
+                    <a href="vencimento-mini-indice-mini-dolar.html"><i class="ph ph-calendar-check"></i>Vencimentos WIN e WDO</a>
+                    <a href="macro.html"><i class="ph ph-bank"></i>Macro &amp; Juros</a>
+                    <a href="#termometro"><i class="ph ph-thermometer-simple"></i>Termômetro e setores</a>
+                    <a href="laboratorio.html"><i class="ph ph-graduation-cap"></i>Academia Lectnex</a>
+                </div>
+            </nav>
+        </div>
+    </main>
+
+    <section id="mesa" data-sem-glossario class="py-5 sm:py-6 lx-ed-painel" aria-labelledby="mesa-t">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 class="sr-only">Mercado Hoje: agenda, juros, dólar e o que mexe com a B3 no dia</h1>
+            <div class="lx-ed-painel-head"><h2 id="mesa-t" class="lx-ed-h2">Painel do pregão</h2><span class="lx-ed-meta">síntese do dia, cotações, agenda e indicadores</span></div>
             <div class="lx-home-grid">
                 <article id="ms-resumo" class="lx-home-editorial min-w-0 lx-editorial" aria-labelledby="ms-resumo-t">
                         <span id="ms-resumo-quando" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-lect-orange">Leitura do Dia · 17/12/2026</span>
@@ -356,7 +399,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261217c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261218a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
@@ -878,6 +921,7 @@
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
+    <script src="assets/lectnex-editorial.js?v=20261218a" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>
