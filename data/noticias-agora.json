@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T11:38-03:00",
+  "atualizado_em": "2026-12-18T12:08-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     164209.0
+     164113.0
     ],
     [
-     "11:23",
-     164222.0
+     "11:25",
+     163868.0
+    ],
+    [
+     "11:30",
+     164180.0
+    ],
+    [
+     "11:35",
+     163921.0
+    ],
+    [
+     "11:40",
+     164096.0
+    ],
+    [
+     "11:45",
+     163836.0
+    ],
+    [
+     "11:50",
+     163920.0
+    ],
+    [
+     "11:53",
+     163922.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.6787
+     5.683
     ],
     [
-     "11:38",
-     5.6802
+     "11:40",
+     5.681
+    ],
+    [
+     "11:45",
+     5.6881
+    ],
+    [
+     "11:50",
+     5.6902
+    ],
+    [
+     "11:55",
+     5.6901
+    ],
+    [
+     "12:00",
+     5.69
+    ],
+    [
+     "12:05",
+     5.6851
+    ],
+    [
+     "12:09",
+     5.6835
     ]
    ]
   },
@@ -390,7 +438,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
+    "ibov30": -0.26,
     "dolar30": 0.07
    },
    {
@@ -403,7 +451,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.26,
     "dolar30": 0.07
    },
    {
@@ -418,14 +466,28 @@
     "tickers": [
      "BPAC11"
     ],
-    "ibov30": null,
-    "dolar30": -0.09
+    "ibov30": -0.15,
+    "dolar30": -0.02
    },
    {
     "hora": "11:32",
     "titulo": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
     "fonte": "CNBC",
     "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.22
+   },
+   {
+    "hora": "12:02",
+    "titulo": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
     "impacto": "alto",
     "ativos": [
      "WDO",
@@ -783,6 +845,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publicado": "2026-12-18T12:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -812,7 +886,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T11:38-03:00",
+ "atualizado_em": "2026-12-18T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -828,10 +902,33 @@
  ],
  "noticias": [
   {
+   "titulo": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publicado": "2026-12-18T12:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
+   "publicado": "2026-12-18T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
-   "publicado": "2026-12-18T11:32-03:00",
+   "publicado": "2026-12-18T11:48-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -912,17 +1009,6 @@
    "tickers": []
   },
   {
-   "titulo": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
-   "publicado": "2026-12-18T10:39-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa cai com Orçamento de 2027 em foco; 5 coisas para saber antes de investir hoje (18)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdkMxS0JyTkFUeHVPdC1aeUo0eTZJek5tYWk2MjhFZGF2dUFBbFRlRHZpaHlrZWE3ZFhVZnBEWS11MERnano4WWJuVWJGNlFpTTI1dG1QS2hhVFktWkZpY25MNllCeEpETXN2Y1lsSQ?oc=5",
@@ -930,29 +1016,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Descubra como buscar renda semanal em dólar sem precisar sair do Brasil",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOREJhTlBrTTR3Vm4zajZTVUcwVnlJeDN0OFhlSlFiVlZnQ1JsZ0d0OEsycmlvNzh0Y2hwOTVTTEVvUVRQM2VNajVvb2NxQlpuUWpOZWFaeXBqbUNPZ1lMdUZxQzVGWHdRR1pZLXNTYkptRWt2V2hBRm0zOUhyTlpoRWFnUlpKYlJJUkNtOHpNemoyOHpQWnZfTTRhY0IwQnpOT0pWUUFyWTJvdVR3S2tyU01R?oc=5",
-   "publicado": "2026-12-18T10:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar abre próximo da estabilidade com fiscal e cenário externo",
-   "fonte": "Folha",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVkd6bFA5eWc3eWJpaUhVNmlMOC1acmk4WlUtWllxaU5NZXJYNlZ3TDNMcFgxQWpTTHh2MGRuN0tOcHltQVFOVDU2NnpkMndYT3FaQ182TTZheTd5c2lPc2N1WUpaRjN3eUdXT3NVY3NuM0NUajZoNm1BWG5aNUVaVjJqczNTMU5RMFpORmVOcjFzazBlSFV3Wkpwb0MzcDI0S1cxMnNXOU5fVnJKMXA0SjQ4Tm1mQQ?oc=5",
-   "publicado": "2026-12-18T09:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
@@ -977,17 +1040,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe ante o real com aprovação do Orçamento de 2027 no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMmQ5X3F6YlpwaFYzMkJDUWppNmFuaWRaQS01R2g0aWIxWU5qVW5seWU0NzFuSHZZX2RBUkxpWGx3Mkotemlna0JlOUhGTDI5Nm96bmJ1OGwyb0xfa2w0ZnNMQVFJNlZETTJpNEJXdlFzUkxNOWRRd3RaRkNBb1d2YXNYRDdSaWNoZ0lNajdFZ0JJMUVxendKeFNNY0JjNmtGOWhoR25R?oc=5",
-   "publicado": "2026-12-18T09:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
