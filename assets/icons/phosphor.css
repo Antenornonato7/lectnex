@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=3d824df4") format("woff");
+  src: url("./Phosphor.woff?v=b598d693") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -198,6 +198,9 @@
 }
 .ph.ph-eye:before {
   content: "\e220";
+}
+.ph.ph-facebook-logo:before {
+  content: "\e226";
 }
 .ph.ph-factory:before {
   content: "\e760";
@@ -433,6 +436,9 @@
 .ph.ph-warning-octagon:before {
   content: "\e4e4";
 }
+.ph.ph-whatsapp-logo:before {
+  content: "\e5d0";
+}
 .ph.ph-wrench:before {
   content: "\e5d4";
 }
@@ -447,7 +453,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=3d824df4") format("woff");
+  src: url("./Phosphor-Bold.woff?v=b598d693") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -643,6 +649,9 @@
 }
 .ph-bold.ph-eye:before {
   content: "\e220";
+}
+.ph-bold.ph-facebook-logo:before {
+  content: "\e226";
 }
 .ph-bold.ph-factory:before {
   content: "\e760";
@@ -878,6 +887,9 @@
 .ph-bold.ph-warning-octagon:before {
   content: "\e4e4";
 }
+.ph-bold.ph-whatsapp-logo:before {
+  content: "\e5d0";
+}
 .ph-bold.ph-wrench:before {
   content: "\e5d4";
 }
@@ -892,7 +904,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=3d824df4") format("woff");
+  src: url("./Phosphor-Fill.woff?v=b598d693") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1088,6 +1100,9 @@
 }
 .ph-fill.ph-eye:before {
   content: "\e220";
+}
+.ph-fill.ph-facebook-logo:before {
+  content: "\e226";
 }
 .ph-fill.ph-factory:before {
   content: "\e760";
@@ -1323,6 +1338,9 @@
 .ph-fill.ph-warning-octagon:before {
   content: "\e4e4";
 }
+.ph-fill.ph-whatsapp-logo:before {
+  content: "\e5d0";
+}
 .ph-fill.ph-wrench:before {
   content: "\e5d4";
 }
@@ -1337,7 +1355,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=3d824df4") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=b598d693") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1802,6 +1820,14 @@
 }
 .ph-duotone.ph-eye:after {
   content: "\e221";
+  margin-left: -1em;
+}
+.ph-duotone.ph-facebook-logo:before {
+  content: "\e226";
+  opacity: 0.2;
+}
+.ph-duotone.ph-facebook-logo:after {
+  content: "\e227";
   margin-left: -1em;
 }
 .ph-duotone.ph-factory:before {
@@ -2426,6 +2452,14 @@
 }
 .ph-duotone.ph-warning-octagon:after {
   content: "\e4e5";
+  margin-left: -1em;
+}
+.ph-duotone.ph-whatsapp-logo:before {
+  content: "\e5d0";
+  opacity: 0.2;
+}
+.ph-duotone.ph-whatsapp-logo:after {
+  content: "\e5d1";
   margin-left: -1em;
 }
 .ph-duotone.ph-wrench:before {

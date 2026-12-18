@@ -44,7 +44,7 @@ HEAD = '''<!DOCTYPE html>
     <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="stylesheet" href="assets/icons/phosphor.css?v={{V}}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261214e">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261217c">
 </head>
 <body data-page="futuros" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/ferramentas.py. Não edite à mão. -->
