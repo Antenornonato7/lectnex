@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T13:09-03:00",
+  "atualizado_em": "2026-12-18T13:38-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     164517.0
+     164595.0
     ],
     [
-     "12:54",
-     164585.0
+     "12:55",
+     164706.0
+    ],
+    [
+     "13:00",
+     164928.0
+    ],
+    [
+     "13:05",
+     165022.0
+    ],
+    [
+     "13:10",
+     165192.0
+    ],
+    [
+     "13:15",
+     165013.0
+    ],
+    [
+     "13:20",
+     165143.0
+    ],
+    [
+     "13:24",
+     165198.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.6735
+     5.6746
     ],
     [
-     "13:09",
-     5.6737
+     "13:10",
+     5.6746
+    ],
+    [
+     "13:15",
+     5.6756
+    ],
+    [
+     "13:20",
+     5.6681
+    ],
+    [
+     "13:25",
+     5.667
+    ],
+    [
+     "13:30",
+     5.6682
+    ],
+    [
+     "13:35",
+     5.6716
+    ],
+    [
+     "13:39",
+     5.6706
     ]
    ]
   },
@@ -621,6 +669,19 @@
     "dolar30": -0.25
    },
    {
+    "hora": "12:52",
+    "titulo": "Pacote fiscal melhora primário em R$ 22 bi em 2027, mas dívida vai a 110% do PIB em 2037, diz IFI",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ifi-pacote-fiscal-melhora-primario-divida-pib/",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.33,
+    "dolar30": -0.11
+   },
+   {
     "hora": "12:58",
     "titulo": "Dólar ‘casado’ tem leve piora e sinaliza saída de capital nesta sexta",
     "fonte": "Valor",
@@ -630,8 +691,21 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": 0.3,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "13:13",
+    "titulo": "Impacto do pacote fiscal é metade do que o governo projeta, diz IFI",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/impacto-do-pacote-fiscal-e-metade-do-que-o-governo-projeta-diz-ifi.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    }
   ]
  },
@@ -1018,6 +1092,17 @@
    "tickers": []
   },
   {
+   "titulo": "Pacote fiscal melhora primário em R$ 22 bi em 2027, mas dívida vai a 110% do PIB em 2037, diz IFI",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ifi-pacote-fiscal-melhora-primario-divida-pib/",
+   "publicado": "2026-12-18T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar ‘casado’ tem leve piora e sinaliza saída de capital nesta sexta",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQODVwcUZRbW5QS1A4VWRGRGFyOFZoS3l2THBsUmpDZl90UmhLb01ySlN1QllIc0JwMGxRdkxyX1FBVEhZTGFaYk1DTnhuZEFqc2RaQ3VaMFlrY2MxZ0czOVk0b3pLTFZ3WHBtTE5yV0ZkOGNwUU9TQllUYXFSM0RXQi0wdVhxbXlyS2Fnb09UZkxVdW5ZU1JlMlJ1U0JOWUl4Zl9EQU44aElnSk9yYnctMVRQWTBDTUs1ZDdxZnh6MlhpVW_SAdIBQVVfeXFMTmV0aFFoT0NaV19haEdzUWJXeTVYZ0dZMmxUUS05Nm90VVhLTnZIbmdHU0JCMkJJcmVxQlpaSTVINGJ6T3J6aXhMdGJLTHk5RXlIbVlWU2VHcVRwcVB2RFk2MUN6aHVOQ0ZCSDl5UjlGWnlHSFhNVHExUWhsa1NLWDlsN0V5VkgwWFB5MWI5elMwN2UyWGNqa3VGRXJxSG5iTHVkMEtkRDQ0YUcyVEdiOVBkWUQxWXp6MThTd3NkUXJJdThPeDZIb0tibGtHNGlfTEJR?oc=5",
@@ -1025,6 +1110,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Impacto do pacote fiscal é metade do que o governo projeta, diz IFI",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/impacto-do-pacote-fiscal-e-metade-do-que-o-governo-projeta-diz-ifi.shtml",
+   "publicado": "2026-12-18T13:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   }
@@ -1056,7 +1152,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T13:09-03:00",
+ "atualizado_em": "2026-12-18T13:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1064,12 +1160,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Impacto do pacote fiscal é metade do que o governo projeta, diz IFI",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/impacto-do-pacote-fiscal-e-metade-do-que-o-governo-projeta-diz-ifi.shtml",
+   "publicado": "2026-12-18T13:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar ‘casado’ tem leve piora e sinaliza saída de capital nesta sexta",
    "fonte": "Valor",
@@ -1078,6 +1184,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Pacote fiscal melhora primário em R$ 22 bi em 2027, mas dívida vai a 110% do PIB em 2037, diz IFI",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ifi-pacote-fiscal-melhora-primario-divida-pib/",
+   "publicado": "2026-12-18T12:52-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1114,29 +1231,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Bitcoin hoje: dólar perde força, criptomoedas disparam, mas ameaça dos juros continua no radar",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMjhwVE02M1NGNTZVNVlOeFhpVmdicjhZa0N0SkhDVkFCNnEzZkM1U3J5eEZvQy1FbVp1djBHOGN1SGJlakF0Q19leElTNHNXWHo3WDVHUTVuRVpzLU1oMXRCaWp4MmNQV3MxTzlOeFZNQUdMWjV4Sm1raDVwdlJUQ0FIR09MMnBMMVFpWlZ6U2RCX1JHeFVXdmdVQVpqcmxQajhQTXJxVDJHQW9QQlUzR1BUTVpMQQ?oc=5",
-   "publicado": "2026-12-18T11:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa perde força com blue chips e cautela no Brasil e no exterior; dólar fica de lado",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CSVBYT2JsaV9HdmR2RHdacXo3WUd3VkZhMWhiZktyajQ4cmwtVWlMd1JkLWJkZkpqM212SDEwMEstbnZET19EVVozRVh1Yl9wNGcyTml3ZTczcHBSbEVzcUFGTVpfNl9wWXdv?oc=5",
-   "publicado": "2026-12-18T11:12-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
