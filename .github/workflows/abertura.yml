@@ -1,0 +1,28 @@
+# Abertura em 1 minuto (home do site): o exterior de madrugada em data/abertura.json.
+# Horário: 8h40 de Brasília em dia de pregão, definido em coletor/relogio.py (workflow "Relógio").
+name: Abertura do dia
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abertura
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar o exterior
+        run: python3 coletor/abertura.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/abertura.json
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "abertura: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi

@@ -56,7 +56,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const SECOES = { ws: 'Área de trabalho', rc: 'Análises', il: 'Laboratório', sy: 'Sistema' };
     const GRUPOS = [
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
-            ['visao', 'Visão geral', 1, true]] },
+            ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
             ['market', 'Visão do mercado', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
@@ -103,7 +103,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         backtest: ['Só com histórico real e licenciado; para o WIN intradiário falta fonte gratuita de barras de minuto', 'Regras do Âncora e do SMC só a partir do código que você fornecer'],
         montecarlo: ['Monte Carlo e curva de Kelly ligados ao seu diário'], quantlab: ['Walk-forward, fora da amostra, sensibilidade e bootstrap, sem look-ahead'],
         documentos: ['Leitura de balanços e relatórios com cálculo determinístico'], inteligencia: ['Resumo de mercado com dados do próprio terminal'], relatorios: ['Relatórios periódicos do patrimônio e do diário'],
-        backups: ['Exportação completa dos seus dados e restauração']
+        backups: ['Exportação completa dos seus dados e restauração'],
+        site: ['Nota do Antenor e frase da Abertura das 8h45, escritas aqui e mostradas no site (só o que estiver publicado)']
     };
     const FERRAMENTAS = [];
     const ATALHOS = {};  // sem links para o site público: tudo acontece dentro do terminal
@@ -2141,7 +2142,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>${sel}`;
     }
     const CTX = {
-        sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m),
+        sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira(), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS

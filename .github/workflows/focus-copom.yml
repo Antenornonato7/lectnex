@@ -1,0 +1,18 @@
+# Teste semanal: a página Copom está com o Focus por reunião em dia? Falha = e-mail do GitHub (e alerta do Relógio).
+# Horário: terça, 7h55 de Brasília (o Focus sai na segunda), definido em coletor/relogio.py (workflow "Relógio").
+name: Teste do Focus (Copom)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir copom.html
+        run: python3 tests/focus_copom.py

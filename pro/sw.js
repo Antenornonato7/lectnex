@@ -3,7 +3,7 @@
    Nunca guarda respostas do Supabase (outro domínio, passa direto), arquivos de dados (/data/) nem cotações:
    sem internet, o terminal mostra a página "sem conexão" em vez de números antigos.
    Atualização controlada: a versão nova espera; a página oferece "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-pro-20261214c';
+const VERSAO = 'lx-pro-20261218a';
 const BASE = ['offline.html', 'offline.js', 'pro.css?v=20261214c', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).catch(() => { })); });
