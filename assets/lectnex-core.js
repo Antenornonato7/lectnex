@@ -3,7 +3,7 @@
    - Dados reais: Banco Central (SGS / PTAX / Focus) e AwesomeAPI (câmbio, cripto)
    - Calendário B3: feriados, dias úteis, vencimentos de WIN, WDO, DI1 e opções
    - Status dos pregões, relógio, tema claro/escuro e widgets TradingView
-   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261030c"></script>
+   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261217c"></script>
    ===================================================================================== */
 (function () {
     'use strict';
@@ -29,7 +29,8 @@
     // Newsletter (Buttondown): usuário da conta. Vazio = formulários de inscrição ficam escondidos.
     LX.config.newsletter = 'lectnex';
     LX.config.telegram = 'lectnex';   // canal público t.me/lectnex
-    LX.config.discord = 'https://discord.gg/kM6YcQA82P';   // convite permanente do servidor (criado pelo bot, entra em #boas-vindas)
+    LX.config.discord = 'https://discord.gg/kM6YcQA82P';
+    LX.config.whatsapp = '';   // link do canal do WhatsApp (https://whatsapp.com/channel/...); vazio = o link não aparece no topo   // convite permanente do servidor (criado pelo bot, entra em #boas-vindas)
     LX.config.onesignal = 'c0be7d93-6afb-4bb0-bf56-6f9171302071';
     LX.config.ga = 'G-5D8GS46BN1';   // Google Analytics 4 (ID G-XXXXXXX). Vazio = desligado. Só grava cookies depois do "Aceitar" (LGPD).
     LX.config.onesignalSafari = 'web.onesignal.auto.201c9c11-2835-4563-82b9-55a6f9094e87';         // App ID do OneSignal (notificações no celular); vazio = desligado
@@ -288,6 +289,12 @@
     /* ------------------------------------------------------------------ RELÓGIO */
     function tickClock() {
         const t = LX.nowBRT();
+        document.querySelectorAll('[data-lx-data]').forEach(el => {
+            const dia = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'][t.getDay()];
+            const mes = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][t.getMonth()];
+            const txt = `<span class="hidden sm:inline">Brasília, ${dia}, ${t.getDate()} de ${mes} de ${t.getFullYear()}</span><span class="sm:hidden">${dia.charAt(0).toUpperCase() + dia.slice(1, 3)}, ${pad(t.getDate())}/${pad(t.getMonth() + 1)}</span> · ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+            if (el.innerHTML !== txt) el.innerHTML = txt;
+        });
         document.querySelectorAll('[data-lx-clock]').forEach(el => {
             el.textContent = `${LX.weekday(t)} ${LX.brShort(t)} · ${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())} BRT`;
         });
@@ -550,28 +557,58 @@
         for (let i = 0; i < 20; i++) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', `M -60 ${220 + i * 6} C 180 ${70 + i * 8}, 460 ${330 - i * 7}, 860 ${30 + i * 6}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1'); svg.appendChild(p); }
         return svg;
     };
+    /* Faixa de cotações (abaixo do cabeçalho): Ibovespa, dólar, euro, bitcoin, as ações acompanhadas, Selic e CDI.
+       No Mercado Hoje, Ibovespa e dólar vêm da mesma fonte dos outros blocos da página (LX.mesaAtivo), para os números baterem. */
+    LX.ticker = function () {
+        const el = document.getElementById('lx-ticker'); if (!el) return;
+        const sinal = v => v > 0 ? '+' : v < 0 ? '−' : '';
+        const it = (rot, val, v, href, titulo) => `<a class="lx-tk-it" href="${href}"${titulo ? ` title="${LX.esc(titulo)}"` : ''}><b>${rot}</b><span>${val}</span>${v != null && isFinite(v) ? `<span class="${LX.signClass(v)}">${sinal(v)}${LX.num(Math.abs(v), 2)}%</span>` : ''}</a>`;
+        const pinta = c => {
+            const D = LX.data || {}, fx = D.fx || {}, val = x => x && typeof x === 'object' ? x.value : x;
+            const mIb = LX.mesaAtivo && LX.mesaAtivo('IBOV'), mUs = LX.mesaAtivo && LX.mesaAtivo('USDBRL');
+            const ibC = c && (c.itens || []).find(x => x.ticker === 'IBOV');
+            const ib = mIb && mIb.preco != null ? { p: mIb.preco, v: mIb.var } : ibC ? { p: ibC.preco, v: ibC.var_pct } : null;
+            const us = mUs && mUs.preco != null ? { p: mUs.preco, v: mUs.var } : fx.USDBRL ? { p: +fx.USDBRL.bid, v: +fx.USDBRL.pct } : null;
+            const h = [];
+            if (ib) h.push(it('IBOV', LX.num(ib.p, 0), ib.v, 'index.html', 'Ibovespa à vista'));
+            if (us) h.push(it('USD/BRL', LX.num(us.p, 4), us.v, 'index.html', 'Dólar comercial'));
+            if (fx.EURBRL) h.push(it('EUR/BRL', LX.num(+fx.EURBRL.bid, 4), +fx.EURBRL.pct, 'index.html', 'Euro comercial'));
+            if (fx.BTCBRL) h.push(it('BTC/BRL', LX.num(+fx.BTCBRL.bid, 0), +fx.BTCBRL.pct, 'index.html', 'Bitcoin em reais'));
+            ((c && c.itens) || []).filter(x => x.ticker !== 'IBOV' && x.preco != null).forEach(x => h.push(it(LX.esc(x.ticker), LX.num(x.preco, 2), x.var_pct, `acoes.html?ticker=${encodeURIComponent(x.ticker)}`, x.nome || x.ticker)));
+            if (val(D.selic) != null) h.push(it('SELIC', LX.num(val(D.selic), 2) + '%', null, 'copom.html', 'Meta Selic (Banco Central)'));
+            if (val(D.cdi) != null) h.push(it('CDI', LX.num(val(D.cdi), 2) + '%', null, 'macro.html', 'CDI ao ano (Banco Central)'));
+            if (!h.length) { el.innerHTML = ''; return; }
+            const lista = h.join('<span class="lx-tk-sep" aria-hidden="true"></span>');
+            const html = `<span class="lx-tk-rot" title="Cada fonte tem o seu atraso: ações e Ibovespa ~15 a 30 min, câmbio em segundos"><i class="ph ph-clock"></i><span class="hidden sm:inline">Cotações </span>com atraso</span>
+                <div class="lx-tk-vp"><div class="lx-tk-trilho"><div class="lx-tk-grupo">${lista}<span class="lx-tk-sep" aria-hidden="true"></span></div><div class="lx-tk-grupo" aria-hidden="true" inert>${lista}<span class="lx-tk-sep"></span></div></div></div>`;
+            if (el.dataset.html === html) return;
+            el.dataset.html = html; el.innerHTML = html;
+            const g = el.querySelector('.lx-tk-grupo'); if (g) el.querySelector('.lx-tk-trilho').style.animationDuration = Math.max(25, Math.round(g.scrollWidth / 45)) + 's';
+        };
+        const carrega = fresco => LX.dados('cotacoes', fresco).then(c => { LX._tkCot = c; pinta(c); });
+        carrega(false);
+        if (!LX._tkOuvindo) {
+            LX._tkOuvindo = true;
+            const re = () => pinta(LX._tkCot);
+            ['lx:fx', 'lx:macro', 'lx:mesa'].forEach(ev => document.addEventListener(ev, re));
+            setInterval(() => carrega(true), 5 * 6e4);
+            setInterval(re, 6e4);
+        }
+    };
     LX.renderChrome = function (active) {
         const top = document.getElementById('lx-topbar');
+        // barra de utilidades: data por extenso (Brasília) e canais da comunidade
+        const canais = [
+            ['sobre.html#newsletter', 'ph-envelope-simple', 'Newsletter', ''],
+            LX.config.whatsapp ? [LX.config.whatsapp, 'ph-whatsapp-logo', 'WhatsApp', 'lx-util-wa'] : null,
+            LX.config.telegram ? ['https://t.me/' + LX.config.telegram, 'ph-telegram-logo', 'Telegram', 'lx-util-tg'] : null,
+            LX.config.discord ? [LX.config.discord, 'ph-discord-logo', 'Discord', 'lx-util-dc'] : null
+        ].filter(Boolean);
         if (top) top.innerHTML = `
-        <div class="bg-[#07111E] text-slate-300 border-b border-slate-800 text-[11px] font-mono tabular-nums">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap thin-scroll">
-            <div class="flex items-center gap-4">
-              <span data-lx-feed class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"></span>
-              <span class="text-slate-700">|</span>
-              <span data-lx-session="b3f" class="inline-flex items-center gap-1"></span>
-              <span data-lx-session="nyse" class="hidden sm:inline-flex items-center gap-1"></span>
-              <span data-lx-session="lse" class="hidden md:inline-flex items-center gap-1"></span>
-              <span class="text-slate-700">|</span>
-              <span class="lx-atraso" title="Cada fonte tem o seu atraso; o horário de cada cotação aparece junto do valor"><i class="ph ph-clock"></i>Cotações com atraso · varia por fonte</span>
-              <span class="text-slate-700">|</span>
-              <span>SELIC <strong class="text-white" data-lx="selic"></strong></span>
-              <span>CDI <strong class="text-lect-tealLight" data-lx="cdi"></strong></span>
-              <span class="hidden sm:inline">IPCA 12M <strong class="text-white" data-lx="ipca12m"></strong></span>
-              <span>USD/BRL <strong class="text-lect-orange" data-lx="usd"></strong> <span data-lx="usd-pct"></span></span>
-            </div>
-            <div class="flex items-center gap-3 text-[10px] text-slate-400">
-              <span data-lx-clock class="text-slate-300 font-semibold"></span>
-            </div>
+        <div class="lx-util">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lx-util-in">
+            <span class="lx-util-data"><span data-lx-data></span><span class="lx-util-sep hidden md:inline">·</span><span data-lx-session="b3f" class="hidden md:inline-flex items-center gap-1"></span></span>
+            <nav class="lx-util-links" aria-label="Canais do Lectnex">${canais.map(([h, ic, t, c]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="${c}" aria-label="${t}"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</nav>
           </div>
         </div>`;
         const head = document.getElementById('lx-header');
@@ -594,6 +631,8 @@
                 <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="lx-hbtn"><i class="ph ph-moon text-xl dark:hidden"></i><i class="ph ph-sun text-xl hidden dark:block"></i></button>
               </div>
             </div>`;
+            let tk = document.getElementById('lx-ticker');
+            if (!tk) { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
             // celular: barra fixa no rodapé com os 4 módulos principais + "Mais" (Laboratório/Aprender e ferramentas)
             let bar = document.getElementById('lx-tabbar');
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
@@ -620,54 +659,53 @@
             }
         }
         const foot = document.getElementById('lx-footer');
+        // rodapé: marca, seções, institucional e redes em colunas limpas; aviso legal e fontes na faixa de baixo
+        const lk = (h, t, extra) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="lx-foot-a"${extra || ''}>${t}</a>`;
+        const redes = [
+            ['https://www.instagram.com/lectnex.oficial/', 'ph-instagram-logo', 'Instagram'], ['https://www.tiktok.com/@lectnex', 'ph-tiktok-logo', 'TikTok'],
+            ['https://x.com/lectnex', 'ph-x-logo', 'X'], ['https://www.facebook.com/lectnex', 'ph-facebook-logo', 'Facebook'],
+            LX.config.telegram ? ['https://t.me/' + LX.config.telegram, 'ph-telegram-logo', 'Telegram'] : null,
+            LX.config.discord ? [LX.config.discord, 'ph-discord-logo', 'Discord'] : null,
+            LX.config.whatsapp ? [LX.config.whatsapp, 'ph-whatsapp-logo', 'WhatsApp'] : null
+        ].filter(Boolean);
         if (foot) foot.innerHTML = `
-        <footer class="bg-[#07111E] text-slate-400 border-t-2 border-lect-teal mt-12">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
-              <div class="lg:col-span-4 space-y-3">
-                <div class="text-2xl font-display font-bold text-white">Lect<span class="text-lect-tealLight">nex</span></div>
-                <p class="text-xs leading-relaxed">Leitura de mercado conectada à educação financeira: macroeconomia, juros, câmbio, futuros e ações da B3 explicados com dados oficiais.</p>
-                <div data-lx-news="compacto" class="hidden pt-2"></div>
+        <footer class="lx-foot">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lx-foot-grid">
+              <div class="lx-foot-marca">
+                <a href="index.html" class="lx-foot-logo" aria-label="Lectnex, página inicial">Lect<span>nex</span></a>
+                <p>Leitura de mercado conectada à educação financeira: juros, câmbio, futuros e ações da B3 explicados com dados oficiais.</p>
+                <a href="mailto:contato@lectnex.com.br" class="lx-foot-a lx-foot-ic"><i class="ph ph-envelope-simple"></i>contato@lectnex.com.br</a>
+                <div data-lx-news="compacto" class="hidden pt-1"></div>
               </div>
-              <div class="lg:col-span-3 space-y-1.5 font-mono text-xs">
-                <span class="text-white font-bold uppercase tracking-wider block mb-2">Módulos</span>
-                ${NAV.map(n => `<a href="${n.href}" data-nav="${n.key}" class="block hover:text-lect-tealLight">${n.label}</a>`).join('')}
-                <a href="glossario.html" class="block hover:text-lect-tealLight">Glossário do Trader</a>
-                <a href="semana/" class="block hover:text-lect-tealLight">Agenda da semana</a>
-                <a href="leitura/" class="block hover:text-lect-tealLight">Arquivo da Leitura</a>
-                <a href="comece.html" class="block hover:text-lect-tealLight">Comece por aqui</a>
-                <a href="sobre.html" class="block hover:text-lect-tealLight">Sobre o Lectnex</a>
-                <a href="pro.html" class="block text-lect-orange hover:text-lect-tealLight">Lectnex Pro · lista de espera</a>
-                <a href="hoje.html" class="block hover:text-lect-tealLight">O que mexeu hoje</a>
-                <a href="simulador.html" class="block hover:text-lect-tealLight">Simulador de pregão</a>
-                <a href="manchetes.html" class="block hover:text-lect-tealLight">Arquivo de manchetes</a>
-                <a href="status.html" class="block hover:text-lect-tealLight">Status do site</a>
-                <a href="privacidade.html" class="block hover:text-lect-tealLight">Privacidade e cookies</a>
-                <a href="termos.html" class="block hover:text-lect-tealLight">Termos de uso</a>
-                <button type="button" id="lx-install" class="hidden mt-2 items-center gap-1.5 px-2.5 py-1.5 border border-lect-tealLight/50 text-lect-tealLight hover:bg-lect-tealLight/10"><i class="ph-bold ph-download-simple"></i>Instalar app no celular</button>
-                <a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" class="mt-2 flex items-center gap-1.5 hover:text-lect-tealLight"><i class="ph-bold ph-instagram-logo"></i>Instagram @lectnex.oficial</a>
-                <a href="https://www.tiktok.com/@lectnex" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-lect-tealLight"><i class="ph-bold ph-tiktok-logo"></i>TikTok @lectnex</a>
-                <a href="https://x.com/lectnex" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-lect-tealLight"><i class="ph-bold ph-x-logo"></i>X @lectnex</a>
-                <a href="mailto:contato@lectnex.com.br" class="mt-2 flex items-center gap-1.5 hover:text-lect-tealLight"><i class="ph-bold ph-envelope-simple"></i>contato@lectnex.com.br</a>
-                <button type="button" id="lx-hc" class="mt-2 flex items-center gap-1.5 hover:text-lect-tealLight"><i class="ph-bold ph-circle-half"></i>Alto contraste</button>
-                <button type="button" data-lx-push class="hidden mt-2 items-center gap-1.5 px-2.5 py-1.5 border border-lect-orange/60 text-lect-orange hover:bg-lect-orange/10"><i class="ph-bold ph-bell-ringing"></i>Alertas no celular</button>
-                <span id="lx-install-ios" class="hidden mt-2 text-[10px] leading-snug text-slate-400"><i class="ph-bold ph-device-mobile"></i> iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" para usar como app.</span>
-              </div>
-              <div class="lg:col-span-5 space-y-1.5 font-mono text-[11px]">
-                <span class="text-white font-bold uppercase tracking-wider block mb-2">Fontes de dados</span>
-                <span class="block">• Selic, CDI, IPCA, PTAX e Focus: Banco Central do Brasil (SGS / Olinda) — oficiais</span>
-                <span class="block">• Câmbio: AwesomeAPI — cotações com atraso de alguns segundos · Intraday: Yahoo Finance (5 min)</span>
-                <span class="block">• Gráficos: widgets TradingView · Manchetes: Reuters, Valor, InfoMoney, Folha, Estadão e outros da nossa lista</span>
-                <span class="block">• Ações: brapi.dev (atraso de ~30 min) · Calendário de vencimentos: regras B3</span>
-                <span class="block text-amber-400/90">• Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos</span>
-              </div>
+              <nav aria-label="Seções">
+                <h2 class="lx-foot-tit">Seções</h2>
+                ${NAV.map(n => lk(n.href, n.label, ` data-nav="${n.key}"`)).join('')}
+                ${lk('copom.html', 'Copom')}${lk('semana/', 'Agenda da semana')}${lk('leitura/', 'Arquivo da Leitura')}${lk('glossario.html', 'Glossário do Trader')}${lk('simulador.html', 'Simulador de pregão')}
+              </nav>
+              <nav aria-label="Institucional">
+                <h2 class="lx-foot-tit">Institucional</h2>
+                ${lk('sobre.html', 'Sobre o Lectnex')}${lk('comece.html', 'Comece por aqui')}${lk('pro.html', 'Lectnex Pro · lista de espera')}${lk('status.html', 'Status do site')}${lk('mailto:contato@lectnex.com.br', 'Contato')}
+                <button type="button" id="lx-hc" class="lx-foot-a lx-foot-ic"><i class="ph ph-circle-half"></i>Alto contraste</button>
+                <button type="button" id="lx-install" class="hidden lx-foot-a lx-foot-ic"><i class="ph ph-download-simple"></i>Instalar app no celular</button>
+                <button type="button" data-lx-push class="hidden lx-foot-a lx-foot-ic text-lect-orange"><i class="ph ph-bell-ringing"></i>Alertas no celular</button>
+                <span id="lx-install-ios" class="hidden text-[11px] leading-snug"><i class="ph ph-device-mobile"></i> iPhone: Compartilhar → "Adicionar à Tela de Início".</span>
+              </nav>
+              <nav aria-label="Redes sociais">
+                <h2 class="lx-foot-tit">Redes sociais</h2>
+                ${redes.map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" class="lx-foot-a lx-foot-ic"><i class="ph ${ic}"></i>${t}</a>`).join('')}
+              </nav>
             </div>
-            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-slate-500">
-              <p class="max-w-4xl"><strong class="text-slate-300">Aviso legal:</strong> conteúdo exclusivamente educacional e informativo. Nada aqui constitui recomendação de compra, venda ou manutenção de valores mobiliários, nem relatório de análise nos termos da Resolução CVM nº 20. Operar derivativos envolve alavancagem e risco de perdas superiores ao capital. Rentabilidade passada ou simulada não garante resultado futuro. Confirme sempre dados e horários nas fontes oficiais.</p>
-              <div class="min-w-0 sm:max-w-[45%] flex flex-col items-start sm:items-end gap-1.5 font-mono">
-                <a href="status.html" id="lx-status" class="inline-flex items-start gap-1.5 text-slate-400 hover:text-lect-tealLight" title="Horário da última atualização de cada dado (Brasília) · ver página de status"><span class="lx-dot mt-1 shrink-0 w-2 h-2 rounded-full bg-slate-500"></span><span>Verificando dados…</span></a>
-                <span>&copy; ${new Date().getFullYear()} Lectnex</span>
+          </div>
+          <div class="lx-foot-base">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="lx-foot-linha">
+                <div><span>&copy; ${new Date().getFullYear()} Lectnex · Educação conectada ao mercado</span>
+                  <a href="status.html" id="lx-status" class="lx-foot-status" title="Horário da última atualização de cada dado (Brasília) · ver página de status"><span class="lx-dot shrink-0 w-2 h-2 rounded-full bg-slate-500"></span><span>Verificando dados…</span></a></div>
+                <nav class="lx-foot-legal" aria-label="Documentos legais"><a href="privacidade.html">Política de Privacidade</a><span aria-hidden="true">·</span><a href="termos.html">Termos de Uso</a><span aria-hidden="true">·</span><a href="privacidade.html#cookies">Cookies</a></nav>
               </div>
+              <p class="lx-foot-aviso"><strong>Aviso legal:</strong> conteúdo exclusivamente educacional e informativo. Nada aqui constitui recomendação de compra, venda ou manutenção de valores mobiliários, nem relatório de análise nos termos da Resolução CVM nº 20. Operar derivativos envolve alavancagem e risco de perdas superiores ao capital. Rentabilidade passada ou simulada não garante resultado futuro.</p>
+              <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (5 min), brapi.dev (ações, ~30 min) e widgets TradingView. Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p>
             </div>
           </div>
         </footer>`;
@@ -1030,7 +1068,7 @@
             return `<span class="inline-flex items-center gap-2"><i class="ph-fill ph-warning"></i><strong>Último pregão do ${c.code}: ${when}</strong><span class="opacity-90">→ a liquidez migra para o ${c.next ? c.next.code : 'próximo contrato'}</span></span>`;
         }).filter(Boolean);
         if (!msgs.length) { if (el) el.remove(); return; }
-        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; head.insertAdjacentElement('afterend', el); }
+        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; (document.getElementById('lx-ticker') || head).insertAdjacentElement('afterend', el); }
         const hot = msgs.some(m => m.includes('HOJE'));
         el.className = (hot ? 'bg-rose-600' : 'bg-lect-orange') + ' text-white font-mono text-[11px]';
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver placar de vencimento →</a></div>`;
@@ -1056,7 +1094,7 @@
         const head = document.getElementById('lx-header'); if (!head || document.getElementById('lx-next')) return;
         const el = document.createElement('div'); el.id = 'lx-next'; el.className = NB_BASE + ' text-slate-500';
         el.innerHTML = '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2"><i class="ph-bold ph-timer text-lect-orange"></i>carregando agenda…</div>';
-        head.insertAdjacentElement('afterend', el);
+        (document.getElementById('lx-ticker') || head).insertAdjacentElement('afterend', el);
     }
     /* Modo pregão: das 8h55 ao fechamento dos futuros (18h25), em dia de pregão, a faixa vira um painel do dia:
        status e tempo até o fechamento, contratos vigentes, contagem até o próximo dado forte e atalho para o Plano do Dia. */

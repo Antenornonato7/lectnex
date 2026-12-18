@@ -33,7 +33,8 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
         const faixa = nome => { const x = li.find(l => l.innerText.toLowerCase().startsWith(nome)); if (!x) return null; const s = x.querySelectorAll(':scope > * > span'); return { valor: t(s[1] && s[1].childNodes[0] ? { innerText: s[1].childNodes[0].textContent } : null), texto: t(s[1]) }; };
         const lista = id => { const bt = document.querySelector(`#ms-lista [data-ativo="${id}"]`); if (!bt) return null; const s = bt.querySelectorAll(':scope > span:last-child > span'); return { valor: t(s[0]), texto: t(s[1]) }; };
         const fonte = id => { const d = LX.mesaAtivo(id); return d && { preco: d.preco, var: d.var, data: d.data, hora: d.hora, fonte: d.fonte }; };
-        return { faixaIb: faixa('ibovespa'), faixaUs: faixa('dólar'), listaIb: lista('IBOV'), listaUs: lista('USDBRL'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'),
+        const tk = rot => { const a = [...document.querySelectorAll('#lx-ticker .lx-tk-grupo:not([aria-hidden]) .lx-tk-it')].find(x => x.querySelector('b')?.innerText.trim() === rot); if (!a) return null; const s = a.querySelectorAll(':scope > span'); return { valor: t(s[0]), texto: t(s[1]) }; };
+        return { tickerIb: tk('IBOV'), tickerUs: tk('USD/BRL'), faixaIb: faixa('ibovespa'), faixaUs: faixa('dólar'), listaIb: lista('IBOV'), listaUs: lista('USDBRL'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'),
                  resumo: t(document.getElementById('ms-resumo')) };
     });
     const L = await ler();
@@ -65,6 +66,14 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
         else if (src.var == null && pf == null && pl == null && pc == null) aviso(nome, 'sem variação disponível em nenhum bloco');
         else erro(nome, `variação diferente · faixa ${pf} · lista ${pl} · cabeçalho ${pc}`);
         aviso(nome, `referência: ${src.data || '?'} ${src.hora || ''} · ${src.fonte || ''}`);
+    }
+
+    // 1b) faixa de cotações do topo (abaixo do cabeçalho)
+    for (const [nome, t, c] of [['Faixa do topo · Ibovespa', L.tickerIb, cabIb], ['Faixa do topo · Dólar', L.tickerUs, cabUs]]) {
+        if (!t) { aviso(nome, 'item não apareceu na faixa'); continue; }
+        const norm = v => v && v.replace(/^R\$\s*/, '');
+        if (norm(t.valor) === norm(c.valor) && pct(t.texto) === pct(c.texto)) ok(nome, `igual ao da home: ${t.valor} · ${t.texto}`);
+        else erro(nome, `faixa "${t.valor} ${t.texto}" × home "${c.valor} ${c.texto}"`);
     }
 
     // 2) Modo Pregão
