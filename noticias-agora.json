@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-18",
-  "atualizado_em": "2026-12-18T12:43-03:00",
+  "atualizado_em": "2026-12-18T12:46-03:00",
   "ibov": {
    "anterior": 165026.19,
    "pontos": [
@@ -123,11 +123,15 @@
     ],
     [
      "12:25",
-     164420.0
+     164421.0
     ],
     [
-     "12:28",
-     164431.0
+     "12:30",
+     164554.0
+    ],
+    [
+     "12:31",
+     164605.0
     ]
    ]
   },
@@ -312,11 +316,15 @@
     ],
     [
      "12:40",
-     5.6796
+     5.6777
     ],
     [
-     "12:43",
-     5.6787
+     "12:45",
+     5.6782
+    ],
+    [
+     "12:46",
+     5.6735
     ]
    ]
   },
@@ -563,7 +571,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.28,
+    "ibov30": 0.36,
     "dolar30": -0.25
    }
   ]
@@ -966,7 +974,7 @@
    "em": "2026-12-18T14:38:51+00:00"
   }
  ],
- "atualizado_em": "2026-12-18T12:43-03:00",
+ "atualizado_em": "2026-12-18T12:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1084,18 +1092,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Banco Central do Japão eleva taxa básica de juros para cerca de 1,5%, maior nível em 31 anos",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/banco-central-japao-eleva-juros-maior-nivel-31-anos/",
-   "publicado": "2026-12-18T09:46-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
