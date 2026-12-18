@@ -1,0 +1,165 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-18",
+ "gerado_em": "2026-12-18T07:50:00-03:00",
+ "titulo": "Orçamento aprovado, BoJ sobe juros e Micron esfria futuros de NY",
+ "resumo": [
+  "No último pregão (quinta), o Ibovespa subiu 0,87%, a 165.026 pontos, puxado por petroleiras e pelo rali de NY; o dólar à vista caiu 1,74%, a R$ 5,677, com apetite global por risco.",
+  "O Congresso aprovou na noite de quinta a LDO e o Orçamento de 2027 (meta de superávit de R$ 73,2 bi e R$ 68,7 bi em emendas), que seguem para sanção; tirar essa pendência da mesa reduz um risco para o DI longo e o câmbio.",
+  "Os futuros de Nova York devolvem parte do rali de quinta (S&P 500 −0,4% e Nasdaq −0,8% às 4h59 de Brasília, segundo a Investing.com), depois de a Micron projetar receita abaixo do que parte dos analistas esperava; o EWZ cai 0,47% no pré-mercado.",
+  "O Banco do Japão subiu os juros para 1,50%, maior nível desde 1995, como esperado; o vencimento recorde de opções nos EUA (cerca de US$ 7,6 tri) pode aumentar a volatilidade em NY à tarde.",
+  "A agenda local é fraca: setor externo do BC às 9h30; nos EUA, sentimento do consumidor de Michigan às 12h e fala de Michelle Bowman (Fed) às 13h."
+ ],
+ "pontos": [
+  {
+   "titulo": "LDO e Orçamento 2027 aprovados",
+   "texto": "Meta de superávit de R$ 73,2 bi vai à sanção; menos incerteza fiscal tende a aliviar DI longo e real."
+  },
+  {
+   "titulo": "Micron esfria futuros de NY",
+   "texto": "S&P −0,4% e Nasdaq −0,8% de madrugada após rali de 3%; menos apetite a risco pesa no WIN."
+  },
+  {
+   "titulo": "Vencimento recorde de opções nos EUA",
+   "texto": "Cerca de US$ 7,6 tri vencem hoje; pode ampliar oscilações em NY e respingar no WIN e no WDO."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "bearish",
+   "motivo": "Futuros de NY em queda (S&P −0,4% e Nasdaq −0,8% às 4h59), EWZ −0,47% e Brent −2,83% no sinal das 7h30, o que pesa em Petrobras após a alta de ontem; o sinal quantitativo está neutro (ele mostra S&P +0,62%), e a aprovação do Orçamento ameniza o lado local."
+  },
+  "wdo": {
+   "leitura": "neutro",
+   "motivo": "Sinal quantitativo neutro (DXY +0,06%, VIX +2,45%) e nenhum evento forte antes das 12h; a realização em NY puxa o dólar para cima, mas a aprovação do Orçamento tira prêmio fiscal do real."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "9h30",
+   "evento": "Estatísticas do setor externo (BCB, nov)",
+   "por_que": "Transações correntes e investimento direto no país; fluxo externo mexe no câmbio."
+  },
+  {
+   "hora": "12h",
+   "evento": "Sentimento do consumidor de Michigan — final de dez (EUA)",
+   "por_que": "Traz as expectativas de inflação do consumidor, acompanhadas pelo Fed; mexe em Treasuries e DXY."
+  },
+  {
+   "hora": "13h",
+   "evento": "Fala de Michelle Bowman (Fed)",
+   "por_que": "Fala de diretora do Fed depois da alta de juros de 9/12; tom duro tende a fortalecer o dólar global."
+  },
+  {
+   "hora": "dia todo",
+   "evento": "Vencimento trimestral de futuros e opções nos EUA",
+   "por_que": "Cerca de US$ 7,6 tri em opções vencem; volatilidade em NY respinga no WIN."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "−0,4% (4h59)"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "−0,8% (4h59)"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "+7 bp na quinta (4,97%)"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "+0,06%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "−2,83%"
+  },
+  {
+   "ativo": "EWZ",
+   "variacao": "−0,47%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Congresso aprova LDO e Orçamento de 2027; textos vão à sanção",
+   "fonte": "Agência Câmara",
+   "hora": "23h18 (qui)",
+   "url": "https://www.camara.leg.br/noticias/1331308-congresso-aprova-os-projetos-da-ldo-e-do-orcamento-de-2027",
+   "por_que": "Despesas de R$ 7,5 tri, meta de superávit de R$ 73,2 bi e limite do Executivo de R$ 2,56 tri; a aprovação antes do recesso tira uma fonte de incerteza fiscal, o que tende a reduzir prêmio no DI longo e no câmbio.",
+   "impacto": {
+    "wdo": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Ibovespa sobe 0,87%, a 165.026 pontos, com petroleiras; dólar cai",
+   "fonte": "Bora Investir (B3)",
+   "hora": "18h23 (qui)",
+   "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-087-com-alta-de-acoes-ligadas-ao-petroleo-dolar-cai-a-r-567/",
+   "por_que": "Petrobras, Prio e outras petroleiras subiram mais de 3% com o Brent; com o petróleo devolvendo parte da alta hoje, esse apoio ao WIN pode perder força.",
+   "impacto": {
+    "win": "alta"
+   }
+  },
+  {
+   "titulo": "Dólar cai 1,7% e fecha a R$ 5,677 com busca global por risco",
+   "fonte": "InfoMoney",
+   "hora": "17h28 (qui)",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-17122026/",
+   "por_que": "Queda de 1,74%, com mínima de R$ 5,6679 à tarde; depois de um movimento tão forte, o WDO abre sensível a qualquer realização em NY.",
+   "impacto": {
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "Micron decepciona na projeção e futuros de NY caem",
+   "fonte": "Investing.com (via Yahoo Finance)",
+   "hora": "06h34",
+   "url": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html",
+   "por_que": "A Micron projetou receita de cerca de US$ 68 bi no próximo trimestre, abaixo de estimativas acima de US$ 70 bi, e a ação caiu mais de 6% fora do horário; menos apetite por tecnologia tende a pesar no WIN.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "Banco do Japão sobe juros para 1,50%, maior nível desde 1995",
+   "fonte": "Saxo Bank",
+   "hora": "madrugada",
+   "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---huge-options-expiry-day-ahead-after-massive-tech-rally---18-december-2026-18122026",
+   "por_que": "Alta de 0,25 p.p. por 7 votos a 2, já esperada, com sinal de novas altas; juros mais altos no Japão podem encarecer o carry trade e mexer no apetite por moedas emergentes como o real.",
+   "impacto": {
+    "wdo": "alta"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Bora Investir (B3) — Ibovespa B3 sobe 0,87%, com alta de ações ligadas ao petróleo; dólar cai a R$ 5,67",
+   "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-087-com-alta-de-acoes-ligadas-ao-petroleo-dolar-cai-a-r-567/"
+  },
+  {
+   "titulo": "InfoMoney — Dólar hoje cai 1,7% e fecha a R$ 5,67, em meio à busca global por ativos de risco",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-17122026/"
+  },
+  {
+   "titulo": "Agência Câmara — Congresso aprova os projetos da LDO e do Orçamento de 2027",
+   "url": "https://www.camara.leg.br/noticias/1331308-congresso-aprova-os-projetos-da-ldo-e-do-orcamento-de-2027"
+  },
+  {
+   "titulo": "Yahoo Finance (Investing.com) — Micron guidance underwhelms; Bank of Japan lifts rates",
+   "url": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html"
+  },
+  {
+   "titulo": "Yahoo Finance — Stock market today: Dow, S&P 500, Nasdaq futures fall after Micron earnings",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-091524896.html"
+  },
+  {
+   "titulo": "Saxo — Market Quick Take: huge options expiry day ahead after massive tech rally (18/12/2026)",
+   "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---huge-options-expiry-day-ahead-after-massive-tech-rally---18-december-2026-18122026"
+  }
+ ]
+}
