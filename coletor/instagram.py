@@ -21,6 +21,7 @@ import re
 import base64
 import datetime as dt
 import io
+import glob
 import json
 import os
 import sys
@@ -255,6 +256,43 @@ def fb(metodo, caminho, token, **params):
         raise RuntimeError(f'Facebook HTTP {e.code}: {corpo}') from None
 
 
+def fb_miniatura(video_id, img_url, token):
+    """Capa própria de um vídeo/reel da Página (POST /{video}/thumbnails, multipart com a imagem)."""
+    img = urllib.request.urlopen(img_url, timeout=60).read()
+    b = 'lx' + os.urandom(8).hex()
+    corpo = (f'--{b}\r\nContent-Disposition: form-data; name="is_preferred"\r\n\r\ntrue\r\n'
+             f'--{b}\r\nContent-Disposition: form-data; name="access_token"\r\n\r\n{token}\r\n'
+             f'--{b}\r\nContent-Disposition: form-data; name="source"; filename="capa.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode() + img + f'\r\n--{b}--\r\n'.encode()
+    req = urllib.request.Request(f'{FB}/{video_id}/thumbnails', data=corpo, method='POST', headers={'Content-Type': f'multipart/form-data; boundary={b}'})
+    try:
+        return json.loads(urllib.request.urlopen(req, timeout=120).read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Facebook miniatura HTTP {e.code}: {e.read().decode()[:200]}') from None
+
+
+def fb_capa_reels():
+    """Coloca capa-reel.jpg como miniatura dos reels da série Lex e Tio Beto já publicados na Página (casando pela legenda)."""
+    pid, ptok = fb_pagina()
+    vids, url = [], f'{pid}/video_reels'
+    dados = fb('GET', url, ptok, fields='id,description', limit=100)
+    vids += dados.get('data', [])
+    sha = os.environ.get('GITHUB_SHA') or 'main'
+    for d in sorted(glob.glob('social/*-lex-*')):
+        capa, meta = os.path.join(d, 'capa-reel.jpg'), os.path.join(d, 'reel.json')
+        if not (os.path.exists(capa) and os.path.exists(meta)):
+            continue
+        ini = json.load(open(meta, encoding='utf-8'))['legenda'].strip()[:40]
+        achados = [v for v in vids if (v.get('description') or '').strip().startswith(ini)]
+        if not achados:
+            note('warning', f'Facebook: reel de {d} não encontrado na Página'); continue
+        for v in achados:
+            try:
+                fb_miniatura(v['id'], f'https://raw.githubusercontent.com/{REPO}/{sha}/{capa}', ptok)
+                note('notice', f'Facebook: capa trocada em {d} (vídeo {v["id"]})')
+            except Exception as e:
+                note('warning', f'Facebook: {d}: {e}')
+
+
 def fb_pagina():
     """(id da Página, token da Página). Com token de usuário, o token da Página vem de me/accounts."""
     global _PG
@@ -291,6 +329,11 @@ def publicar_facebook(p):
             fb('POST', f'{pid}/video_stories', ptok, upload_phase='finish', video_id=ini['video_id'])
             return f'https://www.facebook.com/{pid}'
         fb('POST', f'{pid}/video_reels', ptok, upload_phase='finish', video_id=ini['video_id'], video_state='PUBLISHED', description=leg)
+        if p.get('capa'):
+            try:
+                time.sleep(20); fb_miniatura(ini['video_id'], p['capa'], ptok)
+            except Exception as e:
+                print(f'::warning::capa do reel no Facebook: {e}')
         return f'https://www.facebook.com/reel/{ini["video_id"]}'
     if tipo == 'story':
         foto = fb('POST', f'{pid}/photos', ptok, url=p['imagens'][0], published='false')['id']
@@ -961,6 +1004,17 @@ def publicar_pasta(pasta):
     Nº 001–003 da identidade Lectnex Social). As imagens são servidas pelo commit exato (URL imutável)."""
     if not re.fullmatch(r'social/[\w./-]+', pasta or '') or '..' in pasta:
         raise SystemExit(f'Pasta inválida: {pasta!r}')
+    if os.path.exists(os.path.join(pasta, 'reel.mp4')) and os.path.exists(os.path.join(pasta, 'reel.json')):
+        sha = os.environ.get('GITHUB_SHA') or 'main'
+        base = f'https://raw.githubusercontent.com/{REPO}/{sha}/{pasta}'
+        R = json.load(open(os.path.join(pasta, 'reel.json'), encoding='utf-8'))
+        p = {'tipo': 'reel', 'video': base + '/reel.mp4', 'legenda': R['legenda'][:2200]}
+        if os.path.exists(os.path.join(pasta, 'capa-reel.jpg')):
+            p['capa'] = base + '/capa-reel.jpg'
+        link = publicar(p)
+        note('notice', f'Reel publicado no Instagram ({pasta}): {link or "(sem link)"}')
+        print(link or 'publicado')
+        return
     imgs = sorted((f for f in os.listdir(pasta) if re.fullmatch(r'\d+\.jpe?g', f)), key=lambda f: int(f.split('.')[0]))[:10]
     if not imgs:
         raise SystemExit(f'Sem imagens em {pasta}')
@@ -985,7 +1039,11 @@ if __name__ == '__main__':
     elif cmd == 'processar':
         processar()
     elif cmd == 'publicar-pasta':
-        publicar_pasta(os.environ.get('IG_PASTA', '').strip())
+        for _p in [x.strip() for x in os.environ.get('IG_PASTA', '').split(',') if x.strip()]:
+            publicar_pasta(_p)
+            time.sleep(10)
+    elif cmd == 'fb-capa-reels':
+        fb_capa_reels()
     elif cmd == 'renovar':
         renovar()
     elif cmd == 'teste':

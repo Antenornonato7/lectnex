@@ -9,7 +9,7 @@ on:
       acao:
         description: 'teste (confere token e conta), renovar, processar, reenviar (pedidos sem botão) ou kit (propõe post, Reels e story do Kit do dia)'
         type: choice
-        options: [teste, renovar, processar, publicar-pasta, reenviar, kit, vigia-kit, placar-aprovacao, facebook-teste, facebook-perfil, facebook-hoje, facebook-apresentacao, redes, insights-teste]
+        options: [teste, renovar, processar, publicar-pasta, fb-capa-reels, reenviar, kit, vigia-kit, placar-aprovacao, facebook-teste, facebook-perfil, facebook-hoje, facebook-apresentacao, redes, insights-teste]
         default: teste
       pasta:
         description: 'Só para publicar-pasta: pasta do post pronto no repositório (ex.: social/2026-12-19-serie/001-rolagem)'
@@ -24,7 +24,7 @@ permissions:
 jobs:
   instagram:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Instagram ${{ inputs.acao }}
