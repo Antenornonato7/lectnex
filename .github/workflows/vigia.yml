@@ -4,8 +4,6 @@ name: Vigia do site
 
 on:
   workflow_dispatch:
-  push:
-    branches: [melhoria/vigia]   # só para testar a branch; sai antes de juntar na main
 
 permissions:
   contents: read
