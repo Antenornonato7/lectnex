@@ -1,0 +1,22 @@
+# Vigia de alterações: o site no ar é exatamente o que está no repositório? Falha = e-mail do GitHub.
+# Horário: 6h35 de Brasília, todo dia, definido em coletor/relogio.py (workflow "Relógio").
+name: Vigia do site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [melhoria/vigia]   # só para testar a branch; sai antes de juntar na main
+
+permissions:
+  contents: read
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 40
+      - name: Comparar o site no ar com o repositório
+        run: python3 tests/vigia.py
