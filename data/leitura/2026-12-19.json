@@ -1,0 +1,171 @@
+{
+ "tipo": "sem-pregao",
+ "data": "2026-12-19",
+ "gerado_em": "2026-12-19T07:50:00-03:00",
+ "titulo": "Petróleo a US$ 90, PAF 2027 e semana curta de Natal com IPCA-15",
+ "resumo": [
+  "No último pregão (sexta), o Ibovespa ficou estável (+0,02%, a 165.061,41 pontos, e −0,07% na semana) e o dólar à vista caiu 0,31%, a R$ 5,6592, acumulando −1,58% na semana; é desse ponto que WIN e WDO partem na segunda.",
+  "Nova York teve na sexta a melhor sequência de três pregões desde abril de 2025, segundo a AP: S&P 500 +1,46% e Nasdaq +1,92%, com o Treasury de 10 anos estável em 4,98%. O apetite global por risco ajudou o real na semana.",
+  "O Brent fechou a sexta a US$ 90,01 e subiu 6,2% na semana, depois de ataques a pelo menos oito petroleiros no Oriente Médio na quinta (segundo fontes de segurança marítima ouvidas pela Reuters). Petróleo caro ajuda Petrobras no WIN, mas pressiona a inflação esperada e o DI.",
+  "No fiscal, com o Orçamento de 2027 aprovado, Lula defendeu na sexta o ajuste das contas ao lado de Luiz Carlos Trabuco, futuro ministro da Fazenda; o Tesouro divulgou o PAF 2027, que prevê dívida de R$ 10,9 tri a R$ 11,5 tri e menos títulos atrelados à Selic.",
+  "A semana tem só três pregões (B3 fechada em 24 e 25/12): Focus na segunda, e na quarta o IPCA-15 às 9h e o pacote dos EUA às 10h30 (PCE, PIB do 3º tri e renda e gastos)."
+ ],
+ "pontos": [
+  {
+   "titulo": "Petróleo a US$ 90 após ataques a navios",
+   "texto": "Brent subiu 6,2% na semana; ajuda Petrobras no WIN, mas pressiona inflação esperada e DI."
+  },
+  {
+   "titulo": "PAF 2027 com menos títulos Selic",
+   "texto": "Tesouro quer mais prefixados (22% a 26% da dívida); oferta maior pode mexer na parte longa do DI."
+  },
+  {
+   "titulo": "Semana curta: IPCA-15 e PCE na quarta",
+   "texto": "Só três pregões antes do Natal; os dois dados saem na quarta e podem concentrar a volatilidade."
+  }
+ ],
+ "destaques": [
+  {
+   "hora": "dom 22h15",
+   "evento": "China define juros de referência (LPR)",
+   "por_que": "Esperada manutenção em 3,00% (1 ano) e 3,50% (5 anos); surpresa mexe em minério e Vale na abertura."
+  },
+  {
+   "hora": "seg 8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Projeções de IPCA e Selic; revisões de inflação mexem nos vértices curtos do DI."
+  },
+  {
+   "hora": "qua 9h",
+   "evento": "IPCA-15 de dezembro (IBGE)",
+   "por_que": "Prévia da inflação com a Selic em 13,75%; impacto direto nos vértices curtos do DI."
+  },
+  {
+   "hora": "qua 10h30",
+   "evento": "PCE, PIB do 3º tri e renda e gastos (EUA)",
+   "por_que": "Inflação preferida do Fed (núcleo esperado em +0,2% no mês); mexe em Treasuries, DXY e WDO."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 (sex)",
+   "variacao": "+1,46% (7.301,33)"
+  },
+  {
+   "ativo": "Nasdaq (sex)",
+   "variacao": "+1,92% (24.888,18)"
+  },
+  {
+   "ativo": "Dow Jones (sex)",
+   "variacao": "+1,23% (49.574,63)"
+  },
+  {
+   "ativo": "Treasury 10 anos (sex)",
+   "variacao": "−1 bp (4,98%)"
+  },
+  {
+   "ativo": "Brent (sex)",
+   "variacao": "+0,39% (US$ 90,01)"
+  },
+  {
+   "ativo": "WTI (sex)",
+   "variacao": "−0,32% (US$ 81,25)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Brent fecha a US$ 90,01 e sobe 6,2% na semana",
+   "fonte": "EnergyNow (fechamento conferido com a Reuters)",
+   "hora": "19h04 (sex)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/",
+   "por_que": "A alta semanal veio com os ataques a petroleiros no Oriente Médio e a queda dos estoques nos EUA; petróleo caro sustenta Petrobras e PRIO no WIN, mas eleva a inflação esperada no DI.",
+   "impacto": {
+    "win": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Petroleiros são atacados no Oriente Médio e petróleo ganha prêmio de risco",
+   "fonte": "Reuters (via The Express Tribune)",
+   "hora": "02h40 (sex)",
+   "url": "https://tribune.com.pk/story/2646172/oil-heads-for-5-weekly-gain-as-middle-east-tanker-attacks-reboot-risk-premium",
+   "por_que": "Segundo fontes de segurança marítima ouvidas pela Reuters, ao menos oito petroleiros foram atingidos na quinta, o maior número em um dia desde o início da guerra com o Irã; novos ataques no fim de semana podem abrir a segunda com o petróleo pressionado.",
+   "impacto": {
+    "win": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Lula defende ajuste das contas ao lado de Trabuco após Orçamento aprovado",
+   "fonte": "Forbes Brasil (com Reuters)",
+   "hora": "16h16 (sex)",
+   "url": "https://forbes.com.br/forbes-money/2026/12/lula-defende-ajuste-das-contas-publicas-e-escolha-de-trabuco-para-fazenda/",
+   "por_que": "\"Nenhum de nós pode gastar mais do que a gente ganha\", disse Lula; o Orçamento de 2027 prevê superávit de R$ 108,5 bi e a LDO, meta de R$ 73,2 bi. Sinal de compromisso fiscal tende a reduzir prêmio no câmbio e no DI longo.",
+   "impacto": {
+    "wdo": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Tesouro prevê dívida de até R$ 11,5 tri em 2027 e menos títulos Selic",
+   "fonte": "CNN Brasil",
+   "hora": "14h49 (sex)",
+   "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/tesouro-preve-divida-publica-de-ate-r-115-trilhoes-em-2027/",
+   "por_que": "O PAF 2027 eleva a fatia de prefixados para 22% a 26% e reduz a de títulos Selic para 47% a 51%, com necessidade de financiamento de R$ 2,17 tri; mais oferta de prefixados pode pressionar a parte longa da curva de DI.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Bolsas de NY fecham com a melhor sequência de três dias desde abril de 2025",
+   "fonte": "AP (via WHDH)",
+   "hora": "19h17 (sex)",
+   "url": "https://whdh.com/news/us-stocks-rally-to-the-finish-of-their-best-3-day-stretch-since-two-aprils-ago",
+   "por_que": "S&P 500 +1,5% e Nasdaq +1,9% com balanços de empresas como Oracle; apetite global por risco tende a ajudar o WIN e o real na abertura de segunda.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "Ibovespa fica estável e dólar cai a R$ 5,65 na sexta",
+   "fonte": "Bora Investir (B3)",
+   "hora": "19h02 (sex)",
+   "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-praticamente-estavel-no-dia-e-na-semana-dolar-cai-a-r-565/",
+   "por_que": "Ibovespa a 165.061 pontos (+0,02%) com arrecadação federal recorde para novembro (R$ 253,9 bi); o dólar acumulou queda de 1,58% na semana, segundo o InfoMoney.",
+   "impacto": {
+    "wdo": "baixa"
+   }
+  }
+ ],
+ "proximo_pregao": {
+  "data": "2026-12-21",
+  "o_que_esperar": "A segunda abre com o Brent perto de US$ 90 e o embalo de Nova York, além do Focus às 8h25 e da decisão de juros da China na noite de domingo; qualquer novo ataque a petroleiros no fim de semana pode pesar no DI e no dólar, num início de semana curta e de liquidez menor antes do Natal."
+ },
+ "fontes": [
+  {
+   "titulo": "Bora Investir (B3) — Ibovespa B3 fecha praticamente estável no dia e na semana; dólar cai a R$ 5,65",
+   "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-praticamente-estavel-no-dia-e-na-semana-dolar-cai-a-r-565/"
+  },
+  {
+   "titulo": "InfoMoney — Dólar hoje cai a R$ 5,65 ante o real em dia de avanço no exterior",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/"
+  },
+  {
+   "titulo": "AP (via WHDH) — US stocks rally to the finish of their best 3-day stretch since two Aprils ago",
+   "url": "https://whdh.com/news/us-stocks-rally-to-the-finish-of-their-best-3-day-stretch-since-two-aprils-ago"
+  },
+  {
+   "titulo": "Reuters (via The Express Tribune) — Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium",
+   "url": "https://tribune.com.pk/story/2646172/oil-heads-for-5-weekly-gain-as-middle-east-tanker-attacks-reboot-risk-premium"
+  },
+  {
+   "titulo": "CNN Brasil — Tesouro prevê dívida pública de até R$ 11,5 trilhões em 2027",
+   "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/tesouro-preve-divida-publica-de-ate-r-115-trilhoes-em-2027/"
+  },
+  {
+   "titulo": "FXStreet — Forecasting the upcoming week: US PCE inflation before the Christmas break",
+   "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
+  }
+ ]
+}
