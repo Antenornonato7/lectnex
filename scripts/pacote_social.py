@@ -77,6 +77,9 @@ if os.path.exists(rs) and partes == 'video-telegram':
     ig.tg_arquivo('sendVideo', 'video', 'lectnex.mp4', open(os.path.join(pasta, 'reel.mp4'), 'rb').read(), chat_id=ig.admin(),
                   caption='🎵 Vídeo pronto para o TikTok: salve no celular (⋯ → Salvar na galeria) e publique pelo app. Legenda na próxima mensagem.')
     tg('sendMessage', chat_id=ig.admin(), text=R.get('tiktok') or R['legenda'])
+    if os.path.exists(os.path.join(pasta, 'capa-reel.jpg')):   # capa da série para o TikTok (Editar → Capa → da galeria)
+        ig.tg_arquivo('sendPhoto', 'photo', 'capa.jpg', open(os.path.join(pasta, 'capa-reel.jpg'), 'rb').read(), chat_id=ig.admin(),
+                      caption='🖼️ Capa deste reel para o TikTok: salve na galeria e use em Capa → Adicionar da galeria.')
     print('::notice::Vídeo e legenda enviados ao Telegram.')
 if os.path.exists(rs) and partes in ('publicar', 'tiktok'):
     # Reel aprovado pelo dono no chat: publica direto no Instagram e no Facebook e manda para o TikTok (rascunho na caixa de entrada)

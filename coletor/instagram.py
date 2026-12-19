@@ -1044,6 +1044,15 @@ if __name__ == '__main__':
             time.sleep(10)
     elif cmd == 'fb-capa-reels':
         fb_capa_reels()
+    elif cmd == 'tg-capas-tiktok':
+        # capas da série Lex e Tio Beto no Telegram do dono, na ordem, para ele pôr no TikTok (o TikTok não tem API de capa)
+        tg('sendMessage', chat_id=admin(), text='🎬 Capas dos reels do Tio Beto para o TikTok (Nº 01 a Nº %02d). No TikTok: vídeo → ⋯ → Editar → Capa → Adicionar da galeria.' % len(glob.glob('social/*-lex-*/capa-reel.jpg')))
+        for i, d in enumerate(sorted(x for x in glob.glob('social/*-lex-*') if os.path.exists(os.path.join(x, 'capa-reel.jpg'))), 1):
+            R = json.load(open(os.path.join(d, 'reel.json'), encoding='utf-8')) if os.path.exists(os.path.join(d, 'reel.json')) else {}
+            tit = (R.get('titulo') or R.get('legenda') or d).split('#')[0].strip()[:120]
+            tg_arquivo('sendPhoto', 'photo', 'capa.jpg', open(os.path.join(d, 'capa-reel.jpg'), 'rb').read(), chat_id=admin(), caption=f'Nº {i:02d} · {tit}')
+            time.sleep(1.5)
+        note('notice', 'Capas enviadas ao Telegram')
     elif cmd == 'renovar':
         renovar()
     elif cmd == 'teste':
