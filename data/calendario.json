@@ -1,86 +1,21 @@
 {
-  "atualizado_em": "2026-12-18T19:30:00-03:00",
+  "atualizado_em": "2026-12-19T07:50:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-18",
-      "hora": "madrugada",
-      "pais": "JP",
-      "evento": "Decisão de juros do Banco do Japão",
+      "data": "2026-12-20",
+      "hora": "22h15",
+      "pais": "CN",
+      "evento": "China — juros de referência LPR (1 e 5 anos)",
       "importancia": 2,
-      "anterior": "1,25%",
-      "consenso": "alta para 1,50%",
-      "resultado": "alta para 1,50% (7 votos a 2), maior nível desde 1995",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Segundo a Newsquawk, todos os 70 economistas da pesquisa Reuters esperam alta. Divulgação na madrugada de sexta no horário de Brasília; mexe no iene e no apetite global por risco.",
-      "tipo": "boj",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-18",
-      "hora": "dia todo",
-      "pais": "US",
-      "evento": "Vencimento trimestral de futuros e opções nos EUA",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
+      "anterior": "3,00% (1 ano) e 3,50% (5 anos)",
+      "consenso": "manutenção em 3,00% e 3,50%",
       "resultado": null,
       "impacto": {
-        "win": "volatil"
-      },
-      "nota": "Cerca de US$ 7,6 tri em opções vencem (dados do Citi citados pela Bloomberg); pode ampliar a volatilidade em NY.",
-      "tipo": "vencimento-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-18",
-      "hora": "09h30",
-      "pais": "BR",
-      "evento": "Estatísticas do setor externo (BCB, nov)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "déficit em conta corrente de US$ 4,4 bi; IDP de US$ 11,3 bi",
-      "impacto": {
+        "win": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Transações correntes e investimento direto no país; fluxo externo mexe no câmbio.",
-      "tipo": "setor-externo",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-18",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "Sentimento do consumidor — Universidade de Michigan (final de dez)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "56,4 (prévia 55,7); inflação esperada 1 ano 3,5%, longo prazo 3,2%",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Inclui expectativas de inflação do consumidor americano, acompanhadas pelo Fed.",
-      "tipo": "umich",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-18",
-      "hora": "13h",
-      "pais": "US",
-      "evento": "Fala de Michelle Bowman (Fed)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "falou sobre supervisão bancária e bancos comunitários em Little Rock (Arkansas); sem comentários sobre juros ou política monetária",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Diretora do Fed fala às 11h de Nova York, após a alta de juros de 9/12.",
-      "tipo": "fala-fed",
+      "nota": "Divulgação na noite de domingo em Brasília; corte surpresa tende a animar minério e Vale na abertura de segunda.",
+      "tipo": "lpr-china",
       "surpresa": null
     },
     {
@@ -105,7 +40,7 @@
       "pais": "US",
       "evento": "Confiança do consumidor — Conference Board (dez)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "103,3",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -140,7 +75,7 @@
       "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
       "importancia": 2,
       "anterior": "4,3% anualizado (2ª estimativa)",
-      "consenso": null,
+      "consenso": "4,3% anualizado",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
@@ -156,8 +91,8 @@
       "pais": "US",
       "evento": "Inflação PCE e renda e gastos pessoais (nov)",
       "importancia": 3,
-      "anterior": null,
-      "consenso": null,
+      "anterior": "0,3% m/m e 3,8% a/a (out); núcleo 0,3% m/m e 3,3% a/a",
+      "consenso": "núcleo +0,2% m/m",
       "resultado": null,
       "impacto": {
         "wdo": "volatil",
@@ -165,6 +100,22 @@
       },
       "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12 e sinaliza mais altas em 2027; sai junto com o PIB.",
       "tipo": "pce-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Vendas de casas novas (nov)",
+      "importancia": 1,
+      "anterior": "701 mil",
+      "consenso": "655 mil",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Termômetro do setor imobiliário americano, sensível aos juros longos.",
+      "tipo": "casas-novas-eua",
       "surpresa": null
     },
     {
@@ -182,7 +133,7 @@
         "wdo": "neutro",
         "di": "neutro"
       },
-      "nota": "Sem pregão; liquidações ficam para o dia útil seguinte (28/12).",
+      "nota": "Sem pregão no Brasil; nos EUA as bolsas fecham mais cedo. Liquidações ficam para o dia útil seguinte (28/12).",
       "tipo": "feriado-b3"
     },
     {
