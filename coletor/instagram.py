@@ -965,6 +965,12 @@ def publicar_pasta(pasta):
         raise SystemExit(f'Sem imagens em {pasta}')
     sha = os.environ.get('GITHUB_SHA') or 'main'
     urls = [f'https://raw.githubusercontent.com/{REPO}/{sha}/{pasta}/{f}' for f in imgs]
+    if os.path.exists(os.path.join(pasta, 'story')):   # arquivo 'story' na pasta: cada imagem vira um Story separado
+        for u in urls:
+            publicar({'tipo': 'story', 'imagens': [u], 'legenda': ''})
+            note('notice', f'Story publicado: {u.rsplit("/", 1)[-1]}')
+            time.sleep(5)
+        return
     legenda = open(os.path.join(pasta, 'legenda.txt'), encoding='utf-8').read().strip()[:2200]
     link = publicar({'tipo': 'carrossel' if len(urls) > 1 else 'feed', 'legenda': legenda, 'imagens': urls})
     note('notice', f'Publicado no Instagram: {link or "(sem link)"} ({len(urls)} imagens)')
