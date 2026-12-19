@@ -1,4 +1,4 @@
-"""Post de feed 1080×1350: gráfico do dia (Ibovespa ou dólar, o que mais se mexeu) com as 3 manchetes seguidas
+"""Story 1080×1920 (desde 18/12/2026; antes era post de feed): gráfico do dia (Ibovespa ou dólar, o que mais se mexeu) com as 3 manchetes seguidas
 dos maiores movimentos em 30 min marcadas no horário. Enviado no Telegram PRIVADO do dono no fechamento.
 Uso: python3 scripts/grafico_dia.py mercado.json [saida.png]   (mercado.json = campo 'mercado' do ao-vivo)
 """
@@ -51,7 +51,17 @@ def titulo_conclusao(m, k, vdia):
     return f'Dólar {verbo}{vv} e fecha a R$ {ult:.2f}'.replace('.', ',')
 
 
+def partes_titulo(m, k, vdia):
+    """O título-conclusão em três linhas (identidade Lectnex Social): nome · variação na caixa · onde fechou."""
+    ult = m[k]['pontos'][-1][1]
+    caixa = f'sobe {pct(vdia)[1:]}' if vdia > 0 else f'cai {pct(vdia)[1:]}' if vdia < 0 else 'fica estável'
+    if k == 'ibov':
+        return 'Ibovespa', caixa, f'e fecha aos {ult:,.0f} pontos.'.replace(',', '.')
+    return 'Dólar', caixa, 'e fecha a R$ ' + f'{ult:.2f}'.replace('.', ',') + '.'
+
+
 def gerar(m, saida):
+    import identidade as ID
     k, campo, mks, vdia = escolher(m)
     s = m[k]
     pts = [(minutos(h), v) for h, v in s['pontos'] if k == 'ibov' or minutos(h) <= 18 * 60 + 25]
@@ -59,59 +69,56 @@ def gerar(m, saida):
     outro = 'dolar' if k == 'ibov' else 'ibov'
     so = m.get(outro) or {}
     vo = (so['pontos'][-1][1] / (so.get('anterior') or so['pontos'][0][1]) - 1) * 100 if so.get('pontos') else None
-    cor = VERDE if vdia >= 0 else VERMELHO
+    cor = ID.cor_var(vdia) if vdia else ID.TEAL
     fmtv = (lambda v: f'{v:,.0f}'.replace(',', '.')) if k == 'ibov' else (lambda v: f'R$ {v:.2f}'.replace('.', ','))
-    im = Image.new('RGB', (W, H), BG)
-    dr = ImageDraw.Draw(im)
-    dr.rectangle([0, 0, W, 10], fill=TEAL_L)
-    fb = fonte('InterDisplay-Bold.otf', 40)
-    dr.text((M, 60), 'Lect', font=fb, fill=WHITE)
-    dr.text((M + dr.textlength('Lect', font=fb), 60), 'nex', font=fb, fill=TEAL_L)
+    im, dr = ID.nova(ID.STORY, 'noite')
+    W, M = ID.STORY[0], ID.M
     d = dt.date.fromisoformat(m['data'])
-    tag = f'GRÁFICO DO DIA · {DIAS[d.weekday()]} {d:%d/%m}'
-    dr.text((W - M - dr.textlength(tag, font=fonte('JetBrainsMono-Bold.ttf', 24)), 72), tag, font=fonte('JetBrainsMono-Bold.ttf', 24), fill=MUTED)
-    ft = fonte('InterDisplay-Bold.otf', 74)
-    y = 150
-    for l in quebrar(dr, titulo_conclusao(m, k, vdia), ft, W - 2 * M, 3):
-        dr.text((M, y), l, font=ft, fill=WHITE)
-        y += 83
+    ID.topo(dr, 'Gráfico do dia', f'{DIAS[d.weekday()]} {d:%d/%m}', y=250)
+    l1, cx, it = partes_titulo(m, k, vdia)
+    y = ID.titulo(dr, l1, cx, it, y=350, tam=140)
     sub = (f'{"Dólar" if outro == "dolar" else "Ibovespa"} {pct(vo)} no mesmo dia. ' if vo is not None else '') + \
           ('Ibovespa' if k == 'ibov' else 'Dólar comercial') + ', de 5 em 5 minutos.'
-    for i2, l in enumerate(quebrar(dr, sub, fonte('Inter-Medium.otf', 34), W - 2 * M, 2)):
-        dr.text((M, y + 10 + i2 * 44), l, font=fonte('Inter-Medium.otf', 34), fill=MUTED)
-    gx0, gx1, gy0, gy1 = M, W - M - 160, y + 150, H - 230
+    for i2, l in enumerate(ID.quebrar(dr, sub, ID.inter(30), W - 2 * M, 2)):
+        dr.text((M, y + 6 + i2 * 40), l, font=ID.inter(30), fill=ID.NEVOA)
+    gx0, gx1, gy0, gy1 = M, W - M - 170, y + 190, 1340
     ys = [v for _, v in pts] + [base]
     lo, hi = min(ys), max(ys)
     pad = (hi - lo) * 0.12 or base * 0.002
     X = lambda t: gx0 + (t - pts[0][0]) / max(1, pts[-1][0] - pts[0][0]) * (gx1 - gx0)
     Y = lambda v: gy1 - (v - lo + pad) / (hi - lo + 2 * pad) * (gy1 - gy0)
-    fm = fonte('JetBrainsMono-Bold.ttf', 22)
-    dr.line([(gx0, Y(base)), (gx1, Y(base))], fill=LINE, width=2)
-    dr.text((gx1 + 14, Y(base) - 14), 'ontem\n' + fmtv(base), font=fm, fill=MUTED)
+    fm = ID.mono(22)
+    for xx in range(int(gx0), int(gx1), 14):
+        dr.line([(xx, Y(base)), (xx + 7, Y(base))], fill='#5B6B80', width=2)
+    dr.text((gx1 + 16, Y(base) - 14), 'ontem\n' + fmtv(base), font=fm, fill=ID.NEVOA)
     dr.line([(X(t), Y(v)) for t, v in pts], fill=cor, width=6, joint='curve')
     xe, ye = X(pts[-1][0]), Y(pts[-1][1])
-    dr.ellipse([xe - 9, ye - 9, xe + 9, ye + 9], fill=cor)
-    dr.text((gx1 + 14, ye - 32), fmtv(pts[-1][1]), font=fonte('JetBrainsMono-Bold.ttf', 30 if k == 'dolar' else 26), fill=WHITE)
-    dr.text((gx1 + 14, ye + 4), pct(vdia), font=fonte('JetBrainsMono-Bold.ttf', 26), fill=cor)
+    dr.ellipse([xe - 10, ye - 10, xe + 10, ye + 10], fill=cor)
+    dr.text((gx1 + 16, ye - 34), fmtv(pts[-1][1]), font=ID.mono(30 if k == 'dolar' else 26), fill=ID.BRANCO)
+    dr.text((gx1 + 16, ye + 4), pct(vdia), font=ID.mono(26), fill=cor)
     top = max(mks, key=lambda x: abs(x[campo])) if mks else None
-    if top:   # um destaque só: a manchete com a maior reação em 30 min
+    if top:   # um destaque só: a manchete com a maior reação em 30 min (o único laranja da peça)
         t0 = minutos(top['hora'])
         antes = [v for t, v in pts if t <= t0] or [pts[0][1]]
         x, yy = X(t0), Y(antes[-1])
-        dr.ellipse([x - 8, yy - 8, x + 8, yy + 8], fill=ORANGE)
-        ly = gy0 + 10 if yy > (gy0 + gy1) / 2 else gy1 - 150
-        dr.line([(x, yy), (x, ly + (100 if ly < yy else 0))], fill=ORANGE, width=2)
-        tx = max(gx0, min(x - 10, gx1 - 440))
-        dr.text((tx, ly), f'{top["hora"]} · {pct(top[campo])} em 30 min', font=fm, fill=ORANGE)
-        for i2, l in enumerate(quebrar(dr, top['titulo'], fonte('Inter-Medium.otf', 26), 440, 2)):
-            dr.text((tx, ly + 30 + i2 * 32), l, font=fonte('Inter-Medium.otf', 26), fill=WHITE)
+        dr.ellipse([x - 9, yy - 9, x + 9, yy + 9], fill=ID.LARANJA)
+        ly = gy0 + 6 if yy > (gy0 + gy1) / 2 else gy1 - 150
+        dr.line([(x, yy), (x, ly + (110 if ly < yy else 0))], fill=ID.LARANJA, width=2)
+        tx = max(gx0, min(x - 10, gx1 - 460))
+        linhas_t = ID.quebrar(dr, top['titulo'], ID.inter(28, 600), 460, 2)
+        dr.rectangle([tx - 12, ly - 10, tx + 472, ly + 32 + len(linhas_t) * 36 + 8], fill=ID.NOITE, outline='#22344B', width=2)
+        dr.text((tx, ly), f'{top["hora"]} · {pct(top[campo])} em 30 min', font=fm, fill=ID.LARANJA)
+        for i2, l in enumerate(linhas_t):
+            dr.text((tx, ly + 32 + i2 * 36), l, font=ID.inter(28, 600), fill=ID.BRANCO)
     for h in range(10, 19, 2):
         if pts[0][0] <= h * 60 <= pts[-1][0]:
-            dr.text((X(h * 60) - 18, gy1 + 12), f'{h}h', font=fm, fill=MUTED)
-    dr.line([(M, H - 120), (W - M, H - 120)], fill=LINE, width=2)
-    dr.text((M, H - 95), 'Fonte: Yahoo Finance (cotações de 5 min) · reação em 30 min não prova causa', font=fonte('JetBrainsMono-Bold.ttf', 20), fill=MUTED)
-    dr.text((M, H - 60), 'lectnex.com.br · conteúdo educacional, não é recomendação', font=fonte('JetBrainsMono-Bold.ttf', 22), fill=MUTED)
-    im.save(saida, 'PNG', optimize=True)
+            dr.text((X(h * 60) - 18, gy1 + 14), f'{h}h', font=fm, fill=ID.NEVOA)
+    t = 'Fonte: Yahoo Finance (5 min) · reação em 30 min não prova causa'
+    dr.text((M, 1410), t, font=ID.mono(20), fill=ID.NEVOA)
+    ID.faixa_site(dr, (M, 1486, W - M, 1626))
+    t = 'Conteúdo educacional, sem recomendação de compra ou venda'
+    dr.text(((W - dr.textlength(t, font=ID.inter(24))) / 2, 1648), t, font=ID.inter(24), fill=ID.NEVOA)
+    ID.salvar(im, saida)
     return k, mks, vdia
 
 
@@ -126,17 +133,9 @@ def main():
     nome = 'Ibovespa' if k == 'ibov' else 'dólar'
     lst = '\n'.join(f'{i}. {x["hora"]} · {x["titulo"]}' for i, x in enumerate(mks, 1))
     tit = titulo_conclusao(m, k, vdia)
-    legenda = (f'🗞️ <b>Post do dia: notícia × preço</b> · {DIAS[d.weekday()].lower()} {d:%d/%m}\n\n'
-               '<b>Sugestão de legenda:</b>\n'
-               f'{tit}. As manchetes seguidas dos maiores movimentos em 30 minutos:\n'
-               f'{lst}\n'
-               'O movimento seguinte não prova causa, mas mostra como o mercado reage à notícia. Veja o dia completo em lectnex.com.br. '
-               'Conteúdo educacional. #ibovespa #dolar #daytrade #miniindice #minidolar #b3')
-    if os.environ.get('IG_LEGENDA'):  # legenda limpa para o post no Instagram (coletor/instagram.py)
-        open(os.environ['IG_LEGENDA'], 'w', encoding='utf-8').write(
-            f'{tit} 📊\n\nAs manchetes seguidas dos maiores movimentos em 30 minutos:\n'
-            f'{lst}\n\nO movimento seguinte não prova causa, mas mostra como o mercado reage à notícia. Veja o dia completo em lectnex.com.br.\n\n'
-            'Conteúdo educacional, não é recomendação.\n#ibovespa #dolar #daytrade #miniindice #minidolar #b3')
+    legenda = (f'📲 <b>Story do gráfico do dia</b> · {DIAS[d.weekday()].lower()} {d:%d/%m}\n\n'
+               f'{tit}. Manchetes com os maiores movimentos em 30 minutos:\n{lst}\n\n'
+               'Vai para os <b>Stories</b> (desde 18/12 o fechamento não sai mais no feed). O endereço do site já está na imagem.')
     enviar(saida, legenda)
 
 

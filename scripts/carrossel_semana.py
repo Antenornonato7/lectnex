@@ -1,7 +1,8 @@
 """Carrossel semanal do Instagram (4 imagens 1080×1350), enviado no Telegram PRIVADO do dono no sábado de manhã.
 
 1. Capa: a semana do Ibovespa e do dólar.   2. Dia a dia (fechamentos e variações).
-3. Placar do termômetro da semana.           4. Agenda da próxima semana + chamada.
+3… A semana em dados (um slide por divulgação). Último: agenda da próxima semana + chamada.
+Sem placar de acerto ou erro (regra do Antenor, 18/12/2026). Visual: identidade Lectnex Social (scripts/identidade.py).
 Fechamentos diários: Yahoo Finance (^BVSP e BRL=X). Placar: data/placar-termometro.json. Agenda: data/calendario.json.
 Uso: python3 scripts/carrossel_semana.py [--previa] [--dados arquivo.json] [pasta_saida]
 """
@@ -16,7 +17,17 @@ import uuid
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
-from og_leitura import BG, CARD, LINE, MUTED, ORANGE, TEAL_L, VERDE, VERMELHO, WHITE, fonte, quebrar  # noqa: E402
+from og_leitura import quebrar  # noqa: E402
+import identidade as ID  # noqa: E402
+
+# Identidade Lectnex Social (18/12/2026): capa em "noite", slides internos em "papel". As cores e fontes antigas viram as do guia.
+BG, CARD, LINE, MUTED, WHITE = ID.PAPEL, '#E9E1D2', '#D6CCBA', ID.CINZA, ID.TINTA
+ORANGE, TEAL_L, VERDE, VERMELHO = ID.TEAL_X, ID.TEAL_X, ID.POS_P, ID.NEG_P
+_TROCA = {'InterDisplay-Bold.otf': 'Anton-Regular.ttf', 'Inter-Medium.otf': 'Inter-400.ttf', 'JetBrainsMono-Bold.ttf': 'JetBrainsMono-600.ttf'}
+
+
+def fonte(nome, tam):
+    return ID.fonte(_TROCA.get(nome, nome), tam)
 
 W, H, M = 1080, 1350, 84
 BRT = dt.timezone(dt.timedelta(hours=-3))
@@ -103,33 +114,17 @@ def coletar():
 
 
 def base(titulo, n, previa, total=4):
-    im = Image.new('RGB', (W, H), BG)
-    dr = ImageDraw.Draw(im)
-    for x in range(0, W, 48):
-        dr.line([(x, 0), (x, H)], fill='#0A1422')
-    for y in range(0, H, 48):
-        dr.line([(0, y), (W, y)], fill='#0A1422')
-    dr.rectangle([0, 0, W, 10], fill=ORANGE)
-    try:
-        logo = Image.open('assets/brand/icon-192.png').convert('RGBA').resize((56, 56))
-        im.paste(logo, (M, 60), logo)
-    except Exception:
-        pass
-    fb = fonte('InterDisplay-Bold.otf', 38)
-    dr.text((M + 72, 66), 'Lect', font=fb, fill=WHITE)
-    dr.text((M + 72 + dr.textlength('Lect', font=fb), 66), 'nex', font=fb, fill=TEAL_L)
-    fm = fonte('JetBrainsMono-Bold.ttf', 24)
-    s = f'{n}/{total}'
-    dr.text((W - M - dr.textlength(s, font=fm), 76), s, font=fm, fill=MUTED)
+    """Slide interno na identidade Lectnex Social: fundo papel, faixa do topo com a posição e o tema, título da seção
+    em Anton e rodapé com o logo."""
+    im, dr = ID.nova(ID.FEED, 'papel')
+    ID.topo(dr, f'{n:02d}/{total:02d}', titulo, estilo='papel')
     if previa:
-        p = 'PRÉVIA · SEMANA EM ANDAMENTO'
-        tw = dr.textlength(p, font=fm)
-        dr.rectangle([W - M - tw - 100, 66, W - M - 70, 108], fill=ORANGE)
-        dr.text((W - M - tw - 86, 74), p, font=fm, fill=BG)
-    dr.text((M, 160), titulo, font=fonte('JetBrainsMono-Bold.ttf', 30), fill=ORANGE)
-    rod = 'lectnex.com.br · conteúdo educacional, não é recomendação'
-    fr = fonte('Inter-Medium.otf', 24)
-    dr.text(((W - dr.textlength(rod, font=fr)) / 2, H - 70), rod, font=fr, fill=MUTED)
+        fm = ID.mono(22)
+        p_ = 'PRÉVIA · SEMANA EM ANDAMENTO'
+        tw = dr.textlength(p_, font=fm)
+        dr.rectangle([W - ID.M - tw - 28, 100, W - ID.M, 138], fill=ID.LARANJA)
+        dr.text((W - ID.M - tw - 14, 106), p_, font=fm, fill=ID.NOITE)
+    ID.rodape(im, dr, 'papel', 'EDUCACIONAL · SEM RECOMENDAÇÃO', direita_mono=True)
     return im, dr
 
 
@@ -161,7 +156,7 @@ def slide_dado(x, caminho, n, T, previa):
         fc = fonte('JetBrainsMono-Bold.ttf', 32)
         dr.text((M, y), f'consenso {x["consenso"]}', font=fc, fill=MUTED)
         if sup in ('acima', 'abaixo', 'em linha'):
-            rot = {'acima': '▲ ACIMA', 'abaixo': '▼ ABAIXO', 'em linha': '= EM LINHA'}[sup]
+            rot = {'acima': 'ACIMA', 'abaixo': 'ABAIXO', 'em linha': 'EM LINHA'}[sup]
             xb = M + dr.textlength(f'consenso {x["consenso"]}', font=fc) + 28
             fb = fonte('JetBrainsMono-Bold.ttf', 28)
             dr.rectangle([xb, y - 4, xb + dr.textlength(rot, font=fb) + 28, y + 42], fill=ORANGE if sup == 'acima' else '#3B82F6' if sup == 'abaixo' else MUTED)
@@ -179,7 +174,7 @@ def slide_dado(x, caminho, n, T, previa):
         y += 34
     y += 200
     t0 = _min(x.get('hora'))
-    series = [(c, n_, _serie(x['data'], k, t0)) for c, n_, k in ((TEAL_L, 'Ibovespa', 'ibov'), (ORANGE, 'dólar', 'dolar'))] if t0 is not None else []
+    series = [(c, n_, _serie(x['data'], k, t0)) for c, n_, k in ((ID.NOITE, 'Ibovespa', 'ibov'), (ID.TEAL_X, 'dólar', 'dolar'))] if t0 is not None else []
     series = [z for z in series if z[2]]
     if series and y + 260 < H - 120:
         gx0, gx1, gy0, gy1 = M, W - M, y, y + 230
@@ -215,36 +210,36 @@ def slides(dd, pasta, previa=False):
     evs = dd.get('eventos') or []
     dds = dd.get('dados') or []
     ND = len(dds)
-    T = 4 + ND + (1 if evs else 0)  # capa, dia a dia, placar, [dados da semana], [eventos], agenda
+    T = 3 + ND  # capa, dia a dia, [dados da semana], agenda (sem placar de acerto ou erro)
     ib, us = dd.get('ibov'), dd.get('dolar')
     periodo = f'{br(dd["ini"])} a {br(dd["fim"])}'
 
-    # 1. capa
-    im, dr = base('A SEMANA NO MERCADO', 1, previa, T)
-    ft = fonte('InterDisplay-Bold.otf', 92)
-    y = 230
-    for linha in ['Como foi', 'a semana'] + ([] if not periodo else []):
-        dr.text((M, y), linha, font=ft, fill=WHITE); y += 104
-    dr.text((M, y + 6), periodo, font=fonte('JetBrainsMono-Bold.ttf', 44), fill=TEAL_L)
-    y += 110
-    for chave, nome, fmt in (('ibov', 'IBOVESPA', lambda v: f'{v:,.0f}'.replace(',', '.')), ('dolar', 'DÓLAR', lambda v: 'R$ ' + f'{v:.3f}'.replace('.', ','))):
-        s = dd.get(chave)
-        if not s:
+    # 1. capa (noite): título em três linhas e a semana do Ibovespa e do dólar
+    im, dr = ID.nova(ID.FEED, 'noite')
+    ID.topo(dr, 'A semana no mercado', periodo)
+    if previa:
+        fm = ID.mono(22)
+        tw = dr.textlength('PRÉVIA', font=fm)
+        dr.rectangle([W - ID.M - tw - 28, 100, W - ID.M, 138], fill=ID.LARANJA)
+        dr.text((W - ID.M - tw - 14, 106), 'PRÉVIA', font=fm, fill=ID.NOITE)
+    y = ID.titulo(dr, 'Como foi', 'a semana', f'de {br(dd["ini"])} a {br(dd["fim"])}.', y=160, tam=150) + 30
+    col = (W - 2 * ID.M - 24) // 2
+    for i, (chave, nome, fmt) in enumerate((('ibov', 'IBOVESPA', lambda v: f'{v:,.0f}'.replace(',', '.')), ('dolar', 'DÓLAR', lambda v: 'R$ ' + f'{v:.3f}'.replace('.', ',')))):
+        s_ = dd.get(chave)
+        if not s_:
             continue
-        dr.rectangle([M, y, W - M, y + 190], fill=CARD, outline=LINE, width=2)
-        dr.rectangle([M, y, M + 10, y + 190], fill=cor(s['var']))
-        dr.text((M + 40, y + 28), nome + ' NA SEMANA', font=fonte('JetBrainsMono-Bold.ttf', 26), fill=MUTED)
-        dr.text((M + 40, y + 70), pct(s['var']), font=fonte('InterDisplay-Bold.otf', 84), fill=cor(s['var']))
-        f2 = fonte('JetBrainsMono-Bold.ttf', 34)
-        t = fmt(s['fech'])
-        dr.text((W - M - 40 - dr.textlength(t, font=f2), y + 104), t, font=f2, fill=WHITE)
-        y += 214
-    dr.text((M, H - 150), 'Arraste para o dia a dia, o placar e a agenda →', font=fonte('Inter-Medium.otf', 30), fill=TEAL_L)
+        x = ID.M + i * (col + 24)
+        dr.rectangle([x, y, x + col, y + 230], outline='#22344B', width=2)
+        dr.rectangle([x, y, x + 8, y + 230], fill=ID.cor_var(s_['var']))
+        dr.text((x + 32, y + 26), nome + ' NA SEMANA', font=ID.mono(22), fill=ID.NEVOA)
+        dr.text((x + 32, y + 60), ID.pct(s_['var']), font=ID.anton(88), fill=ID.cor_var(s_['var']))
+        dr.text((x + 32, y + 180), fmt(s_['fech']), font=ID.mono(30), fill=ID.BRANCO)
+    ID.rodape(im, dr, 'noite', 'Deslize →')
     out.append(os.path.join(pasta, '1-capa.png')); im.save(out[-1])
 
     # 2. dia a dia
     im, dr = base('DIA A DIA', 2, previa, T)
-    dr.text((M, 220), 'Fechamentos da semana', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
+    dr.text((M, 175), 'FECHAMENTOS DA SEMANA', font=fonte('InterDisplay-Bold.otf', 76), fill=WHITE)
     y = 340
     fl, fv = fonte('JetBrainsMono-Bold.ttf', 30), fonte('JetBrainsMono-Bold.ttf', 30)
     dias = sorted({x['data'] for s in (ib, us) if s for x in s['dias']})
@@ -266,90 +261,13 @@ def slides(dd, pasta, previa=False):
         dr.text((M, y), 'Sem fechamentos disponíveis.', font=fonte('Inter-Medium.otf', 34), fill=MUTED)
     out.append(os.path.join(pasta, '2-dia-a-dia.png')); im.save(out[-1])
 
-    # 3. placar
-    im, dr = base('PLACAR DO VIÉS DO MODELO', 3, previa, T)
-    dr.text((M, 220), 'O viés do modelo', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
-    dr.text((M, 296), 'acertou?', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
-    y = 420
-    pl = dd.get('placar') or []
-    tot = sum(1 for x in pl for k in ('win', 'wdo') if k in x)
-    ok = sum(1 for x in pl for k in ('win', 'wdo') if x.get(k, {}).get('acerto'))
-    for x in pl:
-        d = dt.date.fromisoformat(x['data'])
-        dr.rectangle([M, y, W - M, y + 96], fill=CARD, outline=LINE, width=1)
-        dr.text((M + 24, y + 28), f'{DIA[d.weekday()]} {d:%d/%m}', font=fl, fill=WHITE)
-        xx = M + 250
-        for k in ('win', 'wdo'):
-            if k in x:
-                t = x[k]
-                dr.text((xx, y + 28), f'{k.upper()} {SETA.get(t["leitura"], "")} {"acertou" if t["acerto"] else "errou"}', font=fl, fill=VERDE if t['acerto'] else VERMELHO)
-                xx += 330
-        y += 112
-    if tot:
-        y += 20
-        dr.text((M, y), f'Na semana: {ok} de {tot} ({ok / tot * 100:.0f}%)', font=fonte('InterDisplay-Bold.otf', 52), fill=TEAL_L)
-        t20 = dd.get('placar20') or []
-        tt = sum(1 for x in t20 for k in ('win', 'wdo') if k in x)
-        oo = sum(1 for x in t20 for k in ('win', 'wdo') if x.get(k, {}).get('acerto'))
-        if tt and len(t20) > len(pl):
-            dr.text((M, y + 74), f'Últimos {len(t20)} pregões: {oo} de {tt} ({oo / tt * 100:.0f}%)', font=fonte('Inter-Medium.otf', 32), fill=MUTED)
-    else:
-        dr.text((M, y), 'Ainda sem placar nesta semana.', font=fonte('Inter-Medium.otf', 36), fill=MUTED)
-    fn = fonte('Inter-Medium.otf', 26)
-    for i, l in enumerate(quebrar(dr, 'Critério: conferido pelo Ibovespa (WIN) e pelo dólar à vista (WDO). Neutro acerta se a variação ficou dentro de ±0,7% no WIN e ±0,4% no WDO. Modelo experimental; mostramos os erros também.', fn, W - 2 * M, 3)):
-        dr.text((M, H - 220 + i * 36), l, font=fn, fill=MUTED)
-    out.append(os.path.join(pasta, '3-placar.png')); im.save(out[-1])
-
     # 4… a semana em dados: um slide por divulgação (as 3 que mais mexeram), com resultado, reação e mini gráfico
     for i, x in enumerate(dds):
-        out.append(slide_dado(x, os.path.join(pasta, f'{4 + i}-dado.png'), 4 + i, T, previa))
-
-    # a semana em eventos (antes × depois), se houve evento forte
-    if evs:
-        im, dr = base('A SEMANA EM EVENTOS', 4 + ND, previa, T)
-        dr.text((M, 220), 'O histórico', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
-        dr.text((M, 296), 'acertou?', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
-        y = 410
-        fe, fs, fj = fonte('InterDisplay-Bold.otf', 38), fonte('Inter-Medium.otf', 26), fonte('JetBrainsMono-Bold.ttf', 26)
-        SP = {'acima': 'acima do consenso', 'abaixo': 'abaixo do consenso', 'em linha': 'em linha'}
-        for e in evs[:4]:
-            d = dt.date.fromisoformat(e['data'])
-            dr.rectangle([M, y, W - M, y + 150], fill=CARD, outline=LINE, width=1)
-            dr.text((M + 24, y + 18), e['evento'], font=fe, fill=WHITE)
-            sub = f'{DIA[d.weekday()]} {d:%d/%m}' + (f' · {SP.get(e.get("surpresa"), e.get("surpresa"))}' if e.get('surpresa') else '')
-            dr.text((W - M - 24 - dr.textlength(sub, font=fs), y + 30), sub, font=fs, fill=MUTED)
-            for i, (k, nome) in enumerate((('win', 'WIN'), ('wdo', 'WDO'))):
-                sb, v, a = (e.get('sobe') or {}).get(k), (e.get('reacao') or {}).get(k), (e.get('acerto') or {}).get(k)
-                ind = '—' if sb is None else f'▲ {sb}%' if sb >= 60 else f'▼ {100 - sb}%' if sb <= 40 else 'dividido'
-                x = M + 24 + i * ((W - 2 * M) // 2)
-                dr.text((x, y + 82), f'{nome} {ind} →', font=fj, fill=MUTED)
-                xx = x + dr.textlength(f'{nome} {ind} → ', font=fj)
-                if v is None:
-                    dr.text((xx, y + 82), 'pendente', font=fj, fill=MUTED)
-                else:
-                    dr.text((xx, y + 82), pct(v), font=fj, fill=cor(v))
-                    if a is not None:
-                        dr.text((xx + dr.textlength(pct(v) + ' ', font=fj), y + 82), 'acertou' if a else 'errou', font=fj, fill=VERDE if a else VERMELHO)
-            y += 166
-        tot = dd.get('eventos_total') or evs
-        cont = lambda lst: (sum(1 for e in lst for k in ('win', 'wdo') if (e.get('acerto') or {}).get(k) is not None),
-                            sum(1 for e in lst for k in ('win', 'wdo') if (e.get('acerto') or {}).get(k)))
-        n, ok = cont(evs)
-        nt, okt = cont(tot)
-        y += 10
-        if n:
-            dr.text((M, y), f'Na semana: {ok} de {n} ({ok / n * 100:.0f}%)', font=fonte('InterDisplay-Bold.otf', 48), fill=TEAL_L)
-            y += 66
-        if nt and nt > n:
-            dr.text((M, y), f'Desde o início: {okt} de {nt} ({okt / nt * 100:.0f}%)', font=fonte('Inter-Medium.otf', 32), fill=MUTED)
-        fn = fonte('Inter-Medium.otf', 24)
-        for i, l in enumerate(quebrar(dr, 'O histórico aponta alta quando o ativo subiu em 60% ou mais das vezes anteriores com a mesma surpresa, e queda com 40% ou menos. Dividido não conta. Reação de 30 min.', fn, W - 2 * M, 3)):
-            dr.text((M, H - 210 + i * 34), l, font=fn, fill=MUTED)
-        out.append(os.path.join(pasta, f'{4 + ND}-eventos.png')); im.save(out[-1])
+        out.append(slide_dado(x, os.path.join(pasta, f'{3 + i}-dado.png'), 3 + i, T, previa))
 
     # agenda + chamada (último slide)
     im, dr = base('PRÓXIMA SEMANA', T, previa, T)
-    dr.text((M, 220), 'O que vem por aí', font=fonte('InterDisplay-Bold.otf', 64), fill=WHITE)
+    dr.text((M, 175), 'O QUE VEM POR AÍ', font=fonte('InterDisplay-Bold.otf', 76), fill=WHITE)
     y = 340
     ag = dd.get('agenda') or []
     fe, fh = fonte('Inter-Medium.otf', 34), fonte('JetBrainsMono-Bold.ttf', 26)
@@ -364,10 +282,11 @@ def slides(dd, pasta, previa=False):
     if not ag:
         dr.text((M, y), 'A agenda da próxima semana sai na Leitura de domingo.', font=fe, fill=MUTED); y += 60
     yb = max(y + 20, H - 330)
-    dr.rectangle([M, yb, W - M, yb + 190], fill='#1A1206', outline=ORANGE, width=2)
-    dr.text((M + 36, yb + 30), 'Receba a Leitura do Dia grátis', font=fonte('InterDisplay-Bold.otf', 44), fill=WHITE)
-    dr.text((M + 36, yb + 96), 'Cenário, agenda e notícias antes da abertura.', font=fonte('Inter-Medium.otf', 28), fill='#CBD5E1')
-    dr.text((M + 36, yb + 138), 'lectnex.com.br/comece', font=fonte('JetBrainsMono-Bold.ttf', 30), fill=ORANGE)
+    yb = min(yb, H - 330)
+    dr.rectangle([M, yb, W - M, yb + 190], fill=ID.NOITE)
+    dr.text((M + 36, yb + 26), 'RECEBA A LEITURA DO DIA GRÁTIS', font=ID.anton(46), fill=ID.PAPEL)
+    dr.text((M + 36, yb + 92), 'Cenário, agenda e notícias antes da abertura.', font=ID.inter(28), fill='#C9D6E3')
+    dr.text((M + 36, yb + 136), 'lectnex.com.br/comece', font=ID.mono(30), fill=ID.TEAL)
     out.append(os.path.join(pasta, f'{T}-agenda.png')); im.save(out[-1])
     return out
 
@@ -408,11 +327,11 @@ def main():
     legenda = ('🗓️ <b>Carrossel da semana pronto</b>' + (' <i>(prévia, semana em andamento)</i>' if previa else '') + f'\n{resumo}\n\n'
                '<b>Sugestão de legenda para o post:</b>\n'
                f'Como foi a semana no mercado ({br(dd["ini"])} a {br(dd["fim"])}): {resumo}. '
-               'Arraste para ver o dia a dia, o placar do viés do nosso modelo (com acertos e erros)' + (', os eventos fortes da semana' if dd.get('eventos') else '') + ' e a agenda da próxima semana. '
-               'Placar completo em lectnex.com.br/placar. Leitura do Dia grátis em lectnex.com.br. Conteúdo educacional, não é recomendação. #ibovespa #dolar #daytrade #miniindice #minidolar #b3')
+               'Arraste para ver o dia a dia' + (', os dados que mexeram no mercado' if dd.get('dados') else '') + ' e a agenda da próxima semana. '
+               'Leitura do Dia grátis em lectnex.com.br. Conteúdo educacional, não é recomendação. #ibovespa #dolar #daytrade #miniindice #minidolar #b3')
     if os.environ.get('IG_LEGENDA') and not previa:
         cap = legenda.split('<b>Sugestão de legenda para o post:</b>\n', 1)[-1]
-        open(os.environ['IG_LEGENDA'], 'w', encoding='utf-8').write(cap.replace('. Arraste', '.\n\nArraste').replace(' Placar completo', '\n\nPlacar completo').replace(' #ibovespa', '\n#ibovespa'))
+        open(os.environ['IG_LEGENDA'], 'w', encoding='utf-8').write(cap.replace('. Arraste', '.\n\nArraste').replace(' Leitura do Dia grátis', '\n\nLeitura do Dia grátis').replace(' #ibovespa', '\n#ibovespa'))
     enviar(arqs, legenda)
 
 

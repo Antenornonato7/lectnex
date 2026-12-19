@@ -64,7 +64,7 @@ jobs:
           [ -f "$RUNNER_TEMP/fechamento.json" ] || { echo "Sem fechamento hoje: banner mantido."; exit 0; }
           pip install -q pillow==12.0.0 || pip install -q pillow
           python3 scripts/discord_banner.py "$RUNNER_TEMP/fechamento.json" || echo "::warning::Falha no banner do Discord (o fechamento não é afetado)."
-      - name: Post do gráfico do dia (notícia × preço) no Telegram privado
+      - name: Story do gráfico do dia (notícia × preço) no Telegram privado
         if: ${{ !inputs.previa_story }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
@@ -77,7 +77,7 @@ jobs:
           [ -f "$RUNNER_TEMP/mercado.json" ] || { echo "Sem gráfico do dia."; exit 0; }
           export IG_LEGENDA="$RUNNER_TEMP/grafico-legenda.txt"
           python3 scripts/grafico_dia.py "$RUNNER_TEMP/mercado.json" "$RUNNER_TEMP/grafico-dia.png" || { echo "::warning::Falha no post do gráfico do dia."; exit 0; }
-          [ -f "$IG_LEGENDA" ] && { python3 coletor/instagram.py propor grafico "$IG_LEGENDA" "$RUNNER_TEMP/grafico-dia.png" || echo "::warning::Falha ao propor o post no Instagram."; }
+          # 18/12/2026: o gráfico do dia vai para os Stories (pedido do Antenor); não é mais proposto para o feed.
           python3 coletor/discord_post.py fechamento "📈 **Gráfico do dia:** o que as notícias fizeram com o preço. *Educacional, não é recomendação.*" "$RUNNER_TEMP/grafico-dia.png" || true
       - name: Reels do dia (12 s, título-conclusão, áudio com a cara do dia) para o Kit do dia
         if: ${{ !inputs.previa_story }}
