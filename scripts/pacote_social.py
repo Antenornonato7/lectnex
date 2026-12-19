@@ -84,6 +84,8 @@ if os.path.exists(rs) and partes in ('publicar', 'tiktok'):
     sha = os.environ.get('GITHUB_SHA', 'main')
     url = R.get('video_url') or f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')}/{sha}/{pasta}/reel.mp4"
     p = {'video': url, 'legenda': R['legenda'], 'tipo': 'reel'}
+    if os.path.exists(os.path.join(pasta, 'capa-reel.jpg')):   # capa no estilo da série (Nº, título, pincel)
+        p['capa'] = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')}/{sha}/{pasta}/capa-reel.jpg"
     msgs = []
     if partes == 'publicar':
         link = ig.publicar(p); msgs.append(f'✅ Instagram: {link}'); print(f'::notice::Instagram publicado: {link}')

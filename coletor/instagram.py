@@ -214,7 +214,8 @@ def publicar(p):
         if tipo == 'story':
             cid = subir_video(uid, p['video'], media_type='STORIES')
         else:
-            cid = subir_video(uid, p['video'], media_type='REELS', caption=p.get('legenda', ''), share_to_feed='true')
+            extra = {'cover_url': p['capa']} if p.get('capa') else {}           # capa própria do reel (imagem 9:16 pública)
+            cid = subir_video(uid, p['video'], media_type='REELS', caption=p.get('legenda', ''), share_to_feed='true', **extra)
     elif tipo == 'story':
         cid = ig('POST', f'{uid}/media', image_url=p['imagens'][0], media_type='STORIES')['id']
     elif len(p['imagens']) == 1:
