@@ -7,7 +7,8 @@ EPS=[('pl','01','A padaria|está','cara?','P/L'),
 ('reserva','07','O estepe|do seu','dinheiro.','Reserva'),
 ('ibovespa','08','O termômetro','da bolsa.','Ibovespa'),
 ('oferta','09','A bolsa|é um','leilão.','Oferta e demanda'),
-('mini-indice','10','Mini índice:|um Ibovespa','pequenininho?','Mini índice')]
+('mini-indice','10','Mini índice:|um Ibovespa','pequenininho?','Mini índice'),
+('margem','11','A lupa|do seu','risco.','Margem e alavancagem')]
 for slug,n,l1,brush,tema in EPS:
     linhas=l1.upper().split('|')
     tam=200 if max(len(x) for x in linhas)<=9 else (180 if max(len(x) for x in linhas)<=11 else 165)
