@@ -226,7 +226,7 @@ def publicar(p):
         for f in filhos:
             esperar(f)
         cid = ig('POST', f'{uid}/media', media_type='CAROUSEL', children=','.join(filhos), caption=p['legenda'])['id']
-    esperar(cid)
+    esperar(cid, 60 if p.get('video') else 30)
     mid = ig('POST', f'{uid}/media_publish', creation_id=cid)['id']
     try:
         return ig('GET', mid, fields='permalink').get('permalink')
