@@ -9,8 +9,11 @@ on:
       acao:
         description: 'teste (confere token e conta), renovar, processar, reenviar (pedidos sem botão) ou kit (propõe post, Reels e story do Kit do dia)'
         type: choice
-        options: [teste, renovar, processar, reenviar, kit, vigia-kit, placar-aprovacao, facebook-teste, facebook-perfil, facebook-hoje, facebook-apresentacao, redes, insights-teste]
+        options: [teste, renovar, processar, publicar-pasta, reenviar, kit, vigia-kit, placar-aprovacao, facebook-teste, facebook-perfil, facebook-hoje, facebook-apresentacao, redes, insights-teste]
         default: teste
+      pasta:
+        description: 'Só para publicar-pasta: pasta do post pronto no repositório (ex.: social/2026-12-19-serie/001-rolagem)'
+        default: ''
       pecas:
         description: 'Só para kit: chaves do Kit do dia (ex.: "leitura termo"); vazio = gráfico, Reels e story do fechamento'
         default: ''
@@ -32,6 +35,7 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           KIT_PECAS: ${{ inputs.pecas }}
+          IG_PASTA: ${{ inputs.pasta }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY || secrets.SITE_LECTNEX }}
         run: |

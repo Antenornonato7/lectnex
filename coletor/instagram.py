@@ -954,12 +954,31 @@ def insights_teste():
                 note('warning', f'{m["media_product_type"]} {m["timestamp"][:10]} [{lista}] erro: {e}')
 
 
+def publicar_pasta(pasta):
+    """Publica agora, sem passar pelo botão do Telegram, um post pronto guardado no repositório: <pasta>/1.jpg, 2.jpg…
+    (até 10, viram carrossel) e <pasta>/legenda.txt. Usado quando o dono pede para publicar na hora (19/12/2026: série
+    Nº 001–003 da identidade Lectnex Social). As imagens são servidas pelo commit exato (URL imutável)."""
+    if not re.fullmatch(r'social/[\w./-]+', pasta or '') or '..' in pasta:
+        raise SystemExit(f'Pasta inválida: {pasta!r}')
+    imgs = sorted((f for f in os.listdir(pasta) if re.fullmatch(r'\d+\.jpe?g', f)), key=lambda f: int(f.split('.')[0]))[:10]
+    if not imgs:
+        raise SystemExit(f'Sem imagens em {pasta}')
+    sha = os.environ.get('GITHUB_SHA') or 'main'
+    urls = [f'https://raw.githubusercontent.com/{REPO}/{sha}/{pasta}/{f}' for f in imgs]
+    legenda = open(os.path.join(pasta, 'legenda.txt'), encoding='utf-8').read().strip()[:2200]
+    link = publicar({'tipo': 'carrossel' if len(urls) > 1 else 'feed', 'legenda': legenda, 'imagens': urls})
+    note('notice', f'Publicado no Instagram: {link or "(sem link)"} ({len(urls)} imagens)')
+    print(link or 'publicado')
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'processar'
     if cmd == 'propor':
         propor(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif cmd == 'processar':
         processar()
+    elif cmd == 'publicar-pasta':
+        publicar_pasta(os.environ.get('IG_PASTA', '').strip())
     elif cmd == 'renovar':
         renovar()
     elif cmd == 'teste':
