@@ -1426,7 +1426,7 @@ html[data-visual="terminal"] .app.na-central .pg-tit { display: none !important;
 .gate::before { background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(34, 199, 179, .13) 0%, rgba(7, 10, 15, 0) 70%) !important; opacity: 1; }
 @media (max-width: 860px) { .gate::before { background-image: radial-gradient(ellipse 90% 50% at 50% 35%, rgba(34, 199, 179, .14) 0%, rgba(7, 10, 15, 0) 70%) !important; } }
 .gate::after { background: radial-gradient(ellipse at 50% 50%, rgba(7, 10, 15, 0) 30%, rgba(7, 10, 15, .9) 100%); }
-.gate-graf { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh; z-index: 0; pointer-events: none; }
+.gate-graf { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh; z-index: 0; pointer-events: none; opacity: .7; }
 html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card { position: relative; z-index: 1; max-width: 400px; padding: 34px 30px 28px; border-radius: 12px !important; background: rgba(13, 18, 25, .92); color: #E7ECF3; border: 1px solid #1A2230; box-shadow: 0 24px 64px rgba(0, 0, 0, .55), 0 0 0 1px rgba(34, 199, 179, .06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); overflow: hidden; }
 .gate-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, rgba(34, 199, 179, 0), #22C7B3 30%, #22C7B3 70%, rgba(34, 199, 179, 0)); }
 .gate-card .brand { font-family: 'Sora', Inter, sans-serif; font-weight: 700; letter-spacing: .02em; font-size: 20px; }
@@ -1441,7 +1441,8 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .gate-card .btn-gold, html[data-tema] .gate-card .btn-gold { background: #22C7B3 !important; border: 1px solid #22C7B3 !important; color: #04211E !important; box-shadow: 0 8px 24px rgba(34, 199, 179, .22); }
 .gate-card .btn-gold:hover { background: #3DD9C6 !important; border-color: #3DD9C6 !important; }
 .gate-card .btn-gold:disabled { opacity: .6; }
-.gate-card .btn-gold svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.gate-card #g-login svg { display: none; }
+.gate-card #g-login::before { content: 'G'; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #4285F4; font: 700 14px/1 Arial, sans-serif; }
 .gate-card .btn-ghost, html[data-tema] .gate-card .btn-ghost { background: transparent !important; border: 1px solid #243042 !important; color: #E7ECF3 !important; }
 .gate-card .btn-ghost:hover { border-color: #22C7B3 !important; }
 .gate-card .code-in, html[data-tema] .gate-card .code-in { background: #070A0F !important; border: 1px solid #3A4658 !important; color: #E7ECF3 !important; font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .4em; text-align: center; border-radius: 8px !important; }
