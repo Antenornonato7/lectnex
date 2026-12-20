@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lectnex Fit</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="theme-color" content="#0E1C3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lectnex Fit">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fit.css?v=20261220a">
+</head>
+<body>
+<main id="view"><div class="quiz"><div class="in"><div class="logo">LECTNEX <b>FIT</b></div><p class="meta">Carregando seu treino…</p></div></div></main>
+<div id="timer" hidden><i id="tm-p"></i><div class="in"><div><div id="tm-l">Descanso</div><div id="tm-t">0:00</div></div><div class="row"><button class="btn dk" data-a="rest" data-d="-15">−15 s</button><button class="btn dk" data-a="rest" data-d="15">+15 s</button><button class="btn dk" data-a="rest" data-d="0">Pular</button></div></div></div>
+<div id="dock" hidden><div><button class="pri" data-a="start">Iniciar treino</button></div></div>
+<nav class="tabs" id="tabs">
+<button data-a="tab" data-t="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Treino</button>
+<button data-a="tab" data-t="rotina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rotina</button>
+<button data-a="tab" data-t="exercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Exercícios</button>
+<button data-a="tab" data-t="progresso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg>Progresso</button>
+<button data-a="tab" data-t="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
+<div id="sheet" hidden data-a="close"><div class="sh" id="shc" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script src="../config.js?v=20261202a"></script>
+<script src="../vendor/supabase.js?v=2.45.4"></script>
+<script src="anim.js?v=20261220a"></script>
+<script src="fit.js?v=20261220a"></script>
+</body>
+</html>

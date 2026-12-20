@@ -1,0 +1,38 @@
+/* Lectnex Fit · service worker (escopo /pro/fit/).
+   Guarda só os arquivos do app (HTML, CSS, JS, fontes, ícones) para abrir na academia mesmo sem sinal.
+   Os treinos ficam no próprio aparelho; nenhuma resposta do Supabase é guardada aqui.
+   Atualização controlada: a versão nova espera, o app mostra "Atualizar" e só então ela assume. */
+const VERSAO = 'lx-fit-20261220a';
+const APP = ['./', 'fit.css?v=20261220a', 'fit.js?v=20261220a', 'anim.js?v=20261220a', 'manifest.webmanifest',
+    'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
+    'fonts/anton-400.woff2', 'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
+    '../config.js?v=20261202a', '../vendor/supabase.js?v=2.45.4'];
+
+self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(APP))); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lx-fit-') && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('message', e => { if (e.data === 'ATUALIZAR') self.skipWaiting(); });
+
+self.addEventListener('fetch', e => {
+    const req = e.request;
+    if (req.method !== 'GET') return;
+    const url = new URL(req.url);
+    if (url.origin !== location.origin) return;                       // Supabase e qualquer outro domínio: direto da rede
+    if (req.mode === 'navigate') {
+        if (!url.pathname.startsWith('/pro/fit/')) return;
+        // página: tenta a rede por até 3 s (versão mais nova); sinal fraco ou sem internet, abre a guardada
+        e.respondWith((async () => {
+            const c = await caches.open(VERSAO);
+            const rede = fetch(req).then(r => { if (r.ok) c.put('./', r.clone()); return r; });
+            const espera = new Promise(r => setTimeout(r, 3000)).then(() => c.match('./'));
+            try { return (await Promise.race([rede, espera])) || await rede; } catch (_) { return (await c.match('./')) || Response.error(); }
+        })());
+        return;
+    }
+    if (url.pathname.startsWith('/pro/fit/') || url.pathname === '/pro/config.js' || url.pathname === '/pro/vendor/supabase.js') {
+        // arquivos do app (com ?v= de versão): do cache primeiro, para abrir rápido
+        e.respondWith(caches.open(VERSAO).then(async c => {
+            const hit = await c.match(req); if (hit) return hit;
+            const res = await fetch(req); if (res.ok && url.search) c.put(req, res.clone()); return res;
+        }));
+    }
+});
