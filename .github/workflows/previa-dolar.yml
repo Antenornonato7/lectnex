@@ -1,0 +1,71 @@
+# TEMPORÁRIO: testes e fotos da prévia da branch melhoria/dolar-noticias-curva (sai antes do merge). Não publica nada no site.
+name: Prévia dólar, notícias e curva (temporário)
+
+on:
+  push:
+    branches: [melhoria/dolar-noticias-curva]
+
+permissions:
+  contents: write
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes em Python
+        run: |
+          python3 tests/cambio_noticias.py
+          python3 tests/csp_guarda.py && echo "CSP ok"
+          python3 tests/segredos_guarda.py
+          python3 tests/coletor_cotacoes.py
+          node tests/pro/calc.test.cjs && node tests/pro/rf.test.cjs && echo "PRO calc ok"
+      - name: Notícias pelo coletor novo (só neste computador do teste, não publica)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/fotos"
+          SAIDA="$RUNNER_TEMP/aovivo-novo.json" python3 -c "import sys; sys.path.insert(0, 'coletor'); import os, noticias as N; N.carregar_estado(); os.path.exists(N.SAIDA) and os.remove(N.SAIDA); N.main()" | tee "$RUNNER_TEMP/fotos/coletor-noticias.txt"
+          [ -s "$RUNNER_TEMP/aovivo-novo.json" ] || cp data/noticias-agora.json "$RUNNER_TEMP/aovivo-novo.json"
+      - name: Curva pelo coletor (só neste computador do teste, não publica)
+        run: python3 coletor/curva.py | tee "$RUNNER_TEMP/fotos/coletor-curva.txt" || true
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _antes
+      - name: Versão de hoje da main fora da pasta do site
+        run: mv _antes "$RUNNER_TEMP/antes"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar navegadores
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.52.0
+          npx playwright install --with-deps chromium webkit
+      - name: Testes do site (todas as páginas)
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          (cd "$RUNNER_TEMP/antes" && python3 -m http.server 8767 >/dev/null 2>&1 &)
+          sleep 1
+          node tests/smoke.cjs http://localhost:8766 | tee "$RUNNER_TEMP/fotos/smoke.txt"
+      - name: Coerência da home
+        if: always()
+        run: node tests/coerencia_home.cjs http://localhost:8766 | tee "$RUNNER_TEMP/fotos/coerencia.txt" || true
+      - name: Fotos antes e depois
+        if: always()
+        run: |
+          cp .github/previa-dolar/capturas.cjs ./capturas.cjs
+          node capturas.cjs http://localhost:8767 antes "$RUNNER_TEMP/fotos" | tee "$RUNNER_TEMP/fotos/textos.txt"
+          node capturas.cjs http://localhost:8766 depois "$RUNNER_TEMP/fotos" "$RUNNER_TEMP/aovivo-novo.json" | tee -a "$RUNNER_TEMP/fotos/textos.txt"
+      - name: Guardar fotos na branch previa/dolar-noticias-curva-fotos
+        if: always()
+        run: |
+          cp "$RUNNER_TEMP/aovivo-novo.json" "$RUNNER_TEMP/fotos/" || true
+          cp data/curva.json "$RUNNER_TEMP/fotos/curva-depois.json" || true
+          cd "$RUNNER_TEMP/fotos"
+          git init -q -b previa/dolar-noticias-curva-fotos
+          git config user.name "lectnex-bot"; git config user.email "bot@lectnex.com.br"
+          git add -A && git commit -q -m "fotos da prévia ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:previa/dolar-noticias-curva-fotos

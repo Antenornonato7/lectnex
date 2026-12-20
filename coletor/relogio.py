@@ -116,6 +116,11 @@ TAREFAS = [
     ('discord-desafio.yml', 'Discord desafio revelar', {'acao': 'revelar'}, ('horarios', ['21:40'], 120), lambda: UTIL),
     ('instagram.yml', 'Instagram redes', {'acao': 'redes', 'pecas': ''}, ('horarios', ['18:05'], 180), lambda: AGORA.weekday() == 6),
     ('resumo-site.yml', 'Resumo semanal do site', {'enviar': 'true'}, ('horarios', ['11:07'], 360), lambda: AGORA.weekday() == 6),
+    # 20/12/2026: a taxa do momento do Tesouro Direto saiu do ar (HTTP 410) e o arquivo oficial do Tesouro Transparente
+    # traz o fechamento do dia só no dia seguinte. Com a curva rodando só em dia útil, a de sexta (18/12) ficava para
+    # segunda 10h23. Agora também roda cedo todo dia e no fim de semana, para o último pregão entrar assim que sair.
+    ('curva.yml', None, {}, ('horarios', ['07:23'], 120), lambda: True),
+    ('curva.yml', None, {}, ('horarios', ['10:23', '16:23'], 120), lambda: not UTIL),
 ]
 
 

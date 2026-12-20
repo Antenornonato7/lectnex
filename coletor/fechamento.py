@@ -11,6 +11,7 @@ import datetime as dt, json, os, sys, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 import telegram as tg  # reaproveita token, canal, envio e escape
+import cambio  # fechamento do dólar à vista (17h), o mesmo do site
 
 BRT = dt.timezone(dt.timedelta(hours=-3))
 hoje = dt.datetime.now(BRT).date()
@@ -47,7 +48,33 @@ def acertou(leitura, var, k='win', data=None):
     return var > 0 if leitura == 'bullish' else var < 0 if leitura == 'bearish' else abs(var) <= faixa(k, data)
 
 
+def mercado_ao_vivo():
+    """Série do dia (Ibovespa e dólar, barras de 5 min) gravada pelo coletor de notícias no branch ao-vivo."""
+    tok, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    if not tok or not repo:
+        return {}
+    if not hasattr(mercado_ao_vivo, 'cache'):
+        try:
+            req = urllib.request.Request(f'https://api.github.com/repos/{repo}/contents/noticias-agora.json?ref=ao-vivo',
+                                         headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github.raw', 'User-Agent': 'lectnex-bot'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                mercado_ao_vivo.cache = json.loads(r.read())
+        except Exception as e:
+            tg.note('warning', f'Branch ao-vivo indisponível: {e.__class__.__name__}')
+            mercado_ao_vivo.cache = {}
+    return mercado_ao_vivo.cache
+
+
 def dolar():
+    """Dólar à vista no fechamento (17h) e variação contra o fechamento do pregão anterior, pela mesma regra do site
+    (coletor/cambio.py). Só se a série do dia faltar, usa a cotação do momento (AwesomeAPI, brapi ou Yahoo)."""
+    m = dict(mercado_ao_vivo().get('mercado') or {})
+    if m.get('data') == hoje.isoformat() and m.get('dolar'):
+        m['dolar'] = dict(m['dolar'])
+        cambio.normalizar(m)
+        u, ant = cambio.fechamento(m), m['dolar'].get('anterior')
+        if u and ant:
+            return u, (u / ant - 1) * 100
     erros = []
     try:
         with urllib.request.urlopen(urllib.request.Request('https://economia.awesomeapi.com.br/json/last/USD-BRL', headers={'User-Agent': 'lectnex-bot'}), timeout=15) as r:
@@ -84,6 +111,7 @@ def arquivar_dia(m):
     if SO_STORY or m.get('data') != hoje.isoformat() or not (m.get('ibov') or m.get('dolar')):
         return
     os.makedirs('data/dias', exist_ok=True)
+    cambio.normalizar(m)  # dólar cortado às 17h, com o fechamento anterior arquivado (mesma regra do site)
     json.dump(m, open(f'data/dias/{hoje.isoformat()}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     try:
         ind = json.load(open('data/dias/indice.json', encoding='utf-8'))
@@ -100,10 +128,9 @@ def manchetes_que_mexeram():
     if not tok or not repo:
         return []
     try:
-        req = urllib.request.Request(f'https://api.github.com/repos/{repo}/contents/noticias-agora.json?ref=ao-vivo',
-                                     headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github.raw', 'User-Agent': 'lectnex-bot'})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            aovivo = json.loads(r.read())
+        aovivo = mercado_ao_vivo()
+        if not aovivo:
+            raise RuntimeError('branch ao-vivo indisponível')
         hoje_n = aovivo.get('hoje', [])
         arquivar_dia(aovivo.get('mercado') or {})
         if os.environ.get('MERCADO_JSON') and (aovivo.get('mercado') or {}).get('data') == hoje.isoformat():  # para o post do gráfico do dia

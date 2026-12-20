@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
+          python3 tests/cambio_noticias.py
       - name: Abrir todas as páginas
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &

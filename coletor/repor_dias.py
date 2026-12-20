@@ -58,6 +58,7 @@ def repor(dia, ind, placar):
         print(f'{dia}: sem gráfico gravado naquele dia; não dá para repor.')
         return False
     os.makedirs('data/dias', exist_ok=True)
+    F.cambio.normalizar(m)  # dólar cortado às 17h, com o fechamento anterior arquivado (coletor/cambio.py)
     json.dump(m, open(f'data/dias/{dia}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     ind['dias'] = sorted(set(ind['dias']) | {dia})[-120:]
     var = {k: (m[k]['pontos'][-1][1] / m[k]['anterior'] - 1) * 100 for k in ('ibov', 'dolar')

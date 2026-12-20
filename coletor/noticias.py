@@ -20,6 +20,9 @@ import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cambio  # noqa: E402  fechamento do dólar à vista (17h)
+
 BRT = dt.timezone(dt.timedelta(hours=-3))
 AGORA = dt.datetime.now(dt.timezone.utc)
 SAIDA = os.environ.get('SAIDA', 'data/noticias-agora.json')
@@ -66,13 +69,16 @@ def norm(s):
 REGRAS = [
     (5, 'DI WDO', ['copom', 'selic', 'fomc', 'federal reserve', ' fed ', 'powell', 'galipolo', 'banco central', 'taxa de juros', 'interest rate', 'rate cut', 'rate hike']),
     (4, 'DI', ['ipca', 'inflacao', 'inflation', ' cpi', ' pce', 'focus', 'arcabouco', 'fiscal', 'meta fiscal', 'tesouro', 'treasury', 'treasuries', 'di futuro', 'curva de juros', 'haddad']),
-    (4, 'WDO', ['dolar', 'cambio', 'real ', 'payroll', 'nonfarm', 'jobs report', 'desemprego nos eua', 'jolts', 'tarifa', 'tariff']),
+    (4, 'WDO', ['dolar', 'cambio', ' o real', ' do real', ' ao real', ' real se', ' real ante', ' real tem', ' real sobe', ' real cai', 'moeda brasileira', 'payroll', 'nonfarm', 'jobs report', 'desemprego nos eua', 'jolts', 'tarifa', 'tariff']),
     (4, 'WIN', ['ibovespa', 'b3 ', 'bolsa brasileira', 'petrobras', 'vale ', 'itau', 'bradesco', 'banco do brasil', 'stocks', 's&p 500', 'nasdaq', 'dow jones', 'wall street']),
     (3, 'WIN WDO', ['petroleo', 'brent', 'oil', 'opep', 'opec', 'ormuz', 'hormuz', 'minerio', 'iron ore', 'china', 'guerra', ' war', 'sancoes', 'sanctions', 'recessao', 'recession']),
     (2, 'WIN', ['balanco', 'lucro', 'resultado do', 'earnings', 'dividendos', 'ipo', 'rating', 'fitch', 'moody', 's&p global']),
     (2, 'DI', ['pib', 'gdp', 'emprego', 'varejo', 'retail sales', 'producao industrial', 'pmi', 'ism ']),
 ]
+# 20/12/2026: publieditorial ("Descubra como buscar renda semanal em dólar") e cinema ("Avengers") entravam no "O que mexeu"
 FORA = ['horoscopo', 'futebol', 'novela', 'bbb', 'receita de', 'cupom', 'black friday', 'melhores cartoes', 'renda extra', 'como declarar',
+        'descubra como', 'renda semanal', 'renda passiva', 'patrocinado', 'publieditorial', 'oferecido por', 'mega da virada',
+        'filme', 'bilheteria', 'box office', 'movie', 'avengers',
         'imposto de renda 20', 'concurso', 'loteria', 'mega-sena', 'quina', 'previsao do tempo', 'podcast', 'video:', 'ao vivo:', 'live:', 'quiz']
 
 
@@ -228,6 +234,9 @@ def atualizar_mercado():
             out[nome] = {'anterior': ant, 'pontos': [[t.strftime('%H:%M'), round(c, 4 if nome == 'dolar' else 0)] for t, c in pts]}
     if not series:
         return
+    # dólar à vista: o "anterior" passa a ser o fechamento arquivado do pregão anterior (17h, coletor/cambio.py), não o
+    # do Yahoo. A série do dia segue inteira no gráfico ao vivo; o corte às 17h é feito ao arquivar o dia (fechamento.py).
+    cambio.normalizar(out, corta=False)
 
     def reacao(pts, t0):
         antes = [c for t, c in pts if t <= t0]
@@ -274,6 +283,64 @@ def parecida(a, b):
     return bool(sa and sb) and len(sa & sb) / min(len(sa), len(sb)) >= 0.6
 
 
+# ---- manchete velha republicada (20/12/2026) -----------------------------------------------------------------
+# O Google Notícias às vezes devolve matéria antiga com horário novo: no domingo 20/12 o fechamento de quinta
+# ("Ibovespa fecha em alta... dólar recua 1,7%") apareceu como publicado às 4h28, com selo de alto impacto.
+# Três sinais, todos pelo próprio título e pelo calendário da B3 (sem ler a matéria):
+#   1) fechamento do mercado ("Ibovespa fecha", "dólar fechou"...) fora da janela em que esse texto é novo: dia de pregão a partir das
+#      15h (ouro e Nova York fecham antes da B3) ou a madrugada seguinte até 9h. Resumo da semana/mês/ano ("fecham semana") não entra nessa regra;
+#   2) "hoje" no título em dia sem pregão (sábado, domingo, feriado), fora da madrugada logo depois do pregão;
+#   3) o mesmo título de uma manchete já guardada num dos últimos pregões (data/dias). Só título idêntico:
+#      formatos que se repetem todo dia ("5 coisas para saber", "Dólar abre em queda") são matérias novas.
+FECHOU = re.compile(r'\b(ibovespa|bolsa|bolsas|b3|dolar|juros|di|ouro|petroleo|brent|wall street|s&p 500|nasdaq|dow jones|acoes|indices?|bitcoin)\b'
+                    r'[^;:]{0,50}?\b(fecha|fecham|fechou|fecharam|encerra|encerram|encerrou|encerraram|termina|terminam|terminou)\b')
+PERIODO = re.compile(r'\b(semana|semanal|mes|mensal|ano|anual|trimestre|20\d\d)\b')
+_FERIADOS = None
+_JA_VISTAS = {}
+
+
+def pregao_em(d):
+    global _FERIADOS
+    if _FERIADOS is None:
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+            from ultimo_pregao import feriados
+            _FERIADOS = feriados()
+        except Exception:
+            _FERIADOS = set()
+    return d.weekday() < 5 and d.isoformat() not in _FERIADOS
+
+
+def ja_vistas(dia):
+    """Títulos guardados nos 3 últimos pregões arquivados antes de `dia` (data/dias, gravados pelo fechamento)."""
+    if dia not in _JA_VISTAS:
+        vistas = []
+        try:
+            dias = [d for d in json.load(open('data/dias/indice.json', encoding='utf-8')).get('dias', []) if d < dia][-3:]
+            for d in dias:
+                vistas += [m.get('titulo') or '' for m in json.load(open(f'data/dias/{d}.json', encoding='utf-8')).get('marcadores', [])]
+        except Exception:
+            pass
+        _JA_VISTAS[dia] = vistas
+    return _JA_VISTAS[dia]
+
+
+def velha(titulo, publicado):
+    """Motivo (texto) se a manchete parece matéria antiga com horário novo; None se está em dia."""
+    t, p = norm(titulo), publicado.astimezone(BRT)
+    min_ = p.hour * 60 + p.minute
+    madrugada_pos_pregao = min_ < 9 * 60 and pregao_em(p.date() - dt.timedelta(days=1))
+    if FECHOU.search(t) and not PERIODO.search(t):
+        if not ((pregao_em(p.date()) and min_ >= 15 * 60) or madrugada_pos_pregao):
+            return 'fechamento fora do horário do pregão'
+    if re.search(r'\bhoje\b', t) and not pregao_em(p.date()) and not madrugada_pos_pregao:
+        return '"hoje" em dia sem pregão'
+    chave = lambda x: ' '.join(re.findall(r'\w+', norm(x)))
+    if chave(titulo) in {chave(v) for v in ja_vistas(p.date().isoformat()) if v}:
+        return 'já guardada num pregão anterior'
+    return None
+
+
 def main():
     global AGORA
     AGORA = dt.datetime.now(dt.timezone.utc)
@@ -294,6 +361,10 @@ def main():
     for n in todos:
         idade = (AGORA - n['publicado']).total_seconds() / 60
         if idade < -10 or idade > JANELA_H * 60:
+            continue
+        motivo = velha(n['titulo'], n['publicado'])
+        if motivo:
+            print(f"  ignorada ({motivo}): {n['titulo'][:90]}")
             continue
         score, ativos = pontuar(n['titulo'])
         tks = tickers(n['titulo'])
@@ -317,7 +388,7 @@ def main():
     enviadas = alerta_celular(final)
     global HOJE
     dia = AGORA.astimezone(BRT).date().isoformat()
-    HOJE = [h for h in HOJE if h['publicado'][:10] == dia]
+    HOJE = [h for h in HOJE if h['publicado'][:10] == dia and not velha(h['titulo'], dt.datetime.fromisoformat(h['publicado']))]
     urls = {h['url'] for h in HOJE}
     for n in final:
         pub = n['publicado'].astimezone(BRT)
