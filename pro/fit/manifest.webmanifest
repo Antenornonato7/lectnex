@@ -1,0 +1,19 @@
+{
+  "name": "Lectnex Fit",
+  "short_name": "Lectnex Fit",
+  "description": "Seu app de treino da academia, dentro do Lectnex PRO.",
+  "id": "/pro/fit/",
+  "start_url": "/pro/fit/",
+  "scope": "/pro/fit/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1C3A",
+  "theme_color": "#0E1C3A",
+  "lang": "pt-BR",
+  "categories": ["health", "fitness"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

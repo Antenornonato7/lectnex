@@ -47,8 +47,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         grade: ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
         mais: ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'),
         recolher: ic('<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>'),
-        ajuda: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>')
+        ajuda: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>'),
+        fit: ic('<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>')
     });
+    // Lectnex Fit: app de treino separado (/pro/fit/), com o mesmo acesso privado; não carrega dados de mercado
+    const FIT_LINK = c => `<a class="${c}" href="fit/" data-tip="Lectnex Fit" style="text-decoration:none">${I.fit}<span>Lectnex Fit</span></a>`;
 
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ----------
        Arquitetura 3.0: seções (Workspace, Research Center, Intelligence Lab, System) → categorias → páginas.
@@ -2069,6 +2072,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
             h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
             if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
+            h += FIT_LINK('cat solo');
             h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
             $('side').innerHTML = h; return;
         }
@@ -2088,7 +2092,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(TABBAR.map(t => t[0]));
-        $('mais-body').innerHTML = GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
