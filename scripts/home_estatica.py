@@ -11,8 +11,11 @@ import html
 import json
 import os
 import re
+import sys
 
 R = os.path.join(os.path.dirname(__file__), '..')
+sys.path.insert(0, os.path.join(R, 'coletor'))
+import cambio  # noqa: E402  dólar à vista: fechamento das 17h e fechamento anterior arquivado
 DIAS = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
 e = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 
@@ -63,6 +66,7 @@ def main():
     itens = []
     if dias:
         sess = json.load(open(dias[-1], encoding='utf-8'))
+        cambio.normalizar(sess, R)
         a, m, d = sess['data'].split('-')
         for k, nome, casas, pre in (('ibov', 'Ibovespa', 0, ''), ('dolar', 'Dólar comercial', 4, 'R$ ')):
             x = sess.get(k) or {}

@@ -580,6 +580,9 @@
             renderBE(datas, dH, dA);
             const fH = D.historico[dH];
             $('ct-src').textContent = `Fonte: Tesouro Nacional (taxas de compra do Tesouro Direto${fH.fonte === 'td' ? ', ' + (fH.hora || '') : ', abertura do dia'}) · ${lbl(dH)} vs ${lbl(dA)} · títulos sem cupom (Prefixado e IPCA+). A curva DI da B3 é parecida, mas não idêntica.`;
+            // o Tesouro publica as taxas de um pregão só no dia seguinte: diz qual pregão ainda falta, em vez de parecer parada
+            let ult = LX.todayBRT(); do { ult = LX.addDays(ult, -1); } while (!LX.isBusinessDay(ult));
+            if (dH < LX.iso(ult)) $('ct-src').textContent += ` As taxas de ${lbl(LX.iso(ult))} entram quando o Tesouro publicar o arquivo do dia (costuma sair no dia seguinte).`;
         }
         // Eventos que mexem nos juros. Copom e IPCA vêm da agenda do site; eleições e IPCA passados ficam aqui (com fonte).
         const EVENTOS_FIXOS = [

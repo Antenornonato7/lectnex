@@ -119,7 +119,18 @@
             const th = tip.offsetHeight; tip.style.top = ((r.top > th + 16 ? r.top - th - 10 : r.bottom + 10) + scrollY) + 'px';
         }
 
+        // Mesma curadoria da home (sem matéria em inglês, publieditorial, loteria, cinema...) e uma manchete por título:
+        // em 18/12 um publieditorial aparecia como "maior movimento" e a mesma manchete da Folha vinha duas vezes às 9h49.
+        const chaveTit = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        function curar(m) {
+            if (!m) return m;
+            const vistos = new Set();
+            const mks = (m.marcadores || []).filter(x => x && x.titulo && (!LX.noticiaNaHome || LX.noticiaNaHome(x)))
+                .filter(x => { const k = chaveTit(x.titulo); if (vistos.has(k)) return false; vistos.add(k); return true; });
+            return Object.assign({}, m, { marcadores: mks });
+        }
         function pintar(m) {
+            m = curar(m);
             atual = m;
             const ehHoje = m && m.data === hojeISO;
             $('hj-quando').textContent = !m ? 'hoje' : ehHoje ? 'hoje' : 'em ' + LX.weekday(new Date(m.data + 'T12:00:00')) + ' ' + m.data.slice(8, 10) + '/' + m.data.slice(5, 7);
