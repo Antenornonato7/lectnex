@@ -1422,11 +1422,16 @@ html[data-visual="terminal"] .app.na-central .pg-tit { display: none !important;
 
 
 /* ===== Login no visual Terminal (pedido do dono em 20/12/2026): só aparência; o funcionamento do login não muda ===== */
-.gate { background-color: #070A0F; background-image: linear-gradient(rgba(34, 199, 179, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 199, 179, .045) 1px, transparent 1px); background-size: 48px 48px; background-position: center; }
-.gate::before { background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(34, 199, 179, .13) 0%, rgba(7, 10, 15, 0) 70%) !important; opacity: 1; }
-@media (max-width: 860px) { .gate::before { background-image: radial-gradient(ellipse 90% 50% at 50% 35%, rgba(34, 199, 179, .14) 0%, rgba(7, 10, 15, 0) 70%) !important; } }
-.gate::after { background: radial-gradient(ellipse at 50% 50%, rgba(7, 10, 15, 0) 30%, rgba(7, 10, 15, .9) 100%); }
-.gate-graf { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh; z-index: 0; pointer-events: none; opacity: .7; }
+/* fundo da entrada: "aurora" (padrão), "velas" ou "ondas" (html[data-fundo]) */
+.gate { background: #070A0F; }
+.gate-graf { display: none; }
+.gate::before { opacity: 1; background: radial-gradient(ellipse 60% 55% at 15% 10%, rgba(34, 199, 179, .50) 0%, rgba(34, 199, 179, 0) 70%), radial-gradient(ellipse 55% 55% at 90% 95%, rgba(91, 157, 255, .42) 0%, rgba(91, 157, 255, 0) 70%), radial-gradient(ellipse 45% 40% at 78% 15%, rgba(20, 120, 150, .40) 0%, rgba(20, 120, 150, 0) 70%), radial-gradient(ellipse 50% 45% at 20% 88%, rgba(25, 140, 120, .32) 0%, rgba(25, 140, 120, 0) 70%) !important; filter: blur(30px); transform: scale(1.1); animation: gate-aurora 22s ease-in-out infinite alternate; }
+@media (max-width: 860px) { .gate::before { background-image: radial-gradient(ellipse 100% 45% at 10% 6%, rgba(34, 199, 179, .50) 0%, rgba(34, 199, 179, 0) 70%), radial-gradient(ellipse 100% 45% at 90% 96%, rgba(91, 157, 255, .44) 0%, rgba(91, 157, 255, 0) 70%), radial-gradient(ellipse 80% 35% at 85% 28%, rgba(20, 120, 150, .38) 0%, rgba(14, 90, 120, 0) 70%) !important; } }
+@keyframes gate-aurora { from { transform: scale(1.1) translate(0, 0); } to { transform: scale(1.15) translate(-2%, 2%); } }
+@media (prefers-reduced-motion: reduce) { .gate::before { animation: none; } }
+.gate::after { background: radial-gradient(ellipse at 50% 45%, rgba(7, 10, 15, 0) 45%, rgba(7, 10, 15, .45) 100%); }
+html[data-fundo="velas"] .gate::before { filter: none; transform: none; animation: none; background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(34, 199, 179, .10) 0%, rgba(34, 199, 179, 0) 70%), url('img/login-velas.svg') center bottom / cover no-repeat !important; }
+html[data-fundo="ondas"] .gate::before { filter: none; transform: none; animation: none; background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(34, 199, 179, .10) 0%, rgba(34, 199, 179, 0) 70%), url('img/login-ondas.svg') center / cover no-repeat !important; }
 html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card { position: relative; z-index: 1; max-width: 400px; padding: 34px 30px 28px; border-radius: 12px !important; background: rgba(13, 18, 25, .92); color: #E7ECF3; border: 1px solid #1A2230; box-shadow: 0 24px 64px rgba(0, 0, 0, .55), 0 0 0 1px rgba(34, 199, 179, .06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); overflow: hidden; }
 .gate-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, rgba(34, 199, 179, 0), #22C7B3 30%, #22C7B3 70%, rgba(34, 199, 179, 0)); }
 .gate-card .brand { font-family: 'Sora', Inter, sans-serif; font-weight: 700; letter-spacing: .02em; font-size: 20px; }
@@ -1450,4 +1455,4 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .gate-card .alert, html[data-tema] .gate-card .alert { background: #2E1219 !important; border: 1px solid rgba(255, 84, 104, .4) !important; color: #FFC2CA !important; border-radius: 8px !important; }
 .gate-card .note, html[data-tema] .gate-card .note { background: #121923 !important; border: 1px solid #1A2230 !important; color: #9AA5B4 !important; border-radius: 8px !important; }
 .gate-card .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; color: #3DD9C6; }
-@media (max-width: 520px) { .gate { padding: 20px 16px; place-items: center; } html .gate-card, html[data-tema] .gate-card { padding: 30px 22px 24px; } .gate-card h1 { font-size: 21px; } .gate-graf { height: 30vh; } }
+@media (max-width: 520px) { .gate { padding: 20px 16px; place-items: center; } html .gate-card, html[data-tema] .gate-card { padding: 30px 22px 24px; } .gate-card h1 { font-size: 21px; } }
