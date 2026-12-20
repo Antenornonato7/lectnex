@@ -3,7 +3,7 @@
    - Dados reais: Banco Central (SGS / PTAX / Focus) e AwesomeAPI (câmbio, cripto)
    - Calendário B3: feriados, dias úteis, vencimentos de WIN, WDO, DI1 e opções
    - Status dos pregões, relógio, tema claro/escuro e widgets TradingView
-   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261217c"></script>
+   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261220d"></script>
    ===================================================================================== */
 (function () {
     'use strict';
@@ -1029,8 +1029,11 @@
         const user = LX.config.newsletter;
         // prova social: só a partir de 25 inscritos
         const social = newsCount >= 25 ? `Junte-se a ${newsCount.toLocaleString('pt-BR')} traders que recebem a Leitura do Dia.` : '';
+        // um convite por página: se a página já tem o quadro grande (chamada ou completo), o campo do rodapé some
+        const temQuadro = !!document.querySelector('[data-lx-news="chamada"], [data-lx-news="completo"]');
         document.querySelectorAll('[data-lx-news]').forEach(el => {
             if (!user) { el.classList.add('hidden'); return; }
+            if (el.dataset.lxNews === 'compacto' && temQuadro) { el.classList.add('hidden'); el.innerHTML = ''; return; }
             const kind = el.dataset.lxNews, full = kind === 'completo', action = 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(user);
             const form = `<form action="${action}" method="post" target="_blank" class="flex flex-col sm:flex-row gap-2 ${full ? 'mt-4' : ''}">
                 <input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="site">
