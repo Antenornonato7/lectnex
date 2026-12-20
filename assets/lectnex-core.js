@@ -1,6 +1,6 @@
 /* =====================================================================================
    LECTNEX CORE — núcleo compartilhado por todas as páginas
-   - Dados reais: Banco Central (SGS / PTAX / Focus) e AwesomeAPI (câmbio, cripto)
+   - Dados reais: Banco Central (SGS / PTAX / Focus, via data/bcb.json, data/ptax.json e data/focus.json gravados pelos robôs) e AwesomeAPI (câmbio, cripto)
    - Calendário B3: feriados, dias úteis, vencimentos de WIN, WDO, DI1 e opções
    - Status dos pregões, relógio, tema claro/escuro e widgets TradingView
    Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261217c"></script>
@@ -359,15 +359,29 @@
     }
     LX.sgs = sgs;
 
+    /* 1º: data/bcb.json, gravado pelo robô "Dados do Banco Central" (coletor/bcb.py). A API do BCB recusa muitos navegadores
+       fora do Brasil; o arquivo sai do mesmo endereço do site e funciona para todos. 2º (reserva): o BCB direto do navegador,
+       só quando o arquivo falta ou tem mais de 5 dias (robô parado). */
+    LX.bcbFresco = j => !!(j && j.gerado_em && Date.now() - Date.parse(j.gerado_em) < 5 * 864e5);
     LX.loadMacro = async function () {
-        const jobs = [
-            sgs(432).then(r => LX.data.selic = { value: r[0].value, src: 'BCB · SGS 432', date: r[0].date }),
-            sgs(4389).then(r => LX.data.cdi = { value: r[0].value, src: 'BCB · SGS 4389', date: r[0].date }),
-            sgs(13522).then(r => LX.data.ipca12m = { value: r[0].value, src: 'IBGE via BCB · SGS 13522', date: r[0].date.slice(3) }),
-            sgs(433).then(r => LX.data.ipcaMes = { value: r[0].value, src: 'IBGE via BCB · SGS 433', date: r[0].date.slice(3) })
-        ];
-        const res = await Promise.allSettled(jobs);
-        const macroOk = res.some(r => r.status === 'fulfilled');
+        const arq = await LX.dados('bcb');
+        let macroOk = false;
+        const doArq = (k, src, mes) => {
+            const x = arq && arq[k];
+            if (x && x.valor != null && x.data) { LX.data[k] = { value: x.valor, src, date: mes ? x.data.slice(3) : x.data }; macroOk = true; }
+        };
+        doArq('selic', 'BCB · SGS 432'); doArq('cdi', 'BCB · SGS 4389');
+        doArq('ipca12m', 'IBGE via BCB · SGS 13522', true); doArq('ipcaMes', 'IBGE via BCB · SGS 433', true);
+        if (!macroOk || !LX.bcbFresco(arq)) {
+            const jobs = [
+                sgs(432).then(r => LX.data.selic = { value: r[0].value, src: 'BCB · SGS 432', date: r[0].date }),
+                sgs(4389).then(r => LX.data.cdi = { value: r[0].value, src: 'BCB · SGS 4389', date: r[0].date }),
+                sgs(13522).then(r => LX.data.ipca12m = { value: r[0].value, src: 'IBGE via BCB · SGS 13522', date: r[0].date.slice(3) }),
+                sgs(433).then(r => LX.data.ipcaMes = { value: r[0].value, src: 'IBGE via BCB · SGS 433', date: r[0].date.slice(3) })
+            ];
+            const res = await Promise.allSettled(jobs);
+            macroOk = macroOk || res.some(r => r.status === 'fulfilled');
+        }
         LX.data.realRate = ((1 + LX.data.selic.value / 100) / (1 + LX.data.ipca12m.value / 100) - 1) * 100;
         if (macroOk) { LX.data.live = true; cacheSet('macro', { selic: LX.data.selic, cdi: LX.data.cdi, ipca12m: LX.data.ipca12m, ipcaMes: LX.data.ipcaMes }); }
         LX.fill();

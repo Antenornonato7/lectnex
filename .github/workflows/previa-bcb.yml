@@ -1,0 +1,57 @@
+# TEMPORÁRIO: testes e fotos da prévia da branch melhoria/bcb-dados (sai antes do merge). Não publica nada no site.
+name: Prévia BCB (temporário)
+
+on:
+  push:
+    branches: [melhoria/bcb-dados]
+
+permissions:
+  contents: write
+
+jobs:
+  previa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outros testes
+        run: |
+          python3 tests/csp_guarda.py && echo "CSP ok"
+          python3 tests/focus_copom.py && echo "Focus Copom ok"
+          node tests/pro/calc.test.cjs && node tests/pro/rf.test.cjs && echo "PRO calc ok"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _antes
+      - name: Versão de hoje da main fora da pasta do site
+        run: mv _antes "$RUNNER_TEMP/antes"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar navegadores
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.52.0
+          npx playwright install --with-deps chromium webkit
+      - name: Testes do site (todas as páginas)
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          (cd "$RUNNER_TEMP/antes" && python3 -m http.server 8767 >/dev/null 2>&1 &)
+          sleep 1
+          node tests/smoke.cjs http://localhost:8766 | tee "$RUNNER_TEMP/smoke.txt"
+      - name: Fotos antes e depois (BCB bloqueado, como fora do Brasil)
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fotos"
+          cp .github/previa-bcb/capturas.cjs ./capturas.cjs
+          node capturas.cjs http://localhost:8767 antes "$RUNNER_TEMP/fotos" | tee "$RUNNER_TEMP/fotos/textos.txt"
+          node capturas.cjs http://localhost:8766 depois "$RUNNER_TEMP/fotos" | tee -a "$RUNNER_TEMP/fotos/textos.txt"
+          cp "$RUNNER_TEMP/smoke.txt" "$RUNNER_TEMP/fotos/" || true
+      - name: Guardar fotos na branch previa/bcb-dados-fotos
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/fotos"
+          git init -q -b previa/bcb-dados-fotos
+          git config user.name "lectnex-bot"; git config user.email "bot@lectnex.com.br"
+          git add -A && git commit -q -m "fotos da prévia ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:previa/bcb-dados-fotos
