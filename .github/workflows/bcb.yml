@@ -1,0 +1,33 @@
+# Dados do Banco Central (Selic, CDI, IPCA e fluxo estrangeiro) → data/bcb.json
+# As páginas leem o arquivo em vez de chamar o BCB no navegador (a API recusa muitos acessos de fora do Brasil).
+name: Dados do Banco Central
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bcb
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar dados do Banco Central
+        run: python3 coletor/bcb.py
+      - name: Publicar
+        if: github.ref == 'refs/heads/main'
+        run: |
+          [ -f data/bcb.json ] || exit 0
+          git config user.name "lectnex-bot"
+          git config user.email "bot@lectnex.com.br"
+          git add data/bcb.json
+          git diff --cached --quiet && exit 0
+          git commit -m "bcb: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
+          ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]

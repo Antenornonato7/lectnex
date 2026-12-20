@@ -77,6 +77,7 @@ TAREFAS = [
     ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '19:41'], 150), lambda: UTIL),
     ('fechamento.yml', None, {'forcar': 'false'}, ('horarios', ['19:05'], 180), lambda: PREGAO),
     ('copom-pagina.yml', None, {}, ('horarios', ['07:33', '21:13'], 180), lambda: True),  # 17/12/2026: 21h13 pega a decisão das 18h30
+    ('bcb.yml', None, {}, ('horarios', ['07:05', '10:05', '21:25'], 180), lambda: True),  # 20/12/2026: Selic, CDI e IPCA (IBGE 9h) → data/bcb.json
     ('ptax.yml', None, {}, ('horarios', ['10:17', '11:17', '12:17', '13:27', '16:07'], 50), lambda: UTIL),  # 20/12/2026: boletins da PTAX (10h a 13h) e o fechamento
     ('focus-semanal.yml', None, {}, ('horarios', ['08:47', '10:47'], 60), lambda: AGORA.weekday() in (0, 1)),  # 20/12/2026: Focus sai seg 8h25 (ter se feriado)
     ('coerencia-noturna.yml', None, {}, ('horarios', ['19:50'], 150), lambda: PREGAO),  # 17/12/2026: Ibovespa e dólar iguais em todos os blocos da home
@@ -190,7 +191,7 @@ def devida(regra, runs):
 
 
 NOMES = {'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
-         'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'copom-pagina.yml': 'Página do Copom', 'ptax.yml': 'PTAX do Banco Central', 'focus-semanal.yml': 'Focus semanal do Banco Central', 'coerencia-noturna.yml': 'Coerência noturna da home', 'repor-dias.yml': 'Repor dias', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
+         'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'copom-pagina.yml': 'Página do Copom', 'bcb.yml': 'Dados do Banco Central', 'ptax.yml': 'PTAX do Banco Central', 'focus-semanal.yml': 'Focus semanal do Banco Central', 'coerencia-noturna.yml': 'Coerência noturna da home', 'repor-dias.yml': 'Repor dias', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
          'lembrete.yml': 'Lembrete', 'checar-resultados.yml': 'Conferir resultados', 'telegram.yml': 'Contagem do Telegram', 'termo.yml': 'Termômetro',
          'sinais.yml': 'Sinais da manhã', 'primeira-tela.yml': 'Teste da primeira tela', 'instagram.yml': 'Instagram', 'antes.yml': 'Antes do dado', 'coletor-cvm.yml': 'Coletor CVM',
          'semanal.yml': 'Resumo semanal', 'carrossel.yml': 'Carrossel da semana', 'posts-semana.yml': 'Posts da semana', 'search-console.yml': 'Relatório do Google', 'teste-menu.yml': 'Teste do menu', 'resumo-site.yml': 'Resumo semanal do site', 'plano-push.yml': 'Lembrete do Plano do Dia (8h45)'}
