@@ -58,13 +58,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
        Os ids das páginas antigas não mudam: links e favoritos salvos continuam funcionando. */
     const SECOES = { ws: 'Área de trabalho', rc: 'Análises', il: 'Laboratório', sy: 'Sistema' };
     const GRUPOS = [
+        { id: 'central', secao: 'ws', nome: 'Central', ico: I.grade, sub: 'Meu Dia · pregão, compromissos e treino', itens: [['central', 'Central', 1, true]] },
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
             ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
             ['market', 'Visão do mercado', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
-            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['montecarlo', 'Monte Carlo', 5]] },
+            ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['indicadores', 'Meus Indicadores', 5, true], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
@@ -940,7 +941,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p><label><input type="checkbox" id="cf-darf" ${PREFS.darfPush === false ? '' : 'checked'}> Lembrete do DARF 6015 (5 dias úteis antes e no dia do vencimento)</label></p>
                 <p><label><input type="checkbox" id="cf-irpf" ${PREFS.irpfPush === false ? '' : 'checked'}> Lembrete da declaração anual do IR (16 de março e 15 de maio)</label></p>
-                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Daylight PRO (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Midnight PRO (escuro)</button></span></p>
+                <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="terminal" class="${temaAtual() === 'terminal' ? 'on' : ''}">Terminal (padrão)</button><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Daylight PRO (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Midnight PRO (escuro)</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
                 <table><tbody><tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Busca global</td></tr><tr><td><kbd>[</kbd></td><td>Recolher/abrir o menu</td></tr><tr><td><kbd>P</kbd></td><td>Modo privacidade</td></tr><tr><td><kbd>G</kbd> depois <kbd>V</kbd> / <kbd>F</kbd> / <kbd>S</kbd></td><td>Visão geral / Fontes / Segurança</td></tr></tbody></table></div>`;
@@ -2062,8 +2063,39 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
 
     /* ---------- navegação 3.0: menu lateral hierárquico (desktop), barra inferior + central "Mais" (celular) ---------- */
     const TABBAR = [['visao', 'Início', I.home], ['market', 'Mercado', I.mkt], ['desk', 'Trading', I.desk], ['favoritos', 'Ativos', I.lupa]];
+    /* ---------- visual Terminal: Central + 3 áreas (Patrimônio, Day Trade, Fit) + ferramentas ---------- */
+    const AREAS = [{ id: 'central', nome: 'Central', ico: I.grade, go: 'central', grupos: ['central'] }, { id: 'patrimonio', nome: 'Patrimônio', ico: I.wealth, go: 'patrimonio', grupos: ['investimentos'] },
+        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'desk', grupos: ['trader', 'mi'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
+    const FERRAM = [['inicio', 'Visão geral clássica'], ['research', 'Research'], ['ai', 'Laboratório'], ['sistema', 'Configurações']];
+    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Day Trade', mi: 'Mercado' };
+    const areaDe = m => (AREAS.find(a => m && m.grupo && a.grupos.includes(m.grupo.id)) || { id: 'ferramentas' }).id;
+    function areasTopo(m) {
+        const el = $('areas'); if (!el) return;
+        const a = areaDe(m);
+        el.innerHTML = AREAS.map(x => `<a href="${x.href || '#/' + x.go}" class="${x.id === a ? 'on' : ''}"${x.id === a ? ' aria-current="true"' : ''}>${x.ico}<span>${esc(x.nome)}</span></a>`).join('');
+    }
+    function tabbarArea() {
+        const tb = $('tabbar'); if (!tb) return;
+        if (!terminal()) { if (tb.dataset.modo === 't') location.reload(); return; }
+        if (tb.dataset.modo === 't') return; tb.dataset.modo = 't';
+        tb.innerHTML = AREAS.map(x => x.href ? `<a href="${x.href}" class="tb-a" data-area="${x.id}">${x.ico}${esc(x.nome)}</a>` : `<button type="button" data-tb="${x.go}" data-area="${x.id}">${x.ico}${esc(x.nome)}</button>`).join('') + `<button type="button" data-tb="mais">${I.grade}Mais</button>`;
+    }
+    function menuTerminal(atual, m) {
+        const a = AREAS.find(x => x.id === areaDe(m));
+        const item = (id, nome) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(nome)}"${id === atual ? ' aria-current="page"' : ''}><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
+        let h = '';
+        if (a && a.grupos.length && a.id !== 'central') a.grupos.forEach(gid => { const g = GRUPOS.find(x => x.id === gid); if (!g) return; h += `<div class="sec">${esc(NOME_GRUPO_T[gid] || g.nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`; });
+        else if (m.grupo) h += `<div class="sec">${esc(m.grupo.nome)}</div><div class="t-itens">${m.grupo.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
+        const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
+        h += `<div class="side-fim"><div class="sec">Ferramentas</div>${FERRAM.map(([gid, nome]) => { const g = GRUPOS.find(x => x.id === gid); return g ? `<button class="cat solo ${m.grupo === g ? 'ativo' : ''}" data-go="${prim(g)}" data-tip="${esc(nome)}">${g.ico}<span>${esc(nome)}</span></button>` : ''; }).join('')}<button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
+        $('side').innerHTML = h;
+        $('app').classList.toggle('na-central', m.id === 'central');
+        areasTopo(m);
+    }
     function menu() {
-        const atual = rota(), gAtual = (MOD[atual] || MOD.visao).grupo;
+        const atual = rota(), gAtual = (MOD[atual] || MOD.central).grupo;
+        if (terminal()) return menuTerminal(atual, MOD[atual] || MOD.central);
+        $('app').classList.remove('na-central');
         const abertos = new Set(PREFS.gruposAbertos || []); abertos.add(gAtual.id);
         const fav = (PREFS.favMods || []).filter(id => MOD[id]), recs = (PREFS.recentes || []).filter(id => MOD[id] && id !== atual && !fav.includes(id)).slice(0, 4);
         const item = (id, ico) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}">${ico || ''}<span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
@@ -2091,7 +2123,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $('side').innerHTML = h;
     }
     function maisSheet() {
-        const atual = rota(), na = new Set(TABBAR.map(t => t[0]));
+        const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0]));
         $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
@@ -2103,7 +2135,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             <span class="crumb-s">${principal ? esc(g.sub) : `<a href="#/${g.itens[0][0]}">${esc(g.nome)}</a> › ${esc(SECOES[g.secao])}`}</span>`;
         $('fav-mod').onclick = () => { const L = new Set(PREFS.favMods || []); L.has(m.id) ? L.delete(m.id) : L.add(m.id); PREFS.favMods = [...L]; salvarPrefs(); cabecalho(m); menu(); };
     }
-    const rota = () => (location.hash.replace(/^#\/?/, '') || 'visao').split('?')[0];
+    const rota = () => (location.hash.replace(/^#\/?/, '') || 'central').split('?')[0];
     function recolherNotas() {
         document.querySelectorAll('#main .panel > p.small.muted, #main > p.small.muted').forEach(p => {
             if (p.closest('details') || p.textContent.length < 140) return;
@@ -2148,7 +2180,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null,
+        recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
         sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira(), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
@@ -2158,14 +2190,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function posRender(m) {
         const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if ((PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
-        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', b.dataset.tb === m.id || (b.dataset.tb === 'mais' && !$('mais').hidden)));
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
         setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;
         abrirMais(false);
     }
     async function render(nav) {
-        const id = rota(), m = MOD[id] || MOD.visao, h = location.hash || '#/visao';
+        const id = rota(), m = MOD[id] || MOD.central, h = location.hash || '#/central';
         if (nav === true) guardarTela(); else VIEW.clear();
         ATUAL_H = h;
         const c = nav === true && VIEW.get(h);
@@ -2234,8 +2266,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     const ir = id => { if (MOD[id]) { if (location.hash === '#/' + id) render(); else location.hash = '#/' + id; } };
     // dois visuais: claro (padrão) e escuro "ouro"; os antigos "Mesa" e "Clássico" (aposentados em 06/12/2026) abrem no escuro
-    const TEMAS = ['claro', 'ouro'], LEGADO = { novo: 'ouro', classico: 'ouro' };
-    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'), t = LEGADO[q] || q, pr = LEGADO[PREFS.tema] || PREFS.tema; return TEMAS.includes(t) ? t : TEMAS.includes(pr) ? pr : 'claro'; }
+    // 20/12/2026: visual "Terminal" (escuro, cara de mesa de operação) vira o padrão; claro e Midnight continuam em Configurações
+    const TEMAS = ['terminal', 'claro', 'ouro'], LEGADO = { novo: 'ouro', classico: 'ouro' };
+    function temaAtual() { const q = new URLSearchParams(location.search).get('tema'), t = LEGADO[q] || q, pr = LEGADO[PREFS.tema] || PREFS.tema; return TEMAS.includes(t) ? t : TEMAS.includes(pr) ? pr : 'terminal'; }
+    const terminal = () => temaAtual() === 'terminal';
     const LETRA = 'FGHJKMNQUVXZ';
     function contratosVigentes() {
         const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
@@ -2271,7 +2305,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function aplicar() {
         if (!PREFS.temaV2 && PREFS.tema !== undefined) { PREFS.temaV2 = 1; PREFS.temaAntes = PREFS.tema; PREFS.tema = 'claro'; salvarPrefs(); }   // 04/12/2026: visual profissional claro vira o padrão (volta em Configurações)
-        document.documentElement.dataset.tema = temaAtual(); faixa();
+        if (!PREFS.temaV3) { PREFS.temaV3 = 1; if (PREFS.tema !== undefined) PREFS.temaAntesV3 = PREFS.tema; PREFS.tema = 'terminal'; salvarPrefs(); }   // 20/12/2026: visual Terminal vira o padrão
+        const t = temaAtual(); document.documentElement.dataset.tema = t === 'terminal' ? 'ouro' : t; document.documentElement.dataset.visual = t === 'terminal' ? 'terminal' : ''; tabbarArea(); faixa();
         $('app').classList.toggle('recolhido', !!PREFS.recolhido); if ($('side').innerHTML) menu();
         $('app').classList.toggle('priv', !!PREFS.privacidade);
         $('privacy-btn').setAttribute('aria-pressed', PREFS.privacidade ? 'true' : 'false');
@@ -2323,7 +2358,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
         CTX.contarAlertas = contarAlertas; contarAlertas();
         CTX.dadosPregao = dadosPregao;
-        setInterval(() => carregarPublicos().then(() => { if (['visao', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
+        setInterval(() => carregarPublicos().then(() => { if (['visao', 'central', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
         // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
         setInterval(async () => {
             if (!pregaoAberto() || document.hidden || !DB.ativos.length) return;
@@ -2361,7 +2396,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); abrirBusca(); return; }
             if (e.key === 'Escape') { fecharBusca(); $('user-menu').hidden = true; return; }
             if (/^(input|textarea|select)$/i.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
-            if (gPend) { gPend = false; const alvo = { v: 'visao', f: 'fontes', s: 'seguranca', c: 'config' }[e.key.toLowerCase()]; if (alvo) ir(alvo); return; }
+            if (gPend) { gPend = false; const alvo = { v: 'central', f: 'fontes', s: 'seguranca', c: 'config' }[e.key.toLowerCase()]; if (alvo) ir(alvo); return; }
             if (e.key === 'g') { gPend = true; setTimeout(() => gPend = false, 1200); }
             else if (e.key === '[') $('menu-btn').click();
             else if (e.key.toLowerCase() === 'p') $('privacy-btn').click();

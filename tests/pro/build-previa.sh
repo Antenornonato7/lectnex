@@ -6,7 +6,8 @@ D="$1"; [ -n "$D" ] || { echo "uso: $0 <pasta>"; exit 1; }
 rm -rf "$D"; mkdir -p "$D/data/dias" "$D/data/fundamentos" "$D/icons"
 cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp pro/icons/* "$D/icons/"
 mkdir -p "$D/img"; cp pro/img/* "$D/img/" 2>/dev/null || true
-cp tests/pro/demo-supabase.js "$D/demo-supabase.js"
+cp tests/pro/demo-supabase.js "$D/demo-supabase.js"; cp tests/pro/demo-fit.js "$D/demo-fit.js"
+mkdir -p "$D/fit"; cp pro/fit/fit.js "$D/fit/fit.js"   # a Central lê os nomes dos exercícios daqui
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"
 mkdir -p "$D/assets/fonts"; cp assets/fonts/*.woff2 "$D/assets/fonts/"
@@ -21,7 +22,7 @@ python3 - "$D" <<'PY'
 import sys,re
 d=sys.argv[1]; p=d+'/index.html'; s=open('pro/index.html').read()
 s=re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
-s=s.replace('<script src="vendor/supabase.js?v=2.45.4"></script>','<script src="demo-supabase.js"></script>')
+s=s.replace('<script src="vendor/supabase.js?v=2.45.4"></script>','<script src="demo-supabase.js"></script><script src="demo-fit.js"></script>')
 s=re.sub(r'\s*<script src="pwa\.js[^"]*"></script>','',s)
 s=re.sub(r'\s*<link rel="manifest"[^>]*>','',s)
 s=s.replace('<title>Lectnex PRO · Private Terminal</title>','<title>Lectnex PRO Prévia</title>')
