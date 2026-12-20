@@ -1400,7 +1400,8 @@ html[data-visual="terminal"] .main { padding: 20px 24px 52px !important; }
 .in { display: flex; flex-direction: column; gap: 12px; }
 .in-g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .in-g2 > .panel { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .in-atual { position: relative; border-left: 3px solid var(--gold) !important; } .in-ativo { position: absolute; top: 16px; right: 16px; }
-h2.in-nome { font: 700 26px/1.15 var(--display, var(--sans)) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important; margin: 4px 0 0 !important; }
+.in-nome { display: block; font: 700 26px/1.15 var(--display, var(--sans)); color: var(--text); margin: 4px 0 0; }
+.in-vs li.prox > i { background: var(--gold); border-color: var(--gold); } .in-vs li.prox .ct-h { color: var(--pro-accent-text, var(--gold)) !important; }
 .in-atual p { margin: 0; } .in-partes { display: flex; gap: 8px; flex-wrap: wrap; }
 .in-tab td { padding: 9px 6px; } .in-cor { display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: var(--faint); margin-right: 8px; vertical-align: -2px; }
 .in-cor.acc { background: var(--gold); } .in-cor.warn { background: var(--warn); } .in-cor.roxo { background: #A78BFA; }
@@ -1410,3 +1411,11 @@ h2.in-nome { font: 700 26px/1.15 var(--display, var(--sans)) !important; letter-
 .in-setup { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; } .in-setup p { margin: 0; color: var(--muted); font-size: 13px; } .in-setup .ct-tag { align-self: flex-start; }
 .in-vs li { grid-template-columns: 14px 40px minmax(0, 1fr) auto; }
 @media (max-width: 960px) { .in-g2 { grid-template-columns: 1fr; } }
+html[data-visual="terminal"] .app.na-central .pg-tit { display: none !important; }
+@media (max-width: 860px) {
+  html[data-visual="terminal"] .topbar { gap: 6px !important; padding-left: max(12px, env(safe-area-inset-left, 0px)) !important; padding-right: max(10px, env(safe-area-inset-right, 0px)) !important; overflow: hidden; }
+  html[data-visual="terminal"] .brand { font-size: 13px; letter-spacing: .05em; gap: 6px; flex: none; }
+  html[data-visual="terminal"] .brand-bars { transform: scale(.85); transform-origin: left center; }
+  html[data-visual="terminal"] .top-actions { gap: 0; margin-left: auto; }
+  html[data-visual="terminal"] .app { overflow-x: clip; }
+}
