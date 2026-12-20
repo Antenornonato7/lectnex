@@ -595,7 +595,9 @@
         }
 
         /* ================= FLUXO ESTRANGEIRO (BCB SGS 22927) ================= */
-        LX.sgs(22927, 20).then(rows => {
+        // 1º data/bcb.json (robô "Dados do Banco Central"); reserva: o BCB direto do navegador
+        LX.dados('bcb').then(j => j && j.fluxo_estrangeiro && j.fluxo_estrangeiro.meses && j.fluxo_estrangeiro.meses.length
+            ? j.fluxo_estrangeiro.meses.map(r => ({ date: r.data, value: r.valor })) : LX.sgs(22927, 20)).then(rows => {
             const data = rows.map(r => { const [, m, y] = r.date.split('/'); return { v: r.value, label: `${LX.monthName[+m - 1]}/${y}`, short: `${LX.monthName[+m - 1]}/${y.slice(2)}` }; });
             bars($('fx-foreign'), data, { every: 3, fmt: v => LX.num(v, 0), aria: 'Investimento estrangeiro em ações brasileiras por mês' });
             const last12 = data.slice(-12).reduce((a, d) => a + d.v, 0), last = data[data.length - 1];
