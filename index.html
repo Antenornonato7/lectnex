@@ -392,7 +392,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261218d"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261220a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
@@ -695,7 +695,8 @@
                 $('agora-badge').className = `px-1.5 py-0.5 ${c[1]} text-white text-[10px] font-mono tracking-wider flex items-center gap-1`;
                 $('agora-badge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white${st.estado === 'ao-vivo' ? ' animate-pulse' : ''}"></span>${c[0]}`;
                 $('agora-hora').textContent = st.rotulo;
-                const gs = (LX.agruparNoticias ? LX.agruparNoticias(MKT.noticias || []) : (MKT.noticias || []).map(n => ({ principal: n, outras: [], recente: new Date(n.publicado).getTime() }))).sort((a, b) => b.recente - a.recente).slice(0, 5);
+                const nh = (MKT.noticias || []).filter(n => !LX.noticiaNaHome || LX.noticiaNaHome(n)); // mesma curadoria da cobertura
+                const gs = (LX.agruparNoticias ? LX.agruparNoticias(nh) : nh.map(n => ({ principal: n, outras: [], recente: new Date(n.publicado).getTime() }))).sort((a, b) => b.recente - a.recente).slice(0, 5);
                 const quando = iso => { const d = new Date(iso); return isNaN(d) ? '' : diaDe(d) === hojeISO() ? hm(d) : `${LX.brShort(d)} ${hm(d)}`; };
                 $('ms-news-lista').innerHTML = gs.length ? gs.map(g => { const n = g.principal;
                     return `<li class="py-2.5 flex gap-3"><span class="w-12 shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400 pt-0.5">${quando(n.publicado)}</span><div class="min-w-0 flex-1">
@@ -872,8 +873,8 @@
         // Na véspera/dia do vencimento do WDO a liquidez já migrou para o próximo
         document.getElementById('hero-wdo').textContent = wdo[0].du <= 2 ? `${wdo[1].code} (rolagem)` : wdo[0].code;
 
-        const nextCopom = LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
-        document.getElementById('next-copom').textContent = nextCopom ? `${LX.br(nextCopom)} (${LX.businessDaysBetween(today, nextCopom, true)} DU)` : 'calendário 2027 a publicar';
+        const nextCopom = LX.proximoCopom ? LX.proximoCopom(today) : LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
+        document.getElementById('next-copom').textContent = nextCopom ? `${LX.br(nextCopom)} (${LX.businessDaysBetween(today, nextCopom, true)} DU)` : 'a confirmar no BCB';
 
         document.addEventListener('lx:fx', () => renderSummary());
 
@@ -903,18 +904,18 @@
     (function () {
         function ct() {
             const box = document.getElementById('ms-ct'); if (!box || !window.LX || !LX.upcomingWIN) return;
-            const w = LX.upcomingWIN(2), d = LX.upcomingWDO(3);
-            const wv = w[0], wn = w[1], dv = d[0].du <= 1 ? d[1] : d[0], dn = d[0].du <= 1 ? d[2] : d[1];
-            const cel = (nome, v, prox, rola) => `<li class="min-w-0"><span class="block text-[11px] text-slate-600 dark:text-slate-400">${nome}</span>
+            // mesma conta da página Futuros B3: o que importa para quem opera é o último pregão do contrato
+            const lc = LX.liveContracts(), wv = lc.WIN, dv = lc.WDO;
+            const cel = (nome, v, rola) => `<li class="min-w-0"><span class="block text-[11px] text-slate-600 dark:text-slate-400">${nome}</span>
                 <strong class="block text-lg leading-tight ${rola ? 'text-lect-orange' : ''}">${v.code}</strong>
-                <span class="block text-[11px] text-slate-600 dark:text-slate-400">vence ${LX.weekday(v.expiry)} ${LX.brShort(v.expiry)} · ${v.du} pregão${v.du === 1 ? '' : 'ões'}</span>
-                ${rola ? `<span class="mt-1 inline-block px-1.5 py-0.5 bg-lect-orange/15 text-lect-orange text-[10px] font-bold">ROLAGEM → ${prox.code}</span>` : ''}</li>`;
-            box.innerHTML = cel('Mini Índice', wv, wn, wv.du <= 5) + cel('Mini Dólar', dv, dn, dv.du <= 3);
+                <span class="block text-[11px] text-slate-600 dark:text-slate-400">último pregão ${LX.weekday(v.lastTrade)} ${LX.brShort(v.lastTrade)} · ${v.duLeft} ${v.duLeft === 1 ? 'pregão' : 'pregões'}</span>
+                ${rola && v.next ? `<span class="mt-1 inline-block px-1.5 py-0.5 bg-lect-orange/15 text-lect-orange text-[10px] font-bold">ROLAGEM → ${v.next.code}</span>` : ''}</li>`;
+            box.innerHTML = cel('Mini Índice', wv, wv.duLeft <= 5) + cel('Mini Dólar', dv, dv.duLeft <= 3);
         }
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
-    <script src="assets/lectnex-editorial.js?v=20261218d" defer></script>
+    <script src="assets/lectnex-editorial.js?v=20261220a" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>

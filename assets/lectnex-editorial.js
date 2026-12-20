@@ -9,6 +9,9 @@
     const $ = id => document.getElementById(id);
     if (!$('ed') || !window.LX) return;
     const esc = LX.esc, TZ = 'America/Sao_Paulo';
+    // Manchete fixa: a Leitura do Dia que vem pronta no HTML (análise do Lectnex). A notícia automática nunca a substitui;
+    // só um destaque fixado à mão (data/destaque.json) passa na frente.
+    const LEITURA = (() => { const el = $('ed-lead'); return el && /href="leitura\//.test(el.innerHTML) ? el.innerHTML : null; })();
     const AOVIVO = 'https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json';
     const hojeISO = () => LX.iso(LX.todayBRT());
     const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + LX.num(Math.abs(v), 2) + '%';
@@ -75,7 +78,7 @@
         (m.marcadores || []).forEach(x => add(x, data && x.hora ? `${data}T${x.hora}:00-03:00` : null));
         (d.noticias || []).forEach(x => add(x, x.publicado));
         (d.hoje || []).forEach(x => add(x, x.publicado));
-        const lista = [...porT.values()].filter(n => n.quando).map(n => Object.assign(n, { t: new Date(n.quando).getTime(), tema: tema(n), reac: reacao(n), en: emIngles(n) }))
+        const lista = [...porT.values()].filter(n => n.quando && (!LX.noticiaNaHome || LX.noticiaNaHome(n))).map(n => Object.assign(n, { t: new Date(n.quando).getTime(), tema: tema(n), reac: reacao(n), en: emIngles(n) }))
             .sort((a, b) => b.t - a.t);
         return { lista: dedup(lista), data };
     }
@@ -141,19 +144,20 @@
     /* ---------- manchete principal + secundárias ---------- */
     function capa() {
         const { lista } = noticias(), agora = Date.now();
-        if (!lista.length) { $('ed-lead').innerHTML = '<p class="lx-ed-carregando">A cobertura volta com as primeiras notícias da manhã.</p>'; $('ed-sec').innerHTML = ''; return []; }
+        if (!lista.length) { $('ed-lead').innerHTML = LEITURA ? LEITURA + '<div id="ed-fech" hidden></div>' : '<p class="lx-ed-carregando">A cobertura volta com as primeiras notícias da manhã.</p>'; $('ed-sec').innerHTML = ''; return []; }
         const recentes = lista.filter(n => agora - n.t < 30 * 36e5);
         const base = recentes.length >= 3 ? recentes : lista;
         let lead = null;
         const fx = ST.destaque && ST.destaque.fixada;
         if (fx && fx.titulo && fx.url && (!fx.ate || new Date(fx.ate).getTime() > agora)) lead = Object.assign({ fixada: true, t: fx.quando ? new Date(fx.quando).getTime() : agora, quando: fx.quando, ativos: fx.ativos || [] }, fx, { tema: tema(fx), reac: null });
         const ord = base.slice().sort((a, b) => nota(b, agora) - nota(a, agora));
-        if (!lead) lead = ord.find(n => !n.en) || ord[0];
+        const usarLeitura = !lead && !!LEITURA;
+        if (!lead && !usarLeitura) lead = ord.find(n => !n.en) || ord[0];
         // secundárias: até 3, cada uma de uma categoria diferente da manchete e entre si (+10% de diversidade);
         // a terceira só entra se for forte (nota ≥ 60% da manchete), para não encher a capa
-        const g = grafico(lead), temGraf = !!g;
-        const sec = [], usados = new Set([lead.tema.k]);
-        const resto = ord.filter(n => n !== lead && n.titulo !== lead.titulo && !LEVE.test(n.titulo));
+        const g = usarLeitura ? '' : grafico(lead), temGraf = !!g;
+        const sec = [], usados = new Set(usarLeitura ? [] : [lead.tema.k]);
+        const resto = ord.filter(n => (usarLeitura || (n !== lead && n.titulo !== lead.titulo)) && !LEVE.test(n.titulo));
         while (sec.length < 3) {
             const cand = resto.filter(n => !sec.includes(n)).map(n => ({ n, v: nota(n, agora) + (usados.has(n.tema.k) ? 0 : 0.10) - (n.en ? 0.05 : 0) }))
                 .filter(c => !usados.has(c.n.tema.k)).sort((a, b) => b.v - a.v)[0];
@@ -163,7 +167,8 @@
             sec.push(cand.n); usados.add(cand.n.tema.k);
         }
         if (sec.length < 2) resto.filter(n => !sec.includes(n)).slice(0, 2 - sec.length).forEach(n => sec.push(n));
-        $('ed-lead').innerHTML = `<span class="lx-ed-cat">${lead.fixada ? 'Destaque do editor · ' : 'Destaque · '}${esc(lead.tema.rot)}</span>
+        if (usarLeitura) $('ed-lead').innerHTML = LEITURA + '<div id="ed-fech" hidden></div>';
+        else $('ed-lead').innerHTML = `<span class="lx-ed-cat">${lead.fixada ? 'Destaque do editor · ' : 'Destaque · '}${esc(lead.tema.rot)}</span>
             <h2 class="lx-ed-manchete">${seloEN(lead)}<a href="${esc(lead.url)}" target="_blank" rel="noopener nofollow">${esc(lead.titulo)}</a></h2>
             <p class="lx-ed-meta"><time datetime="${esc(lead.quando || '')}">${hmDe(lead.quando)}${diaDe(lead.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(lead.quando)) : ''}</time> · ${fonteLink(lead)}${(lead.ativos || []).length ? ' · ' + lead.ativos.map(a => `<span class="lx-ed-tag">${esc(a)}</span>`).join(' ') : ''}</p>
             <div class="lx-ed-reacbox">${reacaoTxt(lead, true)}${lead.reac ? '<p>Movimento observado depois da notícia; pode refletir outros acontecimentos do mercado.</p>' : ''}</div>${g || '<div id="ed-fech" hidden></div>'}`;
@@ -172,8 +177,8 @@
             <h3 class="lx-ed-titulo">${seloEN(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
             <p class="lx-ed-meta">${hmDe(n.quando)} · ${fonteLink(n)}</p>${reacaoTxt(n, false) ? `<p class="lx-ed-meta">${reacaoTxt(n, false)}</p>` : ''}</article>`).join('')
             + '<a href="hoje.html" class="lx-ed-mais">Mais notícias →</a>';
-        ST.capa = new Set([lead, ...sec].map(n => n.titulo));
-        return [lead, ...sec];
+        ST.capa = new Set((usarLeitura ? sec : [lead, ...sec]).map(n => n.titulo));
+        return usarLeitura ? sec : [lead, ...sec];
     }
 
     /* ---------- Fechamento do dia: fora do pregão, no lugar do gráfico da notícia ----------

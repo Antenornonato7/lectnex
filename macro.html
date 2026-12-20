@@ -252,12 +252,12 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261218d"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261220a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
-        const nextCopom = LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
-        document.getElementById('mc-next').textContent = nextCopom ? `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)} · ${LX.businessDaysBetween(today, nextCopom, true)} DU` : 'a definir';
+        const nextCopom = LX.proximoCopom ? LX.proximoCopom(today) : LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
+        document.getElementById('mc-next').textContent = nextCopom ? `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)} · ${LX.businessDaysBetween(today, nextCopom, true)} DU` : 'a confirmar no BCB';
 
         /* ---------- Gráfico Copom (SVG gerado) ---------- */
         function renderCopom() {
