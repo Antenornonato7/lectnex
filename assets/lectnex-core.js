@@ -17,12 +17,12 @@
         // Valores de referência usados até a resposta das APIs (ou se elas falharem).
         // Atualize aqui quando necessário — a página mostra a data de referência.
         fallback: {
-            refDate: '30/10/2026',
-            selic: 13.75,          // Meta Selic — Copom 281ª reunião (16/09/2026)
+            refDate: '09/12/2026',
+            selic: 13.75,          // Meta Selic — mantida pelo Copom na 283ª reunião (09/12/2026)
             cdi: 13.65,            // Taxa DI / Selic efetiva (% a.a.)
-            ipca12m: 4.57,         // IPCA acumulado 12 meses até set/2026
-            ipcaMes: 0.82,         // IPCA set/2026
-            ipcaRef: 'set/2026'
+            ipca12m: 4.82,         // IPCA acumulado 12 meses até nov/2026 (IBGE, 11/12/2026)
+            ipcaMes: 0.36,         // IPCA nov/2026
+            ipcaRef: 'nov/2026'
         }
     });
     LX.config.brapiToken = 'uRJnTfjL6jypdHfJ8b5LJd';
@@ -504,6 +504,13 @@
         host.appendChild(wrap);
     };
 
+    /* ------------------------------------------------------------------ CURADORIA DE NOTÍCIAS */
+    // A home é para quem opera WIN, WDO e DI: matéria em inglês, loteria, publieditorial e assunto leve não entram.
+    LX.NOTICIA_EN_FONTES = /^(CNBC|Reuters|Bloomberg|Financial Times|FT|WSJ|Wall Street Journal|MarketWatch|AP|Associated Press|Barron's|Yahoo Finance)$/i;
+    LX.NOTICIA_LEVE = /(Mega[- ]?Sena|Mega da Virada|loteria|sorteio|bol[aã]o|Descubra como|renda (semanal|extra|passiva)|ganhar dinheiro|o que bombou|divers[ai]|ranking|promo[cç]|celebridade|novela|futebol|carreira|LinkedIn|o que comprar|onde investir|carteira recomendada|a[cç][oõ]es para (comprar|investir)|melhores a[cç][oõ]es|filme|bilheteria)/i;
+    LX.noticiaEmIngles = n => LX.NOTICIA_EN_FONTES.test(((n && n.fonte) || '').trim()) || (/\b(the|of|and|to|in|as|for|with|is|are)\b/i.test((n && n.titulo) || '') && !/[ãõçéáíóúâêô]/i.test((n && n.titulo) || ''));
+    LX.noticiaNaHome = n => !!(n && n.titulo) && !LX.noticiaEmIngles(n) && !LX.NOTICIA_LEVE.test(n.titulo);
+
     /* ------------------------------------------------------------------ EVENTOS FIXOS 2026 */
     // Fontes: calendário oficial Copom 2026 (BCB, 24/06/2025) e calendário FOMC 2026 (Federal Reserve)
     LX.copom2026 = [
@@ -511,6 +518,9 @@
         ['2026-06-17', '14,25% (−0,25)'], ['2026-08-05', '14,00% (−0,25)'], ['2026-09-16', '13,75% (−0,25)'],
         ['2026-11-04', '13,75% (manutenção)'], ['2026-12-09', '13,75% (manutenção)']
     ];
+    // Copom 2027: datas de decisão do calendário oficial (BCB, 23/06/2026), as mesmas de data/copom-calendario.json
+    LX.copom2027 = ['2027-01-27', '2027-03-17', '2027-04-28', '2027-06-16', '2027-08-04', '2027-09-22', '2027-10-27', '2027-12-08'];
+    LX.proximoCopom = (hoje) => LX.copom2026.map(([d]) => d).concat(LX.copom2027).map(d => LX.parseISO(d)).find(d => d >= hoje) || null;
     LX.fomc2026 = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-07-29', '2026-09-16', '2026-10-28', '2026-12-09'];
     // Agenda fixa (eventos que não são calculados por regra). Usada no Mercado Hoje e no Plano do Dia.
     // Formato: [data ISO, tipo, título, nota]. Tipos: copom, inflacao, global, feriado, focus, venc.
@@ -1398,8 +1408,8 @@
                 partes.push(`Agenda ${quando(t)}`);
                 if ((now - t) / 36e5 > 28) atrasos.push('agenda');
             }
-            if (atrasos.length) pinta('bg-amber-400', `Atualização atrasada (${atrasos.join(', ')})`, partes.join(' · '));
-            else pinta('bg-emerald-400 lx-pulse', pregao ? 'Dados em dia' : 'Dados em dia · mercado fechado', partes.join(' · '));
+            // O alerta de atraso fica só na página Status: no rodapé, um atraso normal de fim de semana fazia o site parecer quebrado.
+            pinta('bg-emerald-400', pregao ? 'Horário dos dados' : 'Horário dos dados · mercado fechado', partes.join(' · '));
         });
         function pinta(cor, titulo, det) {
             el.innerHTML = `<span class="lx-dot mt-1 shrink-0 w-2 h-2 rounded-full ${cor}"></span><span><strong class="text-slate-300 font-semibold">${titulo}</strong>${det ? `<span class="block sm:inline text-slate-400 sm:ml-1.5">${det}</span>` : ''}</span>`;

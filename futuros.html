@@ -254,7 +254,7 @@
                     </table>
                 </div>
                 <div class="p-3 bg-slate-50 dark:bg-lect-bgDark border-t border-slate-200 dark:border-lect-borderDark text-[11px] text-slate-500 leading-relaxed">
-                    <strong>Horários (aprox., BRT):</strong> WIN e WDO das 9h00 às ~18h25; ações das 10h00 às ~17h55, com leilões de abertura e fechamento. A B3 ajusta a grade quando os EUA mudam o horário de verão (os EUA saem do horário de verão em 01/11/2026) — confirme sempre no site da B3.
+                    <strong>Horários (aprox., BRT):</strong> WIN e WDO das 9h00 às ~18h25; ações das 10h00 às ~17h55, com leilões de abertura e fechamento. A B3 ajusta a grade quando os EUA mudam o horário de verão (nos EUA, o horário de verão volta em 14/03/2027) — confirme sempre no site da B3.
                 </div>
             </section>
 
@@ -428,7 +428,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261218d"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261220a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const $ = id => document.getElementById(id);
@@ -551,13 +551,14 @@
                 if (ref.getDay() === 1) items.push(['ph-chart-line', 'Boletim Focus (8h25)', 'Expectativas de IPCA, Selic, PIB e câmbio.', 'slate']);
                 const w = LX.upcomingWIN(2), d = LX.upcomingWDO(2), o = LX.upcomingOptions(1);
                 const wdoLive = d[0].du <= 1 ? d[1] : d[0];
+                const lc = LX.liveContracts();
                 if (d[0].du <= 2) items.push(['ph-arrows-clockwise', `Rolagem do dólar: opere ${d[1].code}`, `${d[0].code} vence ${LX.weekday(d[0].expiry)} ${LX.brShort(d[0].expiry)} — a liquidez já migrou.`, 'orange']);
                 if (w[0].du <= 5) items.push(['ph-arrows-clockwise', `Vencimento do índice em ${w[0].du} DU`, `${w[0].code} vence ${LX.brShort(w[0].expiry)}; a rolagem para ${w[1].code} costuma começar na semana anterior.`, 'orange']);
                 if (o[0].du <= 2) items.push(['ph-flag-checkered', 'Vencimento de opções sobre ações', `${LX.weekday(o[0].expiry)} ${LX.brShort(o[0].expiry)} — volume e volatilidade maiores nas ações com opções.`, 'slate']);
                 const nc = LX.copom2026.map(c => LX.parseISO(c[0])).find(x => x >= pdToday);
                 const cards = `<div class="grid grid-cols-2 gap-2 font-mono">
-                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WIN vigente</span><strong class="text-base">${w[0].code}</strong><span class="block text-[10px] text-slate-500">${w[0].du} DU p/ vencer</span></div>
-                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WDO vigente</span><strong class="text-base">${wdoLive.code}</strong><span class="block text-[10px] text-slate-500">${wdoLive.du} DU p/ vencer</span></div></div>`;
+                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WIN vigente</span><strong class="text-base">${lc.WIN.code}</strong><span class="block text-[10px] text-slate-500">último pregão ${LX.brShort(lc.WIN.lastTrade)} · ${lc.WIN.duLeft} ${lc.WIN.duLeft === 1 ? 'pregão' : 'pregões'}</span></div>
+                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WDO vigente</span><strong class="text-base">${lc.WDO.code}</strong><span class="block text-[10px] text-slate-500">último pregão ${LX.brShort(lc.WDO.lastTrade)} · ${lc.WDO.duLeft} ${lc.WDO.duLeft === 1 ? 'pregão' : 'pregões'}</span></div></div>`;
                 const ev = items.length ? items.map(([ic, t, n, c]) => `<div class="flex gap-2.5 p-2.5 border border-slate-200 dark:border-lect-borderDark ${c === 'orange' ? 'border-l-4 !border-l-lect-orange' : ''}"><i class="ph-bold ${ic} text-lg ${c === 'orange' ? 'text-lect-orange' : 'text-slate-400'} shrink-0"></i><div class="min-w-0"><strong class="block text-xs">${t}</strong><span class="block text-[11px] text-slate-500 leading-snug">${n}</span></div></div>`).join('')
                     : `<div class="p-3 border border-dashed border-slate-300 dark:border-lect-borderDark text-xs text-slate-500"><i class="ph-bold ph-check-circle text-emerald-500"></i> Sem evento de agenda marcado para ${bday ? 'hoje' : LX.brShort(ref)}. Mesmo assim, confira o calendário econômico global.</div>`;
                 $('pd-radar').innerHTML = (bday ? '' : `<p class="text-[11px] text-slate-500">Mostrando o próximo pregão: <strong>${LX.weekday(ref)} ${LX.br(ref)}</strong></p>`) + cards + ev +
