@@ -4,10 +4,6 @@ name: Focus semanal do Banco Central
 on:
   # horário: definido em coletor/relogio.py (workflow "Relógio")
   workflow_dispatch: {}
-  # só para a prévia da branch: gera o primeiro data/focus.json nela (sai antes de ir para a main)
-  push:
-    branches: ['melhoria/focus-anual']
-    paths: ['scripts/focus_semanal.py', '.github/workflows/focus-semanal.yml']
 
 permissions:
   contents: write
