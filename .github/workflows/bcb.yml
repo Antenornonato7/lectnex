@@ -5,10 +5,6 @@ name: Dados do Banco Central
 on:
   # horário: definido em coletor/relogio.py (workflow "Relógio")
   workflow_dispatch: {}
-  # TESTE da branch melhoria/bcb-dados: roda o coletor sem publicar (sai antes do merge)
-  push:
-    branches: [melhoria/bcb-dados]
-    paths: ['coletor/bcb.py', '.github/workflows/bcb.yml']
 
 permissions:
   contents: write
@@ -25,9 +21,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Coletar dados do Banco Central
         run: python3 coletor/bcb.py
-      - name: TESTE na branch (mostra o arquivo, sem publicar)
-        if: github.ref != 'refs/heads/main'
-        run: cat data/bcb.json
       - name: Publicar
         if: github.ref == 'refs/heads/main'
         run: |
