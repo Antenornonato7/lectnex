@@ -107,16 +107,17 @@
         };
         return q;
     }
+    const TELA = (new URLSearchParams(location.search).get('tela') || '');   // prévia das telas de entrada: ?tela=login | mfa | negado
     const sessao = { access_token: 'demo', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'demo', email: 'demonstracao@lectnex' } };
     window.supabase = {
         createClient() {
             return {
                 auth: {
-                    getSession: async () => ({ data: { session: sessao } }), signOut: async () => ({}), signInWithOAuth: async () => ({ error: null }),
+                    getSession: async () => ({ data: { session: TELA === 'login' ? null : sessao } }), signOut: async () => ({}), signInWithOAuth: async () => ({ error: null }),
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
-                    mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: 'aal1' } }), listFactors: async () => ({ data: { totp: [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
+                    mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? true : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {
