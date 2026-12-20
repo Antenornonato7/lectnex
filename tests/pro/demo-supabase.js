@@ -84,6 +84,10 @@
             out.unshift({ barra_em: new Date(t).toISOString(), recebido_em: new Date(t + 9 * 6e4).toISOString(), dados: { ticker: 'WINZ2026', preco: p0, lado, grau: lado ? 'A++' : '', setup: lado ? 'VARREDURA' : '', entrada: lado ? 128520 : null, stop: lado ? 128370 : null, alvo: lado ? 128820 : null, contratos: lado ? 2 : 0, risco_rs: lado ? 60 : null, sinais_dia: lado ? 1 : 0, stops_dia: 0, dia_r: 0.5, dia_encerrado: false, anc_max: 128600, anc_min: 128250, anc_meio: 128425, proj_cima: 128950, proj_baixo: 127900, max4h: 128700, min4h: 128100, pdh: 128900, pdl: 127950, vies: 'alta', saude_n: 20, saude_r: 4.5, saude_pf: 1.6, saude_acerto: 50, saude_status: 'fase normal', grafico_9m: true } }); } return out; })(),
         pro_sinais: [{ id: 's1', indicador: 'lectnex', ticker: 'WINZ2026', contrato: 'WINZ2026', timeframe: '9', tipo: 'entrada_smc', bruto: { grau: 'A++', setup: 'VARREDURA', vies: 'alta' }, direcao: 'compra', preco: 128450, stop: 128300, alvo: 128750, confirmado: true, atrasado: false, barra_em: new Date(Date.now() - 36e5).toISOString(), recebido_em: new Date(Date.now() - 36e5).toISOString() }]
     };
+    // prévia da 2ª pessoa (?papel=membro): área nova, vazia, só com os acessos dela (no banco real, a migração 0023 garante isso)
+    const PAPEL = new URLSearchParams(location.search).get('papel') === 'membro' ? 'membro' : 'dono';
+    const EMAIL = PAPEL === 'membro' ? 'convidada@exemplo.com' : 'demonstracao@lectnex';
+    if (PAPEL === 'membro') Object.keys(DB).forEach(k => { DB[k] = k === 'pro_acessos' ? [{ quando: new Date().toISOString(), email: EMAIL, autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }] : []; });
     let uid = 1000;
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
@@ -108,7 +112,7 @@
         return q;
     }
     const TELA = (new URLSearchParams(location.search).get('tela') || '');   // prévia das telas de entrada: ?tela=login | mfa | negado
-    const sessao = { access_token: 'demo', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'demo', email: 'demonstracao@lectnex' } };
+    const sessao = { access_token: 'demo', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'demo', email: EMAIL, user_metadata: PAPEL === 'membro' ? { full_name: 'Convidada' } : {} } };
     window.supabase = {
         createClient() {
             return {
@@ -117,7 +121,7 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
                     mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {

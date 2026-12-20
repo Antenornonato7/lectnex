@@ -2,7 +2,7 @@
    Só grava se o aparelho ainda não tiver nada do Fit, para a Central mostrar o card "Treino de hoje". */
 (function () {
     try {
-        if (localStorage.getItem('lectnexfit.v1')) return;
+        if (localStorage.getItem('lectnexfit.v1') || /[?&]papel=membro/.test(location.search)) return;   // a 2ª pessoa começa sem treino
         const d = 864e5, seg = (() => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.getTime(); })();
         const ex = (e, s, r, rest) => ({ e, s, r, rest, slot: e });
         const A = { id: 'a', l: 'A', name: 'Superior', ex: [ex('supino-reto', 3, '6-10', 120), ex('remada-curvada', 3, '6-10', 120), ex('crossover', 3, '10-15', 60), ex('desenv-halter', 3, '6-10', 90), ex('puxada-frontal', 3, '6-10', 90), ex('rosca-direta', 3, '8-12', 60)] };

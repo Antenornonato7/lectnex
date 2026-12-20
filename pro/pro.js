@@ -130,7 +130,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const URL_VOLTA = location.origin + location.pathname;
 
     function telaLogin(msg) {
-        gate(`<h1>Acesso privado</h1><p class="muted">Área exclusiva do proprietário. Entre com a conta Google autorizada.</p>${msg ? `<div class="alert" style="margin-bottom:14px">${esc(msg)}</div>` : ''}
+        gate(`<h1>Acesso privado</h1><p class="muted">Área privada. Entre com a sua conta Google autorizada.</p>${msg ? `<div class="alert" style="margin-bottom:14px">${esc(msg)}</div>` : ''}
             <button id="g-login" class="btn btn-gold w100"><svg viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.9v2.4h3.1c1.8-1.7 2.7-4.1 2.7-7z"/><path d="M12 21c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.9.6-2 .9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5A9.5 9.5 0 0 0 12 21z"/></svg>Entrar com Google</button>
             <p class="muted small" style="margin-top:14px">Tentativas de acesso ficam registradas.</p>`);
         $('g-login').onclick = async () => {
@@ -174,7 +174,23 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             return gate(`<h1>Acesso negado</h1><p class="muted">A conta <span class="mono">${esc(mail)}</span> não está autorizada a usar este terminal. A tentativa foi registrada.</p><button id="outra" class="btn btn-ghost w100">Entrar com outra conta</button>`), ($('outra').onclick = () => telaLogin());
         }
         try { sessionStorage.setItem('lx-pro-log', '1'); } catch (_) { }
+        await carregarPapel();
         if (!inicio) iniciar();
+    }
+
+    /* ---------- papel: 'dono' (Antenor) ou 'membro' (outra pessoa autorizada, com a área só dela) ----------
+       Só decide o que MOSTRAR; quem separa os dados é o banco (migração 0023: cada um lê e grava só as próprias linhas).
+       Antes da 0023 rodar no Supabase a função não existe e só o dono está na lista: aí vale 'dono'. */
+    let PAPEL = 'dono';
+    const SO_DONO = ['site'];   // texto público do site (Nota do Antenor e frase da Abertura)
+    async function carregarPapel() {
+        const { data, error } = await sb.rpc('lx_papel');
+        const semFuncao = error && (error.code === 'PGRST202' || /lx_papel/.test(error.message || ''));
+        PAPEL = !error && data === 'dono' ? 'dono' : semFuncao ? 'dono' : 'membro';
+        if (PAPEL === 'dono') return;
+        SO_DONO.forEach(id => { delete MOD[id]; });
+        GRUPOS.forEach(g => { g.itens = g.itens.filter(([id]) => MOD[id]); });
+        document.documentElement.dataset.papel = 'membro';
     }
 
     async function sair() {
