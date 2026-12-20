@@ -12,7 +12,9 @@ const ALVOS = [
 const PERFIS = [
   ['computador', chromium, { viewport: { width: 1440, height: 900 } }],
   ['android', chromium, devices['Pixel 7']],
-  ['iphone', webkit, devices['iPhone 14']],
+  // iPhone: tela e navegador do iPhone 14 emulados no Chromium (o WebKit do teste recusa http://localhost por causa da regra
+  // upgrade-insecure-requests da página; no site de verdade, em https, isso não acontece)
+  ['iphone', chromium, (({ defaultBrowserType, ...c }) => c)(devices['iPhone 14'])],
 ];
 (async () => {
   const erros = [];
