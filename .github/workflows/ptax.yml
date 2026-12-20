@@ -4,10 +4,6 @@ name: PTAX do Banco Central
 on:
   # horário: definido em coletor/relogio.py (workflow "Relógio")
   workflow_dispatch: {}
-  # só para a prévia da branch: gera o primeiro data/ptax.json nela (sai antes de ir para a main)
-  push:
-    branches: ['melhoria/ptax-home']
-    paths: ['scripts/ptax.py', '.github/workflows/ptax.yml']
 
 permissions:
   contents: write
