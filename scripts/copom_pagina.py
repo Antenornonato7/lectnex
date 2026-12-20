@@ -90,8 +90,8 @@ def focus(reunioes):
     return out
 
 
-def focus_anual():
-    """Grava data/focus.json (medianas anuais do Focus) para a tabela de Macro & Juros.
+def focus_anual(fx=None, reunioes=()):
+    """Grava data/focus.json (medianas anuais do Focus e a Selic esperada por reunião) para Macro & Juros.
 
     A API do BCB recusa muitos navegadores fora do Brasil; o robô busca aqui e a página lê o arquivo.
     Mesma consulta de LX.loadFocus (assets/lectnex-core.js). Sem resposta, mantém o arquivo anterior.
@@ -115,12 +115,23 @@ def focus_anual():
                 if ant:
                     item['prevByYear'][a] = ant['Mediana']
         out[ind] = item
+    # Selic esperada para cada reunião futura (mesma consulta da tabela do copom.html), para a faixa do Copom em Macro
+    reun = {}
+    for r in reunioes:
+        f = (fx or {}).get(r.get('chave', ''))
+        if f:
+            reun[r['chave']] = {'decisao': r['decisao'], 'mediana': f[0], 'coleta': f[1]}
+    antigo = ler('data/focus.json', {}) or {}
     if not any(v['byYear'] for v in out.values()):
+        out = antigo.get('indicadores', {})
+    if not reun:
+        reun = antigo.get('reunioes', {})
+    if not out and not reun:
         print('focus.json sem dados novos (mantido)')
         return
-    novo = {'fonte': 'Banco Central do Brasil, Boletim Focus (ExpectativasMercadoAnuais, mediana, todos os respondentes)',
-            'indicadores': out}
-    if ler('data/focus.json', {}).get('indicadores') == out:
+    novo = {'fonte': 'Banco Central do Brasil, Boletim Focus (mediana, todos os respondentes)',
+            'indicadores': out, 'reunioes': reun}
+    if antigo.get('indicadores') == out and antigo.get('reunioes') == reun:
         print('focus.json sem mudança')
         return
     novo['gerado_em'] = dt.datetime.now(BRT).strftime('%Y-%m-%dT%H:%M:%S-03:00')
@@ -154,7 +165,7 @@ def main():
     ultima = dec[-1] if dec else None
     prox = next((r for r in sorted(reun, key=lambda x: x['decisao_d']) if r['decisao_d'] >= HOJE), None)
     fx = focus(reun)
-    focus_anual()
+    focus_anual(fx, reun)
     n_reac, (m_wdo, n_wdo), (m_di, n_di) = reacao()
     exp = ler('data/copom.json', {}) or {}
     exp_ok = prox and exp.get('data') == prox['decisao'] and exp.get('expectativa')

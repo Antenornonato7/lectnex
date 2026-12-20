@@ -277,6 +277,8 @@
         const A = brtParts(new Date()), T = brtParts(t), idade = (Date.now() - t) / 6e4, janela = A.min >= 6 * 60;
         const quando = `${T.iso === A.iso ? '' : T.dm + ' às '}${T.hh}h${T.mm} BRT`;
         if (janela && idade <= 25) return { estado: 'ao-vivo', rotulo: `Última atualização do noticiário · ${quando}` };
+        // sem pregão (fim de semana ou feriado da B3): a coleta fica mais espaçada e isso não é atraso; só avisa se passar de 36 h
+        if (LX.isBusinessDay && !LX.isBusinessDay(LX.todayBRT()) && idade <= 36 * 60) return { estado: 'sem-pregao', rotulo: `Sem pregão hoje · última atualização do noticiário ${quando}` };
         if (janela) { const h = idade >= 120 ? `há ${Math.floor(idade / 60)} h` : `há ${Math.round(idade)} min`; return { estado: 'atrasado', rotulo: `Noticiário atrasado · última atualização ${h} (${quando})`, alerta: true }; }
         if (idade > A.min + 60) { const h = `há ${Math.floor(idade / 60)} h`; return { estado: 'atrasado', rotulo: `Noticiário atrasado · última atualização ${h} (${quando})`, alerta: true }; }
         return { estado: 'pausa', rotulo: `Última atualização do noticiário · ${quando} · a coleta volta às 6h` };
