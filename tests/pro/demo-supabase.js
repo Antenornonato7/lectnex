@@ -107,7 +107,6 @@
         };
         return q;
     }
-    { const f = new URLSearchParams(location.search).get('fundo'); if (f) document.documentElement.dataset.fundo = f; }   // prévia: ?fundo=velas | ondas
     const TELA = (new URLSearchParams(location.search).get('tela') || '');   // prévia das telas de entrada: ?tela=login | mfa | negado
     const sessao = { access_token: 'demo', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'demo', email: 'demonstracao@lectnex' } };
     window.supabase = {
