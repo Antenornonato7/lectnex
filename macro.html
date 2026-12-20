@@ -54,12 +54,34 @@
             <span class="term-label text-lect-teal font-bold">POLÍTICA MONETÁRIA · EXPECTATIVAS · CENÁRIOS</span>
             <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Macro &amp; Juros</h1>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-400px)]">O porquê por trás do preço: o ciclo da Selic, o que o mercado espera no Focus, como ler a curva DI e como cada notícia costuma chegar ao WIN e ao WDO.</p>
-            <div class="flex flex-wrap items-center gap-2 mt-5 font-mono text-xs lg:max-w-[calc(100%-400px)]">
-                <span class="px-3 py-1.5 bg-lect-navy text-white">SELIC <strong data-lx="selic">—</strong></span>
+            <!-- FAIXA DO COPOM: Selic, próxima reunião, Focus para a reunião e o que a curva embute (preenchida pelo script abaixo) -->
+            <div id="faixa-copom" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2 lg:max-w-[calc(100%-400px)]" aria-label="Faixa do Copom">
+                <a href="copom.html" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 border-l-4 border-l-lect-navy dark:border-l-lect-teal hover:border-lect-teal">
+                    <span class="term-label block">Selic hoje</span>
+                    <strong id="fc-selic" class="block font-mono text-xl mt-0.5">—</strong>
+                    <span id="fc-selic-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
+                </a>
+                <a href="copom.html" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 border-l-4 border-l-lect-orange hover:border-lect-teal">
+                    <span class="term-label block">Próximo Copom</span>
+                    <strong id="fc-prox" class="block font-mono text-xl mt-0.5">—</strong>
+                    <span id="fc-prox-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
+                </a>
+                <a href="copom.html#cp-cal" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 hover:border-lect-teal">
+                    <span class="term-label block">Focus p/ a reunião</span>
+                    <strong id="fc-focus" class="block font-mono text-xl mt-0.5">—</strong>
+                    <span id="fc-focus-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">aguardando o Focus</span>
+                </a>
+                <a href="#ct-wrap" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 hover:border-lect-teal" title="Aproximação pelo Tesouro Prefixado de ~1 ano: a curva DI da B3 é licenciada. A taxa prefixada inclui prêmio de prazo, então a leitura é aproximada.">
+                    <span class="term-label block">Curva de 1 ano embute</span>
+                    <strong id="fc-curva" class="block font-mono text-xl mt-0.5">—</strong>
+                    <span id="fc-curva-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
+                </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-xs lg:max-w-[calc(100%-400px)]">
                 <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">CDI <strong data-lx="cdi">—</strong></span>
                 <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">IPCA 12M <strong data-lx="ipca12m">—</strong></span>
                 <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">JURO REAL <strong data-lx="real">—</strong></span>
-                <span class="px-3 py-1.5 bg-lect-orange/10 border border-lect-orange/40 text-lect-orange font-bold">PRÓXIMO COPOM <span id="mc-next">—</span></span>
+                <span id="mc-next" hidden></span>
             </div>
             <nav class="flex flex-wrap gap-1 mt-5 font-mono text-[11px] lg:max-w-[calc(100%-400px)]">
                 <a href="#juros" class="px-3 py-1.5 bg-slate-100 dark:bg-lect-cardDark hover:text-lect-teal"><i class="ph-bold ph-bank"></i> Copom &amp; Focus</a>
@@ -252,12 +274,47 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261220a"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261220b"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
         const nextCopom = LX.proximoCopom ? LX.proximoCopom(today) : LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
         document.getElementById('mc-next').textContent = nextCopom ? `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)} · ${LX.businessDaysBetween(today, nextCopom, true)} DU` : 'a confirmar no BCB';
+
+        /* ---------- Faixa do Copom (topo) ---------- */
+        (function faixaCopom() {
+            const $f = id => document.getElementById(id);
+            const dec = LX.copom2026.filter(([, r]) => r).map(([d, r]) => ({ d: LX.parseISO(d), v: parseFloat(r.replace(',', '.')), mov: r }));
+            const ult = dec[dec.length - 1];
+            if (!ult) return;
+            const selic = ult.v, cdi = selic - 0.10;
+            let desde = ult; for (let i = dec.length - 1; i > 0 && Math.abs(dec[i - 1].v - ult.v) < 1e-9; i--) desde = dec[i - 1];
+            $f('fc-selic').textContent = LX.num(selic, 2) + '%';
+            $f('fc-selic-sub').textContent = /manuten/i.test(ult.mov) ? `mantida em ${LX.brShort(ult.d)} · neste nível desde ${LX.brShort(desde.d)}` : `decisão de ${LX.brShort(ult.d)}`;
+            if (nextCopom) {
+                $f('fc-prox').textContent = `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)}`;
+                const du = LX.businessDaysBetween(today, nextCopom, true);
+                $f('fc-prox-sub').textContent = `${du} ${du === 1 ? 'pregão' : 'pregões'} · decisão às 18h30`;
+            } else { $f('fc-prox').textContent = 'a confirmar'; $f('fc-prox-sub').textContent = 'calendário do BCB'; }
+            const pp = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${LX.num(Math.abs(v), 2)} p.p.`;
+            fetch('data/focus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(fj => {
+                const rs = Object.values((fj && fj.reunioes) || {}).filter(r => r && r.decisao && r.mediana != null).sort((a, b) => a.decisao < b.decisao ? -1 : 1);
+                const alvo = nextCopom && rs.find(r => r.decisao === LX.iso(nextCopom));
+                if (!alvo) return;
+                const dv = alvo.mediana - selic, col = alvo.coleta ? alvo.coleta.split('-').reverse().slice(0, 2).join('/') : '';
+                $f('fc-focus').textContent = LX.num(alvo.mediana, 2) + '%';
+                const fimAno = rs.filter(r => r.decisao.slice(0, 4) === alvo.decisao.slice(0, 4)).pop();
+                $f('fc-focus-sub').textContent = `${Math.abs(dv) < 0.005 ? 'manutenção' : dv < 0 ? 'corte de ' + LX.num(-dv, 2) : 'alta de ' + LX.num(dv, 2)}${fimAno && fimAno !== alvo ? ` · fim de ${fimAno.decisao.slice(0, 4)}: ${LX.num(fimAno.mediana, 2)}%` : ''}${col ? ` · Focus ${col}` : ''}`;
+            });
+            fetch('data/tesouro.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(tj => {
+                const lim = LX.iso(LX.addDays(today, 180));
+                const t = ((tj && tj.titulos) || []).filter(x => x.tipo === 'Tesouro Prefixado' && x.vencimento >= lim && x.taxa_compra != null).sort((a, b) => a.vencimento < b.vencimento ? -1 : 1)[0];
+                if (!t) return;
+                const d = t.taxa_compra - cdi, venc = t.vencimento.slice(5, 7) + '/' + t.vencimento.slice(2, 4);
+                $f('fc-curva').textContent = d <= -0.25 ? 'cortes' : d < -0.05 ? 'poucos cortes' : d < 0.25 ? 'juro estável' : 'alta';
+                $f('fc-curva-sub').textContent = `Prefixado ${venc}: ${LX.num(t.taxa_compra, 2)}% · ${pp(d)} vs CDI`;
+            });
+        })();
 
         /* ---------- Gráfico Copom (SVG gerado) ---------- */
         function renderCopom() {
