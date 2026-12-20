@@ -42,8 +42,8 @@
         NOMES = {};
         try {
             const r = await fetch('fit/fit.js', { cache: 'force-cache' }); if (!r.ok) return NOMES;
-            const t = await r.text(), re = /\['([a-z0-9-]+)','([^']+)','/g; let m;
-            while ((m = re.exec(t))) NOMES[m[1]] = m[2];
+            const t = await r.text(), re = /\['([a-z0-9-]+)','([^']+)','[^']+','[A-Z]',/g; let m;   // linhas da biblioteca: [id, nome, grupo, equipamento, ...]
+            while ((m = re.exec(t))) if (!NOMES[m[1]]) NOMES[m[1]] = m[2];
         } catch (_) { }
         return NOMES;
     }
