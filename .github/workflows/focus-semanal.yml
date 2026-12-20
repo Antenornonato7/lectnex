@@ -1,0 +1,30 @@
+# Boletim Focus semanal (Banco Central) para a tabela de Macro & Juros: grava data/focus.json depois da publicação de segunda.
+name: Focus semanal do Banco Central
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: focus-json
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar o Focus
+        run: python3 scripts/focus_semanal.py
+      - name: Publicar
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "bot@lectnex.com.br"
+          git add data/focus.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "focus: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
+          ok=0; for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]
