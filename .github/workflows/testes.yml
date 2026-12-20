@@ -28,6 +28,10 @@ jobs:
           npm init -y >/dev/null
           npm install --no-save --no-audit --no-fund playwright@1.48.2
           npx playwright install --with-deps chromium
+      - name: Segredos fora do código e coletor de cotações
+        run: |
+          python3 tests/segredos_guarda.py
+          python3 tests/coletor_cotacoes.py
       - name: Abrir todas as páginas
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &

@@ -35,7 +35,7 @@ Ao mudar classes, recompile localmente com o Tailwind CLI 3.4.16:
 
 Em `assets/lectnex-core.js`, bloco `LX.config`:
 
-- `brapiToken` — crie um token gratuito em brapi.dev. Sem ele, só PETR4, VALE3, ITUB4 e MGLU3 trazem cotação e faixa de 52 semanas.
+- Nenhum token de API fica neste arquivo (o repositório é público). O token da brapi vai só no Secret `BRAPI_TOKEN` do GitHub (Settings → Secrets and variables → Actions) e é usado pelos robôs de cotação e fechamento. O teste `tests/segredos_guarda.py` barra a publicação se aparecer um token no código.
 - `fallback` — valores exibidos enquanto as APIs respondem (ou se falharem). Atualize após cada Copom/IPCA.
 
 ## Manutenção periódica
@@ -52,7 +52,7 @@ Em `assets/lectnex-core.js`, bloco `LX.config`:
 | PTAX | BCB Olinda | oficial |
 | Boletim Focus | BCB Olinda (ExpectativasMercadoAnuais) | oficial, semanal |
 | Câmbio e cripto | AwesomeAPI | atualiza a cada 30 s |
-| Ações | brapi.dev | atraso de até 15 min |
+| Ações | Yahoo Finance (brapi.dev de reserva), coletados pelo robô `coletor/cotacoes.py`; P/L e valor de mercado da CVM (`coletor/cvm_fundamentos.py`) | atraso de até 30 min; o navegador só lê arquivos do site |
 | Fundos donos e captação | CVM dados abertos (via coletor) | mensal / diário, licença ODbL |
 | Estrangeiro em ações | BCB SGS 22927 | mensal |
 | Gráficos, notícias, calendário global | Widgets TradingView | alguns símbolos B3 podem exigir licença no widget |

@@ -97,6 +97,8 @@ jobs:
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
           python3 tests/csp_guarda.py
+          python3 tests/segredos_guarda.py
+          python3 tests/coletor_cotacoes.py
           node tests/smoke.cjs http://localhost:8766
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs

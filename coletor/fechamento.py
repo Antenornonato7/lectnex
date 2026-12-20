@@ -7,7 +7,7 @@ Também registra o acerto do termômetro em data/placar-termometro.json.
 Critério do placar (aproximação educacional): WIN medido pelo Ibovespa à vista e WDO pelo dólar à vista.
 alta → acerta se subiu; baixa → acerta se caiu; neutro → acerta se a variação ficou dentro da faixa (ver FAIXAS abaixo).
 """
-import datetime as dt, json, os, sys, urllib.request
+import datetime as dt, json, os, sys, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 import telegram as tg  # reaproveita token, canal, envio e escape
@@ -55,8 +55,11 @@ def dolar():
         return float(d['bid']), float(d['pctChange'])
     except Exception as e:
         erros.append(f'AwesomeAPI: {e}')
-    try:  # reserva: brapi (mesmo token público usado no site)
-        with urllib.request.urlopen('https://brapi.dev/api/v2/currency?currency=USD-BRL&token=uRJnTfjL6jypdHfJ8b5LJd', timeout=15) as r:
+    try:  # reserva: brapi, só com o Secret BRAPI_TOKEN do GitHub (nunca token no código)
+        tk = os.environ.get('BRAPI_TOKEN', '')
+        if not tk:
+            raise RuntimeError('sem o Secret BRAPI_TOKEN')
+        with urllib.request.urlopen(f'https://brapi.dev/api/v2/currency?currency=USD-BRL&token={urllib.parse.quote(tk)}', timeout=15) as r:
             d = json.load(r)['currency'][0]
         return float(d['bidPrice']), float(d['percentageChange'])
     except Exception as e:

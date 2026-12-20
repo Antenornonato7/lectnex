@@ -12,8 +12,6 @@
 
     /* ------------------------------------------------------------------ CONFIG */
     LX.config = Object.assign({}, LX.config || {}, {
-        // Token gratuito em https://brapi.dev (sem token, só PETR4/VALE3/ITUB4/MGLU3 respondem)
-        brapiToken: 'uRJnTfjL6jypdHfJ8b5LJd',
         // Valores de referência usados até a resposta das APIs (ou se elas falharem).
         // Atualize aqui quando necessário — a página mostra a data de referência.
         fallback: {
@@ -25,7 +23,8 @@
             ipcaRef: 'nov/2026'
         }
     });
-    LX.config.brapiToken = 'uRJnTfjL6jypdHfJ8b5LJd';
+    // Sem token de API aqui: este arquivo é público. Cotações de ações vêm de data/cotacoes.json (robô no GitHub Actions,
+    // token da brapi só no Secret BRAPI_TOKEN). tests/segredos_guarda.py barra qualquer token no código público.
     // Newsletter (Buttondown): usuário da conta. Vazio = formulários de inscrição ficam escondidos.
     LX.config.newsletter = 'lectnex';
     LX.config.telegram = 'lectnex';   // canal público t.me/lectnex

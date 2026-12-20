@@ -150,7 +150,7 @@
                     <div class="term-panel flex flex-col min-h-0"><div class="px-3 py-2.5 border-b border-slate-200 dark:border-lect-borderDark flex items-center justify-center gap-1.5 term-label font-bold !text-rose-600 dark:!text-rose-400"><i class="ph-bold ph-trend-down"></i>MAIORES BAIXAS</div><div id="mp-bottom" class="flex-1 flex flex-col justify-around divide-y divide-slate-100 dark:divide-lect-borderDark"></div></div>
                 </div>
             </div>
-            <p class="mt-2 text-[10px] font-mono text-slate-500"><i class="ph-fill ph-lightning text-lect-orange"></i> = movimento de 5% ou mais no dia · dados com atraso de ~30 min (brapi.dev)</p>
+            <p class="mt-2 text-[10px] font-mono text-slate-500"><i class="ph-fill ph-lightning text-lect-orange"></i> = movimento de 5% ou mais no dia · dados com atraso de ~30 min (Yahoo Finance, coletados pelo Lectnex)</p>
             <div id="mp-tip" class="hidden fixed z-50 pointer-events-none px-3 py-2 bg-lect-navy text-white text-xs font-mono shadow-xl border-l-2 border-lect-orange"></div>
         </div>
     </section>
@@ -304,46 +304,53 @@
         function renderPills() {
             $('pills').innerHTML = CATALOG.filter(c => sector === 'all' || c.sector === sector).map(c => {
                 const q = quotes[c.ticker], on = current && current.ticker === c.ticker;
-                const chg = q && q.ok ? `<span class="${q.change >= 0 ? 'text-emerald-500' : 'text-rose-500'} text-[10px] font-semibold">${LX.pct(q.change, 2, true)}</span>` : '';
+                const chg = q && q.ok && q.change != null ? `<span class="${q.change >= 0 ? 'text-emerald-500' : 'text-rose-500'} text-[10px] font-semibold">${LX.pct(q.change, 2, true)}</span>` : '';
                 return `<button data-t="${c.ticker}" class="px-3 py-1.5 flex items-center gap-1.5 ${on ? 'bg-lect-navy text-white border-l-2 border-lect-orange font-bold' : 'bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark hover:border-lect-teal'}">${c.ticker}${chg}</button>`;
             }).join('');
             document.querySelectorAll('#pills button').forEach(b => b.onclick = () => escolherPill(b.dataset.t));
         }
 
         /* ================= COTAÇÃO ================= */
-        // 1) Snapshot coletado pelo Lectnex a cada 30 min (data/cotacoes.json): instantâneo e sem gastar o limite da brapi
-        // 2) brapi direto só para a ação aberta (dados extras: 52 semanas, P/L, volume), com cache local de 30 min
-        let snap = null;
+        // 1) Snapshot coletado pelo Lectnex a cada 30 min (data/cotacoes.json): preço, faixa de 52 semanas e volume (Yahoo)
+        // 2) P/L, valor de mercado e nome: coletor de fundamentos (data/fundamentos/resumo.json, CVM × cotação, 1x por dia)
+        // Segurança: nada sai do navegador para a brapi; o token dela fica só nos Secrets do GitHub (robô de cotações).
+        let snap = null, snapP = null;
         function loadSnap() {
-            return fetch('data/cotacoes.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+            const p = fetch('data/cotacoes.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
                 if (!d) return;
                 snap = d;
-                const t = d.atualizado_em ? new Date(d.atualizado_em) : null, tm = d.mapa_em ? new Date(d.mapa_em) : t;
-                const put = (x, when) => { if (!x || x.preco == null) return; const tk = x.ticker; if (tk === 'IBOV') return; quotes[tk] = Object.assign({}, quotes[tk] || {}, { ok: true, price: x.preco, change: x.var_pct || 0, mcap: x.mcap || (quotes[tk] || {}).mcap, time: when, src: 'lectnex' }); };
+                const t = d.atualizado_em ? new Date(d.atualizado_em) : null, tm = d.mapa_em ? new Date(d.mapa_em) : t, to = d.outras_em ? new Date(d.outras_em) : tm;
+                const put = (x, when) => {
+                    if (!x || x.preco == null) return; const tk = x.ticker; if (tk === 'IBOV') return;
+                    const prev = quotes[tk] || {};
+                    quotes[tk] = Object.assign({}, prev, { ok: true, price: x.preco, change: x.var_pct == null ? 0 : x.var_pct, mcap: prev.mcap || x.mcap, pl: prev.pl != null ? prev.pl : x.pl, fonteFund: prev.fonteFund || (x.pl != null || x.mcap ? 'brapi' : null),
+                        lo52: x.min52 != null ? x.min52 : prev.lo52, hi52: x.max52 != null ? x.max52 : prev.hi52, vol: x.vol != null ? x.vol : prev.vol, time: when, src: 'lectnex' });
+                };
+                (d.outras || []).forEach(x => put(x, x.hora ? new Date(x.hora) : to));
                 (d.mapa || []).forEach(x => put(x, tm));
                 (d.itens || []).forEach(x => put(x, t));
                 renderPills(); if (current) { renderQuote(); renderCards(); renderPeers(); if (quotes[current.ticker]) syncSpot(); }
             }).catch(() => { });
+            if (!snapP) snapP = p;
+            return p;
         }
-        const QC = 'lectnex-quotes-v1';
-        const qcGet = tk => { try { const c = JSON.parse(localStorage.getItem(QC) || '{}')[tk]; return c && Date.now() - c.t < 30 * 60e3 ? c.v : null; } catch (_) { return null; } };
-        const qcSet = (tk, v) => { try { const c = JSON.parse(localStorage.getItem(QC) || '{}'); c[tk] = { t: Date.now(), v }; localStorage.setItem(QC, JSON.stringify(c)); } catch (_) { } };
+        let fund = null, fundP = null;
+        function loadFund() {
+            return fundP || (fundP = LX.getJSON('data/fundamentos/resumo.json', 15000).then(j => {
+                const idx = {};
+                (j.empresas || []).forEach(e => (e.tks && e.tks.length ? e.tks : [e.tk]).forEach(t => { if (!idx[t]) idx[t] = e; }));
+                fund = { em: j.atualizado_em ? new Date(j.atualizado_em) : null, idx };
+            }).catch(() => { fund = { em: null, idx: {} }; }));
+        }
         async function fetchQuote(tk) {
-            const cached = qcGet(tk);
-            if (cached) { quotes[tk] = Object.assign({}, cached, quotes[tk] && quotes[tk].src === 'lectnex' ? { price: quotes[tk].price, change: quotes[tk].change, time: quotes[tk].time, src: 'lectnex' } : {}, { ok: true }); if (cached.time) quotes[tk].time = new Date(quotes[tk].time); if (current && current.ticker === tk) { renderQuote(); renderCards(); syncSpot(); } renderPills(); return; }
-            try {
-                const t = LX.config.brapiToken ? `?token=${encodeURIComponent(LX.config.brapiToken)}` : '';
-                const j = await LX.getJSON(`https://brapi.dev/api/quote/${tk}${t}`);
-                const r = j && j.results && j.results[0];
-                if (!r || !r.regularMarketPrice) throw 0;
-                const fresh = { ok: true, price: r.regularMarketPrice, change: r.regularMarketChangePercent || 0, name: r.longName,
-                    lo52: r.fiftyTwoWeekLow, hi52: r.fiftyTwoWeekHigh, pl: r.priceEarnings, mcap: r.marketCap, vol: r.regularMarketVolume,
-                    time: r.regularMarketTime ? new Date(r.regularMarketTime) : null, src: 'brapi' };
-                qcSet(tk, fresh);
-                const snapQ = quotes[tk] && quotes[tk].src === 'lectnex' ? quotes[tk] : null;
-                // preço: fica o mais recente entre o arquivo do site e a brapi; extras vêm da brapi
-                quotes[tk] = Object.assign({}, fresh, snapQ && snapQ.time && (!fresh.time || new Date(snapQ.time) > fresh.time) ? { price: snapQ.price, change: snapQ.change, time: snapQ.time, src: 'lectnex' } : {});
-            } catch (_) { if (!(quotes[tk] && quotes[tk].ok)) quotes[tk] = { ok: false }; }
+            await Promise.all([snapP || loadSnap(), loadFund()]);
+            const e = fund.idx[tk], q = quotes[tk];
+            if (q && q.ok) {
+                if (e) quotes[tk] = Object.assign({}, q, { pl: e.pl, mcap: e.mcap || q.mcap, name: q.name || e.nome, fonteFund: 'CVM' });
+            } else if (e && e.tk === tk && e.preco) {
+                // fora do snapshot: último fechamento usado pelo coletor de fundamentos (sem variação do dia)
+                quotes[tk] = { ok: true, price: e.preco, change: null, pl: e.pl, mcap: e.mcap, name: e.nome, time: fund.em, src: 'fund', fonteFund: 'CVM' };
+            } else quotes[tk] = { ok: false };
             if (current && current.ticker === tk) { renderQuote(); renderCards(); renderPeers(); syncSpot(); }
             renderPills();
         }
@@ -358,19 +365,24 @@
             if (q.ok) {
                 const up = q.change >= 0, diff = Math.abs(q.price * q.change / (100 + q.change));
                 price.textContent = 'R$ ' + LX.num(q.price);
-                chg.textContent = `${up ? '+' : '−'}${LX.num(Math.abs(q.change))}% (${up ? '+' : '−'}R$ ${LX.num(diff)})`;
-                chg.className = 'text-xs font-bold whitespace-nowrap ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+                if (q.change == null) {
+                    chg.textContent = 'último fechamento disponível';
+                    chg.className = 'text-xs font-bold whitespace-nowrap text-slate-500';
+                } else {
+                    chg.textContent = `${up ? '+' : '−'}${LX.num(Math.abs(q.change))}% (${up ? '+' : '−'}R$ ${LX.num(diff)})`;
+                    chg.className = 'text-xs font-bold whitespace-nowrap ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+                }
                 const tq = q.time instanceof Date ? q.time : (q.time ? new Date(q.time) : null);
                 let lastB = new Date(LX.todayBRT()); while (!LX.isBusinessDay(lastB)) lastB = LX.addDays(lastB, -1);
                 const liveDay = tq && LX.isBusinessDay(LX.todayBRT()) && LX.iso(tq) === LX.iso(LX.todayBRT());
-                badge.textContent = (q.src === 'lectnex' ? 'LECTNEX · BRAPI' : 'BRAPI') + ' · ' + (liveDay ? tq.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) + ' · ATRASO ~30 MIN' : 'FECHAMENTO ' + LX.brShort(lastB));
+                badge.textContent = (q.src === 'fund' ? 'LECTNEX · FECHAMENTO' : 'LECTNEX') + ' · ' + (q.src !== 'fund' && liveDay ? tq.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) + ' · ATRASO ~30 MIN' : 'FECHAMENTO ' + LX.brShort(lastB));
                 badge.className = 'px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold';
                 if (q.name) $('st-name').textContent = q.name;
             } else {
                 price.textContent = 'R$ —';
                 chg.innerHTML = `cotação indisponível · <a class="underline" href="https://www.google.com/finance/quote/${current.ticker}:BVMF" target="_blank" rel="noopener">ver ${current.ticker}</a>`;
                 chg.className = 'text-xs font-bold whitespace-nowrap text-amber-600';
-                badge.textContent = LX.config.brapiToken ? 'SEM CONEXÃO COM A BRAPI' : 'CONFIGURE O TOKEN BRAPI';
+                badge.textContent = 'COTAÇÃO INDISPONÍVEL';
                 badge.className = 'px-2 py-0.5 bg-amber-500/15 text-amber-600 font-mono text-[10px] font-bold';
             }
         }
@@ -402,13 +414,13 @@
         const card = (label, value, sub, cls = '') => `<div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark min-w-0"><span class="term-label block">${label}</span><strong class="block mt-0.5 truncate ${cls}" title="${LX.esc(String(value).replace(/<[^>]+>/g, ''))}">${value}</strong><span class="text-[10px] text-slate-500 block truncate">${sub}</span></div>`;
         function renderCards() {
             const q = quotes[current.ticker] || {}, f = cvm && cvm.tickers[current.ticker], ok = q.ok;
-            const pos52 = ok && q.lo52 && q.hi52 ? `${LX.num((q.price - q.lo52) / (q.hi52 - q.lo52) * 100, 0)}% da faixa` : 'via brapi';
+            const pos52 = ok && q.lo52 && q.hi52 ? `${LX.num((q.price - q.lo52) / (q.hi52 - q.lo52) * 100, 0)}% da faixa` : 'sem dado no momento';
             const chgQty = f && f.qtyPrev && !cvmParcial() ? (f.qty / f.qtyPrev - 1) * 100 : null;
             const ref = cvm ? cvm.ref.split('-').reverse().join('/') : '';
             $('st-cards').innerHTML = [
                 card('Faixa 52 sem.', ok && q.lo52 ? `${LX.num(q.lo52)}–${LX.num(q.hi52)}` : '—', pos52),
-                card('P/L', ok && q.pl ? LX.num(q.pl, 1) + 'x' : '—', 'preço / lucro · brapi'),
-                card('Valor de mercado', ok && q.mcap ? 'R$ ' + big(q.mcap) : '—', 'brapi'),
+                card('P/L', ok && q.pl ? LX.num(q.pl, 1) + 'x' : '—', 'preço / lucro 12m · ' + (q.fonteFund || 'CVM')),
+                card('Valor de mercado', ok && q.mcap ? 'R$ ' + big(q.mcap) : '—', q.fonteFund === 'brapi' ? 'brapi (1x por dia)' : 'CVM × cotação'),
                 card('Volume do dia', ok && q.vol ? big(q.vol) : '—', 'ações negociadas'),
                 card('Fundos donos', f ? f.funds.toLocaleString('pt-BR') : '—', f ? `${f.fundsPrev && !cvmParcial() ? (f.funds >= f.fundsPrev ? '+' : '') + (f.funds - f.fundsPrev) + ' no mês · ' : ''}CVM ${ref}` : 'CVM · aguardando coletor'),
                 card('Valor em fundos', f ? 'R$ ' + big(f.value) : '—', f ? `ref. ${ref}` : 'CVM'),
@@ -617,16 +629,17 @@
             document.title = `${tk} · Raio-X da Ação | Lectnex`;
             renderQuote(); renderCards(); renderOwners(); renderPills(); renderPeers(); renderInsiders();
             LX.tv('tv-chart', 'advanced-chart', { symbol: 'BMFBOVESPA:' + tk, interval: 'D', timezone: 'America/Sao_Paulo', style: '1', allow_symbol_change: false, hide_side_toolbar: true, autosize: true, studies: ['STD;Volume'] });
-            // a cotação do arquivo do site não traz 52 semanas, P/L e volume: busca os extras na brapi (cache de 30 min)
+            // P/L e valor de mercado vêm do arquivo de fundamentos; preço, 52 semanas e volume do arquivo de cotações
             if (quotes[tk]) syncSpot(); else buildLegs();
-            if (!quotes[tk] || quotes[tk].lo52 == null) fetchQuote(tk);
+            fetchQuote(tk);
         }
         const escolher = v => { const tk = (v || '').toUpperCase().trim(); if (!/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk)) { $('ticker-input').focus(); return; } load(tk, { push: true }); $('ticker-input').value = ''; $('ticker-input').blur(); document.getElementById('st-ticker').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
         $('ticker-form').addEventListener('submit', e => { e.preventDefault(); escolher($('ticker-input').value); });
         window.addEventListener('popstate', () => load(new URLSearchParams(location.search).get('ticker') || 'PETR4'));
         $('ticker-lista').innerHTML = CATALOG.map(c => `<option value="${c.ticker}">${LX.esc(c.name)}</option>`).join('');
         $('explorar-qtd').textContent = `· ${CATALOG.length} ações`;
-        // Atualiza pelo snapshot a cada 5 min no pregão (sem consultar a brapi a cada minuto por visitante)
+        // Atualiza pelo snapshot a cada 5 min no pregão (o visitante só lê arquivos do próprio site)
+        try { localStorage.removeItem('lectnex-quotes-v1'); } catch (_) { }   // cache antigo das consultas diretas à brapi
         loadSnap();
         setInterval(() => { if (LX.sessionStatus('b3').state === 'open') loadSnap(); }, 5 * 60e3);
 
@@ -748,7 +761,7 @@
                 const sec = {}; data.forEach(m => { if (m.var_pct == null) return; const w = m.mcap || med2, s = sec[m.setor] = sec[m.setor] || [0, 0]; s[0] += m.var_pct * w; s[1] += w; });
                 document.getElementById('mp-sectors').innerHTML = Object.entries(sec).map(([k, [a, b]]) => [k, a / b]).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<span class="px-2 py-1 border ${v > 0 ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400' : v < 0 ? 'border-rose-500/40 text-rose-600 dark:text-rose-400' : 'border-slate-400/40 text-slate-500'}">${LX.esc(k)} ${v > 0 ? '+' : ''}${LX.num(v, 2)}%</span>`).join('');
                 const t = d.mapa_em ? new Date(d.mapa_em) : null;
-                if (t) { let last = new Date(LX.todayBRT()); while (!LX.isBusinessDay(last)) last = LX.addDays(last, -1); const live = LX.isBusinessDay(LX.todayBRT()) && LX.iso(t) === LX.iso(LX.todayBRT()); document.getElementById('mp-when').textContent = live ? `atualizado ${t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })} · atraso ~30 min · brapi.dev` : `fechamento de ${LX.weekday(last)} ${LX.brShort(last)} · brapi.dev`; }
+                if (t) { let last = new Date(LX.todayBRT()); while (!LX.isBusinessDay(last)) last = LX.addDays(last, -1); const live = LX.isBusinessDay(LX.todayBRT()) && LX.iso(t) === LX.iso(LX.todayBRT()); document.getElementById('mp-when').textContent = live ? `atualizado ${t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })} · atraso ~30 min · Yahoo Finance` : `fechamento de ${LX.weekday(last)} ${LX.brShort(last)} · Yahoo Finance`; }
                 const valid = data.filter(m => m.var_pct != null).sort((x, y) => y.var_pct - x.var_pct);
                 const row = m => `<a href="acoes.html?ticker=${m.ticker}" data-mpl="${m.ticker}" title="${LX.esc(m.setor)}" class="flex-1 grid grid-cols-[1fr_auto_auto] items-center gap-3 px-4 py-2 font-mono text-xs hover:bg-slate-50 dark:hover:bg-lect-bgDark"><span class="flex items-center gap-1.5 min-w-0"><strong class="text-sm">${m.ticker}</strong>${Math.abs(m.var_pct) >= 5 ? '<i class="ph-fill ph-lightning text-lect-orange"></i>' : ''}</span><span class="text-slate-500 tabular-nums text-right">R$ ${LX.num(m.preco, 2)}</span><strong class="tabular-nums w-16 text-right ${m.var_pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : m.var_pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">${m.var_pct > 0 ? '+' : ''}${LX.num(m.var_pct, 2)}%</strong></a>`;
                 const ups = valid.filter(m => m.var_pct > 0).slice(0, 5), downs = valid.filter(m => m.var_pct < 0).reverse().slice(0, 5);
