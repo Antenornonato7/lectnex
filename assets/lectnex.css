@@ -471,6 +471,8 @@ h1.font-display, .lx-h1 { letter-spacing: var(--lx-h1-tracking); }
 footer { background: var(--lx-surface) !important; border-top: 1px solid var(--lx-border) !important; color: var(--lx-text-secondary) !important; }
 footer .text-white { color: var(--lx-text) !important; }
 footer .border-slate-800 { border-color: var(--lx-border) !important; }
+/* 20/12/2026: o rodapé do site (.lx-foot) foi desenhado escuro, com logo branco e teal; fica escuro nos dois temas para a marca e os links aparecerem */
+footer.lx-foot { background: #0B1726 !important; color: #B4C0CF !important; border-top: 1px solid rgba(255,255,255,.06) !important; }
 
 /* Ondas "Lectnex Flow" (estáticas) */
 .lx-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--lx-gradient-hero); }
