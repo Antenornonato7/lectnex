@@ -376,7 +376,19 @@
     };
 
     LX.loadPTAX = async function () {
-        // Procura a PTAX do dia útil mais recente (até 7 dias para trás)
+        // 1) data/ptax.json, gravado pelo robô "PTAX do Banco Central" (o BCB recusa chamadas feitas pelo navegador)
+        try {
+            const j = await getJSON('data/ptax.json?t=' + Math.floor(Date.now() / 6e5));
+            const u = j && j.ultimo;
+            if (u && u.venda) {
+                const [a, m, dd] = u.data.split('-');
+                LX.data.ptax = { buy: u.compra, sell: u.venda, date: `${dd}/${m}/${a}`, iso: u.data, hora: u.hora, tipo: u.tipo, pct: j.variacao_pct };
+                cacheSet('ptax', LX.data.ptax);
+                LX.data.ptaxTried = true; LX.fill();
+                return;
+            }
+        } catch (_) { }
+        // 2) reserva: direto no Banco Central (dia útil mais recente, até 7 dias para trás)
         let d = LX.todayBRT();
         for (let i = 0; i < 7; i++) {
             const s = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${d.getFullYear()}`;
@@ -393,6 +405,18 @@
             d = addDays(d, -1);
         }
         LX.data.ptaxTried = true; LX.fill();
+    };
+
+    // Texto de apoio do cartão PTAX: "fechamento de sex 18/12, 13h10 · −0,31% no dia"
+    LX.ptaxNota = function (p) {
+        if (!p) return '';
+        if (!p.hora) return p.date;
+        const dia = p.iso ? new Date(p.iso + 'T12:00:00-03:00') : null;
+        const hoje = dia && p.iso === LX.iso(LX.todayBRT());
+        const quando = hoje ? 'hoje' : dia ? `${['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][dia.getDay()]} ${p.date.slice(0, 5)}` : p.date.slice(0, 5);
+        const h = p.hora.replace(':', 'h');
+        const base = p.tipo === 'Fechamento' ? `fechamento de ${quando}, ${h}` : `boletim das ${h} de ${quando} (parcial)`;
+        return p.pct != null ? `${base} · ${LX.pct(p.pct, 2, true)} no dia` : base;
     };
 
     LX.fxPairs = ['USD-BRL', 'EUR-BRL', 'GBP-BRL', 'BTC-BRL', 'ETH-BRL', 'USD-JPY', 'EUR-USD', 'ARS-BRL', 'CNY-BRL'];
@@ -448,7 +472,7 @@
             usd: usd ? LX.num(usd.bid, 4) : '—',
             'usd-pct': usd ? LX.pct(usd.pct, 2, true) : '',
             ptax: d.ptax ? `${LX.num(d.ptax.sell, 4)} (${d.ptax.date})` : '—',
-            'ptax-v': d.ptax ? LX.num(d.ptax.sell, 4) : '—', 'ptax-d': d.ptax ? d.ptax.date : ''
+            'ptax-v': d.ptax ? LX.num(d.ptax.sell, 4) : '—', 'ptax-d': d.ptax ? LX.ptaxNota(d.ptax) : ''
         };
         const waiting = { usd: !usd && !d.fxTried, 'usd-pct': !usd && !d.fxTried, ptax: !d.ptax && !d.ptaxTried, 'ptax-v': !d.ptax && !d.ptaxTried };
         Object.entries(map).forEach(([k, v]) => document.querySelectorAll(`[data-lx="${k}"]`).forEach(el => { el.textContent = v; el.classList.toggle('lx-skel', !!waiting[k]); }));
