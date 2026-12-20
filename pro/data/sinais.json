@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-18",
+ "hora": "07:30",
+ "ativos": [
+  {
+   "id": "sp",
+   "nome": "S&P 500 fut.",
+   "var": 0.62
+  },
+  {
+   "id": "nq",
+   "nome": "Nasdaq fut.",
+   "var": 0.5
+  },
+  {
+   "id": "ewz",
+   "nome": "EWZ (Brasil em NY)",
+   "var": -0.47
+  },
+  {
+   "id": "dxy",
+   "nome": "DXY",
+   "var": 0.06
+  },
+  {
+   "id": "brent",
+   "nome": "Brent",
+   "var": -2.83
+  },
+  {
+   "id": "vix",
+   "nome": "VIX",
+   "var": 2.45
+  },
+  {
+   "id": "brl",
+   "nome": "Dólar no exterior",
+   "var": 0.0
+  }
+ ],
+ "win": {
+  "leitura": "neutro",
+  "score": -0.138,
+  "motivos": [
+   "S&P 500 fut. +0,62%",
+   "Brent −2,83%",
+   "EWZ (Brasil em NY) −0,47%"
+  ]
+ },
+ "wdo": {
+  "leitura": "neutro",
+  "score": 0.04,
+  "motivos": [
+   "S&P 500 fut. +0,62%",
+   "EWZ (Brasil em NY) −0,47%",
+   "VIX +2,45%"
+  ]
+ },
+ "regra": "WIN = 0,5·S&P fut + 0,3·EWZ − 0,4·DXY + 0,1·Brent (alta ≥ +0,15; baixa ≤ −0,15). WDO = 0,6·DXY − 0,3·S&P fut − 0,3·EWZ + 0,02·VIX (alta ≥ +0,12; baixa ≤ −0,12). Variações contra o fechamento anterior, Yahoo Finance. Pesos conferidos em 30/11/2026 com 2 anos de dados e mantidos (acerto fora da amostra: WIN 52%, WDO 61%).",
+ "experimental": true
+}
