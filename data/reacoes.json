@@ -2633,7 +2633,9 @@
    "win": 0.563,
    "win_abertura": true,
    "wdo": -0.585,
-   "wdo_abertura": true
+   "wdo_abertura": true,
+   "di_bps": -5.9,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-17|09h|boe",
@@ -2647,7 +2649,9 @@
    "surpresa": "abaixo",
    "win": 0.563,
    "win_abertura": true,
-   "wdo": -0.122
+   "wdo": -0.122,
+   "di_bps": -5.9,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
   {
    "id": "2026-12-17|10h15|bce",
@@ -2660,7 +2664,9 @@
    "consenso": "alta para 2,75%",
    "surpresa": null,
    "win": -0.119,
-   "wdo": 0.294
+   "wdo": 0.294,
+   "di_bps": -5.9,
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   }
  ],
  "atualizado_em": "2026-12-17T12:43:29-03:00",
