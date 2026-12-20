@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-19T07:50:00-03:00",
+  "atualizado_em": "2026-12-20T15:45:00-03:00",
   "eventos": [
     {
       "data": "2026-12-20",
@@ -33,6 +33,38 @@
       "nota": "Projeções do mercado para IPCA, Selic, PIB e câmbio; primeira edição após o Relatório de Política Monetária.",
       "tipo": "focus",
       "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-21",
+      "hora": "12h",
+      "pais": "EU",
+      "evento": "Zona do euro — confiança do consumidor (dez, prévia)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Humor do consumidor europeu; mexe pouco no real, mais via euro e DXY.",
+      "tipo": "confianca-consumidor-ue"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "04h",
+      "pais": "UK",
+      "evento": "Reino Unido — PIB do 3º tri (final)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Leitura final; efeito no Brasil costuma ser indireto, via libra e DXY.",
+      "tipo": "pib-uk"
     },
     {
       "data": "2026-12-22",
@@ -98,9 +130,25 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12 e sinaliza mais altas em 2027; sai junto com o PIB.",
+      "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12; o mercado vê alta provável em janeiro. Sai junto com o PIB.",
       "tipo": "pce-eua",
       "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Encomendas de bens duráveis (nov)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Sai junto com PCE e PIB; reforça ou suaviza a leitura de atividade nos EUA.",
+      "tipo": "bens-duraveis-eua"
     },
     {
       "data": "2026-12-23",
@@ -135,6 +183,22 @@
       },
       "nota": "Sem pregão no Brasil; nos EUA as bolsas fecham mais cedo. Liquidações ficam para o dia útil seguinte (28/12).",
       "tipo": "feriado-b3"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-24",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Pedidos de seguro-desemprego (semanal)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Sai na véspera de Natal, com a B3 fechada e as bolsas americanas fechando mais cedo.",
+      "tipo": "seguro-desemprego"
     },
     {
       "data": "2026-12-25",
