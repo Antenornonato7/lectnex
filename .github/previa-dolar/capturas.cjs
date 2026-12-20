@@ -22,7 +22,7 @@ const PERFIS = [
   for (const [nomePerfil, tipo, cfg] of PERFIS) {
     const b = await tipo.launch();
     for (const [nome, pg, sel] of ALVOS) {
-      const ctx = await b.newContext({ ...cfg, serviceWorkers: 'block', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+      const ctx = await b.newContext({ ...cfg, serviceWorkers: 'block', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', bypassCSP: nomePerfil === 'iphone' }); // WebKit aplica o upgrade-insecure-requests da CSP no http://localhost do teste e fica sem CSS
       const p = await ctx.newPage();
       p.on('pageerror', e => erros.push(`${PREFIXO} ${nomePerfil} ${pg}: ${e.message.split('\n')[0]}`));
       await p.route(BLOQ, r => r.abort());
