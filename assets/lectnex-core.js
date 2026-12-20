@@ -3,7 +3,7 @@
    - Dados reais: Banco Central (SGS / PTAX / Focus) e AwesomeAPI (câmbio, cripto)
    - Calendário B3: feriados, dias úteis, vencimentos de WIN, WDO, DI1 e opções
    - Status dos pregões, relógio, tema claro/escuro e widgets TradingView
-   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261220d"></script>
+   Nenhuma dependência externa. Carregue com <script src="assets/lectnex-core.js?v=20261220e"></script>
    ===================================================================================== */
 (function () {
     'use strict';
@@ -1067,6 +1067,8 @@
     let convAberto = false;
     LX.convite = function (motivo) {
         if (!LX.config.newsletter || convAberto || lsGet(CV.inscrito)) return;
+        // um convite por página: onde já existe o quadro grande da newsletter, o aviso flutuante não abre
+        if (document.querySelector('[data-lx-news="chamada"], [data-lx-news="completo"]')) return;
         const agora = Date.now(), dia = 864e5;
         if (+lsGet(CV.sem) > agora - 7 * dia || +lsGet(CV.fechou) > agora - 14 * dia) return;
         if (document.getElementById('lx-cookies') || document.querySelector('[role=dialog][open], dialog[open]')) return;  // não empilha com outro aviso
