@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "lectnex-bot"
           git config user.email "bot@lectnex.com.br"
-          git add copom.html
+          git add copom.html data/focus.json 2>/dev/null || git add copom.html
           git diff --cached --quiet && exit 0
           git commit -m "copom: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
           ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]

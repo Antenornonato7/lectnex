@@ -86,13 +86,13 @@
                     <div class="flex items-center justify-between mb-3">
                         <div>
                             <span class="term-label">DECISÕES DO COPOM EM 2026</span>
-                            <h3 class="font-display text-lg font-bold">Ciclo de cortes da Selic</h3>
+                            <h3 id="copom-tit" class="font-display text-lg font-bold">Selic em 2026: cortes e pausa</h3>
                         </div>
                         <span class="src-tag">FONTE: BCB · COMUNICADOS COPOM</span>
                     </div>
                     <div id="copom-chart" class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-3"></div>
                     <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-                        Após manter a Selic em 15% em janeiro, o Copom iniciou em março um ciclo de cortes de 0,25 p.p. por reunião. Cada corte tende a <strong>fechar</strong> a ponta curta da curva DI (DI1F27/F28), reduz o CDI que remunera a renda fixa pós-fixada e diminui o diferencial de juros que sustenta o real — por isso decisões do Copom mexem ao mesmo tempo com WIN, WDO e DI.
+                        <span id="copom-resumo">O Copom manteve a Selic em 15% em janeiro, cortou 0,25 p.p. por reunião de março a setembro (até 13,75%) e manteve a taxa em novembro e dezembro.</span> Cada corte tende a <strong>fechar</strong> a ponta curta da curva DI (DI1F27/F28), reduz o CDI que remunera a renda fixa pós-fixada e diminui o diferencial de juros que sustenta o real — por isso decisões do Copom mexem ao mesmo tempo com WIN, WDO e DI.
                     </p>
                 </div>
 
@@ -263,6 +263,7 @@
         function renderCopom() {
             const done = LX.copom2026.filter(([, r]) => r).map(([d, r]) => ({ d: LX.parseISO(d), v: parseFloat(r.replace(',', '.')) }));
             const pending = LX.copom2026.filter(([, r]) => !r).map(([d]) => LX.parseISO(d));
+            if (!pending.length && nextCopom) pending.push(nextCopom); // mostra a próxima reunião (já em 2027) como tracejado
             const W = 640, H = 210, L = 44, R = 14, T = 18, B = 34, min = 13, max = 15.5;
             const n = done.length + pending.length;
             const x = i => L + (i + 0.5) * (W - L - R) / n;
@@ -284,6 +285,15 @@
             });
             s += `<text x="${W - R}" y="${H - 4}" font-size="9" text-anchor="end" fill="#64748B">Meta Selic (% a.a.) definida em cada reunião · tracejado = próximas</text></svg>`;
             document.getElementById('copom-chart').innerHTML = s;
+            try {
+                const ult = done[done.length - 1], pausa = [];
+                for (let i = done.length - 1; i > 0 && Math.abs(done[i].v - done[i - 1].v) < 1e-9; i--) pausa.unshift(done[i]);
+                const mes = d => d.toLocaleDateString('pt-BR', { month: 'long' });
+                if (ult && pausa.length) {
+                    document.getElementById('copom-tit').textContent = `Selic em ${ult.d.getFullYear()}: cortes e pausa em ${LX.num(ult.v, 2)}%`;
+                    document.getElementById('copom-resumo').textContent = `O Copom levou a Selic de ${LX.num(done[0].v, 2)}% para ${LX.num(ult.v, 2)}% e manteve a taxa ${pausa.length > 1 ? `nas últimas ${pausa.length} reuniões` : 'na última reunião'} (${pausa.map(x => mes(x.d)).join(', ').replace(/, ([^,]*)$/, ' e $1')}).${nextCopom ? ` Próxima decisão: ${LX.br(nextCopom)}.` : ''}`;
+                }
+            } catch (_) { }
         }
         renderCopom();
         document.addEventListener('lx:theme', renderCopom);
@@ -313,11 +323,23 @@
             }).join('');
         }
         renderFocus(null);
-        LX.loadFocus(FOCUS.map(f => f[0]), years).then(res => {
+        // 1º: data/focus.json, gravado pelo robô "Página do Copom" (a API do BCB costuma recusar navegadores fora do Brasil);
+        // 2º: a API do BCB direto do navegador; sem nenhum dos dois, a tabela some e fica um aviso com link (nada de tabela de traços)
+        const temFocus = res => res && Object.values(res).some(r => r && r.byYear && Object.values(r.byYear).some(v => v != null));
+        const mostrarFocus = res => {
             renderFocus(res); window.lxFocus = res; document.dispatchEvent(new Event('lx:focus'));
             const d = Object.values(res).map(r => r.date).filter(Boolean).sort().pop();
-            document.getElementById('focus-date').textContent = d ? 'PESQUISA DE ' + d.split('-').reverse().join('/') : 'INDISPONÍVEL — VEJA BCB.GOV.BR/FOCUS';
-        }).catch(() => { document.getElementById('focus-date').textContent = 'INDISPONÍVEL — VEJA BCB.GOV.BR/FOCUS'; });
+            document.getElementById('focus-date').textContent = d ? 'PESQUISA DE ' + d.split('-').reverse().join('/') : '';
+        };
+        const semFocus = () => {
+            document.getElementById('focus-date').textContent = '';
+            document.getElementById('focus-body').innerHTML = `<tr><td colspan="4" class="py-5 px-4 text-sm text-slate-600 dark:text-slate-300">O Boletim Focus não carregou agora. A mediana da Selic esperada para cada reunião está na <a href="copom.html" class="text-lect-teal font-bold hover:underline">página do Copom</a>, e o boletim completo, no <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener" class="text-lect-teal font-bold hover:underline">site do Banco Central</a>.</td></tr>`;
+        };
+        fetch('data/focus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(fj => {
+            const res = fj && fj.indicadores;
+            if (temFocus(res)) return mostrarFocus(res);
+            return LX.loadFocus(FOCUS.map(f => f[0]), years).then(r => temFocus(r) ? mostrarFocus(r) : semFocus()).catch(semFocus);
+        });
 
         /* ---------- Regimes de risco (educacional) ---------- */
         const REG = {
@@ -346,7 +368,7 @@
         const TX_ASSETS = [['WIN', 'Mini índice'], ['WDO', 'Mini dólar'], ['DIc', 'DI curto'], ['DIl', 'DI longo'], ['VAR', 'Varejo'], ['BAN', 'Bancos'], ['CMD', 'VALE · PETR']];
         const txNextOf = list => { const t = LX.iso(LX.todayBRT()); const d = list.find(x => x >= t); return d ? LX.parseISO(d) : null; };
         const txFirstWeekday = (wd, offset = 0) => { const t = LX.todayBRT(); for (let k = 0; k < 2; k++) { const y = t.getFullYear(), m = t.getMonth() + k; const d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + offset); if (d >= t) return d; } return null; };
-        const txNextCopom = () => txNextOf(LX.copom2026.map(c => c[0])), txNextFomc = () => txNextOf(LX.fomc2026);
+        const txNextCopom = () => txNextOf(LX.copom2026.map(c => c[0]).concat(LX.copom2027 || [])), txNextFomc = () => txNextOf(LX.fomc2026);
         const txNextIPCA = () => { const t = LX.todayBRT(); let d = new Date(t.getFullYear(), t.getMonth(), 10); if (d < t) d = new Date(t.getFullYear(), t.getMonth() + 1, 10); return d; };
         const TX = [
             { id: 'copom-dove', icon: 'ph-scissors', tag: 'COPOM', title: 'Copom corta mais que o esperado', short: 'Copom mais brando', when: () => ['Próximo Copom', txNextCopom()],
