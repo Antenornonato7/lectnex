@@ -116,7 +116,11 @@ const viewOf = E => E.v || (BACKM.has(E.m[0]) ? 'b' : 'f');
 const thumbC = {};
 const AN = () => window.LXFIT_ANIM;
 const bkText = () => JSON.stringify({app:'lectnex-fit', v:1, unit:S.unit, rest:S.rest, prof:S.prof, plan:S.plan, custom:S.custom, sessions:S.sessions});
-const thumb = E => AN()?.has(E.id) ? AN().svg(E.id) : (thumbC[E.id] ??= fig(viewOf(E), E.m, sec2(E)));
+// ilustrações (Gemini, estilo Lectnex Fit): img/<id>.webp; sem ilustração, cai na animação desenhada
+const IMGV = '20261221a';
+const IMG = new Set(self.LXFIT_IMGS || []);
+const pic = (E, cls) => `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const thumb = E => IMG.has(E.id) ? pic(E, 'ph') : AN()?.has(E.id) ? AN().svg(E.id) : (thumbC[E.id] ??= fig(viewOf(E), E.m, sec2(E)));
 const animate = r => { try { AN()?.start(r); } catch (e) {} };
 
 /* ---------- rotina: modelos e geração ---------- */
@@ -494,7 +498,7 @@ function info(id, ctx) {
   const anim = AN()?.has(E.id);
   ui.infoCtx = ctx || null;
   sheet(`<div><h3 style="font-size:22px">${esc(E.n)}</h3><div class="row sm" style="margin-top:4px"><span class="tag">${esc(E.g)}</span><span class="eq">${IC.eq}${esc(EQN[E.e] || '')}</span></div></div>
-  ${anim ? `<div class="stage">${AN().svg(E.id, 'big')}</div>` : ''}
+  ${IMG.has(E.id) ? `<div class="stage ph">${pic(E, 'big')}</div>` : anim ? `<div class="stage">${AN().svg(E.id, 'big')}</div>` : ''}
   <div class="figs">${fig('f', E.m, Q)}${fig('b', E.m, Q)}<div class="figl"><b>Músculos</b><span><i style="background:#FF7A2F"></i>principal: ${esc(E.m.join(', '))}</span>${Q.filter(g => !E.m.includes(g)).length ? `<span><i style="background:#F6B48C"></i>ajudam: ${esc(Q.filter(g => !E.m.includes(g)).join(', '))}</span>` : ''}</div></div>
   ${cues.length ? `<div><b>Como fazer</b><ol class="cues" style="margin-top:8px">${cues.map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol></div>` : ''}
   ${ctx ? `<button class="btn" data-a="swapCtx">${IC.swap}<span>Aparelho ocupado ou sem ${esc((EQN[E.e] || 'equipamento').toLowerCase())}? Trocar</span></button>` : ''}
