@@ -1,0 +1,15 @@
+| | Bloco | Resultado |
+|---|---|---|
+| ✅ | Ibovespa | valor igual nos três blocos: 165.061 |
+| ✅ | Ibovespa | variação igual nos três blocos: 0,02% |
+| ℹ️ | Ibovespa | referência: 2026-12-18 17:00 · Yahoo Finance · barras de 5 min |
+| ✅ | Dólar | valor igual nos três blocos: R$ 5,6592 |
+| ✅ | Dólar | variação igual nos três blocos: -0,31% |
+| ℹ️ | Dólar | referência: 2026-12-18 17:00 · fechamento oficial do dólar à vista (Leitura do Dia de 19/12); no dia, Yahoo Finance · barras de 5 min |
+| ✅ | Faixa do topo · Ibovespa | igual ao da home: 165.061 · +0,02% |
+| ✅ | Faixa do topo · Dólar | igual ao da home: 5,6592 · −0,31% |
+| ✅ | Modo Pregão | IBOV igual ao da home: 165.061 · 0.02% |
+| ℹ️ | Fechamento | cartão mostra "FECHAMENTO DE SEX 18/12" (fechamento do dia ainda não publicado) |
+| ✅ | Resumo · texto da Leitura | dólar R$ 5,6592 × arquivo R$ 5.6592 |
+| ℹ️ | Resumo · bloco Resumo na tela | texto sem Ibovespa ou dólar com número |
+✅ Coerência: Ibovespa e dólar iguais em todos os blocos

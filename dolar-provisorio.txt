@@ -1,0 +1,23 @@
+ok   segunda 16h50: câmbio aberto, sem selo
+ok   segunda 17h00: câmbio fechou sem oficial → provisório
+ok   segunda 23h30 → provisório
+ok   terça 7h39, antes da Leitura → provisório
+ok   terça 7h45, Leitura trouxe o oficial → sem selo
+ok   terça 9h: pregão seguinte abriu → sem selo
+ok   sábado com a sexta sem oficial → provisório
+ok   domingo com a sexta oficial → sem selo
+ok   segunda 9h05 com a sexta sem oficial → sem selo (vale o dia novo)
+ok   Natal com a quarta 23/12 sem oficial (24 e 25 sem pregão) → provisório
+ok   domingo não é pregão → sem selo
+ok   corte do dólar às 17h (o ponto das 17h só fica se for o oficial)
+ok   home 18h (série ao vivo até 18h30): sem erro de JavaScript
+ok   home 18h mostra a barra das 16h55 (R$ 5,7000), não o Yahoo depois das 17h: "B3 · HORÁRIO DE BRASÍLIA ● Aberta futuros até 18h25 · ações até 17h55 IBOVESPA 165.500 +0,27% fech. 18h30 DÓLAR COMERCIAL R$ 5,7000 +0,72% PROVISÓRIO 16h55 SELI"
+ok   home 18h com selo provisório
+ok   home 23h (dia arquivado sem oficial): sem erro de JavaScript
+ok   home 23h: R$ 5,7000 com selo provisório
+ok   home terça 8h (oficial chegou): sem erro de JavaScript
+ok   home terça 8h: oficial R$ 5,7012 sem selo: "B3 · HORÁRIO DE BRASÍLIA ● Fechada abre hoje às 9h (em 1h00) · ações às 10h IBOVESPA 165.500 +0,30% fech. 21/12 18h00 DÓLAR COMERCIAL R$ 5,7012 +0,74% fech. 21/"
+ok   O que mexeu 18h: sem erro de JavaScript
+ok   O que mexeu 18h com selo provisório: "IBOVESPA NO DIA +0,30% contra o fechamento anterior DÓLAR NO DIA +0,72% PROVISÓRIO barra das 16h55; o oficial chega com a Leitura do Dia MANCHETES MARCADAS 0 0 de alto impacto MAIOR MOVIMENTO APÓS MAN"
+
+Tudo certo
