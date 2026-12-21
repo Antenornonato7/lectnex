@@ -192,22 +192,55 @@
         const base = d.anterior ? `<line x1="0" x2="${W}" y1="${Y(d.anterior).toFixed(1)}" y2="${Y(d.anterior).toFixed(1)}" class="lx-ed-fech-base" vector-effect="non-scaling-stroke"/>` : '';
         return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" preserveAspectRatio="none" class="lx-ed-fech-svg">${base}<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" class="lx-ed-fech-linha ${cor}" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
     }
+    // pares que a pessoa pode escolher no bloco "Agora" / "Fechamento" (lembrado no navegador)
+    // WIN e WDO não têm série gratuita de 5 min: o Ibovespa é a referência do WIN e o dólar à vista, a do WDO
+    const PARES = [
+        { id: 'ibov-dolar', rot: 'Ibovespa e dólar', a: ['IBOV', 'USDBRL'] },
+        { id: 'petr4-vale3', rot: 'PETR4 e VALE3', a: ['PETR4', 'VALE3'] },
+        { id: 'itub4-bbdc4', rot: 'ITUB4 e BBDC4', a: ['ITUB4', 'BBDC4'] },
+        { id: 'petr4-prio3', rot: 'PETR4 e PRIO3', a: ['PETR4', 'PRIO3'] }
+    ];
+    const ATV = {
+        IBOV: { nome: 'Ibovespa', txt: d => LX.num(d.preco, 0) + ' pts', sessao: 480 },
+        USDBRL: { nome: 'Dólar comercial', txt: d => 'R$ ' + LX.num(d.preco, 4), sessao: 540 }
+    };
+    const infoAtv = id => ATV[id] || { nome: id, txt: d => 'R$ ' + LX.num(d.preco, 2), sessao: 475, acao: true };
+    const PAR_KEY = 'lx-agora-par';
+    const parSalvo = () => { try { const v = localStorage.getItem(PAR_KEY); return PARES.find(p => p.id === v) || PARES[0]; } catch (e) { return PARES[0]; } };
     function fechamento(tent) {
         const el = $('ed-fech'); if (!el) return;
         // durante o pregão vira "Agora": o mesmo bloco com a série de hoje, para a manchete não deixar espaço vazio
         const aberto = LX.estadoMercado().fase === 'aberto', hoje = LX.iso(LX.todayBRT());
-        const ib = LX.mesaAtivo && LX.mesaAtivo('IBOV'), us = LX.mesaAtivo && LX.mesaAtivo('USDBRL');
         const ok = x => x && x.preco != null && Array.isArray(x.pontos) && x.pontos.length >= 6 && (!aberto || x.data === hoje);
-        if (!ok(ib) && !ok(us)) { el.hidden = true; if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), aberto ? 3e4 : 1000); return; }
-        const dia = (ok(ib) ? ib : us).data, dd = dia ? LX.parseISO(dia) : null;
-        const ultima = d => ok(d) ? d.pontos[d.pontos.length - 1][0] : '', hora = [ultima(ib), ultima(us)].filter(Boolean).sort().pop();
+        const pega = id => LX.mesaAtivo && LX.mesaAtivo(id);
+        const escolhido = parSalvo();
+        let par = escolhido, ds = par.a.map(pega);
+        // par escolhido sem dados agora (ex.: ações antes das 10h): mostra Ibovespa e dólar e avisa
+        const caiu = !ds.some(ok) && par !== PARES[0];
+        if (caiu) { par = PARES[0]; ds = par.a.map(pega); }
+        if (!ds.some(ok)) { el.hidden = true; if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), aberto ? 3e4 : 1000); return; }
+        const dia = ds.find(ok).data, dd = dia ? LX.parseISO(dia) : null;
+        const hora = ds.filter(ok).map(d => d.pontos[d.pontos.length - 1][0]).sort().pop();
         const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
-        const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
-            <strong class="lx-ed-fech-val">${txt}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
-            ${spark(d, larg, 56, aberto ? (d === us ? 540 : 480) : 0)}</div>` : '';
+        const item = (id, d) => { if (!ok(d)) return ''; const i = infoAtv(id);
+            return `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${i.nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
+            <strong class="lx-ed-fech-val">${i.txt(d)}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
+            ${spark(d, larg, 56, aberto ? i.sessao : 0)}</div>`; };
+        const temAcao = par.a.some(id => infoAtv(id).acao), us = par.a.includes('USDBRL') ? ds[par.a.indexOf('USDBRL')] : null;
+        const botoes = PARES.map(p => `<button type="button" class="lx-ed-par" data-par="${p.id}" aria-pressed="${p === escolhido}">${p.rot}</button>`).join('');
         el.innerHTML = `<h3 class="lx-ed-h3">${aberto ? `Agora · pregão de hoje${hora ? ' até ' + hora.replace(':', 'h') : ''}` : `Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}`}</h3>
-            <div class="lx-ed-fech-grade">${item('Ibovespa', ib, ok(ib) ? LX.num(ib.preco, 0) + ' pts' : '')}${item('Dólar comercial', us, ok(us) ? 'R$ ' + LX.num(us.preco, 4) : '')}</div>
-            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance${aberto ? ', atraso de ~15 min; atualiza sozinho' : ''})${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
+            <div class="lx-ed-pares" role="group" aria-label="Escolher o que aparece aqui">${botoes}</div>
+            <div class="lx-ed-fech-grade">${par.a.map((id, k) => item(id, ds[k])).join('')}</div>
+            <p class="lx-ed-meta">${caiu ? `${escolhido.rot} ainda sem barras hoje; por enquanto, Ibovespa e dólar · ` : ''}Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance${aberto ? (temAcao ? ', ações com atraso de ~30 min; atualiza sozinho' : ', atraso de ~15 min; atualiza sozinho') : ''})${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''}${par === PARES[0] ? ' · referência do WIN e do WDO' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
+        if (!el.dataset.pares) {
+            el.dataset.pares = '1';
+            el.addEventListener('click', ev => {
+                const b = ev.target.closest('[data-par]'); if (!b) return;
+                try { localStorage.setItem(PAR_KEY, b.dataset.par); } catch (e) { }
+                LX.track && LX.track('agora_par', { id: b.dataset.par });
+                fechamento();
+            });
+        }
         el.hidden = false;
     }
 
