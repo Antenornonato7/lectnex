@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:39-03:00",
+  "atualizado_em": "2026-12-21T13:41-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -167,11 +167,15 @@
     ],
     [
      "13:20",
-     166754.0
+     166704.0
     ],
     [
-     "13:24",
-     166757.0
+     "13:25",
+     166678.0
+    ],
+    [
+     "13:26",
+     166694.0
     ]
    ]
   },
@@ -400,11 +404,15 @@
     ],
     [
      "13:35",
-     5.6813
+     5.682
     ],
     [
-     "13:39",
-     5.6799
+     "13:40",
+     5.6801
+    ],
+    [
+     "13:41",
+     5.6825
     ]
    ]
   },
@@ -707,7 +715,7 @@
      "NEOE3",
      "OIBR3"
     ],
-    "ibov30": null,
+    "ibov30": 0.05,
     "dolar30": 0.08
    }
   ]
@@ -1141,7 +1149,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:39-03:00",
+ "atualizado_em": "2026-12-21T13:41-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1158,7 +1166,7 @@
    "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T13:32-03:00",
+   "publicado": "2026-12-21T13:40-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1284,17 +1292,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nova tarifa de gasodutos pode frear chegada do gás argentino de Vaca Muerta, dizem empresas",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/revisao-de-tarifas-de-gasodutos-pode-desestimular-importacoes-de-gas-de-vaca-muerta-dizem-empresas.shtml",
-   "publicado": "2026-12-21T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
