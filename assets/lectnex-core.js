@@ -1039,8 +1039,32 @@
         return `<a href="${href}" target="_blank" rel="noopener" ${ev} class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white font-mono text-xs font-bold whitespace-nowrap"><i class="ph-fill ph-discord-logo text-base"></i>ENTRAR NO DISCORD</a>`;
     }
     LX.dcBtn = dcBtn;
+    // Quem já assina (marcado neste navegador) vê uma linha discreta no lugar do pedido de cadastro.
+    // Marca: envio de um formulário da newsletter aqui ("form:<hora>") ou chegada por um link do e-mail (?utm_source=newsletter).
+    let newsOutroEmail = false; // "outro e-mail": a pessoa pediu o formulário de volta nesta visita
+    let leituraUlt = null;      // edição mais recente da Leitura (data/leitura.json)
+    function assinante() {
+        if (newsOutroEmail) return null;
+        const v = lsGet(CV.inscrito); if (!v) return null;
+        const t = /^form:(\d+)$/.exec(v);
+        return t && Date.now() - +t[1] < 2 * 864e5 ? 'confirmar' : 'sim'; // nos 2 primeiros dias, lembra de confirmar pelo e-mail
+    }
+    function linhaAssinante(kind, estado) {
+        const l = leituraUlt, hoje = l && l.data === LX.iso(LX.todayBRT());
+        const href = l && /^\d{4}-\d{2}-\d{2}$/.test(l.data) ? `leitura/${l.data}.html` : 'leitura/';
+        const rot = !l || hoje ? 'ler a de hoje' : `ler a de ${l.data.slice(8, 10)}/${l.data.slice(5, 7)}`;
+        const txt = estado === 'confirmar' ? 'Inscrição enviada: confirme pelo link no seu e-mail ✓' : 'Você já recebe a Leitura do Dia ✓';
+        const rodape = kind === 'compacto';
+        const cx = rodape ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300';
+        const borda = rodape ? '' : 'px-4 py-2.5 border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/[0.02]';
+        return `<div class="lx-news-ok flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-mono text-[11px] ${borda}">
+            <span class="${cx}"><i class="ph-fill ph-envelope-simple-open text-lect-teal"></i> ${txt} · <a href="${href}" data-lx-leitura-hoje class="font-bold text-lect-teal hover:underline" onclick="window.LX&&LX.track&&LX.track('assinante_leitura',{local:'${kind}'})">${rot} →</a></span>
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-1">${tgBtn('link')}${dcBtn('link')}<button type="button" data-lx-push class="hidden items-center gap-1.5 text-lect-orange hover:underline font-bold"><i class="ph-bold ph-bell-ringing"></i>Alertas no celular</button><button type="button" data-lx-news-outro class="text-slate-500 hover:underline">outro e-mail</button></span></div>`;
+    }
     function newsForms() {
         const user = LX.config.newsletter;
+        try { if (/[?&]utm_source=newsletter(&|$)/.test(location.search) && !/^form:/.test(lsGet(CV.inscrito) || '')) lsSet(CV.inscrito, 'email'); } catch (_) { }
+        const estado = user ? assinante() : null;
         // prova social: só a partir de 25 inscritos
         const social = newsCount >= 25 ? `Junte-se a ${newsCount.toLocaleString('pt-BR')} traders que recebem a Leitura do Dia.` : '';
         // um convite por página: se a página já tem o quadro grande (chamada ou completo), o campo do rodapé some
@@ -1048,6 +1072,7 @@
         document.querySelectorAll('[data-lx-news]').forEach(el => {
             if (!user) { el.classList.add('hidden'); return; }
             if (el.dataset.lxNews === 'compacto' && temQuadro) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+            if (estado) { el.classList.remove('hidden'); el.innerHTML = linhaAssinante(el.dataset.lxNews, estado); return; }
             const kind = el.dataset.lxNews, full = kind === 'completo', action = 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(user);
             const form = `<form action="${action}" method="post" target="_blank" class="flex flex-col sm:flex-row gap-2 ${full ? 'mt-4' : ''}">
                 <input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="site">
@@ -1068,6 +1093,11 @@
                     <div class="relative lg:col-span-5">${form}<p class="text-[10px] text-slate-400 mt-2 font-mono">${social ? `<strong class="text-lect-orange">${social}</strong> · ` : ''}Conteúdo educacional · você confirma a inscrição pelo e-mail.</p>${LX.config.telegram ? `<div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">${tgBtn('escuro')}${dcBtn('escuro')}<button type="button" data-lx-push class="hidden items-center justify-center gap-2 px-4 py-2 border border-lect-orange text-lect-orange hover:bg-lect-orange/10 font-mono text-xs font-bold"><i class="ph-bold ph-bell-ringing"></i>ALERTAS NO CELULAR</button><span class="text-[11px] text-slate-400">Prefere celular? A Leitura e os alertas chegam no Telegram e no Discord, onde também tem a comunidade.</span></div>` : ''}</div></div>`
                 : `<div class="font-mono text-[11px]"><span class="block text-slate-300 font-bold mb-1.5"><i class="ph-bold ph-envelope-simple text-lect-orange"></i> Leitura do Dia por e-mail, todo dia às 7h40</span>${form}${LX.config.telegram ? `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">${tgBtn('link')}${dcBtn('link')}</div>` : ''}</div>`;
         });
+        document.querySelectorAll('[data-lx-news-outro]').forEach(b => b.onclick = () => { newsOutroEmail = true; newsForms(); const i = document.querySelector('[data-lx-news] input[type=email]'); if (i) i.focus(); });
+        if (estado && !leituraUlt && !newsForms.buscou) {
+            newsForms.buscou = true;
+            LX.dados('leitura').then(j => { if (j && j.data) { leituraUlt = j; if (assinante()) newsForms(); } }).catch(() => { });
+        }
         pushButtons();
     }
 
@@ -1111,7 +1141,7 @@
         el.querySelector('.lx-conv-x').onclick = () => { fechar(true); LX.track('convite_fechou', { motivo }); };
         const f = el.querySelector('form');
         f.addEventListener('submit', ev => {
-            ev.preventDefault(); lsSet(CV.inscrito, '1'); LX.track('sign_up', { method: 'convite', motivo });
+            ev.preventDefault(); lsSet(CV.inscrito, 'form:' + Date.now()); LX.track('sign_up', { method: 'convite', motivo });
             fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), mode: 'no-cors' })
                 .then(() => { f.classList.add('hidden'); el.querySelector('.lx-conv-ok').classList.remove('hidden'); setTimeout(() => fechar(false), 6000); })
                 .catch(() => f.submit());
@@ -1119,7 +1149,12 @@
         LX.track('convite_mostrou', { motivo });
     };
     function convites() {
-        document.addEventListener('submit', ev => { if (ev.target.matches && ev.target.matches('form[action*="buttondown"]')) lsSet(CV.inscrito, '1'); }, true);
+        document.addEventListener('submit', ev => {
+            if (!(ev.target.matches && ev.target.matches('form[action*="buttondown"]'))) return;
+            lsSet(CV.inscrito, 'form:' + Date.now()); newsOutroEmail = false;
+            // o formulário abre o Buttondown em outra aba; depois disso, os quadros desta página viram a linha de confirmação
+            if (!ev.target.closest('#lx-convite')) setTimeout(newsForms, 1200);
+        }, true);
         // calculadoras: 3 mudanças de valor
         let mexidas = 0;
         document.addEventListener('change', ev => { const t = ev.target; if (t.closest && t.closest('#risco, #ir-bruto, [id^="ir-"], [id^="vp-"]') && ++mexidas === 3) setTimeout(() => LX.convite('risco'), 1500); }, true);
