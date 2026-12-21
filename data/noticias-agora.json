@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T17:38-03:00",
+  "atualizado_em": "2026-12-21T18:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167330.0
+     167410.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.6583
+     5.6514
     ],
     [
-     "17:38",
-     5.6586
+     "17:40",
+     5.6526
+    ],
+    [
+     "17:45",
+     5.6527
+    ],
+    [
+     "17:50",
+     5.6506
+    ],
+    [
+     "17:55",
+     5.6521
+    ],
+    [
+     "18:00",
+     5.6481
+    ],
+    [
+     "18:05",
+     5.6481
+    ],
+    [
+     "18:08",
+     5.6496
     ]
    ]
   },
@@ -1210,7 +1234,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": -0.07,
+    "ibov30": -0.02,
     "dolar30": 0.0
    },
    {
@@ -1238,7 +1262,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.05
+    "dolar30": -0.07
    },
    {
     "hora": "17:26",
@@ -1251,7 +1275,20 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
+   },
+   {
+    "hora": "17:42",
+    "titulo": "Dólar à vista termina perto da estabilidade, apesar de relatos de fluxo de saída",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM2lFQlpaci16NnlwYk9YTGxMdnVHOWx0UGRTOHFlZjB2RVdnVUVYYXY1cHpTa1ltQnAtSHVKeGFyWmhjZHk2R25DdXJXS1hwUFJnUXdtN2dhanpUZmFnVjM3QXBVZnRNU2xEZU5lZUhMcFJMckg2Xzg0OWw1N2ppQ1gzc1B3TS1yQ1NFVkJLV2FlWXVmN1F5TE55MllHQUVXb0VTbV9ySVhpNVplYjZYWnN5Wk15bWtaeXBQQkltT0xGd29vd1l1YlZyaHY2eDMta1Zr0gHiAUFVX3lxTFA5eDFIOVdQalVKQU10d3hxNmk2V295LU9rYW1qUFVsVU5yakpOZFJYYkJlTlFzaGIwN1FQLTZrQm5rWmxMNUIwWmtZOTh6SjkxVkpOVXZVdjQ5aG9sT1N2Q0VqR2h3ai1JdUNwRWxSUkxfdmxucVZiallxWDBYVFhScDNGQXU2emFJMjJTYmdJS3JCejlmV1pNQlNSZFJOaXg4RC0xU19OSngtdFFkR3BQQ3I1YWs2VjNZdjYwVEt6dk5jbXR1SWpWUGY3ZW1aazZtVkY3aU5nNEZwVTd4QS1zMWc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.05
    }
   ]
  },
@@ -1808,6 +1845,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista termina perto da estabilidade, apesar de relatos de fluxo de saída",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM2lFQlpaci16NnlwYk9YTGxMdnVHOWx0UGRTOHFlZjB2RVdnVUVYYXY1cHpTa1ltQnAtSHVKeGFyWmhjZHk2R25DdXJXS1hwUFJnUXdtN2dhanpUZmFnVjM3QXBVZnRNU2xEZU5lZUhMcFJMckg2Xzg0OWw1N2ppQ1gzc1B3TS1yQ1NFVkJLV2FlWXVmN1F5TE55MllHQUVXb0VTbV9ySVhpNVplYjZYWnN5Wk15bWtaeXBQQkltT0xGd29vd1l1YlZyaHY2eDMta1Zr0gHiAUFVX3lxTFA5eDFIOVdQalVKQU10d3hxNmk2V295LU9rYW1qUFVsVU5yakpOZFJYYkJlTlFzaGIwN1FQLTZrQm5rWmxMNUIwWmtZOTh6SjkxVkpOVXZVdjQ5aG9sT1N2Q0VqR2h3ai1JdUNwRWxSUkxfdmxucVZiallxWDBYVFhScDNGQXU2emFJMjJTYmdJS3JCejlmV1pNQlNSZFJOaXg4RC0xU19OSngtdFFkR3BQQ3I1YWs2VjNZdjYwVEt6dk5jbXR1SWpWUGY3ZW1aazZtVkY3aU5nNEZwVTd4QS1zMWc?oc=5",
+   "publicado": "2026-12-21T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1837,7 +1885,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T17:38-03:00",
+ "atualizado_em": "2026-12-21T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1851,6 +1899,28 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T18:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar à vista termina perto da estabilidade, apesar de relatos de fluxo de saída",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM2lFQlpaci16NnlwYk9YTGxMdnVHOWx0UGRTOHFlZjB2RVdnVUVYYXY1cHpTa1ltQnAtSHVKeGFyWmhjZHk2R25DdXJXS1hwUFJnUXdtN2dhanpUZmFnVjM3QXBVZnRNU2xEZU5lZUhMcFJMckg2Xzg0OWw1N2ppQ1gzc1B3TS1yQ1NFVkJLV2FlWXVmN1F5TE55MllHQUVXb0VTbV9ySVhpNVplYjZYWnN5Wk15bWtaeXBQQkltT0xGd29vd1l1YlZyaHY2eDMta1Zr0gHiAUFVX3lxTFA5eDFIOVdQalVKQU10d3hxNmk2V295LU9rYW1qUFVsVU5yakpOZFJYYkJlTlFzaGIwN1FQLTZrQm5rWmxMNUIwWmtZOTh6SjkxVkpOVXZVdjQ5aG9sT1N2Q0VqR2h3ai1JdUNwRWxSUkxfdmxucVZiallxWDBYVFhScDNGQXU2emFJMjJTYmdJS3JCejlmV1pNQlNSZFJOaXg4RC0xU19OSngtdFFkR3BQQ3I1YWs2VjNZdjYwVEt6dk5jbXR1SWpWUGY3ZW1aazZtVkY3aU5nNEZwVTd4QS1zMWc?oc=5",
+   "publicado": "2026-12-21T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Taxas longas dos DIs caem de olho em pesquisa Focus",
    "fonte": "InfoMoney",
@@ -1900,40 +1970,6 @@
    ]
   },
   {
-   "titulo": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T16:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Wall Street sobe pela quarta sessão consecutiva com ganhos de megacaps",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQWxab0lVZ0pucGFicnRxQ2ZSeE9UZ3JDU2Y4TTNLaHpZQ3psUmRhWEdkbTlNdEZIeEVsc2V3dVh5TnM0dzlVbUs3d0ZsUDkxdWlaWkVYSFp0cExITUc1eWF2N2dZSTd4aG9jZGUtbUNGSk1xT0xYWFkyQXctc3lGRUltRXc4bmFKanN0NG9qNlE5YnZUdDgxYXFR?oc=5",
-   "publicado": "2026-12-21T16:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
-   "publicado": "2026-12-21T16:01-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Glüher assume presidência do Conselho do Bradesco e vê cenário difícil para bancos em 2027",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/gluher-assume-presidencia-do-conselho-do-bradesco-e-ve-cenario-dificil-para-bancos-em-2027/",
@@ -1944,20 +1980,6 @@
    ],
    "tickers": [
     "BBDC4"
-   ]
-  },
-  {
-   "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/prio-petrochina-totalenergies-e-exxonmobil-vencem-cargas-de-petroleo-da-uniao-em-leilao-da-ppsa.shtml",
-   "publicado": "2026-12-21T15:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PRIO3"
    ]
   }
  ]
