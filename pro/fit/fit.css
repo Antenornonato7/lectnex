@@ -167,3 +167,14 @@ input[type=file]{padding:10px;min-height:44px}
 .th img.ph{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:50% 55%;-webkit-user-drag:none}
 .stage.ph{background:#F3EEE4;padding:0;overflow:hidden}
 .stage.ph img.big{display:block;width:min(100%,360px);height:auto;aspect-ratio:1;object-fit:cover}
+
+/* treinador: sequência */
+.tip.coach{border-left:4px solid var(--teal)}
+.seq{display:grid;gap:8px;margin-top:10px}
+.sq{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(14,28,58,.04)}
+.sq.on{background:rgba(20,179,166,.14)}
+.sq .sl{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font:400 18px/1 Anton,sans-serif}
+.sq.on .sl{background:var(--teal);color:var(--navy)}
+.sq small{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sq b{font-size:16px}
+.rules{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.4}

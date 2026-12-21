@@ -148,9 +148,9 @@ const SL = {
 };
 const COMP = new Set(['peito-c','peito-inc','costas-v','costas-h','ombro-c','quad-c','quad-u','post-c']);
 const TPL = {
-  FA: {n:'Corpo inteiro', sl:['quad-c','peito-c','costas-h','post-c','ombro-c','biceps','triceps','abd']},
-  FB: {n:'Corpo inteiro', sl:['post-c','costas-v','peito-inc','quad-u','ombro-l','triceps','biceps','pant']},
-  FC: {n:'Corpo inteiro', sl:['quad-c','costas-v','peito-c','gluteo','ombro-p','biceps','abd','triceps']},
+  FA: {n:'Corpo inteiro · pernas e peito', sl:['quad-c','peito-c','costas-h','post-c','ombro-c','biceps','triceps','abd']},
+  FB: {n:'Corpo inteiro · posterior e costas', sl:['post-c','costas-v','peito-inc','quad-u','ombro-l','triceps','biceps','pant']},
+  FC: {n:'Corpo inteiro · glúteos e ombros', sl:['quad-c','costas-v','peito-c','gluteo','ombro-p','biceps','abd','triceps']},
   PU: {n:'Peito, ombros e tríceps', sl:['peito-c','ombro-c','peito-inc','ombro-l','peito-i','triceps','triceps','abd']},
   PL: {n:'Costas e bíceps', sl:['costas-v','costas-h','costas-h','ombro-p','biceps','biceps','costas-i','abd']},
   LG: {n:'Pernas e abdômen', sl:['quad-c','post-c','quad-u','post-i','gluteo','pant','abd','quad-i']},
@@ -296,17 +296,81 @@ const LVN = {ini:'Iniciante', int:'Intermediário', avc:'Avançado'};
 const LOCN = {completa:'Academia completa', pequena:'Academia pequena', casa:'Em casa', corpo:'Peso do corpo'};
 const profLine = p => `${GOALN[p.goal]} · ${LVN[p.level]} · ${p.days}x por semana · ${p.min} min`;
 
-/* ---------- treino do dia ---------- */
+/* ---------- treinador: sequência, volta após pausa, semana leve e variação ----------
+   Regras (baseadas em referências de treino de força; ver a seção "Como seu treino se ajusta" em Ajustes):
+   1. A rotina segue em SEQUÊNCIA, não pelo dia da semana: o treino de hoje é sempre o próximo pendente.
+   2. Volta após pausa: 5 dias ou mais sem treinar, o primeiro treino é um corpo inteiro, com uma série a menos e carga
+      sugerida 10% menor (14 dias ou mais: 20%, e os 2 treinos seguintes ainda 10% menor). A sequência não anda.
+   3. Semana leve (deload reativo): dois treinos seguidos marcados como "pesado" fazem o app oferecer um ciclo com ~40%
+      menos séries e a mesma carga.
+   4. Variação sem repetir: os exercícios principais ficam (para dar para progredir carga); os auxiliares trocam
+      sozinhos a cada ~4 semanas, ao fechar um ciclo da rotina. Exercícios que você escolheu à mão não mudam. */
+const DAY = 864e5;
+const BACK = 5, BACK2 = 14;
+const gapDays = () => { const L = hist()[0]; return L ? Math.round((dstart(Date.now()) - dstart(L.date)) / DAY) : null; };
+const planDay = di => di < 0 ? S.plan.back : S.plan.days[di];
+const pctW = (w, pct) => { if (!w || !pct) return w; const st = S.unit === 'kg' ? 1 : 2.5 / 2.20462; return Math.max(st, Math.round(w * (1 - pct / 100) / st) * st); };
+function backDay(gap) {
+  const P = S.plan, key = dstart(Date.now());
+  if (P.back && P.back.key === key) return P.back;
+  const p = S.prof || {goal:'musculo', level:'ini', local:'completa', lim:[], focus:[], min:60};
+  const N = {30:4, 45:5, 60:6, 75:7, 90:8}[p.min] || 6;
+  const avoid = new Set((P.days[P.next] || {ex:[]}).ex.map(x => x.e));
+  const used = new Set(), ex = [];
+  for (const sl of TPL.FA.sl.slice(0, N)) {
+    const c = cands(sl, p).filter(x => !used.has(x.id));
+    if (!c.length) continue;
+    const x = c.find(y => !avoid.has(y.id)) || c[0];
+    used.add(x.id);
+    const sc = scheme(sl, x, p);
+    ex.push({e:x.id, slot:sl, ...sc, s:Math.max(2, sc.s - 1)});
+  }
+  P.back = {id:uid(), l:'V', name:'Volta · Corpo inteiro', key, gap, pct:gap >= BACK2 ? 20 : 10, ex};
+  save();
+  return P.back;
+}
+const heavyStreak = () => { const R = hist().filter(s => s.rate).slice(0, 2); return R.length === 2 && R.every(s => s.rate === 'pesado'); };
 function todayInfo() {
   const P = S.plan; if (!P || !P.days.length) return null;
   const doneToday = hist().find(s => dstart(s.date) === dstart(Date.now()));
+  const gap = gapDays();
+  if (ui.pick == null && !doneToday && gap != null && gap >= BACK) { const d = backDay(gap); return {P, di:-1, d, doneToday, gap, back:d}; }
   const di = Math.min(ui.pick ?? P.next ?? 0, P.days.length - 1);
-  return {P, di, d:P.days[di], doneToday};
+  const dl = ui.pick == null && P.deload?.n > 0;
+  const ramp = P.ramp?.n > 0 ? P.ramp.pct : 0;
+  return {P, di, d:P.days[di], doneToday, gap, dl, ramp};
 }
-function xrow(x, k, where) {
-  const E = exOf(x.e), sg = sugg(x.e, x.r);
+function rotateAux() {
+  const P = S.plan, p = S.prof; if (!P || !p) return false;
+  let ch = 0;
+  for (const d of P.days) {
+    const inDay = new Set(d.ex.map(x => x.e));
+    for (const x of d.ex) {
+      if (!x.slot || COMP.has(x.slot) || x.man || x.slot === 'cardio') continue;
+      const c = cands(x.slot, p); if (c.length < 2) continue;
+      const i = c.findIndex(y => y.id === x.e);
+      for (let k = 1; k < c.length; k++) { const y = c[(i + k + c.length) % c.length]; if (!inDay.has(y.id)) { inDay.delete(x.e); inDay.add(y.id); x.e = y.id; ch++; break; } }
+    }
+  }
+  P.phase = (P.phase || 0) + 1; P.gen = Date.now(); P.rotAt = Date.now();
+  return ch > 0;
+}
+function seqCard(T) {
+  const P = T.P, n = P.days.length, L = hist()[0];
+  const q = [];
+  if (T.back) q.push({t:'Hoje', d:T.back});
+  const start = T.back ? (P.next || 0) : T.di;
+  for (let k = 0; q.length < Math.min(3, n + (T.back ? 1 : 0)); k++) q.push({t:q.length ? (q.length === 1 ? 'Depois' : 'Em seguida') : (T.doneToday && ui.pick == null ? 'Próximo' : 'Hoje'), d:P.days[(start + k) % n]});
+  return `<section class="card"><div class="row sp"><h3>Sua sequência</h3><span class="mut sm">segue a ordem, não o dia da semana</span></div>
+  <div class="seq">${q.map((x, i) => `<div class="sq ${i === 0 ? 'on' : ''}"><span class="sl">${esc(x.d.l)}</span><span><small>${x.t}</small><b>${esc(x.d.name)}</b></span></div>`).join('')}</div>
+  ${L ? `<p class="sm mut" style="margin-top:8px">Último feito: ${esc(L.l ? 'Treino ' + L.l + ' · ' : '')}${esc(L.name)}, ${ago(L.date)}.</p>` : ''}</section>`;
+}
+const dlS = s => Math.max(1, Math.round(s * 0.6));
+function xrow(x, k, where, T) {
+  const E = exOf(x.e), lite = T && (T.back || T.dl || T.ramp), sg = lite ? null : sugg(x.e, x.r);
+  const ns = T?.dl ? dlS(x.s) : x.s;
   return `<div class="xr"><button class="th" data-a="info" data-id="${esc(E.id)}" data-w="${where}" data-k="${k}" aria-label="Como fazer ${esc(E.n)}">${thumb(E)}<i>i</i></button>
-  <div><b>${esc(E.n)}</b><span class="mut">${x.s} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${sg ? `<div class="sm" style="color:var(--tealD);font-weight:600">Suba para ${fw(sg)} ${S.unit}</div>` : ''}</div>
+  <div><b>${esc(E.n)}</b><span class="mut">${ns} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${sg ? `<div class="sm" style="color:var(--tealD);font-weight:600">Suba para ${fw(sg)} ${S.unit}</div>` : ''}</div>
   <button class="sw" data-a="swap" data-w="${where}" data-k="${k}" aria-label="Trocar exercício">${IC.swap}</button></div>`;
 }
 function vHome() {
@@ -314,25 +378,34 @@ function vHome() {
   if (!T) return `<div class="band"><div class="in"><div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div></div><h2 class="h1">Monte sua rotina</h2><button class="pri" data-a="quiz">Começar questionário</button></div></div>`;
   const {P, di, d, doneToday} = T;
   const H = hist(), wk = monday(Date.now());
-  const label = doneToday && ui.pick == null ? 'Treino de hoje feito · próximo' : (ui.pick != null ? 'Treino escolhido' : 'Treino de hoje');
+  const label = T.back ? 'Treino de volta' : doneToday && ui.pick == null ? 'Treino de hoje feito · próximo' : (ui.pick != null ? 'Treino escolhido' : 'Treino de hoje');
   const nS = d.ex.reduce((a, x) => a + x.s, 0);
   const onDays = new Set(H.filter(s => s.date >= wk).map(s => (new Date(s.date).getDay() + 6) % 7));
   const tdy = (new Date().getDay() + 6) % 7;
   const cntW = H.filter(s => s.date >= wk).length;
   const L = H[0];
-  const phaseDue = Date.now() - (P.gen || 0) > 28 * 864e5;
+  const rotNew = P.rotAt && Date.now() - P.rotAt < 2 * DAY;
+  const coach = T.back ? `<div class="tip coach"><b>${T.gap} dias sem treinar.</b> Hoje é um corpo inteiro para voltar com calma: uma série a menos e carga uns ${T.back.pct}% menor que a última vez. Depois a sequência continua no Treino ${esc(P.days[P.next || 0].l)}.</div>`
+    : T.dl ? `<div class="tip coach"><b>Semana leve.</b> Menos séries e a mesma carga, para o corpo se recuperar. Faltam ${P.deload.n} ${P.deload.n === 1 ? 'treino' : 'treinos'}.</div>`
+    : T.ramp && ui.pick == null ? `<div class="tip coach"><b>Ainda voltando da pausa.</b> Use carga uns ${T.ramp}% menor que antes da pausa.</div>`
+    : !doneToday && ui.pick == null && T.gap >= 2 ? `<div class="tip coach">Faz ${T.gap} dias desde o último treino. Hoje segue o Treino ${esc(d.l)}, de onde você parou.</div>`
+    : rotNew ? `<div class="tip coach"><b>Nova fase.</b> Os exercícios auxiliares mudaram para não repetir; os principais continuam para você progredir a carga.</div>` : '';
+  const dlOffer = !T.back && !(P.deload?.n > 0) && heavyStreak() && !(P.deload?.at > Date.now() - 21 * DAY)
+    ? `<section class="card"><h3>Seus dois últimos treinos foram pesados</h3><p class="mut sm" style="margin:4px 0 10px">Uma semana leve ajuda a recuperar: cerca de 40% menos séries, mesma carga, durante um ciclo da rotina.</p><button class="btn t" data-a="deload">Fazer semana leve</button></section>` : '';
   return `<div class="band"><div class="in">
    <div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div><span class="meta sm">${esc(dayStr(Date.now()))}</span></div>
    <div class="eb">${label} · Treino ${esc(d.l)}</div>
    <h2 class="h1">${esc(d.name)}</h2>
    <div class="meta">${d.ex.length} exercícios · ${nS} séries · cerca de ${est(d)} min</div>
-   ${P.days.length > 1 ? `<div class="chips" style="margin-top:14px">${P.days.map((x, k) => `<button class="chip" aria-pressed="${k === di}" data-a="pickDay" data-k="${k}">${esc(x.l)} · ${esc(x.name.split(',')[0])}</button>`).join('')}</div>` : ''}
+   ${P.days.length > 1 || T.back ? `<div class="chips" style="margin-top:14px">${T.back ? `<button class="chip" aria-pressed="true" data-a="pickDay" data-k="-1">V · Volta</button>` : ''}${P.days.map((x, k) => `<button class="chip" aria-pressed="${k === di}" data-a="pickDay" data-k="${k}">${esc(x.l)} · ${esc((x.name.includes('·') ? x.name.split('·').pop() : x.name.split(',')[0]).trim())}</button>`).join('')}</div>` : ''}
   </div></div>
   <div class="pad">
    ${doneToday && ui.pick == null ? `<div class="tip">Você já treinou hoje (${esc(doneToday.name)}). Este é o próximo da sua rotina.</div>` : ''}
-   ${d.ex.map((x, k) => xrow(x, k, 'plan')).join('') || '<p class="mut">Nenhum exercício neste dia. Adicione na aba Rotina.</p>'}
+   ${coach}
+   ${d.ex.map((x, k) => xrow(x, k, 'plan', T)).join('') || '<p class="mut">Nenhum exercício neste dia. Adicione na aba Rotina.</p>'}
    <p class="sm mut">Montado para você: ${esc(profLine(S.prof))}. Toque na figura para ver como fazer e na seta para trocar o exercício.</p>
-   ${phaseDue ? `<section class="card"><h3>Hora de variar os exercícios</h3><p class="mut sm" style="margin:4px 0 10px">Sua rotina tem mais de 4 semanas. Posso trocar as variações mantendo a mesma divisão.</p><button class="btn t" data-a="newPhase">Gerar nova fase</button></section>` : ''}
+   ${dlOffer}
+   ${seqCard(T)}
    <section class="card"><div class="row sp"><h3>Esta semana</h3><span class="mut">${cntW} ${cntW === 1 ? 'treino' : 'treinos'}</span></div>
     <div class="wkd">${['S','T','Q','Q','S','S','D'].map((t, k) => `<span>${hexDay(t, onDays.has(k) ? 'on' : k === tdy ? 'today' : '')}</span>`).join('')}</div></section>
    ${L ? `<section class="card"><button class="hrow" style="padding:0;min-height:0" data-a="seeHist" data-id="${esc(L.id)}"><span><small>Último treino · ${ago(L.date)}</small><b style="font-size:17px">${esc(L.name)}</b><small>${dur(L.end - L.date)} · ${nsets(L)} séries · ${fvol(vol(L))}</small></span><span class="mut" aria-hidden="true">›</span></button></section>` : ''}
@@ -355,10 +428,11 @@ function exCard(x, i) {
   const L = lastSes(x.e), prev = L ? L.x.sets : null;
   const head = `<div class="exh"><button class="th s" data-a="info" data-id="${esc(E.id)}" data-w="cur" data-k="${i}" aria-label="Como fazer">${thumb(E)}</button><div><b>${esc(E.n)}</b><span class="sm mut">${esc(E.g)} · meta ${x.s} × ${esc(x.r)}${isT ? ' s' : ''} · descanso <button class="link" data-a="restCycle" data-i="${i}">${hms(x.rest)}</button></span></div></div>`;
   if (all && ui.exp !== i) return `<section class="card"><div class="dn"><div style="flex:1"><b>${esc(E.n)}</b><div class="sm mut">${nd} de ${x.sets.length} séries · ${x.sets.map(t => (t.w ? fw(t.w) + ' × ' : '') + t.r).join(', ')}</div></div><button class="link" data-a="expand" data-i="${i}">Editar</button><span class="okc">${IC.chk}</span></div></section>`;
-  const sg = sugg(x.e, x.r);
+  const adj = S.cur?.adj || 0;
+  const sg = adj || S.cur?.dl ? null : sugg(x.e, x.r);
   const rows = x.sets.map((t, j) => {
     const p = prev?.[j];
-    const pw = j > 0 && x.sets[j - 1].w != null ? x.sets[j - 1].w : (sg ?? p?.w ?? null);
+    const pw = j > 0 && x.sets[j - 1].w != null ? x.sets[j - 1].w : (sg ?? pctW(p?.w ?? null, adj));
     const pr = j > 0 && x.sets[j - 1].r != null ? x.sets[j - 1].r : (p?.r ?? (topR(x.r) || ''));
     return `<div class="set ${t.done ? 'done' : ''}"><span class="n">${j + 1}</span><span class="pv">${p ? (p.w ? fw(p.w) + '×' : '') + p.r : '–'}</span>
     <input id="w-${i}-${j}" inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${t.w != null ? fw(t.w) : ''}" placeholder="${pw ? fw(pw) : (isT ? '–' : '')}" aria-label="Carga da série ${j + 1}">
@@ -366,7 +440,7 @@ function exCard(x, i) {
     <button class="ck" data-a="done" data-i="${i}" data-j="${j}" aria-label="Concluir série ${j + 1}">${IC.chk}</button></div>`;
   }).join('');
   return `<section class="card ${nd < x.sets.length ? 'wk' : ''}">${head}
-  ${sg ? `<div class="tip">Você bateu a meta na última vez. Tente ${fw(sg)} ${S.unit}.</div>` : ''}
+  ${sg ? `<div class="tip">Você bateu a meta na última vez. Tente ${fw(sg)} ${S.unit}.</div>` : adj && prev?.some(t => t.w) ? `<div class="tip">Volta da pausa: a carga sugerida já está ${adj}% menor que a última vez.</div>` : ''}
   <div class="set hd"><span class="n">Série</span><span>Anterior</span><span style="text-align:center">${S.unit}</span><span style="text-align:center">${isT ? 'Seg' : 'Reps'}</span><span></span></div>${rows}
   <div class="row" style="margin-top:8px"><button class="btn" data-a="addSet" data-i="${i}">+ Série</button><button class="btn" data-a="rmSet" data-i="${i}">− Série</button><span style="flex:1"></span>
   <button class="sw" data-a="swap" data-w="cur" data-k="${i}" aria-label="Trocar exercício">${IC.swap}</button><button class="sw" data-a="mvEx" data-i="${i}" aria-label="Subir exercício">${IC.up}</button><button class="sw danger" data-a="rmEx" data-i="${i}" aria-label="Remover exercício">${IC.x}</button></div></section>`;
@@ -461,6 +535,13 @@ function drawChart() {
 const syncText = () => 'Seus treinos ficam salvos neste aparelho, e o app funciona sem internet. Para não perder nada se trocar de celular, baixe um backup de vez em quando.';
 function vSet() {
   return `<div class="band"><div class="in"><h2 class="h1">Ajustes</h2></div></div><div class="pad">
+  <section class="card"><h3>Como seu treino se ajusta</h3><ul class="rules">
+   <li><b>Sequência:</b> a rotina segue a ordem A, B, C… Se você faltar um dia, o próximo treino é o que ficou pendente, não o do dia da semana.</li>
+   <li><b>Volta após pausa:</b> com 5 dias ou mais sem treinar, o primeiro treino é um corpo inteiro com uma série a menos e carga uns 10% menor (20% depois de 2 semanas).</li>
+   <li><b>Progressão:</b> quando você faz o topo das repetições em todas as séries, o app sugere subir a carga no próximo treino.</li>
+   <li><b>Semana leve:</b> depois de dois treinos seguidos marcados como pesados, o app oferece um ciclo com menos séries e a mesma carga.</li>
+   <li><b>Sem repetir:</b> a cada 4 semanas, os exercícios auxiliares trocam sozinhos; os principais ficam para você medir a evolução.</li>
+  </ul></section>
   <section class="card"><h3>Seu perfil</h3><p class="mut" style="margin:4px 0 10px">${S.prof ? esc(profLine(S.prof)) + ' · ' + esc(LOCN[S.prof.local]) : 'Ainda sem perfil.'}</p><button class="btn" data-a="quiz">Refazer questionário</button></section>
   <section class="card"><h3>Unidade de peso</h3><div class="seg">${['kg', 'lb'].map(u => `<button aria-pressed="${S.unit === u}" data-a="unit" data-u="${u}">${u}</button>`).join('')}</div></section>
   <section class="card"><h3>Descanso</h3><label class="lbl" for="rdef">Descanso para exercícios que você adicionar (segundos)</label><input id="rdef" inputmode="numeric" data-f="rdef" value="${S.rest}">
@@ -508,7 +589,7 @@ function info(id, ctx) {
   <button class="btn" data-a="close">Fechar</button>`);
 }
 function swapSheet(where, k, m) {
-  const x = where === 'cur' ? S.cur.ex[k] : where === 'plan' ? S.plan.days[todayInfo().di].ex[k] : S.plan.days[k].ex[m];
+  const x = where === 'cur' ? S.cur.ex[k] : where === 'plan' ? planDay(todayInfo().di).ex[k] : S.plan.days[k].ex[m];
   ui.sw = {where, k, m};
   const E = exOf(x.e), slot = x.slot || slotOf(x.e);
   const p = S.prof || {local:'completa', lim:[]};
@@ -574,8 +655,10 @@ async function wake() { try { if (S.cur && document.visibilityState === 'visible
 /* ---------- ações ---------- */
 function startWorkout(di) {
   const T = todayInfo(); if (!T) return;
-  const d = di == null ? T.d : T.P.days[di];
-  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', ex:d.ex.map(x => ({e:x.e, s:x.s, r:x.r, rest:x.rest, slot:x.slot, sets:Array.from({length:x.s}, () => ({w:null, r:null, done:false}))}))};
+  const d = di == null ? T.d : planDay(di);
+  const back = d === T.P.back, dl = !back && T.dl && d === T.d;
+  const adj = back ? d.pct : T.ramp || 0;
+  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', back:back ? d.gap : 0, adj, dl, ex:d.ex.map(x => { const n = dl ? dlS(x.s) : x.s; return {e:x.e, s:n, r:x.r, rest:x.rest, slot:x.slot, sets:Array.from({length:n}, () => ({w:null, r:null, done:false}))}; })};
   ui.pick = null; ui.exp = null; save(); wake(); go('treino');
 }
 function finish(force) {
@@ -593,7 +676,16 @@ function finish(force) {
     if (bw > p.w) news.push(`${E.n}: maior carga, ${fw(bw)} ${S.unit}`); else if (be > p.e + .01) news.push(`${E.n}: melhor série, ${fw(bs.w)} ${S.unit} × ${bs.r}`);
   }
   S.sessions.push(s); S.cur = null; rest = null; tickRest();
-  if (S.plan && c.di >= 0) S.plan.next = (c.di + 1) % S.plan.days.length;
+  const P = S.plan;
+  if (P) {
+    if (c.back) { P.back = null; if (c.back >= BACK2) P.ramp = {n:2, pct:10}; }
+    else if (c.adj && P.ramp?.n > 0) P.ramp.n--;
+    if (c.dl && P.deload?.n > 0) P.deload.n--;
+    if (c.di >= 0) {
+      P.next = (c.di + 1) % P.days.length;
+      if (P.next === 0 && Date.now() - (P.gen || 0) > 28 * DAY && rotateAux()) setTimeout(() => toast('Nova fase: exercícios auxiliares trocados'), 2600);
+    }
+  }
   try { wl?.release(); } catch (e) {}
   save(true); go('treino'); summary(s, news);
 }
@@ -614,7 +706,8 @@ const A = {
     S.plan = gen(S.prof, 0); ui.q = null; ui.pick = null; save(true); go('treino');
     toast(had ? 'Rotina refeita com as novas respostas' : 'Sua rotina está pronta');
   },
-  pickDay: d => { ui.pick = +d.k === S.plan.next ? null : +d.k; render(); },
+  pickDay: d => { const k = +d.k; ui.pick = k < 0 || (k === S.plan.next && !todayInfo()?.back) ? null : k; render(); },
+  deload: () => { S.plan.deload = {n:S.plan.days.length, at:Date.now()}; save(true); render(); toast('Semana leve ligada'); },
   start: () => startWorkout(ui.pick),
   newPhase: () => ask('Trocar as variações dos exercícios? A divisão dos treinos continua igual, e suas mudanças manuais na rotina serão substituídas.', 'Variar exercícios', () => { const ph = (S.plan.phase || 0) + 1, nx = S.plan.next; S.plan = gen(S.prof, ph); S.plan.next = nx % S.plan.days.length; save(true); render(); toast('Nova fase pronta'); }),
   info: d => info(d.id, d.w ? {w:d.w, k:d.k, m:d.m} : null),
@@ -624,7 +717,7 @@ const A = {
   swap: d => swapSheet(d.w, +d.k, +d.m),
   swapTo: d => { const s = ui.sw; if (!s) return; let x;
     if (s.where === 'cur') { x = S.cur.ex[s.k]; if (x.sets.some(t => t.done)) { toast('Este exercício já tem séries feitas'); close(); return; } x.e = d.id; save(); }
-    else { const di = s.where === 'plan' ? todayInfo().di : s.k; x = S.plan.days[di].ex[s.where === 'plan' ? s.k : s.m]; x.e = d.id; save(true); }
+    else { const di = s.where === 'plan' ? todayInfo().di : s.k; x = planDay(di).ex[s.where === 'plan' ? s.k : s.m]; x.e = d.id; if (di >= 0) x.man = 1; save(true); }
     close(); render(); toast('Exercício trocado'); },
   done: d => { const x = S.cur.ex[+d.i], t = x.sets[+d.j];
     if (t.done) { t.done = false; save(); render(); return; }
@@ -647,7 +740,7 @@ const A = {
   cancelWk: () => ask('Descartar este treino? O que você marcou nele não será salvo.', 'Descartar', () => { S.cur = null; rest = null; tickRest(); save(); render(); }),
   finish: () => finish(false),
   rate: d => { const s = S.sessions.find(x => x.id === d.id); if (!s) return; s.rate = d.v; save(); document.querySelectorAll('[data-a=rate]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); toast('Anotado'); },
-  addPEx: d => { const k = +d.k; picker(id => { const E = exOf(id); S.plan.days[k].ex.push({e:id, slot:'', s:3, r:E.t === 't' ? '30-45' : '8-12', rest:S.rest}); save(true); render(); }); },
+  addPEx: d => { const k = +d.k; picker(id => { const E = exOf(id); S.plan.days[k].ex.push({e:id, slot:'', man:1, s:3, r:E.t === 't' ? '30-45' : '8-12', rest:S.rest}); save(true); render(); }); },
   mvPEx: d => { const a = S.plan.days[+d.k].ex, i = +d.m; if (i < 1) return; [a[i - 1], a[i]] = [a[i], a[i - 1]]; save(true); render(); },
   rmPEx: d => { const a = S.plan.days[+d.k].ex; a.splice(+d.m, 1); save(true); render(); },
   addDay: () => { const P = S.plan; P.days.push({id:uid(), l:'ABCDEF'[P.days.length], name:'Novo treino', ex:[]}); save(true); render(); },
