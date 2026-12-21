@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T16:06-03:00",
+  "atualizado_em": "2026-12-21T16:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -287,11 +287,11 @@
     ],
     [
      "15:50",
-     166695.0
+     166646.0
     ],
     [
-     "15:51",
-     166664.0
+     "15:53",
+     166644.0
     ]
    ]
   },
@@ -640,11 +640,11 @@
     ],
     [
      "16:05",
-     5.6641
+     5.6615
     ],
     [
-     "16:06",
-     5.6646
+     "16:08",
+     5.6593
     ]
    ]
   },
@@ -1031,6 +1031,20 @@
     ],
     "ibov30": -0.22,
     "dolar30": 0.05
+   },
+   {
+    "hora": "16:01",
+    "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1504,6 +1518,18 @@
    "tickers": [
     "PRIO3"
    ]
+  },
+  {
+   "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+   "publicado": "2026-12-21T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1533,7 +1559,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T16:06-03:00",
+ "atualizado_em": "2026-12-21T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1543,7 +1569,8 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1553,6 +1580,18 @@
    "publicado": "2026-12-21T16:03-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+   "publicado": "2026-12-21T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
