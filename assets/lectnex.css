@@ -811,6 +811,7 @@ body.lx-ed-pagina { background: var(--ed-bg) !important; }
 .lx-ed-par[aria-pressed="true"] { background: var(--ed-heading); border-color: var(--ed-heading); color: var(--ed-bg, #fff); }
 .lx-ed-par:focus-visible { outline: 2px solid #00796C; outline-offset: 1px; }
 @media (pointer: coarse) { .lx-ed-par { min-height: 44px; } }
+@media (min-width: 640px) { .lx-ed-pares { flex-wrap: wrap; overflow-x: visible; } }
 
 /* secundárias: separadas por linha de 1 px */
 .lx-ed-secn + .lx-ed-secn { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-border); }
