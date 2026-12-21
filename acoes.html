@@ -49,15 +49,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
             <!-- TÍTULO + BUSCA -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <span class="px-2.5 py-0.5 bg-lect-navy text-white dark:bg-lect-teal font-mono text-[10px] font-bold uppercase tracking-wider border-l-2 border-lect-orange">AÇÕES B3 · DADOS ABERTOS CVM E BANCO CENTRAL</span>
                     <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">Raio-X da Ação</h1>
                     <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">Cotação, gráfico, quais fundos são donos da ação e o que mudou no mês, laboratório de opções e para onde está indo o dinheiro.</p>
                 </div>
                 <!-- ilustração do topo (Gemini, mesma série das capas da Academia) -->
-                <div class="hidden lg:block w-[300px] aspect-[4/3] shrink-0 lx-geo-box" aria-hidden="true">
-                    <img src="assets/hero/geo-acoes.webp" sizes="300px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
+                <div class="hidden lg:block aspect-[4/3] shrink-0 lx-geo-box" style="width:200px;margin:-12px 0" aria-hidden="true">
+                    <img src="assets/hero/geo-acoes.webp" sizes="200px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
                 </div>
             </div>
 
@@ -394,6 +394,7 @@
             const mapa = (snap.mapa || []).map(m => { const q = quotes[m.ticker]; return q && q.ok && q.price != null ? Object.assign({}, m, { preco: q.price, var_pct: q.change }) : m; });
             const me = mapa.find(m => m.ticker === current.ticker);
             if (!me) return box.classList.add('hidden');
+            if (me.setor) $('st-sector').textContent = me.setor.toUpperCase();
             const peers = mapa.filter(m => m.setor === me.setor && m.var_pct != null).sort((a, b) => b.var_pct - a.var_pct);
             const w = m => m.mcap || 1, avg = peers.reduce((a, m) => a + m.var_pct * w(m), 0) / (peers.reduce((a, m) => a + w(m), 0) || 1);
             const ibov = (snap.itens || []).find(x => x.ticker === 'IBOV');
@@ -410,22 +411,30 @@
         }
 
         /* ================= CARDS DA FICHA ================= */
+        // nome de fundo como a CVM grava é enorme ("... FIF MULTIMERCADO CRÉDITO PRIVADO RESPONSABILIDADE LIMITADA"): fica só o nome da casa
+        const nomeFundo = n => {
+            let x = ' ' + String(n || '').toUpperCase().replace(/\s+/g, ' ') + ' ';
+            [/ FUNDO DE INVESTIMENTO( FINANCEIRO)?( EM COTAS DE FUNDOS DE INVESTIMENTO)?( EM| DE)?( AÇÕES| ACOES)?/g, / FI[FC]?( MULTIMERCADO| AÇÕES| ACOES)? /g, / FIA /g, / MULTIMERCADO /g, / CR[ÉE]DITO PRIVADO /g, / CRED PRIV /g,
+             / INVESTIMENTO NO EXTERIOR /g, / IE /g, / (DE )?RESP(ONSABILIDADE)? (LIMITADA|LIMITDA|LTDA) /g, / CLASSE DE (INVESTIMENTO|INV)( EM| DE)?( AÇÕES| ACOES| MULTIMERCADO| MULT| PREVIDENCI[ÁA]RI[AO]| PREV)* /g, / -? ?LTDA /g, / MASTER /g, / - /g].forEach(r => { x = x.replace(r, ' '); });
+            x = x.replace(/\s+/g, ' ').trim().replace(/( [-–]| DE| EM| DA| DO)+$/, '').trim() || String(n || '');
+            return x.toLowerCase().replace(/(^|[\s.(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g, w => w.toLowerCase()).replace(/\b(Bb|Btg|Xp|Az|Spx|Sh|Ip|Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii)\b/g, w => w.toUpperCase());
+        };
         const big = v => { const a = Math.abs(v); return a >= 1e9 ? LX.num(v / 1e9, 1) + ' bi' : a >= 1e6 ? LX.num(v / 1e6, 1) + ' mi' : a >= 1e3 ? LX.num(v / 1e3, 0) + ' mil' : LX.num(v, 0); };
         const card = (label, value, sub, cls = '') => `<div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark min-w-0"><span class="term-label block">${label}</span><strong class="block mt-0.5 truncate ${cls}" title="${LX.esc(String(value).replace(/<[^>]+>/g, ''))}">${value}</strong><span class="text-[10px] text-slate-500 block truncate">${sub}</span></div>`;
         function renderCards() {
             const q = quotes[current.ticker] || {}, f = cvm && cvm.tickers[current.ticker], ok = q.ok;
             const pos52 = ok && q.lo52 && q.hi52 ? `${LX.num((q.price - q.lo52) / (q.hi52 - q.lo52) * 100, 0)}% da faixa` : 'sem dado no momento';
-            const chgQty = f && f.qtyPrev && !cvmParcial() ? (f.qty / f.qtyPrev - 1) * 100 : null;
+            const chgQty = f && f.qtyPrevBoth && !cvmParcial() ? (f.qtyBoth / f.qtyPrevBoth - 1) * 100 : null;
             const ref = cvm ? cvm.ref.split('-').reverse().join('/') : '';
             $('st-cards').innerHTML = [
                 card('Faixa 52 sem.', ok && q.lo52 ? `${LX.num(q.lo52)}–${LX.num(q.hi52)}` : '—', pos52),
                 card('P/L', ok && q.pl ? LX.num(q.pl, 1) + 'x' : '—', 'preço / lucro 12m · ' + (q.fonteFund || 'CVM')),
                 card('Valor de mercado', ok && q.mcap ? 'R$ ' + big(q.mcap) : '—', q.fonteFund === 'brapi' ? 'brapi (1x por dia)' : 'CVM × cotação'),
                 card('Volume do dia', ok && q.vol ? big(q.vol) : '—', 'ações negociadas'),
-                card('Fundos donos', f ? f.funds.toLocaleString('pt-BR') : '—', f ? `${f.fundsPrev && !cvmParcial() ? (f.funds >= f.fundsPrev ? '+' : '') + (f.funds - f.fundsPrev) + ' no mês · ' : ''}CVM ${ref}` : 'CVM · aguardando coletor'),
+                card('Fundos donos', f ? f.funds.toLocaleString('pt-BR') : '—', f ? `CVM ${ref}` : 'CVM · aguardando coletor'),
                 card('Valor em fundos', f ? 'R$ ' + big(f.value) : '—', f ? `ref. ${ref}` : 'CVM'),
-                card('Maior detentor', f && f.holders[0] ? LX.esc(f.holders[0].fund) : '—', f && f.holders[0] ? big(f.holders[0].qty) + ' ações' : 'CVM'),
-                card('Posição dos fundos', chgQty == null ? '—' : LX.pct(chgQty, 1, true), cvmParcial() ? 'mês ainda incompleto na CVM' : 'qtd. total vs. mês anterior', chgQty == null ? '' : LX.signClass(chgQty))
+                card('Maior detentor', f && f.holders[0] ? LX.esc(nomeFundo(f.holders[0].fund)) : '—', f && f.holders[0] ? big(f.holders[0].qty) + ' ações' : 'CVM'),
+                card('Posição dos fundos', chgQty == null ? '—' : LX.pct(chgQty, 1, true), cvmParcial() ? 'mês ainda incompleto na CVM' : f && f.qtyPrevBoth ? 'mesmos fundos vs. mês anterior' : 'aguardando o coletor da CVM', chgQty == null ? '' : LX.signClass(chgQty))
             ].join('');
         }
 
@@ -464,7 +473,7 @@
                 const right = ownTab === 'holders'
                     ? `<strong>${big(x.qty)}</strong><span class="block text-[10px] text-slate-500">R$ ${big(x.value)}</span>`
                     : `<strong class="${LX.signClass(x.delta)}">${x.delta > 0 ? '+' : '−'}${big(Math.abs(x.delta))}</strong><span class="block text-[10px] text-slate-500">${x.qty ? 'posição: ' + big(x.qty) : 'sem posição declarada no mês'}</span>`;
-                return `<div class="px-4 py-2.5"><div class="flex items-start justify-between gap-3"><span class="min-w-0"><span class="text-slate-400 mr-1">${i + 1}.</span><span class="font-sans font-semibold text-[12px]">${LX.esc(x.fund)}</span></span><span class="text-right shrink-0">${right}</span></div>
+                return `<div class="px-4 py-2.5"><div class="flex items-start justify-between gap-3"><span class="min-w-0"><span class="text-slate-400 mr-1">${i + 1}.</span><span class="font-sans font-semibold text-[12px]" title="${LX.esc(x.fund)}">${LX.esc(nomeFundo(x.fund))}</span></span><span class="text-right shrink-0">${right}</span></div>
                     <div class="h-1 mt-1.5 bg-slate-200 dark:bg-lect-borderDark"><div class="h-full ${color}" style="width:${Math.max(3, Math.abs(v) / maxQ * 100)}%"></div></div></div>`;
             }).join('');
         }
