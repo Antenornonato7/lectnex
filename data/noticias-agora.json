@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T15:39-03:00",
+  "atualizado_em": "2026-12-21T16:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -263,11 +263,35 @@
     ],
     [
      "15:20",
-     166502.0
+     166511.0
     ],
     [
-     "15:24",
-     166481.0
+     "15:25",
+     166495.0
+    ],
+    [
+     "15:30",
+     166333.0
+    ],
+    [
+     "15:35",
+     166507.0
+    ],
+    [
+     "15:40",
+     166636.0
+    ],
+    [
+     "15:45",
+     166653.0
+    ],
+    [
+     "15:50",
+     166646.0
+    ],
+    [
+     "15:53",
+     166644.0
     ]
    ]
   },
@@ -592,11 +616,35 @@
     ],
     [
      "15:35",
-     5.6733
+     5.674
     ],
     [
-     "15:39",
-     5.674
+     "15:40",
+     5.6673
+    ],
+    [
+     "15:45",
+     5.672
+    ],
+    [
+     "15:50",
+     5.6653
+    ],
+    [
+     "15:55",
+     5.6628
+    ],
+    [
+     "16:00",
+     5.6603
+    ],
+    [
+     "16:05",
+     5.6615
+    ],
+    [
+     "16:08",
+     5.6593
     ]
    ]
   },
@@ -916,6 +964,19 @@
     "dolar30": 0.04
    },
    {
+    "hora": "13:41",
+    "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.0,
+    "dolar30": -0.03
+   },
+   {
     "hora": "13:45",
     "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
     "fonte": "CNN Brasil",
@@ -939,7 +1000,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.13,
+    "ibov30": -0.12,
     "dolar30": 0.04
    },
    {
@@ -952,7 +1013,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.13,
     "dolar30": 0.05
    },
    {
@@ -968,8 +1029,22 @@
     "tickers": [
      "PRIO3"
     ],
-    "ibov30": null,
+    "ibov30": -0.22,
     "dolar30": 0.05
+   },
+   {
+    "hora": "16:01",
+    "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1386,6 +1461,17 @@
    "tickers": []
   },
   {
+   "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
+   "publicado": "2026-12-21T13:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
@@ -1432,6 +1518,18 @@
    "tickers": [
     "PRIO3"
    ]
+  },
+  {
+   "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+   "publicado": "2026-12-21T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1461,7 +1559,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T15:39-03:00",
+ "atualizado_em": "2026-12-21T16:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1471,9 +1569,33 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro recua pressionado pelo avanço nos juros dos Treasuries e dólar forte",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0tuOXJKVV9scVQ5ZjNGeUQxRjdZVkQ3b21aRGV4VWJwTEFsUUlhai0yQTZOSE02NC0wdTdQODgwM19rNnVzVVBjUDZGTkVfZGkzV24yQ0FGVEN6YWYyc0FmS1U3cFZSSENDdWlXUmFGb0FtcjNVVTV2VzJJNmkwVVVXYjZMNEZtRTUyVXNvWDY2RVpNSUJweWREenFVa2JtRjI5Y1ZFQlpHNFZjOERfaFJqWl9NRXhldzNFbGhIS0s0OW1vSDY0VTdDc9IB2gFBVV95cUxPYjl5MS1mRl9NTk9QOVZ6SEhsX0FzcDFGYkQta0Q4Y1VlYU9wekRhQ1RObFFtcFVXR200LXVPZ3pwQjlFRnlJUE8xaFkzX1RCS0VpZ09Gbk5xTXBlUkZ5S1JqeUNucDJLMW5Yd3FrTUswVkdoOUUxWlYxc1VvNHd0cjJtTzFYZ3M1eGdkR1JqdVprMmtBQ0lMTUM2bElvTWlESGNDOXJUdkNnbjNfWHhiTlpEV2RmU1NNLWQ1UzdxQTJiMnZxUWl4M3Q2ZWFkSDlVT2Jzb04xZC1PZw?oc=5",
+   "publicado": "2026-12-21T16:01-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
    "fonte": "Folha",
@@ -1512,64 +1634,15 @@
    "tickers": []
   },
   {
-   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+   "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T14:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
-   "publicado": "2026-12-21T13:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "We're buying more shares of our other 2 financial stocks",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
-   "publicado": "2026-12-21T13:15-03:00",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
+   "publicado": "2026-12-21T13:41-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
-   "publicado": "2026-12-21T13:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Gol (GOLL4), Neoenergia (NEOE3), Oi (OIBR3) e mais: as empresas que deram adeus à bolsa de valores brasileira neste ano",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUlFOVGlqMUlFdGZXRVpNOEstNnNXVTY3SWNMN29KNTEzZGJwRFpSWU1wQTJzcWM5dDdzS3kwaUV4WGFxYWFLR1B5WHN6OVExVC1TQVg5azNtQi02ZzlHWE1TZlBBNno3YjRtd0htUHFsak5pQXBRN0dfV3dzLS11emNIcFc0aG1DQk10OUdydFp5aDVscFZhaUlpQkZNSEVveV85SWFIMlh6RlFRX21LRUdKamEtSXk3YWIyWVkwWnQxMGpLazV3QldRUGtPcV9xdVpWbE5NM0NZdFFxMno0?oc=5",
-   "publicado": "2026-12-21T13:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "GOLL4",
-    "NEOE3",
-    "OIBR3"
-   ]
   }
  ]
 }
