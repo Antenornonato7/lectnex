@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T10:50-03:00",
+  "atualizado_em": "2026-12-21T10:53-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -35,7 +35,11 @@
     ],
     [
      "10:35",
-     166562.0
+     166555.0
+    ],
+    [
+     "10:38",
+     166512.0
     ]
    ]
   },
@@ -132,7 +136,11 @@
     ],
     [
      "10:50",
-     5.6726
+     5.669
+    ],
+    [
+     "10:53",
+     5.6682
     ]
    ]
   },
@@ -588,7 +596,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T10:50-03:00",
+ "atualizado_em": "2026-12-21T10:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -596,6 +604,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
@@ -610,6 +619,17 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe na semana do Natal e tenta recuperar perdas de dezembro",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82X1pFbFQ4XzF6N2pPR1Bubk1GQURJelBaSVd4WnpVUUJMZUwzNENGM1dIOFVucnpRRE5uYWtZXzNqdnBwUVRJQnphWUcxME5uRHRvQk8tV050WHBfR1o0azRrR1RDNnJmaF9J?oc=5",
+   "publicado": "2026-12-21T10:41-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -727,6 +747,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa reduz ganhos, mas mantém alta com Petrobras (PETR4) e externo positivo; dólar avança",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
+   "publicado": "2026-12-21T08:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ]
 }
