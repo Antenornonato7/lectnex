@@ -1,158 +1,169 @@
 {
-  "tipo": "sem-pregao",
-  "data": "2026-12-20",
-  "gerado_em": "2026-12-20T15:45:00-03:00",
-  "titulo": "Ormuz volta ao radar, MP do BRB e semana curta com IPCA-15 e PCE",
+  "tipo": "pregao",
+  "data": "2026-12-21",
+  "gerado_em": "2026-12-21T08:05:00-03:00",
+  "titulo": "Futuros sobem, Brent perto de US$ 90 e semana curta até o PCE",
   "resumo": [
-    "No último pregão (sexta), o Ibovespa ficou estável (+0,02%, a 165.061,41 pontos) e o dólar à vista caiu 0,31%, a R$ 5,6592; o Brent fechou a US$ 90,01, com alta de 6,2% na semana. É desse ponto que WIN e WDO partem na segunda.",
-    "No fim de semana, a Guarda Revolucionária do Irã disse que mais quatro petroleiros explodiram em Ormuz no sábado (dois em minas e dois durante transferências de carga), segundo a agência iraniana Tasnim citada pelo The Defense Post; as alegações não foram verificadas. O Irã também suspendeu a navegação no estreito de sábado à noite a domingo de manhã, alegando mau tempo. Novo prêmio de risco no petróleo ajuda Petrobras no WIN, mas pressiona a inflação esperada e o DI.",
-    "No Brasil, Lula assinou no sábado uma MP que autoriza a Caixa a emprestar R$ 3 bilhões ao BRB em até dez anos, e a Fazenda aceitou adiar para 1º de março de 2027 a cobrança plena de CBS e IBS (o acordo ainda depende do STF). São temas fiscais que entram no radar do DI e do câmbio.",
-    "Em live neste domingo, segundo o Money Times, Lula defendeu levar o investimento a 20% a 21% do PIB, disse que o governo deve gastar só o necessário e voltou a elogiar Luiz Carlos Trabuco, futuro ministro da Fazenda.",
-    "A agenda começa hoje às 22h15, com os juros de referência da China (manutenção esperada em 3,00% e 3,50%), segue com o Focus na segunda e se concentra na quarta, com IPCA-15 às 9h e PCE e PIB dos EUA às 10h30. Nos EUA, a chance de nova alta de juros em janeiro estava em 82% pelo CME FedWatch, segundo a Reuters (16/12)."
+    "No último pregão (sexta), o Ibovespa ficou estável (+0,02%, a 165.061,41 pontos) e o dólar à vista caiu 0,31%, a R$ 5,6592, segundo o InfoMoney. É desse ponto que WIN e WDO partem hoje.",
+    "Lá fora, Wall Street vem da melhor sequência de três pregões desde abril de 2025 e os futuros sobem cedo (S&P 500 +0,35% e Nasdaq 100 +0,6%, pelo Yahoo Finance); na Ásia, Nikkei +1,6% e Kospi +2,7%, segundo a AP. Exterior positivo tende a ajudar o WIN e a tirar pressão do WDO na abertura.",
+    "O Brent oscila perto de US$ 90 depois de subir 6% na semana passada: segundo a Reuters, o Irã intensificou os ataques a petroleiros e os houthis seguem atacando o sul da Arábia Saudita, incluindo a região da refinaria de Jazan. Petróleo firme ajuda Petrobras no WIN, mas pesa na inflação esperada e no DI.",
+    "A China manteve os juros de referência em 3,00% (1 ano) e 3,50% (5 anos), como esperado, sem surpresa para minério e Vale. No Brasil, o Focus sai às 8h25, e confederações da indústria e do comércio elogiaram o adiamento de 60 dias na cobrança plena da reforma tributária, segundo o Money Times.",
+    "A semana tem só três pregões (a B3 fecha em 24 e 25/12) e liquidez menor. O peso está na quarta: IPCA-15 às 9h e PCE e PIB dos EUA às 10h30; segundo o Yahoo Finance, os dados podem reforçar a aposta em pelo menos mais duas altas de juros do Fed até meados de 2027."
   ],
   "pontos": [
     {
-      "titulo": "Irã relata mais 4 petroleiros em Ormuz",
-      "texto": "Brent fechou a sexta a US$ 90; novo prêmio de risco ajuda Petrobras no WIN e pressiona o DI."
+      "titulo": "Futuros em NY e Ásia sobem cedo",
+      "texto": "S&P futuro +0,35% e Kospi +2,7%; exterior positivo tende a apoiar o WIN na abertura."
     },
     {
-      "titulo": "MP autoriza Caixa a emprestar R$ 3 bi ao BRB",
-      "texto": "Socorro ao banco do DF entra no radar fiscal ao lado da reforma tributária adiada; atenção ao DI."
+      "titulo": "Ataques no Oriente Médio seguram o Brent",
+      "texto": "Petróleo perto de US$ 90 ajuda Petrobras no WIN, mas pressiona inflação esperada e DI."
     },
     {
-      "titulo": "Semana curta: IPCA-15 e PCE na quarta",
-      "texto": "Três pregões até o Natal; IPCA-15 às 9h e PCE às 10h30 de quarta podem mexer com DI e WDO."
+      "titulo": "Só 3 pregões, com IPCA-15 e PCE na quarta",
+      "texto": "Liquidez menor antes do Natal; dados de quarta podem mexer forte com DI e WDO."
     }
   ],
+  "termometro": {
+    "win": {
+      "leitura": "bullish",
+      "motivo": "S&P futuro +0,35%, Nasdaq futuro +0,6% e Ásia em alta (Kospi +2,7%), com agenda local fraca até o Focus; o sinal quantitativo também aponta alta."
+    },
+    "wdo": {
+      "leitura": "bearish",
+      "motivo": "Apetite a risco no exterior e euro +0,2% ante o dólar pela manhã, sem dado forte nos EUA hoje; o sinal quantitativo também aponta baixa."
+    }
+  },
   "destaques": [
     {
-      "hora": "dom 22h15",
-      "evento": "China define juros de referência (LPR)",
-      "por_que": "Esperada manutenção em 3,00% (1 ano) e 3,50% (5 anos); surpresa mexe em minério e Vale na abertura."
-    },
-    {
-      "hora": "seg 8h25",
+      "hora": "8h25",
       "evento": "Boletim Focus (BCB)",
       "por_que": "Projeções de IPCA e Selic; revisões de inflação mexem nos vértices curtos do DI."
     },
     {
-      "hora": "qua 9h",
-      "evento": "IPCA-15 de dezembro (IBGE)",
-      "por_que": "Mostra se a inflação de 2026 fecha dentro do teto de 4,5%; impacto direto nos vértices curtos do DI."
+      "hora": "10h30",
+      "evento": "Índice de atividade do Fed de Chicago (nov)",
+      "por_que": "Indicador menor; serve de termômetro da economia americana antes do PCE de quarta."
     },
     {
-      "hora": "qua 10h30",
-      "evento": "PCE, PIB do 3º tri e bens duráveis (EUA)",
-      "por_que": "Inflação preferida do Fed, que pode subir juros em janeiro; mexe em Treasuries, DXY e WDO."
+      "hora": "12h",
+      "evento": "Zona do euro: confiança do consumidor (dez)",
+      "por_que": "Prévia de baixo peso; mexe pouco com DXY e WDO."
     }
   ],
   "exterior": [
     {
-      "ativo": "S&P 500 (sex)",
-      "variacao": "+1,46% (7.301,33)"
+      "ativo": "S&P 500 fut.",
+      "variacao": "+0,35%"
     },
     {
-      "ativo": "Nasdaq (sex)",
-      "variacao": "+1,92% (24.888,18)"
+      "ativo": "Nasdaq 100 fut.",
+      "variacao": "+0,6%"
     },
     {
-      "ativo": "Dow Jones (sex)",
-      "variacao": "+1,23% (49.574,63)"
+      "ativo": "Treasury 10 anos",
+      "variacao": "+1 bp (4,98%)"
     },
     {
-      "ativo": "Treasury 10 anos (sex)",
-      "variacao": "−1 bp (4,98%)"
+      "ativo": "Brent (5h36)",
+      "variacao": "−0,3% (US$ 89,75)"
     },
     {
-      "ativo": "Brent (sex)",
-      "variacao": "+0,39% (US$ 90,01)"
+      "ativo": "Nikkei 225",
+      "variacao": "+1,6%"
     },
     {
-      "ativo": "WTI (sex)",
-      "variacao": "−0,32% (US$ 81,25)"
+      "ativo": "Kospi",
+      "variacao": "+2,7%"
     }
   ],
   "noticias": [
     {
-      "titulo": "Irã diz que mais quatro petroleiros explodiram em Ormuz no sábado",
-      "fonte": "The Defense Post (citando a agência iraniana Tasnim)",
-      "hora": "22h08 (sáb)",
-      "url": "https://thedefensepost.com/2026/12/19/irans-guards-say-four-more-tankers-exploded-in-hormuz-in-one-day/",
-      "por_que": "Segundo a Guarda Revolucionária, dois navios bateram em minas e dois explodiram em transferências de carga; as alegações não foram verificadas, e o Irã suspendeu a navegação até domingo de manhã alegando mau tempo. Mais risco no estreito tende a sustentar o petróleo na abertura de segunda.",
+      "titulo": "Petróleo sobe com ataques no Oriente Médio e risco à oferta",
+      "fonte": "Reuters (via Business Recorder)",
+      "hora": "23h51 (dom)",
+      "url": "https://www.brecorder.com/news/40454580/oil-prices-rise-on-supply-worries-stoked-by-middle-east-attacks",
+      "por_que": "O Irã intensificou os ataques a petroleiros e os houthis atacam o sul saudita, incluindo a região da refinaria de Jazan (400 mil barris por dia); o Brent subiu 6% na semana passada. Petróleo firme ajuda Petrobras e pesa na inflação esperada.",
       "impacto": {
         "win": "alta",
         "di": "alta"
       }
     },
     {
-      "titulo": "Lula publica MP que autoriza a Caixa a emprestar R$ 3 bilhões ao BRB",
-      "fonte": "Times Brasil (CNBC), com Estadão Conteúdo",
-      "hora": "07h57",
-      "url": "https://timesbrasil.com.br/brasil/governo-lula-publica-mp-que-autoriza-emprestimo-de-r-3-bilhoes-da-caixa-ao-brb/",
-      "por_que": "Prazo de dez anos, juros de até 100% do CDI e garantias do Distrito Federal; a MP vale de imediato mas precisa do Congresso, que volta em fevereiro. Socorro com banco público entra no radar de risco fiscal do DI.",
+      "titulo": "Futuros sobem no início da semana curta de Natal nos EUA",
+      "fonte": "Yahoo Finance",
+      "hora": "06h00",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-today-dow-sp-500-nasdaq-edge-higher-to-kick-off-shortened-christmas-trading-week-090000428.html",
+      "por_que": "S&P futuro +0,35% e Nasdaq +0,6%; o Senado aprovou restrições à exportação de chips para a China, e o PCE de quarta pode reforçar a aposta em mais altas do Fed. Apetite a risco tende a ajudar o WIN.",
       "impacto": {
-        "di": "alta"
-      }
-    },
-    {
-      "titulo": "Fazenda aceita adiar para março a cobrança plena de CBS e IBS",
-      "fonte": "InfoMoney (Agência O Globo)",
-      "hora": "16h07 (sáb)",
-      "url": "https://www.infomoney.com.br/economia/governo-anuncia-acordo-para-adiar-novos-impostos-da-reforma-tributaria-para-marco/",
-      "por_que": "O acordo leva o início pleno da reforma tributária para 1º de março de 2027 e ainda depende do STF; PIS, Cofins e IPI seguem até 28 de fevereiro. Menos incerteza de transição para as empresas, sem efeito claro de direção no preço.",
-      "impacto": {
-        "di": "neutro"
-      }
-    },
-    {
-      "titulo": "Lula defende investimento de até 21% do PIB e elogia Trabuco",
-      "fonte": "Money Times",
-      "hora": "12h39",
-      "url": "https://www.moneytimes.com.br/lula-quer-investimento-de-ate-21-do-pib-e-aposta-em-trabuco-na-fazenda-surpresa-extraordinaria/",
-      "por_que": "Em live, Lula disse que o investidor precisa de confiança no Brasil e que o governo deve gastar só o necessário, citando US$ 270 bilhões em reservas. Sinal de compromisso fiscal tende a reduzir prêmio no câmbio.",
-      "impacto": {
+        "win": "alta",
         "wdo": "baixa"
       }
     },
     {
-      "titulo": "IPCA-15 e PCE concentram a semana do Natal nos mercados",
+      "titulo": "Bolsas da Ásia sobem após melhor sequência de Wall Street desde abril de 2025",
+      "fonte": "AP (via KSAT)",
+      "hora": "04h14",
+      "url": "https://www.ksat.com/business/2026/12/21/asian-shares-advance-after-us-stocks-rallied-to-their-best-3-day-stretch-since-april-2025/",
+      "por_que": "Nikkei +1,6%, Kospi +2,7% e Taiex +2,8%; o iene segue fraco (161,88 por dólar) mesmo com a alta de juros do Banco do Japão para 1,5% na sexta. Ambiente de risco favorável para emergentes.",
+      "impacto": {
+        "win": "alta",
+        "wdo": "baixa"
+      }
+    },
+    {
+      "titulo": "China mantém juros de referência em 3,00% e 3,50%",
+      "fonte": "FXStreet",
+      "hora": "22h05 (dom)",
+      "url": "https://www.fxstreet.com/news/confirmed-pboc-leaves-loan-prime-rates-unchanged-in-december-202612210105",
+      "por_que": "Decisão já esperada pelo mercado; sem estímulo novo nem surpresa para minério de ferro e Vale na abertura.",
+      "impacto": {
+        "win": "neutro"
+      }
+    },
+    {
+      "titulo": "Confederações elogiam adiamento da reforma tributária; Lula critica coalizão liderada pelos EUA",
       "fonte": "Money Times",
-      "hora": "11h40",
-      "url": "https://www.moneytimes.com.br/ainda-nao-acabou-ipca-15-e-inflacao-nos-eua-o-que-esperar-da-semana-de-natal-nos-mercados-jcav/",
-      "por_que": "O IPCA-15 de quarta deve mostrar se a inflação de 2026 fecha dentro do teto de 4,5% e ajuda a formar as apostas para a Selic em 2027; a B3 fecha em 24 e 25/12.",
+      "hora": "06h00",
+      "url": "https://www.moneytimes.com.br/tempo-real-ibovespa-21-12-26-lils/",
+      "por_que": "CNI, CNC, CNA e CNT apoiaram o adiamento de 60 dias na cobrança; em live no domingo, Lula questionou o \"Escudo das Américas\" e propôs um bloco sul-americano. Temas no radar do câmbio, sem direção clara no preço.",
       "impacto": {
         "di": "neutro"
       }
     }
   ],
-  "proximo_pregao": {
-    "data": "2026-12-21",
-    "o_que_esperar": "A segunda abre com o Brent perto de US$ 90 e as novas alegações do Irã sobre petroleiros em Ormuz, depois dos juros da China na noite de domingo e com o Focus às 8h25. No Brasil, a MP do BRB e o adiamento da reforma tributária entram no radar fiscal, numa semana de só três pregões e liquidez menor antes do Natal."
+  "fechamento": {
+    "pregao": "2026-12-18",
+    "dolar": {
+      "valor": 5.6592,
+      "variacao": -0.31,
+      "fonte": "InfoMoney"
+    }
   },
   "fontes": [
     {
-      "titulo": "The Defense Post — Iran's Guards Say Four More Tankers Exploded in Hormuz in One Day",
-      "url": "https://thedefensepost.com/2026/12/19/irans-guards-say-four-more-tankers-exploded-in-hormuz-in-one-day/"
+      "titulo": "InfoMoney — Dólar hoje cai a R$ 5,65 ante o real em dia de avanço no exterior",
+      "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/"
     },
     {
-      "titulo": "Times Brasil (CNBC) — Governo Lula publica MP que autoriza empréstimo de R$ 3 bilhões da Caixa ao BRB",
-      "url": "https://timesbrasil.com.br/brasil/governo-lula-publica-mp-que-autoriza-emprestimo-de-r-3-bilhoes-da-caixa-ao-brb/"
+      "titulo": "Reuters (via Business Recorder) — Oil prices rise on supply worries stoked by Middle East attacks",
+      "url": "https://www.brecorder.com/news/40454580/oil-prices-rise-on-supply-worries-stoked-by-middle-east-attacks"
     },
     {
-      "titulo": "InfoMoney — Governo propõe acordo para adiar novos impostos da reforma tributária para março",
-      "url": "https://www.infomoney.com.br/economia/governo-anuncia-acordo-para-adiar-novos-impostos-da-reforma-tributaria-para-marco/"
+      "titulo": "Yahoo Finance — Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-today-dow-sp-500-nasdaq-edge-higher-to-kick-off-shortened-christmas-trading-week-090000428.html"
     },
     {
-      "titulo": "Bora Investir (B3) — Ibovespa B3 fecha praticamente estável no dia e na semana; dólar cai a R$ 5,65",
-      "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-praticamente-estavel-no-dia-e-na-semana-dolar-cai-a-r-565/"
+      "titulo": "AP (via KSAT) — Asian shares advance after US stocks rallied to their best 3-day stretch since April 2025",
+      "url": "https://www.ksat.com/business/2026/12/21/asian-shares-advance-after-us-stocks-rallied-to-their-best-3-day-stretch-since-april-2025/"
     },
     {
-      "titulo": "Newsquawk — Week in Focus 21st-24th December 2026",
-      "url": "https://www.newsquawk.com/daily/5914-week-in-focus-21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
+      "titulo": "FXStreet — Confirmed: PBOC leaves Loan Prime Rates unchanged in December",
+      "url": "https://www.fxstreet.com/news/confirmed-pboc-leaves-loan-prime-rates-unchanged-in-december-202612210105"
     },
     {
-      "titulo": "Reuters (via Global Banking & Finance) — Goldman Sachs shifts Fed rate hike forecast to January",
-      "url": "https://www.globalbankingandfinance.com/goldman-sachs-shifts-fed-rate-hike-forecast-january-williams/"
+      "titulo": "Money Times — Tempo real: Ibovespa reage ao penúltimo Boletim Focus de 2026",
+      "url": "https://www.moneytimes.com.br/tempo-real-ibovespa-21-12-26-lils/"
     }
   ]
 }
