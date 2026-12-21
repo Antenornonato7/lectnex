@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T18:06-03:00",
+  "atualizado_em": "2026-12-21T18:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167420.0
+     167410.0
     ]
    ]
   },
@@ -788,11 +788,11 @@
     ],
     [
      "18:05",
-     5.6521
+     5.6481
     ],
     [
-     "18:06",
-     5.6521
+     "18:08",
+     5.6496
     ]
    ]
   },
@@ -1234,7 +1234,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": -0.01,
+    "ibov30": -0.02,
     "dolar30": 0.0
    },
    {
@@ -1288,7 +1288,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.05
    }
   ]
  },
@@ -1885,7 +1885,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T18:06-03:00",
+ "atualizado_em": "2026-12-21T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1899,6 +1899,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T18:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar à vista termina perto da estabilidade, apesar de relatos de fluxo de saída",
    "fonte": "Valor",
@@ -1957,17 +1968,6 @@
    "tickers": [
     "BBDC4"
    ]
-  },
-  {
-   "titulo": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T16:17-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Glüher assume presidência do Conselho do Bradesco e vê cenário difícil para bancos em 2027",
