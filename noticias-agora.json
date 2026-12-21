@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T17:20-03:00",
+  "atualizado_em": "2026-12-21T17:23-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167458.0
+     167368.0
     ]
    ]
   },
@@ -752,7 +752,11 @@
     ],
     [
      "17:20",
-     5.6587
+     5.6589
+    ],
+    [
+     "17:23",
+     5.6543
     ]
    ]
   },
@@ -1194,7 +1198,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": 0.01,
+    "ibov30": -0.04,
     "dolar30": 0.0
    },
    {
@@ -1205,6 +1209,19 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:06",
+    "titulo": "Taxas longas dos DIs caem de olho em pesquisa Focus",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEpIY0pxU3RzVGszVFR6bEpCaV9ERkJ3eE1pcW9QdFNlQTdqUHY1dDByZVhKdWc5VHFmZXpqd0lnTjhpWm1UOU1fRDdlTnludVlyX05EUDZRRGdmRndhSE1MRXVZeXQ5TGFFX1d0dzNnMm0tdWRRdXdDSWJkZF9LMTRPM21yb0c0aW1ndllDb2FBZTMx0gGaAUFVX3lxTFBqM3VxMndTcWstRVFkRWVHZVNOckFCMC03cUdDclZyOTFpMmxmZWJGWWMtVVNNaG4yV3F2ZERQdjE1aldyRFJyemgzZHpEMUpqbHpkbEZIOWdFbGFIRUFSS3NxcHNzcDFyUEc2eWVPUzJ2SkFPVVJFNld5Vm5VdUFobUk2amdCcTFSY1NBVEJpWldKMTJLUWpFaUE?oc=5",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -1744,6 +1761,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Taxas longas dos DIs caem de olho em pesquisa Focus",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEpIY0pxU3RzVGszVFR6bEpCaV9ERkJ3eE1pcW9QdFNlQTdqUHY1dDByZVhKdWc5VHFmZXpqd0lnTjhpWm1UOU1fRDdlTnludVlyX05EUDZRRGdmRndhSE1MRXVZeXQ5TGFFX1d0dzNnMm0tdWRRdXdDSWJkZF9LMTRPM21yb0c0aW1ndllDb2FBZTMx0gGaAUFVX3lxTFBqM3VxMndTcWstRVFkRWVHZVNOckFCMC03cUdDclZyOTFpMmxmZWJGWWMtVVNNaG4yV3F2ZERQdjE1aldyRFJyemgzZHpEMUpqbHpkbEZIOWdFbGFIRUFSS3NxcHNzcDFyUEc2eWVPUzJ2SkFPVVJFNld5Vm5VdUFobUk2amdCcTFSY1NBVEJpWldKMTJLUWpFaUE?oc=5",
+   "publicado": "2026-12-21T17:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1773,7 +1801,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T17:20-03:00",
+ "atualizado_em": "2026-12-21T17:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1782,10 +1810,22 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Taxas longas dos DIs caem de olho em pesquisa Focus",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEpIY0pxU3RzVGszVFR6bEpCaV9ERkJ3eE1pcW9QdFNlQTdqUHY1dDByZVhKdWc5VHFmZXpqd0lnTjhpWm1UOU1fRDdlTnludVlyX05EUDZRRGdmRndhSE1MRXVZeXQ5TGFFX1d0dzNnMm0tdWRRdXdDSWJkZF9LMTRPM21yb0c0aW1ndllDb2FBZTMx0gGaAUFVX3lxTFBqM3VxMndTcWstRVFkRWVHZVNOckFCMC03cUdDclZyOTFpMmxmZWJGWWMtVVNNaG4yV3F2ZERQdjE1aldyRFJyemgzZHpEMUpqbHpkbEZIOWdFbGFIRUFSS3NxcHNzcDFyUEc2eWVPUzJ2SkFPVVJFNld5Vm5VdUFobUk2amdCcTFSY1NBVEJpWldKMTJLUWpFaUE?oc=5",
+   "publicado": "2026-12-21T17:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar acompanha fraqueza externa e cai a R$ 5,65; fiscal fica no radar",
    "fonte": "Money Times",
