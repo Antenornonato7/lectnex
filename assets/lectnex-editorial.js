@@ -183,10 +183,11 @@
 
     /* ---------- Fechamento do dia: fora do pregão, no lugar do gráfico da notícia ----------
        Mesmos números e série do Painel do pregão e da faixa do topo (LX.mesaAtivo), para tudo bater. */
-    function spark(d, W, H) {
+    function spark(d, W, H, sessao) { // sessao (min): com o pregão aberto, o eixo vai da 1ª barra até o fim do pregão, e a linha cresce ao longo do dia
         const pts = (d.pontos || []).filter(p => p && isFinite(p[1])); if (pts.length < 6) return '';
         const vs = pts.map(p => p[1]).concat(d.anterior ? [d.anterior] : []), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.1 || hi * 0.0005;
-        const X = i => 2 + i / (pts.length - 1) * (W - 4), Y = v => 4 + (hi + pad - v) / (hi - lo + 2 * pad) * (H - 8);
+        const min = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : NaN; }, t0 = min(pts[0][0]);
+        const X = sessao && isFinite(t0) && pts.every(p => isFinite(min(p[0]))) ? (i => 2 + Math.min(1, (min(pts[i][0]) - t0) / sessao) * (W - 4)) : (i => 2 + i / (pts.length - 1) * (W - 4)), Y = v => 4 + (hi + pad - v) / (hi - lo + 2 * pad) * (H - 8);
         const cor = d.var > 0 ? 'lx-ed-pos' : d.var < 0 ? 'lx-ed-neg' : '';
         const base = d.anterior ? `<line x1="0" x2="${W}" y1="${Y(d.anterior).toFixed(1)}" y2="${Y(d.anterior).toFixed(1)}" class="lx-ed-fech-base" vector-effect="non-scaling-stroke"/>` : '';
         return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" preserveAspectRatio="none" class="lx-ed-fech-svg">${base}<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" class="lx-ed-fech-linha ${cor}" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
@@ -203,7 +204,7 @@
         const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
         const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
             <strong class="lx-ed-fech-val">${txt}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
-            ${spark(d, larg, 56)}</div>` : '';
+            ${spark(d, larg, 56, aberto ? (d === us ? 540 : 480) : 0)}</div>` : '';
         el.innerHTML = `<h3 class="lx-ed-h3">${aberto ? `Agora · pregão de hoje${hora ? ' até ' + hora.replace(':', 'h') : ''}` : `Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}`}</h3>
             <div class="lx-ed-fech-grade">${item('Ibovespa', ib, ok(ib) ? LX.num(ib.preco, 0) + ' pts' : '')}${item('Dólar comercial', us, ok(us) ? 'R$ ' + LX.num(us.preco, 4) : '')}</div>
             <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance${aberto ? ', atraso de ~15 min; atualiza sozinho' : ''})${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
