@@ -154,7 +154,7 @@
                 [f('BRL=X', 'O dólar'), f('ES=F', 'o futuro do S&P'), f('EWZ', 'o EWZ'), f('BZ=F', 'o Brent')].filter(Boolean).join('; ').replace(/^./, c => c.toUpperCase()) + '.',
                 q['^VIX'] ? `VIX em ${ctx.num(q['^VIX'].preco, 1)}: ${q['^VIX'].preco > 25 ? 'medo elevado lá fora' : q['^VIX'].preco < 16 ? 'ambiente calmo lá fora' : 'nível de cautela normal'}.` : null,
                 ev.length ? `Agenda de hoje: ${ev.map(e => `${e.hora || ''} ${ctx.esc(e.evento)}`).join('; ')}.` : 'Sem divulgações de alta importância hoje na agenda.',
-                cop ? `Selic em ${ctx.num(cop.selic_atual, 2)}%. ${ctx.esc((cop.expectativa && cop.expectativa.resumo) || '')}` : null,
+                cop ? `Selic em ${ctx.num(cop.selic_atual, 2)}%. ${cop.data >= ctx.hoje() ? ctx.esc((cop.expectativa && cop.expectativa.resumo) || '') : ''}` : null,
                 baseC ? `<b>Sua carteira</b> (posições com cotação): <span class="pv ${ctx.cls(varC)}">${ctx.brl(varC)}</span> hoje (${ctx.pct(varC / (baseC - varC) * 100)}).` : null
             ].filter(Boolean);
             return `${cab('Lectnex AI', 'Inteligência de mercado')}
