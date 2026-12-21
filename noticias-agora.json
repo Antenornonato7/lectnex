@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T09:58-03:00",
+  "atualizado_em": "2026-12-21T10:00-03:00",
   "dolar": {
    "anterior": 5.6592,
    "pontos": [
@@ -51,11 +51,15 @@
     ],
     [
      "09:55",
-     5.6857
+     5.6844
     ],
     [
-     "09:58",
-     5.6862
+     "10:00",
+     5.6844
+    ],
+    [
+     "10:00",
+     5.6844
     ]
    ]
   },
@@ -133,7 +137,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": 0.13
+    "dolar30": 0.11
    },
    {
     "hora": "09:46",
@@ -401,7 +405,7 @@
    "em": "2026-12-21T12:18:38+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T09:58-03:00",
+ "atualizado_em": "2026-12-21T10:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -486,17 +490,6 @@
    "tickers": []
   },
   {
-   "titulo": "Mercado reduz previsão para juros e vê economia mais fraca em 2027, mostra Focus",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNaEJTMzNQVHFHMWxuQmd5X1BEOUxnMFRjQnEzd0RHTlNIOXp0YW5XbjI3Q1l6OWRVRXBGYTFQZGdaTWVibzlkNUlKX0I2NEdrNXZ0VHB3NkNrcXNoZy1XQXdIampBVHRQbHl2bDBpeHFHOUpEVWJlLUNQU01sRS1ZZDFPcHktanRwNTYtTV9KMmZqN3NXU0RkMFpZYkVMTWJ5QlBCV19mZWJuVU1LMFpVeUNSdXVMY0RBNjF6cTVpaDhzcUtBNjdjZHd3QUxWd0tXYjVEaA?oc=5",
-   "publicado": "2026-12-21T09:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas preveem inflação mais alta e PIB e Selic menores no próximo ano",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-inflacao-mais-alta-e-pib-e-selic-menores-no-proximo-ano.shtml",
@@ -539,6 +532,18 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa reage ao penúltimo Boletim Focus de 2026",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
+   "publicado": "2026-12-21T08:28-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
