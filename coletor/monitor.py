@@ -113,6 +113,36 @@ def checar_dados(ler):
     return r
 
 
+def versao_no_ar():
+    """O site no ar já tem o código mais novo da main? Lê a marca versao.json gravada a cada publicação.
+    Só dados novos esperando é normal (a publicação dos robôs sai a cada 10 min). Código parado há mais de 45 min é falha:
+    a publicação refaz sozinha depois de 20 min (scripts/publicacao_parada.py), então chegar aqui quer dizer que travou."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+    from publicacao_parada import eh_codigo
+    try:
+        _, _, b = get(SITE + 'versao.json')
+        no_ar = json.loads(b)['sha']
+    except urllib.error.HTTPError as ex:
+        return (None, 'aguardando a primeira publicação marcada') if ex.code == 404 else (False, erro_legivel(ex))
+    except Exception as ex:
+        return (False, erro_legivel(ex))
+    g = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
+    if subprocess.run(['git', 'cat-file', '-e', no_ar + '^{commit}'], capture_output=True).returncode != 0:
+        return (None, 'versão no ar mais nova que a cópia do monitor')
+    parados = []
+    for linha in g('log', '--reverse', '--format=%H %ct', f'{no_ar}..HEAD').splitlines():
+        sha, ct = linha.split()
+        if any(eh_codigo(a) for a in g('show', '--format=', '--name-only', sha).splitlines() if a):
+            parados.append(int(ct))
+    if not parados:
+        return (True, 'no ar com a última mudança de código')
+    desde = dt.datetime.fromtimestamp(parados[0], BRT)
+    minutos = (AGORA - desde).total_seconds() / 60
+    if minutos <= 45:
+        return (True, f'mudança de {desde:%H:%M} sendo publicada')
+    return (False, f'mudança de código de {desde:%d/%m %H:%M} ainda não está no ar')
+
+
 def checar():
     """Devolve {nome: (ok: bool|None, detalhe)}; None = não se aplica agora."""
     r = {}
@@ -152,6 +182,8 @@ def checar():
             except Exception:
                 faltando.append(m.group(0).split('?')[0])
         r['Arquivos do site (CSS/JS)'] = (not faltando, 'ok' if not faltando else 'falhou: ' + ', '.join(faltando))
+
+    r['Site com a versão mais nova'] = versao_no_ar()
 
     def dados(arq):
         # Se o certificado falhar, lê pelo http para separar "problema de cadeado" de "dado atrasado".

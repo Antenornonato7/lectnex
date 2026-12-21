@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
   deployments: read
@@ -70,6 +71,15 @@ jobs:
             if [ "$ULT" = "$HEAD" ] && [ "$FORCAR" != "true" ]; then echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo."; exit 0; fi
             if [ -n "$ULT" ] && git cat-file -e "$ULT" 2>/dev/null; then ARQ=$(git diff --name-only "$ULT" HEAD); else ARQ="*"; fi
             if [ "$FORCAR" != "true" ] && { [ "$ARQ" = "*" ] || eh_codigo "$ARQ"; }; then
+              # Publicação parada: o push do código pode ter sido cancelado pela fila do Pages. Se o código está na main há
+              # 20 min ou mais, nada está na fila e o teste não barrou esta versão, testa e publica (scripts/publicacao_parada.py).
+              if [ -n "$ULT" ] && git cat-file -e "$ULT" 2>/dev/null; then
+                DEC=$(python3 scripts/publicacao_parada.py "$ULT" "$HEAD" 2>&1 || echo esperar); echo "$DEC"
+                if [ "$(echo "$DEC" | tail -1)" = "publicar" ]; then
+                  echo "::warning::Publicação parada: $(echo "$DEC" | head -1)"
+                  echo "publicar=sim" >> "$GITHUB_OUTPUT"; echo "precisa=sim" >> "$GITHUB_OUTPUT"; exit 0
+                fi
+              fi
               echo "publicar=nao" >> "$GITHUB_OUTPUT"; echo "precisa=nao" >> "$GITHUB_OUTPUT"
               echo "Há código ainda não publicado (o push dele testa e publica, ou foi barrado). Robôs esperam."; exit 0
             fi
@@ -99,6 +109,7 @@ jobs:
           python3 tests/csp_guarda.py
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
+          python3 tests/publicacao_parada.py
           node tests/smoke.cjs http://localhost:8766
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
@@ -133,6 +144,11 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      # marca a versão publicada: o Monitor compara com a main e mostra na página Status se o site ficou para trás
+      - name: Marcar a versão publicada
+        env:
+          SHA: ${{ needs.testar.outputs.sha }}
+        run: printf '{"sha":"%s","publicado_em":"%s"}\n' "$SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" | sudo tee _site/versao.json
       - uses: actions/upload-pages-artifact@v3
       - id: deploy
         uses: actions/deploy-pages@v4
