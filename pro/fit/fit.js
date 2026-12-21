@@ -255,10 +255,52 @@ function sugg(eid, r) {
   const inc = S.unit === 'kg' ? (E.e === 'H' ? 2 : 2.5) : 5 / 2.20462;
   return mw + inc * (L.s.rate === 'facil' && COMP.has(slotOf(eid)) ? 2 : 1);
 }
+/* ---------- carga sugerida ----------
+   Ordem: (1) progressão (bateu a meta, sobe); (2) carga que você escolheu na rotina; (3) a da última vez; (4) estimativa inicial.
+   Estimativa inicial: 1RM estimado = peso do corpo × razão do exercício × nível × referência; a carga de trabalho sai da
+   fórmula de Epley com 2 repetições de folga no topo da faixa: carga = 1RM / (1 + (reps + 2) / 30). Arredonda pelo equipamento.
+   Razões: valores médios conservadores de iniciantes (1RM ÷ peso do corpo); halteres e polias por lado/mão quando é o caso. */
+const R1 = {
+  'supino-reto':.75,'supino-incl':.62,'supino-halter':.30,'supino-incl-halter':.26,'supino-maquina':.70,'crucifixo':.14,'crossover':.12,'voador':.45,
+  'puxada-frontal':.70,'remada-curvada':.65,'remada-unilateral':.32,'remada-baixa':.70,'remada-cavalinho':.60,'remada-maquina':.70,'pulldown':.35,'terra':1.25,'encolhimento':.45,
+  'desenv-halter':.20,'desenv-militar':.48,'desenv-maquina':.50,'elev-lateral':.08,'elev-lateral-polia':.07,'elev-frontal':.09,'crucifixo-inv':.07,'face-pull':.30,
+  'rosca-direta':.35,'rosca-alternada':.15,'rosca-martelo':.16,'rosca-scott':.30,'rosca-concentrada':.13,'rosca-polia':.30,
+  'triceps-corda':.32,'triceps-barra':.38,'triceps-testa':.30,'triceps-frances':.20,'supino-fechado':.62,
+  'agachamento':1.0,'agach-goblet':.35,'leg-press':2.0,'hack':1.2,'extensora':.60,'bulgaro':.20,'afundo':.20,
+  'stiff':.80,'terra-romeno':.30,'flexora-mesa':.40,'flexora-cadeira':.45,'hip-thrust':1.10,'abdutora':.65,'gluteo-polia':.15,
+  'panturrilha-pe':1.0,'panturrilha-sentado':.60,'panturrilha-uni':.20,'abd-polia':.45,'kb-swing':.20
+};
+const LVM = {ini:.85, int:1.2, avc:1.5};
+const UPPER = new Set(['Peito','Costas','Ombros','Bíceps','Tríceps']);
+function wStep(E) { const kg = S.unit === 'kg'; return E.e === 'B' ? (kg ? 2.5 : 5 / 2.20462) : E.e === 'H' || E.e === 'K' ? (kg ? 1 : 2.5 / 2.20462) : (kg ? 2.5 : 5 / 2.20462); }
+function estLoad(eid, r) {
+  const E = exOf(eid), p = S.prof, k = R1[eid];
+  if (!k || !p?.bw || E.t === 't') return null;
+  const sx = p.sex === 'f' ? (UPPER.has(E.g) ? .55 : .7) : p.sex === 'm' ? 1 : (UPPER.has(E.g) ? .78 : .85);
+  const one = p.bw * k * (LVM[p.level] || 1) * sx;
+  const reps = topR(r) || 10;
+  let w = one / (1 + (reps + 2) / 30);
+  const st = wStep(E);
+  w = Math.max(st, Math.floor(w / st) * st);
+  if (E.e === 'B') w = Math.max(w, /rosca|testa/.test(eid) ? (S.unit === 'kg' ? 10 : 25 / 2.20462) : (S.unit === 'kg' ? 20 : 45 / 2.20462));
+  return w;
+}
+function loadFor(x, lite) {
+  const E = exOf(x.e); if (E.t === 't' || E.e === 'C' || E.e === 'E') return null;
+  const sg = lite ? null : sugg(x.e, x.r);
+  const L = lastSes(x.e), lw = L ? Math.max(...L.x.sets.map(t => t.w || 0)) : 0;
+  if (sg) return {w:sg, src:'sobe'};
+  if (x.w && (!L || (x.wAt || 0) > L.s.date)) return {w:x.w, src:'sua'};
+  if (lw) return {w:lw, src:'ult'};
+  if (x.w) return {w:x.w, src:'sua'};
+  const e = estLoad(x.e, x.r); return e ? {w:e, src:'est'} : null;
+}
+const SRCN = {sobe:'subir', sua:'sua escolha', ult:'última vez', est:'sugerida'};
 const slotOf = eid => { for (const d of S.plan?.days || []) for (const x of d.ex) if (x.e === eid) return x.slot; return ''; };
 
 /* ---------- ícones ---------- */
 const IC = {
+  pen: '<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
   eq: '<svg class="eqi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>',
   swap: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
   chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -277,6 +319,8 @@ const QS = [
   {k:'min', t:'Quanto tempo você tem por treino?', o:[[30,'30 minutos',''],[45,'45 minutos',''],[60,'1 hora',''],[75,'1 hora e 15',''],[90,'1 hora e meia','']]},
   {k:'local', t:'Onde você treina?', o:[['completa','Academia completa','Máquinas, polias, barras e halteres'],['pequena','Academia pequena','Halteres, barra e poucas máquinas'],['casa','Em casa com halteres',''],['corpo','Só com o peso do corpo','']]},
   {k:'focus', m:1, t:'Quer dar mais atenção a algum grupo?', h:'Pode escolher mais de um, ou nenhum.', o:[['Peito','Peito',''],['Costas','Costas',''],['Ombros','Ombros',''],['Braços','Braços',''],['Pernas','Pernas',''],['Glúteos','Glúteos',''],['Abdômen','Abdômen','']]},
+  {k:'bw', n:1, t:'Quanto você pesa?', h:'Serve para sugerir a carga inicial de cada exercício. Você pode trocar qualquer carga depois.'},
+  {k:'sex', t:'Para calcular a carga inicial, use a referência de…', h:'Homens e mulheres costumam começar com cargas diferentes nos exercícios de tronco.', o:[['m','Homem',''],['f','Mulher',''],['x','Prefiro não dizer','O app usa uma média e você ajusta']]},
   {k:'lim', m:1, t:'Tem alguma região que precisa poupar?', h:'O app evita exercícios que forçam essa região.', o:[['joelho','Joelho',''],['lombar','Lombar',''],['ombro','Ombro',''],['punho','Punho ou cotovelo','']]}
 ];
 function vQuiz() {
@@ -285,9 +329,10 @@ function vQuiz() {
   return `<div class="quiz"><div class="in">
   <div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div>${S.prof ? '<button class="btn dk" data-a="quizCancel">Cancelar</button>' : ''}</div>
   <div class="qbar">${QS.map((_, k) => `<i class="${k <= q.i ? 'on' : ''}"></i>`).join('')}</div>
-  ${q.i === 0 && !S.prof ? '<p class="eb">Vamos montar a sua rotina. São 7 perguntas rápidas.</p>' : `<p class="eb">Pergunta ${q.i + 1} de ${QS.length}</p>`}
+  ${q.i === 0 && !S.prof ? `<p class="eb">Vamos montar a sua rotina. São ${QS.length} perguntas rápidas.</p>` : `<p class="eb">Pergunta ${q.i + 1} de ${QS.length}</p>`}
   <h2 class="h1" style="font-size:clamp(30px,8vw,40px)">${Q.t}</h2>${Q.h ? `<p class="meta">${Q.h}</p>` : ''}
-  ${Q.o.map(([v, t, s]) => `<button class="opt" data-a="qopt" data-v="${v}" aria-pressed="${sel(v)}">${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}
+  ${Q.n ? `<div class="bwin"><input id="qbw" inputmode="decimal" placeholder="${S.unit === 'kg' ? '75' : '165'}" value="${a ? fw(a) : ''}" aria-label="Seu peso em ${S.unit}"><span>${S.unit}</span></div><button class="pri" data-a="qbw">Continuar</button><button class="btn dk" data-a="qbwSkip">Pular</button>`
+    : Q.o.map(([v, t, s]) => `<button class="opt" data-a="qopt" data-v="${v}" aria-pressed="${sel(v)}">${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}
   <div class="row" style="margin-top:6px">${q.i ? '<button class="btn dk" data-a="qback">Voltar</button>' : ''}<div style="flex:1">${Q.m ? `<button class="pri" data-a="qnext">${q.i === QS.length - 1 ? 'Montar minha rotina' : ((a || []).length ? 'Continuar' : 'Nenhum, continuar')}</button>` : ''}</div></div>
   </div></div>`;
 }
@@ -369,8 +414,10 @@ const dlS = s => Math.max(1, Math.round(s * 0.6));
 function xrow(x, k, where, T) {
   const E = exOf(x.e), lite = T && (T.back || T.dl || T.ramp), sg = lite ? null : sugg(x.e, x.r);
   const ns = T?.dl ? dlS(x.s) : x.s;
+  const ld = loadFor(x, lite), adj = T?.back ? T.back.pct : T?.ramp || 0;
+  const lw = ld ? (ld.src === 'ult' || ld.src === 'sua' ? pctW(ld.w, adj) : ld.w) : null;
   return `<div class="xr"><button class="th" data-a="info" data-id="${esc(E.id)}" data-w="${where}" data-k="${k}" aria-label="Como fazer ${esc(E.n)}">${thumb(E)}<i>i</i></button>
-  <div><b>${esc(E.n)}</b><span class="mut">${ns} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${sg ? `<div class="sm" style="color:var(--tealD);font-weight:600">Suba para ${fw(sg)} ${S.unit}</div>` : ''}</div>
+  <div><b>${esc(E.n)}</b><span class="mut">${ns} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${lw ? `<button class="ld ${ld.src}" data-a="setLoad" data-w="${where}" data-k="${k}" aria-label="Trocar a carga de ${esc(E.n)}"><b>${fw(lw)} ${S.unit}</b><span>${SRCN[ld.src]}</span>${IC.pen}</button>` : ''}</div>
   <button class="sw" data-a="swap" data-w="${where}" data-k="${k}" aria-label="Trocar exercício">${IC.swap}</button></div>`;
 }
 function vHome() {
@@ -432,7 +479,7 @@ function exCard(x, i) {
   const sg = adj || S.cur?.dl ? null : sugg(x.e, x.r);
   const rows = x.sets.map((t, j) => {
     const p = prev?.[j];
-    const pw = j > 0 && x.sets[j - 1].w != null ? x.sets[j - 1].w : (sg ?? pctW(p?.w ?? null, adj));
+    const pw = j > 0 && x.sets[j - 1].w != null ? x.sets[j - 1].w : (x.w0 ?? sg ?? pctW(p?.w ?? null, adj));
     const pr = j > 0 && x.sets[j - 1].r != null ? x.sets[j - 1].r : (p?.r ?? (topR(x.r) || ''));
     return `<div class="set ${t.done ? 'done' : ''}"><span class="n">${j + 1}</span><span class="pv">${p ? (p.w ? fw(p.w) + '×' : '') + p.r : '–'}</span>
     <input id="w-${i}-${j}" inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${t.w != null ? fw(t.w) : ''}" placeholder="${pw ? fw(pw) : (isT ? '–' : '')}" aria-label="Carga da série ${j + 1}">
@@ -440,7 +487,7 @@ function exCard(x, i) {
     <button class="ck" data-a="done" data-i="${i}" data-j="${j}" aria-label="Concluir série ${j + 1}">${IC.chk}</button></div>`;
   }).join('');
   return `<section class="card ${nd < x.sets.length ? 'wk' : ''}">${head}
-  ${sg ? `<div class="tip">Você bateu a meta na última vez. Tente ${fw(sg)} ${S.unit}.</div>` : adj && prev?.some(t => t.w) ? `<div class="tip">Volta da pausa: a carga sugerida já está ${adj}% menor que a última vez.</div>` : ''}
+  ${sg ? `<div class="tip">Você bateu a meta na última vez. Tente ${fw(sg)} ${S.unit}.</div>` : !prev && x.w0 ? `<div class="tip">Carga sugerida para você: ${fw(x.w0)} ${S.unit}${exOf(x.e).e === 'H' ? ' em cada halter' : ''}. Se ficar leve ou pesada, ajuste na próxima série.</div>` : adj && prev?.some(t => t.w) ? `<div class="tip">Volta da pausa: a carga sugerida já está ${adj}% menor que a última vez.</div>` : ''}
   <div class="set hd"><span class="n">Série</span><span>Anterior</span><span style="text-align:center">${S.unit}</span><span style="text-align:center">${isT ? 'Seg' : 'Reps'}</span><span></span></div>${rows}
   <div class="row" style="margin-top:8px"><button class="btn" data-a="addSet" data-i="${i}">+ Série</button><button class="btn" data-a="rmSet" data-i="${i}">− Série</button><span style="flex:1"></span>
   <button class="sw" data-a="swap" data-w="cur" data-k="${i}" aria-label="Trocar exercício">${IC.swap}</button><button class="sw" data-a="mvEx" data-i="${i}" aria-label="Subir exercício">${IC.up}</button><button class="sw danger" data-a="rmEx" data-i="${i}" aria-label="Remover exercício">${IC.x}</button></div></section>`;
@@ -456,7 +503,7 @@ function vRotina() {
    <div class="row" style="flex-wrap:nowrap"><svg class="letter" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2.5L41 12.8V33.2L23 43.5L5 33.2V12.8Z" fill="#14B3A6"/><text x="23" y="29" text-anchor="middle" font-family="Anton" font-size="18" fill="#0E1C3A">${esc(d.l)}</text></svg>
    <input id="dn-${k}" class="dname" data-f="dname" data-k="${k}" value="${esc(d.name)}" aria-label="Nome do treino ${esc(d.l)}"></div>
    ${d.ex.map((x, m) => { const E = exOf(x.e); return `<div class="pe"><div class="tp"><button class="th s" data-a="info" data-id="${esc(E.id)}" data-w="rot" data-k="${k}" data-m="${m}" aria-label="Como fazer">${thumb(E)}</button><b style="font-size:16px">${esc(E.n)}</b><div class="row" style="flex-wrap:nowrap;gap:0"><button class="sw" data-a="swap" data-w="rot" data-k="${k}" data-m="${m}" aria-label="Trocar">${IC.swap}</button><button class="sw" data-a="mvPEx" data-k="${k}" data-m="${m}" aria-label="Subir">${IC.up}</button><button class="sw danger" data-a="rmPEx" data-k="${k}" data-m="${m}" aria-label="Remover">${IC.x}</button></div></div>
-    <div class="ins"><label>Séries<input id="ps-${k}-${m}" inputmode="numeric" data-f="ps" data-k="${k}" data-m="${m}" value="${x.s}"></label><label>${E.t === 't' ? 'Segundos' : 'Repetições'}<input id="pr-${k}-${m}" data-f="pr" data-k="${k}" data-m="${m}" value="${esc(x.r)}"></label><label>Descanso (s)<input id="pt-${k}-${m}" inputmode="numeric" data-f="pt" data-k="${k}" data-m="${m}" value="${x.rest}"></label></div></div>`; }).join('')}
+    <div class="ins"><label>Séries<input id="ps-${k}-${m}" inputmode="numeric" data-f="ps" data-k="${k}" data-m="${m}" value="${x.s}"></label><label>${E.t === 't' ? 'Segundos' : 'Repetições'}<input id="pr-${k}-${m}" data-f="pr" data-k="${k}" data-m="${m}" value="${esc(x.r)}"></label><label>Descanso (s)<input id="pt-${k}-${m}" inputmode="numeric" data-f="pt" data-k="${k}" data-m="${m}" value="${x.rest}"></label>${(() => { const ld = loadFor(x); return ld ? `<label>Carga (${S.unit})<input id="pw-${k}-${m}" inputmode="decimal" data-f="pw" data-k="${k}" data-m="${m}" value="${x.w ? fw(x.w) : ''}" placeholder="${fw(ld.w)}"></label>` : ''; })()}</div></div>`; }).join('')}
    <div class="row"><button class="btn" data-a="addPEx" data-k="${k}">+ Exercício</button><span style="flex:1"></span>${P.days.length > 1 ? `<button class="ghost danger" data-a="rmDay" data-k="${k}">Excluir treino ${esc(d.l)}</button>` : ''}</div></section>`).join('')}
    ${P.days.length < 6 ? '<button class="btn" data-a="addDay">+ Adicionar um treino</button>' : ''}</div>`;
 }
@@ -538,6 +585,7 @@ function vSet() {
   <section class="card"><h3>Como seu treino se ajusta</h3><ul class="rules">
    <li><b>Sequência:</b> a rotina segue a ordem A, B, C… Se você faltar um dia, o próximo treino é o que ficou pendente, não o do dia da semana.</li>
    <li><b>Volta após pausa:</b> com 5 dias ou mais sem treinar, o primeiro treino é um corpo inteiro com uma série a menos e carga uns 10% menor (20% depois de 2 semanas).</li>
+   <li><b>Carga sugerida:</b> no começo, a carga sai do seu peso, do seu nível e do exercício, com 2 repetições de folga. Depois, vale a da última vez. Toque na carga para trocar quando quiser.</li>
    <li><b>Progressão:</b> quando você faz o topo das repetições em todas as séries, o app sugere subir a carga no próximo treino.</li>
    <li><b>Semana leve:</b> depois de dois treinos seguidos marcados como pesados, o app oferece um ciclo com menos séries e a mesma carga.</li>
    <li><b>Sem repetir:</b> a cada 4 semanas, os exercícios auxiliares trocam sozinhos; os principais ficam para você medir a evolução.</li>
@@ -658,7 +706,7 @@ function startWorkout(di) {
   const d = di == null ? T.d : planDay(di);
   const back = d === T.P.back, dl = !back && T.dl && d === T.d;
   const adj = back ? d.pct : T.ramp || 0;
-  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', back:back ? d.gap : 0, adj, dl, ex:d.ex.map(x => { const n = dl ? dlS(x.s) : x.s; return {e:x.e, s:n, r:x.r, rest:x.rest, slot:x.slot, sets:Array.from({length:n}, () => ({w:null, r:null, done:false}))}; })};
+  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', back:back ? d.gap : 0, adj, dl, ex:d.ex.map(x => { const n = dl ? dlS(x.s) : x.s; const ld = loadFor(x, back || dl || adj); return {e:x.e, s:n, r:x.r, rest:x.rest, slot:x.slot, w0:ld ? (ld.src === 'ult' || ld.src === 'sua' ? pctW(ld.w, adj) : ld.w) : null, sets:Array.from({length:n}, () => ({w:null, r:null, done:false}))}; })};
   ui.pick = null; ui.exp = null; save(); wake(); go('treino');
 }
 function finish(force) {
@@ -699,14 +747,24 @@ const A = {
     if (Q.m) { const a = ui.q.a[Q.k] = ui.q.a[Q.k] || []; const i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); render(); }
     else { ui.q.a[Q.k] = v; A.qnext(); } },
   qback: () => { ui.q.i--; render(); },
+  qbw: () => { const v = num($('#qbw')?.value); if (v == null || v < 30 || v > (S.unit === 'kg' ? 250 : 550)) { toast('Informe seu peso em ' + S.unit + ', ou toque em Pular'); return; } ui.q.a.bw = Math.round(fromU(v) * 10) / 10; A.qnext(); },
+  qbwSkip: () => { ui.q.a.bw = null; A.qnext(); },
   qnext: () => {
     if (ui.q.i < QS.length - 1) { ui.q.i++; render(); $('#view').scrollTop = 0; return; }
     const a = ui.q.a, had = !!S.prof;
-    S.prof = {goal:a.goal, level:a.level, days:a.days, min:a.min, local:a.local, focus:a.focus || [], lim:a.lim || [], at:Date.now()};
+    S.prof = {goal:a.goal, level:a.level, days:a.days, min:a.min, local:a.local, focus:a.focus || [], lim:a.lim || [], bw:a.bw || null, sex:a.sex || 'x', at:Date.now()};
     S.plan = gen(S.prof, 0); ui.q = null; ui.pick = null; save(true); go('treino');
     toast(had ? 'Rotina refeita com as novas respostas' : 'Sua rotina está pronta');
   },
   pickDay: d => { const k = +d.k; ui.pick = k < 0 || (k === S.plan.next && !todayInfo()?.back) ? null : k; render(); },
+  setLoad: d => { const T = todayInfo(); const x = d.w === 'plan' ? planDay(T.di).ex[+d.k] : null; if (!x) return; const E = exOf(x.e), ld = loadFor(x);
+    ui.ld = {di:T.di, k:+d.k};
+    sheet(`<div><h3 style="font-size:21px">Carga de ${esc(E.n)}</h3><p class="sm mut">${ld ? 'Agora: ' + fw(ld.w) + ' ' + S.unit + ' (' + ({sobe:'o app sugere subir', sua:'sua escolha', ult:'a da última vez', est:'sugerida para você'})[ld.src] + ').' : ''} A carga que você escolher fica salva para os próximos treinos até você registrar uma série nova.</p></div>
+    <div class="bwin"><input id="ldv" inputmode="decimal" value="${ld ? fw(ld.w) : ''}" aria-label="Carga em ${S.unit}"><span>${S.unit}</span></div>
+    ${E.e === 'H' ? '<p class="sm mut">Carga de cada halter.</p>' : ''}
+    <button class="pri" data-a="ldSave">Salvar carga</button>${x.w ? '<button class="btn" data-a="ldReset">Voltar para a sugestão do app</button>' : ''}<button class="btn" data-a="close">Cancelar</button>`); },
+  ldSave: () => { const v = num($('#ldv')?.value), s = ui.ld; if (v == null || v <= 0 || v > 999) { toast('Informe a carga em ' + S.unit); return; } const x = planDay(s.di).ex[s.k]; x.w = fromU(v); x.wAt = Date.now(); save(true); close(); render(); toast('Carga salva'); },
+  ldReset: () => { const s = ui.ld, x = planDay(s.di).ex[s.k]; delete x.w; delete x.wAt; save(true); close(); render(); toast('Voltou para a sugestão'); },
   deload: () => { S.plan.deload = {n:S.plan.days.length, at:Date.now()}; save(true); render(); toast('Semana leve ligada'); },
   start: () => startWorkout(ui.pick),
   newPhase: () => ask('Trocar as variações dos exercícios? A divisão dos treinos continua igual, e suas mudanças manuais na rotina serão substituídas.', 'Variar exercícios', () => { const ph = (S.plan.phase || 0) + 1, nx = S.plan.next; S.plan = gen(S.prof, ph); S.plan.next = nx % S.plan.days.length; save(true); render(); toast('Nova fase pronta'); }),
@@ -774,6 +832,7 @@ const F = {
   dname: (t, d) => { S.plan.days[+d.k].name = t.value; save(true); },
   ps: (t, d) => { const v = parseInt(t.value); if (v > 0 && v < 13) { S.plan.days[+d.k].ex[+d.m].s = v; save(true); } },
   pr: (t, d) => { if (t.value.trim()) { S.plan.days[+d.k].ex[+d.m].r = t.value.trim(); save(true); } },
+  pw: (t, d) => { const x = S.plan.days[+d.k].ex[+d.m], v = num(t.value); if (t.value.trim() === '') { delete x.w; delete x.wAt; save(true); return; } if (v != null && v > 0 && v < 1000) { x.w = fromU(v); x.wAt = Date.now(); save(true); } },
   pt: (t, d) => { const v = parseInt(t.value); if (v >= 0 && v < 900) { S.plan.days[+d.k].ex[+d.m].rest = v; save(true); } },
   exq: t => { ui.exq = t.value; $('#exl').innerHTML = exList(ui.exq, ui.exg, 'info'); animate($('#exl')); },
   pkq: t => { ui.pk.q = t.value; $('#pkl').innerHTML = exList(ui.pk.q, ui.pk.g, 'pkSel'); animate($('#pkl')); },
