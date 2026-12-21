@@ -803,6 +803,15 @@ body.lx-ed-pagina { background: var(--ed-bg) !important; }
 .lx-ed-fech-linha.lx-ed-pos { stroke: var(--ed-positive); } .lx-ed-fech-linha.lx-ed-neg { stroke: var(--ed-negative); }
 .lx-ed-fech-base { stroke: var(--ed-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 @media (max-width: 479px) { .lx-ed-fech-grade { gap: 12px; } .lx-ed-fech-val { font-size: 16px; } }
+/* escolha do par no bloco "Agora" / "Fechamento" da manchete */
+.lx-ed-pares { display: flex; gap: 6px; margin: 8px 0 2px; width: 0; min-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lx-ed-pares::-webkit-scrollbar { display: none; }
+.lx-ed-par { flex: 0 0 auto; min-height: 36px; padding: 4px 12px; border: 1px solid var(--ed-border); border-radius: 999px; background: transparent; color: var(--ed-muted); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.lx-ed-par:hover { color: var(--ed-heading); }
+.lx-ed-par[aria-pressed="true"] { background: var(--ed-heading); border-color: var(--ed-heading); color: var(--ed-bg, #fff); }
+.lx-ed-par:focus-visible { outline: 2px solid #00796C; outline-offset: 1px; }
+@media (pointer: coarse) { .lx-ed-par { min-height: 44px; } }
+@media (min-width: 640px) { .lx-ed-pares { width: auto; flex-wrap: wrap; overflow-x: visible; } }
 
 /* secundárias: separadas por linha de 1 px */
 .lx-ed-secn + .lx-ed-secn { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-border); }
