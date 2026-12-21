@@ -1059,7 +1059,7 @@
         const borda = rodape ? '' : 'px-4 py-2.5 border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/[0.02]';
         return `<div class="lx-news-ok flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-mono text-[11px] ${borda}">
             <span class="${cx}"><i class="ph-fill ph-envelope-simple-open text-lect-teal"></i> ${txt} · <a href="${href}" data-lx-leitura-hoje class="font-bold text-lect-teal hover:underline" onclick="window.LX&&LX.track&&LX.track('assinante_leitura',{local:'${kind}'})">${rot} →</a></span>
-            <span class="flex flex-wrap items-center gap-x-4 gap-y-1">${tgBtn('link')}${dcBtn('link')}<button type="button" data-lx-push class="hidden items-center gap-1.5 text-lect-orange hover:underline font-bold"><i class="ph-bold ph-bell-ringing"></i>Alertas no celular</button><button type="button" data-lx-news-outro class="text-slate-500 hover:underline">outro e-mail</button></span></div>`;
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-1">${tgBtn('link')}${dcBtn('link')}${rodape ? '' : '<button type="button" data-lx-push class="hidden items-center gap-1.5 text-lect-orange hover:underline font-bold"><i class="ph-bold ph-bell-ringing"></i>Alertas no celular</button>'}<button type="button" data-lx-news-outro class="text-slate-500 hover:underline">outro e-mail</button></span></div>`;
     }
     function newsForms() {
         const user = LX.config.newsletter;
