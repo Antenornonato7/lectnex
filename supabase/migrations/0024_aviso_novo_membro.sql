@@ -5,6 +5,11 @@
 -- qualquer erro aqui vira só um WARNING no log do banco.
 -- Precisa da função resumo-mensal atualizada (com o tipo 'novo_membro'); sem ela, a chamada só volta sem enviar nada.
 
+-- leitura mínima para a função (service_role): quem é dono/membro e quando cada um entrou (como na 0009 e na 0013,
+-- neste projeto tabelas novas não dão leitura automática ao service_role)
+grant select (email, papel) on public.pro_autorizados to service_role;
+grant select (user_id, email, quando, autorizado) on public.pro_acessos to service_role;
+
 create or replace function public.lx_aviso_novo_membro() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin

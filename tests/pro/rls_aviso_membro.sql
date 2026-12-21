@@ -89,5 +89,9 @@ select pg_temp.espera('select count(*)::text from public.pro_acessos where user_
 -- 6. ninguém de fora chama a função do gatilho
 select pg_temp.espera('select has_function_privilege(''authenticated'', ''public.lx_aviso_novo_membro()'', ''execute'')::text', 'false', 'conta logada não executa o gatilho');
 select pg_temp.espera('select has_function_privilege(''anon'', ''public.lx_aviso_novo_membro()'', ''execute'')::text', 'false', 'visitante não executa o gatilho');
+select pg_temp.espera('select has_column_privilege(''service_role'', ''public.pro_autorizados'', ''papel'', ''select'')::text', 'true', 'função lê o papel de cada e-mail');
+select pg_temp.espera('select has_column_privilege(''service_role'', ''public.pro_acessos'', ''quando'', ''select'')::text', 'true', 'função lê quando cada um entrou');
+select pg_temp.espera('select has_column_privilege(''service_role'', ''public.pro_acessos'', ''navegador'', ''select'')::text', 'false', 'função não lê o navegador');
+select pg_temp.espera('select has_table_privilege(''service_role'', ''public.pro_acessos'', ''insert'')::text', 'false', 'função não grava acessos');
 select pg_temp.espera('select max(versao) from public.pro_migracoes', '0024_aviso_novo_membro', 'migração registrada');
 do $$ begin raise notice 'TODOS os testes do aviso de nova pessoa passaram'; end $$;
