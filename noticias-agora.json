@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:41-03:00",
+  "atualizado_em": "2026-12-21T13:43-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -171,11 +171,11 @@
     ],
     [
      "13:25",
-     166678.0
+     166656.0
     ],
     [
-     "13:26",
-     166694.0
+     "13:29",
+     166643.0
     ]
    ]
   },
@@ -408,11 +408,11 @@
     ],
     [
      "13:40",
-     5.6801
+     5.6825
     ],
     [
-     "13:41",
-     5.6825
+     "13:44",
+     5.682
     ]
    ]
   },
@@ -715,8 +715,21 @@
      "NEOE3",
      "OIBR3"
     ],
-    "ibov30": 0.05,
+    "ibov30": 0.01,
     "dolar30": 0.08
+   },
+   {
+    "hora": "13:15",
+    "titulo": "We're buying more shares of our other 2 financial stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.04
    }
   ]
  },
@@ -1120,6 +1133,17 @@
     "NEOE3",
     "OIBR3"
    ]
+  },
+  {
+   "titulo": "We're buying more shares of our other 2 financial stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+   "publicado": "2026-12-21T13:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1149,7 +1173,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:41-03:00",
+ "atualizado_em": "2026-12-21T13:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1170,6 +1194,17 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "We're buying more shares of our other 2 financial stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+   "publicado": "2026-12-21T13:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
