@@ -131,6 +131,30 @@ async function lembreteIrpf(sb: any, app: string, key: string) {
     return Response.json({ irpf: out });
 }
 
+// pessoa convidada (papel 'membro') entrou pela primeira vez: avisa só o(s) dono(s). Chamado pelo gatilho da migração 0024.
+export function textoNovoMembro(email: string, quando: Date) {
+    const hora = quando.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    return { titulo: 'Lectnex PRO · Nova pessoa entrou', corpo: `${email} entrou no PRO pela primeira vez (${hora}, Brasília). Ela vê só a área dela; os acessos ficam em Segurança.`, url: 'https://lectnex.com.br/pro/#/seguranca' };
+}
+// deno-lint-ignore no-explicit-any
+async function avisoNovoMembro(sb: any, app: string, key: string) {
+    const { data: aut } = await sb.from('pro_autorizados').select('email, papel');
+    const donos = (aut || []).filter((a: { papel: string }) => a.papel === 'dono').map((a: { email: string }) => a.email);
+    const membros = (aut || []).filter((a: { papel: string }) => a.papel === 'membro').map((a: { email: string }) => a.email);
+    if (!donos.length || !membros.length) return Response.json({ membro: 'ninguém para avisar' });
+    const { data: acc } = await sb.from('pro_acessos').select('user_id, email, quando').eq('autorizado', true).in('email', [...donos, ...membros]).order('quando', { ascending: true });
+    const uidDonos = [...new Set((acc || []).filter((a: { email: string }) => donos.includes(a.email)).map((a: { user_id: string }) => a.user_id))] as string[];
+    // primeiro acesso de cada membro; só os que aconteceram nos últimos 15 minutos
+    const primeiro = new Map<string, { email: string; quando: string }>();
+    for (const a of (acc || []) as { user_id: string; email: string; quando: string }[]) if (membros.includes(a.email) && !primeiro.has(a.user_id)) primeiro.set(a.user_id, a);
+    const recentes = [...primeiro.entries()].filter(([, a]) => Date.now() - new Date(a.quando).getTime() < 15 * 60e3), out: string[] = [];
+    for (const [uidM, a] of recentes) {
+        const t = textoNovoMembro(a.email, new Date(a.quando));
+        for (const uidD of uidDonos) out.push(await push(app, key, uidD, `membro:${uidM}:${uidD}`, t.titulo, t.corpo, t.url));
+    }
+    return Response.json({ membro: out.length ? out : 'nenhum primeiro acesso recente' });
+}
+
 export async function tratar(req: Request): Promise<Response> {
     if (req.method !== 'POST') return new Response('método não permitido', { status: 405 });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -144,6 +168,7 @@ export async function tratar(req: Request): Promise<Response> {
     if (corpo.tipo === 'indicador') return vigiaIndicador(sb, app, key);
     if (corpo.tipo === 'darf') return lembreteDarf(sb, app, key);
     if (corpo.tipo === 'irpf') return lembreteIrpf(sb, app, key);
+    if (corpo.tipo === 'novo_membro') return avisoNovoMembro(sb, app, key);
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
     // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
     const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');

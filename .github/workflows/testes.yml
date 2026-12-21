@@ -49,6 +49,7 @@ jobs:
           ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
           bash tests/pro/rls.sh
           bash tests/pro/rls.sh tests/pro/rls_segunda_conta.sql
+          bash tests/pro/rls.sh tests/pro/rls_aviso_membro.sql
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:

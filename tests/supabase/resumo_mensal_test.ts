@@ -1,6 +1,6 @@
 // Uso: deno test tests/supabase/resumo_mensal_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { mesFechado, montarTexto, diaDePregao, diasUteisAte, textoIrpf } = await import('../../supabase/functions/resumo-mensal/index.ts');
+const { mesFechado, montarTexto, diaDePregao, diasUteisAte, textoIrpf, textoNovoMembro } = await import('../../supabase/functions/resumo-mensal/index.ts');
 function assertEquals(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); }
 Deno.test('mês fechado no horário de Brasília', () => {
     assertEquals(mesFechado(new Date('2026-12-01T12:07:00Z')), { mes: '2026-11', prox: '2026-12' });
@@ -35,4 +35,11 @@ Deno.test('lembrete do IR: março abre, maio é reta final, antes de 2028 aponta
     assertEquals(m28.titulo, 'Lectnex PRO · Reta final do IR 2028');
     assertEquals(m28.corpo.includes('31/12/2027'), true);
     assertEquals(m28.chave, '2028:final');
+});
+
+Deno.test('aviso de nova pessoa: hora de Brasília e link para Segurança', () => {
+    const t = textoNovoMembro('convidada@exemplo.com', new Date('2026-12-21T13:05:00Z'));
+    assertEquals(t.titulo, 'Lectnex PRO · Nova pessoa entrou');
+    if (!t.corpo.startsWith('convidada@exemplo.com entrou no PRO pela primeira vez (21/12, 10:05, Brasília)')) throw new Error(t.corpo);
+    assertEquals(t.url, 'https://lectnex.com.br/pro/#/seguranca');
 });
