@@ -9,7 +9,7 @@ if (!L.ouvindo) {
   L.ouvindo = true;
 }
 const get = async n => URL.createObjectURL(await (await fetch(BASE + n)).blob());
-const vid = url => new Promise((res, rej) => { const v = document.createElement('video'); v.src = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+const vid = url => new Promise((res, rej) => { const v = document.createElement('video'); v.src = url; v.muted = false; v.volume = 1; v.playsInline = true; v.preload = 'auto';
   v.oncanplaythrough = () => res(v); v.onerror = () => rej(new Error('video ' + url)); v.load(); });
 L.fontes = async () => {
   for (const [fam, file, w] of [['LInter', 'Inter-800.ttf', '800'], ['LMono', 'JetBrainsMono-600.ttf', '600']]) {
@@ -49,7 +49,10 @@ L.montar = async (plano) => {
   }
   const ac = new AudioContext(); await ac.resume();
   const buf = await ac.decodeAudioData(await (await fetch(BASE + 'trilha.m4a')).arrayBuffer());
-  const src = ac.createBufferSource(); src.buffer = buf; const dest = ac.createMediaStreamDestination(); src.connect(dest);
+  const dest = ac.createMediaStreamDestination();
+  // trilha baixa por baixo das falas; o som de cada cena (vozes do Gemini) entra cheio
+  const src = ac.createBufferSource(); src.buffer = buf; const gT = ac.createGain(); gT.gain.value = plano.trilha ?? 0.22; src.connect(gT).connect(dest);
+  for (const it of itens) { const s = ac.createMediaElementSource(it.v); const g = ac.createGain(); g.gain.value = it.vol ?? (it.tipo === 'cena' ? 1 : 0); s.connect(g).connect(dest); }
   const st = c.captureStream(30); st.addTrack(dest.stream.getAudioTracks()[0]);
   const rec = new MediaRecorder(st, { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', videoBitsPerSecond: 5e6, audioBitsPerSecond: 160000 });
   const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
