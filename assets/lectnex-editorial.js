@@ -193,18 +193,20 @@
     }
     function fechamento(tent) {
         const el = $('ed-fech'); if (!el) return;
-        const e = LX.estadoMercado(); if (e.fase === 'aberto') { el.hidden = true; return; }
+        // durante o pregão vira "Agora": o mesmo bloco com a série de hoje, para a manchete não deixar espaço vazio
+        const aberto = LX.estadoMercado().fase === 'aberto', hoje = LX.iso(LX.todayBRT());
         const ib = LX.mesaAtivo && LX.mesaAtivo('IBOV'), us = LX.mesaAtivo && LX.mesaAtivo('USDBRL');
-        const ok = x => x && x.preco != null && Array.isArray(x.pontos) && x.pontos.length >= 6;
-        if (!ok(ib) && !ok(us)) { if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), 1000); return; }
+        const ok = x => x && x.preco != null && Array.isArray(x.pontos) && x.pontos.length >= 6 && (!aberto || x.data === hoje);
+        if (!ok(ib) && !ok(us)) { el.hidden = true; if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), aberto ? 3e4 : 1000); return; }
         const dia = (ok(ib) ? ib : us).data, dd = dia ? LX.parseISO(dia) : null;
+        const ultima = d => ok(d) ? d.pontos[d.pontos.length - 1][0] : '', hora = [ultima(ib), ultima(us)].filter(Boolean).sort().pop();
         const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
         const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
             <strong class="lx-ed-fech-val">${txt}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
             ${spark(d, larg, 56)}</div>` : '';
-        el.innerHTML = `<h3 class="lx-ed-h3">Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}</h3>
+        el.innerHTML = `<h3 class="lx-ed-h3">${aberto ? `Agora · pregão de hoje${hora ? ' até ' + hora.replace(':', 'h') : ''}` : `Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}`}</h3>
             <div class="lx-ed-fech-grade">${item('Ibovespa', ib, ok(ib) ? LX.num(ib.preco, 0) + ' pts' : '')}${item('Dólar comercial', us, ok(us) ? 'R$ ' + LX.num(us.preco, 4) : '')}</div>
-            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance)${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
+            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance${aberto ? ', atraso de ~15 min; atualiza sozinho' : ''})${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
         el.hidden = false;
     }
 
@@ -381,7 +383,7 @@
     Promise.all([pegarNoticias().then(n => ST.noticias = n), pegarNotas(), pegar('data/destaque.json').then(n => ST.destaque = n),
                  pegar('data/abertura.json').then(a => ST.abertura = a), pegar('data/mais-lidas.json').then(l => ST.lidas = l),
                  LX.dados('calendario').then(c => ST.cal = c), pegar('data/videos.json').then(v => ST.videos = v)]).finally(tudo);
-    setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
+    setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); try { fechamento(); } catch (err) { console.error(err); } const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
     // contagem regressiva: só o número muda a cada segundo; o bloco todo é refeito a cada 30 s (entra, muda de estado ou sai)
     setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (!s) plantao(); }, 1000);
     setInterval(() => { plantao(); proximo(); abertura(); }, 30000);
