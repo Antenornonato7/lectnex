@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T11:08-03:00",
+  "atualizado_em": "2026-12-21T11:38-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     166294.0
+     166490.0
     ],
     [
-     "10:53",
-     166493.0
+     "10:55",
+     166262.0
+    ],
+    [
+     "11:00",
+     166350.0
+    ],
+    [
+     "11:05",
+     166432.0
+    ],
+    [
+     "11:10",
+     166303.0
+    ],
+    [
+     "11:15",
+     166228.0
+    ],
+    [
+     "11:20",
+     166227.0
+    ],
+    [
+     "11:24",
+     166222.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.6666
+     5.6647
     ],
     [
-     "11:08",
-     5.6637
+     "11:10",
+     5.6696
+    ],
+    [
+     "11:15",
+     5.6652
+    ],
+    [
+     "11:20",
+     5.6687
+    ],
+    [
+     "11:25",
+     5.6736
+    ],
+    [
+     "11:30",
+     5.6722
+    ],
+    [
+     "11:35",
+     5.675
+    ],
+    [
+     "11:39",
+     5.6746
     ]
    ]
   },
@@ -300,8 +348,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.25
+    "ibov30": 0.19,
+    "dolar30": -0.28
    },
    {
     "hora": "10:45",
@@ -313,8 +361,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.01,
+    "dolar30": -0.01
    },
    {
     "hora": "10:48",
@@ -324,6 +372,61 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.04,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "10:56",
+    "titulo": "Boletim Focus: mercado eleva projeção da inflação para 2027",
+    "fonte": "Agência Brasil",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcUhEM3BEdVdjcXdXNE1zUmxfb3NxNVBxQTZYRnA0MjI1aVF0Q1IzMnVaSUhBVjlkeHpIaWNKR19QRWRYc2x2N2l1U0NGMHByWTBERzlMRFlPREU0SGlZQnI3Z1gwN3FtdW5jX0F2TndVTEF1QkJ1ZzA5QTJJSzlGUzVoVXhJdjlQaHg4bW1oZHY4dVQ4SndUNjg3ODNQd3k4Q0J2d3FsWXhyTTBMTDhVeWxxaU96dEduWEVzYU14RTFRZTNKZ0pBbFNTZUFZbWZFZkE?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.02,
+    "dolar30": 0.13
+   },
+   {
+    "hora": "11:05",
+    "titulo": "Ibovespa hoje vai a 167 mil pontos e renova máxima com alta disseminada na B3",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.13
+   },
+   {
+    "hora": "11:06",
+    "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHBRN2RSSWVFTVVfTGo4MWtTMlQwWmY1WVJsd1ZWQ2tUeFFKZWp4TTdOTVhyRlpFbXB0SkJTNmktaTNiaGI1RXByX3NsdE1oSnBueU04cEZiLVdLeFFkcE1GZXJNbUdSMU9BX014aWY0cHVNSnRzZDVkNjRwSzF1ck85b0VrVUN3b2xteHRhNnhQWC00STZteHhTTEtGZDhOSzdvdTBBQ091cnRmUnJ5VjNXdXRmSXY3REHSAb8BQVVfeXFMTzFSelVwd0ctVE1WUFNBZ0Etbk5LZUkxOVVnQlJMSTQ0WjVKSVJudGJ2S2Z5QWtiWXdJQnBFUEt2V2Zzcmw3VUVTQldLcVhQTl9lOWpfQWZFZFJ0SmtzNk9SdUlQNC01VE1tbUliNzZIWlBmUEV4SUhxM2pVeVdudUlIQ1c3ckhySzJoVlRVdkphTjk5cHBua09fQUs0OUNwV0l5MzVvR0ZvMmRnTUZtT2ctYVVORTVmLUhJUHJWejA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.18
+   },
+   {
+    "hora": "11:20",
+    "titulo": "Dow Jones hoje: Bolsas de NY sobem de olho na inflação dos EUA antes do Natal",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcG94bE53VEo3TThmc1dxNFNjVXplT04ybEI1U29aZjFBbnlUaHpzdnd2dDBQRVNuVGtETFhrNVRZVUNpUEg4NkJkbjU2N1FFT2llb1MtSVJiS0o3bm42cXhGcnd2dDl5REctTk9Cd0FKNkpCTER3ZW01dkdNQVlvTVpaSnE4bjUwcXQxVjItai1SdHVFc3Q4ZjV3a1l1YVQwLUo5a0VYVXRHdnJPODJzUjFDMGFuLXhfREhLNmxPdUxLM3NRU29ROV8tZ2tvSk5N0gHWAUFVX3lxTE1DMHAxYjJzR2l3VlFDd1FSRFpiNGIyeWY1OVRhZnpQaERBSmpmM0JFX0ZnTGUzVGVPSERYa0dTaVNNUl81elRHRGp3UGxhN2pRaWFBZDVXZmw0Uzd6LVlQeFRnajFKZ0h6VUNkeVFqZEFkT1ZnUk94U0dsNGZkaFpTNUJ2cWRnLXpObVNlckxQZDVFSFU3Sy1nUThKRXpKWl9MbWtJNmxSWEtUNGt1dEtXc2VHcmMzX0E4SXVaZVZZTUVUbzlsX2FLOEdwVzVuWUZFTWZnQkE?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -610,6 +713,53 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Boletim Focus: mercado eleva projeção da inflação para 2027",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcUhEM3BEdVdjcXdXNE1zUmxfb3NxNVBxQTZYRnA0MjI1aVF0Q1IzMnVaSUhBVjlkeHpIaWNKR19QRWRYc2x2N2l1U0NGMHByWTBERzlMRFlPREU0SGlZQnI3Z1gwN3FtdW5jX0F2TndVTEF1QkJ1ZzA5QTJJSzlGUzVoVXhJdjlQaHg4bW1oZHY4dVQ4SndUNjg3ODNQd3k4Q0J2d3FsWXhyTTBMTDhVeWxxaU96dEduWEVzYU14RTFRZTNKZ0pBbFNTZUFZbWZFZkE?oc=5",
+   "publicado": "2026-12-21T10:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje vai a 167 mil pontos e renova máxima com alta disseminada na B3",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
+   "publicado": "2026-12-21T11:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHBRN2RSSWVFTVVfTGo4MWtTMlQwWmY1WVJsd1ZWQ2tUeFFKZWp4TTdOTVhyRlpFbXB0SkJTNmktaTNiaGI1RXByX3NsdE1oSnBueU04cEZiLVdLeFFkcE1GZXJNbUdSMU9BX014aWY0cHVNSnRzZDVkNjRwSzF1ck85b0VrVUN3b2xteHRhNnhQWC00STZteHhTTEtGZDhOSzdvdTBBQ091cnRmUnJ5VjNXdXRmSXY3REHSAb8BQVVfeXFMTzFSelVwd0ctVE1WUFNBZ0Etbk5LZUkxOVVnQlJMSTQ0WjVKSVJudGJ2S2Z5QWtiWXdJQnBFUEt2V2Zzcmw3VUVTQldLcVhQTl9lOWpfQWZFZFJ0SmtzNk9SdUlQNC01VE1tbUliNzZIWlBmUEV4SUhxM2pVeVdudUlIQ1c3ckhySzJoVlRVdkphTjk5cHBua09fQUs0OUNwV0l5MzVvR0ZvMmRnTUZtT2ctYVVORTVmLUhJUHJWejA?oc=5",
+   "publicado": "2026-12-21T11:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dow Jones hoje: Bolsas de NY sobem de olho na inflação dos EUA antes do Natal",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcG94bE53VEo3TThmc1dxNFNjVXplT04ybEI1U29aZjFBbnlUaHpzdnd2dDBQRVNuVGtETFhrNVRZVUNpUEg4NkJkbjU2N1FFT2llb1MtSVJiS0o3bm42cXhGcnd2dDl5REctTk9Cd0FKNkpCTER3ZW01dkdNQVlvTVpaSnE4bjUwcXQxVjItai1SdHVFc3Q4ZjV3a1l1YVQwLUo5a0VYVXRHdnJPODJzUjFDMGFuLXhfREhLNmxPdUxLM3NRU29ROV8tZ2tvSk5N0gHWAUFVX3lxTE1DMHAxYjJzR2l3VlFDd1FSRFpiNGIyeWY1OVRhZnpQaERBSmpmM0JFX0ZnTGUzVGVPSERYa0dTaVNNUl81elRHRGp3UGxhN2pRaWFBZDVXZmw0Uzd6LVlQeFRnajFKZ0h6VUNkeVFqZEFkT1ZnUk94U0dsNGZkaFpTNUJ2cWRnLXpObVNlckxQZDVFSFU3Sy1nUThKRXpKWl9MbWtJNmxSWEtUNGt1dEtXc2VHcmMzX0E4SXVaZVZZTUVUbzlsX2FLOEdwVzVuWUZFTWZnQkE?oc=5",
+   "publicado": "2026-12-21T11:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -639,7 +789,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T11:08-03:00",
+ "atualizado_em": "2026-12-21T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -655,10 +805,57 @@
  ],
  "noticias": [
   {
+   "titulo": "Ibovespa hoje bate os 167 mil pontos com alta disseminada na B3; só duas ações caem",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
+   "publicado": "2026-12-21T11:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+   "publicado": "2026-12-21T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHBRN2RSSWVFTVVfTGo4MWtTMlQwWmY1WVJsd1ZWQ2tUeFFKZWp4TTdOTVhyRlpFbXB0SkJTNmktaTNiaGI1RXByX3NsdE1oSnBueU04cEZiLVdLeFFkcE1GZXJNbUdSMU9BX014aWY0cHVNSnRzZDVkNjRwSzF1ck85b0VrVUN3b2xteHRhNnhQWC00STZteHhTTEtGZDhOSzdvdTBBQ091cnRmUnJ5VjNXdXRmSXY3REHSAb8BQVVfeXFMTzFSelVwd0ctVE1WUFNBZ0Etbk5LZUkxOVVnQlJMSTQ0WjVKSVJudGJ2S2Z5QWtiWXdJQnBFUEt2V2Zzcmw3VUVTQldLcVhQTl9lOWpfQWZFZFJ0SmtzNk9SdUlQNC01VE1tbUliNzZIWlBmUEV4SUhxM2pVeVdudUlIQ1c3ckhySzJoVlRVdkphTjk5cHBua09fQUs0OUNwV0l5MzVvR0ZvMmRnTUZtT2ctYVVORTVmLUhJUHJWejA?oc=5",
+   "publicado": "2026-12-21T11:06-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Treasury yields rise as holiday-shortened week begins",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
    "publicado": "2026-12-21T11:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Boletim Focus: mercado eleva projeção da inflação para 2027",
+   "fonte": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcUhEM3BEdVdjcXdXNE1zUmxfb3NxNVBxQTZYRnA0MjI1aVF0Q1IzMnVaSUhBVjlkeHpIaWNKR19QRWRYc2x2N2l1U0NGMHByWTBERzlMRFlPREU0SGlZQnI3Z1gwN3FtdW5jX0F2TndVTEF1QkJ1ZzA5QTJJSzlGUzVoVXhJdjlQaHg4bW1oZHY4dVQ4SndUNjg3ODNQd3k4Q0J2d3FsWXhyTTBMTDhVeWxxaU96dEduWEVzYU14RTFRZTNKZ0pBbFNTZUFZbWZFZkE?oc=5",
+   "publicado": "2026-12-21T10:56-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -744,31 +941,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe com reforma tributária e inflação dos EUA no radar; dólar cai",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPckZldEQ2SnhWLVEzS3R0cmxJSVo1amRoNHg3R05tNEhPYldYbkJxV1dOY1M2VWdYTGU5QTh1UGhFSDVRVDIwTlRMakpnWjFCVmtBMVdrLU1EeDlGZzdhT2dtNDktMlNvZ0VWaFBYbE9MMVg3ekJvWDBTTTdJcHZXcmhNWmx5SDdSSVJoMXAzUmhRVi1YY2xsdjdKN0JOU0hLZzBVNWJR?oc=5",
-   "publicado": "2026-12-21T09:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje sobe em semana de feriado e expectativa por dados de inflação",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeVBSYVhLY3VkTXV3a2ozSVhHOFhtd1k1UGM0YlB0MktKaTYybE5EU1RTdzM5Zm94NmVsX1FzcllEd2JhZGJyVk04UHdvTWJqa2lyLWdFU1d2TFQzbE45OVVoVWpTUE42QjdfS0VmVzkxeTZqZHdFU29Iek12NC1MaG1ZbktJTUUzMm04WmdFNWtpSGs4bmV1OW9BbFnSAaIBQVVfeXFMTV9RdEZ3NmxDbWdpbjU3emk2dFhoLWhBWlNJdk5XajJQazFNNGNKRkpDTl9ibDJVN2JjZXlKcjZaQmE4OU11TnVUUFcxTlJNeHJMMjVCVVZhTUFnQmRGWVZVVnFhMmV6SVBOS25Gc1hvM3g3TkFENEoyeXdRWU16aDU0Vm5IalBKelhMVUNHZkR2MHA1NUxSeElzUzdaVTc3WGV3?oc=5",
-   "publicado": "2026-12-21T09:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas preveem inflação mais alta e PIB e Selic menores no próximo ano",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/economistas-preveem-inflacao-mais-alta-e-pib-e-selic-menores-no-proximo-ano.shtml",
@@ -779,20 +951,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa reduz ganhos, mas mantém alta com Petrobras (PETR4) e externo positivo; dólar avança",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
-   "publicado": "2026-12-21T08:28-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
