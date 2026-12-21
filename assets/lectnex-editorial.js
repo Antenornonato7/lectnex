@@ -223,9 +223,9 @@
         const hora = ds.filter(ok).map(d => d.pontos[d.pontos.length - 1][0]).sort().pop();
         const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
         const item = (id, d) => { if (!ok(d)) return ''; const i = infoAtv(id);
-            return `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${i.nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
+            return `<button type="button" class="lx-ed-fech-it lx-ed-abrir" data-abrir="${id}" aria-label="${i.nome}: abrir o gráfico grande no Painel do pregão"><span class="lx-ed-fech-nome">${i.nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
             <strong class="lx-ed-fech-val">${i.txt(d)}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
-            ${spark(d, larg, 56, aberto ? i.sessao : 0)}</div>`; };
+            ${spark(d, larg, 56, aberto ? i.sessao : 0)}<span class="lx-ed-fech-ver" aria-hidden="true">ver gráfico grande ↓</span></button>`; };
         const temAcao = par.a.some(id => infoAtv(id).acao), us = par.a.includes('USDBRL') ? ds[par.a.indexOf('USDBRL')] : null;
         const botoes = PARES.map(p => `<button type="button" class="lx-ed-par" data-par="${p.id}" aria-pressed="${p === escolhido}">${p.rot}</button>`).join('');
         el.innerHTML = `<h3 class="lx-ed-h3">${aberto ? `Agora · pregão de hoje${hora ? ' até ' + hora.replace(':', 'h') : ''}` : `Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}`}</h3>
@@ -235,6 +235,8 @@
         if (!el.dataset.pares) {
             el.dataset.pares = '1';
             el.addEventListener('click', ev => {
+                const a = ev.target.closest('[data-abrir]');
+                if (a) { if (LX.mesaAbrir && LX.mesaAbrir(a.dataset.abrir)) LX.track && LX.track('agora_abrir', { id: a.dataset.abrir }); return; }
                 const b = ev.target.closest('[data-par]'); if (!b) return;
                 try { localStorage.setItem(PAR_KEY, b.dataset.par); } catch (e) { }
                 LX.track && LX.track('agora_par', { id: b.dataset.par });
