@@ -637,7 +637,7 @@
                 $('ms-var').className = 'block text-sm font-semibold mt-1 ' + cor(d && d.var);
                 $('ms-var').innerHTML = d && d.var != null ? `${pctTxt(d.var)}${d.varAbs != null ? ` (${sinal(d.varAbs)}${a.pre}${LX.num(Math.abs(d.varAbs), a.dec)})` : ''} <span class="font-normal text-slate-500">${d.base}</span>` : '<span class="text-slate-500 font-normal">variação indisponível</span>';
                 const sessao = d && d.pontos && d.data && d.data !== hojeISO() ? `<span class="font-bold text-slate-900 dark:text-white">Última sessão: ${LX.weekday(LX.parseISO(d.data))} ${LX.brShort(LX.parseISO(d.data))}</span>` : '';
-                $('ms-meta').innerHTML = d ? sessao + stCompleto(d) + [d.pontos ? `Período: ${d.data === hojeISO() ? 'hoje' : LX.brShort(LX.parseISO(d.data))}, ${d.pontos[0][0]}–${d.hora}` : '', `Fonte: ${d.fonte}`, d.st.secundario || ''].filter(Boolean).map(x => `<span>${x}</span>`).join('') : '<span>Cotação indisponível</span>';
+                $('ms-meta').innerHTML = d ? sessao + stCompleto(d) + [d.pontos ? `Período: ${d.data === hojeISO() ? 'hoje' : LX.brShort(LX.parseISO(d.data))}, ${d.pontos[0][0]}–${d.pontos[d.pontos.length - 1][0]}` : '', `Fonte: ${d.fonte}`, d.st.secundario || ''].filter(Boolean).map(x => `<span>${x}</span>`).join('') : '<span>Cotação indisponível</span>';
                 grafico(a);
             }
             function grafico(a) {
