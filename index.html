@@ -40,7 +40,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261220a">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261221h">
 </head>
 <body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -488,7 +488,7 @@
             let SEL = 'IBOV'; try { SEL = localStorage.getItem('lectnex-ativo') || 'IBOV'; } catch (_) { }
 
             /* ---------- estado ---------- */
-            const MKT = { amp: null, serie: null, arq: null, serieLida: null, cot: null, fx: null, cal: null, leitura: null, placar: null, noticias: [] };
+            const MKT = { sa: null, amp: null, serie: null, arq: null, serieLida: null, cot: null, fx: null, cal: null, leitura: null, placar: null, noticias: [] };
 
             // Índice e câmbio: série de 5 min (Yahoo, coletada pelo site) quando houver; senão, a última cotação disponível
             // status único da cotação (mesmo rótulo na faixa, no gráfico, na lista e no Modo Pregão)
@@ -538,8 +538,13 @@
                 const lista = [{ id: 'IBOV', nome: 'Ibovespa', sub: 'Índice à vista · B3', d: ativoIndice('ibov'), dec: 0, pre: '' },
                                { id: 'USDBRL', nome: 'Dólar comercial', sub: 'USD/BRL à vista (não é o contrato WDO)', d: ativoIndice('dolar'), dec: 4, pre: 'R$ ' }];
                 const itens = new Set(((MKT.cot && MKT.cot.itens) || []).map(x => x.ticker));
-                acoes().filter(a => itens.has(a.ticker)).forEach(a => lista.push({ id: a.ticker, nome: a.ticker, sub: (a.nome || '') + (a.setor ? ' · ' + a.setor : ''), acao: a, dec: 2, pre: 'R$ ',
-                    d: comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'brapi', base: 'no dia' }, 'b3', 30, 25) }));
+                acoes().filter(a => itens.has(a.ticker)).forEach(a => {
+                    const d = comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 30, 25);
+                    // série de 5 min do mesmo pregão da cotação (data/acoes-dia.json, gravada pelo coletor de cotações)
+                    const s = MKT.sa && MKT.sa.acoes && MKT.sa.acoes[a.ticker];
+                    if (s && Array.isArray(s.pontos) && s.pontos.length >= 2 && s.data === d.data) Object.assign(d, { pontos: s.pontos, anterior: s.anterior || null, fonte: 'Yahoo Finance · barras de 5 min' });
+                    lista.push({ id: a.ticker, nome: a.ticker, sub: (a.nome || '') + (a.setor ? ' · ' + a.setor : ''), acao: a, dec: 2, pre: 'R$ ', d });
+                });
                 return lista;
             }
             const stCurto = d => !d ? 'indisponível' : `<span class="${d.st.alerta ? 'text-amber-600 dark:text-amber-400' : ''}">${d.st.curto}</span>`;
@@ -606,7 +611,7 @@
                 // celular: seletor "Trocar ativo" com o nome do ativo atual
                 $('ms-trocar').innerHTML = cat.map(a => `<option value="${a.id}"${a.id === SEL ? ' selected' : ''}>${esc(a.id === 'USDBRL' ? 'Dólar comercial' : a.nome)}${a.d && a.d.var != null ? ' · ' + pctTxt(a.d.var) : ''}</option>`).join('');
                 const c = MKT.cot, ib = ativoIndice('ibov'), us = ativoIndice('dolar');
-                $('ms-lista-fonte').textContent = [ib && `Ibovespa: ${ib.fonte}`, us && `Dólar: ${us.fonte}`, c && `Ações: brapi (atraso de ~30 min), consultado às ${LX.hBRT(new Date(c.atualizado_em))}`].filter(Boolean).join(' · ');
+                $('ms-lista-fonte').textContent = [ib && `Ibovespa: ${ib.fonte}`, us && `Dólar: ${us.fonte}`, c && `Ações: Yahoo Finance (atraso de ~15 a 30 min), consultado às ${LX.hBRT(new Date(c.atualizado_em))}`].filter(Boolean).join(' · ');
             }
             function selecionar(id, foco) {
                 SEL = id; try { localStorage.setItem('lectnex-ativo', id); } catch (_) { }
@@ -637,16 +642,23 @@
             }
             function grafico(a) {
                 const box = $('ms-chart'), nota = $('ms-chart-nota'), d = a.d;
-                // sem série: nada de painel grande vazio nem curva inventada. Com valor confirmado → cartão compacto; sem valor → uma linha
+                // sem série de 5 min: gráfico diário de 3 meses (TradingView, dado real com atraso) no mesmo quadro, nunca um quadro vazio
                 if (!d || !d.pontos || d.pontos.length < 2) {
                     const link = a.acao ? `acoes/${a.id.toLowerCase()}.html` : null;
-                    box.style.height = 'auto';
-                    box.innerHTML = d && d.preco != null
-                        ? `<div class="mx-4 sm:mx-5 mb-2 px-3 py-2 border-l-2 border-slate-300 dark:border-slate-600 text-sm"><span class="text-slate-700 dark:text-slate-300">${a.acao ? 'Sem série intradiária gratuita para esta ação.' : 'Série intradiária indisponível agora.'} Último valor confirmado: <b>${a.pre}${LX.num(d.preco, a.dec)}</b>${d.var != null ? ` <b class="${cor(d.var)}">${pctTxt(d.var)}</b> <span class="text-slate-600 dark:text-slate-400">${esc(d.base)}</span>` : ''}.</span>${link ? ` <a href="${link}" class="font-mono text-xs font-bold text-lect-teal hover:underline whitespace-nowrap">Página de ${esc(a.id)} →</a>` : ''}</div>`
-                        : `<p class="mx-4 sm:mx-5 mb-2 text-sm text-slate-600 dark:text-slate-400">Nenhum valor disponível para ${esc(a.nome)} no momento.</p>`;
-                    nota.textContent = ''; box.setAttribute('aria-label', 'Gráfico indisponível'); return;
+                    const sym = a.id === 'IBOV' ? 'BMFBOVESPA:IBOV' : a.id === 'USDBRL' ? 'FX_IDC:USDBRL' : 'BMFBOVESPA:' + a.id;
+                    box.style.height = ''; box.onpointermove = box.onpointerdown = box.onpointerleave = null;
+                    const notaTV = `Gráfico diário dos últimos 3 meses (TradingView, com atraso): a série de 5 min ${a.acao ? 'desta ação' : 'deste ativo'} volta no próximo pregão${d && d.preco != null ? ` · último valor confirmado ${a.pre}${LX.num(d.preco, a.dec)}` : ''}${link ? ` · <a href="${link}" class="font-bold text-lect-teal hover:underline">Página de ${esc(a.id)} →</a>` : ''}`;
+                    if (box.dataset.tv === sym) { nota.innerHTML = notaTV; return; }   // já carregado: a atualização de cada minuto não recarrega o gráfico
+                    box.dataset.tv = sym;
+                    box.innerHTML = `<div class="tradingview-widget-container absolute inset-0 px-2 sm:px-3"><div class="tradingview-widget-container__widget h-full"></div></div>`;
+                    const sc = document.createElement('script');
+                    sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js'; sc.async = true;
+                    sc.textContent = JSON.stringify({ symbol: sym, width: '100%', height: '100%', locale: 'br', dateRange: '3M', colorTheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light', isTransparent: true, autosize: true, chartOnly: true, noTimeScale: false });
+                    box.firstElementChild.appendChild(sc);
+                    nota.innerHTML = notaTV;
+                    box.setAttribute('aria-label', `${a.nome}: gráfico diário dos últimos 3 meses`); return;
                 }
-                box.style.height = '';
+                box.style.height = ''; delete box.dataset.tv;
                 const pts = d.pontos, vals = pts.map(p => p[1]), ant = d.anterior;
                 const W = box.clientWidth || 700, H = box.clientHeight || 300, L = 8, R = 64, T = 12, B = 24;
                 const mn0 = Math.min(...vals, ant || Infinity), mx0 = Math.max(...vals, ant || -Infinity), pad = (mx0 - mn0) * 0.08 || mx0 * 0.001, mn = mn0 - pad, mx = mx0 + pad;
@@ -836,7 +848,8 @@
             function aplicarAoVivo(n) {
                 if (!n) return;
                 if (n.atualizado_em && (!MKT.noticiasEm || n.atualizado_em >= MKT.noticiasEm)) MKT.noticiasEm = n.atualizado_em;
-                if (n.mercado && (n.mercado.ibov || n.mercado.dolar)) MKT.serie = n.mercado;
+                // a série ao vivo do mesmo dia já arquivado não substitui o arquivo (lá está o fechamento oficial do dólar, corrigido)
+                if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !(MKT.arq && n.mercado.data && n.mercado.data <= MKT.arq.data)) MKT.serie = n.mercado;
                 MKT.noticias = [...(n.noticias || []), ...(n.hoje || [])].filter((x, i, arr) => x && x.titulo && arr.findIndex(y => y.titulo === x.titulo) === i)
                     .sort((a, b) => String(b.publicado || '').localeCompare(String(a.publicado || '')));
             }
@@ -854,14 +867,15 @@
                         }).catch(() => { });
                     });
             }
-            Promise.all([buscarAoVivo(), LX.dados('cotacoes').then(c => MKT.cot = c), LX.dados('calendario').then(c => MKT.cal = c), LX.dados('leitura').then(l => MKT.leitura = l), LX.dados('placar-termometro').then(p => MKT.placar = p), LX.dados('amplitude').then(x => MKT.amp = x)])
+            const pegarSeries = () => fetch('data/acoes-dia.json?t=' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { if (x) MKT.sa = x; });
+            Promise.all([buscarAoVivo(), pegarSeries(), LX.dados('cotacoes').then(c => MKT.cot = c), LX.dados('calendario').then(c => MKT.cal = c), LX.dados('leitura').then(l => MKT.leitura = l), LX.dados('placar-termometro').then(p => MKT.placar = p), LX.dados('amplitude').then(x => MKT.amp = x)])
                 .finally(() => { MKT.fx = LX.data && LX.data.fx && LX.data.fx.USDBRL || null; tudo(); });
             document.addEventListener('lx:fx', () => { MKT.fx = LX.data.fx.USDBRL || null; faixa(); if (!MKT.serie) { lista(); if (SEL === 'USDBRL') ativo(); } });
             document.addEventListener('lx:macro', faixa);
             setInterval(() => buscarAoVivo().then(() => { faixa(); lista(); ativo(); noticias(); info(); resumo(); }), 75000);
             // agenda: relê o calendário a cada 5 min; o topo e o calendário completo usam o mesmo arquivo e o mesmo status
             setInterval(() => LX.dados('calendario', true).then(c => { if (c) { MKT.cal = c; evento(); document.dispatchEvent(new CustomEvent('lx:calendario', { detail: c })); } }), 5 * 6e4);
-            setInterval(() => LX.dados('cotacoes', true).then(c => { if (c) { MKT.cot = c; lista(); faixa(); setores(); if (SEL !== 'IBOV' && SEL !== 'USDBRL') { ativo(); info(); } } }), 5 * 6e4);
+            setInterval(() => Promise.all([LX.dados('cotacoes', true), pegarSeries()]).then(([c]) => { if (c) { MKT.cot = c; lista(); faixa(); setores(); if (SEL !== 'IBOV' && SEL !== 'USDBRL') { ativo(); info(); } } }), 5 * 6e4);
             setInterval(evento, 30000);
             setInterval(() => LX.dados('amplitude', true).then(x => { if (x) { MKT.amp = x; termometro(); } }), 10 * 6e4);
             let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const a = catalogo().find(x => x.id === SEL); if (a) grafico(a); }, 150); });
@@ -919,7 +933,7 @@
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
-    <script src="assets/lectnex-editorial.js?v=20261220a" defer></script>
+    <script src="assets/lectnex-editorial.js?v=20261221h" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>

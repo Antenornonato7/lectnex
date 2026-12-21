@@ -93,7 +93,8 @@ def cotar_yahoo(ticker):
             req = urllib.request.Request(f'https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=5m&range=1d',
                                          headers={'User-Agent': 'Mozilla/5.0 (lectnex-coletor)'})
             with urllib.request.urlopen(req, timeout=20) as r:
-                m = json.load(r)['chart']['result'][0]['meta']
+                res = json.load(r)['chart']['result'][0]
+            m = res['meta']
             preco = m.get('regularMarketPrice')
             if preco is None:
                 raise ValueError('sem preço')
@@ -102,10 +103,29 @@ def cotar_yahoo(ticker):
             hora = datetime.fromtimestamp(t, timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z') if t else None
             return {'preco': round(float(preco), 2), 'var_pct': round((float(preco) / float(ant) - 1) * 100, 2) if ant else None,
                     'hora': hora, 'mcap': None, 'nome_longo': m.get('shortName') or m.get('longName'),
-                    'max52': num(m.get('fiftyTwoWeekHigh')), 'min52': num(m.get('fiftyTwoWeekLow')), 'vol': num(m.get('regularMarketVolume'), 0)}
+                    'max52': num(m.get('fiftyTwoWeekHigh')), 'min52': num(m.get('fiftyTwoWeekLow')), 'vol': num(m.get('regularMarketVolume'), 0),
+                    '_serie': serie_5min(res, ant)}
         except Exception as e:
             erro = e
     raise erro
+
+
+def serie_5min(res, anterior):
+    """Barras de 5 min do pregão (o mesmo pedido do preço, sem custo extra) → {'data', 'anterior', 'pontos': [['HH:MM', fech.]]}.
+    Alimenta o gráfico das ações no painel do Mercado Hoje (data/acoes-dia.json)."""
+    try:
+        ts, cl = res.get('timestamp') or [], res['indicators']['quote'][0].get('close') or []
+    except Exception:
+        return None
+    pts, dia = [], None
+    for t, c in zip(ts, cl):
+        if c is None:
+            continue
+        d = datetime.fromtimestamp(t, BRT)
+        dia = dia or d.date().isoformat()
+        if d.date().isoformat() == dia:
+            pts.append([d.strftime('%H:%M'), round(float(c), 2)])
+    return {'data': dia, 'anterior': round(float(anterior), 2) if anterior else None, 'pontos': pts} if len(pts) >= 2 else None
 
 
 def preco(tk):
@@ -184,7 +204,7 @@ def main():
             d, f = preco(tk)
             fontes[f] += 1
             cache[tk] = d
-            itens.append({'ticker': nome_tk, 'nome': nome, **{k: v for k, v in d.items() if k != 'mcap'}})
+            itens.append({'ticker': nome_tk, 'nome': nome, **{k: v for k, v in d.items() if k not in ('mcap', '_serie')}})
         except Exception as e:
             falhas.append(f'{tk}: {e}')
             if nome_tk in antigo:  # mantém o último valor bom
@@ -255,7 +275,29 @@ def main():
            'mapa_em': mapa_em, 'mapa': mapa, 'outras_em': outras_em, 'outras': outras,
            'mcap_em': mcap_em, 'mcap': {t: mc[t] for t in todos if mc.get(t)}}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    gravar_series(cache)
     print(f'{len(itens)} cotações gravadas, {len(falhas)} falhas · preço: {fontes["yahoo"]} Yahoo, {fontes["brapi"]} brapi · valor de mercado: {novos} atualizado(s) · Raio-X: {len(outras)} a mais')
+
+
+def gravar_series(cache):
+    """data/acoes-dia.json: a série de 5 min do último pregão de cada ação da faixa. Ação que falhou agora mantém a última série boa."""
+    arq = os.path.join(RAIZ, 'data', 'acoes-dia.json')
+    try:
+        velho = json.load(open(arq, encoding='utf-8')).get('acoes') or {}
+    except Exception:
+        velho = {}
+    acoes = {}
+    for tk, _ in ATIVOS:
+        if tk.startswith('^'):
+            continue
+        s = (cache.get(tk) or {}).get('_serie')
+        if s:
+            acoes[tk] = s
+        elif tk in velho:
+            acoes[tk] = velho[tk]
+    if acoes:
+        json.dump({'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'Yahoo Finance · barras de 5 min', 'acoes': acoes},
+                  open(arq, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
 if __name__ == '__main__':

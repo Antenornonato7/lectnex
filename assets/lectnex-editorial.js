@@ -321,23 +321,38 @@
     }
 
     /* ---------- blocos por tema ---------- */
+    // Até 3 notícias por tema: primeiro as das últimas 36 h; se faltar (fim de semana, madrugada), completa com as de até 72 h.
+    // Tema com menos de 3 divide a linha com o próximo tema também incompleto, para a grade de 3 colunas nunca ficar com buraco.
     function temas(usadas) {
         const { lista } = noticias(), fora = new Set(usadas.map(n => n.titulo)), agora = Date.now();
         const T = [['juros', 'Juros & Macro'], ['dolar', 'Dólar & Câmbio'], ['bolsa', 'Bolsa brasileira'], ['global', 'Mercados globais'], ['empresas', 'Empresas']];
-        $('ed-temas').innerHTML = T.map(([k, rot]) => {
-            const ns = lista.filter(n => n.tema.k === k && !LEVE.test(n.titulo) && !fora.has(n.titulo) && agora - n.t < 36 * 36e5)
-                .sort((a, b) => (a.en - b.en) || nota(b, agora) - nota(a, agora)).slice(0, 3);
-            if (!ns.length) return '';
+        const blocos = T.map(([k, rot]) => {
+            const base = lista.filter(n => n.tema.k === k && !LEVE.test(n.titulo) && !fora.has(n.titulo));
+            const ord = (a, b) => (a.en - b.en) || nota(b, agora) - nota(a, agora);
+            let ns = base.filter(n => agora - n.t < 36 * 36e5).sort(ord).slice(0, 3);
+            if (ns.length < 3) ns = ns.concat(base.filter(n => agora - n.t >= 36 * 36e5 && agora - n.t < 72 * 36e5).sort((a, b) => b.t - a.t).slice(0, 3 - ns.length));
             ns.forEach(n => fora.add(n.titulo));
-            return `<section class="lx-ed-tema" aria-label="${rot}"><h2 class="lx-ed-h2">${rot}</h2><div class="lx-ed-tema-grade">${ns.map(n => `<article>
+            return { rot, ns };
+        }).filter(b => b.ns.length);
+        // linhas de até 3 colunas: tema cheio ocupa a linha; tema incompleto entra na primeira linha incompleta que tiver espaço
+        const linhas = [], cols = l => l.reduce((t, b) => t + b.ns.length, 0);
+        blocos.forEach(b => {
+            const vaga = b.ns.length < 3 && linhas.find(l => cols(l) < 3 && cols(l) + b.ns.length <= 3);
+            if (vaga) vaga.push(b); else linhas.push([b]);
+        });
+        const artigo = n => `<article>
                 <h3 class="lx-ed-titulo lx-ed-titulo-p">${seloEN(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener nofollow">${esc(n.titulo)}</a></h3>
-                <p class="lx-ed-meta">${hmDe(n.quando)}${diaDe(n.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(n.quando)) : ''} · ${fonteLink(n)}</p></article>`).join('')}</div></section>`;
+                <p class="lx-ed-meta">${hmDe(n.quando)}${diaDe(n.quando) !== hojeISO() ? ' de ' + LX.brShort(new Date(n.quando)) : ''} · ${fonteLink(n)}</p></article>`;
+        $('ed-temas').innerHTML = linhas.map(l => {
+            // linha que ainda sobra espaço (só um tema com 1 ou 2 notícias): o tema ocupa a largura toda, notícias em colunas largas
+            const esticar = cols(l) < 3 && l.length === 1;
+            return `<div class="lx-ed-tema-linha${esticar ? ' lx-ed-tema-linha-1' : ''}">${l.map(b => `<section class="lx-ed-tema" aria-label="${b.rot}" style="--n:${esticar ? 3 : b.ns.length}"><h2 class="lx-ed-h2">${b.rot}</h2><div class="lx-ed-tema-grade" style="--c:${b.ns.length}">${b.ns.map(artigo).join('')}</div></section>`).join('')}</div>`;
         }).join('');
     }
 
     /* ---------- Assista ---------- */
     function assista() {
-        const eps = ((ST.videos && ST.videos.episodios) || []).slice(0, 3), el = $('ed-assista');
+        const eps = ((ST.videos && ST.videos.episodios) || []).slice(0, 8), el = $('ed-assista');  // 5 no computador (4/3 em telas menores), todos no carrossel do celular
         if (!eps.length) { el.hidden = true; return; }
         const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
         el.innerHTML = `<div class="lx-ed-tl-head"><h2 id="ed-assista-t" class="lx-ed-h2">Assista · Lex e Tio Beto</h2><a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" class="lx-ed-mais">Todos os episódios →</a></div>

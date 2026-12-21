@@ -84,6 +84,7 @@ TAREFAS = [
     ('abertura.yml', None, {}, ('horarios', ['08:40'], 40), lambda: PREGAO),  # 18/12/2026: Abertura em 1 minuto (exterior de madrugada)
     ('mais-lidas.yml', None, {'teste': 'false'}, ('horarios', ['06:55'], 240), lambda: True),  # 18/12/2026: Mais lidas da semana (Analytics)
     ('focus-copom.yml', None, {}, ('horarios', ['07:55'], 240), lambda: AGORA.weekday() == 1),
+    ('videos.yml', None, {}, ('horarios', ['07:20', '18:45'], 120), lambda: True),  # 21/12/2026: episódios do Lex e Tio Beto na home, todo dia
     ('vigia.yml', None, {}, ('horarios', ['06:35'], 240), lambda: True),  # 19/12/2026: vigia (site no ar = repositório)  # 18/12/2026: teste semanal do Focus na página Copom
     ('repor-dias.yml', None, {}, ('horarios', ['07:13'], 180), lambda: UTIL),
     ('resumo-dono.yml', 'Resumo do dia', {'teste': 'false'}, ('horarios', ['19:25'], 240), lambda: True),
@@ -195,7 +196,7 @@ def devida(regra, runs):
     return False, f'horário {slot:%H:%M}: falhou, nova tentativa em instantes', None
 
 
-NOMES = {'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
+NOMES = {'videos.yml': 'Episódios da home', 'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
          'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'copom-pagina.yml': 'Página do Copom', 'bcb.yml': 'Dados do Banco Central', 'ptax.yml': 'PTAX do Banco Central', 'focus-semanal.yml': 'Focus semanal do Banco Central', 'coerencia-noturna.yml': 'Coerência noturna da home', 'repor-dias.yml': 'Repor dias', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
          'lembrete.yml': 'Lembrete', 'checar-resultados.yml': 'Conferir resultados', 'telegram.yml': 'Contagem do Telegram', 'termo.yml': 'Termômetro',
          'sinais.yml': 'Sinais da manhã', 'primeira-tela.yml': 'Teste da primeira tela', 'instagram.yml': 'Instagram', 'antes.yml': 'Antes do dado', 'coletor-cvm.yml': 'Coletor CVM',
