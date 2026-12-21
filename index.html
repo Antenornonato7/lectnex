@@ -40,7 +40,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261221l">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261221m">
 </head>
 <body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -859,6 +859,14 @@
             function tudo() { faixa(); resumo(); lista(); ativo(); noticias(); info(); evento(); setores(); termometro(); LX.fill && LX.fill(); document.dispatchEvent(new Event('lx:mesa')); }
             // o Modo Pregão lê daqui o mesmo valor e o mesmo status de cada ativo
             LX.mesaAtivo = id => { const a = catalogo().find(x => x.id === id); return a ? a.d : null; };
+            // toque num ativo do bloco "Agora" da manchete: troca o gráfico grande do Painel do pregão e rola até ele
+            LX.mesaAbrir = id => {
+                if (!catalogo().some(x => x.id === id)) return false;
+                selecionar(id);
+                const g = $('ms-grafico'), calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (g) g.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+                return true;
+            };
             // o status depende do relógio (ex.: dado que fica velho, pregão que fecha): recalcula a cada minuto
             setInterval(() => { faixa(); lista(); ativo(); noticias(); }, 6e4);
             function aplicarAoVivo(n) {
@@ -949,7 +957,7 @@
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
-    <script src="assets/lectnex-editorial.js?v=20261221l" defer></script>
+    <script src="assets/lectnex-editorial.js?v=20261221m" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>
