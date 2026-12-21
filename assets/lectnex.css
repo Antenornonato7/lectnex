@@ -756,6 +756,8 @@ body.lx-ed-pagina { background: var(--ed-bg) !important; }
 .lx-ed-grid > * { min-width: 0; }
 .lx-ed-lead { grid-area: lead; } .lx-ed-sec { grid-area: sec; } .lx-ed-timeline { grid-area: tl; } .lx-ed-nota { grid-area: nota; } .lx-ed-prox { grid-area: prox; }
 .lx-ed-timeline { align-self: stretch; }
+/* a coluna Pregão Hoje ocupa as 3 linhas: a altura que sobra vai para a última, e não abre um vão embaixo da manchete */
+@media (min-width: 1200px) { .lx-ed-grid { grid-template-rows: auto auto 1fr; } }
 @media (min-width: 768px) and (max-width: 1199px) {
   .lx-ed-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px; grid-template-areas: "lead lead lead lead lead sec sec sec" "tl tl tl tl tl tl tl tl" "nota nota nota nota nota prox prox prox"; }
   .lx-ed-grid:has(.lx-ed-nota[hidden]) { grid-template-areas: "lead lead lead lead lead sec sec sec" "tl tl tl tl tl tl tl tl" "prox prox prox prox prox prox prox prox"; }
