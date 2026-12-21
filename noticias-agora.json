@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T16:00-03:00",
+  "atualizado_em": "2026-12-21T16:03-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -283,7 +283,11 @@
     ],
     [
      "15:45",
-     166689.0
+     166708.0
+    ],
+    [
+     "15:48",
+     166664.0
     ]
    ]
   },
@@ -628,7 +632,11 @@
     ],
     [
      "16:00",
-     5.6646
+     5.6608
+    ],
+    [
+     "16:03",
+     5.6624
     ]
    ]
   },
@@ -1517,7 +1525,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T16:00-03:00",
+ "atualizado_em": "2026-12-21T16:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1530,6 +1538,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T16:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
    "fonte": "Folha",
@@ -1568,17 +1587,6 @@
    "tickers": []
   },
   {
-   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T14:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
@@ -1588,33 +1596,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
-   "publicado": "2026-12-21T13:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Gol (GOLL4), Neoenergia (NEOE3), Oi (OIBR3) e mais: as empresas que deram adeus à bolsa de valores brasileira neste ano",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUlFOVGlqMUlFdGZXRVpNOEstNnNXVTY3SWNMN29KNTEzZGJwRFpSWU1wQTJzcWM5dDdzS3kwaUV4WGFxYWFLR1B5WHN6OVExVC1TQVg5azNtQi02ZzlHWE1TZlBBNno3YjRtd0htUHFsak5pQXBRN0dfV3dzLS11emNIcFc0aG1DQk10OUdydFp5aDVscFZhaUlpQkZNSEVveV85SWFIMlh6RlFRX21LRUdKamEtSXk3YWIyWVkwWnQxMGpLazV3QldRUGtPcV9xdVpWbE5NM0NZdFFxMno0?oc=5",
-   "publicado": "2026-12-21T13:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "GOLL4",
-    "NEOE3",
-    "OIBR3"
-   ]
   }
  ]
 }
