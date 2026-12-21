@@ -415,9 +415,9 @@
         const nomeFundo = n => {
             let x = ' ' + String(n || '').toUpperCase().replace(/\s+/g, ' ') + ' ';
             [/ FUNDO DE INVESTIMENTO( FINANCEIRO)?( EM COTAS DE FUNDOS DE INVESTIMENTO)?( EM| DE)?( AÇÕES| ACOES)?/g, / FI[FC]?( MULTIMERCADO| AÇÕES| ACOES)? /g, / FIA /g, / MULTIMERCADO /g, / CR[ÉE]DITO PRIVADO /g, / CRED PRIV /g,
-             / INVESTIMENTO NO EXTERIOR /g, / IE /g, / (DE )?RESP(ONSABILIDADE)? (LIMITADA|LTDA) /g, / CLASSE DE (INVESTIMENTO|INV)( EM| DE)?( AÇÕES| ACOES| MULTIMERCADO| MULT| PREVIDENCI[ÁA]RI[AO]| PREV)* /g, / -? ?LTDA /g, / MASTER /g, / - /g].forEach(r => { x = x.replace(r, ' '); });
+             / INVESTIMENTO NO EXTERIOR /g, / IE /g, / (DE )?RESP(ONSABILIDADE)? (LIMITADA|LIMITDA|LTDA) /g, / CLASSE DE (INVESTIMENTO|INV)( EM| DE)?( AÇÕES| ACOES| MULTIMERCADO| MULT| PREVIDENCI[ÁA]RI[AO]| PREV)* /g, / -? ?LTDA /g, / MASTER /g, / - /g].forEach(r => { x = x.replace(r, ' '); });
             x = x.replace(/\s+/g, ' ').trim().replace(/( [-–]| DE| EM| DA| DO)+$/, '').trim() || String(n || '');
-            return x.toLowerCase().replace(/(^|[\s.(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g, w => w.toLowerCase()).replace(/\b(Bb|Btg|Xp|Az|Spx|Sh|Ibiuna|Ii|Iii|Ip)\b/g, w => w.toUpperCase());
+            return x.toLowerCase().replace(/(^|[\s.(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g, w => w.toLowerCase()).replace(/\b(Bb|Btg|Xp|Az|Spx|Sh|Ip|Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii)\b/g, w => w.toUpperCase());
         };
         const big = v => { const a = Math.abs(v); return a >= 1e9 ? LX.num(v / 1e9, 1) + ' bi' : a >= 1e6 ? LX.num(v / 1e6, 1) + ' mi' : a >= 1e3 ? LX.num(v / 1e3, 0) + ' mil' : LX.num(v, 0); };
         const card = (label, value, sub, cls = '') => `<div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark min-w-0"><span class="term-label block">${label}</span><strong class="block mt-0.5 truncate ${cls}" title="${LX.esc(String(value).replace(/<[^>]+>/g, ''))}">${value}</strong><span class="text-[10px] text-slate-500 block truncate">${sub}</span></div>`;
