@@ -856,22 +856,31 @@ body.lx-ed-pagina { background: var(--ed-bg) !important; }
 .lx-ed-temas { margin-top: var(--ed-section-gap); display: grid; gap: 40px; }
 .lx-ed-tema > .lx-ed-h2 { padding-bottom: 10px; border-bottom: 1px solid var(--ed-border); }
 .lx-ed-tema-grade { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 767px) { .lx-ed-tema-grade { grid-template-columns: 1fr; gap: 14px; } .lx-ed-tema-grade article + article { padding-top: 14px; border-top: 1px solid var(--ed-border); } }
+/* 21/12/2026: temas com menos de 3 notícias dividem a linha (nada de colunas vazias ao lado de uma notícia só) */
+.lx-ed-tema-linha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.lx-ed-tema-linha > .lx-ed-tema { grid-column: span var(--n, 3); min-width: 0; }
+.lx-ed-tema-linha > .lx-ed-tema > .lx-ed-tema-grade { grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr)); }
+@media (max-width: 767px) { .lx-ed-tema-grade, .lx-ed-tema-linha > .lx-ed-tema > .lx-ed-tema-grade { grid-template-columns: 1fr; gap: 14px; } .lx-ed-tema-grade article + article { padding-top: 14px; border-top: 1px solid var(--ed-border); }
+  .lx-ed-tema-linha { grid-template-columns: 1fr; gap: 40px; } .lx-ed-tema-linha > .lx-ed-tema { grid-column: auto; } }
 
 /* Assista */
 .lx-ed-assista { margin-top: var(--ed-section-gap); }
 .lx-ed-assista[hidden] { display: none; }
 /* v3.1: vídeos verticais 9:16 com no máximo 260 px de largura (280 no celular), título 20/25, botão de play 48 (44 no celular) */
-.lx-ed-videos { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, 260px); gap: 32px; }
-.lx-ed-video { position: relative; width: 260px; }
+/* 21/12/2026: os episódios ocupam a largura toda (5 colunas no computador, 4 e 3 em telas menores), sem faixa vazia à direita */
+.lx-ed-videos { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.lx-ed-video { position: relative; min-width: 0; }
+.lx-ed-video:nth-child(n+6) { display: none; }
+@media (max-width: 1279px) { .lx-ed-videos { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lx-ed-video:nth-child(n+5) { display: none; } }
+@media (max-width: 1023px) { .lx-ed-videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lx-ed-video:nth-child(n+4) { display: none; } }
 .lx-ed-video-tela { position: relative; }
 .lx-ed-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ed-surface); border-radius: var(--ed-radius-md); }
 .lx-ed-play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(11,22,38,.72); color: #fff; font-size: 22px; cursor: pointer; }
 .lx-ed-play:hover { background: rgba(11,22,38,.88); }
 .lx-ed-video figcaption { margin-top: 10px; }
 .lx-ed-video figcaption strong { display: block; font-family: var(--ed-font-headline); font-size: 20px; line-height: 25px; font-weight: 600; color: var(--ed-heading); }
-@media (max-width: 767px) { .lx-ed-videos { grid-template-columns: repeat(3, 280px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-  .lx-ed-video { width: 280px; scroll-snap-align: start; } .lx-ed-play { width: 44px; height: 44px; font-size: 20px; } }
+@media (max-width: 767px) { .lx-ed-videos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .lx-ed-video, .lx-ed-video:nth-child(n+4) { display: block; scroll-snap-align: start; } .lx-ed-play { width: 44px; height: 44px; font-size: 20px; } }
 
 /* acessos compactos às ferramentas */
 .lx-ed-acessos { margin-top: var(--ed-section-gap); padding-top: 14px; border-top: 1px solid var(--ed-border); }
@@ -961,3 +970,7 @@ html.dark .lx-gv-tema { border-color: #19324D; }
 .lx-ed-lidas-lista a:hover { text-decoration: underline; }
 @media (max-width: 1023px) { .lx-ed-lidas-lista { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 639px) { .lx-ed-abertura { padding: 14px; } .lx-ed-ab-selo { font-size: 20px; } .lx-ed-ab-ext { grid-template-columns: 1fr; } }
+
+/* 21/12/2026 · Futuros: a calculadora (coluna da esquerda) acompanha a rolagem enquanto a coluna dos resultados, bem mais alta,
+   desce com Kelly e curva de capital; assim os campos ficam sempre à mão e não sobra um vão em branco embaixo deles */
+@media (min-width: 1024px) { .lx-calc-fixa { position: sticky; top: 176px; } }
