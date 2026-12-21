@@ -65,6 +65,10 @@ Se o arquivo faltar, estiver inválido ou tiver mais de 4 dias, a seção simple
       "impacto": { "win": "alta | baixa | neutro", "wdo": "alta | baixa | neutro", "di": "alta | baixa | neutro" }
     }
   ],
+  "fechamento": {
+    "pregao": "2026-10-31",
+    "dolar": { "valor": 5.3842, "variacao": -0.31, "fonte": "InfoMoney" }
+  },
   "proximo_pregao": { "data": "2026-11-03", "o_que_esperar": "Só na edição sem pregão: 1–2 frases sobre o que pode pesar na abertura." },
   "fontes": [
     { "titulo": "Nome do veículo — título da matéria", "url": "https://..." }
@@ -75,6 +79,11 @@ Se o arquivo faltar, estiver inválido ou tiver mais de 4 dias, a seção simple
 - `tipo`: `pregao` ou `sem-pregao`.
 - `pontos`: **exatamente 3**, os três fatos que mais importam para o pregão de hoje (não recapitule o pregão anterior). Aparecem na primeira tela do site, no bloco "O que importa hoje". `titulo` com até 45 caracteres, só o fato; `texto` com até 110 caracteres, dizendo por que mexe em WIN, WDO ou DI. Sem viés de compra ou venda. Na edição sem pregão, use os três pontos do que esperar no próximo pregão.
 - `termometro.*.leitura` é o **viés do dia para o preço** do ativo: no WDO, `bullish` = dólar tende a subir. Não use na edição sem pregão.
+- `fechamento`: o fechamento do **último pregão** (`pregao` = data desse pregão, AAAA-MM-DD). `dolar.valor` é o dólar à vista
+  com 4 casas (ex.: 5.6592), `dolar.variacao` a variação do dia em % (número com sinal, ex.: -0.31) e `dolar.fonte` o veículo
+  (InfoMoney ou Valor; ver "Fontes"). Use exatamente o número que aparece no `resumo`. O site usa esse valor como fechamento
+  oficial do dólar no Mercado Hoje, em "O que mexeu" e no PRO (scripts/dolar_oficial.py). Sem número confiável, omita o campo
+  (nunca estime): o site segue com a cotação do Yahoo das 16h55.
 - `proximo_pregao`: obrigatório na edição sem pregão; omita em dia de pregão.
 - `destaques`: na edição sem pregão, use a agenda do próximo pregão (com o dia na `hora`, ex.: `ter 9h`).
 - `exterior`: use `+` ou `−` no início da variação; até 6 itens. Pode ficar vazio se não houver dado confiável.

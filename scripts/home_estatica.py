@@ -72,10 +72,11 @@ def main():
             x = sess.get(k) or {}
             if x.get('pontos'):
                 u = x['pontos'][-1][1]
+                rot = 'fechamento oficial de' if k == 'dolar' and x.get('oficial') else 'fechamento de'
                 v = f' <span class="text-xs">({pct((u / x["anterior"] - 1) * 100)})</span>' if x.get('anterior') else ''
                 itens.append(f'<li class="py-2 px-2 sm:px-4 first:pl-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">{nome}</span>'
                              f'<span class="block text-sm sm:text-[15px] font-semibold tabular-nums">{pre}{num(u, casas)}{v}</span>'
-                             f'<span class="block font-mono text-[10px] text-slate-600 dark:text-slate-400">fechamento de {d}/{m}/{a}</span></li>')
+                             f'<span class="block font-mono text-[10px] text-slate-600 dark:text-slate-400">{rot} {d}/{m}/{a}</span></li>')
     js = open(os.path.join(R, 'assets/lectnex-core.js'), encoding='utf-8').read()
     cp = re.findall(r"\['(\d{4})-(\d{2})-(\d{2})',\s*'([\d,]+)%", re.search(r'LX\.copom2026\s*=\s*\[(.*?)\];', js, re.S).group(1))
     if cp:
