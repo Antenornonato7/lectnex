@@ -353,6 +353,12 @@ h1.font-display, .lx-h1 { letter-spacing: var(--lx-h1-tracking); }
 .lx-explica > summary, .dark .lx-explica > summary { color: var(--lx-primary); font-family: var(--lx-font-body); font-size: 12px; }
 .lx-explica > summary::before { border-radius: 4px; }
 .lx-demo, .dark .lx-demo { border-radius: var(--lx-radius-sm); color: var(--lx-text-secondary); border-color: var(--lx-border-strong); background: var(--lx-surface-alt); }
+/* Selo "provisório" do dólar à vista (21/12/2026): entre as 17h e a Leitura do Dia o número é a barra das 16h55 do Yahoo.
+   Laranja da marca (#F39200) em contorno, para não competir com as cores de alta e baixa. */
+.lx-prov { display: inline-flex; align-items: center; vertical-align: 1px; font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 13px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; padding: 0 5px; color: #9A5800; background: rgba(243, 146, 0, .10);
+    border: 1px solid rgba(243, 146, 0, .55); border-radius: var(--lx-radius-sm, 4px); cursor: help; }
+.dark .lx-prov { color: #F7B24A; background: rgba(243, 146, 0, .12); border-color: rgba(243, 146, 0, .5); }
 .grid-bg { background-image: none; }
 
 /* Raios: cards 16, botões/inputs 12, chips 8 (o visual "quadrado" de antes vira o arredondado da especificação) */

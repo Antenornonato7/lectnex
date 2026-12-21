@@ -72,7 +72,9 @@ def main():
             x = sess.get(k) or {}
             if x.get('pontos'):
                 u = x['pontos'][-1][1]
-                rot = 'fechamento oficial de' if k == 'dolar' and x.get('oficial') else 'fechamento de'
+                # dólar sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório (o JavaScript da página
+                # tira o selo sozinho quando o oficial chega ou o pregão seguinte abre; este texto vale para quem abre sem JavaScript)
+                rot = ('fechamento oficial de' if x.get('oficial') else 'fechamento provisório de') if k == 'dolar' else 'fechamento de'
                 v = f' <span class="text-xs">({pct((u / x["anterior"] - 1) * 100)})</span>' if x.get('anterior') else ''
                 itens.append(f'<li class="py-2 px-2 sm:px-4 first:pl-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">{nome}</span>'
                              f'<span class="block text-sm sm:text-[15px] font-semibold tabular-nums">{pre}{num(u, casas)}{v}</span>'

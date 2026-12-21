@@ -199,12 +199,12 @@
         if (!ok(ib) && !ok(us)) { if ((tent || 0) < 10) setTimeout(() => fechamento((tent || 0) + 1), 1000); return; }
         const dia = (ok(ib) ? ib : us).data, dd = dia ? LX.parseISO(dia) : null;
         const larg = Math.max(120, Math.round(((el.parentElement && el.parentElement.clientWidth) || 480) / 2 - 40));
-        const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}</span>
+        const item = (nome, d, txt) => ok(d) ? `<div class="lx-ed-fech-it"><span class="lx-ed-fech-nome">${nome}${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>
             <strong class="lx-ed-fech-val">${txt}</strong> <span class="lx-ed-fech-var ${corV(d.var)}">${d.var != null ? pct(d.var) : ''}</span>
             ${spark(d, larg, 56)}</div>` : '';
         el.innerHTML = `<h3 class="lx-ed-h3">Fechamento${dd ? ` de ${LX.weekday(dd)} ${LX.brShort(dd)}` : ''}</h3>
             <div class="lx-ed-fech-grade">${item('Ibovespa', ib, ok(ib) ? LX.num(ib.preco, 0) + ' pts' : '')}${item('Dólar comercial', us, ok(us) ? 'R$ ' + LX.num(us.preco, 4) : '')}</div>
-            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance) · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
+            <p class="lx-ed-meta">Variação e linha tracejada: fechamento anterior · barras de 5 min (Yahoo Finance)${us && us.prov ? ' · dólar provisório: o fechamento oficial chega com a Leitura do Dia' : ''} · <a href="#mesa" class="lx-ed-fonte">Painel do pregão</a></p>`;
         el.hidden = false;
     }
 
