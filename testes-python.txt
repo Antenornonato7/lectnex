@@ -1,0 +1,107 @@
+ok   sem Leitura: dólar cortado na barra de 16h55 (fecha às 17h)
+ok   sem Leitura: anterior vem do arquivo de 17/12, não do Yahoo (5.677)
+ok   com Leitura: último ponto é o fechamento oficial (R$ 5,6592 às 17h)
+ok   com Leitura: variação de 18/12 igual à oficial (−0,31%): -0.31%
+ok   regra idempotente (rodar de novo não muda nada)
+ok   pregão de segunda parte do fechamento oficial de sexta (R$ 5,6592)
+ok   frase "caiu 0,31%, a R$ 5,6592" lida ({'pregao': '2026-12-18', 'valor': 5.6592, 'variacao': -0.31, 'fonte': 'Leitura do Dia de 19/12', 'edicao': '2026-12-19'})
+ok   frase "fechou estável, a R$ 5,771 (−0,03%)" lida ({'pregao': '2026-12-18', 'valor': 5.771, 'variacao': -0.03, 'fonte': 'Leitura do Dia de 19/12', 'edicao': '2026-12-19'})
+ok   sem número exato não vira fechamento: "o dólar à vista ficou praticamente estável, p"
+ok   sem número exato não vira fechamento: "o dólar à vista subiu 1,68%, a R$ 5,78, maior"
+ok   frase ignorada se o último pregão arquivado não é o dia útil anterior
+ok   campo "fechamento.dolar" da Leitura lido ({'pregao': '2026-12-18', 'valor': 5.6592, 'variacao': -0.31, 'fonte': 'InfoMoney', 'edicao': '2026-12-19'})
+ok   valor a mais de 1% da série do Yahoo é descartado
+ok   gráfico ao vivo mantém a série inteira
+ok   velha · 2026-12-20T04:28 · Ibovespa fecha em alta de quase 1% com blue chips e otimismo (fechamento fora do horário do pregão)
+ok   velha · 2026-12-20T04:37 · Tesouro Direto hoje: taxas têm leve correção em dia de liqui ("hoje" em dia sem pregão)
+ok   em dia · 2026-12-20T09:20 · Ibovespa e dólar fecham semana em queda; veja os destaques d
+ok   em dia · 2026-12-18T17:54 · Dólar fecha em queda de 0,31%; saiba o que mexeu com o câmbi
+ok   em dia · 2026-12-19T08:00 · Ibovespa fica estável e dólar fecha a R$ 5,65 hoje na sexta
+ok   velha · 2026-12-19T08:00 · Dólar fecha em queda de 0,31%; saiba o que mexeu com o câmbi (já guardada num pregão anterior)
+ok   velha · 2026-12-10T10:37 · Bancos pesam e Ibovespa fecha em queda com novo pacote fisca (fechamento fora do horário do pregão)
+ok   em dia · 2026-12-15T11:21 · Ata do Copom fecha porta para corte no curto prazo e adia al
+ok   em dia · 2026-12-17T16:22 · Ouro fecha em alta com dólar mais fraco apesar das incerteza
+ok   em dia · 2026-12-17T09:53 · Dólar abre em queda, acompanhando movimento no exterior
+ok   fora do noticiário: Descubra como buscar renda semanal em dólar sem precisar sai
+ok   fora do noticiário: Critics panned 'Avengers: Doomsday.' The real test comes aft
+ok   fora do noticiário: Prêmio da Mega da Virada cresceu 590% desde 2009, mais que C
+ok   manchete de câmbio continua pontuando
+
+Tudo certo
+Regra de scripts: 622 de 622 páginas
+Guarda de segredos: 910 arquivos lidos, 0 problema(s)
+sem o Secret BRAPI_TOKEN: valor de mercado de 3 ação(ões) mantido do último arquivo
+11 cotações gravadas, 0 falhas · preço: 42 Yahoo, 0 brapi · valor de mercado: 32 atualizado(s) · Raio-X: 6 a mais
+Coletor de cotações: 42 pedidos (0 à brapi), 6 ações a mais do Raio-X
+ok  quantidade após 2 compras: 200
+ok  custo inclui taxas: 2210
+ok  preço médio ponderado: 11.05
+ok  quantidade após venda: 150
+ok  lucro realizado = 50×13 − 2,50 − 50×11,05: 95
+ok  preço médio não muda na venda: 11.05
+ok  desdobramento 1→3: 300
+ok  preço médio dividido por 3: 10
+ok  custo igual no desdobramento: 3000
+ok  grupamento 10→1: 100
+ok  preço médio × 10: 10
+ok  bonificação 10%: 110
+ok  custo + 10 × 15 atribuído: 2150
+ok  proventos somados: 17.44
+ok  amortização reduz o custo: 900
+ok  taxa avulsa reduz o resultado: -7
+ok  venda maior que a posição não é aplicada: 10
+ok  erro sinalizado
+ok  compra e venda no mesmo dia: 0
+ok  resultado do dia: 5
+ok  preço médio recomeça após zerar: 50
+ok  prejuízo realizado: -3
+ok  soma 0,1 + 0,2 sem erro de ponto flutuante: 0.3
+ok  avaliação não mexe no custo: 10000
+ok  valor informado: 10650
+ok  aporte depois da avaliação soma ao valor informado: 12650
+ok  resgate parcial depois da avaliação sai ao preço médio: 5600
+ok  total usa o valor informado: 10650
+ok  capital investido: 600
+ok  patrimônio (B sem cotação entra pelo custo): 620
+ok  ativos sem cotação contados: 1
+ok  mês da compra sem ganho: 0
+ok  comprou no fim do mês: retorno medido do aporte (−2%), sem dobrar: -0.02
+ok  fev +10%: 0.1
+ok  patrimônio em mar: 2400
+ok  aportes acumulados: 2100
+ok  mar com aporte em 05/03 pesado por 27/31 e provento (Dietz): 0.1069
+ok  série diária: +10% no 2º dia: 0.1
+ok  série diária: −5% no 3º dia: -0.05
+ok  compra em dólar convertida pelo câmbio: 500
+ok  day trade parcial: 100 × (42 − 40): 200
+ok  swing: 400 × (42 − 30): 4800
+ok  vendas de swing: 400 × 42: 16800
+ok  PM das 600 restantes continua 30 (600 × (31 − 30)): 600
+ok  day trade vira lançamento para o IR de 20%: 1
+ok  corretoras diferentes: sem day trade: 0
+ok  DARF soma swing + day trade para o mínimo de R$ 10: 12
+ok  abaixo de R$ 10 não paga: 0
+ok  acumula para o mês seguinte: 11
+ok  DARF de nov/2026 vence 30/12/2026
+ok  Sexta-feira Santa 30/03/2029 antecipa para 29/03
+ok  IRRF de maio (R$ 40 mil × 0,005%): 2
+ok  maio: 15% × (4.000 − 2.000) − 2 − 5 de crédito de abril: 293
+ok  desdobramento na data-ex antes da compra do dia: 300
+ok  PM 10: 10
+ok  jan/2027: 20% × 1.000 − 15 (sem o crédito de dez): 185
+ok  custo da última cota continua ~10,00: 10
+ok  IRRF por nota: 3 × R$ 0,50 dispensados (não R$ 1,50 no mês): 0
+ok  IRRF por nota: venda de R$ 30 mil numa nota retém R$ 1,50: 1.5
+ok  IRRF day trade por corretora: R$ 10 (não zero): 10
+ok  conta 1 pregão: 1
+ok  amortizações sem arredondar a cada evento: 959.5
+
+TODOS OS TESTES DA AUDITORIA PASSARAM
+
+TODOS OS TESTES DE CÁLCULO PASSARAM
+ok  avaliação: líquido ≈ 125.500 (15% sobre 30 mil), deu 125500
+ok  IOF aparece no 10º dia: Valor bruto estimado R$ 100300.38 · líquido de IR e IOF ≈ R$ 100079.15 (tabela regressiva; IOF R$ 198.25 nos primeiros 30 dias) · calendário
+ok  resgate de hoje baixa o bruto: 79167.01
+ok  IPCA pró-rata no 1º mês: 100069.31 (antes daria ~100.800)
+TESTES DA RENDA FIXA PASSARAM
+data/dias sem mudança
