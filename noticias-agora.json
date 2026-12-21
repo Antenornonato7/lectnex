@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:43-03:00",
+  "atualizado_em": "2026-12-21T13:46-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -171,11 +171,15 @@
     ],
     [
      "13:25",
-     166656.0
+     166633.0
     ],
     [
-     "13:29",
-     166643.0
+     "13:30",
+     166645.0
+    ],
+    [
+     "13:31",
+     166636.0
     ]
    ]
   },
@@ -408,11 +412,15 @@
     ],
     [
      "13:40",
-     5.6825
+     5.6827
     ],
     [
-     "13:44",
-     5.682
+     "13:45",
+     5.683
+    ],
+    [
+     "13:46",
+     5.6835
     ]
    ]
   },
@@ -715,7 +723,7 @@
      "NEOE3",
      "OIBR3"
     ],
-    "ibov30": 0.01,
+    "ibov30": 0.02,
     "dolar30": 0.08
    },
    {
@@ -1173,7 +1181,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:43-03:00",
+ "atualizado_em": "2026-12-21T13:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1190,7 +1198,7 @@
    "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T13:40-03:00",
+   "publicado": "2026-12-21T13:45-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1318,17 +1326,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Mercado aumenta expectativa de inflação em 2027 e reduz a de juros",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
-   "publicado": "2026-12-21T10:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   }
  ]
 }
