@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T11:18-03:00",
+  "atualizado_em": "2026-12-21T11:20-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -55,11 +55,11 @@
     ],
     [
      "11:00",
-     166292.0
+     166350.0
     ],
     [
-     "11:03",
-     166329.0
+     "11:05",
+     166447.0
     ]
    ]
   },
@@ -176,11 +176,11 @@
     ],
     [
      "11:15",
-     5.6676
+     5.6652
     ],
     [
-     "11:18",
-     5.6672
+     "11:20",
+     5.6663
     ]
    ]
   },
@@ -316,7 +316,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.2,
     "dolar30": -0.28
    },
    {
@@ -343,7 +343,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.08
    },
    {
     "hora": "10:56",
@@ -703,7 +703,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T11:18-03:00",
+ "atualizado_em": "2026-12-21T11:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -711,9 +711,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
-  "InfoMoney",
   "Money Times",
   "Valor"
  ],
@@ -731,17 +729,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHBRN2RSSWVFTVVfTGo4MWtTMlQwWmY1WVJsd1ZWQ2tUeFFKZWp4TTdOTVhyRlpFbXB0SkJTNmktaTNiaGI1RXByX3NsdE1oSnBueU04cEZiLVdLeFFkcE1GZXJNbUdSMU9BX014aWY0cHVNSnRzZDVkNjRwSzF1ck85b0VrVUN3b2xteHRhNnhQWC00STZteHhTTEtGZDhOSzdvdTBBQ091cnRmUnJ5VjNXdXRmSXY3REHSAb8BQVVfeXFMTzFSelVwd0ctVE1WUFNBZ0Etbk5LZUkxOVVnQlJMSTQ0WjVKSVJudGJ2S2Z5QWtiWXdJQnBFUEt2V2Zzcmw3VUVTQldLcVhQTl9lOWpfQWZFZFJ0SmtzNk9SdUlQNC01VE1tbUliNzZIWlBmUEV4SUhxM2pVeVdudUlIQ1c3ckhySzJoVlRVdkphTjk5cHBua09fQUs0OUNwV0l5MzVvR0ZvMmRnTUZtT2ctYVVORTVmLUhJUHJWejA?oc=5",
-   "publicado": "2026-12-21T11:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Treasury yields rise as holiday-shortened week begins",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
@@ -749,28 +736,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Boletim Focus: mercado eleva projeção da inflação para 2027",
-   "fonte": "Agência Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcUhEM3BEdVdjcXdXNE1zUmxfb3NxNVBxQTZYRnA0MjI1aVF0Q1IzMnVaSUhBVjlkeHpIaWNKR19QRWRYc2x2N2l1U0NGMHByWTBERzlMRFlPREU0SGlZQnI3Z1gwN3FtdW5jX0F2TndVTEF1QkJ1ZzA5QTJJSzlGUzVoVXhJdjlQaHg4bW1oZHY4dVQ4SndUNjg3ODNQd3k4Q0J2d3FsWXhyTTBMTDhVeWxxaU96dEduWEVzYU14RTFRZTNKZ0pBbFNTZUFZbWZFZkE?oc=5",
-   "publicado": "2026-12-21T10:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa avança impulsionado por bancos em pregão de liquidez reduzida",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYjltTmtvaEwwNVExOUUwZEI0SUU3WjhadG1Tak9EVlNhd3c5alk1R3J1XzIwdUl1RFB2cE5GeE9lXzdweVZQOTRySUZ1ZGlVMVdObWM5OVFqaDFKU0xTRVdlU0VjWXJIQmhEWWVydG5rSC1XUkJhNlpfVnFWa1BHNUN3eW1tRlNPdHNBd1BpU2hGU0c0Ti1fblFXR1RGQU1jX3FzVGZYSVlZQWVhWjdpSU90emJQdkZveDY2RHVZQjduLXUwbnF30gHWAUFVX3lxTE5obWlWZ1ZLQTJFTFg1TWs0ODdmaHd6cDY1RWVOa2hhYjIzQ20yR0xvVnkxTUViLWtWNGxlUWI5MGY0SGNXZVhka2ZhRWg3dUpYbzROWUFGRVFDRExXWktEQ2NhMm5pMDc4RllFbnowMk5QcmU5S29zd3NtTFpXLUJXbF9oZ3UxeFludEM1YXQ4RnpSYV9GOUJnMlhNUnZzajN3R0sxd21jUEFwNWxXYnRwbnZER21FSDBpQjFwTVJJUXd4eFBiMVBUdko1c2Z2UEFsWDhuMHc?oc=5",
-   "publicado": "2026-12-21T10:48-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -786,44 +751,10 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa sobe na semana do Natal e tenta recuperar perdas de dezembro",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82X1pFbFQ4XzF6N2pPR1Bubk1GQURJelBaSVd4WnpVUUJMZUwzNENGM1dIOFVucnpRRE5uYWtZXzNqdnBwUVRJQnphWUcxME5uRHRvQk8tV050WHBfR1o0azRrR1RDNnJmaF9J?oc=5",
-   "publicado": "2026-12-21T10:42-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Nova tarifa de gasodutos pode frear chegada do gás argentino de Vaca Muerta, dizem empresas",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/revisao-de-tarifas-de-gasodutos-pode-desestimular-importacoes-de-gas-de-vaca-muerta-dizem-empresas.shtml",
    "publicado": "2026-12-21T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe 1% com petróleo e ajustes antes do Natal; 5 coisas para saber antes de investir hoje (21)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Pclh0cl9sN1hDbE8yazJiOEpHNnc2S2t4VVFRQnNMVnUxVHJIYV9BSVlsMTBRWlFwRWhRQW9IRHZJemdJQl9PNkxOMUdncXZQTi1tbkJxSk9JM015UVlDTW0wNHdscV9TeXVJYmlqTQ?oc=5",
-   "publicado": "2026-12-21T10:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista avança descolado do exterior e fluxo de saída pode explicar pressão",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWU5TWnh3ODI0eUZnSDBEcXRtd3duTUZIWDI4Y1luVzZmSFBGX0xKaUFLSlpiemtFeVh1UXhRVll1dHhIQzRaMnRLTlZtMXFNYjdMN1BBOUEtb3NrZ2R3Y2RpcjQtM2N5YjNtV2dvNklIbV83WlJIRWxoamlWc1piN05UUENRSWM4VXVodTA0NlMzVnlFMndkRTlHSm9qZ21RanFrZENIX3VaMDFXaDdmUmwyZlk5aXozTk1wOW91bjVzc1J2LUhQVnp3emJ4R2dhX1pwdUJR0gHkAUFVX3lxTE1rY1M2WExmV3FoU0s5UjNMMHctd0xsR2dvZjZLZ1F5NllNbWNiMXhESGJVb2lHLXpIck5RQnlYdXhQZ1FUWHBZaU1FZ01RTUU0SkE2SnRwQTYxaGVyTjk2ZGpfMU1wdl9qVDVsWlNibUxoV0dVSFBvUHdwb04tVEJKWlVzeGEzbWV1ZE9uMFpMSFhVRWg0MHZRZXNQbmJvN3ZxZ0VkLUZZRXd1bHd0MUZycDdWanZTZjcwMGJkQzBTMmdDZkJoaW5QVlkzQl9BX0lJNW40d1N4TGJPNnU2emVCblM3Uw?oc=5",
-   "publicado": "2026-12-21T09:46-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
@@ -838,31 +769,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe com reforma tributária e inflação dos EUA no radar; dólar cai",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPckZldEQ2SnhWLVEzS3R0cmxJSVo1amRoNHg3R05tNEhPYldYbkJxV1dOY1M2VWdYTGU5QTh1UGhFSDVRVDIwTlRMakpnWjFCVmtBMVdrLU1EeDlGZzdhT2dtNDktMlNvZ0VWaFBYbE9MMVg3ekJvWDBTTTdJcHZXcmhNWmx5SDdSSVJoMXAzUmhRVi1YY2xsdjdKN0JOU0hLZzBVNWJR?oc=5",
-   "publicado": "2026-12-21T09:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje sobe em semana de feriado e expectativa por dados de inflação",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeVBSYVhLY3VkTXV3a2ozSVhHOFhtd1k1UGM0YlB0MktKaTYybE5EU1RTdzM5Zm94NmVsX1FzcllEd2JhZGJyVk04UHdvTWJqa2lyLWdFU1d2TFQzbE45OVVoVWpTUE42QjdfS0VmVzkxeTZqZHdFU29Iek12NC1MaG1ZbktJTUUzMm04WmdFNWtpSGs4bmV1OW9BbFnSAaIBQVVfeXFMTV9RdEZ3NmxDbWdpbjU3emk2dFhoLWhBWlNJdk5XajJQazFNNGNKRkpDTl9ibDJVN2JjZXlKcjZaQmE4OU11TnVUUFcxTlJNeHJMMjVCVVZhTUFnQmRGWVZVVnFhMmV6SVBOS25Gc1hvM3g3TkFENEoyeXdRWU16aDU0Vm5IalBKelhMVUNHZkR2MHA1NUxSeElzUzdaVTc3WGV3?oc=5",
-   "publicado": "2026-12-21T09:19-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
