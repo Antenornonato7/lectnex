@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T16:38-03:00",
+  "atualizado_em": "2026-12-21T17:09-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     166945.0
+     166953.0
     ],
     [
-     "16:23",
-     166945.0
+     "16:25",
+     166969.0
+    ],
+    [
+     "16:30",
+     167440.0
+    ],
+    [
+     "16:35",
+     167669.0
+    ],
+    [
+     "16:40",
+     167741.0
+    ],
+    [
+     "16:45",
+     167612.0
+    ],
+    [
+     "16:50",
+     167701.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.657
+     5.654
     ],
     [
-     "16:38",
-     5.6565
+     "16:40",
+     5.6567
+    ],
+    [
+     "16:45",
+     5.655
+    ],
+    [
+     "16:50",
+     5.6561
+    ],
+    [
+     "16:55",
+     5.6568
+    ],
+    [
+     "17:00",
+     5.654
+    ],
+    [
+     "17:05",
+     5.6556
+    ],
+    [
+     "17:09",
+     5.6554
     ]
    ]
   },
@@ -1092,7 +1136,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": 0.12,
+    "ibov30": 0.14,
     "dolar30": -0.04
    },
    {
@@ -1106,7 +1150,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.35,
     "dolar30": -0.11
    },
    {
@@ -1119,7 +1163,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.35,
     "dolar30": -0.11
    },
    {
@@ -1134,6 +1178,20 @@
     "tickers": [
      "BBDC4"
     ],
+    "ibov30": null,
+    "dolar30": 0.0
+   },
+   {
+    "hora": "17:03",
+    "titulo": "Dólar acompanha fraqueza externa e cai a R$ 5,65; fiscal fica no radar",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlQWUxVm93UHFNT1htNkJDTllYalRCMGVMdnhJR19IRWFxejNFaGEtVXdxcl82bU1YR1lpbzNNRlBtcjd1SXZPT0w4WDRhbUZCbzFYdzRLYkZWeUdWT1Uw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1658,6 +1716,18 @@
    "tickers": [
     "BBDC4"
    ]
+  },
+  {
+   "titulo": "Dólar acompanha fraqueza externa e cai a R$ 5,65; fiscal fica no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlQWUxVm93UHFNT1htNkJDTllYalRCMGVMdnhJR19IRWFxejNFaGEtVXdxcl82bU1YR1lpbzNNRlBtcjd1SXZPT0w4WDRhbUZCbzFYdzRLYkZWeUdWT1Uw?oc=5",
+   "publicado": "2026-12-21T17:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1687,7 +1757,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T16:38-03:00",
+ "atualizado_em": "2026-12-21T17:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1696,11 +1766,34 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar acompanha fraqueza externa e cai a R$ 5,65; fiscal fica no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlQWUxVm93UHFNT1htNkJDTllYalRCMGVMdnhJR19IRWFxejNFaGEtVXdxcl82bU1YR1lpbzNNRlBtcjd1SXZPT0w4WDRhbUZCbzFYdzRLYkZWeUdWT1Uw?oc=5",
+   "publicado": "2026-12-21T17:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Produtoras de petróleo na Venezuela terão enorme desafio para recuperar infraestrutura em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/produtoras-de-petroleo-na-venezuela-terao-enorme-desafio-para-recuperar-infraestrutura-em-2027.shtml",
+   "publicado": "2026-12-21T16:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Trabuco pode manter participação no Bradesco ao ir para o governo",
    "fonte": "Folha",
@@ -1774,40 +1867,6 @@
    "tickers": [
     "PRIO3"
    ]
-  },
-  {
-   "titulo": "13º do salário mínimo triplica em reais desde 2010, mas perde força em dólar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTV4TW5QQWhPRE1DMDQ2Rk1EM2VtUloxVHZYN2xJcGNWbDlDRnB5UnRjclFWd2VYT2E2RE9JUnVSYnRQX2FMRTFBOVMwVDJVT3hCVHZ5UmEwemRWZlZkRW91VTZEVHZ2UHc3b1B2MkVBQkNRN2VYM2VLSXRGRS0xQ0xYZ0pXdXRfYTU3OWZubVNCeWpVZGU2ZVRvUVBkSkhHR0daQWRVRGtkMm1UckFLdFNJejjSAboBQVVfeXFMTnllLVdpcGQ5eW5EVV9HaHQ1VDkwWkduZ2R4R1l6QlhVZHI4aF81Y2tkQmRId2x1WTdYck1GeC1DY2xNS09PSl9DZVVHdF9QRmo1R3NXNkpWMFBQa19NaXlJT1QtcU04SG90RE52OWQ5Y1VUVmNUNlN2ZGtkTEV5WVdiU1N5UHZnT005ZWZJcnhvLXhBa3l3NFctWWd2eVlvX2xDb3BhRTk4Q2pvNUxWRFYtZ3hLNDkwdHdR?oc=5",
-   "publicado": "2026-12-21T15:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje sobe com Focus, exterior e cenário fiscal no radar",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR?oc=5",
-   "publicado": "2026-12-21T14:58-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
-   "publicado": "2026-12-21T13:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
   }
  ]
 }
