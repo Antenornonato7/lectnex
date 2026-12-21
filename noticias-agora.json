@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:26-03:00",
+  "atualizado_em": "2026-12-21T13:28-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -159,11 +159,11 @@
     ],
     [
      "13:10",
-     166782.0
+     166660.0
     ],
     [
-     "13:11",
-     166748.0
+     "13:13",
+     166744.0
     ]
    ]
   },
@@ -384,11 +384,11 @@
     ],
     [
      "13:25",
-     5.6795
+     5.6813
     ],
     [
-     "13:26",
-     5.68
+     "13:28",
+     5.6818
     ]
    ]
   },
@@ -692,7 +692,7 @@
      "OIBR3"
     ],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.08
    }
   ]
  },
@@ -1125,7 +1125,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:26-03:00",
+ "atualizado_em": "2026-12-21T13:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1138,6 +1138,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Treasury yields rise as inflation report looms and holiday-shortened week begins",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T13:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
    "fonte": "CNBC",
@@ -1261,17 +1272,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Treasury yields rise as holiday-shortened week begins",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T11:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Mercado aumenta expectativa de inflação em 2027 e reduz a de juros",
