@@ -2,8 +2,8 @@
    Guarda só os arquivos do app (HTML, CSS, JS, fontes, ícones) para abrir na academia mesmo sem sinal.
    Os treinos ficam no próprio aparelho; nenhuma resposta do Supabase é guardada aqui.
    Atualização controlada: a versão nova espera, o app mostra "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-fit-20261221c';
-const APP = ['./', 'fit.css?v=20261221c', 'fit.js?v=20261221c', 'anim.js?v=20261220a', 'imgs.js?v=20261221a', 'manifest.webmanifest',
+const VERSAO = 'lx-fit-20261221d';
+const APP = ['./', 'fit.css?v=20261221d', 'fit.js?v=20261221d', 'anim.js?v=20261220a', 'imgs.js?v=20261221a', 'manifest.webmanifest',
     'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
     'fonts/anton-400.woff2', 'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
     '../config.js?v=20261202a', '../vendor/supabase.js?v=2.45.4'];

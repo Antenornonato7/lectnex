@@ -189,3 +189,9 @@ input[type=file]{padding:10px;min-height:44px}
 .bwin{display:flex;align-items:center;gap:10px}
 .bwin input{flex:1;font:700 28px/1.2 Barlow,sans-serif;padding:12px 14px;text-align:center}
 .bwin span{font:600 18px Barlow,sans-serif;color:var(--mut)}
+.ltres{display:grid;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ltres div{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;font-size:15px}
+.ltres span{color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltres s{color:var(--mut);font-size:13px}
+.ltres b{color:var(--tealD);white-space:nowrap}
+.ltsel{font:600 17px Barlow,sans-serif;min-height:52px;padding:0 12px}

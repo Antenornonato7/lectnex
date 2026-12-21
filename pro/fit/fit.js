@@ -273,11 +273,20 @@ const R1 = {
 const LVM = {ini:.85, int:1.2, avc:1.5};
 const UPPER = new Set(['Peito','Costas','Ombros','Bíceps','Tríceps']);
 function wStep(E) { const kg = S.unit === 'kg'; return E.e === 'B' ? (kg ? 2.5 : 5 / 2.20462) : E.e === 'H' || E.e === 'K' ? (kg ? 1 : 2.5 / 2.20462) : (kg ? 2.5 : 5 / 2.20462); }
-function estLoad(eid, r) {
+/* Teste de carga: uma série até a falha técnica dá a força máxima (1RM) pela fórmula de Epley: 1RM = carga × (1 + reps / 30).
+   As outras cargas saem dessa força, na proporção entre as razões dos exercícios (o peso do corpo e o nível deixam de contar). */
+const sxf = (E, p) => p?.sex === 'f' ? (UPPER.has(E.g) ? .55 : .7) : p?.sex === 'm' ? 1 : (UPPER.has(E.g) ? .78 : .85);
+function estOne(eid, cal) {
   const E = exOf(eid), p = S.prof, k = R1[eid];
-  if (!k || !p?.bw || E.t === 't') return null;
-  const sx = p.sex === 'f' ? (UPPER.has(E.g) ? .55 : .7) : p.sex === 'm' ? 1 : (UPPER.has(E.g) ? .78 : .85);
-  const one = p.bw * k * (LVM[p.level] || 1) * sx;
+  if (!k || E.t === 't') return null;
+  if (cal === undefined) cal = p?.cal;
+  if (cal && R1[cal.e]) return cal.one * k * sxf(E, p) / (R1[cal.e] * sxf(exOf(cal.e), p));
+  if (!p?.bw) return null;
+  return p.bw * k * (LVM[p.level] || 1) * sxf(E, p);
+}
+function estLoad(eid, r, cal) {
+  const E = exOf(eid), one = estOne(eid, cal);
+  if (!one) return null;
   const reps = topR(r) || 10;
   let w = one / (1 + (reps + 2) / 30);
   const st = wStep(E);
@@ -289,13 +298,21 @@ function loadFor(x, lite) {
   const E = exOf(x.e); if (E.t === 't' || E.e === 'C' || E.e === 'E') return null;
   const sg = lite ? null : sugg(x.e, x.r);
   const L = lastSes(x.e), lw = L ? Math.max(...L.x.sets.map(t => t.w || 0)) : 0;
-  if (sg) return {w:sg, src:'sobe'};
-  if (x.w && (!L || (x.wAt || 0) > L.s.date)) return {w:x.w, src:'sua'};
-  if (lw) return {w:lw, src:'ult'};
-  if (x.w) return {w:x.w, src:'sua'};
-  const e = estLoad(x.e, x.r); return e ? {w:e, src:'est'} : null;
+  const cal = S.prof?.cal, fresh = cal && cal.e === x.e && (!L || cal.at > L.s.date);
+  if (sg && !fresh) return {w:sg, src:'sobe'};
+  if (x.w && (!L || (x.wAt || 0) > L.s.date) && !(fresh && cal.at > (x.wAt || 0))) return {w:x.w, src:'sua'};
+  if (lw && !fresh) return {w:lw, src:'ult'};
+  if (x.w && !fresh) return {w:x.w, src:'sua'};
+  const e = estLoad(x.e, x.r); return e ? {w:e, src:cal && R1[cal.e] ? 'teste' : 'est'} : null;
 }
-const SRCN = {sobe:'subir', sua:'sua escolha', ult:'última vez', est:'sugerida'};
+const SRCN = {sobe:'subir', sua:'sua escolha', ult:'última vez', est:'sugerida', teste:'do teste'};
+const SRCL = {sobe:'o app sugere subir', sua:'sua escolha', ult:'a da última vez', est:'sugerida para você', teste:'calculada pelo seu teste de carga'};
+/* exercícios que servem para o teste: os principais da sua rotina, com carga */
+function ltList() { const seen = new Set(), out = []; for (const d of S.plan?.days || []) for (const x of d.ex) { const E = exOf(x.e); if (!seen.has(x.e) && R1[x.e] && E.t !== 't' && COMP.has(x.slot) && E.e !== 'C') { seen.add(x.e); out.push(x); } } return out; }
+function ltCard() {
+  const c = S.prof?.cal;
+  return `<section class="card"><h3>Teste de carga</h3><p class="mut" style="margin:4px 0 10px">Faça uma série até não conseguir mais uma repetição com boa técnica num exercício principal. O app usa o resultado para recalcular a carga sugerida de todos os outros.</p>${c ? `<p class="sm" style="margin:0 0 10px">Último teste: ${esc(exOf(c.e).n)}, ${fw(c.w)} ${S.unit} × ${c.r} em ${dayStr(c.at)}.</p>` : ''}<div class="row"><button class="btn" data-a="lt">${c ? 'Fazer outro teste' : 'Fazer teste de carga'}</button>${c ? '<button class="btn dk" data-a="ltDel">Apagar teste</button>' : ''}</div></section>`;
+}
 const slotOf = eid => { for (const d of S.plan?.days || []) for (const x of d.ex) if (x.e === eid) return x.slot; return ''; };
 
 /* ---------- ícones ---------- */
@@ -498,7 +515,7 @@ function vRotina() {
   const P = S.plan;
   if (!P) return `<div class="band"><div class="in"><h2 class="h1">Minha rotina</h2></div></div><div class="pad"><button class="pri" data-a="quiz">Começar questionário</button></div>`;
   return `<div class="band"><div class="in"><h2 class="h1">Minha rotina</h2><div class="meta">${esc(profLine(S.prof))}</div><div class="meta sm" style="margin-top:2px">${esc(LOCN[S.prof.local])}${S.prof.focus.length ? ' · foco em ' + esc(S.prof.focus.join(', ').toLowerCase()) : ''}${S.prof.lim.length ? ' · poupando ' + esc(S.prof.lim.join(', ')) : ''} · fase ${P.phase + 1}</div>
-  <div class="row" style="margin-top:14px"><button class="btn dk" data-a="quiz">Refazer questionário</button><button class="btn dk" data-a="newPhase">Variar exercícios</button></div></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn dk" data-a="quiz">Refazer questionário</button><button class="btn dk" data-a="newPhase">Variar exercícios</button><button class="btn dk" data-a="lt">Teste de carga</button></div></div></div>
   <div class="pad">${P.days.map((d, k) => `<section class="card" style="display:grid;gap:10px">
    <div class="row" style="flex-wrap:nowrap"><svg class="letter" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2.5L41 12.8V33.2L23 43.5L5 33.2V12.8Z" fill="#14B3A6"/><text x="23" y="29" text-anchor="middle" font-family="Anton" font-size="18" fill="#0E1C3A">${esc(d.l)}</text></svg>
    <input id="dn-${k}" class="dname" data-f="dname" data-k="${k}" value="${esc(d.name)}" aria-label="Nome do treino ${esc(d.l)}"></div>
@@ -586,11 +603,13 @@ function vSet() {
    <li><b>Sequência:</b> a rotina segue a ordem A, B, C… Se você faltar um dia, o próximo treino é o que ficou pendente, não o do dia da semana.</li>
    <li><b>Volta após pausa:</b> com 5 dias ou mais sem treinar, o primeiro treino é um corpo inteiro com uma série a menos e carga uns 10% menor (20% depois de 2 semanas).</li>
    <li><b>Carga sugerida:</b> no começo, a carga sai do seu peso, do seu nível e do exercício, com 2 repetições de folga. Depois, vale a da última vez. Toque na carga para trocar quando quiser.</li>
+   <li><b>Teste de carga:</b> uma série até a falha num exercício principal mostra sua força de verdade, e o app recalcula as cargas sugeridas a partir dela. Exercícios que você já registrou continuam com a carga da última vez.</li>
    <li><b>Progressão:</b> quando você faz o topo das repetições em todas as séries, o app sugere subir a carga no próximo treino.</li>
    <li><b>Semana leve:</b> depois de dois treinos seguidos marcados como pesados, o app oferece um ciclo com menos séries e a mesma carga.</li>
    <li><b>Sem repetir:</b> a cada 4 semanas, os exercícios auxiliares trocam sozinhos; os principais ficam para você medir a evolução.</li>
   </ul></section>
   <section class="card"><h3>Seu perfil</h3><p class="mut" style="margin:4px 0 10px">${S.prof ? esc(profLine(S.prof)) + ' · ' + esc(LOCN[S.prof.local]) : 'Ainda sem perfil.'}</p><button class="btn" data-a="quiz">Refazer questionário</button></section>
+  ${S.plan ? ltCard() : ''}
   <section class="card"><h3>Unidade de peso</h3><div class="seg">${['kg', 'lb'].map(u => `<button aria-pressed="${S.unit === u}" data-a="unit" data-u="${u}">${u}</button>`).join('')}</div></section>
   <section class="card"><h3>Descanso</h3><label class="lbl" for="rdef">Descanso para exercícios que você adicionar (segundos)</label><input id="rdef" inputmode="numeric" data-f="rdef" value="${S.rest}">
   <label class="tg"><input type="checkbox" id="snd" data-f="snd" ${S.sound ? 'checked' : ''}> Tocar um bipe no fim do descanso</label>
@@ -759,10 +778,36 @@ const A = {
   pickDay: d => { const k = +d.k; ui.pick = k < 0 || (k === S.plan.next && !todayInfo()?.back) ? null : k; render(); },
   setLoad: d => { const T = todayInfo(); const x = d.w === 'plan' ? planDay(T.di).ex[+d.k] : null; if (!x) return; const E = exOf(x.e), ld = loadFor(x);
     ui.ld = {di:T.di, k:+d.k};
-    sheet(`<div><h3 style="font-size:21px">Carga de ${esc(E.n)}</h3><p class="sm mut">${ld ? 'Agora: ' + fw(ld.w) + ' ' + S.unit + ' (' + ({sobe:'o app sugere subir', sua:'sua escolha', ult:'a da última vez', est:'sugerida para você'})[ld.src] + ').' : ''} A carga que você escolher fica salva para os próximos treinos até você registrar uma série nova.</p></div>
+    sheet(`<div><h3 style="font-size:21px">Carga de ${esc(E.n)}</h3><p class="sm mut">${ld ? 'Agora: ' + fw(ld.w) + ' ' + S.unit + ' (' + SRCL[ld.src] + ').' : ''} A carga que você escolher fica salva para os próximos treinos até você registrar uma série nova.</p></div>
     <div class="bwin"><input id="ldv" inputmode="decimal" value="${ld ? fw(ld.w) : ''}" aria-label="Carga em ${S.unit}"><span>${S.unit}</span></div>
     ${E.e === 'H' ? '<p class="sm mut">Carga de cada halter.</p>' : ''}
     <button class="pri" data-a="ldSave">Salvar carga</button>${x.w ? '<button class="btn" data-a="ldReset">Voltar para a sugestão do app</button>' : ''}<button class="btn" data-a="close">Cancelar</button>`); },
+  lt: d => { const L = ltList(); if (!L.length) { toast('Sua rotina não tem um exercício principal com carga para testar'); return; }
+    const old = ui.lt || {}, e = $('#lte')?.value || (L.some(x => x.e === old.e) ? old.e : L[0].e);
+    ui.lt = {e, w:$('#ltw')?.value ?? old.w ?? '', r:$('#ltr')?.value ?? old.r ?? ''};
+    sheet(`<div><h3 style="font-size:21px">Teste de carga</h3><p class="sm mut">Escolha um exercício principal, aqueça com 2 séries leves e faça uma série até não conseguir mais uma repetição com boa técnica. O ideal é entre 3 e 10 repetições.</p></div>
+    <ul class="rules sm" style="margin:0"><li>Pare antes de perder a forma do movimento.</li><li>No supino e no agachamento com barra, use as travas de segurança ou peça ajuda a alguém.</li><li>Não faça o teste com dor ou depois de uma pausa longa.</li></ul>
+    <label class="lbl" for="lte" style="margin:4px 0 0">Exercício</label><select id="lte" class="ltsel">${L.map(x => `<option value="${x.e}"${x.e === e ? ' selected' : ''}>${esc(exOf(x.e).n)}</option>`).join('')}</select>
+    <label class="lbl" for="ltw">Carga que você usou (nos halteres, a de cada um)</label><div class="bwin"><input id="ltw" inputmode="decimal" value="${esc(String(ui.lt.w))}" aria-label="Carga em ${S.unit}"><span>${S.unit}</span></div>
+    <label class="lbl" for="ltr">Repetições que você conseguiu</label><div class="bwin"><input id="ltr" inputmode="numeric" value="${esc(String(ui.lt.r))}" aria-label="Repetições"><span>reps</span></div>
+    <button class="pri" data-a="ltCalc">Calcular as cargas</button><button class="btn" data-a="close">Cancelar</button>`); },
+  ltCalc: () => { const w = num($('#ltw')?.value), r = parseInt($('#ltr')?.value), s = ui.lt;
+    s.w = $('#ltw').value; s.r = $('#ltr').value; s.e = $('#lte')?.value || s.e;
+    if (w == null || w <= 0 || w > 999) { toast('Informe a carga em ' + S.unit); return; }
+    if (!(r >= 1 && r <= 15)) { toast('Informe de 1 a 15 repetições'); return; }
+    const kg = fromU(w), cal = {e:s.e, w:kg, r, one:r === 1 ? kg : kg * (1 + r / 30), at:Date.now()};
+    s.cal = cal;
+    const all = []; for (const d of S.plan.days) for (const x of d.ex) if (!all.some(y => y.e === x.e)) all.push(x);
+    const prev = S.prof.cal, rows = [];
+    for (const x of all) { const a = loadFor(x); S.prof.cal = cal; const b = loadFor(x); S.prof.cal = prev; if (b) rows.push({x, a, b}); }
+    S.prof.cal = prev;
+    const ch = rows.filter(o => o.b.src === 'teste' && (!o.a || Math.abs(o.a.w - o.b.w) > .01)), kept = rows.filter(o => o.b.src !== 'teste').length;
+    sheet(`<div><h3 style="font-size:21px">Seu resultado</h3><p class="sm mut">${esc(exOf(s.e).n)}: ${fw(kg)} ${S.unit} × ${r}. Sua força máxima estimada para 1 repetição é ${fw(cal.one)} ${S.unit}.</p></div>
+    ${ch.length ? `<p class="lbl" style="margin:0">Cargas sugeridas que mudam</p><div class="ltres">${ch.map(o => `<div><span>${esc(exOf(o.x.e).n)}</span><s>${o.a ? fw(o.a.w) + ' ' + S.unit : '—'}</s><b>${fw(o.b.w)} ${S.unit}</b></div>`).join('')}</div>` : '<p class="sm">Nenhuma carga sugerida muda com este resultado.</p>'}
+    ${kept ? `<p class="sm mut" style="margin:0">${kept} exercício${kept > 1 ? 's continuam' : ' continua'} como ${kept > 1 ? 'estão' : 'está'}, porque já ${kept > 1 ? 'têm' : 'tem'} a carga da última vez ou a sua escolha.</p>` : ''}
+    <button class="pri" data-a="ltSave">Usar estas cargas</button><button class="btn" data-a="lt">Voltar</button>`); },
+  ltSave: () => { if (!ui.lt?.cal) return; S.prof.cal = ui.lt.cal; ui.lt = null; save(true); close(); render(); toast('Cargas recalculadas pelo teste'); },
+  ltDel: () => ask('Apagar o teste de carga? As cargas sugeridas voltam a sair do seu peso e do seu nível.', 'Apagar teste', () => { delete S.prof.cal; save(true); render(); toast('Teste apagado'); }),
   ldSave: () => { const v = num($('#ldv')?.value), s = ui.ld; if (v == null || v <= 0 || v > 999) { toast('Informe a carga em ' + S.unit); return; } const x = planDay(s.di).ex[s.k]; x.w = fromU(v); x.wAt = Date.now(); save(true); close(); render(); toast('Carga salva'); },
   ldReset: () => { const s = ui.ld, x = planDay(s.di).ex[s.k]; delete x.w; delete x.wAt; save(true); close(); render(); toast('Voltou para a sugestão'); },
   deload: () => { S.plan.deload = {n:S.plan.days.length, at:Date.now()}; save(true); render(); toast('Semana leve ligada'); },
