@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:08-03:00",
+  "atualizado_em": "2026-12-21T13:39-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     166460.0
+     166526.0
     ],
     [
-     "12:53",
-     166493.0
+     "12:55",
+     166537.0
+    ],
+    [
+     "13:00",
+     166619.0
+    ],
+    [
+     "13:05",
+     166744.0
+    ],
+    [
+     "13:10",
+     166705.0
+    ],
+    [
+     "13:15",
+     166670.0
+    ],
+    [
+     "13:20",
+     166754.0
+    ],
+    [
+     "13:24",
+     166757.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
-     5.6734
+     5.673
     ],
     [
-     "13:08",
-     5.6734
+     "13:10",
+     5.6743
+    ],
+    [
+     "13:15",
+     5.6805
+    ],
+    [
+     "13:20",
+     5.6794
+    ],
+    [
+     "13:25",
+     5.6815
+    ],
+    [
+     "13:30",
+     5.682
+    ],
+    [
+     "13:35",
+     5.6813
+    ],
+    [
+     "13:39",
+     5.6799
     ]
    ]
   },
@@ -642,7 +690,7 @@
     "tickers": [
      "SMFT3"
     ],
-    "ibov30": null,
+    "ibov30": 0.33,
     "dolar30": -0.12
    },
    {
@@ -660,7 +708,7 @@
      "OIBR3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.08
    }
   ]
  },
@@ -1093,7 +1141,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:08-03:00",
+ "atualizado_em": "2026-12-21T13:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1106,6 +1154,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T13:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
    "fonte": "CNBC",
@@ -1191,19 +1250,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje bate os 167 mil pontos com alta disseminada na B3; só duas ações caem",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
-   "publicado": "2026-12-21T11:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
    "titulo": "Estrangeiros retiram R$ 1,4 bilhão em ações da B3 em 17 de dezembro",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTkzR1ZmMlUyeHZxSHNNWVFXWnF5MDNzR1I3ZllzQWVUNXl4QmtzbkhIQi16WUEwSjlPN1lFVnpXQTI5UEVBOGxJdFl6eW96bFNxSGFIYThhaWNIcmtBcHd3S1JZVTlqNWJuRm41SkZ5MVJ3TDhRbXlrRHpoZzFNU1RyeDRRQlczOWtrN1JNalk4RElMVW4zZFJXTEt3NnF6eG5DMnlTZGt1WVY2YmZsSEtSekNsOTdxeDZKejdFSUHSAc8BQVVfeXFMTWMxazllNk9xbzl4U3N1QVNPQ1FGQ1ZVN0NaWWNnLTBkelAwSmNDclhzS1BVM3BlUVN0MnNlWEdfWXM3NGlMbWdPTGlLTlBHal9YWmJBUExXRmpZX1NjWWwzSGpDRXl1bTJHS3R3U1IzelR0X2gxa3NNSDRlY3ZSLVlpLU9WdFIyYTNGaDduVUJOUWVhc25JZjVsR09BTmI4dUVOeHJXZWR0YXdkRmhKQzAtVTd3QWVoM3VmZk1xQ3FCc1Z6TzJ0bFVaWEluN04w?oc=5",
@@ -1215,29 +1261,6 @@
    "tickers": [
     "B3SA3"
    ]
-  },
-  {
-   "titulo": "Tesouro Direto hoje: taxas têm leve correção em dia de liquidez reduzida; veja os rendimentos",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeUZtMmE3Q09jUEdsUWdlaUtPcW1NdFAwczYxNUpta3FRd0FqS1ItZEIyVDhBd0VneWkycW5OX19mYmFWOVhrOXU1SkIxYy1VRzZFU2NMMF95ajkwRTN3MEtlWnlnMEZoOFJCZU9rNWVIOWppOXIyb1I4ZDZiUUtiNVpPdTAzSkdUM2RjdkpRTG1qMTVwT210TXNTc1lFdGloYXd3VFJkZnBVT0gySXJ3YldVR1ZETVB1bktIU3JRTWxtR1dmN2QzWjNuNnRUOUlxWGpjYl8wc1g5S29nY2Uyb0JSYlprdVBTRXVGMGV3Zm1wdw?oc=5",
-   "publicado": "2026-12-21T11:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dow Jones hoje: Bolsas de NY sobem de olho na inflação dos EUA antes do Natal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcG94bE53VEo3TThmc1dxNFNjVXplT04ybEI1U29aZjFBbnlUaHpzdnd2dDBQRVNuVGtETFhrNVRZVUNpUEg4NkJkbjU2N1FFT2llb1MtSVJiS0o3bm42cXhGcnd2dDl5REctTk9Cd0FKNkpCTER3ZW01dkdNQVlvTVpaSnE4bjUwcXQxVjItai1SdHVFc3Q4ZjV3a1l1YVQwLUo5a0VYVXRHdnJPODJzUjFDMGFuLXhfREhLNmxPdUxLM3NRU29ROV8tZ2tvSk5N0gHWAUFVX3lxTE1DMHAxYjJzR2l3VlFDd1FSRFpiNGIyeWY1OVRhZnpQaERBSmpmM0JFX0ZnTGUzVGVPSERYa0dTaVNNUl81elRHRGp3UGxhN2pRaWFBZDVXZmw0Uzd6LVlQeFRnajFKZ0h6VUNkeVFqZEFkT1ZnUk94U0dsNGZkaFpTNUJ2cWRnLXpObVNlckxQZDVFSFU3Sy1nUThKRXpKWl9MbWtJNmxSWEtUNGt1dEtXc2VHcmMzX0E4SXVaZVZZTUVUbzlsX2FLOEdwVzVuWUZFTWZnQkE?oc=5",
-   "publicado": "2026-12-21T11:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e externo positivo; dólar avança",
@@ -1252,17 +1275,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Treasury yields rise as holiday-shortened week begins",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T11:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Mercado aumenta expectativa de inflação em 2027 e reduz a de juros",
