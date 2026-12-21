@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:39-03:00",
+  "atualizado_em": "2026-12-21T14:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     166754.0
+     166704.0
     ],
     [
-     "13:24",
-     166757.0
+     "13:25",
+     166633.0
+    ],
+    [
+     "13:30",
+     166538.0
+    ],
+    [
+     "13:35",
+     166714.0
+    ],
+    [
+     "13:40",
+     166652.0
+    ],
+    [
+     "13:45",
+     166650.0
+    ],
+    [
+     "13:50",
+     166668.0
+    ],
+    [
+     "13:54",
+     166678.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6813
+     5.682
     ],
     [
-     "13:39",
-     5.6799
+     "13:40",
+     5.6827
+    ],
+    [
+     "13:45",
+     5.684
+    ],
+    [
+     "13:50",
+     5.6819
+    ],
+    [
+     "13:55",
+     5.6831
+    ],
+    [
+     "14:00",
+     5.6841
+    ],
+    [
+     "14:05",
+     5.6825
+    ],
+    [
+     "14:09",
+     5.6825
     ]
    ]
   },
@@ -707,8 +755,34 @@
      "NEOE3",
      "OIBR3"
     ],
-    "ibov30": null,
+    "ibov30": -0.05,
     "dolar30": 0.08
+   },
+   {
+    "hora": "13:15",
+    "titulo": "We're buying more shares of our other 2 financial stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": -0.01,
+    "dolar30": 0.04
+   },
+   {
+    "hora": "13:45",
+    "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1112,6 +1186,28 @@
     "NEOE3",
     "OIBR3"
    ]
+  },
+  {
+   "titulo": "We're buying more shares of our other 2 financial stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+   "publicado": "2026-12-21T13:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
+   "publicado": "2026-12-21T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1141,14 +1237,14 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:39-03:00",
+ "atualizado_em": "2026-12-21T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "Money Times",
   "Valor"
@@ -1158,10 +1254,32 @@
    "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T13:32-03:00",
+   "publicado": "2026-12-21T14:05-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
+   "publicado": "2026-12-21T13:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "We're buying more shares of our other 2 financial stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/were-buying-more-shares-of-our-other-2-financial-stocks.html",
+   "publicado": "2026-12-21T13:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1228,28 +1346,6 @@
    "tickers": []
   },
   {
-   "titulo": "Títulos de empresas brasileiras em dólar pagam o maior prêmio sobre debêntures desde 2023, diz estudo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWDItWlVYTlZwRWpIQ1d2ZlBYcjcwd2RHOThOajc2Vkk4M183RmMyVkhlcnBQV0dUaHl5akcxWjY5Y3gxRHpFSXBuc1pZQzdMM19qa011ZnBUV0VrVFRkZk1xZ0IwNkt3QW80UVp0VUNjVVdfSjdnbmxFMEprb1FsWXAxR1pMR1hhRGFDVDZRUTkwMl8wN1hkMzRIcFRyNlNSTEthV2xFNUJkZ21RTEZWeDNINFB4N2RyY0xfZERPRWt1WXQzdEVQU0RIREVRbzRCUmc?oc=5",
-   "publicado": "2026-12-21T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe na semana do Natal e tenta recuperar perdas de dezembro",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82X1pFbFQ4XzF6N2pPR1Bubk1GQURJelBaSVd4WnpVUUJMZUwzNENGM1dIOFVucnpRRE5uYWtZXzNqdnBwUVRJQnphWUcxME5uRHRvQk8tV050WHBfR1o0azRrR1RDNnJmaF9J?oc=5",
-   "publicado": "2026-12-21T11:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Estrangeiros retiram R$ 1,4 bilhão em ações da B3 em 17 de dezembro",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTkzR1ZmMlUyeHZxSHNNWVFXWnF5MDNzR1I3ZllzQWVUNXl4QmtzbkhIQi16WUEwSjlPN1lFVnpXQTI5UEVBOGxJdFl6eW96bFNxSGFIYThhaWNIcmtBcHd3S1JZVTlqNWJuRm41SkZ5MVJ3TDhRbXlrRHpoZzFNU1RyeDRRQlczOWtrN1JNalk4RElMVW4zZFJXTEt3NnF6eG5DMnlTZGt1WVY2YmZsSEtSekNsOTdxeDZKejdFSUHSAc8BQVVfeXFMTWMxazllNk9xbzl4U3N1QVNPQ1FGQ1ZVN0NaWWNnLTBkelAwSmNDclhzS1BVM3BlUVN0MnNlWEdfWXM3NGlMbWdPTGlLTlBHal9YWmJBUExXRmpZX1NjWWwzSGpDRXl1bTJHS3R3U1IzelR0X2gxa3NNSDRlY3ZSLVlpLU9WdFIyYTNGaDduVUJOUWVhc25JZjVsR09BTmI4dUVOeHJXZWR0YXdkRmhKQzAtVTd3QWVoM3VmZk1xQ3FCc1Z6TzJ0bFVaWEluN04w?oc=5",
@@ -1275,28 +1371,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "Mercado aumenta expectativa de inflação em 2027 e reduz a de juros",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
-   "publicado": "2026-12-21T10:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Nova tarifa de gasodutos pode frear chegada do gás argentino de Vaca Muerta, dizem empresas",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/revisao-de-tarifas-de-gasodutos-pode-desestimular-importacoes-de-gas-de-vaca-muerta-dizem-empresas.shtml",
-   "publicado": "2026-12-21T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
