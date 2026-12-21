@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T12:10-03:00",
+  "atualizado_em": "2026-12-21T12:13-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -99,7 +99,11 @@
     ],
     [
      "11:55",
-     166275.0
+     166269.0
+    ],
+    [
+     "11:58",
+     166292.0
     ]
    ]
   },
@@ -260,7 +264,11 @@
     ],
     [
      "12:10",
-     5.6765
+     5.6819
+    ],
+    [
+     "12:13",
+     5.6825
     ]
    ]
   },
@@ -492,7 +500,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": 0.25,
+    "ibov30": 0.24,
     "dolar30": -0.08
    },
    {
@@ -503,6 +511,19 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "12:09",
+    "titulo": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
     ],
     "tickers": [],
     "ibov30": null,
@@ -860,6 +881,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
+   "publicado": "2026-12-21T12:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -889,7 +921,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T12:10-03:00",
+ "atualizado_em": "2026-12-21T12:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -904,6 +936,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
+   "publicado": "2026-12-21T12:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Títulos de empresas brasileiras em dólar pagam o maior prêmio sobre debêntures desde 2023, diz estudo",
    "fonte": "Money Times",
@@ -1069,7 +1112,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre em alta nesta segunda (21), a R$ 5,68; Bolsa também sobe",
+   "titulo": "Dólar opera em alta nesta segunda (21), a R$ 5,68; Bolsa também sobe",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-nesta-segunda-21-a-r-568.shtml",
    "publicado": "2026-12-21T09:28-03:00",
