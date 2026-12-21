@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T18:23-03:00",
+  "atualizado_em": "2026-12-21T18:26-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -800,11 +800,15 @@
     ],
     [
      "18:20",
-     5.6451
+     5.6468
     ],
     [
-     "18:23",
-     5.6486
+     "18:25",
+     5.6471
+    ],
+    [
+     "18:26",
+     5.6459
     ]
    ]
   },
@@ -1897,7 +1901,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T18:23-03:00",
+ "atualizado_em": "2026-12-21T18:26-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1911,6 +1915,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+   "publicado": "2026-12-21T18:13-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Petróleo fecha em alta, com ataques no Oriente Médio",
    "fonte": "InfoMoney",
