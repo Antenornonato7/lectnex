@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T11:38-03:00",
+  "atualizado_em": "2026-12-21T11:40-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -71,11 +71,11 @@
     ],
     [
      "11:20",
-     166227.0
+     166171.0
     ],
     [
-     "11:24",
-     166222.0
+     "11:25",
+     166153.0
     ]
    ]
   },
@@ -208,11 +208,11 @@
     ],
     [
      "11:35",
-     5.675
+     5.6746
     ],
     [
-     "11:39",
-     5.6746
+     "11:40",
+     5.6738
     ]
    ]
   },
@@ -387,7 +387,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.02,
+    "ibov30": -0.07,
     "dolar30": 0.13
    },
    {
@@ -416,7 +416,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.18
+    "dolar30": 0.17
    },
    {
     "hora": "11:20",
@@ -789,7 +789,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T11:38-03:00",
+ "atualizado_em": "2026-12-21T11:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -828,6 +828,20 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e externo positivo; dólar avança",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
+   "publicado": "2026-12-21T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
