@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T11:36-03:00",
+  "atualizado_em": "2026-12-21T11:38-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -71,11 +71,11 @@
     ],
     [
      "11:20",
-     166255.0
+     166227.0
     ],
     [
-     "11:21",
-     166234.0
+     "11:24",
+     166222.0
     ]
    ]
   },
@@ -208,11 +208,11 @@
     ],
     [
      "11:35",
-     5.6721
+     5.675
     ],
     [
-     "11:36",
-     5.67
+     "11:39",
+     5.6746
     ]
    ]
   },
@@ -416,7 +416,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.13
+    "dolar30": 0.18
    },
    {
     "hora": "11:20",
@@ -789,7 +789,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T11:36-03:00",
+ "atualizado_em": "2026-12-21T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -805,16 +805,17 @@
  ],
  "noticias": [
   {
-   "titulo": "Dow Jones hoje: Bolsas de NY sobem de olho na inflação dos EUA antes do Natal",
+   "titulo": "Ibovespa hoje bate os 167 mil pontos com alta disseminada na B3; só duas ações caem",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcG94bE53VEo3TThmc1dxNFNjVXplT04ybEI1U29aZjFBbnlUaHpzdnd2dDBQRVNuVGtETFhrNVRZVUNpUEg4NkJkbjU2N1FFT2llb1MtSVJiS0o3bm42cXhGcnd2dDl5REctTk9Cd0FKNkpCTER3ZW01dkdNQVlvTVpaSnE4bjUwcXQxVjItai1SdHVFc3Q4ZjV3a1l1YVQwLUo5a0VYVXRHdnJPODJzUjFDMGFuLXhfREhLNmxPdUxLM3NRU29ROV8tZ2tvSk5N0gHWAUFVX3lxTE1DMHAxYjJzR2l3VlFDd1FSRFpiNGIyeWY1OVRhZnpQaERBSmpmM0JFX0ZnTGUzVGVPSERYa0dTaVNNUl81elRHRGp3UGxhN2pRaWFBZDVXZmw0Uzd6LVlQeFRnajFKZ0h6VUNkeVFqZEFkT1ZnUk94U0dsNGZkaFpTNUJ2cWRnLXpObVNlckxQZDVFSFU3Sy1nUThKRXpKWl9MbWtJNmxSWEtUNGt1dEtXc2VHcmMzX0E4SXVaZVZZTUVUbzlsX2FLOEdwVzVuWUZFTWZnQkE?oc=5",
-   "publicado": "2026-12-21T11:20-03:00",
-   "impacto": "alto",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
+   "publicado": "2026-12-21T11:23-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "DI"
+    "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "B3SA3"
+   ]
   },
   {
    "titulo": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
@@ -849,19 +850,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje vai a 167 mil pontos e renova máxima com alta disseminada na B3",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
-   "publicado": "2026-12-21T11:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   },
   {
    "titulo": "Boletim Focus: mercado eleva projeção da inflação para 2027",
