@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:28-03:00",
+  "atualizado_em": "2026-12-21T13:31-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -159,11 +159,15 @@
     ],
     [
      "13:10",
-     166660.0
+     166705.0
     ],
     [
-     "13:13",
-     166744.0
+     "13:15",
+     166712.0
+    ],
+    [
+     "13:16",
+     166690.0
     ]
    ]
   },
@@ -384,11 +388,15 @@
     ],
     [
      "13:25",
-     5.6813
+     5.6815
     ],
     [
-     "13:28",
-     5.6818
+     "13:30",
+     5.6795
+    ],
+    [
+     "13:31",
+     5.68
     ]
    ]
   },
@@ -692,7 +700,7 @@
      "OIBR3"
     ],
     "ibov30": null,
-    "dolar30": 0.08
+    "dolar30": 0.04
    }
   ]
  },
@@ -1125,24 +1133,23 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:28-03:00",
+ "atualizado_em": "2026-12-21T13:31-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
   "Money Times",
   "Valor"
  ],
  "noticias": [
   {
-   "titulo": "Treasury yields rise as inflation report looms and holiday-shortened week begins",
+   "titulo": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-   "publicado": "2026-12-21T13:27-03:00",
+   "publicado": "2026-12-21T13:29-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1177,17 +1184,6 @@
    ]
   },
   {
-   "titulo": "Boletim Focus: previsão para os juros em 2027 cai, apesar da piora nas expectativas de inflação",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMW1zWFk1LTRqNGIwUnVfSlI3aFFUYmoxRjVvSEVhaUNFNXU5THNOQ3huMVVZZVFnelVVRlJPNXdnTExIS3ZIaW03aU1vOUFkNzV0S2xuQnpsRW9ZS0dJcWdWSWJWZG4wbWhhSk10NGFvTER4LW5YYV9ibjZsTFdKc2NoZHVOTWVpUWtITV9LNUU5c1ZuTjB5aHhlaENQTXJCaUo0WGtNWFNNMmYtR0N6NktqTE9qbFBVaUt1THk2c3RYdnhlelR4bmhoaDRqbzZRZXN1V3lOLU1DMF9VbWpqeTFJcnVkaWfSAewBQVVfeXFMT0tSOWVUOWgzNjhBNWhMNElpVGVTME9UV3RzSE9mSmxvWVlZdnNqU3dDWkVFMVZTY3cyVVE1VkZiZXdrWHRBWGhib2pnbWN6OElDcFVPcGpVNUt5cFJ0SjMxU3UzX0hvZW9hMC1WRUpNZ25jQjB3ajJKcGx5cDk2OVQ2Uldfa3lLUEI3NF9nLW1NcGxiaFkzeTNvNWlsaGJublFLTVBvUHM5bk10ZEVBUFFJdkRkdWxPYy1FZ2F5SXNFN2pVZU56TFdXcGVFc1dFOEgwX29RXzJRcGxpMGNQOWU5Wm5qVTFTQmV5dXQ?oc=5",
-   "publicado": "2026-12-21T12:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Smart Fit (SMFT3) sobe até 5% com mercado de olho em expansão na América Latina",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVJoZFZkbTUyMzZMU2lDSkFSZzdXejVEUjJHVkRqRGVvTTdENngzRVhiaXU0dC13d2c0cHI4NW44NWU1OS1iQmtjMWRRdjYyMXpUNGNUeGo0M0Rpdk15NVo0QjdtaDdJWFdyYUk5STJxMUhJZ3hLVHJSZkNzQWh1dDY3TUI3eWNCYVRveDBnY19ZZklxUTRra2pYZF9jQjJMeE1TczFTd3lnUlJTaExrZXl3?oc=5",
@@ -1210,41 +1206,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Títulos de empresas brasileiras em dólar pagam o maior prêmio sobre debêntures desde 2023, diz estudo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWDItWlVYTlZwRWpIQ1d2ZlBYcjcwd2RHOThOajc2Vkk4M183RmMyVkhlcnBQV0dUaHl5akcxWjY5Y3gxRHpFSXBuc1pZQzdMM19qa011ZnBUV0VrVFRkZk1xZ0IwNkt3QW80UVp0VUNjVVdfSjdnbmxFMEprb1FsWXAxR1pMR1hhRGFDVDZRUTkwMl8wN1hkMzRIcFRyNlNSTEthV2xFNUJkZ21RTEZWeDNINFB4N2RyY0xfZERPRWt1WXQzdEVQU0RIREVRbzRCUmc?oc=5",
-   "publicado": "2026-12-21T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe na semana do Natal e tenta recuperar perdas de dezembro",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82X1pFbFQ4XzF6N2pPR1Bubk1GQURJelBaSVd4WnpVUUJMZUwzNENGM1dIOFVucnpRRE5uYWtZXzNqdnBwUVRJQnphWUcxME5uRHRvQk8tV050WHBfR1o0azRrR1RDNnJmaF9J?oc=5",
-   "publicado": "2026-12-21T11:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje bate os 167 mil pontos com alta disseminada na B3; só duas ações caem",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
-   "publicado": "2026-12-21T11:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   },
   {
    "titulo": "Estrangeiros retiram R$ 1,4 bilhão em ações da B3 em 17 de dezembro",
