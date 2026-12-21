@@ -50,7 +50,7 @@ jobs:
         run: |
           cp .github/previa-dolar-provisorio/capturas.cjs ./capturas.cjs
           node capturas.cjs http://localhost:8767 antes "$RUNNER_TEMP/fotos" 18h | tee "$RUNNER_TEMP/fotos/textos.txt" || true
-          node capturas.cjs http://localhost:8766 depois "$RUNNER_TEMP/fotos" 18h,23h,terca-8h | tee -a "$RUNNER_TEMP/fotos/textos.txt"
+          node capturas.cjs http://localhost:8766 depois "$RUNNER_TEMP/fotos" 18h,18h-escuro,23h,terca-8h | tee -a "$RUNNER_TEMP/fotos/textos.txt"
       - name: Guardar fotos na branch previa/dolar-provisorio-fotos
         if: always()
         run: |

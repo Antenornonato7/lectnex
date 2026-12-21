@@ -17,15 +17,17 @@ const vivo = serie('2026-12-21');
 const arq = oficial => { const s = JSON.parse(JSON.stringify(vivo)); s.dolar.pontos = s.dolar.pontos.filter(p => p[0] < '17:00'); if (oficial) { s.dolar.oficial = oficial; s.dolar.pontos.push(['17:00', oficial.valor]); } s.atualizado_em = '2026-12-21T19:05-03:00'; return s; };
 const CENARIOS = {
     '18h': { agora: '2026-12-21T18:00:00-03:00', dia: null },
+    '18h-escuro': { agora: '2026-12-21T18:00:00-03:00', dia: null, escuro: true },
     '23h': { agora: '2026-12-21T23:00:00-03:00', dia: arq(null) },
     'terca-8h': { agora: '2026-12-22T08:00:00-03:00', dia: arq({ pregao: '2026-12-21', valor: 5.6894, variacao: 0.53, fonte: 'Leitura do Dia de 22/12', edicao: '2026-12-22' }) },
 };
 const ALVOS = {
     '18h': [['home-faixa', 'index.html', '#faixa'], ['home-painel', 'index.html', '#ms-nome'], ['oque-mexeu-resumo', 'hoje.html', '#hj-resumo'], ['oque-mexeu-dolar', 'hoje.html', '#hj-dolar']],
+    '18h-escuro': [['home-faixa', 'index.html', '#faixa'], ['home-painel', 'index.html', '#ms-nome']],
     '23h': [['home-faixa', 'index.html', '#faixa'], ['home-fechamento', 'index.html', '#ed-fech']],
     'terca-8h': [['home-faixa', 'index.html', '#faixa']],
 };
-const PERFIS = [['computador', chromium, { viewport: { width: 1440, height: 900 } }], ['android', chromium, devices['Pixel 7']], ['iphone', webkit, devices['iPhone 14']]];
+const PERFIS = [['computador', chromium, { viewport: { width: 1440, height: 900 } }], ['android', chromium, devices['Pixel 7']], ['iphone', chromium, (({ defaultBrowserType, ...d }) => d)(devices['iPhone 14'])]]; // tela do iPhone 14 com o Chromium: o WebKit do robô abre sem JavaScript também na main (ambiente de teste)
 (async () => {
     const erros = [];
     for (const [nomePerfil, tipo, cfg] of PERFIS) {
@@ -33,9 +35,9 @@ const PERFIS = [['computador', chromium, { viewport: { width: 1440, height: 900 
         for (const c of CEN.split(',')) {
             const C = CENARIOS[c];
             for (const [nome, pg, sel] of ALVOS[c]) {
-                const ctx = await b.newContext({ ...cfg, serviceWorkers: 'block', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', bypassCSP: nomePerfil === 'iphone' });
+                const ctx = await b.newContext({ ...cfg, serviceWorkers: 'block', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', });
                 await ctx.clock.setFixedTime(new Date(C.agora));
-                await ctx.addInitScript(() => { try { localStorage.setItem('lectnex-ativo', 'USDBRL'); } catch (_) { } });
+                await ctx.addInitScript(esc => { try { localStorage.setItem('lectnex-ativo', 'USDBRL'); localStorage.setItem('lectnex-theme', esc ? 'dark' : 'light'); } catch (_) { } }, !!C.escuro);
                 await ctx.route(u => BLOQ.test(u.href), r => r.abort());
                 await ctx.route(/raw\.githubusercontent\.com\/.*\/ao-vivo\/noticias-agora\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-12-21T18:38-03:00', noticias: [], hoje: [], mercado: vivo }) }));
                 await ctx.route(/\/data\/noticias-agora\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-12-21T18:38-03:00', noticias: [], hoje: [], mercado: vivo }) }));

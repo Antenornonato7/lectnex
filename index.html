@@ -551,7 +551,7 @@
                 return lista;
             }
             const stCurto = d => !d ? 'indisponível' : `${d.prov ? LX.seloProvisorio() + ' ' : ''}<span class="${d.st.alerta ? 'text-amber-600 dark:text-amber-400' : ''}">${d.st.curto}</span>`;
-            const stCompleto = d => !d ? '<span>Cotação indisponível</span>' : `${d.prov ? `<span>${LX.seloProvisorio()}</span>` : ''}<span class="${d.st.alerta ? 'font-bold text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-slate-300 font-semibold'}">${d.st.rotulo}</span>${d.st.atraso ? `<span>${d.st.atraso}</span>` : ''}`;
+            const stCompleto = d => !d ? '<span>Cotação indisponível</span>' : `<span class="${d.st.alerta ? 'font-bold text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-slate-300 font-semibold'}">${d.st.rotulo}</span>${d.st.atraso ? `<span>${d.st.atraso}</span>` : ''}`;
             /* ---------- faixa: estado da B3, Ibovespa e dólar (com a referência de cada cotação), depois juros e inflação ---------- */
             function faixa() {
                 const ib = ativoIndice('ibov'), us = ativoIndice('dolar'), D = LX.data || {}, v = x => x && typeof x === 'object' ? x.value : x;
