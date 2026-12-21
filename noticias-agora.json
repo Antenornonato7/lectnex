@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T15:06-03:00",
+  "atualizado_em": "2026-12-21T15:08-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -239,11 +239,11 @@
     ],
     [
      "14:50",
-     166731.0
+     166618.0
     ],
     [
-     "14:51",
-     166682.0
+     "14:53",
+     166622.0
     ]
    ]
   },
@@ -544,11 +544,11 @@
     ],
     [
      "15:05",
-     5.6729
+     5.6735
     ],
     [
-     "15:06",
-     5.674
+     "15:08",
+     5.6726
     ]
    ]
   },
@@ -890,6 +890,22 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:04",
+    "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/prio-petrochina-totalenergies-e-exxonmobil-vencem-cargas-de-petroleo-da-uniao-em-leilao-da-ppsa.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "PRIO3"
+    ],
     "ibov30": null,
     "dolar30": null
    }
@@ -1328,6 +1344,20 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/prio-petrochina-totalenergies-e-exxonmobil-vencem-cargas-de-petroleo-da-uniao-em-leilao-da-ppsa.shtml",
+   "publicado": "2026-12-21T15:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PRIO3"
+   ]
   }
  ],
  "enviadas": [
@@ -1357,7 +1387,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T15:06-03:00",
+ "atualizado_em": "2026-12-21T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1370,6 +1400,20 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem cargas de petróleo da União em leilão da PPSA",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/prio-petrochina-totalenergies-e-exxonmobil-vencem-cargas-de-petroleo-da-uniao-em-leilao-da-ppsa.shtml",
+   "publicado": "2026-12-21T15:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PRIO3"
+   ]
+  },
   {
    "titulo": "13º do salário mínimo triplica em reais desde 2010, mas perde força em dólar",
    "fonte": "InfoMoney",
