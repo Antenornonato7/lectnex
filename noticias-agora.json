@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T11:03-03:00",
+  "atualizado_em": "2026-12-21T11:06-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     166168.0
+     166286.0
     ],
     [
-     "10:48",
-     166146.0
+     "10:50",
+     166317.0
+    ],
+    [
+     "10:51",
+     166323.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.6686
+     5.6656
     ],
     [
-     "11:03",
-     5.6665
+     "11:05",
+     5.6647
+    ],
+    [
+     "11:06",
+     5.6627
     ]
    ]
   },
@@ -279,7 +287,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.36,
+    "ibov30": -0.29,
     "dolar30": -0.05
    },
    {
@@ -293,7 +301,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.28
    },
    {
     "hora": "10:45",
@@ -636,7 +644,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T11:03-03:00",
+ "atualizado_em": "2026-12-21T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -651,6 +659,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Treasury yields rise as holiday-shortened week begins",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publicado": "2026-12-21T11:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa avança impulsionado por bancos em pregão de liquidez reduzida",
    "fonte": "Valor",
@@ -750,17 +769,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Boletim Focus: previsão para os juros em 2027 cai, apesar da piora nas expectativas de inflação",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMW1zWFk1LTRqNGIwUnVfSlI3aFFUYmoxRjVvSEVhaUNFNXU5THNOQ3huMVVZZVFnelVVRlJPNXdnTExIS3ZIaW03aU1vOUFkNzV0S2xuQnpsRW9ZS0dJcWdWSWJWZG4wbWhhSk10NGFvTER4LW5YYV9ibjZsTFdKc2NoZHVOTWVpUWtITV9LNUU5c1ZuTjB5aHhlaENQTXJCaUo0WGtNWFNNMmYtR0N6NktqTE9qbFBVaUt1THk2c3RYdnhlelR4bmhoaDRqbzZRZXN1V3lOLU1DMF9VbWpqeTFJcnVkaWfSAewBQVVfeXFMT0tSOWVUOWgzNjhBNWhMNElpVGVTME9UV3RzSE9mSmxvWVlZdnNqU3dDWkVFMVZTY3cyVVE1VkZiZXdrWHRBWGhib2pnbWN6OElDcFVPcGpVNUt5cFJ0SjMxU3UzX0hvZW9hMC1WRUpNZ25jQjB3ajJKcGx5cDk2OVQ2Uldfa3lLUEI3NF9nLW1NcGxiaFkzeTNvNWlsaGJublFLTVBvUHM5bk10ZEVBUFFJdkRkdWxPYy1FZ2F5SXNFN2pVZU56TFdXcGVFc1dFOEgwX29RXzJRcGxpMGNQOWU5Wm5qVTFTQmV5dXQ?oc=5",
-   "publicado": "2026-12-21T09:04-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
