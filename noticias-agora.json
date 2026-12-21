@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T12:58-03:00",
+  "atualizado_em": "2026-12-21T13:00-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -135,11 +135,11 @@
     ],
     [
      "12:40",
-     166115.0
+     166176.0
     ],
     [
-     "12:43",
-     166134.0
+     "12:45",
+     166155.0
     ]
    ]
   },
@@ -336,11 +336,11 @@
     ],
     [
      "12:55",
-     5.6749
+     5.6753
     ],
     [
-     "12:58",
-     5.6745
+     "13:00",
+     5.6774
     ]
    ]
   },
@@ -627,7 +627,7 @@
      "SMFT3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.12
    }
   ]
  },
@@ -1045,18 +1045,14 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T12:58-03:00",
+ "atualizado_em": "2026-12-21T13:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
-  "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
   {
@@ -1072,108 +1068,10 @@
    "tickers": []
   },
   {
-   "titulo": "Smart Fit (SMFT3) sobe até 5% com mercado de olho em expansão na América Latina",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVJoZFZkbTUyMzZMU2lDSkFSZzdXejVEUjJHVkRqRGVvTTdENngzRVhiaXU0dC13d2c0cHI4NW44NWU1OS1iQmtjMWRRdjYyMXpUNGNUeGo0M0Rpdk15NVo0QjdtaDdJWFdyYUk5STJxMUhJZ3hLVHJSZkNzQWh1dDY3TUI3eWNCYVRveDBnY19ZZklxUTRra2pYZF9jQjJMeE1TczFTd3lnUlJTaExrZXl3?oc=5",
-   "publicado": "2026-12-21T12:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "SMFT3"
-   ]
-  },
-  {
    "titulo": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
    "publicado": "2026-12-21T12:09-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Títulos de empresas brasileiras em dólar pagam o maior prêmio sobre debêntures desde 2023, diz estudo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWDItWlVYTlZwRWpIQ1d2ZlBYcjcwd2RHOThOajc2Vkk4M183RmMyVkhlcnBQV0dUaHl5akcxWjY5Y3gxRHpFSXBuc1pZQzdMM19qa011ZnBUV0VrVFRkZk1xZ0IwNkt3QW80UVp0VUNjVVdfSjdnbmxFMEprb1FsWXAxR1pMR1hhRGFDVDZRUTkwMl8wN1hkMzRIcFRyNlNSTEthV2xFNUJkZ21RTEZWeDNINFB4N2RyY0xfZERPRWt1WXQzdEVQU0RIREVRbzRCUmc?oc=5",
-   "publicado": "2026-12-21T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe na semana do Natal e tenta recuperar perdas de dezembro",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82X1pFbFQ4XzF6N2pPR1Bubk1GQURJelBaSVd4WnpVUUJMZUwzNENGM1dIOFVucnpRRE5uYWtZXzNqdnBwUVRJQnphWUcxME5uRHRvQk8tV050WHBfR1o0azRrR1RDNnJmaF9J?oc=5",
-   "publicado": "2026-12-21T11:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje bate os 167 mil pontos com alta disseminada na B3; só duas ações caem",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa3lwbXZLUkV4WXV2aDJOMzdwMXJQVFBub0RGUWpXb2M4dDlrT1NUd3FmNFg5YlJCQXdzQ0I2Y3Q5SDcxcmpJMkkydU94RUlCU1c1dTFqY2pydzZTMFZmdU1mcFNWSmc2aE55dGJJd2ZJUDVzR18ya0QtYW10TkF3NGNvUWdYZy1PX0FGYjExQ0d0N19jNDh5NFh1VVB6dG9CX1htMnN4cUV0aU5wZUg4NWhyMmFUNVh2WTNVNjVjalNRXzlYRU9ud1p6ZWNOdGE3ZlFvM3JR0gHbAUFVX3lxTE9hOWM5bE0zQk9EcUdlX2NSWTNvQ2J3eGYzNU90S29sS0gtZ1BrYThVWmZFUDBVck5fZXlYUjdQdEkxYmZqTV9ZT1p3b1RvUGltWTYyLUQxNklPMGxMa2ZtV1Jpa013d0dLSmhyX1BienVZX2c4cHBJOFJxcXJuQ2wwcm9GdTJ4RG1LWDhDbGpPV0x3ZXZxOUNZMTJ1eVdfdHJaNEdZd0ppWHlLY1dJdXJLTkYxalo1VDBhR3RXZ3VVRzdpcWVqYVdwNkxIZEFXU2FTT1V2YjJGajl4SQ?oc=5",
-   "publicado": "2026-12-21T11:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
-   "titulo": "Estrangeiros retiram R$ 1,4 bilhão em ações da B3 em 17 de dezembro",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTkzR1ZmMlUyeHZxSHNNWVFXWnF5MDNzR1I3ZllzQWVUNXl4QmtzbkhIQi16WUEwSjlPN1lFVnpXQTI5UEVBOGxJdFl6eW96bFNxSGFIYThhaWNIcmtBcHd3S1JZVTlqNWJuRm41SkZ5MVJ3TDhRbXlrRHpoZzFNU1RyeDRRQlczOWtrN1JNalk4RElMVW4zZFJXTEt3NnF6eG5DMnlTZGt1WVY2YmZsSEtSekNsOTdxeDZKejdFSUHSAc8BQVVfeXFMTWMxazllNk9xbzl4U3N1QVNPQ1FGQ1ZVN0NaWWNnLTBkelAwSmNDclhzS1BVM3BlUVN0MnNlWEdfWXM3NGlMbWdPTGlLTlBHal9YWmJBUExXRmpZX1NjWWwzSGpDRXl1bTJHS3R3U1IzelR0X2gxa3NNSDRlY3ZSLVlpLU9WdFIyYTNGaDduVUJOUWVhc25JZjVsR09BTmI4dUVOeHJXZWR0YXdkRmhKQzAtVTd3QWVoM3VmZk1xQ3FCc1Z6TzJ0bFVaWEluN04w?oc=5",
-   "publicado": "2026-12-21T11:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
-   "titulo": "Dow Jones hoje: Bolsas de NY sobem de olho na inflação dos EUA antes do Natal",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcG94bE53VEo3TThmc1dxNFNjVXplT04ybEI1U29aZjFBbnlUaHpzdnd2dDBQRVNuVGtETFhrNVRZVUNpUEg4NkJkbjU2N1FFT2llb1MtSVJiS0o3bm42cXhGcnd2dDl5REctTk9Cd0FKNkpCTER3ZW01dkdNQVlvTVpaSnE4bjUwcXQxVjItai1SdHVFc3Q4ZjV3a1l1YVQwLUo5a0VYVXRHdnJPODJzUjFDMGFuLXhfREhLNmxPdUxLM3NRU29ROV8tZ2tvSk5N0gHWAUFVX3lxTE1DMHAxYjJzR2l3VlFDd1FSRFpiNGIyeWY1OVRhZnpQaERBSmpmM0JFX0ZnTGUzVGVPSERYa0dTaVNNUl81elRHRGp3UGxhN2pRaWFBZDVXZmw0Uzd6LVlQeFRnajFKZ0h6VUNkeVFqZEFkT1ZnUk94U0dsNGZkaFpTNUJ2cWRnLXpObVNlckxQZDVFSFU3Sy1nUThKRXpKWl9MbWtJNmxSWEtUNGt1dEtXc2VHcmMzX0E4SXVaZVZZTUVUbzlsX2FLOEdwVzVuWUZFTWZnQkE?oc=5",
-   "publicado": "2026-12-21T11:20-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e externo positivo; dólar avança",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
-   "publicado": "2026-12-21T11:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Ibovespa: o que explica início positivo da semana mais curta na bolsa brasileira?",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHBRN2RSSWVFTVVfTGo4MWtTMlQwWmY1WVJsd1ZWQ2tUeFFKZWp4TTdOTVhyRlpFbXB0SkJTNmktaTNiaGI1RXByX3NsdE1oSnBueU04cEZiLVdLeFFkcE1GZXJNbUdSMU9BX014aWY0cHVNSnRzZDVkNjRwSzF1ck85b0VrVUN3b2xteHRhNnhQWC00STZteHhTTEtGZDhOSzdvdTBBQ091cnRmUnJ5VjNXdXRmSXY3REHSAb8BQVVfeXFMTzFSelVwd0ctVE1WUFNBZ0Etbk5LZUkxOVVnQlJMSTQ0WjVKSVJudGJ2S2Z5QWtiWXdJQnBFUEt2V2Zzcmw3VUVTQldLcVhQTl9lOWpfQWZFZFJ0SmtzNk9SdUlQNC01VE1tbUliNzZIWlBmUEV4SUhxM2pVeVdudUlIQ1c3ckhySzJoVlRVdkphTjk5cHBua09fQUs0OUNwV0l5MzVvR0ZvMmRnTUZtT2ctYVVORTVmLUhJUHJWejA?oc=5",
-   "publicado": "2026-12-21T11:06-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
