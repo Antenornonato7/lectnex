@@ -980,3 +980,12 @@ html.dark .lx-gv-tema { border-color: #19324D; }
 /* 21/12/2026 · Futuros: a calculadora (coluna da esquerda) acompanha a rolagem enquanto a coluna dos resultados, bem mais alta,
    desce com Kelly e curva de capital; assim os campos ficam sempre à mão e não sobra um vão em branco embaixo deles */
 @media (min-width: 1024px) { .lx-calc-fixa { position: sticky; top: 176px; } }
+
+/* Home · botões de um toque para trocar o gráfico (celular e tablet) */
+.lx-chips-ativos { display: flex; gap: 6px; overflow-x: auto; padding: 12px 16px 2px; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.lx-chips-ativos::-webkit-scrollbar { display: none; }
+.lx-chip-ativo { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; min-width: 64px; padding: 5px 10px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; line-height: 1.15; border-radius: var(--lx-radius-md, 6px); font-variant-numeric: tabular-nums; cursor: pointer; }
+.lx-chip-ativo:focus-visible { outline: 2px solid #00796C; outline-offset: 1px; }
+.lx-chip-nome { font-size: 13px; font-weight: 700; }
+.lx-chip-var { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+@media (min-width: 640px) { .lx-chips-ativos { flex-wrap: wrap; overflow-x: visible; padding: 14px 20px 2px; } }

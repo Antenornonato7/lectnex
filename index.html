@@ -144,7 +144,8 @@
                     </nav>
                 <div class="lx-home-chart">
                     <article id="ms-grafico" class="min-w-0 border border-slate-200 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark" aria-labelledby="ms-nome">
-                        <label class="lg:hidden flex items-center gap-2 px-4 pt-3 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400"><span class="shrink-0">TROCAR ATIVO</span>
+                        <div id="ms-rapidos" class="lx-chips-ativos lg:hidden" role="group" aria-label="Trocar o gráfico com um toque"></div>
+                        <label class="lg:hidden flex items-center gap-2 px-4 pt-2 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400"><span class="shrink-0">OUTRO ATIVO</span>
                             <select id="ms-trocar" class="lx-input !py-2 !text-sm !font-sans font-semibold flex-1 min-w-0" aria-label="Trocar ativo do gráfico"></select></label>
                         <div class="px-4 sm:px-5 pt-3 sm:pt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
                             <div class="min-w-0">
@@ -616,7 +617,13 @@
                     return `${i === 2 ? '<li class="px-4 pt-3 pb-1 font-mono text-[10px] uppercase tracking-wider text-slate-500" role="presentation">Ações</li>' : ''}<li role="presentation"><button type="button" role="option" aria-selected="${on}" data-ativo="${a.id}" class="w-full flex items-center gap-3 px-4 py-2 text-left border-l-2 ${on ? 'border-lect-teal bg-lect-teal/10' : 'border-transparent hover:bg-slate-50 dark:hover:bg-white/[0.03]'} focus-visible:outline focus-visible:outline-2 focus-visible:outline-lect-teal focus-visible:-outline-offset-2">
                         <span class="flex-1 min-w-0"><span class="block text-sm font-semibold ${on ? 'text-lect-teal' : ''}">${esc(a.nome)}</span><span class="block text-[11px] text-slate-500 truncate">${esc(a.sub)}</span></span>
                         <span class="text-right"><span class="block text-sm">${d && d.preco != null ? a.pre + LX.num(d.preco, a.dec) : '—'}</span><span class="block text-xs font-semibold ${cor(d && d.var)}">${d ? pctTxt(d.var) : 'indisponível'}</span><span class="block font-mono text-[10px] text-slate-500 whitespace-nowrap">${stCurto(d)}</span></span></button></li>`; }).join('');
-                // celular: seletor "Trocar ativo" com o nome do ativo atual
+                // celular: botões de um toque para os ativos mais vistos
+                const rap = ['IBOV', 'USDBRL', 'PETR4', 'VALE3', 'PRIO3', 'ITUB4'].map(id => cat.find(a => a.id === id)).filter(Boolean);
+                $('ms-rapidos').innerHTML = rap.map(a => { const on = a.id === SEL, d = a.d;
+                    return `<button type="button" data-rapido="${a.id}" aria-pressed="${on}" class="lx-chip-ativo border ${on ? 'border-lect-teal bg-lect-teal/10 text-lect-teal' : 'border-slate-200 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark'}"><span class="lx-chip-nome">${esc(a.id === 'USDBRL' ? 'Dólar' : a.id === 'IBOV' ? 'IBOV' : a.id)}</span><span class="lx-chip-var ${cor(d && d.var)}">${d ? pctTxt(d.var) : '—'}</span></button>`; }).join('');
+                const rr = $('ms-rapidos'), bAtivo = rr.querySelector('[aria-pressed="true"]'); // mantém o ativo escolhido à vista na faixa
+                if (bAtivo && rr.scrollWidth > rr.clientWidth) rr.scrollLeft = Math.max(0, bAtivo.offsetLeft - rr.firstElementChild.offsetLeft - 16);
+                // celular: seletor "Outro ativo" com a lista completa
                 $('ms-trocar').innerHTML = cat.map(a => `<option value="${a.id}"${a.id === SEL ? ' selected' : ''}>${esc(a.id === 'USDBRL' ? 'Dólar comercial' : a.nome)}${a.d && a.d.var != null ? ' · ' + pctTxt(a.d.var) : ''}</option>`).join('');
                 const c = MKT.cot, ib = ativoIndice('ibov'), us = ativoIndice('dolar');
                 $('ms-lista-fonte').textContent = [ib && `Ibovespa: ${ib.fonte}`, us && `Dólar: ${us.fonte}`, c && `Ações: Yahoo Finance (atraso de ~15 a 30 min), consultado às ${LX.hBRT(new Date(c.atualizado_em))}`].filter(Boolean).join(' · ');
@@ -629,6 +636,7 @@
             }
             document.addEventListener('click', ev => { const b = ev.target.closest('#ms-lista [data-ativo]'); if (b) selecionar(b.dataset.ativo, 'lista'); });
             $('ms-trocar').addEventListener('change', ev => selecionar(ev.target.value));
+            $('ms-rapidos').addEventListener('click', ev => { const b = ev.target.closest('[data-rapido]'); if (b) { selecionar(b.dataset.rapido); const n = $('ms-rapidos').querySelector(`[data-rapido="${b.dataset.rapido}"]`); n && n.focus({ preventScroll: true }); } });
             $('ms-lista').addEventListener('keydown', ev => { // setas para percorrer a lista
                 if (!['ArrowDown', 'ArrowUp'].includes(ev.key)) return; ev.preventDefault();
                 const bs = [...$('ms-lista').querySelectorAll('[data-ativo]')], i = bs.findIndex(b => b.dataset.ativo === SEL), n = bs[Math.max(0, Math.min(bs.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))];
