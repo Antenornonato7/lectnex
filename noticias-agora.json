@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T13:58-03:00",
+  "atualizado_em": "2026-12-21T14:00-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -183,11 +183,11 @@
     ],
     [
      "13:40",
-     166668.0
+     166652.0
     ],
     [
-     "13:43",
-     166632.0
+     "13:45",
+     166663.0
     ]
    ]
   },
@@ -432,11 +432,11 @@
     ],
     [
      "13:55",
-     5.683
+     5.6831
     ],
     [
-     "13:58",
-     5.6825
+     "14:00",
+     5.682
     ]
    ]
   },
@@ -752,7 +752,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.0,
+    "ibov30": -0.01,
     "dolar30": 0.04
    },
    {
@@ -1221,17 +1221,14 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T13:58-03:00",
+ "atualizado_em": "2026-12-21T14:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
-  "Folha",
-  "Money Times",
-  "Valor"
+  "Folha"
  ],
  "noticias": [
   {
@@ -1239,17 +1236,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
    "publicado": "2026-12-21T13:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros oscilam com reforma tributária e expectativa de aumento da inflação no radar",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CRkVEUnN2YURDUU91Vnk4SlpvT3QzdFF6S2w1bWhhemNPZE9sNUYxZ182LVc5MkdrQUgtX19GWFFXdFJpdTU3Q1p3VmRPV0xiRGFhVGVjc3M5Rm90Q1pqSU4tRWpPSVZPTmRuREdHRUk3WnZxazNjZg?oc=5",
-   "publicado": "2026-12-21T13:45-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1280,45 +1266,6 @@
    "tickers": []
   },
   {
-   "titulo": "Gol (GOLL4), Neoenergia (NEOE3), Oi (OIBR3) e mais: as empresas que deram adeus à bolsa de valores brasileira neste ano",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUlFOVGlqMUlFdGZXRVpNOEstNnNXVTY3SWNMN29KNTEzZGJwRFpSWU1wQTJzcWM5dDdzS3kwaUV4WGFxYWFLR1B5WHN6OVExVC1TQVg5azNtQi02ZzlHWE1TZlBBNno3YjRtd0htUHFsak5pQXBRN0dfV3dzLS11emNIcFc0aG1DQk10OUdydFp5aDVscFZhaUlpQkZNSEVveV85SWFIMlh6RlFRX21LRUdKamEtSXk3YWIyWVkwWnQxMGpLazV3QldRUGtPcV9xdVpWbE5NM0NZdFFxMno0?oc=5",
-   "publicado": "2026-12-21T13:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "GOLL4",
-    "NEOE3",
-    "OIBR3"
-   ]
-  },
-  {
-   "titulo": "Boletim Focus: previsão para os juros em 2027 cai, apesar da piora nas expectativas de inflação",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMW1zWFk1LTRqNGIwUnVfSlI3aFFUYmoxRjVvSEVhaUNFNXU5THNOQ3huMVVZZVFnelVVRlJPNXdnTExIS3ZIaW03aU1vOUFkNzV0S2xuQnpsRW9ZS0dJcWdWSWJWZG4wbWhhSk10NGFvTER4LW5YYV9ibjZsTFdKc2NoZHVOTWVpUWtITV9LNUU5c1ZuTjB5aHhlaENQTXJCaUo0WGtNWFNNMmYtR0N6NktqTE9qbFBVaUt1THk2c3RYdnhlelR4bmhoaDRqbzZRZXN1V3lOLU1DMF9VbWpqeTFJcnVkaWfSAewBQVVfeXFMT0tSOWVUOWgzNjhBNWhMNElpVGVTME9UV3RzSE9mSmxvWVlZdnNqU3dDWkVFMVZTY3cyVVE1VkZiZXdrWHRBWGhib2pnbWN6OElDcFVPcGpVNUt5cFJ0SjMxU3UzX0hvZW9hMC1WRUpNZ25jQjB3ajJKcGx5cDk2OVQ2Uldfa3lLUEI3NF9nLW1NcGxiaFkzeTNvNWlsaGJublFLTVBvUHM5bk10ZEVBUFFJdkRkdWxPYy1FZ2F5SXNFN2pVZU56TFdXcGVFc1dFOEgwX29RXzJRcGxpMGNQOWU5Wm5qVTFTQmV5dXQ?oc=5",
-   "publicado": "2026-12-21T12:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Smart Fit (SMFT3) sobe até 5% com mercado de olho em expansão na América Latina",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVJoZFZkbTUyMzZMU2lDSkFSZzdXejVEUjJHVkRqRGVvTTdENngzRVhiaXU0dC13d2c0cHI4NW44NWU1OS1iQmtjMWRRdjYyMXpUNGNUeGo0M0Rpdk15NVo0QjdtaDdJWFdyYUk5STJxMUhJZ3hLVHJSZkNzQWh1dDY3TUI3eWNCYVRveDBnY19ZZklxUTRra2pYZF9jQjJMeE1TczFTd3lnUlJTaExrZXl3?oc=5",
-   "publicado": "2026-12-21T12:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "SMFT3"
-   ]
-  },
-  {
    "titulo": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
@@ -1328,44 +1275,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Títulos de empresas brasileiras em dólar pagam o maior prêmio sobre debêntures desde 2023, diz estudo",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWDItWlVYTlZwRWpIQ1d2ZlBYcjcwd2RHOThOajc2Vkk4M183RmMyVkhlcnBQV0dUaHl5akcxWjY5Y3gxRHpFSXBuc1pZQzdMM19qa011ZnBUV0VrVFRkZk1xZ0IwNkt3QW80UVp0VUNjVVdfSjdnbmxFMEprb1FsWXAxR1pMR1hhRGFDVDZRUTkwMl8wN1hkMzRIcFRyNlNSTEthV2xFNUJkZ21RTEZWeDNINFB4N2RyY0xfZERPRWt1WXQzdEVQU0RIREVRbzRCUmc?oc=5",
-   "publicado": "2026-12-21T12:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Estrangeiros retiram R$ 1,4 bilhão em ações da B3 em 17 de dezembro",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTkzR1ZmMlUyeHZxSHNNWVFXWnF5MDNzR1I3ZllzQWVUNXl4QmtzbkhIQi16WUEwSjlPN1lFVnpXQTI5UEVBOGxJdFl6eW96bFNxSGFIYThhaWNIcmtBcHd3S1JZVTlqNWJuRm41SkZ5MVJ3TDhRbXlrRHpoZzFNU1RyeDRRQlczOWtrN1JNalk4RElMVW4zZFJXTEt3NnF6eG5DMnlTZGt1WVY2YmZsSEtSekNsOTdxeDZKejdFSUHSAc8BQVVfeXFMTWMxazllNk9xbzl4U3N1QVNPQ1FGQ1ZVN0NaWWNnLTBkelAwSmNDclhzS1BVM3BlUVN0MnNlWEdfWXM3NGlMbWdPTGlLTlBHal9YWmJBUExXRmpZX1NjWWwzSGpDRXl1bTJHS3R3U1IzelR0X2gxa3NNSDRlY3ZSLVlpLU9WdFIyYTNGaDduVUJOUWVhc25JZjVsR09BTmI4dUVOeHJXZWR0YXdkRmhKQzAtVTd3QWVoM3VmZk1xQ3FCc1Z6TzJ0bFVaWEluN04w?oc=5",
-   "publicado": "2026-12-21T11:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe com Petrobras (PETR4) e externo positivo; dólar avança",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80c1BROW1qNmJuQWFvNGhVa1BGUGJtZHBQdzFmR1hRMXZ2d0xwQ2pMS3l2bTdXNzI2SmtyaXJLd2tQZk9HUGhNSzhmMWZHR3E4a0VBbUE4dlR6YlVZTjNoSVByZERGZ3Bqamc4UF9tcHBTUQ?oc=5",
-   "publicado": "2026-12-21T11:10-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
