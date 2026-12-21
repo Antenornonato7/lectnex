@@ -51,6 +51,7 @@ jobs:
           bash tests/pro/rls.sh
           bash tests/pro/rls.sh tests/pro/rls_segunda_conta.sql
           bash tests/pro/rls.sh tests/pro/rls_aviso_membro.sql
+          bash tests/pro/rls.sh tests/pro/rls_fit.sql
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:

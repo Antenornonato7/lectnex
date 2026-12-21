@@ -207,15 +207,16 @@ function gen(p, phase = 0) {
 }
 
 /* ---------- estado ---------- */
-const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], cur:null, upd:0});
+const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, cur:null, upd:0});
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
 if (!S || typeof S !== 'object') S = defaults();
 { const D = defaults(); for (const k in D) if (!(k in S)) S[k] = D[k]; }
 const ui = {tab:'treino', pick:null, exq:'', exg:'', px:null, open:null, hn:15, q:null, sw:null, info:null};
-let syncState = 'local';
+let syncState = 'local', SB = null, syncBusy = false, syncT = 0, syncAgain = false;
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-function save(cfg) { if (cfg) S.upd = Date.now(); persist(); }
+function save(cfg) { if (cfg) S.upd = Date.now(); persist(); if (cfg || S.sq.length || S.delq.length) schedSync(); }
+const markSes = s => { s.u = Date.now(); if (!S.sq.includes(s.id)) S.sq.push(s.id); };
 
 const exOf = id => LIB.find(x => x.id === id) || S.custom.find(x => x.id === id) || {id, n:'Exercício removido', g:'', e:'C', s:[], d:'', t:'r', av:[], m:[]};
 const allEx = () => LIB.concat(S.custom);
@@ -596,7 +597,15 @@ function drawChart() {
 }
 
 /* ---------- ajustes ---------- */
-const syncText = () => 'Seus treinos ficam salvos neste aparelho, e o app funciona sem internet. Para não perder nada se trocar de celular, baixe um backup de vez em quando.';
+const syncText = () => ({
+  ok: 'Seus treinos ficam salvos na sua conta do PRO e aparecem no celular e no computador.' + (S.sy.at ? ' Última sincronização: ' + new Date(S.sy.at).toLocaleString('pt-BR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}).replace('.', '') + '.' : ''),
+  busy: 'Sincronizando com a sua conta do PRO…',
+  off: 'Sem internet agora. Seus treinos ficam salvos neste aparelho e sobem para a sua conta quando a conexão voltar.',
+  erro: 'Não consegui sincronizar agora. Seus treinos continuam salvos neste aparelho, e o app tenta de novo sozinho.',
+  semtabela: 'A sincronização com a sua conta ainda não foi ativada. Por enquanto, seus treinos ficam salvos só neste aparelho.',
+  local: 'Seus treinos ficam salvos neste aparelho, e o app funciona sem internet. Para não perder nada se trocar de celular, baixe um backup de vez em quando.'
+})[syncState] || '';
+const syncBtn = () => SB && syncState !== 'semtabela' ? `<button class="btn t" data-a="syncNow"${syncState === 'busy' ? ' disabled' : ''}>Sincronizar agora</button>` : '';
 function vSet() {
   return `<div class="band"><div class="in"><h2 class="h1">Ajustes</h2></div></div><div class="pad">
   <section class="card"><h3>Como seu treino se ajusta</h3><ul class="rules">
@@ -614,7 +623,7 @@ function vSet() {
   <section class="card"><h3>Descanso</h3><label class="lbl" for="rdef">Descanso para exercícios que você adicionar (segundos)</label><input id="rdef" inputmode="numeric" data-f="rdef" value="${S.rest}">
   <label class="tg"><input type="checkbox" id="snd" data-f="snd" ${S.sound ? 'checked' : ''}> Tocar um bipe no fim do descanso</label>
   <label class="tg"><input type="checkbox" id="vib" data-f="vib" ${S.vib ? 'checked' : ''}> Vibrar no fim do descanso</label></section>
-  <section class="card"><h3>Seus dados</h3><p class="mut" id="synctxt" style="margin:4px 0 10px">${syncText()}</p><div class="row"><button class="btn" data-a="dlBk">Baixar backup</button><button class="btn" data-a="copyBk">Copiar backup</button></div>
+  <section class="card"><h3>Seus dados</h3><p class="mut" id="synctxt" style="margin:4px 0 10px">${syncText()}</p><div class="row" id="syncrow">${syncBtn()}<button class="btn" data-a="dlBk">Baixar backup</button><button class="btn" data-a="copyBk">Copiar backup</button></div>
   <label class="lbl" for="rb" style="margin-top:12px">Restaurar de um backup</label><textarea id="rb" placeholder="Cole aqui o texto do backup"></textarea><label class="lbl" for="rbf">Ou escolha o arquivo do backup</label><input type="file" id="rbf" data-f="rbf" accept=".json,application/json"><div style="margin-top:8px"><button class="btn" data-a="restore">Restaurar</button></div></section>
   <section class="card"><h3>Atalho na tela inicial</h3><p class="mut" style="margin-top:4px">No Android, toque em Instalar quando o Chrome oferecer, ou no menu ⋮ e em Instalar app. No iPhone, use Compartilhar e Adicionar à Tela de Início. O ícone do Lectnex Fit abre direto no seu treino, mesmo sem internet.</p><div id="instw" style="margin-top:10px"></div>
   <p class="sm mut" style="margin-top:10px">As animações são desenhos próprios do Lectnex.</p></section></div>`;
@@ -623,7 +632,7 @@ function vSet() {
 /* ---------- render ---------- */
 function render() {
   const quiz = !!ui.q || !S.prof;
-  if (!S.prof && !ui.q) ui.q = {i:0, a:{focus:[], lim:[]}};
+  if (!S.prof && !ui.q) ui.q = {i:0, a:{focus:[], lim:[]}, auto:1};
   document.querySelectorAll('#tabs button').forEach(b => b.dataset.t === ui.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#tabs').hidden = quiz;
   const V = quiz ? vQuiz : ({treino:() => S.cur ? vWorkout() : vHome(), rotina:vRotina, exercicios:vEx, progresso:vProg, ajustes:vSet}[ui.tab] || vHome);
@@ -742,7 +751,7 @@ function finish(force) {
     let bw = 0, be = 0, bs = null; for (const t of x.sets) { if (t.w > bw) bw = t.w; const v = e1(t.w, t.r); if (v > be) { be = v; bs = t; } }
     if (bw > p.w) news.push(`${E.n}: maior carga, ${fw(bw)} ${S.unit}`); else if (be > p.e + .01) news.push(`${E.n}: melhor série, ${fw(bs.w)} ${S.unit} × ${bs.r}`);
   }
-  S.sessions.push(s); S.cur = null; rest = null; tickRest();
+  S.sessions.push(s); markSes(s); S.cur = null; rest = null; tickRest();
   const P = S.plan;
   if (P) {
     if (c.back) { P.back = null; if (c.back >= BACK2) P.ramp = {n:2, pct:10}; }
@@ -842,7 +851,7 @@ const A = {
   addEx: () => picker(id => { S.cur.ex.push({e:id, s:3, r:exOf(id).t === 't' ? '30-45' : '8-12', rest:S.rest, sets:[0, 1, 2].map(() => ({w:null, r:null, done:false}))}); save(); render(); }),
   cancelWk: () => ask('Descartar este treino? O que você marcou nele não será salvo.', 'Descartar', () => { S.cur = null; rest = null; tickRest(); save(); render(); }),
   finish: () => finish(false),
-  rate: d => { const s = S.sessions.find(x => x.id === d.id); if (!s) return; s.rate = d.v; save(); document.querySelectorAll('[data-a=rate]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); toast('Anotado'); },
+  rate: d => { const s = S.sessions.find(x => x.id === d.id); if (!s) return; s.rate = d.v; markSes(s); save(); document.querySelectorAll('[data-a=rate]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); toast('Anotado'); },
   addPEx: d => { const k = +d.k; picker(id => { const E = exOf(id); S.plan.days[k].ex.push({e:id, slot:'', man:1, s:3, r:E.t === 't' ? '30-45' : '8-12', rest:S.rest}); save(true); render(); }); },
   mvPEx: d => { const a = S.plan.days[+d.k].ex, i = +d.m; if (i < 1) return; [a[i - 1], a[i]] = [a[i], a[i - 1]]; save(true); render(); },
   rmPEx: d => { const a = S.plan.days[+d.k].ex; a.splice(+d.m, 1); save(true); render(); },
@@ -858,14 +867,14 @@ const A = {
   delEx: d => ask('Apagar este exercício da biblioteca? Os treinos antigos com ele continuam no histórico.', 'Apagar', () => { S.custom = S.custom.filter(x => x.id !== d.id); save(true); render(); }),
   hOpen: d => { ui.open = ui.open === d.id ? null : d.id; render(); },
   more: () => { ui.hn += 20; render(); },
-  delSes: d => ask('Apagar este treino do histórico? Isso não pode ser desfeito.', 'Apagar', () => { S.sessions = S.sessions.filter(s => s.id !== d.id); S.gone.push(d.id); S.delq.push(d.id); save(true); render(); }),
+  delSes: d => ask('Apagar este treino do histórico? Isso não pode ser desfeito.', 'Apagar', () => { S.sessions = S.sessions.filter(s => s.id !== d.id); S.gone.push(d.id); S.delq.push(d.id); S.sq = S.sq.filter(id => id !== d.id); save(true); render(); }),
   unit: d => { S.unit = d.u; save(true); render(); },
   dlBk: () => { const t = bkText(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], {type:'application/json'})); a.download = 'lectnex-fit-backup-' + new Date().toLocaleDateString('pt-BR').split('/').reverse().join('-') + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Backup baixado'); },
   copyBk: async () => { const t = bkText();
     try { await navigator.clipboard.writeText(t); toast('Backup copiado. Cole num lugar seguro.'); } catch (e) { $('#rb').value = t; toast('Não consegui copiar. O texto está na caixa abaixo.'); } },
   restore: () => { let o; try { o = JSON.parse($('#rb').value); } catch (e) { toast('Esse texto não é um backup válido'); return; } if (!o || o.app !== 'lectnex-fit') { toast('Esse texto não é um backup do Lectnex Fit'); return; }
     ask(`Restaurar o backup com ${(o.sessions || []).length} treinos? Treinos que já estão aqui continuam, e a rotina é trocada pela do backup.`, 'Restaurar', () => {
-      const have = new Set(S.sessions.map(s => s.id)); for (const s of o.sessions || []) if (!have.has(s.id)) S.sessions.push(s);
+      const have = new Set(S.sessions.map(s => s.id)); for (const s of o.sessions || []) if (!have.has(s.id)) { S.sessions.push(s); markSes(s); }
       for (const k of ['unit', 'rest', 'prof', 'plan']) if (o[k] != null) S[k] = o[k];
       const hc = new Set(S.custom.map(x => x.id)); for (const x of o.custom || []) if (!hc.has(x.id)) S.custom.push(x);
       S.gone = S.gone.filter(id => !(o.sessions || []).some(s => s.id === id)); save(true); render(); toast('Backup restaurado'); }); }
@@ -936,15 +945,86 @@ async function access() {
   const run = async () => { if (!sb) return 'erro'; try { return await verify(sb); } catch (e) { return 'erro'; } };
   if (recent) {
     // já confirmado neste aparelho: abre na hora (academia com sinal fraco) e confere em segundo plano
-    if (navigator.onLine) run().then(r => { if (r === 'ok') { try { localStorage.setItem(OKK, String(Date.now())); } catch (e) {} } else if (r !== 'erro') { try { localStorage.removeItem(OKK); } catch (e) {} close(); gate(r); } });
+    if (navigator.onLine) run().then(r => { if (r === 'ok') { try { localStorage.setItem(OKK, String(Date.now())); } catch (e) {} startSync(sb); } else if (r !== 'erro') { try { localStorage.removeItem(OKK); } catch (e) {} close(); gate(r); } });
     return true;
   }
   if (!navigator.onLine) return gate('offline');
   $('#view').innerHTML = `<div class="quiz"><div class="in"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div><p class="meta">Confirmando o acesso…</p></div></div>`;
   const r = await run();
-  if (r === 'ok') { try { localStorage.setItem(OKK, String(Date.now())); } catch (e) {} return true; }
+  if (r === 'ok') { try { localStorage.setItem(OKK, String(Date.now())); } catch (e) {} startSync(sb); return true; }
   return gate(r);
 }
+
+/* ---------- sincronização com a conta do PRO ----------
+   fit_dados: rotina, perfil, exercícios criados e preferências (vale a versão mais nova, pelo carimbo "upd").
+   fit_sessoes: um treino por linha; apagar um treino marca "apagado" para o outro aparelho apagar também.
+   Treino em andamento (S.cur) fica só neste aparelho. Sem internet, tudo fica na fila e sobe depois.
+   O banco só deixa cada pessoa ler e gravar as próprias linhas (migração 0025). */
+const CFGK = ['unit', 'rest', 'sound', 'vib', 'prof', 'plan', 'custom', 'upd'];
+function setSync(st) {
+  syncState = st;
+  const t = $('#synctxt'); if (t) t.textContent = syncText();
+  const r = $('#syncrow'); if (r) { const b = r.querySelector('[data-a="syncNow"]'); if (b) b.remove(); r.insertAdjacentHTML('afterbegin', syncBtn()); }
+}
+function schedSync(ms = 2500) { if (!SB) return; clearTimeout(syncT); syncT = setTimeout(sync, ms); }
+function startSync(sb) { if (SB || !sb) return; SB = sb; sync(); }
+const semTabela = e => e && (e.code === 'PGRST205' || e.code === '42P01' || /fit_(dados|sessoes)/.test(e.message || '') && /exist|schema cache/i.test(e.message || ''));
+async function sync() {
+  if (!SB) return;
+  if (!navigator.onLine) { setSync('off'); return; }
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true; setSync('busy');
+  let mudou = false;
+  try {
+    const {data:{session}} = await T(SB.auth.getSession(), 9000);
+    if (!session) { setSync('local'); return; }
+    const uid = session.user.id;
+    // 1. rotina e preferências: vale a mais nova
+    const r = await T(SB.from('fit_dados').select('dados').maybeSingle(), 12000);
+    if (r.error) throw r.error;
+    const rem = r.data?.dados;
+    if (rem && (rem.upd || 0) > (S.upd || 0) && !S.cur) { const novo = !S.prof && rem.prof; for (const k of CFGK) if (k in rem) S[k] = rem[k]; mudou = true; if (novo && ui.q?.auto) { ui.q = null; toast('Sua rotina chegou da sua conta do PRO'); } }
+    else if (!rem || (S.upd || 0) > (rem.upd || 0)) {
+      const d = {}; for (const k of CFGK) d[k] = S[k];
+      const w = await T(SB.from('fit_dados').upsert({user_id:uid, dados:d}, {onConflict:'user_id'}), 12000); if (w.error) throw w.error;
+    }
+    // 2. treinos novos ou mudados e treinos apagados neste aparelho
+    const q = S.sq.slice(), dq = S.delq.slice();
+    const rows = q.map(id => S.sessions.find(x => x.id === id)).filter(Boolean).map(x => ({user_id:uid, id:x.id, dados:x, apagado:false}))
+      .concat(dq.map(id => ({user_id:uid, id, dados:null, apagado:true})));
+    for (let i = 0; i < rows.length; i += 200) { const w = await T(SB.from('fit_sessoes').upsert(rows.slice(i, i + 200), {onConflict:'user_id,id'}), 15000); if (w.error) throw w.error; }
+    S.sq = S.sq.filter(id => !q.includes(id)); S.delq = S.delq.filter(id => !dq.includes(id));
+    // 3. o que chegou dos outros aparelhos (com 2 minutos de folga para não perder gravações simultâneas)
+    let since = S.sy.pulled ? new Date(Date.parse(S.sy.pulled) - 12e4).toISOString() : '1970-01-01T00:00:00Z', max = S.sy.pulled || null;
+    for (let page = 0; page < 20; page++) {
+      const g = await T(SB.from('fit_sessoes').select('id, dados, apagado, atualizado_em').gt('atualizado_em', since).order('atualizado_em').limit(500), 15000);
+      if (g.error) throw g.error;
+      for (const o of g.data) {
+        if (!max || o.atualizado_em > max) max = o.atualizado_em;
+        const i = S.sessions.findIndex(x => x.id === o.id);
+        if (o.apagado) { if (i >= 0) { S.sessions.splice(i, 1); mudou = true; } if (!S.gone.includes(o.id)) S.gone.push(o.id); continue; }
+        if (!o.dados || S.gone.includes(o.id) || S.sq.includes(o.id)) continue;
+        if (i < 0) { S.sessions.push(o.dados); mudou = true; }
+        else if ((o.dados.u || 0) > (S.sessions[i].u || 0)) { S.sessions[i] = o.dados; mudou = true; }
+      }
+      if (g.data.length < 500) break;
+      since = g.data[g.data.length - 1].atualizado_em;
+    }
+    S.sy.pulled = max; S.sy.at = Date.now(); persist();
+    setSync('ok');
+  } catch (e) {
+    setSync(semTabela(e) ? 'semtabela' : navigator.onLine ? 'erro' : 'off');
+    if (!semTabela(e)) { clearTimeout(syncT); syncT = setTimeout(sync, 60000); }
+  } finally {
+    syncBusy = false;
+    if (mudou) { persist(); if (!S.cur && $('#sheet').hidden) render(); }
+    if (syncAgain) { syncAgain = false; schedSync(800); }
+  }
+}
+A.syncNow = () => sync();
+addEventListener('online', () => schedSync(500));
+addEventListener('offline', () => { if (SB) setSync('off'); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && SB && Date.now() - (S.sy.at || 0) > 6e4) schedSync(300); });
 
 /* ---------- instalar na tela inicial e funcionar sem internet ---------- */
 let evInst = null;
