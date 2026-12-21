@@ -153,10 +153,10 @@
                     </div>
                     <div class="lg:col-span-7">
                         <div class="mb-2">
-                            <span class="term-label">VÉRTICES VIGENTES E DIAS ÚTEIS ATÉ O VENCIMENTO</span>
+                            <span class="term-label">VÉRTICES DI · TAXA DO TESOURO NO MESMO VENCIMENTO</span>
                         </div>
                         <div id="di-vertices" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums text-xs"></div>
-                        <p class="text-[11px] text-slate-500 mt-2">Taxas DI em tempo real são dados licenciados da B3. Os cartões mostram o código do vértice e os dias úteis até o vencimento; as taxas referenciais ficam em b3.com.br.</p>
+                        <p id="di-nota" class="text-[11px] text-slate-500 mt-2">Taxa: Tesouro Prefixado (sem cupom) com o mesmo vencimento. É a referência pública mais próxima do DI; a taxa DI da B3 é licenciada e costuma ficar a poucos centésimos.</p>
                     </div>
                 </div>
             </div>
@@ -356,12 +356,32 @@
         document.addEventListener('lx:theme', renderCopom);
 
         /* ---------- Vértices DI ---------- */
-        document.getElementById('di-vertices').innerHTML = LX.diJanuaryVertices(8).map(v => `
+        // 21/12/2026: a taxa DI da B3 é licenciada; cada vértice mostra a taxa pública do Tesouro Prefixado (sem cupom)
+        // que vence no mesmo 1º de janeiro (data/tesouro.json). Ano sem título: interpola entre os vizinhos, marcado com ≈.
+        function renderVertices(tj) {
+            const pre = {};
+            ((tj && tj.titulos) || []).filter(t => t.tipo === 'Tesouro Prefixado' && t.taxa_compra != null).forEach(t => { pre[+t.vencimento.slice(0, 4)] = t.taxa_compra; });
+            const anos = Object.keys(pre).map(Number).sort((a, b) => a - b);
+            const taxa = y => {
+                if (pre[y] != null) return { v: pre[y], aprox: false };
+                const a = anos.filter(x => x < y).pop(), b = anos.find(x => x > y);
+                return a != null && b != null ? { v: pre[a] + (pre[b] - pre[a]) * (y - a) / (b - a), aprox: true } : null;
+            };
+            document.getElementById('di-vertices').innerHTML = LX.diJanuaryVertices(8).map(v => {
+                const t = taxa(v.expiry.getFullYear());
+                return `
             <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
-                <strong class="block text-lect-navy dark:text-white">${v.code}</strong>
+                <div class="flex items-baseline justify-between gap-1"><strong class="text-lect-navy dark:text-white">${v.code}</strong><span class="text-[10px] text-lect-teal font-bold">${v.du.toLocaleString('pt-BR')} DU</span></div>
                 <span class="text-[10px] text-slate-500 block">Vence ${LX.br(v.expiry)}</span>
-                <span class="text-[10px] text-lect-teal font-bold">${v.du.toLocaleString('pt-BR')} DU</span>
-            </div>`).join('');
+                <span class="block mt-1 text-sm font-bold text-lect-navy dark:text-white">${t ? (t.aprox ? '≈ ' : '') + LX.num(t.v, 2) + '%' : '—'}</span>
+                <span class="text-[10px] text-slate-500 block">${t ? (t.aprox ? 'interpolado · Tesouro' : 'Tesouro Prefixado') : 'sem título do Tesouro'}</span>
+            </div>`;
+            }).join('');
+            const nota = document.getElementById('di-nota');
+            if (nota && tj && tj.data_base) nota.textContent = `Taxa: Tesouro Prefixado (sem cupom) com o mesmo vencimento, taxa de compra da manhã de ${LX.brShort(LX.parseISO(tj.data_base))}. É a referência pública mais próxima do DI; a taxa DI da B3 é licenciada e costuma ficar a poucos centésimos.`;
+        }
+        renderVertices(null);
+        LX.getJSON('data/tesouro.json').then(renderVertices).catch(() => { });
 
         /* ---------- Focus ---------- */
         const y0 = today.getFullYear(), years = [y0, y0 + 1, y0 + 2];

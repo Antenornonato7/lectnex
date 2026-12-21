@@ -104,8 +104,10 @@ def pagina(tk, f, d, ordem):
     top = f['holders']
     top10 = sum(h['value'] for h in top)
     conc = top10 / f['value'] * 100 if f['value'] else 0
-    dq = (f['qty'] / f['qtyPrev'] - 1) * 100 if f.get('qtyPrev') else None
-    df = f['funds'] - f['fundsPrev'] if f.get('fundsPrev') else None
+    # 21/12/2026: comparação só entre fundos que declararam carteira nos dois meses (qtyBoth/qtyPrevBoth do coletor);
+    # o total bruto mistura quem não entregou um dos meses e chegou a mostrar +39% sem ninguém ter comprado.
+    dq = (f['qtyBoth'] / f['qtyPrevBoth'] - 1) * 100 if f.get('qtyPrevBoth') else None
+    df = None
     titulo = f'{tk}: quais fundos têm {nm} na carteira' if nm else f'{tk}: quais fundos de investimento têm a ação na carteira'
     desc = (f'{n0(f["funds"])} fundos declararam {tk} à CVM em {ref}, somando R$ {grande(f["value"])}. '
             f'Veja os 10 maiores donos, quem aumentou e quem reduziu a posição no mês.')
@@ -114,7 +116,7 @@ def pagina(tk, f, d, ordem):
         resumo.append(f'O maior detentor é o <strong>{e(top[0]["fund"])}</strong>, com R$ {grande(top[0]["value"])}. Os 10 maiores concentram {pct(conc)} do valor em fundos.')
     if dq is not None and prev:
         verbo = 'aumentou' if dq > 0.05 else 'caiu' if dq < -0.05 else 'ficou estável'
-        resumo.append(f'Frente a {prev}, a quantidade total em fundos <strong>{verbo}{"" if verbo == "ficou estável" else " " + pct(abs(dq))}</strong>'
+        resumo.append(f'Frente a {prev}, entre os fundos que declararam carteira nos dois meses, a quantidade de ações <strong>{verbo}{"" if verbo == "ficou estável" else " " + pct(abs(dq))}</strong>'
                       + (f' e o número de fundos passou de {n0(f["fundsPrev"])} para {n0(f["funds"])}.' if df else '.'))
     cards = [('Fundos donos', n0(f['funds']), (f'{"+" if df > 0 else "−" if df < 0 else ""}{n0(abs(df))} no mês' if df is not None else ref)),
              ('Valor em fundos', 'R$ ' + grande(f['value']), ref),

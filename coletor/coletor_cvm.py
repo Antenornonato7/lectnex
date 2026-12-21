@@ -191,11 +191,17 @@ def montar_fundos_acoes(fonte_zip):
         moves.sort(key=lambda m: m["delta"])
         total_qty = sum(p["qty"] for p in fundos.values())
         prev_qty = sum(p["qty"] for p in prev.values())
+        # comparação justa: só fundos que declararam carteira de ações nos dois meses (quem não entregou um dos meses
+        # faria a posição parecer subir ou cair sem ninguém ter comprado ou vendido)
+        both_qty = sum(p["qty"] for c, p in fundos.items() if c in nos_dois)
+        both_prev = sum(p["qty"] for c, p in prev.items() if c in nos_dois)
         out[tk] = {
             "funds": len(fundos),
             "fundsPrev": len(prev),
             "qty": round(total_qty),
             "qtyPrev": round(prev_qty),
+            "qtyBoth": round(both_qty),
+            "qtyPrevBoth": round(both_prev),
             "value": round(sum(p["value"] for p in fundos.values())),
             "holders": [{"fund": p["fund"], "cnpj": c, "qty": round(p["qty"]), "value": round(p["value"])}
                         for c, p in holders[:TOP_HOLDERS]],
