@@ -300,6 +300,18 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         await cotar();
     }
     const ativoPor = id => DB.ativos.find(x => x.id === id);
+    // dólar à vista sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório entre as 17h e a abertura do
+    // pregão seguinte (9h). Mesma regra do site (LX.dolarProvisorio em assets/lectnex-core.js); aqui sem a tabela de feriados.
+    const dolarProv = d => {
+        const x = d && d.dolar; if (!x || !x.pontos || !x.pontos.length || (x.oficial && x.oficial.valor) || !/^\d{4}-\d{2}-\d{2}$/.test(String(d.data || ''))) return false;
+        const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
+        if (!util(d.data)) return false;
+        const a = new Date().toLocaleString('sv-SE', BRT), hoje = a.slice(0, 10), hm = a.slice(11, 16);
+        if (d.data > hoje || (d.data === hoje && hm < '17:00')) return false;
+        let p = new Date(d.data + 'T12:00:00Z'); do { p = new Date(p.getTime() + 864e5); } while (!util(p.toISOString().slice(0, 10)));
+        const pISO = p.toISOString().slice(0, 10);
+        return !(hoje > pISO || (hoje === pISO && hm >= '09:00'));
+    };
     const usdbrl = () => { if (DB.fx && DB.fx.preco) return DB.fx.preco; const d = PUB.dia; return d && d.dolar && d.dolar.pontos ? d.dolar.pontos[d.dolar.pontos.length - 1][1] : null; };
     const fxFonte = () => DB.fx && DB.fx.preco ? `Yahoo ${DB.fx.quando ? new Date(DB.fx.quando).toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}` : 'fechamento do site';
     // pregão da B3 (com folga para o leilão e o atraso da fonte): 09h55–18h40 de Brasília, seg–sex
@@ -668,7 +680,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             // mercado em blocos de calor
             const P = PUB, T = [], d = P.dia;
             if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos; T.push(['Ibovespa', num(p[p.length - 1][1], 0), (p[p.length - 1][1] / d.ibov.anterior - 1) * 100]); }
-            if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos; T.push(['Dólar', num(p[p.length - 1][1], 4), (p[p.length - 1][1] / d.dolar.anterior - 1) * 100]); }
+            if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos; T.push([dolarProv(d) ? 'Dólar prov.' : 'Dólar', num(p[p.length - 1][1], 4), (p[p.length - 1][1] / d.dolar.anterior - 1) * 100]); }
             ((P.sin && P.sin.ativos) || []).filter(a => a.id !== 'brl').forEach(a => T.push([a.nome.replace(' (Brasil em NY)', '').replace(' fut.', ' fut'), 'pré', a.var]));
             const corC = v => { const a = Math.min(1, Math.abs(v || 0) / 3); return (v || 0) >= 0 ? `rgba(47,191,138,${(.14 + a * .55).toFixed(2)})` : `rgba(240,82,91,${(.14 + a * .55).toFixed(2)})`; };
             // agenda: próximo evento com horário
@@ -2312,7 +2324,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const f = $('faixa'); if (!f) return;
         const d = PUB.dia, s = (PUB.sin && PUB.sin.ativos) || [], it = [];
         if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa', num(p[p.length - 1][1], 0), v]); }
-        if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push(['Dólar', num(p[p.length - 1][1], 4), v]); }
+        if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar', num(p[p.length - 1][1], 4), v]); }
         s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
         let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat().linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
         const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Sua carteira hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');

@@ -269,6 +269,30 @@
         if (ehFechamento) return fech();
         return { estado: 'pendente', rotulo: `Fechamento oficial ainda não publicado pela fonte · mostrando a última cotação, ${dQ ? 'de ' + dQ + ' ' : ''}às ${hQ} BRT`, curto: `última cotação ${dQ ? dQ + ' ' : ''}${hQ}`, alerta: true, secundario: sec };
     };
+    /* ------------------------------------------------------------------ DÓLAR À VISTA: FECHAMENTO PROVISÓRIO (21/12/2026)
+       O câmbio à vista fecha às 17h. Daí até a Leitura do Dia da manhã seguinte o site só tem a barra das 16h55 do Yahoo (aproximação);
+       o fechamento oficial (o da imprensa) chega com a Leitura e coletor/cambio.py grava `dolar.oficial` na sessão (data/dias).
+       Regra pela ORIGEM do número, não pelo relógio sozinho: sessão de um pregão, sem `dolar.oficial`, com o câmbio já fechado
+       (17h daquele dia) e o pregão seguinte ainda não aberto (9h). Fim de semana e feriado: se o último pregão já tem o oficial, sem selo.
+       sr = sessão { data, dolar: { pontos, oficial } } (ao vivo ou arquivada). */
+    LX.CAMBIO_FECHA = '17:00';
+    LX.dolarProvisorio = function (sr, agora) {
+        const x = sr && sr.dolar;
+        if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(String(sr.data || '')) || !Array.isArray(x.pontos) || !x.pontos.length) return false;
+        if (x.oficial && x.oficial.valor) return false;
+        const D = LX.parseISO(sr.data); if (!LX.isBusinessDay(D)) return false;
+        const A = brtParts(agora || new Date());
+        if (sr.data > A.iso || (sr.data === A.iso && A.min < 17 * 60)) return false; // câmbio ainda aberto: cotação do momento
+        let P = LX.addDays(D, 1); while (!LX.isBusinessDay(P)) P = LX.addDays(P, 1);
+        const pISO = LX.iso(P);
+        return !(A.iso > pISO || (A.iso === pISO && A.min >= 9 * 60)); // pregão seguinte já abriu: vale o dia novo
+    };
+    // só as barras do câmbio à vista (até 16h55) e o ponto oficial das 17h; o Yahoo segue com o mercado internacional depois das 17h
+    LX.dolarAteFechamento = function (pontos, oficial) {
+        return (pontos || []).filter(p => p && (p[0] < LX.CAMBIO_FECHA || (oficial && p[0] === LX.CAMBIO_FECHA)));
+    };
+    LX.SELO_PROVISORIO_TXT = 'Fechamento provisório: barra das 16h55 (Yahoo Finance). O fechamento oficial do dólar à vista chega com a Leitura do Dia da manhã seguinte.';
+    LX.seloProvisorio = () => `<span class="lx-prov" title="${LX.SELO_PROVISORIO_TXT}">provisório</span>`;
     /* Noticiário: "ao vivo" enquanto a coleta (6h às 23h59, a cada poucos minutos) está em dia */
     LX.statusNoticias = function (atualizado) {
         const t = atualizado ? new Date(atualizado) : null;
@@ -623,7 +647,7 @@
             const us = mUs && mUs.preco != null ? { p: mUs.preco, v: mUs.var } : fx.USDBRL ? { p: +fx.USDBRL.bid, v: +fx.USDBRL.pct } : null;
             const h = [];
             if (ib) h.push(it('IBOV', LX.num(ib.p, 0), ib.v, 'index.html', 'Ibovespa à vista'));
-            if (us) h.push(it('USD/BRL', LX.num(us.p, 4), us.v, 'index.html', 'Dólar comercial'));
+            if (us) h.push(it('USD/BRL', LX.num(us.p, 4), us.v, 'index.html', mUs && mUs.prov ? 'Dólar comercial · ' + LX.SELO_PROVISORIO_TXT : 'Dólar comercial'));
             if (fx.EURBRL) h.push(it('EUR/BRL', LX.num(+fx.EURBRL.bid, 4), +fx.EURBRL.pct, 'index.html', 'Euro comercial'));
             if (fx.BTCBRL) h.push(it('BTC/BRL', LX.num(+fx.BTCBRL.bid, 0), +fx.BTCBRL.pct, 'index.html', 'Bitcoin em reais'));
             ((c && c.itens) || []).filter(x => x.ticker !== 'IBOV' && x.preco != null).forEach(x => h.push(it(LX.esc(x.ticker), LX.num(x.preco, 2), x.var_pct, `acoes.html?ticker=${encodeURIComponent(x.ticker)}`, x.nome || x.ticker)));
