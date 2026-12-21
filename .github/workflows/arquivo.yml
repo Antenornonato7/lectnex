@@ -31,6 +31,7 @@ jobs:
           python3 scripts/arquivo.py > /dev/null      # guarda a edição em data/leitura/
           python3 scripts/og_leitura.py               # imagem das edições que ainda não têm
           python3 scripts/arquivo.py | tee saida.txt  # páginas já apontando para a imagem
+          python3 scripts/dolar_oficial.py || echo "::warning::Falha ao gravar o fechamento oficial do dólar (não afeta a publicação)."
           python3 scripts/home_estatica.py || echo "::warning::Falha no texto estático da home (não afeta a publicação)."
           python3 scripts/videos_index.py || echo "::warning::Falha no índice dos vídeos (não afeta a publicação)."
           echo "paginas=$(grep '^PAGINAS=' saida.txt | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
@@ -39,7 +40,7 @@ jobs:
         run: |
           git config user.name "lectnex-bot"
           git config user.email "bot@lectnex.com.br"
-          git add leitura data/leitura assets/og sitemap.xml index.html data/videos.json social/*/capa.jpg
+          git add leitura data/leitura data/dias assets/og sitemap.xml index.html data/videos.json social/*/capa.jpg
           git diff --cached --quiet && { echo "ok=0" >> "$GITHUB_OUTPUT"; exit 0; }
           git commit -m "arquivo: leitura $(TZ=America/Sao_Paulo date '+%F %H:%M')"
           ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]

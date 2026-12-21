@@ -26,13 +26,43 @@ def confere(cond, msg):
 
 
 # 1) corte às 17h e fechamento anterior
+import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+
+# sem Leitura do Dia (pasta vazia): vale a série do Yahoo cortada às 17h
+vazio = tempfile.mkdtemp()
+os.makedirs(os.path.join(vazio, 'data/dias'))
+shutil.copy('data/dias/2026-12-17.json', os.path.join(vazio, 'data/dias/'))
+s = {'data': '2026-12-18', 'dolar': {'anterior': 5.6664, 'pontos': [['16:50', 5.6582], ['16:55', 5.6565], ['17:00', 5.6585], ['18:26', 5.6782]]}}
+cambio.normalizar(s, vazio, corta=True)
+confere(s['dolar']['pontos'][-1] == ['16:55', 5.6565] and 'oficial' not in s['dolar'], 'sem Leitura: dólar cortado na barra de 16h55 (fecha às 17h)')
+confere(s['dolar']['anterior'] != 5.6664, f"sem Leitura: anterior vem do arquivo de 17/12, não do Yahoo ({s['dolar']['anterior']})")
+
+# 1b) com a Leitura do Dia: vale o fechamento oficial (o da imprensa)
 s = {'data': '2026-12-18', 'dolar': {'anterior': 5.6664, 'pontos': [['16:50', 5.6582], ['16:55', 5.6565], ['17:00', 5.6585], ['18:26', 5.6782]]}}
 cambio.normalizar(s, corta=True)
-confere(s['dolar']['pontos'][-1] == ['16:55', 5.6565], 'dólar cortado na barra de 16h55 (fecha às 17h)')
-ant = s['dolar']['anterior']
-confere(ant != 5.6664, f'fechamento anterior vem do arquivo de 17/12, não do Yahoo ({ant})')
-var = (5.6565 / ant - 1) * 100
-confere(abs(var - (-0.31)) <= 0.05, f'variação de 18/12 perto da oficial (−0,31%): {var:.2f}%')
+confere(s['dolar']['pontos'][-2:] == [['16:55', 5.6565], ['17:00', 5.6592]], 'com Leitura: último ponto é o fechamento oficial (R$ 5,6592 às 17h)')
+var = (s['dolar']['pontos'][-1][1] / s['dolar']['anterior'] - 1) * 100
+confere(round(var, 2) == -0.31, f'com Leitura: variação de 18/12 igual à oficial (−0,31%): {var:.2f}%')
+antes = json.dumps(s)
+cambio.normalizar(s, corta=True)
+confere(json.dumps(s) == antes, 'regra idempotente (rodar de novo não muda nada)')
+confere(cambio.fechamento_anterior('2026-12-21') == 5.6592, 'pregão de segunda parte do fechamento oficial de sexta (R$ 5,6592)')
+
+# 1c) leitura das edições: frase do resumo, campo novo e casos que não podem virar número
+ed = lambda resumo, **k: dict({'data': '2026-12-19', 'resumo': [resumo]}, **k)
+o = cambio.da_leitura(ed('O Ibovespa ficou estável e o dólar à vista caiu 0,31%, a R$ 5,6592, acumulando −1,58% na semana.'), '2026-12-18')
+confere(o and (o['valor'], o['variacao'], o['pregao']) == (5.6592, -0.31, '2026-12-18'), f'frase "caiu 0,31%, a R$ 5,6592" lida ({o})')
+o = cambio.da_leitura(ed('o dólar à vista fechou estável, a R$ 5,771 (−0,03%), segundo o InfoMoney'), '2026-12-18')
+confere(o and (o['valor'], o['variacao']) == (5.771, -0.03), f'frase "fechou estável, a R$ 5,771 (−0,03%)" lida ({o})')
+for txt in ['o dólar à vista ficou praticamente estável, perto de R$ 5,77', 'o dólar à vista subiu 1,68%, a R$ 5,78, maior cotação']:
+    confere(cambio.da_leitura(ed(txt), '2026-12-18') is None, f'sem número exato não vira fechamento: "{txt[:45]}"')
+confere(cambio.da_leitura(ed('o dólar à vista caiu 0,31%, a R$ 5,6592'), '2026-12-17') is None, 'frase ignorada se o último pregão arquivado não é o dia útil anterior')
+o = cambio.da_leitura(ed('', fechamento={'pregao': '2026-12-18', 'dolar': {'valor': 5.6592, 'variacao': -0.31, 'fonte': 'InfoMoney'}}), None)
+confere(o and (o['valor'], o['variacao'], o['fonte']) == (5.6592, -0.31, 'InfoMoney'), f'campo "fechamento.dolar" da Leitura lido ({o})')
+longe = {'data': '2026-12-18', 'dolar': {'pontos': [['16:55', 5.80]]}}
+confere(cambio.conferido({'valor': 5.6592, 'variacao': -0.31}, longe) is None, 'valor a mais de 1% da série do Yahoo é descartado')
 vivo = {'data': '2026-12-18', 'dolar': {'anterior': 5.6664, 'pontos': [['16:55', 5.6565], ['18:26', 5.6782]]}}
 cambio.normalizar(vivo, corta=False)
 confere(len(vivo['dolar']['pontos']) == 2, 'gráfico ao vivo mantém a série inteira')
