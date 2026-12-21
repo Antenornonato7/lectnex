@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-21",
-  "atualizado_em": "2026-12-21T16:40-03:00",
+  "atualizado_em": "2026-12-21T16:43-03:00",
   "ibov": {
    "anterior": 165061.4,
    "pontos": [
@@ -315,7 +315,11 @@
     ],
     [
      "16:25",
-     166941.0
+     166982.0
+    ],
+    [
+     "16:28",
+     166985.0
     ]
    ]
   },
@@ -692,7 +696,11 @@
     ],
     [
      "16:40",
-     5.6569
+     5.6564
+    ],
+    [
+     "16:43",
+     5.6565
     ]
    ]
   },
@@ -1092,7 +1100,7 @@
     "tickers": [
      "BBDC4"
     ],
-    "ibov30": 0.12,
+    "ibov30": 0.14,
     "dolar30": -0.04
    },
    {
@@ -1106,7 +1114,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.11
    },
    {
@@ -1119,7 +1127,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": -0.11
    },
    {
@@ -1687,7 +1695,7 @@
    "em": "2026-12-21T13:23:28+00:00"
   }
  ],
- "atualizado_em": "2026-12-21T16:40-03:00",
+ "atualizado_em": "2026-12-21T16:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1795,17 +1803,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Jim Cramer's list of stocks to buy — and names to trim — right now",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-list-of-stocks-to-buy-and-names-to-trim-right-now.html",
-   "publicado": "2026-12-21T13:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
