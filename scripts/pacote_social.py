@@ -74,7 +74,19 @@ rs = os.path.join(pasta, 'reel.json')
 if os.path.exists(rs) and partes == 'video-telegram':
     # o MP4 em si no Telegram do dono, para postar à mão pelo celular (TikTok ou onde quiser)
     R = json.load(open(rs, encoding='utf-8'))
-    ig.tg_arquivo('sendVideo', 'video', 'lectnex.mp4', open(os.path.join(pasta, 'reel.mp4'), 'rb').read(), chat_id=ig.admin(),
+    mp4 = os.path.join(pasta, 'reel.mp4')
+    if os.path.exists(mp4):
+        video = open(mp4, 'rb').read()
+    else:   # reel publicado fora do GitHub (Meta Business Suite): baixa o vídeo do próprio post no Instagram
+        import urllib.request
+        inicio = R['legenda'][:40]
+        posts = ig.ig('GET', f'{ig.ig_user()}/media', fields='id,caption,media_type,media_url,timestamp', limit=10).get('data', [])
+        post = next((m for m in posts if m.get('media_type') == 'VIDEO' and (m.get('caption') or '').startswith(inicio)), None)
+        if not post or not post.get('media_url'):
+            raise SystemExit('Reel ainda não está no Instagram (ou sem media_url).')
+        video = urllib.request.urlopen(post['media_url'], timeout=120).read()
+        print(f"::notice::Vídeo baixado do Instagram ({post['id']}, {len(video)} bytes).")
+    ig.tg_arquivo('sendVideo', 'video', 'lectnex.mp4', video, chat_id=ig.admin(),
                   caption='🎵 Vídeo pronto para o TikTok: salve no celular (⋯ → Salvar na galeria) e publique pelo app. Legenda na próxima mensagem.')
     tg('sendMessage', chat_id=ig.admin(), text=R.get('tiktok') or R['legenda'])
     if os.path.exists(os.path.join(pasta, 'capa-reel.jpg')):   # capa da série para o TikTok (Editar → Capa → da galeria)
