@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T16:20-03:00",
+  "atualizado_em": "2026-12-22T16:23-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -299,7 +299,11 @@
     ],
     [
      "16:05",
-     165571.0
+     165539.0
+    ],
+    [
+     "16:08",
+     165546.0
     ]
    ]
   },
@@ -660,7 +664,11 @@
     ],
     [
      "16:20",
-     5.6551
+     5.6545
+    ],
+    [
+     "16:23",
+     5.6522
     ]
    ]
   },
@@ -1037,7 +1045,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.07,
+    "ibov30": 0.06,
     "dolar30": 0.04
    },
    {
@@ -1619,12 +1627,13 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T16:20-03:00",
+ "atualizado_em": "2026-12-22T16:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha"
  ],
@@ -1643,6 +1652,17 @@
    ]
   },
   {
+   "titulo": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOM2ZBUjhkeFJoTjZNUEJoTExhSDhDdG5EMW5qSkQtMHJHZ3N6d1ZqenpBLWtXS2F4SUQyekdrcFdIeWVWQzRYalZJUTB0Wl9YeGdoZEJvVHVTQkw1akNGSFdLTC01bmNNOHpnOG5yem1nUDlTVGY0alAyWHprVzFaSnZ4RmlXNk5rTEpsNXI4M2FYQ3oxNFFQUG9WV3lwbEp5S1RaZHg0blI3NXY4b2VzRG1FTDMtejl1UXdTcl8ySUR5Y1pzcV82a1hWaS04S2RLODBISXZ3?oc=5",
+   "publicado": "2026-12-22T16:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
@@ -1651,6 +1671,18 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Risco fiscal e taxa Selic lideram preocupações dos gestores de FIIs para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeG1rRFJOeXZybkJlbE1EekhXS1FjVEJ2eVRfU21pQ2FwbmpsNFVsdkdRLTc2cy13a3lwNDRvOGRiWFc3d3NoSEVqakJoRmtva0haUmR1RzNIS0JWejVtQVp3VGxJajI2cmJCUXFVYUtlQU9iMmNhM2RaeHdRbWNwSnV3aW1CUnlRQnFsQks1c3pnOExWeTFvclJJaWEybHRHVXJ1RTVlUWtYR3lKeXE1clJiYzB2eVBhNmg3NTk1S1VIVFJnN0UtdG9KcF9PV2NPV3ZjV1kySERwZjR2?oc=5",
+   "publicado": "2026-12-22T15:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
    ],
    "tickers": []
   },
