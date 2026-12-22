@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   previa:
@@ -37,9 +37,11 @@ jobs:
           sleep 1
           mkdir -p prints
           NODE_PATH=$PWD/node_modules node tests/pro/blocos.cjs http://localhost:8770 prints
-      - uses: actions/upload-artifact@v4
+      - name: Guardar as fotos da prévia (branch previa/patrimonio-blocos-fotos; só dados de demonstração)
         if: always()
-        with:
-          name: prints-blocos
-          path: prints/
-          retention-days: 3
+        run: |
+          [ -n "$(ls prints 2>/dev/null)" ] || exit 0
+          D=$(mktemp -d); cp prints/*.png "$D/"; cd "$D"
+          git init -q -b previa/patrimonio-blocos-fotos && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Fotos da prévia (dados de demonstração)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:previa/patrimonio-blocos-fotos

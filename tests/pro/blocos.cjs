@@ -16,23 +16,25 @@ const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
         await p.route(/fonts\.(googleapis|gstatic)\.com|brapi\.dev|bcb\.gov\.br/, r => r.abort());
         const ir = async (hash, espera) => { await p.goto(BASE + '/index.html' + hash); await p.waitForTimeout(espera || 2500); };
         const foto = async n => { if (OUT) await p.screenshot({ path: `${OUT}/${pf.nome}-${n}.png`, fullPage: n.startsWith('patrimonio') || n.startsWith('metas') }); };
-        const texto = async () => p.locator('#main').innerText();
+        // texto da tela sem a barra do bloco (ela mostra os dois nomes)
+        const texto = async () => p.evaluate(() => { const m = document.querySelector('#main').cloneNode(true); m.querySelectorAll('.bloco-bar').forEach(e => e.remove()); document.body.appendChild(m); m.style.cssText = 'position:absolute;left:-9999px;top:0'; const t = m.innerText; m.remove(); return t; });
+        const ctxDe = (t, re) => { const i = t.search(re); return i < 0 ? '' : JSON.stringify(t.slice(Math.max(0, i - 60), i + 40)); };
         // Patrimônio · Brasil (padrão)
         await ir('#/patrimonio', 3500);
         if (!(await p.locator('#main [data-bloco="BR"].on').count())) erro(`${pf.nome}: barra de bloco ausente ou Brasil não marcado`); else ok(`${pf.nome}: barra Brasil | EUA`);
         let t = await texto();
         if (US.some(c => t.includes(c))) erro(`${pf.nome}: ativo em dólar aparece no bloco Brasil`); else ok(`${pf.nome}: bloco Brasil sem ativos em dólar`);
         if (!BR.some(c => t.includes(c))) erro(`${pf.nome}: bloco Brasil sem os ativos em real`);
-        if (/US\$/.test(t)) erro(`${pf.nome}: US$ no bloco Brasil`);
+        if (/US\$/.test(t)) erro(`${pf.nome}: US$ no bloco Brasil ${ctxDe(t, /US\$/)}`);
         if (await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) erro(`${pf.nome}: página passa da largura da tela`);
         await foto('patrimonio-brasil');
         // troca para EUA
         await p.locator('#main [data-bloco="US"]').first().click(); await p.waitForTimeout(3000);
         t = await texto();
-        if (BR.some(c => t.includes(c))) erro(`${pf.nome}: ativo em real aparece no bloco EUA`); else ok(`${pf.nome}: bloco EUA sem ativos em real`);
+        if (BR.some(c => t.includes(c))) erro(`${pf.nome}: ativo em real aparece no bloco EUA ${ctxDe(t, new RegExp(BR.find(c => t.includes(c))))}`); else ok(`${pf.nome}: bloco EUA sem ativos em real`);
         if (!US.some(c => t.includes(c))) erro(`${pf.nome}: bloco EUA sem os ativos em dólar`);
         if (!/US\$/.test(t)) erro(`${pf.nome}: bloco EUA sem US$`); else ok(`${pf.nome}: bloco EUA em dólar`);
-        if (/R\$\s?\d/.test(t.replace(/Dólar a R\$ [\d.,]+/g, ''))) erro(`${pf.nome}: valor em R$ dentro do bloco EUA`);
+        if (/R\$\s?\d/.test(t)) erro(`${pf.nome}: valor em R$ dentro do bloco EUA ${ctxDe(t, /R\$\s?\d/)}`);
         await foto('patrimonio-eua');
         // a escolha fica lembrada nas outras telas
         for (const [h, n] of [['#/visao', 'visao-eua'], ['#/ativos', 'posicoes-eua'], ['#/dividendos', 'proventos-eua'], ['#/metas', 'metas-eua'], ['#/rentabilidade', 'rentabilidade-eua']]) {
