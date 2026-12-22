@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T12:51-03:00",
+  "atualizado_em": "2026-12-22T12:53-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -131,11 +131,11 @@
     ],
     [
      "12:35",
-     165230.0
+     165373.0
     ],
     [
-     "12:36",
-     165336.0
+     "12:38",
+     165398.0
     ]
    ]
   },
@@ -328,11 +328,11 @@
     ],
     [
      "12:50",
-     5.6638
+     5.6618
     ],
     [
-     "12:51",
-     5.6607
+     "12:53",
+     5.6568
     ]
    ]
   },
@@ -595,7 +595,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": -0.01,
+    "ibov30": 0.07,
     "dolar30": -0.04
    }
   ]
@@ -1001,7 +1001,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T12:51-03:00",
+ "atualizado_em": "2026-12-22T12:53-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1014,6 +1014,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "publicado": "2026-12-22T12:51-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
    "fonte": "CNBC",
@@ -1034,17 +1045,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T12:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
