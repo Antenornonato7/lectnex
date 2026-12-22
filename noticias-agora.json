@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T13:43-03:00",
+  "atualizado_em": "2026-12-22T13:46-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -171,11 +171,15 @@
     ],
     [
      "13:25",
-     164928.0
+     164845.0
     ],
     [
-     "13:28",
-     164844.0
+     "13:30",
+     164811.0
+    ],
+    [
+     "13:31",
+     164828.0
     ]
    ]
   },
@@ -408,11 +412,15 @@
     ],
     [
      "13:40",
-     5.6685
+     5.6712
     ],
     [
-     "13:43",
-     5.6672
+     "13:45",
+     5.665
+    ],
+    [
+     "13:46",
+     5.6678
     ]
    ]
   },
@@ -690,7 +698,7 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": -0.21,
+    "ibov30": -0.26,
     "dolar30": 0.14
    },
    {
@@ -712,6 +720,21 @@
     "titulo": "Ibovespa atinge patamar que antecedeu fortes altas no passado, aponta Itaú BBA",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOd2lGQnFCSkdXNU42Zl9NdjhaZVVBa3FtMzRYR2YwdXlfNUV5OWhqekd6a3h3ckhwTGRDckQyLXNiOHdKWFk1X0ZfUG56QzZKcDZXa2lxOGVmanh4Uk41TkFidlVnSlZkOFlySXNkVVZhal9Ed3FtVTZaRk9jZm02emFkVk9SaU83UmxaZjNvV3lyYm5sWnZLcFFZS1ZCWnZBTmpZSDJmRUlVbXZrTUFIeFhJQXRld3EyV1lzS0lNczhDZnFtaEhmQ1lmRUFzblZKSGI1UGU0WVVOM0hm?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:43",
+    "titulo": "Safra de milho do Brasil pode atingir 147 mi t em 2026/27, estima Itaú BBA",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02UzJscGFTYmpCelAxYVhRdkx4SjI5N2o5SHdMWTVxU3V1cEpDSUh0LTg2dDdPUlpaM19CQVFHd1UwSTVpUWVLRVo4eDhuQkZTdGNsMGpMX3RrdGhhdEN3aUtCNXE?oc=5",
     "impacto": "medio",
     "ativos": [
      "WIN"
@@ -1134,6 +1157,19 @@
    "tickers": [
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Safra de milho do Brasil pode atingir 147 mi t em 2026/27, estima Itaú BBA",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02UzJscGFTYmpCelAxYVhRdkx4SjI5N2o5SHdMWTVxU3V1cEpDSUh0LTg2dDdPUlpaM19CQVFHd1UwSTVpUWVLRVo4eDhuQkZTdGNsMGpMX3RrdGhhdEN3aUtCNXE?oc=5",
+   "publicado": "2026-12-22T13:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
   }
  ],
  "enviadas": [
@@ -1163,12 +1199,13 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T13:43-03:00",
+ "atualizado_em": "2026-12-22T13:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1176,6 +1213,19 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Safra de milho do Brasil pode atingir 147 mi t em 2026/27, estima Itaú BBA",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02UzJscGFTYmpCelAxYVhRdkx4SjI5N2o5SHdMWTVxU3V1cEpDSUh0LTg2dDdPUlpaM19CQVFHd1UwSTVpUWVLRVo4eDhuQkZTdGNsMGpMX3RrdGhhdEN3aUtCNXE?oc=5",
+   "publicado": "2026-12-22T13:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
   {
    "titulo": "Ibovespa atinge patamar que antecedeu fortes altas no passado, aponta Itaú BBA",
    "fonte": "Estadão",
@@ -1268,18 +1318,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai 1% com discussão tributária e pressão negativa de NY; dólar perde fôlego e recua",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iV090a3lRdktSYTUtWGI4V2xzV0ZaN0Zrcll3UzlTN29PVDNWMXJWMloyZlA5U25Pa1dQYXM2NWpqZXRCeWZCOWJhcUUyX0E1cXhjcHRQZmNjMFIzWHd6X2dVQjZUd0tiZkJWMDc2RWQ5Zw?oc=5",
-   "publicado": "2026-12-22T11:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
