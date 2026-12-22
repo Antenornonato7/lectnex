@@ -1,0 +1,48 @@
+name: Prévia PRO · aviso da carteira satélite (temporário, sai antes do merge)
+
+on:
+  push:
+    branches: ['melhoria/alerta-satelite']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar navegadores
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@latest
+          npx playwright install --with-deps chromium webkit
+      - name: Testes de sempre do PRO
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/smoke.cjs http://localhost:8766
+          node tests/pro/gravacao.cjs http://localhost:8766
+          node tests/pro/calc.test.cjs
+          node tests/pro/rf.test.cjs
+      - name: Blocos e carteira satélite (dados de demonstração)
+        run: |
+          bash tests/pro/build-previa.sh /tmp/previa
+          (cd /tmp/previa && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 1
+          mkdir -p prints
+          NODE_PATH=$PWD/node_modules node tests/pro/blocos.cjs http://localhost:8770
+          NODE_PATH=$PWD/node_modules node tests/pro/satelite.cjs http://localhost:8770 prints
+      - name: Guardar as fotos da prévia (branch previa/alerta-satelite-fotos; só dados de demonstração)
+        if: always()
+        run: |
+          [ -n "$(ls prints 2>/dev/null)" ] || exit 0
+          D=$(mktemp -d); cp prints/*.png "$D/"; cd "$D"
+          git init -q -b previa/alerta-satelite-fotos && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Fotos da prévia (dados de demonstração)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:previa/alerta-satelite-fotos

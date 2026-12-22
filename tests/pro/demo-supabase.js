@@ -53,8 +53,8 @@
             a(60 * 5, 'demo', 'demonstracao@lectnex', true, 'login', 'ip'), a(60 * 19, 'u-x', 'desconhecido@gmail.com', false, 'login', 'an'), a(60 * 26, 'u-conv', 'convidada@exemplo.com', true, 'login', 'mac'), a(60 * 30, 'demo', 'demonstracao@lectnex', true, 'logout', 'ip')];
     }
     const DB = window.__DEMO_DB = {
-        pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' } } }],
-        pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }],
+        pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' }, satelite: { carteira: 'c2', max: 20, maxAtivo: 5 } } }],
+        pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }, { id: 'c2', nome: 'Satélite demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }],
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
             { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a5', codigo: 'TESOURO IPCA+ 2035', classe: 'tesouro', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 7.1, rf_vencimento: '2035-05-15', rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' },
@@ -73,8 +73,8 @@
             { id: 'm4', carteira_id: 'c1', ativo_id: 'a4', data: '2026-07-15', tipo: 'compra', quantidade: 1, preco: 10000, taxas: 0, valor: null },
             { id: 'm5', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-14', tipo: 'rendimento', quantidade: null, preco: null, valor: 66, taxas: 0 },
             { id: 'm6', carteira_id: 'c1', ativo_id: 'a5', data: '2026-02-10', tipo: 'compra', quantidade: 3, preco: 1905.4, taxas: 0, valor: null },
-            { id: 'm21', carteira_id: 'c1', ativo_id: 'a15', data: '2026-02-03', tipo: 'compra', quantidade: 1, preco: 3000, taxas: 0, valor: null }, { id: 'm22', carteira_id: 'c1', ativo_id: 'a16', data: '2026-09-01', tipo: 'compra', quantidade: 4, preco: 50, taxas: 0, valor: null },
-            { id: 'm18', carteira_id: 'c1', ativo_id: 'a12', data: '2026-10-01', tipo: 'compra', quantidade: 2, preco: 460, taxas: 0, valor: null }, { id: 'm19', carteira_id: 'c1', ativo_id: 'a13', data: '2026-10-01', tipo: 'compra', quantidade: 3, preco: 415, taxas: 0, valor: null }, { id: 'm20', carteira_id: 'c1', ativo_id: 'a14', data: '2026-10-01', tipo: 'compra', quantidade: 1, preco: 520, taxas: 0, valor: null },
+            { id: 'm21', carteira_id: 'c1', ativo_id: 'a15', data: '2026-02-03', tipo: 'compra', quantidade: 1, preco: 3000, taxas: 0, valor: null }, { id: 'm22', carteira_id: 'c2', ativo_id: 'a16', data: '2026-09-01', tipo: 'compra', quantidade: 4, preco: 50, taxas: 0, valor: null },
+            { id: 'm18', carteira_id: 'c1', ativo_id: 'a12', data: '2026-10-01', tipo: 'compra', quantidade: 2, preco: 460, taxas: 0, valor: null }, { id: 'm19', carteira_id: 'c2', ativo_id: 'a13', data: '2026-10-01', tipo: 'compra', quantidade: 3, preco: 415, taxas: 0, valor: null }, { id: 'm20', carteira_id: 'c1', ativo_id: 'a14', data: '2026-10-01', tipo: 'compra', quantidade: 1, preco: 520, taxas: 0, valor: null },
             { id: 'm16', carteira_id: 'c1', ativo_id: 'a10', data: '2026-05-18', tipo: 'compra', quantidade: 1, preco: 4004, taxas: 0, valor: null },
             { id: 'm17', carteira_id: 'c1', ativo_id: 'a11', data: '2026-04-01', tipo: 'compra', quantidade: 2, preco: 860, taxas: 0, valor: null },
             { id: 'm15', carteira_id: 'c1', ativo_id: 'a9', data: '2026-03-02', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null },
