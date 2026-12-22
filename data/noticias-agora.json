@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T17:38-03:00",
+  "atualizado_em": "2026-12-22T18:08-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165820.0
+     165703.0
     ]
    ]
   },
@@ -764,11 +764,35 @@
     ],
     [
      "17:35",
-     5.6595
+     5.659
     ],
     [
-     "17:38",
-     5.659
+     "17:40",
+     5.6641
+    ],
+    [
+     "17:45",
+     5.6654
+    ],
+    [
+     "17:50",
+     5.6585
+    ],
+    [
+     "17:55",
+     5.6559
+    ],
+    [
+     "18:00",
+     5.6594
+    ],
+    [
+     "18:05",
+     5.6589
+    ],
+    [
+     "18:08",
+     5.6584
     ]
    ]
   },
@@ -1269,7 +1293,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.04
    }
   ]
  },
@@ -1877,13 +1901,12 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T17:38-03:00",
+ "atualizado_em": "2026-12-22T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
@@ -1891,6 +1914,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publicado": "2026-12-22T18:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar à vista ronda estabilidade em dia de baixa liquidez",
    "fonte": "Valor",
@@ -1948,19 +1982,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa Hoje Ao Vivo: Bolsa cai 1%, em linha com exterior; PETR4 sobe",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbHJ0dUIzVkxVTzVQRFVMaVBlSnpxRmkwMUhjMjJSZ2pDWU5vTkFxcDJMWHg0TV9WMWwwUlM2SzU1M3ZQNDI4WlBzNW9RaUY2SDhoWDJobXBsN2hSZWhvSExORVZaemkwZzVjR3FHY2VEUjB1cHVFLUlmZUJQa2t5aUZ2VGRmV25RQklsSy1CSQ?oc=5",
-   "publicado": "2026-12-22T16:03-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Eve, controlada pela Embraer, anuncia conclusão de testes em 'carro voador'",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/eve-controlada-da-embraer-anuncia-conclusao-de-testes-em-carro-voador.shtml",
@@ -1974,17 +1995,6 @@
    ]
   },
   {
-   "titulo": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOM2ZBUjhkeFJoTjZNUEJoTExhSDhDdG5EMW5qSkQtMHJHZ3N6d1ZqenpBLWtXS2F4SUQyekdrcFdIeWVWQzRYalZJUTB0Wl9YeGdoZEJvVHVTQkw1akNGSFdLTC01bmNNOHpnOG5yem1nUDlTVGY0alAyWHprVzFaSnZ4RmlXNk5rTEpsNXI4M2FYQ3oxNFFQUG9WV3lwbEp5S1RaZHg0blI3NXY4b2VzRG1FTDMtejl1UXdTcl8ySUR5Y1pzcV82a1hWaS04S2RLODBISXZ3?oc=5",
-   "publicado": "2026-12-22T16:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
@@ -1993,29 +2003,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Risco fiscal e taxa Selic lideram preocupações dos gestores de FIIs para 2027",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeG1rRFJOeXZybkJlbE1EekhXS1FjVEJ2eVRfU21pQ2FwbmpsNFVsdkdRLTc2cy13a3lwNDRvOGRiWFc3d3NoSEVqakJoRmtva0haUmR1RzNIS0JWejVtQVp3VGxJajI2cmJCUXFVYUtlQU9iMmNhM2RaeHdRbWNwSnV3aW1CUnlRQnFsQks1c3pnOExWeTFvclJJaWEybHRHVXJ1RTVlUWtYR3lKeXE1clJiYzB2eVBhNmg3NTk1S1VIVFJnN0UtdG9KcF9PV2NPV3ZjV1kySERwZjR2?oc=5",
-   "publicado": "2026-12-22T15:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "publicado": "2026-12-22T15:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   },
