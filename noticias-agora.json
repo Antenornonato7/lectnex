@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T14:40-03:00",
+  "atualizado_em": "2026-12-22T14:43-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -219,11 +219,11 @@
     ],
     [
      "14:25",
-     164804.0
+     164823.0
     ],
     [
-     "14:26",
-     164796.0
+     "14:28",
+     164826.0
     ]
    ]
   },
@@ -507,8 +507,8 @@
      5.6704
     ],
     [
-     "14:41",
-     5.6704
+     "14:43",
+     5.6725
     ]
    ]
   },
@@ -858,7 +858,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.08,
     "dolar30": 0.09
    }
   ]
@@ -1339,7 +1339,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T14:40-03:00",
+ "atualizado_em": "2026-12-22T14:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1349,15 +1349,14 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
    "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T14:37-03:00",
+   "publicado": "2026-12-22T14:41-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1437,6 +1436,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa cai mais de 1%: os fatores que fazem índice ter queda após ânimo da véspera",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaEdnSEJyTk9aQl9VQ2NaUDFzQ1M0V283bjFXd0lCa1BVYXoyclR0dDJnZ21VQjdXN0phY1V1TTZEX0lzZ1E5d19RWnVmNGhmUDJ6bnJVTGNSVjByVURLbzI5YWl1TXV3bDdvdGFjZWcyRVZEdl9IdkRtaFVFNE5xVTRERlB0N29nUndzdlQ0ZjJmS2PSAZgBQVVfeXFMTjZ6a19vNmVSWmRaZElKSE0wMEx3ZFVXd3M5R2cwTV9qbG52V3R6UTYzVG9BODJfUFd4Y3dGOUJjYmpLTGZURkNEWXJBWnBTdHJkMzNXTFplT24tYTlQQjhPbGRTRUlkYXZ4NElnemkwUllzczhHaTEwbDJTdmEtd0ZnWXdOS0tMUklfNFhFT0s5Vm1mU3BQWkQ?oc=5",
+   "publicado": "2026-12-22T13:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa entra em zona de ‘venda excessiva’, nas contas do Itaú BBA",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWHJOV1lRYlVUd1V1MlJ3QmtjVTh5UXhsMGRwa29NRERIdERvc0pSZC1oMk92VUYzN25CYTMwQmRJZXVQNm9NVkdKOFk5NnBmZEgtejhDMzkyUHZtaEJ4ck4yWllwMm92VWdZd3JpVzdDOVhNSFhFM2JfNi1aMGU5SFVUTjMyTzhkMWJOamZwWUlPajhrVWdDb1JNeGJfc3YyUmc?oc=5",
@@ -1459,19 +1469,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Estrangeiros aportam R$ 2,5 bilhões em ações na B3 na primeira entrada de recursos de dezembro",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOSG5EUWp3aXhSMW1hVG9CRW5jNzlhVGxuOFZ1R0VCNnhFOFNVamtDaVJOOXlBQ3JyV0oyZGRBbHF5QXh3cC1DM0ZzNER1VDczT01jRDJCSFEycXJISVBKcEFoaEI1NWxHc1RuR19fWllQVGo4VUFnU293WjRyaFNnSXlZUEpGMXRGdFB4RlkweDZoVFJPbVMxVlVSb21PSHh3OWI5U1l6X2lRUXhRNUU2YU9uYlY0dzUtaHd5OHBsX0otbUxaZE9SUm1yUXBhR2JfaE1jNEZuS0hGbDBrN2Z5WNIB7wFBVV95cUxQeFRxWGQyWHB3RVYxdDVwRkVJdmYyR0xzMUFqTWcxVEJwRFJOVWQ0d2RaZXg0aEU5SThqSnRzS0g4RE1uOUpJY1V3ZUZiVWN0MXVZakRna2lRQUh0NHpZdjkyMlI3VUhuMEdwQkZ2MDhsYzE0NlBtYXh4aWlxb3hvVmRsbHBYRURnVUJSNnQtVDNaNWVDTHdwbkNnV24xenZ1c2dTNHhaUGNTTDFGSFhKSFVWNVlrYmQyZGFWS2Q1YlJic3ZqbVQwNmdaeDFyRXhqMmM4YWcxU1pnWUJxQTVnMW8wQ1hVemVYU29CbHNYaw?oc=5",
-   "publicado": "2026-12-22T11:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   }
  ]
 }
