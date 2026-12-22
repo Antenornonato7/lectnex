@@ -40,7 +40,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261221m">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261222a">
 </head>
 <body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -158,7 +158,7 @@
                             </div>
                         </div>
                         <div id="ms-meta" class="px-4 sm:px-5 mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-slate-600 dark:text-slate-400">&nbsp;</div>
-                        <div id="ms-chart" class="relative mt-2 h-[220px] sm:h-[300px] select-none touch-pan-y" role="img" aria-label="Gráfico do ativo selecionado"></div>
+                        <div id="ms-chart" class="relative mt-2 h-[220px] sm:h-[300px] select-none touch-pan-y" role="figure" aria-label="Gráfico do ativo selecionado"></div>
                         <div id="ms-chart-nota" class="px-4 sm:px-5 pb-3 font-mono text-[11px] text-slate-600 dark:text-slate-400 min-h-[1.5rem]"></div>
                     </article>
                     <section id="ms-info" class="hidden lg:block min-w-0 border border-slate-200 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark p-4 lg:-mt-5 lg:border-t-0" aria-labelledby="ms-info-t">
@@ -696,7 +696,8 @@
                 svg += `<div id="ms-tip" class="hidden absolute top-1 px-2 py-1 bg-lect-navy text-white text-xs tabular-nums pointer-events-none whitespace-nowrap"></div>`;
                 box.innerHTML = svg;
                 box.setAttribute('aria-label', `${a.nome}: ${pts.length} barras de 5 minutos de ${pts[0][0]} a ${pts[pts.length - 1][0]}, último ${LX.num(ult, a.dec)}`);
-                nota.innerHTML = `Mín. ${LX.num(Math.min(...vals), a.dec)} · máx. ${LX.num(Math.max(...vals), a.dec)}${ant ? ` · fechamento anterior ${LX.num(ant, a.dec)} (linha tracejada)` : ''} · toque ou passe o cursor no gráfico para ver cada horário`;
+                const nts = pontosNoticia(a, d, box, X, Y, W, t2m);
+                nota.innerHTML = `Mín. ${LX.num(Math.min(...vals), a.dec)} · máx. ${LX.num(Math.max(...vals), a.dec)}${ant ? ` · fechamento anterior ${LX.num(ant, a.dec)} (linha tracejada)` : ''} · toque ou passe o cursor no gráfico para ver cada horário${nts ? ` · <span class="lx-nt-leg" aria-hidden="true"></span> ${nts} notícia${nts > 1 ? 's' : ''} do Pregão Hoje sobre ${a.acao ? esc(a.id) : a.id === 'IBOV' ? 'a bolsa (WIN)' : 'o dólar (WDO)'}: toque no ponto para ler. O ponto marca a hora da notícia, não prova que ela mexeu no preço` : ''}`;
                 const mover = ev => {
                     const r = box.getBoundingClientRect(), x = ev.clientX - r.left; let best = 0, bd = Infinity;
                     pts.forEach((p, i) => { const dx = Math.abs(X(p[0]) - x); if (dx < bd) { bd = dx; best = i; } });
@@ -709,6 +710,51 @@
                 box.onpointermove = mover; box.onpointerdown = mover;
                 box.onpointerleave = () => { const c = $('ms-cross'), t = $('ms-tip'); c && c.classList.add('hidden'); t && t.classList.add('hidden'); };
             }
+
+            /* ---------- notícias no gráfico grande: um ponto na hora de cada notícia sobre o ativo; um toque mostra a manchete ---------- */
+            let NT_ABERTA = null; // url da notícia aberta: o gráfico é redesenhado a cada minuto e a manchete continua aberta
+            function pontosNoticia(a, d, box, X, Y, W, t2m) {
+                const pts = d.pontos, ini = t2m(pts[0][0]), fim = t2m(pts[pts.length - 1][0]) + 5;
+                const casa = n => a.acao ? (n.tickers || []).includes(a.id) : (n.ativos || []).includes(a.id === 'IBOV' ? 'WIN' : 'WDO');
+                const nh = (MKT.noticias || []).filter(n => n && n.publicado && n.url && (!LX.noticiaNaHome || LX.noticiaNaHome(n)) && casa(n) && diaDe(new Date(n.publicado)) === d.data);
+                const gs = (LX.agruparNoticias ? LX.agruparNoticias(nh) : nh.map(n => ({ principal: n, outras: [], alto: n.impacto === 'alto' })));
+                const cand = gs.map(g => { const n = g.principal, h = hm(new Date(n.publicado)), m = t2m(h); return { n, h, m, alto: g.alto }; })
+                    .filter(c => c.m >= ini && c.m <= fim)
+                    .sort((p, q) => (q.alto - p.alto) || (q.m - p.m));
+                const max = W < 480 ? 5 : 8, ok = [];
+                cand.forEach(c => { if (ok.length >= max) return; const x = X(c.h); if (ok.some(o => Math.abs(o.x - x) < 16)) return;
+                    let best = pts[0]; pts.forEach(p => { if (Math.abs(t2m(p[0]) - c.m) < Math.abs(t2m(best[0]) - c.m)) best = p; });
+                    ok.push(Object.assign(c, { x, y: Y(best[1]) })); });
+                if (!ok.length) return 0;
+                ok.sort((p, q) => p.m - q.m);
+                const abrir = (c, btn) => {
+                    let pop = box.querySelector('.lx-nt-pop'); if (pop) pop.remove();
+                    box.querySelectorAll('.lx-nt-ponto[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+                    if (!c) { NT_ABERTA = null; return; }
+                    NT_ABERTA = c.n.url; btn.setAttribute('aria-expanded', 'true');
+                    pop = document.createElement('div'); pop.className = 'lx-nt-pop'; pop.id = 'ms-nt-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Notícia no gráfico');
+                    pop.innerHTML = `<button type="button" class="lx-nt-fechar" aria-label="Fechar">×</button><span class="lx-nt-quando">${c.h.replace(':', 'h')} · ${esc(c.n.fonte || '')}${c.alto ? ' · <b>alto impacto</b>' : ''}</span><a href="${esc(c.n.url)}" target="_blank" rel="noopener nofollow" class="lx-nt-tit">${esc(c.n.titulo)} ↗</a>`;
+                    box.appendChild(pop);
+                    const bw = box.clientWidth, pw = pop.offsetWidth;
+                    pop.style.left = Math.max(4, Math.min(bw - pw - 4, c.x - pw / 2)) + 'px';
+                    pop.style.top = (c.y > box.clientHeight / 2 ? Math.max(4, c.y - pop.offsetHeight - 14) : c.y + 14) + 'px';
+                    pop.querySelector('.lx-nt-fechar').onclick = () => { abrir(null); btn.focus(); };
+                    LX.track && LX.track('grafico_noticia', { ativo: a.id });
+                };
+                ok.forEach(c => {
+                    const b = document.createElement('button'); b.type = 'button'; b.className = 'lx-nt-ponto' + (c.alto ? ' lx-nt-alto' : '');
+                    b.style.left = c.x + 'px'; b.style.top = c.y + 'px';
+                    b.setAttribute('aria-label', `Notícia das ${c.h.replace(':', 'h')}: ${c.n.titulo}`); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'ms-nt-pop');
+                    b.addEventListener('pointerdown', ev => ev.stopPropagation());
+                    b.addEventListener('pointermove', ev => ev.stopPropagation());
+                    b.addEventListener('click', ev => { ev.stopPropagation(); NT_ABERTA === c.n.url && box.querySelector('.lx-nt-pop') ? abrir(null) : abrir(c, b); });
+                    box.appendChild(b);
+                    if (NT_ABERTA === c.n.url) abrir(c, b);
+                });
+                return ok.length;
+            }
+            document.addEventListener('click', ev => { if (!NT_ABERTA || ev.target.closest('.lx-nt-pop, .lx-nt-ponto')) return; const p = document.querySelector('#ms-chart .lx-nt-pop'); p && p.remove(); document.querySelectorAll('#ms-chart .lx-nt-ponto[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false')); NT_ABERTA = null; });
+            document.addEventListener('keydown', ev => { if (ev.key !== 'Escape' || !NT_ABERTA) return; const p = document.querySelector('#ms-chart .lx-nt-pop'); p && p.remove(); const b = document.querySelector('#ms-chart .lx-nt-ponto[aria-expanded="true"]'); b && (b.setAttribute('aria-expanded', 'false'), b.focus()); NT_ABERTA = null; });
 
             /* ---------- notícias: uma lista só (coleta ao vivo + manchetes do dia), mesma matéria uma vez ---------- */
             // variação de ação ao lado da manchete: sempre com a data/hora da cotação; com a bolsa fechada, "no fechamento de dd/mm"
@@ -957,7 +1003,7 @@
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
-    <script src="assets/lectnex-editorial.js?v=20261221m" defer></script>
+    <script src="assets/lectnex-editorial.js?v=20261222a" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>
