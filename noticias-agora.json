@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T17:33-03:00",
+  "atualizado_em": "2026-12-22T17:36-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     165804.0
+     165829.0
     ]
    ]
   },
@@ -760,11 +760,15 @@
     ],
     [
      "17:30",
-     5.6544
+     5.6564
     ],
     [
-     "17:33",
-     5.6544
+     "17:35",
+     5.6561
+    ],
+    [
+     "17:36",
+     5.6589
     ]
    ]
   },
@@ -1238,7 +1242,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.04
    },
    {
     "hora": "17:05",
@@ -1252,7 +1256,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.04
    }
   ]
  },
@@ -1849,7 +1853,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T17:33-03:00",
+ "atualizado_em": "2026-12-22T17:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1859,7 +1863,8 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1881,17 +1886,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas dos DIs recuam de olho em dados de inflação",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaUpHVTlmbl8ycEJwNk9ad2VnWGpHdmtVYUMxY0wtOXA0YUlFQlQ1a2g0LUxoSTRiRkF0eWFacXNVb3NzeDBoanp1S2Rpc0s3eGxaTTNmZ1E4WnljM0dYaTVIcUtLS0JwS3QwNlVGbGkzeXA2czdQSFcwR0RPSGgtb2dBR3NTS3V6ckNyTkJXWjRaUdIBlwFBVV95cUxPLW1EazNGbzM3cWRidktDb29RU0hBRzBzWlJCREZhVEJSamZ4cm5qeV9BREpkVTJKcHVablUxeDRLZUs4QlFWMC1vaUJKUXhHWmRrbm51QS1ZWU4yQVEtWU9DRHkwa1U0MlpCSDI2ZW5jaF9GMEcyaHI4SXVzTV9qQzFVTExJLVdVOUxEWUxnMGoxakl2NHQw?oc=5",
-   "publicado": "2026-12-22T17:05-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
