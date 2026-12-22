@@ -818,7 +818,7 @@ body.lx-ed-pagina { background: var(--ed-bg) !important; }
 .lx-ed-abrir:focus-visible { outline: 2px solid #00796C; outline-offset: 2px; }
 .lx-ed-fech-ver { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ed-accent, #00796C); }
 #ms-grafico { scroll-margin-top: 76px; }
-.lx-voltar-agora { position: fixed; top: calc(72px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 45; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #14243A; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; box-shadow: 0 4px 14px rgba(20, 36, 58, .28); cursor: pointer; }
+.lx-voltar-agora { position: fixed; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 45; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #14243A; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; box-shadow: 0 4px 14px rgba(20, 36, 58, .28); cursor: pointer; }
 .lx-voltar-agora[hidden] { display: none; }
 .lx-voltar-agora:focus-visible { outline: 2px solid #00796C; outline-offset: 2px; }
 .dark .lx-voltar-agora { background: #00796C; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }

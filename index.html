@@ -697,7 +697,7 @@
                 box.innerHTML = svg;
                 box.setAttribute('aria-label', `${a.nome}: ${pts.length} barras de 5 minutos de ${pts[0][0]} a ${pts[pts.length - 1][0]}, último ${LX.num(ult, a.dec)}`);
                 const nts = pontosNoticia(a, d, box, X, Y, W, t2m);
-                nota.innerHTML = `Mín. ${LX.num(Math.min(...vals), a.dec)} · máx. ${LX.num(Math.max(...vals), a.dec)}${ant ? ` · fechamento anterior ${LX.num(ant, a.dec)} (linha tracejada)` : ''} · toque ou passe o cursor no gráfico para ver cada horário${nts ? ` · <span class="lx-nt-leg" aria-hidden="true"></span> ${nts} notícia${nts > 1 ? 's' : ''} do Pregão Hoje sobre ${a.acao ? esc(a.id) : a.id === 'IBOV' ? 'a bolsa (WIN)' : 'o dólar (WDO)'}: toque no ponto para ler. O ponto marca a hora da notícia, não prova que ela mexeu no preço` : ''}`;
+                nota.innerHTML = `Mín. ${LX.num(Math.min(...vals), a.dec)} · máx. ${LX.num(Math.max(...vals), a.dec)}${ant ? ` · fechamento anterior ${LX.num(ant, a.dec)} (linha tracejada)` : ''} · toque ou passe o cursor no gráfico para ver cada horário${nts ? ` · <span class="lx-nt-leg" aria-hidden="true"></span> ${nts.n} notícia${nts.n > 1 ? 's' : ''} do Pregão Hoje sobre ${a.acao ? esc(a.id) : a.id === 'IBOV' ? 'a bolsa (WIN)' : 'o dólar (WDO)'}${nts.alto ? ' (laranja: alto impacto)' : ''}: toque no ponto para ler. O ponto marca a hora da notícia, não prova que ela mexeu no preço` : ''}`;
                 const mover = ev => {
                     const r = box.getBoundingClientRect(), x = ev.clientX - r.left; let best = 0, bd = Infinity;
                     pts.forEach((p, i) => { const dx = Math.abs(X(p[0]) - x); if (dx < bd) { bd = dx; best = i; } });
@@ -725,7 +725,7 @@
                 cand.forEach(c => { if (ok.length >= max) return; const x = X(c.h); if (ok.some(o => Math.abs(o.x - x) < 16)) return;
                     let best = pts[0]; pts.forEach(p => { if (Math.abs(t2m(p[0]) - c.m) < Math.abs(t2m(best[0]) - c.m)) best = p; });
                     ok.push(Object.assign(c, { x, y: Y(best[1]) })); });
-                if (!ok.length) return 0;
+                if (!ok.length) return null;
                 ok.sort((p, q) => p.m - q.m);
                 const abrir = (c, btn) => {
                     let pop = box.querySelector('.lx-nt-pop'); if (pop) pop.remove();
@@ -751,7 +751,7 @@
                     box.appendChild(b);
                     if (NT_ABERTA === c.n.url) abrir(c, b);
                 });
-                return ok.length;
+                return { n: ok.length, alto: ok.some(c => c.alto) };
             }
             document.addEventListener('click', ev => { if (!NT_ABERTA || ev.target.closest('.lx-nt-pop, .lx-nt-ponto')) return; const p = document.querySelector('#ms-chart .lx-nt-pop'); p && p.remove(); document.querySelectorAll('#ms-chart .lx-nt-ponto[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false')); NT_ABERTA = null; });
             document.addEventListener('keydown', ev => { if (ev.key !== 'Escape' || !NT_ABERTA) return; const p = document.querySelector('#ms-chart .lx-nt-pop'); p && p.remove(); const b = document.querySelector('#ms-chart .lx-nt-ponto[aria-expanded="true"]'); b && (b.setAttribute('aria-expanded', 'false'), b.focus()); NT_ABERTA = null; });
