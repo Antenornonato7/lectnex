@@ -301,7 +301,7 @@
         const Y = v => 8 + (H - 30) * (1 - v / mx), fmtK = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : Math.round(v);
         const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
         box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Valor aplicado e ganho de capital por mês">
-            ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">R$ ${fmtK(mx * f)}</text>`).join('')}
+            ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">${ctx.bloco && ctx.bloco() === 'US' ? 'US$' : 'R$'} ${fmtK(mx * f)}</text>`).join('')}
             ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = pad + i * bw + bw * .18, w = bw * .64;
                 return `<g><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
                 <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--evo1,var(--gold))"/>
