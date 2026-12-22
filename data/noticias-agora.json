@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T12:38-03:00",
+  "atualizado_em": "2026-12-22T13:08-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     165256.0
+     165242.0
     ],
     [
-     "12:23",
-     165248.0
+     "12:25",
+     165361.0
+    ],
+    [
+     "12:30",
+     165326.0
+    ],
+    [
+     "12:35",
+     165350.0
+    ],
+    [
+     "12:40",
+     165359.0
+    ],
+    [
+     "12:45",
+     165220.0
+    ],
+    [
+     "12:50",
+     165217.0
+    ],
+    [
+     "12:53",
+     165247.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.6547
+     5.6563
     ],
     [
-     "12:38",
-     5.6578
+     "12:40",
+     5.6573
+    ],
+    [
+     "12:45",
+     5.6613
+    ],
+    [
+     "12:50",
+     5.6606
+    ],
+    [
+     "12:55",
+     5.6625
+    ],
+    [
+     "13:00",
+     5.6601
+    ],
+    [
+     "13:05",
+     5.6599
+    ],
+    [
+     "13:08",
+     5.6618
     ]
    ]
   },
@@ -571,8 +619,23 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": 0.06,
+    "dolar30": -0.04
+   },
+   {
+    "hora": "12:59",
+    "titulo": "Ibovespa entra em zona de ‘venda excessiva’, nas contas do Itaú BBA",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWHJOV1lRYlVUd1V1MlJ3QmtjVTh5UXhsMGRwa29NRERIdERvc0pSZC1oMk92VUYzN25CYTMwQmRJZXVQNm9NVkdKOFk5NnBmZEgtejhDMzkyUHZtaEJ4ck4yWllwMm92VWdZd3JpVzdDOVhNSFhFM2JfNi1aMGU5SFVUTjMyTzhkMWJOamZwWUlPajhrVWdDb1JNeGJfc3YyUmc?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "ITUB4"
+    ],
     "ibov30": null,
-    "dolar30": -0.07
+    "dolar30": null
    }
   ]
  },
@@ -948,6 +1011,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa entra em zona de ‘venda excessiva’, nas contas do Itaú BBA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWHJOV1lRYlVUd1V1MlJ3QmtjVTh5UXhsMGRwa29NRERIdERvc0pSZC1oMk92VUYzN25CYTMwQmRJZXVQNm9NVkdKOFk5NnBmZEgtejhDMzkyUHZtaEJ4ck4yWllwMm92VWdZd3JpVzdDOVhNSFhFM2JfNi1aMGU5SFVUTjMyTzhkMWJOamZwWUlPajhrVWdDb1JNeGJfc3YyUmc?oc=5",
+   "publicado": "2026-12-22T12:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
   }
  ],
  "enviadas": [
@@ -977,7 +1053,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T12:38-03:00",
+ "atualizado_em": "2026-12-22T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -987,18 +1063,41 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
    "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "publicado": "2026-12-22T12:37-03:00",
+   "publicado": "2026-12-22T12:59-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa entra em zona de ‘venda excessiva’, nas contas do Itaú BBA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWHJOV1lRYlVUd1V1MlJ3QmtjVTh5UXhsMGRwa29NRERIdERvc0pSZC1oMk92VUYzN25CYTMwQmRJZXVQNm9NVkdKOFk5NnBmZEgtejhDMzkyUHZtaEJ4ck4yWllwMm92VWdZd3JpVzdDOVhNSFhFM2JfNi1aMGU5SFVUTjMyTzhkMWJOamZwWUlPajhrVWdDb1JNeGJfc3YyUmc?oc=5",
+   "publicado": "2026-12-22T12:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "ITUB4"
+   ]
+  },
+  {
+   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "publicado": "2026-12-22T12:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -1011,17 +1110,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T12:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1051,17 +1139,6 @@
    ]
   },
   {
-   "titulo": "Dólar em alta, e juro também: como aproveitar a renda fixa global em 2027",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTRDdWtGYXFQbVJqYXNRcVhwbF9VczRPRjZVYVdBWjRQTE16bXpMNXpCMHMwU01qSWwzSEg2MmxtVzhheHl1eTZkUXRONmZGMEhoWVlkMzQzTGpHLXJQemQ1R2pmYkp4SzJYQjdweGFWajk4T1Rackd5Q0hQRklUczF0SVNfN082anZDYTh2VjlXTE5oRld2VnBTeFFIZmZvbVNpY2YtdnN4MEZjbHp2OFBSNjFzZ9IBuwFBVV95cUxOOXhiMUl1X2ZyZHJJY3lFTENJU2RkVkpfNW5iX2g3amg1LW5xRFotMUNCbjlNakpuZnZnMmdBaTNrYXJFZk9odkZLTXlSTldaWmNpbWo2SUIxRTVrcHNTUDhnRG92MUsxT0JUczRRXzlES1hoWEEtWndzdHl1aFZGTUIwdnhEQm1kcFNUNVVCZGh3TWJST3I3TURMNFRvQzdndkI4bGdIVm5QeHFzazhWMWg3THpUcEJ0NDM4?oc=5",
-   "publicado": "2026-12-22T11:00-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "O vai e vem dos bilhões estrangeiros na Bolsa brasileira e o que pode trazê-los de volta em 2027",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU3VIRGNxZEZNT1hDSWh2andBTGFGVE9rR2JvRjBFa091ay02NGlIYm5Eb3pBN1JqYVVTa01fM0pDQW13N2dVa09uTGVMWTR4ZWRTMVdNbHpYblRnOGhyb0MxZ1IwUXZlT1daQWJSejlfZXhaRklSNU9JeXhVbF9KSDV1LTZHRFhMSXdCbGV0NVFFaGJVX2lPUkVINkdyVUxtRkQzWk1qaUZreDZVNTFiRm5pV2doUjZjYUcwNC0wOHZXWXJBMWxWOXZqcTk3VjMzcHdUX2ltSnIzUnRBUTZEeVNxUVU1YlFESGFN0gHwAUFVX3lxTE1xdjRpRjFZbXlWUFhERGNsaGRJTDRqNE1wTkJYbW54Rm1Db01zSFI2ZnJjTUdaUVh6REdNd29wWlpQREVaVEdXOTk1a282RTdOdU1jVmVOM2RHMU1VVVRqRS01bFBPVkpEeUk5Vlg1Y3F2ay1NMUtCci1QSldheWdUaFdOYzd1X0p5Rlc0UHp6aVF1eXI2aEdTbnVtYUJ5d2kzUmZURmlHNTJHSXlOQXo0RktCVlVsYXpHRXYyZUhQVGJmOHhzQXpJYkhUNUltZzdDb050TWNxT1RlaWFIRFEyTmt0UHdzMXZnQXhlT2pxbA?oc=5",
@@ -1084,19 +1161,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua pressionado por Vale após alta na véspera",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTkxRWW9kOE90QjItaGdrYjM1U3JwNHJ0Wm93VGhKZWI4eDFUMTNzZ25pS0FKVE9UeV9EeGtmZG5hN0pMZEJLRGZxQ2hVYzJ1b1k5RmEwYWVfM1FodEZ0SDEwaHRFTUZRblNqYzhNNWs0WW1wMFFsMzVMR1lOMlJrNEFvb1hBQXcxbTVhU1FnN09aTEpZdFluM3pkTXd2UzdqYXNHQkhxRFl1QWhFZlBNSEFOcDPSAcMBQVVfeXFMTzdUcmdQVVN4M210QVM3T0U0ZGdvcEx2QWttUVo0OGNacWxfRGR3VTRHdmRVYk41OHgxZTdRMHJBQnh4T3A5ay1PNjRZemFKRjF0Y0NGZmlNRW9yTHhfUTlMdVVfVzMxOHJpU19LSFduVW5oU2VfN2pjNjJyT2xna0E5b3c1X3V3Z3NPWHNUSTNUR1hhOHVfMWlfaDZJYU9qeVBwaVRTNGFaY0dPRDFiNkx2T296WEpQN01jbERLN2I5YnZR?oc=5",
-   "publicado": "2026-12-22T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   },
   {
    "titulo": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas'",
