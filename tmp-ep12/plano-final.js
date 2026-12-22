@@ -17,9 +17,9 @@ window.PLANO = [
  {tipo:'cena', nome:'cena5b', dur:9.8, legendas:[
    {t0:0.8,t1:5.8,linhas:[[['Folga é o seu',0]],[['colchão',1]]]},
    {t0:6.0,t1:9.8,linhas:[[['Como limitar',0]],[['a',0],['perda?',1]]]}]},
- {tipo:'cena', nome:'fim2', dur:7, legendas:[
-   {t0:0.3,t1:4.2,linhas:[[['Próximo:',0]],[['stop loss',1]]]},
-   {t0:4.4,t1:7,linhas:[[['Siga a',0]],[['Lectnex',1]]]}]}
+ {tipo:'cena', nome:'fim2', dur:6, legendas:[
+   {t0:0.4,t1:3.7,linhas:[[['Próximo:',0]],[['stop loss',1]]]},
+   {t0:3.8,t1:6,linhas:[[['Siga a',0]],[['Lectnex',1]]]}]}
 ];
 window.PLANO.trilha = 0;
 window.PLANO.vbps = 1.45e6;
