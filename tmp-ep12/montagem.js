@@ -45,7 +45,10 @@ L.montar = async (plano) => {
   const itens = [];
   for (const p of plano) {
     const url = p.tipo === 'cena' ? URL.createObjectURL(L.clips[p.nome]) : await get(p.nome);
-    const v = await vid(url); itens.push({ ...p, v, dur: Math.min(p.dur || v.duration, v.duration) });
+    const v = await vid(url); const it = { ...p, v, dur: Math.min(p.dur || v.duration, v.duration) };
+    // voz do Lex lida por cima de um cartão: só o som de outra cena do Gemini
+    if (p.voz && L.clips[p.voz]) it.va = await vid(URL.createObjectURL(L.clips[p.voz]));
+    itens.push(it);
   }
   const ac = new AudioContext(); await ac.resume();
   const buf = await ac.decodeAudioData(await (await fetch(BASE + 'trilha.m4a')).arrayBuffer());
@@ -53,13 +56,14 @@ L.montar = async (plano) => {
   // trilha baixa por baixo das falas; o som de cada cena (vozes do Gemini) entra cheio
   const src = ac.createBufferSource(); src.buffer = buf; const gT = ac.createGain(); gT.gain.value = plano.trilha ?? 0.22; src.connect(gT).connect(dest);
   for (const it of itens) { const s = ac.createMediaElementSource(it.v); const g = ac.createGain(); g.gain.value = it.vol ?? (it.tipo === 'cena' ? 1 : 0); s.connect(g).connect(dest); }
+  for (const it of itens) if (it.va) { const s = ac.createMediaElementSource(it.va); const g = ac.createGain(); g.gain.value = 1; s.connect(g).connect(dest); }
   const st = c.captureStream(30); st.addTrack(dest.stream.getAudioTracks()[0]);
   const rec = new MediaRecorder(st, { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', videoBitsPerSecond: plano.vbps || 1.6e6, audioBitsPerSecond: 128000 });
   const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
   const fim = new Promise(r => rec.onstop = r);
   rec.start(1000); src.start(); const T0 = performance.now();
   for (const it of itens) {
-    it.v.currentTime = 0; await it.v.play(); const s = performance.now();
+    it.v.currentTime = 0; await it.v.play(); if (it.va) { it.va.currentTime = 0; setTimeout(() => it.va.play(), (it.vozEm || 0.4) * 1000); } const s = performance.now();
     await new Promise(res => {
       const f = () => {
         const t = (performance.now() - s) / 1000;
@@ -73,7 +77,7 @@ L.montar = async (plano) => {
       };
       f();
     });
-    it.v.pause();
+    it.v.pause(); if (it.va) it.va.pause();
   }
   rec.stop(); src.stop(); await fim; c.remove();
   L.final = new Blob(partes, { type: 'video/mp4' });
