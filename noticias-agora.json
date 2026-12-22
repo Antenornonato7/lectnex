@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T11:04-03:00",
+  "atualizado_em": "2026-12-22T11:06-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     165424.0
+     165452.0
     ],
     [
-     "10:49",
-     165483.0
+     "10:50",
+     165458.0
+    ],
+    [
+     "10:51",
+     165326.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.6641
+     5.662
     ],
     [
-     "11:04",
-     5.6629
+     "11:05",
+     5.6619
+    ],
+    [
+     "11:06",
+     5.6635
     ]
    ]
   },
@@ -256,6 +264,20 @@
     "dolar30": 0.04
    },
    {
+    "hora": "09:27",
+    "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+    "fonte": "Folha",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.04
+   },
+   {
     "hora": "09:30",
     "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
     "fonte": "Valor",
@@ -336,7 +358,7 @@
      "VALE3"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
    },
    {
     "hora": "11:00",
@@ -584,6 +606,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
+   "publicado": "2026-12-22T09:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUmpsZVhzYXBLUkt4N1c1U3ZpWll5WmF4eUtWQ2NjbHBCREgzVWRZck54QjYyRHQ4Q3d1aklGV3dJTHl4RlBJUFZITEpwdnZ6ajNBZ1VnM1FVeFV1aXZRSk1MXzhXT1JEcF9NczdQR2lSQmZuRko1QzlQZ1RzZE1MeURSMjRjSHJzSDlLaVgtTUlPS0c1VHlPVEdsSkFWVV91X2VPaFNFaUprTVEzUFBPMVg5ZEJ2S0t6ZU05YdIBywFBVV95cUxPT0RtcGlrajl6d3RaLVBTVHB6MGxoRDJjV0ZvaV9HMi1zcU9hTWQ5N2RoQjU4S2NHYnphTlZ5MmU2d1FyOTUzMmdmd2VLUEVDUnJ2YVRLeTgydGRUenh1dkVhQ3J4dXZkN0VkOUl0bm1Xemg5VExyTTlqQTE0ZEJycHpILThlSXNmT3dlRmlEZzJEQWFZSF85U2x0QTZ3eC00QmNsbjhYUUtac1FMMUhpYUtMYkxwQ2kwdlBsMVNJYm5VOE4tWkxMMjhCRQ?oc=5",
@@ -683,7 +717,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T11:04-03:00",
+ "atualizado_em": "2026-12-22T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -806,9 +840,21 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+   "titulo": "Dólar sobe com expectativa por dados de inflação; Bolsa recua 1% com incertezas fiscais",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml",
+   "publicado": "2026-12-22T09:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
    "publicado": "2026-12-22T09:27-03:00",
    "impacto": "alto",
    "ativos": [
@@ -871,20 +917,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "De Banco do Brasil (BBAS3) a Sabesp (SBSP3): Os cavalos em que esta gestora de ricaços aposta para lucrar no 2º turno",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPZFBMWkVxdkxnWHI5SDVGSlNNekJTSGFjcUhoYm13RTJWZ1UzSG1XODNPa2FidDZBZGNrQ2FId25CTzZWZkNjRC1pa01lVWpENUdUVGFGN1BfT3VUU2xydE9ud0pjdk5MbkRMLUpLb1Bjb0tBM21GOTZWcE5TMUt0alo3TG9nNkFQeHVQa1NpYVR2UkpyRURpT19Bc05LR2h4dFJLa0lzZmNPejF5Q0N4QjZBdlM5UE5tSjZWQXg2N2hYdEJVOWozLTAtNEVKdS00aFB3WFZTV1pkY1hGNWc?oc=5",
-   "publicado": "2026-12-22T08:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "SBSP3"
-   ]
   }
  ]
 }
