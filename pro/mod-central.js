@@ -222,12 +222,13 @@
                     <div class="ct-acoes"><a class="btn btn-gold w100" href="fit/">${fit.emCurso ? 'Continuar treino' : feito ? 'Abrir o Fit' : 'Começar treino'}</a></div></section>`;
             }
             // áreas
-            let pat = null; try { pat = ctx.resumoPat(); } catch (_) { }
+            // Brasil (R$) e EUA (US$) aparecem lado a lado, nunca somados
+            let pat = null, patUS = null; try { pat = ctx.resumoPat('BR'); patUS = ctx.temUS && ctx.temUS() ? ctx.resumoPat('US') : null; } catch (_) { }
             let hojePat = 0, basePat = 0; if (pat) pat.linhas.forEach(l => { const v = ctx.varDia(l.a); if (v != null && l.pr) { hojePat += l.val * v / 100 / (1 + v / 100); basePat += l.val; } });
             const vPat = basePat ? hojePat / (basePat - hojePat) * 100 : null;
             const area = (href, ico, nome, sub, valor, linha2, grafico) => `<a class="ct-area" href="${href}"><div class="ct-area-h"><span class="ct-ico">${ico}</span><div><b>${nome}</b><small>${sub}</small></div>${IC.chev}</div><div class="ct-area-v"><div>${valor}${linha2}</div>${grafico || ''}</div></a>`;
             const areas = `<h3 class="ct-sec">Suas áreas</h3><div class="ct-areas">`
-                + area('#/patrimonio', IC.wealth, 'Patrimônio', 'Carteira · contas · evolução · proventos', `<b class="ct-mid num pv">${pat && pat.mercado ? brl(pat.mercado) : '—'}</b>`, `<span class="num small ${cls(vPat)}">${vPat == null ? 'sem variação do dia' : pct(vPat) + ' hoje'}</span>`, '')
+                + area('#/patrimonio', IC.wealth, 'Patrimônio', 'Carteira · contas · evolução · proventos', `<b class="ct-mid num pv">${pat && pat.mercado ? brl(pat.mercado) : '—'}</b>${patUS && patUS.mercado ? `<b class="ct-mid num pv ct-us">US$ ${num(patUS.mercado, 2)}</b>` : ''}`, `<span class="num small ${cls(vPat)}">${patUS && patUS.mercado ? 'Brasil e EUA separados · ' : ''}${vPat == null ? 'sem variação do dia' : 'Brasil ' + pct(vPat) + ' hoje'}</span>`, '')
                 + area('#/desk', IC.desk, 'Day Trade', 'Cockpit · diário · desempenho · Meus Indicadores', `<b class="ct-mid num pv ${tr ? cls(tr.mm.liq) : ''}">${tr && tr.M.length ? (tr.mm.liq > 0 ? '+' : '') + brl(tr.mm.liq) : '—'}</b>`, `<span class="num small muted">${tr && tr.M.length ? `no mês · ${tr.M.length} operações${tr.disc != null ? ' · disciplina ' + num(tr.disc, 0) + '%' : ''}` : 'sem operações no mês'}</span>`, tr && tr.curvaMes.length > 1 ? `<div class="ct-area-g">${linha(tr.curvaMes, 160, 44, tr.mm.liq < 0 ? cor.neg : cor.pos, 0)}</div>` : '')
                 + area('fit/', IC.fit, 'Fit', 'Treino do dia · rotina · progresso', `<b class="ct-mid num">${fit ? fit.mes + ' treino' + (fit.mes === 1 ? '' : 's') : '—'}</b>`, `<span class="small muted">${fit ? 'neste mês' : 'abra o Fit para começar'}</span>`, '')
                 + `</div>`;

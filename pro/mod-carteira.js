@@ -14,11 +14,13 @@
     const mesK = d => d.slice(0, 7);
     const somaObj = o => Object.values(o).reduce((a, b) => a + b, 0);
 
-    /* proventos em reais por mês e por ativo (ativos em dólar convertidos pelo dólar de hoje) */
+    /* proventos por mês e por ativo, do bloco da tela: Brasil em reais, EUA em dólar (os dois nunca somam).
+       Fora das telas com bloco, ativos em dólar entram convertidos pelo dólar de hoje. */
     function proventos(ctx) {
-        const usd = ctx.usdbrl() || 0, porMes = {}, porAtivo12 = {}, h = ctx.hoje(), lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', ctx.BRT);
+        const B = ctx.bloco ? ctx.bloco() : null, usd = B === 'US' ? 1 : ctx.usdbrl() || 0, porMes = {}, porAtivo12 = {}, h = ctx.hoje(), lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', ctx.BRT);
         ctx.DB.movs.filter(m => PROV.includes(m.tipo) && m.data <= h).forEach(m => {
-            const a = ctx.ativoPor(m.ativo_id), v = Number(m.valor || 0) * (a && a.moeda === 'USD' ? usd : 1); if (!(v > 0)) return;
+            const a = ctx.ativoPor(m.ativo_id); if (B && (a && a.moeda === 'USD' ? 'US' : 'BR') !== B) return;
+            const v = Number(m.valor || 0) * (a && a.moeda === 'USD' ? usd : 1); if (!(v > 0)) return;
             porMes[mesK(m.data)] = (porMes[mesK(m.data)] || 0) + v;
             if (m.data > lim) { const k = a ? a.codigo : '?'; porAtivo12[k] = (porAtivo12[k] || 0) + v; }
         });
@@ -30,7 +32,7 @@
     /* ---------- renda passiva (entra na página Dividendos) ---------- */
     function proventosHTML(ctx) {
         const P = proventos(ctx); if (!Object.keys(P.porMes).length) return '';
-        const { brl, esc, num } = ctx, metaR = Number((ctx.PREFS.metaRenda || 0)), pctMeta = metaR ? Math.min(100, P.media12 / metaR * 100) : 0;
+        const { brl, esc, num } = ctx, metaR = ctx.bloco && ctx.bloco() === 'US' ? 0 : Number((ctx.PREFS.metaRenda || 0)), pctMeta = metaR ? Math.min(100, P.media12 / metaR * 100) : 0;
         const dist = Object.entries(P.porAtivo12).sort((a, b) => b[1] - a[1]), top = dist.slice(0, 8), resto = dist.slice(8).reduce((x, [, v]) => x + v, 0);
         const anos = [...new Set(Object.keys(P.porMes).map(k => k.slice(0, 4)))].sort().reverse().slice(0, 4);
         const linhaAno = y => { const vs = MES.map((_, i) => P.porMes[`${y}-${String(i + 1).padStart(2, '0')}`] || 0), t = vs.reduce((a, b) => a + b, 0), n = vs.filter(v => v > 0).length;
@@ -40,13 +42,13 @@
                 <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><div><div class="muted small">Média mensal</div><div class="num pv gold" style="font-size:22px;font-weight:700">${brl(P.media12)}</div></div>
                 <div><div class="muted small">Total em 12 meses</div><div class="num pv" style="font-size:16px;font-weight:600">${brl(P.tot12)}</div></div></div>
                 ${metaR ? `<div class="rb-bar" style="margin-top:10px;height:10px"><i style="width:${pctMeta.toFixed(1)}%"></i></div><div class="small" style="display:flex;justify-content:space-between;margin-top:4px"><span>${num(pctMeta, 1)}% da meta</span><span class="pv">meta ${brl(metaR)}/mês · faltam ${brl(Math.max(0, metaR - P.media12))}</span></div>`
-                    : `<p class="small muted" style="margin:10px 0 0">Defina uma meta de renda mensal em <a href="#/metas">Metas</a> para acompanhar quanto falta.</p>`}
+                    : ctx.bloco && ctx.bloco() === 'US' ? `<p class="small muted" style="margin:10px 0 0">A meta de renda passiva vale para o bloco Brasil.</p>` : `<p class="small muted" style="margin:10px 0 0">Defina uma meta de renda mensal em <a href="#/metas">Metas</a> para acompanhar quanto falta.</p>`}
             </div>
             <div class="panel"><h2>De onde vem a renda <span class="src">12 MESES</span></h2>
                 ${top.map(([k, v]) => `<div style="display:grid;grid-template-columns:5.5rem 1fr 4rem;gap:8px;align-items:center;margin:6px 0"><span class="mono small"><b>${esc(k)}</b></span><span class="rb-bar"><i style="width:${(v / P.tot12 * 100).toFixed(1)}%"></i></span><span class="r num small">${num(v / P.tot12 * 100, 1)}%</span></div>`).join('')}
                 ${resto ? `<div class="small muted">Outros ${dist.length - 8} ativo(s): ${num(resto / P.tot12 * 100, 1)}%</div>` : ''}
             </div></div>
-            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Proventos por ano e mês <span class="src">R$</span></h2>
+            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Proventos por ano e mês <span class="src">${ctx.bloco && ctx.bloco() === 'US' ? 'US$' : 'R$'}</span></h2>
                 <table class="tb-ano"><thead><tr><th>Ano</th>${MES.map(m => `<th class="r">${m}</th>`).join('')}<th class="r">Média</th><th class="r">Total</th></tr></thead><tbody>${anos.map(linhaAno).join('')}</tbody></table></div>`;
     }
 
@@ -65,8 +67,9 @@
 
     /* ---------- Rentabilidade ---------- */
     async function serie(ctx) {
-        if (ctx.cache.rtSerie && Date.now() - ctx.cache.rtSerie.t < 10 * 6e4) return ctx.cache.rtSerie.v;
-        const v = await ctx.serieCarteira(); ctx.cache.rtSerie = { t: Date.now(), v }; return v;
+        const B = ctx.bloco ? ctx.bloco() : null;
+        if (ctx.cache.rtSerie && ctx.cache.rtSerie.b === B && Date.now() - ctx.cache.rtSerie.t < 10 * 6e4) return ctx.cache.rtSerie.v;
+        const v = await ctx.serieCarteira(); ctx.cache.rtSerie = { b: B, t: Date.now(), v }; return v;
     }
     function acumula(lista, f) { let a = 1; lista.forEach(x => { a *= 1 + (f(x) || 0); }); return a - 1; }
     function graficoLinhas(series, meses) {
@@ -132,7 +135,7 @@
         add('Diversificação', top5 <= 0.6, 'Os 5 maiores ativos somam até 60%', `Somam ${fmt(top5)}`);
         const maiorCl = Object.entries(pClasse).sort((a, b) => b[1] - a[1])[0];
         add('Diversificação', maiorCl[1] <= 0.5, 'Nenhum tipo de investimento com mais de 50%', `${CL[maiorCl[0]] || maiorCl[0]} tem ${fmt(maiorCl[1])}`);
-        add('Diversificação', ext >= 0.1 && ext <= 0.4, 'Entre 10% e 40% no exterior (proteção cambial)', `No exterior: ${fmt(ext)}`);
+        if (!(ctx.bloco && ctx.bloco())) add('Diversificação', ext >= 0.1 && ext <= 0.4, 'Entre 10% e 40% no exterior (proteção cambial)', `No exterior: ${fmt(ext)}`);
         if (rv.length) add('Diversificação', rv.length >= 8, 'Pelo menos 8 ativos de renda variável', `Você tem ${rv.length}`);
         // Renda passiva
         add('Renda passiva', P.tot12 > 0, 'Receber proventos nos últimos 12 meses', P.tot12 > 0 ? `Recebeu ${ctx.brl(P.tot12)}` : 'Nenhum provento lançado nos últimos 12 meses');
@@ -141,7 +144,7 @@
         if (P.tot12 > 0) add('Renda passiva', m6 >= a6, 'Renda dos últimos 6 meses igual ou maior que a dos 6 anteriores', `${ctx.brl(m6)} contra ${ctx.brl(a6)}`);
         const pagadores = ['acao', 'fii', 'acao_us', 'reit'], cand = L.filter(l => pagadores.includes(l.a.classe));
         if (cand.length) { const pag = cand.filter(l => P.porAtivo12[l.a.codigo] > 0).length; add('Renda passiva', pag / cand.length >= 0.5, 'Pelo menos metade das ações e FIIs pagou proventos em 12 meses', `${pag} de ${cand.length} pagaram`); }
-        const metaR = Number(ctx.PREFS.metaRenda || 0); if (metaR) add('Renda passiva', P.media12 >= metaR * 0.5, 'Média mensal de proventos em pelo menos 50% da meta de renda', `${ctx.brl(P.media12)} de ${ctx.brl(metaR)}`);
+        const metaR = ctx.bloco && ctx.bloco() === 'US' ? 0 : Number(ctx.PREFS.metaRenda || 0); if (metaR) add('Renda passiva', P.media12 >= metaR * 0.5, 'Média mensal de proventos em pelo menos 50% da meta de renda', `${ctx.brl(P.media12)} de ${ctx.brl(metaR)}`);
         // Rentabilidade
         if (S && S.sm && S.sm.length >= 3) {
             const sm = S.sm, u = sm.slice(-12), c12 = acumula(u, x => x.r), d12 = acumula(u, x => S.H.cdi[x.mes]), i12 = acumula(u, x => S.H.ipca[x.mes]), tt = acumula(sm, x => x.r), dt = acumula(sm, x => S.H.cdi[x.mes]);
@@ -217,8 +220,9 @@
         id: 'metas',
         async html(ctx) {
             const { esc, brl } = ctx; let S = null; try { S = await serie(ctx); } catch (_) { }
-            const r = ctx.resumoPat(), P = proventos(ctx), M = Array.isArray(ctx.PREFS.metas) ? ctx.PREFS.metas : [];
-            const lista = [...(ctx.PREFS.meta && ctx.PREFS.meta.valor ? [{ id: '_pat', tipo: 'patrimonio', alvo: Number(ctx.PREFS.meta.valor), fixa: true }] : []), ...M, ...(ctx.PREFS.metaRenda ? [{ id: '_renda', tipo: 'renda', alvo: Number(ctx.PREFS.metaRenda), fixa: true }] : [])];
+            const B = (ctx.bloco && ctx.bloco()) || 'BR', mp = B === 'US' ? ctx.PREFS.metaUS : ctx.PREFS.meta;
+            const r = ctx.resumoPat(), P = proventos(ctx), M = (Array.isArray(ctx.PREFS.metas) ? ctx.PREFS.metas : []).filter(m => (m.bloco || 'BR') === B);
+            const lista = [...(mp && mp.valor ? [{ id: '_pat', tipo: 'patrimonio', alvo: Number(mp.valor), fixa: true }] : []), ...M, ...(B === 'BR' && ctx.PREFS.metaRenda ? [{ id: '_renda', tipo: 'renda', alvo: Number(ctx.PREFS.metaRenda), fixa: true }] : [])];
             const ativos = r.linhas.map(l => l.a).sort((a, b) => a.codigo.localeCompare(b.codigo));
             const card = m => { const e = estadoMeta(ctx, m, r, P, S), p = e.alvo ? Math.max(0, Math.min(100, e.atual / e.alvo * 100)) : 0, nome = m.tipo === 'ativo' ? `Investido em ${(ctx.ativoPor(m.ativo_id) || {}).codigo || '?'}` : TIPOS_META[m.tipo];
                 return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><div class="muted small">${esc(nome)}</div><div class="num" style="font-size:20px;font-weight:700">${p.toFixed(1).replace('.', ',')}%</div></div>
@@ -227,14 +231,15 @@
                     <div class="small" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="pv">${brl(e.atual)} <span class="muted">${esc(e.sub)}</span></span><span class="pv">objetivo ${brl(e.alvo)}</span></div>
                     <div class="small" style="margin-top:6px">${e.alvo > e.atual ? `Faltam <b class="pv">${brl(e.alvo - e.atual)}</b>` : '<b class="pos">Meta atingida ✓</b>'}${m.aporte ? ` · aporte de ${brl(m.aporte)}/mês` : ''}</div>
                     <div class="small muted">${esc(conclusao(ctx, m, e, S))}</div></div>`; };
-            return `${cab('Metas', 'Acompanhe quanto falta para cada objetivo e quando ele deve ser alcançado no seu ritmo.')}
+            const moeB = B === 'US' ? 'US$' : 'R$';
+            return `${cab('Metas', `Metas do bloco ${ctx.blocoNome ? ctx.blocoNome[B] : B} (${moeB}). Cada bloco tem as suas; Brasil e EUA não somam.`)}
                 ${lista.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${lista.map(card).join('')}</div>` : (window.LXVazio ? window.LXVazio('metas', 'Qual é o seu próximo objetivo?', 'Reserva de emergência, aposentadoria, uma viagem: crie a primeira meta abaixo e o PRO acompanha quanto falta e o ritmo de aportes.', '', '') : '<div class="empty">Nenhuma meta ainda. Crie a primeira abaixo.</div>')}
                 <div class="panel" style="margin-top:14px"><h2>Nova meta</h2>
                     <div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
-                        <label>Tipo<select id="mt-tipo">${Object.entries(TIPOS_META).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+                        <label>Tipo<select id="mt-tipo">${Object.entries(TIPOS_META).filter(([k]) => B === 'BR' || k !== 'renda').map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
                         <label id="mt-at-l" hidden>Ativo<select id="mt-at">${ativos.map(a => `<option value="${a.id}">${esc(a.codigo)}</option>`).join('')}</select></label>
-                        <label>Objetivo (R$)<input id="mt-alvo" type="number" min="1" step="any" inputmode="decimal" placeholder="ex.: 100000"></label>
-                        <label id="mt-ap-l">Aporte mensal (R$)<input id="mt-ap" type="number" min="0" step="any" inputmode="decimal" placeholder="opcional"></label>
+                        <label>Objetivo (${moeB})<input id="mt-alvo" type="number" min="1" step="any" inputmode="decimal" placeholder="ex.: 100000"></label>
+                        <label id="mt-ap-l">Aporte mensal (${moeB})<input id="mt-ap" type="number" min="0" step="any" inputmode="decimal" placeholder="opcional"></label>
                     </div><p style="margin:10px 0 0"><button type="button" class="btn btn-gold" id="mt-criar">Criar meta</button> <span id="mt-msg" class="small"></span></p>
                     <p class="small muted" style="margin:8px 0 0">A meta de patrimônio com data fica em Patrimônio. A previsão de patrimônio considera o aporte mensal e o CDI médio do último ano; a de um ativo considera só o aporte.</p></div>`;
         },
@@ -244,7 +249,7 @@
             $('mt-criar').onclick = () => {
                 const alvo = Number($('mt-alvo').value); if (!(alvo > 0)) { $('mt-msg').innerHTML = '<span class="neg">Informe o objetivo.</span>'; return; }
                 if (t.value === 'renda') { ctx.PREFS.metaRenda = alvo; }
-                else { const M = (Array.isArray(ctx.PREFS.metas) ? ctx.PREFS.metas : []).slice(0, 19); M.push({ id: Math.random().toString(36).slice(2, 9), tipo: t.value, alvo, aporte: Number($('mt-ap').value) || 0, ativo_id: t.value === 'ativo' ? $('mt-at').value : null }); ctx.PREFS.metas = M; }
+                else { const M = (Array.isArray(ctx.PREFS.metas) ? ctx.PREFS.metas : []).slice(0, 19); M.push({ id: Math.random().toString(36).slice(2, 9), bloco: (ctx.bloco && ctx.bloco()) || 'BR', tipo: t.value, alvo, aporte: Number($('mt-ap').value) || 0, ativo_id: t.value === 'ativo' ? $('mt-at').value : null }); ctx.PREFS.metas = M; }
                 ctx.salvarPrefs(true); ctx.render();
             };
             document.querySelectorAll('[data-mt-del]').forEach(b => b.onclick = e => { e.preventDefault(); const id = b.dataset.mtDel;
@@ -273,7 +278,7 @@
         const I = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
         const porG = GRUPOS.map(g => ({ k: g[0], nome: g[1], cor: g[3], v: g[2].reduce((x, c) => x + (r.porClasse[c] || 0), 0) })).filter(g => g.v > 0).sort((a, b) => b.v - a.v);
         return `<div class="rs-cards">
-            ${card(I('<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'), 'Patrimônio total', `${brl(tot)} <span class="small ${cor(r.custo ? ganho / r.custo : 0)}">${pc(r.custo ? ganho / r.custo : 0)}</span>`, ln('Valor investido', brl(r.custo)))}
+            ${card(I('<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'), ctx.bloco && ctx.bloco() ? `Patrimônio · ${ctx.blocoNome[ctx.bloco()]}` : 'Patrimônio total', `${brl(tot)} <span class="small ${cor(r.custo ? ganho / r.custo : 0)}">${pc(r.custo ? ganho / r.custo : 0)}</span>`, ln('Valor investido', brl(r.custo)))}
             ${card(I('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'), 'Lucro total', `<span class="${cor(lucro)}">${brl(lucro)}</span>`, `<div class="rs-2">${ln('Ganho de capital', brl(ganho + r.realizado))}${ln('Proventos recebidos', brl(r.proventos))}</div>`)}
             ${card(I('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6"/>'), 'Proventos (12 meses)', brl(P.tot12), ln('Média mensal', brl(P.media12)))}
             <div class="rs-card" id="rs-rent"><div class="rs-h">${I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<span>Rentabilidade</span></div><div class="rs-2"><div><div class="muted small">Últimos 12 meses</div><div class="rs-v" id="rs-r12">…</div></div><div><div class="muted small">Desde o início</div><div class="rs-v" id="rs-rt">…</div></div></div><div class="small muted" id="rs-rcdi"></div></div>
@@ -296,7 +301,7 @@
         const Y = v => 8 + (H - 30) * (1 - v / mx), fmtK = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : Math.round(v);
         const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
         box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Valor aplicado e ganho de capital por mês">
-            ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">R$ ${fmtK(mx * f)}</text>`).join('')}
+            ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">${ctx.bloco && ctx.bloco() === 'US' ? 'US$' : 'R$'} ${fmtK(mx * f)}</text>`).join('')}
             ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = pad + i * bw + bw * .18, w = bw * .64;
                 return `<g><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
                 <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--evo1,var(--gold))"/>
@@ -452,6 +457,7 @@
         id: 'consolidacao',
         html(ctx) {
             if (!ctx.DB.movs.length) return cab('Patrimônio') + '<div class="empty">Aparece quando houver movimentações lançadas.</div>';
+            if (ctx.bloco && ctx.bloco() && ctx.cache.csVis === 'ext') ctx.cache.csVis = 'tipo';
             const r = ctx.resumoPat(), tot = r.mercado || 1, vis = ctx.cache.csVis || 'tipo', ide = !!ctx.cache.csIdeal, per = ctx.cache.csPer == null ? 12 : ctx.cache.csPer;
             const alvo = ctx.PREFS.alvo || {}, AA = ctx.PREFS.alvoAtivo || {};
             const porG = GRUPOS.map(g => ({ g, nome: g[1], cor: g[3], ideal: Number(alvo[g[0]]) || 0, L: r.linhas.filter(l => g[2].includes(l.a.classe)) })).map(x => Object.assign(x, { v: x.L.reduce((a, l) => a + l.val, 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
@@ -466,7 +472,7 @@
             return `${cab('Patrimônio', 'Como o dinheiro está distribuído hoje e como cresceu. Ative a posição ideal para ver quanto falta em cada parte.')}
             <div class="panel"><div class="rs-ph"><h2>Evolução do patrimônio</h2><div class="seg">${seg('cs-per', 12, '12 meses', per === 12)}${seg('cs-per', 24, '24 meses', per === 24)}${seg('cs-per', 0, 'Tudo', per === 0)}</div></div><div id="cs-evo"><div class="lx-skel" style="height:200px"></div></div></div>
             <h2 style="margin:20px 0 10px">Consolidação do patrimônio</h2>
-            <div class="panel"><div class="rs-ph" style="flex-wrap:wrap;gap:10px"><div class="seg cs-seg">${seg('cs-vis', 'tipo', 'Tipo de ativos', vis === 'tipo')}${seg('cs-vis', 'ativos', 'Ativos', vis === 'ativos')}${seg('cs-vis', 'ext', 'Exposição ao exterior', vis === 'ext')}${seg('cs-vis', 'setor', 'Ações por setor', vis === 'setor')}${seg('cs-vis', 'segmento', 'FIIs por segmento', vis === 'segmento')}</div>
+            <div class="panel"><div class="rs-ph" style="flex-wrap:wrap;gap:10px"><div class="seg cs-seg">${seg('cs-vis', 'tipo', 'Tipo de ativos', vis === 'tipo')}${seg('cs-vis', 'ativos', 'Ativos', vis === 'ativos')}${ctx.bloco && ctx.bloco() ? '' : seg('cs-vis', 'ext', 'Exposição ao exterior', vis === 'ext')}${seg('cs-vis', 'setor', 'Ações por setor', vis === 'setor')}${seg('cs-vis', 'segmento', 'FIIs por segmento', vis === 'segmento')}</div>
                 ${vis === 'setor' || vis === 'segmento' ? `<label class="cs-tg small">Avisar quando um setor passar de <input id="cs-lim" type="number" min="0" max="100" step="1" inputmode="numeric" value="${ctx.PREFS.limiteSetor || ''}" placeholder="—" style="width:64px;min-height:30px"> % da carteira</label>` : `<label class="cs-tg small"><input type="checkbox" id="cs-ideal" ${ide ? 'checked' : ''}> Exibir posição ideal</label>`}</div>
                 ${(vis === 'setor' || vis === 'segmento') && !ctx.cache.setores ? '<p class="small muted">Carregando o cadastro da CVM…</p>' : ''}
                 ${(vis === 'setor' || vis === 'segmento') && ctx.cache.setores && !itens.length ? `<p class="small muted">Nenhum${vis === 'setor' ? 'a ação' : ' FII'} na carteira.</p>` : ''}
