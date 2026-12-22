@@ -1993,7 +1993,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T19:09-03:00",
+ "atualizado_em": "2026-12-22T19:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2001,11 +2001,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
+  "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa chega a cair 1,67%, mas reduz perdas com notícias sobre a equipe de Trabuco",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5jcWhVdWtvMFkxaHZtQjRxWFJseGtZandUZVZCQ1d0TnRSRnhiSVdpZWNTbzh6UUtMMWM4akZDT21DSGZnbmpEZnhrRGVPNGNNQ1lUWEZJNDJDdnhyVHgzbmVKdlNqby1lRjZZ?oc=5",
+   "publicado": "2026-12-22T18:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa cede à pressão de NY e fecha em queda na véspera de IPCA-15; dólar cai a R$ 5,65",
    "fonte": "Money Times",
@@ -2020,7 +2033,7 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa recua, mas reduz perdas com possível indicação de Samuel Pessôa à Fazenda",
+   "titulo": "Ibovespa encerra longe das mínimas, com possível formação da equipe econômica de Lula",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWmtsWHliWURKV1V2YjNlb1c2c1NWNGktUF9UeHRVclJOazhSVHd5cWgwQnRFX2ZoSnFjbFBZR3RDek1jcHZFNHNRYmxhMHZseTJ0aHdQOWtPbVZRZEtUaWRnaXdoUnVWbjk3dUhfSnFYSDdyb3VJUzAxWlpKUnhRUWdhM05tV0RrRnVLWGFPTFNYVWNHNjV6M1I3UGtkTWgyYnVEenFSdUFXa0k0UUhaTTFKWmJLVmJ4Sjg2ZjlSVnFRTGhRMlE1dlViT1NOLTJBbGNCc3N30gHkAUFVX3lxTFBsb0lVN3d6eV9kOW5KUmF6VlRYVXZQWjM2QVF6RHpRYzBwQklWOVJYUTAxa0pVWDF0NzIzeG9IT0tFeU51VGRqWGk1TmtoWjlUT2kzVlpLOFRreGJiVTlRdnByTlk4V2dXQXJ3VnFET2VISXN0MkdCWE4xbGtqM29nekVDUjdsMGlyLWxyeGUxeFBUS2JJS1ppZmc0QXB0TDM2SldiWTJaQnNWejNzZnd6NUFNTU1UeHZLWi1pb1FwQjdhdjktVV9KOXh3WmQwVjhKT0s4OFpzUjhwUDAxS2twVThQZg?oc=5",
    "publicado": "2026-12-22T18:20-03:00",
@@ -2055,6 +2068,18 @@
    ]
   },
   {
+   "titulo": "Dólar fecha estável, a R$ 5,65, com exterior e inflação nos EUA e no Brasil em foco",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5",
+   "publicado": "2026-12-22T17:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Soja, milho e trigo caem em Chicago enquanto operadores aguardam relatório de inflação dos EUA",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE94LUNlVE9RU01DdUQ2REhaMWZIQ0NxaC1RQXAwVXhWSHN0VzNxbi02T0dqVjR2Uk5HYTBtTzBEVHYwZU1YQ05JRG5Sc1FUMURNeVd0cUJLbVdEODY4UzlodnhsSkVyejhYS3c?oc=5",
@@ -2062,17 +2087,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista ronda estabilidade em dia de baixa liquidez",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcEZ0d0hrTVJpWkZ2bzhyUDNuNGVOX183ZGxkajF4VFhtcWZwN1E0NVh0YXI1bEZQeWZCdzFISXFpbkVveWJnSFU0UlJ1ck9xTzczelQzcE90S2FxbGg4aGNUYU9TQVdyZF9WMmpVYVVSeXZNc0ljMkh5VVdGa2lWQUw4dHNjaGlwcXEwSTNmR0VUYzhOd3psQlFqYWJUdjlGZ3I1MU9ROWNROTJUUGdzY1RsMDNyUdIBxAFBVV95cUxNSzktR3F3QzlHX2ZQNzF2YV9JRlZFZlEzcnZ0Z1lBLWZ1RzVtTTF3NXFvclRNQUk0dTBiaXJFMnAyWTFSMXhnY2l3MXl0cnQ5SkdoWGZXTFZoTnVlSi1PZ0Rua3VWVENQS0E2TWRfSDhDZjVTN1V6eTBHUmctVnYzbWxHTm83R1pzekNQWDFRZVh4VG0yWWVmM29pUVQyamg3bFN2LWxOSjJyRnp1ZWExWmd6UmV3SVh3Wl80b202aUthemU5?oc=5",
-   "publicado": "2026-12-22T17:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
