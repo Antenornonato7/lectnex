@@ -66,7 +66,12 @@
    "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
    "tipo": "conference-board",
    "anterior": "103,3",
-   "consenso": "102,0"
+   "consenso": "102,0",
+   "resultado": "92,2 (queda de 10,2 pontos; novembro revisado para 102,4)",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Confiança bem abaixo do esperado costuma pressionar os juros dos Treasuries e o DXY para baixo, o que tende a aliviar o WDO e a curva de DI; o WIN pode oscilar entre o alívio nos juros e o sinal de consumo mais fraco."
+   }
   },
   {
    "anterior": "3",
@@ -79,7 +84,8 @@
     "wdo": "volatil"
    },
    "nota": "Indicador regional de atividade; peso menor.",
-   "tipo": "fed-richmond"
+   "tipo": "fed-richmond",
+   "resultado": "4"
   },
   {
    "data": "2026-12-22",
@@ -92,7 +98,8 @@
     "di": "volatil"
    },
    "nota": "Com o Treasury de 10 anos acima de 5%, a demanda no leilão mexe nos juros longos.",
-   "tipo": "leilao-treasury"
+   "tipo": "leilao-treasury",
+   "resultado": "US$ 13 bi a 5,440%; demanda de 2,80x (sem cauda)"
   },
   {
    "data": "2026-12-22",
