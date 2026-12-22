@@ -14,8 +14,8 @@ window.PLANO = [
    {t0:4.3,t1:9.8,linhas:[[['A corretora',0]],[['zera',1],['sozinha',0]]]}]},
  {tipo:'card', nome:'animB.mp4'},
  {tipo:'cena', nome:'cena5b', dur:10, legendas:[
-   {t0:0.5,t1:4.8,linhas:[[['Folga é o seu',0]],[['colchão',1]]]},
-   {t0:5.0,t1:7.8,linhas:[[['Como limitar',0]],[['a',0],['perda?',1]]]},
-   {t0:8.0,t1:10,linhas:[[['Próximo:',0]],[['stop loss',1]]]}]}
+   {t0:0.8,t1:5.8,linhas:[[['Folga é o seu',0]],[['colchão',1]]]},
+   {t0:6.0,t1:8.4,linhas:[[['Como limitar',0]],[['a',0],['perda?',1]]]},
+   {t0:8.5,t1:10,linhas:[[['Próximo:',0]],[['stop loss',1]]]}]}
 ];
 window.PLANO.trilha = 0;
