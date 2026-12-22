@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T10:40-03:00",
+  "atualizado_em": "2026-12-22T10:43-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -27,7 +27,11 @@
     ],
     [
      "10:25",
-     165654.0
+     165892.0
+    ],
+    [
+     "10:28",
+     165659.0
     ]
    ]
   },
@@ -116,7 +120,11 @@
     ],
     [
      "10:40",
-     5.667
+     5.6685
+    ],
+    [
+     "10:43",
+     5.6675
     ]
    ]
   },
@@ -281,7 +289,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.16
+    "dolar30": -0.14
    }
   ]
  },
@@ -591,7 +599,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T10:40-03:00",
+ "atualizado_em": "2026-12-22T10:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -606,6 +614,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas'",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/china-diz-que-restricao-dos-eua-sobre-chips-ameaca-cadeia-mundial-e-fala-em-contramedidas.shtml",
+   "publicado": "2026-12-22T10:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa cai 1% com atenção a julgamento no STF e cenário fiscal; dólar sobe R$ 5,66",
    "fonte": "Estadão",
@@ -638,6 +658,18 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Intel conquista importantes contratos na China para chips de IA; Nvidia enfrenta dificuldades",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUmFEZ2JuT0V3TEdqTFpYcU9MTWRZSk9CVDBvT1ZvMHJHMVE4XzJtbTNMWE9OUjg3MGpEbUc2NU14MDJQRGJaZzR3NmdLbGpSbmh1MHpTTnlfODVGRmFrYlVhSXQ4dkZqSWtDTmE2NDBTS01qY2V0dmNhRFZoeFloVFN6X0l6WG5rdjdtZE1NUnhUZU42dm1EY25mckRhWVNzQkZlWHJjbFdnYTVXSGp4OFFNZjRuTUpGQ29OU3FpdVRrRXpxTkFLUTNLakhWaUs5OXVQQUJ5cFNZeHdqVE9j?oc=5",
+   "publicado": "2026-12-22T09:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -756,16 +788,17 @@
    "tickers": []
   },
   {
-   "titulo": "Cemig diz que concessões de duas hidrelétricas foram prorrogadas por 30 anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-diz-que-concessoes-de-duas-hidreletricas-foram-prorrogadas-por-30-anos.shtml",
-   "publicado": "2026-12-22T09:04-03:00",
+   "titulo": "De Banco do Brasil (BBAS3) a Sabesp (SBSP3): Os cavalos em que esta gestora de ricaços aposta para lucrar no 2º turno",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPZFBMWkVxdkxnWHI5SDVGSlNNekJTSGFjcUhoYm13RTJWZ1UzSG1XODNPa2FidDZBZGNrQ2FId25CTzZWZkNjRC1pa01lVWpENUdUVGFGN1BfT3VUU2xydE9ud0pjdk5MbkRMLUpLb1Bjb0tBM21GOTZWcE5TMUt0alo3TG9nNkFQeHVQa1NpYVR2UkpyRURpT19Bc05LR2h4dFJLa0lzZmNPejF5Q0N4QjZBdlM5UE5tSjZWQXg2N2hYdEJVOWozLTAtNEVKdS00aFB3WFZTV1pkY1hGNWc?oc=5",
+   "publicado": "2026-12-22T08:28-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
    "tickers": [
-    "CMIG4"
+    "BBAS3",
+    "SBSP3"
    ]
   }
  ]
