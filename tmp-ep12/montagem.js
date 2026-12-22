@@ -54,7 +54,7 @@ L.montar = async (plano) => {
   const src = ac.createBufferSource(); src.buffer = buf; const gT = ac.createGain(); gT.gain.value = plano.trilha ?? 0.22; src.connect(gT).connect(dest);
   for (const it of itens) { const s = ac.createMediaElementSource(it.v); const g = ac.createGain(); g.gain.value = it.vol ?? (it.tipo === 'cena' ? 1 : 0); s.connect(g).connect(dest); }
   const st = c.captureStream(30); st.addTrack(dest.stream.getAudioTracks()[0]);
-  const rec = new MediaRecorder(st, { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', videoBitsPerSecond: 5e6, audioBitsPerSecond: 160000 });
+  const rec = new MediaRecorder(st, { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', videoBitsPerSecond: plano.vbps || 1.6e6, audioBitsPerSecond: 128000 });
   const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
   const fim = new Promise(r => rec.onstop = r);
   rec.start(1000); src.start(); const T0 = performance.now();
