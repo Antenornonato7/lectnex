@@ -44,6 +44,14 @@
         });
         return out;
     }
+    // registro de acessos da prévia: dono (você), a convidada e uma tentativa negada; o banco real separa isso pelo RLS (0023)
+    function ACESSOS_DEMO(membro) {
+        const UA = { mac: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', ip: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1', an: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' };
+        const a = (min, uid, email, ok, ev, ua) => ({ quando: new Date(Date.now() - min * 6e4).toISOString(), user_id: uid, email, autorizado: ok, evento: ev, navegador: UA[ua] });
+        if (membro) return [a(2, 'demo', 'convidada@exemplo.com', true, 'sessao', 'an'), a(40, 'demo', 'convidada@exemplo.com', true, 'login', 'an'), a(60 * 26, 'demo', 'convidada@exemplo.com', true, 'login', 'mac')];
+        return [a(1, 'demo', 'demonstracao@lectnex', true, 'sessao', 'mac'), a(35, 'demo', 'demonstracao@lectnex', true, 'login', 'mac'), a(40, 'u-conv', 'convidada@exemplo.com', true, 'login', 'an'),
+            a(60 * 5, 'demo', 'demonstracao@lectnex', true, 'login', 'ip'), a(60 * 19, 'u-x', 'desconhecido@gmail.com', false, 'login', 'an'), a(60 * 26, 'u-conv', 'convidada@exemplo.com', true, 'login', 'mac'), a(60 * 30, 'demo', 'demonstracao@lectnex', true, 'logout', 'ip')];
+    }
     const DB = window.__DEMO_DB = {
         pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' } } }],
         pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }],
@@ -78,7 +86,7 @@
             { id: 'm10', carteira_id: 'c1', ativo_id: 'a8', data: '2026-11-27', tipo: 'compra', quantidade: 17.541, preco: 166.25, taxas: 0, valor: null },
             { id: 'm7', carteira_id: 'c1', ativo_id: 'a6', data: '2026-03-20', tipo: 'compra', quantidade: 1, preco: 20000, taxas: 0, valor: null },
             { id: 'm8', carteira_id: 'c1', ativo_id: 'a6', data: '2026-11-18', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null }],
-        pro_trades: trades(), pro_alertas: [], pro_acessos: [{ quando: new Date().toISOString(), email: 'demonstracao@lectnex', autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }],
+        pro_trades: trades(), pro_alertas: [], pro_acessos: ACESSOS_DEMO(),
         pro_trades_historico: [], pro_movimentacoes_historico: [], pro_webhook_tokens: [], pro_webhook_falhas: [],
         pro_lectnex_estados: (() => { const out = [], base = Date.parse(ULT + 'T12:15:00Z'); for (let i = 0; i < 30; i++) { const t = base + i * 9 * 6e4, p0 = 128300 + Math.round(Math.sin(i / 4) * 180 + i * 12), lado = i >= 18 ? 1 : 0;
             out.unshift({ barra_em: new Date(t).toISOString(), recebido_em: new Date(t + 9 * 6e4).toISOString(), dados: { ticker: 'WINZ2026', preco: p0, lado, grau: lado ? 'A++' : '', setup: lado ? 'VARREDURA' : '', entrada: lado ? 128520 : null, stop: lado ? 128370 : null, alvo: lado ? 128820 : null, contratos: lado ? 2 : 0, risco_rs: lado ? 60 : null, sinais_dia: lado ? 1 : 0, stops_dia: 0, dia_r: 0.5, dia_encerrado: false, anc_max: 128600, anc_min: 128250, anc_meio: 128425, proj_cima: 128950, proj_baixo: 127900, max4h: 128700, min4h: 128100, pdh: 128900, pdl: 127950, vies: 'alta', saude_n: 20, saude_r: 4.5, saude_pf: 1.6, saude_acerto: 50, saude_status: 'fase normal', grafico_9m: true } }); } return out; })(),
@@ -87,7 +95,7 @@
     // prévia da 2ª pessoa (?papel=membro): área nova, vazia, só com os acessos dela (no banco real, a migração 0023 garante isso)
     const PAPEL = new URLSearchParams(location.search).get('papel') === 'membro' ? 'membro' : 'dono';
     const EMAIL = PAPEL === 'membro' ? 'convidada@exemplo.com' : 'demonstracao@lectnex';
-    if (PAPEL === 'membro') Object.keys(DB).forEach(k => { DB[k] = k === 'pro_acessos' ? [{ quando: new Date().toISOString(), email: EMAIL, autorizado: true, evento: 'login', navegador: navigator.userAgent.slice(0, 80) }] : []; });
+    if (PAPEL === 'membro') Object.keys(DB).forEach(k => { DB[k] = k === 'pro_acessos' ? ACESSOS_DEMO(true) : []; });
     let uid = 1000;
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };

@@ -93,12 +93,62 @@
         return L.map(x => Object.assign(x, { feito: x.t != null && x.t <= agora, prox: x === prox, falta: x === prox ? x.t - agora : null }));
     }
 
+    /* ---------- Acessos recentes (pedido do dono em 22/12/2026) ----------
+       Lê o registro de acessos do banco (pro_acessos). A regra do banco (RLS) decide o que cada pessoa vê:
+       o dono vê os acessos de todos (dele, da convidada e tentativas negadas); a convidada vê só os dela. */
+    function aparelho(ua) {
+        ua = ua || '';
+        const so = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : '';
+        const nav = /Edg\//.test(ua) ? 'Edge' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+        return [so, nav].filter(Boolean).join(' · ');
+    }
+    function haQuanto(iso) {
+        const m = Math.round((Date.now() - new Date(iso).getTime()) / 6e4);
+        if (m < 2) return 'agora';
+        if (m < 60) return `há ${m} min`;
+        if (m < 60 * 24) return `há ${Math.round(m / 60)} h`;
+        const d = Math.round(m / 1440); return d === 1 ? 'ontem' : `há ${d} dias`;
+    }
+    function quandoTxt(iso) {   // hoje 14:05 · ontem 22:18 · 19/12 08:30 (horário de Brasília)
+        const d = new Date(iso), dia = d.toLocaleDateString('sv-SE', BRT), h = d.toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, BRT));
+        const ontem = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE', BRT);
+        return (dia === hojeBRT() ? 'hoje' : dia === ontem ? 'ontem' : dia.slice(8, 10) + '/' + dia.slice(5, 7)) + ' ' + h;
+    }
+    async function acessosRecentes(ctx) {
+        try {
+            const { data, error } = await ctx.sb.from('pro_acessos').select('user_id,email,autorizado,evento,navegador,quando').order('quando', { ascending: false }).limit(200);
+            if (error) return { erro: true };
+            return { L: data || [] };
+        } catch (_) { return { erro: true }; }
+    }
+    function resumoAcessos(A, eu) {
+        const L = A.L || [], pessoas = new Map();
+        L.filter(r => r.autorizado && r.user_id).forEach(r => { if (!pessoas.has(r.user_id)) pessoas.set(r.user_id, { uid: r.user_id, email: r.email || '', ultimo: r.quando, ua: r.navegador }); });
+        const lista = [...pessoas.values()].sort((a, b) => (a.uid === eu ? -1 : b.uid === eu ? 1 : 0));
+        const entradas = L.filter(r => r.evento === 'login' || !r.autorizado).slice(0, 6);
+        const negadas = L.filter(r => !r.autorizado && Date.now() - new Date(r.quando).getTime() < 7 * 864e5).length;
+        return { lista, entradas, negadas };
+    }
+    function blocoAcessos(ctx, A) {
+        const { esc } = ctx, eu = ctx.usuario ? ctx.usuario() : null;
+        const cab = `<div class="ct-ph"><h2>Acessos recentes</h2><a class="small" href="#/seguranca">Segurança →</a></div>`;
+        if (!A || A.erro) return `<section class="panel ct-ac">${cab}<p class="small muted">Não foi possível ler o registro de acessos agora.</p></section>`;
+        const R = resumoAcessos(A, eu), quem = r => r.user_id && r.user_id === eu ? 'Você' : esc(r.email || 'conta sem e-mail');
+        const pessoas = R.lista.map(p => `<div class="ct-ac-p"><span class="ct-ac-av ${p.uid === eu ? 'eu' : ''}">${p.uid === eu ? 'EU' : esc((p.email || '?')[0].toUpperCase())}</span><div><b>${p.uid === eu ? 'Você' : esc(p.email)}</b><small>último acesso ${haQuanto(p.ultimo)}${aparelho(p.ua) ? ' · ' + esc(aparelho(p.ua)) : ''}</small></div></div>`).join('');
+        const linhas = R.entradas.map(r => `<li class="${r.autorizado ? '' : 'neg'}"><i></i><span class="ct-h num">${quandoTxt(r.quando)}</span><div><b>${quem(r)}</b><small>${r.autorizado ? 'entrou' : 'tentativa negada'}${aparelho(r.navegador) ? ' · ' + esc(aparelho(r.navegador)) : ''}</small></div>${r.autorizado ? '' : '<em class="ct-tag neg">NEGADO</em>'}</li>`).join('');
+        return `<section class="panel ct-ac">${cab}
+            ${pessoas ? `<div class="ct-ac-ps">${pessoas}</div>` : ''}
+            ${R.negadas ? `<p class="small neg">${R.negadas} tentativa${R.negadas > 1 ? 's' : ''} negada${R.negadas > 1 ? 's' : ''} nos últimos 7 dias.</p>` : ''}
+            ${linhas ? `<span class="ct-lbl">Últimas entradas</span><ol class="ct-tl ct-ac-tl">${linhas}</ol>` : '<p class="small muted">Nenhuma entrada registrada ainda.</p>'}
+        </section>`;
+    }
+
     /* ---------- Central ---------- */
     MODS.push({
         id: 'central',
         async html(ctx) {
             const { esc, num, pct, cls, brl } = ctx, cor = COR();
-            const [tr, _n] = await Promise.all([resumoTrade(ctx).catch(() => null), nomesFit()]);
+            const [tr, _n, ac] = await Promise.all([resumoTrade(ctx).catch(() => null), nomesFit(), acessosRecentes(ctx)]);
             const fit = resumoFit(), pg = pregao(), hora = new Date().getHours();
             const nome = ctx.nome ? ctx.nome() : '';
             const saud = (hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + esc(nome) : '');
@@ -148,7 +198,7 @@
                 + area('fit/', IC.fit, 'Fit', 'Treino do dia · rotina · progresso', `<b class="ct-mid num">${fit ? fit.mes + ' treino' + (fit.mes === 1 ? '' : 's') : '—'}</b>`, `<span class="small muted">${fit ? 'neste mês' : 'abra o Fit para começar'}</span>`, '')
                 + `</div>`;
             return `<div class="ct"><div class="ct-top"><div><h1 class="ct-ola">${saud}</h1><p class="muted">Meu Dia · ${esc(dataTxt)}</p></div></div>
-                <div class="ct-g3">${blocoPregao}${blocoAgenda}${blocoFit}</div>${areas}</div>`;
+                <div class="ct-g3">${blocoPregao}${blocoAgenda}${blocoFit}</div>${areas}${blocoAcessos(ctx, ac)}</div>`;
         }
     });
 

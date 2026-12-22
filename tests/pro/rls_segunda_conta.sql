@@ -163,4 +163,14 @@ set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false)
 select pg_temp.espera_erro('select public.lx_papel()', 'anônimo pergunta o papel');
 select pg_temp.espera('select count(*)::text from public.site_notas', '2', 'visitante do site vê só o que está publicado (nota e abertura)');
 reset role;
+
+-- 6. cartão "Acessos recentes" da Central (mesma leitura que a página faz): depois da tentativa do intruso,
+--    o dono vê a tentativa negada; ela continua vendo só as linhas dela (sem a do intruso e sem as do dono)
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1"}', false);
+select pg_temp.espera('select count(*)::text from (select user_id, email, autorizado, evento, navegador, quando from public.pro_acessos where not autorizado) x', '1', 'cartão do dono mostra a tentativa negada');
+select pg_temp.espera('select count(distinct user_id)::text from public.pro_acessos where autorizado', '2', 'cartão do dono mostra as duas pessoas');
+select set_config('request.jwt.claims', '{"sub":"55555555-5555-5555-5555-555555555555","role":"authenticated","aal":"aal2"}', false);
+select pg_temp.espera('select count(*)::text from (select user_id, email, autorizado, evento, navegador, quando from public.pro_acessos where user_id <> auth.uid() or not autorizado) x', '0', 'cartão dela não mostra ninguém além dela');
+select pg_temp.espera('select (count(*) > 0)::text from public.pro_acessos', 'true', 'cartão dela mostra os acessos dela');
+reset role;
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

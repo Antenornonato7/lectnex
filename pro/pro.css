@@ -1452,3 +1452,15 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .gate-card .note, html[data-tema] .gate-card .note { background: #121923 !important; border: 1px solid #1A2230 !important; color: #9AA5B4 !important; border-radius: 8px !important; }
 .gate-card .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; color: #3DD9C6; }
 @media (max-width: 520px) { .gate { padding: 20px 16px; place-items: center; } html .gate-card, html[data-tema] .gate-card { padding: 30px 22px 24px; } .gate-card h1 { font-size: 21px; } }
+
+/* Central · Acessos recentes */
+.ct-ac { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ct-ac-ps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.ct-ac-p { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2, transparent); min-width: 0; }
+.ct-ac-p > div { min-width: 0; } .ct-ac-p b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-ac-p small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.ct-ac-av { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--sans); background: var(--line2); color: var(--text, inherit); }
+.ct-ac-av.eu { background: var(--gold); color: #04121a; }
+.ct-ac-tl li { grid-template-columns: 14px 96px minmax(0, 1fr) auto; } .ct-ac-tl .ct-h { white-space: nowrap; }
+.ct-ac-tl li.neg > i { background: var(--neg); border-color: var(--neg); } .ct-ac-tl li.neg b { color: var(--neg); }
+@media (max-width: 640px) { .ct-ac-tl li { grid-template-columns: 14px 88px minmax(0, 1fr) auto; gap: 8px; } }
