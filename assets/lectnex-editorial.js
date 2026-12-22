@@ -207,6 +207,27 @@
     const infoAtv = id => ATV[id] || { nome: id, txt: d => 'R$ ' + LX.num(d.preco, 2), sessao: 475, acao: true };
     const PAR_KEY = 'lx-agora-par';
     const parSalvo = () => { try { const v = localStorage.getItem(PAR_KEY); return PARES.find(p => p.id === v) || PARES[0]; } catch (e) { return PARES[0]; } };
+    // celular: depois do toque que leva ao gráfico grande, um botão "↑ voltar ao Agora" traz de volta ao bloco da manchete
+    let VOLTAR = null;
+    function voltarAgora(id) {
+        const el = $('ed-fech'); if (!el) return;
+        if (!VOLTAR) {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'lx-voltar-agora'; b.hidden = true;
+            b.innerHTML = '<span aria-hidden="true">↑</span> voltar ao Agora';
+            b.addEventListener('click', () => {
+                const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, alvo = $('ed-fech');
+                b.hidden = true;
+                if (alvo) { alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' }); const it = alvo.querySelector(`[data-abrir="${b.dataset.id}"]`) || alvo.querySelector('[data-abrir]'); it && it.focus({ preventScroll: true }); }
+                LX.track && LX.track('agora_voltar', {});
+            });
+            document.body.appendChild(b);
+            // some quando o bloco "Agora" volta a aparecer na tela (depois de ter saído dela)
+            let saiu = false;
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) saiu = true; else if (saiu && !b.hidden) b.hidden = true; })).observe(el);
+            VOLTAR = { b, zera: () => { saiu = false; } };
+        }
+        VOLTAR.zera(); VOLTAR.b.dataset.id = id; VOLTAR.b.hidden = false;
+    }
     function fechamento(tent) {
         const el = $('ed-fech'); if (!el) return;
         // durante o pregão vira "Agora": o mesmo bloco com a série de hoje, para a manchete não deixar espaço vazio
@@ -236,7 +257,7 @@
             el.dataset.pares = '1';
             el.addEventListener('click', ev => {
                 const a = ev.target.closest('[data-abrir]');
-                if (a) { if (LX.mesaAbrir && LX.mesaAbrir(a.dataset.abrir)) LX.track && LX.track('agora_abrir', { id: a.dataset.abrir }); return; }
+                if (a) { if (LX.mesaAbrir && LX.mesaAbrir(a.dataset.abrir)) { LX.track && LX.track('agora_abrir', { id: a.dataset.abrir }); voltarAgora(a.dataset.abrir); } return; }
                 const b = ev.target.closest('[data-par]'); if (!b) return;
                 try { localStorage.setItem(PAR_KEY, b.dataset.par); } catch (e) { }
                 LX.track && LX.track('agora_par', { id: b.dataset.par });
