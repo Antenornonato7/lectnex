@@ -1067,9 +1067,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     /* 22/12/2026: a rentabilidade do mês pelo método de Dietz (aporte pesado pelos dias do mês) explode quando a carteira é
        pequena e recebe um aporte grande (o bloco EUA chegou a +234%). Onde o histórico diário cobre o mês inteiro, o retorno
-       do mês passa a ser o encadeado dos retornos de cada dia (cada aporte conta no dia em que entrou). Sem histórico, fica o Dietz. */
+       do mês passa a ser o encadeado dos retornos de cada dia (cada aporte conta no dia em que entrou). Sem histórico, fica o Dietz.
+       Vale para blocos só com ativos de bolsa (o EUA hoje); o Brasil, com renda fixa e previdência, segue no Dietz (base grande, estável). */
     async function rentDiaria(sm, B) {
         if (!sm.length) return sm;
+        // só quando todo ativo do bloco tem preço diário (bolsa e caixa): renda fixa e previdência sem histórico diário
+        // ficariam pelo custo nos dias anteriores e o ganho todo cairia no dia de hoje. Aí fica o Dietz mensal.
+        const usados = DB.ativos.filter(a => naBloco(a, B) && DB.movs.some(m => m.ativo_id === a.id));
+        if (!usados.length || usados.some(a => !(COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe) || a.classe === 'caixa'))) return sm;
         let D = null; try { D = await serieDiaria(B); } catch (_) { }
         const sd = D && D.sd; if (!sd || sd.length < 2) return sm;
         const ini0 = sd[0].mes, iniBloco = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');

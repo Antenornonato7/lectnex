@@ -27,6 +27,8 @@ const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
         if (!BR.some(c => t.includes(c))) erro(`${pf.nome}: bloco Brasil sem os ativos em real`);
         if (/US\$/.test(t)) erro(`${pf.nome}: US$ no bloco Brasil ${ctxDe(t, /US\$/)}`);
         if (await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) erro(`${pf.nome}: página passa da largura da tela`);
+        await p.waitForTimeout(2000);
+        { const el = p.locator('#rs-rt'); if (await el.count()) { const v = parseFloat(((await el.first().innerText()) || '').replace(/[^\d,\-+−]/g, '').replace('−', '-').replace(',', '.')); if (isFinite(v) && Math.abs(v) > 30) erro(`${pf.nome}: rentabilidade do bloco Brasil fora do razoável (${v}%)`); else ok(`${pf.nome}: rentabilidade Brasil = ${v}%`); } }
         await foto('patrimonio-brasil');
         // troca para EUA
         await p.locator('#main [data-bloco="US"]').first().click(); await p.waitForTimeout(3000);
