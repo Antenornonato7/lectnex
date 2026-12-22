@@ -1,4 +1,4 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Prévia celular</title>
 <style>body{margin:0;background:#1a1f27;display:flex;gap:24px;padding:16px;font:600 13px sans-serif;color:#9AA5B4}figure{margin:0}iframe{border:0;border-radius:18px;background:#000;display:block}</style></head>
 <body><figure><figcaption>iPhone 390 × 844</figcaption><iframe id="a" width="390" height="844"></iframe></figure><figure><figcaption>Android 412 × 915</figcaption><iframe id="b" width="412" height="915"></iframe></figure>
-<script>const h=location.hash||'#/central';const q=location.search;a.src="index.html"+q+h;b.src="index.html"+q+h;</script></body></html>
+<script>const h=location.hash||'#/central';const q=location.search;a.src="index.html"+q+h;b.src="index.html"+q+h;const r=new URLSearchParams(q).get("rolar");if(r)[a,b].forEach(f=>{const t=setInterval(()=>{try{const e=f.contentDocument.querySelector("."+r);if(e){e.scrollIntoView({block:"start"});clearInterval(t);}}catch(_){}},400);});</script></body></html>
