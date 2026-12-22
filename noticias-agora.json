@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T15:40-03:00",
+  "atualizado_em": "2026-12-22T15:43-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -267,7 +267,11 @@
     ],
     [
      "15:25",
-     165203.0
+     165193.0
+    ],
+    [
+     "15:28",
+     165227.0
     ]
    ]
   },
@@ -596,7 +600,11 @@
     ],
     [
      "15:40",
-     5.6502
+     5.6487
+    ],
+    [
+     "15:43",
+     5.6507
     ]
    ]
   },
@@ -961,6 +969,20 @@
     "tickers": [],
     "ibov30": 0.07,
     "dolar30": 0.09
+   },
+   {
+    "hora": "15:38",
+    "titulo": "Risco fiscal e taxa Selic lideram preocupações dos gestores de FIIs para 2027",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcVg2TWxXbVFBRjNoZlpucko3cmFMcEUzdzZFRUNOZGR5ZVA1M3o4cE5EQ0xVM3lXR0E0TlVKMW9sa3hYZXNhRmJQWThHRlJpTmxCdUN2M2RGOHZHMHVDRUxxSlR5andnOEEwUEpZWW4wUG90YW5NWUltMVFFU1BMUTd0SFNPR0JjRF9FR0NDY0NKREozTGdCLXdFb1ZlUFg0NE9Lam51akVHWi1qQVkzdDdjVmE5WjZ2eGpUVkFPZzl6UWFvZzljY1djT0h2OEZpRXfSAdcBQVVfeXFMUE9YNjViYW5paUpJLTN1RTU0ZDdUSlNxZW1ITGswR3Iwbng3UThKSklEdWZZTTFsTTlnVG1MdXdDVEkxcElNVmwwVkRTYVdoTDg4ZTdrTnBMdnVkQzZoVG5GRHpLWGFocUlEMUdFbzVaOG5VYS1BTDJDVDdMd1BOUC1PNFloWTRMVE0yZko0dkZTN243WnJlbUZ5aEZabWJoY1JQMVFFWExvcHNhenF4UXRCb2lrYzJySXBHWGtDNWFLLVEtd1lFSXRFZHZHQlN5d2FkdGltWm8?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1422,6 +1444,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Risco fiscal e taxa Selic lideram preocupações dos gestores de FIIs para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcVg2TWxXbVFBRjNoZlpucko3cmFMcEUzdzZFRUNOZGR5ZVA1M3o4cE5EQ0xVM3lXR0E0TlVKMW9sa3hYZXNhRmJQWThHRlJpTmxCdUN2M2RGOHZHMHVDRUxxSlR5andnOEEwUEpZWW4wUG90YW5NWUltMVFFU1BMUTd0SFNPR0JjRF9FR0NDY0NKREozTGdCLXdFb1ZlUFg0NE9Lam51akVHWi1qQVkzdDdjVmE5WjZ2eGpUVkFPZzl6UWFvZzljY1djT0h2OEZpRXfSAdcBQVVfeXFMUE9YNjViYW5paUpJLTN1RTU0ZDdUSlNxZW1ITGswR3Iwbng3UThKSklEdWZZTTFsTTlnVG1MdXdDVEkxcElNVmwwVkRTYVdoTDg4ZTdrTnBMdnVkQzZoVG5GRHpLWGFocUlEMUdFbzVaOG5VYS1BTDJDVDdMd1BOUC1PNFloWTRMVE0yZko0dkZTN243WnJlbUZ5aEZabWJoY1JQMVFFWExvcHNhenF4UXRCb2lrYzJySXBHWGtDNWFLLVEtd1lFSXRFZHZHQlN5d2FkdGltWm8?oc=5",
+   "publicado": "2026-12-22T15:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1451,7 +1485,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T15:40-03:00",
+ "atualizado_em": "2026-12-22T15:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1463,6 +1497,29 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publicado": "2026-12-22T15:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Risco fiscal e taxa Selic lideram preocupações dos gestores de FIIs para 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcVg2TWxXbVFBRjNoZlpucko3cmFMcEUzdzZFRUNOZGR5ZVA1M3o4cE5EQ0xVM3lXR0E0TlVKMW9sa3hYZXNhRmJQWThHRlJpTmxCdUN2M2RGOHZHMHVDRUxxSlR5andnOEEwUEpZWW4wUG90YW5NWUltMVFFU1BMUTd0SFNPR0JjRF9FR0NDY0NKREozTGdCLXdFb1ZlUFg0NE9Lam51akVHWi1qQVkzdDdjVmE5WjZ2eGpUVkFPZzl6UWFvZzljY1djT0h2OEZpRXfSAdcBQVVfeXFMUE9YNjViYW5paUpJLTN1RTU0ZDdUSlNxZW1ITGswR3Iwbng3UThKSklEdWZZTTFsTTlnVG1MdXdDVEkxcElNVmwwVkRTYVdoTDg4ZTdrTnBMdnVkQzZoVG5GRHpLWGFocUlEMUdFbzVaOG5VYS1BTDJDVDdMd1BOUC1PNFloWTRMVE0yZko0dkZTN243WnJlbUZ5aEZabWJoY1JQMVFFWExvcHNhenF4UXRCb2lrYzJySXBHWGtDNWFLLVEtd1lFSXRFZHZHQlN5d2FkdGltWm8?oc=5",
+   "publicado": "2026-12-22T15:38-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
    "fonte": "CNBC",
@@ -1499,17 +1556,6 @@
    "tickers": []
   },
   {
-   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "publicado": "2026-12-22T14:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR082VGNUX3g0dXVBSVlERy0zZ0FjMExRN29qVlpGR2V2QnFhbTV1YXVJU0dpNzhrOFhqTlh3LVIzb3ZTeVVQNHBvLTdWZzY3aF9jUFFTbnBHTXlBMG1jUUVGM2pfNnI5bG8tXzdCUzFWaE9PckotQU5YanpSa1JGNXJGcENuTEJhVkV1ZVU4QWw1dklyOGdnTWRQRFFCb2xQYkxGVUlDMzE3QmxXbHhfSWdvTXhmRDA1N0hoR2owVjZzY0VtRWstNlo0Qjh5dmtkaHNCZnZzWTZpWm9FVjRxMS1uZkVzbnRyMzFfV1J3MHJDY1FQcUVVLWhJcw?oc=5",
@@ -1519,19 +1565,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Safra de milho do Brasil pode atingir 147 mi t em 2026/27, estima Itaú BBA",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02UzJscGFTYmpCelAxYVhRdkx4SjI5N2o5SHdMWTVxU3V1cEpDSUh0LTg2dDdPUlpaM19CQVFHd1UwSTVpUWVLRVo4eDhuQkZTdGNsMGpMX3RrdGhhdEN3aUtCNXE?oc=5",
-   "publicado": "2026-12-22T13:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "ITUB4"
-   ]
   }
  ]
 }
