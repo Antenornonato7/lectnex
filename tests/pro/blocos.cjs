@@ -36,6 +36,11 @@ const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
         if (!/US\$/.test(t)) erro(`${pf.nome}: bloco EUA sem US$`); else ok(`${pf.nome}: bloco EUA em dólar`);
         if (/R\$\s?\d/.test(t)) erro(`${pf.nome}: valor em R$ dentro do bloco EUA ${ctxDe(t, /R\$\s?\d/)}`);
         await foto('patrimonio-eua');
+        // rentabilidade do bloco EUA plausível (antes saía +234% com a carteira pequena e um aporte grande)
+        await p.waitForTimeout(2500);
+        for (const sel of ['#rs-r12', '#rs-rt']) { const el = p.locator(sel); if (!(await el.count())) continue;
+            const v = parseFloat(((await el.first().innerText()) || '').replace(/[^\d,\-+−]/g, '').replace('−', '-').replace(',', '.'));
+            if (isFinite(v) && Math.abs(v) > 60) erro(`${pf.nome}: rentabilidade do bloco EUA fora do razoável (${v}%) em ${sel}`); else ok(`${pf.nome}: rentabilidade EUA ${sel} = ${v}%`); }
         // a escolha fica lembrada nas outras telas
         for (const [h, n] of [['#/visao', 'visao-eua'], ['#/ativos', 'posicoes-eua'], ['#/dividendos', 'proventos-eua'], ['#/metas', 'metas-eua'], ['#/rentabilidade', 'rentabilidade-eua']]) {
             await ir(h, 3500); t = await texto();
