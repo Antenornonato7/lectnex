@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T14:09-03:00",
+  "atualizado_em": "2026-12-22T14:38-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     164741.0
+     164735.0
     ],
     [
-     "13:54",
-     164741.0
+     "13:55",
+     164795.0
+    ],
+    [
+     "14:00",
+     164697.0
+    ],
+    [
+     "14:05",
+     164727.0
+    ],
+    [
+     "14:10",
+     164889.0
+    ],
+    [
+     "14:15",
+     164855.0
+    ],
+    [
+     "14:20",
+     164710.0
+    ],
+    [
+     "14:23",
+     164740.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.6701
+     5.6695
     ],
     [
-     "14:09",
-     5.6682
+     "14:10",
+     5.6695
+    ],
+    [
+     "14:15",
+     5.6685
+    ],
+    [
+     "14:20",
+     5.669
+    ],
+    [
+     "14:25",
+     5.67
+    ],
+    [
+     "14:30",
+     5.6719
+    ],
+    [
+     "14:35",
+     5.67
+    ],
+    [
+     "14:38",
+     5.6704
     ]
    ]
   },
@@ -759,7 +807,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.06,
+    "ibov30": -0.07,
     "dolar30": -0.06
    },
    {
@@ -774,7 +822,7 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": null,
+    "ibov30": -0.08,
     "dolar30": 0.0
    },
    {
@@ -789,8 +837,8 @@
     "tickers": [
      "ITUB4"
     ],
-    "ibov30": null,
-    "dolar30": -0.05
+    "ibov30": 0.17,
+    "dolar30": -0.03
    },
    {
     "hora": "14:02",
@@ -803,7 +851,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.09
    }
   ]
  },
@@ -1283,7 +1331,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T14:09-03:00",
+ "atualizado_em": "2026-12-22T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1296,6 +1344,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "publicado": "2026-12-22T14:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
    "fonte": "CNBC",
@@ -1330,19 +1389,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Safra de milho do Brasil pode atingir 147 mi t em 2026/27, estima Itaú BBA",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02UzJscGFTYmpCelAxYVhRdkx4SjI5N2o5SHdMWTVxU3V1cEpDSUh0LTg2dDdPUlpaM19CQVFHd1UwSTVpUWVLRVo4eDhuQkZTdGNsMGpMX3RrdGhhdEN3aUtCNXE?oc=5",
-   "publicado": "2026-12-22T13:43-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "ITUB4"
-   ]
   },
   {
    "titulo": "Ibovespa atinge patamar que antecedeu fortes altas no passado, aponta Itaú BBA",
@@ -1382,17 +1428,6 @@
    ]
   },
   {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T12:58-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar hoje sobe ante real com menor liquidez e dados no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5",
@@ -1402,19 +1437,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
-   "publicado": "2026-12-22T11:10-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "EMBR3"
-   ]
   }
  ]
 }
