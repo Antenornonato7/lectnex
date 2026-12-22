@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T14:38-03:00",
+  "atualizado_em": "2026-12-22T15:08-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -215,11 +215,35 @@
     ],
     [
      "14:20",
-     164710.0
+     164780.0
     ],
     [
-     "14:23",
-     164740.0
+     "14:25",
+     164812.0
+    ],
+    [
+     "14:30",
+     164816.0
+    ],
+    [
+     "14:35",
+     164796.0
+    ],
+    [
+     "14:40",
+     164832.0
+    ],
+    [
+     "14:45",
+     164852.0
+    ],
+    [
+     "14:50",
+     164767.0
+    ],
+    [
+     "14:53",
+     164799.0
     ]
    ]
   },
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
-     5.67
+     5.6713
     ],
     [
-     "14:38",
+     "14:40",
      5.6704
+    ],
+    [
+     "14:45",
+     5.6704
+    ],
+    [
+     "14:50",
+     5.6707
+    ],
+    [
+     "14:55",
+     5.6728
+    ],
+    [
+     "15:00",
+     5.6685
+    ],
+    [
+     "15:05",
+     5.6691
+    ],
+    [
+     "15:08",
+     5.6545
     ]
    ]
   },
@@ -841,6 +889,19 @@
     "dolar30": -0.03
    },
    {
+    "hora": "13:59",
+    "titulo": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR082VGNUX3g0dXVBSVlERy0zZ0FjMExRN29qVlpGR2V2QnFhbTV1YXVJU0dpNzhrOFhqTlh3LVIzb3ZTeVVQNHBvLTdWZzY3aF9jUFFTbnBHTXlBMG1jUUVGM2pfNnI5bG8tXzdCUzFWaE9PckotQU5YanpSa1JGNXJGcENuTEJhVkV1ZVU4QWw1dklyOGdnTWRQRFFCb2xQYkxGVUlDMzE3QmxXbHhfSWdvTXhmRDA1N0hoR2owVjZzY0VtRWstNlo0Qjh5dmtkaHNCZnZzWTZpWm9FVjRxMS1uZkVzbnRyMzFfV1J3MHJDY1FQcUVVLWhJcw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": 0.01,
+    "dolar30": 0.04
+   },
+   {
     "hora": "14:02",
     "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
     "fonte": "CNBC",
@@ -850,7 +911,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.07,
     "dolar30": 0.09
    }
   ]
@@ -1293,6 +1354,17 @@
    ]
   },
   {
+   "titulo": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR082VGNUX3g0dXVBSVlERy0zZ0FjMExRN29qVlpGR2V2QnFhbTV1YXVJU0dpNzhrOFhqTlh3LVIzb3ZTeVVQNHBvLTdWZzY3aF9jUFFTbnBHTXlBMG1jUUVGM2pfNnI5bG8tXzdCUzFWaE9PckotQU5YanpSa1JGNXJGcENuTEJhVkV1ZVU4QWw1dklyOGdnTWRQRFFCb2xQYkxGVUlDMzE3QmxXbHhfSWdvTXhmRDA1N0hoR2owVjZzY0VtRWstNlo0Qjh5dmtkaHNCZnZzWTZpWm9FVjRxMS1uZkVzbnRyMzFfV1J3MHJDY1FQcUVVLWhJcw?oc=5",
+   "publicado": "2026-12-22T13:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
@@ -1331,7 +1403,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T14:38-03:00",
+ "atualizado_em": "2026-12-22T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1340,18 +1412,41 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "titulo": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T14:37-03:00",
+   "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
+   "publicado": "2026-12-22T14:55-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN"
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Why Jim Cramer is warming up to the idea of owning Elon Musk’s SpaceX",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/22/why-jim-cramer-is-warming-up-to-the-idea-of-owning-elon-musks-spacex-.html",
+   "publicado": "2026-12-22T14:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publicado": "2026-12-22T14:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   },
@@ -1367,25 +1462,12 @@
    "tickers": []
   },
   {
-   "titulo": "Jim Cramer says these 5 stocks are buys as China chip curbs rattle the market",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/22/jim-cramer-says-these-5-stocks-are-buys-as-china-chip-curbs-rattle-the-market.html",
-   "publicado": "2026-12-22T13:49-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
-   "publicado": "2026-12-22T13:46-03:00",
+   "titulo": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR082VGNUX3g0dXVBSVlERy0zZ0FjMExRN29qVlpGR2V2QnFhbTV1YXVJU0dpNzhrOFhqTlh3LVIzb3ZTeVVQNHBvLTdWZzY3aF9jUFFTbnBHTXlBMG1jUUVGM2pfNnI5bG8tXzdCUzFWaE9PckotQU5YanpSa1JGNXJGcENuTEJhVkV1ZVU4QWw1dklyOGdnTWRQRFFCb2xQYkxGVUlDMzE3QmxXbHhfSWdvTXhmRDA1N0hoR2owVjZzY0VtRWstNlo0Qjh5dmtkaHNCZnZzWTZpWm9FVjRxMS1uZkVzbnRyMzFfV1J3MHJDY1FQcUVVLWhJcw?oc=5",
+   "publicado": "2026-12-22T13:59-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
@@ -1404,37 +1486,13 @@
    ]
   },
   {
-   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "publicado": "2026-12-22T13:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa entra em zona de ‘venda excessiva’, nas contas do Itaú BBA",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWHJOV1lRYlVUd1V1MlJ3QmtjVTh5UXhsMGRwa29NRERIdERvc0pSZC1oMk92VUYzN25CYTMwQmRJZXVQNm9NVkdKOFk5NnBmZEgtejhDMzkyUHZtaEJ4ck4yWllwMm92VWdZd3JpVzdDOVhNSFhFM2JfNi1aMGU5SFVUTjMyTzhkMWJOamZwWUlPajhrVWdDb1JNeGJfc3YyUmc?oc=5",
-   "publicado": "2026-12-22T12:59-03:00",
+   "titulo": "Ibovespa cai mais de 1%: os fatores que fazem índice ter queda após ânimo da véspera",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaEdnSEJyTk9aQl9VQ2NaUDFzQ1M0V283bjFXd0lCa1BVYXoyclR0dDJnZ21VQjdXN0phY1V1TTZEX0lzZ1E5d19RWnVmNGhmUDJ6bnJVTGNSVjByVURLbzI5YWl1TXV3bDdvdGFjZWcyRVZEdl9IdkRtaFVFNE5xVTRERlB0N29nUndzdlQ0ZjJmS2PSAZgBQVVfeXFMTjZ6a19vNmVSWmRaZElKSE0wMEx3ZFVXd3M5R2cwTV9qbG52V3R6UTYzVG9BODJfUFd4Y3dGOUJjYmpLTGZURkNEWXJBWnBTdHJkMzNXTFplT24tYTlQQjhPbGRTRUlkYXZ4NElnemkwUllzczhHaTEwbDJTdmEtd0ZnWXdOS0tMUklfNFhFT0s5Vm1mU3BQWkQ?oc=5",
+   "publicado": "2026-12-22T13:20-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": [
-    "ITUB4"
-   ]
-  },
-  {
-   "titulo": "Dólar hoje sobe ante real com menor liquidez e dados no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5",
-   "publicado": "2026-12-22T12:53-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
