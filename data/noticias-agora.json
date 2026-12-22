@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T11:09-03:00",
+  "atualizado_em": "2026-12-22T11:39-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     165316.0
+     165307.0
     ],
     [
-     "10:54",
-     165307.0
+     "10:55",
+     165228.0
+    ],
+    [
+     "11:00",
+     165291.0
+    ],
+    [
+     "11:05",
+     165439.0
+    ],
+    [
+     "11:10",
+     165231.0
+    ],
+    [
+     "11:15",
+     165229.0
+    ],
+    [
+     "11:20",
+     165126.0
+    ],
+    [
+     "11:24",
+     165070.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.662
+     5.6595
     ],
     [
-     "11:09",
-     5.6615
+     "11:10",
+     5.659
+    ],
+    [
+     "11:15",
+     5.6586
+    ],
+    [
+     "11:20",
+     5.6639
+    ],
+    [
+     "11:25",
+     5.6705
+    ],
+    [
+     "11:30",
+     5.6629
+    ],
+    [
+     "11:35",
+     5.6593
+    ],
+    [
+     "11:39",
+     5.6593
     ]
    ]
   },
@@ -333,6 +381,19 @@
     "dolar30": -0.12
    },
    {
+    "hora": "10:11",
+    "titulo": "Inflação, IA e dívida: Os maiores desafios para os bancos centrais em 2027",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVnRzUnVLN1NkOVZwTk8wZnlmRWFUbDBUanNuMnB1cjBFMHlnRC1vRWd6UHByYkFfMzJNS1V6Sl9ZWS1zcEg1ejgyX01pd1ZQTG5ZQnZ2WjlpaENNYUpZdnBLV0hjcUpSZDBSYnN4cVhPaGxwcDNuRE9EMmo2WjQ3ZHBCRXhHQQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": 0.25,
+    "dolar30": -0.17
+   },
+   {
     "hora": "10:14",
     "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
     "fonte": "Money Times",
@@ -357,8 +418,8 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
-    "dolar30": -0.08
+    "ibov30": -0.04,
+    "dolar30": -0.12
    },
    {
     "hora": "11:00",
@@ -371,7 +432,37 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.15
+   },
+   {
+    "hora": "11:09",
+    "titulo": "Ibovespa recua em dia de ajustes e pressão de Vale",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaEdnSEJyTk9aQl9VQ2NaUDFzQ1M0V283bjFXd0lCa1BVYXoyclR0dDJnZ21VQjdXN0phY1V1TTZEX0lzZ1E5d19RWnVmNGhmUDJ6bnJVTGNSVjByVURLbzI5YWl1TXV3bDdvdGFjZWcyRVZEdl9IdkRtaFVFNE5xVTRERlB0N29nUndzdlQ0ZjJmS2PSAZgBQVVfeXFMTjZ6a19vNmVSWmRaZElKSE0wMEx3ZFVXd3M5R2cwTV9qbG52V3R6UTYzVG9BODJfUFd4Y3dGOUJjYmpLTGZURkNEWXJBWnBTdHJkMzNXTFplT24tYTlQQjhPbGRTRUlkYXZ4NElnemkwUllzczhHaTEwbDJTdmEtd0ZnWXdOS0tMUklfNFhFT0s5Vm1mU3BQWkQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.0
+   },
+   {
+    "hora": "11:10",
+    "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "EMBR3"
+    ],
+    "ibov30": null,
+    "dolar30": 0.01
    }
   ]
  },
@@ -665,6 +756,17 @@
    "tickers": []
   },
   {
+   "titulo": "Inflação, IA e dívida: Os maiores desafios para os bancos centrais em 2027",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVnRzUnVLN1NkOVZwTk8wZnlmRWFUbDBUanNuMnB1cjBFMHlnRC1vRWd6UHByYkFfMzJNS1V6Sl9ZWS1zcEg1ejgyX01pd1ZQTG5ZQnZ2WjlpaENNYUpZdnBLV0hjcUpSZDBSYnN4cVhPaGxwcDNuRE9EMmo2WjQ3ZHBCRXhHQQ?oc=5",
+   "publicado": "2026-12-22T10:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94VW1QRGx4MjY5VXljR0pyeTdMajFvMDZYVERzZTh1Mk1GNzUzOWl1LTROYVAzUG51U2hxdjdJSFc4ZnQ4bEFvQVJSdlB0UkpOYl8tQ2Y3RHNHanVOaHM3LXZjbldRclVQNmV3STBVcw?oc=5",
@@ -698,6 +800,32 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua em dia de ajustes e pressão de Vale",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaEdnSEJyTk9aQl9VQ2NaUDFzQ1M0V283bjFXd0lCa1BVYXoyclR0dDJnZ21VQjdXN0phY1V1TTZEX0lzZ1E5d19RWnVmNGhmUDJ6bnJVTGNSVjByVURLbzI5YWl1TXV3bDdvdGFjZWcyRVZEdl9IdkRtaFVFNE5xVTRERlB0N29nUndzdlQ0ZjJmS2PSAZgBQVVfeXFMTjZ6a19vNmVSWmRaZElKSE0wMEx3ZFVXd3M5R2cwTV9qbG52V3R6UTYzVG9BODJfUFd4Y3dGOUJjYmpLTGZURkNEWXJBWnBTdHJkMzNXTFplT24tYTlQQjhPbGRTRUlkYXZ4NElnemkwUllzczhHaTEwbDJTdmEtd0ZnWXdOS0tMUklfNFhFT0s5Vm1mU3BQWkQ?oc=5",
+   "publicado": "2026-12-22T11:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+   "publicado": "2026-12-22T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
   }
  ],
  "enviadas": [
@@ -717,7 +845,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T11:09-03:00",
+ "atualizado_em": "2026-12-22T11:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -732,6 +860,43 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "publicado": "2026-12-22T11:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+   "publicado": "2026-12-22T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa recua em dia de ajustes e pressão de Vale",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaEdnSEJyTk9aQl9VQ2NaUDFzQ1M0V283bjFXd0lCa1BVYXoyclR0dDJnZ21VQjdXN0phY1V1TTZEX0lzZ1E5d19RWnVmNGhmUDJ6bnJVTGNSVjByVURLbzI5YWl1TXV3bDdvdGFjZWcyRVZEdl9IdkRtaFVFNE5xVTRERlB0N29nUndzdlQ0ZjJmS2PSAZgBQVVfeXFMTjZ6a19vNmVSWmRaZElKSE0wMEx3ZFVXd3M5R2cwTV9qbG52V3R6UTYzVG9BODJfUFd4Y3dGOUJjYmpLTGZURkNEWXJBWnBTdHJkMzNXTFplT24tYTlQQjhPbGRTRUlkYXZ4NElnemkwUllzczhHaTEwbDJTdmEtd0ZnWXdOS0tMUklfNFhFT0s5Vm1mU3BQWkQ?oc=5",
+   "publicado": "2026-12-22T11:09-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
   {
    "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
    "fonte": "CNBC",
@@ -755,6 +920,17 @@
    "tickers": []
   },
   {
+   "titulo": "O vai e vem dos bilhões estrangeiros na Bolsa brasileira e o que pode trazê-los de volta em 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU3VIRGNxZEZNT1hDSWh2andBTGFGVE9rR2JvRjBFa091ay02NGlIYm5Eb3pBN1JqYVVTa01fM0pDQW13N2dVa09uTGVMWTR4ZWRTMVdNbHpYblRnOGhyb0MxZ1IwUXZlT1daQWJSejlfZXhaRklSNU9JeXhVbF9KSDV1LTZHRFhMSXdCbGV0NVFFaGJVX2lPUkVINkdyVUxtRkQzWk1qaUZreDZVNTFiRm5pV2doUjZjYUcwNC0wOHZXWXJBMWxWOXZqcTk3VjMzcHdUX2ltSnIzUnRBUTZEeVNxUVU1YlFESGFN0gHwAUFVX3lxTE1xdjRpRjFZbXlWUFhERGNsaGRJTDRqNE1wTkJYbW54Rm1Db01zSFI2ZnJjTUdaUVh6REdNd29wWlpQREVaVEdXOTk1a282RTdOdU1jVmVOM2RHMU1VVVRqRS01bFBPVkpEeUk5Vlg1Y3F2ay1NMUtCci1QSldheWdUaFdOYzd1X0p5Rlc0UHp6aVF1eXI2aEdTbnVtYUJ5d2kzUmZURmlHNTJHSXlOQXo0RktCVlVsYXpHRXYyZUhQVGJmOHhzQXpJYkhUNUltZzdDb050TWNxT1RlaWFIRFEyTmt0UHdzMXZnQXhlT2pxbA?oc=5",
+   "publicado": "2026-12-22T10:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai 1% com julgamento no STF e cenário fiscal; dólar sobe R$ 5,66",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNS3RBQVdjamN5UHE0RGhORTJxU0JvY2Vsa3E4VVliX19MYllmbXF5dERjWFIxV1llSkVPdWlTb0hjOEt5Nm1UZW9lQnRGQkhXc3pYU01TTGctX3Vkc243NmJRd0gxendFSS1kOFZfWXg5ZlIxeEhKcGxPVFlSNE9nSmRtQkExNjBEcEt2N2RYQmM5MFBVVi1nbFZZU1pzVVU4REpqYzNSVXBnVUhzSHB2TWtzWG1XMDV3V0xucDZJLW9MSGE2Tk9SV3dfOElwaXhaZl9xSGZscFM0QmNlVTlsZmU1TkdqQdIB6wFBVV95cUxOMEdfV2c1enUwNTB3d2hreGhwUDhfb2w1VF9fY3A1RWY4YWVOTUVNSTV5eWFCakVqeVB4aURtRzhCNUhBRGhXdnV3dU8tTEtyQnZuOE1YcG42N1FBTWpUdTY0N0lHYTBVRFdxbG5Wb1Jfb0RSY2dBUnFCYXV1MnVzRGRjOHpaRUpnbC00NGhyVHpITzF0LVRLMTVKQnJtOGp3bkJuLTdsSG9NbHNUenlZdE5zR0ZWRW9PYnNFbFFWMVF3TDVxWjdXWmlhWWpoOU02b3BSWWlxZTlkWVE4NnFGa0JYZU93VXNqYmNJ?oc=5",
@@ -766,19 +942,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua pressionado por Vale após alta na véspera",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTkxRWW9kOE90QjItaGdrYjM1U3JwNHJ0Wm93VGhKZWI4eDFUMTNzZ25pS0FKVE9UeV9EeGtmZG5hN0pMZEJLRGZxQ2hVYzJ1b1k5RmEwYWVfM1FodEZ0SDEwaHRFTUZRblNqYzhNNWs0WW1wMFFsMzVMR1lOMlJrNEFvb1hBQXcxbTVhU1FnN09aTEpZdFluM3pkTXd2UzdqYXNHQkhxRFl1QWhFZlBNSEFOcDPSAcMBQVVfeXFMTzdUcmdQVVN4M210QVM3T0U0ZGdvcEx2QWttUVo0OGNacWxfRGR3VTRHdmRVYk41OHgxZTdRMHJBQnh4T3A5ay1PNjRZemFKRjF0Y0NGZmlNRW9yTHhfUTlMdVVfVzMxOHJpU19LSFduVW5oU2VfN2pjNjJyT2xna0E5b3c1X3V3Z3NPWHNUSTNUR1hhOHVfMWlfaDZJYU9qeVBwaVRTNGFaY0dPRDFiNkx2T296WEpQN01jbERLN2I5YnZR?oc=5",
-   "publicado": "2026-12-22T10:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   },
   {
    "titulo": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas'",
@@ -804,6 +967,17 @@
    "tickers": []
   },
   {
+   "titulo": "Inflação, IA e dívida: Os maiores desafios para os bancos centrais em 2027",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVnRzUnVLN1NkOVZwTk8wZnlmRWFUbDBUanNuMnB1cjBFMHlnRC1vRWd6UHByYkFfMzJNS1V6Sl9ZWS1zcEg1ejgyX01pd1ZQTG5ZQnZ2WjlpaENNYUpZdnBLV0hjcUpSZDBSYnN4cVhPaGxwcDNuRE9EMmo2WjQ3ZHBCRXhHQQ?oc=5",
+   "publicado": "2026-12-22T10:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa entra em território de sobrevenda: histórico aponta alta de até 13%, diz BBA",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaFJYSnk2eXRvZkRsbVV6Y3J0OE12ZU0wUWxIbDV2Nmp3VlVldkRFWTVDVy1DLXdqWWFGVTRZYTQ3czJ4T2Jsd19STjg3a3JNNVdJdWd6aVVlNmFSTmdxTXl2cDVZRU9kaGFIbFVvZ3psRTh4bWcwazZzcnl3U29QQUxKRGoxN1AxclFOdklWR0ZVeHFQaGJtMEUxVEtpVjBKeW9MWmJSSGZ4TWtPM0lYd3A2WXh5VDNBZGRkYmdB0gHDAUFVX3lxTFBWRjg5SzBoeEladHJ0THRlR0l5TU1iMktFM3hZOEY3elNQVkdVaGRNVDAxVzJObm4zNlFrQTNnTjFXN2ZrNmhzbi1IZEF5NEszMTUxM3lSb1Vzb0ViRjhtaVEtM1RMc3AzSDh5Yk52QzZHdVc1M3lFcjNPcDlaenMyUlVIM1V1NzgyaURXa2M5cnlRTklvU1U3cGhrYjBkcDBIYnhhd3VVUl9MUXM4dHNUbG1aRHcyUW1YOEt4V3hIdkpwOA?oc=5",
@@ -811,6 +985,18 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Intel conquista importantes contratos na China para chips de IA; Nvidia enfrenta dificuldades",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUmFEZ2JuT0V3TEdqTFpYcU9MTWRZSk9CVDBvT1ZvMHJHMVE4XzJtbTNMWE9OUjg3MGpEbUc2NU14MDJQRGJaZzR3NmdLbGpSbmh1MHpTTnlfODVGRmFrYlVhSXQ4dkZqSWtDTmE2NDBTS01qY2V0dmNhRFZoeFloVFN6X0l6WG5rdjdtZE1NUnhUZU42dm1EY25mckRhWVNzQkZlWHJjbFdnYTVXSGp4OFFNZjRuTUpGQ29OU3FpdVRrRXpxTkFLUTNLakhWaUs5OXVQQUJ5cFNZeHdqVE9j?oc=5",
+   "publicado": "2026-12-22T09:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -829,17 +1015,6 @@
    ]
   },
   {
-   "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUmpsZVhzYXBLUkt4N1c1U3ZpWll5WmF4eUtWQ2NjbHBCREgzVWRZck54QjYyRHQ4Q3d1aklGV3dJTHl4RlBJUFZITEpwdnZ6ajNBZ1VnM1FVeFV1aXZRSk1MXzhXT1JEcF9NczdQR2lSQmZuRko1QzlQZ1RzZE1MeURSMjRjSHJzSDlLaVgtTUlPS0c1VHlPVEdsSkFWVV91X2VPaFNFaUprTVEzUFBPMVg5ZEJ2S0t6ZU05YdIBywFBVV95cUxPT0RtcGlrajl6d3RaLVBTVHB6MGxoRDJjV0ZvaV9HMi1zcU9hTWQ5N2RoQjU4S2NHYnphTlZ5MmU2d1FyOTUzMmdmd2VLUEVDUnJ2YVRLeTgydGRUenh1dkVhQ3J4dXZkN0VkOUl0bm1Xemg5VExyTTlqQTE0ZEJycHpILThlSXNmT3dlRmlEZzJEQWFZSF85U2x0QTZ3eC00QmNsbjhYUUtac1FMMUhpYUtMYkxwQ2kwdlBsMVNJYm5VOE4tWkxMMjhCRQ?oc=5",
-   "publicado": "2026-12-22T09:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar sobe com expectativa por dados de inflação; Bolsa recua 1% com incertezas fiscais",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml",
@@ -848,51 +1023,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
-   "fonte": "Folha",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
-   "publicado": "2026-12-22T09:27-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T09:26-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje sobe ante real com menor liquidez e dados no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5",
-   "publicado": "2026-12-22T09:25-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe enquanto nova lei americana sobre exportação de chips pressiona mercados",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYlljR054ZGhJazhuM2syWjVYM3dfanpUUWw0S2hEZng1c2tDVkQ3Z3VkYXFmcVFNcjZXZWY2cU5WeDhHbjFuNnZJb0xXWTh3RnQ0MEdaQTNQdkRMcXZNVllhTjFoMkMzNFl6OGM0emFzZmdYVkJnWVNReS1mMi1YUHhEZ3ljSkMtM25KLVJyVEhSb3FCVGkyOWtObXZWYlpidldHWE1n?oc=5",
-   "publicado": "2026-12-22T09:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
@@ -908,15 +1038,17 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa Futuro cai com pressão sobre ações de tecnologia e temor sobre IA",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMC1iSHBYemxwNW5PeV91ZVV5YXlRVjU2TjJxSVZVdGZjdnVUcEtDa2Q0UV9BRkVJY3hqTWcyXzZ4c2FOak9pTkdUR3daRUF1U1QtMmRPeV9oZkJiNUszeERZc3Nzb3VvUFRwQjFDWXA0YVRJMUw5LUpTZnRST2xfRjczY19LTlNHQkNDQlZ1OVlOZXNzOEl4S25rQ2d3OHRyX19jeXdZTFUtanI3NlBCUTB1Yw?oc=5",
-   "publicado": "2026-12-22T09:18-03:00",
+   "titulo": "Cemig diz que concessões de duas hidrelétricas foram prorrogadas por 30 anos",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-diz-que-concessoes-de-duas-hidreletricas-foram-prorrogadas-por-30-anos.shtml",
+   "publicado": "2026-12-22T09:04-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
-   "tickers": []
+   "tickers": [
+    "CMIG4"
+   ]
   }
  ]
 }
