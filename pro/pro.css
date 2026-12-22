@@ -1461,6 +1461,6 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .ct-ac-p small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 .ct-ac-av { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--sans); background: var(--line2); color: var(--text, inherit); }
 .ct-ac-av.eu { background: var(--gold); color: #04121a; }
-.ct-ac-tl li { grid-template-columns: 14px 92px minmax(0, 1fr) auto; }
+.ct-ac-tl li { grid-template-columns: 14px 96px minmax(0, 1fr) auto; } .ct-ac-tl .ct-h { white-space: nowrap; }
 .ct-ac-tl li.neg > i { background: var(--neg); border-color: var(--neg); } .ct-ac-tl li.neg b { color: var(--neg); }
-@media (max-width: 640px) { .ct-ac-tl li { grid-template-columns: 14px 78px minmax(0, 1fr) auto; } }
+@media (max-width: 640px) { .ct-ac-tl li { grid-template-columns: 14px 88px minmax(0, 1fr) auto; gap: 8px; } }

@@ -109,7 +109,11 @@
         if (m < 60 * 24) return `há ${Math.round(m / 60)} h`;
         const d = Math.round(m / 1440); return d === 1 ? 'ontem' : `há ${d} dias`;
     }
-    const quandoTxt = iso => new Date(iso).toLocaleString('pt-BR', Object.assign({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }, BRT));
+    function quandoTxt(iso) {   // hoje 14:05 · ontem 22:18 · 19/12 08:30 (horário de Brasília)
+        const d = new Date(iso), dia = d.toLocaleDateString('sv-SE', BRT), h = d.toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, BRT));
+        const ontem = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE', BRT);
+        return (dia === hojeBRT() ? 'hoje' : dia === ontem ? 'ontem' : dia.slice(8, 10) + '/' + dia.slice(5, 7)) + ' ' + h;
+    }
     async function acessosRecentes(ctx) {
         try {
             const { data, error } = await ctx.sb.from('pro_acessos').select('user_id,email,autorizado,evento,navegador,quando').order('quando', { ascending: false }).limit(200);
