@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T12:03-03:00",
+  "atualizado_em": "2026-12-22T12:06-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -91,11 +91,15 @@
     ],
     [
      "11:45",
-     165547.0
+     165575.0
     ],
     [
-     "11:48",
-     165496.0
+     "11:50",
+     165568.0
+    ],
+    [
+     "11:51",
+     165541.0
     ]
    ]
   },
@@ -248,11 +252,15 @@
     ],
     [
      "12:00",
-     5.6555
+     5.6566
     ],
     [
-     "12:03",
-     5.6537
+     "12:05",
+     5.6562
+    ],
+    [
+     "12:06",
+     5.6598
     ]
    ]
   },
@@ -890,7 +898,7 @@
    "em": "2026-12-22T14:50:47+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T12:03-03:00",
+ "atualizado_em": "2026-12-22T12:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -908,7 +916,7 @@
    "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T12:01-03:00",
+   "publicado": "2026-12-22T12:04-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1034,16 +1042,19 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar sobe com expectativa por dados de inflação; Bolsa recua 1% com incertezas fiscais",
+   "titulo": "Dólar recua com expectativa por dados de inflação; Bolsa cai 1% com pressão da Vale",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml",
    "publicado": "2026-12-22T09:27-03:00",
    "impacto": "alto",
    "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
-   "tickers": []
+   "tickers": [
+    "VALE3"
+   ]
   },
   {
    "titulo": "Trump impõe tarifa de 100% sobre importações de carvão antracito pelos EUA",
@@ -1055,19 +1066,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cemig diz que concessões de duas hidrelétricas foram prorrogadas por 30 anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-diz-que-concessoes-de-duas-hidreletricas-foram-prorrogadas-por-30-anos.shtml",
-   "publicado": "2026-12-22T09:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CMIG4"
-   ]
   }
  ]
 }
