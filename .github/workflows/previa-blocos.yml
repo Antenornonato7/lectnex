@@ -20,7 +20,7 @@ jobs:
       - name: Instalar navegadores
         run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npm install --no-save --no-audit --no-fund playwright@latest
           npx playwright install --with-deps chromium webkit
       - name: Testes de sempre do PRO
         run: |
