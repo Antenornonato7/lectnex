@@ -37,7 +37,22 @@
     "wdo": "volatil"
    },
    "nota": "Leitura final; efeito no Brasil costuma ser indireto, via libra e DXY.",
-   "tipo": "pib-uk"
+   "tipo": "pib-uk",
+   "anterior": "0,7% t/t (2ª leitura)",
+   "resultado": "0,6% t/t; 1,8% a/a"
+  },
+  {
+   "resultado": "84,0 (alta de 0,5 ponto)",
+   "data": "2026-12-22",
+   "hora": "08h",
+   "pais": "BR",
+   "evento": "Confiança do consumidor FGV (dez)",
+   "importancia": 1,
+   "impacto": {
+    "win": "neutro"
+   },
+   "nota": "Humor do consumidor brasileiro; efeito pequeno no mercado.",
+   "tipo": "confianca-consumidor-fgv"
   },
   {
    "data": "2026-12-22",
@@ -50,7 +65,46 @@
    },
    "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
    "tipo": "conference-board",
-   "anterior": "103,3"
+   "anterior": "103,3",
+   "consenso": "102,0"
+  },
+  {
+   "anterior": "3",
+   "data": "2026-12-22",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "Índice industrial do Fed de Richmond (dez)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Indicador regional de atividade; peso menor.",
+   "tipo": "fed-richmond"
+  },
+  {
+   "data": "2026-12-22",
+   "hora": "15h",
+   "pais": "US",
+   "evento": "Leilão de Treasuries de 20 anos",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Com o Treasury de 10 anos acima de 5%, a demanda no leilão mexe nos juros longos.",
+   "tipo": "leilao-treasury"
+  },
+  {
+   "data": "2026-12-22",
+   "hora": "20h50",
+   "pais": "JP",
+   "evento": "Japão — ata do Banco do Japão",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Registro da última reunião do BoJ; efeito indireto via iene e DXY.",
+   "tipo": "ata-boj"
   },
   {
    "data": "2026-12-23",
