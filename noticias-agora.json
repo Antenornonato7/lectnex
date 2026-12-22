@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T15:13-03:00",
+  "atualizado_em": "2026-12-22T15:16-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -243,11 +243,15 @@
     ],
     [
      "14:55",
-     164768.0
+     164788.0
     ],
     [
-     "14:58",
-     164767.0
+     "15:00",
+     164830.0
+    ],
+    [
+     "15:01",
+     164837.0
     ]
    ]
   },
@@ -552,11 +556,15 @@
     ],
     [
      "15:10",
-     5.6482
+     5.646
     ],
     [
-     "15:13",
-     5.649
+     "15:15",
+     5.6417
+    ],
+    [
+     "15:16",
+     5.6402
     ]
    ]
   },
@@ -1411,7 +1419,7 @@
    "em": "2026-12-22T15:16:19+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T15:13-03:00",
+ "atualizado_em": "2026-12-22T15:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1423,6 +1431,17 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
+   "publicado": "2026-12-22T15:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
    "fonte": "CNBC",
@@ -1452,17 +1471,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
    "publicado": "2026-12-22T14:44-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
-   "publicado": "2026-12-22T14:02-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
