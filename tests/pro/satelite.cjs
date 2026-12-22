@@ -29,7 +29,7 @@ const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push
         console.log(`info ${pf.nome}: número no sino = ${sino}`);
         // mudar a regra para 50% tira o aviso da carteira
         await p.fill('#sat-max', '50'); await p.click('#sat-form button[type=submit]'); await p.waitForTimeout(2500);
-        const t2 = await p.locator('#main').innerText();
+        const t2 = await p.locator('#main .panel').first().innerText();   // só a lista "Agora" (o histórico guarda o aviso antigo)
         if (/Satélite demo é \d+% do bloco EUA/.test(t2)) erro(`${pf.nome}: aviso continua com limite de 50%`); else ok(`${pf.nome}: limite salvo, aviso some acima do novo limite`);
         await br.close();
     }
