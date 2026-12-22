@@ -1,7 +1,20 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T10:16-03:00",
+  "atualizado_em": "2026-12-22T10:18-03:00",
+  "ibov": {
+   "anterior": 167388.4,
+   "pontos": [
+    [
+     "10:00",
+     167304.0
+    ],
+    [
+     "10:03",
+     167318.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6568,
    "pontos": [
@@ -67,11 +80,11 @@
     ],
     [
      "10:15",
-     5.6742
+     5.6721
     ],
     [
-     "10:16",
-     5.6742
+     "10:18",
+     5.6719
     ]
    ]
   },
@@ -88,6 +101,7 @@
     "tickers": [
      "CMIG4"
     ],
+    "ibov30": null,
     "dolar30": 0.12
    },
    {
@@ -100,6 +114,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.17
    },
    {
@@ -112,6 +127,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.04
    },
    {
@@ -124,6 +140,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.04
    },
    {
@@ -136,6 +153,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.0
    },
    {
@@ -149,6 +167,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.04
    },
    {
@@ -161,6 +180,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.01
    },
    {
@@ -176,6 +196,7 @@
     "tickers": [
      "BPAC11"
     ],
+    "ibov30": null,
     "dolar30": 0.16
    },
    {
@@ -188,6 +209,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.06
    },
    {
@@ -200,6 +222,20 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:14",
+    "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94VW1QRGx4MjY5VXljR0pyeTdMajFvMDZYVERzZTh1Mk1GNzUzOWl1LTROYVAzUG51U2hxdjdJSFc4ZnQ4bEFvQVJSdlB0UkpOYl8tQ2Y3RHNHanVOaHM3LXZjbldRclVQNmV3STBVcw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -469,6 +505,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94VW1QRGx4MjY5VXljR0pyeTdMajFvMDZYVERzZTh1Mk1GNzUzOWl1LTROYVAzUG51U2hxdjdJSFc4ZnQ4bEFvQVJSdlB0UkpOYl8tQ2Y3RHNHanVOaHM3LXZjbldRclVQNmV3STBVcw?oc=5",
+   "publicado": "2026-12-22T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -493,7 +540,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T10:16-03:00",
+ "atualizado_em": "2026-12-22T10:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -504,9 +551,32 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94VW1QRGx4MjY5VXljR0pyeTdMajFvMDZYVERzZTh1Mk1GNzUzOWl1LTROYVAzUG51U2hxdjdJSFc4ZnQ4bEFvQVJSdlB0UkpOYl8tQ2Y3RHNHanVOaHM3LXZjbldRclVQNmV3STBVcw?oc=5",
+   "publicado": "2026-12-22T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa entra em território de sobrevenda: histórico aponta alta de até 13%, diz BBA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaFJYSnk2eXRvZkRsbVV6Y3J0OE12ZU0wUWxIbDV2Nmp3VlVldkRFWTVDVy1DLXdqWWFGVTRZYTQ3czJ4T2Jsd19STjg3a3JNNVdJdWd6aVVlNmFSTmdxTXl2cDVZRU9kaGFIbFVvZ3psRTh4bWcwazZzcnl3U29QQUxKRGoxN1AxclFOdklWR0ZVeHFQaGJtMEUxVEtpVjBKeW9MWmJSSGZ4TWtPM0lYd3A2WXh5VDNBZGRkYmdB0gHDAUFVX3lxTFBWRjg5SzBoeEladHJ0THRlR0l5TU1iMktFM3hZOEY3elNQVkdVaGRNVDAxVzJObm4zNlFrQTNnTjFXN2ZrNmhzbi1IZEF5NEszMTUxM3lSb1Vzb0ViRjhtaVEtM1RMc3AzSDh5Yk52QzZHdVc1M3lFcjNPcDlaenMyUlVIM1V1NzgyaURXa2M5cnlRTklvU1U3cGhrYjBkcDBIYnhhd3VVUl9MUXM4dHNUbG1aRHcyUW1YOEt4V3hIdkpwOA?oc=5",
+   "publicado": "2026-12-22T09:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Intel conquista importantes contratos na China para chips de IA; Nvidia enfrenta dificuldades",
    "fonte": "CNN Brasil",
@@ -527,6 +597,31 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Onde investir em 2027: BTG Pactual vê Selic travada em 13,75% e lista ações, títulos e criptos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaTExd01XOHFFUTEzMV9RbmlKYzZ2UzRTbndMVW9XQkI1cm1USzZvMkpyY2ZGdXpuWG5zYTliaEk5bVpNRGZTbmdlT1BNVlVFTnlNWWdSRWg2REtnWWNyZ0RpUWlweXBQQ0Vhd2c5RlNMSEhtUVl0ZnpYQWZiQjZEZHNSdEU5VS1zYVc5aWNaa3dvQVpIclpybnN4LVdocUhWSmxBcFJPV2JyeDdXZE02NFdQdXN1UXhaNnRpU1paWVJlc0JZMzlTVw?oc=5",
+   "publicado": "2026-12-22T09:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
+  },
+  {
+   "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUmpsZVhzYXBLUkt4N1c1U3ZpWll5WmF4eUtWQ2NjbHBCREgzVWRZck54QjYyRHQ4Q3d1aklGV3dJTHl4RlBJUFZITEpwdnZ6ajNBZ1VnM1FVeFV1aXZRSk1MXzhXT1JEcF9NczdQR2lSQmZuRko1QzlQZ1RzZE1MeURSMjRjSHJzSDlLaVgtTUlPS0c1VHlPVEdsSkFWVV91X2VPaFNFaUprTVEzUFBPMVg5ZEJ2S0t6ZU05YdIBywFBVV95cUxPT0RtcGlrajl6d3RaLVBTVHB6MGxoRDJjV0ZvaV9HMi1zcU9hTWQ5N2RoQjU4S2NHYnphTlZ5MmU2d1FyOTUzMmdmd2VLUEVDUnJ2YVRLeTgydGRUenh1dkVhQ3J4dXZkN0VkOUl0bm1Xemg5VExyTTlqQTE0ZEJycHpILThlSXNmT3dlRmlEZzJEQWFZSF85U2x0QTZ3eC00QmNsbjhYUUtac1FMMUhpYUtMYkxwQ2kwdlBsMVNJYm5VOE4tWkxMMjhCRQ?oc=5",
+   "publicado": "2026-12-22T09:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -565,6 +660,28 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar hoje sobe ante real com menor liquidez e dados no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5",
+   "publicado": "2026-12-22T09:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe enquanto nova lei americana sobre exportação de chips pressiona mercados",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYlljR054ZGhJazhuM2syWjVYM3dfanpUUWw0S2hEZng1c2tDVkQ3Z3VkYXFmcVFNcjZXZWY2cU5WeDhHbjFuNnZJb0xXWTh3RnQ0MEdaQTNQdkRMcXZNVllhTjFoMkMzNFl6OGM0emFzZmdYVkJnWVNReS1mMi1YUHhEZ3ljSkMtM25KLVJyVEhSb3FCVGkyOWtObXZWYlpidldHWE1n?oc=5",
+   "publicado": "2026-12-22T09:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trump impõe tarifa de 100% sobre importações de carvão antracito pelos EUA",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-impoe-tarifa-de-100-sobre-importacoes-de-carvao-antracito-pelos-eua.shtml",
@@ -572,6 +689,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa Futuro cai com pressão sobre ações de tecnologia e temor sobre IA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMC1iSHBYemxwNW5PeV91ZVV5YXlRVjU2TjJxSVZVdGZjdnVUcEtDa2Q0UV9BRkVJY3hqTWcyXzZ4c2FOak9pTkdUR3daRUF1U1QtMmRPeV9oZkJiNUszeERZc3Nzb3VvUFRwQjFDWXA0YVRJMUw5LUpTZnRST2xfRjczY19LTlNHQkNDQlZ1OVlOZXNzOEl4S25rQ2d3OHRyX19jeXdZTFUtanI3NlBCUTB1Y9IBuAFBVV95cUxQMHZOWnJuZTYzaWpvVFJlZmI2UExYWUwteVFEcUdfcFlvcHpmUVp0N0hkVjZhTDl4WXlaM1JIQzczZkFaaWFWNm9jVEtHalloWTd1VlhnWXNzYS1FVzd5a1ltUUxkZDZiSExGMGd4UUI5MmFJRFAwWEJSdXlGWHhGQ0FBbXR6T0FDa0hWNTA0ZlFfZlhlSzduT2JWNGg1UldXOHY5Wmp6cmpZVEVQT3B5SzB6Sk5lUXVq?oc=5",
+   "publicado": "2026-12-22T09:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
