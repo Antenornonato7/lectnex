@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T11:31-03:00",
+  "atualizado_em": "2026-12-22T11:33-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -67,11 +67,11 @@
     ],
     [
      "11:15",
-     165221.0
+     165369.0
     ],
     [
-     "11:16",
-     165300.0
+     "11:18",
+     165304.0
     ]
    ]
   },
@@ -200,11 +200,11 @@
     ],
     [
      "11:30",
-     5.6705
+     5.667
     ],
     [
-     "11:31",
-     5.6699
+     "11:33",
+     5.6675
     ]
    ]
   },
@@ -437,6 +437,21 @@
     ],
     "tickers": [
      "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:10",
+    "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "EMBR3"
     ],
     "ibov30": null,
     "dolar30": null
@@ -790,6 +805,19 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+   "publicado": "2026-12-22T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
   }
  ],
  "enviadas": [
@@ -809,7 +837,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T11:31-03:00",
+ "atualizado_em": "2026-12-22T11:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -817,10 +845,26 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Eve, da Embraer, conclui teste de transição de seu carro voador e espera certificação até 2028",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/eve-da-embraer-conclui-teste-de-transicao-de-seu-carro-voador-e-espera-certificacao-ate-2028/",
+   "publicado": "2026-12-22T11:10-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "EMBR3"
+   ]
+  },
   {
    "titulo": "Ibovespa recua em dia de ajustes e pressão de Vale",
    "fonte": "InfoMoney",
@@ -846,6 +890,41 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar em alta, e juro também: como aproveitar a renda fixa global em 2027",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTRDdWtGYXFQbVJqYXNRcVhwbF9VczRPRjZVYVdBWjRQTE16bXpMNXpCMHMwU01qSWwzSEg2MmxtVzhheHl1eTZkUXRONmZGMEhoWVlkMzQzTGpHLXJQemQ1R2pmYkp4SzJYQjdweGFWajk4T1Rackd5Q0hQRklUczF0SVNfN082anZDYTh2VjlXTE5oRld2VnBTeFFIZmZvbVNpY2YtdnN4MEZjbHp2OFBSNjFzZ9IBuwFBVV95cUxOOXhiMUl1X2ZyZHJJY3lFTENJU2RkVkpfNW5iX2g3amg1LW5xRFotMUNCbjlNakpuZnZnMmdBaTNrYXJFZk9odkZLTXlSTldaWmNpbWo2SUIxRTVrcHNTUDhnRG92MUsxT0JUczRRXzlES1hoWEEtWndzdHl1aFZGTUIwdnhEQm1kcFNUNVVCZGh3TWJST3I3TURMNFRvQzdndkI4bGdIVm5QeHFzazhWMWg3THpUcEJ0NDM4?oc=5",
+   "publicado": "2026-12-22T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "O vai e vem dos bilhões estrangeiros na Bolsa brasileira e o que pode trazê-los de volta em 2027",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU3VIRGNxZEZNT1hDSWh2andBTGFGVE9rR2JvRjBFa091ay02NGlIYm5Eb3pBN1JqYVVTa01fM0pDQW13N2dVa09uTGVMWTR4ZWRTMVdNbHpYblRnOGhyb0MxZ1IwUXZlT1daQWJSejlfZXhaRklSNU9JeXhVbF9KSDV1LTZHRFhMSXdCbGV0NVFFaGJVX2lPUkVINkdyVUxtRkQzWk1qaUZreDZVNTFiRm5pV2doUjZjYUcwNC0wOHZXWXJBMWxWOXZqcTk3VjMzcHdUX2ltSnIzUnRBUTZEeVNxUVU1YlFESGFN0gHwAUFVX3lxTE1xdjRpRjFZbXlWUFhERGNsaGRJTDRqNE1wTkJYbW54Rm1Db01zSFI2ZnJjTUdaUVh6REdNd29wWlpQREVaVEdXOTk1a282RTdOdU1jVmVOM2RHMU1VVVRqRS01bFBPVkpEeUk5Vlg1Y3F2ay1NMUtCci1QSldheWdUaFdOYzd1X0p5Rlc0UHp6aVF1eXI2aEdTbnVtYUJ5d2kzUmZURmlHNTJHSXlOQXo0RktCVlVsYXpHRXYyZUhQVGJmOHhzQXpJYkhUNUltZzdDb050TWNxT1RlaWFIRFEyTmt0UHdzMXZnQXhlT2pxbA?oc=5",
+   "publicado": "2026-12-22T10:58-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com julgamento no STF e cenário fiscal; dólar sobe R$ 5,66",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNS3RBQVdjamN5UHE0RGhORTJxU0JvY2Vsa3E4VVliX19MYllmbXF5dERjWFIxV1llSkVPdWlTb0hjOEt5Nm1UZW9lQnRGQkhXc3pYU01TTGctX3Vkc243NmJRd0gxendFSS1kOFZfWXg5ZlIxeEhKcGxPVFlSNE9nSmRtQkExNjBEcEt2N2RYQmM5MFBVVi1nbFZZU1pzVVU4REpqYzNSVXBnVUhzSHB2TWtzWG1XMDV3V0xucDZJLW9MSGE2Tk9SV3dfOElwaXhaZl9xSGZscFM0QmNlVTlsZmU1TkdqQdIB6wFBVV95cUxOMEdfV2c1enUwNTB3d2hreGhwUDhfb2w1VF9fY3A1RWY4YWVOTUVNSTV5eWFCakVqeVB4aURtRzhCNUhBRGhXdnV3dU8tTEtyQnZuOE1YcG42N1FBTWpUdTY0N0lHYTBVRFdxbG5Wb1Jfb0RSY2dBUnFCYXV1MnVzRGRjOHpaRUpnbC00NGhyVHpITzF0LVRLMTVKQnJtOGp3bkJuLTdsSG9NbHNUenlZdE5zR0ZWRW9PYnNFbFFWMVF3TDVxWjdXWmlhWWpoOU02b3BSWWlxZTlkWVE4NnFGa0JYZU93VXNqYmNJ?oc=5",
+   "publicado": "2026-12-22T10:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas'",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/china-diz-que-restricao-dos-eua-sobre-chips-ameaca-cadeia-mundial-e-fala-em-contramedidas.shtml",
@@ -854,6 +933,17 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94VW1QRGx4MjY5VXljR0pyeTdMajFvMDZYVERzZTh1Mk1GNzUzOWl1LTROYVAzUG51U2hxdjdJSFc4ZnQ4bEFvQVJSdlB0UkpOYl8tQ2Y3RHNHanVOaHM3LXZjbldRclVQNmV3STBVcw?oc=5",
+   "publicado": "2026-12-22T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -869,6 +959,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa entra em território de sobrevenda: histórico aponta alta de até 13%, diz BBA",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaFJYSnk2eXRvZkRsbVV6Y3J0OE12ZU0wUWxIbDV2Nmp3VlVldkRFWTVDVy1DLXdqWWFGVTRZYTQ3czJ4T2Jsd19STjg3a3JNNVdJdWd6aVVlNmFSTmdxTXl2cDVZRU9kaGFIbFVvZ3psRTh4bWcwazZzcnl3U29QQUxKRGoxN1AxclFOdklWR0ZVeHFQaGJtMEUxVEtpVjBKeW9MWmJSSGZ4TWtPM0lYd3A2WXh5VDNBZGRkYmdB0gHDAUFVX3lxTFBWRjg5SzBoeEladHJ0THRlR0l5TU1iMktFM3hZOEY3elNQVkdVaGRNVDAxVzJObm4zNlFrQTNnTjFXN2ZrNmhzbi1IZEF5NEszMTUxM3lSb1Vzb0ViRjhtaVEtM1RMc3AzSDh5Yk52QzZHdVc1M3lFcjNPcDlaenMyUlVIM1V1NzgyaURXa2M5cnlRTklvU1U3cGhrYjBkcDBIYnhhd3VVUl9MUXM4dHNUbG1aRHcyUW1YOEt4V3hIdkpwOA?oc=5",
+   "publicado": "2026-12-22T09:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Intel conquista importantes contratos na China para chips de IA; Nvidia enfrenta dificuldades",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUmFEZ2JuT0V3TEdqTFpYcU9MTWRZSk9CVDBvT1ZvMHJHMVE4XzJtbTNMWE9OUjg3MGpEbUc2NU14MDJQRGJaZzR3NmdLbGpSbmh1MHpTTnlfODVGRmFrYlVhSXQ4dkZqSWtDTmE2NDBTS01qY2V0dmNhRFZoeFloVFN6X0l6WG5rdjdtZE1NUnhUZU42dm1EY25mckRhWVNzQkZlWHJjbFdnYTVXSGp4OFFNZjRuTUpGQ29OU3FpdVRrRXpxTkFLUTNLakhWaUs5OXVQQUJ5cFNZeHdqVE9j?oc=5",
@@ -879,6 +980,20 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Onde investir em 2027: BTG Pactual vê Selic travada em 13,75% e lista ações, títulos e criptos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaTExd01XOHFFUTEzMV9RbmlKYzZ2UzRTbndMVW9XQkI1cm1USzZvMkpyY2ZGdXpuWG5zYTliaEk5bVpNRGZTbmdlT1BNVlVFTnlNWWdSRWg2REtnWWNyZ0RpUWlweXBQQ0Vhd2c5RlNMSEhtUVl0ZnpYQWZiQjZEZHNSdEU5VS1zYVc5aWNaa3dvQVpIclpybnN4LVdocUhWSmxBcFJPV2JyeDdXZE02NFdQdXN1UXhaNnRpU1paWVJlc0JZMzlTVw?oc=5",
+   "publicado": "2026-12-22T09:39-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": [
+    "BPAC11"
+   ]
   },
   {
    "titulo": "Dólar sobe com expectativa por dados de inflação; Bolsa recua 1% com incertezas fiscais",
