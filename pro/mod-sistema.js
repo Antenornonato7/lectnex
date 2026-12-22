@@ -191,6 +191,8 @@
         if (R.velhos.length) add('info', 'velhos-' + R.velhos.length, 'Valores informados desatualizados', `Atualize o saldo do extrato: ${R.velhos.join(', ')}.`, '#/ativos');
         if (R.semCot) add('info', 'semcot-' + R.semCot, `${R.semCot} ativo(s) pelo custo`, 'Sem cotação nem valor informado. Use "Atualizar valor" em Meus ativos.', '#/ativos');
         if (R.mercado > 0) R.linhas.filter(l => l.val / R.mercado > 0.25 && R.linhas.length > 2).forEach(l => add('info', 'conc-' + l.a.id, `${l.a.codigo} é ${ctx.num(l.val / R.mercado * 100, 0)}% do patrimônio`, 'Concentração acima de 25% em um só ativo.', '#/patrimonio'));
+        // carteira satélite do bloco EUA (regra do dono: satélite até X% do bloco e até Y% por empresa; valores do bloco EUA em US$, nunca somados ao Brasil)
+        satelite(ctx).forEach(x => add(x.nivel, x.chave, x.titulo, x.texto, x.ir));
         // backup
         if ((DB.movs.length || ctx.cache.trades && ctx.cache.trades.length) && (!P.ultimoBackup || diasAte(P.ultimoBackup, hoje) < -30)) add('info', 'backup-' + hoje.slice(0, 7), P.ultimoBackup ? `Último backup há ${-diasAte(P.ultimoBackup, hoje)} dias` : 'Nenhum backup baixado ainda', 'Baixe uma cópia completa dos seus dados.', '#/backups');
         // alertas de preço
@@ -214,6 +216,42 @@
         if (mudou) ctx.salvarPrefs();
         return ks.slice(0, 40).map(k => H[k]);
     }
+    /* carteira satélite: PREFS.satelite = { carteira, max, maxAtivo } (percentuais do bloco EUA) */
+    const EMPRESA = ['acao_us', 'reit', 'acao', 'bdr'];
+    function sateliteConta(ctx) {
+        const S = ctx.PREFS.satelite, DB = ctx.DB;
+        if (!S || !S.carteira || !ctx.temUS || !ctx.temUS()) return null;
+        const cart = DB.carteiras.find(c => c.id === S.carteira); if (!cart) return null;
+        const R = ctx.resumoPat('US'); if (!(R.mercado > 0)) return null;
+        const fora = S.fora && S.fora !== S.carteira ? DB.carteiras.find(c => c.id === S.fora) : null, naCart = (l, id) => { const q = (l.p.porCarteira || {})[id] || 0; return q > 0 && l.p.qtd > 0 ? l.val * q / l.p.qtd : 0; };
+        const total = R.mercado - (fora ? R.linhas.reduce((t, l) => t + naCart(l, fora.id), 0) : 0); if (!(total > 0)) return null;
+        let sat = 0; const emp = [];
+        R.linhas.forEach(l => { const v = naCart(l, S.carteira); if (!(v > 0)) return; sat += v; if (EMPRESA.includes(l.a.classe)) emp.push({ cod: l.a.codigo, v, pct: v / total * 100 }); });
+        emp.forEach(e => e.pct = e.v / total * 100);
+        return { nome: cart.nome, base: fora ? `bloco EUA sem ${fora.nome}` : 'bloco EUA', total, sat, pct: sat / total * 100, max: Number(S.max) > 0 ? Number(S.max) : 20, maxAtivo: Number(S.maxAtivo) > 0 ? Number(S.maxAtivo) : 5, emp: emp.sort((a, b) => b.pct - a.pct) };
+    }
+    function satelite(ctx) {
+        const c = sateliteConta(ctx); if (!c) return [];
+        const out = [], mes = ctx.hoje().slice(0, 7), us = v => ctx.dinB(v, 'US');
+        if (c.pct > c.max) out.push({ nivel: 'medio', chave: `sat-${ctx.PREFS.satelite.carteira}-${mes}`, titulo: `${c.nome} é ${ctx.num(c.pct, 0)}% do ${c.base}`, texto: `Sua regra para a carteira satélite é até ${ctx.num(c.max, 0)}%. Hoje ela tem ${us(c.sat)} de ${us(c.total)} no ${c.base}.`, ir: '#/patrimonio' });
+        const acima = c.emp.filter(e => e.pct > c.maxAtivo);
+        if (acima.length) out.push({ nivel: 'medio', chave: `sat-emp-${acima.map(e => e.cod).join(',').slice(0, 60)}-${mes}`, titulo: acima.length === 1 ? `${acima[0].cod} passou de ${ctx.num(c.maxAtivo, 0)}% do ${c.base}` : `${acima.length} empresas da ${c.nome} passaram de ${ctx.num(c.maxAtivo, 0)}% do ${c.base}`, texto: acima.map(e => `${e.cod} ${ctx.num(e.pct, 1)}%`).join(' · ') + `. Sua regra é até ${ctx.num(c.maxAtivo, 0)}% por empresa.`, ir: '#/patrimonio' });
+        return out;
+    }
+    function sateliteHTML(ctx) {
+        const S = ctx.PREFS.satelite || {}, c = sateliteConta(ctx), esc = ctx.esc, us = v => ctx.dinB(v, 'US');
+        const op = ctx.DB.carteiras.map(x => `<option value="${x.id}" ${S.carteira === x.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('');
+        const bar = (v, lim) => `<span style="display:block;height:8px;background:var(--surface);border-radius:2px;position:relative;margin:6px 0 2px"><span style="position:absolute;inset:0 auto 0 0;width:${Math.min(100, v).toFixed(1)}%;background:${v > lim ? 'var(--neg)' : 'var(--gold)'};border-radius:2px"></span><span style="position:absolute;top:-3px;bottom:-3px;left:${Math.min(100, lim)}%;width:2px;background:var(--text)"></span></span>`;
+        return `<div class="panel" id="sat-panel" style="margin-bottom:14px"><h2>Carteira satélite · bloco EUA <span class="src">US$</span></h2>
+            ${c ? `<div class="small"><b>${esc(c.nome)}</b>: ${us(c.sat)} de ${us(c.total)} no ${esc(c.base)} · <b class="${c.pct > c.max ? 'neg' : ''}">${ctx.num(c.pct, 1)}%</b> (limite ${ctx.num(c.max, 0)}%)</div>${bar(c.pct, c.max)}
+            ${c.emp.length ? `<table style="margin-top:8px"><thead><tr><th>Empresa</th><th class="r">Valor</th><th class="r">% da base</th></tr></thead><tbody>${c.emp.map(e => `<tr><td class="mono">${esc(e.cod)}</td><td class="r num">${us(e.v)}</td><td class="r num ${e.pct > c.maxAtivo ? 'neg' : ''}">${ctx.num(e.pct, 1)}%</td></tr>`).join('')}</tbody></table>` : ''}` : `<p class="small muted" style="margin:0 0 8px">${S.carteira ? 'A carteira escolhida não tem ativos em dólar ainda.' : 'Escolha a carteira satélite para o terminal avisar quando ela passar do limite.'}</p>`}
+            <form id="sat-form" class="fgrid" autocomplete="off" style="margin-top:12px"><label>Carteira satélite<select id="sat-cart"><option value="">nenhuma</option>${op}</select></label>
+                <label>Deixar fora do total<select id="sat-fora"><option value="">nada (bloco EUA inteiro)</option>${ctx.DB.carteiras.map(x => `<option value="${x.id}" ${S.fora === x.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></label>
+                <label>Limite da carteira (% do total)<input id="sat-max" type="number" min="1" max="100" step="1" inputmode="numeric" value="${Number(S.max) > 0 ? Number(S.max) : 20}"></label>
+                <label>Limite por empresa (% do total)<input id="sat-ativo" type="number" min="0.5" max="100" step="0.5" inputmode="decimal" value="${Number(S.maxAtivo) > 0 ? Number(S.maxAtivo) : 5}"></label>
+                <div class="full"><button class="btn btn-gold" type="submit">Salvar regra</button></div></form>
+            <p class="small muted" style="margin:10px 0 0">Conta só o bloco EUA (ações, ETFs, 401(k) e caixa em dólar), nunca somado ao Brasil. Se quiser, deixe uma carteira fora do total, como a do 401(k). Empresas são ações e REITs; ETFs e caixa ficam de fora do limite por empresa.</p></div>`;
+    }
     const COR = { alto: 'var(--neg)', medio: '#E8A04C', info: 'var(--muted)' }, NOME = { alto: 'URGENTE', medio: 'ATENÇÃO', info: 'INFO' };
     MODS.push({
         id: 'alertas',
@@ -228,6 +266,7 @@
             ${A.length ? A.map(a => `<a href="${a.ir}" style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
                 <span class="mono small" style="flex:none;min-width:74px;color:${COR[a.nivel]};font-weight:700">${NOME[a.nivel]}</span><span><b>${ctx.esc(a.titulo)}</b><div class="small muted">${ctx.esc(a.texto)}</div></span></a>`).join('') : (window.LXVazio ? window.LXVazio('alertas', 'Tudo calmo por aqui', 'Nenhum alerta agora. Quando algo pedir atenção (DARF, vencimento, preço-alvo, backup), aparece nesta lista.', '', '') : '<div class="empty">Nenhum alerta agora.</div>')}
             </div>
+            ${ctx.temUS && ctx.temUS() ? sateliteHTML(ctx) : ''}
             <div class="grid g2" style="align-items:start">
             <div class="panel"><h2>Alertas de preço</h2>
                 <form id="al-form" class="fgrid" autocomplete="off"><label>Código<input id="al-cod" required maxlength="12" style="text-transform:uppercase" placeholder="PETR4, AAPL…"></label>
@@ -239,10 +278,16 @@
             <div class="panel"><h2>Histórico <span class="src">SEM REPETIDOS</span></h2>
                 ${hist.length ? hist.map(h => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="small mono muted">${new Date(h.q).toLocaleString('pt-BR', Object.assign({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }, ctx.BRT))}</div><b>${ctx.esc(h.t)}</b><div class="small muted">${ctx.esc(h.x)}</div></div>`).join('') : '<p class="muted small">Os alertas urgentes e de atenção ficam registrados aqui, com o horário em que apareceram pela primeira vez.</p>'}</div>
             </div>
-            <p class="small muted" style="margin:10px 0 0">O que entra: limites de risco do Diário, vencimentos e carências da renda fixa, rendimentos de FII a lançar, lançamentos inconsistentes, valores desatualizados, ativos sem cotação, concentração acima de 25%, backup e alertas de preço. O número no sino conta os urgentes e de atenção.</p>`;
+            <p class="small muted" style="margin:10px 0 0">O que entra: limites de risco do Diário, vencimentos e carências da renda fixa, rendimentos de FII a lançar, lançamentos inconsistentes, valores desatualizados, ativos sem cotação, concentração acima de 25%, carteira satélite do bloco EUA acima do limite, backup e alertas de preço. O número no sino conta os urgentes e de atenção.</p>`;
         },
         ligar(ctx) {
-            const $ = ctx.$, f = $('al-form'); if (!f) return;
+            const $ = ctx.$, f = $('al-form');
+            const sf = $('sat-form'); if (sf) sf.onsubmit = e => {
+                e.preventDefault();
+                const carteira = $('sat-cart').value, fora = $('sat-fora').value, max = Math.min(100, Math.max(1, Number($('sat-max').value) || 20)), maxAtivo = Math.min(100, Math.max(0.5, Number($('sat-ativo').value) || 5));
+                ctx.PREFS.satelite = carteira ? Object.assign({ carteira, max, maxAtivo }, fora && fora !== carteira ? { fora } : {}) : null; ctx.salvarPrefs(true); ctx.render();
+            };
+            if (!f) return;
             f.onsubmit = e => {
                 e.preventDefault();
                 const cod = $('al-cod').value.trim().toUpperCase().replace(/\.SA$/, ''), preco = Number($('al-preco').value);
