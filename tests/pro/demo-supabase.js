@@ -54,7 +54,7 @@
     }
     const DB = window.__DEMO_DB = {
         pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' }, satelite: { carteira: 'c2', max: 20, maxAtivo: 5 } } }],
-        pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }, { id: 'c2', nome: 'Satélite demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }],
+        pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }, { id: 'c2', nome: 'Satélite demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }, { id: 'c3', nome: '401(k) demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }],
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
             { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
             { id: 'a5', codigo: 'TESOURO IPCA+ 2035', classe: 'tesouro', moeda: 'BRL', rf_indexador: 'ipca', rf_taxa: 7.1, rf_vencimento: '2035-05-15', rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' },
@@ -83,7 +83,7 @@
             { id: 'm13', carteira_id: 'c1', ativo_id: 'a2', data: '2026-11-05', tipo: 'venda', quantidade: 20, preco: 162, taxas: 0, valor: null },
             { id: 'm14', carteira_id: 'c1', ativo_id: 'a3', data: '2026-11-12', tipo: 'venda', quantidade: 50, preco: 31.9, taxas: 0, valor: null },
             { id: 'm9', carteira_id: 'c1', ativo_id: 'a7', data: '2026-06-02', tipo: 'compra', quantidade: 0.5, preco: 1980, taxas: 0, valor: null },
-            { id: 'm10', carteira_id: 'c1', ativo_id: 'a8', data: '2026-11-27', tipo: 'compra', quantidade: 17.541, preco: 166.25, taxas: 0, valor: null },
+            { id: 'm10', carteira_id: 'c3', ativo_id: 'a8', data: '2026-11-27', tipo: 'compra', quantidade: 17.541, preco: 166.25, taxas: 0, valor: null },
             { id: 'm7', carteira_id: 'c1', ativo_id: 'a6', data: '2026-03-20', tipo: 'compra', quantidade: 1, preco: 20000, taxas: 0, valor: null },
             { id: 'm8', carteira_id: 'c1', ativo_id: 'a6', data: '2026-11-18', tipo: 'compra', quantidade: 1, preco: 5000, taxas: 0, valor: null }],
         pro_trades: trades(), pro_alertas: [], pro_acessos: ACESSOS_DEMO(),
