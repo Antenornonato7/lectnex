@@ -1,42 +1,10 @@
 {
-  "atualizado_em": "2026-12-21T14:04:41-03:00",
+  "atualizado_em": "2026-12-22T10:35:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-21",
-      "hora": "08h25",
-      "pais": "BR",
-      "evento": "Boletim Focus (BCB)",
-      "importancia": 1,
-      "anterior": null,
+      "anterior": "0,7% t/t (2ª leitura)",
       "consenso": null,
-      "resultado": "IPCA 2026 em 5,20% (estável) e 2027 em 5,38% (de 5,32%); Selic 2027 em 12,75% (de 13%)",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Projeções do mercado para IPCA, Selic, PIB e câmbio; primeira edição após o Relatório de Política Monetária.",
-      "tipo": "focus",
-      "surpresa": null
-    },
-    {
-      "anterior": null,
-      "consenso": null,
-      "resultado": "−16,1",
-      "surpresa": null,
-      "data": "2026-12-21",
-      "hora": "12h",
-      "pais": "EU",
-      "evento": "Zona do euro — confiança do consumidor (dez, prévia)",
-      "importancia": 1,
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Humor do consumidor europeu; mexe pouco no real, mais via euro e DXY.",
-      "tipo": "confianca-consumidor-ue"
-    },
-    {
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
+      "resultado": "0,6% t/t; 1,8% a/a",
       "surpresa": null,
       "data": "2026-12-22",
       "hora": "04h",
@@ -50,13 +18,29 @@
       "tipo": "pib-uk"
     },
     {
+      "anterior": null,
+      "consenso": null,
+      "resultado": "84,0 (alta de 0,5 ponto)",
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "08h",
+      "pais": "BR",
+      "evento": "Confiança do consumidor FGV (dez)",
+      "importancia": 1,
+      "impacto": {
+        "win": "neutro"
+      },
+      "nota": "Humor do consumidor brasileiro; efeito pequeno no mercado.",
+      "tipo": "confianca-consumidor-fgv"
+    },
+    {
       "data": "2026-12-22",
       "hora": "12h",
       "pais": "US",
       "evento": "Confiança do consumidor — Conference Board (dez)",
       "importancia": 1,
       "anterior": "103,3",
-      "consenso": null,
+      "consenso": "102,0",
       "resultado": null,
       "impacto": {
         "wdo": "volatil"
@@ -64,6 +48,55 @@
       "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
       "tipo": "conference-board",
       "surpresa": null
+    },
+    {
+      "anterior": "3",
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Índice industrial do Fed de Richmond (dez)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Indicador regional de atividade; peso menor.",
+      "tipo": "fed-richmond"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "15h",
+      "pais": "US",
+      "evento": "Leilão de Treasuries de 20 anos",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Com o Treasury de 10 anos acima de 5%, a demanda no leilão mexe nos juros longos.",
+      "tipo": "leilao-treasury"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "20h50",
+      "pais": "JP",
+      "evento": "Japão — ata do Banco do Japão",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Registro da última reunião do BoJ; efeito indireto via iene e DXY.",
+      "tipo": "ata-boj"
     },
     {
       "data": "2026-12-23",
@@ -200,6 +233,22 @@
       "nota": "Sem pregão no Brasil e nos EUA; mercado volta em 28/12.",
       "tipo": "feriado-b3",
       "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-28",
+      "hora": "08h25",
+      "pais": "BR",
+      "evento": "Boletim Focus (BCB)",
+      "importancia": 1,
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "Última edição de 2026; projeções de IPCA e Selic já com o IPCA-15 de dezembro.",
+      "tipo": "focus"
     }
   ]
 }
