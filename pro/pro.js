@@ -645,17 +645,46 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
 
     // preço atual em reais (USD convertido pelo dólar do fechamento do site); null = sem cotação
     const precoBRL = id => { const c = DB.cot[id], a = ativoPor(id); if (!c || !c.preco) return null; return a && a.moeda === 'USD' ? (usdbrl() ? c.preco * usdbrl() : null) : c.preco; };
-    const fx = a => a && a.moeda === 'USD' ? (usdbrl() || null) : 1;
-    function resumoPat() {
+    /* 22/12/2026: Brasil (R$) e EUA (US$) são blocos separados. Nas telas da carteira um bloco nunca soma com o outro:
+       o bloco Brasil mostra só ativos em real e o bloco EUA só ativos em dólar, em dólar (sem conversão).
+       Fora dessas telas (Lançamentos, IR, Câmbio, Relatórios, Ficha do ativo) nada muda. */
+    const ROTAS_BLOCO = ['visao', 'patrimonio', 'consolidacao', 'ativos', 'rentabilidade', 'analise', 'metas', 'dividendos'];
+    const BLOCO_NOME = { BR: 'Brasil', US: 'EUA' };
+    const blocoDe = a => a && a.moeda === 'USD' ? 'US' : 'BR';
+    const blocoAtivo = () => ROTAS_BLOCO.includes(rota()) ? (PREFS.bloco === 'US' ? 'US' : 'BR') : null;
+    const naBloco = (a, B = blocoAtivo()) => !B || blocoDe(a) === B;
+    const temUS = () => DB.ativos.some(a => a.moeda === 'USD' && (DB.pos.get(a.id) || {}).qtd > 0);
+    const dinB = (v, B, d = 2) => v == null || !isFinite(v) ? '—' : (B === 'US' ? 'US$ ' : 'R$ ') + num(v, d);
+    const din = (v, d = 2) => dinB(v, blocoAtivo(), d);
+    const fxB = (a, B) => a && a.moeda === 'USD' ? (B === 'US' ? 1 : (usdbrl() || null)) : 1;
+    const precoB = (id, B) => { const c = DB.cot[id], a = ativoPor(id); if (B === 'US' && a && a.moeda === 'USD') return c && c.preco ? c.preco : null; return precoBRL(id); };
+    const fx = a => fxB(a, blocoAtivo());
+    // movimentações e preço mensal de um bloco (base da evolução, da rentabilidade e das metas)
+    function baseSerie(H, B, atual) {
+        const fxMes = mes => B === 'US' ? 1 : (H.px['BRL=X'] || {})[mes] || usdbrl();
+        const movs = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' && B !== 'US' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
+        const precoMes = (id, mes) => { const a = ativoPor(id); if (!a) return null; if (mes === atual) { const p = precoB(id, B); if (p != null) return p; }
+            if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
+            if (a.classe === 'previdencia') return precoPrevMes(a, mes);
+            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; } return null; };
+        return { movs, precoMes };
+    }
+    function blocoBarra() {
+        const B = blocoAtivo(); if (!B) return '';
+        return `<div class="bloco-bar" role="group" aria-label="Bloco da carteira"><div class="seg">${['BR', 'US'].map(k => `<button type="button" data-bloco="${k}" class="${k === B ? 'on' : ''}" aria-pressed="${k === B}">${BLOCO_NOME[k]} <small>${k === 'US' ? 'US$' : 'R$'}</small></button>`).join('')}</div>
+            <span class="small muted">${B === 'US' ? 'Só ativos em dólar, em dólar. Nunca soma com o Brasil.' : 'Só ativos em real. Nunca soma com os EUA.'}</span></div>`;
+    }
+    function resumoPat(Bx) {
+        const B = Bx === undefined ? blocoAtivo() : Bx;
         let custo = 0, mercado = 0, realizado = 0, proventos = 0, semCot = 0, erros = [], velhos = [];
         const porClasse = {}, porMoeda = {}, porCarteira = {}, linhas = [];
         for (const p of DB.pos.values()) {
-            const a = ativoPor(p.ativo_id); if (!a) continue;
-            const f = fx(a); if (f == null) { erros.push(`${a.codigo}: sem dólar para converter`); continue; }
+            const a = ativoPor(p.ativo_id); if (!a || !naBloco(a, B)) continue;
+            const f = fxB(a, B); if (f == null) { erros.push(`${a.codigo}: sem dólar para converter`); continue; }
             realizado += p.realizado * f; proventos += p.proventos * f;
             p.erros.forEach(e => erros.push(`${a.codigo} · ${e}`));
             if (p.qtd <= 0) continue;
-            const pr = precoBRL(a.id), cst = p.custo * f, inf = pr == null && p.valorInformado != null ? p.valorInformado * f : null;
+            const pr = precoB(a.id, B), cst = p.custo * f, inf = pr == null && p.valorInformado != null ? p.valorInformado * f : null;
             const val = pr != null ? p.qtd * pr : inf != null ? inf : cst;
             if (pr == null && inf == null) semCot++;
             if (inf != null) { const dias = Math.round((Date.now() - new Date(p.avaliacao.data + 'T12:00:00-03:00')) / 864e5); if (dias > 45) velhos.push(`${a.codigo} (há ${dias} dias)`); }
@@ -664,7 +693,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             Object.entries(p.porCarteira).forEach(([cid, q]) => { if (q > 0) porCarteira[cid] = (porCarteira[cid] || 0) + val * q / p.qtd; });
             linhas.push({ a, p, pr, cst, val, inf });
         }
-        return { custo, mercado, realizado, proventos, semCot, velhos, erros, porClasse, porMoeda, porCarteira, linhas: linhas.sort((x, y) => y.val - x.val) };
+        return { bloco: B, custo, mercado, realizado, proventos, semCot, velhos, erros, porClasse, porMoeda, porCarteira, linhas: linhas.sort((x, y) => y.val - x.val) };
     }
     const barras = (obj, nomes, total) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:minmax(0,9rem) 1fr 4.5rem;gap:10px;align-items:center;margin:7px 0">
         <span class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nomes(k))}</span><span style="height:8px;background:var(--surface);border-radius:2px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${(v / total * 100).toFixed(1)}%;background:var(--gold);border-radius:2px"></span></span><span class="num small" style="text-align:right">${num(v / total * 100, 1)}%</span></div>`).join('');
@@ -672,7 +701,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     /* ---------- páginas ---------- */
     const paginas = {
         visao() {
-            const per = PREFS.visaoPer || 'Máx.', moe = PREFS.visaoMoeda || 'BRL', fxv = usdbrl(), cv = v => v == null ? null : moe === 'USD' && fxv ? v / fxv : v;
+            const per = PREFS.visaoPer || 'Máx.', BV = blocoAtivo() || 'BR', moe = BV === 'US' ? 'USD' : 'BRL', cv = v => v;   // bloco Brasil em R$, bloco EUA em US$ (nunca somados)
             const din = (v, d = 2) => v == null || !isFinite(v) ? '—' : (moe === 'USD' ? 'US$ ' : 'R$ ') + num(cv(v), d);
             const rp = DB.movs.length ? resumoPat() : null;
             let hoje = 0, baseH = 0; if (rp) rp.linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); baseH += l.val; } });
@@ -692,13 +721,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const big = CL.slice(0, 2), rest = CL.slice(2);
             const tree = CL.length ? `<div class="m-tree" style="grid-template-columns:${[...big.map(c => c[1]), rest.reduce((a, c) => a + c[1], 0)].filter(v => v > 0).map(v => (v / total * 100).toFixed(1) + 'fr').join(' ')};grid-template-rows:repeat(${Math.max(1, rest.length)},1fr)">
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
-            return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span>
-                <div class="seg" id="vs-moe">${['BRL', 'USD'].map(x => `<button type="button" data-vmoe="${x}" class="${x === moe ? 'on' : ''}" ${x === 'USD' && !fxv ? 'disabled' : ''}>${x}</button>`).join('')}</div></div>
+            return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span></div>
             <div id="vs-resumo"></div>${dadoParadoHTML()}${irpfCardHTML()}${paradasHTML()}
             <div class="mesa${(() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() > 0 && d.getDay() < 6 && m >= 530 && m <= 1095 ? ' em-pregao' : ''; })()}">
                 <section class="panel m8 vs-pat">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
-                        <div><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Patrimônio</div><div class="m-big num pv"><small>${moe === 'USD' ? 'US$' : 'R$'}</small>${num(cv(rp.mercado), 2)}</div></div>
+                        <div><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Patrimônio · ${BLOCO_NOME[BV]}</div><div class="m-big num pv"><small>${moe === 'USD' ? 'US$' : 'R$'}</small>${num(cv(rp.mercado), 2)}</div></div>
                         <div class="m-delta"><div><span>Hoje</span><b class="pv ${cls(hoje)}">${baseH ? din(hoje) + ' · ' + pct(hoje / (baseH - hoje) * 100) : '—'}</b></div><div><span>No período</span><b id="vs-rent">…</b></div><div><span>CDI no período</span><b id="vs-cdi" class="muted">…</b></div><div><span>Resultado total</span><b class="pv ${cls(rp.mercado - rp.custo + rp.realizado)}">${din(rp.mercado - rp.custo + rp.realizado)}</b></div></div>
                         <div class="seg" id="vs-per" style="margin-left:auto">${['1D', '5D', '15D', '1M', '3M', '6M', 'YTD', '1A', 'Máx.'].map(x => `<button type="button" data-vper="${x}" class="${x === per ? 'on' : ''}">${x}</button>`).join('')}</div></div>
                     <div class="m-leg"><span><i style="background:var(--dado,#4FA3F7)"></i>Patrimônio</span><span><i style="background:var(--faint,#5C6577)"></i>Aportes</span><span><i style="background:var(--dado2,#9B7BF2)"></i>Se tudo estivesse no CDI</span></div>
@@ -736,10 +764,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
             <div class="rs-ph" style="margin:22px 0 0"><h2 style="margin:0;font-size:18px">Meus ativos <span class="muted" style="font-weight:400">(${r.linhas.length})</span></h2><a class="small" href="#/ativos">ver posições completas →</a></div>
             ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.gruposHTML(CTX, r.linhas, false) : ''}
-            <div class="grid g3" style="margin-top:14px">
+            <div class="grid g2" style="margin-top:14px">
                 <div class="panel"><h2>Por classe</h2>${barras(r.porClasse, k2 => CLASSES[k2] || k2, total)}</div>
                 <div class="panel"><h2>Por carteira</h2>${barras(r.porCarteira, id => (DB.carteiras.find(c => c.id === id) || {}).nome || '?', total)}</div>
-                <div class="panel"><h2>Por moeda</h2>${barras(r.porMoeda, x => x, total)}${r.porMoeda.USD ? `<p class="small muted">Dólar a R$ ${num(usdbrl() || 0, 4)} (${esc(fxFonte())}).</p>` : ''}</div>
             </div>
             <div id="meta" class="panel" style="margin-top:14px"><h2>Meta de patrimônio</h2><p class="muted small">Calculando…</p></div>
             <div id="rebal" class="panel" style="margin-top:14px"></div>
@@ -747,8 +774,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ${(() => { const fiis = r.linhas.filter(l => l.a.classe === 'fii'); if (!fiis.length) return ''; const tv = fiis.reduce((a, l) => a + l.val, 0), tc = fiis.reduce((a, l) => a + l.cst, 0), tr = fiis.reduce((a, l) => a + prov12m(l.a.id), 0);
                 return `<div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Fundos imobiliários (FIIs) <span class="src">${fiis.length} FII(s) · ${num(tv / total * 100, 1)}% DO PATRIMÔNIO</span></h2>
                 <table><thead><tr><th>FII</th><th class="r">Cotas</th><th class="r">Preço médio</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Rendimentos 12m</th><th class="r">Yield on cost 12m</th><th class="r">% dos FIIs</th></tr></thead><tbody>
-                ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${brl(val)}</td><td class="r num pv">${rd ? brl(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
-                <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${brl(tv)}</b></td><td class="r num pv"><b>${tr ? brl(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
+                ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${din(val)}</td><td class="r num pv">${rd ? din(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
+                <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${din(tv)}</b></td><td class="r num pv"><b>${tr ? din(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
                 <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
             ${painelSugestoes()}`;
         },
@@ -764,9 +791,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ${window.LXPRO_CARTEIRA && !fc && (PREFS.visPos || 'grupos') === 'grupos' ? window.LXPRO_CARTEIRA.gruposHTML(CTX, r.linhas, true) : ''}
             <div class="panel" style="overflow-x:auto;${window.LXPRO_CARTEIRA && !fc && (PREFS.visPos || 'grupos') === 'grupos' ? 'display:none' : ''}"><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Custo</th><th class="r">Cotação</th><th class="r">Valor</th><th class="r">Resultado</th><th class="r">% carteira</th></tr></thead><tbody>
             ${r.linhas.map(({ a, p, pr, cst, val, inf }) => { const res = val - cst, c = DB.cot[a.id]; return `<tr><td><a href="#/movimentacoes?ativo=${a.id}" class="mono" style="font-weight:700;text-decoration:none">${esc(a.codigo)}</a>${nomeAtivo(a) ? `<div class="muted small">${esc(nomeAtivo(a))}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}${a.moeda === 'USD' ? ' · USD' : ''}</td>
-                <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${brl(cst)}</td>
+                <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num pv">${din(cst)}</td>
                 <td class="r num">${pr != null ? `${num(c.preco, 2)}<div class="muted small">${esc(c.fonte || '')}</div>` : `${inf != null ? `<span class="small">informado ${esc(p.avaliacao.data.slice(8, 10))}/${esc(p.avaliacao.data.slice(5, 7))}</span><br>` : '<span class="muted small">sem cotação</span><br>'}${pareceUS(a) ? `<a class="small gold" href="#" data-viraus="${a.id}">É dos EUA? Corrigir</a><br>` : ''}<a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a>`}</td>
-                <td class="r num pv">${brl(val)}</td><td class="r num pv ${pr != null || inf != null ? cls(res) : 'muted'}">${pr != null || inf != null ? `${brl(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
+                <td class="r num pv">${din(val)}</td><td class="r num pv ${pr != null || inf != null ? cls(res) : 'muted'}">${pr != null || inf != null ? `${din(res)}<div class="small">${pct(cst ? res / cst * 100 : 0)}</div>` : '—'}</td><td class="r num">${num(val / (r.mercado || 1) * 100, 1)}%</td></tr>`; }).join('')}
             </tbody></table></div>
             <p class="small muted" style="margin-top:10px">Preço médio ponderado com taxas, somando todas as carteiras. Sem cotação pública (renda fixa, previdência, EUA por enquanto): vale o último valor que você informou (saldo do extrato); sem ele, entra pelo custo, sem inventar rendimento.</p>`;
         },
@@ -846,7 +873,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const totUSD = us.reduce((a, l) => a + (fxv ? l.val / fxv : 0), 0), totBRL = us.reduce((a, l) => a + l.val, 0), custoUSD = us.reduce((a, l) => a + l.p.custo, 0);
             const provUSD = us.reduce((a, l) => a + prov12m(l.a.id), 0);
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Internacional</em></h1></div>
-            <div class="grid kpis">${k('Total em dólar', usd(totUSD), `${us.length} ativo(s)`)}${k('Em reais', brl(totBRL), `${num(totBRL / (r.mercado || 1) * 100, 1)}% do patrimônio`)}${k('Resultado em dólar', usd(totUSD - custoUSD), custoUSD ? pct((totUSD - custoUSD) / custoUSD * 100) : '—')}${k('Dólar usado', fxv ? 'R$ ' + num(fxv, 4) : '—', esc(fxFonte()))}${k('Proventos 12m', usd(provUSD), 'dividendos lançados (US$)')}</div>
+            <div class="grid kpis">${k('Total em dólar', usd(totUSD), `${us.length} ativo(s)`)}${k('Em reais', brl(totBRL), 'só referência, pelo dólar de hoje')}${k('Resultado em dólar', usd(totUSD - custoUSD), custoUSD ? pct((totUSD - custoUSD) / custoUSD * 100) : '—')}${k('Dólar usado', fxv ? 'R$ ' + num(fxv, 4) : '—', esc(fxFonte()))}${k('Proventos 12m', usd(provUSD), 'dividendos lançados (US$)')}</div>
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Ativos em dólar <span class="src">COTAÇÃO YAHOO · ATRASO ~15 MIN</span></h2><table><thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">Preço médio</th><th class="r">Cotação</th><th class="r">Valor (US$)</th><th class="r">Valor (R$)</th><th class="r">Resultado (US$)</th><th class="r">Dia</th></tr></thead><tbody>
             ${us.map(({ a, p, pr, val }) => { const c = DB.cot[a.id], vu = fxv ? val / fxv : null, ru = vu != null ? vu - p.custo : null; return `<tr><td class="mono"><b>${esc(a.codigo)}</b>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="small">${esc(CLASSES[a.classe])}</td>
                 <td class="r num pv">${num(p.qtd, p.qtd % 1 ? 4 : 0)}</td><td class="r num pv">${usd(p.pm)}</td><td class="r num">${c && c.preco ? usd(c.preco) : '<span class="muted small">sem cotação</span>'}</td>
@@ -857,7 +884,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         'renda-fixa'() {
             const RF = RF_CLASSES, FGC_ELEG = ['cdb', 'lci_lca', 'lc', 'poupanca'];
             const IDX = { pre: 'Prefixado', cdi: 'CDI', ipca: 'IPCA+', igpm: 'IGP-M+', selic: 'Selic', outro: 'Outro' };
-            const r = resumoPat(), linhas = r.linhas.filter(l => RF.includes(l.a.classe));
+            const r = resumoPat('BR'), linhas = r.linhas.filter(l => RF.includes(l.a.classe));
             const hoje = new Date(new Date().toLocaleDateString('sv-SE', BRT) + 'T12:00:00-03:00');
             const dias = d => d ? Math.round((new Date(d + 'T12:00:00-03:00') - hoje) / 864e5) : null;
             const taxaTxt = a => a.rf_indexador == null ? '—' : a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, 1)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'pre' ? `${num(a.rf_taxa, 2)}% a.a.` : a.rf_indexador === 'selic' ? `Selic + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}`;
@@ -901,7 +928,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         },
         dividendos() {
             const PROV = ['dividendo', 'jcp', 'rendimento'];
-            const movs = DB.movs.filter(m => PROV.includes(m.tipo));
+            const movs = DB.movs.filter(m => PROV.includes(m.tipo) && naBloco(ativoPor(m.ativo_id) || {}));
             const hoje = new Date(), iso = d => d.toLocaleDateString('sv-SE', BRT), h = iso(hoje);
             const lim12 = iso(new Date(Date.now() - 365 * 864e5)), ano = h.slice(0, 4);
             const emBRL = m => Number(m.valor || 0) * (fx(ativoPor(m.ativo_id)) || 0);
@@ -928,20 +955,20 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const k = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv">${v}</div><div class="sub">${sub}</div></div></div>`;
             if (!movs.length && !sug.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div><div class="empty">Nenhum provento lançado ainda. Lance dividendos, JCP e rendimentos em Movimentações; os rendimentos dos FIIs do IFIX aparecem como sugestão para você conferir e lançar.</div>`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div>
-            <div class="grid kpis">${k('Recebidos em 12 meses', brl(r12), 'dividendos + JCP + FIIs')}${k('Renda passiva média', brl(r12 / 12), 'por mês, últimos 12 meses')}${k(`Recebidos em ${ano}`, brl(rAno), 'no ano')}${k('Yield on cost 12m', custoAtual ? pct(r12 / custoAtual * 100) : '—', 'recebido ÷ custo das posições')}${k('A receber (anunciado)', brl(aReceber.reduce((a, x) => a + x.total, 0)), aReceber.length ? `${aReceber.length} pagamento(s) de FII` : 'nenhum anunciado')}</div>
+            <div class="grid kpis">${k('Recebidos em 12 meses', din(r12), 'dividendos + JCP + FIIs')}${k('Renda passiva média', din(r12 / 12), 'por mês, últimos 12 meses')}${k(`Recebidos em ${ano}`, din(rAno), 'no ano')}${k('Yield on cost 12m', custoAtual ? pct(r12 / custoAtual * 100) : '—', 'recebido ÷ custo das posições')}${k('A receber (anunciado)', din(aReceber.reduce((a, x) => a + x.total, 0)), aReceber.length ? `${aReceber.length} pagamento(s) de FII` : 'nenhum anunciado')}</div>
             ${pendentes.length ? `<div class="note" style="margin-top:14px">${pendentes.length} rendimento(s) de FII já pago(s) ainda não lançado(s). Confira em <a href="#/movimentacoes">Movimentações</a>.</div>` : ''}
             <div class="panel" style="margin-top:14px"><h2>Proventos por mês <span class="src">24 MESES · ${ano} EM DESTAQUE</span></h2><div class="pv">${grafico}</div><p class="small muted" style="margin:6px 0 0">Passe o cursor numa barra para ver o detalhe por tipo.</p></div>
             <div class="grid g2" style="margin-top:14px">
                 <div class="panel" style="overflow-x:auto"><h2>Por ativo</h2>${linhasAt.length ? `<table><thead><tr><th>Ativo</th><th class="r">12 meses</th><th class="r">Desde o início</th><th class="r">YoC 12m</th><th class="r">Último</th></tr></thead><tbody>
-                    ${linhasAt.map(({ a, o, yoc }) => `<tr><td class="mono"><b>${esc(a.codigo)}</b></td><td class="r num pv">${brl(o.t12)}</td><td class="r num pv">${brl(o.tot)}</td><td class="r num">${yoc != null ? pct(yoc) : '—'}</td><td class="r num small">${dBR(o.ult.data)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nada recebido ainda.</div>'}</div>
+                    ${linhasAt.map(({ a, o, yoc }) => `<tr><td class="mono"><b>${esc(a.codigo)}</b></td><td class="r num pv">${din(o.t12)}</td><td class="r num pv">${din(o.tot)}</td><td class="r num">${yoc != null ? pct(yoc) : '—'}</td><td class="r num small">${dBR(o.ult.data)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nada recebido ainda.</div>'}</div>
                 <div class="panel" style="overflow-x:auto"><h2>Anunciados (a receber) <span class="src">B3 · FIIs DO IFIX</span></h2>${aReceber.length ? `<table><thead><tr><th>FII</th><th>Data com</th><th>Pagamento</th><th class="r">Valor</th></tr></thead><tbody>
-                    ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${brl(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
+                    ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${din(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
                     <p class="small muted" style="margin:10px 0 0">Só o que o fundo já anunciou oficialmente. Projeções estatísticas (sempre separadas do anunciado) entram numa etapa seguinte. Datas com e pagamentos de ações (dividendos e JCP) entram com a importação.</p></div>
             </div>
             ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.proventosHTML(CTX) : ''}
             ${previsaoDividendos()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Histórico de recebimentos</h2><table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Valor</th><th>Observação</th></tr></thead><tbody>
-                ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${brl(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
+                ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${din(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
         },
         fases() {
             const NOMES = { 2: 'Patrimônio e importador', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
@@ -1026,32 +1053,29 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         DB.hist = { lido: Date.now(), px: hist, cdi: porMes(cdi), ipca: porMes(ipca), idx: (idx && idx.indices) || {} };
         return DB.hist;
     }
-    async function serieCarteira() {
-        const H = await carregarHistorico();
-        const ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+    async function serieCarteira(Bx) {
+        const H = await carregarHistorico(), B = Bx === undefined ? blocoAtivo() : Bx;
+        const ini = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
         const meses = []; for (let y = +ini.slice(0, 4), mm = +ini.slice(5, 7); ; mm++) { if (mm > 12) { mm = 1; y++; } const k = `${y}-${String(mm).padStart(2, '0')}`; if (k > atual) break; meses.push(k); }
         while (meses.length > 60) meses.shift();
-        const fxMes = mes => (H.px['BRL=X'] || {})[mes] || usdbrl();
-        const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
-        const precoMes = (id, mes) => { const a = ativoPor(id); if (!a) return null; if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
-            if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
-            if (a.classe === 'previdencia') return precoPrevMes(a, mes);
-            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; } return null; };
+        if (ini === '9999-12') return { H, atual, sm: [] };
+        const { movs, precoMes } = baseSerie(H, B, atual);
         return { H, atual, sm: window.LXCalc.serieMensal(movs, meses, precoMes) };
     }
     async function serieDiaria() {
-        if (DB.sd && Date.now() - DB.sd.lido < 15 * 6e4) return DB.sd;
+        const B = blocoAtivo();
+        if (DB.sd && DB.sd.b === B && Date.now() - DB.sd.lido < 15 * 6e4) return DB.sd;
         const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
         const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null;
         let h = {}; try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [...new Set([...usados.map(sim).filter(Boolean), 'BRL=X', '^BVSP'])].slice(0, 40), historico: true, diario: true } }); h = (data && data.historico) || {}; } catch (_) { }
         const hoje = new Date().toLocaleDateString('sv-SE', BRT), ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
         const ks = {}; Object.keys(h).forEach(k => { ks[k] = Object.keys(h[k]).sort(); });
         const ult = (k, d) => { const A = ks[k]; if (!A || !A.length) return null; let lo = 0, hi = A.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (A[m] <= d) { r = m; lo = m + 1; } else hi = m - 1; } return r < 0 ? null : h[k][A[r]]; };
-        const fxD = d => ult('BRL=X', d) || usdbrl();
+        const fxD = d => B === 'US' ? 1 : ult('BRL=X', d) || usdbrl();
         let dias = (ks['^BVSP'] || []).filter(d => d >= ini.slice(0, 10) || true).slice(-260); if (!dias.length || dias[dias.length - 1] < hoje) dias = [...dias, hoje];
-        const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxD(m.data) }) : m; });
-        const precoDia = (id, d) => { const a = ativoPor(id); if (!a) return null; if (d === hoje) { const p = precoBRL(id); if (p != null) return p; } const s0 = sim(a); if (!s0) return null; const v = ult(s0, d); return v == null ? null : COTAVEL_US.includes(a.classe) ? v * fxD(d) : v; };
-        DB.sd = { lido: Date.now(), sd: window.LXCalc.serieMensal(movs, dias, precoDia) };
+        const movs = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' && B !== 'US' ? Object.assign({}, m, { fx: fxD(m.data) }) : m; });
+        const precoDia = (id, d) => { const a = ativoPor(id); if (!a) return null; if (d === hoje) { const p = precoB(id, B); if (p != null) return p; } const s0 = sim(a); if (!s0) return null; const v = ult(s0, d); return v == null ? null : COTAVEL_US.includes(a.classe) ? v * fxD(d) : v; };
+        DB.sd = { b: B, lido: Date.now(), sd: window.LXCalc.serieMensal(movs, dias, precoDia) };
         return DB.sd;
     }
     const mesAntK = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
@@ -1061,7 +1085,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         tic(); window.__lxCont = setInterval(tic, 1000);
     }
     async function montarVisao() {
-        const moe = PREFS.visaoMoeda || 'BRL', fxv = usdbrl(), cv = v => moe === 'USD' && fxv ? v / fxv : v, pre = moe === 'USD' ? 'US$ ' : 'R$ ';
+        const BV = blocoAtivo() || 'BR', cv = v => v, pre = BV === 'US' ? 'US$ ' : 'R$ ';
         // contagem regressiva do próximo evento
         contagem();
         // seu dia de trader
@@ -1227,12 +1251,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             <p class="small muted" style="margin:0 0 10px">Defina quanto quer em cada grupo (a soma fecha 100%). O painel mostra a distância de hoje até o alvo e como dividir o próximo aporte sem precisar vender nada. Grupo com alvo vazio fica fora da conta.</p>
             <div style="overflow-x:auto"><table class="rb"><thead><tr><th>Grupo</th><th class="r">Hoje</th><th class="r">Alvo</th><th class="rb-b" style="min-width:110px"></th><th class="r rb-d">Diferença</th>${div ? '<th class="r">No aporte</th>' : ''}</tr></thead><tbody>
             ${vis.map(g => { const fora = soma > 0 && !g.alvoPct, hp = fora ? (total ? g.atual / total * 100 : 0) : base ? g.atual / base * 100 : 0, dif = base * g.alvoPct / 100 - g.atual;
-                const dTxt = fora ? 'fora da conta' : ok ? (Math.abs(dif) < base * 0.01 ? 'no alvo' : (dif > 0 ? 'faltam ' : 'sobram ') + brl(Math.abs(dif))) : '';
-                return `<tr><td>${esc(g.nome)}<div class="muted small pv">${brl(g.atual)}</div>${dTxt ? `<div class="rb-dm small pv ${fora ? 'muted' : dif > 0 && Math.abs(dif) >= base * 0.01 ? 'gold' : Math.abs(dif) >= base * 0.01 ? 'neg' : ''}">${dTxt}</div>` : ''}</td><td class="r num">${num(hp, 1)}%</td>
+                const dTxt = fora ? 'fora da conta' : ok ? (Math.abs(dif) < base * 0.01 ? 'no alvo' : (dif > 0 ? 'faltam ' : 'sobram ') + din(Math.abs(dif))) : '';
+                return `<tr><td>${esc(g.nome)}<div class="muted small pv">${din(g.atual)}</div>${dTxt ? `<div class="rb-dm small pv ${fora ? 'muted' : dif > 0 && Math.abs(dif) >= base * 0.01 ? 'gold' : Math.abs(dif) >= base * 0.01 ? 'neg' : ''}">${dTxt}</div>` : ''}</td><td class="r num">${num(hp, 1)}%</td>
                 <td class="r"><input class="rb-in" data-rb="${g.k}" type="number" min="0" max="100" step="1" inputmode="decimal" value="${g.alvoPct || ''}" placeholder="0" aria-label="Alvo de ${esc(g.nome)} em %"></td>
                 <td class="rb-b"><div class="rb-bar"><i style="width:${Math.min(100, hp).toFixed(1)}%"></i>${g.alvoPct ? `<b style="left:${Math.min(100, g.alvoPct).toFixed(1)}%"></b>` : ''}</div></td>
-                <td class="r num pv rb-d ${fora ? 'muted' : ok ? (Math.abs(dif) < base * 0.01 ? '' : dif > 0 ? 'gold' : 'neg') : 'muted'}">${fora ? '<span class="small">fora da conta</span>' : ok ? (Math.abs(dif) < base * 0.01 ? 'no alvo' : (dif > 0 ? 'faltam ' : 'sobram ') + brl(Math.abs(dif))) : '—'}</td>
-                ${div ? `<td class="r num pv ${div[g.k] > 0.5 ? 'pos' : 'muted'}">${div[g.k] > 0.5 ? brl(div[g.k]) : '—'}</td>` : ''}</tr>`; }).join('')}
+                <td class="r num pv rb-d ${fora ? 'muted' : ok ? (Math.abs(dif) < base * 0.01 ? '' : dif > 0 ? 'gold' : 'neg') : 'muted'}">${fora ? '<span class="small">fora da conta</span>' : ok ? (Math.abs(dif) < base * 0.01 ? 'no alvo' : (dif > 0 ? 'faltam ' : 'sobram ') + din(Math.abs(dif))) : '—'}</td>
+                ${div ? `<td class="r num pv ${div[g.k] > 0.5 ? 'pos' : 'muted'}">${div[g.k] > 0.5 ? din(div[g.k]) : '—'}</td>` : ''}</tr>`; }).join('')}
             </tbody></table></div>
             ${outros.length ? `<details class="small" style="margin-top:6px"><summary class="muted">Incluir outro grupo</summary><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${outros.map(g => `<label class="small">${esc(g.nome)} <input class="rb-in" data-rb="${g.k}" type="number" min="0" max="100" step="1" inputmode="decimal" placeholder="0" style="width:70px"> %</label>`).join('')}</div></details>` : ''}
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:10px">
@@ -1294,7 +1318,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const porA = {}, meses = {};
         for (let i = 1; i <= 12; i++) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i); meses[d.toLocaleDateString('sv-SE').slice(0, 7)] = 0; }
         DB.movs.filter(m => ['dividendo', 'jcp', 'rendimento'].includes(m.tipo) && m.data >= lim && m.data <= h).forEach(m => {
-            const a = ativoPor(m.ativo_id); if (!a) return; const hoje = (DB.pos.get(a.id) || {}).qtd || 0; if (hoje <= 0) return;
+            const a = ativoPor(m.ativo_id); if (!a || !naBloco(a)) return; const hoje = (DB.pos.get(a.id) || {}).qtd || 0; if (hoje <= 0) return;
             const qd = qtdEm(a.id, m.data); if (qd <= 0) return;
             const v = Number(m.valor || 0) / qd * hoje * (fx(a) || 0); if (!(v > 0)) return;
             const o = porA[a.id] = porA[a.id] || { a, v: 0, n: 0, meses: new Set() }; o.v += v; o.n++;
@@ -1308,15 +1332,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const W = 720, H = 140, ks = Object.keys(meses), bw = W / 12;
         return `<div class="panel" style="margin-top:14px"><h2>Previsão para os próximos 12 meses <span class="pill">ESTIMATIVA</span></h2>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
-                <div class="pc-k"><div class="muted small">Total previsto</div><div class="num pv gold" style="font-size:18px;font-weight:700">${brl(tot)}</div><div class="small muted">${L.length} ativo(s) pagadores</div></div>
-                <div class="pc-k"><div class="muted small">Média por mês</div><div class="num pv" style="font-size:18px;font-weight:700">${brl(tot / 12)}</div><div class="small muted">renda passiva estimada</div></div>
+                <div class="pc-k"><div class="muted small">Total previsto</div><div class="num pv gold" style="font-size:18px;font-weight:700">${din(tot)}</div><div class="small muted">${L.length} ativo(s) pagadores</div></div>
+                <div class="pc-k"><div class="muted small">Média por mês</div><div class="num pv" style="font-size:18px;font-weight:700">${din(tot / 12)}</div><div class="small muted">renda passiva estimada</div></div>
                 <div class="pc-k"><div class="muted small">Yield sobre o patrimônio</div><div class="num" style="font-size:18px;font-weight:700">${pat ? pct(tot / pat * 100) : '—'}</div><div class="small muted">previsto ÷ valor de hoje</div></div></div>
             <svg viewBox="0 0 ${W} ${H + 22}" style="width:100%;height:auto" role="img" aria-label="Proventos previstos por mês">
-            ${ks.map((k, i) => { const v = meses[k], hh = v / mx * H, x = i * bw; return `<rect x="${(x + 4).toFixed(1)}" y="${(H - hh).toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${Math.max(0, hh).toFixed(1)}" fill="var(--gold)" opacity=".75"><title>${MS[+k.slice(5) - 1]}/${k.slice(2, 4)}: ${brl(v)}</title></rect>
+            ${ks.map((k, i) => { const v = meses[k], hh = v / mx * H, x = i * bw; return `<rect x="${(x + 4).toFixed(1)}" y="${(H - hh).toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${Math.max(0, hh).toFixed(1)}" fill="var(--gold)" opacity=".75"><title>${MS[+k.slice(5) - 1]}/${k.slice(2, 4)}: ${din(v)}</title></rect>
                 <text x="${(x + bw / 2).toFixed(1)}" y="${H + 15}" fill="var(--muted)" font-size="15" text-anchor="middle" font-family="JetBrains Mono, monospace">${MS[+k.slice(5) - 1]}</text>`; }).join('')}
             <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line2)"/></svg>
             <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Ativo</th><th class="r">Previsto 12m</th><th class="r">Por mês</th><th>Meses de pagamento</th></tr></thead><tbody>
-            ${L.map(o => `<tr><td class="mono"><b>${esc(o.a.codigo)}</b></td><td class="r num pv">${brl(o.v)}</td><td class="r num pv">${brl(o.v / 12)}</td><td class="small">${[...o.meses].sort((x, y) => x - y).map(m => MS[m - 1]).join(', ')}</td></tr>`).join('')}
+            ${L.map(o => `<tr><td class="mono"><b>${esc(o.a.codigo)}</b></td><td class="r num pv">${din(o.v)}</td><td class="r num pv">${din(o.v / 12)}</td><td class="small">${[...o.meses].sort((x, y) => x - y).map(m => MS[m - 1]).join(', ')}</td></tr>`).join('')}
             </tbody></table></div>
             <p class="small muted" style="margin:8px 0 0">Conta: o que cada ativo pagou por cota nos últimos 12 meses × as cotas que você tem hoje, repetido nos mesmos meses. Empresas mudam o valor e a data; trate como ordem de grandeza, não como promessa.</p></div>`;
     }
@@ -1352,28 +1376,28 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     async function montarMeta() {
         const box = $('meta'); if (!box) return;
         const { sm } = await serieCarteira(); if (!$('meta')) return;
-        const meta = PREFS.meta || {}, M = projetarMeta(sm, meta);
+        const chM = blocoAtivo() === 'US' ? 'metaUS' : 'meta', meta = PREFS[chM] || {}, M = projetarMeta(sm, meta);
         const mesAno = k => { const [y, m] = [Math.floor(k / 12), k % 12], d = new Date(); d.setMonth(d.getMonth() + k); return d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }); };
-        box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2 style="margin:0">Meta de patrimônio <span class="pill">SIMULAÇÃO</span></h2></div>
-            <div class="fgrid" style="margin-top:8px"><label>Quero chegar a (R$)<input id="mt-v" type="number" min="0" step="1000" inputmode="decimal" value="${meta.valor || ''}" placeholder="ex.: 500000"></label>
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2 style="margin:0">Meta de patrimônio · ${BLOCO_NOME[blocoAtivo() || 'BR']} <span class="pill">SIMULAÇÃO</span></h2></div>
+            <div class="fgrid" style="margin-top:8px"><label>Quero chegar a (${blocoAtivo() === 'US' ? 'US$' : 'R$'})<input id="mt-v" type="number" min="0" step="1000" inputmode="decimal" value="${meta.valor || ''}" placeholder="ex.: 500000"></label>
                 <label>Até<input id="mt-d" type="month" value="${(meta.data || '').slice(0, 7)}"></label>
                 <label>Rentabilidade anual da projeção (%)<input id="mt-t" type="number" step="0.1" inputmode="decimal" value="${meta.taxa ?? ''}" placeholder="vazio = a sua dos últimos 12 meses"></label></div>
             ${!M ? '<p class="small muted" style="margin:8px 0 0">Informe o valor e a data para ver se o seu ritmo de aportes e de rentabilidade chega lá.</p>' : `
             <div style="margin-top:12px;height:12px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${M.pct.toFixed(1)}%;background:var(--gold)"></div></div>
-            <div class="small" style="display:flex;justify-content:space-between;margin-top:4px"><span class="pv">${brl(M.P)} hoje (${num(M.pct, 1)}%)</span><span class="pv">meta ${brl(meta.valor)}</span></div>
+            <div class="small" style="display:flex;justify-content:space-between;margin-top:4px"><span class="pv">${din(M.P)} hoje (${num(M.pct, 1)}%)</span><span class="pv">meta ${din(meta.valor)}</span></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px">
-                <div class="pc-k"><div class="muted small">No ritmo atual, em ${mesAno(M.n)}</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${brl(M.proj)}</div><div class="small muted">${M.ok ? 'chega na meta' : `${num(M.proj / meta.valor * 100, 0)}% da meta`}</div></div>
-                <div class="pc-k"><div class="muted small">Aporte médio (${M.meses12} meses)</div><div class="num pv" style="font-size:18px;font-weight:700">${brl(M.aporte)}/mês</div><div class="small muted">rentabilidade ${num(M.rAno * 100, 1)}% ao ano${meta.taxa == null ? ' (a sua)' : ' (a informada)'}</div></div>
-                <div class="pc-k"><div class="muted small">Aporte necessário para a meta</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${brl(M.aporteNec)}/mês</div><div class="small muted">${M.ok ? 'você já aporta o suficiente' : `${brl(M.aporteNec - M.aporte)} a mais por mês`}</div></div>
+                <div class="pc-k"><div class="muted small">No ritmo atual, em ${mesAno(M.n)}</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${din(M.proj)}</div><div class="small muted">${M.ok ? 'chega na meta' : `${num(M.proj / meta.valor * 100, 0)}% da meta`}</div></div>
+                <div class="pc-k"><div class="muted small">Aporte médio (${M.meses12} meses)</div><div class="num pv" style="font-size:18px;font-weight:700">${din(M.aporte)}/mês</div><div class="small muted">rentabilidade ${num(M.rAno * 100, 1)}% ao ano${meta.taxa == null ? ' (a sua)' : ' (a informada)'}</div></div>
+                <div class="pc-k"><div class="muted small">Aporte necessário para a meta</div><div class="num pv ${M.ok ? 'pos' : 'gold'}" style="font-size:18px;font-weight:700">${din(M.aporteNec)}/mês</div><div class="small muted">${M.ok ? 'você já aporta o suficiente' : `${din(M.aporteNec - M.aporte)} a mais por mês`}</div></div>
                 <div class="pc-k"><div class="muted small">No ritmo atual, chega em</div><div class="num" style="font-size:18px;font-weight:700">${M.quando == null ? 'mais de 50 anos' : M.quando === 0 ? 'já chegou' : mesAno(M.quando)}</div><div class="small muted">mantendo aporte e rentabilidade</div></div></div>
             <p class="small muted" style="margin:8px 0 0">Projeção educacional com juros compostos: patrimônio de hoje e o aporte médio dos últimos meses rendendo a taxa acima (a sua rentabilidade média mensal dos últimos 12 meses, limitada a 0%–2% ao mês, se você não informar outra). Não considera inflação nem IR futuro: para pensar em valores de hoje, informe uma rentabilidade real (descontada a inflação).</p>`}`;
-        const salvar = () => { const v = Number($('mt-v').value), d = $('mt-d').value, t = $('mt-t').value; PREFS.meta = v > 0 && d ? { valor: v, data: d + '-01', taxa: t === '' ? null : Number(t) } : null; clearTimeout(box._t); box._t = setTimeout(() => { salvarPrefs(true); montarMeta(); }, 700); };
+        const salvar = () => { const v = Number($('mt-v').value), d = $('mt-d').value, t = $('mt-t').value; PREFS[chM] = v > 0 && d ? { valor: v, data: d + '-01', taxa: t === '' ? null : Number(t) } : null; clearTimeout(box._t); box._t = setTimeout(() => { salvarPrefs(true); montarMeta(); }, 700); };
         ['mt-v', 'mt-d', 'mt-t'].forEach(id => $(id).addEventListener('change', salvar));
     }
     /* ---------- resumo do mês que fechou: aparece na Visão geral nos primeiros dias do mês (o aviso no celular sai no dia 1º) ---------- */
     const mesAnterior = () => { const h = new Date().toLocaleDateString('sv-SE', BRT), y = +h.slice(0, 4), m = +h.slice(5, 7); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
     async function resumoDoMes(mes) {
-        const { H, sm } = await serieCarteira(), x = sm.find(e => e.mes === mes); if (!x) return null;
+        const { H, sm } = await serieCarteira('BR'), x = sm.find(e => e.mes === mes); if (!x) return null;
         const i = sm.indexOf(x), ant = i > 0 ? sm[i - 1] : null;
         const RM = window.LXCalc.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativoPor(id) || {}).classe] || null), IR = RM.meses.find(m => m.mes === mes);
         const [y, m] = mes.split('-').map(Number), prox = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
@@ -1400,7 +1424,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + num(v * 100, 2) + '%';
         const k = (t, v, s, c) => `<div class="pc-k"><div class="muted small">${t}</div><div class="num pv ${c || ''}" style="font-size:18px;font-weight:700">${v}</div>${s ? `<div class="small muted">${s}</div>` : ''}</div>`;
         box.innerHTML = `<section class="panel rs-mes" style="margin-bottom:14px;border-color:var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-                <h2 style="margin:0">Resumo de ${nm(mes)} <span class="src">MÊS FECHADO</span></h2>
+                <h2 style="margin:0">Resumo de ${nm(mes)} <span class="src">MÊS FECHADO · BRASIL (R$)</span></h2>
                 <button type="button" class="rs-mes-ab" aria-expanded="false" onclick="const s=this.closest('.rs-mes');s.classList.toggle('aberto');this.setAttribute('aria-expanded',s.classList.contains('aberto'));this.textContent=s.classList.contains('aberto')?'Fechar':'${brl(R.pat).replace(/'/g, '')} · ${pc(R.r)} ▸'">${brl(R.pat)} · ${pc(R.r)} ▸</button>
                 <div style="display:flex;gap:8px"><a class="btn" href="#/relatorios" id="rs-rel">Relatório completo</a><button class="btn" id="rs-ok" type="button">Dispensar</button></div></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px">
@@ -1562,21 +1586,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     async function montarEvolucao() {
         const box = $('evo'); if (!box) return;
-        if (!DB.movs.length) { box.innerHTML = '<h2>Evolução patrimonial</h2><p class="muted small">Aparece quando houver movimentações lançadas.</p>'; return; }
+        const B = blocoAtivo(), MB = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B));
+        if (!MB.length) { box.innerHTML = '<h2>Evolução patrimonial</h2><p class="muted small">Aparece quando houver movimentações lançadas.</p>'; return; }
         const H = await carregarHistorico(); if (!$('evo')) return;
-        const ini = DB.movs.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+        const ini = MB.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
         const meses = []; for (let y = +ini.slice(0, 4), mm = +ini.slice(5, 7); ; mm++) { if (mm > 12) { mm = 1; y++; } const k = `${y}-${String(mm).padStart(2, '0')}`; if (k > atual) break; meses.push(k); }
         while (meses.length > 60) meses.shift();
-        const fxMes = mes => (H.px['BRL=X'] || {})[mes] || usdbrl();
-        const movs = DB.movs.map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
-        const precoMes = (id, mes) => {
-            const a = ativoPor(id); if (!a) return null;
-            if (mes === atual) { const p = precoBRL(id); if (p != null) return p; }
-            if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
-            if (a.classe === 'previdencia') return precoPrevMes(a, mes);
-            if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; }
-            return null;
-        };
+        const { movs, precoMes } = baseSerie(H, B, atual);
         const smTodo = window.LXCalc.serieMensal(movs, meses, precoMes);
         if (!smTodo.length) return;
         // filtro de período: recomeça a rentabilidade, os aportes e os índices a partir do primeiro mês da janela
@@ -1614,11 +1630,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const faltaBench = bench.some(b => !b.temCdi) ? ' O CDI e o IPCA do mês corrente entram quando o Banco Central divulga.' : '';
         box.innerHTML = `<h2>Evolução patrimonial <span class="src">${sm.length} ${sm.length === 1 ? 'MÊS' : 'MESES'} · DESDE ${rot(sm[0].mes).toUpperCase()}</span></h2>
             <div class="seg" id="evo-per" style="margin-bottom:12px">${PER.map(([k, t]) => `<button type="button" class="${per === k ? 'on' : ''}" data-per="${k}">${t}</button>`).join('')}</div>
-            ${base ? `<p class="small muted" style="margin:-4px 0 12px">Período começa com o patrimônio de ${rot(smTodo[k0 - 1].mes)}: <span class="num pv">${brl(base)}</span>. Rentabilidade, aportes e índices contam a partir daí.</p>` : ''}
+            ${base ? `<p class="small muted" style="margin:-4px 0 12px">Período começa com o patrimônio de ${rot(smTodo[k0 - 1].mes)}: <span class="num pv">${din(base)}</span>. Rentabilidade, aportes e índices contam a partir daí.</p>` : ''}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px">
-                <div><div class="muted small">Patrimônio</div><div class="num pv" style="font-weight:700">${brl(ult.patrimonio)}</div></div>
-                <div><div class="muted small">Aportes líquidos${base ? ' no período' : ''}</div><div class="num pv" style="font-weight:700">${brl(aportesPer)}</div></div>
-                <div><div class="muted small">${base ? 'Ganho no período' : 'Ganho (patrimônio − aportes)'}</div><div class="num pv ${cls(ganho)}" style="font-weight:700">${brl(ganho)}</div></div>
+                <div><div class="muted small">Patrimônio</div><div class="num pv" style="font-weight:700">${din(ult.patrimonio)}</div></div>
+                <div><div class="muted small">Aportes líquidos${base ? ' no período' : ''}</div><div class="num pv" style="font-weight:700">${din(aportesPer)}</div></div>
+                <div><div class="muted small">${base ? 'Ganho no período' : 'Ganho (patrimônio − aportes)'}</div><div class="num pv ${cls(ganho)}" style="font-weight:700">${din(ganho)}</div></div>
                 <div><div class="muted small">Rentabilidade no período</div><div class="num ${cls(ult.acum)}" style="font-weight:700">${pct(ult.acum * 100)}</div></div>
                 <div><div class="muted small">CDI · IPCA no período</div><div class="num" style="font-weight:700">${pct(bU.cdi * 100)} · ${pct(bU.ipca * 100)}</div></div>
                 ${ibov || ifix ? `<div><div class="muted small">Ibovespa · IFIX no período</div><div class="num" style="font-weight:700">${ibov ? pct(ibov[ibov.length - 1] * 100) : '—'} · ${ifix ? pct(ifix[ifix.length - 1] * 100) : '—'}</div></div>` : ''}
@@ -1626,7 +1642,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             <div class="grid g2"><div><div style="margin-bottom:6px">${leg('var(--gold)', 'Patrimônio')}${leg('#9299A6', base ? 'Patrimônio inicial + aportes' : 'Aportes acumulados', 1)}</div><div class="pv">${g1}</div></div>
                 <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg('#E8E3D3', 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
             <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte</th><th class="r">Proventos</th><th class="r">Rentab. mês</th><th class="r">CDI mês</th><th class="r">Ibovespa mês</th><th class="r">IFIX mês</th><th class="r">Acumulado</th></tr></thead><tbody>
-                ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${brl(x.patrimonio)}</td><td class="r num pv">${x.aporte ? brl(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? brl(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num">${pct(varMes('IBOV', x.mes) == null ? null : varMes('IBOV', x.mes) * 100)}</td><td class="r num">${pct(varMes('IFIX', x.mes) == null ? null : varMes('IFIX', x.mes) * 100)}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
+                ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${din(x.patrimonio)}</td><td class="r num pv">${x.aporte ? din(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? din(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num">${pct(varMes('IBOV', x.mes) == null ? null : varMes('IBOV', x.mes) * 100)}</td><td class="r num">${pct(varMes('IFIX', x.mes) == null ? null : varMes('IFIX', x.mes) * 100)}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
             <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433). Ibovespa e IFIX: B3, fechamento do último dia do mês (os dois índices já incluem os proventos reinvestidos).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;
         box.querySelectorAll('[data-per]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('lx-pro-evo-per', b.dataset.per); } catch (_) { } montarEvolucao(); }));
     }
@@ -2207,9 +2223,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
-        $, esc, num, pct, cls, brl, BRT, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
+        $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
-        sugestoesFII: () => sugestoesFII(), resumoPat: () => resumoPat(), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: () => serieCarteira(), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
+        sugestoesFII: () => sugestoesFII(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -2236,7 +2252,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + html; if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
@@ -2248,11 +2264,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             if (error) return alertar('Não foi possível corrigir: ' + error.message);
             Object.assign(a, { classe: nova, moeda: 'USD', pais: 'US' }); DB.cache = null; await carregarPatrimonio(); render();
         }));
+        document.querySelectorAll('#main [data-bloco]').forEach(b => b.onclick = () => { if (PREFS.bloco === b.dataset.bloco || (!PREFS.bloco && b.dataset.bloco === 'BR')) return; PREFS.bloco = b.dataset.bloco; salvarPrefs(); VIEW.clear(); render(); });
         if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
         if (m.id === 'visao') {
             const irOk = $('vs-irpf-ok'); if (irOk) irOk.onclick = () => { PREFS.irpfVisto = +new Date().toLocaleDateString('sv-SE', BRT).slice(0, 4); salvarPrefs(); const c = $('vs-irpf'); if (c) c.remove(); };
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });
-            document.querySelectorAll('[data-vmoe]').forEach(b => b.onclick = () => { PREFS.visaoMoeda = b.dataset.vmoe; salvarPrefs(); render(); });
             montarResumoMensal().catch(() => { });
             montarPregao().catch(() => { const b = $('vs-pregao'); if (b) b.hidden = true; });
             montarManchetes().catch(() => { const b = $('vs-news'); if (b) b.hidden = true; });
@@ -2326,8 +2342,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa', num(p[p.length - 1][1], 0), v]); }
         if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar', num(p[p.length - 1][1], 4), v]); }
         s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
-        let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat().linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
-        const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Sua carteira hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
+        let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
+        const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Carteira Brasil hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
         f.innerHTML = `<div class="faixa-in">${h}${h}</div>`;
         relogio();
     }

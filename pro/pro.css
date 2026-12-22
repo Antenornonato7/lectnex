@@ -1484,3 +1484,11 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .ct-ac-tl li { grid-template-columns: 14px 96px minmax(0, 1fr) auto; } .ct-ac-tl .ct-h { white-space: nowrap; }
 .ct-ac-tl li.neg > i { background: var(--neg); border-color: var(--neg); } .ct-ac-tl li.neg b { color: var(--neg); }
 @media (max-width: 640px) { .ct-ac-tl li { grid-template-columns: 14px 88px minmax(0, 1fr) auto; gap: 8px; } }
+
+/* 22/12/2026 · Brasil (R$) e EUA (US$) como blocos separados nas telas da carteira */
+.bloco-bar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; }
+.bloco-bar .seg { margin-left: 0; }
+.bloco-bar .seg button { padding: 8px 14px; min-height: 38px; font-size: 13px; }
+.bloco-bar .seg button small { font-weight: 500; opacity: .75; margin-left: 2px; }
+.ct-mid.ct-us { margin-top: 2px; font-size: 16px; }
+@media (max-width: 860px) { .bloco-bar .seg { width: 100%; } .bloco-bar .seg button { flex: 1; min-height: 44px; } .bloco-bar > span { width: 100%; } }

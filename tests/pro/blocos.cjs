@@ -1,0 +1,58 @@
+// Blocos Brasil (R$) e EUA (US$) na carteira do PRO: nunca somados. Roda na prévia com dados de demonstração.
+// Uso: node tests/pro/blocos.cjs http://localhost:8770 [pasta-prints]
+const pw = require('playwright');
+const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3];
+const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
+const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
+(async () => {
+    const perfis = [
+        { nome: 'computador', motor: 'chromium', opt: { viewport: { width: 1440, height: 900 } } },
+        { nome: 'android', motor: 'chromium', opt: pw.devices['Pixel 7'] },
+        { nome: 'iphone', motor: 'webkit', opt: pw.devices['iPhone 14'] }
+    ];
+    for (const pf of perfis) {
+        const br = await pw[pf.motor].launch(), ctx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }, pf.opt)), p = await ctx.newPage();
+        p.on('pageerror', e => erro(`${pf.nome} pageerror: ${e.message}`));
+        await p.route(/fonts\.(googleapis|gstatic)\.com|brapi\.dev|bcb\.gov\.br/, r => r.abort());
+        const ir = async (hash, espera) => { await p.goto(BASE + '/index.html' + hash); await p.waitForTimeout(espera || 2500); };
+        const foto = async n => { if (OUT) await p.screenshot({ path: `${OUT}/${pf.nome}-${n}.png`, fullPage: n.startsWith('patrimonio') || n.startsWith('metas') }); };
+        const texto = async () => p.locator('#main').innerText();
+        // Patrimônio · Brasil (padrão)
+        await ir('#/patrimonio', 3500);
+        if (!(await p.locator('#main [data-bloco="BR"].on').count())) erro(`${pf.nome}: barra de bloco ausente ou Brasil não marcado`); else ok(`${pf.nome}: barra Brasil | EUA`);
+        let t = await texto();
+        if (US.some(c => t.includes(c))) erro(`${pf.nome}: ativo em dólar aparece no bloco Brasil`); else ok(`${pf.nome}: bloco Brasil sem ativos em dólar`);
+        if (!BR.some(c => t.includes(c))) erro(`${pf.nome}: bloco Brasil sem os ativos em real`);
+        if (/US\$/.test(t)) erro(`${pf.nome}: US$ no bloco Brasil`);
+        if (await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) erro(`${pf.nome}: página passa da largura da tela`);
+        await foto('patrimonio-brasil');
+        // troca para EUA
+        await p.locator('#main [data-bloco="US"]').first().click(); await p.waitForTimeout(3000);
+        t = await texto();
+        if (BR.some(c => t.includes(c))) erro(`${pf.nome}: ativo em real aparece no bloco EUA`); else ok(`${pf.nome}: bloco EUA sem ativos em real`);
+        if (!US.some(c => t.includes(c))) erro(`${pf.nome}: bloco EUA sem os ativos em dólar`);
+        if (!/US\$/.test(t)) erro(`${pf.nome}: bloco EUA sem US$`); else ok(`${pf.nome}: bloco EUA em dólar`);
+        if (/R\$\s?\d/.test(t.replace(/Dólar a R\$ [\d.,]+/g, ''))) erro(`${pf.nome}: valor em R$ dentro do bloco EUA`);
+        await foto('patrimonio-eua');
+        // a escolha fica lembrada nas outras telas
+        for (const [h, n] of [['#/visao', 'visao-eua'], ['#/ativos', 'posicoes-eua'], ['#/dividendos', 'proventos-eua'], ['#/metas', 'metas-eua'], ['#/rentabilidade', 'rentabilidade-eua']]) {
+            await ir(h, 3500); t = await texto();
+            if (BR.some(c => t.includes(c)) && h !== '#/visao') erro(`${pf.nome} ${h}: ativo em real no bloco EUA`);
+            if (!(await p.locator('#main [data-bloco="US"].on').count())) erro(`${pf.nome} ${h}: bloco EUA não ficou lembrado`);
+            await foto(n);
+        }
+        ok(`${pf.nome}: EUA lembrado em Visão geral, Posições, Proventos, Metas e Rentabilidade`);
+        await ir('#/visao', 3500); await p.locator('#main [data-bloco="BR"]').first().click(); await p.waitForTimeout(3000); await foto('visao-brasil');
+        await ir('#/metas', 3000); await foto('metas-brasil');
+        // Central: os dois blocos lado a lado, nunca somados
+        await ir('#/central', 3500); t = await texto();
+        if (!/US\$/.test(t)) erro(`${pf.nome}: Central sem o valor em dólar`); else ok(`${pf.nome}: Central mostra Brasil e EUA separados`);
+        await foto('central');
+        // telas fora do bloco continuam iguais (Lançamentos e Câmbio veem tudo)
+        await ir('#/movimentacoes', 3000); t = await texto();
+        if (await p.locator('#main [data-bloco]').count()) erro(`${pf.nome}: barra de bloco apareceu em Lançamentos`); else ok(`${pf.nome}: Lançamentos sem barra de bloco`);
+        await br.close();
+    }
+    console.log(falhas.length ? `\n${falhas.length} FALHA(S)` : '\nBLOCOS OK');
+    process.exit(falhas.length ? 1 : 0);
+})();
