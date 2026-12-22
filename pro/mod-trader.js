@@ -680,5 +680,5 @@
         };
         function $id(i) { return document.getElementById(i); }
     }
-    window.LXPRO_TRADER = { trades, tradesIR, metricas, risco, calc, ATIVOS };
+    window.LXPRO_TRADER = { trades, tradesIR, metricas, risco, calc, ATIVOS, contas, contaDe, contaIR };
 })();

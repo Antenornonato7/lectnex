@@ -1396,6 +1396,26 @@ html[data-visual="terminal"] .main { padding: 20px 24px 52px !important; }
   .ct-big { font-size: 24px; }
 }
 
+/* Central · Resumo do Trading Desk (semana por conta) */
+.td-sem { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.td-sub { margin: 3px 0 0; }
+.td-tg { flex: none; } .td-tg button { white-space: nowrap; }
+.td-l { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.td-c { display: grid; grid-template-columns: minmax(0, 1.5fr) 130px repeat(2, minmax(0, .7fr)) minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 12px 4px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); text-align: left; font: inherit; cursor: pointer; border-radius: 0; }
+.td-c:hover { background: var(--surface); }
+.td-n { display: flex; align-items: center; gap: 8px; min-width: 0; } .td-n b { font: 700 14px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-g .ct-spark { height: 34px; }
+.td-k { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .td-k b { font: 700 15px var(--mono); } .td-k small { font-size: 11px; }
+.td-r { text-align: right; align-items: flex-end; } .td-r b { font-size: 17px; }
+.td-nota { margin: 0; }
+@media (max-width: 860px) {
+  .td-sem > .ct-ph { flex-direction: column; align-items: stretch; } .td-tg { display: flex; } .td-tg button { flex: 1; }
+  .td-c { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n r" "g g" "o a"; gap: 6px 12px; padding: 12px 2px; }
+  .td-n { grid-area: n; } .td-r { grid-area: r; } .td-g { grid-area: g; } .td-o { grid-area: o; } .td-a { grid-area: a; align-items: flex-end; }
+  .td-c > .td-k:not(.td-r) { flex-direction: row; align-items: baseline; gap: 6px; }
+  .td-c > .td-k:not(.td-r) b { font-size: 13px; } .td-r .ct-lbl { display: none; }
+}
+
 /* ---------- Meus Indicadores ---------- */
 .in { display: flex; flex-direction: column; gap: 12px; }
 .in-g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .in-g2 > .panel { margin: 0; display: flex; flex-direction: column; gap: 10px; }

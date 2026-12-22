@@ -73,6 +73,39 @@
         return { D, M, R, md, mm, disc, curvaMes, g: D.filter(t => t.liq > 0).length, p: D.filter(t => t.liq < 0).length };
     }
 
+    /* ---------- Resumo do Trading Desk: resultado da semana em cada conta, sem somar uma conta com a outra ---------- */
+    let tdSemana = 0;   // 0 = esta semana, 1 = semana passada (só na tela, não vai para as preferências)
+    const diaMais = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const segundaDe = iso => diaMais(iso, -((new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7));
+    const dm = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+    function resumoContas(ctx, L, ini) {
+        const T = window.LXPRO_TRADER, fim = diaMais(ini, 6), W = L.filter(t => t.data >= ini && t.data <= fim);
+        const nomeDe = t => T.contaDe ? T.contaDe(ctx, t) : (t.conta || 'Sem conta');
+        const G = new Map();
+        (T.contas ? T.contas(ctx) : []).forEach(c => G.set(c.nome, { nome: c.nome, ir: c.ir !== false, L: [] }));
+        W.forEach(t => { const n = nomeDe(t); if (!G.has(n)) G.set(n, { nome: n, ir: t.ir !== false, L: [] }); G.get(n).L.push(t); });
+        return [...G.values()].filter(g => g.L.length).map(g => {
+            const ord = g.L.slice().sort((a, b) => (a.data + (a.hora_entrada || '')).localeCompare(b.data + (b.hora_entrada || '')));
+            let s = 0; const curva = [0].concat(ord.map(t => s += (t.liq || 0)));
+            return Object.assign(g, { m: T.metricas(ord), curva, dias: new Set(ord.map(t => t.data)).size });
+        });
+    }
+    function blocoDesk(ctx, L) {
+        const { esc, num, cls, brl } = ctx, cor = COR(), hj = hojeBRT(), ini = diaMais(segundaDe(hj), -7 * tdSemana), fim = tdSemana ? diaMais(ini, 4) : hj;
+        const C = L ? resumoContas(ctx, L, ini) : null;
+        const sinal = v => (v > 0 ? '+' : '') + brl(v);
+        const linhaConta = g => `<button type="button" class="td-c" data-td-conta="${esc(g.nome)}" title="Abrir o Diário só com ${esc(g.nome)}">
+                <div class="td-n"><b>${esc(g.nome)}</b><span class="ct-tag ${g.ir ? 'acc' : ''}">${g.ir ? 'IR' : 'SEM IR'}</span></div>
+                <div class="td-g">${linha(g.curva, 120, 34, g.m.liq < 0 ? cor.neg : cor.pos, 0)}</div>
+                <div class="td-k td-o"><span class="ct-lbl">Operações</span><b class="num">${g.m.n}</b><small class="muted">${g.dias} ${g.dias > 1 ? 'pregões' : 'pregão'}</small></div>
+                <div class="td-k td-a"><span class="ct-lbl">Acerto</span><b class="num">${g.m.pGanho == null ? '—' : num(g.m.pGanho * 100, 0) + '%'}</b><small class="muted">${g.m.n ? `${g.L.filter(t => t.liq > 0).length}G ${g.L.filter(t => t.liq < 0).length}P` : ''}</small></div>
+                <div class="td-k td-r"><span class="ct-lbl">Resultado líquido</span><b class="num pv ${cls(g.m.liq)}">${sinal(g.m.liq)}</b><small class="muted">custos ${brl(g.m.custos)}</small></div></button>`;
+        return `<section class="panel td-sem"><div class="ct-ph"><div><h2>Resumo do Trading Desk</h2><p class="small muted td-sub">${dm(ini)} a ${dm(fim)} · cada conta separada, sem somar</p></div>
+            <div class="seg td-tg" role="group" aria-label="Semana"><button type="button" data-td-sem="0" class="${tdSemana ? '' : 'on'}">Esta semana</button><button type="button" data-td-sem="1" class="${tdSemana ? 'on' : ''}">Semana passada</button></div></div>
+            ${C == null ? '<p class="small muted">Não foi possível ler o diário agora.</p>' : C.length ? `<div class="td-l">${C.map(linhaConta).join('')}</div><p class="small muted td-nota">Toque numa conta para abrir o Diário só com ela.</p>` : `<div class="empty">Nenhuma operação ${tdSemana ? 'na semana passada' : 'nesta semana ainda'}.</div>`}
+        </section>`;
+    }
+
     /* ---------- pregão e agenda ---------- */
     function pregao() {
         const h = new Date(new Date().toLocaleString('en-US', BRT)), min = h.getHours() * 60 + h.getMinutes(), util = h.getDay() > 0 && h.getDay() < 6;
@@ -149,6 +182,7 @@
         async html(ctx) {
             const { esc, num, pct, cls, brl } = ctx, cor = COR();
             const [tr, _n, ac] = await Promise.all([resumoTrade(ctx).catch(() => null), nomesFit(), acessosRecentes(ctx)]);
+            let todos = null; try { if (window.LXPRO_TRADER) todos = await window.LXPRO_TRADER.trades(ctx); } catch (_) { }
             const fit = resumoFit(), pg = pregao(), hora = new Date().getHours();
             const nome = ctx.nome ? ctx.nome() : '';
             const saud = (hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + esc(nome) : '');
@@ -198,7 +232,11 @@
                 + area('fit/', IC.fit, 'Fit', 'Treino do dia · rotina · progresso', `<b class="ct-mid num">${fit ? fit.mes + ' treino' + (fit.mes === 1 ? '' : 's') : '—'}</b>`, `<span class="small muted">${fit ? 'neste mês' : 'abra o Fit para começar'}</span>`, '')
                 + `</div>`;
             return `<div class="ct"><div class="ct-top"><div><h1 class="ct-ola">${saud}</h1><p class="muted">Meu Dia · ${esc(dataTxt)}</p></div></div>
-                <div class="ct-g3">${blocoPregao}${blocoAgenda}${blocoFit}</div>${areas}${blocoAcessos(ctx, ac)}</div>`;
+                <div class="ct-g3">${blocoPregao}${blocoAgenda}${blocoFit}</div>${window.LXPRO_TRADER ? blocoDesk(ctx, todos) : ''}${areas}${blocoAcessos(ctx, ac)}</div>`;
+        },
+        ligar(ctx) {
+            document.querySelectorAll('[data-td-sem]').forEach(b => b.onclick = () => { tdSemana = +b.dataset.tdSem; ctx.render(); });
+            document.querySelectorAll('[data-td-conta]').forEach(b => b.onclick = () => { ctx.PREFS.contaFiltro = b.dataset.tdConta; ctx.salvarPrefs(); location.hash = '#/diario'; });
         }
     });
 
