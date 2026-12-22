@@ -659,11 +659,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const fxB = (a, B) => a && a.moeda === 'USD' ? (B === 'US' ? 1 : (usdbrl() || null)) : 1;
     const precoB = (id, B) => { const c = DB.cot[id], a = ativoPor(id); if (B === 'US' && a && a.moeda === 'USD') return c && c.preco ? c.preco : null; return precoBRL(id); };
     const fx = a => fxB(a, blocoAtivo());
+    // ativo de bolsa com posição aberta e sem cotação hoje: fica pelo custo ou valor informado em TODOS os meses
+    // (antes o passado usava o histórico de preço e o mês atual o custo, e a rentabilidade saía inventada)
+    const semCotHoje = (id, B) => { const a = ativoPor(id); return !!a && (COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe)) && (DB.pos.get(id) || {}).qtd > 0 && precoB(id, B) == null; };
     // movimentações e preço mensal de um bloco (base da evolução, da rentabilidade e das metas)
     function baseSerie(H, B, atual) {
         const fxMes = mes => B === 'US' ? 1 : (H.px['BRL=X'] || {})[mes] || usdbrl();
         const movs = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' && B !== 'US' ? Object.assign({}, m, { fx: fxMes(m.data.slice(0, 7)) }) : m; });
-        const precoMes = (id, mes) => { const a = ativoPor(id); if (!a) return null; if (mes === atual) { const p = precoB(id, B); if (p != null) return p; }
+        const precoMes = (id, mes) => { const a = ativoPor(id); if (!a || semCotHoje(id, B)) return null; if (mes === atual) { const p = precoB(id, B); if (p != null) return p; }
             if (COTAVEL.includes(a.classe)) return (H.px[a.codigo.toUpperCase() + '.SA'] || {})[mes] ?? null;
             if (a.classe === 'previdencia') return precoPrevMes(a, mes);
             if (COTAVEL_US.includes(a.classe)) { const p = (H.px[symUS(a)] || {})[mes], f = fxMes(mes); return p != null && f ? p * escUS(a.id) * f : null; } return null; };
@@ -1060,11 +1063,29 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         while (meses.length > 60) meses.shift();
         if (ini === '9999-12') return { H, atual, sm: [] };
         const { movs, precoMes } = baseSerie(H, B, atual);
-        return { H, atual, sm: window.LXCalc.serieMensal(movs, meses, precoMes) };
+        return { H, atual, sm: await rentDiaria(window.LXCalc.serieMensal(movs, meses, precoMes), B) };
     }
-    async function serieDiaria() {
-        const B = blocoAtivo();
-        if (DB.sd && DB.sd.b === B && Date.now() - DB.sd.lido < 15 * 6e4) return DB.sd;
+    /* 22/12/2026: a rentabilidade do mês pelo método de Dietz (aporte pesado pelos dias do mês) explode quando a carteira é
+       pequena e recebe um aporte grande (o bloco EUA chegou a +234%). Onde o histórico diário cobre o mês inteiro, o retorno
+       do mês passa a ser o encadeado dos retornos de cada dia (cada aporte conta no dia em que entrou). Sem histórico, fica o Dietz.
+       Vale para blocos só com ativos de bolsa (o EUA hoje); o Brasil, com renda fixa e previdência, segue no Dietz (base grande, estável). */
+    async function rentDiaria(sm, B) {
+        if (!sm.length) return sm;
+        // só quando todo ativo do bloco tem preço diário (bolsa e caixa): renda fixa e previdência sem histórico diário
+        // ficariam pelo custo nos dias anteriores e o ganho todo cairia no dia de hoje. Aí fica o Dietz mensal.
+        const usados = DB.ativos.filter(a => naBloco(a, B) && DB.movs.some(m => m.ativo_id === a.id));
+        if (!usados.length || usados.some(a => !(COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe) || a.classe === 'caixa'))) return sm;
+        let D = null; try { D = await serieDiaria(B); } catch (_) { }
+        const sd = D && D.sd; if (!sd || sd.length < 2) return sm;
+        const ini0 = sd[0].mes, iniBloco = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
+        const porMes = {}; sd.forEach(x => { const k = x.mes.slice(0, 7); porMes[k] = (porMes[k] == null ? 1 : porMes[k]) * (1 + (x.r || 0)); });
+        let acum = 1;
+        return sm.map(x => { const k = x.mes, cobre = porMes[k] != null && ini0 <= (iniBloco > k + '-01' ? iniBloco : k + '-01');
+            const r = cobre ? porMes[k] - 1 : x.r; acum *= 1 + r; return Object.assign({}, x, { r, acum: acum - 1, rDietz: x.r }); });
+    }
+    async function serieDiaria(Bx) {
+        const B = Bx === undefined ? blocoAtivo() : Bx; DB.sdB = DB.sdB || {};
+        const kB = String(B); if (DB.sdB[kB] && Date.now() - DB.sdB[kB].lido < 15 * 6e4) return DB.sdB[kB];
         const usados = DB.ativos.filter(a => DB.movs.some(m => m.ativo_id === a.id));
         const sim = a => COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null;
         let h = {}; try { const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: [...new Set([...usados.map(sim).filter(Boolean), 'BRL=X', '^BVSP'])].slice(0, 40), historico: true, diario: true } }); h = (data && data.historico) || {}; } catch (_) { }
@@ -1074,9 +1095,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const fxD = d => B === 'US' ? 1 : ult('BRL=X', d) || usdbrl();
         let dias = (ks['^BVSP'] || []).filter(d => d >= ini.slice(0, 10) || true).slice(-260); if (!dias.length || dias[dias.length - 1] < hoje) dias = [...dias, hoje];
         const movs = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).map(m => { const a = ativoPor(m.ativo_id); return a && a.moeda === 'USD' && B !== 'US' ? Object.assign({}, m, { fx: fxD(m.data) }) : m; });
-        const precoDia = (id, d) => { const a = ativoPor(id); if (!a) return null; if (d === hoje) { const p = precoB(id, B); if (p != null) return p; } const s0 = sim(a); if (!s0) return null; const v = ult(s0, d); return v == null ? null : COTAVEL_US.includes(a.classe) ? v * fxD(d) : v; };
-        DB.sd = { b: B, lido: Date.now(), sd: window.LXCalc.serieMensal(movs, dias, precoDia) };
-        return DB.sd;
+        // fundo dos EUA lançado pelo nome (ex.: 401(k)) acompanha a cota pública pela mesma escala do preço de hoje (escUS)
+        const precoDia = (id, d) => { const a = ativoPor(id); if (!a || semCotHoje(id, B)) return null; if (d === hoje) { const p = precoB(id, B); if (p != null) return p; } const s0 = sim(a); if (!s0) return null; const v = ult(s0, d); return v == null ? null : COTAVEL_US.includes(a.classe) ? v * escUS(a.id) * fxD(d) : v; };
+        return (DB.sdB[kB] = { b: B, lido: Date.now(), sd: window.LXCalc.serieMensal(movs, dias, precoDia) });
     }
     const mesAntK = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
     function contagem() {
