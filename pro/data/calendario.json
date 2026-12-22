@@ -1,0 +1,205 @@
+{
+  "atualizado_em": "2026-12-21T14:04:41-03:00",
+  "eventos": [
+    {
+      "data": "2026-12-21",
+      "hora": "08h25",
+      "pais": "BR",
+      "evento": "Boletim Focus (BCB)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": "IPCA 2026 em 5,20% (estável) e 2027 em 5,38% (de 5,32%); Selic 2027 em 12,75% (de 13%)",
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "Projeções do mercado para IPCA, Selic, PIB e câmbio; primeira edição após o Relatório de Política Monetária.",
+      "tipo": "focus",
+      "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": "−16,1",
+      "surpresa": null,
+      "data": "2026-12-21",
+      "hora": "12h",
+      "pais": "EU",
+      "evento": "Zona do euro — confiança do consumidor (dez, prévia)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Humor do consumidor europeu; mexe pouco no real, mais via euro e DXY.",
+      "tipo": "confianca-consumidor-ue"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-22",
+      "hora": "04h",
+      "pais": "UK",
+      "evento": "Reino Unido — PIB do 3º tri (final)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Leitura final; efeito no Brasil costuma ser indireto, via libra e DXY.",
+      "tipo": "pib-uk"
+    },
+    {
+      "data": "2026-12-22",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Confiança do consumidor — Conference Board (dez)",
+      "importancia": 1,
+      "anterior": "103,3",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Humor do consumidor americano às vésperas do PCE e do PIB de 23/12.",
+      "tipo": "conference-board",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "IPCA-15 de dezembro (IBGE)",
+      "importancia": 3,
+      "anterior": "0,22% em nov (4,64% em 12 meses)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
+      "tipo": "ipca-15",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
+      "importancia": 2,
+      "anterior": "4,3% anualizado (2ª estimativa)",
+      "consenso": "4,3% anualizado",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Confirmado no calendário do BEA para 8h30 de Nova York (10h30 de Brasília).",
+      "tipo": "pib-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Inflação PCE e renda e gastos pessoais (nov)",
+      "importancia": 3,
+      "anterior": "0,3% m/m e 3,8% a/a (out); núcleo 0,3% m/m e 3,3% a/a",
+      "consenso": "núcleo +0,2% m/m",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12; o mercado vê alta provável em janeiro. Sai junto com o PIB.",
+      "tipo": "pce-eua",
+      "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-23",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Encomendas de bens duráveis (nov)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Sai junto com PCE e PIB; reforça ou suaviza a leitura de atividade nos EUA.",
+      "tipo": "bens-duraveis-eua"
+    },
+    {
+      "data": "2026-12-23",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Vendas de casas novas (nov)",
+      "importancia": 1,
+      "anterior": "701 mil",
+      "consenso": "655 mil",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Termômetro do setor imobiliário americano, sensível aos juros longos.",
+      "tipo": "casas-novas-eua",
+      "surpresa": null
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-24",
+      "hora": "dia todo",
+      "pais": "BR",
+      "evento": "Véspera de Natal — B3 fechada",
+      "importancia": 2,
+      "impacto": {
+        "win": "neutro",
+        "wdo": "neutro",
+        "di": "neutro"
+      },
+      "nota": "Sem pregão no Brasil; nos EUA as bolsas fecham mais cedo. Liquidações ficam para o dia útil seguinte (28/12).",
+      "tipo": "feriado-b3"
+    },
+    {
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "surpresa": null,
+      "data": "2026-12-24",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Pedidos de seguro-desemprego (semanal)",
+      "importancia": 1,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Sai na véspera de Natal, com a B3 fechada e as bolsas americanas fechando mais cedo.",
+      "tipo": "seguro-desemprego"
+    },
+    {
+      "data": "2026-12-25",
+      "hora": "dia todo",
+      "pais": "BR",
+      "evento": "Natal — B3 fechada",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "neutro",
+        "wdo": "neutro",
+        "di": "neutro"
+      },
+      "nota": "Sem pregão no Brasil e nos EUA; mercado volta em 28/12.",
+      "tipo": "feriado-b3",
+      "surpresa": null
+    }
+  ]
+}
