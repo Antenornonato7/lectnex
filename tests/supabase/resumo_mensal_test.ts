@@ -43,3 +43,21 @@ Deno.test('aviso de nova pessoa: hora de Brasília e link para Segurança', () =
     if (!t.corpo.startsWith('convidada@exemplo.com entrou no PRO pela primeira vez (21/12, 10:05, Brasília)')) throw new Error(t.corpo);
     assertEquals(t.url, 'https://lectnex.com.br/pro/#/seguranca');
 });
+
+Deno.test('aviso do treino: dia, horário e fuso', async () => {
+    const { avisoDevido } = await import('../../supabase/functions/resumo-mensal/index.ts');
+    const av = { on: true, dias: [1, 3, 5], hora: '07:00', tz: 'America/Chicago' };
+    assertEquals(avisoDevido(av, new Date('2026-12-21T13:00:00Z')), '2026-12-21');   // segunda 07:00 em Chicago
+    assertEquals(avisoDevido(av, new Date('2026-12-21T13:14:00Z')), '2026-12-21');
+    assertEquals(avisoDevido(av, new Date('2026-12-21T13:15:00Z')), null);           // passou a janela
+    assertEquals(avisoDevido(av, new Date('2026-12-22T13:00:00Z')), null);           // terça não está marcada
+    assertEquals(avisoDevido({ ...av, on: false }, new Date('2026-12-21T13:00:00Z')), null);
+});
+Deno.test('aviso do treino: texto, já treinou e volta da pausa', async () => {
+    const { textoTreino } = await import('../../supabase/functions/resumo-mensal/index.ts');
+    const plan = { next: 1, days: [{ l: 'A', name: 'Superior', ex: [{ s: 3, rest: 90 }] }, { l: 'B', name: 'Inferior', ex: [{ s: 3, rest: 90 }, { s: 3, rest: 90 }, { s: 3, rest: 60 }, { s: 3, rest: 60 }] }] };
+    const agora = new Date('2026-12-21T13:00:00Z'), tz = 'America/Chicago';
+    assertEquals(textoTreino(plan, [Date.parse('2026-12-19T15:00:00Z')], agora, tz)?.corpo, 'Treino B · Inferior: 4 exercícios, 12 séries, cerca de 28 min. Toque para começar.');
+    assertEquals(textoTreino(plan, [Date.parse('2026-12-21T12:00:00Z')], agora, tz), null);
+    assertEquals(textoTreino(plan, [Date.parse('2026-12-14T15:00:00Z')], agora, tz)?.corpo, 'Faz 6 dias sem treinar. Hoje é o treino de volta: corpo inteiro e mais leve. Toque para começar.');
+});

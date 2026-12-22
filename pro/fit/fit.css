@@ -195,3 +195,7 @@ input[type=file]{padding:10px;min-height:44px}
 .ltres s{color:var(--mut);font-size:13px}
 .ltres b{color:var(--tealD);white-space:nowrap}
 .ltsel{font:600 17px Barlow,sans-serif;min-height:52px;padding:0 12px}
+.dsem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dsem button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;padding:0}
+.dsem button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+#avcard a{color:var(--tealD);font-weight:600}

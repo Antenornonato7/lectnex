@@ -155,6 +155,54 @@ async function avisoNovoMembro(sb: any, app: string, key: string) {
     return Response.json({ membro: out.length ? out : 'nenhum primeiro acesso recente' });
 }
 
+// ---------- aviso do treino (Lectnex Fit) ----------
+// A pessoa liga em Fit › Ajustes › Aviso do treino (dias, horário e fuso ficam em fit_dados.dados.aviso). O banco chama este tipo
+// a cada 15 minutos (migração 0026); o aviso sai na rodada que cai dentro dos 15 minutos depois do horário escolhido, uma vez por dia
+// (idempotência do OneSignal), e não sai se já houve treino naquele dia.
+type Aviso = { on?: boolean; dias?: number[]; hora?: string; tz?: string };
+type PlanoFit = { next?: number; days?: { l?: string; name?: string; ex?: { s?: number; rest?: number }[] }[] };
+export function agoraLocal(agora: Date, tz: string): { dia: string; w: number; min: number } {
+    let p: Record<string, string>;
+    try {
+        p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+            .formatToParts(agora).map((x) => [x.type, x.value]));
+    } catch (_) { return agoraLocal(agora, 'America/Sao_Paulo'); }
+    return { dia: `${p.year}-${p.month}-${p.day}`, w: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: Number(p.hour) * 60 + Number(p.minute) };
+}
+export function avisoDevido(av: Aviso | null | undefined, agora: Date): string | null {
+    if (!av || av.on !== true || !Array.isArray(av.dias) || !/^\d{2}:\d{2}$/.test(av.hora || '')) return null;
+    const L = agoraLocal(agora, av.tz || 'America/Sao_Paulo'), [h, m] = (av.hora as string).split(':').map(Number), alvo = h * 60 + m;
+    if (!av.dias.includes(L.w) || L.min < alvo || L.min >= alvo + 15) return null;
+    return L.dia;
+}
+export function textoTreino(plan: PlanoFit | null | undefined, datas: number[], agora: Date, tz: string) {
+    const dias = plan?.days || []; if (!dias.length) return null;
+    const hoje = agoraLocal(agora, tz).dia;
+    if (datas.some((d) => agoraLocal(new Date(d), tz).dia === hoje)) return null;   // já treinou hoje
+    const titulo = 'Lectnex Fit · Hoje é dia de treino', url = 'https://lectnex.com.br/pro/fit/';
+    const ult = datas.length ? Math.max(...datas) : 0, gap = ult ? Math.floor((agora.getTime() - ult) / 864e5) : 0;
+    if (ult && gap >= 5) return { titulo, corpo: `Faz ${gap} dias sem treinar. Hoje é o treino de volta: corpo inteiro e mais leve. Toque para começar.`, url };
+    const d = dias[(plan?.next || 0) % dias.length], ex = d.ex || [], series = ex.reduce((a, x) => a + (Number(x.s) || 0), 0);
+    const min = Math.round(ex.reduce((a, x) => a + (Number(x.s) || 0) * (35 + (Number(x.rest) || 90)), 0) / 60 + ex.length * 1.5);
+    return { titulo, corpo: `Treino ${d.l || ''} · ${d.name || ''}: ${ex.length} exercícios, ${series} séries, cerca de ${min} min. Toque para começar.`, url };
+}
+// deno-lint-ignore no-explicit-any
+async function avisoTreino(sb: any, app: string, key: string) {
+    const agora = new Date(), out: string[] = [];
+    const { data: rows, error } = await sb.from('fit_dados').select('user_id, dados');
+    if (error) return Response.json({ erro: 'leitura do Fit: ' + error.message }, { status: 500 });
+    for (const r of (rows || []) as { user_id: string; dados: { aviso?: Aviso; plan?: PlanoFit } }[]) {
+        const av = r.dados?.aviso, dia = avisoDevido(av, agora);
+        if (!dia) continue;
+        const { data: ses } = await sb.from('fit_sessoes').select('d:dados->date').eq('user_id', r.user_id).eq('apagado', false);
+        const datas = ((ses || []) as { d: unknown }[]).map((x) => Number(x.d)).filter((x) => x > 0);
+        const t = textoTreino(r.dados?.plan, datas, agora, (av as Aviso).tz || 'America/Sao_Paulo');
+        if (!t) { out.push('já treinou hoje ou sem rotina'); continue; }
+        out.push(await push(app, key, r.user_id, `treino:${r.user_id}:${dia}`, t.titulo, t.corpo, t.url));
+    }
+    return Response.json({ treino: out.length ? out : 'ninguém no horário' });
+}
+
 export async function tratar(req: Request): Promise<Response> {
     if (req.method !== 'POST') return new Response('método não permitido', { status: 405 });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -169,6 +217,7 @@ export async function tratar(req: Request): Promise<Response> {
     if (corpo.tipo === 'darf') return lembreteDarf(sb, app, key);
     if (corpo.tipo === 'irpf') return lembreteIrpf(sb, app, key);
     if (corpo.tipo === 'novo_membro') return avisoNovoMembro(sb, app, key);
+    if (corpo.tipo === 'treino') return avisoTreino(sb, app, key);
     const { mes, prox } = mesFechado(new Date()), out: Record<string, string> = {};
     // donos com ativos cadastrados (a preferência fica em pro_config; sem linha lá, o aviso vale como ligado)
     const { data: donos, error: e1 } = await sb.from('pro_ativos').select('user_id');

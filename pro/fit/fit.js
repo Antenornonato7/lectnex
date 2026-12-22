@@ -207,7 +207,7 @@ function gen(p, phase = 0) {
 }
 
 /* ---------- estado ---------- */
-const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, cur:null, upd:0});
+const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, aviso:null, cur:null, upd:0});
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
 if (!S || typeof S !== 'object') S = defaults();
@@ -310,6 +310,21 @@ const SRCN = {sobe:'subir', sua:'sua escolha', ult:'última vez', est:'sugerida'
 const SRCL = {sobe:'o app sugere subir', sua:'sua escolha', ult:'a da última vez', est:'sugerida para você', teste:'calculada pelo seu teste de carga'};
 /* exercícios que servem para o teste: os principais da sua rotina, com carga */
 function ltList() { const seen = new Set(), out = []; for (const d of S.plan?.days || []) for (const x of d.ex) { const E = exOf(x.e); if (!seen.has(x.e) && R1[x.e] && E.t !== 't' && COMP.has(x.slot) && E.e !== 'C') { seen.add(x.e); out.push(x); } } return out; }
+/* aviso do treino no celular: quem envia é o servidor (função resumo-mensal, tipo "treino", a cada 15 min pelo pg_cron),
+   lendo esta configuração na conta (fit_dados). Não avisa se já houve treino no dia. */
+const DSEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const avDef = () => ({on:false, dias:({1:[1], 2:[1, 4], 3:[1, 3, 5], 4:[1, 2, 4, 5], 5:[1, 2, 3, 4, 5], 6:[1, 2, 3, 4, 5, 6], 7:[0, 1, 2, 3, 4, 5, 6]})[S.prof?.days] || [1, 3, 5], hora:'07:00', tz:Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'});
+const avGet = () => S.aviso || avDef();
+function avSet(o) { S.aviso = Object.assign(avGet(), o, {tz:Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'}); save(true); }
+function avCard() {
+  const a = avGet(), semConta = !SB || syncState === 'semtabela';
+  return `<section class="card" id="avcard"><h3>Aviso do treino</h3><p class="mut" style="margin:4px 0 10px">Nos dias marcados, chega uma notificação no celular com o nome do treino de hoje. Se você já treinou no dia, o aviso não vem.</p>
+  <label class="tg"><input type="checkbox" data-f="avOn" ${a.on ? 'checked' : ''}> Avisar no celular</label>
+  <p class="lbl" style="margin:8px 0 6px">Dias</p><div class="dsem">${DSEM.map((n, i) => `<button data-a="avDia" data-d="${i}" aria-pressed="${a.dias.includes(i)}">${n}</button>`).join('')}</div>
+  <label class="lbl" for="avh" style="margin-top:10px">Horário</label><input type="time" id="avh" data-f="avHora" value="${esc(a.hora)}" step="300">
+  <p class="sm mut" style="margin:10px 0 0">O aviso chega no aparelho em que você tocou em "Ativar neste aparelho", em Sinais no Lectnex PRO. <a href="../#/sinais">Abrir Sinais</a></p>
+  ${semConta ? '<p class="sm" style="margin:8px 0 0">O aviso precisa da sincronização com a sua conta, que ainda não está ativa neste aparelho.</p>' : ''}</section>`;
+}
 function ltCard() {
   const c = S.prof?.cal;
   return `<section class="card"><h3>Teste de carga</h3><p class="mut" style="margin:4px 0 10px">Faça uma série até não conseguir mais uma repetição com boa técnica num exercício principal. O app usa o resultado para recalcular a carga sugerida de todos os outros.</p>${c ? `<p class="sm" style="margin:0 0 10px">Último teste: ${esc(exOf(c.e).n)}, ${fw(c.w)} ${S.unit} × ${c.r} em ${dayStr(c.at)}.</p>` : ''}<div class="row"><button class="btn" data-a="lt">${c ? 'Fazer outro teste' : 'Fazer teste de carga'}</button>${c ? '<button class="btn dk" data-a="ltDel">Apagar teste</button>' : ''}</div></section>`;
@@ -618,7 +633,7 @@ function vSet() {
    <li><b>Sem repetir:</b> a cada 4 semanas, os exercícios auxiliares trocam sozinhos; os principais ficam para você medir a evolução.</li>
   </ul></section>
   <section class="card"><h3>Seu perfil</h3><p class="mut" style="margin:4px 0 10px">${S.prof ? esc(profLine(S.prof)) + ' · ' + esc(LOCN[S.prof.local]) : 'Ainda sem perfil.'}</p><button class="btn" data-a="quiz">Refazer questionário</button></section>
-  ${S.plan ? ltCard() : ''}
+  ${S.plan ? ltCard() + avCard() : ''}
   <section class="card"><h3>Unidade de peso</h3><div class="seg">${['kg', 'lb'].map(u => `<button aria-pressed="${S.unit === u}" data-a="unit" data-u="${u}">${u}</button>`).join('')}</div></section>
   <section class="card"><h3>Descanso</h3><label class="lbl" for="rdef">Descanso para exercícios que você adicionar (segundos)</label><input id="rdef" inputmode="numeric" data-f="rdef" value="${S.rest}">
   <label class="tg"><input type="checkbox" id="snd" data-f="snd" ${S.sound ? 'checked' : ''}> Tocar um bipe no fim do descanso</label>
@@ -817,6 +832,7 @@ const A = {
     <button class="pri" data-a="ltSave">Usar estas cargas</button><button class="btn" data-a="lt">Voltar</button>`); },
   ltSave: () => { if (!ui.lt?.cal) return; S.prof.cal = ui.lt.cal; ui.lt = null; save(true); close(); render(); toast('Cargas recalculadas pelo teste'); },
   ltDel: () => ask('Apagar o teste de carga? As cargas sugeridas voltam a sair do seu peso e do seu nível.', 'Apagar teste', () => { delete S.prof.cal; save(true); render(); toast('Teste apagado'); }),
+  avDia: d => { const a = avGet(), i = +d.d, dias = a.dias.includes(i) ? a.dias.filter(x => x !== i) : a.dias.concat(i).sort(); if (!dias.length) { toast('Deixe pelo menos um dia marcado'); return; } avSet({dias}); document.querySelectorAll('[data-a="avDia"]').forEach(b => b.setAttribute('aria-pressed', dias.includes(+b.dataset.d))); },
   ldSave: () => { const v = num($('#ldv')?.value), s = ui.ld; if (v == null || v <= 0 || v > 999) { toast('Informe a carga em ' + S.unit); return; } const x = planDay(s.di).ex[s.k]; x.w = fromU(v); x.wAt = Date.now(); save(true); close(); render(); toast('Carga salva'); },
   ldReset: () => { const s = ui.ld, x = planDay(s.di).ex[s.k]; delete x.w; delete x.wAt; save(true); close(); render(); toast('Voltou para a sugestão'); },
   deload: () => { S.plan.deload = {n:S.plan.days.length, at:Date.now()}; save(true); render(); toast('Semana leve ligada'); },
@@ -896,6 +912,8 @@ const C = {
   pgx: t => { ui.px = t.value; render(); },
   rbf: t => { const f = t.files && t.files[0]; if (!f) return; f.text().then(x => { $('#rb').value = x; A.restore(); }).catch(() => toast('Não consegui ler o arquivo')); },
   snd: t => { S.sound = t.checked; save(true); },
+  avOn: t => { avSet({on:t.checked}); toast(t.checked ? 'Aviso do treino ligado' : 'Aviso do treino desligado'); },
+  avHora: t => { if (/^\d{2}:\d{2}$/.test(t.value)) { avSet({hora:t.value}); toast('Horário do aviso: ' + t.value); } },
   vib: t => { S.vib = t.checked; save(true); }
 };
 document.addEventListener('click', e => {
@@ -960,7 +978,7 @@ async function access() {
    fit_sessoes: um treino por linha; apagar um treino marca "apagado" para o outro aparelho apagar também.
    Treino em andamento (S.cur) fica só neste aparelho. Sem internet, tudo fica na fila e sobe depois.
    O banco só deixa cada pessoa ler e gravar as próprias linhas (migração 0025). */
-const CFGK = ['unit', 'rest', 'sound', 'vib', 'prof', 'plan', 'custom', 'upd'];
+const CFGK = ['unit', 'rest', 'sound', 'vib', 'prof', 'plan', 'custom', 'aviso', 'upd'];
 function setSync(st) {
   syncState = st;
   const t = $('#synctxt'); if (t) t.textContent = syncText();
