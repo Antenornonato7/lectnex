@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T10:39-03:00",
+  "atualizado_em": "2026-12-22T11:09-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -23,16 +23,40 @@
     ],
     [
      "10:20",
-     165427.0
+     165481.0
     ],
     [
-     "10:24",
-     165477.0
+     "10:25",
+     165717.0
+    ],
+    [
+     "10:30",
+     165635.0
+    ],
+    [
+     "10:35",
+     165540.0
+    ],
+    [
+     "10:40",
+     165504.0
+    ],
+    [
+     "10:45",
+     165452.0
+    ],
+    [
+     "10:50",
+     165316.0
+    ],
+    [
+     "10:54",
+     165307.0
     ]
    ]
   },
   "dolar": {
-   "anterior": 5.6568,
+   "anterior": 5.6551,
    "pontos": [
     [
      "09:00",
@@ -112,11 +136,35 @@
     ],
     [
      "10:35",
-     5.6672
+     5.665
     ],
     [
-     "10:39",
-     5.6659
+     "10:40",
+     5.6665
+    ],
+    [
+     "10:45",
+     5.6689
+    ],
+    [
+     "10:50",
+     5.6648
+    ],
+    [
+     "10:55",
+     5.666
+    ],
+    [
+     "11:00",
+     5.662
+    ],
+    [
+     "11:05",
+     5.662
+    ],
+    [
+     "11:09",
+     5.6615
     ]
    ]
   },
@@ -216,6 +264,20 @@
     "dolar30": 0.04
    },
    {
+    "hora": "09:27",
+    "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+    "fonte": "Folha",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.04
+   },
+   {
     "hora": "09:30",
     "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
     "fonte": "Valor",
@@ -280,8 +342,36 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": 0.25,
+    "dolar30": -0.17
+   },
+   {
+    "hora": "10:40",
+    "titulo": "Ibovespa recua pressionado por Vale após alta na véspera",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTkxRWW9kOE90QjItaGdrYjM1U3JwNHJ0Wm93VGhKZWI4eDFUMTNzZ25pS0FKVE9UeV9EeGtmZG5hN0pMZEJLRGZxQ2hVYzJ1b1k5RmEwYWVfM1FodEZ0SDEwaHRFTUZRblNqYzhNNWs0WW1wMFFsMzVMR1lOMlJrNEFvb1hBQXcxbTVhU1FnN09aTEpZdFluM3pkTXd2UzdqYXNHQkhxRFl1QWhFZlBNSEFOcDPSAcMBQVVfeXFMTzdUcmdQVVN4M210QVM3T0U0ZGdvcEx2QWttUVo0OGNacWxfRGR3VTRHdmRVYk41OHgxZTdRMHJBQnh4T3A5ay1PNjRZemFKRjF0Y0NGZmlNRW9yTHhfUTlMdVVfVzMxOHJpU19LSFduVW5oU2VfN2pjNjJyT2xna0E5b3c1X3V3Z3NPWHNUSTNUR1hhOHVfMWlfaDZJYU9qeVBwaVRTNGFaY0dPRDFiNkx2T296WEpQN01jbERLN2I5YnZR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
     "ibov30": null,
-    "dolar30": -0.18
+    "dolar30": -0.08
+   },
+   {
+    "hora": "11:00",
+    "titulo": "Dólar em alta, e juro também: como aproveitar a renda fixa global em 2027",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTRDdWtGYXFQbVJqYXNRcVhwbF9VczRPRjZVYVdBWjRQTE16bXpMNXpCMHMwU01qSWwzSEg2MmxtVzhheHl1eTZkUXRONmZGMEhoWVlkMzQzTGpHLXJQemQ1R2pmYkp4SzJYQjdweGFWajk4T1Rackd5Q0hQRklUczF0SVNfN082anZDYTh2VjlXTE5oRld2VnBTeFFIZmZvbVNpY2YtdnN4MEZjbHp2OFBSNjFzZ9IBuwFBVV95cUxOOXhiMUl1X2ZyZHJJY3lFTENJU2RkVkpfNW5iX2g3amg1LW5xRFotMUNCbjlNakpuZnZnMmdBaTNrYXJFZk9odkZLTXlSTldaWmNpbWo2SUIxRTVrcHNTUDhnRG92MUsxT0JUczRRXzlES1hoWEEtWndzdHl1aFZGTUIwdnhEQm1kcFNUNVVCZGh3TWJST3I3TURMNFRvQzdndkI4bGdIVm5QeHFzazhWMWg3THpUcEJ0NDM4?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -516,6 +606,18 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
+   "fonte": "Folha",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
+   "publicado": "2026-12-22T09:27-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar à vista inicia sessão em leve alta, perto da estabilidade",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUmpsZVhzYXBLUkt4N1c1U3ZpWll5WmF4eUtWQ2NjbHBCREgzVWRZck54QjYyRHQ4Q3d1aklGV3dJTHl4RlBJUFZITEpwdnZ6ajNBZ1VnM1FVeFV1aXZRSk1MXzhXT1JEcF9NczdQR2lSQmZuRko1QzlQZ1RzZE1MeURSMjRjSHJzSDlLaVgtTUlPS0c1VHlPVEdsSkFWVV91X2VPaFNFaUprTVEzUFBPMVg5ZEJ2S0t6ZU05YdIBywFBVV95cUxPT0RtcGlrajl6d3RaLVBTVHB6MGxoRDJjV0ZvaV9HMi1zcU9hTWQ5N2RoQjU4S2NHYnphTlZ5MmU2d1FyOTUzMmdmd2VLUEVDUnJ2YVRLeTgydGRUenh1dkVhQ3J4dXZkN0VkOUl0bm1Xemg5VExyTTlqQTE0ZEJycHpILThlSXNmT3dlRmlEZzJEQWFZSF85U2x0QTZ3eC00QmNsbjhYUUtac1FMMUhpYUtMYkxwQ2kwdlBsMVNJYm5VOE4tWkxMMjhCRQ?oc=5",
@@ -570,6 +672,30 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua pressionado por Vale após alta na véspera",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTkxRWW9kOE90QjItaGdrYjM1U3JwNHJ0Wm93VGhKZWI4eDFUMTNzZ25pS0FKVE9UeV9EeGtmZG5hN0pMZEJLRGZxQ2hVYzJ1b1k5RmEwYWVfM1FodEZ0SDEwaHRFTUZRblNqYzhNNWs0WW1wMFFsMzVMR1lOMlJrNEFvb1hBQXcxbTVhU1FnN09aTEpZdFluM3pkTXd2UzdqYXNHQkhxRFl1QWhFZlBNSEFOcDPSAcMBQVVfeXFMTzdUcmdQVVN4M210QVM3T0U0ZGdvcEx2QWttUVo0OGNacWxfRGR3VTRHdmRVYk41OHgxZTdRMHJBQnh4T3A5ay1PNjRZemFKRjF0Y0NGZmlNRW9yTHhfUTlMdVVfVzMxOHJpU19LSFduVW5oU2VfN2pjNjJyT2xna0E5b3c1X3V3Z3NPWHNUSTNUR1hhOHVfMWlfaDZJYU9qeVBwaVRTNGFaY0dPRDFiNkx2T296WEpQN01jbERLN2I5YnZR?oc=5",
+   "publicado": "2026-12-22T10:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "Dólar em alta, e juro também: como aproveitar a renda fixa global em 2027",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTRDdWtGYXFQbVJqYXNRcVhwbF9VczRPRjZVYVdBWjRQTE16bXpMNXpCMHMwU01qSWwzSEg2MmxtVzhheHl1eTZkUXRONmZGMEhoWVlkMzQzTGpHLXJQemQ1R2pmYkp4SzJYQjdweGFWajk4T1Rackd5Q0hQRklUczF0SVNfN082anZDYTh2VjlXTE5oRld2VnBTeFFIZmZvbVNpY2YtdnN4MEZjbHp2OFBSNjFzZ9IBuwFBVV95cUxOOXhiMUl1X2ZyZHJJY3lFTENJU2RkVkpfNW5iX2g3amg1LW5xRFotMUNCbjlNakpuZnZnMmdBaTNrYXJFZk9odkZLTXlSTldaWmNpbWo2SUIxRTVrcHNTUDhnRG92MUsxT0JUczRRXzlES1hoWEEtWndzdHl1aFZGTUIwdnhEQm1kcFNUNVVCZGh3TWJST3I3TURMNFRvQzdndkI4bGdIVm5QeHFzazhWMWg3THpUcEJ0NDM4?oc=5",
+   "publicado": "2026-12-22T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   }
@@ -591,7 +717,7 @@
    "em": "2026-12-22T12:30:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T10:39-03:00",
+ "atualizado_em": "2026-12-22T11:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -606,6 +732,66 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publicado": "2026-12-22T11:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar em alta, e juro também: como aproveitar a renda fixa global em 2027",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTRDdWtGYXFQbVJqYXNRcVhwbF9VczRPRjZVYVdBWjRQTE16bXpMNXpCMHMwU01qSWwzSEg2MmxtVzhheHl1eTZkUXRONmZGMEhoWVlkMzQzTGpHLXJQemQ1R2pmYkp4SzJYQjdweGFWajk4T1Rackd5Q0hQRklUczF0SVNfN082anZDYTh2VjlXTE5oRld2VnBTeFFIZmZvbVNpY2YtdnN4MEZjbHp2OFBSNjFzZ9IBuwFBVV95cUxOOXhiMUl1X2ZyZHJJY3lFTENJU2RkVkpfNW5iX2g3amg1LW5xRFotMUNCbjlNakpuZnZnMmdBaTNrYXJFZk9odkZLTXlSTldaWmNpbWo2SUIxRTVrcHNTUDhnRG92MUsxT0JUczRRXzlES1hoWEEtWndzdHl1aFZGTUIwdnhEQm1kcFNUNVVCZGh3TWJST3I3TURMNFRvQzdndkI4bGdIVm5QeHFzazhWMWg3THpUcEJ0NDM4?oc=5",
+   "publicado": "2026-12-22T11:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai 1% com julgamento no STF e cenário fiscal; dólar sobe R$ 5,66",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNS3RBQVdjamN5UHE0RGhORTJxU0JvY2Vsa3E4VVliX19MYllmbXF5dERjWFIxV1llSkVPdWlTb0hjOEt5Nm1UZW9lQnRGQkhXc3pYU01TTGctX3Vkc243NmJRd0gxendFSS1kOFZfWXg5ZlIxeEhKcGxPVFlSNE9nSmRtQkExNjBEcEt2N2RYQmM5MFBVVi1nbFZZU1pzVVU4REpqYzNSVXBnVUhzSHB2TWtzWG1XMDV3V0xucDZJLW9MSGE2Tk9SV3dfOElwaXhaZl9xSGZscFM0QmNlVTlsZmU1TkdqQdIB6wFBVV95cUxOMEdfV2c1enUwNTB3d2hreGhwUDhfb2w1VF9fY3A1RWY4YWVOTUVNSTV5eWFCakVqeVB4aURtRzhCNUhBRGhXdnV3dU8tTEtyQnZuOE1YcG42N1FBTWpUdTY0N0lHYTBVRFdxbG5Wb1Jfb0RSY2dBUnFCYXV1MnVzRGRjOHpaRUpnbC00NGhyVHpITzF0LVRLMTVKQnJtOGp3bkJuLTdsSG9NbHNUenlZdE5zR0ZWRW9PYnNFbFFWMVF3TDVxWjdXWmlhWWpoOU02b3BSWWlxZTlkWVE4NnFGa0JYZU93VXNqYmNJ?oc=5",
+   "publicado": "2026-12-22T10:49-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua pressionado por Vale após alta na véspera",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTkxRWW9kOE90QjItaGdrYjM1U3JwNHJ0Wm93VGhKZWI4eDFUMTNzZ25pS0FKVE9UeV9EeGtmZG5hN0pMZEJLRGZxQ2hVYzJ1b1k5RmEwYWVfM1FodEZ0SDEwaHRFTUZRblNqYzhNNWs0WW1wMFFsMzVMR1lOMlJrNEFvb1hBQXcxbTVhU1FnN09aTEpZdFluM3pkTXd2UzdqYXNHQkhxRFl1QWhFZlBNSEFOcDPSAcMBQVVfeXFMTzdUcmdQVVN4M210QVM3T0U0ZGdvcEx2QWttUVo0OGNacWxfRGR3VTRHdmRVYk41OHgxZTdRMHJBQnh4T3A5ay1PNjRZemFKRjF0Y0NGZmlNRW9yTHhfUTlMdVVfVzMxOHJpU19LSFduVW5oU2VfN2pjNjJyT2xna0E5b3c1X3V3Z3NPWHNUSTNUR1hhOHVfMWlfaDZJYU9qeVBwaVRTNGFaY0dPRDFiNkx2T296WEpQN01jbERLN2I5YnZR?oc=5",
+   "publicado": "2026-12-22T10:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas'",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/china-diz-que-restricao-dos-eua-sobre-chips-ameaca-cadeia-mundial-e-fala-em-contramedidas.shtml",
+   "publicado": "2026-12-22T10:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa cai 1% com adiamento da Reforma Tributária; 5 coisas para saber antes de investir hoje (21)",
    "fonte": "Money Times",
@@ -622,29 +808,6 @@
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaFJYSnk2eXRvZkRsbVV6Y3J0OE12ZU0wUWxIbDV2Nmp3VlVldkRFWTVDVy1DLXdqWWFGVTRZYTQ3czJ4T2Jsd19STjg3a3JNNVdJdWd6aVVlNmFSTmdxTXl2cDVZRU9kaGFIbFVvZ3psRTh4bWcwazZzcnl3U29QQUxKRGoxN1AxclFOdklWR0ZVeHFQaGJtMEUxVEtpVjBKeW9MWmJSSGZ4TWtPM0lYd3A2WXh5VDNBZGRkYmdB0gHDAUFVX3lxTFBWRjg5SzBoeEladHJ0THRlR0l5TU1iMktFM3hZOEY3elNQVkdVaGRNVDAxVzJObm4zNlFrQTNnTjFXN2ZrNmhzbi1IZEF5NEszMTUxM3lSb1Vzb0ViRjhtaVEtM1RMc3AzSDh5Yk52QzZHdVc1M3lFcjNPcDlaenMyUlVIM1V1NzgyaURXa2M5cnlRTklvU1U3cGhrYjBkcDBIYnhhd3VVUl9MUXM4dHNUbG1aRHcyUW1YOEt4V3hIdkpwOA?oc=5",
    "publicado": "2026-12-22T09:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Intel conquista importantes contratos na China para chips de IA; Nvidia enfrenta dificuldades",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUmFEZ2JuT0V3TEdqTFpYcU9MTWRZSk9CVDBvT1ZvMHJHMVE4XzJtbTNMWE9OUjg3MGpEbUc2NU14MDJQRGJaZzR3NmdLbGpSbmh1MHpTTnlfODVGRmFrYlVhSXQ4dkZqSWtDTmE2NDBTS01qY2V0dmNhRFZoeFloVFN6X0l6WG5rdjdtZE1NUnhUZU42dm1EY25mckRhWVNzQkZlWHJjbFdnYTVXSGp4OFFNZjRuTUpGQ29OU3FpdVRrRXpxTkFLUTNLakhWaUs5OXVQQUJ5cFNZeHdqVE9j?oc=5",
-   "publicado": "2026-12-22T09:52-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Four investing themes emerging on Wall Street for 2027",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/wall-street-investing-themes-2027.html",
-   "publicado": "2026-12-22T09:41-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -677,12 +840,13 @@
    "tickers": []
   },
   {
-   "titulo": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "publicado": "2026-12-22T09:29-03:00",
-   "impacto": "medio",
+   "titulo": "Dólar sobe com expectativa por dados de inflação; Bolsa recua 1% com incertezas fiscais",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml",
+   "publicado": "2026-12-22T09:27-03:00",
+   "impacto": "alto",
    "ativos": [
+    "WDO",
     "DI"
    ],
    "tickers": []
@@ -690,7 +854,7 @@
   {
    "titulo": "Dólar abre em alta com exterior e expectativa por dados de inflação",
    "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTDFpTC1OYTdScDdRV0dhLUNLM1R5QUhCcV9SLS1IdzV0LS1VMmI0dWlZSFh6bnMwczV6QkpuZHJUbXNMdUJaa09MNm1UajgwdnlHWXhYRVhTQ3VKbmFTcGdOLXAtMEZBdkV6ZFBxVjdTU1RKZFpFWXpSQm9kRDFxQjg5ZE5kWVpFZXJVNlZTbnVuVENkZ2stSHFaQ3JMdk5QZnhwaXZacjF4U2tRUFJjUDVOVWpQTkFLMk9V?oc=5",
    "publicado": "2026-12-22T09:27-03:00",
    "impacto": "alto",
    "ativos": [
@@ -753,33 +917,6 @@
     "WIN"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Cemig diz que concessões de duas hidrelétricas foram prorrogadas por 30 anos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/cemig-diz-que-concessoes-de-duas-hidreletricas-foram-prorrogadas-por-30-anos.shtml",
-   "publicado": "2026-12-22T09:04-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "CMIG4"
-   ]
-  },
-  {
-   "titulo": "De Banco do Brasil (BBAS3) a Sabesp (SBSP3): Os cavalos em que esta gestora de ricaços aposta para lucrar no 2º turno",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPZFBMWkVxdkxnWHI5SDVGSlNNekJTSGFjcUhoYm13RTJWZ1UzSG1XODNPa2FidDZBZGNrQ2FId25CTzZWZkNjRC1pa01lVWpENUdUVGFGN1BfT3VUU2xydE9ud0pjdk5MbkRMLUpLb1Bjb0tBM21GOTZWcE5TMUt0alo3TG9nNkFQeHVQa1NpYVR2UkpyRURpT19Bc05LR2h4dFJLa0lzZmNPejF5Q0N4QjZBdlM5UE5tSjZWQXg2N2hYdEJVOWozLTAtNEVKdS00aFB3WFZTV1pkY1hGNWc?oc=5",
-   "publicado": "2026-12-22T08:28-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3",
-    "SBSP3"
-   ]
   }
  ]
 }
