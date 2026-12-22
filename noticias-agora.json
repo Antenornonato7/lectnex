@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-22",
-  "atualizado_em": "2026-12-22T12:00-03:00",
+  "atualizado_em": "2026-12-22T12:03-03:00",
   "ibov": {
    "anterior": 167388.4,
    "pontos": [
@@ -91,11 +91,11 @@
     ],
     [
      "11:45",
-     165450.0
+     165547.0
     ],
     [
-     "11:46",
-     165471.0
+     "11:48",
+     165496.0
     ]
    ]
   },
@@ -248,11 +248,11 @@
     ],
     [
      "12:00",
-     5.6565
+     5.6555
     ],
     [
-     "12:01",
-     5.657
+     "12:03",
+     5.6537
     ]
    ]
   },
@@ -890,7 +890,7 @@
    "em": "2026-12-22T14:50:47+00:00"
   }
  ],
- "atualizado_em": "2026-12-22T12:00-03:00",
+ "atualizado_em": "2026-12-22T12:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -905,6 +905,17 @@
  ],
  "noticias": [
   {
+   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "publicado": "2026-12-22T12:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Tempo real: Ibovespa cai 1% com discussão tributária e pressão negativa de NY; dólar perde fôlego e recua",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iV090a3lRdktSYTUtWGI4V2xzV0ZaN0Zrcll3UzlTN29PVDNWMXJWMloyZlA5U25Pa1dQYXM2NWpqZXRCeWZCOWJhcUUyX0E1cXhjcHRQZmNjMFIzWHd6X2dVQjZUd0tiZkJWMDc2RWQ5Zw?oc=5",
@@ -913,17 +924,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Chip stocks fall after House passes bill tightening AI export controls",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-   "publicado": "2026-12-22T11:38-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
