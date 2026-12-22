@@ -17,19 +17,19 @@ L.fontes = async () => {
   }
 };
 function caixa(ctx, lines, a) {
-  ctx.save(); ctx.globalAlpha = a; ctx.font = '800 62px LInter'; ctx.textBaseline = 'middle';
-  let y = 1240;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = '800 70px LInter'; ctx.textBaseline = 'middle';
+  let y = 1400;
   for (const segs of lines) {
     const gap = 16, W = segs.reduce((s, [t]) => s + ctx.measureText(t).width, 0) + gap * (segs.length - 1);
     let x = (1080 - W) / 2;
-    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.beginPath(); ctx.roundRect(x - 26, y - 50, W + 52, 100, 22); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.84)'; ctx.beginPath(); ctx.roundRect(x - 26, y - 54, W + 52, 108, 22); ctx.fill();
     for (const [t, hl] of segs) {
       const w = ctx.measureText(t).width;
-      if (hl) { ctx.fillStyle = '#F39200'; ctx.beginPath(); ctx.roundRect(x - 8, y - 40, w + 16, 80, 14); ctx.fill(); ctx.fillStyle = '#FFFFFF'; }
+      if (hl) { ctx.fillStyle = '#F39200'; ctx.beginPath(); ctx.roundRect(x - 10, y - 44, w + 20, 88, 14); ctx.fill(); ctx.fillStyle = '#FFFFFF'; }
       else ctx.fillStyle = '#0C1626';
       ctx.fillText(t, x, y + 3); x += w + gap;
     }
-    y += 118;
+    y += 132;
   }
   ctx.restore();
 }
