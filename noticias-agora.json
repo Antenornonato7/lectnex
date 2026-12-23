@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T12:08-03:00",
+  "atualizado_em": "2026-12-23T12:10-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -95,11 +95,11 @@
     ],
     [
      "11:50",
-     165909.0
+     165762.0
     ],
     [
-     "11:53",
-     165836.0
+     "11:55",
+     165592.0
     ]
    ]
   },
@@ -256,11 +256,11 @@
     ],
     [
      "12:05",
-     5.6544
+     5.6568
     ],
     [
-     "12:08",
-     5.6559
+     "12:10",
+     5.6555
     ]
    ]
   },
@@ -617,7 +617,7 @@
     "tickers": [
      "AZUL4"
     ],
-    "ibov30": null,
+    "ibov30": 0.05,
     "dolar30": -0.07
    },
    {
@@ -647,7 +647,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.05
    },
    {
     "hora": "11:40",
@@ -663,7 +663,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": 0.05
    }
   ]
  },
@@ -1250,7 +1250,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T12:08-03:00",
+ "atualizado_em": "2026-12-23T12:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1265,6 +1265,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Axia Energia aprova resgate bilionário de ações; o que muda para os acionistas?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpDX1VZZjFDWFdvak1vc3RxdkNldlVhbmlNTjRqLTFkbHQ0QThCS0ZKbFpqOHN6UGVHeXlmaGVBZWlLQlZ6U1lNQVRXX1lQSWc4VkExOGE3QloyZFl0RUEwWUNPZ3hkam1yRllQVUdzNUMtS3BtRTJNNFRJdVVuNWtES3lON1hDQWlOMUdrRDRPLXRIQmx3WjJHOWlEdnV6bXp5Zkw1TzlpOGdVY05MZDBLZmN5dnUwTDNvdEFLSnZlaFJMSHhwSjZmSVdGa0FNaHfSAdcBQVVfeXFMTjY3N2lpMGQ4MXVSN181anBLUEhINUZPb2JhZVJkTktNM0JSb010aC10YUU3ZEpoQzJ5c25fSlZ5dy1neXBla1E4dWppLWx2N3UzTXJ2VVh0ZnIxdkN1eVlSODFNRU1NN2lFVXdhVVZyLVpxVHd6d2FDOGFGZ1hSdFVFcGFiaThkWjhqQzNScjYwd0xaT2JnZlM4clFKWUVJZ2JOTFBJOEpUQkVYYkFfZG5yakxFYl9UbWRkRlRZTlRiSlBSRktuX3AtZ3hBNzA1dGozZUt4dWM?oc=5",
+   "publicado": "2026-12-23T11:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
   {
    "titulo": "Ibovespa hoje cai após IPCA-15 e PCE; Petrobras pesa e bancos seguram perdas",
    "fonte": "Estadão",
@@ -1436,19 +1449,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
-   "publicado": "2026-12-23T10:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   },
   {
    "titulo": "Dólar sobe com dados de inflação do Brasil e dos EUA; Bolsa recua",
