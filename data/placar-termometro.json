@@ -749,9 +749,32 @@
      "acerto": false
     }
    }
+  },
+  {
+   "data": "2026-12-23",
+   "win": {
+    "leitura": "neutro",
+    "var_pct": 0.63,
+    "acerto": true,
+    "faixa": 0.7,
+    "sinal": {
+     "leitura": "bearish",
+     "acerto": false
+    }
+   },
+   "wdo": {
+    "leitura": "bullish",
+    "var_pct": -0.13,
+    "acerto": false,
+    "faixa": 0.4,
+    "sinal": {
+     "leitura": "neutro",
+     "acerto": true
+    }
+   }
   }
  ],
- "atualizado_em": "2026-12-22T19:10:45-03:00",
+ "atualizado_em": "2026-12-23T19:11:03-03:00",
  "faixas": [
   {
    "desde": "2026-11-03",
