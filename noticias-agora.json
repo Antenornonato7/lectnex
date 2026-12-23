@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T10:36-03:00",
+  "atualizado_em": "2026-12-23T10:39-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -23,11 +23,11 @@
     ],
     [
      "10:20",
-     165637.0
+     165369.0
     ],
     [
-     "10:21",
-     165555.0
+     "10:24",
+     165388.0
     ]
    ]
   },
@@ -112,11 +112,11 @@
     ],
     [
      "10:35",
-     5.6559
+     5.6545
     ],
     [
-     "10:36",
-     5.6574
+     "10:39",
+     5.6559
     ]
    ]
   },
@@ -274,7 +274,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.09
    },
    {
     "hora": "10:14",
@@ -289,7 +289,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.09
    },
    {
     "hora": "10:18",
@@ -317,6 +317,20 @@
     "tickers": [
      "AXIA3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:37",
+    "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -698,6 +712,18 @@
    "tickers": [
     "AXIA3"
    ]
+  },
+  {
+   "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T10:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -732,7 +758,7 @@
    "em": "2026-12-23T13:23:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T10:36-03:00",
+ "atualizado_em": "2026-12-23T10:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -742,9 +768,22 @@
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T10:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Axia Energia (AXIA3) aprova resgate de 100% das ações PNC em operação de R$ 2,2 bilhões",
    "fonte": "Money Times",
@@ -757,6 +796,18 @@
    "tickers": [
     "AXIA3"
    ]
+  },
+  {
+   "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
+   "publicado": "2026-12-23T10:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
@@ -797,6 +848,29 @@
    "tickers": []
   },
   {
+   "titulo": "Dólar à vista inicia sessão estável, com investidor à espera de PCE",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQmNxaUJ6UnhnVVN5R2d2Tlg4VmNFQzVOLW5WQjRFY3NsVEJ4Q0V6VGo4REdqODg2a29YQU1EYVNMT0VRUHV2d1FLVnV1LWxiTUF6cHpuc3A5R1pPS3JqaDY4RDdxbGZSd3pnOW00MktUeFI5UVJYYWJQWEM1YXNsVjlxNkJsMmc4dlcyTlp1dWN0dmxQZUd4N2pQNHgxbjdhUFkwTXgzWU1sclNjVDdxLW9ZcWIzZVNwU1N1a3RHMWZwZ9IB0AFBVV95cUxOTFhTV2lCMm84Q3puTHJPTlpWQ0t3Q2NtUFhWT1E1MDRnREoxX1lSZW5XX1NjanB4ejBJbmdfbU9TZWpjakhCX0l4dFlqTjRCTUxpaUpNbkhmcEoyWTJpS2VGZWh0NXJuQ0RVM1VCWGdDdnJzRTdrWll2TElDZ3pNSERvNVkwTXVqNGE1RmhiTDhkc25qLWpXeUpJVDllRFFzWksyaDJuVkFZXzJUQUNjN3VaSGVXOEFucTN6dnh3ejJiN19tZTBsWUVicC03R2w0?oc=5",
+   "publicado": "2026-12-23T09:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm alta após IPCA-15 mostrar inflação de serviços pressionada",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMTljRzJMUVJ5SHFMSTAyVlN0TGx2MEQ4X3lGZ2VTU0F6WU1HUXJxaGg4YzMtMkY1MUo0azVTY2VUT19OMlQ5VkY2eFNMMHUtcEd1N2pnbi0waE5DQjJRWGpnUDJZUEFKU2tBVjZIOXpVR1JsLWZjdElPRVltMVUyMVlSZ00wUTBHQkswUVlQRWRmOEcyZ1I1X2FsTFBmSFRfaFp4Q3F6NFJDVWRoZk9BRVJ2X3lpbUp5bEFzQTRzVGY1NWJVWHpUM2tKNFRDeFHSAd4BQVVfeXFMTkNmamlwZE9VcWdTanRaOEtZNXhYNE5zWk9xRWdpalVVZ2h2TFdRLW8wcUt6UVZWUXNtMEhiWmc2WEpIZk5VdXJ6RFlWUktRQ3BlZE9rQTVOZk5icEE4YkwtUXJ0cmNOckdRMUdRZWpNMnBHZ1hLRUk0ZDlHWUdwcVdzcUtxbHVhTnUyN29XUENweENUZzk0aHRIVjBkcWxoTkxKYldHZ19BdGh4Q3hpd3piRkY4Z2dTcVVXVEJyckJUTWdEbzJrdkZQemVDMl9rdVYySjdQdzAtWUVfSTBn?oc=5",
+   "publicado": "2026-12-23T09:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar recua com inflação nos EUA e no Brasil no radar",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
@@ -830,6 +904,31 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa e dólar fecham semana em queda; veja os destaques da Bolsa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSWRxOG5pTVpUdl9zajB2czZRaHdUejE3VC15OHFzU1BETmVuLTVORmJMNkVSaGkycVU3WGtvbTdaMFJkUVo0cVh3Q3hFaXgyYm03S2JoREVFaXdRd1R6YjgtUmh0aTBFQ0d1a1p3MXlUd01BOTMwQnpPR3RDTjh5OHBDNmoxeDlfNlBLY0RuZGd3a05JRk81VVZRd3h4aFZUc2VrY1ZVNlJYdEtpY1V6VHg2b0ZXbG9jZFJ2WjNTZ0MwYjVrV3VrYzNmNHFDZw?oc=5",
+   "publicado": "2026-12-23T08:56-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Maior baixa do Ibovespa em 2026, ação da CSN (CSNA3) volta a patamares de 2016",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYkltVHgwamdUcmlTcUVCVXd3MVItekFQcHlISUN6WGJ3OF9HQWEwVmtFdU5LbWFhakJySzU5WFl1aTc3TUpONWFYd0poVUoyZlU5R1RJSkNaSnRyYUJuY3FTYTFCM0Z0NlZSLUE3bEZZWHVua1I3MmRaOTRJNDZBVmFnbXJ0S2xJVngyNFE5cFItNVViWGdXbVhCTE04Wkp0MTdqdk8wSm4yS19IQnJwcm5Qb1DSAboBQVVfeXFMTkRvT3hPSi1xR2NpNTF3WTYzeWt3UVNqUFlGMFA2MHFUOEpSM1psMjlHbHZIOU5DYTMtWE9LY1BIN1N0SXlIdTF0SVM5UHhwX0dmVFU0SFlSbXByRmw2V3kxUTMxQWd2Um1BLWZuOUpsX285Wm1EcGtqQzBmMGxrX0V2ekhwWWVIWGs0U3haWE9kSkZKY3VaS0ZWNktNN2FNdUJMclMxNFpzQjVCMmMwV2RkRVpYSmFtajdn?oc=5",
+   "publicado": "2026-12-23T08:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "CSNA3"
+   ]
   },
   {
    "titulo": "Trump põe em dúvida sanção de lei de restrição a chips e defende venda para China de versões menos modernas",
