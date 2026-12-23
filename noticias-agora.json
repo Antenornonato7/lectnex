@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T16:53-03:00",
+  "atualizado_em": "2026-12-23T16:56-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -323,11 +323,15 @@
     ],
     [
      "16:35",
-     166442.0
+     166480.0
     ],
     [
-     "16:38",
-     166483.0
+     "16:40",
+     166472.0
+    ],
+    [
+     "16:41",
+     166501.0
     ]
    ]
   },
@@ -712,11 +716,15 @@
     ],
     [
      "16:50",
-     5.6463
+     5.6467
     ],
     [
-     "16:53",
-     5.6463
+     "16:55",
+     5.6466
+    ],
+    [
+     "16:56",
+     5.6449
     ]
    ]
   },
@@ -1274,7 +1282,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": -0.03,
+    "ibov30": -0.04,
     "dolar30": 0.03
    },
    {
@@ -1290,7 +1298,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.05
    }
   ]
  },
@@ -2019,7 +2027,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T16:53-03:00",
+ "atualizado_em": "2026-12-23T16:56-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2032,6 +2040,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Operários que protestaram em obra da BYD encerram contratos e voltam para China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/operarios-que-protestaram-em-obra-da-byd-encerram-contratos-e-voltam-para-china.shtml",
+   "publicado": "2026-12-23T16:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Stake in Golden State Warriors parent company being sold for about $11 billion valuation",
    "fonte": "CNBC",
