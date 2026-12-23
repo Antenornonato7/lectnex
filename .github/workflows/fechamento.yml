@@ -105,7 +105,8 @@ jobs:
           [ -f "$RUNNER_TEMP/reel-quiz.mp4" ] || exit 0
           python3 -c "import sys; sys.path.insert(0, 'scripts'); from kit import registrar_video; registrar_video(sys.argv[1], open(sys.argv[2], encoding='utf-8').read(), sys.argv[3], 'reel-quiz', 'Desafio SUBIU ou CAIU', open(sys.argv[4], encoding='utf-8').read())" "$RUNNER_TEMP/reel-quiz.mp4" "$RUNNER_TEMP/reel-quiz-legenda.txt" "$RUNNER_TEMP/reel-quiz-capa.png" "$RUNNER_TEMP/reel-quiz-x.txt"
       - name: Reels de ferramenta do site (terças e quintas) para o Kit do dia
-        if: ${{ !inputs.previa_story }}
+        # Desligado em 23/12/2026 a pedido do Antenor: Reels só dos episódios do Lex e Tio Beto.
+        if: ${{ false }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -115,7 +116,8 @@ jobs:
           python3 scripts/reel_ferramenta.py auto --base https://lectnex.com.br --saida "$RUNNER_TEMP/rf" || { echo "::warning::Falha no Reels de ferramenta."; exit 0; }
           python3 -c "import sys, json; sys.path.insert(0, 'scripts'); from kit import registrar_video; p=sys.argv[1]; registrar_video(p+'/reel.mp4', open(p+'/legenda.txt', encoding='utf-8').read(), p+'/capa.png', 'reel-ferramenta', 'Reels de ferramenta do site', open(p+'/x.txt', encoding='utf-8').read())" "$RUNNER_TEMP/rf"
       - name: Reel da semana (sextas, 22 s) para o Kit do dia
-        if: ${{ !inputs.previa_story }}
+        # Desligado em 23/12/2026 a pedido do Antenor: Reels só dos episódios do Lex e Tio Beto.
+        if: ${{ false }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
