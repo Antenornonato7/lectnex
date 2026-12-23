@@ -1,0 +1,173 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-23",
+ "gerado_em": "2026-12-23T07:44:00-03:00",
+ "titulo": "IPCA-15 e PCE no mesmo dia; dólar global perto da máxima em 21 meses",
+ "resumo": [
+  "No último pregão (terça), o Ibovespa caiu 0,86%, a 165.944,87 pontos, interrompendo quatro altas seguidas, e o dólar à vista fechou estável (−0,01%), a R$ 5,6546, segundo o InfoMoney. Vale (−1,45%), com o minério no menor nível desde 2022, e bancos pesaram.",
+  "Às 9h sai o IPCA-15 de dezembro: XP projeta 0,72%, Bradesco 0,70% e ASA 0,66% no mês (novembro: 0,22%), o que levaria a inflação em 12 meses acima de 5% pela primeira vez desde setembro de 2025 — teste direto para os vértices curtos do DI. Nas três últimas divulgações de inflação, o WIN andou +0,82%, +0,07% e −0,65% nos 30 minutos seguintes, e o WDO −0,05%, −0,13% e +0,22%.",
+  "Às 10h30 os EUA soltam de uma vez PCE de novembro, PIB final do 3º tri, bens duráveis e pedidos de seguro-desemprego (antecipados por causa do Natal). Segundo a Reuters, economistas esperam PCE de 3,7% e núcleo de 3,4% em 12 meses; com o mercado vendo 82,7% de chance de nova alta do Fed em janeiro (InfoMoney), inflação forte tende a fortalecer o dólar global e pressionar o WDO.",
+  "No exterior, a restrição americana a chips segue pesando: segundo a Reuters, Taiwan caiu 3,6% e o índice do dólar (DXY) está em 106,16, perto da máxima em 21 meses. Às 7h31, S&P futuro +0,14% e EWZ −0,17%. O Brent recua cerca de 1%, a US$ 92,94, depois de Trump dizer que não há plano imediato contra o Irã (Reuters).",
+  "Último pregão antes do Natal: a B3 fecha amanhã (24) e na sexta (25) e volta na segunda, 28/12. A liquidez baixa pode amplificar a reação aos dados da manhã."
+ ],
+ "pontos": [
+  {
+   "titulo": "IPCA-15 às 9h pode passar de 5% em 12 meses",
+   "texto": "Projeções de 0,66% a 0,72% no mês; surpresa mexe primeiro no DI curto e depois no WIN."
+  },
+  {
+   "titulo": "PCE e PIB dos EUA às 10h30",
+   "texto": "Com alta do Fed em janeiro no preço, inflação forte tende a fortalecer o dólar e o WDO."
+  },
+  {
+   "titulo": "Dólar global perto da máxima em 21 meses",
+   "texto": "DXY em 106,16 e chips pesando na Ásia; cenário pressiona emergentes, WIN e WDO."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "neutro",
+   "motivo": "Conflito: S&P futuro +0,14% e EWZ −0,17% quase parados, e IPCA-15 às 9h e PCE às 10h30 podem definir o dia. O sinal quantitativo aponta baixa, mas puxado por um Brent −5,85% no Yahoo que não bate com a Reuters (cerca de −1%)."
+  },
+  "wdo": {
+   "leitura": "bullish",
+   "motivo": "DXY +0,10%, perto da máxima em 21 meses, EWZ −0,17% e PCE esperado em alta com o Fed visto subindo juros em janeiro; liquidez de fim de ano amplia o movimento. Diverge do sinal quantitativo (neutro) por causa da agenda americana."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "9h",
+   "evento": "IPCA-15 de dezembro (IBGE)",
+   "por_que": "Projeções de 0,66% a 0,72%; acima de 5% em 12 meses pressiona os vértices curtos do DI."
+  },
+  {
+   "hora": "10h30",
+   "evento": "EUA: PCE de novembro, PIB final do 3º tri e bens duráveis",
+   "por_que": "Núcleo do PCE esperado em 3,4% a/a (Reuters) e PIB em 4,3%; mexe no DXY, Treasuries e WDO."
+  },
+  {
+   "hora": "10h30",
+   "evento": "EUA: pedidos de seguro-desemprego (antecipado)",
+   "por_que": "Anterior de 181 mil; mercado de trabalho firme reforça a aposta de alta do Fed."
+  },
+  {
+   "hora": "12h",
+   "evento": "EUA: vendas de casas novas (nov)",
+   "por_que": "Consenso de 655 mil (anterior 701 mil); termômetro de juros longos, peso menor."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut. (7h31)",
+   "variacao": "+0,14%"
+  },
+  {
+   "ativo": "Nasdaq fut. (7h31)",
+   "variacao": "+0,08%"
+  },
+  {
+   "ativo": "DXY (7h31)",
+   "variacao": "+0,10% (106,16)"
+  },
+  {
+   "ativo": "Brent (Reuters)",
+   "variacao": "−1,0% (US$ 92,94)"
+  },
+  {
+   "ativo": "EWZ (7h31)",
+   "variacao": "−0,17%"
+  },
+  {
+   "ativo": "Taiwan (Reuters)",
+   "variacao": "−3,6%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Restrição dos EUA a chips derruba bolsas e reacende dúvidas sobre IA",
+   "fonte": "Reuters (via TimesLIVE)",
+   "hora": "04h10",
+   "url": "https://www.timeslive.co.za/news/sci-tech/2026-12-23-global-stocks-stumble-as-sweeping-us-chip-curbs-revive-ai-doubts/",
+   "por_que": "Taiwan −3,6% e Nikkei −1%; segundo a Reuters, o Ministério do Comércio da China promete contramedidas. Com o DXY em 106,16, perto da máxima em 21 meses, o ambiente pesa sobre emergentes.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "IPCA-15 de dezembro deve acelerar e passar de 5% em 12 meses",
+   "fonte": "InfoMoney",
+   "hora": "10h11 (ter)",
+   "url": "https://www.infomoney.com.br/economia/ipca-15-de-dezembro-deve-mostrar-aceleracao-e-inflacao-anualizada-acima-de-5/",
+   "por_que": "XP vê 0,72% (5,13% em 12 meses), Bradesco 0,70% (5,20%) e ASA 0,66% (5,07%); número acima disso reforça juros altos por mais tempo e pressiona o DI curto às 9h.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Petróleo cai após Trump dizer que não há plano imediato contra o Irã",
+   "fonte": "Reuters (via Arab News)",
+   "hora": "03h48",
+   "url": "https://www.arabnews.com/energy/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran-3017491",
+   "por_que": "Brent −1%, a US$ 92,94, depois de subir mais de 3% na terça; dólar forte e alta inesperada dos estoques americanos (API) também pesam. Tira apoio de Petrobras no WIN, mas alivia a inflação esperada.",
+   "impacto": {
+    "win": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Dino suspende julgamento sobre adiamento da reforma tributária; acordo segue válido",
+   "fonte": "Estadão Conteúdo (via Terra)",
+   "hora": "14h05 (ter)",
+   "url": "https://www.terra.com.br/economia/dino-suspende-julgamento-que-adia-reforma-tributaria-acordo-continua-valido,771e7deecf8197de9152c76debb15419z35ol8dj.html",
+   "por_que": "A cobrança de CBS, IBS e Imposto Seletivo fica para 1º de março, com custo de até R$ 11,3 bi em 2027 estimado pela AGU; a retomada do caso no plenário só deve ocorrer em fevereiro. Mantém o fiscal no radar do DI.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Ibovespa cai 0,86% com Vale e bancos; minério no menor nível desde 2022",
+   "fonte": "InfoMoney",
+   "hora": "18h24 (ter)",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-22122026/",
+   "por_que": "Vale −1,45% e BB −2,88% pesaram; o Itaú BBA vê o índice em território de sobrevenda. Minério fraco continua tirando força do WIN, que depende muito de Vale.",
+   "impacto": {
+    "win": "baixa"
+   }
+  }
+ ],
+ "fechamento": {
+  "pregao": "2026-12-22",
+  "dolar": {
+   "valor": 5.6546,
+   "variacao": -0.01,
+   "fonte": "InfoMoney"
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "InfoMoney — Dólar fecha estável, a R$ 5,65, com exterior e inflação nos EUA e no Brasil em foco",
+   "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-22122026/"
+  },
+  {
+   "titulo": "InfoMoney — Ibovespa fecha com baixa, após quatro sessões de altas",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-22122026/"
+  },
+  {
+   "titulo": "Reuters (via TimesLIVE) — Global stocks stumble as sweeping US chip curbs revive AI doubts",
+   "url": "https://www.timeslive.co.za/news/sci-tech/2026-12-23-global-stocks-stumble-as-sweeping-us-chip-curbs-revive-ai-doubts/"
+  },
+  {
+   "titulo": "Reuters (via Arab News) — Oil prices fall after Trump says no immediate plan on Iran",
+   "url": "https://www.arabnews.com/energy/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran-3017491"
+  },
+  {
+   "titulo": "Agência Brasil — Dino suspende julgamento sobre adiamento da reforma tributária",
+   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-12/dino-suspende-julgamento-sobre-adiamento-da-reforma-tributaria"
+  },
+  {
+   "titulo": "Gotrade — PCE Dec 23 and Q3 GDP, US Stocks in a Holiday Week",
+   "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-21/"
+  }
+ ]
+}
