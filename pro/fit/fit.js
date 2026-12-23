@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const KEY = 'lectnexfit.v1';
-const EQN = {B:'Barra', H:'Halteres', M:'Máquina', P:'Polia', C:'Peso do corpo', K:'Kettlebell', E:'Aparelho de cardio'};
+const EQN = {B:'Barra', H:'Halteres', M:'Máquina', P:'Polia', C:'Peso do corpo', K:'Kettlebell', E:'Aparelho de cardio', L:'Elástico'};
 const GROUPS = ['Peito','Costas','Ombros','Bíceps','Tríceps','Quadríceps','Posterior','Glúteos','Panturrilha','Abdômen','Cardio'];
 
 /* ---------- biblioteca de exercícios ---------- */
@@ -108,8 +108,30 @@ const RAW = [
 ['elev-pernas-barra','Elevação de pernas na barra','Abdômen','C',[],'Pendurado na barra, ombros firmes.|Suba as pernas até a altura do quadril ou mais.|Desça devagar sem balançar.',{av:['ombro']}],
 ['pallof','Pallof press','Abdômen','P',['Ombros'],'De lado para a polia, puxador junto ao peito.|Empurre os braços à frente sem deixar o tronco girar.|Volte devagar e troque de lado.'],
 ['eliptico','Elíptico (transport)','Cardio','E',['Quadríceps','Glúteos'],'Mãos nas alças, postura ereta.|Pedale empurrando com pernas e braços.|Mantenha o ritmo no tempo marcado.',{t:'t',m:['Quadríceps']}],
+['casa-remada-elastico','Remada sentado com elástico','Costas','L',['Bíceps'],'Sentado no chão, pernas esticadas e o elástico passando na sola dos pés.|Puxe os pegadores até a cintura, juntando as escápulas.|Volte devagar até esticar os braços.',{ho:1}],
+['casa-puxada-elastico','Puxada com elástico na porta','Costas','L',['Bíceps'],'Prenda o elástico no alto da porta fechada e ajoelhe de frente para ela.|Puxe os cotovelos para baixo até a altura das costelas.|Volte devagar com os braços esticados para cima.',{ho:1}],
+['casa-remada-mesa','Remada invertida na mesa','Costas','C',['Bíceps'],'Deite embaixo de uma mesa firme e segure a borda.|Com o corpo reto, puxe o peito até perto da mesa.|Desça devagar. Teste antes se a mesa aguenta o seu peso.',{ho:1,nd:['mesa']}],
+['casa-supino-elastico','Supino em pé com elástico','Peito','L',['Tríceps','Ombros'],'Passe o elástico atrás das costas, na altura das escápulas.|Empurre os pegadores à frente até esticar os braços.|Volte devagar com as mãos ao lado do peito.',{ho:1}],
+['casa-flexao-diamante','Flexão diamante','Tríceps','C',['Peito'],'Mãos juntas embaixo do peito, formando um losango.|Desça com os cotovelos colados ao corpo.|Suba sem deixar o quadril cair.',{ho:1,av:['punho']}],
+['casa-flexao-pes-cadeira','Flexão com os pés na cadeira','Peito','C',['Ombros','Tríceps'],'Mãos no chão e pés no assento de uma cadeira firme.|Desça o peito até perto do chão com o corpo reto.|Suba empurrando o chão. Trabalha a parte de cima do peito.',{ho:1,nd:['cadeira']}],
+['casa-desenv-elastico','Desenvolvimento com elástico','Ombros','L',['Tríceps'],'Pise no meio do elástico e segure os pegadores na altura dos ombros.|Empurre para cima até esticar os braços.|Desça devagar até os ombros.',{ho:1,av:['ombro']}],
+['casa-elev-lateral-elastico','Elevação lateral com elástico','Ombros','L',[],'Pise no meio do elástico, braços ao lado do corpo.|Abra os braços até a linha dos ombros, cotovelos levemente dobrados.|Desça devagar.',{ho:1}],
+['casa-face-pull-elastico','Face pull com elástico','Ombros','L',['Costas'],'Prenda o elástico na porta, na altura do rosto.|Puxe em direção à testa abrindo os cotovelos.|Volte devagar com os braços esticados.',{ho:1,v:'b'}],
+['casa-rosca-elastico','Rosca com elástico','Bíceps','L',[],'Pise no meio do elástico, palmas para a frente.|Suba os pegadores até os ombros com os cotovelos colados.|Desça devagar até esticar.',{ho:1}],
+['casa-triceps-elastico','Tríceps com elástico acima da cabeça','Tríceps','L',[],'Prenda uma ponta embaixo do pé de trás e segure a outra atrás da cabeça.|Estique os braços para cima.|Volte devagar até os cotovelos apontarem para o teto.',{ho:1}],
+['casa-bulgaro-cadeira','Búlgaro na cadeira','Quadríceps','C',['Glúteos'],'Pé de trás apoiado no assento de uma cadeira firme.|Desça até a coxa da frente ficar paralela ao chão.|Suba empurrando com a perna da frente e troque de lado.',{ho:1,nd:['cadeira'],av:['joelho']}],
+['casa-afundo-reverso','Afundo para trás','Quadríceps','C',['Glúteos'],'Em pé, mãos na cintura.|Dê um passo longo para trás e desça até os dois joelhos ficarem a 90°.|Volte empurrando com a perna da frente e troque de lado.',{ho:1,av:['joelho']}],
+['casa-ponte-uni','Ponte de glúteo com uma perna','Glúteos','C',['Posterior'],'Deitado, um pé no chão e a outra perna esticada no ar.|Suba o quadril até alinhar ombro e joelho.|Segure um segundo, desça devagar e troque de lado.',{ho:1}],
+['casa-good-morning-elastico','Good morning com elástico','Posterior','L',['Glúteos'],'Pise no elástico e passe-o atrás do pescoço, sobre os ombros.|Leve o quadril para trás com a coluna reta e os joelhos levemente dobrados.|Volte contraindo o glúteo.',{ho:1,av:['lombar']}],
+['casa-flexora-toalha','Flexora com toalha no chão','Posterior','C',['Glúteos'],'Deitado num chão liso, calcanhares sobre uma toalha e quadril subido.|Puxe a toalha com os calcanhares até perto do glúteo.|Estique as pernas devagar sem baixar o quadril.',{ho:1}],
+['casa-panturrilha-degrau','Panturrilha no degrau','Panturrilha','C',[],'Ponta dos pés na borda de um degrau, mão apoiada.|Desça os calcanhares abaixo do degrau.|Suba na ponta dos pés o máximo que puder.',{ho:1}],
+['casa-superman','Superman','Costas','C',['Glúteos'],'Deitado de bruços, braços esticados à frente.|Levante braços, peito e pernas ao mesmo tempo.|Segure um segundo e desça devagar.',{ho:1,av:['lombar'],m:['Costas']}],
 ];
-const LIB = RAW.map(([id, n, g, e, s, d, o = {}]) => ({id, n, g, e, s, d, t: o.t || 'r', v: o.v, av: o.av || [], m: o.m || [g], b: o.b}));
+const LIB = RAW.map(([id, n, g, e, s, d, o = {}]) => ({id, n, g, e, s, d, t: o.t || 'r', v: o.v, av: o.av || [], m: o.m || [g], b: o.b, ho: o.ho, gy: o.gy, nd: o.nd || []}));
+/* precisam de aparelho de academia (barra, paralelas, banco 45°): ficam fora do treino em casa */
+for (const x of LIB) if (['paralelas','barra-fixa','barra-supinada','extensao-lombar','elev-pernas-barra'].includes(x.id)) x.gy = 1;
+/* em casa, o banco vira uma cadeira firme */
+for (const x of LIB) if (['triceps-banco','flexao-incl'].includes(x.id)) x.nd = ['cadeira'];
 
 /* ---------- figuras de músculos (desenho próprio) ---------- */
 const BASE = '<circle cx="50" cy="13" r="9"/><rect x="45.5" y="20" width="9" height="8" rx="2"/><ellipse cx="22" cy="72" rx="4" ry="11" transform="rotate(8 22 72)"/><ellipse cx="78" cy="72" rx="4" ry="11" transform="rotate(-8 78 72)"/><circle cx="20" cy="86" r="3.6"/><circle cx="80" cy="86" r="3.6"/><path d="M40 75H60L63 87H37Z"/><ellipse cx="42" cy="146" rx="5.5" ry="2.6"/><ellipse cx="58" cy="146" rx="5.5" ry="2.6"/>';
@@ -155,24 +177,24 @@ const animate = r => { try { AN()?.start(r); } catch (e) {} };
 
 /* ---------- rotina: modelos e geração ---------- */
 const SL = {
-  'peito-c': ['supino-reto','supino-halter','supino-maquina','flexao','supino-decl','flexao-incl'],
-  'peito-inc': ['supino-incl-halter','supino-incl','supino-maquina','flexao'],
-  'peito-i': ['crossover','crucifixo','voador','paralelas'],
-  'costas-v': ['puxada-frontal','barra-fixa','pulldown','remada-unilateral','puxada-triangulo','barra-graviton','barra-supinada'],
-  'costas-h': ['remada-curvada','remada-baixa','remada-unilateral','remada-maquina','remada-cavalinho'],
-  'costas-i': ['pulldown','remada-unilateral','encolhimento','pullover-polia','extensao-lombar'],
-  'ombro-c': ['desenv-halter','desenv-maquina','desenv-militar','desenv-arnold'],
-  'ombro-l': ['elev-lateral','elev-lateral-polia','elev-lateral-maq'],
-  'ombro-p': ['face-pull','crucifixo-inv','crucifixo-inv-maq'],
-  'biceps': ['rosca-direta','rosca-alternada','rosca-martelo','rosca-scott','rosca-polia','rosca-concentrada','rosca-inclinada'],
-  'triceps': ['triceps-corda','triceps-acima-polia','triceps-testa','triceps-barra','triceps-frances','supino-fechado','triceps-banco','triceps-coice'],
-  'quad-c': ['agachamento','leg-press','agach-goblet','hack','agach-smith','agach-frontal'],
-  'quad-u': ['bulgaro','afundo','leg-press','agach-goblet','subida-banco'],
-  'quad-i': ['extensora','agach-goblet','adutora'],
-  'post-c': ['stiff','terra-romeno','terra','stiff-uni'],
-  'post-i': ['flexora-cadeira','flexora-mesa','terra-romeno','flexora-pe','stiff-uni'],
-  'gluteo': ['hip-thrust','gluteo-polia','abdutora','ponte-gluteo','hip-thrust-maq'],
-  'pant': ['panturrilha-pe','panturrilha-sentado','panturrilha-uni','pant-legpress'],
+  'peito-c': ['supino-reto','supino-halter','supino-maquina','flexao','supino-decl','flexao-incl','casa-supino-elastico','casa-flexao-pes-cadeira'],
+  'peito-inc': ['supino-incl-halter','supino-incl','supino-maquina','flexao','casa-flexao-pes-cadeira','casa-supino-elastico'],
+  'peito-i': ['crossover','crucifixo','voador','paralelas','casa-supino-elastico'],
+  'costas-v': ['puxada-frontal','barra-fixa','pulldown','remada-unilateral','puxada-triangulo','barra-graviton','barra-supinada','casa-puxada-elastico','casa-remada-mesa'],
+  'costas-h': ['remada-curvada','remada-baixa','remada-unilateral','remada-maquina','remada-cavalinho','casa-remada-elastico','casa-remada-mesa'],
+  'costas-i': ['pulldown','remada-unilateral','encolhimento','pullover-polia','extensao-lombar','casa-superman','casa-remada-elastico'],
+  'ombro-c': ['desenv-halter','desenv-maquina','desenv-militar','desenv-arnold','casa-desenv-elastico'],
+  'ombro-l': ['elev-lateral','elev-lateral-polia','elev-lateral-maq','casa-elev-lateral-elastico'],
+  'ombro-p': ['face-pull','crucifixo-inv','crucifixo-inv-maq','casa-face-pull-elastico'],
+  'biceps': ['rosca-direta','rosca-alternada','rosca-martelo','rosca-scott','rosca-polia','rosca-concentrada','rosca-inclinada','casa-rosca-elastico'],
+  'triceps': ['triceps-corda','triceps-acima-polia','triceps-testa','triceps-barra','triceps-frances','supino-fechado','triceps-banco','triceps-coice','casa-triceps-elastico','casa-flexao-diamante'],
+  'quad-c': ['agachamento','leg-press','agach-goblet','hack','agach-smith','agach-frontal','casa-bulgaro-cadeira','casa-afundo-reverso'],
+  'quad-u': ['bulgaro','afundo','leg-press','agach-goblet','subida-banco','casa-afundo-reverso','casa-bulgaro-cadeira'],
+  'quad-i': ['extensora','agach-goblet','adutora','casa-afundo-reverso'],
+  'post-c': ['stiff','terra-romeno','terra','stiff-uni','casa-good-morning-elastico','casa-ponte-uni'],
+  'post-i': ['flexora-cadeira','flexora-mesa','terra-romeno','flexora-pe','stiff-uni','casa-flexora-toalha','casa-good-morning-elastico'],
+  'gluteo': ['hip-thrust','gluteo-polia','abdutora','ponte-gluteo','hip-thrust-maq','casa-ponte-uni'],
+  'pant': ['panturrilha-pe','panturrilha-sentado','panturrilha-uni','pant-legpress','casa-panturrilha-degrau'],
   'abd': ['abd-crunch','prancha','elev-pernas','abd-polia','prancha-lateral','dead-bug','pallof','elev-pernas-barra'],
   'cardio': ['bike','remo','esteira','escalador','corda','polichinelo','burpee','kb-swing','eliptico']
 };
@@ -193,7 +215,26 @@ const FOC = {
   'Glúteos': {re:/quad|post|gluteo/, sl:['gluteo']}, 'Abdômen': {re:/quad|post|abd/, sl:['abd']}
 };
 const ALLOW = {completa:'BHMPCKE', pequena:'BHMPCKE', casa:'HCK', corpo:'C'};
-const okEx = (x, p) => !!x && ALLOW[p.local].includes(x.e) && !(p.local === 'pequena' && x.e === 'M' && !x.b) && !x.av.some(j => p.lim.includes(j));
+/* treino em casa: vale o que a pessoa disse que tem em casa (elástico, halteres, kettlebell, cadeira, mesa).
+   Perfis antigos sem essa resposta: "em casa" = halteres e cadeira; "peso do corpo" = só cadeira. */
+const KIT = {elastico:'L', halteres:'H', kettlebell:'K'};
+const homeKit = p => new Set(p.casa || (p.local === 'casa' ? ['halteres', 'cadeira'] : ['cadeira']));
+const atHome = p => p.local === 'casa' || p.local === 'corpo';
+function okHome(x, p) {
+  if (!x || x.gy || x.av.some(j => (p.lim || []).includes(j))) return false;
+  const k = homeKit(p), kit = p.local === 'corpo' ? new Set([...k].filter(n => !KIT[n])) : k;
+  if (x.e !== 'C' && ![...kit].some(n => KIT[n] === x.e)) return false;
+  return (x.nd || []).every(n => kit.has(n));
+}
+/* em casa sem equipamento não há exercício de ombro ou bíceps: usa o grupo mais próximo, depois abdômen e cardio,
+   para o treino não encolher */
+const REL = {'Ombros':['Peito','Tríceps'], 'Bíceps':['Costas'], 'Peito':['Tríceps'], 'Tríceps':['Peito'], 'Quadríceps':['Glúteos','Posterior'], 'Posterior':['Glúteos'], 'Glúteos':['Posterior','Quadríceps'], 'Panturrilha':['Quadríceps']};
+const slotG = slot => (LIB.find(x => x.id === (SL[slot] || [])[0]) || {}).g;
+function homeFill(g, p, used) {
+  for (const G of [g, ...(REL[g] || []), 'Abdômen', 'Cardio']) { const y = allEx().find(y => y.g === G && !used.has(y.id) && okHome(y, p)); if (y) return y; }
+  return null;
+}
+const okEx = (x, p) => atHome(p) ? okHome(x, p) : !!x && !x.ho && ALLOW[p.local].includes(x.e) && !(p.local === 'pequena' && x.e === 'M' && !x.b) && !x.av.some(j => p.lim.includes(j));
 const cands = (slot, p) => (SL[slot] || []).map(id => LIB.find(x => x.id === id)).filter(x => okEx(x, p));
 function scheme(slot, x, p) {
   const G = p.goal, lv = p.level;
@@ -226,6 +267,7 @@ function gen(p, phase = 0) {
     const used = new Set(), ex = [];
     for (const s of sl) {
       const c = cands(s, p).filter(x => !used.has(x.id));
+      if (!c.length && atHome(p)) { const y = homeFill(slotG(s), p, used); if (y) c.push(y); }
       if (!c.length) continue;
       const x = c[(phase + kk) % c.length];
       used.add(x.id);
@@ -237,7 +279,7 @@ function gen(p, phase = 0) {
 }
 
 /* ---------- estado ---------- */
-const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, aviso:null, cur:null, upd:0});
+const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, aviso:null, cur:null, upd:0, hsw:{}, onde:null});
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
 if (!S || typeof S !== 'object') S = defaults();
@@ -328,7 +370,7 @@ function estLoad(eid, r, cal) {
   return w;
 }
 function loadFor(x, lite) {
-  const E = exOf(x.e); if (E.t === 't' || E.e === 'C' || E.e === 'E') return null;
+  const E = exOf(x.e); if (E.t === 't' || E.e === 'C' || E.e === 'E' || E.e === 'L') return null;
   const sg = lite ? null : sugg(x.e, x.r);
   const L = lastSes(x.e), lw = L ? Math.max(...L.x.sets.map(t => t.w || 0)) : 0;
   const cal = S.prof?.cal, fresh = cal && cal.e === x.e && (!L || cal.at > L.s.date);
@@ -377,12 +419,14 @@ const hexDay = (txt, mode) => { const f = mode === 'on' ? '#14B3A6' : mode === '
   return `<svg viewBox="0 0 46 46"><path d="M23 2.5L41 12.8V33.2L23 43.5L5 33.2V12.8Z" fill="${f}" stroke="${st}" stroke-width="2.5"/><text x="23" y="28.5" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="15" fill="${tc}">${txt}</text></svg>`; };
 
 /* ---------- questionário ---------- */
+const CASAO = [['elastico','Elástico com pegadores','Com a peça de prender na porta'],['halteres','Halteres',''],['kettlebell','Kettlebell',''],['cadeira','Cadeira ou banco firme',''],['mesa','Mesa firme','Para a remada embaixo da mesa']];
 const QS = [
   {k:'goal', t:'Qual é o seu objetivo principal?', o:[['musculo','Ganhar músculo','Hipertrofia, mais volume e definição'],['forca','Ficar mais forte','Cargas maiores, menos repetições'],['gordura','Perder gordura','Treinos mais rápidos, com cardio no fim'],['cond','Condicionamento geral','Saúde, disposição e resistência']]},
   {k:'level', t:'Há quanto tempo você treina?', o:[['ini','Menos de 6 meses','Iniciante'],['int','De 6 meses a 2 anos','Intermediário'],['avc','Mais de 2 anos','Avançado']]},
   {k:'days', t:'Quantos dias por semana você vai à academia?', o:[[2,'2 dias',''],[3,'3 dias',''],[4,'4 dias',''],[5,'5 dias',''],[6,'6 dias','']]},
   {k:'min', t:'Quanto tempo você tem por treino?', o:[[30,'30 minutos',''],[45,'45 minutos',''],[60,'1 hora',''],[75,'1 hora e 15',''],[90,'1 hora e meia','']]},
-  {k:'local', t:'Onde você treina?', o:[['completa','Academia completa','Máquinas, polias, barras e halteres'],['pequena','Academia pequena','Halteres, barra e poucas máquinas'],['casa','Em casa com halteres',''],['corpo','Só com o peso do corpo','']]},
+  {k:'local', t:'Onde você treina?', o:[['completa','Academia completa','Máquinas, polias, barras e halteres'],['pequena','Academia pequena','Halteres, barra e poucas máquinas'],['casa','Em casa','Com o que você tiver: elástico, halteres ou móveis'],['corpo','Só com o peso do corpo','']]},
+  {k:'casa', m:1, t:'O que você tem em casa para treinar?', h:'Serve para os dias em que você treina em casa. Pode escolher mais de um, ou nenhum.', o:CASAO},
   {k:'focus', m:1, t:'Quer dar mais atenção a algum grupo?', h:'Pode escolher mais de um, ou nenhum.', o:[['Peito','Peito',''],['Costas','Costas',''],['Ombros','Ombros',''],['Braços','Braços',''],['Pernas','Pernas',''],['Glúteos','Glúteos',''],['Abdômen','Abdômen','']]},
   {k:'bw', n:1, t:'Quanto você pesa?', h:'Serve para sugerir a carga inicial de cada exercício. Você pode trocar qualquer carga depois.'},
   {k:'sex', t:'Para calcular a carga inicial, use a referência de…', h:'Homens e mulheres costumam começar com cargas diferentes nos exercícios de tronco.', o:[['m','Homem',''],['f','Mulher',''],['x','Prefiro não dizer','O app usa uma média e você ajusta']]},
@@ -482,16 +526,53 @@ function xrow(x, k, where, T) {
   const ld = loadFor(x, lite), adj = T?.back ? T.back.pct : T?.ramp || 0;
   const lw = ld ? (ld.src === 'ult' || ld.src === 'sua' ? pctW(ld.w, adj) : ld.w) : null;
   return `<div class="xr"><button class="th" data-a="info" data-id="${esc(E.id)}" data-w="${where}" data-k="${k}" aria-label="Como fazer ${esc(E.n)}">${thumb(E)}<i>i</i></button>
-  <div><b>${esc(E.n)}</b><span class="mut">${ns} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${lw ? `<button class="ld ${ld.src}" data-a="setLoad" data-w="${where}" data-k="${k}" aria-label="Trocar a carga de ${esc(E.n)}"><b>${fw(lw)} ${S.unit}</b><span>${SRCN[ld.src]}</span>${IC.pen}</button>` : ''}</div>
+  <div><b>${esc(E.n)}</b><span class="mut">${ns} × ${esc(x.r)}${repU(E) ? ' s' : ''}</span><span class="eq sm">${IC.eq}${esc(EQN[E.e] || '')}</span>${lw ? where === 'home' ? `<span class="ld ${ld.src}"><b>${fw(lw)} ${S.unit}</b><span>${SRCN[ld.src]}</span></span>` : `<button class="ld ${ld.src}" data-a="setLoad" data-w="${where}" data-k="${k}" aria-label="Trocar a carga de ${esc(E.n)}"><b>${fw(lw)} ${S.unit}</b><span>${SRCN[ld.src]}</span>${IC.pen}</button>` : ''}</div>
   <button class="sw" data-a="swap" data-w="${where}" data-k="${k}" aria-label="Trocar exercício">${IC.swap}</button></div>`;
 }
+/* ---------- Academia ou Casa no treino de hoje ----------
+   A rotina é uma só. Num dia em casa, cada exercício que precisa de academia vira o equivalente de casa do mesmo
+   movimento (mesmo grupo da rotina), com as mesmas séries e repetições; a sequência anda igual. A escolha vale só
+   para o dia. Trocas feitas no modo casa ficam guardadas por treino. */
+const homeOnly = () => !!S.prof && atHome(S.prof);
+const homeOn = () => homeOnly() || (S.onde && S.onde.d === dstart(Date.now()) && S.onde.v === 'casa');
+const homeP = () => Object.assign({lim:[], focus:[]}, S.prof, {local:'casa'});
+function homeEx(d) {
+  const p = homeP(), used = new Set(), out = [], sw = (S.hsw || {})[d.id] || {};
+  d.ex.forEach((x, k) => {
+    const E = exOf(x.e);
+    let id = sw[k] && okHome(exOf(sw[k]), p) ? sw[k] : okHome(E, p) || E.c ? x.e : null;
+    if (!id || used.has(id)) {
+      const c = cands(x.slot || slotOf(x.e), p).concat(allEx().filter(y => y.g === E.g && okHome(y, p)));
+      id = (c.find(y => !used.has(y.id)) || homeFill(E.g, p, used) || {}).id;
+    }
+    if (!id) return;
+    used.add(id);
+    const y = {...x, e:id, hk:k}; if (id !== x.e) { delete y.w; delete y.wAt; }
+    out.push(y);
+  });
+  return out;
+}
+const viewEx = d => homeOn() ? homeEx(d) : d.ex;
+function ondeBar() {
+  if (homeOnly()) return '';
+  const c = homeOn();
+  return `<div class="onde" role="group" aria-label="Onde você treina hoje"><span>Hoje</span><button data-a="onde" data-v="academia" aria-pressed="${!c}">Academia</button><button data-a="onde" data-v="casa" aria-pressed="${c}">Casa</button></div>`;
+}
+function kitSheet(then) {
+  ui.kit = {sel:(S.prof.casa || []).slice(), then};
+  const b = () => CASAO.map(([v, t, h]) => `<button class="opt" data-a="kitT" data-v="${v}" aria-pressed="${ui.kit.sel.includes(v)}">${t}${h ? `<small>${h}</small>` : ''}</button>`).join('');
+  sheet(`<div><h3 style="font-size:21px">O que você tem em casa?</h3><p class="sm mut">Com isso o app troca os exercícios de academia por equivalentes que dá para fazer em casa. Pode escolher mais de um, ou nenhum.</p></div><div id="kitl" style="display:grid;gap:8px">${b()}</div><button class="pri" data-a="kitOk">Salvar</button><button class="btn" data-a="close">Cancelar</button>`);
+  ui.kit.draw = () => { const el = document.getElementById('kitl'); if (el) el.innerHTML = b(); };
+}
+
 function vHome() {
   const T = todayInfo();
   if (!T) return `<div class="band"><div class="in"><div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div></div><h2 class="h1">Monte sua rotina</h2><button class="pri" data-a="quiz">Começar questionário</button></div></div>`;
   const {P, di, d, doneToday} = T;
   const H = hist(), wk = monday(Date.now());
   const label = T.back ? 'Treino de volta' : doneToday && ui.pick == null ? 'Treino de hoje feito · próximo' : (ui.pick != null ? 'Treino escolhido' : 'Treino de hoje');
-  const nS = d.ex.reduce((a, x) => a + x.s, 0);
+  const home = homeOn(), VX = viewEx(d);
+  const nS = VX.reduce((a, x) => a + x.s, 0);
   const onDays = new Set(H.filter(s => s.date >= wk).map(s => (new Date(s.date).getDay() + 6) % 7));
   const tdy = (new Date().getDay() + 6) % 7;
   const cntW = H.filter(s => s.date >= wk).length;
@@ -508,13 +589,16 @@ function vHome() {
    <div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div><span class="meta sm">${esc(dayStr(Date.now()))}</span></div>
    <div class="eb">${label} · Treino ${esc(d.l)}</div>
    <h2 class="h1">${esc(d.name)}</h2>
-   <div class="meta">${d.ex.length} exercícios · ${nS} séries · cerca de ${est(d)} min</div>
+   <div class="meta">${VX.length} exercícios · ${nS} séries · cerca de ${est({ex:VX})} min</div>
+   ${ondeBar()}
    ${P.days.length > 1 || T.back ? `<div class="chips" style="margin-top:14px">${T.back ? `<button class="chip" aria-pressed="true" data-a="pickDay" data-k="-1">V · Volta</button>` : ''}${P.days.map((x, k) => `<button class="chip" aria-pressed="${k === di}" data-a="pickDay" data-k="${k}">${esc(x.l)} · ${esc((x.name.includes('·') ? x.name.split('·').pop() : x.name.split(',')[0]).trim())}</button>`).join('')}</div>` : ''}
   </div></div>
   <div class="pad">
    ${doneToday && ui.pick == null ? `<div class="tip">Você já treinou hoje (${esc(doneToday.name)}). Este é o próximo da sua rotina.</div>` : ''}
    ${coach}
-   ${d.ex.map((x, k) => xrow(x, k, 'plan', T)).join('') || '<p class="mut">Nenhum exercício neste dia. Adicione na aba Rotina.</p>'}
+   ${home && !homeOnly() ? `<div class="tip coach"><b>Treino em casa.</b> Os exercícios que precisam de academia viraram equivalentes de casa, com as mesmas séries e repetições. <button class="link" data-a="kit">O que tenho em casa</button></div>` : ''}
+   ${home && !homeKit(S.prof).has('elastico') && !homeKit(S.prof).has('halteres') ? `<div class="tip">Sem elástico ou halteres, costas, ombros e bíceps ficam com poucas opções. Um elástico com pegadores e a peça de prender na porta deixa o treino em casa bem mais completo.</div>` : ''}
+   ${VX.map((x, k) => xrow(x, k, home ? 'home' : 'plan', T)).join('') || '<p class="mut">Nenhum exercício neste dia. Adicione na aba Rotina.</p>'}
    <p class="sm mut">Montado para você: ${esc(profLine(S.prof))}. Toque na figura para ver como fazer e na seta para trocar o exercício.</p>
    ${dlOffer}
    ${seqCard(T)}
@@ -722,7 +806,7 @@ function vSet() {
    <li><b>Semana leve:</b> depois de dois treinos seguidos marcados como pesados, o app oferece um ciclo com menos séries e a mesma carga.</li>
    <li><b>Sem repetir:</b> a cada 4 semanas, os exercícios auxiliares trocam sozinhos; os principais ficam para você medir a evolução.</li>
   </ul></section>
-  <section class="card"><h3>Seu perfil</h3><p class="mut" style="margin:4px 0 10px">${S.prof ? esc(profLine(S.prof)) + ' · ' + esc(LOCN[S.prof.local]) : 'Ainda sem perfil.'}</p><button class="btn" data-a="quiz">Refazer questionário</button></section>
+  <section class="card"><h3>Seu perfil</h3><p class="mut" style="margin:4px 0 10px">${S.prof ? esc(profLine(S.prof)) + ' · ' + esc(LOCN[S.prof.local]) : 'Ainda sem perfil.'}</p><button class="btn" data-a="quiz">Refazer questionário</button>${S.prof ? '<button class="btn" data-a="kit" style="margin-top:8px">O que tenho em casa</button>' : ''}</section>
   ${S.plan ? ltCard() + avCard() : ''}
   <section class="card"><h3>Unidade de peso</h3><div class="seg">${['kg', 'lb'].map(u => `<button aria-pressed="${S.unit === u}" data-a="unit" data-u="${u}">${u}</button>`).join('')}</div></section>
   <section class="card"><h3>Descanso</h3><label class="lbl" for="rdef">Descanso para exercícios que você adicionar (segundos)</label><input id="rdef" inputmode="numeric" data-f="rdef" value="${S.rest}">
@@ -770,17 +854,17 @@ function info(id, ctx) {
   <button class="btn" data-a="close">Fechar</button>`);
 }
 function swapSheet(where, k, m) {
-  const x = where === 'cur' ? S.cur.ex[k] : where === 'plan' ? planDay(todayInfo().di).ex[k] : S.plan.days[k].ex[m];
-  ui.sw = {where, k, m};
+  const x = where === 'cur' ? S.cur.ex[k] : where === 'plan' ? planDay(todayInfo().di).ex[k] : where === 'home' ? homeEx(planDay(todayInfo().di))[k] : S.plan.days[k].ex[m];
+  ui.sw = {where, k, m, hk:x.hk};
   const E = exOf(x.e), slot = x.slot || slotOf(x.e);
-  const p = S.prof || {local:'completa', lim:[]};
+  const p = where === 'home' || (where === 'cur' && S.cur.casa) ? homeP() : S.prof || {local:'completa', lim:[]};
   const fam = slot ? cands(slot, p).filter(y => y.id !== E.id) : [];
   const same = allEx().filter(y => y.g === E.g && y.id !== E.id && !fam.includes(y) && okEx(y, p));
   const all = fam.concat(same);
   const other = all.filter(y => y.e !== E.e), eqSame = all.filter(y => y.e === E.e);
   const row = y => `<button class="xr" style="width:100%;text-align:left;grid-template-columns:64px minmax(0,1fr) 20px;color:var(--ink)" data-a="swapTo" data-id="${esc(y.id)}"><span class="th m">${thumb(y)}</span><span><b style="font-size:16px">${esc(y.n)}</b><span class="eq sm">${IC.eq}${esc(EQN[y.e] || '')}${fam.includes(y) ? ' · mesmo movimento' : ''}</span></span><span class="mut">›</span></button>`;
-  sheet(`<div><h3 style="font-size:21px">Trocar ${esc(E.n)}</h3><p class="sm mut">${where === 'cur' ? 'A troca vale só para este treino.' : 'A troca fica na sua rotina.'} Séries e repetições continuam as mesmas.</p></div>
-  ${other.length ? `<b>Com outro equipamento</b><p class="sm mut" style="margin-top:-6px">Para quando o ${esc((EQN[E.e] || 'aparelho').toLowerCase())} estiver ocupado ou não existir na sua academia.</p>${other.map(row).join('')}` : ''}
+  sheet(`<div><h3 style="font-size:21px">Trocar ${esc(E.n)}</h3><p class="sm mut">${where === 'cur' ? 'A troca vale só para este treino.' : where === 'home' ? 'A troca vale para os dias em que você fizer este treino em casa.' : 'A troca fica na sua rotina.'} Séries e repetições continuam as mesmas.</p></div>
+  ${other.length ? `<b>Com outro equipamento</b><p class="sm mut" style="margin-top:-6px">${where === 'home' ? 'Com o que você tem em casa.' : `Para quando o ${esc((EQN[E.e] || 'aparelho').toLowerCase())} estiver ocupado ou não existir na sua academia.`}</p>${other.map(row).join('')}` : ''}
   ${eqSame.length ? `<b>Com o mesmo equipamento</b>${eqSame.map(row).join('')}` : ''}
   ${all.length ? '' : '<p class="mut">Não achei outro exercício parecido para o seu perfil. Você pode escolher qualquer um da biblioteca.</p>'}
   <button class="btn" data-a="swapAny">Escolher outro da biblioteca</button>
@@ -839,7 +923,7 @@ function startWorkout(di) {
   const d = di == null ? T.d : planDay(di);
   const back = d === T.P.back, dl = !back && T.dl && d === T.d;
   const adj = back ? d.pct : T.ramp || 0;
-  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', back:back ? d.gap : 0, adj, dl, ex:d.ex.map(x => { const n = dl ? dlS(x.s) : x.s; const ld = loadFor(x, back || dl || adj); return {e:x.e, s:n, r:x.r, rest:x.rest, slot:x.slot, w0:ld ? (ld.src === 'ult' || ld.src === 'sua' ? pctW(ld.w, adj) : ld.w) : null, sets:Array.from({length:n}, () => ({w:null, r:null, done:false}))}; })};
+  S.cur = {id:uid(), di:T.P.days.indexOf(d), l:d.l, name:d.name, start:Date.now(), note:'', back:back ? d.gap : 0, adj, dl, casa:homeOn() ? 1 : 0, ex:viewEx(d).map(x => { const n = dl ? dlS(x.s) : x.s; const ld = loadFor(x, back || dl || adj); return {e:x.e, s:n, r:x.r, rest:x.rest, slot:x.slot, w0:ld ? (ld.src === 'ult' || ld.src === 'sua' ? pctW(ld.w, adj) : ld.w) : null, sets:Array.from({length:n}, () => ({w:null, r:null, done:false}))}; })};
   ui.pick = null; ui.exp = null; save(); wake(); go('treino');
 }
 function finish(force) {
@@ -848,7 +932,7 @@ function finish(force) {
   const open = c.ex.reduce((n, x) => n + x.sets.filter(t => !t.done).length, 0);
   if (!ex.length) { ask('Nenhuma série foi marcada como feita. Quer descartar este treino?', 'Descartar', () => { S.cur = null; rest = null; tickRest(); save(); render(); }); return; }
   if (open && !force) { ask(`${open} ${open === 1 ? 'série ficou' : 'séries ficaram'} sem marcar. Salvar só o que foi feito?`, 'Salvar treino', () => finish(true)); return; }
-  const s = {id:c.id, date:c.start, end:Date.now(), name:c.name, l:c.l, note:c.note || '', ex};
+  const s = {id:c.id, date:c.start, end:Date.now(), name:c.name, l:c.l, note:c.note || '', ex, ...(c.casa ? {casa:1} : {})};
   const news = [];
   for (const x of ex) {
     const p = prs(x.e), E = exOf(x.e); if (!p.n) continue;
@@ -885,10 +969,15 @@ const A = {
   qnext: () => {
     if (ui.q.i < QS.length - 1) { ui.q.i++; render(); $('#view').scrollTop = 0; return; }
     const a = ui.q.a, had = !!S.prof;
-    S.prof = {goal:a.goal, level:a.level, days:a.days, min:a.min, local:a.local, focus:a.focus || [], lim:a.lim || [], bw:a.bw || null, sex:a.sex || 'x', at:Date.now()};
+    S.prof = {goal:a.goal, level:a.level, days:a.days, min:a.min, local:a.local, casa:a.casa || [], focus:a.focus || [], lim:a.lim || [], bw:a.bw || null, sex:a.sex || 'x', at:Date.now()};
     S.plan = gen(S.prof, 0); ui.q = null; ui.pick = null; save(true); go('treino');
     toast(had ? 'Rotina refeita com as novas respostas' : 'Sua rotina está pronta');
   },
+  onde: d => { const set = () => { S.onde = {d:dstart(Date.now()), v:d.v}; save(); render(); };
+    if (d.v === 'casa' && !S.prof.casa) kitSheet(set); else set(); },
+  kit: () => kitSheet(),
+  kitT: d => { const a = ui.kit.sel, i = a.indexOf(d.v); i < 0 ? a.push(d.v) : a.splice(i, 1); ui.kit.draw(); },
+  kitOk: () => { const k = ui.kit; S.prof.casa = k.sel.slice(); save(true); close(); if (k.then) k.then(); else render(); toast('Salvo'); },
   pickDay: d => { const k = +d.k; ui.pick = k < 0 || (k === S.plan.next && !todayInfo()?.back) ? null : k; render(); },
   setLoad: d => { const T = todayInfo(); const x = d.w === 'plan' ? planDay(T.di).ex[+d.k] : null; if (!x) return; const E = exOf(x.e), ld = loadFor(x);
     ui.ld = {di:T.di, k:+d.k};
@@ -939,6 +1028,7 @@ const A = {
   swap: d => swapSheet(d.w, +d.k, +d.m),
   swapTo: d => { const s = ui.sw; if (!s) return; let x;
     if (s.where === 'cur') { x = S.cur.ex[s.k]; if (x.sets.some(t => t.done)) { toast('Este exercício já tem séries feitas'); close(); return; } x.e = d.id; save(); }
+    else if (s.where === 'home') { const dy = planDay(todayInfo().di); S.hsw = S.hsw || {}; (S.hsw[dy.id] = S.hsw[dy.id] || {})[s.hk] = d.id; save(true); }
     else { const di = s.where === 'plan' ? todayInfo().di : s.k; x = planDay(di).ex[s.where === 'plan' ? s.k : s.m]; x.e = d.id; if (di >= 0) x.man = 1; save(true); }
     close(); render(); toast('Exercício trocado'); },
   done: d => { const x = S.cur.ex[+d.i], t = x.sets[+d.j];
@@ -1072,7 +1162,7 @@ async function access() {
    fit_sessoes: um treino por linha; apagar um treino marca "apagado" para o outro aparelho apagar também.
    Treino em andamento (S.cur) fica só neste aparelho. Sem internet, tudo fica na fila e sobe depois.
    O banco só deixa cada pessoa ler e gravar as próprias linhas (migração 0025). */
-const CFGK = ['unit', 'rest', 'sound', 'vib', 'prof', 'plan', 'custom', 'aviso', 'upd'];
+const CFGK = ['unit', 'rest', 'sound', 'vib', 'prof', 'plan', 'custom', 'aviso', 'hsw', 'upd'];
 function setSync(st) {
   syncState = st;
   const t = $('#synctxt'); if (t) t.textContent = syncText();
