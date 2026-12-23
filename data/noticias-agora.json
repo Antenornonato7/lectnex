@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T12:39-03:00",
+  "atualizado_em": "2026-12-23T13:09-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -119,11 +119,35 @@
     ],
     [
      "12:20",
-     165762.0
+     165736.0
     ],
     [
-     "12:24",
+     "12:25",
      165760.0
+    ],
+    [
+     "12:30",
+     165901.0
+    ],
+    [
+     "12:35",
+     165919.0
+    ],
+    [
+     "12:40",
+     165919.0
+    ],
+    [
+     "12:45",
+     166070.0
+    ],
+    [
+     "12:50",
+     166162.0
+    ],
+    [
+     "12:54",
+     166166.0
     ]
    ]
   },
@@ -304,11 +328,35 @@
     ],
     [
      "12:35",
-     5.6564
+     5.6591
     ],
     [
-     "12:39",
-     5.6586
+     "12:40",
+     5.6577
+    ],
+    [
+     "12:45",
+     5.6575
+    ],
+    [
+     "12:50",
+     5.6587
+    ],
+    [
+     "12:55",
+     5.6562
+    ],
+    [
+     "13:00",
+     5.6502
+    ],
+    [
+     "13:05",
+     5.6464
+    ],
+    [
+     "13:09",
+     5.6481
     ]
    ]
   },
@@ -726,6 +774,19 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": 0.26,
+    "dolar30": -0.03
+   },
+   {
+    "hora": "12:55",
+    "titulo": "CVM eleva limite de RLP de 15% para 20% em minicontratos do Ibovespa",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ0ZUWTFFd0hrenViQVlFNVhKek5mUnhYa1ZmSk0wU3RYRXlHdmZjc1lmUU93NXBZeHI2VHVXOVFJbmR3Z2ZIemdMNjJBcjhMd3JxOXRhZ0lDeVpGZWdTZm5XWjhna1l4MVZXUWlkWk1HaGNRaWQ5akJBVG1hRmZfVHgyVWFRNWE3LThxSWxheE9PNUlsU0lRaS12MnEzZzNfbHZxTVdaZ1fSAa4BQVVfeXFMTnc4U2FaWm90WjFQamxLYXRvUWxHcXZ4OEV3TWNyU3dKZEo5VmkzQUtFcVk5UWp5Q3RzdlBaQkRHdkp0RGozUnVPdEZ6N01RZWFmNEcwUy01SUZyOXlZLUNEZ2YwUkUtN1pkWUYwSDZMSzk2SnB0NjRocktYam5CdUgzNDEzUU4wZ1BaYkhDY0dyNl9SVjRRcXYyMF9faDhRNkxrdnBFRThHX19ub1l3?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1294,6 +1355,17 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "CVM eleva limite de RLP de 15% para 20% em minicontratos do Ibovespa",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ0ZUWTFFd0hrenViQVlFNVhKek5mUnhYa1ZmSk0wU3RYRXlHdmZjc1lmUU93NXBZeHI2VHVXOVFJbmR3Z2ZIemdMNjJBcjhMd3JxOXRhZ0lDeVpGZWdTZm5XWjhna1l4MVZXUWlkWk1HaGNRaWQ5akJBVG1hRmZfVHgyVWFRNWE3LThxSWxheE9PNUlsU0lRaS12MnEzZzNfbHZxTVdaZ1fSAa4BQVVfeXFMTnc4U2FaWm90WjFQamxLYXRvUWxHcXZ4OEV3TWNyU3dKZEo5VmkzQUtFcVk5UWp5Q3RzdlBaQkRHdkp0RGozUnVPdEZ6N01RZWFmNEcwUy01SUZyOXlZLUNEZ2YwUkUtN1pkWUYwSDZMSzk2SnB0NjRocktYam5CdUgzNDEzUU4wZ1BaYkhDY0dyNl9SVjRRcXYyMF9faDhRNkxrdnBFRThHX19ub1l3?oc=5",
+   "publicado": "2026-12-23T12:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1323,20 +1395,40 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T12:39-03:00",
+ "atualizado_em": "2026-12-23T13:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-23T13:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "CVM eleva limite de RLP de 15% para 20% em minicontratos do Ibovespa",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ0ZUWTFFd0hrenViQVlFNVhKek5mUnhYa1ZmSk0wU3RYRXlHdmZjc1lmUU93NXBZeHI2VHVXOVFJbmR3Z2ZIemdMNjJBcjhMd3JxOXRhZ0lDeVpGZWdTZm5XWjhna1l4MVZXUWlkWk1HaGNRaWQ5akJBVG1hRmZfVHgyVWFRNWE3LThxSWxheE9PNUlsU0lRaS12MnEzZzNfbHZxTVdaZ1fSAa4BQVVfeXFMTnc4U2FaWm90WjFQamxLYXRvUWxHcXZ4OEV3TWNyU3dKZEo5VmkzQUtFcVk5UWp5Q3RzdlBaQkRHdkp0RGozUnVPdEZ6N01RZWFmNEcwUy01SUZyOXlZLUNEZ2YwUkUtN1pkWUYwSDZMSzk2SnB0NjRocktYam5CdUgzNDEzUU4wZ1BaYkhDY0dyNl9SVjRRcXYyMF9faDhRNkxrdnBFRThHX19ub1l3?oc=5",
+   "publicado": "2026-12-23T12:55-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Petrobras anuncia compra de campos de petróleo e parceria com empresa da Malásia para construção de plataforma",
    "fonte": "Folha",
@@ -1428,68 +1520,6 @@
    ]
   },
   {
-   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-23T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
-   "publicado": "2026-12-23T11:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
-   "titulo": "Ibovespa recua com com inflação nos EUA e no Brasil no radar; dólar oscila",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
-   "publicado": "2026-12-23T11:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
-   "publicado": "2026-12-23T11:00-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar hoje tem leve alta com dados de inflação no Brasil e EUA no foco",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOHB5V1FUWmwyRm4yQTdzcXVCQ2toZWF3T3JGLU9FMFVfTTRJMXFjSXNPSjd5QkRNX0VFWm0zbkFwakNIT2R4R0NoZmhKT0ZIVHhEbnM3RmJ5aEZwZ0NHTjlSWXhaQTVta2ZGeHFKTDcwNExwTE9MTThtVUZWc1RSRFJvTDRZMDkwcnoySHc5SjRfdE9qVU1jX3ROZS3SAaIBQVVfeXFMTmZGaEtoMF9rbWM5blpiMlRkbGdhVlp6Ry1tc0RTSF9tWFBRUERvQS1HRGJuRjhTSHhFenBBTGU0OVBoQV9LMC15UTN2b1RFbGxVc2dsalFPUk9BZVFRMzVSZHFRRVdzZ2hDNnp3bVdkLW9hdkQ0bkNuRGJVMGZtV01MejdpUmRzMHNZU0wzdjFqMExkTklhXzRkVG5jSzRIMnhR?oc=5",
-   "publicado": "2026-12-23T10:45-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Prévia da inflação acelera em dezembro e faz ano fechar em 5,08%",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro",
@@ -1507,31 +1537,6 @@
    "publicado": "2026-12-23T10:15-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Axia, ex-Eletrobras, terá de pagar pensão a família de trabalhadores mortos em queda de torre",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-tera-de-pagar-pensao-a-familia-de-trabalhadores-mortos-em-queda-de-torre.shtml",
-   "publicado": "2026-12-23T09:59-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
-  },
-  {
-   "titulo": "Dólar sobe com dados de inflação do Brasil e dos EUA; Bolsa recua",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-perto-da-estabilidade-com-aceleracao-do-ipca-15-e-expectativa-por-inflacao-dos-eua.shtml",
-   "publicado": "2026-12-23T09:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
