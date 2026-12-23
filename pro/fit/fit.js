@@ -168,7 +168,7 @@ const bkText = () => JSON.stringify({app:'lectnex-fit', v:1, unit:S.unit, rest:S
 const IMGV = '20261221a';
 const IMG = new Set(self.LXFIT_IMGS || []);
 // animação (ChatGPT): duas poses por exercício em img/a/<id>-1 e -2, alternando; nas listas fica só a 1ª pose
-const A2V = '20261223b';
+const A2V = '20261223b', UIV = '20261223d';
 const A2 = new Set(self.LXFIT_A2 || []);
 const fr = (id, k, c) => `<img${c ? ` class="${c}"` : ''} src="img/a/${id}-${k}.webp?v=${A2V}" alt="" loading="lazy" decoding="async" draggable="false">`;
 const pic = (E, cls, mv) => A2.has(E.id) ? `<span class="duo ${cls}">${fr(E.id, 1)}${mv ? fr(E.id, 2, 'f2') : ''}</span>` : `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
@@ -585,11 +585,12 @@ function vHome() {
     : rotNew ? `<div class="tip coach"><b>Nova fase.</b> Os exercícios auxiliares mudaram para não repetir; os principais continuam para você progredir a carga.</div>` : '';
   const dlOffer = !T.back && !(P.deload?.n > 0) && heavyStreak() && !(P.deload?.at > Date.now() - 21 * DAY)
     ? `<section class="card"><h3>Seus dois últimos treinos foram pesados</h3><p class="mut sm" style="margin:4px 0 10px">Uma semana leve ajuda a recuperar: cerca de 40% menos séries, mesma carga, durante um ciclo da rotina.</p><button class="btn t" data-a="deload">Fazer semana leve</button></section>` : '';
-  return `<div class="band"><div class="in">
+  return `<div class="band capa" style="--capa:url('img/capa/${capaOf(d, T.back, home)}.webp?v=${UIV}')"><div class="in">
    <div class="top"><div class="logo">${IC.hex}<span>LECTNEX <b>FIT</b></span></div><span class="meta sm">${esc(dayStr(Date.now()))}</span></div>
    <div class="eb">${label} · Treino ${esc(d.l)}</div>
    <h2 class="h1">${esc(d.name)}</h2>
    <div class="meta">${VX.length} exercícios · ${nS} séries · cerca de ${est({ex:VX})} min</div>
+   ${musRow(VX)}
    ${ondeBar()}
    ${P.days.length > 1 || T.back ? `<div class="chips" style="margin-top:14px">${T.back ? `<button class="chip" aria-pressed="true" data-a="pickDay" data-k="-1">V · Volta</button>` : ''}${P.days.map((x, k) => `<button class="chip" aria-pressed="${k === di}" data-a="pickDay" data-k="${k}">${esc(x.l)} · ${esc((x.name.includes('·') ? x.name.split('·').pop() : x.name.split(',')[0]).trim())}</button>`).join('')}</div>` : ''}
   </div></div>
@@ -721,7 +722,23 @@ function exList(q, g, act) {
   const L = allEx().filter(x => (!g || x.g === g) && (!q || norm(x.n).includes(q)));
   return L.map(x => `<button class="xr" style="width:100%;text-align:left;grid-template-columns:52px minmax(0,1fr) 20px;color:var(--ink)" data-a="${act}" data-id="${esc(x.id)}"><span class="th s">${thumb(x)}</span><span><b style="font-size:16px">${esc(x.n)}</b><span class="sm mut">${esc(x.g)} · ${esc(EQN[x.e] || x.e)}${x.c ? ' · criado por você' : ''}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('') || '<p class="mut">Nenhum exercício encontrado.</p>';
 }
-const chipsG = (g, act) => `<button class="chip" aria-pressed="${!g}" data-a="${act}" data-g="">Todos</button>` + GROUPS.map(x => `<button class="chip" aria-pressed="${g === x}" data-a="${act}" data-g="${x}">${x}</button>`).join('');
+/* ícones dos grupos musculares e capas dos treinos (ChatGPT, mesmo estilo 3D das animações) */
+const GICO = {'Peito':'peito', 'Costas':'costas', 'Ombros':'ombros', 'Bíceps':'biceps', 'Tríceps':'triceps', 'Quadríceps':'quadriceps', 'Posterior':'posterior', 'Glúteos':'gluteos', 'Panturrilha':'panturrilha', 'Abdômen':'abdomen', 'Cardio':'cardio'};
+const gIco = (g, c = 'gi') => GICO[g] ? `<img class="${c}" src="img/g/${GICO[g]}.webp?v=${UIV}" alt="" loading="lazy" decoding="async" draggable="false">` : '';
+const CAPA_T = {FA:'agachamento', FB:'terra', FC:'hip-thrust', PU:'supino', PL:'barra-fixa', LG:'leg-press', UP:'remada', LO:'agachamento'};
+const CAPA_G = {'Peito':'supino', 'Costas':'remada', 'Ombros':'desenvolvimento', 'Quadríceps':'agachamento', 'Posterior':'terra', 'Glúteos':'hip-thrust', 'Bíceps':'barra-fixa', 'Tríceps':'supino'};
+function capaOf(d, back, home) {
+  if (home) return 'casa';
+  if (back) return 'volta';
+  const k = Object.keys(TPL).find(k => TPL[k].n === d.name);
+  return k ? CAPA_T[k] : CAPA_G[exOf(d.ex[0]?.e).g] || 'agachamento';
+}
+function musRow(ex) {
+  const n = {}; for (const x of ex) { const g = exOf(x.e).g; if (g && g !== 'Cardio') n[g] = (n[g] || 0) + x.s; }
+  const gs = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 5);
+  return gs.length ? `<div class="mus" aria-label="Músculos de hoje">${gs.map(g => `<span>${gIco(g)}<small>${esc(g)}</small></span>`).join('')}</div>` : '';
+}
+const chipsG = (g, act) => `<button class="chip" aria-pressed="${!g}" data-a="${act}" data-g="">Todos</button>` + GROUPS.map(x => `<button class="chip gch" aria-pressed="${g === x}" data-a="${act}" data-g="${x}">${gIco(x)}${x}</button>`).join('');
 function vEx() {
   return `<div class="band"><div class="in"><div class="row sp"><h2 class="h1">Exercícios</h2><span class="eb">${allEx().length} na biblioteca</span></div></div></div>
   <div class="pad"><input id="exq" data-f="exq" type="search" placeholder="Buscar exercício" value="${esc(ui.exq)}" aria-label="Buscar exercício">
