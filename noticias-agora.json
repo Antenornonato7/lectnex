@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T14:56-03:00",
+  "atualizado_em": "2026-12-23T14:58-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -231,11 +231,11 @@
     ],
     [
      "14:40",
-     166912.0
+     167015.0
     ],
     [
-     "14:41",
-     166908.0
+     "14:44",
+     167018.0
     ]
    ]
   },
@@ -528,11 +528,11 @@
     ],
     [
      "14:55",
-     5.6479
+     5.6465
     ],
     [
-     "14:56",
-     5.6459
+     "14:59",
+     5.6474
     ]
    ]
   },
@@ -1006,7 +1006,7 @@
      "CSMG3"
     ],
     "ibov30": null,
-    "dolar30": 0.1
+    "dolar30": 0.07
    },
    {
     "hora": "14:31",
@@ -1019,7 +1019,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.02
+    "dolar30": 0.05
    },
    {
     "hora": "14:32",
@@ -1034,6 +1034,20 @@
     "tickers": [
      "ENEV3"
     ],
+    "ibov30": null,
+    "dolar30": 0.05
+   },
+   {
+    "hora": "14:48",
+    "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1674,6 +1688,18 @@
    "tickers": [
     "ENEV3"
    ]
+  },
+  {
+   "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "publicado": "2026-12-23T14:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1703,7 +1729,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T14:56-03:00",
+ "atualizado_em": "2026-12-23T14:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1718,6 +1744,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "publicado": "2026-12-23T14:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "As fábricas que estão construindo a nova ordem mundial da China",
    "fonte": "Folha",
