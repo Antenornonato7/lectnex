@@ -268,3 +268,8 @@ input[type=file]{padding:10px;min-height:44px}
 @media (min-width:700px){.bfig{max-width:560px;margin-left:auto;margin-right:auto}}
 .sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--org);margin-left:6px;vertical-align:middle}
 .bfig{max-width:520px;margin-left:auto;margin-right:auto}
+/* tela vazia com ilustração (Progresso sem histórico) */
+.card.vz{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 16px}
+.card.vz img{width:140px;height:auto;aspect-ratio:1;border-radius:14px;background:#0C1A2A}
+.card.vz b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+.card.vz p{margin:0 0 6px;max-width:34ch;opacity:.8;font-size:14px;line-height:1.45}

@@ -7,17 +7,97 @@
   "scope": "/pro/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#080C12",
+  "background_color": "#00050D",
   "theme_color": "#080C12",
   "lang": "pt-BR",
   "icons": [
-    { "src": "icons/icon-192.png?v=20261223d", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png?v=20261223d", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png?v=20261223d", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png?v=20261223d",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png?v=20261223d",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png?v=20261223d",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Market Intelligence", "url": "/pro/#/market", "icons": [{ "src": "icons/icon-192.png?v=20261223d", "sizes": "192x192" }] },
-    { "name": "Trading Desk", "url": "/pro/#/desk", "icons": [{ "src": "icons/icon-192.png?v=20261223d", "sizes": "192x192" }] },
-    { "name": "Registrar operação", "url": "/pro/#/diario", "icons": [{ "src": "icons/icon-192.png?v=20261223d", "sizes": "192x192" }] }
+    {
+      "name": "Lectnex Fit · treino de hoje",
+      "short_name": "Lectnex Fit",
+      "url": "/pro/fit/",
+      "icons": [
+        {
+          "src": "icons/atalho/fit-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/atalho/fit-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Day Trade · Trading Desk",
+      "short_name": "Day Trade",
+      "url": "/pro/#/desk",
+      "icons": [
+        {
+          "src": "icons/atalho/desk-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/atalho/desk-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Registrar operação",
+      "short_name": "Registrar",
+      "url": "/pro/#/diario",
+      "icons": [
+        {
+          "src": "icons/atalho/diario-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/atalho/diario-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Patrimônio",
+      "short_name": "Patrimônio",
+      "url": "/pro/#/patrimonio",
+      "icons": [
+        {
+          "src": "icons/atalho/patrimonio-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/atalho/patrimonio-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

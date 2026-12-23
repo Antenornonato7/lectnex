@@ -7,13 +7,65 @@
   "scope": "/pro/fit/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0E1C3A",
+  "background_color": "#011029",
   "theme_color": "#0E1C3A",
   "lang": "pt-BR",
-  "categories": ["health", "fitness"],
+  "categories": [
+    "health",
+    "fitness"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png?v=20261223d", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png?v=20261223d", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png?v=20261223d", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png?v=20261223d",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png?v=20261223d",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png?v=20261223d",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Treino de hoje",
+      "url": "/pro/fit/#treino",
+      "icons": [
+        {
+          "src": "../icons/atalho/fit-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "../icons/atalho/fit-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Progresso",
+      "url": "/pro/fit/#progresso",
+      "icons": [
+        {
+          "src": "../icons/atalho/progresso-96.png?v=20261223f",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "../icons/atalho/progresso-192.png?v=20261223f",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

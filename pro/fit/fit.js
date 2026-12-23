@@ -750,7 +750,7 @@ function vEx() {
 /* ---------- progresso ---------- */
 function vProg() {
   const H = hist();
-  if (!H.length) return `<div class="band"><div class="in"><h2 class="h1">Progresso</h2></div></div><div class="pad"><section class="card"><p style="margin-bottom:12px">Seus gráficos, recordes e histórico aparecem aqui depois do primeiro treino salvo.</p><button class="pri" data-a="tab" data-t="treino">Ver treino de hoje</button></section></div>`;
+  if (!H.length) return `<div class="band"><div class="in"><h2 class="h1">Progresso</h2></div></div><div class="pad"><section class="card vz"><img src="img/vazio-progresso-240.webp" srcset="img/vazio-progresso-240.webp 240w, img/vazio-progresso-480.webp 480w" sizes="140px" width="480" height="480" alt="" decoding="async" onerror="this.remove()"><b>Seu progresso começa no primeiro treino</b><p>Gráficos, recordes, o boneco dos músculos e o histórico aparecem aqui depois do primeiro treino salvo.</p><button class="pri" data-a="tab" data-t="treino">Ver treino de hoje</button></section></div>`;
   const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), wk = monday(Date.now());
   const month = H.filter(s => s.date >= m0).length;
   const wset = new Set(H.map(s => Math.round((wk - monday(s.date)) / 6048e5)));
@@ -1348,5 +1348,6 @@ navigator.serviceWorker?.addEventListener('controllerchange', () => { if (recarr
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
 
 /* ---------- início ---------- */
+if (location.hash === '#progresso' || location.hash === '#treino') ui.tab = location.hash.slice(1);  // atalhos do ícone instalado
 access().then(ok => { if (ok) { render(); if (S.cur) wake(); } });
 })();

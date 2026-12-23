@@ -210,7 +210,7 @@
                 <p class="small muted ct-nota">Agenda econômica do site e o seu treino. Compromissos pessoais ainda não entram aqui.</p></section>`;
             // treino
             let blocoFit;
-            if (!fit || !fit.dia) blocoFit = `<section class="panel ct-fit"><div class="ct-ph"><h2>Treino de hoje</h2><span class="small muted">Lectnex Fit</span></div><div class="empty">Sua rotina ainda não foi montada neste aparelho.</div><div class="ct-acoes"><a class="btn btn-gold w100" href="fit/">Montar minha rotina</a></div></section>`;
+            if (!fit || !fit.dia) blocoFit = `<section class="panel ct-fit"><div class="ct-ph"><h2>Treino de hoje</h2><span class="small muted">Lectnex Fit</span></div>${window.LXVazio ? window.LXVazio('treino', 'Seu treino começa aqui', 'Responda o questionário do Lectnex Fit e o treino de cada dia aparece neste cartão.', 'fit/', 'Montar minha rotina') : '<div class="empty">Sua rotina ainda não foi montada neste aparelho.</div>'}</section>`;
             else {
                 const D = fit.dia, feito = fit.hoje;
                 blocoFit = `<section class="panel ct-fit"><div class="ct-ph"><h2>Treino de hoje</h2><span class="small muted">Lectnex Fit</span></div>
