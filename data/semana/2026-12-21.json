@@ -127,7 +127,8 @@
    },
    "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
    "tipo": "ipca-15",
-   "anterior": "0,22% em nov (4,64% em 12 meses)"
+   "anterior": "0,22% em nov (4,64% em 12 meses)",
+   "resultado": "0,67% em dez (5,08% em 12 meses), abaixo da mediana de 0,68% (Bloomberg)"
   },
   {
    "data": "2026-12-23",
@@ -142,7 +143,8 @@
    },
    "nota": "Confirmado no calendário do BEA para 8h30 de Nova York (10h30 de Brasília).",
    "tipo": "pib-eua",
-   "consenso": "4,3% anualizado"
+   "consenso": "4,3% anualizado",
+   "resultado": "4,3% anualizado (3ª estimativa)"
   },
   {
    "data": "2026-12-23",
@@ -157,7 +159,12 @@
    "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12; o mercado vê alta provável em janeiro. Sai junto com o PIB.",
    "tipo": "pce-eua",
    "anterior": "0,3% m/m e 3,8% a/a (out); núcleo 0,3% m/m e 3,3% a/a",
-   "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)"
+   "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)",
+   "resultado": "núcleo +0,3% m/m e 3,4% a/a; cheio 3,8% a/a; renda +0,3% e gastos +0,4% m/m",
+   "surpresa": {
+    "direcao": "acima",
+    "reacao": "Núcleo acima do esperado reforça a aposta em nova alta do Fed; costuma fortalecer o dólar global e pressionar o WDO para cima e os DIs longos."
+   }
   },
   {
    "data": "2026-12-23",
@@ -170,7 +177,8 @@
    },
    "nota": "Sai junto com PCE e PIB; reforça ou suaviza a leitura de atividade nos EUA.",
    "tipo": "bens-duraveis-eua",
-   "consenso": "−0,5% (Trading Economics)"
+   "consenso": "−0,5% (Trading Economics)",
+   "resultado": "−1,6% (out revisado para +0,1%)"
   },
   {
    "data": "2026-12-23",
@@ -183,7 +191,8 @@
     "wdo": "volatil"
    },
    "nota": "Antecipado para quarta por causa do Natal; sai junto com PCE e PIB.",
-   "tipo": "seguro-desemprego"
+   "tipo": "seguro-desemprego",
+   "resultado": "181 mil (estável; projeção era 190 mil)"
   },
   {
    "data": "2026-12-23",
@@ -197,7 +206,12 @@
     "wdo": "volatil"
    },
    "nota": "Termômetro do setor imobiliário americano, sensível aos juros longos.",
-   "tipo": "casas-novas-eua"
+   "tipo": "casas-novas-eua",
+   "resultado": "562 mil (−11,1%; out revisado para 632 mil)",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Imobiliário fraco tende a aliviar os juros dos Treasuries e o dólar, com efeito limitado no WDO por ser dado de baixa importância."
+   }
   },
   {
    "data": "2026-12-24",
