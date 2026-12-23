@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T16:30-03:00",
+  "atualizado_em": "2026-12-23T16:33-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -307,7 +307,11 @@
     ],
     [
      "16:15",
-     166551.0
+     166515.0
+    ],
+    [
+     "16:18",
+     166556.0
     ]
    ]
   },
@@ -676,7 +680,11 @@
     ],
     [
      "16:30",
-     5.6464
+     5.6479
+    ],
+    [
+     "16:33",
+     5.6474
     ]
    ]
   },
@@ -1205,7 +1213,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.12,
+    "ibov30": -0.14,
     "dolar30": 0.04
    },
    {
@@ -1979,17 +1987,17 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T16:30-03:00",
+ "atualizado_em": "2026-12-23T16:33-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -2004,6 +2012,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Petrobras assina contrato com a Yinson para construção de plataforma P-88",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOGxGU1FEWVE0VlVpMzNhaFhJWHphWTl6YUozeWFxM3cta2hGbmRQUmxJOXJVQlF2Z3FWQVRFRjZrMVJUbDJtelB6RnM5QVhoek9sV3NaWUlSdzUtejRINHNCN1NTRUR5Q2hSUmlDZ3lRd2V2RkhoOS1ZSTYzeFJTZFg2VnNkaDBjU2NjU2NYY1N6OG1XMnVnckhXaWg2VkFtLWZpNzhsLTViZE90MHc?oc=5",
+   "publicado": "2026-12-23T16:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
@@ -2076,17 +2097,6 @@
    "tickers": [
     "ENEV3"
    ]
-  },
-  {
-   "titulo": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWnBOMlA0bFdMS19HTWJXR0poOGtHelUxVG9RVXJqTUgwNVk3S1AtbzA2R3JtYkNZcHRqalRoUmdwWHh1Q2dsSzlObXhMUm1uYmo4MnZPdHJXaWhHUWdDWVRxRE1UemtSTmNoTW1OZjdNZlFTVzBrX0pVTEREeTRoVnRwamlvcjkteGRFY0Y2bFlSMkRzcFhpVlBTMTdVVXpJQnNnM2p2N0dBdUpyb2x6TXc4M3Q3cGZad1daOTB2ZHBJR0lyNnpn0gHWAUFVX3lxTE9ZRHMyZFhTeUROMVFmdGpuMWFJZ0dFZEdGVnB5a2Zqbzk4dTE2Mkw5MHduQ09ZOW1KUm5KbTVUTWJZTk51bXktLUF2WGFLeUtLWnk1czRQUXhVZGRHTkV4YlBOYWdCLVI3bFdUeTdqamZmeFBhQXdUTEhXRVBGa05JQS00M3Zkd29fRndJTXlnVEthWTdJSEpRcmJ0b0hMY18ySUJUZmlRaldsLXpLOWwwcjVobnFRbVdRMlVqZFgycXl2cEh2TWk4MnRZNng1Rkt6UmJIV1E?oc=5",
-   "publicado": "2026-12-23T14:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Copasa (CSMG3) cai quase 4% mesmo após reajuste de tarifas acima do esperado; por que ação recua?",
