@@ -146,7 +146,7 @@ const bkText = () => JSON.stringify({app:'lectnex-fit', v:1, unit:S.unit, rest:S
 const IMGV = '20261221a';
 const IMG = new Set(self.LXFIT_IMGS || []);
 // animação (ChatGPT): duas poses por exercício em img/a/<id>-1 e -2, alternando; nas listas fica só a 1ª pose
-const A2V = '20261223a';
+const A2V = '20261223b';
 const A2 = new Set(self.LXFIT_A2 || []);
 const fr = (id, k, c) => `<img${c ? ` class="${c}"` : ''} src="img/a/${id}-${k}.webp?v=${A2V}" alt="" loading="lazy" decoding="async" draggable="false">`;
 const pic = (E, cls, mv) => A2.has(E.id) ? `<span class="duo ${cls}">${fr(E.id, 1)}${mv ? fr(E.id, 2, 'f2') : ''}</span>` : `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
