@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T11:03-03:00",
+  "atualizado_em": "2026-12-23T11:06-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -43,11 +43,15 @@
     ],
     [
      "10:45",
-     165778.0
+     165736.0
     ],
     [
-     "10:48",
-     165777.0
+     "10:50",
+     165775.0
+    ],
+    [
+     "10:51",
+     165667.0
     ]
    ]
   },
@@ -152,11 +156,15 @@
     ],
     [
      "11:00",
-     5.6659
+     5.6681
     ],
     [
-     "11:03",
-     5.6685
+     "11:05",
+     5.6682
+    ],
+    [
+     "11:06",
+     5.6676
     ]
    ]
   },
@@ -383,7 +391,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.14,
+    "ibov30": 0.11,
     "dolar30": 0.08
    },
    {
@@ -426,7 +434,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.22
    },
    {
     "hora": "10:37",
@@ -440,7 +448,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.22
    },
    {
     "hora": "10:37",
@@ -455,7 +463,37 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": 0.23
+    "dolar30": 0.22
+   },
+   {
+    "hora": "11:00",
+    "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:03",
+    "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -918,6 +956,32 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
+   "publicado": "2026-12-23T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T11:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
@@ -957,7 +1021,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T11:03-03:00",
+ "atualizado_em": "2026-12-23T11:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -965,12 +1029,27 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T11:03-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
    "fonte": "CNBC",
@@ -983,12 +1062,36 @@
    "tickers": []
   },
   {
+   "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
+   "publicado": "2026-12-23T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
    "publicado": "2026-12-23T10:59-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje: inflação acelera no Brasil e futuro dos juros entra no radar da Bolsa",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaEt5NWRkQngzc19ENFhlWGp1UmtfT3FiU2hCNkxXUUpWa2NJRnVGWkV1LUdETU15YnJGOEdXSUZPZ3djeWY0RXVGLXhGX19ITWhCSzh0dDlZR29ocEpVZHRPLXZ6SUQ2czJWLUJuYXlxdGFzVVZvalgxeHFOUEF4UFJiOTFPV1BPVXEyaHdhd2drQy1XUHFQdWRta21hMDFLMTJ2M3IxbGI1OGJaUFZZa0NHeF9iajR0QzZKdUVadUxWNXgwYjF3aEM0SC1mTXlfY2M0cG8tS3Iwd9IB3wFBVV95cUxNV05zQVJSd0k4RXAwWFNIM0k1MG9aUktoOU10VnZMZThuTnh6S0c0Rzh5dlZ6RWE3Qmptc2RmQy16WlpPTEFqQ1JIaWhzc014YzRiaTZlakk5OEhiUERXWHd3ZnYwd0xMT2xnbThfSThmZmF3MDZUbWo1YzdSN1AwQXAwb2lMNHE5QmNPUGdoamNBeWxhdVFkRWFld2M1OGVIS1JKbk9YM3NmM2MtT083bkpXWnk0eTlZR3BPdUxzeWhrdnhleUZmenU3QUZVSWJjMkhXUFBNU3ZtTnF3SEU4?oc=5",
+   "publicado": "2026-12-23T10:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
@@ -1007,7 +1110,7 @@
    ]
   },
   {
-   "titulo": "IBGE: prévia da inflação sobe 0,67% em dezembro",
+   "titulo": "IBGE: prévia da inflação acelera em dezembro e faz ano fechar em 5,08%",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro",
    "publicado": "2026-12-23T10:36-03:00",
@@ -1029,18 +1132,6 @@
    "tickers": [
     "AXIA3"
    ]
-  },
-  {
-   "titulo": "Ibovespa hoje: inflação acelera no Brasil e futuro dos juros entra no radar da Bolsa",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaEt5NWRkQngzc19ENFhlWGp1UmtfT3FiU2hCNkxXUUpWa2NJRnVGWkV1LUdETU15YnJGOEdXSUZPZ3djeWY0RXVGLXhGX19ITWhCSzh0dDlZR29ocEpVZHRPLXZ6SUQ2czJWLUJuYXlxdGFzVVZvalgxeHFOUEF4UFJiOTFPV1BPVXEyaHdhd2drQy1XUHFQdWRta21hMDFLMTJ2M3IxbGI1OGJaUFZZa0NHeF9iajR0QzZKdUVadUxWNXgwYjF3aEM0SC1mTXlfY2M0cG8tS3Iwd9IB3wFBVV95cUxNV05zQVJSd0k4RXAwWFNIM0k1MG9aUktoOU10VnZMZThuTnh6S0c0Rzh5dlZ6RWE3Qmptc2RmQy16WlpPTEFqQ1JIaWhzc014YzRiaTZlakk5OEhiUERXWHd3ZnYwd0xMT2xnbThfSThmZmF3MDZUbWo1YzdSN1AwQXAwb2lMNHE5QmNPUGdoamNBeWxhdVFkRWFld2M1OGVIS1JKbk9YM3NmM2MtT083bkpXWnk0eTlZR3BPdUxzeWhrdnhleUZmenU3QUZVSWJjMkhXUFBNU3ZtTnF3SEU4?oc=5",
-   "publicado": "2026-12-23T10:22-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
@@ -1115,17 +1206,6 @@
    "tickers": []
   },
   {
-   "titulo": "Juros futuros têm alta após IPCA-15 mostrar inflação de serviços pressionada",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMTljRzJMUVJ5SHFMSTAyVlN0TGx2MEQ4X3lGZ2VTU0F6WU1HUXJxaGg4YzMtMkY1MUo0azVTY2VUT19OMlQ5VkY2eFNMMHUtcEd1N2pnbi0waE5DQjJRWGpnUDJZUEFKU2tBVjZIOXpVR1JsLWZjdElPRVltMVUyMVlSZ00wUTBHQkswUVlQRWRmOEcyZ1I1X2FsTFBmSFRfaFp4Q3F6NFJDVWRoZk9BRVJ2X3lpbUp5bEFzQTRzVGY1NWJVWHpUM2tKNFRDeFHSAd4BQVVfeXFMTkNmamlwZE9VcWdTanRaOEtZNXhYNE5zWk9xRWdpalVVZ2h2TFdRLW8wcUt6UVZWUXNtMEhiWmc2WEpIZk5VdXJ6RFlWUktRQ3BlZE9rQTVOZk5icEE4YkwtUXJ0cmNOckdRMUdRZWpNMnBHZ1hLRUk0ZDlHWUdwcVdzcUtxbHVhTnUyN29XUENweENUZzk0aHRIVjBkcWxoTkxKYldHZ19BdGh4Q3hpd3piRkY4Z2dTcVVXVEJyckJUTWdEbzJrdkZQemVDMl9rdVYySjdQdzAtWUVfSTBn?oc=5",
-   "publicado": "2026-12-23T09:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar hoje avança frente ao real com inflação no radar dos investidores",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOHB5V1FUWmwyRm4yQTdzcXVCQ2toZWF3T3JGLU9FMFVfTTRJMXFjSXNPSjd5QkRNX0VFWm0zbkFwakNIT2R4R0NoZmhKT0ZIVHhEbnM3RmJ5aEZwZ0NHTjlSWXhaQTVta2ZGeHFKTDcwNExwTE9MTThtVUZWc1RSRFJvTDRZMDkwcnoySHc5SjRfdE9qVU1jX3ROZS0?oc=5",
@@ -1133,17 +1213,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA-15 acelera em dezembro e fecha 2026 com alta de 5,08%, a maior desde 2022",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ipca-15-acelera-em-dezembro-e-fecha-2026-com-alta-de-508-a-maior-desde-2022.shtml",
-   "publicado": "2026-12-23T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
