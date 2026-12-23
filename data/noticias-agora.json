@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T10:08-03:00",
+  "atualizado_em": "2026-12-23T10:39-03:00",
+  "ibov": {
+   "anterior": 165944.88,
+   "pontos": [
+    [
+     "10:00",
+     165639.0
+    ],
+    [
+     "10:05",
+     165613.0
+    ],
+    [
+     "10:10",
+     165650.0
+    ],
+    [
+     "10:15",
+     165550.0
+    ],
+    [
+     "10:20",
+     165369.0
+    ],
+    [
+     "10:24",
+     165388.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6546,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.6519
+     5.6511
     ],
     [
-     "10:08",
-     5.6526
+     "10:10",
+     5.651
+    ],
+    [
+     "10:15",
+     5.6569
+    ],
+    [
+     "10:20",
+     5.657
+    ],
+    [
+     "10:25",
+     5.6542
+    ],
+    [
+     "10:30",
+     5.6569
+    ],
+    [
+     "10:35",
+     5.6545
+    ],
+    [
+     "10:39",
+     5.6559
     ]
    ]
   },
@@ -78,6 +131,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.05
    },
    {
@@ -91,6 +145,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.24
    },
    {
@@ -104,6 +159,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.03
    },
    {
@@ -116,6 +172,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.03
    },
    {
@@ -128,6 +185,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.03
    },
    {
@@ -141,6 +199,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.1
    },
    {
@@ -155,7 +214,8 @@
     "tickers": [
      "AXIA3"
     ],
-    "dolar30": 0.13
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "09:41",
@@ -169,7 +229,8 @@
     "tickers": [
      "AXIA3"
     ],
-    "dolar30": 0.13
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "09:43",
@@ -182,7 +243,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": 0.13
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "09:59",
@@ -196,6 +258,80 @@
     "tickers": [
      "AXIA3"
     ],
+    "ibov30": null,
+    "dolar30": 0.23
+   },
+   {
+    "hora": "10:14",
+    "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.09
+   },
+   {
+    "hora": "10:14",
+    "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.09
+   },
+   {
+    "hora": "10:18",
+    "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:29",
+    "titulo": "Axia Energia (AXIA3) aprova resgate de 100% das ações PNC em operação de R$ 2,2 bilhões",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNczB2UUNWcDhDeUp1TTJlXzROSGxtNEwxRFc2NWt2dlVUeVJvYjFTQzl6WVFBMzJjYXhQZW5PQlAydS1vZndlM2lhMWo2OGRvNEVKbHBaXzJwY0ZBajk3am9vWU5WTU9NekJqY3NZcjdIS242SWxWZEQ5LVFDWllkQ0kwR2tPb0p1NHA2WFNYSWpDaTBlNkFOczM1UHV6bHdxdUEwTjhjTHBxdmNFa09yZnl5QnhENG9RU1E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "AXIA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:37",
+    "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -525,6 +661,69 @@
    "tickers": [
     "AXIA3"
    ]
+  },
+  {
+   "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
+   "publicado": "2026-12-23T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV?oc=5",
+   "publicado": "2026-12-23T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
+   "publicado": "2026-12-23T10:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Axia Energia (AXIA3) aprova resgate de 100% das ações PNC em operação de R$ 2,2 bilhões",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNczB2UUNWcDhDeUp1TTJlXzROSGxtNEwxRFc2NWt2dlVUeVJvYjFTQzl6WVFBMzJjYXhQZW5PQlAydS1vZndlM2lhMWo2OGRvNEVKbHBaXzJwY0ZBajk3am9vWU5WTU9NekJqY3NZcjdIS242SWxWZEQ5LVFDWllkQ0kwR2tPb0p1NHA2WFNYSWpDaTBlNkFOczM1UHV6bHdxdUEwTjhjTHBxdmNFa09yZnl5QnhENG9RU1E?oc=5",
+   "publicado": "2026-12-23T10:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
+  {
+   "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T10:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -552,9 +751,14 @@
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQmNxaUJ6UnhnVVN5R2d2Tlg4VmNFQzVOLW5WQjRFY3NsVEJ4Q0V6VGo4REdqODg2a29YQU1EYVNMT0VRUHV2d1FLVnV1LWxiTUF6cHpuc3A5R1pPS3JqaDY4RDdxbGZSd3pnOW00MktUeFI5UVJYYWJQWEM1YXNsVjlxNkJsMmc4dlcyTlp1dWN0dmxQZUd4N2pQNHgxbjdhUFkwTXgzWU1sclNjVDdxLW9ZcWIzZVNwU1N1a3RHMWZwZ9IB0AFBVV95cUxOTFhTV2lCMm84Q3puTHJPTlpWQ0t3Q2NtUFhWT1E1MDRnREoxX1lSZW5XX1NjanB4ejBJbmdfbU9TZWpjakhCX0l4dFlqTjRCTUxpaUpNbkhmcEoyWTJpS2VGZWh0NXJuQ0RVM1VCWGdDdnJzRTdrWll2TElDZ3pNSERvNVkwTXVqNGE1RmhiTDhkc25qLWpXeUpJVDllRFFzWksyaDJuVkFZXzJUQUNjN3VaSGVXOEFucTN6dnh3ejJiN19tZTBsWUVicC03R2w0?oc=5",
    "titulo": "Dólar à vista inicia sessão estável, com investidor à espera de PCE",
    "em": "2026-12-23T12:43:31+00:00"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
+   "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
+   "em": "2026-12-23T13:23:49+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T10:08-03:00",
+ "atualizado_em": "2026-12-23T10:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -564,9 +768,60 @@
   "Estadão",
   "Folha",
   "InfoMoney",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T10:37-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Axia Energia (AXIA3) aprova resgate de 100% das ações PNC em operação de R$ 2,2 bilhões",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNczB2UUNWcDhDeUp1TTJlXzROSGxtNEwxRFc2NWt2dlVUeVJvYjFTQzl6WVFBMzJjYXhQZW5PQlAydS1vZndlM2lhMWo2OGRvNEVKbHBaXzJwY0ZBajk3am9vWU5WTU9NekJqY3NZcjdIS242SWxWZEQ5LVFDWllkQ0kwR2tPb0p1NHA2WFNYSWpDaTBlNkFOczM1UHV6bHdxdUEwTjhjTHBxdmNFa09yZnl5QnhENG9RU1E?oc=5",
+   "publicado": "2026-12-23T10:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
+   "publicado": "2026-12-23T10:18-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
+   "publicado": "2026-12-23T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Axia, ex-Eletrobras, terá de pagar pensão a família de trabalhadores mortos em queda de torre",
    "fonte": "Folha",
@@ -591,19 +846,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Axia Energia aprova resgate de ações preferenciais por R$ 2,2 bilhões",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpDX1VZZjFDWFdvak1vc3RxdkNldlVhbmlNTjRqLTFkbHQ0QThCS0ZKbFpqOHN6UGVHeXlmaGVBZWlLQlZ6U1lNQVRXX1lQSWc4VkExOGE3QloyZFl0RUEwWUNPZ3hkam1yRllQVUdzNUMtS3BtRTJNNFRJdVVuNWtES3lON1hDQWlOMUdrRDRPLXRIQmx3WjJHOWlEdnV6bXp5Zkw1TzlpOGdVY05MZDBLZmN5dnUwTDNvdEFLSnZlaFJMSHhwSjZmSVdGa0FNaHc?oc=5",
-   "publicado": "2026-12-23T09:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
   },
   {
    "titulo": "Dólar à vista inicia sessão estável, com investidor à espera de PCE",
@@ -652,6 +894,18 @@
    "tickers": []
   },
   {
+   "titulo": "Tempo real: Ibovespa cai com IPCA-15 e à espera de inflação nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lQWljSFZOZ3lvVFpTTWUwSW9hS0FVOTJkbzg5R2pVNDBncUZxRC1XWUFhNzdxc2ZJeEVHZ2NDQ0c0eU1iNnVwRDQzNmY4aTR3SVZyVHBVbGFZbG9LVFF4YnhsOWJTTWdVQVZoQ0NXaHNxZw?oc=5",
+   "publicado": "2026-12-23T08:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa e dólar fecham semana em queda; veja os destaques da Bolsa",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSWRxOG5pTVpUdl9zajB2czZRaHdUejE3VC15OHFzU1BETmVuLTVORmJMNkVSaGkycVU3WGtvbTdaMFJkUVo0cVh3Q3hFaXgyYm03S2JoREVFaXdRd1R6YjgtUmh0aTBFQ0d1a1p3MXlUd01BOTMwQnpPR3RDTjh5OHBDNmoxeDlfNlBLY0RuZGd3a05JRk81VVZRd3h4aFZUc2VrY1ZVNlJYdEtpY1V6VHg2b0ZXbG9jZFJ2WjNTZ0MwYjVrV3VrYzNmNHFDZw?oc=5",
@@ -687,19 +941,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje fecha em baixa de 0,86%, aos 165,9 mil pontos, com Vale e bancos sob pressão",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxONTYzekJPeC1KSFRuMFdJcTFVbUlmVXlULVUxeVFjOVlQMlNLSVR1bXU0b0dEX3ZUUi1nVHpxOHRZdk9sbmRVVDV3WjRad0w3VjNrejBpd043SzdrSFJRQmp3NE5DdlMwM1UwckMxYmE2dWExZloxbDgydVB5U1dSX3RlYmhld2wtdlV5Wm9WMzdIa0xoVkFjTlQ5MHgwOXdCaFNnbDFDXzV0YktRbDR5dkp3RUN4aHJyUTh1NlVuX1ZBRDE4ak9hMlBmSTlsZ1VjbGtYQ2xZc2R1bkJzU1Q1cVZqVHVUYURkZHl4V2hBMFk?oc=5",
-   "publicado": "2026-12-23T08:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "VALE3"
-   ]
   }
  ]
 }
