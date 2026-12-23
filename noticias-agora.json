@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T17:36-03:00",
+  "atualizado_em": "2026-12-23T17:38-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     166649.0
+     166688.0
     ]
    ]
   },
@@ -764,11 +764,11 @@
     ],
     [
      "17:35",
-     5.6465
+     5.6459
     ],
     [
-     "17:36",
-     5.6469
+     "17:38",
+     5.648
     ]
    ]
   },
@@ -1384,7 +1384,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": -0.0
    },
    {
     "hora": "17:27",
@@ -2173,7 +2173,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T17:36-03:00",
+ "atualizado_em": "2026-12-23T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2187,6 +2187,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
+   "publicado": "2026-12-23T17:36-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Incerteza fiscal e inflação acima da meta tornam persistentes choques que deveriam passar",
    "fonte": "Folha",
@@ -2204,18 +2216,6 @@
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
    "publicado": "2026-12-23T17:10-03:00",
    "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
-   "publicado": "2026-12-23T17:04-03:00",
-   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"
