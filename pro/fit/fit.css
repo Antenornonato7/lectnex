@@ -199,3 +199,29 @@ input[type=file]{padding:10px;min-height:44px}
 .dsem button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;padding:0}
 .dsem button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--navy)}
 #avcard a{color:var(--tealD);font-weight:600}
+
+/* animação em duas poses (alternando) */
+.duo{position:relative;display:block;overflow:hidden}
+.duo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.duo .f2{position:absolute;inset:0;opacity:0;animation:lxduo 2.6s ease-in-out infinite}
+@keyframes lxduo{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.duo .f2{animation:none}}
+.th:has(.duo){background:#FBF7F1;overflow:hidden}
+.th .duo.ph{width:100%;height:100%}
+.th .duo.ph img{transform:scale(1.14);transform-origin:50% 55%}
+.stage.ph .duo.big{width:min(100%,360px);aspect-ratio:1}
+
+/* aquecimento */
+.aq{border-left:4px solid var(--teal);display:grid;gap:12px}
+.aqd{display:flex;align-items:center;gap:10px}
+.aqs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.aqs>li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.aqs p{margin:2px 0 8px}
+.aqn{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:400 15px/1 Anton,sans-serif}
+.aqr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+.aqr .sm{display:block}
+.ramp{display:grid;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ramp div{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:baseline;font-size:16px}
+.ramp span{color:var(--mut)}
+.ramp b{color:var(--ink)}
+.stage.ph:has(.duo){background:#FBF7F1}

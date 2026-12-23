@@ -2,15 +2,18 @@
    Guarda só os arquivos do app (HTML, CSS, JS, fontes, ícones) para abrir na academia mesmo sem sinal.
    Os treinos ficam no próprio aparelho; nenhuma resposta do Supabase é guardada aqui.
    Atualização controlada: a versão nova espera, o app mostra "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-fit-20261222a';
-const APP = ['./', 'fit.css?v=20261222a', 'fit.js?v=20261222a', 'anim.js?v=20261220a', 'imgs.js?v=20261221a', 'manifest.webmanifest',
+const VERSAO = 'lx-fit-20261223a';
+const APP = ['./', 'fit.css?v=20261223a', 'fit.js?v=20261223a', 'anim.js?v=20261220a', 'imgs.js?v=20261223a', 'manifest.webmanifest',
     'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
     'fonts/anton-400.woff2', 'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
     '../config.js?v=20261202a', '../vendor/supabase.js?v=2.45.4'];
 
-// ilustrações dos exercícios (~1 MB): guardadas junto, sem travar a instalação se alguma falhar
-importScripts('imgs.js?v=20261221a');
-const IMGS = (self.LXFIT_IMGS || []).map(id => 'img/' + id + '.webp?v=20261221a');
+// ilustrações dos exercícios: guardadas junto, sem travar a instalação se alguma falhar
+importScripts('imgs.js?v=20261223a');
+// a animação em duas poses (~3 MB) substitui as antigas onde existe; as antigas ficam só para exercício sem animação
+const A2 = new Set(self.LXFIT_A2 || []);
+const IMGS = (self.LXFIT_IMGS || []).filter(id => !A2.has(id)).map(id => 'img/' + id + '.webp?v=20261221a')
+    .concat([...A2].flatMap(id => [1, 2].map(k => 'img/a/' + id + '-' + k + '.webp?v=20261223a')));
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(async c => { await c.addAll(APP); await Promise.allSettled(IMGS.map(u => c.add(u))); })); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lx-fit-') && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('message', e => { if (e.data === 'ATUALIZAR') self.skipWaiting(); });

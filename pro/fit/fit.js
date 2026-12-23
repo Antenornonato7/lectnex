@@ -82,6 +82,32 @@ const RAW = [
 ['polichinelo','Polichinelo','Cardio','C',['Ombros'],'Salte abrindo pernas e braços.|Volte fechando.|Ritmo constante no tempo marcado.',{t:'t',av:['joelho'],m:['Panturrilha']}],
 ['kb-swing','Swing com kettlebell','Cardio','K',['Lombar'],'Kettlebell entre as pernas, quadril para trás.|Projete o quadril à frente e balance o peso até o peito.|Deixe descer e repita.',{av:['lombar'],m:['Glúteos','Posterior']}],
 ['corda','Pular corda','Cardio','C',[],'Saltos baixos na ponta dos pés.|Gire a corda com os punhos.|Ritmo constante no tempo marcado.',{t:'t',m:['Panturrilha']}],
+['supino-decl','Supino declinado com barra','Peito','B',['Tríceps','Ombros'],'Prenda as pernas no apoio e deite no banco declinado.|Desça a barra até a parte baixa do peito.|Empurre em linha reta sem tirar as costas do banco.'],
+['flexao-incl','Flexão inclinada no banco','Peito','C',['Tríceps','Ombros','Abdômen'],'Mãos na borda do banco, corpo reto dos ombros aos pés.|Desça o peito até perto do banco.|Empurre mantendo o abdômen firme. É a flexão mais leve, boa para começar.',{av:['punho']}],
+['barra-graviton','Barra fixa assistida (graviton)','Costas','M',['Bíceps'],'Escolha o peso de ajuda: quanto mais peso, mais fácil.|Joelhos na plataforma, puxe até o queixo passar a barra.|Desça devagar até esticar os braços.'],
+['barra-supinada','Barra fixa supinada','Costas','C',['Bíceps'],'Pegada na largura dos ombros, palmas viradas para você.|Puxe até o queixo passar a barra.|Desça controlando até esticar os braços.'],
+['puxada-triangulo','Puxada com triângulo','Costas','P',['Bíceps'],'Coxas presas no apoio, segure o triângulo.|Puxe até a parte alta do peito, tronco levemente para trás.|Suba devagar até esticar os braços.'],
+['pullover-polia','Pullover na polia','Costas','P',[],'Polia alta com corda, tronco inclinado à frente.|Leve a corda até as coxas com os braços quase retos.|Volte devagar até sentir as costas alongarem.'],
+['extensao-lombar','Extensão lombar 45°','Costas','C',['Glúteos','Posterior'],'Quadril apoiado na almofada, pés presos.|Desça o tronco com a coluna reta.|Suba até alinhar o corpo, sem passar da linha.',{m:['Lombar'],v:'b'}],
+['desenv-arnold','Desenvolvimento Arnold','Ombros','H',['Tríceps'],'Sentado, halteres na frente do rosto, palmas para você.|Suba girando as palmas para a frente.|Desça fazendo o giro ao contrário.',{av:['ombro']}],
+['elev-lateral-maq','Elevação lateral na máquina','Ombros','M',[],'Ajuste o banco para o ombro ficar no eixo da máquina.|Suba os braços até a linha dos ombros.|Desça devagar.'],
+['crucifixo-inv-maq','Crucifixo inverso na máquina','Ombros','M',['Costas'],'Peito no encosto, pegadas na altura dos ombros.|Abra os braços para trás até a linha do corpo.|Volte devagar.',{v:'b'}],
+['rosca-inclinada','Rosca inclinada com halteres','Bíceps','H',[],'Banco a 45°, braços pendurados para trás.|Suba os halteres sem levar os cotovelos à frente.|Desça devagar até esticar.'],
+['triceps-acima-polia','Tríceps na polia acima da cabeça','Tríceps','P',[],'De costas para a polia, corda atrás da cabeça.|Estenda os braços para a frente e para cima.|Volte devagar até sentir o tríceps alongar.'],
+['triceps-coice','Tríceps coice com halter','Tríceps','H',[],'Joelho e mão no banco, braço colado ao corpo.|Estenda o cotovelo levando o halter para trás.|Volte devagar sem mexer o braço.'],
+['agach-smith','Agachamento no Smith','Quadríceps','M',['Glúteos'],'Barra no trapézio, pés um pouco à frente do corpo.|Desça até as coxas ficarem paralelas ao chão.|Suba empurrando o chão.',{b:1}],
+['agach-frontal','Agachamento frontal','Quadríceps','B',['Glúteos','Abdômen'],'Barra na frente dos ombros, cotovelos altos.|Desça com o tronco bem ereto.|Suba empurrando o chão.',{av:['punho']}],
+['subida-banco','Subida no banco','Quadríceps','H',['Glúteos'],'Pé inteiro em cima do banco, halteres ao lado do corpo.|Suba empurrando com a perna de cima.|Desça devagar e troque de perna.',{av:['joelho']}],
+['flexora-pe','Flexora em pé','Posterior','M',[],'Rolo atrás do tornozelo, mãos no apoio.|Dobre o joelho levando o calcanhar ao glúteo.|Desça devagar e troque de perna.'],
+['stiff-uni','Stiff unilateral com halter','Posterior','H',['Glúteos'],'Apoio numa perna, joelho levemente dobrado.|Incline o tronco levando a outra perna para trás.|Volte contraindo o glúteo.'],
+['adutora','Cadeira adutora','Quadríceps','M',[],'Sentado, apoios na parte de dentro dos joelhos.|Feche as pernas contra a resistência.|Abra devagar. Trabalha a parte interna da coxa.'],
+['hip-thrust-maq','Elevação pélvica na máquina','Glúteos','M',['Posterior'],'Costas no encosto e cinto sobre o quadril.|Suba o quadril até alinhar com o tronco.|Segure um segundo e desça devagar.'],
+['pant-legpress','Panturrilha no leg press','Panturrilha','M',[],'Ponta dos pés na borda da plataforma, joelhos quase retos.|Empurre com a ponta dos pés o máximo que puder.|Volte devagar até sentir alongar.'],
+['prancha-lateral','Prancha lateral','Abdômen','C',['Glúteos'],'Antebraço no chão embaixo do ombro.|Suba o quadril até o corpo ficar reto.|Segure respirando normalmente e troque de lado.',{t:'t'}],
+['dead-bug','Dead bug','Abdômen','C',[],'Deitado, braços para o teto e joelhos a 90°.|Estique um braço e a perna oposta, lombar colada ao chão.|Volte e troque de lado.'],
+['elev-pernas-barra','Elevação de pernas na barra','Abdômen','C',[],'Pendurado na barra, ombros firmes.|Suba as pernas até a altura do quadril ou mais.|Desça devagar sem balançar.',{av:['ombro']}],
+['pallof','Pallof press','Abdômen','P',['Ombros'],'De lado para a polia, puxador junto ao peito.|Empurre os braços à frente sem deixar o tronco girar.|Volte devagar e troque de lado.'],
+['eliptico','Elíptico (transport)','Cardio','E',['Quadríceps','Glúteos'],'Mãos nas alças, postura ereta.|Pedale empurrando com pernas e braços.|Mantenha o ritmo no tempo marcado.',{t:'t',m:['Quadríceps']}],
 ];
 const LIB = RAW.map(([id, n, g, e, s, d, o = {}]) => ({id, n, g, e, s, d, t: o.t || 'r', v: o.v, av: o.av || [], m: o.m || [g], b: o.b}));
 
@@ -119,32 +145,36 @@ const bkText = () => JSON.stringify({app:'lectnex-fit', v:1, unit:S.unit, rest:S
 // ilustrações (Gemini, estilo Lectnex Fit): img/<id>.webp; sem ilustração, cai na animação desenhada
 const IMGV = '20261221a';
 const IMG = new Set(self.LXFIT_IMGS || []);
-const pic = (E, cls) => `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
-const thumb = E => IMG.has(E.id) ? pic(E, 'ph') : AN()?.has(E.id) ? AN().svg(E.id) : (thumbC[E.id] ??= fig(viewOf(E), E.m, sec2(E)));
+// animação (ChatGPT): duas poses por exercício em img/a/<id>-1 e -2, alternando; nas listas fica só a 1ª pose
+const A2V = '20261223a';
+const A2 = new Set(self.LXFIT_A2 || []);
+const fr = (id, k, c) => `<img${c ? ` class="${c}"` : ''} src="img/a/${id}-${k}.webp?v=${A2V}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const pic = (E, cls, mv) => A2.has(E.id) ? `<span class="duo ${cls}">${fr(E.id, 1)}${mv ? fr(E.id, 2, 'f2') : ''}</span>` : `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const thumb = (E, mv) => A2.has(E.id) || IMG.has(E.id) ? pic(E, 'ph', mv) : AN()?.has(E.id) ? AN().svg(E.id) : (thumbC[E.id] ??= fig(viewOf(E), E.m, sec2(E)));
 const animate = r => { try { AN()?.start(r); } catch (e) {} };
 
 /* ---------- rotina: modelos e geração ---------- */
 const SL = {
-  'peito-c': ['supino-reto','supino-halter','supino-maquina','flexao'],
+  'peito-c': ['supino-reto','supino-halter','supino-maquina','flexao','supino-decl','flexao-incl'],
   'peito-inc': ['supino-incl-halter','supino-incl','supino-maquina','flexao'],
   'peito-i': ['crossover','crucifixo','voador','paralelas'],
-  'costas-v': ['puxada-frontal','barra-fixa','pulldown','remada-unilateral'],
+  'costas-v': ['puxada-frontal','barra-fixa','pulldown','remada-unilateral','puxada-triangulo','barra-graviton','barra-supinada'],
   'costas-h': ['remada-curvada','remada-baixa','remada-unilateral','remada-maquina','remada-cavalinho'],
-  'costas-i': ['pulldown','remada-unilateral','encolhimento'],
-  'ombro-c': ['desenv-halter','desenv-maquina','desenv-militar'],
-  'ombro-l': ['elev-lateral','elev-lateral-polia'],
-  'ombro-p': ['face-pull','crucifixo-inv'],
-  'biceps': ['rosca-direta','rosca-alternada','rosca-martelo','rosca-scott','rosca-polia','rosca-concentrada'],
-  'triceps': ['triceps-corda','triceps-testa','triceps-barra','triceps-frances','supino-fechado','triceps-banco'],
-  'quad-c': ['agachamento','leg-press','agach-goblet','hack'],
-  'quad-u': ['bulgaro','afundo','leg-press','agach-goblet'],
-  'quad-i': ['extensora','agach-goblet'],
-  'post-c': ['stiff','terra-romeno','terra'],
-  'post-i': ['flexora-mesa','flexora-cadeira','terra-romeno'],
-  'gluteo': ['hip-thrust','gluteo-polia','abdutora','ponte-gluteo'],
-  'pant': ['panturrilha-pe','panturrilha-sentado','panturrilha-uni'],
-  'abd': ['abd-crunch','prancha','elev-pernas','abd-polia'],
-  'cardio': ['bike','remo','esteira','escalador','corda','polichinelo','burpee','kb-swing']
+  'costas-i': ['pulldown','remada-unilateral','encolhimento','pullover-polia','extensao-lombar'],
+  'ombro-c': ['desenv-halter','desenv-maquina','desenv-militar','desenv-arnold'],
+  'ombro-l': ['elev-lateral','elev-lateral-polia','elev-lateral-maq'],
+  'ombro-p': ['face-pull','crucifixo-inv','crucifixo-inv-maq'],
+  'biceps': ['rosca-direta','rosca-alternada','rosca-martelo','rosca-scott','rosca-polia','rosca-concentrada','rosca-inclinada'],
+  'triceps': ['triceps-corda','triceps-acima-polia','triceps-testa','triceps-barra','triceps-frances','supino-fechado','triceps-banco','triceps-coice'],
+  'quad-c': ['agachamento','leg-press','agach-goblet','hack','agach-smith','agach-frontal'],
+  'quad-u': ['bulgaro','afundo','leg-press','agach-goblet','subida-banco'],
+  'quad-i': ['extensora','agach-goblet','adutora'],
+  'post-c': ['stiff','terra-romeno','terra','stiff-uni'],
+  'post-i': ['flexora-cadeira','flexora-mesa','terra-romeno','flexora-pe','stiff-uni'],
+  'gluteo': ['hip-thrust','gluteo-polia','abdutora','ponte-gluteo','hip-thrust-maq'],
+  'pant': ['panturrilha-pe','panturrilha-sentado','panturrilha-uni','pant-legpress'],
+  'abd': ['abd-crunch','prancha','elev-pernas','abd-polia','prancha-lateral','dead-bug','pallof','elev-pernas-barra'],
+  'cardio': ['bike','remo','esteira','escalador','corda','polichinelo','burpee','kb-swing','eliptico']
 };
 const COMP = new Set(['peito-c','peito-inc','costas-v','costas-h','ombro-c','quad-c','quad-u','post-c']);
 const TPL = {
@@ -269,6 +299,8 @@ const R1 = {
   'triceps-corda':.32,'triceps-barra':.38,'triceps-testa':.30,'triceps-frances':.20,'supino-fechado':.62,
   'agachamento':1.0,'agach-goblet':.35,'leg-press':2.0,'hack':1.2,'extensora':.60,'bulgaro':.20,'afundo':.20,
   'stiff':.80,'terra-romeno':.30,'flexora-mesa':.40,'flexora-cadeira':.45,'hip-thrust':1.10,'abdutora':.65,'gluteo-polia':.15,
+  'supino-decl':.78,'puxada-triangulo':.68,'pullover-polia':.30,'desenv-arnold':.18,'elev-lateral-maq':.30,'crucifixo-inv-maq':.35,'rosca-inclinada':.12,
+  'triceps-acima-polia':.28,'triceps-coice':.07,'agach-smith':.95,'agach-frontal':.80,'subida-banco':.18,'flexora-pe':.18,'stiff-uni':.22,'adutora':.70,'hip-thrust-maq':1.0,'pant-legpress':1.6,'pallof':.15,
   'panturrilha-pe':1.0,'panturrilha-sentado':.60,'panturrilha-uni':.20,'abd-polia':.45,'kb-swing':.20
 };
 const LVM = {ini:.85, int:1.2, avc:1.5};
@@ -497,7 +529,7 @@ function vWorkout() {
   const c = S.cur;
   const el = Math.floor((Date.now() - c.start) / 1000);
   return `<div class="band"><div class="in"><div class="row sp" style="flex-wrap:nowrap"><div><div class="eb">Treino ${esc(c.l || '')} · <span id="elapsed">${hms(el)}</span></div><h2 class="h2" style="margin-top:4px">${esc(c.name)}</h2></div><button class="btn t" data-a="finish">Finalizar</button></div></div></div>
-  <div class="pad">${c.ex.map((x, i) => exCard(x, i)).join('')}
+  <div class="pad">${aqCard(c)}${c.ex.map((x, i) => exCard(x, i)).join('')}
   <button class="btn" data-a="addEx">+ Adicionar exercício</button>
   <label class="lbl" for="note">Anotações do treino</label><textarea id="note" data-f="note" placeholder="Como foi o treino, ajuste de máquina, dor…">${esc(c.note)}</textarea>
   <button class="ghost danger" data-a="cancelWk">Descartar este treino</button></div>`;
@@ -506,7 +538,7 @@ function exCard(x, i) {
   const E = exOf(x.e), isT = E.t === 't';
   const nd = x.sets.filter(t => t.done).length, all = nd === x.sets.length && nd > 0;
   const L = lastSes(x.e), prev = L ? L.x.sets : null;
-  const head = `<div class="exh"><button class="th s" data-a="info" data-id="${esc(E.id)}" data-w="cur" data-k="${i}" aria-label="Como fazer">${thumb(E)}</button><div><b>${esc(E.n)}</b><span class="sm mut">${esc(E.g)} · meta ${x.s} × ${esc(x.r)}${isT ? ' s' : ''} · descanso <button class="link" data-a="restCycle" data-i="${i}">${hms(x.rest)}</button></span></div></div>`;
+  const head = `<div class="exh"><button class="th s" data-a="info" data-id="${esc(E.id)}" data-w="cur" data-k="${i}" aria-label="Como fazer">${thumb(E, 1)}</button><div><b>${esc(E.n)}</b><span class="sm mut">${esc(E.g)} · meta ${x.s} × ${esc(x.r)}${isT ? ' s' : ''} · descanso <button class="link" data-a="restCycle" data-i="${i}">${hms(x.rest)}</button></span></div></div>`;
   if (all && ui.exp !== i) return `<section class="card"><div class="dn"><div style="flex:1"><b>${esc(E.n)}</b><div class="sm mut">${nd} de ${x.sets.length} séries · ${x.sets.map(t => (t.w ? fw(t.w) + ' × ' : '') + t.r).join(', ')}</div></div><button class="link" data-a="expand" data-i="${i}">Editar</button><span class="okc">${IC.chk}</span></div></section>`;
   const adj = S.cur?.adj || 0;
   const sg = adj || S.cur?.dl ? null : sugg(x.e, x.r);
@@ -519,11 +551,69 @@ function exCard(x, i) {
     <input id="r-${i}-${j}" inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${t.r ?? ''}" placeholder="${esc(pr)}" aria-label="${isT ? 'Segundos' : 'Repetições'} da série ${j + 1}">
     <button class="ck" data-a="done" data-i="${i}" data-j="${j}" aria-label="Concluir série ${j + 1}">${IC.chk}</button></div>`;
   }).join('');
-  return `<section class="card ${nd < x.sets.length ? 'wk' : ''}">${head}
+  const legTip = !nd && S.cur && S.cur.aq !== 2 && aqLegIdx(S.cur) === i ? `<div class="tip coach">Primeiro exercício de perna de hoje: antes da 1ª série, faça 1 série leve de 8 com cerca de metade da carga.</div>` : '';
+  return `<section class="card ${nd < x.sets.length ? 'wk' : ''}">${head}${legTip}
   ${sg ? `<div class="tip">Você bateu a meta na última vez. Tente ${fw(sg)} ${S.unit}.</div>` : !prev && x.w0 ? `<div class="tip">Carga sugerida para você: ${fw(x.w0)} ${S.unit}${exOf(x.e).e === 'H' ? ' em cada halter' : ''}. Se ficar leve ou pesada, ajuste na próxima série.</div>` : adj && prev?.some(t => t.w) ? `<div class="tip">Volta da pausa: a carga sugerida já está ${adj}% menor que a última vez.</div>` : ''}
   <div class="set hd"><span class="n">Série</span><span>Anterior</span><span style="text-align:center">${S.unit}</span><span style="text-align:center">${isT ? 'Seg' : 'Reps'}</span><span></span></div>${rows}
   <div class="row" style="margin-top:8px"><button class="btn" data-a="addSet" data-i="${i}">+ Série</button><button class="btn" data-a="rmSet" data-i="${i}">− Série</button><span style="flex:1"></span>
   <button class="sw" data-a="swap" data-w="cur" data-k="${i}" aria-label="Trocar exercício">${IC.swap}</button><button class="sw" data-a="mvEx" data-i="${i}" aria-label="Subir exercício">${IC.up}</button><button class="sw danger" data-a="rmEx" data-i="${i}" aria-label="Remover exercício">${IC.x}</button></div></section>`;
+}
+
+/* ---------- aquecimento antes do treino (5 a 8 min) ----------
+   Base: cardio leve curto + movimentos dinâmicos do dia (Behm 2016: dinâmico, não alongamento parado);
+   séries de aproximação no 1º exercício principal (40%×8, 60%×5, 80%×3 da carga de trabalho);
+   1 série leve ao trocar para pernas no meio do treino (Neves e cols., Sports 2025). */
+const AQ = {
+  'aq-agach-livre': ['Agachamento sem peso', '10 repetições', 'Pés na largura dos ombros, braços à frente.|Desça devagar até onde for confortável.|Suba empurrando o chão.'],
+  'aq-afundo-rot': ['Afundo com rotação', '6 por lado', 'Dê um passo à frente e desça.|Gire o tronco para o lado da perna da frente.|Volte e troque de lado.'],
+  'aq-balanco-perna': ['Balanço de perna', '10 por perna', 'Apoie uma mão na parede ou num poste.|Balance a perna para a frente e para trás, sem forçar.|Aumente a amplitude aos poucos.'],
+  'aq-joelho-peito': ['Joelho ao peito em pé', '8 por perna', 'Em pé, puxe um joelho até o peito com as mãos.|Segure 1 segundo.|Troque de perna.'],
+  'aq-rot-toracica': ['Rotação torácica em 4 apoios', '8 por lado', 'Em 4 apoios, uma mão atrás da cabeça.|Gire abrindo o cotovelo para o teto.|Volte devagar e troque de lado.'],
+  'aq-circulo-braco': ['Círculos de braço', '10 para a frente e 10 para trás', 'Braços abertos na linha dos ombros.|Faça círculos pequenos que vão crescendo.|Depois inverta o sentido.'],
+  'aq-flexao-escapular': ['Flexão escapular', '10 repetições', 'Em prancha alta, braços retos.|Junte e afaste as escápulas sem dobrar os cotovelos.|Movimento curto e controlado.'],
+  'aq-passa-bastao': ['Passagem de bastão', '10 repetições', 'Segure um bastão ou cabo de vassoura com as mãos bem abertas.|Leve os braços retos da frente até atrás do corpo.|Volte devagar; aproxime as mãos se ficar fácil.'],
+  'aq-gato-camelo': ['Gato e camelo', '8 repetições', 'Em 4 apoios.|Arredonde as costas para cima e depois afunde soltando a barriga.|Movimento lento, junto com a respiração.']
+};
+const aqE = id => ({id, n:AQ[id][0], g:'Aquecimento', e:'C', s:[], d:AQ[id][2], t:'r', av:[], m:[]});
+const LOWER = new Set(['Quadríceps','Posterior','Glúteos','Panturrilha']);
+const LOMB = new Set(['terra','stiff','stiff-uni','terra-romeno','remada-curvada','remada-cavalinho','agachamento','agach-frontal','extensao-lombar','kb-swing','hip-thrust']);
+// o 1º exercício principal com carga recebe as séries de aproximação
+const aqMain = c => c.ex.findIndex(x => { const E = exOf(x.e); return (COMP.has(x.slot) || R1[x.e] >= .5) && E.t !== 't' && 'BHMPK'.includes(E.e) && !x.sets.some(t => t.done); });
+// volta às pernas: 1º exercício de perna que vem depois de exercícios de tronco
+function aqLegIdx(c) { let up = false; for (let i = 0; i < c.ex.length; i++) { const g = exOf(c.ex[i].e).g; if (UPPER.has(g)) up = true; else if (LOWER.has(g)) return up ? i : -1; } return -1; }
+function aqMoves(c) {
+  const gs = c.ex.map(x => exOf(x.e).g), up = gs.some(g => UPPER.has(g)), lo = gs.some(g => LOWER.has(g));
+  const m = up && lo ? ['aq-agach-livre', 'aq-afundo-rot', 'aq-circulo-braco', 'aq-rot-toracica']
+    : lo ? ['aq-agach-livre', 'aq-balanco-perna', 'aq-afundo-rot', 'aq-joelho-peito']
+    : ['aq-circulo-braco', 'aq-passa-bastao', 'aq-flexao-escapular', 'aq-rot-toracica'];
+  if (c.ex.some(x => LOMB.has(x.e))) m[3] = 'aq-gato-camelo';
+  return m;
+}
+function aqRamp(x) {
+  const E = exOf(x.e), base = x.sets.find(t => t.w)?.w ?? x.w0, st = wStep(E);
+  return [[40, 8], [60, 5], [80, 3]].map(([p, r]) => ({p, r, w:base ? Math.max(st, Math.round(base * p / 100 / st) * st) : null}));
+}
+function aqCard(c) {
+  if (c.aq === 2) return '';
+  if (c.aq === 1) return `<section class="card aqd"><span class="okc">${IC.chk}</span><b style="flex:1">Aquecimento feito</b><button class="link" data-a="aqShow">Ver de novo</button></section>`;
+  const mi = aqMain(c), mx = mi >= 0 ? c.ex[mi] : null, ME = mx && exOf(mx.e), un = ME?.e === 'H' ? ' em cada halter' : '';
+  const row = (E, b, s, act) => `<div class="aqr"><button class="th s" data-a="${act}" data-id="${esc(E.id)}" aria-label="Como fazer ${esc(E.n)}">${thumb(E, 1)}</button><div><b>${esc(b)}</b><span class="sm mut">${esc(s)}</span></div></div>`;
+  return `<section class="card aq"><div class="row sp" style="flex-wrap:nowrap"><div><div class="eb" style="color:var(--tealD)">Antes de começar · 5 a 8 min</div><h3 style="font-size:20px;margin-top:2px">Aquecimento</h3></div><button class="link" data-a="aqSkip">Pular</button></div>
+  <ol class="aqs">
+  <li><span class="aqn">1</span><div><b>Cardio leve</b><p class="sm mut">3 a 5 min de bicicleta, esteira ou elíptico, num ritmo em que dá para conversar.</p>${row(exOf('bike'), 'Bicicleta, esteira ou elíptico', '3 a 5 min, leve', 'info')}</div></li>
+  <li><span class="aqn">2</span><div><b>Movimentos do dia</b><p class="sm mut">Uma rodada de cada, sem pressa. Toque na figura para ver como fazer.</p>${aqMoves(c).map(id => row(aqE(id), AQ[id][0], AQ[id][1], 'aqInfo')).join('')}</div></li>
+  ${mx ? `<li><span class="aqn">3</span><div><b>Séries de aproximação · ${esc(ME.n)}</b><p class="sm mut">Não contam como séries do treino. Descanse cerca de 1 minuto entre elas.</p>
+  <div class="ramp">${aqRamp(mx).map(s => `<div><span>${s.p}%</span><b>${s.w ? fw(s.w) + ' ' + S.unit : 'leve'}</b><span>× ${s.r}</span></div>`).join('')}</div>
+  ${aqRamp(mx)[0].w ? (un ? `<p class="sm mut" style="margin-top:6px">Cargas${un}, calculadas a partir da carga de hoje.</p>` : '') : `<p class="sm mut" style="margin-top:6px">Ainda não há carga para este exercício. Comece bem leve e suba em 3 séries curtas (8, 5 e 3 repetições) até chegar na carga do treino.</p>`}</div></li>` : ''}
+  </ol>
+  <button class="pri" data-a="aqOk">Aquecimento feito</button></section>`;
+}
+function aqInfo(id) {
+  const E = aqE(id), cues = String(E.d).split('|');
+  sheet(`<div><h3 style="font-size:22px">${esc(E.n)}</h3><div class="row sm" style="margin-top:4px"><span class="tag">Aquecimento</span><span class="eq">${esc(AQ[id][1])}</span></div></div>
+  <div class="stage ph">${pic(E, 'big', 1)}</div>
+  <div><b>Como fazer</b><ol class="cues" style="margin-top:8px">${cues.map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol></div>
+  <button class="btn" data-a="close">Fechar</button>`);
 }
 
 /* ---------- rotina ---------- */
@@ -670,7 +760,7 @@ function info(id, ctx) {
   const anim = AN()?.has(E.id);
   ui.infoCtx = ctx || null;
   sheet(`<div><h3 style="font-size:22px">${esc(E.n)}</h3><div class="row sm" style="margin-top:4px"><span class="tag">${esc(E.g)}</span><span class="eq">${IC.eq}${esc(EQN[E.e] || '')}</span></div></div>
-  ${IMG.has(E.id) ? `<div class="stage ph">${pic(E, 'big')}</div>` : anim ? `<div class="stage">${AN().svg(E.id, 'big')}</div>` : ''}
+  ${A2.has(E.id) || IMG.has(E.id) ? `<div class="stage ph">${pic(E, 'big', 1)}</div>` : anim ? `<div class="stage">${AN().svg(E.id, 'big')}</div>` : ''}
   <div class="figs">${fig('f', E.m, Q)}${fig('b', E.m, Q)}<div class="figl"><b>Músculos</b><span><i style="background:#FF7A2F"></i>principal: ${esc(E.m.join(', '))}</span>${Q.filter(g => !E.m.includes(g)).length ? `<span><i style="background:#F6B48C"></i>ajudam: ${esc(Q.filter(g => !E.m.includes(g)).join(', '))}</span>` : ''}</div></div>
   ${cues.length ? `<div><b>Como fazer</b><ol class="cues" style="margin-top:8px">${cues.map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol></div>` : ''}
   ${ctx ? `<button class="btn" data-a="swapCtx">${IC.swap}<span>Aparelho ocupado ou sem ${esc((EQN[E.e] || 'equipamento').toLowerCase())}? Trocar</span></button>` : ''}
@@ -839,6 +929,10 @@ const A = {
   start: () => startWorkout(ui.pick),
   newPhase: () => ask('Trocar as variações dos exercícios? A divisão dos treinos continua igual, e suas mudanças manuais na rotina serão substituídas.', 'Variar exercícios', () => { const ph = (S.plan.phase || 0) + 1, nx = S.plan.next; S.plan = gen(S.prof, ph); S.plan.next = nx % S.plan.days.length; save(true); render(); toast('Nova fase pronta'); }),
   info: d => info(d.id, d.w ? {w:d.w, k:d.k, m:d.m} : null),
+  aqInfo: d => aqInfo(d.id),
+  aqOk: () => { S.cur.aq = 1; save(); render(); },
+  aqSkip: () => { S.cur.aq = 2; save(); render(); },
+  aqShow: () => { S.cur.aq = 0; save(); render(); },
   swapCtx: () => { const c = ui.infoCtx; if (c) swapSheet(c.w, +c.k, +c.m); },
   swapAny: () => { const s = ui.sw; picker(id => { ui.sw = s; A.swapTo({id}); }); },
   seeHist: d => { ui.open = d.id; go('progresso'); },
