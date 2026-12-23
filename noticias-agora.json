@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T13:03-03:00",
+  "atualizado_em": "2026-12-23T13:06-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -139,11 +139,15 @@
     ],
     [
      "12:45",
-     166036.0
+     166070.0
     ],
     [
-     "12:48",
-     166122.0
+     "12:50",
+     166111.0
+    ],
+    [
+     "12:51",
+     166115.0
     ]
    ]
   },
@@ -344,11 +348,15 @@
     ],
     [
      "13:00",
-     5.6524
+     5.6502
     ],
     [
-     "13:03",
-     5.6531
+     "13:05",
+     5.6501
+    ],
+    [
+     "13:06",
+     5.6485
     ]
    ]
   },
@@ -766,7 +774,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": 0.23,
     "dolar30": -0.03
    },
    {
@@ -1387,19 +1395,29 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T13:03-03:00",
+ "atualizado_em": "2026-12-23T13:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-23T13:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "CVM eleva limite de RLP de 15% para 20% em minicontratos do Ibovespa",
    "fonte": "InfoMoney",
@@ -1499,31 +1517,6 @@
    ],
    "tickers": [
     "AZUL4"
-   ]
-  },
-  {
-   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-23T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
-   "publicado": "2026-12-23T11:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
    ]
   },
   {
