@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T18:01-03:00",
+  "atualizado_em": "2026-12-23T18:03-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     166703.0
+     166690.0
     ]
    ]
   },
@@ -784,11 +784,11 @@
     ],
     [
      "18:00",
-     5.6478
+     5.646
     ],
     [
-     "18:01",
-     5.6475
+     "18:03",
+     5.646
     ]
    ]
   },
@@ -1430,7 +1430,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": -0.01
    },
    {
     "hora": "17:32",
@@ -1443,7 +1443,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": -0.01
    }
   ]
  },
@@ -2241,7 +2241,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T18:01-03:00",
+ "atualizado_em": "2026-12-23T18:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2256,6 +2256,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "publicado": "2026-12-23T18:02-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
    "fonte": "CNBC",
