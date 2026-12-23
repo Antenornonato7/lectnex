@@ -12,6 +12,44 @@
    },
    "nota": "Última edição de 2026; projeções de IPCA e Selic já com o IPCA-15 de dezembro.",
    "tipo": "focus"
+  },
+  {
+   "data": "2026-12-29",
+   "hora": "08h",
+   "pais": "BR",
+   "evento": "IGP-M de dezembro (FGV)",
+   "importancia": 1,
+   "impacto": {
+    "di": "volatil"
+   },
+   "nota": "Inflação no atacado e reajuste de aluguéis; peso menor que IPCA na curva.",
+   "tipo": "igp-m"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "16h",
+   "pais": "US",
+   "evento": "Ata do FOMC (reunião de 8 e 9/12)",
+   "importancia": 2,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Data prevista (três semanas após a reunião em que o Fed subiu juros); sinais sobre nova alta em janeiro mexem no DXY.",
+   "tipo": "ata-fomc"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "a confirmar",
+   "pais": "BR",
+   "evento": "Novo Caged — emprego formal (nov)",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Data do calendário do Ministério do Trabalho; mercado de trabalho forte reforça a Selic alta por mais tempo.",
+   "tipo": "caged"
   }
  ]
 }

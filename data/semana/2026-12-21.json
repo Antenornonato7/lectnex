@@ -157,7 +157,7 @@
    "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12; o mercado vê alta provável em janeiro. Sai junto com o PIB.",
    "tipo": "pce-eua",
    "anterior": "0,3% m/m e 3,8% a/a (out); núcleo 0,3% m/m e 3,3% a/a",
-   "consenso": "núcleo +0,2% m/m"
+   "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)"
   },
   {
    "data": "2026-12-23",
@@ -169,7 +169,21 @@
     "wdo": "volatil"
    },
    "nota": "Sai junto com PCE e PIB; reforça ou suaviza a leitura de atividade nos EUA.",
-   "tipo": "bens-duraveis-eua"
+   "tipo": "bens-duraveis-eua",
+   "consenso": "−0,5% (Trading Economics)"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Pedidos de seguro-desemprego (semanal)",
+   "importancia": 1,
+   "anterior": "181 mil",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Antecipado para quarta por causa do Natal; sai junto com PCE e PIB.",
+   "tipo": "seguro-desemprego"
   },
   {
    "data": "2026-12-23",
@@ -184,18 +198,6 @@
    },
    "nota": "Termômetro do setor imobiliário americano, sensível aos juros longos.",
    "tipo": "casas-novas-eua"
-  },
-  {
-   "data": "2026-12-24",
-   "hora": "10h30",
-   "pais": "US",
-   "evento": "Pedidos de seguro-desemprego (semanal)",
-   "importancia": 1,
-   "impacto": {
-    "wdo": "volatil"
-   },
-   "nota": "Sai na véspera de Natal, com a B3 fechada e as bolsas americanas fechando mais cedo.",
-   "tipo": "seguro-desemprego"
   },
   {
    "data": "2026-12-24",
