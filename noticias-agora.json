@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T12:36-03:00",
+  "atualizado_em": "2026-12-23T12:39-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -119,11 +119,11 @@
     ],
     [
      "12:20",
-     165785.0
+     165762.0
     ],
     [
-     "12:21",
-     165792.0
+     "12:24",
+     165760.0
     ]
    ]
   },
@@ -304,11 +304,11 @@
     ],
     [
      "12:35",
-     5.6631
+     5.6564
     ],
     [
-     "12:36",
-     5.6618
+     "12:39",
+     5.6586
     ]
    ]
   },
@@ -1323,7 +1323,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T12:36-03:00",
+ "atualizado_em": "2026-12-23T12:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1334,8 +1334,7 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1491,19 +1490,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tem leve queda com Petrobras, de olho na equipe econômica de Trabuco",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObF9GUFd0STlQbW1WaU1ZSjRvenRLY3hRcGZqVUxIVEJlNXBvQVA1WDAyN0VvY1lhM0hySWVSMzFfQ0NOU2FUNDFhUEVvRnpfa29DS2JURVBVdEYxcTRoTXZiMlpfQ3JmWU9aV0tGeWtLYXZPSVZqSHJsa2RJaHk5STZTOVZZclZMbXpVWjFFU1F0WHcwbE44M1dHRFFPbjQ4UHJ3ei1xdE1xa05zNy0zSVU3eHpfa0U2a0xXSVRUMy1UazZkTFd3dWMwdXNlbVnSAd4BQVVfeXFMTXlPVzViSmxPVlNXbTQ0LXloa1R6NmxuTElFSmpEd0FmeFEtQ214MkM3V3Jjemt3blVYTC1tVjFLckVGdHR2TjRRRl9HLUU3WS1fOFdYc29wSVFnczlFS3ZDSDV0d0F4aDBwWGo2SXpwUlN5cFFBQjB6US1Ka251a3FXaWpkNGRraUVhLVZEVTIwMThnQ2U4MHFHTUtBTzNEbi1HeXc2Z3lReG5WemdvR3BGdkRHZC1Lb3BESG54NWpUYmQ1blpQd2dCNkx0NXltRlNHZF9TTmdVd1ZMSlFB?oc=5",
-   "publicado": "2026-12-23T10:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Prévia da inflação acelera em dezembro e faz ano fechar em 5,08%",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro",
@@ -1524,6 +1510,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Axia, ex-Eletrobras, terá de pagar pensão a família de trabalhadores mortos em queda de torre",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-tera-de-pagar-pensao-a-familia-de-trabalhadores-mortos-em-queda-de-torre.shtml",
+   "publicado": "2026-12-23T09:59-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
   },
   {
    "titulo": "Dólar sobe com dados de inflação do Brasil e dos EUA; Bolsa recua",
