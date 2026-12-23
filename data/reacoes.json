@@ -2667,8 +2667,48 @@
    "wdo": 0.294,
    "di_bps": -5.9,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+  },
+  {
+   "id": "2026-12-23|09h|ipca-15",
+   "data": "2026-12-23",
+   "hora": "09h",
+   "tipo": "ipca-15",
+   "evento": "IPCA-15 de dezembro (IBGE)",
+   "pais": "BR",
+   "resultado": "0,67% em dez (5,08% em 12 meses), abaixo da mediana de 0,68% (Bloomberg)",
+   "consenso": null,
+   "surpresa": null,
+   "win": -0.095,
+   "win_abertura": true,
+   "wdo": -0.05
+  },
+  {
+   "id": "2026-12-23|10h30|pce-eua",
+   "data": "2026-12-23",
+   "hora": "10h30",
+   "tipo": "pce-eua",
+   "evento": "Inflação PCE e renda e gastos pessoais (nov)",
+   "pais": "US",
+   "resultado": "núcleo +0,3% m/m e 3,4% a/a; cheio 3,8% a/a; renda +0,3% e gastos +0,4% m/m",
+   "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)",
+   "surpresa": "acima",
+   "win": 0.081,
+   "wdo": 0.198
+  },
+  {
+   "id": "2026-12-23|10h30|pib-eua",
+   "data": "2026-12-23",
+   "hora": "10h30",
+   "tipo": "pib-eua",
+   "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
+   "pais": "US",
+   "resultado": "4,3% anualizado (3ª estimativa)",
+   "consenso": "4,3% anualizado",
+   "surpresa": null,
+   "win": 0.081,
+   "wdo": 0.198
   }
  ],
- "atualizado_em": "2026-12-17T12:43:29-03:00",
+ "atualizado_em": "2026-12-23T12:50:56-03:00",
  "metodo_di": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte. Fonte: Tesouro Transparente (preços e taxas do Tesouro Direto)."
 }
