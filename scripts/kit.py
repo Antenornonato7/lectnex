@@ -96,6 +96,26 @@ def registrar(caminho, legenda):
         print(f'Kit do dia: {nome} registrado.')
     except Exception as e:
         print(f'::warning::Kit do dia: não registrei a peça ({e.__class__.__name__}: {str(e)[:80]})')
+        anotar_falha(legenda, e)
+
+
+def anotar_falha(legenda, erro):
+    """Guarda no kit.json do dia que uma peça não foi registrada (o aviso das 19h40 conta isso ao dono). Nunca derruba nada."""
+    try:
+        hoje = dt.datetime.now(BRT).date().isoformat()
+        nome = limpar((re.search(r'<b>(.*?)</b>', legenda or '') or [None, ''])[1]) or 'peça sem título'
+        for _ in range(3):
+            bruto, sha = ler(f'kit/{hoje}/kit.json')
+            kit = json.loads(bruto) if bruto else {'data': hoje, 'pecas': []}
+            kit['falhas'] = (kit.get('falhas') or [])[-9:] + [{'nome': nome, 'erro': erro.__class__.__name__, 'hora': dt.datetime.now(BRT).strftime('%H:%M')}]
+            try:
+                gravar(f'kit/{hoje}/kit.json', json.dumps(kit, ensure_ascii=False, indent=1).encode(), sha)
+                return
+            except urllib.error.HTTPError as e:
+                if e.code not in (409, 422):
+                    raise
+    except Exception as e:
+        print(f'::warning::Kit do dia: não anotei a falha ({e.__class__.__name__})')
 
 
 def registrar_video(caminho, legenda='', capa=None, chave='reel', nome='Reel do dia', x=''):

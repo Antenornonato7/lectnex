@@ -511,6 +511,7 @@ def kit_instagram(dia=None, so=None):
     if not kit:
         note('warning', f'Sem kit em kit/{dia}/'); return
     agora, d8 = dt.datetime.now(BRT), dia.replace('-', '')
+    noite = not so   # a rodada das 19h40 (sem lista de peças) é a última do dia: confere os Stories
     # 23/12/2026 (pedido do Antenor): no Instagram, Reels só dos episódios do Lex e Tio Beto; o resto vai para os Stories.
     so = so or ['fechamento', 'grafico-dia', 'placar']
     pecas = {pc['chave']: pc for pc in kit.get('pecas', [])}
@@ -544,6 +545,27 @@ def kit_instagram(dia=None, so=None):
     if novos:
         fila_gravar(f, sha)
     note('notice', f'{len(novos)} peça(s) do kit propostas no Telegram' + (': ' + ', '.join(n.get('nome') or n['tipo'] for n in novos) if novos else ''))
+    if noite:
+        avisar_story_sem_botao(kit, d8, {x['id'] for x in f['pedidos']})
+
+
+def avisar_story_sem_botao(kit, d8, propostos):
+    """Rodada da noite: se algum Story do dia não ganhou o botão "Publicar no Story" (peça que não entrou no kit,
+    que chegou depois da rodada dela ou que o robô não reconheceu), manda UMA mensagem curta no Telegram do dono.
+    Sem problema, não manda nada."""
+    faltam = []
+    for pc in kit.get('pecas', []):
+        if pc.get('formato') != 'story' or f'{d8}-kit-story-{pc["chave"]}' in propostos:
+            continue
+        nome = STORIES_KIT.get(pc['chave']) or pc.get('nome') or 'Story sem título'
+        faltam.append(f'• {esc(nome)} (chegou às {esc(pc.get("hora", "?"))}, ficou sem botão)')
+    for fa in kit.get('falhas') or []:
+        faltam.append(f'• {esc(fa.get("nome") or "Story")} (às {esc(fa.get("hora", "?"))}, não entrou no Kit: {esc(fa.get("erro", "erro"))})')
+    if not faltam:
+        print('Todos os Stories do dia ganharam o botão.'); return
+    tg('sendMessage', chat_id=admin(), parse_mode='HTML',
+       text='⚠️ <b>Story sem o botão Publicar hoje</b>\n' + '\n'.join(faltam[:6]) + '\n\nResponda na conversa com o Claude para eu olhar.')
+    note('warning', f'{len(faltam)} Story(s) do dia sem botão; aviso enviado no Telegram.')
 
 
 def texto_x_grafico(leg):
