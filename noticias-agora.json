@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T11:00-03:00",
+  "atualizado_em": "2026-12-23T11:03-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -43,7 +43,11 @@
     ],
     [
      "10:45",
-     165783.0
+     165778.0
+    ],
+    [
+     "10:48",
+     165777.0
     ]
    ]
   },
@@ -148,7 +152,11 @@
     ],
     [
      "11:00",
-     5.6656
+     5.6659
+    ],
+    [
+     "11:03",
+     5.6685
     ]
    ]
   },
@@ -389,7 +397,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.22,
     "dolar30": 0.1
    },
    {
@@ -418,7 +426,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.23
    },
    {
     "hora": "10:37",
@@ -432,7 +440,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.23
    },
    {
     "hora": "10:37",
@@ -447,7 +455,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.23
    }
   ]
  },
@@ -949,7 +957,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T11:00-03:00",
+ "atualizado_em": "2026-12-23T11:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -964,10 +972,10 @@
  ],
  "noticias": [
   {
-   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
+   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-23T10:59-03:00",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T11:01-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -975,10 +983,10 @@
    "tickers": []
   },
   {
-   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
    "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-   "publicado": "2026-12-23T10:58-03:00",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-23T10:59-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1141,13 +1149,14 @@
    "tickers": []
   },
   {
-   "titulo": "Tempo real: Ibovespa cai com IPCA-15 e à espera de inflação nos EUA",
+   "titulo": "Tempo real: Ibovespa cai com dados de inflação e equipe econômica no radar; dólar sobe",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lQWljSFZOZ3lvVFpTTWUwSW9hS0FVOTJkbzg5R2pVNDBncUZxRC1XWUFhNzdxc2ZJeEVHZ2NDQ0c0eU1iNnVwRDQzNmY4aTR3SVZyVHBVbGFZbG9LVFF4YnhsOWJTTWdVQVZoQ0NXaHNxZw?oc=5",
    "publicado": "2026-12-23T08:57-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
+    "WDO",
     "DI"
    ],
    "tickers": []
