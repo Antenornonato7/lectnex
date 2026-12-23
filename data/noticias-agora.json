@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T11:08-03:00",
+  "atualizado_em": "2026-12-23T11:38-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     165660.0
+     165694.0
     ],
     [
-     "10:54",
-     165726.0
+     "10:55",
+     165717.0
+    ],
+    [
+     "11:00",
+     165747.0
+    ],
+    [
+     "11:05",
+     165821.0
+    ],
+    [
+     "11:10",
+     165797.0
+    ],
+    [
+     "11:15",
+     165629.0
+    ],
+    [
+     "11:20",
+     165685.0
+    ],
+    [
+     "11:23",
+     165639.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.663
+     5.6651
     ],
     [
-     "11:09",
-     5.664
+     "11:10",
+     5.6604
+    ],
+    [
+     "11:15",
+     5.6646
+    ],
+    [
+     "11:20",
+     5.6636
+    ],
+    [
+     "11:25",
+     5.6617
+    ],
+    [
+     "11:30",
+     5.658
+    ],
+    [
+     "11:35",
+     5.6535
+    ],
+    [
+     "11:38",
+     5.6564
     ]
    ]
   },
@@ -405,7 +453,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.15,
+    "ibov30": 0.17,
     "dolar30": 0.1
    },
    {
@@ -420,7 +468,7 @@
     "tickers": [
      "AXIA3"
     ],
-    "ibov30": 0.12,
+    "ibov30": 0.11,
     "dolar30": 0.15
    },
    {
@@ -433,8 +481,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.13
+    "ibov30": -0.03,
+    "dolar30": 0.17
    },
    {
     "hora": "10:37",
@@ -447,8 +495,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": 0.13
+    "ibov30": -0.03,
+    "dolar30": 0.17
    },
    {
     "hora": "10:37",
@@ -462,8 +510,8 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
-    "dolar30": 0.13
+    "ibov30": -0.03,
+    "dolar30": 0.17
    },
    {
     "hora": "10:45",
@@ -476,8 +524,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.04,
+    "dolar30": -0.02
    },
    {
     "hora": "11:00",
@@ -491,7 +539,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
    },
    {
     "hora": "11:03",
@@ -506,6 +554,34 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": null,
+    "dolar30": -0.18
+   },
+   {
+    "hora": "11:29",
+    "titulo": "Aurora renova parceria com a Azul para brindes em voos no Natal e no Ano Novo",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/aurora-renova-parceria-com-a-azul-para-brindes-em-voos-no-natal-e-no-ano-novo.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "AZUL4"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:34",
+    "titulo": "Inflação nos EUA desacelera em novembro, mas sobe a 3,8% em 12 meses",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-desacelera-em-novembro-mas-sobe-a-38-em-12-meses.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1008,6 +1084,30 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Aurora renova parceria com a Azul para brindes em voos no Natal e no Ano Novo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/aurora-renova-parceria-com-a-azul-para-brindes-em-voos-no-natal-e-no-ano-novo.shtml",
+   "publicado": "2026-12-23T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AZUL4"
+   ]
+  },
+  {
+   "titulo": "Inflação nos EUA desacelera em novembro, mas sobe a 3,8% em 12 meses",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-desacelera-em-novembro-mas-sobe-a-38-em-12-meses.shtml",
+   "publicado": "2026-12-23T11:34-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1047,13 +1147,12 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T11:08-03:00",
+ "atualizado_em": "2026-12-23T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1063,10 +1162,10 @@
  ],
  "noticias": [
   {
-   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-   "publicado": "2026-12-23T11:08-03:00",
+   "titulo": "Inflação nos EUA desacelera em novembro, mas sobe a 3,8% em 12 meses",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/inflacao-nos-eua-desacelera-em-novembro-mas-sobe-a-38-em-12-meses.shtml",
+   "publicado": "2026-12-23T11:34-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1074,10 +1173,34 @@
    "tickers": []
   },
   {
+   "titulo": "Aurora renova parceria com a Azul para brindes em voos no Natal e no Ano Novo",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/aurora-renova-parceria-com-a-azul-para-brindes-em-voos-no-natal-e-no-ano-novo.shtml",
+   "publicado": "2026-12-23T11:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AZUL4"
+   ]
+  },
+  {
    "titulo": "10-year Treasury yield rises above 5.02% as inflation remains elevated",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-   "publicado": "2026-12-23T11:07-03:00",
+   "publicado": "2026-12-23T11:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T11:20-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1088,7 +1211,7 @@
    "titulo": "Ibovespa recua no último pregão antes do Natal com Petrobras e petróleo em queda",
    "fonte": "Exame",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
-   "publicado": "2026-12-23T11:03-03:00",
+   "publicado": "2026-12-23T11:04-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -1159,19 +1282,6 @@
    "tickers": []
   },
   {
-   "titulo": "Axia Energia (AXIA3) aprova resgate de 100% das ações PNC em operação de R$ 2,2 bilhões",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNczB2UUNWcDhDeUp1TTJlXzROSGxtNEwxRFc2NWt2dlVUeVJvYjFTQzl6WVFBMzJjYXhQZW5PQlAydS1vZndlM2lhMWo2OGRvNEVKbHBaXzJwY0ZBajk3am9vWU5WTU9NekJqY3NZcjdIS242SWxWZEQ5LVFDWllkQ0kwR2tPb0p1NHA2WFNYSWpDaTBlNkFOczM1UHV6bHdxdUEwTjhjTHBxdmNFa09yZnl5QnhENG9RU1E?oc=5",
-   "publicado": "2026-12-23T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
-  },
-  {
    "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
@@ -1220,25 +1330,12 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre perto da estabilidade com aceleração do IPCA-15 e expectativa por inflação dos EUA",
+   "titulo": "IPCA-15 acelera em dezembro e fecha 2026 com alta de 5,08%, a maior desde 2022",
    "fonte": "Folha",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQc1pVQ1gzd0tVVG1TZ25OYjFCd3UwMmVhLV9UOHlVUmVCeWhBckE3ZHczSFBPNHUxYWZEaU8teGFUMTZnRjZSUDQ3QUQxZjMwMEplcXkwcEdBMkphTTZ5ODE5amo3a3R0NVZTSnVCZlc5SXltdFZ0cmhZZ1l1R0c4WkdsVXhDSGJ0YlB2TEd2dkF2RmFPcDVVNXd3RVliMTFmNE5kS002RHBXekVqN21lY0VlREl4QW9Da3pLemVhdUxtdnczSGlFNzc2UldLR01rX2lhbFdsQTZ6Q0JhYkE?oc=5",
-   "publicado": "2026-12-23T09:43-03:00",
-   "impacto": "alto",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ipca-15-acelera-em-dezembro-e-fecha-2026-com-alta-de-508-a-maior-desde-2022.shtml",
+   "publicado": "2026-12-23T09:01-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista inicia sessão estável, com investidor à espera de PCE",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQmNxaUJ6UnhnVVN5R2d2Tlg4VmNFQzVOLW5WQjRFY3NsVEJ4Q0V6VGo4REdqODg2a29YQU1EYVNMT0VRUHV2d1FLVnV1LWxiTUF6cHpuc3A5R1pPS3JqaDY4RDdxbGZSd3pnOW00MktUeFI5UVJYYWJQWEM1YXNsVjlxNkJsMmc4dlcyTlp1dWN0dmxQZUd4N2pQNHgxbjdhUFkwTXgzWU1sclNjVDdxLW9ZcWIzZVNwU1N1a3RHMWZwZ9IB0AFBVV95cUxOTFhTV2lCMm84Q3puTHJPTlpWQ0t3Q2NtUFhWT1E1MDRnREoxX1lSZW5XX1NjanB4ejBJbmdfbU9TZWpjakhCX0l4dFlqTjRCTUxpaUpNbkhmcEoyWTJpS2VGZWh0NXJuQ0RVM1VCWGdDdnJzRTdrWll2TElDZ3pNSERvNVkwTXVqNGE1RmhiTDhkc25qLWpXeUpJVDllRFFzWksyaDJuVkFZXzJUQUNjN3VaSGVXOEFucTN6dnh3ejJiN19tZTBsWUVicC03R2w0?oc=5",
-   "publicado": "2026-12-23T09:35-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
