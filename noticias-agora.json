@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T16:00-03:00",
+  "atualizado_em": "2026-12-23T16:03-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -283,11 +283,11 @@
     ],
     [
      "15:45",
-     166685.0
+     166718.0
     ],
     [
-     "15:46",
-     166671.0
+     "15:48",
+     166723.0
     ]
    ]
   },
@@ -632,11 +632,11 @@
     ],
     [
      "16:00",
-     5.6469
+     5.649
     ],
     [
-     "16:01",
-     5.648
+     "16:03",
+     5.6487
     ]
    ]
   },
@@ -1163,6 +1163,20 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "15:59",
+    "titulo": "Ouro fecha em leve alta com inflação dos EUA e dólar no radar",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE90dkVRV1VqbG9fVkJPZEhKQWMxdTdieTl2cnRlbDF5LXFLbVN0VGNvWkx0Y1pXTlotTzJvSk8wbWtidlA0Mm16QkVVOFM3dlJaNzZ2NkFrQTBLbWRZS3c?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1828,6 +1842,18 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em leve alta com inflação dos EUA e dólar no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE90dkVRV1VqbG9fVkJPZEhKQWMxdTdieTl2cnRlbDF5LXFLbVN0VGNvWkx0Y1pXTlotTzJvSk8wbWtidlA0Mm16QkVVOFM3dlJaNzZ2NkFrQTBLbWRZS3c?oc=5",
+   "publicado": "2026-12-23T15:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1857,18 +1883,32 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T16:00-03:00",
+ "atualizado_em": "2026-12-23T16:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ouro fecha em leve alta com inflação dos EUA e dólar no radar",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE90dkVRV1VqbG9fVkJPZEhKQWMxdTdieTl2cnRlbDF5LXFLbVN0VGNvWkx0Y1pXTlotTzJvSk8wbWtidlA0Mm16QkVVOFM3dlJaNzZ2NkFrQTBLbWRZS3c?oc=5",
+   "publicado": "2026-12-23T15:59-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
    "fonte": "CNBC",
@@ -1942,6 +1982,17 @@
    ]
   },
   {
+   "titulo": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWnBOMlA0bFdMS19HTWJXR0poOGtHelUxVG9RVXJqTUgwNVk3S1AtbzA2R3JtYkNZcHRqalRoUmdwWHh1Q2dsSzlObXhMUm1uYmo4MnZPdHJXaWhHUWdDWVRxRE1UemtSTmNoTW1OZjdNZlFTVzBrX0pVTEREeTRoVnRwamlvcjkteGRFY0Y2bFlSMkRzcFhpVlBTMTdVVXpJQnNnM2p2N0dBdUpyb2x6TXc4M3Q3cGZad1daOTB2ZHBJR0lyNnpn0gHWAUFVX3lxTE9ZRHMyZFhTeUROMVFmdGpuMWFJZ0dFZEdGVnB5a2Zqbzk4dTE2Mkw5MHduQ09ZOW1KUm5KbTVUTWJZTk51bXktLUF2WGFLeUtLWnk1czRQUXhVZGRHTkV4YlBOYWdCLVI3bFdUeTdqamZmeFBhQXdUTEhXRVBGa05JQS00M3Zkd29fRndJTXlnVEthWTdJSEpRcmJ0b0hMY18ySUJUZmlRaldsLXpLOWwwcjVobnFRbVdRMlVqZFgycXl2cEh2TWk4MnRZNng1Rkt6UmJIV1E?oc=5",
+   "publicado": "2026-12-23T14:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Copasa (CSMG3) cai quase 4% mesmo após reajuste de tarifas acima do esperado; por que ação recua?",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQTF2YlhqNzNnNzNhYV9HMUVBUVVrdTBkNUF2T2tNSDA3dXkzSVhNM0hGUzlYUEVfSHVhUE9hQU14bHc3ajRGR2NzM19aOG9XdG02b0tZbFBMRWZMbWtXcEhvUmJreHJrRGhWcW5hU3RnYmpwT2tYWnhDek9kYVVSNVRxamRISV9wSGhjMjhvV0VQWDk0b0xVTV9LenZmNjZ6dl9ROXFKOWJuYVFmM2hSeEU0THk2REluR1JoX3dodXJaQktqRGNR?oc=5",
@@ -1953,6 +2004,18 @@
    "tickers": [
     "CSMG3"
    ]
+  },
+  {
+   "titulo": "Ibovespa recupera fôlego com novos nomes na Fazenda; dólar cede",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
+   "publicado": "2026-12-23T14:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ibovespa ensaia melhora com anúncio de equipe econômica no radar",
