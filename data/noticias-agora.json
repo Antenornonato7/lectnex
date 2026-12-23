@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T12:08-03:00",
+  "atualizado_em": "2026-12-23T12:39-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -95,11 +95,35 @@
     ],
     [
      "11:50",
-     165909.0
+     165762.0
     ],
     [
-     "11:53",
-     165836.0
+     "11:55",
+     165669.0
+    ],
+    [
+     "12:00",
+     165590.0
+    ],
+    [
+     "12:05",
+     165924.0
+    ],
+    [
+     "12:10",
+     165947.0
+    ],
+    [
+     "12:15",
+     165776.0
+    ],
+    [
+     "12:20",
+     165762.0
+    ],
+    [
+     "12:24",
+     165760.0
     ]
    ]
   },
@@ -256,11 +280,35 @@
     ],
     [
      "12:05",
-     5.6544
+     5.6568
     ],
     [
-     "12:08",
-     5.6559
+     "12:10",
+     5.654
+    ],
+    [
+     "12:15",
+     5.6594
+    ],
+    [
+     "12:20",
+     5.6602
+    ],
+    [
+     "12:25",
+     5.6601
+    ],
+    [
+     "12:30",
+     5.6622
+    ],
+    [
+     "12:35",
+     5.6564
+    ],
+    [
+     "12:39",
+     5.6586
     ]
    ]
   },
@@ -617,7 +665,7 @@
     "tickers": [
      "AZUL4"
     ],
-    "ibov30": null,
+    "ibov30": 0.1,
     "dolar30": -0.07
    },
    {
@@ -630,7 +678,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.09,
     "dolar30": -0.03
    },
    {
@@ -646,8 +694,8 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
-    "dolar30": 0.01
+    "ibov30": 0.08,
+    "dolar30": 0.05
    },
    {
     "hora": "11:40",
@@ -662,8 +710,24 @@
     "tickers": [
      "PETR4"
     ],
+    "ibov30": 0.08,
+    "dolar30": 0.05
+   },
+   {
+    "hora": "12:24",
+    "titulo": "Petrobras anuncia compra de campos de petróleo e parceria com empresa da Malásia para construção de plataforma",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-anuncia-compra-de-campos-de-petroleo-e-parceria-com-empresa-da-malasia-para-construcao-de-plataforma.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
     "ibov30": null,
-    "dolar30": 0.01
+    "dolar30": null
    }
   ]
  },
@@ -1216,14 +1280,23 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Petrobras anuncia compra de campos de petróleo e parceria com empresa da Malásia para construção de plataforma",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-anuncia-compra-de-campos-de-petroleo-e-parceria-com-empresa-da-malasia-para-construcao-de-plataforma.shtml",
+   "publicado": "2026-12-23T12:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5jcWhVdWtvMFkxaHZtQjRxWFJseGtZandUZVZCQ1d0TnRSRnhiSVdpZWNTbzh6UUtMMWM4akZDT21DSGZnbmpEZnhrRGVPNGNNQ1lUWEZJNDJDdnhyVHgzbmVKdlNqby1lRjZZ?oc=5",
-   "titulo": "Ibovespa recua com tombo das ações de tecnologia e incerteza fiscal",
-   "em": "2026-12-22T15:16:19+00:00"
-  },
   {
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUFdIaWlENUxWaUgxU19BSEdaLUJEajVickN6bXY2bTQtVmhxSjd2bkphQjlHYXVMZF9qY0xhVVhlZW1vcEJsLTNBcUg2bU1nMHhrVVVveVVXUGgwczBSVGFWXzExdS1XQ05wNjBReXRLS2VGVTRoNjkweHd6TWRYa2xvczJhanU0T3MzdnN6bGZYdmQ4b3ZnRkJydmtOcVpZSm5RRDBodkY0SHhVWXUxUEdvRTdSQWZBck56Ug?oc=5",
    "titulo": "Mercado acompanha inflação no Brasil e nos EUA; Ibovespa em dólar sobe hoje (23)",
@@ -1250,7 +1323,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T12:08-03:00",
+ "atualizado_em": "2026-12-23T12:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1261,10 +1334,47 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Petrobras anuncia compra de campos de petróleo e parceria com empresa da Malásia para construção de plataforma",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-anuncia-compra-de-campos-de-petroleo-e-parceria-com-empresa-da-malasia-para-construcao-de-plataforma.shtml",
+   "publicado": "2026-12-23T12:24-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publicado": "2026-12-23T12:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Axia Energia aprova resgate bilionário de ações; o que muda para os acionistas?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpDX1VZZjFDWFdvak1vc3RxdkNldlVhbmlNTjRqLTFkbHQ0QThCS0ZKbFpqOHN6UGVHeXlmaGVBZWlLQlZ6U1lNQVRXX1lQSWc4VkExOGE3QloyZFl0RUEwWUNPZ3hkam1yRllQVUdzNUMtS3BtRTJNNFRJdVVuNWtES3lON1hDQWlOMUdrRDRPLXRIQmx3WjJHOWlEdnV6bXp5Zkw1TzlpOGdVY05MZDBLZmN5dnUwTDNvdEFLSnZlaFJMSHhwSjZmSVdGa0FNaHfSAdcBQVVfeXFMTjY3N2lpMGQ4MXVSN181anBLUEhINUZPb2JhZVJkTktNM0JSb010aC10YUU3ZEpoQzJ5c25fSlZ5dy1neXBla1E4dWppLWx2N3UzTXJ2VVh0ZnIxdkN1eVlSODFNRU1NN2lFVXdhVVZyLVpxVHd6d2FDOGFGZ1hSdFVFcGFiaThkWjhqQzNScjYwd0xaT2JnZlM4clFKWUVJZ2JOTFBJOEpUQkVYYkFfZG5yakxFYl9UbWRkRlRZTlRiSlBSRktuX3AtZ3hBNzA1dGozZUt4dWM?oc=5",
+   "publicado": "2026-12-23T11:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
+  },
   {
    "titulo": "Ibovespa hoje cai após IPCA-15 e PCE; Petrobras pesa e bancos seguram perdas",
    "fonte": "Estadão",
@@ -1282,7 +1392,7 @@
   {
    "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
    "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3Y?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
    "publicado": "2026-12-23T11:40-03:00",
    "impacto": "alto",
    "ativos": [
@@ -1322,17 +1432,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
    "publicado": "2026-12-23T11:23-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-   "publicado": "2026-12-23T11:20-03:00",
    "impacto": "medio",
    "ativos": [
     "DI"
@@ -1391,37 +1490,12 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tem leve queda com Petrobras, de olho na equipe econômica de Trabuco",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObF9GUFd0STlQbW1WaU1ZSjRvenRLY3hRcGZqVUxIVEJlNXBvQVA1WDAyN0VvY1lhM0hySWVSMzFfQ0NOU2FUNDFhUEVvRnpfa29DS2JURVBVdEYxcTRoTXZiMlpfQ3JmWU9aV0tGeWtLYXZPSVZqSHJsa2RJaHk5STZTOVZZclZMbXpVWjFFU1F0WHcwbE44M1dHRFFPbjQ4UHJ3ei1xdE1xa05zNy0zSVU3eHpfa0U2a0xXSVRUMy1UazZkTFd3dWMwdXNlbVnSAd4BQVVfeXFMTXlPVzViSmxPVlNXbTQ0LXloa1R6NmxuTElFSmpEd0FmeFEtQ214MkM3V3Jjemt3blVYTC1tVjFLckVGdHR2TjRRRl9HLUU3WS1fOFdYc29wSVFnczlFS3ZDSDV0d0F4aDBwWGo2SXpwUlN5cFFBQjB6US1Ka251a3FXaWpkNGRraUVhLVZEVTIwMThnQ2U4MHFHTUtBTzNEbi1HeXc2Z3lReG5WemdvR3BGdkRHZC1Lb3BESG54NWpUYmQ1blpQd2dCNkx0NXltRlNHZF9TTmdVd1ZMSlFB?oc=5",
-   "publicado": "2026-12-23T10:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Prévia da inflação acelera em dezembro e faz ano fechar em 5,08%",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro",
    "publicado": "2026-12-23T10:36-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
-   "publicado": "2026-12-23T10:18-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
@@ -1438,16 +1512,16 @@
    "tickers": []
   },
   {
-   "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
-   "publicado": "2026-12-23T10:14-03:00",
+   "titulo": "Axia, ex-Eletrobras, terá de pagar pensão a família de trabalhadores mortos em queda de torre",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/axia-ex-eletrobras-tera-de-pagar-pensao-a-familia-de-trabalhadores-mortos-em-queda-de-torre.shtml",
+   "publicado": "2026-12-23T09:59-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
    "tickers": [
-    "PETR4"
+    "AXIA3"
    ]
   },
   {
