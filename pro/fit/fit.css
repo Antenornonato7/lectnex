@@ -248,3 +248,23 @@ input[type=file]{padding:10px;min-height:44px}
 /* filtro por grupo com ícone */
 .chip.gch{display:inline-flex;align-items:center;gap:7px;padding-left:5px}
 .chip.gch .gi{width:28px;height:28px;border-radius:50%;background:#FBF7F1;object-fit:cover}
+/* músculos da semana */
+.bodyc .wnav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.bodyc .wnav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.bodyc .wnav button:disabled{opacity:.35;cursor:default}
+.bfig{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px;background:#FBF7F1;border-radius:14px;overflow:hidden}
+.bfig canvas{width:100%;height:auto;display:block;cursor:pointer;touch-action:manipulation}
+.bleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mut);margin:8px 0}
+.bleg span{display:inline-flex;align-items:center;gap:5px}
+.bleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.binfo{font-size:15px;margin:6px 0 10px;min-height:2.6em}
+.org{color:var(--org);font-weight:600}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.blist button{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.blist button[aria-pressed=true]{border-color:var(--teal);background:var(--tealT)}
+.blist .gi{width:32px;height:32px;border-radius:8px;background:#FBF7F1;object-fit:cover}
+.blist span{flex:1}
+.blist b{font-size:15px}
+@media (min-width:700px){.bfig{max-width:560px;margin-left:auto;margin-right:auto}}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--org);margin-left:6px;vertical-align:middle}
+.bfig{max-width:520px;margin-left:auto;margin-right:auto}

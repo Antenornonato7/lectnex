@@ -168,7 +168,7 @@ const bkText = () => JSON.stringify({app:'lectnex-fit', v:1, unit:S.unit, rest:S
 const IMGV = '20261221a';
 const IMG = new Set(self.LXFIT_IMGS || []);
 // animação (ChatGPT): duas poses por exercício em img/a/<id>-1 e -2, alternando; nas listas fica só a 1ª pose
-const A2V = '20261223b', UIV = '20261223d';
+const A2V = '20261223b', UIV = '20261223d', BV = '20261223e';
 const A2 = new Set(self.LXFIT_A2 || []);
 const fr = (id, k, c) => `<img${c ? ` class="${c}"` : ''} src="img/a/${id}-${k}.webp?v=${A2V}" alt="" loading="lazy" decoding="async" draggable="false">`;
 const pic = (E, cls, mv) => A2.has(E.id) ? `<span class="duo ${cls}">${fr(E.id, 1)}${mv ? fr(E.id, 2, 'f2') : ''}</span>` : `<img class="${cls}" src="img/${E.id}.webp?v=${IMGV}" alt="" loading="lazy" decoding="async" draggable="false">`;
@@ -775,10 +775,96 @@ function vProg() {
    <svg id="chart" role="img" aria-label="Gráfico de evolução"></svg>
    <div class="prs"><div><div class="big">${useR ? pr.r + (E.t === 't' ? ' s' : '') : fw(pr.w) + ' ' + S.unit}</div><span>${useR ? 'recorde' : 'maior carga'}</span></div><div><div class="big" style="color:var(--org)">${useR ? pr.n : fw(pr.e)}</div><span>${useR ? 'treinos' : '1RM estimado'}</span></div><div><div class="big">${!useR && pr.best ? fw(pr.best.w) + ' × ' + pr.best.r : pr.n}</div><span>${useR ? 'vezes feito' : 'melhor série'}</span></div></div></section>
   <section class="card"><h3>Treinos por semana</h3>${cnt.map(c => `<div class="bar"><span class="mut">${c.lab}</span><i><i style="width:${c.v / mx * 100}%"></i></i><b>${c.v}</b></div>`).join('')}</section>
-  ${ga.length ? `<section class="card"><h3>Séries por grupo nos últimos 7 dias</h3>${ga.map(([g, v]) => `<div class="bar"><span>${esc(g)}</span><i><i style="width:${v / gm * 100}%"></i></i><b>${v}</b></div>`).join('')}</section>` : ''}
+  ${bodyCard()}
   <section class="card" id="histl"><h3>Histórico</h3>${H.slice(0, ui.hn).map(s => `<div class="hi"><button class="hrow" data-a="hOpen" data-id="${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${esc(dayStr(s.date))} · ${dur(s.end - s.date)} · ${nsets(s)} séries</small></span><span class="mut">${fvol(vol(s))}</span></button>${ui.open === s.id ? `<div class="hd2">${s.ex.map(x => `<div><b>${esc(exOf(x.e).n)}:</b> <span class="mut">${x.sets.map(t => (t.w ? fw(t.w) + ' × ' : '') + t.r + (exOf(x.e).t === 't' ? ' s' : '')).join(' · ')}</span></div>`).join('')}${s.note ? `<div class="mut">Nota: ${esc(s.note)}</div>` : ''}${s.rate ? `<div class="mut">Sensação: ${{facil:'fácil', ok:'na medida', pesado:'pesado'}[s.rate] || ''}</div>` : ''}<div><button class="ghost danger" style="padding:0" data-a="delSes" data-id="${esc(s.id)}">Apagar este treino</button></div></div>` : ''}</div>`).join('')}
   ${H.length > ui.hn ? '<button class="btn" data-a="more">Mostrar mais</button>' : ''}</section></div>`;
 }
+/* ---------- boneco de músculos da semana ----------
+   Cada músculo é pintado pelas séries da semana (segunda a domingo): séries do exercício em que ele é o principal contam
+   inteiras; nos exercícios em que só ajuda, contam pela metade. Faixas (séries/semana): 1-4, 5-9, 10-14, 15+ (10 a 20
+   por semana é a faixa usual para crescer). Laranja: músculo que está na sua rotina e não foi o principal de nenhum
+   treino nos últimos 7 dias (na semana atual, contando até hoje). Figuras e moldes feitos no ChatGPT. */
+const BODY_G = [null, 'Peito', 'Costas', 'Ombros', 'Bíceps', 'Tríceps', 'Quadríceps', 'Posterior', 'Glúteos', 'Panturrilha', 'Abdômen'];
+const BODY_LV = [5, 10, 15];
+function bodyWeek(w) {
+  const start = monday(Date.now()) - w * 7 * DAY, end = start + 7 * DAY, ref = w ? end : Date.now();
+  const dir = {}, help = {}, exs = {}, last = {};
+  for (const s of S.sessions) {
+    for (const x of s.ex) {
+      const E = exOf(x.e), n = x.sets.length; if (!n || !E.g) continue;
+      if (s.date < ref) last[E.g] = Math.max(last[E.g] || 0, s.date);
+      if (s.date < start || s.date >= end) continue;
+      dir[E.g] = (dir[E.g] || 0) + n; (exs[E.g] = exs[E.g] || new Set()).add(E.n);
+      for (const g of E.s || []) help[g] = (help[g] || 0) + n / 2;
+    }
+  }
+  const first = Math.min(...S.sessions.map(s => s.date));
+  const inPlan = new Set((S.plan?.days || []).flatMap(d => d.ex.map(x => exOf(x.e).g)));
+  const G = {};
+  for (const g of BODY_G.slice(1)) {
+    const sc = (dir[g] || 0) + (help[g] || 0);
+    const lv = !sc ? 0 : sc < BODY_LV[0] ? 1 : sc < BODY_LV[1] ? 2 : sc < BODY_LV[2] ? 3 : 4;
+    const gap = last[g] ? Math.floor((ref - last[g]) / DAY) : null;
+    const stale = inPlan.has(g) && first < ref - 7 * DAY && (gap == null || gap >= 7);
+    G[g] = {d:dir[g] || 0, h:Math.round((help[g] || 0) * 10) / 10, sc, lv, stale, gap, ex:[...(exs[g] || [])]};
+  }
+  return {start, end, G};
+}
+function bodyLabel(w, W) {
+  if (!w) return 'Esta semana';
+  if (w === 1) return 'Semana passada';
+  const f = t => new Date(t).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
+  return f(W.start) + ' a ' + f(W.end - DAY);
+}
+function bodyInfo(g, x) {
+  if (!g) return 'Toque num músculo, no boneco ou na lista, para ver as séries e os exercícios.';
+  const nm = g.toLowerCase();
+  let t = `<b>${esc(g)}:</b> ${x.d ? `${nf(x.d, 0)} ${x.d === 1 ? 'série' : 'séries'}` : 'nenhuma série direta'}`;
+  if (x.h) t += `, mais ${nf(x.h)} ajudando em outros exercícios`;
+  t += x.ex.length ? `. ${esc(x.ex.join(', '))}.` : '.';
+  if (x.stale) t += ` <span class="org">${x.gap == null ? `Ainda sem treino de ${esc(nm)}.` : `Último treino de ${esc(nm)} há ${x.gap} dias.`}</span>`;
+  return t;
+}
+function bodyCard() {
+  const w = ui.bw || 0, W = bodyWeek(w); ui.bodyW = W;
+  const sel = ui.bsel, rows = BODY_G.slice(1).map(g => [g, W.G[g]]).filter(([, x]) => x.sc || x.stale).sort((a, b) => b[1].sc - a[1].sc);
+  return `<section class="card bodyc"><div class="row sp"><h3>Músculos da semana</h3><div class="wnav"><button data-a="bw" data-d="1" aria-label="Semana anterior">‹</button><span>${esc(bodyLabel(w, W))}</span><button data-a="bw" data-d="-1" aria-label="Semana seguinte" ${w ? '' : 'disabled'}>›</button></div></div>
+  <div class="bfig"><canvas id="bodyF" width="360" height="623" data-side="frente" aria-label="Boneco de frente"></canvas><canvas id="bodyB" width="360" height="623" data-side="costas" aria-label="Boneco de costas"></canvas></div>
+  <div class="bleg"><span><i style="background:#D4D4D4"></i>nada</span><span><i style="background:rgba(20,179,166,.35)"></i>1-4</span><span><i style="background:rgba(20,179,166,.6)"></i>5-9</span><span><i style="background:rgba(20,179,166,.8)"></i>10-14</span><span><i style="background:#14B3A6"></i>15+ séries</span><span><i style="background:#FF7A2F"></i>7+ dias sem treino</span></div>
+  <p class="binfo" id="binfo">${bodyInfo(sel, sel && W.G[sel])}</p>
+  <div class="blist">${rows.map(([g, x]) => `<button data-a="bsel" data-g="${esc(g)}" aria-pressed="${sel === g}">${gIco(g)}<span>${esc(g)}${x.stale ? '<i class="sdot" title="7 dias ou mais sem treino"></i>' : ''}</span><b>${nf(x.d + x.h)}</b></button>`).join('') || '<p class="mut sm">Nenhum treino nesta semana.</p>'}</div></section>`;
+}
+const bodyImg = {};
+const loadImg = src => bodyImg[src] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function drawBody() {
+  const W = ui.bodyW; if (!W) return;
+  for (const cv of [$('#bodyF'), $('#bodyB')]) {
+    if (!cv) continue;
+    const sd = cv.dataset.side;
+    try {
+      const [b, m] = await Promise.all([loadImg(`img/corpo/${sd}.webp?v=${BV}`), loadImg(`img/corpo/${sd}-mapa.png?v=${BV}`)]);
+      if (!cv.isConnected) return;
+      const c = cv.getContext('2d', {willReadFrequently:true}), w = cv.width, h = cv.height;
+      c.drawImage(m, 0, 0, w, h); const L = c.getImageData(0, 0, w, h).data; cv._lab = L;
+      c.drawImage(b, 0, 0, w, h); const im = c.getImageData(0, 0, w, h), P = im.data;
+      const tint = BODY_G.map(g => { if (!g) return null; const x = W.G[g]; if (x.lv) return [20, 179, 166, [0, .38, .6, .78, .92][x.lv], g === ui.bsel]; if (x.stale) return [255, 122, 47, .8, g === ui.bsel]; return g === ui.bsel ? [14, 28, 58, .18, true] : null; });
+      for (let i = 0; i < P.length; i += 4) {
+        const id = Math.round(L[i] / 20), t = tint[id]; if (!t) continue;
+        const a = t[4] ? Math.min(1, t[3] + .12) : t[3], sh = Math.min(1.15, (P[i] + P[i + 1] + P[i + 2]) / 3 / 200);
+        for (let k = 0; k < 3; k++) P[i + k] = Math.min(255, P[i + k] * (1 - a) + t[k] * sh * a);
+      }
+      c.putImageData(im, 0, 0);
+    } catch (e) {}
+  }
+}
+function bodyTap(ev) {
+  const cv = ev.target.closest('canvas[data-side]'); if (!cv || !cv._lab) return;
+  const r = cv.getBoundingClientRect(), x = Math.floor((ev.clientX - r.left) / r.width * cv.width), y = Math.floor((ev.clientY - r.top) / r.height * cv.height);
+  const id = Math.round(cv._lab[(y * cv.width + x) * 4] / 20), g = BODY_G[id];
+  ui.bsel = g && g !== ui.bsel ? g : null; render();
+}
+document.addEventListener('click', e => { if (e.target.closest?.('.bfig canvas')) bodyTap(e); });
+
 let roC = null;
 function drawChart() {
   const svg = $('#chart'); if (!svg) return;
@@ -844,7 +930,7 @@ function render() {
   const V = quiz ? vQuiz : ({treino:() => S.cur ? vWorkout() : vHome(), rotina:vRotina, exercicios:vEx, progresso:vProg, ajustes:vSet}[ui.tab] || vHome);
   $('#view').innerHTML = V();
   $('#dock').hidden = quiz || ui.tab !== 'treino' || !!S.cur || !todayInfo() || !todayInfo().d.ex.length;
-  if (!quiz && ui.tab === 'progresso') drawChart();
+  if (!quiz && ui.tab === 'progresso') { drawChart(); drawBody(); }
   animate($('#view'));
 }
 function go(tab) { ui.tab = tab; ui.exp = null; render(); $('#view').scrollTop = 0; }
@@ -1041,6 +1127,8 @@ const A = {
   aqShow: () => { S.cur.aq = 0; save(); render(); },
   swapCtx: () => { const c = ui.infoCtx; if (c) swapSheet(c.w, +c.k, +c.m); },
   swapAny: () => { const s = ui.sw; picker(id => { ui.sw = s; A.swapTo({id}); }); },
+  bw: d => { ui.bw = Math.max(0, (ui.bw || 0) + +d.d); ui.bsel = null; render(); },
+  bsel: d => { ui.bsel = ui.bsel === d.g ? null : d.g; render(); },
   seeHist: d => { ui.open = d.id; go('progresso'); },
   swap: d => swapSheet(d.w, +d.k, +d.m),
   swapTo: d => { const s = ui.sw; if (!s) return; let x;
