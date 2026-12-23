@@ -22,7 +22,8 @@ BRT = dt.timezone(dt.timedelta(hours=-3))
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')
 GH = f'https://api.github.com/repos/{REPO}'
 # ordem sugerida de postagem e nome curto de cada peça (pelo título em negrito da mensagem original)
-PECAS = [('notícia × preço', 'grafico', 'Post do feed: gráfico do dia'), ('fechamento', 'fechamento', 'Story do fechamento'),
+PECAS = [('notícia × preço', 'grafico', 'Post do feed: gráfico do dia'), ('gráfico do dia', 'grafico-dia', 'Story do gráfico do dia'),
+         ('fechamento', 'fechamento', 'Story do fechamento'),
          ('placar', 'placar', 'Story do placar da semana'), ('antes do dado', 'antes', 'Story Antes do dado'),
          ('termo', 'termo', 'Story do Termo do dia'), ('story de hoje', 'leitura', 'Story da Leitura do Dia')]
 
@@ -56,6 +57,13 @@ def limpar(html):
     return re.sub(r'<[^>]+>', '', html or '').replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&').strip()
 
 
+def chave_ascii(texto):
+    """Nome de arquivo seguro para a URL da API do GitHub (sem acento): 'Story do gráfico' -> 'story-do-grafico'."""
+    import unicodedata
+    t = unicodedata.normalize('NFKD', texto or '').encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', t.lower())[:20].strip('-')
+
+
 def registrar(caminho, legenda):
     """Chamado pelo story_leitura.enviar(). Nunca derruba o envio original."""
     if not os.environ.get('GITHUB_TOKEN') or 'prévia' in (legenda or '').lower():
@@ -64,7 +72,7 @@ def registrar(caminho, legenda):
         from PIL import Image
         hoje = dt.datetime.now(BRT).date().isoformat()
         tit = limpar((re.search(r'<b>(.*?)</b>', legenda or '') or [None, ''])[1]).lower()
-        chave, nome = next(((k, n) for p, k, n in PECAS if p in tit), (re.sub(r'\W+', '-', tit)[:20] or 'peca', limpar(tit)))
+        chave, nome = next(((k, n) for p, k, n in PECAS if p in tit), (chave_ascii(tit) or 'peca', limpar(tit)))
         link = limpar((re.search(r'<code>(.*?)</code>', legenda or '') or [None, ''])[1])
         im = Image.open(caminho).convert('RGB')
         formato = 'story' if im.height / im.width > 1.6 else 'feed'

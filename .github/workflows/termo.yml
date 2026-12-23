@@ -22,6 +22,8 @@ jobs:
           pip install -q pillow==12.0.0 || pip install -q pillow
           python3 scripts/termo_dia.py "$RUNNER_TEMP/termo-do-dia.png"
       - name: Reels educativo (Dicionário do trader) para o Kit do dia
+        # Desligado em 23/12/2026 a pedido do Antenor: no Telegram só Stories (Reels só dos episódios do Lex e Tio Beto).
+        if: ${{ false }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

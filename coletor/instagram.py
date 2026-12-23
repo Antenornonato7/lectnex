@@ -478,7 +478,7 @@ def vigia_kit():
     """09h05: confere se as prévias da manhã do Kit do dia chegaram (pedidos de hoje na fila).
     Se não, roda o Kit da manhã uma vez e avisa o dono no Telegram; sem kit gerado, só avisa."""
     dia = dt.datetime.now(BRT).date().isoformat(); d8 = dia.replace('-', '')
-    manha = ['leitura', 'termo', 'reel-aula']
+    manha = ['antes', 'leitura', 'termo']
     f, _ = fila_ler()
     if any(x['id'].startswith(f'{d8}-kit-') for x in f['pedidos']):
         print('Kit da manhã já saiu.'); return
@@ -498,6 +498,7 @@ def vigia_kit():
 
 
 STORIES_KIT = {'leitura': 'Story da Leitura do Dia', 'termo': 'Story do Termo do dia', 'fechamento': 'Story do fechamento',
+               'grafico-dia': 'Story do gráfico do dia',
                'placar': 'Story do placar da semana', 'antes': 'Story Antes do dado'}
 
 
@@ -510,7 +511,8 @@ def kit_instagram(dia=None, so=None):
     if not kit:
         note('warning', f'Sem kit em kit/{dia}/'); return
     agora, d8 = dt.datetime.now(BRT), dia.replace('-', '')
-    so = so or ['grafico', 'reel', 'reel-quiz', 'reel-ferramenta', 'reel-semana', 'fechamento']
+    # 23/12/2026 (pedido do Antenor): no Instagram, Reels só dos episódios do Lex e Tio Beto; o resto vai para os Stories.
+    so = so or ['fechamento', 'grafico-dia', 'placar']
     pecas = {pc['chave']: pc for pc in kit.get('pecas', [])}
     novos = []
     for chave in so:

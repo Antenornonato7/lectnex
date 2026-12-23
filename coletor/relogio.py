@@ -110,7 +110,7 @@ TAREFAS = [
     ('posts-semana.yml', 'Agenda da semana', {'tipo': 'agenda'}, ('horarios', ['07:47'], 180), lambda: AGORA.weekday() == 0),
     ('discord-plantao.yml', None, {'automatico': 'true'}, ('horarios', ['09:07', '13:07', '17:07', '21:07'], 120), lambda: True),
     ('instagram.yml', 'Instagram kit', {'acao': 'kit', 'pecas': ''}, ('horarios', ['19:40'], 150), lambda: UTIL),
-    ('instagram.yml', 'Instagram kit', {'acao': 'kit', 'pecas': 'leitura termo reel-aula'}, ('horarios', ['08:25'], 150), lambda: True),
+    ('instagram.yml', 'Instagram kit', {'acao': 'kit', 'pecas': 'antes leitura termo'}, ('horarios', ['08:25'], 150), lambda: True),
     ('instagram.yml', 'Instagram vigia-kit', {'acao': 'vigia-kit', 'pecas': ''}, ('horarios', ['09:05'], 90), lambda: True),
     ('simulador-historico.yml', 'Simulador historico', {}, ('horarios', ['10:15'], 240), lambda: AGORA.weekday() == 5),
     ('discord-simulador.yml', 'Discord simulador semana', {'acao': 'semana'}, ('horarios', ['09:35'], 180), lambda: AGORA.weekday() == 0),
