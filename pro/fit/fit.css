@@ -202,9 +202,10 @@ input[type=file]{padding:10px;min-height:44px}
 
 /* animação em duas poses (alternando) */
 .duo{position:relative;display:block;overflow:hidden}
-.duo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.duo .f2{position:absolute;inset:0;opacity:0;animation:lxduo 2.6s ease-in-out infinite}
-@keyframes lxduo{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.duo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;background:#FBF7F1}
+/* troca seca entre as poses (sem misturar as duas na tela) */
+.duo .f2{position:absolute;inset:0;opacity:0;animation:lxduo 2.4s steps(1,end) infinite}
+@keyframes lxduo{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.duo .f2{animation:none}}
 .th:has(.duo){background:#FBF7F1;overflow:hidden}
 .th .duo.ph{width:100%;height:100%}
