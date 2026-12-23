@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T11:38-03:00",
+  "atualizado_em": "2026-12-23T12:08-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -71,11 +71,35 @@
     ],
     [
      "11:20",
-     165685.0
+     165574.0
     ],
     [
-     "11:23",
-     165639.0
+     "11:25",
+     165509.0
+    ],
+    [
+     "11:30",
+     165448.0
+    ],
+    [
+     "11:35",
+     165624.0
+    ],
+    [
+     "11:40",
+     165791.0
+    ],
+    [
+     "11:45",
+     165960.0
+    ],
+    [
+     "11:50",
+     165909.0
+    ],
+    [
+     "11:53",
+     165836.0
     ]
    ]
   },
@@ -208,11 +232,35 @@
     ],
     [
      "11:35",
-     5.6535
+     5.6546
     ],
     [
-     "11:38",
-     5.6564
+     "11:40",
+     5.6541
+    ],
+    [
+     "11:45",
+     5.6505
+    ],
+    [
+     "11:50",
+     5.6579
+    ],
+    [
+     "11:55",
+     5.6577
+    ],
+    [
+     "12:00",
+     5.6561
+    ],
+    [
+     "12:05",
+     5.6544
+    ],
+    [
+     "12:08",
+     5.6559
     ]
    ]
   },
@@ -538,7 +586,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.14,
     "dolar30": -0.11
    },
    {
@@ -554,7 +602,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
+    "ibov30": -0.18,
     "dolar30": -0.18
    },
    {
@@ -570,7 +618,7 @@
      "AZUL4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    },
    {
     "hora": "11:34",
@@ -583,7 +631,39 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.01
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3Y?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": null,
+    "dolar30": 0.01
    }
   ]
  },
@@ -1108,14 +1188,37 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
+   "publicado": "2026-12-23T11:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3Y?oc=5",
+   "publicado": "2026-12-23T11:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iV090a3lRdktSYTUtWGI4V2xzV0ZaN0Zrcll3UzlTN29PVDNWMXJWMloyZlA5U25Pa1dQYXM2NWpqZXRCeWZCOWJhcUUyX0E1cXhjcHRQZmNjMFIzWHd6X2dVQjZUd0tiZkJWMDc2RWQ5Zw?oc=5",
-   "titulo": "Tempo real: Ibovespa cai 1% com discussão tributária e pressão negativa de NY; dólar perde fôlego e recua",
-   "em": "2026-12-22T14:50:47+00:00"
-  },
   {
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5jcWhVdWtvMFkxaHZtQjRxWFJseGtZandUZVZCQ1d0TnRSRnhiSVdpZWNTbzh6UUtMMWM4akZDT21DSGZnbmpEZnhrRGVPNGNNQ1lUWEZJNDJDdnhyVHgzbmVKdlNqby1lRjZZ?oc=5",
    "titulo": "Ibovespa recua com tombo das ações de tecnologia e incerteza fiscal",
@@ -1147,12 +1250,13 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T11:38-03:00",
+ "atualizado_em": "2026-12-23T12:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1161,6 +1265,34 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa hoje cai após IPCA-15 e PCE; Petrobras pesa e bancos seguram perdas",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaEt5NWRkQngzc19ENFhlWGp1UmtfT3FiU2hCNkxXUUpWa2NJRnVGWkV1LUdETU15YnJGOEdXSUZPZ3djeWY0RXVGLXhGX19ITWhCSzh0dDlZR29ocEpVZHRPLXZ6SUQ2czJWLUJuYXlxdGFzVVZvalgxeHFOUEF4UFJiOTFPV1BPVXEyaHdhd2drQy1XUHFQdWRta21hMDFLMTJ2M3IxbGI1OGJaUFZZa0NHeF9iajR0QzZKdUVadUxWNXgwYjF3aEM0SC1mTXlfY2M0cG8tS3Iwd9IB3wFBVV95cUxNV05zQVJSd0k4RXAwWFNIM0k1MG9aUktoOU10VnZMZThuTnh6S0c0Rzh5dlZ6RWE3Qmptc2RmQy16WlpPTEFqQ1JIaWhzc014YzRiaTZlakk5OEhiUERXWHd3ZnYwd0xMT2xnbThfSThmZmF3MDZUbWo1YzdSN1AwQXAwb2lMNHE5QmNPUGdoamNBeWxhdVFkRWFld2M1OGVIS1JKbk9YM3NmM2MtT083bkpXWnk0eTlZR3BPdUxzeWhrdnhleUZmenU3QUZVSWJjMkhXUFBNU3ZtTnF3SEU4?oc=5",
+   "publicado": "2026-12-23T11:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3Y?oc=5",
+   "publicado": "2026-12-23T11:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
   {
    "titulo": "Inflação nos EUA desacelera em novembro, mas sobe a 3,8% em 12 meses",
    "fonte": "Folha",
@@ -1222,6 +1354,19 @@
    ]
   },
   {
+   "titulo": "Ibovespa recua com com inflação nos EUA e no Brasil no radar; dólar oscila",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
+   "publicado": "2026-12-23T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
@@ -1229,18 +1374,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje: inflação acelera no Brasil e futuro dos juros entra no radar da Bolsa",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaEt5NWRkQngzc19ENFhlWGp1UmtfT3FiU2hCNkxXUUpWa2NJRnVGWkV1LUdETU15YnJGOEdXSUZPZ3djeWY0RXVGLXhGX19ITWhCSzh0dDlZR29ocEpVZHRPLXZ6SUQ2czJWLUJuYXlxdGFzVVZvalgxeHFOUEF4UFJiOTFPV1BPVXEyaHdhd2drQy1XUHFQdWRta21hMDFLMTJ2M3IxbGI1OGJaUFZZa0NHeF9iajR0QzZKdUVadUxWNXgwYjF3aEM0SC1mTXlfY2M0cG8tS3Iwd9IB3wFBVV95cUxNV05zQVJSd0k4RXAwWFNIM0k1MG9aUktoOU10VnZMZThuTnh6S0c0Rzh5dlZ6RWE3Qmptc2RmQy16WlpPTEFqQ1JIaWhzc014YzRiaTZlakk5OEhiUERXWHd3ZnYwd0xMT2xnbThfSThmZmF3MDZUbWo1YzdSN1AwQXAwb2lMNHE5QmNPUGdoamNBeWxhdVFkRWFld2M1OGVIS1JKbk9YM3NmM2MtT083bkpXWnk0eTlZR3BPdUxzeWhrdnhleUZmenU3QUZVSWJjMkhXUFBNU3ZtTnF3SEU4?oc=5",
-   "publicado": "2026-12-23T10:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
@@ -1324,30 +1457,6 @@
    "publicado": "2026-12-23T09:43-03:00",
    "impacto": "alto",
    "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA-15 acelera em dezembro e fecha 2026 com alta de 5,08%, a maior desde 2022",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ipca-15-acelera-em-dezembro-e-fecha-2026-com-alta-de-508-a-maior-desde-2022.shtml",
-   "publicado": "2026-12-23T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa cai com dados de inflação e equipe econômica no radar; dólar sobe",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lQWljSFZOZ3lvVFpTTWUwSW9hS0FVOTJkbzg5R2pVNDBncUZxRC1XWUFhNzdxc2ZJeEVHZ2NDQ0c0eU1iNnVwRDQzNmY4aTR3SVZyVHBVbGFZbG9LVFF4YnhsOWJTTWdVQVZoQ0NXaHNxZw?oc=5",
-   "publicado": "2026-12-23T08:57-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO",
     "DI"
    ],
