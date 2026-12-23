@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T14:36-03:00",
+  "atualizado_em": "2026-12-23T14:38-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -215,11 +215,11 @@
     ],
     [
      "14:20",
-     166988.0
+     166986.0
     ],
     [
-     "14:21",
-     166977.0
+     "14:23",
+     167039.0
     ]
    ]
   },
@@ -496,11 +496,11 @@
     ],
     [
      "14:35",
-     5.6471
+     5.6477
     ],
     [
-     "14:36",
-     5.646
+     "14:38",
+     5.6476
     ]
    ]
   },
@@ -972,6 +972,35 @@
     ],
     "tickers": [
      "CSMG3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:31",
+    "titulo": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWnBOMlA0bFdMS19HTWJXR0poOGtHelUxVG9RVXJqTUgwNVk3S1AtbzA2R3JtYkNZcHRqalRoUmdwWHh1Q2dsSzlObXhMUm1uYmo4MnZPdHJXaWhHUWdDWVRxRE1UemtSTmNoTW1OZjdNZlFTVzBrX0pVTEREeTRoVnRwamlvcjkteGRFY0Y2bFlSMkRzcFhpVlBTMTdVVXpJQnNnM2p2N0dBdUpyb2x6TXc4M3Q3cGZad1daOTB2ZHBJR0lyNnpn0gHWAUFVX3lxTE9ZRHMyZFhTeUROMVFmdGpuMWFJZ0dFZEdGVnB5a2Zqbzk4dTE2Mkw5MHduQ09ZOW1KUm5KbTVUTWJZTk51bXktLUF2WGFLeUtLWnk1czRQUXhVZGRHTkV4YlBOYWdCLVI3bFdUeTdqamZmeFBhQXdUTEhXRVBGa05JQS00M3Zkd29fRndJTXlnVEthWTdJSEpRcmJ0b0hMY18ySUJUZmlRaldsLXpLOWwwcjVobnFRbVdRMlVqZFgycXl2cEh2TWk4MnRZNng1Rkt6UmJIV1E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "14:32",
+    "titulo": "Eneva fecha acordo com PDVSA para explorar petróleo na Venezuela",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/eneva-fecha-acordo-com-pdvsa-para-explorar-petroleo-na-venezuela.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [
+     "ENEV3"
     ],
     "ibov30": null,
     "dolar30": null
@@ -1588,6 +1617,31 @@
    "tickers": [
     "CSMG3"
    ]
+  },
+  {
+   "titulo": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWnBOMlA0bFdMS19HTWJXR0poOGtHelUxVG9RVXJqTUgwNVk3S1AtbzA2R3JtYkNZcHRqalRoUmdwWHh1Q2dsSzlObXhMUm1uYmo4MnZPdHJXaWhHUWdDWVRxRE1UemtSTmNoTW1OZjdNZlFTVzBrX0pVTEREeTRoVnRwamlvcjkteGRFY0Y2bFlSMkRzcFhpVlBTMTdVVXpJQnNnM2p2N0dBdUpyb2x6TXc4M3Q3cGZad1daOTB2ZHBJR0lyNnpn0gHWAUFVX3lxTE9ZRHMyZFhTeUROMVFmdGpuMWFJZ0dFZEdGVnB5a2Zqbzk4dTE2Mkw5MHduQ09ZOW1KUm5KbTVUTWJZTk51bXktLUF2WGFLeUtLWnk1czRQUXhVZGRHTkV4YlBOYWdCLVI3bFdUeTdqamZmeFBhQXdUTEhXRVBGa05JQS00M3Zkd29fRndJTXlnVEthWTdJSEpRcmJ0b0hMY18ySUJUZmlRaldsLXpLOWwwcjVobnFRbVdRMlVqZFgycXl2cEh2TWk4MnRZNng1Rkt6UmJIV1E?oc=5",
+   "publicado": "2026-12-23T14:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Eneva fecha acordo com PDVSA para explorar petróleo na Venezuela",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/eneva-fecha-acordo-com-pdvsa-para-explorar-petroleo-na-venezuela.shtml",
+   "publicado": "2026-12-23T14:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "ENEV3"
+   ]
   }
  ],
  "enviadas": [
@@ -1617,7 +1671,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T14:36-03:00",
+ "atualizado_em": "2026-12-23T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1628,9 +1682,35 @@
   "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Eneva fecha acordo com PDVSA para explorar petróleo na Venezuela",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/eneva-fecha-acordo-com-pdvsa-para-explorar-petroleo-na-venezuela.shtml",
+   "publicado": "2026-12-23T14:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "ENEV3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWnBOMlA0bFdMS19HTWJXR0poOGtHelUxVG9RVXJqTUgwNVk3S1AtbzA2R3JtYkNZcHRqalRoUmdwWHh1Q2dsSzlObXhMUm1uYmo4MnZPdHJXaWhHUWdDWVRxRE1UemtSTmNoTW1OZjdNZlFTVzBrX0pVTEREeTRoVnRwamlvcjkteGRFY0Y2bFlSMkRzcFhpVlBTMTdVVXpJQnNnM2p2N0dBdUpyb2x6TXc4M3Q3cGZad1daOTB2ZHBJR0lyNnpn0gHWAUFVX3lxTE9ZRHMyZFhTeUROMVFmdGpuMWFJZ0dFZEdGVnB5a2Zqbzk4dTE2Mkw5MHduQ09ZOW1KUm5KbTVUTWJZTk51bXktLUF2WGFLeUtLWnk1czRQUXhVZGRHTkV4YlBOYWdCLVI3bFdUeTdqamZmeFBhQXdUTEhXRVBGa05JQS00M3Zkd29fRndJTXlnVEthWTdJSEpRcmJ0b0hMY18ySUJUZmlRaldsLXpLOWwwcjVobnFRbVdRMlVqZFgycXl2cEh2TWk4MnRZNng1Rkt6UmJIV1E?oc=5",
+   "publicado": "2026-12-23T14:31-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Copasa (CSMG3) cai quase 4% mesmo após reajuste de tarifas acima do esperado; por que ação recua?",
    "fonte": "Money Times",
