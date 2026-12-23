@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T10:46-03:00",
+  "atualizado_em": "2026-12-23T10:48-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -31,11 +31,11 @@
     ],
     [
      "10:30",
-     165583.0
+     165661.0
     ],
     [
-     "10:31",
-     165660.0
+     "10:33",
+     165642.0
     ]
    ]
   },
@@ -128,11 +128,11 @@
     ],
     [
      "10:45",
-     5.6609
+     5.6616
     ],
     [
-     "10:46",
-     5.6605
+     "10:48",
+     5.66
     ]
    ]
   },
@@ -322,6 +322,19 @@
     "dolar30": 0.17
    },
    {
+    "hora": "10:15",
+    "titulo": "IPCA-15 sobe 0,67% em dezembro e fecha 2026 acima do teto da meta",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/ipca-15-sobe-067-em-dezembro-e-fecha-2026-acima-do-teto-da-meta/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.06
+   },
+   {
     "hora": "10:18",
     "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
     "fonte": "Money Times",
@@ -333,7 +346,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.07
+    "dolar30": 0.08
    },
    {
     "hora": "10:22",
@@ -347,7 +360,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    },
    {
     "hora": "10:29",
@@ -773,6 +786,17 @@
    ]
   },
   {
+   "titulo": "IPCA-15 sobe 0,67% em dezembro e fecha 2026 acima do teto da meta",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ipca-15-sobe-067-em-dezembro-e-fecha-2026-acima-do-teto-da-meta/",
+   "publicado": "2026-12-23T10:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai com prévia de inflação e à espera de definição de equipe econômica; 5 coisas para saber antes de investir hoje (23)",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMbTFDYkg1akhXSjdtdzhQYlR0VkNPS1ZvTGMyR2lhZUJlWUwwYUV3dTBsTXBjOVFLc3FkbTl0aFFpelFwb3dyTVJyTk9JYldtZXJKemg1MDFUZFJKc0hCNUpJUHZfU1BQQ0paU25iMA?oc=5",
@@ -883,7 +907,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T10:46-03:00",
+ "atualizado_em": "2026-12-23T10:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -982,6 +1006,17 @@
    "tickers": []
   },
   {
+   "titulo": "IPCA-15 sobe 0,67% em dezembro e fecha 2026 acima do teto da meta",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/ipca-15-sobe-067-em-dezembro-e-fecha-2026-acima-do-teto-da-meta/",
+   "publicado": "2026-12-23T10:15-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Petrobras assina contrato com a Yinson para construção da P-88",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ09vTW9ieDdodHF6U3YyQmxvUUJzaVktX1dlYTg0ZllieWRVLURYR0hyTzJ3WkxqQVFhMGxmS29URHVFd2dpT0RsQklSdlFSRmYya2h6RncwdkltaW9nYjJpRHJYYU9xTUctYUc4LV9CRW1QS0d0Z1lUMDI0SjI2TDV2S2d4QnAwNzVjRVVJWHozSEs2LWNEODV2Sl9oMkJBbXFV0gGoAUFVX3lxTE83bG80X2JmeUIwU2NrV2xvLXBPVXVjWkRINjlVZ3JIaFJPYVhzTlhtWWxJYk1QU2hRRUh4eEg2UUlqc0p2MjlERXUwajdvV2l1b2tnQXh4d0gwODQyQkhxcnBNZm12Z0xXcnlwaU1NajZKek5YUmQ3QWxXTEstNEhVZkZTOENVdzRCNjZKci1JSFBoaEp0ZFFERGpidC03YmRQaV9kVXA1WQ?oc=5",
@@ -1050,17 +1085,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA-15 acelera em dezembro e fecha 2026 com alta de 5,08%, a maior desde 2022",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ipca-15-acelera-em-dezembro-e-fecha-2026-com-alta-de-508-a-maior-desde-2022.shtml",
-   "publicado": "2026-12-23T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
