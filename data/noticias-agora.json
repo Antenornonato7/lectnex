@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T17:08-03:00",
+  "atualizado_em": "2026-12-23T17:38-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     166536.0
+     166469.0
+    ],
+    [
+     "16:55",
+     166430.0
+    ],
+    [
+     "17:00",
+     166688.0
     ]
    ]
   },
@@ -732,11 +740,35 @@
     ],
     [
      "17:05",
-     5.6468
+     5.6471
     ],
     [
-     "17:08",
-     5.6468
+     "17:10",
+     5.646
+    ],
+    [
+     "17:15",
+     5.6463
+    ],
+    [
+     "17:20",
+     5.6448
+    ],
+    [
+     "17:25",
+     5.646
+    ],
+    [
+     "17:30",
+     5.6463
+    ],
+    [
+     "17:35",
+     5.6459
+    ],
+    [
+     "17:38",
+     5.648
     ]
    ]
   },
@@ -1298,6 +1330,21 @@
     "dolar30": 0.03
    },
    {
+    "hora": "16:11",
+    "titulo": "Petrobras assina contrato com a Yinson para construção de plataforma P-88",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBsbWNaZVRKOEFyZUtJUjZDN0h3a0dtNzY4NFcwUmRGb3FOQ1VPSGVWYXNLdmh3cGRJbVR5aklWYm5FWENzT3A4aDlZLUxfTmticC1kdkhaejJPMlB4ZVY0aVlydEhOcjk3a3FWcmt4Z0FHeVU?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "PETR4"
+    ],
+    "ibov30": -0.02,
+    "dolar30": 0.03
+   },
+   {
     "hora": "16:26",
     "titulo": "Ouro fecha em leve alta em sessão de realização de lucros com PCE e dólar no radar",
     "fonte": "InfoMoney",
@@ -1309,7 +1356,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.04,
     "dolar30": -0.04
    },
    {
@@ -1320,6 +1367,33 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:10",
+    "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.0
+   },
+   {
+    "hora": "17:27",
+    "titulo": "Incerteza fiscal e inflação acima da meta tornam persistentes choques que deveriam passar",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/solange-srour/2026/12/incerteza-fiscal-e-inflacao-acima-da-meta-tornam-persistentes-choques-que-deveriam-passar.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -2012,6 +2086,19 @@
    ]
   },
   {
+   "titulo": "Petrobras assina contrato com a Yinson para construção de plataforma P-88",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBsbWNaZVRKOEFyZUtJUjZDN0h3a0dtNzY4NFcwUmRGb3FOQ1VPSGVWYXNLdmh3cGRJbVR5aklWYm5FWENzT3A4aDlZLUxfTmticC1kdkhaejJPMlB4ZVY0aVlydEhOcjk3a3FWcmt4Z0FHeVU?oc=5",
+   "publicado": "2026-12-23T16:11-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ouro fecha em leve alta em sessão de realização de lucros com PCE e dólar no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUUtkbVVIZ3I0UGRPQXNpNHVJYmh2MGM4U1Z1LW5CblhaRk9hdG91dkMxSGg1QXhGZ3dGZWJ4TmpZRE5IbE1lMncway1neDlBc05IakdaR1ZRVWtjVTlwNTE1R0VUb3V5V0lOaUtaVksxUmt1TEM0TVB3VV8ydkRSVUI4NUU0MkJ3aWo4OU5YSVJ0T3dxZEVDYTBYZ2lDVWs3TUJpcVNPZXdWbzktbTJ5azVBSzR3SjhIWlkyWjJ30gHDAUFVX3lxTE9RSFZpOVVhbHVGSnNLYjhHZy1MdUIycklaam9TU1R0bHhJSEQwSWhtcU96N3FJNXdEM0dURjRkVjhFLW1aNGt4TmZ1RnUtemdEZlNuaW5XSzJ5a0lDb0paMDZpTEc5MERGY3Nrd2plSnRaOV94SUk1YWhDd1Q3Tl9ldVFoX2xCby1ISlloVVNoaHBYT0NOLVluOFRMWEppTFlKUmlpZmF3UWVGbmZIOFdaLUxvc2FxZm5xR3NZVHg2MXNKTQ?oc=5",
@@ -2032,6 +2119,29 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+   "publicado": "2026-12-23T17:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Incerteza fiscal e inflação acima da meta tornam persistentes choques que deveriam passar",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/solange-srour/2026/12/incerteza-fiscal-e-inflacao-acima-da-meta-tornam-persistentes-choques-que-deveriam-passar.shtml",
+   "publicado": "2026-12-23T17:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
    ],
    "tickers": []
   }
@@ -2063,7 +2173,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T17:08-03:00",
+ "atualizado_em": "2026-12-23T17:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2081,8 +2191,31 @@
    "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
-   "publicado": "2026-12-23T17:04-03:00",
+   "publicado": "2026-12-23T17:36-03:00",
    "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Incerteza fiscal e inflação acima da meta tornam persistentes choques que deveriam passar",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/solange-srour/2026/12/incerteza-fiscal-e-inflacao-acima-da-meta-tornam-persistentes-choques-que-deveriam-passar.shtml",
+   "publicado": "2026-12-23T17:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+   "publicado": "2026-12-23T17:10-03:00",
+   "impacto": "alto",
    "ativos": [
     "WIN",
     "WDO"
@@ -2206,33 +2339,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Eneva fecha acordo com PDVSA para explorar petróleo na Venezuela",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/eneva-fecha-acordo-com-pdvsa-para-explorar-petroleo-na-venezuela.shtml",
-   "publicado": "2026-12-23T14:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "ENEV3"
-   ]
-  },
-  {
-   "titulo": "Copasa (CSMG3) cai quase 4% mesmo após reajuste de tarifas acima do esperado; por que ação recua?",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQTF2YlhqNzNnNzNhYV9HMUVBUVVrdTBkNUF2T2tNSDA3dXkzSVhNM0hGUzlYUEVfSHVhUE9hQU14bHc3ajRGR2NzM19aOG9XdG02b0tZbFBMRWZMbWtXcEhvUmJreHJrRGhWcW5hU3RnYmpwT2tYWnhDek9kYVVSNVRxamRISV9wSGhjMjhvV0VQWDk0b0xVTV9LenZmNjZ6dl9ROXFKOWJuYVFmM2hSeEU0THk2REluR1JoX3dodXJaQktqRGNR?oc=5",
-   "publicado": "2026-12-23T14:26-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": [
-    "CSMG3"
-   ]
   }
  ]
 }
