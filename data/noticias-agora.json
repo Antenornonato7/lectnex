@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T13:38-03:00",
+  "atualizado_em": "2026-12-23T14:09-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     166461.0
+     166496.0
     ],
     [
-     "13:23",
-     166496.0
+     "13:25",
+     166625.0
+    ],
+    [
+     "13:30",
+     166607.0
+    ],
+    [
+     "13:35",
+     166689.0
+    ],
+    [
+     "13:40",
+     166753.0
+    ],
+    [
+     "13:45",
+     166718.0
+    ],
+    [
+     "13:50",
+     166740.0
+    ],
+    [
+     "13:54",
+     166729.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6471
+     5.6472
     ],
     [
-     "13:38",
-     5.6466
+     "13:40",
+     5.6479
+    ],
+    [
+     "13:45",
+     5.6517
+    ],
+    [
+     "13:50",
+     5.6505
+    ],
+    [
+     "13:55",
+     5.6537
+    ],
+    [
+     "14:00",
+     5.6464
+    ],
+    [
+     "14:05",
+     5.6486
+    ],
+    [
+     "14:09",
+     5.6491
     ]
    ]
   },
@@ -835,7 +883,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.12,
+    "ibov30": 0.14,
     "dolar30": -0.1
    },
    {
@@ -849,8 +897,8 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": -0.03
+    "ibov30": 0.16,
+    "dolar30": -0.01
    },
    {
     "hora": "13:15",
@@ -862,8 +910,8 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.16,
+    "dolar30": -0.02
    }
   ]
  },
@@ -1493,7 +1541,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T13:38-03:00",
+ "atualizado_em": "2026-12-23T14:09-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1501,10 +1549,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Bolsa vira para alta nesta quarta; Ibovespa renova máxima aos 166,5 mil pontos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T14:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "UBS vê cenário difícil para Bolsa brasileira em 2027 e prefere ativos globais",
    "fonte": "InfoMoney",
@@ -1586,20 +1646,6 @@
    ],
    "tickers": [
     "AXIA3"
-   ]
-  },
-  {
-   "titulo": "Ibovespa hoje cai após IPCA-15 e PCE; Petrobras pesa e bancos seguram perdas",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaEt5NWRkQngzc19ENFhlWGp1UmtfT3FiU2hCNkxXUUpWa2NJRnVGWkV1LUdETU15YnJGOEdXSUZPZ3djeWY0RXVGLXhGX19ITWhCSzh0dDlZR29ocEpVZHRPLXZ6SUQ2czJWLUJuYXlxdGFzVVZvalgxeHFOUEF4UFJiOTFPV1BPVXEyaHdhd2drQy1XUHFQdWRta21hMDFLMTJ2M3IxbGI1OGJaUFZZa0NHeF9iajR0QzZKdUVadUxWNXgwYjF3aEM0SC1mTXlfY2M0cG8tS3Iwd9IB3wFBVV95cUxNV05zQVJSd0k4RXAwWFNIM0k1MG9aUktoOU10VnZMZThuTnh6S0c0Rzh5dlZ6RWE3Qmptc2RmQy16WlpPTEFqQ1JIaWhzc014YzRiaTZlakk5OEhiUERXWHd3ZnYwd0xMT2xnbThfSThmZmF3MDZUbWo1YzdSN1AwQXAwb2lMNHE5QmNPUGdoamNBeWxhdVFkRWFld2M1OGVIS1JKbk9YM3NmM2MtT083bkpXWnk0eTlZR3BPdUxzeWhrdnhleUZmenU3QUZVSWJjMkhXUFBNU3ZtTnF3SEU4?oc=5",
-   "publicado": "2026-12-23T11:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "DI"
-   ],
-   "tickers": [
-    "PETR4"
    ]
   },
   {
