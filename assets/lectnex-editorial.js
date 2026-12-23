@@ -312,12 +312,21 @@
         const T = { aberto: ['Aberta', `futuros até ${e.fechaFut}`], pre: e.cedo ? ['Fechada', `abre hoje às ${e.abreFut}`] : ['Pré-abertura', `abre às ${e.abreFut}`], pos: ['Encerrada', `reabre ${dm(e.reabre)}, ${e.abreFut}`], sem: ['Fechada hoje', `${e.motivo ? e.motivo + ' · ' : ''}reabre ${dm(e.reabre)}, ${e.abreFut}`] }[e.fase] || ['—', ''];
         return `<p id="ed-b3" class="lx-ed-b3 lx-ed-b3-${e.cedo ? 'cedo' : e.fase}"><span class="lx-ed-b3-pt" aria-hidden="true"></span>B3 <strong>${T[0]}</strong> · ${esc(T[1])}</p>`;
     }
+    // celular: a linha da B3 sobe para o topo (#ed-estado), acima do Plantão e da manchete; no computador fica no alto do "Próximo evento"
+    const CEL = matchMedia('(max-width: 767px)');
+    function estadoNoTopo() {
+        const el = $('ed-estado'); if (!el) return false;
+        if (!CEL.matches) { el.hidden = true; el.innerHTML = ''; return false; }
+        const ab = $('ed-abertura'), temAb = ab && !ab.hidden;
+        el.innerHTML = b3().replace('</p>', temAb ? ' <a href="#ed-abertura" class="lx-ed-b3-ab">Abertura em 1 minuto ↓</a></p>' : '</p>');
+        el.hidden = false; return true;
+    }
     function proximo() {
         const evs = ((ST.cal && ST.cal.eventos) || []).map(e => ({ e, t: quando(e) })).filter(x => x.t && x.t > Date.now() && (x.e.importancia || 1) >= 2 && !((x.e.importancia || 1) >= 3 && x.t - Date.now() <= 90 * 6e4)).sort((a, b) => a.t - b.t);  // o que já está no Plantão não se repete aqui
-        const x = evs[0], el = $('ed-prox');
-        if (!x) { el.innerHTML = b3() + '<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2><p class="lx-ed-meta">Nenhum dado relevante na agenda dos próximos dias.</p>'; return; }
+        const x = evs[0], el = $('ed-prox'), topo = estadoNoTopo() ? '' : b3();
+        if (!x) { el.innerHTML = topo + '<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2><p class="lx-ed-meta">Nenhum dado relevante na agenda dos próximos dias.</p>'; return; }
         const d = new Date(x.t), dia = x.e.data === hojeISO() ? 'hoje' : `${LX.weekday(LX.parseISO(x.e.data))} ${LX.brShort(LX.parseISO(x.e.data))}`;
-        el.innerHTML = b3() + `<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2>
+        el.innerHTML = topo + `<h2 id="ed-prox-t" class="lx-ed-h3">Próximo evento</h2>
             <p class="lx-ed-prox-ev">${LX.calFlag && LX.calFlag[x.e.pais] || ''} ${esc(x.e.evento)}</p>
             <p class="lx-ed-meta">${dia}, ${esc(x.e.hora)} (Brasília) · consenso: ${x.e.consenso ? esc(x.e.consenso) : 'não disponível'}${x.e.anterior ? ' · anterior: ' + esc(x.e.anterior) : ''}</p>
             <a href="semana/" class="lx-ed-mais">Ver agenda da semana →</a>${(x.e.importancia || 1) >= 3 ? botaoPush('Avisar 5 min antes') : ''}`;
@@ -334,12 +343,14 @@
         const { e, t } = c, saiu = e.resultado != null && e.resultado !== '';
         const estado = saiu ? 'Publicado' : agora < t ? 'Programado' : 'Aguardando o dado';
         const s = Math.max(0, Math.floor((t - agora) / 1000)), cont = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-        const v = (rot, x) => `<div><span class="lx-ed-pl-rot">${rot}</span><strong${x === 'Não disponível' ? ' class="lx-ed-pl-nd"' : ''}>${x}</strong></div>`;
+        // no celular os rótulos e valores longos têm versão curta (.lx-ed-cel), para o Plantão não empurrar a manchete para fora da primeira tela
+        const dois = (pc, cel) => `<span class="lx-ed-pc">${pc}</span><span class="lx-ed-cel">${cel}</span>`;
+        const v = (rot, x, curto) => `<div><span class="lx-ed-pl-rot">${curto ? dois(rot, curto) : rot}</span><strong${x === 'Não disponível' ? ' class="lx-ed-pl-nd"' : ''}>${x === 'Não disponível' ? dois(x, '—') : x}</strong></div>`;
         el.innerHTML = `<div class="lx-ed-pl-cab"><span class="lx-ed-pl-selo">Plantão Lectnex</span><span class="lx-ed-pl-est">${estado}</span></div>
             <div class="lx-ed-pl-corpo"><h2 class="lx-ed-pl-tit">${LX.calFlag && LX.calFlag[e.pais] || ''} ${esc(e.evento)}</h2>
-            <div class="lx-ed-pl-vals">${saiu ? v('Resultado', esc(e.resultado)) : agora < t ? v('Tempo para a divulgação', `<span data-pl-cont data-pl-alvo="${t}">${cont}</span>`) : v('Horário programado', esc(e.hora) + ' · aguardando a fonte oficial')}
+            <div class="lx-ed-pl-vals">${saiu ? v('Resultado', esc(e.resultado)) : agora < t ? v('Tempo para a divulgação', `<span data-pl-cont data-pl-alvo="${t}">${cont}</span>`, 'Faltam') : v('Horário programado', esc(e.hora) + '<span class="lx-ed-pc"> · aguardando a fonte oficial</span>', 'Horário')}
             ${v('Consenso', e.consenso ? esc(e.consenso) : 'Não disponível')}${v('Anterior', e.anterior ? esc(e.anterior) : 'Não disponível')}</div></div>
-            <p class="lx-ed-meta">Horário oficial: ${esc(e.hora)}, Brasília${e.nota ? ' · ' + esc(e.nota) : ''}</p>${saiu ? '' : botaoPush('Avisar no celular 5 min antes dos próximos dados')}`;
+            <p class="lx-ed-meta lx-ed-pl-meta">Horário oficial: ${esc(e.hora)}, Brasília${e.nota ? ' · ' + esc(e.nota) : ''}</p>${saiu ? '' : botaoPush('Avisar no celular 5 min antes dos próximos dados')}`;
         el.hidden = false; ligarPush();
     }
 
@@ -443,7 +454,8 @@
     setInterval(() => pegarNoticias().then(n => { if (!n) return; ST.noticias = n; const novas = linha(); try { fechamento(); } catch (err) { console.error(err); } const b = $('ph-novas'); if (novas > 0) { b.textContent = `${novas} nova${novas > 1 ? 's' : ''} atualizaç${novas > 1 ? 'ões' : 'ão'} · mostrar`; b.hidden = false; } }), 2 * 6e4);
     // contagem regressiva: só o número muda a cada segundo; o bloco todo é refeito a cada 30 s (entra, muda de estado ou sai)
     setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (!s) plantao(); }, 1000);
-    setInterval(() => { plantao(); proximo(); abertura(); }, 30000);
+    setInterval(() => { plantao(); abertura(); proximo(); }, 30000);
+    CEL.addEventListener('change', () => { try { proximo(); } catch (err) { console.error(err); } });
     setInterval(() => pegarNotas().then(() => { notaAntenor(); abertura(); }), 5 * 6e4);
     setInterval(() => LX.dados('calendario', true).then(c => { if (c) { ST.cal = c; proximo(); plantao(); } }), 5 * 6e4);
 })();

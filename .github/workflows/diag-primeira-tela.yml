@@ -9,7 +9,7 @@ on:
         description: endereço
         default: https://lectnex.com.br/
 permissions:
-  contents: read
+  contents: write
 jobs:
   medir:
     runs-on: ubuntu-latest
@@ -30,7 +30,9 @@ jobs:
           npx --yes http-server@14 -p 8080 -s . &
           sleep 3
           node tests/diag_primeira_tela.cjs http://localhost:8080/ diag/branch
-      - uses: actions/upload-artifact@v4
-        with:
-          name: diag
-          path: diag
+      - name: Guardar as fotos numa branch temporária (apagada antes do merge)
+        run: |
+          cd diag
+          git init -q -b previa && git add -A
+          git -c user.name=lectnex-bot -c user.email=bot@users.noreply.github.com commit -qm "fotos da prévia"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previa:refs/heads/previa/primeira-tela-fotos

@@ -1029,3 +1029,32 @@ html.dark .lx-gv-tema { border-color: #19324D; }
 .lx-chip-var { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
 @media (min-width: 640px) { .lx-chips-ativos { flex-wrap: wrap; overflow-x: visible; padding: 14px 20px 2px; } }
 @media (min-width: 1024px) { .lx-chips-ativos { display: none; } } /* no computador a lista ao lado já faz isso */
+
+/* ---------- v3.3 (23/12/2026): primeira tela do celular ----------
+   Promessa dos 15 segundos (20/11): no celular, sem rolar, aparecem o estado da B3, a manchete e o próximo horário.
+   O Plantão e a Abertura em 1 minuto (17/12) ficavam acima de tudo e, nas manhãs de dado forte, empurravam a B3 e a manchete
+   para a segunda tela. Agora, só abaixo de 768 px: linha da B3 no topo · Plantão compacto · próximo evento (sem Plantão) ·
+   manchete · próximo evento (com Plantão) · Abertura em 1 minuto · o resto na ordem de sempre. Computador e tablet não mudam. */
+.lx-ed-estado[hidden], .lx-ed-cel { display: none; }
+@media (max-width: 767px) {
+  .lx-ed-wrap { display: flex; flex-direction: column; }
+  .lx-ed-grid, .lx-ed-grid:has(.lx-ed-nota[hidden]) { display: contents; }
+  .lx-ed-grid > :not([hidden]), .lx-ed-estado, .lx-ed-plantao, .lx-ed-abertura { margin: 0 0 24px; }
+  .lx-ed-grid > .lx-ed-sec { margin-bottom: 0; }
+  .lx-ed-estado { order: -8; margin-bottom: 16px; }
+  .lx-ed-plantao { order: -7; }
+  .lx-ed-prox { order: -6; }
+  .lx-ed-lead { order: -5; }
+  .lx-ed-wrap:has(> .lx-ed-plantao:not([hidden])) .lx-ed-prox { order: -4; }
+  .lx-ed-abertura { order: -3; scroll-margin-top: 76px; }
+  .lx-ed-estado .lx-ed-b3 { flex-wrap: wrap; margin: 0; }
+  .lx-ed-b3-ab { margin-left: auto; color: var(--ed-link) !important; font-weight: 600; text-decoration: none; }
+  /* Plantão compacto: rótulos curtos, três valores lado a lado, nota em até 2 linhas */
+  .lx-ed-pc { display: none; } .lx-ed-cel { display: inline; }
+  .lx-ed-pl-corpo { gap: 6px; margin-top: 2px; }
+  .lx-ed-pl-tit { font-size: 20px; line-height: 25px; }
+  .lx-ed-pl-vals { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; }
+  .lx-ed-pl-vals strong { font-size: 16px; line-height: 22px; }
+  .lx-ed-plantao > .lx-ed-pl-meta { margin-top: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .lx-ed-plantao .lx-ed-push { margin-top: 8px; min-height: 36px; }
+}
