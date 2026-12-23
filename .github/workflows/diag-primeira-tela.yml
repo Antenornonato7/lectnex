@@ -30,6 +30,8 @@ jobs:
           npx --yes http-server@14 -p 8080 -s . &
           sleep 3
           node tests/diag_primeira_tela.cjs http://localhost:8080/ diag/branch
+          node tests/primeira_tela.cjs http://localhost:8080/ diag/branch/teste-agora.png | tee diag/branch/teste-agora.txt || true
+          node tests/primeira_tela.cjs https://lectnex.com.br/ diag/ar/teste-agora.png | tee diag/ar/teste-agora.txt || true
       - name: Guardar as fotos numa branch temporária (apagada antes do merge)
         run: |
           cd diag

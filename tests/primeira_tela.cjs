@@ -14,7 +14,9 @@ const W = 360, H = 780;
   await p.waitForTimeout(8000);
   const r = await p.evaluate(H => {
     const c = document.getElementById('lx-cookies'); if (c) c.remove();
-    const vis = (el, linha) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.top >= 0 && (linha ? b.top + 24 : b.bottom) <= H; };
+    // 23/12/2026: a barra fixa de baixo (Mercado, Macro, Futuros...) cobre o fim da tela; o que fica atrás dela não conta como visível
+    const tb = document.getElementById('lx-tabbar'), tbr = tb && getComputedStyle(tb).position === 'fixed' && tb.getBoundingClientRect(), fim = tbr && tbr.height > 0 && tbr.top < H ? tbr.top : H;
+    const vis = (el, linha) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.top >= 0 && (linha ? b.top + 24 : b.bottom) <= fim; };
     const pl = document.getElementById('ed-plantao'), b3 = document.getElementById('ed-b3'), man = document.querySelector('#ed-lead .lx-ed-manchete'), ev = pl && !pl.hidden ? pl : document.querySelector('#ed-prox .lx-ed-meta');
     return {
       b3: !!b3 && vis(b3) && /Aberta|Fechada|Pré-abertura|Encerrada/.test(b3.innerText), b3t: b3 ? b3.innerText.replace(/\s+/g, ' ') : '',

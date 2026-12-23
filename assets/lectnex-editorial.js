@@ -318,7 +318,7 @@
         const el = $('ed-estado'); if (!el) return false;
         if (!CEL.matches) { el.hidden = true; el.innerHTML = ''; return false; }
         const ab = $('ed-abertura'), temAb = ab && !ab.hidden;
-        el.innerHTML = b3().replace('</p>', temAb ? ' <a href="#ed-abertura" class="lx-ed-b3-ab">Abertura em 1 minuto ↓</a></p>' : '</p>');
+        el.innerHTML = b3().replace('</p>', temAb ? ' <a href="#ed-abertura" class="lx-ed-b3-ab" aria-label="Ir para a Abertura em 1 minuto">Abertura ↓</a></p>' : '</p>');
         el.hidden = false; return true;
     }
     function proximo() {
