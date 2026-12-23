@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T17:03-03:00",
+  "atualizado_em": "2026-12-23T17:06-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -331,7 +331,11 @@
     ],
     [
      "16:45",
-     166541.0
+     166502.0
+    ],
+    [
+     "16:50",
+     166510.0
     ]
    ]
   },
@@ -724,11 +728,15 @@
     ],
     [
      "17:00",
-     5.6473
+     5.6472
     ],
     [
-     "17:03",
-     5.6475
+     "17:05",
+     5.6454
+    ],
+    [
+     "17:06",
+     5.6473
     ]
    ]
   },
@@ -2031,7 +2039,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T17:03-03:00",
+ "atualizado_em": "2026-12-23T17:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2039,11 +2047,24 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
+   "publicado": "2026-12-23T17:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Operários que protestaram em obra da BYD encerram contratos e voltam à China",
    "fonte": "Folha",
@@ -2057,14 +2078,13 @@
    "tickers": []
   },
   {
-   "titulo": "Stake in Golden State Warriors parent company being sold for about $11 billion valuation",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
-   "publicado": "2026-12-23T16:48-03:00",
+   "titulo": "Bolsa opera em alta nesta quarta; Ibovespa renova máxima aos 166,7 mil pontos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T16:50-03:00",
    "impacto": "medio",
    "ativos": [
-    "WIN",
-    "WDO"
+    "WIN"
    ],
    "tickers": []
   },
