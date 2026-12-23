@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T16:38-03:00",
+  "atualizado_em": "2026-12-23T17:08-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -311,11 +311,31 @@
     ],
     [
      "16:20",
-     166569.0
+     166556.0
     ],
     [
-     "16:23",
-     166574.0
+     "16:25",
+     166489.0
+    ],
+    [
+     "16:30",
+     166459.0
+    ],
+    [
+     "16:35",
+     166480.0
+    ],
+    [
+     "16:40",
+     166502.0
+    ],
+    [
+     "16:45",
+     166502.0
+    ],
+    [
+     "16:50",
+     166536.0
     ]
    ]
   },
@@ -688,11 +708,35 @@
     ],
     [
      "16:35",
-     5.6457
+     5.6444
     ],
     [
-     "16:38",
-     5.6444
+     "16:40",
+     5.6476
+    ],
+    [
+     "16:45",
+     5.6463
+    ],
+    [
+     "16:50",
+     5.6467
+    ],
+    [
+     "16:55",
+     5.6473
+    ],
+    [
+     "17:00",
+     5.6472
+    ],
+    [
+     "17:05",
+     5.6468
+    ],
+    [
+     "17:08",
+     5.6468
     ]
    ]
   },
@@ -1235,7 +1279,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.18,
     "dolar30": 0.07
    },
    {
@@ -1250,8 +1294,8 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
-    "dolar30": -0.03
+    "ibov30": -0.02,
+    "dolar30": 0.03
    },
    {
     "hora": "16:26",
@@ -1263,6 +1307,19 @@
      "WIN",
      "WDO",
      "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.04
+   },
+   {
+    "hora": "17:03",
+    "titulo": "Dólar cai a R$ 5,64 com confirmação de equipe de Trabuco",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5oNEV0UnRDTHBSTGVxOVptb2hPYk1JQldtV1NidU5oVFRpZ3hvbUlIWEVpNElSRm10UEp1MjJpaTg2VUpTTlIwdThKNlIwdGZ5QzFpTU1ualBlSU9oNHI0?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1966,6 +2023,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,64 com confirmação de equipe de Trabuco",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5oNEV0UnRDTHBSTGVxOVptb2hPYk1JQldtV1NidU5oVFRpZ3hvbUlIWEVpNElSRm10UEp1MjJpaTg2VUpTTlIwdThKNlIwdGZ5QzFpTU1ualBlSU9oNHI0?oc=5",
+   "publicado": "2026-12-23T17:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1995,7 +2063,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T16:38-03:00",
+ "atualizado_em": "2026-12-23T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2003,11 +2071,58 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
+   "publicado": "2026-12-23T17:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar cai a R$ 5,64 com confirmação de equipe de Trabuco",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5oNEV0UnRDTHBSTGVxOVptb2hPYk1JQldtV1NidU5oVFRpZ3hvbUlIWEVpNElSRm10UEp1MjJpaTg2VUpTTlIwdThKNlIwdGZ5QzFpTU1ualBlSU9oNHI0?oc=5",
+   "publicado": "2026-12-23T17:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Operários que protestaram em obra da BYD encerram contratos e voltam à China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/operarios-que-protestaram-em-obra-da-byd-encerram-contratos-e-voltam-para-china.shtml",
+   "publicado": "2026-12-23T16:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bolsa opera em alta nesta quarta; Ibovespa renova máxima aos 166,7 mil pontos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T16:50-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro fecha em leve alta em sessão de realização de lucros com PCE e dólar no radar",
    "fonte": "InfoMoney",
@@ -2118,17 +2233,6 @@
    "tickers": [
     "CSMG3"
    ]
-  },
-  {
-   "titulo": "Ibovespa ensaia melhora com anúncio de equipe econômica no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
-   "publicado": "2026-12-23T13:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
   }
  ]
 }
