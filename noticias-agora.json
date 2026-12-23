@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T14:26-03:00",
+  "atualizado_em": "2026-12-23T14:28-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -207,11 +207,11 @@
     ],
     [
      "14:10",
-     167034.0
+     167057.0
     ],
     [
-     "14:11",
-     167024.0
+     "14:14",
+     167044.0
     ]
    ]
   },
@@ -480,11 +480,11 @@
     ],
     [
      "14:25",
-     5.6455
+     5.6441
     ],
     [
-     "14:26",
-     5.6461
+     "14:29",
+     5.6429
     ]
    ]
   },
@@ -1573,12 +1573,13 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T14:26-03:00",
+ "atualizado_em": "2026-12-23T14:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1615,6 +1616,18 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Wall Street abre sem direção definida após dados de inflação, enquanto preocupações com IA persistem",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNYXZyQS1vOW9SMHVWNjNKcnZMV3l6U1VBbDBINEFzZHNUblNqdDhGOTZxUEc3T1YwRVA3NGlwQWJCUEhhc3NWR1ZoX3duMm5vTDNYcVQwS3NfRTBWSGtlWnFsWWpGNkhtWnJaVVRtZGlnazIwb3ljenV6RlktVENjbHhVV2hfdklybnF5UE1vamZyUnVpRnYxbEtVQUZjSkVxQkMtSlhXTVJEWkktQkNzYzJ3aVNXN1Q4bm0yWEVzNmM3MjhLcGxMWk5YU3BtQXloaGY1UmN2ajFhLTFfcUNHYVVuQXBlZ0U?oc=5",
+   "publicado": "2026-12-23T13:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
    ],
    "tickers": []
   },
@@ -1668,18 +1681,15 @@
    ]
   },
   {
-   "titulo": "Ibovespa tem queda discreta pressionado por Petrobras, com dados de inflação no radar",
+   "titulo": "Ibovespa ensaia melhora com anúncio de equipe econômica no radar",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
    "publicado": "2026-12-23T11:40-03:00",
-   "impacto": "alto",
+   "impacto": "medio",
    "ativos": [
-    "WIN",
-    "DI"
+    "WIN"
    ],
-   "tickers": [
-    "PETR4"
-   ]
+   "tickers": []
   },
   {
    "titulo": "Inflação nos EUA desacelera em novembro, mas sobe a 3,8% em 12 meses",
