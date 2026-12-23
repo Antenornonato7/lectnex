@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T14:38-03:00",
+  "atualizado_em": "2026-12-23T15:08-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -215,10 +215,34 @@
     ],
     [
      "14:20",
-     166986.0
+     167068.0
     ],
     [
-     "14:23",
+     "14:25",
+     166987.0
+    ],
+    [
+     "14:30",
+     166900.0
+    ],
+    [
+     "14:35",
+     166890.0
+    ],
+    [
+     "14:40",
+     167019.0
+    ],
+    [
+     "14:45",
+     167072.0
+    ],
+    [
+     "14:50",
+     167076.0
+    ],
+    [
+     "14:53",
      167039.0
     ]
    ]
@@ -496,11 +520,35 @@
     ],
     [
      "14:35",
+     5.6479
+    ],
+    [
+     "14:40",
+     5.6455
+    ],
+    [
+     "14:45",
+     5.6482
+    ],
+    [
+     "14:50",
+     5.6489
+    ],
+    [
+     "14:55",
      5.6477
     ],
     [
-     "14:38",
-     5.6476
+     "15:00",
+     5.6477
+    ],
+    [
+     "15:05",
+     5.6435
+    ],
+    [
+     "15:08",
+     5.6451
     ]
    ]
   },
@@ -973,8 +1021,8 @@
     "tickers": [
      "CSMG3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.03,
+    "dolar30": 0.09
    },
    {
     "hora": "14:31",
@@ -987,7 +1035,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.06
    },
    {
     "hora": "14:32",
@@ -1002,6 +1050,20 @@
     "tickers": [
      "ENEV3"
     ],
+    "ibov30": null,
+    "dolar30": 0.06
+   },
+   {
+    "hora": "14:48",
+    "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1642,6 +1704,18 @@
    "tickers": [
     "ENEV3"
    ]
+  },
+  {
+   "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "publicado": "2026-12-23T14:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1671,7 +1745,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T14:38-03:00",
+ "atualizado_em": "2026-12-23T15:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1686,6 +1760,42 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Brinquedos com IA ganham espaço na China apesar de riscos à segurança",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/brinquedos-com-ia-ganham-espaco-na-china-apesar-de-riscos-a-seguranca.shtml",
+   "publicado": "2026-12-23T15:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "publicado": "2026-12-23T14:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "As fábricas que estão construindo a nova ordem mundial da China",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/as-fabricas-que-estao-construindo-a-nova-ordem-mundial-da-china.shtml",
+   "publicado": "2026-12-23T14:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Eneva fecha acordo com PDVSA para explorar petróleo na Venezuela",
    "fonte": "Folha",
@@ -1723,6 +1833,18 @@
    "tickers": [
     "CSMG3"
    ]
+  },
+  {
+   "titulo": "Ibovespa recupera fôlego com novos nomes na Fazenda; dólar cede",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
+   "publicado": "2026-12-23T14:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "10-year Treasury yield rises above 5.03% as inflation remains elevated",
@@ -1770,17 +1892,6 @@
    "tickers": []
   },
   {
-   "titulo": "CVM eleva limite de RLP de 15% para 20% em minicontratos do Ibovespa",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ0ZUWTFFd0hrenViQVlFNVhKek5mUnhYa1ZmSk0wU3RYRXlHdmZjc1lmUU93NXBZeHI2VHVXOVFJbmR3Z2ZIemdMNjJBcjhMd3JxOXRhZ0lDeVpGZWdTZm5XWjhna1l4MVZXUWlkWk1HaGNRaWQ5akJBVG1hRmZfVHgyVWFRNWE3LThxSWxheE9PNUlsU0lRaS12MnEzZzNfbHZxTVdaZ1fSAa4BQVVfeXFMTnc4U2FaWm90WjFQamxLYXRvUWxHcXZ4OEV3TWNyU3dKZEo5VmkzQUtFcVk5UWp5Q3RzdlBaQkRHdkp0RGozUnVPdEZ6N01RZWFmNEcwUy01SUZyOXlZLUNEZ2YwUkUtN1pkWUYwSDZMSzk2SnB0NjRocktYam5CdUgzNDEzUU4wZ1BaYkhDY0dyNl9SVjRRcXYyMF9faDhRNkxrdnBFRThHX19ub1l3?oc=5",
-   "publicado": "2026-12-23T12:55-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Petrobras anuncia compra de campos de petróleo e parceria com empresa da Malásia para construção de plataforma",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-anuncia-compra-de-campos-de-petroleo-e-parceria-com-empresa-da-malasia-para-construcao-de-plataforma.shtml",
@@ -1802,30 +1913,6 @@
    "impacto": "medio",
    "ativos": [
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Axia Energia aprova resgate bilionário de ações; o que muda para os acionistas?",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpDX1VZZjFDWFdvak1vc3RxdkNldlVhbmlNTjRqLTFkbHQ0QThCS0ZKbFpqOHN6UGVHeXlmaGVBZWlLQlZ6U1lNQVRXX1lQSWc4VkExOGE3QloyZFl0RUEwWUNPZ3hkam1yRllQVUdzNUMtS3BtRTJNNFRJdVVuNWtES3lON1hDQWlOMUdrRDRPLXRIQmx3WjJHOWlEdnV6bXp5Zkw1TzlpOGdVY05MZDBLZmN5dnUwTDNvdEFLSnZlaFJMSHhwSjZmSVdGa0FNaHfSAdcBQVVfeXFMTjY3N2lpMGQ4MXVSN181anBLUEhINUZPb2JhZVJkTktNM0JSb010aC10YUU3ZEpoQzJ5c25fSlZ5dy1neXBla1E4dWppLWx2N3UzTXJ2VVh0ZnIxdkN1eVlSODFNRU1NN2lFVXdhVVZyLVpxVHd6d2FDOGFGZ1hSdFVFcGFiaThkWjhqQzNScjYwd0xaT2JnZlM4clFKWUVJZ2JOTFBJOEpUQkVYYkFfZG5yakxFYl9UbWRkRlRZTlRiSlBSRktuX3AtZ3hBNzA1dGozZUt4dWM?oc=5",
-   "publicado": "2026-12-23T11:54-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "AXIA3"
-   ]
-  },
-  {
-   "titulo": "Ibovespa ensaia melhora com anúncio de equipe econômica no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXdEVmdZUHpGUHdYdXZIZkduQXhzalhtWG13NU1PcDg4WG1xaU5WVFZCY1ROclVrelV4ZTJhQV9wYW5yVjgtTU55aWFycjV1Qk5icUZ4am9tUmtLZDlqODlXU25QMDF3QllRa21BMEZCYjk0Z090U1V6TDhYbElZb1A0TmktZS1PWTk1Vk1RQWlIdW5PNGplNF9FRUx3OHFFYVYxejhpN01GdEJCUVN5WlJjZ3lkeU9DMWJSWGVTT3bSAcYBQVVfeXFMTTdzdUtBaHFPWGNfTFdDVW1ESll1UEtsZzZ3a211eTRMVWlnd0RJdHp1UFloWWZPOURSb3BjWF9IV3VNOEtYUWJKT3prM1Fwa3hXX3IyeE42cFpKOTFSdWEyLUplZHV3a19kRXprc0k3b2UyM0h1b203NDB6djJ6MG9mMWxGd0ZuelNMZU1ZYkxVZWV6VDY2ZUNwdjgyZVplbkZ2Q0poam4xd3VIX1pwdU1fVk5RUkZORTVhZlhyM0kzc2MyQXB3?oc=5",
-   "publicado": "2026-12-23T11:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   }
