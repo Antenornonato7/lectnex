@@ -1,0 +1,36 @@
+# TEMPORÁRIO: prévia da correção da primeira tela no celular. Sai antes do merge.
+name: Diagnóstico da primeira tela (temporário)
+on:
+  push:
+    branches: [melhoria/primeira-tela-celular]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: endereço
+        default: https://lectnex.com.br/
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Medir no ar
+        run: node tests/diag_primeira_tela.cjs https://lectnex.com.br/ diag/ar
+      - name: Medir a branch
+        run: |
+          npx --yes http-server@14 -p 8080 -s . &
+          sleep 3
+          node tests/diag_primeira_tela.cjs http://localhost:8080/ diag/branch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: diag
