@@ -1,0 +1,36 @@
+# TEMPORÁRIO: confere que a guarda da primeira tela passa no site atual e barra a versão de antes da correção. Sai antes do merge.
+name: Conferir guarda da primeira tela (temporário)
+on:
+  push:
+    branches: [melhoria/guarda-primeira-tela]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: backup/main-antes-primeira-tela-20261223
+          path: antigo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Site atual (deve passar)
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          time node tests/primeira_tela_horarios.cjs http://localhost:8766
+      - name: Versão de antes da correção (deve falhar)
+        run: |
+          cd antigo
+          python3 -m http.server 8767 >/dev/null 2>&1 &
+          sleep 1
+          cp ../data/calendario.json data/calendario.json
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node $GITHUB_WORKSPACE/tests/primeira_tela_horarios.cjs http://localhost:8767 && echo "NAO BARROU" || echo "BARROU, como esperado"
