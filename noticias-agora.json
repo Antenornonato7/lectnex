@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T11:58-03:00",
+  "atualizado_em": "2026-12-23T12:00-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -87,11 +87,11 @@
     ],
     [
      "11:40",
-     165790.0
+     165791.0
     ],
     [
-     "11:43",
-     165761.0
+     "11:45",
+     165791.0
     ]
    ]
   },
@@ -240,11 +240,11 @@
     ],
     [
      "11:55",
-     5.6558
+     5.6577
     ],
     [
-     "11:58",
-     5.6578
+     "12:00",
+     5.6558
     ]
    ]
   },
@@ -602,7 +602,7 @@
      "AZUL4"
     ],
     "ibov30": null,
-    "dolar30": -0.1
+    "dolar30": -0.07
    },
    {
     "hora": "11:34",
@@ -615,7 +615,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.04
    },
    {
     "hora": "11:40",
@@ -1234,12 +1234,13 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T11:58-03:00",
+ "atualizado_em": "2026-12-23T12:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
@@ -1335,6 +1336,19 @@
    ]
   },
   {
+   "titulo": "Ibovespa recua com com inflação nos EUA e no Brasil no radar; dólar oscila",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
+   "publicado": "2026-12-23T11:00-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Selic vai cair em 2027? Veja o que pode antecipar ou adiar o corte de juros",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZYkhGejdNMkNxWE16SDJ1WDI2UDVaWENWMGpQMXZOT2ZxdjkxZ0djeXpSWkpDdFZjT2p5ZTRTaGZJTlpHWGJXWFV3dlFUTEVDVHhYM2czV0N2aHhzLWFaWjlzb0F6aXFtWU5MVnY5TDVkak83aE1oRklYQdIBgAFBVV95cUxPb3hNemtQVXlNdERhTlRnMkowekR2QmlQVEFPS2VBcTlZRmMxWHN3b3lnc0ZJRm5VTkphdEplZ0tqRF9vZTFHM21lcFU0ZmxnaHFJMnBTcmZIQVVYOGdMWl9admNlVU80NGpVbjZUcWpsMHJYTFpRczl0LVJBMjdobw?oc=5",
@@ -1426,17 +1440,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "IPCA-15 acelera em dezembro e fecha 2026 com alta de 5,08%, a maior desde 2022",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/ipca-15-acelera-em-dezembro-e-fecha-2026-com-alta-de-508-a-maior-desde-2022.shtml",
-   "publicado": "2026-12-23T09:01-03:00",
-   "impacto": "medio",
-   "ativos": [
     "DI"
    ],
    "tickers": []
