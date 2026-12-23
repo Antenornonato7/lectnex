@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T12:46-03:00",
+  "atualizado_em": "2026-12-23T12:49-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -127,11 +127,11 @@
     ],
     [
      "12:30",
-     165782.0
+     165861.0
     ],
     [
-     "12:31",
-     165745.0
+     "12:34",
+     165835.0
     ]
    ]
   },
@@ -320,11 +320,11 @@
     ],
     [
      "12:45",
-     5.6601
+     5.66
     ],
     [
-     "12:46",
-     5.6602
+     "12:49",
+     5.6572
     ]
    ]
   },
@@ -743,7 +743,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.05
    }
   ]
  },
@@ -1339,7 +1339,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T12:46-03:00",
+ "atualizado_em": "2026-12-23T12:49-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1349,7 +1349,8 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times"
  ],
  "noticias": [
   {
@@ -1376,6 +1377,19 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Axia Energia aprova resgate bilionário de ações; o que muda para os acionistas?",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpDX1VZZjFDWFdvak1vc3RxdkNldlVhbmlNTjRqLTFkbHQ0QThCS0ZKbFpqOHN6UGVHeXlmaGVBZWlLQlZ6U1lNQVRXX1lQSWc4VkExOGE3QloyZFl0RUEwWUNPZ3hkam1yRllQVUdzNUMtS3BtRTJNNFRJdVVuNWtES3lON1hDQWlOMUdrRDRPLXRIQmx3WjJHOWlEdnV6bXp5Zkw1TzlpOGdVY05MZDBLZmN5dnUwTDNvdEFLSnZlaFJMSHhwSjZmSVdGa0FNaHfSAdcBQVVfeXFMTjY3N2lpMGQ4MXVSN181anBLUEhINUZPb2JhZVJkTktNM0JSb010aC10YUU3ZEpoQzJ5c25fSlZ5dy1neXBla1E4dWppLWx2N3UzTXJ2VVh0ZnIxdkN1eVlSODFNRU1NN2lFVXdhVVZyLVpxVHd6d2FDOGFGZ1hSdFVFcGFiaThkWjhqQzNScjYwd0xaT2JnZlM4clFKWUVJZ2JOTFBJOEpUQkVYYkFfZG5yakxFYl9UbWRkRlRZTlRiSlBSRktuX3AtZ3hBNzA1dGozZUt4dWM?oc=5",
+   "publicado": "2026-12-23T11:54-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "AXIA3"
+   ]
   },
   {
    "titulo": "Ibovespa hoje cai após IPCA-15 e PCE; Petrobras pesa e bancos seguram perdas",
