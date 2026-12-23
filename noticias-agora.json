@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T17:10-03:00",
+  "atualizado_em": "2026-12-23T17:13-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -336,6 +336,10 @@
     [
      "16:50",
      166469.0
+    ],
+    [
+     "16:55",
+     166436.0
     ]
    ]
   },
@@ -736,7 +740,11 @@
     ],
     [
      "17:10",
-     5.6467
+     5.6479
+    ],
+    [
+     "17:13",
+     5.6464
     ]
    ]
   },
@@ -1309,7 +1317,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.03,
     "dolar30": -0.04
    },
    {
@@ -1319,6 +1327,20 @@
     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5oNEV0UnRDTHBSTGVxOVptb2hPYk1JQldtV1NidU5oVFRpZ3hvbUlIWEVpNElSRm10UEp1MjJpaTg2VUpTTlIwdThKNlIwdGZ5QzFpTU1ualBlSU9oNHI0?oc=5",
     "impacto": "medio",
     "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:10",
+    "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
      "WDO"
     ],
     "tickers": [],
@@ -2034,6 +2056,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+   "publicado": "2026-12-23T17:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -2063,7 +2097,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T17:10-03:00",
+ "atualizado_em": "2026-12-23T17:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -2077,6 +2111,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Wall Street prevê queda no preço do petróleo em 2027 com volta de exportações do Oriente Médio",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-queda-no-preco-do-petroleo-em-2027-com-volta-de-exportacoes-do-oriente-medio.shtml",
+   "publicado": "2026-12-23T17:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
    "fonte": "CNBC",
