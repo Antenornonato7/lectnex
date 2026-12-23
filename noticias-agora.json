@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T15:46-03:00",
+  "atualizado_em": "2026-12-23T15:48-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -271,11 +271,11 @@
     ],
     [
      "15:30",
-     166744.0
+     166662.0
     ],
     [
-     "15:31",
-     166718.0
+     "15:33",
+     166682.0
     ]
    ]
   },
@@ -608,11 +608,11 @@
     ],
     [
      "15:45",
-     5.6497
+     5.6467
     ],
     [
-     "15:46",
-     5.6474
+     "15:48",
+     5.648
     ]
    ]
   },
@@ -1809,7 +1809,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T15:46-03:00",
+ "atualizado_em": "2026-12-23T15:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1824,6 +1824,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "10-year Treasury yield rises above 5.03% as inflation remains elevated",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publicado": "2026-12-23T15:46-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Brinquedos com IA ganham espaço na China apesar de riscos à segurança",
    "fonte": "Folha",
@@ -1899,13 +1910,14 @@
    ]
   },
   {
-   "titulo": "10-year Treasury yield rises above 5.03% as inflation remains elevated",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "titulo": "Ibovespa recupera fôlego com novos nomes na Fazenda; dólar cede",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNclN6RV9xMjQ2MXlnZ1Z5TzJKQllCY0JWRmVKTjN4ZGVnTDVfTExsMmJUNlJQaU5PNjRCekR3RkZBUTVaMHh0VVAwNUlpeGMwd2UzeVhlZzhvRWk2WG9jWlpkYXl2N3llUVZMbzNJZUJ3NjMtaGI0UzJfRXpCbFkxR2pfbWVvckx6bWxEaFNoZFVvMjdSTzZYbEhVaVZHdk1yMFVwOVRB?oc=5",
    "publicado": "2026-12-23T14:10-03:00",
-   "impacto": "medio",
+   "impacto": "alto",
    "ativos": [
-    "DI"
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
