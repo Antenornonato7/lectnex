@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-23",
-  "atualizado_em": "2026-12-23T14:01-03:00",
+  "atualizado_em": "2026-12-23T14:03-03:00",
   "ibov": {
    "anterior": 165944.88,
    "pontos": [
@@ -187,11 +187,11 @@
     ],
     [
      "13:45",
-     166740.0
+     166726.0
     ],
     [
-     "13:46",
-     166774.0
+     "13:48",
+     166693.0
     ]
    ]
   },
@@ -440,11 +440,11 @@
     ],
     [
      "14:00",
-     5.6517
+     5.6495
     ],
     [
-     "14:01",
-     5.6501
+     "14:03",
+     5.6491
     ]
    ]
   },
@@ -1533,7 +1533,7 @@
    "em": "2026-12-23T13:46:12+00:00"
   }
  ],
- "atualizado_em": "2026-12-23T14:01-03:00",
+ "atualizado_em": "2026-12-23T14:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1541,10 +1541,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Bolsa vira para alta nesta quarta; Ibovespa renova máxima aos 166,5 mil pontos",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rVk9KZlZJci1YbHJoX0VseWpSY2N5MTlkY3VGQldOZk1INXlzOUIxUlpMNnFMZUxENjYtYVFaXzBydFBJbGtsUk1femY4LTA4emI5d3E0c0pqVmJCUnFqSy0zM0JTSE9jRkxr?oc=5",
+   "publicado": "2026-12-23T13:52-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "UBS vê cenário difícil para Bolsa brasileira em 2027 e prefere ativos globais",
    "fonte": "InfoMoney",
