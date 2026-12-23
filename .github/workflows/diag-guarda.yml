@@ -4,7 +4,7 @@ on:
   push:
     branches: [melhoria/guarda-primeira-tela]
 permissions:
-  contents: read
+  contents: write
 jobs:
   conferir:
     runs-on: ubuntu-latest
@@ -27,6 +27,26 @@ jobs:
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
           time node tests/primeira_tela_horarios.cjs http://localhost:8766
+      - name: Fotos (no ar x branch)
+        run: |
+          mkdir -p fotos
+          cat > /tmp/fotos.cjs <<'JS'
+          const { chromium } = require(process.env.GITHUB_WORKSPACE + '/node_modules/playwright');
+          (async () => { const b = await chromium.launch();
+            for (const [rot, url] of [['ar', 'https://lectnex.com.br/'], ['branch', 'http://localhost:8766/']])
+              for (const [h, iso] of [['0750', '2026-12-23T07:50:00-03:00'], ['0920', '2026-12-23T09:20:00-03:00']])
+                for (const w of [360, 1366]) {
+                  const ctx = await b.newContext({ viewport: { width: w, height: w > 800 ? 900 : 780 }, deviceScaleFactor: 2, colorScheme: 'dark', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+                  await ctx.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'recusado'); } catch (_) { } });
+                  const p = await ctx.newPage(); await p.clock.install({ time: new Date(iso) });
+                  await p.goto(url + '?t=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForTimeout(8000);
+                  await p.evaluate(() => { const c = document.getElementById('lx-cookies'); if (c) c.remove(); });
+                  await p.screenshot({ path: `fotos/${rot}-${h}-${w}.png` }); await ctx.close(); }
+            await b.close(); })();
+          JS
+          node /tmp/fotos.cjs
+          cd fotos && git init -q -b previa && git add -A && git -c user.name=lectnex-bot -c user.email=bot@users.noreply.github.com commit -qm fotos
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previa:refs/heads/previa/primeira-tela-fotos
       - name: Versão de antes da correção (deve falhar)
         run: |
           cd antigo
