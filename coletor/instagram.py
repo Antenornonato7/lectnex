@@ -478,7 +478,7 @@ def vigia_kit():
     """09h05: confere se as prévias da manhã do Kit do dia chegaram (pedidos de hoje na fila).
     Se não, roda o Kit da manhã uma vez e avisa o dono no Telegram; sem kit gerado, só avisa."""
     dia = dt.datetime.now(BRT).date().isoformat(); d8 = dia.replace('-', '')
-    manha = ['antes', 'leitura', 'termo', 'reel-aula']
+    manha = ['antes', 'leitura', 'termo']
     f, _ = fila_ler()
     if any(x['id'].startswith(f'{d8}-kit-') for x in f['pedidos']):
         print('Kit da manhã já saiu.'); return
