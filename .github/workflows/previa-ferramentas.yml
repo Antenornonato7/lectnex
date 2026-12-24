@@ -22,6 +22,7 @@ jobs:
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
           node tests/previa_exemplo.cjs "$RUNNER_TEMP/fotos"
+          node tests/primeira_tela.cjs https://lectnex.com.br/ "$RUNNER_TEMP/tela.png"
       - if: always()
         run: |
           mkdir -p /tmp/f && cd /tmp/f && git init -q -b previa/ferramentas-fotos && cp "$RUNNER_TEMP"/fotos/*.png . && git add . 
