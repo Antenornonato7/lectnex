@@ -7,7 +7,8 @@
 //   --gravar     refaz a lista de conhecidos com o que existe agora (só depois de decidir que o problema pode esperar)
 //   AXE_JSON=x   grava todos os achados em x, para análise
 //   AXE_PAGINAS=a,b  testa só essas páginas
-//   AXE_HORA=x   simula o horário x (ex.: 2026-12-28T07:50:00-03:00), porque a home muda ao longo do dia
+//   AXE_HORA=x   troca o horário simulado (ex.: 2026-12-28T07:50:00-03:00)
+// O relógio é sempre 11h30 do próximo dia útil (pregão aberto), para o resultado não depender da hora em que alguém publica.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -18,6 +19,8 @@ const LISTA = 'tests/acessibilidade_conhecidos.json';
 const PAGINAS = ['index.html', 'macro.html', 'futuros.html', 'acoes.html', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
     'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1280, 900]], TEMAS = ['claro', 'escuro'];
+const diaUtil = () => { const d = new Date(Date.now() - 3 * 36e5); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() % 6 === 0); return d.toISOString().slice(0, 10); };
+const QUANDO = new Date(process.env.AXE_HORA || `${diaUtil()}T11:30:00-03:00`);
 const AO_MESMO_TEMPO = 8;  // a maior parte do tempo é espera de carregamento, então cabem 8 nas 4 CPUs do GitHub
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|t\.me|instagram|tiktok|x\.com)/;
 const GRAVE = ['critical', 'serious'], NIVEL = { critical: 'crítico', serious: 'sério', moderate: 'moderado', minor: 'leve' };
@@ -28,7 +31,7 @@ async function analisar(browser, pg, [tela, width, height], tema) {
         await ctx.addInitScript(t => { try { localStorage.setItem('lectnex-theme', t); localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } }, tema === 'escuro' ? 'dark' : 'light');
         const p = await ctx.newPage();
         await p.route(BLOQUEAR, r => r.abort());
-        if (process.env.AXE_HORA) await p.clock.install({ time: new Date(process.env.AXE_HORA) });
+        await p.clock.install({ time: QUANDO });
         const resp = await p.goto(BASE + pg, { waitUntil: 'load', timeout: 30000 });
         if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp && resp.status()}`);
         // passa pela página inteira para acordar o que só aparece ao rolar, e volta ao topo

@@ -438,7 +438,7 @@
         /* ---------- Cartões de contratos vigentes ---------- */
         const card = (tag, code, exp, du, extra, color) => `
             <div class="term-panel p-4 border-t-2 ${color} font-mono tabular-nums">
-                <div class="flex items-center justify-between"><span class="term-label">${tag}</span><span class="text-[10px] px-1.5 py-0.5 ${du <= 2 ? 'bg-rose-500/15 text-rose-500' : du <= 5 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-emerald-500/10 text-emerald-600'} font-bold">${du === 0 ? 'VENCE HOJE' : du + ' DU'}</span></div>
+                <div class="flex items-center justify-between"><span class="term-label">${tag}</span><span class="text-[10px] px-1.5 py-0.5 ${du <= 2 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : du <= 5 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-emerald-500/10 text-emerald-600'} font-bold">${du === 0 ? 'VENCE HOJE' : du + ' DU'}</span></div>
                 <strong class="text-2xl font-bold block mt-1">${code}</strong>
                 <span class="text-[11px] text-slate-500">Vencimento ${LX.weekday(exp)} ${LX.br(exp)}</span>
                 <span class="text-[11px] text-slate-500 block">${extra}</span>

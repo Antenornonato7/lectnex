@@ -30,7 +30,12 @@ jobs:
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
-          AXE_JSON=/tmp/axe.json node tests/acessibilidade.cjs http://localhost:8766 || true
+          AXE_JSON=/tmp/axe.json node tests/acessibilidade.cjs http://localhost:8766
+      - name: Site de hoje tem que ser barrado
+        run: |
+          (cd v-antes && exec python3 -m http.server 8767 >/dev/null 2>&1) &
+          sleep 1
+          echo "@@CORES hoje"; if node tests/acessibilidade.cjs http://localhost:8767; then echo "@@CORES NAO BARROU"; exit 1; fi
       - name: Axe com as cores
         run: |
           (cd v-cores && exec python3 -m http.server 8768 >/dev/null 2>&1) &
@@ -40,7 +45,7 @@ jobs:
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
-          for h in 2026-12-28T07:50 2026-12-28T11:30 2026-12-28T20:00 2026-12-30T09:20; do echo "@@HORA $h"; AXE_PAGINAS=index.html,macro.html,futuros.html,hoje.html AXE_HORA=$h:00-03:00 node tests/acessibilidade.cjs http://localhost:8766 || true; done
+          for h in 2026-12-28T07:50 2026-12-28T20:00 2026-12-30T09:20 2026-12-26T12:00; do echo "@@HORA $h"; AXE_PAGINAS=index.html,macro.html,futuros.html,hoje.html AXE_HORA=$h:00-03:00 node tests/acessibilidade.cjs http://localhost:8766 || true; done
       - name: Fotos
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &

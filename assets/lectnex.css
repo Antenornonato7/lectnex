@@ -281,11 +281,10 @@ html.lx-sheet-aberta { overflow: hidden; }
 .lx-mp-pt { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: lx-pulso 2s infinite; }
 @keyframes lx-pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 180, 162, .6); } 70% { box-shadow: 0 0 0 6px rgba(0, 180, 162, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 180, 162, 0); } }
 @media (prefers-reduced-motion: reduce) { .lx-mp-pt { animation: none; } }
-.lx-mp-op { opacity: .7; font-weight: 400; }
+.lx-mp-op { font-weight: 400; }
 .lx-mp-ct b { color: #0C1A2A; margin-right: 6px; } .dark .lx-mp-ct b { color: #fff; }
 .lx-mp-dado { display: inline-flex; align-items: center; gap: 5px; } .lx-mp-dado i { color: #F39200; }
 .lx-mp-dado strong { color: #0C1A2A; } .dark .lx-mp-dado strong { color: #fff; }
-.lx-mp-calmo { opacity: .7; }
 .lx-mp-plano { margin-left: auto; font-weight: 700; color: #00756C; } .dark .lx-mp-plano { color: #00B4A2; }
 .lx-mp-hot { background: #F39200 !important; color: #0C1A2A !important; }
 .lx-mp-hot .lx-mp-st, .lx-mp-hot .lx-mp-plano, .lx-mp-hot .lx-mp-dado i, .lx-mp-hot b, .lx-mp-hot strong { color: #0C1A2A !important; }
@@ -1069,14 +1068,14 @@ html.dark .lx-gv-tema { border-color: #19324D; }
 
 /* ---------- Contraste achado pelo axe-core (24/12/2026; teste em tests/acessibilidade.cjs) ----------
    Só tons que o site já usa: cinzas um pouco mais fortes e, sobre fundo escuro, a mesma cor do tema escuro. */
-#lx-topbar .text-slate-400 { color: #94A3B8; }
+html:not(.dark) #lx-topbar strong.text-slate-400 { color: #94A3B8; }
 html:not(.dark) .text-slate-400:not(footer *, #lx-footer *, #lx-topbar *, .bg-lect-navy *) { color: #5F6E82; }
 html:not(.dark) .panel-head .text-slate-300 { color: var(--lx-text-secondary); }
 html:not(.dark) #lx-footer .text-\[\#1C7FB3\] { color: #4CB9F0; }
 html:not(.dark) #lx-footer .text-\[\#5865F2\] { color: #8A93F8; }
 html:not(.dark) .bg-lect-navy .\!text-lect-orange { color: #F7A93B !important; }
 html:not(.dark) .bg-lect-navy .text-lect-tealLight { color: #19D3C5; }
-html:not(.dark) :is(.bg-lect-orange\/15.text-lect-orange, #fx-lista .text-lect-orange, #ms-resumo-quando.text-lect-orange) { color: #9C4A08 !important; }
+html:not(.dark) :is(.bg-lect-orange\/15.text-lect-orange, #fx-lista .text-lect-orange, #ms-lista .text-amber-600, #ms-resumo-quando.text-lect-orange) { color: #9C4A08 !important; }
 html:not(.dark) .bg-lect-orange.text-lect-navy { color: #fff; }
 .dark .text-amber-600:not([class*="dark:text-"]) { color: #FFB14A; }
 .dark button[class~="dark:bg-lect-tealDark"].text-white { color: var(--lx-on-primary); }
