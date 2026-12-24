@@ -5,6 +5,7 @@ const [, , BASE, OUT, QUE] = process.argv; fs.mkdirSync(OUT, { recursive: true }
   const b = await chromium.launch(); let ruim = 0; const nota = (ok, m) => { console.log((ok ? 'OK   ' : 'RUIM ') + m); if (!ok) ruim++; };
   const abre = async (tela, tema, pg = 'futuros.html', store = {}) => {
     const cel = tela === 'celular', c = await b.newContext({ viewport: cel ? { width: 390, height: 844 } : { width: 1440, height: 900 }, deviceScaleFactor: cel ? 2 : 1.5, isMobile: cel, hasTouch: cel, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
+    await c.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
     await c.addInitScript(([t, s]) => { if (!localStorage.getItem('__x')) { localStorage.setItem('__x', '1'); localStorage.setItem('lectnex-theme', t); localStorage.setItem('lectnex-cookies', 'nao'); for (const k in s) localStorage.setItem(k, s[k]); } }, [tema, store]);
     const p = await c.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message)); p.on('console', m => { if (/Content Security|Refused to/.test(m.text())) p.erros.push(m.text().slice(0, 200)); });
     await p.goto(BASE + '/' + pg, { waitUntil: 'domcontentloaded' }); return p;
@@ -14,7 +15,7 @@ const [, , BASE, OUT, QUE] = process.argv; fs.mkdirSync(OUT, { recursive: true }
     await p.screenshot({ path: `${OUT}/${n}.png` });
     if (tema === 'light') await p.screenshot({ path: `${OUT}/${n}-inteira.png`, fullPage: true, scale: 'css' });
     const r = await p.evaluate(() => { const g = [...document.querySelectorAll('.fu-ativo:not([hidden]) .fu-graf')].map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), !!x.querySelector('iframe')]; }), t = document.querySelector('#lx-tabbar'); return { g, tab: t && t.offsetHeight ? Math.round(t.getBoundingClientRect().top) : innerHeight, altura: document.documentElement.scrollHeight, lado: document.documentElement.scrollWidth - innerWidth }; });
-    console.log(n, JSON.stringify(r), 'erros', JSON.stringify(p.erros));
+    console.log(n, JSON.stringify(r), 'pulo', await p.evaluate(() => window.__cls.toFixed(3)), 'erros', JSON.stringify(p.erros));
     if (QUE === 'depois') nota(r.g.length === (tela === 'celular' ? 1 : 2) && r.g.every(x => x[2] && x[1] <= r.tab) && r.lado <= 0 && !p.erros.length, `${n}: gráfico inteiro na primeira tela, sem rolagem lateral e sem erro`);
     await p.context().close();
   };
