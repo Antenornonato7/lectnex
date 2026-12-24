@@ -26,8 +26,8 @@ jobs:
       - name: Instalar Chromium
         run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
       - name: Segredos fora do código e coletor de cotações
         run: |
           python3 tests/segredos_guarda.py

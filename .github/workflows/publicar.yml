@@ -99,8 +99,8 @@ jobs:
         if: steps.tipo.outputs.precisa == 'sim'
         run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
       - name: Testes (site inteiro + PRO)
         if: steps.tipo.outputs.precisa == 'sim'
         run: |

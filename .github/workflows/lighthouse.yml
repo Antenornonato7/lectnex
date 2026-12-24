@@ -27,10 +27,10 @@ jobs:
         run: sleep 150
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Rodar Lighthouse
         run: |
-          npm install -g @lhci/cli@0.14.0 > /dev/null 2>&1
+          npm install -g @lhci/cli@0.18.0 > /dev/null 2>&1
           lhci collect --numberOfRuns=3 \
             --settings.chromeFlags="--headless=new --no-sandbox" \
             --url=https://lectnex.com.br/ \
@@ -76,7 +76,9 @@ jobs:
                           if ref['id'] == 'errors-in-console':
                               det = ' [' + ' ; '.join((i.get('description') or '')[:90] for i in a_.get('details', {}).get('items', [])[:3]) + ']'
                           falhas.append(f"{cat[:4]}:{ref['id']}{det}")
-              ops = sorted([(v.get('details', {}).get('overallSavingsMs', 0), k) for k, v in aud.items() if v.get('details', {}).get('type') == 'opportunity' and v.get('details', {}).get('overallSavingsMs', 0) > 150], reverse=True)[:4]
+              # Lighthouse 13: o ganho estimado vem em metricSavings (as antigas "oportunidades" viraram insights)
+              ganho = lambda v: max([x for x in (v.get('metricSavings') or {}).values() if isinstance(x, (int, float))] + [v.get('details', {}).get('overallSavingsMs') or 0])
+              ops = sorted([(ganho(v), k) for k, v in aud.items() if v.get('score') is not None and v['score'] < 1 and ganho(v) > 150], reverse=True)[:4]
               met = {k: aud.get(k, {}).get('displayValue', '') for k in ('first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift')}
               print(f"::notice title=Detalhe {nome}::FCP {met['first-contentful-paint']} · LCP {met['largest-contentful-paint']} · TBT {met['total-blocking-time']} · CLS {met['cumulative-layout-shift']} · ganhos: {', '.join(f'{k} ({int(v)} ms)' for v, k in ops) or '—'} · falhas: {'; '.join(falhas) or '—'}")
           if len(linhas) == 4:
