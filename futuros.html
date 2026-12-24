@@ -40,7 +40,7 @@
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
     <link rel="stylesheet" href="assets/lectnex.css?v=20261224d">
 </head>
-<body data-page="futuros" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
+<body data-page="futuros" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
@@ -50,11 +50,11 @@
 
             <!-- GRÁFICO + CONTRATO VIGENTE (24/12/2026): o contrato aparece só aqui; as datas seguintes ficam na aba Vencimentos.
                  No computador, WIN e WDO lado a lado; no celular, um por vez (o botão escolhe). -->
-            <section id="placar" class="fu-mesa scroll-mt-28" aria-labelledby="fu-h1">
-                <div class="fu-topo">
-                    <h1 id="fu-h1" class="font-display font-bold">WIN &amp; WDO<span>: mini índice e mini dólar</span></h1>
-                    <p id="fu-estado" class="fu-estado"></p>
-                </div>
+            <div class="fu-topo">
+                <h1 id="fu-h1" class="font-display font-bold">WIN &amp; WDO<span>: mini índice e mini dólar</span></h1>
+                <p id="fu-estado" class="fu-estado"></p>
+            </div>
+            <section id="placar" data-sem-glossario class="fu-mesa scroll-mt-28 !mt-0" aria-labelledby="fu-h1">
                 <div class="fu-troca" role="group" aria-label="Escolher o gráfico">
                     <button type="button" data-fu="WIN" aria-pressed="true"><span>Mini índice</span><strong id="fu-b-win">WIN</strong></button>
                     <button type="button" data-fu="WDO" aria-pressed="false"><span>Mini dólar</span><strong id="fu-b-wdo">WDO</strong></button>
@@ -416,10 +416,10 @@
                     $('fu-b-' + id).textContent = c.code;
                     $('fu-c-' + id).innerHTML = `<p class="fu-nome">${f.nome} <strong>${c.code}</strong></p>
                         <p class="fu-info"><span>${c.pregoes > 1 ? `${c.pregoes} pregões, até ${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)}` : LX.pregoesTxt(c)}</span><span>${f.ponto} por ponto</span></p>
-                        ${rola ? `<p class="fu-rola"><b>Rolagem:</b> a liquidez vai para o ${c.next.code}. Compare o volume dos dois.</p>` : ''}`;
+                        ${rola ? `<p class="fu-rola"><b>Rolagem:</b> a liquidez vai para o ${c.next.code}.</p>` : ''}`;
                 });
                 const T = { aberto: ['B3 aberta', `futuros até ${e.fechaFut}`], pre: [`B3 abre às ${e.abreFut}`, ''], pos: ['B3 encerrada', volta], sem: ['B3 fechada hoje', volta] }[e.fase];
-                $('fu-estado').className = 'fu-estado fu-' + e.fase;
+                $('fu-estado').dataset.fase = e.fase;
                 $('fu-estado').innerHTML = `<i aria-hidden="true"></i><strong>${T[0]}</strong>${T[1] ? `<span>${T[1]}</span>` : ''}`;
             }
             const semGrafico = k => `<div class="fu-sem"><p>O gráfico do TradingView não abriu nesta conexão.</p><a href="https://br.tradingview.com/symbols/BMFBOVESPA-${k}1!/" target="_blank" rel="noopener nofollow">Abrir o ${k} no TradingView ›</a></div>`;
