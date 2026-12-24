@@ -1,0 +1,55 @@
+# TEMPORÁRIO: só existe no branch previa/ferramentas-exemplo. Fotos do exemplo, conferência do que o Pages publica e teste junto com o axe-core.
+name: Prévia ferramentas
+on:
+  push:
+    branches: [previa/ferramentas-exemplo]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+      - run: |
+          python3 tests/csp_guarda.py
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/previa_exemplo.cjs "$RUNNER_TEMP/fotos"
+      - if: always()
+        run: |
+          mkdir -p /tmp/f && cd /tmp/f && git init -q -b previa/ferramentas-fotos && cp "$RUNNER_TEMP"/fotos/*.png . && git add . 
+          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Fotos da prévia (temporário)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previa/ferramentas-fotos
+  publicado:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with: { source: ./, destination: ./_site }
+      - run: |
+          for a in .claude .mwgrc; do test -e "_site/$a" && { echo "::error::$a seria publicado"; exit 1; } || echo "$a fora do site"; done
+          grep -rlE 'web-quality-skills|modern-web-guidance' _site --include=*.html | head || true
+          ls -la _site/assets/vendor/lightweight-charts
+          grep -rl 'lightweight-charts-5' _site --include=*.html --include=*.js | grep -v '^_site/assets/vendor/' || true
+  junto-com-axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: melhoria/acessibilidade }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/acessibilidade.cjs http://localhost:8766
