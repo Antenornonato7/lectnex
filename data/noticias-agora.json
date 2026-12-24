@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-24",
-  "atualizado_em": "2026-12-24T12:38-03:00",
+  "atualizado_em": "2026-12-24T13:08-03:00",
   "dolar": {
    "anterior": 5.6492,
    "pontos": [
@@ -36,6 +36,10 @@
     [
      "09:50",
      5.6474
+    ],
+    [
+     "12:20",
+     5.6487
     ],
     [
      "12:20",
@@ -86,6 +90,18 @@
      "ITUB4"
     ],
     "dolar30": 0.02
+   },
+   {
+    "hora": "12:46",
+    "titulo": "Ajuste fiscal que faz o PIB crescer não é mito",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/braulio-borges/2026/12/ajuste-fiscal-que-faz-o-pib-crescer-nao-e-mito.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
    }
   ]
  },
@@ -177,6 +193,17 @@
     "EQTL3",
     "ITUB4"
    ]
+  },
+  {
+   "titulo": "Ajuste fiscal que faz o PIB crescer não é mito",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/braulio-borges/2026/12/ajuste-fiscal-que-faz-o-pib-crescer-nao-e-mito.shtml",
+   "publicado": "2026-12-24T12:46-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -186,7 +213,7 @@
    "em": "2026-12-24T11:53:23+00:00"
   }
  ],
- "atualizado_em": "2026-12-24T12:38-03:00",
+ "atualizado_em": "2026-12-24T13:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -197,6 +224,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Ajuste fiscal que faz o PIB crescer não é mito",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/braulio-borges/2026/12/ajuste-fiscal-que-faz-o-pib-crescer-nao-e-mito.shtml",
+   "publicado": "2026-12-24T12:46-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Conselho da Equatorial (EQTL3) aprova investimento de R$ 3,2 bi do Itaú em subsidiária de distribuição",
    "fonte": "Money Times",
@@ -222,19 +260,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Petrobras (PETR4): Plataforma P-79, do pré-sal, atinge topo de produção dois meses antes do esperado",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTmg3ZjhPYzlXcW12emNLSHZNQTFhSjVFVHRDMUxBYk1OeEFLdkx1VTFvSkEyVmdhdTQ0Q0owcE9jUWR6VXNkaVJuLVRCNDBLejMzSmE2ZEtNMlZPYzVIbGFoRDhHOFlBaERLQm9PXzVUemcyZmsxZER5TG5YMHdzLWRHN3JIUGlzR0RvZUFlRUVzX0Z3WndwZi1rbE1kOXU0dnYwajR1S0M0ZlpoSmdOekFVLXVWR3pOVHQ2cg?oc=5",
-   "publicado": "2026-12-24T11:06-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
   }
  ]
 }
