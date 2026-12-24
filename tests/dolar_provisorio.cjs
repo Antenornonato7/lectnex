@@ -88,6 +88,11 @@ async function cenario(b, { nome, agora, aovivo, dia, pagina, sel }) {
     const ofi = arquivada(vivo, { pregao: '2026-12-21', valor: 5.7012, variacao: 0.74, fonte: 'Leitura do Dia de 22/12', edicao: '2026-12-22' });
     t = await cenario(b, { nome: 'home terça 8h (oficial chegou)', agora: '2026-12-22T08:00:00-03:00', aovivo: vivo, dia: ofi, pagina: 'index.html', sel: '#fx-lista' });
     confere(/5,7012/.test(t) && !/provisório/i.test(t), `home terça 8h: oficial R$ 5,7012 sem selo: "${t.slice(0, 160)}"`);
+    // dia sem pregão (24/12): a coleta traz só o câmbio internacional do dia; o quadro mostra o último pregão, com a data dele
+    const vespera = { data: '2026-12-24', atualizado_em: '2026-12-24T11:40-03:00', dolar: { anterior: 5.7012, pontos: [['09:00', 5.61], ['09:05', 5.62], ['09:53', 5.6]] }, marcadores: [] };
+    const quarta = arquivada(serie('2026-12-23'), { pregao: '2026-12-23', valor: 5.7012, variacao: 0.74, fonte: 'Leitura do Dia de 24/12', edicao: '2026-12-24' });
+    t = await cenario(b, { nome: 'home em dia sem pregão (24/12)', agora: '2026-12-24T11:40:00-03:00', aovivo: vespera, dia: quarta, pagina: 'index.html', sel: '#quadro' });
+    confere(/FECHAMENTO qua 23\/12/i.test(t) && /5,7012/.test(t) && !/5,60/.test(t) && !/24\/12/.test(t), `home em 24/12 mostra o fechamento de qua 23/12: "${t.slice(0, 160)}"`);
     t = await cenario(b, { nome: 'O que mexeu 18h', agora: '2026-12-21T18:00:00-03:00', aovivo: vivo, pagina: 'hoje.html', sel: '#hj-resumo' });
     confere(/provisório/i.test(t), `O que mexeu 18h com selo provisório: "${t.slice(0, 200)}"`);
     await b.close();

@@ -505,7 +505,8 @@
     function aplicarAoVivo(n) {
         if (!n) return;
         // a série ao vivo do mesmo dia já arquivado não substitui o arquivo (lá está o fechamento oficial do dólar)
-        if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !arquivado(n.mercado)) MKT.serie = n.mercado;
+        // dia sem pregão (24/12, feriado): o Yahoo segue com o câmbio internacional; o quadro mostra o último pregão, com a data dele
+        if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !arquivado(n.mercado) && LX.isBusinessDay(LX.parseISO(n.mercado.data || hojeISO()))) MKT.serie = n.mercado;
         MKT.noticias = [...(n.noticias || []), ...(n.hoje || [])].filter((x, i, l) => x && x.titulo && l.findIndex(y => y.titulo === x.titulo) === i);
     }
     const buscarAoVivo = () => deMinuto(AOVIVO).then(n => n || deMinuto('data/noticias-agora.json')).then(aplicarAoVivo);
