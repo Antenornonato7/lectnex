@@ -1,0 +1,33 @@
+# TEMPORÁRIO: só na branch melhoria/acessibilidade, para medir e fotografar a prévia. Apagar antes de juntar na main.
+name: Prévia axe
+on:
+  push:
+    branches: ['melhoria/acessibilidade']
+permissions:
+  contents: read
+concurrency:
+  group: previa-axe
+  cancel-in-progress: true
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.48.2 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Axe
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          AXE_JSON=/tmp/axe.json node tests/acessibilidade.cjs http://localhost:8766 || true
+      - name: Achados
+        if: always()
+        run: |
+          echo "@@INICIO"; gzip -9c /tmp/axe.json | base64 -w 4000; echo "@@FIM"
