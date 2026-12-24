@@ -1,6 +1,6 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 (async () => { const b = await chromium.launch(), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
- for (const w of ['adv', 'sym', 'mini', 'info']) for (const [n, W] of [['cel', 390], ['pc', 900]]) for (const t of n === 'cel' ? ['light', 'dark'] : ['light']) {
+ for (const w of ['so1', 'so2', 'adv2', 'sq']) for (const [n, W] of [['cel', 390], ['pc', 610]]) for (const t of n === 'cel' ? ['light', 'dark'] : ['light']) {
   const p = await b.newPage({ viewport: { width: W, height: 800 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
   p.on('console', m => m.type() === 'error' && console.log(w, m.text().slice(0, 200)));
   await p.goto(`http://localhost:8766/diag-tv.html?w=${w}&t=${t}`); await p.waitForTimeout(9000);
