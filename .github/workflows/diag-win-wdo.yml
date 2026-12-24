@@ -13,7 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           command -v ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
-          python3 scripts/videos_index.py; git status --short; ls -la data/videos; head -40 data/videos.json; python3 scripts/videos_index.py; git status --short
+          python3 - <<'P'
+          import sys; sys.path.insert(0,'scripts')
+          import videos_index as v
+          pg=v.baixar(v.SHORTS,(5,)); print('RESERVA'); [print(e) for e in v.ler_pagina(pg,[])]
+          P
+          python3 scripts/videos_index.py; git status --short; ls -la data/videos; head -60 data/videos.json; python3 scripts/videos_index.py; git status --short
       - run: |
           mkdir -p /tmp/g && cp -r data/videos data/videos.json /tmp/g && cd /tmp/g && git init -q -b previa/win-wdo-indice && git add .
           git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Índice (temporário)"
