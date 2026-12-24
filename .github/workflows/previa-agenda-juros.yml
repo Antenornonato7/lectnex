@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 22 }
       - run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
           npx playwright install --with-deps --only-shell chromium >/dev/null
       - run: |
           D=.; [ "${{ matrix.que }}" = antes ] && D=_main
@@ -41,7 +41,7 @@ jobs:
         with: { node-version: 22 }
       - run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
           npx playwright install --with-deps --only-shell chromium >/dev/null
           python3 -m http.server 8766 >/dev/null 2>&1 & sleep 1
           node tests/espaco_vazio.cjs http://localhost:8766; node tests/coerencia_home.cjs http://localhost:8766; node tests/dolar_provisorio.cjs http://localhost:8766; AXE_PAGINAS=index.html,macro.html,macro.html#juros,macro.html#regimes node tests/acessibilidade.cjs http://localhost:8766 || true
