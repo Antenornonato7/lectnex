@@ -15,7 +15,7 @@
   }
  ],
  "conhecidos": [
-  {"dominio": "lectnex.com", "checagem": "DMARC", "nivel": "FAIL", "texto": "No DMARC record", "desde": "2026-12-24", "nota": "Falta criar o TXT _dmarc na Namecheap. Decisão do Antenor."},
+  {"dominio": "lectnex.com", "checagem": "DMARC", "nivel": "FAIL", "texto": "No DMARC record", "desde": "2026-12-24", "nota": "Falta criar o TXT _dmarc na Namecheap."},
   {"dominio": "lectnex.com", "checagem": "SPF", "nivel": "WARN", "texto": "Soft fail (~all)", "desde": "2026-12-24", "nota": "Padrão do encaminhamento da Namecheap."},
   {"dominio": "lectnex.com", "checagem": "DKIM", "nivel": "WARN", "texto": "No key at common selectors", "desde": "2026-12-24", "nota": "Domínio só encaminha e-mail."},
   {"dominio": "lectnex.com.br", "checagem": "DMARC", "nivel": "WARN", "texto": "p=quarantine, no aggregate reports", "desde": "2026-12-24", "nota": "Protege (quarentena), só não manda relatórios."},
