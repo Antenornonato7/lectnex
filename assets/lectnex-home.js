@@ -166,7 +166,7 @@
 
     /* ================= quadro que muda com a hora ================= */
     // antes da abertura: o exterior de hoje (robô das 8h40; antes dele, os números da Leitura do Dia, das 7h30)
-    const NOMES_EXT = [[/s&p/i, 'S&P futuro'], [/nasdaq/i, 'Nasdaq futuro'], [/dxy|d[oó]lar global/i, 'Dólar global'], [/brent/i, 'Brent'], [/ewz/i, 'Brasil em NY (EWZ)'],
+    const NOMES_EXT = [[/s&p/i, 'S&P futuro'], [/nasdaq/i, 'Nasdaq futuro'], [/dxy|d[oó]lar global/i, 'Dólar global'], [/brent/i, 'Brent'], [/ewz/i, 'Brasil em NY'],
         [/stoxx|europa/i, 'Europa'], [/xangai|china/i, 'China'], [/nikkei|jap/i, 'Japão'], [/ouro/i, 'Ouro']];
     const nomeExt = n => { const i = NOMES_EXT.findIndex(([re]) => re.test(n)); return i < 0 ? [99, n.replace(/\s*\(.*?\)/g, '')] : [i, NOMES_EXT[i][1]]; };
     function exterior() {
@@ -180,8 +180,8 @@
         if (A.filter(x => x && x.var != null).length >= 4) {
             itens = A.filter(x => x && x.var != null).map(x => { const [i, nome] = nomeExt(x.nome); return { i, nome, v: x.var, casas: 2, nivel: i === 2 ? LX.num(x.preco, 2) : i === 3 ? 'US$ ' + LX.num(x.preco, 2) : '' }; });
             // Brent: no Yahoo a variação mistura dois vencimentos do contrato; quando a Leitura do Dia traz a da imprensa, vale a dela
-            const br = daLeitura.find(x => x.i === 3); if (br) itens = itens.filter(x => x.i !== 3).concat(br);
-            const ewz = daLeitura.find(x => x.i === 4); if (ewz) itens.push(ewz);
+            const daHora = x => x && Object.assign(x, { nivel: hL ? hL[1] : x.nivel }), br = daHora(daLeitura.find(x => x.i === 3)); if (br) itens = itens.filter(x => x.i !== 3).concat(br);
+            const ewz = daHora(daLeitura.find(x => x.i === 4)); if (ewz) itens.push(ewz);
             const t = A.map(x => x.quando).filter(Boolean).sort().pop(); if (t) quando = hh(new Date(t));
         }
         itens = itens.sort((a, b) => a.i - b.i).slice(0, 6); if (itens.length % 2) itens.pop();
@@ -206,7 +206,7 @@
             $('qd-ext').innerHTML = q.ext.itens.map(x => `<li><span class="lx-hm-rot">${esc(x.nome)}${x.nivel ? ` <span class="lx-hm-niv">${esc(x.nivel)}</span>` : ''}</span><strong class="lx-hm-num ${corV(x.v)}">${sinal(x.v)}${LX.num(Math.abs(x.v), x.casas)}%</strong></li>`).join('');
             const linha = (nome, d, pre, dec) => d && d.preco != null ? `<span>${nome} <b class="lx-hm-mono">${pre}${LX.num(d.preco, dec)}</b> <b class="lx-hm-mono ${corV(d.var)}">${pctTxt(d.var)}</b>${d.prov ? ' ' + LX.seloProvisorio() : ''}</span>` : '';
             const ontem = LX.iso(LX.addDays(LX.todayBRT(), -1));
-            $('qd-ontem').innerHTML = `<span class="lx-hm-rot">${ref === ontem ? 'Ontem fechou' : `Fechamento de ${semDm(ref)}`}${q.esperando ? ' · os preços de hoje entram em alguns minutos' : ''}</span>` + linha('Ibovespa', ib, '', 0) + linha('Dólar', us, 'R$ ', 4);
+            $('qd-ontem').innerHTML = `<span class="lx-hm-rot">${ref === ontem ? 'Ontem fechou' : `Fechamento de ${semDm(ref)}`}${q.esperando ? ' · os de hoje entram já já' : ''}</span>` + linha('Ibovespa', ib, '', 0) + linha('Dólar', us, 'R$ ', 4);
             return;
         }
         const ult = [ib, us].filter(d => d && d.data === hoje).map(d => d.hora).filter(Boolean).sort().pop();
