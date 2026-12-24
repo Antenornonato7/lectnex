@@ -1,0 +1,47 @@
+# TEMPORÁRIO: só existe no branch previa/win-wdo.
+name: Prévia WIN WDO
+on:
+  push:
+    branches: [previa/win-wdo]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: { que: [antes, depois] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: _main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium >/dev/null
+      - run: |
+          D=.; [ "${{ matrix.que }}" = antes ] && D=_main
+          python3 -m http.server 8766 -d $D >/dev/null 2>&1 & sleep 1
+          timeout 240 node tests/previa_fotos.cjs http://localhost:8766 "$RUNNER_TEMP/f" ${{ matrix.que }}
+      - if: always()
+        run: |
+          B=previa/win-wdo-fotos-${{ matrix.que }}
+          mkdir -p /tmp/g && cd /tmp/g && git init -q -b $B && cp "$RUNNER_TEMP"/f/*.png . ; git add .
+          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Fotos da prévia (temporário)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $B
+  extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium >/dev/null
+          python3 -m http.server 8766 >/dev/null 2>&1 & sleep 1
+          node tests/espaco_vazio.cjs http://localhost:8766; node tests/coerencia_home.cjs http://localhost:8766; node tests/primeira_tela.cjs http://localhost:8766/ /tmp/t.png || true
