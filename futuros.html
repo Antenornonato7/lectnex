@@ -1283,7 +1283,7 @@
                 const ratio = pt(fU) / pt(kelly);
                 $('rk-kstats').innerHTML =
                     tile('Kelly (ótimo teórico)', LX.pct(kelly * 100, 1), 'arriscar isso maximiza o crescimento', 'text-lect-teal') +
-                    tile('½ Kelly', LX.pct(kelly * 50, 1), '~75% do crescimento, bem menos recuo', 'text-sky-600') +
+                    tile('½ Kelly', LX.pct(kelly * 50, 1), '~75% do crescimento, bem menos recuo', 'rk-meio-kelly') +
                     tile('Seu risco atual', LX.pct(fU * 100, 2), `${LX.num(kelly > 0 ? fU / kelly : 0, 2)}× Kelly`, fU > kelly ? 'text-rose-600' : fU > kelly / 2 ? 'text-lect-orange' : 'text-emerald-600') +
                     tile('Seu crescimento', isFinite(ratio) ? LX.pct(Math.max(-999, ratio * 100), 0) : '—', 'do máximo possível', ratio >= 0 ? '' : 'text-rose-600');
             } else {

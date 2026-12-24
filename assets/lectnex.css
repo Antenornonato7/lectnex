@@ -183,7 +183,7 @@ p, li, dd { text-wrap: pretty; }
 .dark .pg-btn { border-color: #1E2D42; }
 .pg-btn:hover:not(:disabled) { border-color: #009988; color: #009988; }
 .pg-btn:disabled { opacity: .4; cursor: not-allowed; }
-.pg-btn-teal { background: #009988; border-color: #009988; color: #fff; }
+.pg-btn-teal { background: #00796C; border-color: #00796C; color: #fff; }
 .pg-btn-teal:hover:not(:disabled) { background: #00756C; color: #fff; }
 .pg-btn-verde { background: #059669; border-color: #059669; color: #fff; font-size: .85rem; }
 .pg-btn-verde:hover:not(:disabled) { background: #047857; color: #fff; border-color: #047857; }
@@ -1080,3 +1080,8 @@ html:not(.dark) .bg-lect-orange.text-lect-navy { color: #fff; }
 .dark .text-amber-600:not([class*="dark:text-"]) { color: #FFB14A; }
 .dark button[class~="dark:bg-lect-tealDark"].text-white { color: var(--lx-on-primary); }
 .text-white.bg-slate-500 { background-color: #53657D; }
+/* Academia, Simulador e Futuros: o texto pequeno usa o tom escuro que o resto do site já usa; ícones, barras e bordas ficam na cor viva */
+:root { --ac-A: #00796C; --ac-B: #B45309; --ac-C: #4F46E5; --ac-A-selo: #00796C; --ac-B-selo: #B45309; --ac-C-selo: #4F46E5; }
+html.dark { --ac-A: #19D3C5; --ac-B: #FFB14A; --ac-C: #A5ACFA; }
+html:not(.dark) .pg-vel.pg-on, html:not(.dark) .pg-btn:not(.pg-btn-teal, .pg-btn-verde, .pg-btn-vermelho):hover:not(:disabled) { color: #00796C; border-color: #00796C; }
+.rk-meio-kelly { color: var(--lx-info-text); }
