@@ -1,0 +1,20 @@
+# TEMPORÁRIO
+name: Diag WIN WDO
+on:
+  push:
+    branches: [previa/win-wdo-diag2]
+permissions:
+  contents: write
+jobs:
+  indice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
+          python3 scripts/videos_index.py; git status --short; ls -la data/videos; head -40 data/videos.json; python3 scripts/videos_index.py; git status --short
+      - run: |
+          mkdir -p /tmp/g && cp -r data/videos data/videos.json /tmp/g && cd /tmp/g && git init -q -b previa/win-wdo-indice && git add .
+          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Índice (temporário)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previa/win-wdo-indice
