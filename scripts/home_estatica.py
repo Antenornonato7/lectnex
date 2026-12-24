@@ -1,11 +1,12 @@
 """Mercado Hoje (index.html) com conteúdo real já no HTML, para buscadores e IAs que não rodam JavaScript.
 
 Preenche, no próprio HTML, os mesmos blocos que o JavaScript monta ao abrir a página (que depois os substitui pelos
-valores ao vivo): a manchete e os dois destaques da Leitura do Dia e uma linha "Último fechamento" com Ibovespa,
-dólar e Selic, sempre com a data. Nada de texto escondido: é o mesmo conteúdo que a pessoa vê.
-Fontes: data/leitura.json, data/dias/<último pregão>.json, LX.copom2026 (Selic). Roda no workflow "Arquivo da Leitura".
+valores ao vivo): a Leitura do Dia (título e até três pontos) e o último fechamento do Ibovespa e do dólar, sempre com a
+data. Nada de texto escondido: é o mesmo conteúdo que a pessoa vê.
+Fontes: data/leitura.json e data/dias/<último pregão>.json. Roda no workflow "Arquivo da Leitura".
 Uso: python3 scripts/home_estatica.py  (imprime PAGINAS=index.html se mudou)
 """
+import datetime as dt
 import glob
 import html
 import json
@@ -45,49 +46,46 @@ def main():
         lt = None
     if lt and lt.get('data') and (lt.get('titulo') or lt.get('resumo')):
         a, m, d = lt['data'].split('-')
-        s = troca(s, 'ms-resumo-quando', f'Leitura do Dia · {d}/{m}/{a}')
-        s = troca(s, 'ms-resumo-t', e(lt.get('titulo') or lt['resumo'][0]))
-        pts = [(p.get('titulo') or '', p.get('texto') or '') for p in (lt.get('pontos') or [])][:2]
-        forte = lambda t: f'<strong class="block text-slate-900 dark:text-white">{e(t)}</strong>' if t else ''
-        s = troca(s, 'ms-pontos', ''.join(
-            f'<li class="min-w-0 text-sm leading-snug text-slate-700 dark:text-slate-300 pl-3 border-l-2 border-lect-teal/60">'
-            f'{forte(t)}<span class="line-clamp-3">{e(x)}</span></li>' for t, x in pts))
-        s = re.sub(r'(<a id="ms-analise" href=")[^"]*(")', rf'\g<1>leitura/{lt["data"]}.html\g<2>', s)
-        # manchete estática da capa editorial (v3.1): a Leitura do Dia, com data e link para a edição arquivada.
-        # Ao abrir a página, o JavaScript troca pela manchete ao vivo do noticiário; sem JavaScript, fica esta.
+        g = re.search(r'T(\d{2}):(\d{2})', lt.get('gerado_em') or '')
+        hora = f' · <i>{int(g.group(1))}h{g.group(2)}</i>' if g else ''
         tit = lt.get('titulo') or lt['resumo'][0]
-        sub = (lt.get('resumo') or [''])[0] if lt.get('titulo') else ''
-        s = troca(s, 'ed-lead', f'<span class="lx-ed-cat">Leitura do Dia · {d}/{m}/{a}</span>'
-                  f'<h2 class="lx-ed-manchete"><a href="leitura/{e(lt["data"])}.html">{e(tit)}</a></h2>'
-                  + (f'<p class="lx-ed-meta">{e(sub)}</p>' if sub else '')
-                  + '<p class="lx-ed-meta">Análise do Lectnex · <a href="leitura/" class="lx-ed-fonte">todas as edições</a></p>')
-    # último pregão arquivado
+        # mesmo desenho de leitura() em assets/lectnex-home.js; data-edicao evita que o JavaScript refaça o que já está certo
+        s = re.sub(r'(<article id="ed-lead"[^>]*?)(?: data-edicao="[^"]*")?>', lambda x: f'{x.group(1)} data-edicao="{e(lt["data"])} {e(lt.get("gerado_em") or "")}">', s, count=1)
+        s = re.sub(r'<span class="lx-ed-cat">Leitura do Dia.*?</span>', lambda x: f'<span class="lx-ed-cat">Leitura do Dia · {d}/{m}{hora}</span>', s, count=1)
+        s = re.sub(r'<h2 class="lx-ed-manchete">.*?</h2>', lambda x: f'<h2 class="lx-ed-manchete"><a href="leitura/{e(lt["data"])}.html">{e(tit)}</a></h2>', s, count=1, flags=re.S)
+        s = troca(s, 'ed-pontos', ''.join(f'<li><strong>{e(p.get("titulo"))}</strong> <span>{e(p.get("texto"))}</span></li>' for p in (lt.get('pontos') or [])[:3]))
+        s = re.sub(r'(<a id="ed-analise"[^>]*href=")[^"]*(")', lambda x: f'{x.group(1)}leitura/{e(lt["data"])}.html{x.group(2)}', s, count=1)
+    # último pregão arquivado: o quadro começa pelo fechamento; o JavaScript troca pelo pré-mercado ou pelo pregão
     dias = sorted(glob.glob(os.path.join(R, 'data/dias/????-??-??.json')))
-    itens = []
     if dias:
         sess = json.load(open(dias[-1], encoding='utf-8'))
         cambio.normalizar(sess, R)
         a, m, d = sess['data'].split('-')
-        for k, nome, casas, pre in (('ibov', 'Ibovespa', 0, ''), ('dolar', 'Dólar comercial', 4, 'R$ ')):
+        itens = []
+        for k, nome, casas, pre in (('ibov', 'Ibovespa', 0, ''), ('dolar', 'Dólar', 4, 'R$ ')):
             x = sess.get(k) or {}
             if x.get('pontos'):
                 u = x['pontos'][-1][1]
-                # dólar sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório (o JavaScript da página
-                # tira o selo sozinho quando o oficial chega ou o pregão seguinte abre; este texto vale para quem abre sem JavaScript)
-                rot = ('fechamento oficial de' if x.get('oficial') else 'fechamento provisório de') if k == 'dolar' else 'fechamento de'
-                v = f' <span class="text-xs">({pct((u / x["anterior"] - 1) * 100)})</span>' if x.get('anterior') else ''
-                itens.append(f'<li class="py-2 px-2 sm:px-4 first:pl-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">{nome}</span>'
-                             f'<span class="block text-sm sm:text-[15px] font-semibold tabular-nums">{pre}{num(u, casas)}{v}</span>'
-                             f'<span class="block font-mono text-[10px] text-slate-600 dark:text-slate-400">{rot} {d}/{m}/{a}</span></li>')
-    js = open(os.path.join(R, 'assets/lectnex-core.js'), encoding='utf-8').read()
-    cp = re.findall(r"\['(\d{4})-(\d{2})-(\d{2})',\s*'([\d,]+)%", re.search(r'LX\.copom2026\s*=\s*\[(.*?)\];', js, re.S).group(1))
-    if cp:
-        a, m, d, v = cp[-1]
-        itens.append(f'<li class="py-2 px-2 sm:px-4"><span class="block font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">Selic</span>'
-                     f'<span class="block text-sm sm:text-[15px] font-semibold tabular-nums">{v}%</span>'
-                     f'<span class="block font-mono text-[10px] text-slate-600 dark:text-slate-400">meta · Copom de {d}/{m}/{a}</span></li>')
-    if itens:
-        s = troca(s, 'fx-lista', '\n                ' + ''.join(itens) + '\n            ')
+                v = (u / x['anterior'] - 1) * 100 if x.get('anterior') else None
+                cor = ' lx-ed-pos' if v and v > 0 else ' lx-ed-neg' if v and v < 0 else ''
+                # dólar sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório
+                prov = ' <span class="lx-prov">provisório</span>' if k == 'dolar' and not x.get('oficial') else ''
+                itens.append(f'<li><span class="lx-hm-rot">{nome}</span><strong class="lx-hm-num">{pre}{num(u, casas)}</strong>'
+                             f'<span class="lx-hm-var{cor}">{pct(v) if v is not None else ""}</span>{prov}</li>')
+        if itens:
+            s = troca(s, 'fx-lista', ''.join(itens))
+            s = troca(s, 'qd-hora', f'{DIAS[dt.date(int(a), int(m), int(d)).weekday()][:3]} {d}/{m}')
+    # agenda dos próximos dias junto com a página: eventos e Plantão já nascem na tela, sem empurrar o que está embaixo
+    try:
+        cal = json.load(open(os.path.join(R, 'data/calendario.json'), encoding='utf-8'))
+        hoje = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
+        ate = (hoje + dt.timedelta(days=10)).isoformat()
+        evs = [{c: x[c] for c in ('data', 'hora', 'pais', 'evento', 'importancia', 'consenso', 'anterior', 'resultado', 'impacto', 'tipo') if x.get(c) is not None}
+               for x in cal.get('eventos', []) if hoje.isoformat() <= x.get('data', '') <= ate]
+        bruto = json.dumps({'eventos': evs}, ensure_ascii=False).replace('<', '\\u003c')
+        s = re.sub(r'(<script type="application/json" id="agenda-pronta">).*?(</script>)', lambda x: x.group(1) + bruto + x.group(2), s, count=1, flags=re.S)
+    except Exception as err:
+        print(f'::warning::Agenda não entrou no HTML da home: {err}')
     antigo = open(arq, encoding='utf-8').read()
     if s != antigo:
         open(arq, 'w', encoding='utf-8').write(s)

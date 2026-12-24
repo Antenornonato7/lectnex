@@ -53,7 +53,7 @@ HEAD = '''<!DOCTYPE html>
     <header id="lx-header"></header>
     <main>
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <nav class="font-mono text-[11px] text-slate-500"><a href="futuros.html" class="hover:text-lect-teal">Futuros B3</a> / {{CRUMB}}</nav>
+            <nav class="font-mono text-[11px] text-slate-500"><a href="futuros.html" class="hover:text-lect-teal">WIN &amp; WDO</a> / {{CRUMB}}</nav>
             <span class="term-label text-lect-teal font-bold block mt-3">{{EYEBROW}}</span>
             <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight mt-1">{{H1}}</h1>
             <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">{{LEAD}}</p>
@@ -108,7 +108,7 @@ def pagina(arq, t, d, crumb, eyebrow, h1, lead, body, faq, relacionadas, nota, j
         {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Lectnex', 'url': BASE, 'logo': BASE + 'assets/brand/icon-512.png'},
         {'@type': 'WebPage', 'name': h1, 'description': d, 'url': url, 'inLanguage': 'pt-BR', 'dateModified': REVISAO[arq][0], 'publisher': {'@id': BASE + '#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Futuros B3', 'item': BASE + 'futuros.html'},
+            {'@type': 'ListItem', 'position': 1, 'name': 'WIN & WDO', 'item': BASE + 'futuros.html'},
             {'@type': 'ListItem', 'position': 2, 'name': crumb, 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in faq]}]}
     faq_html = ''.join(f'<div><dt class="font-semibold">{q}</dt><dd class="mt-1 text-slate-600 dark:text-slate-300">{a}</dd></div>' for q, a in faq)

@@ -143,7 +143,7 @@
                 '<strong>Acerto mínimo para empatar</strong> = 1 ÷ (1 + retorno). Em 1:2, basta acertar mais de 33,3%.'
             ],
             widget: 'expect',
-            practice: 'Depois de achar uma expectativa positiva, o próximo passo é decidir quanto arriscar por trade. A calculadora de risco e a curva de Kelly em Futuros B3 fazem isso com seus números.',
+            practice: 'Depois de achar uma expectativa positiva, o próximo passo é decidir quanto arriscar por trade. A calculadora de risco e a curva de Kelly em WIN & WDO fazem isso com seus números.',
             link: ['Abrir a calculadora de risco e a curva de Kelly', 'futuros.html#risco'],
             quiz: { q: 'Com relação risco:retorno de 1:3, qual o acerto mínimo para não perder dinheiro (sem custos)?', opts: ['50%', '33,3%', '25%', '75%'], a: 2, why: '1 ÷ (1 + 3) = 25%. Acima disso a expectativa é positiva.' }
         },

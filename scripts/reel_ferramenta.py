@@ -35,7 +35,7 @@ FERRAMENTAS = [
      'O gráfico do Ibovespa e do dólar com as manchetes marcadas na hora em que saíram.', '#noticias'),
     ('vencimento', 'vencimento-mini-indice-mini-dolar.html', 'main', 'Quando vence o mini índice e o mini dólar?',
      'As próximas datas, o último pregão e a contagem regressiva para virar de contrato.', '#minidolar'),
-    ('agenda', 'index.html#agenda', '#agenda', 'Qual notícia pode mexer no mercado hoje?',
+    ('agenda', 'index.html#eventos', '#eventos', 'Qual notícia pode mexer no mercado hoje?',
      'A agenda do dia com o horário de cada dado e o que costuma acontecer com WIN e WDO.', '#agendaeconomica'),
     ('diario', 'futuros.html#diario', '#diario', 'Você anota seus trades? Quem anota erra menos.',
      'Um diário de trades grátis no navegador, ligado à calculadora de IR.', '#diariodetrade'),

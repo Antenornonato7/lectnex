@@ -100,7 +100,7 @@ def msg_agenda(cal, data_iso, flag=None):
         imp = ' ⚠️' if (e.get('importancia') or 1) >= 3 else ''
         cons = f' · consenso {e["consenso"]}' if e.get('consenso') else ''
         linhas.append(f'`{e.get("hora") or "dia"}` {flag.get(e.get("pais"), "")} {e["evento"]}{cons}{imp}')
-    linhas += ['', '⚠️ = alto impacto · [Calendário completo](<https://lectnex.com.br/#cal-wrap>)', '*Educacional. Não é recomendação.*']
+    linhas += ['', '⚠️ = alto impacto · [Calendário completo](<https://lectnex.com.br/semana/>)', '*Educacional. Não é recomendação.*']
     return '\n'.join(linhas)
 
 

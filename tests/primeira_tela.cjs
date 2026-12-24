@@ -1,5 +1,5 @@
 // Teste dos "15 segundos" (combinado em 20/11/2026): num celular de 360 px, sem rolar, a primeira tela precisa mostrar
-// o estado da B3, a manchete do dia e o próximo horário importante (desde 17/12/2026, nos blocos da home editorial). Uso: node tests/primeira_tela.cjs [url] [saida.png]
+// o estado da B3, a manchete do dia e o próximo horário importante (desde 24/12/2026, na linha da B3 da home limpa; à noite, o próximo horário é o da reabertura). Uso: node tests/primeira_tela.cjs [url] [saida.png]
 // Sai com código 1 (e imprime o motivo) se algo não aparecer.
 const { chromium } = require('playwright');
 const URL = process.argv[2] || 'https://lectnex.com.br/', PNG = process.argv[3] || 'primeira-tela.png';
@@ -17,9 +17,9 @@ const W = 360, H = 780;
     // 23/12/2026: a barra fixa de baixo (Mercado, Macro, Futuros...) cobre o fim da tela; o que fica atrás dela não conta como visível
     const tb = document.getElementById('lx-tabbar'), tbr = tb && getComputedStyle(tb).position === 'fixed' && tb.getBoundingClientRect(), fim = tbr && tbr.height > 0 && tbr.top < H ? tbr.top : H;
     const vis = (el, linha) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.top >= 0 && (linha ? b.top + 24 : b.bottom) <= fim; };
-    const pl = document.getElementById('ed-plantao'), b3 = document.getElementById('ed-b3'), man = document.querySelector('#ed-lead .lx-ed-manchete'), ev = pl && !pl.hidden ? pl : document.querySelector('#ed-prox .lx-ed-meta');
+    const pl = document.getElementById('ed-plantao'), b3 = document.getElementById('ed-b3'), man = document.querySelector('#ed-lead .lx-ed-manchete'), ev = pl && !pl.hidden ? pl : document.querySelector('#ed-prox .lx-ed-meta') || (b3 && /\d{1,2}h/.test(b3.innerText) ? b3 : null);
     return {
-      b3: !!b3 && vis(b3) && /Aberta|Fechada|Pré-abertura|Encerrada/.test(b3.innerText), b3t: b3 ? b3.innerText.replace(/\s+/g, ' ') : '',
+      b3: !!b3 && vis(b3) && /B3 (abre|aberta|fechada|encerrada)/i.test(b3.innerText), b3t: b3 ? b3.innerText.replace(/\s+/g, ' ') : '',
       manchete: !!man && vis(man) && man.innerText.trim().length > 10 && !/Carregando/.test(man.innerText), mt: man ? man.innerText : '',
       horario: !!ev && vis(ev, true) && /\d{1,2}h|aguardando|Nenhum (evento|dado)|a definir/i.test(ev.innerText), ht: ev ? ev.innerText.replace(/\s+/g, ' ').slice(0, 90) : ''
     };

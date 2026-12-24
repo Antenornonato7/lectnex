@@ -33,12 +33,12 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-macro.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Macro & Juros: Copom, Focus e Curva DI | Lectnex", "url": "https://lectnex.com.br/macro.html", "description": "Entenda o porquê do preço: ciclo da Selic, Boletim Focus ao vivo, leitura da curva DI, regimes de risco e o mapa “E se…?” de como cada notícia chega ao WIN e ao WDO.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261221a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261224b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261224a">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261224b">
 </head>
 <body data-page="macro" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -52,8 +52,25 @@
                 <img src="assets/hero/geo-macro.webp" sizes="360px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
             </div>
             <span class="term-label text-lect-teal font-bold">POLÍTICA MONETÁRIA · EXPECTATIVAS · CENÁRIOS</span>
-            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Macro &amp; Juros</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-400px)]">O porquê por trás do preço: o ciclo da Selic, o que o mercado espera no Focus, como ler a curva DI e como cada notícia costuma chegar ao WIN e ao WDO.</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Agenda &amp; Juros</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-400px)]">Os próximos dados que mexem no preço e o porquê por trás deles: o ciclo da Selic, o que o mercado espera no Focus, como ler a curva DI e como cada notícia costuma chegar ao WIN e ao WDO.</p>
+            <!-- PRÓXIMOS DADOS: os quatro seguintes da agenda (data/calendario.json); a semana completa fica em semana/ -->
+            <section id="mc-agenda" class="mt-5 lg:max-w-[calc(100%-400px)] bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark px-4 py-3" aria-labelledby="mc-ag-t">
+                <div class="flex items-baseline justify-between gap-2"><h2 id="mc-ag-t" class="term-label font-bold !mb-0">Próximos dados</h2><a href="semana/" class="text-sm font-bold text-lect-teal hover:underline">Agenda da semana ›</a></div>
+                <ol id="mc-ag-l" class="mt-1 min-h-[148px] divide-y divide-slate-200 dark:divide-lect-borderDark text-sm"></ol>
+            </section>
+            <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var ol = document.getElementById('mc-ag-l'), IMP = { 3: 'ALTO', 2: 'MÉDIO', 1: 'BAIXO' }, COR = { 3: 'text-rose-700 dark:text-rose-400', 2: 'text-amber-700 dark:text-amber-400', 1: 'text-slate-600 dark:text-slate-400' };
+                LX.dados('calendario').then(function (c) {
+                    var agora = Date.now(), hoje = LX.iso(LX.todayBRT()), l = ((c && c.eventos) || []).filter(function (e) { return !/^feriado/.test(e.tipo || '') && LX.eventoQuando(e) > agora; })
+                        .sort(function (a, b) { return LX.eventoQuando(a) - LX.eventoQuando(b); }).slice(0, 4);
+                    ol.innerHTML = l.length ? l.map(function (e) { var d = LX.parseISO(e.data), k = e.importancia || 1;
+                        return '<li class="py-2 flex gap-3"><span class="w-24 shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400 pt-0.5">' + (e.data === hoje ? 'hoje' : LX.weekday(d) + ' ' + LX.brShort(d)) + (/^\d/.test(e.hora || '') ? '<br>' + LX.esc(e.hora.replace(/^0/, '')) : '') + '</span><strong class="min-w-0 flex-1 font-semibold">' + LX.esc(e.evento) + '</strong><span class="shrink-0 text-[11px] font-bold pt-0.5 ' + (COR[k] || COR[1]) + '">' + (IMP[k] || IMP[1]) + '</span></li>'; }).join('')
+                        : '<li class="py-2">Nada marcado na agenda dos próximos dias.</li>';
+                });
+            });
+            </script>
             <!-- FAIXA DO COPOM: Selic, próxima reunião, Focus para a reunião e o que a curva embute (preenchida pelo script abaixo) -->
             <div id="faixa-copom" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2 lg:max-w-[calc(100%-400px)]" aria-label="Faixa do Copom">
                 <a href="copom.html" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 border-l-4 border-l-lect-navy dark:border-l-lect-teal hover:border-lect-teal">
@@ -274,7 +291,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261224a"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261224b"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();

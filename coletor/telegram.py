@@ -79,7 +79,7 @@ def msg_surpresa(ev):
               f'Saiu <b>{e(ev.get("resultado"))}</b>' + (f' · consenso {e(ev.get("consenso"))}' if ev.get('consenso') else '') + (f' · anterior {e(ev.get("anterior"))}' if ev.get('anterior') else '')]
     if s.get('reacao'):
         linhas += ['', f'Reação típica: {e(s["reacao"])}']
-    linhas += ['', f'<a href="{SITE}#cal-wrap">Calendário completo →</a>', '<i>Educacional. Não é recomendação.</i>']
+    linhas += ['', f'<a href="{SITE}semana/">Calendário completo →</a>', '<i>Educacional. Não é recomendação.</i>']
     return '\n'.join(linhas)
 
 

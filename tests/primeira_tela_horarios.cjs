@@ -1,5 +1,6 @@
 // Guarda da primeira tela no celular (23/12/2026), roda antes de toda publicação.
 // Promessa dos 15 segundos (20/11): num celular de 360 px, sem rolar, aparecem o estado da B3, a manchete e o próximo horário.
+// Desde 24/12/2026 (home limpa) a linha da B3 traz o estado e o próximo horário do dia; à noite, o próximo horário é o da reabertura.
 // O teste diário das 7h50 (primeira_tela.cjs) só via o site depois de publicado; este simula 3 momentos na cópia local:
 //   1. 7h50 do próximo dia útil com dado forte (Plantão + Abertura em 1 minuto, o caso que falhou em 21 e 23/12)
 //   2. 20 min depois do dado forte (pregão aberto, Plantão aguardando ou publicado)
@@ -39,9 +40,9 @@ const CEN = [[`${dia} 7h50`, new Date(`${dia}T07:50:00-03:00`)], [`${dia} 20 min
         // a barra fixa de baixo cobre o fim da tela: o que fica atrás dela não conta como visível (mesma regra de primeira_tela.cjs)
         const tb = document.getElementById('lx-tabbar'), tbr = tb && getComputedStyle(tb).position === 'fixed' && tb.getBoundingClientRect(), fim = tbr && tbr.height > 0 && tbr.top < H ? tbr.top : H;
         const vis = (el, linha) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.top >= 0 && (linha ? b.top + 24 : b.bottom) <= fim; };
-        const pl = document.getElementById('ed-plantao'), b3 = document.getElementById('ed-b3'), man = document.querySelector('#ed-lead .lx-ed-manchete'), ev = pl && !pl.hidden ? pl : document.querySelector('#ed-prox .lx-ed-meta');
+        const pl = document.getElementById('ed-plantao'), b3 = document.getElementById('ed-b3'), man = document.querySelector('#ed-lead .lx-ed-manchete'), ev = pl && !pl.hidden ? pl : document.querySelector('#ed-prox .lx-ed-meta') || (b3 && /\d{1,2}h/.test(b3.innerText) ? b3 : null);
         const y = el => el ? Math.round(el.getBoundingClientRect().bottom) : '-';
-        return { b3: !!b3 && vis(b3) && /Aberta|Fechada|Pré-abertura|Encerrada/.test(b3.innerText), man: !!man && vis(man) && man.innerText.trim().length > 10,
+        return { b3: !!b3 && vis(b3) && /B3 (abre|aberta|fechada|encerrada)/i.test(b3.innerText), man: !!man && vis(man) && man.innerText.trim().length > 10,
           ev: !!ev && vis(ev, true), fim, yb3: y(b3), yman: y(man), plantao: !!(pl && !pl.hidden), abertura: !!(document.getElementById('ed-abertura') && !document.getElementById('ed-abertura').hidden),
           lateral: document.documentElement.scrollWidth > window.innerWidth + 1 };
       }, H);

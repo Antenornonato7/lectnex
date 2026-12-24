@@ -71,7 +71,7 @@ REGRAS = [
     (4, 'DI', ['ipca', 'inflacao', 'inflation', ' cpi', ' pce', 'focus', 'arcabouco', 'fiscal', 'meta fiscal', 'tesouro', 'treasury', 'treasuries', 'di futuro', 'curva de juros', 'haddad']),
     (4, 'WDO', ['dolar', 'cambio', ' o real', ' do real', ' ao real', ' real se', ' real ante', ' real tem', ' real sobe', ' real cai', 'moeda brasileira', 'payroll', 'nonfarm', 'jobs report', 'desemprego nos eua', 'jolts', 'tarifa', 'tariff']),
     (4, 'WIN', ['ibovespa', 'b3 ', 'bolsa brasileira', 'petrobras', 'vale ', 'itau', 'bradesco', 'banco do brasil', 'stocks', 's&p 500', 'nasdaq', 'dow jones', 'wall street']),
-    (3, 'WIN WDO', ['petroleo', 'brent', 'oil', 'opep', 'opec', 'ormuz', 'hormuz', 'minerio', 'iron ore', 'china', 'guerra', ' war', 'sancoes', 'sanctions', 'recessao', 'recession']),
+    (3, 'WIN WDO', ['petroleo', 'brent', ' oil ', 'opep', 'opec', 'ormuz', 'hormuz', 'minerio', 'iron ore', 'china', 'guerra', ' war ', 'sancoes', 'sanctions', 'recessao', 'recession']),
     (2, 'WIN', ['balanco', 'lucro', 'resultado do', 'earnings', 'dividendos', 'ipo', 'rating', 'fitch', 'moody', 's&p global']),
     (2, 'DI', ['pib', 'gdp', 'emprego', 'varejo', 'retail sales', 'producao industrial', 'pmi', 'ism ']),
 ]
@@ -86,6 +86,8 @@ def pontuar(titulo):
     t = ' ' + norm(titulo) + ' '
     if any(f in t for f in FORA):
         return 0, []
+    # tarifa de luz, água, ônibus ou banco não é tarifa de importação: não conta para o dólar
+    t = re.sub(r'(bandeira|reajuste de|reajuste da|reajuste nas) tarif\w*|tarif\w* (de (energia|luz|agua|onibus|metro)|social|bancaria\w*|verde|amarela|vermelha)', ' ', t)
     score, ativos = 0, set()
     for peso, atv, termos in REGRAS:
         if any(x in t for x in termos):

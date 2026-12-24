@@ -570,7 +570,7 @@
     /* ------------------------------------------------------------------ CURADORIA DE NOTÍCIAS */
     // A home é para quem opera WIN, WDO e DI: matéria em inglês, loteria, publieditorial e assunto leve não entram.
     LX.NOTICIA_EN_FONTES = /^(CNBC|Reuters|Bloomberg|Financial Times|FT|WSJ|Wall Street Journal|MarketWatch|AP|Associated Press|Barron's|Yahoo Finance)$/i;
-    LX.NOTICIA_LEVE = /(Mega[- ]?Sena|Mega da Virada|loteria|sorteio|bol[aã]o|Descubra como|renda (semanal|extra|passiva)|ganhar dinheiro|o que bombou|divers[ai]|ranking|promo[cç]|celebridade|novela|futebol|carreira|LinkedIn|o que comprar|onde investir|carteira recomendada|a[cç][oõ]es para (comprar|investir)|melhores a[cç][oõ]es|filme|bilheteria)/i;
+    LX.NOTICIA_LEVE = /(bandeira tarif[aá]ria|conta de luz|Mega[- ]?Sena|Mega da Virada|loteria|sorteio|bol[aã]o|Descubra como|renda (semanal|extra|passiva)|ganhar dinheiro|o que bombou|divers[ai]|ranking|promo[cç]|celebridade|novela|futebol|carreira|LinkedIn|o que comprar|onde investir|carteira recomendada|a[cç][oõ]es para (comprar|investir)|melhores a[cç][oõ]es|filme|bilheteria)/i;
     LX.noticiaEmIngles = n => LX.NOTICIA_EN_FONTES.test(((n && n.fonte) || '').trim()) || (/\b(the|of|and|to|in|as|for|with|is|are)\b/i.test((n && n.titulo) || '') && !/[ãõçéáíóúâêô]/i.test((n && n.titulo) || ''));
     LX.noticiaNaHome = n => !!(n && n.titulo) && !LX.noticiaEmIngles(n) && !LX.NOTICIA_LEVE.test(n.titulo);
 
@@ -609,21 +609,19 @@
         <path d="M34 48.5 L60 34.5 L86 48.5" stroke="#F39200" stroke-width="4.5" stroke-linecap="round"/>
         <circle cx="60" cy="34.5" r="8.5" fill="#F39200"/>
         <path d="M34 49.5 L60 62 L60 91.5 L34 79 Z" fill="#00756C"/><path d="M60 62 L86 49.5 L86 79 L60 91.5 Z" fill="#00B4A2"/></svg>`;
+    // Nomes das abas (24/12/2026): dizem o que a pessoa vai achar. Os endereços continuam os mesmos.
+    // cel: nome na barra de baixo do celular (sem ele, a página fica em "Mais")
     const NAV = [
-        { key: 'mercado', href: 'index.html', label: 'Mercado Hoje', icon: 'ph-pulse' },
-        { key: 'macro', href: 'macro.html', label: 'Macro & Juros', icon: 'ph-chart-line' },
-        { key: 'futuros', href: 'futuros.html', label: 'Futuros B3', icon: 'ph-chart-line-up', badge: 'NOVO' },
-        { key: 'acoes', href: 'acoes.html', label: 'Ações B3', icon: 'ph-chart-bar' },
-        { key: 'lab', href: 'laboratorio.html', label: 'Laboratório', icon: 'ph-student' }
+        { key: 'mercado', href: 'index.html', label: 'Mercado Hoje', cel: 'Mercado', icon: 'ph-pulse' },
+        { key: 'futuros', href: 'futuros.html', label: 'WIN & WDO', cel: 'WIN & WDO', icon: 'ph-chart-line-up' },
+        { key: 'macro', href: 'macro.html', label: 'Agenda & Juros', cel: 'Agenda', icon: 'ph-calendar-check' },
+        { key: 'acoes', href: 'acoes.html', label: 'Bolsa', cel: 'Bolsa', icon: 'ph-chart-bar' },
+        { key: 'lab', href: 'laboratorio.html', label: 'Academia', icon: 'ph-student' }
     ];
-    /* Teste A/B do nome do menu de estudo (desde 11/11/2026, ~2 semanas): metade dos visitantes vê "Laboratório" (A),
-       metade vê "Aprender" (B). O sorteio fica salvo no navegador para a pessoa ver sempre o mesmo nome.
-       Medida: evento "menu_clique" (destino, teste_menu) e propriedade de usuário "teste_menu" no Google Analytics. */
-    LX.abMenu = (() => { try { let v = localStorage.getItem('lectnex-ab-menu'); if (v !== 'A' && v !== 'B') { v = Math.random() < .5 ? 'A' : 'B'; localStorage.setItem('lectnex-ab-menu', v); } return v; } catch (_) { return 'A'; } })();
-    if (LX.abMenu === 'B') NAV[4].label = 'Aprender';
     const FERRAMENTAS_NAV = [
+        ['futuros.html#risco', 'Calculadora de risco', 'ph-shield-check'], ['calculadora-ir-day-trade.html', 'Calculadora de IR do day trade', 'ph-calculator'],
         ['hoje.html', 'O que mexeu hoje', 'ph-pulse'], ['semana/', 'Agenda da semana', 'ph-calendar-check'], ['copom.html', 'Copom', 'ph-bank'],
-        ['calculadora-ir-day-trade.html', 'Calculadora de IR do day trade', 'ph-calculator'], ['valor-do-ponto-mini-indice-mini-dolar.html', 'Valor do ponto (WIN/WDO)', 'ph-coins'],
+        ['valor-do-ponto-mini-indice-mini-dolar.html', 'Valor do ponto (WIN/WDO)', 'ph-coins'],
         ['vencimento-mini-indice-mini-dolar.html', 'Vencimentos WIN e WDO', 'ph-calendar-check'], ['simulador.html', 'Simulador de pregão', 'ph-target'], ['glossario.html', 'Glossário do trader', 'ph-book-open']
     ];
     // Lectnex Flow: ondas estáticas, desenhadas uma vez, atrás do conteúdo das faixas de abertura (.lx-hero)
@@ -718,9 +716,9 @@
               <aside class="lx-gv-painel" role="dialog" aria-modal="true" aria-label="Menu principal">
                 <div class="lx-gv-topo"><a href="index.html" class="lx-gv-marca">Lect<b>nex</b></a><button type="button" class="lx-gv-fechar" data-fecha-gaveta aria-label="Fechar menu"><i class="ph ph-x"></i></button></div>
                 <button type="button" class="lx-gv-busca" data-gv-busca><i class="ph ph-magnifying-glass"></i><span>Buscar no Lectnex</span></button>
-                <a href="index.html#pregao-hoje" class="lx-gv-destaque"><span class="lx-gv-rot">Destaque</span><strong>Pregão Hoje</strong><span>Notícias e acontecimentos do mercado, com horário</span></a>
+                <a href="hoje.html" class="lx-gv-destaque"><span class="lx-gv-rot">Destaque</span><strong>O que mexeu hoje</strong><span>O gráfico do dia com as notícias marcadas na hora</span></a>
                 <div class="lx-gv-rot lx-gv-sec">Navegue</div>
-                <nav aria-label="Seções">${gvLink('index.html#ed', 'Notícias', 'ph-newspaper')}${NAV.map(n => gvLink(n.href, n.label, n.icon)).join('')}</nav>
+                <nav aria-label="Seções">${gvLink('index.html#noticias', 'Notícias', 'ph-newspaper')}${NAV.map(n => gvLink(n.href, n.label, n.icon)).join('')}</nav>
                 <div class="lx-gv-rot lx-gv-sec">Ferramentas</div>
                 <nav aria-label="Ferramentas">${FERRAMENTAS_NAV.map(([h, t, ic]) => gvLink(h, t, ic)).join('')}</nav>
                 <div class="lx-gv-rot lx-gv-sec">Aparência</div>
@@ -742,19 +740,20 @@
                 if (e.key !== 'Tab') return; const f = [...gv.querySelectorAll('a, button')].filter(x => x.offsetParent !== null); if (!f.length) return;
                 if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
             });
+            // na home a faixa de cotações não aparece: Ibovespa e dólar já estão no quadro do dia
             let tk = document.getElementById('lx-ticker');
-            if (!tk) { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
-            // celular: barra fixa no rodapé com os 4 módulos principais + "Mais" (Laboratório/Aprender e ferramentas)
+            if (!tk && active !== 'mercado') { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
+            // celular: barra fixa no rodapé com as 4 abas principais + "Mais" (ferramentas e Academia)
             let bar = document.getElementById('lx-tabbar');
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
-            const lab = NAV[4], maisOn = active === lab.key;
-            bar.innerHTML = NAV.slice(0, 4).map(n => `<a href="${n.href}" data-nav="${n.key}" class="${n.key === active ? 'on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-${n.key === active ? 'fill' : 'bold'} ${n.icon}"></i><span>${n.label.replace(' B3', '').replace(' & Juros', '').replace(' Hoje', '')}</span></a>`).join('')
+            const lab = NAV.find(n => n.key === 'lab'), maisOn = active === lab.key;
+            bar.innerHTML = NAV.filter(n => n.cel).map(n => `<a href="${n.href}" data-nav="${n.key}" class="${n.key === active ? 'on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-${n.key === active ? 'fill' : 'bold'} ${n.icon}"></i><span>${n.cel}</span></a>`).join('')
                 + `<button type="button" id="lx-mais-btn" class="${maisOn ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="false"><i class="ph-${maisOn ? 'fill' : 'bold'} ph-squares-four"></i><span>Mais</span></button>`;
             let sheet = document.getElementById('lx-mais');
             if (!sheet) { sheet = document.createElement('div'); sheet.id = 'lx-mais'; sheet.className = 'lx-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Mais páginas'); document.body.appendChild(sheet); }
             sheet.innerHTML = `<div class="lx-sheet-fundo" data-fecha-mais></div><div class="lx-sheet-caixa"><div class="lx-sheet-alca"></div>
-                <a href="${lab.href}" data-nav="${lab.key}" class="lx-sheet-dest${maisOn ? ' on' : ''}"><i class="ph-duotone ${lab.icon}"></i><span><b>${lab.label}</b><small>Trilhas, lições interativas e simuladores</small></span></a>
                 <div class="lx-sheet-tit">Ferramentas</div><div class="lx-sheet-grade">${FERRAMENTAS_NAV.map(([h, t, ic]) => `<a href="${h}"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</div>
+                <a href="${lab.href}" data-nav="${lab.key}" class="lx-sheet-dest${maisOn ? ' on' : ''}"><i class="ph-duotone ${lab.icon}"></i><span><b>${lab.label}</b><small>Trilhas, lições interativas e simuladores</small></span></a>
                 <div class="lx-sheet-pe"><a href="pro.html">Lectnex Pro</a><a href="sobre.html">Sobre</a><a href="comece.html">Comece por aqui</a></div>
                 <button type="button" class="lx-sheet-fechar" data-fecha-mais>Fechar</button></div>`;
             const abrir = v => { sheet.hidden = !v; const b = document.getElementById('lx-mais-btn'); if (b) b.setAttribute('aria-expanded', String(v)); document.documentElement.classList.toggle('lx-sheet-aberta', v); };
@@ -838,7 +837,7 @@
         ['futuros', 'KELLY', 'Quanto arriscar por trade', 'Critério de Kelly e zona de quebra', 'futuros.html#risco', 'ph-chart-line-up', 'kelly risco percentual capital drawdown'],
         ['futuros', 'DJ', 'Dólar futuro justo', 'Paridade: spot × diferencial de juros', 'futuros.html#paridade', 'ph-currency-dollar', 'dolar justo paridade wdo cupom cambial'],
         ['futuros', 'IRDT', 'IR de day trade', 'DARF automático no Diário: 20% sobre o lucro e dedo-duro', 'futuros.html#diario', 'ph-receipt', 'imposto darf day trade irrf dedo duro'],
-        ['mercado', 'AGENDA', 'Agenda da semana', 'Copom, FOMC, IPCA, payroll, vencimentos', 'index.html#agenda', 'ph-calendar-dots', 'agenda eventos calendario copom fomc payroll'],
+        ['mercado', 'AGENDA', 'Agenda da semana', 'Copom, FOMC, IPCA, payroll, vencimentos', 'semana/', 'ph-calendar-dots', 'agenda eventos calendario copom fomc payroll'],
         ['mercado', 'COPOM', 'Copom: o que esperar', 'Expectativa, cenários e reação de juros, dólar e bolsa', 'copom.html', 'ph-bank', 'copom selic decisao juros reuniao banco central comunicado'],
         ['mercado', 'COMECE', 'Comece por aqui', 'O Lectnex em 1 minuto: as principais ferramentas', 'comece.html', 'ph-rocket-launch', 'comece inicio novo tour guia como usar'],
         ['mercado', 'FOCUS', 'Boletim Focus e Copom', 'Expectativas do mercado e decisões da Selic', 'macro.html#juros', 'ph-trend-up', 'focus expectativa juros curva selic copom'],
@@ -853,7 +852,7 @@
         ['mercado', 'HOJE', 'O que mexeu no mercado hoje', 'Gráfico do Ibovespa e do dólar com as manchetes marcadas', 'hoje.html', 'ph-chart-line', 'hoje grafico noticia preco reacao manchete intraday'],
         ['lab', 'SIMULADOR', 'Simulador de pregão (replay)', 'Opere um dia real de WIN ou WDO com as manchetes no horário, dinheiro fictício', 'simulador.html', 'ph-play-circle', 'simulador replay pregao treino treinar operar win wdo demo conta demo paper trading'],
         ['mercado', 'ARQUIVO', 'Arquivo de manchetes', 'Como o Ibovespa e o dólar reagiram a cada notícia (busca por tema)', 'manchetes.html', 'ph-archive', 'arquivo manchetes historico noticia reacao copom payroll inflacao petrobras padrao'],
-        ['mercado', 'NEWS', 'Agora no mercado', 'Manchetes de maior impacto, a cada ~10 min', 'index.html#ultimas', 'ph-newspaper', 'noticias manchetes'],
+        ['mercado', 'NEWS', 'Agora no mercado', 'Manchetes de maior impacto, a cada ~10 min', 'index.html#noticias', 'ph-newspaper', 'noticias manchetes'],
         ['acoes', 'DONOS', 'Quem é dono da ação', 'Fundos com a ação na carteira (CVM)', 'acoes.html#donos', 'ph-users-three', 'fundos donos carteira cvm'],
         ['acoes', 'OPC', 'Laboratório de opções', 'Strangle, venda de call e de put', 'acoes.html#opcoes', 'ph-flask', 'opcoes call put strangle'],
         ['acoes', 'FLUXO', 'Fluxo estrangeiro', 'Entrada de capital estrangeiro em ações', 'acoes.html#fluxo', 'ph-arrows-down-up', 'fluxo estrangeiro captacao gringo'],
@@ -875,7 +874,7 @@
     ];
     const SHORT = { ROLAGEM: 'Rolagem', MAPA: 'Mapa de calor', PLANO: 'Plano do dia', DIARIO: 'Diário', CURVA: 'Curva DI', ESE: 'E se…?', REGIME: 'Regimes', VENC: 'Vencimentos', SPEC: 'Contratos', RISCO: 'Risco', KELLY: 'Kelly', DJ: 'Dólar justo', IRDT: 'IR day trade', AGENDA: 'Agenda', FOCUS: 'Focus', FX: 'Câmbio', NEWS: 'Notícias', DONOS: 'Fundos donos', OPC: 'Opções', FLUXO: 'Fluxo', TRADE: 'Simulador', JCP: 'Dividendos', BAZIN: 'Preço teto', RF: 'Renda fixa', SFN: 'Selic e CDI', GUIA: 'Guia ações', GLOSS: 'Glossário' };
     LX.paletteItems = CMD.map(c => [c[0].toUpperCase(), c[2], c[4]]); // compatibilidade
-    const CATS = [['tudo', 'Tudo'], ['acoes', 'Ações'], ['futuros', 'Futuros'], ['mercado', 'Mercado'], ['lab', 'Laboratório']];
+    const CATS = [['tudo', 'Tudo'], ['acoes', 'Ações'], ['futuros', 'Futuros'], ['mercado', 'Mercado'], ['lab', 'Academia']];
     const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const recents = {
         get() { try { return JSON.parse(localStorage.getItem('lectnex-recent') || '[]'); } catch (_) { return []; } },
@@ -928,7 +927,7 @@
             const sc = score(code, norm(`${code} ${title} ${sub} ${kw}`)); if (sc) out.push({ sc, cat, code, title, sub, href, icon });
         });
         const tk = qRaw.trim().toUpperCase();
-        if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk) && !STOCKS.some(s => s[0] === tk)) out.unshift({ sc: 200, cat: 'acoes', code: tk, title: `Abrir ${tk}`, sub: 'buscar cotação e gráfico em Ações B3', href: 'acoes.html?ticker=' + tk, icon: 'ph-magnifying-glass' });
+        if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk) && !STOCKS.some(s => s[0] === tk)) out.unshift({ sc: 200, cat: 'acoes', code: tk, title: `Abrir ${tk}`, sub: 'buscar cotação e gráfico em Bolsa', href: 'acoes.html?ticker=' + tk, icon: 'ph-magnifying-glass' });
         return out.sort((a, b) => b.sc - a.sc).slice(0, q ? 12 : 40);
     }
 
@@ -1264,7 +1263,7 @@
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-4 whitespace-nowrap overflow-hidden">
             <a href="futuros.html" class="lx-mp-st${aberto ? '' : ' pre'}"><span class="lx-mp-pt"></span>${aberto ? 'PREGÃO ABERTO' : 'PRÉ-ABERTURA'} <span class="lx-mp-op">· ${aberto ? 'fecha em' : 'abre em'} ${dur(resta)}</span></a>
             <a href="futuros.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
-            <a href="index.html#cal-wrap" class="lx-mp-ag">${dado}</a>
+            <a href="semana/" class="lx-mp-ag">${dado}</a>
             <a href="futuros.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
         return true;
     }
@@ -1275,12 +1274,12 @@
         let el = document.getElementById('lx-next');
         if (!el) return;
         if (modoPregao(el, ev, now)) return;
-        if (!ev) { el.innerHTML = `<a href="index.html#cal-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span>· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
+        if (!ev) { el.innerHTML = `<a href="semana/" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span>· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
         const tags = Object.entries(ev.e.impacto || {}).filter(([, v]) => CAL_ARROW[v]).map(([k, v]) => `${LX.esc(k.toUpperCase())} ${CAL_ARROW[v]}`).join(' · ');
         el.className = NB_BASE + (hot ? ' !bg-lect-orange text-lect-navy' : ' text-slate-700 dark:text-slate-300');
-        el.innerHTML = `<a href="index.html#cal-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
+        el.innerHTML = `<a href="semana/" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
             <span class="inline-flex items-center gap-1.5 font-bold ${hot ? '' : 'text-lect-orange'}"><i class="ph-bold ph-timer"></i>${hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>
             <span>${CAL_FLAG[ev.e.pais] || ''} <strong class="${hot ? '' : 'text-slate-900 dark:text-white'}">${LX.esc(ev.e.evento)}</strong> ${when}${left > 0 && min < 24 * 60 ? ` <span class="opacity-70">(${LX.esc(ev.e.hora)})</span>` : ''}</span>
             ${tags ? `<span class="opacity-80">${tags}</span>` : ''}
@@ -1388,9 +1387,8 @@
         window.gtag = function () { dataLayer.push(arguments); };
         gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: esc === 'sim' ? 'granted' : 'denied', wait_for_update: 500 });
         gtag('js', new Date());
-        gtag('set', 'user_properties', { teste_menu: LX.abMenu, Teste_menu: LX.abMenu }); // as definições no Analytics foram criadas como Teste_menu e Destino
         gtag('config', id, { page_title: document.title });
-        document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[data-nav]'); if (a) LX.track('menu_clique', { destino: a.dataset.nav, Destino: a.dataset.nav, teste_menu: LX.abMenu, lugar: a.closest('footer') ? 'rodape' : a.closest('nav') ? 'menu' : 'menu_celular' }); });
+        document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[data-nav]'); if (a) LX.track('menu_clique', { destino: a.dataset.nav, Destino: a.dataset.nav, lugar: a.closest('footer') ? 'rodape' : a.closest('nav') ? 'menu' : 'menu_celular' }); });
         const load = () => { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(sc); };
         (window.requestIdleCallback || (f => setTimeout(f, 1200)))(load);
         rastrear();
