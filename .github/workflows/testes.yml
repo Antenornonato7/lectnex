@@ -33,6 +33,7 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
+          python3 tests/vigia_dominios.py
           python3 tests/cambio_noticias.py
       - name: Abrir todas as páginas
         run: |

@@ -1,0 +1,68 @@
+# Vigia dos domínios e do e-mail (lectnex.com.br e lectnex.com): vencimento, cadeado e proteção contra e-mail falso.
+# Aviso = e-mail do GitHub, com o problema escrito no nome do item vermelho. Regras em coletor/vigia_dominios.py.
+# Tem horário próprio, fora do Relógio, de propósito: o que o Relógio dispara é do robô, e o GitHub não manda e-mail dele.
+name: Vigia dos domínios
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # 10h17 de Brasília, todo dia
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Mandar um aviso de exemplo (TESTE)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigia-dominios
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    name: Conferir domínios
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      avisos: ${{ steps.vigia.outputs.avisos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: coletor
+      - uses: actions/cache/restore@v4
+        with:
+          path: .vigia-dominios
+          key: vigia-dominios-${{ github.run_id }}
+          restore-keys: vigia-dominios-
+      - name: Conferir
+        id: vigia
+        env:
+          SIMULAR: ${{ inputs.simular && '1' || '' }}
+        run: python3 coletor/vigia_dominios.py
+      - uses: actions/cache/save@v4
+        if: ${{ !inputs.simular }}
+        with:
+          path: .vigia-dominios
+          key: vigia-dominios-${{ github.run_id }}
+
+  # um item por aviso: o nome do item é a frase que aparece no e-mail
+  avisar:
+    needs: conferir
+    if: needs.conferir.outputs.avisos != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        aviso: ${{ fromJSON(needs.conferir.outputs.avisos) }}
+    name: ${{ matrix.aviso }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: O que aconteceu
+        env:
+          AVISO: ${{ matrix.aviso }}
+        run: |
+          echo "::error::$AVISO. O que fazer está no resumo desta execução."
+          exit 1

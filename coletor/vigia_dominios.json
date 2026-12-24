@@ -1,0 +1,25 @@
+{
+ "leia": "Domínios que o vigia confere todo dia (coletor/vigia_dominios.py). Em 'conhecidos' ficam os pontos já vistos que não precisam avisar de novo; ao corrigir um deles, apague a linha para o vigia voltar a cobrar.",
+ "dominios": [
+  {
+   "nome": "lectnex.com.br",
+   "site": "lectnex.com.br",
+   "renovar_em": "Registro.br",
+   "rdap": "https://rdap.registro.br/domain/lectnex.com.br"
+  },
+  {
+   "nome": "lectnex.com",
+   "site": "www.lectnex.com",
+   "renovar_em": "Namecheap",
+   "rdap": "https://rdap.verisign.com/com/v1/domain/lectnex.com"
+  }
+ ],
+ "conhecidos": [
+  {"dominio": "lectnex.com", "checagem": "DMARC", "nivel": "FAIL", "texto": "No DMARC record", "desde": "2026-12-24", "nota": "Falta criar o TXT _dmarc na Namecheap."},
+  {"dominio": "lectnex.com", "checagem": "SPF", "nivel": "WARN", "texto": "Soft fail (~all)", "desde": "2026-12-24", "nota": "Padrão do encaminhamento da Namecheap."},
+  {"dominio": "lectnex.com", "checagem": "DKIM", "nivel": "WARN", "texto": "No key at common selectors", "desde": "2026-12-24", "nota": "Domínio só encaminha e-mail."},
+  {"dominio": "lectnex.com.br", "checagem": "DMARC", "nivel": "WARN", "texto": "p=quarantine, no aggregate reports", "desde": "2026-12-24", "nota": "Protege (quarentena), só não manda relatórios."},
+  {"dominio": "lectnex.com.br", "checagem": "SPF", "nivel": "WARN", "texto": "Soft fail (~all)", "desde": "2026-12-24", "nota": "Padrão da ImprovMX."},
+  {"dominio": "lectnex.com.br", "checagem": "DKIM", "nivel": "WARN", "texto": "No key at common selectors", "desde": "2026-12-24", "nota": "Nenhuma chave nos nomes comuns; pode existir com outro nome."}
+ ]
+}
