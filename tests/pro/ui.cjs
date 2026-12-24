@@ -92,7 +92,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
       const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
-      t.includes('Rendimentos de FII para conferir') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
+      t.includes('Lançamento automático') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       await p.waitForTimeout(1200); const te = await p.textContent('#evo');
       te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.replace(/\s+/g, ' ').slice(0, 900));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });

@@ -4,8 +4,8 @@
 set -e
 D="$1"; [ -n "$D" ] || { echo "uso: $0 <pasta>"; exit 1; }
 rm -rf "$D"; mkdir -p "$D/data/dias" "$D/data/fundamentos" "$D/icons"
-cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp pro/icons/* "$D/icons/"
-mkdir -p "$D/img"; cp pro/img/* "$D/img/" 2>/dev/null || true
+cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp -r pro/icons/* "$D/icons/"
+mkdir -p "$D/img"; cp -r pro/img/* "$D/img/" 2>/dev/null || true
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"; cp tests/pro/demo-fit.js "$D/demo-fit.js"
 mkdir -p "$D/fit"; cp pro/fit/fit.js "$D/fit/fit.js"   # a Central lê os nomes dos exercícios daqui
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
@@ -14,7 +14,7 @@ mkdir -p "$D/assets/fonts"; cp assets/fonts/*.woff2 "$D/assets/fonts/"
 rm -f "$D/sw.js" "$D/pwa.js"   # a prévia não instala app nem service worker
 printf "window.LX_PRO_CONFIG={supabaseUrl:'https://demo.invalid',supabaseKey:'demo'};\n" > "$D/config.js"
 sed -i "s#\.\./data/#data/#g" "$D"/*.js
-for f in noticias-agora cotacoes sinais calendario amplitude insiders curva fii-proventos indices-mensais captacao-acoes; do [ -f data/$f.json ] && cp data/$f.json "$D/data/"; done
+for f in noticias-agora cotacoes sinais calendario amplitude insiders curva fii-proventos acoes-proventos indices-mensais captacao-acoes; do [ -f data/$f.json ] && cp data/$f.json "$D/data/"; done
 cp data/dias/indice.json "$D/data/dias/"; ls data/dias/2*.json | tail -2 | xargs -I{} cp {} "$D/data/dias/"
 mkdir -p "$D/data/cotas"; cp tests/pro/demo-data/tesouro.json "$D/data/"; cp tests/pro/demo-data/cotas/*.json "$D/data/cotas/"
 for f in resumo resultados fiis PETR4 VALE3 ITUB4; do [ -f data/fundamentos/$f.json ] && cp data/fundamentos/$f.json "$D/data/fundamentos/"; done

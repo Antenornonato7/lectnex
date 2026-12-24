@@ -110,12 +110,14 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
+          python3 tests/acoes_proventos.py
           node tests/smoke.cjs http://localhost:8766
           node tests/primeira_tela_horarios.cjs http://localhost:8766
           node tests/acessibilidade.cjs http://localhost:8766
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
           node tests/pro/rf.test.cjs
+          node tests/pro/proventos.test.cjs
       - name: Avisar no Telegram se a publicação foi barrada
         if: failure()
         env:

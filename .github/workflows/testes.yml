@@ -33,6 +33,7 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
+          python3 tests/acoes_proventos.py
           python3 tests/cambio_noticias.py
       - name: Abrir todas as páginas
         run: |
@@ -47,6 +48,7 @@ jobs:
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
           node tests/pro/rf.test.cjs
+          node tests/pro/proventos.test.cjs
       - name: PRO · segurança do banco (cada pessoa só vê os próprios dados)
         run: |
           ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
@@ -54,6 +56,7 @@ jobs:
           bash tests/pro/rls.sh tests/pro/rls_segunda_conta.sql
           bash tests/pro/rls.sh tests/pro/rls_aviso_membro.sql
           bash tests/pro/rls.sh tests/pro/rls_fit.sql
+          bash tests/pro/rls.sh tests/pro/rls_proventos.sql
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:
