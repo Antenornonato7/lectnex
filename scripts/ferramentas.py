@@ -134,12 +134,12 @@ pagina(
     '''            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="vc-cards"><div class="term-panel p-5 min-h-[132px]"></div><div class="term-panel p-5 min-h-[132px]"></div></div>
             <section class="term-panel overflow-hidden">
                 <h2 class="px-5 py-3 border-b border-slate-200 dark:border-lect-borderDark font-display font-bold">Próximos vencimentos do mini índice (WIN)</h2>
-                <div class="overflow-x-auto"><table class="w-full text-left font-mono tabular-nums text-xs"><thead class="quote-head uppercase"><tr><th class="py-2 px-3">Contrato</th><th class="py-2 px-3">Mês</th><th class="py-2 px-3">Vencimento e último pregão</th><th class="py-2 px-3 text-right">Dias úteis</th></tr></thead>
+                <div class="overflow-x-auto"><table class="w-full text-left font-mono tabular-nums text-xs"><thead class="quote-head uppercase"><tr><th class="py-2 px-3">Contrato</th><th class="py-2 px-3">Mês</th><th class="py-2 px-3">Vencimento e último pregão</th><th class="py-2 px-3 text-right">Pregões</th></tr></thead>
                 <tbody id="vc-win" class="divide-y divide-slate-100 dark:divide-lect-borderDark"><tr><td colspan="4" class="py-3 px-3 text-slate-500">Calculando as datas…</td></tr></tbody></table></div>
             </section>
             <section class="term-panel overflow-hidden">
                 <h2 class="px-5 py-3 border-b border-slate-200 dark:border-lect-borderDark font-display font-bold">Próximos vencimentos do mini dólar (WDO)</h2>
-                <div class="overflow-x-auto"><table class="w-full text-left font-mono tabular-nums text-xs"><thead class="quote-head uppercase"><tr><th class="py-2 px-3">Contrato</th><th class="py-2 px-3">Mês</th><th class="py-2 px-3">Último pregão</th><th class="py-2 px-3">Vencimento</th><th class="py-2 px-3 text-right">Dias úteis</th></tr></thead>
+                <div class="overflow-x-auto"><table class="w-full text-left font-mono tabular-nums text-xs"><thead class="quote-head uppercase"><tr><th class="py-2 px-3">Contrato</th><th class="py-2 px-3">Mês</th><th class="py-2 px-3">Último pregão</th><th class="py-2 px-3">Vencimento</th><th class="py-2 px-3 text-right">Pregões</th></tr></thead>
                 <tbody id="vc-wdo" class="divide-y divide-slate-100 dark:divide-lect-borderDark"><tr><td colspan="5" class="py-3 px-3 text-slate-500">Calculando as datas…</td></tr></tbody></table></div>
             </section>
             <noscript><p class="text-sm text-slate-500">As tabelas de datas precisam de JavaScript. As regras estão no texto abaixo.</p></noscript>
@@ -163,13 +163,13 @@ pagina(
         const prevBiz = d => { let x = LX.addDays(d, -1); while (!LX.isBusinessDay(x)) x = LX.addDays(x, -1); return x; };
         const dia = d => `${LX.weekday(d)} ${LX.br(d)}`;
         const mes = c => `${LX.monthName[c.month]}/${c.year}`;
-        const du = d => { const n = LX.businessDaysBetween(hoje, d, true); return d < hoje ? 'encerrado' : n === 0 ? 'hoje' : n; };
+        const du = d => { const n = LX.pregoesAte(d); return n < 1 ? 'encerrado' : LX.iso(d) === LX.iso(hoje) ? 'hoje' : n; };
         const lc = LX.liveContracts();
         $('vc-win').innerHTML = LX.upcomingWIN(8).map(c => `<tr class="${c.code === lc.WIN.code ? 'bg-lect-teal/10 font-bold' : ''}"><td class="py-2 px-3">${c.code}</td><td class="py-2 px-3">${mes(c)}</td><td class="py-2 px-3">${dia(c.expiry)}</td><td class="py-2 px-3 text-right">${du(c.expiry)}</td></tr>`).join('');
         $('vc-wdo').innerHTML = LX.upcomingWDO(14).map(c => { const u = prevBiz(c.expiry); return `<tr class="${c.code === lc.WDO.code ? 'bg-lect-teal/10 font-bold' : ''}"><td class="py-2 px-3">${c.code}</td><td class="py-2 px-3">${mes(c)}</td><td class="py-2 px-3">${dia(u)}</td><td class="py-2 px-3">${dia(c.expiry)}</td><td class="py-2 px-3 text-right">${du(u)}</td></tr>`; }).join('');
         const card = (nome, c) => `<div class="term-panel p-5"><span class="term-label">${nome} · CONTRATO VIGENTE</span><strong class="block font-mono text-3xl font-bold mt-1">${c.code}</strong>
             <span class="block text-sm mt-1">Último pregão: <strong>${dia(c.lastTrade)}</strong></span>
-            <span class="block text-xs text-slate-500 mt-0.5">${c.duLeft === 0 ? 'É hoje.' : c.duLeft === 1 ? 'Falta 1 dia útil.' : 'Faltam ' + c.duLeft + ' dias úteis.'}${c.next ? ' Depois: ' + c.next.code + '.' : ''}</span></div>`;
+            <span class="block text-xs text-slate-500 mt-0.5">${c.pregoes > 1 ? 'Faltam ' + c.pregoes + ' pregões.' : LX.iso(c.lastTrade) === LX.iso(hoje) ? 'É hoje.' : 'É o próximo pregão.'}${c.next ? ' Depois: ' + c.next.code + '.' : ''}</span></div>`;
         $('vc-cards').innerHTML = card('MINI ÍNDICE', lc.WIN) + card('MINI DÓLAR', lc.WDO);''')
 
 # =============================================================================== 2. IR day trade

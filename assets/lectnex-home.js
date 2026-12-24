@@ -425,7 +425,7 @@
 
     /* ================= contratos ================= */
     function contratos() {
-        const lc = LX.liveContracts(), cel = (nome, c, ponto, rola) => `<li><span class="lx-hm-rot">${nome}</span><strong class="lx-hm-num">${c.code}</strong><span class="lx-hm-sub${rola ? ' lx-hm-rola' : ''}">${c.duLeft <= 1 ? 'último pregão' : `${rola ? '' : 'faltam '}${c.duLeft} pregões`}${rola ? ' · rolagem' : ''}</span><span class="lx-hm-sub">${ponto} por ponto</span></li>`;
+        const lc = LX.liveContracts(), cel = (nome, c, ponto, rola) => `<li><span class="lx-hm-rot">${nome}</span><strong class="lx-hm-num">${c.code}</strong><span class="lx-hm-sub${rola ? ' lx-hm-rola' : ''}">${c.pregoes > 1 && !rola ? 'faltam ' : ''}${LX.pregoesTxt(c)}${rola && c.pregoes > 1 ? ' · rolagem' : ''}</span><span class="lx-hm-sub">${ponto} por ponto</span></li>`;
         $('ms-ct').innerHTML = cel('Mini índice', lc.WIN, 'R$ 0,20', lc.WIN.duLeft <= 5) + cel('Mini dólar', lc.WDO, 'R$ 10', lc.WDO.duLeft <= 3);
         const p = MKT.ptax && MKT.ptax.ultimo; if (!p) return;
         const ontem = LX.iso(LX.addDays(LX.todayBRT(), -1)), parcial = !/fechamento/i.test(p.tipo || '');

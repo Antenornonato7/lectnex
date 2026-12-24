@@ -18,7 +18,7 @@
 .lx-hm-leitura { grid-area: leit; } .lx-hm-quadro { grid-area: quadro; } .lx-hm-noticias { grid-area: not; border-top: 1px solid var(--ed-border); padding-top: 20px; }
 .lx-hm-dir { grid-area: dir; display: grid; gap: 18px; align-content: start; } .lx-hm-dir > * { position: relative; min-width: 0; }
 @media (max-width: 1199px) { .lx-hm-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "leit quadro" "dir dir" "not not"; grid-template-rows: none; } .lx-hm-contratos, .lx-hm-lex { align-self: start; } .lx-hm-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
-@media (max-width: 767px) { .lx-hm .lx-ed-wrap { padding-top: 12px; } .lx-hm-grade { display: flex; flex-direction: column; gap: 22px; } .lx-hm-dir { display: contents; } .lx-hm-noticias { border-top: 0; padding-top: 0; } #termometro { order: 1; } .lx-hm-lex { order: 2; } .lx-hm-card { padding: 14px; } }
+@media (max-width: 767px) { .lx-hm .lx-ed-wrap { padding-top: 12px; } .lx-hm-grade { display: flex; flex-direction: column; gap: 22px; } .lx-hm-dir { display: contents; } .lx-hm-noticias { border-top: 0; padding-top: 0; } #termometro { order: 1; } .lx-hm-lex { order: 2; } .lx-hm-contratos, .lx-hm-lex { align-self: stretch; } .lx-hm-card { padding: 14px; } }
 /* altura do cabeçalho antes de o menu ser montado: a mesma de depois (nesta página não há faixa de cotações) */
 #lx-header:empty { min-height: 65px; margin-bottom: 0; } @media (min-width: 1024px) { #lx-header:empty { min-height: 73px; } }
 .lx-ed-pagina .lx-foot { margin-top: 12px; }

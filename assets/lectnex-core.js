@@ -893,8 +893,8 @@
                 sub: `Cada ponto vale ${LX.brl(PVv[a])} por contrato · digite "150 win 3" para 3 contratos`, href: 'futuros.html#risco', tag: 'CONTA' };
         }
         const now = () => {
-            if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.upcomingWIN(1)[0]; return { icon: 'ph-chart-line-up', title: `Mini Índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · faltam ${c.du} dias úteis · R$ 0,20 por ponto`, href: 'futuros.html#vencimentos', tag: 'WIN' }; }
-            if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const c = LX.upcomingWDO(2), t = c[0].du <= 1 ? c[1] : c[0]; return { icon: 'ph-currency-dollar', title: `Mini Dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · faltam ${t.du} dias úteis · R$ 10 por ponto`, href: 'futuros.html#vencimentos', tag: 'WDO' }; }
+            if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.liveContracts().WIN; return { icon: 'ph-chart-line-up', title: `Mini Índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · ${LX.pregoesTxt(c)} · R$ 0,20 por ponto`, href: 'futuros.html#vencimentos', tag: 'WIN' }; }
+            if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const t = LX.liveContracts().WDO; return { icon: 'ph-currency-dollar', title: `Mini Dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · ${LX.pregoesTxt(t)} · R$ 10 por ponto`, href: 'futuros.html#vencimentos', tag: 'WDO' }; }
             if (/^(usd|dolar|dollar|usdbrl|usd\/brl)$/.test(q)) { const f = LX.data.fx.USDBRL; return { icon: 'ph-currency-dollar', title: f ? `Dólar comercial: R$ ${LX.num(f.bid, 4)}` : 'Dólar comercial', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia · máx ${LX.num(f.high, 4)} · mín ${LX.num(f.low, 4)}` : 'carregando cotação...', href: 'index.html', tag: 'AO VIVO', cls: f ? LX.signClass(f.pct) : '' }; }
             if (/^(eur|euro)$/.test(q)) { const f = LX.data.fx.EURBRL; return { icon: 'ph-currency-eur', title: f ? `Euro: R$ ${LX.num(f.bid, 4)}` : 'Euro', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia` : 'carregando...', href: 'index.html', tag: 'AO VIVO' }; }
             if (/^(btc|bitcoin)$/.test(q)) { const f = LX.data.fx.BTCBRL; return { icon: 'ph-currency-btc', title: f ? `Bitcoin: ${LX.brl(f.bid, 0)}` : 'Bitcoin', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia` : 'carregando...', href: 'index.html', tag: 'AO VIVO' }; }
@@ -953,9 +953,9 @@
         if (!qRaw.trim() && pal.cat === 'tudo') {
             const rec = recents.get();
             if (rec.length) { html += sec('RECENTES'); rec.forEach(r => { r.icon = r.icon || 'ph-clock-counter-clockwise'; html += rowHTML(r, rows.length); rows.push(r); }); }
-            const w = LX.upcomingWIN(1)[0], dd = LX.upcomingWDO(2), d = dd[0].du <= 1 ? dd[1] : dd[0], usd = LX.data.fx.USDBRL;
+            const lc = LX.liveContracts(), w = lc.WIN, d = lc.WDO, usd = LX.data.fx.USDBRL;
             html += sec('AGORA') + `<div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-200 dark:bg-lect-borderDark mx-4 mb-1 font-mono tabular-nums">` +
-                [['WIN vigente', w.code, `${w.du} DU p/ vencer`], ['WDO vigente', d.code, `${d.du} DU p/ vencer`], ['Selic', LX.pct(LX.data.selic.value), `CDI ${LX.pct(LX.data.cdi.value)}`], ['Dólar', usd ? 'R$ ' + LX.num(usd.bid, 3) : '—', usd ? `${usd.pct >= 0 ? '+' : ''}${LX.num(usd.pct, 2)}%` : 'carregando']]
+                [['WIN vigente', w.code, LX.pregoesTxt(w)], ['WDO vigente', d.code, LX.pregoesTxt(d)], ['Selic', LX.pct(LX.data.selic.value), `CDI ${LX.pct(LX.data.cdi.value)}`], ['Dólar', usd ? 'R$ ' + LX.num(usd.bid, 3) : '—', usd ? `${usd.pct >= 0 ? '+' : ''}${LX.num(usd.pct, 2)}%` : 'carregando']]
                     .map(([l, v, n]) => `<div class="bg-white dark:bg-lect-cardDark p-2"><span class="block text-[10px] text-slate-400 uppercase">${l}</span><strong class="block text-sm text-slate-800 dark:text-white">${v}</strong><span class="text-[10px] text-slate-500">${n}</span></div>`).join('') + `</div>`;
             html += sec('COMANDOS · DIGITE O CÓDIGO E ENTER') + `<div class="flex flex-wrap gap-1.5 px-4 pb-3">` +
                 CMD.map(c => `<button type="button" data-code="${c[1]}" title="${LX.esc(c[2])}" class="px-2 py-1 text-[10px] font-mono font-bold border border-slate-300 dark:border-lect-borderDark hover:border-lect-orange hover:text-lect-orange"><span class="text-lect-teal">${c[1]}</span> <span class="font-normal text-slate-500">${LX.esc(SHORT[c[1]] || c[2])}</span></button>`).join('') + `</div>`;
@@ -1194,6 +1194,13 @@
     // WIN: negocia até o próprio vencimento (quarta mais próxima do dia 15). WDO: até o último dia útil ANTES do vencimento
     // (1º dia útil do mês). Fechamento considerado: 18h25 de Brasília.
     LX.FUT_CLOSE = 18 * 60 + 25;
+    // Contagem única de pregões (home, WIN & WDO, busca e página de vencimentos): quantos pregões ainda dá para operar até a
+    // data d, com o de hoje incluído enquanto ele não fechou. Não confundir com DU, os dias úteis até o vencimento.
+    LX.pregoesAte = function (d) {
+        const now = LX.nowBRT(), hoje = LX.todayBRT(), conta = LX.isBusinessDay(hoje) && now.getHours() * 60 + now.getMinutes() < LX.FUT_CLOSE && !(d < hoje);
+        return LX.businessDaysBetween(hoje, d, true) + (conta ? 1 : 0);
+    };
+    LX.pregoesTxt = c => c.pregoes > 1 ? `${c.pregoes} pregões` : LX.iso(c.lastTrade) === LX.iso(LX.todayBRT()) ? 'último pregão hoje' : `último pregão ${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)}`;
     LX.liveContracts = function () {
         const now = LX.nowBRT(), mins = now.getHours() * 60 + now.getMinutes();
         const prevBiz = d => { let x = LX.addDays(d, -1); while (!LX.isBusinessDay(x)) x = LX.addDays(x, -1); return x; };
@@ -1202,7 +1209,7 @@
             const i = rows.findIndex(c => { const t = LX.iso(c.lastTrade), td = LX.iso(LX.todayBRT()); return t > td || (t === td && mins < LX.FUT_CLOSE); });
             const cur = rows[Math.max(0, i)], next = rows[Math.max(0, i) + 1];
             const end = new Date(cur.lastTrade.getFullYear(), cur.lastTrade.getMonth(), cur.lastTrade.getDate(), 18, 25);
-            return Object.assign(cur, { next, end, msLeft: end - now, duLeft: LX.businessDaysBetween(LX.todayBRT(), cur.lastTrade, true) });
+            return Object.assign(cur, { next, end, msLeft: end - now, duLeft: LX.businessDaysBetween(LX.todayBRT(), cur.lastTrade, true), pregoes: LX.pregoesAte(cur.lastTrade) });
         };
         return { WIN: pick(LX.upcomingWIN(3), c => c.expiry), WDO: pick(LX.upcomingWDO(3), c => prevBiz(c.expiry)) };
     };
@@ -1253,7 +1260,7 @@
         const f = LX.sessions.b3f, { min } = hmIn('America/Sao_Paulo');
         const dur = m => m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min`;
         const aberto = st.state === 'open', resta = aberto ? f.close - min : f.open - min;
-        const w = LX.upcomingWIN(1)[0], dd = LX.upcomingWDO(2), d = dd[0].du <= 1 ? dd[1] : dd[0];
+        const lc = LX.liveContracts(), w = lc.WIN, d = lc.WDO;
         let dado = `<span class="lx-mp-dado lx-mp-calmo">sem dado forte até o fechamento</span>`, hot = false;
         if (ev && ev.t - now < (f.close - min) * 60e3) {
             const left = ev.t - now, m = Math.max(0, Math.ceil(left / 60e3)); hot = left <= 15 * 60e3;
