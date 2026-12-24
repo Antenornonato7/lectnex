@@ -23,7 +23,33 @@
     "di": "volatil"
    },
    "nota": "Inflação no atacado e reajuste de aluguéis; peso menor que IPCA na curva.",
-   "tipo": "igp-m"
+   "tipo": "igp-m",
+   "anterior": "1,24% em nov (6,26% em 12 meses)"
+  },
+  {
+   "data": "2026-12-29",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "PNAD Contínua — taxa de desemprego (IBGE)",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil"
+   },
+   "nota": "Desemprego baixo reforça a leitura de mercado de trabalho apertado e juros altos por mais tempo.",
+   "tipo": "pnad"
+  },
+  {
+   "data": "2026-12-29",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "Confiança do consumidor — Conference Board (dez)",
+   "importancia": 1,
+   "anterior": "103,3 (nov)",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Termômetro do consumo americano; peso menor que PCE e payroll.",
+   "tipo": "confianca-consumidor-eua"
   },
   {
    "data": "2026-12-30",
@@ -35,8 +61,22 @@
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Data prevista (três semanas após a reunião em que o Fed subiu juros); sinais sobre nova alta em janeiro mexem no DXY.",
+   "nota": "Sai às 14h de Nova York; sinais sobre nova alta em janeiro mexem no DXY e no WDO.",
    "tipo": "ata-fomc"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "22h30",
+   "pais": "CN",
+   "evento": "PMI industrial oficial da China (dez)",
+   "importancia": 2,
+   "anterior": "49,4 (nov)",
+   "impacto": {
+    "win": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Divulgado pelo NBS na manhã de 31/12 em Pequim; atividade chinesa mexe no minério, em Vale e no real.",
+   "tipo": "pmi-china"
   },
   {
    "data": "2026-12-30",
@@ -48,8 +88,36 @@
     "di": "volatil",
     "wdo": "volatil"
    },
-   "nota": "Data do calendário do Ministério do Trabalho; mercado de trabalho forte reforça a Selic alta por mais tempo.",
-   "tipo": "caged"
+   "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+   "tipo": "caged",
+   "anterior": "+3.271 vagas (out)"
+  },
+  {
+   "data": "2026-12-31",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Pedidos de seguro-desemprego (semanal)",
+   "importancia": 1,
+   "anterior": "181 mil",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Saem com a B3 fechada; o efeito fica para a abertura de 4/1.",
+   "tipo": "seguro-desemprego"
+  },
+  {
+   "data": "2026-12-31",
+   "hora": "dia todo",
+   "pais": "BR",
+   "evento": "Último dia do ano — B3 fechada",
+   "importancia": 2,
+   "impacto": {
+    "win": "neutro",
+    "wdo": "neutro",
+    "di": "neutro"
+   },
+   "nota": "Sem pregão no Brasil; nos EUA o pregão é normal. B3 volta em 4/1, também vencimento do WDO.",
+   "tipo": "feriado-b3"
   }
  ]
 }
