@@ -4,6 +4,8 @@
 name: Vigia dos domínios
 
 on:
+  push:
+    branches: [previa/vigia-dominios]
   schedule:
     - cron: "17 13 * * *"   # 10h17 de Brasília, todo dia
   workflow_dispatch:
@@ -40,8 +42,10 @@ jobs:
       - name: Conferir
         id: vigia
         env:
-          SIMULAR: ${{ inputs.simular && '1' || '' }}
-        run: python3 coletor/vigia_dominios.py
+          SIMULAR: ${{ contains(github.event.head_commit.message, '[simular]') && '1' || '' }}
+        run: |
+          python3 coletor/vigia_dominios.py | tee r.txt
+          python3 -c "print('::notice title=relatorio::' + open('r.txt', encoding='utf-8').read().replace('%', '%25').replace(chr(10), '%0A'))"
       - uses: actions/cache/save@v4
         if: ${{ !inputs.simular }}
         with:
