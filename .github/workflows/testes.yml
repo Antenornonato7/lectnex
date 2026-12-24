@@ -26,7 +26,7 @@ jobs:
       - name: Instalar Chromium
         run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npm install --no-save --no-audit --no-fund playwright@1.48.2 axe-core@4.14.1
           npx playwright install --with-deps chromium
       - name: Segredos fora do código e coletor de cotações
         run: |
@@ -40,6 +40,7 @@ jobs:
           sleep 1
           node tests/smoke.cjs http://localhost:8766
           node tests/primeira_tela_horarios.cjs http://localhost:8766
+          node tests/acessibilidade.cjs http://localhost:8766
           node tests/dolar_provisorio.cjs http://localhost:8766
       - name: PRO · gravação das preferências e cálculos
         run: |

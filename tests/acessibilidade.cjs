@@ -18,7 +18,7 @@ const LISTA = 'tests/acessibilidade_conhecidos.json';
 const PAGINAS = ['index.html', 'macro.html', 'futuros.html', 'acoes.html', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
     'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1280, 900]], TEMAS = ['claro', 'escuro'];
-const AO_MESMO_TEMPO = 4;
+const AO_MESMO_TEMPO = 8;  // a maior parte do tempo é espera de carregamento, então cabem 8 nas 4 CPUs do GitHub
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|t\.me|instagram|tiktok|x\.com)/;
 const GRAVE = ['critical', 'serious'], NIVEL = { critical: 'crítico', serious: 'sério', moderate: 'moderado', minor: 'leve' };
 
