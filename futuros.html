@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://api.onesignal.com https://onesignal.com https://www.googletagmanager.com https://www.google-analytics.com https://s3.tradingview.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.onesignal.com https://onesignal.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com https://buttondown.email; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex</title>
-    <meta name="description" content="Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.">
+    <title>WIN e WDO hoje: gráfico do mini índice e mini dólar | Lectnex</title>
+    <meta name="description" content="Gráfico de 5 minutos do mini índice (WIN) e do mini dólar (WDO), contrato vigente e vencimento, plano do dia, calculadora de risco, diário de trades com DARF e dólar justo.">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://lectnex.com.br/futuros.html">
     <meta name="theme-color" content="#060D17">
@@ -20,91 +20,60 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lectnex Terminal">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex">
-    <meta property="og:description" content="Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.">
+    <meta property="og:title" content="WIN e WDO hoje: gráfico do mini índice e mini dólar | Lectnex">
+    <meta property="og:description" content="Gráfico de 5 minutos do mini índice (WIN) e do mini dólar (WDO), contrato vigente e vencimento, plano do dia, calculadora de risco, diário de trades com DARF e dólar justo.">
     <meta property="og:url" content="https://lectnex.com.br/futuros.html">
-    <meta property="og:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261210">
+    <meta property="og:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261224">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex">
+    <meta property="og:image:alt" content="WIN e WDO hoje: gráfico do mini índice e mini dólar | Lectnex">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex">
-    <meta name="twitter:description" content="Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.">
-    <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261210">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Futuros B3: WIN, WDO, Risco e Vencimentos | Lectnex", "url": "https://lectnex.com.br/futuros.html", "description": "Ferramentas para day trade de mini índice e mini dólar: contrato vigente, vencimentos B3, calculadora de risco, curva de Kelly, drawdown simulado, IR e dólar justo.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
+    <meta name="twitter:title" content="WIN e WDO hoje: gráfico do mini índice e mini dólar | Lectnex">
+    <meta name="twitter:description" content="Gráfico de 5 minutos do mini índice (WIN) e do mini dólar (WDO), contrato vigente e vencimento, plano do dia, calculadora de risco, diário de trades com DARF e dólar justo.">
+    <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg?v=20261224">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "WIN e WDO hoje: gráfico do mini índice e mini dólar | Lectnex", "url": "https://lectnex.com.br/futuros.html", "description": "Gráfico de 5 minutos do mini índice (WIN) e do mini dólar (WDO), contrato vigente e vencimento, plano do dia, calculadora de risco, diário de trades com DARF e dólar justo.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261224b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261224d">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261224b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261224d">
 </head>
 <body data-page="futuros" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
 
-    <main class="py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <main class="pt-4 pb-8 md:pt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-            <!-- TÍTULO -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <span class="px-2.5 py-0.5 bg-lect-navy text-white dark:bg-lect-teal font-mono text-[10px] font-bold uppercase tracking-wider border-l-2 border-lect-orange">MESA DE DERIVATIVOS · B3</span>
-                    <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">WIN &amp; WDO: Mini Índice, Mini Dólar &amp; DI</h1>
-                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl">Tudo o que o trader de WIN e WDO precisa ter à mão: contrato vigente e rolagem, especificações, vencimentos calculados pelas regras da B3, gestão de risco por operação, IR de day trade e preço justo do dólar futuro.</p>
+            <!-- GRÁFICO + CONTRATO VIGENTE (24/12/2026): o contrato aparece só aqui; as datas seguintes ficam na aba Vencimentos.
+                 No computador, WIN e WDO lado a lado; no celular, um por vez (o botão escolhe). -->
+            <section id="placar" class="fu-mesa scroll-mt-28" aria-labelledby="fu-h1">
+                <div class="fu-topo">
+                    <h1 id="fu-h1" class="font-display font-bold">WIN &amp; WDO<span>: mini índice e mini dólar</span></h1>
+                    <p id="fu-estado" class="fu-estado"></p>
                 </div>
-                <!-- ilustração do topo (Gemini, mesma série das capas da Academia) -->
-                <div class="hidden lg:block aspect-[4/3] shrink-0 lx-geo-box" style="width:200px;margin:-12px 0" aria-hidden="true">
-                    <img src="assets/hero/geo-futuros.webp" sizes="200px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
+                <div class="fu-troca" role="group" aria-label="Escolher o gráfico">
+                    <button type="button" data-fu="WIN" aria-pressed="true"><span>Mini índice</span><strong id="fu-b-win">WIN</strong></button>
+                    <button type="button" data-fu="WDO" aria-pressed="false"><span>Mini dólar</span><strong id="fu-b-wdo">WDO</strong></button>
                 </div>
-            </div>
-
-            <!-- ATALHOS: o fluxo do dia (plano → posição → registro); referências como links secundários -->
-            <nav aria-label="Atalhos do trader" class="mt-5">
-                <div class="flex flex-wrap gap-2">
-                <a href="#plano" data-atalho="fu-plano" class="flex-1 basis-[13rem] min-h-[56px] flex items-center gap-3 px-4 py-3 border border-lect-orange bg-lect-orange/10 hover:border-lect-teal group">
-                    <i class="ph-duotone ph-clipboard-text text-2xl text-lect-orange shrink-0"></i>
-                    <span class="min-w-0"><span class="block font-semibold leading-tight group-hover:text-lect-teal">Preparar meu dia</span><span class="block font-mono text-[11px] text-slate-500 truncate">limites, checklist e agenda</span></span>
-                    <i class="ph-bold ph-arrow-right ml-auto text-slate-400 group-hover:text-lect-teal shrink-0"></i>
-                </a>
-                <a href="#risco" data-atalho="fu-calc" class="flex-1 basis-[13rem] min-h-[56px] flex items-center gap-3 px-4 py-3 border border-slate-300 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark hover:border-lect-teal group">
-                    <i class="ph-duotone ph-calculator text-2xl text-lect-teal shrink-0"></i>
-                    <span class="min-w-0"><span class="block font-semibold leading-tight group-hover:text-lect-teal">Calcular posição</span><span class="block font-mono text-[11px] text-slate-500 truncate">contratos pelo seu risco</span></span>
-                    <i class="ph-bold ph-arrow-right ml-auto text-slate-400 group-hover:text-lect-teal shrink-0"></i>
-                </a>
-                <a href="#registrar" data-atalho="fu-registrar" class="flex-1 basis-[13rem] min-h-[56px] flex items-center gap-3 px-4 py-3 border border-slate-300 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark hover:border-lect-teal group">
-                    <i class="ph-duotone ph-notebook text-2xl text-lect-teal shrink-0"></i>
-                    <span class="min-w-0"><span class="block font-semibold leading-tight group-hover:text-lect-teal">Registrar operação</span><span class="block font-mono text-[11px] text-slate-500 truncate">vai para o Diário de Trades</span></span>
-                    <i class="ph-bold ph-arrow-right ml-auto text-slate-400 group-hover:text-lect-teal shrink-0"></i>
-                </a>
+                <div class="fu-par">
+                    <article class="fu-ativo" data-fu="WIN" aria-label="Mini índice (WIN)"><div class="fu-cab" id="fu-c-win"></div><div class="fu-preco" id="fu-p-win"></div><div class="fu-graf" id="fu-g-win"></div></article>
+                    <article class="fu-ativo" data-fu="WDO" aria-label="Mini dólar (WDO)"><div class="fu-cab" id="fu-c-wdo"></div><div class="fu-preco" id="fu-p-wdo"></div><div class="fu-graf" id="fu-g-wdo"></div></article>
                 </div>
-                <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-slate-500">
-                    <span>Consultar:</span>
-                    <a href="#specs" class="text-lect-teal hover:underline">Especificações</a>
-                    <a href="#vencimentos" class="text-lect-teal hover:underline">Vencimentos e rolagem</a>
-                    <a href="#paridade" class="text-lect-teal hover:underline">Dólar justo</a>
-                </div>
-            </nav>
+                <p class="fu-fonte">15 minutos de atraso. O gráfico emenda os contratos em sequência (WIN1! e WDO1!). Gráficos do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
+            </section>
 
-            <!-- PLACAR DE VENCIMENTO (contagem até o último pregão de cada contrato) -->
-            <nav aria-label="Respostas rápidas" class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                <span class="term-label font-bold">RESPOSTAS RÁPIDAS</span>
-                <a href="vencimento-mini-indice-mini-dolar.html" class="px-2.5 py-1 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal">Quando vence o WIN e o WDO</a>
-                <a href="valor-do-ponto-mini-indice-mini-dolar.html" class="px-2.5 py-1 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal">Quanto vale o ponto</a>
-                <a href="calculadora-ir-day-trade.html" class="px-2.5 py-1 border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal">Calculadora de IR day trade</a>
-            </nav>
-            <section id="placar" class="grid grid-cols-1 md:grid-cols-2 gap-3 scroll-mt-28 min-h-[492px] md:min-h-[244px] lg:min-h-[228px]"></section>
-
-
-            <!-- ABAS DA MESA: uma ferramenta por vez (antes era um rolar sem fim). Links antigos (#risco, #diario, #specs…) abrem a aba certa. -->
+            <!-- ABAS DA MESA: uma ferramenta por vez . Links antigos (#risco, #diario, #specs…) abrem a aba certa. -->
             <nav id="fu-abas" aria-label="Ferramentas de futuros" class="sticky z-30 -mx-4 sm:mx-0 px-4 sm:px-0 bg-slate-50/95 dark:bg-lect-bgDark/95 backdrop-blur border-b border-slate-200 dark:border-lect-borderDark">
                 <div role="tablist" class="flex gap-1 overflow-x-auto thin-scroll font-mono text-xs font-bold">
-                    <button type="button" role="tab" data-aba="plano" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-clipboard-text mr-1"></i>Plano &amp; risco</button>
-                    <button type="button" role="tab" data-aba="venc" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-calendar mr-1"></i>Vencimentos &amp; rolagem</button>
+                    <button type="button" role="tab" data-aba="plano" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-clipboard-text mr-1"></i>Plano do dia</button>
+                    <button type="button" role="tab" data-aba="risco" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-calculator mr-1"></i>Calculadora de risco</button>
                     <button type="button" role="tab" data-aba="diario" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-notebook mr-1"></i>Diário &amp; DARF</button>
-                    <button type="button" role="tab" data-aba="ref" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-book-open mr-1"></i>Especificações &amp; dólar justo</button>
+                    <button type="button" role="tab" data-aba="venc" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-calendar mr-1"></i>Vencimentos</button>
+                    <button type="button" role="tab" data-aba="ref" class="fu-aba shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><i class="ph-bold ph-book-open mr-1"></i>Contratos &amp; dólar justo</button>
                 </div>
             </nav>
 
@@ -215,6 +184,7 @@
                     <div class="overflow-x-auto max-h-80 thin-scroll"><table class="w-full min-w-[620px] font-mono text-xs"><thead class="quote-head uppercase sticky top-0"><tr><th class="text-left px-5 py-2">Data</th><th class="text-left px-2">Hora</th><th class="text-left px-2">Ativo</th><th class="text-right px-2">Bruto</th><th class="text-right px-2">Custos</th><th class="text-right px-2">Líquido</th><th class="text-left px-3">Setup</th><th class="px-2"></th></tr></thead><tbody id="dv-list" class="divide-y divide-slate-100 dark:divide-lect-borderDark"></tbody></table></div>
                 </div>
                 <p class="px-5 py-2 border-t border-slate-200 dark:border-lect-borderDark text-[10px] text-slate-500 font-mono">Salvo só neste navegador — faça backup de vez em quando. O cálculo do DARF é uma estimativa educacional; confira com a nota de corretagem e, se precisar, com um contador.</p>
+                <p class="px-5 pb-1"><a href="calculadora-ir-day-trade.html" class="inline-flex items-center gap-1 min-h-[40px] text-sm font-bold text-lect-teal hover:underline">Calculadora de IR do day trade ›</a></p>
                 <a href="https://discord.gg/kM6YcQA82P" target="_blank" rel="noopener" onclick="window.LX&&LX.track&&LX.track('discord_clique',{local:'diario'})" class="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 border-t border-slate-200 dark:border-lect-borderDark bg-[#5865F2]/5 hover:bg-[#5865F2]/10 group">
                     <i class="ph-fill ph-discord-logo text-xl text-[#5865F2] dark:text-[#8A93F8]"></i>
                     <span class="text-sm"><strong>Troque ideias sobre o seu dia</strong> no #diario-de-trades da comunidade Lectnex no Discord.</span>
@@ -223,10 +193,6 @@
             </section>
 
             <div data-lx-news="chamada" data-titulo="Organizou o dia? Comece amanhã já sabendo o que importa." class="hidden"></div>
-
-            <!-- CONTRATOS VIGENTES -->
-            <div id="active-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-            <div id="roll-alert"></div>
 
             <!-- ESPECIFICAÇÕES -->
             <section id="specs" data-aba="ref" class="term-panel overflow-hidden scroll-mt-28">
@@ -255,6 +221,7 @@
                 </div>
                 <div class="p-3 bg-slate-50 dark:bg-lect-bgDark border-t border-slate-200 dark:border-lect-borderDark text-[11px] text-slate-500 leading-relaxed">
                     <strong>Horários (aprox., BRT):</strong> WIN e WDO das 9h00 às ~18h25; ações das 10h00 às ~17h55, com leilões de abertura e fechamento. A B3 ajusta a grade quando os EUA mudam o horário de verão (nos EUA, o horário de verão volta em 14/03/2027) — confirme sempre no site da B3.
+                    <br><a href="valor-do-ponto-mini-indice-mini-dolar.html" class="inline-flex items-center gap-1 min-h-[40px] text-sm font-bold text-lect-teal hover:underline">Quanto vale o ponto, com exemplos ›</a>
                 </div>
             </section>
 
@@ -266,10 +233,11 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="exp-tables"></div>
                 <p class="text-[11px] text-slate-500 mt-3">Datas calculadas automaticamente pelas regras de cada contrato. Em caso de feriado municipal ou mudança extraordinária na grade, prevalece o calendário oficial da B3.</p>
+                <a href="vencimento-mini-indice-mini-dolar.html" class="inline-flex items-center gap-1 min-h-[40px] text-sm font-bold text-lect-teal hover:underline">Quando vence o WIN e o WDO, explicado ›</a>
             </section>
 
             <!-- CALCULADORA DE RISCO -->
-            <section id="risco" data-aba="plano" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-28">
+            <section id="risco" data-aba="risco" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-28">
                 <div class="lg:col-span-5 term-panel p-6 space-y-4 lx-calc-fixa">
                     <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
                         <span class="term-label text-lect-teal font-bold">GESTÃO DE RISCO · <span id="rk-rotulo">DAY TRADE</span></span>
@@ -428,33 +396,52 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261224c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261224d"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const $ = id => document.getElementById(id);
         const today = LX.todayBRT();
         const win = LX.upcomingWIN(6), wdo = LX.upcomingWDO(8), opt = LX.upcomingOptions(8), di = LX.diJanuaryVertices(8);
 
-        /* ---------- Cartões de contratos vigentes ---------- */
-        const card = (tag, code, exp, du, extra, color) => `
-            <div class="term-panel p-4 border-t-2 ${color} font-mono tabular-nums">
-                <div class="flex items-center justify-between"><span class="term-label">${tag}</span><span class="text-[10px] px-1.5 py-0.5 ${du <= 2 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : du <= 5 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-emerald-500/10 text-emerald-600'} font-bold">${du === 0 ? 'VENCE HOJE' : du + ' DU'}</span></div>
-                <strong class="text-2xl font-bold block mt-1">${code}</strong>
-                <span class="text-[11px] text-slate-500">Vencimento ${LX.weekday(exp)} ${LX.br(exp)}</span>
-                <span class="text-[11px] text-slate-500 block">${extra}</span>
-            </div>`;
-        const wdoLive = wdo[0].du <= 2 ? wdo[1] : wdo[0];
-        $('active-cards').innerHTML =
-            card('MINI ÍNDICE', win[0].code, win[0].expiry, win[0].du, `Próximo: ${win[1].code}`, 'border-t-lect-teal') +
-            card('MINI DÓLAR (LIQUIDEZ)', wdoLive.code, wdoLive.expiry, wdoLive.du, wdoLive !== wdo[0] ? `${wdo[0].code} vence ${LX.brShort(wdo[0].expiry)}` : `Próximo: ${wdo[1].code}`, 'border-t-lect-orange') +
-            card('DI MAIS CURTO (JAN)', di[0].code, di[0].expiry, di[0].du, `Próximo: ${di[1].code} (${di[1].du} DU)`, 'border-t-purple-500') +
-            card('OPÇÕES SOBRE AÇÕES', `Séries ${opt[0].callLetter} / ${opt[0].putLetter}`, opt[0].expiry, opt[0].du, `Calls ${opt[0].callLetter} · Puts ${opt[0].putLetter}`, 'border-t-emerald-500');
-
-        const alerts = [];
-        if (wdo[0].du <= 3) alerts.push(`<strong>${wdo[0].code}</strong> vence em ${LX.br(wdo[0].expiry)}. A liquidez já migrou (ou está migrando) para <strong>${wdo[1].code}</strong> — book mais fino e spreads maiores no contrato antigo.`);
-        if (win[0].du <= 5) alerts.push(`<strong>${win[0].code}</strong> vence em ${LX.br(win[0].expiry)}. Rolagem para <strong>${win[1].code}</strong> em andamento.`);
-        if (opt[0].du <= 5) alerts.push(`Vencimento de opções sobre ações em ${LX.br(opt[0].expiry)}: movimentos de "pinning" perto dos strikes com maior volume são comuns.`);
-        $('roll-alert').innerHTML = alerts.length ? `<div class="p-4 border-l-4 border-lect-orange bg-amber-500/10 text-sm space-y-1"><span class="term-label font-bold text-lect-orange block">ALERTA DE ROLAGEM / VENCIMENTO</span>${alerts.map(a => `<p>${a}</p>`).join('')}</div>` : '';
+        /* ---------- Contrato vigente e gráfico (topo da página) ---------- */
+        const lcTopo = LX.liveContracts(), wdoLive = wdo.find(c => c.code === lcTopo.WDO.code) || wdo[0];
+        (function () {
+            const FU = { WIN: { nome: 'Mini índice', ponto: 'R$ 0,20', rola: 5 }, WDO: { nome: 'Mini dólar', ponto: 'R$ 10', rola: 3 } };
+            const TV = k => `BMFBOVESPA:${k}1!`, cel = matchMedia('(max-width: 1023px)');
+            const arts = [...document.querySelectorAll('.fu-ativo')], bts = [...document.querySelectorAll('.fu-troca [data-fu]')];
+            function cabecalho() {
+                const lc = LX.liveContracts(), e = LX.estadoMercado(), volta = `volta ${LX.weekday(e.reabre)} ${LX.brShort(e.reabre)}, ${e.abreFut}`;
+                Object.keys(FU).forEach(k => {
+                    const c = lc[k], f = FU[k], id = k.toLowerCase(), rola = c.duLeft <= f.rola && c.next;
+                    $('fu-b-' + id).textContent = c.code;
+                    $('fu-c-' + id).innerHTML = `<p class="fu-nome">${f.nome} <strong>${c.code}</strong></p>
+                        <p class="fu-info"><span>${c.pregoes > 1 ? `${c.pregoes} pregões, até ${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)}` : LX.pregoesTxt(c)}</span><span>${f.ponto} por ponto</span></p>
+                        ${rola ? `<p class="fu-rola"><b>Rolagem:</b> a liquidez vai para o ${c.next.code}. Compare o volume dos dois.</p>` : ''}`;
+                });
+                const T = { aberto: ['B3 aberta', `futuros até ${e.fechaFut}`], pre: [`B3 abre às ${e.abreFut}`, ''], pos: ['B3 encerrada', volta], sem: ['B3 fechada hoje', volta] }[e.fase];
+                $('fu-estado').className = 'fu-estado fu-' + e.fase;
+                $('fu-estado').innerHTML = `<i aria-hidden="true"></i><strong>${T[0]}</strong>${T[1] ? `<span>${T[1]}</span>` : ''}`;
+            }
+            const semGrafico = k => `<div class="fu-sem"><p>O gráfico do TradingView não abriu nesta conexão.</p><a href="https://br.tradingview.com/symbols/BMFBOVESPA-${k}1!/" target="_blank" rel="noopener nofollow">Abrir o ${k} no TradingView ›</a></div>`;
+            function grafico(k) {
+                const id = 'fu-g-' + k.toLowerCase(), box = $(id);
+                if (box.dataset.pedido) return;
+                box.dataset.pedido = '1';
+                LX.tv('fu-p-' + k.toLowerCase(), 'single-quote', { symbol: TV(k), width: '100%' });   // preço e variação do dia
+                LX.tv(id, 'advanced-chart', TV_CFG(k));
+                // bloqueador de anúncio ou rede da empresa: depois de 12 s sem gráfico, diz isso em vez de girar para sempre
+                setTimeout(() => { if (!box.querySelector('iframe')) { box.innerHTML = semGrafico(k); $('fu-p-' + k.toLowerCase()).hidden = true; } }, 12000);
+            }
+            const TV_CFG = k => () => ({ backgroundColor: LX.isDark() ? '#0D1B2E' : '#FFFFFF', symbol: TV(k), interval: '5', timezone: 'America/Sao_Paulo', style: '1', allow_symbol_change: false, hide_side_toolbar: true, hide_legend: cel.matches, save_image: false, autosize: true });
+            let atual = 'WIN'; try { atual = localStorage.getItem('lx-fu-ativo') === 'WDO' ? 'WDO' : 'WIN'; } catch (_) { }
+            function mostrar() {
+                bts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fu === atual)));
+                arts.forEach(a => { const on = !cel.matches || a.dataset.fu === atual; a.hidden = !on; if (on) grafico(a.dataset.fu); });
+            }
+            bts.forEach(b => b.addEventListener('click', () => { atual = b.dataset.fu; try { localStorage.setItem('lx-fu-ativo', atual); } catch (_) { } mostrar(); LX.track && LX.track('grafico_futuro', { ativo: atual }); }));
+            cel.addEventListener('change', mostrar);
+            cabecalho(); mostrar(); setInterval(cabecalho, 60000);
+        })();
 
         /* ---------- Tabelas de vencimento ---------- */
         const tbl = (title, sub, rows, cols) => `
@@ -469,31 +456,6 @@
             tbl('WDO', '1º DIA ÚTIL', wdo.map((c, i) => row([c.code, `${LX.weekday(c.expiry)} ${LX.br(c.expiry)}`, c.du], c === wdoLive)), ['Contrato', 'Vencimento', 'DU']) +
             tbl('Opções', '3ª SEXTA', opt.map((c, i) => row([`${c.callLetter} / ${c.putLetter}`, `${LX.weekday(c.expiry)} ${LX.br(c.expiry)}`, c.du], i === 0)), ['Call / Put', 'Vencimento', 'DU']) +
             tbl('DI1 (Jan)', 'BASE ANBIMA', di.map((c, i) => row([c.code, LX.br(c.expiry), c.du.toLocaleString('pt-BR')], i === 0)), ['Vértice', 'Vencimento', 'DU']);
-
-        /* ---------- Placar de vencimento ---------- */
-        (function () {
-            const box = document.getElementById('placar'); if (!box) return;
-            const NAMES = { WIN: ['Mini Índice', 'R$ 0,20/pt · vence na quarta mais próxima do dia 15 (meses pares)'], WDO: ['Mini Dólar', 'R$ 10/pt · último pregão é o dia útil antes do vencimento (1º dia útil do mês)'] };
-            function paint() {
-                const lc = LX.liveContracts();
-                box.innerHTML = ['WIN', 'WDO'].map(k => {
-                    const c = lc[k], ms = Math.max(0, c.msLeft), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3);
-                    const du = c.duLeft, lvl = du <= 1 ? 'red' : du <= 5 ? 'orange' : 'teal';
-                    const tone = { red: ['border-rose-500', 'text-rose-600 dark:text-rose-400', 'bg-rose-500', 'ÚLTIMO PREGÃO ' + (LX.iso(c.lastTrade) === LX.iso(LX.todayBRT()) ? 'HOJE' : 'NO PRÓXIMO DIA')], orange: ['border-lect-orange', 'text-lect-orange', 'bg-lect-orange', 'SEMANA DE ROLAGEM'], teal: ['border-lect-teal', 'text-lect-teal', 'bg-lect-teal', 'CONTRATO VIGENTE'] }[lvl];
-                    // ciclo: do último pregão do contrato anterior até o deste (aprox. pela janela de dias úteis)
-                    const cycle = k === 'WIN' ? 42 : 21, pct = Math.max(2, Math.min(100, (1 - du / cycle) * 100));
-                    const cell = (v, l) => `<div class="text-center"><strong class="block font-mono text-2xl sm:text-3xl tabular-nums ${tone[1]}">${String(v).padStart(2, '0')}</strong><span class="font-mono text-[10px] text-slate-500 uppercase">${l}</span></div>`;
-                    return `<div class="term-panel p-4 border-l-4 ${tone[0]}">
-                        <div class="flex items-start justify-between gap-2"><div><span class="term-label block">${NAMES[k][0]} · ${tone[3]}</span><strong class="font-display text-2xl">${c.code}</strong></div>
-                        <div class="text-right font-mono text-[11px] text-slate-500"><span class="block">último pregão</span><strong class="text-slate-800 dark:text-white">${LX.weekday(c.lastTrade)} ${LX.br(c.lastTrade)} · 18h25</strong><span class="block">${c.pregoes + (c.pregoes === 1 ? ' pregão' : ' pregões')}</span></div></div>
-                        <div class="grid grid-cols-4 gap-2 mt-3 py-2 bg-slate-50 dark:bg-lect-bgDark">${cell(d, 'dias')}${cell(h, 'horas')}${cell(m, 'min')}${cell(sec, 'seg')}</div>
-                        <div class="h-1.5 mt-3 bg-slate-100 dark:bg-lect-bgDark"><div class="h-full ${tone[2]}" style="width:${pct}%"></div></div>
-                        <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-2 leading-snug">${lvl === 'teal' ? `Liquidez concentrada no <strong>${c.code}</strong>. ${NAMES[k][1]}.` : lvl === 'orange' ? `A rolagem para o <strong>${c.next ? c.next.code : 'próximo'}</strong> costuma ganhar força nesta janela: compare o volume dos dois antes de operar.` : `Book do <strong>${c.code}</strong> fica fino: opere o <strong>${c.next ? c.next.code : 'próximo contrato'}</strong>, que já concentra a liquidez.`}</p>
-                    </div>`;
-                }).join('');
-            }
-            paint(); setInterval(paint, 1000);
-        })();
 
         /* ---------- Plano do Dia ---------- */
         (function () {
@@ -544,24 +506,17 @@
                 return n;
             }
 
-            // Radar: eventos de hoje (ou do próximo pregão), vencimentos e rolagem
+            // Radar: eventos de hoje (ou do próximo pregão) e vencimento de opções; contrato vigente e rolagem ficam no topo da página
             (function radar() {
                 const ref = bday ? pdToday : nextB, refIso = LX.iso(ref), items = [];
                 LX.agendaFixed.filter(e => e[0] === refIso).forEach(e => items.push([e[1] === 'feriado' ? 'ph-calendar-x' : e[1] === 'copom' ? 'ph-bank' : e[1] === 'inflacao' ? 'ph-thermometer' : 'ph-globe-hemisphere-west', e[2], e[3], e[1] === 'copom' || e[1] === 'inflacao' ? 'orange' : 'slate']));
                 if (ref.getDay() === 1) items.push(['ph-chart-line', 'Boletim Focus (8h25)', 'Expectativas de IPCA, Selic, PIB e câmbio.', 'slate']);
-                const w = LX.upcomingWIN(2), d = LX.upcomingWDO(2), o = LX.upcomingOptions(1);
-                const wdoLive = d[0].du <= 1 ? d[1] : d[0];
-                const lc = LX.liveContracts();
-                if (d[0].du <= 2) items.push(['ph-arrows-clockwise', `Rolagem do dólar: opere ${d[1].code}`, `${d[0].code} vence ${LX.weekday(d[0].expiry)} ${LX.brShort(d[0].expiry)} — a liquidez já migrou.`, 'orange']);
-                if (w[0].du <= 5) items.push(['ph-arrows-clockwise', `Vencimento do índice em ${w[0].du} DU`, `${w[0].code} vence ${LX.brShort(w[0].expiry)}; a rolagem para ${w[1].code} costuma começar na semana anterior.`, 'orange']);
+                const o = LX.upcomingOptions(1);
                 if (o[0].du <= 2) items.push(['ph-flag-checkered', 'Vencimento de opções sobre ações', `${LX.weekday(o[0].expiry)} ${LX.brShort(o[0].expiry)} — volume e volatilidade maiores nas ações com opções.`, 'slate']);
                 const nc = LX.copom2026.map(c => LX.parseISO(c[0])).find(x => x >= pdToday);
-                const cards = `<div class="grid grid-cols-2 gap-2 font-mono">
-                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WIN vigente</span><strong class="text-base">${lc.WIN.code}</strong><span class="block text-[10px] text-slate-500">último pregão ${LX.brShort(lc.WIN.lastTrade)} · ${lc.WIN.pregoes} ${lc.WIN.pregoes === 1 ? 'pregão' : 'pregões'}</span></div>
-                    <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border-l-2 border-lect-teal"><span class="term-label block">WDO vigente</span><strong class="text-base">${lc.WDO.code}</strong><span class="block text-[10px] text-slate-500">último pregão ${LX.brShort(lc.WDO.lastTrade)} · ${lc.WDO.pregoes} ${lc.WDO.pregoes === 1 ? 'pregão' : 'pregões'}</span></div></div>`;
                 const ev = items.length ? items.map(([ic, t, n, c]) => `<div class="flex gap-2.5 p-2.5 border border-slate-200 dark:border-lect-borderDark ${c === 'orange' ? 'border-l-4 !border-l-lect-orange' : ''}"><i class="ph-bold ${ic} text-lg ${c === 'orange' ? 'text-lect-orange' : 'text-slate-400'} shrink-0"></i><div class="min-w-0"><strong class="block text-xs">${t}</strong><span class="block text-[11px] text-slate-500 leading-snug">${n}</span></div></div>`).join('')
                     : `<div class="p-3 border border-dashed border-slate-300 dark:border-lect-borderDark text-xs text-slate-500"><i class="ph-bold ph-check-circle text-emerald-500"></i> Sem evento de agenda marcado para ${bday ? 'hoje' : LX.brShort(ref)}. Mesmo assim, confira o calendário econômico global.</div>`;
-                $('pd-radar').innerHTML = (bday ? '' : `<p class="text-[11px] text-slate-500">Mostrando o próximo pregão: <strong>${LX.weekday(ref)} ${LX.br(ref)}</strong></p>`) + cards + ev +
+                $('pd-radar').innerHTML = (bday ? '' : `<p class="text-[11px] text-slate-500">Mostrando o próximo pregão: <strong>${LX.weekday(ref)} ${LX.br(ref)}</strong></p>`) + ev +
                     (nc ? `<a href="macro.html#juros" class="flex items-center justify-between text-[11px] font-mono text-slate-500 hover:text-lect-teal pt-1"><span><i class="ph-bold ph-bank"></i> Próximo Copom: ${LX.weekday(nc)} ${LX.brShort(nc)} · ${LX.businessDaysBetween(pdToday, nc, true)} DU</span><i class="ph-bold ph-arrow-right"></i></a>` : '');
             })();
 
@@ -815,7 +770,7 @@
             }
             $('dv-cancel').onclick = dvCancel;
             function irPara() {
-                const t = document.getElementById('registrar'); t && t.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                window.lxFuAba && window.lxFuAba('diario'); const t = document.getElementById('registrar'); t && t.scrollIntoView({ block: 'start', behavior: 'smooth' });
                 setTimeout(() => { try { $('dv-r').focus({ preventScroll: true }); } catch (_) { } }, 350);
             }
             // abre o formulário sem apagar o que já foi digitado; ativo e data só entram quando não há rascunho
@@ -1438,6 +1393,7 @@
             if (rolar) requestAnimationFrame(() => { const el = alvo || secs.find(x => x.dataset.aba === aba), topo = (parseFloat(nav.style.top) || 0) + nav.offsetHeight + 8;
                 window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo) }); });
         }
+        window.lxFuAba = aba => { if (secs.some(s => s.dataset.aba === aba && s.classList.contains('hidden'))) abrir(aba, null, false); };
         const deHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!id) return null; const el = document.getElementById(id); const s = el && el.closest('section[data-aba]'); return s ? { aba: s.dataset.aba, el } : null; };
         bts.forEach(b => b.addEventListener('click', () => { const s = secs.find(x => x.dataset.aba === b.dataset.aba); history.replaceState(null, '', '#' + s.id); abrir(b.dataset.aba, null, true); }));
         window.addEventListener('hashchange', () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); });

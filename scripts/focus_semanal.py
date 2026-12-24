@@ -1,4 +1,4 @@
-"""Boletim Focus semanal para Macro & Juros: grava data/focus.json logo depois da publicação do BCB.
+"""Boletim Focus semanal para Agenda & Juros: grava data/focus.json logo depois da publicação do BCB.
 
 O Banco Central publica o Focus às segundas (8h25; na terça quando segunda é feriado). Este robô roda na manhã
 de segunda e terça e grava as medianas anuais (IPCA, Selic, PIB, câmbio, IGP-M) e a Selic esperada por reunião,

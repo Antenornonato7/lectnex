@@ -562,7 +562,9 @@
         const s = document.createElement('script');
         s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${type}.js`;
         s.async = true;
-        s.text = JSON.stringify(Object.assign({ colorTheme: LX.isDark() ? 'dark' : 'light', isTransparent: true, locale: 'br' }, cfg));
+        // o gráfico avançado lê "theme"; os outros widgets, "colorTheme". cfg pode ser função, para refazer as cores quando o tema muda
+        const tema = LX.isDark() ? 'dark' : 'light';
+        s.text = JSON.stringify(Object.assign({ colorTheme: tema, theme: tema, isTransparent: true, locale: 'br' }, typeof cfg === 'function' ? cfg() : cfg));
         wrap.appendChild(s);
         host.appendChild(wrap);
     };
@@ -827,7 +829,7 @@
     const CMD = [
         ['futuros', 'PLANO', 'Plano do Dia', 'Checklist pré-mercado, limite de perda e placar do dia', 'futuros.html#plano', 'ph-clipboard-text', 'plano dia checklist pre mercado disciplina limite perda placar rotina'],
         ['futuros', 'DIARIO', 'Diário de Trades', 'Histórico mensal, curva de capital, calendário e DARF automático', 'futuros.html#diario', 'ph-notebook', 'diario journal historico operacoes darf imposto ir curva capital calendario exportar planilha'],
-        ['futuros', 'ROLAGEM', 'Placar de vencimento', 'Contagem regressiva até o último pregão de WIN e WDO', 'futuros.html#placar', 'ph-timer', 'rolagem placar contagem vencimento ultimo pregao win wdo contrato vigente'],
+        ['futuros', 'GRAFICO', 'Gráfico do WIN e do WDO', 'Velas de 5 minutos, contrato vigente e pregões até o fim (15 min de atraso)', 'futuros.html#placar', 'ph-chart-line-up', 'grafico velas candles win wdo mini indice mini dolar cotacao rolagem placar contagem vencimento ultimo pregao contrato vigente'],
         ['futuros', 'VENC', 'Vencimentos', 'WIN, WDO, DI1 e opções pelas regras da B3', 'futuros.html#vencimentos', 'ph-calendar-check', 'vencimento rolagem contrato vigente serie'],
         ['futuros', 'DATAS', 'Quando vence o WIN e o WDO', 'Datas, último pregão e letra de cada mês', 'vencimento-mini-indice-mini-dolar.html', 'ph-calendar-check', 'quando vence vencimento mini indice mini dolar datas ultimo pregao letra mes'],
         ['futuros', 'PONTO', 'Quanto vale o ponto', 'WIN R$ 0,20 e WDO R$ 10: pontos em reais', 'valor-do-ponto-mini-indice-mini-dolar.html', 'ph-coins', 'valor do ponto tick quanto vale pontos reais mini indice mini dolar'],
@@ -1228,7 +1230,7 @@
         if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; (document.getElementById('lx-ticker') || head).insertAdjacentElement('afterend', el); }
         const hot = msgs.some(m => m.includes('HOJE'));
         el.className = (hot ? 'bg-rose-600' : 'bg-lect-orange') + ' text-white font-mono text-[11px]';
-        el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver placar de vencimento →</a></div>`;
+        el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver o contrato vigente →</a></div>`;
     }
 
     /* ---------- Próximo evento de alto impacto (data/calendario.json) ---------- */
