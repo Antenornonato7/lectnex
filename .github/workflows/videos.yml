@@ -1,6 +1,6 @@
-# Índice dos episódios do Lex e Tio Beto (data/videos.json) para a seção "Assista" da home.
-# Antes só rodava junto com a Leitura do Dia (dias úteis de manhã): episódio de sexta à noite e de fim de semana ficava de fora.
-# Horário: 07:20 e 18:45 de Brasília, todo dia, definido em coletor/relogio.py; também roda quando entra episódio novo na main.
+# Índice dos episódios do Lex e Tio Beto (data/videos.json) para a home.
+# Fontes: o canal da Lectnex no YouTube (desde o Nº 12, publicado direto lá) e a pasta social/ (episódios até 19/12/2026).
+# Horário: 07:20, 12:25 e 18:45 de Brasília, todo dia (os episódios saem às 12h10 ou 18h30), definido em coletor/relogio.py.
 name: Episódios da home
 
 on:
@@ -23,16 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Atualizar o índice dos episódios
+        id: indice
         run: |
           command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || echo "::warning::Sem ffmpeg: episódio novo entra sem capa gerada."
-          python3 scripts/videos_index.py
+          python3 scripts/videos_index.py && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "ok=0" >> "$GITHUB_OUTPUT"
       - name: Gravar se mudou
         run: |
           git config user.name "lectnex-bot"
           git config user.email "bot@lectnex.com.br"
-          git add data/videos.json
+          mkdir -p data/videos && git add -A data/videos.json data/videos
           for c in social/*-lex-*/capa.jpg; do [ -f "$c" ] && git add "$c"; done
           git diff --cached --quiet && { echo "Sem episódio novo."; exit 0; }
           git commit -q -m "episódios: índice da home $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
           exit 1
+      - name: Acusar robô sem fonte
+        if: steps.indice.outputs.ok != '1'
+        run: echo "::error::Índice dos episódios não atualizou (veja o passo do índice)." && exit 1
