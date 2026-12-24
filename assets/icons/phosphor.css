@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=ac6ab249") format("woff");
+  src: url("./Phosphor.woff?v=008b6fb4") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -54,9 +54,6 @@
 }
 .ph.ph-arrow-up-right:before {
   content: "\e092";
-}
-.ph.ph-arrows-clockwise:before {
-  content: "\e094";
 }
 .ph.ph-arrows-down-up:before {
   content: "\e098";
@@ -453,7 +450,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=ac6ab249") format("woff");
+  src: url("./Phosphor-Bold.woff?v=008b6fb4") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -505,9 +502,6 @@
 }
 .ph-bold.ph-arrow-up-right:before {
   content: "\e092";
-}
-.ph-bold.ph-arrows-clockwise:before {
-  content: "\e094";
 }
 .ph-bold.ph-arrows-down-up:before {
   content: "\e098";
@@ -904,7 +898,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=ac6ab249") format("woff");
+  src: url("./Phosphor-Fill.woff?v=008b6fb4") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -956,9 +950,6 @@
 }
 .ph-fill.ph-arrow-up-right:before {
   content: "\e092";
-}
-.ph-fill.ph-arrows-clockwise:before {
-  content: "\e094";
 }
 .ph-fill.ph-arrows-down-up:before {
   content: "\e098";
@@ -1355,7 +1346,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=ac6ab249") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=008b6fb4") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1436,14 +1427,6 @@
 }
 .ph-duotone.ph-arrow-up-right:after {
   content: "\e093";
-  margin-left: -1em;
-}
-.ph-duotone.ph-arrows-clockwise:before {
-  content: "\e094";
-  opacity: 0.2;
-}
-.ph-duotone.ph-arrows-clockwise:after {
-  content: "\e095";
   margin-left: -1em;
 }
 .ph-duotone.ph-arrows-down-up:before {
