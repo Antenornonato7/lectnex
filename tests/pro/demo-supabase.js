@@ -53,7 +53,7 @@
             a(60 * 5, 'demo', 'demonstracao@lectnex', true, 'login', 'ip'), a(60 * 19, 'u-x', 'desconhecido@gmail.com', false, 'login', 'an'), a(60 * 26, 'u-conv', 'convidada@exemplo.com', true, 'login', 'mac'), a(60 * 30, 'demo', 'demonstracao@lectnex', true, 'logout', 'ip')];
     }
     const DB = window.__DEMO_DB = {
-        pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' }, satelite: { carteira: 'c2', max: 20, maxAtivo: 5 } } }],
+        pro_config: [{ user_id: 'demo', prefs: { risco: { capital: 50000, pct: 1, dia: 1500, semana: 4000, maxOps: 8, regras: '' }, satelite: { carteira: 'c2', max: 20, maxAtivo: 5 }, provAuto: true, metaRenda: 1500 } }],
         pro_carteiras: [{ id: 'c1', nome: 'Toro ações', instituicao: 'Santander Toro', moeda: 'BRL' }, { id: 'c2', nome: 'Satélite demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }, { id: 'c3', nome: '401(k) demo', instituicao: 'Corretora Demo EUA', moeda: 'USD' }],
         pro_ativos: [{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'HGLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a3', codigo: 'ITUB4', classe: 'acao', moeda: 'BRL' },
             { id: 'a4', codigo: 'CDB Banco Demo 110% CDI 2028', classe: 'cdb', moeda: 'BRL', rf_indexador: 'cdi', rf_taxa: 110, rf_vencimento: '2028-06-01', rf_emissor: 'Banco Demo', rf_liquidez: 'vencimento', rf_fgc: true },
@@ -96,23 +96,25 @@
     const PAPEL = new URLSearchParams(location.search).get('papel') === 'membro' ? 'membro' : 'dono';
     const EMAIL = PAPEL === 'membro' ? 'convidada@exemplo.com' : 'demonstracao@lectnex';
     if (PAPEL === 'membro') Object.keys(DB).forEach(k => { DB[k] = k === 'pro_acessos' ? ACESSOS_DEMO(true) : []; });
+    DB.pro_movimentacoes.forEach(m => { if (!('evento' in m)) m.evento = null; if (!m.origem) m.origem = 'manual'; }); DB.pro_mov_historico = [];
+    if (new URLSearchParams(location.search).get('prov') === 'off') DB.pro_config.forEach(c => { c.prefs.provAuto = false; });   // ?prov=off: prévia com o automático desligado
     let uid = 1000;
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
         const exec = () => {
             const T = DB[tabela] = DB[tabela] || [];
             const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
-            if (st.op === 'insert') { const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: st.uma ? L[0] : L, error: null }; }
+            if (st.op === 'insert') { if (tabela === 'pro_movimentacoes' && [].concat(st.dados).some(n => n.evento && T.some(y => y.evento === n.evento && y.ativo_id === n.ativo_id && y.carteira_id === n.carteira_id))) return { data: null, error: { message: 'duplicate key value violates unique constraint "pro_mov_evento_unico"' } }; const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: st.uma ? L[0] : L, error: null }; }
             if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
             if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados)); return { data: null, error: null }; }
-            if (st.op === 'delete') { DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
+            if (st.op === 'delete') { if (tabela === 'pro_movimentacoes') T.filter(casa).forEach(x => DB.pro_mov_historico.push({ acao: 'delete', antes: JSON.parse(JSON.stringify(x)) })); DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
             let L = T.filter(casa).map(x => JSON.parse(JSON.stringify(x)));
             st.ordem.slice().reverse().forEach(([k, asc]) => L.sort((a, b) => (a[k] == null ? '' : String(a[k])).localeCompare(b[k] == null ? '' : String(b[k])) * (asc ? 1 : -1)));
             return { data: st.uma ? (L[0] || null) : L, error: null };
         };
         const q = {
             select() { return q; }, order(k, o) { st.ordem.push([k, !o || o.ascending !== false]); return q; }, limit() { return q; }, range() { return q; },
-            eq(k, v) { st.filtros.push([k, v]); return q; }, gte() { return q; }, lte() { return q; }, in() { return q; }, is() { return q; },
+            eq(k, v) { st.filtros.push([k, v]); return q; }, gte() { return q; }, lte() { return q; }, in() { return q; }, is() { return q; }, not() { return q; },
             maybeSingle() { st.uma = true; return q; }, single() { st.uma = true; return q; },
             insert(d) { st.op = 'insert'; st.dados = d; return q; }, upsert(d) { st.op = 'upsert'; st.dados = d; return q; }, update(d) { st.op = 'update'; st.dados = d; return q; }, delete() { st.op = 'delete'; return q; },
             then(ok, ko) { return new Promise(res => setTimeout(() => res(exec()), 60)).then(ok, ko); }

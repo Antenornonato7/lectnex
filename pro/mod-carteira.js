@@ -505,7 +505,7 @@
         const vazias = DB.carteiras.filter(c => !DB.movs.some(m => m.carteira_id === c.id));
         if (vazias.length) P.push({ t: `${vazias.length} carteira(s) sem lançamentos`, d: vazias.map(c => c.nome).join(', ') + ': importe o extrato ou lance o saldo inicial.', itens: [] });
         const semProv = r.linhas.filter(l => ['fii'].includes(l.a.classe) && !DB.movs.some(m => m.ativo_id === l.a.id && m.tipo === 'rendimento')).map(l => l.a);
-        if (semProv.length) P.push({ t: `${semProv.length} FII(s) sem rendimentos lançados`, d: 'Importe o extrato de Movimentação da B3 para trazer os rendimentos (ou confira os anunciados em Proventos).', itens: [] });
+        if (semProv.length) P.push({ t: `${semProv.length} FII(s) sem rendimentos lançados`, d: 'Importe o extrato de Movimentação da B3 para trazer os rendimentos ou ligue o lançamento automático em Proventos.', itens: [] });
         return P;
     }
     function assistenteHTML(ctx) {

@@ -182,9 +182,9 @@
             else if (d <= 90) add('info', 'rf-90-' + a.id, `${a.codigo} vence em ${d} dias`, `Vencimento em ${ctx.dBR(a.rf_vencimento)}.`, '#/renda-fixa');
             if (a.rf_carencia && diasAte(a.rf_carencia, hoje) >= 0 && diasAte(a.rf_carencia, hoje) <= 15) add('info', 'rf-car-' + a.id, `Carência de ${a.codigo} termina em ${diasAte(a.rf_carencia, hoje)} dia(s)`, `Fim da carência: ${ctx.dBR(a.rf_carencia)}.`, '#/renda-fixa');
         });
-        // proventos de FII já pagos e não lançados
-        const sg = ctx.sugestoesFII().filter(s => !s.futuro);
-        if (sg.length) add('medio', 'fii-' + sg.map(s => s.a.codigo + s.e.com).join(',').slice(0, 80), `${sg.length} rendimento(s) de FII para lançar`, `Total ${ctx.brl(sg.reduce((a, s) => a + s.total, 0))}, calculado com as suas cotas na data com.`, '#/patrimonio');
+        // proventos já pagos e não lançados (com o lançamento automático ligado, eles entram sozinhos)
+        const sg = ctx.provAuto() ? [] : ctx.sugestoesFII().filter(s => !s.futuro);
+        if (sg.length) add('medio', 'fii-' + sg.map(s => s.a.codigo + s.e.com).join(',').slice(0, 80), `${sg.length} provento(s) para lançar`, `Total ${ctx.brl(sg.reduce((a, s) => a + s.total, 0))}, calculado com as suas cotas na data com.`, '#/dividendos');
         // patrimônio: erros, valores velhos, sem cotação, concentração
         const R = ctx.resumoPat();
         R.erros.slice(0, 5).forEach((e, i) => add('alto', 'erro-' + i + '-' + e.slice(0, 40), 'Lançamento inconsistente', e, '#/movimentacoes'));
@@ -278,7 +278,7 @@
             <div class="panel"><h2>Histórico <span class="src">SEM REPETIDOS</span></h2>
                 ${hist.length ? hist.map(h => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="small mono muted">${new Date(h.q).toLocaleString('pt-BR', Object.assign({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }, ctx.BRT))}</div><b>${ctx.esc(h.t)}</b><div class="small muted">${ctx.esc(h.x)}</div></div>`).join('') : '<p class="muted small">Os alertas urgentes e de atenção ficam registrados aqui, com o horário em que apareceram pela primeira vez.</p>'}</div>
             </div>
-            <p class="small muted" style="margin:10px 0 0">O que entra: limites de risco do Diário, vencimentos e carências da renda fixa, rendimentos de FII a lançar, lançamentos inconsistentes, valores desatualizados, ativos sem cotação, concentração acima de 25%, carteira satélite do bloco EUA acima do limite, backup e alertas de preço. O número no sino conta os urgentes e de atenção.</p>`;
+            <p class="small muted" style="margin:10px 0 0">O que entra: limites de risco do Diário, vencimentos e carências da renda fixa, proventos a lançar, lançamentos inconsistentes, valores desatualizados, ativos sem cotação, concentração acima de 25%, carteira satélite do bloco EUA acima do limite, backup e alertas de preço. O número no sino conta os urgentes e de atenção.</p>`;
         },
         ligar(ctx) {
             const $ = ctx.$, f = $('al-form');

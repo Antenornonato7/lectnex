@@ -1,4 +1,5 @@
-# Rendimentos anunciados pelos FIIs do IFIX (data/fii-proventos.json), usados pelo Lectnex PRO para sugerir lançamentos.
+# Rendimentos anunciados pelos FIIs do IFIX (data/fii-proventos.json) e dividendos e JCP das ações do IBrA (data/acoes-proventos.json),
+# usados pelo Lectnex PRO para calcular e lançar os proventos da carteira. Fonte dos dois: B3.
 name: Rendimentos dos FIIs
 
 on:
@@ -20,9 +21,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Coletar
         run: python3 coletor/fii_proventos.py
+      - name: Coletar ações (dividendos e JCP)
+        if: always()   # falha de um lado não segura o outro
+        run: python3 coletor/acoes_proventos.py
       - name: Publicar se mudou
+        if: always()
         run: |
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
-          git add data/fii-proventos.json
+          git add data/fii-proventos.json; [ -f data/acoes-proventos.json ] && git add data/acoes-proventos.json
           if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "fii-proventos: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
