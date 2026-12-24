@@ -229,11 +229,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const pub = n => fetch(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     let PUB = {};
     async function carregarPublicos() {
-        const [cot, sin, cal, amp, ins, curva, idx, fiip, status] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos', 'status'].map(pub));
+        const [cot, sin, cal, amp, ins, curva, idx, fiip, acap, status] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos', 'acoes-proventos', 'status'].map(pub));
         let dia = null;
         const ult = idx && (idx.dias || []).slice(-1)[0];
         if (ult) dia = await pub('dias/' + (ult.data || ult));
-        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip, status };
+        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip, acap, status };
         frescor();
     }
     function fontes() {
@@ -246,7 +246,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ['Curva de juros (DI)', 'site Lectnex', P.curva && P.curva.atualizado_em, 60 * 80],
             ['Calendário econômico', 'Leitura do Dia (fontes oficiais)', P.cal && P.cal.atualizado_em, 60 * 30],
             ['Insiders (diretores e controladores)', 'CVM, dados abertos', P.ins && P.ins.gerado_em, 60 * 24 * 9],
-            ['Rendimentos anunciados dos FIIs (IFIX)', 'B3 · fundos listados', P.fiip && P.fiip.atualizado_em, 60 * 24 * 4]
+            ['Rendimentos anunciados dos FIIs (IFIX)', 'B3 · fundos listados', P.fiip && P.fiip.atualizado_em, 60 * 24 * 4],
+            ['Dividendos e JCP anunciados das ações (IBrA)', 'B3 · empresas listadas', P.acap && P.acap.atualizado_em, 60 * 24 * 4]
         ].map(([nome, origem, quando, maxMin]) => {
             const idade = quando ? (Date.now() - new Date(quando)) / 6e4 : null;
             return { nome, origem, quando, idade, ok: idade != null && idade <= maxMin };
@@ -439,7 +440,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     // CDI diário (série 12 do SGS, % ao dia) desde a aplicação mais antiga; guardado na sessão por 6 horas
     async function cdiDiario(ativos) {
-        const ids = new Set(ativos.map(a => a.id)), ini = DB.movs.filter(m => ids.has(m.ativo_id)).reduce((x, m) => m.data < x ? m.data : x, '9999');
+        const ids = new Set(ativos.map(a => a.id)), ini = inicioPos(DB.movs.filter(m => ids.has(m.ativo_id)), '9999');
         if (ini === '9999') return null;
         let c = CTX.cache.cdiDia;
         if (!c) { try { c = JSON.parse(sessionStorage.getItem('lx-pro-cdi12') || 'null'); } catch (_) { } }
@@ -598,49 +599,75 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             return { classe: null, nome: q.longName || q.shortName };
         } catch (_) { return null; }
     }
+    // começo da carteira = primeira posição; provento recebido antes dela (lançado depois, com a data certa) não abre meses vazios no gráfico
+    const inicioPos = (L, nada = '9999-12-31') => L.filter(m => !['dividendo', 'jcp', 'rendimento'].includes(m.tipo)).reduce((x, m) => m.data < x ? m.data : x, nada);
     // rendimentos de um ativo nos últimos 12 meses (dividendos, JCP e rendimentos de FII), em moeda do ativo
     const prov12m = id => { const lim = new Date(Date.now() - 365 * 864e5).toLocaleDateString('sv-SE', BRT); return DB.movs.filter(m => m.ativo_id === id && ['dividendo', 'jcp', 'rendimento'].includes(m.tipo) && m.data >= lim).reduce((a, m) => a + Number(m.valor || 0), 0); };
 
-    // sugestões de rendimentos de FII: cotas que você tinha na data com × valor anunciado por cota (B3)
+    // proventos de FIIs e ações: cotas que você tinha na data com × valor anunciado na B3 (a conta mora em mod-proventos.js)
     const dBR = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '—';
+    const temEvento = () => !DB.movs.length || 'evento' in DB.movs[0];   // coluna da migração 0027; sem ela, tudo segue no modo "Lançar"
+    const provAuto = () => temEvento() && !!PREFS.provAuto;
+    const provHoje = () => new Date().toLocaleDateString('sv-SE', BRT);
+    function proventosCalc() {
+        return window.LXProv.calcular({ ativos: DB.ativos, movs: DB.movs, fundos: (PUB.fiip && PUB.fiip.fundos) || {}, acoes: (PUB.acap && PUB.acap.acoes) || {}, hoje: provHoje(), apagados: new Set([...(DB.provApag || []), ...(PREFS.provFora || [])]) });
+    }
+    // o que falta lançar ou ainda vai pagar (Central, Central de alertas e a página Proventos)
     function sugestoesFII() {
-        const fundos = (PUB.fiip && PUB.fiip.fundos) || {}, hoje = new Date().toLocaleDateString('sv-SE', BRT), lim = new Date(Date.now() - 400 * 864e5).toLocaleDateString('sv-SE', BRT);
-        const out = [];
-        DB.ativos.filter(a => a.classe === 'fii').forEach(a => {
-            const evs = fundos[a.codigo.toUpperCase()]; if (!evs) return;
-            const movs = DB.movs.filter(m => m.ativo_id === a.id); if (!movs.length) return;
-            const primeira = movs.reduce((x, m) => m.data < x ? m.data : x, '9999');
-            evs.filter(e => e.com >= lim && e.com >= primeira).forEach(e => {
-                const ja = movs.some(m => ['rendimento', 'dividendo'].includes(m.tipo) && (m.data === e.pag || (m.observacao || '').includes('data com ' + dBR(e.com))));
-                if (ja) return;
-                const p = window.LXCalc.posicoes(movs.filter(m => m.data <= e.com)).get(a.id);
-                if (!p || p.qtd <= 0) return;
-                Object.entries(p.porCarteira).filter(([, q]) => q > 0).forEach(([cid, q]) => out.push({ a, e, cid, cotas: q, total: Math.round(q * e.valor * 100) / 100, futuro: e.pag && e.pag > hoje }));
-            });
-        });
-        return out.sort((x, y) => (y.e.pag || '').localeCompare(x.e.pag || ''));
+        return proventosCalc().filter(x => ['lancar', 'receber', 'semdata'].includes(x.estado)).map(x => Object.assign(x, { futuro: x.estado !== 'lancar' }));
     }
-    async function lancarSugestao(sg) {
-        const reg = { carteira_id: sg.cid, ativo_id: sg.a.id, data: sg.e.pag || sg.e.com, tipo: 'rendimento', valor: sg.total,
-            observacao: `B3: R$ ${num(sg.e.valor, 4)}/cota × ${num(sg.cotas, 0)} cotas · data com ${dBR(sg.e.com)}`.slice(0, 300) };
+    async function gravarProvento(x) {
+        const reg = window.LXProv.registro(x);
+        if (!temEvento()) { delete reg.evento; delete reg.origem; }
         const { error } = await sb.from('pro_movimentacoes').insert(reg);
-        if (error && !/duplicate|assinatura/i.test(error.message)) throw error;
+        if (error && !/duplicate|assinatura|evento_unico/i.test(error.message)) throw error;   // outro aparelho lançou antes: está certo
+        return !error;
     }
-    function painelSugestoes() {
-        const sg = sugestoesFII(); if (!sg.length) return '';
-        const pagos = sg.filter(x => !x.futuro), fut = sg.filter(x => x.futuro);
-        const linha = (x, i) => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">com ${dBR(x.e.com)}</td><td class="num small">pag. ${dBR(x.e.pag)}</td><td class="r num">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</td><td class="r num pv"><b>${brl(x.total)}</b></td><td class="r">${x.futuro ? '<span class="pill">a receber</span>' : `<button class="btn btn-gold" style="min-height:30px;padding:0 10px" data-sug="${i}">Lançar</button>`}</td></tr>`;
-        return `<div class="panel" style="margin-top:14px;overflow-x:auto;border-color:rgba(212,179,106,.45)"><h2>Rendimentos de FII para conferir <span class="src">B3 · ${dBR((PUB.fiip.atualizado_em || '').slice(0, 10))}</span></h2>
-            <p class="small muted" style="margin:-4px 0 10px">Calculado com as cotas que você tinha na data com, pelo valor por cota anunciado pelo fundo. Confira com o extrato antes de lançar. Fundos fora do IFIX ainda não aparecem aqui.</p>
-            <table><tbody>${sg.map((x, i) => linha(x, i)).join('')}</tbody></table>
-            ${pagos.length > 1 ? `<button class="btn btn-ghost" data-sug-todos style="margin-top:12px">Lançar os ${pagos.length} já pagos</button>` : ''}${fut.length ? `<p class="small muted" style="margin:10px 0 0">"A receber": anunciado, com pagamento futuro. Vira lançamento depois da data de pagamento.</p>` : ''}</div>`;
+    // o que você apagou não volta sozinho: a chave da parcela fica no histórico do banco
+    async function lerApagados() {
+        if (!temEvento()) return;
+        const { data, error } = await sb.from('pro_mov_historico').select('antes').eq('acao', 'delete').not('antes->>evento', 'is', null).limit(2000);
+        if (error) throw error;
+        DB.provApag = new Set((data || []).map(x => x.antes).filter(a => a && a.evento).map(a => `${a.carteira_id}|${a.ativo_id}|${a.evento}`));
     }
-    function ligarSugestoes() {
-        const sg = sugestoesFII();
+    /* Lançamento automático: roda depois de cada tela e quando os dados públicos se renovam; sem nada a lançar, só faz a conta.
+       Só com a chave ligada por você (PREFS.provAuto) e com o histórico de apagados lido. */
+    let provRodando = false, provErro = 0;
+    const digitando = () => !!document.querySelector('#main input:not([type=checkbox]):focus, #main textarea:focus, #main select:focus');
+    async function autoProventos() {
+        if (provRodando || !provAuto() || DB.erro || provErro > 2 || digitando()) return;
+        provRodando = true;
+        try {
+            const falta = () => proventosCalc().filter(x => x.estado === 'lancar' || x.atualizar);
+            if (!falta().length) return;
+            await lerApagados();   // sempre relido antes de gravar: outro aparelho pode ter apagado
+            await carregarPatrimonio();
+            const L = falta(); let novos = [], mud = 0;
+            for (const x of L) {
+                if (x.atualizar) {
+                    const { error } = await sb.from('pro_movimentacoes').update({ valor: x.total, observacao: window.LXProv.texto(x) }).eq('id', x.mov.id).eq('origem', 'automatico'); if (error) throw error; mud++;
+                } else if (await gravarProvento(x)) novos.push(x);
+            }
+            if (!novos.length && !mud) return;
+            await carregarPatrimonio(); if (!digitando()) await render();
+            const t = novos.reduce((a, x) => a + x.total, 0);
+            avisoPrefs(novos.length ? `${novos.length === 1 ? 'Provento lançado' : novos.length + ' proventos lançados'}: ${brl(t)}` : 'Proventos atualizados pelas suas cotas', true);
+        } catch (e) { provErro++; console.warn('proventos', e); }
+        finally { provRodando = false; }
+    }
+    const provOpc = () => ({ ligado: provAuto(), pronto: temEvento(), din: v => brl(v), esc, atualizado: [PUB.fiip, PUB.acap].map(x => x && x.atualizado_em).filter(Boolean).sort()[0] || '',
+        vazios: DB.ativos.filter(a => a.classe === 'acao' && a.moeda !== 'USD' && ((DB.pos.get(a.id) || {}).qtd || 0) > 0 && ((PUB.acap && PUB.acap.sem_lista) || []).includes(a.codigo.toUpperCase())).map(a => a.codigo) });
+    function painelProventos(sempre) {
+        const L = proventosCalc(), abertos = L.filter(x => x.estado === 'conferir' || (x.estado === 'lancar' && !provAuto()));
+        return sempre || abertos.length ? window.LXProv.painelHTML(L, provOpc()) : '';
+    }
+    function ligarProventos() {
         const fim = async () => { await carregarPatrimonio(); render(); };
-        document.querySelectorAll('[data-sug]').forEach(b => b.onclick = async () => { b.disabled = true; try { await lancarSugestao(sg[+b.dataset.sug]); await fim(); } catch (e) { alertar(e.message); b.disabled = false; } });
-        const t = document.querySelector('[data-sug-todos]');
-        if (t) t.onclick = async () => { t.disabled = true; try { for (const x of sg.filter(y => !y.futuro)) await lancarSugestao(x); await fim(); } catch (e) { alertar(e.message); t.disabled = false; } };
+        const pega = k => proventosCalc().find(x => `${x.cid}|${x.a.id}|${x.chave}` === k && !x.mov);
+        document.querySelectorAll('#main [data-prov]').forEach(b => b.onclick = async () => { b.disabled = true; try { const x = pega(b.dataset.prov); if (x) await gravarProvento(x); await fim(); } catch (e) { alertar(e.message); b.disabled = false; } });
+        document.querySelectorAll('#main [data-prov-fora]').forEach(b => b.onclick = () => { PREFS.provFora = [...(PREFS.provFora || []), b.dataset.provFora].slice(-300); salvarPrefs(true); render(); });
+        const t = $('pv-todos'); if (t) t.onclick = async () => { t.disabled = true; try { for (const x of proventosCalc().filter(y => y.estado === 'lancar')) await gravarProvento(x); await fim(); } catch (e) { alertar(e.message); t.disabled = false; } };
+        const l = $('pv-liga'); if (l) l.onchange = () => { PREFS.provAuto = l.checked; provErro = 0; salvarPrefs(true); render(); };
     }
 
     // preço atual em reais (USD convertido pelo dólar do fechamento do site); null = sem cotação
@@ -780,7 +807,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${fiis.map(({ a, p, pr, cst, val }) => { const rd = prov12m(a.id); return `<tr><td><a class="mono" style="font-weight:700;text-decoration:none" href="#/movimentacoes?ativo=${a.id}">${esc(a.codigo)}</a>${a.nome ? `<div class="muted small">${esc(a.nome)}</div>` : ''}</td><td class="r num pv">${num(p.qtd, 0)}</td><td class="r num pv">${num(p.pm, 2)}</td><td class="r num">${pr != null ? num(pr, 2) : '<span class="muted small">sem cotação</span>'}</td><td class="r num pv">${din(val)}</td><td class="r num pv">${rd ? din(rd) : '—'}</td><td class="r num">${rd && cst ? pct(rd / cst * 100) : '—'}</td><td class="r num">${num(val / (tv || 1) * 100, 1)}%</td></tr>`; }).join('')}
                 <tr><td><b>Total</b></td><td></td><td></td><td></td><td class="r num pv"><b>${din(tv)}</b></td><td class="r num pv"><b>${tr ? din(tr) : '—'}</b></td><td class="r num"><b>${tr && tc ? pct(tr / tc * 100) : '—'}</b></td><td></td></tr></tbody></table>
                 <p class="small muted" style="margin:10px 0 0">Rendimentos = os que você lançou (tipo "Rendimento (FII)") nos últimos 12 meses. Yield on cost = rendimentos ÷ custo das cotas. Não é projeção.</p></div>`; })()}
-            ${blocoAtivo() === 'US' ? '' : painelSugestoes()}`;
+            ${blocoAtivo() === 'US' ? '' : painelProventos()}`;
         },
         ativos() {
             const r0 = resumoPat(), fc = new URLSearchParams(location.hash.split('?')[1] || '').get('classe');
@@ -850,10 +877,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${filtro ? `<p class="note">Filtrando: <b>${esc((ativoPor(filtro) || {}).codigo)}</b> · <a href="#/movimentacoes">ver todas</a></p>` : ''}
                 ${painelCarteiras()}</div>
             </div>
-            ${painelSugestoes()}
+            ${painelProventos()}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Lançamentos ${filtro ? '' : '(mais recentes)'}</h2>
             ${lista.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th class="r">Taxas</th><th>Carteira</th><th></th></tr></thead><tbody>
-            ${lista.map(m => { const a = ativoPor(m.ativo_id) || {}; const c = DB.carteiras.find(x => x.id === m.carteira_id) || {}; return `<tr><td class="num">${esc(m.data.split('-').reverse().join('/'))}</td><td class="mono">${esc(a.codigo)}</td><td>${esc(TIPOS[m.tipo])}${m.fator ? ` ×${num(m.fator, 2)}` : ''}${m.observacao ? `<div class="muted small">${esc(m.observacao)}</div>` : ''}</td>
+            ${lista.map(m => { const a = ativoPor(m.ativo_id) || {}; const c = DB.carteiras.find(x => x.id === m.carteira_id) || {}; return `<tr><td class="num">${esc(m.data.split('-').reverse().join('/'))}</td><td class="mono">${esc(a.codigo)}</td><td>${esc(TIPOS[m.tipo])} ${window.LXProv.selo(m)}${m.fator ? ` ×${num(m.fator, 2)}` : ''}${m.observacao ? `<div class="muted small">${esc(m.observacao.replace(/^Automático · /, ''))}</div>` : ''}</td>
                 <td class="r num pv">${m.quantidade != null ? num(m.quantidade, m.quantidade % 1 ? 4 : 0) : ''}</td><td class="r num pv">${m.preco != null ? num(m.preco, 2) : ''}</td><td class="r num pv">${m.valor != null ? num(m.valor, 2) : ''}</td><td class="r num pv">${Number(m.taxas) ? num(m.taxas, 2) : ''}</td><td class="small">${esc(c.nome)}</td>
                 <td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-edit="${m.id}" title="Editar este lançamento" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-del="${m.id}" title="Excluir este lançamento" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></td></tr>`; }).join('')}
             </tbody></table>` : '<div class="empty">Nenhum lançamento ainda.</div>'}</div>`;
@@ -938,7 +965,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const r12 = movs.filter(m => m.data >= lim12 && m.data <= h).reduce((a, m) => a + emBRL(m), 0);
             const rAno = movs.filter(m => m.data.slice(0, 4) === ano && m.data <= h).reduce((a, m) => a + emBRL(m), 0);
             const rTot = movs.filter(m => m.data <= h).reduce((a, m) => a + emBRL(m), 0);
-            const sug = sugestoesFII(), aReceber = sug.filter(x => x.futuro), pendentes = sug.filter(x => !x.futuro);
+            const US = blocoAtivo() === 'US', sug = US ? [] : sugestoesFII();
+            // a receber: o que a B3 já anunciou para as suas cotas + o que você lançou com data futura
+            const aReceber = sug.filter(x => x.futuro).map(x => ({ id: x.a.id, cod: x.a.codigo, com: x.e.com, pag: x.e.pag, tipo: x.e.tipo, v: x.total, det: `${num(x.cotas, 0)} × ${num(x.e.valor, 4)}${x.ir ? ' − IR' : ''}` }))
+                .concat(movs.filter(m => m.data > h).map(m => ({ id: m.ativo_id, cod: (ativoPor(m.ativo_id) || {}).codigo, com: ((m.evento || '').split('|')[1]) || null, pag: m.data, tipo: m.tipo, v: emBRL(m), det: 'já lançado' })))
+                .sort((x, y) => (x.pag || '9').localeCompare(y.pag || '9'));
             const custoAtual = resumoPat().custo;
             // por mês, 24 meses
             const meses = []; for (let i = 23; i >= 0; i--) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); meses.push(iso(d).slice(0, 7)); }
@@ -956,22 +987,22 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             movs.filter(m => m.data <= h).forEach(m => { const o = porAtivo[m.ativo_id] = porAtivo[m.ativo_id] || { t12: 0, tot: 0, ult: null }; const v = emBRL(m); o.tot += v; if (m.data >= lim12) o.t12 += v; if (!o.ult || m.data > o.ult.data) o.ult = m; });
             const linhasAt = Object.entries(porAtivo).map(([id, o]) => { const a = ativoPor(id) || {}, p = DB.pos.get(id), cst = p ? p.custo * (fx(a) || 0) : 0; return { a, o, yoc: cst ? o.t12 / cst * 100 : null }; }).sort((x, y) => y.o.t12 - x.o.t12);
             const k = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val pv">${v}</div><div class="sub">${sub}</div></div></div>`;
-            if (!movs.length && !sug.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div>${window.LXVazio('dividendos', 'Nenhum provento lançado ainda', 'Lance dividendos, JCP e rendimentos em Movimentações. Os rendimentos dos FIIs do IFIX aparecem como sugestão para você conferir e lançar.', '#/movimentacoes', 'Lançar provento')}`;
+            const topo = US ? '' : painelProventos(true);
+            if (!movs.length && !sug.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div>${topo}${window.LXVazio('dividendos', 'Nenhum provento lançado ainda', US ? 'Nos EUA os dividendos ainda são lançados à mão, em Movimentações.' : 'Quando um FII ou uma ação sua pagar, o provento aparece aqui, pelas cotas que você tinha na data com.', '#/movimentacoes', 'Lançar provento')}`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Dividendos</em></h1></div>
-            <div class="grid kpis">${k('Recebidos em 12 meses', din(r12), 'dividendos + JCP + FIIs')}${k('Renda passiva média', din(r12 / 12), 'por mês, últimos 12 meses')}${k(`Recebidos em ${ano}`, din(rAno), 'no ano')}${k('Yield on cost 12m', custoAtual ? pct(r12 / custoAtual * 100) : '—', 'recebido ÷ custo das posições')}${k('A receber (anunciado)', din(aReceber.reduce((a, x) => a + x.total, 0)), aReceber.length ? `${aReceber.length} pagamento(s) de FII` : 'nenhum anunciado')}</div>
-            ${pendentes.length ? `<div class="note" style="margin-top:14px">${pendentes.length} rendimento(s) de FII já pago(s) ainda não lançado(s). Confira em <a href="#/movimentacoes">Movimentações</a>.</div>` : ''}
+            <div class="grid kpis">${k('Recebidos em 12 meses', din(r12), 'dividendos + JCP + FIIs')}${k('Renda passiva média', din(r12 / 12), 'por mês, últimos 12 meses')}${k(`Recebidos em ${ano}`, din(rAno), 'no ano')}${k('Yield on cost 12m', custoAtual ? pct(r12 / custoAtual * 100) : '—', 'recebido ÷ custo das posições')}${k('A receber (anunciado)', din(aReceber.reduce((a, x) => a + x.v, 0)), aReceber.length ? `${aReceber.length} pagamento(s)` : 'nenhum anunciado')}</div>
+            ${topo}
+            ${window.LXProv.mesesHTML(movs.filter(m => m.data <= h), { din, esc, ativo: ativoPor })}
             <div class="panel" style="margin-top:14px"><h2>Proventos por mês <span class="src">24 MESES · ${ano} EM DESTAQUE</span></h2><div class="pv">${grafico}</div><p class="small muted" style="margin:6px 0 0">Passe o cursor numa barra para ver o detalhe por tipo.</p></div>
             <div class="grid g2" style="margin-top:14px">
                 <div class="panel" style="overflow-x:auto"><h2>Por ativo</h2>${linhasAt.length ? `<table><thead><tr><th>Ativo</th><th class="r">12 meses</th><th class="r">Desde o início</th><th class="r">YoC 12m</th><th class="r">Último</th></tr></thead><tbody>
                     ${linhasAt.map(({ a, o, yoc }) => `<tr><td class="mono"><b>${esc(a.codigo)}</b></td><td class="r num pv">${din(o.t12)}</td><td class="r num pv">${din(o.tot)}</td><td class="r num">${yoc != null ? pct(yoc) : '—'}</td><td class="r num small">${dBR(o.ult.data)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nada recebido ainda.</div>'}</div>
-                <div class="panel" style="overflow-x:auto"><h2>Anunciados (a receber) <span class="src">B3 · FIIs DO IFIX</span></h2>${aReceber.length ? `<table><thead><tr><th>FII</th><th>Data com</th><th>Pagamento</th><th class="r">Valor</th></tr></thead><tbody>
-                    ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.a.codigo)}</b></td><td class="num small">${dBR(x.e.com)}</td><td class="num small">${dBR(x.e.pag)}</td><td class="r num pv">${din(x.total)}<div class="muted small">${num(x.cotas, 0)} × ${num(x.e.valor, 4)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhum rendimento anunciado com pagamento futuro para os seus FIIs.</div>'}
-                    <p class="small muted" style="margin:10px 0 0">Só o que o fundo já anunciou oficialmente. Projeções estatísticas (sempre separadas do anunciado) entram numa etapa seguinte. Datas com e pagamentos de ações (dividendos e JCP) entram com a importação.</p></div>
+                <div class="panel" style="overflow-x:auto"><h2>Anunciados (a receber) <span class="src">${US ? 'EUA' : 'B3 · FIIs E AÇÕES'}</span></h2>${aReceber.length ? `<table><thead><tr><th>Ativo</th><th>Data com</th><th>Pagamento</th><th class="r">Valor</th></tr></thead><tbody>
+                    ${aReceber.map(x => `<tr><td class="mono"><b>${esc(x.cod)}</b><div class="muted small">${esc((TIPOS[x.tipo] || 'Outro').replace(' (FII)', ''))}</div></td><td class="num small">${dBR(x.com)}</td><td class="num small">${x.pag ? dBR(x.pag) : 'a definir'}</td><td class="r num pv">${din(x.v)}<div class="muted small">${x.det}</div></td></tr>`).join('')}</tbody></table>` : `<div class="empty">Nenhum pagamento futuro anunciado para os seus ativos.</div>`}
+                    <p class="small muted" style="margin:10px 0 0">${US ? 'Dividendos dos EUA ainda não são calculados sozinhos: falta uma fonte com a data de pagamento.' : 'Só o que o fundo ou a empresa já anunciou. A B3 publica depois que a data com passa. JCP já sem o imposto de 17,5%.'}</p></div>
             </div>
             ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.proventosHTML(CTX) : ''}
-            ${previsaoDividendos()}
-            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Histórico de recebimentos</h2><table><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th class="r">Valor</th><th>Observação</th></tr></thead><tbody>
-                ${movs.filter(m => m.data <= h).slice(0, 60).map(m => `<tr><td class="num">${dBR(m.data)}</td><td class="mono">${esc((ativoPor(m.ativo_id) || {}).codigo)}</td><td>${esc(TIPOS[m.tipo])}</td><td class="r num pv">${din(emBRL(m))}</td><td class="small muted">${esc(m.observacao || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nada recebido ainda.</td></tr>'}</tbody></table></div>`;
+            ${previsaoDividendos()}`;
         },
         fases() {
             const NOMES = { 2: 'Patrimônio e importador', 3: 'Research', 4: 'Market Intelligence', 5: 'Trader PRO', 6: 'Lectnex AI e alertas', 7: 'Validação e backups' };
@@ -1058,7 +1089,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     async function serieCarteira(Bx) {
         const H = await carregarHistorico(), B = Bx === undefined ? blocoAtivo() : Bx;
-        const ini = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+        const ini = inicioPos(DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B))).slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
         const meses = []; for (let y = +ini.slice(0, 4), mm = +ini.slice(5, 7); ; mm++) { if (mm > 12) { mm = 1; y++; } const k = `${y}-${String(mm).padStart(2, '0')}`; if (k > atual) break; meses.push(k); }
         while (meses.length > 60) meses.shift();
         if (ini === '9999-12') return { H, atual, sm: [] };
@@ -1077,7 +1108,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (!usados.length || usados.some(a => !(COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe) || a.classe === 'caixa'))) return sm;
         let D = null; try { D = await serieDiaria(B); } catch (_) { }
         const sd = D && D.sd; if (!sd || sd.length < 2) return sm;
-        const ini0 = sd[0].mes, iniBloco = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)).reduce((x, m) => m.data < x ? m.data : x, '9999-12-31');
+        const ini0 = sd[0].mes, iniBloco = inicioPos(DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B)));
         const porMes = {}; sd.forEach(x => { const k = x.mes.slice(0, 7); porMes[k] = (porMes[k] == null ? 1 : porMes[k]) * (1 + (x.r || 0)); });
         let acum = 1;
         return sm.map(x => { const k = x.mes, cobre = porMes[k] != null && ini0 <= (iniBloco > k + '-01' ? iniBloco : k + '-01');
@@ -1492,6 +1523,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             let d = new Date((anunc.length ? anunc[anunc.length - 1].pag : ult.pag) + 'T12:00:00Z');
             for (let k = 0; k < 3; k++) { d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, Math.min(d.getUTCDate(), 28))); const ds = d.toISOString().slice(0, 10); if (ds > hoje && ds <= fim) ev.push({ data: ds, tipo: 'Rendimento estimado', a, valor: qtd(a) * ult.valor, est: 'pelo último valor', ico: '🏢' }); }
         });
+        // ações: dividendos e JCP já anunciados, pelas ações que você tinha na data com
+        proventosCalc().filter(x => x.estado === 'receber' && x.fonte === 'acao' && x.e.pag <= fim).forEach(x => ev.push({ data: x.e.pag, tipo: x.e.tipo === 'jcp' ? 'JCP anunciado (líquido)' : 'Dividendo anunciado', a: x.a, valor: x.total, est: 'anunciado', ico: '🏭' }));
         if (!ev.length) return '';
         ev.sort((x, y) => x.data.localeCompare(y.data));
         const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -1610,7 +1643,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const B = blocoAtivo(), MB = DB.movs.filter(m => naBloco(ativoPor(m.ativo_id) || {}, B));
         if (!MB.length) { box.innerHTML = '<h2>Evolução patrimonial</h2><p class="muted small">Aparece quando houver movimentações lançadas.</p>'; return; }
         const H = await carregarHistorico(); if (!$('evo')) return;
-        const ini = MB.reduce((x, m) => m.data < x ? m.data : x, '9999-12-31').slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
+        const ini = inicioPos(MB).slice(0, 7), atual = new Date().toLocaleDateString('sv-SE', BRT).slice(0, 7);
         const meses = []; for (let y = +ini.slice(0, 4), mm = +ini.slice(5, 7); ; mm++) { if (mm > 12) { mm = 1; y++; } const k = `${y}-${String(mm).padStart(2, '0')}`; if (k > atual) break; meses.push(k); }
         while (meses.length > 60) meses.shift();
         const { movs, precoMes } = baseSerie(H, B, atual);
@@ -1820,6 +1853,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 const ed = f.dataset.edit ? DB.movs.find(x => x.id === f.dataset.edit) : null;
                 const reg = { carteira_id: cid, ativo_id: at.id, data: $('mv-data').value, tipo: t, observacao: $('mv-o').value.trim() || null };
                 if (ed) Object.assign(reg, { quantidade: null, preco: null, valor: null, fator: null, taxas: 0 });
+                if (ed && ed.origem === 'automatico') reg.origem = 'manual';   // corrigido por você: o automático não mexe mais (a chave da parcela fica e evita repetir)
                 if (COM_QTD.includes(t)) { reg.quantidade = n('mv-q'); reg.preco = n('mv-p'); reg.taxas = n('mv-t') || 0; if (!reg.quantidade) return msg('<div class="alert">Informe a quantidade.</div>'); if (t !== 'transferencia_saida' && t !== 'transferencia_entrada' && reg.preco == null) return msg('<div class="alert">Informe o preço unitário.</div>'); }
                 if (COM_VALOR.includes(t)) { reg.valor = n('mv-v'); if (!reg.valor) return msg('<div class="alert">Informe o valor.</div>'); }
                 if (['desdobramento', 'grupamento'].includes(t)) { reg.fator = n('mv-f'); if (!reg.fator) return msg('<div class="alert">Informe o fator.</div>'); }
@@ -1848,6 +1882,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('mv-data').focus(), 300);
         });
         $('mv-cancel').onclick = () => render();
+        { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('editar'), b = id && [...document.querySelectorAll('[data-edit]')].find(x => x.dataset.edit === id); if (b) b.click(); }   // veio do "Corrigir" da página Proventos
         // confirmação na própria linha (sem janela do navegador, que alguns navegadores bloqueiam)
         document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
             const m = DB.movs.find(x => x.id === b.dataset.del); if (!m) return;
@@ -2060,6 +2095,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             const curto = c => { c = String(c || '').trim(); if (c.length <= 40) return c; const k = c.replace(/\s+COM\s+JUROS\s+SEMESTRAIS/i, ' JUROS SEMESTRAIS').replace(/\s+APOSENTADORIA\s+EXTRA/i, ''); return (k.length <= 40 ? k : k.slice(0, 40)).trim(); };
             R.linhas.forEach(r => { const c = curto(r.codigo); if (c !== r.codigo) { r.nomeLongo = String(r.codigo).trim(); r.codigo = c; } });
             const L = R.linhas.map((r, i) => Object.assign(r, { i, rep: !r.ignorar && repetida(r), cart: cartDe(r.instituicao) }));
+            // provento do extrato × o que o PRO calculou: em vez de lançar outro, corrige o automático (cada um só uma vez)
+            { const ja = new Set(); L.forEach(r => { if (r.ignorar || r.rep || !temEvento()) return; const a = codDe(r.codigo, r.cetip), m = a && window.LXProv.autoDoExtrato(DB.movs.filter(x => !ja.has(x.id)), a.id, r); if (m) { ja.add(m.id); r.corrige = m; } }); }
             const validas = L.filter(r => !r.ignorar);
             const tipoTxt = r => TIPOS[r.tipo] || r.mov || r.tipo;
             const novasInst = [...new Set(L.filter(r => !r.ignorar && !r.cart && r.instituicao).map(r => r.instituicao.trim()))];
@@ -2070,7 +2107,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${novasInst.length ? `<p class="small muted" style="margin:0;align-self:end">Instituições sem carteira: ${novasInst.map(esc).join(', ')}</p>` : ''}</div>
                 <div style="overflow-x:auto;margin-top:8px;max-height:420px;overflow-y:auto"><table><thead><tr><th><input type="checkbox" id="imp-todos" checked></th><th>Data</th><th>Tipo</th><th>Ativo</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Valor</th><th>Carteira</th></tr></thead><tbody>
                 ${L.map(r => `<tr class="${r.ignorar ? 'muted' : ''}"><td>${r.ignorar ? '' : `<input type="checkbox" data-imp="${r.i}" ${r.rep ? '' : 'checked'}>`}</td><td class="num small">${r.data ? dBR(r.data) : '—'}</td>
-                    <td class="small">${esc(tipoTxt(r))}${r.ignorar ? `<div class="small">${esc(r.ignorar)}</div>` : r.rep ? '<div class="small gold">já lançada</div>' : ''}</td>
+                    <td class="small">${esc(tipoTxt(r))}${r.ignorar ? `<div class="small">${esc(r.ignorar)}</div>` : r.rep ? '<div class="small gold">já lançada</div>' : r.corrige ? `<div class="small gold">corrige o automático (${brl(Number(r.corrige.valor))})</div>` : ''}</td>
                     <td class="mono small"><b>${esc(r.codigo)}</b>${r.ativo && r.ativo.rf_vencimento ? `<div class="muted">vence ${dBR(r.ativo.rf_vencimento)}${r.cetip ? ' · ' + esc(r.cetip) : ''}</div>` : ''}${codDe(r.codigo, r.cetip) ? '' : r.ignorar ? '' : ' <span class="pill">novo</span>'}</td>
                     <td class="r num small">${r.quantidade != null ? num(r.quantidade, r.quantidade % 1 ? 2 : 0) : '—'}</td><td class="r num small">${r.preco != null ? num(r.preco, 2) : '—'}</td><td class="r num small pv">${r.valor != null ? brl(r.valor) : '—'}</td>
                     <td class="small">${r.cart ? esc(r.cart.nome) : '<span class="muted">a escolhida</span>'}</td></tr>`).join('')}
@@ -2105,11 +2142,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                         else { const r = await identificar(cod); reg.classe = (r && r.classe) || (/11B?$/.test(cod) ? 'fii' : 'acao'); if (r && r.nome) reg.nome = String(r.nome).slice(0, 120); }
                         const { data, error } = await sb.from('pro_ativos').insert(reg).select().single(); if (error) throw error; DB.ativos.push(data);
                     }
-                    const regs = sel.map(r => { const a = codDe(r.codigo, r.cetip), reg = { carteira_id: (r.cart && r.cart.id) || cartPadrao, ativo_id: a.id, data: r.data, tipo: r.tipo, observacao: `importado da B3 (${r.origem})`, taxas: 0 };
+                    for (const r of sel.filter(x => x.corrige)) { const { error } = await sb.from('pro_movimentacoes').update({ data: r.data, tipo: r.tipo, valor: r.valor, origem: 'importacao', observacao: `conferido no extrato da B3 · ${(r.corrige.observacao || '').replace(/^Automático · /, 'calculado: ')}`.slice(0, 300) }).eq('id', r.corrige.id); if (error) throw error; ok++; }
+                    const corr = ok, regs = sel.filter(r => !r.corrige).map(r => { const a = codDe(r.codigo, r.cetip), reg = { carteira_id: (r.cart && r.cart.id) || cartPadrao, ativo_id: a.id, data: r.data, tipo: r.tipo, observacao: `importado da B3 (${r.origem})`, taxas: 0 };
                         if (COM_QTD.includes(r.tipo)) { reg.quantidade = r.quantidade; reg.preco = r.preco != null ? r.preco : (r.valor && r.quantidade ? r.valor / r.quantidade : null); }
                         if (COM_VALOR.includes(r.tipo)) reg.valor = r.valor;
                         return reg; });
-                    for (let i = 0; i < regs.length; i += 100) { $('imp-msg').textContent = `gravando ${Math.min(i + 100, regs.length)} de ${regs.length}…`; const { error } = await sb.from('pro_movimentacoes').insert(regs.slice(i, i + 100)); if (error) throw error; ok = Math.min(i + 100, regs.length); }
+                    for (let i = 0; i < regs.length; i += 100) { $('imp-msg').textContent = `gravando ${Math.min(i + 100, regs.length)} de ${regs.length}…`; const { error } = await sb.from('pro_movimentacoes').insert(regs.slice(i, i + 100)); if (error) throw error; ok = corr + Math.min(i + 100, regs.length); }
                     await carregarPatrimonio(); render();
                     alertar(`${ok} movimentação(ões) importada(s) da B3.`);
                 } catch (e) { $('imp-msg').textContent = `Parou com erro depois de ${ok} gravada(s): ${e.message || e}`; $('imp-ok').disabled = false; }
@@ -2246,7 +2284,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
-        sugestoesFII: () => sugestoesFII(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
+        sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -2286,7 +2324,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             Object.assign(a, { classe: nova, moeda: 'USD', pais: 'US' }); DB.cache = null; await carregarPatrimonio(); render();
         }));
         document.querySelectorAll('#main [data-bloco]').forEach(b => b.onclick = () => { if (PREFS.bloco === b.dataset.bloco || (!PREFS.bloco && b.dataset.bloco === 'BR')) return; PREFS.bloco = b.dataset.bloco; salvarPrefs(); VIEW.clear(); render(); });
-        if (m.id === 'movimentacoes' || m.id === 'patrimonio') ligarSugestoes();
+        if (['movimentacoes', 'patrimonio', 'dividendos'].includes(m.id)) ligarProventos();
+        setTimeout(autoProventos, 400);
         if (m.id === 'visao') {
             const irOk = $('vs-irpf-ok'); if (irOk) irOk.onclick = () => { PREFS.irpfVisto = +new Date().toLocaleDateString('sv-SE', BRT).slice(0, 4); salvarPrefs(); const c = $('vs-irpf'); if (c) c.remove(); };
             document.querySelectorAll('[data-vper]').forEach(b => b.onclick = () => { PREFS.visaoPer = b.dataset.vper; salvarPrefs(); render(); });
