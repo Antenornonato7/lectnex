@@ -1,0 +1,12 @@
+# TradingView Lightweight Charts™ 5.4.0
+
+Arquivo oficial do npm (`lightweight-charts@5.4.0`, `dist/lightweight-charts.standalone.production.js`), sem alteração.
+SHA-256: c46c8cf0ece6dbb2c827220ac3c4f530b839766b3f87ec604c6e4a4587f48cbd · ~200 KB (~63 KB comprimido)
+
+Nenhuma página carrega este arquivo hoje. Ao usar numa página:
+
+1. Carregue só nela, e só quando o gráfico chegar perto da tela.
+2. Crédito obrigatório (licença): deixe `attributionLogo` ligado (é o padrão; traz o link para tradingview.com) e escreva na página o texto do arquivo NOTICE.
+3. Uso global: `window.LightweightCharts`. A regra de scripts (CSP) do site já aceita, porque o arquivo é do próprio site.
+
+Inclui fancy-canvas 2.1.0 (MIT, ver LICENSE-fancy-canvas) e trechos do tslib (0BSD).
