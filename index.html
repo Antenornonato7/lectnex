@@ -40,7 +40,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261223b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261224a">
 </head>
 <body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -165,6 +165,7 @@
                     <section id="ms-info" class="hidden lg:block min-w-0 border border-slate-200 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark p-4 lg:-mt-5 lg:border-t-0" aria-labelledby="ms-info-t">
                         <h2 id="ms-info-t" class="term-label font-bold !mb-0">Sobre <span id="ms-info-nome">—</span></h2>
                         <dl id="ms-info-dl" class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 text-sm tabular-nums"></dl>
+                        <div id="ms-info-nota"></div>
                         <div id="ms-info-ev" class="mt-3"></div>
                     </section>
                 </div>
@@ -395,7 +396,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261221c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261224a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const today = LX.todayBRT();
@@ -792,13 +793,14 @@
                 const a = catalogo().find(x => x.id === SEL); if (!a) return;
                 $('ms-info-nome').textContent = a.id === 'USDBRL' ? 'o dólar' : a.acao ? a.id : 'o Ibovespa';
                 const d = a.d || {}, dl = (k, v) => `<div><dt class="text-[11px] text-slate-500">${k}</dt><dd class="font-semibold">${v}</dd></div>`;
-                let h = '';
+                let h = '', nota = '';
                 if (d.pontos) { const v = d.pontos.map(p => p[1]); h += dl('Abertura (1ª barra)', a.pre + LX.num(v[0], a.dec)) + dl('Fechamento anterior', d.anterior ? a.pre + LX.num(d.anterior, a.dec) : '—') + dl('Mínima do dia', a.pre + LX.num(Math.min(...v), a.dec)) + dl('Máxima do dia', a.pre + LX.num(Math.max(...v), a.dec)); }
                 else if (a.acao) { h += dl('Setor', esc(a.acao.setor || '—')) + dl('Valor de mercado', a.acao.mcap ? 'R$ ' + LX.num(a.acao.mcap / 1e9, 1) + ' bi' : '—') + dl('Última cotação', d.preco != null ? 'R$ ' + LX.num(d.preco, 2) : '—') + dl('Horário', d.hora || '—'); }
-                if (a.id === 'IBOV') h += `<p class="col-span-2 sm:col-span-4 text-[11px] text-slate-500">É o índice à vista. O mini índice (WIN) é um contrato futuro e tem preço próprio, que não aparece aqui.</p>`;
-                if (a.id === 'USDBRL') h += `<p class="col-span-2 sm:col-span-4 text-[11px] text-slate-500">Cotação à vista (comercial). O mini dólar (WDO) é um contrato futuro, com preço próprio. <a href="futuros.html" class="text-lect-teal hover:underline">Futuros B3 →</a></p>`;
-                if (a.acao) h += `<p class="col-span-2 sm:col-span-4"><a href="acoes/${a.id.toLowerCase()}.html" class="font-mono text-xs font-bold text-lect-teal hover:underline">Página de ${esc(a.id)}: donos, gráfico e mais →</a></p>`;
-                $('ms-info-dl').innerHTML = h || '<p class="col-span-2 text-sm text-slate-500">Sem detalhes disponíveis agora.</p>';
+                if (a.id === 'IBOV') nota += `<p class="mt-2 text-[11px] text-slate-500">É o índice à vista. O mini índice (WIN) é um contrato futuro e tem preço próprio, que não aparece aqui.</p>`;
+                if (a.id === 'USDBRL') nota += `<p class="mt-2 text-[11px] text-slate-500">Cotação à vista (comercial). O mini dólar (WDO) é um contrato futuro, com preço próprio. <a href="futuros.html" class="text-lect-teal hover:underline">Futuros B3 →</a></p>`;
+                if (a.acao) nota += `<p class="mt-2"><a href="acoes/${a.id.toLowerCase()}.html" class="font-mono text-xs font-bold text-lect-teal hover:underline">Página de ${esc(a.id)}: donos, gráfico e mais →</a></p>`;
+                $('ms-info-dl').innerHTML = h;
+                $('ms-info-nota').innerHTML = (h ? '' : '<p class="mt-2 text-sm text-slate-500">Sem detalhes disponíveis agora.</p>') + nota;
             }
 
             /* ---------- próximo evento de alto impacto + agenda curta (mesmo status e resultado do calendário completo) ---------- */
@@ -1004,7 +1006,7 @@
         if (document.readyState !== 'loading') ct(); else document.addEventListener('DOMContentLoaded', ct);
     })();
     </script>
-    <script src="assets/lectnex-editorial.js?v=20261223a" defer></script>
+    <script src="assets/lectnex-editorial.js?v=20261224a" defer></script>
     <script src="assets/lectnex-pregao.js?v=20261128b" defer></script>
     <script src="assets/lectnex-painel.js?v=20261128b" defer></script>
 <script>

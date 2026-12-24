@@ -420,9 +420,9 @@
                 <div class="flex items-start justify-between"><span class="w-11 h-11 grid place-items-center" style="background:${t.color}1A"><i class="ph-duotone ${t.icon} text-2xl" style="color:${t.color}"></i></span><span class="font-mono text-[10px] font-bold text-slate-400">TRILHA ${String(i + 1).padStart(2, '0')}</span></div>
                 <strong class="block font-display text-lg mt-3">${t.title}</strong>
                 <span class="block text-xs text-slate-500 mt-1 min-h-[32px]">${t.desc}</span>
-                <div class="flex items-center gap-3 mt-4 font-mono text-[10px] text-slate-500"><span><i class="ph ph-book-open"></i> ${ls.length} lições</span><span><i class="ph ph-clock"></i> ${mins} min</span><span class="ml-auto font-bold" style="color:${t.color}">${k === ls.length ? '✓ CONCLUÍDA' : k + '/' + ls.length}</span></div>
+                <div class="flex items-center gap-3 mt-4 font-mono text-[10px] text-slate-500"><span><i class="ph ph-book-open"></i> ${ls.length} lições</span><span><i class="ph ph-clock"></i> ${mins} min</span><span class="ml-auto font-bold" style="color:var(--ac-${t.id})">${k === ls.length ? '✓ CONCLUÍDA' : k + '/' + ls.length}</span></div>
                 <div class="h-1 bg-slate-100 dark:bg-lect-bgDark mt-2"><div class="h-full transition-all" style="width:${k / ls.length * 100}%;background:${t.color}"></div></div>
-                <span class="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold" style="color:${t.color}">${k === 0 ? 'Começar trilha' : k < ls.length ? 'Continuar de onde parei' : 'Revisar trilha'} <i class="ph-bold ph-arrow-right"></i></span></button>`;
+                <span class="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold" style="color:var(--ac-${t.id})">${k === 0 ? 'Começar trilha' : k < ls.length ? 'Continuar de onde parei' : 'Revisar trilha'} <i class="ph-bold ph-arrow-right"></i></span></button>`;
         }).join('');
         document.querySelectorAll('[data-trail]').forEach(b => b.onclick = () => {
             const ls = lessonsOf(b.dataset.trail), first = ls.find(l => !state.done[l.id]) || ls[0];
@@ -432,7 +432,7 @@
 
     function renderSide() {
         const t = trailOf(current.trail), ls = lessonsOf(t.id);
-        $('ac-side-head').innerHTML = `<span class="term-label font-bold" style="color:${t.color}">TRILHA</span><strong class="block font-display text-lg">${t.title}</strong><span class="text-[11px] text-slate-500">${doneCount(t.id)} de ${ls.length} concluídas</span>`;
+        $('ac-side-head').innerHTML = `<span class="term-label font-bold" style="color:var(--ac-${t.id})">TRILHA</span><strong class="block font-display text-lg">${t.title}</strong><span class="text-[11px] text-slate-500">${doneCount(t.id)} de ${ls.length} concluídas</span>`;
         $('ac-side').innerHTML = ls.map((l, i) => {
             const on = l.id === current.id, ok = state.done[l.id];
             return `<li><button type="button" data-lesson="${l.id}" class="w-full text-left flex items-center gap-3 px-4 py-3 border-l-4 transition-colors ${on ? 'bg-slate-50 dark:bg-lect-bgDark' : 'border-transparent hover:bg-slate-50 dark:hover:bg-lect-bgDark'}" style="${on ? 'border-left-color:' + t.color : ''}">
@@ -449,12 +449,12 @@
         $('ac-lesson').innerHTML = `
             <div class="relative overflow-hidden bg-lect-navy">${capa(l.id, 'Ilustração da lição ' + l.title, 'w-full aspect-[16/7] sm:aspect-[16/5] object-cover object-[75%_50%]', true)}<div class="absolute inset-0 bg-gradient-to-r from-lect-navy/70 via-transparent to-transparent pointer-events-none"></div></div>
             <div class="p-6 border-b border-slate-200 dark:border-lect-borderDark">
-                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold"><span class="px-2 py-0.5 text-white" style="background:${t.color}">${t.title.toUpperCase()}</span><span class="text-slate-400">LIÇÃO ${idx + 1} DE ${ls.length} · ${l.min} MIN</span>${ok ? `<span class="text-emerald-600"><i class="ph-bold ph-check-circle"></i> CONCLUÍDA</span>` : ''}</div>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold"><span class="px-2 py-0.5 text-white" style="background:var(--ac-${t.id}-selo)">${t.title.toUpperCase()}</span><span class="text-slate-400">LIÇÃO ${idx + 1} DE ${ls.length} · ${l.min} MIN</span>${ok ? `<span class="text-emerald-600"><i class="ph-bold ph-check-circle"></i> CONCLUÍDA</span>` : ''}</div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">${l.title}</h2>
                 <p class="text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${l.intro}</p>
             </div>
             <div class="p-6 space-y-6">
-                <section><span class="term-label font-bold" style="color:${t.color}">O ESSENCIAL</span>
+                <section><span class="term-label font-bold" style="color:var(--ac-${t.id})">O ESSENCIAL</span>
                     <ul class="mt-2 space-y-2.5">${l.points.map(p => `<li class="flex gap-3 text-sm leading-relaxed"><span class="mt-1.5 w-1.5 h-1.5 shrink-0" style="background:${t.color}"></span><span class="text-slate-700 dark:text-slate-300">${p}</span></li>`).join('')}</ul></section>
                 <section class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
                     <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-200 dark:border-lect-borderDark"><span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold"><i class="ph-fill ph-hand-pointing text-lect-orange"></i>EXPERIMENTE · ${w.title.toUpperCase()}</span><span class="lx-demo">INTERATIVO</span></div>
@@ -497,7 +497,7 @@
             state.done[l.id] = Date.now(); save(state);
             renderHero(); renderTrails(); renderSide();
             const t = trailOf(l.trail);
-            if (doneCount(t.id) === lessonsOf(t.id).length) fb.innerHTML += `<div class="mt-2 font-bold" style="color:${t.color}"><i class="ph-fill ph-trophy"></i> Trilha “${t.title}” concluída!</div>`;
+            if (doneCount(t.id) === lessonsOf(t.id).length) fb.innerHTML += `<div class="mt-2 font-bold" style="color:var(--ac-${t.id})"><i class="ph-fill ph-trophy"></i> Trilha “${t.title}” concluída!</div>`;
         }
     }
 

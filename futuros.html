@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261218d">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261221i">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261224a">
 </head>
 <body data-page="futuros" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -428,7 +428,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261221c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261224a"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const $ = id => document.getElementById(id);
@@ -438,7 +438,7 @@
         /* ---------- Cartões de contratos vigentes ---------- */
         const card = (tag, code, exp, du, extra, color) => `
             <div class="term-panel p-4 border-t-2 ${color} font-mono tabular-nums">
-                <div class="flex items-center justify-between"><span class="term-label">${tag}</span><span class="text-[10px] px-1.5 py-0.5 ${du <= 2 ? 'bg-rose-500/15 text-rose-500' : du <= 5 ? 'bg-amber-500/15 text-amber-600' : 'bg-emerald-500/10 text-emerald-600'} font-bold">${du === 0 ? 'VENCE HOJE' : du + ' DU'}</span></div>
+                <div class="flex items-center justify-between"><span class="term-label">${tag}</span><span class="text-[10px] px-1.5 py-0.5 ${du <= 2 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : du <= 5 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-emerald-500/10 text-emerald-600'} font-bold">${du === 0 ? 'VENCE HOJE' : du + ' DU'}</span></div>
                 <strong class="text-2xl font-bold block mt-1">${code}</strong>
                 <span class="text-[11px] text-slate-500">Vencimento ${LX.weekday(exp)} ${LX.br(exp)}</span>
                 <span class="text-[11px] text-slate-500 block">${extra}</span>
@@ -1283,7 +1283,7 @@
                 const ratio = pt(fU) / pt(kelly);
                 $('rk-kstats').innerHTML =
                     tile('Kelly (ótimo teórico)', LX.pct(kelly * 100, 1), 'arriscar isso maximiza o crescimento', 'text-lect-teal') +
-                    tile('½ Kelly', LX.pct(kelly * 50, 1), '~75% do crescimento, bem menos recuo', 'text-sky-600') +
+                    tile('½ Kelly', LX.pct(kelly * 50, 1), '~75% do crescimento, bem menos recuo', 'rk-meio-kelly') +
                     tile('Seu risco atual', LX.pct(fU * 100, 2), `${LX.num(kelly > 0 ? fU / kelly : 0, 2)}× Kelly`, fU > kelly ? 'text-rose-600' : fU > kelly / 2 ? 'text-lect-orange' : 'text-emerald-600') +
                     tile('Seu crescimento', isFinite(ratio) ? LX.pct(Math.max(-999, ratio * 100), 0) : '—', 'do máximo possível', ratio >= 0 ? '' : 'text-rose-600');
             } else {

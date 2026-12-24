@@ -183,7 +183,7 @@ p, li, dd { text-wrap: pretty; }
 .dark .pg-btn { border-color: #1E2D42; }
 .pg-btn:hover:not(:disabled) { border-color: #009988; color: #009988; }
 .pg-btn:disabled { opacity: .4; cursor: not-allowed; }
-.pg-btn-teal { background: #009988; border-color: #009988; color: #fff; }
+.pg-btn-teal { background: #00796C; border-color: #00796C; color: #fff; }
 .pg-btn-teal:hover:not(:disabled) { background: #00756C; color: #fff; }
 .pg-btn-verde { background: #059669; border-color: #059669; color: #fff; font-size: .85rem; }
 .pg-btn-verde:hover:not(:disabled) { background: #047857; color: #fff; border-color: #047857; }
@@ -281,11 +281,10 @@ html.lx-sheet-aberta { overflow: hidden; }
 .lx-mp-pt { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: lx-pulso 2s infinite; }
 @keyframes lx-pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 180, 162, .6); } 70% { box-shadow: 0 0 0 6px rgba(0, 180, 162, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 180, 162, 0); } }
 @media (prefers-reduced-motion: reduce) { .lx-mp-pt { animation: none; } }
-.lx-mp-op { opacity: .7; font-weight: 400; }
+.lx-mp-op { font-weight: 400; }
 .lx-mp-ct b { color: #0C1A2A; margin-right: 6px; } .dark .lx-mp-ct b { color: #fff; }
 .lx-mp-dado { display: inline-flex; align-items: center; gap: 5px; } .lx-mp-dado i { color: #F39200; }
 .lx-mp-dado strong { color: #0C1A2A; } .dark .lx-mp-dado strong { color: #fff; }
-.lx-mp-calmo { opacity: .7; }
 .lx-mp-plano { margin-left: auto; font-weight: 700; color: #00756C; } .dark .lx-mp-plano { color: #00B4A2; }
 .lx-mp-hot { background: #F39200 !important; color: #0C1A2A !important; }
 .lx-mp-hot .lx-mp-st, .lx-mp-hot .lx-mp-plano, .lx-mp-hot .lx-mp-dado i, .lx-mp-hot b, .lx-mp-hot strong { color: #0C1A2A !important; }
@@ -1066,3 +1065,23 @@ html.dark .lx-gv-tema { border-color: #19324D; }
   .lx-ed-plantao > .lx-ed-push { position: absolute; top: 6px; right: 6px; margin: 0; width: 36px; min-height: 36px; height: 36px; padding: 0; justify-content: center; font-size: 0; }
   .lx-ed-plantao > .lx-ed-push i { font-size: 18px; }
 }
+
+/* ---------- Contraste achado pelo axe-core (24/12/2026; teste em tests/acessibilidade.cjs) ----------
+   Só tons que o site já usa: cinzas um pouco mais fortes e, sobre fundo escuro, a mesma cor do tema escuro. */
+html:not(.dark) #lx-topbar strong.text-slate-400 { color: #94A3B8; }
+html:not(.dark) .text-slate-400:not(footer *, #lx-footer *, #lx-topbar *, .bg-lect-navy *) { color: #5F6E82; }
+html:not(.dark) .panel-head .text-slate-300 { color: var(--lx-text-secondary); }
+html:not(.dark) #lx-footer .text-\[\#1C7FB3\] { color: #4CB9F0; }
+html:not(.dark) #lx-footer .text-\[\#5865F2\] { color: #8A93F8; }
+html:not(.dark) .bg-lect-navy .\!text-lect-orange { color: #F7A93B !important; }
+html:not(.dark) .bg-lect-navy .text-lect-tealLight { color: #19D3C5; }
+html:not(.dark) :is(.bg-lect-orange\/15.text-lect-orange, #fx-lista .text-lect-orange, #ms-lista .text-amber-600, #ms-resumo-quando.text-lect-orange) { color: #9C4A08 !important; }
+html:not(.dark) .bg-lect-orange.text-lect-navy { color: #fff; }
+.dark .text-amber-600:not([class*="dark:text-"]) { color: #FFB14A; }
+.dark button[class~="dark:bg-lect-tealDark"].text-white { color: var(--lx-on-primary); }
+.text-white.bg-slate-500 { background-color: #53657D; }
+/* Academia, Simulador e Futuros: o texto pequeno usa o tom escuro que o resto do site já usa; ícones, barras e bordas ficam na cor viva */
+:root { --ac-A: #00796C; --ac-B: #B45309; --ac-C: #4F46E5; --ac-A-selo: #00796C; --ac-B-selo: #B45309; --ac-C-selo: #4F46E5; }
+html.dark { --ac-A: #19D3C5; --ac-B: #FFB14A; --ac-C: #A5ACFA; }
+html:not(.dark) .pg-vel.pg-on, html:not(.dark) .pg-btn:not(.pg-btn-teal, .pg-btn-verde, .pg-btn-vermelho):hover:not(:disabled) { color: #00796C; border-color: #00796C; }
+.rk-meio-kelly { color: var(--lx-info-text); }
