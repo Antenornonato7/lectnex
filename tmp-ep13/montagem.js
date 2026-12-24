@@ -63,7 +63,7 @@ L.montar = async (plano) => {
   const fim = new Promise(r => rec.onstop = r);
   rec.start(1000); src.start(); const T0 = performance.now();
   for (const it of itens) {
-    it.v.currentTime = 0; await it.v.play(); if (it.va) { it.va.currentTime = 0; setTimeout(() => it.va.play(), (it.vozEm || 0.4) * 1000); } const s = performance.now();
+    it.v.currentTime = it.de || 0; await it.v.play(); if (it.va) { it.va.currentTime = it.vozDe || 0; setTimeout(() => it.va.play(), (it.vozEm || 0.4) * 1000); } const s = performance.now();
     await new Promise(res => {
       const f = () => {
         const t = (performance.now() - s) / 1000;
