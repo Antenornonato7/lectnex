@@ -94,7 +94,7 @@ def pagina(tipo, rs, cal):
            'temporalCoverage': f'{min(r["data"] for r in rs)}/{max(r["data"] for r in rs)}', 'isAccessibleForFree': True},
           {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]
     prox_html = (f'<p class="mt-3 text-sm"><span class="term-label">Próxima divulgação</span> <strong>{br(dt.date.fromisoformat(prox["data"]), True)}{" às " + e(prox["hora"]) if prox.get("hora") else ""}</strong>'
-                 f'{" · consenso " + e(prox["consenso"]) if prox.get("consenso") else ""} · <a href="index.html#cal-wrap" class="text-lect-teal hover:underline">agenda</a></p>') if prox else ''
+                 f'{" · consenso " + e(prox["consenso"]) if prox.get("consenso") else ""} · <a href="semana/" class="text-lect-teal hover:underline">agenda</a></p>') if prox else ''
     kpi = lambda rot, v, nota='': f'<div class="term-panel p-3"><span class="term-label block">{rot}</span><strong class="font-mono text-xl">{v}</strong>{nota}</div>'
     corpo = f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -134,7 +134,7 @@ def indice(paginas):
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-3xl">{e(d)} Atualiza sozinho a cada divulgação.</p>
         </div></section>
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-2 gap-3">{itens}</div>
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8"><p class="text-[11px] text-slate-500">Veja também <a href="juros/" class="text-lect-teal hover:underline">Dias que mexeram nos juros</a> e a <a href="index.html#cal-wrap" class="text-lect-teal hover:underline">agenda da semana</a>. Conteúdo educacional, não é recomendação.</p></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8"><p class="text-[11px] text-slate-500">Veja também <a href="juros/" class="text-lect-teal hover:underline">Dias que mexeram nos juros</a> e a <a href="semana/" class="text-lect-teal hover:underline">agenda da semana</a>. Conteúdo educacional, não é recomendação.</p></div>
 ''' + foot()
 
 

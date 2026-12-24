@@ -138,12 +138,12 @@ def pagina(tk, f, d, ordem):
     ld = [{'@type': 'WebPage', 'name': titulo, 'description': desc, 'url': canon, 'inLanguage': 'pt-BR',
            'publisher': {'@id': BASE + '#org'}, 'primaryImageOfPage': IMG},
           {'@type': 'BreadcrumbList', 'itemListElement': [
-              {'@type': 'ListItem', 'position': 1, 'name': 'Ações B3', 'item': BASE + 'acoes.html'},
+              {'@type': 'ListItem', 'position': 1, 'name': 'Bolsa', 'item': BASE + 'acoes.html'},
               {'@type': 'ListItem', 'position': 2, 'name': 'Fundos donos de cada ação', 'item': BASE + 'acoes/'},
               {'@type': 'ListItem', 'position': 3, 'name': tk, 'item': canon}]}]
     return cabeca(titulo + ' | Lectnex', desc, canon, ld) + f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <nav class="font-mono text-[11px] text-slate-500"><a href="acoes.html" class="hover:text-lect-teal">Ações B3</a> / <a href="acoes/" class="hover:text-lect-teal">Fundos donos</a> / {tk}</nav>
+            <nav class="font-mono text-[11px] text-slate-500"><a href="acoes.html" class="hover:text-lect-teal">Bolsa</a> / <a href="acoes/" class="hover:text-lect-teal">Fundos donos</a> / {tk}</nav>
             <span class="term-label text-lect-teal font-bold block mt-3">QUEM É DONO DA AÇÃO · CVM · {e(ref).upper()}</span>
             <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">{e(titulo)}</h1>
             <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{" ".join(resumo)}</p>

@@ -246,7 +246,7 @@ def main():
 
     corpo = f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-            <nav class="font-mono text-[11px] text-slate-500" aria-label="Trilha"><a href="index.html" class="hover:text-lect-teal">Lectnex</a> / <a href="macro.html" class="hover:text-lect-teal">Macro &amp; Juros</a> / Copom</nav>
+            <nav class="font-mono text-[11px] text-slate-500" aria-label="Trilha"><a href="index.html" class="hover:text-lect-teal">Lectnex</a> / <a href="macro.html" class="hover:text-lect-teal">Agenda &amp; Juros</a> / Copom</nav>
             <span class="term-label text-lect-orange font-bold mt-3 block">POLÍTICA MONETÁRIA · BANCO CENTRAL DO BRASIL</span>
             <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1">Copom: próxima reunião, Selic e calendário {"–".join(map(str, anos))}</h1>
             <p id="cp-resposta" class="mt-3 text-base sm:text-lg text-slate-700 dark:text-slate-200 max-w-3xl leading-relaxed">{e(resp)}{resp_selic}</p>
@@ -282,7 +282,7 @@ def main():
                 <h3 class="mt-4 font-semibold">Quando sai a ata do Copom?</h3>
                 <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">Às 8h da terça-feira seguinte à reunião. A ata explica os motivos da decisão e costuma mexer com os juros futuros quando muda o tom sobre os próximos passos.</p>
                 <h3 class="mt-4 font-semibold">Por que a Selic mexe com o dólar e a bolsa?</h3>
-                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">Juro mais alto torna a renda fixa brasileira mais atraente para o investidor de fora (tende a fortalecer o real) e encarece o crédito das empresas (tende a pesar nas ações). Juro mais baixo costuma ter o efeito contrário. Veja os caminhos completos em <a href="macro.html" class="text-lect-teal underline">Macro &amp; Juros</a>.</p>
+                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">Juro mais alto torna a renda fixa brasileira mais atraente para o investidor de fora (tende a fortalecer o real) e encarece o crédito das empresas (tende a pesar nas ações). Juro mais baixo costuma ter o efeito contrário. Veja os caminhos completos em <a href="macro.html" class="text-lect-teal underline">Agenda &amp; Juros</a>.</p>
             </section>
             <p class="text-[11px] text-slate-500">Página atualizada automaticamente pelo Lectnex com dados públicos do Banco Central do Brasil. Conteúdo educacional, não é recomendação de investimento.</p>
         </div>

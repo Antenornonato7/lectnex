@@ -2,9 +2,9 @@
 
 ```
 index.html          Mercado Hoje: faixa B3, Leitura do Dia (IA), mapa de calor, indicadores, agenda, câmbio, mercados globais, notícias
-macro.html          Macro & Juros: Copom, Focus, curva DI, regimes de risco, mapa "E se…?"
+macro.html          Agenda & Juros: próximos dados, Copom, Focus, curva DI, regimes de risco, mapa "E se…?"
 futuros.html        WIN, WDO e DI: Placar de vencimento (contagem até o último pregão), Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo
-acoes.html          Ações B3: cotação (brapi), gráfico (TradingView), painéis didáticos de fluxo/opções
+acoes.html          Bolsa: cotação (brapi), gráfico (TradingView), painéis didáticos de fluxo/opções
 sobre.html          Sobre o Lectnex: proposta, o que tem no terminal, princípios, newsletter e contato
 laboratorio.html    Academia (trilhas, lições interativas, glossário) + simuladores
 assets/
@@ -169,12 +169,12 @@ Opcional: segredo `GSC_SITE` com `sc-domain:lectnex.com.br` ou `https://lectnex.
 - O bloco **Fechamento do dia** (depois do pregão, ou quando há operações) mostra resultado, acerto e três regras: checklist completo, não operou depois de bater o limite de perda, não passou do máximo de operações. O trader dá uma nota de disciplina (1–5) e escreve a lição do dia; fica salvo em `days[data].close`.
 - No Diário, **Disciplina do mês** mostra dias no plano, média de resultado nos dias no plano e fora dele, nota média e as últimas lições.
 
-## Teste do menu ("Laboratório" × "Aprender")
+## Nomes das abas e home limpa (24/12/2026)
 
-Desde 11/11/2026 metade dos visitantes vê "Aprender" no lugar de "Laboratório" no menu (sorteio salvo no navegador,
-`LX.abMenu` em `assets/lectnex-core.js`). O workflow "Teste do menu" lê o Google Analytics às segundas (até 01/12) e manda
-o placar para o Telegram privado. Configuração (uma vez): passo a passo no topo de `coletor/teste_menu.py`.
-Para encerrar o teste: fixe o nome vencedor em `NAV` e apague o bloco `LX.abMenu`.
+Mercado Hoje · WIN & WDO (futuros.html) · Agenda & Juros (macro.html) · Bolsa (acoes.html) · Academia (laboratorio.html). Os endereços não mudaram.
+A ordem e os nomes ficam em `NAV` (`assets/lectnex-core.js`); `cel` é o nome na barra de baixo do celular. O teste A/B "Laboratório × Aprender"
+terminou em 01/12 e saiu do código. A home é `index.html` + `assets/lectnex-home.js` + `assets/lectnex-home.css`: o quadro do dia escolhe sozinho
+entre pré-mercado, pregão e fechamento, e a Leitura, o último fechamento e a agenda já vêm no HTML (`scripts/home_estatica.py`).
 
 ## Resumo semanal do site (Telegram privado, domingo 11h07)
 

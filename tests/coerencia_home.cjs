@@ -1,9 +1,9 @@
 // Teste noturno da Mercado Hoje: o Ibovespa e o dólar precisam aparecer iguais em todos os blocos da home.
 // Blocos conferidos (o que está ESCRITO na tela, não a variável):
-//   faixa (topo) · lista "Acompanhamento" · cabeçalho do gráfico · Modo Pregão (linha IBOV e cartão "Fechamento de …")
-//   · resumo da Leitura do Dia (números do último pregão citados no texto) contra a sessão arquivada em data/dias.
-// Regra: faixa, lista, cabeçalho e Modo Pregão mostram exatamente o mesmo texto; Fechamento (placar, 2 casas) bate com a
-// variação da faixa em até 0,05 p.p. quando é o mesmo pregão; o texto da Leitura bate com o fechamento arquivado do pregão citado.
+//   quadro do dia (Ibovespa e dólar: no pregão e no fechamento em #fx-lista; antes da abertura em #qd-ontem) contra o estado único da página,
+//   Modo Pregão (linha IBOV e cartão "Fechamento de …") e resumo da Leitura do Dia (números do último pregão citados no texto) contra data/dias.
+// Regra: quadro e Modo Pregão mostram exatamente o mesmo texto; Fechamento (placar, 2 casas) bate com a variação do quadro em até 0,05 p.p.
+// quando é o mesmo pregão; o texto da Leitura bate com o fechamento arquivado do pregão citado; e Ibovespa e dólar aparecem uma vez só na página.
 // Uso: servir a pasta (python3 -m http.server 8766) e rodar `node tests/coerencia_home.cjs [http://localhost:8766]`.
 const { chromium } = require('playwright');
 const { readFileSync, existsSync, appendFileSync } = require('node:fs');
@@ -24,23 +24,18 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
     const p = await ctx.newPage(); const jsErros = [];
     p.on('pageerror', e => jsErros.push(e.message.split('\n')[0]));
     await p.goto(`${BASE}/index.html`, { waitUntil: 'load', timeout: 45000 });
-    await p.waitForFunction(() => window.LX && LX.mesaAtivo && LX.mesaAtivo('IBOV') && document.querySelector('#ms-lista [data-ativo]'), null, { timeout: 30000 }).catch(() => {});
+    await p.waitForFunction(() => window.LX && LX.mesaAtivo && LX.mesaAtivo('IBOV') && document.querySelector('#quadro .lx-hm-var, #qd-ontem b'), null, { timeout: 30000 }).catch(() => {});
     await p.waitForTimeout(2500);
 
     const ler = () => p.evaluate(() => {
         const t = el => el ? el.innerText.replace(/\s+/g, ' ').trim() : null;
-        const li = [...document.querySelectorAll('#fx-lista > li')];
-        const faixa = nome => { const x = li.find(l => l.innerText.toLowerCase().startsWith(nome)); if (!x) return null; const s = x.querySelectorAll(':scope > * > span'); return { valor: t(s[1] && s[1].childNodes[0] ? { innerText: s[1].childNodes[0].textContent } : null), texto: t(s[1]) }; };
-        const lista = id => { const bt = document.querySelector(`#ms-lista [data-ativo="${id}"]`); if (!bt) return null; const s = bt.querySelectorAll(':scope > span:last-child > span'); return { valor: t(s[0]), texto: t(s[1]) }; };
-        const fonte = id => { const d = LX.mesaAtivo(id); return d && { preco: d.preco, var: d.var, data: d.data, hora: d.hora, fonte: d.fonte }; };
-        const tk = rot => { const a = [...document.querySelectorAll('#lx-ticker .lx-tk-grupo:not([aria-hidden]) .lx-tk-it')].find(x => x.querySelector('b')?.innerText.trim() === rot); if (!a) return null; const s = a.querySelectorAll(':scope > span'); return { valor: t(s[0]), texto: t(s[1]) }; };
-        return { tickerIb: tk('IBOV'), tickerUs: tk('USD/BRL'), faixaIb: faixa('ibovespa'), faixaUs: faixa('dólar'), listaIb: lista('IBOV'), listaUs: lista('USDBRL'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'),
-                 resumo: t(document.getElementById('ms-resumo')) };
+        const pre = !document.getElementById('qd-pre').hidden;
+        const quadro = nome => { const x = [...document.querySelectorAll(pre ? '#qd-ontem > span' : '#fx-lista > li')].find(l => l.innerText.trim().toLowerCase().startsWith(nome)); if (!x) return null; const s = x.querySelectorAll(pre ? 'b' : '.lx-hm-num, .lx-hm-var'); return { valor: t(s[0]), texto: t(s[1]) }; };
+        const fonte = id => { const d = LX.mesaAtivo(id); return d && { preco: d.preco, var: d.var, data: d.data, hora: d.hora, fonte: d.fonte, valor: id === 'IBOV' ? LX.num(d.preco, 0) : 'R$ ' + LX.num(d.preco, 4), texto: LX.pct(d.var, 2, true) }; };
+        return { faixaIb: quadro('ibovespa'), faixaUs: quadro('dólar'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'), repetidos: document.querySelectorAll('#lx-ticker').length, resumo: t(document.getElementById('ed-lead')) };
     });
     const L = await ler();
-    const cab = async id => { await p.evaluate(id => document.querySelector(`#ms-lista [data-ativo="${id}"]`)?.click(), id); await p.waitForTimeout(300);
-        return p.evaluate(() => ({ valor: document.getElementById('ms-preco').innerText.trim(), texto: document.getElementById('ms-var').innerText.trim() })); };
-    const cabIb = await cab('IBOV'), cabUs = await cab('USDBRL');
+    const cabIb = L.faixaIb || {}, cabUs = L.faixaUs || {};
 
     // Modo Pregão (mesma página): linha IBOV e cartão de fechamento
     let pg = null;
@@ -54,27 +49,16 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
     }
     await b.close();
 
-    // 1) faixa × lista × cabeçalho: mesmo valor e mesma variação, escritos igual
-    for (const [nome, f, l, c, src] of [['Ibovespa', L.faixaIb, L.listaIb, cabIb, L.fIb], ['Dólar', L.faixaUs, L.listaUs, cabUs, L.fUs]]) {
+    // 1) quadro × estado único da página: mesmo valor e mesma variação
+    for (const [nome, f, src] of [['Ibovespa', L.faixaIb, L.fIb], ['Dólar', L.faixaUs, L.fUs]]) {
         if (!src || src.preco == null) { erro(nome, 'sem cotação na página (fonte vazia)'); continue; }
-        const vf = f && f.valor, vl = l && l.valor, vc = c && c.valor;
-        const norm = v => v && v.replace(/^R\$\s*/, '');
-        if (norm(vf) && norm(vf) === norm(vl) && norm(vl) === norm(vc)) ok(nome, `valor igual nos três blocos: ${vc}`);
-        else erro(nome, `valor diferente · faixa "${vf}" · lista "${vl}" · cabeçalho "${vc}"`);
-        const pf = pct(f && f.texto), pl = pct(l && l.texto), pc = pct(c && c.texto);
-        if (pf != null && pf === pl && pl === pc) ok(nome, `variação igual nos três blocos: ${pf.toFixed(2).replace('.', ',')}%`);
-        else if (src.var == null && pf == null && pl == null && pc == null) aviso(nome, 'sem variação disponível em nenhum bloco');
-        else erro(nome, `variação diferente · faixa ${pf} · lista ${pl} · cabeçalho ${pc}`);
+        if (!f) { erro(nome, 'não aparece no quadro do dia'); continue; }
+        if (f.valor === src.valor) ok(nome, `valor no quadro: ${f.valor}`); else erro(nome, `valor diferente · quadro "${f.valor}" · fonte "${src.valor}"`);
+        const pf = pct(f.texto), ps = src.var == null ? null : +src.var.toFixed(2);
+        if (pf === ps || (pf != null && Math.abs(pf - ps) < 0.006)) ok(nome, `variação no quadro: ${pf}%`); else erro(nome, `variação diferente · quadro ${pf} · fonte ${ps}`);
         aviso(nome, `referência: ${src.data || '?'} ${src.hora || ''} · ${src.fonte || ''}`);
     }
-
-    // 1b) faixa de cotações do topo (abaixo do cabeçalho)
-    for (const [nome, t, c] of [['Faixa do topo · Ibovespa', L.tickerIb, cabIb], ['Faixa do topo · Dólar', L.tickerUs, cabUs]]) {
-        if (!t) { aviso(nome, 'item não apareceu na faixa'); continue; }
-        const norm = v => v && v.replace(/^R\$\s*/, '');
-        if (norm(t.valor) === norm(c.valor) && pct(t.texto) === pct(c.texto)) ok(nome, `igual ao da home: ${t.valor} · ${t.texto}`);
-        else erro(nome, `faixa "${t.valor} ${t.texto}" × home "${c.valor} ${c.texto}"`);
-    }
+    if (L.repetidos) erro('Home', 'a faixa de cotações voltou para a home: Ibovespa e dólar repetidos');
 
     // 2) Modo Pregão
     if (!pg) aviso('Modo Pregão', 'botão não encontrado na página');
@@ -83,7 +67,7 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
         if (!m) aviso('Modo Pregão', 'linha do IBOV não apareceu (cotações das ações indisponíveis)');
         else if (m[1] === cabIb.valor && vp === pct(cabIb.texto)) ok('Modo Pregão', `IBOV igual ao da home: ${m[1]} · ${pct(pg.ibov)}%`);
         else erro('Modo Pregão', `IBOV "${m[1]}" ${vp}% × home "${cabIb.valor}" ${pct(cabIb.texto)}%`);
-        // 3) cartão "Fechamento de …" (placar do Fechamento) × faixa, quando é o mesmo pregão
+        // 3) cartão "Fechamento de …" (placar do Fechamento) × quadro, quando é o mesmo pregão
         if (pg.titulo && /^Fechamento/.test(pg.titulo)) {
             const placar = existsSync('data/placar-termometro.json') ? JSON.parse(readFileSync('data/placar-termometro.json', 'utf8')) : null;
             const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -92,9 +76,9 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
                 const c = pg.cartoes.find(x => x.nome && x.nome.toLowerCase().includes(k)), vfch = c && pct(c.texto), vfx = pct(txt && txt.texto);
                 if (vfch == null) { aviso(rot, 'cartão sem valor'); continue; }
                 const mesmo = src && (dia ? src.data === dia : placar && placar.dias && placar.dias.some(d => d.data === src.data && d[k] && Math.abs(d[k].var_pct - vfch) < 1e-9));
-                if (!mesmo) { aviso(rot, `${pg.titulo}: pregão diferente do da faixa (${src && src.data}), sem comparação`); continue; }
-                if (vfx != null && Math.abs(vfch - vfx) <= 0.05) ok(rot, `${pg.titulo}: ${vfch}% × faixa ${vfx}%`);
-                else erro(rot, `${pg.titulo}: ${vfch}% × faixa ${vfx}% (diferença acima de 0,05 p.p.)`);
+                if (!mesmo) { aviso(rot, `${pg.titulo}: pregão diferente do do quadro (${src && src.data}), sem comparação`); continue; }
+                if (vfx != null && Math.abs(vfch - vfx) <= 0.05) ok(rot, `${pg.titulo}: ${vfch}% × quadro ${vfx}%`);
+                else erro(rot, `${pg.titulo}: ${vfch}% × quadro ${vfx}% (diferença acima de 0,05 p.p.)`);
             }
         } else aviso('Fechamento', `cartão mostra "${pg.titulo}" (fechamento do dia ainda não publicado)`);
     }
