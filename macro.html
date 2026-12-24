@@ -38,265 +38,227 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261224d">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261224e">
 </head>
-<body data-page="macro" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
+<body data-page="macro" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
 
-    <section class="border-b border-slate-300 dark:border-lect-borderDark">
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <!-- ilustração do topo (gerada no Gemini, estilo das capas da Academia) -->
-            <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[360px] aspect-[4/3] lx-geo-box pointer-events-none" aria-hidden="true">
-                <img src="assets/hero/geo-macro.webp" sizes="360px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
+    <div id="lx-next" style="display:none !important"></div>
+    <main class="pt-4 pb-8 md:pt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+            <!-- AGENDA + JUROS (24/12/2026): cada informação aparece uma vez só, os eventos do dia primeiro.
+                 O resto fica em três abas: curva, Copom e Focus, E se…? Links antigos (#juros, #curva, #ct-wrap, #regimes, #educacao) abrem a aba certa. -->
+            <div class="fu-topo">
+                <h1 class="font-display font-bold">Agenda &amp; Juros</h1>
+                <p id="ag-estado" class="fu-estado"></p>
             </div>
-            <span class="term-label text-lect-teal font-bold">POLÍTICA MONETÁRIA · EXPECTATIVAS · CENÁRIOS</span>
-            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Agenda &amp; Juros</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-400px)]">Os próximos dados que mexem no preço e o porquê por trás deles: o ciclo da Selic, o que o mercado espera no Focus, como ler a curva DI e como cada notícia costuma chegar ao WIN e ao WDO.</p>
-            <!-- PRÓXIMOS DADOS: os quatro seguintes da agenda (data/calendario.json); a semana completa fica em semana/ -->
-            <section id="mc-agenda" class="mt-5 lg:max-w-[calc(100%-400px)] bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark px-4 py-3" aria-labelledby="mc-ag-t">
-                <div class="flex items-baseline justify-between gap-2"><h2 id="mc-ag-t" class="term-label font-bold !mb-0">Próximos dados</h2><a href="semana/" class="text-sm font-bold text-lect-teal hover:underline">Agenda da semana ›</a></div>
-                <ol id="mc-ag-l" class="mt-1 min-h-[148px] divide-y divide-slate-200 dark:divide-lect-borderDark text-sm"></ol>
-            </section>
-            <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                var ol = document.getElementById('mc-ag-l'), IMP = { 3: 'ALTO', 2: 'MÉDIO', 1: 'BAIXO' }, COR = { 3: 'text-rose-700 dark:text-rose-400', 2: 'text-amber-700 dark:text-amber-400', 1: 'text-slate-600 dark:text-slate-400' };
-                LX.dados('calendario').then(function (c) {
-                    var agora = Date.now(), hoje = LX.iso(LX.todayBRT()), l = ((c && c.eventos) || []).filter(function (e) { return !/^feriado/.test(e.tipo || '') && LX.eventoQuando(e) > agora; })
-                        .sort(function (a, b) { return LX.eventoQuando(a) - LX.eventoQuando(b); }).slice(0, 4);
-                    ol.innerHTML = l.length ? l.map(function (e) { var d = LX.parseISO(e.data), k = e.importancia || 1;
-                        return '<li class="py-2 flex gap-3"><span class="w-24 shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400 pt-0.5">' + (e.data === hoje ? 'hoje' : LX.weekday(d) + ' ' + LX.brShort(d)) + (/^\d/.test(e.hora || '') ? '<br>' + LX.esc(e.hora.replace(/^0/, '')) : '') + '</span><strong class="min-w-0 flex-1 font-semibold">' + LX.esc(e.evento) + '</strong><span class="shrink-0 text-[11px] font-bold pt-0.5 ' + (COR[k] || COR[1]) + '">' + (IMP[k] || IMP[1]) + '</span></li>'; }).join('')
-                        : '<li class="py-2">Nada marcado na agenda dos próximos dias.</li>';
-                });
-            });
-            </script>
-            <!-- FAIXA DO COPOM: Selic, próxima reunião, Focus para a reunião e o que a curva embute (preenchida pelo script abaixo) -->
-            <div id="faixa-copom" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2 lg:max-w-[calc(100%-400px)]" aria-label="Faixa do Copom">
-                <a href="copom.html" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 border-l-4 border-l-lect-navy dark:border-l-lect-teal hover:border-lect-teal">
-                    <span class="term-label block">Selic hoje</span>
-                    <strong id="fc-selic" class="block font-mono text-xl mt-0.5">—</strong>
-                    <span id="fc-selic-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
-                </a>
-                <a href="copom.html" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 border-l-4 border-l-lect-orange hover:border-lect-teal">
-                    <span class="term-label block">Próximo Copom</span>
-                    <strong id="fc-prox" class="block font-mono text-xl mt-0.5">—</strong>
-                    <span id="fc-prox-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
-                </a>
-                <a href="copom.html#cp-cal" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 hover:border-lect-teal">
-                    <span class="term-label block">Focus p/ a reunião</span>
-                    <strong id="fc-focus" class="block font-mono text-xl mt-0.5">—</strong>
-                    <span id="fc-focus-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">aguardando o Focus</span>
-                </a>
-                <a href="#ct-wrap" class="p-3 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark min-w-0 hover:border-lect-teal" title="Aproximação pelo Tesouro Prefixado de ~1 ano: a curva DI da B3 é licenciada. A taxa prefixada inclui prêmio de prazo, então a leitura é aproximada.">
-                    <span class="term-label block">Curva de 1 ano embute</span>
-                    <strong id="fc-curva" class="block font-mono text-xl mt-0.5">—</strong>
-                    <span id="fc-curva-sub" class="block font-mono text-[10px] text-slate-500 mt-0.5">—</span>
-                </a>
+            <div class="ag-topo !mt-0" data-sem-glossario>
+                <section id="mc-agenda" class="ag-card scroll-mt-28" aria-labelledby="ag-t">
+                    <div class="ag-tit"><h2 id="ag-t">Agenda</h2><a href="semana/" class="ag-lk">Semana a semana ›</a></div>
+                    <div id="ag-lista" class="ag-lista"></div>
+                    <button type="button" id="ag-mais" class="ag-lk ag-mais" hidden></button>
+                </section>
+
+                <section id="faixa-copom" class="ag-card scroll-mt-28" aria-labelledby="fc-t">
+                    <div class="ag-tit"><h2 id="fc-t">Juros agora</h2>
+                        <details class="ag-q"><summary aria-label="De onde vêm estes números">?</summary><div>
+                            <p><b>Focus</b> é a mediana do que bancos e consultorias responderam ao Banco Central para a próxima reunião.</p>
+                            <p><b>Curva de 1 ano</b> compara o Tesouro Prefixado de cerca de um ano com o CDI. A taxa prefixada inclui um prêmio pelo prazo, então a leitura é aproximada.</p>
+                            <p><b>Juro real</b> é a Selic descontada a inflação dos últimos 12 meses.</p></div></details>
+                        <a href="copom.html" class="ag-lk">Página do Copom ›</a></div>
+                    <ul class="ag-num">
+                        <li><span class="ag-rot">Selic</span><strong id="fc-selic">—</strong><span id="fc-selic-sub" class="ag-sub">&nbsp;</span></li>
+                        <li><span class="ag-rot">Próximo Copom</span><strong id="fc-prox">—</strong><span id="fc-prox-sub" class="ag-sub">&nbsp;</span></li>
+                        <li><span class="ag-rot">Focus espera</span><strong id="fc-focus">—</strong><span id="fc-focus-sub" class="ag-sub">&nbsp;</span></li>
+                        <li><span class="ag-rot">Curva de 1 ano embute</span><strong id="fc-curva">—</strong><span id="fc-curva-sub" class="ag-sub">&nbsp;</span></li>
+                    </ul>
+                    <ul class="ag-tres">
+                        <li><span class="ag-rot">CDI</span><b data-lx="cdi">—</b></li>
+                        <li><span class="ag-rot">IPCA 12 meses</span><b data-lx="ipca12m">—</b></li>
+                        <li><span class="ag-rot">Juro real</span><b data-lx="real">—</b></li>
+                    </ul>
+                </section>
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-xs lg:max-w-[calc(100%-400px)]">
-                <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">CDI <strong data-lx="cdi">—</strong></span>
-                <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">IPCA 12M <strong data-lx="ipca12m">—</strong></span>
-                <span class="px-3 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark">JURO REAL <strong data-lx="real">—</strong></span>
-                <span id="mc-next" hidden></span>
-            </div>
-            <nav class="flex flex-wrap gap-1 mt-5 font-mono text-[11px] lg:max-w-[calc(100%-400px)]">
-                <a href="#juros" class="px-3 py-1.5 bg-slate-100 dark:bg-lect-cardDark hover:text-lect-teal"><i class="ph-bold ph-bank"></i> Copom &amp; Focus</a>
-                <a href="#curva" class="px-3 py-1.5 bg-slate-100 dark:bg-lect-cardDark hover:text-lect-teal"><i class="ph-bold ph-chart-line"></i> Curva DI</a>
-                <a href="#regimes" class="px-3 py-1.5 bg-slate-100 dark:bg-lect-cardDark hover:text-lect-teal"><i class="ph-bold ph-gauge"></i> Regimes de risco</a>
-                <a href="#educacao" class="px-3 py-1.5 bg-slate-100 dark:bg-lect-cardDark hover:text-lect-teal"><i class="ph-bold ph-git-branch"></i> E se…?</a>
+
+            <nav id="ag-abas" aria-label="Juros e cenários" class="sticky z-30 -mx-4 sm:mx-0 px-4 sm:px-0 bg-slate-50/95 dark:bg-lect-bgDark/95 backdrop-blur border-b border-slate-200 dark:border-lect-borderDark">
+                <div role="tablist" class="flex gap-1 overflow-x-auto thin-scroll font-mono text-xs font-bold">
+                    <button type="button" role="tab" data-aba="curva" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Curva de juros</button>
+                    <button type="button" role="tab" data-aba="juros" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Copom &amp; Focus</button>
+                    <button type="button" role="tab" data-aba="ese" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">E se…?</button>
+                </div>
             </nav>
-        </div>
-    </section>
 
-    <!-- ================================================================================= -->
-    <!-- 03 · JUROS & INFLAÇÃO: COPOM, FOCUS, CURVA                                        -->
-    <!-- ================================================================================= -->
-    <section id="juros" class="py-10 bg-white dark:bg-[#08111F] border-b border-slate-300 dark:border-lect-borderDark scroll-mt-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-6">
-                <span class="term-label text-lect-orange font-bold">POLÍTICA MONETÁRIA &amp; EXPECTATIVAS</span>
-                <h2 class="font-display text-2xl font-bold">Juros &amp; Inflação</h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- TRAJETÓRIA DA SELIC 2026 -->
-                <div class="lg:col-span-6 term-panel p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <div>
-                            <span class="term-label">DECISÕES DO COPOM EM 2026</span>
-                            <h3 id="copom-tit" class="font-display text-lg font-bold">Selic em 2026: cortes e pausa</h3>
+            <!-- CURVA DE JUROS: Tesouro Direto, hoje × comparação (data/curva.json) -->
+            <section id="curva" data-aba="curva" class="scroll-mt-28 space-y-4">
+                <div id="ct-wrap" class="term-panel">
+                    <div class="ag-pcab">
+                        <h2 id="ct-title">A curva abriu ou fechou?</h2>
+                        <div class="ag-botoes">
+                            <div role="group" aria-label="Tipo de curva"><button type="button" data-ct-k="pre">Prefixada</button><button type="button" data-ct-k="ipca">IPCA+ (real)</button></div>
+                            <div role="group" aria-label="Comparar com"><button type="button" data-ct-c="1">vs ontem</button><button type="button" data-ct-c="5">1 sem.</button><button type="button" data-ct-c="21">1 mês</button></div>
                         </div>
-                        <span class="src-tag">FONTE: BCB · COMUNICADOS COPOM</span>
                     </div>
-                    <div id="copom-chart" class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-3"></div>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-                        <span id="copom-resumo">O Copom manteve a Selic em 15% em janeiro, cortou 0,25 p.p. por reunião de março a setembro (até 13,75%) e manteve a taxa em novembro e dezembro.</span> Cada corte tende a <strong>fechar</strong> a ponta curta da curva DI (DI1F27/F28), reduz o CDI que remunera a renda fixa pós-fixada e diminui o diferencial de juros que sustenta o real — por isso decisões do Copom mexem ao mesmo tempo com WIN, WDO e DI.
-                    </p>
+                    <div id="ct-corpo">
+                        <div class="ag-curva">
+                            <div id="ct-chart"></div>
+                            <div>
+                                <h3 class="ag-h3">Quanto cada vencimento andou</h3>
+                                <div id="ct-bars" class="ag-barras"></div>
+                                <p id="ct-read" class="ag-txt"></p>
+                                <ul id="ct-notas" class="ag-notas"></ul>
+                            </div>
+                        </div>
+                        <!-- taxa do vencimento mais longo nos últimos 30 dias, com os eventos que mexeram nos juros -->
+                        <div id="ct-tl-wrap" class="ag-faixa">
+                            <div class="ag-tit"><h3 class="ag-h3">Por que os juros andaram</h3><a href="juros/" class="ag-lk">Todos os dias que mexeram nos juros ›</a></div>
+                            <p class="ag-sub"><span id="ct-tl-t"></span> · a faixa sombreada é o período comparado</p>
+                            <div id="ct-tl"></div>
+                            <ol id="ct-tl-ev" class="ag-ev"></ol>
+                        </div>
+                        <div id="be-wrap" class="ag-faixa" hidden>
+                            <h3 class="ag-h3" id="be-title">Quanta inflação o mercado está precificando?</h3>
+                            <p class="ag-sub">Inflação implícita: Prefixado comparado ao IPCA+ do mesmo prazo, média ao ano até o vencimento.</p>
+                            <div class="ag-be"><div id="be-bars"></div><p id="be-read" class="ag-txt"></p></div>
+                        </div>
+                    </div>
+                    <p class="ag-fonte" id="ct-src">Carregando as taxas do Tesouro Direto…</p>
                 </div>
-
-                <!-- FOCUS AO VIVO -->
-                <div class="lg:col-span-6 term-panel overflow-hidden">
-                    <div class="panel-head">
-                        <span class="font-display text-sm font-bold uppercase tracking-wide">Boletim Focus — Mediana do Mercado</span>
-                        <span id="focus-date" class="font-mono text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">carregando…</span>
-                    </div>
-                    <table class="w-full text-left font-mono tabular-nums text-xs">
-                        <thead class="quote-head uppercase">
-                            <tr><th class="py-2.5 px-4">Indicador</th><th class="py-2.5 px-3" data-focus-y="0"></th><th class="py-2.5 px-3" data-focus-y="1"></th><th class="py-2.5 px-3" data-focus-y="2"></th></tr>
-                        </thead>
-                        <tbody id="focus-body" class="divide-y divide-slate-200 dark:divide-lect-borderDark"></tbody>
-                    </table>
-                    <div class="p-3 bg-slate-50 dark:bg-lect-bgDark border-t border-slate-200 dark:border-lect-borderDark text-[11px] text-slate-500 leading-relaxed">
-                        Setas comparam com a pesquisa anterior. O Focus é publicado às segundas-feiras pelo BCB e reúne projeções de mais de 100 instituições. Fonte: API Olinda/BCB.
-                    </div>
-                </div>
-            </div>
-
-            <!-- CURVA DE JUROS — LEITURA -->
-            <div id="curva" class="term-panel p-5 mt-6 scroll-mt-28">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-5">
-                        <span class="term-label text-lect-teal font-bold">ESTRUTURA A TERMO (DI1)</span>
-                        <h3 class="font-display text-lg font-bold">Como ler a curva de juros futuros</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                            Os contratos DI1 de janeiro são os vértices mais líquidos. A diferença entre a Selic atual e a taxa do primeiro vértice mostra quanto corte (ou alta) o mercado já precifica. Vértices longos (F31, F33) refletem risco fiscal e prêmio de prazo.
-                        </p>
-                        <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                            <li><strong class="text-emerald-600">Curva fechando</strong> (taxas caindo) → alívio para ações domésticas, varejo, construção.</li>
-                            <li><strong class="text-rose-600">Curva abrindo</strong> (taxas subindo) → pressão em ações, apoio ao dólar.</li>
-                            <li><strong class="text-lect-orange">Inclinação</strong> (longo − curto) → leitura de risco fiscal e inflação futura.</li>
+                <details class="ag-abre"><summary>Como ler a curva de juros</summary>
+                    <div class="ag-txt">
+                        <p>A curva mostra a taxa de cada prazo. Quando a taxa curta fica abaixo da Selic, o mercado já conta com cortes; acima, com altas. Os prazos longos carregam também o risco fiscal.</p>
+                        <ul>
+                            <li><strong>Curva fechando</strong> (taxas caindo): costuma aliviar varejo, construção e o WIN.</li>
+                            <li><strong>Curva abrindo</strong> (taxas subindo): costuma pesar nas ações e apoiar o dólar.</li>
+                            <li><strong>Inclinação</strong> (longo menos curto): quando aumenta, costuma refletir risco fiscal ou inflação à frente.</li>
                         </ul>
                     </div>
-                    <div class="lg:col-span-7">
-                        <div class="mb-2">
-                            <span class="term-label">VÉRTICES DI · TAXA DO TESOURO NO MESMO VENCIMENTO</span>
-                        </div>
-                        <div id="di-vertices" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums text-xs"></div>
-                        <p id="di-nota" class="text-[11px] text-slate-500 mt-2">Taxa: Tesouro Prefixado (sem cupom) com o mesmo vencimento. É a referência pública mais próxima do DI; a taxa DI da B3 é licenciada e costuma ficar a poucos centésimos.</p>
-                    </div>
-                </div>
-            </div>
+                </details>
+                <details class="ag-abre"><summary>Contratos DI1 de janeiro: código, vencimento e taxa</summary>
+                    <div id="di-vertices" class="ag-di"></div>
+                    <p id="di-nota" class="ag-sub"></p>
+                </details>
+            </section>
 
-            <!-- Curva pública do Tesouro Direto: hoje × comparação (data/curva.json) -->
-            <div id="ct-wrap" class="hidden term-panel mt-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-slate-200 dark:border-lect-borderDark">
-                    <div><span class="term-label text-lect-teal font-bold">CURVA DE JUROS · TESOURO DIRETO</span><h3 class="font-display text-lg font-bold leading-tight" id="ct-title">A curva abriu ou fechou?</h3></div>
-                    <div class="flex flex-wrap gap-2 font-mono text-[11px]">
-                        <div class="flex border border-slate-200 dark:border-lect-borderDark" role="group" aria-label="Tipo de curva">
-                            <button type="button" data-ct-k="pre" class="px-2.5 py-1">Prefixada</button><button type="button" data-ct-k="ipca" class="px-2.5 py-1">IPCA+ (real)</button></div>
-                        <div class="flex border border-slate-200 dark:border-lect-borderDark" role="group" aria-label="Comparar com">
-                            <button type="button" data-ct-c="1" class="px-2.5 py-1">vs ontem</button><button type="button" data-ct-c="5" class="px-2.5 py-1">1 sem.</button><button type="button" data-ct-c="21" class="px-2.5 py-1">1 mês</button></div>
-                    </div>
+            <!-- COPOM & FOCUS -->
+            <section id="juros" data-aba="juros" class="scroll-mt-28 ag-dupla">
+                <div class="term-panel ag-pad">
+                    <h2 id="copom-tit" class="ag-h2">Selic: o que já foi decidido e o que o Focus espera</h2>
+                    <div id="copom-chart"></div>
+                    <p class="ag-leg"><span><i class="ag-l1"></i>Selic decidida</span><span id="copom-leg-focus" hidden><i class="ag-l2"></i>mediana do Focus por reunião</span></p>
+                    <p class="ag-txt"><span id="copom-resumo"></span> Corte costuma baixar a ponta curta do DI e diminuir o diferencial de juros que sustenta o real. Por isso a decisão mexe com WIN, WDO e DI ao mesmo tempo.</p>
+                    <p class="ag-fonte2">Fonte: Banco Central (comunicados do Copom e Boletim Focus).</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5">
-                    <div class="lg:col-span-8"><div id="ct-chart" class="w-full"></div></div>
-                    <div class="lg:col-span-4 space-y-3">
-                        <section id="ct-top" aria-labelledby="ct-top-t" class="border border-slate-200 dark:border-lect-borderDark">
-                            <div class="px-3 py-2 border-b border-slate-200 dark:border-lect-borderDark flex items-baseline justify-between gap-2"><h4 id="ct-top-t" class="term-label font-bold !mb-0">Vencimentos que mais se mexeram</h4><span id="ct-top-p" class="font-mono text-[10px] text-slate-500"></span></div>
-                            <ol id="ct-top-l" class="divide-y divide-slate-100 dark:divide-lect-borderDark font-mono text-sm tabular-nums"></ol>
-                        </section>
-                        <div id="ct-kpis" class="grid grid-cols-2 gap-2 font-mono"></div>
-                        <div><span class="term-label block mb-1.5">Variação por vencimento</span><div id="ct-bars" class="space-y-1.5 font-mono text-[11px]"></div></div>
-                        <p id="ct-read" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-                    </div>
+                <div class="term-panel ag-pad">
+                    <div class="ag-tit"><h2 class="ag-h2">Boletim Focus: o que os economistas projetam</h2></div>
+                    <table class="ag-focus">
+                        <thead><tr><th>Fim do ano</th><th data-focus-y="0"></th><th data-focus-y="1"></th><th data-focus-y="2"></th></tr></thead>
+                        <tbody id="focus-body"></tbody>
+                    </table>
+                    <p class="ag-fonte2"><span id="focus-date"></span>As setas comparam com a pesquisa anterior. O boletim sai às segundas-feiras. Fonte: Banco Central.</p>
                 </div>
-                <!-- Linha do tempo: taxa do vencimento mais longo nos últimos 30 dias, com os eventos que mexeram nos juros -->
-                <div id="ct-tl-wrap" class="border-t border-slate-200 dark:border-lect-borderDark px-5 py-4">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2"><span class="term-label font-bold !mb-0">Por que os juros andaram · <span id="ct-tl-t"></span></span><span class="font-mono text-[10px] text-slate-500">taxas da manhã do Tesouro · faixa sombreada = período comparado</span></div>
-                    <div id="ct-tl" class="mt-2"></div>
-                    <ol id="ct-tl-ev" class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-300"></ol>
-                    <a href="juros/" class="inline-block mt-3 font-mono text-[11px] font-bold text-lect-teal hover:underline">Todos os dias que mexeram nos juros →</a>
-                </div>
-                <div id="be-wrap" class="hidden border-t border-slate-200 dark:border-lect-borderDark p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                        <div><span class="term-label text-lect-orange font-bold">INFLAÇÃO IMPLÍCITA (BREAKEVEN)</span><h4 class="font-display font-bold leading-tight" id="be-title">Quanta inflação o mercado está precificando?</h4></div>
-                        <span class="font-mono text-[10px] text-slate-500">prefixado ÷ IPCA+ no mesmo prazo · média anual até o vencimento</span>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <div class="lg:col-span-8 space-y-2.5" id="be-bars"></div>
-                        <div class="lg:col-span-4 space-y-2">
-                            <div id="be-focus" class="p-3 bg-slate-50 dark:bg-lect-bgDark font-mono text-[11px]"></div>
-                            <p id="be-read" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </section>
+
+            <!-- E SE…?: como cada notícia costuma chegar ao preço -->
+            <section id="educacao" data-aba="ese" class="scroll-mt-28 space-y-4">
+                <div class="ag-tit"><h2 class="ag-h2">Como uma notícia costuma chegar ao WIN e ao WDO</h2><span class="ag-sub">Reação típica, não é garantia.</span></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div id="tx-events" class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
+                    <div class="lg:col-span-8 term-panel overflow-hidden">
+                        <div id="tx-head" class="p-5 border-b border-slate-200 dark:border-lect-borderDark"></div>
+                        <div id="tx-flow" class="p-5 bg-slate-50 dark:bg-lect-bgDark"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-lect-borderDark border-t border-slate-200 dark:border-lect-borderDark">
+                            <div class="p-5"><h3 class="ag-h3">O que observar no pregão</h3><ul id="tx-watch" class="mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-300"></ul></div>
+                            <div class="p-5"><h3 class="ag-h3">Quando a regra falha</h3><p id="tx-fail" class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
                         </div>
                     </div>
                 </div>
-                <p class="px-5 py-2.5 border-t border-slate-200 dark:border-lect-borderDark text-[10px] font-mono text-slate-500" id="ct-src"></p>
-            </div>
+                <details class="ag-abre"><summary>Todos os cenários numa tabela</summary>
+                    <p class="ag-sub"><b class="text-emerald-600">▲</b> tende a subir · <b class="text-rose-600">▼</b> tende a cair · ● pode ir para os dois lados · seta dupla: efeito forte. Toque numa linha para ver o caminho.</p>
+                    <div class="overflow-x-auto thin-scroll" tabindex="0" role="region" aria-label="Tabela de cenários"><table class="w-full min-w-[720px] font-mono text-xs"><thead id="tx-thead"></thead><tbody id="tx-tbody"></tbody></table></div>
+                </details>
+                <details id="regimes" class="ag-abre scroll-mt-28"><summary>Dias de apetite e de aversão a risco</summary>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] mt-1" id="regime-btns"></div>
+                    <h3 id="regime-title" class="ag-h3 mt-3"></h3>
+                    <p id="regime-desc" class="ag-txt"></p>
+                    <div id="regime-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 font-mono text-xs"></div>
+                    <p class="ag-sub mt-3">Padrões frequentes, não regras. Em ano eleitoral ou de choque fiscal as relações mudam.</p>
+                </details>
+            </section>
+
+            <div data-lx-news="chamada" data-titulo="Quer essa leitura de cenário todo dia antes do pregão?" class="hidden"></div>
         </div>
-    </section>
-
-    <!-- ================================================================================= -->
-    <!-- REGIMES DE RISCO                                                                  -->
-    <!-- ================================================================================= -->
-    <section id="regimes" class="py-10 border-b border-slate-300 dark:border-lect-borderDark scroll-mt-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="term-panel p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-lect-borderDark">
-                    <div>
-                        <span class="term-label text-lect-teal font-bold">GUIA DE LEITURA · INTERMERCADOS</span>
-                        <h3 class="font-display text-lg font-bold">Como os ativos costumam reagir em cada regime de risco</h3>
-                    </div>
-                    <div class="flex items-center gap-1.5 font-mono text-[11px]" id="regime-btns"></div>
-                </div>
-                <h4 id="regime-title" class="font-display text-xl font-bold leading-snug"></h4>
-                <p id="regime-desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
-                <div class="mt-4">
-                    <div class="risk-scale h-2.5 w-full my-2"><div id="regime-marker" class="risk-marker" style="left:50%"></div></div>
-                    <div class="flex justify-between font-mono text-[10px] text-slate-500 uppercase"><span>Aversão (dólar, ouro, Treasuries)</span><span>Neutro</span><span>Apetite (bolsa, emergentes)</span></div>
-                </div>
-                <div id="regime-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5 font-mono text-xs"></div>
-                <p class="text-[11px] text-slate-500 mt-4">Padrões históricos frequentes, não regras. Correlações mudam — especialmente em ano eleitoral ou com choques fiscais domésticos.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================================================================= -->
-    <!-- 06 · NOTAS EDUCACIONAIS                                                            -->
-    <!-- ================================================================================= -->
-    <section id="educacao" class="py-10 scroll-mt-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-                <div>
-                    <span class="term-label text-lect-teal font-bold">E SE…? · MAPA DE REAÇÕES</span>
-                    <h2 class="font-display text-2xl font-bold">Como uma notícia chega ao seu WIN e WDO</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">Escolha um evento e veja o caminho típico: o gatilho, o primeiro impacto nos juros e no dólar, e onde isso aparece na tela. Embaixo, a tabela-resumo para consultar antes do pregão.</p>
-                </div>
-                <span class="lx-demo shrink-0">REAÇÃO TÍPICA · NÃO É GARANTIA</span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div id="tx-events" class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
-                <div class="lg:col-span-8 term-panel overflow-hidden">
-                    <div id="tx-head" class="p-5 border-b border-slate-200 dark:border-lect-borderDark"></div>
-                    <div id="tx-flow" class="p-5 bg-slate-50 dark:bg-lect-bgDark grid-bg"></div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-lect-borderDark border-t border-slate-200 dark:border-lect-borderDark">
-                        <div class="p-5"><span class="term-label font-bold text-lect-teal flex items-center gap-1.5"><i class="ph-bold ph-eye"></i>O QUE OBSERVAR NO PREGÃO</span><ul id="tx-watch" class="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300"></ul></div>
-                        <div class="p-5"><span class="term-label font-bold text-rose-600 flex items-center gap-1.5"><i class="ph-bold ph-warning"></i>QUANDO A REGRA FALHA</span><p id="tx-fail" class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="term-panel mt-5 overflow-x-auto thin-scroll">
-                <div class="px-5 py-3 border-b border-slate-200 dark:border-lect-borderDark flex flex-wrap items-center justify-between gap-2">
-                    <span class="term-label font-bold">TABELA-RESUMO · CLIQUE NUMA LINHA</span>
-                    <span class="font-mono text-[10px] text-slate-500 flex gap-3"><span><b class="text-emerald-600">▲</b> tende a subir</span><span><b class="text-rose-600">▼</b> tende a cair</span><span><b class="text-slate-400">●</b> ambíguo</span><span>duplo = efeito forte</span></span>
-                </div>
-                <table class="w-full min-w-[720px] font-mono text-xs"><thead id="tx-thead"></thead><tbody id="tx-tbody"></tbody></table>
-            </div>
-        </div>
-    </section>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4"><div data-lx-news="chamada" data-titulo="Quer essa leitura de cenário todo dia antes do pregão?" class="hidden"></div></div>
+    </main>
 
     <div id="lx-footer"></div>
 
     <script src="assets/lectnex-core.js?v=20261224d"></script><span id="lx-pronto" hidden></span>
     <script>
+    /* ---------- Topo: estado da B3 e agenda, os eventos de hoje primeiro (data/calendario.json) ---------- */
+    (function () {
+        const $ = id => document.getElementById(id), esc = LX.esc, box = $('ag-lista');
+        const IMP = { 3: ['ALTO', 'alto'], 2: ['MÉDIO', 'medio'], 1: ['BAIXO', 'baixo'] };
+        const PAIS = { BR: 'Brasil', US: 'EUA', CN: 'China', EU: 'Europa', JP: 'Japão', UK: 'Reino Unido' };
+        const curto = s => String(s || '').replace(/\s*\((?:IBGE|FGV|BCB|BC|Fed|ADP|ISM|BLS|BEA)\)/g, '').replace(/\s+—\s+/g, ', ');
+        const temHora = e => /^\d{1,2}h/.test(e.hora || ''), feriado = e => /^feriado/.test(e.tipo || '');
+        // dado da agenda → cenário da aba "E se…?"
+        const ESE = [[/^(ipca|ipca-15)$/, 'ipca-up', 'E se vier acima do esperado?'], [/^(copom|ata-copom)$/, 'copom-hawk', 'E se o tom vier mais duro?'],
+            [/^(fomc|ata-fomc)$/, 'fed-hawk', 'E se o Fed vier mais duro?'], [/^(payroll|pce-eua|cpi-eua|cpi-nucleo-eua)$/, 'fed-hawk', 'E se vier acima do esperado?'], [/^(ajuste-fiscal|relatorio-bimestral|ldo)$/, 'fiscal', 'E se o risco fiscal aumentar?']];
+        let CAL = null, TODOS = false;
+
+        function estado() {
+            const e = LX.estadoMercado(), volta = `volta ${LX.weekday(e.reabre)} ${LX.brShort(e.reabre)}, ${e.abreFut}`;
+            const T = { aberto: ['B3 aberta', `futuros até ${e.fechaFut}`], pre: [`B3 abre às ${e.abreFut}`, ''], pos: ['B3 encerrada', volta], sem: ['B3 fechada hoje', volta] }[e.fase];
+            $('ag-estado').dataset.fase = e.fase;
+            $('ag-estado').innerHTML = `<i aria-hidden="true"></i><strong>${T[0]}</strong>${T[1] ? `<span>${T[1]}</span>` : ''}`;
+        }
+        function linha(e, agora) {
+            const s = LX.statusEvento(e, agora), [t, c] = IMP[e.importancia] || IMP[1], x = ESE.find(([re]) => re.test(e.tipo || ''));
+            const ativos = ['win', 'wdo', 'di'].filter(k => e.impacto && e.impacto[k] && e.impacto[k] !== 'neutro').map(k => k.toUpperCase()).join(' ');
+            const ref = [e.consenso && `esperado <b>${esc(e.consenso)}</b>`, e.anterior && `anterior ${esc(e.anterior)}`].filter(Boolean).join(' · ');
+            const saiu = s.estado === 'divulgado' ? `<span class="ag-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="ag-saiu ag-espera">aguardando o número</span>' : '';
+            const corpo = `<span class="ag-h">${temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia'}</span><span class="ag-ev-n"><strong>${esc(curto(e.evento))}</strong><span class="ag-sub">${esc(PAIS[e.pais] || e.pais || '')}${ativos ? ` · <span class="ag-at">${ativos}</span>` : ''}</span>${ref ? `<span class="ag-sub">${ref}</span>` : ''}${saiu}</span><span class="ag-imp ${c}">${t}</span>`;
+            return e.nota || x ? `<li><details data-ev="${esc(e.data + '|' + e.evento)}"><summary>${corpo}</summary><div class="ag-nota">${e.nota ? `<p>${esc(e.nota)}</p>` : ''}${x ? `<button type="button" class="ag-lk" data-ese="${x[1]}">${x[2]} ›</button>` : ''}</div></details></li>` : `<li><div class="ag-ln">${corpo}</div></li>`;
+        }
+        function agenda() {
+            estado();
+            const agora = Date.now(), hojeD = LX.todayBRT(), hoje = LX.iso(hojeD), amanha = LX.iso(LX.addDays(hojeD, 1)), dias = {};
+            ((CAL && CAL.eventos) || []).filter(e => e && e.data >= hoje).forEach(e => { (dias[e.data] = dias[e.data] || []).push(e); });
+            dias[hoje] = dias[hoje] || [];
+            const MAX = 5; let vistos = 0, fora = 0;
+            const html = Object.keys(dias).sort().map(d => {
+                const D = LX.parseISO(d), evs = dias[d].filter(e => !feriado(e)).sort((a, b) => LX.eventoQuando(a) - LX.eventoQuando(b)), fds = D.getDay() % 6 === 0;
+                const fer = !fds && !LX.isBusinessDay(D) ? 'B3 fechada · ' + (LX.b3Holidays(D.getFullYear()).get(d) || 'feriado').replace(/\s*\(.*\)/, '') : '';
+                // hoje aparece inteiro; os dias seguintes entram até completar a lista, o resto fica no botão
+                const cabe = d === hoje || TODOS ? evs.length : Math.max(0, MAX - vistos), lista = evs.slice(0, cabe); vistos += lista.length; fora += evs.length - lista.length;
+                if (d !== hoje && !lista.length && (evs.length || fora || !fer)) return '';
+                const nome = `${d === hoje ? 'Hoje, ' : d === amanha ? 'Amanhã, ' : ''}${LX.weekday(D)} ${LX.brShort(D)}`;
+                const semP = fer || (d === hoje && fds ? 'fim de semana, sem pregão' : '');
+                const vazio = evs.length ? '' : `<p class="ag-vazio">${[esc(semP), d !== hoje ? '' : CAL ? 'nenhum dado marcado' : 'carregando a agenda…'].filter(Boolean).join(' · ')}</p>`;
+                return `<div class="ag-dia${d === hoje ? ' ag-hoje' : ''}${evs.length ? '' : ' ag-so'}"><h3>${nome}${evs.length && semP ? `<span>${esc(semP)}</span>` : ''}</h3>${vazio}${lista.length ? `<ul>${lista.map(e => linha(e, agora)).join('')}</ul>` : ''}</div>`;
+            }).join('');
+            if (box.dataset.h === html) return;   // nada mudou: não fecha o item que a pessoa abriu
+            const abertos = [...box.querySelectorAll('details[open]')].map(x => x.dataset.ev);
+            box.dataset.h = html; box.innerHTML = html;
+            box.querySelectorAll('details').forEach(x => { if (abertos.includes(x.dataset.ev)) x.open = true; });
+            $('ag-mais').hidden = !fora; $('ag-mais').textContent = `Mostrar mais ${fora} ›`;
+        }
+        $('ag-mais').addEventListener('click', () => { TODOS = true; agenda(); });
+        box.addEventListener('click', ev => { const b = ev.target.closest('[data-ese]'); if (b) window.txAbrir(b.dataset.ese); });
+        document.addEventListener('click', ev => document.querySelectorAll('.ag-q[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
+        document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ag-q[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+        agenda();
+        const ler = novo => LX.dados('calendario', novo).then(c => { if (c) CAL = c; else if (!CAL) CAL = { eventos: [] }; agenda(); });
+        window.agPronta = ler(); setInterval(agenda, 30000); setInterval(() => ler(true), 5 * 6e4);
+    })();
+
     (function () {
         const today = LX.todayBRT();
+        const dadosFocus = fetch('data/focus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        const dadosTesouro = fetch('data/tesouro.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
         const nextCopom = LX.proximoCopom ? LX.proximoCopom(today) : LX.copom2026.map(([d]) => LX.parseISO(d)).find(d => d >= today);
-        document.getElementById('mc-next').textContent = nextCopom ? `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)} · ${LX.businessDaysBetween(today, nextCopom, true)} DU` : 'a confirmar no BCB';
 
         /* ---------- Faixa do Copom (topo) ---------- */
         (function faixaCopom() {
@@ -307,70 +269,63 @@
             const selic = ult.v, cdi = selic - 0.10;
             let desde = ult; for (let i = dec.length - 1; i > 0 && Math.abs(dec[i - 1].v - ult.v) < 1e-9; i--) desde = dec[i - 1];
             $f('fc-selic').textContent = LX.num(selic, 2) + '%';
-            $f('fc-selic-sub').textContent = /manuten/i.test(ult.mov) ? `mantida em ${LX.brShort(ult.d)} · neste nível desde ${LX.brShort(desde.d)}` : `decisão de ${LX.brShort(ult.d)}`;
+            $f('fc-selic-sub').textContent = /manuten/i.test(ult.mov) ? `desde ${LX.brShort(desde.d)}, mantida em ${LX.brShort(ult.d)}` : `decisão de ${LX.brShort(ult.d)}`;
             if (nextCopom) {
                 $f('fc-prox').textContent = `${LX.weekday(nextCopom)} ${LX.brShort(nextCopom)}`;
-                const du = LX.businessDaysBetween(today, nextCopom, true);
-                $f('fc-prox-sub').textContent = `${du} ${du === 1 ? 'pregão' : 'pregões'} · decisão às 18h30`;
+                const n = LX.pregoesAte(nextCopom);
+                $f('fc-prox-sub').textContent = LX.iso(nextCopom) === LX.iso(today) ? 'hoje, a partir das 18h30' : `daqui a ${n} ${n === 1 ? 'pregão' : 'pregões'}, às 18h30`;
             } else { $f('fc-prox').textContent = 'a confirmar'; $f('fc-prox-sub').textContent = 'calendário do BCB'; }
             const pp = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${LX.num(Math.abs(v), 2)} p.p.`;
-            fetch('data/focus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(fj => {
+            dadosFocus.then(fj => {
                 const rs = Object.values((fj && fj.reunioes) || {}).filter(r => r && r.decisao && r.mediana != null).sort((a, b) => a.decisao < b.decisao ? -1 : 1);
                 const alvo = nextCopom && rs.find(r => r.decisao === LX.iso(nextCopom));
                 if (!alvo) return;
-                const dv = alvo.mediana - selic, col = alvo.coleta ? alvo.coleta.split('-').reverse().slice(0, 2).join('/') : '';
-                $f('fc-focus').textContent = LX.num(alvo.mediana, 2) + '%';
+                const dv = alvo.mediana - selic;
+                $f('fc-focus').textContent = Math.abs(dv) < 0.005 ? 'manter' : dv < 0 ? 'corte de ' + LX.num(-dv, 2) : 'alta de ' + LX.num(dv, 2);
                 const fimAno = rs.filter(r => r.decisao.slice(0, 4) === alvo.decisao.slice(0, 4)).pop();
-                $f('fc-focus-sub').textContent = `${Math.abs(dv) < 0.005 ? 'manutenção' : dv < 0 ? 'corte de ' + LX.num(-dv, 2) : 'alta de ' + LX.num(dv, 2)}${fimAno && fimAno !== alvo ? ` · fim de ${fimAno.decisao.slice(0, 4)}: ${LX.num(fimAno.mediana, 2)}%` : ''}${col ? ` · Focus ${col}` : ''}`;
+                $f('fc-focus-sub').textContent = `${LX.num(alvo.mediana, 2)}% em ${LX.brShort(nextCopom)}${fimAno && fimAno !== alvo ? `, ${LX.num(fimAno.mediana, 2)}% no fim de ${fimAno.decisao.slice(0, 4)}` : ''}`;
             });
-            fetch('data/tesouro.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(tj => {
+            dadosTesouro.then(tj => {
                 const lim = LX.iso(LX.addDays(today, 180));
                 const t = ((tj && tj.titulos) || []).filter(x => x.tipo === 'Tesouro Prefixado' && x.vencimento >= lim && x.taxa_compra != null).sort((a, b) => a.vencimento < b.vencimento ? -1 : 1)[0];
                 if (!t) return;
                 const d = t.taxa_compra - cdi, venc = t.vencimento.slice(5, 7) + '/' + t.vencimento.slice(2, 4);
                 $f('fc-curva').textContent = d <= -0.25 ? 'cortes' : d < -0.05 ? 'poucos cortes' : d < 0.25 ? 'juro estável' : 'alta';
-                $f('fc-curva-sub').textContent = `Prefixado ${venc}: ${LX.num(t.taxa_compra, 2)}% · ${pp(d)} vs CDI`;
+                $f('fc-curva-sub').textContent = `Prefixado ${venc} a ${LX.num(t.taxa_compra, 2)}%, ${pp(d)} do CDI`;
             });
         })();
 
-        /* ---------- Gráfico Copom (SVG gerado) ---------- */
+        /* ---------- Selic: decisões e o que o Focus espera em cada reunião (SVG gerado) ---------- */
+        let REUNIOES = [];
         function renderCopom() {
-            const done = LX.copom2026.filter(([, r]) => r).map(([d, r]) => ({ d: LX.parseISO(d), v: parseFloat(r.replace(',', '.')) }));
-            const pending = LX.copom2026.filter(([, r]) => !r).map(([d]) => LX.parseISO(d));
-            if (!pending.length && nextCopom) pending.push(nextCopom); // mostra a próxima reunião (já em 2027) como tracejado
-            const W = 640, H = 210, L = 44, R = 14, T = 18, B = 34, min = 13, max = 15.5;
-            const n = done.length + pending.length;
-            const x = i => L + (i + 0.5) * (W - L - R) / n;
-            const y = v => T + (max - v) / (max - min) * (H - T - B);
-            const dark = LX.isDark();
-            let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto font-mono" role="img" aria-label="Selic definida em cada reunião do Copom de 2026">`;
-            [13.5, 14, 14.5, 15].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#94A3B8" stroke-opacity=".25" stroke-dasharray="3 3"/><text x="4" y="${y(v) + 3}" font-size="9" fill="#64748B">${LX.num(v, 2)}%</text>`);
-            done.forEach((p, i) => {
-                const bw = (W - L - R) / n * 0.56;
-                s += `<rect x="${x(i) - bw / 2}" y="${y(p.v)}" width="${bw}" height="${H - B - y(p.v)}" fill="${i === done.length - 1 ? '#009988' : (dark ? '#1E3A5F' : '#0C1A2A')}" opacity="${i === done.length - 1 ? 1 : .85}"/>`;
-                s += `<text x="${x(i)}" y="${y(p.v) - 5}" font-size="10" font-weight="700" text-anchor="middle" fill="${i === done.length - 1 ? '#009988' : '#64748B'}">${LX.num(p.v, 2)}</text>`;
-                s += `<text x="${x(i)}" y="${H - 18}" font-size="9" text-anchor="middle" fill="#64748B">${LX.monthName[p.d.getMonth()]}</text>`;
+            const feitas = LX.copom2026.filter(([, r]) => r).map(([d, r]) => ({ d: LX.parseISO(d), v: parseFloat(r.replace(',', '.')) })), ult = feitas[feitas.length - 1], box = document.getElementById('copom-chart');
+            if (!ult) return;
+            const esp = REUNIOES.filter(r => r.decisao > LX.iso(ult.d)).slice(0, 8).map(r => ({ d: LX.parseISO(r.decisao), v: r.mediana, f: true })), pts = feitas.concat(esp);
+            const estreito = (box.clientWidth || 640) < 480, W = estreito ? 350 : 620, H = estreito ? 220 : 240, L = 8, R = 8, T = 26, B = 40;
+            const vs = pts.map(p => p.v), y1 = Math.max(...vs) + 0.25, y0 = Math.min(...vs) - 0.5, pw = (W - L - R) / pts.length;
+            const X = i => L + (i + 0.5) * pw, Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+            // em degraus: a taxa vale até a reunião seguinte
+            const degraus = (a, b) => { let s = `M${X(a).toFixed(1)} ${Y(pts[a].v).toFixed(1)}`; for (let i = a + 1; i <= b; i++) s += `H${X(i).toFixed(1)}V${Y(pts[i].v).toFixed(1)}`; return s; };
+            const n = feitas.length; let s = `<svg viewBox="0 0 ${W} ${H}" class="ag-svg" role="img" aria-label="Selic de ${LX.num(feitas[0].v, 2)}% em ${LX.brShort(feitas[0].d)} a ${LX.num(ult.v, 2)}% em ${LX.brShort(ult.d)}${esp.length ? `; o Focus espera ${LX.num(esp[esp.length - 1].v, 2)}% em ${LX.br(esp[esp.length - 1].d)}` : ''}">`;
+            if (esp.length) s += `<path d="${degraus(n - 1, pts.length - 1)}" class="ag-s2"/>`;
+            s += `<path d="${degraus(0, n - 1)}" class="ag-s1"/>`;
+            pts.forEach((p, i) => {
+                const muda = i === 0 || Math.abs(p.v - pts[i - 1].v) > 1e-9, fim = i === n - 1 || i === pts.length - 1, ano = i === 0 || p.d.getFullYear() !== pts[i - 1].d.getFullYear();
+                s += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i === n - 1 ? 5 : 3.5}" class="${p.f ? 'ag-p2' : 'ag-p1'}"/>`;
+                if (muda || fim) { const cai = i && p.v < pts[i - 1].v - 1e-9, junto = cai && estreito && i < pts.length - 1; s += `<text x="${X(i) + (junto ? 5 : 0)}" y="${Y(p.v) + (cai ? 19 : -10)}" text-anchor="${junto ? 'end' : 'middle'}" class="ag-tv${p.f ? ' ag-tf' : ''}">${LX.num(p.v, 2)}</text>`; }
+                if (!estreito || i % 2 === 0) s += `<text x="${X(i)}" y="${H - 22}" text-anchor="middle" class="ag-tx">${LX.monthName[p.d.getMonth()].toLowerCase()}</text>`;
+                if (ano) s += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ag-tx ag-ta">${p.d.getFullYear()}</text>`;
             });
-            pending.forEach((d, j) => {
-                const i = done.length + j, bw = (W - L - R) / n * 0.56;
-                s += `<rect x="${x(i) - bw / 2}" y="${T + 10}" width="${bw}" height="${H - B - T - 10}" fill="none" stroke="#F39200" stroke-dasharray="4 3"/>`;
-                s += `<text x="${x(i)}" y="${(H - B + T) / 2 + 4}" font-size="11" text-anchor="middle" fill="#F39200" font-weight="700">?</text>`;
-                s += `<text x="${x(i)}" y="${H - 18}" font-size="9" text-anchor="middle" fill="#F39200">${LX.brShort(d)}</text>`;
-            });
-            s += `<text x="${W - R}" y="${H - 4}" font-size="9" text-anchor="end" fill="#64748B">Meta Selic (% a.a.) definida em cada reunião · tracejado = próximas</text></svg>`;
-            document.getElementById('copom-chart').innerHTML = s;
-            try {
-                const ult = done[done.length - 1], pausa = [];
-                for (let i = done.length - 1; i > 0 && Math.abs(done[i].v - done[i - 1].v) < 1e-9; i--) pausa.unshift(done[i]);
-                const mes = d => d.toLocaleDateString('pt-BR', { month: 'long' });
-                if (ult && pausa.length) {
-                    document.getElementById('copom-tit').textContent = `Selic em ${ult.d.getFullYear()}: cortes e pausa em ${LX.num(ult.v, 2)}%`;
-                    document.getElementById('copom-resumo').textContent = `O Copom levou a Selic de ${LX.num(done[0].v, 2)}% para ${LX.num(ult.v, 2)}% e manteve a taxa ${pausa.length > 1 ? `nas últimas ${pausa.length} reuniões` : 'na última reunião'} (${pausa.map(x => mes(x.d)).join(', ').replace(/, ([^,]*)$/, ' e $1')}).${nextCopom ? ` Próxima decisão: ${LX.br(nextCopom)}.` : ''}`;
-                }
-            } catch (_) { }
+            box.innerHTML = s + '</svg>';
+            document.getElementById('copom-leg-focus').hidden = !esp.length;
+            const pausa = []; for (let i = n - 1; i > 0 && Math.abs(feitas[i].v - feitas[i - 1].v) < 1e-9; i--) pausa.unshift(feitas[i]);
+            const mes = d => d.toLocaleDateString('pt-BR', { month: 'long' });
+            document.getElementById('copom-resumo').textContent = (pausa.length ? `O Copom levou a Selic de ${LX.num(feitas[0].v, 2)}% para ${LX.num(ult.v, 2)}% e manteve a taxa ${pausa.length > 1 ? `nas últimas ${pausa.length} reuniões` : 'na última reunião'} (${pausa.map(x => mes(x.d)).join(', ').replace(/, ([^,]*)$/, ' e $1')}).`
+                : `A última decisão, em ${LX.brShort(ult.d)}, levou a Selic a ${LX.num(ult.v, 2)}%.`) + (esp.length ? ` O Focus espera ${LX.num(esp[esp.length - 1].v, 2)}% no fim de ${esp[esp.length - 1].d.getFullYear()}.` : '');
         }
         renderCopom();
-        document.addEventListener('lx:theme', renderCopom);
+        let rzC; window.addEventListener('resize', () => { clearTimeout(rzC); rzC = setTimeout(renderCopom, 150); });
+        dadosFocus.then(fj => { REUNIOES = Object.values((fj && fj.reunioes) || {}).filter(r => r && r.decisao && r.mediana != null).sort((a, b) => a.decisao < b.decisao ? -1 : 1); if (REUNIOES.length) renderCopom(); });
 
         /* ---------- Vértices DI ---------- */
         // 21/12/2026: a taxa DI da B3 é licenciada; cada vértice mostra a taxa pública do Tesouro Prefixado (sem cupom)
@@ -387,33 +342,28 @@
             document.getElementById('di-vertices').innerHTML = LX.diJanuaryVertices(8).map(v => {
                 const t = taxa(v.expiry.getFullYear());
                 return `
-            <div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
-                <div class="flex items-baseline justify-between gap-1"><strong class="text-lect-navy dark:text-white">${v.code}</strong><span class="text-[10px] text-lect-teal font-bold">${v.du.toLocaleString('pt-BR')} DU</span></div>
-                <span class="text-[10px] text-slate-500 block">Vence ${LX.br(v.expiry)}</span>
-                <span class="block mt-1 text-sm font-bold text-lect-navy dark:text-white">${t ? (t.aprox ? '≈ ' : '') + LX.num(t.v, 2) + '%' : '—'}</span>
-                <span class="text-[10px] text-slate-500 block">${t ? (t.aprox ? 'interpolado · Tesouro' : 'Tesouro Prefixado') : 'sem título do Tesouro'}</span>
-            </div>`;
+            <div><strong>${v.code}</strong><b>${t ? (t.aprox ? '≈ ' : '') + LX.num(t.v, 2) + '%' : '—'}</b><span>vence ${LX.br(v.expiry)}</span><span>${v.du.toLocaleString('pt-BR')} dias úteis</span></div>`;
             }).join('');
             const nota = document.getElementById('di-nota');
-            if (nota && tj && tj.data_base) nota.textContent = `Taxa: Tesouro Prefixado (sem cupom) com o mesmo vencimento, taxa de compra da manhã de ${LX.brShort(LX.parseISO(tj.data_base))}. É a referência pública mais próxima do DI; a taxa DI da B3 é licenciada e costuma ficar a poucos centésimos.`;
+            if (nota && tj && tj.data_base) nota.textContent = `Taxa do Tesouro Prefixado de mesmo vencimento, na manhã de ${LX.brShort(LX.parseISO(tj.data_base))}. A taxa DI da B3 é licenciada e costuma ficar a poucos centésimos dela. “≈” quer dizer estimada entre os títulos vizinhos; “—”, sem título do Tesouro nesse prazo.`;
         }
         renderVertices(null);
-        LX.getJSON('data/tesouro.json').then(renderVertices).catch(() => { });
+        dadosTesouro.then(renderVertices);
 
         /* ---------- Focus ---------- */
         const y0 = today.getFullYear(), years = [y0, y0 + 1, y0 + 2];
         document.querySelectorAll('[data-focus-y]').forEach(th => th.textContent = years[+th.dataset.focusY]);
-        const FOCUS = [['IPCA', 'IPCA (%)', 2], ['Selic', 'Selic fim de ano (%)', 2], ['PIB Total', 'PIB (% cresc.)', 2], ['Câmbio', 'Câmbio (R$/US$)', 2], ['IGP-M', 'IGP-M (%)', 2]];
+        const FOCUS = [['IPCA', 'IPCA (%)', 2], ['Selic', 'Selic (%)', 2], ['PIB Total', 'PIB (%)', 2], ['Câmbio', 'Dólar (R$)', 2], ['IGP-M', 'IGP-M (%)', 2]];
         function renderFocus(res) {
             document.getElementById('focus-body').innerHTML = FOCUS.map(([k, label, d]) => {
                 const r = res && res[k];
                 const cells = years.map(y => {
                     const v = r && r.byYear[y], p = r && r.prevByYear[y];
-                    if (v == null) return '<td class="py-3 px-3 text-slate-400">—</td>';
-                    const arrow = p == null || Math.abs(v - p) < 1e-9 ? '<span class="text-slate-400">=</span>' : v > p ? '<span class="text-rose-500">▲</span>' : '<span class="text-emerald-500">▼</span>';
-                    return `<td class="py-3 px-3">${LX.num(v, d)} ${arrow}</td>`;
+                    if (v == null) return '<td>—</td>';
+                    const arrow = p == null || Math.abs(v - p) < 1e-9 ? '<span class="ag-ig" title="igual à pesquisa anterior">=</span>' : v > p ? '<span class="ag-up" title="subiu">▲</span>' : '<span class="ag-dn" title="caiu">▼</span>';
+                    return `<td>${LX.num(v, d)} ${arrow}</td>`;
                 }).join('');
-                return `<tr><td class="py-3 px-4 font-bold">${label}</td>${cells}</tr>`;
+                return `<tr><th scope="row">${label}</th>${cells}</tr>`;
             }).join('');
         }
         renderFocus(null);
@@ -423,14 +373,14 @@
         const mostrarFocus = res => {
             renderFocus(res); window.lxFocus = res; document.dispatchEvent(new Event('lx:focus'));
             const d = Object.values(res).map(r => r.date).filter(Boolean).sort().pop();
-            document.getElementById('focus-date').textContent = d ? 'PESQUISA DE ' + d.split('-').reverse().join('/') : '';
+            document.getElementById('focus-date').textContent = d ? 'Pesquisa de ' + d.split('-').reverse().join('/') + '. ' : '';
         };
         const semFocus = () => {
             window.lxFocusFalhou = true; document.dispatchEvent(new Event('lx:focus'));
             document.getElementById('focus-date').textContent = '';
-            document.getElementById('focus-body').innerHTML = `<tr><td colspan="4" class="py-5 px-4 text-sm text-slate-600 dark:text-slate-300">O Boletim Focus não carregou agora. A mediana da Selic esperada para cada reunião está na <a href="copom.html" class="text-lect-teal font-bold hover:underline">página do Copom</a>, e o boletim completo, no <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener" class="text-lect-teal font-bold hover:underline">site do Banco Central</a>.</td></tr>`;
+            document.getElementById('focus-body').innerHTML = `<tr><td colspan="4" class="ag-semfocus">O Boletim Focus não carregou agora. A mediana da Selic esperada para cada reunião está na <a href="copom.html" class="text-lect-teal font-bold hover:underline">página do Copom</a>, e o boletim completo, no <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener" class="text-lect-teal font-bold hover:underline">site do Banco Central</a>.</td></tr>`;
         };
-        fetch('data/focus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(fj => {
+        dadosFocus.then(fj => {
             const res = fj && fj.indicadores;
             if (temFocus(res)) return mostrarFocus(res);
             return LX.loadFocus(FOCUS.map(f => f[0]), years).then(r => temFocus(r) ? mostrarFocus(r) : semFocus()).catch(semFocus);
@@ -438,13 +388,13 @@
 
         /* ---------- Regimes de risco (educacional) ---------- */
         const REG = {
-            base: { label: 'Base', marker: '50%', title: 'Regime neutro: fluxo seletivo, juros domésticos guiam a bolsa.',
+            base: { label: 'Neutro', title: 'Regime neutro: fluxo seletivo, juros domésticos guiam a bolsa.',
                 desc: 'Sem choque global dominante, o mercado brasileiro responde principalmente a Copom, inflação e notícias fiscais. Setores sensíveis a juros (varejo, construção, small caps) reagem mais ao DI do que ao exterior.',
                 grid: [['WIN', 'Lateral / segue DI', 'text-slate-500'], ['WDO', 'Ancorado no carry', 'text-slate-500'], ['DI curto', 'Segue Copom', 'text-slate-500'], ['Ouro', 'Estável', 'text-slate-500']] },
-            off: { label: 'Risk-off', marker: '15%', title: 'Aversão a risco: investidores fogem para dólar, Treasuries e ouro.',
+            off: { label: 'Aversão (risk-off)', title: 'Aversão a risco: investidores fogem para dólar, Treasuries e ouro.',
                 desc: 'Choques globais (recessão, guerra, Fed mais duro) fortalecem o DXY. Emergentes sofrem saída de capital: o real se desvaloriza, o Ibovespa cai e a curva DI abre, principalmente nos vértices longos.',
                 grid: [['WIN', 'Queda ▼', 'text-rose-600'], ['WDO', 'Alta ▲', 'text-emerald-600'], ['DI longo', 'Abre ▲', 'text-rose-600'], ['Ouro', 'Alta ▲', 'text-emerald-600']] },
-            on: { label: 'Risk-on', marker: '85%', title: 'Apetite a risco: capital estrangeiro busca retorno em emergentes.',
+            on: { label: 'Apetite (risk-on)', title: 'Apetite a risco: capital estrangeiro busca retorno em emergentes.',
                 desc: 'Com juros globais em queda e dólar fraco, o diferencial de juros brasileiro atrai fluxo. A bolsa sobe puxada por bancos e commodities, o real se aprecia e a curva DI tende a fechar.',
                 grid: [['WIN', 'Alta ▲', 'text-emerald-600'], ['WDO', 'Queda ▼', 'text-rose-600'], ['DI', 'Fecha ▼', 'text-emerald-600'], ['Commodities', 'Alta ▲', 'text-emerald-600']] }
         };
@@ -452,7 +402,6 @@
             const r = REG[k];
             document.getElementById('regime-btns').innerHTML = Object.entries(REG).map(([key, v]) => `<button data-r="${key}" class="px-2.5 py-1 ${key === k ? 'bg-lect-navy text-white font-semibold' : 'bg-slate-100 dark:bg-lect-bgDark text-slate-600 dark:text-slate-300'}">${v.label}</button>`).join('');
             document.querySelectorAll('#regime-btns button').forEach(b => b.onclick = () => setRegime(b.dataset.r));
-            document.getElementById('regime-marker').style.left = r.marker;
             document.getElementById('regime-title').textContent = r.title;
             document.getElementById('regime-desc').textContent = r.desc;
             document.getElementById('regime-grid').innerHTML = r.grid.map(([a, v, c]) => `<div class="p-3 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark"><span class="term-label block">${a}</span><strong class="${c}">${v}</strong></div>`).join('');
@@ -460,16 +409,17 @@
         setRegime('base');
 
         /* ---------- E se…? Mapa de reações ---------- */
+        const DI_CURTO = LX.diJanuaryVertices(4).filter(v => v.du > 30).slice(0, 2).map(v => v.code);   // o vértice que está vencendo não serve de termômetro
         const TX_ASSETS = [['WIN', 'Mini índice'], ['WDO', 'Mini dólar'], ['DIc', 'DI curto'], ['DIl', 'DI longo'], ['VAR', 'Varejo'], ['BAN', 'Bancos'], ['CMD', 'VALE · PETR']];
         const txNextOf = list => { const t = LX.iso(LX.todayBRT()); const d = list.find(x => x >= t); return d ? LX.parseISO(d) : null; };
-        const txFirstWeekday = (wd, offset = 0) => { const t = LX.todayBRT(); for (let k = 0; k < 2; k++) { const y = t.getFullYear(), m = t.getMonth() + k; const d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + offset); if (d >= t) return d; } return null; };
+        const txFirstWeekday = (wd, offset = 0) => { const t = LX.todayBRT(); for (let k = 0; k < 2; k++) { const y = t.getFullYear(), m = t.getMonth() + k; const d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + offset); if (d.getMonth() === 0 && d.getDate() === 1) d.setDate(8); if (d >= t) return d; } return null; };
         const txNextCopom = () => txNextOf(LX.copom2026.map(c => c[0]).concat(LX.copom2027 || [])), txNextFomc = () => txNextOf(LX.fomc2026);
-        const txNextIPCA = () => { const t = LX.todayBRT(); let d = new Date(t.getFullYear(), t.getMonth(), 10); if (d < t) d = new Date(t.getFullYear(), t.getMonth() + 1, 10); return d; };
+        const txNextIPCA = () => { const t = LX.todayBRT(); let d = new Date(t.getFullYear(), t.getMonth(), 10); if (d < t) d = new Date(t.getFullYear(), t.getMonth() + 1, 10); return LX.nextBusinessDay(d); };
         const TX = [
             { id: 'copom-dove', icon: 'ph-scissors', tag: 'COPOM', title: 'Copom corta mais que o esperado', short: 'Copom mais brando', when: () => ['Próximo Copom', txNextCopom()],
               steps: [['Gatilho', 'Corte maior que o consenso (ou sinalização de mais cortes)', 'ph-bank'], ['Juros', 'DI curto fecha forte; CDI futuro menor', 'ph-chart-line-down'], ['Câmbio', 'Diferencial de juros encolhe: real perde atratividade (carry)', 'ph-currency-dollar'], ['Bolsa', 'Custo de capital cai: ações domésticas e varejo ganham', 'ph-trend-up']],
               m: { WIN: 1, WDO: 1, DIc: -2, DIl: -1, VAR: 1, BAN: 0, CMD: 0 },
-              watch: ['Reação do DI1F27/F28 nos primeiros minutos após o comunicado', 'Se o WDO sobe junto com o WIN (carry) ou cai (fluxo para bolsa)', 'Tom do comunicado: “dependente de dados” ou porta aberta para mais cortes'],
+              watch: [`Reação do ${DI_CURTO.join(' e do ')} na abertura do pregão seguinte ao comunicado`, 'Se o WDO sobe junto com o WIN (carry) ou cai (fluxo para bolsa)', 'Tom do comunicado: “dependente de dados” ou porta aberta para mais cortes'],
               fail: 'Se o mercado ler o corte como precipitado, com inflação ainda alta, a credibilidade cai: o DI longo pode abrir em vez de fechar, o dólar dispara e a bolsa devolve a alta. Corte “errado” é pior que corte nenhum.' },
             { id: 'copom-hawk', icon: 'ph-hand-palm', tag: 'COPOM', title: 'Copom mais duro que o esperado', short: 'Copom mais duro', when: () => ['Próximo Copom', txNextCopom()],
               steps: [['Gatilho', 'Pausa nos cortes, alta de juros ou comunicado duro', 'ph-bank'], ['Juros', 'DI curto abre; curva pode achatar (longo cai com a credibilidade)', 'ph-chart-line-up'], ['Câmbio', 'Carry mais atraente: entra dólar, real se valoriza', 'ph-currency-dollar'], ['Bolsa', 'Desconto maior nos lucros futuros: WIN e varejo sofrem', 'ph-trend-down']],
@@ -479,7 +429,7 @@
             { id: 'ipca-up', icon: 'ph-thermometer-hot', tag: 'INFLAÇÃO', title: 'IPCA acima do consenso', short: 'IPCA acima', when: () => ['Próximo IPCA (≈ dia 10)', txNextIPCA()],
               steps: [['Gatilho', 'Inflação do mês acima das projeções', 'ph-thermometer-hot'], ['Expectativa', 'Menos chance de cortes / mais chance de alta da Selic', 'ph-gauge'], ['Juros', 'DI curto e intermediário abrem na hora', 'ph-chart-line-up'], ['Bolsa', 'Setores sensíveis a juros caem; WIN pressionado', 'ph-trend-down']],
               m: { WIN: -1, WDO: 0, DIc: 1, DIl: 1, VAR: -1, BAN: 0, CMD: 0 },
-              watch: ['A abertura do núcleo e de serviços — é a parte que o Copom mais olha', 'Tamanho da surpresa: 0,05 p.p. raramente move; 0,15 p.p. ou mais costuma mover', 'DI1F27 reagindo às 9h, antes da abertura da bolsa'],
+              watch: ['A abertura do núcleo e de serviços — é a parte que o Copom mais olha', 'Tamanho da surpresa: 0,05 p.p. raramente move; 0,15 p.p. ou mais costuma mover', `${DI_CURTO[0]} reagindo às 9h, antes da abertura da bolsa`],
               fail: 'Se a surpresa vem de itens voláteis (alimentos, combustíveis) e os núcleos vêm bem comportados, o mercado ignora e o efeito some em minutos.' },
             { id: 'ipca-down', icon: 'ph-thermometer-cold', tag: 'INFLAÇÃO', title: 'IPCA abaixo do consenso', short: 'IPCA abaixo', when: () => ['Próximo IPCA (≈ dia 10)', txNextIPCA()],
               steps: [['Gatilho', 'Inflação do mês abaixo das projeções', 'ph-thermometer-cold'], ['Expectativa', 'Abre espaço para cortes (ou cortes maiores)', 'ph-gauge'], ['Juros', 'Curva DI fecha', 'ph-chart-line-down'], ['Bolsa', 'Varejo, construção e small caps ganham', 'ph-trend-up']],
@@ -513,8 +463,8 @@
             const e = TX[txSel];
             document.getElementById('tx-events').innerHTML = TX.map((x, i) => `<button onclick="txPick(${i})" class="flex items-center gap-3 px-3 py-2.5 text-left border-l-4 transition-colors ${i === txSel ? 'bg-lect-navy text-white border-lect-orange' : 'bg-white dark:bg-lect-cardDark border-transparent hover:border-lect-teal'}"><i class="ph-duotone ${x.icon} text-xl ${i === txSel ? 'text-lect-orange' : 'text-lect-teal'}"></i><span class="min-w-0"><span class="block text-[10px] font-mono font-bold ${i === txSel ? 'text-slate-300' : 'text-slate-400'}">${x.tag}</span><span class="block text-xs font-bold leading-tight">${x.title}</span></span></button>`).join('');
             const w = e.when(), dates = [];
-            for (let k = 0; k < w.length; k += 2) dates.push(`<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-lect-bgDark font-mono text-[10px]"><i class="ph-bold ph-calendar-dots text-lect-teal"></i>${w[k]}${w[k + 1] ? `: <strong>${LX.weekday(w[k + 1])} ${LX.brShort(w[k + 1])}</strong>` : ''}</span>`);
-            document.getElementById('tx-head').innerHTML = `<div class="flex flex-wrap items-start justify-between gap-3"><div><span class="term-label font-bold text-lect-orange">E SE…</span><h3 class="font-display text-xl font-bold">${e.title}?</h3></div><div class="flex flex-wrap gap-1.5">${dates.join('')}</div></div>`;
+            for (let k = 0; k < w.length; k += 2) if (w[k + 1] || w[k] === 'Sem data fixa') dates.push(`<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-lect-bgDark font-mono text-[10px]"><i class="ph-bold ph-calendar-dots text-lect-teal"></i>${w[k]}${w[k + 1] ? `: <strong>${LX.weekday(w[k + 1])} ${LX.brShort(w[k + 1])}</strong>` : ''}</span>`);
+            document.getElementById('tx-head').innerHTML = `<div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="font-display text-xl font-bold">E se… ${e.title.replace(/^(?!Copom|IPCA|Fed|China)./, c => c.toLowerCase())}?</h3></div><div class="flex flex-wrap gap-1.5">${dates.join('')}</div></div>`;
             const step = (s, i) => `<div class="tx-step relative flex-1 min-w-0 p-3 bg-white dark:bg-lect-cardDark border border-slate-200 dark:border-lect-borderDark ${i === 0 ? 'border-l-4 !border-l-lect-orange' : ''}" style="animation:txIn .45s ease ${i * 0.12}s both"><span class="flex items-center gap-1.5 term-label font-bold"><i class="ph-bold ${s[2]} text-sm text-lect-teal"></i>${i + 1}. ${s[0]}</span><p class="text-xs mt-1 leading-snug text-slate-700 dark:text-slate-200">${s[1]}</p></div>`;
             const sep = i => `<div class="flex items-center justify-center text-lect-teal shrink-0" style="animation:txIn .45s ease ${i * 0.12 + 0.06}s both"><i class="ph-bold ph-arrow-right text-lg hidden md:block"></i><i class="ph-bold ph-arrow-down text-lg md:hidden"></i></div>`;
             const chips = TX_ASSETS.map(([k, l]) => { const v = e.m[k]; const bg = v > 0 ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : v < 0 ? 'border-rose-500 bg-rose-50 dark:bg-rose-500/10' : 'border-slate-300 dark:border-lect-borderDark bg-white dark:bg-lect-cardDark'; return `<div class="px-3 py-2 border-2 ${bg} text-center"><span class="block text-[10px] text-slate-500">${l}</span><span class="font-mono text-sm">${txArrow(v)}</span></div>`; }).join('');
@@ -540,6 +490,8 @@
         window.txPick = (i, scroll) => { txSel = i; txRender(); if (scroll) document.getElementById('tx-head').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
         const st = document.createElement('style'); st.textContent = '@keyframes txIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'; document.head.appendChild(st);
         txRender();
+        // chamado pelos itens da agenda ("E se vier acima do esperado?")
+        window.txAbrir = id => { const i = TX.findIndex(x => x.id === id); if (i < 0) return; txSel = i; txRender(); window.agAbrir('ese', document.getElementById('tx-head')); };
     })();
 
     /* ---------- Curva do Tesouro Direto: hoje × ontem/1 semana/1 mês ---------- */
@@ -555,8 +507,7 @@
             const mapA = Object.fromEntries(A.map(p => [p.venc, p]));
             const pares = H.map(p => ({ ...p, ant: mapA[p.venc] ? mapA[p.venc].taxa : null })).filter(p => p.ant != null);
             document.querySelectorAll('[data-ct-k], [data-ct-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctK ? b.dataset.ctK === k : +b.dataset.ctC === back));
-            document.querySelectorAll('[data-ct-k]').forEach(b => b.className = 'px-2.5 py-1 ' + (b.dataset.ctK === k ? 'bg-lect-navy text-white dark:bg-lect-teal font-bold' : 'hover:text-lect-teal'));
-            document.querySelectorAll('[data-ct-c]').forEach(b => { const ok = datas.length > +b.dataset.ctC; b.disabled = !ok; b.className = 'px-2.5 py-1 ' + (+b.dataset.ctC === back ? 'bg-lect-navy text-white dark:bg-lect-teal font-bold' : ok ? 'hover:text-lect-teal' : 'opacity-40 cursor-not-allowed'); });
+            document.querySelectorAll('[data-ct-c]').forEach(b => { b.disabled = datas.length <= +b.dataset.ctC; });
             // gráfico
             const narrow = ($('ct-chart').clientWidth || 640) < 520, W = narrow ? 360 : 640, Hh = narrow ? 260 : 300, L = 40, R = 12, T = 18, B = 34;
             const selic = k === 'pre' && LX.data.selic && LX.data.selic.value ? +LX.data.selic.value : null;
@@ -569,9 +520,9 @@
             for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="stroke-slate-200 dark:stroke-slate-700" stroke-width="1"/><text x="${L - 6}" y="${Y(v) + 3}" text-anchor="end" class="fill-slate-400" font-size="10">${LX.num(v, step < 1 ? 1 : 0)}%</text>`;
             for (let a = 0; a <= x1; a += x1 > 12 ? 5 : 1) grid += `<text x="${X(a)}" y="${Hh - B + 16}" text-anchor="middle" class="fill-slate-400" font-size="10">${a}a</text>`;
             const dots = H.map(p => { const ant = mapA[p.venc]; const d = ant ? p.taxa - ant.taxa : 0;
-                return `<g><circle cx="${X(p.anos)}" cy="${Y(p.taxa)}" r="4" class="fill-[#009988] dark:fill-[#00B4A2]"><title>${p.titulo} · ${LX.num(p.taxa, 2)}% a.a.${ant ? ' · ' + bp(d) + ' vs ' + lbl(dA) : ''}</title></circle><text x="${X(p.anos)}" y="${Y(p.taxa) - 9}" text-anchor="middle" font-size="10" class="fill-slate-700 dark:fill-slate-200 font-bold">${LX.num(p.taxa, 2)}</text></g>`; }).join('');
+                return `<g><circle cx="${X(p.anos)}" cy="${Y(p.taxa)}" r="4" class="fill-[#009988] dark:fill-[#00B4A2]"><title>${p.titulo} · ${LX.num(p.taxa, 2)}% a.a.${ant ? ' · ' + bp(d) + ' vs ' + lbl(dA) : ''}</title></circle><text x="${X(p.anos)}" y="${Y(p.taxa) - 9}" text-anchor="middle" class="ag-tv ag-halo" style="font-size:11px">${LX.num(p.taxa, 2)}</text></g>`; }).join('');
             $('ct-chart').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="w-full h-auto font-mono" role="img" aria-label="Curva ${k === 'pre' ? 'prefixada' : 'IPCA+'} em ${lbl(dH)} comparada a ${lbl(dA)}">${grid}
-                ${selic ? `<line x1="${L}" x2="${W - R}" y1="${Y(selic)}" y2="${Y(selic)}" stroke="#F39200" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W - R}" y="${Y(selic) - 5}" text-anchor="end" fill="#F39200" font-size="10" font-weight="700">Selic ${LX.num(selic, 2)}%</text>` : ''}
+                ${selic ? `<line x1="${L}" x2="${W - R}" y1="${Y(selic)}" y2="${Y(selic)}" stroke="#F39200" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L + 4}" y="${Y(selic) - 6}" class="ag-tv ag-tf ag-halo" style="font-size:11px">Selic ${LX.num(selic, 2)}%</text>` : ''}
                 <path d="${path(A)}" fill="none" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="2" stroke-dasharray="5 4"/>
                 <path d="${path(H)}" fill="none" class="stroke-[#009988] dark:stroke-[#00B4A2]" stroke-width="2.5"/>${dots}
                 <g font-size="10" transform="translate(${L + 8},${T + 4})"><line x1="0" x2="18" y1="0" y2="0" class="stroke-[#009988] dark:stroke-[#00B4A2]" stroke-width="2.5"/><text x="24" y="3" class="fill-slate-600 dark:fill-slate-300">${lbl(dH)}</text><line x1="70" x2="88" y1="0" y2="0" class="stroke-slate-400" stroke-width="2" stroke-dasharray="5 4"/><text x="94" y="3" class="fill-slate-600 dark:fill-slate-300">${lbl(dA)}</text></g></svg>`;
@@ -579,26 +530,16 @@
             const media = pares.reduce((a, p) => a + (p.taxa - p.ant), 0) / (pares.length || 1);
             const inc = H.length > 1 ? H[H.length - 1].taxa - H[0].taxa : 0, incA = pares.length > 1 ? pares[pares.length - 1].ant - pares[0].ant : 0;
             const cls = v => v > 0.005 ? 'text-rose-600 dark:text-rose-400' : v < -0.005 ? 'text-emerald-600 dark:text-emerald-400' : '';
-            $('ct-kpis').innerHTML = `<div class="p-3 bg-slate-50 dark:bg-lect-bgDark"><span class="term-label block">Média</span><strong class="text-xl ${cls(media)}">${bp(media)}</strong><span class="block text-[10px] text-slate-500">${media > 0.005 ? 'abriu' : media < -0.005 ? 'fechou' : 'estável'} vs ${lbl(dA)}</span></div>
-                <div class="p-3 bg-slate-50 dark:bg-lect-bgDark"><span class="term-label block">Inclinação</span><strong class="text-xl">${Math.round(inc * 100)} bps</strong><span class="block text-[10px] text-slate-500">longo − curto · ${bp(inc - incA)}</span></div>`;
             const mx = Math.max(0.05, ...pares.map(p => Math.abs(p.taxa - p.ant)));
             $('ct-bars').innerHTML = pares.map(p => { const d = p.taxa - p.ant, w = Math.abs(d) / mx * 50;
-                return `<div class="flex items-center gap-2"><span class="w-10 shrink-0 text-slate-500">${p.venc.slice(0, 4)}</span><div class="relative flex-1 h-3 bg-slate-100 dark:bg-lect-bgDark"><div class="absolute top-0 bottom-0 left-1/2 w-px bg-slate-300 dark:bg-slate-600"></div><div class="absolute top-0 bottom-0 ${d >= 0 ? 'left-1/2 bg-rose-500' : 'right-1/2 bg-emerald-500'}" style="width:${w}%"></div></div><span class="w-16 text-right ${cls(d)}">${bp(d)}</span></div>`; }).join('');
+                return `<div><span>${p.venc.slice(0, 4)}</span><i class="ag-b"><i class="${d >= 0 ? 'ag-bup' : 'ag-bdn'}" style="width:${w}%"></i></i><b class="${cls(d)}">${bp(d)}</b></div>`; }).join('');
             const curto = pares[0], longo = pares[pares.length - 1];
             const dc = curto ? curto.taxa - curto.ant : 0, dl = longo ? longo.taxa - longo.ant : 0;
             const forma = Math.abs(dl - dc) < 0.05 ? (media > 0.02 ? 'a curva subiu por igual' : media < -0.02 ? 'a curva caiu por igual' : 'a curva ficou praticamente parada') : dl > dc ? (media > 0 ? 'os juros longos subiram mais que os curtos (inclinação aumentou: costuma refletir risco fiscal ou inflação à frente)' : 'os curtos caíram mais que os longos (inclinação aumentou: mercado vê mais cortes de Selic à frente)') : (media > 0 ? 'os juros curtos subiram mais que os longos (curva achatou: mercado precificando Selic mais alta por mais tempo)' : 'os longos caíram mais que os curtos (curva achatou: alívio no prêmio de risco)');
-            $('ct-read').innerHTML = `<strong>Leitura:</strong> desde ${lbl(dA)}, ${forma}. ${k === 'pre' ? (media > 0.02 ? 'Juros subindo tendem a pesar no <strong>WIN</strong> (varejo, construção, small caps) e a apoiar o <strong>WDO</strong>.' : media < -0.02 ? 'Juros caindo costumam aliviar o <strong>WIN</strong>, principalmente setores ligados à economia doméstica.' : '') : 'A curva IPCA+ mostra o juro real: quanto o título paga acima da inflação.'} <span class="lx-demo">LEITURA TÍPICA</span>`;
+            $('ct-read').innerHTML = `Desde ${lbl(dA)}, ${forma}. A inclinação (longo menos curto) está em ${bp(inc)}${Math.abs(inc - incA) >= 0.005 ? `, ${bp(inc - incA)} no período` : ''}. ${k === 'pre' ? (media > 0.02 ? 'Juros subindo tendem a pesar no <strong>WIN</strong> (varejo, construção, small caps) e a apoiar o <strong>WDO</strong>.' : media < -0.02 ? 'Juros caindo costumam aliviar o <strong>WIN</strong>, principalmente setores ligados à economia doméstica.' : '') : 'A curva IPCA+ mostra o juro real: quanto o título paga acima da inflação.'}`;
             $('ct-title').textContent = Math.abs(media) < 0.02 ? 'Curva estável' : media > 0 ? `Curva abriu ${bp(media)} em média` : `Curva fechou ${bp(Math.abs(media)).replace('+', '')} em média`;
-            // os 3 vencimentos que mais se mexeram na comparação escolhida (só os que têm taxa nas duas datas)
-            const MES3 = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-            const nomeV = v => MES3[+v.slice(5, 7) - 1] + '/' + v.slice(2, 4);
-            const PER = { 1: 'vs ontem', 5: 'em 1 semana', 21: 'em 1 mês' };
-            const semComp = datas.length <= back;
-            $('ct-top-p').textContent = semComp ? '' : `${PER[back] || ''} · ${lbl(dA)} → ${lbl(dH)}`;
-            const top3 = semComp ? [] : pares.map(p => ({ venc: p.venc, d: p.taxa - p.ant })).filter(p => isFinite(p.d)).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
-            $('ct-top-l').innerHTML = semComp ? `<li class="px-3 py-3 font-sans text-xs text-slate-500">Comparação ${PER[back] || ''} indisponível: ainda não há histórico suficiente desta curva.</li>`
-                : top3.length ? top3.map((p, i) => `<li class="px-3 py-2 flex items-center gap-3"><span class="text-[10px] text-slate-400 w-3">${i + 1}</span><strong class="font-bold">${nomeV(p.venc)}</strong><span class="text-slate-400">·</span><span class="font-bold ${cls(p.d)}">${bp(p.d)}</span><span class="ml-auto text-[10px] text-slate-500">${p.d > 0.005 ? 'abriu' : p.d < -0.005 ? 'fechou' : 'estável'}</span></li>`).join('')
-                : '<li class="px-3 py-3 font-sans text-xs text-slate-500">Sem vencimentos com taxa nas duas datas para comparar.</li>'
+            const PER = { 1: 'com ontem', 5: 'com 1 semana atrás', 21: 'com 1 mês atrás' }, semComp = datas.length <= back, notas = [];
+            if (semComp) notas.push(`A comparação ${PER[back]} ainda não existe para esta curva.`);
             // salto de um dia dentro do período (ex.: eleição): explica de onde vem um número grande
             if (!semComp) {
                 const EV = { '2026-10-05': 'após o 1º turno da eleição', '2026-10-26': 'após o 2º turno da eleição' };
@@ -609,15 +550,14 @@
                     const m = ds.length ? ds.reduce((x, y) => x + y, 0) / ds.length : 0;
                     if (Math.abs(m) >= 0.75) saltos.push([janela[i], m]);
                 }
-                if (saltos.length) $('ct-top-l').insertAdjacentHTML('beforeend', `<li class="px-3 py-2 font-sans text-[11px] text-slate-600 dark:text-slate-300 bg-amber-50 dark:bg-amber-500/10"><i class="ph-bold ph-lightning text-lect-orange"></i> Inclui ${saltos.map(([d, m]) => `o salto de ${lbl(d)} (${bp(m)} em média num só dia${EV[d] ? ', ' + EV[d] : ''})`).join(' e ')}.</li>`);
+                if (saltos.length) notas.push(`Inclui ${saltos.map(([d, m]) => `o salto de ${lbl(d)} (${bp(m)} em média num só dia${EV[d] ? ', ' + EV[d] : ''})`).join(' e ')}.`);
             }
-            const indisp = [1, 5, 21].filter(n => datas.length <= n).map(n => ({ 1: 'ontem', 5: '1 semana', 21: '1 mês' })[n]);
-            if (indisp.length && !semComp) $('ct-top-l').insertAdjacentHTML('beforeend', `<li class="px-3 py-2 font-sans text-[11px] text-slate-500">Comparação com ${indisp.join(' e ')} indisponível: histórico ainda curto.</li>`);
+            $('ct-notas').innerHTML = notas.map(x => `<li>${x}</li>`).join('');
             document.querySelectorAll('[data-ct-c]').forEach(b => b.title = b.disabled ? 'Comparação indisponível: histórico ainda curto' : '');
             renderTL(datas, dH, dA);
             renderBE(datas, dH, dA);
             const fH = D.historico[dH];
-            $('ct-src').textContent = `Fonte: Tesouro Nacional (taxas de compra do Tesouro Direto${fH.fonte === 'td' ? ', ' + (fH.hora || '') : ', abertura do dia'}) · ${lbl(dH)} vs ${lbl(dA)} · títulos sem cupom (Prefixado e IPCA+). A curva DI da B3 é parecida, mas não idêntica.`;
+            $('ct-src').textContent = `Fonte: Tesouro Nacional, taxas de compra do Tesouro Direto${fH.fonte === 'td' ? (fH.hora ? ' das ' + fH.hora : '') : ' na abertura do dia'}, títulos sem cupom. A curva DI da B3 é parecida, mas não idêntica.`;
             // o Tesouro publica as taxas de um pregão só no dia seguinte: diz qual pregão ainda falta, em vez de parecer parada
             let ult = LX.todayBRT(); do { ult = LX.addDays(ult, -1); } while (!LX.isBusinessDay(ult));
             if (dH < LX.iso(ult)) $('ct-src').textContent += ` As taxas de ${lbl(LX.iso(ult))} entram quando o Tesouro publicar o arquivo do dia (costuma sair no dia seguinte).`;
@@ -683,7 +623,7 @@
         function renderBE(datas, dH, dA) {
             const H = be(dH), A = Object.fromEntries(be(dA).map(x => [x.venc, x.v]));
             if (!H.length) return;
-            $('be-wrap').classList.remove('hidden');
+            $('be-wrap').hidden = false;
             const max = Math.max(7, Math.ceil(Math.max(...H.map(x => x.v)) + 0.5)), P = v => Math.max(0, Math.min(100, v / max * 100));
             $('be-bars').innerHTML = H.map(x => { const d = A[x.venc] != null ? x.v - A[x.venc] : null, hot = x.v > 4.5;
                 return `<div><div class="flex justify-between font-mono text-[11px] mb-1"><span class="text-slate-500">${x.venc.slice(0, 4)} <span class="text-slate-400">(${LX.num(x.anos, 1)} anos)</span></span><span><strong class="${hot ? 'text-rose-600 dark:text-rose-400' : ''}">${LX.num(x.v, 2)}% a.a.</strong>${d != null ? ` <span class="${d > 0.005 ? 'text-rose-500' : d < -0.005 ? 'text-emerald-500' : 'text-slate-400'}">${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(Math.round(d * 100))} bps</span>` : ''}</span></div>
@@ -694,21 +634,47 @@
                         ${A[x.venc] != null ? `<div class="absolute top-0 bottom-0 w-0.5 bg-slate-400" style="left:${P(A[x.venc])}%" title="${lbl(dA)}: ${LX.num(A[x.venc], 2)}%"></div>` : ''}</div></div>`; }).join('') +
                 `<div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500 pt-1"><span><span class="inline-block w-0.5 h-3 bg-slate-800 dark:bg-white align-middle"></span> meta 3%</span><span><span class="inline-block w-3 h-2.5 bg-emerald-500/30 align-middle"></span> tolerância 1,5%–4,5%</span><span><span class="inline-block w-0.5 h-3 bg-slate-400 align-middle"></span> ${lbl(dA)}</span></div>`;
             const fx = window.lxFocus && window.lxFocus.IPCA, yrs = fx ? Object.keys(fx.byYear).filter(y => fx.byYear[y] != null).sort().slice(0, 4) : [];
-            $('be-focus').innerHTML = `<span class="term-label block mb-1">Focus · IPCA por ano</span>${yrs.length ? `<div class="grid grid-cols-4 gap-1 text-center">${yrs.map(y => `<div><span class="block text-slate-500 text-[10px]">${y}</span><strong>${LX.num(fx.byYear[y], 2)}%</strong></div>`).join('')}</div><span class="block mt-1 text-[10px] text-slate-500">projeção dos economistas (BCB)</span>` : `<span class="text-slate-500">${window.lxFocusFalhou ? 'indisponível agora' : 'carregando…'}</span>`}`;
             const longo = H[H.length - 1], media = H.reduce((a, x) => a + x.v, 0) / H.length;
             const dl = A[longo.venc] != null ? longo.v - A[longo.venc] : 0;
             const fmed = yrs.length ? yrs.reduce((a, y) => a + fx.byYear[y], 0) / yrs.length : null;
             $('be-title').textContent = `Mercado precifica ~${LX.num(media, 1)}% de inflação ao ano`;
-            $('be-read').innerHTML = `<strong>Leitura:</strong> ${media > 4.5 ? 'a inflação implícita está <strong>acima do teto da meta</strong>: o mercado não acredita que a inflação volte para 3% nesse prazo.' : media > 3.5 ? 'a inflação implícita está acima da meta de 3%, mas dentro da tolerância: credibilidade parcial.' : 'a inflação implícita está perto da meta: sinal de confiança no Banco Central.'} ${Math.abs(dl) >= 0.05 ? `No vencimento mais longo ela ${dl > 0 ? 'subiu' : 'caiu'} ${Math.abs(Math.round(dl * 100))} bps desde ${lbl(dA)}.` : ''} ${fmed != null ? `O Focus projeta ~${LX.num(fmed, 1)}% ao ano; ${media - fmed > 0.4 ? 'a diferença acima disso é o <strong>prêmio de risco</strong> que o mercado cobra.' : 'o mercado está alinhado aos economistas.'}` : ''} <span class="lx-demo">EDUCACIONAL</span>`;
+            $('be-read').innerHTML = `${media > 4.5 ? 'A inflação implícita está <strong>acima do teto da meta</strong>: o mercado não acredita que a inflação volte para 3% nesse prazo.' : media > 3.5 ? 'A inflação implícita está acima da meta de 3%, mas dentro da tolerância: credibilidade parcial.' : 'A inflação implícita está perto da meta: sinal de confiança no Banco Central.'} ${Math.abs(dl) >= 0.05 ? `No vencimento mais longo ela ${dl > 0 ? 'subiu' : 'caiu'} ${Math.abs(Math.round(dl * 100))} bps desde ${lbl(dA)}.` : ''} ${fmed != null ? `O Focus projeta ~${LX.num(fmed, 1)}% ao ano; ${media - fmed > 0.4 ? 'a diferença acima disso é o <strong>prêmio de risco</strong> que o mercado cobra.' : 'o mercado está alinhado aos economistas.'}` : ''}`;
         }
 
         fetch('data/curva.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
-            if (!j || !j.historico || Object.keys(j.historico).length < 2) return;
-            D = j; $('ct-wrap').classList.remove('hidden');
+            if (!j || !j.historico || Object.keys(j.historico).length < 2) return semCurva();
+            D = j;
             document.querySelectorAll('[data-ct-k]').forEach(b => b.onclick = () => { k = b.dataset.ctK; render(); });
             document.querySelectorAll('[data-ct-c]').forEach(b => b.onclick = () => { if (!b.disabled) { back = +b.dataset.ctC; render(); } });
             render(); document.addEventListener('lx:macro', render); document.addEventListener('lx:focus', render); let ctR; window.addEventListener('resize', () => { clearTimeout(ctR); ctR = setTimeout(render, 200); });
-        }).catch(() => { });
+        }).catch(semCurva);
+        function semCurva() { if (D) return; $('ct-corpo').hidden = true; $('ct-src').innerHTML = 'As taxas do Tesouro Direto não carregaram agora. Tente de novo em alguns minutos ou veja no <a href="https://www.tesourodireto.com.br/" target="_blank" rel="noopener">site do Tesouro</a>.'; }
+    })();
+
+    /* ---------- Abas: uma por vez. Links antigos (#juros, #ct-wrap, #regimes, #educacao…) abrem a aba certa. Mesmo comportamento de WIN & WDO. ---------- */
+    (function () {
+        const nav = document.getElementById('ag-abas'), secs = [...document.querySelectorAll('section[data-aba]')], bts = [...nav.querySelectorAll('[data-aba]')];
+        const ajustaTopo = () => { const h = document.querySelector('header'); nav.style.top = (h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'; };
+        function abrir(aba, alvo, rolar) {
+            secs.forEach(s => { s.hidden = s.dataset.aba !== aba; });
+            bts.forEach(b => { const on = b.dataset.aba === aba; b.setAttribute('aria-selected', on); b.classList.toggle('border-lect-teal', on); b.classList.toggle('text-lect-teal', on); b.classList.toggle('text-slate-500', !on); });
+            try { localStorage.setItem('lx-ag-aba', aba); } catch (_) { }
+            window.dispatchEvent(new Event('resize'));   // gráficos que mediram a largura escondidos se redesenham
+            if (alvo && alvo.tagName === 'DETAILS') alvo.open = true;
+            if (rolar) requestAnimationFrame(() => { const el = alvo || secs.find(x => x.dataset.aba === aba); window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - (parseFloat(nav.style.top) || 0) - nav.offsetHeight - 8) }); });
+        }
+        window.agAbrir = (aba, alvo) => abrir(aba, alvo, true);
+        const deHash = () => { const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id), s = el && el.closest('section[data-aba]'); return s ? { aba: s.dataset.aba, el } : null; };
+        const irHash = () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); return h; };
+        bts.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + secs.find(x => x.dataset.aba === b.dataset.aba).id); abrir(b.dataset.aba, null, scrollY > nav.offsetTop); }));
+        window.addEventListener('hashchange', irHash);
+        // a agenda chega depois e empurra o que está embaixo: quem veio por um link é levado de novo ao ponto certo, se ainda não mexeu na tela
+        let mexeu = false; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => window.addEventListener(e, () => { mexeu = true; }, { once: true, passive: true }));
+        const realinha = () => { if (!mexeu && deHash()) requestAnimationFrame(irHash); };
+        window.agPronta.then(realinha); window.addEventListener('load', realinha);
+        ajustaTopo(); window.addEventListener('resize', ajustaTopo, { passive: true });
+        let ini = 'curva'; try { ini = localStorage.getItem('lx-ag-aba') || ini; } catch (_) { }
+        if (!irHash()) abrir(bts.some(b => b.dataset.aba === ini) ? ini : 'curva');
     })();
     </script>
 </body>

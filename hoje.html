@@ -166,7 +166,7 @@
             fetch(AOVIVO + '?t=' + t(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
             fetch('data/dias/indice.json?t=' + t(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
         ]).then(([av, ind]) => {
-            const temHoje = av && av.mercado && av.mercado.data === hojeISO;
+            const temHoje = av && av.mercado && av.mercado.data === hojeISO && LX.isBusinessDay(LX.todayBRT());
             dias = ((ind && ind.dias) || []).filter(d => d !== hojeISO).slice().reverse();
             const opts = (temHoje ? [['aovivo', 'Hoje (ao vivo)']] : []).concat(dias.map(d => [d, `${LX.weekday(new Date(d + 'T12:00:00'))} ${d.slice(8, 10)}/${d.slice(5, 7)}`]));
             $('hj-dia').innerHTML = opts.length ? opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('') : '<option>—</option>';
