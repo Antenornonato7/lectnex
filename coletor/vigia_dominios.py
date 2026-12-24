@@ -77,7 +77,7 @@ def mx(nome):
 def certificado(host):
     for i in range(3):   # três tentativas, para uma queda de segundos não virar alarme
         try:
-            return dc.tls_cert_expiry(host)
+            return dc.tls_cert_expiry(host).astimezone(BRT)
         except dc.ssl.SSLCertVerificationError:
             raise
         except OSError:
@@ -95,10 +95,11 @@ def vencimento(rdap):
                 for ev in json.load(r).get('events', []):
                     if ev.get('eventAction') == 'expiration':
                         d = dt.datetime.fromisoformat(ev['eventDate'].replace('Z', '+00:00'))
-                        return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+                        return (d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)).astimezone(BRT)
         except (OSError, ValueError, KeyError) as ex:
             print(f'registro oficial não respondeu ({ex.__class__.__name__}), tentando rdap.org')
-        return dc.rdap_expiry(dominio)
+        d = dc.rdap_expiry(dominio)
+        return d and d.astimezone(BRT)   # os dois vencem à noite: em UTC a data apareceria um dia depois
     return buscar
 
 
