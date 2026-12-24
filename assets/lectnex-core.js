@@ -1275,7 +1275,7 @@
         let el = document.getElementById('lx-next');
         if (!el) return;
         if (modoPregao(el, ev, now)) return;
-        if (!ev) { el.innerHTML = `<a href="index.html#cal-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span class="opacity-60">· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
+        if (!ev) { el.innerHTML = `<a href="index.html#cal-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span>· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
         const tags = Object.entries(ev.e.impacto || {}).filter(([, v]) => CAL_ARROW[v]).map(([k, v]) => `${LX.esc(k.toUpperCase())} ${CAL_ARROW[v]}`).join(' · ');
@@ -1696,5 +1696,13 @@
             if (e.key === 'Escape') document.querySelectorAll('[data-lx-modal]').forEach(m => { m.classList.add('hidden'); m.classList.remove('flex'); });
         });
     }
+    // Tabela mais larga que a tela: quem usa só o teclado precisa conseguir focar nela para rolar com as setas (achado do axe-core)
+    const rolaveis = () => document.querySelectorAll('.overflow-x-auto').forEach(el => {
+        if (el.scrollWidth <= el.clientWidth + 1 || el.hasAttribute('tabindex') || !el.querySelector('table')) return;
+        el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Tabela: role para o lado para ver tudo');
+    });
+    const verRolaveis = () => { rolaveis(); setTimeout(rolaveis, 1500); };
+    if (document.readyState === 'complete') verRolaveis(); else window.addEventListener('load', verRolaveis, { once: true });
+    window.addEventListener('resize', () => { clearTimeout(rolaveis.t); rolaveis.t = setTimeout(rolaveis, 300); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

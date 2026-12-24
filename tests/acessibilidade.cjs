@@ -2,10 +2,12 @@
 // Acha texto com pouco contraste, botão e link sem nome, campo sem rótulo e parecidos (WCAG 2.1 A e AA), com avisos em português.
 // O que barra a publicação: problema GRAVE (critical ou serious) que NÃO está em tests/acessibilidade_conhecidos.json.
 // O que só avisa: problema já conhecido (lista acima), problema leve (moderate ou minor) e página que não abriu (quem barra isso é o smoke.cjs).
-// Assinatura de um problema = regra + etiqueta e classes do elemento, sem o texto. Por isso notícia ou cotação nova não vira "problema novo".
+// Assinatura de um problema = regra + bloco da página + etiqueta e classes do elemento, sem o texto. Por isso notícia ou cotação nova não vira "problema novo".
 // Uso: servir a pasta do site e rodar `node tests/acessibilidade.cjs [http://localhost:8766]`.
 //   --gravar     refaz a lista de conhecidos com o que existe agora (só depois de decidir que o problema pode esperar)
 //   AXE_JSON=x   grava todos os achados em x, para análise
+//   AXE_PAGINAS=a,b  testa só essas páginas
+//   AXE_HORA=x   simula o horário x (ex.: 2026-12-28T07:50:00-03:00), porque a home muda ao longo do dia
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -14,7 +16,7 @@ const args = process.argv.slice(2), GRAVAR = args.includes('--gravar');
 const BASE = (args.find(a => /^http/.test(a)) || 'http://localhost:8766').replace(/\/$/, '') + '/';
 const LISTA = 'tests/acessibilidade_conhecidos.json';
 const PAGINAS = ['index.html', 'macro.html', 'futuros.html', 'acoes.html', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
-    'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f));
+    'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1280, 900]], TEMAS = ['claro', 'escuro'];
 const AO_MESMO_TEMPO = 4;
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|t\.me|instagram|tiktok|x\.com)/;
@@ -26,6 +28,7 @@ async function analisar(browser, pg, [tela, width, height], tema) {
         await ctx.addInitScript(t => { try { localStorage.setItem('lectnex-theme', t); localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } }, tema === 'escuro' ? 'dark' : 'light');
         const p = await ctx.newPage();
         await p.route(BLOQUEAR, r => r.abort());
+        if (process.env.AXE_HORA) await p.clock.install({ time: new Date(process.env.AXE_HORA) });
         const resp = await p.goto(BASE + pg, { waitUntil: 'load', timeout: 30000 });
         if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp && resp.status()}`);
         // passa pela página inteira para acordar o que só aparece ao rolar, e volta ao topo
@@ -39,7 +42,7 @@ async function analisar(browser, pg, [tela, width, height], tema) {
             const nome = el => el.tagName.toLowerCase() + [...el.classList].sort().map(c => '.' + c).join('');
             return r.violations.flatMap(v => v.nodes.map(n => {
                 const el = n.element, d = (n.any[0] && n.any[0].data) || {}, bloco = el.parentElement && el.parentElement.closest('[id]');
-                return { regra: v.id, nivel: n.impact || v.impact, ajuda: v.help, el: nome(el), bloco: bloco ? '#' + bloco.id : '', texto: (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60),
+                return { regra: v.id, nivel: n.impact || v.impact, ajuda: v.help, el: nome(el), bloco: bloco ? '#' + bloco.id.replace(/\d+/g, 'N') : '', texto: (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60),
                     cor: d.fgColor ? `${d.fgColor} sobre ${d.bgColor}, contraste ${d.contrastRatio} (mínimo ${d.expectedContrastRatio})` : '', html: el.outerHTML.slice(0, 160) };
             }));
         }, PT);
@@ -62,7 +65,7 @@ async function analisar(browser, pg, [tela, width, height], tema) {
 
     const grupos = new Map();
     for (const a of achados) {
-        const id = `${a.regra} | ${a.el}`;
+        const id = `${a.regra} | ${a.bloco} ${a.el}`;
         if (!grupos.has(id)) grupos.set(id, { ...a, id, vezes: 0, onde: new Set(), temas: new Set(), telas: new Set() });
         const g = grupos.get(id); g.vezes++; g.onde.add(a.pg); g.temas.add(a.tema); g.telas.add(a.tela);
     }
