@@ -1,129 +1,23 @@
 {
-  "atualizado_em": "2026-12-23T12:50:00-03:00",
+  "atualizado_em": "2026-12-24T07:50:00-03:00",
   "eventos": [
     {
-      "data": "2026-12-23",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "IPCA-15 de dezembro (IBGE)",
-      "importancia": 3,
-      "anterior": "0,22% em nov (4,64% em 12 meses)",
-      "consenso": null,
-      "resultado": "0,67% em dez (5,08% em 12 meses), abaixo da mediana de 0,68% (Bloomberg)",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil",
-        "win": "volatil"
-      },
-      "nota": "Prévia da inflação oficial; data prevista no calendário do IBGE. Mexe direto nos vértices curtos do DI com a Selic em 13,75%.",
-      "tipo": "ipca-15",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-23",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "PIB dos EUA — 3ª estimativa (3º tri)",
-      "importancia": 2,
-      "anterior": "4,3% anualizado (2ª estimativa)",
-      "consenso": "4,3% anualizado",
-      "resultado": "4,3% anualizado (3ª estimativa)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Confirmado no calendário do BEA para 8h30 de Nova York (10h30 de Brasília).",
-      "tipo": "pib-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-23",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Inflação PCE e renda e gastos pessoais (nov)",
-      "importancia": 3,
-      "anterior": "0,3% m/m e 3,8% a/a (out); núcleo 0,3% m/m e 3,3% a/a",
-      "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)",
-      "resultado": "núcleo +0,3% m/m e 3,4% a/a; cheio 3,8% a/a; renda +0,3% e gastos +0,4% m/m",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Medida de inflação preferida do Fed, que subiu juros em 9/12; o mercado vê alta provável em janeiro. Sai junto com o PIB.",
-      "tipo": "pce-eua",
-      "surpresa": {
-        "direcao": "acima",
-        "reacao": "Núcleo acima do esperado reforça a aposta em nova alta do Fed; costuma fortalecer o dólar global e pressionar o WDO para cima e os DIs longos."
-      }
-    },
-    {
-      "anterior": null,
-      "consenso": "−0,5% (Trading Economics)",
-      "resultado": "−1,6% (out revisado para +0,1%)",
-      "surpresa": null,
-      "data": "2026-12-23",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Encomendas de bens duráveis (nov)",
-      "importancia": 1,
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Sai junto com PCE e PIB; reforça ou suaviza a leitura de atividade nos EUA.",
-      "tipo": "bens-duraveis-eua"
-    },
-    {
-      "data": "2026-12-23",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Pedidos de seguro-desemprego (semanal)",
-      "importancia": 1,
-      "anterior": "181 mil",
-      "consenso": null,
-      "resultado": "181 mil (estável; projeção era 190 mil)",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Antecipado para quarta por causa do Natal; sai junto com PCE e PIB.",
-      "tipo": "seguro-desemprego",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-23",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "Vendas de casas novas (nov)",
-      "importancia": 1,
-      "anterior": "701 mil",
-      "consenso": "655 mil",
-      "resultado": "562 mil (−11,1%; out revisado para 632 mil)",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Termômetro do setor imobiliário americano, sensível aos juros longos.",
-      "tipo": "casas-novas-eua",
-      "surpresa": {
-        "direcao": "abaixo",
-        "reacao": "Imobiliário fraco tende a aliviar os juros dos Treasuries e o dólar, com efeito limitado no WDO por ser dado de baixa importância."
-      }
-    },
-    {
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "surpresa": null,
       "data": "2026-12-24",
       "hora": "dia todo",
       "pais": "BR",
       "evento": "Véspera de Natal — B3 fechada",
       "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
       "impacto": {
         "win": "neutro",
         "wdo": "neutro",
         "di": "neutro"
       },
       "nota": "Sem pregão no Brasil; nos EUA as bolsas fecham mais cedo. Liquidações ficam para o dia útil seguinte (28/12).",
-      "tipo": "feriado-b3"
+      "tipo": "feriado-b3",
+      "surpresa": null
     },
     {
       "data": "2026-12-25",
@@ -144,20 +38,20 @@
       "surpresa": null
     },
     {
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "surpresa": null,
       "data": "2026-12-28",
       "hora": "08h25",
       "pais": "BR",
       "evento": "Boletim Focus (BCB)",
       "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
       "impacto": {
         "di": "volatil"
       },
       "nota": "Última edição de 2026; projeções de IPCA e Selic já com o IPCA-15 de dezembro.",
-      "tipo": "focus"
+      "tipo": "focus",
+      "surpresa": null
     },
     {
       "data": "2026-12-29",
@@ -165,7 +59,7 @@
       "pais": "BR",
       "evento": "IGP-M de dezembro (FGV)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "1,24% em nov (6,26% em 12 meses)",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -173,6 +67,55 @@
       },
       "nota": "Inflação no atacado e reajuste de aluguéis; peso menor que IPCA na curva.",
       "tipo": "igp-m",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-29",
+      "hora": "09h",
+      "pais": "BR",
+      "evento": "PNAD Contínua — taxa de desemprego (IBGE)",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "Desemprego baixo reforça a leitura de mercado de trabalho apertado e juros altos por mais tempo.",
+      "tipo": "pnad",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-29",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "Confiança do consumidor — Conference Board (dez)",
+      "importancia": 1,
+      "anterior": "103,3 (nov)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Termômetro do consumo americano; peso menor que PCE e payroll.",
+      "tipo": "confianca-consumidor-eua",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-30",
+      "hora": "a confirmar",
+      "pais": "BR",
+      "evento": "Novo Caged — emprego formal (nov)",
+      "importancia": 2,
+      "anterior": "+3.271 vagas (out)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+      "tipo": "caged",
       "surpresa": null
     },
     {
@@ -188,25 +131,59 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Data prevista (três semanas após a reunião em que o Fed subiu juros); sinais sobre nova alta em janeiro mexem no DXY.",
+      "nota": "Sai às 14h de Nova York; sinais sobre nova alta em janeiro mexem no DXY e no WDO.",
       "tipo": "ata-fomc",
       "surpresa": null
     },
     {
       "data": "2026-12-30",
-      "hora": "a confirmar",
+      "hora": "22h30",
+      "pais": "CN",
+      "evento": "PMI industrial oficial da China (dez)",
+      "importancia": 2,
+      "anterior": "49,4 (nov)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Divulgado pelo NBS na manhã de 31/12 em Pequim; atividade chinesa mexe no minério, em Vale e no real.",
+      "tipo": "pmi-china",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-31",
+      "hora": "dia todo",
       "pais": "BR",
-      "evento": "Novo Caged — emprego formal (nov)",
+      "evento": "Último dia do ano — B3 fechada",
       "importancia": 2,
       "anterior": null,
       "consenso": null,
       "resultado": null,
       "impacto": {
-        "di": "volatil",
+        "win": "neutro",
+        "wdo": "neutro",
+        "di": "neutro"
+      },
+      "nota": "Sem pregão no Brasil; nos EUA o pregão é normal. B3 volta em 4/1, também vencimento do WDO.",
+      "tipo": "feriado-b3",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-31",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Pedidos de seguro-desemprego (semanal)",
+      "importancia": 1,
+      "anterior": "181 mil",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
         "wdo": "volatil"
       },
-      "nota": "Data do calendário do Ministério do Trabalho; mercado de trabalho forte reforça a Selic alta por mais tempo.",
-      "tipo": "caged",
+      "nota": "Saem com a B3 fechada; o efeito fica para a abertura de 4/1.",
+      "tipo": "seguro-desemprego",
       "surpresa": null
     }
   ]

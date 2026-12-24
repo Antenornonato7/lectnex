@@ -1,0 +1,170 @@
+{
+ "tipo": "sem-pregao",
+ "data": "2026-12-24",
+ "gerado_em": "2026-12-24T07:50:00-03:00",
+ "titulo": "Sem pregão no Natal: equipe de Trabuco e trégua EUA-China no radar",
+ "resumo": [
+  "A B3 não abre hoje (24) nem amanhã (25), Natal. O próximo pregão é na segunda, 28/12, e a última semana do ano terá só três sessões, porque 31/12 também não tem pregão.",
+  "No último pregão (quarta, 23), o Ibovespa subiu 0,63%, a 166.987 pontos, e o dólar à vista caiu 0,10%, a R$ 5,6492 (InfoMoney). O mercado recebeu bem a equipe anunciada por Luiz Carlos Trabuco para a Fazenda em 2027: Felipe Salto no Tesouro, Samuel Pessôa na Política Econômica e George Santoro na secretaria-executiva.",
+  "A inflação segue no centro do DI: o IPCA-15 de dezembro veio em 0,67% (5,08% em 12 meses). Nos EUA, o núcleo do PCE chegou a 3,4% em 12 meses, o maior desde novembro de 2023, e segundo a Folhapress o CME FedWatch via 85% de chance de alta do Fed em 27 de janeiro.",
+  "No exterior, a China confirmou a extensão da trégua tarifária com os EUA até 10 de julho (Lusa), enquanto Trump vê risco de \"guerra comercial em larga escala\" na lei de controle de chips aprovada pelo Congresso e tem até o fim do ano para decidir se a sanciona.",
+  "Nesta manhã, segundo a Bloomberg, o S&P 500 futuro sobe 0,2%, o Treasury de 10 anos está estável em 5,01% e o Brent cai 0,7%, a US$ 90. Wall Street fecha mais cedo hoje e não abre amanhã."
+ ],
+ "pontos": [
+  {
+   "titulo": "Equipe de Trabuco: Salto no Tesouro",
+   "texto": "Pessôa na SPE e Santoro na secretaria-executiva; a leitura do fiscal guia DI e dólar na volta, em 28/12."
+  },
+  {
+   "titulo": "EUA e China estendem trégua até 10 de julho",
+   "texto": "Reduz o risco de guerra tarifária, mas a lei de chips segue na mesa de Trump; mexe com emergentes."
+  },
+  {
+   "titulo": "Ata do Fed sai na quarta (30/12), às 16h",
+   "texto": "Com núcleo do PCE em 3,4%, sinal de alta em janeiro pode fortalecer o dólar global e o WDO."
+  }
+ ],
+ "destaques": [
+  {
+   "hora": "seg 8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Última edição do ano, já com o IPCA-15 de dezembro nas projeções de inflação e Selic."
+  },
+  {
+   "hora": "ter 8h",
+   "evento": "IGP-M de dezembro (FGV)",
+   "por_que": "Novembro veio em 1,24% (6,26% em 12 meses); inflação no atacado mexe nos DIs curtos."
+  },
+  {
+   "hora": "ter 9h",
+   "evento": "PNAD Contínua — desemprego (IBGE)",
+   "por_que": "Mercado de trabalho apertado reforça juros altos por mais tempo."
+  },
+  {
+   "hora": "qua 16h",
+   "evento": "EUA: ata do FOMC (reunião de 8 e 9/12)",
+   "por_que": "Sinais sobre nova alta em janeiro mexem no DXY, nos Treasuries e no WDO."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 (qua)",
+   "variacao": "+0,82%"
+  },
+  {
+   "ativo": "Nasdaq (qua)",
+   "variacao": "+1,14%"
+  },
+  {
+   "ativo": "S&P 500 fut. (Bloomberg)",
+   "variacao": "+0,2%"
+  },
+  {
+   "ativo": "MSCI Ásia-Pacífico",
+   "variacao": "+0,8%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "−0,7% (US$ 90)"
+  },
+  {
+   "ativo": "Minério de ferro",
+   "variacao": "+1,2% (US$ 85,65)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Trabuco anuncia Salto no Tesouro e Pessôa na Política Econômica",
+   "fonte": "Ministério da Fazenda",
+   "hora": "17h56 (qua)",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/futuro-ministro-luiz-carlos-trabuco-anuncia-nomes-para-a-equipe-do-ministerio-da-fazenda-em-2027",
+   "por_que": "George Santoro será secretário-executivo e Laura Carvalho assume Reformas Econômicas. A equipe ajudou o Ibovespa (+0,63%) e o dólar (−0,10%) na quarta; o mercado ainda espera sinais concretos sobre o fiscal de 2027.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "China confirma extensão da trégua tarifária com os EUA até 10 de julho",
+   "fonte": "Agência Lusa (via Observador)",
+   "hora": "05h26",
+   "url": "https://observador.pt/2026/12/24/china-confirma-extensao-da-tregua-nas-tarifas-aduaneiras-com-eua-ate-10-de-julho/",
+   "por_que": "O Ministério do Comércio chinês confirmou o anúncio de Scott Bessent; a trégua vencia em 10 de janeiro. Menos risco de tarifa ajuda commodities e emergentes, com apoio a Vale e ao real.",
+   "impacto": {
+    "win": "alta",
+    "wdo": "baixa"
+   }
+  },
+  {
+   "titulo": "Trump vê risco de guerra comercial em lei de chips e sinaliza possível veto",
+   "fonte": "Axios",
+   "hora": "09h10 (qua)",
+   "url": "https://www.axios.com/2026/12/23/trump-china-chips-veto",
+   "por_que": "O Congresso aprovou o pacote por unanimidade e Trump tem até o fim do ano para decidir; segundo a Reuters, citada pela Axios, a China avalia proibir a exportação de terras raras se a lei for sancionada. Uma escalada pesaria sobre emergentes.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "IPCA-15 de dezembro sobe 0,67% e inflação em 12 meses passa de 5%",
+   "fonte": "Reuters (via InfoMoney)",
+   "hora": "11h40 (qua)",
+   "url": "https://www.infomoney.com.br/mercados/ibovespa-tem-queda-discreta-pressionado-por-petrobras-com-dados-de-inflacao-no-radar/",
+   "por_que": "Ficou perto da projeção da Reuters (0,66%), mas leva a taxa em 12 meses a 5,08%, acima do teto de 4,5%; economistas do Itaú veem inflação mais pressionada nos próximos meses, o que sustenta o DI curto.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Wall Street mantém recuperação e petróleo recua antes do Natal",
+   "fonte": "Bloomberg (via swissinfo)",
+   "hora": "05h42",
+   "url": "https://www.swissinfo.ch/eng/us-stock-recovery-holds-up-as-oil-prices-fall:-markets-wrap/92591270",
+   "por_que": "S&P futuro +0,2% e Brent −0,7%, a US$ 90, depois de Trump descartar ação imediata contra o Irã. Petróleo mais barato tira força de Petrobras no WIN, mas alivia a inflação esperada.",
+   "impacto": {
+    "win": "baixa",
+    "di": "baixa"
+   }
+  }
+ ],
+ "fechamento": {
+  "pregao": "2026-12-23",
+  "dolar": {
+   "valor": 5.6492,
+   "variacao": -0.1,
+   "fonte": "InfoMoney"
+  }
+ },
+ "proximo_pregao": {
+  "data": "2026-12-28",
+  "o_que_esperar": "Segunda, 28/12: o mercado volta digerindo a equipe de Trabuco e a trégua EUA-China, com liquidez baixa de fim de ano. A semana curta tem IGP-M e PNAD na terça e Caged e ata do Fed na quarta."
+ },
+ "fontes": [
+  {
+   "titulo": "InfoMoney (via Ecos da Notícia) — Dólar hoje fecha em leve queda após dados de inflação e anúncio de equipe econômica",
+   "url": "https://ecosdanoticia.net/2026/12/dolar-hoje-fecha-em-leve-queda-apos-dados-de-inflacao-e-anuncio-de-equipe-economica/"
+  },
+  {
+   "titulo": "Suno — Ibovespa sobe 0,63% e fecha semana do Natal em alta",
+   "url": "https://www.suno.com.br/noticias/ibovespa-alta-natal-equipe-economica-trabuco/"
+  },
+  {
+   "titulo": "Folhapress (via Diário do Comércio) — Bolsa fecha em alta após anúncio da equipe econômica de Trabuco",
+   "url": "https://diariodocomercio.com.br/financas/bolsa-alta-equipe-economica-dolar-cai/"
+  },
+  {
+   "titulo": "Ministério da Fazenda — Trabuco anuncia nomes para a equipe em 2027",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/futuro-ministro-luiz-carlos-trabuco-anuncia-nomes-para-a-equipe-do-ministerio-da-fazenda-em-2027"
+  },
+  {
+   "titulo": "Bloomberg (via swissinfo) — US Stock Recovery Holds Up as Oil Prices Fall",
+   "url": "https://www.swissinfo.ch/eng/us-stock-recovery-holds-up-as-oil-prices-fall:-markets-wrap/92591270"
+  },
+  {
+   "titulo": "ABC News — ASX e Wall Street, 24 de dezembro (S&P, Nasdaq, minério)",
+   "url": "https://www.abc.net.au/news/2026-12-24/asx-markets-business-news-live-updates-thursday-24-december/107534058"
+  }
+ ]
+}
