@@ -23,8 +23,8 @@
                     <button type="button" data-c="1" class="px-2.5 py-1">vs ontem</button><button type="button" data-c="5" class="px-2.5 py-1">1 sem.</button><button type="button" data-c="21" class="px-2.5 py-1">1 mês</button></div>
             </div>
             <div class="p-5">
-                <p id="ex-l" class="font-mono text-xs text-slate-600 dark:text-slate-300 min-h-[2.5rem]" aria-live="polite"></p>
-                <div id="ex-g" class="w-full h-[280px] sm:h-[340px]" role="img" aria-label="Curva de juros prefixada do Tesouro Direto"></div>
+                <p id="ex-l" class="font-mono text-xs text-slate-600 dark:text-slate-300 " style="min-height:2.5rem" aria-live="polite"></p>
+                <div id="ex-g" class="w-full" style="height:clamp(280px,40vw,340px)" role="img" aria-label="Curva de juros prefixada do Tesouro Direto"></div>
             </div>
             <p class="px-5 py-2.5 border-t border-slate-200 dark:border-lect-borderDark text-[10px] font-mono text-slate-500 dark:text-slate-400">Fonte: Tesouro Nacional (taxas de compra do Tesouro Direto). Gráfico: TradingView Lightweight Charts™ · Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/" class="underline" rel="noopener" target="_blank">www.tradingview.com</a></p>
         </div>
@@ -39,14 +39,14 @@
         const pts = d => J.historico[d].pre.map(p => ({ time: Math.round(p.anos * 12), value: p.taxa }));
         const anos = m => m < 12 ? m + 'm' : LX.num(m / 12, m % 12 ? 1 : 0) + 'a';
         let volta = 21;
-        const g = L.createYieldCurveChart($('ex-g'), { autoSize: true, yieldCurve: { baseResolution: 1, startTimeRange: 0, minimumTimeRange: 66, formatTime: anos },
-            localization: { priceFormatter: v => num(v) + '%' }, handleScroll: false, handleScale: false, rightPriceScale: { scaleMargins: { top: .12, bottom: .12 } } });
+        const g = L.createYieldCurveChart($('ex-g'), { autoSize: true, yieldCurve: { baseResolution: 1, startTimeRange: 0, minimumTimeRange: 66 },
+            localization: { priceFormatter: v => num(v) + '%', timeFormatter: anos }, handleScroll: false, handleScale: false, rightPriceScale: { scaleMargins: { top: .12, bottom: .12 } } });
         const ant = g.addSeries(L.LineSeries, { lineWidth: 2, lineStyle: L.LineStyle.Dashed, pointMarkersVisible: true, pointMarkersRadius: 3, priceLineVisible: false, lastValueVisible: false });
         const hoje = g.addSeries(L.LineSeries, { lineWidth: 3, pointMarkersVisible: true, pointMarkersRadius: 4, priceLineVisible: false });
         const selic = LX.data && LX.data.selic && +LX.data.selic.value;
         const linha = selic ? hoje.createPriceLine({ price: selic, lineStyle: L.LineStyle.Dotted, lineWidth: 2, axisLabelVisible: true, title: 'Selic' }) : null;
         const tema = () => {
-            g.applyOptions({ layout: { background: { color: 'transparent' }, textColor: cor('chart-axis'), fontFamily: '"JetBrains Mono", monospace', fontSize: 11 },
+            g.applyOptions({ layout: { background: { color: 'transparent' }, textColor: cor('chart-axis'), fontFamily: getComputedStyle($('ex-l')).fontFamily, fontSize: 11 },
                 grid: { vertLines: { visible: false }, horzLines: { color: cor('chart-grid') } }, rightPriceScale: { borderColor: cor('border') }, timeScale: { borderColor: cor('border') },
                 crosshair: { vertLine: { color: cor('chart-crosshair') }, horzLine: { color: cor('chart-crosshair') } } });
             hoje.applyOptions({ color: cor('chart-primary') }); ant.applyOptions({ color: cor('chart-neutral') });
