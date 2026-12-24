@@ -10,11 +10,11 @@ window.PLANO = [
  {tipo:'cena', nome:'c3', dur:10, legendas:[
    {t0:0.5,t1:4.5,linhas:[[['E quanto vale',0]],[['cada ponto?',1]]]},
    {t0:4.8,t1:9.8,linhas:[[['Mini dólar: R$ 10',0]],[['Mini índice: R$ 0,20',1]]]}]},
- {tipo:'card', nome:'animB.mp4', voz:'vB', vozDe:10},
+ {tipo:'card', nome:'animB.mp4', voz:'vB'},
  {tipo:'cena', nome:'c4', dur:10, legendas:[
    {t0:0.5,t1:4.5,linhas:[[['Cem reais com',0]],[['dez pontos?',1]]]},
    {t0:4.8,t1:9.8,linhas:[[['A perda anda igual.',0]],[['Stop sempre!',1]]]}]},
- {tipo:'cena', nome:'c5', dur:10, legendas:[
+ {tipo:'cena', nome:'c5', de:10, dur:10, legendas:[
    {t0:0.5,t1:5.0,linhas:[[['O que faz o dólar',0]],[['subir ou cair?',1]]]},
    {t0:5.3,t1:9.8,linhas:[[['Isso eu te conto',0]],[['no próximo',1]]]}]},
  {tipo:'cena', nome:'fim', dur:6, legendas:[
