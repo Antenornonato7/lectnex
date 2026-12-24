@@ -484,10 +484,13 @@
         el.hidden = false;
         $('ep-abrir').onclick = () => {
             const dl = document.createElement('dialog'); dl.className = 'lx-hm-video'; dl.setAttribute('aria-label', v.titulo);
-            dl.innerHTML = `<button type="button" aria-label="Fechar vídeo">×</button><video controls playsinline ${v.capa ? `poster="${esc(v.capa)}"` : ''} src="${esc(v.video)}"></video>`;
+            // episódio do canal abre no player do YouTube (sem cookies até tocar); os antigos tocam do próprio site
+            dl.innerHTML = '<button type="button" aria-label="Fechar vídeo">×</button>' + (v.youtube
+                ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?autoplay=1&playsinline=1&rel=0" title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/shorts/${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">Abrir no YouTube ›</a>`
+                : `<video controls playsinline ${v.capa ? `poster="${esc(v.capa)}"` : ''} src="${esc(v.video)}"></video>`);
             document.body.appendChild(dl); dl.addEventListener('close', () => { dl.remove(); $('ep-abrir').focus(); });
             dl.addEventListener('click', ev => { if (ev.target === dl) dl.close(); }); dl.querySelector('button').onclick = () => dl.close();
-            dl.showModal(); dl.querySelector('video').play().catch(() => { }); LX.track && LX.track('episodio_home', { titulo: v.titulo });
+            dl.showModal(); if (!v.youtube) dl.querySelector('video').play().catch(() => { }); LX.track && LX.track('episodio_home', { titulo: v.titulo });
         };
     }
 

@@ -84,7 +84,7 @@ TAREFAS = [
     ('abertura.yml', None, {}, ('horarios', ['08:40'], 40), lambda: PREGAO),  # 18/12/2026: Abertura em 1 minuto (exterior de madrugada)
     ('mais-lidas.yml', None, {'teste': 'false'}, ('horarios', ['06:55'], 240), lambda: True),  # 18/12/2026: Mais lidas da semana (Analytics)
     ('focus-copom.yml', None, {}, ('horarios', ['07:55'], 240), lambda: AGORA.weekday() == 1),
-    ('videos.yml', None, {}, ('horarios', ['07:20', '18:45'], 120), lambda: True),  # 21/12/2026: episódios do Lex e Tio Beto na home, todo dia
+    ('videos.yml', None, {}, ('horarios', ['07:20', '12:25', '18:45'], 120), lambda: True),  # episódios do Lex e Tio Beto na home (24/12/2026: lê o canal; saem às 12h10 ou 18h30)
     ('vigia.yml', None, {}, ('horarios', ['06:35'], 240), lambda: True),  # 19/12/2026: vigia (site no ar = repositório)  # 18/12/2026: teste semanal do Focus na página Copom
     ('repor-dias.yml', None, {}, ('horarios', ['07:13'], 180), lambda: UTIL),
     ('resumo-dono.yml', 'Resumo do dia', {'teste': 'false'}, ('horarios', ['19:25'], 240), lambda: True),

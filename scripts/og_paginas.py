@@ -17,10 +17,10 @@ B, R, MO = 'InterDisplay-Bold.otf', 'Inter-Medium.otf', 'JetBrainsMono-Bold.ttf'
 PAGINAS = [
     ('og-mercado', 'PAINEL DO DIA', 'Mercado Hoje', 'Selic, câmbio, agenda que move o mercado, mercados globais e notícias, em segundos.',
      ['SELIC · CDI · IPCA', 'AGENDA COPOM/FOMC', 'CÂMBIO'], 'assets/academia/B3-1200.webp'),
-    ('og-macro', 'POLÍTICA MONETÁRIA', 'Macro & Juros', 'Copom, Boletim Focus, curva DI e o mapa "E se…?": como cada notícia chega ao WIN e ao WDO.',
+    ('og-macro', 'AGENDA ECONÔMICA', 'Agenda & Juros', 'Próximos dados, Copom, Boletim Focus, curva DI e o mapa "E se…?": como cada notícia chega ao WIN e ao WDO.',
      ['COPOM & FOCUS', 'CURVA DI1', 'E SE…?'], 'assets/hero/macro-1200.webp'),
-    ('og-futuros', 'MESA DE DERIVATIVOS', 'Futuros B3', 'WIN, WDO e DI: vencimentos, calculadora de risco, curva de Kelly, drawdown e IR de day trade.',
-     ['GESTÃO DE RISCO', 'KELLY', 'IR DAY TRADE'], 'assets/academia/tC-1200.webp'),
+    ('og-futuros', 'MINI ÍNDICE E MINI DÓLAR', 'WIN & WDO', 'Gráfico de 5 minutos, contrato vigente, plano do dia, calculadora de risco e diário com DARF.',
+     ['GRÁFICO', 'GESTÃO DE RISCO', 'IR DAY TRADE'], 'assets/academia/tC-1200.webp'),
     ('og-acoes', 'RENDA VARIÁVEL', 'Ações B3', 'Cotação, gráfico, fundos donos de cada ação (dados CVM), mapa da bolsa e laboratório de opções.',
      ['FUNDOS DONOS', 'MAPA DA BOLSA', 'OPÇÕES'], 'assets/academia/tB-1200.webp'),
     ('og-academia', 'LECTNEX ACADEMIA', 'Aprenda o mercado mexendo nos números', 'Trilhas com lições interativas, glossário e simuladores, do Copom ao day trade.',

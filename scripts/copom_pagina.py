@@ -91,7 +91,7 @@ def focus(reunioes):
 
 
 def focus_anual(fx=None, reunioes=()):
-    """Grava data/focus.json (medianas anuais do Focus e a Selic esperada por reunião) para Macro & Juros.
+    """Grava data/focus.json (medianas anuais do Focus e a Selic esperada por reunião) para Agenda & Juros.
 
     A API do BCB recusa muitos navegadores fora do Brasil; o robô busca aqui e a página lê o arquivo.
     Mesma consulta de LX.loadFocus (assets/lectnex-core.js). Sem resposta, mantém o arquivo anterior.
