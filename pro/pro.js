@@ -1882,7 +1882,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('mv-data').focus(), 300);
         });
         $('mv-cancel').onclick = () => render();
-        { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('editar'), b = id && [...document.querySelectorAll('[data-edit]')].find(x => x.dataset.edit === id); if (b) b.click(); }   // veio do "Corrigir" da página Proventos
+        { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('editar'), b = id && [...document.querySelectorAll('[data-edit]')].find(x => x.dataset.edit === id); if (id) history.replaceState(null, '', location.hash.replace(/([?&])editar=[^&]*&?/, '$1').replace(/[?&]$/, '')); if (b) b.click(); }   // veio do "Corrigir" da página Proventos
         // confirmação na própria linha (sem janela do navegador, que alguns navegadores bloqueiam)
         document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
             const m = DB.movs.find(x => x.id === b.dataset.del); if (!m) return;
