@@ -227,7 +227,7 @@
             const agora = Date.now(), hojeD = LX.todayBRT(), hoje = LX.iso(hojeD), amanha = LX.iso(LX.addDays(hojeD, 1)), dias = {};
             ((CAL && CAL.eventos) || []).filter(e => e && e.data >= hoje).forEach(e => { (dias[e.data] = dias[e.data] || []).push(e); });
             dias[hoje] = dias[hoje] || [];
-            const MAX = matchMedia('(min-width: 1024px)').matches ? 6 : 5; let vistos = 0, fora = 0;
+            const MAX = 5; let vistos = 0, fora = 0;
             const html = Object.keys(dias).sort().map(d => {
                 const D = LX.parseISO(d), evs = dias[d].filter(e => !feriado(e)).sort((a, b) => LX.eventoQuando(a) - LX.eventoQuando(b)), fds = D.getDay() % 6 === 0;
                 const fer = !fds && !LX.isBusinessDay(D) ? 'B3 fechada · ' + (LX.b3Holidays(D.getFullYear()).get(d) || 'feriado').replace(/\s*\(.*\)/, '') : '';
@@ -312,7 +312,7 @@
             pts.forEach((p, i) => {
                 const muda = i === 0 || Math.abs(p.v - pts[i - 1].v) > 1e-9, fim = i === n - 1 || i === pts.length - 1, ano = i === 0 || p.d.getFullYear() !== pts[i - 1].d.getFullYear();
                 s += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i === n - 1 ? 5 : 3.5}" class="${p.f ? 'ag-p2' : 'ag-p1'}"/>`;
-                if (muda || fim) s += `<text x="${X(i)}" y="${Y(p.v) + (i && p.v < pts[i - 1].v - 1e-9 ? 19 : -10)}" text-anchor="middle" class="ag-tv${p.f ? ' ag-tf' : ''}">${LX.num(p.v, 2)}</text>`;
+                if (muda || fim) { const cai = i && p.v < pts[i - 1].v - 1e-9, junto = cai && estreito && i < pts.length - 1; s += `<text x="${X(i) + (junto ? 5 : 0)}" y="${Y(p.v) + (cai ? 19 : -10)}" text-anchor="${junto ? 'end' : 'middle'}" class="ag-tv${p.f ? ' ag-tf' : ''}">${LX.num(p.v, 2)}</text>`; }
                 if (!estreito || i % 2 === 0) s += `<text x="${X(i)}" y="${H - 22}" text-anchor="middle" class="ag-tx">${LX.monthName[p.d.getMonth()].toLowerCase()}</text>`;
                 if (ano) s += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ag-tx ag-ta">${p.d.getFullYear()}</text>`;
             });
@@ -412,9 +412,9 @@
         const DI_CURTO = LX.diJanuaryVertices(4).filter(v => v.du > 30).slice(0, 2).map(v => v.code);   // o vértice que está vencendo não serve de termômetro
         const TX_ASSETS = [['WIN', 'Mini índice'], ['WDO', 'Mini dólar'], ['DIc', 'DI curto'], ['DIl', 'DI longo'], ['VAR', 'Varejo'], ['BAN', 'Bancos'], ['CMD', 'VALE · PETR']];
         const txNextOf = list => { const t = LX.iso(LX.todayBRT()); const d = list.find(x => x >= t); return d ? LX.parseISO(d) : null; };
-        const txFirstWeekday = (wd, offset = 0) => { const t = LX.todayBRT(); for (let k = 0; k < 2; k++) { const y = t.getFullYear(), m = t.getMonth() + k; const d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + offset); if (d >= t) return d; } return null; };
+        const txFirstWeekday = (wd, offset = 0) => { const t = LX.todayBRT(); for (let k = 0; k < 2; k++) { const y = t.getFullYear(), m = t.getMonth() + k; const d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + offset); if (d.getMonth() === 0 && d.getDate() === 1) d.setDate(8); if (d >= t) return d; } return null; };
         const txNextCopom = () => txNextOf(LX.copom2026.map(c => c[0]).concat(LX.copom2027 || [])), txNextFomc = () => txNextOf(LX.fomc2026);
-        const txNextIPCA = () => { const t = LX.todayBRT(); let d = new Date(t.getFullYear(), t.getMonth(), 10); if (d < t) d = new Date(t.getFullYear(), t.getMonth() + 1, 10); return d; };
+        const txNextIPCA = () => { const t = LX.todayBRT(); let d = new Date(t.getFullYear(), t.getMonth(), 10); if (d < t) d = new Date(t.getFullYear(), t.getMonth() + 1, 10); return LX.nextBusinessDay(d); };
         const TX = [
             { id: 'copom-dove', icon: 'ph-scissors', tag: 'COPOM', title: 'Copom corta mais que o esperado', short: 'Copom mais brando', when: () => ['Próximo Copom', txNextCopom()],
               steps: [['Gatilho', 'Corte maior que o consenso (ou sinalização de mais cortes)', 'ph-bank'], ['Juros', 'DI curto fecha forte; CDI futuro menor', 'ph-chart-line-down'], ['Câmbio', 'Diferencial de juros encolhe: real perde atratividade (carry)', 'ph-currency-dollar'], ['Bolsa', 'Custo de capital cai: ações domésticas e varejo ganham', 'ph-trend-up']],
@@ -463,7 +463,7 @@
             const e = TX[txSel];
             document.getElementById('tx-events').innerHTML = TX.map((x, i) => `<button onclick="txPick(${i})" class="flex items-center gap-3 px-3 py-2.5 text-left border-l-4 transition-colors ${i === txSel ? 'bg-lect-navy text-white border-lect-orange' : 'bg-white dark:bg-lect-cardDark border-transparent hover:border-lect-teal'}"><i class="ph-duotone ${x.icon} text-xl ${i === txSel ? 'text-lect-orange' : 'text-lect-teal'}"></i><span class="min-w-0"><span class="block text-[10px] font-mono font-bold ${i === txSel ? 'text-slate-300' : 'text-slate-400'}">${x.tag}</span><span class="block text-xs font-bold leading-tight">${x.title}</span></span></button>`).join('');
             const w = e.when(), dates = [];
-            for (let k = 0; k < w.length; k += 2) dates.push(`<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-lect-bgDark font-mono text-[10px]"><i class="ph-bold ph-calendar-dots text-lect-teal"></i>${w[k]}${w[k + 1] ? `: <strong>${LX.weekday(w[k + 1])} ${LX.brShort(w[k + 1])}</strong>` : ''}</span>`);
+            for (let k = 0; k < w.length; k += 2) if (w[k + 1] || w[k] === 'Sem data fixa') dates.push(`<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-lect-bgDark font-mono text-[10px]"><i class="ph-bold ph-calendar-dots text-lect-teal"></i>${w[k]}${w[k + 1] ? `: <strong>${LX.weekday(w[k + 1])} ${LX.brShort(w[k + 1])}</strong>` : ''}</span>`);
             document.getElementById('tx-head').innerHTML = `<div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="font-display text-xl font-bold">E se… ${e.title.replace(/^(?!Copom|IPCA|Fed|China)./, c => c.toLowerCase())}?</h3></div><div class="flex flex-wrap gap-1.5">${dates.join('')}</div></div>`;
             const step = (s, i) => `<div class="tx-step relative flex-1 min-w-0 p-3 bg-white dark:bg-lect-cardDark border border-slate-200 dark:border-lect-borderDark ${i === 0 ? 'border-l-4 !border-l-lect-orange' : ''}" style="animation:txIn .45s ease ${i * 0.12}s both"><span class="flex items-center gap-1.5 term-label font-bold"><i class="ph-bold ${s[2]} text-sm text-lect-teal"></i>${i + 1}. ${s[0]}</span><p class="text-xs mt-1 leading-snug text-slate-700 dark:text-slate-200">${s[1]}</p></div>`;
             const sep = i => `<div class="flex items-center justify-center text-lect-teal shrink-0" style="animation:txIn .45s ease ${i * 0.12 + 0.06}s both"><i class="ph-bold ph-arrow-right text-lg hidden md:block"></i><i class="ph-bold ph-arrow-down text-lg md:hidden"></i></div>`;
