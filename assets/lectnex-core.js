@@ -742,9 +742,9 @@
                 if (e.key !== 'Tab') return; const f = [...gv.querySelectorAll('a, button')].filter(x => x.offsetParent !== null); if (!f.length) return;
                 if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
             });
-            // na home a faixa de cotações não aparece: Ibovespa e dólar já estão no quadro do dia
+            // na home e na WIN & WDO (data-sem-faixa) a faixa de cotações não aparece: o preço do dia já está no topo da página
             let tk = document.getElementById('lx-ticker');
-            if (!tk && active !== 'mercado') { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
+            if (!tk && active !== 'mercado' && !document.body.hasAttribute('data-sem-faixa')) { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
             // celular: barra fixa no rodapé com as 4 abas principais + "Mais" (ferramentas e Academia)
             let bar = document.getElementById('lx-tabbar');
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
