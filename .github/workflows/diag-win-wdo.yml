@@ -1,0 +1,41 @@
+# TEMPORÁRIO: só existe no branch previa/win-wdo-diag. Mede as fontes do episódio (YouTube) e o widget do TradingView.
+name: Diag WIN WDO
+on:
+  push:
+    branches: [previa/win-wdo-diag]
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          C=UCRY2BZOm0vHjCX5mE3yVKYg
+          for i in 1 2 3 4; do curl -sS -m 20 -o /tmp/f.xml -w "feed %{http_code} %{size_download}\n" "https://www.youtube.com/feeds/videos.xml?channel_id=$C"; sleep 4; done
+          python3 - <<'P'
+          import re
+          s=open('/tmp/f.xml').read()
+          for e in s.split('<entry>')[1:]: print(re.findall(r'<yt:videoId>(.*?)<',e)[0], re.findall(r'<published>(.*?)<',e)[0], re.findall(r'<title>(.*?)<',e)[0])
+          P
+          curl -sSL -m 20 -A 'Mozilla/5.0' -H 'Accept-Language: pt-BR' -o /tmp/s.html -w "shorts %{http_code} %{size_download} %{url_effective}\n" "https://www.youtube.com/channel/$C/shorts"
+          grep -oE '"videoId":"[A-Za-z0-9_-]{11}"' /tmp/s.html | sort -u | head -40
+          for v in w1m2t12VVNA IORjcSoEQbU; do
+            curl -sS -m 20 -w "\noembed %{http_code}\n" "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/shorts/$v"
+            for t in oardefault oar2 maxresdefault hq720 hqdefault; do curl -sS -m 20 -o /tmp/$v-$t.jpg -w "$t %{http_code} %{size_download}\n" "https://i.ytimg.com/vi/$v/$t.jpg"; file /tmp/$v-$t.jpg; done
+            curl -sSL -m 20 -A 'Mozilla/5.0' "https://www.youtube.com/shorts/$v" | grep -oE '"lengthSeconds":"[0-9]+"|"publishDate":"[^"]*"|"playableInEmbed":(true|false)|"playabilityStatus":\{"status":"[A-Z_]+"' | sort -u
+          done
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8766 >/dev/null 2>&1 & sleep 1
+          node tests/diag_tv.cjs "$RUNNER_TEMP/f"
+      - if: always()
+        run: |
+          mkdir -p /tmp/g && cd /tmp/g && git init -q -b previa/win-wdo-fotos && cp "$RUNNER_TEMP"/f/*.png /tmp/w1m2t12VVNA-*.jpg . ; git add .
+          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Fotos da prévia (temporário)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previa/win-wdo-fotos
