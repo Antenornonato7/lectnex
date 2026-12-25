@@ -3,11 +3,10 @@
 // Patrimônio, rentabilidade e IR são calculados no PRO ao abrir (com cotações); o aviso só traz números que dependem das movimentações.
 // "Verify JWT" desligado: a autenticação é o cabeçalho x-lx-cron (comparado por hash SHA-256 com public.pro_cron_segredo).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
-// o mesmo cálculo do PRO (pro/calc.js, versão fixada): IR do swing trade e do day trade
-import 'https://raw.githubusercontent.com/Antenornonato7/lectnex/1c68ede1d7c15f203dc5e9a7344ad986d7567521/pro/calc.js';
+// o mesmo cálculo do PRO (pro/calc.js, versão fixada): apuração única de IR (swing trade, day trade e DARF do mês)
+import 'https://raw.githubusercontent.com/Antenornonato7/lectnex/b75ddc9b9a94b818d77a0a90e74912fbe55859a3/pro/calc.js';
 // deno-lint-ignore no-explicit-any
-type MesIR = { mes: string; darf: number; devido: number; vencimento: string };
-const LXCalc = (globalThis as any).LXCalc as { irMensal: (m: unknown[], c: (id: string) => string | null) => { meses: MesIR[]; dtOps: { data: string; liq: number }[] }; irDayTrade: (t: { data: string; liq: number }[]) => MesIR[]; darfMensal: (sw: MesIR[], dt: MesIR[]) => { mes: string; sw: number; dt: number; acumAnterior: number; darf: number; vencimento: string }[] };
+const LXCalc = (globalThis as any).LXCalc as { apuracaoIR: (m: unknown[], a: { id: string; classe: string }[], t: { data: string; liq: number }[]) => { darf: { mes: string; sw: number; dt: number; acumAnterior: number; darf: number; vencimento: string }[] } };
 
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const brl = (v: number) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -72,12 +71,10 @@ async function lembreteDarf(sb: any, app: string, key: string) {
             sb.from('pro_ativos').select('id, classe').eq('user_id', uid),
         // .neq('ir', false): trades de mesa proprietária/simulador não entram no DARF
             sb.from('pro_trades').select('data, direcao, entrada, saida, multiplicador, contratos, custos').eq('user_id', uid).neq('ir', false)]);
-        const cl = new Map((ats || []).map((a: { id: string; classe: string }) => [a.id, a.classe]));
-        const rm = LXCalc.irMensal(movs || [], (id: string) => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' } as Record<string, string>)[cl.get(id) as string] || null);
         const liq = (t: { direcao: string; entrada: number; saida: number; multiplicador: number; contratos: number; custos: number }) => (Number(t.saida) - Number(t.entrada)) * (t.direcao === 'venda' ? -1 : 1) * Number(t.multiplicador) * Number(t.contratos) - (Number(t.custos) || 0);
-        const dts = LXCalc.irDayTrade((tr || []).map((t: { data: string } & Parameters<typeof liq>[0]) => ({ data: t.data, liq: liq(t) })).concat(rm.dtOps || []));
+        const trades = (tr || []).map((t: { data: string } & Parameters<typeof liq>[0]) => ({ data: t.data, liq: liq(t) }));
         // DARF único 6015: swing + day trade (futuros e ações no mesmo dia), mínimo de R$ 10 sobre a soma
-        const df = LXCalc.darfMensal(rm.meses, dts).find((m) => m.mes === mes);
+        const df = LXCalc.apuracaoIR(movs || [], (ats || []) as { id: string; classe: string }[], trades).darf.find((m) => m.mes === mes);
         const vSw = df && df.darf ? Math.round((df.sw + df.acumAnterior) * 100) / 100 : 0, vDt = df && df.darf ? df.dt : 0, total = df ? df.darf : 0;
         if (!total) { out.push('sem DARF'); continue; }
         const venc = df ? df.vencimento : '', faltam = diasUteisAte(agora, venc);
