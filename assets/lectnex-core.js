@@ -1195,14 +1195,17 @@
         const head = document.getElementById('lx-header'); if (!head) return null;
         let el = document.getElementById('lx-next'); if (el) return el;
         const st = LX.sessionStatus('b3f'); let lembrado = false;
-        try { lembrado = localStorage.getItem(NB_CHAVE) === '1'; } catch (_) { }
+        lembrado = nextLembrado();
         if (!forcar && st.state !== 'open' && st.state !== 'pre' && !lembrado) return null;
         el = document.createElement('div'); el.id = 'lx-next'; el.className = NB_BASE + ' text-slate-500';
         el.innerHTML = '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2"><i class="ph-bold ph-timer text-lect-orange"></i>carregando agenda…</div>';
         head.insertAdjacentElement('afterend', el);
         return el;
     }
-    function nextLembra(v) { try { localStorage.setItem(NB_CHAVE, v ? '1' : '0'); } catch (_) { } }
+    // Guarda até quando a faixa deve continuar aparecendo (meia hora a partir da última vez em que apareceu). Serve para a próxima
+    // página já nascer com o espaço dela, mesmo quando o estado do pregão só fica conhecido depois de a página ser montada.
+    function nextLembra(v) { try { localStorage.setItem(NB_CHAVE, v ? String(Date.now() + 30 * 60000) : '0'); } catch (_) { } }
+    function nextLembrado() { try { return +localStorage.getItem(NB_CHAVE) > Date.now(); } catch (_) { return false; } }
     /* Modo pregão: das 8h55 ao fechamento dos futuros (18h25), em dia de pregão, a faixa vira um painel do dia:
        status e tempo até o fechamento, contratos vigentes, contagem até o próximo dado forte e atalho para o Plano do Dia. */
     function modoPregao(el, ev, now) {
@@ -1229,7 +1232,7 @@
         const now = Date.now();
         const ev = calEvs.map(e => ({ e, t: evTime(e) })).filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t > now - 5 * 60e3 && x.t - now < 36 * 3600e3 && !(x.e.resultado != null && x.e.resultado !== '')).sort((a, b) => a.t - b.t)[0];
         const st = LX.sessionStatus('b3f'), pregao = st.state === 'open' || st.state === 'pre';
-        nextLembra(!!ev);
+        nextLembra(pregao || !!ev);
         // sem pregão e sem dado forte à vista: a faixa não aparece
         if (!pregao && !ev) { const velha = document.getElementById('lx-next'); if (velha && !velha.style.display) velha.remove(); return; /* a da home é fixa e escondida: fica */ }
         const el = nextSlot(true);
@@ -1666,7 +1669,7 @@
     // o espaço dela já fica reservado embaixo do cabeçalho vazio, e a página não desce 26 px quando o cabeçalho é montado.
     try {
         const st0 = LX.sessionStatus('b3f');
-        if (!document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || localStorage.getItem(NB_CHAVE) === '1')) document.documentElement.classList.add('lx-com-faixa');
+        if (!document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || nextLembrado())) document.documentElement.classList.add('lx-com-faixa');
     } catch (_) { }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

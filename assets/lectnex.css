@@ -1121,3 +1121,12 @@ html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :
 }
 /* Academia no celular: rótulo do botão principal em uma linha */
 @media (max-width: 639px) { .ac-so-pc { display: none; } }
+
+/* "O que mexeu hoje": enquanto as manchetes carregam, os blocos que o script preenche já ocupam a altura que costumam ter,
+   para a página não pular. Vale só durante a carga (lista ainda vazia); depois cada bloco fica do tamanho do conteúdo. */
+main:has(#mc-lista:empty) #mc-temas:empty { min-height: 268px; }
+main:has(#mc-lista:empty) #mc-padrao:empty { min-height: 472px; }
+#mc-lista:empty { min-height: 100vh; }
+@media (min-width: 640px) { main:has(#mc-lista:empty) #mc-temas:empty { min-height: 176px; } main:has(#mc-lista:empty) #mc-padrao:empty { min-height: 400px; } }
+@media (min-width: 768px) { main:has(#mc-lista:empty) #mc-temas:empty { min-height: 130px; } main:has(#mc-lista:empty) #mc-padrao:empty { min-height: 238px; } }
+@media (min-width: 1024px) { main:has(#mc-lista:empty) #mc-temas:empty { min-height: 84px; } main:has(#mc-lista:empty) #mc-padrao:empty { min-height: 214px; } }
