@@ -1,0 +1,31 @@
+ok   sem internet: o terminal abre em 172 ms
+ok   conexão pendurada: o terminal abre em 1179 ms
+ok   diz "Sem conexão" e continua no terminal
+ok   avisa que está conectando
+ok   nenhum preço, saldo ou variação na tela enquanto não chega
+ok   dá para trocar de área enquanto espera
+ok   depois de 5 s diz que o sinal está fraco
+ok   com sinal bom não aparece aviso nenhum
+ok   a tela diz de que horas são os números
+ok   quando o sinal volta, os números entram sozinhos
+ok   nenhuma gravação apaga as preferências (1 gravações)
+ok   o botão de privacidade tocado antes de carregar vale depois
+ok   tentar de novo sem rede mantém os números e o aviso
+ok   voltou a rede: atualiza e o aviso some
+ok   app que volta depois de 20 min avisa a hora dos números enquanto atualiza
+ok   sessão vencida e sem internet: não manda para o login
+ok   a sessão continua guardada
+ok   renova a sessão e carrega quando o sinal volta
+ok   encerrar sessão sem internet tira a sessão do aparelho
+ok   depois de sair, abre no login
+ok   terminou de atualizar: aviso some
+ok   com sinal bom abre a versão nova na hora
+ok   conta convidada: a abertura não mostra a tela só do dono
+ok   com sinal fraco abre a guardada
+ok   acesso retirado: fecha o terminal e esquece o aparelho
+ok   e oferece "Atualizar" quando a nova termina de baixar
+ok   tocar em Atualizar abre a nova
+ok   versão nova pela metade não abre: fica a completa
+ok   cache só com arquivos do app (37)
+ok   nada financeiro em localStorage
+PRO COM SINAL FRACO OK (webkit)
