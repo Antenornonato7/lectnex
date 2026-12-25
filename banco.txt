@@ -1,0 +1,413 @@
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  relation "pro_autorizados" already exists, skipping
+  relation "pro_acessos" already exists, skipping
+  relation "pro_acessos_quando" already exists, skipping
+  relation "pro_acessos_user" already exists, skipping
+  relation "pro_config" already exists, skipping
+  relation "pro_migracoes" already exists, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  relation "pro_carteiras" already exists, skipping
+  relation "pro_ativos" already exists, skipping
+  relation "pro_movimentacoes" already exists, skipping
+  relation "pro_mov_user_data" already exists, skipping
+  relation "pro_mov_ativo" already exists, skipping
+  relation "pro_mov_historico" already exists, skipping
+  relation "pro_mov_hist_user" already exists, skipping
+  column "rf_vencimento" of relation "pro_ativos" already exists, skipping
+  column "rf_indexador" of relation "pro_ativos" already exists, skipping
+  column "rf_taxa" of relation "pro_ativos" already exists, skipping
+  column "rf_emissor" of relation "pro_ativos" already exists, skipping
+  column "rf_liquidez" of relation "pro_ativos" already exists, skipping
+  column "rf_carencia" of relation "pro_ativos" already exists, skipping
+  column "rf_fgc" of relation "pro_ativos" already exists, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  relation "pro_trades" already exists, skipping
+  relation "pro_trades_user_data" already exists, skipping
+  relation "pro_trades_historico" already exists, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  relation "pro_webhook_tokens" already exists, skipping
+  relation "pro_sinais" already exists, skipping
+  relation "pro_sinais_user_recebido" already exists, skipping
+  relation "pro_webhook_falhas" already exists, skipping
+  relation "pro_webhook_falhas_quando" already exists, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  relation "pro_lectnex_estados" already exists, skipping
+  relation "pro_lectnex_estados_user_barra" already exists, skipping
+  column "sinal_id" of relation "pro_trades" already exists, skipping
+  relation "pro_trades_sinal_unico" already exists, skipping
+  column "cnpj_fundo" of relation "pro_ativos" already exists, skipping
+  ok  bloqueado: anônimo lê preferências (permission denied for table pro_config)
+  ok  bloqueado: anônimo lê acessos (permission denied for table pro_acessos)
+  ok  bloqueado: anônimo lê lista de autorizados (permission denied for table pro_autorizados)
+  ok  bloqueado: anônimo grava acesso (permission denied for function lx_registrar_acesso)
+  ok  bloqueado: anônimo chama lx_autorizado (permission denied for function lx_autorizado)
+  ok  anônimo faz ping: ok
+  ok  intruso é autorizado?: false
+  ok  intruso registra login: false
+  ok  intruso vê preferências (até as dele): 0
+  ok  intruso vê acessos: 0
+  ok  bloqueado: intruso cria preferências (new row violates row-level security policy for table "pro_config")
+  ok  bloqueado: intruso lê lista de autorizados (permission denied for table pro_autorizados)
+  ok  bloqueado: intruso se autoriza (permission denied for table pro_autorizados)
+  ok  bloqueado: intruso apaga o registro (permission denied for table pro_acessos)
+  ok  e-mail não confirmado é autorizado?: false
+  ok  conta e-mail/senha com endereço autorizado: false
+  ok  dono é autorizado?: true
+  ok  dono registra login: true
+  ok  dono vê só as próprias preferências: 1
+  ok  bloqueado: dono passa a linha para outro usuário (new row violates row-level security policy for table "pro_config")
+  ok  dono vê o registro de acessos (inclui a tentativa do intruso): 2
+  ok  bloqueado: dono apaga o registro pela API (permission denied for table pro_acessos)
+  ok  bloqueado: 21º evento no mesmo minuto (muitas requisições; tente em um minuto)
+  ok  dono com 2º fator, sessão aal1: false
+  ok  dono aal1 vê preferências: 0
+  ok  dono com 2º fator, sessão aal2: true
+  ok  dono aal2 vê preferências: 1
+  ok  dono grava movimentação: 1
+  ok  bloqueado: movimentação duplicada (duplicate key value violates unique constraint "pro_movimentacoes_user_id_assinatura_key")
+  ok  dono vê só a própria carteira: 1
+  ok  bloqueado: dono aponta para carteira de outro usuário (carteira ou ativo inválido)
+  ok  bloqueado: quantidade negativa (new row for relation "pro_movimentacoes" violates check constraint "pro_movimentacoes_quantidade_check")
+  ok  dono grava avaliação (0004): 1
+  ok  dono grava dados de renda fixa (0005): cdi110.0000
+  ok  bloqueado: indexador inválido (new row for relation "pro_ativos" violates check constraint "pro_ativos_rf_indexador_check")
+  ok  histórico registra inserções e alteração: 3
+  ok  bloqueado: apagar o histórico pela API (permission denied for table pro_mov_historico)
+  ok  intruso vê movimentações: 0
+  ok  intruso vê carteiras (até a dele): 0
+  ok  intruso vê histórico: 0
+  ok  bloqueado: intruso cadastra ativo (new row violates row-level security policy for table "pro_ativos")
+  ok  intruso altera renda fixa do dono: 0
+  ok  intruso apaga movimentações do dono: 0
+  ok  dono cadastra CRA (0007): 1
+  ok  bloqueado: classe inexistente (new row for relation "pro_ativos" violates check constraint "pro_ativos_classe_check")
+  ok  dono grava operação no diário: 1
+  ok  diário guarda histórico (insert + update): 2
+  ok  bloqueado: direção inválida (new row for relation "pro_trades" violates check constraint "pro_trades_direcao_check")
+  ok  bloqueado: contratos zero (new row for relation "pro_trades" violates check constraint "pro_trades_contratos_check")
+  ok  intruso vê o diário do dono: 0
+  ok  intruso vê o histórico do diário: 0
+  ok  intruso apaga o diário do dono: 0
+  ok  bloqueado: intruso grava no diário (new row violates row-level security policy for table "pro_trades")
+  ok  bloqueado: anônimo lê o diário (permission denied for table pro_trades)
+  ok  dono cria token do webhook: 1
+  ok  bloqueado: token sem formato de hash (new row for relation "pro_webhook_tokens" violates check constraint "pro_webhook_tokens_token_hash_check")
+  ok  bloqueado: dono troca o hash do token (permission denied for table pro_webhook_tokens)
+  ok  dono revoga o token: 1
+  ok  bloqueado: página grava sinal (só a função pode) (permission denied for table pro_sinais)
+  ok  função lê o token pelo hash: 1
+  ok  bloqueado: função troca o hash do token (permission denied for table pro_webhook_tokens)
+  ok  bloqueado: função apaga sinais (permission denied for table pro_sinais)
+  ok: sinal duplicado recusado (dedupe)
+  ok  dono lê os próprios sinais: 1
+  ok  dono vê só as próprias falhas: 1
+  ok  intruso vê sinais do dono: 0
+  ok  intruso vê tokens do dono: 0
+  ok  intruso vê falhas: 0
+  ok  bloqueado: anônimo lê sinais (permission denied for table pro_sinais)
+  ok  bloqueado: anônimo lê tokens (permission denied for table pro_webhook_tokens)
+  ok  dono lê o estado do painel: 1
+  ok  bloqueado: página grava estado (só a função pode) (permission denied for table pro_lectnex_estados)
+  ok  dono confirma operação ligada ao sinal: 1
+  ok  bloqueado: mesmo sinal confirmado duas vezes (duplicate key value violates unique constraint "pro_trades_sinal_unico")
+  ok  intruso vê o painel do dono: 0
+  ok  dono grava o CNPJ do fundo (0012): 1
+  ok  bloqueado: CNPJ com pontuação (new row for relation "pro_ativos" violates check constraint "pro_ativos_cnpj_fundo_check")
+TODOS OS TESTES DE SEGURANÇA PASSARAM
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  policy "site_notas_publico" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_ler" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_criar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_mudar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_apagar" for relation "public.site_notas" does not exist, skipping
+  trigger "site_notas_tocar" for relation "public.site_notas" does not exist, skipping
+  constraint "pro_autorizados_papel_check" of relation "pro_autorizados" does not exist, skipping
+  trigger "pro_trades_checa_sinal" for relation "public.pro_trades" does not exist, skipping
+  column "papel" of relation "pro_autorizados" already exists, skipping
+  ok  papéis na lista: dono@gmail.com = dono, ela@gmail.com = membro
+  ok  papel do dono: dono
+  ok  dono entra: true
+  ok  ela é autorizada: true
+  ok  papel dela: membro
+  ok  ela é dona?: false
+  ok  ela entra: true
+  ok  ela vê preferências do dono: 0
+  ok  ela vê carteiras do dono: 0
+  ok  ela vê ativos do dono: 0
+  ok  ela vê movimentações do dono: 0
+  ok  ela vê histórico do patrimônio do dono: 0
+  ok  ela vê o diário do dono: 0
+  ok  ela vê o histórico do diário do dono: 0
+  ok  ela vê sinais do dono: 0
+  ok  ela vê o webhook do dono: 0
+  ok  ela vê falhas do webhook do dono: 0
+  ok  ela vê o painel LECTNEX do dono: 0
+  ok  ela vê no registro de acessos só os dela: ela@gmail.com
+  ok  ela vê da Nota do site só o que é público: nota publicada no site
+  ok  ela lê pergunta antiga do dono no Lectnex AI: 0
+  ok  ela lê pergunta nova do dono no Lectnex AI: 0
+  ok  ela lê leitura de manchete (texto público): leitura da manchete
+  ok  ela lê o Diário do mercado (texto de mercado, comum): 1
+  ok  ela altera ativo do dono: 0
+  ok  ela apaga o diário do dono: 0
+  ok  ela apaga movimentações do dono: 0
+  ok  ela muda preferências do dono: 0
+  ok  ela apaga sinais do dono: 0
+  ok  ela desliga o webhook do dono: 0
+  ok  ela muda a Nota do site: 0
+  ok  ela apaga a Nota do site: 0
+  ok  bloqueado: ela publica no site (new row violates row-level security policy for table "site_notas")
+  ok  bloqueado: ela grava carteira em nome do dono (new row violates row-level security policy for table "pro_carteiras")
+  ok  bloqueado: ela grava operação no diário do dono (new row violates row-level security policy for table "pro_trades")
+  ok  bloqueado: ela grava preferências do dono (new row violates row-level security policy for table "pro_config")
+  ok  bloqueado: ela lê a lista de autorizados (permission denied for table pro_autorizados)
+  ok  bloqueado: ela se promove a dona (permission denied for table pro_autorizados)
+  ok  bloqueado: ela autoriza outra pessoa (permission denied for table pro_autorizados)
+  ok  bloqueado: ela lê a memória do Lectnex AI direto na tabela (permission denied for table pro_ia_cache)
+  ok  bloqueado: ela aponta para a carteira do dono (carteira ou ativo inválido)
+  ok  bloqueado: ela liga operação ao sinal do dono (sinal inválido)
+  ok  ela vê só a área dela (config, carteira, ativo, movimentação, operação): 1,1,1,1,1
+  ok  ela lê a própria pergunta no Lectnex AI: resposta para ela
+  ok  dono vê só a área dele: 1,1,1,1,1
+  ok  ativo do dono intacto: PETR4
+  ok  dono vê rascunho e nota publicada: 2
+  ok  dono vê o registro de acessos de todos: 2
+  ok  dono lê a pergunta antiga: resposta antiga do dono
+  ok  dono lê a pergunta nova: resposta nova do dono
+  ok  dono lê a pergunta dela: 0
+  ok  dono continua escrevendo no site: 3
+  ok  dono liga operação ao próprio sinal: 1
+  ok  ela com 2º fator, sessão sem o código: nenhum
+  ok  ela sem o código vê a própria carteira: 0
+  ok  ela com o código vê a própria carteira: 1
+  ok  papel do intruso: nenhum
+  ok  intruso entra: false
+  ok  intruso vê acessos: 0
+  ok  intruso lê o Diário do mercado: 0
+  ok  bloqueado: anônimo pergunta o papel (permission denied for function lx_papel)
+  ok  visitante do site vê só o que está publicado (nota e abertura): 2
+  ok  cartão do dono mostra a tentativa negada: 1
+  ok  cartão do dono mostra as duas pessoas: 2
+  ok  cartão dela não mostra ninguém além dela: 0
+  ok  cartão dela mostra os acessos dela: true
+TODOS OS TESTES DE SEGURANÇA PASSARAM
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  policy "site_notas_publico" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_ler" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_criar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_mudar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_apagar" for relation "public.site_notas" does not exist, skipping
+  trigger "site_notas_tocar" for relation "public.site_notas" does not exist, skipping
+  constraint "pro_autorizados_papel_check" of relation "pro_autorizados" does not exist, skipping
+  trigger "pro_trades_checa_sinal" for relation "public.pro_trades" does not exist, skipping
+  trigger "lx_aviso_novo_membro" for relation "public.pro_acessos" does not exist, skipping
+  ok  dono entra: true
+  ok  login do dono não avisa: 0
+  ok  intruso entra: false
+  ok  intruso não avisa: 0
+  ok  ela entra pela 1ª vez: true
+  ok  primeiro acesso dela avisa: 1
+  ok  chama a função do aviso: https://eydeezhmozolbjlwbrvv.supabase.co/functions/v1/resumo-mensal
+  ok  usa o segredo do Vault: segredo-de-teste
+  ok  tipo novo_membro: novo_membro
+  ok  nada dela vai no corpo além do tipo: {"tipo": "novo_membro"}
+  ok  ela volta: true
+  ok  ela sai: true
+  ok  ela entra de novo: true
+  ok  só o primeiro acesso avisa: 1
+  ok  login dela com pg_net fora do ar: true
+  ok  acesso registrado mesmo sem aviso: 1
+  ok  conta logada não executa o gatilho: false
+  ok  visitante não executa o gatilho: false
+  ok  função lê o papel de cada e-mail: true
+  ok  função lê quando cada um entrou: true
+  ok  função não lê o navegador: false
+  ok  função não grava acessos: false
+  ok  migração registrada: 0024_aviso_novo_membro
+  TODOS os testes do aviso de nova pessoa passaram
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  policy "site_notas_publico" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_ler" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_criar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_mudar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_apagar" for relation "public.site_notas" does not exist, skipping
+  trigger "site_notas_tocar" for relation "public.site_notas" does not exist, skipping
+  constraint "pro_autorizados_papel_check" of relation "pro_autorizados" does not exist, skipping
+  trigger "pro_trades_checa_sinal" for relation "public.pro_trades" does not exist, skipping
+  trigger "fit_dados_carimbo" for relation "public.fit_dados" does not exist, skipping
+  trigger "fit_sessoes_carimbo" for relation "public.fit_sessoes" does not exist, skipping
+  policy "fit_dados_ler" for relation "public.fit_dados" does not exist, skipping
+  policy "fit_dados_criar" for relation "public.fit_dados" does not exist, skipping
+  policy "fit_dados_mudar" for relation "public.fit_dados" does not exist, skipping
+  policy "fit_sessoes_ler" for relation "public.fit_sessoes" does not exist, skipping
+  policy "fit_sessoes_criar" for relation "public.fit_sessoes" does not exist, skipping
+  policy "fit_sessoes_mudar" for relation "public.fit_sessoes" does not exist, skipping
+  relation "fit_dados" already exists, skipping
+  relation "fit_sessoes" already exists, skipping
+  relation "fit_sessoes_pessoa_atualizado" already exists, skipping
+  ok  dono lê a rotina mais nova: 2
+  ok  dono lê os dois treinos: 2
+  ok  hora mandada pelo aparelho é trocada pela do servidor: true
+  ok  dono apaga um treino (fica marcado para o outro aparelho): 1
+  ok  bloqueado: apagar linha de verdade pelo app (permission denied for table fit_sessoes)
+  ok  bloqueado: dono grava treino na conta dela (new row violates row-level security policy for table "fit_sessoes")
+  ok  bloqueado: treino gigante (new row for relation "fit_sessoes" violates check constraint "fit_sessoes_dados_check")
+  ok  ela não vê a rotina do dono: 0
+  ok  ela não vê os treinos do dono: 0
+  ok  ela não muda treino do dono: 0
+  ok  ela não muda a rotina do dono: 0
+  ok  bloqueado: ela sobrescreve a rotina do dono (new row violates row-level security policy for table "fit_dados")
+  ok  bloqueado: ela sobrescreve um treino do dono (new row violates row-level security policy for table "fit_sessoes")
+  ok  ela grava e lê o treino dela (mesmo id do dono, sem conflito): 1
+  ok  intruso não vê treinos: 0
+  ok  bloqueado: intruso grava treino (new row violates row-level security policy for table "fit_sessoes")
+  ok  bloqueado: intruso grava rotina (new row violates row-level security policy for table "fit_dados")
+  ok  bloqueado: anônimo lê treinos (permission denied for table fit_sessoes)
+  ok  bloqueado: anônimo lê rotina (permission denied for table fit_dados)
+  ok  treinos do dono intactos: s1=A,s2=apagado
+TODOS OS TESTES DE SEGURANÇA PASSARAM
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  policy "site_notas_publico" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_ler" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_criar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_mudar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_apagar" for relation "public.site_notas" does not exist, skipping
+  trigger "site_notas_tocar" for relation "public.site_notas" does not exist, skipping
+  constraint "pro_autorizados_papel_check" of relation "pro_autorizados" does not exist, skipping
+  trigger "pro_trades_checa_sinal" for relation "public.pro_trades" does not exist, skipping
+  constraint "pro_movimentacoes_evento_check" of relation "pro_movimentacoes" does not exist, skipping
+  column "evento" of relation "pro_movimentacoes" already exists, skipping
+  relation "pro_mov_evento_unico" already exists, skipping
+  ok  bloqueado: a mesma parcela duas vezes na mesma carteira (duplicate key value violates unique constraint "pro_mov_evento_unico")
+  ok  outra carteira e lançamentos à mão (sem evento) entram normalmente: 4
+  ok  bloqueado: origem desconhecida (new row for relation "pro_movimentacoes" violates check constraint "pro_movimentacoes_origem_check")
+  ok  corrigido continua com a chave: rendimento|2026-11-30|2026-12-14
+  ok  apagado fica no histórico com a chave: rendimento|2026-11-30|2026-12-14
+  ok  ela não vê os proventos do dono: 0
+  ok  ela não vê o histórico do dono: 0
+  ok  ela tem o próprio provento: 1
+  TODOS OS TESTES DOS PROVENTOS NO BANCO PASSARAM
+  policy "pro_acessos_ler" for relation "public.pro_acessos" does not exist, skipping
+  policy "pro_config_ler" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_criar" for relation "public.pro_config" does not exist, skipping
+  policy "pro_config_mudar" for relation "public.pro_config" does not exist, skipping
+  trigger "pro_mov_assinar" for relation "public.pro_movimentacoes" does not exist, skipping
+  trigger "pro_mov_hist" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_carteiras_dono" for relation "public.pro_carteiras" does not exist, skipping
+  policy "pro_ativos_dono" for relation "public.pro_ativos" does not exist, skipping
+  policy "pro_movimentacoes_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_mov_historico_ler" for relation "public.pro_mov_historico" does not exist, skipping
+  trigger "pro_mov_checa_dono" for relation "public.pro_movimentacoes" does not exist, skipping
+  policy "pro_trades_dono" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_trades_historico_ler" for relation "public.pro_trades_historico" does not exist, skipping
+  trigger "pro_trades_hist" for relation "public.pro_trades" does not exist, skipping
+  policy "pro_webhook_tokens_dono" for relation "public.pro_webhook_tokens" does not exist, skipping
+  policy "pro_sinais_ler" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_sinais_apagar" for relation "public.pro_sinais" does not exist, skipping
+  policy "pro_webhook_falhas_ler" for relation "public.pro_webhook_falhas" does not exist, skipping
+  policy "pro_lectnex_estados_ler" for relation "public.pro_lectnex_estados" does not exist, skipping
+  policy "site_notas_publico" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_ler" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_criar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_mudar" for relation "public.site_notas" does not exist, skipping
+  policy "site_notas_dono_apagar" for relation "public.site_notas" does not exist, skipping
+  trigger "site_notas_tocar" for relation "public.site_notas" does not exist, skipping
+  constraint "pro_autorizados_papel_check" of relation "pro_autorizados" does not exist, skipping
+  trigger "pro_trades_checa_sinal" for relation "public.pro_trades" does not exist, skipping
+  constraint "pro_movimentacoes_evento_check" of relation "pro_movimentacoes" does not exist, skipping
+  ok  antes da 0028, permissões abertas (3 funções × 2 papéis): 6
+  ok  depois da 0028, permissões abertas: 0
+  ok  migração registrada uma vez: 1
+  ok  o histórico registra criar, mudar e apagar: insert,update,delete
+  ok  operação do diário é gravada: 1
+  ok  bloqueado: operação ligada a sinal que não é da pessoa (sinal inválido)
+  ok  bloqueado: dono chamando a função interna direto (permission denied for function lx_mov_historico)
+  ok  bloqueado: lançamento na carteira de outra pessoa (carteira ou ativo inválido)
+  ok  bloqueado: visitante chamando a função interna (permission denied for function lx_trade_checa_sinal)
+  TODOS OS TESTES DAS FUNÇÕES INTERNAS PASSARAM
