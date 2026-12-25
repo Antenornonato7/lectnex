@@ -1,0 +1,52 @@
+ok  sem configuração: mostra "configuração pendente"
+ok  sem login: botão "Entrar com Google"
+ok  conta não autorizada: "Acesso negado" com o e-mail
+ok  intruso não vê o terminal
+ok  intruso é desconectado (logout no Supabase)
+ok  nenhuma tabela privada consultada para o intruso
+ok  dono (1440px): terminal aberto
+ok  1440px sem rolagem lateral
+ERRO visão geral
+ok  Ctrl+K abre a busca
+ok  busca acha o Lectnex AI (assistente)
+ok  Lectnex AI abre o assistente (Gemini) com o aviso de privacidade
+ERRO menu: LaboratórioLectnex AIBacktestsAnálise quantitativaDocumentosImportaçãoCentral de alertasFerramentasVisão geral clássicaResearchLaboratórioConfiguraçõesRecolher menu
+ERRO privacidade
+ok  página Fontes de dados
+ok  página Segurança com o registro de acessos
+ok  dono (390px): terminal aberto
+ok  390px sem rolagem lateral
+ok  celular: central "Mais" lista os módulos e tocar navega
+ok  celular: barra inferior leva ao Trading Desk
+ok  dono (360px): terminal aberto
+ok  360px sem rolagem lateral
+ERRO patrimônio: CarteiraCarteiraPatrimônio · Alocação · Rentabilidade · ProventosResumoPosiçõesProventosPatrimônioRentabilidadeAnáliseLançamentosDARFIRPFMetasRenda fixaCâmbioSeção da carteiraResumoPosiçõesPatrimônioProventosCâmbioRentabilidadeAnáliseMetasLançamentosDARFIRPFRenda fixaBrasil R$EUA US$
+            Só 
+ok  proventos R$ 50,00
+ok  sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00
+ERRO evolução: Evolução patrimonial 3 MESES · DESDE OUT/26 12 meses2026Desde o início PatrimônioR$ 19.137,00 Aportes líquidosR$ 18.000,00 Ganho (patrimônio − aportes)R$ 1.137,00 Rentabilidade no período+6,80% CDI · IPCA no período+1,10% · +0,30% Ibovespa · IFIX no período+2,94% · +1,84% PatrimônioAportes acumulados out/26: patrimônio R$ 10.000,00 · aportes acumulados R$ 10.000,00 nov/26: patrimônio R$ 18.640,00 · aportes acumulados R$ 18.000,00 dez/26: patrimônio R$ 19.137,00 · aportes acumulados R$ 18.000,00 out/26nov/26dez/26 Sua carteiraCDIIPCAIbovespaIFIX out/26nov/26dez/26 MêsPatrimônioAporteProventosRentab. mêsCDI mêsIbovespa mêsIFIX mêsAcumulado dez/26R$ 19.137,00——+2,67%———+6,80%nov/26R$ 18.640,00R$ 8.000,00R$ 50,00+4,03%—+3,96%+0,84%+4,03%out/26R$ 10.000,00R$ 10.000,00—0,00%+1,10%−0,98%+0,99%0,00% Como é calculadoRentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e r
+ok  filtro de período troca a janela (2026)
+ok  Meus ativos: PETR4 e Tesouro "informado 25/11"
+ok  "Atualizar valor" abre o formulário já preenchido
+ok  Internacional: AAPL US$ 2.000 = R$ 11.000, resultado US$ 500
+ok  Renda fixa: IPCA + 6,20%, vencimento 15/05/2035
+ok  editar dados da renda fixa abre o formulário
+ok  Dividendos: gráfico e R$ 50,00 recebidos
+ok  busca oferece "Adicionar PETR4 aos favoritos"
+ok  Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)
+ok  tirar da lista remove o ativo
+ok  Visão geral "Mesa": posições, dia de trader e agenda reais
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-vmoe="USD"]')
+
+    at /home/runner/work/lectnex/antes/tests/pro/ui.cjs:126:80 {
+  log: [ `  - waiting for locator('[data-vmoe="USD"]')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
