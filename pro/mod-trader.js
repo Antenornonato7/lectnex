@@ -23,7 +23,9 @@
     const contaDe = (ctx, t) => t.conta || contaPadrao(ctx);
     const contaIR = (ctx, nome) => { const c = contas(ctx).find(x => x.nome === nome); return c ? c.ir !== false : true; };
     function visiveis(ctx, T) { const f = ctx.PREFS.contaFiltro; return f ? T.filter(t => contaDe(ctx, t) === f) : T; }
-    async function tradesIR(ctx) { return (await trades(ctx)).filter(t => t.ir !== false); }   // mesa proprietária não entra no IR
+    // mesa proprietária não entra no IR; operação antiga sem conta gravada é da conta padrão (o IRRF de 1% é por corretora:
+    // sem isso ela contava como "outra corretora" e o ganho de uma não abatia a perda da outra no mesmo dia)
+    async function tradesIR(ctx) { return (await trades(ctx)).filter(t => t.ir !== false).map(t => t.conta ? t : Object.assign({}, t, { conta: contaDe(ctx, t) })); }
     function barraContas(ctx, T) {
         const usadas = new Set(T.map(t => contaDe(ctx, t))), lista = contas(ctx).filter(c => usadas.has(c.nome) || c.nome === ctx.PREFS.contaFiltro);
         if (lista.length < 2 && !ctx.PREFS.contaFiltro) return '';
@@ -680,5 +682,5 @@
         };
         function $id(i) { return document.getElementById(i); }
     }
-    window.LXPRO_TRADER = { trades, tradesIR, metricas, risco, calc, ATIVOS, contas, contaDe, contaIR };
+    window.LXPRO_TRADER = { trades, tradesIR, metricas, risco, calc, ATIVOS, contas, contaDe, contaIR, visiveis, barraContas, ligarContas };
 })();

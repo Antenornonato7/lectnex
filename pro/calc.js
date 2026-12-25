@@ -2,6 +2,9 @@
    Preço médio ponderado por ativo, somando todas as carteiras (como a Receita Federal pede para ações):
    - compra, saldo inicial e transferência de entrada: quantidade += q; custo += q·preço + taxas
    - venda: resultado realizado += q·preço − taxas − q·preço médio; custo −= q·preço médio (preço médio não muda)
+   - day trade (compra e venda do mesmo ativo, no mesmo dia, na mesma carteira): só a quantidade casada; o resultado
+     (venda − compra − taxas proporcionais) vai para o realizado e NÃO mexe no preço médio do que já estava em carteira.
+     É a mesma regra do irMensal, para o custo de Bens e Direitos e o preço médio do Patrimônio baterem com o IR
    - transferência de saída: sai a quantidade ao preço médio, sem resultado
    - desdobramento (fator f): quantidade × f, custo igual · grupamento (fator f): quantidade ÷ f, custo igual
    - bonificação: quantidade += q; custo += q·preço atribuído pela empresa
@@ -16,24 +19,45 @@
     const R2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
     const RQ = v => Math.round(v * 1e10) / 1e10;
     const ORDEM = { desdobramento: -1, grupamento: -1, bonificacao: -1, saldo_inicial: 0, transferencia_entrada: 1, compra: 2, venda: 5, transferencia_saida: 6, amortizacao: 7, dividendo: 8, jcp: 8, rendimento: 8, taxa: 9, imposto: 9, avaliacao: 10 };
+    const ordenar = movs => [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
+    // day trade = compra e venda do mesmo ativo, no mesmo dia, NA MESMA corretora (carteira); só a quantidade casada (o menor dos dois lados)
+    const chaveDT = m => m.ativo_id + '|' + m.data + '|' + (m.carteira_id || '');
+    function gruposDT(lista) {
+        const G = new Map();
+        lista.forEach(m => { if (m.tipo !== 'compra' && m.tipo !== 'venda') return; const g = G.get(chaveDT(m)) || { qc: 0, vc: 0, tc: 0, qv: 0, vv: 0, tv: 0 }; G.set(chaveDT(m), g);
+            const q = Number(m.quantidade || 0), v = q * Number(m.preco || 0), t = Number(m.taxas || 0); if (m.tipo === 'compra') { g.qc += q; g.vc += v; g.tc += t; } else { g.qv += q; g.vv += v; g.tv += t; } });
+        G.forEach(g => { g.dq = Math.min(g.qc, g.qv); g.fc = g.qc ? g.dq / g.qc : 0; g.fv = g.qv ? g.dq / g.qv : 0;
+            // resultado da parte casada: vendas − compras, com as taxas proporcionais
+            g.res = g.dq > 0 ? R2(g.dq * (g.vv / g.qv) - g.dq * (g.vc / g.qc) - g.tv * g.fv - g.tc * g.fc) : 0; });
+        return G;
+    }
     function posicoes(movs) {
         const por = new Map();
-        const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
+        const lista = ordenar(movs), G = gruposDT(lista), feitoDT = new Set();
         for (const m of lista) {
             const k = m.ativo_id;
             if (!por.has(k)) por.set(k, { ativo_id: k, qtd: 0, custo: 0, realizado: 0, proventos: 0, custos: 0, compras: 0, vendas: 0, erros: [], primeira: m.data, ultima: m.data, porCarteira: {} });
-            const p = por.get(k), q = Number(m.quantidade || 0), pr = Number(m.preco || 0), v = Number(m.valor || 0), tx = Number(m.taxas || 0);
+            const p = por.get(k), pr = Number(m.preco || 0), v = Number(m.valor || 0);
+            let q = Number(m.quantidade || 0), tx = Number(m.taxas || 0);
             p.ultima = m.data;
+            const g = (m.tipo === 'compra' || m.tipo === 'venda') ? G.get(chaveDT(m)) : null;
+            if (g && g.dq > 0) {
+                if (m.tipo === 'compra') p.compras = R2(p.compras + q * pr + tx); else p.vendas = R2(p.vendas + q * pr - tx);   // totais do extrato: a operação inteira
+                if (!feitoDT.has(chaveDT(m))) { feitoDT.add(chaveDT(m)); p.realizado = R2(p.realizado + g.res); }
+                const f = m.tipo === 'compra' ? g.fc : g.fv; q = RQ(q * (1 - f)); tx = tx * (1 - f);   // só o que sobra mexe na posição e no preço médio
+                if (q <= 1e-12) continue;
+            }
+            const dt = !!(g && g.dq > 0);
             const pc = p.porCarteira[m.carteira_id] = p.porCarteira[m.carteira_id] || 0;
             const pm = p.qtd > 0 ? p.custo / p.qtd : 0;
             switch (m.tipo) {
                 case 'compra': case 'saldo_inicial': case 'transferencia_entrada':
                     p.qtd = RQ(p.qtd + q); p.custo = p.custo + q * pr + tx; p.porCarteira[m.carteira_id] = RQ(pc + q);
-                    if (m.tipo === 'compra') p.compras = R2(p.compras + q * pr + tx);
+                    if (m.tipo === 'compra' && !dt) p.compras = R2(p.compras + q * pr + tx);
                     break;
                 case 'venda': case 'transferencia_saida':
                     if (q > p.qtd + 1e-9) { p.erros.push(`${m.data}: ${m.tipo === 'venda' ? 'venda' : 'saída'} de ${q} maior que a posição de ${p.qtd}`); break; }
-                    if (m.tipo === 'venda') { p.realizado = R2(p.realizado + q * pr - tx - q * pm); p.vendas = R2(p.vendas + q * pr - tx); }
+                    if (m.tipo === 'venda') { p.realizado = R2(p.realizado + q * pr - tx - q * pm); if (!dt) p.vendas = R2(p.vendas + q * pr - tx); }
                     p.custo = p.custo - q * pm; p.qtd = RQ(p.qtd - q); p.porCarteira[m.carteira_id] = RQ(pc - q);
                     if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
                     break;
@@ -69,6 +93,19 @@
     function serieMensal(movs, meses, precoMes) {
         const brl = movs.map(m => m.fx ? Object.assign({}, m, { preco: Number(m.preco || 0) * m.fx, valor: Number(m.valor || 0) * m.fx, taxas: Number(m.taxas || 0) * m.fx }) : m);
         const out = []; let vAnt = 0, acum = 1, aportesAcum = 0, posAnt = new Map();
+        // a janela pode começar depois da primeira movimentação (60 meses no mensal, 260 pregões no diário): o período de abertura parte do
+        // valor da carteira no período anterior (preço do mês/dia anterior; sem preço, valor informado ou custo) e do que já tinha sido aplicado.
+        // Sem isso o 1º período media o retorno só sobre o aporte dele (R$ 100 mil de carteira + R$ 1 mil de aporte virava +10.000%).
+        if (meses.length) {
+            const nk0 = meses[0].length, antes = brl.filter(m => m.data.slice(0, nk0) < meses[0]);
+            if (antes.length) {
+                const d0 = nk0 === 7 ? new Date(Date.UTC(+meses[0].slice(0, 4), +meses[0].slice(5, 7) - 2, 1)) : new Date(Date.parse(meses[0] + 'T12:00:00Z') - 864e5), k0 = d0.toISOString().slice(0, nk0);
+                posAnt = posicoes(antes);
+                for (const p of posAnt.values()) { if (p.qtd <= 0) continue; const c = precoMes ? precoMes(p.ativo_id, k0) : null; vAnt += c != null ? p.qtd * c : (p.valorInformado != null ? p.valorInformado : p.custo); }
+                for (const m of antes) { const q = Number(m.quantidade || 0), pr = Number(m.preco || 0), tx = Number(m.taxas || 0);
+                    if (['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo)) aportesAcum += q * pr + tx; else if (m.tipo === 'venda') aportesAcum -= q * pr - tx; else if (m.tipo === 'transferencia_saida') aportesAcum -= q * pr; }
+            }
+        }
         for (const mes of meses) {
             const nk = mes.length, ate = brl.filter(m => m.data.slice(0, nk) <= mes), doMes = brl.filter(m => m.data.slice(0, nk) === mes);   // mes = "AAAA-MM" (mensal) ou "AAAA-MM-DD" (diário)
             const pos = posicoes(ate);
@@ -110,13 +147,9 @@
        - compra e venda do mesmo ativo no mesmo dia é day trade (20%) e fica de fora, com aviso
        classeDe(ativo_id) → 'acao' | 'etf' | 'bdr' | 'fii' | outra (outras ficam de fora). */
     function irMensal(movs, classeDe) {
-        const lista = [...movs].sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)));
+        const lista = ordenar(movs);
         const pos = new Map(), meses = new Map(), dt = new Set(), dtOps = [];
-        // day trade = compra e venda do mesmo ativo, no mesmo dia, NA MESMA corretora (carteira); só a quantidade casada (o menor dos dois lados)
-        const G = new Map(), gk = m => m.ativo_id + '|' + m.data + '|' + (m.carteira_id || '');
-        lista.forEach(m => { if (m.tipo !== 'compra' && m.tipo !== 'venda') return; const g = G.get(gk(m)) || { qc: 0, vc: 0, tc: 0, qv: 0, vv: 0, tv: 0 }; G.set(gk(m), g);
-            const q = Number(m.quantidade || 0), v = q * Number(m.preco || 0), t = Number(m.taxas || 0); if (m.tipo === 'compra') { g.qc += q; g.vc += v; g.tc += t; } else { g.qv += q; g.vv += v; g.tv += t; } });
-        G.forEach(g => { g.dq = Math.min(g.qc, g.qv); g.fc = g.qc ? g.dq / g.qc : 0; g.fv = g.qv ? g.dq / g.qv : 0; });
+        const G = gruposDT(lista), gk = chaveDT;
         const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, notas: {}, ops: [], dayTrade: [], dtResultado: 0 }); return meses.get(k); };
         const feitoDT = new Set();
         for (const m of lista) {
@@ -127,7 +160,7 @@
             if (g && g.dq > 0) {
                 const key = gk(m);
                 if (!feitoDT.has(key)) {   // resultado do day trade do grupo, uma vez: vendas − compras da parte casada, com as taxas proporcionais
-                    feitoDT.add(key); const res = R2(g.dq * (g.vv / g.qv) - g.dq * (g.vc / g.qc) - g.tv * g.fv - g.tc * g.fc);
+                    feitoDT.add(key); const res = g.res;
                     const M = mes(m.data.slice(0, 7)); M.dayTrade.push({ ativo_id: m.ativo_id, data: m.data, quantidade: g.dq, resultado: res }); M.dtResultado = R2(M.dtResultado + res);
                     dt.add(m.ativo_id); dtOps.push({ data: m.data, liq: res, ativo_id: m.ativo_id });
                 }
@@ -173,10 +206,11 @@
         return { meses: out, dayTradeAtivos: [...dt], dtOps };
     }
     // último dia útil bancário do mês: fins de semana, feriados nacionais fixos, 31/12 (sem expediente bancário: o DARF vence dia 30),
-    // Carnaval (segunda e terça) e Sexta-feira Santa (Resolução CMN 4.880/2020: vencimento em dia sem expediente antecipa)
+    // Carnaval (segunda e terça), Sexta-feira Santa e Corpus Christi (calendário de feriados bancários da Febraban;
+    // Resolução CMN 4.880/2020: vencimento em dia sem expediente antecipa)
     function pascoa(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mes - 1, dia); }
     function ultimoDiaUtil(y, m) {
-        const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25', '12-31'], P = pascoa(y), moveis = [-48, -47, -2].map(n => new Date(P + n * 864e5).toISOString().slice(0, 10));
+        const fixos = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25', '12-31'], P = pascoa(y), moveis = [-48, -47, -2, 60].map(n => new Date(P + n * 864e5).toISOString().slice(0, 10));
         for (let d = new Date(Date.UTC(y, m, 0)); ; d = new Date(d - 864e5)) { const k = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w > 0 && w < 6 && !fixos.includes(k.slice(5)) && !moveis.includes(k)) return k; }
     }
     /* IR do day trade (minicontratos, ações no mesmo dia), regras de 2026: 20% sobre o resultado líquido do mês
