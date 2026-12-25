@@ -24,7 +24,7 @@ async function subir({ raiz, porta, agoraMs = Date.now(), prefs = {} }) {
     }
     const srv = http.createServer(async (req, res) => {
         const url = new URL(req.url, 'http://x'); let corpo = ''; for await (const c of req) corpo += c;
-        S.pedidos.push({ t: Date.now(), m: req.method, u: req.url, corpo });
+        S.pedidos.push({ t: Date.now(), m: req.method, u: req.url, corpo, h: req.headers });
         if (S.modo === 'sem') return req.socket.destroy();
         if (S.modo === 'pendurado') return;                      // fica sem resposta até o navegador desistir
         if (S.falhas && S.falhas.test(req.url)) return req.socket.destroy();
