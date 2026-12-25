@@ -18,10 +18,11 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(sessao || R.sessao));
         await p.goto(R.base + '/pro/#/central'); await p.waitForSelector(PRONTO, { state: 'attached', timeout: 20000 });
         for (let i = 0; ; i++) { if (await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === 'activated' && navigator.serviceWorker.controller && await caches.match('/pro/')); })) break; if (i > 100) throw new Error('o service worker não ficou pronto'); await pausa(150); }
+        await pausa(400); await p.waitForSelector(PRONTO, { state: 'attached', timeout: 15000 });
         return { R, ctx, p, S: R.S, fim: async () => { await ctx.close(); await R.parar(); } };
     }
     const abre = async (A, hash = '#/central') => { const p2 = await A.ctx.newPage(); p2.on('pageerror', e => erro('pageerror: ' + e.message)); const t = Date.now(); await p2.goto(A.R.base + '/pro/' + hash, { waitUntil: 'commit' }); await p2.waitForSelector('#app:not([hidden]) #main .sk, ' + PRONTO, { state: 'attached', timeout: 15000 }); p2.ms = Date.now() - t; return p2; };
-    const tela = p => p.evaluate(() => { const r = document.querySelector('#rede'), c = document.querySelector('#conexao'); return { rede: r ? r.innerText.replace(/\s+/g, ' ') : '', pil: c && !c.hidden ? c.textContent : '', main: document.querySelector('#main').innerText, faixa: document.querySelector('#faixa').textContent, gate: !document.querySelector('#gate').hidden, app: !document.querySelector('#app').hidden }; });
+    const tela = p => p.evaluate(() => { const r = document.querySelector('#rede'), c = document.querySelector('#conexao'); return { rede: r ? r.innerText.replace(/\s+/g, ' ') : '', pil: c && !c.hidden ? c.textContent : '', cabe: document.querySelector('#user-btn').getBoundingClientRect().right <= innerWidth, main: document.querySelector('#main').innerText, faixa: document.querySelector('#faixa').textContent, gate: !document.querySelector('#gate').hidden, app: !document.querySelector('#app').hidden }; });
     const casos = {
         async 'conexão pendurada'() {
             const A = await aparelho(); await A.p.close(); A.S.modo = 'pendurado';
@@ -47,7 +48,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         async 'números na tela e a rede cai'() {
             const A = await aparelho(), p = A.p; let t = await tela(p); vale(!t.rede && !t.pil, 'com sinal bom não aparece aviso nenhum', t.rede + t.pil);
             A.S.modo = 'sem'; await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await pausa(200); t = await tela(p);
-            vale(/Sem atualizar desde \d{2}:\d{2}/.test(t.rede) && /dados \d{2}:\d{2}/.test(t.pil), 'a tela diz de que horas são os números', t.rede + ' | ' + t.pil);
+            vale(/Sem atualizar desde \d{2}:\d{2}/.test(t.rede) && /\d{2}:\d{2}/.test(t.pil) && t.cabe, 'a tela diz de que horas são os números', t.rede + ' | ' + t.pil);
             await p.click('#rede button'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa), 'tentar de novo sem rede mantém os números e o aviso', t.rede + ' | ' + t.faixa);
             A.S.modo = 'bom'; await p.evaluate(() => window.dispatchEvent(new Event('online'))); await p.waitForFunction(() => !document.querySelector('#rede') && document.querySelector('#conexao').hidden, null, { timeout: 15000 }); ok('voltou a rede: atualiza e o aviso some');
             await A.fim();

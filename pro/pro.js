@@ -186,7 +186,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const main = $('main'); if (!main) return;
         const v = main.querySelector('#rede'); if (v) v.remove();
         const pil = $('conexao'), velho = DADOS && (REDE === 'parado' || REDE === 'atualizando');
-        if (pil) { pil.hidden = !(velho || REDE === 'sem' || !navigator.onLine); pil.textContent = velho ? `dados ${horaBR(ultOk)}` : 'offline'; }
+        if (pil) { pil.hidden = !(velho || REDE === 'sem' || !navigator.onLine); pil.innerHTML = velho ? `<span class="so-desk">dados das&nbsp;</span>${horaBR(ultOk)}` : 'offline'; pil.title = velho ? 'Horário dos números na tela' : 'Sem internet: nada é atualizado até a conexão voltar'; document.documentElement.classList.toggle('rede-aviso', !pil.hidden); }
         if (REDE === 'ok') return;
         const [c, t, x] = AVISO_REDE[REDE](), d = document.createElement('div');
         d.id = 'rede'; d.className = 'rede ' + c; d.setAttribute('role', 'status');
