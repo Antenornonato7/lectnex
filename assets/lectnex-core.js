@@ -314,6 +314,18 @@
         });
     }
 
+    /* Estado do pregão no cabeçalho (no lugar da barra de data): "B3 aberta", "B3 abre às 9h", "B3 encerrada" ou "B3 fechada hoje".
+       Some nas páginas que já mostram essa linha no próprio conteúdo (.fu-estado), para a informação aparecer uma vez só. */
+    LX.paintEstado = function () {
+        const el = document.querySelector('[data-lx-estado]'); if (!el) return;
+        if (document.querySelector('.fu-estado')) { el.hidden = true; return; }
+        const e = LX.estadoMercado(), volta = `volta ${LX.weekday(e.reabre)} ${LX.brShort(e.reabre)}, ${e.abreFut}`;
+        const T = { aberto: ['B3 aberta', 'Aberta', `futuros até ${e.fechaFut}`], pre: [`B3 abre às ${e.abreFut}`, `Abre ${e.abreFut}`, ''], pos: ['B3 encerrada', 'Encerrada', volta], sem: ['B3 fechada hoje', 'Fechada', volta] }[e.fase];
+        const html = `<i aria-hidden="true"></i><span class="lx-st-l">${T[0]}</span><span class="lx-st-c" aria-hidden="true">${T[1]}</span>`;
+        el.dataset.fase = e.fase; el.title = T[2] ? `${T[0]} · ${T[2]}` : T[0]; el.hidden = false;
+        if (el.innerHTML !== html) el.innerHTML = html;
+    };
+
     /* ------------------------------------------------------------------ RELÓGIO */
     function tickClock() {
         const t = LX.nowBRT();
@@ -633,62 +645,16 @@
         for (let i = 0; i < 20; i++) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', `M -60 ${220 + i * 6} C 180 ${70 + i * 8}, 460 ${330 - i * 7}, 860 ${30 + i * 6}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1'); svg.appendChild(p); }
         return svg;
     };
-    /* Faixa de cotações (abaixo do cabeçalho): Ibovespa, dólar, euro, bitcoin, as ações acompanhadas, Selic e CDI.
-       No Mercado Hoje, Ibovespa e dólar vêm da mesma fonte dos outros blocos da página (LX.mesaAtivo), para os números baterem. */
-    LX.ticker = function () {
-        const el = document.getElementById('lx-ticker'); if (!el) return;
-        const sinal = v => v > 0 ? '+' : v < 0 ? '−' : '';
-        const it = (rot, val, v, href, titulo) => `<a class="lx-tk-it" href="${href}"${titulo ? ` title="${LX.esc(titulo)}"` : ''}><b>${rot}</b><span>${val}</span>${v != null && isFinite(v) ? `<span class="${LX.signClass(v)}">${sinal(v)}${LX.num(Math.abs(v), 2)}%</span>` : ''}</a>`;
-        const pinta = c => {
-            const D = LX.data || {}, fx = D.fx || {}, val = x => x && typeof x === 'object' ? x.value : x;
-            const mIb = LX.mesaAtivo && LX.mesaAtivo('IBOV'), mUs = LX.mesaAtivo && LX.mesaAtivo('USDBRL');
-            const ibC = c && (c.itens || []).find(x => x.ticker === 'IBOV');
-            const ib = mIb && mIb.preco != null ? { p: mIb.preco, v: mIb.var } : ibC ? { p: ibC.preco, v: ibC.var_pct } : null;
-            const us = mUs && mUs.preco != null ? { p: mUs.preco, v: mUs.var } : fx.USDBRL ? { p: +fx.USDBRL.bid, v: +fx.USDBRL.pct } : null;
-            const h = [];
-            if (ib) h.push(it('IBOV', LX.num(ib.p, 0), ib.v, 'index.html', 'Ibovespa à vista'));
-            if (us) h.push(it('USD/BRL', LX.num(us.p, 4), us.v, 'index.html', mUs && mUs.prov ? 'Dólar comercial · ' + LX.SELO_PROVISORIO_TXT : 'Dólar comercial'));
-            if (fx.EURBRL) h.push(it('EUR/BRL', LX.num(+fx.EURBRL.bid, 4), +fx.EURBRL.pct, 'index.html', 'Euro comercial'));
-            if (fx.BTCBRL) h.push(it('BTC/BRL', LX.num(+fx.BTCBRL.bid, 0), +fx.BTCBRL.pct, 'index.html', 'Bitcoin em reais'));
-            ((c && c.itens) || []).filter(x => x.ticker !== 'IBOV' && x.preco != null).forEach(x => h.push(it(LX.esc(x.ticker), LX.num(x.preco, 2), x.var_pct, `acoes.html?ticker=${encodeURIComponent(x.ticker)}`, x.nome || x.ticker)));
-            if (val(D.selic) != null) h.push(it('SELIC', LX.num(val(D.selic), 2) + '%', null, 'copom.html', 'Meta Selic (Banco Central)'));
-            if (val(D.cdi) != null) h.push(it('CDI', LX.num(val(D.cdi), 2) + '%', null, 'macro.html', 'CDI ao ano (Banco Central)'));
-            if (!h.length) { el.innerHTML = ''; return; }
-            const lista = h.join('<span class="lx-tk-sep" aria-hidden="true"></span>');
-            // 17/12/2026 (direção editorial v3): rolagem manual, sem movimento automático
-            const html = `<span class="lx-tk-rot" title="Cada fonte tem o seu atraso: ações e Ibovespa ~15 a 30 min, câmbio em segundos"><i class="ph ph-clock"></i><span class="hidden sm:inline">Cotações </span>com atraso</span>
-                <div class="lx-tk-vp" tabindex="0" aria-label="Cotações (role para o lado para ver todas)"><div class="lx-tk-grupo">${lista}</div></div>`;
-            if (el.dataset.html === html) return;
-            const vp0 = el.querySelector('.lx-tk-vp'), x0 = vp0 ? vp0.scrollLeft : 0;
-            el.dataset.html = html; el.innerHTML = html;
-            const vp = el.querySelector('.lx-tk-vp'); if (vp) vp.scrollLeft = x0;
-        };
-        const carrega = fresco => LX.dados('cotacoes', fresco).then(c => { LX._tkCot = c; pinta(c); });
-        carrega(false);
-        if (!LX._tkOuvindo) {
-            LX._tkOuvindo = true;
-            const re = () => pinta(LX._tkCot);
-            ['lx:fx', 'lx:macro', 'lx:mesa'].forEach(ev => document.addEventListener(ev, re));
-            setInterval(() => carrega(true), 5 * 6e4);
-            setInterval(re, 6e4);
-        }
-    };
     LX.renderChrome = function (active) {
-        const top = document.getElementById('lx-topbar');
-        // barra de utilidades: data por extenso (Brasília) e canais da comunidade
+        // Topo único (25/12/2026): a barra de data e canais saiu. O estado do pregão fica no cabeçalho (LX.paintEstado),
+        // os canais ficam no rodapé e no menu "Mais" do celular. O <div id="lx-topbar"> das páginas fica vazio.
+        const top = document.getElementById('lx-topbar'); if (top) top.innerHTML = '';
         const canais = [
-            ['sobre.html#newsletter', 'ph-envelope-simple', 'Newsletter', ''],
-            LX.config.whatsapp ? [LX.config.whatsapp, 'ph-whatsapp-logo', 'WhatsApp', 'lx-util-wa'] : null,
-            LX.config.telegram ? ['https://t.me/' + LX.config.telegram, 'ph-telegram-logo', 'Telegram', 'lx-util-tg'] : null,
-            LX.config.discord ? [LX.config.discord, 'ph-discord-logo', 'Discord', 'lx-util-dc'] : null
+            ['sobre.html#newsletter', 'ph-envelope-simple', 'Newsletter'],
+            LX.config.whatsapp ? [LX.config.whatsapp, 'ph-whatsapp-logo', 'WhatsApp'] : null,
+            LX.config.telegram ? ['https://t.me/' + LX.config.telegram, 'ph-telegram-logo', 'Telegram'] : null,
+            LX.config.discord ? [LX.config.discord, 'ph-discord-logo', 'Discord'] : null
         ].filter(Boolean);
-        if (top) top.innerHTML = `
-        <div class="lx-util">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lx-util-in">
-            <span class="lx-util-data"><span data-lx-data></span><span class="lx-util-sep hidden md:inline">·</span><span data-lx-session="b3f" class="hidden md:inline-flex items-center gap-1"></span></span>
-            <nav class="lx-util-links" aria-label="Canais do Lectnex">${canais.map(([h, ic, t, c]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="${c}" aria-label="${t}"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</nav>
-          </div>
-        </div>`;
         const head = document.getElementById('lx-header');
         if (head) {
             head.className = 'lx-head sticky top-0 z-40 bg-white/95 dark:bg-lect-bgDark/95 border-b border-slate-300 dark:border-lect-borderDark backdrop-blur-md';
@@ -704,47 +670,12 @@
                 <div class="lx-drop"><button type="button" class="lx-nav-link" aria-haspopup="true" aria-expanded="false" id="lx-drop-btn"><i class="ph-bold ph-wrench"></i><span>Ferramentas</span><i class="ph-bold ph-caret-down lx-caret"></i></button>
                   <div class="lx-drop-menu" id="lx-drop-menu" role="menu"><div class="lx-drop-tit lx-label text-slate-500">Ferramentas financeiras</div>${ferr}</div></div></nav>
               <div class="flex items-center gap-2">
+                <a href="semana/" class="lx-st" data-lx-estado hidden></a>
                 <button onclick="LX.openPalette()" title="Buscar (Ctrl K)" class="lx-busca hidden lg:inline-flex"><i class="ph ph-magnifying-glass text-lg"></i><span>Buscar</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} K</kbd></button>
                 <button onclick="LX.openPalette()" title="Buscar" aria-label="Buscar ativo ou ferramenta" class="lx-hbtn lg:hidden"><i class="ph ph-magnifying-glass text-xl"></i></button>
                 <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="lx-hbtn"><i class="ph ph-moon text-xl dark:hidden"></i><i class="ph ph-sun text-xl hidden dark:block"></i></button>
-                <button type="button" id="lx-gaveta-btn" title="Menu" aria-label="Abrir menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="lx-gaveta" class="lx-hbtn"><i class="ph ph-list text-xl"></i></button>
               </div>
             </div>`;
-            // menu lateral (gaveta): destaque, busca, todas as seções, tema e links institucionais
-            let gv = document.getElementById('lx-gaveta');
-            if (!gv) { gv = document.createElement('div'); gv.id = 'lx-gaveta'; gv.className = 'lx-gaveta'; gv.hidden = true; document.body.appendChild(gv); }
-            const gvLink = (h, t, ic, extra) => `<a href="${h}" class="lx-gv-item"${extra || ''}><i class="ph ${ic}"></i><span>${t}</span><i class="ph ph-caret-right lx-gv-seta"></i></a>`;
-            gv.innerHTML = `<div class="lx-gv-fundo" data-fecha-gaveta></div>
-              <aside class="lx-gv-painel" role="dialog" aria-modal="true" aria-label="Menu principal">
-                <div class="lx-gv-topo"><a href="index.html" class="lx-gv-marca">Lect<b>nex</b></a><button type="button" class="lx-gv-fechar" data-fecha-gaveta aria-label="Fechar menu"><i class="ph ph-x"></i></button></div>
-                <button type="button" class="lx-gv-busca" data-gv-busca><i class="ph ph-magnifying-glass"></i><span>Buscar no Lectnex</span></button>
-                <a href="hoje.html" class="lx-gv-destaque"><span class="lx-gv-rot">Destaque</span><strong>O que mexeu hoje</strong><span>O gráfico do dia com as notícias marcadas na hora</span></a>
-                <div class="lx-gv-rot lx-gv-sec">Navegue</div>
-                <nav aria-label="Seções">${gvLink('index.html#noticias', 'Notícias', 'ph-newspaper')}${NAV.map(n => gvLink(n.href, n.label, n.icon)).join('')}</nav>
-                <div class="lx-gv-rot lx-gv-sec">Ferramentas</div>
-                <nav aria-label="Ferramentas">${FERRAMENTAS_NAV.map(([h, t, ic]) => gvLink(h, t, ic)).join('')}</nav>
-                <div class="lx-gv-rot lx-gv-sec">Aparência</div>
-                <button type="button" class="lx-gv-tema" onclick="toggleTheme()"><i class="ph ph-moon dark:hidden"></i><i class="ph ph-sun hidden dark:inline"></i><span>Tema da página: <b class="dark:hidden">claro</b><b class="hidden dark:inline">escuro</b></span></button>
-                <div class="lx-gv-pe"><a href="sobre.html">Sobre o Lectnex</a><a href="mailto:contato@lectnex.com.br">Contato</a><a href="privacidade.html">Privacidade</a></div>
-                <div class="lx-gv-redes">${canais.filter(c => c[0] !== 'sobre.html#newsletter').map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${t}"><i class="ph-bold ${ic}"></i></a>`).join('')}<a href="https://www.instagram.com/lectnex.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a></div>
-              </aside>`;
-            const gvBtn = document.getElementById('lx-gaveta-btn');
-            const gvAbrir = v => {
-                gv.hidden = !v; gvBtn.setAttribute('aria-expanded', String(v)); document.documentElement.classList.toggle('lx-gaveta-aberta', v);
-                if (v) requestAnimationFrame(() => { gv.classList.add('on'); gv.querySelector('.lx-gv-fechar').focus(); }); else { gv.classList.remove('on'); gvBtn.focus(); }
-            };
-            gvBtn.onclick = () => gvAbrir(gv.hidden);
-            gv.querySelectorAll('[data-fecha-gaveta]').forEach(el => el.onclick = () => gvAbrir(false));
-            gv.querySelector('[data-gv-busca]').onclick = () => { gvAbrir(false); LX.openPalette && LX.openPalette(); };
-            gv.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!gv.hidden) gvAbrir(false); }));
-            gv.addEventListener('keydown', e => {
-                if (e.key === 'Escape') { e.preventDefault(); gvAbrir(false); return; }
-                if (e.key !== 'Tab') return; const f = [...gv.querySelectorAll('a, button')].filter(x => x.offsetParent !== null); if (!f.length) return;
-                if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-            });
-            // na home e na WIN & WDO (data-sem-faixa) a faixa de cotações não aparece: o preço do dia já está no topo da página
-            let tk = document.getElementById('lx-ticker');
-            if (!tk && active !== 'mercado' && !document.body.hasAttribute('data-sem-faixa')) { tk = document.createElement('div'); tk.id = 'lx-ticker'; tk.className = 'lx-tk'; tk.setAttribute('role', 'region'); tk.setAttribute('aria-label', 'Cotações'); head.insertAdjacentElement('afterend', tk); LX.ticker(); }
             // celular: barra fixa no rodapé com as 4 abas principais + "Mais" (ferramentas e Academia)
             let bar = document.getElementById('lx-tabbar');
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
@@ -757,6 +688,7 @@
                 <div class="lx-sheet-tit">Ferramentas</div><div class="lx-sheet-grade">${FERRAMENTAS_NAV.map(([h, t, ic]) => `<a href="${h}"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</div>
                 <a href="${lab.href}" data-nav="${lab.key}" class="lx-sheet-dest${maisOn ? ' on' : ''}"><i class="ph-duotone ${lab.icon}"></i><span><b>${lab.label}</b><small>Trilhas, lições interativas e simuladores</small></span></a>
                 <div class="lx-sheet-pe"><a href="pro.html">Lectnex Pro</a><a href="sobre.html">Sobre</a><a href="comece.html">Comece por aqui</a></div>
+                <div class="lx-sheet-canais">${canais.map(([h, ic, t]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</div>
                 <button type="button" class="lx-sheet-fechar" data-fecha-mais>Fechar</button></div>`;
             const abrir = v => { sheet.hidden = !v; const b = document.getElementById('lx-mais-btn'); if (b) b.setAttribute('aria-expanded', String(v)); document.documentElement.classList.toggle('lx-sheet-aberta', v); };
             document.getElementById('lx-mais-btn').onclick = () => abrir(sheet.hidden);
@@ -1227,7 +1159,7 @@
             return `<span class="inline-flex items-center gap-2"><i class="ph-fill ph-warning"></i><strong>Último pregão do ${c.code}: ${when}</strong><span class="opacity-90">→ a liquidez migra para o ${c.next ? c.next.code : 'próximo contrato'}</span></span>`;
         }).filter(Boolean);
         if (!msgs.length) { if (el) el.remove(); return; }
-        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; (document.getElementById('lx-ticker') || head).insertAdjacentElement('afterend', el); }
+        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; head.insertAdjacentElement('afterend', el); }
         const hot = msgs.some(m => m.includes('HOJE'));
         el.className = (hot ? 'bg-rose-600' : 'bg-lect-orange') + ' text-white font-mono text-[11px]';
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver o contrato vigente →</a></div>`;
@@ -1249,12 +1181,21 @@
     LX.calFlag = CAL_FLAG; LX.calArrow = CAL_ARROW;
     // Faixa com altura fixa criada junto com o cabeçalho: preencher depois não empurra a página (CLS)
     const NB_BASE = 'h-[26px] bg-slate-100 dark:bg-lect-cardDark border-b border-slate-200 dark:border-lect-borderDark font-mono text-[11px]';
-    function nextSlot() {
-        const head = document.getElementById('lx-header'); if (!head || document.getElementById('lx-next')) return;
-        const el = document.createElement('div'); el.id = 'lx-next'; el.className = NB_BASE + ' text-slate-500';
+    // Só reserva o espaço quando a faixa vai aparecer: em pregão ou pré-abertura, ou se na última visita havia dado forte
+    // (lembrado neste navegador). Fora disso a faixa não existe, e o cabeçalho fica com uma linha só.
+    const NB_CHAVE = 'lx-faixa-dado';
+    function nextSlot(forcar) {
+        const head = document.getElementById('lx-header'); if (!head) return null;
+        let el = document.getElementById('lx-next'); if (el) return el;
+        const st = LX.sessionStatus('b3f'); let lembrado = false;
+        try { lembrado = localStorage.getItem(NB_CHAVE) === '1'; } catch (_) { }
+        if (!forcar && st.state !== 'open' && st.state !== 'pre' && !lembrado) return null;
+        el = document.createElement('div'); el.id = 'lx-next'; el.className = NB_BASE + ' text-slate-500';
         el.innerHTML = '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2"><i class="ph-bold ph-timer text-lect-orange"></i>carregando agenda…</div>';
-        (document.getElementById('lx-ticker') || head).insertAdjacentElement('afterend', el);
+        head.insertAdjacentElement('afterend', el);
+        return el;
     }
+    function nextLembra(v) { try { localStorage.setItem(NB_CHAVE, v ? '1' : '0'); } catch (_) { } }
     /* Modo pregão: das 8h55 ao fechamento dos futuros (18h25), em dia de pregão, a faixa vira um painel do dia:
        status e tempo até o fechamento, contratos vigentes, contagem até o próximo dado forte e atalho para o Plano do Dia. */
     function modoPregao(el, ev, now) {
@@ -1280,10 +1221,13 @@
         const head = document.getElementById('lx-header'); if (!head || !calEvs) return;
         const now = Date.now();
         const ev = calEvs.map(e => ({ e, t: evTime(e) })).filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t > now - 5 * 60e3 && x.t - now < 36 * 3600e3 && !(x.e.resultado != null && x.e.resultado !== '')).sort((a, b) => a.t - b.t)[0];
-        let el = document.getElementById('lx-next');
+        const st = LX.sessionStatus('b3f'), pregao = st.state === 'open' || st.state === 'pre';
+        nextLembra(!!ev);
+        // sem pregão e sem dado forte à vista: a faixa não aparece
+        if (!pregao && !ev) { const velha = document.getElementById('lx-next'); if (velha) velha.remove(); return; }
+        const el = nextSlot(true);
         if (!el) return;
         if (modoPregao(el, ev, now)) return;
-        if (!ev) { el.innerHTML = `<a href="semana/" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-2 whitespace-nowrap overflow-hidden hover:underline decoration-dotted"><i class="ph-bold ph-calendar-check text-lect-teal"></i>Sem dado de alto impacto nas próximas 36 h <span>· ver calendário</span></a>`; el.className = NB_BASE + ' text-slate-500'; return; }
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
         const tags = Object.entries(ev.e.impacto || {}).filter(([, v]) => CAL_ARROW[v]).map(([k, v]) => `${LX.esc(k.toUpperCase())} ${CAL_ARROW[v]}`).join(' · ');
@@ -1680,7 +1624,7 @@
     function boot() {
         LX.renderChrome(document.body.dataset.page || '');
         try { const h1 = document.querySelector('main h1, body > section h1, h1'); const hero = h1 && h1.closest('section'); if (hero && !hero.querySelector('.lx-flow')) { hero.classList.add('lx-hero'); hero.appendChild(LX.flow()); } } catch (_) { }
-        tickClock(); paintSessions(); LX.fill();
+        tickClock(); paintSessions(); LX.paintEstado(); LX.fill();
         nextSlot(); rollBanner(); setInterval(rollBanner, 60000);
         pwa(); pushButtons(); depoisDeVisto(analytics);
         especular();
@@ -1696,7 +1640,7 @@
         if (LX.data.cachedAt) document.dispatchEvent(new CustomEvent('lx:macro', { detail: LX.data }));
         if (LX.data.fxCached) document.dispatchEvent(new CustomEvent('lx:fx', { detail: LX.data.fx }));
         setInterval(tickClock, 1000);
-        setInterval(paintSessions, 30000);
+        setInterval(paintSessions, 30000); setInterval(LX.paintEstado, 30000);
         LX.loadMacro(); LX.loadPTAX(); LX.loadFX();
         setInterval(LX.loadFX, 30000);
         document.addEventListener('keydown', (e) => {
