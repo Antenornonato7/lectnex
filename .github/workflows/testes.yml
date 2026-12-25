@@ -2,6 +2,8 @@ name: Teste do site
 # versão só da prévia (branch previa/pro-abertura-rapida): testes do PRO e medição antes/depois. Não vai para a main.
 on:
   workflow_dispatch:
+    inputs:
+      partes: { type: string, default: '' }
 permissions:
   contents: write
 jobs:
@@ -11,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [sinal-chromium, sinal-webkit, medida-android, medida-iphone, medida-computador, ui, v3, resto, banco]
+        parte: ${{ fromJSON(inputs.partes || '["diag", "sinal-chromium", "sinal-webkit", "medida-android", "medida-iphone", "medida-computador", "ui", "v3", "resto", "banco"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -21,11 +23,12 @@ jobs:
         with: { node-version: 22 }
       - run: |
           npm init -y >/dev/null; npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
-          case "${{ matrix.parte }}" in sinal-webkit|medida-iphone) npx playwright install --with-deps webkit;; banco) ;; *) npx playwright install --with-deps --only-shell chromium;; esac
+          case "${{ matrix.parte }}" in sinal-webkit|medida-iphone) npx playwright install --with-deps webkit;; banco) ;; diag) npx playwright install --with-deps chromium;; *) npx playwright install --with-deps --only-shell chromium;; esac
       - run: |
           set +e; mkdir -p saida; (python3 -m http.server 8766 >/dev/null 2>&1 &) ; (cd ../antes && ln -s "$OLDPWD/node_modules" node_modules; python3 -m http.server 8767 >/dev/null 2>&1 &); sleep 1
           P="${{ matrix.parte }}"; F=saida/$P.txt
           case $P in
+            diag) node tests/pro/diag.cjs > $F 2>&1; R=$?;;
             sinal-*) node tests/pro/sinal.cjs ${P#sinal-} > $F 2>&1; R=$?;;
             medida-*) node tests/pro/sinal-medida.cjs ${P#medida-} "$(realpath ../antes)" "$PWD" saida 9100 > $F 2>&1; R=$?;;
             ui|v3) node tests/pro/$P.cjs http://localhost:8766 > $F 2>&1; R=$?; (cd ../antes; node tests/pro/$P.cjs http://localhost:8767) > saida/$P-antes.txt 2>&1;;
