@@ -3,7 +3,6 @@
 (function () {
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
-    const CL = { acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' };
     const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     const nomeMes = k => `${MES[+k.slice(5) - 1]}/${k.slice(0, 4)}`;
 
@@ -12,9 +11,7 @@
     function darfPronto(ctx, T) {
         const box = ctx.$('ir-darf'); if (!box) return;
         const { DB, brl, dBR, esc } = ctx, hoje = ctx.hoje(), at = id => DB.ativos.find(a => a.id === id) || {};
-        const RM = window.LXCalc.irMensal(DB.movs, id => CL[at(id).classe] || null), SW = RM.meses, TT = (T || []).concat(RM.dtOps || []);
-        const DT = TT.length && window.LXCalc.irDayTrade ? window.LXCalc.irDayTrade(TT) : [];
-        const meses = {}; window.LXCalc.darfMensal(SW, DT).forEach(m => { if (m.darf > 0) meses[m.mes] = { sw: m.sw, dt: m.dt, ant: m.acumAnterior, venc: m.vencimento }; });
+        const meses = {}; window.LXCalc.apuracaoIR(DB.movs, DB.ativos, T).darf.forEach(m => { if (m.darf > 0) meses[m.mes] = { sw: m.sw, dt: m.dt, ant: m.acumAnterior, venc: m.vencimento }; });
         const pago = ctx.PREFS.darfPago || {}, fechado = k => k < hoje.slice(0, 7) && !pago[k], abertos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc >= hoje).sort((a, b) => a[0].localeCompare(b[0]));
         const vencidos = Object.entries(meses).filter(([k, v]) => fechado(k) && v.venc < hoje).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 3);
         if (!abertos.length && !vencidos.length) { box.innerHTML = ''; const kp0 = ctx.$('ir-k-prox'); if (kp0) { kp0.querySelector('.val').textContent = 'nada a pagar'; kp0.querySelector('.sub').textContent = 'nenhum DARF em aberto'; } return; }
@@ -46,7 +43,7 @@
             const { DB, esc, brl, dBR, cls } = ctx;
             if (!window.LXCalc || !window.LXCalc.irMensal) return '<div class="alert">Cálculo indisponível.</div>';
             const at = id => DB.ativos.find(a => a.id === id) || {};
-            const R = window.LXCalc.irMensal(DB.movs, id => CL[at(id).classe] || null);
+            const A = window.LXCalc.apuracaoIR(DB.movs, DB.ativos, []), R = { meses: A.swing, dayTradeAtivos: A.dayTradeAtivos };
             const L = R.meses.slice().reverse(), hoje = ctx.hoje();
             const prox = R.meses.filter(m => m.darf > 0 && m.vencimento >= hoje).sort((a, b) => a.vencimento.localeCompare(b.vencimento))[0];
             const ult = R.meses[R.meses.length - 1];
@@ -61,8 +58,9 @@
                 ${k('Vendas de ações no mês atual', brl((R.meses.find(m => m.mes === hoje.slice(0, 7)) || { vendasAcoes: 0 }).vendasAcoes), 'isento até R$ 20.000 em vendas')}</div>
             <div id="ir-darf" style="margin-top:14px"></div>
             ${R.dayTradeAtivos.length ? `<div class="note" style="margin-top:12px">Compra e venda do mesmo ativo, no mesmo dia e na mesma corretora (day trade, 20%): ${R.dayTradeAtivos.map(nomeAt).join(', ')}. Só a quantidade casada sai deste cálculo; o resultado entra no day trade abaixo e no DARF.</div>` : ''}
+            ${L.filter(m => m.limiteDT).slice(0, 3).map(m => `<div class="note" style="margin-top:12px"><b>${nomeMes(m.mes)}: confira a isenção.</b> As vendas comuns de ações somaram ${brl(m.vendasAcoes)} (dentro do limite), mas com as vendas de day trade o total foi ${brl(m.vendasAcoes + m.vendasDtAcoes)}. A Receita não diz de forma expressa se a venda de day trade conta no limite de R$ 20.000. Este cálculo não conta; se contar, o lucro de ${brl(m.lucroAcoes)} deixa de ser isento e o imposto seria de cerca de <b>${brl(m.impSeContarDT)}</b>. Confirme com seu contador antes de fechar o mês.</div>`).join('')}
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Mês a mês</h2><table><thead><tr><th>Mês</th><th class="r">Vendas de ações</th><th class="r">Resultado ações</th><th class="r">ETFs/BDRs</th><th class="r">FIIs</th><th class="r">Compensado</th><th class="r">IRRF (0,005%)</th><th class="r">DARF</th><th>Vencimento</th></tr></thead><tbody>
-            ${L.map(m => `<tr><td><b>${nomeMes(m.mes)}</b>${m.isento && m.lucroAcoes > 0 ? '<div class="small pos">lucro de ações isento</div>' : ''}</td>
+            ${L.map(m => `<tr><td><b>${nomeMes(m.mes)}</b>${m.isento && m.lucroAcoes > 0 ? '<div class="small pos">lucro de ações isento</div>' : ''}${m.limiteDT ? `<div class="small gold">com o day trade, as vendas somam ${brl(m.vendasAcoes + m.vendasDtAcoes)}</div>` : ''}</td>
                 <td class="r num pv">${brl(m.vendasAcoes)}${m.vendasAcoes > 20000 ? '<div class="small gold">acima de R$ 20 mil</div>' : ''}</td>
                 <td class="r num pv ${cls(m.lucroAcoes)}">${brl(m.lucroAcoes)}</td><td class="r num pv ${cls(m.lucroEtf)}">${brl(m.lucroEtf)}</td><td class="r num pv ${cls(m.lucroFii)}">${brl(m.lucroFii)}</td>
                 <td class="r num pv">${m.compensado ? brl(m.compensado) : '—'}</td><td class="r num pv">${brl(m.irrf)}</td>
@@ -81,8 +79,7 @@
             if (!ctx.$('ir-dt')) return;
             try { darfPronto(ctx, T); } catch (_) { }
             if (!window.LXCalc.irDayTrade || box.innerHTML) return;
-            const atI = id => ctx.DB.ativos.find(a => a.id === id) || {}, dtAc = window.LXCalc.irMensal(ctx.DB.movs, id => CL[atI(id).classe] || null).dtOps || [];
-            const { brl, dBR, cls } = ctx, M = window.LXCalc.irDayTrade((T || []).concat(dtAc)).reverse(), hoje = ctx.hoje();
+            const { brl, dBR, cls } = ctx, M = window.LXCalc.apuracaoIR(ctx.DB.movs, ctx.DB.ativos, T).dayTrade.slice().reverse(), hoje = ctx.hoje();
             if (!M.length) { box.innerHTML = '<div class="panel"><h2>Day trade (Diário de trades)</h2><p class="muted">Aparece quando houver operações no Diário de trades.</p></div>'; return; }
             const prox = M.filter(m => m.darf > 0 && m.vencimento >= hoje).sort((a, b) => a.vencimento.localeCompare(b.vencimento))[0];
             box.innerHTML = `<div class="panel" style="overflow-x:auto"><h2>Day trade <span class="src">DIÁRIO DE TRADES · 20%</span></h2>
@@ -133,7 +130,7 @@
             const doAno = DB.movs.filter(m => m.data.startsWith(String(ano)));
             const soma = (tipos, cl) => doAno.filter(m => tipos.includes(m.tipo) && (!cl || cl.includes(at(m.ativo_id).classe))).reduce((x, m) => x + Number(m.valor || 0) * (at(m.ativo_id).moeda === 'USD' ? fxMes(m.data) : 1), 0);
             const divBR = soma(['dividendo'], ['acao', 'bdr', 'etf']), rendFii = soma(['rendimento'], ['fii']), jcp = soma(['jcp']), provUS = soma(['dividendo', 'rendimento'], ['acao_us', 'etf_us', 'reit']);
-            const SW = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null).meses.filter(m => m.mes.startsWith(String(ano)));
+            const SW = C.apuracaoIR(DB.movs, DB.ativos, []).swing.filter(m => m.mes.startsWith(String(ano)));
             const isento = SW.reduce((x, m) => x + (m.lucroIsento || 0), 0);
             const tot = k => linhas.reduce((x, l) => x + l[k], 0);
             const cab = `<div class="page-h"><h1>Carteira<span class="dot">·</span><em>Declaração anual</em></h1></div>`;
@@ -166,9 +163,8 @@
             const box = ctx.$('ira-rv'); if (!box) return;
             const { DB, brl, cls } = ctx, C = window.LXCalc, h = ctx.hoje(), ano = Math.max(2027, ctx.cache.irAno || (+h.slice(5, 7) === 12 ? +h.slice(0, 4) : +h.slice(0, 4) - 1));
             const at = id => DB.ativos.find(a => a.id === id) || {};
-            const RM = C.irMensal(DB.movs, id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[at(id).classe] || null), SW = RM.meses;
             let TT = []; try { if (window.LXPRO_TRADER) TT = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(ctx); } catch (_) { }
-            const DT = C.irDayTrade((TT || []).concat(RM.dtOps || [])), DF = C.darfMensal(SW, DT);
+            const AP = C.apuracaoIR(DB.movs, DB.ativos, TT), SW = AP.swing, DT = AP.dayTrade, DF = AP.darf;
             if (!ctx.$('ira-rv')) return;
             const linhas = MES.map((nm, i) => { const k = `${ano}-${String(i + 1).padStart(2, '0')}`, s = SW.find(m => m.mes === k) || {}, d = DT.find(m => m.mes === k) || {};
                 // prejuízo de ações em mês isento continua na ficha (a declaração acumula); lucro isento vai em "Rendimentos isentos"
