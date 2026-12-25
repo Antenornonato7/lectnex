@@ -293,7 +293,8 @@
     MODS.push({
         id: 'desk',
         async html(ctx) {
-            const T = window.LXPRO_TRADER, L = await T.trades(ctx), R = T.risco(ctx), hj = hojeBRT(), mes = hj.slice(0, 7);
+            // mesmo filtro de conta do Diário: corretora e mesa proprietária/simulador não se misturam no resultado, no limite e no score
+            const T = window.LXPRO_TRADER, TT = await T.trades(ctx), L = T.visiveis(ctx, TT), R = T.risco(ctx), hj = hojeBRT(), mes = hj.slice(0, 7);
             ctx.cache.desk = { L, R };
             const cap = R.capital && R.capital > 0 ? R.capital : null, pctCap = v => cap ? pctS(ctx, v / cap * 100) : '';
             const D = L.filter(t => t.data === hj), Mm = L.filter(t => t.data.startsWith(mes)), base = Mm.length ? Mm : L, mt = T.metricas(base), mtM = T.metricas(Mm), mtD = T.metricas(D);
@@ -377,7 +378,7 @@
                 <div class="rf-m"><span class="rf-l">Resultado do dia</span><b class="pv" style="color:${corV(mtD.liq)}">${brlS(ctx, mtD.liq)}</b><small>${D.length ? (pctCap(mtD.liq) || D.length + ' operaç' + (D.length > 1 ? 'ões' : 'ão')) : 'sem operações hoje'}</small></div>
                 <div class="rf-m"><span class="rf-l">Trading Score</span><b>${SC ? Math.round(SC.total) + '<small class="rf-de">/100</small>' : '—'}</b><small>${SC ? `últimas ${SC.n} operações` : 'precisa de operações no diário'}</small></div>
             </section>`;
-            return `<div class="d-grid d-td">
+            return `${T.barraContas(ctx, TT).replace('margin:-6px 0 14px', 'margin:0 0 12px')}<div class="d-grid d-td">
                 ${riskFirst}
                 ${faixaLx}
                 ${kpis}
@@ -398,6 +399,7 @@
         },
         ligar(ctx) {
             const { L, R } = ctx.cache.desk || {}; if (!L) return;
+            window.LXPRO_TRADER.ligarContas(ctx);
             document.querySelectorAll('[data-dper]').forEach(b => b.onclick = () => { ctx.cache.deskPer = b.dataset.dper; document.querySelectorAll('[data-dper]').forEach(x => x.classList.toggle('on', x === b)); curva(); });
             document.querySelectorAll('[data-dmes]').forEach(b => b.onclick = () => { const [y, m] = (ctx.cache.deskMes || hojeBRT().slice(0, 7)).split('-').map(Number), d = new Date(y, m - 1 + Number(b.dataset.dmes), 1); ctx.cache.deskMes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; ctx.render(); });
             function curva() {
