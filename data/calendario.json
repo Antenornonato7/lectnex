@@ -1,24 +1,6 @@
 {
-  "atualizado_em": "2026-12-24T07:50:00-03:00",
+  "atualizado_em": "2026-12-25T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-24",
-      "hora": "dia todo",
-      "pais": "BR",
-      "evento": "Véspera de Natal — B3 fechada",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "neutro",
-        "wdo": "neutro",
-        "di": "neutro"
-      },
-      "nota": "Sem pregão no Brasil; nos EUA as bolsas fecham mais cedo. Liquidações ficam para o dia útil seguinte (28/12).",
-      "tipo": "feriado-b3",
-      "surpresa": null
-    },
     {
       "data": "2026-12-25",
       "hora": "dia todo",
@@ -75,7 +57,7 @@
       "pais": "BR",
       "evento": "PNAD Contínua — taxa de desemprego (IBGE)",
       "importancia": 2,
-      "anterior": null,
+      "anterior": "5,1% (trimestre até out)",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -83,39 +65,6 @@
       },
       "nota": "Desemprego baixo reforça a leitura de mercado de trabalho apertado e juros altos por mais tempo.",
       "tipo": "pnad",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-29",
-      "hora": "12h",
-      "pais": "US",
-      "evento": "Confiança do consumidor — Conference Board (dez)",
-      "importancia": 1,
-      "anterior": "103,3 (nov)",
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Termômetro do consumo americano; peso menor que PCE e payroll.",
-      "tipo": "confianca-consumidor-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-30",
-      "hora": "a confirmar",
-      "pais": "BR",
-      "evento": "Novo Caged — emprego formal (nov)",
-      "importancia": 2,
-      "anterior": "+3.271 vagas (out)",
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
-      "tipo": "caged",
       "surpresa": null
     },
     {
@@ -153,6 +102,23 @@
       "surpresa": null
     },
     {
+      "data": "2026-12-30",
+      "hora": "a confirmar",
+      "pais": "BR",
+      "evento": "Novo Caged — emprego formal (nov)",
+      "importancia": 2,
+      "anterior": "+3.271 vagas (out)",
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+      "tipo": "caged",
+      "surpresa": null
+    },
+    {
       "data": "2026-12-31",
       "hora": "dia todo",
       "pais": "BR",
@@ -184,6 +150,24 @@
       },
       "nota": "Saem com a B3 fechada; o efeito fica para a abertura de 4/1.",
       "tipo": "seguro-desemprego",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-01",
+      "hora": "dia todo",
+      "pais": "BR",
+      "evento": "Confraternização Universal — B3 e bolsas dos EUA fechadas",
+      "importancia": 2,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "neutro",
+        "wdo": "neutro",
+        "di": "neutro"
+      },
+      "nota": "Feriado no Brasil e nos EUA; a B3 volta na segunda, 4/1, dia do vencimento do WDO.",
+      "tipo": "feriado-b3",
       "surpresa": null
     }
   ]
