@@ -50,11 +50,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Instalar Chromium
+      - name: Instalar Chromium e WebKit
         run: |
           npm init -y >/dev/null
           npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
           npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps webkit   # iPhone do tests/pro/blocos.cjs no motor do Safari
       - name: Segredos fora do código e coletor de cotações
         run: |
           python3 tests/segredos_guarda.py
