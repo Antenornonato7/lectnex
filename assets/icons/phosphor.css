@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=0165fb22") format("woff");
+  src: url("./Phosphor.woff?v=01356639") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -259,9 +259,6 @@
 .ph.ph-link:before {
   content: "\e2e2";
 }
-.ph.ph-list:before {
-  content: "\e2f0";
-}
 .ph.ph-list-checks:before {
   content: "\eadc";
 }
@@ -441,7 +438,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=0165fb22") format("woff");
+  src: url("./Phosphor-Bold.woff?v=01356639") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -698,9 +695,6 @@
 .ph-bold.ph-link:before {
   content: "\e2e2";
 }
-.ph-bold.ph-list:before {
-  content: "\e2f0";
-}
 .ph-bold.ph-list-checks:before {
   content: "\eadc";
 }
@@ -880,7 +874,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=0165fb22") format("woff");
+  src: url("./Phosphor-Fill.woff?v=01356639") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1137,9 +1131,6 @@
 .ph-fill.ph-link:before {
   content: "\e2e2";
 }
-.ph-fill.ph-list:before {
-  content: "\e2f0";
-}
 .ph-fill.ph-list-checks:before {
   content: "\eadc";
 }
@@ -1319,7 +1310,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=0165fb22") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=01356639") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1944,14 +1935,6 @@
 }
 .ph-duotone.ph-link:after {
   content: "\e2e3";
-  margin-left: -1em;
-}
-.ph-duotone.ph-list:before {
-  content: "\e2f0";
-  opacity: 0.2;
-}
-.ph-duotone.ph-list:after {
-  content: "\e2f1";
   margin-left: -1em;
 }
 .ph-duotone.ph-list-checks:before {
