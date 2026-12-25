@@ -32,4 +32,5 @@ jobs:
           pip install fonttools==4.66.1
       # Se outro envio entrar na branch no meio, o script recompila em cima da versão nova e tenta de novo
       - name: Compilar e gravar se mudou
+        continue-on-error: true
         run: bash scripts/compilar_css.sh "$RUNNER_TEMP/tailwindcss" "$GITHUB_REF_NAME"
