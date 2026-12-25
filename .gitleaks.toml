@@ -1,0 +1,49 @@
+# Regras do robô Gitleaks (.github/workflows/gitleaks.yml). Parte das regras padrão da ferramenta e acrescenta as da Lectnex.
+# Chave antiga já conhecida no histórico NÃO entra aqui: entra em .gitleaksignore, uma linha por ocorrência.
+title = "Lectnex"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "brapi-token"
+description = "Token da brapi (cotações)"
+regex = '''(?i)brapi(?:\.dev/[^\s'"`]{0,300}?[?&]token=|_?token\s*(?:[:=]|\|\|)\s*['"])([a-z0-9]{15,64})\b'''
+keywords = ["brapi"]
+
+[[rules]]
+id = "supabase-chave-secreta"
+description = "Chave secreta do Supabase (abre o banco sem as regras de acesso)"
+regex = '''\bsb_secret_[A-Za-z0-9_\-]{10,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "instagram-token"
+description = "Token do Instagram"
+regex = '''\bIG(?:AA|QV)[A-Za-z0-9_\-]{60,}'''
+keywords = ["igaa", "igqv"]
+
+[[rules]]
+id = "telegram-robo"
+description = "Token de robô do Telegram"
+regex = '''\b\d{8,10}:AA[A-Za-z0-9_\-]{33}\b'''
+keywords = [":aa"]
+
+[[rules]]
+id = "discord-robo"
+description = "Token de robô do Discord"
+regex = '''\b[MNO][A-Za-z0-9_\-]{23,27}\.[A-Za-z0-9_\-]{6}\.[A-Za-z0-9_\-]{27,45}\b'''
+
+# Alarmes falsos: valores feitos para ficar no navegador, protegidos pela regra de acesso do próprio serviço.
+[[allowlists]]
+description = "Chave 'publishable' do Supabase, App ID do OneSignal e nomes de Secrets do GitHub (não são o valor)"
+regexes = [
+  '''^sb_publishable_[A-Za-z0-9_\-]+$''',
+  '''^c0be7d93-6afb-4bb0-bf56-6f9171302071$''',
+  '''^secrets\.[A-Z0-9_]+$''',
+]
+
+# Bibliotecas de terceiros copiadas para o PRO (login e leitor de imagem): código deles, com linhas de megabytes.
+[[allowlists]]
+description = "Bibliotecas de terceiros"
+paths = ['''^pro/vendor/''']

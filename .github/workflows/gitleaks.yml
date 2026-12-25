@@ -1,0 +1,64 @@
+# Gitleaks: procura chaves, senhas e tokens nos commits.
+# - A cada envio (qualquer branch): só os commits novos.
+# - Toda segunda: o histórico inteiro de todas as branches (pega também o que os robôs de dados gravam, que não disparam "push").
+# Aviso = e-mail do GitHub. O repositório é público, então o log mostra só tipo, arquivo e commit; o valor nunca aparece.
+# Não segura a publicação do site: quem barra chave no código antes de publicar é tests/segredos_guarda.py.
+# Regras em .gitleaks.toml; ocorrências antigas já conhecidas em .gitleaksignore.
+# Achou uma chave: troque-a no serviço dela. Apagar o arquivo não resolve, porque o histórico é público.
+name: Gitleaks (chaves esquecidas)
+
+on:
+  push:
+    branches: ['**']
+  schedule:
+    - cron: "37 12 * * 1"   # segunda, 9h37 de Brasília (fora do Relógio de propósito: assim o GitHub manda o e-mail)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# sem "concurrency" de propósito: uma execução cancelada deixaria commits sem conferir até segunda
+
+jobs:
+  procurar:
+    name: Procurar chaves
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Instalar o Gitleaks (versão travada, conferida no registro público do Go)
+        run: GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Procurar
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          DEPOIS: ${{ github.sha }}
+        run: |
+          if [ "$EVENTO" != "push" ]; then
+            FAIXA="--all"; O_QUE="histórico inteiro, todas as branches"
+          elif git merge-base --is-ancestor "$ANTES" "$DEPOIS" 2>/dev/null; then
+            FAIXA="$ANTES..$DEPOIS"; O_QUE="commits novos"
+          else   # branch nova ou reescrita: tudo o que ela tem além da main
+            FAIXA="$DEPOIS --not origin/main"; O_QUE="commits desta branch"
+          fi
+          # sem isto, uma faixa que o git não entende passaria como "nenhuma chave"
+          # shellcheck disable=SC2086
+          N=$(git rev-list --count $FAIXA)
+          echo "Conferindo $N commit(s): $O_QUE."
+          R="$RUNNER_TEMP/gitleaks.json"; LOG="$RUNNER_TEMP/gitleaks.log"; cod=0
+          "$RUNNER_TEMP/bin/gitleaks" git . --log-opts="$FAIXA" --redact=100 --exit-code=3 --no-banner --no-color \
+            --report-format=json --report-path="$R" >"$LOG" 2>&1 || cod=$?
+          cat "$LOG"
+          if grep -q ' ERR ' "$LOG"; then cod=99; fi
+          case "$cod" in
+            0) echo "✅ Nenhuma chave nova em $N commit(s) ($O_QUE)." | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            3) echo "🔑 $(jq length "$R") possível(is) chave(s) ($O_QUE). Troque a chave no serviço dela." | tee -a "$GITHUB_STEP_SUMMARY"
+               jq -r '.[] | "- \(.RuleID): `\(.File)` linha \(.StartLine), commit \(.Commit[0:9])"' "$R" >> "$GITHUB_STEP_SUMMARY"
+               jq -r '.[] | "::error::\(.RuleID) em \(.File), linha \(.StartLine), commit \(.Commit[0:9])"' "$R"
+               exit 1 ;;
+            *) echo "::error::O Gitleaks não conseguiu rodar (código $cod). Nada foi conferido."; exit 1 ;;
+          esac

@@ -31,8 +31,10 @@ jobs:
         run: python3 coletor/tesouro.py
       - name: Cotas de previdência (CVM)
         continue-on-error: true
+        env:
+          MESES: ${{ github.event.inputs.meses }}
         run: |
-          M="${{ github.event.inputs.meses }}"; if [ -z "$M" ]; then if [ -f data/cotas/indice.json ]; then M=2; else M=36; fi; fi
+          M="$MESES"; if [ -z "$M" ]; then if [ -f data/cotas/indice.json ]; then M=2; else M=36; fi; fi
           python3 coletor/cvm_cotas.py --meses "$M"
       - name: Publicar se mudou
         run: |

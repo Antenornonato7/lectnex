@@ -1,0 +1,38 @@
+# zizmor: revisa os robôs do GitHub Actions (permissão larga demais, credencial esquecida no disco, texto de fora virando comando,
+# ação de terceiro sem versão travada). Aviso = e-mail do GitHub. Não mexe em nada e não segura a publicação do site.
+# Exceções e o motivo de cada uma: .github/zizmor.yml. Tem horário próprio, fora do Relógio, porque o GitHub não manda
+# e-mail de falha do que o Relógio dispara.
+name: zizmor (revisão dos robôs)
+
+on:
+  push:
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+  schedule:
+    - cron: "47 12 * * 1"   # segunda, 9h47 de Brasília: regras novas e falhas descobertas nas ações que usamos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    name: Revisar os robôs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instalar o zizmor (versão e conteúdo travados)
+        run: |
+          echo "zizmor==1.33.1 --hash=sha256:49eb92a95347e7da58c3123e4d5b297dbb6fe8ecc328e9db68df14c08e25e151" > "$RUNNER_TEMP/zizmor.txt"
+          pip install -q --require-hashes --only-binary :all: -r "$RUNNER_TEMP/zizmor.txt"
+      - name: Avisos graves e médios (param aqui)
+        env:
+          GH_TOKEN: ${{ github.token }}   # só leitura: confere na lista pública se alguma ação usada tem falha conhecida
+        run: zizmor --min-severity=medium --format=github .
+      - name: Avisos leves (só para saber)
+        if: always()
+        run: zizmor --offline --no-exit-codes --color=never .
