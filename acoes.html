@@ -167,7 +167,7 @@
                     </div>
                     <div id="op-chart" class="bo-caixa"></div>
                 </div>
-                <p class="ag-sub sm:hidden">Role a tabela para o lado para ver prêmio, delta, gama, theta e vega.</p>
+                <p class="bo-role">Role a tabela para o lado para ver prêmio, delta, gama, theta e vega.</p>
                 <div class="overflow-x-auto thin-scroll" tabindex="0" role="region" aria-label="Pernas da estratégia e gregas">
                     <table class="bo-op-tab">
                         <thead><tr><th>Perna</th><th>Strike</th><th>Lotes</th><th>Prêmio teórico</th><th>Delta</th><th>Gama</th><th>Theta/dia</th><th>Vega/1%</th></tr></thead>
@@ -540,7 +540,7 @@
             data.forEach((d, i) => {
                 const y = Math.min(Y(d.v), Y(0)), h = Math.max(1, Math.abs(Y(d.v) - Y(0)));
                 s += `<rect x="${L + i * bw + bw * .15}" y="${y}" width="${bw * .7}" height="${h}" class="${d.v >= 0 ? 'bo-pos' : 'bo-neg'}" fill="currentColor" opacity="${i === data.length - 1 ? 1 : .7}"><title>${d.label}: ${opts.fmt(d.v)}</title></rect>`;
-                if ((i % cada === 0 && data.length - 1 - i >= cada * 0.8) || i === data.length - 1) s += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="${i === data.length - 1 ? 'end' : 'middle'}" class="ag-tx">${d.short}</text>`;
+                if ((i % cada === 0 && data.length - 1 - i >= cada) || i === data.length - 1) s += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="${i === data.length - 1 ? 'end' : 'middle'}" class="ag-tx">${d.short}</text>`;
             });
             el.innerHTML = s + '</svg>';
         }
@@ -582,7 +582,7 @@
                 document.title = `${tk} · Bolsa | Lectnex`;
             }
             renderQuote(); renderCards(); renderOwners(); renderPeers(); renderInsiders(); renderCinco(); marcar();
-            LX.tv('tv-chart', 'advanced-chart', { symbol: 'BMFBOVESPA:' + tk, interval: 'D', timezone: 'America/Sao_Paulo', style: '1', allow_symbol_change: false, hide_side_toolbar: true, autosize: true, studies: ['STD;Volume'] });
+            LX.tv('tv-chart', 'advanced-chart', () => ({ backgroundColor: LX.isDark() ? '#0D1B2E' : '#FFFFFF', symbol: 'BMFBOVESPA:' + tk, interval: 'D', timezone: 'America/Sao_Paulo', style: '1', allow_symbol_change: false, hide_side_toolbar: true, hide_legend: celular.matches, save_image: false, autosize: true }));
             // P/L e valor de mercado vêm do arquivo de fundamentos; preço, 52 semanas e volume do arquivo de cotações
             if (quotes[tk]) syncSpot(); else buildLegs();
             fetchQuote(tk).then(() => { if (current.ticker === tk) lista(); });
