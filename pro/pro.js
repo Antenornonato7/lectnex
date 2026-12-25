@@ -2514,7 +2514,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function aplicar() {
         if (!PREFS.temaV2 && PREFS.tema !== undefined) { PREFS.temaV2 = 1; PREFS.temaAntes = PREFS.tema; PREFS.tema = 'claro'; salvarPrefs(); }   // 04/12/2026: visual profissional claro vira o padrão (volta em Configurações)
-        if (!PREFS.temaV3) { PREFS.temaV3 = 1; if (PREFS.tema !== undefined) PREFS.temaAntesV3 = PREFS.tema; PREFS.tema = 'terminal'; salvarPrefs(); }   // 20/12/2026: visual Terminal vira o padrão
+        if (!PREFS.temaV3) { PREFS.temaV3 = 1; PREFS.temaV2 = 1; if (PREFS.tema !== undefined) PREFS.temaAntesV3 = PREFS.tema; PREFS.tema = 'terminal'; salvarPrefs(); }   // (marca também a V2: em conta nova, sem ela, a chamada seguinte trocava o Terminal por "claro" e recarregava a página) 20/12/2026: visual Terminal vira o padrão
         const t = temaAtual(); document.documentElement.dataset.tema = t === 'terminal' ? 'ouro' : t; document.documentElement.dataset.visual = t === 'terminal' ? 'terminal' : ''; tabbarArea(); faixa();
         $('app').classList.toggle('recolhido', !!PREFS.recolhido); if ($('side').innerHTML) menu();
         $('app').classList.toggle('priv', !!PREFS.privacidade);

@@ -2,7 +2,7 @@
 // Uso: node tests/pro/blocos.cjs http://localhost:8770 [pasta-prints]
 const pw = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3];
-const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
+let semWebkit = false; const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
 const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
 (async () => {
     const perfis = [
@@ -11,7 +11,12 @@ const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
         { nome: 'iphone', motor: 'webkit', opt: pw.devices['iPhone 14'] }
     ];
     for (const pf of perfis) {
-        const br = await pw[pf.motor].launch(), ctx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }, pf.opt)), p = await ctx.newPage();
+        // sem o WebKit instalado (máquina de desenvolvimento), o iPhone roda no Chromium com o mesmo tamanho de tela, e o teste AVISA;
+        // no GitHub o WebKit existe (previa.yml, linha "# navegadores: webkit") e o iPhone é conferido no motor do Safari
+        let br; try { br = await pw[pf.motor].launch(); } catch (e) { if (pf.motor !== 'webkit' || !/Executable doesn't exist/.test(e.message)) throw e;
+            console.log('AVISO iphone: WebKit não instalado nesta máquina; conferido no Chromium com a tela do iPhone 14'); semWebkit = true;
+            br = await pw.chromium.launch(); pf.opt = Object.assign({}, pf.opt, { defaultBrowserType: 'chromium' }); }
+        const ctx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }, pf.opt)), p = await ctx.newPage();
         p.on('pageerror', e => erro(`${pf.nome} pageerror: ${e.message}`));
         await p.route(/fonts\.(googleapis|gstatic)\.com|brapi\.dev|bcb\.gov\.br/, r => r.abort());
         const ir = async (hash, espera) => { await p.goto(BASE + '/index.html' + hash); await p.waitForTimeout(espera || 2500); };
@@ -62,6 +67,6 @@ const BR = ['PETR4', 'HGLG11', 'ITUB4'], US = ['VANGUARD TARGET 2070', 'BRK.B'];
         if (await p.locator('#main [data-bloco]').count()) erro(`${pf.nome}: barra de bloco apareceu em Lançamentos`); else ok(`${pf.nome}: Lançamentos sem barra de bloco`);
         await br.close();
     }
-    console.log(falhas.length ? `\n${falhas.length} FALHA(S)` : '\nBLOCOS OK');
+    console.log(falhas.length ? `\n${falhas.length} FALHA(S)` : semWebkit ? '\nBLOCOS OK (iPhone conferido no Chromium: falta o WebKit nesta máquina)' : '\nBLOCOS OK');
     process.exit(falhas.length ? 1 : 0);
 })();

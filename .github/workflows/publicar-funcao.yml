@@ -1,0 +1,142 @@
+name: Publicar função do Supabase
+
+# Publica UMA função do Lectnex PRO direto do arquivo do repositório (supabase/functions/<nome>/index.ts), sem cópia à mão.
+# Só roda quando uma pessoa aperta "Run workflow" (não há agendamento nem gatilho de push).
+#   modo "conferir": só compara o código que está no ar com o do repositório. Não muda nada.
+#   modo "publicar": guarda o código que está no ar, publica o do repositório e confere o resultado. Só a partir da main.
+# Não mexe em tabelas, segredos, agendamentos nem nas outras funções. Não chama a função (nenhum envio de teste).
+# Segredo necessário no GitHub (Settings › Secrets and variables › Actions): SUPABASE_ACCESS_TOKEN
+#   (token pessoal criado em supabase.com › Account › Access Tokens). O valor nunca aparece no log.
+# Para voltar atrás: baixe o arquivo "funcao-antes-<nome>" desta execução, ponha o index.ts de volta no repositório e publique de novo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      funcao:
+        description: 'Função'
+        type: choice
+        required: true
+        options: [cotacoes, gemini, resumo-mensal, tradingview]
+      modo:
+        description: 'conferir = só compara; publicar = põe no ar o arquivo da main'
+        type: choice
+        required: true
+        default: conferir
+        options: [conferir, publicar]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-funcao-${{ inputs.funcao }}
+  cancel-in-progress: false
+
+env:
+  PROJETO: eydeezhmozolbjlwbrvv        # referência pública do projeto lectnex-pro (a mesma de pro/config.js)
+  CLI: supabase@3.8.0                  # versão fixa da CLI do Supabase
+  DO_NOT_TRACK: '1'
+
+jobs:
+  funcao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Conferir o pedido
+        env:
+          FUNCAO: ${{ inputs.funcao }}
+          MODO: ${{ inputs.modo }}
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -f "supabase/functions/$FUNCAO/index.ts" || { echo "::error::Não existe supabase/functions/$FUNCAO/index.ts"; exit 1; }
+          test -n "$TOKEN" || { echo "::error::Falta o segredo SUPABASE_ACCESS_TOKEN no GitHub"; exit 1; }
+          if [ "$MODO" = publicar ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Publicar só a partir da main (escolha a branch main em Run workflow). Em outra branch, use o modo conferir."; exit 1
+          fi
+          # verificação de JWT de cada função, como está hoje no Supabase (25/12/2026). Mudar aqui muda no ar.
+          case "$FUNCAO" in
+            tradingview) echo "JWT=false" >> "$GITHUB_ENV" ;;
+            cotacoes|gemini|resumo-mensal) echo "JWT=true" >> "$GITHUB_ENV" ;;
+            *) echo "::error::Função sem configuração de JWT neste workflow"; exit 1 ;;
+          esac
+
+      - name: Estado atual no Supabase
+        env:
+          FUNCAO: ${{ inputs.funcao }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$PROJETO/functions/$FUNCAO" -o antes.json
+          jq '{slug, status, version, verify_jwt}' antes.json
+          echo "VERSAO_ANTES=$(jq -r .version antes.json)" >> "$GITHUB_ENV"
+          if [ "$(jq -r .verify_jwt antes.json)" != "$JWT" ]; then
+            echo "::error::A verificação de JWT no ar ($(jq -r .verify_jwt antes.json)) é diferente da anotada neste workflow ($JWT). Nada foi publicado: acerte a anotação antes."; exit 1
+          fi
+
+      - name: Baixar o código que está no ar (cópia de segurança)
+        env:
+          FUNCAO: ${{ inputs.funcao }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p no-ar/supabase/functions
+          npx --yes "$CLI" functions download "$FUNCAO" --remote="$PROJETO" --use-api --workdir no-ar
+          ARQ=$(find no-ar -name index.ts -path "*$FUNCAO*" | head -1)
+          test -n "$ARQ" || { echo "::error::Não consegui baixar o código que está no ar"; exit 1; }
+          echo "ARQ_ANTES=$ARQ" >> "$GITHUB_ENV"
+          if diff -u "$ARQ" "supabase/functions/$FUNCAO/index.ts" > diferenca.txt; then
+            echo "IGUAL=sim" >> "$GITHUB_ENV"; echo "O código no ar é IGUAL ao do repositório." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "IGUAL=nao" >> "$GITHUB_ENV"
+            { echo "O código no ar é DIFERENTE do repositório ($(grep -c '^[-+][^-+]' diferenca.txt) linhas mudam):"; echo '```diff'; head -c 20000 diferenca.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Guardar a cópia de segurança
+        uses: actions/upload-artifact@v7
+        with:
+          name: funcao-antes-${{ inputs.funcao }}
+          path: |
+            ${{ env.ARQ_ANTES }}
+            antes.json
+          retention-days: 90
+
+      - name: Publicar
+        if: inputs.modo == 'publicar' && env.IGUAL == 'nao'
+        env:
+          FUNCAO: ${{ inputs.funcao }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "$JWT" = false ]; then EXTRA=--no-verify-jwt; else EXTRA=; fi
+          npx --yes "$CLI" functions deploy "$FUNCAO" --remote="$PROJETO" --use-api --yes $EXTRA
+
+      - name: Conferir depois de publicar
+        if: inputs.modo == 'publicar' && env.IGUAL == 'nao'
+        env:
+          FUNCAO: ${{ inputs.funcao }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$PROJETO/functions/$FUNCAO" -o depois.json
+          jq '{slug, status, version, verify_jwt}' depois.json
+          V=$(jq -r .version depois.json)
+          [ "$(jq -r .status depois.json)" = ACTIVE ] || { echo "::error::A função não ficou ativa"; exit 1; }
+          [ "$V" -gt "$VERSAO_ANTES" ] || { echo "::error::A versão não mudou ($V): nada foi publicado"; exit 1; }
+          [ "$(jq -r .verify_jwt depois.json)" = "$JWT" ] || { echo "::error::A verificação de JWT mudou. Volte pela cópia de segurança desta execução."; exit 1; }
+          mkdir -p conferir/supabase/functions
+          npx --yes "$CLI" functions download "$FUNCAO" --remote="$PROJETO" --use-api --workdir conferir
+          ARQ=$(find conferir -name index.ts -path "*$FUNCAO*" | head -1)
+          if diff -u "$ARQ" "supabase/functions/$FUNCAO/index.ts"; then
+            echo "Publicada a versão $V (antes: $VERSAO_ANTES). O código no ar é igual ao do repositório." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::A versão $V foi publicada, mas o código baixado difere do repositório (acima). Confira e, se preciso, volte pela cópia de segurança."; exit 1
+          fi
+
+      - name: Nada a publicar
+        if: inputs.modo == 'publicar' && env.IGUAL == 'sim'
+        run: echo "O código no ar já é igual ao da main. Nada foi publicado." | tee -a "$GITHUB_STEP_SUMMARY"
