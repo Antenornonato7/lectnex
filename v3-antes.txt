@@ -1,0 +1,92 @@
+ok  market 1920×1080 sem rolagem lateral
+ok  market 1920px gráfico desenhado
+ok  market 1536×960 sem rolagem lateral
+ok  market 1536px gráfico desenhado
+ok  market 1440×900 sem rolagem lateral
+ok  market 1440px gráfico desenhado
+ok  market 1366×768 sem rolagem lateral
+ok  market 1366px gráfico desenhado
+ok  market 360×800 sem rolagem lateral
+ok  market 360px gráfico desenhado
+ok  market 360px textos legíveis (0 rótulos de eixo < 10px)
+ok  market 360px barra inferior com toque ≥ 44px
+ok  market 390×844 sem rolagem lateral
+ok  market 390px gráfico desenhado
+ok  market 390px textos legíveis (0 rótulos de eixo < 10px)
+ok  market 390px barra inferior com toque ≥ 44px
+ok  market 393×852 sem rolagem lateral
+ok  market 393px gráfico desenhado
+ok  market 393px textos legíveis (0 rótulos de eixo < 10px)
+ok  market 393px barra inferior com toque ≥ 44px
+ok  market 412×915 sem rolagem lateral
+ok  market 412px gráfico desenhado
+ok  market 412px textos legíveis (0 rótulos de eixo < 10px)
+ok  market 412px barra inferior com toque ≥ 44px
+ok  market 430×932 sem rolagem lateral
+ok  market 430px gráfico desenhado
+ok  market 430px textos legíveis (0 rótulos de eixo < 10px)
+ok  market 430px barra inferior com toque ≥ 44px
+ok  desk 1920×1080 sem rolagem lateral
+ok  desk 1920px gráfico desenhado
+ok  desk 1536×960 sem rolagem lateral
+ok  desk 1536px gráfico desenhado
+ok  desk 1440×900 sem rolagem lateral
+ok  desk 1440px gráfico desenhado
+ok  desk 1366×768 sem rolagem lateral
+ok  desk 1366px gráfico desenhado
+ok  desk 360×800 sem rolagem lateral
+ok  desk 360px gráfico desenhado
+ok  desk 360px textos legíveis (8 rótulos de eixo < 10px)
+ok  desk 360px barra inferior com toque ≥ 44px
+ok  desk 390×844 sem rolagem lateral
+ok  desk 390px gráfico desenhado
+ok  desk 390px textos legíveis (8 rótulos de eixo < 10px)
+ok  desk 390px barra inferior com toque ≥ 44px
+ok  desk 393×852 sem rolagem lateral
+ok  desk 393px gráfico desenhado
+ok  desk 393px textos legíveis (8 rótulos de eixo < 10px)
+ok  desk 393px barra inferior com toque ≥ 44px
+ok  desk 412×915 sem rolagem lateral
+ok  desk 412px gráfico desenhado
+ok  desk 412px textos legíveis (8 rótulos de eixo < 10px)
+ok  desk 412px barra inferior com toque ≥ 44px
+ok  desk 430×932 sem rolagem lateral
+ok  desk 430px gráfico desenhado
+ok  desk 430px textos legíveis (8 rótulos de eixo < 10px)
+ok  desk 430px barra inferior com toque ≥ 44px
+ok  menu v2.0: seção Mercado marcada
+ok  menu v2.0: seção Research abre com o Screener nas abas
+ok  favoritar módulo aparece no menu
+ok  cabeçalho mostra Trading
+ok  menu recolhido (64px)
+ok  tooltip no menu recolhido
+ok  Ctrl+K abre a busca
+ok  busca encontra a Visão do mercado
+ok  rota antiga #/correlacoes continua funcionando
+ok  barra inferior: market
+ok  barra inferior: desk
+ok  barra inferior: favoritos
+ok  barra inferior: visao
+ok  Mais abre a central de módulos
+ok  central com 8 categorias: Central, Visão Geral, Mercado, Trading, Carteira, Análises, Laboratório, Sistema
+ok  Mais → Patrimônio navega e fecha
+ok  modo privacidade no celular
+ok  Indicador LECTNEX: só o 3.6, conexão e histórico
+ok  gera endereço do webhook com token de 256 bits (mostrado uma vez)
+ok  alerta de teste: servidor, histórico e notificação
+ok  aviso no celular por tipo de evento (6)
+ok  sinais sem erros
+ok  sinais 390 sem rolagem lateral
+ok  painel ao vivo: status, entrada/stop, saúde e viés vindos do indicador
+ok  gráfico do pregão com os níveis
+ok  diário automático: entrada pendente com "Operei"
+ok  "Operei" abre o diário preenchido (entrada, stop, estratégia)
+ok  operação gravada ligada ao sinal (sinal_id)
+ok  Trading Desk mostra a faixa do LECTNEX ao vivo
+ok  painel sem erros
+ok  painel 390 sem rolagem lateral
+ok  manifesto: standalone, escopo /pro/, ícones
+ok  service worker registrado no escopo /pro/
+ok  service worker não guarda Supabase nem /data/
+
+TUDO OK
