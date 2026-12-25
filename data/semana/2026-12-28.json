@@ -36,20 +36,8 @@
     "di": "volatil"
    },
    "nota": "Desemprego baixo reforça a leitura de mercado de trabalho apertado e juros altos por mais tempo.",
-   "tipo": "pnad"
-  },
-  {
-   "data": "2026-12-29",
-   "hora": "12h",
-   "pais": "US",
-   "evento": "Confiança do consumidor — Conference Board (dez)",
-   "importancia": 1,
-   "anterior": "103,3 (nov)",
-   "impacto": {
-    "wdo": "volatil"
-   },
-   "nota": "Termômetro do consumo americano; peso menor que PCE e payroll.",
-   "tipo": "confianca-consumidor-eua"
+   "tipo": "pnad",
+   "anterior": "5,1% (trimestre até out)"
   },
   {
    "data": "2026-12-30",
@@ -117,6 +105,20 @@
     "di": "neutro"
    },
    "nota": "Sem pregão no Brasil; nos EUA o pregão é normal. B3 volta em 4/1, também vencimento do WDO.",
+   "tipo": "feriado-b3"
+  },
+  {
+   "data": "2027-01-01",
+   "hora": "dia todo",
+   "pais": "BR",
+   "evento": "Confraternização Universal — B3 e bolsas dos EUA fechadas",
+   "importancia": 2,
+   "impacto": {
+    "win": "neutro",
+    "wdo": "neutro",
+    "di": "neutro"
+   },
+   "nota": "Feriado no Brasil e nos EUA; a B3 volta na segunda, 4/1, dia do vencimento do WDO.",
    "tipo": "feriado-b3"
   }
  ]
