@@ -2,6 +2,8 @@
 
 Se uma tarefa falha, tenta de novo uma vez (3 min depois, dentro da janela). Se falhar duas vezes seguidas, avisa no
 chat privado do Telegram pelo workflow "Alerta de falha" (um aviso por falha) e não insiste até o próximo horário.
+As tarefas de POR_EMAIL avisam também por e-mail: a frase vira um item vermelho do próprio Relógio (relogio.yml), porque
+o GitHub só manda e-mail das execuções do dono, e as tarefas disparadas daqui são do robô.
 
 Roda a cada ~10-30 min (agendamento do próprio GitHub e/ou um "pinger" externo que dispara este workflow)
 e decide, pelo horário de Brasília, quais tarefas estão devidas. Dispara cada uma por workflow_dispatch.
@@ -13,6 +15,7 @@ Precisa de GITHUB_TOKEN com actions:write (o próprio do workflow). DRY=1 só mo
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -85,7 +88,7 @@ TAREFAS = [
     ('mais-lidas.yml', None, {'teste': 'false'}, ('horarios', ['06:55'], 240), lambda: True),  # 18/12/2026: Mais lidas da semana (Analytics)
     ('focus-copom.yml', None, {}, ('horarios', ['07:55'], 240), lambda: AGORA.weekday() == 1),
     ('videos.yml', None, {}, ('horarios', ['07:20', '12:25', '18:45'], 120), lambda: True),  # episódios do Lex e Tio Beto na home (24/12/2026: lê o canal; saem às 12h10 ou 18h30)
-    ('vigia.yml', None, {}, ('horarios', ['06:35'], 240), lambda: True),  # 19/12/2026: vigia (site no ar = repositório)  # 18/12/2026: teste semanal do Focus na página Copom
+    ('vigia.yml', 'Vigia do site', {'simular': 'false'}, ('horarios', ['06:35'], 240), lambda: True),  # 19/12/2026: vigia (site no ar = repositório)  # 18/12/2026: teste semanal do Focus na página Copom
     ('repor-dias.yml', None, {}, ('horarios', ['07:13'], 180), lambda: UTIL),
     ('resumo-dono.yml', 'Resumo do dia', {'teste': 'false'}, ('horarios', ['19:25'], 240), lambda: True),
     ('kit.yml', 'Kit do dia', {}, ('horarios', ['19:32'], 150), lambda: UTIL),
@@ -218,7 +221,38 @@ def alertar(arq, titulo, al):
     return True
 
 
+POR_EMAIL = {'vigia.yml': 'Vigia do site'}   # tarefa → título das frases que ela deixa nos avisos da execução
+
+
+def frases_email(arq, url):
+    """[{frase, url}] da execução que falhou. Sem frase (a tarefa nem terminou), avisa assim mesmo."""
+    nome, frases = POR_EMAIL[arq], []
+    try:
+        base = f'https://api.github.com/repos/{REPO}'
+        for job in api(f"{base}/actions/runs/{re.search(r'/runs/([0-9]+)', url)[1]}/jobs")['jobs']:
+            frases += [a['message'] for a in api(f"{base}/check-runs/{job['id']}/annotations?per_page=50") if a.get('title') == nome]
+    except Exception as ex:   # o aviso sai de qualquer jeito, só que sem o detalhe
+        print(f'::warning::{arq}: não consegui ler o motivo da falha ({ex.__class__.__name__})')
+    out = []
+    for f in frases or ['a conferência falhou duas vezes e não terminou']:
+        teste = f.startswith('TESTE · ')
+        out.append({'frase': ('TESTE · ' if teste else '') + f'{nome}: ' + f.removeprefix('TESTE · '), 'url': url})
+    return out
+
+
+def saida_email(avisos):
+    if avisos and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write('avisos=' + json.dumps(avisos, ensure_ascii=False) + '\n')
+
+
 def main():
+    if os.environ.get('SIMULAR'):   # só monta o e-mail de exemplo a partir de uma execução de TESTE; não dispara nada
+        n = os.environ['SIMULAR']
+        avisos = [a for a in frases_email('vigia.yml', f'https://github.com/{REPO}/actions/runs/{n}') if a['frase'].startswith('TESTE')] if n.isdigit() else []
+        print('Aviso de exemplo:', avisos or 'essa execução não é um TESTE do vigia')
+        saida_email(avisos)
+        return
     print(f'Relógio {AGORA:%a %d/%m %H:%M} (Brasília) · pregão hoje: {"sim" if PREGAO else "não"}')
     disparadas, alertas = [], []
     for arq, titulo, inputs, regra, janela in TAREFAS:
@@ -230,6 +264,8 @@ def main():
             if alerta and alertar(arq, titulo, alerta):
                 print(f'::warning::{arq}: {alerta["falhas"]} falhas seguidas, alerta enviado')
                 alertas.append(arq)
+                if arq in POR_EMAIL:
+                    saida_email(frases_email(arq, alerta['url']))
         except urllib.error.HTTPError as ex:
             print(f'::warning::{arq}: não consegui ler as execuções (HTTP {ex.code})')
             continue

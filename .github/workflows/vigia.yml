@@ -1,9 +1,16 @@
-# Vigia de alterações: o site no ar é exatamente o que está no repositório? Falha = e-mail do GitHub.
+# Vigia de alterações: o site no ar é exatamente o que está no repositório?
 # Horário: 6h35 de Brasília, todo dia, definido em coletor/relogio.py (workflow "Relógio").
+# Falhou duas vezes seguidas = e-mail, que sai pelo Relógio: esta execução é do robô, e o GitHub não manda e-mail dela.
 name: Vigia do site
+run-name: "${{ inputs.simular && 'TESTE · Vigia do site' || 'Vigia do site' }}"   # o Relógio só conta as que começam com "Vigia do site"
 
 on:
   workflow_dispatch:
+    inputs:
+      simular:
+        description: "Fingir uma alteração na home (TESTE, não mexe no site)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,4 +24,7 @@ jobs:
         with:
           fetch-depth: 40
       - name: Comparar o site no ar com o repositório
+        continue-on-error: ${{ inputs.simular == true }}
+        env:
+          SIMULAR: ${{ inputs.simular && '1' || '' }}
         run: python3 tests/vigia.py
