@@ -104,12 +104,31 @@ def indice(edicoes, datas):
     url = BASE + 'leitura/'
     titulo = 'Arquivo da Leitura do Dia: o que moveu WIN, WDO e DI | Lectnex'
     desc = 'Todas as edições da Leitura do Dia do Lectnex: resumo do mercado, viés do modelo para mini índice e mini dólar, agenda e notícias de cada pregão.'
-    itens = ''.join(f'''<li><a href="leitura/{dd}.html" class="flex items-center justify-between gap-3 term-panel p-4 hover:border-lect-teal"><span><span class="font-mono text-[11px] text-slate-500">{DIAS[dt.date.fromisoformat(dd).weekday()]} {br(dt.date.fromisoformat(dd), True)}</span><strong class="block font-display">{e(edicoes[dd].get("titulo"))}</strong></span><i class="ph-bold ph-arrow-right text-lect-teal"></i></a></li>''' for dd in reversed(datas))
+    # Capa de jornal: a edição mais recente em destaque; as anteriores agrupadas por semana (segunda a domingo).
+    ult = datas[-1]; du = dt.date.fromisoformat(ult); eu = edicoes[ult]
+    semanas = {}
+    for dd in reversed(datas[:-1]):
+        d0 = dt.date.fromisoformat(dd); seg = d0 - dt.timedelta(days=d0.weekday())
+        semanas.setdefault(seg, []).append(dd)
+    def linha(dd):
+        d0 = dt.date.fromisoformat(dd)
+        return f'''<li><a href="leitura/{dd}.html"><span class="lx-capa-dia">{DIAS[d0.weekday()][:3]} {br(d0)}</span><strong>{e(edicoes[dd].get("titulo"))}</strong></a></li>'''
+    blocos = ''.join(f'''<section class="lx-capa-sem"><h2>Semana de {br(seg)} a {br(seg + dt.timedelta(days=6))}</h2><ul>{"".join(linha(dd) for dd in dds)}</ul></section>''' for seg, dds in semanas.items())
     return head(titulo, desc, url, [{'@type': 'CollectionPage', 'name': titulo, 'url': url, 'inLanguage': 'pt-BR'}]) + f'''
-        <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <span class="term-label text-lect-teal font-bold">ARQUIVO</span><h1 class="font-display text-3xl font-bold tracking-tight mt-1">Leitura do Dia: todas as edições</h1>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">O resumo de cada dia para quem opera mini índice, mini dólar e juros.</p></div></section>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8"><ul class="space-y-3">{itens}</ul></div>
+        <div class="lx-capa">
+            <header class="lx-capa-topo">
+                <p class="lx-mt-chapeu">Arquivo</p>
+                <h1>Leitura do Dia: todas as edições</h1>
+                <p>O resumo de cada dia para quem opera mini índice, mini dólar e juros.</p>
+            </header>
+            <a href="leitura/{ult}.html" class="lx-capa-hoje">
+                <span class="lx-mt-chapeu">Edição mais recente · {DIAS[du.weekday()]}, {br(du, True)}{" · sem pregão" if eu.get("tipo") == "sem-pregao" else ""}</span>
+                <strong class="lx-mt-tit">{e(eu.get("titulo"))}</strong>
+                <span class="lx-mt-lide">{e(eu["resumo"][0])}</span>
+                <span class="lx-capa-ler">Ler a edição →</span>
+            </a>
+            {blocos}
+        </div>
 ''' + foot()
 
 

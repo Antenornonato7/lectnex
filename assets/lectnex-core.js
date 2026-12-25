@@ -1230,7 +1230,7 @@
         const st = LX.sessionStatus('b3f'), pregao = st.state === 'open' || st.state === 'pre';
         nextLembra(!!ev);
         // sem pregão e sem dado forte à vista: a faixa não aparece
-        if (!pregao && !ev) { const velha = document.getElementById('lx-next'); if (velha) velha.remove(); return; }
+        if (!pregao && !ev) { const velha = document.getElementById('lx-next'); if (velha && !velha.style.display) velha.remove(); return; /* a da home é fixa e escondida: fica */ }
         const el = nextSlot(true);
         if (!el) return;
         if (modoPregao(el, ev, now)) return;
@@ -1661,5 +1661,11 @@
     const verRolaveis = () => { rolaveis(); setTimeout(rolaveis, 1500); };
     if (document.readyState === 'complete') verRolaveis(); else window.addEventListener('load', verRolaveis, { once: true });
     window.addEventListener('resize', () => { clearTimeout(rolaveis.t); rolaveis.t = setTimeout(rolaveis, 300); });
+    // Antes do primeiro desenho da página: se a faixa do próximo dado vai aparecer (pregão, pré-abertura ou dado forte lembrado),
+    // o espaço dela já fica reservado embaixo do cabeçalho vazio, e a página não desce 26 px quando o cabeçalho é montado.
+    try {
+        const st0 = LX.sessionStatus('b3f');
+        if (!document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || localStorage.getItem(NB_CHAVE) === '1')) document.documentElement.classList.add('lx-com-faixa');
+    } catch (_) { }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
