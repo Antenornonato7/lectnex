@@ -1546,3 +1546,21 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 @keyframes rede-p { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .rede i { animation: none; } } @media print { .rede { display: none; } }
 .conexao { white-space: nowrap; }
 @media (max-width: 860px) { html[data-tema].rede-aviso .topbar .pregao, html[data-tema].rede-aviso .topbar .ia-top { display: none !important; } .conexao .so-desk { display: none; } }
+
+/* Favoritos no visual Terminal: estrela na barra do topo (computador) e no título da página (celular); lista no alto do menu */
+#fav-topo { display: none; }
+html[data-visual="terminal"] #fav-topo { display: grid; }
+html[data-visual="terminal"] .topbar #fav-topo.on, html[data-visual="terminal"] .pg-fav.on { color: var(--gold) !important; }
+html[data-visual="terminal"] #fav-topo.on svg, html[data-visual="terminal"] .pg-fav.on svg { fill: currentColor; }
+html[data-visual="terminal"] .app.na-central #fav-topo { display: none; }
+.pg-fav { float: right; width: 44px; height: 44px; margin: -6px -10px 0 8px; }
+.pg-fav svg { width: 20px; height: 20px; }
+html[data-visual="terminal"] .side .t-fav .item svg { width: 14px; height: 14px; flex: none; margin-right: 8px; color: var(--gold); fill: currentColor; }
+html[data-visual="terminal"] .side .t-fav .item { display: flex; align-items: center; }
+.mais-fav h3 svg { fill: currentColor; }
+@media (max-width: 860px) { html[data-visual="terminal"] #fav-topo { display: none; } }
+
+/* Celular: subtítulo dos cartões do Trading Desk quebra a linha em vez de cortar o texto */
+@media (max-width: 860px) {
+  .d-card-s { white-space: normal; overflow: visible; text-overflow: clip; }
+}

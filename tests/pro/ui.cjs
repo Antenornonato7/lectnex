@@ -9,7 +9,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     return { access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: u }; };
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
-    async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
+    async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false, muitas = 0 }) {
         const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
         // data fixa (domingo, 29/11/2026): os números esperados abaixo dependem do "hoje" (janela dos gráficos, meses, proventos a lançar)
@@ -37,6 +37,10 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             if (u.includes('/rest/v1/pro_ativos')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'a1', codigo: 'PETR4', classe: 'acao', moeda: 'BRL' }, { id: 'a2', codigo: 'TESOURO IPCA 2035', classe: 'tesouro', moeda: 'BRL', rf_vencimento: '2035-05-15', rf_indexador: 'ipca', rf_taxa: 6.2, rf_emissor: 'Tesouro Nacional', rf_liquidez: 'diaria' }, { id: 'a3', codigo: 'BTLG11', classe: 'fii', moeda: 'BRL' }, { id: 'a4', codigo: 'AAPL', classe: 'acao_us', moeda: 'USD', pais: 'US' }]) });
             if (u.includes('/rest/v1/pro_trades')) { if (r.request().method() !== 'GET') { trades.push(r.request().method() + ' ' + (r.request().postData() || '')); return r.fulfill({ status: 201, contentType: 'application/json', body: '[]' }); }
                 return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? Array.from({ length: 14 }, (_, i) => ({ id: 't' + i, data: `2026-11-${String(10 + i).padStart(2, '0')}`, hora_entrada: i % 2 ? '09:15:00' : '10:40:00', hora_saida: null, ativo: i % 3 ? 'WIN' : 'WDO', multiplicador: i % 3 ? 0.2 : 10, direcao: i % 2 ? 'compra' : 'venda', contratos: 2, entrada: 128000, saida: i % 3 ? 128000 + (i % 4 === 0 ? -150 : 200) * (i % 2 ? 1 : -1) : 128000 + (i % 2 ? 5 : -5) * (i % 4 === 0 ? -1 : 1), stop: i % 3 ? 128000 - 100 * (i % 2 ? 1 : -1) : 128000 - 4 * (i % 2 ? 1 : -1), alvo: null, custos: 2, estrategia: i % 2 ? 'Âncora' : 'Rompimento', regras_ok: i % 5 !== 0, nota: null })) : []) }); }
+            // histórico grande: o banco entrega no máximo 1.000 linhas por resposta (como o Supabase), respeitando offset e limit
+            if (muitas && u.includes('/rest/v1/pro_movimentacoes') && r.request().method() === 'GET') { const q = new URL(u).searchParams, de = +(q.get('offset') || 0), n = Math.min(+(q.get('limit') || 1000), 1000);
+                const dia = i => new Date(Date.UTC(2023, 0, 2) + i * 864e5).toISOString().slice(0, 10);   // 1 ação de PETR4 a R$ 10 por dia; a resposta vem da mais nova para a mais antiga
+                return r.fulfill({ contentType: 'application/json', body: JSON.stringify(Array.from({ length: muitas }, (_, i) => ({ id: 'g' + String(i).padStart(5, '0'), carteira_id: 'c1', ativo_id: 'a1', data: dia(i), tipo: 'compra', quantidade: 1, preco: 10, taxas: 0, valor: null })).reverse().slice(de, de + n)) }); }
             if (u.includes('/rest/v1/pro_movimentacoes')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(dados ? [
                 { id: 'm1', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-03', tipo: 'compra', quantidade: 100, preco: 30, taxas: 0, valor: null },
                 { id: 'm2', carteira_id: 'c1', ativo_id: 'a1', data: '2026-11-10', tipo: 'dividendo', quantidade: null, preco: null, valor: 50, taxas: 0 },
@@ -224,6 +228,41 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       let apagou = false; p.on('request', rq => { if (rq.method() === 'DELETE' && rq.url().includes('pro_movimentacoes')) apagou = true; });
       await p.click('[data-del="m1"]'); await p.waitForTimeout(200); await p.click('[data-sim]'); await p.waitForTimeout(800);
       apagou ? ok('excluir com confirmação na linha envia o DELETE') : erro('exclusão não enviada');
+      await ctx.close(); }
+    // 4b. histórico com mais de 1.000 movimentações é lido inteiro, em páginas (antes só as 1.000 mais novas entravam na conta)
+    { const { p, ctx, chamadas } = await pagina({ email: 'dono@gmail.com', autorizado: true, muitas: 1200 });
+      await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(2500);
+      const t = await p.textContent('#main'), pg = chamadas.filter(c => c.includes('/rest/v1/pro_movimentacoes') && c.includes('offset='));
+      t.includes('R$ 12.000,00') ? ok('1.200 compras de R$ 10: valor investido R$ 12.000,00 (histórico inteiro)') : erro('histórico cortado: ' + (t.match(/Valor investido\s*R\$ [\d.,]+/) || [t.slice(0, 160)])[0]);
+      pg.some(c => c.includes('offset=1000')) ? ok('segunda página pedida ao banco (offset 1000)') : erro('sem segunda página: ' + pg.join(' | ').slice(0, 200));
+      t.includes('podem estar incompletos') ? erro('aviso de corte sem corte') : ok('sem aviso de corte quando tudo foi lido');
+      await ctx.close(); }
+    // 4c. favoritos no visual Terminal (computador e celular) e regra do limite de R$ 20 mil em Configurações
+    { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
+      await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
+      (await p.isVisible('#fav-topo')) ? ok('computador: estrela de favoritos na barra do topo') : erro('estrela do topo ausente');
+      await p.click('#fav-topo'); await p.waitForTimeout(300);
+      (await p.getAttribute('#fav-topo', 'aria-pressed')) === 'true' && (await p.textContent('#side')).includes('Favoritos') ? ok('favoritar: estrela ligada e seção "Favoritos" no menu') : erro('favorito não apareceu no menu');
+      await p.goto(BASE + '/pro/#/ir'); await p.waitForTimeout(900);
+      (await p.getAttribute('#fav-topo', 'aria-pressed')) === 'false' ? ok('outra tela: estrela desligada') : erro('estrela ligada em tela não favorita');
+      await p.keyboard.press('Alt+1'); await p.waitForTimeout(700);
+      p.url().endsWith('#/patrimonio') ? ok('Alt+1 abre o primeiro favorito') : erro('Alt+1 não abriu o favorito: ' + p.url());
+      await p.click('#side .t-fav [data-go="patrimonio"]').catch(() => erro('item de favorito sem clique')); await p.click('#fav-topo'); await p.waitForTimeout(300);
+      (await p.textContent('#side')).includes('Favoritos') ? erro('favorito não saiu do menu') : ok('desfavoritar: a seção some do menu');
+      await p.goto(BASE + '/pro/#/config'); await p.waitForTimeout(900);
+      (await p.getAttribute('#main button[data-irdt=""]', 'class')).includes('on') ? ok('Configurações: regra do limite começa em "Não decidi"') : erro('estado inicial da regra do limite');
+      await p.click('#main button[data-irdt="sim"]'); await p.waitForTimeout(400);
+      (await p.getAttribute('#main button[data-irdt="sim"]', 'class')).includes('on') ? ok('Configurações: escolha "Contam" marcada') : erro('escolha "Contam" não marcou');
+      await p.evaluate(() => { location.hash = '#/ir'; }); await p.waitForTimeout(1200);   // sem recarregar: o banco simulado não guarda as preferências
+      /day trade de ações\s*contam/.test((await p.textContent('#ir-escolha-dt').catch(() => '')) || '') ? ok('IR do mês mostra a regra escolhida ("contam")') : erro('IR do mês não mostra a regra escolhida');
+      await ctx.close(); }
+    { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true, largura: 400 });
+      await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
+      (await p.isVisible('.pg-fav')) && !(await p.isVisible('#fav-topo')) ? ok('celular: estrela no título da página (e não na barra do topo)') : erro('celular: estrela fora do lugar');
+      const cx = await p.locator('.pg-fav').boundingBox(); cx && cx.width >= 44 && cx.height >= 44 ? ok('celular: estrela com área de toque de 44 px') : erro('estrela pequena para o dedo: ' + JSON.stringify(cx));
+      await p.click('.pg-fav'); await p.waitForTimeout(300); await p.click('[data-tb="mais"]'); await p.waitForTimeout(500);
+      (await p.textContent('#mais-body')).includes('Favoritos') ? ok('celular: favoritos no alto da folha "Mais"') : erro('celular: favoritos fora da folha "Mais"');
+      const lg = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); lg <= 0 ? ok('celular: sem rolagem lateral') : erro('celular: rolagem lateral de ' + lg + ' px');
       await ctx.close(); }
     // 5. a página não é indexável e o site não guarda /pro no cache
     { const ctx = await br.newContext(), p = await ctx.newPage(); await p.route(/fonts\./, r => r.abort()); await p.goto(BASE + '/pro/');

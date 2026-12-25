@@ -391,12 +391,24 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null, fx: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
     async function carregarPatrimonio() { await lerPatrimonio(); await cotar(); }
+    // Lê a tabela inteira em páginas de 1.000 linhas: o Supabase corta cada resposta nesse tamanho, mesmo quando o limit pedido é maior,
+    // e uma carteira lida pela metade dá posição e IR errados sem nenhum erro na tela. "cortado" só liga no teto de segurança.
+    async function lerTudo(pagina, teto = 60000) {
+        const L = [];
+        for (let de = 0; de < teto; de += 1000) {
+            const { data, error } = await pagina(de, de + 999);
+            if (error) return { data: L, error };
+            L.push(...(data || []));
+            if (!data || data.length < 1000) return { data: L, error: null, cortado: false };
+        }
+        return { data: L, error: null, cortado: true };
+    }
     async function lerPatrimonio() {
         const [c, a, m] = await Promise.all([
             sb.from('pro_carteiras').select('*').order('nome'),
             sb.from('pro_ativos').select('*').order('codigo'),
-            sb.from('pro_movimentacoes').select('*').order('data', { ascending: false }).limit(5000)]);
-        DB.erro = c.error || a.error || m.error;
+            lerTudo((de, ate) => sb.from('pro_movimentacoes').select('*').order('data', { ascending: false }).order('id').range(de, ate))]);
+        DB.erro = c.error || a.error || m.error; DB.cortado = !!m.cortado;
         DB.carteiras = c.data || []; DB.ativos = a.data || []; DB.movs = m.data || [];
         DB.pos = window.LXCalc.posicoes(DB.movs);
     }
@@ -896,6 +908,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             if (!DB.movs.length) return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>${window.LXVazio('patrimonio', 'Comece pelo cadastro', 'Escolha (ou crie) a carteira e o ativo em Movimentações e lance o saldo inicial ou as compras. O patrimônio, o preço médio e o resultado são calculados daí, nunca digitados.', '#/movimentacoes', 'Abrir Movimentações')}`;
             return `<div class="page-h"><h1>Investimentos<span class="dot">·</span><em>Patrimônio</em></h1></div>
             ${window.LXPRO_CARTEIRA ? window.LXPRO_CARTEIRA.assistenteHTML(CTX) + window.LXPRO_CARTEIRA.alertaSetorHTML(CTX) + window.LXPRO_CARTEIRA.resumoTopoHTML(CTX) : ''}
+            ${DB.cortado ? `<div class="alert" style="margin-top:14px">Só as ${num(DB.movs.length, 0)} movimentações mais recentes foram lidas. As posições, o preço médio e o IR podem estar incompletos.</div>` : ''}
             ${r.erros.length ? `<div class="alert" style="margin-top:14px">${r.erros.map(esc).join('<br>')}</div>` : ''}
             ${r.semCot ? `<div class="note" style="margin-top:14px">${r.semCot} ativo(s) ainda pelo custo, sem cotação nem valor informado. Em <a href="#/ativos">Meus ativos</a>, use <b>Atualizar valor</b> com o saldo do extrato.</div>` : ''}
             ${r.velhos.length ? `<div class="note" style="margin-top:8px">Valor informado antigo: ${r.velhos.map(esc).join(', ')}. Atualize com o extrato mais recente.</div>` : ''}
@@ -1137,6 +1150,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <p><label><input type="checkbox" id="cf-mudo" ${PREFS.mudoPush === false ? '' : 'checked'}> Aviso se o indicador LECTNEX não mandar nada até as 10h em dia de pregão</label></p>
                 <p><label><input type="checkbox" id="cf-darf" ${PREFS.darfPush === false ? '' : 'checked'}> Lembrete do DARF 6015 (5 dias úteis antes e no dia do vencimento)</label></p>
                 <p><label><input type="checkbox" id="cf-irpf" ${PREFS.irpfPush === false ? '' : 'checked'}> Lembrete da declaração anual do IR (16 de março e 15 de maio)</label></p>
+                <p>IR · vendas de day trade de ações no limite de isenção de R$ 20.000 por mês: <span class="seg" style="margin-left:8px" role="group" aria-label="Vendas de day trade no limite de R$ 20.000"><button type="button" data-irdt="" class="${PREFS.irDtLimite === 'sim' || PREFS.irDtLimite === 'nao' ? '' : 'on'}">Não decidi (avisar)</button><button type="button" data-irdt="nao" class="${PREFS.irDtLimite === 'nao' ? 'on' : ''}">Não contam</button><button type="button" data-irdt="sim" class="${PREFS.irDtLimite === 'sim' ? 'on' : ''}">Contam</button></span><br><span class="small muted">A Receita não diz de forma expressa. Sem escolha, o cálculo não conta e avisa no mês em que faria diferença. Confirme com seu contador.</span></p>
                 <p>Visual do terminal: <span class="seg" style="margin-left:8px"><button type="button" data-tema="terminal" class="${temaAtual() === 'terminal' ? 'on' : ''}">Terminal (padrão)</button><button type="button" data-tema="claro" class="${temaAtual() === 'claro' ? 'on' : ''}">Daylight PRO (claro)</button><button type="button" data-tema="ouro" class="${temaAtual() === 'ouro' ? 'on' : ''}">Midnight PRO (escuro)</button></span></p>
                 <p class="small muted">Salvo no banco privado e vale em qualquer aparelho. Encerramento automático da sessão após ${INATIVIDADE_MIN} min sem uso.</p>
                 <h2 style="margin-top:18px">Atalhos de teclado</h2>
@@ -1564,7 +1578,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const venc = DB.ativos.filter(a => RF_CLASSES.includes(a.classe) && (a.rf_vencimento || '').startsWith(prox) && (DB.pos.get(a.id) || {}).qtd > 0);
         // day trade (Diário de trades): mesmo código de DARF (6015), soma com o swing trade
         let TT = []; try { if (window.LXPRO_TRADER) TT = await (window.LXPRO_TRADER.tradesIR || window.LXPRO_TRADER.trades)(CTX); } catch (_) { }
-        const AP = window.LXCalc.apuracaoIR(DB.movs, DB.ativos, TT).mes(mes), IR = AP.swing || undefined, DT = AP.dayTrade;
+        const AP = window.LXCalc.apuracaoIR(DB.movs, DB.ativos, TT, window.LXCalc.opcIR(PREFS)).mes(mes), IR = AP.swing || undefined, DT = AP.dayTrade;
         // DARF único (swing + day trade, mínimo de R$ 10 sobre a soma)
         const DF = AP.darf || { darf: 0 };
         const darfSw = DF.darf ? DF.sw + (DF.acumAnterior || 0) : 0, darfDt = DF.darf ? DF.dt : 0;
@@ -2295,6 +2309,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const a = AREAS.find(x => x.id === areaDe(m));
         const item = (id, nome) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(nome)}"${id === atual ? ' aria-current="page"' : ''}><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
         let h = '';
+        const fav = (PREFS.favMods || []).filter(id => MOD[id]);   // atalhos Alt+1 a Alt+9, na ordem em que foram marcados
+        if (fav.length) h += `<div class="sec">Favoritos</div><div class="t-itens t-fav">${fav.map((id, i) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}${i < 9 ? ' (Alt+' + (i + 1) + ')' : ''}">${I.estrela}<span>${esc(MOD[id].nome)}</span></button>`).join('')}</div>`;
         if (a && a.grupos.length && a.id !== 'central') a.grupos.forEach(gid => { const g = GRUPOS.find(x => x.id === gid); if (!g) return; h += `<div class="sec">${esc(NOME_GRUPO_T[gid] || g.nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`; });
         else if (m.grupo) h += `<div class="sec">${esc(m.grupo.nome)}</div><div class="t-itens">${m.grupo.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
@@ -2334,8 +2350,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $('side').innerHTML = h;
     }
     function maisSheet() {
-        const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0]));
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
@@ -2344,8 +2360,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const g = m.grupo, principal = g.itens[0][0] === m.id, fav = (PREFS.favMods || []).includes(m.id);
         $('crumb').innerHTML = `<div class="crumb-t"><b>${esc(principal ? g.nome : m.nome)}</b><button class="estrela ${fav ? 'on' : ''}" id="fav-mod" aria-pressed="${fav}" title="${fav ? 'Tirar dos favoritos' : 'Favoritar este módulo'}">${I.estrela}</button></div>
             <span class="crumb-s">${principal ? esc(g.sub) : `<a href="#/${g.itens[0][0]}">${esc(g.nome)}</a> › ${esc(SECOES[g.secao])}`}</span>`;
-        $('fav-mod').onclick = () => { const L = new Set(PREFS.favMods || []); L.has(m.id) ? L.delete(m.id) : L.add(m.id); PREFS.favMods = [...L]; salvarPrefs(); cabecalho(m); menu(); };
+        $('fav-mod').onclick = () => favAlternar(m);
+        pintarEstrelas(m);
     }
+    // no visual Terminal o cabeçalho antigo fica escondido: a estrela vai para a barra do topo (computador) e para o título da página (celular)
+    function pintarEstrelas(m) {
+        const fav = (PREFS.favMods || []).includes(m.id);
+        document.querySelectorAll('[data-fav]').forEach(b => { b.classList.toggle('on', fav); b.setAttribute('aria-pressed', fav); b.title = fav ? 'Tirar dos favoritos' : 'Favoritar esta tela'; b.setAttribute('aria-label', b.title); });
+    }
+    function favAlternar(m) { const L = new Set(PREFS.favMods || []); L.has(m.id) ? L.delete(m.id) : L.add(m.id); PREFS.favMods = [...L]; salvarPrefs(); cabecalho(m); menu(); }
     const rota = () => (location.hash.replace(/^#\/?/, '') || 'central').split('?')[0];
     function recolherNotas() {
         document.querySelectorAll('#main .panel > p.small.muted, #main > p.small.muted').forEach(p => {
@@ -2361,7 +2384,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function tituloCel(m) {
         const g = m.grupo; if (!g) return '';
         const principal = g.itens[0][0] === m.id, sec = SEC_CURTO[g.id] || g.nome, tit = principal ? g.nome : m.nome;
-        return `<div class="pg-tit"><span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
+        return `<div class="pg-tit">${terminal() ? `<button type="button" class="estrela pg-fav" data-fav aria-pressed="false">${I.estrela}</button>` : ''}<span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
     }
     function navTopo(m) {
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || [])[0];
@@ -2391,7 +2414,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        recarregarPatrimonio: () => carregarPatrimonio(), varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
+        recarregarPatrimonio: () => carregarPatrimonio(), lerTudo, varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
         sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
@@ -2599,6 +2622,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         window.addEventListener('hashchange', () => render(true));
         $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'mais') abrirMais($('mais').hidden); else { abrirMais(false); ir(b.dataset.tb); } });
         // Alt+1…9 abre os módulos favoritos na ordem do menu
+        document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (b) favAlternar(MOD[rota()] || MOD.central); });
+        // regra do limite de R$ 20 mil do IR: os botões ficam no aviso do IR do mês e em Configurações
+        document.addEventListener('click', e => { const b = e.target.closest('button[data-irdt]'); if (!b) return; const v = b.dataset.irdt; if (v === 'sim' || v === 'nao') PREFS.irDtLimite = v; else delete PREFS.irDtLimite; salvarPrefs(); render(); });
         document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || !/^Digit[1-9]$/.test(e.code)) return; const id = (PREFS.favMods || [])[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } });
         // tooltip do menu recolhido (posição fixa, para não ser cortado pela rolagem do menu)
         const tip = document.createElement('div'); tip.className = 'side-tip'; tip.hidden = true; document.body.appendChild(tip);
