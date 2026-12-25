@@ -185,6 +185,15 @@ input[type=file]{padding:10px;min-height:44px}
 .ld span{color:var(--mut);font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .ld.sobe{background:rgba(20,179,166,.24)}
 .ld.sua{background:rgba(14,28,58,.08)}
+.ld.evo{background:rgba(14,28,58,.08);cursor:default}
+.xr .ld{margin-right:6px}
+.evl{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.evl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.evl li>b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--field);font-size:14px}
+.evl small{display:block;color:var(--mut);font-size:14px}
+.evl li.on{border-color:var(--teal);background:var(--tealT)}
+.evl li.on>b{background:var(--teal);color:var(--card)}
+.evl li.on small{color:var(--tealD)}
 .ld .pen{width:14px;height:14px;opacity:.7}
 .bwin{display:flex;align-items:center;gap:10px}
 .bwin input{flex:1;font:700 28px/1.2 Barlow,sans-serif;padding:12px 14px;text-align:center}
