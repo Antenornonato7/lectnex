@@ -1,15 +1,14 @@
 // Só da prévia: mede a abertura antes/depois e tira os prints. Uso: node sinal-medida.cjs <perfil> <raizAntes> <raizDepois> <saida> <porta>
-const pw = require('playwright'), fs = require('fs'); const { subir } = require('./rede-servidor.cjs');
+const pw = require('playwright'), fs = require('fs'); const { subir, opcoes } = require('./rede-servidor.cjs');
 const [, , perfil, antes, depois, OUT, porta0] = process.argv;
 const PF = { android: ['chromium', pw.devices['Pixel 7']], iphone: ['webkit', pw.devices['iPhone 14']], computador: ['chromium', { viewport: { width: 1440, height: 900 } }] }[perfil];
 const pausa = ms => new Promise(r => setTimeout(r, ms)); let porta = +porta0;
 (async () => {
-    fs.mkdirSync(OUT, { recursive: true }); const br = await pw[PF[0]].launch(), res = [];
+    fs.mkdirSync(OUT, { recursive: true }); const br = await pw[PF[0]].launch(opcoes(PF[0])), res = [];
     async function um(versao, raiz, modo, n) {
         const R = await subir({ raiz, porta: porta++ }), ctx = await br.newContext(Object.assign({}, PF[1], { locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }));
-        await ctx.route(u => !u.href.startsWith(R.base), async r => { // Google Fonts com a mesma rede do teste
-            if (!/fonts\.googleapis/.test(r.request().url())) return r.abort();
-            const m = R.S.modo; if (m === 'sem') return r.abort(); if (m === 'pendurado') return; if (m === 'fraco') await pausa(R.S.demora); return r.fulfill({ contentType: 'text/css', body: '' }).catch(() => { }); });
+        R.S.html = h => h.replace(/https:\/\/fonts\.googleapis\.com[^"]*/, '/tests/pro/fonte-google.css');   // o Google Fonts passa pela mesma rede do teste
+        if (PF[0] !== 'chromium') await ctx.route(u => !u.href.startsWith(R.base), r => r.abort());
         let p = await ctx.newPage(); await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(R.sessao));
         await p.goto(R.base + '/pro/#/central'); await p.waitForSelector('#app:not([hidden]) #main .pg-tit', { state: 'attached', timeout: 30000 }); await pausa(2500); await p.reload(); await p.waitForSelector('#app:not([hidden]) #main .pg-tit', { state: 'attached', timeout: 30000 }); await pausa(1500);
         const foto = nome => n === 0 ? p.screenshot({ path: `${OUT}/${perfil}-${nome}.png`, timeout: 8000 }).catch(e => console.log('foto', nome, e.message.split('\n')[0])) : null;

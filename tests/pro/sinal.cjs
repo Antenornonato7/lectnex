@@ -1,11 +1,11 @@
 // O PRO com sinal fraco: abre do aparelho, não mostra número antigo como atual, não perde a sessão nem as preferências.
 // Uso: node tests/pro/sinal.cjs [chromium|webkit]   (sobe o próprio servidor; ver rede-servidor.cjs)
 const pw = require('playwright'), path = require('path');
-const { subir } = require('./rede-servidor.cjs');
+const { subir, opcoes } = require('./rede-servidor.cjs');
 const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../..');
 (async () => {
     const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); }, vale = (c, m, x) => c ? ok(m) : erro(m + (x ? ` (${String(x).slice(0, 200)})` : ''));
-    const br = await pw[motor].launch();
+    const br = await pw[motor].launch(opcoes(motor));
     let porta = motor === 'webkit' ? 8790 : 8780;
     const PRONTO = '#app:not([hidden]) #main .pg-tit';   // só existe na tela já montada com dados (o esqueleto não tem)
     const pausa = ms => new Promise(r => setTimeout(r, ms));
@@ -13,7 +13,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
     async function aparelho({ prefs, sessao, papel } = {}) {
         const R = await subir({ raiz, porta: porta++, prefs }); if (papel) R.S.papel = papel;
         const ctx = await br.newContext(Object.assign({}, pw.devices[motor === 'webkit' ? 'iPhone 14' : 'Pixel 7'], { locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }));
-        await ctx.route(u => !u.href.startsWith(R.base), r => r.abort());   // nada sai para a internet no teste
+        if (motor !== 'chromium') await ctx.route(u => !u.href.startsWith(R.base), r => r.abort());   // nada sai para a internet no teste
         const p = await ctx.newPage(); p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(sessao || R.sessao));
         await p.goto(R.base + '/pro/#/central'); await p.waitForSelector(PRONTO, { state: 'attached', timeout: 20000 });
@@ -21,7 +21,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         return { R, ctx, p, S: R.S, fim: async () => { await ctx.close(); await R.parar(); } };
     }
     const abre = async (A, hash = '#/central') => { const p2 = await A.ctx.newPage(); p2.on('pageerror', e => erro('pageerror: ' + e.message)); const t = Date.now(); await p2.goto(A.R.base + '/pro/' + hash, { waitUntil: 'commit' }); await p2.waitForSelector('#app:not([hidden]) #main .sk, ' + PRONTO, { state: 'attached', timeout: 15000 }); p2.ms = Date.now() - t; return p2; };
-    const tela = p => p.evaluate(() => { const r = document.querySelector('#rede'), c = document.querySelector('#conexao'); return { rede: r ? r.innerText.replace(/\s+/g, ' ') : '', pil: c && !c.hidden ? c.textContent : '', main: document.querySelector('#main').innerText, faixa: document.querySelector('#faixa').innerText, gate: !document.querySelector('#gate').hidden, app: !document.querySelector('#app').hidden }; });
+    const tela = p => p.evaluate(() => { const r = document.querySelector('#rede'), c = document.querySelector('#conexao'); return { rede: r ? r.innerText.replace(/\s+/g, ' ') : '', pil: c && !c.hidden ? c.textContent : '', main: document.querySelector('#main').innerText, faixa: document.querySelector('#faixa').textContent, gate: !document.querySelector('#gate').hidden, app: !document.querySelector('#app').hidden }; });
     const casos = {
         async 'conexão pendurada'() {
             const A = await aparelho(); await A.p.close(); A.S.modo = 'pendurado';
@@ -48,7 +48,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
             const A = await aparelho(), p = A.p; let t = await tela(p); vale(!t.rede && !t.pil, 'com sinal bom não aparece aviso nenhum', t.rede + t.pil);
             A.S.modo = 'sem'; await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await pausa(200); t = await tela(p);
             vale(/Sem atualizar desde \d{2}:\d{2}/.test(t.rede) && /dados \d{2}:\d{2}/.test(t.pil), 'a tela diz de que horas são os números', t.rede + ' | ' + t.pil);
-            await p.click('#rede button'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa), 'tentar de novo sem rede mantém os números e o aviso', t.rede);
+            await p.click('#rede button'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa), 'tentar de novo sem rede mantém os números e o aviso', t.rede + ' | ' + t.faixa);
             A.S.modo = 'bom'; await p.evaluate(() => window.dispatchEvent(new Event('online'))); await p.waitForFunction(() => !document.querySelector('#rede') && document.querySelector('#conexao').hidden, null, { timeout: 15000 }); ok('voltou a rede: atualiza e o aviso some');
             await A.fim();
         },

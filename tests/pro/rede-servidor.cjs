@@ -48,4 +48,6 @@ async function subir({ raiz, porta, agoraMs = Date.now(), prefs = {} }) {
     srv.keepAliveTimeout = 1; await new Promise(r => srv.listen(porta, r));
     return { S, sessao, base: 'http://localhost:' + porta, parar: () => { srv.closeAllConnections(); return new Promise(r => srv.close(r)); } };
 }
-module.exports = { subir };
+// sem saída para a internet: só localhost (no Chromium, interceptar com route() desliga o service worker)
+const opcoes = motor => motor === 'chromium' ? { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] } : {};
+module.exports = { subir, opcoes };
