@@ -823,7 +823,7 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #ag-mais[hidden]
 .ag-abre { padding: 0 20px; border: 1px solid var(--lx-border); border-radius: var(--lx-radius-lg); background: var(--lx-surface); } .ag-abre[open] { padding-bottom: 18px; }
 .ag-abre > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; list-style: none; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--lx-text); } .ag-abre > summary::-webkit-details-marker { display: none; }
 .ag-abre > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 3px; border: solid var(--lx-text-secondary); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); } .ag-abre[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
-.ag-ditv { height: 470px; overflow: hidden; } .ag-ditv-nao { padding: 18px 20px; margin: 0; }
+.ag-ditv { height: 390px; overflow: hidden; } .ag-ditv-nao { padding: 18px 20px; margin: 0; }
 .ag-di { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; } .ag-di > div { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--lx-surface-alt); font-size: 14px; line-height: 20px; color: var(--lx-text); } .ag-di b { white-space: nowrap; } .ag-di span { font-size: 12.5px; color: var(--lx-text-secondary); } .ag-di span:last-child { text-align: right; }
 /* abas: Copom & Focus */
 .ag-dupla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; } .ag-pad { padding: 18px 20px; }

@@ -132,7 +132,7 @@
                     <div class="ag-pcab"><h2>DI futuro na B3: a taxa de cada janeiro</h2></div>
                     <div id="di-tv" class="ag-ditv"></div>
                     <p id="di-tv-nao" class="ag-txt ag-ditv-nao" hidden>O quadro do TradingView não carregou (bloqueador de anúncios ou rede da empresa costumam ser o motivo). Abaixo está a taxa do Tesouro Prefixado de mesmo prazo.</p>
-                    <p class="ag-fonte">Taxa em % ao ano. Variação de −0,040 quer dizer 0,04 ponto a menos que no pregão anterior. Pelo menos 15 minutos de atraso. Cotações do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
+                    <p id="di-tv-fonte" class="ag-fonte">Taxa em % ao ano. Variação de −0,040 quer dizer 0,04 ponto a menos que no pregão anterior. Pelo menos 15 minutos de atraso. Cotações do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
                 </div>
                 <details class="ag-abre"><summary>Como ler a curva de juros</summary>
                     <div class="ag-txt">
@@ -367,7 +367,7 @@
             const t = setInterval(() => {
                 if (!box.dataset.tvLoaded) return;
                 clearInterval(t);
-                setTimeout(() => { if (box.querySelector('iframe')) return; box.hidden = true; document.getElementById('di-tv-nao').hidden = false; document.getElementById('di-tesouro').open = true; }, 12000);
+                setTimeout(() => { if (box.querySelector('iframe')) return; box.hidden = document.getElementById('di-tv-fonte').hidden = true; document.getElementById('di-tv-nao').hidden = false; document.getElementById('di-tesouro').open = true; }, 12000);
             }, 1000);
         })();
 
