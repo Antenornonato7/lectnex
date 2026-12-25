@@ -8,6 +8,7 @@ Fontes: veículos da seção "Fontes" de docs/leitura-do-dia.md que publicam RSS
 """
 import datetime as dt
 import email.utils
+import hashlib
 import html
 import json
 import os
@@ -26,6 +27,7 @@ import cambio  # noqa: E402  fechamento do dólar à vista (17h)
 BRT = dt.timezone(dt.timedelta(hours=-3))
 AGORA = dt.datetime.now(dt.timezone.utc)
 SAIDA = os.environ.get('SAIDA', 'data/noticias-agora.json')
+VISTAS_ARQ = os.environ.get('VISTAS_ARQ', 'data/noticias-vistas.json')
 JANELA_H = 3
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; LectnexBot/1.0; +https://lectnex.com.br/)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*'}
 
@@ -275,6 +277,8 @@ def carregar_estado():
         HOJE = d.get('hoje', [])
         global MERCADO
         MERCADO = d.get('mercado', {})
+        for n in HOJE + d.get('noticias', []):   # o que já está no ar entra na memória, mesmo que a cópia da main esteja atrasada
+            lembrar(n['titulo'], dt.datetime.fromisoformat(n['publicado']))
         json.dump(d, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)  # base de comparação = o que está no ar
     except Exception as e:
         print(f'::warning::Não consegui ler o estado do ao-vivo: {e.__class__.__name__}')
@@ -294,6 +298,12 @@ def parecida(a, b):
 #   2) "hoje" no título em dia sem pregão (sábado, domingo, feriado), fora da madrugada logo depois do pregão;
 #   3) o mesmo título de uma manchete já guardada num dos últimos pregões (data/dias). Só título idêntico:
 #      formatos que se repetem todo dia ("5 coisas para saber", "Dólar abre em queda") são matérias novas.
+# 25/12/2026: em 24/12 às 7h13 voltou "Ibovespa hoje fecha em baixa de 0,86%", o fechamento de 22/12 (o de 23/12 foi +0,63%).
+# Passou porque a regra 1 aceita fechamento até as 9h do dia seguinte sem conferir DE QUAL pregão ele é, e a regra 3 só
+# conhece manchete das 9h às 18h. No histórico de 20/11 a 25/12, mais de 100 manchetes voltaram assim. Mais três sinais:
+#   4) memória: o mesmo título já saiu aqui mais de 6 h antes (data/noticias-vistas.json, 14 dias);
+#   5) o número ou a direção do fechamento no título não bate com o pregão a que ele se refere;
+#   6) "fecha a semana" só vale do último pregão da semana até a abertura do primeiro da semana seguinte.
 FECHOU = re.compile(r'\b(ibovespa|bolsa|bolsas|b3|dolar|juros|di|ouro|petroleo|brent|wall street|s&p 500|nasdaq|dow jones|acoes|indices?|bitcoin)\b'
                     r'[^;:]{0,50}?\b(fecha|fecham|fechou|fecharam|encerra|encerram|encerrou|encerraram|termina|terminam|terminou)\b')
 PERIODO = re.compile(r'\b(semana|semanal|mes|mensal|ano|anual|trimestre|20\d\d)\b')
@@ -327,6 +337,82 @@ def ja_vistas(dia):
     return _JA_VISTAS[dia]
 
 
+VISTAS = {}      # impressão digital do título → minuto (época) em que ele apareceu aqui pela primeira vez
+VISTAS_DIAS = 14
+REPUBLICADA_H = 6
+
+
+def digital(titulo):
+    return hashlib.sha1(' '.join(re.findall(r'\w+', norm(titulo))).encode()).hexdigest()[:12]
+
+
+def lembrar(titulo, publicado):
+    """Guarda a primeira vez que o título apareceu. Título de até 4 palavras fica fora: pode ser outra matéria com o mesmo nome."""
+    if len(re.findall(r'\w+', norm(titulo))) > 4:
+        k, m = digital(titulo), int(publicado.timestamp() // 60)
+        VISTAS[k] = min(VISTAS.get(k, m), m)
+
+
+def carregar_vistas():
+    try:
+        VISTAS.update(json.load(open(VISTAS_ARQ, encoding='utf-8')))
+    except Exception as e:
+        print(f'::warning::Memória de manchetes não lida: {e.__class__.__name__}')
+
+
+def gravar_vistas():
+    corte = int((AGORA - dt.timedelta(days=VISTAS_DIAS)).timestamp() // 60)
+    json.dump({k: m for k, m in sorted(VISTAS.items(), key=lambda x: (x[1], x[0])) if m >= corte}, open(VISTAS_ARQ, 'w', encoding='utf-8'), indent=0)
+
+
+def fechamento_de(dia):
+    """(variação do Ibovespa em %, dólar em R$) do pregão `dia`: arquivo do dia ou, depois das 17h, a série de hoje. None no que faltar."""
+    if MERCADO.get('data') == dia:
+        d = MERCADO
+    else:
+        try:
+            d = json.load(open(f'data/dias/{dia}.json', encoding='utf-8'))
+        except Exception:
+            return None, None
+    ib, us = d.get('ibov') or {}, d.get('dolar') or {}
+    fim = lambda s: s['pontos'][-1][1] if s.get('pontos') and s['pontos'][-1][0] >= '16:50' else None
+    v = (fim(ib) / ib['anterior'] - 1) * 100 if fim(ib) and ib.get('anterior') else None
+    return v, (us.get('oficial') or {}).get('valor') or fim(us)
+
+
+SOBE = r'(?:alta|sobe|avanca|salta|dispara|ganha|valoriza)'
+CAI = r'(?:baixa|queda|cai|recua|perde|tomba|cede|despenca|derrete)'
+
+
+def outro_pregao(t, dia):
+    """Texto se o fechamento contado no título (já sem acento) não é o do pregão `dia`; None se bate ou se não dá para saber."""
+    var, dolar = fechamento_de(dia)
+    m = re.search(r'\bibovespa\b((?:(?!\bdolar\b|\bacumul|;|\. ).)*)', t)
+    if m and var is not None:
+        frase = m.group(1)
+        d = re.search(rf'\b(?:({SOBE})|({CAI}))\b', frase)
+        lado = 0 if not d else 1 if d.group(1) else -1
+        if lado and lado * var < -0.3 and FECHOU.search('ibovespa' + frase):
+            return f'o Ibovespa variou {var:+.2f}% em {dia}'
+        # só o número colado na direção ("em baixa de 0,86%"); "após subir 1,7%" e "bancos em alta de até 6%" são outra conta
+        n = re.match(rf'(?: hoje)?(?: (?:fecha|fechou|encerra|encerrou|termina|terminou))?(?: em)? (?:{SOBE}|{CAI})(?: de)? (mais de |acima de |quase |cerca de )?(\d{{1,2}}(?:,\d+)?)%', frase)
+        if n:
+            x, dif = float(n.group(2).replace(',', '.')), abs(var)
+            if not (x - 0.1 <= dif <= x + 1 if (n.group(1) or '') in ('mais de ', 'acima de ') else abs(dif - x) <= 0.3):
+                return f'o Ibovespa variou {var:+.2f}% em {dia}'
+    m = re.search(r'\bdolar\b[^;]*?\b(?:a|em) r\$ ?(\d,\d{2,4})\b', t)
+    if m and dolar and abs(float(m.group(1).replace(',', '.')) - dolar) > 0.04:
+        return f'o dólar fechou a {dolar:.2f} em {dia}'
+    return None
+
+
+def ultimo_pregao_antes(d):
+    d -= dt.timedelta(days=1)
+    while not pregao_em(d):
+        d -= dt.timedelta(days=1)
+    return d
+
+
 def velha(titulo, publicado):
     """Motivo (texto) se a manchete parece matéria antiga com horário novo; None se está em dia."""
     t, p = norm(titulo), publicado.astimezone(BRT)
@@ -335,11 +421,28 @@ def velha(titulo, publicado):
     if FECHOU.search(t) and not PERIODO.search(t):
         if not ((pregao_em(p.date()) and min_ >= 15 * 60) or madrugada_pos_pregao):
             return 'fechamento fora do horário do pregão'
+        dia = p.date() if min_ >= 15 * 60 else ultimo_pregao_antes(p.date())
+        errado = outro_pregao(t, dia.isoformat()) if min_ < 9 * 60 or min_ >= 18 * 60 else None
+        if errado:
+            return 'fechamento de outro pregão: ' + errado
+    if re.search(r'\b(fecha|fecham|fechou|fecharam|encerra|encerram|encerrou|encerraram|termina|terminam|terminou)( a)? semana\b', t):
+        # vale do último pregão da semana (o dia todo) até as 9h do primeiro pregão da semana seguinte
+        semana = lambda d: d.isocalendar()[:2]
+        prox = p.date() + dt.timedelta(days=1)
+        while not pregao_em(prox):
+            prox += dt.timedelta(days=1)
+        ultimo_da_semana = semana(prox) != semana(p.date())
+        abre_a_semana = pregao_em(p.date()) and semana(ultimo_pregao_antes(p.date())) != semana(p.date())
+        if not (ultimo_da_semana or (abre_a_semana and min_ < 9 * 60)):
+            return 'fechamento de semana fora do fim de semana'
     if re.search(r'\bhoje\b', t) and not pregao_em(p.date()) and not madrugada_pos_pregao:
         return '"hoje" em dia sem pregão'
     chave = lambda x: ' '.join(re.findall(r'\w+', norm(x)))
     if chave(titulo) in {chave(v) for v in ja_vistas(p.date().isoformat()) if v}:
         return 'já guardada num pregão anterior'
+    m0 = VISTAS.get(digital(titulo))
+    if m0 and publicado.timestamp() // 60 - m0 > REPUBLICADA_H * 60:
+        return 'já tinha saído em ' + dt.datetime.fromtimestamp(m0 * 60, BRT).strftime('%d/%m %Hh%M')
     return None
 
 
@@ -374,6 +477,7 @@ def main():
             score, ativos = 3, sorted(set(ativos) | {'WIN'}, key=['WIN', 'WDO', 'DI'].index)  # empresa do Ibovespa citada
         if score < 3:
             continue
+        lembrar(n['titulo'], n['publicado'])
         n['tickers'] = tks
         recencia = 4 if idade <= 15 else 2 if idade <= 60 else 0
         n.update(score=score + recencia, impacto=score, ativos=ativos, idade=idade)
@@ -399,6 +503,7 @@ def main():
                          'impacto': 'alto' if n['impacto'] >= 5 else 'medio', 'ativos': n['ativos'], 'tickers': n.get('tickers', [])})
     HOJE = sorted(HOJE, key=lambda h: h['publicado'])[-80:]
     atualizar_mercado()
+    gravar_vistas()
     novo = {
         'mercado': MERCADO,
         'hoje': HOJE,
@@ -460,6 +565,7 @@ def publicar_ao_vivo():
 if __name__ == '__main__':
     import urllib.error  # noqa: E402
     laco = float(os.environ.get('LOOP_MIN') or 0)
+    carregar_vistas()
     carregar_estado()
     fim = time.time() + laco * 60
     while True:
