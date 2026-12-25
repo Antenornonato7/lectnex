@@ -41,28 +41,31 @@ def pagina(d, datas):
     titulo = f'Leitura do Dia {br(dia, True)}: {d.get("titulo", "")}'
     desc = (' '.join(d['resumo']))[:155].rsplit(' ', 1)[0] + '…'
     sem = d.get('tipo') == 'sem-pregao'
-    resumo = ''.join(f'<li class="flex gap-2"><span class="text-lect-orange">■</span><span>{e(x)}</span></li>' for x in d['resumo'])
+    # Matéria de jornal: o primeiro ponto do resumo vira a linha fina (lide); os demais, o corpo do texto.
+    lide = e(d['resumo'][0])
+    corpo = ''.join(f'<p>{e(x)}</p>' for x in d['resumo'][1:])
     if d.get('termometro'):
-        bloco = '<div class="grid grid-cols-2 gap-3">' + ''.join(f'<div class="term-panel p-4"><span class="term-label">{k.upper()}</span><strong class="block font-mono text-lg {TERM.get(v.get("leitura"), TERM["neutro"])[1]}">{TERM.get(v.get("leitura"), TERM["neutro"])[0]}</strong><p class="text-xs text-slate-500 mt-1">{e(v.get("motivo"))}</p></div>' for k, v in d['termometro'].items() if k in ('win', 'wdo')) + '</div>'
+        bloco = '<div class="lx-mt-termo">' + ''.join(f'<div class="term-panel p-4"><span class="term-label">{k.upper()}</span><strong class="block text-lg {TERM.get(v.get("leitura"), TERM["neutro"])[1]}">{TERM.get(v.get("leitura"), TERM["neutro"])[0]}</strong><p class="text-xs text-slate-500 mt-1">{e(v.get("motivo"))}</p></div>' for k, v in d['termometro'].items() if k in ('win', 'wdo')) + '</div>'
     elif d.get('proximo_pregao'):
         p = d['proximo_pregao']; pd = dt.date.fromisoformat(p['data'])
-        bloco = f'<div class="term-panel p-4 border-l-4 border-l-lect-orange"><span class="term-label">Sem pregão · próximo pregão {DIAS[pd.weekday()]} {br(pd)}</span><p class="text-sm mt-1">{e(p.get("o_que_esperar"))}</p></div>'
+        bloco = f'<div class="lx-mt-quadro"><span class="term-label">Sem pregão · próximo pregão {DIAS[pd.weekday()]} {br(pd)}</span><p class="text-sm mt-1">{e(p.get("o_que_esperar"))}</p></div>'
     else:
         bloco = ''
-    agenda = ''.join(f'<li><strong class="font-mono text-xs text-lect-teal">{e(x.get("hora"))}</strong> {e(x.get("evento"))}<span class="block text-xs text-slate-500">{e(x.get("por_que"))}</span></li>' for x in d.get('destaques', []))
-    ext = ''.join(f'<li class="flex justify-between font-mono text-xs"><span>{e(x.get("ativo"))}</span><strong>{e(x.get("variacao"))}</strong></li>' for x in d.get('exterior', []))
-    news = ''.join(f'''<article class="term-panel p-4"><span class="font-mono text-[10px] text-slate-500">{e(n.get("fonte"))}{" · " + e(n.get("hora")) if n.get("hora") else ""}</span>
-        <h3 class="font-semibold leading-snug mt-1"><a href="{e(n.get("url"))}" target="_blank" rel="noopener nofollow" class="hover:text-lect-teal">{e(n.get("titulo"))}</a></h3>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">{e(n.get("por_que"))}</p>
-        <div class="mt-2 flex gap-1 font-mono text-[10px]">{"".join(f'<span class="px-1 border">{k.upper()} {SETA.get(v, "")}</span>' for k, v in (n.get("impacto") or {}).items() if v in SETA)}</div></article>''' for n in d.get('noticias', []))
+    agenda = ''.join(f'<li><strong class="lx-mt-hora">{e(x.get("hora"))}</strong> {e(x.get("evento"))}<span class="lx-mt-pq">{e(x.get("por_que"))}</span></li>' for x in d.get('destaques', []))
+    ext = ''.join(f'<li class="lx-mt-cot"><span>{e(x.get("ativo"))}</span><strong>{e(x.get("variacao"))}</strong></li>' for x in d.get('exterior', []))
+    def item(n, impacto=True):
+        chips = ''.join(f'<span>{k.upper()} {SETA.get(v, "")}</span>' for k, v in (n.get('impacto') or {}).items() if v in SETA) if impacto else ''
+        return f'''<article class="lx-mt-nota"><span class="lx-mt-fonte">{e(n.get("fonte"))}{" · " + e(n.get("hora")) if n.get("hora") else ""}</span>
+        <h3><a href="{e(n.get("url"))}" target="_blank" rel="noopener nofollow">{e(n.get("titulo"))}</a></h3>
+        <p>{e(n.get("por_que"))}</p>{f'<div class="lx-mt-chips">{chips}</div>' if chips else ''}</article>'''
+    news = ''.join(item(n) for n in d.get('noticias', []))
     def cartoes(lista):
-        return ''.join(f'''<article class="term-panel p-4"><span class="font-mono text-[10px] text-slate-500">{e(n.get("fonte"))}{" · " + e(n.get("hora")) if n.get("hora") else ""}</span>
-        <h3 class="font-semibold leading-snug mt-1"><a href="{e(n.get("url"))}" target="_blank" rel="noopener nofollow" class="hover:text-lect-teal">{e(n.get("titulo"))}</a></h3>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">{e(n.get("por_que"))}</p></article>''' for n in lista if n.get('titulo'))
-    upd = ''.join(f'''<section><h2 class="font-display font-bold text-lg mb-1">Atualização das {e(u.get("hora"))}</h2>{f'<p class="text-sm text-slate-600 dark:text-slate-300 mb-3">{e(u.get("resumo"))}</p>' if u.get("resumo") else ''}<div class="grid grid-cols-1 md:grid-cols-2 gap-3">{cartoes(u.get("noticias") or [])}</div></section>''' for u in reversed(d.get('atualizacoes') or []) if u.get('noticias'))
-    fontes = ' · '.join(f'<a href="{e(f.get("url"))}" target="_blank" rel="noopener nofollow" class="underline decoration-dotted hover:text-lect-teal">{e(f.get("titulo") or f.get("url"))}</a>' for f in d.get('fontes', []))
+        return ''.join(item(n, False) for n in lista if n.get('titulo'))
+    upd = ''.join(f'''<section class="lx-mt-sec"><h2>Atualização das {e(u.get("hora"))}</h2>{f'<p class="lx-mt-sub">{e(u.get("resumo"))}</p>' if u.get("resumo") else ''}{cartoes(u.get("noticias") or [])}</section>''' for u in reversed(d.get('atualizacoes') or []) if u.get('noticias'))
+    fontes = ''.join(f'<li><a href="{e(f.get("url"))}" target="_blank" rel="noopener nofollow">{e(f.get("titulo") or f.get("url"))}</a></li>' for f in d.get('fontes', []))
+    nf = len(d.get('fontes', []))
     i = datas.index(d['data']); ant = datas[i - 1] if i > 0 else None; prox = datas[i + 1] if i + 1 < len(datas) else None
-    nav = f'''<nav class="flex justify-between gap-3 font-mono text-xs">{f'<a href="leitura/{ant}.html" class="hover:text-lect-teal">← {br(dt.date.fromisoformat(ant))}</a>' if ant else '<span></span>'}<a href="leitura/" class="hover:text-lect-teal">todas as edições</a>{f'<a href="leitura/{prox}.html" class="hover:text-lect-teal">{br(dt.date.fromisoformat(prox))} →</a>' if prox else '<span></span>'}</nav>'''
+    nav = f'''<nav class="lx-mt-nav" aria-label="Outras edições">{f'<a href="leitura/{ant}.html">← {br(dt.date.fromisoformat(ant))}</a>' if ant else '<span></span>'}<a href="leitura/">todas as edições</a>{f'<a href="leitura/{prox}.html">{br(dt.date.fromisoformat(prox))} →</a>' if prox else '<span></span>'}</nav>'''
     ld = [{'@type': 'Article', 'headline': titulo[:110], 'description': desc, 'url': url, 'inLanguage': 'pt-BR', 'datePublished': d.get('gerado_em') or d['data'],
            'dateModified': d.get('gerado_em') or d['data'], 'author': {'@id': BASE + '#org'}, 'accountablePerson': {'@type': 'Person', '@id': BASE + 'sobre.html#antenor', 'name': 'Antenor Nonato', 'url': BASE + 'sobre.html#antenor'}, 'publisher': {'@id': BASE + '#org'}, 'image': BASE + 'assets/brand/og-mercado.jpg'}]
     img = f'{BASE}assets/og/leitura-{d["data"]}.jpg' if os.path.exists(f'assets/og/leitura-{d["data"]}.jpg') else None
@@ -70,26 +73,30 @@ def pagina(d, datas):
     ld.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Lectnex', 'item': BASE},
                                                               {'@type': 'ListItem', 'position': 2, 'name': 'Arquivo da Leitura do Dia', 'item': BASE + 'leitura/'},
                                                               {'@type': 'ListItem', 'position': 3, 'name': f'Leitura de {br(dt.date.fromisoformat(d["data"]))}', 'item': url}]})
+    lado = (f'<section class="lx-mt-box"><h2>Agenda</h2><ul class="lx-mt-agenda">{agenda}</ul></section>' if agenda else '') + (f'<section class="lx-mt-box"><h2>Exterior e mercado</h2><ul>{ext}</ul></section>' if ext else '')
     return head(titulo + ' | Lectnex', desc, url, ld, img) + f'''
-        <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <span class="term-label text-lect-teal font-bold">LEITURA DO DIA · {DIAS[dia.weekday()].upper()} {br(dia, True)}{" · SEM PREGÃO" if sem else ""}</span>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">{e(d.get("titulo"))}</h1>
-            <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{resumo}</ul>
-        </div></section>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-            {nav}
-            {bloco}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {f'<section class="term-panel p-4"><h2 class="term-label font-bold mb-2">Agenda</h2><ul class="space-y-2 text-sm">{agenda}</ul></section>' if agenda else ''}
-                {f'<section class="term-panel p-4"><h2 class="term-label font-bold mb-2">Exterior e mercado</h2><ul class="space-y-1.5">{ext}</ul></section>' if ext else ''}
+        <article class="lx-mt">
+            <header class="lx-mt-topo">
+                <p class="lx-mt-chapeu"><a href="leitura/">Leitura do Dia</a> · {DIAS[dia.weekday()]}, {br(dia, True)}{" · sem pregão" if sem else ""}</p>
+                <h1 class="lx-mt-tit">{e(d.get("titulo"))}</h1>
+                <p class="lx-mt-lide">{lide}</p>
+            </header>
+            <div class="lx-mt-grade{"" if lado else " lx-mt-so"}">
+                <div class="lx-mt-corpo">
+                    {corpo}
+                    {bloco}
+                    {upd}
+                    {f'<section class="lx-mt-sec"><h2>Notícias que importaram</h2>{news}</section>' if news else ''}
+                    {f'<details class="lx-mt-fontes"><summary>Ver fontes ({nf})</summary><ul>{fontes}</ul></details>' if fontes else ''}
+                </div>
+                {f'<aside class="lx-mt-lado" aria-label="Agenda e mercado">{lado}</aside>' if lado else ''}
             </div>
-            {upd}
-            {f'<section><h2 class="font-display font-bold text-lg mb-3">Notícias que importaram</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-3">{news}</div></section>' if news else ''}
-            <p class="text-[11px] text-slate-500">Fontes: {fontes}</p>
-            <div class="hidden" data-lx-news="chamada" data-titulo="Receba a Leitura do Dia todo dia às 7h40."></div>
-            {nav}
-            <p class="text-[11px] text-slate-500">Gerado com IA (Claude) a partir de fontes públicas, pode conter imprecisões. Responsável: <a href="sobre.html#antenor" class="text-lect-teal hover:underline">Antenor Nonato</a>, fundador do Lectnex. Conteúdo educacional, não é recomendação de investimento. <a href="index.html" class="text-lect-teal hover:underline">Leitura de hoje no Mercado Hoje →</a></p>
-        </div>
+            <div class="lx-mt-pe">
+                <div class="hidden" data-lx-news="chamada" data-titulo="Receba a Leitura do Dia todo dia às 7h40."></div>
+                {nav}
+                <p class="lx-mt-aviso">Gerado com IA (Claude) a partir de fontes públicas, pode conter imprecisões. Responsável: <a href="sobre.html#antenor">Antenor Nonato</a>, fundador do Lectnex. Conteúdo educacional, não é recomendação de investimento. <a href="index.html">Leitura de hoje no Mercado Hoje →</a></p>
+            </div>
+        </article>
 ''' + foot()
 
 
