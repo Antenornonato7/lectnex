@@ -1,75 +1,39 @@
 name: Teste do site
-
+# versão só da prévia (branch previa/pro-abertura-rapida): testes do PRO e medição antes/depois. Não vai para a main.
 on:
-  push:
-    branches: [main]
-    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'manifest.webmanifest', 'sw.js']
-  pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: testes-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  navegador:
+  previa:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [sinal-chromium, sinal-webkit, medida-android, medida-iphone, medida-computador, ui, v3, resto, banco]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: .antes }
+      - run: mv .antes ../antes
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Instalar Chromium
-        run: |
-          npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
-          npx playwright install --with-deps --only-shell chromium
-      - name: Segredos fora do código e coletor de cotações
-        run: |
-          python3 tests/segredos_guarda.py
-          python3 tests/coletor_cotacoes.py
-          python3 tests/publicacao_parada.py
-          python3 tests/vigia_dominios.py
-          python3 tests/acoes_proventos.py
-          python3 tests/cambio_noticias.py
-      - name: Abrir todas as páginas
-        run: |
-          python3 -m http.server 8766 >/dev/null 2>&1 &
-          sleep 1
-          node tests/smoke.cjs http://localhost:8766
-          node tests/primeira_tela_horarios.cjs http://localhost:8766
-          node tests/acessibilidade.cjs http://localhost:8766
-          node tests/dolar_provisorio.cjs http://localhost:8766
-      - name: PRO · gravação das preferências e cálculos
-        run: |
-          node tests/pro/gravacao.cjs http://localhost:8766
-          node tests/pro/calc.test.cjs
-          node tests/pro/rf.test.cjs
-          node tests/pro/proventos.test.cjs
-      - name: PRO · abrir com sinal fraco
-        run: node tests/pro/sinal.cjs chromium
-      - name: PRO · segurança do banco (cada pessoa só vê os próprios dados)
-        run: |
-          ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
-          bash tests/pro/rls.sh
-          bash tests/pro/rls.sh tests/pro/rls_segunda_conta.sql
-          bash tests/pro/rls.sh tests/pro/rls_aviso_membro.sql
-          bash tests/pro/rls.sh tests/pro/rls_fit.sql
-          bash tests/pro/rls.sh tests/pro/rls_proventos.sql
-          bash tests/pro/rls.sh tests/pro/rls_funcoes.sql
-      - name: Avisar no Telegram se falhou
-        if: failure() && github.event_name == 'push'
-        env:
-          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
-          CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
-          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          MSG: ${{ github.event.head_commit.message }}
-        run: |
-          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
-          case "$CHAT" in @*) exit 0;; esac
-          TXT=$(printf '🧪 Teste do site falhou depois da mudança:\n%s\n\nDetalhes: %s' "$(printf '%s' "$MSG" | head -1)" "$LINK")
-          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TXT" --data "disable_web_page_preview=true"
+        with: { node-version: 22 }
+      - run: |
+          npm init -y >/dev/null; npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
+          case "${{ matrix.parte }}" in sinal-webkit|medida-iphone) npx playwright install --with-deps webkit;; banco) ;; *) npx playwright install --with-deps --only-shell chromium;; esac
+      - run: |
+          set +e; mkdir -p saida; (python3 -m http.server 8766 >/dev/null 2>&1 &) ; (cd ../antes && ln -s "$OLDPWD/node_modules" node_modules; python3 -m http.server 8767 >/dev/null 2>&1 &); sleep 1
+          P="${{ matrix.parte }}"; F=saida/$P.txt
+          case $P in
+            sinal-*) node tests/pro/sinal.cjs ${P#sinal-} > $F 2>&1; R=$?;;
+            medida-*) node tests/pro/sinal-medida.cjs ${P#medida-} "$(realpath ../antes)" "$PWD" saida 9100 > $F 2>&1; R=$?;;
+            ui|v3) node tests/pro/$P.cjs http://localhost:8766 > $F 2>&1; R=$?; (cd ../antes; node tests/pro/$P.cjs http://localhost:8767) > saida/$P-antes.txt 2>&1;;
+            resto) { node tests/pro/gravacao.cjs http://localhost:8766 && node tests/pro/calc.test.cjs && node tests/pro/rf.test.cjs && node tests/pro/proventos.test.cjs && node tests/smoke.cjs http://localhost:8766 && node tests/acessibilidade.cjs http://localhost:8766 && python3 tests/csp_guarda.py && python3 tests/segredos_guarda.py; } > $F 2>&1; R=$?;;
+            banco) ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq postgresql >/dev/null; }
+              for t in rls_test rls_segunda_conta rls_aviso_membro rls_fit rls_proventos rls_funcoes; do bash tests/pro/rls.sh tests/pro/$t.sql || R=1; done > $F 2>&1;;
+          esac
+          tail -60 $F; exit ${R:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.parte }}", path: saida }
