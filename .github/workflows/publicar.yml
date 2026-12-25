@@ -18,11 +18,10 @@ on:
         type: boolean
         default: false
 
+# só leitura para todos; a permissão de publicar no Pages fica só no job "publicar" (o de testes instala pacotes de fora)
 permissions:
   contents: read
   actions: read
-  pages: write
-  id-token: write
   deployments: read
 
 # uma publicação por vez; a mais nova pendente substitui as anteriores (não cancela a que está no ar)
@@ -41,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
           fetch-depth: 200
       - name: Ver o que mudou
@@ -138,12 +138,17 @@ jobs:
     if: needs.testar.outputs.publicar == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: ${{ needs.testar.outputs.sha }}
       # mesmo processamento do Pages "pela branch" (Jekyll), para o site sair idêntico ao de hoje
       - uses: actions/configure-pages@v5

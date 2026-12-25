@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Gerar e enviar
         env:
           DATA: ${{ inputs.data }}

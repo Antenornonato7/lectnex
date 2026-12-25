@@ -15,9 +15,8 @@ on:
   repository_dispatch:
     types: [relogio]
 
+# só leitura para todos; disparar outros robôs fica só no job "relogio"
 permissions:
-  actions: write
-  checks: read
   contents: read
 
 concurrency:
@@ -28,11 +27,16 @@ jobs:
   relogio:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    permissions:
+      actions: write
+      checks: read
+      contents: read
     outputs:
       avisos: ${{ steps.disparar.outputs.avisos }}
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           sparse-checkout: |
             coletor
             data/calendario.json
