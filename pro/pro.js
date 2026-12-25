@@ -124,8 +124,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         return;
     }
     if (!window.supabase || !window.supabase.createClient) { gate('<div class="alert">Não foi possível carregar a biblioteca de login. Recarregue a página.</div>'); return; }
+    /* Prazo das consultas: com sinal fraco a conexão pode ficar pendurada por minutos sem dar erro. Passou do prazo, conta como falta de rede
+       e o terminal tenta de novo. Só leituras têm prazo: gravação nunca é cortada no meio. */
+    const comPrazo = (u, o, ms) => { if (!ms || (o && o.signal)) return fetch(u, o); const c = new AbortController(); setTimeout(() => c.abort(), ms); return fetch(u, Object.assign({}, o, { signal: c.signal })); };
+    const prazoDe = (u, o) => /\/rpc\/(lx_registrar_acesso|lx_papel)/.test(u) ? 20000 : /\/functions\/v1\/cotacoes/.test(u) ? 30000 : /\/rest\/v1\//.test(u) && String(o && o.method || 'GET').toUpperCase() === 'GET' ? 45000 : 0;
     const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {
-        auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'lx-pro-auth' }
+        auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'lx-pro-auth' },
+        global: { fetch: (u, o) => comPrazo(u, o, prazoDe(String(u && u.url || u), o)) }
     });
     const URL_VOLTA = location.origin + location.pathname;
 
@@ -156,26 +161,103 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
 
     let SESSAO = null, PREFS = {}, inicio = false;
+
+    /* ---------- abrir com sinal fraco ----------
+       O terminal (menus e tela) abre na hora do próprio aparelho; os números só entram quando chegam da rede.
+       Nenhuma cotação, saldo ou lançamento fica guardado: enquanto não chega, a tela mostra só o esqueleto e diz por quê.
+       No aparelho ficam apenas escolhas de aparência (tema, menu recolhido, privacidade) e o papel da conta, em 'lx-pro-ui'.
+       Com os números já na tela, se a rede cair ou o app voltar do segundo plano, o aviso diz de que horas eles são. */
+    const UI = 'lx-pro-ui';
+    let casca = false, DADOS = false, PREFS_OK = false, privCasca = null;
+    let REDE = 'ok', redeT, ultOk = 0, tentT, tentN = 0, verificando = false;
+    // falta de rede (e não uma recusa do banco): mensagens dos três navegadores e o prazo de comPrazo()
+    const ehRede = e => !!e && (e.name === 'AuthRetryableFetchError' || e.name === 'FunctionsFetchError' || e.name === 'AbortError' || (!(typeof e.code === 'string' && e.code) && /failed to fetch|load failed|networkerror|network connection|abort|offline/i.test(e.message || '')));
+    const horaBR = t => new Date(t).toLocaleTimeString('pt-BR', { ...BRT, hour: '2-digit', minute: '2-digit' });
+    const quandoOk = () => { const h = d => new Date(d).toLocaleDateString('sv-SE', BRT); return h(ultOk) === h(Date.now()) ? horaBR(ultOk) : dataHora(ultOk); };
+    const AVISO_REDE = {
+        conectando: () => ['', 'Conectando…', 'Seus números aparecem assim que chegarem.'],
+        fraco: () => ['', 'Sinal fraco.', 'Ainda buscando seus dados. Nenhum número antigo é mostrado enquanto isso.'],
+        sem: () => ['ruim', 'Sem conexão.', 'O terminal abriu do aparelho, sem números. Eles entram sozinhos quando o sinal voltar.'],
+        parado: () => ['ruim', `Sem atualizar desde ${quandoOk()}.`, 'Os números abaixo são desse horário, não de agora.'],
+        atualizando: () => ['', 'Atualizando…', `Os números abaixo são de ${quandoOk()}.`],
+        parcial: () => { const q = PUB.cot && PUB.cot.atualizado_em; return ['ruim', 'Parte dos dados não chegou.', `O que faltar aparece como "—".${q ? ` Preço de ação sem cotação ao vivo é o do arquivo do site, de ${dataHora(q)}.` : ''} Vou tentar de novo sozinho.`]; }
+    };
+    function pintarRede() {
+        const main = $('main'); if (!main) return;
+        const v = main.querySelector('#rede'); if (v) v.remove();
+        const pil = $('conexao'), velho = DADOS && (REDE === 'parado' || REDE === 'atualizando');
+        if (pil) { pil.hidden = !(velho || REDE === 'sem' || !navigator.onLine); pil.textContent = velho ? `dados ${horaBR(ultOk)}` : 'offline'; }
+        if (REDE === 'ok') return;
+        const [c, t, x] = AVISO_REDE[REDE](), d = document.createElement('div');
+        d.id = 'rede'; d.className = 'rede ' + c; d.setAttribute('role', 'status');
+        d.innerHTML = `<i aria-hidden="true"></i><p><b>${esc(t)}</b> ${esc(x)}</p>${c ? '<button type="button">Tentar agora</button>' : ''}`;
+        const b = d.querySelector('button'); if (b) b.onclick = () => { tentN = 0; DADOS ? renovar() : (rede('conectando', 0), verificar()); };
+        main.insertBefore(d, main.firstChild);
+    }
+    // espera: só mostra o aviso se o estado durar (com sinal bom ele nem aparece)
+    function rede(st, espera) {
+        clearTimeout(redeT);
+        if (espera) { redeT = setTimeout(() => rede(st), espera); return; }
+        const mudou = REDE !== st; REDE = st; if (mudou || !$('rede')) pintarRede();
+        if (st === 'conectando') redeT = setTimeout(() => { if (!DADOS) rede('fraco'); }, 5000);
+    }
+    // tentativas com intervalo crescente; o evento "online" do aparelho tenta na hora
+    const ESPERAS = [3, 6, 12, 20, 30];
+    function agendar(f) { clearTimeout(tentT); tentT = setTimeout(f, ESPERAS[Math.min(tentN++, ESPERAS.length - 1)] * 1000); }
+    function semRede() {
+        rede('sem');
+        if (!casca) gate('<h1>Sem conexão</h1><p class="muted">Não consegui falar com o banco agora. Vou tentar de novo sozinho.</p><button id="r" class="btn btn-ghost w100" style="margin-top:12px">Tentar agora</button>'), ($('r').onclick = verificar);
+        agendar(verificar);
+    }
+    window.addEventListener('offline', () => { if (DADOS) rede(ultOk ? 'parado' : 'parcial'); else if (casca) rede('sem'); else pintarRede(); });
+    window.addEventListener('online', () => { tentN = 0; if (DADOS) renovar(); else if (casca || (REDE !== 'ok')) verificar(); });
+
+    // abre o terminal vazio antes de falar com a rede, só se este aparelho já entrou com esta conta (e, com 2º fator, já passou por ele)
+    function abrirCasca() {
+        if (casca || inicio || /[?&](code|error)=/.test(location.search)) return;
+        let s, ui, aal = ''; try { s = JSON.parse(localStorage.getItem('lx-pro-auth')); ui = JSON.parse(localStorage.getItem(UI)); aal = JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal; } catch (_) { return; }
+        if (!s || !s.refresh_token || !s.user || !ui || ui.uid !== s.user.id) return;
+        if ((s.user.factors || []).some(f => f.status === 'verified') && aal !== 'aal2') return;
+        casca = true; SESSAO = s;
+        PREFS = { temaV2: 1, temaV3: 1, tema: ui.tema, recolhido: !!ui.recolhido, privacidade: !!ui.privacidade };
+        if (ui.papel !== 'dono') virarMembro();
+        mostrarApp(); render();
+        navigator.onLine ? rede('conectando', 1200) : rede('sem');
+    }
+    function guardarUi() {
+        if (!PREFS_OK || !SESSAO) return;
+        try { localStorage.setItem(UI, JSON.stringify({ uid: SESSAO.user.id, papel: PAPEL, tema: PREFS.tema, recolhido: !!PREFS.recolhido, privacidade: !!PREFS.privacidade })); } catch (_) { }
+    }
+
     async function verificar() {
-        const { data: { session } } = await sb.auth.getSession();
-        if (!session) return telaLogin();
+        if (verificando) return; verificando = true; clearTimeout(tentT);
+        try { await conferirAcesso(); tentN = 0; }
+        catch (e) { if (ehRede(e)) semRede(); else casca = false, gate(`<div class="alert">Erro ao verificar a sessão: ${esc(e && e.message)}</div>`); }
+        finally { verificando = false; }
+    }
+    async function conferirAcesso() {
+        const { data: { session }, error: eS } = await sb.auth.getSession();
+        if (!session) { if (ehRede(eS)) throw eS; casca = false; return telaLogin(); }
         SESSAO = session;
         const aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
         if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') {
-            const { data } = await sb.auth.mfa.listFactors();
-            return telaMfa((data && data.totp || []).filter(x => x.status === 'verified'));
+            const { data, error } = await sb.auth.mfa.listFactors();
+            if (ehRede(error)) throw error;
+            casca = false; return telaMfa((data && data.totp || []).filter(x => x.status === 'verified'));
         }
         let primeira = true; try { primeira = !sessionStorage.getItem('lx-pro-log'); } catch (_) { }
         const { data: ok, error } = await sb.rpc('lx_registrar_acesso', { p_evento: primeira ? 'login' : 'sessao', p_navegador: navigator.userAgent.slice(0, 300) });
-        if (error) return gate(`<div class="alert">O banco recusou a verificação (${esc(error.message)}). Tente de novo em um minuto.</div><button id="r" class="btn btn-ghost w100" style="margin-top:12px">Tentar de novo</button>`), ($('r').onclick = verificar);
+        if (ehRede(error)) throw error;
+        if (error) { casca = false; return gate(`<div class="alert">O banco recusou a verificação (${esc(error.message)}). Tente de novo em um minuto.</div><button id="r" class="btn btn-ghost w100" style="margin-top:12px">Tentar de novo</button>`), ($('r').onclick = verificar); }
         if (ok !== true) {
             const mail = session.user && session.user.email;
+            casca = false; esquecerUi();
             await sb.auth.signOut();
             return gate(`<h1>Acesso negado</h1><p class="muted">A conta <span class="mono">${esc(mail)}</span> não está autorizada a usar este terminal. A tentativa foi registrada.</p><button id="outra" class="btn btn-ghost w100">Entrar com outra conta</button>`), ($('outra').onclick = () => telaLogin());
         }
         try { sessionStorage.setItem('lx-pro-log', '1'); } catch (_) { }
-        await carregarPapel();
-        if (!inicio) iniciar();
+        await Promise.all([carregarPapel(), carregarPrefs()]);
+        if (!inicio) await iniciar();
     }
 
     /* ---------- papel: 'dono' (Antenor) ou 'membro' (outra pessoa autorizada, com a área só dela) ----------
@@ -185,38 +267,52 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const SO_DONO = ['site'];   // texto público do site (Nota do Antenor e frase da Abertura)
     async function carregarPapel() {
         const { data, error } = await sb.rpc('lx_papel');
+        if (ehRede(error)) throw error;   // sem rede não é "membro": tenta de novo
         const semFuncao = error && (error.code === 'PGRST202' || /lx_papel/.test(error.message || ''));
         PAPEL = !error && data === 'dono' ? 'dono' : semFuncao ? 'dono' : 'membro';
-        if (PAPEL === 'dono') return;
+        if (PAPEL === 'dono') { if (SO_DONO.some(id => !MOD[id])) { PREFS_OK = false; esquecerUi(); location.reload(); } return; }   // virou dono desde a última vez: recarrega com o menu completo
+        virarMembro();
+    }
+    function virarMembro() {
         SO_DONO.forEach(id => { delete MOD[id]; });
         GRUPOS.forEach(g => { g.itens = g.itens.filter(([id]) => MOD[id]); });
         document.documentElement.dataset.papel = 'membro';
     }
 
+    const esquecerUi = () => { try { localStorage.removeItem(UI); } catch (_) { } };
     async function sair() {
-        try { await sb.rpc('lx_registrar_acesso', { p_evento: 'logout' }); } catch (_) { }
+        const ate = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(r, ms))]);
+        clearTimeout(tentT); clearTimeout(renT); esquecerUi();
+        await ate(sb.rpc('lx_registrar_acesso', { p_evento: 'logout' }), 4000);
         try { sessionStorage.removeItem('lx-pro-log'); } catch (_) { }
-        await sb.auth.signOut();
+        await ate(sb.auth.signOut(), 4000);
+        try { localStorage.removeItem('lx-pro-auth'); } catch (_) { }   // sem sinal, o Supabase não confirma a saída: aqui ela vale do mesmo jeito
+        casca = false; inicio = false; DADOS = false;
         telaLogin();
     }
 
     /* ---------- preferências (no banco; nada financeiro no navegador) ---------- */
     let salvaT;
     async function carregarPrefs() {
-        const { data } = await sb.from('pro_config').select('prefs').maybeSingle();
+        const { data, error } = await sb.from('pro_config').select('prefs').maybeSingle();
+        if (ehRede(error)) throw error;
         PREFS = (data && data.prefs) || {};
+        // leitura que falhou não é "sem preferências": gravar agora trocaria metas, favoritos e regras de risco por um registro vazio
+        PREFS_OK = !error;
+        if (error) avisoPrefs('Não consegui ler suas preferências. O que você mudar agora não será salvo; recarregue em um minuto.');
+        if (PREFS_OK && privCasca != null) { PREFS.privacidade = privCasca; privCasca = null; salvarPrefs(); }
     }
     // O cliente do Supabase só envia quando a consulta é aguardada (.then/await): antes, o upsert ficava montado e nunca saía,
     // e nenhuma preferência (metas, tema, favoritos…) era gravada. Agora grava de verdade, avisa se falhar e não perde nada ao fechar a página.
     let prefsPend = false, prefsAviso = false;
     async function gravarPrefs() {
-        clearTimeout(salvaT); if (!prefsPend || !SESSAO) return; prefsPend = false; const avisar = prefsAviso; prefsAviso = false;
+        clearTimeout(salvaT); if (!prefsPend || !SESSAO || !PREFS_OK) return; prefsPend = false; const avisar = prefsAviso; prefsAviso = false;
         const { error } = await sb.from('pro_config').upsert({ user_id: SESSAO.user.id, prefs: PREFS, atualizado_em: new Date().toISOString() });
         if (!error) { if (avisar) avisoPrefs('✓ Salvo', true); return; }
         if (error) { prefsPend = true; prefsAviso = avisar; avisoPrefs('Não consegui salvar suas preferências: ' + (error.message || 'erro') + '. Vou tentar de novo.'); salvaT = setTimeout(gravarPrefs, 5000); }
     }
     // salvarPrefs(true): mudança feita de propósito pelo usuário (meta, nota, favorito…) → mostra "✓ Salvo" quando o banco confirmar
-    function salvarPrefs(aviso) { prefsPend = true; if (aviso === true) prefsAviso = true; clearTimeout(salvaT); salvaT = setTimeout(gravarPrefs, 600); }
+    function salvarPrefs(aviso) { if (!PREFS_OK) return; prefsPend = true; if (aviso === true) prefsAviso = true; clearTimeout(salvaT); salvaT = setTimeout(gravarPrefs, 600); }
     function avisoPrefs(t, bom) {
         let el = document.getElementById('prefs-aviso');
         if (!el) { el = document.createElement('div'); el.id = 'prefs-aviso'; el.className = 'prefs-aviso'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
@@ -226,15 +322,19 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     window.addEventListener('pagehide', () => { gravarPrefs(); });
 
     /* ---------- dados públicos do site (os mesmos do Mercado Hoje) ---------- */
-    const pub = n => fetch(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    let pubFalhas = new Set();   // arquivos que não chegaram por falta de rede (diferente de arquivo que não existe)
+    const pub = n => comPrazo(`../data/${n}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }, 25000).then(r => r.ok ? r.json() : null).then(j => { pubFalhas.delete(n); return j; }).catch(e => { if (ehRede(e)) pubFalhas.add(n); return null; });
     let PUB = {};
     async function carregarPublicos() {
-        const [cot, sin, cal, amp, ins, curva, idx, fiip, acap, status] = await Promise.all(['cotacoes', 'sinais', 'calendario', 'amplitude', 'insiders', 'curva', 'dias/indice', 'fii-proventos', 'acoes-proventos', 'status'].map(pub));
-        let dia = null;
-        const ult = idx && (idx.dias || []).slice(-1)[0];
-        if (ult) dia = await pub('dias/' + (ult.data || ult));
-        PUB = { cot, sin, cal, amp, ins, curva, dia, fiip, acap, status };
+        const A = { cot: 'cotacoes', sin: 'sinais', cal: 'calendario', amp: 'amplitude', ins: 'insiders', curva: 'curva', idx: 'dias/indice', fiip: 'fii-proventos', acap: 'acoes-proventos', status: 'status' };
+        const V = {}; let falhou = false;
+        // o que não chegou por falta de rede mantém o que já estava na tela (o aviso diz de que horas é); arquivo ausente continua "sem dado"
+        await Promise.all(Object.entries(A).map(async ([k, n]) => { const j = await pub(n); if (pubFalhas.has(n)) { falhou = true; V[k] = j || PUB[k] || null; } else V[k] = j; }));
+        const ult = V.idx && (V.idx.dias || []).slice(-1)[0];
+        if (ult) { const n = 'dias/' + (ult.data || ult); V.dia = await pub(n); if (pubFalhas.has(n)) { falhou = true; V.dia = PUB.dia || null; } }
+        PUB = Object.assign({ dia: null }, V);
         frescor();
+        return !falhou;
     }
     function fontes() {
         const P = PUB;
@@ -290,7 +390,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const escUS = id => (DB.escUS && DB.escUS[id]) || 1;   // ver "acompanha" em cotar()
     let DB = { carteiras: [], ativos: [], movs: [], pos: new Map(), cot: {}, erro: null, fx: null };
     const brl = (v, d = 2) => v == null || !isFinite(v) ? '—' : 'R$ ' + num(v, d);
-    async function carregarPatrimonio() {
+    async function carregarPatrimonio() { await lerPatrimonio(); await cotar(); }
+    async function lerPatrimonio() {
         const [c, a, m] = await Promise.all([
             sb.from('pro_carteiras').select('*').order('nome'),
             sb.from('pro_ativos').select('*').order('codigo'),
@@ -298,7 +399,6 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         DB.erro = c.error || a.error || m.error;
         DB.carteiras = c.data || []; DB.ativos = a.data || []; DB.movs = m.data || [];
         DB.pos = window.LXCalc.posicoes(DB.movs);
-        await cotar();
     }
     const ativoPor = id => DB.ativos.find(x => x.id === id);
     // dólar à vista sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório entre as 17h e a abertura do
@@ -324,17 +424,19 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         [...(cot.itens || []), ...(cot.mapa || [])].forEach(x => { if (x.ticker && x.preco) doSite[x.ticker] = { preco: x.preco, var: x.var_pct, quando: x.hora || cot.atualizado_em, fonte: 'site' }; });
         const precisa = DB.ativos.filter(a => COTAVEL.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
         const usa = DB.ativos.filter(a => COTAVEL_US.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
+        let vivo = true;   // false = as cotações ao vivo não chegaram por falta de rede
         // 1) função privada do Supabase (Yahoo, só responde com login autorizado): EUA, B3 e dólar ao vivo
         try {
             const simb = [...new Set([...usa.map(symUS), ...precisa.map(a => a.codigo.toUpperCase() + '.SA'), 'BRL=X'])];
             if (!DB.cache || Date.now() - DB.cache.lido > (pregaoAberto() ? 2 : 10) * 6e4 || simb.some(x => !(x in DB.cache.cot))) {
                 // a função atende até 40 símbolos por chamada: pede em lotes
                 const lotes = []; for (let i = 0; i < simb.length; i += 40) lotes.push(simb.slice(i, i + 40));
-                const R = await Promise.all(lotes.map(l => sb.functions.invoke('cotacoes', { body: { simbolos: l } }).catch(() => ({}))));
+                const R = await Promise.all(lotes.map(l => sb.functions.invoke('cotacoes', { body: { simbolos: l } }).catch(e => ({ error: e }))));
+                if (R.some(r => ehRede(r.error))) vivo = false;
                 const cot = Object.assign({}, ...R.map(r => (!r.error && r.data && r.data.cotacoes) || {}));
                 if (R.some(r => !r.error && r.data && r.data.cotacoes)) DB.cache = { lido: Date.now(), cot: Object.assign(Object.fromEntries(simb.map(x => [x, null])), cot) };
             }
-        } catch (_) { }
+        } catch (e) { if (ehRede(e)) vivo = false; }
         const fc = (DB.cache && DB.cache.cot) || {};
         if (fc['BRL=X']) DB.fx = fc['BRL=X'];
         for (const a of usa) {
@@ -367,7 +469,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             let c = null;
             if (c && c.preco) DB.cot[a.id] = c;   // sem servidor e sem arquivo: fica o último preço lançado
         }
-        try { await cotarRendaFixa(); } catch (_) { /* sem o arquivo do dia, vale o último valor informado */ }
+        // renda fixa depende do Banco Central e dos arquivos do dia: com sinal fraco não segura a tela (o que faltar entra na próxima atualização)
+        try { if (await Promise.race([cotarRendaFixa().then(() => true), new Promise(r => setTimeout(r, 20000))]) !== true || [...pubFalhas].some(n => /^(tesouro$|cotas\/)/.test(n))) vivo = false; } catch (_) { /* sem o arquivo do dia, vale o último valor informado */ }
+        return vivo;
     }
     /* ---------- Tesouro Direto e previdência: preço oficial do dia (arquivos públicos do site; nada da carteira sai do navegador) ---------- */
     const semAcento = t => String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -2291,7 +2395,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function guardarTela() { const main = $('main'); if (!ATUAL_H || !main.firstChild) return; const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild); VIEW.set(ATUAL_H, { f, t: Date.now(), y: window.scrollY }); }
     function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
     function posRender(m) {
-        const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if ((PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
+        const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if (DADOS && (PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
         document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
         setTimeout(recolherNotas, 1600);
@@ -2301,17 +2405,19 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     async function render(nav) {
         const id = rota(), m = MOD[id] || MOD.central, h = location.hash || '#/central';
+        if (!DADOS) { ATUAL_H = h; $('main').innerHTML = esqueleto(m); posRender(m); pintarRede(); return; }   // terminal aberto do aparelho: sem números até chegarem
         if (nav === true) guardarTela(); else VIEW.clear();
         ATUAL_H = h;
         const c = nav === true && VIEW.get(h);
-        if (c && Date.now() - c.t < 120000) { VIEW.delete(h); $('main').appendChild(c.f); window.scrollTo(0, c.y || 0); posRender(m); if (id === 'visao') contagem(); return; }
+        if (c && Date.now() - c.t < 120000) { VIEW.delete(h); $('main').appendChild(c.f); pintarRede(); window.scrollTo(0, c.y || 0); posRender(m); if (id === 'visao') contagem(); return; }
         VIEW.delete(h);
-        const sk = setTimeout(() => { if (ATUAL_H === h) $('main').innerHTML = esqueleto(m); }, 90);
+        const sk = setTimeout(() => { if (ATUAL_H === h) { $('main').innerHTML = esqueleto(m); pintarRede(); } }, 90);
+        const lento = setTimeout(() => { if (ATUAL_H === h && REDE === 'ok') { const d = document.createElement('div'); d.id = 'rede'; d.className = 'rede'; d.innerHTML = '<i aria-hidden="true"></i><p><b>Sinal fraco.</b> Esta tela ainda está carregando.</p>'; $('main').prepend(d); } }, 5000);
         let html;
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
-        clearTimeout(sk); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        clearTimeout(sk); clearTimeout(lento); if (ATUAL_H !== h) return;
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
@@ -2414,6 +2520,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $('app').classList.toggle('recolhido', !!PREFS.recolhido); if ($('side').innerHTML) menu();
         $('app').classList.toggle('priv', !!PREFS.privacidade);
         $('privacy-btn').setAttribute('aria-pressed', PREFS.privacidade ? 'true' : 'false');
+        guardarUi();
     }
 
     /* ---------- busca global ---------- */
@@ -2437,17 +2544,65 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
 
     /* ---------- início ---------- */
     let ultimoUso = Date.now(), gPend = false;
-    async function iniciar() {
-        inicio = true;
-        await carregarPrefs();
+    function mostrarApp() {
         $('gate').hidden = true; $('app').hidden = false;
         const mail = SESSAO.user.email || '';
         $('user-btn').textContent = mail.slice(0, 1).toUpperCase(); $('user-mail').textContent = mail;
-        aplicar();
-        await carregarPublicos();
-        await carregarPatrimonio();
+        aplicar(); ligarUi();
+    }
+    async function iniciar() {
+        inicio = true;
+        try {
+            mostrarApp();
+            if (!casca) { render(); rede('conectando', 1200); }
+            const [okPub] = await Promise.all([carregarPublicos(), lerPatrimonio()]);
+            if (ehRede(DB.erro)) throw DB.erro;   // carteira que não chegou não é carteira vazia
+            const okCot = await cotar();
+            DADOS = true; ultOk = okPub && okCot ? Date.now() : 0; tentN = 0;
+            rede(ultOk ? 'ok' : 'parcial'); if (!ultOk) agendarRenovar();
+        } catch (e) { inicio = false; casca = casca || !$('app').hidden; throw e; }
         render();
-        if (window.LXPRO_CHAT) window.LXPRO_CHAT(CTX);   // conversa flutuante com o Lectnex AI (Gemini)
+        ligarDados();
+    }
+    /* Atualiza dados públicos e cotações. Enquanto não terminar, o aviso no topo diz de que horas são os números da tela. */
+    let renovando = false, renT, renN = 0;
+    const agendarRenovar = () => { clearTimeout(renT); renT = setTimeout(renovar, [15, 30, 60, 120][Math.min(renN++, 3)] * 1000); };
+    // formulário com algo digitado não é refeito
+    const rascunho = () => digitando() || [...document.querySelectorAll('#main input:not([type=checkbox]):not([type=radio]):not([type=search]), #main textarea')].some(x => x.value !== x.defaultValue);
+    async function renovar() {
+        if (renovando || !DADOS) return; renovando = true; clearTimeout(renT);
+        let lento; const atrasado = REDE !== 'ok' || Date.now() - ultOk > 6 * 6e4;
+        try {
+            if (atrasado && ultOk) rede('atualizando');
+            lento = setTimeout(() => { if (ultOk) rede('atualizando'); }, 45000);   // atualização normal que demora: avisa também
+            const okPub = await carregarPublicos(), okCot = await cotar();
+            if (!DADOS) return;
+            if (okPub && okCot) { ultOk = Date.now(); renN = 0; rede('ok'); }
+            else { rede(ultOk ? 'parado' : 'parcial'); agendarRenovar(); }
+            if ((okPub && okCot || !ultOk) && (['visao', 'central', 'fontes'].includes(rota()) || (atrasado && !rascunho()))) await render();
+        } finally { clearTimeout(lento); renovando = false; }
+    }
+    let uiLigada = false, dadosLigados = false;
+    function ligarDados() {
+        if (window.LXPRO_CHAT && !dadosLigados) window.LXPRO_CHAT(CTX);   // conversa flutuante com o Lectnex AI (Gemini)
+        // pré-carrega em segundo plano o que as telas mais pesadas usam
+        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (DB.movs.length) { serieCarteira().catch(() => { }); serieDiaria().catch(() => { }); } fetch('../data/fundamentos/resumo.json').then(r => r.ok ? r.json() : null).then(j => { if (j && !CTX.cache.fres) CTX.cache.fres = j; }).catch(() => { }); });
+        // contador de alertas no sino (módulo de alertas, quando existir)
+        const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
+        CTX.contarAlertas = contarAlertas; contarAlertas();
+        CTX.dadosPregao = dadosPregao;
+        if (dadosLigados) return; dadosLigados = true;
+        setInterval(renovar, 5 * 6e4);
+        // app que volta do segundo plano (o celular pausa os relógios): atualiza na hora, sem passar número de antes por atual
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && Date.now() - ultOk > 5 * 6e4) renovar(); });
+        // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
+        setInterval(async () => {
+            if (!pregaoAberto() || document.hidden || !DADOS || renovando || !DB.ativos.length) return;
+            try { if (!await cotar()) { if (ultOk) rede('parado'); agendarRenovar(); return; } if (['visao', 'patrimonio', 'ativos', 'internacional'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus')) render(); } catch (_) { }
+        }, 2 * 6e4);
+    }
+    function ligarUi() {
+        if (uiLigada) return; uiLigada = true;
         window.addEventListener('hashchange', () => render(true));
         $('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; if (b.dataset.tb === 'mais') abrirMais($('mais').hidden); else { abrirMais(false); ir(b.dataset.tb); } });
         // Alt+1…9 abre os módulos favoritos na ordem do menu
@@ -2456,18 +2611,6 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const tip = document.createElement('div'); tip.className = 'side-tip'; tip.hidden = true; document.body.appendChild(tip);
         $('side').addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t || !$('app').classList.contains('recolhido') || innerWidth <= 860) { tip.hidden = true; return; } const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.top = (r.top + r.height / 2) + 'px'; tip.style.left = (r.right + 10) + 'px'; tip.hidden = false; });
         $('side').addEventListener('mouseleave', () => { tip.hidden = true; });
-        // pré-carrega em segundo plano o que as telas mais pesadas usam
-        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (DB.movs.length) { serieCarteira().catch(() => { }); serieDiaria().catch(() => { }); } fetch('../data/fundamentos/resumo.json').then(r => r.ok ? r.json() : null).then(j => { if (j && !CTX.cache.fres) CTX.cache.fres = j; }).catch(() => { }); });
-        // contador de alertas no sino (módulo de alertas, quando existir)
-        const contarAlertas = () => EXT.alertas && EXT.alertas.contar ? EXT.alertas.contar(CTX).then(n => { const b = $('bell-n'); if (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; } }).catch(() => { }) : null;
-        CTX.contarAlertas = contarAlertas; contarAlertas();
-        CTX.dadosPregao = dadosPregao;
-        setInterval(() => carregarPublicos().then(() => { if (['visao', 'central', 'fontes'].includes(rota())) render(); }), 5 * 6e4);
-        // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
-        setInterval(async () => {
-            if (!pregaoAberto() || document.hidden || !DB.ativos.length) return;
-            try { await cotar(); if (['visao', 'patrimonio', 'ativos', 'internacional'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus')) render(); } catch (_) { }
-        }, 2 * 6e4);
         setInterval(relogio, 30000); relogio();
         document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMais(false); });
         document.addEventListener('click', e => {
@@ -2485,7 +2628,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             if (e.target.id === 'search') fecharBusca();
         });
         $('menu-btn').onclick = () => { if (innerWidth <= 860) abrirMais($('mais').hidden); else { PREFS.recolhido = !PREFS.recolhido; aplicar(); salvarPrefs(); } };
-        $('privacy-btn').onclick = () => { PREFS.privacidade = !PREFS.privacidade; aplicar(); salvarPrefs(); };
+        $('privacy-btn').onclick = () => { PREFS.privacidade = !PREFS.privacidade; if (!PREFS_OK) privCasca = PREFS.privacidade; aplicar(); salvarPrefs(); };
         $('user-btn').onclick = () => { const m = $('user-menu'); m.hidden = !m.hidden; $('user-btn').setAttribute('aria-expanded', String(!m.hidden)); };
         $('logout').onclick = sair;
         $('search-open').onclick = abrirBusca;
@@ -2506,9 +2649,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             else if (e.key.toLowerCase() === 'p') $('privacy-btn').click();
         });
         ['pointerdown', 'scroll'].forEach(ev => document.addEventListener(ev, () => { ultimoUso = Date.now(); }, { passive: true }));
-        setInterval(() => { if (Date.now() - ultimoUso > INATIVIDADE_MIN * 6e4) { sair().then(() => telaLogin('Sessão encerrada por inatividade.')); ultimoUso = Date.now(); } }, 30000);
+        setInterval(() => { if ((inicio || casca) && Date.now() - ultimoUso > INATIVIDADE_MIN * 6e4) { sair().then(() => telaLogin('Sessão encerrada por inatividade.')); ultimoUso = Date.now(); } }, 30000);
     }
 
-    sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && inicio) { inicio = false; telaLogin(); } });
-    verificar().catch(err => gate(`<div class="alert">Erro ao verificar a sessão: ${esc(err && err.message)}</div>`));
+    sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && (inicio || casca)) { inicio = false; casca = false; DADOS = false; esquecerUi(); telaLogin(); } });
+    abrirCasca();
+    verificar();
 })();

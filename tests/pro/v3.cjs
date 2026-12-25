@@ -8,7 +8,7 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
     async function abrir(w, h, rota, extra = {}) {
-        const ctx = await br.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: OUT ? 2 : 1 }, extra)), p = await ctx.newPage(), errs = [];
+        const ctx = await br.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: OUT ? 2 : 1, serviceWorkers: 'block' }, extra)), p = await ctx.newPage(), errs = [];
         p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errs.push(m.text()); });
         await p.clock.install({ time: new Date(AGORA) });
         await M.instalar(ctx, p, { agoraMs: AGORA });
@@ -89,7 +89,7 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
     { const { ctx, p } = await abrir(390, 844, 'lectnex'); const v = await vazaX(p); v > 0 ? erro('painel 390 vaza ' + v) : ok('painel 390 sem rolagem lateral'); if (OUT) await p.screenshot({ path: `${OUT}/lectnex-390.png`, fullPage: true });
       await p.goto(BASE + '/pro/?tema=ouro#/desk'); await p.clock.runFor(2500); if (OUT) await p.screenshot({ path: `${OUT}/desk-lectnex-390.png` }); await ctx.close(); }
     // PWA: manifesto e service worker
-    { const { ctx, p } = await abrir(1440, 900, 'visao');
+    { const { ctx, p } = await abrir(1440, 900, 'visao', { serviceWorkers: 'allow' });
       const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json())); man.display === 'standalone' && man.scope === '/pro/' && man.icons.length >= 3 ? ok('manifesto: standalone, escopo /pro/, ícones') : erro('manifesto');
       const sw = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.scope : null; }); sw && sw.endsWith('/pro/') ? ok('service worker registrado no escopo /pro/') : console.log('aviso: service worker não registrou neste navegador de teste (' + sw + ')');
       const swTxt = await p.evaluate(() => fetch('sw.js').then(r => r.text())); /supabase|\/data\//.test(swTxt) && swTxt.includes("!url.pathname.startsWith('/pro/')") ? ok('service worker não guarda Supabase nem /data/') : erro('service worker: regra de cache');

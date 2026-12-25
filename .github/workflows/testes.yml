@@ -50,6 +50,8 @@ jobs:
           node tests/pro/calc.test.cjs
           node tests/pro/rf.test.cjs
           node tests/pro/proventos.test.cjs
+      - name: PRO · abrir com sinal fraco
+        run: node tests/pro/sinal.cjs chromium
       - name: PRO · segurança do banco (cada pessoa só vê os próprios dados)
         run: |
           ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
@@ -58,6 +60,7 @@ jobs:
           bash tests/pro/rls.sh tests/pro/rls_aviso_membro.sql
           bash tests/pro/rls.sh tests/pro/rls_fit.sql
           bash tests/pro/rls.sh tests/pro/rls_proventos.sql
+          bash tests/pro/rls.sh tests/pro/rls_funcoes.sql
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:

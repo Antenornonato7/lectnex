@@ -10,7 +10,7 @@ const SESSAO = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
     let guardado = null, envios = 0;   // o "banco": o que o PRO gravou em pro_config
-    const ctx = await br.newContext({ viewport: { width: 1280, height: 900 } });
+    const ctx = await br.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
     await ctx.addInitScript(s => { localStorage.setItem('lx-pro-auth', s); }, JSON.stringify(SESSAO));
     const p = await ctx.newPage(); p.on('pageerror', e => erro('pageerror: ' + e.message));
     await p.route(/fonts\.(googleapis|gstatic)\.com|brapi\.dev|bcb\.gov\.br/, r => r.abort());

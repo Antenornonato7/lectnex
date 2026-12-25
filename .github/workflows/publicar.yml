@@ -119,6 +119,7 @@ jobs:
           node tests/pro/calc.test.cjs
           node tests/pro/rf.test.cjs
           node tests/pro/proventos.test.cjs
+          node tests/pro/sinal.cjs chromium
       - name: Avisar no Telegram se a publicação foi barrada
         if: failure()
         env:

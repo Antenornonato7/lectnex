@@ -2,8 +2,8 @@
 (function () {
     'use strict';
     const $ = id => document.getElementById(id);
-    // indicador de conexão: sem internet, avisa que nada está sendo atualizado
-    const con = () => { const el = $('conexao'); if (el) el.hidden = navigator.onLine; document.documentElement.classList.toggle('offline', !navigator.onLine); };
+    // sem internet: marca a página (o aviso com o horário dos números é do pro.js)
+    const con = () => { document.documentElement.classList.toggle('offline', !navigator.onLine); };
     window.addEventListener('online', con); window.addEventListener('offline', con); con();
     // instalar na tela inicial (Android/Chrome/Edge); no iPhone a instalação é pelo menu Compartilhar
     let evInst = null;
@@ -20,11 +20,13 @@
         if ($('pwa-nova')) return;
         const d = document.createElement('div'); d.id = 'pwa-nova'; d.className = 'pwa-nova'; d.setAttribute('role', 'status');
         d.innerHTML = '<span>Nova versão do Lectnex PRO disponível.</span><button type="button">Atualizar</button>';
-        d.querySelector('button').onclick = () => { if (reg.waiting) reg.waiting.postMessage('ATUALIZAR'); };
+        d.querySelector('button').onclick = () => { if (reg.waiting) reg.waiting.postMessage('ATUALIZAR'); else location.reload(); };
         document.body.appendChild(d);
     };
     let recarregou = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (recarregou) return; recarregou = true; location.reload(); });
+    // abriu a cópia do aparelho e a versão nova terminou de baixar depois (sw.js)
+    navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'PAGINA_NOVA') navigator.serviceWorker.getRegistration().then(r => aviso(r || {})).catch(() => { }); });
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js', { scope: './' }).then(reg => {
             if (reg.waiting && navigator.serviceWorker.controller) aviso(reg);

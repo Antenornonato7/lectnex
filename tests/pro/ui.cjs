@@ -10,7 +10,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
 (async () => {
     const br = await chromium.launch(), falhas = [], ok = m => console.log('ok  ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); };
     async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
-        const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), chamadas = [];
+        const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.route('https://brapi.dev/**', r => r.abort());
         // sem o preço oficial do Tesouro neste teste: ele confere o fluxo do valor informado (o preço automático é testado na prévia)
