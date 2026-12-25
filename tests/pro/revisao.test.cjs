@@ -80,3 +80,36 @@ certo(C.ultimoDiaUtil(2027, 5) === '2027-05-31', 'maio/2027 sem mudança: ' + C.
         console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTODOS OS TESTES DA REVISÃO PASSARAM'); process.exit(falhas ? 1 : 0);
     })();
 }
+
+// ---------- 5) Apuração de IR num lugar só (apuracaoIR): os valores são os mesmos das três funções separadas ----------
+{
+    const assert = require('assert'), C = require('../../pro/calc.js');
+    const ativos = [{ id: 'A', classe: 'acao' }, { id: 'E', classe: 'etf' }, { id: 'F', classe: 'fii' }, { id: 'R', classe: 'cdb' }];
+    const mv = (ativo_id, data, tipo, quantidade, preco, taxas) => ({ ativo_id, data, tipo, quantidade, preco, taxas: taxas || 0, carteira_id: 'c1' });
+    const movs = [
+        mv('A', '2027-01-05', 'compra', 1000, 30, 10), mv('E', '2027-01-06', 'compra', 100, 100), mv('F', '2027-01-07', 'compra', 50, 100), mv('R', '2027-01-08', 'compra', 1, 1000),
+        mv('A', '2027-02-10', 'venda', 400, 42, 5),                                         // R$ 16.800 em vendas: lucro isento
+        mv('A', '2027-02-10', 'compra', 100, 40), mv('A', '2027-02-10', 'venda', 100, 42),   // day trade de ações no mesmo dia: +R$ 4.200 em vendas
+        mv('E', '2027-03-03', 'venda', 100, 90), mv('F', '2027-03-04', 'venda', 50, 130),
+        mv('A', '2027-04-12', 'venda', 600, 45, 8)];                                         // R$ 27.000: acima do limite
+    const trades = [{ data: '2027-02-10', liq: 800, conta: 'X' }, { data: '2027-02-11', liq: -300, conta: 'X' }, { data: '2027-03-15', liq: 1500, conta: 'X' }];
+    const cl = id => ({ acao: 'acao', etf: 'etf', bdr: 'bdr', fii: 'fii' })[(ativos.find(a => a.id === id) || {}).classe] || null;
+    const sw = C.irMensal(movs, cl), dt = C.irDayTrade(trades.concat(sw.dtOps)), df = C.darfMensal(sw.meses, dt);
+    const AP = C.apuracaoIR(movs, ativos, trades);
+    assert.deepStrictEqual(AP.swing, sw.meses, 'swing igual ao irMensal');
+    assert.deepStrictEqual(AP.dayTrade, dt, 'day trade igual ao irDayTrade');
+    assert.deepStrictEqual(AP.darf, df, 'DARF igual ao darfMensal');
+    assert.deepStrictEqual(C.apuracaoIR(movs, cl, trades).darf, df, 'aceita função de classe');
+    assert.deepStrictEqual(AP.mes('2027-03').darf, df.find(m => m.mes === '2027-03'));
+    assert.strictEqual(AP.mes('2030-01').swing, null);
+    // números fixos do exemplo
+    const fev = AP.mes('2027-02'), abr = AP.mes('2027-04');
+    assert.strictEqual(fev.swing.vendasAcoes, 16800); assert.strictEqual(fev.swing.isento, true); assert.strictEqual(fev.swing.devido, 0);
+    assert.strictEqual(fev.dayTrade.resultado, 699);   // 800 − 300 do Diário + 199 do day trade de ações (200 menos R$ 1 da taxa da venda, proporcional às 100 de 500 vendidas)
+    assert.strictEqual(abr.swing.isento, false); assert.strictEqual(abr.swing.impComum > 0, true);
+    // aviso do limite: com o day trade as vendas de fevereiro somam R$ 21.000; o imposto NÃO muda, só aparece o aviso com o valor
+    assert.strictEqual(fev.swing.vendasDtAcoes, 4200); assert.strictEqual(fev.swing.limiteDT, true);
+    assert.strictEqual(fev.swing.impSeContarDT, Math.round(fev.swing.lucroAcoes * 15) / 100);
+    assert.strictEqual(abr.swing.limiteDT, false);
+    console.log('APURAÇÃO DE IR CENTRALIZADA OK (lucro isento fev: R$ ' + fev.swing.lucroAcoes + ' · imposto se o day trade contar: R$ ' + fev.swing.impSeContarDT + ')');
+}
