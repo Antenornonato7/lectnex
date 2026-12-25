@@ -50,7 +50,7 @@ jobs:
     outputs:
       partes: ${{ steps.l.outputs.partes }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - id: l
@@ -78,15 +78,15 @@ jobs:
     env:
       PARTE: ${{ matrix.parte }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           ref: main
           path: .antes
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # A linha "# navegadores: nenhum" (ou chromium, ou webkit) no script pula o que ele não usa. Sem ela, instala os dois.

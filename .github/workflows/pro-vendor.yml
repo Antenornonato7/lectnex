@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Baixar @supabase/supabase-js@2.45.4 (UMD)
         run: |
           cd "$RUNNER_TEMP" && npm pack @supabase/supabase-js@2.45.4 --silent && tar xzf supabase-supabase-js-2.45.4.tgz

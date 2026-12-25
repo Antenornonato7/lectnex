@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: .monitor
           key: monitor-${{ github.run_id }}
@@ -49,7 +49,7 @@ jobs:
           git commit -q -m "Status do site $(TZ=America/Sao_Paulo date +'%d/%m %H:%M')"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
           exit 1
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always() && !inputs.teste
         with:
           path: .monitor
