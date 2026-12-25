@@ -66,7 +66,7 @@
         <section class="mt-8">
             <div class="flex items-baseline justify-between gap-3"><h2 class="font-display text-xl font-bold">Manchetes</h2><span id="mc-n" class="font-mono text-xs text-slate-500"></span></div>
             <div id="mc-lista" class="mt-3 space-y-5"></div>
-            <button id="mc-mais" type="button" class="hidden mt-4 w-full term-panel py-3 font-mono text-xs font-bold text-lect-teal hover:border-lect-teal">MOSTRAR MAIS</button>
+            <button id="mc-mais" type="button" class="hidden mt-4 w-full term-panel py-3 font-mono text-xs font-bold text-lect-teal hover:border-lect-teal">Mostrar mais</button>
         </section>
 
         <p class="mt-8 text-[11px] text-slate-600 dark:text-slate-400">Variação do último preço antes da manchete até 30 minutos depois, com cotações de 5 min do Yahoo Finance (Ibovespa e dólar à vista). O movimento seguinte não prova que a notícia foi a causa: o mercado reage a muitas coisas ao mesmo tempo, e o passado não garante o futuro. Manchetes de veículos da nossa lista, coletadas automaticamente. Conteúdo educacional, não é recomendação. <a href="hoje.html" class="text-lect-teal hover:underline">Gráfico de hoje ao vivo →</a></p>
@@ -162,7 +162,7 @@
         fetch('data/manchetes.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
             if (!j || !(j.itens || []).length) {
                 $('mc-padrao').innerHTML = '';
-                $('mc-lista').innerHTML = `<div class="term-panel px-5 py-10 text-center"><i class="ph-duotone ph-archive text-4xl text-lect-teal"></i><p class="font-display font-bold text-lg mt-3">O arquivo começa no pregão de 04/11/2026</p><p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">Todo dia, depois do fechamento, as manchetes do pregão entram aqui com a reação do Ibovespa e do dólar. Enquanto isso, acompanhe o dia ao vivo.</p><a href="hoje.html" class="inline-block mt-4 px-4 py-2 bg-lect-tealDark text-white font-mono text-xs font-bold hover:bg-lect-tealDark">VER O GRÁFICO DE HOJE</a></div>`;
+                $('mc-lista').innerHTML = `<div class="term-panel px-5 py-10 text-center"><i class="ph-duotone ph-archive text-4xl text-lect-teal"></i><p class="font-display font-bold text-lg mt-3">O arquivo começa no pregão de 04/11/2026</p><p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">Todo dia, depois do fechamento, as manchetes do pregão entram aqui com a reação do Ibovespa e do dólar. Enquanto isso, acompanhe o dia ao vivo.</p><a href="hoje.html" class="inline-block mt-4 px-4 py-2 bg-lect-tealDark text-white font-mono text-xs font-bold hover:bg-lect-tealDark">Ver o gráfico de hoje</a></div>`;
                 $('mc-temas').innerHTML = ''; return;
             }
             dados = j;

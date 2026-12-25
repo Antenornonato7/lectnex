@@ -987,13 +987,13 @@
         const tg = LX.config.telegram; if (!tg) return '';
         const href = 'https://t.me/' + encodeURIComponent(tg), n = tgCount >= 25 ? ` · ${tgCount.toLocaleString('pt-BR')}` : '';
         if (kind === 'link') return `<a href="${href}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[#1C7FB3] dark:text-[#4CB9F0] hover:underline font-mono text-[11px] font-bold"><i class="ph-fill ph-telegram-logo text-sm"></i>Seguir no Telegram${n}</a>`;
-        return `<a href="${href}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#1A6FA0] hover:bg-[#176B97] text-white font-mono text-xs font-bold whitespace-nowrap"><i class="ph-fill ph-telegram-logo text-base"></i>SEGUIR NO TELEGRAM${n}</a>`;
+        return `<a href="${href}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#1A6FA0] hover:bg-[#176B97] text-white font-mono text-xs font-bold whitespace-nowrap"><i class="ph-fill ph-telegram-logo text-base"></i>Seguir no Telegram${n}</a>`;
     }
     function dcBtn(kind) { // botão "Entrar no Discord" (kind: escuro | link)
         const href = LX.config.discord; if (!href) return '';
         const ev = `onclick="window.LX&&LX.track&&LX.track('discord_clique',{local:'${kind}'})"`;
         if (kind === 'link') return `<a href="${href}" target="_blank" rel="noopener" ${ev} class="inline-flex items-center gap-1.5 text-[#5865F2] dark:text-[#8A93F8] hover:underline font-mono text-[11px] font-bold"><i class="ph-fill ph-discord-logo text-sm"></i>Comunidade no Discord</a>`;
-        return `<a href="${href}" target="_blank" rel="noopener" ${ev} class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white font-mono text-xs font-bold whitespace-nowrap"><i class="ph-fill ph-discord-logo text-base"></i>ENTRAR NO DISCORD</a>`;
+        return `<a href="${href}" target="_blank" rel="noopener" ${ev} class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white font-mono text-xs font-bold whitespace-nowrap"><i class="ph-fill ph-discord-logo text-base"></i>Entrar no Discord</a>`;
     }
     LX.dcBtn = dcBtn;
     // Quem já assina (marcado neste navegador) vê uma linha discreta no lugar do pedido de cadastro.
@@ -1035,7 +1035,7 @@
                 <input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="site">
                 <label class="sr-only" for="nl-${full ? 'f' : kind === 'chamada' ? 'h' : 'c'}">Seu e-mail</label>
                 <input id="nl-${full ? 'f' : kind === 'chamada' ? 'h' : 'c'}" type="email" name="email" required placeholder="seu@email.com" autocomplete="email" class="lx-input flex-1 !text-sm">
-                <button type="submit" class="px-4 py-2 bg-lect-orange hover:brightness-110 text-lect-navy font-mono text-xs font-bold whitespace-nowrap"><i class="ph-bold ph-envelope-simple"></i> RECEBER GRÁTIS</button></form>`;
+                <button type="submit" class="px-4 py-2 bg-lect-orange hover:brightness-110 text-lect-navy font-mono text-xs font-bold whitespace-nowrap"><i class="ph-bold ph-envelope-simple"></i> Receber grátis</button></form>`;
             el.classList.remove('hidden');
             if (kind === 'chamada') {
                 el.innerHTML = `<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 border border-dashed border-lect-orange/50 bg-lect-orange/5">
@@ -1047,7 +1047,7 @@
                 ? `<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-6 bg-lect-navy text-white border-l-4 border-lect-orange relative overflow-hidden"><div class="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
                     <div class="relative lg:col-span-7"><span class="term-label !text-lect-orange font-bold">LEITURA DO DIA NO SEU E-MAIL</span><h3 class="font-display text-2xl font-bold mt-1">Comece o pregão já sabendo o que importa.</h3>
                     <p class="text-sm text-slate-300 mt-2">Todo dia às 7h40: cenário de abertura para WIN e WDO, agenda com horários, as 5 notícias que mexem no preço e o que esperar. Grátis, sem spam, cancele quando quiser.</p></div>
-                    <div class="relative lg:col-span-5">${form}<p class="text-[10px] text-slate-400 mt-2 font-mono">${social ? `<strong class="text-lect-orange">${social}</strong> · ` : ''}Conteúdo educacional · você confirma a inscrição pelo e-mail.</p>${LX.config.telegram ? `<div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">${tgBtn('escuro')}${dcBtn('escuro')}<button type="button" data-lx-push class="hidden items-center justify-center gap-2 px-4 py-2 border border-lect-orange text-lect-orange hover:bg-lect-orange/10 font-mono text-xs font-bold"><i class="ph-bold ph-bell-ringing"></i>ALERTAS NO CELULAR</button><span class="text-[11px] text-slate-400">Prefere celular? A Leitura e os alertas chegam no Telegram e no Discord, onde também tem a comunidade.</span></div>` : ''}</div></div>`
+                    <div class="relative lg:col-span-5">${form}<p class="text-[10px] text-slate-400 mt-2 font-mono">${social ? `<strong class="text-lect-orange">${social}</strong> · ` : ''}Conteúdo educacional · você confirma a inscrição pelo e-mail.</p>${LX.config.telegram ? `<div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">${tgBtn('escuro')}${dcBtn('escuro')}<button type="button" data-lx-push class="hidden items-center justify-center gap-2 px-4 py-2 border border-lect-orange text-lect-orange hover:bg-lect-orange/10 font-mono text-xs font-bold"><i class="ph-bold ph-bell-ringing"></i>Alertas no celular</button><span class="text-[11px] text-slate-400">Prefere celular? A Leitura e os alertas chegam no Telegram e no Discord, onde também tem a comunidade.</span></div>` : ''}</div></div>`
                 : `<div class="font-mono text-[11px]"><span class="block text-slate-300 font-bold mb-1.5"><i class="ph-bold ph-envelope-simple text-lect-orange"></i> Leitura do Dia por e-mail, todo dia às 7h40</span>${form}${LX.config.telegram ? `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">${tgBtn('link')}${dcBtn('link')}</div>` : ''}</div>`;
         });
         document.querySelectorAll('[data-lx-news-outro]').forEach(b => b.onclick = () => { newsOutroEmail = true; newsForms(); const i = document.querySelector('[data-lx-news] input[type=email]'); if (i) i.focus(); });
@@ -1087,7 +1087,7 @@
                 <input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="convite-${LX.esc(motivo || 'site')}">
                 <label class="sr-only" for="lx-conv-email">Seu e-mail</label>
                 <input id="lx-conv-email" type="email" name="email" required placeholder="seu@email.com" autocomplete="email" class="lx-input !text-sm">
-                <button type="submit" class="lx-conv-btn">RECEBER</button>
+                <button type="submit" class="lx-conv-btn">Receber</button>
             </form>
             <span class="lx-conv-ok hidden">✓ Quase lá: confirme pelo link que chegou no seu e-mail.</span>`;
         document.body.appendChild(el);
@@ -1360,7 +1360,7 @@
         document.body.appendChild(d);
     }
 
-    /* ------------------------------------------------------------------ ALERTAS NO CELULAR (OneSignal) */
+    /* ------------------------------------------------------------------ Alertas no celular (OneSignal) */
     // Qualquer [data-lx-push] vira botão. As escolhas viram tags: surpresa, agenda (5 min antes), leitura (Leitura do Dia e Plano do Dia 8h45, ver scripts/plano_push.py).
     const PUSH_OPTS = [['surpresa', 'Surpresas e manchetes fortes', 'Dado fora do consenso ou notícia de alto impacto (no máx. 5 por dia)'], ['agenda', 'Dado forte em 5 min', 'Payroll, IPCA, Copom, CPI… com horário e o que costuma mexer (WIN ▲, WDO ▼)'], ['leitura', 'Leitura do Dia', 'Todo dia por volta das 7h45'], ['plano', 'Plano do Dia às 8h45', 'Nos dias de pregão: contrato vigente e dados fortes do dia']];
     let osReady = null;
@@ -1388,7 +1388,7 @@
         el.innerHTML = `<div class="flex items-start justify-between gap-2"><strong class="font-display inline-flex items-center gap-2"><i class="ph-bold ph-bell-ringing text-lect-orange"></i>Alertas no celular</strong><button type="button" data-x class="text-slate-400 hover:text-lect-teal" aria-label="Fechar"><i class="ph-bold ph-x"></i></button></div>
             ${ios && !standalone ? '<p class="mt-2 text-xs text-slate-500">No iPhone, primeiro instale o app: toque em Compartilhar → "Adicionar à Tela de Início", abra o Lectnex pelo ícone e volte aqui.</p>' : ''}
             <div class="mt-3 space-y-2">${PUSH_OPTS.map(([k, t, d]) => `<label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" data-k="${k}" class="mt-0.5 accent-[#009988]" ${saved[k] !== false ? 'checked' : ''}><span><strong class="block text-sm">${t}</strong><span class="text-[11px] text-slate-500">${d}</span></span></label>`).join('')}</div>
-            <button type="button" data-go class="mt-4 w-full px-4 py-2 bg-lect-orange hover:brightness-110 text-lect-navy font-mono text-xs font-bold">ATIVAR ALERTAS</button>
+            <button type="button" data-go class="mt-4 w-full px-4 py-2 bg-lect-orange hover:brightness-110 text-lect-navy font-mono text-xs font-bold">Ativar alertas</button>
             <p data-msg class="mt-2 text-[11px] text-slate-500 font-mono">Grátis. Você pode desligar quando quiser. Educacional, não é recomendação.</p>`;
         document.body.appendChild(el);
         el.querySelector('[data-x]').onclick = () => el.remove();

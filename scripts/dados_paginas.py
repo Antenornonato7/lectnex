@@ -98,7 +98,7 @@ def pagina(tipo, rs, cal):
     kpi = lambda rot, v, nota='': f'<div class="term-panel p-3"><span class="term-label block">{rot}</span><strong class="font-mono text-xl">{v}</strong>{nota}</div>'
     corpo = f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-            <span class="term-label text-lect-teal font-bold"><a href="dados/" class="hover:underline">DADOS ECONÔMICOS</a> · {e(fonte)}</span>
+            <span class="term-label text-lect-teal font-bold"><a href="dados/" class="hover:underline">Dados econômicos</a> · {e(fonte)}</span>
             <h1 class="font-display text-3xl font-bold tracking-tight mt-1">{e(nome)}: histórico e reação do mercado</h1>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-3xl">{e(sobre)}</p>
             {prox_html}
@@ -129,7 +129,7 @@ def indice(paginas):
     d = 'Histórico das principais divulgações econômicas e a reação do mini índice, do mini dólar e dos juros a cada uma.'
     return head(t, d, url, [{'@type': 'CollectionPage', 'name': t, 'url': url, 'inLanguage': 'pt-BR'}]) + f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-            <span class="term-label text-lect-teal font-bold">DADOS ECONÔMICOS</span>
+            <span class="term-label text-lect-teal font-bold">Dados econômicos</span>
             <h1 class="font-display text-3xl font-bold tracking-tight mt-1">Como o mercado reage a cada dado</h1>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-3xl">{e(d)} Atualiza sozinho a cada divulgação.</p>
         </div></section>

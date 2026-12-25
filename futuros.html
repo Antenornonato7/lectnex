@@ -107,7 +107,7 @@
                         <div id="pd-stopline" class="mt-3 p-3 bg-rose-50 dark:bg-rose-500/10 border-l-4 border-rose-500 text-sm"></div>
                         <div class="mt-4">
                             <div class="flex items-center justify-between"><span class="term-label font-bold">PLACAR DO DIA</span><button id="pd-undo" type="button" class="text-[10px] font-mono text-slate-500 hover:text-lect-teal"><i class="ph-bold ph-arrow-counter-clockwise"></i> desfazer</button></div>
-                            <a href="#registrar" id="pd-add" class="mt-2 w-full min-h-[44px] flex items-center justify-center gap-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-notebook"></i> REGISTRAR OPERAÇÃO</a>
+                            <a href="#registrar" id="pd-add" class="mt-2 w-full min-h-[44px] flex items-center justify-center gap-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-notebook"></i> Registrar operação</a>
                             <p class="mt-1 text-[10px] text-slate-500">Abre o formulário do Diário com a data de hoje. O placar soma as operações do Diário registradas com a data de hoje.</p>
                             <div class="mt-3 relative h-3 bg-slate-100 dark:bg-lect-bgDark overflow-hidden"><div id="pd-bar-loss" class="absolute inset-y-0 right-1/2 bg-rose-500 transition-all"></div><div id="pd-bar-gain" class="absolute inset-y-0 left-1/2 bg-emerald-500 transition-all"></div><div class="absolute inset-y-0 left-1/2 w-px bg-slate-400"></div></div>
                             <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1"><span id="pd-lbl-loss"></span><span id="pd-lbl-gain"></span></div>
@@ -160,7 +160,7 @@
                                 <li>Registre suas operações acima e o DARF do mês é calculado sozinho, com prejuízo e IRRF levados de um mês para o outro.</li>
                             </ul>
                         </details>
-                        <span id="registrar" class="term-label font-bold block mt-5 scroll-mt-28">REGISTRAR OPERAÇÃO</span>
+                        <span id="registrar" class="term-label font-bold block mt-5 scroll-mt-28">Registrar operação</span>
                         <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs">
                             <label><span class="term-label block mb-1">Data</span><input id="dv-date" type="date" class="lx-input"></label>
                             <label><span class="term-label block mb-1">Ativo</span><select id="dv-asset" class="lx-input"><option>WIN</option><option>WDO</option><option>Outro</option></select></label>
@@ -168,7 +168,7 @@
                             <label><span class="term-label block mb-1">Custos (R$)</span><input id="dv-c" type="number" step="0.5" min="0" placeholder="0" class="lx-input"></label>
                             <label class="col-span-2"><span class="term-label block mb-1">Setup / anotação</span><input id="dv-s" type="text" maxlength="80" placeholder="ex.: rompimento da máxima, entrei atrasado" class="lx-input"></label>
                         </div>
-                        <button id="dv-add" type="button" class="w-full mt-2 py-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-plus"></i> ADICIONAR AO DIÁRIO</button>
+                        <button id="dv-add" type="button" class="w-full mt-2 py-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-plus"></i> Adicionar ao diário</button>
                         <button id="dv-cancel" type="button" class="hidden w-full mt-1 py-1.5 font-mono text-[11px] text-slate-500 hover:text-lect-teal">cancelar edição</button>
                     </div>
                 </div>
@@ -246,8 +246,8 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 font-mono text-xs" id="rk-asset">
                         <button data-a="WIN" class="py-2 font-bold">WIN · R$ 0,20/pt</button>
                         <button data-a="WDO" class="py-2 font-bold">WDO · R$ 10/pt</button>
-                        <button data-a="ACAO" class="py-2 font-bold">AÇÕES</button>
-                        <button data-a="OPCAO" class="py-2 font-bold">OPÇÕES · COMPRA</button>
+                        <button data-a="ACAO" class="py-2 font-bold">Ações</button>
+                        <button data-a="OPCAO" class="py-2 font-bold">Opções · compra</button>
                     </div>
                     <div id="rk-fut-in" class="space-y-4">
                     <div class="grid grid-cols-2 gap-3 font-mono text-xs">
@@ -265,8 +265,8 @@
                     <!-- Ações e opções: mesma ideia (quanto arriscar), regras próprias. Montado pelo script "ro" no fim da página. -->
                     <div id="ro-acao-in" class="hidden space-y-4">
                         <div class="grid grid-cols-2 gap-1 font-mono text-xs" id="ro-lado">
-                            <button type="button" data-l="compra" class="py-2 font-bold">COMPRA</button>
-                            <button type="button" data-l="venda" class="py-2 font-bold">VENDA (VENDIDO)</button>
+                            <button type="button" data-l="compra" class="py-2 font-bold">Compra</button>
+                            <button type="button" data-l="venda" class="py-2 font-bold">Venda (vendido)</button>
                         </div>
                         <div class="grid grid-cols-2 gap-3 font-mono text-xs">
                             <label class="col-span-2"><span class="term-label block mb-1">Ação (ex.: PETR4) · preenche o preço</span><input id="ro-ticker" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="PETR4" class="lx-input uppercase"><span id="ro-ticker-hint" class="block mt-1 text-[10px] text-slate-500"></span></label>
@@ -307,9 +307,9 @@
                         <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark"><span class="term-label block">Risco : Retorno</span><strong id="rk-o-rr" class="text-xl block mt-1">—</strong><span id="rk-o-be" class="text-[10px] text-slate-500"></span></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <button type="button" id="rk-registrar" class="min-h-[44px] px-4 inline-flex items-center gap-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-notebook"></i> REGISTRAR OPERAÇÃO</button>
-                        <button type="button" id="rk-plano" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-lect-orange text-lect-orange hover:bg-lect-orange/10 font-mono text-xs font-bold scroll-mt-28"><i class="ph-bold ph-clipboard-text"></i> SALVAR COMO PLANO</button>
-                        <button type="button" id="rk-link" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-slate-300 dark:border-lect-borderDark text-slate-700 dark:text-slate-200 hover:text-lect-teal hover:border-lect-teal font-mono text-xs font-bold"><i class="ph-bold ph-link"></i> <span id="rk-link-txt">COPIAR LINK DESTA CONTA</span></button>
+                        <button type="button" id="rk-registrar" class="min-h-[44px] px-4 inline-flex items-center gap-2 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold"><i class="ph-bold ph-notebook"></i> Registrar operação</button>
+                        <button type="button" id="rk-plano" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-lect-orange text-lect-orange hover:bg-lect-orange/10 font-mono text-xs font-bold scroll-mt-28"><i class="ph-bold ph-clipboard-text"></i> Salvar como plano</button>
+                        <button type="button" id="rk-link" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-slate-300 dark:border-lect-borderDark text-slate-700 dark:text-slate-200 hover:text-lect-teal hover:border-lect-teal font-mono text-xs font-bold"><i class="ph-bold ph-link"></i> <span id="rk-link-txt">Copiar link desta conta</span></button>
                         <span id="salvar-plano" class="scroll-mt-40"></span><span id="rk-plano-ok" class="hidden w-full font-mono text-[11px] text-lect-orange" aria-live="polite"></span><span class="text-[11px] text-slate-500 flex-1 min-w-[12rem]"><b>Salvar como plano</b> guarda estes números no Diário como "Planejado", sem mexer no resultado. Registrar leva o ativo (<span id="rk-reg-ativo">WIN</span>) para o Diário. O link abre a calculadora já preenchida com estes números para quem você mandar.</span>
                     </div>
                     <div id="rk-compartilhada" class="hidden items-center justify-between gap-3 px-3 py-2 border-l-2 border-lect-orange bg-lect-orange/10 font-mono text-[11px] text-slate-700 dark:text-slate-200">
@@ -333,7 +333,7 @@
                                 <span class="term-label block">Curva de capital e drawdown · 100 trades <span class="lx-demo">SIMULAÇÃO</span></span>
                                 <span class="text-[11px] text-slate-500">Um caminho possível com seus parâmetros. Embaixo, em vermelho, o quanto a conta fica abaixo do último topo.</span>
                             </div>
-                            <button id="rk-play" type="button" class="px-3 py-1.5 bg-lect-orange hover:bg-orange-400 text-lect-navy font-mono text-[11px] font-bold inline-flex items-center gap-1.5"><i class="ph-bold ph-shuffle"></i>SORTEAR OUTRA SEQUÊNCIA</button>
+                            <button id="rk-play" type="button" class="px-3 py-1.5 bg-lect-orange hover:bg-orange-400 text-lect-navy font-mono text-[11px] font-bold inline-flex items-center gap-1.5"><i class="ph-bold ph-shuffle"></i>Sortear outra sequência</button>
                         </div>
                         <div id="rk-chart" class="relative bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-2"></div>
                         <div id="rk-run" class="mt-2 font-mono text-[11px] text-slate-600 dark:text-slate-300"></div>
@@ -351,7 +351,7 @@
                         <div class="overflow-x-auto mt-2"><table class="w-full font-mono text-xs tabular-nums"><thead><tr class="text-left text-slate-500 border-b border-slate-200 dark:border-lect-borderDark"><th class="py-1.5 pr-3 font-normal">Ativo no vencimento</th><th class="py-1.5 pr-3 font-normal text-right">Preço</th><th class="py-1.5 font-normal text-right">Resultado</th></tr></thead><tbody id="ro-payoff-tb"></tbody></table></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <button type="button" id="ro-link" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-slate-300 dark:border-lect-borderDark text-slate-700 dark:text-slate-200 hover:text-lect-teal hover:border-lect-teal font-mono text-xs font-bold"><i class="ph-bold ph-link"></i> <span id="ro-link-txt">COPIAR LINK DESTA CONTA</span></button>
+                        <button type="button" id="ro-link" class="min-h-[44px] px-4 inline-flex items-center gap-2 border border-slate-300 dark:border-lect-borderDark text-slate-700 dark:text-slate-200 hover:text-lect-teal hover:border-lect-teal font-mono text-xs font-bold"><i class="ph-bold ph-link"></i> <span id="ro-link-txt">Copiar link desta conta</span></button>
                         <span class="text-[11px] text-slate-500 flex-1 min-w-[12rem]">O link abre a calculadora já preenchida com estes números para quem você mandar.</span>
                     </div>
                     <div id="ro-compartilhada" class="hidden items-center justify-between gap-3 px-3 py-2 border-l-2 border-lect-orange bg-lect-orange/10 font-mono text-[11px] text-slate-700 dark:text-slate-200">
@@ -566,7 +566,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                         <div class="md:col-span-3"><span class="term-label block mb-1">Sua nota de disciplina</span><div class="flex gap-1">${notas}</div></div>
                         <label class="md:col-span-6"><span class="term-label block mb-1">Lição do dia (opcional)</span><input id="pd-licao" type="text" maxlength="140" placeholder="ex.: entrei antes do CPI sem stop; amanhã espero o dado" class="lx-input" value="${LX.esc(pdDraft.licao)}"></label>
-                        <button type="button" id="pd-fechar" class="md:col-span-3 py-2.5 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed" ${pdDraft.nota ? '' : 'disabled'}><i class="ph-bold ph-flag-checkered"></i> ENCERRAR O DIA</button>
+                        <button type="button" id="pd-fechar" class="md:col-span-3 py-2.5 bg-lect-teal hover:bg-lect-tealDark text-white font-mono text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed" ${pdDraft.nota ? '' : 'disabled'}><i class="ph-bold ph-flag-checkered"></i> Encerrar o dia</button>
                     </div>
                     <p id="pd-close-hint" class="text-[11px] text-slate-500">${pdDraft.nota ? '' : 'Escolha uma nota de 1 a 5 para encerrar.'} ${c.ok ? 'Pelas regras, o plano foi seguido hoje.' : 'Pelas regras acima, algo saiu do plano hoje. Vale anotar o que aconteceu.'}</p></div>`;
                 box.querySelectorAll('[data-nota]').forEach(b => b.onclick = () => { pdDraft.nota = +b.dataset.nota; renderClose(); });
@@ -729,7 +729,7 @@
                     `<div class="px-3 py-2 text-[10px] text-slate-500 leading-relaxed">${ir.darf > 0 ? `Vence em <strong>${LX.weekday(due)} ${LX.br(due)}</strong> (último dia útil do mês seguinte).` : ir.darfCarry ? `Valor abaixo de R$ 10 (${LX.brl(ir.darfCarry)}): acumula para o próximo mês.` : 'Nada a pagar neste mês.'}${ir.lossOut > 0 ? ` Prejuízo a compensar daqui para frente: <strong>${LX.brl(ir.lossOut)}</strong>.` : ''}${ir.irrfCarry > 0 ? ` IRRF a compensar: ${LX.brl(ir.irrfCarry)}.` : ''}</div></div>` : '';
                 // lista: planos salvos ("Planejado", fora do resultado) + operações executadas
                 const planos = Object.keys(st.days).filter(k => k.startsWith(dvYM) && (st.days[k].planos || []).length).sort().flatMap(k => st.days[k].planos.map((pl, i) => Object.assign({ d: k, i }, pl)));
-                const linhasPlano = planos.slice().reverse().map(pl => `<tr class="bg-lect-orange/5"><td class="px-5 py-1.5">${pl.d.slice(8)}/${pl.d.slice(5, 7)}</td><td class="px-2 text-slate-500">${LX.esc(pl.criado || '')}</td><td class="px-2">${LX.esc(pl.a || '')}</td><td class="px-2 text-right text-slate-400">—</td><td class="px-2 text-right text-slate-400">—</td><td class="px-2 text-right"><span class="px-1.5 py-0.5 bg-lect-orange/20 text-lect-orange font-bold text-[10px]">PLANEJADO</span></td><td class="px-3 font-sans text-slate-600 dark:text-slate-300 max-w-[260px] truncate">${LX.esc(`stop ${pl.stop} pts · alvo ${pl.alvo} pts · ${pl.qtd} contr. · risco ${LX.brl(pl.risco || 0)}`)}</td><td class="px-2 text-right whitespace-nowrap"><button type="button" data-dvexec="${pl.d}|${pl.i}" class="px-1.5 py-0.5 border border-slate-300 dark:border-lect-borderDark text-[10px] font-bold hover:text-lect-teal hover:border-lect-teal" title="Registrar o resultado da operação executada">EXECUTADA</button><button type="button" data-dvpdel="${pl.d}|${pl.i}" class="p-1 text-slate-400 hover:text-rose-500" aria-label="Apagar plano"><i class="ph-bold ph-trash"></i></button></td></tr>`).join('');
+                const linhasPlano = planos.slice().reverse().map(pl => `<tr class="bg-lect-orange/5"><td class="px-5 py-1.5">${pl.d.slice(8)}/${pl.d.slice(5, 7)}</td><td class="px-2 text-slate-500">${LX.esc(pl.criado || '')}</td><td class="px-2">${LX.esc(pl.a || '')}</td><td class="px-2 text-right text-slate-400">—</td><td class="px-2 text-right text-slate-400">—</td><td class="px-2 text-right"><span class="px-1.5 py-0.5 bg-lect-orange/20 text-lect-orange font-bold text-[10px]">PLANEJADO</span></td><td class="px-3 font-sans text-slate-600 dark:text-slate-300 max-w-[260px] truncate">${LX.esc(`stop ${pl.stop} pts · alvo ${pl.alvo} pts · ${pl.qtd} contr. · risco ${LX.brl(pl.risco || 0)}`)}</td><td class="px-2 text-right whitespace-nowrap"><button type="button" data-dvexec="${pl.d}|${pl.i}" class="px-1.5 py-0.5 border border-slate-300 dark:border-lect-borderDark text-[10px] font-bold hover:text-lect-teal hover:border-lect-teal" title="Registrar o resultado da operação executada">Executada</button><button type="button" data-dvpdel="${pl.d}|${pl.i}" class="p-1 text-slate-400 hover:text-rose-500" aria-label="Apagar plano"><i class="ph-bold ph-trash"></i></button></td></tr>`).join('');
                 $('dv-list').innerHTML = linhasPlano + (rows.length ? rows.slice().reverse().map(r => { const n = (+r.r || 0) - (+r.c || 0); return `<tr><td class="px-5 py-1.5">${r.d.slice(8)}/${r.d.slice(5, 7)}</td><td class="px-2 text-slate-500">${LX.esc(r.t || '')}</td><td class="px-2">${LX.esc(r.a || '')}</td><td class="px-2 text-right">${LX.num(+r.r || 0, 2)}</td><td class="px-2 text-right text-slate-500">${LX.num(+r.c || 0, 2)}</td><td class="px-2 text-right font-bold ${LX.signClass(n)}">${LX.num(n, 2)}</td><td class="px-3 font-sans text-slate-600 dark:text-slate-300 max-w-[220px] truncate">${LX.esc(r.s || '')}</td><td class="px-2 text-right whitespace-nowrap"><button type="button" data-dvedit="${r.d}|${r.i}" class="p-1 text-slate-400 hover:text-lect-teal" aria-label="Editar operação"><i class="ph-bold ph-pencil-simple"></i></button><button type="button" data-dvdel="${r.d}|${r.i}" class="p-1 text-slate-400 hover:text-rose-500" aria-label="Apagar operação"><i class="ph-bold ph-trash"></i></button></td></tr>`; }).join('')
                     : '<tr><td colspan="8" class="px-5 py-4 text-slate-500 font-sans">Sem operações executadas neste mês.</td></tr>');
                 document.querySelectorAll('[data-dvpdel]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.dvpdel.split('|'); st.days[k].planos.splice(+i, 1); pdSave(st); dvRender(); renderScore(); });
@@ -765,7 +765,7 @@
             campos.forEach(id => $(id).addEventListener('input', salvarRascunho));
             function dvCancel() {
                 dvEdit = null; $('dv-r').value = ''; $('dv-c').value = ''; $('dv-s').value = '';
-                $('dv-add').innerHTML = '<i class="ph-bold ph-plus"></i> ADICIONAR AO DIÁRIO'; $('dv-cancel').classList.add('hidden');
+                $('dv-add').innerHTML = '<i class="ph-bold ph-plus"></i> Adicionar ao diário'; $('dv-cancel').classList.add('hidden');
                 try { localStorage.removeItem(DR_KEY); } catch (_) { }
             }
             $('dv-cancel').onclick = dvCancel;
@@ -1066,8 +1066,8 @@
                 catch (_) { txt.textContent = url; return; }
             }
             LX.track('calculadora_link', { ativo, via });
-            txt.textContent = via === 'compartilhado' ? 'LINK ENVIADO ✓' : 'LINK COPIADO ✓';
-            setTimeout(() => { txt.textContent = 'COPIAR LINK DESTA CONTA'; }, 2200);
+            txt.textContent = via === 'compartilhado' ? 'Link enviado ✓' : 'Link copiado ✓';
+            setTimeout(() => { txt.textContent = 'Copiar link desta conta'; }, 2200);
         }
         const num = id => parseFloat($(id).value) || 0;
         let seed = 7;

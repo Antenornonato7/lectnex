@@ -102,7 +102,7 @@ def pagina(r, nome, tipo, outras):
            'author': {'@id': BASE + '#org'}, 'publisher': {'@id': BASE + '#org'}, 'description': desc}]
     corpo = f'''
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg"><div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <span class="term-label text-lect-teal font-bold"><a href="dados/" class="hover:underline">DADOS</a> · <a href="dados/{SLUG.get(tipo, tipo)}.html" class="hover:underline">{e(nome.upper())}</a></span>
+            <span class="term-label text-lect-teal font-bold"><a href="dados/" class="hover:underline">Dados</a> · <a href="dados/{SLUG.get(tipo, tipo)}.html" class="hover:underline">{e(nome.upper())}</a></span>
             <h1 class="font-display text-3xl font-bold tracking-tight mt-1">{e(evento)}: saiu {e(r.get("resultado") or "—")}</h1>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Divulgado em {DIAS_SEMANA[dia.weekday()]}, {br(dia, True)}{" às " + e(r["hora"]) + " (Brasília)" if r.get("hora") else ""}. O resultado {sup_txt}{" (" + e(r["consenso"]) + ")" if r.get("consenso") else ""}.</p>
             <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">

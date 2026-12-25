@@ -374,8 +374,7 @@ h1.font-display, .lx-h1 { letter-spacing: var(--lx-h1-tracking); }
 .lx-input:focus { border-color: var(--lx-primary); outline: 2px solid var(--lx-focus); outline-offset: 1px; }
 :focus-visible { outline: 2px solid var(--lx-focus); outline-offset: 3px; }
 
-/* Botões principais: laranja vira o "atenção" (warning-soft) e o teal vira o primário */
-:is(main, body > section, body > div) a.bg-lect-orange, :is(main, body > section, body > div) button.bg-lect-orange { background: var(--lx-warning-soft) !important; color: var(--lx-warning) !important; border: 1px solid var(--lx-warning) !important; }
+/* Botões principais: ver o bloco "Um estilo só" no fim do arquivo (o laranja deixou de ser cor de botão) */
 :is(main, body > section, body > div) a.bg-lect-teal, :is(main, body > section, body > div) button.bg-lect-teal { background: var(--lx-primary) !important; color: var(--lx-on-primary) !important; }
 :is(main, body > section, body > div) a.bg-lect-teal:hover, :is(main, body > section, body > div) button.bg-lect-teal:hover { background: var(--lx-primary-hover) !important; }
 :is(main, body > section, body > div) :is(a,button):not(:disabled):active { transform: scale(0.98); transition: transform 120ms ease-in; }
@@ -959,3 +958,42 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #ag-mais[hidden]
 .lx-sheet-canais { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .lx-sheet-canais a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--lx-radius-full); border: 1px solid var(--lx-border); color: var(--lx-text-secondary); font-size: 13px; font-weight: 600; }
 .lx-sheet-canais a i { font-size: 16px; color: var(--lx-primary); }
+
+/* ---- Um estilo só para botões e cartões (25/12/2026) ----
+   Botão principal: cheio, na cor da marca, arredondado como o da home. Antes havia laranja, azul-marinho, azul do Telegram,
+   roxo do Discord e letras maiúsculas em fonte de código; agora todos saem do mesmo molde, sem mexer em cada página. */
+:is(main, body > section, body > div) :is(a, button):is(.bg-lect-orange, .bg-lect-teal, .bg-lect-tealDark, .bg-lect-navy, .bg-\[\#5865F2\], .bg-\[\#1A6FA0\]):not(.border-l-4) {
+  background: var(--lx-primary) !important; color: var(--lx-on-primary) !important; border: 1px solid transparent !important; border-radius: var(--lx-radius-full) !important;
+  font-family: var(--lx-font-body) !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; filter: none !important; opacity: 1; }
+:is(main, body > section, body > div) :is(a, button):is(.bg-lect-orange, .bg-lect-teal, .bg-lect-tealDark, .bg-lect-navy, .bg-\[\#5865F2\], .bg-\[\#1A6FA0\]):not(.border-l-4):hover { background: var(--lx-primary-hover) !important; }
+:is(main, body > section, body > div) :is(a, button):is(.bg-lect-orange, .bg-lect-teal, .bg-lect-tealDark, .bg-lect-navy, .bg-\[\#5865F2\], .bg-\[\#1A6FA0\]):not(.border-l-4):disabled { opacity: .45; }
+:is(main, body > section, body > div) :is(a, button):is(.bg-lect-orange, .bg-lect-teal, .bg-lect-tealDark, .bg-lect-navy, .bg-\[\#5865F2\], .bg-\[\#1A6FA0\]):not(.border-l-4) * { color: inherit !important; }
+/* Botão secundário: contorno, mesmo formato */
+:is(main, body > section, body > div) :is(a, button).border:is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"]):not([class*="text-left"]):not(.term-panel) { border-radius: var(--lx-radius-full); border-color: var(--lx-border-control); font-family: var(--lx-font-body); font-weight: 600; letter-spacing: 0; text-transform: none; }
+:is(main, body > section, body > div) :is(a, button).border.border-lect-orange:is([class*="px-3"], [class*="px-4"], [class*="px-5"]) { color: var(--lx-accent-text) !important; border-color: var(--lx-primary) !important; background: transparent !important; }
+/* Botão pequeno de escolha (abas e filtros dentro de um cartão): cantos de 8, o escolhido na cor da marca */
+:is(main, body > section, body > div) :is(a, button):is([class~="py-1"], [class~="py-1.5"], [class~="w-8"], [class~="w-9"]):is(.border, .bg-lect-navy, .bg-lect-teal, .bg-lect-tealDark, .bg-lect-orange, .bg-slate-100) { border-radius: var(--lx-radius-sm) !important; }
+
+/* Cartão de destaque: antes era um bloco azul-marinho com barra laranja ou verde do lado; agora é um cartão claro da família dos outros */
+:is(main, body > section, body > div) :is(div, section, a, aside, article).bg-lect-navy.border-l-4, :is(main, body > section, body > div) .lx-cartao-destaque {
+  background: var(--lx-primary-soft) !important; color: var(--lx-text) !important; border: 1px solid var(--lx-border) !important; border-radius: var(--lx-radius-lg); }
+:is(main, body > section, body > div) .bg-lect-navy.border-l-4 > .grid-bg { display: none; }
+:is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-white, strong, h2, h3, b):not(button, button *, a[class*="py-"], a[class*="py-"] *) { color: var(--lx-text) !important; }
+:is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500):not(button, button *, a[class*="py-"], a[class*="py-"] *) { color: var(--lx-text-secondary) !important; }
+:is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-lect-orange, .\!text-lect-orange, .text-lect-tealLight, .text-lect-teal, .term-label):not(button, button *, a[class*="py-"], a[class*="py-"] *) { color: var(--lx-accent-text) !important; }
+html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-emerald-300, .text-emerald-400, .text-emerald-500) { color: #047857 !important; }
+html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-rose-300, .text-rose-400, .text-rose-500) { color: #BE123C !important; }
+html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :is(.text-amber-300, .text-amber-400) { color: var(--lx-warning) !important; }
+:is(main, body > section, body > div) .bg-lect-navy.border-l-4 .border-white\/10 { border-color: var(--lx-border) !important; }
+/* Convite da newsletter nas páginas de ferramenta: cartão comum, sem contorno tracejado */
+:is(main, body > section, body > div) .border-dashed.border-lect-orange\/50 { border: 1px solid var(--lx-border) !important; background: var(--lx-surface) !important; }
+:is(main, body > section, body > div) .border-dashed.border-lect-orange\/50 :is(.text-lect-orange, a.font-mono) { color: var(--lx-accent-text) !important; }
+/* Botões de escolha lado a lado (ex.: WIN ou WDO): o não escolhido tem o mesmo formato do escolhido */
+:is(main, body > section, body > div) button.bg-slate-100 { border-radius: var(--lx-radius-full); border: 1px solid var(--lx-border); font-family: var(--lx-font-body); font-weight: 600; }
+/* Simulador de pregão: mesmos botões do resto do site (comprar segue verde e vender vermelho, que ali são a própria informação) */
+.pg-btn { font-family: var(--lx-font-body); font-weight: 600; font-size: 13px; letter-spacing: 0; border-radius: var(--lx-radius-full); border-color: var(--lx-border-control); padding: .5rem 1rem; }
+.pg-btn-teal, .pg-btn-dc { background: var(--lx-primary); border-color: transparent; color: var(--lx-on-primary); }
+.pg-btn-teal:hover:not(:disabled), .pg-btn-dc:hover:not(:disabled) { background: var(--lx-primary-hover); border-color: transparent; color: var(--lx-on-primary); }
+.pg-btn-verde, .pg-btn-vermelho { font-size: 14px; }
+.pg-vel { border-radius: var(--lx-radius-sm); border-color: var(--lx-border-control); font-family: var(--lx-font-body); }
+.pg-vel.pg-on { border-color: var(--lx-primary); color: var(--lx-accent-text); background: var(--lx-primary-soft); }

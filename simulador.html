@@ -57,7 +57,7 @@
                 <label class="flex flex-col gap-1"><span class="term-label">Contrato</span><select id="pg-ativo" class="lx-input !py-2"><option value="win">WIN · mini índice</option><option value="wdo">WDO · mini dólar</option></select></label>
                 <label class="flex flex-col gap-1"><span class="term-label">Capital (R$)</span><input id="pg-cap" type="number" min="500" step="500" value="5000" class="lx-input !py-2 w-28"></label>
                 <label class="flex flex-col gap-1"><span class="term-label">Limite de perda (%)</span><input id="pg-lim" type="number" min="0.5" step="0.5" value="2" class="lx-input !py-2 w-24"></label>
-                <div class="flex flex-col gap-1"><span class="term-label">Sem internet</span><button type="button" id="pg-off" class="pg-btn !py-2 min-h-[38px]"><i class="ph-bold ph-download-simple"></i><span>TREINAR OFFLINE</span></button></div>
+                <div class="flex flex-col gap-1"><span class="term-label">Sem internet</span><button type="button" id="pg-off" class="pg-btn !py-2 min-h-[38px]"><i class="ph-bold ph-download-simple"></i><span>Treinar offline</span></button></div>
             </div>
         </div>
 
@@ -70,7 +70,7 @@
                         <span id="pg-var" class="text-xs text-slate-500">—</span>
                     </div>
                     <div class="flex items-center gap-1 font-mono text-xs" role="group" aria-label="Velocidade">
-                        <button type="button" id="pg-play" class="pg-btn pg-btn-teal"><i class="ph-fill ph-play"></i><span>INICIAR</span></button>
+                        <button type="button" id="pg-play" class="pg-btn pg-btn-teal"><i class="ph-fill ph-play"></i><span>Iniciar</span></button>
                         <button type="button" data-vel="1200" class="pg-vel">1×</button>
                         <button type="button" data-vel="600" class="pg-vel pg-on">2×</button>
                         <button type="button" data-vel="250" class="pg-vel">5×</button>
@@ -87,12 +87,12 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 font-mono text-xs">
                     <label class="flex flex-col gap-1"><span class="term-label">Contratos</span><input id="pg-qtd" type="number" min="1" max="50" value="1" class="lx-input !py-2"></label>
                     <label class="flex flex-col gap-1"><span class="term-label">Stop (pontos, 0 = sem)</span><input id="pg-stop" type="number" min="0" step="5" value="150" class="lx-input !py-2"></label>
-                    <button type="button" id="pg-compra" class="pg-btn pg-btn-verde self-end min-h-[44px]" disabled><i class="ph-bold ph-arrow-up"></i>COMPRAR</button>
-                    <button type="button" id="pg-venda" class="pg-btn pg-btn-vermelho self-end min-h-[44px]" disabled><i class="ph-bold ph-arrow-down"></i>VENDER</button>
+                    <button type="button" id="pg-compra" class="pg-btn pg-btn-verde self-end min-h-[44px]" disabled><i class="ph-bold ph-arrow-up"></i>Comprar</button>
+                    <button type="button" id="pg-venda" class="pg-btn pg-btn-vermelho self-end min-h-[44px]" disabled><i class="ph-bold ph-arrow-down"></i>Vender</button>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mt-3 font-mono text-xs tabular-nums">
                     <span id="pg-pos" class="text-slate-500">Sem posição</span>
-                    <button type="button" id="pg-zera" class="pg-btn min-h-[40px]" disabled><i class="ph-bold ph-x"></i>ZERAR</button>
+                    <button type="button" id="pg-zera" class="pg-btn min-h-[40px]" disabled><i class="ph-bold ph-x"></i>Zerar</button>
                 </div>
             </section>
 
@@ -161,7 +161,7 @@
             $('pg-stop').value = SPEC[ativo].stop; $('pg-stop').step = SPEC[ativo].tick;
             $('pg-feed').innerHTML = `<li class="text-slate-500 text-xs">${origem[dia] === 'sim' ? 'Este pregão é do histórico e não tem manchetes gravadas: só o gráfico. Os pregões marcados "com manchetes" trazem as notícias no horário.' : 'As notícias de alto impacto aparecem aqui conforme o relógio anda.'}</li>`;
             $('pg-fim').classList.add('hidden'); $('pg-capa').classList.remove('hidden');
-            $('pg-play').innerHTML = '<i class="ph-fill ph-play"></i><span>INICIAR</span>';
+            $('pg-play').innerHTML = '<i class="ph-fill ph-play"></i><span>Iniciar</span>';
             botoes(); desenhar(); painel();
         }
         function botoes() {
@@ -172,11 +172,11 @@
         function tocar() {
             if (fim) { reset(); }
             $('pg-capa').classList.add('hidden'); rodando = true; botoes();
-            $('pg-play').innerHTML = '<i class="ph-fill ph-pause"></i><span>PAUSAR</span>';
+            $('pg-play').innerHTML = '<i class="ph-fill ph-pause"></i><span>Pausar</span>';
             clearInterval(timer); timer = setInterval(passo, vel);
             if (i === 0) { LX.track('simulador_inicio', { ativo }); noticias(); desenhar(); painel(); }
         }
-        function pausar() { parar(); botoes(); $('pg-play').innerHTML = '<i class="ph-fill ph-play"></i><span>CONTINUAR</span>'; }
+        function pausar() { parar(); botoes(); $('pg-play').innerHTML = '<i class="ph-fill ph-play"></i><span>Continuar</span>'; }
 
         function passo() {
             if (i >= serie.length - 1) return encerrar();
@@ -258,7 +258,7 @@
         function encerrar() {
             if (pos) executar(-pos, preco(), 'fechamento');
             parar(); fim = true; botoes();
-            $('pg-play').innerHTML = '<i class="ph-bold ph-arrow-counter-clockwise"></i><span>DE NOVO</span>';
+            $('pg-play').innerHTML = '<i class="ph-bold ph-arrow-counter-clockwise"></i><span>De novo</span>';
             relatorio();
         }
         const hhmm = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
@@ -319,9 +319,9 @@
                         <span class="text-sm text-slate-600 dark:text-slate-400">${LX.num(r / cap * 100, 2)}% do capital · ${ops.length} operação(ões) · acerto ${ops.length ? LX.num(ganhos.length / ops.length * 100, 0) + '%' : '—'} · pior momento −${LX.brl(maxDD)} · custos ${LX.brl(custos)}${ops.length && rec ? ' · <strong class="text-lect-orange">seu recorde neste dia</strong>' : ''}</span></div>
                     <div class="flex flex-wrap gap-2 font-mono text-xs">
                         <button type="button" id="pg-share" class="pg-btn pg-btn-teal min-h-[44px]"><i class="ph-bold ph-share-network"></i><span>DESAFIAR UM AMIGO</span></button>
-                        ${codigo ? `<button type="button" id="pg-dc" class="pg-btn pg-btn-dc min-h-[44px]"><i class="ph-fill ph-discord-logo"></i><span>COPIAR PARA O DISCORD</span></button>` : ''}
+                        ${codigo ? `<button type="button" id="pg-dc" class="pg-btn pg-btn-dc min-h-[44px]"><i class="ph-fill ph-discord-logo"></i><span>Copiar para o Discord</span></button>` : ''}
                         <button type="button" id="pg-img" class="pg-btn min-h-[44px]"><i class="ph-bold ph-image"></i><span>BAIXAR IMAGEM</span></button>
-                        <button type="button" id="pg-outro" class="pg-btn min-h-[44px]"><i class="ph-bold ph-shuffle"></i>OUTRO DIA</button>
+                        <button type="button" id="pg-outro" class="pg-btn min-h-[44px]"><i class="ph-bold ph-shuffle"></i>Outro dia</button>
                     </div>
                 </div>
                 ${SEMANA ? `<p class="text-sm mt-4 p-3 bg-[#5865F2]/10 border-l-2 border-[#5865F2]">${codigo ? `<strong>Pregão da semana:</strong> toque em <strong>Copiar para o Discord</strong> e cole no canal #ranking-simulador. Vale o seu melhor resultado; ranking na sexta.` : `<strong>Pregão da semana:</strong> ${bloqueado ? 'quem bate o limite de perda fica fora do ranking. Tente de novo!' : 'faça pelo menos uma operação para entrar no ranking.'}`}</p>` : ''}
@@ -337,7 +337,7 @@
             $('pg-outro').onclick = () => { const o = dias.filter(x => x !== dia); const n = o[Math.floor(Math.random() * o.length)] || dia; $('pg-dia').value = n; carregarDia(n); window.scrollTo({ top: 0, behavior: 'smooth' }); };
             if ($('pg-dc')) $('pg-dc').onclick = () => {
                 const txt = `<@1571577254440607958> 🎮 Pregão da semana (${sp.nome}): ${sinal(r)} em ${ops.length} operação(ões) · ${codigo}`;
-                navigator.clipboard.writeText(txt).then(() => { $('pg-dc').querySelector('span').textContent = 'COPIADO! COLE NO DISCORD'; }).catch(() => { prompt('Copie e cole no Discord:', txt); });
+                navigator.clipboard.writeText(txt).then(() => { $('pg-dc').querySelector('span').textContent = 'Copiado! Cole no Discord'; }).catch(() => { prompt('Copie e cole no Discord:', txt); });
                 LX.track('simulador_discord', { ativo });
                 if (LX.config.discord) setTimeout(() => window.open(LX.config.discord, '_blank', 'noopener'), 600);
             };
@@ -350,7 +350,7 @@
                     if (navigator.canShare && navigator.canShare({ files: [arq] })) return await navigator.share({ files: [arq], text: txt });
                 } catch (e) { if (e && e.name === 'AbortError') return; }
                 if (navigator.share) return navigator.share({ text: txt }).catch(() => { });
-                navigator.clipboard.writeText(txt).then(() => { $('pg-share').querySelector('span').textContent = 'LINK COPIADO!'; }).catch(() => { });
+                navigator.clipboard.writeText(txt).then(() => { $('pg-share').querySelector('span').textContent = 'Link copiado!'; }).catch(() => { });
             };
             $('pg-img').onclick = async () => {
                 const blob = await cartao(dados), a2 = document.createElement('a');
@@ -444,17 +444,17 @@
         // Treinar offline: baixa todos os pregões uma vez; o service worker (sw.js) guarda cada arquivo e a página funciona sem internet.
         const offTxt = t => { $('pg-off').querySelector('span').textContent = t; };
         async function baixarTudo(silencioso) {
-            if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) { if (!silencioso) offTxt('ABRA DE NOVO E TENTE'); return; }
+            if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) { if (!silencioso) offTxt('Abra de novo e tente'); return; }
             let ok = 0; const fila = dias.slice();
-            if (!silencioso) offTxt(`BAIXANDO 0/${fila.length}`);
-            const um = async () => { while (fila.length) { const d = fila.shift(); try { const r = await fetch(`data/${origem[d]}/${d}.json`); if (r.ok) ok++; } catch (e) { } if (!silencioso) offTxt(`BAIXANDO ${ok}/${dias.length}`); } };
+            if (!silencioso) offTxt(`Baixando 0/${fila.length}`);
+            const um = async () => { while (fila.length) { const d = fila.shift(); try { const r = await fetch(`data/${origem[d]}/${d}.json`); if (r.ok) ok++; } catch (e) { } if (!silencioso) offTxt(`Baixando ${ok}/${dias.length}`); } };
             await Promise.all([um(), um(), um(), um()]);
-            if (ok === dias.length) { guardar('lx-sim-offline', Date.now()); offTxt(`✓ ${ok} PREGÕES OFFLINE`); $('pg-off').classList.add('pg-on'); if (!silencioso) LX.track('simulador_offline', { dias: ok }); }
-            else if (!silencioso) offTxt(navigator.onLine ? 'TENTE DE NOVO' : 'SEM INTERNET AGORA');
+            if (ok === dias.length) { guardar('lx-sim-offline', Date.now()); offTxt(`✓ ${ok} pregões offline`); $('pg-off').classList.add('pg-on'); if (!silencioso) LX.track('simulador_offline', { dias: ok }); }
+            else if (!silencioso) offTxt(navigator.onLine ? 'Tente de novo' : 'Sem internet agora');
         }
         $('pg-off').onclick = () => baixarTudo(false);
         historico();
-        if (ler('lx-sim-offline')) { offTxt('✓ PREGÕES OFFLINE'); $('pg-off').classList.add('pg-on'); }
+        if (ler('lx-sim-offline')) { offTxt('✓ pregões offline'); $('pg-off').classList.add('pg-on'); }
 
         $('pg-play').onclick = () => rodando ? pausar() : tocar();
         document.querySelectorAll('.pg-vel').forEach(b => b.onclick = () => { vel = +b.dataset.vel; document.querySelectorAll('.pg-vel').forEach(x => x.classList.toggle('pg-on', x === b)); if (rodando) { clearInterval(timer); timer = setInterval(passo, vel); } });
