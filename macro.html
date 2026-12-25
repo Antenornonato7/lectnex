@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261224e">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261225a">
 </head>
 <body data-page="macro" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -126,6 +126,14 @@
                     </div>
                     <p class="ag-fonte" id="ct-src">Carregando as taxas do Tesouro Direto…</p>
                 </div>
+                <!-- DI FUTURO DA B3 (25/12/2026): a taxa de verdade, no quadro do TradingView. A B3 exige contrato para outro site gravar ou
+                     republicar a DI; o quadro é exibido pelo TradingView, com o atraso que a bolsa pede, e nada fica guardado aqui. -->
+                <div id="di-b3" class="term-panel scroll-mt-28">
+                    <div class="ag-pcab"><h2>DI futuro na B3: a taxa de cada janeiro</h2></div>
+                    <div id="di-tv" class="ag-ditv"></div>
+                    <p id="di-tv-nao" class="ag-txt ag-ditv-nao" hidden>O quadro do TradingView não carregou (bloqueador de anúncios ou rede da empresa costumam ser o motivo). Abaixo está a taxa do Tesouro Prefixado de mesmo prazo.</p>
+                    <p class="ag-fonte">Taxa em % ao ano. Variação de −0,040 quer dizer 0,04 ponto a menos que no pregão anterior. Pelo menos 15 minutos de atraso. Cotações do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
+                </div>
                 <details class="ag-abre"><summary>Como ler a curva de juros</summary>
                     <div class="ag-txt">
                         <p>A curva mostra a taxa de cada prazo. Quando a taxa curta fica abaixo da Selic, o mercado já conta com cortes; acima, com altas. Os prazos longos carregam também o risco fiscal.</p>
@@ -136,7 +144,7 @@
                         </ul>
                     </div>
                 </details>
-                <details class="ag-abre"><summary>Contratos DI1 de janeiro: código, vencimento e taxa</summary>
+                <details id="di-tesouro" class="ag-abre"><summary>Tesouro Prefixado no prazo de cada DI de janeiro</summary>
                     <div id="di-vertices" class="ag-di"></div>
                     <p id="di-nota" class="ag-sub"></p>
                 </details>
@@ -328,7 +336,7 @@
         dadosFocus.then(fj => { REUNIOES = Object.values((fj && fj.reunioes) || {}).filter(r => r && r.decisao && r.mediana != null).sort((a, b) => a.decisao < b.decisao ? -1 : 1); if (REUNIOES.length) renderCopom(); });
 
         /* ---------- Vértices DI ---------- */
-        // 21/12/2026: a taxa DI da B3 é licenciada; cada vértice mostra a taxa pública do Tesouro Prefixado (sem cupom)
+        // A taxa DI aparece no quadro do TradingView (#di-tv). Aqui, para comparar, a taxa pública do Tesouro Prefixado (sem cupom)
         // que vence no mesmo 1º de janeiro (data/tesouro.json). Ano sem título: interpola entre os vizinhos, marcado com ≈.
         function renderVertices(tj) {
             const pre = {};
@@ -345,10 +353,23 @@
             <div><strong>${v.code}</strong><b>${t ? (t.aprox ? '≈ ' : '') + LX.num(t.v, 2) + '%' : '—'}</b><span>vence ${LX.br(v.expiry)}</span><span>${v.du.toLocaleString('pt-BR')} dias úteis</span></div>`;
             }).join('');
             const nota = document.getElementById('di-nota');
-            if (nota && tj && tj.data_base) nota.textContent = `Taxa do Tesouro Prefixado de mesmo vencimento, na manhã de ${LX.brShort(LX.parseISO(tj.data_base))}. A taxa DI da B3 é licenciada e costuma ficar a poucos centésimos dela. “≈” quer dizer estimada entre os títulos vizinhos; “—”, sem título do Tesouro nesse prazo.`;
+            if (nota && tj && tj.data_base) nota.textContent = `Taxa do Tesouro Prefixado de mesmo vencimento, na manhã de ${LX.brShort(LX.parseISO(tj.data_base))}. Compare com a DI do quadro acima: nos prazos longos, o título costuma pagar um pouco mais. “≈” quer dizer estimada entre os títulos vizinhos; “—”, sem título do Tesouro nesse prazo.`;
         }
         renderVertices(null);
         dadosTesouro.then(renderVertices);
+        // DI de cada janeiro, direto da B3 pelo TradingView. No celular aparece só o mês, sem o código, para caber.
+        (function () {
+            const box = document.getElementById('di-tv'), cel = matchMedia('(max-width: 640px)');
+            const cfg = () => ({ width: '100%', height: '100%', showSymbolLogo: false, backgroundColor: LX.isDark() ? '#0D1B2E' : '#FFFFFF',
+                symbolsGroups: [{ name: 'DI1, contratos de janeiro', symbols: LX.diJanuaryVertices(8).map(v => ({ name: `BMFBOVESPA:DI1F${v.expiry.getFullYear()}`, displayName: 'jan/' + v.expiry.getFullYear() + (cel.matches ? '' : ` · ${v.code}`) })) }] });
+            LX.tv('di-tv', 'market-quotes', cfg);
+            // sem o quadro 12 s depois de pedido: avisa e abre a taxa do Tesouro, em vez de girar para sempre
+            const t = setInterval(() => {
+                if (!box.dataset.tvLoaded) return;
+                clearInterval(t);
+                setTimeout(() => { if (box.querySelector('iframe')) return; box.hidden = true; document.getElementById('di-tv-nao').hidden = false; document.getElementById('di-tesouro').open = true; }, 12000);
+            }, 1000);
+        })();
 
         /* ---------- Focus ---------- */
         const y0 = today.getFullYear(), years = [y0, y0 + 1, y0 + 2];
@@ -557,7 +578,7 @@
             renderTL(datas, dH, dA);
             renderBE(datas, dH, dA);
             const fH = D.historico[dH];
-            $('ct-src').textContent = `Fonte: Tesouro Nacional, taxas de compra do Tesouro Direto${fH.fonte === 'td' ? (fH.hora ? ' das ' + fH.hora : '') : ' na abertura do dia'}, títulos sem cupom. A curva DI da B3 é parecida, mas não idêntica.`;
+            $('ct-src').textContent = `Fonte: Tesouro Nacional, taxas de compra do Tesouro Direto${fH.fonte === 'td' ? (fH.hora ? ' das ' + fH.hora : '') : ' na abertura do dia'}, títulos sem cupom. A DI da B3, parecida mas não idêntica, está no quadro logo abaixo.`;
             // o Tesouro publica as taxas de um pregão só no dia seguinte: diz qual pregão ainda falta, em vez de parecer parada
             let ult = LX.todayBRT(); do { ult = LX.addDays(ult, -1); } while (!LX.isBusinessDay(ult));
             if (dH < LX.iso(ult)) $('ct-src').textContent += ` As taxas de ${lbl(LX.iso(ult))} entram quando o Tesouro publicar o arquivo do dia (costuma sair no dia seguinte).`;

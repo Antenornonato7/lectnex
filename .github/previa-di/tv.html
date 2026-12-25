@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;width:1200px;font:14px sans-serif">
-<script>
-const W=[['advanced-chart',{symbol:'BMFBOVESPA:DI11!',interval:'D',width:580,height:330,locale:'br',theme:'light'}],['advanced-chart',{symbol:'BMFBOVESPA:DI1F2029',interval:'D',width:580,height:330,locale:'br',theme:'light'}],
-['advanced-chart',{symbol:'BMFBOVESPA:WIN1!',interval:'D',width:580,height:330,locale:'br',theme:'light'}],
-['market-quotes',{width:580,height:330,locale:'br',symbolsGroups:[{name:'DI',symbols:['DI1F2028','DI1F2029','DI1F2030','DI1F2031','DI1F2033'].map(x=>({name:'BMFBOVESPA:'+x}))},{name:'x',symbols:[{name:'BMFBOVESPA:PETR4'},{name:'BMFBOVESPA:DI11!'}]}]}]];
-W.forEach(([t,c])=>{const d=document.createElement('div');d.className='tradingview-widget-container';d.style='display:inline-block;width:590px;height:340px';d.innerHTML='<div class="tradingview-widget-container__widget"></div>';const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+t+'.js';s.async=true;s.text=JSON.stringify(c);d.append(s);document.body.append(d)});
-</script>
