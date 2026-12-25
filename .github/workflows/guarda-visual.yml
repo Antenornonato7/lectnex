@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: main
       - name: Toda página com o visual novo
         run: python3 tests/visual_guard.py

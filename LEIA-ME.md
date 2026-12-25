@@ -35,7 +35,7 @@ Ao mudar classes, recompile localmente com o Tailwind CLI 3.4.16:
 
 Em `assets/lectnex-core.js`, bloco `LX.config`:
 
-- Nenhum token de API fica neste arquivo (o repositório é público). O token da brapi vai só no Secret `BRAPI_TOKEN` do GitHub (Settings → Secrets and variables → Actions) e é usado pelos robôs de cotação e fechamento. O teste `tests/segredos_guarda.py` barra a publicação se aparecer um token no código.
+- Nenhum token de API fica neste arquivo (o repositório é público). O token da brapi vai só no Secret `BRAPI_TOKEN` do GitHub (Settings → Secrets and variables → Actions) e é usado pelos robôs de cotação e fechamento. O teste `tests/segredos_guarda.py` barra a publicação se aparecer um token no código. Dois robôs completam a vigilância, com aviso por e-mail do GitHub: **Gitleaks** (`.github/workflows/gitleaks.yml`) procura chaves nos commits novos de qualquer branch e, toda segunda, no histórico inteiro; **zizmor** (`.github/workflows/zizmor.yml`) revisa os próprios robôs do GitHub Actions a cada mudança neles e toda segunda.
 - `fallback` — valores exibidos enquanto as APIs respondem (ou se falharem). Atualize após cada Copom/IPCA.
 
 ## Manutenção periódica

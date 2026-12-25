@@ -1,0 +1,51 @@
+# Decisões sobre os avisos do zizmor (robô em .github/workflows/zizmor.yml). Cada exceção diz por que é segura.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # ações da própria GitHub podem usar a versão (v4); de qualquer outro autor, só com o código exato (hash)
+        "actions/*": ref-pin
+        "*": hash-pin
+
+  # Estes robôs gravam no repositório com "git push", então precisam da credencial que o checkout deixa no disco.
+  # Robô novo que NÃO faz "git push" deve usar "persist-credentials: false" no checkout em vez de entrar aqui.
+  artipacked:
+    ignore:
+      - abertura.yml
+      - amplitude.yml
+      - antes.yml
+      - arquivo.yml
+      - bcb.yml
+      - calibrar-sinais.yml
+      - coletor-cvm.yml
+      - compilar-css.yml
+      - copom-pagina.yml
+      - cotacoes.yml
+      - curva.yml
+      - fechamento.yml
+      - fii-proventos.yml
+      - focus-semanal.yml
+      - fundamentos.yml
+      - indices-mensais.yml
+      - insiders.yml
+      - mais-lidas.yml
+      - monitor.yml
+      - newsletter.yml
+      - noticias.yml
+      - pro-rf.yml
+      - pro-vendor.yml
+      - ptax.yml
+      - reacao-historico.yml
+      - reacao.yml
+      - repor-dias.yml
+      - semana.yml
+      - simulador-historico.yml
+      - sinais.yml
+      - telegram.yml
+      - videos.yml
+
+  # Rodam depois de outro robô nosso, só com leitura, sem Secrets, e sempre com o código da main (nunca o de quem disparou).
+  dangerous-triggers:
+    ignore:
+      - coerencia-noturna.yml
+      - guarda-visual.yml

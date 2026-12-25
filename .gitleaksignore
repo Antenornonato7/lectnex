@@ -1,0 +1,16 @@
+# Ocorrências antigas já conhecidas, para o robô Gitleaks só avisar o que for novo. Formato: commit:arquivo:regra:linha.
+# Entra aqui só depois de decidir o que fazer com a chave. Nunca escreva o valor dela.
+#
+# Token antigo da brapi (cotações, plano grátis). Saiu do código em 20/12/2026, mas continua no histórico público.
+# O que resolve é gerar outro token na brapi e guardar no Secret BRAPI_TOKEN.
+23b6f864d9363c9166a52b66631248380571f7fe:assets/lectnex-core.js:brapi-token:16
+28ba2ef64c76cf1f19a2978caa4fd1d1f0dc8fb6:assets/lectnex-core.js:brapi-token:28
+b3748477e6147ac14c3860a176c74bea31deb3fd:.github/workflows/cotacoes.yml:brapi-token:25
+956b5adef1bcf8f99f21e40386d065f144ab1c95:coletor/fechamento.py:brapi-token:47
+a45ad2417e9923efa5d832685828e81463e949a7:.github/workflows/diag.yml:brapi-token:8
+107283ea4d5ebed182d71d34f5332a88baa0c02a:pro/pro.js:brapi-token:250
+936cb208aaa40c723a1587c1e86a89172c16e4a6:pro/pro.js:brapi-token:267
+2d3ee9063a79035126dbbe3550b1a60de6873ae7:.github/workflows/sonda-fii.yml:brapi-token:10
+
+# App ID antigo do OneSignal: identificador público, não é chave.
+90d6be0a377e7e6adb83547f73ceb6bc3aa117e2:.github/workflows/telegram.yml:generic-api-key:54
