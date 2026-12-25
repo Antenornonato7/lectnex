@@ -12,6 +12,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     async function pagina({ config = true, email = null, autorizado = false, largura = 1440, dados = false }) {
         const ctx = await br.newContext({ viewport: { width: largura, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' }), p = await ctx.newPage(), chamadas = [];
         p.on('pageerror', e => erro('pageerror: ' + e.message));
+        // data fixa (domingo, 29/11/2026): os números esperados abaixo dependem do "hoje" (janela dos gráficos, meses, proventos a lançar)
+        await p.clock.install({ time: new Date('2026-11-29T15:00:00-03:00') }); await p.clock.resume();
         await p.route('https://brapi.dev/**', r => r.abort());
         // sem o preço oficial do Tesouro neste teste: ele confere o fluxo do valor informado (o preço automático é testado na prévia)
         await p.route(/\/data\/(tesouro|cotas\/).*\.json/, r => r.fulfill({ status: 404, body: '' }));
@@ -74,12 +76,16 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
             await p.click('[data-tb="desk"]'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)) === '#/desk' && (await p.isVisible('#tabbar')) ? ok('celular: barra inferior leva ao Trading Desk') : erro('barra inferior'); }
         if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
         if (largura === 1440) {
-            (await p.textContent('#main')).includes('Mercado') ? ok('visão geral com o bloco Mercado') : erro('visão geral');
+            { const tx = await p.textContent('#main'); tx.includes('Meu Dia') && tx.includes('Pregão') && tx.includes('Seu dia') ? ok('Central (tela inicial): Meu Dia, pregão e o seu dia de trader') : erro('central: ' + tx.replace(/\s+/g, ' ').slice(0, 200)); }
             await p.keyboard.press('Control+k'); (await p.isVisible('#search')) ? ok('Ctrl+K abre a busca') : erro('busca');
             await p.fill('#search-q', 'assistente'); const r = await p.textContent('#search-res'); r.includes('Lectnex AI') ? ok('busca acha o Lectnex AI (assistente)') : erro('busca: ' + r);
             await p.keyboard.press('Enter'); await p.waitForTimeout(300); await p.waitForTimeout(1200); (await p.textContent('#main')).includes('Não escreva dados pessoais') ? ok('Lectnex AI abre o assistente (Gemini) com o aviso de privacidade') : erro('Lectnex AI');
-            const menuTxt = await p.textContent('#side'); ['Visão geral', 'Mercado', 'Trading', 'Carteira', 'Research', 'Lab', 'Sistema'].every(x => menuTxt.includes(x)) && !menuTxt.includes('SITE') ? ok('menu v2.0: as 7 seções (os módulos ficam na navegação contextual), sem links para o site') : erro('menu: ' + menuTxt.slice(0, 200));
-            await p.keyboard.press('p'); (await p.getAttribute('#app', 'class')).includes('priv') ? ok('tecla P liga o modo privacidade') : erro('privacidade');
+            { const topo = await p.evaluate(() => [...document.querySelectorAll('header a, header button')].map(e => e.textContent.trim())), menuTxt = await p.textContent('#side');
+              ['Central', 'Patrimônio', 'Day Trade', 'Fit'].every(x => topo.includes(x)) && menuTxt.includes('Ferramentas') && menuTxt.includes('Recolher menu') && !menuTxt.includes('SITE') ? ok('menu do visual Terminal: Central, Patrimônio, Day Trade e Fit no topo; seção atual e Ferramentas na lateral, sem links para o site') : erro('menu: ' + topo.join('|') + ' // ' + menuTxt.replace(/\s+/g, ' ').slice(0, 200)); }
+            await p.evaluate(() => document.activeElement && document.activeElement.blur());   // o atalho não vale com o cursor num campo de texto (o assistente abre com o foco na pergunta)
+            { let recarregou = 0; p.on('framenavigated', () => recarregou++);
+              await p.keyboard.press('p'); await p.waitForTimeout(400); (await p.getAttribute('#app', 'class')).includes('priv') && (await p.getAttribute('#privacy-btn', 'aria-pressed')) === 'true' ? ok('tecla P liga o modo privacidade') : erro('privacidade');
+              await p.click('#privacy-btn'); await p.waitForTimeout(400); !(await p.getAttribute('#app', 'class')).includes('priv') && !recarregou && (await p.evaluate(() => document.documentElement.dataset.visual)) === 'terminal' ? ok('botão desliga a privacidade sem recarregar a página; conta nova continua no visual Terminal') : erro('privacidade: recarregou ' + recarregou + ' vez(es) ou saiu do visual Terminal'); }
             await p.goto(BASE + '/pro/#/fontes'); await p.waitForTimeout(800); (await p.textContent('#main')).includes('Fontes de dados') ? ok('página Fontes de dados') : erro('fontes');
             if (OUT) await p.screenshot({ path: `${OUT}/pro-fontes-1440.png` });
             await p.goto(BASE + '/pro/#/seguranca'); await p.waitForTimeout(1200); (await p.textContent('#main')).includes('Últimos acessos') ? ok('página Segurança com o registro de acessos') : erro('segurança');
@@ -90,11 +96,11 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
     // 4b. patrimônio com dados (PETR4 tem cotação no arquivo do site; Tesouro entra pelo custo)
     { const { p, ctx } = await pagina({ email: 'dono@gmail.com', autorizado: true, dados: true });
       await p.goto(BASE + '/pro/#/patrimonio'); await p.waitForTimeout(1500);
-      const t = await p.textContent('#main'); t.includes('R$ 26.250,00') ? ok('patrimônio: capital investido R$ 26.250,00 (inclui 10 AAPL × US$ 150 × 5,5)') : erro('patrimônio: ' + t.slice(0, 300));
+      const t = await p.textContent('#main'); t.includes('Patrimônio · Brasil') && t.includes('R$ 19.137,00') && t.includes('Valor investido') && t.includes('R$ 18.000,00') && !t.includes('R$ 26.250,00') ? ok('patrimônio do bloco Brasil: R$ 19.137,00, valor investido R$ 18.000,00 (a AAPL em dólar fica no bloco EUA, nunca somada)') : erro('patrimônio: ' + t.replace(/\s+/g, ' ').slice(300, 700));
       t.includes('R$ 50,00') ? ok('proventos R$ 50,00') : erro('proventos');
       t.includes('Lançamento automático') && t.includes('R$ 81,00') ? ok('sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00') : erro('sugestão FII: ' + t.slice(0, 400));
       await p.waitForTimeout(1200); const te = await p.textContent('#evo');
-      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+5,00% · +2,86%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+5,00%) e IFIX (+2,86%)') : erro('evolução: ' + te.replace(/\s+/g, ' ').slice(0, 900));
+      te.includes('Rentabilidade no período') && te.includes('CDI') && te.includes('out/26') && te.includes('+2,94% · +1,84%') ? ok('evolução patrimonial com CDI, IPCA, Ibovespa (+2,94% = 102.000 → 105.000, desde o fim de setembro) e IFIX (+1,84%)') : erro('evolução: ' + te.replace(/\s+/g, ' ').slice(0, 900));
       if (OUT) await p.screenshot({ path: `${OUT}/pro-patrimonio-1440.png`, fullPage: true });
       await p.click('#evo-per [data-per="ano"]'); await p.waitForTimeout(400);
       { const tx = await p.textContent('#evo'); const on = await p.textContent('#evo-per .on'); on.includes('2026') && tx.includes('MESES · DESDE') ? ok('filtro de período troca a janela (' + on.trim() + ')') : erro('filtro de período: ' + on); }
@@ -123,19 +129,22 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       // Visão geral com dados reais e botões ativos
       await p.goto(BASE + '/pro/#/visao'); await p.waitForTimeout(1500);
       { const tx = await p.textContent('#main'); tx.includes('Posições') && tx.includes('PETR4') && tx.includes('Seu dia de trader') && tx.includes('Próximo evento') && !tx.includes('Fase 2') ? ok('Visão geral "Mesa": posições, dia de trader e agenda reais') : erro('visão: ' + tx.slice(0, 300)); }
-      await p.click('[data-vper="1A"]'); await p.waitForTimeout(1200); await p.click('[data-vmoe="USD"]'); await p.waitForTimeout(1200);
-      { const tx = await p.textContent('#main'); tx.includes('No período') && tx.includes('US$') && tx.includes('Desempenho em 12 meses') && tx.includes('CDI') && (await p.$('#vs-graf svg')) ? ok('botões de período (1A) e moeda (USD) funcionam; gráfico e desempenho de 12 meses') : erro('botões visão: ' + tx.slice(0, 400)); }
+      await p.click('[data-vper="1A"]'); await p.waitForTimeout(1200);
+      { const tx = await p.textContent('#main'); tx.includes('No período') && tx.includes('R$') && tx.includes('Desempenho em 12 meses') && tx.includes('CDI') && (await p.$('#vs-graf svg')) ? ok('botão de período (1A) funciona; gráfico e desempenho de 12 meses no bloco Brasil') : erro('botões visão: ' + tx.slice(0, 400)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-1440.png`, fullPage: true });
       await p.click('[data-vper="5D"]'); await p.waitForTimeout(1500);
       { const tx = await p.textContent('#vs-graf'); (await p.$('#vs-graf svg')) && /\d{2}\/\d{2}/.test(tx) ? ok('período 5D monta o gráfico diário da carteira') : erro('5D: ' + tx.slice(0, 200)); }
       await p.click('[data-vper="1D"]'); await p.waitForTimeout(1200); (await p.$('#vs-graf svg')) ? ok('período 1D funciona') : erro('1D sem gráfico');
       await p.click('[data-vper="Máx."]'); await p.waitForTimeout(800);
       await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(1200); await p.goto(BASE + '/pro/#/visao'); await p.waitForTimeout(1500);
-      { await p.click('#fav-mod'); await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(1200); await p.click('#fav-mod'); await p.waitForTimeout(300);
-        const fav = await p.textContent('#side'); fav.includes('Favoritos') && fav.includes('Diário') ? ok('favoritos no menu (Visão geral e Diário)') : erro('favoritos: ' + fav.slice(0, 120));
-        await p.keyboard.press('Alt+1'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)).includes('visao') ? ok('Alt+1 abre o 1º favorito') : erro('Alt+1');
-        const t0 = Date.now(); await p.keyboard.press('Alt+2'); await p.waitForTimeout(200); await p.keyboard.press('Alt+1'); await p.waitForSelector('#vs-graf', { timeout: 3000 }); const dt = Date.now() - t0; dt < 1200 ? ok('volta para a Visão geral rápido (' + dt + ' ms)') : erro('troca lenta: ' + dt + ' ms'); }
-      await p.click('[data-vmoe="BRL"]'); await p.waitForTimeout(500);
+      // bloco EUA: o mesmo painel em dólar, sem os ativos do Brasil (os dois blocos nunca são somados)
+      await p.click('[data-bloco="US"]'); await p.waitForTimeout(1500);
+      { const tx = await p.textContent('#main'); tx.includes('US$') && tx.includes('AAPL') && !tx.includes('PETR4') ? ok('bloco EUA na Visão geral: valores em US$, só a AAPL') : erro('bloco EUA: ' + tx.replace(/\s+/g, ' ').slice(0, 400)); }
+      await p.click('[data-bloco="BR"]'); await p.waitForTimeout(1200);
+      { const tx = await p.textContent('#main'); tx.includes('PETR4') && !tx.includes('AAPL') ? ok('de volta ao bloco Brasil: PETR4, sem a AAPL') : erro('bloco Brasil: ' + tx.replace(/\s+/g, ' ').slice(0, 400)); }
+      // troca de tela rápida (no visual Terminal, padrão desde 20/12/2026, não há estrela de favoritos nem lista de favoritos no menu)
+      { await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(1200);
+        const t0 = Date.now(); await p.goto(BASE + '/pro/#/visao'); await p.waitForSelector('#vs-graf', { timeout: 3000 }); const dt = Date.now() - t0; dt < 1200 ? ok('volta para a Visão geral rápido (' + dt + ' ms)') : erro('troca lenta: ' + dt + ' ms'); }
       // Trader PRO
       await p.goto(BASE + '/pro/#/diario'); await p.waitForTimeout(900);
       { const tx = await p.textContent('#main'); tx.includes('Resultado líquido') && tx.includes('Âncora') && tx.includes('Nova operação') ? ok('Diário: indicadores, operações e formulário') : erro('diário: ' + tx.slice(0, 300)); }
@@ -157,7 +166,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       if (OUT) await p.screenshot({ path: `${OUT}/pro-mc-1440.png`, fullPage: true });
       // Sistema: alertas e backups
       await p.goto(BASE + '/pro/#/alertas'); await p.waitForTimeout(1000);
-      { const tx = await p.textContent('#main'); tx.includes('rendimento(s) de FII para lançar') ? ok('Alertas: rendimento de FII a lançar') : erro('alertas: ' + tx.slice(0, 300)); }
+      { const tx = await p.textContent('#main'); tx.includes('provento(s) para lançar') ? ok('Alertas: proventos a lançar') : erro('alertas: ' + tx.slice(0, 300)); }
       await p.fill('#al-cod', 'aapl'); await p.selectOption('#al-cond', 'acima'); await p.fill('#al-preco', '150'); await p.click('#al-form button[type=submit]'); await p.waitForTimeout(1000);
       { const tx = await p.textContent('#main'); tx.includes('AAPL acima de 150,00') && tx.includes('Histórico') ? ok('alerta de preço dispara (AAPL 200 ≥ 150) e entra no histórico') : erro('alerta de preço: ' + tx.slice(0, 400)); }
       { const n = await p.textContent('#bell-n'); Number(n) > 0 && await p.isVisible('#bell-n') ? ok('sino mostra ' + n + ' alerta(s)') : erro('sino sem contador'); }
