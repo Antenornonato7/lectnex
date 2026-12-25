@@ -16,7 +16,7 @@
         chev: ic('<path d="m9 6 6 6-6 6"/>'),
         clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
     };
-    const BRT = { timeZone: 'America/Sao_Paulo' };
+    const BRT = { timeZone: 'America/Sao_Paulo' }, PG = window.LXPregao;
     const hojeBRT = () => new Date().toLocaleDateString('sv-SE', BRT);
     const agoraMinBRT = () => { const h = new Date(new Date().toLocaleString('en-US', BRT)); return h.getHours() * 60 + h.getMinutes(); };
     const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -108,18 +108,18 @@
 
     /* ---------- pregão e agenda ---------- */
     function pregao() {
-        const h = new Date(new Date().toLocaleString('en-US', BRT)), min = h.getHours() * 60 + h.getMinutes(), util = h.getDay() > 0 && h.getDay() < 6;
-        if (util && min >= 600 && min < 1080) return { aberto: true, txt: `aberto · fecha em ${dur(1080 - min)}` };
-        if (util && min < 600) return { aberto: false, txt: `fechado · abre em ${dur(600 - min)}` };
-        const d = new Date(h); do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
-        return { aberto: false, txt: `fechado · abre ${['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][d.getDay()]} 10h` };
+        const E = PG.estado(), nota = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.txt}.` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: hoje a B3 abre às ${E.abre}.` : '';
+        const txt = E.aberto ? `aberto · fecha em ${dur(E.faltaFechar)}` : E.fase === 'antes' ? `fechado · abre em ${dur(E.faltaAbrir)}` : E.motivo ? 'sem pregão hoje' : `fechado · abre ${E.volta.txt}`;
+        return { aberto: E.aberto, txt, nota };
     }
     function compromissos(ctx, fit) {
-        const hj = hojeBRT(), agora = agoraMinBRT(), util = (() => { const w = new Date(hj + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; })();
+        const hj = hojeBRT(), agora = agoraMinBRT(), E = PG.estado(), S = E.sessao;
         const L = [];
         const ev = ((ctx.PUB.cal && ctx.PUB.cal.eventos) || []).filter(e => e.data === hj);
         ev.forEach(e => { const m = /^(\d{1,2})h(\d{2})?/.exec(e.hora || ''); const t = m ? +m[1] * 60 + +(m[2] || 0) : null; L.push({ t, n: `${e.pais ? e.pais + ' · ' : ''}${e.evento}`, d: e.consenso ? `consenso ${e.consenso}` : (e.nota || '').slice(0, 70), tag: e.importancia >= 3 ? 'ALTO' : e.importancia === 2 ? 'MÉD' : null, cor: e.importancia >= 3 ? 'neg' : 'warn' }); });
-        if (util) { L.push({ t: 600, n: 'Abertura do pregão', d: 'B3 · mini índice e mini dólar', tag: null }); L.push({ t: 1080, n: 'Fechamento do pregão', d: 'B3', tag: null }); }
+        if (S) { L.push({ t: S.abre, n: 'Abertura do pregão', d: S.especial ? `B3 · ${S.especial}, abre mais tarde` : 'B3 · mini índice e mini dólar', tag: null }); L.push({ t: S.fecha, n: 'Fechamento do pregão', d: 'B3', tag: null }); }
+        // feriado: a agenda do site costuma trazer "B3 fechada"; se não trouxer, o calendário do PRO avisa
+        else if (E.motivo && !ev.some(e => /B3 fechada|sem pregão/i.test(e.evento || ''))) L.push({ t: null, n: `${E.motivo} · B3 fechada`, d: `Sem pregão hoje. Volta ${E.volta.txt}.`, tag: null });
         if (fit && fit.dia && !fit.hoje) L.push({ t: null, n: `Treino ${fit.dia.l} · ${fit.dia.name}`, d: `Lectnex Fit · cerca de ${fit.minutos} min`, tag: 'FIT', cor: 'acc', fit: true });
         L.sort((a, b) => (a.t == null ? 9999 : a.t) - (b.t == null ? 9999 : b.t));
         let prox = L.find(x => x.t != null && x.t > agora);
@@ -193,7 +193,7 @@
             const dlU = dl.length ? dl[dl.length - 1][1] : null, dlV = dlU != null && d.dolar.anterior ? (dlU / d.dolar.anterior - 1) * 100 : null;
             const ehHoje = d && d.data === hojeBRT();
             const sin = ctx.PUB.sin || {}, lei = x => x && x.leitura ? `<b class="ct-lei ${x.leitura === 'alta' || x.leitura === 'compra' ? 'pos' : x.leitura === 'baixa' || x.leitura === 'venda' ? 'neg' : ''}">${esc(x.leitura)}</b>` : '<b>—</b>';
-            const blocoPregao = `<section class="panel ct-pregao"><div class="ct-ph"><h2>Pregão</h2><span class="ct-st ${pg.aberto ? 'on' : ''}"><i></i>${esc(pg.txt)}</span></div>
+            const blocoPregao = `<section class="panel ct-pregao"><div class="ct-ph"><h2>Pregão</h2><span class="ct-st ${pg.aberto ? 'on' : ''}"><i></i>${esc(pg.txt)}</span></div>${pg.nota ? `<p class="small ct-fer">${esc(pg.nota)}</p>` : ''}
                 <div class="ct-q2"><div><span class="ct-lbl">Ibovespa${ehHoje ? '' : ` · ${d && d.data ? d.data.split('-').reverse().slice(0, 2).join('/') : ''}`}</span><b class="ct-big num">${ibU == null ? '—' : num(ibU, 0)}</b><span class="num ${cls(ibV)}">${pct(ibV)}</span></div>
                 <div><span class="ct-lbl">Dólar</span><b class="ct-mid num">${dlU == null ? '—' : num(dlU, 4)}</b><span class="num ${cls(dlV)}">${pct(dlV)}</span></div></div>
                 <div class="ct-graf">${linha(ib.map(p => p[1]), 600, 150, ibV != null && ibV < 0 ? cor.neg : cor.pos, d && d.ibov && d.ibov.anterior)}</div>

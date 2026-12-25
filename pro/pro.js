@@ -11,7 +11,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const num = (v, d = 2) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
     const pct = v => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), 2) + '%';
     const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : 'muted';
-    const BRT = { timeZone: 'America/Sao_Paulo' };
+    const BRT = { timeZone: 'America/Sao_Paulo' }, PG = window.LXPregao;   // PG: calendário do pregão da B3 (pregao.js)
     const dataHora = s => { if (!s) return '—'; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
     const INATIVIDADE_MIN = 30;
     const VAZIO = '<span class="vazio">— — —</span>';
@@ -402,21 +402,24 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     const ativoPor = id => DB.ativos.find(x => x.id === id);
     // dólar à vista sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório entre as 17h e a abertura do
-    // pregão seguinte (9h). Mesma regra do site (LX.dolarProvisorio em assets/lectnex-core.js); aqui sem a tabela de feriados.
+    // pregão seguinte (9h). Mesma regra do site (LX.dolarProvisorio em assets/lectnex-core.js).
     const dolarProv = d => {
         const x = d && d.dolar; if (!x || !x.pontos || !x.pontos.length || (x.oficial && x.oficial.valor) || !/^\d{4}-\d{2}-\d{2}$/.test(String(d.data || ''))) return false;
-        const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
-        if (!util(d.data)) return false;
-        const a = new Date().toLocaleString('sv-SE', BRT), hoje = a.slice(0, 10), hm = a.slice(11, 16);
-        if (d.data > hoje || (d.data === hoje && hm < '17:00')) return false;
-        let p = new Date(d.data + 'T12:00:00Z'); do { p = new Date(p.getTime() + 864e5); } while (!util(p.toISOString().slice(0, 10)));
-        const pISO = p.toISOString().slice(0, 10);
-        return !(hoje > pISO || (hoje === pISO && hm >= '09:00'));
+        if (!PG.temPregao(d.data)) return false;
+        const { iso: hoje, min } = PG.agora();
+        if (d.data > hoje || (d.data === hoje && min < 1020)) return false;
+        const p = PG.proximo(d.data);
+        return !(hoje > p || (hoje === p && min >= 540));
     };
     const usdbrl = () => { if (DB.fx && DB.fx.preco) return DB.fx.preco; const d = PUB.dia; return d && d.dolar && d.dolar.pontos ? d.dolar.pontos[d.dolar.pontos.length - 1][1] : null; };
     const fxFonte = () => DB.fx && DB.fx.preco ? `Yahoo ${DB.fx.quando ? new Date(DB.fx.quando).toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}` : 'fechamento do site';
-    // pregão da B3 (com folga para o leilão e o atraso da fonte): 09h55–18h40 de Brasília, seg–sex
-    const pregaoAberto = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() > 0 && d.getDay() < 6 && m >= 595 && m <= 1120; };
+    // pregão da B3 (com folga para o leilão e o atraso da fonte): 09h55–18h40 de Brasília nos dias de pregão (12h55 na Quarta-feira de Cinzas).
+    // Feriado só no Brasil: a bolsa dos EUA abre, então quem tem ativo dos EUA continua com a cotação automática de seg. a sex.
+    const pregaoAberto = () => {
+        const { iso, min } = PG.agora(), s = PG.sessao(iso), w = new Date(iso + 'T12:00:00Z').getUTCDay();
+        const eua = w > 0 && w < 6 && DB.ativos.some(a => COTAVEL_US.includes(a.classe) && (DB.pos.get(a.id) || {}).qtd > 0);
+        return min <= 1120 && min >= (eua ? 595 : s ? s.abre - 5 : Infinity);
+    };
     async function cotar() {
         // ações, FIIs, ETFs e BDRs da B3: servidor do Lectnex (Yahoo, cache de 1 min); reserva: arquivo do site. Nada vai direto do navegador para a brapi.
         // Só o código do ativo sai do navegador; quantidade e valores nunca.
@@ -857,7 +860,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${big.map((c, k) => `<div style="grid-row:1 / -1;background:${AZ[k]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}${rest.map((c, k) => `<div style="background:${AZ[k + 2] || AZ[5]}"><b>${esc(CLASSES[c[0]] || c[0])}</b><span>${num(c[1] / total * 100, 1)}%</span></div>`).join('')}</div>` : '<div class="empty">Calculada das suas posições.</div>';
             return `<div class="page-h"><h1>Terminal<span class="dot">·</span><em>Visão geral</em></h1><span class="small muted mono" style="margin-left:auto">${esc(dataTxt)}</span></div>
             <div id="vs-resumo"></div>${dadoParadoHTML()}${irpfCardHTML()}${paradasHTML()}
-            <div class="mesa${(() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() > 0 && d.getDay() < 6 && m >= 530 && m <= 1095 ? ' em-pregao' : ''; })()}">
+            <div class="mesa${(() => { const { iso, min } = PG.agora(), s = PG.sessao(iso); return s && min >= s.abreFut - 10 && min <= 1095 ? ' em-pregao' : ''; })()}">
                 <section class="panel m8 vs-pat">
                     ${rp ? `<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px">
                         <div><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Patrimônio · ${BLOCO_NOME[BV]}</div><div class="m-big num pv"><small>${moe === 'USD' ? 'US$' : 'R$'}</small>${num(cv(rp.mercado), 2)}</div></div>
@@ -1337,11 +1340,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function paradasHTML() {
         const agora = Date.now(), L = [];
         const ms = q => q == null ? null : typeof q === 'number' ? (q < 1e12 ? q * 1000 : q) : Date.parse(q);
-        // limite: 1 dia útil (segunda olha a sexta) + folga de meio dia
-        const dow = new Date().getDay(), lim = (dow === 1 ? 3.5 : dow === 0 ? 2.5 : dow === 6 ? 1.5 : 1.5) * 864e5;
+        // limite: 1 dia de pregão + folga de meio dia. Na B3 os dias sem pregão no caminho (fim de semana e feriado) não contam;
+        // nos EUA, que têm outro calendário, só o fim de semana
+        const dow = new Date().getDay(), limUS = (dow === 1 ? 3.5 : dow === 0 ? 2.5 : 1.5) * 864e5, hojeB = PG.agora().iso;
+        const limBR = t => Math.max(limUS, (1.5 + PG.diasSemPregao(PG.agora(t).iso, hojeB)) * 864e5);
         DB.ativos.filter(a => (COTAVEL.includes(a.classe) || COTAVEL_US.includes(a.classe)) && (DB.pos.get(a.id) || {}).qtd > 0).forEach(a => {
             const c = DB.cot[a.id], t = c ? ms(c.quando) : null, cod = String(a.codigo || '');
-            if (c && c.preco && (!t || isNaN(t) || agora - t < lim)) return;   // sem data conhecida: não acusa
+            if (c && c.preco && (!t || isNaN(t) || agora - t < (COTAVEL_US.includes(a.classe) ? limUS : limBR(t)))) return;   // sem data conhecida: não acusa
             const motivo = pareceUS(a) ? 'parece ser dos EUA, mas está com classe da B3 (toque em "É dos EUA? Corrigir" em Investimentos)'
                 : /\s/.test(cod.trim()) && COTAVEL_US.includes(a.classe) && symUS(a) === cod.toUpperCase().trim() ? 'o código tem espaços: use o ticker (ex.: VOO, BRK.B)'
                 : COTAVEL.includes(a.classe) && !/^[A-Z]{4}\d{1,2}B?$/.test(cod.toUpperCase().trim()) ? 'o código não segue o padrão da B3 (4 letras + número)'
@@ -2479,27 +2484,16 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const TEMAS = ['terminal', 'claro', 'ouro'], LEGADO = { novo: 'ouro', classico: 'ouro' };
     function temaAtual() { const q = new URLSearchParams(location.search).get('tema'), t = LEGADO[q] || q, pr = LEGADO[PREFS.tema] || PREFS.tema; return TEMAS.includes(t) ? t : TEMAS.includes(pr) ? pr : 'terminal'; }
     const terminal = () => temaAtual() === 'terminal';
-    const LETRA = 'FGHJKMNQUVXZ';
-    function contratosVigentes() {
-        const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
-        const qua15 = (y, m) => { const d = new Date(y, m, 15); let o = 3 - d.getDay(); if (o > 3) o -= 7; if (o < -3) o += 7; d.setDate(15 + o); return d; };
-        const util1 = (y, m) => { const d = new Date(y, m, 1); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d; };
-        let win = null, wdo = null;
-        for (let k = 0; k < 14 && !win; k++) { const mm = (h.getMonth() + k) % 12, yy = h.getFullYear() + Math.floor((h.getMonth() + k) / 12); if (mm % 2 === 1) { const v = qua15(yy, mm); if (v >= hoje) win = { c: LETRA[mm] + String(yy).slice(2), v }; } }
-        for (let k = 0; k < 3 && !wdo; k++) { const mm = (h.getMonth() + k) % 12, yy = h.getFullYear() + Math.floor((h.getMonth() + k) / 12), v = util1(yy, mm); if (v >= hoje) wdo = { c: LETRA[mm] + String(yy).slice(2), v }; }
-        return { win, wdo, h };
-    }
     function relogio() {
-        const { win, wdo, h } = contratosVigentes(), dd = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-        const c = $('contratos'); if (c && win && wdo) { c.innerHTML = `WIN<span>${win.c}</span>&nbsp;·&nbsp;WDO<span>${wdo.c}</span>`; c.title = `Contratos vigentes · WIN vence ${dd(win.v)} · WDO vence ${dd(wdo.v)} (sem considerar feriados)`; }
+        const { win, wdo } = PG.contratos(), dd = v => `${v.slice(8, 10)}/${v.slice(5, 7)}`;
+        const c = $('contratos'); if (c && win && wdo) { c.innerHTML = `WIN<span>${win.c}</span>&nbsp;·&nbsp;WDO<span>${wdo.c}</span>`; c.title = `Contratos vigentes · WIN vence ${dd(win.v)} · WDO vence ${dd(wdo.v)}, último pregão ${dd(wdo.ultimo)}`; }
         const rl = $('relogios'); if (rl) { const hm = tz => new Date().toLocaleTimeString('pt-BR', { timeZone: tz, hour: '2-digit', minute: '2-digit' }); rl.innerHTML = `Brasília<b>${hm('America/Sao_Paulo')}</b> Chicago<b>${hm('America/Chicago')}</b>`; }
         const p = $('pregao'); if (!p) return;
-        const min = h.getHours() * 60 + h.getMinutes(), util = h.getDay() > 0 && h.getDay() < 6, aberto = util && min >= 600 && min < 1080;
-        const fmtD = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
-        let txt; if (aberto) txt = `Pregão aberto · fecha em ${fmtD(1080 - min)}`;
-        else if (util && min < 600) txt = 'Pregão fechado · abre hoje 10h';
-        else { const d = new Date(h); do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6); txt = `Pregão fechado · abre ${['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][d.getDay()]} 10h`; }
-        p.classList.toggle('aberto', aberto); p.querySelector('span').textContent = txt;
+        const E = PG.estado(), fmtD = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
+        const txt = E.aberto ? `Pregão aberto · fecha em ${fmtD(E.faltaFechar)}` : E.fase === 'antes' ? `Pregão fechado · abre hoje ${E.abre}`
+            : E.motivo ? `Sem pregão hoje · volta ${E.volta.txt}` : `Pregão fechado · abre ${E.volta.txt}`;
+        p.classList.toggle('aberto', E.aberto); p.querySelector('span').textContent = txt;
+        p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.txt} (Brasília)` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: a B3 abre às ${E.abre} (Brasília)` : `${txt} (Brasília)`;
     }
     function faixa() {
         const f = $('faixa'); if (!f) return;
