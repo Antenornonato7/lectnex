@@ -1,0 +1,173 @@
+ok   computador 1-natal: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   computador 1-natal: Central "sem pregão hoje"
+ok   computador 1-natal: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   computador 1-natal: agenda sem abertura de pregão
+ok   computador 1-natal: cabe na largura
+ok   computador: agenda avisa B3 fechada
+info computador 1-natal WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   computador 1b-natal-tarde: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   computador 1b-natal-tarde: Central "sem pregão hoje"
+ok   computador 1b-natal-tarde: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   computador 1b-natal-tarde: agenda sem abertura de pregão
+ok   computador 1b-natal-tarde: cabe na largura
+info computador 1b-natal-tarde WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   computador 2-antevespera-noite: topo "Pregão fechado · abre seg 28/12 10h"
+ok   computador 2-antevespera-noite: Central "fechado · abre seg 28/12 10h"
+ok   computador 2-antevespera-noite: aviso ""
+ok   computador 2-antevespera-noite: agenda abre 10:00
+ok   computador 2-antevespera-noite: cabe na largura
+info computador 2-antevespera-noite WING27 · WDOF27 | Pregão fechado · abre seg 28/12 10h (Brasília)
+ok   computador 3-volta-do-feriado: topo "Pregão fechado · abre hoje 10h"
+ok   computador 3-volta-do-feriado: Central "fechado · abre em 1h00"
+ok   computador 3-volta-do-feriado: aviso ""
+ok   computador 3-volta-do-feriado: agenda abre 10:00
+ok   computador 3-volta-do-feriado: cabe na largura
+info computador 3-volta-do-feriado WING27 · WDOF27 | Pregão fechado · abre hoje 10h (Brasília)
+ok   computador 4-carnaval: topo "Sem pregão hoje · volta qua 10/02 13h"
+ok   computador 4-carnaval: Central "sem pregão hoje"
+ok   computador 4-carnaval: aviso "Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h."
+ok   computador 4-carnaval: agenda sem abertura de pregão
+ok   computador 4-carnaval: cabe na largura
+ok   computador: Carnaval na agenda sem depender do site
+info computador 4-carnaval WING27 · WDOH27 | Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h (Brasília)
+ok   computador 5-quarta-de-cinzas: topo "Pregão fechado · abre hoje 13h"
+ok   computador 5-quarta-de-cinzas: Central "fechado · abre em 2h30"
+ok   computador 5-quarta-de-cinzas: aviso "Quarta-feira de Cinzas: hoje a B3 abre às 13h."
+ok   computador 5-quarta-de-cinzas: agenda abre 13:00
+ok   computador 5-quarta-de-cinzas: cabe na largura
+info computador 5-quarta-de-cinzas WING27 · WDOH27 | Quarta-feira de Cinzas: a B3 abre às 13h (Brasília)
+ok   computador 7-ano-novo: topo "Sem pregão hoje · volta seg 04/01 10h"
+ok   computador 7-ano-novo: Central "sem pregão hoje"
+ok   computador 7-ano-novo: aviso "Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h."
+ok   computador 7-ano-novo: agenda sem abertura de pregão
+ok   computador 7-ano-novo: cabe na largura
+ok   computador: Ano Novo aparece uma vez só na agenda
+info computador 7-ano-novo WING27 · WDOG27 | Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h (Brasília)
+ok   computador 6-dia-comum: topo "Pregão aberto · fecha em 7h00"
+ok   computador 6-dia-comum: Central "aberto · fecha em 7h00"
+ok   computador 6-dia-comum: aviso ""
+ok   computador 6-dia-comum: agenda abre 10:00
+ok   computador 6-dia-comum: cabe na largura
+info computador 6-dia-comum WING27 · WDOG27 | Pregão aberto · fecha em 7h00 (Brasília)
+info ANTES computador {"topo":"Pregão fechado · abre hoje 10h","dica":"Horário de negociação da B3 (aproximado, sem feriados)","selo":"fechado · abre em 1h00","nota":"","L":["10:00Abertura do pregãoem 1h00 · B3 · mini índice e mini dólar","18:00Fechamento do pregãoB3","—BR · Natal — B3 fechadaSem pregão no Brasil e nos EUA; mercado volta em 28/12.MÉD","—Treino A · SuperiorLectnex Fit · cerca de 47 minFIT"],"larg":0,"contratos":"WING27 · WDOF27"}
+info ANTES 14h computador Pregão aberto · fecha em 4h00 | aberto · fecha em 4h00
+info ANTES computador ativos da B3 com aviso de cotação parada no Natal: true BRK.B (Ações EUA): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou ter saído da bolsa | HGLG11 (FIIs): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou
+info ANTES computador lectnex: Visão operacional Painel LECTNEX Diário Performance Gestão de risco Indicador LECTNEX Meus Indicadores Monte Carlo Nenhum candle de hoje recebido ainda. Último estado: 23/12/2026 13:36. Se o pregão já passou das 9h15, confira o alerta no TradingView. LECTNEX P
+ok   computador: no Natal, sem aviso falso de cotação parada
+ok   computador: painel do LECTNEX sem alarme no Natal
+ok   android 1-natal: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   android 1-natal: Central "sem pregão hoje"
+ok   android 1-natal: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   android 1-natal: agenda sem abertura de pregão
+ok   android 1-natal: cabe na largura
+ok   android: agenda avisa B3 fechada
+info android 1-natal WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   android 1b-natal-tarde: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   android 1b-natal-tarde: Central "sem pregão hoje"
+ok   android 1b-natal-tarde: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   android 1b-natal-tarde: agenda sem abertura de pregão
+ok   android 1b-natal-tarde: cabe na largura
+info android 1b-natal-tarde WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   android 2-antevespera-noite: topo "Pregão fechado · abre seg 28/12 10h"
+ok   android 2-antevespera-noite: Central "fechado · abre seg 28/12 10h"
+ok   android 2-antevespera-noite: aviso ""
+ok   android 2-antevespera-noite: agenda abre 10:00
+ok   android 2-antevespera-noite: cabe na largura
+info android 2-antevespera-noite WING27 · WDOF27 | Pregão fechado · abre seg 28/12 10h (Brasília)
+ok   android 3-volta-do-feriado: topo "Pregão fechado · abre hoje 10h"
+ok   android 3-volta-do-feriado: Central "fechado · abre em 1h00"
+ok   android 3-volta-do-feriado: aviso ""
+ok   android 3-volta-do-feriado: agenda abre 10:00
+ok   android 3-volta-do-feriado: cabe na largura
+info android 3-volta-do-feriado WING27 · WDOF27 | Pregão fechado · abre hoje 10h (Brasília)
+ok   android 4-carnaval: topo "Sem pregão hoje · volta qua 10/02 13h"
+ok   android 4-carnaval: Central "sem pregão hoje"
+ok   android 4-carnaval: aviso "Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h."
+ok   android 4-carnaval: agenda sem abertura de pregão
+ok   android 4-carnaval: cabe na largura
+ok   android: Carnaval na agenda sem depender do site
+info android 4-carnaval WING27 · WDOH27 | Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h (Brasília)
+ok   android 5-quarta-de-cinzas: topo "Pregão fechado · abre hoje 13h"
+ok   android 5-quarta-de-cinzas: Central "fechado · abre em 2h30"
+ok   android 5-quarta-de-cinzas: aviso "Quarta-feira de Cinzas: hoje a B3 abre às 13h."
+ok   android 5-quarta-de-cinzas: agenda abre 13:00
+ok   android 5-quarta-de-cinzas: cabe na largura
+info android 5-quarta-de-cinzas WING27 · WDOH27 | Quarta-feira de Cinzas: a B3 abre às 13h (Brasília)
+ok   android 7-ano-novo: topo "Sem pregão hoje · volta seg 04/01 10h"
+ok   android 7-ano-novo: Central "sem pregão hoje"
+ok   android 7-ano-novo: aviso "Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h."
+ok   android 7-ano-novo: agenda sem abertura de pregão
+ok   android 7-ano-novo: cabe na largura
+ok   android: Ano Novo aparece uma vez só na agenda
+info android 7-ano-novo WING27 · WDOG27 | Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h (Brasília)
+ok   android 6-dia-comum: topo "Pregão aberto · fecha em 7h00"
+ok   android 6-dia-comum: Central "aberto · fecha em 7h00"
+ok   android 6-dia-comum: aviso ""
+ok   android 6-dia-comum: agenda abre 10:00
+ok   android 6-dia-comum: cabe na largura
+info android 6-dia-comum WING27 · WDOG27 | Pregão aberto · fecha em 7h00 (Brasília)
+info ANTES android {"topo":"Pregão fechado · abre hoje 10h","dica":"Horário de negociação da B3 (aproximado, sem feriados)","selo":"fechado · abre em 1h00","nota":"","L":["10:00Abertura do pregãoem 1h00 · B3 · mini índice e mini dólar","18:00Fechamento do pregãoB3","—BR · Natal — B3 fechadaSem pregão no Brasil e nos EUA; mercado volta em 28/12.MÉD","—Treino A · SuperiorLectnex Fit · cerca de 47 minFIT"],"larg":0,"contratos":"WING27 · WDOF27"}
+info ANTES 14h android Pregão aberto · fecha em 4h00 | aberto · fecha em 4h00
+info ANTES android ativos da B3 com aviso de cotação parada no Natal: true BRK.B (Ações EUA): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou ter saído da bolsa | HGLG11 (FIIs): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou
+info ANTES android lectnex: Trading / Painel LECTNEX Painel LECTNEX Execução · Performance · Risco · Disciplina Visão operacional Painel LECTNEX Diário Performance Gestão de risco Indicador LECTNEX Meus Indicadores Monte Carlo Nenhum candle de hoje recebido ainda. Último estado: 23/12/20
+ok   android: no Natal, sem aviso falso de cotação parada
+ok   android: painel do LECTNEX sem alarme no Natal
+ok   iphone 1-natal: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   iphone 1-natal: Central "sem pregão hoje"
+ok   iphone 1-natal: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   iphone 1-natal: agenda sem abertura de pregão
+ok   iphone 1-natal: cabe na largura
+ok   iphone: agenda avisa B3 fechada
+info iphone 1-natal WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   iphone 1b-natal-tarde: topo "Sem pregão hoje · volta seg 28/12 10h"
+ok   iphone 1b-natal-tarde: Central "sem pregão hoje"
+ok   iphone 1b-natal-tarde: aviso "Natal: a B3 não abre hoje. Volta seg 28/12 às 10h."
+ok   iphone 1b-natal-tarde: agenda sem abertura de pregão
+ok   iphone 1b-natal-tarde: cabe na largura
+info iphone 1b-natal-tarde WING27 · WDOF27 | Natal: a B3 não abre hoje. Volta seg 28/12 às 10h (Brasília)
+ok   iphone 2-antevespera-noite: topo "Pregão fechado · abre seg 28/12 10h"
+ok   iphone 2-antevespera-noite: Central "fechado · abre seg 28/12 10h"
+ok   iphone 2-antevespera-noite: aviso ""
+ok   iphone 2-antevespera-noite: agenda abre 10:00
+ok   iphone 2-antevespera-noite: cabe na largura
+info iphone 2-antevespera-noite WING27 · WDOF27 | Pregão fechado · abre seg 28/12 10h (Brasília)
+ok   iphone 3-volta-do-feriado: topo "Pregão fechado · abre hoje 10h"
+ok   iphone 3-volta-do-feriado: Central "fechado · abre em 1h00"
+ok   iphone 3-volta-do-feriado: aviso ""
+ok   iphone 3-volta-do-feriado: agenda abre 10:00
+ok   iphone 3-volta-do-feriado: cabe na largura
+info iphone 3-volta-do-feriado WING27 · WDOF27 | Pregão fechado · abre hoje 10h (Brasília)
+ok   iphone 4-carnaval: topo "Sem pregão hoje · volta qua 10/02 13h"
+ok   iphone 4-carnaval: Central "sem pregão hoje"
+ok   iphone 4-carnaval: aviso "Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h."
+ok   iphone 4-carnaval: agenda sem abertura de pregão
+ok   iphone 4-carnaval: cabe na largura
+ok   iphone: Carnaval na agenda sem depender do site
+info iphone 4-carnaval WING27 · WDOH27 | Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h (Brasília)
+ok   iphone 5-quarta-de-cinzas: topo "Pregão fechado · abre hoje 13h"
+ok   iphone 5-quarta-de-cinzas: Central "fechado · abre em 2h30"
+ok   iphone 5-quarta-de-cinzas: aviso "Quarta-feira de Cinzas: hoje a B3 abre às 13h."
+ok   iphone 5-quarta-de-cinzas: agenda abre 13:00
+ok   iphone 5-quarta-de-cinzas: cabe na largura
+info iphone 5-quarta-de-cinzas WING27 · WDOH27 | Quarta-feira de Cinzas: a B3 abre às 13h (Brasília)
+ok   iphone 7-ano-novo: topo "Sem pregão hoje · volta seg 04/01 10h"
+ok   iphone 7-ano-novo: Central "sem pregão hoje"
+ok   iphone 7-ano-novo: aviso "Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h."
+ok   iphone 7-ano-novo: agenda sem abertura de pregão
+ok   iphone 7-ano-novo: cabe na largura
+ok   iphone: Ano Novo aparece uma vez só na agenda
+info iphone 7-ano-novo WING27 · WDOG27 | Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h (Brasília)
+ok   iphone 6-dia-comum: topo "Pregão aberto · fecha em 7h00"
+ok   iphone 6-dia-comum: Central "aberto · fecha em 7h00"
+ok   iphone 6-dia-comum: aviso ""
+ok   iphone 6-dia-comum: agenda abre 10:00
+ok   iphone 6-dia-comum: cabe na largura
+info iphone 6-dia-comum WING27 · WDOG27 | Pregão aberto · fecha em 7h00 (Brasília)
+info ANTES iphone {"topo":"Pregão fechado · abre hoje 10h","dica":"Horário de negociação da B3 (aproximado, sem feriados)","selo":"fechado · abre em 1h00","nota":"","L":["10:00Abertura do pregãoem 1h00 · B3 · mini índice e mini dólar","18:00Fechamento do pregãoB3","—BR · Natal — B3 fechadaSem pregão no Brasil e nos EUA; mercado volta em 28/12.MÉD","—Treino A · SuperiorLectnex Fit · cerca de 47 minFIT"],"larg":0,"contratos":"WING27 · WDOF27"}
+info ANTES 14h iphone Pregão aberto · fecha em 4h00 | aberto · fecha em 4h00
+info ANTES iphone ativos da B3 com aviso de cotação parada no Natal: true BRK.B (Ações EUA): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou ter saído da bolsa | HGLG11 (FIIs): último preço de 23/12/2026: pode ter mudado de código, estar suspenso ou
+info ANTES iphone lectnex: Trading / Painel LECTNEX Painel LECTNEX Execução · Performance · Risco · Disciplina Visão operacional Painel LECTNEX Diário Performance Gestão de risco Indicador LECTNEX Meus Indicadores Monte Carlo Nenhum candle de hoje recebido ainda. Último estado: 23/12/20
+ok   iphone: no Natal, sem aviso falso de cotação parada
+ok   iphone: painel do LECTNEX sem alarme no Natal
+
+TELAS OK
