@@ -28,11 +28,11 @@ jobs:
     outputs:
       avisos: ${{ steps.vigia.outputs.avisos }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: coletor
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: .vigia-dominios
           key: vigia-dominios-${{ github.run_id }}
@@ -42,7 +42,7 @@ jobs:
         env:
           SIMULAR: ${{ inputs.simular && '1' || '' }}
         run: python3 coletor/vigia_dominios.py
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: ${{ !inputs.simular }}
         with:
           path: .vigia-dominios

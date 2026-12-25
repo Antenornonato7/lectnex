@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fundamentos das empresas
         continue-on-error: true
         run: mkdir -p data/fundamentos && python3 coletor/cvm_fundamentos.py 2>&1 | tail -60 | tee data/fundamentos/_log-empresas.txt; exit ${PIPESTATUS[0]}

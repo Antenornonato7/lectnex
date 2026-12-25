@@ -38,7 +38,7 @@ jobs:
       publicar: ${{ steps.tipo.outputs.publicar }}
       sha: ${{ steps.tipo.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
@@ -91,7 +91,7 @@ jobs:
           else
             echo "precisa=sim" >> "$GITHUB_OUTPUT"; echo "Mudou código: roda os testes antes de publicar."
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.tipo.outputs.precisa == 'sim'
         with:
           node-version: 22
@@ -145,12 +145,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           ref: ${{ needs.testar.outputs.sha }}
       # mesmo processamento do Pages "pela branch" (Jekyll), para o site sair idêntico ao de hoje
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -160,6 +160,6 @@ jobs:
         env:
           SHA: ${{ needs.testar.outputs.sha }}
         run: printf '{"sha":"%s","publicado_em":"%s"}\n' "$SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" | sudo tee _site/versao.json
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -34,7 +34,7 @@ jobs:
     outputs:
       avisos: ${{ steps.disparar.outputs.avisos }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
