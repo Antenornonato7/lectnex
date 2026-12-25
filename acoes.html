@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261225b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261225c">
 </head>
 <body data-page="acoes" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -397,7 +397,7 @@
         function renderOwners() {
             document.querySelectorAll('#own-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === ownTab)));
             resumoDonos();
-            const body = $('own-body');
+            const body = $('own-body'); if (cvm) body.dataset.pronto = '1';
             if (!cvm) {
                 body.innerHTML = `<p class="ag-txt">Carregando as carteiras declaradas à CVM…</p>`;
                 return;
@@ -602,7 +602,7 @@
         loadSnap();
         setInterval(() => { if (LX.sessionStatus('b3').state === 'open') loadSnap(); }, 5 * 60e3);
 
-        LX.getJSON('data/fundos-acoes.json').then(j => { cvm = j; if (current) renderOwners(); }).catch(() => { $('own-body').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; });
+        LX.getJSON('data/fundos-acoes.json').then(j => { cvm = j; if (current) renderOwners(); }).catch(() => { $('own-body').dataset.pronto = '1'; $('own-body').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; });
 
         /* ================= DIRETORES E CONTROLADORES (CVM) ================= */
         let insd = null, inTab = 'compras';
@@ -613,6 +613,7 @@
         function renderInsiders() {
             if (!insd || !current) return;
             const id = insd.por_ticker[current.ticker], e = id && insd.empresas[id], box = $('in-acao');
+            box.dataset.pronto = '1';  // o espaço reservado só vale enquanto carrega
             if (!e || !e.meses.length) {
                 box.innerHTML = `<p class="ag-txt">Nenhuma compra ou venda à vista declarada por diretores, conselheiros ou controladores de ${LX.esc(current.ticker)} entre ${mesTxt(insd.meses[insd.meses.length - 1])} e ${mesTxt(insd.mes)}.</p>`;
                 return;
@@ -633,7 +634,7 @@
         $('in-rank').addEventListener('click', ev => { const b = ev.target.closest('[data-in]'); if (!b) return; load(b.dataset.in, { push: true, escolha: true }); window.boAbrir('insiders'); });
         document.querySelectorAll('#in-tabs button').forEach(b => b.onclick = () => { inTab = b.dataset.t; renderRank(); });
         LX.dados('insiders').then(j => {
-            if (!j || !j.mes) { $('in-acao').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; return; }
+            if (!j || !j.mes) { $('in-acao').dataset.pronto = '1'; $('in-acao').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; return; }
             insd = j;
             $('in-mes').textContent = mesTxt(j.mes); $('in-n').textContent = `${j.empresas_mes} empresas entregaram`;
             renderRank(); renderInsiders();
