@@ -298,8 +298,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (ehRede(error)) throw error;
         PREFS = (data && data.prefs) || {};
         // leitura que falhou não é "sem preferências": gravar agora trocaria metas, favoritos e regras de risco por um registro vazio
-        PREFS_OK = !error;
-        if (error) avisoPrefs('Não consegui ler suas preferências. O que você mudar agora não será salvo; recarregue em um minuto.');
+        PREFS_OK = !error || error.code === 'PGRST116';   // PGRST116 = ainda não tem linha gravada
+        if (!PREFS_OK) avisoPrefs('Não consegui ler suas preferências. O que você mudar agora não será salvo; recarregue em um minuto.');
         if (PREFS_OK && privCasca != null) { PREFS.privacidade = privCasca; privCasca = null; salvarPrefs(); }
     }
     // O cliente do Supabase só envia quando a consulta é aguardada (.then/await): antes, o upsert ficava montado e nunca saía,

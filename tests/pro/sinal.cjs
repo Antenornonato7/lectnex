@@ -7,6 +7,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
     const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); }, vale = (c, m, x) => c ? ok(m) : erro(m + (x ? ` (${String(x).slice(0, 200)})` : ''));
     const br = await pw[motor].launch();
     let porta = motor === 'webkit' ? 8790 : 8780;
+    const PRONTO = '#app:not([hidden]) #main .pg-tit';   // só existe na tela já montada com dados (o esqueleto não tem)
     const pausa = ms => new Promise(r => setTimeout(r, ms));
     // aparelho que já entrou uma vez (service worker ativo e aparência guardada)
     async function aparelho({ prefs, sessao, papel } = {}) {
@@ -15,11 +16,11 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         await ctx.route(u => !u.href.startsWith(R.base), r => r.abort());   // nada sai para a internet no teste
         const p = await ctx.newPage(); p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(sessao || R.sessao));
-        await p.goto(R.base + '/pro/#/central'); await p.waitForSelector('#main .pg-tit', { timeout: 20000 });
+        await p.goto(R.base + '/pro/#/central'); await p.waitForSelector(PRONTO, { state: 'attached', timeout: 20000 });
         await p.waitForFunction(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && navigator.serviceWorker.controller && await caches.match('/pro/')); }, null, { timeout: 20000 });
         return { R, ctx, p, S: R.S, fim: async () => { await ctx.close(); await R.parar(); } };
     }
-    const abre = async (A, hash = '#/central') => { const p2 = await A.ctx.newPage(); p2.on('pageerror', e => erro('pageerror: ' + e.message)); const t = Date.now(); await p2.goto(A.R.base + '/pro/' + hash, { waitUntil: 'commit' }); await p2.waitForSelector('#app:not([hidden]) #main .sk, #app:not([hidden]) #main .pg-tit', { timeout: 15000 }); p2.ms = Date.now() - t; return p2; };
+    const abre = async (A, hash = '#/central') => { const p2 = await A.ctx.newPage(); p2.on('pageerror', e => erro('pageerror: ' + e.message)); const t = Date.now(); await p2.goto(A.R.base + '/pro/' + hash, { waitUntil: 'commit' }); await p2.waitForSelector('#app:not([hidden]) #main .sk, ' + PRONTO, { state: 'attached', timeout: 15000 }); p2.ms = Date.now() - t; return p2; };
     const tela = p => p.evaluate(() => { const r = document.querySelector('#rede'), c = document.querySelector('#conexao'); return { rede: r ? r.innerText.replace(/\s+/g, ' ') : '', pil: c && !c.hidden ? c.textContent : '', main: document.querySelector('#main').innerText, faixa: document.querySelector('#faixa').innerText, gate: !document.querySelector('#gate').hidden, app: !document.querySelector('#app').hidden }; });
     const casos = {
         async 'conexão pendurada'() {
@@ -37,7 +38,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
             const p = await abre(A, '#/patrimonio'); vale(p.ms < 3000, `sem internet: o terminal abre em ${p.ms} ms`);
             await pausa(2500); let t = await tela(p); vale(/Sem conexão/.test(t.rede) && t.app && !t.gate, 'diz "Sem conexão" e continua no terminal', t.rede);
             await p.click('#privacy-btn'); await pausa(900);
-            A.S.modo = 'bom'; await p.waitForSelector('#main .pg-tit', { timeout: 25000 }); await pausa(900); t = await tela(p);
+            A.S.modo = 'bom'; await p.waitForSelector(PRONTO, { state: 'attached', timeout: 25000 }); await pausa(900); t = await tela(p);
             vale(!t.rede && /PETR4|Patrim/.test(t.main), 'quando o sinal volta, os números entram sozinhos', t.rede);
             const g = A.S.pedidos.filter(x => x.u.includes('/pro_config') && x.m === 'POST').map(x => { const d = JSON.parse(x.corpo); return (Array.isArray(d) ? d[0] : d).prefs; });
             vale(g.every(x => x.metas && x.metas[0].alvo === 777), `nenhuma gravação apaga as preferências (${g.length} gravações)`, JSON.stringify(g[0])); vale(g.some(x => x.privacidade === true), 'o botão de privacidade tocado antes de carregar vale depois');
@@ -61,7 +62,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
             const A = await aparelho(); const venc = JSON.parse(JSON.stringify(A.R.sessao)); venc.expires_at = Math.floor(Date.now() / 1000) - 60; A.S.token = A.R.sessao;
             await A.p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(venc)); await A.p.goto('about:blank'); A.S.modo = 'sem';
             const p = await abre(A); await pausa(2000); let t = await tela(p); vale(t.app && !t.gate, 'sessão vencida e sem internet: não manda para o login'); vale(await p.evaluate(() => !!localStorage.getItem('lx-pro-auth')), 'a sessão continua guardada');
-            A.S.modo = 'bom'; await p.waitForSelector('#main .pg-tit', { timeout: 45000 }); ok('renova a sessão e carrega quando o sinal volta');
+            A.S.modo = 'bom'; await p.waitForSelector(PRONTO, { state: 'attached', timeout: 45000 }); ok('renova a sessão e carrega quando o sinal volta');
             A.S.modo = 'sem'; await p.evaluate(() => document.querySelector('#logout').click()); await p.waitForSelector('#g-login', { timeout: 12000 });
             vale(await p.evaluate(() => !localStorage.getItem('lx-pro-auth') && !localStorage.getItem('lx-pro-ui')), 'encerrar sessão sem internet tira a sessão do aparelho');
             const p3 = await A.ctx.newPage(); await p3.goto(A.R.base + '/pro/'); await p3.waitForSelector('#g-login', { timeout: 8000 }); ok('depois de sair, abre no login'); await A.fim();
