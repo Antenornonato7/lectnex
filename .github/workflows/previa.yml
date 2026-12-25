@@ -43,80 +43,126 @@ jobs:
           sleep 180
           echo "::error::A execução do robô não começou."; exit 1
 
-  listar:
+  # TEMPORÁRIO (branch previa/acoes-node24): exercita as ações novas sem publicar nada e sem rodar robô nenhum.
+  site:
     if: inputs.repassado
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      partes: ${{ steps.l.outputs.partes }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - id: l
+      - uses: actions/configure-pages@v6
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - run: echo '{"sha":"teste"}' | sudo tee _site/versao.json
+      - id: velho
+        uses: actions/upload-pages-artifact@v3
+        with: {name: teste-pages-antigo}
+      - id: novo
+        uses: actions/upload-pages-artifact@v5
+        with: {name: teste-pages-novo}
+      - name: Pacote antigo e novo iguais
         env:
-          PARTES: ${{ inputs.partes }}
+          GH_TOKEN: ${{ github.token }}
+          A: ${{ steps.velho.outputs.artifact_id }}
+          B: ${{ steps.novo.outputs.artifact_id }}
         run: |
-          set -f; L=${PARTES:-$(ls .github/previa 2>/dev/null | sed -n 's/\.sh$//p')}
-          [ -n "$L" ] || { echo "::error::Não há .github/previa/*.sh nesta branch."; exit 1; }
-          for p in $L; do
-            [[ "$p" =~ ^[a-z0-9-]+$ ]] && [ -f ".github/previa/$p.sh" ] || { echo "::error::Parte inválida ou sem arquivo: $p"; exit 1; }
+          cd "$RUNNER_TEMP"
+          for x in A B; do
+            mkdir -p "$x/s"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${!x}/zip" > "$x/z.zip"
+            unzip -q "$x/z.zip" -d "$x"; ls -la "$x"; tar -xf "$x/artifact.tar" -C "$x/s"
+            echo "$x arquivos: $(find "$x/s" -type f | wc -l)"
           done
-          echo "partes=$(printf '%s\n' $L | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+          diff -rq A/s B/s && echo "IGUAIS"
 
-  parte:
-    needs: listar
+  credencial:
+    if: inputs.repassado
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: write
-    strategy:
-      fail-fast: false
-      matrix:
-        parte: ${{ fromJSON(needs.listar.outputs.partes) }}
-    name: ${{ matrix.parte }}
-    env:
-      PARTE: ${{ matrix.parte }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - name: Gravar como os robôs gravam (só nesta branch de teste)
+        run: |
+          git config user.name "lectnex-bot"; git config user.email "bot@lectnex.com.br"
+          echo "$GITHUB_RUN_ID" > teste-node24.txt; git add teste-node24.txt; git commit -qm "Teste temporário de gravação"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && echo "GRAVOU"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          ref: main
-          path: .antes
+      - name: Sem credencial não grava
+        run: |
+          if GIT_TERMINAL_PROMPT=0 git push --dry-run origin "HEAD:$GITHUB_REF_NAME"; then echo "::error::gravou sem credencial"; exit 1; fi
+          echo "BLOQUEADO COMO DEVE"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: echo "commits $(git rev-list --count HEAD)"; [ "$(git rev-list --count HEAD)" -gt 1000 ]
+      - uses: actions/checkout@v7
+        with:
+          path: parcial
+          persist-credentials: false
+          sparse-checkout: |
+            coletor
+            data/calendario.json
+          sparse-checkout-cone-mode: false
+      - run: cd parcial; find . -type f -not -path './.git/*' | grep -vE '^\./(coletor/|data/calendario.json)' && exit 1; test -f coletor/relogio.py && test -f data/calendario.json && echo "PARCIAL OK"
+
+  memoria:
+    if: inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - id: m
+        uses: actions/cache/restore@v6
+        with:
+          path: .monitor
+          key: monitor-${{ github.run_id }}
+          restore-keys: monitor-
+      - id: d
+        uses: actions/cache/restore@v6
+        with:
+          path: .vigia-dominios
+          key: vigia-dominios-${{ github.run_id }}
+          restore-keys: vigia-dominios-
+      - name: A memória gravada pela versão antiga (main) foi lida
+        env:
+          M: ${{ steps.m.outputs.cache-matched-key }}
+          D: ${{ steps.d.outputs.cache-matched-key }}
+        run: |
+          echo "monitor: $M"; echo "domínios: $D"; [ -n "$M" ] && [ -n "$D" ] && [ -n "$(ls -A .monitor)" ] && [ -n "$(ls -A .vigia-dominios)" ]
+          mkdir -p .teste; echo ok > .teste/x
+      - uses: actions/cache/save@v6
+        with:
+          path: .teste
+          key: teste-node24-${{ github.run_id }}
+      - run: rm -rf .teste
+      - uses: actions/cache/restore@v6
+        with:
+          path: .teste
+          key: teste-node24-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - run: grep ok .teste/x
+
+  linguagens:
+    if: inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 --version | grep 'Python 3.12'; pip install -q google-auth==2.38.0 requests==2.32.3; python3 -c "import google.auth, requests"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # A linha "# navegadores: nenhum" (ou chromium, ou webkit) no script pula o que ele não usa. Sem ela, instala os dois.
-      - name: Preparar
-        run: |
-          mv .antes "$RUNNER_TEMP/antes"; mkdir -p "$RUNNER_TEMP/saida"
-          { echo "ANTES=$RUNNER_TEMP/antes"; echo "SAIDA=$RUNNER_TEMP/saida"; } >> "$GITHUB_ENV"
-          N=$(sed -n 's/^# navegadores: *//p' ".github/previa/$PARTE.sh" | head -1)
-          case "${N:=chromium webkit}" in
-            nenhum) exit 0;;
-            chromium|webkit|"chromium webkit") ;;
-            *) echo "::error::Linha navegadores inválida: $N"; exit 1;;
-          esac
-          npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
-          npx playwright install --with-deps $N >/dev/null
-          ln -s "$PWD/node_modules" "$RUNNER_TEMP/antes/node_modules"
-      - name: Rodar
-        run: |
-          # sem "| tee": um servidor deixado em segundo plano pelo script seguraria a etapa até o tempo acabar
-          F="$SAIDA/saida.txt"; : > "$F"; tail -f -n +1 "$F" & T=$!; R=0
-          bash -eo pipefail ".github/previa/$PARTE.sh" > "$F" 2>&1 || R=$?
-          sleep 1; kill $T; exit $R
-      # O repositório é público: nas fotos, só dados de demonstração.
-      - name: Guardar fotos e saída na branch previa-saida/<branch>/<parte>
-        if: ${{ !cancelled() }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [ -n "$(ls -A "$SAIDA" 2>/dev/null)" ] || exit 0
-          cd "$SAIDA"; git init -q .; git add -A
-          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Saída da prévia (temporário) $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/previa-saida/$GITHUB_REF_NAME/$PARTE"
+      - run: node --version | grep '^v22'
