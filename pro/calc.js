@@ -150,7 +150,7 @@
         const lista = ordenar(movs);
         const pos = new Map(), meses = new Map(), dt = new Set(), dtOps = [];
         const G = gruposDT(lista), gk = chaveDT;
-        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, notas: {}, ops: [], dayTrade: [], dtResultado: 0 }); return meses.get(k); };
+        const mes = k => { if (!meses.has(k)) meses.set(k, { mes: k, vendasAcoes: 0, lucroAcoes: 0, lucroEtf: 0, lucroFii: 0, vendasComuns: 0, vendasFii: 0, notas: {}, ops: [], dayTrade: [], dtResultado: 0, vendasDtAcoes: 0 }); return meses.get(k); };
         const feitoDT = new Set();
         for (const m of lista) {
             const cl = classeDe(m.ativo_id); if (!['acao', 'etf', 'bdr', 'fii'].includes(cl)) continue;
@@ -162,6 +162,7 @@
                 if (!feitoDT.has(key)) {   // resultado do day trade do grupo, uma vez: vendas − compras da parte casada, com as taxas proporcionais
                     feitoDT.add(key); const res = g.res;
                     const M = mes(m.data.slice(0, 7)); M.dayTrade.push({ ativo_id: m.ativo_id, data: m.data, quantidade: g.dq, resultado: res }); M.dtResultado = R2(M.dtResultado + res);
+                    if (cl === 'acao') M.vendasDtAcoes = R2(M.vendasDtAcoes + g.dq * (g.vv / g.qv));   // só para o aviso do limite de R$ 20 mil (não muda o imposto)
                     dt.add(m.ativo_id); dtOps.push({ data: m.data, liq: res, ativo_id: m.ativo_id });
                 }
                 const f = m.tipo === 'compra' ? g.fc : g.fv; q = q * (1 - f); tx = tx * (1 - f);   // só o que sobra entra no swing trade (e no preço médio)
@@ -192,6 +193,10 @@
             let baseFii = M.lucroFii, compFii = 0;
             if (baseFii > 0 && prejFii > 0) { compFii = Math.min(baseFii, prejFii); baseFii -= compFii; prejFii -= compFii; }
             if (baseFii < 0) { prejFii += -baseFii; baseFii = 0; }
+            // ponto sem regra expressa: a IN RFB 1.585/2015 (art. 59) fala no total das alienações do mês e não diz se a venda de day trade entra no limite.
+            // O cálculo NÃO soma (como sempre foi); quando somar mudaria o resultado, o mês leva um aviso com o imposto que apareceria.
+            const limiteDT = isento && M.lucroAcoes > 0 && M.vendasAcoes + M.vendasDtAcoes > 20000;
+            const impSeContarDT = limiteDT ? R2(Math.max(0, M.lucroAcoes - prejComum) * 0.15) : 0;
             const impComum = R2(baseComum * 0.15), impFii = R2(baseFii * 0.20);
             // IRRF "dedo-duro" 0,005% (IN RFB 1.585/2015, art. 63): calculado em cada nota (dia + corretora) e dispensado quando a nota dá até R$ 1,00;
             // o que sobrar sem imposto vira crédito dentro do mesmo ano
@@ -201,7 +206,7 @@
             const total = R2(devido + acumulado), pagar = total >= 10 ? total : 0;
             acumulado = total >= 10 ? 0 : total;
             const [y, mm] = M.mes.split('-').map(Number), venc = ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1);
-            return Object.assign(M, { isento, lucroIsento: isento && M.lucroAcoes > 0 ? M.lucroAcoes : 0, compensado: R2(compComum + compFii), baseComum: R2(baseComum), baseFii: R2(baseFii), impComum, impFii, irrf, creditoIrrf: R2(credito), devido, darf: R2(pagar), acumuladoProximo: R2(acumulado), prejComum: R2(prejComum), prejFii: R2(prejFii), vencimento: venc });
+            return Object.assign(M, { isento, lucroIsento: isento && M.lucroAcoes > 0 ? M.lucroAcoes : 0, compensado: R2(compComum + compFii), baseComum: R2(baseComum), baseFii: R2(baseFii), impComum, impFii, irrf, creditoIrrf: R2(credito), devido, darf: R2(pagar), acumuladoProximo: R2(acumulado), prejComum: R2(prejComum), prejFii: R2(prejFii), vencimento: venc, limiteDT, impSeContarDT });
         });
         return { meses: out, dayTradeAtivos: [...dt], dtOps };
     }
@@ -249,6 +254,18 @@
             const [y, mm] = k.split('-').map(Number);
             return { mes: k, sw: R2(dSw), dt: R2(dDt), acumAnterior: R2(anterior), total, darf: R2(darf), acumuladoProximo: R2(acum), vencimento: ultimoDiaUtil(mm === 12 ? y + 1 : y, mm === 12 ? 1 : mm + 1) }; });
     }
-    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade, darfMensal, ultimoDiaUtil };
+    /* Apuração de IR num lugar só: swing trade (movimentações), day trade (Diário de trades + ações no mesmo dia) e o DARF único de cada mês.
+       ativos: lista [{id, classe}] ou função classeDe(ativo_id); trades: [{data, liq, conta?}] (já sem as contas que não entram no IR).
+       Devolve { swing, dayTrade, darf, dayTradeAtivos, dtOps, mes(k) } — as telas e o aviso do celular usam só esta função. */
+    const CLASSES_IR = ['acao', 'etf', 'bdr', 'fii'];
+    function classeIR(classe) { return CLASSES_IR.includes(classe) ? classe : null; }
+    function apuracaoIR(movs, ativos, trades) {
+        let classeDe = ativos;
+        if (typeof ativos !== 'function') { const mapa = new Map((ativos || []).map(a => [a.id, a.classe])); classeDe = id => classeIR(mapa.get(id)); }
+        const sw = irMensal(movs || [], classeDe), dayTrade = irDayTrade((trades || []).concat(sw.dtOps || [])), darf = darfMensal(sw.meses, dayTrade);
+        const acha = (L, k) => L.find(m => m.mes === k) || null;
+        return { swing: sw.meses, dayTrade, darf, dayTradeAtivos: sw.dayTradeAtivos, dtOps: sw.dtOps, mes: k => ({ swing: acha(sw.meses, k), dayTrade: acha(dayTrade, k), darf: acha(darf, k) }) };
+    }
+    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade, darfMensal, apuracaoIR, classeIR, ultimoDiaUtil };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LXCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

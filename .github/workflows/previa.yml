@@ -1,0 +1,122 @@
+name: Prévia
+
+# Testes e fotos das prévias, sem e-mail de falha. Não crie outro workflow provisório: ponha na sua branch um ou mais
+# .github/previa/<parte>.sh (cada um vira um job) e dispare este workflow nela. Como usar: .claude/CLAUDE.md.
+# Quem dispara é uma pessoa ou o Claude, e o GitHub mandaria e-mail a cada falha. Por isso o robô do GitHub roda no lugar:
+# a execução nova cancela a primeira (mesmo grupo) e fica vermelha se falhar.
+
+on:
+  workflow_dispatch:
+    inputs:
+      partes:
+        description: 'Só estas partes, separadas por espaço (vazio = todas)'
+        type: string
+        default: ''
+      repassado:
+        description: 'Uso interno: o próprio workflow liga isto ao passar a prévia para o robô'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: previa-${{ github.ref }}-${{ inputs.partes }}
+  cancel-in-progress: true
+
+jobs:
+  repassar:
+    if: ${{ !inputs.repassado }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Passar a prévia para o robô
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API: repos/${{ github.repository }}/actions/workflows/previa.yml/dispatches
+          PARTES: ${{ inputs.partes }}
+        run: |
+          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -f "inputs[partes]=$PARTES" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url)
+          echo "::notice title=Prévia repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
+          sleep 180
+          echo "::error::A execução do robô não começou."; exit 1
+
+  listar:
+    if: inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      partes: ${{ steps.l.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: l
+        env:
+          PARTES: ${{ inputs.partes }}
+        run: |
+          set -f; L=${PARTES:-$(ls .github/previa 2>/dev/null | sed -n 's/\.sh$//p')}
+          [ -n "$L" ] || { echo "::error::Não há .github/previa/*.sh nesta branch."; exit 1; }
+          for p in $L; do
+            [[ "$p" =~ ^[a-z0-9-]+$ ]] && [ -f ".github/previa/$p.sh" ] || { echo "::error::Parte inválida ou sem arquivo: $p"; exit 1; }
+          done
+          echo "partes=$(printf '%s\n' $L | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  parte:
+    needs: listar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.listar.outputs.partes) }}
+    name: ${{ matrix.parte }}
+    env:
+      PARTE: ${{ matrix.parte }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: main
+          path: .antes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A linha "# navegadores: nenhum" (ou chromium, ou webkit) no script pula o que ele não usa. Sem ela, instala os dois.
+      - name: Preparar
+        run: |
+          mv .antes "$RUNNER_TEMP/antes"; mkdir -p "$RUNNER_TEMP/saida"
+          { echo "ANTES=$RUNNER_TEMP/antes"; echo "SAIDA=$RUNNER_TEMP/saida"; } >> "$GITHUB_ENV"
+          N=$(sed -n 's/^# navegadores: *//p' ".github/previa/$PARTE.sh" | head -1)
+          case "${N:=chromium webkit}" in
+            nenhum) exit 0;;
+            chromium|webkit|"chromium webkit") ;;
+            *) echo "::error::Linha navegadores inválida: $N"; exit 1;;
+          esac
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
+          npx playwright install --with-deps $N >/dev/null
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/antes/node_modules"
+      - name: Rodar
+        run: |
+          # sem "| tee": um servidor deixado em segundo plano pelo script seguraria a etapa até o tempo acabar
+          F="$SAIDA/saida.txt"; : > "$F"; tail -f -n +1 "$F" & T=$!; R=0
+          bash -eo pipefail ".github/previa/$PARTE.sh" > "$F" 2>&1 || R=$?
+          sleep 1; kill $T; exit $R
+      # O repositório é público: nas fotos, só dados de demonstração.
+      - name: Guardar fotos e saída na branch previa-saida/<branch>/<parte>
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$(ls -A "$SAIDA" 2>/dev/null)" ] || exit 0
+          cd "$SAIDA"; git init -q .; git add -A
+          git -c user.name=lectnex-bot -c user.email=bot@lectnex.com.br commit -qm "Saída da prévia (temporário) $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/previa-saida/$GITHUB_REF_NAME/$PARTE"
