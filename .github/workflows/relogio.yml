@@ -1,26 +1,35 @@
 # Agendador único do site: decide pelo horário de Brasília o que está devido e dispara (coletor/relogio.py).
 # Pode ser chamado a mais sem problema: nada roda duas vezes no mesmo horário.
+# Também manda o e-mail do Vigia do site: o que o Relógio dispara é do robô e não gera e-mail, mas o próprio Relógio gera.
 name: Relógio
 
 on:
   schedule:
     - cron: "3-59/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Número de uma execução de TESTE do Vigia do site: só manda o e-mail de exemplo dela"
+        type: string
+        default: ""
   repository_dispatch:
     types: [relogio]
 
 permissions:
   actions: write
+  checks: read
   contents: read
 
 concurrency:
-  group: relogio
+  group: relogio${{ inputs.simular && '-teste' || '' }}
   cancel-in-progress: false
 
 jobs:
   relogio:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    outputs:
+      avisos: ${{ steps.disparar.outputs.avisos }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +38,34 @@ jobs:
             data/calendario.json
           sparse-checkout-cone-mode: false
       - name: Disparar o que está devido
+        id: disparar
         env:
+          SIMULAR: ${{ inputs.simular }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 coletor/relogio.py
       - name: Publicar o que os robôs gravaram
-        if: always()
+        if: always() && !inputs.simular
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run publicar.yml --repo "${{ github.repository }}" --ref main || echo "não consegui pedir a publicação"
+
+  # um item por aviso: o nome do item é a frase que aparece no e-mail (mesmo modelo do Vigia dos domínios)
+  avisar:
+    needs: relogio
+    if: ${{ !cancelled() && needs.relogio.outputs.avisos }}
+    strategy:
+      fail-fast: false
+      matrix:
+        aviso: ${{ fromJSON(needs.relogio.outputs.avisos) }}
+    name: ${{ matrix.aviso.frase }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: O que aconteceu
+        env:
+          FRASE: ${{ matrix.aviso.frase }}
+          LINK: ${{ matrix.aviso.url }}
+        run: |
+          printf '### %s\n\n[O que o vigia encontrou, arquivo por arquivo](%s)\n\nPeça para o Claude conferir o site agora.\n' "$FRASE" "$LINK" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$FRASE. Detalhes: $LINK"
+          exit 1
