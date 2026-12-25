@@ -39,6 +39,16 @@ BRT = timezone(timedelta(hours=-3))
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, 'data', 'cotacoes.json')
 RESUMO = os.path.join(RAIZ, 'data', 'fundamentos', 'resumo.json')
+AMPLITUDE = os.path.join(RAIZ, 'data', 'amplitude.json')
+
+
+def cinco_maiores():
+    """As cinco ações de maior peso no Ibovespa (coletor/amplitude.py lê a carteira do dia na B3). Abrem a aba Bolsa,
+    então são cotadas a cada rodada, com o gráfico do dia, mesmo quando não estão na faixa (ex.: PETR3)."""
+    try:
+        return [p['tk'] for p in json.load(open(AMPLITUDE, encoding='utf-8')).get('pesos') or []][:5]
+    except Exception:
+        return []
 
 
 def catalogo_raio_x():
@@ -214,6 +224,14 @@ def main():
         print(f'::warning title=Cotação falhou::{f}')
     if not itens:
         print('::error::nenhuma cotação obtida'); sys.exit(1)
+    for tk in cinco_maiores():
+        if tk not in cache:
+            try:
+                cache[tk], f = preco(tk)
+                fontes[f] += 1
+            except Exception as e:
+                print(f'::warning title=Maior peso: cotação falhou::{tk}: {e}')
+            time.sleep(0.3)
     todos = [t for tks in SETORES.values() for t in tks]
     mc, mcap_em, novos = valores_de_mercado(antigo_full, todos)
     # Mapa de calor (de hora em hora, ou se ainda não existe / for disparo manual)
@@ -243,11 +261,14 @@ def main():
         fund = mcap_fundamentos()
         hoje = datetime.now(BRT).date().isoformat()
         outras = []
-        for tk in catalogo_raio_x():
+        for tk in dict.fromkeys(catalogo_raio_x() + cinco_maiores()):
             if tk in ja:
                 continue
             try:
-                d, f = preco(tk); fontes[f] += 1
+                if tk in cache:
+                    d = cache[tk]
+                else:
+                    d, f = preco(tk); fontes[f] += 1
                 item = {'ticker': tk, 'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], **extras(d)}
                 # fora dos fundamentos (CVM): P/L e valor de mercado pela brapi uma vez por dia, só com o Secret
                 v = velhas.get(tk) or {}
@@ -270,6 +291,10 @@ def main():
         outras_em = datetime.now(BRT).isoformat(timespec='minutes') if outras else antigo_full.get('outras_em')
     else:
         outras, outras_em = antigo_full.get('outras') or [], antigo_full.get('outras_em')
+        for o in outras:   # as de maior peso acompanham a rodada, mesmo fora da hora do mapa
+            d = cache.get(o['ticker'])
+            if d:
+                o.update({'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], **extras(d)})
     out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'Yahoo Finance e brapi.dev (atraso de ~15–30 min)',
            'itens': [{k: v for k, v in i.items() if k not in ('nome_longo', 'mcap')} for i in itens],
            'mapa_em': mapa_em, 'mapa': mapa, 'outras_em': outras_em, 'outras': outras,
@@ -280,16 +305,14 @@ def main():
 
 
 def gravar_series(cache):
-    """data/acoes-dia.json: a série de 5 min do último pregão de cada ação da faixa. Ação que falhou agora mantém a última série boa."""
+    """data/acoes-dia.json: a série de 5 min do último pregão de cada ação da faixa e das cinco de maior peso no Ibovespa. Ação que falhou agora mantém a última série boa."""
     arq = os.path.join(RAIZ, 'data', 'acoes-dia.json')
     try:
         velho = json.load(open(arq, encoding='utf-8')).get('acoes') or {}
     except Exception:
         velho = {}
     acoes = {}
-    for tk, _ in ATIVOS:
-        if tk.startswith('^'):
-            continue
+    for tk in dict.fromkeys([t for t, _ in ATIVOS if not t.startswith('^')] + cinco_maiores()):
         s = (cache.get(tk) or {}).get('_serie')
         if s:
             acoes[tk] = s

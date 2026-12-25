@@ -50,7 +50,7 @@ try:
     if m.get('max52') != 12.34 or not m.get('mcap'):
         erros.append(f'mapa sem extras ou sem valor de mercado: {m}')
     ja = {i['ticker'] for i in d['itens']} | {x['ticker'] for x in d['mapa']}
-    faltam = [t for t in c.catalogo_raio_x() if t not in ja]
+    faltam = [t for t in dict.fromkeys(c.catalogo_raio_x() + c.cinco_maiores()) if t not in ja]
     tem = {o['ticker'] for o in d.get('outras') or []}
     if not faltam or set(faltam) != tem:
         erros.append(f'outras ({sorted(tem)}) diferente do que falta no catálogo ({sorted(faltam)})')
