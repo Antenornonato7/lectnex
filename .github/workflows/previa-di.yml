@@ -11,8 +11,13 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          pip install -q --only-binary=:all: pyield==0.67.7
-      - run: python3 .github/previa-di/sonda.py
+          npm init -y >/dev/null; npm install --no-save --no-audit --no-fund playwright@1.66.1 >/dev/null
+          npx playwright install --with-deps --only-shell chromium >/dev/null
+          mkdir -p fotos; python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node .github/previa-di/tv.cjs
+      - uses: actions/upload-artifact@v4
+        with: { name: fotos, path: fotos }
