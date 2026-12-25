@@ -3,7 +3,7 @@ name: Teste do site
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'scripts/compilar_css.sh', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -65,6 +65,7 @@ jobs:
           python3 tests/vigia_aviso.py
           python3 tests/acoes_proventos.py
           python3 tests/cambio_noticias.py
+          python3 tests/compilar_css.py
       - name: Abrir todas as páginas
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &

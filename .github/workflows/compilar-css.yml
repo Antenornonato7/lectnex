@@ -11,33 +11,25 @@ on:
 permissions:
   contents: write
 
+# Uma por branch: a mais nova substitui a que está rodando (ela já parte da versão mais nova da branch)
 concurrency:
-  group: compilar-css
+  group: compilar-css-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   css:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Baixar Tailwind CLI 3.4.16
-        run: |
-          curl -sSL -o tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.16/tailwindcss-linux-x64
-          chmod +x tailwindcss
-      - name: Compilar
-        run: ./tailwindcss -c tailwind.config.js -i assets/tailwind.src.css -o assets/tailwind.css --minify
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Recortar ícones usados
+      - name: Baixar Tailwind CLI 3.4.16 e fonttools
         run: |
+          curl -sSfL -o "$RUNNER_TEMP/tailwindcss" https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.16/tailwindcss-linux-x64
+          chmod +x "$RUNNER_TEMP/tailwindcss"
           pip install fonttools==4.66.1
-          python3 scripts/icones.py
-          # As fontes recortadas podem variar em bytes entre ambientes; só atualiza se a lista de ícones mudou
-          if git diff --quiet -- assets/icons/phosphor.css; then git checkout -- assets/icons/; fi
-      - name: Publicar se mudou
-        run: |
-          git config user.name "lectnex-bot"
-          git config user.email "lectnex-bot@users.noreply.github.com"
-          git add assets/tailwind.css assets/icons
-          if git diff --cached --quiet; then echo "CSS já atualizado."; else git commit -m "css: recompilação automática (estilos e ícones)" && git push; fi
+      # Se outro envio entrar na branch no meio, o script recompila em cima da versão nova e tenta de novo
+      - name: Compilar e gravar se mudou
+        run: bash scripts/compilar_css.sh "$RUNNER_TEMP/tailwindcss" "$GITHUB_REF_NAME"

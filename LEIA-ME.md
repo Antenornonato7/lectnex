@@ -81,7 +81,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 |---|---|---|
 | Cotações B3 | a cada 30 min no pregão | `coletor/cotacoes.py` → `data/cotacoes.json` (faixa B3 + mapa de calor de hora em hora) |
 | Coletor CVM | ter–sáb 07h17 | fundos donos e captação (`data/*.json`) |
-| Compilar CSS | a cada push | Tailwind + recorte de ícones |
+| Compilar CSS | a cada push | Tailwind + recorte de ícones. Se dois envios se cruzam, refaz em cima do mais novo e tenta de novo (até 6 vezes) |
 | Lighthouse | a cada push de código e às segundas | notas de velocidade, acessibilidade e SEO |
 | Leitura do Dia | tarefa agendada no Claude, todo dia 07h40 | `data/leitura.json` (ver `docs/leitura-do-dia.md`) |
 
