@@ -8,6 +8,7 @@ const C = [
     ['3-volta-do-feriado', '2026-12-28T09:00', 'Pregão fechado · abre hoje 10h', 'fechado · abre em 1h00', '', '10:00'],
     ['4-carnaval', '2027-02-08T11:00', 'Sem pregão hoje · volta qua 10/02 13h', 'sem pregão hoje', 'Carnaval: a B3 não abre hoje. Volta qua 10/02 às 13h.', null],
     ['5-quarta-de-cinzas', '2027-02-10T10:30', 'Pregão fechado · abre hoje 13h', 'fechado · abre em 2h30', 'Quarta-feira de Cinzas: hoje a B3 abre às 13h.', '13:00'],
+    ['7-ano-novo', '2027-01-01T11:00', 'Sem pregão hoje · volta seg 04/01 10h', 'sem pregão hoje', 'Ano Novo: a B3 não abre hoje. Volta seg 04/01 às 10h.', null],
     ['6-dia-comum', '2027-01-13T11:00', 'Pregão aberto · fecha em 7h00', 'aberto · fecha em 7h00', '', '10:00']
 ];
 const FER = "['2026-12-24','2026-12-25'].includes(d)";
@@ -31,6 +32,7 @@ const FER = "['2026-12-24','2026-12-25'].includes(d)";
             vale(abre ? !!ab && ab.startsWith(abre) : !ab, `${nome} ${k}: agenda ${abre ? 'abre ' + abre : 'sem abertura de pregão'}`, ab); vale(t.larg <= 1, `${nome} ${k}: cabe na largura`, t.larg);
             if (k === '1-natal') vale(t.L.some(x => /B3 fechada/.test(x)), `${nome}: agenda avisa B3 fechada`, t.L.join('|'));
             if (k === '4-carnaval') vale(t.L.some(x => /^—?Carnaval · B3 fechada/.test(x)), `${nome}: Carnaval na agenda sem depender do site`, t.L.join('|'));
+            if (k === '7-ano-novo') vale(t.L.filter(x => /B3.*fechad/i.test(x)).length === 1, `${nome}: Ano Novo aparece uma vez só na agenda`, t.L.join('|'));
             console.log('info', nome, k, t.contratos, '|', t.dica);
             await A.p.screenshot({ path: `${OUT}/${nome}-${k}.png` }); await A.fim();
         }

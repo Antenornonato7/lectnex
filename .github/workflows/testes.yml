@@ -61,6 +61,7 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
+          python3 tests/monitor_feriado.py
           python3 tests/vigia_dominios.py
           python3 tests/vigia_aviso.py
           python3 tests/acoes_proventos.py

@@ -15,6 +15,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         // data fixa (domingo, 29/11/2026): os números esperados abaixo dependem do "hoje" (janela dos gráficos, meses, proventos a lançar)
         await p.clock.install({ time: new Date('2026-11-29T15:00:00-03:00') }); await p.clock.resume();
         await p.route('https://brapi.dev/**', r => r.abort());
+        // o aviso "dado parado" vem do monitor real e cita ações da B3: aqui fica em dia, para o teste não depender do que o site tem hoje
+        await p.route('**/data/status.json*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ atualizado_em: '2026-11-29T14:50:00-03:00', dados: {}, agora: {} }) }));
         // sem o preço oficial do Tesouro neste teste: ele confere o fluxo do valor informado (o preço automático é testado na prévia)
         await p.route(/\/data\/(tesouro|cotas\/).*\.json/, r => r.fulfill({ status: 404, body: '' }));
         await p.route('**/data/indices-mensais.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ indices: { IBOV: { '2026-08': 100000, '2026-09': 102000, '2026-10': 101000, '2026-11': 105000 }, IFIX: { '2026-08': 3500, '2026-09': 3535, '2026-10': 3570, '2026-11': 3600 } } }) }));
