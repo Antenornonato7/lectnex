@@ -4,7 +4,8 @@ Grava data/amplitude.json, lido pelo bloco "Termômetro da bolsa" do Mercado Hoj
   - quantas ações do Ibovespa sobem, caem ou ficam estáveis no dia;
   - novas máximas e mínimas de 52 semanas (pela máxima/mínima do dia contra as 52 semanas anteriores);
   - fatia das ações acima da média móvel de 200 e de 50 pregões;
-  - histórico diário dessas medidas (recalculado das próprias séries) para o mini gráfico.
+  - histórico diário dessas medidas (recalculado das próprias séries) para o mini gráfico;
+  - as 10 ações de maior peso no índice ("pesos"), da mesma carteira do dia da B3: as cinco primeiras abrem a aba Bolsa.
 
 Fontes: composição da carteira teórica do Ibovespa (site da B3, informação pública de composição do índice;
 não republicamos cotações da B3) e barras diárias do Yahoo Finance (atraso de ~15 min).
@@ -40,7 +41,20 @@ def carteira():
     cods = [r['cod'].strip() for r in j.get('results', []) if r.get('cod')]
     if len(cods) < 50:
         raise ValueError(f'carteira curta ({len(cods)})')
-    return cods, (j.get('header') or {}).get('date')
+    return cods, (j.get('header') or {}).get('date'), maiores(j.get('results', []))
+
+
+def maiores(linhas, n=10):
+    """As n ações de maior peso, do jeito que a B3 publica ('part': '11,159')."""
+    out = []
+    for r in linhas:
+        try:
+            p = float(str(r.get('part')).replace('.', '').replace(',', '.'))
+        except ValueError:
+            continue
+        if r.get('cod') and 0 < p < 100:
+            out.append({'tk': r['cod'].strip(), 'nome': (r.get('asset') or '').strip(), 'part': round(p, 2)})
+    return sorted(out, key=lambda x: -x['part'])[:n]
 
 
 def serie(tk):
@@ -109,10 +123,10 @@ def main():
     except Exception:
         pass
     try:
-        cods, cart_data = carteira()
+        cods, cart_data, pesos = carteira()
     except Exception as e:
         print(f'::warning title=Carteira do Ibovespa::{e} (usando a última conhecida)')
-        cods, cart_data = antigo.get('carteira') or RESERVA, antigo.get('carteira_data')
+        cods, cart_data, pesos = antigo.get('carteira') or RESERVA, antigo.get('carteira_data'), []
     hoje = datetime.now(BRT).date()
     series, falhas = {}, []
     for tk in cods:
@@ -155,7 +169,7 @@ def main():
         print(f'::warning title=Ibovespa::{e}')
     out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'pregao': ref,
            'fonte': 'Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min',
-           'carteira_data': cart_data, 'carteira': cods, 'sem_dados': sorted(set(cods) - set(series)),
+           'carteira_data': cart_data, 'pesos': pesos if len(pesos) >= 5 else antigo.get('pesos') or [], 'carteira': cods, 'sem_dados': sorted(set(cods) - set(series)),
            **atual, 'ibov_var': ibov_var, 'historico': hist,
            'nota': 'Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás).'}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -4,7 +4,7 @@
 index.html          Mercado Hoje: faixa B3, Leitura do Dia (IA), mapa de calor, indicadores, agenda, câmbio, mercados globais, notícias
 macro.html          Agenda & Juros: agenda (hoje primeiro) e juros agora no topo; abas Curva de juros, Copom & Focus e E se…?
 futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo
-acoes.html          Bolsa: cotação (brapi), gráfico (TradingView), painéis didáticos de fluxo/opções
+acoes.html          Bolsa: as cinco ações de maior peso no Ibovespa no topo (pesos em data/amplitude.json, carteira do dia da B3), a ação escolhida (cotação, gráfico do TradingView) e cinco abas: Todas as ações (setores, mapa e lista), Fundos donos, Diretores, Opções e Fluxo
 sobre.html          Sobre o Lectnex: proposta, o que tem no terminal, princípios, newsletter e contato
 laboratorio.html    Academia (trilhas, lições interativas, glossário) + simuladores
 assets/
