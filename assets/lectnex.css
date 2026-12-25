@@ -997,3 +997,37 @@ html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :
 .pg-btn-verde, .pg-btn-vermelho { font-size: 14px; }
 .pg-vel { border-radius: var(--lx-radius-sm); border-color: var(--lx-border-control); font-family: var(--lx-font-body); }
 .pg-vel.pg-on { border-color: var(--lx-primary); color: var(--lx-accent-text); background: var(--lx-primary-soft); }
+
+/* ---- Rodapé mais curto no celular (25/12/2026): listas recolhidas, redes em ícones, fontes sob um toque. Nenhum link saiu. ---- */
+.lx-foot-col { display: block; }
+.lx-foot-col > :is(.lx-foot-a, span):not(.hidden) { display: flex; width: fit-content; margin-top: 10px; }
+.lx-foot-col > summary .lx-foot-tit { margin-bottom: 4px; }
+.lx-foot-col > summary { list-style: none; display: block; cursor: default; }
+.lx-foot-col > summary::-webkit-details-marker { display: none; }
+.lx-foot-col > summary > i { display: none; }
+.lx-foot-fontes > summary { display: none; }
+@media (max-width: 767px) {
+  .lx-foot { margin-top: 2rem; }
+  .lx-foot-grid { grid-template-columns: 1fr; gap: 0; padding: 28px 0 20px; }
+  .lx-foot-marca { padding-bottom: 16px; }
+  .lx-foot-marca p { margin: 8px 0 10px; max-width: none; }
+  .lx-foot nav:not(.lx-foot-redes):not(.lx-foot-legal) { display: block; border-top: 1px solid rgba(255,255,255,.08); }
+  .lx-foot-col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; }
+  .lx-foot-col > summary .lx-foot-tit { margin: 0; }
+  .lx-foot-col > summary > i { display: block; font-size: 16px; color: #C9D3E0; transition: transform 160ms ease-out; }
+  .lx-foot-col[open] > summary > i { transform: rotate(180deg); }
+  .lx-foot-col[open] { padding-bottom: 14px; }
+  .lx-foot-col > .lx-foot-a:not(.hidden) { min-height: 40px; align-items: center; margin-top: 0; }
+  .lx-foot .lx-foot-redes { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 14px; margin-left: -10px; }
+  .lx-foot-redes .lx-foot-tit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lx-foot-redes .lx-foot-a { width: 44px; height: 44px; justify-content: center; }
+  .lx-foot-redes .lx-foot-a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lx-foot-redes .lx-foot-a i { font-size: 22px; opacity: 1; }
+  .lx-foot-base { padding: 16px 0 20px; }
+  .lx-foot-aviso { margin-top: 10px; }
+  .lx-foot-fontes { margin-top: 4px; }
+  .lx-foot-fontes > summary { min-height: 44px; font-size: 12px; font-weight: 600; color: #B4C0CF; justify-content: flex-start; gap: 6px; }
+  .lx-foot-fontes[open] { padding-bottom: 0; }
+  .lx-foot-fontes .lx-foot-aviso { margin-top: 0; }
+  .lx-foot-fontes .lx-foot-aviso > strong:first-child { display: none; }
+}

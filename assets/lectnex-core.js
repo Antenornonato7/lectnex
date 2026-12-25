@@ -722,22 +722,22 @@
                 <a href="mailto:contato@lectnex.com.br" class="lx-foot-a lx-foot-ic"><i class="ph ph-envelope-simple"></i>contato@lectnex.com.br</a>
                 <div data-lx-news="compacto" class="hidden pt-1"></div>
               </div>
-              <nav aria-label="Seções">
-                <h2 class="lx-foot-tit">Seções</h2>
+              <nav aria-label="Seções"><details class="lx-foot-col" open>
+                <summary><h2 class="lx-foot-tit">Seções</h2><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
                 ${NAV.map(n => lk(n.href, n.label, ` data-nav="${n.key}"`)).join('')}
                 ${lk('copom.html', 'Copom')}${lk('semana/', 'Agenda da semana')}${lk('leitura/', 'Arquivo da Leitura')}${lk('glossario.html', 'Glossário do Trader')}${lk('simulador.html', 'Simulador de pregão')}
-              </nav>
-              <nav aria-label="Institucional">
-                <h2 class="lx-foot-tit">Institucional</h2>
+              </details></nav>
+              <nav aria-label="Institucional"><details class="lx-foot-col" open>
+                <summary><h2 class="lx-foot-tit">Institucional</h2><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
                 ${lk('sobre.html', 'Sobre o Lectnex')}${lk('comece.html', 'Comece por aqui')}${lk('pro.html', 'Lectnex Pro · lista de espera')}${lk('status.html', 'Status do site')}${lk('mailto:contato@lectnex.com.br', 'Contato')}
                 <button type="button" id="lx-hc" class="lx-foot-a lx-foot-ic"><i class="ph ph-circle-half"></i>Alto contraste</button>
                 <button type="button" id="lx-install" class="hidden lx-foot-a lx-foot-ic"><i class="ph ph-download-simple"></i>Instalar app no celular</button>
                 <button type="button" data-lx-push class="hidden lx-foot-a lx-foot-ic text-lect-orange"><i class="ph ph-bell-ringing"></i>Alertas no celular</button>
                 <span id="lx-install-ios" class="hidden text-[11px] leading-snug"><i class="ph ph-device-mobile"></i> iPhone: Compartilhar → "Adicionar à Tela de Início".</span>
-              </nav>
-              <nav aria-label="Redes sociais">
+              </details></nav>
+              <nav aria-label="Redes sociais" class="lx-foot-redes">
                 <h2 class="lx-foot-tit">Redes sociais</h2>
-                ${redes.map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" class="lx-foot-a lx-foot-ic"><i class="ph ${ic}"></i>${t}</a>`).join('')}
+                ${redes.map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" class="lx-foot-a lx-foot-ic"><i class="ph ${ic}"></i><span>${t}</span></a>`).join('')}
               </nav>
             </div>
           </div>
@@ -749,10 +749,16 @@
                 <nav class="lx-foot-legal" aria-label="Documentos legais"><a href="privacidade.html">Política de Privacidade</a><span aria-hidden="true">·</span><a href="termos.html">Termos de Uso</a><span aria-hidden="true">·</span><a href="privacidade.html#cookies">Cookies</a></nav>
               </div>
               <p class="lx-foot-aviso"><strong>Aviso legal:</strong> conteúdo exclusivamente educacional e informativo. Nada aqui constitui recomendação de compra, venda ou manutenção de valores mobiliários, nem relatório de análise nos termos da Resolução CVM nº 20. Operar derivativos envolve alavancagem e risco de perdas superiores ao capital. Rentabilidade passada ou simulada não garante resultado futuro.</p>
-              <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (5 min), brapi.dev (ações, ~30 min) e widgets TradingView. Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p>
+              <details class="lx-foot-col lx-foot-fontes" open><summary><span>Fontes dos dados</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+                <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (5 min), brapi.dev (ações, ~30 min) e widgets TradingView. Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p></details>
             </div>
           </div>
         </footer>`;
+        // Rodapé no celular: as listas ficam recolhidas (um toque abre); no computador ficam sempre abertas, como antes.
+        const mqFoot = matchMedia('(max-width: 767px)'), cols = foot ? [...foot.querySelectorAll('details.lx-foot-col')] : [];
+        const ajustaFoot = () => cols.forEach(d => { d.open = !mqFoot.matches; const su = d.querySelector('summary'); if (mqFoot.matches) su.removeAttribute('tabindex'); else su.tabIndex = -1; });
+        ajustaFoot(); if (mqFoot.addEventListener) mqFoot.addEventListener('change', ajustaFoot);
+        cols.forEach(d => d.querySelector('summary').addEventListener('click', ev => { if (!mqFoot.matches) ev.preventDefault(); }));
         buildPalette();
     };
 
