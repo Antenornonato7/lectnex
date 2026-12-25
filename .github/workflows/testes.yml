@@ -72,6 +72,7 @@ jobs:
           node tests/smoke.cjs http://localhost:8766
           node tests/primeira_tela_horarios.cjs http://localhost:8766
           node tests/acessibilidade.cjs http://localhost:8766
+          node tests/pulo.cjs http://localhost:8766
           node tests/dolar_provisorio.cjs http://localhost:8766
       - name: PRO · gravação das preferências e cálculos
         run: |
