@@ -398,10 +398,10 @@
         $('ac-trail-bars').innerHTML = TRAILS.map(t => { const n = lessonsOf(t.id).length, k = doneCount(t.id); return `<div class="ac-prog-tr"><span>${t.title}</span><span>${k}/${n}</span><i><b style="width:${k / n * 100}%;background:var(--ac-${t.id})"></b></i></div>`; }).join('');
         const tA = trilhaEmAndamento(), btn = $('ac-continue');
         let alvo, rot;
-        if (tA) { alvo = pendente(tA); rot = `Continuar de onde parei · ${alvo.title}`; }
-        else if (nextLesson()) { const t = TRAILS.find(x => pendente(x.id)); alvo = pendente(t.id); rot = `Começar trilha · ${t.title}`; }
+        if (tA) { alvo = pendente(tA); rot = `Continuar<span class="ac-so-pc"> de onde parei</span> · ${alvo.title}`; }
+        else if (nextLesson()) { const t = TRAILS.find(x => pendente(x.id)); alvo = pendente(t.id); rot = `Começar<span class="ac-so-pc"> trilha</span> · ${t.title}`; }
         else { alvo = LESSONS[0]; rot = 'Revisar as lições'; }
-        btn.querySelector('span').textContent = rot;
+        btn.querySelector('span').innerHTML = rot;  // rótulo curto no celular (.ac-so-pc some); os títulos vêm da lista fixa de lições
         btn.onclick = () => { open(alvo.id); $('ac-player').scrollIntoView({ behavior: 'smooth' }); };
     }
 

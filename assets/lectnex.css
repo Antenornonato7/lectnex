@@ -1111,3 +1111,13 @@ html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :
 .ac-topo-acoes::before { content: ""; flex-basis: 100%; order: 1; height: 0; margin-top: -10px; }
 .ac-topo-acoes .ac-topo-lk { order: 2; }
 @media (max-width: 639px) { .ac-topo-acoes::before { margin-top: -2px; } }
+
+/* Simulador de pregão no celular: o seletor de dia ocupa a linha inteira e o gráfico já nasce na altura final,
+   para a página não pular quando a lista de dias e o gráfico são preenchidos */
+@media (max-width: 639px) {
+  #pg-cfg > label:first-child { flex: 1 0 100%; }
+  #pg-cfg > label:first-child select { width: 100%; }
+  #pg-graf { min-height: 286px; }
+}
+/* Academia no celular: rótulo do botão principal em uma linha */
+@media (max-width: 639px) { .ac-so-pc { display: none; } }
