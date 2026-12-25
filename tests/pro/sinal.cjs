@@ -17,7 +17,7 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         const p = await ctx.newPage(); p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(sessao || R.sessao));
         await p.goto(R.base + '/pro/#/central'); await p.waitForSelector(PRONTO, { state: 'attached', timeout: 20000 });
-        await p.waitForFunction(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && navigator.serviceWorker.controller && await caches.match('/pro/')); }, null, { timeout: 20000 });
+        for (let i = 0; ; i++) { if (await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === 'activated' && navigator.serviceWorker.controller && await caches.match('/pro/')); })) break; if (i > 100) throw new Error('o service worker não ficou pronto'); await pausa(150); }
         return { R, ctx, p, S: R.S, fim: async () => { await ctx.close(); await R.parar(); } };
     }
     const abre = async (A, hash = '#/central') => { const p2 = await A.ctx.newPage(); p2.on('pageerror', e => erro('pageerror: ' + e.message)); const t = Date.now(); await p2.goto(A.R.base + '/pro/' + hash, { waitUntil: 'commit' }); await p2.waitForSelector('#app:not([hidden]) #main .sk, ' + PRONTO, { state: 'attached', timeout: 15000 }); p2.ms = Date.now() - t; return p2; };
