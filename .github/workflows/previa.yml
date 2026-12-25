@@ -106,8 +106,10 @@ jobs:
           ln -s "$PWD/node_modules" "$RUNNER_TEMP/antes/node_modules"
       - name: Rodar
         run: |
-          set -o pipefail
-          bash -eo pipefail ".github/previa/$PARTE.sh" 2>&1 | tee "$SAIDA/saida.txt"
+          # sem "| tee": um servidor deixado em segundo plano pelo script seguraria a etapa até o tempo acabar
+          F="$SAIDA/saida.txt"; : > "$F"; tail -f -n +1 "$F" & T=$!; R=0
+          bash -eo pipefail ".github/previa/$PARTE.sh" > "$F" 2>&1 || R=$?
+          sleep 1; kill $T; exit $R
       # O repositório é público: nas fotos, só dados de demonstração.
       - name: Guardar fotos e saída na branch previa-saida/<branch>/<parte>
         if: ${{ !cancelled() }}
