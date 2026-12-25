@@ -81,10 +81,33 @@ casos = [
     ('Ata do Copom fecha porta para corte no curto prazo e adia alívio na Selic', '2026-12-15T11:21', False),
     ('Ouro fecha em alta com dólar mais fraco apesar das incertezas sobre Fed', '2026-12-17T16:22', False),
     ('Dólar abre em queda, acompanhando movimento no exterior', '2026-12-17T09:53', False),
+    # 25/12: fechamento de outro pregão dentro do horário aceito (o caso visto na home em 24/12)
+    ('Ibovespa hoje fecha em baixa de 0,86%, aos 165,9 mil pontos, com Vale e bancos sob pressão', '2026-12-23T08:34', False),
+    ('Ibovespa hoje fecha em baixa de 0,86%, aos 165,9 mil pontos, com Vale e bancos sob pressão', '2026-12-24T07:13', True),
+    ('Ibovespa fecha em alta de quase 1% com blue chips; dólar recua 1,7% e vai a R$ 5,67', '2026-12-18T20:41', True),
+    ('Por que o Ibovespa fechou em queda após subir 1,7% com notícia sobre PEC?', '2026-11-24T18:48', False),
+    ('Dólar cai mais de 1% e fecha em R$ 5,82; Ibovespa sobe com ações de bancos em alta de até 6%', '2026-11-25T18:29', False),
+    ('Ibovespa cai pelo 6º pregão seguido e perde quase 6%; dólar fecha a R$ 5,72', '2026-12-08T19:21', False),
+    # "fecha a semana" só no fim da semana
+    ('Ibovespa e dólar fecham semana em queda; veja os destaques da Bolsa', '2026-12-18T18:27', False),
+    ('Tempo real: Ibovespa encerra a semana com decisão de juros do Japão em foco', '2026-12-18T06:00', False),
+    ('Ibovespa e dólar fecham semana em queda; veja os destaques da Bolsa', '2026-12-22T22:39', True),
 ]
 for tit, hora, esperado in casos:
     m = N.velha(tit, quando(hora))
     confere(bool(m) == esperado, f'{"velha" if esperado else "em dia"} · {hora} · {tit[:60]}' + (f' ({m})' if m else ''))
+
+# 2b) memória: o mesmo título com horário novo, mais de 6 h depois, é a mesma matéria
+tit = 'Banco de teste vê Ibovespa a 190 mil pontos e prefere renda fixa em 2027'
+N.VISTAS.clear()
+N.lembrar(tit, quando('2026-12-23T19:00'))
+confere(N.velha(tit, quando('2026-12-23T19:10')) is None, 'mesma manchete minutos depois continua valendo')
+confere('já tinha saído em 23/12 19h00' == N.velha(tit, quando('2026-12-24T12:57')), 'mesma manchete no dia seguinte é barrada')
+N.lembrar(tit, quando('2026-12-24T12:57'))
+confere(N.velha(tit, quando('2026-12-24T20:00')) is not None, 'a primeira data é a que fica guardada')
+N.lembrar('Dólar abre em queda', quando('2026-12-22T09:05'))
+confere(N.velha('Dólar abre em queda', quando('2026-12-23T09:05')) is None, 'título curto, que se repete todo dia, não entra na memória')
+N.VISTAS.clear()
 
 # 3) publieditorial e assunto fora do mercado não pontuam
 for tit in ['Descubra como buscar renda semanal em dólar sem precisar sair do Brasil',
