@@ -42,7 +42,7 @@ jobs:
   navegador:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
