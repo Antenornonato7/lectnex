@@ -2,8 +2,8 @@
    Guarda só os arquivos do app (HTML, CSS, JS, fontes, ícones) para abrir na academia mesmo sem sinal.
    Os treinos ficam no próprio aparelho; nenhuma resposta do Supabase é guardada aqui.
    Atualização controlada: a versão nova espera, o app mostra "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-fit-20261225a';
-const APP = ['./', 'fit.css?v=20261225a', 'fit.js?v=20261225a', 'anim.js?v=20261220a', 'imgs.js?v=20261225a', 'manifest.webmanifest', '../abertura.js?v=20261223a', 'img/abertura.webp', 'img/abertura-marca.png', 'img/vazio-progresso-240.webp', 'img/vazio-progresso-480.webp',
+const VERSAO = 'lx-fit-20261225b';
+const APP = ['./', 'fit.css?v=20261225b', 'fit.js?v=20261225b', 'anim.js?v=20261220a', 'imgs.js?v=20261225a', 'manifest.webmanifest', '../abertura.js?v=20261223a', 'img/abertura.webp', 'img/abertura-marca.png', 'img/vazio-progresso-240.webp', 'img/vazio-progresso-480.webp',
     'icons/icon-180.png?v=20261223d', 'icons/icon-192.png?v=20261223d', 'icons/icon-512.png?v=20261223d', 'icons/maskable-512.png?v=20261223d',
     'fonts/anton-400.woff2', 'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
     '../config.js?v=20261202a', '../vendor/supabase.js?v=2.45.4'];
