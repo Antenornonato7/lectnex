@@ -1,0 +1,17 @@
+# TEMPORÁRIO: prévia da curva com a PYield (apagar antes de juntar na main)
+name: Prévia curva PYield
+on:
+  push:
+    branches: [melhoria/curva-di-pyield]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q --only-binary :all: pyield==0.67.7
+      - run: python3 .github/previa-di/sonda.py
