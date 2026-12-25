@@ -2493,7 +2493,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const txt = E.aberto ? `Pregão aberto · fecha em ${fmtD(E.faltaFechar)}` : E.fase === 'antes' ? `Pregão fechado · abre hoje ${E.abre}`
             : E.motivo ? `Sem pregão hoje · volta ${E.volta.txt}` : `Pregão fechado · abre ${E.volta.txt}`;
         p.classList.toggle('aberto', E.aberto); p.querySelector('span').textContent = txt;
-        p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.txt} (Brasília)` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: a B3 abre às ${E.abre} (Brasília)` : `${txt} (Brasília)`;
+        p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.frase} (Brasília)` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: a B3 abre às ${E.abre} (Brasília)` : `${txt} (Brasília)`;
     }
     function faixa() {
         const f = $('faixa'); if (!f) return;

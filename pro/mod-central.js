@@ -108,7 +108,7 @@
 
     /* ---------- pregão e agenda ---------- */
     function pregao() {
-        const E = PG.estado(), nota = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.txt}.` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: hoje a B3 abre às ${E.abre}.` : '';
+        const E = PG.estado(), nota = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.frase}.` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: hoje a B3 abre às ${E.abre}.` : '';
         const txt = E.aberto ? `aberto · fecha em ${dur(E.faltaFechar)}` : E.fase === 'antes' ? `fechado · abre em ${dur(E.faltaAbrir)}` : E.motivo ? 'sem pregão hoje' : `fechado · abre ${E.volta.txt}`;
         return { aberto: E.aberto, txt, nota };
     }
@@ -119,7 +119,7 @@
         ev.forEach(e => { const m = /^(\d{1,2})h(\d{2})?/.exec(e.hora || ''); const t = m ? +m[1] * 60 + +(m[2] || 0) : null; L.push({ t, n: `${e.pais ? e.pais + ' · ' : ''}${e.evento}`, d: e.consenso ? `consenso ${e.consenso}` : (e.nota || '').slice(0, 70), tag: e.importancia >= 3 ? 'ALTO' : e.importancia === 2 ? 'MÉD' : null, cor: e.importancia >= 3 ? 'neg' : 'warn' }); });
         if (S) { L.push({ t: S.abre, n: 'Abertura do pregão', d: S.especial ? `B3 · ${S.especial}, abre mais tarde` : 'B3 · mini índice e mini dólar', tag: null }); L.push({ t: S.fecha, n: 'Fechamento do pregão', d: 'B3', tag: null }); }
         // feriado: a agenda do site costuma trazer "B3 fechada"; se não trouxer, o calendário do PRO avisa
-        else if (E.motivo && !ev.some(e => /B3 fechada|sem pregão/i.test(e.evento || ''))) L.push({ t: null, n: `${E.motivo} · B3 fechada`, d: `Sem pregão hoje. Volta ${E.volta.txt}.`, tag: null });
+        else if (E.motivo && !ev.some(e => /B3 fechada|sem pregão/i.test(e.evento || ''))) L.push({ t: null, n: `${E.motivo} · B3 fechada`, d: `Sem pregão hoje. Volta ${E.volta.frase}.`, tag: null });
         if (fit && fit.dia && !fit.hoje) L.push({ t: null, n: `Treino ${fit.dia.l} · ${fit.dia.name}`, d: `Lectnex Fit · cerca de ${fit.minutos} min`, tag: 'FIT', cor: 'acc', fit: true });
         L.sort((a, b) => (a.t == null ? 9999 : a.t) - (b.t == null ? 9999 : b.t));
         let prox = L.find(x => x.t != null && x.t > agora);

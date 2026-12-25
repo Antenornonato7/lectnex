@@ -41,7 +41,8 @@
     function volta(iso) {
         const p = proximo(iso); let pula = !!feriado(iso) && !fds(iso);
         for (let d = mais(iso, 1); d < p; d = mais(d, 1)) if (feriado(d) && !fds(d)) pula = true;
-        return { iso: p, txt: `${SEM[semana(p)]} ${pula ? dm(p) + ' ' : ''}${h(sessao(p).abre)}` };
+        const dia = `${SEM[semana(p)]}${pula ? ' ' + dm(p) : ''}`, hora = h(sessao(p).abre);
+        return { iso: p, txt: `${dia} ${hora}`, frase: `${dia} às ${hora}` };   // selo curto e frase do aviso
     }
     /* Estado do pregão de ações agora. fase: antes | aberto | depois | sem. motivo: feriado de hoje (null no fim de semana). */
     function estado(d) {

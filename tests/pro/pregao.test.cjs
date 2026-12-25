@@ -28,7 +28,8 @@ igual(dias('2026-01-01', '2027-12-31').filter(d => util(d) && (S.has(d) || S.has
 const py = JSON.parse(execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,"scripts");import ultimo_pregao as u;print(json.dumps(sorted(set().union(*[u.b3(y) for y in range(2024,2037)]))))'], { cwd: raiz }).toString());
 igual(longe.filter(d => util(d) && py.includes(d) === P.temPregao(d)), [], 'robôs em Python concordam de 2024 a 2036');
 const cal = JSON.parse(ler('data/calendario.json')).eventos.filter(e => /B3 fechada/.test(e.evento || '') && util(e.data)).map(e => e.data);
-igual(cal.filter(d => P.temPregao(d)), [], `agenda do site: ${cal.length} dia(s) "B3 fechada" também sem pregão no PRO`);
+// só avisa: a agenda é escrita todo dia, e um texto errado nela não pode segurar a publicação do site
+{ const x = cal.filter(d => P.temPregao(d)); console.log(x.length ? `aviso agenda do site diz "B3 fechada" em dia de pregão: ${x}` : `ok   agenda do site: ${cal.length} dia(s) "B3 fechada" também sem pregão no PRO`); }
 
 // 3) contratos vigentes iguais aos do site (de manhã, no fechamento e depois dele)
 const dif = []; for (const d of dias('2026-01-01', '2029-12-31')) for (const h of ['10:00', '18:24', '18:25']) {
