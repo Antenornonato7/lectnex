@@ -38,235 +38,164 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261224d">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261225a">
 </head>
-<body data-page="acoes" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
+<body data-page="acoes" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
 
-    <main class="py-8">
+    <div id="lx-next" style="display:none !important"></div>
+    <main class="pt-4 pb-8 md:pt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-            <!-- TÍTULO + BUSCA -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <span class="px-2.5 py-0.5 bg-lect-navy text-white dark:bg-lect-teal font-mono text-[10px] font-bold uppercase tracking-wider border-l-2 border-lect-orange">AÇÕES B3 · DADOS ABERTOS CVM E BANCO CENTRAL</span>
-                    <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">Raio-X da Ação</h1>
-                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">Cotação, gráfico, quais fundos são donos da ação e o que mudou no mês, laboratório de opções e para onde está indo o dinheiro.</p>
-                </div>
-                <!-- ilustração do topo (Gemini, mesma série das capas da Academia) -->
-                <div class="hidden lg:block aspect-[4/3] shrink-0 lx-geo-box" style="width:200px;margin:-12px 0" aria-hidden="true">
-                    <img src="assets/hero/geo-acoes.webp" sizes="200px" width="1200" height="900" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()" class="lx-geo w-full h-full object-contain">
-                </div>
+            <!-- BOLSA (25/12/2026): as cinco ações de maior peso no Ibovespa em cima, depois a ação escolhida, depois todas as outras.
+                 Cada número aparece uma vez. Links antigos (#mapa, #explorar, #donos, #opcoes, #insiders, #fluxo) abrem a aba certa. -->
+            <div class="fu-topo">
+                <h1 class="font-display font-bold">Bolsa</h1>
+                <p id="bo-estado" class="fu-estado"></p>
             </div>
+            <section id="maiores" class="ag-card scroll-mt-28 !mt-0" aria-labelledby="bo-t" data-sem-glossario>
+                <div class="ag-tit"><h2 id="bo-t">Maiores pesos do Ibovespa</h2>
+                    <details class="ag-q"><summary aria-label="De onde vêm os pesos">?</summary><div>
+                        <p><b>Peso</b> é quanto a ação representa na carteira do Ibovespa. Quando uma dessas cinco anda, o índice e o WIN sentem mais.</p>
+                        <p id="bo-peso-fonte">Fonte: carteira do Ibovespa publicada pela B3. A lista troca sozinha quando a ordem muda.</p></div></details>
+                    <span id="bo-quando" class="ag-sub">&nbsp;</span></div>
+                <div id="bo-cinco" class="bo-cinco"></div>
+                <div id="bo-ibov" class="bo-ibov"></div>
+            </section>
 
-            <!-- FICHA -->
-            <div class="term-panel p-5 border-l-4 border-l-lect-teal">
-                <form id="ticker-form" role="search" class="flex items-stretch gap-2 mb-4" onsubmit="return false">
-                    <label class="relative flex-1 min-w-0 sm:max-w-sm"><span class="sr-only">Buscar ação pelo ticker</span>
-                        <i class="ph-bold ph-magnifying-glass text-lect-orange absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input id="ticker-input" type="text" inputmode="text" autocomplete="off" list="ticker-lista" placeholder="Outra ação: PETR4, TAEE11…" class="lx-input !pl-9 uppercase min-h-[44px]">
-                    </label>
+            <!-- AÇÃO ESCOLHIDA -->
+            <section id="ficha" class="ag-card bo-ficha scroll-mt-28" aria-labelledby="st-ticker" data-sem-glossario>
+                <form id="ticker-form" role="search" class="bo-busca" onsubmit="return false">
+                    <label><span class="sr-only">Buscar ação pelo código</span><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                        <input id="ticker-input" type="text" inputmode="text" autocomplete="off" list="ticker-lista" placeholder="Outra ação, ex.: BBAS3" class="lx-input !pl-9 uppercase min-h-[44px]"></label>
                     <datalist id="ticker-lista"></datalist>
-                    <button id="ticker-go" type="submit" class="shrink-0 min-h-[44px] bg-lect-navy dark:bg-lect-tealDark text-white font-mono text-xs font-bold px-4 border-l-2 border-lect-orange uppercase">Analisar</button>
-                    <a href="#explorar" class="hidden sm:inline-flex items-center shrink-0 font-mono text-[11px] text-lect-teal hover:underline">ou explorar por setor ↓</a>
+                    <button id="ticker-go" type="submit">Ver ação</button>
                 </form>
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-200 dark:border-lect-borderDark">
-                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span id="st-ticker" class="font-display text-3xl font-bold">—</span>
-                                <span id="st-sector" class="px-2 py-0.5 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-mono text-[10px] font-bold"></span>
-                                <span id="st-quote-src" class="px-2 py-0.5 bg-slate-500/10 text-slate-500 font-mono text-[10px] font-bold">CARREGANDO…</span>
-                            </div>
-                            <p id="st-name" class="text-xs text-slate-500 mt-0.5"></p>
+                <div class="bo-dados">
+                    <h2 id="st-ticker" class="bo-tk">&nbsp;</h2>
+                    <p id="st-name" class="ag-sub">&nbsp;</p>
+                    <div class="bo-preco"><strong id="st-price">R$ —</strong><b id="st-change">&nbsp;</b></div>
+                    <p id="st-quote-src" class="ag-sub">&nbsp;</p>
+                    <p id="peers" class="bo-rel"><span id="peers-rel">&nbsp;</span><button type="button" id="peers-title" class="ag-lk" hidden></button></p>
+                    <dl id="st-cards" class="bo-num"></dl>
+                    <p class="bo-lks"><a id="lnk-div" href="laboratorio.html?tab=proventos" class="ag-lk">Simular dividendos ›</a><a id="lnk-trade" href="laboratorio.html?tab=trade" class="ag-lk">Comparar com o CDI ›</a></p>
+                </div>
+                <div class="bo-graf"><div id="tv-chart"></div><p class="fu-fonte">Gráfico diário do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>, com atraso.</p></div>
+            </section>
+
+            <nav id="bo-abas" aria-label="Ações, donos, opções e fluxo" class="sticky z-30 -mx-4 sm:mx-0 px-4 sm:px-0 bg-slate-50/95 dark:bg-lect-bgDark/95 backdrop-blur border-b border-slate-200 dark:border-lect-borderDark">
+                <div role="tablist" class="flex gap-1 overflow-x-auto thin-scroll font-mono text-xs font-bold">
+                    <button type="button" role="tab" data-aba="todas" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap"><span class="hidden sm:inline">Todas as ações</span><span class="sm:hidden">Ações</span></button>
+                    <button type="button" role="tab" data-aba="donos" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Fundos<span class="hidden sm:inline"> donos</span></button>
+                    <button type="button" role="tab" data-aba="insiders" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Diretores</button>
+                    <button type="button" role="tab" data-aba="opcoes" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Opções</button>
+                    <button type="button" role="tab" data-aba="fluxo" class="shrink-0 px-3 py-3 border-b-2 border-transparent whitespace-nowrap">Fluxo</button>
+                </div>
+            </nav>
+
+            <!-- TODAS AS AÇÕES: setores, mapa e lista (data/cotacoes.json) -->
+            <section id="todas" data-aba="todas" class="ag-card scroll-mt-28" aria-labelledby="bo-todas-t" data-sem-glossario>
+                <span id="explorar"></span>
+                <div class="ag-tit"><h2 id="bo-todas-t" class="ag-h2">Todas as ações</h2>
+                    <details class="ag-q"><summary aria-label="Como ler o mapa">?</summary><div>
+                        <p><b>Mapa:</b> o tamanho é o valor de mercado, e a cor é a variação do dia. Não mostra entrada nem saída de dinheiro.</p>
+                        <p><b>Setor:</b> a variação é a média das ações dele, com peso pelo valor de mercado.</p>
+                        <p>Preços do Yahoo Finance, com atraso de cerca de 30 minutos.</p></div></details>
+                    <span id="mp-when" class="ag-sub">&nbsp;</span></div>
+                <div id="sector-btns" class="bo-setores" role="group" aria-label="Escolher o setor"></div>
+                <div class="bo-todas">
+                    <div id="mapa" class="scroll-mt-28"><div id="mp-box" class="bo-mapa"></div></div>
+                    <div class="bo-lado">
+                        <div class="bo-ordem" role="group" aria-label="Ordenar a lista">
+                            <button type="button" data-ord="valor">Valor</button><button type="button" data-ord="altas">Altas</button><button type="button" data-ord="baixas">Baixas</button>
                         </div>
-                        <div class="font-mono tabular-nums">
-                            <div id="st-price" class="text-2xl font-bold whitespace-nowrap">R$&nbsp;—</div>
-                            <div id="st-change" class="text-xs font-bold whitespace-nowrap text-slate-500">carregando cotação…</div>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 font-mono text-xs">
-                        <a href="#opcoes" class="px-3.5 py-2 bg-lect-navy text-white border-l-2 border-lect-orange font-semibold inline-flex items-center gap-1.5"><i class="ph-bold ph-function text-lect-tealLight"></i>Laboratório de opções</a>
-                        <a id="lnk-div" href="laboratorio.html?tab=proventos" class="px-3.5 py-2 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-semibold inline-flex items-center gap-1.5"><i class="ph-bold ph-coins text-lect-orange"></i>Simular dividendos</a>
-                        <a id="lnk-trade" href="laboratorio.html?tab=trade" class="px-3.5 py-2 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-semibold inline-flex items-center gap-1.5"><i class="ph-bold ph-calculator text-lect-teal"></i>Compra/venda vs. CDI</a>
+                        <ul id="bo-lista" class="bo-lista thin-scroll" tabindex="0" aria-label="Lista de ações"></ul>
+                        <button type="button" id="bo-mais" class="ag-lk ag-mais" hidden></button>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 font-mono tabular-nums text-xs" id="st-cards"></div>
-            </div>
+                <p class="ag-fonte2">Não achou a ação? Digite o código na busca acima ou veja <a href="acoes/" class="bo-a">as páginas de todas as ações com fundos donos</a>.</p>
+                <div id="mp-tip" class="hidden fixed z-50 pointer-events-none px-3 py-2 bg-lect-navy text-white text-xs font-mono shadow-xl border-l-2 border-lect-orange"></div>
+            </section>
 
-            <!-- GRÁFICO -->
-            <div class="term-panel overflow-hidden">
-                <div class="panel-head">
-                    <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-chart-line text-lect-orange"></i>Gráfico <span id="chart-ticker"></span></span>
-                    <span class="font-mono text-[10px] text-slate-300">TRADINGVIEW · B3 COM ATRASO</span>
+            <!-- FUNDOS DONOS (CVM) -->
+            <section id="donos" data-aba="donos" class="ag-card scroll-mt-28" aria-labelledby="own-t">
+                <div class="ag-tit"><h2 id="own-t" class="ag-h2">Fundos donos de <span data-tk></span></h2><span id="cvm-ref" class="ag-sub">&nbsp;</span></div>
+                <p id="own-resumo" class="ag-txt"></p>
+                <div class="bo-ordem bo-ordem-c" id="own-tabs" role="group" aria-label="Escolher a lista de fundos">
+                    <button type="button" data-t="holders">Maiores donos</button><button type="button" data-t="buyers">Aumentaram</button><button type="button" data-t="sellers">Reduziram</button>
                 </div>
-                <div id="tv-chart" class="h-[440px]"></div>
-            </div>
+                <div id="own-body" class="bo-fundos"></div>
+                <p class="ag-fonte2"><a id="own-page" href="acoes/" class="bo-a">Ver os fundos donos de todas as ações</a></p>
+                <details class="bo-abre"><summary>Como ler e de onde vem</summary><p class="ag-txt">São as carteiras que os fundos de investimento declaram à CVM. Um fundo pode pedir sigilo por um tempo, e por isso o mês de referência fica alguns meses atrás. Mostra a posição de médio prazo das gestoras, não o fluxo do dia. Fonte: <a class="bo-a" href="https://dados.cvm.gov.br/dataset/fi-doc-cda" target="_blank" rel="noopener">dados abertos da CVM</a> (licença ODbL).</p></details>
+            </section>
 
-            <!-- SETOR HOJE (dados coletados pelo Lectnex: data/cotacoes.json) -->
-            <div id="peers" class="hidden term-panel p-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span class="term-label font-bold flex items-center gap-1.5"><i class="ph-bold ph-squares-four text-lect-teal"></i><span id="peers-title">NO SETOR HOJE</span></span>
-                    <span id="peers-rel" class="font-mono text-[11px]"></span>
+            <!-- DIRETORES E CONTROLADORES (data/insiders.json, CVM) -->
+            <section id="insiders" data-aba="insiders" class="scroll-mt-28 space-y-4" aria-labelledby="in-t">
+                <div class="bo-dupla">
+                    <div class="ag-card">
+                        <div class="ag-tit"><h2 id="in-t" class="ag-h2">Diretores e controladores de <span data-tk></span></h2><span class="ag-sub">últimos 6 meses</span></div>
+                        <div id="in-acao" class="bo-ins"><p class="ag-txt">Carregando os dados da CVM…</p></div>
+                    </div>
+                    <div class="ag-card">
+                        <div class="ag-tit"><h2 class="ag-h2">Quem mais negociou em <span id="in-mes">—</span></h2><span id="in-n" class="ag-sub">&nbsp;</span></div>
+                        <div class="bo-ordem bo-ordem-c" id="in-tabs" role="group" aria-label="Escolher o ranking"><button type="button" data-t="compras">Mais compraram</button><button type="button" data-t="vendas">Mais venderam</button></div>
+                        <div id="in-rank" class="bo-rank"></div>
+                        <p class="ag-fonte2"><a href="insiders/" class="bo-a">Ranking e histórico de todas as empresas</a></p>
+                    </div>
                 </div>
-                <div id="peers-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5"></div>
-            </div>
+                <details class="ag-abre"><summary>Como ler e de onde vem</summary>
+                    <div class="ag-txt"><p>Todo mês, diretores, conselheiros e controladores informam à CVM o que negociaram das ações da própria empresa. Compra de quem conhece a empresa por dentro costuma chamar atenção. Venda tem muitos motivos (imposto, diversificação, venda programada) e diz menos.</p>
+                    <p>O saldo é compras menos vendas à vista. Não entram ações de plano de remuneração, empréstimo, subscrição ou herança. As empresas entregam até o dia 10 do mês seguinte. Valores declarados podem ter erro de digitação: abra o documento antes de concluir. Conteúdo educacional, não é recomendação. Fonte: <a class="bo-a" href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo" target="_blank" rel="noopener">CVM, valores mobiliários negociados e detidos</a> (art. 11 da Resolução CVM 44, licença ODbL).</p></div></details>
+            </section>
 
-            <div data-lx-news="chamada" data-titulo="Acompanhe o setor e o mercado todo dia antes da abertura." class="hidden"></div>
-
-            <!-- EXPLORAR POR SETOR: lista completa (fica depois da análise) -->
-            <details id="explorar" class="term-panel scroll-mt-28 group">
-                <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 min-h-[44px]"><span class="term-label font-bold !mb-0 flex items-center gap-2"><i class="ph-bold ph-squares-four text-lect-teal"></i>Explorar por setor <span id="explorar-qtd" class="font-normal text-slate-500 normal-case"></span></span><i class="ph-bold ph-caret-down text-slate-400 group-open:rotate-180 transition-transform"></i></summary>
-                <div class="px-4 pb-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200 dark:border-lect-borderDark">
-                    <span class="font-mono text-[11px] text-slate-500">Ações de alta liquidez · toque para analisar</span>
-                    <div id="sector-btns" class="flex flex-wrap gap-1 font-mono text-[10px]"></div>
+            <!-- LABORATÓRIO DE OPÇÕES -->
+            <section id="opcoes" data-aba="opcoes" class="ag-card scroll-mt-28" aria-labelledby="op-t">
+                <div class="ag-tit"><h2 id="op-t" class="ag-h2">Laboratório de opções de <span data-tk></span></h2><span class="ag-sub">preços teóricos</span></div>
+                <div class="bo-op-campos">
+                    <label><span>Estratégia</span><select id="op-strat" class="lx-input"></select></label>
+                    <label><span>Preço da ação</span><input id="op-spot" type="number" step="0.01" class="lx-input"></label>
+                    <label><span>Vencimento</span><select id="op-exp" class="lx-input"></select></label>
+                    <label><span>Volatilidade %</span><input id="op-vol" type="number" step="1" min="1" value="30" class="lx-input"></label>
+                    <label><span>Juros (CDI) %</span><input id="op-rate" type="number" step="0.05" class="lx-input"></label>
                 </div>
-                <div id="pills" class="flex flex-wrap gap-1.5 font-mono text-xs"></div>
-            </div>
-            </details>
-
-            <!-- MAPA DA BOLSA — data/cotacoes.json (campo "mapa"), de hora em hora no pregão (veio do Mercado Hoje em 28/11/2026) -->
-            <section id="mapa" class="hidden scroll-mt-28">
-        <div>
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
-                <div>
-                    <span class="term-label text-lect-teal font-bold">AÇÃO POR AÇÃO · B3</span>
-                    <h2 class="font-display text-2xl font-bold">Mapa da bolsa</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Tamanho = valor de mercado · cor = variação de preço no dia (não é fluxo de dinheiro). Toque ou passe o cursor para detalhes; clique para analisar a ação aqui.</p>
+                <div class="bo-op">
+                    <div>
+                        <div id="op-summary" class="bo-op-res"></div>
+                        <p id="op-edu" class="ag-txt"></p>
+                    </div>
+                    <div id="op-chart" class="bo-caixa"></div>
                 </div>
-                <div class="flex flex-col items-end gap-1.5">
-                    <div class="flex items-center gap-0.5 font-mono text-[10px]" id="mp-legend"></div>
-                    <span id="mp-when" class="font-mono text-[10px] text-slate-500"></span>
+                <p class="ag-sub sm:hidden">Role a tabela para o lado para ver prêmio, delta, gama, theta e vega.</p>
+                <div class="overflow-x-auto thin-scroll" tabindex="0" role="region" aria-label="Pernas da estratégia e gregas">
+                    <table class="bo-op-tab">
+                        <thead><tr><th>Perna</th><th>Strike</th><th>Lotes</th><th>Prêmio teórico</th><th>Delta</th><th>Gama</th><th>Theta/dia</th><th>Vega/1%</th></tr></thead>
+                        <tbody id="op-legs"></tbody>
+                    </table>
                 </div>
-            </div>
-            <div id="mp-sectors" class="hidden"></div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-                <div id="mp-box" class="lg:col-span-9 relative w-full h-[440px] sm:h-[480px] bg-slate-200 dark:bg-lect-borderDark overflow-hidden select-none"></div>
-                <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-3 lg:h-[480px]">
-                    <div class="term-panel flex flex-col min-h-0"><div class="px-3 py-2.5 border-b border-slate-200 dark:border-lect-borderDark flex items-center justify-center gap-1.5 term-label font-bold !text-emerald-600 dark:!text-emerald-400"><i class="ph-bold ph-trend-up"></i>MAIORES ALTAS</div><div id="mp-top" class="flex-1 flex flex-col justify-around divide-y divide-slate-100 dark:divide-lect-borderDark"></div></div>
-                    <div class="term-panel flex flex-col min-h-0"><div class="px-3 py-2.5 border-b border-slate-200 dark:border-lect-borderDark flex items-center justify-center gap-1.5 term-label font-bold !text-rose-600 dark:!text-rose-400"><i class="ph-bold ph-trend-down"></i>MAIORES BAIXAS</div><div id="mp-bottom" class="flex-1 flex flex-col justify-around divide-y divide-slate-100 dark:divide-lect-borderDark"></div></div>
-                </div>
-            </div>
-            <p class="mt-2 text-[10px] font-mono text-slate-500"><i class="ph-fill ph-lightning text-lect-orange"></i> = movimento de 5% ou mais no dia · dados com atraso de ~30 min (Yahoo Finance, coletados pelo Lectnex)</p>
-            <div id="mp-tip" class="hidden fixed z-50 pointer-events-none px-3 py-2 bg-lect-navy text-white text-xs font-mono shadow-xl border-l-2 border-lect-orange"></div>
-        </div>
-    </section>
-
-            <!-- FUNDOS DONOS + LABORATÓRIO DE OPÇÕES -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-                <section id="donos" class="lg:col-span-5 term-panel overflow-hidden scroll-mt-28">
-                    <div class="panel-head">
-                        <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-buildings text-lect-orange"></i>Quem é dono da ação</span>
-                        <span id="cvm-ref" class="font-mono text-[10px] text-slate-300">FUNDOS · CVM</span>
-                    </div>
-                    <div class="flex font-mono text-[11px] border-b border-slate-200 dark:border-lect-borderDark" id="own-tabs">
-                        <button data-t="holders" class="flex-1 py-2.5 font-bold">Maiores detentores</button>
-                        <button data-t="buyers" class="flex-1 py-2.5 font-bold">Aumentaram</button>
-                        <button data-t="sellers" class="flex-1 py-2.5 font-bold">Reduziram</button>
-                    </div>
-                    <div id="own-body" class="divide-y divide-slate-100 dark:divide-lect-borderDark font-mono tabular-nums text-xs min-h-[200px]"></div>
-                    <div class="p-3 bg-slate-50 dark:bg-lect-bgDark border-t border-slate-200 dark:border-lect-borderDark text-[11px] text-slate-500 leading-relaxed">
-                        Carteiras declaradas pelos fundos de investimento à CVM (CDA). Fundos podem pedir sigilo temporário de posições, por isso o mês de referência fica alguns meses atrás. Mostra o posicionamento de médio prazo das gestoras, não o fluxo do dia. <a id="own-page" href="acoes/" class="text-lect-teal underline font-semibold">Ver os fundos donos de todas as ações →</a> Fonte: <a class="text-lect-teal underline" href="https://dados.cvm.gov.br/dataset/fi-doc-cda" target="_blank" rel="noopener">dados.cvm.gov.br</a> (licença ODbL).
-                    </div>
-                </section>
-
-                <section id="opcoes" class="lg:col-span-7 term-panel overflow-hidden scroll-mt-28">
-                    <div class="panel-head">
-                        <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-function text-lect-tealLight"></i>Laboratório de Opções</span>
-                        <span class="font-mono text-[10px] text-slate-300">BLACK-SCHOLES · GREGAS · PAYOFF</span>
-                    </div>
-                    <div class="p-4 grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs border-b border-slate-200 dark:border-lect-borderDark">
-                        <label class="col-span-2 sm:col-span-1"><span class="term-label block mb-1">Estratégia</span><select id="op-strat" class="lx-input"></select></label>
-                        <label><span class="term-label block mb-1">Preço da ação</span><input id="op-spot" type="number" step="0.01" class="lx-input"></label>
-                        <label><span class="term-label block mb-1">Vencimento</span><select id="op-exp" class="lx-input"></select></label>
-                        <label><span class="term-label block mb-1">Volatilidade %</span><input id="op-vol" type="number" step="1" min="1" value="30" class="lx-input"></label>
-                        <label><span class="term-label block mb-1">Juros (CDI) %</span><input id="op-rate" type="number" step="0.05" class="lx-input"></label>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left font-mono tabular-nums text-xs min-w-[640px]">
-                            <thead class="quote-head uppercase"><tr><th class="py-2 px-3">Perna</th><th class="py-2 px-2">Strike</th><th class="py-2 px-2">Lotes</th><th class="py-2 px-2">Prêmio teórico</th><th class="py-2 px-2">Delta</th><th class="py-2 px-2">Gama</th><th class="py-2 px-2">Theta/dia</th><th class="py-2 px-2">Vega/1%</th></tr></thead>
-                            <tbody id="op-legs" class="divide-y divide-slate-200 dark:divide-lect-borderDark"></tbody>
-                        </table>
-                    </div>
-                    <div class="p-4 space-y-4">
-                        <div id="op-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums text-xs"></div>
-                        <div id="op-chart" class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-2"></div>
-                        <p id="op-edu" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-                        <p class="text-[11px] text-slate-500">Preços teóricos pelo modelo de Black-Scholes (opção europeia, sem dividendos); prêmios de mercado variam com oferta e demanda. Lote padrão: 100 ações. Posições em aberto oficiais de cada série: <a class="text-lect-teal underline" href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/mercado-de-derivativos/contratos-em-aberto/" target="_blank" rel="noopener">B3 → contratos em aberto</a>.</p>
-                    </div>
-                </section>
-            </div>
-
-            <!-- DIRETORES E CONTROLADORES — data/insiders.json (coletor/insiders.py, dados abertos da CVM) -->
-            <section id="insiders" class="hidden scroll-mt-28">
-                <div class="mb-4">
-                    <span class="term-label text-lect-orange font-bold">QUEM ESTÁ DENTRO DA EMPRESA · CVM</span>
-                    <h2 class="font-display text-2xl font-bold">Diretores e controladores: compraram ou venderam?</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">Todo mês, diretores, conselheiros e controladores informam à CVM o que negociaram das ações da própria empresa. Compra de quem conhece a empresa por dentro costuma chamar atenção; venda tem muitos motivos (impostos, diversificação, venda programada) e diz menos.</p>
-                </div>
-                <!-- desktop: "Na ação" em cima à esquerda, "Como ler" ocupa o resto da coluna até o fim do ranking (sem buraco); celular: Na ação → ranking → Como ler -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-6">
-                    <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 self-start term-panel overflow-hidden">
-                        <div class="panel-head">
-                            <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-user-circle text-lect-orange"></i>Na ação&nbsp;<span id="in-tk"></span></span>
-                            <span class="font-mono text-[10px] text-slate-300">ÚLTIMOS 6 MESES</span>
-                        </div>
-                        <div id="in-acao" class="font-mono tabular-nums text-xs"></div>
-                    </div>
-                    <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 self-start term-panel overflow-hidden">
-                        <div class="panel-head">
-                            <span class="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2"><i class="ph-bold ph-ranking text-lect-tealLight"></i><span class="whitespace-nowrap">Ranking · <span id="in-mes"></span></span></span>
-                            <span id="in-n" class="font-mono text-[10px] text-slate-300"></span>
-                        </div>
-                        <div class="flex font-mono text-[11px] border-b border-slate-200 dark:border-lect-borderDark" id="in-tabs">
-                            <button data-t="compras" class="flex-1 py-2.5 font-bold min-h-[44px]">Mais compraram</button>
-                            <button data-t="vendas" class="flex-1 py-2.5 font-bold min-h-[44px]">Mais venderam</button>
-                        </div>
-                        <div id="in-rank" class="divide-y divide-slate-100 dark:divide-lect-borderDark font-mono tabular-nums text-xs"></div>
-                    </div>
-                    <aside class="lg:col-span-5 lg:col-start-1 lg:row-start-2 term-panel p-4 flex flex-col gap-3" aria-label="Como ler os dados de diretores e controladores">
-                        <span class="term-label font-bold !mb-0 inline-flex items-center gap-2"><i class="ph-bold ph-info text-lect-teal"></i>Como ler</span>
-                        <p class="text-[12px] text-slate-600 dark:text-slate-400 leading-relaxed">Saldo = compras − vendas à vista de ações e units da própria companhia, somando diretoria, conselhos e controladores (e pessoas ligadas a eles), conforme declarado pela empresa. Não entram ações de plano de remuneração, empréstimo, subscrição ou herança. As empresas entregam até o dia 10 do mês seguinte, então o mês mais recente fica um pouco atrás. Valores declarados podem ter erro de digitação: abra o documento antes de concluir. Conteúdo educacional, não é recomendação. Fonte: <a class="text-lect-teal underline" href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo" target="_blank" rel="noopener">CVM · Valores Mobiliários Negociados e Detidos</a> (art. 11 da Resolução CVM 44, licença ODbL).</p>
-                        <a href="insiders/" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-lect-teal hover:underline">Ranking e histórico de todas as empresas →</a>
-                    </aside>
-                </div>
+                <details class="bo-abre"><summary>De onde vêm estes preços</summary><p class="ag-txt">Modelo de Black-Scholes, para opção europeia e sem dividendos. O prêmio de mercado varia com a oferta e a demanda. Lote padrão: 100 ações. As posições em aberto oficiais de cada série estão na <a class="bo-a" href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/mercado-de-derivativos/contratos-em-aberto/" target="_blank" rel="noopener">página de contratos em aberto da B3</a>.</p></details>
             </section>
 
             <!-- PARA ONDE VAI O DINHEIRO -->
-            <section id="fluxo" class="scroll-mt-28">
-                <div class="mb-4">
-                    <span class="term-label text-lect-orange font-bold">FLUXO DE CAPITAL · DADOS OFICIAIS</span>
-                    <h2 class="font-display text-2xl font-bold">Para onde vai o dinheiro</h2>
+            <section id="fluxo" data-aba="fluxo" class="bo-dupla scroll-mt-28">
+                <div class="ag-card">
+                    <h2 class="ag-h2">Estrangeiro na bolsa brasileira</h2>
+                    <p class="ag-sub">Entrada líquida por mês, em US$ milhões</p>
+                    <div id="fx-foreign" class="bo-caixa"><p class="ag-txt">Carregando a série do Banco Central…</p></div>
+                    <p id="fx-foreign-txt" class="ag-txt"></p>
+                    <p class="ag-fonte2">Fonte: Banco Central, balanço de pagamentos (SGS 22927). Dado mensal.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="term-panel p-5 min-w-0">
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div>
-                                <span class="term-label">CAPITAL ESTRANGEIRO EM AÇÕES BRASILEIRAS</span>
-                                <h3 class="font-display text-lg font-bold">Entrada líquida mensal (US$ milhões)</h3>
-                            </div>
-                            <span class="src-tag text-right">BCB · SGS 22927<br>BALANÇO DE PAGAMENTOS</span>
-                        </div>
-                        <div id="fx-foreign" class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-2 min-h-[200px]"><p class="p-4 text-xs text-slate-500">Carregando série do Banco Central…</p></div>
-                        <p id="fx-foreign-txt" class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
-                    </div>
-                    <div class="term-panel p-5 min-w-0">
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div>
-                                <span class="term-label">INVESTIDOR LOCAL</span>
-                                <h3 class="font-display text-lg font-bold">Captação líquida dos fundos de ações (R$ milhões/dia)</h3>
-                            </div>
-                            <span class="src-tag text-right">CVM · INFORME DIÁRIO</span>
-                        </div>
-                        <div id="fx-local" class="bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark p-2 min-h-[200px]"></div>
-                        <p id="fx-local-txt" class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
-                    </div>
+                <div class="ag-card">
+                    <h2 class="ag-h2">Fundos de ações</h2>
+                    <p class="ag-sub">Captação líquida por dia, em R$ milhões</p>
+                    <div id="fx-local" class="bo-caixa"></div>
+                    <p id="fx-local-txt" class="ag-txt"></p>
+                    <p class="ag-fonte2">Fonte: CVM, informe diário dos fundos.</p>
                 </div>
             </section>
+
+            <div data-lx-news="chamada" data-titulo="Acompanhe o mercado todo dia antes da abertura." class="hidden"></div>
         </div>
     </main>
 
@@ -279,36 +208,66 @@
 
         /* ================= CATÁLOGO ================= */
         const CATALOG = [
-            ['PETR4', 'Petrobras PN', 'Commodities'], ['PETR3', 'Petrobras ON', 'Commodities'], ['VALE3', 'Vale ON', 'Commodities'], ['PRIO3', 'PRIO ON', 'Commodities'],
-            ['SUZB3', 'Suzano ON', 'Commodities'], ['GGBR4', 'Gerdau PN', 'Commodities'], ['CSNA3', 'CSN ON', 'Commodities'],
-            ['VBBR3', 'Vibra Energia ON', 'Commodities'],
-            ['ITUB4', 'Itaú Unibanco PN', 'Bancos'], ['BBAS3', 'Banco do Brasil ON', 'Bancos'], ['BBDC4', 'Bradesco PN', 'Bancos'],
-            ['B3SA3', 'B3 ON', 'Bancos'], ['BPAC11', 'BTG Pactual Unit', 'Bancos'], ['ITSA4', 'Itaúsa PN', 'Bancos'], ['BBSE3', 'BB Seguridade ON', 'Bancos'],
-            ['AXIA3', 'Axia Energia ON (ex-Eletrobras)', 'Elétricas'], ['TAEE11', 'Taesa Unit', 'Elétricas'], ['EQTL3', 'Equatorial ON', 'Elétricas'],
-            ['SBSP3', 'Sabesp ON', 'Elétricas'], ['CMIG4', 'Cemig PN', 'Elétricas'], ['CPLE3', 'Copel ON', 'Elétricas'],
-            ['ABEV3', 'Ambev ON', 'Consumo'], ['RENT3', 'Localiza ON', 'Consumo'], ['LREN3', 'Lojas Renner ON', 'Consumo'],
-            ['MGLU3', 'Magazine Luiza ON', 'Consumo'], ['RADL3', 'Raia Drogasil ON', 'Consumo'], ['ASAI3', 'Assaí ON', 'Consumo'], ['HAPV3', 'Hapvida ON', 'Consumo'],
-            ['WEGE3', 'WEG ON', 'Indústria'], ['EMBJ3', 'Embraer ON', 'Indústria'], ['TOTS3', 'TOTVS ON', 'Indústria'],
-            ['RAIL3', 'Rumo ON', 'Indústria'], ['VIVT3', 'Vivo ON', 'Indústria']
+            ['PETR4', 'Petrobras PN', 'Petróleo e gás'], ['PETR3', 'Petrobras ON', 'Petróleo e gás'], ['PRIO3', 'PRIO ON', 'Petróleo e gás'], ['VBBR3', 'Vibra Energia ON', 'Petróleo e gás'], ['UGPA3', 'Ultrapar ON', 'Petróleo e gás'], ['CSAN3', 'Cosan ON', 'Petróleo e gás'],
+            ['VALE3', 'Vale ON', 'Mineração e siderurgia'], ['GGBR4', 'Gerdau PN', 'Mineração e siderurgia'], ['CMIN3', 'CSN Mineração ON', 'Mineração e siderurgia'], ['CSNA3', 'CSN ON', 'Mineração e siderurgia'],
+            ['ITUB4', 'Itaú Unibanco PN', 'Bancos e financeiro'], ['BBDC4', 'Bradesco PN', 'Bancos e financeiro'], ['BBAS3', 'Banco do Brasil ON', 'Bancos e financeiro'], ['ITSA4', 'Itaúsa PN', 'Bancos e financeiro'],
+            ['BPAC11', 'BTG Pactual Unit', 'Bancos e financeiro'], ['B3SA3', 'B3 ON', 'Bancos e financeiro'], ['BBSE3', 'BB Seguridade ON', 'Bancos e financeiro'], ['CXSE3', 'Caixa Seguridade ON', 'Bancos e financeiro'],
+            ['AXIA3', 'Axia Energia ON (ex-Eletrobras)', 'Energia e saneamento'], ['SBSP3', 'Sabesp ON', 'Energia e saneamento'], ['EQTL3', 'Equatorial ON', 'Energia e saneamento'], ['CMIG4', 'Cemig PN', 'Energia e saneamento'],
+            ['ENEV3', 'Eneva ON', 'Energia e saneamento'], ['TAEE11', 'Taesa Unit', 'Energia e saneamento'], ['CPLE3', 'Copel ON', 'Energia e saneamento'],
+            ['ABEV3', 'Ambev ON', 'Consumo e varejo'], ['LREN3', 'Lojas Renner ON', 'Consumo e varejo'], ['MGLU3', 'Magazine Luiza ON', 'Consumo e varejo'], ['ASAI3', 'Assaí ON', 'Consumo e varejo'], ['RADL3', 'Raia Drogasil ON', 'Consumo e varejo'],
+            ['WEGE3', 'WEG ON', 'Indústria e serviços'], ['EMBJ3', 'Embraer ON', 'Indústria e serviços'], ['RENT3', 'Localiza ON', 'Indústria e serviços'], ['TOTS3', 'TOTVS ON', 'Indústria e serviços'], ['RAIL3', 'Rumo ON', 'Indústria e serviços'],
+            ['RDOR3', 'Rede D’Or ON', 'Saúde'], ['HAPV3', 'Hapvida ON', 'Saúde'], ['SUZB3', 'Suzano ON', 'Papel e celulose'], ['KLBN11', 'Klabin Unit', 'Papel e celulose'], ['VIVT3', 'Vivo ON', 'Telecom'], ['TIMS3', 'TIM ON', 'Telecom']
         ].map(([ticker, name, sector]) => ({ ticker, name, sector }));
-        const SECTORS = [['all', 'Todas'], ['Commodities', 'Commodities'], ['Bancos', 'Bancos & Fin.'], ['Elétricas', 'Elétricas & Saneam.'], ['Consumo', 'Consumo'], ['Indústria', 'Indústria & Tech']];
-        let sector = 'all', current = null;
+        // códigos que mudaram na B3: link antigo continua abrindo a empresa
+        const VIROU = { ELET3: 'AXIA3', EMBR3: 'EMBJ3', CPLE6: 'CPLE3' };
+        // reserva se data/amplitude.json não carregar (carteira do Ibovespa de 28/12/2026)
+        const PESOS_RESERVA = [['ITUB4', 9.06], ['VALE3', 8.79], ['PETR4', 7.83], ['AXIA3', 4.91], ['PETR3', 4.89]].map(([tk, part]) => ({ tk, part }));
+        let sector = 'todos', current = null, amp = null, series = null;
         const quotes = {};
         let cvm = null;
+        const daLista = t => CATALOG.find(c => c.ticker === t), semParenteses = n => String(n || '').replace(/\s*\(.*\)/, '');
+        const sinal = v => v > 0 ? '+' : v < 0 ? '−' : '', pct = v => v == null ? '—' : `${sinal(v)}${LX.num(Math.abs(v), 2)}%`, cor = v => v > 0 ? 'bo-pos' : v < 0 ? 'bo-neg' : 'bo-neu';
 
-        function renderSectors() {
-            $('sector-btns').innerHTML = SECTORS.map(([k, l]) => `<button data-s="${k}" class="px-2.5 py-1 ${sector === k ? 'bg-lect-navy text-white font-bold' : 'bg-slate-100 dark:bg-lect-bgDark text-slate-600 dark:text-slate-300'}">${l}</button>`).join('');
-            document.querySelectorAll('#sector-btns button').forEach(b => b.onclick = () => { sector = b.dataset.s; renderSectors(); renderPills(); });
+        /* ================= HORÁRIO DA COTAÇÃO: "hoje, 14h30, atraso de 30 min" só com o pregão andando; senão, de qual fechamento é ================= */
+        const hojeUtil = () => LX.isBusinessDay(LX.todayBRT());
+        const diaBRT = t => { const [d, m, y] = t.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).split('/'); return new Date(+y, m - 1, +d); };
+        function momento(t) {
+            if (!t || isNaN(t)) return '';
+            let d = diaBRT(t); while (!LX.isBusinessDay(d)) d = LX.addDays(d, -1);
+            const hoje = LX.iso(d) === LX.iso(LX.todayBRT()), min = LX.estadoMercado().minAgora;
+            return hoje && min < LX.sessions.b3.close + 30 ? `hoje, ${t.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h')}, atraso de ~30 min` : `fechamento de ${LX.weekday(d)} ${LX.brShort(d)}`;
         }
-        const escolherPill = t => { load(t, { push: true }); document.getElementById('st-ticker').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-        function renderPills() {
-            $('pills').innerHTML = CATALOG.filter(c => sector === 'all' || c.sector === sector).map(c => {
-                const q = quotes[c.ticker], on = current && current.ticker === c.ticker;
-                const chg = q && q.ok && q.change != null ? `<span class="${q.change >= 0 ? 'text-emerald-500' : 'text-rose-500'} text-[10px] font-semibold">${LX.pct(q.change, 2, true)}</span>` : '';
-                return `<button data-t="${c.ticker}" class="px-3 py-1.5 flex items-center gap-1.5 ${on ? 'bg-lect-navy text-white border-l-2 border-lect-orange font-bold' : 'bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark hover:border-lect-teal'}">${c.ticker}${chg}</button>`;
+        function estado() {
+            const s = LX.sessions.b3, e = LX.estadoMercado(), min = e.minAgora, util = hojeUtil();
+            const fase = !util ? 'sem' : min < s.open ? 'pre' : min < s.close ? 'aberto' : 'pos', volta = `volta ${LX.weekday(e.reabre)} ${LX.brShort(e.reabre)}, ${e.abreAcoes}`;
+            const T = { aberto: ['Bolsa aberta', `ações até ${e.fechaAcoes}`], pre: [`Bolsa abre às ${e.abreAcoes}`, ''], pos: ['Bolsa encerrada', util ? '' : volta], sem: ['Bolsa fechada hoje', volta] }[fase];
+            $('bo-estado').dataset.fase = fase;
+            $('bo-estado').innerHTML = `<i aria-hidden="true"></i><strong>${T[0]}</strong>${T[1] ? `<span>${T[1]}</span>` : ''}`;
+        }
+
+        /* ================= AS CINCO DE MAIOR PESO (data/amplitude.json: carteira do dia da B3) ================= */
+        const cinco = () => (amp && amp.pesos && amp.pesos.length >= 5 ? amp.pesos : PESOS_RESERVA).slice(0, 5);
+        function risco(tk, q) {
+            const s = series && series.acoes && series.acoes[tk]; if (!s || !s.pontos || s.pontos.length < 5) return '';
+            const W = 120, H = 36, vs = s.pontos.map(p => p[1]).concat(s.anterior || []), mn = Math.min(...vs), mx = Math.max(...vs), y = v => 3 + (mx - v) / ((mx - mn) || 1) * (H - 6);
+            const a = LX.sessions.b3.open, z = LX.sessions.b3.close, x = h => Math.max(0, Math.min(1, (+h.slice(0, 2) * 60 + +h.slice(3) - a) / (z - a))) * W;
+            return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" class="${cor(q && q.change)}">${s.anterior ? `<line x1="0" x2="${W}" y1="${y(s.anterior).toFixed(1)}" y2="${y(s.anterior).toFixed(1)}"/>` : ''}<polyline points="${s.pontos.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}"/></svg>`;
+        }
+        function renderCinco() {
+            const P = cinco(), html = P.map(p => {
+                const q = quotes[p.tk], ok = q && q.ok, c = daLista(p.tk), nome = c ? semParenteses(c.name) : p.nome || '';
+                return `<button type="button" data-cinco="${LX.esc(p.tk)}" aria-pressed="${!!current && current.ticker === p.tk}"><span class="bo-c-id"><strong>${LX.esc(p.tk)}</strong><span>${LX.esc(nome)}</span></span><span class="bo-c-peso">peso ${LX.num(p.part, 1)}%</span><span class="bo-c-g">${risco(p.tk, q)}</span><span class="bo-c-v"><strong>${ok ? 'R$ ' + LX.num(q.price) : '—'}</strong><b class="${cor(ok ? q.change : 0)}">${ok ? pct(q.change) : '—'}</b></span></button>`;
             }).join('');
-            document.querySelectorAll('#pills button').forEach(b => b.onclick = () => escolherPill(b.dataset.t));
+            const box = $('bo-cinco'); if (box.dataset.h !== html) { box.dataset.h = html; const foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.cinco; box.innerHTML = html; if (foco) { const b = box.querySelector(`[data-cinco="${foco}"]`); if (b) b.focus(); } }
+            if (amp && amp.pesos && amp.carteira_data) { const [d, m, y] = amp.carteira_data.split('/'); $('bo-peso-fonte').textContent = `Fonte: carteira do Ibovespa de ${d}/${m}/20${y}, publicada pela B3. Juntas, as cinco são ${LX.num(P.reduce((s, x) => s + x.part, 0), 0)}% do índice. A lista troca sozinha quando a ordem muda.`; }
+            const ib = snap && (snap.itens || []).find(x => x.ticker === 'IBOV'), tib = ib && ib.hora ? new Date(ib.hora) : null;
+            if (snap) $('bo-quando').textContent = momento(snap.atualizado_em ? new Date(snap.atualizado_em) : null);
+            if (!ib) return;
+            // sobem e caem só quando são do mesmo pregão do Ibovespa mostrado
+            const T = amp && amp.total && tib && amp.pregao === LX.iso(diaBRT(tib)) ? amp.total : 0;
+            $('bo-ibov').innerHTML = `<p><span>Ibovespa</span> <strong>${LX.num(ib.preco, 0)}</strong> <b class="${cor(ib.var_pct)}">${pct(ib.var_pct)}</b></p>${T ? `<div class="bo-barra" aria-hidden="true"><i class="s" style="width:${(100 * amp.sobem / T).toFixed(1)}%"></i><i class="e" style="width:${(100 * amp.estaveis / T).toFixed(1)}%"></i><i class="c"></i></div><p class="bo-leg"><span class="bo-pos">${amp.sobem} sobem</span><span class="bo-neg">${amp.caem} caem</span></p>` : ''}`;
         }
+        $('bo-cinco').addEventListener('click', ev => { const b = ev.target.closest('[data-cinco]'); if (b) escolherAcao(b.dataset.cinco); });
 
         /* ================= COTAÇÃO ================= */
         // 1) Snapshot coletado pelo Lectnex a cada 30 min (data/cotacoes.json): preço, faixa de 52 semanas e volume (Yahoo)
@@ -329,8 +288,13 @@
                 (d.outras || []).forEach(x => put(x, x.hora ? new Date(x.hora) : to));
                 (d.mapa || []).forEach(x => put(x, tm));
                 (d.itens || []).forEach(x => put(x, t));
-                renderPills(); if (current) { renderQuote(); renderCards(); renderPeers(); if (quotes[current.ticker]) syncSpot(); }
-            }).catch(() => { });
+                document.dispatchEvent(new CustomEvent('bo:cotacoes'));
+                if (current) { renderQuote(); renderCards(); renderPeers(); if (quotes[current.ticker]) syncSpot(); }
+            }).catch(() => { }).then(() => {
+                if (snap) return;
+                $('bo-quando').textContent = 'As cotações não carregaram agora.';
+                $('mp-box').innerHTML = '<p class="ag-txt bo-m-sem">As cotações não carregaram agora. Tente de novo em alguns minutos.</p>';
+            });
             if (!snapP) snapP = p;
             return p;
         }
@@ -352,63 +316,43 @@
                 quotes[tk] = { ok: true, price: e.preco, change: null, pl: e.pl, mcap: e.mcap, name: e.nome, time: fund.em, src: 'fund', fonteFund: 'CVM' };
             } else quotes[tk] = { ok: false };
             if (current && current.ticker === tk) { renderQuote(); renderCards(); renderPeers(); syncSpot(); }
-            renderPills();
         }
 
         function renderQuote() {
-            const q = quotes[current.ticker], price = $('st-price'), chg = $('st-change'), badge = $('st-quote-src');
-            if (!q) {
-                price.textContent = 'R$ —'; chg.textContent = 'carregando cotação…'; chg.className = 'text-xs font-bold whitespace-nowrap text-slate-500';
-                badge.textContent = 'CARREGANDO…'; badge.className = 'px-2 py-0.5 bg-slate-500/10 text-slate-500 font-mono text-[10px] font-bold';
+            const q = quotes[current.ticker], price = $('st-price'), chg = $('st-change'), src = $('st-quote-src');
+            if (!q) { price.textContent = 'R$ —'; chg.textContent = ''; src.textContent = 'carregando a cotação…'; return; }
+            if (!q.ok) {
+                price.textContent = 'R$ —'; chg.textContent = '';
+                if (!daLista(current.ticker)) $('st-name').textContent = 'Fora da lista de cotações do site';
+                src.innerHTML = `Cotação indisponível. <a class="bo-a" href="https://www.google.com/finance/quote/${current.ticker}:BVMF" target="_blank" rel="noopener">Ver ${current.ticker} no Google Finance</a>`;
                 return;
             }
-            if (q.ok) {
-                const up = q.change >= 0, diff = Math.abs(q.price * q.change / (100 + q.change));
-                price.textContent = 'R$ ' + LX.num(q.price);
-                if (q.change == null) {
-                    chg.textContent = 'último fechamento disponível';
-                    chg.className = 'text-xs font-bold whitespace-nowrap text-slate-500';
-                } else {
-                    chg.textContent = `${up ? '+' : '−'}${LX.num(Math.abs(q.change))}% (${up ? '+' : '−'}R$ ${LX.num(diff)})`;
-                    chg.className = 'text-xs font-bold whitespace-nowrap ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
-                }
-                const tq = q.time instanceof Date ? q.time : (q.time ? new Date(q.time) : null);
-                let lastB = new Date(LX.todayBRT()); while (!LX.isBusinessDay(lastB)) lastB = LX.addDays(lastB, -1);
-                const liveDay = tq && LX.isBusinessDay(LX.todayBRT()) && LX.iso(tq) === LX.iso(LX.todayBRT());
-                badge.textContent = (q.src === 'fund' ? 'LECTNEX · FECHAMENTO' : 'LECTNEX') + ' · ' + (q.src !== 'fund' && liveDay ? tq.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) + ' · ATRASO ~30 MIN' : 'FECHAMENTO ' + LX.brShort(lastB));
-                badge.className = 'px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold';
-                if (q.name) $('st-name').textContent = q.name;
-            } else {
-                price.textContent = 'R$ —';
-                chg.innerHTML = `cotação indisponível · <a class="underline" href="https://www.google.com/finance/quote/${current.ticker}:BVMF" target="_blank" rel="noopener">ver ${current.ticker}</a>`;
-                chg.className = 'text-xs font-bold whitespace-nowrap text-amber-600';
-                badge.textContent = 'COTAÇÃO INDISPONÍVEL';
-                badge.className = 'px-2 py-0.5 bg-amber-500/15 text-amber-600 font-mono text-[10px] font-bold';
-            }
+            price.textContent = 'R$ ' + LX.num(q.price);
+            chg.className = cor(q.change);
+            chg.textContent = q.change == null ? '' : `${pct(q.change)} (${sinal(q.change)}R$ ${LX.num(Math.abs(q.price * q.change / (100 + q.change)))})`;
+            const tq = q.time instanceof Date ? q.time : q.time ? new Date(q.time) : null, m = momento(tq);
+            src.textContent = m ? m[0].toUpperCase() + m.slice(1) : 'Último fechamento disponível';
+            if (q.name && !daLista(current.ticker)) $('st-name').textContent = q.name;
         }
 
-        /* ================= SETOR HOJE ================= */
+        /* ================= SETOR E ÍNDICE ================= */
+        const listaAcoes = () => {   // mapa + catálogo, com o preço mais recente de cada uma
+            const m = Object.fromEntries(((snap && snap.mapa) || []).map(x => [x.ticker, x]));
+            return [...new Set(CATALOG.map(c => c.ticker).concat(Object.keys(m)))].map(t => {
+                const q = quotes[t] || {}, c = daLista(t) || {}, e = fund && fund.idx[t];
+                return { ticker: t, nome: semParenteses(c.name || q.name || ''), setor: (m[t] && m[t].setor) || c.sector, preco: q.ok ? q.price : null, var_pct: q.ok ? q.change : null, mcap: (e && e.mcap) || q.mcap || (m[t] && m[t].mcap) || null, noMapa: !!m[t] };
+            });
+        };
+        const mediaSetor = k => { const l = listaAcoes().filter(x => x.setor === k && x.noMapa && x.var_pct != null), w = x => x.mcap || 1; return l.length ? l.reduce((a, x) => a + x.var_pct * w(x), 0) / l.reduce((a, x) => a + w(x), 0) : null; };
         function renderPeers() {
-            const box = $('peers'); if (!snap || !current) return box.classList.add('hidden');
-            // mesmo número do cabeçalho: o mapa é tirado antes do fechamento; o preço mais recente de cada ação está em quotes
-            const mapa = (snap.mapa || []).map(m => { const q = quotes[m.ticker]; return q && q.ok && q.price != null ? Object.assign({}, m, { preco: q.price, var_pct: q.change }) : m; });
-            const me = mapa.find(m => m.ticker === current.ticker);
-            if (!me) return box.classList.add('hidden');
-            if (me.setor) $('st-sector').textContent = me.setor.toUpperCase();
-            const peers = mapa.filter(m => m.setor === me.setor && m.var_pct != null).sort((a, b) => b.var_pct - a.var_pct);
-            const w = m => m.mcap || 1, avg = peers.reduce((a, m) => a + m.var_pct * w(m), 0) / (peers.reduce((a, m) => a + w(m), 0) || 1);
-            const ibov = (snap.itens || []).find(x => x.ticker === 'IBOV');
-            const dSnap = snap.atualizado_em ? new Date(snap.atualizado_em) : null, ehHoje = dSnap && LX.iso(dSnap) === LX.iso(LX.todayBRT());
-            $('peers-title').textContent = `NO SETOR ${ehHoje || !dSnap ? 'HOJE' : '· ' + LX.weekday(dSnap).toUpperCase() + ' ' + LX.brShort(dSnap)} · ${me.setor.toUpperCase()} ${avg > 0 ? '+' : ''}${LX.num(avg, 2)}%`;
-            if (ibov && ibov.var_pct != null && me.var_pct != null) {
-                const d = me.var_pct - ibov.var_pct;
-                $('peers-rel').innerHTML = `${current.ticker} <strong class="${LX.signClass(me.var_pct)}">${me.var_pct > 0 ? '+' : ''}${LX.num(me.var_pct, 2)}%</strong> vs Ibovespa <strong class="${LX.signClass(ibov.var_pct)}">${ibov.var_pct > 0 ? '+' : ''}${LX.num(ibov.var_pct, 2)}%</strong> → <strong class="${LX.signClass(d)}">${Math.abs(d) < 0.005 ? 'igual ao índice' : LX.num(Math.abs(d), 2) + ' p.p. ' + (d > 0 ? 'acima' : 'abaixo') + ' do índice'}</strong>`;
-            } else $('peers-rel').textContent = '';
-            const col = p => p > 0 ? `rgba(16,185,129,${0.18 + Math.min(1, p / 3) * 0.6})` : p < 0 ? `rgba(225,29,72,${0.18 + Math.min(1, -p / 3) * 0.6})` : 'rgba(100,116,139,.25)';
-            $('peers-grid').innerHTML = peers.map(m => `<button type="button" data-peer="${m.ticker}" class="p-2 text-left font-mono ${m.ticker === current.ticker ? 'ring-2 ring-lect-orange' : 'hover:ring-1 hover:ring-lect-teal'}" style="background:${col(m.var_pct)}"><strong class="block text-xs">${m.ticker}${Math.abs(m.var_pct) >= 5 ? ' <i class="ph-fill ph-lightning text-lect-orange"></i>' : ''}</strong><span class="text-[11px] font-bold tabular-nums">${m.var_pct > 0 ? '+' : ''}${LX.num(m.var_pct, 2)}%</span><span class="block text-[10px] tabular-nums">R$ ${LX.num(m.preco, 2)}</span></button>`).join('');
-            document.querySelectorAll('[data-peer]').forEach(b => b.onclick = () => { escolherPill(b.dataset.peer); });
-            box.classList.remove('hidden');
+            if (!snap || !current) return;
+            const q = quotes[current.ticker], ib = (snap.itens || []).find(x => x.ticker === 'IBOV'), me = listaAcoes().find(x => x.ticker === current.ticker);
+            const d = q && q.ok && q.change != null && ib && ib.var_pct != null ? q.change - ib.var_pct : null;
+            $('peers-rel').textContent = d == null ? '' : Math.abs(d) < 0.005 ? 'Igual ao Ibovespa no dia.' : `${LX.num(Math.abs(d), 2)} p.p. ${d > 0 ? 'acima' : 'abaixo'} do Ibovespa no dia.`;
+            const v = me && me.setor ? mediaSetor(me.setor) : null, b = $('peers-title');
+            b.hidden = !(me && me.setor); if (me && me.setor) { b.textContent = `${me.setor}${v == null ? '' : ' ' + pct(v)} ›`; b.dataset.s = me.setor; b.title = 'Ver as ações do setor'; }
         }
+        $('peers-title').addEventListener('click', ev => { escolherSetor(ev.currentTarget.dataset.s); window.boAbrir('todas'); });
 
         /* ================= CARDS DA FICHA ================= */
         // nome de fundo como a CVM grava é enorme ("... FIF MULTIMERCADO CRÉDITO PRIVADO RESPONSABILIDADE LIMITADA"): fica só o nome da casa
@@ -420,22 +364,20 @@
             return x.toLowerCase().replace(/(^|[\s.(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g, w => w.toLowerCase()).replace(/\b(Bb|Btg|Xp|Az|Spx|Sh|Ip|Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii)\b/g, w => w.toUpperCase());
         };
         const big = v => { const a = Math.abs(v); return a >= 1e9 ? LX.num(v / 1e9, 1) + ' bi' : a >= 1e6 ? LX.num(v / 1e6, 1) + ' mi' : a >= 1e3 ? LX.num(v / 1e3, 0) + ' mil' : LX.num(v, 0); };
-        const card = (label, value, sub, cls = '') => `<div class="p-2.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark min-w-0"><span class="term-label block">${label}</span><strong class="block mt-0.5 truncate ${cls}" title="${LX.esc(String(value).replace(/<[^>]+>/g, ''))}">${value}</strong><span class="text-[10px] text-slate-500 block truncate">${sub}</span></div>`;
+        const card = (rot, valor, sub) => `<div><dt>${rot}</dt><dd><strong>${valor}</strong><span>${sub}</span></dd></div>`;
         function renderCards() {
-            const q = quotes[current.ticker] || {}, f = cvm && cvm.tickers[current.ticker], ok = q.ok;
-            const pos52 = ok && q.lo52 && q.hi52 ? `${LX.num((q.price - q.lo52) / (q.hi52 - q.lo52) * 100, 0)}% da faixa` : 'sem dado no momento';
-            const chgQty = f && f.qtyPrevBoth && !cvmParcial() ? (f.qtyBoth / f.qtyPrevBoth - 1) * 100 : null;
-            const ref = cvm ? cvm.ref.split('-').reverse().join('/') : '';
+            const q = quotes[current.ticker] || {}, ok = q.ok, p = ok && q.lo52 && q.hi52 ? Math.max(0, Math.min(100, (q.price - q.lo52) / (q.hi52 - q.lo52) * 100)) : null;
             $('st-cards').innerHTML = [
-                card('Faixa 52 sem.', ok && q.lo52 ? `${LX.num(q.lo52)}–${LX.num(q.hi52)}` : '—', pos52),
-                card('P/L', ok && q.pl ? LX.num(q.pl, 1) + 'x' : '—', 'preço / lucro 12m · ' + (q.fonteFund || 'CVM')),
-                card('Valor de mercado', ok && q.mcap ? 'R$ ' + big(q.mcap) : '—', q.fonteFund === 'brapi' ? 'brapi (1x por dia)' : 'CVM × cotação'),
-                card('Volume do dia', ok && q.vol ? big(q.vol) : '—', 'ações negociadas'),
-                card('Fundos donos', f ? f.funds.toLocaleString('pt-BR') : '—', f ? `CVM ${ref}` : 'CVM · aguardando coletor'),
-                card('Valor em fundos', f ? 'R$ ' + big(f.value) : '—', f ? `ref. ${ref}` : 'CVM'),
-                card('Maior detentor', f && f.holders[0] ? LX.esc(nomeFundo(f.holders[0].fund)) : '—', f && f.holders[0] ? big(f.holders[0].qty) + ' ações' : 'CVM'),
-                card('Posição dos fundos', chgQty == null ? '—' : LX.pct(chgQty, 1, true), cvmParcial() ? 'mês ainda incompleto na CVM' : f && f.qtyPrevBoth ? 'mesmos fundos vs. mês anterior' : 'aguardando o coletor da CVM', chgQty == null ? '' : LX.signClass(chgQty))
+                card('Faixa de 52 semanas', p != null ? `${LX.num(q.lo52)} a ${LX.num(q.hi52)}` : '—', p != null ? `<i class="bo-faixa"><i style="left:${p.toFixed(0)}%"></i></i>` : 'sem dado agora'),
+                card('Preço / lucro', ok && q.pl ? LX.num(q.pl, 1) : '—', 'últimos 12 meses'),
+                card('Valor de mercado', ok && q.mcap ? 'R$ ' + big(q.mcap) : '—', 'a empresa toda'),
+                card('Volume do dia', ok && q.vol ? big(q.vol) : '—', 'ações negociadas')
             ].join('');
+        }
+        function resumoDonos() {
+            const f = cvm && current && cvm.tickers[current.ticker]; if (!f) { $('own-resumo').textContent = ''; return; }
+            const d = f.qtyPrevBoth && !cvmParcial() ? (f.qtyBoth / f.qtyPrevBoth - 1) * 100 : null;
+            $('own-resumo').innerHTML = `<strong>${f.funds.toLocaleString('pt-BR')} fundos</strong> declararam R$ ${big(f.value)} em ${LX.esc(current.ticker)}.${d == null ? '' : ` Nos fundos que entregaram a carteira nos dois meses, a posição ${Math.abs(d) < 0.05 ? 'ficou igual' : `${d > 0 ? 'subiu' : 'caiu'} ${LX.num(Math.abs(d), 1)}%`} no mês.`}`;
         }
 
         /* ================= FUNDOS DONOS (CVM) ================= */
@@ -453,29 +395,27 @@
             return cvmParcialCache;
         }
         function renderOwners() {
-            document.querySelectorAll('#own-tabs button').forEach(b => b.className = 'flex-1 py-2.5 font-bold ' + (b.dataset.t === ownTab ? 'bg-lect-teal/10 text-lect-teal border-b-2 border-lect-teal' : 'text-slate-500'));
+            document.querySelectorAll('#own-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === ownTab)));
+            resumoDonos();
             const body = $('own-body');
             if (!cvm) {
-                body.innerHTML = `<div class="p-5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2 font-sans"><p class="font-bold text-sm">Dados da CVM ainda não coletados.</p><p>Este painel lê o arquivo <code>data/fundos-acoes.json</code>, gerado pelo coletor automático (<code>coletor/coletor_cvm.py</code>) que roda no GitHub Actions. Com o site no GitHub e o coletor ativo, a lista aparece aqui com as carteiras reais dos fundos.</p></div>`;
+                body.innerHTML = `<p class="ag-txt">Carregando as carteiras declaradas à CVM…</p>`;
                 return;
             }
-            $('cvm-ref').textContent = `CVM · REF. ${cvm.ref.split('-').reverse().join('/')}`;
-            { const lk = $('own-page'), fx = cvm.tickers[current.ticker]; if (lk) { const tem = fx && fx.funds >= 10; lk.href = tem ? `acoes/${current.ticker.toLowerCase()}.html` : 'acoes/'; lk.textContent = tem ? `Página completa dos fundos donos de ${current.ticker} →` : 'Ver os fundos donos de todas as ações →'; } }
+            $('cvm-ref').textContent = `posição de ${cvm.ref.split('-').reverse().join('/')}`;
+            { const lk = $('own-page'), fx = cvm.tickers[current.ticker]; if (lk) { const tem = fx && fx.funds >= 10; lk.href = tem ? `acoes/${current.ticker.toLowerCase()}.html` : 'acoes/'; lk.textContent = tem ? `Página completa dos fundos donos de ${current.ticker}` : 'Ver os fundos donos de todas as ações'; } }
             const f = cvm.tickers[current.ticker];
-            if (!f) { body.innerHTML = `<p class="p-5 text-xs text-slate-500">Nenhuma posição de fundos em ${current.ticker} no mês de referência.</p>`; return; }
-            if (ownTab !== 'holders' && cvmParcial()) { body.innerHTML = `<p class="p-5 text-xs text-slate-500 font-sans leading-relaxed">O mês de referência ainda está incompleto na CVM: parte dos fundos não entregou a carteira e parte das posições fica em sigilo por até 90 dias. Para não mostrar como venda o que só não foi publicado, a comparação com o mês anterior volta quando o mês estiver completo.</p>`; return; }
+            if (!f) { body.innerHTML = `<p class="ag-txt">Nenhuma posição de fundos em ${current.ticker} no mês de referência.</p>`; return; }
+            if (ownTab !== 'holders' && cvmParcial()) { body.innerHTML = `<p class="ag-txt">O mês de referência ainda está incompleto na CVM: parte dos fundos não entregou a carteira e parte das posições fica em sigilo por até 90 dias. Para não mostrar como venda o que só não foi publicado, a comparação com o mês anterior volta quando o mês estiver completo.</p>`; return; }
             const list = f[ownTab] || [];
-            if (!list.length) { body.innerHTML = `<p class="p-5 text-xs text-slate-500">Sem movimentos neste mês.</p>`; return; }
+            if (!list.length) { body.innerHTML = `<p class="ag-txt">Sem movimentos neste mês.</p>`; return; }
             const maxQ = Math.max(...list.map(x => Math.abs(ownTab === 'holders' ? x.qty : x.delta))) || 1;
-            body.innerHTML = list.map((x, i) => {
+            body.innerHTML = `<ol>${list.map(x => {
                 const v = ownTab === 'holders' ? x.qty : x.delta;
-                const color = ownTab === 'sellers' ? 'bg-rose-500' : ownTab === 'buyers' ? 'bg-emerald-500' : 'bg-lect-teal';
-                const right = ownTab === 'holders'
-                    ? `<strong>${big(x.qty)}</strong><span class="block text-[10px] text-slate-500">R$ ${big(x.value)}</span>`
-                    : `<strong class="${LX.signClass(x.delta)}">${x.delta > 0 ? '+' : '−'}${big(Math.abs(x.delta))}</strong><span class="block text-[10px] text-slate-500">${x.qty ? 'posição: ' + big(x.qty) : 'sem posição declarada no mês'}</span>`;
-                return `<div class="px-4 py-2.5"><div class="flex items-start justify-between gap-3"><span class="min-w-0"><span class="text-slate-400 mr-1">${i + 1}.</span><span class="font-sans font-semibold text-[12px]" title="${LX.esc(x.fund)}">${LX.esc(nomeFundo(x.fund))}</span></span><span class="text-right shrink-0">${right}</span></div>
-                    <div class="h-1 mt-1.5 bg-slate-200 dark:bg-lect-borderDark"><div class="h-full ${color}" style="width:${Math.max(3, Math.abs(v) / maxQ * 100)}%"></div></div></div>`;
-            }).join('');
+                const right = ownTab === 'holders' ? `<strong>${big(x.qty)}</strong><span>R$ ${big(x.value)}</span>`
+                    : `<strong class="${cor(x.delta)}">${x.delta > 0 ? '+' : '−'}${big(Math.abs(x.delta))}</strong><span>${x.qty ? 'ficou com ' + big(x.qty) : 'sem posição no mês'}</span>`;
+                return `<li><span class="bo-f-n" title="${LX.esc(x.fund)}">${LX.esc(nomeFundo(x.fund))}</span><span class="bo-f-v">${right}</span><i class="${ownTab}" style="width:${Math.max(3, Math.abs(v) / maxQ * 100).toFixed(0)}%"></i></li>`;
+            }).join('')}</ol><p class="ag-sub">Quantidade em ações.</p>`;
         }
         document.querySelectorAll('#own-tabs button').forEach(b => b.onclick = () => { ownTab = b.dataset.t; renderOwners(); });
 
@@ -548,27 +488,27 @@
             const slopeUp = (pnlAt(S * 3, 0) - pnlAt(S * 2, 0)) > 1e-6, lossAtZero = pnlAt(0.0001, 0);
             const maxP = slopeUp ? null : Math.max(...xs.concat([S * 2, S * 3]).map(P => pnlAt(P, 0)), ...atExp, lossAtZero);
             const minP = Math.min(...atExp, lossAtZero, pnlAt(S * 3, 0));
-            const sum = (l, val, sub, c = '') => `<div class="p-3 border border-slate-200 dark:border-lect-borderDark min-w-0"><span class="term-label block">${l}</span><strong class="block mt-0.5 ${c}">${val}</strong><span class="text-[10px] text-slate-500">${sub}</span></div>`;
+            const sum = (l, val, sub, c = '') => `<div><span class="ag-rot">${l}</span><strong class="${c}">${val}</strong><span class="ag-sub">${sub}</span></div>`;
             $('op-summary').innerHTML =
                 sum(optCost >= 0 ? 'Custo das opções' : 'Crédito das opções', LX.brl(Math.abs(optCost)), 'prêmios teóricos', optCost >= 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400') +
                 sum('Ganho máximo', maxP == null ? 'ilimitado' : LX.brl(maxP), 'no vencimento', 'text-emerald-600 dark:text-emerald-400') +
                 sum('Perda máxima', minP < -1e9 ? 'ilimitada' : LX.brl(Math.abs(minP)), minP < -0.5 * S * 100 ? 'se a ação for a zero' : 'no vencimento', 'text-rose-600 dark:text-rose-400') +
                 sum('Ponto de equilíbrio', be.length ? be.map(b => LX.brl(b)).join(' · ') : '—', `delta da posição: ${LX.num(gD, 0)} ações`);
 
-            const W = 640, H = 240, L = 62, R = 12, Tm = 14, B = 34;
+            const W = Math.max(300, $('op-chart').clientWidth - 18 || 640), H = W < 480 ? 230 : 290, L = 58, R = 12, Tm = 14, B = 44;
             const ys = atExp.concat(today), ymin = Math.min(...ys, 0), ymax = Math.max(...ys, 0), span = (ymax - ymin) || 1;
             const X = P => L + (P - lo) / (hi - lo) * (W - L - R), Y = val => Tm + (ymax - val) / span * (H - Tm - B);
             const path = arr => arr.map((val, i) => `${X(xs[i]).toFixed(1)},${Y(val).toFixed(1)}`).join(' ');
             let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto font-mono" role="img" aria-label="Lucro e prejuízo da estratégia por preço da ação">`;
             s += `<rect x="${L}" y="${Tm}" width="${W - L - R}" height="${Math.max(0, Y(0) - Tm)}" fill="#10B981" fill-opacity=".07"/><rect x="${L}" y="${Y(0)}" width="${W - L - R}" height="${Math.max(0, H - B - Y(0))}" fill="#F43F5E" fill-opacity=".07"/>`;
             s += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#94A3B8"/>`;
-            [...new Set([ymax, 0, ymin])].forEach(val => s += `<text x="${L - 6}" y="${Y(val) + 3}" font-size="9" text-anchor="end" fill="#64748B">R$ ${LX.num(val, 0)}</text>`);
-            [lo, S, hi].forEach(P => s += `<text x="${X(P)}" y="${H - 18}" font-size="9" text-anchor="middle" fill="#64748B">${LX.num(P)}</text>`);
-            s += `<line x1="${X(S)}" x2="${X(S)}" y1="${Tm}" y2="${H - B}" stroke="#F39200" stroke-dasharray="4 3"/><text x="${X(S) + 4}" y="${Tm + 10}" font-size="9" fill="#F39200">preço atual</text>`;
+            [...new Set([ymax, 0, ymin])].forEach(val => s += `<text x="${L - 6}" y="${Y(val) + 4}" text-anchor="end" class="ag-tx">R$ ${LX.num(val, 0)}</text>`);
+            [lo, S, hi].forEach((P, i) => s += `<text x="${X(P)}" y="${H - 27}" text-anchor="${['start', 'middle', 'end'][i]}" class="ag-tx">${LX.num(P)}</text>`);
+            s += `<line x1="${X(S)}" x2="${X(S)}" y1="${Tm}" y2="${H - B}" stroke="#F39200" stroke-dasharray="4 3"/><text x="${X(S) - 5}" y="${Tm + 12}" text-anchor="end" class="ag-tx">preço atual</text>`;
             legs.filter(l => l.t !== 'S' && l.k > lo && l.k < hi).forEach(l => s += `<line x1="${X(l.k)}" x2="${X(l.k)}" y1="${H - B - 6}" y2="${H - B}" stroke="#64748B"/>`);
             s += `<polyline fill="none" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="5 4" points="${path(today)}"/>`;
             s += `<polyline fill="none" stroke="#009988" stroke-width="2.5" points="${path(atExp)}"/>`;
-            s += `<text x="${L}" y="${H - 3}" font-size="9" fill="#009988">━ no vencimento</text><text x="${L + 100}" y="${H - 3}" font-size="9" fill="#6366F1">┅ hoje (teórico)</text><text x="${W - R}" y="${H - 3}" font-size="9" text-anchor="end" fill="#64748B">preço da ação (R$)</text></svg>`;
+            s += `<text x="${L}" y="${H - 6}" class="ag-tx"><tspan fill="#009988">━</tspan> no vencimento</text><text x="${L + 112}" y="${H - 6}" class="ag-tx"><tspan fill="#6366F1">┅</tspan> hoje, em teoria</text></svg>`;
             $('op-chart').innerHTML = s;
             $('op-edu').innerHTML = `<strong>${STRATS[$('op-strat').value][0]}:</strong> ${STRATS[$('op-strat').value][1]} Com volatilidade de ${LX.pct(v * 100, 0)} e ${e.du} dias úteis até ${LX.br(e.expiry)}, a passagem de um dia ${gT < 0 ? 'custa' : 'rende'} cerca de <strong>${LX.brl(Math.abs(gT))}</strong> (theta). Cada 1 ponto a mais de volatilidade ${gV >= 0 ? 'aumenta' : 'reduz'} o valor da posição em <strong>${LX.brl(Math.abs(gV))}</strong> (vega).`;
         }
@@ -588,17 +528,19 @@
         }
 
         /* ================= GRÁFICO DE BARRAS ================= */
-        function bars(el, data, opts) {
+        const desenhos = [];   // cada gráfico é feito na largura da tela (texto legível no celular) e refeito quando a aba abre ou a largura muda
+        function bars(el, data, opts, denovo) {
             if (!data.length) return;
-            const W = 600, H = 210, L = 58, R = 10, T = 12, B = 30;
+            if (!denovo) desenhos.push(() => bars(el, data, opts, true));
+            const W = Math.max(300, el.clientWidth - 18 || 560), H = 210, L = 46, R = 8, T = 12, B = 28, cada = Math.max(opts.every, Math.ceil(data.length / (W / 62)));
             const vals = data.map(d => d.v), mx = Math.max(...vals, 0), mn = Math.min(...vals, 0), span = (mx - mn) || 1;
             const bw = (W - L - R) / data.length, Y = v => T + (mx - v) / span * (H - T - B);
             let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto font-mono" role="img" aria-label="${opts.aria}">`;
-            [...new Set([mx, 0, mn])].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#94A3B8" stroke-opacity="${v === 0 ? .7 : .2}"/><text x="${L - 5}" y="${Y(v) + 3}" font-size="9" text-anchor="end" fill="#64748B">${opts.fmt(v)}</text>`);
+            [...new Set([mx, 0, mn])].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#94A3B8" stroke-opacity="${v === 0 ? .7 : .25}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="ag-tx">${opts.fmt(v)}</text>`);
             data.forEach((d, i) => {
                 const y = Math.min(Y(d.v), Y(0)), h = Math.max(1, Math.abs(Y(d.v) - Y(0)));
-                s += `<rect x="${L + i * bw + bw * .15}" y="${y}" width="${bw * .7}" height="${h}" fill="${d.v >= 0 ? '#10B981' : '#F43F5E'}" opacity="${i === data.length - 1 ? 1 : .75}"><title>${d.label}: ${opts.fmt(d.v)}</title></rect>`;
-                if (i % opts.every === 0 || i === data.length - 1) s += `<text x="${L + i * bw + bw / 2}" y="${H - 12}" font-size="9" text-anchor="middle" fill="#64748B">${d.short}</text>`;
+                s += `<rect x="${L + i * bw + bw * .15}" y="${y}" width="${bw * .7}" height="${h}" class="${d.v >= 0 ? 'bo-pos' : 'bo-neg'}" fill="currentColor" opacity="${i === data.length - 1 ? 1 : .7}"><title>${d.label}: ${opts.fmt(d.v)}</title></rect>`;
+                if ((i % cada === 0 && data.length - 1 - i >= cada * 0.8) || i === data.length - 1) s += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="${i === data.length - 1 ? 'end' : 'middle'}" class="ag-tx">${d.short}</text>`;
             });
             el.innerHTML = s + '</svg>';
         }
@@ -610,9 +552,9 @@
             const data = rows.map(r => { const [, m, y] = r.date.split('/'); return { v: r.value, label: `${LX.monthName[+m - 1]}/${y}`, short: `${LX.monthName[+m - 1]}/${y.slice(2)}` }; });
             bars($('fx-foreign'), data, { every: 3, fmt: v => LX.num(v, 0), aria: 'Investimento estrangeiro em ações brasileiras por mês' });
             const last12 = data.slice(-12).reduce((a, d) => a + d.v, 0), last = data[data.length - 1];
-            $('fx-foreign-txt').innerHTML = `Em <strong>${last.label}</strong> o saldo foi de <strong class="${LX.signClass(last.v)}">US$ ${LX.num(last.v, 0)} milhões</strong>. Nos últimos 12 meses: <strong class="${LX.signClass(last12)}">US$ ${LX.num(last12 / 1000, 1)} bilhões</strong>. Positivo significa que estrangeiros compraram mais ações brasileiras do que venderam (bolsa local e ADRs). Dado mensal do balanço de pagamentos.`;
+            $('fx-foreign-txt').innerHTML = `Em <strong>${last.label}</strong> o saldo foi de <strong class="${LX.signClass(last.v)}">US$ ${LX.num(last.v, 0)} milhões</strong>. Nos últimos 12 meses: <strong class="${LX.signClass(last12)}">US$ ${LX.num(last12 / 1000, 1)} bilhões</strong>. Positivo quer dizer que eles compraram mais do que venderam, na bolsa daqui e nos ADRs.`;
         }).catch(() => {
-            $('fx-foreign').innerHTML = '<p class="p-4 text-xs text-slate-500">Série do Banco Central indisponível agora. Consulte em dadosabertos.bcb.gov.br (SGS 22927).</p>';
+            $('fx-foreign').innerHTML = '<p class="ag-txt">A série do Banco Central não carregou agora. Tente de novo em alguns minutos.</p>';
         });
 
         /* ================= CAPTAÇÃO FUNDOS DE AÇÕES (CVM) ================= */
@@ -622,169 +564,198 @@
             const sum20 = s.slice(-20).reduce((a, d) => a + d.net, 0), aum = s[s.length - 1].aum;
             $('fx-local-txt').innerHTML = `Nos últimos 20 dias úteis os fundos de ações tiveram <strong class="${LX.signClass(sum20)}">${sum20 >= 0 ? 'captação' : 'resgate'} líquido de R$ ${LX.num(Math.abs(sum20) / 1e9, 2)} bilhões</strong> (patrimônio total de ~R$ ${LX.num(aum / 1e9, 0)} bi). Resgates fortes obrigam gestores a vender ações; captação traz compras. Atualizado em ${j.generated.slice(0, 10).split('-').reverse().join('/')}.`;
         }).catch(() => {
-            $('fx-local').innerHTML = '<div class="p-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><p class="font-bold">Dados da CVM ainda não coletados.</p><p class="mt-1">Este gráfico lê <code>data/captacao-acoes.json</code>, gerado diariamente pelo coletor automático no GitHub Actions.</p></div>';
+            $('fx-local').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>';
         });
 
         /* ================= CARREGAR AÇÃO ================= */
         function load(raw, opts) {
-            const tk = (raw || '').toUpperCase().trim();
+            let tk = (raw || '').toUpperCase().trim(); tk = VIROU[tk] || tk;
             if (!/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk)) return;
-            current = CATALOG.find(c => c.ticker === tk) || { ticker: tk, name: 'Ação listada na B3', sector: 'B3' };
-            $('st-ticker').textContent = tk;
-            $('st-sector').textContent = current.sector.toUpperCase();
-            $('st-name').textContent = current.name;
-            $('chart-ticker').textContent = tk;
+            current = daLista(tk) || { ticker: tk, name: '\u00a0', sector: '' };
+            $('st-ticker').textContent = tk; $('st-name').textContent = current.name;
+            document.querySelectorAll('[data-tk]').forEach(x => { x.textContent = tk; });
             $('lnk-div').href = `laboratorio.html?tab=proventos&ticker=${tk}`;
             $('lnk-trade').href = `laboratorio.html?tab=trade&ticker=${tk}`;
-            try { const u = '?ticker=' + tk + location.hash; if (opts && opts.push && new URLSearchParams(location.search).get('ticker') !== tk) history.pushState({ tk }, '', u); else history.replaceState({ tk }, '', u); } catch (_) { }
-            document.title = `${tk} · Raio-X da Ação | Lectnex`;
-            renderQuote(); renderCards(); renderOwners(); renderPills(); renderPeers(); renderInsiders();
+            // o endereço e o título só levam o código quando a pessoa escolheu a ação
+            if (opts && opts.escolha) {
+                try { const u = '?ticker=' + tk + location.hash; if (opts.push && new URLSearchParams(location.search).get('ticker') !== tk) history.pushState({ tk }, '', u); else history.replaceState({ tk }, '', u); } catch (_) { }
+                document.title = `${tk} · Bolsa | Lectnex`;
+            }
+            renderQuote(); renderCards(); renderOwners(); renderPeers(); renderInsiders(); renderCinco(); marcar();
             LX.tv('tv-chart', 'advanced-chart', { symbol: 'BMFBOVESPA:' + tk, interval: 'D', timezone: 'America/Sao_Paulo', style: '1', allow_symbol_change: false, hide_side_toolbar: true, autosize: true, studies: ['STD;Volume'] });
             // P/L e valor de mercado vêm do arquivo de fundamentos; preço, 52 semanas e volume do arquivo de cotações
             if (quotes[tk]) syncSpot(); else buildLegs();
-            fetchQuote(tk);
+            fetchQuote(tk).then(() => { if (current.ticker === tk) lista(); });
         }
-        const escolher = v => { const tk = (v || '').toUpperCase().trim(); if (!/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk)) { $('ticker-input').focus(); return; } load(tk, { push: true }); $('ticker-input').value = ''; $('ticker-input').blur(); document.getElementById('st-ticker').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-        $('ticker-form').addEventListener('submit', e => { e.preventDefault(); escolher($('ticker-input').value); });
-        window.addEventListener('popstate', () => load(new URLSearchParams(location.search).get('ticker') || 'PETR4'));
+        const topoFixo = () => { const h = document.querySelector('header'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; };
+        const rolaFicha = suave => { const r = $('ficha').getBoundingClientRect(); if (r.top < topoFixo() || r.top > innerHeight * 0.45) window.scrollTo({ top: Math.max(0, r.top + scrollY - topoFixo() - 12), behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+        const escolherAcao = t => { load(t, { push: true, escolha: true }); rolaFicha(true); };
+        $('ticker-form').addEventListener('submit', e => {
+            e.preventDefault(); const i = $('ticker-input'), tk = (i.value || '').toUpperCase().trim();
+            if (!/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk)) { i.focus(); return; }
+            i.value = ''; i.blur(); escolherAcao(tk);
+        });
+        window.addEventListener('popstate', () => { const t = new URLSearchParams(location.search).get('ticker'); load(t || cinco()[0].tk, { escolha: !!t }); });
         $('ticker-lista').innerHTML = CATALOG.map(c => `<option value="${c.ticker}">${LX.esc(c.name)}</option>`).join('');
-        $('explorar-qtd').textContent = `· ${CATALOG.length} ações`;
         // Atualiza pelo snapshot a cada 5 min no pregão (o visitante só lê arquivos do próprio site)
         try { localStorage.removeItem('lectnex-quotes-v1'); } catch (_) { }   // cache antigo das consultas diretas à brapi
         loadSnap();
         setInterval(() => { if (LX.sessionStatus('b3').state === 'open') loadSnap(); }, 5 * 60e3);
 
-        LX.getJSON('data/fundos-acoes.json').then(j => { cvm = j; if (current) { renderCards(); renderOwners(); } }).catch(() => { });
+        LX.getJSON('data/fundos-acoes.json').then(j => { cvm = j; if (current) renderOwners(); }).catch(() => { $('own-body').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; });
 
         /* ================= DIRETORES E CONTROLADORES (CVM) ================= */
         let insd = null, inTab = 'compras';
-        const reais = v => { const a = Math.abs(v); return a >= 1e9 ? `R$ ${LX.num(a / 1e9, 1)} bi` : a >= 1e6 ? `R$ ${LX.num(a / 1e6, 1)} mi` : a >= 1e3 ? `R$ ${LX.num(a / 1e3, 0)} mil` : `R$ ${LX.num(a, 0)}`; };
+        const reais = v => { const a = Math.abs(v); return a >= 1e9 ? `R$ ${LX.num(a / 1e9, 1)} bi` : a >= 1e6 ? `R$ ${LX.num(a / 1e6, 1)} mi` : a >= 1e3 ? `R$ ${LX.num(a / 1e3, 0)} mil` : `R$ ${LX.num(a, 0)}`; };
         const saldoTxt = v => v === 0 ? '<span class="text-slate-500">zero</span>' : `<strong class="${v > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${v > 0 ? '+' : '−'}${reais(v)}</strong>`;
         const mesTxt = m => { const [y, mm] = m.split('-'); return ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+mm - 1] + '/' + y.slice(2); };
         const quem = x => [x.adm ? `diretoria/conselho ${x.adm > 0 ? '+' : '−'}${reais(x.adm)}` : '', x.ctrl ? `controlador ${x.ctrl > 0 ? '+' : '−'}${reais(x.ctrl)}` : ''].filter(Boolean).join(' · ');
         function renderInsiders() {
             if (!insd || !current) return;
-            $('in-tk').textContent = current.ticker;
             const id = insd.por_ticker[current.ticker], e = id && insd.empresas[id], box = $('in-acao');
             if (!e || !e.meses.length) {
-                box.innerHTML = `<p class="p-4 text-slate-500 font-sans text-sm leading-relaxed">Nenhuma compra ou venda à vista declarada por diretores, conselheiros ou controladores de ${LX.esc(current.ticker)} entre ${mesTxt(insd.meses[insd.meses.length - 1])} e ${mesTxt(insd.mes)}.</p>`;
+                box.innerHTML = `<p class="ag-txt">Nenhuma compra ou venda à vista declarada por diretores, conselheiros ou controladores de ${LX.esc(current.ticker)} entre ${mesTxt(insd.meses[insd.meses.length - 1])} e ${mesTxt(insd.mes)}.</p>`;
                 return;
             }
             const tot = e.meses.reduce((a, m) => a + m.compras - m.vendas, 0);
             const temPag = e.meses.reduce((a, m) => a + m.compras + m.vendas, 0) >= 1e5;  // mesmo corte de scripts/insiders_paginas.py
-            box.innerHTML = `<p class="px-4 py-3 font-sans text-sm leading-relaxed border-b border-slate-100 dark:border-lect-borderDark">${LX.esc(e.empresa)}: saldo de ${saldoTxt(tot)} em 6 meses.</p>`
-                + '<div class="grid grid-cols-[3rem_1fr_1fr_1fr] gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 term-label !mb-0 bg-slate-50 dark:bg-lect-bgDark"><span>Mês</span><span class="text-right">Compras</span><span class="text-right">Vendas</span><span class="text-right">Saldo</span></div>'
-                + e.meses.map(m => `<div class="px-3 sm:px-4 py-2 border-t border-slate-100 dark:border-lect-borderDark"><div class="grid grid-cols-[3rem_1fr_1fr_1fr] gap-1.5 sm:gap-2 items-baseline whitespace-nowrap text-[11px] sm:text-xs"><span class="font-bold">${mesTxt(m.mes)}</span><span class="text-right">${m.compras ? reais(m.compras) : '—'}</span><span class="text-right">${m.vendas ? reais(m.vendas) : '—'}</span><span class="text-right">${saldoTxt(m.compras - m.vendas)}</span></div><div class="mt-0.5 text-[10px] text-slate-500 flex flex-wrap justify-between gap-x-3"><span>${quem(m)}</span>${m.doc ? `<a href="${LX.esc(m.doc)}" target="_blank" rel="noopener" class="text-lect-teal hover:underline">documento ↗</a>` : ''}</div></div>`).join('')
-                + `<a href="${temPag ? `insiders/${id.toLowerCase()}.html` : 'insiders/'}" class="block px-4 py-2.5 border-t border-slate-200 dark:border-lect-borderDark text-lect-teal font-bold hover:underline">${temPag ? `Página completa dos insiders de ${LX.esc(id)} →` : 'Insiders de todas as empresas →'}</a>`;
+            box.innerHTML = `<p class="ag-txt">${LX.esc(e.empresa)}: saldo de ${saldoTxt(tot)} em 6 meses.</p>`
+                + `<table><thead><tr><th>Mês</th><th>Compras</th><th>Vendas</th><th>Saldo</th></tr></thead>${e.meses.map(m => `<tbody><tr><th>${mesTxt(m.mes)}</th><td>${m.compras ? reais(m.compras) : '—'}</td><td>${m.vendas ? reais(m.vendas) : '—'}</td><td>${saldoTxt(m.compras - m.vendas)}</td></tr><tr class="bo-quem"><td colspan="4"><span>${quem(m)}</span>${m.doc ? `<a href="${LX.esc(m.doc)}" target="_blank" rel="noopener" class="bo-a">documento</a>` : ''}</td></tr></tbody>`).join('')}</table>`
+                + `<p class="ag-fonte2"><a href="${temPag ? `insiders/${id.toLowerCase()}.html` : 'insiders/'}" class="bo-a">${temPag ? `Página completa dos diretores de ${LX.esc(id)}` : 'Diretores e controladores de todas as empresas'}</a></p>`;
         }
         function renderRank() {
             if (!insd) return;
-            document.querySelectorAll('#in-tabs button').forEach(b => { const on = b.dataset.t === inTab; b.className = `flex-1 py-2.5 font-bold min-h-[44px] ${on ? (inTab === 'compras' ? 'text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500' : 'text-rose-600 dark:text-rose-400 border-b-2 border-rose-500') : 'text-slate-500'}`; });
+            document.querySelectorAll('#in-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === inTab)));
             const l = insd[inTab] || [];
-            $('in-rank').innerHTML = l.length ? l.map((x, i) => `<button type="button" data-in="${x.ticker}" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-lect-bgDark"><div class="grid grid-cols-[1.5rem_4rem_1fr_auto] gap-2 items-baseline"><span class="text-slate-400">${i + 1}</span><strong class="text-sm">${x.ticker}</strong><span class="truncate font-sans text-slate-600 dark:text-slate-300">${LX.esc(x.empresa)}</span>${saldoTxt(x.liquido)}</div><div class="pl-[6rem] text-[10px] text-slate-500 truncate">${quem(x)}</div></button>`).join('')
-                : '<p class="p-4 text-slate-500">Nenhuma empresa nessa lista no mês.</p>';
-            document.querySelectorAll('[data-in]').forEach(b => b.onclick = () => escolherPill(b.dataset.in));
+            $('in-rank').innerHTML = l.length ? `<ol>${l.map((x, i) => `<li><button type="button" data-in="${x.ticker}"><span class="bo-r-i">${i + 1}</span><span class="bo-r-n"><strong>${x.ticker}</strong><span>${LX.esc(x.empresa)}</span></span>${saldoTxt(x.liquido)}</button></li>`).join('')}</ol>`
+                : '<p class="ag-txt">Nenhuma empresa nesta lista no mês.</p>';
         }
+        $('in-rank').addEventListener('click', ev => { const b = ev.target.closest('[data-in]'); if (!b) return; load(b.dataset.in, { push: true, escolha: true }); window.boAbrir('insiders'); });
         document.querySelectorAll('#in-tabs button').forEach(b => b.onclick = () => { inTab = b.dataset.t; renderRank(); });
         LX.dados('insiders').then(j => {
-            if (!j || !j.mes) return;
-            insd = j; $('insiders').classList.remove('hidden');
-            $('in-mes').textContent = mesTxt(j.mes); $('in-n').textContent = `${j.empresas_mes} EMPRESAS ENTREGARAM`;
+            if (!j || !j.mes) { $('in-acao').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; return; }
+            insd = j;
+            $('in-mes').textContent = mesTxt(j.mes); $('in-n').textContent = `${j.empresas_mes} empresas entregaram`;
             renderRank(); renderInsiders();
         });
-        window.lxAcao = t => escolherPill(t);
         $('op-spot').value = '30.00';
-        renderSectors();
-        load(new URLSearchParams(location.search).get('ticker') || 'PETR4');
-    })();
 
-        /* ---------- Mapa de calor da B3 (treemap por setor) ---------- */
-        (function () {
-            const box = document.getElementById('mp-box'); if (!box) return;
-            let data = null;
-            // escala de cor divergente (vinho ← cinza → verde), saturando em ±3%
-            const color = p => {
-                if (p == null) return '#475569';
-                const t = Math.max(-1, Math.min(1, p / 3)), a = Math.abs(t);
-                const mix = (c1, c2) => c1.map((v, i) => Math.round(v + (c2[i] - v) * a));
-                // tons institucionais (menos neon): verde-floresta e vinho, partindo de um cinza-azulado neutro
-                const base = [44, 56, 74], [r, g, b] = mix(base, t >= 0 ? [22, 122, 82] : [168, 40, 56]);
-                return `rgb(${r},${g},${b})`;
+        /* ================= TODAS AS AÇÕES: setores, mapa e lista ================= */
+        let ordem = 'valor', tudo = false;
+        const celular = matchMedia('(max-width: 1023px)'), POUCAS = 10;
+        function setores() {
+            const S = [...new Set(CATALOG.map(c => c.sector))].map(k => [k, mediaSetor(k)]).sort((a, b) => (b[1] == null ? -99 : b[1]) - (a[1] == null ? -99 : a[1]));
+            $('sector-btns').innerHTML = `<button type="button" data-s="todos" aria-pressed="${sector === 'todos'}">Todos</button>` + S.map(([k, v]) => `<button type="button" data-s="${LX.esc(k)}" aria-pressed="${sector === k}">${LX.esc(k)}${v == null ? '' : ` <b class="${cor(v)}">${pct(v)}</b>`}</button>`).join('');
+        }
+        const doSetor = () => listaAcoes().filter(x => sector === 'todos' || x.setor === sector);
+        function lista() {
+            const nulo = x => x.var_pct == null, l = doSetor().sort((a, b) => ordem === 'valor' ? (b.mcap || 0) - (a.mcap || 0) : nulo(a) - nulo(b) || (ordem === 'altas' ? b.var_pct - a.var_pct : a.var_pct - b.var_pct));
+            const corta = celular.matches && !tudo && l.length > POUCAS + 2, v = corta ? l.slice(0, POUCAS) : l;
+            document.querySelectorAll('[data-ord]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ord === ordem)));
+            $('bo-lista').innerHTML = v.map(x => `<li><button type="button" data-l="${x.ticker}"><span class="bo-l-n"><strong>${x.ticker}</strong><span>${LX.esc(x.nome)}</span></span><span class="bo-l-p">${x.preco == null ? '—' : 'R$ ' + LX.num(x.preco)}</span><b class="${cor(x.var_pct)}">${pct(x.var_pct)}</b></button></li>`).join('');
+            $('bo-mais').hidden = !corta; $('bo-mais').textContent = `Mostrar todas as ${l.length} ações ›`;
+            marcar();
+        }
+        function marcar() { if (current) document.querySelectorAll('[data-l]').forEach(b => { if (b.dataset.l === current.ticker) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+        function escolherSetor(k) { sector = k; tudo = false; setores(); lista(); mapa(); $('bo-lista').scrollTop = 0; }
+        $('sector-btns').addEventListener('click', ev => { const b = ev.target.closest('[data-s]'); if (!b) return; escolherSetor(b.dataset.s); const n = [...document.querySelectorAll('#sector-btns [data-s]')].find(x => x.dataset.s === sector); if (n) n.focus({ preventScroll: true }); });
+        document.querySelectorAll('[data-ord]').forEach(b => b.addEventListener('click', () => { ordem = b.dataset.ord; lista(); $('bo-lista').scrollTop = 0; }));
+        $('bo-mais').addEventListener('click', () => { tudo = true; lista(); });
+        $('bo-lista').addEventListener('click', ev => { const b = ev.target.closest('[data-l]'); if (b) escolherAcao(b.dataset.l); });
+        celular.addEventListener('change', () => lista());
+
+        /* Mapa: tamanho = valor de mercado, cor = variação do dia */
+        const box = $('mp-box'), tip = $('mp-tip');
+        // escala de cor divergente (vinho ← cinza → verde), saturando em ±3%
+        const color = p => {
+            if (p == null) return '#475569';
+            const t = Math.max(-1, Math.min(1, p / 3)), a = Math.abs(t);
+            const base = [44, 56, 74], alvo = t >= 0 ? [22, 122, 82] : [168, 40, 56];
+            return `rgb(${base.map((v, i) => Math.round(v + (alvo[i] - v) * a)).join(',')})`;
+        };
+        // treemap "squarified" (Bruls et al.): itens [{v}] dentro do retângulo {x,y,w,h}
+        function squarify(items, rect) {
+            const out = [], total = items.reduce((a, b) => a + b.v, 0); if (!total) return out;
+            const scale = rect.w * rect.h / total, list = items.map(i => Object.assign({}, i, { a: i.v * scale })).sort((a, b) => b.a - a.a);
+            let { x, y, w, h } = rect, row = [];
+            const worst = (r, side) => { const s = r.reduce((a, b) => a + b.a, 0), mx = Math.max(...r.map(i => i.a)), mn = Math.min(...r.map(i => i.a)); return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); };
+            const lay = (r) => {
+                const s = r.reduce((a, b) => a + b.a, 0);
+                if (w >= h) { const cw = s / h; let cy = y; r.forEach(i => { const ch = i.a / cw; out.push(Object.assign(i, { x, y: cy, w: cw, h: ch })); cy += ch; }); x += cw; w -= cw; }
+                else { const ch = s / w; let cx = x; r.forEach(i => { const cw = i.a / ch; out.push(Object.assign(i, { x: cx, y, w: cw, h: ch })); cx += cw; }); y += ch; h -= ch; }
             };
-            // treemap "squarified" (Bruls et al.): itens [{v}] dentro do retângulo {x,y,w,h}
-            function squarify(items, rect) {
-                const out = [], total = items.reduce((a, b) => a + b.v, 0); if (!total) return out;
-                const scale = rect.w * rect.h / total, list = items.map(i => Object.assign({}, i, { a: i.v * scale })).sort((a, b) => b.a - a.a);
-                let { x, y, w, h } = rect, row = [];
-                const worst = (r, side) => { const s = r.reduce((a, b) => a + b.a, 0), mx = Math.max(...r.map(i => i.a)), mn = Math.min(...r.map(i => i.a)); return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); };
-                const lay = (r) => {
-                    const s = r.reduce((a, b) => a + b.a, 0);
-                    if (w >= h) { const cw = s / h; let cy = y; r.forEach(i => { const ch = i.a / cw; out.push(Object.assign(i, { x, y: cy, w: cw, h: ch })); cy += ch; }); x += cw; w -= cw; }
-                    else { const ch = s / w; let cx = x; r.forEach(i => { const cw = i.a / ch; out.push(Object.assign(i, { x: cx, y, w: cw, h: ch })); cx += cw; }); y += ch; h -= ch; }
-                };
-                while (list.length) {
-                    const side = Math.min(w, h), next = list[0];
-                    if (!row.length || worst(row.concat(next), side) <= worst(row, side)) { row.push(list.shift()); }
-                    else { lay(row); row = []; }
-                }
-                if (row.length) lay(row);
-                return out;
+            while (list.length) {
+                const side = Math.min(w, h), next = list[0];
+                if (!row.length || worst(row.concat(next), side) <= worst(row, side)) { row.push(list.shift()); }
+                else { lay(row); row = []; }
             }
-            function render() {
-                if (!data) return;
-                const W = box.clientWidth, H = box.clientHeight, G = 2;
-                const groups = {};
-                // sem valor de mercado (ex.: units) → tamanho neutro = mediana do mapa, sinalizado no detalhe
-                const mcs = data.map(m => m.mcap).filter(Boolean).sort((a, b) => a - b), med = mcs.length ? mcs[mcs.length >> 1] : 1e10;
-                data.forEach(m => { const v = m.mcap || med; (groups[m.setor] = groups[m.setor] || []).push(Object.assign({}, m, { v })); });
-                const secs = squarify(Object.entries(groups).map(([k, arr]) => ({ k, arr, v: arr.reduce((a, b) => a + b.v, 0) })), { x: 0, y: 0, w: W, h: H });
-                let html = '';
-                secs.forEach(sc => {
-                    const top = sc.h > 60 && sc.w > 70 ? 16 : 0;
-                    html += `<div class="absolute" style="left:${sc.x}px;top:${sc.y}px;width:${sc.w}px;height:${sc.h}px">` + (top ? `<div class="absolute left-0 right-0 top-0 h-4 px-1.5 font-mono text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-lect-cardDark truncate leading-4">${LX.esc(sc.k)}</div>` : '') + '</div>';
-                    squarify(sc.arr, { x: sc.x, y: sc.y + top, w: sc.w, h: sc.h - top }).forEach(t => {
-                        const big = t.w > 70 && t.h > 44, mid = t.w > 44 && t.h > 26, p = t.var_pct;
-                        html += `<a href="acoes.html?ticker=${t.ticker}" data-mp="${t.ticker}" aria-label="${t.ticker} ${p == null ? 'sem variação' : (p > 0 ? '+' : '') + LX.num(p, 2) + '%'} (${LX.esc(t.setor)})" class="absolute flex flex-col items-center justify-center text-white text-center overflow-hidden hover:brightness-125 hover:z-10 hover:outline hover:outline-2 hover:outline-white transition-[filter]" style="left:${t.x + G / 2}px;top:${t.y + G / 2}px;width:${Math.max(0, t.w - G)}px;height:${Math.max(0, t.h - G)}px;background:${color(p)}">`
-                            + (p != null && Math.abs(p) >= 5 && t.w > 22 && t.h > 18 ? `<i class="ph-fill ph-lightning absolute top-1 right-1 text-lect-orange ${big ? 'text-sm' : 'text-[10px]'}" style="filter:drop-shadow(0 0 2px rgba(0,0,0,.6))"></i>` : '') + (mid ? `<strong class="font-mono leading-tight ${big ? 'text-sm' : 'text-[10px]'}">${t.ticker}</strong> <span class="font-mono tabular-nums leading-tight ${big ? 'text-xs' : 'text-[10px]'} opacity-90">${p == null ? '—' : (p > 0 ? '+' : '') + LX.num(p, 2) + '%'}</span>` : '') + '</a>';
-                    });
-                });
-                box.innerHTML = html;
-                box.querySelectorAll('[data-mp]').forEach(a => a.addEventListener('click', e => { if (window.lxAcao) { e.preventDefault(); window.lxAcao(a.dataset.mp); } }));
-                const tip = document.getElementById('mp-tip'), by = Object.fromEntries(data.map(m => [m.ticker, m]));
-                box.querySelectorAll('[data-mp]').forEach(a => {
-                    a.addEventListener('mousemove', e => {
-                        const m = by[a.dataset.mp];
-                        tip.innerHTML = `<div class="text-lect-orange font-bold">${m.ticker}</div><div class="text-slate-300">${LX.esc(m.setor)}</div><div class="mt-1">R$ ${LX.num(m.preco, 2)} · <strong class="${m.var_pct > 0 ? 'text-emerald-300' : m.var_pct < 0 ? 'text-rose-300' : ''}">${m.var_pct == null ? '—' : (m.var_pct > 0 ? '+' : '') + LX.num(m.var_pct, 2) + '%'}</strong></div><div class="text-slate-400">${m.mcap ? `valor de mercado R$ ${LX.num(m.mcap / 1e9, 0)} bi` : 'valor de mercado indisponível (tamanho neutro)'}</div>`;
-                        tip.classList.remove('hidden');
-                        const x = e.clientX + 14, y = e.clientY + 14;
-                        tip.style.left = Math.min(x, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.min(y, innerHeight - tip.offsetHeight - 8) + 'px';
-                    });
-                    a.addEventListener('mouseleave', () => tip.classList.add('hidden'));
-                });
-            }
-            LX.dados('cotacoes').then(d => {
-                if (!d || !Array.isArray(d.mapa) || d.mapa.length < 6) return;
-                data = d.mapa;
-                document.getElementById('mapa').classList.remove('hidden');
-                document.getElementById('mp-legend').innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(v => `<span class="w-9 py-0.5 text-center text-white" style="background:${color(v)}">${v > 0 ? '+' : ''}${v}%</span>`).join('');
-                // resumo por setor: variação média ponderada pelo valor de mercado
-                const mcs2 = data.map(m => m.mcap).filter(Boolean).sort((a, b) => a - b), med2 = mcs2.length ? mcs2[mcs2.length >> 1] : 1e10;
-                const sec = {}; data.forEach(m => { if (m.var_pct == null) return; const w = m.mcap || med2, s = sec[m.setor] = sec[m.setor] || [0, 0]; s[0] += m.var_pct * w; s[1] += w; });
-                document.getElementById('mp-sectors').innerHTML = Object.entries(sec).map(([k, [a, b]]) => [k, a / b]).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<span class="px-2 py-1 border ${v > 0 ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400' : v < 0 ? 'border-rose-500/40 text-rose-600 dark:text-rose-400' : 'border-slate-400/40 text-slate-500'}">${LX.esc(k)} ${v > 0 ? '+' : ''}${LX.num(v, 2)}%</span>`).join('');
-                const t = d.mapa_em ? new Date(d.mapa_em) : null;
-                if (t) { let last = new Date(LX.todayBRT()); while (!LX.isBusinessDay(last)) last = LX.addDays(last, -1); const live = LX.isBusinessDay(LX.todayBRT()) && LX.iso(t) === LX.iso(LX.todayBRT()); document.getElementById('mp-when').textContent = live ? `atualizado ${t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })} · atraso ~30 min · Yahoo Finance` : `fechamento de ${LX.weekday(last)} ${LX.brShort(last)} · Yahoo Finance`; }
-                const valid = data.filter(m => m.var_pct != null).sort((x, y) => y.var_pct - x.var_pct);
-                const row = m => `<a href="acoes.html?ticker=${m.ticker}" data-mpl="${m.ticker}" title="${LX.esc(m.setor)}" class="flex-1 grid grid-cols-[1fr_auto_auto] items-center gap-3 px-4 py-2 font-mono text-xs hover:bg-slate-50 dark:hover:bg-lect-bgDark"><span class="flex items-center gap-1.5 min-w-0"><strong class="text-sm">${m.ticker}</strong>${Math.abs(m.var_pct) >= 5 ? '<i class="ph-fill ph-lightning text-lect-orange"></i>' : ''}</span><span class="text-slate-500 tabular-nums text-right">R$ ${LX.num(m.preco, 2)}</span><strong class="tabular-nums w-16 text-right ${m.var_pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : m.var_pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">${m.var_pct > 0 ? '+' : ''}${LX.num(m.var_pct, 2)}%</strong></a>`;
-                const ups = valid.filter(m => m.var_pct > 0).slice(0, 5), downs = valid.filter(m => m.var_pct < 0).reverse().slice(0, 5);
-                document.getElementById('mp-top').innerHTML = ups.map(row).join('') || '<p class="px-3 py-3 text-xs text-slate-500">Nenhuma alta entre as principais.</p>';
-                document.getElementById('mp-bottom').innerHTML = downs.map(row).join('') || '<p class="px-3 py-3 text-xs text-slate-500">Nenhuma baixa entre as principais.</p>';
-                document.querySelectorAll('[data-mpl]').forEach(a => a.addEventListener('click', e => { if (window.lxAcao) { e.preventDefault(); window.lxAcao(a.dataset.mpl); } }));
-                render();
-                if ('ResizeObserver' in window) { let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 120); }).observe(box); }
-            }).catch(() => { });
-        })();
+            if (row.length) lay(row);
+            return out;
+        }
+        let porTk = {};
+        function mapa() {
+            const data = doSetor().filter(x => x.noMapa), W = box.clientWidth, H = box.clientHeight, G = 2;
+            if (!data.length || !W) return;
+            porTk = Object.fromEntries(data.map(m => [m.ticker, m]));
+            // sem valor de mercado: tamanho neutro (mediana), avisado no detalhe
+            const mcs = data.map(m => m.mcap).filter(Boolean).sort((a, b) => a - b), med = mcs.length ? mcs[mcs.length >> 1] : 1e10, groups = {};
+            data.forEach(m => { (groups[m.setor] = groups[m.setor] || []).push(Object.assign({}, m, { v: m.mcap || med })); });
+            box.innerHTML = squarify(Object.entries(groups).map(([k, arr]) => ({ k, arr, v: arr.reduce((a, b) => a + b.v, 0) })), { x: 0, y: 0, w: W, h: H }).map(sc => {
+                const top = sector === 'todos' && sc.h > 60 && sc.w > 70 ? 18 : 0;
+                return (top ? `<div class="bo-m-s" style="left:${sc.x}px;top:${sc.y}px;width:${sc.w}px">${LX.esc(sc.k)}</div>` : '') + squarify(sc.arr, { x: sc.x, y: sc.y + top, w: sc.w, h: sc.h - top }).map(t => {
+                    const p = t.var_pct, g = t.w > 70 && t.h > 44, m = t.w > 40 && t.h > 26;
+                    return `<a href="acoes.html?ticker=${t.ticker}" data-mp="${t.ticker}" aria-label="${t.ticker} ${p == null ? 'sem variação' : pct(p)} (${LX.esc(t.setor)})" class="${g ? 'g' : ''}" style="left:${t.x + G / 2}px;top:${t.y + G / 2}px;width:${Math.max(0, t.w - G)}px;height:${Math.max(0, t.h - G)}px;background:${color(p)}">${m ? `<strong>${t.ticker}</strong> <span>${pct(p)}</span>` : ''}</a>`;
+                }).join('');
+            }).join('');
+        }
+        box.addEventListener('click', ev => { const a = ev.target.closest('[data-mp]'); if (a && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); tip.classList.add('hidden'); escolherAcao(a.dataset.mp); } });
+        box.addEventListener('mousemove', ev => {
+            const a = ev.target.closest('[data-mp]'), m = a && porTk[a.dataset.mp]; if (!m) { tip.classList.add('hidden'); return; }
+            tip.innerHTML = `<div class="text-lect-orange font-bold">${m.ticker}</div><div class="text-slate-300">${LX.esc(m.nome)}</div><div class="mt-1">R$ ${LX.num(m.preco, 2)} · <strong>${pct(m.var_pct)}</strong></div><div class="text-slate-400">${m.mcap ? `valor de mercado R$ ${LX.num(m.mcap / 1e9, 0)} bi` : 'valor de mercado indisponível (tamanho neutro)'}</div>`;
+            tip.classList.remove('hidden');
+            tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+        });
+        box.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+        if ('ResizeObserver' in window) { let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(mapa, 120); }).observe(box); }
+        const todas = () => { if (snap) $('mp-when').textContent = momento(snap.mapa_em ? new Date(snap.mapa_em) : null); setores(); lista(); mapa(); renderCinco(); };
+        document.addEventListener('bo:cotacoes', todas);
+        loadFund().then(todas);
+        window.lxAcao = escolherAcao;
 
+        /* ================= COMEÇO ================= */
+        const lerCinco = novo => Promise.all([LX.dados('amplitude', novo).then(a => { if (a) amp = a; }), LX.dados('acoes-dia', novo).then(s => { if (s) series = s; })]).then(renderCinco);
+        estado(); setInterval(estado, 30000);
+        const doLink = new URLSearchParams(location.search).get('ticker');
+        lista(); setores(); load(doLink || PESOS_RESERVA[0].tk, { escolha: !!doLink });
+        const pronto = Promise.all([snapP, lerCinco()]).then(() => { if (!doLink && !document.title.includes('·') && current.ticker !== cinco()[0].tk) load(cinco()[0].tk); });
+        setInterval(() => { if (LX.sessionStatus('b3').state === 'open') lerCinco(true); }, 5 * 6e4);
+        document.addEventListener('click', ev => document.querySelectorAll('.ag-q[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
+        document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ag-q[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 
+        /* ---------- Abas: uma por vez. Links antigos (#mapa, #explorar, #donos, #opcoes, #insiders, #fluxo) abrem a aba certa. Mesmo comportamento de WIN & WDO. ---------- */
+        const nav = $('bo-abas'), secs = [...document.querySelectorAll('section[data-aba]')], bts = [...nav.querySelectorAll('[data-aba]')];
+        const ajustaTopo = () => { nav.style.top = topoFixo() + 'px'; };
+        function abrir(aba, alvo, rolar) {
+            secs.forEach(s => { s.hidden = s.dataset.aba !== aba; });
+            bts.forEach(b => { const on = b.dataset.aba === aba; b.setAttribute('aria-selected', on); b.classList.toggle('border-lect-teal', on); b.classList.toggle('text-lect-teal', on); b.classList.toggle('text-slate-500', !on); });
+            try { localStorage.setItem('lx-bo-aba', aba); } catch (_) { }
+            ajustaTopo();
+            if (aba === 'todas') mapa(); else if (aba === 'fluxo') desenhos.forEach(f => f()); else if (aba === 'opcoes') calcOptions();
+            if (rolar) requestAnimationFrame(() => { const el = alvo || secs.find(x => x.dataset.aba === aba); window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - (parseFloat(nav.style.top) || 0) - nav.offsetHeight - 8) }); });
+        }
+        window.boAbrir = (aba, alvo) => abrir(aba, alvo, true);
+        const deHash = () => { const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id), s = el && el.closest('section[data-aba]'); return s ? { aba: s.dataset.aba, el } : null; };
+        const irHash = () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); return h; };
+        bts.forEach(b => b.addEventListener('click', () => { history.replaceState(history.state, '', '#' + b.dataset.aba); abrir(b.dataset.aba, null, scrollY > nav.offsetTop); }));
+        window.addEventListener('hashchange', irHash);
+        // quem veio por um link de seção ou de uma ação é levado ao ponto certo, e de novo quando os dados chegam, se ainda não mexeu na tela
+        let mexeu = false; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => window.addEventListener(e, () => { mexeu = true; }, { once: true, passive: true }));
+        const realinha = () => { ajustaTopo(); if (mexeu) return; if (deHash()) requestAnimationFrame(irHash); else if (doLink) requestAnimationFrame(() => rolaFicha(false)); };
+        pronto.then(realinha); window.addEventListener('load', realinha);
+        document.addEventListener('DOMContentLoaded', realinha); ajustaTopo(); let rzB; window.addEventListener('resize', () => { ajustaTopo(); clearTimeout(rzB); rzB = setTimeout(() => { desenhos.forEach(f => f()); calcOptions(); }, 200); }, { passive: true });
+        let ini = 'todas'; try { ini = localStorage.getItem('lx-bo-aba') || ini; } catch (_) { }
+        if (!irHash()) abrir(bts.some(b => b.dataset.aba === ini) ? ini : 'todas');
+    })();
     </script>
 </body>
 </html>

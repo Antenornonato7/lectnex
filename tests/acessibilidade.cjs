@@ -16,7 +16,7 @@ const PT = require('axe-core/locales/pt_BR.json');
 const args = process.argv.slice(2), GRAVAR = args.includes('--gravar');
 const BASE = (args.find(a => /^http/.test(a)) || 'http://localhost:8766').replace(/\/$/, '') + '/';
 const LISTA = 'tests/acessibilidade_conhecidos.json';
-const PAGINAS = ['index.html', 'macro.html', 'macro.html#juros', 'macro.html#regimes', 'futuros.html', 'acoes.html', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
+const PAGINAS = ['index.html', 'macro.html', 'macro.html#juros', 'macro.html#regimes', 'futuros.html', 'acoes.html', 'acoes.html#donos', 'acoes.html#insiders', 'acoes.html#opcoes', 'acoes.html#fluxo', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
     'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f.split('#')[0]) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1280, 900]], TEMAS = ['claro', 'escuro'];
 const diaUtil = () => { const d = new Date(Date.now() - 3 * 36e5); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() % 6 === 0); return d.toISOString().slice(0, 10); };
