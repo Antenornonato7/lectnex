@@ -51,50 +51,36 @@
     <main class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- HERO DA ACADEMIA -->
-            <section class="relative overflow-hidden bg-lect-navy text-white border-l-4 border-lect-orange mb-6">
-                <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
-                <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-lect-teal/20 blur-3xl pointer-events-none"></div>
-                <!-- Lex, o mascote original, é o protagonista da Academia (direção ChatGPT v1.2) -->
-                <img src="assets/lex/lex-estudando.webp" width="512" height="512" alt="" aria-hidden="true" fetchpriority="high" decoding="async" class="lx-academia-lex pointer-events-none">
-                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8">
-                    <div class="lg:col-span-8">
-                        <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-white/10 font-mono text-[10px] font-bold tracking-widest"><i class="ph-fill ph-graduation-cap text-lect-orange"></i>LECTNEX ACADEMIA</span>
-                        <h1 class="font-display text-3xl sm:text-5xl font-bold mt-4 leading-tight">Aprenda o mercado <span class="text-lect-tealLight">mexendo nos números</span>.</h1>
-                        <p class="text-slate-300 mt-3 text-sm sm:text-base max-w-2xl leading-relaxed">Lições curtas, cada uma com uma ferramenta interativa, um exemplo real e uma pergunta para fixar. Do Copom ao day trade de WIN — no seu ritmo, com o progresso salvo neste navegador.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <button id="ac-continue" class="px-4 py-2.5 bg-lect-orange hover:bg-orange-400 text-lect-navy font-bold text-sm inline-flex items-center gap-2"><i class="ph-fill ph-play"></i><span>Começar a primeira lição</span></button>
-                            <button onclick="switchLabTab('trade'); document.getElementById('lab-nav').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm inline-flex items-center gap-2"><i class="ph-bold ph-calculator"></i>Ir para os simuladores</button>
-                            <a href="simulador.html" class="px-4 py-2.5 bg-lect-teal hover:bg-lect-tealDark text-white font-bold text-sm inline-flex items-center gap-2"><i class="ph-fill ph-play-circle"></i>Simulador de pregão <span class="lx-demo !text-[10px]">NOVO</span></a>
-                        </div>
-                        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 font-mono text-[11px] text-slate-300">
-                            <span><strong id="ac-n-lessons" class="text-white text-base">11</strong> lições</span>
-                            <span><strong class="text-white text-base">3</strong> trilhas</span>
-                            <a href="glossario.html" class="hover:underline"><strong id="ac-n-terms" class="text-white text-base">67</strong> termos no glossário</a>
-                            <a href="simulador.html" class="hover:underline"><strong class="text-white text-base">5</strong> simuladores</a>
-                        </div>
+            <!-- ABERTURA DA ACADEMIA (25/12/2026): mesmo padrão das outras páginas, sem bloco escuro. Um botão principal, o Lex ao lado
+                 e o progresso num cartão claro; a primeira lição fica perto do topo no celular. -->
+            <div class="ac-topo">
+                <div class="ac-topo-txt">
+                    <span class="lx-label ac-topo-rot">Academia</span>
+                    <h1 class="font-display font-bold">Aprenda o mercado <span>mexendo nos números</span>.</h1>
+                    <p class="ac-topo-sub">Lições curtas, cada uma com uma ferramenta interativa, um exemplo real e uma pergunta para fixar. Do Copom ao day trade de WIN — no seu ritmo, com o progresso salvo neste navegador.</p>
+                    <div class="ac-topo-acoes">
+                        <button id="ac-continue" type="button" class="lx-btn"><i class="ph-fill ph-play"></i><span>Começar a primeira lição</span></button>
+                        <button type="button" onclick="switchLabTab('trade'); document.getElementById('lab-nav').scrollIntoView({behavior:'smooth'})" class="ac-topo-lk">Ir para os simuladores ›</button>
+                        <a href="simulador.html" class="ac-topo-lk">Simulador de pregão ›</a>
                     </div>
-                    <div class="lg:col-span-4 flex lg:justify-end">
-                        <div class="w-full max-w-xs bg-lect-navy/85 backdrop-blur-md border border-white/10 p-5">
-                            <div class="flex items-center gap-4">
-                                <div id="ac-ring" class="shrink-0"></div>
-                                <div><span class="term-label !text-slate-400 block">Seu progresso</span><strong id="ac-progress-txt" class="font-display text-xl block">0 de 11</strong><span class="text-[11px] text-slate-400">lições concluídas</span></div>
-                            </div>
-                            <div id="ac-trail-bars" class="mt-4 space-y-2.5"></div>
-                        </div>
-                    </div>
+                    <p class="ac-topo-num"><span><strong id="ac-n-lessons">11</strong> lições</span><span><strong>3</strong> trilhas</span><a href="glossario.html"><strong id="ac-n-terms">67</strong> termos no glossário</a><a href="simulador.html"><strong>5</strong> simuladores</a></p>
                 </div>
-            </section>
+                <!-- Lex, o mascote original, continua na Academia -->
+                <img src="assets/lex/lex-estudando.webp" width="512" height="512" alt="" aria-hidden="true" fetchpriority="high" decoding="async" class="ac-topo-lex">
+                <div class="ac-prog term-panel">
+                    <div class="ac-prog-topo"><strong class="font-display"><span id="ac-progress-txt">0 de 11</span> lições</strong><span>Seu progresso</span></div>
+                    <div id="ac-prog-barra" class="ac-prog-barra" aria-hidden="true"><i></i></div>
+                    <div id="ac-trail-bars" class="ac-prog-trilhas"></div>
+                </div>
+            </div>
 
-            <!-- NAVEGAÇÃO: ESTUDAR / SIMULAR -->
-            <nav id="lab-nav" class="sticky top-[72px] z-30 bg-white/95 dark:bg-lect-cardDark/95 backdrop-blur border border-slate-300 dark:border-lect-borderDark mb-8 flex items-stretch overflow-x-auto thin-scroll font-mono text-[11px] scroll-mt-28">
-                <span class="hidden sm:flex items-center px-3 text-[10px] font-bold tracking-widest text-slate-400 border-r border-slate-200 dark:border-lect-borderDark">ESTUDAR</span>
-                <button onclick="switchLabTab('academia')" id="lab-tab-btn-academia" data-lab-tab><i class="ph-bold ph-graduation-cap"></i>Academia</button>
-                <span class="hidden sm:flex items-center px-3 text-[10px] font-bold tracking-widest text-slate-400 border-x border-slate-200 dark:border-lect-borderDark">SIMULAR</span>
-                <button onclick="switchLabTab('trade')" id="lab-tab-btn-trade" data-lab-tab><i class="ph-bold ph-arrows-left-right"></i>Compra &amp; venda × CDI</button>
-                <button onclick="switchLabTab('proventos')" id="lab-tab-btn-proventos" data-lab-tab><i class="ph-bold ph-coins"></i>Dividendos &amp; JCP</button>
-                <button onclick="switchLabTab('valuation')" id="lab-tab-btn-valuation" data-lab-tab><i class="ph-bold ph-scales"></i>Preço teto</button>
-                <button onclick="switchLabTab('rf')" id="lab-tab-btn-rf" data-lab-tab><i class="ph-bold ph-bank"></i>Renda fixa</button>
+            <!-- NAVEGAÇÃO: lições e simuladores -->
+            <nav id="lab-nav" class="lab-nav thin-scroll" aria-label="Lições e simuladores">
+                <button onclick="switchLabTab('academia')" id="lab-tab-btn-academia" data-lab-tab>Lições</button>
+                <button onclick="switchLabTab('trade')" id="lab-tab-btn-trade" data-lab-tab>Compra &amp; venda × CDI</button>
+                <button onclick="switchLabTab('proventos')" id="lab-tab-btn-proventos" data-lab-tab>Dividendos &amp; JCP</button>
+                <button onclick="switchLabTab('valuation')" id="lab-tab-btn-valuation" data-lab-tab>Preço teto</button>
+                <button onclick="switchLabTab('rf')" id="lab-tab-btn-rf" data-lab-tab>Renda fixa</button>
             </nav>
 
             <!-- últimas simulações salvas neste aparelho (localStorage) -->
@@ -106,7 +92,7 @@
             <div id="lab-panel-academia" class="space-y-10">
                 <div>
                     <div class="flex items-end justify-between gap-4 mb-3">
-                        <div><span class="term-label text-lect-teal font-bold">ESCOLHA UMA TRILHA</span><h2 class="font-display text-2xl font-bold">Trilhas de estudo</h2></div>
+                        <h2 class="font-display text-2xl font-bold">Trilhas de estudo</h2>
                     </div>
                     <div id="ac-trails" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
                 </div>
@@ -592,7 +578,7 @@
     <div id="lx-footer"></div>
 
     <script src="assets/lectnex-core.js?v=20261224d"></script><span id="lx-pronto" hidden></span>
-    <script src="assets/lectnex-academia.js?v=20261224b" defer></script>
+    <script src="assets/lectnex-academia.js?v=20261225a" defer></script>
 
     <script>
 
@@ -607,9 +593,7 @@
                 const panel = document.getElementById('lab-panel-' + t);
                 const btn = document.getElementById('lab-tab-btn-' + t);
                 if (panel) panel.classList.toggle('hidden', t !== tabKey);
-                if (btn) btn.className = 'shrink-0 inline-flex items-center gap-1.5 px-4 py-3 font-bold border-b-2 transition-colors ' + (t === tabKey
-                    ? 'border-lect-orange text-lect-navy dark:text-white bg-slate-50 dark:bg-lect-bgDark'
-                    : 'border-transparent text-slate-500 hover:text-lect-teal');
+                if (btn) { btn.className = 'lab-tab' + (t === tabKey ? ' on' : ''); btn.setAttribute('aria-pressed', String(t === tabKey)); }
             });
             if (tabKey !== 'academia') { const n = document.getElementById('lab-nav'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView({ behavior: 'smooth' }); }
             if (tabKey === 'trade') runTradeSimulation();

@@ -370,8 +370,6 @@
 
     /* ------------------------------------------------------------ RENDER */
     let current = null;
-    // capas ilustradas (geradas com IA no estilo da marca; ficam em assets/academia/<id>-640|1200.webp)
-    const capa = (id, alt, cls, eager) => `<img src="assets/academia/${id}-640.webp" srcset="assets/academia/${id}-640.webp 640w, assets/academia/${id}-1200.webp 1200w" sizes="(min-width: 1024px) 800px, 100vw" width="1200" height="675" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="${cls}" onerror="this.remove()">`;
     const trailOf = id => TRAILS.find(t => t.id === id);
     const lessonsOf = tid => LESSONS.filter(l => l.trail === tid);
     const doneCount = tid => (tid ? lessonsOf(tid) : LESSONS).filter(l => state.done[l.id]).length;
@@ -392,17 +390,12 @@
         expect: { href: 'futuros.html#risco', nome: 'Curva de capital e Kelly' }, irdt: { href: 'calculadora-ir-day-trade.html', nome: 'Calculadora de IR day trade' }
     };
 
-    function ring(pct, size = 86) {
-        const r = (size - 10) / 2, c = 2 * Math.PI * r;
-        return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#F39200" stroke-width="8" stroke-linecap="butt" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})" style="transition:stroke-dashoffset .6s ease"/><text x="50%" y="54%" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#fff">${Math.round(pct * 100)}%</text></svg>`;
-    }
-
     function renderHero() {
         const d = doneCount(), tot = LESSONS.length;
-        $('ac-ring').innerHTML = ring(tot ? d / tot : 0);
         $('ac-progress-txt').textContent = `${d} de ${tot}`;
+        const barra = $('ac-prog-barra'); if (barra && barra.firstElementChild) barra.firstElementChild.style.width = (tot ? d / tot * 100 : 0) + '%';
         $('ac-n-lessons').textContent = tot; if ($('ac-n-terms')) fetch('data/glossario.json').then(r => r.json()).then(g => { $('ac-n-terms').textContent = (g.termos || g).length; }).catch(() => { $('ac-n-terms').textContent = GLOSS.length; });
-        $('ac-trail-bars').innerHTML = TRAILS.map(t => { const n = lessonsOf(t.id).length, k = doneCount(t.id); return `<div><div class="flex justify-between text-[11px]"><span class="text-slate-300">${t.title}</span><span class="font-mono text-slate-400">${k}/${n}</span></div><div class="h-1.5 bg-white/10 mt-1"><div class="h-full transition-all" style="width:${k / n * 100}%;background:${t.color}"></div></div></div>`; }).join('');
+        $('ac-trail-bars').innerHTML = TRAILS.map(t => { const n = lessonsOf(t.id).length, k = doneCount(t.id); return `<div class="ac-prog-tr"><span>${t.title}</span><span>${k}/${n}</span><i><b style="width:${k / n * 100}%;background:var(--ac-${t.id})"></b></i></div>`; }).join('');
         const tA = trilhaEmAndamento(), btn = $('ac-continue');
         let alvo, rot;
         if (tA) { alvo = pendente(tA); rot = `Continuar de onde parei · ${alvo.title}`; }
@@ -415,14 +408,12 @@
     function renderTrails() {
         $('ac-trails').innerHTML = TRAILS.map((t, i) => {
             const ls = lessonsOf(t.id), k = doneCount(t.id), mins = ls.reduce((a, l) => a + l.min, 0), on = current && current.trail === t.id;
-            return `<button type="button" data-trail="${t.id}" class="group text-left term-panel p-5 border-t-4 transition-all hover:-translate-y-0.5 ${on ? 'ring-2 ring-offset-2 ring-offset-[#F4F6F9] dark:ring-offset-lect-bgDark' : ''}" style="border-top-color:${t.color};${on ? '--tw-ring-color:' + t.color : ''}">
-                <div class="-mx-5 -mt-5 mb-4 overflow-hidden bg-lect-navy">${capa('t' + t.id, 'Ilustração da trilha ' + t.title, 'w-full aspect-[16/8] object-cover object-[70%_50%] transition-transform duration-500 group-hover:scale-[1.03]')}</div>
-                <div class="flex items-start justify-between"><span class="w-11 h-11 grid place-items-center" style="background:${t.color}1A"><i class="ph-duotone ${t.icon} text-2xl" style="color:${t.color}"></i></span><span class="font-mono text-[10px] font-bold text-slate-400">TRILHA ${String(i + 1).padStart(2, '0')}</span></div>
-                <strong class="block font-display text-lg mt-3">${t.title}</strong>
-                <span class="block text-xs text-slate-500 mt-1 min-h-[32px]">${t.desc}</span>
-                <div class="flex items-center gap-3 mt-4 font-mono text-[10px] text-slate-500"><span><i class="ph ph-book-open"></i> ${ls.length} lições</span><span><i class="ph ph-clock"></i> ${mins} min</span><span class="ml-auto font-bold" style="color:var(--ac-${t.id})">${k === ls.length ? '✓ CONCLUÍDA' : k + '/' + ls.length}</span></div>
-                <div class="h-1 bg-slate-100 dark:bg-lect-bgDark mt-2"><div class="h-full transition-all" style="width:${k / ls.length * 100}%;background:${t.color}"></div></div>
-                <span class="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold" style="color:var(--ac-${t.id})">${k === 0 ? 'Começar trilha' : k < ls.length ? 'Continuar de onde parei' : 'Revisar trilha'} <i class="ph-bold ph-arrow-right"></i></span></button>`;
+            return `<button type="button" data-trail="${t.id}" class="ac-trilha term-panel${on ? ' on' : ''}" style="--ac-cor:var(--ac-${t.id})"${on ? ' aria-current="true"' : ''}>
+                <span class="ac-trilha-ic"><i class="ph-duotone ${t.icon}"></i></span>
+                <span class="ac-trilha-txt"><span class="ac-trilha-n">Trilha ${i + 1}</span><strong class="font-display">${t.title}</strong><span class="ac-trilha-desc">${t.desc}</span></span>
+                <span class="ac-trilha-pe"><span><i class="ph ph-book-open"></i> ${ls.length} lições</span><span><i class="ph ph-clock"></i> ${mins} min</span><b>${k === ls.length ? '✓ Concluída' : k + '/' + ls.length}</b></span>
+                <span class="ac-trilha-barra" aria-hidden="true"><i style="width:${k / ls.length * 100}%"></i></span>
+                <span class="ac-trilha-ir">${k === 0 ? 'Começar trilha' : k < ls.length ? 'Continuar de onde parei' : 'Revisar trilha'} <i class="ph-bold ph-arrow-right"></i></span></button>`;
         }).join('');
         document.querySelectorAll('[data-trail]').forEach(b => b.onclick = () => {
             const ls = lessonsOf(b.dataset.trail), first = ls.find(l => !state.done[l.id]) || ls[0];
@@ -447,7 +438,6 @@
         const l = current, t = trailOf(l.trail), ls = lessonsOf(t.id), idx = ls.indexOf(l), w = WIDGETS[l.widget], ok = state.done[l.id];
         const gi = LESSONS.indexOf(l), prev = LESSONS[gi - 1], next = LESSONS[gi + 1];
         $('ac-lesson').innerHTML = `
-            <div class="relative overflow-hidden bg-lect-navy">${capa(l.id, 'Ilustração da lição ' + l.title, 'w-full aspect-[16/7] sm:aspect-[16/5] object-cover object-[75%_50%]', true)}<div class="absolute inset-0 bg-gradient-to-r from-lect-navy/70 via-transparent to-transparent pointer-events-none"></div></div>
             <div class="p-6 border-b border-slate-200 dark:border-lect-borderDark">
                 <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold"><span class="px-2 py-0.5 text-white" style="background:var(--ac-${t.id}-selo)">${t.title.toUpperCase()}</span><span class="text-slate-400">LIÇÃO ${idx + 1} DE ${ls.length} · ${l.min} MIN</span>${ok ? `<span class="text-emerald-600"><i class="ph-bold ph-check-circle"></i> CONCLUÍDA</span>` : ''}</div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">${l.title}</h2>
@@ -462,7 +452,7 @@
                 ${SIM[l.widget] ? `<a ${SIM[l.widget].tab ? `href="laboratorio.html?tab=${SIM[l.widget].tab}" data-sim="${SIM[l.widget].tab}"` : `href="${SIM[l.widget].href}"`} class="flex items-center gap-3 p-3 border border-slate-200 dark:border-lect-borderDark hover:border-lect-teal group"><i class="ph-duotone ph-sliders-horizontal text-2xl text-lect-teal shrink-0"></i><span class="min-w-0"><span class="term-label block">Simulador desta lição</span><span class="block text-sm font-semibold group-hover:text-lect-teal">${SIM[l.widget].nome}</span><span class="block text-[11px] text-slate-500">Teste com os seus números</span></span><i class="ph-bold ph-arrow-right ml-auto text-slate-400 group-hover:text-lect-teal"></i></a>` : ''}
                 <section class="flex gap-3 p-4 border-l-4 border-lect-orange bg-orange-50 dark:bg-lect-orange/10"><i class="ph-duotone ph-lightbulb text-2xl text-lect-orange shrink-0"></i><div><span class="term-label font-bold text-lect-orange">NA PRÁTICA</span><p class="text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">${l.practice}</p>${l.link ? `<a href="${l.link[1]}" class="inline-flex items-center gap-1 mt-2 text-xs font-bold text-lect-teal hover:underline">${l.link[0]} <i class="ph-bold ph-arrow-right"></i></a>` : ''}</div></section>
                 <section id="ac-quiz" class="border border-slate-200 dark:border-lect-borderDark">
-                    <div class="px-4 py-2.5 bg-lect-navy text-white flex items-center gap-2 font-mono text-[11px] font-bold"><i class="ph-fill ph-question text-lect-orange"></i>TESTE RÁPIDO</div>
+                    <div class="ac-quiz-tit"><i class="ph-fill ph-question"></i>Teste rápido</div>
                     <div class="p-4"><p class="font-bold text-sm">${l.quiz.q}</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">${l.quiz.opts.map((o, i) => `<button type="button" data-opt="${i}" class="text-left px-3 py-2.5 text-sm border-2 border-slate-200 dark:border-lect-borderDark hover:border-lect-teal transition-colors flex items-center gap-2"><span class="w-6 h-6 shrink-0 grid place-items-center font-mono text-[11px] font-bold bg-slate-100 dark:bg-lect-bgDark">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>
                         <div id="ac-qfb" class="hidden mt-3 p-3 text-sm"></div></div>

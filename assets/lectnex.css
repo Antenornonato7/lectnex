@@ -537,10 +537,6 @@ html:not(.dark) .text-lect-teal, html:not(.dark) a.text-lect-teal { color: var(-
 #ms-evento { padding: 16px 20px !important; }
 #ms-contratos { padding: 16px 20px !important; }
 /* ativos acompanhados: mesma altura do Pulso do Mercado, lista com rolagem própria */
-/* Academia: Lex no cabeçalho */
-.lx-academia-lex { position: absolute; z-index: 0; width: 200px; height: auto; right: 16px; top: 12px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.25)); }
-@media (min-width: 1024px) { .lx-academia-lex { width: 260px; right: calc(33.33% + 8px); top: auto; bottom: -8px; } }
-@media (max-width: 639px) { .lx-academia-lex { width: 112px; right: 8px; top: 8px; opacity: .95; } }
 
 /* Lectnex Geometry: ilustrações com fundo transparente, ajustadas ao tema */
 .lx-geo-box { background: transparent !important; border: 0 !important; overflow: visible !important; }
@@ -549,7 +545,6 @@ html:not(.dark) .lx-geo { filter: brightness(.58) saturate(1.35) contrast(1.15);
 /* Leitura do Dia: fotografia editorial com sobreposição mais leve */
 /* faixas de abertura com fundo marinho próprio (ex.: Academia) continuam escuras nos dois temas */
 section.lx-hero.bg-lect-navy { background: #0C1A2A !important; }
-@media (max-width: 639px) { .lx-academia-lex { width: 84px; } section:has(> .lx-academia-lex) h1 { padding-right: 76px; } }
 
 /* v1.3 RC — refinamentos da validação nº2 */
 #ms-ct, #ms-ct li { min-width: 0; } #ms-ct li * { white-space: normal !important; overflow-wrap: anywhere; }
@@ -558,11 +553,6 @@ section.lx-hero.bg-lect-navy { background: #0C1A2A !important; }
 #mesa { padding-top: 16px !important; }
 /* Daylight: fundo ambiente mais discreto */
 html:not(.dark) { --lx-ambient-1: #087F7906; --lx-ambient-2: #087D9E04; --lx-ambient-3: #FFB14A04; }
-/* Academia: cabeçalho escuro com tokens próprios nos dois temas */
-section.bg-lect-navy:has(> .lx-academia-lex) { --lx-primary-rgb: 25 211 197; --lx-accent-text: #19D3C5; --lx-text: #EAF2FF; color: #EAF2FF; }
-section.bg-lect-navy:has(> .lx-academia-lex) .text-lect-teal { color: #19D3C5 !important; }
-section.bg-lect-navy:has(> .lx-academia-lex) p { color: #95A9C6; }
-@media (min-width: 1024px) { .lx-academia-lex { width: 200px; right: calc(33.33% + 24px); bottom: -4px; } section:has(> .lx-academia-lex) .lg\:col-span-8 > p { max-width: 52%; } }
 /* celular: primeira tela precisa mostrar B3, manchete e próximo horário (teste dos 15 segundos) */
 @media (max-width: 767px) {
   #ms-evento { padding: 10px 14px !important; } #ms-evento #ms-ev { margin-top: 2px; }
@@ -921,4 +911,87 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #ag-mais[hidden]
   .bo-role { display: block; margin-bottom: 4px; font-size: 13px; line-height: 18px; color: var(--lx-text-secondary); }
   .bo-fundos ol { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } .bo-f-v { display: grid; } .bo-f-v span { margin: 0; }
   .bo-op-campos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; } .bo-op-campos label:is(:first-child, :nth-child(3)) { grid-column: 1 / -1; } .bo-op-campos label:nth-child(3) { order: -1; } .bo-op-campos label:first-child { order: -2; } .bo-fundos { min-height: 690px; } .bo-ordem-c { max-width: none; } .bo-ordem button { padding: 0 6px; }
+}
+
+/* ===== Visual único (25/12/2026) =====
+   Botão principal do site: pílula verde, igual ao "Ler análise completa" da home. */
+.lx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--lx-primary); color: var(--lx-on-primary);
+  font: 600 15px/1.2 var(--lx-font-body); text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out; }
+.lx-btn:hover { background: var(--lx-primary-hover); }
+.lx-btn:active { background: var(--lx-primary-active); }
+
+/* Academia: abertura no padrão das outras páginas (sem bloco escuro), com o Lex ao lado */
+.ac-topo { display: grid; grid-template-columns: minmax(0, 1fr) auto 320px; gap: 28px; align-items: center; margin-bottom: 20px; }
+.ac-topo-rot { color: var(--lx-accent-text); }
+.ac-topo h1 { font-size: 40px; line-height: 1.12; color: var(--lx-text); margin-top: 8px; }
+.ac-topo h1 span { color: var(--lx-accent-text); }
+.ac-topo-sub { margin-top: 12px; max-width: 600px; font-size: 16px; line-height: 1.55; color: var(--lx-text-secondary); }
+.ac-topo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 20px; }
+.ac-topo-lk { min-height: 44px; display: inline-flex; align-items: center; font: 600 15px/1.2 var(--lx-font-body); color: var(--lx-accent-text); }
+.ac-topo-lk:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ac-topo-num { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 13px; line-height: 20px; color: var(--lx-text-secondary); }
+.ac-topo-num strong { color: var(--lx-text); font-weight: 600; }
+.ac-topo-num a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ac-topo-lex { width: 150px; height: auto; border-radius: 0; }
+.ac-prog { padding: 18px 20px; }
+.ac-prog-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ac-prog-topo strong { font-size: 20px; line-height: 1.2; color: var(--lx-text); }
+.ac-prog-topo > span { font-size: 13px; color: var(--lx-text-secondary); }
+.ac-prog-barra, .ac-prog-tr i, .ac-trilha-barra { display: block; height: 6px; border-radius: 6px; background: var(--lx-surface-alt); overflow: hidden; }
+.ac-prog-barra { margin-top: 10px; }
+.ac-prog-barra i, .ac-prog-tr b, .ac-trilha-barra i { display: block; height: 100%; border-radius: 6px; background: var(--lx-primary); transition: width .6s ease; }
+.ac-prog-trilhas { margin-top: 14px; display: grid; gap: 10px; }
+.ac-prog-tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; line-height: 18px; color: var(--lx-text-secondary); }
+.ac-prog-tr i { grid-column: 1 / -1; height: 4px; }
+/* abas: lições e simuladores, em pílulas como os filtros da home */
+.lab-nav { position: sticky; top: 72px; z-index: 30; display: flex; gap: 8px; overflow-x: auto; margin: 0 -4px 24px; padding: 8px 4px; background: var(--lx-bg); scroll-margin-top: 112px; }
+.lab-tab { flex: none; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--lx-border-control); background: var(--lx-surface); color: var(--lx-text); font: 500 14px/1.2 var(--lx-font-body); white-space: nowrap; }
+.lab-tab:hover { border-color: var(--lx-border-strong); background: var(--lx-surface-hover); }
+.lab-tab.on { background: var(--lx-text); border-color: var(--lx-text); color: var(--lx-bg); font-weight: 600; }
+/* trilhas: cartão do site, com a cor da trilha só no ícone e no progresso */
+.ac-trilha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 18px 20px; text-align: left; transition: border-color 160ms ease-out; }
+.ac-trilha:hover { border-color: var(--lx-border-strong); }
+.ac-trilha.on, .dark .ac-trilha.on { border-color: var(--ac-cor); box-shadow: 0 0 0 1px var(--ac-cor); }
+.ac-trilha-ic { grid-row: 1 / span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--lx-radius-md); background: color-mix(in srgb, var(--ac-cor) 12%, transparent); color: var(--ac-cor); font-size: 24px; }
+.ac-trilha-txt { display: block; min-width: 0; }
+.ac-trilha-n { display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--lx-text-secondary); }
+.ac-trilha-txt strong { display: block; font-size: 18px; line-height: 24px; color: var(--lx-text); }
+.ac-trilha-desc { display: block; margin-top: 2px; font-size: 13px; line-height: 19px; color: var(--lx-text-secondary); min-height: 38px; }
+.ac-trilha-pe { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 13px; line-height: 18px; color: var(--lx-text-secondary); }
+.ac-trilha-pe b { margin-left: auto; color: var(--ac-cor); font-weight: 600; }
+.ac-trilha-barra { grid-column: 1 / -1; height: 4px; }
+.ac-trilha-barra i { background: var(--ac-cor); }
+.ac-trilha-ir { grid-column: 1 / -1; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ac-cor); }
+.ac-quiz-tit { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--lx-border); background: var(--lx-surface-alt); border-radius: var(--lx-radius-lg) var(--lx-radius-lg) 0 0; font: 600 13px/18px var(--lx-font-body); color: var(--lx-text); }
+.ac-quiz-tit i { color: var(--lx-warning); font-size: 16px; }
+@media (max-width: 1023px) {
+  .ac-topo { grid-template-columns: minmax(0, 1fr) auto; gap: 16px 20px; }
+  .ac-topo-lex { width: 120px; }
+  .ac-prog { grid-column: 1 / -1; }
+  .ac-prog-trilhas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lab-nav { top: 64px; }
+}
+@media (max-width: 639px) {
+  .ac-topo { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  .ac-topo-txt { position: relative; }
+  .ac-topo h1 { font-size: 26px; line-height: 1.15; padding-right: 84px; margin-top: 4px; }
+  .ac-topo-rot { display: block; padding-right: 84px; }
+  .ac-topo-lex { position: absolute; grid-row: 1; justify-self: end; align-self: start; width: 76px; }
+  .ac-topo-sub { font-size: 15px; line-height: 22px; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ac-topo-acoes { margin-top: 14px; gap: 2px 18px; }
+  .ac-topo-acoes .lx-btn { width: 100%; }
+  .ac-topo-num { display: none; }
+  .ac-prog { padding: 12px 16px; }
+  .ac-prog-topo strong { font-size: 16px; }
+  .ac-prog-trilhas { display: none; }
+  .lab-nav { margin: 0 -16px 14px; padding: 8px 16px; scrollbar-width: none; }
+  #ac-trails { gap: 10px; }
+  /* trilhas em linhas compactas: as três cabem na primeira rolagem e a lição aparece logo */
+  .ac-trilha { padding: 12px 14px; gap: 0 12px; align-items: center; }
+  .ac-trilha-ic { grid-row: 1; width: 40px; height: 40px; font-size: 22px; }
+  .ac-trilha-n, .ac-trilha-desc, .ac-trilha-ir, .ac-trilha-pe span { display: none; }
+  .ac-trilha-txt strong { font-size: 16px; line-height: 22px; }
+  .ac-trilha { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ac-trilha-pe { grid-column: 3; grid-row: 1; margin: 0; }
+  .ac-trilha-barra { margin-top: 10px; }
 }
