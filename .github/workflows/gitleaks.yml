@@ -38,7 +38,7 @@ jobs:
           ANTES: ${{ github.event.before }}
           DEPOIS: ${{ github.sha }}
         run: |
-          if [ "$EVENTO" != "push" ]; then
+          if true; then   # PRÉVIA: histórico inteiro
             FAIXA="--all"; O_QUE="histórico inteiro, todas as branches"
           elif git merge-base --is-ancestor "$ANTES" "$DEPOIS" 2>/dev/null; then
             FAIXA="$ANTES..$DEPOIS"; O_QUE="commits novos"
