@@ -1,5 +1,5 @@
+print("FALHA DE PROPÓSITO (teste da prévia sem e-mail)"); raise SystemExit(1)
 """Guarda de segredos: nenhum token de API pode estar no código deste repositório (ele é público).
-import sys; print("FALHA DE PROPÓSITO (teste da prévia sem e-mail)"); sys.exit(1)
 
 Tokens ficam SÓ nos Secrets do GitHub (Settings → Secrets and variables → Actions) e chegam aos robôs por variável de
 ambiente. Chaves feitas para o navegador (Supabase "publishable", App ID do OneSignal, ID do Google Analytics) são
