@@ -1,5 +1,5 @@
 # zizmor: revisa os robôs do GitHub Actions (permissão larga demais, credencial esquecida no disco, texto de fora virando comando,
-# ação de terceiro sem versão travada). Aviso = e-mail do GitHub. Não mexe em nada e não segura a publicação do site.
+# ação de terceiro sem versão travada). Aviso = e-mail do GitHub (só na main). Não mexe em nada e não segura a publicação do site.
 # Exceções e o motivo de cada uma: .github/zizmor.yml. Tem horário próprio, fora do Relógio, porque o GitHub não manda
 # e-mail de falha do que o Relógio dispara.
 name: zizmor (revisão dos robôs)
@@ -12,12 +12,41 @@ on:
   schedule:
     - cron: "47 12 * * 1"   # segunda, 9h47 de Brasília: regras novas e falhas descobertas nas ações que usamos
   workflow_dispatch:
+    inputs:
+      repassado:
+        description: 'Uso interno: o próprio workflow liga isto ao passar a prévia para o robô'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+# na main cada execução tem o próprio grupo (nenhuma cancela outra); fora dela, a do robô cancela a que a chamou
+concurrency:
+  group: zizmor-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # Fora da main é prévia: o robô do GitHub roda no lugar e a falha não vira e-mail (ver .claude/CLAUDE.md). Na main continua avisando.
+  repassar:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref != 'refs/heads/main' && !inputs.repassado && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Passar a revisão para o robô
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API: repos/${{ github.repository }}/actions/workflows/zizmor.yml/dispatches
+        run: |
+          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url)
+          echo "::notice title=Revisão repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
+          sleep 180
+          echo "::error::A execução do robô não começou."; exit 1
+
   revisar:
+    if: github.event_name == 'schedule' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || inputs.repassado
     name: Revisar os robôs
     runs-on: ubuntu-latest
     timeout-minutes: 5

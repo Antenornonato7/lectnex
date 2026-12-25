@@ -6,6 +6,11 @@ on:
     paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'tests/**', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
+    inputs:
+      repassado:
+        description: 'Uso interno: o próprio workflow liga isto ao passar a prévia para o robô'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,7 +23,7 @@ jobs:
   # Prévia (fora da main) pedida por uma pessoa ou pelo Claude: o robô do GitHub roda o mesmo teste no lugar dela. A execução nova
   # cancela esta (mesmo grupo acima) e fica vermelha se falhar, sem mandar e-mail. Na main nada muda: falha continua avisando.
   repassar:
-    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && !inputs.repassado
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -29,13 +34,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           API: repos/${{ github.repository }}/actions/workflows/testes.yml/dispatches
         run: |
-          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -F return_run_details=true --jq .html_url)
+          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url)
           echo "::notice title=Prévia repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
           sleep 180
           echo "::error::A execução do robô não começou."; exit 1
 
   navegador:
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.actor == 'github-actions[bot]'
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
