@@ -23,8 +23,8 @@
         d.querySelector('button').onclick = () => { if (reg.waiting) reg.waiting.postMessage('ATUALIZAR'); else location.reload(); };
         document.body.appendChild(d);
     };
-    let recarregou = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (recarregou) return; recarregou = true; location.reload(); });
+    let recarregou = false, havia = !!navigator.serviceWorker.controller;   // primeira visita: o app só começa a guardar, sem recarregar a tela
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!havia) { havia = true; return; } if (recarregou) return; recarregou = true; location.reload(); });
     // abriu a cópia do aparelho e a versão nova terminou de baixar depois (sw.js)
     navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'PAGINA_NOVA') navigator.serviceWorker.getRegistration().then(r => aviso(r || {})).catch(() => { }); });
     window.addEventListener('load', () => {
