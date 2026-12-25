@@ -12,6 +12,10 @@ on:
         description: 'Só estas partes, separadas por espaço (vazio = todas)'
         type: string
         default: ''
+      repassado:
+        description: 'Uso interno: o próprio workflow liga isto ao passar a prévia para o robô'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,7 +26,7 @@ concurrency:
 
 jobs:
   repassar:
-    if: github.actor != 'github-actions[bot]'
+    if: ${{ !inputs.repassado }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -34,19 +38,21 @@ jobs:
           API: repos/${{ github.repository }}/actions/workflows/testes.yml/dispatches
           PARTES: ${{ inputs.partes }}
         run: |
-          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -f "inputs[partes]=$PARTES" -F return_run_details=true --jq .html_url)
+          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -f "inputs[partes]=$PARTES" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url)
           echo "::notice title=Prévia repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
           sleep 180
           echo "::error::A execução do robô não começou."; exit 1
 
   listar:
-    if: github.actor == 'github-actions[bot]'
+    if: inputs.repassado
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       partes: ${{ steps.l.outputs.partes }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - id: l
         env:
           PARTES: ${{ inputs.partes }}
@@ -73,8 +79,11 @@ jobs:
       PARTE: ${{ matrix.parte }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: main
           path: .antes
       - uses: actions/setup-node@v4
