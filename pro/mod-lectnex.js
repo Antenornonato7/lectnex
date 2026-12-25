@@ -11,7 +11,8 @@
     const ENTRADAS = ['entrada_smc', 'entrada_ancora_4h'];
     const brtParts = d => { const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(d), g = t => f.find(x => x.type === t).value; return { data: `${g('year')}-${g('month')}-${g('day')}`, hm: `${g('hour')}:${g('minute')}`, wd: g('weekday') }; };
     const hora = s => s ? brtParts(new Date(s)).hm : '—';
-    const pregaoAgora = () => { const p = brtParts(new Date()); return !['Sat', 'Sun'].includes(p.wd) && p.hm >= '09:00' && p.hm <= '18:35'; };
+    // futuros: das 9h (13h na Quarta-feira de Cinzas) às 18h35, só nos dias de pregão da B3
+    const PG = window.LXPregao, pregaoAgora = () => { const { iso, min } = PG.agora(), s = PG.sessao(iso); return !!s && min >= s.abreFut && min <= 1115; };
     const n0 = (ctx, v) => v == null || !isFinite(v) ? '—' : ctx.num(v, 0);
     const extra = (x, k) => x && x.bruto ? x.bruto[k] : undefined;
 
@@ -93,8 +94,8 @@
             let aviso;
             if (!u) aviso = '<div class="note">Nenhum estado recebido ainda. Use a versão <b>3.6.2</b> do LECTNEX no TradingView com o alerta "Qualquer chamada de função alert()" ligado ao webhook: o painel passa a atualizar a cada candle de 9 min.</div>';
             else if (aberto && ultDia === hoje && idade > 20) aviso = `<div class="alert"><b>Sem atualização há ${Math.round(idade)} min.</b> O pregão está aberto e o painel deveria chegar a cada 9 min: confira se o alerta do LECTNEX está ativo no TradingView. Os números abaixo são do candle das ${hora(u.barra_em)}.</div>`;
-            else if (aberto && ultDia !== hoje) aviso = `<div class="alert"><b>Nenhum candle de hoje recebido ainda.</b> Último estado: ${ctx.dBR(ultDia)} ${hora(u.barra_em)}. Se o pregão já passou das 9h15, confira o alerta no TradingView.</div>`;
-            else if (!aberto) aviso = `<div class="note">Pregão fechado. Último estado: ${ctx.dBR(ultDia)}, candle das ${hora(u.barra_em)}.</div>`;
+            else if (aberto && ultDia !== hoje) aviso = `<div class="alert"><b>Nenhum candle de hoje recebido ainda.</b> Último estado: ${ctx.dBR(ultDia)} ${hora(u.barra_em)}. Se o pregão já passou das ${PG.hora(PG.sessao(hoje).abreFut + 15)}, confira o alerta no TradingView.</div>`;
+            else if (!aberto) aviso = `<div class="note">${PG.estado().motivo ? `Sem pregão hoje (${PG.estado().motivo}).` : 'Pregão fechado.'} Último estado: ${ctx.dBR(ultDia)}, candle das ${hora(u.barra_em)}.</div>`;
             else aviso = `<div class="note" style="border-left-color:var(--pos)">Ao vivo: candle das ${hora(u.barra_em)} (recebido há ${Math.max(0, Math.round(idade))} min). Próxima atualização no fechamento do próximo candle de 9 min.</div>`;
             const status = !D ? 'SEM DADOS' : D.lado === 1 ? 'COMPRA' : D.lado === -1 ? 'VENDA' : 'SEM SINAL', cs = !D ? COR.muted : D.lado === 1 ? COR.pos : D.lado === -1 ? COR.neg : COR.ouro2;
             const P = pendentes(ctx, ent, L);

@@ -118,6 +118,7 @@ jobs:
           node tests/acessibilidade.cjs http://localhost:8766
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
+          node tests/pro/pregao.test.cjs
           node tests/pro/rf.test.cjs
           node tests/pro/proventos.test.cjs
           node tests/pro/sinal.cjs chromium
