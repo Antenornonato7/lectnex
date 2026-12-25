@@ -34,6 +34,7 @@ jobs:
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
           python3 tests/vigia_dominios.py
+          python3 tests/vigia_aviso.py
           python3 tests/acoes_proventos.py
           python3 tests/cambio_noticias.py
       - name: Abrir todas as páginas
@@ -48,6 +49,7 @@ jobs:
         run: |
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
+          node tests/pro/revisao.test.cjs
           node tests/pro/rf.test.cjs
           node tests/pro/proventos.test.cjs
       - name: PRO · abrir com sinal fraco
