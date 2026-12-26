@@ -11,8 +11,9 @@
     /* ---------- dados ---------- */
     async function trades(ctx, forcar) {
         if (!forcar && ctx.cache.trades) return ctx.cache.trades;
-        const { data, error } = await ctx.sb.from('pro_trades').select('*').order('data', { ascending: true }).order('hora_entrada', { ascending: true, nullsFirst: true }).limit(10000);
+        const { data, error, cortado } = await ctx.lerTudo((de, ate) => ctx.sb.from('pro_trades').select('*').order('data', { ascending: true }).order('hora_entrada', { ascending: true, nullsFirst: true }).order('id').range(de, ate));
         if (error) throw error;
+        ctx.cache.tradesCortado = !!cortado;
         ctx.cache.trades = (data || []).map(calc);
         return ctx.cache.trades;
     }
@@ -28,9 +29,12 @@
     async function tradesIR(ctx) { return (await trades(ctx)).filter(t => t.ir !== false).map(t => t.conta ? t : Object.assign({}, t, { conta: contaDe(ctx, t) })); }
     function barraContas(ctx, T) {
         const usadas = new Set(T.map(t => contaDe(ctx, t))), lista = contas(ctx).filter(c => usadas.has(c.nome) || c.nome === ctx.PREFS.contaFiltro);
-        if (lista.length < 2 && !ctx.PREFS.contaFiltro) return '';
+        const nomes = new Set(contas(ctx).map(c => c.nome));
+        [...usadas].filter(n => !nomes.has(n)).sort().forEach(n => lista.push({ nome: n }));   // conta gravada na operação e que saiu da lista de contas: continua com botão próprio
+        const corte = ctx.cache.tradesCortado ? `<div class="alert" style="margin:0 0 14px">Só as ${T.length} operações mais antigas foram lidas. Os números do diário e o IR de day trade podem estar incompletos.</div>` : '';
+        if (lista.length < 2 && !ctx.PREFS.contaFiltro) return corte;
         const f = ctx.PREFS.contaFiltro || '';
-        return `<div class="seg" style="margin:-6px 0 14px;flex-wrap:wrap" role="group" aria-label="Conta">${[['', 'Todas as contas'], ...lista.map(c => [c.nome, c.nome + (c.ir === false ? ' · sem IR' : '')])].map(([k, t]) => `<button type="button" data-conta-f="${ctx.esc(k)}" class="${k === f ? 'on' : ''}">${ctx.esc(t)}</button>`).join('')}</div>`;
+        return corte + `<div class="seg" style="margin:-6px 0 14px;flex-wrap:wrap" role="group" aria-label="Conta">${[['', 'Todas as contas'], ...lista.map(c => [c.nome, c.nome + (c.ir === false ? ' · sem IR' : '')])].map(([k, t]) => `<button type="button" data-conta-f="${ctx.esc(k)}" class="${k === f ? 'on' : ''}">${ctx.esc(t)}</button>`).join('')}</div>`;
     }
     let contaLigado = false;
     function ligarContas(ctx) {
