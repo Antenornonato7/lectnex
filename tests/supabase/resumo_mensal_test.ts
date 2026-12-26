@@ -67,3 +67,41 @@ Deno.test('aviso do treino: texto, já treinou e volta da pausa', async () => {
     assertEquals(textoTreino(plan, [Date.parse('2026-12-21T12:00:00Z')], agora, tz), null);
     assertEquals(textoTreino(plan, [Date.parse('2026-12-14T15:00:00Z')], agora, tz)?.corpo, 'Faz 6 dias sem treinar. Hoje é o treino de volta: corpo inteiro e mais leve. Toque para começar.');
 });
+
+// ---------- DARF do lembrete com as mesmas regras da tela "IR do mês" (dados de exemplo) ----------
+const { darfDoMes, lerTudo } = await import('../../supabase/functions/resumo-mensal/index.ts');
+const AT = [{ id: 'A', classe: 'acao' }];
+const mv = (id: string, data: string, tipo: string, quantidade: number, preco: number, carteira_id = 'c1') => ({ id, carteira_id, ativo_id: 'A', data, tipo, quantidade, preco, taxas: 0, valor: null, fator: null });
+// fevereiro/2027: R$ 16.800 em vendas comuns (lucro de R$ 4.800, isento) + day trade de 100 ações (R$ 4.200 em vendas, lucro de R$ 200)
+const MOVS = [mv('1', '2027-01-05', 'compra', 1000, 30), mv('2', '2027-02-10', 'venda', 400, 42), mv('3', '2027-02-10', 'compra', 100, 40), mv('4', '2027-02-10', 'venda', 100, 42)];
+Deno.test('DARF: sem escolha e "não contam" dão o mesmo valor (só o day trade)', () => {
+    const semEscolha = darfDoMes('2027-02', MOVS, AT, [], {}), nao = darfDoMes('2027-02', MOVS, AT, [], { irDtLimite: 'nao' });
+    assertEquals(semEscolha.swing, 0); assertEquals(semEscolha.dayTrade, 38);   // 20% de R$ 200 = R$ 40, menos o IRRF de 1% (R$ 2)
+    assertEquals(semEscolha.total, 38); assertEquals(nao, semEscolha);
+});
+Deno.test('DARF: com "contam", fevereiro perde a isenção (16.800 + 4.200 > 20.000) e o lembrete cobra os 15%', () => {
+    const sim = darfDoMes('2027-02', MOVS, AT, [], { irDtLimite: 'sim' });
+    assertEquals(sim.swing, 720);   // 15% de R$ 4.800 (o IRRF de 0,005% daria R$ 0,84: até R$ 1 é dispensado)
+    assertEquals(sim.total, 758);   // + R$ 38 do day trade
+    assertEquals(sim.vencimento, '2027-03-31');
+});
+Deno.test('DARF: compra numa corretora e venda em outra no mesmo dia não é day trade', () => {
+    const duas = [mv('1', '2027-01-05', 'compra', 1000, 30), mv('3', '2027-02-10', 'compra', 100, 40, 'c2'), mv('4', '2027-02-10', 'venda', 100, 42, 'c1')];
+    assertEquals(darfDoMes('2027-02', duas, AT, [], {}).total, 0);   // venda comum de R$ 4.200: isenta
+});
+Deno.test('DARF: desdobramento entra na conta (venda depois de 1 virar 2 não é venda a descoberto)', () => {
+    const desd = [mv('1', '2027-01-05', 'compra', 500, 60), { ...mv('2', '2027-01-20', 'desdobramento', 0, 0), fator: 2 }, mv('3', '2027-02-10', 'venda', 1000, 35)];
+    assertEquals(darfDoMes('2027-02', desd, AT, [], {}).swing, Math.round((5000 * 0.15 - 35000 * 0.00005) * 100) / 100);   // lucro de R$ 5.000 sobre R$ 35.000 em vendas
+});
+Deno.test('DARF: conta sem IR fica fora e operação sem conta gravada é da conta padrão (IRRF por corretora)', () => {
+    const t = (data: string, saida: number, extra: Record<string, unknown>) => ({ data, direcao: 'compra', entrada: 100000, saida, multiplicador: 0.2, contratos: 5, custos: 0, ...extra });
+    // mesmo dia: +R$ 1.000 sem conta gravada e −R$ 1.000 na conta padrão → resultado zero, IRRF zero; a mesa (ir = false) não entra
+    const tr = [t('2027-02-10', 101000, { conta: null }), t('2027-02-10', 99000, { conta: 'Santander' }), t('2027-02-11', 105000, { conta: 'Mesa', ir: false })];
+    assertEquals(darfDoMes('2027-02', [], [], tr, {}).total, 0);
+    assertEquals(darfDoMes('2027-02', [], [], [t('2027-02-11', 105000, { conta: 'Mesa', ir: true })], {}).dayTrade, 5000 * 0.2 - 50);   // 20% menos IRRF de 1%
+});
+Deno.test('leitura em páginas: 2.300 linhas chegam inteiras, na ordem', async () => {
+    const todas = Array.from({ length: 2300 }, (_, i) => ({ i })), pedidos: number[][] = [];
+    const L = await lerTudo((de, ate) => { pedidos.push([de, ate]); return Promise.resolve({ data: todas.slice(de, ate + 1), error: null }); });
+    assertEquals(L.length, 2300); assertEquals(L[2299].i, 2299); assertEquals(pedidos, [[0, 999], [1000, 1999], [2000, 2999]]);
+});
