@@ -18,7 +18,7 @@ window.PLANO = [
    {t0:0.5,t1:5.0,linhas:[[['Esse contrato',0]],[['vale pra sempre?',1]]]},
    {t0:5.3,t1:9.8,linhas:[[['Ele vence todo mês.',0]],[['Te conto no próximo',1]]]}]},
  {tipo:'cena', nome:'fim', dur:6, legendas:[
-   {t0:0.4,t1:3.7,linhas:[[['Próximo:',0]],[['o vencimento do mini dólar',1]]]},
+   {t0:0.4,t1:3.7,linhas:[[['Próximo:',0]],[['o vencimento do contrato',1]]]},
    {t0:3.8,t1:6,linhas:[[['Siga a',0]],[['Lectnex',1]]]}]}
 ];
 window.PLANO.trilha = 0;
