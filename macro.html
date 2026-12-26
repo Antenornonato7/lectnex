@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261224b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261225x">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261226a">
 </head>
 <body data-page="macro" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -132,6 +132,14 @@
                     <div class="ag-pcab"><h2>DI futuro na B3: a taxa de cada janeiro</h2></div>
                     <div id="di-tv" class="ag-ditv"></div>
                     <p id="di-tv-nao" class="ag-txt ag-ditv-nao" hidden>O quadro do TradingView não carregou (bloqueador de anúncios ou rede da empresa costumam ser o motivo). Abaixo está a taxa do Tesouro Prefixado de mesmo prazo.</p>
+                    <!-- histórico de um vencimento (26/12/2026): também é quadro do TradingView; os botões trocam o contrato -->
+                    <div id="di-hist">
+                        <div class="ag-pcab ag-hcab"><h3 id="di-hist-t" class="ag-h3">A taxa ao longo do tempo</h3>
+                            <div class="ag-botoes"><div id="di-hist-b" class="ag-venc" role="group" aria-label="Vencimento do gráfico"></div></div></div>
+                        <div id="di-graf" class="ag-ditv ag-digraf"></div>
+                        <p id="di-graf-nao" class="ag-txt ag-ditv-nao" hidden>O gráfico não abriu nesta conexão. <a class="ag-lk" target="_blank" rel="noopener nofollow">Abrir no TradingView ›</a></p>
+                        <p id="di-hist-nota" class="ag-sub ag-hnota" hidden></p>
+                    </div>
                     <p id="di-tv-fonte" class="ag-fonte">Taxa em % ao ano. Variação de −0,040 quer dizer 0,04 ponto a menos que no pregão anterior. Pelo menos 15 minutos de atraso. Cotações do <a href="https://br.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
                 </div>
                 <details class="ag-abre"><summary>Como ler a curva de juros</summary>
@@ -367,8 +375,53 @@
             const t = setInterval(() => {
                 if (!box.dataset.tvLoaded) return;
                 clearInterval(t);
-                setTimeout(() => { if (box.querySelector('iframe')) return; box.hidden = document.getElementById('di-tv-fonte').hidden = true; document.getElementById('di-tv-nao').hidden = false; document.getElementById('di-tesouro').open = true; }, 12000);
+                setTimeout(() => { if (box.querySelector('iframe')) return; box.hidden = document.getElementById('di-tv-fonte').hidden = true; document.getElementById('di-tv-nao').hidden = false; document.getElementById('di-tesouro').open = true; if (!document.querySelector('#di-graf iframe')) document.getElementById('di-hist').hidden = true; }, 12000);
             }, 1000);
+        })();
+
+        // Histórico da DI de um vencimento, com um botão para cada janeiro do quadro. A escolha fica guardada no aparelho.
+        (function () {
+            const $ = id => document.getElementById(id), box = $('di-graf'), bts = $('di-hist-b'), lista = LX.diJanuaryVertices(8), ano = v => v.expiry.getFullYear();
+            // o histórico da jan/2034 no TradingView tem um ponto errado perto de 1/9/2026 (na casa dos milhões), que achata o resto: nela, só até 3 meses
+            const CURTO = { 2034: 'O histórico do contrato jan/2034 no TradingView tem um ponto errado no começo de setembro de 2026. Por isso, nele o gráfico vai só até 3 meses.' };
+            // começa no primeiro vencimento a pelo menos um ano e meio daqui (em 26/12/2026, jan/2029, a mais negociada do último pregão)
+            const min = new Date(today); min.setMonth(min.getMonth() + 18);
+            let sel = lista.find(v => v.expiry >= min) || lista[0], prazo;
+            try { sel = lista.find(v => String(ano(v)) === localStorage.getItem('lx-di-venc')) || sel; } catch (_) { }
+            bts.innerHTML = lista.map(v => `<button type="button" data-v="${ano(v)}">jan/${ano(v)}</button>`).join('');
+            const cfg = () => {
+                const c = CURTO[ano(sel)], esc = LX.isDark(), cor = esc ? '25, 211, 197' : '8, 127, 121';
+                return { symbols: [['jan/' + ano(sel), `BMFBOVESPA:DI1F${ano(sel)}|${c ? '3M' : '12M'}`]], dateRanges: ['1m|1D', '3m|1D'].concat(c ? [] : ['12m|1D', '60m|1W']),
+                    chartOnly: true, chartType: 'area', lineWidth: 2, lineColor: `rgb(${cor})`, topColor: `rgba(${cor}, .22)`, bottomColor: `rgba(${cor}, 0)`, valuesTracking: '1', changeMode: 'no-values',
+                    scalePosition: 'right', scaleMode: 'Normal', noTimeScale: false, hideMarketStatus: true, hideSymbolLogo: true, width: '100%', height: '100%', autosize: true };
+            };
+            function mostrar() {
+                const y = ano(sel);
+                bts.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === y)));
+                $('di-hist-t').textContent = `Como a DI de janeiro de ${y} andou`;
+                $('di-hist-nota').hidden = !CURTO[y]; $('di-hist-nota').textContent = CURTO[y] || '';
+                box.hidden = false; $('di-graf-nao').hidden = true;
+                LX.tv('di-graf', 'symbol-overview', cfg);
+                vigiar();
+            }
+            // 12 s depois de pedido e nada: oferece o link, em vez de girar para sempre (o quadro só é pedido quando chega perto da tela)
+            function vigiar() {
+                clearTimeout(prazo);
+                prazo = setTimeout(function ver() {
+                    if (!box.dataset.tvLoaded) { prazo = setTimeout(ver, 1000); return; }
+                    prazo = setTimeout(() => {
+                        if (box.querySelector('iframe')) return;
+                        box.hidden = true; $('di-graf-nao').hidden = false; $('di-graf-nao').querySelector('a').href = `https://br.tradingview.com/symbols/BMFBOVESPA-DI1F${ano(sel)}/`;
+                        if ($('di-tv').hidden) $('di-hist').hidden = true;   // o aviso do quadro de cima já diz o que houve
+                    }, 12000);
+                }, 0);
+            }
+            bts.addEventListener('click', ev => {
+                const b = ev.target.closest('button'), v = b && lista.find(x => ano(x) === +b.dataset.v); if (!v || v === sel) return;
+                sel = v; try { localStorage.setItem('lx-di-venc', String(ano(v))); } catch (_) { }
+                mostrar(); LX.track && LX.track('grafico_di', { vencimento: 'jan/' + ano(v) });
+            });
+            mostrar();
         })();
 
         /* ---------- Focus ---------- */
