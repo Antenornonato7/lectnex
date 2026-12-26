@@ -1350,6 +1350,7 @@ html[data-visual="terminal"] .main { padding: 20px 24px 52px !important; }
 .ct-acc { color: var(--gold); }
 .ct-big { display: block; font: 700 26px/1.15 var(--mono); letter-spacing: -.01em; margin: 4px 0 2px; }
 .ct-mid { display: block; font: 700 19px/1.2 var(--mono); }
+.ct-hor { margin: 0; display: flex; flex-wrap: wrap; gap: 3px 14px; } .ct-hor span { white-space: nowrap; } .ct-hor b { color: var(--text); font-weight: 600; }
 .ct-st { display: inline-flex; align-items: center; gap: 7px; font: 600 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
 .ct-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); } .ct-st.on { color: var(--pos); } .ct-st.on i { background: var(--pos); }
 .ct-q2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; } .ct-q2 > div { display: flex; flex-direction: column; } .ct-q2 > div:last-child { text-align: right; align-items: flex-end; }

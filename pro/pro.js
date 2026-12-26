@@ -2490,10 +2490,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const rl = $('relogios'); if (rl) { const hm = tz => new Date().toLocaleTimeString('pt-BR', { timeZone: tz, hour: '2-digit', minute: '2-digit' }); rl.innerHTML = `Brasília<b>${hm('America/Sao_Paulo')}</b> Chicago<b>${hm('America/Chicago')}</b>`; }
         const p = $('pregao'); if (!p) return;
         const E = PG.estado(), fmtD = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
-        const txt = E.aberto ? `Pregão aberto · fecha em ${fmtD(E.faltaFechar)}` : E.fase === 'antes' ? `Pregão fechado · abre hoje ${E.abre}`
-            : E.motivo ? `Sem pregão hoje · volta ${E.volta.txt}` : `Pregão fechado · abre ${E.volta.txt}`;
+        const txt = E.aberto ? `${E.soWdo ? 'WDO' : 'WIN/WDO'} aberto · fecha em ${fmtD(E.faltaFechar)}` : E.fase === 'antes' ? `WIN/WDO fechado · abre hoje ${E.abre}`
+            : E.motivo ? `Sem pregão hoje · volta ${E.volta.txt}` : `WIN/WDO fechado · abre ${E.volta.txt}`;
         p.classList.toggle('aberto', E.aberto); p.querySelector('span').textContent = txt;
-        p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.frase} (Brasília)` : E.sessao && E.sessao.especial ? `${E.sessao.especial}: a B3 abre às ${E.abre} (Brasília)` : `${txt} (Brasília)`;
+        const S = E.sessao, grade = S ? `WIN ${PG.hora(S.abreFut)} às ${PG.hora(S.fechaWin)} · WDO ${PG.hora(S.abreFut)} às ${PG.hora(S.fechaWdo)} · ações ${PG.hora(S.abre)} às ${PG.hora(S.fecha)}` : '';
+        p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.frase} (Brasília)` : S ? `${S.especial ? S.especial + ': ' : 'Hoje: '}${grade} (Brasília)` : `${txt} (Brasília)`;
     }
     function faixa() {
         const f = $('faixa'); if (!f) return;

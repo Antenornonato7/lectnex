@@ -39,23 +39,36 @@ const dif = []; for (const d of dias('2026-01-01', '2029-12-31')) for (const h o
 }
 igual(dif.slice(0, 3), [], 'contratos de WIN e WDO iguais aos do site em todos os dias de 2026 a 2029'); w.__T = 0;
 
-// 4) o que a tela diz em cada tipo de dia. A hora entra em UTC-6 (Chicago) para provar que a conta é a de Brasília
+// 4) o que a tela diz em cada tipo de dia, pelo horário do WIN e do WDO. A hora entra em UTC-6 (Chicago) para provar que a conta é a de Brasília
 const E = (d, h) => { const e = P.estado(new Date(`${d}T${h}:00-03:00`)); return [e.fase, e.motivo, e.volta.txt, e.abre]; };
-igual(E('2026-12-25', '09:00'), ['sem', 'Natal', 'seg 28/12 10h', null], 'Natal de manhã: sem pregão, volta segunda 28/12');
-igual(E('2026-12-25', '14:00'), ['sem', 'Natal', 'seg 28/12 10h', null], 'Natal à tarde: não diz que o pregão está aberto');
+igual(E('2026-12-25', '09:00'), ['sem', 'Natal', 'seg 28/12 9h', null], 'Natal de manhã: sem pregão, volta segunda 28/12');
+igual(E('2026-12-25', '14:00'), ['sem', 'Natal', 'seg 28/12 9h', null], 'Natal à tarde: não diz que o pregão está aberto');
 igual(E('2026-12-23', '15:00')[0], 'aberto', 'antevéspera do Natal: pregão normal');
-igual(E('2026-12-23', '19:00'), ['depois', null, 'seg 28/12 10h', '10h'], 'antevéspera depois do fechamento: volta só em 28/12');
-igual(E('2026-12-24', '11:00'), ['sem', 'Véspera de Natal', 'seg 28/12 10h', null], 'véspera de Natal: sem pregão');
-igual(E('2026-12-26', '11:00'), ['sem', null, 'seg 10h', null], 'sábado depois do Natal: volta segunda');
-igual(E('2026-12-28', '09:00'), ['antes', null, 'ter 10h', '10h'], 'dia seguinte ao feriado prolongado: abre hoje às 10h');
-igual(E('2026-12-30', '20:00')[2], 'seg 04/01 10h', '30/12 depois do fechamento: volta em 04/01 (31/12 e 01/01 sem pregão)');
+igual(E('2026-12-23', '19:00'), ['depois', null, 'seg 28/12 9h', '9h'], 'antevéspera depois do fechamento: volta só em 28/12');
+igual(E('2026-12-24', '11:00'), ['sem', 'Véspera de Natal', 'seg 28/12 9h', null], 'véspera de Natal: sem pregão');
+igual(E('2026-12-26', '11:00'), ['sem', null, 'seg 9h', null], 'sábado depois do Natal: volta segunda');
+igual(E('2026-12-28', '08:59'), ['antes', null, 'ter 9h', '9h'], 'dia seguinte ao feriado prolongado: abre hoje às 9h');
+igual(E('2026-12-30', '20:00')[2], 'seg 04/01 9h', '30/12 depois do fechamento: volta em 04/01 (31/12 e 01/01 sem pregão)');
 igual(E('2027-02-05', '19:00')[2], 'qua 10/02 13h', 'sexta antes do Carnaval: volta quarta às 13h');
 igual(E('2027-02-06', '12:00')[2], 'qua 10/02 13h', 'sábado de Carnaval: volta quarta às 13h');
-igual(E('2027-02-10', '10:30'), ['antes', null, 'qui 10h', '13h'], 'Quarta-feira de Cinzas às 10h30: ainda fechado, abre 13h');
+igual(E('2027-02-10', '10:30'), ['antes', null, 'qui 9h', '13h'], 'Quarta-feira de Cinzas às 10h30: ainda fechado, abre 13h');
 igual(E('2027-02-10', '13:30')[0], 'aberto', 'Quarta-feira de Cinzas às 13h30: aberto');
-igual(E('2027-11-13', '12:00')[2], 'ter 16/11 10h', 'sábado antes de feriado na segunda: volta terça');
-igual(E('2027-01-13', '09:59'), ['antes', null, 'qui 10h', '10h'], 'dia comum 9h59: abre hoje');
-igual([E('2027-01-13', '10:00')[0], E('2027-01-13', '17:59')[0], E('2027-01-13', '18:00')[0]], ['aberto', 'aberto', 'depois'], 'dia comum: abre 10h, fecha 18h');
+igual(E('2027-11-13', '12:00')[2], 'ter 16/11 9h', 'sábado antes de feriado na segunda: volta terça');
+const F = h => { const e = P.estado(new Date(`2027-01-13T${h}:00-03:00`)); return [e.fase, e.soWdo, e.faltaAbrir, e.faltaFechar]; };
+igual(['08:59', '09:00', '18:24', '18:25', '18:29', '18:30'].map(F), [['antes', false, 1, null], ['aberto', false, null, 565], ['aberto', false, null, 1], ['aberto', true, null, 5], ['aberto', true, null, 1], ['depois', false, null, null]],
+    'dia comum: abre 9h, WIN fecha 18h25, só o WDO até 18h30');
+igual([w.LX.sessions.b3f.open, w.LX.sessions.b3f.close], [P.sessao('2027-01-13').abreFut, P.sessao('2027-01-13').fechaWin], 'mesmo horário de futuros do site');
+igual(dias('2026-12-01', '2027-06-30').filter(d => P.vencimentoWin(d)).map(d => [d, P.vencimentoWin(d).cod, P.vencimentoWin(d).fecha]), [['2026-12-16', 'WINZ26', 1080], ['2027-02-17', 'WING27', 1080], ['2027-04-14', 'WINJ27', 1080], ['2027-06-16', 'WINM27', 1080]], 'vencimento do WIN: só nesses dias, e o contrato que vence para às 18h');
+
+// 5) o que depende de ações continua no horário das ações: a cotação automática não pode começar às 9h por causa do relógio
+igual(P.sessao('2027-01-13').abre, 600, 'ações continuam abrindo às 10h');
+{
+    const fonte = /const pregaoAberto = \(\) => \{[\s\S]*?\n    \};/.exec(ler('pro/pro.js'))[0];
+    const liga = (d, h, eua) => new Function('PG', 'DB', 'COTAVEL_US', fonte + '; return pregaoAberto();')(Object.assign({}, P, { agora: () => P.agora(`${d}T${h}:00-03:00`) }), { ativos: eua ? [{ id: 1, classe: 'us' }] : [], pos: new Map([[1, { qtd: 1 }]]) }, ['us']);
+    igual(['09:00', '09:54', '09:55', '18:40', '18:41'].map(h => liga('2027-01-13', h)), [false, false, true, true, false], 'cotação automática das ações: 9h55 às 18h40, não às 9h');
+    igual(['10:00', '12:54', '12:55'].map(h => liga('2027-02-10', h)), [false, false, true], 'Quarta-feira de Cinzas: cotação automática só às 12h55');
+    igual([liga('2026-12-25', '11:00'), liga('2026-12-25', '11:00', true)], [false, true], 'Natal: cotação automática só para quem tem ativo dos EUA');
+}
 igual([P.estado(new Date('2026-12-23T23:30:00-06:00')).iso, P.estado(new Date('2026-12-23T23:30:00-06:00')).motivo], ['2026-12-24', 'Véspera de Natal'], '23h30 em Chicago já é o dia seguinte em Brasília');
 igual(P.diasSemPregao('2026-12-23', '2026-12-28'), 4, 'de 23 a 28/12 há 4 dias sem pregão no caminho');
 if (falhas) { console.log(`\nPREGÃO FALHOU (${falhas})`); process.exit(1); } console.log('\nPREGÃO OK');
