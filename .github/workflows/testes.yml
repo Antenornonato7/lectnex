@@ -95,6 +95,10 @@ jobs:
           sleep 1
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
+      - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
+        run: |
+          npm install --no-save --no-audit --no-fund deno@2.9.10
+          npx deno test --allow-net --allow-env --allow-read tests/supabase/
       - name: PRO · segurança do banco (cada pessoa só vê os próprios dados)
         run: |
           ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
