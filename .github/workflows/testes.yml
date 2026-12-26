@@ -92,6 +92,7 @@ jobs:
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1
           node tests/pro/blocos.cjs http://localhost:8770
+          node tests/pro/textos.cjs http://localhost:8770
       - name: PRO · segurança do banco (cada pessoa só vê os próprios dados)
         run: |
           ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
@@ -101,6 +102,7 @@ jobs:
           bash tests/pro/rls.sh tests/pro/rls_fit.sql
           bash tests/pro/rls.sh tests/pro/rls_proventos.sql
           bash tests/pro/rls.sh tests/pro/rls_funcoes.sql
+          bash tests/pro/rls.sh tests/pro/rls_sessao_google.sql
       - name: Avisar no Telegram se falhou
         if: failure() && github.event_name == 'push'
         env:
