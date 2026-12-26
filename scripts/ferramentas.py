@@ -9,7 +9,15 @@ do site (LX). Rode: python3 scripts/ferramentas.py  — e edite os textos aqui, 
 import html, json, re
 
 BASE = 'https://lectnex.com.br/'
-VER = re.search(r'tailwind\.css\?v=([0-9a-z]+)', open('index.html', encoding='utf-8').read()).group(1)
+_HOME = open('index.html', encoding='utf-8').read()
+
+
+def versao(arquivo):
+    """Versão de cache que a home usa para um arquivo de assets/ (cada arquivo tem a sua)."""
+    return re.search(re.escape(arquivo) + r'\?v=([0-9a-z]+)', _HOME).group(1)
+
+
+VER = versao('tailwind.css')
 e = lambda s: html.escape(s, quote=True)
 
 HEAD = '''<!DOCTYPE html>
@@ -20,6 +28,7 @@ HEAD = '''<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{T}}</title>
     <meta name="description" content="{{D}}">
+    <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="{{U}}">
     <meta name="theme-color" content="#060D17">
     <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -43,9 +52,10 @@ HEAD = '''<!DOCTYPE html>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={{V}}">
     <link rel="expect" href="#lx-pronto" blocking="render">
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v={{V}}">
+    <noscript></noscript>
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v={{VICO}}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261226p">
+    <link rel="stylesheet" href="assets/lectnex.css?v={{VCSS}}">
 </head>
 <body data-page="futuros" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/ferramentas.py. Não edite à mão. -->
@@ -71,7 +81,7 @@ HEAD = '''<!DOCTYPE html>
         </div>
     </main>
     <div id="lx-footer"></div>
-    <script src="assets/lectnex-core.js?v={{V}}"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v={{VCORE}}"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const $ = id => document.getElementById(id);
@@ -113,7 +123,7 @@ def pagina(arq, t, d, crumb, eyebrow, h1, lead, body, faq, relacionadas, nota, j
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in faq]}]}
     faq_html = ''.join(f'<div><dt class="font-semibold">{q}</dt><dd class="mt-1 text-slate-600 dark:text-slate-300">{a}</dd></div>' for q, a in faq)
     out = HEAD
-    for k, v in (('T', e(t)), ('D', e(d)), ('U', url), ('LD', json.dumps(ld, ensure_ascii=False)), ('V', VER), ('CRUMB', crumb), ('EYEBROW', eyebrow),
+    for k, v in (('T', e(t)), ('D', e(d)), ('U', url), ('LD', json.dumps(ld, ensure_ascii=False)), ('V', VER), ('VICO', versao('phosphor.css')), ('VCORE', versao('lectnex-core.js')), ('VCSS', versao('lectnex.css')), ('CRUMB', crumb), ('EYEBROW', eyebrow),
                  ('REV', REVISAO[arq][0]), ('REVBR', '/'.join(reversed(REVISAO[arq][0].split('-')))), ('FONTE', REVISAO[arq][1]),
                  ('H1', h1), ('LEAD', lead), ('BODY', body), ('FAQ', faq_html), ('REL', rel(*relacionadas)), ('NOTA', nota), ('JS', js)):
         out = out.replace('{{' + k + '}}', v)
@@ -286,7 +296,7 @@ pagina(
         function deReais() { const a = ATIVO[ativo], q = Math.max(1, Math.floor(num('vp-qtd'))); $('vp-pts').value = +(num('vp-brl') / (a.pv * q)).toFixed(a.casas === 0 ? 0 : 1); texto(); }
         function escolher(k, manter) {
             ativo = k;
-            document.querySelectorAll('#vp-ativo button').forEach(b => b.className = 'py-2 font-bold ' + (b.dataset.a === k ? 'bg-lect-teal text-white' : 'bg-slate-100 dark:bg-lect-bgDark text-slate-600 dark:text-slate-300'));
+            document.querySelectorAll('#vp-ativo button').forEach(b => b.className = 'py-2 font-bold ' + (b.dataset.a === k ? 'bg-lect-tealDark text-white' : 'bg-slate-100 dark:bg-lect-bgDark text-slate-600 dark:text-slate-300'));
             $('vp-pts').step = ATIVO[k].tick;
             if (!manter) $('vp-pts').value = ATIVO[k].pts;
             dePontos();

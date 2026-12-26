@@ -19,7 +19,15 @@ def letra(t):
     return unicodedata.normalize('NFD', t[0].upper())[0]
 
 
-ver = re.search(r'tailwind\.css\?v=([0-9a-z]+)', open('index.html', encoding='utf-8').read()).group(1)
+_home = open('index.html', encoding='utf-8').read()
+
+
+def versao(arquivo):
+    """Versão de cache que a home usa para um arquivo de assets/ (cada arquivo tem a sua)."""
+    return re.search(re.escape(arquivo) + r'\?v=([0-9a-z]+)', _home).group(1)
+
+
+ver = versao('tailwind.css')
 titulo = 'Glossário do Trader: termos de juros, futuros, ações e risco | Lectnex'
 desc = f'{len(termos)} termos do mercado financeiro explicados em português simples: breakeven, curva de juros, ajuste diário, rolagem, payroll, Kelly e mais, com links para ferramentas ao vivo.'
 ld = {'@context': 'https://schema.org', '@graph': [
@@ -45,6 +53,7 @@ pagina = f'''<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{e(titulo)}</title>
     <meta name="description" content="{e(desc)}">
+    <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="{BASE}glossario.html">
     <meta name="theme-color" content="#060D17">
     <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -72,9 +81,10 @@ pagina = f'''<!DOCTYPE html>
     <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={ver}">
     <link rel="expect" href="#lx-pronto" blocking="render">
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v={ver}">
+    <noscript></noscript>
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v={versao('phosphor.css')}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261226p">
+    <link rel="stylesheet" href="assets/lectnex.css?v={versao('lectnex.css')}">
 </head>
 <body data-page="glossario" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/glossario.py a partir de data/glossario.json. Não edite à mão. -->
@@ -82,16 +92,18 @@ pagina = f'''<!DOCTYPE html>
     <header id="lx-header"></header>
     <main>
         <section class="border-b border-slate-300 dark:border-lect-borderDark grid-bg">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <!-- ilustração do topo (Gemini, série Lectnex) -->
+                <div class="hidden lg:block absolute right-8 top-10 w-[340px] aspect-video overflow-hidden bg-lect-navy border border-slate-300 dark:border-lect-borderDark pointer-events-none" aria-hidden="true"><img src="assets/hero/glossario-800.webp" srcset="assets/hero/glossario-800.webp 800w, assets/hero/glossario-1200.webp 1200w" sizes="340px" width="1200" height="675" alt="" decoding="async" onerror="this.parentNode.remove()" class="w-full h-full object-cover"></div>
                 <span class="term-label text-lect-teal font-bold">ACADEMIA LECTNEX · {len(termos)} TERMOS</span>
                 <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1">Glossário do Trader</h1>
-                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl leading-relaxed">Os termos que aparecem na Leitura do Dia, no calendário e nas ferramentas, explicados em português simples, com link para ver cada conceito funcionando com dados de hoje.</p>
-                <div class="mt-5 flex flex-col gap-2 max-w-3xl">
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-380px)] leading-relaxed">Os termos que aparecem na Leitura do Dia, no calendário e nas ferramentas, explicados em português simples, com link para ver cada conceito funcionando com dados de hoje.</p>
+                <div class="mt-5 flex flex-col gap-2 max-w-3xl lg:max-w-[calc(100%-380px)]">
                     <label class="sr-only" for="gl-q">Buscar termo</label>
                     <input id="gl-q" type="search" placeholder="Buscar: breakeven, rolagem, payroll…" class="lx-input flex-1 !text-sm" autocomplete="off">
                     <div class="flex flex-wrap gap-1 font-mono text-[11px]" id="gl-cats"><button type="button" data-c="" class="px-2.5 py-1.5 bg-lect-navy text-white dark:bg-lect-teal font-bold">Todos</button>{''.join(f'<button type="button" data-c="{k}" class="px-2.5 py-1.5 bg-white dark:bg-lect-cardDark border border-slate-200 dark:border-lect-borderDark hover:text-lect-teal">{e(v)}</button>' for k, v in CAT.items())}</div>
                 </div>
-                <nav class="mt-4 flex flex-wrap gap-1 font-mono text-xs" aria-label="Letras">{''.join(f'<a href="#{slug(next(x["t"] for x in termos if letra(x["t"]) == L))}" class="w-7 h-7 inline-flex items-center justify-center border border-slate-200 dark:border-lect-borderDark hover:text-lect-teal hover:border-lect-teal">{L}</a>' for L in letras)}</nav>
+                <nav class="mt-4 flex flex-wrap gap-1 font-mono text-xs lg:max-w-[calc(100%-380px)]" aria-label="Letras">{''.join(f'<a href="#{slug(next(x["t"] for x in termos if letra(x["t"]) == L))}" class="w-7 h-7 inline-flex items-center justify-center border border-slate-200 dark:border-lect-borderDark hover:text-lect-teal hover:border-lect-teal">{L}</a>' for L in letras)}</nav>
             </div>
         </section>
         <section class="py-8">
@@ -106,7 +118,7 @@ pagina = f'''<!DOCTYPE html>
         </section>
     </main>
     <div id="lx-footer"></div>
-    <script src="assets/lectnex-core.js?v={ver}"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v={versao('lectnex-core.js')}"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {{
         const q = document.getElementById('gl-q'), items = [...document.querySelectorAll('.gl-item')], none = document.getElementById('gl-none');
@@ -116,6 +128,16 @@ pagina = f'''<!DOCTYPE html>
             const t = norm(q.value.trim()); let n = 0;
             items.forEach(a => {{ const ok = (!cat || a.dataset.cat === cat) && (!t || a.dataset.q.includes(t)); a.classList.toggle('hidden', !ok); n += ok; }});
             none.classList.toggle('hidden', n > 0);
+            // nada encontrado: sugere os 3 termos de nome mais parecido (erro de digitação, acento, plural)
+            if (!n && t.length >= 3) {{
+                const lev = (x, y) => {{ const d = Array.from({{ length: y.length + 1 }}, (_, j) => j); for (let i = 1; i <= x.length; i++) {{ let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) {{ const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = tmp; }} }} return d[y.length]; }};
+                const dist = nm => Math.min(lev(t, nm), ...nm.split(/[^a-z0-9]+/).filter(Boolean).map(w => lev(t, w) + 0.5));
+                const sug = items.map(a => {{ const nm = a.querySelector('h2').textContent.trim(); return {{ id: a.id, nm, d: dist(norm(nm)) }}; }})
+                    .filter(x => x.d <= Math.max(2, Math.round(t.length * 0.4))).sort((x, y) => x.d - y.d).slice(0, 3);
+                none.innerHTML = sug.length ? 'Nenhum termo com esse nome. Você quis dizer: ' + sug.map(x => `<a href="#${{x.id}}" data-sug="${{x.id}}" class="font-bold text-lect-teal hover:underline">${{x.nm}}</a>`).join(', ') + '?'
+                    : 'Nenhum termo encontrado. Sugira um em contato@lectnex.com.br.';
+                none.querySelectorAll('[data-sug]').forEach(l => l.onclick = ev => {{ ev.preventDefault(); const nm = l.textContent; q.value = nm; filtrar(); const el = document.getElementById(l.dataset.sug); if (el) {{ el.scrollIntoView({{ block: 'center' }}); el.classList.add('ring-2', 'ring-lect-orange'); }} }});
+            }}
         }}
         q.addEventListener('input', filtrar);
         document.querySelectorAll('#gl-cats [data-c]').forEach(b => b.onclick = () => {{
