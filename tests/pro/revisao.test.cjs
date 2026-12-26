@@ -77,6 +77,13 @@ certo(C.ultimoDiaUtil(2027, 5) === '2027-05-31', 'maio/2027 sem mudança: ' + C.
             igual(so.reduce((x, t) => x + t.liq, 0), 500, 'filtro "Mesa Euroinvest": só o resultado da mesa (R$ 500)');
             igual(T.visiveis({ PREFS: { contaFiltro: 'Santander' }, cache: {} }, ctx.cache.trades).reduce((x, t) => x + t.liq, 0), 0, 'filtro "Santander": +1.000 − 1.000 (inclui a operação sem conta gravada)');
         }
+        // conta gravada na operação e que não está na lista de contas: aparece em "Todas" e tem botão próprio no filtro
+        const fora = ctx.cache.trades.concat([Object.assign({}, ctx.cache.trades[0], { conta: 'Corretora Antiga', liq: 70 })]);
+        const barra = T.barraContas({ PREFS: {}, cache: {}, esc: x => String(x) }, fora);
+        certo(barra.includes('data-conta-f="Corretora Antiga"'), 'conta fora da lista ganha botão no filtro');
+        igual(T.visiveis({ PREFS: { contaFiltro: 'Corretora Antiga' }, cache: {} }, fora).reduce((x, t) => x + t.liq, 0), 70, 'filtro da conta fora da lista: só a operação dela (R$ 70)');
+        certo(T.barraContas({ PREFS: {}, cache: { tradesCortado: true }, esc: x => String(x) }, fora).includes('podem estar incompletos'), 'histórico cortado no teto: a tela avisa');
+        certo(!barra.includes('podem estar incompletos'), 'sem corte, sem aviso');
         console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTODOS OS TESTES DA REVISÃO PASSARAM'); process.exit(falhas ? 1 : 0);
     })();
 }
@@ -111,5 +118,22 @@ certo(C.ultimoDiaUtil(2027, 5) === '2027-05-31', 'maio/2027 sem mudança: ' + C.
     assert.strictEqual(fev.swing.vendasDtAcoes, 4200); assert.strictEqual(fev.swing.limiteDT, true);
     assert.strictEqual(fev.swing.impSeContarDT, Math.round(fev.swing.lucroAcoes * 15) / 100);
     assert.strictEqual(abr.swing.limiteDT, false);
+    // ---------- 6) Regra do limite de R$ 20 mil escolhida em Configurações ----------
+    // sem escolha: nada muda (os asserts acima). "Não contam": mesmo imposto, sem aviso. "Contam": fevereiro perde a isenção e paga o que o aviso mostrava.
+    assert.deepStrictEqual(C.opcIR({}), { dtNoLimite: undefined }); assert.deepStrictEqual(C.opcIR({ irDtLimite: 'sim' }), { dtNoLimite: true }); assert.deepStrictEqual(C.opcIR({ irDtLimite: 'nao' }), { dtNoLimite: false });
+    const NAO = C.apuracaoIR(movs, ativos, trades, C.opcIR({ irDtLimite: 'nao' })), SIM = C.apuracaoIR(movs, ativos, trades, C.opcIR({ irDtLimite: 'sim' }));
+    assert.strictEqual(NAO.mes('2027-02').swing.limiteDT, false, '"não contam": o aviso some');
+    assert.strictEqual(NAO.mes('2027-02').swing.isento, true); assert.strictEqual(NAO.mes('2027-02').swing.devido, 0);
+    assert.deepStrictEqual(NAO.darf.map(m => [m.mes, m.darf]), AP.darf.map(m => [m.mes, m.darf]), '"não contam": DARF igual ao de quem não escolheu');
+    const fevS = SIM.mes('2027-02').swing;
+    assert.strictEqual(fevS.isento, false, '"contam": R$ 16.800 + R$ 4.200 passam de R$ 20 mil'); assert.strictEqual(fevS.limiteDT, false); assert.strictEqual(fevS.dtTirouIsencao, true);
+    assert.strictEqual(fevS.impComum, fev.swing.impSeContarDT, '"contam": o imposto é o que o aviso mostrava');
+    assert.strictEqual(fevS.lucroIsento, 0);
+    assert.strictEqual(SIM.mes('2027-04').swing.impComum, abr.swing.impComum, 'mês que já passava do limite não muda');
+    assert.strictEqual(SIM.mes('2027-04').swing.dtTirouIsencao, false);
+    // venda maior que a posição: o IR marca a operação (a tela avisa), como o Patrimônio já fazia
+    const desc = C.apuracaoIR([mv('A', '2027-05-03', 'compra', 100, 10), mv('A', '2027-06-01', 'venda', 150, 12)], ativos, []).mes('2027-06').swing.ops[0];
+    assert.strictEqual(desc.descoberto, true); assert.strictEqual(desc.resultado, 200, 'só as 100 que tinham compra dão resultado: 100 × (12 − 10)');
+    assert.strictEqual(C.posicoes([mv('A', '2027-05-03', 'compra', 100, 10), mv('A', '2027-06-01', 'venda', 150, 12)]).get('A').erros.length, 1);
     console.log('APURAÇÃO DE IR CENTRALIZADA OK (lucro isento fev: R$ ' + fev.swing.lucroAcoes + ' · imposto se o day trade contar: R$ ' + fev.swing.impSeContarDT + ')');
 }
