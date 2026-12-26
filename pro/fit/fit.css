@@ -282,3 +282,20 @@ input[type=file]{padding:10px;min-height:44px}
 .card.vz img{width:140px;height:auto;aspect-ratio:1;border-radius:14px;background:#0C1A2A}
 .card.vz b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
 .card.vz p{margin:0 0 6px;max-width:34ch;opacity:.8;font-size:14px;line-height:1.45}
+
+/* questionário: figura em cada resposta */
+.opt.im{display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px}
+.opt.im img{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;background:#FFF6F0}
+.opt.im span{min-width:0}
+#sheet .opt.im{padding-right:48px}
+/* rotina vazia (figura de fundo claro) */
+.card.vz img.cl{width:168px;background:#FFF6F0}
+.card.vz .pri,.card.vz .btn{margin-top:4px}
+/* treino salvo: faixa com a figura à direita */
+.fimb{margin:0 -4px;padding:18px 44% 18px 18px;min-height:168px;border-radius:16px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(90deg,var(--navy) 0%,rgba(14,28,58,.75) 46%,rgba(14,28,58,0) 72%),var(--capa) 100% 40%/auto 118% no-repeat,#011029}
+.fimb p{margin:0;color:#C9D5EA;font-size:15px;line-height:1.35}
+.fimb b{color:var(--tealL);font-size:15px}
+/* descanso entre séries */
+#timer .tmi{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover;background:#FFF6F0}
+#timer .tmx{flex:1;min-width:0}
+@media (max-width:374px){#timer .tmi{display:none}}
