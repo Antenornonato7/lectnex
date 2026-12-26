@@ -153,7 +153,7 @@
                 amp ? `Amplitude: <b>${amp.sobem}</b> ações do índice subiram e <b>${amp.caem}</b> caíram no pregão de ${ctx.dBR(amp.pregao)}${amp.sobem > amp.caem * 1.5 ? ' (alta espalhada)' : amp.caem > amp.sobem * 1.5 ? ' (queda espalhada)' : ''}.` : null,
                 [f('BRL=X', 'O dólar'), f('ES=F', 'o futuro do S&P'), f('EWZ', 'o EWZ'), f('BZ=F', 'o Brent')].filter(Boolean).join('; ').replace(/^./, c => c.toUpperCase()) + '.',
                 q['^VIX'] ? `VIX em ${ctx.num(q['^VIX'].preco, 1)}: ${q['^VIX'].preco > 25 ? 'medo elevado lá fora' : q['^VIX'].preco < 16 ? 'ambiente calmo lá fora' : 'nível de cautela normal'}.` : null,
-                ev.length ? `Agenda de hoje: ${ev.map(e => `${e.hora || ''} ${ctx.esc(e.evento)}`).join('; ')}.` : 'Sem divulgações de alta importância hoje na agenda.',
+                ev.length ? `Agenda de hoje: ${ev.map(e => `${ctx.esc(e.hora || '')} ${ctx.esc(e.evento)}`).join('; ')}.` : 'Sem divulgações de alta importância hoje na agenda.',
                 cop ? `Selic em ${ctx.num(cop.selic_atual, 2)}%. ${ctx.esc((cop.expectativa && cop.expectativa.resumo) || '')}` : null,
                 baseC ? `<b>Sua carteira</b> (posições com cotação): <span class="pv ${ctx.cls(varC)}">${ctx.brl(varC)}</span> hoje (${ctx.pct(varC / (baseC - varC) * 100)}).` : null
             ].filter(Boolean);
@@ -185,7 +185,7 @@
             if (e.roe != null) (e.roe > 0.15 ? bons : e.roe < 0.06 ? aten : bons).push(`ROE de ${pc(e.roe)} nos últimos 12 meses.`);
             if (T.length >= 5) { const a = T[T.length - 1], b = T.find(x => x.fim.slice(5) === a.fim.slice(5) && +x.fim.slice(0, 4) === +a.fim.slice(0, 4) - 1); if (b && a.lucro != null && b.lucro) { const v = (a.lucro - b.lucro) / Math.abs(b.lucro); (v >= 0 ? bons : aten).push(`Último trimestre: lucro ${v >= 0 ? '+' : ''}${ctx.num(v * 100, 1)}% contra o mesmo trimestre do ano anterior.`); } }
             return `${cab('Lectnex AI', 'Análise de documentos')}
-            <div class="panel" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="doc-tk" value="${e.tk}" list="doc-tk-l" maxlength="8" style="text-transform:uppercase;width:120px"><datalist id="doc-tk-l">${R.empresas.map(z => `<option value="${z.tk}">${z.nome}</option>`).join('')}</datalist><button class="btn btn-gold" id="doc-ir" type="button">Analisar</button>
+            <div class="panel" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="doc-tk" value="${ctx.esc(e.tk)}" list="doc-tk-l" maxlength="8" style="text-transform:uppercase;width:120px"><datalist id="doc-tk-l">${R.empresas.map(z => `<option value="${ctx.esc(z.tk)}">${ctx.esc(z.nome)}</option>`).join('')}</datalist><button class="btn btn-gold" id="doc-ir" type="button">Analisar</button>
                 <div><b>${ctx.esc(e.nome)}</b><div class="small muted">DFP e ITR entregues à CVM até ${ctx.dBR(e.ref)}</div></div></div>
             <div class="grid g2" style="align-items:start;margin-bottom:14px">
                 <div class="panel"><h2>Pontos fortes</h2>${bons.length ? `<ul style="margin:0;padding-left:18px;line-height:1.7">${bons.map(b => `<li>${b}</li>`).join('')}</ul>` : '<p class="muted small">Nenhum destaque pelas regras.</p>'}</div>

@@ -264,10 +264,10 @@
         ['cripto', 'Cripto', ['cripto'], '#9FE6B8'], ['rf', 'Renda fixa', ['tesouro', 'cdb', 'lci_lca', 'cri_cra', 'lc', 'debenture', 'poupanca', 'fundo_rf'], '#FFDB5C'], ['prev', 'Previdência', ['previdencia'], '#FF9F7F'],
         ['outro', 'Caixa e outros', ['caixa', 'outro'], '#E7BCF3']];
     const grupoDe = classe => GRUPOS.find(g => g[2].includes(classe)) || GRUPOS[GRUPOS.length - 1];
-    function donut(fatias, tam = 168) {
+    function donut(esc, fatias, tam = 168) {
         const tot = fatias.reduce((x, f) => x + f.v, 0) || 1, r = tam / 2 - 14, c = 2 * Math.PI * r; let ac = 0;
         return `<svg width="${tam}" height="${tam}" style="width:${tam}px;height:${tam}px;max-width:none;flex:0 0 auto" viewBox="0 0 ${tam} ${tam}" role="img" aria-label="Alocação por classe">
-            ${fatias.map(f => { const l = c * f.v / tot, o = `<circle cx="${tam / 2}" cy="${tam / 2}" r="${r}" fill="none" stroke="${f.cor}" stroke-width="24" stroke-dasharray="${Math.max(0, l - 1.5).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-ac).toFixed(2)}" transform="rotate(-90 ${tam / 2} ${tam / 2})"><title>${f.nome}: ${(f.v / tot * 100).toFixed(1)}%</title></circle>`; ac += l; return o; }).join('')}
+            ${fatias.map(f => { const l = c * f.v / tot, o = `<circle cx="${tam / 2}" cy="${tam / 2}" r="${r}" fill="none" stroke="${f.cor}" stroke-width="24" stroke-dasharray="${Math.max(0, l - 1.5).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-ac).toFixed(2)}" transform="rotate(-90 ${tam / 2} ${tam / 2})"><title>${esc(f.nome)}: ${(f.v / tot * 100).toFixed(1)}%</title></circle>`; ac += l; return o; }).join('')}
         </svg>`;
     }
     function resumoTopoHTML(ctx) {
@@ -286,7 +286,7 @@
         <div class="rs-row">
             <div class="panel"><div class="rs-ph"><h2>Evolução do patrimônio</h2><span class="src">12 MESES</span></div><div id="rs-evo"><div class="lx-skel" style="height:200px"></div></div></div>
             <div class="panel"><div class="rs-ph"><h2>Ativos na carteira</h2><span class="src">POR CLASSE</span></div>
-                <div class="rs-don">${donut(porG)}<div class="rs-leg">${porG.map(g => `<div><i style="background:${g.cor}"></i><span>${esc(g.nome)}</span><b class="num">${(g.v / tot * 100).toFixed(1).replace('.', ',')}%</b></div>`).join('')}</div></div></div>
+                <div class="rs-don">${donut(esc, porG)}<div class="rs-leg">${porG.map(g => `<div><i style="background:${g.cor}"></i><span>${esc(g.nome)}</span><b class="num">${(g.v / tot * 100).toFixed(1).replace('.', ',')}%</b></div>`).join('')}</div></div></div>
         </div>`;
     }
     async function montarResumoEvo(ctx, opt = {}) {
@@ -400,7 +400,7 @@
             const marc = movs.map(m => { const i = meses.indexOf(m.data.slice(0, 7)); if (i < 0) return ''; const pr = Number(m.preco || px[meses[i]]); const venda = m.tipo === 'venda';
                 return `<circle cx="${X(i).toFixed(1)}" cy="${Y(pr).toFixed(1)}" r="5" style="fill:${venda ? 'var(--neg)' : 'var(--pos)'};stroke:#fff;stroke-width:1.5"><title>${venda ? 'Venda' : 'Compra'} ${ctx.dBR(m.data)} · ${ctx.num(Number(m.quantidade || 0), 0)} a ${ctx.num(pr, 2)}</title></circle>`; }).join('');
             const fmt = v => (usd ? 'US$ ' : 'R$ ') + ctx.num(v, v >= 100 ? 0 : 2);
-            box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto" role="img" aria-label="Preço mensal de ${a.codigo}">
+            box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto" role="img" aria-label="Preço mensal de ${ctx.esc(a.codigo)}">
                 ${[mn, (mn + mx) / 2, mx].map(t => `<line x1="${pad}" x2="${W - 8}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" style="stroke:var(--line)"/><text x="${pad - 6}" y="${(Y(t) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">${fmt(t)}</text>`).join('')}
                 <polyline points="${vs.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" style="fill:none;stroke:var(--gold);stroke-width:2.2"/>
                 ${pm ? `<line x1="${pad}" x2="${W - 8}" y1="${Y(pm).toFixed(1)}" y2="${Y(pm).toFixed(1)}" style="stroke:var(--laranja,#F39200);stroke-width:1.5;stroke-dasharray:6 4"/><text x="${W - 10}" y="${(Y(pm) - 6).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--laranja,#F39200)">seu preço médio ${fmt(pm)}</text>` : ''}
@@ -476,7 +476,7 @@
                 ${vis === 'setor' || vis === 'segmento' ? `<label class="cs-tg small">Avisar quando um setor passar de <input id="cs-lim" type="number" min="0" max="100" step="1" inputmode="numeric" value="${ctx.PREFS.limiteSetor || ''}" placeholder="—" style="width:64px;min-height:30px"> % da carteira</label>` : `<label class="cs-tg small"><input type="checkbox" id="cs-ideal" ${ide ? 'checked' : ''}> Exibir posição ideal</label>`}</div>
                 ${(vis === 'setor' || vis === 'segmento') && !ctx.cache.setores ? '<p class="small muted">Carregando o cadastro da CVM…</p>' : ''}
                 ${(vis === 'setor' || vis === 'segmento') && ctx.cache.setores && !itens.length ? `<p class="small muted">Nenhum${vis === 'setor' ? 'a ação' : ' FII'} na carteira.</p>` : ''}
-                <div class="cs-wrap">${donut(top.map((i, k) => ({ nome: i.nome, v: i.v, cor: vis === 'ativos' ? PAL[k % PAL.length] : i.cor })), 190)}${vis === 'setor' || vis === 'segmento' ? barras(ctx, itens, tot, false) : barras(ctx, vis === 'ativos' ? itens.map((i, k) => Object.assign({}, i, { cor: k < 12 ? PAL[k % PAL.length] : '#CBD5E1' })) : itens, tot, ide && vis !== 'ext')}</div>
+                <div class="cs-wrap">${donut(ctx.esc, top.map((i, k) => ({ nome: i.nome, v: i.v, cor: vis === 'ativos' ? PAL[k % PAL.length] : i.cor })), 190)}${vis === 'setor' || vis === 'segmento' ? barras(ctx, itens, tot, false) : barras(ctx, vis === 'ativos' ? itens.map((i, k) => Object.assign({}, i, { cor: k < 12 ? PAL[k % PAL.length] : '#CBD5E1' })) : itens, tot, ide && vis !== 'ext')}</div>
                 ${vis === 'setor' || vis === 'segmento' ? `<p class="small muted" style="margin:10px 0 0">% sobre a carteira toda. Fonte: ${vis === 'setor' ? 'cadastro de companhias abertas da CVM (setor de atividade)' : 'informe mensal de FIIs da CVM (segmento de atuação declarado pelo fundo; muitos se declaram "Multicategoria")'}.</p>` : ''}
                 ${ide && !['ext', 'setor', 'segmento'].includes(vis) && !(vis === 'tipo' ? Object.keys(alvo).length : Object.keys(AA).length) ? `<p class="small muted" style="margin:8px 0 0">Nenhuma posição ideal definida ainda. ${vis === 'tipo' ? 'Defina o % por classe em <a href="#/analise">Análise</a>.' : 'Defina o % de cada ativo em <a href="#/ativos">Posições → Tabela completa</a>.'}</p>` : ''}</div>
             ${porG.filter(x => x.L.length > 1).map(x => { const tg = x.v; return `<div class="panel" style="margin-top:12px"><div class="rs-ph"><h2><i class="cs-dot" style="background:${x.cor}"></i>${ctx.esc(x.nome)}</h2><span class="src">${x.L.length} ATIVOS · ${ctx.brl(tg)}</span></div>

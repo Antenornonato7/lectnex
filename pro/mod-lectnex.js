@@ -104,15 +104,15 @@
                 linha('Grau | Setup', D.lado ? `${ctx.esc(D.grau || '')} | ${ctx.esc(D.setup || '')}` : '--'),
                 linha('Entrada / Stop', D.lado ? `${n0(ctx, D.entrada)} / ${n0(ctx, D.stop)}` : '--'),
                 linha('Alvo', D.lado ? n0(ctx, D.alvo) : '--', COR.pos),
-                linha('Contratos | Risco R$', D.lado ? `${D.contratos} | <span class="pv">${ctx.num(D.risco_rs, 2)}</span>` : '--', COR.ouro2),
-                linha('Sinais / Stops hoje', `${D.sinais_dia} / ${D.stops_dia}`),
+                linha('Contratos | Risco R$', D.lado ? `${ctx.esc(D.contratos)} | <span class="pv">${ctx.num(D.risco_rs, 2)}</span>` : '--', COR.ouro2),
+                linha('Sinais / Stops hoje', `${ctx.esc(D.sinais_dia)} / ${ctx.esc(D.stops_dia)}`),
                 linha('Resultado do dia', `${D.dia_r > 0 ? '+' : ''}${ctx.num(D.dia_r, 2)}R${D.dia_encerrado ? ' · 🛑 DIA ENCERRADO' : ''}`, D.dia_encerrado ? COR.neg : D.dia_r > 0 ? COR.pos : ''),
                 linha('Âncora máx / mín', D.anc_max != null ? `${n0(ctx, D.anc_max)} / ${n0(ctx, D.anc_min)}` : '--', COR.ouro),
                 linha('Âncora 50%', n0(ctx, D.anc_meio), COR.ouro),
                 linha('4H máx / mín', D.max4h != null ? `${n0(ctx, D.max4h)} / ${n0(ctx, D.min4h)}` : '--', COR.azul),
                 linha('Ontem máx / mín', D.pdh != null ? `${n0(ctx, D.pdh)} / ${n0(ctx, D.pdl)}` : '--'),
                 linha('Viés diário', D.vies === 'alta' ? 'ALTA (só compra)' : D.vies === 'baixa' ? 'BAIXA (só venda)' : 'NEUTRO', D.vies === 'alta' ? COR.pos : D.vies === 'baixa' ? COR.neg : COR.muted),
-                linha(`Saúde (últ. ${D.saude_n})`, D.saude_n ? `${D.saude_r >= 0 ? '+' : ''}${ctx.num(D.saude_r, 1)}R | PF ${D.saude_pf == null ? '--' : ctx.num(D.saude_pf, 2)} | ${ctx.num(D.saude_acerto, 0)}%` : '--', D.saude_r >= 0 ? COR.pos : COR.neg),
+                linha(`Saúde (últ. ${ctx.esc(D.saude_n)})`, D.saude_n ? `${D.saude_r >= 0 ? '+' : ''}${ctx.num(D.saude_r, 1)}R | PF ${D.saude_pf == null ? '--' : ctx.num(D.saude_pf, 2)} | ${ctx.num(D.saude_acerto, 0)}%` : '--', D.saude_r >= 0 ? COR.pos : COR.neg),
                 linha('Status do setup', D.saude_status === 'fase ruim' ? '⚠️ Fase ruim: reduza a mão' : D.saude_status === 'fase normal' ? '✅ Fase normal' : 'Pouca amostra', D.saude_status === 'fase ruim' ? COR.neg : D.saude_status === 'fase normal' ? COR.pos : COR.muted),
                 linha('Gráfico', `${ctx.esc(D.ticker || '')} | ${D.grafico_9m ? '9m OK' : 'use 9m'}`, D.grafico_9m ? COR.pos : '#FFD54F')].join('') : '<div class="empty">Sem dados do indicador.</div>';
             return `<div class="page-h"><h1>Trading<span class="dot">·</span><em>Painel LECTNEX</em></h1></div>

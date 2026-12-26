@@ -74,7 +74,7 @@ def pagina(d, datas):
                                                               {'@type': 'ListItem', 'position': 2, 'name': 'Arquivo da Leitura do Dia', 'item': BASE + 'leitura/'},
                                                               {'@type': 'ListItem', 'position': 3, 'name': f'Leitura de {br(dt.date.fromisoformat(d["data"]))}', 'item': url}]})
     lado = (f'<section class="lx-mt-box"><h2>Agenda</h2><ul class="lx-mt-agenda">{agenda}</ul></section>' if agenda else '') + (f'<section class="lx-mt-box"><h2>Exterior e mercado</h2><ul>{ext}</ul></section>' if ext else '')
-    return head(titulo + ' | Lectnex', desc, url, ld, img) + f'''
+    return head(titulo + ' | Lectnex', desc, url, ld, img, serifa=True) + f'''
         <article class="lx-mt">
             <header class="lx-mt-topo">
                 <p class="lx-mt-chapeu"><a href="leitura/">Leitura do Dia</a> · {DIAS[dia.weekday()]}, {br(dia, True)}{" · sem pregão" if sem else ""}</p>
@@ -114,7 +114,7 @@ def indice(edicoes, datas):
         d0 = dt.date.fromisoformat(dd)
         return f'''<li><a href="leitura/{dd}.html"><span class="lx-capa-dia">{DIAS[d0.weekday()][:3]} {br(d0)}</span><strong>{e(edicoes[dd].get("titulo"))}</strong></a></li>'''
     blocos = ''.join(f'''<section class="lx-capa-sem"><h2>Semana de {br(seg)} a {br(seg + dt.timedelta(days=6))}</h2><ul>{"".join(linha(dd) for dd in dds)}</ul></section>''' for seg, dds in semanas.items())
-    return head(titulo, desc, url, [{'@type': 'CollectionPage', 'name': titulo, 'url': url, 'inLanguage': 'pt-BR'}]) + f'''
+    return head(titulo, desc, url, [{'@type': 'CollectionPage', 'name': titulo, 'url': url, 'inLanguage': 'pt-BR'}], serifa=True) + f'''
         <div class="lx-capa">
             <header class="lx-capa-topo">
                 <p class="lx-mt-chapeu">Arquivo</p>
