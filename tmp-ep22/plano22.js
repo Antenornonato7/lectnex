@@ -3,9 +3,9 @@ window.PLANO = [
  {tipo:'cena', nome:'c1', dur:10, legendas:[
    {t0:0.5,t1:5.0,linhas:[[['Quando o dólar',0]],[['se mexe mais?',1]]]},
    {t0:5.3,t1:9.8,linhas:[[['O mini dólar abre',0]],[['às 9h da manhã',1]]]}]},
- {tipo:'cena', nome:'c2', dur:10, legendas:[
+ {tipo:'cena', nome:'c2', dur:8.4, legendas:[
    {t0:0.5,t1:3.8,linhas:[[['E fecha',0]],[['que horas?',1]]]},
-   {t0:4.1,t1:9.8,linhas:[[['Às 18h30,',0]],[['horário de Brasília',1]]]}]},
+   {t0:4.1,t1:8.2,linhas:[[['Às 18h30,',0]],[['horário de Brasília',1]]]}]},
  {tipo:'card', nome:'animA.mp4', voz:'vA'},
  {tipo:'cena', nome:'c3', dur:10, legendas:[
    {t0:0.5,t1:4.5,linhas:[[['E quando ele',0]],[['se mexe mais?',1]]]},
