@@ -1,6 +1,6 @@
 // Uso: deno test tests/supabase/resumo_mensal_test.ts
 (globalThis as Record<string, unknown>).__LX_TESTE__ = true;
-const { mesFechado, montarTexto, diaDePregao, diasUteisAte, textoIrpf, textoNovoMembro } = await import('../../supabase/functions/resumo-mensal/index.ts');
+const { mesFechado, montarTexto, diaDePregao, abreMaisTarde, diasUteisAte, textoIrpf, textoNovoMembro } = await import('../../supabase/functions/resumo-mensal/index.ts');
 function assertEquals(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); }
 Deno.test('mês fechado no horário de Brasília', () => {
     assertEquals(mesFechado(new Date('2026-12-01T12:07:00Z')), { mes: '2026-11', prox: '2026-12' });
@@ -21,6 +21,12 @@ Deno.test('dia de pregão', () => {
     assertEquals(diaDePregao(new Date('2026-12-05T13:07:00Z')), false);   // sábado
     assertEquals(diaDePregao(new Date('2026-12-25T13:07:00Z')), false);   // Natal
     assertEquals(diaDePregao(new Date('2027-02-08T13:07:00Z')), false);   // Carnaval
+});
+Deno.test('Quarta-feira de Cinzas abre às 13h', () => {
+    assertEquals(abreMaisTarde(new Date('2027-02-10T13:07:00Z')), true);    // 10h07
+    assertEquals(abreMaisTarde(new Date('2027-02-10T17:07:00Z')), false);   // 14h07
+    assertEquals(abreMaisTarde(new Date('2027-02-17T13:07:00Z')), false);   // quarta comum
+    assertEquals(abreMaisTarde(new Date('2026-04-22T13:07:00Z')), false);   // quarta depois de Tiradentes
 });
 Deno.test('dias úteis até o vencimento do DARF', () => {
     assertEquals(diasUteisAte(new Date('2026-12-23T12:00:00Z'), '2026-12-31'), 5);   // 24, 28, 29, 30, 31 (25 Natal, 26–27 fim de semana)

@@ -681,7 +681,8 @@
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
             const lab = NAV.find(n => n.key === 'lab'), maisOn = active === lab.key;
             bar.innerHTML = NAV.filter(n => n.cel).map(n => `<a href="${n.href}" data-nav="${n.key}" class="${n.key === active ? 'on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-${n.key === active ? 'fill' : 'bold'} ${n.icon}"></i><span>${n.cel}</span></a>`).join('')
-                + `<button type="button" id="lx-mais-btn" class="${maisOn ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="false"><i class="ph-${maisOn ? 'fill' : 'bold'} ph-squares-four"></i><span>Mais</span></button>`;
+                // na Academia o quinto botão mostra o nome dela (a pessoa vê onde está); o toque continua abrindo o "Mais"
+                + `<button type="button" id="lx-mais-btn" class="${maisOn ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="false"${maisOn ? ` aria-label="${lab.label}, página atual. Abrir mais páginas"` : ''}><i class="${maisOn ? 'ph-fill ' + lab.icon : 'ph-bold ph-squares-four'}"></i><span>${maisOn ? lab.label : 'Mais'}</span></button>`;
             let sheet = document.getElementById('lx-mais');
             if (!sheet) { sheet = document.createElement('div'); sheet.id = 'lx-mais'; sheet.className = 'lx-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Mais páginas'); document.body.appendChild(sheet); }
             sheet.innerHTML = `<div class="lx-sheet-fundo" data-fecha-mais></div><div class="lx-sheet-caixa"><div class="lx-sheet-alca"></div>

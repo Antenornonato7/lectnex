@@ -11,7 +11,8 @@
     const ENTRADAS = ['entrada_smc', 'entrada_ancora_4h'];
     const brtParts = d => { const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(d), g = t => f.find(x => x.type === t).value; return { data: `${g('year')}-${g('month')}-${g('day')}`, hm: `${g('hour')}:${g('minute')}`, wd: g('weekday') }; };
     const hora = s => s ? brtParts(new Date(s)).hm : '—';
-    const pregaoAgora = () => { const p = brtParts(new Date()); return !['Sat', 'Sun'].includes(p.wd) && p.hm >= '09:00' && p.hm <= '18:35'; };
+    // futuros: das 9h (13h na Quarta-feira de Cinzas) às 18h35, só nos dias de pregão da B3
+    const PG = window.LXPregao, pregaoAgora = () => { const { iso, min } = PG.agora(), s = PG.sessao(iso); return !!s && min >= s.abreFut && min <= 1115; };
     const n0 = (ctx, v) => v == null || !isFinite(v) ? '—' : ctx.num(v, 0);
     const extra = (x, k) => x && x.bruto ? x.bruto[k] : undefined;
 
@@ -93,8 +94,8 @@
             let aviso;
             if (!u) aviso = '<div class="note">Nenhum estado recebido ainda. Use a versão <b>3.6.2</b> do LECTNEX no TradingView com o alerta "Qualquer chamada de função alert()" ligado ao webhook: o painel passa a atualizar a cada candle de 9 min.</div>';
             else if (aberto && ultDia === hoje && idade > 20) aviso = `<div class="alert"><b>Sem atualização há ${Math.round(idade)} min.</b> O pregão está aberto e o painel deveria chegar a cada 9 min: confira se o alerta do LECTNEX está ativo no TradingView. Os números abaixo são do candle das ${hora(u.barra_em)}.</div>`;
-            else if (aberto && ultDia !== hoje) aviso = `<div class="alert"><b>Nenhum candle de hoje recebido ainda.</b> Último estado: ${ctx.dBR(ultDia)} ${hora(u.barra_em)}. Se o pregão já passou das 9h15, confira o alerta no TradingView.</div>`;
-            else if (!aberto) aviso = `<div class="note">Pregão fechado. Último estado: ${ctx.dBR(ultDia)}, candle das ${hora(u.barra_em)}.</div>`;
+            else if (aberto && ultDia !== hoje) aviso = `<div class="alert"><b>Nenhum candle de hoje recebido ainda.</b> Último estado: ${ctx.dBR(ultDia)} ${hora(u.barra_em)}. Se o pregão já passou das ${PG.hora(PG.sessao(hoje).abreFut + 15)}, confira o alerta no TradingView.</div>`;
+            else if (!aberto) aviso = `<div class="note">${PG.estado().motivo ? `Sem pregão hoje (${PG.estado().motivo}).` : 'Pregão fechado.'} Último estado: ${ctx.dBR(ultDia)}, candle das ${hora(u.barra_em)}.</div>`;
             else aviso = `<div class="note" style="border-left-color:var(--pos)">Ao vivo: candle das ${hora(u.barra_em)} (recebido há ${Math.max(0, Math.round(idade))} min). Próxima atualização no fechamento do próximo candle de 9 min.</div>`;
             const status = !D ? 'SEM DADOS' : D.lado === 1 ? 'COMPRA' : D.lado === -1 ? 'VENDA' : 'SEM SINAL', cs = !D ? COR.muted : D.lado === 1 ? COR.pos : D.lado === -1 ? COR.neg : COR.ouro2;
             const P = pendentes(ctx, ent, L);
@@ -103,15 +104,15 @@
                 linha('Grau | Setup', D.lado ? `${ctx.esc(D.grau || '')} | ${ctx.esc(D.setup || '')}` : '--'),
                 linha('Entrada / Stop', D.lado ? `${n0(ctx, D.entrada)} / ${n0(ctx, D.stop)}` : '--'),
                 linha('Alvo', D.lado ? n0(ctx, D.alvo) : '--', COR.pos),
-                linha('Contratos | Risco R$', D.lado ? `${D.contratos} | <span class="pv">${ctx.num(D.risco_rs, 2)}</span>` : '--', COR.ouro2),
-                linha('Sinais / Stops hoje', `${D.sinais_dia} / ${D.stops_dia}`),
+                linha('Contratos | Risco R$', D.lado ? `${ctx.esc(D.contratos)} | <span class="pv">${ctx.num(D.risco_rs, 2)}</span>` : '--', COR.ouro2),
+                linha('Sinais / Stops hoje', `${ctx.esc(D.sinais_dia)} / ${ctx.esc(D.stops_dia)}`),
                 linha('Resultado do dia', `${D.dia_r > 0 ? '+' : ''}${ctx.num(D.dia_r, 2)}R${D.dia_encerrado ? ' · 🛑 DIA ENCERRADO' : ''}`, D.dia_encerrado ? COR.neg : D.dia_r > 0 ? COR.pos : ''),
                 linha('Âncora máx / mín', D.anc_max != null ? `${n0(ctx, D.anc_max)} / ${n0(ctx, D.anc_min)}` : '--', COR.ouro),
                 linha('Âncora 50%', n0(ctx, D.anc_meio), COR.ouro),
                 linha('4H máx / mín', D.max4h != null ? `${n0(ctx, D.max4h)} / ${n0(ctx, D.min4h)}` : '--', COR.azul),
                 linha('Ontem máx / mín', D.pdh != null ? `${n0(ctx, D.pdh)} / ${n0(ctx, D.pdl)}` : '--'),
                 linha('Viés diário', D.vies === 'alta' ? 'ALTA (só compra)' : D.vies === 'baixa' ? 'BAIXA (só venda)' : 'NEUTRO', D.vies === 'alta' ? COR.pos : D.vies === 'baixa' ? COR.neg : COR.muted),
-                linha(`Saúde (últ. ${D.saude_n})`, D.saude_n ? `${D.saude_r >= 0 ? '+' : ''}${ctx.num(D.saude_r, 1)}R | PF ${D.saude_pf == null ? '--' : ctx.num(D.saude_pf, 2)} | ${ctx.num(D.saude_acerto, 0)}%` : '--', D.saude_r >= 0 ? COR.pos : COR.neg),
+                linha(`Saúde (últ. ${ctx.esc(D.saude_n)})`, D.saude_n ? `${D.saude_r >= 0 ? '+' : ''}${ctx.num(D.saude_r, 1)}R | PF ${D.saude_pf == null ? '--' : ctx.num(D.saude_pf, 2)} | ${ctx.num(D.saude_acerto, 0)}%` : '--', D.saude_r >= 0 ? COR.pos : COR.neg),
                 linha('Status do setup', D.saude_status === 'fase ruim' ? '⚠️ Fase ruim: reduza a mão' : D.saude_status === 'fase normal' ? '✅ Fase normal' : 'Pouca amostra', D.saude_status === 'fase ruim' ? COR.neg : D.saude_status === 'fase normal' ? COR.pos : COR.muted),
                 linha('Gráfico', `${ctx.esc(D.ticker || '')} | ${D.grafico_9m ? '9m OK' : 'use 9m'}`, D.grafico_9m ? COR.pos : '#FFD54F')].join('') : '<div class="empty">Sem dados do indicador.</div>';
             return `<div class="page-h"><h1>Trading<span class="dot">·</span><em>Painel LECTNEX</em></h1></div>

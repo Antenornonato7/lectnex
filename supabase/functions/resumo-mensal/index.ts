@@ -42,6 +42,11 @@ export function diaDePregao(agora: Date) {
     const b = new Date(agora.getTime() - 3 * 3600e3), d = b.toISOString().slice(0, 10), w = b.getUTCDay();
     return w > 0 && w < 6 && !FERIADOS.has(d.slice(5)) && !FERIADOS.has(d);
 }
+// Quarta-feira de Cinzas (dia seguinte à terça de Carnaval): a B3 só abre às 13h, então às 10h o indicador ainda não mandou nada
+export function abreMaisTarde(agora: Date) {
+    const b = new Date(agora.getTime() - 3 * 3600e3), ontem = new Date(b.getTime() - 864e5).toISOString().slice(0, 10);
+    return b.getUTCDay() === 3 && b.getUTCHours() < 14 && b.getUTCMonth() < 3 && FERIADOS.has(ontem);
+}
 async function push(app: string, key: string, uid: string, idemTxt: string, titulo: string, corpo: string, url: string) {
     const h = await sha256(idemTxt), idem = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
     const r = await fetch('https://api.onesignal.com/notifications', { method: 'POST', signal: AbortSignal.timeout(6000), headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + key },
@@ -90,6 +95,7 @@ async function lembreteDarf(sb: any, app: string, key: string) {
 // deno-lint-ignore no-explicit-any
 async function vigiaIndicador(sb: any, app: string, key: string) {
     if (!diaDePregao(new Date())) return Response.json({ vigia: 'sem pregão hoje' });
+    if (abreMaisTarde(new Date())) return Response.json({ vigia: 'Quarta-feira de Cinzas: a B3 abre às 13h' });
     const { data: toks } = await sb.from('pro_webhook_tokens').select('user_id, ativo, ultimo_uso').eq('ativo', true);
     const desde = new Date(Date.now() - 3600e3).toISOString(), out: string[] = [];
     for (const uid of [...new Set((toks || []).map((t: { user_id: string }) => t.user_id))]) {

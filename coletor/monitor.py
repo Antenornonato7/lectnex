@@ -69,6 +69,20 @@ def dia_brt(iso):
     return t.astimezone(BRT).date()
 
 
+def sem_pregao():
+    """Dias sem pregão pela regra da B3 (a mesma do site e do PRO). O calendário econômico só guarda os dias à frente:
+    no Natal ele já não tinha a véspera, e os dados do último pregão apareciam como parados."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+    from ultimo_pregao import b3
+    return b3(AGORA.year - 1) | b3(AGORA.year)
+
+
+def abre_mais_tarde():
+    """Quarta-feira de Cinzas: a B3 só abre às 13h."""
+    ontem = AGORA.date() - dt.timedelta(days=1)
+    return AGORA.weekday() == 2 and AGORA.month < 4 and ontem.isoformat() in sem_pregao()
+
+
 def ultimo_pregao(fechados, incluir_hoje):
     """Último dia útil da B3: pula fim de semana e os dias marcados como 'B3 fechada' no calendário."""
     d = AGORA.date() if incluir_hoje else AGORA.date() - dt.timedelta(days=1)
@@ -86,6 +100,7 @@ def checar_dados(ler):
         fechados = {e.get('data') for e in cal.get('eventos', []) if 'B3 fechada' in (e.get('evento') or '')}
     except Exception:
         fechados = set()
+    fechados |= sem_pregao()
     minutos = AGORA.hour * 60 + AGORA.minute
     pregao_hoje = AGORA.weekday() < 5 and AGORA.date().isoformat() not in fechados
     ref = ultimo_pregao(fechados, pregao_hoje and minutos >= 18 * 60 + 30)       # cotações de fechamento já saíram
@@ -205,12 +220,12 @@ def checar():
         r['Calendário econômico'] = (False, erro_legivel(ex))
         feriado = False
 
-    pregao = AGORA.weekday() < 5 and not feriado
+    pregao = AGORA.weekday() < 5 and not feriado and hoje not in sem_pregao()
     minutos = AGORA.hour * 60 + AGORA.minute
     try:
         cot = dados('cotacoes.json')
         h = idade_h(cot['atualizado_em'])
-        if pregao and 10 * 60 + 45 <= minutos <= 18 * 60 + 45:
+        if pregao and (13 if abre_mais_tarde() else 10) * 60 + 45 <= minutos <= 18 * 60 + 45:
             r['Cotações das ações'] = (h < 1.5, f'atualizadas há {h * 60:.0f} min')
         else:
             r['Cotações das ações'] = (None, 'fora do pregão')
