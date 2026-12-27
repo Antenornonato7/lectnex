@@ -326,12 +326,12 @@ function gen(p, phase = 0) {
 }
 
 /* ---------- estado ---------- */
-const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, aviso:null, cur:null, upd:0, hsw:{}, onde:null});
+const defaults = () => ({v:1, unit:'kg', rest:90, sound:true, vib:true, prof:null, plan:null, custom:[], sessions:[], gone:[], delq:[], sq:[], sy:{}, aviso:null, cur:null, upd:0, hsw:{}, onde:null, meu:0});
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
 if (!S || typeof S !== 'object') S = defaults();
 { const D = defaults(); for (const k in D) if (!(k in S)) S[k] = D[k]; }
-const ui = {tab:'treino', pick:null, exq:'', exg:'', px:null, open:null, hn:15, q:null, sw:null, info:null};
+const ui = {tab:'treino', pick:null, exq:'', exg:'', exw:null, px:null, open:null, hn:15, q:null, sw:null, info:null};
 let syncState = 'local', SB = null, syncBusy = false, syncT = 0, syncAgain = false;
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function save(cfg) { if (cfg) S.upd = Date.now(); persist(); if (cfg || S.sq.length || S.delq.length) schedSync(); }
@@ -855,10 +855,50 @@ function vRotina() {
 }
 
 /* ---------- exercícios ---------- */
+/* ---------- filtro "Só o que eu tenho" ----------
+   Só mostra ou esconde na biblioteca e no "Escolher exercício"; não muda rotina, treino nem perfil. Usa o que o perfil já
+   guarda: o tipo de academia e o que a pessoa tem em casa. Em casa é mais rígido que a rotina: o que pede banco só aparece
+   com "Cadeira ou banco firme" marcado, e o que pede banco inclinado ou corda de pular não aparece, porque o app não
+   pergunta por eles. Na academia, exercício de casa entra quando usa só o corpo ou um banco. Ligado ou não, fica neste aparelho. */
+const F_BANCO = new Set(['supino-halter','crucifixo','remada-unilateral','bulgaro','triceps-coice','subida-banco']);
+const F_FORA = new Set(['supino-incl-halter','rosca-inclinada','corda']);
+function tenho(x, casa) {
+  const p = {...S.prof, lim:[]};
+  if (casa) { const k = homeKit(S.prof); return okHome(x, {...p, local:'casa', casa:[...k]}) && !F_FORA.has(x.id) && (!F_BANCO.has(x.id) || k.has('cadeira')); }
+  return !!x.c || okEx(x, p) || (!!x.ho && x.e === 'C' && x.nd.every(n => n === 'cadeira'));
+}
+const filOn = () => !!(S.meu && S.prof);
+const filCasa = pk => pk ? !!ui.pk?.casa : homeOnly() || (ui.exw ? ui.exw === 'casa' : homeOn());
+const passa = (x, act) => !filOn() || tenho(x, filCasa(act === 'pkSel'));
+const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0] || '';
+const CASAC = {elastico:'elástico', halteres:'halteres', kettlebell:'kettlebell', mochila:'mochila', garrafa:'garrafas de água', cadeira:'cadeira ou banco', mesa:'mesa'};
+const exN = () => { const L = allEx(); return filOn() ? `${L.filter(x => tenho(x, filCasa())).length} de ${L.length}` : `${L.length} na biblioteca`; };
+function filBar(pk) {
+  if (!S.prof) return '';
+  const on = filOn(), c = filCasa(pk);
+  let t = '';
+  if (on && c) {
+    const k = homeKit(S.prof), n = Object.keys(CASAC).filter(v => k.has(v)).map(v => CASAC[v]), falta = !S.prof.casa && !homeOnly();
+    t = falta ? 'Você ainda não marcou o que tem em casa. Por enquanto, aparece só o que usa o corpo ou uma cadeira.' : n.length ? `Em casa: ${lista(n)}, além do peso do corpo.` : 'Em casa: só o peso do corpo.';
+    if (!pk) t += ` <button class="link" data-a="kit">${falta ? 'Marcar o que tenho' : 'Mudar'}</button>`;
+  } else if (on) t = S.prof.local === 'pequena' ? 'Academia pequena: barras, halteres, polias, kettlebell, cardio e poucas máquinas.' : 'Academia completa: barras, halteres, máquinas, polias, kettlebell e cardio.';
+  return `<button class="fsw" role="switch" aria-checked="${on}" data-a="fil"${pk ? ' data-pk="1"' : ''}><span>Só o que eu tenho</span><i aria-hidden="true"></i></button>
+  ${on && !pk && !homeOnly() ? `<div class="fseg" role="group" aria-label="Equipamento de onde">${[['academia', 'Academia'], ['casa', 'Casa']].map(([v, n]) => `<button data-a="filW" data-v="${v}" aria-pressed="${(v === 'casa') === c}">${n}</button>`).join('')}</div>` : ''}
+  ${t ? `<p class="sm mut">${t}</p>` : ''}`;
+}
+/* redesenha o filtro e a lista sem perder a busca, o grupo e o foco do teclado */
+function filDraw(pk, foco) {
+  const q = s => $(s);
+  q(pk ? '#pkf' : '#exf').innerHTML = filBar(pk);
+  if (pk) { q('#pkl').innerHTML = exList(ui.pk.q, ui.pk.g, 'pkSel'); animate(q('#pkl')); }
+  else { q('#exl').innerHTML = exList(ui.exq, ui.exg, 'info'); q('#exn').textContent = exN(); animate(q('#exl')); }
+  q((pk ? '#pkf ' : '#exf ') + foco)?.focus({preventScroll:true});
+}
 function exList(q, g, act) {
   q = norm(q);
-  const L = allEx().filter(x => (!g || x.g === g) && (!q || norm(x.n).includes(q)));
-  return L.map(x => `<button class="xr" style="width:100%;text-align:left;grid-template-columns:52px minmax(0,1fr) 20px;color:var(--ink)" data-a="${act}" data-id="${esc(x.id)}"><span class="th s">${thumb(x)}</span><span><b style="font-size:16px">${esc(x.n)}</b><span class="sm mut">${esc(x.g)} · ${esc(EQN[x.e] || x.e)}${x.c ? ' · criado por você' : ''}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('') || '<p class="mut">Nenhum exercício encontrado.</p>';
+  const T = allEx().filter(x => (!g || x.g === g) && (!q || norm(x.n).includes(q))), L = T.filter(x => passa(x, act)), fora = T.length - L.length;
+  const nota = fora ? `<p class="mut fout">${L.length ? '' : `Nenhum exercício com o que você tem ${filCasa(act === 'pkSel') ? 'em casa' : 'na academia'}. `}${fora === 1 ? '1 exercício ficou' : fora + ' exercícios ficaram'} de fora por causa do equipamento. <button class="link" data-a="fil"${act === 'pkSel' ? ' data-pk="1"' : ''}>Mostrar todos</button></p>` : '';
+  return L.map(x => `<button class="xr" style="width:100%;text-align:left;grid-template-columns:52px minmax(0,1fr) 20px;color:var(--ink)" data-a="${act}" data-id="${esc(x.id)}"><span class="th s">${thumb(x)}</span><span><b style="font-size:16px">${esc(x.n)}</b><span class="sm mut">${esc(x.g)} · ${esc(EQN[x.e] || x.e)}${x.c ? ' · criado por você' : ''}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('') + nota || '<p class="mut">Nenhum exercício encontrado.</p>';
 }
 /* ícones dos grupos musculares e capas dos treinos (ChatGPT, mesmo estilo 3D das animações) */
 const GICO = {'Peito':'peito', 'Costas':'costas', 'Ombros':'ombros', 'Bíceps':'biceps', 'Tríceps':'triceps', 'Quadríceps':'quadriceps', 'Posterior':'posterior', 'Glúteos':'gluteos', 'Panturrilha':'panturrilha', 'Abdômen':'abdomen', 'Cardio':'cardio'};
@@ -880,8 +920,9 @@ function musRow(ex) {
 }
 const chipsG = (g, act) => `<button class="chip" aria-pressed="${!g}" data-a="${act}" data-g="">Todos</button>` + GROUPS.map(x => `<button class="chip gch" aria-pressed="${g === x}" data-a="${act}" data-g="${x}">${gIco(x)}${x}</button>`).join('');
 function vEx() {
-  return `<div class="band"><div class="in"><div class="row sp"><h2 class="h1">Exercícios</h2><span class="eb">${allEx().length} na biblioteca</span></div></div></div>
+  return `<div class="band"><div class="in"><div class="row sp"><h2 class="h1">Exercícios</h2><span class="eb" id="exn" aria-live="polite">${exN()}</span></div></div></div>
   <div class="pad"><input id="exq" data-f="exq" type="search" placeholder="Buscar exercício" value="${esc(ui.exq)}" aria-label="Buscar exercício">
+  ${S.prof ? `<div class="fil" id="exf">${filBar()}</div>` : ''}
   <div class="chips" id="exg">${chipsG(ui.exg, 'exG')}</div>
   <div id="exl" style="display:grid;gap:8px">${exList(ui.exq, ui.exg, 'info')}</div>
   <button class="btn" data-a="newEx">+ Criar exercício</button></div>`;
@@ -1115,9 +1156,9 @@ function swapSheet(where, k, m) {
   <button class="btn" data-a="swapAny">Escolher outro da biblioteca</button>
   <button class="btn" data-a="close">Cancelar</button>`);
 }
-function picker(cb) {
-  ui.pk = {cb, q:'', g:''};
-  sheet(`<h3 style="font-size:21px">Escolher exercício</h3><input id="pkq" data-f="pkq" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício"><div class="chips" id="pkg">${chipsG('', 'pkG')}</div><div id="pkl" style="display:grid;gap:8px">${exList('', '', 'pkSel')}</div><button class="btn" data-a="newEx">+ Criar exercício</button><button class="btn" data-a="close">Cancelar</button>`);
+function picker(cb, casa) {
+  ui.pk = {cb, q:'', g:'', casa:casa || homeOnly()};
+  sheet(`<h3 style="font-size:21px">Escolher exercício</h3><input id="pkq" data-f="pkq" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício">${S.prof ? `<div class="fil" id="pkf">${filBar(1)}</div>` : ''}<div class="chips" id="pkg">${chipsG('', 'pkG')}</div><div id="pkl" style="display:grid;gap:8px">${exList('', '', 'pkSel')}</div><button class="btn" data-a="newEx">+ Criar exercício</button><button class="btn" data-a="close">Cancelar</button>`);
 }
 function newExSheet() {
   const keepPk = ui.pk; pend = null;
@@ -1271,7 +1312,7 @@ const A = {
   aqSkip: () => { S.cur.aq = 2; save(); render(); },
   aqShow: () => { S.cur.aq = 0; save(); render(); },
   swapCtx: () => { const c = ui.infoCtx; if (c) swapSheet(c.w, +c.k, +c.m); },
-  swapAny: () => { const s = ui.sw; picker(id => { ui.sw = s; A.swapTo({id}); }); },
+  swapAny: () => { const s = ui.sw; picker(id => { ui.sw = s; A.swapTo({id}); }, s.where === 'home' || (s.where === 'cur' && !!S.cur.casa)); },
   bw: d => { ui.bw = Math.max(0, (ui.bw || 0) + +d.d); ui.bsel = null; render(); },
   bsel: d => { ui.bsel = ui.bsel === d.g ? null : d.g; render(); },
   seeHist: d => { ui.open = d.id; go('progresso'); },
@@ -1298,7 +1339,7 @@ const A = {
   rmEx: d => { const x = S.cur.ex[+d.i]; ask(`Tirar ${exOf(x.e).n} deste treino?`, 'Tirar', () => { S.cur.ex.splice(+d.i, 1); save(); render(); }); },
   restCycle: d => { const x = S.cur.ex[+d.i], o = [45, 60, 90, 120, 150, 180, 240]; x.rest = o[(o.findIndex(v => v >= x.rest) + 1) % o.length] || 60; save(); render(); },
   rest: d => { if (!rest) return; const v = +d.d; if (!v) { rest = null; tickRest(); return; } rest.end += v * 1000; rest.tot = Math.max(5, rest.tot + v); rest.fin = false; tickRest(); },
-  addEx: () => picker(id => { const x = {e:id, s:3, r:exOf(id).t === 't' ? '30-45' : '8-12', rest:S.rest}; S.cur.ex.push({...x, ...(isEv(exOf(id)) ? todayEx(x, curO(S.cur)) : {}), sets:[0, 1, 2].map(() => ({w:null, r:null, done:false}))}); save(); render(); }),
+  addEx: () => picker(id => { const x = {e:id, s:3, r:exOf(id).t === 't' ? '30-45' : '8-12', rest:S.rest}; S.cur.ex.push({...x, ...(isEv(exOf(id)) ? todayEx(x, curO(S.cur)) : {}), sets:[0, 1, 2].map(() => ({w:null, r:null, done:false}))}); save(); render(); }, !!S.cur.casa),
   cancelWk: () => ask('Descartar este treino? O que você marcou nele não será salvo.', 'Descartar', () => { S.cur = null; rest = null; tickRest(); save(); render(); }),
   finish: () => finish(false),
   rate: d => { const s = S.sessions.find(x => x.id === d.id); if (!s) return; s.rate = d.v; markSes(s); save(); { const el = $('#evn'); if (el) el.innerHTML = evNews(s); } document.querySelectorAll('[data-a=rate]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); toast('Anotado'); },
@@ -1309,6 +1350,8 @@ const A = {
   rmDay: d => { const P = S.plan, k = +d.k; ask(`Excluir o treino ${P.days[k].l}?`, 'Excluir', () => { P.days.splice(k, 1); P.days.forEach((x, i) => x.l = 'ABCDEF'[i]); P.next = P.next % P.days.length; ui.pick = null; save(true); render(); }); },
   exG: d => { ui.exg = d.g; $('#exg').innerHTML = chipsG(ui.exg, 'exG'); $('#exl').innerHTML = exList(ui.exq, ui.exg, 'info'); animate($('#exl')); },
   pkG: d => { ui.pk.g = d.g; $('#pkg').innerHTML = chipsG(ui.pk.g, 'pkG'); $('#pkl').innerHTML = exList(ui.pk.q, ui.pk.g, 'pkSel'); animate($('#pkl')); },
+  fil: d => { S.meu = S.meu ? 0 : 1; save(); filDraw(d.pk, '[data-a=fil]'); },
+  filW: d => { ui.exw = d.v; filDraw(0, `[data-v="${d.v}"]`); },
   pkSel: d => { const cb = ui.pk?.cb; close(); cb && cb(d.id); },
   newEx: () => newExSheet(),
   saveEx: () => { const n = $('#nx-n').value.trim(); if (!n) { toast('Dê um nome ao exercício'); return; }
