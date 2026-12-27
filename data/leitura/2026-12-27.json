@@ -1,0 +1,168 @@
+{
+ "tipo": "sem-pregao",
+ "data": "2026-12-27",
+ "gerado_em": "2026-12-27T07:55:00-03:00",
+ "titulo": "Domingo sem pregão: Irã alega minas em Ormuz; chips seguem no radar",
+ "resumo": [
+  "A B3 não abre hoje, domingo. O próximo pregão é na segunda, 28/12, numa semana de só três sessões (31/12 e 1/1 sem pregão). No último pregão (quarta, 23), o Ibovespa subiu 0,63%, a 166.987 pontos, e o dólar à vista caiu 0,10%, a R$ 5,6492 (InfoMoney).",
+  "O risco do petróleo voltou no sábado: as Forças Armadas do Irã disseram à TV estatal que petroleiros pegaram fogo após bater em minas perto do Estreito de Ormuz, segundo a Reuters, que não conseguiu confirmar a informação. Petróleo mais caro mexe em Petrobras, na inflação e nos DIs.",
+  "O Brent fechou a quinta (24) a US$ 90,80 e caminha para alta de 48% no ano, segundo a Reuters; houthis também relataram novos ataques a instalações de energia sauditas. A segunda abre sem Wall Street e Brent desde o Natal, então a reação a esse noticiário fica concentrada na abertura.",
+  "Na frente dos chips, Trump disse à NBC que vai sancionar a lei que restringe chips de IA para a China, e Pequim promete \"contramedidas resolutas\" (Reuters). A Reuters informou antes que a China avalia restringir terras raras; a suspensão das restrições atuais vence em 10 de janeiro. Escalada pesa em minério, Vale e no real.",
+  "Em Brasília, Lula anunciou Fátima Bezerra para as Mulheres e deixou o restante da equipe para a virada do ano, com posse em 5 de janeiro (CNN Brasil). O Planejamento segue sem nome oficial, detalhe que o mercado acompanha pelo lado fiscal."
+ ],
+ "pontos": [
+  {
+   "titulo": "Irã alega minas em petroleiros em Ormuz",
+   "texto": "Sem confirmação independente; risco no petróleo pode mexer em Petrobras, DI e WDO na abertura de segunda."
+  },
+  {
+   "titulo": "Trump diz que vai sancionar lei dos chips",
+   "texto": "China promete retaliar e avalia terras raras; escalada pesa em minério, Vale e moedas emergentes."
+  },
+  {
+   "titulo": "Semana curta: Focus, PNAD e ata do Fed",
+   "texto": "Três pregões até 30/12; emprego no Brasil e a ata do FOMC na quarta mexem em DI e WDO."
+  }
+ ],
+ "destaques": [
+  {
+   "hora": "seg 8h25",
+   "evento": "Boletim Focus (BCB)",
+   "por_que": "Última edição do ano; projeções de IPCA e Selic já com o IPCA-15 de dezembro."
+  },
+  {
+   "hora": "ter 8h",
+   "evento": "IGP-M de dezembro (FGV)",
+   "por_que": "Inflação no atacado; peso menor que o IPCA, mas mexe na ponta curta do DI."
+  },
+  {
+   "hora": "ter 9h",
+   "evento": "PNAD Contínua — desemprego (IBGE)",
+   "por_que": "O trimestre até outubro ficou em 5,1%; mercado de trabalho apertado sustenta juros altos."
+  },
+  {
+   "hora": "qua 16h",
+   "evento": "EUA: ata do FOMC (reunião de 8 e 9/12)",
+   "por_que": "Sinais sobre os juros americanos mexem no DXY, nos Treasuries e no WDO."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "Brent (qui)",
+   "variacao": "+0,2% (US$ 90,80)"
+  },
+  {
+   "ativo": "WTI (qui)",
+   "variacao": "−0,4% (US$ 80,93)"
+  },
+  {
+   "ativo": "Nikkei (sex)",
+   "variacao": "−0,6%"
+  },
+  {
+   "ativo": "Xangai (sex)",
+   "variacao": "−0,8%"
+  },
+  {
+   "ativo": "S&P 500 (qui)",
+   "variacao": "+0,7%"
+  },
+  {
+   "ativo": "Nasdaq (qui)",
+   "variacao": "+0,6%"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Irã diz que petroleiros pegaram fogo após bater em minas perto de Ormuz",
+   "fonte": "Reuters (via Deccan Herald)",
+   "hora": "08h37 (sáb)",
+   "url": "https://www.deccanherald.com/world/asia/four-tankers-hit-mines-near-strait-of-hormuz-reports-4268321",
+   "por_que": "Segundo a TV estatal iraniana, quatro navios foram atingidos ao usar canais não autorizados por Teerã; a Reuters não conseguiu verificar. Risco de oferta no petróleo pode pressionar inflação, DIs e o dólar na abertura.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Petróleo fecha semana estável, com Brent a caminho de alta de 48% no ano",
+   "fonte": "Reuters (via Business Recorder)",
+   "hora": "18h08 (sáb)",
+   "url": "https://www.brecorder.com/news/40455439/oil-prices-steady-as-iran-fears-ease",
+   "por_que": "Brent a US$ 90,80 e WTI a US$ 80,93 na quinta; ataques a navios perto de Ormuz e dos houthis à Arábia Saudita mantêm prêmio de risco. Petróleo caro favorece Petrobras, mas pesa na inflação.",
+   "impacto": {
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Trump diz que vai sancionar lei de chips; China promete \"contramedidas resolutas\"",
+   "fonte": "Forbes Brasil (Reuters)",
+   "hora": "10h57 (sex)",
+   "url": "https://forbes.com.br/forbes-money/2026/12/trump-vai-sancionar-lei-que-restringe-acesso-da-china-a-chips-de-ia/",
+   "por_que": "A lei foi aprovada por unanimidade e a Casa Branca não disse quando sanciona. A assinatura pode vir a qualquer momento e reacender a tensão com Pequim, ruim para minério e emergentes.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "China avalia ampliar restrições a terras raras em resposta à lei de chips, segundo a Reuters",
+   "fonte": "Reuters (via Investing.com)",
+   "hora": "qua (23)",
+   "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036",
+   "por_que": "Segundo fontes ouvidas pela Reuters, Pequim estuda até proibição total; a suspensão das restrições de 2025 vence em 10/1. Retaliação ampla elevaria a aversão a risco global.",
+   "impacto": {
+    "win": "baixa",
+    "wdo": "alta"
+   }
+  },
+  {
+   "titulo": "Lula anuncia Fátima Bezerra para as Mulheres e adia lista final de ministros",
+   "fonte": "Times Brasil (Agência Estado)",
+   "hora": "20h26 (sáb)",
+   "url": "https://timesbrasil.com.br/brasil/lula-anuncia-kassab-para-cidades-fatima-bezerra-no-ministerio-das-mulheres-e-adia-lista-final/",
+   "por_que": "Novos nomes devem sair em 31/12 ou 1/1; Bruno Moretti é dado como praticamente certo no Planejamento, mas não foi oficializado. A equipe econômica completa ajuda a calibrar o prêmio fiscal nos DIs longos.",
+   "impacto": {
+    "di": "neutro"
+   }
+  }
+ ],
+ "fechamento": {
+  "pregao": "2026-12-23",
+  "dolar": {
+   "valor": 5.6492,
+   "variacao": -0.1,
+   "fonte": "InfoMoney"
+  }
+ },
+ "proximo_pregao": {
+  "data": "2026-12-28",
+  "o_que_esperar": "Segunda, 28/12: a abertura reage ao noticiário de Ormuz e à possível sanção da lei dos chips, em liquidez baixa de fim de ano. A semana curta tem PNAD na terça e Caged e ata do Fed na quarta."
+ },
+ "fontes": [
+  {
+   "titulo": "Deccan Herald (Reuters) — Four tankers hit mines near Strait of Hormuz: Reports",
+   "url": "https://www.deccanherald.com/world/asia/four-tankers-hit-mines-near-strait-of-hormuz-reports-4268321"
+  },
+  {
+   "titulo": "Business Recorder (Reuters) — Oil prices steady as Iran fears ease",
+   "url": "https://www.brecorder.com/news/40455439/oil-prices-steady-as-iran-fears-ease"
+  },
+  {
+   "titulo": "Forbes Brasil (Reuters) — Trump vai sancionar lei que restringe acesso da China a chips de IA",
+   "url": "https://forbes.com.br/forbes-money/2026/12/trump-vai-sancionar-lei-que-restringe-acesso-da-china-a-chips-de-ia/"
+  },
+  {
+   "titulo": "Investing.com (Reuters) — China weighs broader rare earth export curbs in showdown over US chip bill",
+   "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036"
+  },
+  {
+   "titulo": "CNN Brasil — Lula diz ter quase todos os ministros escolhidos, mas guardará parte dos anúncios para o Ano Novo",
+   "url": "https://www.cnnbrasil.com.br/politica/lula-diz-ter-quase-todos-os-ministros-escolhidos-mas-guardara-parte-dos-anuncios-para-o-ano-novo/"
+  },
+  {
+   "titulo": "Times Brasil — Lula anuncia Kassab para Cidades, Fátima Bezerra no ministério das Mulheres e adia lista final",
+   "url": "https://timesbrasil.com.br/brasil/lula-anuncia-kassab-para-cidades-fatima-bezerra-no-ministerio-das-mulheres-e-adia-lista-final/"
+  }
+ ]
+}
