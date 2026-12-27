@@ -412,7 +412,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         DB.carteiras = c.data || []; DB.ativos = a.data || []; DB.movs = m.data || [];
         DB.pos = window.LXCalc.posicoes(DB.movs);
     }
-    const ativoPor = id => DB.ativos.find(x => x.id === id);
+    let idxAtivos = { L: null, n: -1, m: new Map() };
+    const ativoPor = id => { if (idxAtivos.L !== DB.ativos || idxAtivos.n !== DB.ativos.length) idxAtivos = { L: DB.ativos, n: DB.ativos.length, m: new Map(DB.ativos.map(x => [x.id, x])) }; return idxAtivos.m.get(id); };
     // dólar à vista sem o fechamento oficial da Leitura do Dia = barra das 16h55 do Yahoo: provisório entre as 17h e a abertura do
     // pregão seguinte (9h). Mesma regra do site (LX.dolarProvisorio em assets/lectnex-core.js).
     const dolarProv = d => {
@@ -644,8 +645,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
         const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
         const dias = l => Math.round((new Date(ate) - new Date(l.data)) / 864e5);
-        // IOF (CDB, LC e debênture não isenta) sobre o rendimento; o IR incide sobre o rendimento já sem o IOF
-        const temIof = ['cdb', 'lc', 'debenture'].includes(a.classe) && !isento;
+        // IOF (CDB e LC) sobre o rendimento; o IR incide sobre o rendimento já sem o IOF. Debênture não entra: o Decreto 6.306/2007,
+        // art. 32, § 2º, VI (redação do Decreto 7.487/2011) dá alíquota zero às debêntures do art. 52 da Lei 6.404, aos CRI e às Letras Financeiras
+        const temIof = ['cdb', 'lc'].includes(a.classe) && !isento;
         const iofL = l => temIof && !l.inicial ? iofRegressivo(dias(l)) : 0;
         const iof = lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * iofL(l), 0);
         const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * irRegressivo(dias(l)); }, 0);
