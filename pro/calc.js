@@ -262,6 +262,14 @@
        Devolve { swing, dayTrade, darf, dayTradeAtivos, dtOps, mes(k) } — as telas e o aviso do celular usam só esta função. */
     const CLASSES_IR = ['acao', 'etf', 'bdr', 'fii'];
     function classeIR(classe) { return CLASSES_IR.includes(classe) ? classe : null; }
+    // Dólar PTAX de venda na data (Lei 14.754/2023, art. 15: cotação de fechamento para venda do Banco Central na data do fato gerador).
+    // serie = { 'AAAA-MM-DD': valor }. Fim de semana e feriado não têm PTAX: vale a do dia útil anterior (até 10 dias para trás). Sem dado: null.
+    function cambioNaData(serie, data) {
+        if (!serie || !/^\d{4}-\d{2}-\d{2}$/.test(String(data || ''))) return null;
+        const d = new Date(data + 'T12:00:00Z');
+        for (let i = 0; i <= 10; i++) { const v = serie[new Date(d.getTime() - i * 864e5).toISOString().slice(0, 10)]; if (v > 0) return v; }
+        return null;
+    }
     // escolha gravada em Configurações (PREFS.irDtLimite: 'sim' | 'nao' | sem escolha) no formato que o cálculo recebe
     const opcIR = prefs => ({ dtNoLimite: prefs && prefs.irDtLimite === 'sim' ? true : prefs && prefs.irDtLimite === 'nao' ? false : undefined });
     function apuracaoIR(movs, ativos, trades, opc) {
@@ -271,6 +279,6 @@
         const acha = (L, k) => L.find(m => m.mes === k) || null;
         return { swing: sw.meses, dayTrade, darf, dayTradeAtivos: sw.dayTradeAtivos, dtOps: sw.dtOps, mes: k => ({ swing: acha(sw.meses, k), dayTrade: acha(dayTrade, k), darf: acha(darf, k) }) };
     }
-    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade, darfMensal, apuracaoIR, opcIR, classeIR, ultimoDiaUtil };
+    const api = { posicoes, totais, serieMensal, irMensal, irDayTrade, darfMensal, apuracaoIR, opcIR, classeIR, ultimoDiaUtil, cambioNaData };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LXCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

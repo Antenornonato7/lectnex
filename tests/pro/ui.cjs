@@ -1,5 +1,6 @@
 // Teste da página /pro com o Supabase simulado na rede (só no teste): configuração pendente, sem login,
 // conta não autorizada (o banco responde false) e dono autorizado. Uso: node tests/pro/ui.cjs http://localhost:8766 [pasta-prints]
+let pedidosBC = 0;
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8766', OUT = process.argv[3];
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -26,6 +27,8 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         await p.route('https://olinda.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ Indicador: 'IPCA', Data: '2026-11-21', DataReferencia: '2026', Mediana: 4.3 }] }) }));
         await p.route('https://api.bcb.gov.br/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.request().url().includes('4391') ? [{ data: '01/09/2026', valor: '1.0' }, { data: '01/10/2026', valor: '1.1' }] : [{ data: '01/09/2026', valor: '0.4' }, { data: '01/10/2026', valor: '0.3' }]) }));
         await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+        // PTAX de venda diária (série 1 do Banco Central) para o custo em reais dos ativos dos EUA: US$ 1 = R$ 5,60 em 01/09/2026 (o dólar médio do mês no exemplo é outro)
+        await p.route(/api\.bcb\.gov\.br\/dados\/serie\/bcdata\.sgs\.1\/dados\?/, r => { pedidosBC++; return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify([{ data: '31/08/2026', valor: '5.4000' }, { data: '01/09/2026', valor: '5.6000' }, { data: '02/09/2026', valor: '5.7000' }]) }); });
         await p.route('**/pro/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: config ? "window.LX_PRO_CONFIG={supabaseUrl:'https://teste.supabase.co',supabaseKey:'chave-publica-de-teste'};" : "window.LX_PRO_CONFIG={supabaseUrl:'',supabaseKey:''};" }));
         await p.route('https://teste.supabase.co/**', async r => {
             const u = r.request().url(); chamadas.push(u.replace('https://teste.supabase.co', ''));
@@ -249,6 +252,11 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       p.url().endsWith('#/patrimonio') ? ok('Alt+1 abre o primeiro favorito') : erro('Alt+1 não abriu o favorito: ' + p.url());
       await p.click('#side .t-fav [data-go="patrimonio"]').catch(() => erro('item de favorito sem clique')); await p.click('#fav-topo'); await p.waitForTimeout(300);
       (await p.textContent('#side')).includes('Favoritos') ? erro('favorito não saiu do menu') : ok('desfavoritar: a seção some do menu');
+      // declaração anual: 10 AAPL a US$ 150 compradas em 01/09/2026 entram pelo dólar PTAX de venda daquele dia (R$ 5,60), não pelo do mês
+      await p.goto(BASE + '/pro/#/ir-anual'); await p.waitForTimeout(2500);
+      { const t = await p.textContent('#main');
+        t.includes('R$ 8.400,00') ? ok('declaração anual: AAPL pelo dólar do dia (10 × US$ 150 × 5,60 = R$ 8.400,00)') : erro('declaração anual sem o dólar do dia: ' + (t.match(/AAPL[^R]*R\$ [\d.,]+/) || ['?'])[0].slice(0, 120));
+        /PTAX de venda do Banco Central no dia/.test(t) ? ok('declaração anual diz que usou a PTAX do dia') : erro('declaração anual não diz qual dólar usou: ' + ((t.match(/Ativos dos EUA[^.]*\./) || ['sem frase'])[0]) + ' | pedidos ao BC: ' + pedidosBC); }
       await p.goto(BASE + '/pro/#/config'); await p.waitForTimeout(900);
       (await p.getAttribute('#main button[data-irdt=""]', 'class')).includes('on') ? ok('Configurações: regra do limite começa em "Não decidi"') : erro('estado inicial da regra do limite');
       await p.click('#main button[data-irdt="sim"]'); await p.waitForTimeout(400);
