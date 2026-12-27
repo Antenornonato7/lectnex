@@ -26,17 +26,17 @@ async function principal(){const {p,errs}=await open(base());await tab(p);const 
  await p.click('[data-a=fil]');ok('academia: conta e lista batem',await conf(p)&&/^122 de 148$/i.test(await n(p)),await n(p)+' / '+await rows(p));
  ok('interruptor marca ligado e mantém o foco',await p.evaluate(()=>{const e=document.querySelector('.fsw');return e.getAttribute('aria-checked')==='true'&&document.activeElement===e}));
  await lateral(p,'academia');await shot(p,'2-academia');
- await p.click('[data-a=filW][data-v=casa]');ok('casa sem resposta: convida a marcar',await p.getByText('ainda não marcou').isVisible()&&await rows(p)===22,await n(p));await shot(p,'3-casa-sem-resposta');
+ ok('Academia aparece escolhida',await p.locator('[data-a=filW][data-v=academia][aria-pressed=true]').count()===1&&await p.locator('[data-a=filW][data-v=casa][aria-pressed=false]').count()===1);await p.click('[data-a=filW][data-v=casa]');ok('casa sem resposta: convida a marcar',await p.getByText('ainda não marcou').isVisible()&&await rows(p)===22,await n(p));await shot(p,'3-casa-sem-resposta');
  ok('filtrar não muda rotina, treino, perfil nem o Hoje',g0===await guarda(p));
  await p.click('#exf [data-a=kit]');for(const v of ['mochila','garrafa','cadeira'])await p.click(`[data-a=kitT][data-v=${v}]`);await p.click('[data-a=kitOk]');await p.waitForTimeout(300);
  ok('casa com mochila, garrafas e cadeira',await rows(p)===33&&await conf(p),await n(p));ok('texto diz o que vale',(await p.locator('#exf p').innerText()).includes('mochila, garrafas de água e cadeira ou banco'));
  ok('continua na biblioteca e em Casa',await p.locator('[data-a=filW][data-v=casa][aria-pressed=true]').count()===1);await p.waitForTimeout(2600);await lateral(p,'casa');await shot(p,'4-casa');
  await p.fill('#exq','supino');await p.waitForTimeout(150);ok('busca + filtro',await rows(p)===1&&/de fora por causa do equipamento/.test(await p.locator('#exl').innerText()),(await p.locator('.fout').innerText()));await shot(p,'5-busca');
- await p.fill('#exq','esteira');await p.waitForTimeout(150);ok('nada com o que tem: explica',await rows(p)===0&&/Nenhum exercício com o que você tem em casa\. 1 exercício ficou/.test(await p.locator('#exl').innerText()));await shot(p,'6-nada-encontrado');
+ await p.fill('#exq','esteira');await p.waitForTimeout(150);ok('nada com o que tem: explica',await rows(p)===0&&/Nenhum exercício com o que você tem em casa\.\s1\sexercício ficou/.test(await p.locator('#exl').innerText()));await shot(p,'6-nada-encontrado');
  await p.click('#exl [data-a=fil]');ok('Mostrar todos desliga e mantém a busca',await rows(p)===1&&await p.inputValue('#exq')==='esteira'&&await p.locator('.fsw[aria-checked=false]').count()===1);
  await p.fill('#exq','xyz');await p.waitForTimeout(100);ok('busca sem resultado, filtro desligado: mensagem antiga',(await p.locator('#exl').innerText()).trim()==='Nenhum exercício encontrado.');
  await p.fill('#exq','');await p.click('[data-a=fil]');await p.click('#exg [data-g="Costas"]');await p.waitForTimeout(100);const cg=await p.evaluate(()=>[...document.querySelectorAll('#exl [data-a=info]')].every(e=>{const x=__T.exOf(e.dataset.id);return x.g==='Costas'&&__T.tenho(x,true)}));ok('grupo + filtro',cg&&await rows(p)>0,await rows(p));
- const alvo=await p.evaluate(()=>[...document.querySelectorAll('#exf button')].map(e=>Math.round(e.getBoundingClientRect().height)));ok('botões com altura de toque',alvo.every(h=>h>=32),alvo.join());
+ const alvo=await p.evaluate(()=>[...document.querySelectorAll('#exf button')].map(e=>Math.round(e.getBoundingClientRect().height)));ok('botões com altura de toque',alvo.every(h=>h>=40),alvo.join());
  await p.reload();await p.waitForFunction('window.__T');await p.waitForTimeout(300);await tab(p);ok('ligado continua depois de reabrir',await p.locator('.fsw[aria-checked=true]').count()===1);
  // escolher exercício em casa
  await p.click('[data-a=tab][data-t=treino]');await p.click('[data-a=onde][data-v=casa]');await p.waitForTimeout(200);await tab(p);ok('Hoje em Casa: biblioteca abre em Casa',await p.locator('[data-a=filW][data-v=casa][aria-pressed=true]').count()===1);

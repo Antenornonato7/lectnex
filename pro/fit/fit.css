@@ -303,7 +303,8 @@ input[type=file]{padding:10px;min-height:44px}
 .fil{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
 .fil:has(p){padding-bottom:12px}
 .fil p{margin:0}
-.fil .link{min-height:32px;padding:0 4px;text-decoration:underline}
+.ftx{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ftx .link{flex:none;min-height:40px;padding:0 4px;text-decoration:underline}
 .fsw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:0;border:0;background:none;color:var(--ink);font-weight:600;font-size:17px;text-align:left}
 .fsw i{flex:none;position:relative;width:50px;height:30px;border-radius:999px;background:var(--mut);transition:background .15s}
 .fsw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -313,4 +314,5 @@ input[type=file]{padding:10px;min-height:44px}
 .fseg button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:15px}
 .fseg button[aria-pressed=true]{background:var(--teal);color:#06241F}
 .fout{margin:4px 0;text-align:center}
+.fout .link{display:block;margin:0 auto;min-height:40px;padding:0 12px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.fsw i,.fsw i::after{transition:none}}

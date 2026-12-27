@@ -868,7 +868,7 @@ function tenho(x, casa) {
   return !!x.c || okEx(x, p) || (!!x.ho && x.e === 'C' && x.nd.every(n => n === 'cadeira'));
 }
 const filOn = () => !!(S.meu && S.prof);
-const filCasa = pk => pk ? !!ui.pk?.casa : homeOnly() || (ui.exw ? ui.exw === 'casa' : homeOn());
+const filCasa = pk => pk ? !!ui.pk?.casa : homeOnly() || (ui.exw ? ui.exw === 'casa' : !!homeOn());
 const passa = (x, act) => !filOn() || tenho(x, filCasa(act === 'pkSel'));
 const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0] || '';
 const CASAC = {elastico:'elástico', halteres:'halteres', kettlebell:'kettlebell', mochila:'mochila', garrafa:'garrafas de água', cadeira:'cadeira ou banco', mesa:'mesa'};
@@ -876,15 +876,15 @@ const exN = () => { const L = allEx(); return filOn() ? `${L.filter(x => tenho(x
 function filBar(pk) {
   if (!S.prof) return '';
   const on = filOn(), c = filCasa(pk);
-  let t = '';
+  let t = '', b = '';
   if (on && c) {
     const k = homeKit(S.prof), n = Object.keys(CASAC).filter(v => k.has(v)).map(v => CASAC[v]), falta = !S.prof.casa && !homeOnly();
     t = falta ? 'Você ainda não marcou o que tem em casa. Por enquanto, aparece só o que usa o corpo ou uma cadeira.' : n.length ? `Em casa: ${lista(n)}, além do peso do corpo.` : 'Em casa: só o peso do corpo.';
-    if (!pk) t += ` <button class="link" data-a="kit">${falta ? 'Marcar o que tenho' : 'Mudar'}</button>`;
+    if (!pk) b = `<button class="link" data-a="kit" aria-label="${falta ? 'Marcar' : 'Mudar'} o que tenho em casa">${falta ? 'Marcar' : 'Mudar'}</button>`;
   } else if (on) t = S.prof.local === 'pequena' ? 'Academia pequena: barras, halteres, polias, kettlebell, cardio e poucas máquinas.' : 'Academia completa: barras, halteres, máquinas, polias, kettlebell e cardio.';
   return `<button class="fsw" role="switch" aria-checked="${on}" data-a="fil"${pk ? ' data-pk="1"' : ''}><span>Só o que eu tenho</span><i aria-hidden="true"></i></button>
   ${on && !pk && !homeOnly() ? `<div class="fseg" role="group" aria-label="Equipamento de onde">${[['academia', 'Academia'], ['casa', 'Casa']].map(([v, n]) => `<button data-a="filW" data-v="${v}" aria-pressed="${(v === 'casa') === c}">${n}</button>`).join('')}</div>` : ''}
-  ${t ? `<p class="sm mut">${t}</p>` : ''}`;
+  ${t ? `<div class="ftx"><p class="sm mut">${t}</p>${b}</div>` : ''}`;
 }
 /* redesenha o filtro e a lista sem perder a busca, o grupo e o foco do teclado */
 function filDraw(pk, foco) {
@@ -897,7 +897,7 @@ function filDraw(pk, foco) {
 function exList(q, g, act) {
   q = norm(q);
   const T = allEx().filter(x => (!g || x.g === g) && (!q || norm(x.n).includes(q))), L = T.filter(x => passa(x, act)), fora = T.length - L.length;
-  const nota = fora ? `<p class="mut fout">${L.length ? '' : `Nenhum exercício com o que você tem ${filCasa(act === 'pkSel') ? 'em casa' : 'na academia'}. `}${fora === 1 ? '1 exercício ficou' : fora + ' exercícios ficaram'} de fora por causa do equipamento. <button class="link" data-a="fil"${act === 'pkSel' ? ' data-pk="1"' : ''}>Mostrar todos</button></p>` : '';
+  const nota = fora ? `<p class="mut fout">${L.length ? '' : `Nenhum exercício com o que você tem ${filCasa(act === 'pkSel') ? 'em casa' : 'na academia'}. `}${fora === 1 ? '1\u00a0exercício ficou' : fora + ' exercícios ficaram'} de fora por causa do equipamento. <button class="link" data-a="fil"${act === 'pkSel' ? ' data-pk="1"' : ''}>Mostrar todos</button></p>` : '';
   return L.map(x => `<button class="xr" style="width:100%;text-align:left;grid-template-columns:52px minmax(0,1fr) 20px;color:var(--ink)" data-a="${act}" data-id="${esc(x.id)}"><span class="th s">${thumb(x)}</span><span><b style="font-size:16px">${esc(x.n)}</b><span class="sm mut">${esc(x.g)} · ${esc(EQN[x.e] || x.e)}${x.c ? ' · criado por você' : ''}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('') + nota || '<p class="mut">Nenhum exercício encontrado.</p>';
 }
 /* ícones dos grupos musculares e capas dos treinos (ChatGPT, mesmo estilo 3D das animações) */
