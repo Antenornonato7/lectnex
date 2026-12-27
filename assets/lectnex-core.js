@@ -1665,11 +1665,13 @@
     const verRolaveis = () => { rolaveis(); setTimeout(rolaveis, 1500); };
     if (document.readyState === 'complete') verRolaveis(); else window.addEventListener('load', verRolaveis, { once: true });
     window.addEventListener('resize', () => { clearTimeout(rolaveis.t); rolaveis.t = setTimeout(rolaveis, 300); });
-    // Antes do primeiro desenho da página: se a faixa do próximo dado vai aparecer (pregão, pré-abertura ou dado forte lembrado),
-    // o espaço dela já fica reservado embaixo do cabeçalho vazio, e a página não desce 26 px quando o cabeçalho é montado.
+    // Reserva do espaço da faixa do próximo dado, embaixo do cabeçalho ainda vazio, para a página não descer 26 px quando ele é
+    // montado. O script do topo de cada página já liga a reserva antes do primeiro desenho, por uma conta simples (dia de semana
+    // em horário de pregão, ou faixa lembrada), porque o navegador pode pintar a página antes deste arquivo rodar. Aqui a conta
+    // é a exata, com os feriados da B3: liga o que faltou e desliga o que sobrou.
     try {
         const st0 = LX.sessionStatus('b3f');
-        if (!document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || nextLembrado())) document.documentElement.classList.add('lx-com-faixa');
+        document.documentElement.classList.toggle('lx-com-faixa', !document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || nextLembrado()));
     } catch (_) { }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

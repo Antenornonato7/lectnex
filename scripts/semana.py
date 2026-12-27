@@ -28,8 +28,10 @@ def br(d, ano=False):
     return d.strftime('%d/%m/%Y' if ano else '%d/%m')
 
 
-def ver():
-    return re.search(r'tailwind\.css\?v=([0-9a-z]+)', open('index.html', encoding='utf-8').read()).group(1)
+def ver(arquivo='tailwind.css'):
+    """Versão de cache que a home usa para um arquivo de assets/. Cada arquivo tem a sua: a página gerada tem de pedir a
+    mesma versão que a home, senão o visitante fica com o arquivo antigo guardado no navegador."""
+    return re.search(re.escape(arquivo) + r'\?v=([0-9a-z]+)', open('index.html', encoding='utf-8').read()).group(1)
 
 
 SERIFA = '<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
@@ -66,12 +68,12 @@ def head(titulo, desc, url, extra_ld, img=None, serifa=False):  # serifa: carreg
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{img}">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-    <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}}catch(e){{}}</script>
+    <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={v}">
     <link rel="expect" href="#lx-pronto" blocking="render">
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v={v}">
-    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>{SERIFA if serifa else ""}<link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261226p">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v={ver('phosphor.css')}">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>{SERIFA if serifa else ""}<link rel="stylesheet" href="assets/lectnex-tokens.css?v={ver('lectnex-tokens.css')}">
+    <link rel="stylesheet" href="assets/lectnex.css?v={ver('lectnex.css')}">
 </head>
 <body data-page="semana" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <!-- Gerado por scripts/semana.py. Não edite à mão. -->
@@ -83,7 +85,7 @@ def head(titulo, desc, url, extra_ld, img=None, serifa=False):  # serifa: carreg
 def foot():
     return f'''    </main>
     <div id="lx-footer"></div>
-    <script src="assets/lectnex-core.js?v={ver()}"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v={ver('lectnex-core.js')}"></script><span id="lx-pronto" hidden></span>
 </body>
 </html>
 '''
