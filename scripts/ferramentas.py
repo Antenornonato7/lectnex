@@ -49,7 +49,7 @@ HEAD = '''<!DOCTYPE html>
     <meta name="twitter:description" content="{{D}}">
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-futuros.jpg">
     <script type="application/ld+json">{{LD}}</script>
-    <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
+    <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}catch(e){}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={{V}}">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>

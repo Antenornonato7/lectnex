@@ -78,7 +78,7 @@ pagina = f'''<!DOCTYPE html>
     <meta name="twitter:description" content="{e(desc)}">
     <meta name="twitter:image" content="{BASE}assets/brand/og-academia.jpg">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-    <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}}catch(e){{}}</script>
+    <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={ver}">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
