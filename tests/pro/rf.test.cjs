@@ -18,6 +18,13 @@ const det = r => r.det;
   const movs = [{ ativo_id: 'B', data: de, tipo: 'compra', quantidade: 1, preco: 100000 }];
   const r = mk({ movs, pos: new Map([['B', { qtd: 1, custo: 100000 }]]) })(a, cdiDe(de, ontem), null);
   ok(/IOF/.test(det(r)), 'IOF aparece no 10º dia: ' + det(r).slice(0, 140)); }
+// B2) debênture não paga IOF (Decreto 6.306/2007, art. 32, § 2º, VI): no 10º dia o líquido desconta só o IR de 22,5%
+{ const de = iso(new Date(+hoje - 10 * 864e5)), ontem = iso(new Date(+hoje - 864e5)), a = { id: 'B2', classe: 'debenture', rf_indexador: 'cdi', rf_taxa: 100, nome: 'DEB COMUM' };
+  const movs = [{ ativo_id: 'B2', data: de, tipo: 'compra', quantidade: 1, preco: 100000 }];
+  const r = mk({ movs, pos: new Map([['B2', { qtd: 1, custo: 100000 }]]) })(a, cdiDe(de, ontem), null);
+  const liq = Number(det(r).match(/≈ R\$ ([\d.]+)/)[1]), g = r.preco - 100000;
+  ok(!/IOF/.test(det(r)), 'debênture: sem IOF no 10º dia: ' + det(r).slice(0, 120));
+  ok(g > 0 && Math.abs(liq - (r.preco - g * 0.225)) < 0.02, `debênture: líquido = bruto − 22,5% do rendimento (${liq.toFixed(2)})`); }
 // C) resgate depois do último CDI divulgado baixa o saldo
 { const ontem = iso(new Date(+hoje - 864e5)), hj = iso(hoje), a = { id: 'C', classe: 'cdb', rf_indexador: 'cdi', rf_taxa: 100 };
   const movs = [{ ativo_id: 'C', data: '2025-01-02', tipo: 'compra', quantidade: 1, preco: 100000 }, { ativo_id: 'C', data: hj, tipo: 'venda', quantidade: 0.5, preco: 100000 }];

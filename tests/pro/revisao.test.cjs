@@ -135,5 +135,12 @@ certo(C.ultimoDiaUtil(2027, 5) === '2027-05-31', 'maio/2027 sem mudança: ' + C.
     const desc = C.apuracaoIR([mv('A', '2027-05-03', 'compra', 100, 10), mv('A', '2027-06-01', 'venda', 150, 12)], ativos, []).mes('2027-06').swing.ops[0];
     assert.strictEqual(desc.descoberto, true); assert.strictEqual(desc.resultado, 200, 'só as 100 que tinham compra dão resultado: 100 × (12 − 10)');
     assert.strictEqual(C.posicoes([mv('A', '2027-05-03', 'compra', 100, 10), mv('A', '2027-06-01', 'venda', 150, 12)]).get('A').erros.length, 1);
+    // ---------- 7) Dólar do dia (PTAX de venda) para os ativos dos EUA ----------
+    const PT = { '2027-03-12': 5.40, '2027-03-15': 5.50 };   // 13 e 14/03/2027 são fim de semana
+    assert.strictEqual(C.cambioNaData(PT, '2027-03-15'), 5.50); assert.strictEqual(C.cambioNaData(PT, '2027-03-14'), 5.40, 'domingo usa a sexta');
+    assert.strictEqual(C.cambioNaData(PT, '2027-03-12'), 5.40); assert.strictEqual(C.cambioNaData(PT, '2027-02-20'), null, 'sem cotação até 10 dias antes: nada');
+    assert.strictEqual(C.cambioNaData(null, '2027-03-15'), null); assert.strictEqual(C.cambioNaData(PT, ''), null);
+    // 10 ações a US$ 150 compradas em 15/03: custo de R$ 8.250,00 pela PTAX do dia (pelo dólar médio de março, 5,45, seriam R$ 8.175,00)
+    assert.strictEqual(10 * 150 * C.cambioNaData(PT, '2027-03-15'), 8250);
     console.log('APURAÇÃO DE IR CENTRALIZADA OK (lucro isento fev: R$ ' + fev.swing.lucroAcoes + ' · imposto se o day trade contar: R$ ' + fev.swing.impSeContarDT + ')');
 }
