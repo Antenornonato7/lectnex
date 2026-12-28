@@ -1,21 +1,135 @@
 {
  "mercado": {
-  "data": "2026-12-25",
-  "atualizado_em": "2026-12-25T18:39-03:00",
+  "data": "2026-12-28",
+  "atualizado_em": "2026-12-28T09:55-03:00",
   "dolar": {
-   "anterior": 5.6492,
+   "anterior": 5.6474,
    "pontos": [
     [
      "09:00",
-     5.6474
+     5.6795
     ],
     [
-     "09:03",
-     5.6474
+     "09:05",
+     5.6726
+    ],
+    [
+     "09:10",
+     5.6746
+    ],
+    [
+     "09:15",
+     5.6676
+    ],
+    [
+     "09:20",
+     5.6638
+    ],
+    [
+     "09:25",
+     5.6663
+    ],
+    [
+     "09:30",
+     5.6667
+    ],
+    [
+     "09:35",
+     5.668
+    ],
+    [
+     "09:40",
+     5.6768
+    ],
+    [
+     "09:45",
+     5.677
+    ],
+    [
+     "09:50",
+     5.674
+    ],
+    [
+     "09:55",
+     5.6725
     ]
    ]
   },
-  "marcadores": []
+  "marcadores": [
+   {
+    "hora": "09:01",
+    "titulo": "Boletim Focus: mercado eleva previsão de inflação de 2026 para 5,21%",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX1Y1U1NrUDlVMy1pTG5qYmJFcUlNbUFZMTRBVEVUd0llOWVHMnBsT0VGc2tBdTFEcVBkMFU0U1U0RHBRazBFaTFjOWdNQ3hZc3dNSDlWeVpBeFlNYm16NklxRWMwX2NzQ2JZaFhpaXFRa0laSmp1MHBLcnczSUFMR1ZHYk05azFtMF85LXFCSEZBNkNYN2hCTA?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": -0.23
+   },
+   {
+    "hora": "09:07",
+    "titulo": "Economistas elevam expectativa para inflação e reduzem projeção para PIB em 2026",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMW9JNFcwaDJIVld0bWk4S0hNa2tZNDJTS1NaY2xzczEtM3FqWTdTb2tycG9YdnNIRHBsUzFTQXFXeUpoYUU3MkJCbUhNbjVhZjVBMnRBTUNNdGNHdXBXQjNaUGxrTVJXaGZnOW9oWVVpY05RaVZ0ZWxHRmtud3I5VDd4bzFXWDYzZ0hsVmQ5VFlLYk0wZGFqR0RWYmtxSDFHajNHbEx0c0JER0trTnowM3pMLU96c2VqRER0T2N3VXZ0bkFSWXVqWnNJZHhRQVEyb0VobmZR?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": -0.08
+   },
+   {
+    "hora": "09:25",
+    "titulo": "Focus: mercado eleva projeção de inflação para 2026 e mantém Selic em 12,75%",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVIybWRoWTQtejB4TW10bE52NjRJamY5ckd6LVRuTDdhOUh1LUh0RlJleFhnVDlWQkh3cUtsNzREODQ1aU5jWGs0R2hYNVpTTl9TcTVmVFNTYjhNWHF3NGI0SWlINVV3TU1pQm1GMFNjRGpza2tvQzI1QXAxeGlURnJoU2dxVFJ0eEZnQktwTVlwYVNkdHFKNWhFWkpQcUFmUGhtQ1JWMUd2UzlOTUotelhn0gG3AUFVX3lxTE50VVhyMkExTDZ5S1FlaF8zdm9UbDRZVWIxbG95Rl95NnlwcUZYOFFPM0xFbW1MQTlyX2xLNGdCcHYydGJKVjdicHJDYjRKOUprdjNXNHJPYlROTFd4S1hwajBlQXRFcXd4cHJUWG5tUDVxQW9NUkpta2R6eHEyYXowSE9vdWdwVjJVQm5OaTFjUDdZRmpFald4aDFWMkRmbVkyY1ptMzdDR1RNTjMtX3VmU2E4cmt3UQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": 0.14
+   },
+   {
+    "hora": "09:27",
+    "titulo": "Boletim Focus: mercado encerra 2026 com projeção de inflação acima do teto da meta e juros elevados",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOV0lralZISGQ2MHNXNHJNcExDSDZpdTQ2NXZza295RURiX0YtRFlTdTkwNVhUTXJpa1AzVGpsbHFqUmtPbzVOUWpxOVlkVTlSOHdNR0JKc0kzYXdVT2FUT3R2REdkVG85OXRtRy1IUWR3emUwLUVsMXdjU1pTdFlTNTc4b2pCRUdwa1dYdEZsUFJSRkFSV1ZhN0V0RjdsSklGUkxxLXNjUVg0VTBZVDV2alpPaGJSSUtTZll1NlQ4WFdTQnU4LTF1WjRVZGR5S3VRNTJoX2tLVU4xTEs1RWRQMm85U2ZlY0hBNEtlbThR0gHzAUFVX3lxTE4wR0VYQXZmbFV1MmwzbjlIVzI5UWVZTXluUlJJWFNGSHZkaE1GelBkWG5TMTNsV0dNU05OeTZXeWFpc3IxcnQ5SWFfN2wyOXRqcTFnX2FtaHJWNTNBTnZUbDFkUXJodExWbGxLRDMtWTNuazQ3aW9tZkhhcS1Fa0M4ejhWdk1CZWtUM1VrTFh4eURheWhFOWwxQi1OTVc1Q2JxTU5wanUzZFZEa3B3OTRBMy1HYVF3SkJkQlNLZk9zZ1RrOGZwdlFDdDdEVklVeUhQZkYyYjRyZVJHcElQWWNCUzdGLW9CQU9NbEtxd19vT1k5cw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": 0.11
+   },
+   {
+    "hora": "09:32",
+    "titulo": "Ibovespa Futuro recua mais de 1% refletindo ataques dos EUA contra Cuba",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTTFVaEdqazhqMm1ycUV4X2s1RHM0OWZFMU9TdkVoc1U1UF9PZURGUzl6TUNUWjEwRzhzRW16QUdab3d1d01Cc1NNOWJ4VFhRa1JvRzdtUmR3VlBuNXRqS3Bsc1ZzTkN1VEFoMnZSQTJFZHFVMFpfTXNXYlQ0TThvYU9EemNURFhlYld1Slp5MnVxdENaLVB0b1Rwazg5UURGY0Y0ZlllWnZrMUljN0HSAbMBQVVfeXFMTTF3dlNJdm5VSmh6OFVMd0VPUVpqSlJIYWlhMWpWLXNmNzNQRXBlUXhPby1vMVFJZ2l0NlJDX29yZXE5Q3pQcVJMYzYySy1oclJ1LU80bUZuU0NqT1U0dHNCYVdPNzhpN1ZVYVpzTmthdGtoNmNyMVBBMzZXOGs0ZS1HMTRMazVjRktpMnFwcWpIVlpYMmNFMjBKTkhxNF9PcnFMaW5zdFoyREZXY1JEa0VjMU0?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "09:43",
+    "titulo": "Dólar abre em alta após ataque dos EUA a Cuba, em linha com exterior",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-ataque-dos-eua-a-cuba-em-linha-com-exterior.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   }
+  ]
  },
  "hoje": [
   {
@@ -328,7 +442,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T09:53-03:00",
+ "atualizado_em": "2026-12-28T09:55-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -467,18 +581,6 @@
    "publicado": "2026-12-28T07:56-03:00",
    "impacto": "medio",
    "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dow Jones hoje recua enquanto tensão entre EUA e Cuba impulsiona petróleo",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSl9JTVVwSmp6TXM0QnlmY0JCN2I4WWtISFkwaTVMdnNUQXJ2NGw0ZllqS0kzdUhyb1k2NmhObVFWTlZIVzg2c1NWLVZ4bTNIeExfQ0stQ1FVTTZZYTB0VEVQNVZQc3NkZmdRRkxqbWU0Y0ZBNTNxYjlQcVZWQ3hSak1BVjZUbkN5TVd3TEdhckFrTUFfTjdIUUNNVDdUZXdWTWwzZHVpWHN6aGJJMEltQWUzalFGZUVRam1xdFJZdExNOTJ1NVg1MHc2MUfSAdIBQVVfeXFMTWRmakxnMGptM0NFYVFlSnpOR2VJNlRDRjJQdXYtemdfSmt3QVVmY0EzNmJUZkM2MWd0SkhNZzhRR0lBXzAwVm9DQllpeXUwTlNVZVlkUEV2RVZwcGtTcUZ1QzZXRzZndjJvalFwaDMyOG1JRWZ4RFo4RzgxTWhKT0lKanBTaXZNOUZhSkxVcmNwWFgyVm55SzIzVWRFR1F6dWhhWWNQM1FsUG1KQVBCbVVqRFg1Z2RHNFNnU01UZXE4T0NOMUJmS1JTLWt1X1B3eGhn?oc=5",
-   "publicado": "2026-12-28T07:53-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
