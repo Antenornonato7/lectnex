@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T17:20-03:00",
+  "atualizado_em": "2026-12-28T17:23-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     166953.0
+     166957.0
     ]
    ]
   },
@@ -752,6 +752,10 @@
     ],
     [
      "17:20",
+     5.6784
+    ],
+    [
+     "17:23",
      5.6779
     ]
    ]
@@ -1252,7 +1256,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
    },
    {
     "hora": "17:02",
@@ -1981,7 +1985,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T17:20-03:00",
+ "atualizado_em": "2026-12-28T17:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1989,7 +1993,10 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
@@ -2026,6 +2033,28 @@
    "tickers": []
   },
   {
+   "titulo": "Ouro cai com fortalecimento do dólar e expectativa de juros mais altos nos EUA",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNDZHUFk5Ynd6bW9rNzg3bTJrM29xQXROYXllY0N2MnVReDVIcTRrcElydnBvUVFDWmlzNW9tSXV6UDFGWUduczlSLXNmY0pPa1NMYnoyZzFPdU84LXR3MVBEM2FOZE9Uek95RHA4eFdQeUZtanQ3UVg5WG1QWlpiaHBtZFFzd2R0ZzJ4MHhtTmpoeG5HZnBjM1p3MzhZVF9qNTNtNi1IMndKdWNmOGVMTHdtM2ZGZWdvY09UYndQUkdfemNPWXAtM09PWTVLd1lwVFHSAeABQVVfeXFMTVA1S2VtNEJHM050eG5BVUFvY0RkSkJUYkREY2hnLWdMVDMxdVRyVXVjVnAyNmJXdGswamFVeFBiejhFVGdqSEFacXFuR084VFFpSEJ1NExwN0tLc1Z5cURFNlY4Q1h3Y2R0cDZXVHBjZUhUMnNRbmxNOWxxQ0JLbGpvT19oaXg3VDVLd2tHWjJxbjlWTktpVHh1aW9ybl9WTjkzLUNFT1l5ZHNBeTlpOHFmM1hnVmlCY1N3Y2Fwa19VNktuR0RibkR6Y09pTnpacXpiSTJrYmpCeVFHNmFUQno?oc=5",
+   "publicado": "2026-12-28T16:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1,19% com dólar forte e expectativas de alta de juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQjdMeXF2Q1VxaWZVRUJOTUU2RUtzN2djdmMzXzJPbDE4ZDFrbFBoM3ROa01XVlgyb0RHX3d1VGVjbF9vTzBpSEh3Y2tmSkJPS2RIV3dKSHVmMU9VQ292X3B5YVdRZEJocVFEUm51cVI1Zk9yY3JnZDZKZHNMSzFrdE51SjB3ZlJveF9fSnhSY0wzVXM3aF85SkdQTVplM1ExN1NPMktqeGdCdDhSM1otUE9tTmhBM3NUUVE?oc=5",
+   "publicado": "2026-12-28T16:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "O que esperar da China e da Rússia após o ataque aéreo dos EUA a Cuba",
    "fonte": "Bloomberg Línea",
    "url": "https://www.bloomberglinea.com.br/internacional/o-que-esperar-da-china-e-da-russia-apos-o-ataque-aereo-dos-eua-a-cuba/",
@@ -2034,6 +2063,28 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Taxas do Tesouro Direto reduzem alta em sessão marcada por ataque dos EUA a Cuba",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONkZFTTFaaGN5Q3pBRW1fS3lnU25qUE5CLTlrOVMxQmhaZHF6V3l4NF8yUmt0WWxEc29aaEZ1WHlyMDdOSzlsMjIzMWdxY0ZFVTZSb2pWR2k0NVpaVUZ0bWtWNjhTQjUtVWVmQ0pBTEZrU1FOLUJIdG03NjJGN2NrWFpwVWJGN21MemJ1RWJ3bzbSAZYBQVVfeXFMTWg5V09aSW9DM0s3bjlrTlhhZDFaX0d0V3ZlTEVucjgyYk5jUktQQllLNXB4NE42NlV0X0doMG5ucm9feV9KM2dKSzJRbEwtT2JLWm5mYXRCYlRwcm1yNUdFTk1ONDh0RzVHcGtKNmZHRERGZGdqZDJfc1hoVGd5c2FLZlUxRWIwVEhDRDlOaFhDMHBEWUZB?oc=5",
+   "publicado": "2026-12-28T15:56-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dow Jones hoje: bolsas de NY entram na última semana de 2026 sob tensão entre EUA e Cuba",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSl9JTVVwSmp6TXM0QnlmY0JCN2I4WWtISFkwaTVMdnNUQXJ2NGw0ZllqS0kzdUhyb1k2NmhObVFWTlZIVzg2c1NWLVZ4bTNIeExfQ0stQ1FVTTZZYTB0VEVQNVZQc3NkZmdRRkxqbWU0Y0ZBNTNxYjlQcVZWQ3hSak1BVjZUbkN5TVd3TEdhckFrTUFfTjdIUUNNVDdUZXdWTWwzZHVpWHN6aGJJMEltQWUzalFGZUVRam1xdFJZdExNOTJ1NVg1MHc2MUfSAdIBQVVfeXFMTWRmakxnMGptM0NFYVFlSnpOR2VJNlRDRjJQdXYtemdfSmt3QVVmY0EzNmJUZkM2MWd0SkhNZzhRR0lBXzAwVm9DQllpeXUwTlNVZVlkUEV2RVZwcGtTcUZ1QzZXRzZndjJvalFwaDMyOG1JRWZ4RFo4RzgxTWhKT0lKanBTaXZNOUZhSkxVcmNwWFgyVm55SzIzVWRFR1F6dWhhWWNQM1FsUG1KQVBCbVVqRFg1Z2RHNFNnU01UZXE4T0NOMUJmS1JTLWt1X1B3eGhn?oc=5",
+   "publicado": "2026-12-28T15:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
@@ -2052,7 +2103,7 @@
    "titulo": "Ibovespa hoje reduz perdas com Petrobras, mas tensão entre EUA e Cuba mantém cautela; dólar sobe",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
-   "publicado": "2026-12-28T15:05-03:00",
+   "publicado": "2026-12-28T15:12-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
