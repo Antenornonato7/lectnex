@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T12:36-03:00",
+  "atualizado_em": "2026-12-28T12:38-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -119,11 +119,11 @@
     ],
     [
      "12:20",
-     166174.0
+     166219.0
     ],
     [
-     "12:21",
-     166138.0
+     "12:24",
+     166191.0
     ]
    ]
   },
@@ -304,11 +304,11 @@
     ],
     [
      "12:35",
-     5.6721
+     5.6727
     ],
     [
-     "12:36",
-     5.6732
+     "12:39",
+     5.6721
     ]
    ]
   },
@@ -1127,18 +1127,42 @@
    "em": "2026-12-28T14:53:50+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T12:36-03:00",
+ "atualizado_em": "2026-12-28T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Crise entre EUA e Cuba chega à bolsa brasileira: entenda o impacto sobre o Ibovespa",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQN3FFZVNENzdIZnNHMWhHV2FfWThnUEVIV082bWI0QW5yZjNiUzFnNlZBMnFtQmh3WkdWOXM5c2JUUzRMRk03V2JMSWN0WElPdmp4TFZqc1pkMng3X3pOUEI3Mm1pYzZzWXdlQ2xhalhfT0lGTXFDVjB0WnNLT0VhS0NLLXVwSVBBdmszWHNXSGhDSDk1dTFzeEpIQVNSS1J3NHRDNGVsUEFsS0x0TWZFc1NXVWxaQlM2bFE?oc=5",
+   "publicado": "2026-12-28T12:20-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Do recorde ao circuit breaker: cinco fatores que ditaram o rumo do Ibovespa em 2026",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVldPWl9kVFZzWXJyelBqVjhXWmFJejU2OHhaSjIycnU1Q1Bya3J2WF9hS3Z6bi01QWF4Mk1tQ0wxMm01OVhidUZ5dmlSYnR1NUdNSElIUW1FYzh2MlhRemVhNWZjYUx3dmJYeVdOQ0E2dmJzN0tDSmptek9iNV9zcHo3M09fbkMtYWxWell4TDl1X0F2TzdaYjBwUmhtUFZzM2Q5YWNGTUppNUJlV2xydF85b2x0M1VEUXlqTG9aaUE2d2RH?oc=5",
+   "publicado": "2026-12-28T12:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Em último Boletim Focus do ano, economistas projetam Selic em 12,75% em 2027",
    "fonte": "Bloomberg Línea",
@@ -1152,6 +1176,17 @@
    "tickers": []
   },
   {
+   "titulo": "Taxas dos DIs sobem em sintonia com avanço do dólar ante o real",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ0dFbWVsY0hqaXExdVQzRF9zSEhiSTFCWDYtQklYTFZ0Nzc4TlBvVVA4U0dFWjBXWEVLWlItVTZUSFlGX2RESlBlQzV3Zl9mN3R5YXdyZDZYM2o2c0R2M1FkWnE1ZlgybmZyaEhCOTBZRmxwc1BXVm1GQUtIQTFyLWl4RVVWN1d0b1ZveXVoVzlPTFhIOWVGUkxlWlBic3dEVWxpZdIBqgFBVV95cUxQVmgyT0FxXzFuWkRmOEdhMXl5NHJ4WW0zOGxnTnkwMmpOVnFYRG9GZk1oNGcwd0pCVGlqZXRVUWJBYVg4NWthbDVfYVRNWmdObFB2SFA2UjZ6bDR1X0x3WkZRYldlNERfMWJ6dlZTOGV0ZUIwaGVzYzJYVUszQ2FkRTdKOW82RUMtQ2JyNjlweGw2MlFNTEFtdmQtekpJM2wtQ0tvbW1jY01jQQ?oc=5",
+   "publicado": "2026-12-28T11:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "China freia gastos em infraestrutura em meio a temores de desaceleração econômica",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/china-freia-gastos-em-infraestrutura-em-meio-a-temores-de-desaceleracao-economica.shtml",
@@ -1160,6 +1195,28 @@
    "ativos": [
     "WIN",
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai aos 165 mil pontos na volta do feriado de Natal com ataque dos EUA a Cuba",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ockdpLWVLd2ItSjQ3TUt1NnJkVURGck5tMkN1QlZHSmpjU0RsX1VGX3dhQkFlakhabmRzOU9UN0g4OE9CQmR0UVhsU1huTlFKdHJfSFlFMFktYjNQeE1nVEE4eVprRnQwajZj?oc=5",
+   "publicado": "2026-12-28T11:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai com maior aversão a risco após ataques dos EUA a Cuba",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYWJOMVZXLWdwVGM2REI0ZFhPbXJjRmtoUGJJNm85N19ZZkl3eGY5V2dxSzhKUnhoSHYtMHYzenVCcHU2bHlmV0Z5NFpDRVR4WkhtQ3VRVG51Z2NXUk82VWU4ZGE1MGV5YXNrMGl4R3hVNm1nRnNrRFhSYnZvU2h5WGZNY3RWVkFtTllWQzZiREIzb1VtbGVpY2c1UmRZV01DTTZiYnFFdTh3eUk0VXQ0WmN6RzYycWN3QlBLbHBIbG9zZ9IB0AFBVV95cUxNQndjSGQtYTRkU2QzVnpXcG1GeTd5MlVIc091RDNSUzRtU3ZnUlJ4bkZCcTV1blFMeG96VTJzMzE4bWszTm92NDhlTmN5MkE4NzI2RDVndWV0WE1acDdmcHpFSHRCeHhrUFZpZFFnZE0tQjFrTnhOY0swcjNiSFBLUHVMcHpCaUp4OUpNd0NpaTZPNkdjaXVtbXRkdmI4Nmx5UzBma3JOeGE4d3NaUTB3QVRvMHNMVmpsV01IbjZ1Y3k3MDNhQU5qNmV0TXdjVGVO?oc=5",
+   "publicado": "2026-12-28T10:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
