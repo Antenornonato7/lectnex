@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:06-03:00",
+  "atualizado_em": "2026-12-28T10:08-03:00",
   "dolar": {
    "anterior": 5.6474,
    "pontos": [
@@ -59,11 +59,11 @@
     ],
     [
      "10:05",
-     5.6674
+     5.6745
     ],
     [
-     "10:06",
-     5.6687
+     "10:09",
+     5.6742
     ]
    ]
   },
@@ -139,7 +139,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "dolar30": -0.05
    },
    {
     "hora": "09:49",
@@ -175,6 +175,33 @@
      "WDO"
     ],
     "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:04",
+    "titulo": "Analistas preveem inflação maior e PIB menor em 2026 na última pesquisa Focus do ano",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/analistas-preveem-inflacao-maior-e-pib-menor-em-2026-na-ultima-pesquisa-focus-do-ano.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "10:05",
+    "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0RIZUJKXzBiQlVvN1F2WWUtaXNzSnlkMzhoQk9nRUhwTDZKQlRNczB6VlQ2bmxqVkNsc2VMRlZwMHRiZExTRy1aRTdjR05scWZ2WVNFTld0VUt2REZqX1VocjJBNjJJUFQ5M2toQ3NhZ1ZmNGFNbldjMUtnNmxua3QzV0ZOSWhQaWU1VnJuaFJjT1ZXbzdOdW5TSjNXaWNGb3c?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3",
+     "CVCB3"
+    ],
     "dolar30": null
    }
   ]
@@ -499,6 +526,31 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Analistas preveem inflação maior e PIB menor em 2026 na última pesquisa Focus do ano",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/analistas-preveem-inflacao-maior-e-pib-menor-em-2026-na-ultima-pesquisa-focus-do-ano.shtml",
+   "publicado": "2026-12-28T10:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0RIZUJKXzBiQlVvN1F2WWUtaXNzSnlkMzhoQk9nRUhwTDZKQlRNczB6VlQ2bmxqVkNsc2VMRlZwMHRiZExTRy1aRTdjR05scWZ2WVNFTld0VUt2REZqX1VocjJBNjJJUFQ5M2toQ3NhZ1ZmNGFNbldjMUtnNmxua3QzV0ZOSWhQaWU1VnJuaFJjT1ZXbzdOdW5TSjNXaWNGb3c?oc=5",
+   "publicado": "2026-12-28T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "CVCB3"
+   ]
   }
  ],
  "enviadas": [
@@ -523,7 +575,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:06-03:00",
+ "atualizado_em": "2026-12-28T10:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -538,6 +590,31 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0RIZUJKXzBiQlVvN1F2WWUtaXNzSnlkMzhoQk9nRUhwTDZKQlRNczB6VlQ2bmxqVkNsc2VMRlZwMHRiZExTRy1aRTdjR05scWZ2WVNFTld0VUt2REZqX1VocjJBNjJJUFQ5M2toQ3NhZ1ZmNGFNbldjMUtnNmxua3QzV0ZOSWhQaWU1VnJuaFJjT1ZXbzdOdW5TSjNXaWNGb3c?oc=5",
+   "publicado": "2026-12-28T10:05-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "CVCB3"
+   ]
+  },
+  {
+   "titulo": "Analistas preveem inflação maior e PIB menor em 2026 na última pesquisa Focus do ano",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/analistas-preveem-inflacao-maior-e-pib-menor-em-2026-na-ultima-pesquisa-focus-do-ano.shtml",
+   "publicado": "2026-12-28T10:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar sobe com cenário de maior cautela após ataque dos EUA contra Cuba",
    "fonte": "CNN Brasil",
