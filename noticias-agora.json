@@ -1,7 +1,20 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:16-03:00",
+  "atualizado_em": "2026-12-28T10:18-03:00",
+  "ibov": {
+   "anterior": 166987.44,
+   "pontos": [
+    [
+     "10:00",
+     166984.0
+    ],
+    [
+     "10:03",
+     166904.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6474,
    "pontos": [
@@ -67,11 +80,11 @@
     ],
     [
      "10:15",
-     5.6805
+     5.6801
     ],
     [
-     "10:16",
-     5.68
+     "10:18",
+     5.6806
     ]
    ]
   },
@@ -86,6 +99,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.23
    },
    {
@@ -98,6 +112,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.08
    },
    {
@@ -111,6 +126,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.14
    },
    {
@@ -123,6 +139,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.06
    },
    {
@@ -135,6 +152,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.0
    },
    {
@@ -147,6 +165,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.02
    },
    {
@@ -159,7 +178,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": 0.06
+    "ibov30": null,
+    "dolar30": 0.05
    },
    {
     "hora": "09:55",
@@ -171,6 +191,20 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:00",
+    "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -183,6 +217,7 @@
      "WDO"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -195,6 +230,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": null
    },
    {
@@ -210,6 +246,21 @@
      "B3SA3",
      "CVCB3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:05",
+    "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -525,6 +576,17 @@
    "tickers": []
   },
   {
+   "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "publicado": "2026-12-28T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe com cenário de maior cautela após ataque dos EUA contra Cuba",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY28zSDRPZTBfWnEwd2E4cV9yZ29XOXpCdl9sdGRqSHpkVC1adTgtMENMc1Q5dnR4TnNFRm9BNTVycjJfanladThDYnZ3NHI4aVcwNUZYT1BRNC1kdmRwRnZkQTFvMHV4SDgtOTJ6cU5ENE9hUWNhOXZwSHhBa3c5TDJnVGJsdy0xRTE0S1djNXhodw?oc=5",
@@ -559,6 +621,18 @@
     "B3SA3",
     "CVCB3"
    ]
+  },
+  {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
+   "publicado": "2026-12-28T10:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -583,7 +657,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:16-03:00",
+ "atualizado_em": "2026-12-28T10:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -598,6 +672,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
+   "publicado": "2026-12-28T10:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
    "fonte": "Money Times",
@@ -628,6 +714,17 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY28zSDRPZTBfWnEwd2E4cV9yZ29XOXpCdl9sdGRqSHpkVC1adTgtMENMc1Q5dnR4TnNFRm9BNTVycjJfanladThDYnZ3NHI4aVcwNUZYT1BRNC1kdmRwRnZkQTFvMHV4SDgtOTJ6cU5ENE9hUWNhOXZwSHhBa3c5TDJnVGJsdy0xRTE0S1djNXhodw?oc=5",
    "publicado": "2026-12-28T10:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "publicado": "2026-12-28T10:00-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
