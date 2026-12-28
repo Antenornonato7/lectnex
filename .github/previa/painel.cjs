@@ -22,6 +22,8 @@ const serie = (n, ini, passo, dias, fim) => { const o = []; let v = ini; for (le
     const lateral = async (p, q) => { const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok('sem rolagem lateral: ' + q, o <= 0, o); };
     const corta = p => p.evaluate(() => [...document.querySelectorAll('#pb b, #pb small, #pb em, #pb button, #pb .pb-bn, #pb h3, #pb td')].filter(e => e.offsetWidth && !e.closest('.pb-c') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.textContent.trim().slice(0, 30)));
     const foto = async (p, n, cheia) => { await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250); await p.screenshot({ path: OUT + d + '-' + n + '.png', fullPage: !!cheia }); };
+    // celular: põe o elemento logo abaixo do gráfico fixo, como o dedo faria
+    const ver = async l => { if (d !== 'computador') { await l.evaluate(e => { for (let i = 0; i < 3; i++) scrollBy(0, e.getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom - document.querySelector('.pb-meio').offsetHeight - 40); }); await l.page().waitForTimeout(200); } return l; };
     const txt = (p, s) => p.locator(s).innerText();
     async function principal() {
         const { p, c, errs } = await abrir(); const L = () => p.locator('.pb-l');
@@ -31,9 +33,10 @@ const serie = (n, ini, passo, dias, fim) => { const o = []; let v = ini; for (le
         ok('próximo Copom é 27/01/27', /Próximo Copom\s+27\/01\/27/.test(br)); ok('3 gráficos do Banco Central', await p.locator('#pb-brasil .pb-mini').count() === 3);
         ok('nenhum aviso com tudo funcionando', await p.locator('#pb-aviso').isHidden(), await p.locator('#pb-aviso').innerHTML());
         await lateral(p, 'principal'); { const x = await corta(p); ok('nenhum número ou rótulo cortado', !x.length, x.join(' ; ')); }
+        { const s = await p.evaluate(() => { const g = document.querySelector('#pb-graf').getBoundingClientRect(), v = document.querySelector('#pb-graf svg').getBoundingClientRect(); return Math.round(v.bottom - g.bottom); }); ok('gráfico cabe no espaço dele', s <= 1, s); }
         await foto(p, '1-tela'); await foto(p, '2-tela-inteira', true);
         // trocar de ação
-        const antes = await p.locator('#pb-graf svg').getAttribute('aria-label'); await L().nth(3).click(); await p.waitForTimeout(300); const c3 = await L().nth(3).locator('.pb-c b').innerText();
+        const antes = await p.locator('#pb-graf svg').getAttribute('aria-label'); await (await ver(L().nth(3))).click(); await p.waitForTimeout(300); const c3 = await L().nth(3).locator('.pb-c b').innerText();
         ok('tocar na ação troca o gráfico grande', (await txt(p, '.pb-gt h2')) === c3 && (await p.locator('#pb-graf svg').getAttribute('aria-label')).startsWith(c3) && antes !== await p.locator('#pb-graf svg').getAttribute('aria-label'), c3);
         await p.click('[data-pb-ir="1"]'); await p.waitForTimeout(150); ok('botão Próxima', (await txt(p, '.pb-gt h2')) === await L().nth(4).locator('.pb-c b').innerText());
         if (d === 'computador') { await L().nth(4).focus(); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(150); ok('setas do teclado trocam a ação e mantêm o foco', (await txt(p, '.pb-gt h2')) === await L().nth(6).locator('.pb-c b').innerText() && await p.evaluate(() => document.activeElement.id === 'pb-l6'));
@@ -42,15 +45,15 @@ const serie = (n, ini, passo, dias, fim) => { const o = []; let v = ini; for (le
         await p.click('[data-pb-per="6m"]');
         // fora da carteira
         await p.fill('#pb-cod', 'b3sa3'); await p.keyboard.press('Enter'); await p.waitForTimeout(900); ok('abre ação fora da lista e da carteira', (await txt(p, '.pb-gt h2')) === 'B3SA3' && await p.locator('#pb-graf svg').count() === 1);
-        await p.click('[data-pb-fav]'); await p.waitForTimeout(200); await p.click('[data-pb-lista="minha"]'); await p.waitForTimeout(700); ok('a estrela põe na Minha lista', await L().count() === 1 && /B3SA3/.test(await txt(p, '#pb-lista')));
-        if (d !== 'computador') await p.evaluate(() => scrollTo(0, 0)); await p.click('[data-pb-lista="carteira"]'); await p.waitForTimeout(900); ok('Carteira: só ativos com cotação, sem quantidade nem valor', await L().count() >= 4 && !/cotas|un\./.test(await txt(p, '#pb-lista')), (await p.locator('.pb-c b').allInnerTexts()).join(' '));
+        await p.click('[data-pb-fav]'); await p.waitForTimeout(200); await (await ver(p.locator('[data-pb-lista="minha"]'))).click(); await p.waitForTimeout(700); ok('a estrela põe na Minha lista', await L().count() === 1 && /B3SA3/.test(await txt(p, '#pb-lista')));
+        await (await ver(p.locator('[data-pb-lista="carteira"]'))).click(); await p.waitForTimeout(900); ok('Carteira: só ativos com cotação, sem quantidade nem valor', await L().count() >= 4 && !/cotas|un\./.test(await txt(p, '#pb-lista')), (await p.locator('.pb-c b').allInnerTexts()).join(' '));
         await p.fill('#pb-cod', 'ZZZZ3'); await p.keyboard.press('Enter'); await p.waitForTimeout(1300); ok('código que não existe: diz e não acusa a fonte', /Não encontrei ZZZZ3/.test(await txt(p, '#pb-msg')) && await p.locator('#pb-aviso').isHidden(), await txt(p, '#pb-msg') + ' / ' + await p.locator('#pb-aviso').innerText().catch(() => ''));
         ok('sem erros na tela', !errs.length, errs.join(' | '));
         const alvo = d === 'computador' ? 32 : 40, peq = await p.evaluate(m => [...document.querySelectorAll('#pb button, #pb input, #pb .pb-l')].filter(e => e.offsetWidth && e.getBoundingClientRect().height < m).map(e => (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().height)), alvo); ok('alvos de toque com altura boa', !peq.length, peq.join(' ; '));
         await p.evaluate(AXE); const ax = await p.evaluate(async () => (await axe.run('#main', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ':' + v.nodes.length + ' ' + v.nodes.slice(0, 3).map(n => n.target + ' ' + (n.any[0] || {}).message).join(' , '))); ok('acessibilidade (axe)', !ax.length, ax.join(' ; '));
         await c.close();
     }
-    async function rolagem() { if (d === 'computador') return; const { p, c } = await abrir(); const h = await p.evaluate(() => ({ g: document.querySelector('.pb-meio').offsetHeight, v: innerHeight })); await p.locator('.pb-l').nth(8).scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 160)); await p.waitForTimeout(300);
+    async function rolagem() { if (d === 'computador') return; const { p, c } = await abrir(); const h = await p.evaluate(() => ({ g: document.querySelector('.pb-meio').offsetHeight, v: innerHeight })); await ver(p.locator('.pb-l').nth(4));
         const r = await p.evaluate(() => { const g = document.querySelector('.pb-meio').getBoundingClientRect(), t = document.querySelector('.topbar').getBoundingClientRect(), tb = document.querySelector('#tabbar').getBoundingClientRect(); return { topo: Math.round(g.top - t.bottom), livre: Math.round(tb.top - g.bottom) }; });
         ok('gráfico continua à vista com a lista embaixo', Math.abs(r.topo) <= 1 && r.livre > 170, JSON.stringify({ ...h, ...r })); const vis = p.locator('.pb-l'); for (let i = 9; i > 3; i--) { const bx = await vis.nth(i).boundingBox(); if (bx && bx.y > h.g + 80 && bx.y + bx.height < h.v - 80) { await p.touchscreen.tap(bx.x + 40, bx.y + 20); await p.waitForTimeout(300); ok('tocar na lista rolada troca o gráfico à vista', (await txt(p, '.pb-gt h2')) === await vis.nth(i).locator('.pb-c b').innerText()); break; } } await foto(p, '3-lista-rolada'); await c.close(); }
     async function falhas() {

@@ -147,12 +147,13 @@
             ctx.$('pb-gn').textContent = ''; ctx.$('pb-gk').innerHTML = ''; return;
         }
         const v = se.v, pre = cifra(c && c.moeda), fmt = x => ctx.num(x, x >= 1000 ? 0 : 2), va = (v[v.length - 1] / v[0] - 1) * 100, mx = Math.max(...v), mn = Math.min(...v), cor = getComputedStyle(document.documentElement).getPropertyValue('--pro-primary').trim() || '#22C7B3';
-        box.dataset.w = box.clientWidth;
-        window.LXPRO_GRAFICO(box, { series: [{ nome: it.cod, cor, v }], x: se.d.map(dma), fmt, fmtTip: x => pre + ctx.num(x, 2), areaPrimeira: true, folgaX: 1, h: Math.max(120, box.clientHeight || 260), nt: box.clientHeight < 180 ? 3 : 5,
-            rot: ctx.esc(`${it.cod}, ${PER_NOME[per]}: de ${pre}${fmt(v[0])} em ${dma(se.d[0])} a ${pre}${fmt(v[v.length - 1])} em ${dma(se.d[se.d.length - 1])}`) });
         const k = (r, x, s) => `<div><span class="ct-lbl">${r}</span><b class="num">${x}</b><em>${s}</em></div>`;
         ctx.$('pb-gk').innerHTML = k('Em ' + PER_NOME[per], `<span class="${ctx.cls(va)}">${ctx.pct(va)}</span>`, 'desde ' + dma(se.d[0])) + k('Máxima', fmt(mx), 'em ' + dma(se.d[v.indexOf(mx)])) + k('Mínima', fmt(mn), 'em ' + dma(se.d[v.indexOf(mn)]));
         ctx.$('pb-gn').textContent = `Yahoo Finance: fechamentos diários até ${dma(se.d[se.d.length - 1])}, sem ajuste de proventos.${se.viva ? ' O último ponto é a cotação, com atraso de ~15 min.' : ''} Máxima e mínima pelos fechamentos.`;
+        // por último: a altura do gráfico é a que sobra depois dos números de baixo
+        box.dataset.w = box.clientWidth + 'x' + box.clientHeight;
+        window.LXPRO_GRAFICO(box, { series: [{ nome: it.cod, cor, v }], x: se.d.map(dma), fmt, fmtTip: x => pre + ctx.num(x, 2), areaPrimeira: true, folgaX: 1, h: Math.max(120, box.clientHeight || 260), nt: box.clientHeight < 180 ? 3 : 5,
+            rot: ctx.esc(`${it.cod}, ${PER_NOME[per]}: de ${pre}${fmt(v[0])} em ${dma(se.d[0])} a ${pre}${fmt(v[v.length - 1])} em ${dma(se.d[se.d.length - 1])}`) });
     }
     const COPOM_FIXO = () => (window.LXPRO_MERCADO && window.LXPRO_MERCADO.copomDatas) || (() => []);
     function brasilHTML(ctx) {
@@ -167,7 +168,7 @@
         return `<div class="pb-bg"><h3>Juros <span>Banco Central (SGS)</span></h3>
                 ${lin('Selic', selic ? num(selic.v, 2) + '%' : '—', dt(selic && selic.d, `em ${dma(selic && selic.d)}`, 5), S.sgs[432])}
                 ${lin('CDI ao ano', cdi ? num(cdi.v, 2) + '%' : '—', dt(cdi && cdi.d, `em ${dma(cdi && cdi.d)}`, 5))}
-                ${lin('Próximo Copom', prox ? dma(prox) : '—', prox ? `${falta === 0 ? 'hoje, 18h30' : falta === 1 ? 'amanhã, 18h30' : `em ${falta} dias`}${esp ? ` · Focus: ${num(esp.mediana, 2)}%` : ''}` : 'calendário não carregou')}</div>
+                ${lin('Próximo Copom', prox ? dma(prox) : '—', prox ? `${falta === 0 ? 'hoje, 18h30' : falta === 1 ? 'amanhã, 18h30' : `em ${falta} dias`}${esp ? `</em><em>Focus espera ${num(esp.mediana, 2)}%` : ''}` : 'calendário não carregou')}</div>
             <div class="pb-bg"><h3>Inflação <span>IBGE, pelo Banco Central</span></h3>
                 ${lin('IPCA 12 meses', i12 ? num(i12.v, 2) + '%' : '—', dt(i12 && i12.d, `até ${mesAno(i12 && i12.d)}`, 75), S.sgs[13522])}
                 ${lin('IPCA do mês', im ? num(im.v, 2) + '%' : '—', dt(im && im.d, mesAno(im && im.d), 75))}</div>
@@ -271,7 +272,7 @@
             });
             ctx.$('pb-form').onsubmit = e => { e.preventDefault(); abrirCodigo(ctx, ctx.$('pb-cod').value); };
             if (S.obs) S.obs.disconnect();
-            if (window.ResizeObserver) { S.obs = new ResizeObserver(() => { const g = ctx.$('pb-graf'); if (g && g.clientWidth && +g.dataset.w !== g.clientWidth) pintarGrafico(ctx); if (topo && ctx.$('pb')) ctx.$('pb').style.setProperty('--pb-topo', topo.offsetHeight + 'px'); }); S.obs.observe(ctx.$('pb-graf')); }
+            if (window.ResizeObserver) { S.obs = new ResizeObserver(() => { const g = ctx.$('pb-graf'); if (g && g.clientWidth && g.dataset.w && g.dataset.w !== g.clientWidth + 'x' + g.clientHeight) pintarGrafico(ctx); if (topo && ctx.$('pb')) ctx.$('pb').style.setProperty('--pb-topo', topo.offsetHeight + 'px'); }); S.obs.observe(ctx.$('pb-graf')); }
             // no pregão, a tela se atualiza sozinha de 5 em 5 min (só visível); fora dele, pelo botão
             clearInterval(S.relogio); S.relogio = setInterval(() => { if (ctx.$('pb') && !document.hidden && PG && PG.estado().aberto) carregar(ctx, true); }, 5 * 6e4);
         }
