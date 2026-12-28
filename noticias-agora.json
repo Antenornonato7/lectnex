@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:13-03:00",
+  "atualizado_em": "2026-12-28T10:16-03:00",
   "dolar": {
    "anterior": 5.6474,
    "pontos": [
@@ -63,11 +63,15 @@
     ],
     [
      "10:10",
-     5.6779
+     5.6754
     ],
     [
-     "10:13",
-     5.6764
+     "10:15",
+     5.6805
+    ],
+    [
+     "10:16",
+     5.68
     ]
    ]
   },
@@ -143,7 +147,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": 0.02
+    "dolar30": -0.02
    },
    {
     "hora": "09:49",
@@ -155,7 +159,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "dolar30": 0.06
    },
    {
     "hora": "09:55",
@@ -579,7 +583,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:13-03:00",
+ "atualizado_em": "2026-12-28T10:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -721,6 +725,18 @@
    "tickers": [
     "PRIO3"
    ]
+  },
+  {
+   "titulo": "Tempo real: Ibovespa reage ao último Boletim Focus de 2026 e ao ataque dos EUA a Cuba",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOU21pU280S2dDWlJrVE9jUlpuU19jMVFPeHdmTmFmNG05WDJvMnNKcGNPekVrZk42ai1RRUJ3Um9aMzJkOXpKbUJ0TFBEYk00M0pkVEVfazI0NkF0bGNGeTQ3V1MxYld6RG9ZT095MTZvQQ?oc=5",
+   "publicado": "2026-12-28T08:47-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ações globais recuam com preocupações sobre chips de IA; ataque dos EUA a Cuba impulsiona dólar",
