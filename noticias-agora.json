@@ -1,17 +1,17 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:18-03:00",
+  "atualizado_em": "2026-12-28T10:20-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
     [
      "10:00",
-     166984.0
+     166521.0
     ],
     [
-     "10:03",
-     166904.0
+     "10:05",
+     166319.0
     ]
    ]
   },
@@ -80,11 +80,11 @@
     ],
     [
      "10:15",
-     5.6801
+     5.6789
     ],
     [
-     "10:18",
-     5.6806
+     "10:20",
+     5.6811
     ]
    ]
   },
@@ -179,7 +179,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.05
+    "dolar30": 0.03
    },
    {
     "hora": "09:55",
@@ -192,7 +192,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.2
    },
    {
     "hora": "10:00",
@@ -257,6 +257,19 @@
     "impacto": "alto",
     "ativos": [
      "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:14",
+    "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+    "impacto": "medio",
+    "ativos": [
      "DI"
     ],
     "tickers": [],
@@ -633,6 +646,17 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+   "publicado": "2026-12-28T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -657,7 +681,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:18-03:00",
+ "atualizado_em": "2026-12-28T10:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -672,6 +696,17 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+   "publicado": "2026-12-28T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
    "fonte": "Valor",
