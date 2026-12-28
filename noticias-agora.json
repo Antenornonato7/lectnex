@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T11:06-03:00",
+  "atualizado_em": "2026-12-28T11:08-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -47,11 +47,11 @@
     ],
     [
      "10:50",
-     165564.0
+     165289.0
     ],
     [
-     "10:51",
-     165514.0
+     "10:53",
+     165397.0
     ]
    ]
   },
@@ -160,11 +160,11 @@
     ],
     [
      "11:05",
-     5.664
+     5.6648
     ],
     [
-     "11:06",
-     5.6635
+     "11:08",
+     5.6648
     ]
    ]
   },
@@ -393,7 +393,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.19,
+    "ibov30": 0.03,
     "dolar30": -0.04
    },
    {
@@ -880,7 +880,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T11:06-03:00",
+ "atualizado_em": "2026-12-28T11:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1055,6 +1055,17 @@
    "tickers": []
   },
   {
+   "titulo": "Boletim Focus: mercado encerra 2026 com projeção de inflação acima do teto da meta e juros elevados",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOV0lralZISGQ2MHNXNHJNcExDSDZpdTQ2NXZza295RURiX0YtRFlTdTkwNVhUTXJpa1AzVGpsbHFqUmtPbzVOUWpxOVlkVTlSOHdNR0JKc0kzYXdVT2FUT3R2REdkVG85OXRtRy1IUWR3emUwLUVsMXdjU1pTdFlTNTc4b2pCRUdwa1dYdEZsUFJSRkFSV1ZhN0V0RjdsSklGUkxxLXNjUVg0VTBZVDV2alpPaGJSSUtTZll1NlQ4WFdTQnU4LTF1WjRVZGR5S3VRNTJoX2tLVU4xTEs1RWRQMm85U2ZlY0hBNEtlbThR0gHzAUFVX3lxTE4wR0VYQXZmbFV1MmwzbjlIVzI5UWVZTXluUlJJWFNGSHZkaE1GelBkWG5TMTNsV0dNU05OeTZXeWFpc3IxcnQ5SWFfN2wyOXRqcTFnX2FtaHJWNTNBTnZUbDFkUXJodExWbGxLRDMtWTNuazQ3aW9tZkhhcS1Fa0M4ejhWdk1CZWtUM1VrTFh4eURheWhFOWwxQi1OTVc1Q2JxTU5wanUzZFZEa3B3OTRBMy1HYVF3SkJkQlNLZk9zZ1RrOGZwdlFDdDdEVklVeUhQZkYyYjRyZVJHcElQWWNCUzdGLW9CQU9NbEtxd19vT1k5cw?oc=5",
+   "publicado": "2026-12-28T09:27-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Focus: mercado eleva projeção de inflação para 2026 e mantém Selic em 12,75%",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVIybWRoWTQtejB4TW10bE52NjRJamY5ckd6LVRuTDdhOUh1LUh0RlJleFhnVDlWQkh3cUtsNzREODQ1aU5jWGs0R2hYNVpTTl9TcTVmVFNTYjhNWHF3NGI0SWlINVV3TU1pQm1GMFNjRGpza2tvQzI1QXAxeGlURnJoU2dxVFJ0eEZnQktwTVlwYVNkdHFKNWhFWkpQcUFmUGhtQ1JWMUd2UzlOTUotelhn0gG3AUFVX3lxTE50VVhyMkExTDZ5S1FlaF8zdm9UbDRZVWIxbG95Rl95NnlwcUZYOFFPM0xFbW1MQTlyX2xLNGdCcHYydGJKVjdicHJDYjRKOUprdjNXNHJPYlROTFd4S1hwajBlQXRFcXd4cHJUWG5tUDVxQW9NUkpta2R6eHEyYXowSE9vdWdwVjJVQm5OaTFjUDdZRmpFald4aDFWMkRmbVkyY1ptMzdDR1RNTjMtX3VmU2E4cmt3UQ?oc=5",
@@ -1062,17 +1073,6 @@
    "impacto": "alto",
    "ativos": [
     "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Economistas elevam expectativa para inflação e reduzem projeção para PIB em 2026",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMW9JNFcwaDJIVld0bWk4S0hNa2tZNDJTS1NaY2xzczEtM3FqWTdTb2tycG9YdnNIRHBsUzFTQXFXeUpoYUU3MkJCbUhNbjVhZjVBMnRBTUNNdGNHdXBXQjNaUGxrTVJXaGZnOW9oWVVpY05RaVZ0ZWxHRmtud3I5VDd4bzFXWDYzZ0hsVmQ5VFlLYk0wZGFqR0RWYmtxSDFHajNHbEx0c0JER0trTnowM3pMLU96c2VqRER0T2N3VXZ0bkFSWXVqWnNJZHhRQVEyb0VobmZR?oc=5",
-   "publicado": "2026-12-28T09:07-03:00",
-   "impacto": "alto",
-   "ativos": [
     "DI"
    ],
    "tickers": []
