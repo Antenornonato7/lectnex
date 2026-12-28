@@ -34,7 +34,7 @@ const serie = (n, ini, passo, dias, fim) => { const o = []; let v = ini; for (le
         ok('nenhum aviso com tudo funcionando', await p.locator('#pb-aviso').isHidden(), await p.locator('#pb-aviso').innerHTML());
         await lateral(p, 'principal'); { const x = await corta(p); ok('nenhum número ou rótulo cortado', !x.length, x.join(' ; ')); }
         { const s = await p.evaluate(() => { const g = document.querySelector('#pb-graf').getBoundingClientRect(), v = document.querySelector('#pb-graf svg').getBoundingClientRect(); return Math.round(v.bottom - g.bottom); }); ok('gráfico cabe no espaço dele', s <= 1, s); }
-        await foto(p, '1-tela'); await foto(p, '2-tela-inteira', true);
+        await foto(p, '1-tela'); if (d === 'computador') await foto(p, '2-tela-inteira', true); else { await p.evaluate(() => scrollBy(0, document.querySelector('.pb-dir').getBoundingClientRect().top - 66)); await foto(p, '2-brasil'); await p.evaluate(() => scrollTo(0, 0)); }
         // trocar de ação
         const antes = await p.locator('#pb-graf svg').getAttribute('aria-label'); await (await ver(L().nth(3))).click(); await p.waitForTimeout(300); const c3 = await L().nth(3).locator('.pb-c b').innerText();
         ok('tocar na ação troca o gráfico grande', (await txt(p, '.pb-gt h2')) === c3 && (await p.locator('#pb-graf svg').getAttribute('aria-label')).startsWith(c3) && antes !== await p.locator('#pb-graf svg').getAttribute('aria-label'), c3);
