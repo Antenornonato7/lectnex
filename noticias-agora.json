@@ -2205,16 +2205,55 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T19:01-03:00",
+ "atualizado_em": "2026-12-28T19:20-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Preços do petróleo fecham em baixo, ignorando ataque dos EUA a Cuba",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVjE5WDIzeHVhcEpQUHNsQXRoOE9TQUtLbmd2R1ZrczJ0MlpkSEpRM2VKRFBGSElSSjJ1MEk3ODVmcmdzdXNEVUtaUkt0OWdzajU2VUVkVHRXRGVLQW0ybmQzY2tDdWhJNWpDa2hGbGV1ZkpBOWJoaVhVQnVFYnBveFk0RDFkQlBidnBNSHMxQzdNNGgwbWhFeHFvZEdjb2JzSmJndVdzXzQ?oc=5",
+   "publicado": "2026-12-28T19:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa supera ataque dos EUA a Cuba e fecha em leve alta com ajuda do Magazine Luiza (MGLU3)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUGdmb3k5Q0lmSTZkckZ3MVB5OWpQajE2VDJsVjJUcmFHZ1VsZjNsZGVMYl9TdGtLeDNlV0oxYnhrWWR5MXkwNHNuUzhqeE1hMFNvbDY4bWsyaE16WXNVbkRjdVE1Vk5SanhtWV9pMXVfQ3UwZE5GT05EUmNKb3gzRF9FYWdiSzg0RzdJVW54eDBiemVXWlFJQjA4YjhiUXl6c3U0VFBycE5JbmhiRDNDWElWbllTTnd2NlMyNDRBSTQxOUw1eVBnclo4RzZUOW1GQ1YxNmlwdVhzcXc?oc=5",
+   "publicado": "2026-12-28T18:47-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa se recupera e fecha estável com virada positiva de blue chips em dia de menor liquidez",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPRm5IUnJScXhfWXNVSHJQdjdDUnBBZzV0Uk1nXzduZm1nXzBSaEtYbXYtOGVybXMxb2dIc01TX1lIM3lqMENwNnNYajAxV1luN3FCTjRnazVxaElPWHdRckF4Sk9UOG9vQkYzcFBjVUd4aEhaOE5KSUtfbmhJN0lVNm1BM1pMSkRJbEpXa1ZSSXBucmFIUW1OX1pzMUVjcFlfa2gyWkFXTUxoWUNzUUhPOHBib1JuNG5ORkJpMWtmdmlXSzBZOU9tYTZ6UlhiaHNzZDNzaXFFR015RFZvYmNvdWU1TGF0dGV00gH3AUFVX3lxTE9HeWlTQjlwMmdQU052cVRSMWsxSE5YRGp4cE9NWGFWQWVOd19LcDhaUl9PSUV2a0ZkT0Y0eEdzRlBENXVVek1jUzNhY1NHZy0ycW1fU1dMMjZFNEhrTVBnYjJYSGxZN3hzNkRzNGg4cnF6dGZIdnB1ejZwMjdJTE1IRTV5V2h3OGVYTWdPRDI0SlAySG9ibFI2eHNJVEVBbGdiVXpVNllDLXowUUMtTlh4V25teUExVmJ5REFjV2Y5RTI4b0RrUTFsRFY2OTNUN3F4Q0k2Q1hscDVsbmUzdkFUNWEzTjdiZVdLSFFqbnMyZUhwWWp4QXM?oc=5",
+   "publicado": "2026-12-28T18:44-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tesouro: Mesmo com pacote fiscal, será preciso esforço adicional para atingir metas a partir de 2028",
    "fonte": "Estadão",
@@ -2223,6 +2262,28 @@
    "impacto": "medio",
    "ativos": [
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Nasdaq e S&P 500 fecham em baixa, com ataque a Cuba reduzindo o apetite por risco",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTTR3elBQZkhxcDlfai1pTEJKSVlON0FLRy1ia2Iwc3BCZ05qczZhaVYyOGZoYzhLMWRrN1RGR1hDTzZfSmFKS0kwVUFwczdYdTFxbHRCMWstQm81dVN0Qzc1R3JmZkQza3pnamNWX1VlMnA1Q3NiWXJrVkpfOVpHNHprSGVTRElUa3hUZ1BCVFFuTG5KaHU4NThtTU0yNWZvZDlXQnFYM3dVRWduTUVmdmZkWTREQmY0dVItMS1aQWh6UlpvcEJpMUFneEs?oc=5",
+   "publicado": "2026-12-28T18:26-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar termina o dia estável, com liquidez baixa e tensão externa",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNjQtYnVfc3NNQ2RfQ2ZYUjcyS2cxY2YzdFRXb2VkbVJOTnkza3FGcVdIMVB3NElkTXFCM3BNd3FDdlZ4dFhudzdJZWJscDFCc1ozUFZNRjdXbXAybU9tUktRVkI0Tm1DZ0gxbHJZNHNuSkhBTFljaVhWaG1OYVNqd25uRkh0LTlQZUUyNW1vb0pZay1zY0VQcWVQRWZKX3hrVmtzUllydFRGaXJDdE9QTGY3Y3BwVVZGbEdsOElB?oc=5",
+   "publicado": "2026-12-28T18:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
    ],
    "tickers": []
   },
@@ -2258,6 +2319,30 @@
    "impacto": "medio",
    "ativos": [
     "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Magazine Luiza dispara 12% na Bolsa com rumor de negociação com a chinesa JD",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtd9IB3wFBVV95cUxOOU1MZW9lbGpyRUZJRm15NzZDX3RkWkxXQ0Z3VGxYdjJzU3RJR1NUaTgtWFU4bjlYSG4zWW8yZFQzRC1DQ0Q0TmY1TUtwUWp2bjBiYjZXMmhnRUJHUG4xVGhKTlhySkhaeGJVSlV5NXBWUktQTUlUc3dEemdYcUlBd2t1eGRjN0t1d1VtbVpGNWlNLWpKU2JIaUNVZXJ1VGtUT2JuOThBTUlHUVRGdmE5SU5RWlJsVmk4RUJ1UmUxTjJIWDRyTG8wd0Z2SWJXcHZrbENVUlJENlhMTHBkeFdr?oc=5",
+   "publicado": "2026-12-28T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
+  {
+   "titulo": "Dólar sobe a R$ 5,6796 após ataque dos EUA contra Cuba",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZk5ubVYweExrNWJQejZWaXplc2t4ZkMwTE5NVTVESGlNel9HSG1uNmMtYjAyZFhqeEtZMGlnLTBEZGhnOHpQY29zd2M4UzJPb0lkVGtUMDQ4TTBUcmJJNENsVnJYb2RMbnBDcVZEWnpVRk80UHA0bkhKWFBjbDBnb1NMYjA5VVJjcnRpUVg2NE5tQQ?oc=5",
+   "publicado": "2026-12-28T17:29-03:00",
+   "impacto": "medio",
+   "ativos": [
     "WDO"
    ],
    "tickers": []
