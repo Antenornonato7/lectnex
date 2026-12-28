@@ -1,116 +1,116 @@
 {
- "atualizado_em": "2026-12-28T10:11-03:00",
+ "atualizado_em": "2026-12-28T10:40-03:00",
  "fonte": "Yahoo Finance e brapi.dev (atraso de ~15–30 min)",
  "itens": [
   {
    "ticker": "IBOV",
    "nome": "Ibovespa",
-   "preco": 166987.44,
-   "var_pct": 0.63,
-   "hora": "2026-12-23T21:17:00.000Z",
+   "preco": 165335.77,
+   "var_pct": -0.99,
+   "hora": "2026-12-28T13:25:31.000Z",
    "max52": 209714.0,
-   "min52": null,
+   "min52": 159702.0,
    "vol": null
   },
   {
    "ticker": "PETR4",
    "nome": "Petrobras",
-   "preco": 41.04,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:37.000Z",
+   "preco": 41.02,
+   "var_pct": -0.05,
+   "hora": "2026-12-28T13:25:40.000Z",
    "max52": 59.79,
    "min52": 29.53,
-   "vol": null
+   "vol": 1105200
   },
   {
    "ticker": "VALE3",
    "nome": "Vale",
-   "preco": 55.1,
-   "var_pct": 0.29,
-   "hora": "2026-12-23T21:05:57.000Z",
+   "preco": 54.66,
+   "var_pct": -0.8,
+   "hora": "2026-12-28T13:25:34.000Z",
    "max52": 91.62,
-   "min52": null,
-   "vol": null
+   "min52": 54.19,
+   "vol": 570200
   },
   {
    "ticker": "ITUB4",
    "nome": "Itaú",
-   "preco": 39.23,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:38.000Z",
+   "preco": 38.83,
+   "var_pct": -1.02,
+   "hora": "2026-12-28T13:25:33.000Z",
    "max52": 50.85,
    "min52": 37.35,
-   "vol": null
+   "vol": 510000
   },
   {
    "ticker": "BBDC4",
    "nome": "Bradesco",
-   "preco": 14.22,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:37.000Z",
+   "preco": 14.12,
+   "var_pct": -0.7,
+   "hora": "2026-12-28T13:25:40.000Z",
    "max52": 23.0,
    "min52": 13.44,
-   "vol": null
+   "vol": 1720300
   },
   {
    "ticker": "BBAS3",
    "nome": "Banco do Brasil",
-   "preco": 14.44,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:42.000Z",
+   "preco": 14.37,
+   "var_pct": -0.48,
+   "hora": "2026-12-28T13:25:42.000Z",
    "max52": 27.81,
    "min52": 14.02,
-   "vol": null
+   "vol": 1715900
   },
   {
    "ticker": "B3SA3",
    "nome": "B3",
-   "preco": 15.35,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:45.000Z",
+   "preco": 14.95,
+   "var_pct": -2.61,
+   "hora": "2026-12-28T13:25:42.000Z",
    "max52": 24.28,
    "min52": 11.83,
-   "vol": null
+   "vol": 1672900
   },
   {
    "ticker": "AXIA3",
    "nome": "Axia (ex-Eletrobras)",
-   "preco": 49.85,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:55.000Z",
+   "preco": 49.18,
+   "var_pct": -1.34,
+   "hora": "2026-12-28T13:25:42.000Z",
    "max52": 67.84,
    "min52": 45.22,
-   "vol": null
+   "vol": 441000
   },
   {
    "ticker": "WEGE3",
    "nome": "WEG",
-   "preco": 47.09,
-   "var_pct": 0.34,
-   "hora": "2026-12-23T21:05:37.000Z",
+   "preco": 46.72,
+   "var_pct": -0.79,
+   "hora": "2026-12-28T13:25:29.000Z",
    "max52": 54.53,
-   "min52": null,
-   "vol": null
+   "min52": 41.15,
+   "vol": 102200
   },
   {
    "ticker": "ABEV3",
    "nome": "Ambev",
-   "preco": 14.99,
-   "var_pct": 0.67,
-   "hora": "2026-12-23T21:05:49.000Z",
+   "preco": 14.91,
+   "var_pct": -0.53,
+   "hora": "2026-12-28T13:25:38.000Z",
    "max52": 17.04,
-   "min52": null,
-   "vol": null
+   "min52": 13.34,
+   "vol": 323300
   },
   {
    "ticker": "PRIO3",
    "nome": "PRIO",
-   "preco": 56.53,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:53.000Z",
+   "preco": 57.56,
+   "var_pct": 1.82,
+   "hora": "2026-12-28T13:25:41.000Z",
    "max52": 74.6,
    "min52": 40.19,
-   "vol": null
+   "vol": 939700
   }
  ],
  "mapa_em": "2026-12-28T10:11-03:00",
@@ -429,11 +429,12 @@
  "outras": [
   {
    "ticker": "PETR3",
-   "preco": 46.35,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:45.000Z",
+   "preco": 46.28,
+   "var_pct": -0.15,
+   "hora": "2026-12-28T13:25:29.000Z",
    "max52": 66.49,
-   "min52": 30.99
+   "min52": 30.99,
+   "vol": 340700
   },
   {
    "ticker": "CSNA3",
