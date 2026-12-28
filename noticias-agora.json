@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T13:33-03:00",
+  "atualizado_em": "2026-12-28T13:36-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -163,11 +163,15 @@
     ],
     [
      "13:15",
-     166313.0
+     166280.0
     ],
     [
-     "13:18",
-     166290.0
+     "13:20",
+     166307.0
+    ],
+    [
+     "13:21",
+     166291.0
     ]
    ]
   },
@@ -392,11 +396,15 @@
     ],
     [
      "13:30",
-     5.6706
+     5.6726
     ],
     [
-     "13:33",
-     5.6721
+     "13:35",
+     5.6734
+    ],
+    [
+     "13:36",
+     5.6731
     ]
    ]
   },
@@ -733,7 +741,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.07
    },
    {
     "hora": "13:16",
@@ -778,6 +786,19 @@
     "tickers": [
      "B3SA3"
     ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:35",
+    "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
     "dolar30": null
    }
@@ -1327,6 +1348,17 @@
    "tickers": [
     "B3SA3"
    ]
+  },
+  {
+   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1361,7 +1393,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T13:33-03:00",
+ "atualizado_em": "2026-12-28T13:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1375,6 +1407,17 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
    "fonte": "Folha",
