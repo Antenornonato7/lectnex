@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T13:39-03:00",
+  "atualizado_em": "2026-12-28T14:08-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     166165.0
+     166139.0
     ],
     [
-     "13:24",
-     166139.0
+     "13:25",
+     166140.0
+    ],
+    [
+     "13:30",
+     166166.0
+    ],
+    [
+     "13:35",
+     166244.0
+    ],
+    [
+     "13:40",
+     166229.0
+    ],
+    [
+     "13:45",
+     166259.0
+    ],
+    [
+     "13:50",
+     166443.0
+    ],
+    [
+     "13:53",
+     166443.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6741
+     5.6746
     ],
     [
-     "13:39",
-     5.6741
+     "13:40",
+     5.6731
+    ],
+    [
+     "13:45",
+     5.6716
+    ],
+    [
+     "13:50",
+     5.6721
+    ],
+    [
+     "13:55",
+     5.6682
+    ],
+    [
+     "14:00",
+     5.6727
+    ],
+    [
+     "14:05",
+     5.6757
+    ],
+    [
+     "14:08",
+     5.6767
     ]
    ]
   },
@@ -731,6 +779,19 @@
     "dolar30": -0.08
    },
    {
+    "hora": "12:40",
+    "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1E?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.14,
+    "dolar30": -0.08
+   },
+   {
     "hora": "13:01",
     "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
     "fonte": "Estadão",
@@ -740,7 +801,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.06,
     "dolar30": 0.07
    },
    {
@@ -756,8 +817,8 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.01,
+    "dolar30": 0.12
    },
    {
     "hora": "13:21",
@@ -771,8 +832,8 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.18,
+    "dolar30": 0.05
    },
    {
     "hora": "13:24",
@@ -786,8 +847,8 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.18,
+    "dolar30": 0.05
    },
    {
     "hora": "13:35",
@@ -800,7 +861,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
    },
    {
     "hora": "13:35",
@@ -813,7 +874,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.03
    }
   ]
  },
@@ -1312,6 +1373,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1E?oc=5",
+   "publicado": "2026-12-28T12:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
@@ -1417,7 +1489,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T13:39-03:00",
+ "atualizado_em": "2026-12-28T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1427,10 +1499,20 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+   "publicado": "2026-12-28T13:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar sobe na América Latina após ataque dos EUA a Cuba; real se desvaloriza",
    "fonte": "Bloomberg Línea",
@@ -1439,17 +1521,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
-   "publicado": "2026-12-28T13:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -1528,17 +1599,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
-   "publicado": "2026-12-28T12:40-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ataque a Cuba pode criar mais um entrave para queda da Selic em 2027; entenda",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kdTV4ejdidWRTMkFHV1dnMnkteTdabXpPbzI1VHczdy0yZkNMVHF2MnZLRDlqNEVKZ3RHNXltaDhqVFMyZTN1ZVRmNEdIT25rRjBTOEV4VjNWZFhVRUpRSkNnT1E4dXVGc1U2UWZsTDdQWGF6c1UwUU5INnBDZ9IBgwFBVV95cUxOWlVaM1hRcXlYaVFMdFdhUldldTZTSV9VMi0wR0tQR0YyeWxENzdpcEhfcXNaTmozWERzNnJSZWZ4OERHWi1JRHY4S2dkTm11bThFTmxaNi1ZZmxQWEZYY1lna0UzZmNsQm91RzlSWkZlREVXdm5FZjFDYkM0QnRBWmxpQQ?oc=5",
@@ -1551,21 +1611,10 @@
    "tickers": []
   },
   {
-   "titulo": "Crise entre EUA e Cuba chega à bolsa brasileira: entenda o impacto sobre o Ibovespa",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQN3FFZVNENzdIZnNHMWhHV2FfWThnUEVIV082bWI0QW5yZjNiUzFnNlZBMnFtQmh3WkdWOXM5c2JUUzRMRk03V2JMSWN0WElPdmp4TFZqc1pkMng3X3pOUEI3Mm1pYzZzWXdlQ2xhalhfT0lGTXFDVjB0WnNLT0VhS0NLLXVwSVBBdmszWHNXSGhDSDk1dTFzeEpIQVNSS1J3NHRDNGVsUEFsS0x0TWZFc1NXVWxaQlM2bFE?oc=5",
-   "publicado": "2026-12-28T12:20-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Do recorde ao circuit breaker: cinco fatores que ditaram o rumo do Ibovespa em 2026",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVldPWl9kVFZzWXJyelBqVjhXWmFJejU2OHhaSjIycnU1Q1Bya3J2WF9hS3Z6bi01QWF4Mk1tQ0wxMm01OVhidUZ5dmlSYnR1NUdNSElIUW1FYzh2MlhRemVhNWZjYUx3dmJYeVdOQ0E2dmJzN0tDSmptek9iNV9zcHo3M09fbkMtYWxWell4TDl1X0F2TzdaYjBwUmhtUFZzM2Q5YWNGTUppNUJlV2xydF85b2x0M1VEUXlqTG9aaUE2d2RH?oc=5",
-   "publicado": "2026-12-28T12:00-03:00",
+   "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
+   "publicado": "2026-12-28T12:34-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
