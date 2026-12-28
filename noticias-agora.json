@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T13:03-03:00",
+  "atualizado_em": "2026-12-28T13:06-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -139,11 +139,15 @@
     ],
     [
      "12:45",
-     166074.0
+     166127.0
     ],
     [
-     "12:48",
-     166152.0
+     "12:50",
+     166117.0
+    ],
+    [
+     "12:51",
+     166034.0
     ]
    ]
   },
@@ -347,8 +351,12 @@
      5.6686
     ],
     [
-     "13:03",
-     5.6681
+     "13:05",
+     5.6686
+    ],
+    [
+     "13:06",
+     5.6691
     ]
    ]
   },
@@ -657,7 +665,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": -0.07,
+    "ibov30": -0.03,
     "dolar30": -0.12
    },
    {
@@ -672,7 +680,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.07
    }
   ]
  },
@@ -1198,7 +1206,7 @@
    "em": "2026-12-28T15:43:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T13:03-03:00",
+ "atualizado_em": "2026-12-28T13:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1320,31 +1328,6 @@
    "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
    "publicado": "2026-12-28T10:14-03:00",
    "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0RIZUJKXzBiQlVvN1F2WWUtaXNzSnlkMzhoQk9nRUhwTDZKQlRNczB6VlQ2bmxqVkNsc2VMRlZwMHRiZExTRy1aRTdjR05scWZ2WVNFTld0VUt2REZqX1VocjJBNjJJUFQ5M2toQ3NhZ1ZmNGFNbldjMUtnNmxua3QzV0ZOSWhQaWU1VnJuaFJjT1ZXbzdOdW5TSjNXaWNGb3c?oc=5",
-   "publicado": "2026-12-28T10:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3",
-    "CVCB3"
-   ]
-  },
-  {
-   "titulo": "Analistas preveem inflação maior e PIB menor em 2026 na última pesquisa Focus do ano",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/analistas-preveem-inflacao-maior-e-pib-menor-em-2026-na-ultima-pesquisa-focus-do-ano.shtml",
-   "publicado": "2026-12-28T10:04-03:00",
-   "impacto": "alto",
    "ativos": [
     "DI"
    ],
