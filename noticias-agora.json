@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T17:01-03:00",
+  "atualizado_em": "2026-12-28T17:03-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -331,7 +331,7 @@
     ],
     [
      "16:45",
-     166826.0
+     166877.0
     ]
    ]
   },
@@ -727,8 +727,8 @@
      5.6787
     ],
     [
-     "17:01",
-     5.679
+     "17:03",
+     5.6784
     ]
    ]
   },
@@ -1212,6 +1212,19 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "16:57",
+    "titulo": "Tesouro piora projeção e aponta pico da dívida pública em 2031, chegando a 92,1% do PIB",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/tesouro-piora-projecao-e-aponta-pico-da-divida-publica-em-2031-chegando-a-921-do-pib/",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1851,6 +1864,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tesouro piora projeção e aponta pico da dívida pública em 2031, chegando a 92,1% do PIB",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/tesouro-piora-projecao-e-aponta-pico-da-divida-publica-em-2031-chegando-a-921-do-pib/",
+   "publicado": "2026-12-28T16:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1885,18 +1909,30 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T17:01-03:00",
+ "atualizado_em": "2026-12-28T17:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Folha",
   "InfoMoney",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tesouro piora projeção e aponta pico da dívida pública em 2031, chegando a 92,1% do PIB",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/tesouro-piora-projecao-e-aponta-pico-da-divida-publica-em-2031-chegando-a-921-do-pib/",
+   "publicado": "2026-12-28T16:57-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro cai com fortalecimento do dólar e expectativa de juros mais altos nos EUA",
    "fonte": "Valor",
