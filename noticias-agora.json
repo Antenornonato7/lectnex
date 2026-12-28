@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T15:56-03:00",
+  "atualizado_em": "2026-12-28T15:58-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -279,11 +279,11 @@
     ],
     [
      "15:40",
-     166484.0
+     166466.0
     ],
     [
-     "15:41",
-     166479.0
+     "15:43",
+     166408.0
     ]
    ]
   },
@@ -627,7 +627,7 @@
      5.6789
     ],
     [
-     "15:56",
+     "15:58",
      5.6779
     ]
    ]
@@ -1075,7 +1075,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.1,
+    "ibov30": 0.09,
     "dolar30": 0.01
    }
   ]
@@ -1713,7 +1713,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T15:56-03:00",
+ "atualizado_em": "2026-12-28T15:58-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1721,9 +1721,22 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Exame",
+  "Folha",
+  "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Dow Jones hoje: bolsas de NY entram na última semana de 2026 sob tensão entre EUA e Cuba",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSl9JTVVwSmp6TXM0QnlmY0JCN2I4WWtISFkwaTVMdnNUQXJ2NGw0ZllqS0kzdUhyb1k2NmhObVFWTlZIVzg2c1NWLVZ4bTNIeExfQ0stQ1FVTTZZYTB0VEVQNVZQc3NkZmdRRkxqbWU0Y0ZBNTNxYjlQcVZWQ3hSak1BVjZUbkN5TVd3TEdhckFrTUFfTjdIUUNNVDdUZXdWTWwzZHVpWHN6aGJJMEltQWUzalFGZUVRam1xdFJZdExNOTJ1NVg1MHc2MUfSAdIBQVVfeXFMTWRmakxnMGptM0NFYVFlSnpOR2VJNlRDRjJQdXYtemdfSmt3QVVmY0EzNmJUZkM2MWd0SkhNZzhRR0lBXzAwVm9DQllpeXUwTlNVZVlkUEV2RVZwcGtTcUZ1QzZXRzZndjJvalFwaDMyOG1JRWZ4RFo4RzgxTWhKT0lKanBTaXZNOUZhSkxVcmNwWFgyVm55SzIzVWRFR1F6dWhhWWNQM1FsUG1KQVBCbVVqRFg1Z2RHNFNnU01UZXE4T0NOMUJmS1JTLWt1X1B3eGhn?oc=5",
+   "publicado": "2026-12-28T15:37-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Mercado eleva previsão de inflação e reduz a de crescimento econômico",
    "fonte": "Agência Brasil",
@@ -1734,6 +1747,20 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje reduz perdas com Petrobras, mas tensão entre EUA e Cuba mantém cautela; dólar sobe",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
+   "publicado": "2026-12-28T15:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "From AI bets to oil shocks: Turbulent 2026 in six charts",
@@ -1783,6 +1810,19 @@
    ]
   },
   {
+   "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+   "publicado": "2026-12-28T13:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
    "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
    "fonte": "Bloomberg Línea",
    "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
@@ -1795,6 +1835,17 @@
    "tickers": [
     "VALE3"
    ]
+  },
+  {
+   "titulo": "Dólar hoje mantém alta após ataque dos EUA contra Cuba",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNXdXRk9nQ3RCeUJ5b2hqS2FkQWR5QXlSOWtlZG9sOW1adWxfNmVzQ3F3WXdTLW8zdHl4N1VWOG9odURNNC1Za0RIaHNwNmZuMlNDeHRsbUJ5QXI5bnN6dDllT1NoRG9rS1BZUmIwY2Jkb2Fnek1mRy1pRVhKNl9WNFJBRDVYaHVGRVRyQlFtMnA4M0VNOVZsTW1MV29NYVnSAaQBQVVfeXFMTkdsREtxZEEzS2dNbGxfdjJtaENpYVd2UnVJckREV1dBRWE5YTY5Zjc2Ul9lOGpkQUxiY0UxOVVaZGZidGpTSEp6eWNuNFd6U20zdDRjQ25Wb1RTYkxIVlF0RVZIcFBHUFlJeUd2eFltWjV0b2lNU2tYV0psQ3dWSmRlUlo3X0EweFh6WXlrRk5ubzRqZFlBWE4xVDBWNThZU3hFVUg?oc=5",
+   "publicado": "2026-12-28T13:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
