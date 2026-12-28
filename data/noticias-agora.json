@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T11:08-03:00",
+  "atualizado_em": "2026-12-28T11:39-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     165289.0
+     165417.0
     ],
     [
-     "10:53",
-     165397.0
+     "10:55",
+     165568.0
+    ],
+    [
+     "11:00",
+     165765.0
+    ],
+    [
+     "11:05",
+     166006.0
+    ],
+    [
+     "11:10",
+     166032.0
+    ],
+    [
+     "11:15",
+     166061.0
+    ],
+    [
+     "11:20",
+     165973.0
+    ],
+    [
+     "11:24",
+     165942.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.6648
+     5.6672
     ],
     [
-     "11:08",
-     5.6648
+     "11:10",
+     5.6643
+    ],
+    [
+     "11:15",
+     5.6691
+    ],
+    [
+     "11:20",
+     5.6771
+    ],
+    [
+     "11:25",
+     5.6742
+    ],
+    [
+     "11:30",
+     5.6718
+    ],
+    [
+     "11:35",
+     5.6781
+    ],
+    [
+     "11:39",
+     5.6781
     ]
    ]
   },
@@ -393,7 +441,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.03,
+    "ibov30": 0.1,
     "dolar30": -0.04
    },
    {
@@ -407,7 +455,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.08,
     "dolar30": -0.1
    },
    {
@@ -418,6 +466,19 @@
     "impacto": "medio",
     "ativos": [
      "WIN"
+    ],
+    "tickers": [],
+    "ibov30": 0.19,
+    "dolar30": -0.07
+   },
+   {
+    "hora": "11:30",
+    "titulo": "Taxas dos DIs sobem em sintonia com avanço do dólar ante o real",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ0dFbWVsY0hqaXExdVQzRF9zSEhiSTFCWDYtQklYTFZ0Nzc4TlBvVVA4U0dFWjBXWEVLWlItVTZUSFlGX2RESlBlQzV3Zl9mN3R5YXdyZDZYM2o2c0R2M1FkWnE1ZlgybmZyaEhCOTBZRmxwc1BXVm1GQUtIQTFyLWl4RVVWN1d0b1ZveXVoVzlPTFhIOWVGUkxlWlBic3dEVWxpZdIBqgFBVV95cUxQVmgyT0FxXzFuWkRmOEdhMXl5NHJ4WW0zOGxnTnkwMmpOVnFYRG9GZk1oNGcwd0pCVGlqZXRVUWJBYVg4NWthbDVfYVRNWmdObFB2SFA2UjZ6bDR1X0x3WkZRYldlNERfMWJ6dlZTOGV0ZUIwaGVzYzJYVUszQ2FkRTdKOW82RUMtQ2JyNjlweGw2MlFNTEFtdmQtekpJM2wtQ0tvbW1jY01jQQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
     ],
     "tickers": [],
     "ibov30": null,
@@ -861,6 +922,17 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Taxas dos DIs sobem em sintonia com avanço do dólar ante o real",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ0dFbWVsY0hqaXExdVQzRF9zSEhiSTFCWDYtQklYTFZ0Nzc4TlBvVVA4U0dFWjBXWEVLWlItVTZUSFlGX2RESlBlQzV3Zl9mN3R5YXdyZDZYM2o2c0R2M1FkWnE1ZlgybmZyaEhCOTBZRmxwc1BXVm1GQUtIQTFyLWl4RVVWN1d0b1ZveXVoVzlPTFhIOWVGUkxlWlBic3dEVWxpZdIBqgFBVV95cUxQVmgyT0FxXzFuWkRmOEdhMXl5NHJ4WW0zOGxnTnkwMmpOVnFYRG9GZk1oNGcwd0pCVGlqZXRVUWJBYVg4NWthbDVfYVRNWmdObFB2SFA2UjZ6bDR1X0x3WkZRYldlNERfMWJ6dlZTOGV0ZUIwaGVzYzJYVUszQ2FkRTdKOW82RUMtQ2JyNjlweGw2MlFNTEFtdmQtekpJM2wtQ0tvbW1jY01jQQ?oc=5",
+   "publicado": "2026-12-28T11:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -880,7 +952,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T11:08-03:00",
+ "atualizado_em": "2026-12-28T11:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -888,6 +960,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
@@ -895,9 +968,54 @@
  ],
  "noticias": [
   {
+   "titulo": "Taxas dos DIs sobem em sintonia com avanço do dólar ante o real",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ0dFbWVsY0hqaXExdVQzRF9zSEhiSTFCWDYtQklYTFZ0Nzc4TlBvVVA4U0dFWjBXWEVLWlItVTZUSFlGX2RESlBlQzV3Zl9mN3R5YXdyZDZYM2o2c0R2M1FkWnE1ZlgybmZyaEhCOTBZRmxwc1BXVm1GQUtIQTFyLWl4RVVWN1d0b1ZveXVoVzlPTFhIOWVGUkxlWlBic3dEVWxpZdIBqgFBVV95cUxQVmgyT0FxXzFuWkRmOEdhMXl5NHJ4WW0zOGxnTnkwMmpOVnFYRG9GZk1oNGcwd0pCVGlqZXRVUWJBYVg4NWthbDVfYVRNWmdObFB2SFA2UjZ6bDR1X0x3WkZRYldlNERfMWJ6dlZTOGV0ZUIwaGVzYzJYVUszQ2FkRTdKOW82RUMtQ2JyNjlweGw2MlFNTEFtdmQtekpJM2wtQ0tvbW1jY01jQQ?oc=5",
+   "publicado": "2026-12-28T11:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China freia gastos em infraestrutura em meio a temores de desaceleração econômica",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/china-freia-gastos-em-infraestrutura-em-meio-a-temores-de-desaceleracao-economica.shtml",
+   "publicado": "2026-12-28T11:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai aos 165 mil pontos na volta do feriado de Natal com ataque dos EUA a Cuba",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ockdpLWVLd2ItSjQ3TUt1NnJkVURGck5tMkN1QlZHSmpjU0RsX1VGX3dhQkFlakhabmRzOU9UN0g4OE9CQmR0UVhsU1huTlFKdHJfSFlFMFktYjNQeE1nVEE4eVprRnQwajZj?oc=5",
+   "publicado": "2026-12-28T11:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ibovespa cai com maior aversão a risco após ataques dos EUA a Cuba",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYWJOMVZXLWdwVGM2REI0ZFhPbXJjRmtoUGJJNm85N19ZZkl3eGY5V2dxSzhKUnhoSHYtMHYzenVCcHU2bHlmV0Z5NFpDRVR4WkhtQ3VRVG51Z2NXUk82VWU4ZGE1MGV5YXNrMGl4R3hVNm1nRnNrRFhSYnZvU2h5WGZNY3RWVkFtTllWQzZiREIzb1VtbGVpY2c1UmRZV01DTTZiYnFFdTh3eUk0VXQ0WmN6RzYycWN3QlBLbHBIbG9zZ9IB0AFBVV95cUxNQndjSGQtYTRkU2QzVnpXcG1GeTd5MlVIc091RDNSUzRtU3ZnUlJ4bkZCcTV1blFMeG96VTJzMzE4bWszTm92NDhlTmN5MkE4NzI2RDVndWV0WE1acDdmcHpFSHRCeHhrUFZpZFFnZE0tQjFrTnhOY0swcjNiSFBLUHVMcHpCaUp4OUpNd0NpaTZPNkdjaXVtbXRkdmI4Nmx5UzBma3JOeGE4d3NaUTB3QVRvMHNMVmpsV01IbjZ1Y3k3MDNhQU5qNmV0TXdjVGVO?oc=5",
+   "publicado": "2026-12-28T10:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje perde os 166 mil pontos com ataque dos EUA a Cuba e bancos sob pressão",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
    "publicado": "2026-12-28T10:48-03:00",
    "impacto": "medio",
    "ativos": [
@@ -914,18 +1032,6 @@
    "ativos": [
     "WIN",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "From AI bets to oil shocks: turbulent 2026 in six charts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "publicado": "2026-12-28T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
    ],
    "tickers": []
   },
@@ -1040,40 +1146,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro recua mais de 1% refletindo ataques dos EUA contra Cuba",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTTFVaEdqazhqMm1ycUV4X2s1RHM0OWZFMU9TdkVoc1U1UF9PZURGUzl6TUNUWjEwRzhzRW16QUdab3d1d01Cc1NNOWJ4VFhRa1JvRzdtUmR3VlBuNXRqS3Bsc1ZzTkN1VEFoMnZSQTJFZHFVMFpfTXNXYlQ0TThvYU9EemNURFhlYld1Slp5MnVxdENaLVB0b1Rwazg5UURGY0Y0ZlllWnZrMUljN0HSAbMBQVVfeXFMTTF3dlNJdm5VSmh6OFVMd0VPUVpqSlJIYWlhMWpWLXNmNzNQRXBlUXhPby1vMVFJZ2l0NlJDX29yZXE5Q3pQcVJMYzYySy1oclJ1LU80bUZuU0NqT1U0dHNCYVdPNzhpN1ZVYVpzTmthdGtoNmNyMVBBMzZXOGs0ZS1HMTRMazVjRktpMnFwcWpIVlpYMmNFMjBKTkhxNF9PcnFMaW5zdFoyREZXY1JEa0VjMU0?oc=5",
-   "publicado": "2026-12-28T09:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Boletim Focus: mercado encerra 2026 com projeção de inflação acima do teto da meta e juros elevados",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOV0lralZISGQ2MHNXNHJNcExDSDZpdTQ2NXZza295RURiX0YtRFlTdTkwNVhUTXJpa1AzVGpsbHFqUmtPbzVOUWpxOVlkVTlSOHdNR0JKc0kzYXdVT2FUT3R2REdkVG85OXRtRy1IUWR3emUwLUVsMXdjU1pTdFlTNTc4b2pCRUdwa1dYdEZsUFJSRkFSV1ZhN0V0RjdsSklGUkxxLXNjUVg0VTBZVDV2alpPaGJSSUtTZll1NlQ4WFdTQnU4LTF1WjRVZGR5S3VRNTJoX2tLVU4xTEs1RWRQMm85U2ZlY0hBNEtlbThR0gHzAUFVX3lxTE4wR0VYQXZmbFV1MmwzbjlIVzI5UWVZTXluUlJJWFNGSHZkaE1GelBkWG5TMTNsV0dNU05OeTZXeWFpc3IxcnQ5SWFfN2wyOXRqcTFnX2FtaHJWNTNBTnZUbDFkUXJodExWbGxLRDMtWTNuazQ3aW9tZkhhcS1Fa0M4ejhWdk1CZWtUM1VrTFh4eURheWhFOWwxQi1OTVc1Q2JxTU5wanUzZFZEa3B3OTRBMy1HYVF3SkJkQlNLZk9zZ1RrOGZwdlFDdDdEVklVeUhQZkYyYjRyZVJHcElQWWNCUzdGLW9CQU9NbEtxd19vT1k5cw?oc=5",
-   "publicado": "2026-12-28T09:27-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Focus: mercado eleva projeção de inflação para 2026 e mantém Selic em 12,75%",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVIybWRoWTQtejB4TW10bE52NjRJamY5ckd6LVRuTDdhOUh1LUh0RlJleFhnVDlWQkh3cUtsNzREODQ1aU5jWGs0R2hYNVpTTl9TcTVmVFNTYjhNWHF3NGI0SWlINVV3TU1pQm1GMFNjRGpza2tvQzI1QXAxeGlURnJoU2dxVFJ0eEZnQktwTVlwYVNkdHFKNWhFWkpQcUFmUGhtQ1JWMUd2UzlOTUotelhn0gG3AUFVX3lxTE50VVhyMkExTDZ5S1FlaF8zdm9UbDRZVWIxbG95Rl95NnlwcUZYOFFPM0xFbW1MQTlyX2xLNGdCcHYydGJKVjdicHJDYjRKOUprdjNXNHJPYlROTFd4S1hwajBlQXRFcXd4cHJUWG5tUDVxQW9NUkpta2R6eHEyYXowSE9vdWdwVjJVQm5OaTFjUDdZRmpFald4aDFWMkRmbVkyY1ptMzdDR1RNTjMtX3VmU2E4cmt3UQ?oc=5",
-   "publicado": "2026-12-28T09:25-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
