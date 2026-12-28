@@ -1163,12 +1163,12 @@
             const c = lc[k], d = LX.iso(c.lastTrade);
             if (d !== today && d !== nextB) return '';
             const when = d === today ? 'HOJE até 18h25' : `${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)} (próximo pregão)`;
-            return `<span class="inline-flex items-center gap-2"><i class="ph-fill ph-warning"></i><strong>Último pregão do ${c.code}: ${when}</strong><span class="opacity-90">→ a liquidez migra para o ${c.next ? c.next.code : 'próximo contrato'}</span></span>`;
+            return `<span class="inline-flex items-center gap-2"><i class="ph-fill ph-warning"></i><strong>Último pregão do ${c.code}: ${when}</strong><span>→ a liquidez migra para o ${c.next ? c.next.code : 'próximo contrato'}</span></span>`;
         }).filter(Boolean);
         if (!msgs.length) { if (el) el.remove(); return; }
         if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; head.insertAdjacentElement('afterend', el); }
         const hot = msgs.some(m => m.includes('HOJE'));
-        el.className = (hot ? 'bg-rose-600' : 'bg-lect-orange') + ' text-white font-mono text-[11px]';
+        el.className = (hot ? 'bg-rose-600 text-white' : 'bg-lect-orange text-lect-navy') + ' font-mono text-[11px]';   // laranja: branco no tema claro e azul-marinho no escuro (contraste)
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver o contrato vigente →</a></div>`;
     }
 
