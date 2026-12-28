@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2026-12-28T10:40-03:00",
+ "atualizado_em": "2026-12-28T11:10-03:00",
  "fonte": "Yahoo Finance e brapi.dev (atraso de ~15–30 min)",
  "itens": [
   {
    "ticker": "IBOV",
    "nome": "Ibovespa",
-   "preco": 165335.77,
-   "var_pct": -0.99,
-   "hora": "2026-12-28T13:25:31.000Z",
+   "preco": 165402.45,
+   "var_pct": -0.95,
+   "hora": "2026-12-28T13:55:31.000Z",
    "max52": 209714.0,
    "min52": 159702.0,
    "vol": null
@@ -17,467 +17,512 @@
    "nome": "Petrobras",
    "preco": 41.02,
    "var_pct": -0.05,
-   "hora": "2026-12-28T13:25:40.000Z",
+   "hora": "2026-12-28T13:55:40.000Z",
    "max52": 59.79,
    "min52": 29.53,
-   "vol": 1105200
+   "vol": 2561400
   },
   {
    "ticker": "VALE3",
    "nome": "Vale",
-   "preco": 54.66,
-   "var_pct": -0.8,
-   "hora": "2026-12-28T13:25:34.000Z",
+   "preco": 54.64,
+   "var_pct": -0.83,
+   "hora": "2026-12-28T13:55:30.000Z",
    "max52": 91.62,
    "min52": 54.19,
-   "vol": 570200
+   "vol": 1028800
   },
   {
    "ticker": "ITUB4",
    "nome": "Itaú",
-   "preco": 38.83,
-   "var_pct": -1.02,
-   "hora": "2026-12-28T13:25:33.000Z",
+   "preco": 38.92,
+   "var_pct": -0.79,
+   "hora": "2026-12-28T13:55:36.000Z",
    "max52": 50.85,
    "min52": 37.35,
-   "vol": 510000
+   "vol": 938300
   },
   {
    "ticker": "BBDC4",
    "nome": "Bradesco",
-   "preco": 14.12,
-   "var_pct": -0.7,
-   "hora": "2026-12-28T13:25:40.000Z",
+   "preco": 14.15,
+   "var_pct": -0.49,
+   "hora": "2026-12-28T13:55:33.000Z",
    "max52": 23.0,
    "min52": 13.44,
-   "vol": 1720300
+   "vol": 2787200
   },
   {
    "ticker": "BBAS3",
    "nome": "Banco do Brasil",
-   "preco": 14.37,
-   "var_pct": -0.48,
-   "hora": "2026-12-28T13:25:42.000Z",
+   "preco": 14.36,
+   "var_pct": -0.55,
+   "hora": "2026-12-28T13:55:39.000Z",
    "max52": 27.81,
    "min52": 14.02,
-   "vol": 1715900
+   "vol": 3504300
   },
   {
    "ticker": "B3SA3",
    "nome": "B3",
-   "preco": 14.95,
-   "var_pct": -2.61,
-   "hora": "2026-12-28T13:25:42.000Z",
+   "preco": 14.92,
+   "var_pct": -2.8,
+   "hora": "2026-12-28T13:55:33.000Z",
    "max52": 24.28,
    "min52": 11.83,
-   "vol": 1672900
+   "vol": 2975300
   },
   {
    "ticker": "AXIA3",
    "nome": "Axia (ex-Eletrobras)",
-   "preco": 49.18,
-   "var_pct": -1.34,
-   "hora": "2026-12-28T13:25:42.000Z",
+   "preco": 49.34,
+   "var_pct": -1.02,
+   "hora": "2026-12-28T13:55:39.000Z",
    "max52": 67.84,
    "min52": 45.22,
-   "vol": 441000
+   "vol": 925600
   },
   {
    "ticker": "WEGE3",
    "nome": "WEG",
-   "preco": 46.72,
-   "var_pct": -0.79,
-   "hora": "2026-12-28T13:25:29.000Z",
+   "preco": 46.79,
+   "var_pct": -0.64,
+   "hora": "2026-12-28T13:55:39.000Z",
    "max52": 54.53,
    "min52": 41.15,
-   "vol": 102200
+   "vol": 361400
   },
   {
    "ticker": "ABEV3",
    "nome": "Ambev",
-   "preco": 14.91,
-   "var_pct": -0.53,
-   "hora": "2026-12-28T13:25:38.000Z",
+   "preco": 14.96,
+   "var_pct": -0.2,
+   "hora": "2026-12-28T13:55:30.000Z",
    "max52": 17.04,
    "min52": 13.34,
-   "vol": 323300
+   "vol": 742200
   },
   {
    "ticker": "PRIO3",
    "nome": "PRIO",
-   "preco": 57.56,
-   "var_pct": 1.82,
-   "hora": "2026-12-28T13:25:41.000Z",
+   "preco": 57.95,
+   "var_pct": 2.51,
+   "hora": "2026-12-28T13:55:40.000Z",
    "max52": 74.6,
    "min52": 40.19,
-   "vol": 939700
+   "vol": 1436100
   }
  ],
- "mapa_em": "2026-12-28T10:11-03:00",
+ "mapa_em": "2026-12-28T11:10-03:00",
  "mapa": [
   {
    "ticker": "PETR4",
    "setor": "Petróleo e gás",
-   "preco": 41.04,
-   "var_pct": 0.0,
+   "preco": 41.02,
+   "var_pct": -0.05,
    "mcap": 568471841150.0,
    "max52": 59.79,
-   "min52": 29.53
+   "min52": 29.53,
+   "vol": 2561400
   },
   {
    "ticker": "PRIO3",
    "setor": "Petróleo e gás",
-   "preco": 56.53,
-   "var_pct": 0.0,
+   "preco": 57.95,
+   "var_pct": 2.51,
    "mcap": 44778046475.0,
    "max52": 74.6,
-   "min52": 40.19
+   "min52": 40.19,
+   "vol": 1436100
   },
   {
    "ticker": "VBBR3",
    "setor": "Petróleo e gás",
-   "preco": 32.1,
-   "var_pct": 0.0,
+   "preco": 31.68,
+   "var_pct": -1.31,
    "mcap": 38410025400.0,
-   "max52": 41.22
+   "max52": 41.22,
+   "min52": 24.94,
+   "vol": 181900
   },
   {
    "ticker": "UGPA3",
    "setor": "Petróleo e gás",
-   "preco": 31.72,
-   "var_pct": -1.73,
+   "preco": 31.35,
+   "var_pct": -1.17,
    "mcap": 34458848460.0,
-   "max52": 41.0
+   "max52": 41.0,
+   "min52": 20.52,
+   "vol": 204200
   },
   {
    "ticker": "CSAN3",
    "setor": "Petróleo e gás",
-   "preco": 3.11,
-   "var_pct": 0.0,
+   "preco": 3.01,
+   "var_pct": -3.22,
    "mcap": 12269033609.0,
    "max52": 6.9,
-   "min52": 2.16
+   "min52": 2.16,
+   "vol": 2532200
   },
   {
    "ticker": "VALE3",
    "setor": "Mineração e siderurgia",
-   "preco": 55.1,
-   "var_pct": 0.29,
+   "preco": 54.64,
+   "var_pct": -0.83,
    "mcap": 224387366600.0,
-   "max52": 91.62
+   "max52": 91.62,
+   "min52": 54.19,
+   "vol": 1028800
   },
   {
    "ticker": "GGBR4",
    "setor": "Mineração e siderurgia",
-   "preco": 24.74,
-   "var_pct": 0.0,
+   "preco": 24.54,
+   "var_pct": -0.81,
    "mcap": 45867055310.0,
    "max52": 28.72,
-   "min52": 16.79
+   "min52": 16.79,
+   "vol": 300000
   },
   {
    "ticker": "CMIN3",
    "setor": "Mineração e siderurgia",
-   "preco": 4.84,
-   "var_pct": 0.0,
+   "preco": 4.71,
+   "var_pct": -2.69,
    "mcap": 26144969477.0,
    "max52": 7.07,
-   "min52": 4.08
+   "min52": 4.08,
+   "vol": 583000
   },
   {
    "ticker": "ITUB4",
    "setor": "Bancos e financeiro",
-   "preco": 39.23,
-   "var_pct": 0.0,
+   "preco": 38.92,
+   "var_pct": -0.79,
    "mcap": 460258085260.0,
    "max52": 50.85,
-   "min52": 37.35
+   "min52": 37.35,
+   "vol": 938300
   },
   {
    "ticker": "BBDC4",
    "setor": "Bancos e financeiro",
-   "preco": 14.22,
-   "var_pct": 0.0,
+   "preco": 14.15,
+   "var_pct": -0.49,
    "mcap": 144228321140.0,
    "max52": 23.0,
-   "min52": 13.44
+   "min52": 13.44,
+   "vol": 2787200
   },
   {
    "ticker": "BBAS3",
    "setor": "Bancos e financeiro",
-   "preco": 14.44,
-   "var_pct": 0.0,
+   "preco": 14.36,
+   "var_pct": -0.55,
    "mcap": 82438260034.0,
    "max52": 27.81,
-   "min52": 14.02
+   "min52": 14.02,
+   "vol": 3504300
   },
   {
    "ticker": "ITSA4",
    "setor": "Bancos e financeiro",
-   "preco": 12.82,
-   "var_pct": 0.0,
+   "preco": 12.69,
+   "var_pct": -1.01,
    "mcap": 144949926220.0,
    "max52": 16.63,
-   "min52": 11.53
+   "min52": 11.53,
+   "vol": 1078700
   },
   {
    "ticker": "BPAC11",
    "setor": "Bancos e financeiro",
-   "preco": 54.89,
-   "var_pct": 0.0,
+   "preco": 54.04,
+   "var_pct": -1.55,
    "mcap": 213523261216.24667,
    "max52": 84.58,
-   "min52": 48.73
+   "min52": 48.73,
+   "vol": 700800
   },
   {
    "ticker": "B3SA3",
    "setor": "Bancos e financeiro",
-   "preco": 15.35,
-   "var_pct": 0.0,
+   "preco": 14.92,
+   "var_pct": -2.8,
    "mcap": 74577871922.0,
    "max52": 24.28,
-   "min52": 11.83
+   "min52": 11.83,
+   "vol": 2975300
   },
   {
    "ticker": "BBSE3",
    "setor": "Bancos e financeiro",
-   "preco": 36.26,
-   "var_pct": 0.0,
+   "preco": 36.36,
+   "var_pct": 0.28,
    "mcap": 70389672205.0,
    "max52": 44.34,
-   "min52": 33.02
+   "min52": 33.02,
+   "vol": 162000
   },
   {
    "ticker": "CXSE3",
    "setor": "Bancos e financeiro",
-   "preco": 18.82,
-   "var_pct": 0.0,
+   "preco": 18.74,
+   "var_pct": -0.43,
    "mcap": 56460000000.0,
    "max52": 22.54,
-   "min52": 15.86
+   "min52": 15.86,
+   "vol": 376400
   },
   {
    "ticker": "AXIA3",
    "setor": "Energia e saneamento",
-   "preco": 49.85,
-   "var_pct": 0.0,
+   "preco": 49.34,
+   "var_pct": -1.02,
    "mcap": 140675005100.0,
    "max52": 67.84,
-   "min52": 45.22
+   "min52": 45.22,
+   "vol": 925600
   },
   {
    "ticker": "SBSP3",
    "setor": "Energia e saneamento",
-   "preco": 27.57,
-   "var_pct": 0.0,
+   "preco": 27.09,
+   "var_pct": -1.74,
    "mcap": 96680214626.0,
    "max52": 35.32,
-   "min52": 23.17
+   "min52": 23.17,
+   "vol": 727100
   },
   {
    "ticker": "EQTL3",
    "setor": "Energia e saneamento",
-   "preco": 34.98,
-   "var_pct": 0.0,
+   "preco": 34.2,
+   "var_pct": -2.23,
    "mcap": 43840503995.0,
    "max52": 51.26,
-   "min52": 31.36
+   "min52": 31.36,
+   "vol": 538500
   },
   {
    "ticker": "CMIG4",
    "setor": "Energia e saneamento",
-   "preco": 10.87,
-   "var_pct": 0.0,
+   "preco": 10.8,
+   "var_pct": -0.64,
    "mcap": 37036111760.0,
    "max52": 13.87,
-   "min52": 9.86
+   "min52": 9.86,
+   "vol": 1037500
   },
   {
    "ticker": "ENEV3",
    "setor": "Energia e saneamento",
-   "preco": 27.06,
-   "var_pct": 0.0,
+   "preco": 26.62,
+   "var_pct": -1.63,
    "mcap": 51965103960.0,
    "max52": 32.4,
-   "min52": 17.7
+   "min52": 17.7,
+   "vol": 364500
   },
   {
    "ticker": "ABEV3",
    "setor": "Consumo e varejo",
-   "preco": 14.99,
-   "var_pct": 0.67,
+   "preco": 14.96,
+   "var_pct": -0.2,
    "mcap": 231093140130.0,
-   "max52": 17.04
+   "max52": 17.04,
+   "min52": 13.34,
+   "vol": 742200
   },
   {
    "ticker": "LREN3",
    "setor": "Consumo e varejo",
-   "preco": 8.62,
-   "var_pct": 0.0,
+   "preco": 8.42,
+   "var_pct": -2.32,
    "mcap": 8149796240.0,
    "max52": 16.25,
-   "min52": 8.52
+   "min52": 8.4,
+   "vol": 2830900
   },
   {
    "ticker": "MGLU3",
    "setor": "Consumo e varejo",
-   "preco": 8.96,
-   "var_pct": 0.0,
+   "preco": 8.31,
+   "var_pct": -7.25,
    "mcap": 6950155323.0,
    "max52": 13.93,
-   "min52": 3.76
+   "min52": 3.76,
+   "vol": 9984100
   },
   {
    "ticker": "ASAI3",
    "setor": "Consumo e varejo",
-   "preco": 9.86,
-   "var_pct": 0.0,
+   "preco": 9.69,
+   "var_pct": -1.72,
    "mcap": 13135965280.0,
    "max52": 14.23,
-   "min52": 6.91
+   "min52": 6.91,
+   "vol": 965000
   },
   {
    "ticker": "RADL3",
    "setor": "Consumo e varejo",
-   "preco": 16.03,
-   "var_pct": 0.0,
+   "preco": 15.83,
+   "var_pct": -1.25,
    "mcap": 28029035879.0,
    "max52": 27.42,
-   "min52": 13.45
+   "min52": 13.45,
+   "vol": 267000
   },
   {
    "ticker": "WEGE3",
    "setor": "Indústria e serviços",
-   "preco": 47.09,
-   "var_pct": 0.34,
+   "preco": 46.79,
+   "var_pct": -0.64,
    "mcap": 197581620149.0,
-   "max52": 54.53
+   "max52": 54.53,
+   "min52": 41.15,
+   "vol": 361400
   },
   {
    "ticker": "RENT3",
    "setor": "Indústria e serviços",
-   "preco": 29.27,
-   "var_pct": 0.0,
+   "preco": 28.38,
+   "var_pct": -3.04,
    "mcap": 32308506265.0,
    "max52": 54.87,
-   "min52": 26.21
+   "min52": 26.21,
+   "vol": 957500
   },
   {
    "ticker": "TOTS3",
    "setor": "Indústria e serviços",
-   "preco": 31.09,
-   "var_pct": 0.0,
+   "preco": 30.55,
+   "var_pct": -1.74,
    "mcap": 17499125637.0,
    "max52": 48.0,
-   "min52": 26.5
+   "min52": 26.5,
+   "vol": 216000
   },
   {
    "ticker": "RDOR3",
    "setor": "Saúde",
-   "preco": 36.64,
-   "var_pct": 0.0,
+   "preco": 36.16,
+   "var_pct": -1.31,
    "mcap": 79605117363.0,
    "max52": 46.59,
-   "min52": 30.61
+   "min52": 30.61,
+   "vol": 204400
   },
   {
    "ticker": "HAPV3",
    "setor": "Saúde",
-   "preco": 5.16,
-   "var_pct": 0.0,
+   "preco": 5.01,
+   "var_pct": -2.91,
    "mcap": 2451537569.0,
    "max52": 16.68,
-   "min52": 3.95
+   "min52": 3.95,
+   "vol": 1297400
   },
   {
    "ticker": "SUZB3",
    "setor": "Papel e celulose",
-   "preco": 48.37,
-   "var_pct": 0.0,
+   "preco": 48.12,
+   "var_pct": -0.52,
    "mcap": 59570592123.0,
    "max52": 59.65,
-   "min52": 39.17
+   "min52": 39.17,
+   "vol": 191000
   },
   {
    "ticker": "KLBN11",
    "setor": "Papel e celulose",
-   "preco": 14.06,
-   "var_pct": 0.0,
+   "preco": 13.94,
+   "var_pct": -0.85,
    "mcap": 86000476272.0,
    "max52": 21.25,
-   "min52": 13.48
+   "min52": 13.48,
+   "vol": 480600
   },
   {
    "ticker": "VIVT3",
    "setor": "Telecom",
-   "preco": 36.1,
-   "var_pct": 0.59,
+   "preco": 36.0,
+   "var_pct": -0.28,
    "mcap": 115361389307.0,
-   "max52": 43.47
+   "max52": 43.47,
+   "min52": 28.99,
+   "vol": 210500
   },
   {
    "ticker": "TIMS3",
    "setor": "Telecom",
-   "preco": 21.83,
-   "var_pct": 0.0,
+   "preco": 21.67,
+   "var_pct": -0.73,
    "mcap": 51884991243.0,
    "max52": 28.74,
-   "min52": 16.7
+   "min52": 16.7,
+   "vol": 118300
   }
  ],
- "outras_em": "2026-12-28T10:11-03:00",
+ "outras_em": "2026-12-28T11:10-03:00",
  "outras": [
   {
    "ticker": "PETR3",
-   "preco": 46.28,
-   "var_pct": -0.15,
-   "hora": "2026-12-28T13:25:29.000Z",
+   "preco": 46.33,
+   "var_pct": -0.04,
+   "hora": "2026-12-28T13:55:30.000Z",
    "max52": 66.49,
    "min52": 30.99,
-   "vol": 340700
+   "vol": 509500
   },
   {
    "ticker": "CSNA3",
-   "preco": 2.97,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:39.000Z",
+   "preco": 2.93,
+   "var_pct": -1.35,
+   "hora": "2026-12-28T13:55:41.000Z",
    "max52": 11.32,
    "min52": 2.46,
-   "pl": null,
+   "vol": 3990800,
    "mcap": 3916492849.0,
    "fund_em": "2026-12-28"
   },
   {
    "ticker": "TAEE11",
-   "preco": 38.96,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:00.000Z",
+   "preco": 38.67,
+   "var_pct": -0.74,
+   "hora": "2026-12-28T13:55:53.000Z",
    "max52": 46.91,
-   "min52": 36.8
+   "min52": 36.8,
+   "vol": 58400
   },
   {
    "ticker": "CPLE3",
-   "preco": 15.2,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:52.000Z",
+   "preco": 14.95,
+   "var_pct": -1.64,
+   "hora": "2026-12-28T13:55:47.000Z",
    "max52": 18.0,
-   "min52": 12.02
+   "min52": 12.02,
+   "vol": 508400
   },
   {
    "ticker": "EMBJ3",
-   "preco": 115.47,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:55.000Z",
+   "preco": 114.38,
+   "var_pct": -0.94,
+   "hora": "2026-12-28T13:55:53.000Z",
    "max52": 116.78,
-   "min52": 68.08
+   "min52": 68.08,
+   "vol": 340500
   },
   {
    "ticker": "RAIL3",
-   "preco": 15.83,
-   "var_pct": 0.0,
-   "hora": "2026-12-23T21:05:56.000Z",
+   "preco": 15.61,
+   "var_pct": -1.39,
+   "hora": "2026-12-28T13:55:54.000Z",
    "max52": 19.54,
-   "min52": 12.16
+   "min52": 12.16,
+   "vol": 315200
   }
  ],
  "mcap_em": "2026-12-28",
