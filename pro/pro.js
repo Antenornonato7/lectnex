@@ -62,7 +62,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
             ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
-            ['market', 'Visão do mercado', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
+            ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
             ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['indicadores', 'Meus Indicadores', 5, true], ['montecarlo', 'Monte Carlo', 5]] },
@@ -82,6 +82,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         lectnex: ['Painel LECTNEX 3.6 ao vivo, níveis da Âncora, 4H, viés, saúde do setup, entradas para confirmar, diário automático'],
         sinais: ['LECTNEX PRO 3.6, webhook do TradingView, alertas SMC A+ A++, Âncora 4H, Barra Elefante, dia encerrado, histórico de sinais, recusas, aviso no celular'],
         market: ['Cards com sparklines, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Heatmap Brasil, Matriz de correlação, Agenda Macro e leitura de mercado'],
+        'painel-br': ['Bolsa, juros, inflação, dólar e Focus numa tela só: lista de ações com gráfico em cada linha e gráfico grande da ação escolhida, com fonte e data em cada número'],
         desk: ['Resultado do dia e do mês, taxa de acerto, profit factor, drawdown, curva de capital, status operacional, Trading Score, calendário de resultados, performance por estratégia e por horário, trades recentes'],
         alertas: ['Preço, dividend yield, balanços, proventos, vencimentos de renda fixa', 'Mudanças de volatilidade e de correlação, concentração e limites de risco', 'Histórico com horário e condição de cada disparo, sem duplicados'],
         favoritos: ['Listas de ativos acompanhados, com cotação e variação'],
@@ -1855,7 +1856,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 return { x, pr, moeda: c.moeda || (s.endsWith('.SA') ? 'BRL' : 'USD'), dia: c.var, varMes, mx, mn, dist: pr && mx ? (pr / mx - 1) * 100 : null, naCart };
             });
             const faixa = l => l.pr && l.mx && l.mn && l.mx > l.mn ? `<div style="display:flex;align-items:center;gap:6px;min-width:150px"><span class="num small muted">${num(l.mn, 2)}</span><span style="position:relative;flex:1;height:4px;background:var(--line2);border-radius:2px"><span style="position:absolute;top:-3px;left:calc(${Math.max(0, Math.min(100, (l.pr - l.mn) / (l.mx - l.mn) * 100)).toFixed(1)}% - 5px);width:10px;height:10px;border-radius:50%;background:var(--gold)"></span></span><span class="num small muted">${num(l.mx, 2)}</span></div>` : '—';
-            box.innerHTML = `<h2>Acompanhando <span class="src">${L.length} ATIVO(S) · COTAÇÃO COM ATRASO</span></h2>
+            box.innerHTML = `<h2>Acompanhando <span class="src">${L.length} ATIVO(S) · COTAÇÃO COM ATRASO</span></h2><p class="small" style="margin:-4px 0 10px"><a href="#/painel-br?lista=minha">Ver esta lista com gráficos →</a></p>
             <table><thead><tr><th>Ativo</th><th class="r">Cotação</th><th class="r">Dia</th><th class="r">Mês</th><th>Faixa de 12 meses</th><th class="r">Da máxima</th><th>Anotação</th><th></th></tr></thead><tbody>
             ${linhas.map(l => `<tr><td><span class="mono" style="font-weight:700">${esc(l.x.cod)}</span>${l.naCart ? ' <span class="small gold">· na carteira</span>' : ''}<div class="muted small">desde ${esc(l.x.desde.split('-').reverse().join('/'))}</div></td>
                 <td class="r num">${l.pr != null ? (l.moeda === 'USD' ? 'US$ ' : 'R$ ') + num(l.pr, 2) : '<span class="muted small">sem cotação</span>'}</td>
@@ -2416,6 +2417,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
+        favoritos: { lista: () => favLista(), add: (cod, nota) => favAdd(cod, nota) }, dolarProv: d => dolarProv(d),
         recarregarPatrimonio: () => carregarPatrimonio(), lerTudo, varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
         sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };

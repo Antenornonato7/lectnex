@@ -23,7 +23,7 @@
         return out;
     }
     const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
-        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], VSVNX: [35.25, .4], 'BRK-B': [478.1, .3], MSFT: [431.2, .9], VOO: [552.4, .6] };
+        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], 'VALE3.SA': [61.4, -.7], 'ABEV3.SA': [14.6, .3], 'BPAC11.SA': [48.9, 1.4], 'WEGE3.SA': [44.2, -.2], 'ITSA4.SA': [11.8, .6], 'BBDC4.SA': [15.3, -1.1], 'AXIA3.SA': [46.7, 0], 'VIVT3.SA': [33.4, .5], 'BBAS3.SA': [22.8, 2.1], 'SBSP3.SA': [96.5, -.4], 'B3SA3.SA': [12.7, .9], 'AAPL': [228.4, .7], VSVNX: [35.25, .4], 'BRK-B': [478.1, .3], MSFT: [431.2, .9], VOO: [552.4, .6] };
     const ultFech = (() => { const d = new Date(ULT + 'T20:00:00Z'); return Math.min(Date.now() - 15 * 6e4, d.getTime()); })();
     function intraday() {
         const out = {}, ini = Date.parse(ULT + 'T13:00:00Z'), fim = Math.min(Date.now() - 15 * 6e4, Date.parse(ULT + 'T20:00:00Z'));

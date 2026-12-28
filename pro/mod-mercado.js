@@ -179,12 +179,16 @@
         const L = await Promise.all(inds.flatMap(i => [q(i, ano), q(i, ano + 1)]));
         return { ano, linhas: inds.map((i, k) => ({ i, a: L[k * 2], b: L[k * 2 + 1] })) };
     }
-    const COPOM = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-08-05', '2026-09-16', '2026-11-04', '2026-12-09'];
+    // dias de decisão do Copom: 2026 (Comunicado 43.383) e 2027 (Comunicado 45.452, de 23/06/2026), mais o que data/copom-calendario.json trouxer.
+    // Quando o Banco Central divulgar o ano seguinte, basta atualizar o arquivo: a tela não fica mais sem a próxima reunião.
+    const COPOM = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-08-05', '2026-09-16', '2026-11-04', '2026-12-09',
+        '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-16', '2027-08-04', '2027-09-22', '2027-10-27', '2027-12-08'];
+    const copomDatas = cal => [...new Set(COPOM.concat(((cal && cal.reunioes) || []).map(r => r && r.decisao).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d)))))].sort();
     MODS.push({
         id: 'macro',
         async html(ctx) {
-            const [selic, ipca, cdi, ptax, F, cop, cur] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva')]);
-            const hoje = ctx.hoje(), prox = COPOM.find(d => d >= hoje), ipcaF = F.linhas[0].b || F.linhas[0].a;
+            const [selic, ipca, cdi, ptax, F, cop, cur, cal] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario')]);
+            const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), ipcaF = F.linhas[0].b || F.linhas[0].a;
             const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
             const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
             const pre = k => (H[k] && H[k].pre || []).filter(x => x.anos > 0.3);
@@ -196,7 +200,7 @@
             const v = x => x ? Number(x.valor) : null;
             return `${cab('Market Intelligence', 'Análise macro')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? 'definida pelo Copom' : 'BCB indisponível')}
+                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data)}` : 'BCB indisponível')}
                 ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
                 ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
                 ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}
@@ -208,7 +212,7 @@
                 ${F.linhas.map(l => `<tr><td>${l.i === 'PIB Total' ? 'PIB' : l.i === 'Câmbio' ? 'Câmbio (R$/US$)' : l.i + (l.i === 'Selic' ? ' (fim do ano)' : '')}</td><td class="r num">${l.a ? ctx.num(l.a.Mediana, 2) : '—'}</td><td class="r num">${l.b ? ctx.num(l.b.Mediana, 2) : '—'}</td></tr>`).join('')}</tbody></table>
                 <p class="small muted" style="margin:8px 0 0">Banco Central, Expectativas de Mercado${F.linhas[0].a ? ' · pesquisa de ' + ctx.dBR(F.linhas[0].a.Data) : ''}.</p></div>
             <div class="panel"><h2>Copom</h2>${cop ? `<p><b>${ctx.esc(cop.reuniao)} reunião (${ctx.dBR(cop.data)}):</b> Selic em ${ctx.num(cop.selic_atual, 2)}%.</p><p class="small">${ctx.esc(cop.expectativa && cop.expectativa.resumo || '')}</p>${cop.expectativa && cop.expectativa.probabilidade_manutencao != null ? `<p class="small muted">Probabilidade de manutenção: ${ctx.num(cop.expectativa.probabilidade_manutencao, 1)}% (${ctx.esc(cop.expectativa.probabilidade_fonte || '')}).</p>` : ''}` : '<p class="muted">Sem dados.</p>'}
-                <p class="small muted">Reuniões de 2026: ${COPOM.map(d => d < hoje ? `<s>${dBRc(d)}</s>` : `<b>${dBRc(d)}</b>`).join(' · ')}.</p></div>
+                <p class="small muted">Reuniões de ${anoC}: ${reunioes.filter(d => d.startsWith(anoC)).map(d => d < hoje ? `<s>${dBRc(d)}</s>` : `<b>${dBRc(d)}</b>`).join(' · ')}.</p></div>
             </div>
             <div class="panel" style="margin-top:14px"><h2>Curva de juros prefixada <span class="src">TESOURO DIRETO</span></h2>${curva || '<p class="muted small">Sem dados da curva.</p>'}<p class="small muted" style="margin:8px 0 0">Taxas dos títulos prefixados do Tesouro por prazo, como aproximação da curva DI (as taxas DI em tempo real da B3 são dados licenciados).</p></div>`;
         }
@@ -268,5 +272,5 @@
             </div>`;
         }
     });
-    window.LXPRO_MERCADO = { diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
+    window.LXPRO_MERCADO = { copomDatas, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
 })();

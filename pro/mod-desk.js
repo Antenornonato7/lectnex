@@ -83,6 +83,7 @@
         svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover); svg.addEventListener('pointerleave', sair);
         svg.addEventListener('touchmove', mover, { passive: true }); svg.addEventListener('touchend', () => setTimeout(sair, 1600));
     }
+    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js)
     // arco do score (0–100), como no velocímetro das telas aprovadas
     function gauge(v, rot) {
         const R = 70, cx = 90, cy = 88, ang = a => [cx + R * Math.cos(Math.PI * (1 - a)), cy - R * Math.sin(Math.PI * (1 - a))], arco = (a0, a1) => { const p0 = ang(a0), p1 = ang(a1); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
