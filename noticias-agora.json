@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T14:00-03:00",
+  "atualizado_em": "2026-12-28T14:03-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -187,11 +187,11 @@
     ],
     [
      "13:45",
-     166155.0
+     166215.0
     ],
     [
-     "13:46",
-     166144.0
+     "13:48",
+     166257.0
     ]
    ]
   },
@@ -440,11 +440,11 @@
     ],
     [
      "14:00",
-     5.6672
+     5.6702
     ],
     [
-     "14:01",
-     5.6677
+     "14:03",
+     5.6712
     ]
    ]
   },
@@ -809,7 +809,7 @@
     "tickers": [
      "VALE3"
     ],
-    "ibov30": -0.08,
+    "ibov30": -0.04,
     "dolar30": 0.12
    },
    {
@@ -824,7 +824,7 @@
     "tickers": [
      "B3SA3"
     ],
-    "ibov30": 0.0,
+    "ibov30": 0.07,
     "dolar30": 0.05
    },
    {
@@ -853,7 +853,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.13
+    "dolar30": -0.08
    },
    {
     "hora": "13:35",
@@ -866,7 +866,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.13
+    "dolar30": -0.08
    }
   ]
  },
@@ -1481,7 +1481,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T14:00-03:00",
+ "atualizado_em": "2026-12-28T14:03-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1591,6 +1591,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1E?oc=5",
+   "publicado": "2026-12-28T12:40-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Ataque a Cuba pode criar mais um entrave para queda da Selic em 2027; entenda",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kdTV4ejdidWRTMkFHV1dnMnkteTdabXpPbzI1VHczdy0yZkNMVHF2MnZLRDlqNEVKZ3RHNXltaDhqVFMyZTN1ZVRmNEdIT25rRjBTOEV4VjNWZFhVRUpRSkNnT1E4dXVGc1U2UWZsTDdQWGF6c1UwUU5INnBDZ9IBgwFBVV95cUxOWlVaM1hRcXlYaVFMdFdhUldldTZTSV9VMi0wR0tQR0YyeWxENzdpcEhfcXNaTmozWERzNnJSZWZ4OERHWi1JRHY4S2dkTm11bThFTmxaNi1ZZmxQWEZYY1lna0UzZmNsQm91RzlSWkZlREVXdm5FZjFDYkM0QnRBWmxpQQ?oc=5",
@@ -1599,17 +1610,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
-   "publicado": "2026-12-28T12:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
