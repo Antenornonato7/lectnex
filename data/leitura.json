@@ -1,130 +1,109 @@
 {
-  "tipo": "sem-pregao",
-  "data": "2026-12-27",
-  "gerado_em": "2026-12-27T07:55:00-03:00",
-  "titulo": "Domingo sem pregão: Irã alega minas em Ormuz; chips seguem no radar",
+  "tipo": "pregao",
+  "data": "2026-12-28",
+  "gerado_em": "2026-12-28T07:50:00-03:00",
+  "titulo": "Ataque dos EUA a Cuba derruba futuros e fortalece o dólar global",
   "resumo": [
-    "A B3 não abre hoje, domingo. O próximo pregão é na segunda, 28/12, numa semana de só três sessões (31/12 e 1/1 sem pregão). No último pregão (quarta, 23), o Ibovespa subiu 0,63%, a 166.987 pontos, e o dólar à vista caiu 0,10%, a R$ 5,6492 (InfoMoney).",
-    "O risco do petróleo voltou no sábado: as Forças Armadas do Irã disseram à TV estatal que petroleiros pegaram fogo após bater em minas perto do Estreito de Ormuz, segundo a Reuters, que não conseguiu confirmar a informação. Petróleo mais caro mexe em Petrobras, na inflação e nos DIs.",
-    "O Brent fechou a quinta (24) a US$ 90,80 e caminha para alta de 48% no ano, segundo a Reuters; houthis também relataram novos ataques a instalações de energia sauditas. A segunda abre sem Wall Street e Brent desde o Natal, então a reação a esse noticiário fica concentrada na abertura.",
-    "Na frente dos chips, Trump disse à NBC que vai sancionar a lei que restringe chips de IA para a China, e Pequim promete \"contramedidas resolutas\" (Reuters). A Reuters informou antes que a China avalia restringir terras raras; a suspensão das restrições atuais vence em 10 de janeiro. Escalada pesa em minério, Vale e no real.",
-    "Em Brasília, Lula anunciou Fátima Bezerra para as Mulheres e deixou o restante da equipe para a virada do ano, com posse em 5 de janeiro (CNN Brasil). O Planejamento segue sem nome oficial, detalhe que o mercado acompanha pelo lado fiscal."
+    "Trump anunciou na madrugada um ataque a instalações militares em Cuba, entre elas um estaleiro no porto de Havana, e disse que pode haver novos ataques se Cuba retaliar (Bloomberg). Às 7h20, os futuros do S&P 500 caíam 0,5% e os do Nasdaq 100, 1,1%; o índice de ações emergentes recuava 1%.",
+    "O dólar ganha força como refúgio: o índice Bloomberg do dólar sobe 0,3%, o iene se aproxima de 163 por dólar e o peso mexicano cai 0,3% (InfoMoney). Moedas emergentes mais fracas costumam pressionar o real e o WDO na abertura.",
+    "No domingo, Trump disse que não vai assinar a lei que restringe chips de IA para a China, mas vai deixá-la virar lei sem a sua assinatura, e afirmou que as negociações comerciais estão \"mortas\" (ABC News, Yahoo Finance). Pequim promete contramedidas; o Kospi caiu 2,1%.",
+    "O último pregão foi na quarta (23): o Ibovespa subiu 0,63%, a 166.987 pontos, e o dólar à vista caiu 0,10%, a R$ 5,6492 (InfoMoney). A semana tem só três pregões, com a B3 fechada em 31/12 e 1/1.",
+    "Na agenda local, o último Focus do ano sai às 8h25 e o Tesouro divulga o Relatório Mensal da Dívida às 14h30. PNAD e resultado do Governo Central (terça) e Caged e ata do Fed (quarta) concentram o risco para os DIs."
   ],
   "pontos": [
     {
-      "titulo": "Irã alega minas em petroleiros em Ormuz",
-      "texto": "Sem confirmação independente; risco no petróleo pode mexer em Petrobras, DI e WDO na abertura de segunda."
+      "titulo": "EUA atacam alvos militares em Cuba",
+      "texto": "Futuros de NY caem e o dólar global sobe; a aversão a risco tende a pesar no WIN e pressionar o WDO."
     },
     {
-      "titulo": "Trump diz que vai sancionar lei dos chips",
-      "texto": "China promete retaliar e avalia terras raras; escalada pesa em minério, Vale e moedas emergentes."
+      "titulo": "Lei dos chips vai valer sem assinatura",
+      "texto": "Trump fala em negociação \"morta\" e China promete retaliar; tensão pesa em emergentes, minério e no real."
     },
     {
-      "titulo": "Semana curta: Focus, PNAD e ata do Fed",
-      "texto": "Três pregões até 30/12; emprego no Brasil e a ata do FOMC na quarta mexem em DI e WDO."
+      "titulo": "Focus e dívida abrem semana de 3 pregões",
+      "texto": "Liquidez baixa de fim de ano; PNAD, Caged e ata do Fed até quarta mexem em DI e WDO."
     }
   ],
+  "termometro": {
+    "win": {
+      "leitura": "bearish",
+      "motivo": "S&P futuro −0,5%, Nasdaq futuro −1,1% e EWZ −0,7% após o ataque dos EUA a Cuba; emergentes caem 1% e a lei dos chips reacende a tensão com a China."
+    },
+    "wdo": {
+      "leitura": "bullish",
+      "motivo": "Busca por refúgio: DXY +0,3%, VIX +15% e peso mexicano −0,3% antes da abertura, em liquidez baixa de fim de ano."
+    }
+  },
   "destaques": [
     {
-      "hora": "seg 8h25",
+      "hora": "8h25",
       "evento": "Boletim Focus (BCB)",
-      "por_que": "Última edição do ano; projeções de IPCA e Selic já com o IPCA-15 de dezembro."
+      "por_que": "Última edição do ano; projeções de IPCA e Selic para 2027 mexem nos vértices curtos do DI."
     },
     {
-      "hora": "ter 8h",
-      "evento": "IGP-M de dezembro (FGV)",
-      "por_que": "Inflação no atacado; peso menor que o IPCA, mas mexe na ponta curta do DI."
+      "hora": "10h30",
+      "evento": "EUA: balança comercial de bens (nov)",
+      "por_que": "Dado de peso menor, mas com mercado sensível pode mexer nos Treasuries e no DXY."
     },
     {
-      "hora": "ter 9h",
-      "evento": "PNAD Contínua — desemprego (IBGE)",
-      "por_que": "O trimestre até outubro ficou em 5,1%; mercado de trabalho apertado sustenta juros altos."
+      "hora": "14h30",
+      "evento": "Relatório Mensal da Dívida Pública (Tesouro)",
+      "por_que": "Custo e prazo da dívida pesam no prêmio fiscal dos DIs longos."
     },
     {
-      "hora": "qua 16h",
-      "evento": "EUA: ata do FOMC (reunião de 8 e 9/12)",
-      "por_que": "Sinais sobre os juros americanos mexem no DXY, nos Treasuries e no WDO."
+      "hora": "15h",
+      "evento": "EUA: leilões de Treasuries de 2 e 5 anos",
+      "por_que": "Demanda fraca tende a elevar os juros americanos e fortalecer o dólar."
     }
   ],
   "exterior": [
-    {
-      "ativo": "Brent (qui)",
-      "variacao": "+0,2% (US$ 90,80)"
-    },
-    {
-      "ativo": "WTI (qui)",
-      "variacao": "−0,4% (US$ 80,93)"
-    },
-    {
-      "ativo": "Nikkei (sex)",
-      "variacao": "−0,6%"
-    },
-    {
-      "ativo": "Xangai (sex)",
-      "variacao": "−0,8%"
-    },
-    {
-      "ativo": "S&P 500 (qui)",
-      "variacao": "+0,7%"
-    },
-    {
-      "ativo": "Nasdaq (qui)",
-      "variacao": "+0,6%"
-    }
+    { "ativo": "S&P 500 fut.", "variacao": "−0,5%" },
+    { "ativo": "Nasdaq 100 fut.", "variacao": "−1,1%" },
+    { "ativo": "Dólar global (Bloomberg)", "variacao": "+0,3%" },
+    { "ativo": "Treasury 10 anos", "variacao": "−1 pb (5,02%)" },
+    { "ativo": "Kospi", "variacao": "−2,1%" },
+    { "ativo": "Nikkei", "variacao": "−0,5%" }
   ],
   "noticias": [
     {
-      "titulo": "Irã diz que petroleiros pegaram fogo após bater em minas perto de Ormuz",
-      "fonte": "Reuters (via Deccan Herald)",
-      "hora": "08h37 (sáb)",
-      "url": "https://www.deccanherald.com/world/asia/four-tankers-hit-mines-near-strait-of-hormuz-reports-4268321",
-      "por_que": "Segundo a TV estatal iraniana, quatro navios foram atingidos ao usar canais não autorizados por Teerã; a Reuters não conseguiu verificar. Risco de oferta no petróleo pode pressionar inflação, DIs e o dólar na abertura.",
-      "impacto": {
-        "wdo": "alta",
-        "di": "alta"
-      }
+      "titulo": "Dólar se valoriza e futuros de ações caem após ataques dos EUA contra Cuba",
+      "fonte": "Bloomberg Línea",
+      "hora": "07h22",
+      "url": "https://www.bloomberglinea.com.br/mercados/dolar-se-valoriza-e-futuros-de-acoes-caem-apos-ataques-dos-eua-contra-cuba/",
+      "por_que": "Trump disse que atacou instalações militares em Cuba e ameaçou novas ações se houver retaliação; emergentes caem 1% e o ouro recua. Aversão a risco na abertura tende a pesar no índice e no real.",
+      "impacto": { "win": "baixa", "wdo": "alta" }
     },
     {
-      "titulo": "Petróleo fecha semana estável, com Brent a caminho de alta de 48% no ano",
-      "fonte": "Reuters (via Business Recorder)",
-      "hora": "18h08 (sáb)",
-      "url": "https://www.brecorder.com/news/40455439/oil-prices-steady-as-iran-fears-ease",
-      "por_que": "Brent a US$ 90,80 e WTI a US$ 80,93 na quinta; ataques a navios perto de Ormuz e dos houthis à Arábia Saudita mantêm prêmio de risco. Petróleo caro favorece Petrobras, mas pesa na inflação.",
-      "impacto": {
-        "di": "alta"
-      }
+      "titulo": "Dólar sobe globalmente com busca por refúgio; peso mexicano cai 0,3%",
+      "fonte": "InfoMoney",
+      "hora": "06h42",
+      "url": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/",
+      "por_que": "Índice do dólar +0,3% e iene perto de 163. O peso mexicano costuma andar junto com o real em choques de risco na América Latina.",
+      "impacto": { "wdo": "alta" }
     },
     {
-      "titulo": "Trump diz que vai sancionar lei de chips; China promete \"contramedidas resolutas\"",
-      "fonte": "Forbes Brasil (Reuters)",
-      "hora": "10h57 (sex)",
-      "url": "https://forbes.com.br/forbes-money/2026/12/trump-vai-sancionar-lei-que-restringe-acesso-da-china-a-chips-de-ia/",
-      "por_que": "A lei foi aprovada por unanimidade e a Casa Branca não disse quando sanciona. A assinatura pode vir a qualquer momento e reacender a tensão com Pequim, ruim para minério e emergentes.",
-      "impacto": {
-        "win": "baixa",
-        "wdo": "alta"
-      }
+      "titulo": "Bolsas da Ásia caem e Kospi recua 2,1% após ataque a Cuba e lei dos chips",
+      "fonte": "AP (via KSAT)",
+      "hora": "02h13",
+      "url": "https://www.ksat.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/",
+      "por_que": "Hang Seng −1,4% e Nikkei −0,5%; ações de IA sofrem com as restrições a chips. Cuba não confirmou oficialmente o ataque. Ásia fraca reforça o tom negativo para emergentes.",
+      "impacto": { "win": "baixa", "wdo": "alta" }
     },
     {
-      "titulo": "China avalia ampliar restrições a terras raras em resposta à lei de chips, segundo a Reuters",
-      "fonte": "Reuters (via Investing.com)",
-      "hora": "qua (23)",
-      "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036",
-      "por_que": "Segundo fontes ouvidas pela Reuters, Pequim estuda até proibição total; a suspensão das restrições de 2025 vence em 10/1. Retaliação ampla elevaria a aversão a risco global.",
-      "impacto": {
-        "win": "baixa",
-        "wdo": "alta"
-      }
+      "titulo": "Trump não vai assinar lei de chips, mas deixará que entre em vigor",
+      "fonte": "ABC News",
+      "hora": "dom (27)",
+      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+      "por_que": "A lei, aprovada por unanimidade, veta licenças de chips avançados para a China; Trump chamou a medida de equivocada e Pequim promete contramedidas. Risco de retaliação, inclusive em terras raras, pesa em minério e Vale.",
+      "impacto": { "win": "baixa", "wdo": "alta" }
     },
     {
-      "titulo": "Lula anuncia Fátima Bezerra para as Mulheres e adia lista final de ministros",
-      "fonte": "Times Brasil (Agência Estado)",
-      "hora": "20h26 (sáb)",
-      "url": "https://timesbrasil.com.br/brasil/lula-anuncia-kassab-para-cidades-fatima-bezerra-no-ministerio-das-mulheres-e-adia-lista-final/",
-      "por_que": "Novos nomes devem sair em 31/12 ou 1/1; Bruno Moretti é dado como praticamente certo no Planejamento, mas não foi oficializado. A equipe econômica completa ajuda a calibrar o prêmio fiscal nos DIs longos.",
-      "impacto": {
-        "di": "neutro"
-      }
+      "titulo": "Última semana de 2026 tem PNAD, Caged, contas públicas e ata do Fomc",
+      "fonte": "InfoMoney",
+      "hora": "17h00 (dom)",
+      "url": "https://www.infomoney.com.br/mercados/calendario-economico-ata-do-fomc-emprego-e-mais-destaques-da-ultima-semana-de-2026/",
+      "por_que": "Emprego e fiscal no Brasil e a ata do Fed se concentram em três pregões, com liquidez baixa: dados fora do esperado podem provocar movimentos exagerados nos DIs e no WDO.",
+      "impacto": { "di": "neutro" }
     }
   ],
   "fechamento": {
@@ -135,34 +114,30 @@
       "fonte": "InfoMoney"
     }
   },
-  "proximo_pregao": {
-    "data": "2026-12-28",
-    "o_que_esperar": "Segunda, 28/12: a abertura reage ao noticiário de Ormuz e à possível sanção da lei dos chips, em liquidez baixa de fim de ano. A semana curta tem PNAD na terça e Caged e ata do Fed na quarta."
-  },
   "fontes": [
     {
-      "titulo": "Deccan Herald (Reuters) — Four tankers hit mines near Strait of Hormuz: Reports",
-      "url": "https://www.deccanherald.com/world/asia/four-tankers-hit-mines-near-strait-of-hormuz-reports-4268321"
+      "titulo": "Bloomberg Línea — Dólar se valoriza e futuros de ações caem após ataques dos EUA contra Cuba",
+      "url": "https://www.bloomberglinea.com.br/mercados/dolar-se-valoriza-e-futuros-de-acoes-caem-apos-ataques-dos-eua-contra-cuba/"
     },
     {
-      "titulo": "Business Recorder (Reuters) — Oil prices steady as Iran fears ease",
-      "url": "https://www.brecorder.com/news/40455439/oil-prices-steady-as-iran-fears-ease"
+      "titulo": "InfoMoney — Dólar sobe globalmente após ataque dos EUA a Cuba impulsionar busca por refúgio",
+      "url": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/"
     },
     {
-      "titulo": "Forbes Brasil (Reuters) — Trump vai sancionar lei que restringe acesso da China a chips de IA",
-      "url": "https://forbes.com.br/forbes-money/2026/12/trump-vai-sancionar-lei-que-restringe-acesso-da-china-a-chips-de-ia/"
+      "titulo": "AP (KSAT) — World shares are mixed and US futures slip after US launches strikes on Cuba",
+      "url": "https://www.ksat.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
     },
     {
-      "titulo": "Investing.com (Reuters) — China weighs broader rare earth export curbs in showdown over US chip bill",
-      "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036"
+      "titulo": "ABC News — Trump says he won't sign chip export control bill but will let it become law",
+      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
     },
     {
-      "titulo": "CNN Brasil — Lula diz ter quase todos os ministros escolhidos, mas guardará parte dos anúncios para o Ano Novo",
-      "url": "https://www.cnnbrasil.com.br/politica/lula-diz-ter-quase-todos-os-ministros-escolhidos-mas-guardara-parte-dos-anuncios-para-o-ano-novo/"
+      "titulo": "Yahoo Finance — Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
+      "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
     },
     {
-      "titulo": "Times Brasil — Lula anuncia Kassab para Cidades, Fátima Bezerra no ministério das Mulheres e adia lista final",
-      "url": "https://timesbrasil.com.br/brasil/lula-anuncia-kassab-para-cidades-fatima-bezerra-no-ministerio-das-mulheres-e-adia-lista-final/"
+      "titulo": "InfoMoney — Calendário econômico: ata do Fomc, emprego e mais destaques da última semana de 2026",
+      "url": "https://www.infomoney.com.br/mercados/calendario-economico-ata-do-fomc-emprego-e-mais-destaques-da-ultima-semana-de-2026/"
     }
   ]
 }
