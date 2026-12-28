@@ -10,8 +10,45 @@
    "impacto": {
     "di": "volatil"
    },
-   "nota": "Última edição de 2026; projeções de IPCA e Selic já com o IPCA-15 de dezembro.",
+   "nota": "Última edição de 2026; projeções de IPCA e Selic para 2027 mexem nos vértices curtos do DI.",
    "tipo": "focus"
+  },
+  {
+   "data": "2026-12-28",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Balança comercial de bens (nov)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Dado de peso menor; sai junto com os estoques do varejo.",
+   "tipo": "balanca-eua"
+  },
+  {
+   "data": "2026-12-28",
+   "hora": "14h30",
+   "pais": "BR",
+   "evento": "Relatório Mensal da Dívida Pública Federal (nov)",
+   "importancia": 1,
+   "impacto": {
+    "di": "volatil"
+   },
+   "nota": "Custo médio e prazo da dívida; pesa no prêmio fiscal dos DIs longos.",
+   "tipo": "divida-publica"
+  },
+  {
+   "data": "2026-12-28",
+   "hora": "15h",
+   "pais": "US",
+   "evento": "Leilões de Treasuries de 2 e 5 anos",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Demanda fraca tende a elevar os juros americanos e fortalecer o dólar global.",
+   "tipo": "leilao-treasury"
   },
   {
    "data": "2026-12-29",
@@ -40,6 +77,31 @@
    "anterior": "5,1% (trimestre até out)"
   },
   {
+   "data": "2026-12-29",
+   "hora": "10h30",
+   "pais": "BR",
+   "evento": "Resultado primário do Governo Central (nov)",
+   "importancia": 2,
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Números do Tesouro; déficit maior que o esperado tende a pressionar DIs longos e o real.",
+   "tipo": "governo-central"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "08h30",
+   "pais": "BR",
+   "evento": "Estatísticas fiscais do BC — primário consolidado e dívida bruta (nov)",
+   "importancia": 1,
+   "impacto": {
+    "di": "volatil"
+   },
+   "nota": "Dívida bruta em % do PIB é termômetro do risco fiscal na curva.",
+   "tipo": "fiscal-bcb"
+  },
+  {
    "data": "2026-12-30",
    "hora": "11h45",
    "pais": "US",
@@ -50,6 +112,20 @@
    },
    "nota": "Termômetro da indústria do Meio-Oeste americano; sai às 9h45 de Nova York.",
    "tipo": "pmi-chicago"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "14h30",
+   "pais": "BR",
+   "evento": "Novo Caged — emprego formal (nov)",
+   "importancia": 2,
+   "anterior": "+3.271 vagas (out)",
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+   "tipo": "caged"
   },
   {
    "data": "2026-12-30",
@@ -78,20 +154,6 @@
    "nota": "Divulgado pelo NBS na manhã de 31/12 em Pequim; sai com a B3 já fechada e afeta minério, Vale e o real na volta, em 4/1.",
    "tipo": "pmi-china",
    "consenso": "49,4"
-  },
-  {
-   "data": "2026-12-30",
-   "hora": "a confirmar",
-   "pais": "BR",
-   "evento": "Novo Caged — emprego formal (nov)",
-   "importancia": 2,
-   "impacto": {
-    "di": "volatil",
-    "wdo": "volatil"
-   },
-   "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
-   "tipo": "caged",
-   "anterior": "+3.271 vagas (out)"
   },
   {
    "data": "2026-12-31",
