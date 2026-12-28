@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T17:09-03:00",
+  "atualizado_em": "2026-12-28T18:08-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     166838.0
+     166849.0
+    ],
+    [
+     "16:55",
+     166869.0
+    ],
+    [
+     "17:00",
+     166913.0
     ]
    ]
   },
@@ -732,11 +740,59 @@
     ],
     [
      "17:05",
-     5.6783
+     5.6784
     ],
     [
-     "17:09",
-     5.6781
+     "17:10",
+     5.677
+    ],
+    [
+     "17:15",
+     5.6784
+    ],
+    [
+     "17:20",
+     5.6782
+    ],
+    [
+     "17:25",
+     5.6789
+    ],
+    [
+     "17:30",
+     5.6816
+    ],
+    [
+     "17:35",
+     5.6847
+    ],
+    [
+     "17:40",
+     5.6839
+    ],
+    [
+     "17:45",
+     5.6825
+    ],
+    [
+     "17:50",
+     5.6814
+    ],
+    [
+     "17:55",
+     5.6822
+    ],
+    [
+     "18:00",
+     5.682
+    ],
+    [
+     "18:05",
+     5.6827
+    ],
+    [
+     "18:08",
+     5.683
     ]
    ]
   },
@@ -1223,7 +1279,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.02
    },
    {
     "hora": "16:57",
@@ -1236,7 +1292,76 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.01
+   },
+   {
+    "hora": "17:02",
+    "titulo": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.07
+   },
+   {
+    "hora": "17:09",
+    "titulo": "Dívida bruta do Brasil subirá em todo Lula 4 e atingirá 92,1% do PIB em 2031, mesmo com medidas, prevê Tesouro",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/divida-bruta-do-brasil-subira-em-todo-lula-4-e-atingira-921-do-pib-em-2031-mesmo-com-medidas-preve-tesouro.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "17:29",
+    "titulo": "Dólar sobe a R$ 5,6796 após ataque dos EUA contra Cuba",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZk5ubVYweExrNWJQejZWaXplc2t4ZkMwTE5NVTVESGlNel9HSG1uNmMtYjAyZFhqeEtZMGlnLTBEZGhnOHpQY29zd2M4UzJPb0lkVGtUMDQ4TTBUcmJJNENsVnJYb2RMbnBDcVZEWnpVRk80UHA0bkhKWFBjbDBnb1NMYjA5VVJjcnRpUVg2NE5tQQ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.06
+   },
+   {
+    "hora": "17:42",
+    "titulo": "Magazine Luiza dispara quase 9% após notícia de possível negociação com a chinesa JD",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtd9IB3wFBVV95cUxOOU1MZW9lbGpyRUZJRm15NzZDX3RkWkxXQ0Z3VGxYdjJzU3RJR1NUaTgtWFU4bjlYSG4zWW8yZFQzRC1DQ0Q0TmY1TUtwUWp2bjBiYjZXMmhnRUJHUG4xVGhKTlhySkhaeGJVSlV5NXBWUktQTUlUc3dEemdYcUlBd2t1eGRjN0t1d1VtbVpGNWlNLWpKU2JIaUNVZXJ1VGtUT2JuOThBTUlHUVRGdmE5SU5RWlJsVmk4RUJ1UmUxTjJIWDRyTG8wd0Z2SWJXcHZrbENVUlJENlhMTHBkeFdr?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "MGLU3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "17:42",
+    "titulo": "Magazine Luiza (MGLU3) dispara 9% após notícia de possível negociação com a chinesa JD",
+    "fonte": "Estadão",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "MGLU3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.02
    }
   ]
  },
@@ -1883,6 +2008,65 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+   "publicado": "2026-12-28T17:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dívida bruta do Brasil subirá em todo Lula 4 e atingirá 92,1% do PIB em 2031, mesmo com medidas, prevê Tesouro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/divida-bruta-do-brasil-subira-em-todo-lula-4-e-atingira-921-do-pib-em-2031-mesmo-com-medidas-preve-tesouro.shtml",
+   "publicado": "2026-12-28T17:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe a R$ 5,6796 após ataque dos EUA contra Cuba",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZk5ubVYweExrNWJQejZWaXplc2t4ZkMwTE5NVTVESGlNel9HSG1uNmMtYjAyZFhqeEtZMGlnLTBEZGhnOHpQY29zd2M4UzJPb0lkVGtUMDQ4TTBUcmJJNENsVnJYb2RMbnBDcVZEWnpVRk80UHA0bkhKWFBjbDBnb1NMYjA5VVJjcnRpUVg2NE5tQQ?oc=5",
+   "publicado": "2026-12-28T17:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Magazine Luiza dispara quase 9% após notícia de possível negociação com a chinesa JD",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtd9IB3wFBVV95cUxOOU1MZW9lbGpyRUZJRm15NzZDX3RkWkxXQ0Z3VGxYdjJzU3RJR1NUaTgtWFU4bjlYSG4zWW8yZFQzRC1DQ0Q0TmY1TUtwUWp2bjBiYjZXMmhnRUJHUG4xVGhKTlhySkhaeGJVSlV5NXBWUktQTUlUc3dEemdYcUlBd2t1eGRjN0t1d1VtbVpGNWlNLWpKU2JIaUNVZXJ1VGtUT2JuOThBTUlHUVRGdmE5SU5RWlJsVmk4RUJ1UmUxTjJIWDRyTG8wd0Z2SWJXcHZrbENVUlJENlhMTHBkeFdr?oc=5",
+   "publicado": "2026-12-28T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
+  {
+   "titulo": "Magazine Luiza (MGLU3) dispara 9% após notícia de possível negociação com a chinesa JD",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtdw?oc=5",
+   "publicado": "2026-12-28T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
   }
  ],
  "enviadas": [
@@ -1917,7 +2101,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T17:09-03:00",
+ "atualizado_em": "2026-12-28T18:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1926,10 +2110,56 @@
   "CNN Brasil",
   "Estadão",
   "Folha",
-  "InfoMoney",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Magazine Luiza dispara quase 9% na Bolsa com rumor de negociação com a chinesa JD.com",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVTRmMVVLa3hleGZ1WDZ6SWtiLW1PcFF1SWgwSkRjMjZILXZTX2JmZFJacWhzOElZbEZuR0QyQzkwV1k0aTZiNmk3b0lMRlVuR1RReVpBaEkyOGJmWTdrY2RMX3k3cE1aQ3dFR1FzajlIUDRIV0ZlczlhZkdzYXg0UHlQYkZIaFhfRktkaDFoaXVhRV96RElDZEpYVUxUWTUwb3VmOE5nUXRxN25Ed01Md1hBdjRTV1ZLcmJ2enYzR1NtRVc1R01aSUU4SEdMbm1MOWFxVmtvT2gtd9IB3wFBVV95cUxOOU1MZW9lbGpyRUZJRm15NzZDX3RkWkxXQ0Z3VGxYdjJzU3RJR1NUaTgtWFU4bjlYSG4zWW8yZFQzRC1DQ0Q0TmY1TUtwUWp2bjBiYjZXMmhnRUJHUG4xVGhKTlhySkhaeGJVSlV5NXBWUktQTUlUc3dEemdYcUlBd2t1eGRjN0t1d1VtbVpGNWlNLWpKU2JIaUNVZXJ1VGtUT2JuOThBTUlHUVRGdmE5SU5RWlJsVmk4RUJ1UmUxTjJIWDRyTG8wd0Z2SWJXcHZrbENVUlJENlhMTHBkeFdr?oc=5",
+   "publicado": "2026-12-28T17:42-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
+  {
+   "titulo": "Dólar sobe a R$ 5,6796 após ataque dos EUA contra Cuba",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZk5ubVYweExrNWJQejZWaXplc2t4ZkMwTE5NVTVESGlNel9HSG1uNmMtYjAyZFhqeEtZMGlnLTBEZGhnOHpQY29zd2M4UzJPb0lkVGtUMDQ4TTBUcmJJNENsVnJYb2RMbnBDcVZEWnpVRk80UHA0bkhKWFBjbDBnb1NMYjA5VVJjcnRpUVg2NE5tQQ?oc=5",
+   "publicado": "2026-12-28T17:29-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dívida bruta do Brasil subirá em todo Lula 4 e atingirá 92,1% do PIB em 2031, mesmo com medidas, prevê Tesouro",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/divida-bruta-do-brasil-subira-em-todo-lula-4-e-atingira-921-do-pib-em-2031-mesmo-com-medidas-preve-tesouro.shtml",
+   "publicado": "2026-12-28T17:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+   "publicado": "2026-12-28T17:02-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tesouro piora projeção e aponta pico da dívida pública em 2031, chegando a 92,1% do PIB",
    "fonte": "Estadão",
@@ -1953,6 +2183,17 @@
    "tickers": []
   },
   {
+   "titulo": "Ouro fecha em queda de 1,19% com dólar forte e expectativas de alta de juros nos EUA",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQjdMeXF2Q1VxaWZVRUJOTUU2RUtzN2djdmMzXzJPbDE4ZDFrbFBoM3ROa01XVlgyb0RHX3d1VGVjbF9vTzBpSEh3Y2tmSkJPS2RIV3dKSHVmMU9VQ292X3B5YVdRZEJocVFEUm51cVI1Zk9yY3JnZDZKZHNMSzFrdE51SjB3ZlJveF9fSnhSY0wzVXM3aF85SkdQTVplM1ExN1NPMktqeGdCdDhSM1otUE9tTmhBM3NUUVE?oc=5",
+   "publicado": "2026-12-28T16:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "O que esperar da China e da Rússia após o ataque aéreo dos EUA a Cuba",
    "fonte": "Bloomberg Línea",
    "url": "https://www.bloomberglinea.com.br/internacional/o-que-esperar-da-china-e-da-russia-apos-o-ataque-aereo-dos-eua-a-cuba/",
@@ -1961,28 +2202,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Taxas do Tesouro Direto reduzem alta em sessão marcada por ataque dos EUA a Cuba",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONkZFTTFaaGN5Q3pBRW1fS3lnU25qUE5CLTlrOVMxQmhaZHF6V3l4NF8yUmt0WWxEc29aaEZ1WHlyMDdOSzlsMjIzMWdxY0ZFVTZSb2pWR2k0NVpaVUZ0bWtWNjhTQjUtVWVmQ0pBTEZrU1FOLUJIdG03NjJGN2NrWFpwVWJGN21MemJ1RWJ3bzbSAZYBQVVfeXFMTWg5V09aSW9DM0s3bjlrTlhhZDFaX0d0V3ZlTEVucjgyYk5jUktQQllLNXB4NE42NlV0X0doMG5ucm9feV9KM2dKSzJRbEwtT2JLWm5mYXRCYlRwcm1yNUdFTk1ONDh0RzVHcGtKNmZHRERGZGdqZDJfc1hoVGd5c2FLZlUxRWIwVEhDRDlOaFhDMHBEWUZB?oc=5",
-   "publicado": "2026-12-28T15:56-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dow Jones hoje: bolsas de NY entram na última semana de 2026 sob tensão entre EUA e Cuba",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSl9JTVVwSmp6TXM0QnlmY0JCN2I4WWtISFkwaTVMdnNUQXJ2NGw0ZllqS0kzdUhyb1k2NmhObVFWTlZIVzg2c1NWLVZ4bTNIeExfQ0stQ1FVTTZZYTB0VEVQNVZQc3NkZmdRRkxqbWU0Y0ZBNTNxYjlQcVZWQ3hSak1BVjZUbkN5TVd3TEdhckFrTUFfTjdIUUNNVDdUZXdWTWwzZHVpWHN6aGJJMEltQWUzalFGZUVRam1xdFJZdExNOTJ1NVg1MHc2MUfSAdIBQVVfeXFMTWRmakxnMGptM0NFYVFlSnpOR2VJNlRDRjJQdXYtemdfSmt3QVVmY0EzNmJUZkM2MWd0SkhNZzhRR0lBXzAwVm9DQllpeXUwTlNVZVlkUEV2RVZwcGtTcUZ1QzZXRzZndjJvalFwaDMyOG1JRWZ4RFo4RzgxTWhKT0lKanBTaXZNOUZhSkxVcmNwWFgyVm55SzIzVWRFR1F6dWhhWWNQM1FsUG1KQVBCbVVqRFg1Z2RHNFNnU01UZXE4T0NOMUJmS1JTLWt1X1B3eGhn?oc=5",
-   "publicado": "2026-12-28T15:37-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
@@ -2001,7 +2220,7 @@
    "titulo": "Ibovespa hoje reduz perdas com Petrobras, mas tensão entre EUA e Cuba mantém cautela; dólar sobe",
    "fonte": "Estadão",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
-   "publicado": "2026-12-28T15:05-03:00",
+   "publicado": "2026-12-28T15:12-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -2010,18 +2229,6 @@
    "tickers": [
     "PETR4"
    ]
-  },
-  {
-   "titulo": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "publicado": "2026-12-28T14:31-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   }
  ]
 }
