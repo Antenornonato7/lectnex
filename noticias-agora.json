@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T16:33-03:00",
+  "atualizado_em": "2026-12-28T16:36-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -307,11 +307,15 @@
     ],
     [
      "16:15",
-     166713.0
+     166848.0
     ],
     [
-     "16:18",
-     166760.0
+     "16:20",
+     166866.0
+    ],
+    [
+     "16:21",
+     166874.0
     ]
    ]
   },
@@ -680,11 +684,15 @@
     ],
     [
      "16:30",
-     5.6767
+     5.6769
     ],
     [
-     "16:33",
-     5.6764
+     "16:35",
+     5.6773
+    ],
+    [
+     "16:36",
+     5.6769
     ]
    ]
   },
@@ -1144,7 +1152,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": 0.23,
     "dolar30": 0.03
    },
    {
@@ -1817,7 +1825,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T16:33-03:00",
+ "atualizado_em": "2026-12-28T16:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1908,17 +1916,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe na América Latina após ataque dos EUA a Cuba; real se desvaloriza",
-   "fonte": "Bloomberg Línea",
-   "url": "https://www.bloomberglinea.com.br/mercados/dolar-sobe-na-america-latina-apos-ataque-dos-eua-a-cuba-real-se-desvaloriza/",
-   "publicado": "2026-12-28T13:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   }
