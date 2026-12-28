@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:43-03:00",
+  "atualizado_em": "2026-12-28T10:46-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -27,11 +27,15 @@
     ],
     [
      "10:25",
-     165346.0
+     165244.0
     ],
     [
-     "10:28",
-     165220.0
+     "10:30",
+     165166.0
+    ],
+    [
+     "10:31",
+     165253.0
     ]
    ]
   },
@@ -120,11 +124,15 @@
     ],
     [
      "10:40",
-     5.6722
+     5.6698
     ],
     [
-     "10:43",
-     5.6716
+     "10:45",
+     5.6741
+    ],
+    [
+     "10:46",
+     5.6741
     ]
    ]
   },
@@ -244,7 +252,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.71,
+    "ibov30": -0.77,
     "dolar30": 0.1
    },
    {
@@ -257,7 +265,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": -0.78,
+    "ibov30": -0.81,
     "dolar30": 0.1
    },
    {
@@ -270,7 +278,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.81,
     "dolar30": 0.1
    },
    {
@@ -286,7 +294,7 @@
      "B3SA3",
      "CVCB3"
     ],
-    "ibov30": null,
+    "ibov30": -0.57,
     "dolar30": -0.08
    },
    {
@@ -300,7 +308,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.57,
     "dolar30": -0.08
    },
    {
@@ -314,7 +322,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": -0.1
    },
    {
     "hora": "10:18",
@@ -327,7 +335,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.13
+    "dolar30": -0.08
    },
    {
     "hora": "10:19",
@@ -341,7 +349,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
    },
    {
     "hora": "10:25",
@@ -816,7 +824,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:43-03:00",
+ "atualizado_em": "2026-12-28T10:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -855,6 +863,18 @@
    "tickers": []
   },
   {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWEtsUmpBMFJ5aENsWjlzMURvWlRuSmtJV1pUTkpnaHBBODcyUm1KQkptYVBYQUU4TDl4RHF4YWxnY0JGZmJuRVMwMkp5cW52bnBNbVpsQjRHQmhGcHlUNzN5MzNfa2F6VzdzTk12WDd4X2w1YmJ5WGFtUEU3bk1xR21Mcllqb1FtNmhuaThDVDVxUl9QUDlNVXEybHd0S3BIZlBVS3dXYm9fNW1Gal96NzZEekFScGFzTTY1eV8zQ3hpdnRYZEVBUTk3cXN6SEhxcFhUN1B4Nk9hZGtnMDR2NDVWeV90WGNHQlBTTnA5RWhFcUVLV3fSAYQCQVVfeXFMTjhmV3E2dE82YmctNWt3dGFWQUVsVW82TEJnVEw5RmhJbWtieVlKRFVjMWRLSkFuRzdodG1MQ0V6bWJIUUhQVXIyQnplem5pQ0d6QlctRkdfMHpPeVZJVXRBRXEwOTR1NnFGVGFpeUxid0hMaHd5anF1V1pKaXBnekcwMmd2Mm9HR1FfN19BTkRNc24wQjhiYlB4bXJrQV94UWVfN0ZpOWZhNmozZzNrcTlWMkZWUkw0SmZPektJa0FCVmxYamcxUk9BR19ueElydm5JNklrLWdadEY3ak0zYldaR1ZuWkhaOENpNGxPMEs5Z3J6QkRWeVpfNGNlelR6SUdNS1o?oc=5",
+   "publicado": "2026-12-28T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe e ações de mercados emergentes caem com ataque a Cuba e restrições a chips",
    "fonte": "Bloomberg Línea",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORVNtYVFRNXhqZnVIWUxyZzVjS3JkQzNRS25PMDZFX0Q4Nlc0YlRXaHdaT1ctMElJMWtQRi01d1ptQTh3Y1NEN1R2SHFYdnpOclNNUE1pZDdFQVZoTFZHdmdNRFlvcXB3OVVYUkdWc200UEZLZ2tZTTkxRmgzV0xKX0d6RzFFdlM5S2RiOU1YM01vbEk0bzNsalVaSFR3dGNGWjVFN1EwOERkV2FXLTA3c09mY2lodFJiX092Ujd0bGxuOGx6eHkyWNIB3AFBVV95cUxOR0VVd2pHRWcyNFJRUTVlV21CTGRqTlFpR1dGQ2VPbk1adHFmeUN1ODBGd0FJOW42WWtBbkx0QnZ6ZTFpMExIUzFSYldjNk9wdVAteV9Zc1dLVVVfVk5ldlFvbU9Pbi1TTVN2VnpaNDFNXzF4U1YxSzhDSkI0VUd0eXh1M3ZBVDZVV0JOOVBWaVhyR3F4Sko3cTluNFVCbl9RRGpwX0RrTWphTjFJM0ppdVJmZ3JfejFTVTc2SlExalgwdEhkTW45bEJHeEN6SDN0bUR2TjNjT0xmaW5X?oc=5",
@@ -872,18 +892,6 @@
    "publicado": "2026-12-28T10:14-03:00",
    "impacto": "medio",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
-   "publicado": "2026-12-28T10:05-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
     "DI"
    ],
    "tickers": []
@@ -1003,13 +1011,15 @@
    "tickers": []
   },
   {
-   "titulo": "Ações globais recuam com preocupações sobre chips de IA; ataque dos EUA a Cuba impulsiona dólar",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/acoes-globais-recuam-com-preocupacoes-sobre-chips-de-ia-ataque-dos-eua-a-cuba-impulsiona-dolar.shtml",
-   "publicado": "2026-12-28T07:56-03:00",
-   "impacto": "medio",
+   "titulo": "Tempo real: Ibovespa recua de olho no último Boletim Focus de 2026 e no ataque dos EUA a Cuba; dólar sobe",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOU21pU280S2dDWlJrVE9jUlpuU19jMVFPeHdmTmFmNG05WDJvMnNKcGNPekVrZk42ai1RRUJ3Um9aMzJkOXpKbUJ0TFBEYk00M0pkVEVfazI0NkF0bGNGeTQ3V1MxYld6RG9ZT095MTZvQQ?oc=5",
+   "publicado": "2026-12-28T08:47-03:00",
+   "impacto": "alto",
    "ativos": [
-    "WDO"
+    "WIN",
+    "WDO",
+    "DI"
    ],
    "tickers": []
   }
