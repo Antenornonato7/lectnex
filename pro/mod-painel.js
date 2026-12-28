@@ -9,7 +9,7 @@
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     const PG = window.LXPregao, MAX = 40, POR_VEZ = 40, TTL_Q = 6e4, TTL_H = 30 * 6e4;
     const RESERVA = ['PETR4', 'VALE3', 'ITUB4', 'BBDC4', 'BBAS3', 'WEGE3', 'ABEV3', 'B3SA3'];   // só se o mapa do site não vier
-    const FAIXA = [['^BVSP', 'Ibovespa', 0, ''], ['BRL=X', 'Dólar', 4, 'R$ '], ['EWZ', 'EWZ (Brasil em NY)', 2, 'US$ '], ['BZ=F', 'Petróleo Brent', 2, 'US$ '], ['GC=F', 'Ouro', 0, 'US$ '], ['BTC-USD', 'Bitcoin', 0, 'US$ ']];
+    const FAIXA = [['^BVSP', 'Ibovespa', 0, ''], ['BRL=X', 'Dólar', 4, 'R$ '], ['EWZ', 'EWZ<i> (Brasil em NY)</i>', 2, 'US$ '], ['BZ=F', '<i>Petróleo </i>Brent', 2, 'US$ '], ['GC=F', 'Ouro', 0, 'US$ '], ['BTC-USD', 'Bitcoin', 0, 'US$ ']];
     const PER = [['1m', '1M', 1], ['3m', '3M', 3], ['6m', '6M', 6], ['1a', '1A', 12]], PER_NOME = { '1m': '1 mês', '3m': '3 meses', '6m': '6 meses', '1a': '1 ano' };
     // S: o que já chegou (só na memória da página; nada é guardado no aparelho)
     const S = { q: {}, h: {}, bc: null, sgs: {}, falha: {}, ok: {}, sel: null, extra: null, relogio: null, obs: null, dono: null };
@@ -76,7 +76,7 @@
     const arq = n => fetch('../data/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
     async function lerBC() {
         const [bcb, ptax, focus, cal] = await Promise.all(['bcb', 'ptax', 'focus', 'copom-calendario'].map(arq)), a = S.bc || {};
-        S.falha.bc = [['Selic, CDI e IPCA', bcb], ['dólar PTAX', ptax], ['Boletim Focus', focus]].filter(x => !x[1]).map(x => x[0]); S.falha.bcEm = Date.now();
+        S.falha.bc = [['Selic, CDI e IPCA', bcb, a.bcb], ['dólar PTAX', ptax, a.ptax], ['Boletim Focus', focus, a.focus]].filter(x => !x[1]); S.falha.bcTem = S.falha.bc.every(x => x[2]); S.falha.bc = S.falha.bc.map(x => x[0]); S.falha.bcEm = Date.now();
         S.bc = { bcb: bcb || a.bcb, ptax: ptax || a.ptax, focus: focus || a.focus, cal: cal || a.cal };
     }
     // séries oficiais de 12 meses, só para os gráficos pequenos: sem elas os números continuam
@@ -98,7 +98,7 @@
         return FAIXA.map(([s, nome, dec, pre]) => {
             const dia = s === '^BVSP' ? doDia(ctx, 'ibov') : s === 'BRL=X' ? doDia(ctx, 'dolar') : null, q = dia || S.q[s];
             const orig = !q ? (S.falha.yahoo ? 'Yahoo sem resposta' : 'carregando') : `${dia ? dia.txt : quando(q.quando)} · Yahoo`;
-            return `<div class="pb-t"><span class="ct-lbl">${nome}</span><b class="num">${q ? pre + ctx.num(q.preco, dec) : '—'}</b>${q ? varTxt(ctx, q.var) : '<small class="muted">sem cotação</small>'}<em>${ctx.esc(orig)}</em></div>`;
+            return `<div class="pb-t"><span class="ct-lbl">${nome}</span><b class="num">${q ? pre + ctx.num(q.preco, dec) : '—'}</b><span class="pb-tv">${q ? varTxt(ctx, q.var) : '<small class="muted">sem cotação</small>'}<em>${ctx.esc(orig)}</em></span></div>`;
         }).join('');
     }
     // cotação da linha: a função privada; se ela falhar, a do mapa do site (com a data dela)
@@ -148,7 +148,7 @@
         }
         const v = se.v, pre = cifra(c && c.moeda), fmt = x => ctx.num(x, x >= 1000 ? 0 : 2), va = (v[v.length - 1] / v[0] - 1) * 100, mx = Math.max(...v), mn = Math.min(...v), cor = getComputedStyle(document.documentElement).getPropertyValue('--pro-primary').trim() || '#22C7B3';
         box.dataset.w = box.clientWidth;
-        window.LXPRO_GRAFICO(box, { series: [{ nome: it.cod, cor, v }], x: se.d.map(dma), fmt, fmtTip: x => pre + ctx.num(x, 2), areaPrimeira: true, h: Math.max(130, box.clientHeight || 260), nt: box.clientHeight < 180 ? 3 : 5,
+        window.LXPRO_GRAFICO(box, { series: [{ nome: it.cod, cor, v }], x: se.d.map(dma), fmt, fmtTip: x => pre + ctx.num(x, 2), areaPrimeira: true, folgaX: 1, h: Math.max(120, box.clientHeight || 260), nt: box.clientHeight < 180 ? 3 : 5,
             rot: ctx.esc(`${it.cod}, ${PER_NOME[per]}: de ${pre}${fmt(v[0])} em ${dma(se.d[0])} a ${pre}${fmt(v[v.length - 1])} em ${dma(se.d[se.d.length - 1])}`) });
         const k = (r, x, s) => `<div><span class="ct-lbl">${r}</span><b class="num">${x}</b><em>${s}</em></div>`;
         ctx.$('pb-gk').innerHTML = k('Em ' + PER_NOME[per], `<span class="${ctx.cls(va)}">${ctx.pct(va)}</span>`, 'desde ' + dma(se.d[0])) + k('Máxima', fmt(mx), 'em ' + dma(se.d[v.indexOf(mx)])) + k('Mínima', fmt(mn), 'em ' + dma(se.d[v.indexOf(mn)]));
@@ -158,7 +158,7 @@
     function brasilHTML(ctx) {
         const { esc, num } = ctx, B = S.bc; if (!B) return '<div class="lx-skel" style="height:320px"></div>';
         const hoje = isoDe(Date.now()), b = B.bcb || {}, x = k => b[k] && isFinite(b[k].valor) ? { v: b[k].valor, d: deBC(b[k].data) } : null, selic = x('selic'), cdi = x('cdi'), i12 = x('ipca12m'), im = x('ipcaMes');
-        const lin = (nome, val, data, g, extra) => `<div class="pb-b"><span class="pb-bn">${nome}</span><span class="pb-g">${g ? mini(g.v) : ''}</span><span class="pb-p"><b class="num">${val}</b>${extra || ''}<em>${data}</em></span></div>`;
+        const lin = (nome, val, data, g, extra) => `<div class="pb-b${g ? '' : ' sg'}"><span class="pb-bn">${nome}</span>${g ? `<span class="pb-g">${mini(g.v)}</span>` : ''}<span class="pb-p"><b class="num">${val}</b>${extra || ''}<em>${data}</em></span></div>`;
         const p = B.ptax && B.ptax.ultimo, F = B.focus && B.focus.indicadores || {}, reun = Object.values(B.focus && B.focus.reunioes || {});
         const velho = (d, lim) => d && diasEntre(d, hoje) - (PG ? PG.diasSemPregao(d, hoje) : 0) > lim ? ' pb-velho' : '', dt = (d, t, lim) => d ? `<span class="${velho(d, lim)}">${t}</span>` : 'sem dado';
         const prox = COPOM_FIXO()(B.cal).find(d => d >= hoje), esp = prox && reun.find(r => r.decisao === prox), falta = prox ? diasEntre(hoje, prox) : null;
@@ -172,7 +172,7 @@
                 ${lin('IPCA 12 meses', i12 ? num(i12.v, 2) + '%' : '—', dt(i12 && i12.d, `até ${mesAno(i12 && i12.d)}`, 75), S.sgs[13522])}
                 ${lin('IPCA do mês', im ? num(im.v, 2) + '%' : '—', dt(im && im.d, mesAno(im && im.d), 75))}</div>
             <div class="pb-bg"><h3>Dólar oficial <span>Banco Central (PTAX)</span></h3>
-                ${lin('PTAX, venda', p ? 'R$ ' + num(p.venda, 4) : '—', dt(p && p.data, p ? `${dma(p.data)}, ${esc(p.hora || '')}${p.tipo ? ' · ' + esc(String(p.tipo).toLowerCase()) : ''}` : '', 1), S.sgs[1], p && B.ptax.variacao_pct != null ? varTxt(ctx, B.ptax.variacao_pct) : '')}</div>
+                ${lin('PTAX, venda', p ? 'R$ ' + num(p.venda, 4) : '—', dt(p && p.data, p ? `${dma(p.data)}, ${esc(p.hora || '')}${p.tipo && !/^fechamento/i.test(p.tipo) ? ' · ' + esc(String(p.tipo).toLowerCase()) : ''}` : '', 1), S.sgs[1], p && B.ptax.variacao_pct != null ? varTxt(ctx, B.ptax.variacao_pct) : '')}</div>
             <div class="pb-bg"><h3>O que o mercado espera <span>Boletim Focus</span></h3>
                 ${anos.length ? `<table class="pb-f"><thead><tr><th>Mediana</th>${anos.map(a => `<th class="r">${esc(a)}</th>`).join('')}</tr></thead><tbody>${foc.map(([n, k, d, u]) => `<tr><td>${n}</td>${anos.map(a => { const y = F[k] && F[k].byYear && F[k].byYear[a]; return `<td class="r num">${y == null ? '—' : (k === 'Câmbio' ? 'R$ ' : '') + num(y, d) + u}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
                 <p class="pb-nota">Expectativas de <span class="${velho(col, 8)}">${dma(col)}</span>, pelo Banco Central.</p>` : '<p class="pb-nota">Sem dado do Focus agora.</p>'}</div>
@@ -182,7 +182,7 @@
         const A = [], ult = Math.max(0, ...Object.values(S.q).map(q => q.quando || 0));
         if (S.falha.yahoo) A.push(`<b>Sem resposta: Yahoo Finance às ${hhmm(S.falha.yahoo)}.</b> ${ult ? `Os preços abaixo são os últimos recebidos (${quando(ult)}).` : 'Onde há preço, ele é do arquivo do site, com a data ao lado.'}`);
         if (S.falha.hist && !S.falha.yahoo) A.push(`<b>Sem resposta: histórico do Yahoo Finance às ${hhmm(S.falha.hist)}.</b> Os gráficos podem faltar.`);
-        if (S.falha.bc && S.falha.bc.length) A.push(`<b>Sem resposta: ${S.falha.bc.join(', ')} às ${hhmm(S.falha.bcEm)}.</b> ${S.bc && (S.bc.bcb || S.bc.ptax || S.bc.focus) ? 'O que aparece é o último dado recebido, com a data ao lado.' : 'O painel do Brasil volta quando o arquivo responder.'}`);
+        if (S.falha.bc && S.falha.bc.length) A.push(`<b>Sem resposta: ${S.falha.bc.join(', ')} às ${hhmm(S.falha.bcEm)}.</b> ${S.falha.bcTem ? 'O que aparece é o último dado recebido, com a data ao lado.' : 'O número volta quando a fonte responder.'}`);
         return A.map(t => `<p>${t}</p>`).join('');
     }
 
