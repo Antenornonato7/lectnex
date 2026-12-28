@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T11:28-03:00",
+  "atualizado_em": "2026-12-28T11:31-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -63,11 +63,15 @@
     ],
     [
      "11:10",
-     166167.0
+     166032.0
     ],
     [
-     "11:13",
-     166133.0
+     "11:15",
+     165987.0
+    ],
+    [
+     "11:16",
+     166058.0
     ]
    ]
   },
@@ -192,11 +196,15 @@
     ],
     [
      "11:25",
-     5.6757
+     5.6742
     ],
     [
-     "11:28",
-     5.6753
+     "11:30",
+     5.6732
+    ],
+    [
+     "11:31",
+     5.673
     ]
    ]
   },
@@ -452,7 +460,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": 0.24,
+    "ibov30": 0.15,
     "dolar30": -0.07
    }
   ]
@@ -912,7 +920,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T11:28-03:00",
+ "atualizado_em": "2026-12-28T11:31-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -985,18 +993,6 @@
    "tickers": []
   },
   {
-   "titulo": "From AI bets to oil shocks: turbulent 2026 in six charts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "publicado": "2026-12-28T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Ibovespa recua nos primeiros negócios com aumento de tensão geopolítica",
    "fonte": "InfoMoney",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbXNoQm9vZG9wblNjZnZMMi0xenpGN0FQVXd4eUZ1a3pxQWhyZDQ1OTVfWk93SUE3R0VfWUhmbkFDd1Vnbno2VUROczVKd0VjOTQ3dWRRR1FINHNZV0dpNnA4SVpldV82b2dWUGRDNVpZQWtvdzhkSm85QWdrS2dDcGFnU0JZS1ZUWnl0X0t5VVlMVWF0SU1neXk5WDUyU2VIRUhfbnIzOTB1MlQ3Wm1B0gG0AUFVX3lxTE16RkRzWFhQLUhJVzdGOC1iLWpRUjhnQThsU1U3T0t6c2NvWWVfaTJCeGRkOFRGSEpYMWxubnZYWFFpTXJncWpvOFk4VW1sYWFGWUlvTTY3bjh0TW5UNUM5VTJQeVZYazUzc3d3Z19fZ2R5OWstTmJjZWJxZ3c5dzN3WkVmd2g1bmh5d3M5dFl1ZnhOVnY0Z1g1VWp2U0xFRXpORzB0MmptTWZyMHh2VWI2ejVRcg?oc=5",
@@ -1040,20 +1036,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0RIZUJKXzBiQlVvN1F2WWUtaXNzSnlkMzhoQk9nRUhwTDZKQlRNczB6VlQ2bmxqVkNsc2VMRlZwMHRiZExTRy1aRTdjR05scWZ2WVNFTld0VUt2REZqX1VocjJBNjJJUFQ5M2toQ3NhZ1ZmNGFNbldjMUtnNmxua3QzV0ZOSWhQaWU1VnJuaFJjT1ZXbzdOdW5TSjNXaWNGb3c?oc=5",
-   "publicado": "2026-12-28T10:05-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3",
-    "CVCB3"
-   ]
   },
   {
    "titulo": "Analistas preveem inflação maior e PIB menor em 2026 na última pesquisa Focus do ano",
@@ -1107,6 +1089,28 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe após ataque dos EUA a Cuba e acompanha exterior; Bolsa recua",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-apos-ataque-dos-eua-a-cuba-em-linha-com-exterior.shtml",
+   "publicado": "2026-12-28T09:43-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa Futuro recua mais de 1% refletindo ataques dos EUA contra Cuba",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTTFVaEdqazhqMm1ycUV4X2s1RHM0OWZFMU9TdkVoc1U1UF9PZURGUzl6TUNUWjEwRzhzRW16QUdab3d1d01Cc1NNOWJ4VFhRa1JvRzdtUmR3VlBuNXRqS3Bsc1ZzTkN1VEFoMnZSQTJFZHFVMFpfTXNXYlQ0TThvYU9EemNURFhlYld1Slp5MnVxdENaLVB0b1Rwazg5UURGY0Y0ZlllWnZrMUljN0HSAbMBQVVfeXFMTTF3dlNJdm5VSmh6OFVMd0VPUVpqSlJIYWlhMWpWLXNmNzNQRXBlUXhPby1vMVFJZ2l0NlJDX29yZXE5Q3pQcVJMYzYySy1oclJ1LU80bUZuU0NqT1U0dHNCYVdPNzhpN1ZVYVpzTmthdGtoNmNyMVBBMzZXOGs0ZS1HMTRMazVjRktpMnFwcWpIVlpYMmNFMjBKTkhxNF9PcnFMaW5zdFoyREZXY1JEa0VjMU0?oc=5",
+   "publicado": "2026-12-28T09:32-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   }
