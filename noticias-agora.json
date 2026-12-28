@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T13:23-03:00",
+  "atualizado_em": "2026-12-28T13:26-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -155,11 +155,15 @@
     ],
     [
      "13:05",
-     166232.0
+     166293.0
     ],
     [
-     "13:08",
-     166301.0
+     "13:10",
+     166302.0
+    ],
+    [
+     "13:11",
+     166323.0
     ]
    ]
   },
@@ -376,11 +380,15 @@
     ],
     [
      "13:20",
-     5.6651
+     5.6691
     ],
     [
-     "13:23",
-     5.6676
+     "13:25",
+     5.6706
+    ],
+    [
+     "13:26",
+     5.6711
     ]
    ]
   },
@@ -703,8 +711,21 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.13,
+    "ibov30": 0.16,
     "dolar30": -0.08
+   },
+   {
+    "hora": "13:01",
+    "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.04
    },
    {
     "hora": "13:16",
@@ -718,6 +739,21 @@
     ],
     "tickers": [
      "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:21",
+    "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
     ],
     "ibov30": null,
     "dolar30": null
@@ -1219,6 +1255,17 @@
    "tickers": []
   },
   {
+   "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+   "publicado": "2026-12-28T13:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
    "fonte": "Bloomberg Línea",
    "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
@@ -1230,6 +1277,19 @@
    ],
    "tickers": [
     "VALE3"
+   ]
+  },
+  {
+   "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+   "publicado": "2026-12-28T13:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
    ]
   }
  ],
@@ -1265,7 +1325,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T13:23-03:00",
+ "atualizado_em": "2026-12-28T13:26-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1273,11 +1333,25 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+   "publicado": "2026-12-28T13:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
   {
    "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
    "fonte": "Bloomberg Línea",
@@ -1312,6 +1386,17 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+   "publicado": "2026-12-28T13:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
    ],
    "tickers": []
   },
