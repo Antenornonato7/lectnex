@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T11:13-03:00",
+  "atualizado_em": "2026-12-28T11:16-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -51,11 +51,15 @@
     ],
     [
      "10:55",
-     165503.0
+     165568.0
     ],
     [
-     "10:58",
-     165509.0
+     "11:00",
+     165512.0
+    ],
+    [
+     "11:01",
+     165613.0
     ]
    ]
   },
@@ -168,10 +172,14 @@
     ],
     [
      "11:10",
-     5.6623
+     5.6643
     ],
     [
-     "11:13",
+     "11:15",
+     5.6638
+    ],
+    [
+     "11:16",
      5.6633
     ]
    ]
@@ -415,7 +423,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.23,
     "dolar30": -0.1
    },
    {
@@ -888,7 +896,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T11:13-03:00",
+ "atualizado_em": "2026-12-28T11:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -906,6 +914,17 @@
    "titulo": "Ibovespa cai com maior aversão a risco após ataques dos EUA a Cuba",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYWJOMVZXLWdwVGM2REI0ZFhPbXJjRmtoUGJJNm85N19ZZkl3eGY5V2dxSzhKUnhoSHYtMHYzenVCcHU2bHlmV0Z5NFpDRVR4WkhtQ3VRVG51Z2NXUk82VWU4ZGE1MGV5YXNrMGl4R3hVNm1nRnNrRFhSYnZvU2h5WGZNY3RWVkFtTllWQzZiREIzb1VtbGVpY2c1UmRZV01DTTZiYnFFdTh3eUk0VXQ0WmN6RzYycWN3QlBLbHBIbG9zZ9IB0AFBVV95cUxNQndjSGQtYTRkU2QzVnpXcG1GeTd5MlVIc091RDNSUzRtU3ZnUlJ4bkZCcTV1blFMeG96VTJzMzE4bWszTm92NDhlTmN5MkE4NzI2RDVndWV0WE1acDdmcHpFSHRCeHhrUFZpZFFnZE0tQjFrTnhOY0swcjNiSFBLUHVMcHpCaUp4OUpNd0NpaTZPNkdjaXVtbXRkdmI4Nmx5UzBma3JOeGE4d3NaUTB3QVRvMHNMVmpsV01IbjZ1Y3k3MDNhQU5qNmV0TXdjVGVO?oc=5",
+   "publicado": "2026-12-28T10:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa hoje perde os 166 mil pontos com ataque dos EUA a Cuba e bancos sob pressão",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaDg3X2VGVlkxVHdqTktmbHNoX1pTTi1KaS1zWW81SWdtSmltYm9wTmpsUzl5NlNXR1dwOGxfWGlyNWZQeHJISzUzZTQ0OU9URVVsUnA1aF9IdlExeTVvUzdERF9WWUZTbHU0ZnprcWxpNUZtUXJhQUNxQXh4OE9CbXotOE4zeU1rMUZXU1hQRXhYMC0tZ3BMMWpwZU1kVld4b2NSN3R1T1YycmVpR3lLT2RyQ0UwUWVkemdtTjdWWmxjWEJ3TENwbHlwV3dQUDVKclhfTjh6dDV2RGQ3V1HSAeMBQVVfeXFMTTlaY0ExczdxN2NrOUlMTTNHYkk1a3ctRV9hTTN6MEJfbjJwQXJ0RFVWaVFBLS1qeVJOSi05aTlKVzlmUmp6cFZuNUxhVTU1VG4yUU5mMXViZVpWa3lqWjkxSlBNWlpNdGZhTUNGajZEY2d0cG9SbVByeXNDM2dvTUhWQTlWZGNaSktkVHoxeU9Va21Vb214cWp6YURacENrWEhqT1plOXMzLUlEVHE4S1Y4VTdpLUN0ancybXFKbzZaaXF2MmxzWnNPYkFMRExadjRKYTFsY3pnVHhiM24wNTBkTFU?oc=5",
    "publicado": "2026-12-28T10:48-03:00",
    "impacto": "medio",
    "ativos": [
@@ -1059,17 +1078,6 @@
    "impacto": "medio",
    "ativos": [
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro recua mais de 1% refletindo ataques dos EUA contra Cuba",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTTFVaEdqazhqMm1ycUV4X2s1RHM0OWZFMU9TdkVoc1U1UF9PZURGUzl6TUNUWjEwRzhzRW16QUdab3d1d01Cc1NNOWJ4VFhRa1JvRzdtUmR3VlBuNXRqS3Bsc1ZzTkN1VEFoMnZSQTJFZHFVMFpfTXNXYlQ0TThvYU9EemNURFhlYld1Slp5MnVxdENaLVB0b1Rwazg5UURGY0Y0ZlllWnZrMUljN0HSAbMBQVVfeXFMTTF3dlNJdm5VSmh6OFVMd0VPUVpqSlJIYWlhMWpWLXNmNzNQRXBlUXhPby1vMVFJZ2l0NlJDX29yZXE5Q3pQcVJMYzYySy1oclJ1LU80bUZuU0NqT1U0dHNCYVdPNzhpN1ZVYVpzTmthdGtoNmNyMVBBMzZXOGs0ZS1HMTRMazVjRktpMnFwcWpIVlpYMmNFMjBKTkhxNF9PcnFMaW5zdFoyREZXY1JEa0VjMU0?oc=5",
-   "publicado": "2026-12-28T09:32-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
    ],
    "tickers": []
   },
