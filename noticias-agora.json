@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T16:23-03:00",
+  "atualizado_em": "2026-12-28T16:26-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -299,11 +299,15 @@
     ],
     [
      "16:05",
-     166598.0
+     166603.0
     ],
     [
-     "16:08",
-     166598.0
+     "16:10",
+     166564.0
+    ],
+    [
+     "16:11",
+     166541.0
     ]
    ]
   },
@@ -664,11 +668,15 @@
     ],
     [
      "16:20",
-     5.6761
+     5.6776
     ],
     [
-     "16:23",
-     5.6766
+     "16:25",
+     5.6776
+    ],
+    [
+     "16:26",
+     5.6776
     ]
    ]
   },
@@ -1129,7 +1137,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.02
+    "dolar30": -0.01
    },
    {
     "hora": "16:12",
@@ -1801,7 +1809,7 @@
    "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T16:23-03:00",
+ "atualizado_em": "2026-12-28T16:26-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1905,19 +1913,6 @@
     "WDO"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes.shtml",
-   "publicado": "2026-12-28T13:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
   }
  ]
 }
