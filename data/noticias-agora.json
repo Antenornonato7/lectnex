@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T13:08-03:00",
+  "atualizado_em": "2026-12-28T13:39-03:00",
   "ibov": {
    "anterior": 166987.44,
    "pontos": [
@@ -143,11 +143,35 @@
     ],
     [
      "12:50",
-     166039.0
+     166031.0
     ],
     [
-     "12:54",
-     166036.0
+     "12:55",
+     166194.0
+    ],
+    [
+     "13:00",
+     166269.0
+    ],
+    [
+     "13:05",
+     166293.0
+    ],
+    [
+     "13:10",
+     166325.0
+    ],
+    [
+     "13:15",
+     166280.0
+    ],
+    [
+     "13:20",
+     166165.0
+    ],
+    [
+     "13:24",
+     166139.0
     ]
    ]
   },
@@ -352,11 +376,35 @@
     ],
     [
      "13:05",
+     5.6681
+    ],
+    [
+     "13:10",
+     5.6676
+    ],
+    [
+     "13:15",
+     5.6646
+    ],
+    [
+     "13:20",
      5.6691
     ],
     [
-     "13:08",
-     5.6686
+     "13:25",
+     5.6726
+    ],
+    [
+     "13:30",
+     5.6726
+    ],
+    [
+     "13:35",
+     5.6741
+    ],
+    [
+     "13:39",
+     5.6741
     ]
    ]
   },
@@ -679,8 +727,93 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": 0.16,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "13:01",
+    "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
     "ibov30": null,
-    "dolar30": -0.06
+    "dolar30": 0.07
+   },
+   {
+    "hora": "13:16",
+    "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
+    "fonte": "Bloomberg Línea",
+    "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [
+     "VALE3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:21",
+    "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:24",
+    "titulo": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:35",
+    "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "13:35",
+    "titulo": "Dólar sobe na América Latina após ataque dos EUA a Cuba; real se desvaloriza",
+    "fonte": "Bloomberg Línea",
+    "url": "https://www.bloomberglinea.com.br/mercados/dolar-sobe-na-america-latina-apos-ataque-dos-eua-a-cuba-real-se-desvaloriza/",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1177,6 +1310,79 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+   "publicado": "2026-12-28T13:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
+   "publicado": "2026-12-28T13:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+   "publicado": "2026-12-28T13:21-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes.shtml",
+   "publicado": "2026-12-28T13:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe na América Latina após ataque dos EUA a Cuba; real se desvaloriza",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/mercados/dolar-sobe-na-america-latina-apos-ataque-dos-eua-a-cuba-real-se-desvaloriza/",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1204,9 +1410,14 @@
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kdTV4ejdidWRTMkFHV1dnMnkteTdabXpPbzI1VHczdy0yZkNMVHF2MnZLRDlqNEVKZ3RHNXltaDhqVFMyZTN1ZVRmNEdIT25rRjBTOEV4VjNWZFhVRUpRSkNnT1E4dXVGc1U2UWZsTDdQWGF6c1UwUU5INnBDZ9IBgwFBVV95cUxOWlVaM1hRcXlYaVFMdFdhUldldTZTSV9VMi0wR0tQR0YyeWxENzdpcEhfcXNaTmozWERzNnJSZWZ4OERHWi1JRHY4S2dkTm11bThFTmxaNi1ZZmxQWEZYY1lna0UzZmNsQm91RzlSWkZlREVXdm5FZjFDYkM0QnRBWmxpQQ?oc=5",
    "titulo": "Ataque a Cuba pode criar mais um entrave para queda da Selic em 2027; entenda",
    "em": "2026-12-28T15:43:32+00:00"
+  },
+  {
+   "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
+   "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
+   "em": "2026-12-28T16:21:05+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T13:08-03:00",
+ "atualizado_em": "2026-12-28T13:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1214,11 +1425,108 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar sobe na América Latina após ataque dos EUA a Cuba; real se desvaloriza",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/mercados/dolar-sobe-na-america-latina-apos-ataque-dos-eua-a-cuba-real-se-desvaloriza/",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "We’re starting positions in what Jim Cramer calls two generational stocks",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+   "publicado": "2026-12-28T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes.shtml",
+   "publicado": "2026-12-28T13:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "CVC derrete 72% no ano e B3 dá seis meses para empresa regularizar ações abaixo de R$ 1",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2kxd01HMXFuRy1fMG5nd185WHo5ZXp0bUFic2ZDZ3BLYURRVFRQazlTZUdLb0RiX0xkakwzb2stbU9CTVJPX2o1T2pkV0lRbURZUWU5YUtidXhZd0RpZUo3VXNFT052QlR3eVVrVTk4TFdOcVJndkR3ejk3cldXaE5Sb2w0N0pqYllFSDdoaXhVanFuTFdKVE1YUWt1RzBCeF9YWnBwUXpSVUstUy03RGFuUmxwVnFkU2dFTg?oc=5",
+   "publicado": "2026-12-28T13:23-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3"
+   ]
+  },
+  {
+   "titulo": "Encurralado por inflação e Irã, Trump busca ‘inimigo externo’ em Cuba, diz Sergio Vale",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/internacional/encurralado-por-inflacao-e-ira-trump-busca-inimigo-externo-em-cuba-diz-sergio-vale/",
+   "publicado": "2026-12-28T13:16-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": [
+    "VALE3"
+   ]
+  },
+  {
+   "titulo": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+   "publicado": "2026-12-28T13:16-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar hoje mantém alta após ataque dos EUA contra Cuba",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNXdXRk9nQ3RCeUJ5b2hqS2FkQWR5QXlSOWtlZG9sOW1adWxfNmVzQ3F3WXdTLW8zdHl4N1VWOG9odURNNC1Za0RIaHNwNmZuMlNDeHRsbUJ5QXI5bnN6dDllT1NoRG9rS1BZUmIwY2Jkb2Fnek1mRy1pRVhKNl9WNFJBRDVYaHVGRVRyQlFtMnA4M0VNOVZsTW1MV29NYVnSAaQBQVVfeXFMTkdsREtxZEEzS2dNbGxfdjJtaENpYVd2UnVJckREV1dBRWE5YTY5Zjc2Ul9lOGpkQUxiY0UxOVVaZGZidGpTSEp6eWNuNFd6U20zdDRjQ25Wb1RTYkxIVlF0RVZIcFBHUFlJeUd2eFltWjV0b2lNU2tYV0psQ3dWSmRlUlo3X0EweFh6WXlrRk5ubzRqZFlBWE4xVDBWNThZU3hFVUg?oc=5",
+   "publicado": "2026-12-28T13:04-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "BC cria grupo de trabalho para analisar autorização da A5X, nova Bolsa brasileira",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/bc-cria-grupo-de-trabalho-para-analisar-autorizacao-da-a5x-nova-bolsa-brasileira/",
+   "publicado": "2026-12-28T13:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa hoje cai com ataque dos EUA a Cuba e bancos sob pressão",
    "fonte": "Estadão",
@@ -1277,17 +1585,6 @@
    "tickers": []
   },
   {
-   "titulo": "Taxas dos DIs sobem em sintonia com avanço do dólar ante o real",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ0dFbWVsY0hqaXExdVQzRF9zSEhiSTFCWDYtQklYTFZ0Nzc4TlBvVVA4U0dFWjBXWEVLWlItVTZUSFlGX2RESlBlQzV3Zl9mN3R5YXdyZDZYM2o2c0R2M1FkWnE1ZlgybmZyaEhCOTBZRmxwc1BXVm1GQUtIQTFyLWl4RVVWN1d0b1ZveXVoVzlPTFhIOWVGUkxlWlBic3dEVWxpZdIBqgFBVV95cUxQVmgyT0FxXzFuWkRmOEdhMXl5NHJ4WW0zOGxnTnkwMmpOVnFYRG9GZk1oNGcwd0pCVGlqZXRVUWJBYVg4NWthbDVfYVRNWmdObFB2SFA2UjZ6bDR1X0x3WkZRYldlNERfMWJ6dlZTOGV0ZUIwaGVzYzJYVUszQ2FkRTdKOW82RUMtQ2JyNjlweGw2MlFNTEFtdmQtekpJM2wtQ0tvbW1jY01jQQ?oc=5",
-   "publicado": "2026-12-28T11:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "China freia gastos em infraestrutura em meio a temores de desaceleração econômica",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/china-freia-gastos-em-infraestrutura-em-meio-a-temores-de-desaceleracao-economica.shtml",
@@ -1296,29 +1593,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "From AI bets to oil shocks: turbulent 2026 in six charts",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "publicado": "2026-12-28T10:29-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
-   "publicado": "2026-12-28T10:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "DI"
    ],
    "tickers": []
   }
