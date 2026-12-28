@@ -1,7 +1,36 @@
 {
  "mercado": {
   "data": "2026-12-28",
-  "atualizado_em": "2026-12-28T10:08-03:00",
+  "atualizado_em": "2026-12-28T10:38-03:00",
+  "ibov": {
+   "anterior": 166987.44,
+   "pontos": [
+    [
+     "10:00",
+     166521.0
+    ],
+    [
+     "10:05",
+     166104.0
+    ],
+    [
+     "10:10",
+     165928.0
+    ],
+    [
+     "10:15",
+     165730.0
+    ],
+    [
+     "10:20",
+     165544.0
+    ],
+    [
+     "10:23",
+     165483.0
+    ]
+   ]
+  },
   "dolar": {
    "anterior": 5.6474,
    "pontos": [
@@ -59,11 +88,35 @@
     ],
     [
      "10:05",
-     5.6745
+     5.677
     ],
     [
-     "10:09",
-     5.6742
+     "10:10",
+     5.6754
+    ],
+    [
+     "10:15",
+     5.6789
+    ],
+    [
+     "10:20",
+     5.6731
+    ],
+    [
+     "10:25",
+     5.6724
+    ],
+    [
+     "10:30",
+     5.6722
+    ],
+    [
+     "10:35",
+     5.6706
+    ],
+    [
+     "10:38",
+     5.67
     ]
    ]
   },
@@ -78,6 +131,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.23
    },
    {
@@ -90,6 +144,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.08
    },
    {
@@ -103,6 +158,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.14
    },
    {
@@ -115,6 +171,7 @@
      "DI"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": 0.06
    },
    {
@@ -127,6 +184,7 @@
      "WIN"
     ],
     "tickers": [],
+    "ibov30": null,
     "dolar30": -0.0
    },
    {
@@ -139,7 +197,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.05
+    "ibov30": null,
+    "dolar30": -0.02
    },
    {
     "hora": "09:49",
@@ -151,7 +210,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.03
    },
    {
     "hora": "09:55",
@@ -163,7 +223,21 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.06
+   },
+   {
+    "hora": "10:00",
+    "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "10:01",
@@ -175,7 +249,8 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "10:04",
@@ -187,7 +262,8 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": null
+    "ibov30": null,
+    "dolar30": 0.1
    },
    {
     "hora": "10:05",
@@ -202,6 +278,88 @@
      "B3SA3",
      "CVCB3"
     ],
+    "ibov30": null,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "10:05",
+    "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.08
+   },
+   {
+    "hora": "10:14",
+    "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+    "impacto": "medio",
+    "ativos": [
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:18",
+    "titulo": "Dólar sobe e ações de mercados emergentes caem com ataque a Cuba e restrições a chips",
+    "fonte": "Bloomberg Línea",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORVNtYVFRNXhqZnVIWUxyZzVjS3JkQzNRS25PMDZFX0Q4Nlc0YlRXaHdaT1ctMElJMWtQRi01d1ptQTh3Y1NEN1R2SHFYdnpOclNNUE1pZDdFQVZoTFZHdmdNRFlvcXB3OVVYUkdWc200UEZLZ2tZTTkxRmgzV0xKX0d6RzFFdlM5S2RiOU1YM01vbEk0bzNsalVaSFR3dGNGWjVFN1EwOERkV2FXLTA3c09mY2lodFJiX092Ujd0bGxuOGx6eHkyWNIB3AFBVV95cUxOR0VVd2pHRWcyNFJRUTVlV21CTGRqTlFpR1dGQ2VPbk1adHFmeUN1ODBGd0FJOW42WWtBbkx0QnZ6ZTFpMExIUzFSYldjNk9wdVAteV9Zc1dLVVVfVk5ldlFvbU9Pbi1TTVN2VnpaNDFNXzF4U1YxSzhDSkI0VUd0eXh1M3ZBVDZVV0JOOVBWaVhyR3F4Sko3cTluNFVCbl9RRGpwX0RrTWphTjFJM0ppdVJmZ3JfejFTVTc2SlExalgwdEhkTW45bEJHeEN6SDN0bUR2TjNjT0xmaW5X?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:19",
+    "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWEtsUmpBMFJ5aENsWjlzMURvWlRuSmtJV1pUTkpnaHBBODcyUm1KQkptYVBYQUU4TDl4RHF4YWxnY0JGZmJuRVMwMkp5cW52bnBNbVpsQjRHQmhGcHlUNzN5MzNfa2F6VzdzTk12WDd4X2w1YmJ5WGFtUEU3bk1xR21Mcllqb1FtNmhuaThDVDVxUl9QUDlNVXEybHd0S3BIZlBVS3dXYm9fNW1Gal96NzZEekFScGFzTTY1eV8zQ3hpdnRYZEVBUTk3cXN6SEhxcFhUN1B4Nk9hZGtnMDR2NDVWeV90WGNHQlBTTnA5RWhFcUVLV3fSAYQCQVVfeXFMTjhmV3E2dE82YmctNWt3dGFWQUVsVW82TEJnVEw5RmhJbWtieVlKRFVjMWRLSkFuRzdodG1MQ0V6bWJIUUhQVXIyQnplem5pQ0d6QlctRkdfMHpPeVZJVXRBRXEwOTR1NnFGVGFpeUxid0hMaHd5anF1V1pKaXBnekcwMmd2Mm9HR1FfN19BTkRNc24wQjhiYlB4bXJrQV94UWVfN0ZpOWZhNmozZzNrcTlWMkZWUkw0SmZPektJa0FCVmxYamcxUk9BR19ueElydm5JNklrLWdadEY3ak0zYldaR1ZuWkhaOENpNGxPMEs5Z3J6QkRWeVpfNGNlelR6SUdNS1o?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:25",
+    "titulo": "Ibovespa recua nos primeiros negócios com aumento de tensão geopolítica",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbXNoQm9vZG9wblNjZnZMMi0xenpGN0FQVXd4eUZ1a3pxQWhyZDQ1OTVfWk93SUE3R0VfWUhmbkFDd1Vnbno2VUROczVKd0VjOTQ3dWRRR1FINHNZV0dpNnA4SVpldV82b2dWUGRDNVpZQWtvdzhkSm85QWdrS2dDcGFnU0JZS1ZUWnl0X0t5VVlMVWF0SU1neXk5WDUyU2VIRUhfbnIzOTB1MlQ3Wm1B0gG0AUFVX3lxTE16RkRzWFhQLUhJVzdGOC1iLWpRUjhnQThsU1U3T0t6c2NvWWVfaTJCeGRkOFRGSEpYMWxubnZYWFFpTXJncWpvOFk4VW1sYWFGWUlvTTY3bjh0TW5UNUM5VTJQeVZYazUzc3d3Z19fZ2R5OWstTmJjZWJxZ3c5dzN3WkVmd2g1bmh5d3M5dFl1ZnhOVnY0Z1g1VWp2U0xFRXpORzB0MmptTWZyMHh2VWI2ejVRcg?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "10:35",
+    "titulo": "Ibovespa cai mais de 1% com último Boletim Focus e ataque dos EUA a Cuba; 5 coisas para saber antes de investir hoje (28)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZzhjbWJvSl9Gb0pGVFd5WmM5QVB2NnBBN1BhNVZFUjhXTVpyanZNYzB1c3ROVzFSckR4MzBrZWRnR200QmN0V19PZGk1OFpGdl9JcTYxVkkxZXFqS0NWN05CejZjejhWT3hCT1RRR3JKSUE2alJqRk82c3ZpNUJmLWZPNzRqa3RfYi1yZW96d0J5eW93dm10QkV0eTBiVXU0ejVNSURWb2ctQlU1QWwxSTdzb3B5dm9HcGt3X0lXUWpFSWZIZVd5OW5JYWtXWWVJTkxGbm9jTTlZRnE0bDFtQkhBMXFPbl9D?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
     "dolar30": null
    }
   ]
@@ -517,6 +675,17 @@
    "tickers": []
   },
   {
+   "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "publicado": "2026-12-28T10:00-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar sobe com cenário de maior cautela após ataque dos EUA contra Cuba",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY28zSDRPZTBfWnEwd2E4cV9yZ29XOXpCdl9sdGRqSHpkVC1adTgtMENMc1Q5dnR4TnNFRm9BNTVycjJfanladThDYnZ3NHI4aVcwNUZYT1BRNC1kdmRwRnZkQTFvMHV4SDgtOTJ6cU5ENE9hUWNhOXZwSHhBa3c5TDJnVGJsdy0xRTE0S1djNXhodw?oc=5",
@@ -551,14 +720,78 @@
     "B3SA3",
     "CVCB3"
    ]
+  },
+  {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTlhxX0llOWdaZ0E0UmhENlhxQlhpcGdQM21XUUtqLTVSQVlESTJMZzVzMVlNazlURURYOU5VenBhNlczV1k2ZlhldVlUMnpZZ3pLRTlrdEREQ0dhSUJfQlI0VzhLYkp1S2ZTX1pqSWExc0JZLXNEZFBlZ2RRRFNpdzY1TmhuTHhMcDBnQ1BhRGhObjBRV255dHd5SlFvSEVmdWlsTzNxVUVEMmYtakJrek5iZ01XNEJTUDctamg1WktHQVdLN0pLOFBYTkx1elhkVF8ybWo0QU9lNkhDN1B5TXY2TWJrWElkVi1qWFdmSEhPcXpKLUZKZNIBhwJBVV95cUxNSUNuYmJITmtoMC1ZclFDZkVSTlFDRlZSM2g0ejVUczR6eDl3RHFXVF9NOTZSRHVMMUN5blU5T0wyb1lZUFdQNlFEZnV5ekpiTldKZXlvRU1nSjZHRnBHVjBpZTdHaGhRN3pXV1BMNjAxY3VlMWZ3WFVXSFZjQTA1cWZHZHdTTVBJY0pmeFlBNlQ5RS1TVGFHcW5MZkhPcnV4T2M4MzNQMEtQZmJjdDhYSDFFOWtISU9VbDhwdFU5SEo2TVNmOHpSWGNBYXFOdFpRd0NUdjRJT3pEN0NLZ2w1WWJFejRyUUM1NG5XWHB0OXVCNW9LLXJsYUlwZzFOaWpMN1hMeFVVYw?oc=5",
+   "publicado": "2026-12-28T10:05-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+   "publicado": "2026-12-28T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe e ações de mercados emergentes caem com ataque a Cuba e restrições a chips",
+   "fonte": "Bloomberg Línea",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORVNtYVFRNXhqZnVIWUxyZzVjS3JkQzNRS25PMDZFX0Q4Nlc0YlRXaHdaT1ctMElJMWtQRi01d1ptQTh3Y1NEN1R2SHFYdnpOclNNUE1pZDdFQVZoTFZHdmdNRFlvcXB3OVVYUkdWc200UEZLZ2tZTTkxRmgzV0xKX0d6RzFFdlM5S2RiOU1YM01vbEk0bzNsalVaSFR3dGNGWjVFN1EwOERkV2FXLTA3c09mY2lodFJiX092Ujd0bGxuOGx6eHkyWNIB3AFBVV95cUxOR0VVd2pHRWcyNFJRUTVlV21CTGRqTlFpR1dGQ2VPbk1adHFmeUN1ODBGd0FJOW42WWtBbkx0QnZ6ZTFpMExIUzFSYldjNk9wdVAteV9Zc1dLVVVfVk5ldlFvbU9Pbi1TTVN2VnpaNDFNXzF4U1YxSzhDSkI0VUd0eXh1M3ZBVDZVV0JOOVBWaVhyR3F4Sko3cTluNFVCbl9RRGpwX0RrTWphTjFJM0ppdVJmZ3JfejFTVTc2SlExalgwdEhkTW45bEJHeEN6SDN0bUR2TjNjT0xmaW5X?oc=5",
+   "publicado": "2026-12-28T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWEtsUmpBMFJ5aENsWjlzMURvWlRuSmtJV1pUTkpnaHBBODcyUm1KQkptYVBYQUU4TDl4RHF4YWxnY0JGZmJuRVMwMkp5cW52bnBNbVpsQjRHQmhGcHlUNzN5MzNfa2F6VzdzTk12WDd4X2w1YmJ5WGFtUEU3bk1xR21Mcllqb1FtNmhuaThDVDVxUl9QUDlNVXEybHd0S3BIZlBVS3dXYm9fNW1Gal96NzZEekFScGFzTTY1eV8zQ3hpdnRYZEVBUTk3cXN6SEhxcFhUN1B4Nk9hZGtnMDR2NDVWeV90WGNHQlBTTnA5RWhFcUVLV3fSAYQCQVVfeXFMTjhmV3E2dE82YmctNWt3dGFWQUVsVW82TEJnVEw5RmhJbWtieVlKRFVjMWRLSkFuRzdodG1MQ0V6bWJIUUhQVXIyQnplem5pQ0d6QlctRkdfMHpPeVZJVXRBRXEwOTR1NnFGVGFpeUxid0hMaHd5anF1V1pKaXBnekcwMmd2Mm9HR1FfN19BTkRNc24wQjhiYlB4bXJrQV94UWVfN0ZpOWZhNmozZzNrcTlWMkZWUkw0SmZPektJa0FCVmxYamcxUk9BR19ueElydm5JNklrLWdadEY3ak0zYldaR1ZuWkhaOENpNGxPMEs5Z3J6QkRWeVpfNGNlelR6SUdNS1o?oc=5",
+   "publicado": "2026-12-28T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua nos primeiros negócios com aumento de tensão geopolítica",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbXNoQm9vZG9wblNjZnZMMi0xenpGN0FQVXd4eUZ1a3pxQWhyZDQ1OTVfWk93SUE3R0VfWUhmbkFDd1Vnbno2VUROczVKd0VjOTQ3dWRRR1FINHNZV0dpNnA4SVpldV82b2dWUGRDNVpZQWtvdzhkSm85QWdrS2dDcGFnU0JZS1ZUWnl0X0t5VVlMVWF0SU1neXk5WDUyU2VIRUhfbnIzOTB1MlQ3Wm1B0gG0AUFVX3lxTE16RkRzWFhQLUhJVzdGOC1iLWpRUjhnQThsU1U3T0t6c2NvWWVfaTJCeGRkOFRGSEpYMWxubnZYWFFpTXJncWpvOFk4VW1sYWFGWUlvTTY3bjh0TW5UNUM5VTJQeVZYazUzc3d3Z19fZ2R5OWstTmJjZWJxZ3c5dzN3WkVmd2g1bmh5d3M5dFl1ZnhOVnY0Z1g1VWp2U0xFRXpORzB0MmptTWZyMHh2VWI2ejVRcg?oc=5",
+   "publicado": "2026-12-28T10:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa cai mais de 1% com último Boletim Focus e ataque dos EUA a Cuba; 5 coisas para saber antes de investir hoje (28)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZzhjbWJvSl9Gb0pGVFd5WmM5QVB2NnBBN1BhNVZFUjhXTVpyanZNYzB1c3ROVzFSckR4MzBrZWRnR200QmN0V19PZGk1OFpGdl9JcTYxVkkxZXFqS0NWN05CejZjejhWT3hCT1RRR3JKSUE2alJqRk82c3ZpNUJmLWZPNzRqa3RfYi1yZW96d0J5eW93dm10QkV0eTBiVXU0ejVNSURWb2ctQlU1QWwxSTdzb3B5dm9HcGt3X0lXUWpFSWZIZVd5OW5JYWtXWWVJTkxGbm9jTTlZRnE0bDFtQkhBMXFPbl9D?oc=5",
+   "publicado": "2026-12-28T10:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
-  {
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQTDFIeXJuNjl2aDYyc3pnYmpFaTFVVE5CT2NQNGZrUU9DSFdfWlhxUzZ2MUFHWS1wWmVNNFFfOWtrRmNSaXRUMFFKcnE2Nlh2XzlXekljby0zNVVJc3lRZHR0RUNfM2JYQUZlSmRlVHBlZi1Wd2xSU1duRXRPdFVHeERGN1VEUl9penhidU1wQldTSUY2VGJUci1lOFBYMTNZZ3d6dzFPMXBWdkItTC1jNTVla3hTV29BU0RtcnZ6NEh1TTVkOGFGdUJFQ3B2c0tCSEJrUjVndnNfbGhzazRPanQzZzYtbHRKc2dybTM3b1VTUQ?oc=5",
-   "titulo": "A ilusão da proteção cambial: como investir em dólar para salvar o patrimônio da inflação",
-   "em": "2026-12-27T13:28:41+00:00"
-  },
   {
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trump-chama-o-fed-de-maior-inimigo-dos-eua-a-frente-da-china-ou-da-russia.shtml",
    "titulo": "Trump chama o Fed de 'maior' inimigo dos EUA, à frente da China ou da Rússia",
@@ -575,7 +808,7 @@
    "em": "2026-12-28T11:00:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-28T10:08-03:00",
+ "atualizado_em": "2026-12-28T10:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -590,6 +823,63 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Ibovespa cai mais de 1% com último Boletim Focus e ataque dos EUA a Cuba; 5 coisas para saber antes de investir hoje (28)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZzhjbWJvSl9Gb0pGVFd5WmM5QVB2NnBBN1BhNVZFUjhXTVpyanZNYzB1c3ROVzFSckR4MzBrZWRnR200QmN0V19PZGk1OFpGdl9JcTYxVkkxZXFqS0NWN05CejZjejhWT3hCT1RRR3JKSUE2alJqRk82c3ZpNUJmLWZPNzRqa3RfYi1yZW96d0J5eW93dm10QkV0eTBiVXU0ejVNSURWb2ctQlU1QWwxSTdzb3B5dm9HcGt3X0lXUWpFSWZIZVd5OW5JYWtXWWVJTkxGbm9jTTlZRnE0bDFtQkhBMXFPbl9D?oc=5",
+   "publicado": "2026-12-28T10:35-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa recua nos primeiros negócios com aumento de tensão geopolítica",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbXNoQm9vZG9wblNjZnZMMi0xenpGN0FQVXd4eUZ1a3pxQWhyZDQ1OTVfWk93SUE3R0VfWUhmbkFDd1Vnbno2VUROczVKd0VjOTQ3dWRRR1FINHNZV0dpNnA4SVpldV82b2dWUGRDNVpZQWtvdzhkSm85QWdrS2dDcGFnU0JZS1ZUWnl0X0t5VVlMVWF0SU1neXk5WDUyU2VIRUhfbnIzOTB1MlQ3Wm1B0gG0AUFVX3lxTE16RkRzWFhQLUhJVzdGOC1iLWpRUjhnQThsU1U3T0t6c2NvWWVfaTJCeGRkOFRGSEpYMWxubnZYWFFpTXJncWpvOFk4VW1sYWFGWUlvTTY3bjh0TW5UNUM5VTJQeVZYazUzc3d3Z19fZ2R5OWstTmJjZWJxZ3c5dzN3WkVmd2g1bmh5d3M5dFl1ZnhOVnY0Z1g1VWp2U0xFRXpORzB0MmptTWZyMHh2VWI2ejVRcg?oc=5",
+   "publicado": "2026-12-28T10:25-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWEtsUmpBMFJ5aENsWjlzMURvWlRuSmtJV1pUTkpnaHBBODcyUm1KQkptYVBYQUU4TDl4RHF4YWxnY0JGZmJuRVMwMkp5cW52bnBNbVpsQjRHQmhGcHlUNzN5MzNfa2F6VzdzTk12WDd4X2w1YmJ5WGFtUEU3bk1xR21Mcllqb1FtNmhuaThDVDVxUl9QUDlNVXEybHd0S3BIZlBVS3dXYm9fNW1Gal96NzZEekFScGFzTTY1eV8zQ3hpdnRYZEVBUTk3cXN6SEhxcFhUN1B4Nk9hZGtnMDR2NDVWeV90WGNHQlBTTnA5RWhFcUVLV3fSAYQCQVVfeXFMTjhmV3E2dE82YmctNWt3dGFWQUVsVW82TEJnVEw5RmhJbWtieVlKRFVjMWRLSkFuRzdodG1MQ0V6bWJIUUhQVXIyQnplem5pQ0d6QlctRkdfMHpPeVZJVXRBRXEwOTR1NnFGVGFpeUxid0hMaHd5anF1V1pKaXBnekcwMmd2Mm9HR1FfN19BTkRNc24wQjhiYlB4bXJrQV94UWVfN0ZpOWZhNmozZzNrcTlWMkZWUkw0SmZPektJa0FCVmxYamcxUk9BR19ueElydm5JNklrLWdadEY3ak0zYldaR1ZuWkhaOENpNGxPMEs5Z3J6QkRWeVpfNGNlelR6SUdNS1o?oc=5",
+   "publicado": "2026-12-28T10:19-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe e ações de mercados emergentes caem com ataque a Cuba e restrições a chips",
+   "fonte": "Bloomberg Línea",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORVNtYVFRNXhqZnVIWUxyZzVjS3JkQzNRS25PMDZFX0Q4Nlc0YlRXaHdaT1ctMElJMWtQRi01d1ptQTh3Y1NEN1R2SHFYdnpOclNNUE1pZDdFQVZoTFZHdmdNRFlvcXB3OVVYUkdWc200UEZLZ2tZTTkxRmgzV0xKX0d6RzFFdlM5S2RiOU1YM01vbEk0bzNsalVaSFR3dGNGWjVFN1EwOERkV2FXLTA3c09mY2lodFJiX092Ujd0bGxuOGx6eHkyWNIB3AFBVV95cUxOR0VVd2pHRWcyNFJRUTVlV21CTGRqTlFpR1dGQ2VPbk1adHFmeUN1ODBGd0FJOW42WWtBbkx0QnZ6ZTFpMExIUzFSYldjNk9wdVAteV9Zc1dLVVVfVk5ldlFvbU9Pbi1TTVN2VnpaNDFNXzF4U1YxSzhDSkI0VUd0eXh1M3ZBVDZVV0JOOVBWaVhyR3F4Sko3cTluNFVCbl9RRGpwX0RrTWphTjFJM0ppdVJmZ3JfejFTVTc2SlExalgwdEhkTW45bEJHeEN6SDN0bUR2TjNjT0xmaW5X?oc=5",
+   "publicado": "2026-12-28T10:18-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Focus: mercado financeiro volta a elevar projeção para fechamento da inflação deste ano",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/focus-mercado-financeiro-projecao-fechamento-inflacao-2026/",
+   "publicado": "2026-12-28T10:14-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "CVC (CVCB3) recebe prazo da B3 para deixar condição de ‘penny stock’",
    "fonte": "Money Times",
@@ -620,6 +910,17 @@
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY28zSDRPZTBfWnEwd2E4cV9yZ29XOXpCdl9sdGRqSHpkVC1adTgtMENMc1Q5dnR4TnNFRm9BNTVycjJfanladThDYnZ3NHI4aVcwNUZYT1BRNC1kdmRwRnZkQTFvMHV4SDgtOTJ6cU5ENE9hUWNhOXZwSHhBa3c5TDJnVGJsdy0xRTE0S1djNXhodw?oc=5",
    "publicado": "2026-12-28T10:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "publicado": "2026-12-28T10:00-03:00",
    "impacto": "medio",
    "ativos": [
     "WDO"
@@ -683,49 +984,12 @@
    "tickers": []
   },
   {
-   "titulo": "Preços do petróleo se estabilizam após alta repentina com ataque dos EUA a Cuba",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONDAtdzNQck92UE5aMUttUUljUkNBcFh2ajZnME9ETk1jdnNNTGhVejZMUHRSYjZaRFJLbTR6S3hyVVRFQjhEanBuZnE0NnRvTXF4a0xDckFvMFY5MGNHM0xOZmZHOUV1TUJEQlJsR0QzbEd0YXhUdGotQjZOYUpmY253UEppeWVaVld2dzlFeVhENm1W?oc=5",
-   "publicado": "2026-12-28T09:14-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Economistas elevam expectativa para inflação e reduzem projeção para PIB em 2026",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMW9JNFcwaDJIVld0bWk4S0hNa2tZNDJTS1NaY2xzczEtM3FqWTdTb2tycG9YdnNIRHBsUzFTQXFXeUpoYUU3MkJCbUhNbjVhZjVBMnRBTUNNdGNHdXBXQjNaUGxrTVJXaGZnOW9oWVVpY05RaVZ0ZWxHRmtud3I5VDd4bzFXWDYzZ0hsVmQ5VFlLYk0wZGFqR0RWYmtxSDFHajNHbEx0c0JER0trTnowM3pMLU96c2VqRER0T2N3VXZ0bkFSWXVqWnNJZHhRQVEyb0VobmZR?oc=5",
    "publicado": "2026-12-28T09:07-03:00",
    "impacto": "alto",
    "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Santander, PRIO, CSN e mais ações para acompanhar hoje",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNc3N1UTZwOUJndi1rRTc1aE54UjNEbkUtbDRsblJqaTR1VExaZWZVS3p4UjB0N0x5enJNekdDMTIwN19HUUQ5Ty1jUFFad01tVHpib1RJY3p5UjYtQXVONmYtZDF0VnFyNFByUlBZY1UyYnhQNWZac1BwQ1lVM1NTR3hsaTg5US1DZFpiWElJdHpkc0N6c3fSAZsBQVVfeXFMTmFBV2dsTFE5SFZreW45ajZxeFhPSDEzb3dfajIyUHk2MkQwOUJoS0k2RmZlcUJQOWp5UXA5VVMzRm9NYnNYdFRFX2tBMUYxcTRfQUZ2RWstTU8xR05fV0h4d2hZNEtqTVlBeWpINmVubkdaMlBjNVZsZkFlb3JuUDBtbEt3Mm9oT1V5NmVHSEd5dFY4LXViNFExeW8?oc=5",
-   "publicado": "2026-12-28T08:48-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "PRIO3"
-   ]
-  },
-  {
-   "titulo": "Tempo real: Ibovespa reage ao último Boletim Focus de 2026 e ao ataque dos EUA a Cuba",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOU21pU280S2dDWlJrVE9jUlpuU19jMVFPeHdmTmFmNG05WDJvMnNKcGNPekVrZk42ai1RRUJ3Um9aMzJkOXpKbUJ0TFBEYk00M0pkVEVfazI0NkF0bGNGeTQ3V1MxYld6RG9ZT095MTZvQQ?oc=5",
-   "publicado": "2026-12-28T08:12-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
     "DI"
    ],
    "tickers": []
