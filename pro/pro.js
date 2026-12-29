@@ -2315,10 +2315,19 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const TABBAR = [['visao', 'Início', I.home], ['market', 'Mercado', I.mkt], ['desk', 'Trading', I.desk], ['favoritos', 'Ativos', I.lupa]];
     /* ---------- visual Terminal: Central + 3 áreas (Patrimônio, Day Trade, Fit) + ferramentas ---------- */
     const AREAS = [{ id: 'central', nome: 'Central', ico: I.grade, go: 'central', grupos: ['central'] }, { id: 'patrimonio', nome: 'Patrimônio', ico: I.wealth, go: 'patrimonio', grupos: ['investimentos'] },
-        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'desk', grupos: ['trader', 'mi'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
+        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'market', grupos: ['mi', 'trader'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
     const FERRAM = [['inicio', 'Visão geral clássica'], ['research', 'Research'], ['ai', 'Laboratório'], ['sistema', 'Configurações']];
-    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Day Trade', mi: 'Mercado' };
+    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Trading', mi: 'Mercado' };
     const areaDe = m => (AREAS.find(a => m && m.grupo && a.grupos.includes(m.grupo.id)) || { id: 'ferramentas' }).id;
+    /* Day Trade (pedido do dono, 29/12/2026): abre no Mercado, com todas as abas à vista, sem menu e sem rolar de lado.
+       Abaixo de 1024 px (sem o menu lateral) aparece também a troca Mercado | Trading. */
+    const ABA_CURTA = { regimes: 'Regime', mapa: 'Heatmap', correlacoes: 'Correlação', fluxo: 'Fluxos', cenarios: 'Cenários', inteligencia: 'Lectnex AI' };
+    const noDayTrade = m => terminal() && areaDe(m) === 'daytrade';
+    function navDayTrade(m) {
+        const itens = m.grupo.itens.filter(([id]) => MOD[id] && MOD[id].ok), gs = AREAS.find(a => a.id === 'daytrade').grupos.map(gid => GRUPOS.find(g => g.id === gid));
+        return `<div class="dt-nav noprint"><nav class="dt-troca" aria-label="Partes do Day Trade">${gs.map(g => `<a href="#/${g.itens[0][0]}" class="${g === m.grupo ? 'on' : ''}"${g === m.grupo ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(NOME_GRUPO_T[g.id])}</span></a>`).join('')}</nav>
+            <nav class="dt-abas r${itens.length % 3}" aria-label="Abas: ${esc(NOME_GRUPO_T[m.grupo.id])}">${itens.map(([id, nome]) => `<a href="#/${id}" class="${id === m.id ? 'on' : ''}"${id === m.id ? ' aria-current="page"' : ''}${ABA_CURTA[id] ? ` title="${esc(nome)}"` : ''}>${esc(ABA_CURTA[id] || nome)}</a>`).join('')}</nav></div>`;
+    }
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
@@ -2408,6 +2417,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // v2.1: no celular o título completo da página fica na área de conteúdo (o cabeçalho mantém só marca e controles)
     function tituloCel(m) {
         const g = m.grupo; if (!g) return '';
+        // no Day Trade a troca e as abas acima já dizem onde se está: fica só o nome da aba
+        if (noDayTrade(m)) return `<div class="pg-tit pg-dt"><button type="button" class="estrela pg-fav" data-fav aria-pressed="false">${I.estrela}</button><h1>${esc(m.nome)}</h1></div>`;
         const principal = g.itens[0][0] === m.id, sec = SEC_CURTO[g.id] || g.nome, tit = principal ? g.nome : m.nome;
         return `<div class="pg-tit">${terminal() ? `<button type="button" class="estrela pg-fav" data-fav aria-pressed="false">${I.estrela}</button>` : ''}<span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
     }
@@ -2446,7 +2457,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
     function guardarTela() { const main = $('main'); if (!ATUAL_H || !main.firstChild) return; const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild); VIEW.set(ATUAL_H, { f, t: Date.now(), y: window.scrollY }); }
-    function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
+    function esqueleto(m) { return `${noDayTrade(m) ? navDayTrade(m) : ''}<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
     function posRender(m) {
         const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if (DADOS && (PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
@@ -2470,7 +2481,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); clearTimeout(lento); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        $('main').innerHTML = noDayTrade(m) ? navDayTrade(m) + tituloCel(m) + html : (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
