@@ -5,7 +5,7 @@ const igual = (a, b, msg) => { if (Math.abs(a - b) > 1e-6) { falhas++; console.l
 const m = (data, tipo, extra) => Object.assign({ ativo_id: 'A', carteira_id: 'C1', data, tipo }, extra);
 // compras com taxas → preço médio
 let p = posicoes([m('2026-01-10', 'compra', { quantidade: 100, preco: 10, taxas: 5 }), m('2026-02-10', 'compra', { quantidade: 100, preco: 12, taxas: 5 })]).get('A');
-igual(p.qtd, 200, 'quantidade após 2 compras'); igual(p.custo, 2210, 'custo inclui taxas'); igual(p.pm, 11.05, 'preço médio ponderado');
+igual(p.qtd, 201, 'PROVA: falha de propósito no PRO'); igual(p.custo, 2210, 'custo inclui taxas'); igual(p.pm, 11.05, 'preço médio ponderado');
 // venda parcial: resultado realizado e preço médio inalterado
 p = posicoes([m('2026-01-10', 'compra', { quantidade: 200, preco: 11.05 }), m('2026-03-10', 'venda', { quantidade: 50, preco: 13, taxas: 2.5 })]).get('A');
 igual(p.qtd, 150, 'quantidade após venda'); igual(p.realizado, 95, 'lucro realizado = 50×13 − 2,50 − 50×11,05'); igual(p.pm, 11.05, 'preço médio não muda na venda');
