@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T14:08-03:00",
+  "atualizado_em": "2026-12-29T14:38-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     168225.0
+     168229.0
     ],
     [
-     "13:53",
-     168224.0
+     "13:55",
+     168325.0
+    ],
+    [
+     "14:00",
+     168351.0
+    ],
+    [
+     "14:05",
+     168384.0
+    ],
+    [
+     "14:10",
+     168353.0
+    ],
+    [
+     "14:15",
+     168226.0
+    ],
+    [
+     "14:20",
+     168276.0
+    ],
+    [
+     "14:23",
+     168293.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.6777
+     5.6792
     ],
     [
-     "14:08",
+     "14:10",
+     5.6782
+    ],
+    [
+     "14:15",
      5.6787
+    ],
+    [
+     "14:20",
+     5.6745
+    ],
+    [
+     "14:25",
+     5.6744
+    ],
+    [
+     "14:30",
+     5.6745
+    ],
+    [
+     "14:35",
+     5.6742
+    ],
+    [
+     "14:38",
+     5.6752
     ]
    ]
   },
@@ -678,6 +726,21 @@
     "tickers": [],
     "ibov30": -0.1,
     "dolar30": 0.08
+   },
+   {
+    "hora": "14:24",
+    "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -988,6 +1051,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+   "publicado": "2026-12-29T14:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
   }
  ],
  "enviadas": [
@@ -1017,7 +1093,7 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T14:08-03:00",
+ "atualizado_em": "2026-12-29T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1030,6 +1106,19 @@
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+   "publicado": "2026-12-29T14:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
   {
    "titulo": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
    "fonte": "CNBC",
@@ -1085,43 +1174,6 @@
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/donos-de-franquias-de-restaurantes-nos-eua-vao-a-falencia-em-meio-a-inflacao-e-dividas.shtml",
    "publicado": "2026-12-29T11:55-03:00",
    "impacto": "medio",
-   "ativos": [
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Magazine Luiza nega acordo com JD.com, e ações recuam até 12,5%",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/magazine-luiza-nega-acordo-com-jdcom-e-acoes-recuam-ate-98.shtml",
-   "publicado": "2026-12-29T11:38-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
-  },
-  {
-   "titulo": "Lula comunica troca no comando do Banco do Brasil e diz querer reorganizar bancos públicos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-comunica-troca-no-banco-do-brasil-e-diz-querer-reorganizar-bancos-publicos.shtml",
-   "publicado": "2026-12-29T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
-  {
-   "titulo": "Desemprego recua a 5% em novembro e mantém pressão sobre o BC no combate à inflação",
-   "fonte": "Bloomberg Línea",
-   "url": "https://www.bloomberglinea.com.br/brasil/desemprego-recua-a-5-em-novembro-e-mantem-pressao-sobre-o-bc-no-combate-a-inflacao/",
-   "publicado": "2026-12-29T11:23-03:00",
-   "impacto": "alto",
    "ativos": [
     "DI"
    ],
