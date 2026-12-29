@@ -12,9 +12,12 @@ let falhas = 0; const ok = (c, m) => { if (!c) falhas++; console.log((c ? 'ok   
             const cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' }, pf.o)), p = await cx.newPage(), nome = `${pf.n}-${q}${tema === 'claro' ? '-claro' : ''}`;
             p.on('pageerror', e => ok(false, nome + ' pageerror: ' + e.message));
             await p.clock.install({ time: new Date(dia) }); await p.clock.resume();
+            await p.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } });
             await p.route(u => u.origin !== 'http://localhost:8766', r => r.abort());
+            // o Safari de teste trocaria http por https
+            await p.route('**/laboratorio.html*', async r => { const f = await r.fetch(); return r.fulfill({ response: f, body: (await f.text()).replace(/upgrade-insecure-requests;?/g, '') }); });
             const larg = async t => { const x = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(x <= 1, `${nome} ${t}: sem rolagem lateral (${x})`); };
-            const some = () => p.addStyleTag({ content: 'header,nav[class*="fixed"],.fixed,[class*="fixed"]{visibility:hidden!important}' });
+            const some = () => p.evaluate(() => document.querySelectorAll('body *').forEach(e => { const c = getComputedStyle(e).position; if (c === 'fixed') e.style.setProperty('display', 'none', 'important'); if (c === 'sticky') e.style.setProperty('position', 'static', 'important'); }));
             const temaJS = t => { document.documentElement.classList.toggle('dark', t === 'escuro'); };
             await p.goto(BASE + '?tab=rf'); await p.waitForTimeout(2500); await p.evaluate(temaJS, tema);
             await p.evaluate(() => document.getElementById('lab-panel-rf').scrollIntoView()); await p.waitForTimeout(500);
