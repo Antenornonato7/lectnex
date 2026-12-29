@@ -45,7 +45,7 @@ const serie = (de, ate, v) => { const L = []; for (let d = new Date(de + 'T12:00
                 }
                 if (t === 'ir-anual') ok(/Título com IR de 5% na fonte/.test(tx) && /separe em dois itens/.test(tx) && /Título isento \(CRI\/CRA\)/.test(tx), pf.n + ': códigos da declaração');
                 if (t === 'macro') ok(/283ª reunião/.test(tx) && /27\/01\/2027/.test(tx) && !/282ª/.test(tx), pf.n + ': Copom de dezembro e próxima em 27/01/2027');
-                if (t === 'cenarios') ok(/A próxima decisão sai em 27\/01\/2027/.test(tx), pf.n + ': cenários sem a prévia velha');
+                if (t === 'cenarios') ok(/A próxima decisão sai em 27\/01\/2027/.test(tx) && !(await p.locator('#main details', { hasText: 'A próxima decisão sai' }).count()), pf.n + ': cenários sem a prévia velha');
                 if (t === 'inteligencia') ok(/pela segunda reunião seguida/.test(tx), pf.n + ': resumo com a decisão de dezembro');
                 const larg = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(larg <= 1, `${pf.n} ${t}: sem rolagem lateral da página (${larg})`);
                 await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${OUT}/${pf.n}-${t}.png`, fullPage: true });
