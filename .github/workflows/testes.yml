@@ -84,6 +84,7 @@ jobs:
           node tests/pro/pregao.test.cjs
           node tests/pro/revisao.test.cjs
           node tests/pro/rf.test.cjs
+          node tests/pro/copom.test.cjs
           node tests/pro/proventos.test.cjs
       - name: PRO · abrir com sinal fraco
         run: node tests/pro/sinal.cjs chromium
