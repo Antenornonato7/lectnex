@@ -1,5 +1,9 @@
 name: Teste do site
 
+# Duas partes que rodam ao mesmo tempo, cada uma na sua máquina: "Site público" e "Lectnex PRO". Uma falha de um lado não esconde o
+# resultado do outro. A execução fica verde só quando as duas passam. Teste novo entra na parte que ele confere: tests/pro/ e
+# tests/supabase/ no PRO, o resto no site (tests/acoes_proventos.py fica no PRO porque só o PRO usa esses proventos).
+
 on:
   push:
     branches: [main]
@@ -39,7 +43,46 @@ jobs:
           sleep 180
           echo "::error::A execução do robô não começou."; exit 1
 
-  navegador:
+  site:
+    name: Site público
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Instalar Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
+          npx playwright install --with-deps --only-shell chromium
+      - name: Segredos fora do código e coletor de cotações
+        run: |
+          python3 tests/segredos_guarda.py
+          python3 tests/coletor_cotacoes.py
+          python3 tests/publicacao_parada.py
+          python3 tests/monitor_feriado.py
+          python3 tests/vigia_dominios.py
+          python3 tests/vigia_aviso.py
+          python3 tests/cambio_noticias.py
+          python3 tests/compilar_css.py
+          python3 tests/modelos_guarda.py
+      - name: Abrir todas as páginas
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node tests/smoke.cjs http://localhost:8766
+          node tests/primeira_tela_horarios.cjs http://localhost:8766
+          node tests/acessibilidade.cjs http://localhost:8766
+          node tests/pulo.cjs http://localhost:8766
+          node tests/dolar_provisorio.cjs http://localhost:8766
+
+  pro:
+    name: Lectnex PRO
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -53,32 +96,14 @@ jobs:
       - name: Instalar Chromium e WebKit
         run: |
           npm init -y >/dev/null
-          npm install --no-save --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
           npx playwright install --with-deps --only-shell chromium
           npx playwright install --with-deps webkit   # iPhone do tests/pro/blocos.cjs no motor do Safari
-      - name: Segredos fora do código e coletor de cotações
-        run: |
-          python3 tests/segredos_guarda.py
-          python3 tests/coletor_cotacoes.py
-          python3 tests/publicacao_parada.py
-          python3 tests/monitor_feriado.py
-          python3 tests/vigia_dominios.py
-          python3 tests/vigia_aviso.py
-          python3 tests/acoes_proventos.py
-          python3 tests/cambio_noticias.py
-          python3 tests/compilar_css.py
-          python3 tests/modelos_guarda.py
-      - name: Abrir todas as páginas
+      - name: PRO · gravação das preferências e cálculos
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 1
-          node tests/smoke.cjs http://localhost:8766
-          node tests/primeira_tela_horarios.cjs http://localhost:8766
-          node tests/acessibilidade.cjs http://localhost:8766
-          node tests/pulo.cjs http://localhost:8766
-          node tests/dolar_provisorio.cjs http://localhost:8766
-      - name: PRO · gravação das preferências e cálculos
-        run: |
+          python3 tests/acoes_proventos.py
           node tests/pro/gravacao.cjs http://localhost:8766
           node tests/pro/calc.test.cjs
           node tests/pro/pregao.test.cjs
@@ -110,15 +135,33 @@ jobs:
           bash tests/pro/rls.sh tests/pro/rls_proventos.sql
           bash tests/pro/rls.sh tests/pro/rls_funcoes.sql
           bash tests/pro/rls.sh tests/pro/rls_sessao_google.sql
-      - name: Avisar no Telegram se falhou
-        if: failure() && github.event_name == 'push'
+
+  # Um aviso só por execução, dizendo qual lado falhou. Fica separado para a chave do Telegram não passar pelas máquinas dos testes.
+  avisar:
+    name: Avisar no Telegram se falhou
+    needs: [site, pro]
+    if: failure() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Avisar
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
           LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MSG: ${{ github.event.head_commit.message }}
+          SITE: ${{ needs.site.result }}
+          PRO: ${{ needs.pro.result }}
         run: |
           [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
           case "$CHAT" in @*) exit 0;; esac
-          TXT=$(printf '🧪 Teste do site falhou depois da mudança:\n%s\n\nDetalhes: %s' "$(printf '%s' "$MSG" | head -1)" "$LINK")
+          case "$SITE/$PRO" in
+            failure/failure) QUEM='Os testes do site e do PRO falharam';;
+            failure/success) QUEM='O teste do site falhou (o do PRO passou)';;
+            success/failure) QUEM='O teste do PRO falhou (o do site passou)';;
+            failure/*) QUEM='O teste do site falhou (o do PRO não terminou)';;
+            *) QUEM='O teste do PRO falhou (o do site não terminou)';;
+          esac
+          TXT=$(printf '🧪 %s depois da mudança:\n%s\n\nDetalhes: %s' "$QUEM" "$(printf '%s' "$MSG" | head -1)" "$LINK")
           curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TXT" --data "disable_web_page_preview=true"
