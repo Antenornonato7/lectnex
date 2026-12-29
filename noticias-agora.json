@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T17:13-03:00",
+  "atualizado_em": "2026-12-29T17:16-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -339,7 +339,11 @@
     ],
     [
      "16:55",
-     168655.0
+     168607.0
+    ],
+    [
+     "17:00",
+     168352.0
     ]
    ]
   },
@@ -740,11 +744,11 @@
     ],
     [
      "17:10",
-     5.6786
+     5.6755
     ],
     [
-     "17:13",
-     5.6755
+     "17:15",
+     5.677
     ]
    ]
   },
@@ -1391,7 +1395,7 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T17:13-03:00",
+ "atualizado_em": "2026-12-29T17:16-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1399,6 +1403,7 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "Valor"
  ],
@@ -1414,6 +1419,20 @@
    ],
    "tickers": [
     "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa ganha força com Petrobras e bancos; dólar fica parado no penúltimo pregão do ano",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GSVhXcjVLdlFvclNFRXAxRDF2Y01XSE9EQzUwY1RHZTZoa0JyeUJUbUdiYmhXU0FDejNLQXpFRXNWVGtTUlltZVk3RDk4b1JIWElDR3g4R0NNQVFqaGZhczBXbGJwNHp6V0E0?oc=5",
+   "publicado": "2026-12-29T16:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
    ]
   },
   {
