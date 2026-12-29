@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T14:26-03:00",
+  "atualizado_em": "2026-12-29T14:28-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -207,11 +207,11 @@
     ],
     [
      "14:10",
-     168364.0
+     168388.0
     ],
     [
-     "14:11",
-     168361.0
+     "14:13",
+     168407.0
     ]
    ]
   },
@@ -480,11 +480,11 @@
     ],
     [
      "14:25",
-     5.6754
+     5.6728
     ],
     [
-     "14:26",
-     5.6755
+     "14:28",
+     5.674
     ]
    ]
   },
@@ -710,6 +710,21 @@
     "tickers": [],
     "ibov30": -0.1,
     "dolar30": 0.08
+   },
+   {
+    "hora": "14:24",
+    "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+    "fonte": "CNN Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
    }
   ]
  },
@@ -1020,6 +1035,19 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+   "publicado": "2026-12-29T14:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
   }
  ],
  "enviadas": [
@@ -1049,18 +1077,32 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T14:26-03:00",
+ "atualizado_em": "2026-12-29T14:28-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "InfoMoney"
  ],
  "noticias": [
+  {
+   "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
+   "publicado": "2026-12-29T14:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "BBAS3"
+   ]
+  },
   {
    "titulo": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
    "fonte": "CNBC",
