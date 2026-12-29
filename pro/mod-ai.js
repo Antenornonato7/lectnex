@@ -140,7 +140,7 @@
         id: 'inteligencia',
         async html(ctx) {
             const sims = ['^BVSP', 'BRL=X', 'ES=F', 'EWZ', 'BZ=F', '^VIX'];
-            const [qr, hr, amp, cal, cop] = await Promise.all([ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims } }).catch(() => ({})), ctx.sb.functions.invoke('cotacoes', { body: { simbolos: ['^BVSP'], historico: true, diario: true } }).catch(() => ({})), pub('amplitude'), pub('calendario'), pub('copom')]);
+            const [qr, hr, amp, cal, cop] = await Promise.all([ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims } }).catch(() => ({})), ctx.sb.functions.invoke('cotacoes', { body: { simbolos: ['^BVSP'], historico: true, diario: true } }).catch(() => ({})), pub('amplitude'), pub('calendario'), pub('copom')]), calC = await pub('copom-calendario');
             const q = (qr.data && qr.data.cotacoes) || {}, H = (hr.data && hr.data.historico && hr.data.historico['^BVSP']) || {}, d = Object.keys(H).sort(), v = d.map(k => H[k]);
             const mm = n => v.length >= n ? v.slice(-n).reduce((a, b) => a + b, 0) / n : null, p = v[v.length - 1], m50 = mm(50), m200 = mm(200);
             const tend = p && m50 && m200 ? (p > m50 && m50 > m200 ? 'de alta (acima das médias de 50 e 200 dias)' : p < m50 && m50 < m200 ? 'de baixa (abaixo das médias de 50 e 200 dias)' : 'indefinida (entre as médias de 50 e 200 dias)') : null;
@@ -154,7 +154,8 @@
                 [f('BRL=X', 'O dólar'), f('ES=F', 'o futuro do S&P'), f('EWZ', 'o EWZ'), f('BZ=F', 'o Brent')].filter(Boolean).join('; ').replace(/^./, c => c.toUpperCase()) + '.',
                 q['^VIX'] ? `VIX em ${ctx.num(q['^VIX'].preco, 1)}: ${q['^VIX'].preco > 25 ? 'medo elevado lá fora' : q['^VIX'].preco < 16 ? 'ambiente calmo lá fora' : 'nível de cautela normal'}.` : null,
                 ev.length ? `Agenda de hoje: ${ev.map(e => `${ctx.esc(e.hora || '')} ${ctx.esc(e.evento)}`).join('; ')}.` : 'Sem divulgações de alta importância hoje na agenda.',
-                cop ? `Selic em ${ctx.num(cop.selic_atual, 2)}%. ${ctx.esc((cop.expectativa && cop.expectativa.resumo) || '')}` : null,
+                cop ? (() => { const K = window.LXPRO_MERCADO, RC = K ? K.copomDatas(calC) : [], fs = K ? K.copomFase(cop, RC, hoje) : 'previa', px = RC.find(d => d >= hoje);
+                    return `Selic em ${ctx.num(cop.selic_atual, 2)}%. ${ctx.esc(fs === 'resultado' ? `${cop.resultado.titulo}.` : fs === 'previa' ? (cop.expectativa && cop.expectativa.resumo) || '' : `Dado da reunião de ${ctx.dBR(cop.data)}; a decisão seguinte ainda não entrou aqui.`)}${px ? ` Próxima decisão em ${ctx.dBR(px)}.` : ''}`; })() : null,
                 baseC ? `<b>Sua carteira</b> (posições com cotação): <span class="pv ${ctx.cls(varC)}">${ctx.brl(varC)}</span> hoje (${ctx.pct(varC / (baseC - varC) * 100)}).` : null
             ].filter(Boolean);
             return `${cab('Lectnex AI', 'Inteligência de mercado')}

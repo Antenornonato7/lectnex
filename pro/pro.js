@@ -594,7 +594,25 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const ipcaMensal = async ini => (CTX.cache.ipcaMes = await indiceMensal(433, ini));
     // debênture incentivada (Lei 12.431): isenta de IR para pessoa física; marcada em Renda fixa → Editar dados ou pelo nome
     const debIsenta = a => a.classe === 'debenture' && ((PREFS.rfIsentos || {})[a.id] ?? /INCENTIVAD|12\.?431/i.test(`${a.codigo} ${a.nome || ''}`));
-    // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
+    // Lei 15.588/2026 (arts. 36, 38 e 40, IV): LCI, LCA, LIG, CRI e CRA pagam 5% de IR na fonte sobre o rendimento da pessoa física desde 01/01/2027.
+    // Os emitidos E integralizados até 31/12/2026 seguem isentos até o fim, mesmo vendidos depois no mercado secundário: decide a emissão, não a compra.
+    // Sem a emissão informada (Renda fixa → Editar dados), vale a data de cada aplicação: comprado até 31/12/2026 só pode ter sido emitido até ali.
+    const IR5 = 0.05, IR5_DE = '2027-01-01', IR5_CL = ['lci_lca', 'cri_cra'];
+    const emissaoRF = a => (PREFS.rfEmissao || {})[a.id] || '';   // 'ate2026' | 'de2027' | '' (pela data da compra)
+    const pagaIR5 = (a, data) => IR5_CL.includes(a.classe) && (emissaoRF(a) ? emissaoRF(a) === 'de2027' : data >= IR5_DE);
+    // situação das aplicações que ainda estão na carteira em "ate" (resgates baixam primeiro as mais antigas): 'isento', 'ir5' ou 'misto'; null = outra classe
+    function tribRF(a, ate) {
+        if (!IR5_CL.includes(a.classe)) return null;
+        let L = [];
+        DB.movs.filter(m => m.ativo_id === a.id && (!ate || m.data <= ate)).sort((x, y) => x.data.localeCompare(y.data)).forEach(m => {
+            let q = Number(m.quantidade || 0);
+            if (['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo)) L.push({ q, p: pagaIR5(a, m.data) });
+            else if (['venda', 'transferencia_saida'].includes(m.tipo)) { for (const l of L) { const t = Math.min(l.q, q); l.q -= t; q -= t; } L = L.filter(l => l.q > 1e-9); }
+        });
+        const n = L.filter(l => l.p).length;
+        return !L.length ? (emissaoRF(a) === 'de2027' ? 'ir5' : 'isento') : n === L.length ? 'ir5' : n ? 'misto' : 'isento';
+    }
+    // IR regressivo da renda fixa pelo prazo de cada aplicação
     const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
     // IOF regressivo sobre o rendimento nos primeiros 29 dias corridos (dia 1 = 96% … dia 29 = 3%; do 30º em diante, zero)
     const IOF = [96, 93, 90, 86, 83, 80, 76, 73, 70, 66, 63, 60, 56, 53, 50, 46, 43, 40, 36, 33, 30, 26, 23, 20, 16, 13, 10, 6, 3];
@@ -644,19 +662,20 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (!avFeita) { while (k < fluxos.length && fluxos[k].data <= av.data) aplica(fluxos[k++]); ajustaAv(); }
         while (k < fluxos.length) aplica(fluxos[k++]);
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
-        const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
+        const cl5 = IR5_CL.includes(a.classe), n5 = lotes.filter(l => pagaIR5(a, l.data)).length, trib = !cl5 ? null : !n5 ? 'isento' : n5 === lotes.length ? 'ir5' : 'misto';
+        const isento = trib === 'isento' || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
         const dias = l => Math.round((new Date(ate) - new Date(l.data)) / 864e5);
         // IOF (CDB e LC) sobre o rendimento; o IR incide sobre o rendimento já sem o IOF. Debênture não entra: o Decreto 6.306/2007,
         // art. 32, § 2º, VI (redação do Decreto 7.487/2011) dá alíquota zero às debêntures do art. 52 da Lei 6.404, aos CRI e às Letras Financeiras
         const temIof = ['cdb', 'lc'].includes(a.classe) && !isento;
         const iofL = l => temIof && !l.inicial ? iofRegressivo(dias(l)) : 0;
         const iof = lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * iofL(l), 0);
-        const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * irRegressivo(dias(l)); }, 0);
+        const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * (cl5 ? (pagaIR5(a, l.data) ? IR5 : 0) : irRegressivo(dias(l))); }, 0);
         const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
         const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
         const ref = a.rf_indexador === 'igpm' ? `IGP-M até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
         return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · ${ref} · bruto${curva}`,
-            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR${iof > 0.005 ? ' e IOF' : ''} ≈ ${brl(bruto - ir - iof)} (tabela regressiva${iof > 0.005 ? `; IOF ${brl(iof)} nos primeiros 30 dias` : ''})`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR${iof > 0.005 ? ' e IOF' : ''} ≈ ${brl(bruto - ir - iof)} (${trib === 'ir5' ? '5% na fonte, Lei 15.588/2026' : trib === 'misto' ? '5% só nas aplicações de 2027 em diante, Lei 15.588/2026' : 'tabela regressiva'}${iof > 0.005 ? `; IOF ${brl(iof)} nos primeiros 30 dias` : ''})`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir, trib };
     }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
@@ -1060,7 +1079,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a) ? 'isento de IR' : 'líquido de IR ≈ ' + brl(DB.cot[a.id].liquido)}</div>` : ''}</td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${DB.cot[a.id].trib === 'isento' || debIsenta(a) ? 'isento de IR' : `líquido de IR${DB.cot[a.id].trib === 'ir5' ? ' (5%)' : DB.cot[a.id].trib === 'misto' ? ' (5% em parte)' : ''} ≈ ` + brl(DB.cot[a.id].liquido)}</div>` : IR5_CL.includes(a.classe) ? `<div class="small muted">${{ isento: 'isento de IR', ir5: 'IR de 5% no rendimento', misto: 'parte isenta, parte com IR de 5%' }[tribRF(a)]}</div>` : ''}</td>
                 <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
                 <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -1072,11 +1091,12 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                     <label>Fim da carência<input data-k="rf_carencia" type="date" value="${a.rf_carencia || ''}"></label>
                     ${a.classe === 'previdencia' ? `<label>CNPJ do fundo (atualiza pela cota da CVM)<input data-k="cnpj_fundo" maxlength="120" inputmode="search" list="lista-prev" value="${esc(a.cnpj_fundo ? mascCnpj(a.cnpj_fundo) : '')}" placeholder="00.000.000/0000-00 ou nome"></label>` : ''}
                     ${a.classe === 'debenture' ? `<label>Debênture incentivada (isenta de IR)<select data-p="isenta"><option value="nao"${debIsenta(a) ? '' : ' selected'}>Não</option><option value="sim"${debIsenta(a) ? ' selected' : ''}>Sim</option></select></label>` : ''}
+                    ${IR5_CL.includes(a.classe) ? `<label>Emissão do papel (define o IR)<select data-p="emissao"><option value="">Pela data da compra</option><option value="ate2026"${emissaoRF(a) === 'ate2026' ? ' selected' : ''}>Até 31/12/2026: isento</option><option value="de2027"${emissaoRF(a) === 'de2027' ? ' selected' : ''}>De 2027 em diante: IR de 5%</option></select></label>` : ''}
                     <label>Garantia do FGC<select data-k="rf_fgc"><option value="">—</option><option value="true" ${a.rf_fgc === true ? 'selected' : ''}>Sim</option><option value="false" ${a.rf_fgc === false ? 'selected' : ''}>Não</option></select></label>
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
-                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA, LC, debêntures, CRI e CRA</b> em % do CDI, prefixados ou IPCA+: valor bruto corrido pelo CDI diário ou pelo IPCA mensal do Banco Central (debêntures, CRI e CRA na curva, sem marcação a mercado) desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
+                <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA, LC, debêntures, CRI e CRA</b> em % do CDI, prefixados ou IPCA+: valor bruto corrido pelo CDI diário ou pelo IPCA mensal do Banco Central (debêntures, CRI e CRA na curva, sem marcação a mercado) desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. <b>LCI, LCA, LIG, CRI e CRA</b> emitidos de 01/01/2027 em diante pagam 5% de IR sobre o rendimento, descontado na fonte (Lei 15.588/2026); os emitidos e pagos até 31/12/2026 seguem isentos até o vencimento. Quem decide é a emissão: se você comprou em 2027 um papel emitido antes, informe em Editar dados. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
             ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<div class="panel" id="rf-cmp" style="margin-top:14px"></div><datalist id="lista-prev"></datalist>`;
         },
         dividendos() {
@@ -1380,16 +1400,17 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const cdi = CTX.cache.cdiDia, cdiAA = cdi ? (Math.pow(1 + cdi.tx[cdi.dias[cdi.dias.length - 1]] / 100, 252) - 1) * 100 : null;
         const ip = CTX.cache.ipcaMes, ks = ip ? Object.keys(ip.m).sort().slice(-12) : [], ip12 = ks.length === 12 ? (ks.reduce((x, k) => x * (1 + ip.m[k]), 1) - 1) * 100 : null;
         const C = Object.assign({ cdi: cdiAA != null ? +cdiAA.toFixed(2) : 14.9, ipca: ip12 != null ? +ip12.toFixed(2) : 4.5, dias: 720, valor: 10000,
-            a: { tipo: 'cdb', idx: 'cdi', taxa: 110 }, b: { tipo: 'lci_lca', idx: 'cdi', taxa: 92 } }, CTX.cache.cmp || {});
+            a: { tipo: 'cdb', idx: 'cdi', taxa: 110 }, b: { tipo: new Date().toLocaleDateString('sv-SE', BRT) >= IR5_DE ? 'lci_ir5' : 'lci_lca', idx: 'cdi', taxa: 92 } }, CTX.cache.cmp || {});
         const anual = o => o.idx === 'cdi' ? C.cdi / 100 * o.taxa / 100 : o.idx === 'ipca' ? (1 + C.ipca / 100) * (1 + o.taxa / 100) - 1 : o.taxa / 100;
-        const calc = o => { const aa = anual(o), bruto = C.valor * Math.pow(1 + aa, C.dias / 365), ganho = bruto - C.valor, ir = o.tipo === 'isento' || o.tipo === 'lci_lca' ? 0 : ganho * irRegressivo(C.dias), liq = bruto - ir; return { aa, bruto, ir, liq, aaLiq: Math.pow(liq / C.valor, 365 / C.dias) - 1 }; };
+        const aliq = o => o.tipo === 'lci_lca' ? 0 : o.tipo === 'lci_ir5' ? IR5 : irRegressivo(C.dias);
+        const calc = o => { const aa = anual(o), bruto = C.valor * Math.pow(1 + aa, C.dias / 365), ganho = bruto - C.valor, ir = ganho * aliq(o), liq = bruto - ir; return { aa, bruto, ir, liq, aaLiq: Math.pow(liq / C.valor, 365 / C.dias) - 1 }; };
         const A = calc(C.a), B = calc(C.b), venceA = A.liq >= B.liq, dif = Math.abs(A.liq - B.liq);
-        // taxa que um CDB precisaria pagar (em % do CDI) para empatar com a oferta isenta, no mesmo prazo
-        const equiv = o => { const R = calc(o); if (o.tipo !== 'lci_lca') return null; const alvoAA = Math.pow(1 + (R.liq / C.valor - 1) / (1 - irRegressivo(C.dias)), 365 / C.dias) - 1; return alvoAA / (C.cdi / 100) * 100; };
+        // taxa que um CDB precisaria pagar (em % do CDI) para empatar com a LCI/LCA (isenta ou com IR de 5%), no mesmo prazo
+        const equiv = o => { const R = calc(o); if (o.tipo === 'cdb') return null; const alvoAA = Math.pow(1 + (R.liq / C.valor - 1) / (1 - irRegressivo(C.dias)), 365 / C.dias) - 1; return alvoAA / (C.cdi / 100) * 100; };
         const eqA = equiv(C.a), eqB = equiv(C.b);
         const sel = (lado, k, ops) => `<select data-c="${lado}.${k}">${ops.map(([v, t]) => `<option value="${v}"${C[lado][k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
         const col = (lado, R, nome) => `<div class="pc-k${(lado === 'a') === venceA ? '" style="border-color:var(--gold)' : ''}"><b>${nome}</b>
-            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_lca', 'LCI, LCA, CRI, CRA (isento)']])}</label>
+            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_ir5', 'LCI, LCA, CRI, CRA de 2027 em diante (IR 5%)'], ['lci_lca', 'LCI, LCA, CRI, CRA até 2026 (isento)']])}</label>
             <label class="small">Indexador${sel(lado, 'idx', [['cdi', '% do CDI'], ['ipca', 'IPCA +'], ['pre', 'Prefixado (% a.a.)']])}</label>
             <label class="small">Taxa<input data-c="${lado}.taxa" type="number" step="0.05" inputmode="decimal" value="${C[lado].taxa}"></label>
             <div class="small" style="margin-top:6px">Bruto no vencimento: <b class="pv">${brl(R.bruto)}</b><br>IR: <span class="pv">${R.ir ? brl(R.ir) : 'isento'}</span><br>Líquido: <b class="pv ${(lado === 'a') === venceA ? 'pos' : ''}" style="font-size:16px">${brl(R.liq)}</b><br><span class="muted">${num(R.aaLiq * 100, 2)}% ao ano líquido</span>${(lado === 'a' ? eqA : eqB) != null ? `<br><span class="muted">equivale a um CDB de ${num(lado === 'a' ? eqA : eqB, 1)}% do CDI</span>` : ''}</div></div>`;
@@ -1400,7 +1421,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <label>IPCA ao ano (%)<input data-c="ipca" type="number" step="0.05" inputmode="decimal" value="${C.ipca}"></label></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">${col('a', A, 'Oferta A')}${col('b', B, 'Oferta B')}</div>
             <p style="margin:10px 0 0"><b class="gold">${venceA ? 'Oferta A' : 'Oferta B'}</b> rende <b class="pv">${brl(dif)}</b> a mais no prazo, já descontado o IR${dif < C.valor * 0.001 ? ' (praticamente empatadas)' : ''}.</p>
-            <p class="small muted" style="margin:6px 0 0">Mantém o CDI e o IPCA informados durante todo o prazo (${cdiAA != null ? 'CDI de hoje pelo Banco Central' : 'CDI aproximado'}${ip12 != null ? ', IPCA dos últimos 12 meses' : ''}). IR pela tabela regressiva (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima). Não considera IOF (resgate antes de 30 dias), FGC nem liquidez. Educacional, não é recomendação.</p>`;
+            <p class="small muted" style="margin:6px 0 0">Mantém o CDI e o IPCA informados durante todo o prazo (${cdiAA != null ? 'CDI de hoje pelo Banco Central' : 'CDI aproximado'}${ip12 != null ? ', IPCA dos últimos 12 meses' : ''}). IR pela tabela regressiva (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima); LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante pagam 5% (Lei 15.588/2026) e os anteriores são isentos. Não considera IOF (resgate antes de 30 dias), FGC nem liquidez. Educacional, não é recomendação.</p>`;
         box.querySelectorAll('[data-c]').forEach(el => el.addEventListener('change', () => {
             const [k1, k2] = el.dataset.c.split('.'), v = el.tagName === 'SELECT' ? el.value : Number(String(el.value).replace(',', '.'));
             CTX.cache.cmp = JSON.parse(JSON.stringify(C)); if (k2) CTX.cache.cmp[k1][k2] = v; else CTX.cache.cmp[k1] = v;
@@ -2419,7 +2440,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         favoritos: { lista: () => favLista(), add: (cod, nota) => favAdd(cod, nota) }, dolarProv: d => dolarProv(d),
         recarregarPatrimonio: () => carregarPatrimonio(), lerTudo, varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
-        sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
+        tribRF: (a, ate) => tribRF(a, ate), sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -2488,6 +2509,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 if ('cnpj_fundo' in upd && $('rf-ed-' + id).querySelector('[data-k="cnpj_fundo"]').value && !upd.cnpj_fundo) { alertar('CNPJ inválido: use os 14 números ou escolha o fundo na lista.'); b.disabled = false; return; }
                 b.disabled = true;
                 const isen = $('rf-ed-' + id).querySelector('[data-p="isenta"]'); if (isen) { PREFS.rfIsentos = PREFS.rfIsentos || {}; PREFS.rfIsentos[id] = isen.value === 'sim'; salvarPrefs(); }
+                const emis = $('rf-ed-' + id).querySelector('[data-p="emissao"]'); if (emis && emis.value !== emissaoRF({ id })) { PREFS.rfEmissao = PREFS.rfEmissao || {}; if (emis.value) PREFS.rfEmissao[id] = emis.value; else delete PREFS.rfEmissao[id]; salvarPrefs(); }
                 const { error } = await sb.from('pro_ativos').update(upd).eq('id', id);
                 if (error) { alertar(error.message); b.disabled = false; return; }
                 await carregarPatrimonio(); render();
