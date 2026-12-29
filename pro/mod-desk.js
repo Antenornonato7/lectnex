@@ -57,7 +57,7 @@
             <linearGradient id="gd${el.id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${COR.neg}" stop-opacity=".15"/><stop offset="1" stop-color="${COR.neg}" stop-opacity=".55"/></linearGradient></defs>`;
         tk.forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 && cfg.zero ? '#4B5563' : COR.line}" stroke-dasharray="${Math.abs(v) < 1e-9 && cfg.zero ? '4 4' : '0'}"/><text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="d-eixo">${fmt(v)}</text>`; });
         const xs = cfg.x || [], passo = Math.max(1, Math.ceil(xs.length / Math.max(2, Math.floor((W - L) / 80))));
-        xs.forEach((t, i) => { if (t && (i % passo === 0 || i === xs.length - 1) && !(i !== xs.length - 1 && xs.length - 1 - i < passo / 2)) s += `<text x="${X(i + n - xs.length).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === xs.length - 1 ? 'end' : 'middle'}" class="d-eixo">${t}</text>`; });
+        xs.forEach((t, i) => { if (t && (i % passo === 0 || i === xs.length - 1) && !(i !== xs.length - 1 && xs.length - 1 - i < passo * (cfg.folgaX || .5))) s += `<text x="${X(i + n - xs.length).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === xs.length - 1 ? 'end' : 'middle'}" class="d-eixo">${t}</text>`; });
         if (cfg.dd && cfg.dd.length > 1) { const z = Y(0), p = cfg.dd.map((v, i) => `${X(i + n - cfg.dd.length).toFixed(1)},${Y(v).toFixed(1)}`); s += `<path d="M${X(n - cfg.dd.length).toFixed(1)},${z.toFixed(1)}L${p.join('L')}L${X(n - 1).toFixed(1)},${z.toFixed(1)}Z" fill="url(#gd${el.id})" stroke="${COR.neg}" stroke-width="1" stroke-opacity=".8"/>`; }
         cfg.series.forEach((se, j) => {
             const pts = se.v.map((v, i) => v == null ? null : [X(i + n - se.v.length), Y(v)]).filter(Boolean); if (pts.length < 2) return;
@@ -83,6 +83,7 @@
         svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover); svg.addEventListener('pointerleave', sair);
         svg.addEventListener('touchmove', mover, { passive: true }); svg.addEventListener('touchend', () => setTimeout(sair, 1600));
     }
+    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js)
     // arco do score (0–100), como no velocímetro das telas aprovadas
     function gauge(v, rot) {
         const R = 70, cx = 90, cy = 88, ang = a => [cx + R * Math.cos(Math.PI * (1 - a)), cy - R * Math.sin(Math.PI * (1 - a))], arco = (a0, a1) => { const p0 = ang(a0), p1 = ang(a1); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
