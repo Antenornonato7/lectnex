@@ -2319,15 +2319,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const FERRAM = [['inicio', 'Visão geral clássica'], ['research', 'Research'], ['ai', 'Laboratório'], ['sistema', 'Configurações']];
     const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Trading', mi: 'Mercado' };
     const areaDe = m => (AREAS.find(a => m && m.grupo && a.grupos.includes(m.grupo.id)) || { id: 'ferramentas' }).id;
-    /* Day Trade (pedido do dono, 29/12/2026): abre no Mercado, com todas as abas à vista, sem menu e sem rolar de lado.
-       Abaixo de 1024 px (sem o menu lateral) aparece também a troca Mercado | Trading. */
-    const ABA_CURTA = { regimes: 'Regime', mapa: 'Heatmap', correlacoes: 'Correlação', fluxo: 'Fluxos', cenarios: 'Cenários', inteligencia: 'Lectnex AI' };
-    const noDayTrade = m => terminal() && areaDe(m) === 'daytrade';
-    function navDayTrade(m) {
-        const itens = m.grupo.itens.filter(([id]) => MOD[id] && MOD[id].ok), gs = AREAS.find(a => a.id === 'daytrade').grupos.map(gid => GRUPOS.find(g => g.id === gid));
-        return `<div class="dt-nav noprint"><nav class="dt-troca" aria-label="Partes do Day Trade">${gs.map(g => `<a href="#/${g.itens[0][0]}" class="${g === m.grupo ? 'on' : ''}"${g === m.grupo ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(NOME_GRUPO_T[g.id])}</span></a>`).join('')}</nav>
-            <nav class="dt-abas r${itens.length % 3}" aria-label="Abas: ${esc(NOME_GRUPO_T[m.grupo.id])}">${itens.map(([id, nome]) => `<a href="#/${id}" class="${id === m.id ? 'on' : ''}"${id === m.id ? ' aria-current="page"' : ''}${ABA_CURTA[id] ? ` title="${esc(nome)}"` : ''}>${esc(ABA_CURTA[id] || nome)}</a>`).join('')}</nav></div>`;
-    }
+    /* pedido do dono (29/12/2026): Day Trade abre no Mercado. No celular o Trading fica em "Mais", como 1ª seção, e é "Mais" que acende
+       na barra com ele aberto; no computador os dois seguem no menu lateral do Day Trade, com o Mercado primeiro. */
+    const noMais = m => terminal() && !!m && !!m.grupo && m.grupo.id === 'trader';
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
@@ -2385,11 +2379,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
-    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v)); };
+    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v || noMais(MOD[rota()]))); };
     function cabecalho(m) {
         const g = m.grupo, principal = g.itens[0][0] === m.id, fav = (PREFS.favMods || []).includes(m.id);
         $('crumb').innerHTML = `<div class="crumb-t"><b>${esc(principal ? g.nome : m.nome)}</b><button class="estrela ${fav ? 'on' : ''}" id="fav-mod" aria-pressed="${fav}" title="${fav ? 'Tirar dos favoritos' : 'Favoritar este módulo'}">${I.estrela}</button></div>
@@ -2417,8 +2411,6 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // v2.1: no celular o título completo da página fica na área de conteúdo (o cabeçalho mantém só marca e controles)
     function tituloCel(m) {
         const g = m.grupo; if (!g) return '';
-        // no Day Trade a troca e as abas acima já dizem onde se está: fica só o nome da aba
-        if (noDayTrade(m)) return `<div class="pg-tit pg-dt"><button type="button" class="estrela pg-fav" data-fav aria-pressed="false">${I.estrela}</button><h1>${esc(m.nome)}</h1></div>`;
         const principal = g.itens[0][0] === m.id, sec = SEC_CURTO[g.id] || g.nome, tit = principal ? g.nome : m.nome;
         return `<div class="pg-tit">${terminal() ? `<button type="button" class="estrela pg-fav" data-fav aria-pressed="false">${I.estrela}</button>` : ''}<span class="pg-tit-c">${esc(sec)}${principal ? '' : ' / ' + esc(m.nome)}</span><h1>${esc(tit)}</h1>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>`;
     }
@@ -2457,11 +2449,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
     function guardarTela() { const main = $('main'); if (!ATUAL_H || !main.firstChild) return; const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild); VIEW.set(ATUAL_H, { f, t: Date.now(), y: window.scrollY }); }
-    function esqueleto(m) { return `${noDayTrade(m) ? navDayTrade(m) : ''}<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
+    function esqueleto(m) { return `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="sk-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-alto"></div>`; }
     function posRender(m) {
         const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if (DADOS && (PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
-        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) && !noMais(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
         setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;
@@ -2481,7 +2473,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); clearTimeout(lento); if (ATUAL_H !== h) return;
-        $('main').innerHTML = noDayTrade(m) ? navDayTrade(m) + tituloCel(m) + html : (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
