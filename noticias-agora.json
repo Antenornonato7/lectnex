@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T17:16-03:00",
+  "atualizado_em": "2026-12-29T17:18-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168352.0
+     168390.0
     ]
    ]
   },
@@ -748,7 +748,11 @@
     ],
     [
      "17:15",
-     5.677
+     5.6806
+    ],
+    [
+     "17:18",
+     5.6786
     ]
    ]
   },
@@ -1003,6 +1007,20 @@
     "tickers": [],
     "ibov30": 0.11,
     "dolar30": -0.1
+   },
+   {
+    "hora": "16:29",
+    "titulo": "Ouro fecha em queda de 1% com dólar forte e de olho na ata do Fed",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQeUlReExHckhjSnotVzdGNkVhYzFTcndITzNVWDZCLTM1ZHMwWFZCQTVzWEJpSUdLd0M0VTU4Q25jMWN0QmlOdDBldE9PaDdUd3hPYjBlcUVTM3FiNWEtQkk4bjZIZnBWc1FxZ28yRFdVX1hoOHQ5SWtnNHREcG82LUpJSjQ3b0dnajNST0V4N01wR2tPQkx1cVVPTQ?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.09,
+    "dolar30": 0.05
    },
    {
     "hora": "16:56",
@@ -1355,6 +1373,18 @@
    "tickers": []
   },
   {
+   "titulo": "Ouro fecha em queda de 1% com dólar forte e de olho na ata do Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQeUlReExHckhjSnotVzdGNkVhYzFTcndITzNVWDZCLTM1ZHMwWFZCQTVzWEJpSUdLd0M0VTU4Q25jMWN0QmlOdDBldE9PaDdUd3hPYjBlcUVTM3FiNWEtQkk4bjZIZnBWc1FxZ28yRFdVX1hoOHQ5SWtnNHREcG82LUpJSjQ3b0dnajNST0V4N01wR2tPQkx1cVVPTQ?oc=5",
+   "publicado": "2026-12-29T16:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Banco do Brasil confirma indicação de Rossano Maranhão à presidência",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/banco-do-brasil-confirma-indicacao-de-rossano-maranhao-presidencia",
@@ -1395,7 +1425,7 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T17:16-03:00",
+ "atualizado_em": "2026-12-29T17:18-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1405,6 +1435,7 @@
   "Estadão",
   "Exame",
   "Folha",
+  "Money Times",
   "Valor"
  ],
  "noticias": [
@@ -1420,6 +1451,18 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1% com dólar forte e de olho na ata do Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQeUlReExHckhjSnotVzdGNkVhYzFTcndITzNVWDZCLTM1ZHMwWFZCQTVzWEJpSUdLd0M0VTU4Q25jMWN0QmlOdDBldE9PaDdUd3hPYjBlcUVTM3FiNWEtQkk4bjZIZnBWc1FxZ28yRFdVX1hoOHQ5SWtnNHREcG82LUpJSjQ3b0dnajNST0V4N01wR2tPQkx1cVVPTQ?oc=5",
+   "publicado": "2026-12-29T16:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ibovespa ganha força com Petrobras e bancos; dólar fica parado no penúltimo pregão do ano",
