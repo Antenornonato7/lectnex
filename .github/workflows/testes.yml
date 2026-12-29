@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: testes-${{ github.ref }}-${{ github.sha }}
+  group: testes-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -140,17 +140,17 @@ jobs:
   avisar:
     name: Avisar no Telegram se falhou
     needs: [site, pro]
-    if: failure()
+    if: failure() && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
     steps:
       - name: Avisar
         env:
-          TOKEN: prova
-          CHAT: prova
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.LECTNEX_ALERTAS_BOT || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_ADMIN || secrets.ADMIN_CHAT_ID || secrets.MEU_CHAT_ID }}
           LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          MSG: Mudança de exemplo da prova
+          MSG: ${{ github.event.head_commit.message }}
           SITE: ${{ needs.site.result }}
           PRO: ${{ needs.pro.result }}
         run: |
@@ -164,4 +164,4 @@ jobs:
             *) QUEM='O teste do PRO falhou (o do site não terminou)';;
           esac
           TXT=$(printf '🧪 %s depois da mudança:\n%s\n\nDetalhes: %s' "$QUEM" "$(printf '%s' "$MSG" | head -1)" "$LINK")
-          printf 'PROVA, nada enviado:\n%s\n' "$TXT"
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TXT" --data "disable_web_page_preview=true"
