@@ -159,6 +159,7 @@ tr:last-child td { border-bottom: 0; }
 .fgrid input:focus, .fgrid select:focus { border-color: var(--gold); outline: none; }
 @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
 .fgrid p.full { grid-column: 1 / -1; }
+#rf-cmp .pc-k { grid-template-columns: minmax(0, 1fr); }   /* o texto comprido do Tipo não passa da borda do cartão no celular */
 /* Renda fixa · Editar dados: 4 colunas no computador; no celular o formulário fica na largura da tela, mesmo com a tabela rolada para o lado */
 .fgrid.rf-ed { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 860px) { .fgrid.rf-ed { grid-template-columns: repeat(2, minmax(0, 1fr)); position: sticky; left: 8px; width: calc(100vw - 72px); } .fgrid.rf-ed .rf-ed-ir { grid-column: 1 / -1; } }

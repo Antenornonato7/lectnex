@@ -1411,7 +1411,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const eqA = equiv(C.a), eqB = equiv(C.b);
         const sel = (lado, k, ops) => `<select data-c="${lado}.${k}" style="max-width:100%">${ops.map(([v, t]) => `<option value="${v}"${C[lado][k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
         const col = (lado, R, nome) => `<div class="pc-k${(lado === 'a') === venceA ? '" style="border-color:var(--gold)' : ''}"><b>${nome}</b>
-            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_ir5', 'LCI, LCA, CRI, CRA a partir de 2027 (IR 5%)'], ['lci_lca', 'LCI, LCA, CRI, CRA até 2026 (isento)']])}</label>
+            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_ir5', 'LCI, LCA, CRI, CRA 2027+ (IR 5%)'], ['lci_lca', 'LCI, LCA, CRI, CRA até 2026 (isento)']])}</label>
             <label class="small">Indexador${sel(lado, 'idx', [['cdi', '% do CDI'], ['ipca', 'IPCA +'], ['pre', 'Prefixado (% a.a.)']])}</label>
             <label class="small">Taxa<input data-c="${lado}.taxa" type="number" step="0.05" inputmode="decimal" value="${C[lado].taxa}"></label>
             <div class="small" style="margin-top:6px">Bruto no vencimento: <b class="pv">${brl(R.bruto)}</b><br>IR: <span class="pv">${R.ir ? brl(R.ir) : 'isento'}</span><br>Líquido: <b class="pv ${(lado === 'a') === venceA ? 'pos' : ''}" style="font-size:16px">${brl(R.liq)}</b><br><span class="muted">${num(R.aaLiq * 100, 2)}% ao ano líquido</span>${(lado === 'a' ? eqA : eqB) != null ? `<br><span class="muted">equivale a um CDB de ${num(lado === 'a' ? eqA : eqB, 1)}% do CDI</span>` : ''}</div></div>`;
