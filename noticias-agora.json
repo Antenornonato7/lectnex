@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T11:43-03:00",
+  "atualizado_em": "2026-12-29T11:46-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -75,11 +75,15 @@
     ],
     [
      "11:25",
-     167746.0
+     167589.0
     ],
     [
-     "11:28",
-     167830.0
+     "11:30",
+     167706.0
+    ],
+    [
+     "11:31",
+     167738.0
     ]
    ]
   },
@@ -216,11 +220,15 @@
     ],
     [
      "11:40",
-     5.6843
+     5.6835
     ],
     [
-     "11:43",
-     5.6847
+     "11:45",
+     5.6835
+    ],
+    [
+     "11:46",
+     5.6808
     ]
    ]
   },
@@ -345,7 +353,7 @@
     "tickers": [
      "MGLU3"
     ],
-    "ibov30": -0.16,
+    "ibov30": -0.25,
     "dolar30": 0.08
    },
    {
@@ -691,7 +699,7 @@
    "em": "2026-12-29T13:40:45+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T11:43-03:00",
+ "atualizado_em": "2026-12-29T11:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -699,14 +707,16 @@
   "CNBC",
   "Estadão",
   "Folha",
-  "InfoMoney"
+  "InfoMoney",
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
   {
    "titulo": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-   "publicado": "2026-12-29T11:41-03:00",
+   "publicado": "2026-12-29T11:45-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -771,6 +781,31 @@
    "publicado": "2026-12-29T10:52-03:00",
    "impacto": "medio",
    "ativos": [
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa avança com apoio de Petrobras e bancos no penúltimo pregão do ano",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQaXcyQTJ1cTBKWFphc1k2bWFEYUNGWVdhV040SENLcC1INUoySGgzOVVkVkpVWXdvZldITG1HVUxRQmNzT1BBa0k3VGhGZUIzcmRuWnJiSWFoekI1bDgxdUZXaVQ2dnBRc08yTEtvYWxnZVFQam4yb0FPZWh0dlRxNVNNYVlqV3pzUmJhbVhINE5fbXY5dWpTX3J2a3ByV2NPYzAyd2R4ZVRjc1RpakN6X2ZxWEx6MHM0anJUQXpXUmFHZjR3SkF5X2tUT0jSAdsBQVVfeXFMUG9ZazF2TDBheUc4M29DWE5oRTVPWXpicjFFX1ZoLWxHRm1HeTVfU3RwcDJqdnJWWmNHVjdwMUR6ZnJrbnpRb0ZJMVdXSEFYaVp6VTBfaU0wSDBCcEo5d2dzYmlIOGNtSV9DbG9WTi1PbnJNZTdNNEFWX2dXcFZGTlY1S0Vxc0FUak1hR09qaHZHV25LN1VuLWRhQlZuTXRvUm5CVFF5OEdJT1E5Sjhrc3JwektlajRWSXdvQmZoRUpMMGRySFNnbzFlUmVBMVRkTE9rdEo4dzQ4MzRN?oc=5",
+   "publicado": "2026-12-29T10:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
+   "titulo": "Ibovespa sobe de olho na 'inflação do aluguel' e dados do mercado de trabalho; 5 coisas para saber antes de investir hoje (29)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOaExoNE5yUDVMS0k1cVBYZTZOakVVMmFQS1F2bnlTVWVhek9QX3JDN0xsMy1Kd1NMV1NWSTV6bUNaSGpVMTJsMmwzMEQ2a2IzQVZ0cllzX0VXQ1hXVThVUS1vZnMyWTVMLU9USjIzcms5emtlWk9ON0Fic0FzcWRwZkRfbnRPVmpZN2Z6eEVSTHI5b2JsVkc4NlBJM2l3NVpPb3JWZ1MxeWFKaEZCMEdndXplcXdCRXZhdV9td2ZPOVlVV2JfMlRMREFWd2h0OFI4U2NXOWRZNVJQUjlFS3MxVnlhNFFhZDFwclVzckVXQ29aeDV2WURJSQ?oc=5",
+   "publicado": "2026-12-29T10:33-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "DI"
    ],
    "tickers": []
