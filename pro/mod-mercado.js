@@ -189,7 +189,9 @@
     MODS.push({
         id: 'macro',
         async html(ctx) {
-            const [selic, ipca, cdi, ptax, F, cop, cur, cal] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario')]);
+            const [selicB, ipcaB, cdiB, ptax, F, cop, cur, cal, bcb] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb')]);
+            // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
+            const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
             const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
             const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
             const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
@@ -202,7 +204,7 @@
             const v = x => x ? Number(x.valor) : null;
             return `${cab('Market Intelligence', 'Análise macro')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data)}` : 'BCB indisponível')}
+                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data.split('/').reverse().join('-') > hoje ? ctx.dBR(hoje) : selic.data)}` : 'BCB indisponível')}
                 ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
                 ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
                 ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}

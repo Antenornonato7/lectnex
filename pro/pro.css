@@ -1654,23 +1654,23 @@ html[data-tema] .pb-gt h2 { font: 700 19px/1.25 var(--mono) !important; letter-s
 @media (max-width: 860px) and (min-height: 600px) { .pb-meio { position: sticky; top: var(--pb-topo, 56px); box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .8); } .pb-meio .pb-nota { display: none; } }
 
 /* 29/12/2026 · Day Trade abre no Mercado com todas as abas à vista (navDayTrade em pro.js): nada escondido no menu nem na rolagem de lado */
-.dt-troca a, .dt-abas a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none !important; color: var(--pro-text-2); font: 500 13px/16px var(--sans); }
-.dt-troca a:hover, .dt-abas a:hover { color: var(--pro-text); }
+html[data-visual="terminal"] .dt-nav a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none !important; color: var(--pro-text-2); font: 500 13px/16px var(--sans); }
+html[data-visual="terminal"] .dt-nav a:hover { color: var(--pro-text); }
 .dt-troca a:focus-visible, .dt-abas a:focus-visible { outline: 2px solid var(--pro-focus); outline-offset: -2px; }
 .dt-troca { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin: 0 0 8px; border: 1px solid var(--pro-border); border-radius: 8px; background: var(--pro-alt); }
-.dt-troca a { gap: 8px; min-height: 44px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+html[data-visual="terminal"] .dt-troca a { gap: 8px; min-height: 44px; border-radius: 6px; font-weight: 600; font-size: 14px; }
 .dt-troca a svg { width: 17px; height: 17px; }
-.dt-troca a.on, .dt-troca a.on:hover { background: var(--pro-primary); color: #04201C; }
+html[data-visual="terminal"] .dt-troca a.on { background: var(--pro-primary); color: #04201C; }
 /* celular e tablet: grade de 3 colunas sem buraco (r1 e r2: sobra 1 ou 2 abas na última linha) */
 .dt-abas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 0 0 14px; border: 1px solid var(--pro-border); border-radius: 8px; overflow: hidden; background: var(--pro-border); }
 .dt-abas a { grid-column: span 2; min-height: 44px; padding: 4px 6px; background: var(--pro-card); }
 .dt-abas.r1 a:last-child { grid-column: 1 / -1; } .dt-abas.r2 a:nth-last-child(-n+2) { grid-column: span 3; }
-.dt-abas a.on, .dt-abas a.on:hover { background: var(--pro-primary-soft); color: var(--pro-accent-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--pro-primary); }
+html[data-visual="terminal"] .dt-abas a.on { background: var(--pro-primary-soft); color: var(--pro-accent-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--pro-primary); }
 @media (max-width: 860px) { html[data-visual="terminal"] .pg-dt { display: flex; align-items: center; min-height: 44px; margin: 0 0 8px; } html[data-visual="terminal"] .pg-dt h1 { flex: 1; min-width: 0; margin: 0; font-size: 20px; line-height: 26px; order: -1; } .pg-dt .pg-fav { float: none; flex: none; margin: 0 -10px 0 8px; } }
 /* computador: uma faixa fixa logo abaixo da fita. O menu lateral já lista Mercado e Trading; a troca só volta quando ele está recolhido */
 @media (min-width: 1024px) {
   .dt-nav { display: flex; align-items: center; gap: 6px 16px; position: sticky; top: calc(var(--t-top) + var(--t-fita)); z-index: 15; margin: -20px -24px 20px; padding: 0 16px; background: var(--pro-card); border-bottom: 1px solid var(--pro-border); }
-  .dt-troca { display: none; flex: none; margin: 0; } .app.recolhido .dt-troca { display: grid; } .dt-troca a { min-height: 32px; padding: 0 14px; font-size: 13px; }
+  .dt-troca { display: none; flex: none; margin: 0; } .app.recolhido .dt-troca { display: grid; } html[data-visual="terminal"] .dt-troca a { min-height: 32px; padding: 0 14px; font-size: 13px; }
   .dt-abas { display: flex; flex-wrap: wrap; flex: 1; gap: 0 2px; margin: 0; border: 0; border-radius: 0; overflow: visible; background: none; }
   .dt-abas a { min-height: 46px; padding: 0 9px; background: none !important; white-space: nowrap; }
 }
