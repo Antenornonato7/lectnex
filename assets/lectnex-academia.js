@@ -66,10 +66,12 @@
                 '<strong>Pós-fixado</strong> (Tesouro Selic, CDB % do CDI): acompanha os juros do dia a dia. Ideal para reserva e margem na B3.',
                 '<strong>Prefixado</strong>: taxa travada na compra. Ganha se os juros caírem, perde na marcação a mercado se subirem.',
                 '<strong>IPCA+</strong> (Tesouro IPCA+, NTN-B): inflação mais um juro real. Protege o poder de compra no longo prazo.',
-                '<strong>IR regressivo</strong> (CDB, Tesouro, debêntures comuns): 22,5% até 180 dias · 20% até 360 · 17,5% até 720 · 15% acima disso. <strong>LCI, LCA, CRI, CRA</strong> e debêntures incentivadas são isentas para pessoa física.'
+                '<strong>IR regressivo</strong> (CDB, Tesouro, debêntures comuns): 22,5% até 180 dias · 20% até 360 · 17,5% até 720 · 15% acima disso. Debêntures incentivadas são isentas para pessoa física.',
+                // Lei 15.588/2026, arts. 36, 38 e 40 (Planalto)
+                '<strong>LCI, LCA, CRI e CRA</strong>: os emitidos de <strong>01/01/2027</strong> em diante pagam <strong>5%</strong> de IR sobre o rendimento, em qualquer prazo. Os emitidos e pagos até 31/12/2026 seguem isentos, mesmo se revendidos depois. Vale a data da emissão, não a da compra (Lei 15.588/2026).'
             ],
             widget: 'lci',
-            practice: 'Por isso uma LCI de 90% do CDI pode render mais que um CDB de 100%: compare sempre o rendimento líquido no mesmo prazo.',
+            practice: 'Uma LCI de 90% do CDI pode render mais que um CDB de 100%, mesmo pagando os 5% de IR das novas. Antes de comprar, veja a data de emissão do papel e compare sempre o rendimento líquido no mesmo prazo.',
             quiz: { q: 'Num CDB resgatado depois de 2 anos e meio, qual alíquota de IR incide sobre o lucro?', opts: ['22,5%', '20%', '17,5%', '15%'], a: 3, why: 'Acima de 720 dias a alíquota é a mínima da tabela regressiva: 15%.' }
         },
         {
@@ -261,14 +263,14 @@
             })
         },
         lci: {
-            title: 'LCI isenta × CDB tributado', html: () => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${range('w-l-pct', 'LCI/LCA (% do CDI)', 90, 70, 110, 1)}<label class="block"><span class="term-label block mb-1">Prazo do investimento</span><select id="w-l-prazo" class="lx-input"><option value="22.5">até 180 dias</option><option value="20">181 a 360 dias</option><option value="17.5" selected>361 a 720 dias</option><option value="15">acima de 720 dias</option></select></label></div>
+            title: 'LCI/LCA × CDB: qual rende mais?', html: () => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${range('w-l-pct', 'LCI/LCA (% do CDI)', 90, 70, 110, 1)}<label class="block"><span class="term-label block mb-1">Prazo do investimento</span><select id="w-l-prazo" class="lx-input"><option value="22.5">até 180 dias</option><option value="20">181 a 360 dias</option><option value="17.5" selected>361 a 720 dias</option><option value="15">acima de 720 dias</option></select></label></div><label class="block mt-3"><span class="term-label block mb-1">Quando a LCI/LCA foi emitida</span><select id="w-l-emissao" class="lx-input"><option value="0">até 31/12/2026 (isenta)</option><option value="5"${LX.todayBRT().getFullYear() >= 2027 ? ' selected' : ''}>de 01/01/2027 em diante (IR 5%)</option></select></label>
                 <div class="mt-3 grid grid-cols-4 gap-px bg-slate-200 dark:bg-lect-borderDark font-mono text-[11px] text-center" id="w-l-tab"></div>
                 <div class="mt-3 p-4 bg-lect-navy text-white border-l-4 border-lect-orange text-sm" id="w-l-out"></div>`,
-            bind: () => live(['w-l-pct', 'w-l-prazo'], () => {
-                const p = v('w-l-pct'), ir = v('w-l-prazo');
+            bind: () => live(['w-l-pct', 'w-l-prazo', 'w-l-emissao'], () => {
+                const p = v('w-l-pct'), ir = v('w-l-prazo'), irL = v('w-l-emissao');
                 $('w-l-pct-v').textContent = p + '% do CDI';
                 $('w-l-tab').innerHTML = [['22.5', 'até 180d'], ['20', '181–360d'], ['17.5', '361–720d'], ['15', '+720d']].map(([a, l]) => `<div class="p-2 ${+a === ir ? 'bg-lect-teal text-white font-bold' : 'bg-white dark:bg-lect-cardDark'}"><span class="block text-[10px] opacity-70">${l}</span>${a.replace('.', ',')}%</div>`).join('');
-                $('w-l-out').innerHTML = `Uma LCI de <strong>${p}% do CDI</strong> equivale a um CDB de <strong class="text-lect-orange text-lg">${n2(p / (1 - ir / 100), 1)}% do CDI</strong> nesse prazo. Só vale trocar pelo CDB se ele pagar mais que isso.`;
+                $('w-l-out').innerHTML = `Uma LCI de <strong>${p}% do CDI</strong>${irL ? ', com 5% de IR,' : ', isenta,'} equivale a um CDB de cerca de <strong class="text-lect-orange text-lg">${n2(p * (1 - irL / 100) / (1 - ir / 100), 1)}% do CDI</strong> nesse prazo. Só vale trocar pelo CDB se ele pagar mais que isso. <span class="block text-xs opacity-70 mt-1">Conta rápida, sem juros sobre juros. O simulador de renda fixa faz a conta completa.</span>`;
             })
         },
         ticker: {
