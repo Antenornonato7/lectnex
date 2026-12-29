@@ -254,6 +254,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       p.url().endsWith('#/patrimonio') ? ok('Alt+1 abre o primeiro favorito') : erro('Alt+1 não abriu o favorito: ' + p.url());
       await p.click('#side .t-fav [data-go="patrimonio"]').catch(() => erro('item de favorito sem clique')); await p.click('#fav-topo'); await p.waitForTimeout(300);
       (await p.textContent('#side')).includes('Favoritos') ? erro('favorito não saiu do menu') : ok('desfavoritar: a seção some do menu');
+      // relatórios: Brasil em reais e EUA em dólar, em blocos separados (antes somava os dois em reais pelo dólar de hoje)
+      await p.goto(BASE + '/pro/#/relatorios'); await p.waitForTimeout(1800);
+      { const t = await p.textContent('#rp-doc'), nb = await p.locator('#rp-doc [data-rp-bloco]').count();
+        nb === 2 ? ok('relatórios: dois blocos (Brasil e EUA)') : erro('relatórios: esperava 2 blocos, achei ' + nb);
+        /capital investido US\$ 1\.500,00/.test(t) ? ok('relatórios: EUA pelo custo em dólar (10 × US$ 150 = US$ 1.500,00)') : erro('relatórios: custo dos EUA em dólar ausente: ' + (t.match(/capital investido[^A-Z]{0,40}/g) || []).join(' | '));
+        const br = t.split('EUA EM DÓLAR')[0]; /AAPL/.test(br) ? erro('relatórios: AAPL apareceu no bloco Brasil') : ok('relatórios: AAPL fora do bloco Brasil');
+        /câmbio atual/.test(t) ? erro('relatórios ainda fala em conversão pelo câmbio atual') : ok('relatórios: sem conversão de dólar para real'); }
       // declaração anual: 10 AAPL a US$ 150 compradas em 01/09/2026 entram pelo dólar PTAX de venda daquele dia (R$ 5,60), não pelo do mês
       await p.goto(BASE + '/pro/#/ir-anual'); await p.waitForTimeout(2500);
       { const t = await p.textContent('#main');
