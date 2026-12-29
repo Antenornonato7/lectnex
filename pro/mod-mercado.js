@@ -184,11 +184,13 @@
     const COPOM = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-08-05', '2026-09-16', '2026-11-04', '2026-12-09',
         '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-16', '2027-08-04', '2027-09-22', '2027-10-27', '2027-12-08'];
     const copomDatas = cal => [...new Set(COPOM.concat(((cal && cal.reunioes) || []).map(r => r && r.decisao).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d)))))].sort();
+    // o que data/copom.json diz: 'previa' (reunião por vir), 'resultado' (a última já decidida) ou 'velho' (já houve reunião depois dela)
+    const copomFase = (cop, datas, hoje) => !cop ? null : cop.data > hoje || (cop.data === hoje && !cop.resultado) ? 'previa' : cop.resultado && !datas.some(d => d > cop.data && d < hoje) ? 'resultado' : 'velho';
     MODS.push({
         id: 'macro',
         async html(ctx) {
             const [selic, ipca, cdi, ptax, F, cop, cur, cal] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario')]);
-            const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), ipcaF = F.linhas[0].b || F.linhas[0].a;
+            const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
             const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
             const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
             const pre = k => (H[k] && H[k].pre || []).filter(x => x.anos > 0.3);
@@ -211,7 +213,7 @@
             <div class="panel" style="overflow-x:auto"><h2>Boletim Focus <span class="src">MEDIANAS</span></h2><table><thead><tr><th></th><th class="r">${F.ano}</th><th class="r">${F.ano + 1}</th></tr></thead><tbody>
                 ${F.linhas.map(l => `<tr><td>${l.i === 'PIB Total' ? 'PIB' : l.i === 'Câmbio' ? 'Câmbio (R$/US$)' : l.i + (l.i === 'Selic' ? ' (fim do ano)' : '')}</td><td class="r num">${l.a ? ctx.num(l.a.Mediana, 2) : '—'}</td><td class="r num">${l.b ? ctx.num(l.b.Mediana, 2) : '—'}</td></tr>`).join('')}</tbody></table>
                 <p class="small muted" style="margin:8px 0 0">Banco Central, Expectativas de Mercado${F.linhas[0].a ? ' · pesquisa de ' + ctx.dBR(F.linhas[0].a.Data) : ''}.</p></div>
-            <div class="panel"><h2>Copom</h2>${cop ? `<p><b>${ctx.esc(cop.reuniao)} reunião (${ctx.dBR(cop.data)}):</b> Selic em ${ctx.num(cop.selic_atual, 2)}%.</p><p class="small">${ctx.esc(cop.expectativa && cop.expectativa.resumo || '')}</p>${cop.expectativa && cop.expectativa.probabilidade_manutencao != null ? `<p class="small muted">Probabilidade de manutenção: ${ctx.num(cop.expectativa.probabilidade_manutencao, 1)}% (${ctx.esc(cop.expectativa.probabilidade_fonte || '')}).</p>` : ''}` : '<p class="muted">Sem dados.</p>'}
+            <div class="panel"><h2>Copom</h2>${cop ? `<p><b>${ctx.esc(cop.reuniao)} reunião (${ctx.dBR(cop.data)}):</b> Selic em ${ctx.num(cop.selic_atual, 2)}%.</p>${fase === 'velho' ? `<p class="small gold">O resultado da reunião de ${ctx.dBR(reunioes.filter(d => d < hoje).pop())} ainda não entrou aqui.</p>` : fase === 'resultado' ? `<p class="small">${ctx.esc(res.titulo || '')}.</p><div class="small muted">${ctx.esc(res.trecho || '')}</div>` : `<p class="small">${ctx.esc(cop.expectativa && cop.expectativa.resumo || '')}</p>`}${fase === 'previa' && cop.expectativa && cop.expectativa.probabilidade_manutencao != null ? `<p class="small muted">Probabilidade de manutenção: ${ctx.num(cop.expectativa.probabilidade_manutencao, 1)}% (${ctx.esc(cop.expectativa.probabilidade_fonte || '')}).</p>` : ''}` : '<p class="muted">Sem dados.</p>'}
                 <p class="small muted">Reuniões de ${anoC}: ${reunioes.filter(d => d.startsWith(anoC)).map(d => d < hoje ? `<s>${dBRc(d)}</s>` : `<b>${dBRc(d)}</b>`).join(' · ')}.</p></div>
             </div>
             <div class="panel" style="margin-top:14px"><h2>Curva de juros prefixada <span class="src">TESOURO DIRETO</span></h2>${curva || '<p class="muted small">Sem dados da curva.</p>'}<p class="small muted" style="margin:8px 0 0">Taxas dos títulos prefixados do Tesouro por prazo, como aproximação da curva DI (as taxas DI em tempo real da B3 são dados licenciados).</p></div>`;
@@ -222,18 +224,19 @@
     MODS.push({
         id: 'cenarios',
         async html(ctx) {
-            const [rea, cop] = await Promise.all([pub('reacoes'), pub('copom')]);
+            const [rea, cop, calC] = await Promise.all([pub('reacoes'), pub('copom'), pub('copom-calendario')]);
+            const hojeC = ctx.hoje(), RC = copomDatas(calC), proxC = RC.find(d => d >= hojeC), previa = copomFase(cop, RC, hojeC) === 'previa';
             const R = (rea && rea.registros) || [], g = {};
             R.forEach(x => { if (!x.surpresa) return; const k = x.tipo + '|' + x.surpresa; (g[k] = g[k] || { tipo: x.tipo, nome: x.evento.split(' — ')[0].split(' (')[0], s: x.surpresa, L: [] }).L.push(x); });
             const med = a => { const b = a.filter(v => v != null).sort((x, y) => x - y); return b.length ? b[Math.floor((b.length - 1) / 2)] : null; };
             const G = Object.values(g).filter(x => x.L.length >= 2).sort((a, b) => a.nome.localeCompare(b.nome) || a.s.localeCompare(b.s));
             const SUR = { acima: 'acima do esperado', abaixo: 'abaixo do esperado', 'em linha': 'em linha' };
             return `${cab('Market Intelligence', 'Cenários econômicos')}
-            ${cop && cop.cenarios ? `<div class="panel" style="margin-bottom:14px;overflow-x:auto"><h2>Próximo Copom: caminhos até WIN, WDO e DI <span class="lx-demo src">REAÇÃO TÍPICA</span></h2><table><thead><tr><th>Cenário</th><th>DI</th><th>WDO</th><th>WIN</th></tr></thead><tbody>
+            ${!previa ? `<div class="panel" style="margin-bottom:14px"><h2>Próximo Copom</h2><div class="small muted">${proxC ? `A próxima decisão sai em ${ctx.dBR(proxC)}, a partir das 18h30 de Brasília. ` : ''}Os caminhos até WIN, WDO e DI aparecem aqui quando a prévia da reunião entrar no site.</div></div>` : cop && cop.cenarios ? `<div class="panel" style="margin-bottom:14px;overflow-x:auto"><h2>Próximo Copom: caminhos até WIN, WDO e DI <span class="lx-demo src">REAÇÃO TÍPICA</span></h2><table><thead><tr><th>Cenário</th><th>DI</th><th>WDO</th><th>WIN</th></tr></thead><tbody>
                 ${cop.cenarios.map(c => `<tr><td style="min-width:140px"><b>${ctx.esc(c.titulo)}</b><div class="small muted">${ctx.esc(c.rotulo || '')}</div></td><td class="small">${ctx.esc(c.di)}</td><td class="small">${ctx.esc(c.wdo)}</td><td class="small">${ctx.esc(c.win)}</td></tr>`).join('')}</tbody></table></div>` : ''}
             <div class="panel" style="overflow-x:auto"><h2>Choques de dados: o que aconteceu nas últimas vezes <span class="src">${R.length} DIVULGAÇÕES</span></h2>
             <table><thead><tr><th>Dado</th><th>Resultado</th><th class="r">Vezes</th><th class="r">WIN (mediana)</th><th class="r">WDO (mediana)</th><th class="r">DI 2 anos (mediana)</th><th>Período</th></tr></thead><tbody>
-                ${G.map(x => { const ds = x.L.map(y => y.data).sort(); return `<tr><td>${ctx.esc(x.nome)}</td><td class="small">${SUR[x.s] || x.s}</td><td class="r num">${x.L.length}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.win)))}">${ctx.pct(med(x.L.map(y => y.win)))}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.wdo)))}">${ctx.pct(med(x.L.map(y => y.wdo)))}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.di_bps)))}">${med(x.L.map(y => y.di_bps)) != null ? ctx.num(med(x.L.map(y => y.di_bps)), 1) + ' bps' : '—'}</td><td class="small muted" style="white-space:nowrap">${dBRc(ds[0])}–${dBRc(ds[ds.length - 1])}</td></tr>`; }).join('')}</tbody></table>
+                ${G.map(x => { const ds = x.L.map(y => y.data).sort(); return `<tr><td>${ctx.esc(x.nome)}</td><td class="small">${SUR[x.s] || ctx.esc(x.s)}</td><td class="r num">${x.L.length}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.win)))}">${ctx.pct(med(x.L.map(y => y.win)))}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.wdo)))}">${ctx.pct(med(x.L.map(y => y.wdo)))}</td><td class="r num ${ctx.cls(med(x.L.map(y => y.di_bps)))}">${med(x.L.map(y => y.di_bps)) != null ? ctx.num(med(x.L.map(y => y.di_bps)), 1) + ' bps' : '—'}</td><td class="small muted" style="white-space:nowrap">${dBRc(ds[0])}–${dBRc(ds[ds.length - 1])}</td></tr>`; }).join('')}</tbody></table>
             <p class="small muted" style="margin:8px 0 0">${ctx.esc((rea && rea.metodo) || '')} DI: ${ctx.esc((rea && rea.metodo_di) || 'variação da taxa de 2 anos do dia do dado ao pregão seguinte')}. Só aparecem combinações com pelo menos 2 casos. Amostras pequenas: a próxima reação pode ser bem diferente da mediana.</p></div>`;
         }
     });
@@ -272,5 +275,5 @@
             </div>`;
         }
     });
-    window.LXPRO_MERCADO = { copomDatas, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
+    window.LXPRO_MERCADO = { copomDatas, copomFase, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
 })();
