@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T10:03-03:00",
+  "atualizado_em": "2026-12-29T10:06-03:00",
   "dolar": {
    "anterior": 5.6796,
    "pontos": [
@@ -55,11 +55,15 @@
     ],
     [
      "10:00",
-     5.6807
+     5.6754
     ],
     [
-     "10:03",
-     5.6725
+     "10:05",
+     5.676
+    ],
+    [
+     "10:06",
+     5.6749
     ]
    ]
   },
@@ -99,7 +103,7 @@
      "DI"
     ],
     "tickers": [],
-    "dolar30": -0.1
+    "dolar30": -0.2
    },
    {
     "hora": "09:36",
@@ -111,7 +115,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": -0.29
+    "dolar30": -0.23
    },
    {
     "hora": "09:40",
@@ -123,7 +127,7 @@
      "WDO"
     ],
     "tickers": [],
-    "dolar30": null
+    "dolar30": -0.22
    }
   ]
  },
@@ -327,9 +331,14 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ1BMNWMyZ3l3V3prOXlNSzhPcXlCbWtkbW40ZDVwSXJha00zUk4za0JjNEw4WVpGWExKdUZLckl2bS1QZFN3aGgybWw5LS04ZTgtREI2SXlqelRsaXhONkNqaEozaWU3cm1WNnF5ME9IZ0hKX2ZlcmlMM0xwOThwdnVuczRoNzBxcmFGYnI0MjRoVkdHWkhQSVZDbEs0d3UwZGFBZjlR?oc=5",
    "titulo": "Dólar opera estável ante o real com exterior no radar e dados de emprego no Brasil",
    "em": "2026-12-29T12:38:49+00:00"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "titulo": "Treasury yields rise as investors look ahead to Fed minutes",
+   "em": "2026-12-29T13:06:32+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T10:03-03:00",
+ "atualizado_em": "2026-12-29T10:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -344,6 +353,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Treasury yields rise as investors look ahead to Fed minutes",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "publicado": "2026-12-29T10:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
@@ -352,18 +373,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Treasury yields rise as investors await Fed Minutes",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-   "publicado": "2026-12-29T09:46-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   },
