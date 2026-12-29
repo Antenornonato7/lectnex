@@ -2315,10 +2315,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const TABBAR = [['visao', 'Início', I.home], ['market', 'Mercado', I.mkt], ['desk', 'Trading', I.desk], ['favoritos', 'Ativos', I.lupa]];
     /* ---------- visual Terminal: Central + 3 áreas (Patrimônio, Day Trade, Fit) + ferramentas ---------- */
     const AREAS = [{ id: 'central', nome: 'Central', ico: I.grade, go: 'central', grupos: ['central'] }, { id: 'patrimonio', nome: 'Patrimônio', ico: I.wealth, go: 'patrimonio', grupos: ['investimentos'] },
-        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'desk', grupos: ['trader', 'mi'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
+        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'market', grupos: ['mi', 'trader'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
     const FERRAM = [['inicio', 'Visão geral clássica'], ['research', 'Research'], ['ai', 'Laboratório'], ['sistema', 'Configurações']];
-    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Day Trade', mi: 'Mercado' };
+    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Trading', mi: 'Mercado' };
     const areaDe = m => (AREAS.find(a => m && m.grupo && a.grupos.includes(m.grupo.id)) || { id: 'ferramentas' }).id;
+    /* pedido do dono (29/12/2026): Day Trade abre no Mercado. No celular o Trading fica em "Mais", como 1ª seção, e é "Mais" que acende
+       na barra com ele aberto; no computador os dois seguem no menu lateral do Day Trade, com o Mercado primeiro. */
+    const noMais = m => terminal() && !!m && !!m.grupo && m.grupo.id === 'trader';
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
@@ -2376,11 +2379,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
-    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v)); };
+    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v || noMais(MOD[rota()]))); };
     function cabecalho(m) {
         const g = m.grupo, principal = g.itens[0][0] === m.id, fav = (PREFS.favMods || []).includes(m.id);
         $('crumb').innerHTML = `<div class="crumb-t"><b>${esc(principal ? g.nome : m.nome)}</b><button class="estrela ${fav ? 'on' : ''}" id="fav-mod" aria-pressed="${fav}" title="${fav ? 'Tirar dos favoritos' : 'Favoritar este módulo'}">${I.estrela}</button></div>
@@ -2450,7 +2453,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function posRender(m) {
         const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if (DADOS && (PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
-        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) && !noMais(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
         setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;

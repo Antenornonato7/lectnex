@@ -52,7 +52,7 @@
             <table style="font-size:12px"><thead><tr><th></th>${S.map(s => `<th class="r" style="white-space:nowrap">${s[1]}</th>`).join('')}</tr></thead><tbody>
             ${S.map((s, i) => `<tr><td style="white-space:nowrap"><b>${s[1]}</b></td>${M[i].map((v, j) => `<td class="r num" style="background:${i === j ? 'transparent' : corCor(v)}">${i === j ? '—' : v == null ? '' : ctx.num(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table>
             <div class="corr-leg" aria-label="Legenda da escala de correlação"><span>−1 · Inversa</span><i class="corr-barra" aria-hidden="true"></i><span>0 · Sem correlação linear</span><span>+1 · Direta</span></div>
-            <p class="small muted" style="margin:10px 0 0">Correlação dos retornos diários (log) nos últimos ${J} dias em que as duas séries negociaram; juro de 10 anos dos EUA entra pela variação da taxa. Verde: andam juntos; vermelho: em sentidos opostos. Ásia fica de fora porque fecha antes do Brasil abrir (cruzar fechamentos de horários diferentes engana). Dólar e bitcoin negociam quase 24 h: o fechamento deles não é no mesmo minuto do Ibovespa.</p></div>
+            <p class="small muted" style="margin:10px 0 0">Correlação dos retornos diários (log) nos últimos ${J} dias em que as duas séries negociaram; juro de 10 anos dos EUA entra pela variação da taxa. Azul: andam juntos; âmbar: em sentidos opostos. Ásia fica de fora porque fecha antes do Brasil abrir (cruzar fechamentos de horários diferentes engana). Dólar e bitcoin negociam quase 24 h: o fechamento deles não é no mesmo minuto do Ibovespa.</p></div>
             <div class="panel"><h2>Correlação móvel: Ibovespa × <select id="cor-ref" style="margin-left:6px;background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:4px">${S.filter(s => s[0] !== '^BVSP').map(s => `<option value="${s[0]}" ${s[0] === ref ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></h2>
             <div style="margin-bottom:6px">${leg('var(--gold)', '20 pregões')}${leg('#5AA9E6', '60 pregões')}${leg('#B48CF0', '120 pregões')}</div>
             ${linhas([r20.slice(ini), r60.slice(ini), r120.slice(ini)], ['var(--gold)', '#5AA9E6', '#B48CF0'], { lo: -1, hi: 1, zero: 0, x0: dBRc(p.d[ini]), x1: dBRc(p.d[p.d.length - 1]), rot: 'Correlação móvel' })}
@@ -189,7 +189,9 @@
     MODS.push({
         id: 'macro',
         async html(ctx) {
-            const [selic, ipca, cdi, ptax, F, cop, cur, cal] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario')]);
+            const [selicB, ipcaB, cdiB, ptax, F, cop, cur, cal, bcb] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb')]);
+            // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
+            const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
             const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
             const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
             const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
@@ -202,7 +204,7 @@
             const v = x => x ? Number(x.valor) : null;
             return `${cab('Market Intelligence', 'Análise macro')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data)}` : 'BCB indisponível')}
+                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data.split('/').reverse().join('-') > hoje ? ctx.dBR(hoje) : selic.data)}` : 'BCB indisponível')}
                 ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
                 ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
                 ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}
