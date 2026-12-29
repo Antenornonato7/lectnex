@@ -1154,22 +1154,24 @@
         };
         return { WIN: pick(LX.upcomingWIN(3), c => c.expiry), WDO: pick(LX.upcomingWDO(3), c => prevBiz(c.expiry)) };
     };
-    // Aviso no topo de todas as páginas quando o último pregão de WIN/WDO é hoje ou no próximo pregão
+    // Aviso no topo de todas as páginas quando o último pregão de WIN/WDO é hoje ou no próximo pregão.
+    // Uma linha só, de 32 px em qualquer tela, e montado antes do primeiro desenho da página (chamada no fim deste arquivo): entra sem
+    // empurrar o conteúdo. No celular o texto é mais curto; a barra inteira é o link. WIN e WDO nunca vencem no mesmo dia.
     function rollBanner() {
         const head = document.getElementById('lx-header'); if (!head) return;
         let el = document.getElementById('lx-roll');
         const lc = LX.liveContracts(), today = LX.iso(LX.todayBRT()), nextB = LX.iso(LX.nextBusinessDay(LX.addDays(LX.todayBRT(), 1)));
-        const msgs = ['WDO', 'WIN'].map(k => {
-            const c = lc[k], d = LX.iso(c.lastTrade);
-            if (d !== today && d !== nextB) return '';
-            const when = d === today ? 'HOJE até 18h25' : `${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)} (próximo pregão)`;
-            return `<span class="inline-flex items-center gap-2"><i class="ph-fill ph-warning"></i><strong>Último pregão do ${c.code}: ${when}</strong><span>→ a liquidez migra para o ${c.next ? c.next.code : 'próximo contrato'}</span></span>`;
-        }).filter(Boolean);
-        if (!msgs.length) { if (el) el.remove(); return; }
-        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; head.insertAdjacentElement('afterend', el); }
-        const hot = msgs.some(m => m.includes('HOJE'));
-        el.className = (hot ? 'bg-rose-600 text-white' : 'bg-lect-orange text-lect-navy') + ' font-mono text-[11px]';   // laranja: branco no tema claro e azul-marinho no escuro (contraste)
-        el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1"><div class="flex flex-wrap gap-x-6 gap-y-1">${msgs.join('')}</div><a href="futuros.html#placar" class="underline decoration-dotted whitespace-nowrap">ver o contrato vigente →</a></div>`;
+        const c = ['WDO', 'WIN'].map(k => lc[k]).find(x => [today, nextB].includes(LX.iso(x.lastTrade)));
+        if (!c) { if (el) el.remove(); return; }
+        const hoje = LX.iso(c.lastTrade) === today, dia = `${LX.weekday(c.lastTrade)} ${LX.brShort(c.lastTrade)}`, novo = c.next ? c.next.code : 'próximo contrato';
+        if (!el) { el = document.createElement('div'); el.id = 'lx-roll'; (document.getElementById('lx-next') || head).insertAdjacentElement('afterend', el); }
+        // laranja: texto branco no tema claro e azul-marinho no escuro (contraste)
+        el.className = (hoje ? 'bg-rose-600 text-white' : 'bg-lect-orange text-lect-navy') + ' font-mono text-[11px]';
+        const html = `<a href="futuros.html#placar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center gap-2"><i class="ph-fill ph-warning shrink-0"></i>
+            <span class="truncate min-w-0 sm:hidden"><strong>${c.code}: último pregão ${hoje ? 'HOJE até 18h25' : dia}</strong> → ${novo}</span>
+            <span class="truncate min-w-0 hidden sm:inline"><strong>Último pregão do ${c.code}: ${hoje ? 'HOJE até 18h25' : dia + ' (próximo pregão)'}</strong> → a liquidez migra para o ${novo}</span>
+            <span class="ml-auto shrink-0 hidden md:block underline decoration-dotted">ver o contrato vigente →</span></a>`;
+        if (el.dataset.txt !== html) { el.dataset.txt = html; el.innerHTML = html; }
     }
 
     /* ---------- Próximo evento de alto impacto (data/calendario.json) ---------- */
@@ -1673,5 +1675,7 @@
         const st0 = LX.sessionStatus('b3f');
         document.documentElement.classList.toggle('lx-com-faixa', !document.getElementById('lx-next') && (st0.state === 'open' || st0.state === 'pre' || nextLembrado()));
     } catch (_) { }
+    // O aviso de último pregão (WIN/WDO) já entra aqui, antes do primeiro desenho, e não no boot: assim ele não empurra a página.
+    try { rollBanner(); } catch (_) { }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
