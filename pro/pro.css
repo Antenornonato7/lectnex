@@ -1674,5 +1674,6 @@ html[data-visual="terminal"] .dt-abas a.on { background: var(--pro-primary-soft)
   .dt-abas { display: flex; flex-wrap: wrap; flex: 1; gap: 0 2px; margin: 0; border: 0; border-radius: 0; overflow: visible; background: none; }
   .dt-abas a { min-height: 46px; padding: 0 9px; background: none !important; white-space: nowrap; }
 }
+@media (min-width: 1024px) and (max-width: 1279px) { .dt-troca { display: grid; } }   /* aqui o menu lateral fica estreito, sem os nomes */
 /* tablet e celular deitado (861 a 1023 px): as áreas já estão na barra de baixo; repetidas no topo, passavam da largura da tela no Safari */
 @media (min-width: 861px) and (max-width: 1023px) { html[data-visual="terminal"] .areas { display: none; } }
