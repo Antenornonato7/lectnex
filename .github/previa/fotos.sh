@@ -33,11 +33,15 @@ const serie = (de, ate, v) => { const L = []; for (let d = new Date(de + 'T12:00
                     ok(/isento de IR/.test(tx) && /líquido de IR \(5%\)/.test(tx) && /líquido de IR \(5% em parte\)/.test(tx), pf.n + ': isento, 5% e misto na tabela');
                     ok((await p.inputValue('[data-c="b.tipo"]')) === 'lci_ir5', pf.n + ': em 2027 o comparador abre com LCI de 5%');
                     await p.click('[data-rf="x2"]'); await p.waitForTimeout(300);
-                    await p.locator('#rf-ed-x2').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${OUT}/${pf.n}-editar-emissao.png` });
+                    await p.locator('#rf-ed-x2 [data-p="emissao"]').scrollIntoViewIfNeeded(); await p.locator('#rf-ed-x2').evaluate(e => scrollBy(0, e.getBoundingClientRect().top - innerHeight * .3)); await p.waitForTimeout(300);
+                    { const larguraTela = await p.evaluate(() => innerWidth), cx2 = await p.locator('#rf-ed-x2 .rf-ed').boundingBox(), em = await p.locator('#rf-ed-x2 [data-p="emissao"]').boundingBox();
+                      ok(em.x >= 0 && em.x + em.width <= larguraTela && (pf.n === 'computador' || (cx2.x >= 0 && cx2.x + cx2.width <= larguraTela)), pf.n + ': campo da emissão inteiro na tela'); }
+                     await p.screenshot({ path: `${OUT}/${pf.n}-editar-emissao.png` });
                     await p.selectOption('#rf-ed-x2 [data-p="emissao"]', 'ate2026'); await p.click('[data-rf-salvar="x2"]'); await p.waitForTimeout(2500);
                     ok(!/líquido de IR \(5%\)/.test((await p.textContent('#main')).replace(/\s+/g, ' ')), pf.n + ': informar emissão até 2026 tira o imposto');
                     await p.click('[data-rf="x2"]'); await p.selectOption('#rf-ed-x2 [data-p="emissao"]', ''); await p.click('[data-rf-salvar="x2"]'); await p.waitForTimeout(2500);
-                    await p.locator('#rf-cmp').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${OUT}/${pf.n}-comparador.png` });
+                    ok(await p.evaluate(() => [...document.querySelectorAll('#rf-cmp select')].every(s => s.getBoundingClientRect().right <= s.closest('.pc-k').getBoundingClientRect().right)), pf.n + ': comparador cabe no cartão');
+                    await p.locator('[data-c="b.taxa"]').evaluate(e => e.closest('.pc-k').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); await p.screenshot({ path: `${OUT}/${pf.n}-comparador.png` });
                 }
                 if (t === 'ir-anual') ok(/Título com IR de 5% na fonte/.test(tx) && /separe em dois itens/.test(tx) && /Título isento \(CRI\/CRA\)/.test(tx), pf.n + ': códigos da declaração');
                 if (t === 'macro') ok(/283ª reunião/.test(tx) && /27\/01\/2027/.test(tx) && !/282ª/.test(tx), pf.n + ': Copom de dezembro e próxima em 27/01/2027');
