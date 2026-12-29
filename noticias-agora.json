@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T17:09-03:00",
+  "atualizado_em": "2026-12-29T17:10-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -736,7 +736,7 @@
     ],
     [
      "17:10",
-     5.6781
+     5.6745
     ]
    ]
   },
@@ -1383,14 +1383,16 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T17:09-03:00",
+ "atualizado_em": "2026-12-29T17:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
+  "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "Valor"
  ],
  "noticias": [
   {
@@ -1405,6 +1407,30 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Ouro recua com avanço do dólar e dos rendimentos dos Treasuries",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZkZjTTdnaUJUU3VvRExmYUdfZDl1emE3NElkTXVkS2VNWHhBbGQ1ZW9DZTg5NXdSd2MzYzRhcUl4cXFTbnZYMGtSLTdJMzBnSHNsMzVOdUJkZFdYSmVYdFBJR1ZHbU9DWjM1elJ3a3pIZmZLSEo2T1NJWTBGc3dyN0ZEcC1xdFFkSjMxdWltTXFld19ib0drZTljdTdxNnZWczVzVy16eG5wLWgxa2U2TndzbjBGSVFseVc0VUFR0gHMAUFVX3lxTFBVVDFBWmhGYWV0OWFsM2JLNmQyQko4ZE5GTGZGSmhmNUlzdG93QVhvRFF2dnp1MXdsTVlvcGs3WHBOeFpzTlhZNHF6QXNqWkc4ejc2ZmZQQUJtVVZoSWUyUHhnaGJIZGVBczRPWXgzWHAwMlhoZ1E4eEZ5UEFqWDhYN2x0N3ppdl95NjQ4OXZ3dGFrdDM2OW51S0RmS0lqMG9JSk5palRZMzNMQ1ZsdC1DRXB6blVaVXAySFc5eUc5VXhzNjdqOUsxMXRoZg?oc=5",
+   "publicado": "2026-12-29T15:58-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe com apoio de petroleiras e geopolítica em foco; dólar opera estável",
+   "fonte": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ1BMNWMyZ3l3V3prOXlNSzhPcXlCbWtkbW40ZDVwSXJha00zUk4za0JjNEw4WVpGWExKdUZLckl2bS1QZFN3aGgybWw5LS04ZTgtREI2SXlqelRsaXhONkNqaEozaWU3cm1WNnF5ME9IZ0hKX2ZlcmlMM0xwOThwdnVuczRoNzBxcmFGYnI0MjRoVkdHWkhQSVZDbEs0d3UwZGFBZjlR?oc=5",
+   "publicado": "2026-12-29T15:32-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ]
 }
