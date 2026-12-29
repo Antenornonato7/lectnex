@@ -1,0 +1,31 @@
+ok     android | cartão Day Trade da Central segue abrindo o Trading | #/desk
+ok     android | Day Trade abre no Mercado, no visual de hoje | {"n":11,"on":"Visão do mercado","h1":"Mercado","aceso":"Day Trade","grade":0}
+ok     android | sem rolagem lateral
+ok     android | Patrimônio igual
+ok     android | aba 1 Visão do mercado | {"h":"#/market","on":"Visão do mercado","n":3011,"ruim":false,"vista":true,"lat":0}
+ok     android | atalho e link direto para o Trading
+ok     android | Mais com favoritos: Trading logo abaixo
+ok     android | aba 2 Painel do Brasil | {"h":"#/painel-br","on":"Painel do Brasil","n":1828,"ruim":false,"vista":true,"lat":0}
+ok     android | favorito pelo Mais
+ok     android | aba 3 Pré-mercado | {"h":"#/premarket","on":"Pré-mercado","n":2821,"ruim":false,"vista":true,"lat":0}
+ok     android | aba 4 Regime de mercado | {"h":"#/regimes","on":"Regime de mercado","n":996,"ruim":false,"vista":true,"lat":0}
+ok     android | conta de membro: mesmo Mercado
+ok     android | aba 5 Heatmap Brasil | {"h":"#/mapa","on":"Heatmap Brasil","n":1566,"ruim":false,"vista":true,"lat":0}
+ok     android | conta de membro: Trading sem dados do dono
+ok     android | aba 6 Matriz de correlação | {"h":"#/correlacoes","on":"Matriz de correlação","n":1913,"ruim":false,"vista":true,"lat":0}
+ok     android | aba 7 Fluxos e tendências | {"h":"#/fluxo","on":"Fluxos e tendências","n":1819,"ruim":false,"vista":true,"lat":0}
+ok     android | tema claro igual
+ok     android | aba 8 Agenda e macro | {"h":"#/macro","on":"Agenda e macro","n":1397,"ruim":false,"vista":true,"lat":0}
+ok     android | Agenda e macro com CDI
+ok     android | tema ouro igual
+ok     android | aba 9 Cenários econômicos | {"h":"#/cenarios","on":"Cenários econômicos","n":2129,"ruim":false,"vista":true,"lat":0}
+ok     android | 360 px sem vazar
+ok     android | aba 10 Lectnex AI · leitura | {"h":"#/inteligencia","on":"Lectnex AI · leitura","n":1220,"ruim":false,"vista":true,"lat":0}
+ok     android | aba 11 Diário do mercado | {"h":"#/pregoes","on":"Diário do mercado","n":1796,"ruim":false,"vista":true,"lat":0}
+ok     android | 320 px sem vazar
+ok     android | Mais: Trading é a 1ª seção, com as 8 telas à vista | {"h":"Trading","n":8,"vista":true}
+ok     android | Trading abre no mesmo visual, com as 8 abas | {"n":8,"on":"Visão operacional","h1":"Trading","aceso":"Mais","grade":0}
+ok     android | Trading: aba Diário
+ok     android | Day Trade volta ao Mercado
+ok     android | sem erros na navegação inteira
+android: 30/30
