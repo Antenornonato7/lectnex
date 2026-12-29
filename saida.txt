@@ -1,0 +1,317 @@
+ok  quantidade após 2 compras: 200
+ok  custo inclui taxas: 2210
+ok  preço médio ponderado: 11.05
+ok  quantidade após venda: 150
+ok  lucro realizado = 50×13 − 2,50 − 50×11,05: 95
+ok  preço médio não muda na venda: 11.05
+ok  desdobramento 1→3: 300
+ok  preço médio dividido por 3: 10
+ok  custo igual no desdobramento: 3000
+ok  grupamento 10→1: 100
+ok  preço médio × 10: 10
+ok  bonificação 10%: 110
+ok  custo + 10 × 15 atribuído: 2150
+ok  proventos somados: 17.44
+ok  amortização reduz o custo: 900
+ok  taxa avulsa reduz o resultado: -7
+ok  venda maior que a posição não é aplicada: 10
+ok  erro sinalizado
+ok  compra e venda no mesmo dia: 0
+ok  resultado do dia: 5
+ok  preço médio recomeça após zerar: 50
+ok  prejuízo realizado: -3
+ok  soma 0,1 + 0,2 sem erro de ponto flutuante: 0.3
+ok  avaliação não mexe no custo: 10000
+ok  valor informado: 10650
+ok  aporte depois da avaliação soma ao valor informado: 12650
+ok  resgate parcial depois da avaliação sai ao preço médio: 5600
+ok  total usa o valor informado: 10650
+ok  capital investido: 600
+ok  patrimônio (B sem cotação entra pelo custo): 620
+ok  ativos sem cotação contados: 1
+ok  mês da compra sem ganho: 0
+ok  comprou no fim do mês: retorno medido do aporte (−2%), sem dobrar: -0.02
+ok  fev +10%: 0.1
+ok  patrimônio em mar: 2400
+ok  aportes acumulados: 2100
+ok  mar com aporte em 05/03 pesado por 27/31 e provento (Dietz): 0.1069
+ok  série diária: +10% no 2º dia: 0.1
+ok  série diária: −5% no 3º dia: -0.05
+ok  compra em dólar convertida pelo câmbio: 500
+ok  day trade parcial: 100 × (42 − 40): 200
+ok  swing: 400 × (42 − 30): 4800
+ok  vendas de swing: 400 × 42: 16800
+ok  PM das 600 restantes continua 30 (600 × (31 − 30)): 600
+ok  day trade vira lançamento para o IR de 20%: 1
+ok  corretoras diferentes: sem day trade: 0
+ok  DARF soma swing + day trade para o mínimo de R$ 10: 12
+ok  abaixo de R$ 10 não paga: 0
+ok  acumula para o mês seguinte: 11
+ok  DARF de nov/2026 vence 30/12/2026
+ok  Sexta-feira Santa 30/03/2029 antecipa para 29/03
+ok  IRRF de maio (R$ 40 mil × 0,005%): 2
+ok  maio: 15% × (4.000 − 2.000) − 2 − 5 de crédito de abril: 293
+ok  desdobramento na data-ex antes da compra do dia: 300
+ok  PM 10: 10
+ok  jan/2027: 20% × 1.000 − 15 (sem o crédito de dez): 185
+ok  custo da última cota continua ~10,00: 10
+ok  IRRF por nota: 3 × R$ 0,50 dispensados (não R$ 1,50 no mês): 0
+ok  IRRF por nota: venda de R$ 30 mil numa nota retém R$ 1,50: 1.5
+ok  IRRF day trade por corretora: R$ 10 (não zero): 10
+ok  conta 1 pregão: 1
+ok  amortizações sem arredondar a cada evento: 959.5
+
+TODOS OS TESTES DA AUDITORIA PASSARAM
+
+TODOS OS TESTES DE CÁLCULO PASSARAM
+ok   2026: 14 dias sem pregão, iguais ao ofício da B3
+ok   2027: 12 dias sem pregão, iguais ao ofício da B3
+ok   Quarta-feira de Cinzas abre às 13h (ações e futuros)
+ok   nenhum outro dia tem horário especial
+ok   2027-01-25: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   2026-07-09: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   2027-07-09: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   2026-11-26: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   2026-12-30: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   2027-02-11: pregão normal (feriado só de SP, dos EUA ou dia comum)
+ok   site e PRO concordam em todos os dias de 2024 a 2036
+ok   função de avisos do Supabase concorda em 2026 e 2027
+ok   robôs em Python concordam de 2024 a 2036
+ok   agenda do site: 1 dia(s) "B3 fechada" também sem pregão no PRO
+ok   contratos de WIN e WDO iguais aos do site em todos os dias de 2026 a 2029
+ok   Natal de manhã: sem pregão, volta segunda 28/12
+ok   Natal à tarde: não diz que o pregão está aberto
+ok   antevéspera do Natal: pregão normal
+ok   antevéspera depois do fechamento: volta só em 28/12
+ok   véspera de Natal: sem pregão
+ok   sábado depois do Natal: volta segunda
+ok   dia seguinte ao feriado prolongado: abre hoje às 9h
+ok   30/12 depois do fechamento: volta em 04/01 (31/12 e 01/01 sem pregão)
+ok   sexta antes do Carnaval: volta quarta às 13h
+ok   sábado de Carnaval: volta quarta às 13h
+ok   Quarta-feira de Cinzas às 10h30: ainda fechado, abre 13h
+ok   Quarta-feira de Cinzas às 13h30: aberto
+ok   sábado antes de feriado na segunda: volta terça
+ok   dia comum: abre 9h, WIN fecha 18h25, só o WDO até 18h30
+ok   mesmo horário de futuros do site
+ok   vencimento do WIN: só nesses dias, e o contrato que vence para às 18h
+ok   ações continuam abrindo às 10h
+ok   cotação automática das ações: 9h55 às 18h40, não às 9h
+ok   Quarta-feira de Cinzas: cotação automática só às 12h55
+ok   Natal: cotação automática só para quem tem ativo dos EUA
+ok   23h30 em Chicago já é o dia seguinte em Brasília
+ok   de 23 a 28/12 há 4 dias sem pregão no caminho
+
+PREGÃO OK
+ok  janela começa com carteira já existente: retorno do 1º mês: 0
+ok  patrimônio do 1º mês da janela: 101000
+ok  valor aplicado acumulado inclui o que entrou antes da janela: 101000
+ok  acumulado da janela: 0
+ok  abertura da janela pelo preço do mês anterior: +10%: 0.1
+ok  série diária: 1º dia da janela com aporte e carteira já existente: 0
+ok  carteira que nasce dentro da janela: inalterado: -0.02
+ok  day trade parcial: quantidade: 600
+ok  day trade parcial: preço médio das 600 continua R$ 30 (igual ao do IR): 30
+ok  day trade parcial: custo para Bens e Direitos: 18000
+ok  day trade parcial: realizado = 200 (day trade) + 4.800 (swing): 5000
+ok  Patrimônio e IR com o mesmo resultado realizado: 5000
+ok  corretoras diferentes: preço médio ponderado normal: 11
+ok  corretoras diferentes: 100 × (13 − 11): 200
+ok  day trade puro zera a posição: 0
+ok  day trade puro: 10 − 2 de taxas: 8
+ok  venda a descoberto ainda é sinalizada com day trade no mesmo dia
+ok  DARF de abr/2029 vence 30/05/2029 (31/05 é Corpus Christi): 2029-05-30
+ok  maio/2027 sem mudança: 2027-05-31
+APURAÇÃO DE IR CENTRALIZADA OK (lucro isento fev: R$ 4792 · imposto se o day trade contar: R$ 718.8)
+ok  mesa proprietária fora do IR: 2
+ok  IRRF do dia: +1.000 e −1.000 na mesma corretora (uma sem conta gravada): 0
+ok  WIN: 150 pts × R$ 0,20 × 5 − 3,50: 146.5
+ok  WDO vendido: 7,5 pts × R$ 10 × 2 − 4,00: 146
+ok  LXPRO_TRADER.visiveis disponível para o Trading Desk
+ok  filtro "Mesa Euroinvest": só o resultado da mesa (R$ 500): 500
+ok  filtro "Santander": +1.000 − 1.000 (inclui a operação sem conta gravada): 0
+ok  conta fora da lista ganha botão no filtro
+ok  filtro da conta fora da lista: só a operação dela (R$ 70): 70
+ok  histórico cortado no teto: a tela avisa
+ok  sem corte, sem aviso
+
+TODOS OS TESTES DA REVISÃO PASSARAM
+ok  avaliação: líquido ≈ 125.500 (15% sobre 30 mil), deu 125500
+ok  IOF aparece no 10º dia: Valor bruto estimado R$ 100300.38 · líquido de IR e IOF ≈ R$ 100079.15 (tabela regressiva; IOF R$ 198.25 nos primeiros 30 dias) · calendário
+ok  debênture: sem IOF no 10º dia: Valor bruto estimado R$ 100300.38 · líquido de IR ≈ R$ 100232.79 (tabela regressiva) · calendário de dias úteis pelo CDI
+ok  debênture: líquido = bruto − 22,5% do rendimento (100232.79)
+ok  resgate de hoje baixa o bruto: 79554.99
+ok  IPCA pró-rata no 1º mês: 100069.31 (antes daria ~100.800)
+ok  LCI comprada em 31/12/2026: isenta
+ok  LCI comprada em 01/01/2027: 5% só sobre o rendimento (106327.80)
+ok  CRI/CRA de 2027: IR de 5%
+ok  CRI emitido até 2026 e comprado em 2027 no secundário: isento (art. 38)
+ok  emissão informada vale mais que a data da compra
+ok  uma aplicação de 2026 e outra de 2027: 5% só na segunda
+ok  CDB não muda: segue a tabela regressiva
+ok  debênture incentivada não muda: segue isenta (fora da lei nova)
+ok  declaração: isento em 31/12/2026, misto em 31/12/2027
+ok  declaração: resgatada a de 2026, sobra só a de 5%
+ok  declaração: CDB fica fora da regra
+TESTES DA RENDA FIXA PASSARAM
+PROVENTOS AUTOMÁTICOS OK
+ok  oito reuniões em 2026 e oito em 2027
+ok  depois de dezembro, a próxima é 27/01/2027
+ok  o arquivo só acrescenta datas válidas às do código
+ok  reunião decidida e nenhuma depois: resultado
+ok  passou outra reunião sem atualizar o arquivo: velho
+ok  o caso de hoje (parado em novembro) é reconhecido como velho
+ok  prévia até o dia; sem resultado no dia seguinte, velho
+ok  sem arquivo: nada a mostrar
+ok  data/copom.json coerente: 283ª reunião, 2026-12-09, Selic 13.75%
+TESTES DO COPOM PASSARAM
+Regra de scripts: 638 de 638 páginas
+Guarda de segredos: 1048 arquivos lidos, 0 problema(s)
+ok  a meta foi enviada ao banco
+ok  aparece "✓ Salvo" depois que o banco confirma
+ok  o banco recebeu a meta com o valor certo
+ok  depois de recarregar, a meta continua na tela
+ok  ao esconder a página, grava na hora
+GRAVAÇÃO DAS PREFERÊNCIAS OK
+ok  sem configuração: mostra "configuração pendente"
+ok  sem login: botão "Entrar com Google"
+ok  conta não autorizada: "Acesso negado" com o e-mail
+ok  intruso não vê o terminal
+ok  intruso é desconectado (logout no Supabase)
+ok  nenhuma tabela privada consultada para o intruso
+ok  dono (1440px): terminal aberto
+ok  1440px sem rolagem lateral
+ok  Central (tela inicial): Meu Dia, pregão e o seu dia de trader
+ok  Ctrl+K abre a busca
+ok  busca acha o Lectnex AI (assistente)
+ok  Lectnex AI abre o assistente (Gemini) com o aviso de privacidade
+ok  menu do visual Terminal: Central, Patrimônio, Day Trade e Fit no topo; seção atual e Ferramentas na lateral, sem links para o site
+ok  tecla P liga o modo privacidade
+ok  botão desliga a privacidade sem recarregar a página; conta nova continua no visual Terminal
+ok  página Fontes de dados
+ok  página Segurança com o registro de acessos
+ok  dono (390px): terminal aberto
+ok  390px sem rolagem lateral
+ok  celular: central "Mais" lista os módulos e tocar navega
+ok  celular: barra inferior leva ao Trading Desk
+ok  dono (360px): terminal aberto
+ok  360px sem rolagem lateral
+ok  patrimônio do bloco Brasil: R$ 19.137,00, valor investido R$ 18.000,00 (a AAPL em dólar fica no bloco EUA, nunca somada)
+ok  proventos R$ 50,00
+ok  sugestão de rendimento do BTLG11: 100 cotas × 0,81 = R$ 81,00
+ok  evolução patrimonial com CDI, IPCA, Ibovespa (+2,94% = 102.000 → 105.000, desde o fim de setembro) e IFIX (+1,84%)
+ok  filtro de período troca a janela (2026)
+ok  Meus ativos: PETR4 e Tesouro "informado 25/11"
+ok  "Atualizar valor" abre o formulário já preenchido
+ok  Internacional: AAPL US$ 2.000 = R$ 11.000, resultado US$ 500
+ok  Renda fixa: IPCA + 6,20%, vencimento 15/05/2035
+ok  editar dados da renda fixa abre o formulário
+ok  Dividendos: gráfico e R$ 50,00 recebidos
+ok  busca oferece "Adicionar PETR4 aos favoritos"
+ok  Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)
+ok  tirar da lista remove o ativo
+ok  Visão geral "Mesa": posições, dia de trader e agenda reais
+ok  botão de período (1A) funciona; gráfico e desempenho de 12 meses no bloco Brasil
+ok  período 5D monta o gráfico diário da carteira
+ok  período 1D funciona
+ok  bloco EUA na Visão geral: valores em US$, só a AAPL
+ok  de volta ao bloco Brasil: PETR4, sem a AAPL
+ok  volta para a Visão geral rápido (15 ms)
+ok  Diário: indicadores, operações e formulário
+ok  prévia: 250 pts × 0,20 × 3 − 3 = R$ 147,00 = 2,45R
+ok  gravar operação envia o INSERT
+ok  Estatísticas: payoff, profit factor, por estratégia, regras (sem taxa de acerto)
+ok  calculadora: R$ 300 ÷ (150 pts × 0,20) = 10 contratos
+ok  calculadora com custo: 9 contratos, 5 pts para empatar, 199 pts para 1R líquido
+ok  regras salvas: risco R$ 200 por operação e checklist
+ok  Monte Carlo com as 14 operações do diário
+ok  Alertas: proventos a lançar
+ok  alerta de preço dispara (AAPL 200 ≥ 150) e entra no histórico
+ok  sino mostra 2 alerta(s)
+ok  backup .json com 6 movimentações, 14 operações e preferências
+ok  fundamentos: "Indicadores × mediana do setor"
+ok  screener: "LECTNEX SCORE"
+ok  rankings: "Top"
+ok  comparador: "Mediana"
+ok  valuation: "Sensibilidade do DCF"
+ok  resultados: "Últimos resultados"
+ok  fiis: "BTLG11"
+ok  etfs: "Tracking difference"
+ok  fundamentos da PETR4 (P/L 4,15x)
+ok  backtest: "Retorno anual (CAGR)"
+ok  quantlab: "Walk-forward"
+ok  relatorios: "Alocação por classe"
+ok  inteligencia: "Resumo de agora"
+ok  documentos: "DuPont"
+ok  importacao: "Planilha CSV"
+ok  importação CSV: 2 prontas, 1 duplicada (PETR4), 1 sem ativo; ITSA4 será cadastrado
+ok  correlacoes: "Matriz de correlação"
+ok  fluxo: "Força relativa"
+ok  mapa: "Por setor"
+ok  regimes: "Regime agora"
+ok  macro: "Boletim Focus"
+ok  cenarios: "Choques de dados"
+ok  premarket: "Estudo: S&P forte"
+ok  formulário de movimentação
+ok  tipo dividendo mostra só o valor
+ok  renda fixa: "CDB … 110% CDI" vira CDB, indexador CDI 110%, com o bloco de dados do título
+ok  CDB pede "Valor aplicado" em vez de quantidade × preço
+ok  grava o CDB já com indexador, taxa e vencimento
+ok  Tesouro Prefixado 2029: classe, indexador e vencimento 01/01/2029
+ok  editar preenche o formulário com o lançamento
+ok  salvar alteração envia o UPDATE do mesmo lançamento
+ok  depois de salvar o formulário volta a "Nova movimentação"
+ok  excluir com confirmação na linha envia o DELETE
+ok  1.200 compras de R$ 10: valor investido R$ 12.000,00 (histórico inteiro)
+ok  segunda página pedida ao banco (offset 1000)
+ok  sem aviso de corte quando tudo foi lido
+ok  computador: estrela de favoritos na barra do topo
+ok  favoritar: estrela ligada e seção "Favoritos" no menu
+ok  outra tela: estrela desligada
+ok  Alt+1 abre o primeiro favorito
+ok  desfavoritar: a seção some do menu
+ok  declaração anual: AAPL pelo dólar do dia (10 × US$ 150 × 5,60 = R$ 8.400,00)
+ok  declaração anual diz que usou a PTAX do dia
+ok  Configurações: regra do limite começa em "Não decidi"
+ok  Configurações: escolha "Contam" marcada
+ok  IR do mês mostra a regra escolhida ("contam")
+ok  celular: estrela no título da página (e não na barra do topo)
+ok  celular: estrela com área de toque de 44 px
+ok  celular: favoritos no alto da folha "Mais"
+ok  celular: sem rolagem lateral
+ok  meta noindex
+
+TODOS OS TESTES DA PÁGINA PASSARAM
+ok   58 telas do PRO: marca sempre como texto (43 telas a mostram; controle viu 11) em 19 s
+ok   computador: barra Brasil | EUA
+ok   computador: bloco Brasil sem ativos em dólar
+ok   computador: rentabilidade Brasil = 11.8%
+ok   computador: bloco EUA sem ativos em real
+ok   computador: bloco EUA em dólar
+ok   computador: rentabilidade EUA #rs-r12 = 3.41%
+ok   computador: rentabilidade EUA #rs-rt = 3.41%
+ok   computador: EUA lembrado em Visão geral, Posições, Proventos, Metas e Rentabilidade
+ok   computador: Central mostra Brasil e EUA separados
+ok   computador: Lançamentos sem barra de bloco
+ok   android: barra Brasil | EUA
+ok   android: bloco Brasil sem ativos em dólar
+ok   android: rentabilidade Brasil = 11.8%
+ok   android: bloco EUA sem ativos em real
+ok   android: bloco EUA em dólar
+ok   android: rentabilidade EUA #rs-r12 = 3.41%
+ok   android: rentabilidade EUA #rs-rt = 3.41%
+ok   android: EUA lembrado em Visão geral, Posições, Proventos, Metas e Rentabilidade
+ok   android: Central mostra Brasil e EUA separados
+ok   android: Lançamentos sem barra de bloco
+ok   iphone: barra Brasil | EUA
+ok   iphone: bloco Brasil sem ativos em dólar
+ok   iphone: rentabilidade Brasil = 11.8%
+ok   iphone: bloco EUA sem ativos em real
+ok   iphone: bloco EUA em dólar
+ok   iphone: rentabilidade EUA #rs-r12 = 3.41%
+ok   iphone: rentabilidade EUA #rs-rt = 3.41%
+ok   iphone: EUA lembrado em Visão geral, Posições, Proventos, Metas e Rentabilidade
+ok   iphone: Central mostra Brasil e EUA separados
+ok   iphone: Lançamentos sem barra de bloco
+
+BLOCOS OK
