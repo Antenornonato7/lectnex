@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T11:38-03:00",
+  "atualizado_em": "2026-12-29T11:40-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -71,11 +71,11 @@
     ],
     [
      "11:20",
-     168086.0
+     168166.0
     ],
     [
-     "11:23",
-     168228.0
+     "11:25",
+     168062.0
     ]
    ]
   },
@@ -208,11 +208,11 @@
     ],
     [
      "11:35",
-     5.6842
+     5.6847
     ],
     [
-     "11:38",
-     5.6848
+     "11:40",
+     5.6835
     ]
    ]
   },
@@ -322,7 +322,7 @@
      "DI"
     ],
     "tickers": [],
-    "ibov30": 0.14,
+    "ibov30": 0.19,
     "dolar30": 0.07
    },
    {
@@ -337,7 +337,7 @@
     "tickers": [
      "MGLU3"
     ],
-    "ibov30": null,
+    "ibov30": 0.03,
     "dolar30": 0.08
    },
    {
@@ -364,6 +364,21 @@
     ],
     "tickers": [
      "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "11:38",
+    "titulo": "Magazine Luiza nega acordo com JD.com, e ações recuam até 9,8%",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/magazine-luiza-nega-acordo-com-jdcom-e-acoes-recuam-ate-98.shtml",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "MGLU3"
     ],
     "ibov30": null,
     "dolar30": null
@@ -616,6 +631,19 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Magazine Luiza nega acordo com JD.com, e ações recuam até 9,8%",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/magazine-luiza-nega-acordo-com-jdcom-e-acoes-recuam-ate-98.shtml",
+   "publicado": "2026-12-29T11:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
   }
  ],
  "enviadas": [
@@ -655,7 +683,7 @@
    "em": "2026-12-29T13:40:45+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T11:38-03:00",
+ "atualizado_em": "2026-12-29T11:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -668,6 +696,19 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Magazine Luiza nega acordo com JD.com, e ações recuam até 9,8%",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/magazine-luiza-nega-acordo-com-jdcom-e-acoes-recuam-ate-98.shtml",
+   "publicado": "2026-12-29T11:38-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "MGLU3"
+   ]
+  },
   {
    "titulo": "Lula comunica troca no comando do Banco do Brasil e diz querer reorganizar bancos públicos",
    "fonte": "Folha",
