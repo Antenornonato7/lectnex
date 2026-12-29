@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T14:33-03:00",
+  "atualizado_em": "2026-12-29T14:36-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -211,11 +211,15 @@
     ],
     [
      "14:15",
-     168344.0
+     168226.0
     ],
     [
-     "14:18",
-     168218.0
+     "14:20",
+     168247.0
+    ],
+    [
+     "14:21",
+     168272.0
     ]
    ]
   },
@@ -488,11 +492,11 @@
     ],
     [
      "14:30",
-     5.6735
+     5.6745
     ],
     [
-     "14:33",
-     5.6737
+     "14:35",
+     5.6742
     ]
    ]
   },
@@ -1085,32 +1089,18 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T14:33-03:00",
+ "atualizado_em": "2026-12-29T14:36-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
-  "CNN Brasil",
   "Estadão",
   "Exame",
   "Folha",
   "InfoMoney"
  ],
  "noticias": [
-  {
-   "titulo": "Lula define mudança na presidência do Banco do Brasil e Rossano Maranhão deve assumir comando",
-   "fonte": "CNN Brasil",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZkh0Ym1WVmNFdGRrNEpLakR6LVNRZkNiUmxHVUVLLTMtVkgtcUpwNlJTN1JJZVhfVzFMU1Y1ZnVmZHVKNFFCaU10dll1dWZXYmY2TVI4Y2Z2ei1PLWMzek4wYjV2RGQ4MlhiRnN0TlB6VW5KMUtMblpJVFoxZ00yWWh0V181WWpLNmFJVHZmRF9RWEs2LVo2OUlKZFRiUFZMQXJ5X2pvOHBOdw?oc=5",
-   "publicado": "2026-12-29T14:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
-   ]
-  },
   {
    "titulo": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
    "fonte": "CNBC",
@@ -1182,19 +1172,6 @@
    ],
    "tickers": [
     "MGLU3"
-   ]
-  },
-  {
-   "titulo": "Lula comunica troca no comando do Banco do Brasil e diz querer reorganizar bancos públicos",
-   "fonte": "Folha",
-   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-comunica-troca-no-banco-do-brasil-e-diz-querer-reorganizar-bancos-publicos.shtml",
-   "publicado": "2026-12-29T11:34-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "BBAS3"
    ]
   }
  ]
