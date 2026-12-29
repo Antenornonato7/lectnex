@@ -1,143 +1,167 @@
 {
   "tipo": "pregao",
-  "data": "2026-12-28",
-  "gerado_em": "2026-12-28T07:50:00-03:00",
-  "titulo": "Ataque dos EUA a Cuba derruba futuros e fortalece o dólar global",
+  "data": "2026-12-29",
+  "gerado_em": "2026-12-29T07:50:00-03:00",
+  "titulo": "Emergentes se recuperam do susto com Cuba; Treasury de 10 anos a 5,1%",
   "resumo": [
-    "Trump anunciou na madrugada um ataque a instalações militares em Cuba, entre elas um estaleiro no porto de Havana, e disse que pode haver novos ataques se Cuba retaliar (Bloomberg). Às 7h20, os futuros do S&P 500 caíam 0,5% e os do Nasdaq 100, 1,1%; o índice de ações emergentes recuava 1%.",
-    "O dólar ganha força como refúgio: o índice Bloomberg do dólar sobe 0,3%, o iene se aproxima de 163 por dólar e o peso mexicano cai 0,3% (InfoMoney). Moedas emergentes mais fracas costumam pressionar o real e o WDO na abertura.",
-    "No domingo, Trump disse que não vai assinar a lei que restringe chips de IA para a China, mas vai deixá-la virar lei sem a sua assinatura, e afirmou que as negociações comerciais estão \"mortas\" (ABC News, Yahoo Finance). Pequim promete contramedidas; o Kospi caiu 2,1%.",
-    "O último pregão foi na quarta (23): o Ibovespa subiu 0,63%, a 166.987 pontos, e o dólar à vista caiu 0,10%, a R$ 5,6492 (InfoMoney). A semana tem só três pregões, com a B3 fechada em 31/12 e 1/1.",
-    "Na agenda local, o último Focus do ano sai às 8h25 e o Tesouro divulga o Relatório Mensal da Dívida às 14h30. PNAD e resultado do Governo Central (terça) e Caged e ata do Fed (quarta) concentram o risco para os DIs."
+    "O ataque dos EUA a Cuba teve impacto contido: o índice MSCI de emergentes sobe 1,1% e as bolsas da Ásia avançam, com Kospi +1,9% e Nikkei +1,4% (Bloomberg, Al Jazeera). O EWZ, ETF de Brasil em Nova York, sobe 0,63% no pré-mercado, sinal positivo para o WIN.",
+    "O contrapeso vem dos juros americanos: o Treasury de 10 anos sobe cerca de 8 pontos-base, a 5,10%, e os futuros do S&P 500 (−0,1%) e do Nasdaq 100 (−0,3%) recuam (Bloomberg). Juro longo americano em alta costuma pressionar o DI e limitar a queda do dólar.",
+    "Trump disse ao WSJ que não espera novos ataques, mas depois afirmou que o governo \"não terminou\" com Cuba (Al Jazeera). O Brent sobe 0,8%, a US$ 90,90, o que favorece Petrobras, mas alimenta a preocupação com inflação e com a Selic de 2027 (InfoMoney).",
+    "No último pregão (segunda, 28), o Ibovespa subiu 0,01%, a 166.996,88 pontos, sustentado por Petrobras (PN +1,44%), e o dólar à vista avançou 0,57%, a R$ 5,6796 (Estadão Conteúdo).",
+    "Agenda local pesa nos DIs: IGP-M às 8h (consenso de 0,39%), PNAD às 9h (consenso de desemprego de 5,0%) e resultado do Governo Central (consenso de déficit de R$ 9,1 bi), segundo a agenda do InfoMoney. Amanhã é o último pregão do ano."
   ],
   "pontos": [
     {
-      "titulo": "EUA atacam alvos militares em Cuba",
-      "texto": "Futuros de NY caem e o dólar global sobe; a aversão a risco tende a pesar no WIN e pressionar o WDO."
+      "titulo": "Emergentes sobem e EWZ avança 0,63%",
+      "texto": "Ásia e emergentes deixam o susto com Cuba para trás; apoio para o WIN na abertura."
     },
     {
-      "titulo": "Lei dos chips vai valer sem assinatura",
-      "texto": "Trump fala em negociação \"morta\" e China promete retaliar; tensão pesa em emergentes, minério e no real."
+      "titulo": "Treasury de 10 anos sobe a 5,10%",
+      "texto": "Juro americano em alta pressiona os DIs e pode segurar o dólar mesmo com o alívio externo."
     },
     {
-      "titulo": "Focus e dívida abrem semana de 3 pregões",
-      "texto": "Liquidez baixa de fim de ano; PNAD, Caged e ata do Fed até quarta mexem em DI e WDO."
+      "titulo": "PNAD, IGP-M e contas do governo",
+      "texto": "Desemprego (consenso 5,0%) e déficit do Governo Central mexem nos DIs curtos e longos."
     }
   ],
   "termometro": {
     "win": {
-      "leitura": "bearish",
-      "motivo": "S&P futuro −0,5%, Nasdaq futuro −1,1% e EWZ −0,7% após o ataque dos EUA a Cuba; emergentes caem 1% e a lei dos chips reacende a tensão com a China."
+      "leitura": "bullish",
+      "motivo": "EWZ +0,63% e emergentes +1,1% com a reação contida ao ataque a Cuba; Brent em alta ajuda Petrobras. Risco: Treasury de 10 anos a 5,10% e S&P futuro −0,1%. O sinal quantitativo é neutro, mas o alívio nos emergentes pesa mais."
     },
     "wdo": {
-      "leitura": "bullish",
-      "motivo": "Busca por refúgio: DXY +0,3%, VIX +15% e peso mexicano −0,3% antes da abertura, em liquidez baixa de fim de ano."
+      "leitura": "neutro",
+      "motivo": "Conflito: DXY estável (−0,04%) e EWZ +0,63% aliviam o real, mas o Treasury de 10 anos sobe 8 pb, a 5,10%, e o VIX avança 3,5%; sinal quantitativo neutro."
     }
   },
   "destaques": [
     {
-      "hora": "8h25",
-      "evento": "Boletim Focus (BCB)",
-      "por_que": "Última edição do ano; projeções de IPCA e Selic para 2027 mexem nos vértices curtos do DI."
+      "hora": "8h",
+      "evento": "IGP-M de dezembro (FGV)",
+      "por_que": "Consenso de 0,39% no mês e 6,69% em 12 meses; inflação no atacado mexe nos DIs curtos."
+    },
+    {
+      "hora": "9h",
+      "evento": "PNAD Contínua — desemprego (IBGE)",
+      "por_que": "Consenso de 5,0%; mercado de trabalho apertado reforça juros altos por mais tempo."
     },
     {
       "hora": "10h30",
-      "evento": "EUA: balança comercial de bens (nov)",
-      "por_que": "Dado de peso menor, mas com mercado sensível pode mexer nos Treasuries e no DXY."
-    },
-    {
-      "hora": "14h30",
-      "evento": "Relatório Mensal da Dívida Pública (Tesouro)",
-      "por_que": "Custo e prazo da dívida pesam no prêmio fiscal dos DIs longos."
+      "evento": "Resultado do Governo Central (nov)",
+      "por_que": "Consenso de déficit de R$ 9,1 bi; surpresa fiscal mexe nos DIs longos e no real."
     },
     {
       "hora": "15h",
-      "evento": "EUA: leilões de Treasuries de 2 e 5 anos",
-      "por_que": "Demanda fraca tende a elevar os juros americanos e fortalecer o dólar."
+      "evento": "EUA: leilão de Treasuries de 7 anos",
+      "por_que": "Demanda fraca, como nos leilões de ontem, tende a elevar os juros americanos e o dólar."
     }
   ],
   "exterior": [
-    { "ativo": "S&P 500 fut.", "variacao": "−0,5%" },
-    { "ativo": "Nasdaq 100 fut.", "variacao": "−1,1%" },
-    { "ativo": "Dólar global (Bloomberg)", "variacao": "+0,3%" },
-    { "ativo": "Treasury 10 anos", "variacao": "−1 pb (5,02%)" },
-    { "ativo": "Kospi", "variacao": "−2,1%" },
-    { "ativo": "Nikkei", "variacao": "−0,5%" }
+    {
+      "ativo": "S&P 500 fut.",
+      "variacao": "−0,1%"
+    },
+    {
+      "ativo": "Nasdaq 100 fut.",
+      "variacao": "−0,3%"
+    },
+    {
+      "ativo": "Treasury 10 anos",
+      "variacao": "+8 pb (5,10%)"
+    },
+    {
+      "ativo": "MSCI Emergentes",
+      "variacao": "+1,1%"
+    },
+    {
+      "ativo": "Brent",
+      "variacao": "+0,8% (US$ 90,90)"
+    },
+    {
+      "ativo": "Ouro",
+      "variacao": "+0,5%"
+    }
   ],
   "noticias": [
     {
-      "titulo": "Dólar se valoriza e futuros de ações caem após ataques dos EUA contra Cuba",
-      "fonte": "Bloomberg Línea",
-      "hora": "07h22",
-      "url": "https://www.bloomberglinea.com.br/mercados/dolar-se-valoriza-e-futuros-de-acoes-caem-apos-ataques-dos-eua-contra-cuba/",
-      "por_que": "Trump disse que atacou instalações militares em Cuba e ameaçou novas ações se houver retaliação; emergentes caem 1% e o ouro recua. Aversão a risco na abertura tende a pesar no índice e no real.",
-      "impacto": { "win": "baixa", "wdo": "alta" }
+      "titulo": "Treasuries caem e juro de 10 anos sobe a 5,1%; emergentes avançam 1,1%",
+      "fonte": "Bloomberg (via Swissinfo)",
+      "hora": "manhã",
+      "url": "https://www.swissinfo.ch/eng/treasuries-fall,-stocks-waver-as-crude-oil-rises:-markets-wrap/92608019",
+      "por_que": "Os ataques dos EUA a um estaleiro cubano tiveram efeito modesto nos mercados, mas o juro americano sobe antes da ata do Fed de quarta. Juro longo em alta pesa nos DIs e limita o alívio no real.",
+      "impacto": {
+        "win": "baixa",
+        "wdo": "alta",
+        "di": "alta"
+      }
     },
     {
-      "titulo": "Dólar sobe globalmente com busca por refúgio; peso mexicano cai 0,3%",
+      "titulo": "Bolsas da Ásia sobem e ignoram ataques dos EUA a Cuba; Kospi +1,9%",
+      "fonte": "Al Jazeera",
+      "hora": "23h30 (seg)",
+      "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba",
+      "por_que": "Taiex +2,4%, Nikkei +1,4% e Hang Seng em alta. Trump disse não esperar novos ataques, mas depois falou que o governo \"não terminou\". Ásia positiva tende a ajudar emergentes e o WIN.",
+      "impacto": {
+        "win": "alta",
+        "wdo": "baixa"
+      }
+    },
+    {
+      "titulo": "Ataque a Cuba pode ser mais um entrave para a queda da Selic em 2027",
       "fonte": "InfoMoney",
-      "hora": "06h42",
-      "url": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/",
-      "por_que": "Índice do dólar +0,3% e iene perto de 163. O peso mexicano costuma andar junto com o real em choques de risco na América Latina.",
-      "impacto": { "wdo": "alta" }
+      "hora": "12h39 (seg)",
+      "url": "https://www.infomoney.com.br/economia/ataque-eua-cuba-impacto-selic-2027/",
+      "por_que": "Analistas apontam petróleo e câmbio como canais de transmissão para a inflação; o Focus ainda não incorpora o conflito. Petróleo e dólar altos sustentam prêmio nos DIs.",
+      "impacto": {
+        "wdo": "alta",
+        "di": "alta"
+      }
     },
     {
-      "titulo": "Bolsas da Ásia caem e Kospi recua 2,1% após ataque a Cuba e lei dos chips",
-      "fonte": "AP (via KSAT)",
-      "hora": "02h13",
-      "url": "https://www.ksat.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/",
-      "por_que": "Hang Seng −1,4% e Nikkei −0,5%; ações de IA sofrem com as restrições a chips. Cuba não confirmou oficialmente o ataque. Ásia fraca reforça o tom negativo para emergentes.",
-      "impacto": { "win": "baixa", "wdo": "alta" }
+      "titulo": "Ibovespa fecha estável com Petrobras; dólar sobe 0,57%, a R$ 5,6796",
+      "fonte": "Estadão Conteúdo (via Canal Rural)",
+      "hora": "19h07 (seg)",
+      "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-estavel-e-dolar-comercial-sobe-057/",
+      "por_que": "Petrobras PN subiu 1,44% com o petróleo e compensou a aversão a risco; o volume foi baixo, de R$ 12,6 bi. O ponto de partida mostra o real mais fraco que o índice na reação a Cuba.",
+      "impacto": {
+        "win": "alta"
+      }
     },
     {
-      "titulo": "Trump não vai assinar lei de chips, mas deixará que entre em vigor",
-      "fonte": "ABC News",
-      "hora": "dom (27)",
-      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
-      "por_que": "A lei, aprovada por unanimidade, veta licenças de chips avançados para a China; Trump chamou a medida de equivocada e Pequim promete contramedidas. Risco de retaliação, inclusive em terras raras, pesa em minério e Vale.",
-      "impacto": { "win": "baixa", "wdo": "alta" }
-    },
-    {
-      "titulo": "Última semana de 2026 tem PNAD, Caged, contas públicas e ata do Fomc",
+      "titulo": "Mercado de trabalho e inflação no Brasil marcam a agenda desta terça",
       "fonte": "InfoMoney",
-      "hora": "17h00 (dom)",
-      "url": "https://www.infomoney.com.br/mercados/calendario-economico-ata-do-fomc-emprego-e-mais-destaques-da-ultima-semana-de-2026/",
-      "por_que": "Emprego e fiscal no Brasil e a ata do Fed se concentram em três pregões, com liquidez baixa: dados fora do esperado podem provocar movimentos exagerados nos DIs e no WDO.",
-      "impacto": { "di": "neutro" }
+      "hora": "06h24",
+      "url": "https://www.infomoney.com.br/mercados/mercado-de-trabalho-e-inflacao-no-brasil-confira-os-destaques-desta-terca-feira/",
+      "por_que": "Consenso de 5,0% para o desemprego (Itaú projeta 5,1%) e de déficit de R$ 9,1 bi no Governo Central. Dados fora do esperado, com liquidez de fim de ano, podem gerar movimentos amplos nos DIs.",
+      "impacto": {
+        "di": "neutro"
+      }
     }
   ],
-  "fechamento": {
-    "pregao": "2026-12-23",
-    "dolar": {
-      "valor": 5.6492,
-      "variacao": -0.1,
-      "fonte": "InfoMoney"
-    }
-  },
   "fontes": [
     {
-      "titulo": "Bloomberg Línea — Dólar se valoriza e futuros de ações caem após ataques dos EUA contra Cuba",
-      "url": "https://www.bloomberglinea.com.br/mercados/dolar-se-valoriza-e-futuros-de-acoes-caem-apos-ataques-dos-eua-contra-cuba/"
+      "titulo": "Bloomberg (Swissinfo) — Treasuries Fall, Stocks Waver as Crude Oil Rises: Markets Wrap",
+      "url": "https://www.swissinfo.ch/eng/treasuries-fall,-stocks-waver-as-crude-oil-rises:-markets-wrap/92608019"
     },
     {
-      "titulo": "InfoMoney — Dólar sobe globalmente após ataque dos EUA a Cuba impulsionar busca por refúgio",
-      "url": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/"
+      "titulo": "Al Jazeera — Asia's stock markets climb, shrugging off US strikes on Cuba",
+      "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba"
     },
     {
-      "titulo": "AP (KSAT) — World shares are mixed and US futures slip after US launches strikes on Cuba",
-      "url": "https://www.ksat.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+      "titulo": "InfoMoney — Futuros do S&P 500 mostram leve recuperação após abrir semana em queda",
+      "url": "https://www.infomoney.com.br/mercados/futuros-do-sp-500-mostram-leve-recuperacao-apos-abrir-semana-em-queda/"
     },
     {
-      "titulo": "ABC News — Trump says he won't sign chip export control bill but will let it become law",
-      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+      "titulo": "InfoMoney — Mercado de trabalho e inflação no Brasil; confira os destaques desta terça-feira",
+      "url": "https://www.infomoney.com.br/mercados/mercado-de-trabalho-e-inflacao-no-brasil-confira-os-destaques-desta-terca-feira/"
     },
     {
-      "titulo": "Yahoo Finance — Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
-      "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+      "titulo": "Canal Rural (Estadão Conteúdo) — Ibovespa fecha estável e dólar comercial sobe 0,57%",
+      "url": "https://www.canalrural.com.br/economia/ibovespa-fecha-estavel-e-dolar-comercial-sobe-057/"
     },
     {
-      "titulo": "InfoMoney — Calendário econômico: ata do Fomc, emprego e mais destaques da última semana de 2026",
-      "url": "https://www.infomoney.com.br/mercados/calendario-economico-ata-do-fomc-emprego-e-mais-destaques-da-ultima-semana-de-2026/"
+      "titulo": "InfoMoney — Ataque a Cuba pode criar mais um entrave para queda da Selic em 2027",
+      "url": "https://www.infomoney.com.br/economia/ataque-eua-cuba-impacto-selic-2027/"
     }
   ]
 }

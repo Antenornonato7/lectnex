@@ -1,71 +1,6 @@
 {
-  "atualizado_em": "2026-12-28T16:45:00-03:00",
+  "atualizado_em": "2026-12-29T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-28",
-      "hora": "08h25",
-      "pais": "BR",
-      "evento": "Boletim Focus (BCB)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "IPCA 2026: 5,21%; IPCA 2027: 5,38%; Selic 2027: 12,75%; PIB 2026: 1,67%; câmbio 2026: R$ 5,68",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Última edição de 2026; projeções de IPCA e Selic para 2027 mexem nos vértices curtos do DI.",
-      "tipo": "focus",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-28",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Balança comercial de bens (nov)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "déficit de US$ 162,7 bi (recorde)",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Dado de peso menor; sai junto com os estoques do varejo.",
-      "tipo": "balanca-eua",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-28",
-      "hora": "14h30",
-      "pais": "BR",
-      "evento": "Relatório Mensal da Dívida Pública Federal (nov)",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Custo médio e prazo da dívida; pesa no prêmio fiscal dos DIs longos.",
-      "tipo": "divida-publica",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-28",
-      "hora": "15h",
-      "pais": "US",
-      "evento": "Leilões de Treasuries de 2 e 5 anos",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "2 anos: 4,864% (bid-to-cover 2,47); 5 anos: 4,888% (bid-to-cover 2,26); demanda abaixo da média",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Demanda fraca tende a elevar os juros americanos e fortalecer o dólar global.",
-      "tipo": "leilao-treasury",
-      "surpresa": null
-    },
     {
       "data": "2026-12-29",
       "hora": "08h",
@@ -73,7 +8,7 @@
       "evento": "IGP-M de dezembro (FGV)",
       "importancia": 1,
       "anterior": "1,24% em nov (6,26% em 12 meses)",
-      "consenso": null,
+      "consenso": "0,39% (6,69% em 12 meses)",
       "resultado": null,
       "impacto": {
         "di": "volatil"
@@ -89,7 +24,7 @@
       "evento": "PNAD Contínua — taxa de desemprego (IBGE)",
       "importancia": 2,
       "anterior": "5,1% (trimestre até out)",
-      "consenso": null,
+      "consenso": "5,0%",
       "resultado": null,
       "impacto": {
         "di": "volatil"
@@ -105,7 +40,7 @@
       "evento": "Resultado primário do Governo Central (nov)",
       "importancia": 2,
       "anterior": null,
-      "consenso": null,
+      "consenso": "déficit de R$ 9,1 bi",
       "resultado": null,
       "impacto": {
         "di": "volatil",
@@ -113,6 +48,23 @@
       },
       "nota": "Números do Tesouro; déficit maior que o esperado tende a pressionar DIs longos e o real.",
       "tipo": "governo-central",
+      "surpresa": null
+    },
+    {
+      "data": "2026-12-29",
+      "hora": "15h",
+      "pais": "US",
+      "evento": "Leilão de Treasuries de 7 anos",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Os leilões de 2 e 5 anos de ontem tiveram demanda abaixo da média; nova fraqueza tende a elevar os juros americanos.",
+      "tipo": "leilao-treasury",
       "surpresa": null
     },
     {
