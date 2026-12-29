@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T13:39-03:00",
+  "atualizado_em": "2026-12-29T14:08-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -167,11 +167,35 @@
     ],
     [
      "13:20",
-     168360.0
+     168331.0
     ],
     [
-     "13:24",
-     168365.0
+     "13:25",
+     168099.0
+    ],
+    [
+     "13:30",
+     168181.0
+    ],
+    [
+     "13:35",
+     168161.0
+    ],
+    [
+     "13:40",
+     168275.0
+    ],
+    [
+     "13:45",
+     168215.0
+    ],
+    [
+     "13:50",
+     168225.0
+    ],
+    [
+     "13:53",
+     168224.0
     ]
    ]
   },
@@ -400,11 +424,35 @@
     ],
     [
      "13:35",
-     5.6805
+     5.6807
     ],
     [
-     "13:38",
-     5.6802
+     "13:40",
+     5.6782
+    ],
+    [
+     "13:45",
+     5.6791
+    ],
+    [
+     "13:50",
+     5.6785
+    ],
+    [
+     "13:55",
+     5.678
+    ],
+    [
+     "14:00",
+     5.6772
+    ],
+    [
+     "14:05",
+     5.6777
+    ],
+    [
+     "14:08",
+     5.6787
     ]
    ]
   },
@@ -615,7 +663,7 @@
     "tickers": [
      "BBAS3"
     ],
-    "ibov30": 0.16,
+    "ibov30": -0.0,
     "dolar30": 0.09
    },
    {
@@ -628,8 +676,8 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.1,
+    "dolar30": 0.08
    }
   ]
  },
@@ -969,7 +1017,7 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T13:39-03:00",
+ "atualizado_em": "2026-12-29T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -979,8 +1027,7 @@
   "Estadão",
   "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1044,19 +1091,6 @@
    "tickers": []
   },
   {
-   "titulo": "Fora do radar do Ibovespa: 32 ativos mais que dobram volume de negociação na B3 em 2026",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQb3oyODlDc3lGRk0wVmExQU82TFk2SnNGbGdaTnozTnlLSks5Tjc2WjVlMUdRcjFEcVdYSE9RX2puT21YWmV5Y3JuZGZFYllqQ2U3YVRmQi1iN21KaFlidFF4aHZTMkJtTUNHdk0xVVVHeHJid2FGSXZYODdXcEV0LTRCM0ZTVTZJOFhNWjdQS0tkN1Q4VmJNNnQ1SlFhckJibjFYNlp4SkhCQUdYV0xOeDN0akhiU0dRVE10alp0dw?oc=5",
-   "publicado": "2026-12-29T11:50-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "B3SA3"
-   ]
-  },
-  {
    "titulo": "Magazine Luiza nega acordo com JD.com, e ações recuam até 12,5%",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/magazine-luiza-nega-acordo-com-jdcom-e-acoes-recuam-ate-98.shtml",
@@ -1092,19 +1126,6 @@
     "DI"
    ],
    "tickers": []
-  },
-  {
-   "titulo": "Magalu (MGLU3) cai 7% após negar tratativas com JD; entenda o caso",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQlZBbmx5MDFrTlJVZi1iUHJ1XzhVY1dfSXVEUjBtYlB1ZGlUZ0VCU21rNjJyYVZMa1hENHBrYjBQRHJTSkQ4NGdtNjlCUC1uOUk5YVJ6aWpxMzFSUWRaU2IxdUpsZ3dnR1liSXJSWGxGbUt0Zm90MWdnUElGT1V2UEhqejJQNFlOU09YUNIBkgFBVV95cUxQZFd1VW9WRXlGY0hmaDhoOEVkTmNTSW11RGpScGU3cUJ3ZlRLOUVKMkRDcW5yYmdvdjB6WnhBelpyYUV3WVMweloyc2pVQjZKYkdVMWJMWnhibXd1Mm83S1Z2cG1xYjdjUGJFSlhZTmJ5X2JPa3lKRDlLWU83MDFSWWVWSkxDWllMVGxpTDVRRXRUUQ?oc=5",
-   "publicado": "2026-12-29T10:59-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": [
-    "MGLU3"
-   ]
   }
  ]
 }
