@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-29",
-  "atualizado_em": "2026-12-29T17:58-03:00",
+  "atualizado_em": "2026-12-29T18:00-03:00",
   "ibov": {
    "anterior": 166996.88,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168460.0
+     168451.0
     ]
    ]
   },
@@ -780,11 +780,11 @@
     ],
     [
      "17:55",
-     5.681
+     5.6811
     ],
     [
-     "17:58",
-     5.6821
+     "18:00",
+     5.681
     ]
    ]
   },
@@ -1134,7 +1134,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.03
+    "dolar30": 0.01
    }
   ]
  },
@@ -1581,7 +1581,7 @@
    "em": "2026-12-29T15:36:11+00:00"
   }
  ],
- "atualizado_em": "2026-12-29T17:58-03:00",
+ "atualizado_em": "2026-12-29T18:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1641,18 +1641,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ouro hoje fecha em queda de 1,08% com dólar forte e expectativa por ata do Fed",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQkdOVlZISmJ3NURtelhnVGtVb3JsMTE3Tko3Q0dDN3pNZ2hfZzlwcnBPb3RBdlVCWWowakhMZTlEbTN3UHJjS1lyVXJIczVjbjhJa1NJTGQ4NWF6T3BoZFJLajZiY1QtTEtjdDloSVZqWEY3d2VxVHhyYnR3anp0Qmcyc2M1LUl3aUlWVWdJQ0JvTEJRUjYxWFEtTlBFb0VtTVdjYTRoLXNRNVI1Y3RPWHYwb2FJSjF4M0xYSk9WcmMtYnZ0LUE?oc=5",
-   "publicado": "2026-12-29T17:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Banco do Brasil confirma indicação de Rossano Maranhão à presidência",
    "fonte": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/banco-do-brasil-confirma-indicacao-de-rossano-maranhao-presidencia",
@@ -1664,6 +1652,18 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Ouro fecha em queda de 1% com dólar forte e de olho na ata do Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQeUlReExHckhjSnotVzdGNkVhYzFTcndITzNVWDZCLTM1ZHMwWFZCQTVzWEJpSUdLd0M0VTU4Q25jMWN0QmlOdDBldE9PaDdUd3hPYjBlcUVTM3FiNWEtQkk4bjZIZnBWc1FxZ28yRFdVX1hoOHQ5SWtnNHREcG82LUpJSjQ3b0dnajNST0V4N01wR2tPQkx1cVVPTQ?oc=5",
+   "publicado": "2026-12-29T16:29-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Ibovespa ganha força com Petrobras e bancos; dólar fica parado no penúltimo pregão do ano",
