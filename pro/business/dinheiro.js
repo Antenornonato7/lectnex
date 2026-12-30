@@ -31,6 +31,12 @@ const idDia = (f, dia) => 'dia-' + f.id + '-' + dia;
 const dias = f => itens.lista('dia').filter(d => d.prof === f.id && ehData(d.dia || '')).sort((a, b) => a.dia < b.dia ? 1 : -1);
 const sobra = d => (d.ent || 0) - (d.gas || 0) - (d.gua || 0);
 const qtdTxt = (f, q) => num(q) + ' ' + (q === 1 ? f.din.qtd[1] : f.din.qtd[2]);
+// O que o Business já sabe do dia: horários concluídos e pagos, fila atendida e cobranças pagas. Vira o fechar o dia já preenchido.
+function sabe(f, dia) {   // primeiro o que foi feito no dia; as cobranças pagas por último
+  const r = {ent: 0, qtd: 0, txt: []};
+  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; if (x.txt) r.txt.push(x.txt); } });
+  return r;
+}
 const novo = () => ({tela: 'resumo', mes: hoje().slice(0, 7), dia: hoje(), outro: false, form: {ent: '', gas: '', qtd: ''}, cfg: null, apagar: false});
 const d = () => ui.din || (ui.din = novo());
 const volta = f => `<button class="volta" data-a="dinTela" data-t="resumo">‹ ${esc(f.menu[f.din.tab][0])}</button>`;
@@ -38,7 +44,7 @@ const volta = f => `<button class="volta" data-a="dinTela" data-t="resumo">‹ $
 /* ---------- resumo do mês e caderno ---------- */
 function resumo(f) {
   const st = d(), c = cfg(f), todos = dias(f), mes = todos.filter(x => x.dia.slice(0, 7) === st.mes), total = mes.reduce((s, x) => s + sobra(x), 0);
-  const [ano, m] = st.mes.split('-').map(Number), esteMes = st.mes === hoje().slice(0, 7), hj = esteMes ? itens.pega(idDia(f, hoje())) : null;
+  const [ano, m] = st.mes.split('-').map(Number), esteMes = st.mes === hoje().slice(0, 7), hj = esteMes ? itens.pega(idDia(f, hoje())) : null, rec = esteMes && L.mods.receber ? L.mods.receber.resumo(f) : null;
   const faixa = `<p class="rot">Sobrou de verdade em ${MES[m - 1]}${ano !== new Date().getFullYear() ? ' de ' + ano : ''}</p><p class="num">${fmt(total)}</p>
     <p class="sub">${!todos.length ? 'Feche o primeiro dia. Leva menos de 15 segundos.' : mes.length + (mes.length === 1 ? ' dia fechado' : ' dias fechados') + (c.meta ? ' · meta de ' + fmt(c.meta) : '')}</p>${svg(f.menu[f.din.tab][1], 'motivo')}`;
   let cartoes = '';
@@ -65,6 +71,7 @@ function resumo(f) {
   const linhas = mes.map(x => `<button class="lin dia" data-a="dinEditar" data-dia="${x.dia}"><span><b>${diaCurto(x.dia)}</b><small>${x.qtd ? qtdTxt(f, x.qtd) + ' · ' : ''}entrou ${fmt(x.ent)}</small></span><span class="v">${fmt(sobra(x))} ›</span></button>`).join('');
   cartoes += `<section class="cartao" aria-label="Caderno"><div class="mesnav"><button data-a="dinMes" data-d="-1" aria-label="Mês anterior">‹</button><h2>Caderno de ${MES[m - 1]}</h2><button data-a="dinMes" data-d="1" aria-label="Mês seguinte"${esteMes ? ' disabled' : ''}>›</button></div>
     ${linhas || '<p class="peq">Nenhum dia fechado neste mês.</p>'}</section>
+    ${rec ? `<section class="cartao" aria-label="${esc(f.cob.titulo)}"><div class="lin"><span><b>${esc(f.cob.titulo)}${f.cob.titulo === 'A receber' ? '' : ' a receber'}</b><small>${rec.n ? 'de ' + rec.n + (rec.n === 1 ? ' pessoa' : ' pessoas') : 'ninguém te deve agora'}</small></span><span class="v">${fmt(rec.total)}</span></div><button class="sec larga" data-a="cobAbrir">${rec.n ? 'Ver e cobrar' : esc(f.cob.novo)}</button></section>` : ''}
     <div class="atalhos"><button class="sec" data-a="dinTela" data-t="guardar">Guardar e meta</button><button class="sec" data-a="dinTela" data-t="parar">E se eu parar um dia?</button></div>
     ${f.din.nota ? `<p class="peq nota fora">${esc(f.din.nota)}</p>` : ''}`;
   return {faixa, corpo: `<div class="lado">${cartoes}</div><div class="acoes"><button class="pri" data-a="dinFechar">${hj ? 'Corrigir o dia de hoje' : esc(f.din.acao)}</button></div>`};
@@ -77,12 +84,13 @@ function contas(f) {
 }
 const subVivo = c => !c.ok ? 'Confira os números: use só algarismos e vírgula.' : c.gua ? 'já sem os ' + fmt(c.gua) + ' guardados para imposto e manutenção' : 'o que entrou menos o que gastou';
 function fechar(f) {
-  const st = d(), c = contas(f), u = dias(f).find(x => x.dia !== st.dia), h = hoje(), o = ontem();
+  const st = d(), c = contas(f), u = dias(f).find(x => x.dia !== st.dia), h = hoje(), o = ontem(), k = sabe(f, st.dia), mais = c.ja ? k.ent - (c.ja.sabe || 0) : 0;
   const campo = (id, rot, dica, val, prox) => `<label class="campo g">${esc(rot)}${dica ? `<small>${esc(dica)}</small>` : ''}<input id="din-${id}" data-din="${id}" inputmode="decimal" autocomplete="off" enterkeyhint="${prox ? 'next' : 'done'}" value="${esc(val)}" placeholder="0"></label>`;
   const faixa = `${volta(f)}<p class="rot">${c.ja ? 'Corrigindo' : esc(f.din.acao)} · ${st.dia === h ? 'hoje' : st.dia === o ? 'ontem' : diaCurto(st.dia)}</p><p class="num" id="din-vivo" aria-live="polite">${fmt(c.s)}</p><p class="sub" id="din-sub">${esc(subVivo(c))}</p>`;
   const corpo = `<div class="lado"><section class="cartao" aria-label="${esc(f.din.acao)}">
       <div class="seg" role="group" aria-label="Qual dia"><button data-a="dinDia" data-d="${h}"${st.dia === h && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Hoje</button><button data-a="dinDia" data-d="${o}"${st.dia === o && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Ontem</button><button data-a="dinOutro"${st.outro ? ' class="on" aria-pressed="true"' : ''}>Outro dia</button></div>
       ${st.outro ? `<label class="campo g">Qual dia<input type="date" id="din-data" max="${h}" value="${st.dia}"></label>` : ''}
+      ${k.ent || k.qtd ? `<p class="estado sabe" id="din-sabe">${c.ja ? (mais > 0 ? `Depois que você fechou, entrou mais ${fmt(mais)} (${esc(k.txt.join(', '))} no dia).` : '') : `Já veio preenchido: ${esc(k.txt.join(', '))}. Mude se entrou mais ou menos.`}</p>${c.ja && mais > 0 ? `<button class="sec larga" data-a="dinSomar">Somar ${fmt(mais)}</button>` : ''}` : ''}
       ${campo('ent', f.din.ent, '', st.form.ent, true)}${campo('gas', f.din.gas, f.din.dica, st.form.gas, true)}${campo('qtd', f.din.qtd[0], '', st.form.qtd, false)}
       ${u && !c.ja ? `<button class="sec larga" data-a="dinRepetir">Repetir o último: ${fmt(u.ent)} · ${fmt(u.gas)}${u.qtd ? ' · ' + qtdTxt(f, u.qtd) : ''}</button>` : ''}
       ${c.ja ? (st.apagar ? `<p class="estado">Apagar ${diaCurto(st.dia)} do caderno? Não dá para desfazer.</p><button class="sec larga perigo" data-a="dinApagarSim">Apagar este dia</button><button class="link" data-a="dinApagarNao">Não apagar</button>` : `<button class="link perigo" data-a="dinApagar">Apagar este dia</button>`) : ''}
@@ -92,8 +100,9 @@ function fechar(f) {
 function abrirForm(f, dia) {
   const st = d(), ja = itens.pega(idDia(f, dia));
   st.tela = 'fechar'; st.dia = dia; st.outro = dia !== hoje() && dia !== ontem(); st.apagar = false; ui.ocupado = true;
-  st.form = ja ? {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''} : {ent: '', gas: '', qtd: ''};
-  L.render(); const e = L.$('#din-ent'); if (e && !ja) e.focus();
+  const k = ja ? null : sabe(f, dia);
+  st.form = ja ? {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''} : {ent: txtDin(k.ent), gas: '', qtd: k.qtd ? String(k.qtd) : ''};
+  L.render(); const e = L.$(k && k.ent ? '#din-gas' : '#din-ent'); if (e && !ja) e.focus();
 }
 
 /* ---------- guardar e meta ---------- */
@@ -144,9 +153,11 @@ Object.assign(A, {
     if (!c.ok) return L.aviso('Confira os números antes de fechar.');
     if (!c.ent && !c.gas && !c.qtd) { const e = L.$('#din-ent'); if (e) e.focus(); return L.aviso('Diga pelo menos quanto entrou.'); }
     if (!ehData(st.dia) || st.dia > hoje()) return L.aviso('Escolha um dia que já passou.');
-    itens.poe(idDia(f, st.dia), 'dia', {prof: f.id, dia: st.dia, qtd: c.qtd, ent: c.ent, gas: c.gas, gua: c.gua});
+    itens.poe(idDia(f, st.dia), 'dia', {prof: f.id, dia: st.dia, qtd: c.qtd, ent: c.ent, gas: c.gas, gua: c.gua, sabe: sabe(f, st.dia).ent});   // sabe = quanto do que o Business já sabia está contado aqui
     st.tela = 'resumo'; st.mes = st.dia.slice(0, 7); ui.ocupado = false; L.render(); L.aviso((c.ja ? 'Corrigido' : 'Dia fechado') + ': sobrou ' + fmt(c.s).replace('R$ ', 'R$\u00A0'));
   },
+  dinSomar: () => { const f = L.ficha(), st = d(), ja = itens.pega(idDia(f, st.dia)); if (!ja) return; const mais = sabe(f, st.dia).ent - (ja.sabe || 0), ent = lerDin(st.form.ent); if (mais <= 0 || ent === null) return;
+    st.form.ent = txtDin(ent + mais); itens.poe(idDia(f, st.dia), 'dia', Object.assign({}, ja, {ent: ja.ent + mais, sabe: (ja.sabe || 0) + mais})); L.render(); L.aviso('Somado') },
   dinApagar: () => { d().apagar = true; L.render(); },
   dinApagarNao: () => { d().apagar = false; L.render(); },
   dinApagarSim: () => { const f = L.ficha(), st = d(); itens.tira(idDia(f, st.dia)); st.tela = 'resumo'; st.apagar = false; ui.ocupado = false; L.render(); L.aviso('Dia apagado'); },
@@ -155,8 +166,8 @@ Object.assign(A, {
     L.S.din[f.id] = {imp: c.imp, man: c.man, dias: c.dias, meta: c.meta}; L.save(); st.tela = 'resumo'; ui.ocupado = false; L.render(); L.aviso('Guardado: ' + fmt(guardaDia(c)).replace('R$ ', 'R$\u00A0') + ' por dia trabalhado');
   }
 });
-function trocarDia(dia, outro) { const f = L.ficha(), st = d(), ja = itens.pega(idDia(f, dia)), tinha = itens.pega(idDia(f, st.dia)); st.dia = dia; st.outro = outro; st.apagar = false;
-  if (ja) st.form = {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''}; else if (tinha) st.form = {ent: '', gas: '', qtd: ''};   // o que a pessoa já digitou para um dia novo continua
+function trocarDia(dia, outro) { const f = L.ficha(), st = d(), ja = itens.pega(idDia(f, dia)), tinha = itens.pega(idDia(f, st.dia)), antes = st.dia; st.dia = dia; st.outro = outro; st.apagar = false;
+  if (ja) st.form = {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''}; else if (tinha) st.form = {ent: '', gas: '', qtd: ''}; else if (st.form.ent === txtDin(sabe(f, antes).ent)) { const k = sabe(f, dia); st.form.ent = txtDin(k.ent); st.form.qtd = k.qtd ? String(k.qtd) : st.form.qtd; }   // o que a pessoa já digitou para um dia novo continua
   L.render(); }
 // enquanto digita: só os números do alto mudam (a tela não é refeita, o teclado não fecha)
 document.addEventListener('input', ev => {
@@ -177,6 +188,7 @@ return {
   entrar: () => { ui.din = novo(); },
   tela: f => ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f),
   // a faixa "hoje" da tela inicial, com o número de verdade
+  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia},
   hoje: f => { const hj = itens.pega(idDia(f, hoje())); return hj ? ['Hoje: ' + (hj.qtd ? qtdTxt(f, hj.qtd) + ' · ' : '') + 'sobrou ' + fmt(sobra(hj)), 'Ver'] : ['Hoje ainda não fechou', f.din.acao]; }
 };
 });

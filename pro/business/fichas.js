@@ -240,3 +240,45 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
   };
   window.LX_FICHAS.forEach(f => { const d = D[f.id]; d.tab = 3; f.din = d; f.menu[3][4] = 'dinheiro'; });
 })();
+
+/* Clientes, serviços e cobrança na língua de cada profissão (Entrega 3).
+   cli = como a profissão chama quem ela atende (tab = item do menu onde a lista mora, quando há);
+   cob = o "a receber": título, botão, o que perguntar e um exemplo; tab quando tem lugar próprio no menu (Fiado). */
+(function () {
+  const C = {
+    cabeleireiro: { tab: 2, um: 'cliente', uns: 'clientes', novo: 'Nova cliente', obs: 'Anotação', dica: 'O que fez por último, do que gosta. Sem documento nem dado de saúde.' },
+    esteticista: { tab: 2, um: 'ficha', uns: 'fichas', novo: 'Nova ficha', obs: 'Pacote e procedimento', dica: 'Ex.: drenagem, 10 sessões. Sem dado de saúde.' },
+    diarista: { tab: 2, um: 'casa', uns: 'casas', novo: 'Nova casa', obs: 'Endereço, dia e valor', dica: 'Ex.: Rua das Flores, 120 · quartas · R$ 180' }
+  };
+  const R = {
+    cabeleireiro: 'escova e hidratação', barbeiro: 'corte e barba', manicure: 'pé e mão', esteticista: 'pacote de 10 sessões', motorista: 'corrida particular de sábado', entregador: 'entregas da semana',
+    frete: 'frete de sábado', pedreiro: 'etapa 3 do banheiro', eletricista: 'troca do quadro', diarista: 'diária de quarta', marmita: 'marmitas da semana', roupas: '3 peças', professor: 'aulas de dezembro'
+  };
+  window.LX_FICHAS.forEach(f => {
+    f.cli = C[f.id] || { um: 'cliente', uns: 'clientes', novo: 'Novo cliente', obs: 'Anotação', dica: 'Sem documento nem dado de saúde.' };
+    if (f.cli.tab != null) f.menu[f.cli.tab][4] = 'clientes';
+    f.cob = { titulo: 'A receber', novo: 'Anotar quem deve', motivo: 'Do quê', ex: R[f.id] };
+    if (f.id === 'roupas') { Object.assign(f.cob, { tab: 1, titulo: 'Fiado', novo: 'Anotar fiado', motivo: 'O que levou' }); f.menu[1][4] = 'receber'; }
+    if (f.id === 'pedreiro') Object.assign(f.cob, { novo: 'Anotar o que falta receber', motivo: 'De qual obra ou etapa' });
+    if (f.id === 'eletricista') Object.assign(f.cob, { novo: 'Anotar o que falta receber', motivo: 'De qual serviço' });
+    if (f.id === 'barbeiro') { f.menu[1][4] = 'servicos'; f.menu[2][4] = 'precos'; }
+    if (f.din.nota) delete f.din.nota;
+  });
+})();
+
+/* Agenda e fila na língua de cada profissão (Entrega 3). Só entra onde combina: quem roda por aplicativo não tem agenda.
+   ag = palavras da agenda; dur = tempo padrão em minutos; durs = as opções de tempo; rep = pode repetir toda semana. */
+(function () {
+  const G = {
+    cabeleireiro: { tab: 0, rot: 'Próxima cliente', agora: 'Atendendo agora', um: 'horário', uns: 'horários', novo: 'Marcar horário', quem: 'Cliente', oque: 'Serviço', ex: 'escova', conf: 'o seu horário', vazio: 'Nenhum horário marcado', dur: 60, durs: [30, 60, 90, 120, 180] },
+    manicure: { tab: 0, rot: 'Próxima cliente', agora: 'Atendendo agora', um: 'horário', uns: 'horários', novo: 'Marcar horário', quem: 'Cliente', oque: 'Serviço', ex: 'pé e mão', conf: 'o seu horário', vazio: 'Nenhum horário marcado', dur: 60, durs: [30, 60, 90, 120] },
+    esteticista: { tab: 0, fem: 1, rep: 1, rot: 'Próxima sessão', agora: 'Sessão de agora', um: 'sessão', uns: 'sessões', novo: 'Marcar sessão', quem: 'Cliente', oque: 'Procedimento', ex: 'drenagem', conf: 'a sua sessão', vazio: 'Nenhuma sessão marcada', dur: 60, durs: [30, 60, 90, 120] },
+    diarista: { tab: 0, fem: 1, rep: 1, rot: 'Próxima casa', agora: 'Casa de hoje', um: 'casa', uns: 'casas', novo: 'Marcar casa', quem: 'Casa', oque: 'O que foi combinado', ex: 'diária completa', conf: 'a faxina', vazio: 'Nenhuma casa marcada', dur: 480, durs: [240, 480] },
+    professor: { tab: 0, fem: 1, rep: 1, rot: 'Próxima aula', agora: 'Aula de agora', um: 'aula', uns: 'aulas', novo: 'Marcar aula', quem: 'Aluno', oque: 'Matéria', ex: 'matemática', conf: 'a aula', vazio: 'Nenhuma aula marcada', dur: 60, durs: [60, 90, 120] },
+    frete: { tab: 1, rot: 'Próximo frete', agora: 'Frete de agora', um: 'frete', uns: 'fretes', novo: 'Marcar frete', quem: 'Cliente', oque: 'O que vai levar', ex: 'geladeira e fogão', local: 'De onde para onde', conf: 'o frete', vazio: 'Nenhum frete marcado', dur: 120, durs: [60, 120, 180, 240] }
+  };
+  window.LX_FICHAS.forEach(f => {
+    if (G[f.id]) { f.ag = G[f.id]; f.menu[f.ag.tab][4] = 'agenda'; }
+    if (f.id === 'barbeiro') { f.fila = { tab: 0 }; f.menu[0][4] = 'fila'; }
+  });
+})();
