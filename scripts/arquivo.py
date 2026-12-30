@@ -4,8 +4,6 @@ import datetime as dt, glob, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from semana import head, foot, e, BASE, br  # mesmo cabeçalho/rodapé das páginas semanais
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'coletor'))
-import edicoes as ed  # Meio do pregão e Fechamento
 
 TERM = {'bullish': ('▲ Viés de alta', 'text-emerald-600 dark:text-emerald-400'), 'bearish': ('▼ Viés de baixa', 'text-rose-600 dark:text-rose-400'), 'neutro': ('● Neutro', 'text-slate-500')}
 SETA = {'alta': '▲', 'baixa': '▼', 'neutro': '●', 'volatil': '↕'}
@@ -64,13 +62,6 @@ def pagina(d, datas):
     def cartoes(lista):
         return ''.join(item(n, False) for n in lista if n.get('titulo'))
     upd = ''.join(f'''<section class="lx-mt-sec"><h2>Atualização das {e(u.get("hora"))}</h2>{f'<p class="lx-mt-sub">{e(u.get("resumo"))}</p>' if u.get("resumo") else ''}{cartoes(u.get("noticias") or [])}</section>''' for u in reversed(d.get('atualizacoes') or []) if u.get('noticias'))
-    # as outras edições do mesmo dia, da mais nova para a mais antiga; a home aponta para #fechamento e #meio
-    def edicao(campo, nome):
-        x = (ed.do_arquivo(d['data']) or {}).get(campo)
-        if not ed.valida(x): return ''
-        links = ' · '.join(f'<a href="{e(f.get("url"))}" target="_blank" rel="noopener nofollow">{e(f.get("titulo") or f.get("url"))}</a>' for f in x.get('fontes') or [])
-        return f'''<section class="lx-mt-sec lx-mt-ed" id="{campo}"><h2>{nome} · {ed.hora(x)}</h2><h3>{e(x["titulo"])}</h3><ul>{"".join(f'<li><strong>{e(p.get("titulo"))}</strong> {e(p.get("texto"))}</li>' for p in x["pontos"])}</ul>{f'<p class="lx-mt-sub">Fontes: {links}</p>' if links else ''}</section>'''
-    outras = edicao('fechamento', 'Fechamento') + edicao('meio', 'Meio do pregão')
     fontes = ''.join(f'<li><a href="{e(f.get("url"))}" target="_blank" rel="noopener nofollow">{e(f.get("titulo") or f.get("url"))}</a></li>' for f in d.get('fontes', []))
     nf = len(d.get('fontes', []))
     i = datas.index(d['data']); ant = datas[i - 1] if i > 0 else None; prox = datas[i + 1] if i + 1 < len(datas) else None
@@ -94,7 +85,7 @@ def pagina(d, datas):
                 <div class="lx-mt-corpo">
                     {corpo}
                     {bloco}
-                    {outras + upd}
+                    {upd}
                     {f'<section class="lx-mt-sec"><h2>Notícias que importaram</h2>{news}</section>' if news else ''}
                     {f'<details class="lx-mt-fontes"><summary>Ver fontes ({nf})</summary><ul>{fontes}</ul></details>' if fontes else ''}
                 </div>
@@ -142,7 +133,6 @@ def indice(edicoes, datas):
 
 
 def main():
-    ed.arquivar()   # data/edicoes.json → data/edicoes/AAAA-MM-DD.json
     edicoes = {}
     for f in glob.glob('data/leitura/*.json'):
         try:

@@ -926,7 +926,6 @@ html:not(.dark) :is(main, body > section, body > div) .bg-lect-navy.border-l-4 :
 .lx-mt-termo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; max-width: 680px; }
 .lx-mt-sec { margin-top: 36px; max-width: 680px; }
 .lx-mt-sec > h2, .lx-mt-box > h2 { font: 700 13px/1.3 var(--lx-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--lx-text); padding-bottom: 10px; border-bottom: 1px solid var(--lx-border-strong); }
-.lx-mt-ed { scroll-margin-top: 96px; } .lx-mt-ed h3 { margin-top: 14px; font: 700 22px/1.3 "Source Serif 4", Georgia, serif; color: var(--lx-text); } .lx-mt-ed ul { margin-top: 12px; display: grid; gap: 12px; font-size: 16px; line-height: 1.6; color: var(--lx-text-secondary); } .lx-mt-ed li strong { display: block; color: var(--lx-text); }
 .lx-mt-sub { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--lx-text-secondary); }
 .lx-mt-nota { padding: 18px 0; border-bottom: 1px solid var(--lx-border); }
 .lx-mt-fonte { font-size: 12px; font-weight: 600; color: var(--lx-text-muted); }
