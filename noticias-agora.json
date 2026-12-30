@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T14:06-03:00",
+  "atualizado_em": "2026-12-30T14:08-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -191,11 +191,11 @@
     ],
     [
      "13:50",
-     168322.0
+     168319.0
     ],
     [
-     "13:51",
-     168326.0
+     "13:53",
+     168308.0
     ]
    ]
   },
@@ -448,11 +448,11 @@
     ],
     [
      "14:05",
-     5.7109
+     5.7095
     ],
     [
-     "14:06",
-     5.7084
+     "14:08",
+     5.7095
     ]
    ]
   },
@@ -713,6 +713,20 @@
     ],
     "ibov30": 0.03,
     "dolar30": 0.19
+   },
+   {
+    "hora": "14:04",
+    "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ],
   "dados": [
@@ -1118,6 +1132,18 @@
    "tickers": [
     "PETR4"
    ]
+  },
+  {
+   "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
+   "publicado": "2026-12-30T14:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1147,7 +1173,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T14:06-03:00",
+ "atualizado_em": "2026-12-30T14:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1159,6 +1185,18 @@
   "Money Times"
  ],
  "noticias": [
+  {
+   "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
+   "publicado": "2026-12-30T14:04-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ibovespa oscila no último pregão do ano com pressão de Petrobras",
    "fonte": "InfoMoney",
