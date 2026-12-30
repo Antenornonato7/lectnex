@@ -4,3 +4,4 @@ sed -i "s/PRÉVIA · DADOS DE DEMONSTRAÇÃO (nada aqui é real)/PRÉVIA · PRE�
 python3 .github/previa/series.py "$N/series.js"; cat "$N/series.js" >> "$N/config.js"
 (cd "$N" && python3 -m http.server 8770 >/dev/null 2>&1 &) ; sleep 2
 node tests/pro/filtro.cjs http://localhost:8770 "$SAIDA"
+node tests/pro/textos.cjs http://localhost:8770
