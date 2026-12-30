@@ -108,7 +108,7 @@
                 const t = e.target; if (t.id === 'fl-mais' && t.value) { aberta = t.value; topo(); const i = raiz.querySelector('#fl-ed input'); if (i) i.focus(); }
                 else if (t.id === 'fl-setor') { grava({ setor: t.value }); tudo(); } else if (t.id === 'fl-gru') { grava({ gru: t.value }); tudo(); } else if (t.id === 'fl-fin') { grava({ semFin: t.checked }); tudo(); } else if (t.id === 'fl-ord') { grava({ ord: t.value, dir: 0 }); lista(); }
             });
-            raiz.addEventListener('input', e => { const t = e.target; if (!t.dataset.peso) return; t.nextElementSibling.textContent = t.value; grava({ pesos: Object.assign({}, S.pesos, { [t.dataset.peso]: +t.value }) }); lista(); });
+            raiz.addEventListener('input', e => { const t = e.target; if (!t.dataset.peso) return; t.nextElementSibling.textContent = t.value; grava({ pesos: Object.assign({}, S.pesos, { [t.dataset.peso]: +t.value }), ord: 'score', dir: 0 }); lista(); });
             raiz.addEventListener('submit', e => {
                 e.preventDefault(); const f = e.target;
                 if (f.id === 'fl-ed') { let a = num(f.elements.min.value), b = num(f.elements.max.value); if (a != null && b != null && a > b) [a, b] = [b, a]; const n = Object.assign({}, S.f), k = aberta; if (a == null && b == null) delete n[k]; else n[k] = Object.assign({}, a != null && { min: a }, b != null && { max: b }); aberta = null; grava({ f: n }); tudo(); }
