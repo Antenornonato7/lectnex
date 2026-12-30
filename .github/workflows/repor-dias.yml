@@ -24,10 +24,11 @@ jobs:
         run: |
           python3 coletor/repor_dias.py
           python3 coletor/pregoes.py || echo "::warning::Falha ao atualizar os pregões guardados."
+          python3 coletor/proximos_dados.py || echo "::warning::Falha ao ler o calendário do IBGE."
           python3 coletor/mundo.py --ano || echo "::warning::Falha ao atualizar o ano das bolsas do mundo."
       - name: Publicar se mudou
         run: |
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
-          for f in data/dias data/placar-termometro.json data/pregoes.json data/mundo-ano.json; do [ -e "$f" ] && git add "$f"; done
+          for f in data/dias data/placar-termometro.json data/pregoes.json data/mundo-ano.json data/proximos-dados.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "repor-dias: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
