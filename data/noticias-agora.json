@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T17:08-03:00",
+  "atualizado_em": "2026-12-30T17:39-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -335,7 +335,15 @@
     ],
     [
      "16:50",
-     168086.0
+     168083.0
+    ],
+    [
+     "16:55",
+     168007.0
+    ],
+    [
+     "17:00",
+     167973.0
     ]
    ]
   },
@@ -732,11 +740,41 @@
     ],
     [
      "17:05",
-     5.7278
+     5.7274
     ],
     [
-     "17:08",
-     5.7269
+     "17:10",
+     5.7258
+    ],
+    [
+     "17:15",
+     5.7226
+    ],
+    [
+     "17:20",
+     5.7231
+    ],
+    [
+     "17:25",
+     5.7204
+    ],
+    [
+     "17:30",
+     5.7179
+    ],
+    [
+     "17:35",
+     5.7154
+    ],
+    [
+     "17:39",
+     5.7154
+    ]
+   ],
+   "antes": [
+    [
+     "08:35",
+     5.6771
     ]
    ]
   },
@@ -1072,6 +1110,73 @@
     "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": 0.02
+   },
+   {
+    "hora": "17:06",
+    "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.21
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Dólar vai de R$ 4,89 a R$ 5,97 em 2026 e fecha ano com alta de 4,4%",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTE1pUzhqeVF2SmpIV0UtNWF0R2R2b0tGVEJaVjhyS25HbktsYUlhdV9CYVRiZ2VwMkRIOFRId3hxcVlGeHNCN1FVd2kycDFvOERWOHBtM1BHUTF0elgtckswemdVcXFMNlo2VTctTFdxaXE5QVBkb20wbEhJVEEyQl9jR3RTQUZIUXZTdXJZamxBMGFsUXZLM2dmaFI?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.21
+   },
+   {
+    "hora": "17:20",
+    "titulo": "Juros futuros recuam com Caged fraco, mas ata do Fed limita queda",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR1NrdFRpRE9ibFZkYmZpNG1YSUQ3Y3U0ajZWbGZwMVJ5Vl9vbnJINWtkSG1XQllGZF85eE95YVFCQVJ5aTRKMU0xYTIzZTZWVWNxX25nRzVRdWo0MGV1Q2o0QW9GZTdhaXJQOERNOVVfV3FKanZmNUktWndxekVONDdmd2I4UzdpeGxJaWJnNzgwaE1KUDdQLWZ3LU1wRHBXOHVIVkc2OWQ0VURMdlBKYVRhY3BfUnA2M0JrMlBoTdIBzgFBVV95cUxNT1VuaGs5MXlQbnRGdVEtbzA1VmZabE1WZGlXSXByZFpKM3RGUm5tSndad2MxME5Bb01tbWhreW5hbG9LZkhBTGZpVkwxZVc0UHdXMGlBaHplVEtqeWRDZUJPZ1Jqa1BUVUpHNVpGZTlYMGJvX0dsLXVESzZYYVNmM3VWQkRBNkc1WTVWVXAtWXotdVpPVDNuTG0tNHRrRG5DZlRVYlB3ZGlHU3FUdGRGUnZydjlEM1I1dUJuSDN2SXBuSjdJZXMtOHFQeHI5dw?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:22",
+    "titulo": "Dólar avança no último pregão do ano e sobe 4,39% contra o real em 2026",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkVTdDJJeE8zQmVpUGFySDVjSGdLOGFIbjllV01Rb0dEZ1haM1F2YUVvdVRjVVJmdHpvSGpTVlVtbGtkWlJGN0JfZHlnSk9UMjNUNUl3S0VmNGswOEZZaFhwb1NxTk9yNTdXOTM3b3BGMDZablJxYmtpQnc4WUIwY3F1WXk3ZGgzQ0xJRmJzZGhTaHExOFQzZi1vbXM5NEdZNjJ1WFN6TzdvdURLSGtsTzVITVJvUmhPaFlfcy1xbDlWM1JFVnNuX01FZEloX2_SAd4BQVVfeXFMTWRPbUxjQXdUWk90dndHR2NwZjZnWGtLUHR2QWM4emZjbEZkWnNFUGFNQm9zWnZ5YWRsOEtoUm1MVFRvT1g0SUxDQjVBT2ZDZFZLdlJweFdnejc5TGlzcWVBRlV3UVN2amVMWkJJMFF6bElzRGFMb1UyWm5NTF9rU1djeE1TaDlEQUc4TkR1alowbTlfeXh6WEZKVzVVcVJEUEZvU3dlNVZPOGRNeEVMbVdqQ2JoalpGVXFydzVDazFQd3NoNWRTWV8yc0JFODZzZmxhV1ViVDZWNGtDVWdR?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:30",
+    "titulo": "Dólar fecha último pregão do ano em alta e acumula ganho de 4,39% em 2026",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcnZ1Q09CYkVheko1Ykl5S0prWFZTT1o4UVBGdXZuR2J1N1l1Sjk3SGlicUhGVGN4NnE1Q1dKXzdHNEZZVk9RYzZnS2t3SEJKQndnSmxjc215M2lYTlluMWd4NDNKMG9ObGpDeHdEb0pkOW9qdHRRUTZ6VXpMR1BrR3RZQ055dFJqVzNGV2w0TWFSRlRCYXpLVzJrYnNMaWZxU04zZFJQZE5GRERBdmhCWFNHODFTQQ?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -1562,6 +1667,63 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+   "publicado": "2026-12-30T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar vai de R$ 4,89 a R$ 5,97 em 2026 e fecha ano com alta de 4,4%",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTE1pUzhqeVF2SmpIV0UtNWF0R2R2b0tGVEJaVjhyS25HbktsYUlhdV9CYVRiZ2VwMkRIOFRId3hxcVlGeHNCN1FVd2kycDFvOERWOHBtM1BHUTF0elgtckswemdVcXFMNlo2VTctTFdxaXE5QVBkb20wbEhJVEEyQl9jR3RTQUZIUXZTdXJZamxBMGFsUXZLM2dmaFI?oc=5",
+   "publicado": "2026-12-30T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros recuam com Caged fraco, mas ata do Fed limita queda",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR1NrdFRpRE9ibFZkYmZpNG1YSUQ3Y3U0ajZWbGZwMVJ5Vl9vbnJINWtkSG1XQllGZF85eE95YVFCQVJ5aTRKMU0xYTIzZTZWVWNxX25nRzVRdWo0MGV1Q2o0QW9GZTdhaXJQOERNOVVfV3FKanZmNUktWndxekVONDdmd2I4UzdpeGxJaWJnNzgwaE1KUDdQLWZ3LU1wRHBXOHVIVkc2OWQ0VURMdlBKYVRhY3BfUnA2M0JrMlBoTdIBzgFBVV95cUxNT1VuaGs5MXlQbnRGdVEtbzA1VmZabE1WZGlXSXByZFpKM3RGUm5tSndad2MxME5Bb01tbWhreW5hbG9LZkhBTGZpVkwxZVc0UHdXMGlBaHplVEtqeWRDZUJPZ1Jqa1BUVUpHNVpGZTlYMGJvX0dsLXVESzZYYVNmM3VWQkRBNkc1WTVWVXAtWXotdVpPVDNuTG0tNHRrRG5DZlRVYlB3ZGlHU3FUdGRGUnZydjlEM1I1dUJuSDN2SXBuSjdJZXMtOHFQeHI5dw?oc=5",
+   "publicado": "2026-12-30T17:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar avança no último pregão do ano e sobe 4,39% contra o real em 2026",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkVTdDJJeE8zQmVpUGFySDVjSGdLOGFIbjllV01Rb0dEZ1haM1F2YUVvdVRjVVJmdHpvSGpTVlVtbGtkWlJGN0JfZHlnSk9UMjNUNUl3S0VmNGswOEZZaFhwb1NxTk9yNTdXOTM3b3BGMDZablJxYmtpQnc4WUIwY3F1WXk3ZGgzQ0xJRmJzZGhTaHExOFQzZi1vbXM5NEdZNjJ1WFN6TzdvdURLSGtsTzVITVJvUmhPaFlfcy1xbDlWM1JFVnNuX01FZEloX2_SAd4BQVVfeXFMTWRPbUxjQXdUWk90dndHR2NwZjZnWGtLUHR2QWM4emZjbEZkWnNFUGFNQm9zWnZ5YWRsOEtoUm1MVFRvT1g0SUxDQjVBT2ZDZFZLdlJweFdnejc5TGlzcWVBRlV3UVN2amVMWkJJMFF6bElzRGFMb1UyWm5NTF9rU1djeE1TaDlEQUc4TkR1alowbTlfeXh6WEZKVzVVcVJEUEZvU3dlNVZPOGRNeEVMbVdqQ2JoalpGVXFydzVDazFQd3NoNWRTWV8yc0JFODZzZmxhV1ViVDZWNGtDVWdR?oc=5",
+   "publicado": "2026-12-30T17:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar fecha último pregão do ano em alta e acumula ganho de 4,39% em 2026",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcnZ1Q09CYkVheko1Ykl5S0prWFZTT1o4UVBGdXZuR2J1N1l1Sjk3SGlicUhGVGN4NnE1Q1dKXzdHNEZZVk9RYzZnS2t3SEJKQndnSmxjc215M2lYTlluMWd4NDNKMG9ObGpDeHdEb0pkOW9qdHRRUTZ6VXpMR1BrR3RZQ055dFJqVzNGV2w0TWFSRlRCYXpLVzJrYnNMaWZxU04zZFJQZE5GRERBdmhCWFNHODFTQQ?oc=5",
+   "publicado": "2026-12-30T17:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1591,7 +1753,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T17:08-03:00",
+ "atualizado_em": "2026-12-30T17:39-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1599,12 +1761,71 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
   "Money Times",
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Dólar fecha último pregão do ano em alta e acumula ganho de 4,39% em 2026",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcnZ1Q09CYkVheko1Ykl5S0prWFZTT1o4UVBGdXZuR2J1N1l1Sjk3SGlicUhGVGN4NnE1Q1dKXzdHNEZZVk9RYzZnS2t3SEJKQndnSmxjc215M2lYTlluMWd4NDNKMG9ObGpDeHdEb0pkOW9qdHRRUTZ6VXpMR1BrR3RZQ055dFJqVzNGV2w0TWFSRlRCYXpLVzJrYnNMaWZxU04zZFJQZE5GRERBdmhCWFNHODFTQQ?oc=5",
+   "publicado": "2026-12-30T17:30-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar avança no último pregão do ano e sobe 4,39% contra o real em 2026",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkVTdDJJeE8zQmVpUGFySDVjSGdLOGFIbjllV01Rb0dEZ1haM1F2YUVvdVRjVVJmdHpvSGpTVlVtbGtkWlJGN0JfZHlnSk9UMjNUNUl3S0VmNGswOEZZaFhwb1NxTk9yNTdXOTM3b3BGMDZablJxYmtpQnc4WUIwY3F1WXk3ZGgzQ0xJRmJzZGhTaHExOFQzZi1vbXM5NEdZNjJ1WFN6TzdvdURLSGtsTzVITVJvUmhPaFlfcy1xbDlWM1JFVnNuX01FZEloX2_SAd4BQVVfeXFMTWRPbUxjQXdUWk90dndHR2NwZjZnWGtLUHR2QWM4emZjbEZkWnNFUGFNQm9zWnZ5YWRsOEtoUm1MVFRvT1g0SUxDQjVBT2ZDZFZLdlJweFdnejc5TGlzcWVBRlV3UVN2amVMWkJJMFF6bElzRGFMb1UyWm5NTF9rU1djeE1TaDlEQUc4TkR1alowbTlfeXh6WEZKVzVVcVJEUEZvU3dlNVZPOGRNeEVMbVdqQ2JoalpGVXFydzVDazFQd3NoNWRTWV8yc0JFODZzZmxhV1ViVDZWNGtDVWdR?oc=5",
+   "publicado": "2026-12-30T17:22-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros recuam com Caged fraco, mas ata do Fed limita queda",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR1NrdFRpRE9ibFZkYmZpNG1YSUQ3Y3U0ajZWbGZwMVJ5Vl9vbnJINWtkSG1XQllGZF85eE95YVFCQVJ5aTRKMU0xYTIzZTZWVWNxX25nRzVRdWo0MGV1Q2o0QW9GZTdhaXJQOERNOVVfV3FKanZmNUktWndxekVONDdmd2I4UzdpeGxJaWJnNzgwaE1KUDdQLWZ3LU1wRHBXOHVIVkc2OWQ0VURMdlBKYVRhY3BfUnA2M0JrMlBoTdIBzgFBVV95cUxNT1VuaGs5MXlQbnRGdVEtbzA1VmZabE1WZGlXSXByZFpKM3RGUm5tSndad2MxME5Bb01tbWhreW5hbG9LZkhBTGZpVkwxZVc0UHdXMGlBaHplVEtqeWRDZUJPZ1Jqa1BUVUpHNVpGZTlYMGJvX0dsLXVESzZYYVNmM3VWQkRBNkc1WTVWVXAtWXotdVpPVDNuTG0tNHRrRG5DZlRVYlB3ZGlHU3FUdGRGUnZydjlEM1I1dUJuSDN2SXBuSjdJZXMtOHFQeHI5dw?oc=5",
+   "publicado": "2026-12-30T17:20-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "publicado": "2026-12-30T17:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+   "publicado": "2026-12-30T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
    "fonte": "Money Times",
@@ -1621,18 +1842,6 @@
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
    "publicado": "2026-12-30T16:43-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Treasury yields inch lower as investors assess Fed minutes",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
-   "publicado": "2026-12-30T16:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
