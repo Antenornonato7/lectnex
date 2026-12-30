@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T11:08-03:00",
+  "atualizado_em": "2026-12-30T11:38-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -47,11 +47,35 @@
     ],
     [
      "10:50",
-     168196.0
+     168367.0
     ],
     [
-     "10:54",
-     168320.0
+     "10:55",
+     168486.0
+    ],
+    [
+     "11:00",
+     168328.0
+    ],
+    [
+     "11:05",
+     168576.0
+    ],
+    [
+     "11:10",
+     168853.0
+    ],
+    [
+     "11:15",
+     168845.0
+    ],
+    [
+     "11:20",
+     168737.0
+    ],
+    [
+     "11:23",
+     168748.0
     ]
    ]
   },
@@ -160,11 +184,35 @@
     ],
     [
      "11:05",
-     5.686
+     5.6843
     ],
     [
-     "11:09",
-     5.6855
+     "11:10",
+     5.6785
+    ],
+    [
+     "11:15",
+     5.6825
+    ],
+    [
+     "11:20",
+     5.6794
+    ],
+    [
+     "11:25",
+     5.6848
+    ],
+    [
+     "11:30",
+     5.6848
+    ],
+    [
+     "11:35",
+     5.6823
+    ],
+    [
+     "11:38",
+     5.6749
     ]
    ]
   },
@@ -275,7 +323,7 @@
      "WIN"
     ],
     "tickers": [],
-    "ibov30": null,
+    "ibov30": -0.15,
     "dolar30": 0.13
    },
    {
@@ -289,8 +337,8 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.36,
+    "dolar30": -0.15
    },
    {
     "hora": "10:58",
@@ -305,8 +353,8 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": 0.23,
+    "dolar30": -0.09
    },
    {
     "hora": "11:05",
@@ -319,7 +367,38 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.08
+   },
+   {
+    "hora": "11:08",
+    "titulo": "Banco do Brasil (BBAS3) ganha fôlego na B3 com Rossano Maranhão; mas o que fazer com a ação agora?",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU2o5bERjWlJlRENiNlJuMVR2emZXRi1IMHIxR2t1aEtfbEtRTHJwYlRCZjdJM2tfWlhRaFVySG5ZVVJvdG1mMHY2bFBXWU5ZeXNtMm5kZWZwbU02OFJvQkVKX1NwQllrbDNsd1U5M3NTbnpMemNqVExYUlBpNzNQNExSdk9Yb1JaaUVhdWJGLURFeURmNkhGYXl4MXMwWEFTd0lQa3YtcTAycXZiNmotLXpZd3BQTVNFb01CaFV0c0JBdW93VjFTbXVn?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WIN"
+    ],
+    "tickers": [
+     "B3SA3",
+     "BBAS3"
+    ],
+    "ibov30": null,
+    "dolar30": -0.12
+   },
+   {
+    "hora": "11:10",
+    "titulo": "Ibovespa sobe no último pregão do ano com ata do Fed no radar; 5 coisas para saber antes de investir hoje (30)",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOR0FDQ1hTaHE0MHE5Q3dOelVhTXM4MFpHc2J6aFBieF9iRnp6MWs1SElMVnZwVHJMREdTY2NQTW4zT18yLU50S0NyQkkyeXVCZ1oxY21EWnN6TDJ6NDNuUXkzRWF4c3c2N2E2cmhDTXo3RG5xQmJYd0FjLWJsYlJxVzJRb29tUG1vcGVxSjFjV1BNYUVnbFpOb0tBeUZJMTQyeXJDN2xzU21pTTFaY1dOYjdOelBXbHY0cnhWUGxlTldRejA3VjhaVXFLQ1YteXhOVEszek5hdWVHZm8?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WIN",
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": -0.04
    }
   ],
   "dados": [
@@ -328,6 +407,7 @@
     "tipo": "caged",
     "pais": "BR",
     "evento": "Novo Caged — emprego formal (nov)",
+    "win": -0.07,
     "wdo": 0.15
    }
   ]
@@ -632,6 +712,33 @@
     "WIN"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Banco do Brasil (BBAS3) ganha fôlego na B3 com Rossano Maranhão; mas o que fazer com a ação agora?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU2o5bERjWlJlRENiNlJuMVR2emZXRi1IMHIxR2t1aEtfbEtRTHJwYlRCZjdJM2tfWlhRaFVySG5ZVVJvdG1mMHY2bFBXWU5ZeXNtMm5kZWZwbU02OFJvQkVKX1NwQllrbDNsd1U5M3NTbnpMemNqVExYUlBpNzNQNExSdk9Yb1JaaUVhdWJGLURFeURmNkhGYXl4MXMwWEFTd0lQa3YtcTAycXZiNmotLXpZd3BQTVNFb01CaFV0c0JBdW93VjFTbXVn?oc=5",
+   "publicado": "2026-12-30T11:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "BBAS3"
+   ]
+  },
+  {
+   "titulo": "Ibovespa sobe no último pregão do ano com ata do Fed no radar; 5 coisas para saber antes de investir hoje (30)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOR0FDQ1hTaHE0MHE5Q3dOelVhTXM4MFpHc2J6aFBieF9iRnp6MWs1SElMVnZwVHJMREdTY2NQTW4zT18yLU50S0NyQkkyeXVCZ1oxY21EWnN6TDJ6NDNuUXkzRWF4c3c2N2E2cmhDTXo3RG5xQmJYd0FjLWJsYlJxVzJRb29tUG1vcGVxSjFjV1BNYUVnbFpOb0tBeUZJMTQyeXJDN2xzU21pTTFaY1dOYjdOelBXbHY0cnhWUGxlTldRejA3VjhaVXFLQ1YteXhOVEszek5hdWVHZm8?oc=5",
+   "publicado": "2026-12-30T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -666,7 +773,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T11:08-03:00",
+ "atualizado_em": "2026-12-30T11:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -681,6 +788,46 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tempo real: Ibovespa sobe no último pregão de 2026 de olho no Caged e na ata do Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
+   "publicado": "2026-12-30T11:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe no último pregão do ano com ata do Fed no radar; 5 coisas para saber antes de investir hoje (30)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOR0FDQ1hTaHE0MHE5Q3dOelVhTXM4MFpHc2J6aFBieF9iRnp6MWs1SElMVnZwVHJMREdTY2NQTW4zT18yLU50S0NyQkkyeXVCZ1oxY21EWnN6TDJ6NDNuUXkzRWF4c3c2N2E2cmhDTXo3RG5xQmJYd0FjLWJsYlJxVzJRb29tUG1vcGVxSjFjV1BNYUVnbFpOb0tBeUZJMTQyeXJDN2xzU21pTTFaY1dOYjdOelBXbHY0cnhWUGxlTldRejA3VjhaVXFLQ1YteXhOVEszek5hdWVHZm8?oc=5",
+   "publicado": "2026-12-30T11:10-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Banco do Brasil (BBAS3) ganha fôlego na B3 com Rossano Maranhão; mas o que fazer com a ação agora?",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU2o5bERjWlJlRENiNlJuMVR2emZXRi1IMHIxR2t1aEtfbEtRTHJwYlRCZjdJM2tfWlhRaFVySG5ZVVJvdG1mMHY2bFBXWU5ZeXNtMm5kZWZwbU02OFJvQkVKX1NwQllrbDNsd1U5M3NTbnpMemNqVExYUlBpNzNQNExSdk9Yb1JaaUVhdWJGLURFeURmNkhGYXl4MXMwWEFTd0lQa3YtcTAycXZiNmotLXpZd3BQTVNFb01CaFV0c0JBdW93VjFTbXVn?oc=5",
+   "publicado": "2026-12-30T11:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "B3SA3",
+    "BBAS3"
+   ]
+  },
   {
    "titulo": "Boom da IA leva cinco big techs a caminho de gastar mais que todo o restante do S&P 500 somado",
    "fonte": "Folha",
@@ -742,7 +889,7 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar abre último pregão do ano em queda, com mercado à espera de ata do Fed",
+   "titulo": "Dólar oscila e Bolsa sobe no último pregão do ano, com mercado à espera de ata do Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-ultimo-pregao-do-ano-em-queda-com-mercado-a-espera-de-ata-do-fed.shtml",
    "publicado": "2026-12-30T09:54-03:00",
@@ -777,17 +924,6 @@
    "tickers": []
   },
   {
-   "titulo": "Dólar hoje abre em alta, mas recua em dia de disputa pela Ptax",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR0FieU8wN2s5ZkZBcVRheUFNZ2hvUWhBdzRxZnd0NllMN0p3QTlKNnNpNlZSa2NTcXc4Q2VxekI2N19ueUl1ZkJHUkFzV1NxZUtrUG1RNFF2ejg1WTE2UzdzeVI0THdBYzVFWll1QndqSlZTNVFHTldaRWZma1pjbnMzVVc3Rmprdnl2WHRQZEthU3pQRGtfNWFzNTBSdWl1TVHSAacBQVVfeXFMUGVubGdmTy1vNV9IaE1udFo3cUdZWlNZY0RwdHpyZXBXV05rRUdFbTNlV3VXeWd6aUV0OHhzMW1odWJHNnNCUEZwNy1LOG9xdVhWUEdCcmR4UnBuczZjVzNfREsxckxsVDhNZ2ppbmJGcnRRX0l1UnMyY3phc2pOUVdXUFdVVFEyOUhYU3FHaTQyS2hqanotMlVCYnN4TUt5cDI4Q2c2akU?oc=5",
-   "publicado": "2026-12-30T09:41-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar à vista cai e real se destaca de olho em ata do Fed e Ptax de fim de mês",
    "fonte": "Valor",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZ2V4REIxM2d3NjRhSHFCVVRBbVgyUnA5c0hQSW1fX1pWTU80Smk3TWU5YjhaSTVpcFNxWXdZSHNjNXB6N2w1M1Jza1dnb1Q1Rk1TZlBZcE5xVnNBNWVSemJpdW1tM3hWM3h1cURjbmFGVGpuZURrT21KQW90UnhEazFaRVIzNWM2V2VzOEVjdjNUaWM1alpqRjRla1BGTHF5aXlCWWhjRDdZeThYcnNzX2h4b25Lcm90TVQybUVMNTVVcWQwd0FXRk1CWmMzcDZkRmfSAeABQVVfeXFMTTNKWk1YQUgtcDNSbHVIYWRPb1ZPcG9HbnlmcmhVVGVsUUN1WFFEc3hLMGxXd0w0UDVvMW5LcWYtbHB1X3dZZ3VTWjBmN2N1Q1lIV3BNWGlJSG1HNzFHRmkwWjdERWp4NGpqaXBaZmZZRy1DX0ctcEFhbFBNOGhDbEVPNW1DMThWdnZRN2RzbHdKSVk5RzQwa2hkNzQ1eDlCdDlOLThiRzNTQURwUVFJSjV0UGZpM0ZXR1Q2TU9OSDJkN2RUZUZfVW11YlFWd0ZyUEh4MW9RdlF5bWhWM3haT3o?oc=5",
@@ -800,41 +936,18 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa hoje: último pregão de 2026 tem juros de 2027 no radar",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZmRaTDktQWJ2c2RyY0VXYUtKTHlrZ0FqTTVDb1hWaUF0aU5NZEk3cmY5Ukt4WlQ2T2p5WHFqTlU3dkNkcU5ubEZRaUZXNHRYMW9nZnFCendfTUt4S1ltdUJpbEFhSWM1VnFYV0l3VG9aUnVpNXRiM2praWJCUTNFeWxrVGJlUmN4OHVpOVNLVXh4TkFPOFJhMUxwZ1FNQ1Fwd3g4cFZybFZ5T2lOMjNyb3BIUlh1WW9CU2s3TDlLNlB0S2cxLXRIVGV0QmRSRDc50gHWAUFVX3lxTE5XbXRRQ2FSWTRoUmlmU0psbWhjRXNhUWdqQ19jLUh3MFF1azE0cnBpeXlXYndfbUlDTjYzQzdxblVtR19XeFNUY2twTkJScWIwd19LVmhoM3A1Tzk2d1JldEtjRkFnbFBhQzMweGxSRjAtbGpFbGpLM0pRd2p3UlhLUXJBejlGUkZvZVZocTJuNUs5aG9PZVJ1SlRfcHY5MFRYdHpvWDdRTE9CM21lbW15bWU4aFpSZFNHUUdLMEdLTkwtd3lqNllwWU1kNThyZTlTUGctVlE?oc=5",
-   "publicado": "2026-12-30T09:18-03:00",
+   "titulo": "Bradesco, Totvs, Minerva e mais ações para acompanhar hoje",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZlZSTkd0UkVMR3pwV2J2RXlvZkdRenhHWkVQQ2d6SVA0ZG1NWkNPVF91SFEzRGY2QWFKNV9ZUTRZaF9wazB4eXFkQ3p5VDRVaGFDcnY3d3dwbzNlTVlDVnhPQU16aDNIWnhzLVJSN3lHUU1GS1ZIVHBpeUVGNUlnZnpodDdhRFhYaHFFTDVpT2w2My1UR1dDZzRrY9IBoAFBVV95cUxOVWdOV21qdUJkb3ZrdmVvQWFMdnotZUttU2c2Z3BIT21zOTluakRtbmhkYkd5SkU4SjJCMFZMUVh5bkRuSjZRS0Nhb1dRaC1yS0RWc0Uwb0J6VFhCWGxqcjhSTVR0ZGlSZ0xzVFlPaXZDSmQtcTlHWi1WZGZOd3hYbGdMLW9nTUVlb0xWUXhkOFJqMGlPY092a0pSd2ZTNWtF?oc=5",
+   "publicado": "2026-12-30T08:45-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
    ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa oscila no último pregão de 2026 de olho no Caged e na ata do Fed",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
-   "publicado": "2026-12-30T09:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa Futuro tem alta com dados de emprego no Brasil e ata do Fed no radar",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYW1ObjNWVmVCdW9wWTNWQ1puUWxvQVdyeTlQYk55dzFoT2lod0tBRUNEZVVGZ3gtS3dXME9mTDZsMzl1ZUhrOGkwNmhBR254SWJPdkc4THlVZE9HR0RnN2g0SDB6bmRlUS1rS244dmpJLTk0ZkhvSUhZMHZ5a1lrTGltdU1NVmJPNjRhd1lHNWh6eEhPQUVXMXJLcFJqa0pXeGU4VXlSYTZ5SWY0V25VWXhOUlpjcknSAbwBQVVfeXFMTmtyOEhtMHR0bE1pc0xjQmNuNWF1VWFvWUI4X1VGRk5kSzlJdF9nLVpWcVBFU2hJbU5kTHlzRzRGZ0l0U3dFNDBiRVJacS1zemFOejE5VExrVGtVVEZDdEd1R0tkWDBqNnNaZTFULTM4aUM0RHN0QXRoUE1oRFpYME8wV2t0WDkyX0YyOS1PY19xOEhxWGVqRWJpaXpsZHBzSVBmVm5BLUdpaHVEN0ZMUGxHREk1bi1pYU1wcHU?oc=5",
-   "publicado": "2026-12-30T09:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
+   "tickers": [
+    "BBDC4",
+    "TOTS3"
+   ]
   }
  ]
 }
