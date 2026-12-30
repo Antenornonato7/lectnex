@@ -33,6 +33,10 @@ confere('dólar do dia termina às 17h com o fechamento oficial', vezes['2026-12
 m = {'marcadores': [{'hora': h, 'titulo': t} for h, t in (('10:31', 'Payroll: EUA criam vagas'), ('10:32', 'Payroll: EUA criam vagas!'), ('10:40', 'Caged: emprego cresce no Brasil'), ('10:50', 'Petrobras sobe'))]}
 confere('manchetes: só as do payroll, sem repetir', [x['hora'] for x in V.manchetes(m, 'payroll')], ['10:31'])
 
+import push  # noqa: E402  (coletor/, já no caminho por revisao_dado)
+confere('alerta de 5 min do payroll abre a revisão', push.destino_agenda({'tipo': 'payroll'}, 'https://lectnex.com.br/'), 'https://lectnex.com.br/revisao-payroll.html')
+confere('alerta de 5 min dos outros dados segue no plantão', push.destino_agenda({'tipo': 'ipca'}, 'https://lectnex.com.br/'), 'https://lectnex.com.br/#ed-plantao')
+
 if falhas:
     print(f'::error::Revisão do payroll: {len(falhas)} conferência(s) falharam')
     sys.exit(1)

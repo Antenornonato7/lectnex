@@ -38,6 +38,18 @@ let falhas = 0; const ok = (c, t) => { console.log(`${c ? '✅' : '❌'} ${t}`);
     await p.click('.rv-links a[href^="futuros.html"]'); await p.waitForSelector('.ww-q-rev'); ok(await p.locator('#ww-q-tipos [data-t="payroll"][aria-pressed="true"]').count() === 1, 'o link abre "Quando sai o dado" no payroll');
     ok(await p.getAttribute('.ww-q-rev', 'href') === 'revisao-payroll.html', 'e o quadro leva de volta'); await p.click('#ww-q-tipos [data-t="ipca"]'); ok(await p.locator('.ww-q-rev').count() === 0, 'nos outros dados o link não aparece');
     await p.goto(`${BASE}/hoje.html`); ok(await p.locator('a.nt-rev[href="revisao-payroll.html"]').isVisible(), 'Notícias tem o atalho'); ok(!p.erros.length, `sem erro de JavaScript ${p.erros.join(' | ')}`); await p.context().close();
+    // véspera e dia do payroll: a faixa de dado forte leva à página (e a dos outros dados continua na agenda)
+    const ev = (tipo, evento) => ({ eventos: [{ data: '2027-01-08', hora: '10h30', pais: 'US', evento, importancia: 3, tipo, impacto: { wdo: 'volatil', win: 'volatil' } }] });
+    for (const [tela, w] of [['computador', 1440], ['iPhone', 390], ['celular pequeno', 340]]) for (const [quando, agora] of [['na véspera à noite', '2027-01-07T20:00:00-03:00'], ['na véspera, no pregão', '2027-01-07T12:00:00-03:00'], ['5 min antes', '2027-01-08T10:25:00-03:00']]) {
+        const f = await nova(w, 844); await f.clock.setFixedTime(new Date(agora)); await f.route('**/data/calendario.json*', r => r.fulfill({ json: ev('payroll', 'Payroll, criação de vagas (dez)') }));
+        await f.goto(`${BASE}/sobre.html`); await f.waitForSelector('#lx-next .lx-mp-rev');
+        const a = f.locator('#lx-next a[href="revisao-payroll.html"]'), r = await f.locator('#lx-next .lx-mp-rev').boundingBox();
+        ok(await a.count() === 1 && r && r.x + r.width <= w && /Payroll/.test(await f.innerText('#lx-next')) && !f.erros.length, `${tela}, ${quando}: a faixa leva à revisão e "últimas vezes" cabe na tela`);
+        if (w === 1440 && quando === 'na véspera à noite') { await a.click(); await f.waitForSelector('#rv:not([data-espera])'); ok(/revisao-payroll\.html$/.test(f.url()), 'o clique na faixa abre a página do payroll'); }
+        await f.context().close();
+    }
+    const o = await nova(1440, 900); await o.clock.setFixedTime(new Date('2027-01-07T20:00:00-03:00')); await o.route('**/data/calendario.json*', r => r.fulfill({ json: ev('ipca', 'IPCA (dez)') }));
+    await o.goto(`${BASE}/sobre.html`); await o.waitForSelector('#lx-next a'); ok(await o.getAttribute('#lx-next a', 'href') === 'semana/' && await o.locator('.lx-mp-rev').count() === 0, 'faixa de outro dado continua indo para a agenda'); await o.context().close();
     const s = await nova(390, 844); await s.route('**/data/revisao-payroll.json*', r => r.fulfill({ status: 404, body: '' })); await s.goto(`${BASE}/revisao-payroll.html`); await s.waitForSelector('#rv:not([data-espera])');
     ok(/não chegaram agora/.test(await s.innerText('#rv-graf')) && !s.erros.length, 'sem o arquivo de preços, a página avisa'); await s.context().close();
     await b.close(); console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo'); process.exitCode = falhas ? 1 : 0;

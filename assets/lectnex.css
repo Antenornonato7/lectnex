@@ -235,6 +235,8 @@ p, li, dd { text-wrap: pretty; }
 .lx-mp-op { font-weight: 400; }
 .lx-mp-ct b { color: #0C1A2A; margin-right: 6px; } .dark .lx-mp-ct b { color: #fff; }
 .lx-mp-dado { display: inline-flex; align-items: center; gap: 5px; } .lx-mp-dado i { color: #F39200; }
+.lx-mp-rev { font-weight: 700; color: var(--lx-accent-text); } .lx-mp-ag:hover .lx-mp-rev, a:hover > .lx-mp-rev { text-decoration: underline; } .lx-mp-rev.hot, .lx-mp-hot .lx-mp-rev { color: #0C1A2A; }
+@media (max-width: 399px) { .lx-mp-comrev .lx-mp-st { display: none; } }   /* tela estreita: o atalho "últimas vezes" tem de caber */
 .lx-mp-dado strong { color: #0C1A2A; } .dark .lx-mp-dado strong { color: #fff; }
 .lx-mp-plano { margin-left: auto; font-weight: 700; color: #00756C; } .dark .lx-mp-plano { color: #00B4A2; }
 .lx-mp-hot { background: #F39200 !important; color: #0C1A2A !important; }

@@ -1232,6 +1232,11 @@
         return calEvs.map(e => ({ e, t: evTime(e) })).filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t > now - 5 * 60e3 && x.t - now < 36 * 3600e3 && !(x.e.resultado != null && x.e.resultado !== '')).sort((a, b) => a.t - b.t)[0] || null;
     };
     LX.calFlag = CAL_FLAG; LX.calArrow = CAL_ARROW;
+    // Dado que tem página de revisão (as últimas vezes, minuto a minuto): a faixa leva para ela em vez da agenda. O alerta do celular
+    // faz o mesmo em coletor/push.py (REVISAO).
+    LX.REVISAO = { payroll: 'revisao-payroll.html' };
+    // nome do dado na faixa: inteiro no computador e só o começo ("Payroll") no celular, para o atalho "últimas vezes" caber
+    const nomeFaixa = (e, curto) => curto ? `<span class="hidden sm:inline">${LX.esc(e.evento)}</span><span class="sm:hidden">${LX.esc(e.evento.split(/[,(—:]/)[0].trim())}</span>` : LX.esc(e.evento);
     // Faixa com altura fixa criada junto com o cabeçalho: preencher depois não empurra a página (CLS)
     const NB_BASE = 'h-[26px] bg-slate-100 dark:bg-lect-cardDark border-b border-slate-200 dark:border-lect-borderDark font-mono text-[11px]';
     // Só reserva o espaço quando a faixa vai aparecer: em pregão ou pré-abertura, ou se na última visita havia dado forte
@@ -1263,13 +1268,17 @@
         let dado = `<span class="lx-mp-dado lx-mp-calmo">sem dado forte até o fechamento</span>`, hot = false;
         if (ev && ev.t - now < (f.close - min) * 60e3) {
             const left = ev.t - now, m = Math.max(0, Math.ceil(left / 60e3)); hot = left <= 15 * 60e3;
-            dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${LX.esc(ev.e.evento)}</strong> ${left <= 0 ? 'AGORA' : 'em ' + dur(m)} <span class="lx-mp-op">(${LX.esc(ev.e.hora)})</span></span>`;
+            dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${nomeFaixa(ev.e, LX.REVISAO[ev.e.tipo])}</strong> ${left <= 0 ? 'AGORA' : 'em ' + dur(m)} <span class="lx-mp-op">(${LX.esc(ev.e.hora)})</span></span>`;
         }
-        el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '');
+        const rev = ev && LX.REVISAO[ev.e.tipo];
+        // véspera de um dado com revisão: ele só sai depois do fechamento de hoje, mas a faixa já avisa e leva às últimas vezes
+        if (rev && !hot && ev.t - now >= (f.close - min) * 60e3) dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${nomeFaixa(ev.e, true)}</strong> amanhã ${LX.esc(ev.e.hora)}</span>`;
+        if (rev) dado += ` <span class="lx-mp-rev">últimas vezes →</span>`;
+        el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '') + (rev ? ' lx-mp-comrev' : '');
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-4 whitespace-nowrap overflow-hidden">
             <a href="futuros.html" class="lx-mp-st${aberto ? '' : ' pre'}"><span class="lx-mp-pt"></span>${aberto ? 'PREGÃO ABERTO' : 'PRÉ-ABERTURA'} <span class="lx-mp-op">· ${aberto ? 'fecha em' : 'abre em'} ${dur(resta)}</span></a>
             <a href="risco-diario.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
-            <a href="semana/" class="lx-mp-ag">${dado}</a>
+            <a href="${rev || 'semana/'}" class="lx-mp-ag">${dado}</a>
             <a href="risco-diario.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
         return true;
     }
@@ -1286,13 +1295,15 @@
         if (modoPregao(el, ev, now)) return;
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
+        const rev = LX.REVISAO[ev.e.tipo];
         const tags = Object.entries(ev.e.impacto || {}).filter(([, v]) => CAL_ARROW[v]).map(([k, v]) => `${LX.esc(k.toUpperCase())} ${CAL_ARROW[v]}`).join(' · ');
         el.className = NB_BASE + (hot ? ' !bg-lect-orange text-lect-navy' : ' text-slate-700 dark:text-slate-300');
-        el.innerHTML = `<a href="semana/" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
-            <span class="inline-flex items-center gap-1.5 font-bold ${hot ? '' : 'text-lect-orange'}"><i class="ph-bold ph-timer"></i>${hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>
-            <span>${CAL_FLAG[ev.e.pais] || ''} <strong class="${hot ? '' : 'text-slate-900 dark:text-white'}">${LX.esc(ev.e.evento)}</strong> ${when}${left > 0 && min < 24 * 60 ? ` <span class="opacity-70">(${LX.esc(ev.e.hora)})</span>` : ''}</span>
-            ${tags ? `<span class="opacity-80">${tags}</span>` : ''}
-            ${hot ? '<span class="font-bold">· spread e volatilidade sobem no horário do dado</span>' : ''}</a>`;
+        el.innerHTML = `<a href="${rev || 'semana/'}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
+            <span class="inline-flex items-center gap-1.5 font-bold ${hot ? '' : 'text-lect-orange'}"><i class="ph-bold ph-timer"></i>${rev ? `<span class="hidden sm:inline">${hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>` : hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>
+            <span>${CAL_FLAG[ev.e.pais] || ''} <strong class="${hot ? '' : 'text-slate-900 dark:text-white'}">${nomeFaixa(ev.e, rev)}</strong> ${when}${left > 0 && min < 24 * 60 ? ` <span class="opacity-70">(${LX.esc(ev.e.hora)})</span>` : ''}</span>
+            ${rev ? `<span class="lx-mp-rev${hot ? ' hot' : ''}">últimas vezes →</span>` : ''}
+            ${tags ? `<span class="opacity-80${rev ? ' hidden sm:inline' : ''}">${tags}</span>` : ''}
+            ${hot ? '<span class="font-bold' + (rev ? ' hidden sm:inline' : '') + '">· spread e volatilidade sobem no horário do dado</span>' : ''}</a>`;
     }
 
     /* ------------------------------------------------------------------ APP (PWA) */

@@ -107,6 +107,14 @@ def hora_evento(ev):
         return None
 
 
+# dado com página de revisão (as últimas vezes): o aviso de 5 min abre nela. A faixa do site faz o mesmo (LX.REVISAO em lectnex-core.js).
+REVISAO = {'payroll': 'revisao-payroll.html'}
+
+
+def destino_agenda(ev, site):
+    return site + REVISAO.get(ev.get('tipo'), '#ed-plantao')
+
+
 def main():
     if not APP or not KEY:
         tg.note('notice', 'Alertas no celular não configurados (faltam ONESIGNAL_APP_ID e/ou ONESIGNAL_API_KEY).')
@@ -147,7 +155,7 @@ def main():
                 h = historico(ev.get('tipo'))
                 partes = [f'{ev.get("hora")} de Brasília'] + ([imp] if imp else []) + ([f'cons. {ev["consenso"]}'] if ev.get('consenso') else [])
                 texto = ' · '.join(partes) + (f'. Antes, quando veio {h}' if h else '')
-                enviar('agenda', f'⏱ {tg_bandeira(ev)}{ev["evento"]} em 5 min', texto[:240], site + '#ed-plantao', f'agenda5-{tg.chave(ev)}', quando=quando)
+                enviar('agenda', f'⏱ {tg_bandeira(ev)}{ev["evento"]} em 5 min', texto[:240], destino_agenda(ev, site), f'agenda5-{tg.chave(ev)}', quando=quando)
 
 
 if __name__ == '__main__':
