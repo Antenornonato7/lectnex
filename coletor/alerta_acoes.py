@@ -24,6 +24,8 @@ def main():
             vistos[x['ticker']] = {**vistos.get(x['ticker'], {}), **{k: v for k, v in x.items() if v is not None}}
     enviados = 0
     for t, x in vistos.items():
+        if x.get('hora') and dt.datetime.fromisoformat(x['hora'].replace('Z', '+00:00')).astimezone(BRT).date().isoformat() != hoje:
+            continue   # logo depois da abertura a fonte ainda manda o preço do pregão anterior
         v = x['var_pct']
         for n in NIVEIS:
             if abs(v) < n:

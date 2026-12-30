@@ -68,4 +68,13 @@ conf('dado antes da abertura: Ibovespa contra o fechamento anterior, marcado com
 conf('impacto baixo, outro dia e "dia todo" ficam de fora', not m([ev('10h30', 1), ev('10h30', data='2026-12-29'), ev('dia todo')], S(serie('12:00'))))
 conf('dado que ainda não saiu fica de fora', not m([ev('16h')], S(serie('12:00'))))
 conf('barra pela metade não conta', reacao_dia.completas(serie('10:20'))[-1][0] == int(h('10:15').timestamp()))
+# alerta no celular: preço do pregão anterior (a fonte ainda manda logo depois da abertura) não vira "hoje"
+import alerta_acoes, tempfile, os, json as js
+agora = dt.datetime.now(alerta_acoes.BRT); env = []
+alerta_acoes.push.APP, alerta_acoes.push.KEY = 'x', 'os_v2_x'; alerta_acoes.push.enviar_filtro = lambda f, tit, *a: env.append(tit) or 1
+volta = os.getcwd()
+with tempfile.TemporaryDirectory() as d:
+    os.chdir(d); os.mkdir('data'); js.dump({'atualizado_em': agora.isoformat(), 'mapa': [{'ticker': 'MGLU3', 'var_pct': -20.0, 'preco': 8.0, 'hora': (agora - dt.timedelta(days=1)).isoformat()}],
+                                         'itens': [{'ticker': 'PETR4', 'var_pct': 4.0, 'preco': 42.0, 'hora': agora.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}]}, open('data/cotacoes.json', 'w')); alerta_acoes.main(); os.chdir(volta)
+conf('alerta só com preço do pregão de hoje', env and all('PETR4' in x for x in env))
 sys.exit(1 if erros else 0)
