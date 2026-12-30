@@ -8,7 +8,7 @@
     const REG = [['pl', 'P/L', 'x', 1, 'Preço'], ['pvp', 'P/VP', 'x', 1, 'Preço'], ['evebit', 'EV/EBIT', 'x', 1, 'Preço'], ['evebitda', 'EV/EBITDA', 'x', 1, 'Preço'], ['dy', 'Dividendos em 12 meses', '%', 100, 'Preço'], ['payout', 'Lucro distribuído', '%', 100, 'Preço'],
         ['roe', 'ROE', '%', 100, 'Lucro e dívida'], ['roic', 'ROIC', '%', 100, 'Lucro e dívida'], ['ml', 'Margem líquida', '%', 100, 'Lucro e dívida'], ['mebit', 'Margem EBIT', '%', 100, 'Lucro e dívida'], ['cagr', 'Receita por ano, em 3 anos', '%', 100, 'Lucro e dívida'], ['dlebitda', 'Dív. líq./EBITDA', 'x', 1, 'Lucro e dívida'], ['dlpl', 'Dív. líq./PL', 'x', 1, 'Lucro e dívida'],
         ['d1', 'Dia', '%', 1, 'Mercado'], ['s1', 'Semana', '%', 1, 'Mercado'], ['m1', 'Mês', '%', 1, 'Mercado'], ['m3', '3 meses', '%', 1, 'Mercado'], ['a1', '1 ano', '%', 1, 'Mercado'], ['mm200', 'Distância da média de 200', '%', 1, 'Mercado'], ['dmx', 'Distância da máxima do ano', '%', 1, 'Mercado'], ['ifr', 'IFR de 14 dias', '', 1, 'Mercado'], ['vr', 'Volume contra a média', 'x', 1, 'Mercado'],
-        ['liq', 'Negócios por dia', ' mi', 1e-6, 'Tamanho'], ['mcap', 'Valor de mercado', ' bi', 1e-9, 'Tamanho']];
+        ['liq', 'Giro por dia', ' mi', 1e-6, 'Tamanho'], ['mcap', 'Valor de mercado', ' bi', 1e-9, 'Tamanho']];
     const RK = Object.fromEntries(REG.map(r => [r[0], r])), MED = ['d1', 's1', 'm1', 'm3', 'a1', 'mm200', 'dmx', 'ifr', 'vr'], CURTO = { dy: 'Dividendos', cagr: 'Receita 3a', liq: 'Por dia', mcap: 'Valor', dlebitda: 'Dív./EBITDA', mm200: 'Média 200', dmx: 'Da máxima', ifr: 'IFR', vr: 'Volume', ml: 'Margem', payout: 'Distribui' };
     const PRONTOS = [['div', 'Pagam mais dividendos', { dy: { min: 6 }, liq: { min: 5 } }, 'dy', 'dividendos acima de 6% em 12 meses'], ['bar', 'Preço baixo para o lucro', { pl: { min: 0, max: 8 }, roe: { min: 10 }, liq: { min: 5 } }, 'pl', 'P/L até 8 com ROE acima de 10%'],
         ['rent', 'Rentáveis e com pouca dívida', { roe: { min: 15 }, dlebitda: { max: 2 }, liq: { min: 5 } }, 'roe', 'ROE acima de 15% e dívida até 2 vezes o EBITDA'], ['cres', 'Receita crescendo', { cagr: { min: 15 }, ml: { min: 5 }, liq: { min: 5 } }, 'cagr', 'receita subindo mais de 15% ao ano'],
@@ -18,7 +18,7 @@
     const est = ctx => Object.assign({}, PADRAO, { gru: 'todas', salvos: [] }, ctx.PREFS.screener || {}), tela = ctx => ctx.cache.flt = ctx.cache.flt || { ver: 'tabela', col: 'geral', n: 40, cmp: null };
     const tem = r => r && ((r.min != null && r.min !== '') || (r.max != null && r.max !== '')), nome = k => k === 'score' ? 'Nota' : k === 'p' ? 'Preço' : CURTO[k] || RK[k][1];
     const valor = (ctx, k, v) => v == null || !isFinite(v) ? '—' : k === 'score' ? String(v) : k === 'p' ? 'R$ ' + ctx.num(v, 2) : k === 'ifr' ? ctx.num(v, 0) : k === 'vr' ? ctx.num(v, 1) + 'x' : MED.includes(k) ? U.sg(ctx, v, 1) : Q.fmt(ctx, k, v), cor = (k, v) => MED.includes(k) && !['ifr', 'vr'].includes(k) ? U.cl(v) : '';
-    const fraseRegra = (ctx, k, r) => { const s = RK[k][2], d = v => (k === 'liq' || k === 'mcap' ? 'R$ ' : '') + ctx.num(+v, Number.isInteger(+v) ? 0 : 1).replace('-', '−') + s, a = r.min != null && r.min !== '', b = r.max != null && r.max !== ''; return `${RK[k][1]} ${a && b ? `de ${d(r.min)} a ${d(r.max)}` : a ? `acima de ${d(r.min)}` : `até ${d(r.max)}`}`; };
+    const fraseRegra = (ctx, k, r) => { if (k === 'liq' && r.min != null && r.min !== '' && (r.max == null || r.max === '')) return `Gira R$ ${ctx.num(+r.min, Number.isInteger(+r.min) ? 0 : 1)} mi ou mais por dia`; const s = RK[k][2], d = v => (k === 'liq' || k === 'mcap' ? 'R$ ' : '') + ctx.num(+v, Number.isInteger(+v) ? 0 : 1).replace('-', '−') + s, a = r.min != null && r.min !== '', b = r.max != null && r.max !== ''; return `${RK[k][1]} ${a && b ? `de ${d(r.min)} a ${d(r.max)}` : a ? `acima de ${d(r.min)}` : `até ${d(r.max)}`}`; };
     async function dados(ctx) {
         const [R, B] = await Promise.all([Q.resumo(ctx), U.base(ctx)]); if (!R) return null;
         return { R, B, E: R.empresas.map(e => { const m = (B && B.A[e.tk]) || {}; return Object.assign({}, m, e, { nome: U.nomeDe(e.tk, e), st: U.setorDe(e.tk, e), p: m.p ?? e.preco, dmx: m.p && m.mx ? (m.p / m.mx - 1) * 100 : null, mc: e.mcap || m.mc || 1e8, tem: !!m.p }); }) };
@@ -31,7 +31,7 @@
         return { L, sem, dir };
     }
     const mesmo = (a, b) => { const n = f => JSON.stringify(Object.entries(f).filter(([, r]) => tem(r)).map(([k, r]) => [k, r.min == null || r.min === '' ? null : +r.min, r.max == null || r.max === '' ? null : +r.max]).sort()); return n(a) === n(b); };
-    const chave = (e, mi) => `<b class="mono">${e.tk}</b>${mi.has(e.tk) ? '<i class="fx-meu" title="na sua carteira ou lista" aria-label="na sua carteira ou lista"></i>' : ''}`;
+    const chave = (e, mi) => `<b class="mono">${e.tk}${mi.has(e.tk) ? '<i class="fx-meu" title="na sua carteira ou lista"></i>' : ''}</b>`;
 
     function tabela(ctx, X) {
         const { L, S, T, mi } = X, extra = Object.keys(S.f).filter(k => RK[k] && tem(S.f[k])), cols = [...new Set([...COL[T.col], ...extra, ...(COL[T.col].includes(S.ord) ? [] : [S.ord])])], V = L.slice(0, T.n);
@@ -85,7 +85,7 @@
                 if (!n) el.innerHTML = '<div class="panel empty">Nenhuma empresa passa por todas as regras. Tire ou afrouxe uma delas.</div>';
                 else if (T.ver === 'mapa') { el.innerHTML = '<section class="panel"><div class="fx-map fx-map2" id="fl-map"></div></section>'; pe = mapa(ctx, X, $('fl-map')); }
                 else { el.innerHTML = T.ver === 'graficos' ? graficos(ctx, X) : T.ver === 'comparar' ? comparar(ctx, X) : tabela(ctx, X); if (T.ver === 'graficos') pe = 'Linha dos últimos 3 meses, com a variação do período já com os proventos.'; }
-                const mais = n > T.n && (T.ver === 'tabela' || T.ver === 'graficos');
+                if (n - T.n <= 10 && n > T.n) { T.n = n; return lista(); } const mais = n > T.n && (T.ver === 'tabela' || T.ver === 'graficos');
                 $('fl-pe').innerHTML = `${mais ? `<button type="button" class="btn btn-ghost fx-mais" id="fl-vm">Ver mais ${Math.min(40, n - T.n)} de ${n - T.n}</button>` : ''}<p class="small muted" style="margin:0">${pe ? pe + ' ' : ''}${X.sem ? `${X.sem} ${X.sem > 1 ? 'empresas ficaram' : 'empresa ficou'} de fora por não ter o dado de alguma regra. ` : ''}Balanços da CVM lidos em ${ctx.dBR(String(D.R.atualizado_em).slice(0, 10))}${D.B ? `; preços: ${U.quandoTxt(ctx, D.B)}` : ''}. Ponto verde: está na sua carteira ou lista.</p>`;
             };
             const tudo = () => { T.n = 40; topo(); lista(); }, num = s => { s = String(s).trim().replace('−', '-'); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); return s === '' || !isFinite(+s) ? null : +s; };
