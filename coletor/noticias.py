@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cambio  # noqa: E402  fechamento do dólar à vista (17h)
+import reacao  # noqa: E402  medida da reação em 30 min, a mesma dos dados
 
 BRT = dt.timezone(dt.timedelta(hours=-3))
 AGORA = dt.datetime.now(dt.timezone.utc)
@@ -203,6 +204,7 @@ def alerta_celular(final):
     return ENVIADAS
 
 
+RESULTADOS = {}  # {'data', 'itens'}: número do dado lido na fonte oficial antes da coleta do calendário (coletor/resultados.py)
 MERCADO = {}  # série de 5 min do dia (Ibovespa e dólar) + reação 30 min depois de cada manchete
 
 
@@ -242,11 +244,6 @@ def atualizar_mercado():
     # do Yahoo. A série do dia segue inteira no gráfico ao vivo; o corte às 17h é feito ao arquivar o dia (fechamento.py).
     cambio.normalizar(out, corta=False)
 
-    def reacao(pts, t0):
-        antes = [c for t, c in pts if t <= t0]
-        depois = [c for t, c in pts if t0 + dt.timedelta(minutes=25) <= t <= t0 + dt.timedelta(minutes=35)]
-        return round((depois[0] / antes[-1] - 1) * 100, 2) if antes and depois else None
-
     marcas = []
     for h in HOJE:
         t0 = dt.datetime.fromisoformat(h['publicado'])
@@ -254,11 +251,27 @@ def atualizar_mercado():
             continue
         m = {'hora': t0.strftime('%H:%M'), 'titulo': h['titulo'], 'fonte': h['fonte'], 'url': h['url'], 'impacto': h.get('impacto'),
              'ativos': h.get('ativos', []), 'tickers': h.get('tickers', [])}
-        if 'ibov' in series: m['ibov30'] = reacao(series['ibov'], t0)
-        if 'dolar' in series: m['dolar30'] = reacao(series['dolar'], t0)
+        if 'ibov' in series: m['ibov30'] = reacao.var_manchete(series['ibov'], t0)
+        if 'dolar' in series: m['dolar30'] = reacao.var_manchete(series['dolar'], t0)
         marcas.append(m)
     out['marcadores'] = marcas
+    try:  # reação aos dados que saíram hoje, com as mesmas séries (sem pedido a mais)
+        import reacao_dia
+        out['dados'] = reacao_dia.do_calendario({k: {'pts': p, 'anterior': (out.get(k) or {}).get('anterior')} for k, p in series.items()}, dia)
+    except Exception as e:
+        print(f'::warning::Reação aos dados de hoje: {e.__class__.__name__}: {e}')
     MERCADO = out
+
+
+def ler_resultados():
+    """Números do dia direto da fonte oficial (coletor/resultados.py). Falha de um robô não atrapalha o outro nem as notícias."""
+    global RESULTADOS
+    for nome in ('caged', 'ipca'):
+        try:
+            import resultados
+            RESULTADOS = resultados.rodar(RESULTADOS, __import__(nome))
+        except Exception as e:
+            print(f'::warning::{nome}: {e.__class__.__name__}: {e}')
 
 
 def carregar_estado():
@@ -273,6 +286,8 @@ def carregar_estado():
         with urllib.request.urlopen(req, timeout=20) as r:
             d = json.loads(r.read())
         ENVIADAS = d.get('enviadas', [])
+        global RESULTADOS
+        RESULTADOS = d.get('resultados') or {}
         global HOJE
         HOJE = d.get('hoje', [])
         global MERCADO
@@ -503,9 +518,11 @@ def main():
                          'impacto': 'alto' if n['impacto'] >= 5 else 'medio', 'ativos': n['ativos'], 'tickers': n.get('tickers', [])})
     HOJE = sorted(HOJE, key=lambda h: h['publicado'])[-80:]
     atualizar_mercado()
+    ler_resultados()
     gravar_vistas()
     novo = {
         'mercado': MERCADO,
+        'resultados': RESULTADOS,
         'hoje': HOJE,
         'enviadas': enviadas,
         'atualizado_em': AGORA.astimezone(BRT).isoformat(timespec='minutes'),
@@ -519,7 +536,7 @@ def main():
         antigo = json.load(open(SAIDA, encoding='utf-8'))
     except Exception:
         antigo = {}
-    if [x['url'] for x in antigo.get('noticias', [])] == [x['url'] for x in novo['noticias']] and antigo.get('enviadas') == enviadas and len(antigo.get('hoje', [])) == len(HOJE) and antigo.get('mercado', {}).get('atualizado_em') == MERCADO.get('atualizado_em'):
+    if [x['url'] for x in antigo.get('noticias', [])] == [x['url'] for x in novo['noticias']] and antigo.get('enviadas') == enviadas and len(antigo.get('hoje', [])) == len(HOJE) and antigo.get('mercado', {}).get('atualizado_em') == MERCADO.get('atualizado_em') and (antigo.get('resultados') or {}) == RESULTADOS:
         print(f'Sem mudança ({len(final)} manchetes); não grava.')
         return False
     json.dump(novo, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -529,9 +546,9 @@ def main():
     return True
 
 
-def publicar_ao_vivo():
+def publicar_ao_vivo(arq=None, nome='noticias-agora.json'):
     """Grava o JSON no branch 'ao-vivo' pela API do GitHub (não dispara build do GitHub Pages).
-    O site lê de raw.githubusercontent.com/<repo>/ao-vivo/noticias-agora.json."""
+    O site lê de raw.githubusercontent.com/<repo>/ao-vivo/noticias-agora.json (e mundo.json, de coletor/mundo.py)."""
     tok, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
     if not tok or not repo:
         return
@@ -550,16 +567,16 @@ def publicar_ao_vivo():
         chamar('POST', f'{api}/git/refs', {'ref': 'refs/heads/ao-vivo', 'sha': base})
     sha = None
     try:
-        sha = chamar('GET', f'{api}/contents/noticias-agora.json?ref=ao-vivo')['sha']
+        sha = chamar('GET', f'{api}/contents/{nome}?ref=ao-vivo')['sha']
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
     corpo = {'message': 'ao vivo: ' + dt.datetime.now(BRT).strftime('%d/%m %H:%M'), 'branch': 'ao-vivo',
-             'content': base64.b64encode(open(SAIDA, 'rb').read()).decode()}
+             'content': base64.b64encode(open(arq or SAIDA, 'rb').read()).decode()}
     if sha:
         corpo['sha'] = sha
-    chamar('PUT', f'{api}/contents/noticias-agora.json', corpo)
-    print('Publicado no branch ao-vivo.')
+    chamar('PUT', f'{api}/contents/{nome}', corpo)
+    print(f'{nome} publicado no branch ao-vivo.')
 
 
 if __name__ == '__main__':
@@ -574,6 +591,12 @@ if __name__ == '__main__':
                 publicar_ao_vivo()
         except Exception as e:
             print(f'::warning::Rodada falhou: {e.__class__.__name__}: {e}')
+        try:  # as bolsas do mundo (futuros.html), no máximo a cada 4,5 min; falha aqui não atrapalha as notícias
+            import mundo
+            if mundo.rodar() and laco:
+                publicar_ao_vivo(mundo.SAIDA, 'mundo.json')
+        except Exception as e:
+            print(f'::warning::Mundo agora: {e.__class__.__name__}: {e}')
         try:  # aprovações de posts do Instagram (botões no Telegram do dono)
             import instagram
             instagram.processar()

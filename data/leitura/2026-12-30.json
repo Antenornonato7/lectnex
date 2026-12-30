@@ -1,0 +1,166 @@
+{
+ "tipo": "pregao",
+ "data": "2026-12-30",
+ "gerado_em": "2026-12-30T07:50:00-03:00",
+ "titulo": "Último pregão de 2026 tem Caged, ata do Fed e Brent em queda",
+ "resumo": [
+  "Hoje é o último pregão do ano na B3 (amanhã a bolsa fecha e só volta em 4/1). Liquidez de fim de ano costuma amplificar movimentos no WIN e no WDO.",
+  "A ata do Fed sai às 16h e é o evento do dia: na reunião de 8 e 9/12 o Fed subiu os juros e sinalizou mais altas em 2027 (Reuters). O mercado vê cerca de 84% de chance de nova alta em janeiro (CME FedWatch, via FXStreet); tom duro tende a fortalecer o dólar global e pressionar os DIs.",
+  "O Treasury de 10 anos segue acima de 5%, a 5,08%, depois de fechar a 5,07% na terça (PreMarketDaily). Em Nova York, o S&P 500 caiu 0,34% e o Nasdaq 0,61% ontem; os futuros estão estáveis (S&P −0,02%) e o EWZ sobe 0,36% no pré-mercado.",
+  "O Brent cai 1,05%, a US$ 88,43, depois de a API apontar alta inesperada de 8,5 milhões de barris nos estoques dos EUA, apesar de novos ataques houthis na Arábia Saudita (The National). Petróleo mais fraco pesa em Petrobras, mas alivia a inflação.",
+  "No último pregão (terça, 29), o Ibovespa subiu 0,74%, a 168.224,93 pontos, com Banco do Brasil (+2,54%) e Petrobras, e o dólar à vista caiu 0,03%, a R$ 5,6778 (Estadão Conteúdo). Na agenda local: estatísticas fiscais do BC às 8h30 e o Caged de novembro."
+ ],
+ "pontos": [
+  {
+   "titulo": "Ata do Fed às 16h",
+   "texto": "Fed subiu juros em dezembro; tom duro na ata tende a fortalecer o dólar e pressionar os DIs."
+  },
+  {
+   "titulo": "Caged de novembro e fiscal do BC",
+   "texto": "Emprego formal e dívida bruta mexem nos DIs; Itaú projeta 25 mil vagas no Caged."
+  },
+  {
+   "titulo": "Brent cai 1%, a US$ 88,43",
+   "texto": "Estoques dos EUA sobem 8,5 mi de barris (API); pesa em Petrobras, o maior peso do WIN."
+  }
+ ],
+ "termometro": {
+  "win": {
+   "leitura": "neutro",
+   "motivo": "Conflito: EWZ +0,36% e S&P futuro estável (−0,02%) apoiam, mas o Brent em queda pesa em Petrobras e a ata do Fed às 16h pode mexer no fim do pregão. O sinal quantitativo é bearish, puxado por um Brent −4,29% no Yahoo, bem acima da queda de ~1% das agências."
+  },
+  "wdo": {
+   "leitura": "neutro",
+   "motivo": "Sinal quantitativo neutro (DXY +0,07%, EWZ +0,36%) e nenhum evento forte antes das 12h; o risco é a ata do Fed às 16h, com Treasury de 10 anos a 5,08%."
+  }
+ },
+ "destaques": [
+  {
+   "hora": "8h30",
+   "evento": "Estatísticas fiscais do BC (nov)",
+   "por_que": "Itaú projeta déficit primário consolidado de R$ 8,2 bi; dívida bruta é termômetro do risco fiscal nos DIs longos."
+  },
+  {
+   "hora": "10h30",
+   "evento": "Novo Caged — emprego formal (nov)",
+   "por_que": "Itaú projeta 25 mil vagas; emprego mais fraco pode aliviar os DIs curtos."
+  },
+  {
+   "hora": "11h45",
+   "evento": "EUA: PMI de Chicago (dez)",
+   "por_que": "Termômetro da indústria americana antes da ata; dado forte reforça juros altos nos EUA."
+  },
+  {
+   "hora": "16h",
+   "evento": "EUA: ata do FOMC (8 e 9/12)",
+   "por_que": "Sinais sobre novas altas de juros em 2027 mexem no DXY, no WDO e nos DIs perto do fechamento."
+  }
+ ],
+ "exterior": [
+  {
+   "ativo": "S&P 500 fut.",
+   "variacao": "−0,02%"
+  },
+  {
+   "ativo": "Nasdaq fut.",
+   "variacao": "+0,2%"
+  },
+  {
+   "ativo": "EWZ (pré)",
+   "variacao": "+0,36%"
+  },
+  {
+   "ativo": "Treasury 10 anos",
+   "variacao": "+1 pb (5,08%)"
+  },
+  {
+   "ativo": "DXY",
+   "variacao": "+0,07%"
+  },
+  {
+   "ativo": "Brent",
+   "variacao": "−1,05% (US$ 88,43)"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Futuros de Nova York ficam estáveis à espera da ata do Fed; chance de alta em janeiro é de 84%",
+   "fonte": "FXStreet",
+   "hora": "05h32",
+   "url": "https://www.fxstreet.com/news/dow-jones-futures-steady-as-traders-await-fomc-meeting-minutes-202612300832",
+   "por_que": "Com o Treasury de 10 anos acima de 5,07%, a ata pode confirmar o viés de alta de juros nos EUA; isso costuma fortalecer o dólar global e pressionar os DIs.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Petróleo cai mais de 1% com alta nos estoques dos EUA, apesar de ataques houthis",
+   "fonte": "The National",
+   "hora": "04h59",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/",
+   "por_que": "Brent a US$ 88,43 (−1,05%) após a API apontar alta de 8,5 milhões de barris. Pesa em Petrobras no Ibovespa, mas alivia a pressão inflacionária sobre os DIs.",
+   "impacto": {
+    "win": "baixa",
+    "di": "baixa"
+   }
+  },
+  {
+   "titulo": "Ibovespa sobe 0,74% com Banco do Brasil e Petrobras; dólar fecha a R$ 5,6778",
+   "fonte": "Estadão Conteúdo (via Jornal de Brasília)",
+   "hora": "19h07 (ter)",
+   "url": "https://jornaldebrasilia.com.br/noticias/economia/ibovespa-fecha-em-alta-de-074-com-petrobras-e-bb-em-destaque-dolar-tem-leve-queda/",
+   "por_que": "BB subiu 2,54% com a confirmação de Rossano Maranhão no comando; fiscal de novembro melhor que o esperado ajudou os DIs. É o ponto de partida do último pregão do ano.",
+   "impacto": {
+    "win": "alta"
+   }
+  },
+  {
+   "titulo": "Taxas do Tesouro Direto sobem após governo prever dívida pública maior",
+   "fonte": "InfoMoney",
+   "hora": "09h59 (ter)",
+   "url": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-29122026",
+   "por_que": "O Tesouro elevou a projeção da dívida bruta para 92,1% do PIB em 2031, com Selic média de 12,9% em 2027. Risco fiscal maior sustenta prêmio nos DIs longos.",
+   "impacto": {
+    "wdo": "alta",
+    "di": "alta"
+   }
+  },
+  {
+   "titulo": "Ata do Fed, Caged e dados fiscais marcam a agenda desta quarta",
+   "fonte": "InfoMoney",
+   "hora": "06h20",
+   "url": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
+   "por_que": "Itaú projeta 25 mil vagas no Caged e déficit primário consolidado de R$ 8,2 bi em novembro (outubro: déficit de R$ 49,1 bi). Surpresas com liquidez baixa podem gerar movimentos amplos nos DIs.",
+   "impacto": {
+    "di": "neutro"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "InfoMoney — Ata do Fed, dados de mercado de trabalho e mais destaques desta quarta-feira",
+   "url": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/"
+  },
+  {
+   "titulo": "Jornal de Brasília (Estadão Conteúdo) — Ibovespa fecha em alta de 0,74%, com Petrobras e BB em destaque",
+   "url": "https://jornaldebrasilia.com.br/noticias/economia/ibovespa-fecha-em-alta-de-074-com-petrobras-e-bb-em-destaque-dolar-tem-leve-queda/"
+  },
+  {
+   "titulo": "Khaleej Times (Reuters) — Wall Street investors eye Fed minutes to close out volatile US stocks year",
+   "url": "https://www.khaleejtimes.com/business/wall-street-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year?amp=1"
+  },
+  {
+   "titulo": "The National — Oil prices drop more than 1% as US inventories increase",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/"
+  },
+  {
+   "titulo": "PreMarketDaily — Benchmark Treasury yield above 5% sets the bar for stocks before Fed minutes",
+   "url": "https://premarketdaily.com/2026/12/30/benchmark-treasury-yield-above-5-sets-the-bar-for-stocks-before-fed-minutes/"
+  },
+  {
+   "titulo": "IstoÉ Dinheiro — Ata do Fed e Caged são destaques da agenda econômica desta quarta (30)",
+   "url": "https://istoedinheiro.com.br/agenda-economica-ata-fed-caged-30-12-2026"
+  }
+ ]
+}

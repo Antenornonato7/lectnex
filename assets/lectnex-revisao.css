@@ -1,0 +1,39 @@
+/* Lectnex — Revisão do Pregão (30/12/2026), junto de lectnex-noticias.css. Acima do esperado = laranja, abaixo = azul, como em dados/payroll.html. */
+.rv { --rv-acima: var(--lx-warning); --rv-abaixo: var(--lx-cyan); --rv-linha: var(--lx-neutral); }
+.rv h1 { margin-top: 2px; }
+.rv-frase { max-width: 860px; min-height: 60px; margin-top: 10px; font: 600 20px/30px var(--lx-font-display); text-wrap: pretty; }
+.rv-prox { min-height: 24px; margin: 8px 0 20px; font-size: 15px; line-height: 24px; color: var(--lx-text-secondary); } .rv-prox b { color: var(--lx-text); }
+.rv-bloco { margin-top: 20px; }
+.rv-leg { display: flex; flex-wrap: wrap; gap: 4px 20px; min-height: 20px; margin-bottom: 8px; font-size: 13.5px; line-height: 20px; color: var(--lx-text-secondary); } .rv-leg span { display: inline-flex; align-items: center; gap: 7px; } .rv-leg i { width: 18px; height: 3px; border-radius: 2px; background: currentColor; }
+.rv .acima { color: var(--rv-acima); } .rv .abaixo { color: var(--rv-abaixo); } .rv .linha { color: var(--rv-linha); }
+.rv-graf { position: relative; min-height: 400px; touch-action: pan-y; } .rv-graf svg, #rv-d-graf svg { display: block; overflow: visible; }
+.rv svg text { font: 500 12px var(--lx-font-body); font-variant-numeric: tabular-nums; fill: var(--lx-text-secondary); } .rv svg text.forte { font-weight: 700; fill: var(--lx-text); }
+.rv-faixa { fill: var(--lx-chart-primary); fill-opacity: .1; } .rv-hora { stroke: var(--lx-text); stroke-width: 1.4; }
+.rv-ln { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; } .rv-ln.nova { stroke-width: 3; } .rv-ln.fechada { stroke-width: 1.6; stroke-dasharray: 2 5; } .rv-pt { fill: currentColor; stroke: var(--lx-surface); stroke-width: 1.5; }
+.rv-mira { position: absolute; width: 1px; background: var(--lx-border-strong); pointer-events: none; }
+.rv-dica { position: absolute; z-index: 3; padding: 7px 11px; border: 1px solid var(--lx-border-strong); border-radius: 9px; background: var(--lx-surface); font-size: 12.5px; line-height: 19px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; } .rv-dica b { display: block; } .rv-dica span { display: flex; align-items: center; gap: 7px; color: var(--lx-text); } .rv-dica span i { width: 12px; height: 3px; border-radius: 2px; background: currentColor; }
+#rv-nota { min-height: 19px; margin-top: 8px; }
+
+.rv-tab { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.rv-tab th { padding: 3px 10px; font-size: 12.5px; line-height: 17px; font-weight: 500; text-align: right; vertical-align: bottom; color: var(--lx-text-secondary); } .rv-tab th:first-child, .rv-tab td:first-child, .rv-tab tbody th { padding-left: 0; text-align: left; } .rv-tab tr > :last-child { padding-right: 0; } .rv-tab thead span { display: block; }
+.rv-tab tbody > tr > * { height: 46px; padding-block: 6px; border-top: 1px solid var(--lx-border); vertical-align: middle; } .rv-tab td { padding-inline: 10px; text-align: right; } .rv-tab tbody th { font-size: 15px; font-weight: 600; color: var(--lx-text); white-space: nowrap; } .rv-tab td.v { font-weight: 600; white-space: nowrap; }
+.rv-tab .s { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; white-space: nowrap; } .rv-tab .s i { font-size: 10px; font-style: normal; } .rv-tab td.v { position: relative; } .rv-tab td.v sup { position: absolute; font-size: 12px; line-height: 22px; top: 50%; translate: 0 -50%; }
+#rv-t-nota { padding-top: 10px; border-top: 1px solid var(--lx-border); } .rv[data-espera] #rv-linhas::before { content: ""; display: block; height: 184px; }
+.rv-links { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 4px; }
+
+.rv-dia { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px 28px; } #rv-d-graf { min-height: 440px; }
+.rv-manch { min-width: 0; } .rv-manch h3 { font-size: 15px; line-height: 22px; font-weight: 700; } .rv-manch .nt-itens { max-height: 430px; margin-top: 6px; } .rv-manch li.on .nt-n { border-color: var(--lx-warning); background: var(--lx-warning); color: var(--lx-surface); }
+
+@media (max-width: 1023px) { .rv-dia { grid-template-columns: minmax(0, 1fr); } .rv-manch .nt-itens { max-height: none; } }
+@media (max-width: 767px) {
+  .rv-frase { min-height: 104px; font-size: 17.5px; line-height: 26px; } .rv-prox { margin-bottom: 14px; min-height: 48px; } .rv-bloco { margin-top: 14px; } .rv-graf { min-height: 320px; } #rv-d-graf { min-height: 330px; }
+  .rv .nt-g-t { gap: 8px; } #rv-nota { min-height: 38px; }
+  .rv-tab { font-size: 13px; } .rv-tab th { font-size: 11.5px; line-height: 15px; } .rv-tab th, .rv-tab td { padding-inline: 4px; } .rv-tab th:first-child, .rv-tab tbody th { padding-left: 0; } .rv-tab tr > :last-child { padding-right: 0; } .rv-tab tbody th { font-size: 13px; } .rv-tab .s { gap: 4px; } .rv-tab .s i { font-size: 8px; }
+  .rv-links { flex-direction: column; }
+}
+@media (max-width: 359px) { .rv-tab { font-size: 12px; } .rv-tab th { font-size: 10.5px; } .rv-tab th, .rv-tab td { padding-inline: 2px; } .rv-tab tbody th { font-size: 12px; } }
+
+/* número com detalhe (CPI: o núcleo): o detalhe fica embaixo, menor */
+.rv-tab .s small { display: block; font-size: 11.5px; line-height: 15px; font-weight: 500; color: var(--lx-text-2, inherit); opacity: .8; white-space: nowrap; }
+.rv-tab .s > span { text-align: right; }
+@media (max-width: 767px) { .rv-tab .s small { font-size: 10.5px; line-height: 13px; white-space: normal; } }

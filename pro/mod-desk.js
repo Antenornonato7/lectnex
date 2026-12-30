@@ -47,6 +47,13 @@
     // cfg: { series: [{ nome, cor, v: [], larg }], x: [rótulos], fmt, fmtTip, h, zero, areaPrimeira, dd: [] }
     function grafico(el, cfg) {
         if (!el) return;
+        // guarda a configuração: quando a largura da caixa muda (girar o celular, abrir o menu), o gráfico é redesenhado nela
+        el._lxCfg = cfg;
+        if (window.ResizeObserver && !el._lxObs) {
+            el._lxObs = new ResizeObserver(() => { if (!el.isConnected) { el._lxObs.disconnect(); el._lxObs = null; return; } const w = Math.max(260, el.clientWidth); if (el._lxW && Math.abs(w - el._lxW) > 2 && el._lxCfg) grafico(el, el._lxCfg); });
+            el._lxObs.observe(el);
+        }
+        el._lxW = Math.max(260, el.clientWidth);
         const W = Math.max(260, el.clientWidth), H = cfg.h || 240, L = cfg.esq || 52, R = 10, T = 10, B = 24, n = Math.max(...cfg.series.map(s => s.v.length), 2);
         const todos = cfg.series.flatMap(s => s.v).concat(cfg.dd || []).filter(v => v != null && isFinite(v)); if (!todos.length) { el.innerHTML = '<div class="empty">Sem dados para o período.</div>'; return; }
         let lo = Math.min(...todos), hi = Math.max(...todos); if (cfg.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
@@ -74,16 +81,29 @@
             const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left; if (px < L - 4) return sair();
             const i = clamp(Math.round((px - L) / (W - L - R) * (n - 1)), 0, n - 1);
             cruz.setAttribute('x1', X(i)); cruz.setAttribute('x2', X(i)); cruz.setAttribute('visibility', 'visible');
-            const lab = xs[i - (n - xs.length)] || '', lin = cfg.series.map(se => { const v = se.v[i - (n - se.v.length)]; return v == null ? '' : `<div><i style="background:${se.cor}"></i>${se.nome}<b>${fT(v)}</b></div>`; }).join('')
+            const lab = (cfg.xTip || xs)[i - (n - (cfg.xTip || xs).length)] || '', lin = cfg.series.map(se => { const v = se.v[i - (n - se.v.length)]; return v == null ? '' : `<div><i style="background:${se.cor}"></i>${se.nome}<b>${fT(v)}</b></div>`; }).join('')
                 + (cfg.dd ? (() => { const v = cfg.dd[i - (n - cfg.dd.length)]; return v == null ? '' : `<div><i style="background:${COR.neg}"></i>Drawdown<b>${fT(v)}</b></div>`; })() : '');
             tip.innerHTML = `<span>${lab}</span>${lin}`; tip.hidden = false;
             const tw = tip.offsetWidth; tip.style.left = clamp(X(i) + 12, 0, W - tw - 4) + 'px'; tip.style.top = T + 'px';
         };
         const sair = () => { cruz.setAttribute('visibility', 'hidden'); tip.hidden = true; };
-        svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover); svg.addEventListener('pointerleave', sair);
-        svg.addEventListener('touchmove', mover, { passive: true }); svg.addEventListener('touchend', () => setTimeout(sair, 1600));
+        // No dedo, a leitura fica na tela por 3 s depois de soltar (com o dedo em cima não dá para ler); no mouse, some ao sair do gráfico.
+        let some = 0; const aoMover = ev => { clearTimeout(some); mover(ev); };
+        svg.addEventListener('pointermove', aoMover); svg.addEventListener('pointerdown', aoMover);
+        svg.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch') sair(); });
+        svg.addEventListener('touchmove', aoMover, { passive: true }); svg.addEventListener('touchend', () => { clearTimeout(some); some = setTimeout(sair, 3000); });
     }
-    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js)
+    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js), pela Evolução patrimonial e pela Performance
+    // Para telas montadas como texto (HTML): devolve a caixa do gráfico e desenha assim que ela entra na página.
+    // cfg pode ser uma função, chamada na hora de desenhar (para ler as cores do tema em vigor).
+    let seqGraf = 0;
+    window.LXPRO_GRAFICO_HTML = function (cfg, altura) {
+        const id = 'lxg' + (++seqGraf); let tent = 0;
+        const tentar = () => { const el = document.getElementById(id); if (el) return grafico(el, typeof cfg === 'function' ? cfg() : cfg); if (++tent < 40) setTimeout(tentar, 50); };
+        setTimeout(tentar, 0);
+        return `<div id="${id}" class="d-graf-box lx-graf" style="min-height:${altura || 240}px"></div>`;
+    };
+    window.LXPRO_COR = COR;
     // arco do score (0–100), como no velocímetro das telas aprovadas
     function gauge(v, rot) {
         const R = 70, cx = 90, cy = 88, ang = a => [cx + R * Math.cos(Math.PI * (1 - a)), cy - R * Math.sin(Math.PI * (1 - a))], arco = (a0, a1) => { const p0 = ang(a0), p1 = ang(a1); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
@@ -144,7 +164,7 @@
         return { total, rot, comp, M };
     }
     async function intraday(ctx, sims) {
-        const c = ctx.cache.intra; if (c && Date.now() - c.lido < 4 * 6e4) return c.d;
+        const c = ctx.cache.intra; if (c && Date.now() - c.lido < 100e3) return c.d;
         let d = {};
         try { const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims, intraday: true } }); if (data && data.intraday) d = data.intraday; } catch (_) { }
         // reserva: o arquivo público do dia (Ibovespa e dólar, minuto a minuto) que o site já coleta
@@ -264,7 +284,7 @@
                     return `<div class="d-hs" style="left:${sr.x.toFixed(1)}px;top:${sr.y.toFixed(1)}px;width:${sr.w.toFixed(1)}px;height:${sr.h.toFixed(1)}px"><div class="d-hs-h"><b>${ctx.esc(sr.nome)}</b><span style="color:${vm >= 0 ? COR.pos : COR.neg}">${pctS(ctx, vm)}</span></div>${TT.map(celula).join('')}</div>`;
                 }).join('');
                 function celula(t) { const it = t.it, g = t.w > 46 && t.h > 28, gg = t.w > 90 && t.h > 52; return `<div class="d-ht" title="${ctx.esc(it.ticker)} ${pctS(ctx, it.var_pct)} · R$ ${ctx.num(it.preco, 2)}" style="left:${(t.x + 1).toFixed(1)}px;top:${(t.y + 21).toFixed(1)}px;width:${Math.max(0, t.w - 2).toFixed(1)}px;height:${Math.max(0, t.h - 2).toFixed(1)}px;background:${corV(it.var_pct)}">${g ? `<b style="font-size:${gg ? 15 : 11}px">${ctx.esc(it.ticker)}</b><span style="font-size:${gg ? 13.5 : 10.5}px">${pctS(ctx, it.var_pct)}</span>` : ''}</div>`; }
-                ctx.$('d-heat-nota').textContent = `Tamanho pelo valor de mercado, cor pela variação do dia (até ±2,5%). ${Mp.length} maiores empresas · Yahoo Finance, atraso de ~15–30 min · ${String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16)}.`;
+                ctx.$('d-heat-nota').textContent = `Tamanho pelo valor de mercado, cor pela variação do dia (até ±2,5%). ${Mp.length} maiores empresas · Yahoo Finance, cotação de ${String(c.cotado_em || c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16)}.`;
             }
             const desenhar = () => { monitor(); heat(); };
             desenhar();
@@ -345,8 +365,12 @@
             const gh = grp(t => t.hora_entrada ? +String(t.hora_entrada).slice(0, 2) : null), hs = Object.keys(gh).map(Number).sort((a, b) => a - b);
             const vh = hs.map(h => ({ h, v: soma(gh[h].map(t => t.liq)), n: gh[h].length, ac: gh[h].filter(t => t.liq > 0).length / gh[h].length * 100 }));
             const melhor = vh.slice().sort((a, b) => b.v - a.v)[0], pior = vh.slice().sort((a, b) => a.v - b.v)[0];
-            const mxH = Math.max(1, ...vh.map(x => Math.abs(x.v)));
-            const horario = vh.length ? `<div class="d-hora"><div class="d-hora-g">${vh.map(x => `<div class="d-hb" title="${x.h}h–${x.h + 1}h: ${brlS(ctx, x.v)} em ${x.n} op."><div class="d-hb-c"><i style="height:${(Math.abs(x.v) / mxH * 50).toFixed(0)}%;${x.v >= 0 ? 'bottom:50%' : 'top:50%'};background:${x.v >= 0 ? COR.pos : COR.neg}"></i></div><small>${x.h}h</small></div>`).join('')}</div>
+            // A linha do zero fica onde os dados pedem: no pé quando todas as faixas ganharam, no alto quando todas perderam, e
+            // proporcional quando há as duas coisas. Antes ficava sempre no meio, e metade da altura sobrava vazia. Cada barra traz o valor.
+            const hiH = Math.max(0, ...vh.map(x => x.v)), loH = Math.min(0, ...vh.map(x => x.v)), ampH = (hiH - loH) || 1, zeroH = -loH / ampH * 100;
+            const curtoH = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e4 ? ctx.num(a / 1e3, 0) + ' mil' : a >= 1e3 ? ctx.num(a / 1e3, 1) + ' mil' : ctx.num(a, 0)); };
+            const horario = vh.length ? `<div class="d-hora"><div class="d-hora-g${loH < 0 ? ' d-hora-neg' : ''}">${vh.map(x => { const alt = Math.abs(x.v) / ampH * 100;
+                return `<div class="d-hb" title="${x.h}h–${x.h + 1}h: ${brlS(ctx, x.v)} em ${x.n} op."><div class="d-hb-c" style="--zero:${zeroH.toFixed(1)}%"><i style="height:${alt.toFixed(1)}%;${x.v >= 0 ? `bottom:${zeroH.toFixed(1)}%` : `top:${(100 - zeroH).toFixed(1)}%;border-radius:0 0 2px 2px`};background:${x.v >= 0 ? COR.pos : COR.neg}"></i><b class="pv" style="${x.v >= 0 ? `bottom:calc(${(zeroH + alt).toFixed(1)}% + 2px)` : `top:calc(${(100 - zeroH + alt).toFixed(1)}% + 2px)`}">${curtoH(x.v)}</b></div><small>${x.h}h<span> · ${x.n}</span></small></div>`; }).join('')}</div>
                 <div class="d-hora-r"><div><small>Melhor horário</small><b>${melhor.h}–${melhor.h + 1}h</b><em class="pv" style="color:${corV(melhor.v)}">${brlS(ctx, melhor.v)}</em></div><div><small>Pior horário</small><b>${pior.h}–${pior.h + 1}h</b><em class="pv" style="color:${corV(pior.v)}">${brlS(ctx, pior.v)}</em></div><div><small>Acerto no melhor</small><b>${ctx.num(melhor.ac, 1)}%</b><em>${melhor.n} op.</em></div></div></div>` : '<div class="empty">Lance o horário de entrada no diário para ver esta análise.</div>';
             // recentes
             const rec = L.slice().sort((a, b) => (b.data + (b.hora_entrada || '')).localeCompare(a.data + (a.hora_entrada || ''))).slice(0, 6);

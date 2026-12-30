@@ -33,6 +33,7 @@ jobs:
           python3 scripts/acoes_paginas.py | tee saida.txt
           echo "paginas=$(grep '^PAGINAS=' saida.txt | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
           rm -f saida.txt
+          python3 scripts/busca_indice.py
 
       - name: Publicar dados atualizados
         id: pub

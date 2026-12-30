@@ -1,5 +1,8 @@
-# Atualiza data/cotacoes.json (Ibovespa + 10 ações de maior peso) a cada 30 min durante o pregão da B3.
-# Preço pelo Yahoo (brapi de reserva); valor de mercado pela brapi uma vez por dia (~35 consultas/dia, bem abaixo do plano grátis).
+# Cotações da B3 (Ibovespa + 41 ações) de 15 em 15 min durante o pregão. O Relógio dispara a cada 30 min e cada execução faz duas rodadas:
+# uma na hora e outra 15 min depois. Cada rodada vai para o branch 'ao-vivo', que o site lê direto (coletor/ao_vivo.py); a primeira também
+# atualiza a cópia de reserva em data/ na main.
+# Preço pelo Yahoo (brapi de reserva, só na primeira rodada de cada hora, por causa do limite do plano grátis).
+# Por que 15 min e não menos: docs/atraso-dos-dados.md.
 name: Cotações B3
 
 on:
@@ -7,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       forcar_mapa:
-        description: 'Atualizar o mapa de calor agora'
+        description: 'Uma rodada só, agora (o Relógio manda "false" e faz duas)'
         type: boolean
         default: true
 
@@ -21,23 +24,45 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
-      - name: Buscar cotações
+      - name: Rodada 1 · cotações
+        id: um
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
-          FORCAR_MAPA: ${{ github.event.inputs.forcar_mapa == 'true' && '1' || '' }}
-        run: python3 coletor/cotacoes.py
+        run: echo "inicio=$(date +%s)" >> "$GITHUB_OUTPUT"; python3 coletor/cotacoes.py
+      - name: Rodada 1 · ao vivo
+        continue-on-error: true   # sem o branch ao-vivo, o site usa a cópia da main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 coletor/ao_vivo.py data/cotacoes.json data/acoes-dia.json
       - name: Alertas das ações favoritas (celular)
         continue-on-error: true
         env:
           ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID || secrets.ONESIGNAL_APP_ID || 'c0be7d93-6afb-4bb0-bf56-6f9171302071' }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY || secrets.LECTNEX2 }}
         run: python3 coletor/alerta_acoes.py
-      - name: Publicar se mudou
+      - name: Publicar a reserva se mudou
         run: |
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
           git add data/cotacoes.json; [ -f data/acoes-dia.json ] && git add data/acoes-dia.json
           if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "cotacoes: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
+      - name: Rodada 2 · 15 min depois da primeira
+        if: github.event.inputs.forcar_mapa == 'false'
+        continue-on-error: true   # a primeira rodada já saiu; a próxima execução vem em 15 min
+        env:
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          INICIO: ${{ steps.um.outputs.inicio }}
+        run: |
+          espera=$(( INICIO + 900 - $(date +%s) )); [ "$espera" -gt 0 ] && sleep "$espera"
+          python3 coletor/cotacoes.py && python3 coletor/ao_vivo.py data/cotacoes.json data/acoes-dia.json
+      - name: Alertas das ações favoritas, rodada 2
+        if: github.event.inputs.forcar_mapa == 'false'
+        continue-on-error: true
+        env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID || secrets.ONESIGNAL_APP_ID || 'c0be7d93-6afb-4bb0-bf56-6f9171302071' }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY || secrets.LECTNEX2 }}
+        run: python3 coletor/alerta_acoes.py

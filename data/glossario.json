@@ -14,7 +14,7 @@
    "d": "Ordem a mercado que consome o book: compradora quando executa na oferta de venda, vendedora quando executa na de compra.",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Book do WIN com compra a 131.995 e venda a 132.000. Quem envia uma ordem de compra a mercado de 50 contratos executa a 132.000: foi uma agressão compradora de 50. Quando as agressões de compra superam as de venda e o preço sobe junto, o fluxo comprador está no controle."
   },
@@ -24,7 +24,7 @@
    "d": "Liquidação financeira diária das posições em contratos futuros que passam de um dia para o outro. A B3 calcula a diferença entre o preço de ajuste do dia e o do dia anterior (ou o preço de entrada) e credita ou debita esse valor na conta em D+1. Assim as perdas não se acumulam sem cobertura.",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Você carrega 1 WIN comprado a 132.000 e o preço de ajuste do dia sai a 132.400: recebe 400 pontos × R$ 0,20 = R$ 80 no dia seguinte. Se o ajuste de amanhã for 131.900, paga 500 × R$ 0,20 = R$ 100."
   },
@@ -34,7 +34,7 @@
    "d": "Operar uma exposição maior que o próprio capital. No mercado futuro a margem exigida é só uma fração do valor do contrato, o que multiplica ganhos e perdas na mesma proporção. Um movimento pequeno no preço pode representar uma parte grande da conta.",
    "f": [
     "Calculadora de risco",
-    "futuros.html#risco"
+    "risco-diario.html#risco"
    ],
    "x": "Com o índice futuro a 132.000 pontos, 1 mini índice representa R$ 26.400 (132.000 × R$ 0,20). Se a corretora pede R$ 150 de margem por contrato no day trade, 5 contratos movimentam R$ 132.000 com R$ 750 depositados. Uma queda de 1% (1.320 pontos) custa R$ 1.320, mais que toda a margem."
   },
@@ -112,7 +112,7 @@
    "d": "Situação em que o preço do contrato futuro está acima do preço à vista, normalmente pelo custo de carregar a posição até o vencimento (juros). O contrário se chama backwardation.",
    "f": [
     "Dólar justo",
-    "futuros.html#paridade"
+    "risco-diario.html#paridade"
    ],
    "x": "Dólar à vista a R$ 5,400 e WDO do mês seguinte a 5.425 pontos: o futuro está 25 pontos acima, diferença que vem do juro em reais ser maior que o juro em dólar. Essa diferença vai a zero no vencimento."
   },
@@ -142,7 +142,7 @@
    "d": "Fórmula que calcula a fração do capital a arriscar por operação para maximizar o crescimento no longo prazo, a partir da taxa de acerto e da relação ganho/perda. Na prática, traders usam uma fração do Kelly (metade ou um quarto) porque a versão cheia gera oscilações grandes.",
    "f": [
     "Curva de Kelly",
-    "futuros.html#risco"
+    "risco-diario.html#risco"
    ],
    "x": "Taxa de acerto de 50% e payoff 2: Kelly = 0,50 − (0,50 ÷ 2) = 25% do capital por operação. É agressivo demais para a vida real; meio Kelly daria 12,5%, e muitos traders ficam entre 1% e 2%."
   },
@@ -172,7 +172,7 @@
    "d": "Documento de Arrecadação de Receitas Federais, usado para pagar o imposto sobre ganhos em bolsa. Para day trade e operações comuns de pessoa física o código é 6015, com vencimento no último dia útil do mês seguinte ao do lucro.",
    "f": [
     "Calculadora de IR",
-    "futuros.html#risco"
+    "risco-diario.html#risco"
    ],
    "x": "Lucro líquido de R$ 2.000 em day trade em março: imposto de 20% = R$ 400. A corretora já reteve R$ 20 (1%). Você paga um DARF 6015 de R$ 380 até o último dia útil de abril."
   },
@@ -196,7 +196,7 @@
    "d": "Compra e venda do mesmo ativo no mesmo dia, zerando a posição antes do fechamento. Tem tributação própria (20% sobre o lucro) e margem menor nas corretoras, o que aumenta a alavancagem.",
    "f": [
     "Plano do Dia",
-    "futuros.html#plano"
+    "risco-diario.html#plano"
    ],
    "x": "Compra de 2 WIN a 132.000 às 10h15 e venda a 132.300 às 11h: 300 pontos × R$ 0,20 × 2 = R$ 120 de lucro bruto. O imposto é de 20% sobre o lucro líquido do mês."
   },
@@ -223,7 +223,7 @@
    "d": "Queda do capital desde o último pico até o fundo seguinte, em reais ou em percentual. Mede a dor de uma sequência ruim e é usado para dimensionar quanto arriscar por operação.",
    "f": [
     "Diário de Trades",
-    "futuros.html#diario"
+    "risco-diario.html#diario"
    ],
    "x": "A conta sai de R$ 10.000, chega a R$ 12.000 e recua para R$ 9.600: drawdown de R$ 2.400, ou 20% desde o pico. Para voltar ao topo é preciso ganhar 25%."
   },
@@ -314,7 +314,7 @@
    "d": "Imposto retido na fonte pela corretora sobre operações em bolsa, chamado de dedo-duro porque serve para a Receita acompanhar as operações. No day trade é 1% sobre o lucro do dia, e o valor pode ser abatido do DARF.",
    "f": [
     "Calculadora de IR",
-    "futuros.html#risco"
+    "risco-diario.html#risco"
    ],
    "x": "Lucro de R$ 500 em day trade num dia: a corretora retém R$ 5 (1%). No fim do mês, esse valor é descontado do DARF."
   },
@@ -341,7 +341,7 @@
    "d": "Período em que ordens são acumuladas sem negócios e executadas a um preço único (abertura, fechamento ou após oscilação brusca).",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Antes da abertura, compradores e vendedores enviam ordens sem que haja negócios. No horário de abertura, o sistema calcula o preço que casa o maior volume, e todos os negócios do leilão saem a esse preço único."
   },
@@ -365,7 +365,7 @@
    "d": "Valor que a B3 ou a corretora exige depositado para manter uma posição em derivativos. Se o prejuízo consumir a margem, a corretora pode zerar a posição.",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Se a corretora exige R$ 150 por mini índice no day trade, 3 contratos bloqueiam R$ 450. Quando a perda aberta se aproxima desse valor, a corretora pode encerrar a posição por conta própria."
   },
@@ -409,7 +409,7 @@
    "d": "Relação entre o ganho médio das operações vencedoras e a perda média das perdedoras. Com payoff 2, é possível lucrar acertando menos da metade das vezes.",
    "f": [
     "Diário de Trades",
-    "futuros.html#diario"
+    "risco-diario.html#diario"
    ],
    "x": "Ganho médio de R$ 300 e perda média de R$ 150: payoff 2. Com 40% de acerto, a cada 10 operações são 4 × R$ 300 − 6 × R$ 150 = R$ 300 de lucro."
   },
@@ -514,7 +514,7 @@
    "d": "Ordem que encerra a posição automaticamente quando o preço atinge um nível de perda definido. Limita o prejuízo, mas em gaps ou notícias fortes pode ser executado pior que o planejado.",
    "f": [
     "Calculadora de risco",
-    "futuros.html#risco"
+    "risco-diario.html#risco"
    ],
    "x": "Compra de 2 WIN a 132.000 com stop em 131.850: perda máxima planejada de 150 pontos × R$ 0,20 × 2 = R$ 60."
   },
@@ -541,7 +541,7 @@
    "d": "Percentual de operações que terminam com lucro. Sozinha não diz se a estratégia ganha dinheiro: precisa ser lida junto com o payoff.",
    "f": [
     "Diário de Trades",
-    "futuros.html#diario"
+    "risco-diario.html#diario"
    ],
    "x": "60% de acerto com ganho médio de R$ 100 e perda média de R$ 200: em 10 operações, 6 × R$ 100 − 4 × R$ 200 = prejuízo de R$ 200. Acertar mais da metade não bastou."
   },
@@ -571,7 +571,7 @@
    "d": "Menor variação de preço permitida em um contrato. No WIN o tick é de 5 pontos (R$ 1,00 por contrato); no WDO, de 0,5 ponto (R$ 5,00 por contrato).",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "WIN de 132.000 para 132.005 é 1 tick: R$ 1,00 por contrato. WDO de 5.400,0 para 5.400,5 é 1 tick: R$ 5,00 por contrato."
   },
@@ -581,7 +581,7 @@
    "d": "Registro de cada negócio executado: hora, preço, quantidade e agressor. Base da leitura de fluxo.",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Uma linha do registro: 10:31:07 · 132.005 · 40 contratos · agressor comprador. Várias linhas grandes do mesmo lado em sequência mostram quem está com pressa."
   },
@@ -605,7 +605,7 @@
    "d": "Preço médio ponderado pelo volume. Muito usado por institucionais como referência de execução e por traders como \"preço justo\" intradiário.",
    "f": [
     "Especificações dos contratos",
-    "futuros.html#specs"
+    "risco-diario.html#specs"
    ],
    "x": "Negócios do dia: 100 contratos a 132.000 e 300 a 132.200. VWAP = (100 × 132.000 + 300 × 132.200) ÷ 400 = 132.150."
   }

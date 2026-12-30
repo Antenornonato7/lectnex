@@ -121,8 +121,30 @@
    "impacto": {
     "di": "volatil"
    },
-   "nota": "Dívida bruta em % do PIB é termômetro do risco fiscal na curva.",
-   "tipo": "fiscal-bcb"
+   "nota": "Itaú projeta déficit primário consolidado de R$ 8,2 bi (IstoÉ Dinheiro). Dívida bruta em % do PIB é termômetro do risco fiscal na curva.",
+   "tipo": "fiscal-bcb",
+   "anterior": "déficit primário de R$ 49,1 bi (out)",
+   "resultado": "déficit primário de R$ 12,4 bi; dívida bruta em 83,6% do PIB"
+  },
+  {
+   "data": "2026-12-30",
+   "hora": "10h30",
+   "pais": "BR",
+   "evento": "Novo Caged — emprego formal (nov)",
+   "importancia": 2,
+   "anterior": "+3.271 vagas (out)",
+   "impacto": {
+    "di": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Itaú projeta 25 mil vagas (17 mil com ajuste sazonal), segundo a IstoÉ Dinheiro. Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+   "tipo": "caged",
+   "consenso": "+27,5 mil vagas (mediana Projeções Broadcast)",
+   "resultado": "−12.751 vagas",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Emprego formal mais fraco que o esperado costuma reforçar apostas de juros menores e aliviar os DIs curtos."
+   }
   },
   {
    "data": "2026-12-30",
@@ -134,33 +156,25 @@
     "wdo": "volatil"
    },
    "nota": "Termômetro da indústria do Meio-Oeste americano; sai às 9h45 de Nova York.",
-   "tipo": "pmi-chicago"
-  },
-  {
-   "data": "2026-12-30",
-   "hora": "14h30",
-   "pais": "BR",
-   "evento": "Novo Caged — emprego formal (nov)",
-   "importancia": 2,
-   "anterior": "+3.271 vagas (out)",
-   "impacto": {
-    "di": "volatil",
-    "wdo": "volatil"
-   },
-   "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
-   "tipo": "caged"
+   "tipo": "pmi-chicago",
+   "anterior": "57,4 (nov)",
+   "resultado": "53,9",
+   "surpresa": {
+    "direcao": "abaixo",
+    "reacao": "Indústria americana mais fraca que o previsto costuma pesar no DXY e nos Treasuries, o que tende a aliviar o WDO."
+   }
   },
   {
    "data": "2026-12-30",
    "hora": "16h",
    "pais": "US",
    "evento": "Ata do FOMC (reunião de 8 e 9/12)",
-   "importancia": 2,
+   "importancia": 3,
    "impacto": {
     "wdo": "volatil",
     "di": "volatil"
    },
-   "nota": "Sai às 14h de Nova York; sinais sobre a trajetória dos juros nos EUA mexem no DXY e no WDO.",
+   "nota": "Sai às 14h de Nova York. Na reunião de dezembro o Fed subiu os juros e sinalizou mais altas em 2027 (Reuters); tom duro tende a fortalecer o DXY e o WDO.",
    "tipo": "ata-fomc"
   },
   {
@@ -218,6 +232,19 @@
    },
    "nota": "Feriado no Brasil e nos EUA; a B3 volta na segunda, 4/1, dia do vencimento do WDO.",
    "tipo": "feriado-b3"
+  },
+  {
+   "data": "2027-01-03",
+   "hora": "22h45",
+   "pais": "CN",
+   "evento": "PMI industrial RatingDog/S&P Global da China (dez)",
+   "importancia": 1,
+   "impacto": {
+    "win": "volatil",
+    "wdo": "volatil"
+   },
+   "nota": "Sai na manhã de 4/1 em Pequim, antes da volta da B3; mexe com minério e Vale.",
+   "tipo": "pmi-china-privado"
   }
  ]
 }

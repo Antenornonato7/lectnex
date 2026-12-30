@@ -2,6 +2,7 @@
 
 Lê data/dias/AAAA-MM-DD.json (gravados pelo fechamento) e gera:
   - data/manchetes.json      lista única de todas as manchetes com tema e reação em 30 min (busca de manchetes.html)
+  - data/pauta.json          do que se fala: manchetes por assunto nos 10 últimos pregões e o movimento médio (aba Notícias, hoje.html)
   - manchetes/AAAA-MM-DD.html página estática e indexável de cada pregão (gráfico, maiores reações, todas as manchetes)
   - sitemap.xml              entradas de manchetes/
 Última linha: PAGINAS=... (IndexNow).
@@ -225,16 +226,24 @@ def pagina(m, datas):
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">{cards}</div>
             {graf}
             <a href="hoje.html?dia={m["data"]}" class="inline-flex items-center gap-1 font-mono text-xs text-lect-teal hover:underline">Ver o gráfico interativo deste dia <i class="ph-bold ph-arrow-right"></i></a>
-            <section class="relative overflow-hidden p-5 bg-lect-navy text-white border-l-4 border-lect-teal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div><span class="font-mono text-[10px] font-bold tracking-widest text-lect-tealLight">SIMULADOR DE PREGÃO · GRÁTIS</span><h2 class="font-display font-bold text-lg mt-1">Você teria lucrado neste dia?</h2><p class="text-sm text-slate-300 mt-1">Jogue este pregão em replay, com estas manchetes aparecendo no horário. Dinheiro fictício, e no fim o seu resultado e os erros de risco.</p></div>
-                <div class="flex gap-2 shrink-0 font-mono text-xs font-bold"><a href="simulador.html?dia={m["data"]}&amp;ativo=win" class="px-4 py-3 bg-lect-teal hover:bg-lect-tealDark inline-flex items-center gap-1.5"><i class="ph-fill ph-play"></i>Jogar WIN</a><a href="simulador.html?dia={m["data"]}&amp;ativo=wdo" class="px-4 py-3 border border-white/30 hover:border-lect-tealLight inline-flex items-center gap-1.5"><i class="ph-fill ph-play"></i>Jogar WDO</a></div>
-            </section>
             {f'<section><h2 class="font-display font-bold text-lg mb-3">As 3 maiores reações em 30 minutos</h2><ol class="space-y-3">{destaque}</ol></section>' if destaque else ''}
             {f'<section><h2 class="font-display font-bold text-lg mb-3">Todas as manchetes do dia</h2><ol class="term-panel divide-y divide-slate-200 dark:divide-lect-borderDark">{lista}</ol></section>' if lista else ''}
             <p class="text-[11px] text-slate-500">Variação do último preço antes da manchete até 30 minutos depois (cotações de 5 min do Yahoo Finance, Ibovespa e dólar à vista). O movimento seguinte não prova que a notícia foi a causa: o mercado reage a muitas coisas ao mesmo tempo. Conteúdo educacional, não é recomendação de investimento.</p>
             {nav}
         </div>
 ''' + foot()
+
+
+def pauta(resumo, itens):
+    """Do que se fala. Pregão = dia com Ibovespa; `ibov` é a média do tamanho do movimento (sem sinal) nos 30 min seguintes."""
+    preg = [d for d in sorted(resumo) if resumo[d]['ib'] is not None]
+    ult, temas_ = preg[-10:], []
+    for k, (nome, _) in TEMAS.items():
+        its = [x for x in itens if k in x['tm']]
+        ib = [abs(x['ib']) for x in its if x['ib'] is not None]
+        n = [sum(x['d'] == d for x in its) for d in ult]
+        temas_.append({'id': k, 'nome': nome, 'dias': n, 'cinco': sum(n[-5:]), 'ibov': round(sum(ib) / len(ib), 2) if len(ib) >= 10 else None})
+    return {'desde': min(resumo) if resumo else None, 'total': len(itens), 'pregoes': ult, 'temas': sorted([t for t in temas_ if sum(t['dias'])], key=lambda t: -t['cinco'])}
 
 
 def main():
@@ -260,6 +269,7 @@ def main():
         igual = False
     if not igual:
         json.dump(novo, open('data/manchetes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(pauta(resumo, itens), open('data/pauta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     mudou = []
     for d in datas:
         out, html = f'manchetes/{d}.html', pagina(dias[d], datas)

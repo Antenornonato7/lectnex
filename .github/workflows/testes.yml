@@ -63,12 +63,19 @@ jobs:
       - name: Segredos fora do código e coletor de cotações
         run: |
           python3 tests/segredos_guarda.py
+          python3 tests/medidas.py
+          python3 tests/fundamentos_pl.py
           python3 tests/coletor_cotacoes.py
+          python3 tests/dados_frescos.py
+          python3 tests/caged.py
+          python3 tests/ipca.py
           python3 tests/publicacao_parada.py
           python3 tests/monitor_feriado.py
           python3 tests/vigia_dominios.py
           python3 tests/vigia_aviso.py
           python3 tests/cambio_noticias.py
+          python3 tests/reacao_barras.py
+          python3 tests/revisao.py
           python3 tests/compilar_css.py
           python3 tests/modelos_guarda.py
       - name: Abrir todas as páginas
@@ -78,6 +85,15 @@ jobs:
           node tests/smoke.cjs http://localhost:8766
           node tests/primeira_tela_horarios.cjs http://localhost:8766
           node tests/acessibilidade.cjs http://localhost:8766
+          node tests/busca.cjs http://localhost:8766
+          node tests/pagina_nova.cjs
+          node tests/winwdo.cjs http://localhost:8766
+          node tests/dados_frescos.cjs http://localhost:8766
+          node tests/caged.cjs http://localhost:8766
+          node tests/ipca.cjs http://localhost:8766
+          node tests/grafico_home.cjs http://localhost:8766
+          node tests/noticias.cjs http://localhost:8766
+          node tests/revisao.cjs http://localhost:8766
           node tests/pulo.cjs http://localhost:8766
           node tests/dolar_provisorio.cjs http://localhost:8766
           node tests/renda_fixa.cjs http://localhost:8766
@@ -114,14 +130,21 @@ jobs:
           node tests/pro/proventos.test.cjs
       - name: PRO · abrir com sinal fraco
         run: node tests/pro/sinal.cjs chromium
+      - name: PRO · Market Intelligence e Trading Desk (larguras de celular e computador, textos legíveis)
+        run: node tests/pro/v3.cjs http://localhost:8766
       - name: PRO · telas (acesso, patrimônio, trader, blocos Brasil e EUA)
         run: |
           node tests/pro/ui.cjs http://localhost:8766
           bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1
+          node tests/pro/mapa.cjs http://localhost:8770
+          node tests/pro/acao.cjs http://localhost:8770
+          node tests/pro/agenda.cjs http://localhost:8770
+          node tests/pro/filtro.cjs http://localhost:8770
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
+          node tests/pro/pregao_vivo.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
         run: |
           # Deno em pasta própria (instalar na raiz tiraria o Playwright) e sem olhar o package.json do teste: as funções trazem as próprias dependências

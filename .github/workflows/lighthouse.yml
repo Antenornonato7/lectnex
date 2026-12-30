@@ -37,7 +37,7 @@ jobs:
             --url=https://lectnex.com.br/macro.html \
             --url=https://lectnex.com.br/futuros.html \
             --url=https://lectnex.com.br/acoes.html \
-            --url=https://lectnex.com.br/laboratorio.html \
+            --url=https://lectnex.com.br/ferramentas.html \
             --url=https://lectnex.com.br/glossario.html 2>&1 | tee lh.log | tail -20
           lhci upload --target=temporary-public-storage 2>&1 | tee -a lh.log | tail -8 || true
       - name: Montar placar

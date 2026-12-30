@@ -291,6 +291,16 @@
     LX.dolarAteFechamento = function (pontos, oficial) {
         return (pontos || []).filter(p => p && (p[0] < LX.CAMBIO_FECHA || (oficial && p[0] === LX.CAMBIO_FECHA)));
     };
+    /* Ibovespa: a fonte (Yahoo) entrega barras de 5 min só até 16h55 e o fechamento oficial numa barra marcada 17h. De novembro a março, com os
+       EUA no horário de inverno, o pregão vai até 17h55: o fechamento vai para a hora certa, e LX.trechoSemBarras diz se o último
+       trecho ficou sem cotação (os gráficos desenham em tracejado). No verão americano o pregão fecha às 17h e nada muda. */
+    LX.ibovComFim = function (pontos, data) {
+        const u = pontos && pontos[pontos.length - 1], A = brtParts(new Date());
+        if (!u || u[0] !== '17:00' || !data || (data === A.iso && A.min < LX.sessions.b3.close)) return pontos;
+        const inverno = +new Date(data + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }) === 7;
+        return inverno ? pontos.slice(0, -1).concat([['17:55', u[1]]]) : pontos;
+    };
+    LX.trechoSemBarras = p => p.length > 2 && (h => h(p[p.length - 1][0]) - h(p[p.length - 2][0]) > 20)(s => +s.slice(0, 2) * 60 + +s.slice(3));
     LX.SELO_PROVISORIO_TXT = 'Fechamento provisório: barra das 16h55 (Yahoo Finance). O fechamento oficial do dólar à vista chega com a Leitura do Dia da manhã seguinte.';
     LX.seloProvisorio = () => `<span class="lx-prov" title="${LX.SELO_PROVISORIO_TXT}">provisório</span>`;
     /* Noticiário: "ao vivo" enquanto a coleta (6h às 23h59, a cada poucos minutos) está em dia */
@@ -624,20 +634,16 @@
         <circle cx="60" cy="34.5" r="8.5" fill="#F39200"/>
         <path d="M34 49.5 L60 62 L60 91.5 L34 79 Z" fill="#00756C"/><path d="M60 62 L86 49.5 L86 79 L60 91.5 Z" fill="#00B4A2"/></svg>`;
     // Nomes das abas (24/12/2026): dizem o que a pessoa vai achar. Os endereços continuam os mesmos.
-    // cel: nome na barra de baixo do celular (sem ele, a página fica em "Mais")
+    // cel: nome na barra de baixo do celular
     const NAV = [
         { key: 'mercado', href: 'index.html', label: 'Mercado Hoje', cel: 'Mercado', icon: 'ph-pulse' },
         { key: 'futuros', href: 'futuros.html', label: 'WIN & WDO', cel: 'WIN & WDO', icon: 'ph-chart-line-up' },
         { key: 'macro', href: 'macro.html', label: 'Agenda & Juros', cel: 'Agenda', icon: 'ph-calendar-check' },
         { key: 'acoes', href: 'acoes.html', label: 'Bolsa', cel: 'Bolsa', icon: 'ph-chart-bar' },
-        { key: 'lab', href: 'laboratorio.html', label: 'Academia', icon: 'ph-student' }
+        { key: 'noticias', href: 'hoje.html', label: 'Notícias', cel: 'Notícias', icon: 'ph-newspaper' }
     ];
-    const FERRAMENTAS_NAV = [
-        ['futuros.html#risco', 'Calculadora de risco', 'ph-shield-check'], ['calculadora-ir-day-trade.html', 'Calculadora de IR do day trade', 'ph-calculator'],
-        ['hoje.html', 'O que mexeu hoje', 'ph-pulse'], ['semana/', 'Agenda da semana', 'ph-calendar-check'], ['copom.html', 'Copom', 'ph-bank'],
-        ['valor-do-ponto-mini-indice-mini-dolar.html', 'Valor do ponto (WIN/WDO)', 'ph-coins'],
-        ['vencimento-mini-indice-mini-dolar.html', 'Vencimentos WIN e WDO', 'ph-calendar-check'], ['simulador.html', 'Simulador de pregão', 'ph-target'], ['glossario.html', 'Glossário do trader', 'ph-book-open']
-    ];
+    // Notícias entrou no lugar de Ferramentas (30/12/2026). As calculadoras seguem em ferramentas.html, fora do menu: busca, rodapé e WIN & WDO.
+    const ABA_DA_PAGINA = { hoje: 'noticias', manchetes: 'noticias', 'revisao-payroll': 'noticias', 'revisao-cpi': 'noticias' };
     // Lectnex Flow: ondas estáticas, desenhadas uma vez, atrás do conteúdo das faixas de abertura (.lx-hero)
     LX.flow = function () {
         const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
@@ -646,62 +652,32 @@
         return svg;
     };
     LX.renderChrome = function (active) {
+        active = ABA_DA_PAGINA[active] || active;
         // Topo único (25/12/2026): a barra de data e canais saiu. O estado do pregão fica no cabeçalho (LX.paintEstado),
-        // os canais ficam no rodapé e no menu "Mais" do celular. O <div id="lx-topbar"> das páginas fica vazio.
+        // os canais ficam no rodapé. O <div id="lx-topbar"> das páginas fica vazio.
         const top = document.getElementById('lx-topbar'); if (top) top.innerHTML = '';
-        const canais = [
-            ['sobre.html#newsletter', 'ph-envelope-simple', 'Newsletter'],
-            LX.config.whatsapp ? [LX.config.whatsapp, 'ph-whatsapp-logo', 'WhatsApp'] : null,
-            LX.config.telegram ? ['https://t.me/' + LX.config.telegram, 'ph-telegram-logo', 'Telegram'] : null,
-            LX.config.discord ? [LX.config.discord, 'ph-discord-logo', 'Discord'] : null
-        ].filter(Boolean);
         const head = document.getElementById('lx-header');
         if (head) {
             head.className = 'lx-head sticky top-0 z-40 bg-white/95 dark:bg-lect-bgDark/95 border-b border-slate-300 dark:border-lect-borderDark backdrop-blur-md';
             const badge = n => n.badge ? `<span class="lx-nav-badge">${n.badge}</span>` : '';
             const link = n => `<a href="${n.href}" data-nav="${n.key}" class="lx-nav-link${n.key === active ? ' on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-bold ${n.icon}"></i><span>${n.label}</span>${badge(n)}</a>`;
-            const ferr = FERRAMENTAS_NAV.map(([h, t, ic]) => `<a href="${h}" class="lx-drop-item"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('');
             head.innerHTML = `
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] lg:h-[72px] flex items-center justify-between gap-4">
               <a href="index.html" class="flex items-center gap-3 min-w-0 lg:shrink-0 group" aria-label="Lectnex, página inicial">${LOGO}
                 <div class="min-w-0"><div class="lx-wordmark">Lect<b>nex</b></div>
                 <span class="lx-tag text-[12px] text-slate-500 dark:text-slate-400 block mt-1 truncate">Inteligência de Mercado &amp; Educação Financeira</span></div></a>
-              <nav class="lx-nav" aria-label="Módulos">${NAV.map(link).join('')}
-                <div class="lx-drop"><button type="button" class="lx-nav-link" aria-haspopup="true" aria-expanded="false" id="lx-drop-btn"><i class="ph-bold ph-wrench"></i><span>Ferramentas</span><i class="ph-bold ph-caret-down lx-caret"></i></button>
-                  <div class="lx-drop-menu" id="lx-drop-menu" role="menu"><div class="lx-drop-tit lx-label text-slate-500">Ferramentas financeiras</div>${ferr}</div></div></nav>
-              <div class="flex items-center gap-2">
+              <nav class="lx-nav" aria-label="Módulos">${NAV.map(link).join('')}</nav>
+              <div class="lx-head-dir">
                 <a href="semana/" class="lx-st" data-lx-estado hidden></a>
-                <button onclick="LX.openPalette()" title="Buscar (Ctrl K)" class="lx-busca hidden lg:inline-flex"><i class="ph ph-magnifying-glass text-lg"></i><span>Buscar</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} K</kbd></button>
+                <button type="button" onclick="LX.openPalette()" aria-haspopup="dialog" class="lx-busca hidden lg:inline-flex"><i class="ph ph-magnifying-glass text-lg"></i><span>Buscar ativo</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} K</kbd></button>
                 <button onclick="LX.openPalette()" title="Buscar" aria-label="Buscar ativo ou ferramenta" class="lx-hbtn lg:hidden"><i class="ph ph-magnifying-glass text-xl"></i></button>
                 <button onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" class="lx-hbtn"><i class="ph ph-moon text-xl dark:hidden"></i><i class="ph ph-sun text-xl hidden dark:block"></i></button>
               </div>
             </div>`;
-            // celular: barra fixa no rodapé com as 4 abas principais + "Mais" (ferramentas e Academia)
+            // celular: barra fixa no rodapé com as cinco abas. O que ficava em "Mais" (Pro, Sobre, Comece e canais) está no rodapé.
             let bar = document.getElementById('lx-tabbar');
             if (!bar) { bar = document.createElement('nav'); bar.id = 'lx-tabbar'; bar.className = 'lx-tabbar'; bar.setAttribute('aria-label', 'Navegação'); document.body.appendChild(bar); }
-            const lab = NAV.find(n => n.key === 'lab'), maisOn = active === lab.key;
-            bar.innerHTML = NAV.filter(n => n.cel).map(n => `<a href="${n.href}" data-nav="${n.key}" class="${n.key === active ? 'on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-${n.key === active ? 'fill' : 'bold'} ${n.icon}"></i><span>${n.cel}</span></a>`).join('')
-                // na Academia o quinto botão mostra o nome dela (a pessoa vê onde está); o toque continua abrindo o "Mais"
-                + `<button type="button" id="lx-mais-btn" class="${maisOn ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="false"${maisOn ? ` aria-label="${lab.label}, página atual. Abrir mais páginas"` : ''}><i class="${maisOn ? 'ph-fill ' + lab.icon : 'ph-bold ph-squares-four'}"></i><span>${maisOn ? lab.label : 'Mais'}</span></button>`;
-            let sheet = document.getElementById('lx-mais');
-            if (!sheet) { sheet = document.createElement('div'); sheet.id = 'lx-mais'; sheet.className = 'lx-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Mais páginas'); document.body.appendChild(sheet); }
-            sheet.innerHTML = `<div class="lx-sheet-fundo" data-fecha-mais></div><div class="lx-sheet-caixa"><div class="lx-sheet-alca"></div>
-                <div class="lx-sheet-tit">Ferramentas</div><div class="lx-sheet-grade">${FERRAMENTAS_NAV.map(([h, t, ic]) => `<a href="${h}"><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</div>
-                <a href="${lab.href}" data-nav="${lab.key}" class="lx-sheet-dest${maisOn ? ' on' : ''}"><i class="ph-duotone ${lab.icon}"></i><span><b>${lab.label}</b><small>Trilhas, lições interativas e simuladores</small></span></a>
-                <div class="lx-sheet-pe"><a href="pro.html">Lectnex Pro</a><a href="sobre.html">Sobre</a><a href="comece.html">Comece por aqui</a></div>
-                <div class="lx-sheet-canais">${canais.map(([h, ic, t]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><i class="ph-bold ${ic}"></i><span>${t}</span></a>`).join('')}</div>
-                <button type="button" class="lx-sheet-fechar" data-fecha-mais>Fechar</button></div>`;
-            const abrir = v => { sheet.hidden = !v; const b = document.getElementById('lx-mais-btn'); if (b) b.setAttribute('aria-expanded', String(v)); document.documentElement.classList.toggle('lx-sheet-aberta', v); };
-            document.getElementById('lx-mais-btn').onclick = () => abrir(sheet.hidden);
-            sheet.querySelectorAll('[data-fecha-mais]').forEach(el => el.onclick = () => abrir(false));
-            if (!LX._navTeclas) { LX._navTeclas = true; document.addEventListener('keydown', e => { if (e.key === 'Escape') { abrir(false); const m = document.getElementById('lx-drop-menu'); if (m) { m.classList.remove('aberto'); document.getElementById('lx-drop-btn')?.setAttribute('aria-expanded', 'false'); } } }); }
-            // menu Ferramentas (desktop): abre no clique e ao passar o mouse
-            const db = document.getElementById('lx-drop-btn'), dm = document.getElementById('lx-drop-menu');
-            if (db && dm) {
-                const set = v => { dm.classList.toggle('aberto', v); db.setAttribute('aria-expanded', String(v)); };
-                db.onclick = e => { e.stopPropagation(); set(!dm.classList.contains('aberto')); };
-                document.addEventListener('click', e => { if (!e.target.closest('.lx-drop')) set(false); });
-            }
+            bar.innerHTML = NAV.map(n => `<a href="${n.href}" data-nav="${n.key}" class="${n.key === active ? 'on' : ''}"${n.key === active ? ' aria-current="page"' : ''}><i class="ph-${n.key === active ? 'fill' : 'bold'} ${n.icon}"></i><span>${n.cel}</span></a>`).join('');
         }
         const foot = document.getElementById('lx-footer');
         // rodapé: marca, seções, institucional e redes em colunas limpas; aviso legal e fontes na faixa de baixo
@@ -726,7 +702,7 @@
               <nav aria-label="Seções"><details class="lx-foot-col" open>
                 <summary><h2 class="lx-foot-tit">Seções</h2><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
                 ${NAV.map(n => lk(n.href, n.label, ` data-nav="${n.key}"`)).join('')}
-                ${lk('copom.html', 'Copom')}${lk('semana/', 'Agenda da semana')}${lk('leitura/', 'Arquivo da Leitura')}${lk('glossario.html', 'Glossário do Trader')}${lk('simulador.html', 'Simulador de pregão')}
+                ${lk('ferramentas.html', 'Calculadoras')}${lk('copom.html', 'Copom')}${lk('semana/', 'Agenda da semana')}${lk('leitura/', 'Arquivo da Leitura')}${lk('glossario.html', 'Glossário do Trader')}
               </details></nav>
               <nav aria-label="Institucional"><details class="lx-foot-col" open>
                 <summary><h2 class="lx-foot-tit">Institucional</h2><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
@@ -751,7 +727,7 @@
               </div>
               <p class="lx-foot-aviso"><strong>Aviso legal:</strong> conteúdo exclusivamente educacional e informativo. Nada aqui constitui recomendação de compra, venda ou manutenção de valores mobiliários, nem relatório de análise nos termos da Resolução CVM nº 20. Operar derivativos envolve alavancagem e risco de perdas superiores ao capital. Rentabilidade passada ou simulada não garante resultado futuro.</p>
               <details class="lx-foot-col lx-foot-fontes" open><summary><span>Fontes dos dados</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
-                <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (5 min), brapi.dev (ações, ~30 min) e widgets TradingView. Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p></details>
+                <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (Ibovespa e ações, 15 min na fonte), brapi.dev e widgets TradingView (15 min). Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p></details>
             </div>
           </div>
         </footer>`;
@@ -763,226 +739,295 @@
         buildPalette();
     };
 
-    /* ------------------------------------------------------------------ COMANDO LECTNEX ("/" ou Ctrl/Cmd+K) */
-    // [categoria, código, título, descrição, link, ícone, palavras-chave]
+    /* ------------------------------------------------------------------ BUSCA ("/", Ctrl/Cmd+K ou o campo do topo) */
+    // 30/12/2026: a parede de códigos deu lugar a uma busca de ativos, no padrão dos terminais. Ao abrir: vistos por último, mercado
+    // e as ações de maior peso, com preço e variação. Digitando: resultados por tipo, todas as ações do site e o glossário.
+    // Os preços vêm de cotacoes.json (branch ao-vivo ou data/), de 15 em 15 min, e o horário da cotação aparece no pé. WIN e WDO não têm cotação própria
+    // no site: mostram o contrato vigente e os pregões que faltam. Os códigos antigos (VENC, RISCO, DARF…) continuam achando a página.
+    // [grupo, código, título, descrição, link, ícone, palavras-chave]
     const CMD = [
-        ['futuros', 'PLANO', 'Plano do Dia', 'Checklist pré-mercado, limite de perda e placar do dia', 'futuros.html#plano', 'ph-clipboard-text', 'plano dia checklist pre mercado disciplina limite perda placar rotina'],
-        ['futuros', 'DIARIO', 'Diário de Trades', 'Histórico mensal, curva de capital, calendário e DARF automático', 'futuros.html#diario', 'ph-notebook', 'diario journal historico operacoes darf imposto ir curva capital calendario exportar planilha'],
-        ['futuros', 'GRAFICO', 'Gráfico do WIN e do WDO', 'Velas de 5 minutos, contrato vigente e pregões até o fim (15 min de atraso)', 'futuros.html#placar', 'ph-chart-line-up', 'grafico velas candles win wdo mini indice mini dolar cotacao rolagem placar contagem vencimento ultimo pregao contrato vigente'],
-        ['futuros', 'VENC', 'Vencimentos', 'WIN, WDO, DI1 e opções pelas regras da B3', 'futuros.html#vencimentos', 'ph-calendar-check', 'vencimento rolagem contrato vigente serie'],
-        ['futuros', 'DATAS', 'Quando vence o WIN e o WDO', 'Datas, último pregão e letra de cada mês', 'vencimento-mini-indice-mini-dolar.html', 'ph-calendar-check', 'quando vence vencimento mini indice mini dolar datas ultimo pregao letra mes'],
-        ['futuros', 'PONTO', 'Quanto vale o ponto', 'WIN R$ 0,20 e WDO R$ 10: pontos em reais', 'valor-do-ponto-mini-indice-mini-dolar.html', 'ph-coins', 'valor do ponto tick quanto vale pontos reais mini indice mini dolar'],
-        ['futuros', 'DARF', 'Calculadora de IR day trade', 'Imposto do mês e valor do DARF 6015', 'calculadora-ir-day-trade.html', 'ph-receipt', 'imposto de renda ir day trade darf 6015 irrf dedo duro calculadora'],
-        ['futuros', 'SPEC', 'Especificações dos contratos', 'Valor do ponto, tick, horário, margem', 'futuros.html#specs', 'ph-list-checks', 'especificacao ponto tick lote horario'],
-        ['futuros', 'RISCO', 'Calculadora de risco', 'Tamanho de posição, stop, alvo, expectativa', 'futuros.html#risco', 'ph-shield-check', 'gestao stop alvo posicao contratos day trade'],
-        ['futuros', 'KELLY', 'Quanto arriscar por trade', 'Critério de Kelly e zona de quebra', 'futuros.html#risco', 'ph-chart-line-up', 'kelly risco percentual capital drawdown'],
-        ['futuros', 'DJ', 'Dólar futuro justo', 'Paridade: spot × diferencial de juros', 'futuros.html#paridade', 'ph-currency-dollar', 'dolar justo paridade wdo cupom cambial'],
-        ['futuros', 'IRDT', 'IR de day trade', 'DARF automático no Diário: 20% sobre o lucro e dedo-duro', 'futuros.html#diario', 'ph-receipt', 'imposto darf day trade irrf dedo duro'],
-        ['mercado', 'AGENDA', 'Agenda da semana', 'Copom, FOMC, IPCA, payroll, vencimentos', 'semana/', 'ph-calendar-dots', 'agenda eventos calendario copom fomc payroll'],
-        ['mercado', 'COPOM', 'Copom: o que esperar', 'Expectativa, cenários e reação de juros, dólar e bolsa', 'copom.html', 'ph-bank', 'copom selic decisao juros reuniao banco central comunicado'],
-        ['mercado', 'COMECE', 'Comece por aqui', 'O Lectnex em 1 minuto: as principais ferramentas', 'comece.html', 'ph-rocket-launch', 'comece inicio novo tour guia como usar'],
-        ['mercado', 'FOCUS', 'Boletim Focus e Copom', 'Expectativas do mercado e decisões da Selic', 'macro.html#juros', 'ph-trend-up', 'focus expectativa juros curva selic copom'],
-        ['mercado', 'FX', 'Câmbio e cripto ao vivo', 'Dólar, euro, bitcoin, PTAX', 'index.html', 'ph-arrows-left-right', 'cambio dolar euro bitcoin cripto ptax moeda'],
-        ['mercado', 'JUROS', 'Dias que mexeram nos juros', 'Cada salto forte da curva e o motivo do dia', 'juros/', 'ph-lightning', 'juros dispararam despencaram hoje salto curva di eleicao copom'],
-        ['mercado', 'CURVA', 'Curva de juros (DI1)', 'Como ler a curva e os vértices vigentes', 'macro.html#curva', 'ph-chart-line', 'curva juros di di1 vertice estrutura termo'],
-        ['mercado', 'ESE', 'E se…? Mapa de reações', 'Como Copom, IPCA, Fed e fiscal chegam ao WIN e WDO', 'macro.html#educacao', 'ph-git-branch', 'cenario reacao noticia transmissao copom ipca fed payroll fiscal china e se'],
-        ['mercado', 'REGIME', 'Regimes de risco', 'Risk-on, risk-off e como os ativos reagem', 'macro.html#regimes', 'ph-gauge', 'regime risco risk on off aversao apetite intermercado'],
-        ['mercado', 'AMPL', 'Termômetro da bolsa', 'Quantas ações do Ibovespa sobem e caem, máximas e mínimas de 52 semanas', 'index.html#termometro', 'ph-thermometer', 'termometro amplitude breadth sobem caem maximas minimas media 200 dias ibovespa'],
-        ['mercado', 'INSID', 'Insiders: diretores e controladores', 'Quem comprou e vendeu ações da própria empresa (CVM)', 'insiders/', 'ph-user-circle', 'insiders insider diretores diretoria controlador controladores conselho compraram venderam cvm'],
-        ['mercado', 'MAPA', 'Mapa de calor da B3', 'Ações do Ibovespa por setor, coloridas pela variação do dia', 'acoes.html#mapa', 'ph-squares-four', 'mapa calor heatmap setores acoes ibovespa fluxo variacao'],
-        ['mercado', 'HOJE', 'O que mexeu no mercado hoje', 'Gráfico do Ibovespa e do dólar com as manchetes marcadas', 'hoje.html', 'ph-chart-line', 'hoje grafico noticia preco reacao manchete intraday'],
-        ['lab', 'SIMULADOR', 'Simulador de pregão (replay)', 'Opere um dia real de WIN ou WDO com as manchetes no horário, dinheiro fictício', 'simulador.html', 'ph-play-circle', 'simulador replay pregao treino treinar operar win wdo demo conta demo paper trading'],
-        ['mercado', 'ARQUIVO', 'Arquivo de manchetes', 'Como o Ibovespa e o dólar reagiram a cada notícia (busca por tema)', 'manchetes.html', 'ph-archive', 'arquivo manchetes historico noticia reacao copom payroll inflacao petrobras padrao'],
-        ['mercado', 'NEWS', 'Agora no mercado', 'Manchetes de maior impacto, a cada ~10 min', 'index.html#noticias', 'ph-newspaper', 'noticias manchetes'],
-        ['acoes', 'DONOS', 'Quem é dono da ação', 'Fundos com a ação na carteira (CVM)', 'acoes.html#donos', 'ph-users-three', 'fundos donos carteira cvm'],
-        ['acoes', 'OPC', 'Laboratório de opções', 'Strangle, venda de call e de put', 'acoes.html#opcoes', 'ph-flask', 'opcoes call put strangle'],
-        ['acoes', 'FLUXO', 'Fluxo estrangeiro', 'Entrada de capital estrangeiro em ações', 'acoes.html#fluxo', 'ph-arrows-down-up', 'fluxo estrangeiro captacao gringo'],
-        ['lab', 'TRADE', 'Simulador compra/venda × CDI', 'Resultado com IR comparado ao CDI', 'laboratorio.html?tab=trade', 'ph-calculator', 'simulador compra venda cdi ir swing'],
-        ['lab', 'JCP', 'Dividendos & JCP', 'Simulador com as regras de 2026', 'laboratorio.html?tab=proventos', 'ph-coins', 'dividendos jcp proventos renda passiva'],
-        ['lab', 'BAZIN', 'Preço teto Bazin & Graham', 'Valuation simples por dividendos e lucro', 'laboratorio.html?tab=valuation', 'ph-scales', 'bazin graham preco teto valuation'],
-        ['lab', 'RF', 'Comparador renda fixa', 'CDB × LCI/LCA × IPCA+', 'laboratorio.html?tab=rf', 'ph-bank', 'renda fixa cdb lci lca tesouro ipca'],
-        ['lab', 'GLOSS', 'Glossário do Trader', '67 termos de juros, futuros, ações e risco explicados', 'glossario.html', 'ph-book-open-text', 'glossario termos dicionario significado o que e breakeven rolagem ajuste payroll kelly spread tick'],
-        ['lab', 'SFN', 'Enciclopédia: Selic e CDI', 'Como funciona o sistema financeiro', 'laboratorio.html?tab=academia&licao=A1', 'ph-book-open', 'aprender selic cdi copom sistema financeiro enciclopedia'],
-        ['lab', 'GUIA', 'Guia de ações', 'Ações, dividendos e JCP para iniciantes', 'laboratorio.html?tab=academia&licao=B1', 'ph-graduation-cap', 'aprender guia acoes iniciante enciclopedia']
+        ['ferr', 'RISCO', 'Calculadora de risco', 'Quantos contratos cabem na conta, stop e alvo em reais', 'risco-diario.html#risco', 'ph-shield-check', 'gestao stop alvo posicao contratos day trade tamanho'],
+        ['ferr', 'DARF', 'Calculadora de IR do day trade', 'Imposto do mês e valor do DARF 6015', 'calculadora-ir-day-trade.html', 'ph-calculator', 'imposto de renda ir day trade darf 6015 irrf dedo duro calculadora'],
+        ['ferr', 'PONTO', 'Valor do ponto (WIN e WDO)', 'Pontos em reais, por número de contratos', 'valor-do-ponto-mini-indice-mini-dolar.html', 'ph-coins', 'valor do ponto tick quanto vale pontos reais mini indice mini dolar'],
+        ['ferr', 'DATAS', 'Vencimentos WIN e WDO', 'Datas, último pregão e letra de cada mês', 'vencimento-mini-indice-mini-dolar.html', 'ph-calendar-check', 'quando vence vencimento mini indice mini dolar datas ultimo pregao letra mes venc rolagem'],
+        ['ferr', 'TRADE', 'Compra e venda × CDI', 'Resultado de uma operação com IR, comparado ao CDI', 'ferramentas.html?tab=trade', 'ph-arrows-left-right', 'simulador compra venda cdi ir swing acoes'],
+        ['ferr', 'JCP', 'Dividendos e JCP', 'Proventos reinvestidos, com as regras de 2026', 'ferramentas.html?tab=proventos', 'ph-coins', 'simulador dividendos jcp proventos renda passiva'],
+        ['ferr', 'BAZIN', 'Preço teto: Bazin e Graham', 'Preço máximo por dividendos e por lucro', 'ferramentas.html?tab=valuation', 'ph-scales', 'bazin graham preco teto valuation valor justo'],
+        ['ferr', 'RF', 'Renda fixa', 'CDB × LCI/LCA × Tesouro IPCA+, já com o IR', 'ferramentas.html?tab=rf', 'ph-bank', 'comparador renda fixa cdb lci lca tesouro ipca cdi'],
+        ['ferr', 'PLANO', 'Plano do Dia', 'Checklist antes da abertura e limite de perda', 'risco-diario.html#plano', 'ph-clipboard-text', 'plano dia checklist pre mercado disciplina limite perda rotina'],
+        ['ferr', 'DIARIO', 'Diário de Trades', 'Histórico do mês, curva de capital e DARF automático', 'risco-diario.html#diario', 'ph-notebook', 'diario journal historico operacoes darf imposto ir irdt curva capital calendario exportar planilha'],
+        ['ferr', 'KELLY', 'Quanto arriscar por trade', 'Critério de Kelly e zona de quebra', 'risco-diario.html#risco', 'ph-chart-line-up', 'kelly risco percentual capital drawdown'],
+        ['ferr', 'DJ', 'Dólar futuro justo', 'Dólar à vista mais a diferença de juros', 'risco-diario.html#paridade', 'ph-currency-dollar', 'dolar justo paridade wdo cupom cambial'],
+        ['ferr', 'OPC', 'Laboratório de opções', 'Travas, venda coberta, straddle e strangle', 'acoes.html#opcoes', 'ph-chart-line', 'opcoes call put strangle trava collar gregas'],
+        ['ferr', 'FERR', 'Calculadoras', 'Risco, diário, IR e investimentos numa página só', 'ferramentas.html', 'ph-calculator', 'todas as ferramentas calculadoras lista menu academia laboratorio'],
+        ['pag', 'GRAFICO', 'Gráfico do WIN e do WDO', 'Velas de 5 minutos do contrato vigente, 15 min de atraso', 'futuros.html#placar', 'ph-chart-line-up', 'grafico velas candles win wdo mini indice mini dolar cotacao contrato vigente'],
+        ['pag', 'SPEC', 'Especificações dos contratos', 'Valor do ponto, tick, horário e margem', 'risco-diario.html#specs', 'ph-list-checks', 'especificacao ponto tick lote horario'],
+        ['pag', 'AGENDA', 'Agenda da semana', 'Copom, FOMC, IPCA, payroll e vencimentos', 'semana/', 'ph-calendar-dots', 'agenda eventos calendario copom fomc payroll'],
+        ['pag', 'COPOM', 'Copom: o que esperar', 'Expectativa, cenários e reação de juros, dólar e bolsa', 'copom.html', 'ph-bank', 'copom selic decisao juros reuniao banco central comunicado'],
+        ['pag', 'HOJE', 'Notícias', 'Os assuntos do dia e a hora de cada manchete no gráfico', 'hoje.html', 'ph-newspaper', 'noticias o que mexeu hoje grafico noticia preco reacao manchete intraday'],
+        ['pag', 'PAYROLL', 'Payroll nas últimas vezes', 'O dólar e o Ibovespa antes e depois do emprego dos EUA', 'revisao-payroll.html', 'ph-chart-line', 'payroll emprego eua revisao do pregao reacao dolar ibovespa dado'],
+        ['pag', 'CPI', 'CPI dos EUA nas últimas vezes', 'O dólar e o Ibovespa antes e depois da inflação dos EUA', 'revisao-cpi.html', 'ph-chart-line', 'cpi inflacao eua estados unidos revisao do pregao reacao dolar ibovespa dado'],
+        ['pag', 'NEWS', 'Notícias do mercado', 'As manchetes de maior impacto', 'index.html#noticias', 'ph-newspaper', 'noticias manchetes agora'],
+        ['pag', 'ARQUIVO', 'Arquivo de manchetes', 'Como o Ibovespa e o dólar reagiram a cada notícia', 'manchetes.html', 'ph-archive', 'arquivo manchetes historico noticia reacao copom payroll inflacao petrobras padrao'],
+        ['pag', 'LEITURA', 'Arquivo da Leitura do Dia', 'Uma página por pregão, com o que moveu o mercado', 'leitura/', 'ph-book-open', 'leitura do dia arquivo resumo'],
+        ['pag', 'FOCUS', 'Boletim Focus e Copom', 'Expectativas do mercado e decisões da Selic', 'macro.html#juros', 'ph-trend-up', 'focus expectativa juros curva selic copom'],
+        ['pag', 'CURVA', 'Curva de juros (DI)', 'Como ler a curva e os vencimentos vigentes', 'macro.html#curva', 'ph-chart-line', 'curva juros di di1 vertice estrutura termo'],
+        ['pag', 'JUROS', 'Dias que mexeram nos juros', 'Cada salto forte da curva e o motivo do dia', 'juros/', 'ph-lightning', 'juros dispararam despencaram salto curva di eleicao copom'],
+        ['pag', 'ESE', 'E se…? Mapa de reações', 'Como Copom, IPCA, Fed e fiscal chegam ao WIN e ao WDO', 'macro.html#educacao', 'ph-git-branch', 'cenario reacao noticia transmissao copom ipca fed payroll fiscal china e se'],
+        ['pag', 'REGIME', 'Dias de apetite e de aversão a risco', 'Como os ativos costumam reagir', 'macro.html#regimes', 'ph-gauge', 'regime risco risk on off aversao apetite intermercado'],
+        ['pag', 'AMPL', 'Termômetro da bolsa', 'Quantas ações do Ibovespa sobem e caem', 'index.html#termometro', 'ph-thermometer', 'termometro amplitude breadth sobem caem maximas minimas media 200 dias ibovespa'],
+        ['pag', 'MAPA', 'Mapa de calor da B3', 'Ações do Ibovespa por setor, pela variação do dia', 'acoes.html#mapa', 'ph-squares-four', 'mapa calor heatmap setores acoes ibovespa variacao'],
+        ['pag', 'DONOS', 'Quem é dono da ação', 'Fundos com a ação na carteira (CVM)', 'acoes.html#donos', 'ph-users-three', 'fundos donos carteira cvm'],
+        ['pag', 'INSID', 'Diretores e controladores', 'Quem comprou e vendeu ações da própria empresa (CVM)', 'insiders/', 'ph-user-circle', 'insiders insider diretores diretoria controlador controladores conselho compraram venderam cvm'],
+        ['pag', 'FLUXO', 'Fluxo estrangeiro', 'Entrada de capital estrangeiro em ações', 'acoes.html#fluxo', 'ph-arrows-down-up', 'fluxo estrangeiro captacao gringo'],
+        ['pag', 'GLOSS', 'Glossário do trader', '67 termos de juros, futuros, ações e risco explicados', 'glossario.html', 'ph-book-open-text', 'glossario termos dicionario significado o que e'],
+        ['pag', 'COMECE', 'Comece por aqui', 'O Lectnex em 1 minuto', 'comece.html', 'ph-rocket-launch', 'comece inicio novo tour guia como usar'],
+        ['pag', 'SOBRE', 'Sobre o Lectnex', 'Quem faz, princípios e contato', 'sobre.html', 'ph-info', 'sobre contato quem somos newsletter email']
     ];
-    const STOCKS = [
-        ['PETR4', 'Petrobras', 'Petróleo'], ['VALE3', 'Vale', 'Mineração'], ['ITUB4', 'Itaú Unibanco', 'Bancos'], ['BBAS3', 'Banco do Brasil', 'Bancos'],
-        ['BBDC4', 'Bradesco', 'Bancos'], ['B3SA3', 'B3', 'Serviços financeiros'], ['WEGE3', 'WEG', 'Bens de capital'], ['PRIO3', 'PRIO', 'Petróleo'],
-        ['ABEV3', 'Ambev', 'Bebidas'], ['AXIA3', 'Axia (ex-Eletrobras)', 'Energia'], ['SUZB3', 'Suzano', 'Papel e celulose'], ['RENT3', 'Localiza', 'Locação'],
-        ['MGLU3', 'Magazine Luiza', 'Varejo'], ['BPAC11', 'BTG Pactual', 'Bancos'], ['TAEE11', 'Taesa', 'Energia'], ['ITSA4', 'Itaúsa', 'Holding'],
-        ['GGBR4', 'Gerdau', 'Siderurgia'], ['RADL3', 'Raia Drogasil', 'Farmácias'], ['EQTL3', 'Equatorial', 'Energia'], ['SBSP3', 'Sabesp', 'Saneamento'],
-        ['VIVT3', 'Vivo', 'Telecom'], ['EMBR3', 'Embraer', 'Aeronáutica'], ['RAIL3', 'Rumo', 'Logística'], ['CMIG4', 'Cemig', 'Energia']
-    ];
-    const SHORT = { ROLAGEM: 'Rolagem', MAPA: 'Mapa de calor', PLANO: 'Plano do dia', DIARIO: 'Diário', CURVA: 'Curva DI', ESE: 'E se…?', REGIME: 'Regimes', VENC: 'Vencimentos', SPEC: 'Contratos', RISCO: 'Risco', KELLY: 'Kelly', DJ: 'Dólar justo', IRDT: 'IR day trade', AGENDA: 'Agenda', FOCUS: 'Focus', FX: 'Câmbio', NEWS: 'Notícias', DONOS: 'Fundos donos', OPC: 'Opções', FLUXO: 'Fluxo', TRADE: 'Simulador', JCP: 'Dividendos', BAZIN: 'Preço teto', RF: 'Renda fixa', SFN: 'Selic e CDI', GUIA: 'Guia ações', GLOSS: 'Glossário' };
+    // Reserva enquanto data/busca.json (todas as ações com página no site e o glossário) não chega
+    const ACOES_RESERVA = [['PETR4', 'Petrobras'], ['VALE3', 'Vale'], ['ITUB4', 'Itaú Unibanco'], ['BBAS3', 'Banco do Brasil'], ['BBDC4', 'Bradesco'], ['B3SA3', 'B3'], ['WEGE3', 'WEG'], ['PRIO3', 'PRIO'], ['ABEV3', 'Ambev'],
+        ['AXIA3', 'Axia (ex-Eletrobras)'], ['SUZB3', 'Suzano'], ['RENT3', 'Localiza'], ['MGLU3', 'Magazine Luiza'], ['BPAC11', 'BTG Pactual'], ['TAEE11', 'Taesa'], ['ITSA4', 'Itaúsa'], ['GGBR4', 'Gerdau'], ['RADL3', 'Raia Drogasil'],
+        ['EQTL3', 'Equatorial'], ['SBSP3', 'Sabesp'], ['VIVT3', 'Vivo'], ['EMBJ3', 'Embraer'], ['RAIL3', 'Rumo'], ['CMIG4', 'Cemig'], ['PETR3', 'Petrobras']];
+    const APELIDO = { AXIA: 'eletrobras elet3 elet6', EMBJ: 'embr3', CPLE: 'cple6', MBRF: 'marfrig brf', MOTV: 'ccr ccro3', ITUB: 'itau', B3SA: 'bolsa bovespa', GMAT: 'mateus', PCAR: 'pao de acucar', VIVT: 'telefonica' };
+    const MAIORES = ['ITUB4', 'VALE3', 'PETR4', 'PETR3', 'AXIA3'];   // reserva de data/amplitude.json (pesos do dia no Ibovespa)
     LX.paletteItems = CMD.map(c => [c[0].toUpperCase(), c[2], c[4]]); // compatibilidade
-    const CATS = [['tudo', 'Tudo'], ['acoes', 'Ações'], ['futuros', 'Futuros'], ['mercado', 'Mercado'], ['lab', 'Academia']];
-    const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const CATS = [['tudo', 'Tudo'], ['acoes', 'Ações'], ['merc', 'Mercado'], ['ferr', 'Ferramentas'], ['pag', 'Páginas'], ['glos', 'Glossário']];
+    const GRUPO = { rapida: 'Resposta rápida', recente: 'Vistos por último', merc: 'Mercado', acoes: 'Ações', ferr: 'Ferramentas', pag: 'Páginas', glos: 'Glossário' };
+    const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const recents = {
-        get() { try { return JSON.parse(localStorage.getItem('lectnex-recent') || '[]'); } catch (_) { return []; } },
+        get() {
+            try {
+                return JSON.parse(localStorage.getItem('lectnex-recent') || '[]').filter(r => r && r.href && !/^simulador\.html|licao=|tab=academia/.test(r.href))
+                    .map(r => Object.assign(r, { href: r.href.replace(/^laboratorio\.html/, 'ferramentas.html') }));
+            } catch (_) { return []; }
+        },
         add(it) { try { const r = recents.get().filter(x => x.href !== it.href); r.unshift(it); localStorage.setItem('lectnex-recent', JSON.stringify(r.slice(0, 5))); } catch (_) { } }
     };
-    let pal = { cat: 'tudo', sel: 0, rows: [] };
+    LX.vistoPorUltimo = (tk, nome) => recents.add({ cat: 'acoes', code: tk, title: nome || tk, href: 'acoes.html?ticker=' + tk });
+    let pal = { cat: 'tudo', sel: 0, rows: [], cot: {}, em: null, serie: null, acoes: null, glos: [], maiores: MAIORES, pedido: 0 };
+
+    // Conta digitada na busca ("10000*1,5%", "(130+20)/2"). Leitor próprio: a política de segurança do site não deixa usar eval.
+    function conta(txt) {
+        const t = txt.replace(/\s+/g, ''); let i = 0;
+        const num = () => {
+            let v;
+            if (t[i] === '(') { i++; v = soma(); if (t[i++] !== ')') throw 0; }
+            else if (t[i] === '-') { i++; return -num(); }
+            else { const m = t.slice(i).match(/^\d+(?:\.\d+)?/); if (!m) throw 0; i += m[0].length; v = +m[0]; }
+            while (t[i] === '%') { i++; v /= 100; }
+            return v;
+        };
+        const prod = () => { let v = num(); while (t[i] === '*' || t[i] === '/' || t[i] === 'x') { const o = t[i++], b = num(); v = o === '/' ? v / b : v * b; } return v; };
+        const soma = () => { let v = prod(); while (t[i] === '+' || t[i] === '-') { const o = t[i++], b = prod(); v = o === '+' ? v + b : v - b; } return v; };
+        try { const v = soma(); return i === t.length && isFinite(v) ? v : null; } catch (_) { return null; }
+    }
+    // Horário do câmbio: "às 14h32" se for de hoje; senão, o dia
+    const horaDe = t => { if (!t || isNaN(t)) return ''; const f = o => t.toLocaleString('pt-BR', Object.assign({ timeZone: 'America/Sao_Paulo' }, o)), dia = f({ day: '2-digit', month: '2-digit' }), h = f({ hour: '2-digit', minute: '2-digit' }).replace(':', 'h'); return dia === LX.brShort(LX.todayBRT()) ? `às ${h}` : `${dia} às ${h}`; };
+    const varTxt = v => v == null || isNaN(v) ? '' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${LX.num(Math.abs(v), 2)}%`;
 
     // Respostas instantâneas: contas de pontos, indicadores, contrato vigente, expressões
     function instant(qRaw) {
-        const q = norm(qRaw).replace(',', '.').trim(); if (!q) return null;
+        const q = norm(qRaw).replace(/(\d),(\d)/g, '$1.$2').trim(); if (!q) return null;
         const PVv = { win: 0.2, wdo: 10, ind: 1, dol: 50 };
         let m = q.match(/^(\d+(?:\.\d+)?)\s*(?:pts?|pontos?)?\s*(?:de\s+|no\s+|do\s+)?(win|wdo|ind|dol)\s*(?:x\s*)?(\d+)?\s*(?:contratos?|ctts?)?$/);
         if (m) {
             const pts = +m[1], a = m[2], n = +(m[3] || 1), v = pts * PVv[a] * n;
             return { icon: 'ph-calculator', title: `${LX.num(pts, pts % 1 ? 1 : 0)} pts de ${a.toUpperCase()}${n > 1 ? ' × ' + n + ' contratos' : ''} = ${LX.brl(v)}`,
-                sub: `Cada ponto vale ${LX.brl(PVv[a])} por contrato · digite "150 win 3" para 3 contratos`, href: 'futuros.html#risco', tag: 'CONTA' };
+                sub: `Cada ponto vale ${LX.brl(PVv[a])} por contrato. Digite "150 win 3" para 3 contratos.`, href: 'risco-diario.html#risco' };
         }
-        const now = () => {
-            if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.liveContracts().WIN; return { icon: 'ph-chart-line-up', title: `Mini Índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · ${LX.pregoesTxt(c)} · R$ 0,20 por ponto`, href: 'futuros.html#vencimentos', tag: 'WIN' }; }
-            if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const t = LX.liveContracts().WDO; return { icon: 'ph-currency-dollar', title: `Mini Dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · ${LX.pregoesTxt(t)} · R$ 10 por ponto`, href: 'futuros.html#vencimentos', tag: 'WDO' }; }
-            if (/^(usd|dolar|dollar|usdbrl|usd\/brl)$/.test(q)) { const f = LX.data.fx.USDBRL; return { icon: 'ph-currency-dollar', title: f ? `Dólar comercial: R$ ${LX.num(f.bid, 4)}` : 'Dólar comercial', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia · máx ${LX.num(f.high, 4)} · mín ${LX.num(f.low, 4)}` : 'carregando cotação...', href: 'index.html', tag: 'AO VIVO', cls: f ? LX.signClass(f.pct) : '' }; }
-            if (/^(eur|euro)$/.test(q)) { const f = LX.data.fx.EURBRL; return { icon: 'ph-currency-eur', title: f ? `Euro: R$ ${LX.num(f.bid, 4)}` : 'Euro', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia` : 'carregando...', href: 'index.html', tag: 'AO VIVO' }; }
-            if (/^(btc|bitcoin)$/.test(q)) { const f = LX.data.fx.BTCBRL; return { icon: 'ph-currency-btc', title: f ? `Bitcoin: ${LX.brl(f.bid, 0)}` : 'Bitcoin', sub: f ? `${f.pct >= 0 ? '+' : ''}${LX.num(f.pct, 2)}% no dia` : 'carregando...', href: 'index.html', tag: 'AO VIVO' }; }
-            if (/^(selic|copom)$/.test(q)) return { icon: 'ph-bank', title: `Selic: ${LX.pct(LX.data.selic.value)} ao ano`, sub: `CDI ${LX.pct(LX.data.cdi.value)} · fonte BCB · ${LX.data.selic.date || ''}`, href: 'macro.html#juros', tag: 'BCB' };
-            if (/^cdi$/.test(q)) return { icon: 'ph-bank', title: `CDI: ${LX.pct(LX.data.cdi.value)} ao ano`, sub: `≈ ${LX.pct((Math.pow(1 + LX.data.cdi.value / 100, 1 / 12) - 1) * 100)} ao mês`, href: 'laboratorio.html?tab=rf', tag: 'BCB' };
-            if (/^(ipca|inflacao)$/.test(q)) return { icon: 'ph-shopping-cart', title: `IPCA 12 meses: ${LX.pct(LX.data.ipca12m.value)}`, sub: `no mês: ${LX.pct(LX.data.ipcaMes.value)} (${LX.data.ipcaMes.date}) · juro real ≈ ${LX.pct(((1 + LX.data.selic.value / 100) / (1 + LX.data.ipca12m.value / 100) - 1) * 100)}`, href: 'macro.html#juros', tag: 'IBGE' };
-            return null;
-        };
-        const r = now(); if (r) return r;
-        if (/^[\d\s.+\-*/()%]+$/.test(q) && /[+\-*/%]/.test(q) && /\d/.test(q)) {
-            try { const v = Function('"use strict";return (' + q.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)') + ')')(); if (isFinite(v)) return { icon: 'ph-equals', title: `= ${LX.num(v, Math.abs(v) < 100 && v % 1 ? 4 : 2)}`, sub: 'calculadora rápida', tag: 'CONTA' }; } catch (_) { }
-        }
+        const moeda = (f, nome, icon, casas, href) => ({ icon, title: f ? `${nome}: R$ ${LX.num(f.bid, casas)}` : nome, sub: f ? [varTxt(f.pct) + ' no dia', f.high ? `máx ${LX.num(f.high, casas)} · mín ${LX.num(f.low, casas)}` : '', horaDe(f.time)].filter(Boolean).join(' · ') : 'Cotação indisponível agora', href });
+        if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.liveContracts().WIN; return { icon: 'ph-chart-line-up', title: `Mini índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · ${LX.pregoesTxt(c)} · R$ 0,20 por ponto`, href: 'risco-diario.html#vencimentos' }; }
+        if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const t = LX.liveContracts().WDO; return { icon: 'ph-currency-dollar', title: `Mini dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · ${LX.pregoesTxt(t)} · R$ 10 por ponto`, href: 'risco-diario.html#vencimentos' }; }
+        if (/^(usd|dolar|dollar|usdbrl|usd\/brl)$/.test(q)) return moeda(LX.data.fx.USDBRL, 'Dólar comercial', 'ph-currency-dollar', 4, 'index.html');
+        if (/^(eur|euro)$/.test(q)) return moeda(LX.data.fx.EURBRL, 'Euro', 'ph-currency-eur', 4);
+        if (/^(btc|bitcoin)$/.test(q)) return moeda(LX.data.fx.BTCBRL, 'Bitcoin', 'ph-currency-btc', 0);
+        if (q === 'copom') { const p = LX.proximoCopom(LX.todayBRT()); return { icon: 'ph-bank', title: p ? `Próximo Copom: ${LX.weekday(p)} ${LX.br(p)}` : 'Copom', sub: `Selic hoje em ${LX.pct(LX.data.selic.value)} ao ano`, href: 'copom.html' }; }
+        if (q === 'selic') return { icon: 'ph-bank', title: `Selic: ${LX.pct(LX.data.selic.value)} ao ano`, sub: `CDI ${LX.pct(LX.data.cdi.value)} · Banco Central${LX.data.selic.date ? ' · ' + LX.data.selic.date : ''}`, href: 'macro.html#juros' };
+        if (q === 'cdi') return { icon: 'ph-bank', title: `CDI: ${LX.pct(LX.data.cdi.value)} ao ano`, sub: `≈ ${LX.pct((Math.pow(1 + LX.data.cdi.value / 100, 1 / 12) - 1) * 100)} ao mês`, href: 'ferramentas.html?tab=rf' };
+        if (/^(ipca|inflacao)$/.test(q)) return { icon: 'ph-shopping-cart', title: `IPCA em 12 meses: ${LX.pct(LX.data.ipca12m.value)}`, sub: `no mês: ${LX.pct(LX.data.ipcaMes.value)} (${LX.data.ipcaMes.date}) · juro real ≈ ${LX.pct(((1 + LX.data.selic.value / 100) / (1 + LX.data.ipca12m.value / 100) - 1) * 100)}`, href: 'macro.html#juros' };
+        if (/^[\d\s.+\-*/()%x]+$/.test(q) && /[+\-*/%x]/.test(q) && /\d/.test(q)) { const v = conta(q); if (v != null) return { icon: 'ph-equals', title: `= ${LX.num(v, 4).replace(/,(\d\d\d*?)0*$/, ',$1')}`, sub: 'Conta rápida' }; }
         return null;
     }
 
+    // Linhas do grupo Mercado: índice, dólar e os contratos vigentes
+    function mercado() {
+        const lc = LX.liveContracts(), ib = pal.cot.IBOV, ref = LX.mesaAtivo && LX.mesaAtivo('USDBRL'), fx = LX.data.fx.USDBRL, px = LX.data.ptax;
+        const usd = ref && ref.preco != null ? { v: ref.preco, p: ref.var } : pal.usd ? pal.usd : fx ? { v: fx.bid, p: fx.pct } : px ? { v: px.sell, p: px.pct, ptax: true } : null;
+        const fut = (c, code, nome, icon) => ({ cat: 'merc', code: c.code, title: nome, kw: code, href: 'futuros.html?ver=' + code + '#placar', icon, v: LX.pregoesTxt(c), sub2: `vence ${LX.weekday(c.expiry)} ${LX.brShort(c.expiry)}` });
+        return [{ cat: 'merc', code: 'IBOV', title: 'Ibovespa', kw: 'indice bovespa bolsa', href: 'index.html', icon: 'ph-chart-line-up', v: ib && ib.v != null ? LX.num(ib.v, 0) : '', p: ib && ib.p },
+            { cat: 'merc', code: 'USD', title: usd && usd.ptax ? 'Dólar PTAX' : 'Dólar comercial', kw: 'dolar dollar usdbrl cambio ptax', href: 'index.html', icon: 'ph-currency-dollar', v: usd ? 'R$ ' + LX.num(usd.v, 3) : '', p: usd && usd.p },
+            fut(lc.WIN, 'win', 'Mini índice', 'ph-chart-line-up'), fut(lc.WDO, 'wdo', 'Mini dólar', 'ph-currency-dollar')];
+    }
+    const listaAcoes = () => pal.acoes || ACOES_RESERVA;
+    const nomeAcao = tk => (listaAcoes().find(a => a[0] === tk) || [])[1];
+    const linhaAcao = (tk, nome) => { const q = pal.cot[tk]; return { cat: 'acoes', code: tk, title: nome || nomeAcao(tk) || tk, href: 'acoes.html?ticker=' + tk, v: q && q.v != null ? 'R$ ' + LX.num(q.v) : '', p: q && q.p }; };
+    const linhaCmd = ([cat, , title, sub, href, icon]) => ({ cat, title, sub, href, icon });
+
     function search(qRaw) {
         const q = norm(qRaw).trim(), toks = q.split(/\s+/).filter(Boolean), out = [];
-        const score = (code, hay) => {
+        const score = (code, titulo, resto) => {
             if (!q) return 1;
-            const c = norm(code);
-            if (c === q) return 100; if (c.startsWith(q)) return 80;
-            const h = ' ' + hay.replace(/[^a-z0-9]+/g, ' ');
-            return toks.every(t => h.includes(' ' + t)) ? 40 + (h.startsWith(' ' + toks[0]) ? 10 : 0) : 0;
+            const c = norm(code || ''); if (c === q) return 100; if (c && c.startsWith(q)) return 80;
+            const lim = x => ' ' + norm(x).replace(/[^a-z0-9]+/g, ' '), h = lim(titulo), tudo = h + lim(`${code || ''} ${resto || ''}`);
+            if (!toks.every(t => tudo.includes(' ' + t))) return 0;
+            return (h + ' ').startsWith(' ' + q + ' ') ? 75 : h.startsWith(' ' + q) ? 70 : toks.every(t => h.includes(' ' + t)) ? 55 : 40;
         };
-        if (pal.cat === 'tudo' || pal.cat === 'acoes') STOCKS.forEach(([t, n, sec]) => {
-            const sc = score(t, norm(`${t} ${n} ${sec}`)); if (sc && (q || pal.cat === 'acoes')) out.push({ sc: sc + 5, cat: 'acoes', code: t, title: n, sub: `${sec} · cotação, gráfico, fundos donos e opções`, href: 'acoes.html?ticker=' + t, icon: 'ph-chart-bar' });
-        });
-        CMD.forEach(([cat, code, title, sub, href, icon, kw]) => {
-            if (pal.cat !== 'tudo' && pal.cat !== cat) return;
-            const sc = score(code, norm(`${code} ${title} ${sub} ${kw}`)); if (sc) out.push({ sc, cat, code, title, sub, href, icon });
-        });
-        const tk = qRaw.trim().toUpperCase();
-        if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk) && !STOCKS.some(s => s[0] === tk)) out.unshift({ sc: 200, cat: 'acoes', code: tk, title: `Abrir ${tk}`, sub: 'buscar cotação e gráfico em Bolsa', href: 'acoes.html?ticker=' + tk, icon: 'ph-magnifying-glass' });
-        return out.sort((a, b) => b.sc - a.sc).slice(0, q ? 12 : 40);
+        const vale = c => pal.cat === 'tudo' ? !!q : pal.cat === c, por = (c, L, max) => { L.sort((a, b) => b.sc - a.sc); if (L.length) out.push({ cat: c, sc: L[0].sc, rows: L.slice(0, pal.cat === 'tudo' ? max : 300) }); };
+        if (vale('merc')) por('merc', mercado().map(r => Object.assign(r, { sc: score(r.code, r.title, r.kw) })).filter(r => r.sc), 4);
+        if (vale('acoes')) {
+            const L = listaAcoes().map(([tk, n]) => { const sc = score(tk, n, APELIDO[tk.slice(0, 4)]); return sc && Object.assign(linhaAcao(tk, n), { sc: sc + (pal.cot[tk] ? 4 : 0) + (pal.maiores.includes(tk) ? 1 - pal.maiores.indexOf(tk) / 100 : 0) }); }).filter(Boolean);
+            const tk = qRaw.trim().toUpperCase();
+            if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk) && !L.some(x => x.code === tk)) L.push({ cat: 'acoes', code: tk, title: 'Procurar este código na Bolsa', href: 'acoes.html?ticker=' + tk, sc: L.length ? 30 : 100 });
+            por('acoes', L, 6);
+        }
+        ['ferr', 'pag'].forEach(g => { if (vale(g)) por(g, CMD.filter(c => c[0] === g).map(c => Object.assign(linhaCmd(c), { sc: score(c[1], c[2], c[3] + ' ' + c[6]) })).filter(r => r.sc), 5); });
+        if (vale('glos')) por('glos', pal.glos.map(([t, s]) => ({ cat: 'glos', title: t, sub: 'Glossário', href: `glossario/${s}.html`, icon: 'ph-book-open', sc: score('', t) && score('', t) - (q ? 12 : 0) })).filter(r => r.sc > 0), 3);
+        return out.sort((a, b) => b.sc - a.sc);
     }
 
-    const catLabel = { acoes: 'AÇÃO', futuros: 'FUTUROS', mercado: 'MERCADO', lab: 'LAB' };
-    function rowHTML(r, i) {
-        const on = i === pal.sel;
-        return `<a href="${r.href || '#'}" data-i="${i}" class="lx-pr flex items-center gap-3 px-4 py-2.5 border-l-2 ${on ? 'bg-lect-teal/10 border-lect-orange' : 'border-transparent hover:bg-slate-50 dark:hover:bg-lect-bgDark'}">
-            <span class="w-8 h-8 shrink-0 grid place-items-center ${r.instant ? 'bg-lect-orange text-white' : 'bg-slate-100 dark:bg-lect-bgDark text-lect-teal'}"><i class="ph-bold ${r.icon} text-base"></i></span>
-            <span class="min-w-0 flex-1"><span class="flex items-center gap-2"><span class="font-bold text-[13px] ${r.cls || 'text-slate-800 dark:text-white'} truncate">${LX.esc(r.title)}</span></span>
-            <span class="block text-[11px] text-slate-500 truncate">${LX.esc(r.sub || '')}</span></span>
-            ${r.code ? `<span class="shrink-0 px-1.5 py-0.5 text-[10px] font-bold font-mono bg-lect-navy text-white">${LX.esc(r.code)}</span>` : ''}
-            <span class="shrink-0 hidden sm:inline text-[10px] font-bold text-slate-400 w-14 text-right">${r.tag || catLabel[r.cat] || ''}</span></a>`;
+    // Marca no texto o trecho digitado (sem diferenciar acento)
+    function marca(txt, q) {
+        const t = String(txt || ''), n = norm(t), k = norm(q || '').trim().split(/\s+/)[0]; if (!k || n.length !== t.length) return LX.esc(t);
+        const i = (' ' + n).search(new RegExp('[^a-z0-9]' + k.replace(/[^a-z0-9]/g, '\\$&'))); if (i < 0) return LX.esc(t);
+        return LX.esc(t.slice(0, i)) + '<mark>' + LX.esc(t.slice(i, i + k.length)) + '</mark>' + LX.esc(t.slice(i + k.length));
     }
+    function risco(tk, p) {
+        const s = pal.serie && pal.serie[tk]; if (!s || !s.pontos || s.pontos.length < 5) return '';
+        const W = 72, H = 26, vs = s.pontos.map(x => x[1]).concat(s.anterior || []), mn = Math.min(...vs), mx = Math.max(...vs), a = LX.sessions.b3.open, z = LX.sessions.b3.close;
+        const x = h => Math.max(0, Math.min(1, (+h.slice(0, 2) * 60 + +h.slice(3) - a) / (z - a))) * W, y = v => 2 + (mx - v) / ((mx - mn) || 1) * (H - 4);
+        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" class="${corVar(p)}"><polyline points="${s.pontos.filter((_, i, l) => i % 3 === 0 || i === l.length - 1).map(v => `${x(v[0]).toFixed(1)},${y(v[1]).toFixed(1)}`).join(' ')}"/></svg>`;
+    }
+    const corVar = p => p > 0 ? 'lx-b-sobe' : p < 0 ? 'lx-b-cai' : 'lx-b-zero';
+    function linhaHTML(r, i, q) {
+        const ativo = r.cat === 'acoes' || r.cat === 'merc', ic = r.cat === 'acoes' ? `<span class="lx-b-ic lx-b-ic-a">${LX.esc(r.code.slice(0, 2))}</span>` : `<span class="lx-b-ic lx-b-ic-${r.instant ? 'r' : r.cat}"><i class="ph-bold ${r.icon || 'ph-magnifying-glass'}"></i></span>`;
+        const txt = ativo ? `<strong class="lx-ticker">${marca(r.code, q)}</strong><span>${marca(r.title, q)}</span>` : `<strong>${r.instant ? LX.esc(r.title) : marca(r.title, q)}</strong>${r.sub ? `<span>${LX.esc(r.sub)}</span>` : ''}`;
+        const dir = ativo ? `<span class="lx-b-g">${r.cat === 'acoes' ? risco(r.code, r.p) : ''}</span><span class="lx-b-v">${r.v ? `<strong>${LX.esc(r.v)}</strong>` : ''}${r.p != null && !isNaN(r.p) ? `<b class="${corVar(r.p)}">${varTxt(r.p)}</b>` : r.sub2 ? `<span>${LX.esc(r.sub2)}</span>` : ''}</span>` : r.href ? '<i class="ph-bold ph-caret-right lx-b-ir" aria-hidden="true"></i>' : '';
+        return `<a ${r.href ? `href="${LX.esc(r.href)}"` : ''} role="option" id="lx-b-o${i}" data-i="${i}" aria-selected="${i === pal.sel}" tabindex="-1" class="lx-b-l">${ic}<span class="lx-b-t">${txt}</span>${dir}</a>`;
+    }
+    const fichaHTML = (r, i) => `<a href="${LX.esc(r.href)}" role="option" id="lx-b-o${i}" data-i="${i}" aria-selected="${i === pal.sel}" tabindex="-1" class="lx-b-f">${r.code ? `<strong class="lx-ticker">${LX.esc(r.code)}</strong>${r.p != null && !isNaN(r.p) ? `<b class="${corVar(r.p)}">${varTxt(r.p)}</b>` : ''}` : `<i class="ph-bold ${r.icon || 'ph-clock-counter-clockwise'}" aria-hidden="true"></i><span>${LX.esc(r.title)}</span>`}</a>`;
 
     function renderPalette() {
         const el = document.getElementById('lx-palette'); if (!el) return;
-        const qRaw = el.querySelector('#lx-palette-input').value, list = el.querySelector('#lx-palette-list');
-        el.querySelectorAll('[data-cat]').forEach(b => b.className = 'px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ' + (b.dataset.cat === pal.cat ? 'bg-lect-navy text-white dark:bg-lect-teal' : 'text-slate-500 hover:text-lect-teal'));
-        let html = '', rows = [];
-        const sec = t => `<div class="px-4 pt-3 pb-1 text-[10px] font-bold tracking-widest text-slate-400">${t}</div>`;
+        const inp = el.querySelector('#lx-palette-input'), qRaw = inp.value, q = qRaw.trim(), list = el.querySelector('#lx-palette-list');
+        el.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === pal.cat)));
+        el.querySelector('.lx-b-x').hidden = !qRaw;
+        const rows = []; let html = '', extra = '';
+        const grupo = (k, L, f, cls) => { if (!L.length) return; html += `<div role="group" aria-label="${GRUPO[k] || k}"${cls ? ` class="${cls}"` : ''}><div class="lx-b-s" aria-hidden="true">${GRUPO[k] || k}</div>${L.map(r => { rows.push(r); return (f || linhaHTML)(r, rows.length - 1, q); }).join('')}</div>`; };
         const ans = instant(qRaw);
-        if (ans) { ans.instant = true; rows.push(ans); html += sec('RESPOSTA RÁPIDA') + rowHTML(ans, 0); }
-        if (!qRaw.trim() && pal.cat === 'tudo') {
-            const rec = recents.get();
-            if (rec.length) { html += sec('RECENTES'); rec.forEach(r => { r.icon = r.icon || 'ph-clock-counter-clockwise'; html += rowHTML(r, rows.length); rows.push(r); }); }
-            const lc = LX.liveContracts(), w = lc.WIN, d = lc.WDO, usd = LX.data.fx.USDBRL;
-            html += sec('AGORA') + `<div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-200 dark:bg-lect-borderDark mx-4 mb-1 font-mono tabular-nums">` +
-                [['WIN vigente', w.code, LX.pregoesTxt(w)], ['WDO vigente', d.code, LX.pregoesTxt(d)], ['Selic', LX.pct(LX.data.selic.value), `CDI ${LX.pct(LX.data.cdi.value)}`], ['Dólar', usd ? 'R$ ' + LX.num(usd.bid, 3) : '—', usd ? `${usd.pct >= 0 ? '+' : ''}${LX.num(usd.pct, 2)}%` : 'carregando']]
-                    .map(([l, v, n]) => `<div class="bg-white dark:bg-lect-cardDark p-2"><span class="block text-[10px] text-slate-400 uppercase">${l}</span><strong class="block text-sm text-slate-800 dark:text-white">${v}</strong><span class="text-[10px] text-slate-500">${n}</span></div>`).join('') + `</div>`;
-            html += sec('COMANDOS · DIGITE O CÓDIGO E ENTER') + `<div class="flex flex-wrap gap-1.5 px-4 pb-3">` +
-                CMD.map(c => `<button type="button" data-code="${c[1]}" title="${LX.esc(c[2])}" class="px-2 py-1 text-[10px] font-mono font-bold border border-slate-300 dark:border-lect-borderDark hover:border-lect-orange hover:text-lect-orange"><span class="text-lect-teal">${c[1]}</span> <span class="font-normal text-slate-500">${LX.esc(SHORT[c[1]] || c[2])}</span></button>`).join('') + `</div>`;
-            html += sec('EXPERIMENTE') + `<div class="flex flex-wrap gap-1.5 px-4 pb-3">` + ['150 win', '5 wdo 2', 'PETR4', 'dólar', 'selic', '10000*1.5%'].map(x => `<button type="button" data-try="${x}" class="px-2 py-1 text-[11px] font-mono bg-slate-100 dark:bg-lect-bgDark hover:text-lect-orange">${x}</button>`).join('') + `</div>`;
+        if (ans) { ans.instant = true; grupo('rapida', [ans]); }
+        if (!q && pal.cat === 'tudo') {
+            grupo('recente', recents.get().map(r => r.cat === 'acoes' && r.code ? linhaAcao(r.code, r.title) : { title: r.title, href: r.href, icon: r.icon }), fichaHTML, 'lx-b-fichas');
+            grupo('merc', mercado());
+            grupo('Maiores do Ibovespa', pal.maiores.map(tk => linhaAcao(tk)));
+            grupo('ferr', ['RISCO', 'DARF', 'PONTO', 'FERR'].map(c => linhaCmd(CMD.find(x => x[1] === c))), fichaHTML, 'lx-b-fichas');
+            extra = `<p class="lx-b-dica">Também responde na hora: ${['150 win', 'selic', '10000*1,5%'].map(x => `<button type="button" tabindex="-1" data-try="${x}">${x}</button>`).join(' ')}</p>`;
         } else {
-            const res = search(qRaw);
-            if (res.length) {
-                let last = null;
-                res.forEach(r => { const g = qRaw.trim() ? 'RESULTADOS' : (catLabel[r.cat] || ''); if (g !== last) { html += sec(g); last = g; } html += rowHTML(r, rows.length); rows.push(r); });
-            } else if (!ans) html += `<div class="p-6 text-center text-xs text-slate-500"><img src="assets/lex/p/lex-investigando.webp" width="256" height="256" alt="" class="lx-lex-vazio" loading="lazy">Nada encontrado para “${LX.esc(qRaw)}”. Tente um ticker (PETR4), um código (VENC, RISCO) ou uma conta (150 win).</div>`;
+            const res = search(qRaw); res.forEach(g => grupo(g.cat, g.rows));
+            if (!res.length && !ans) extra = `<div class="lx-b-nada"><img src="assets/lex/p/lex-investigando.webp" width="256" height="256" alt="" class="lx-lex-vazio" loading="lazy"><strong>Nada encontrado para “${LX.esc(q)}”</strong><span>Tente o nome da empresa, o código da ação (PETR4) ou uma ferramenta.</span></div>`;
         }
         pal.rows = rows; if (pal.sel >= rows.length) pal.sel = Math.max(0, rows.length - 1);
-        list.innerHTML = html;
-        list.querySelectorAll('[data-code]').forEach(b => b.onclick = () => go(CMD.find(c => c[1] === b.dataset.code)));
-        list.querySelectorAll('[data-try]').forEach(b => b.onclick = () => { const i = el.querySelector('#lx-palette-input'); i.value = b.dataset.try; pal.sel = 0; renderPalette(); i.focus(); });
-        list.querySelectorAll('.lx-pr').forEach(a => {
-            a.addEventListener('mousemove', () => { const i = +a.dataset.i; if (i !== pal.sel) { pal.sel = i; paintSel(); } });
-            a.addEventListener('click', e => { e.preventDefault(); openRow(pal.rows[+a.dataset.i]); });
-        });
+        if (list.dataset.h !== html) { list.dataset.h = html; list.innerHTML = html; }
+        const ex = el.querySelector('#lx-b-extra'); if (ex.dataset.h !== extra) { ex.dataset.h = extra; ex.innerHTML = extra; }
+        el.querySelector('#lx-b-n').textContent = q ? `${rows.length} resultado${rows.length === 1 ? '' : 's'}` : '';
+        el.querySelector('#lx-b-quando').textContent = pal.em ? `Ações e Ibovespa: ${pal.em}` : '';
+        paintSel(false);
     }
-    function paintSel() {
-        document.querySelectorAll('#lx-palette-list .lx-pr').forEach(a => {
-            const on = +a.dataset.i === pal.sel;
-            a.classList.toggle('bg-lect-teal/10', on); a.classList.toggle('border-lect-orange', on); a.classList.toggle('border-transparent', !on);
-            if (on) a.scrollIntoView({ block: 'nearest' });
-        });
+    function paintSel(rolar) {
+        const inp = document.getElementById('lx-palette-input'), lista = document.getElementById('lx-palette-list');
+        lista.querySelectorAll('[data-i]').forEach(a => { const on = +a.dataset.i === pal.sel; a.setAttribute('aria-selected', String(on)); if (on && rolar !== false) a.scrollIntoView({ block: 'nearest' }); });
+        if (pal.sel === 0 && rolar !== false) lista.parentNode.scrollTop = 0;
+        if (pal.rows.length) inp.setAttribute('aria-activedescendant', 'lx-b-o' + pal.sel); else inp.removeAttribute('aria-activedescendant');
     }
-    function go(c) { if (c) openRow({ code: c[1], title: c[2], sub: c[3], href: c[4], icon: c[5], cat: c[0] }); }
     function openRow(r) {
         if (!r || !r.href) return;
-        recents.add({ code: r.code, title: r.title, sub: r.sub, href: r.href, icon: r.icon, cat: r.cat, tag: r.tag && !r.instant ? r.tag : undefined });
+        if (!r.instant) recents.add({ code: r.cat === 'acoes' ? r.code : undefined, title: r.code && r.cat !== 'acoes' ? r.code : r.title, href: r.href, icon: r.icon, cat: r.cat });
         LX.closePalette();
         LX.track('select_content', { content_type: 'comando', item_id: r.code || r.title });
         const [path, hash] = r.href.split('#'), here = location.pathname.split('/').pop() || 'index.html';
-        if (path === here && hash && !path.includes('?')) { const t = document.getElementById(hash); if (t) { t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + hash); return; } }
+        if (path === here && hash && !path.includes('?')) { const t = document.getElementById(hash); if (t && t.offsetParent) { t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + hash); return; } }
         location.href = r.href;
+        if (path === here && hash && !path.includes('?')) location.reload();   // aba fechada na mesma página: recarrega para ela abrir
+    }
+    // Baixa os dados só quando a busca abre; refaz a cotação se a guardada tiver mais de 5 minutos
+    function dadosBusca() {
+        const velho = Date.now() - pal.pedido > 3e5; if (!velho) return; const fresco = !!pal.pedido; pal.pedido = Date.now();
+        const pinta = () => { const el = document.getElementById('lx-palette'); if (el && el.open) renderPalette(); };
+        LX.dados('cotacoes', fresco).then(c => {
+            if (!c) { pal.pedido = 0; return; }
+            [...(c.outras || []), ...(c.mapa || []), ...(c.itens || [])].forEach(x => { if (x && x.ticker) pal.cot[x.ticker] = { v: x.preco, p: x.var_pct }; });
+            const q = c.cotado_em || c.atualizado_em, t = q ? new Date(q) : null;
+            if (t && !isNaN(t)) {
+                const [d, m, y] = t.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).split('/'); let dia = new Date(+y, m - 1, +d); while (!LX.isBusinessDay(dia)) dia = LX.addDays(dia, -1);
+                const andando = LX.iso(dia) === LX.iso(LX.todayBRT()) && LX.estadoMercado().minAgora < LX.sessions.b3.close + 30;
+                pal.em = andando ? c.cotado_em ? `cotação ${horaDe(t).replace('às', 'das')}` : `${horaDe(t)}, com 15 min de atraso` : `fechamento de ${LX.weekday(dia)} ${LX.brShort(dia)}`;
+            }
+            pinta();
+        });
+        LX.dados('acoes-dia', fresco).then(d => { if (d && d.acoes) { pal.serie = d.acoes; pinta(); } });
+        // Dólar: a mesma série da home (barras de 5 min do dia ou o último pregão arquivado, com o fechamento oficial). Fora da home a busca
+        // dependia da AwesomeAPI e, quando ela falhava, mostrava a PTAX, que é outro número.
+        if (!LX.mesaAtivo) {
+            const le = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null), t = Math.floor(Date.now() / 6e4);
+            Promise.all([le('https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json?t=' + t).then(n => n || le('data/noticias-agora.json')).then(n => n && n.mercado),
+                le('data/dias/indice.json?t=' + t).then(ix => { const l = ix && ix.dias, u = l && l[l.length - 1]; return u ? le(`data/dias/${u}.json`) : null; })]).then(([viva, arq]) => {
+                const ok = s => s && s.data && s.dolar && Array.isArray(s.dolar.pontos) && LX.isBusinessDay(LX.parseISO(s.data)), s = ok(viva) && !(ok(arq) && arq.data >= viva.data) ? viva : ok(arq) ? arq : null; if (!s) return;
+                const p = LX.dolarAteFechamento(s.dolar.pontos, s.dolar.oficial), u = p[p.length - 1], a = +s.dolar.anterior; if (!u || !a) return;
+                pal.usd = { v: u[1], p: (u[1] / a - 1) * 100 }; pinta();
+            });
+        }
+        if (!pal.acoes) LX.dados('busca').then(b => { if (b && Array.isArray(b.acoes)) { pal.acoes = b.acoes; pal.glos = b.glossario || []; pinta(); } });
+        LX.dados('amplitude').then(a => { if (a && a.pesos && a.pesos.length >= 5) { pal.maiores = a.pesos.slice(0, 5).map(x => x.tk); pinta(); } });
     }
 
     function buildPalette() {
         if (document.getElementById('lx-palette')) return;
         // <dialog> nativo: fica por cima de tudo, trava o fundo, fecha no Esc e no "voltar" do Android, devolve o foco ao fechar
         const el = document.createElement('dialog');
-        el.id = 'lx-palette';
-        el.setAttribute('aria-label', 'Comando Lectnex: buscar ativo ou ferramenta');
-        el.className = 'fixed inset-0 m-0 w-full h-full max-w-none max-h-none border-0 bg-transparent hidden open:flex items-start justify-center pt-[8vh] p-3 backdrop:bg-lect-navy/70 backdrop:backdrop-blur-sm';
+        el.id = 'lx-palette'; el.className = 'lx-b';
+        el.setAttribute('aria-label', 'Buscar ação, contrato ou ferramenta');
         el.innerHTML = `
-          <div class="bg-white dark:bg-lect-cardDark border border-slate-300 dark:border-lect-borderDark border-t-4 border-t-lect-orange max-w-2xl w-full shadow-2xl flex flex-col max-h-[84vh]">
-            <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-lect-borderDark">
-              <span class="font-mono font-bold text-lect-orange text-lg leading-none">&gt;</span>
-              <input id="lx-palette-input" autocomplete="off" spellcheck="false" class="flex-1 min-w-0 bg-transparent outline-none text-base font-mono text-slate-800 dark:text-white placeholder:text-slate-400" placeholder="Buscar ativo, ferramenta ou fazer uma conta — ex.: PETR4, VENC, 150 win">
-              <button onclick="LX.closePalette()" class="shrink-0 px-1.5 py-0.5 text-[10px] font-mono border border-slate-300 dark:border-lect-borderDark text-slate-500">ESC</button>
-            </div>
-            <div class="flex items-center gap-1 px-3 py-2 border-b border-slate-200 dark:border-lect-borderDark overflow-x-auto thin-scroll">${CATS.map(([k, l]) => `<button type="button" data-cat="${k}">${l}</button>`).join('')}</div>
-            <div id="lx-palette-list" class="flex-1 overflow-y-auto thin-scroll pb-2"></div>
-            <div class="hidden sm:flex items-center justify-between gap-3 px-4 py-2 border-t border-slate-200 dark:border-lect-borderDark bg-slate-50 dark:bg-lect-bgDark text-[10px] font-mono text-slate-500">
-              <span class="flex items-center gap-3"><span><kbd class="px-1 border border-slate-300 dark:border-lect-borderDark">↑</kbd><kbd class="px-1 border border-slate-300 dark:border-lect-borderDark">↓</kbd> navegar</span><span><kbd class="px-1 border border-slate-300 dark:border-lect-borderDark">Enter</kbd> abrir</span><span><kbd class="px-1 border border-slate-300 dark:border-lect-borderDark">Tab</kbd> categoria</span></span>
-              <span class="inline-flex items-center gap-1.5"><i class="ph-bold ph-terminal-window text-lect-orange"></i>COMANDO LECTNEX</span>
-            </div>
+          <div class="lx-b-cx">
+            <div class="lx-b-topo"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+              <input id="lx-palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="lx-palette-list" aria-autocomplete="list" aria-label="Buscar ação, contrato ou ferramenta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ação, WIN ou ferramenta">
+              <button type="button" class="lx-b-x" aria-label="Limpar a busca" hidden><i class="ph-bold ph-x"></i></button>
+              <button type="button" class="lx-b-fechar"><span class="lx-b-pc">Esc</span><span class="lx-b-cel">Fechar</span></button></div>
+            <div class="lx-b-cats thin-scroll" role="group" aria-label="Filtrar por tipo">${CATS.map(([k, l]) => `<button type="button" data-cat="${k}">${l}</button>`).join('')}</div>
+            <div class="lx-b-lista thin-scroll"><div id="lx-palette-list" role="listbox" aria-label="Resultados"></div><div id="lx-b-extra"></div></div>
+            <div class="lx-b-pe"><span class="lx-b-teclas" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navegar <kbd>Enter</kbd> abrir <kbd>Tab</kbd> trocar o tipo</span><span id="lx-b-quando"></span></div>
+            <span id="lx-b-n" class="sr-only" role="status"></span>
           </div>`;
         document.body.appendChild(el);
-        el.addEventListener('click', e => { if (e.target === el) LX.closePalette(); });
-        el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { pal.cat = b.dataset.cat; pal.sel = 0; renderPalette(); el.querySelector('#lx-palette-input').focus(); });
-        const inp = el.querySelector('#lx-palette-input');
-        inp.addEventListener('input', () => { pal.sel = 0; renderPalette(); });
+        const inp = el.querySelector('#lx-palette-input'), lista = el.querySelector('#lx-palette-list'), rolo = lista.parentNode;
+        const muda = () => { pal.sel = 0; renderPalette(); rolo.scrollTop = 0; };
+        const categoria = k => { pal.cat = k; muda(); const b = el.querySelector(`[data-cat="${k}"]`); b.parentNode.scrollTo({ left: b.offsetLeft - 40 }); };
+        el.addEventListener('click', e => {
+            if (e.target === el || e.target.closest('.lx-b-fechar')) return LX.closePalette();
+            const c = e.target.closest('[data-cat]'); if (c) { categoria(c.dataset.cat); if (matchMedia('(hover: hover)').matches) inp.focus(); return; }
+            if (e.target.closest('.lx-b-x')) { inp.value = ''; muda(); inp.focus(); return; }
+            const t = e.target.closest('[data-try]'); if (t) { inp.value = t.dataset.try; muda(); inp.focus(); return; }
+            const a = e.target.closest('[data-i]'); if (a && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); openRow(pal.rows[+a.dataset.i]); }
+        });
+        lista.addEventListener('mousemove', e => { const a = e.target.closest('[data-i]'); if (a && +a.dataset.i !== pal.sel) { pal.sel = +a.dataset.i; paintSel(false); } });
+        inp.addEventListener('input', muda);
         inp.addEventListener('keydown', e => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); if (pal.rows.length) { pal.sel = (pal.sel + 1) % pal.rows.length; paintSel(); } }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); if (pal.rows.length) { pal.sel = (pal.sel - 1 + pal.rows.length) % pal.rows.length; paintSel(); } }
-            else if (e.key === 'Tab') { e.preventDefault(); const i = CATS.findIndex(c => c[0] === pal.cat); pal.cat = CATS[(i + (e.shiftKey ? CATS.length - 1 : 1)) % CATS.length][0]; pal.sel = 0; renderPalette(); }
-            else if (e.key === 'Enter') {
-                e.preventDefault();
-                const exact = CMD.find(c => c[1] === inp.value.trim().toUpperCase());
-                if (exact) return go(exact);
-                const r = pal.rows[pal.sel]; if (r && r.href) openRow(r);
-            }
+            const n = pal.rows.length, anda = d => { e.preventDefault(); if (n) { pal.sel = (pal.sel + d + n) % n; paintSel(); } };
+            if (e.key === 'ArrowDown') anda(1);
+            else if (e.key === 'ArrowUp') anda(-1);
+            else if (e.key === 'Tab') { e.preventDefault(); const i = CATS.findIndex(c => c[0] === pal.cat); categoria(CATS[(i + (e.shiftKey ? CATS.length - 1 : 1)) % CATS.length][0]); }
+            else if (e.key === 'Enter') { e.preventDefault(); openRow(pal.rows[pal.sel]); }
         });
         document.addEventListener('lx:fx', () => { if (el.open) renderPalette(); });
     }
     LX.openPalette = function () {
         const el = document.getElementById('lx-palette'); if (!el) return;
         if (!el.open) { if (el.showModal) el.showModal(); else el.setAttribute('open', ''); }
-        const inp = document.getElementById('lx-palette-input'); inp.value = ''; pal.cat = 'tudo'; pal.sel = 0; renderPalette();
-        setTimeout(() => inp.focus(), 30);
+        const inp = document.getElementById('lx-palette-input'); inp.value = ''; pal.cat = 'tudo'; pal.sel = 0;
+        dadosBusca(); renderPalette(); document.getElementById('lx-palette-list').parentNode.scrollTop = 0;
+        inp.focus();   // na mesma hora do toque: no iPhone o teclado só sobe assim
     };
     LX.closePalette = function () { const el = document.getElementById('lx-palette'); if (el && el.open) { if (el.close) el.close(); else el.removeAttribute('open'); } };
     document.addEventListener('keydown', e => {
-        const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+        const at = document.activeElement, typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(at.tagName) || at.isContentEditable;
         if ((!typing && e.key === '/') || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); LX.openPalette(); }
     });
 
@@ -1066,7 +1111,7 @@
     }
 
     /* ------------------------------------------------------------------ CONVITE NA HORA CERTA */
-    // Convite discreto para a Leitura do Dia por e-mail, só DEPOIS de a pessoa usar algo: fim de um pregão no simulador,
+    // Convite discreto para a Leitura do Dia por e-mail, só DEPOIS de a pessoa usar algo:
     // 3 mudanças na calculadora de risco ou de IR, ou ler 70% de uma página de conteúdo por 40 s. Nunca na entrada,
     // no máximo 1 vez por semana, nunca para quem já se inscreveu ou fechou há menos de 14 dias.
     const CV = { sem: 'lx-conv-visto', fechou: 'lx-conv-fechou', inscrito: 'lx-inscrito' };
@@ -1082,7 +1127,7 @@
         if (document.getElementById('lx-cookies') || document.querySelector('[role=dialog][open], dialog[open]')) return;  // não empilha com outro aviso
         try { if (sessionStorage.getItem('lx-conv')) return; sessionStorage.setItem('lx-conv', '1'); } catch (e) { }
         convAberto = true; lsSet(CV.sem, String(agora));
-        const tit = { simulador: 'Gostou de treinar?', risco: 'Quer começar o pregão já com o plano pronto?', leitura: 'Quer receber isso todo dia?' }[motivo] || 'Quer receber a Leitura do Dia?';
+        const tit = { risco: 'Quer começar o pregão já com o plano pronto?', leitura: 'Quer receber isso todo dia?' }[motivo] || 'Quer receber a Leitura do Dia?';
         const el = document.createElement('div');
         el.id = 'lx-convite'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Receber a Leitura do Dia');
         el.className = 'lx-conv';
@@ -1188,6 +1233,12 @@
         return calEvs.map(e => ({ e, t: evTime(e) })).filter(x => x.t && (x.e.importancia || 1) >= 3 && x.t > now - 5 * 60e3 && x.t - now < 36 * 3600e3 && !(x.e.resultado != null && x.e.resultado !== '')).sort((a, b) => a.t - b.t)[0] || null;
     };
     LX.calFlag = CAL_FLAG; LX.calArrow = CAL_ARROW;
+    // Dado que tem página de revisão (as últimas vezes, minuto a minuto): a faixa leva para ela em vez da agenda. O alerta do celular
+    // faz o mesmo em coletor/push.py (REVISAO).
+    LX.REVISAO = { payroll: 'revisao-payroll.html', 'cpi-eua': 'revisao-cpi.html', 'cpi-nucleo-eua': 'revisao-cpi.html' };
+    const REV_CURTO = { payroll: 'Payroll', 'cpi-eua': 'CPI dos EUA', 'cpi-nucleo-eua': 'CPI dos EUA' };
+    // nome do dado na faixa: inteiro no computador e só o começo ("Payroll") no celular, para o atalho "últimas vezes" caber
+    const nomeFaixa = (e, curto) => curto ? `<span class="hidden sm:inline">${LX.esc(e.evento)}</span><span class="sm:hidden">${LX.esc(REV_CURTO[e.tipo] || e.evento.split(/[,(—:]/)[0].trim())}</span>` : LX.esc(e.evento);
     // Faixa com altura fixa criada junto com o cabeçalho: preencher depois não empurra a página (CLS)
     const NB_BASE = 'h-[26px] bg-slate-100 dark:bg-lect-cardDark border-b border-slate-200 dark:border-lect-borderDark font-mono text-[11px]';
     // Só reserva o espaço quando a faixa vai aparecer: em pregão ou pré-abertura, ou se na última visita havia dado forte
@@ -1219,14 +1270,18 @@
         let dado = `<span class="lx-mp-dado lx-mp-calmo">sem dado forte até o fechamento</span>`, hot = false;
         if (ev && ev.t - now < (f.close - min) * 60e3) {
             const left = ev.t - now, m = Math.max(0, Math.ceil(left / 60e3)); hot = left <= 15 * 60e3;
-            dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${LX.esc(ev.e.evento)}</strong> ${left <= 0 ? 'AGORA' : 'em ' + dur(m)} <span class="lx-mp-op">(${LX.esc(ev.e.hora)})</span></span>`;
+            dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${nomeFaixa(ev.e, LX.REVISAO[ev.e.tipo])}</strong> ${left <= 0 ? 'AGORA' : 'em ' + dur(m)} <span class="lx-mp-op">(${LX.esc(ev.e.hora)})</span></span>`;
         }
-        el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '');
+        const rev = ev && LX.REVISAO[ev.e.tipo];
+        // véspera de um dado com revisão: ele só sai depois do fechamento de hoje, mas a faixa já avisa e leva às últimas vezes
+        if (rev && !hot && ev.t - now >= (f.close - min) * 60e3) dado = `<span class="lx-mp-dado"><i class="ph-bold ph-timer"></i>${CAL_FLAG[ev.e.pais] || ''} <strong>${nomeFaixa(ev.e, true)}</strong> amanhã ${LX.esc(ev.e.hora)}</span>`;
+        if (rev) dado += ` <span class="lx-mp-rev">últimas vezes →</span>`;
+        el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '') + (rev ? ' lx-mp-comrev' : '');
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-4 whitespace-nowrap overflow-hidden">
             <a href="futuros.html" class="lx-mp-st${aberto ? '' : ' pre'}"><span class="lx-mp-pt"></span>${aberto ? 'PREGÃO ABERTO' : 'PRÉ-ABERTURA'} <span class="lx-mp-op">· ${aberto ? 'fecha em' : 'abre em'} ${dur(resta)}</span></a>
-            <a href="futuros.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
-            <a href="semana/" class="lx-mp-ag">${dado}</a>
-            <a href="futuros.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
+            <a href="risco-diario.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
+            <a href="${rev || 'semana/'}" class="lx-mp-ag">${dado}</a>
+            <a href="risco-diario.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
         return true;
     }
     function nextBar() {
@@ -1242,13 +1297,15 @@
         if (modoPregao(el, ev, now)) return;
         const left = ev.t - now, min = Math.max(0, Math.round(left / 60e3)), hot = left <= 15 * 60e3;
         const when = left <= 0 ? 'AGORA' : min < 60 ? `em ${min} min` : min < 24 * 60 ? `em ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}min` : `amanhã ${LX.esc(ev.e.hora)}`;
+        const rev = LX.REVISAO[ev.e.tipo];
         const tags = Object.entries(ev.e.impacto || {}).filter(([, v]) => CAL_ARROW[v]).map(([k, v]) => `${LX.esc(k.toUpperCase())} ${CAL_ARROW[v]}`).join(' · ');
         el.className = NB_BASE + (hot ? ' !bg-lect-orange text-lect-navy' : ' text-slate-700 dark:text-slate-300');
-        el.innerHTML = `<a href="semana/" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
-            <span class="inline-flex items-center gap-1.5 font-bold ${hot ? '' : 'text-lect-orange'}"><i class="ph-bold ph-timer"></i>${hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>
-            <span>${CAL_FLAG[ev.e.pais] || ''} <strong class="${hot ? '' : 'text-slate-900 dark:text-white'}">${LX.esc(ev.e.evento)}</strong> ${when}${left > 0 && min < 24 * 60 ? ` <span class="opacity-70">(${LX.esc(ev.e.hora)})</span>` : ''}</span>
-            ${tags ? `<span class="opacity-80">${tags}</span>` : ''}
-            ${hot ? '<span class="font-bold">· spread e volatilidade sobem no horário do dado</span>' : ''}</a>`;
+        el.innerHTML = `<a href="${rev || 'semana/'}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-3 whitespace-nowrap overflow-hidden hover:underline decoration-dotted">
+            <span class="inline-flex items-center gap-1.5 font-bold ${hot ? '' : 'text-lect-orange'}"><i class="ph-bold ph-timer"></i>${rev ? `<span class="hidden sm:inline">${hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>` : hot ? 'ATENÇÃO' : 'PRÓXIMO DADO FORTE'}</span>
+            <span>${CAL_FLAG[ev.e.pais] || ''} <strong class="${hot ? '' : 'text-slate-900 dark:text-white'}">${nomeFaixa(ev.e, rev)}</strong> ${when}${left > 0 && min < 24 * 60 ? ` <span class="opacity-70">(${LX.esc(ev.e.hora)})</span>` : ''}</span>
+            ${rev ? `<span class="lx-mp-rev${hot ? ' hot' : ''}">últimas vezes →</span>` : ''}
+            ${tags ? `<span class="opacity-80${rev ? ' hidden sm:inline' : ''}">${tags}</span>` : ''}
+            ${hot ? '<span class="font-bold' + (rev ? ' hidden sm:inline' : '') + '">· spread e volatilidade sobem no horário do dado</span>' : ''}</a>`;
     }
 
     /* ------------------------------------------------------------------ APP (PWA) */
@@ -1279,7 +1336,7 @@
     // Eventos no Analytics (só se o GA estiver ligado). Nomes curtos e estáveis: aparecem assim nos relatórios.
     /* Dados do site (data/*.json): um download por arquivo a cada carregamento da página, dividido entre os blocos que usam o
        mesmo arquivo. fresco = true busca de novo (para atualizações periódicas). Cada bloco recebe a própria cópia. */
-    const lxDadosCache = {};
+    const lxDadosCache = {}, lxDadosHora = {};
     /* Cotações: a lista (itens) e o mapa saem em horários diferentes. Para o mesmo papel nunca aparecer com dois preços,
        o mapa recebe o preço e a variação mais recentes da lista. */
     LX.normCotacoes = function (c) {
@@ -1288,10 +1345,42 @@
         c.mapa.forEach(m => { const n = novo[m.ticker]; if (n && n.preco != null) { m.preco = n.preco; m.var_pct = n.var_pct; m.hora = n.hora; } });
         return c;
     };
+    /* Dados que os robôs também mandam para o branch 'ao-vivo' (coletor/ao_vivo.py), sem esperar a publicação do site inteiro: vale a cópia
+       mais nova das duas. O branch responde em décimos de segundo; se demorar mais de 3 s, a página segue com a cópia do site. */
+    LX.AOVIVO = 'https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/';
+    const NO_AO_VIVO = new Set(['cotacoes', 'acoes-dia']);
+    const lerDado = (u, ms) => getJSON(`${u}.json?t=${Math.floor(Date.now() / 6e4)}`, ms).catch(() => null);
+    const maisNovo = (a, b) => !a || !b ? a || b : Date.parse(b.atualizado_em) > Date.parse(a.atualizado_em) ? b : a;
     LX.dados = function (nome, fresco) {
-        if (fresco || !lxDadosCache[nome]) lxDadosCache[nome] = fetch(`data/${nome}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (fresco && Date.now() - (lxDadosHora[nome] || 0) < 5000) fresco = false;   // rodapé e página pedindo juntos: um download só
+        if (fresco || !lxDadosCache[nome]) lxDadosHora[nome] = Date.now(), lxDadosCache[nome] = NO_AO_VIVO.has(nome) ? Promise.all([lerDado('data/' + nome, 25000), lerDado(LX.AOVIVO + nome, 3000)]).then(([a, b]) => maisNovo(a, b))
+            : lerDado('data/' + nome, 25000);
         if (nome === 'cotacoes' && !lxDadosCache[nome].norm) { lxDadosCache[nome] = lxDadosCache[nome].then(LX.normCotacoes); lxDadosCache[nome].norm = true; }
         return lxDadosCache[nome].then(d => d == null ? null : typeof structuredClone === 'function' ? structuredClone(d) : JSON.parse(JSON.stringify(d)));
+    };
+    /* Página que fica aberta: atualiza de tempos em tempos só com a aba à vista e, quando a pessoa volta (o celular congela os relógios em
+       segundo plano), atualiza na hora se já passou meio intervalo. */
+    LX.manterFresco = function (fn, ms) {
+        let ult = Date.now();
+        const roda = () => { ult = Date.now(); try { fn(); } catch (err) { console.error(err); } };
+        setInterval(() => { if (!document.hidden) roda(); }, ms);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ult > ms / 2) roda(); });
+    };
+    /* Reação do dia: o que o Ibovespa e o dólar fizeram nos 30 min depois de um dado de hoje (mercado.dados, coletor/reacao_dia.py).
+       reacaoDe acha a medida de um evento da agenda; reacaoHTML escreve a frase. Sem medida, nada aparece. */
+    LX.reacaoDe = (mercado, e) => mercado && e && mercado.data === e.data && (mercado.dados || []).find(r => r.tipo === e.tipo && r.pais === e.pais && r.hora === e.hora) || null;
+    /* Resultado que um robô leu na fonte oficial (coletor/resultados.py: Caged e IPCA) antes de a coleta do calendário passar.
+       vivo: "resultados" do noticias-agora.json. O calendário manda: com resultado lá, o evento volta como veio. */
+    LX.comResultado = (vivo, e) => {
+        if (!e || (e.resultado != null && e.resultado !== '') || !vivo || vivo.data !== e.data) return e;
+        const r = (vivo.itens || []).find(x => x.tipo === e.tipo && x.pais === e.pais && x.resultado);
+        return r ? { ...e, resultado: r.resultado, surpresa: e.surpresa || r.surpresa || null, fonteViva: r.fonte } : e;
+    };
+    LX.reacaoHTML = r => {
+        if (!r) return '';
+        const v = (n, x, pt) => x == null ? '' : `<span class="lx-reac-p">${n} <b class="${x > 0 ? 'lx-sobe' : x < 0 ? 'lx-cai' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}${LX.num(Math.abs(x), 2)}%</b>${pt ? ' ·' : ''}</span>`;
+        const ib = v('Ibovespa', r.win, r.wdo != null), us = v('dólar', r.wdo);
+        return `<span class="lx-reac" title="O movimento depois do dado não prova que ele foi a causa. Ibovespa e dólar à vista, barras de 5 min do Yahoo Finance.">${r.abertura && ib ? `Na abertura: ${ib}${us ? ` em 30 min: ${us}` : ''}` : `Em 30 min: ${[ib, us].filter(Boolean).join(' ')}`}</span>`;
     };
     /* Primeira tela instantânea para quem volta: mostra na hora a última cópia guardada no aparelho (cache do service worker)
        e redesenha quando o dado novo chega, só se ele mudou. Cada dado já traz o próprio horário, então a cópia antiga
@@ -1643,7 +1732,7 @@
         const hc = document.getElementById('lx-hc'); if (hc) hc.onclick = () => { const on = document.documentElement.classList.toggle('lx-hc'); try { localStorage.setItem('lectnex-hc', on ? '1' : '0'); } catch (_) { } };
         LX.dados('calendario').then(j => { calEvs = j && Array.isArray(j.eventos) ? j.eventos : []; nextBar(); setInterval(nextBar, 15000); }).catch(() => { calEvs = []; nextBar(); });
         newsForms(); convites();
-        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); setInterval(footStatus, 5 * 6e4);
+        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); LX.manterFresco(footStatus, 5 * 6e4);
         setTimeout(() => (window.requestIdleCallback || (f => f()))(glossDicas), 1800);
         avisosNoticias();
         if (LX.config.newsletter) fetch('data/newsletter.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.inscritos >= 25) { newsCount = j.inscritos; newsForms(); } }).catch(() => { });

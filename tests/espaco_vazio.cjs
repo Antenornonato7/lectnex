@@ -3,7 +3,7 @@
 // Uso: servir a pasta (python3 -m http.server 8766) e rodar `node tests/espaco_vazio.cjs [http://localhost:8766]`.
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8766').replace(/\/$/, '');
-const PAGINAS = ['index.html', 'macro.html', 'futuros.html', 'acoes.html', 'laboratorio.html'];
+const PAGINAS = ['index.html', 'hoje.html', 'macro.html', 'futuros.html', 'risco-diario.html', 'acoes.html', 'ferramentas.html', 'ferramentas.html?tab=trade'];
 const GRADES = '.lx-home-grid, .lx-home-side, main .grid';
 const LIMITE = 260;
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|bcb\.gov|awesomeapi|brapi|yahoo)/;

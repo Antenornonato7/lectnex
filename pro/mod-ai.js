@@ -103,34 +103,41 @@
     MODS.push({
         id: 'relatorios',
         async html(ctx) {
-            const per = ctx.cache.relPer || 'mes', [ini, fim] = intervalo(ctx, per), R = ctx.resumoPat(), M = ctx.DB.movs.filter(m => m.data >= ini && m.data <= fim);
-            const fx = id => { const a = ctx.ativoPor(id); return a && a.moeda === 'USD' ? (ctx.usdbrl() || 0) : 1; };
-            const val = m => (Number(m.quantidade || 0) * Number(m.preco || 0) + (m.tipo === 'compra' ? Number(m.taxas || 0) : -Number(m.taxas || 0))) * fx(m.ativo_id);
-            const comp = M.filter(m => ['compra', 'saldo_inicial'].includes(m.tipo)).reduce((a, m) => a + val(m), 0), vend = M.filter(m => m.tipo === 'venda').reduce((a, m) => a + val(m), 0);
-            const prov = M.filter(m => ['dividendo', 'jcp', 'rendimento'].includes(m.tipo)).reduce((a, m) => a + Number(m.valor || 0) * fx(m.ativo_id), 0);
-            const provPor = {}; M.filter(m => ['dividendo', 'jcp', 'rendimento'].includes(m.tipo)).forEach(m => { const c = (ctx.ativoPor(m.ativo_id) || {}).codigo || '?'; provPor[c] = (provPor[c] || 0) + Number(m.valor || 0) * fx(m.ativo_id); });
+            // Brasil (R$) e EUA (US$) nunca são somados: cada bloco tem os seus números, na sua moeda, sem conversão
+            const per = ctx.cache.relPer || 'mes', [ini, fim] = intervalo(ctx, per);
+            const blocoM = m => (ctx.ativoPor(m.ativo_id) || {}).moeda === 'USD' ? 'US' : 'BR';
+            const Mtodo = ctx.DB.movs.filter(m => m.data >= ini && m.data <= fim);
+            const val = m => Number(m.quantidade || 0) * Number(m.preco || 0) + (m.tipo === 'compra' ? Number(m.taxas || 0) : -Number(m.taxas || 0));
             let T = []; try { const { data } = await ctx.sb.from('pro_trades').select('*').gte('data', ini).lte('data', fim); T = data || []; } catch (_) { }
             const liq = t => (t.saida - t.entrada) * (t.direcao === 'venda' ? -1 : 1) * t.multiplicador * t.contratos - (Number(t.custos) || 0);
             const tl = T.map(liq), tG = tl.filter(v => v > 0).reduce((a, b) => a + b, 0), tP = -tl.filter(v => v < 0).reduce((a, b) => a + b, 0);
-            const total = R.mercado || 1;
+            const temEUA = ctx.DB.ativos.some(a => a.moeda === 'USD' && ctx.DB.movs.some(m => m.ativo_id === a.id));
+            const bloco = B => {
+                const R = ctx.resumoPat(B), M = Mtodo.filter(m => blocoM(m) === B), d = v => ctx.dinB(v, B), total = R.mercado || 1;
+                const comp = M.filter(m => ['compra', 'saldo_inicial'].includes(m.tipo)).reduce((a, m) => a + val(m), 0), vend = M.filter(m => m.tipo === 'venda').reduce((a, m) => a + val(m), 0);
+                const provM = M.filter(m => ['dividendo', 'jcp', 'rendimento'].includes(m.tipo)), prov = provM.reduce((a, m) => a + Number(m.valor || 0), 0);
+                const provPor = {}; provM.forEach(m => { const c = (ctx.ativoPor(m.ativo_id) || {}).codigo || '?'; provPor[c] = (provPor[c] || 0) + Number(m.valor || 0); });
+                return `${temEUA ? `<h2 class="rp-bloco" data-rp-bloco="${B}" style="margin:18px 0 10px">${B === 'US' ? 'EUA <span class="src">EM DÓLAR (US$)</span>' : 'Brasil <span class="src">EM REAIS (R$)</span>'}</h2>` : ''}
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
+                ${kpi('Patrimônio hoje', `<span class="pv">${d(R.mercado)}</span>`, `capital investido ${d(R.custo)}`)}${kpi('Resultado não realizado', `<span class="pv ${ctx.cls(R.mercado - R.custo)}">${d(R.mercado - R.custo)}</span>`, R.custo ? ctx.pct((R.mercado / R.custo - 1) * 100) : '')}
+                ${kpi('Aportes no período', `<span class="pv">${d(comp - vend)}</span>`, `compras ${d(comp)} · vendas ${d(vend)}`)}${kpi('Proventos no período', `<span class="pv pos">${d(prov)}</span>`, `${Object.keys(provPor).length} ativo(s)`)}
+                ${B === 'BR' ? kpi('Day trade no período', `<span class="pv ${ctx.cls(tl.reduce((a, b) => a + b, 0))}">${ctx.brl(tl.reduce((a, b) => a + b, 0))}</span>`, `${T.length} operações · PF ${tP ? ctx.num(tG / tP, 2) : '—'}`) : ''}
+            </div>
+            <div class="grid g2" style="align-items:start">
+                <div class="panel" style="overflow-x:auto"><h2>Alocação por classe</h2><table><tbody>${Object.entries(R.porClasse).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${CLASSE[k] || k}</td><td class="r num pv">${d(v)}</td><td class="r num">${ctx.num(v / total * 100, 1)}%</td></tr>`).join('')}</tbody></table></div>
+                <div class="panel" style="overflow-x:auto"><h2>Maiores posições</h2><table><tbody>${R.linhas.slice(0, 10).map(l => `<tr><td class="mono">${ctx.esc(l.a.codigo)}</td><td class="r num pv">${d(l.val)}</td><td class="r num">${ctx.num(l.val / total * 100, 1)}%</td><td class="r num ${ctx.cls(l.val - l.cst)}">${l.cst ? ctx.pct((l.val / l.cst - 1) * 100) : '—'}</td></tr>`).join('')}</tbody></table></div>
+                <div class="panel" style="overflow-x:auto"><h2>Proventos recebidos</h2>${Object.keys(provPor).length ? `<table><tbody>${Object.entries(provPor).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td class="mono">${ctx.esc(c)}</td><td class="r num pv">${d(v)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Nenhum provento lançado no período.</p>'}</div>
+                <div class="panel" style="overflow-x:auto"><h2>Movimentações do período <span class="src">${M.length}</span></h2>${M.length ? `<table><tbody>${M.slice(0, 25).map(m => `<tr><td class="num">${ctx.dBR(m.data)}</td><td class="mono">${ctx.esc((ctx.ativoPor(m.ativo_id) || {}).codigo || '')}</td><td>${ctx.esc(m.tipo)}</td><td class="r num pv">${m.valor != null ? d(m.valor) : m.quantidade != null ? ctx.num(m.quantidade, 0) + ' × ' + ctx.num(m.preco, 2) : ''}</td></tr>`).join('')}</tbody></table>${M.length > 25 ? `<p class="small muted">+${M.length - 25} lançamentos.</p>` : ''}` : '<p class="muted small">Nenhuma movimentação no período.</p>'}</div>
+            </div>`; };
             return `${cab('Lectnex AI', 'Relatórios personalizados')}
             <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 14px"><div class="seg" style="margin-left:0">${PER.map(([k, t]) => `<button type="button" data-rp="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div><button class="btn btn-gold" id="rp-print" type="button">Imprimir ou salvar em PDF</button></div>
             ${(() => { const RS = ctx.PREFS.resumos || {}, ks = Object.keys(RS).sort().reverse(); if (!ks.length) return ''; const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + ctx.num(v * 100, 2) + '%';
                 return `<div class="panel noprint" style="margin-bottom:14px;overflow-x:auto"><h2>Resumos mensais <span class="src">MÊS A MÊS</span></h2><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Rentab.</th><th class="r">CDI</th><th class="r">Aportes</th><th class="r">Proventos</th><th class="r">DARF</th></tr></thead><tbody>
                 ${ks.map(k => { const r = RS[k]; return `<tr><td class="num">${k.slice(5)}/${k.slice(0, 4)}</td><td class="r num pv">${ctx.brl(r.pat)}</td><td class="r num ${ctx.cls(r.r)}">${pc(r.r)}</td><td class="r num">${pc(r.cdi)}</td><td class="r num pv">${ctx.brl(r.aporte)}</td><td class="r num pv">${ctx.brl(r.prov)}</td><td class="r num pv">${r.darf ? ctx.brl(r.darf) : '—'}</td></tr>`; }).join('')}</tbody></table></div>`; })()}
             <div id="rp-doc">
-            <div class="panel" style="margin-bottom:14px"><h2>Relatório Lectnex PRO <span class="src">${ctx.dBR(ini)} A ${ctx.dBR(fim)}</span></h2><p class="small muted">Gerado em ${new Date().toLocaleString('pt-BR', ctx.BRT)} com os seus dados do terminal. Valores em reais; ativos em dólar convertidos pelo câmbio atual.</p></div>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Patrimônio hoje', `<span class="pv">${ctx.brl(R.mercado)}</span>`, `capital investido ${ctx.brl(R.custo)}`)}${kpi('Resultado não realizado', `<span class="pv ${ctx.cls(R.mercado - R.custo)}">${ctx.brl(R.mercado - R.custo)}</span>`, R.custo ? ctx.pct((R.mercado / R.custo - 1) * 100) : '')}
-                ${kpi('Aportes no período', `<span class="pv">${ctx.brl(comp - vend)}</span>`, `compras ${ctx.brl(comp)} · vendas ${ctx.brl(vend)}`)}${kpi('Proventos no período', `<span class="pv pos">${ctx.brl(prov)}</span>`, `${Object.keys(provPor).length} ativo(s)`)}
-                ${kpi('Day trade no período', `<span class="pv ${ctx.cls(tl.reduce((a, b) => a + b, 0))}">${ctx.brl(tl.reduce((a, b) => a + b, 0))}</span>`, `${T.length} operações · PF ${tP ? ctx.num(tG / tP, 2) : '—'}`)}
-            </div>
-            <div class="grid g2" style="align-items:start">
-                <div class="panel" style="overflow-x:auto"><h2>Alocação por classe</h2><table><tbody>${Object.entries(R.porClasse).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${CLASSE[k] || k}</td><td class="r num pv">${ctx.brl(v)}</td><td class="r num">${ctx.num(v / total * 100, 1)}%</td></tr>`).join('')}</tbody></table></div>
-                <div class="panel" style="overflow-x:auto"><h2>Maiores posições</h2><table><tbody>${R.linhas.slice(0, 10).map(l => `<tr><td class="mono">${ctx.esc(l.a.codigo)}</td><td class="r num pv">${ctx.brl(l.val)}</td><td class="r num">${ctx.num(l.val / total * 100, 1)}%</td><td class="r num ${ctx.cls(l.val - l.cst)}">${l.cst ? ctx.pct((l.val / l.cst - 1) * 100) : '—'}</td></tr>`).join('')}</tbody></table></div>
-                <div class="panel" style="overflow-x:auto"><h2>Proventos recebidos</h2>${Object.keys(provPor).length ? `<table><tbody>${Object.entries(provPor).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td class="mono">${ctx.esc(c)}</td><td class="r num pv">${ctx.brl(v)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Nenhum provento lançado no período.</p>'}</div>
-                <div class="panel" style="overflow-x:auto"><h2>Movimentações do período <span class="src">${M.length}</span></h2>${M.length ? `<table><tbody>${M.slice(0, 25).map(m => `<tr><td class="num">${ctx.dBR(m.data)}</td><td class="mono">${ctx.esc((ctx.ativoPor(m.ativo_id) || {}).codigo || '')}</td><td>${ctx.esc(m.tipo)}</td><td class="r num pv">${m.valor != null ? ctx.brl(m.valor) : m.quantidade != null ? ctx.num(m.quantidade, 0) + ' × ' + ctx.num(m.preco, 2) : ''}</td></tr>`).join('')}</tbody></table>${M.length > 25 ? `<p class="small muted">+${M.length - 25} lançamentos.</p>` : ''}` : '<p class="muted small">Nenhuma movimentação no período.</p>'}</div>
-            </div></div>`;
+            <div class="panel" style="margin-bottom:14px"><h2>Relatório Lectnex PRO <span class="src">${ctx.dBR(ini)} A ${ctx.dBR(fim)}</span></h2><p class="small muted">Gerado em ${new Date().toLocaleString('pt-BR', ctx.BRT)} com os seus dados do terminal. ${temEUA ? 'Brasil em reais e EUA em dólar, sem somar um com o outro e sem conversão.' : 'Valores em reais.'}</p></div>
+            ${bloco('BR')}${temEUA ? bloco('US') : ''}
+            </div>`;
         },
         ligar(ctx) { document.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { ctx.cache.relPer = b.dataset.rp; ctx.render(); }); const p = ctx.$('rp-print'); if (p) p.onclick = () => window.print(); }
     });
@@ -166,25 +173,32 @@
     });
 
     /* ---------- Análise de documentos (balanços da CVM) ---------- */
+    // regras fixas sobre as demonstrações da CVM: usadas aqui e na Página da ação
+    function pontos(ctx, e, D) {
+        const A = (D && D.anual) || [], T = (D && D.trimestral) || [], pc = v => v == null || !isFinite(v) ? '—' : ctx.num(v * 100, 1) + '%';
+        const dup = A.map(a => ({ ano: a.ano, m: a.lucro && a.receita ? a.lucro / a.receita : null, g: a.receita && a.ativo ? a.receita / a.ativo : null, al: a.ativo && a.pl ? a.ativo / a.pl : null, roe: a.lucro && a.pl ? a.lucro / a.pl : null }));
+        const bons = [], aten = [], u = A[A.length - 1] || {}, p3 = A[A.length - 4];
+        if (p3 && u.receita && p3.receita > 0) { const c = Math.pow(u.receita / p3.receita, 1 / 3) - 1; (c > 0.08 ? bons : c < 0 ? aten : bons).push(`Receita ${c >= 0 ? 'cresceu' : 'caiu'} ${ctx.num(Math.abs(c) * 100, 1)}% ao ano em 3 anos.`); }
+        const ms = A.filter(a => a.receita && a.ebit != null).map(a => a.ebit / a.receita); if (ms.length >= 3) { const d = ms[ms.length - 1] - ms[ms.length - 3]; if (Math.abs(d) > 0.02) (d > 0 ? bons : aten).push(`Margem EBIT ${d > 0 ? 'subiu' : 'caiu'} ${ctx.num(Math.abs(d) * 100, 1)} ponto(s) em 2 anos (agora ${pc(ms[ms.length - 1])}).`); }
+        if (A.some(a => a.lucro != null && a.lucro < 0)) aten.push(`Teve prejuízo em ${A.filter(a => a.lucro < 0).map(a => a.ano).join(', ')}.`); else if (A.length >= 3) bons.push(`Lucro positivo em todos os ${A.length} anos disponíveis.`);
+        if (!e.fin && u.pl && u.divida != null) { const dl = (u.divida - u.caixa) / u.pl; if (dl > 1.5) aten.push(`Dívida líquida de ${ctx.num(dl, 2)}x o patrimônio.`); else if (dl < 0) bons.push('Caixa maior que a dívida (dívida líquida negativa).'); }
+        if (e.dlebitda != null && e.dlebitda > 3) aten.push(`Dívida líquida de ${ctx.num(e.dlebitda, 2)}x o EBITDA (acima de 3x costuma pesar).`);
+        if (e.payout != null && e.payout > 1) aten.push(`Pagou em dividendos mais do que lucrou nos últimos 12 meses (payout ${pc(e.payout)}).`);
+        if (u.pl != null && u.pl <= 0) aten.push('Patrimônio líquido negativo.');
+        if (e.roe != null) (e.roe > 0.15 ? bons : e.roe < 0.06 ? aten : bons).push(`ROE de ${pc(e.roe)} nos últimos 12 meses.`);
+        if (T.length >= 5) { const a = T[T.length - 1], b = T.find(x => x.fim.slice(5) === a.fim.slice(5) && +x.fim.slice(0, 4) === +a.fim.slice(0, 4) - 1); if (b && a.lucro != null && b.lucro) { const v = (a.lucro - b.lucro) / Math.abs(b.lucro); (v >= 0 ? bons : aten).push(`Último trimestre: lucro ${v >= 0 ? '+' : ''}${ctx.num(v * 100, 1)}% contra o mesmo trimestre do ano anterior.`); } }
+        return { bons, aten, dup };
+    }
+    window.LXPRO_PONTOS = pontos;
     MODS.push({
         id: 'documentos',
         async html(ctx) {
             const R = ctx.cache.fres || (ctx.cache.fres = await pub('fundamentos/resumo'));
             if (!R) return cab('Lectnex AI', 'Análise de documentos') + '<div class="empty">Os dados de balanços ainda não foram gerados pelo robô "Fundamentos (CVM)".</div>';
             const tk = (ctx.cache.docTk || ctx.cache.fTk || R.empresas[0].tk).toUpperCase(), e = R.empresas.find(z => z.tk === tk || z.tks.includes(tk)) || R.empresas[0];
-            const D = await pub('fundamentos/' + e.tk); const A = (D && D.anual) || [], T = (D && D.trimestral) || [];
+            const D = await pub('fundamentos/' + e.tk);
             const pc = v => v == null || !isFinite(v) ? '—' : ctx.num(v * 100, 1) + '%';
-            const dup = A.map(a => ({ ano: a.ano, m: a.lucro && a.receita ? a.lucro / a.receita : null, g: a.receita && a.ativo ? a.receita / a.ativo : null, al: a.ativo && a.pl ? a.ativo / a.pl : null, roe: a.lucro && a.pl ? a.lucro / a.pl : null }));
-            const bons = [], aten = [], u = A[A.length - 1] || {}, p3 = A[A.length - 4];
-            if (p3 && u.receita && p3.receita > 0) { const c = Math.pow(u.receita / p3.receita, 1 / 3) - 1; (c > 0.08 ? bons : c < 0 ? aten : bons).push(`Receita ${c >= 0 ? 'cresceu' : 'caiu'} ${ctx.num(Math.abs(c) * 100, 1)}% ao ano em 3 anos.`); }
-            const ms = A.filter(a => a.receita && a.ebit != null).map(a => a.ebit / a.receita); if (ms.length >= 3) { const d = ms[ms.length - 1] - ms[ms.length - 3]; if (Math.abs(d) > 0.02) (d > 0 ? bons : aten).push(`Margem EBIT ${d > 0 ? 'subiu' : 'caiu'} ${ctx.num(Math.abs(d) * 100, 1)} ponto(s) em 2 anos (agora ${pc(ms[ms.length - 1])}).`); }
-            if (A.some(a => a.lucro != null && a.lucro < 0)) aten.push(`Teve prejuízo em ${A.filter(a => a.lucro < 0).map(a => a.ano).join(', ')}.`); else if (A.length >= 3) bons.push(`Lucro positivo em todos os ${A.length} anos disponíveis.`);
-            if (!e.fin && u.pl && u.divida != null) { const dl = (u.divida - u.caixa) / u.pl; if (dl > 1.5) aten.push(`Dívida líquida de ${ctx.num(dl, 2)}x o patrimônio.`); else if (dl < 0) bons.push('Caixa maior que a dívida (dívida líquida negativa).'); }
-            if (e.dlebitda != null && e.dlebitda > 3) aten.push(`Dívida líquida de ${ctx.num(e.dlebitda, 2)}x o EBITDA (acima de 3x costuma pesar).`);
-            if (e.payout != null && e.payout > 1) aten.push(`Pagou em dividendos mais do que lucrou nos últimos 12 meses (payout ${pc(e.payout)}).`);
-            if (u.pl != null && u.pl <= 0) aten.push('Patrimônio líquido negativo.');
-            if (e.roe != null) (e.roe > 0.15 ? bons : e.roe < 0.06 ? aten : bons).push(`ROE de ${pc(e.roe)} nos últimos 12 meses.`);
-            if (T.length >= 5) { const a = T[T.length - 1], b = T.find(x => x.fim.slice(5) === a.fim.slice(5) && +x.fim.slice(0, 4) === +a.fim.slice(0, 4) - 1); if (b && a.lucro != null && b.lucro) { const v = (a.lucro - b.lucro) / Math.abs(b.lucro); (v >= 0 ? bons : aten).push(`Último trimestre: lucro ${v >= 0 ? '+' : ''}${ctx.num(v * 100, 1)}% contra o mesmo trimestre do ano anterior.`); } }
+            const { bons, aten, dup } = pontos(ctx, e, D);
             return `${cab('Lectnex AI', 'Análise de documentos')}
             <div class="panel" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="doc-tk" value="${ctx.esc(e.tk)}" list="doc-tk-l" maxlength="8" style="text-transform:uppercase;width:120px"><datalist id="doc-tk-l">${R.empresas.map(z => `<option value="${ctx.esc(z.tk)}">${ctx.esc(z.nome)}</option>`).join('')}</datalist><button class="btn btn-gold" id="doc-ir" type="button">Analisar</button>
                 <div><b>${ctx.esc(e.nome)}</b><div class="small muted">DFP e ITR entregues à CVM até ${ctx.dBR(e.ref)}</div></div></div>

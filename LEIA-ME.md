@@ -3,14 +3,14 @@
 ```
 index.html          Mercado Hoje: faixa B3, Leitura do Dia (IA), mapa de calor, indicadores, agenda, câmbio, mercados globais, notícias
 macro.html          Agenda & Juros: agenda (hoje primeiro) e juros agora no topo; abas Curva de juros, Copom & Focus e E se…?
-futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo
+futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Mundo agora (seis bolsas, coletor/mundo.py), Dias parecidos (data/pregoes.json, coletor/pregoes.py) e Quando sai o dado (data/proximos-dados.json, refazer uma vez por ano)
+risco-diario.html   Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo. Até 30/12/2026 ficava em futuros.html; os endereços antigos são trazidos para cá
 acoes.html          Bolsa: as cinco ações de maior peso no Ibovespa no topo (pesos em data/amplitude.json, carteira do dia da B3), a ação escolhida (cotação, gráfico do TradingView) e cinco abas: Todas as ações (setores, mapa e lista), Fundos donos, Diretores, Opções e Fluxo
 sobre.html          Sobre o Lectnex: proposta, o que tem no terminal, princípios, newsletter e contato
-laboratorio.html    Academia (trilhas, lições interativas, glossário) + simuladores
+ferramentas.html    Ferramentas: todas as calculadoras, datas e consultas por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
 assets/
   lectnex-core.js   Núcleo: dados BCB/AwesomeAPI, calendário B3, vencimentos, cabeçalho/rodapé, busca
   lectnex.css       Estilos compartilhados
-  lectnex-academia.js Lições, quizzes e glossário da Academia (edite o array LESSONS)
   tailwind.css      CSS compilado do Tailwind (gerado — não editar à mão)
   tailwind.src.css  Fonte do CSS do Tailwind
 tailwind.config.js  Cores e fontes da marca; o workflow "Compilar CSS" recompila sozinho a cada push
@@ -52,7 +52,7 @@ Em `assets/lectnex-core.js`, bloco `LX.config`:
 | PTAX | BCB Olinda | oficial |
 | Boletim Focus | BCB Olinda (ExpectativasMercadoAnuais) | oficial, semanal |
 | Câmbio e cripto | AwesomeAPI | atualiza a cada 30 s |
-| Ações | Yahoo Finance (brapi.dev de reserva), coletados pelo robô `coletor/cotacoes.py`; P/L e valor de mercado da CVM (`coletor/cvm_fundamentos.py`) | atraso de até 30 min; o navegador só lê arquivos do site |
+| Ações | Yahoo Finance (brapi.dev de reserva), coletados pelo robô `coletor/cotacoes.py`; P/L e valor de mercado da CVM (`coletor/cvm_fundamentos.py`) | 15 min na fonte, de 15 em 15 min no pregão (docs/atraso-dos-dados.md); o navegador só lê arquivos do site |
 | Fundos donos e captação | CVM dados abertos (via coletor) | mensal / diário, licença ODbL |
 | Estrangeiro em ações | BCB SGS 22927 | mensal |
 | Gráficos, notícias, calendário global | Widgets TradingView | alguns símbolos B3 podem exigir licença no widget |
@@ -79,7 +79,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 | Workflow | Quando | O que faz |
 |---|---|---|
-| Cotações B3 | a cada 30 min no pregão | `coletor/cotacoes.py` → `data/cotacoes.json` (faixa B3 + mapa de calor de hora em hora) |
+| Cotações B3 | a cada 30 min no pregão, com duas rodadas (de 15 em 15 min) | `coletor/cotacoes.py` → branch `ao-vivo` e `data/cotacoes.json` (Ibovespa e 41 ações) |
 | Coletor CVM | ter–sáb 07h17 | fundos donos e captação (`data/*.json`) |
 | Compilar CSS | a cada push | Tailwind + recorte de ícones. Se dois envios se cruzam, refaz em cima do mais novo e tenta de novo (até 6 vezes) |
 | Lighthouse | a cada push de código e às segundas | notas de velocidade, acessibilidade e SEO |
@@ -110,7 +110,19 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 ## Reação histórica aos dados
 
-- Workflow **Reação aos dados** (`coletor/reacao.py`): dias úteis 12h41 e 19h41 mede a variação do Ibovespa à vista (proxy do WIN) e do dólar à vista (proxy do WDO) nos 30 min após cada dado com resultado → `data/reacoes.json`. Cotações de 5 min do Yahoo Finance (host query2; o query1 bloqueia o GitHub). Guarda só a variação calculada. O agrupamento usa o campo `tipo` do calendário (lista no manual da Leitura).
+- Workflow **Reação aos dados** (`coletor/reacao.py`): dias úteis 12h41 e 19h41 mede a variação do Ibovespa à vista (proxy do WIN) e do dólar à vista (proxy do WDO) nos 30 min após cada dado com resultado → `data/reacoes.json`. O preço "de antes" é o da barra de 5 min que termina até a hora do dado; a barra que começa nessa hora já traz a reação (`preco_antes`, usado também nas manchetes e no fechamento; teste em `tests/reacao_barras.py`). Até 30/12/2026 a conta usava a barra errada: `coletor/refazer_reacoes.py` refez os números, e a cópia dos antigos está em `data/arquivo/reacoes-conta-antiga.json`. Cotações de 5 min do Yahoo Finance (host query2; o query1 bloqueia o GitHub). Guarda só a variação calculada. O agrupamento usa o campo `tipo` do calendário (lista no manual da Leitura).
+
+## Revisão do Pregão (revisao-payroll.html e revisao-cpi.html, 30/12/2026)
+
+- Fase 1: só o payroll, dentro da aba Notícias. `scripts/revisao_dado.py` (no workflow **Reação aos dados**) grava `data/revisao-payroll.json` com as últimas
+  8 divulgações que têm preço de 5 min (`data/dias` e `data/sim`), usando `preco_antes` e `var` de `coletor/reacao.py`. O dado do dia entra depois do fechamento.
+- Página: `assets/lectnex-revisao.js` e `.css`, junto de `lectnex-noticias.css`. Testes: `tests/revisao.py` e `tests/revisao.cjs`.
+- Ligação com "Quando sai o dado": `futuros.html?dado=payroll#dado` abre o quadro no payroll, e ele leva à página. Sem placar de acerto.
+- Fase 2: CPI dos EUA (`revisao-cpi.html`, `data/revisao-cpi-eua.json`). A página é a mesma: o `<main data-tipo="cpi-eua">` diz qual dado, e o nome no texto vem de `N` em `lectnex-revisao.js`.
+  Vez que veio "em linha" ganha a cor neutra e entra na frase como "perto do esperado".
+- Para outro dado: tipo em `ASSUNTO` no script, nome em `N`, cópia da página com `data-tipo`, `ABA_DA_PAGINA` e busca no núcleo, `REV` em `lectnex-winwdo.js`, atalho em `hoje.html`, sitemap, listas dos testes e o `git add` de `reacao.yml`.
+- Aviso na véspera: até 36 h antes do payroll, a faixa de dado forte do topo leva à página ("últimas vezes →"), o payroll da lista de eventos da página inicial ganha "Ver as últimas vezes", e o alerta do celular
+  "Dado forte em 5 min" abre nela. Os dois mapas ficam em `LX.REVISAO` (`assets/lectnex-core.js`) e `REVISAO` (`coletor/push.py`): dado novo entra nos dois.
 
 ## Arquivo da Leitura (leitura/)
 
@@ -159,7 +171,7 @@ Opcional: segredo `GSC_SITE` com `sc-domain:lectnex.com.br` ou `https://lectnex.
 
 ## Lembrete do Plano do Dia (celular, 8h45)
 
-- `scripts/plano_push.py` (workflow **Plano do Dia (lembrete)**, horário no Relógio, só em dias de pregão) manda pelo OneSignal o contrato vigente de WIN e WDO, aviso de último pregão e os dados fortes do dia, abrindo `futuros.html#plano`.
+- `scripts/plano_push.py` (workflow **Plano do Dia (lembrete)**, horário no Relógio, só em dias de pregão) manda pelo OneSignal o contrato vigente de WIN e WDO, aviso de último pregão e os dados fortes do dia, abrindo `risco-diario.html#plano`.
 - Para não criar mais uma etiqueta no OneSignal, a escolha vai na tag `leitura`: 0 nada, 1 só Leitura do Dia, 2 Leitura + Plano, 3 só Plano. O push da Leitura usa os valores 1 e 2.
 - Quem ativou alertas antes desta mudança precisa abrir o painel de alertas e salvar de novo para receber o Plano.
 
@@ -171,7 +183,7 @@ Opcional: segredo `GSC_SITE` com `sc-domain:lectnex.com.br` ou `https://lectnex.
 
 ## Nomes das abas e home limpa (24/12/2026)
 
-Mercado Hoje · WIN & WDO (futuros.html) · Agenda & Juros (macro.html) · Bolsa (acoes.html) · Academia (laboratorio.html). Os endereços não mudaram.
+Mercado Hoje · WIN & WDO (futuros.html) · Agenda & Juros (macro.html) · Bolsa (acoes.html) · Ferramentas (ferramentas.html, desde 30/12/2026, no lugar da Academia).
 A ordem e os nomes ficam em `NAV` (`assets/lectnex-core.js`); `cel` é o nome na barra de baixo do celular. O teste A/B "Laboratório × Aprender"
 terminou em 01/12 e saiu do código. A home é `index.html` + `assets/lectnex-home.js` + `assets/lectnex-home.css`: o quadro do dia escolhe sozinho
 entre pré-mercado, pregão e fechamento, e a Leitura, o último fechamento e a agenda já vêm no HTML (`scripts/home_estatica.py`).
@@ -183,3 +195,12 @@ cliques nos atalhos da página inicial (eventos `atalho_plano`, `atalho_diario`,
 falharam na semana. Rodar à mão sem marcar "Enviar" só mostra o resumo no log.
 Fora os posts e reels do Instagram, o Telegram privado recebe só: este resumo, o relatório do Google e o do teste do menu
 (segundas), o resumo do dono e os alertas de falha. Avisos de entrega não vão para o Telegram.
+
+## Busca, Ferramentas e o que saiu (30/12/2026)
+
+- **Busca** (campo do topo, `/` ou Ctrl/Cmd+K): código em `assets/lectnex-core.js` (bloco BUSCA) e `.lx-b…` em `assets/lectnex.css`. Preços de `data/cotacoes.json`
+  (ou do branch `ao-vivo`, a mais nova; o horário da cotação aparece no pé), mini gráfico de `data/acoes-dia.json` e a lista de ações e termos de `data/busca.json`
+  (`python3 scripts/busca_indice.py`; roda no Coletor CVM). Página ou ferramenta nova entra em `CMD`.
+- **Academia e Simulador de pregão saíram do site.** `laboratorio.html`, `simulador.html` e `fluxo.html` só redirecionam. As lições (`lectnex-academia.js`), o
+  simulador e os robôs dele estão inteiros no branch `arquivo/academia-e-simulador`; para trazer algo de volta: `git checkout arquivo/academia-e-simulador -- <arquivo>`.
+  Os pregões gravados continuam em `data/sim`.

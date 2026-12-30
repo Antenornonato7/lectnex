@@ -2,9 +2,10 @@
 (function () {
     const $ = id => document.getElementById(id);
     const btn = $('pg-open'); if (!btn || !window.LX) return;
-    let ov = null, timer = null, lock = null, leitura = null, cot = null, placar = null, cal = null, rx = null;
+    let ov = null, timer = null, lock = null, leitura = null, cot = null, placar = null, cal = null, rx = null, saiuVivo = null;
 
     const fetchJSON = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const lerSaiu = () => fetchJSON(LX.AOVIVO + 'noticias-agora.json').then(n => { if (n && n.resultados) saiuVivo = n.resultados; });   // número lido na fonte oficial (LX.comResultado)
     async function wake() {
         try { if ('wakeLock' in navigator && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; paintLock(); }); } } catch (_) { lock = null; }
         paintLock();
@@ -34,7 +35,7 @@
     function antesDoDado(sozinho) {
         if (!cal || !Array.isArray(cal.eventos)) return '';
         const agora = Date.now();
-        const cand = cal.eventos.map(e => ({ e, t: quando(e) })).filter(x => x.t && (x.e.importancia || 1) >= 2 && Object.keys(x.e.impacto || {}).some(k => k === 'win' || k === 'wdo')
+        const cand = cal.eventos.map(e => LX.comResultado(saiuVivo, e)).map(e => ({ e, t: quando(e) })).filter(x => x.t && (x.e.importancia || 1) >= 2 && Object.keys(x.e.impacto || {}).some(k => k === 'win' || k === 'wdo')
             && x.t - 15 * 60e3 <= agora && agora <= x.t + 30 * 60e3).sort((a, b) => Math.abs(a.t - agora) - Math.abs(b.t - agora))[0];
         if (!cand) return '';
         const { e, t } = cand, h = historico(e.tipo), saiu = e.resultado != null && e.resultado !== '';
@@ -100,8 +101,8 @@
         // Ibovespa: mesmo valor e mesmo status da mesa de acompanhamento (Mercado Hoje); fora dela, brapi
         let ibov = LX.mesaAtivo && LX.mesaAtivo('IBOV');
         if (ibov) ibov = { preco: ibov.preco, var_pct: ibov.var, st: ibov.st };
-        else { const i = (cot && cot.itens || []).find(x => x.ticker === 'IBOV'); ibov = i && { preco: i.preco, var_pct: i.var_pct, st: LX.statusCotacao({ quando: i.hora, lido: cot.atualizado_em, mercado: 'b3', atraso: 30, intervalo: 25 }) }; }
-        const stMapa = cot && LX.statusCotacao({ quando: cot.mapa_em, lido: cot.atualizado_em, mercado: 'b3', atraso: 30, intervalo: 25 });
+        else { const i = (cot && cot.itens || []).find(x => x.ticker === 'IBOV'); ibov = i && { preco: i.preco, var_pct: i.var_pct, st: LX.statusCotacao({ quando: i.hora, lido: cot.atualizado_em, mercado: 'b3', atraso: 15, intervalo: 25 }) }; }
+        const stMapa = cot && LX.statusCotacao({ quando: cot.cotado_em || cot.mapa_em, lido: cot.atualizado_em, mercado: 'b3', atraso: 15, intervalo: 25 });
         const stTxt = st => `<span class="${st.alerta ? 'text-amber-600 dark:text-amber-400 font-bold' : ''}">${st.curto}</span>`;
         $('pg-movers').innerHTML = m.length ? `${ibov ? `<div class="flex justify-between font-mono text-xs mb-2 pb-2 border-b border-slate-200 dark:border-lect-borderDark"><span>IBOV ${LX.num(ibov.preco, 0)} <span class="text-[10px] font-normal text-slate-500">${stTxt(ibov.st)}</span></span><span class="${LX.signClass(ibov.var_pct)} font-bold">${ibov.var_pct > 0 ? '+' : ''}${LX.num(ibov.var_pct, 2)}%</span></div>` : ''}
             <div class="grid grid-cols-2 gap-4 font-mono text-xs"><ul class="space-y-1">${m.slice(0, 5).map(row).join('')}</ul><ul class="space-y-1">${m.slice(-5).reverse().map(row).join('')}</ul></div>
@@ -110,13 +111,13 @@
 
         // 4. plano do dia
         const p = plano();
-        if (!p.set || !p.lim) $('pg-plano').innerHTML = `<p class="text-xs text-slate-500">Defina capital e perda máxima no <a class="text-lect-teal underline" href="futuros.html#plano">Plano do Dia</a> para ver seu limite aqui.</p>`;
+        if (!p.set || !p.lim) $('pg-plano').innerHTML = `<p class="text-xs text-slate-500">Defina capital e perda máxima no <a class="text-lect-teal underline" href="risco-diario.html#plano">Plano do Dia</a> para ver seu limite aqui.</p>`;
         else {
             const used = p.pnl < 0 ? Math.min(100, -p.pnl / p.lim * 100) : 0, hit = p.pnl <= -p.lim || (p.maxtr && p.n >= p.maxtr);
             $('pg-plano').innerHTML = `<div class="flex items-baseline justify-between font-mono"><strong class="text-2xl ${LX.signClass(p.pnl)}">${p.pnl >= 0 ? '+' : '−'}${LX.brl(Math.abs(p.pnl), 0)}</strong><span class="text-[11px] text-slate-500">${p.n}${p.maxtr ? '/' + p.maxtr : ''} operações</span></div>
                 <div class="mt-2 h-2 bg-slate-200 dark:bg-lect-bgDark"><div class="h-full ${used >= 80 ? 'bg-rose-600' : used >= 50 ? 'bg-lect-orange' : 'bg-lect-teal'}" style="width:${used}%"></div></div>
                 <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1"><span>limite −${LX.brl(p.lim, 0)}</span><span>${LX.num(used, 0)}% usado</span></div>
-                ${hit ? '<div class="mt-2 p-2 bg-rose-600 text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Limite do dia atingido. Hora de parar.</div>' : `<a href="futuros.html#plano" class="mt-2 inline-block text-[11px] text-lect-teal underline">registrar operação →</a>`}`;
+                ${hit ? '<div class="mt-2 p-2 bg-rose-600 text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Limite do dia atingido. Hora de parar.</div>' : `<a href="risco-diario.html#plano" class="mt-2 inline-block text-[11px] text-lect-teal underline">registrar operação →</a>`}`;
         }
     }
 
@@ -144,10 +145,11 @@
         $('pg-close').onclick = closePg; $('pg-lock').onclick = wake; if (LX.pushButtons) LX.pushButtons();
         if (location.hash !== '#pregao') history.replaceState(null, '', '#pregao');
         render(); renderSlow(); wake();
+        lerSaiu();
         Promise.all([fetchJSON('data/calendario.json'), fetchJSON('data/reacoes.json')]).then(([c, x]) => { cal = c || cal; rx = x || rx; render(); });
         [leitura, cot, placar] = await Promise.all(LX.dados ? [LX.dados('leitura'), LX.dados('cotacoes'), LX.dados('placar-termometro')] : [fetchJSON('data/leitura.json'), fetchJSON('data/cotacoes.json'), fetchJSON('data/placar-termometro.json')]); renderSlow();
-        timer = [setInterval(render, 1000), setInterval(renderSlow, 15000), setInterval(async () => { cot = await fetchJSON('data/cotacoes.json') || cot; renderSlow(); }, 5 * 60e3),
-            setInterval(async () => { cal = await fetchJSON('data/calendario.json') || cal; }, 60e3)];  // resultado do dado chega pela coleta do calendário
+        timer = [setInterval(render, 1000), setInterval(renderSlow, 15000), setInterval(async () => { cot = await LX.dados('cotacoes', true) || cot; renderSlow(); }, 2 * 60e3),
+            setInterval(async () => { cal = await fetchJSON('data/calendario.json') || cal; lerSaiu(); }, 60e3)];  // resultado do dado chega pela coleta do calendário
         $('pg-close').focus();
     }
     function closePg() {

@@ -70,13 +70,13 @@ pagina = f'''<!DOCTYPE html>
     <meta property="og:title" content="{e(titulo)}">
     <meta property="og:description" content="{e(desc)}">
     <meta property="og:url" content="{BASE}glossario.html">
-    <meta property="og:image" content="{BASE}assets/brand/og-academia.jpg">
+    <meta property="og:image" content="{BASE}assets/brand/og-glossario.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{e(titulo)}">
     <meta name="twitter:description" content="{e(desc)}">
-    <meta name="twitter:image" content="{BASE}assets/brand/og-academia.jpg">
+    <meta name="twitter:image" content="{BASE}assets/brand/og-glossario.jpg">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
     <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={ver}">
@@ -95,7 +95,7 @@ pagina = f'''<!DOCTYPE html>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <!-- ilustração do topo (Gemini, série Lectnex) -->
                 <div class="hidden lg:block absolute right-8 top-10 w-[340px] aspect-video overflow-hidden bg-lect-navy border border-slate-300 dark:border-lect-borderDark pointer-events-none" aria-hidden="true"><img src="assets/hero/glossario-800.webp" srcset="assets/hero/glossario-800.webp 800w, assets/hero/glossario-1200.webp 1200w" sizes="340px" width="1200" height="675" alt="" decoding="async" onerror="this.parentNode.remove()" class="w-full h-full object-cover"></div>
-                <span class="term-label text-lect-teal font-bold">ACADEMIA LECTNEX · {len(termos)} TERMOS</span>
+                <span class="term-label text-lect-teal font-bold">GLOSSÁRIO DO TRADER · {len(termos)} TERMOS</span>
                 <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1">Glossário do Trader</h1>
                 <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl lg:max-w-[calc(100%-380px)] leading-relaxed">Os termos que aparecem na Leitura do Dia, no calendário e nas ferramentas, explicados em português simples, com link para ver cada conceito funcionando com dados de hoje.</p>
                 <div class="mt-5 flex flex-col gap-2 max-w-3xl lg:max-w-[calc(100%-380px)]">
@@ -160,7 +160,7 @@ import datetime as dt, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from semana import foot, head
 
-IMG = BASE + 'assets/brand/og-academia.jpg'
+IMG = BASE + 'assets/brand/og-glossario.jpg'
 os.makedirs('glossario', exist_ok=True)
 mudou = []
 

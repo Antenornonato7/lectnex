@@ -8,13 +8,13 @@ Grava:
 Metodologia (documentada também no terminal):
   - demonstrações consolidadas quando existem, senão individuais; última versão entregue de cada documento;
   - valores em reais (escala MIL convertida); contas pelo código padrão da CVM (3.01 receita, 3.05 EBIT, 3.11 lucro do período,
-    1 ativo, 2.03 patrimônio líquido, 1.01.01 + 1.01.02 caixa e aplicações, 2.01.04 + 2.02.01 empréstimos e financiamentos);
+    1 ativo, patrimônio líquido pelo nome da conta (2.03 nas empresas; 2.07 ou 2.08 nos bancos), 1.01.01 + 1.01.02 caixa e aplicações, 2.01.04 + 2.02.01 empréstimos e financiamentos);
   - 12 meses (TTM) = último ano fechado (DFP) + acumulado do ano corrente (ITR) − mesmo acumulado do ano anterior;
   - depreciação/amortização e dividendos/JCP pagos vêm da DFC; EBITDA = EBIT + D&A;
   - valor de mercado = soma de (preço × ações em circulação) de ON e PN quando os dois códigos existem; senão preço do código principal × total.
 Só biblioteca padrão do Python.
 """
-import csv, io, json, math, os, re, sys, time, urllib.request, zipfile
+import csv, io, json, math, os, re, sys, time, unicodedata, urllib.request, zipfile
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
@@ -88,7 +88,13 @@ def tickers():
 
 
 # ---------- demonstrações ----------
-GUARDA = {'3.01', '3.05', '3.09', '3.11', '3.09.01', '3.11.01', '1', '1.01.01', '1.01.02', '2.01.04', '2.02.01', '2.03'}
+GUARDA = {'3.01', '3.05', '3.09', '3.11', '3.09.01', '3.11.01', '1', '1.01.01', '1.01.02', '2.01.04', '2.02.01'}
+
+PL = 'PL'
+
+
+def sem_acento(t):
+    return ''.join(c for c in unicodedata.normalize('NFD', (t or '').lower().strip()) if unicodedata.category(c) != 'Mn')
 
 
 class Docs:
@@ -116,7 +122,11 @@ class Docs:
                         continue
                     self.versao[chave_v] = ver
                     cd = r['CD_CONTA']
-                    if not (cd in GUARDA or (nome_dem.startswith('DFC') and (cd.startswith('6.01.01.') or cd.startswith('6.03.')))):
+                    # bancos e seguradoras usam outro plano de contas: neles o 2.03 é passivo, e o patrimônio líquido fica em 2.07, 2.08...
+                    # por isso vale a conta de segundo nível que se chama patrimônio líquido, em qualquer código
+                    if nome_dem == 'BPP' and re.fullmatch(r'2\.\d\d', cd) and sem_acento(r.get('DS_CONTA')).startswith('patrimonio liquido'):
+                        cd = PL
+                    if not (cd in GUARDA or cd == PL or (nome_dem.startswith('DFC') and (cd.startswith('6.01.01.') or cd.startswith('6.03.')))):
                         continue
                     v = num(r.get('VL_CONTA'))
                     if v is None:
@@ -124,7 +134,7 @@ class Docs:
                     if (r.get('ESCALA_MOEDA') or '').upper().startswith('MIL'):
                         v *= 1000
                     k = (r['DT_FIM_EXERC'], r.get('DT_INI_EXERC') or '', nome_dem[:3])
-                    self.v[cnpj][k][r['CD_CONTA']] = v
+                    self.v[cnpj][k][cd] = v
                     if nome_dem.startswith('DFC'):
                         self.ds[cnpj][k][r['CD_CONTA']] = (r.get('DS_CONTA') or '').lower()
 
@@ -162,7 +172,7 @@ def fluxo(dre, dfc, dsdfc):
 def balanco(bpa, bpp):
     cx = (conta(bpa, '1.01.01') or 0) + (conta(bpa, '1.01.02') or 0)
     div = (conta(bpp, '2.01.04') or 0) + (conta(bpp, '2.02.01') or 0)
-    pl = conta(bpp, '2.03')
+    pl = conta(bpp, PL)
     return {'ativo': conta(bpa, '1'), 'pl': pl, 'caixa': cx, 'divida': div}
 
 

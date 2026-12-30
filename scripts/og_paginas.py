@@ -23,8 +23,10 @@ PAGINAS = [
      ['GRÁFICO', 'GESTÃO DE RISCO', 'IR DAY TRADE'], 'assets/academia/tC-1200.webp'),
     ('og-acoes', 'RENDA VARIÁVEL', 'Ações B3', 'Cotação, gráfico, fundos donos de cada ação (dados CVM), mapa da bolsa e laboratório de opções.',
      ['FUNDOS DONOS', 'MAPA DA BOLSA', 'OPÇÕES'], 'assets/academia/tB-1200.webp'),
-    ('og-academia', 'LECTNEX ACADEMIA', 'Aprenda o mercado mexendo nos números', 'Trilhas com lições interativas, glossário e simuladores, do Copom ao day trade.',
-     ['11 LIÇÕES', '3 TRILHAS', 'SIMULADORES'], 'assets/hero/laboratorio-1200.webp', 0.30),
+    ('og-ferramentas', 'CALCULADORAS, DATAS E AGENDA', 'Ferramentas do trader', 'Risco, IR do day trade, valor do ponto, vencimentos, renda fixa, dividendos e preço teto.',
+     ['WIN E WDO', 'INVESTIMENTOS', 'GRÁTIS'], 'assets/hero/laboratorio-1200.webp', 0.30),
+    ('og-glossario', 'GLOSSÁRIO DO TRADER', 'Os termos do mercado, explicados', 'Juros, futuros, ações, risco e impostos em português simples, com exemplo em reais.',
+     ['67 TERMOS', 'COM EXEMPLO'], 'assets/hero/glossario-1200.webp'),
 ]
 
 

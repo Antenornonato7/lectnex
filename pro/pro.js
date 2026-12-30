@@ -62,15 +62,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
             ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
-            ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
-            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
+            ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Mapa da bolsa', 4],
+            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Movimentos do dia', 4], ['macro', 'Agenda e juros', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['indicadores', 'Meus Indicadores', 5, true], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
-        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
-            ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
+        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Página da ação · Filtro · Comparador', itens: [
+            ['fundamentos', 'Página da ação', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Filtro de ações', 3], ['comparador', 'Comparador', 3],
             ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
         { id: 'ai', secao: 'il', nome: 'Laboratório', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
             ['assistente', 'Lectnex AI', 6], ['backtest', 'Backtests', 5], ['quantlab', 'Análise quantitativa', 5], ['documentos', 'Documentos', 6], ['importacao', 'Importação', 2], ['alertas', 'Central de alertas', 6]] },
@@ -92,15 +92,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         dividendos: ['Calendário (data com, ex e pagamento), histórico, yield on cost, projeção separada do que foi anunciado'],
         'renda-fixa': ['Títulos, vencimentos, taxas e marcação'], internacional: ['Ativos em dólar, câmbio e exposição por país'],
         importacao: ['Notas de corretagem e extratos (PDF, CSV, XLSX), começando pela Santander Toro', 'Prévia com nota de confiança por campo, detecção de duplicidade, confirmação e desfazer', 'Leitura no próprio navegador/servidor; nada enviado automaticamente a terceiros'],
-        fundamentos: ['Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
+        fundamentos: ['Análise fundamentalista: gráfico de velas, médias, preço justo, comparar, dividendos, manchetes, diretores e a sua posição na mesma ação', 'Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
         fiis: ['P/VP, DY, vacância, liquidez, cotistas, rendimentos e taxas, quando houver fonte'], etfs: ['Índice, taxa, composição, tracking difference e tracking error'],
-        screener: ['Filtros combináveis e salvos, exportação, LECTNEX SCORE com pesos configuráveis e metodologia aberta'], rankings: ['Ordenação por múltiplos critérios normalizados por setor'],
+        screener: ['Screener: filtros prontos (dividendos, preço baixo para o lucro, pouca dívida, perto da máxima), regras, filtros guardados, tabela, gráficos, mapa e comparação', 'LECTNEX SCORE com pesos configuráveis e planilha'], rankings: ['Ordenação por múltiplos critérios normalizados por setor'],
         comparador: ['Empresas lado a lado, com médias do setor'], valuation: ['Graham, Bazin, DCF, Gordon, múltiplos, reverse DCF e sensibilidade, com fórmulas e premissas à vista'],
         resultados: ['Calendário e resumo dos resultados trimestrais'],
         correlacoes: ['Matriz e correlação móvel de 20, 60 e 120 pregões (Ibovespa, EWZ, S&P, Nasdaq, DXY, dólar, VIX, juros, petróleo, ouro, bitcoin)', 'Só cruza séries do mesmo horário de fechamento'],
-        fluxo: ['Força relativa e tendências, fluxo estrangeiro e captação dos fundos'], mapa: ['Mapa de calor da bolsa e amplitude (quantas ações sobem e caem)'],
+        fluxo: ['Maiores altas e baixas, volume fora do normal, máximas e mínimas do ano, IFR, dividendos a pagar, balanços entregues', 'Fluxos e tendências: força relativa, captação dos fundos, insiders (diretores e controladores)'], mapa: ['Mapa de calor da bolsa (heatmap Brasil) por setor e período, quem puxou o Ibovespa, força do pregão e amplitude (quantas ações sobem e caem)'],
         regimes: ['Modelo experimental documentado (risk-on, risk-off, tendência, lateral, volatilidade alta, inconclusivo)'],
-        macro: ['Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
+        macro: ['Agenda econômica da semana: o que saiu, esperado e anterior, vencimento do WIN e do WDO, feriados da B3 e como o Ibovespa reagiu', 'Análise macro: Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
         premarket: ['Fechamento anterior, Ásia, Europa, futuros dos EUA, EWZ, commodities, dólar, juros e agenda', 'Estudos históricos com tamanho da amostra, período e limitações; sem sinal de compra ou venda'],
         diario: ['Diário das operações gravado no banco privado', 'Data, horário, ativo, direção, contratos, entrada, saída, stop, alvo, custos, estratégia, print, regras respeitadas'],
         estatisticas: ['Payoff, profit factor, expectativa, drawdown, resultado por horário, dia e estratégia, em R, líquido de custos'],
@@ -332,16 +332,37 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         // o que não chegou por falta de rede mantém o que já estava na tela (o aviso diz de que horas é); arquivo ausente continua "sem dado"
         await Promise.all(Object.entries(A).map(async ([k, n]) => { const j = await pub(n); if (pubFalhas.has(n)) { falhou = true; V[k] = j || PUB[k] || null; } else V[k] = j; }));
         const ult = V.idx && (V.idx.dias || []).slice(-1)[0];
-        if (ult) { const n = 'dias/' + (ult.data || ult); V.dia = await pub(n); if (pubFalhas.has(n)) { falhou = true; V.dia = PUB.dia || null; } }
-        PUB = Object.assign({ dia: null }, V);
+        if (ult) { const n = 'dias/' + (ult.data || ult); V.dia = await pub(n); if (pubFalhas.has(n)) { falhou = true; V.dia = PUB.arq || null; } }
+        PUB = Object.assign({ dia: null, arq: V.dia || null }, V);   // arq = último pregão arquivado (sai depois das 19h)
+        await Promise.race([diaVivo(), new Promise(r => setTimeout(r, 4000))]);   // sinal fraco não segura a abertura
         frescor();
         return !falhou;
+    }
+    /* Pregão de hoje: Ibovespa e dólar da função privada (Yahoo, 15 min de atraso no Ibovespa), no mesmo formato do arquivo do dia.
+       Até 30/12/2026 a faixa do topo, a Central e o Painel do Brasil mostravam o fechamento de ontem durante todo o pregão, porque o arquivo
+       do dia só é gravado à noite. Sem resposta, ou antes do primeiro preço do Ibovespa, continua o último arquivado, com a data dele. */
+    let VIVO = null;
+    async function diaVivo() {
+        const { iso, min } = PG.agora(), s = PG.sessao(iso), arq = PUB.arq;
+        if (!sb || !s || min < s.abre || (arq && arq.data >= iso)) return;
+        if (!VIVO || VIVO.dia.data !== iso || Date.now() - VIVO.lido > 55e3) {
+            try {
+                const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: ['^BVSP', 'BRL=X'], intraday: true } }), I = (data && data.intraday) || {};
+                const serie = (x, ate) => ((x && x.pts) || []).map(([t, v]) => [new Date(t).toLocaleString('sv-SE', BRT), v]).filter(([t]) => t.slice(0, 10) === iso && t.slice(11, 16) >= '09:00' && t.slice(11, 16) < ate).map(([t, v]) => [t.slice(11, 16), v]);
+                const ib = serie(I['^BVSP'], '18:30'), us = serie(I['BRL=X'], '17:00');   // dólar à vista fecha às 17h
+                if (ib.length) {
+                    const pa = arq && arq.data === PG.anterior(iso) && arq.dolar && arq.dolar.pontos, fechou = pa && pa.length ? pa[pa.length - 1][1] : I['BRL=X'] && I['BRL=X'].prev;
+                    VIVO = { lido: Date.now(), dia: { data: iso, vivo: true, atualizado_em: new Date().toISOString(), ibov: { anterior: I['^BVSP'].prev, pontos: ib }, dolar: { anterior: fechou || null, pontos: us } } };
+                }
+            } catch (_) { /* fica o que já estava */ }
+        }
+        if (VIVO && VIVO.dia.data === iso) PUB.dia = VIVO.dia;
     }
     function fontes() {
         const P = PUB;
         return [
-            ['Cotações (Ibovespa e ações)', 'Yahoo Finance e brapi.dev, atraso ~15–30 min', P.cot && P.cot.atualizado_em, 60 * 26],
-            ['Fechamento do dia (Ibovespa e dólar)', 'Yahoo Finance', P.dia && P.dia.atualizado_em, 60 * 80],
+            ['Cotações (Ibovespa e ações)', 'Yahoo Finance e brapi.dev, 15 min de atraso na fonte', P.cot && P.cot.atualizado_em, 60 * 26],
+            ['Fechamento do dia (Ibovespa e dólar)', 'Yahoo Finance', P.arq && P.arq.atualizado_em, 60 * 80],
             ['Sinais pré-abertura (S&P, Nasdaq, EWZ, DXY, Brent, VIX)', 'Yahoo Finance', P.sin && P.sin.data ? `${P.sin.data}T${P.sin.hora || '07:30'}:00-03:00` : null, 60 * 80],
             ['Termômetro da bolsa (amplitude)', 'B3 (carteira) + Yahoo', P.amp && P.amp.atualizado_em, 60 * 80],
             ['Curva de juros (DI)', 'site Lectnex', P.curva && P.curva.atualizado_em, 60 * 80],
@@ -1485,7 +1506,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         return { ib, us, dd, texto: `Pregão de ${dd}/${D.data.slice(0, 4)}.\nIbovespa: ${ib.t}.\nDólar à vista: ${us.t}.\nManchetes do dia:\n${M.join('\n') || '(sem manchetes registradas)'}` };
     }
     async function montarPregao() {
-        const box = $('vs-pregao'), D = PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
+        const box = $('vs-pregao'), D = PUB.arq || PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
         const agora = new Date().toLocaleString('sv-SE', BRT), hoje = agora.slice(0, 10), fechado = D.data < hoje || agora.slice(11, 16) >= '18:45';
         const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
         const P0 = dadosPregao(D); if (!P0) return; const { ib, us } = P0;
@@ -1808,24 +1829,18 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const mesAnt = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
         const serieIdx = nome => { const S = (H.idx || {})[nome] || {}, b = S[mesAnt(sm[0].mes)]; if (!b) return null; let ult = 0; return sm.map(x => { if (S[x.mes]) ult = S[x.mes] / b - 1; return ult; }); };
         const ibov = serieIdx('IBOV'), ifix = serieIdx('IFIX'), varMes = (nome, k) => { const S = (H.idx || {})[nome] || {}; return S[k] && S[mesAnt(k)] ? S[k] / S[mesAnt(k)] - 1 : null; };
-        const ult = sm[sm.length - 1], W = 720, G = 190;
-        const mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
-        const X = k => sm.length > 1 ? k / (sm.length - 1) * W : W / 2, Y = v => G - v / mx * G;
-        const pts = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.patrimonio).toFixed(1)}`).join(' ');
-        const apt = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.aportesAcum).toFixed(1)}`).join(' ');
+        const ult = sm[sm.length - 1];
         const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = m => `${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}`;
-        const passo = Math.max(1, Math.ceil(sm.length / 8));
-        const eixo = sm.map((x, k) => k % passo === 0 || k === sm.length - 1 ? `<text x="${X(k).toFixed(1)}" y="${G + 20}" fill="var(--muted)" stroke="none" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">${rot(x.mes)}</text>` : '').join('');
-        const g1 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Patrimônio e aportes por mês">
-            <polygon points="${X(0).toFixed(1)},${G} ${pts} ${X(sm.length - 1).toFixed(1)},${G}" fill="rgba(212,179,106,.18)" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-            <polyline points="${apt}" fill="none" stroke="#9299A6" stroke-width="1.5" stroke-dasharray="5 4"/>
-            ${sm.map((x, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(x.patrimonio).toFixed(1)}" r="${sm.length < 3 ? 3 : 6}" stroke="none" fill="${sm.length < 3 ? 'var(--gold)' : 'transparent'}"> <title>${rot(x.mes)}: patrimônio R$ ${num(x.patrimonio, 2)} · aportes acumulados R$ ${num(x.aportesAcum, 2)}</title></circle>`).join('')}
-            <line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="var(--line2)"/>${eixo}</svg>`;
-        const vals = [...sm.map(x => x.acum), ...bench.map(b => b.cdi), ...bench.map(b => b.ipca), ...(ibov || []), ...(ifix || [])], lo = Math.min(0, ...vals), hi = Math.max(0.0001, ...vals);
-        const Y2 = v => G - (v - lo) / (hi - lo) * G, linha = (arr, cor, larg) => `<polyline points="${arr.map((v, k) => `${X(k).toFixed(1)},${Y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${cor}" stroke-width="${larg || 2}"/>`;
-        const g2 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Rentabilidade acumulada contra CDI e IPCA">
-            <line x1="0" x2="${W}" y1="${Y2(0).toFixed(1)}" y2="${Y2(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
-            ${ifix ? linha(ifix, '#E07BA0', 1.5) : ''}${ibov ? linha(ibov, '#E8E3D3', 1.5) : ''}${linha(bench.map(b => b.ipca), '#B48CF0')}${linha(bench.map(b => b.cdi), '#5AA9E6')}${linha(sm.map(x => x.acum), 'var(--gold)', 2.5)}${eixo}</svg>`;
+        // Os dois gráficos usam o mesmo desenhador do Trading Desk: eixo de valores, grade e leitura ao passar o mouse ou o dedo.
+        const ouro = () => getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#19D3C5';
+        const corIbov = document.documentElement.dataset.tema === 'claro' ? '#475467' : '#E8E3D3';   // o tom claro some no fundo branco
+        const curto = v => { const a = Math.abs(v), sn = v < 0 ? '−' : ''; return sn + (a >= 1e6 ? num(a / 1e6, a >= 1e7 ? 1 : 2) + ' mi' : a >= 1e4 ? num(a / 1e3, 0) + ' mil' : a >= 1e3 ? num(a / 1e3, 1) + ' mil' : num(a, 0)); };
+        const alt = window.innerWidth < 768 ? 220 : 260, xs = sm.map(x => rot(x.mes)), umMes = '<p class="muted small" style="margin:8px 0">O gráfico aparece a partir do segundo mês de histórico.</p>';
+        const g1 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Patrimônio e aportes por mês', h: alt, esq: 62, x: xs, nt: 5, areaPrimeira: true, fmt: curto, fmtTip: v => din(v),
+            series: [{ nome: 'Patrimônio', cor: ouro(), v: sm.map(x => x.patrimonio), larg: 2.2 }, { nome: base ? 'Inicial + aportes' : 'Aportes acumulados', cor: '#9299A6', v: sm.map(x => x.aportesAcum), larg: 1.5, tracejado: true }] }), alt);
+        const g2 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Rentabilidade acumulada contra CDI, IPCA, Ibovespa e IFIX', h: alt, esq: 62, x: xs, nt: 5, zero: true, fmt: v => num(v * 100, 0) + '%', fmtTip: v => pct(v * 100),
+            series: [{ nome: 'Sua carteira', cor: ouro(), v: sm.map(x => x.acum), larg: 2.5 }, { nome: 'CDI', cor: '#5AA9E6', v: bench.map(b => b.cdi), larg: 1.6 }, { nome: 'IPCA', cor: '#B48CF0', v: bench.map(b => b.ipca), larg: 1.6 }]
+                .concat(ibov ? [{ nome: 'Ibovespa', cor: corIbov, v: ibov, larg: 1.4 }] : []).concat(ifix ? [{ nome: 'IFIX', cor: '#E07BA0', v: ifix, larg: 1.4 }] : []) }), alt);
         const leg = (cor, t, tr) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:0;border-top:${tr ? '2px dashed' : '3px solid'} ${cor};display:inline-block"></span>${t}</span>`;
         const ganho = ult.patrimonio - ult.aportesAcum, bU = bench[bench.length - 1], aportesPer = ult.aportesAcum - base;
         const faltaBench = bench.some(b => !b.temCdi) ? ' O CDI e o IPCA do mês corrente entram quando o Banco Central divulga.' : '';
@@ -1841,7 +1856,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${ibov || ifix ? `<div><div class="muted small">Ibovespa · IFIX no período</div><div class="num" style="font-weight:700">${ibov ? pct(ibov[ibov.length - 1] * 100) : '—'} · ${ifix ? pct(ifix[ifix.length - 1] * 100) : '—'}</div></div>` : ''}
             </div>
             <div class="grid g2"><div><div style="margin-bottom:6px">${leg('var(--gold)', 'Patrimônio')}${leg('#9299A6', base ? 'Patrimônio inicial + aportes' : 'Aportes acumulados', 1)}</div><div class="pv">${g1}</div></div>
-                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg('#E8E3D3', 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
+                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg(corIbov, 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
             <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte</th><th class="r">Proventos</th><th class="r">Rentab. mês</th><th class="r">CDI mês</th><th class="r">Ibovespa mês</th><th class="r">IFIX mês</th><th class="r">Acumulado</th></tr></thead><tbody>
                 ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${din(x.patrimonio)}</td><td class="r num pv">${x.aporte ? din(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? din(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num">${pct(varMes('IBOV', x.mes) == null ? null : varMes('IBOV', x.mes) * 100)}</td><td class="r num">${pct(varMes('IFIX', x.mes) == null ? null : varMes('IFIX', x.mes) * 100)}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
             <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433). Ibovespa e IFIX: B3, fechamento do último dia do mês (os dois índices já incluem os proventos reinvestidos).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;
@@ -2379,7 +2394,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a><a class="mais-biz" href="business/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:1px solid #2C4B65;border-radius:10px;background:#0C1A2A;color:#fff;font-weight:700;text-decoration:none"><span>Lectnex Business · em teste</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
@@ -2459,7 +2474,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         document.title = `${m.nome} · Lectnex PRO`;
         abrirMais(false);
     }
-    async function render(nav) {
+    async function render(nav, quieto) {   // quieto = atualização sozinha: sem esqueleto piscando e com os blocos abertos como estavam
         const id = rota(), m = MOD[id] || MOD.central, h = location.hash || '#/central';
         if (!DADOS) { ATUAL_H = h; $('main').innerHTML = esqueleto(m); posRender(m); pintarRede(); return; }   // terminal aberto do aparelho: sem números até chegarem
         if (nav === true) guardarTela(); else VIEW.clear();
@@ -2467,13 +2482,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const c = nav === true && VIEW.get(h);
         if (c && Date.now() - c.t < 120000) { VIEW.delete(h); $('main').appendChild(c.f); pintarRede(); window.scrollTo(0, c.y || 0); posRender(m); if (id === 'visao') contagem(); return; }
         VIEW.delete(h);
-        const sk = setTimeout(() => { if (ATUAL_H === h) { $('main').innerHTML = esqueleto(m); pintarRede(); } }, 90);
+        const sk = quieto ? 0 : setTimeout(() => { if (ATUAL_H === h) { $('main').innerHTML = esqueleto(m); pintarRede(); } }, 90);
         const lento = setTimeout(() => { if (ATUAL_H === h && REDE === 'ok') { const d = document.createElement('div'); d.id = 'rede'; d.className = 'rede'; d.innerHTML = '<i aria-hidden="true"></i><p><b>Sinal fraco.</b> Esta tela ainda está carregando.</p>'; $('main').prepend(d); } }, 5000);
         let html;
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); clearTimeout(lento); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        if (quieto && (rascunho() || document.hidden)) return;
+        const abertos = quieto ? [...document.querySelectorAll('#main details')].map(x => x.open) : null;
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; if (abertos) { const D = document.querySelectorAll('#main details'); if (D.length === abertos.length) D.forEach((x, i) => { x.open = abertos[i]; }); } pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
@@ -2552,8 +2569,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function faixa() {
         const f = $('faixa'); if (!f) return;
         const d = PUB.dia, s = (PUB.sin && PUB.sin.ativos) || [], it = [];
-        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa', num(p[p.length - 1][1], 0), v]); }
-        if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar', num(p[p.length - 1][1], 4), v]); }
+        const de = d && d.data && d.data !== PG.agora().iso ? ` ${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '';   // número de outro dia leva a data
+        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa' + de, num(p[p.length - 1][1], 0), v]); }
+        if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length && d.dolar.anterior) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar' + de, num(p[p.length - 1][1], 4), v]); }
         s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
         let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
         const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Carteira Brasil hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
@@ -2583,7 +2601,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const tk = q.trim().toUpperCase().replace(/\.SA$/, '');
         const fvOp = { t: `Adicionar ${tk} aos favoritos`, sub: favLista().some(x => x.cod === tk) ? 'já está na lista · abrir' : 'Favoritos', go: () => { favAdd(tk, ''); location.hash = '#/favoritos'; render(); } };
         // código da B3 (PETR4, HGLG11) vem primeiro; ticker curto dos EUA (AAPL) entra no fim, para não atrapalhar a busca por palavras
-        if (/^[A-Z]{4}\d{1,2}B?$/.test(tk)) resB = [fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
+        if (/^[A-Z][A-Z0-9]{3}\d{1,2}B?$/.test(tk)) resB = [{ t: `Abrir ${tk}`, sub: 'Página da ação', go: () => { location.hash = '#/fundamentos?tk=' + tk; } }, fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
         selB = 0;
         $('search-res').innerHTML = resB.map((x, i) => `<li><button data-i="${i}" class="${i === 0 ? 'sel' : ''}"><span>${esc(x.t)}</span><span class="muted small">${esc(x.sub)}</span></button></li>`).join('') || '<li class="muted small" style="padding:8px">Nada encontrado.</li>';
         $('search-res').querySelectorAll('button').forEach(b => b.onclick = () => { fecharBusca(); resB[+b.dataset.i].go(); });
@@ -2644,7 +2662,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && Date.now() - ultOk > 5 * 6e4) renovar(); });
         // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
         setInterval(async () => {
-            if (!pregaoAberto() || document.hidden || !DADOS || renovando || !DB.ativos.length) return;
+            if (!pregaoAberto() || document.hidden || !DADOS || renovando) return;
+            try { await diaVivo(); faixa(); } catch (_) { }
+            if (['central', 'market'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus, dialog[open]')) await render(undefined, true).catch(() => { });
+            if (!DB.ativos.length) return;
             try { if (!await cotar()) { if (ultOk) rede('parado'); agendarRenovar(); return; } if (['visao', 'patrimonio', 'ativos', 'internacional'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus')) render(); } catch (_) { }
         }, 2 * 6e4);
     }
@@ -2706,3 +2727,30 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     abrirCasca();
     verificar();
 })();
+
+/* Tabelas mais largas que a tela (celular): a primeira coluna fica parada enquanto os números rolam, e a borda direita esmaece
+   enquanto houver coluna escondida. A regra é geral: vale para qualquer tabela do PRO que não caiba, sem mexer em cada tela. */
+(function () {
+    const rolador = t => { for (let a = t.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return a; } return null; };
+    const rgba = c => { const m = (c || '').match(/[\d.]+/g) || [0, 0, 0, 0]; return [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; };
+    // cor de fundo que o olho vê atrás de um elemento: sobe pelos pais somando as transparências até achar um fundo cheio
+    function fundo(el) { const cam = []; for (let a = el; a; a = a.parentElement) { const c = rgba(getComputedStyle(a).backgroundColor); if (c[3] > 0) cam.push(c); if (c[3] >= .99) break; }
+        let r = rgba(getComputedStyle(document.body).backgroundColor); if (cam.length && cam[cam.length - 1][3] >= .99) r = cam.pop();
+        for (let i = cam.length - 1; i >= 0; i--) { const c = cam[i]; r = [0, 1, 2].map(k => c[k] * c[3] + r[k] * (1 - c[3])); }
+        return `rgb(${r.slice(0, 3).map(Math.round).join(',')})`; }
+    const medir = r => { r.classList.toggle('lx-mais', r.scrollWidth - r.clientWidth - r.scrollLeft > 4); r.classList.toggle('lx-rolou', r.scrollLeft > 2); };
+    function varrer() {
+        const m = document.getElementById('main'); if (!m) return; const estreita = window.innerWidth <= 860, vistos = new Set();
+        m.querySelectorAll('table').forEach(t => { const r = estreita && t.offsetParent ? rolador(t) : null, larga = !!r && r.scrollWidth > r.clientWidth + 4;
+            if (!larga) { t.classList.remove('lx-fixa'); return; }
+            vistos.add(r); r.classList.add('lx-rola'); if (!r._lxRola) { r._lxRola = true; r.addEventListener('scroll', () => medir(r), { passive: true }); } medir(r);
+            const c1 = t.rows[0] && t.rows[0].cells[0], c2 = t.tBodies[0] && t.tBodies[0].rows[0] && t.tBodies[0].rows[0].cells[0];
+            if (!c1 || (!t.classList.contains('lx-fixa') && getComputedStyle(c1).position === 'sticky')) return;   // já tem coluna fixa própria
+            if (!t.classList.contains('lx-fixa')) { t.style.setProperty('--lx-fixa-bgh', fundo(c1)); t.style.setProperty('--lx-fixa-bg', fundo(c2 || c1)); t.classList.add('lx-fixa'); } });
+        m.querySelectorAll('.lx-rola').forEach(r => { if (!vistos.has(r)) r.classList.remove('lx-rola', 'lx-mais', 'lx-rolou'); });
+    }
+    let t0 = 0; const agendar = () => { clearTimeout(t0); t0 = setTimeout(varrer, 120); };
+    const ligar = () => { new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true }); window.addEventListener('resize', agendar); agendar(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+})();
+

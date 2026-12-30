@@ -77,7 +77,7 @@ TAREFAS = [
     ('monitor.yml', 'Monitor do site', {'teste': 'false'}, ('intervalo', 55), lambda: True),
     ('noticias.yml', None, {}, ('intervalo', 9), lambda: 6 <= AGORA.hour <= 23),
     ('curva.yml', None, {}, ('horarios', ['10:23', '13:23', '16:23', '18:23'], 120), lambda: UTIL),
-    ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '19:41'], 150), lambda: UTIL),
+    ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '13:11', '16:51', '19:41', '21:51'], 150), lambda: UTIL),  # 30/12/2026: logo depois de cada rodada de resultados do calendário (12h40, 16h40, 19h20 e 21h20)
     ('fechamento.yml', None, {'forcar': 'false'}, ('horarios', ['19:05'], 180), lambda: PREGAO),
     ('copom-pagina.yml', None, {}, ('horarios', ['07:33', '21:13'], 180), lambda: True),  # 17/12/2026: 21h13 pega a decisão das 18h30
     ('bcb.yml', None, {}, ('horarios', ['07:05', '10:05', '21:25'], 180), lambda: True),  # 20/12/2026: Selic, CDI e IPCA (IBGE 9h) → data/bcb.json
@@ -115,9 +115,6 @@ TAREFAS = [
     ('instagram.yml', 'Instagram kit', {'acao': 'kit', 'pecas': ''}, ('horarios', ['19:40'], 150), lambda: UTIL),
     ('instagram.yml', 'Instagram kit', {'acao': 'kit', 'pecas': 'antes leitura termo'}, ('horarios', ['08:25'], 150), lambda: True),
     ('instagram.yml', 'Instagram vigia-kit', {'acao': 'vigia-kit', 'pecas': ''}, ('horarios', ['09:05'], 90), lambda: True),
-    ('simulador-historico.yml', 'Simulador historico', {}, ('horarios', ['10:15'], 240), lambda: AGORA.weekday() == 5),
-    ('discord-simulador.yml', 'Discord simulador semana', {'acao': 'semana'}, ('horarios', ['09:35'], 180), lambda: AGORA.weekday() == 0),
-    ('discord-simulador.yml', 'Discord simulador ranking', {'acao': 'ranking'}, ('horarios', ['18:30'], 180), lambda: AGORA.weekday() == 4),
     ('discord-desafio.yml', 'Discord desafio revelar', {'acao': 'revelar'}, ('horarios', ['21:40'], 120), lambda: UTIL),
     ('instagram.yml', 'Instagram redes', {'acao': 'redes', 'pecas': ''}, ('horarios', ['18:05'], 180), lambda: AGORA.weekday() == 6),
     ('resumo-site.yml', 'Resumo semanal do site', {'enviar': 'true'}, ('horarios', ['11:07'], 360), lambda: AGORA.weekday() == 6),

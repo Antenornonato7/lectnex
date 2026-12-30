@@ -1,87 +1,41 @@
 {
-  "atualizado_em": "2026-12-29T16:50:00-03:00",
+  "atualizado_em": "2026-12-30T12:41:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-29",
-      "hora": "08h",
-      "pais": "BR",
-      "evento": "IGP-M de dezembro (FGV)",
-      "importancia": 1,
-      "anterior": "1,24% em nov (6,26% em 12 meses)",
-      "consenso": "0,39% (6,69% em 12 meses)",
-      "resultado": "0,43% (6,73% em 12 meses)",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Inflação no atacado e reajuste de aluguéis; peso menor que IPCA na curva.",
-      "tipo": "igp-m",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-29",
-      "hora": "09h",
-      "pais": "BR",
-      "evento": "PNAD Contínua — taxa de desemprego (IBGE)",
-      "importancia": 2,
-      "anterior": "5,1% (trimestre até out)",
-      "consenso": "5,0%",
-      "resultado": "5,0% (trimestre até nov)",
-      "impacto": {
-        "di": "volatil"
-      },
-      "nota": "Desemprego baixo reforça a leitura de mercado de trabalho apertado e juros altos por mais tempo.",
-      "tipo": "pnad",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-29",
-      "hora": "10h30",
-      "pais": "BR",
-      "evento": "Resultado primário do Governo Central (nov)",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": "déficit de R$ 9,1 bi",
-      "resultado": "déficit de R$ 9,06 bi",
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Números do Tesouro; déficit maior que o esperado tende a pressionar DIs longos e o real.",
-      "tipo": "governo-central",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-29",
-      "hora": "15h",
-      "pais": "US",
-      "evento": "Leilão de Treasuries de 7 anos",
-      "importancia": 1,
-      "anterior": null,
-      "consenso": null,
-      "resultado": "taxa de 4,985%, cauda de 1,5 bp e demanda de 2,30x (abaixo da média)",
-      "impacto": {
-        "wdo": "volatil",
-        "di": "volatil"
-      },
-      "nota": "Os leilões de 2 e 5 anos de ontem tiveram demanda abaixo da média; nova fraqueza tende a elevar os juros americanos.",
-      "tipo": "leilao-treasury",
-      "surpresa": null
-    },
     {
       "data": "2026-12-30",
       "hora": "08h30",
       "pais": "BR",
       "evento": "Estatísticas fiscais do BC — primário consolidado e dívida bruta (nov)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "déficit primário de R$ 49,1 bi (out)",
       "consenso": null,
-      "resultado": null,
+      "resultado": "déficit primário de R$ 12,4 bi; dívida bruta em 83,6% do PIB",
       "impacto": {
         "di": "volatil"
       },
-      "nota": "Dívida bruta em % do PIB é termômetro do risco fiscal na curva.",
+      "nota": "Itaú projeta déficit primário consolidado de R$ 8,2 bi (IstoÉ Dinheiro). Dívida bruta em % do PIB é termômetro do risco fiscal na curva.",
       "tipo": "fiscal-bcb",
       "surpresa": null
+    },
+    {
+      "data": "2026-12-30",
+      "hora": "10h30",
+      "pais": "BR",
+      "evento": "Novo Caged — emprego formal (nov)",
+      "importancia": 2,
+      "anterior": "+3.271 vagas (out)",
+      "consenso": "+27,5 mil vagas (mediana Projeções Broadcast)",
+      "resultado": "−12.751 vagas",
+      "impacto": {
+        "di": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Itaú projeta 25 mil vagas (17 mil com ajuste sazonal), segundo a IstoÉ Dinheiro. Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
+      "tipo": "caged",
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Emprego formal mais fraco que o esperado costuma reforçar apostas de juros menores e aliviar os DIs curtos."
+      }
     },
     {
       "data": "2026-12-30",
@@ -89,39 +43,25 @@
       "pais": "US",
       "evento": "PMI de Chicago (dez)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "57,4 (nov)",
       "consenso": null,
-      "resultado": null,
+      "resultado": "53,9",
       "impacto": {
         "wdo": "volatil"
       },
       "nota": "Termômetro da indústria do Meio-Oeste americano; sai às 9h45 de Nova York.",
       "tipo": "pmi-chicago",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-30",
-      "hora": "14h30",
-      "pais": "BR",
-      "evento": "Novo Caged — emprego formal (nov)",
-      "importancia": 2,
-      "anterior": "+3.271 vagas (out)",
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "di": "volatil",
-        "wdo": "volatil"
-      },
-      "nota": "Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
-      "tipo": "caged",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Indústria americana mais fraca que o previsto costuma pesar no DXY e nos Treasuries, o que tende a aliviar o WDO."
+      }
     },
     {
       "data": "2026-12-30",
       "hora": "16h",
       "pais": "US",
       "evento": "Ata do FOMC (reunião de 8 e 9/12)",
-      "importancia": 2,
+      "importancia": 3,
       "anterior": null,
       "consenso": null,
       "resultado": null,
@@ -129,7 +69,7 @@
         "wdo": "volatil",
         "di": "volatil"
       },
-      "nota": "Sai às 14h de Nova York; sinais sobre a trajetória dos juros nos EUA mexem no DXY e no WDO.",
+      "nota": "Sai às 14h de Nova York. Na reunião de dezembro o Fed subiu os juros e sinalizou mais altas em 2027 (Reuters); tom duro tende a fortalecer o DXY e o WDO.",
       "tipo": "ata-fomc",
       "surpresa": null
     },
@@ -203,6 +143,23 @@
       "surpresa": null
     },
     {
+      "data": "2027-01-03",
+      "hora": "22h45",
+      "pais": "CN",
+      "evento": "PMI industrial RatingDog/S&P Global da China (dez)",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "win": "volatil",
+        "wdo": "volatil"
+      },
+      "nota": "Sai na manhã de 4/1 em Pequim, antes da volta da B3; mexe com minério e Vale.",
+      "tipo": "pmi-china-privado",
+      "surpresa": null
+    },
+    {
       "data": "2027-01-04",
       "hora": "dia todo",
       "pais": "BR",
@@ -216,6 +173,72 @@
       },
       "nota": "Primeiro dia útil do mês; a rolagem para fevereiro concentra liquidez e pode distorcer a PTAX do dia.",
       "tipo": "vencimento-wdo",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-05",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "ISM industrial (dez)",
+      "importancia": 2,
+      "anterior": "55,4",
+      "consenso": "55,0",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Indústria americana aquecida reforça a aposta em novas altas de juros do Fed.",
+      "tipo": "ism-industrial",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-05",
+      "hora": "12h",
+      "pais": "US",
+      "evento": "JOLTS — vagas abertas (nov)",
+      "importancia": 2,
+      "anterior": "7,74 milhões",
+      "consenso": "7,75 milhões",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Sai junto com o ISM; mercado de trabalho firme sustenta juros altos nos EUA.",
+      "tipo": "jolts",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-06",
+      "hora": "07h",
+      "pais": "EU",
+      "evento": "Inflação da zona do euro, prévia (dez)",
+      "importancia": 2,
+      "anterior": "3,7%",
+      "consenso": "3,7%",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Núcleo: anterior e projeção de 2,4%. Mexe no euro e, por tabela, no DXY.",
+      "tipo": "inflacao-zona-euro",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-06",
+      "hora": "10h15",
+      "pais": "US",
+      "evento": "ADP — emprego privado (dez)",
+      "importancia": 1,
+      "anterior": "+76 mil",
+      "consenso": "+40 mil",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil"
+      },
+      "nota": "Prévia do payroll de 8/1.",
+      "tipo": "adp",
       "surpresa": null
     }
   ]

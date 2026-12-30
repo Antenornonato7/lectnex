@@ -134,8 +134,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       if (OUT) await p.screenshot({ path: `${OUT}/pro-div-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/favoritos'); await p.waitForTimeout(800);
       await p.fill('#fv-cod', 'aapl'); await p.fill('#fv-nota', 'comprar abaixo de 180'); await p.click('#fv-form button[type=submit]'); await p.waitForTimeout(900);
-      await p.keyboard.press('Control+k'); await p.fill('#search-q', 'petr4'); { const r = await p.textContent('#search-res'); r.includes('Adicionar PETR4 aos favoritos') ? ok('busca oferece "Adicionar PETR4 aos favoritos"') : erro('busca favoritos: ' + r); }
-      await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
+      await p.keyboard.press('Control+k'); await p.fill('#search-q', 'petr4'); { const r = await p.textContent('#search-res'); r.includes('Adicionar PETR4 aos favoritos') ? ok('busca oferece "Adicionar PETR4 aos favoritos"') : erro('busca favoritos: ' + r);
+        /^\s*Abrir PETR4/.test(r) ? ok('busca: Enter abre a Página da ação') : erro('busca, 1ª linha: ' + r.slice(0, 80)); }
+      await p.locator('#search-res button', { hasText: 'Adicionar PETR4' }).click(); await p.waitForTimeout(1200);
       { const tx = await p.textContent('#fv-tab'), nota = await p.inputValue('.fv-nota[data-cod="AAPL"]');
         tx.includes('AAPL') && tx.includes('US$ 200,00') && tx.includes('PETR4') && tx.includes('na carteira') && nota === 'comprar abaixo de 180' ? ok('Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)') : erro('favoritos: ' + tx.replace(/\s+/g, ' ').slice(0, 700)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-fav-1440.png`, fullPage: true });
@@ -190,7 +191,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         if (dl) { const fs = require('fs'), cam = await dl.path(), j = JSON.parse(fs.readFileSync(cam, 'utf8')); j.app === 'Lectnex PRO' && j.tabelas.pro_movimentacoes.length === 6 && j.tabelas.pro_trades.length === 14 && j.prefs ? ok('backup .json com 6 movimentações, 14 operações e preferências') : erro('backup: conteúdo ' + Object.keys(j.tabelas || {})); }
         else erro('backup não baixou'); }
       // Research
-      for (const [aba, txt] of [['fundamentos', 'Indicadores × mediana do setor'], ['screener', 'LECTNEX SCORE'], ['rankings', 'Top'], ['comparador', 'Mediana'], ['valuation', 'Sensibilidade do DCF'], ['resultados', 'Últimos resultados'], ['fiis', 'BTLG11'], ['etfs', 'Tracking difference']]) {
+      for (const [aba, txt] of [['fundamentos', 'Pontos fortes'], ['fundamentos?tk=PETR4&aba=balancos', 'Indicadores × mediana do setor'], ['screener', 'LECTNEX SCORE'], ['rankings', 'Top'], ['comparador', 'Mediana'], ['valuation', 'Sensibilidade do DCF'], ['resultados', 'Últimos resultados'], ['fiis', 'BTLG11'], ['etfs', 'Tracking difference']]) {
           await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
           const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
           if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
@@ -206,7 +207,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         await p.goto(BASE + '/pro/#/importacao'); await p.waitForTimeout(800); await p.setInputFiles('#im-file', cam); await p.waitForTimeout(600);
         const tx = await p.textContent('#im-prev'); tx.includes('já existe') && tx.includes('falta ativo') && tx.includes('Importar 2 lançamento') && tx.includes('ITSA4') ? ok('importação CSV: 2 prontas, 1 duplicada (PETR4), 1 sem ativo; ITSA4 será cadastrado') : erro('importação: ' + tx.replace(/\s+/g, ' ').slice(0, 400)); }
       // Market Intelligence
-      for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Por setor'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
+      for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Quem puxou o Ibovespa'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
           await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
           const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
           if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
@@ -257,6 +258,13 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       p.url().endsWith('#/patrimonio') ? ok('Alt+1 abre o primeiro favorito') : erro('Alt+1 não abriu o favorito: ' + p.url());
       await p.click('#side .t-fav [data-go="patrimonio"]').catch(() => erro('item de favorito sem clique')); await p.click('#fav-topo'); await p.waitForTimeout(300);
       (await p.textContent('#side')).includes('Favoritos') ? erro('favorito não saiu do menu') : ok('desfavoritar: a seção some do menu');
+      // relatórios: Brasil em reais e EUA em dólar, em blocos separados (antes somava os dois em reais pelo dólar de hoje)
+      await p.goto(BASE + '/pro/#/relatorios'); await p.waitForTimeout(1800);
+      { const t = await p.textContent('#rp-doc'), nb = await p.locator('#rp-doc [data-rp-bloco]').count();
+        nb === 2 ? ok('relatórios: dois blocos (Brasil e EUA)') : erro('relatórios: esperava 2 blocos, achei ' + nb);
+        /capital investido US\$ 1\.500,00/.test(t) ? ok('relatórios: EUA pelo custo em dólar (10 × US$ 150 = US$ 1.500,00)') : erro('relatórios: custo dos EUA em dólar ausente: ' + (t.match(/capital investido[^A-Z]{0,40}/g) || []).join(' | '));
+        const br = t.split('EUA EM DÓLAR')[0]; /AAPL/.test(br) ? erro('relatórios: AAPL apareceu no bloco Brasil') : ok('relatórios: AAPL fora do bloco Brasil');
+        /câmbio atual/.test(t) ? erro('relatórios ainda fala em conversão pelo câmbio atual') : ok('relatórios: sem conversão de dólar para real'); }
       // declaração anual: 10 AAPL a US$ 150 compradas em 01/09/2026 entram pelo dólar PTAX de venda daquele dia (R$ 5,60), não pelo do mês
       await p.goto(BASE + '/pro/#/ir-anual'); await p.waitForTimeout(2500);
       { const t = await p.textContent('#main');
