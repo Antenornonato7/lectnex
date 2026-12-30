@@ -153,6 +153,8 @@
         const ano = new Date().getFullYear(), q = (ind, ref) => fetch(`https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=1&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana&$filter=Indicador%20eq%20'${encodeURIComponent(ind)}'%20and%20DataReferencia%20eq%20'${ref}'`).then(r => r.ok ? r.json() : null).then(j => j && j.value && j.value[0]).catch(() => null);
         const inds = ['IPCA', 'Selic', 'PIB Total', 'Câmbio'];
         const L = await Promise.all(inds.flatMap(i => [q(i, ano), q(i, ano + 1)]));
+        // Banco Central sem resposta: vale a pesquisa que o robô do site guardou (data/focus.json), com a data dela
+        if (L.some(x => !x)) { const g = await pub('focus'), I = (g && g.indicadores) || {}; inds.forEach((i, k) => { const z = I[i] || I[i.replace(' Total', '')] || I[i.normalize('NFD').replace(/[\u0300-\u036f]/g, '')]; [ano, ano + 1].forEach((a, j) => { if (!L[k * 2 + j] && z && z.byYear && z.byYear[a] != null) L[k * 2 + j] = { Mediana: z.byYear[a], Data: z.date }; }); }); }
         return { ano, linhas: inds.map((i, k) => ({ i, a: L[k * 2], b: L[k * 2 + 1] })) };
     }
     // dias de decisão do Copom: 2026 (Comunicado 43.383) e 2027 (Comunicado 45.452, de 23/06/2026), mais o que data/copom-calendario.json trouxer.
@@ -164,7 +166,8 @@
     const copomFase = (cop, datas, hoje) => !cop ? null : cop.data > hoje || (cop.data === hoje && !cop.resultado) ? 'previa' : cop.resultado && !datas.some(d => d > cop.data && d < hoje) ? 'resultado' : 'velho';
     // blocos de juros da tela Agenda e juros (mod-agenda.js)
     async function macroBlocos(ctx) {
-        const [selicB, ipcaB, cdiB, ptax, F, cop, cur, cal, bcb] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb')]);
+        const [selicB, ipcaB, cdiB, ptaxB, F, cop, cur, cal, bcb, ptS] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb'), pub('ptax')]);
+        const ptax = ptaxB || (ptS && ptS.ultimo && ptS.ultimo.venda ? { valor: ptS.ultimo.venda, data: ctx.dBR(ptS.ultimo.data) } : null);
         // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
         const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
         const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
@@ -174,7 +177,7 @@
         let curva = '';
         if (u) { const A = pre(u), B = pre(a30), W = 720, G = 170, xs = A.map(x => x.anos), ys = [...A, ...B].map(x => x.taxa), x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.min(...ys) - .1, hi = Math.max(...ys) + .1, X = v => (v - x0) / ((x1 - x0) || 1) * W, Y = v => G - (v - lo) / (hi - lo) * G;
             const pl = (L, c, w) => `<polyline points="${L.map(x => `${X(x.anos).toFixed(1)},${Y(x.taxa).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>${L.map(x => `<circle cx="${X(x.anos).toFixed(1)}" cy="${Y(x.taxa).toFixed(1)}" r="3" fill="${c}" stroke="none"><title>${ctx.esc(x.titulo)}: ${ctx.num(x.taxa, 2)}%</title></circle>`).join('')}`;
-            curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 28}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
+            curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 36}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
                 ${svgTxt(-6, (Y(hi) + 4).toFixed(1), ctx.num(hi, 1) + '%', 'end')}${svgTxt(-6, (Y(lo) + 4).toFixed(1), ctx.num(lo, 1) + '%', 'end')}${svgTxt(0, G + 20, ctx.num(x0, 1) + ' ano')}${svgTxt(W, G + 20, ctx.num(x1, 1) + ' anos', 'end')}</svg>`; }
         const v = x => x ? Number(x.valor) : null;
         return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
