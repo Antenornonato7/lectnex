@@ -26,19 +26,21 @@
     const MX = { FORA, mov, comum, puxadores };
     if (typeof module !== 'undefined' && module.exports) { module.exports = MX; return; }
 
-    const S = { q: {}, H: null, B: null, lido: 0, falhou: false, indo: null }, BR = { timeZone: 'America/Sao_Paulo' };
+    const S = { q: {}, H: null, B: null, ibov: null, lido: 0, falhou: false, indo: null }, BR = { timeZone: 'America/Sao_Paulo' };
     const PG = () => raiz.LXPregao, dm = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`, isoDe = ms => new Date(ms).toLocaleDateString('sv-SE', BR), hh = ms => new Date(ms).toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, BR)).replace(':', 'h');
     async function buscar(ctx) {
         const M = raiz.LXPRO_MERCADO, MP = raiz.LXPRO_MAPA;
         await Promise.all([
-            (async () => { const q = await M.cotas(ctx, FORA.map(x => x[0])).catch(() => ({})), n = Object.entries(q || {}).filter(([, v]) => v && isFinite(v.preco)); n.forEach(([k, v]) => { S.q[k] = v; }); S.falhou = !n.length; })(),
+            (async () => { const q = await M.cotas(ctx, FORA.map(x => x[0])).catch(() => ({})), n = Object.entries(q || {}).filter(([, v]) => v && v.preco > 0); n.forEach(([k, v]) => { S.q[k] = v; }); S.falhou = !n.length; })(),
             M.diario(ctx).then(h => { if (Object.keys(h).length) S.H = h; }).catch(() => { }),
             (async () => {
                 const B = await MP.base(ctx).catch(() => null); if (!B) return; S.B = B;
                 // no pregão, o preço de agora; fora dele, o arquivo do último pregão já é o fechamento
                 const E = PG().agora(), s = PG().sessao(E.iso), vale = s && E.min >= s.abre + 15 && (B.pregao < E.iso || E.min <= s.fecha + 30);
                 if (vale && (!B.pediu || Date.now() - B.pediu > 5 * 6e4)) { B.pediu = Date.now(); await MP.vivo(ctx, B, Object.values(B.A).filter(x => x.pt).map(x => x.t)); }
-                B.ibov = MP.ibovDe(ctx, B) || B.ibov;
+                // o índice do mesmo dia: o do pregão (o número da faixa do topo) ou, sem ele, o do arquivo de cotações
+                const dia = B.vivo ? isoDe(B.vivo) : B.pregao, D = [ctx.PUB.dia, ctx.PUB.arq].find(x => x && x.data === dia && x.ibov && x.ibov.anterior && (x.ibov.pontos || []).length);
+                S.ibov = D ? { p: D.ibov.pontos[D.ibov.pontos.length - 1][1], ant: D.ibov.anterior } : MP.ibovDe(ctx, B) || S.ibov;
             })()
         ]);
         S.lido = Date.now();
@@ -47,7 +49,7 @@
 
     const sinal = (v, z) => v > z ? '+' : v < -z ? '−' : '';
     function linhaFora(ctx, [s, nome, sub, serie, casas], ult) {
-        const q = S.q[s], m = mov(s, q), dia = comum(S.H, serie), w = dia && m != null ? Math.min(1, Math.abs(m) / (2 * dia)) * 50 : 0;
+        const q = S.q[s], m = mov(s, q), dia = comum(S.H, serie), w = dia && m != null ? Math.min(1, Math.abs(m) / (1.5 * dia)) * 50 : 0;
         const vt = m == null ? '—' : s === '^TNX' ? `${sinal(m, .0049)}${ctx.num(Math.abs(m), 2)} p.p.` : `${sinal(q.var, .0049)}${ctx.num(Math.abs(q.var), 2)}%`, parou = q && q.quando && ult - q.quando > 36e5;
         return `<li class="mx-l"><span class="mx-n"><b>${ctx.esc(nome)}</b><small>${ctx.esc(sub)}${parou ? ` · ${isoDe(q.quando) === isoDe(ult) ? '' : dm(isoDe(q.quando)) + ' '}${hh(q.quando)}` : ''}</small></span><span class="mx-p num">${q ? ctx.num(q.preco, casas) + (s === '^TNX' ? '%' : '') : '—'}</span>
             <span class="mx-b" aria-hidden="true">${w ? `<i class="${m >= 0 ? 'pos' : 'neg'}" style="width:${Math.max(2, w).toFixed(1)}%"></i>` : ''}</span><b class="mx-v num ${m == null ? 'muted' : ctx.cls(m)}">${vt}</b></li>`;
@@ -59,8 +61,8 @@
             ${tem || !S.lido ? `<ol class="mx-f">${tem ? FORA.map(x => linhaFora(ctx, x, ult)).join('') : FORA.map(() => '<li class="mx-l"><span class="mx-esq"></span></li>').join('')}</ol>` : '<p class="small muted">As cotações lá de fora não responderam. Nova tentativa em 1 minuto.</p>'}</section>`;
     }
     function dentro(ctx) {
-        const B = S.B, P = B && B.ibov ? puxadores(B.A, B.ibov.ant) : null; if (!P) return S.lido ? '' : '<section class="mx-c"><div class="mx-h"><h3>Quem puxa o Ibovespa</h3></div><div class="mx-esq" style="height:120px"></div></section>';
-        const dia = B.vivo ? isoDe(B.vivo) : B.pregao, hoje = PG().agora().iso, E = PG().estado(), agora = dia === hoje && E.aberto, tot = B.ibov.p - B.ibov.ant, mx = Math.max(...[...P.sobe, ...P.cai].map(p => Math.abs(p.v)), 1);
+        const B = S.B, P = B && S.ibov ? puxadores(B.A, S.ibov.ant) : null; if (!P) return S.lido ? '' : '<section class="mx-c"><div class="mx-h"><h3>Quem puxa o Ibovespa</h3></div><div class="mx-esq" style="height:120px"></div></section>';
+        const dia = B.vivo ? isoDe(B.vivo) : B.pregao, hoje = PG().agora().iso, E = PG().estado(), agora = dia === hoje && E.aberto, tot = S.ibov.p - S.ibov.ant, mx = Math.max(...[...P.sobe, ...P.cai].map(p => Math.abs(p.v)), 1);
         const pt = v => `${Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : ''}${ctx.num(Math.abs(v), 0)}`, pag = raiz.LXPRO_MAPA.pagina;
         const col = (L, c, nome) => `<div class="mx-pc"><span class="ct-lbl">${nome}</span>${L.length ? L.map(p => `<a class="mx-pl" href="${pag(p.t)}" title="${ctx.esc(p.nome)}"><b class="mono">${ctx.esc(p.t)}</b><span class="mx-pb" aria-hidden="true"><i class="${c}" style="width:${Math.max(3, Math.abs(p.v) / mx * 100).toFixed(0)}%"></i></span><small class="num">${p.d1 > 0 ? '+' : '−'}${ctx.num(Math.abs(p.d1), 1)}%</small><b class="num ${c}">${pt(p.v)}</b></a>`).join('') : '<p class="small muted">Nenhuma.</p>'}</div>`;
         return `<section class="mx-c"><div class="mx-h"><h3>Quem ${agora ? 'puxa' : 'puxou'} o Ibovespa</h3><span class="small muted num">${dia === hoje ? (agora && B.vivo ? hh(B.vivo) : 'hoje') : dm(dia)} · <b class="${ctx.cls(tot)}">${pt(tot)} pontos</b></span></div>
@@ -70,6 +72,6 @@
     raiz.LXPRO_MEXE = {
         ler,
         html: ctx => `<div class="mx-t"><h2>O que está mexendo agora</h2></div><div class="mx-g">${fora(ctx)}${dentro(ctx)}</div>
-            <p class="small muted mx-nota">Preços com cerca de 15 min de atraso. Barra cheia: movimento bem maior que o de um dia comum daquele ativo.</p>`
+            <p class="small muted mx-nota">Atraso de cerca de 15 min. Barra cheia: dia bem fora do comum.</p>`
     };
 })(typeof window !== 'undefined' ? window : globalThis);
