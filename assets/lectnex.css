@@ -1059,3 +1059,4 @@ html:not(.dark) .ft-uma [class*="bg-emerald-500/15"] { color: #065F46; }
 .rd-volta { display: flex; width: max-content; align-items: center; gap: 6px; min-height: 32px; font: 600 14px/20px var(--lx-font-body); color: var(--lx-accent-text); } .rd-volta:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) { .rd-topo h1 { font-size: 26px; line-height: 32px; } .rd-topo p { font-size: 15px; line-height: 22px; } }
 @media (min-width: 1024px) { .ft-g3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rd-discord { color: #4752C4; } .dark .rd-discord { color: #8A93F8; }

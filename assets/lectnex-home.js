@@ -302,7 +302,7 @@
     /* ---------- notícias no gráfico grande: um ponto na hora de cada notícia sobre o ativo; um toque mostra a manchete ---------- */
     let NT_ABERTA = null; // url da notícia aberta: o gráfico é redesenhado a cada minuto e a manchete continua aberta
     function pontosNoticia(a, d, box, X, Y, W, t2m) {
-        const pts = d.pontos, ini = t2m(pts[0][0]), fim = t2m(pts[pts.length - 1][0]) + 5;
+        const pts = d.pontos, ini = t2m(pts[0][0]), semFim = a.id === 'IBOV' && LX.trechoSemBarras(pts), fim = t2m(pts[pts.length - (semFim ? 2 : 1)][0]) + 5;   // sem barras de 16h55 a 17h55 não há linha onde pôr o ponto
         const casa = n => a.acao ? (n.tickers || []).includes(a.id) : (n.ativos || []).includes(a.id === 'IBOV' ? 'WIN' : 'WDO');
         const nh = (MKT.noticias || []).filter(n => n && n.publicado && n.url && (!LX.noticiaNaHome || LX.noticiaNaHome(n)) && casa(n) && diaDe(new Date(n.publicado)) === d.data);
         const gs = (LX.agruparNoticias ? LX.agruparNoticias(nh) : nh.map(n => ({ principal: n, outras: [], alto: n.impacto === 'alto' })));

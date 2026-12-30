@@ -174,7 +174,7 @@
                 <a href="https://discord.gg/kM6YcQA82P" target="_blank" rel="noopener" onclick="window.LX&&LX.track&&LX.track('discord_clique',{local:'diario'})" class="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 border-t border-slate-200 dark:border-lect-borderDark bg-[#5865F2]/5 hover:bg-[#5865F2]/10 group">
                     <i class="ph-fill ph-discord-logo text-xl text-[#5865F2] dark:text-[#8A93F8]"></i>
                     <span class="text-sm"><strong>Troque ideias sobre o seu dia</strong> no #diario-de-trades da comunidade Lectnex no Discord.</span>
-                    <span class="ml-auto font-mono text-[11px] font-bold text-[#5865F2] dark:text-[#8A93F8] group-hover:underline">Entrar grátis →</span>
+                    <span class="ml-auto font-mono text-[11px] font-bold rd-discord group-hover:underline">Entrar grátis →</span>
                 </a>
             </section>
 
@@ -657,7 +657,7 @@
                     const k = dvYM + '-' + String(d).padStart(2, '0'), v = map[k], biz = LX.isBusinessDay(new Date(y, m - 1, d));
                     const a = v == null ? 0 : 0.2 + 0.8 * Math.abs(v) / maxAbs;
                     const bg = v == null ? '' : `background:${v >= 0 ? `rgba(16,185,129,${a})` : `rgba(225,29,72,${a})`}`;
-                    cal += `<div class="h-11 p-1 border ${v == null ? (biz ? 'border-slate-200 dark:border-lect-borderDark' : 'border-transparent opacity-40') : 'border-transparent text-white'} ${k === LX.iso(pdToday) ? 'ring-2 ring-lect-orange' : ''}" style="${bg}" title="${v == null ? '' : LX.brl(v) + (st.days[k].close ? ` · disciplina ${st.days[k].close.nota}/5` + (st.days[k].close.licao ? ' · ' + LX.esc(st.days[k].close.licao) : '') : '')}"><span class="block ${v == null ? 'text-slate-400' : 'font-bold'}">${d}</span>${v == null ? '' : `<span class="block text-[10px] leading-tight truncate">${v >= 0 ? '+' : '−'}${LX.num(Math.abs(v), 0)}</span>`}</div>`;
+                    cal += `<div class="h-11 p-1 border ${v == null ? (biz ? 'border-slate-200 dark:border-lect-borderDark' : 'border-transparent') : 'border-transparent text-white'} ${k === LX.iso(pdToday) ? 'ring-2 ring-lect-orange' : ''}" style="${bg}" title="${v == null ? '' : LX.brl(v) + (st.days[k].close ? ` · disciplina ${st.days[k].close.nota}/5` + (st.days[k].close.licao ? ' · ' + LX.esc(st.days[k].close.licao) : '') : '')}"><span class="block ${v == null ? 'text-slate-400' : 'font-bold'}">${d}</span>${v == null ? '' : `<span class="block text-[10px] leading-tight truncate">${v >= 0 ? '+' : '−'}${LX.num(Math.abs(v), 0)}</span>`}</div>`;
                 }
                 $('dv-cal').innerHTML = cal + '</div>';
                 // IR
@@ -1341,10 +1341,13 @@
         bts.forEach(b => b.addEventListener('click', () => { const s = secs.find(x => x.dataset.aba === b.dataset.aba); history.replaceState(null, '', '#' + s.id); abrir(b.dataset.aba, null, true); }));
         window.addEventListener('hashchange', () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); });
         document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.getElementById(a.getAttribute('href').slice(1)); const s = el && el.closest('section[data-aba]'); if (s && s.classList.contains('hidden')) abrir(s.dataset.aba, el, false); }, true);
-        ajustaTopo(); window.addEventListener('resize', ajustaTopo, { passive: true });
+        window.addEventListener('resize', ajustaTopo, { passive: true });
         const h = deHash(); let ini = 'plano'; try { ini = localStorage.getItem('lx-fu-aba') || 'plano'; } catch (_) { }
         if (!bts.some(b => b.dataset.aba === ini)) ini = 'plano';
         abrir(h ? h.aba : ini, h ? h.el : null, !!h);
+        // o cabeçalho só é montado depois deste script: com ele pronto, as abas param logo abaixo dele, e não atrás, e a rolagem é refeita
+        const comCabecalho = () => { ajustaTopo(); if (h) abrir(h.aba, h.el, true); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(comCabecalho)); else comCabecalho();
     })();
     </script>
 </body>
