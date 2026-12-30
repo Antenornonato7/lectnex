@@ -204,7 +204,7 @@ def alerta_celular(final):
     return ENVIADAS
 
 
-RESULTADOS = {}  # {'data', 'itens'}: número do dado lido na fonte oficial antes da coleta do calendário (coletor/caged.py)
+RESULTADOS = {}  # {'data', 'itens'}: número do dado lido na fonte oficial antes da coleta do calendário (coletor/resultados.py)
 MERCADO = {}  # série de 5 min do dia (Ibovespa e dólar) + reação 30 min depois de cada manchete
 
 
@@ -264,13 +264,14 @@ def atualizar_mercado():
 
 
 def ler_resultados():
-    """Número do Caged direto da fonte oficial, em dia de Caged (coletor/caged.py). Falha aqui não atrapalha as notícias."""
+    """Números do dia direto da fonte oficial (coletor/resultados.py). Falha de um robô não atrapalha o outro nem as notícias."""
     global RESULTADOS
-    try:
-        import caged
-        RESULTADOS = caged.rodar(RESULTADOS)
-    except Exception as e:
-        print(f'::warning::Caged: {e.__class__.__name__}: {e}')
+    for nome in ('caged', 'ipca'):
+        try:
+            import resultados
+            RESULTADOS = resultados.rodar(RESULTADOS, __import__(nome))
+        except Exception as e:
+            print(f'::warning::{nome}: {e.__class__.__name__}: {e}')
 
 
 def carregar_estado():

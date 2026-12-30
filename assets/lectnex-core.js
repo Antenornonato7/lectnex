@@ -1367,7 +1367,7 @@
     /* Reação do dia: o que o Ibovespa e o dólar fizeram nos 30 min depois de um dado de hoje (mercado.dados, coletor/reacao_dia.py).
        reacaoDe acha a medida de um evento da agenda; reacaoHTML escreve a frase. Sem medida, nada aparece. */
     LX.reacaoDe = (mercado, e) => mercado && e && mercado.data === e.data && (mercado.dados || []).find(r => r.tipo === e.tipo && r.pais === e.pais && r.hora === e.hora) || null;
-    /* Resultado que um robô leu na fonte oficial (hoje, só o Caged: coletor/caged.py) antes de a coleta do calendário passar.
+    /* Resultado que um robô leu na fonte oficial (coletor/resultados.py: Caged e IPCA) antes de a coleta do calendário passar.
        vivo: "resultados" do noticias-agora.json. O calendário manda: com resultado lá, o evento volta como veio. */
     LX.comResultado = (vivo, e) => {
         if (!e || (e.resultado != null && e.resultado !== '') || !vivo || vivo.data !== e.data) return e;

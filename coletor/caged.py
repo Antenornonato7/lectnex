@@ -1,8 +1,6 @@
 """Novo Caged direto da fonte: o saldo de vagas entra no site minutos depois de o Ministério do Trabalho e Emprego publicar.
 
-coletor/noticias.py chama rodar() a cada 2,5 min e grava a resposta em "resultados" no noticias-agora.json (branch 'ao-vivo').
-A página só usa esse número enquanto data/calendario.json não tem o resultado (LX.comResultado em assets/lectnex-core.js): a tarefa
-"Resultados do calendário" (12h40 e 16h40) continua sendo o registro oficial. Este robô nunca grava o calendário.
+Quando olhar, onde gravar e por que o calendário continua mandando: coletor/resultados.py (parte comum com o robô do IPCA).
 
 Fonte: página "Novo Caged" do gov.br e o Sumário Executivo (PDF) do mês. O robots.txt do gov.br libera essa área; o conteúdo é
 CC BY-ND 3.0, por isso o nome da fonte vai junto do número. Só olha em dia de Caged na agenda.
@@ -25,17 +23,17 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-BRT = dt.timezone(dt.timedelta(hours=-3))
+import resultados
+from resultados import BRT
+
 RAIZ = 'https://www.gov.br/trabalho-e-emprego/'
 PAGINA = RAIZ + ('pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/'
                  'estatisticas-trabalho/novo-caged')
-FONTE = 'Ministério do Trabalho e Emprego'
+TIPO, NOME, FONTE = 'caged', 'Caged', 'Ministério do Trabalho e Emprego'
+ANTES_DA_HORA = True   # o Ministério muda o horário e a agenda pode estar errada
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; LectnexBot/1.0; +https://lectnex.com.br/)'}
 MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
-INICIO, FIM = dt.time(8, 0), dt.time(20, 0)
-RITMO_H = 3         # nas 3 h depois do horário marcado olha em toda rodada (2,5 min); fora disso, uma vez a cada 10 min
 MAIOR = 1_500_000   # nenhum mês chegou perto disso (o pior, abril de 2020, ficou abaixo de 1 milhão)
-_ultima = None      # última vez que olhou a fonte neste processo
 
 
 def sem_acento(s):
@@ -152,53 +150,14 @@ def buscar(ref, base=PAGINA):
     return r
 
 
-def evento_de_hoje(eventos, dia):
-    return next((e for e in eventos if e.get('data') == dia and e.get('tipo') == 'caged' and e.get('pais', 'BR') == 'BR'), None)
-
-
-def hora_marcada(ev, agora):
-    m = re.match(r'^(\d{1,2})h(\d{2})?$', ev.get('hora') or '')
-    return agora.replace(hour=int(m[1]), minute=int(m[2] or 0), second=0, microsecond=0) if m else None
-
-
-def vez_de_olhar(ev, agora, ultima):
-    """Antes da hora marcada também olha (a cada 10 min): o Ministério muda o horário e a agenda pode estar errada."""
-    if not INICIO <= agora.time() <= FIM:
-        return False
-    t = hora_marcada(ev, agora)
-    perto = t and t <= agora <= t + dt.timedelta(hours=RITMO_H)
-    return bool(perto) or ultima is None or agora - ultima >= dt.timedelta(minutes=10)
-
-
-def rodar(antes, arq='data/calendario.json', agora=None, busca=None):
-    """antes: o "resultados" que já está no ar. Devolve o de agora ({'data', 'itens'}); fora do dia, vazio."""
-    global _ultima
-    agora = agora or dt.datetime.now(BRT)
-    dia = agora.date().isoformat()
-    antes = antes if (antes or {}).get('data') == dia else {}
-    ev = evento_de_hoje(json.load(open(arq, encoding='utf-8')).get('eventos') or [], dia)
-    if not ev or antes.get('itens') or ev.get('resultado') not in (None, '') or not vez_de_olhar(ev, agora, _ultima):
-        return antes
-    ref = referencia(ev)
-    if not ref:
-        print('::warning::Caged: o nome do evento não diz o mês do dado. O site segue aguardando.')
-        return antes
-    _ultima = agora
-    r = (busca or buscar)(ref)
-    if not r:
-        return antes
-    item = {'tipo': 'caged', 'pais': 'BR', 'resultado': milhar(r['saldo']) + ' vagas', 'fonte': FONTE, 'visto': agora.strftime('%Hh%M')}
-    d = direcao(r['saldo'], ev.get('consenso'))
-    if d:
-        item['surpresa'] = {'direcao': d}
-    print(f"Caged no ar: {item['resultado']} ({r['admissoes']} admissões − {r['desligamentos']} desligamentos)")
-    return {'data': dia, 'itens': [item]}
+def item(r, ev):
+    return {'resultado': milhar(r['saldo']) + ' vagas', 'direcao': direcao(r['saldo'], ev.get('consenso'))}
 
 
 def main(args):
     hoje = dt.datetime.now(BRT).date().isoformat()
     if '--hoje' in args:
-        ev = evento_de_hoje(json.load(open('data/calendario.json', encoding='utf-8')).get('eventos') or [], hoje)
+        ev = resultados.evento_de_hoje(json.load(open('data/calendario.json', encoding='utf-8')).get('eventos') or [], hoje, TIPO)
         return 0 if ev and ev.get('resultado') in (None, '') else 1
     ref = mes_da_pagina(baixar(PAGINA)[0].decode('utf-8', 'replace'))
     r = buscar(ref) if ref else None

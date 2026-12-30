@@ -10,6 +10,7 @@ Escrito em 30/12/2026. Horários de Brasília.
 | Dólar à vista | Yahoo e AwesomeAPI | até 1 min | 2,5 min e 30 s | branch `ao-vivo` e navegador |
 | Reação aos dados do dia | conta do site | 30 min depois do dado + 15 min da fonte | a cada 2,5 min | `coletor/reacao_dia.py` → `mercado.dados` |
 | Número do Novo Caged | Ministério do Trabalho e Emprego (gov.br) | 11 a 13 min depois do anúncio (30/11 e 30/12/2026) | a cada 2,5 min, só em dia de Caged | `coletor/caged.py` → `resultados`, até o calendário trazer o resultado |
+| Número do IPCA | IBGE (API do SIDRA, tabela 1737) | na hora marcada, 9h; em fev/2021 a API atrasou 1h45 (IPCA-15) | a cada 2,5 min, só em dia de IPCA e a partir das 9h | `coletor/ipca.py` → `resultados`, até o calendário trazer o resultado |
 | Termômetro (carteira do Ibovespa) | Yahoo Finance | 15 min | a cada hora | `data/amplitude.json` |
 
 O branch `ao-vivo` é lido por raw.githubusercontent.com, que guarda cada arquivo por até 5 min. Esse tempo soma ao da tabela.
