@@ -87,9 +87,10 @@ def main():
                 if a is None or v is None or abs(a - velho[k]) > TOLERA:
                     continue
                 r[k] = v
-                r.pop(k + '_abertura', None)
                 if fechado:
                     r[k + '_abertura'] = True
+                else:
+                    r.pop(k + '_abertura', None)
                 mudancas.append({'id': r['id'], 'ativo': k, 'antes': velho[k], 'depois': v, 'abertura': fechado, 'abertura_antes': bool(velho.get(k + '_abertura')), 'fonte': nome})
                 break
             else:

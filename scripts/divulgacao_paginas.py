@@ -107,9 +107,9 @@ def pagina(r, nome, tipo, outras):
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Divulgado em {DIAS_SEMANA[dia.weekday()]}, {br(dia, True)}{" às " + e(r["hora"]) + " (Brasília)" if r.get("hora") else ""}. O resultado {sup_txt}{" (" + e(r["consenso"]) + ")" if r.get("consenso") else ""}.</p>
             <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {kpi("Saiu", e(r.get("resultado") or "—"))}{kpi("Consenso", e(r.get("consenso") or "—"), "text-slate-500")}
-                {kpi(f"Ibovespa à vista em {janela} · 1 obs", pct(r.get("win")) + ("*" if r.get("win_abertura") else ""), cor(r.get("win")))}{kpi(f"Dólar à vista em {janela} · 1 obs", pct(r.get("wdo")), cor(r.get("wdo")))}
+                {kpi(f"Ibovespa à vista em {janela} · 1 obs", pct(r.get("win")) + ("*" if r.get("win_abertura") else ""), cor(r.get("win")))}{kpi(f"Dólar à vista em {janela} · 1 obs", pct(r.get("wdo")) + ("*" if r.get("wdo_abertura") else ""), cor(r.get("wdo")))}
             </div>
-            <p class="mt-2 font-mono text-[11px] text-slate-500">DI de 2 anos no dia: <strong class="{cor(r.get("di_bps"), True)}">{bps(r.get("di_bps")) if "di_bps" in r and r.get("di_bps") is not None else (r.get("di_obs") or "medido no pregão seguinte")}</strong>{" · * bolsa fechada na hora do dado: inclui o gap da abertura" if r.get("win_abertura") else ""}</p>
+            <p class="mt-2 font-mono text-[11px] text-slate-500">DI de 2 anos no dia: <strong class="{cor(r.get("di_bps"), True)}">{bps(r.get("di_bps")) if "di_bps" in r and r.get("di_bps") is not None else (r.get("di_obs") or "medido no pregão seguinte")}</strong>{" · * bolsa e câmbio fechados na hora do dado: inclui o gap da abertura" if r.get("wdo_abertura") else " · * bolsa fechada na hora do dado: inclui o gap da abertura" if r.get("win_abertura") else ""}</p>
         </div></section>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
             {grafico(r["data"], r.get("hora"))}

@@ -69,6 +69,7 @@ jobs:
           python3 tests/vigia_dominios.py
           python3 tests/vigia_aviso.py
           python3 tests/cambio_noticias.py
+          python3 tests/reacao_barras.py
           python3 tests/compilar_css.py
           python3 tests/modelos_guarda.py
       - name: Abrir todas as páginas

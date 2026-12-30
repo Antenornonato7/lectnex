@@ -1,5 +1,5 @@
 {
- "metodo": "Variação do último preço antes da divulgação até 30 min depois (ou a abertura seguinte). WIN pelo Ibovespa à vista, WDO pelo dólar à vista (BRL=X). Cotações de 5 min do Yahoo Finance. Registros com \"janela\": \"1h\" (antes de set/2026) usam barras de 1 hora: do último preço antes até 1 hora depois.",
+ "metodo": "Variação do último preço antes da divulgação (barra de 5 min que termina até a hora do dado) até 30 min depois (ou a abertura seguinte). WIN pelo Ibovespa à vista, WDO pelo dólar à vista (BRL=X). Cotações de 5 min do Yahoo Finance. Registros com \"janela\": \"1h\" (antes de set/2026) usam barras de 1 hora: do último preço antes até 1 hora depois.",
  "registros": [
   {
    "id": "2024-11-01|09h30|payroll",
@@ -1642,7 +1642,7 @@
    "surpresa": "acima",
    "win": -0.378,
    "win_abertura": true,
-   "wdo": 0.137,
+   "wdo": 0.286,
    "di_bps": -8.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1658,9 +1658,10 @@
    "surpresa": "abaixo",
    "win": 0.154,
    "win_abertura": true,
-   "wdo": 0.027,
+   "wdo": 0.006,
    "di_bps": 18.1,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-09-11|09h30|cpi-eua",
@@ -1674,7 +1675,7 @@
    "surpresa": "em linha",
    "win": 0.154,
    "win_abertura": true,
-   "wdo": -0.596,
+   "wdo": -0.486,
    "di_bps": 18.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1688,8 +1689,8 @@
    "resultado": "alta para 3,75%–4,00%",
    "consenso": null,
    "surpresa": null,
-   "win": -0.126,
-   "wdo": 0.309,
+   "win": -0.123,
+   "wdo": 0.142,
    "di_bps": -6.8,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1721,9 +1722,10 @@
    "surpresa": "acima",
    "win": -0.352,
    "win_abertura": true,
-   "wdo": 0.021,
+   "wdo": -0.302,
    "di_bps": 1.7,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-10-02|09h30|payroll",
@@ -1737,7 +1739,7 @@
    "surpresa": "abaixo",
    "win": 0.234,
    "win_abertura": true,
-   "wdo": -0.035,
+   "wdo": -0.113,
    "di_bps": null,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
    "di_obs": "não medido: a curva saltou em 05/10 por outro motivo (ver lectnex.com.br/juros/)"
@@ -1754,9 +1756,10 @@
    "surpresa": "acima",
    "win": 0.472,
    "win_abertura": true,
-   "wdo": 0.102,
+   "wdo": -0.281,
    "di_bps": 10.2,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-10-14|09h30|cpi-eua",
@@ -1770,7 +1773,7 @@
    "surpresa": "em linha",
    "win": -0.327,
    "win_abertura": true,
-   "wdo": -0.056,
+   "wdo": 0.347,
    "di_bps": 9.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1784,8 +1787,8 @@
    "resultado": "manutenção em 3,75%–4,00%",
    "consenso": null,
    "surpresa": null,
-   "win": 0.454,
-   "wdo": -0.167,
+   "win": 0.202,
+   "wdo": -0.028,
    "di_bps": -8.2,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1813,7 +1816,7 @@
    "consenso": "7,1 milhões",
    "surpresa": "acima",
    "win": null,
-   "wdo": 0.056,
+   "wdo": 0.131,
    "di_bps": -5.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1844,8 +1847,8 @@
    "resultado": "86 mil",
    "consenso": "69 mil",
    "surpresa": null,
-   "win": 0.142,
-   "wdo": 0.073,
+   "win": 0.012,
+   "wdo": 0.016,
    "di_bps": -18.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1859,8 +1862,8 @@
    "resultado": "54,5",
    "consenso": "54,8",
    "surpresa": null,
-   "win": 0.118,
-   "wdo": 0.069,
+   "win": 0.045,
+   "wdo": -0.011,
    "di_bps": -18.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1874,8 +1877,8 @@
    "resultado": "121,3 mil",
    "consenso": "150 mil",
    "surpresa": "abaixo",
-   "win": -0.142,
-   "wdo": -0.185,
+   "win": 0.075,
+   "wdo": -0.148,
    "di_bps": -18.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1891,7 +1894,7 @@
    "surpresa": "em linha",
    "win": 0.076,
    "win_abertura": true,
-   "wdo": 0.351,
+   "wdo": 0.004,
    "di_bps": -14.6,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1907,7 +1910,7 @@
    "surpresa": "abaixo",
    "win": 0.076,
    "win_abertura": true,
-   "wdo": 0.351,
+   "wdo": 0.004,
    "di_bps": -14.6,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1921,8 +1924,8 @@
    "resultado": "4,1%",
    "consenso": "4,2%",
    "surpresa": "abaixo",
-   "win": 0.097,
-   "wdo": 0.255,
+   "win": -0.017,
+   "wdo": 0.215,
    "di_bps": -6.4,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1936,8 +1939,8 @@
    "resultado": "165 mil",
    "consenso": "65 mil",
    "surpresa": "acima",
-   "win": 0.097,
-   "wdo": 0.255,
+   "win": -0.017,
+   "wdo": 0.215,
    "di_bps": -6.4,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -1951,8 +1954,8 @@
    "resultado": "0,4%",
    "consenso": "0,3%",
    "surpresa": "acima",
-   "win": 0.097,
-   "wdo": 0.255,
+   "win": -0.017,
+   "wdo": 0.215,
    "di_bps": -6.4,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2000,8 +2003,8 @@
    "resultado": "0,4%",
    "consenso": "0,3%",
    "surpresa": "acima",
-   "win": -0.255,
-   "wdo": 0.18,
+   "win": -0.351,
+   "wdo": 0.382,
    "di_bps": 6.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2015,8 +2018,8 @@
    "resultado": "0,3%",
    "consenso": "0,2%",
    "surpresa": "acima",
-   "win": -0.255,
-   "wdo": 0.18,
+   "win": -0.351,
+   "wdo": 0.382,
    "di_bps": 6.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2030,8 +2033,8 @@
    "resultado": "Realizada",
    "consenso": null,
    "surpresa": null,
-   "win": -0.355,
-   "wdo": -0.107,
+   "win": -0.323,
+   "wdo": -0.088,
    "di_bps": 6.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2047,9 +2050,10 @@
    "surpresa": null,
    "win": 0.481,
    "win_abertura": true,
-   "wdo": -0.02,
+   "wdo": -0.172,
    "di_bps": 0.1,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-11-11|14h15|fala-bcb",
@@ -2061,8 +2065,8 @@
    "resultado": "Sem sinal de corte: disse que hoje o guidance tem valor “negativo” e que o efeito vem do tempo com juros altos",
    "consenso": null,
    "surpresa": null,
-   "win": -0.133,
-   "wdo": 0.074,
+   "win": -0.067,
+   "wdo": 0.029,
    "di_bps": 0.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2078,7 +2082,7 @@
    "surpresa": "abaixo",
    "win": -0.654,
    "win_abertura": true,
-   "wdo": 0.217,
+   "wdo": 0.102,
    "di_bps": 19.3,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2094,9 +2098,10 @@
    "surpresa": null,
    "win": 0.268,
    "win_abertura": true,
-   "wdo": 0.213,
+   "wdo": 0.197,
    "di_bps": -9.1,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-11-13|10h20|fala-bcb",
@@ -2108,8 +2113,8 @@
    "resultado": "Sem mudança na mensagem: BC não reage a dados pontuais e, com incerteza elevada, não dá orientação sobre os próximos passos da Selic (13,75%).",
    "consenso": null,
    "surpresa": null,
-   "win": 0.119,
-   "wdo": 0.06,
+   "win": 0.018,
+   "wdo": 0.136,
    "di_bps": -9.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2123,8 +2128,8 @@
    "resultado": "0,3%",
    "consenso": "0,4%",
    "surpresa": null,
-   "win": -0.075,
-   "wdo": 0.392,
+   "win": 0.032,
+   "wdo": 0.335,
    "di_bps": -9.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2140,7 +2145,7 @@
    "surpresa": null,
    "win": -0.913,
    "win_abertura": true,
-   "wdo": 0.083,
+   "wdo": 0.617,
    "di_bps": 23.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2154,8 +2159,8 @@
    "resultado": "0,2%",
    "consenso": "0,2%",
    "surpresa": "em linha",
-   "win": 0.421,
-   "wdo": -0.536,
+   "win": 0.287,
+   "wdo": -0.605,
    "di_bps": -4.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2170,7 +2175,7 @@
    "consenso": null,
    "surpresa": null,
    "win": null,
-   "wdo": -0.137,
+   "wdo": -0.145,
    "di_bps": -4.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2184,8 +2189,8 @@
    "resultado": "Aprovado por 69 a 2 no turno suplementar; 3 destaques rejeitados; texto vai à Câmara",
    "consenso": null,
    "surpresa": null,
-   "win": -0.139,
-   "wdo": 0.137,
+   "win": -0.16,
+   "wdo": 0.106,
    "di_bps": 10.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2199,8 +2204,8 @@
    "resultado": "Quase todos esperam alta de 0,25 p.p. em dezembro",
    "consenso": null,
    "surpresa": null,
-   "win": -0.139,
-   "wdo": 0.137,
+   "win": -0.16,
+   "wdo": 0.106,
    "di_bps": 10.0,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2214,8 +2219,8 @@
    "resultado": "3,3%",
    "consenso": "3,2%",
    "surpresa": "acima",
-   "win": -0.007,
-   "wdo": 0.194,
+   "win": 0.049,
+   "wdo": 0.141,
    "di_bps": -35.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2229,8 +2234,8 @@
    "resultado": "4,3%",
    "consenso": "3,5%",
    "surpresa": "acima",
-   "win": -0.007,
-   "wdo": 0.194,
+   "win": 0.049,
+   "wdo": 0.141,
    "di_bps": -35.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2244,10 +2249,11 @@
    "resultado": "Congelamento total caiu para R$ 12,6 bi (era R$ 16,1 bi); déficit efetivo subiu para R$ 89,3 bi; Moretti disse não haver decisão sobre PEC",
    "consenso": null,
    "surpresa": null,
-   "win": 0.167,
-   "wdo": -0.308,
+   "win": -0.181,
+   "wdo": -0.21,
    "di_bps": -35.5,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "win_abertura": true
   },
   {
    "id": "2026-11-26|09h|ipca-15",
@@ -2261,9 +2267,10 @@
    "surpresa": "abaixo",
    "win": 0.068,
    "win_abertura": true,
-   "wdo": -0.125,
+   "wdo": -1.142,
    "di_bps": -76.3,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-11-27|09h|pnad",
@@ -2277,7 +2284,7 @@
    "surpresa": "em linha",
    "win": 1.835,
    "win_abertura": true,
-   "wdo": -2.13,
+   "wdo": -2.137,
    "wdo_abertura": true,
    "di_bps": -0.6,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
@@ -2292,8 +2299,8 @@
    "resultado": "3,3 mil (3.271 vagas; set revisado: 123,8 mil)",
    "consenso": "100 mil",
    "surpresa": "abaixo",
-   "win": 0.048,
-   "wdo": 0.077,
+   "win": 0.081,
+   "wdo": 0.248,
    "di_bps": -12.4,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2309,7 +2316,7 @@
    "surpresa": "abaixo",
    "win": 0.242,
    "win_abertura": true,
-   "wdo": 0.07,
+   "wdo": -0.176,
    "di_bps": 5.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2323,8 +2330,8 @@
    "resultado": "Trabuco prometeu \"cumprir as metas fiscais, conter o crescimento das despesas e estabilizar a dívida pública\" e falou em continuidade, sem anunciar medidas novas",
    "consenso": null,
    "surpresa": null,
-   "win": 0.09,
-   "wdo": -0.065,
+   "win": 0.316,
+   "wdo": -0.579,
    "di_bps": 5.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2338,8 +2345,8 @@
    "resultado": "55,4 (preços: 70,2)",
    "consenso": "55,0",
    "surpresa": null,
-   "win": -0.354,
-   "wdo": 0.04,
+   "win": -0.373,
+   "wdo": 0.315,
    "di_bps": 5.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2353,8 +2360,8 @@
    "resultado": "7,74 milhões (set revisado: 7,53 milhões)",
    "consenso": "7,33 milhões",
    "surpresa": "acima",
-   "win": -0.354,
-   "wdo": 0.04,
+   "win": -0.373,
+   "wdo": 0.315,
    "di_bps": 5.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2370,9 +2377,10 @@
    "surpresa": "abaixo",
    "win": -0.065,
    "win_abertura": true,
-   "wdo": 0.09,
+   "wdo": -0.016,
    "di_bps": 9.7,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-03|09h|producao-industrial",
@@ -2386,9 +2394,10 @@
    "surpresa": "abaixo",
    "win": -0.519,
    "win_abertura": true,
-   "wdo": -0.102,
+   "wdo": 0.371,
    "di_bps": 27.3,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-03|12h|ism-servicos",
@@ -2400,8 +2409,8 @@
    "resultado": "55,8",
    "consenso": "54,5",
    "surpresa": "acima",
-   "win": -0.246,
-   "wdo": -0.048,
+   "win": -0.194,
+   "wdo": 0.029,
    "di_bps": 27.3,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2415,8 +2424,8 @@
    "resultado": "4,0%",
    "consenso": "4,1%",
    "surpresa": null,
-   "win": -0.019,
-   "wdo": 0.312,
+   "win": 0.19,
+   "wdo": -0.025,
    "di_bps": -7.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2430,8 +2439,8 @@
    "resultado": "−6 mil",
    "consenso": "90 mil",
    "surpresa": "abaixo",
-   "win": -0.019,
-   "wdo": 0.312,
+   "win": 0.19,
+   "wdo": -0.025,
    "di_bps": -7.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2445,8 +2454,8 @@
    "resultado": "+0,2% no mês",
    "consenso": "+0,3% no mês",
    "surpresa": null,
-   "win": -0.019,
-   "wdo": 0.312,
+   "win": 0.19,
+   "wdo": -0.025,
    "di_bps": -7.5,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2462,9 +2471,10 @@
    "surpresa": null,
    "win": -0.626,
    "win_abertura": true,
-   "wdo": 0.651,
+   "wdo": 1.303,
    "di_bps": -14.9,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-09|16h|fomc",
@@ -2476,8 +2486,8 @@
    "resultado": "Alta de 0,25 p.p., para 4,00% a 4,25% (12 a 0)",
    "consenso": "Alta de 0,25 p.p.",
    "surpresa": null,
-   "win": -0.268,
-   "wdo": 0.072,
+   "win": -0.525,
+   "wdo": 0.322,
    "di_bps": -10.7,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2492,7 +2502,7 @@
    "consenso": "Manutenção em 13,75%",
    "surpresa": null,
    "win": null,
-   "wdo": 0.102,
+   "wdo": 0.224,
    "di_bps": -10.7,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2508,9 +2518,10 @@
    "surpresa": "abaixo",
    "win": -0.387,
    "win_abertura": true,
-   "wdo": 0.189,
+   "wdo": 0.443,
    "di_bps": -2.6,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-10|10h30|cpi-eua",
@@ -2522,8 +2533,8 @@
    "resultado": "−0,1% no mês (núcleo: +0,2%); 12 meses: 3,7% (núcleo 2,9%)",
    "consenso": "−0,1% no mês (núcleo: +0,3%)",
    "surpresa": "abaixo",
-   "win": -0.01,
-   "wdo": 0.105,
+   "win": -0.115,
+   "wdo": 0.284,
    "di_bps": -2.6,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2539,9 +2550,10 @@
    "surpresa": "abaixo",
    "win": 0.823,
    "win_abertura": true,
-   "wdo": -0.049,
+   "wdo": -0.359,
    "di_bps": 0.2,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-11|09h|ipca",
@@ -2555,9 +2567,10 @@
    "surpresa": null,
    "win": 0.823,
    "win_abertura": true,
-   "wdo": -0.049,
+   "wdo": -0.359,
    "di_bps": 0.2,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-15|08h|ata-copom",
@@ -2571,7 +2584,7 @@
    "surpresa": null,
    "win": 0.081,
    "win_abertura": true,
-   "wdo": -0.054,
+   "wdo": 0.118,
    "di_bps": -2.9,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2585,8 +2598,8 @@
    "resultado": "−0,1% no mês (12 meses: +5,7%)",
    "consenso": "−0,2% no mês (núcleo +0,2%)",
    "surpresa": "acima",
-   "win": -0.324,
-   "wdo": 0.206,
+   "win": -0.354,
+   "wdo": 0.237,
    "di_bps": -2.9,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2600,10 +2613,11 @@
    "resultado": "Não houve votação: sessão conjunta remarcada por Alcolumbre para quinta (17), às 12h, sem acordo fechado (Estadão Conteúdo)",
    "consenso": null,
    "surpresa": null,
-   "win": 0.091,
-   "wdo": 0.01,
+   "win": 0.134,
+   "wdo": -0.062,
    "di_bps": -2.9,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "win_abertura": true
   },
   {
    "id": "2026-12-16|10h30|varejo-eua",
@@ -2615,8 +2629,8 @@
    "resultado": "0,0% no mês",
    "consenso": "0,0% no mês",
    "surpresa": "em linha",
-   "win": 0.244,
-   "wdo": 0.016,
+   "win": 0.13,
+   "wdo": 0.047,
    "di_bps": -4.8,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2649,9 +2663,10 @@
    "surpresa": "abaixo",
    "win": 0.563,
    "win_abertura": true,
-   "wdo": -0.122,
+   "wdo": -0.675,
    "di_bps": -5.9,
-   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
+   "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte",
+   "wdo_abertura": true
   },
   {
    "id": "2026-12-17|10h15|bce",
@@ -2663,8 +2678,8 @@
    "resultado": "alta para 2,75% (taxa de depósito)",
    "consenso": "alta para 2,75%",
    "surpresa": null,
-   "win": -0.119,
-   "wdo": 0.294,
+   "win": -0.041,
+   "wdo": 0.112,
    "di_bps": -5.9,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2680,7 +2695,7 @@
    "surpresa": null,
    "win": -0.095,
    "win_abertura": true,
-   "wdo": -0.05,
+   "wdo": -0.023,
    "di_bps": -4.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2694,8 +2709,8 @@
    "resultado": "núcleo +0,3% m/m e 3,4% a/a; cheio 3,8% a/a; renda +0,3% e gastos +0,4% m/m",
    "consenso": "núcleo +0,2% m/m; 3,7% a/a no cheio e 3,4% no núcleo (Reuters)",
    "surpresa": "acima",
-   "win": 0.081,
-   "wdo": 0.198,
+   "win": 0.111,
+   "wdo": 0.15,
    "di_bps": -4.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2709,8 +2724,8 @@
    "resultado": "4,3% anualizado (3ª estimativa)",
    "consenso": "4,3% anualizado",
    "surpresa": null,
-   "win": 0.081,
-   "wdo": 0.198,
+   "win": 0.111,
+   "wdo": 0.15,
    "di_bps": -4.1,
    "di_janela": "dia: taxa prefixada de 2 anos (Tesouro, manhã) do dia do dado ao pregão seguinte"
   },
@@ -2726,7 +2741,7 @@
    "surpresa": null,
    "win": 0.29,
    "win_abertura": true,
-   "wdo": 0.166
+   "wdo": -0.055
   },
   {
    "id": "2026-12-29|10h30|governo-central",
@@ -2738,8 +2753,8 @@
    "resultado": "déficit de R$ 9,06 bi",
    "consenso": "déficit de R$ 9,1 bi",
    "surpresa": null,
-   "win": 0.29,
-   "wdo": 0.132
+   "win": 0.254,
+   "wdo": 0.053
   }
  ],
  "atualizado_em": "2026-12-29T19:50:40-03:00",
