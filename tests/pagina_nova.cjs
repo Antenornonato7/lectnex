@@ -53,7 +53,7 @@ const confere = (nome, ok, extra) => { console.log(`${ok ? 'ok  ' : 'ERRO'} ${no
     await p.waitForTimeout(6000);
     // sem internet
     srv.closeAllConnections(); await new Promise(ok => srv.close(ok));
-    await ir('macro.html', 900); confere('sem internet abre a página guardada, com o menu e o visual', await versao() === 'tres' && await p.evaluate(() => !!document.querySelector('header a[href*="ferramentas"]') && getComputedStyle(document.querySelector('header')).position !== 'static'));
+    await ir('macro.html', 900); confere('sem internet abre a página guardada, com o menu e o visual', await versao() === 'tres' && await p.evaluate(() => !!document.querySelector('header a[href*="hoje.html"]') && getComputedStyle(document.querySelector('header')).position !== 'static'));
     confere('nenhum erro de código', !erros.length, erros.slice(0, 2).join(' | ')); await b.close();
     console.log(falhas ? `PÁGINA NOVA: ${falhas} ERRO(S)` : 'PÁGINA NOVA OK'); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
