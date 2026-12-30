@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T11:20-03:00",
+  "atualizado_em": "2026-12-30T11:23-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -59,7 +59,11 @@
     ],
     [
      "11:05",
-     168533.0
+     168501.0
+    ],
+    [
+     "11:08",
+     168501.0
     ]
    ]
   },
@@ -180,7 +184,11 @@
     ],
     [
      "11:20",
-     5.6808
+     5.6838
+    ],
+    [
+     "11:23",
+     5.6784
     ]
    ]
   },
@@ -306,7 +314,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.12
+    "dolar30": -0.07
    },
    {
     "hora": "10:58",
@@ -322,7 +330,7 @@
      "PETR4"
     ],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.2
    },
    {
     "hora": "11:05",
@@ -741,7 +749,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T11:20-03:00",
+ "atualizado_em": "2026-12-30T11:23-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -896,6 +904,19 @@
    "publicado": "2026-12-30T09:39-03:00",
    "impacto": "alto",
    "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Tempo real: Ibovespa sobe no último pregão de 2026 de olho no Caged e na ata do Fed",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
+   "publicado": "2026-12-30T09:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
     "WDO",
     "DI"
    ],
