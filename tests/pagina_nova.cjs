@@ -15,7 +15,7 @@ const srv = http.createServer(async (q, r) => {
     try {
         if (fs.statSync(f).isDirectory()) { if (!u.pathname.endsWith('/')) { r.writeHead(301, { ...base, location: u.pathname + '/' }); return r.end(); } f = path.join(f, 'index.html'); }
         let b = fs.readFileSync(f); const ext = f.split('.').pop();
-        if (ext === 'html') b = Buffer.from(b.toString().replace(/<head>/i, `<head><meta name="publicacao" content="${marca}">`));
+        if (ext === 'html') b = Buffer.from(b.toString().replace(/<head>/i, `<head><meta name="publicacao" content="${marca}">`).replace(/;?\s*upgrade-insecure-requests/, ''));   // o WebKit tentaria https no localhost
         const h = { ...base, etag: `"${crypto.createHash('md5').update(b).digest('hex')}"`, 'content-type': TIPO[ext] || 'text/plain' }, igual = q.headers['if-none-match'] === h.etag;
         pedidos.push([u.pathname, igual ? 304 : 200]); r.writeHead(igual ? 304 : 200, h); r.end(igual ? undefined : b);
     } catch (_) { r.writeHead(404, base); r.end(); }
