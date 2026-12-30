@@ -38,7 +38,7 @@
 .nt-aviso { grid-column: 1 / -1; display: flex; gap: 9px; padding: 10px 14px; border-radius: 10px; background: var(--lx-surface-alt); font-size: 13.5px; line-height: 20px; color: var(--lx-text-secondary); } .nt-aviso i { flex: none; font-size: 17px; line-height: 20px; }
 
 /* atalho para a revisão do payroll */
-.nt-revs { display: grid; gap: 12px; margin-top: 20px; } @media (min-width: 768px) { .nt-revs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; } }
+.nt-revs { display: grid; gap: 12px; margin-top: 20px; } @media (min-width: 768px) { .nt-revs { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 .nt-rev { display: flex; align-items: center; gap: 14px; padding-block: 14px; } .nt-rev:hover { border-color: var(--lx-accent-text); } .nt-rev > i { flex: none; font-size: 22px; color: var(--lx-accent-text); } .nt-rev > span { flex: 1; min-width: 0; } .nt-rev strong { display: block; font-size: 15.5px; line-height: 22px; } .nt-rev span span { display: block; font-size: 13.5px; line-height: 19px; color: var(--lx-text-secondary); }
 
 /* lista e do que se fala */

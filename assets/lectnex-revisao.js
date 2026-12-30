@@ -1,4 +1,4 @@
-/* Lectnex — Revisão do Pregão (revisao-payroll.html, revisao-cpi.html e revisao-ipca.html), 30/12/2026.
+/* Lectnex — Revisão do Pregão (revisao-payroll.html, revisao-cpi.html, revisao-ipca.html e revisao-fed.html), 30/12/2026.
    As últimas divulgações do dado (data-tipo no <main>) partindo de zero na hora do dado, a tabela e o dólar do dia com as manchetes.
    Dados: data/revisao-<tipo>.json (scripts/revisao_dado.py, com a conta de coletor/reacao.py), data/proximos-dados.json e data/calendario.json.
    Descreve o que o mercado fez: nada aqui afirma que o dado foi a causa. */
@@ -6,13 +6,16 @@
     'use strict';
     const $ = id => document.getElementById(id), esc = LX.esc, TIPO = $('rv').dataset.tipo || 'payroll';
     // como o dado é chamado no texto
-    const N = { payroll: { o: 'o payroll', nome: 'payroll', muitos: 'payrolls' }, 'cpi-eua': { o: 'o CPI', nome: 'CPI', muitos: 'divulgações do CPI' }, ipca: { o: 'o IPCA', nome: 'IPCA', muitos: 'divulgações do IPCA' } }[TIPO];
+    const N = { payroll: { o: 'o payroll', nome: 'payroll', muitos: 'payrolls' }, 'cpi-eua': { o: 'o CPI', nome: 'CPI', muitos: 'divulgações do CPI' }, ipca: { o: 'o IPCA', nome: 'IPCA', muitos: 'divulgações do IPCA' }, fomc: { o: 'o Fed', nome: 'Fed', muitos: 'decisões do Fed' } }[TIPO];
+    // os três grupos (as três cores): [na legenda, na frase com o nome do dado, na frase depois de "com ele", na nota da tabela]
+    const G = TIPO === 'fomc' ? { acima: ['Subiu os juros', 'subindo os juros', 'subindo', 'subiu os juros'], abaixo: ['Cortou os juros', 'cortando os juros', 'cortando', 'cortou'], linha: ['Manteve os juros', 'mantendo os juros', 'mantendo', 'manteve'] }
+        : { acima: ['Veio acima do esperado', 'acima do esperado', 'acima', 'veio acima do esperado'], abaixo: ['Veio abaixo do esperado', 'abaixo do esperado', 'abaixo', 'abaixo'], linha: ['Veio perto do esperado', 'perto do esperado', 'perto', 'perto do esperado'] };
     const ATIVO = { dolar: { nome: 'Dólar', frase: 'o dólar', k30: 'dolar30' }, ibov: { nome: 'Ibovespa', frase: 'o Ibovespa', k30: 'ibov30' } };
     const S = { V: [], ativo: 'dolar', dia: '', prox: null };
     const min = hm => { const [h, m] = String(hm).split(/[h:]/).map(Number); return h * 60 + (m || 0); };
     const hh = m => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`, dm = s => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
     const cel = () => matchMedia('(max-width: 767px)').matches;
-    const cls = v => v.surpresa === 'acima' ? 'acima' : v.surpresa === 'abaixo' ? 'abaixo' : 'linha', cor = v => v > 0 ? 'nt-pos' : v < 0 ? 'nt-neg' : 'nt-neu';
+    const cls = v => v.grupo || (v.surpresa === 'acima' ? 'acima' : v.surpresa === 'abaixo' ? 'abaixo' : 'linha'), cor = v => v > 0 ? 'nt-pos' : v < 0 ? 'nt-neg' : 'nt-neu';
     const pc = v => v == null ? '<span class="nt-neu">—</span>' : `<span class="${cor(v)}">${LX.pct(v, 2, true)}</span>`;
     const caminho = P => P.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
     const passoDe = (r, max) => [.05, .1, .2, .25, .5, 1, 2, 5].find(p => r / p <= max) || 10;
@@ -28,8 +31,8 @@
     function frase() {
         const A = ATIVO[S.ativo], L = S.V.filter(v => v[A.k30] != null);
         // um trecho por grupo (acima, abaixo, perto do esperado); o primeiro leva o sujeito e o nome do dado
-        const p = [['acima', 'acima do esperado'], ['abaixo', 'abaixo do esperado'], ['linha', 'perto do esperado']].map(([c, t]) => [L.filter(v => cls(v) === c), t]).filter(x => x[0].length)
-            .map(([g, t], i) => i ? `com ele ${t.replace(' do esperado', '')}, ${grupo(g, A.k30)}` : `${A.frase} ${grupo(g, A.k30)} com ${N.o} ${t}`);
+        const p = ['acima', 'abaixo', 'linha'].map(c => [L.filter(v => cls(v) === c), G[c]]).filter(x => x[0].length)
+            .map(([g, t], i) => i ? `com ele ${t[2]}, ${grupo(g, A.k30)}` : `${A.frase} ${grupo(g, A.k30)} com ${N.o} ${t[1]}`);
         const mx = L.reduce((a, v) => Math.abs(v[A.k30]) > Math.abs(a[A.k30]) ? v : a, L[0]);
         $('rv-frase').textContent = L.length ? `Em 30 minutos, ${p.join('; ')}. O maior movimento foi de ${LX.pct(mx[A.k30], 2, true)}, em ${dm(mx.data)}.` : '';
         const d = S.prox && new Date(S.prox - 108e5);
@@ -50,7 +53,10 @@
         [[-30, W < 420 ? '−30' : '−30 min'], [0, 'dado'], [30, '30 min'], [60, '1 h'], [90, '1h30'], [120, '2 h']].forEach(([m, t]) => { o += `<text x="${X(m)}" y="${H - B + 18}" text-anchor="middle"${m ? '' : ' class="forte"'}>${t}</text>`; });
         const pts = v => v[S.ativo].map(q => [X(q[0]), Y(q[1])]);
         V.forEach(v => { const P = pts(v), abre = v[S.ativo][0][0] > 0; o += `<g class="${cls(v)}">${abre ? `<path class="rv-ln fechada" d="${caminho([[X(0), Y(0)], P[0]])}"/><circle class="rv-pt" cx="${P[0][0]}" cy="${P[0][1]}" r="3.5"/>` : ''}<path class="rv-ln${V.find(x => cls(x) === cls(v)) === v ? ' nova' : ''}" d="${caminho(P)}"/><circle class="rv-pt" cx="${P[P.length - 1][0]}" cy="${P[P.length - 1][1]}" r="4"/></g>`; });
-        separa(V.map(v => { const P = pts(v); return { y: P[P.length - 1][1] + 4, t: dm(v.data) }; }), 15, H - B).forEach(q => { o += `<text class="forte" x="${W - R + 9}" y="${q.y}">${q.t}</text>`; });
+        // etiqueta da data no fim de cada linha; a que acaba antes das 2 h (dado das 16h) fica ao lado do próprio fim
+        const curta = v => v[S.ativo][v[S.ativo].length - 1][0] < 110;
+        separa(V.filter(v => !curta(v)).map(v => { const P = pts(v); return { y: P[P.length - 1][1] + 4, t: dm(v.data) }; }), 15, H - B).forEach(q => { o += `<text class="forte" x="${W - R + 9}" y="${q.y}">${q.t}</text>`; });
+        V.filter(curta).forEach(v => { const P = pts(v), f = P[P.length - 1]; o += `<text class="forte" x="${f[0] + 9}" y="${f[1] + 4}">${dm(v.data)}</text>`; });
         el.innerHTML = o + '</svg><i class="rv-mira" hidden></i><div class="rv-dica" hidden></div>';
         const mira = el.querySelector('.rv-mira'), dica = el.querySelector('.rv-dica'), sai = () => { mira.hidden = dica.hidden = true; }; mira.style.top = T + 'px'; mira.style.height = H - T - B + 'px';
         el.onpointermove = el.onpointerdown = ev => {
@@ -63,10 +69,12 @@
         };
         el.onpointerleave = sai;
         const tem = s => V.some(v => cls(v) === s);
-        $('rv-leg').innerHTML = [['acima', 'Veio acima do esperado'], ['abaixo', 'Veio abaixo do esperado'], ['linha', 'Veio perto do esperado']].filter(x => tem(x[0])).map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('');
+        $('rv-leg').innerHTML = ['acima', 'abaixo', 'linha'].filter(tem).map(c => [c, G[c][0]]).map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('');
         const sem = S.V.filter(v => v.dolar_sem_linha).map(v => dm(v.data)).sort((a, b) => a.split('/')[1] - b.split('/')[1]);
+        const cedo = V.filter(v => v[S.ativo][v[S.ativo].length - 1][0] < 110).map(v => dm(v.data)).sort((a, b) => a.split('/')[1] - b.split('/')[1]);
         const fech = V.filter(v => v[S.ativo][0][0] > 0).map(v => dm(v.data)).sort((a, b) => a.split('/')[1] - b.split('/')[1]);
         $('rv-nota').textContent = 'Zero é o último preço antes do dado. A linha mais grossa é a vez mais recente de cada cor.' + (fech.length ? ` Em ${fech.join(' e ')}, ${N.o} saiu antes de a Bolsa abrir: a linha parte do fechamento anterior e fica tracejada até a abertura.` : '')
+            + (cedo.length ? ` Em ${cedo.join(' e ')} ${N.o} saiu às 16h: a linha vai até o fechamento do dia.` : '')
             + (S.ativo === 'dolar' && sem.length ? ` Em ${sem.join(' e ')} o site ainda não guardava o dólar de antes das 9h: não há linha, e os 30 minutos da tabela são os medidos no dia.` : '');
     }
 
@@ -75,7 +83,7 @@
     function tabela() {
         const abre = S.V.some(v => v.ibov_abertura);
         $('rv-linhas').innerHTML = S.V.map(v => `<tr><th scope="row">${dm(v.data)}</th><td><span class="s"><i class="${cls(v)}" aria-hidden="true">${{ acima: '▲', abaixo: '▼', linha: '●' }[cls(v)]}</i><span>${numero(v.saiu)}</span></span></td><td><span class="s"><span>${numero(v.esperado)}</span></span></td><td class="v">${pc(v.dolar5)}</td><td class="v">${pc(v.dolar30)}</td><td class="v">${pc(v.ibov30)}${v.ibov_abertura ? '<sup>*</sup>' : ''}</td></tr>`).join('');
-        $('rv-t-nota').textContent = `▲ veio acima do esperado, ▼ abaixo${S.V.some(v => cls(v) === 'linha') ? ', ● perto do esperado' : ''}. "Quase parado" é menos de 0,05%. ${abre ? '* A Bolsa estava fechada na hora do dado: vale a abertura contra o último preço do pregão anterior. ' : ''}A tabela começa em setembro de 2026, quando o site passou a guardar os preços de 5 em 5 minutos.`;
+        $('rv-t-nota').textContent = `▲ ${G.acima[3]}, ▼ ${G.abaixo[3]}${S.V.some(v => cls(v) === 'linha') ? `, ● ${G.linha[3]}` : ''}. "Quase parado" é menos de 0,05%. ${abre ? '* A Bolsa estava fechada na hora do dado: vale a abertura contra o último preço do pregão anterior. ' : ''}A tabela começa em setembro de 2026, quando o site passou a guardar os preços de 5 em 5 minutos.`;
     }
 
     /* ---- o dia por dentro */

@@ -32,14 +32,14 @@ jobs:
           pip install -q pillow==12.0.0 || pip install -q pillow
           python3 scripts/divulgacao_paginas.py | tee -a "$RUNNER_TEMP/gerado.txt" || echo "::warning::Falha nas páginas de divulgação."
           python3 scripts/dados_paginas.py | tee -a "$RUNNER_TEMP/gerado.txt" || echo "::warning::Falha nas páginas de dados."
-      - name: Revisão do Pregão (revisao-payroll.html, revisao-cpi.html e revisao-ipca.html)
+      - name: Revisão do Pregão (revisao-payroll.html, revisao-cpi.html, revisao-ipca.html e revisao-fed.html)
         run: python3 scripts/revisao_dado.py || echo "::warning::Falha na Revisão do Pregão."
       - name: Publicar
         run: |
           [ -f data/reacoes.json ] || exit 0
           git config user.name "lectnex-bot"
           git config user.email "bot@lectnex.com.br"
-          git add data/reacoes.json data/revisao-payroll.json data/revisao-cpi-eua.json data/revisao-ipca.json dados/ sitemap.xml assets/og/dados/
+          git add data/reacoes.json data/revisao-payroll.json data/revisao-cpi-eua.json data/revisao-ipca.json data/revisao-fomc.json dados/ sitemap.xml assets/og/dados/
           git diff --cached --quiet && exit 0
           git commit -m "reação: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
           ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]

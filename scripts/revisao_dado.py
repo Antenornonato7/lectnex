@@ -1,4 +1,4 @@
-"""Revisão do Pregão → data/revisao-<tipo>.json (páginas revisao-payroll.html, revisao-cpi.html e revisao-ipca.html).
+"""Revisão do Pregão → data/revisao-<tipo>.json (páginas revisao-payroll.html, revisao-cpi.html, revisao-ipca.html e revisao-fed.html).
 
 As últimas divulgações do dado com o pregão guardado de 5 em 5 min: o caminho do dólar e do Ibovespa de 30 min antes a 2 h depois,
 contado do último preço antes do dado, a variação em 5 e em 30 min, o dólar do dia inteiro e as manchetes que citam o dado.
@@ -21,7 +21,8 @@ ANTES, DEPOIS, MAXIMO = 30, 120, 8
 # título (sem acento, minúsculo) que fala do dado; o segundo tira o emprego do Brasil
 ASSUNTO = {'payroll': (r'payroll|\bemprego|desemprego|mercado de trabalho|\bvagas\b', r'\bcaged\b|\bpnad\b|\bibge\b'),
            'cpi-eua': (r'\bcpi\b|inflacao.*\b(eua|estados unidos|americana)\b|\b(eua|estados unidos)\b.*inflacao', r'\bipca|\bibge\b|\bigp'),
-           'ipca': (r'\bipca\b(?!-15)|inflacao oficial', r'ipca-15|\bprevia\b')}
+           'ipca': (r'\bipca\b(?!-15)|inflacao oficial', r'ipca-15|\bprevia\b'),
+           'fomc': (r'\bfed\b|\bfomc\b|federal reserve|\bpowell\b|juros? (dos|nos) (eua|estados unidos)', r'$^')}
 
 
 def limpo(s):
@@ -88,6 +89,15 @@ def curto(s):
     return re.sub(r'\s*\((?!núcleo)[^)]*\)', '', s).strip() or None  # entre parênteses, só o núcleo fica
 
 
+def decisao(s):
+    """Decisão de juros em uma palavra e a faixa: 'Alta de 0,25 p.p., para 4,00% a 4,25% (12 a 0)' vira ('acima', 'Subiu (4,00%–4,25%)').
+    'acima' é alta, 'abaixo' é corte e 'linha' é manutenção: são as três cores da página."""
+    t = limpo(s or '')
+    g = 'acima' if re.search(r'\balta\b|\bsobe|\beleva|\baument', t) else 'abaixo' if re.search(r'\bcorte|\bcorta|\breduz|\bqueda\b', t) else 'linha' if re.search(r'manut|mantem|manteve|estavel', t) else None
+    f = re.search(r'(\d+,\d+)\s*%?\s*(?:–|-|a)\s*(\d+,\d+)\s*%', s or '')
+    return g, g and {'acima': 'Subiu', 'abaixo': 'Cortou', 'linha': 'Manteve'}[g] + (f' ({f.group(1)}–{f.group(2)}%)' if f else '')
+
+
 def vez(r):
     m, t0 = pregao(r['data']), R.hora_ev(r)
     if not m or not t0 or not (m.get('dolar') or {}).get('pontos') or not (m.get('ibov') or {}).get('pontos'):
@@ -113,6 +123,9 @@ def vez(r):
          'dia': {'anterior': m['dolar'].get('anterior'), 'pontos': dia}, 'tem_manchetes': bool(m.get('marcadores')), 'manchetes': manchetes(m, tipo=r['tipo'])}
     if sem:
         v['dolar_sem_linha'] = True
+    if r['tipo'] == 'fomc':  # decisão de juros: a cor é pela decisão, não pela surpresa
+        g, texto = decisao(r.get('resultado'))
+        v.update({'grupo': g or 'linha', 'saiu': texto or v['saiu'], 'esperado': {'acima': 'Alta', 'abaixo': 'Corte', 'linha': 'Manutenção'}.get(decisao(r.get('consenso'))[0])})
     return v
 
 
