@@ -12,6 +12,7 @@ import datetime as dt, json, os, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import telegram as tg  # reaproveita token, canal, envio e escape
 import cambio  # fechamento do dólar à vista (17h), o mesmo do site
+import reacao  # medida da reação em 30 min, a mesma dos dados e das manchetes (barras de 5 min)
 
 BRT = dt.timezone(dt.timedelta(hours=-3))
 hoje = dt.datetime.now(BRT).date()
@@ -148,20 +149,13 @@ def manchetes_que_mexeram():
         except Exception as e:
             tg.note('warning', f'Série de 5 min ({nome}) indisponível: {e.__class__.__name__}')
 
-    def reacao(serie, t0):
-        antes = [c for t, c in serie if t <= t0]
-        depois = [c for t, c in serie if t0 + dt.timedelta(minutes=25) <= t <= t0 + dt.timedelta(minutes=35)]
-        if not antes or not depois:
-            return None
-        return (depois[0] / antes[-1] - 1) * 100
-
     cands = []
     for h in hoje_n:
         t0 = dt.datetime.fromisoformat(h['publicado'])
         if t0.date() != hoje or not (10 <= t0.hour < 17 or (t0.hour == 17 and t0.minute <= 20)):
             continue
         for ativo in [a for a in ('WIN', 'WDO') if a in h.get('ativos', [])] or ['WIN']:
-            v = reacao(series.get(ativo, []), t0)
+            v = reacao.var_manchete(series.get(ativo, []), t0, 6)
             if v is not None:
                 cands.append((abs(v) + (0.05 if h.get('impacto') == 'alto' else 0), v, ativo, h, t0))
     cands.sort(key=lambda c: -c[0])
@@ -192,7 +186,6 @@ def antes_depois():
     out = {'tipo': a.get('tipo'), 'evento': a.get('curto') or a.get('evento'), 'hora': a.get('hora'), 'resultado': ev.get('resultado'), 'consenso': ev.get('consenso'),
            'surpresa': sp, 'base': base, 'hist': {k: hist.get(k) for k in ('win', 'wdo')}, 'hoje': None}
     try:
-        import reacao  # mesma medida do histórico: último preço antes até 30 min depois (barras de 5 min)
         t0 = reacao.hora_ev({'data': hoje.isoformat(), 'hora': a.get('hora')})
         if t0:
             bs = {k: reacao.barras(sym) for k, sym in reacao.ATIVOS.items()}
@@ -231,7 +224,6 @@ def registrar_placar_historico(ad):
     pend = [e for e in evs.values() if None in e['reacao'].values() and (hoje - dt.date.fromisoformat(e['data'])).days <= 50]
     if pend:
         try:
-            import reacao
             bs = {x: reacao.barras(sym) for x, sym in reacao.ATIVOS.items()}
             for e in pend:
                 t0 = reacao.hora_ev({'data': e['data'], 'hora': e.get('hora')})

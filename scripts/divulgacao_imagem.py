@@ -33,8 +33,8 @@ def _serie(dia, chave, t0):
         d = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'dias', f'{dia}.json'), encoding='utf-8'))
     except Exception:
         return []
-    pts = [(_min(p[0]), p[1]) for p in (d.get(chave) or {}).get('pontos', []) if _min(p[0]) is not None]
-    pts = [p for p in pts if t0 - 30 <= p[0] <= t0 + 60]
+    from divulgacao_paginas import precos  # o preço de cada barra vale no fim dela, 5 min depois da hora gravada
+    pts = [p for p in precos(d.get(chave)) if t0 - 30 <= p[0] <= t0 + 60]
     if len(pts) < 4:
         return []
     ref = next((v for m, v in reversed(pts) if m <= t0), pts[0][1])
