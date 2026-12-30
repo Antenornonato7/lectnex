@@ -67,10 +67,10 @@ def corpo(d):
     except Exception:
         pass
     blocos.append(H.destaque(
-        f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">FERRAMENTAS · GRÁTIS</div>'
+        f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">CALCULADORAS · GRÁTIS</div>'
         f'<div style="font-size:17px;font-weight:800;margin:6px 0">Faça a conta antes de entrar</div>'
-        f'<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, IR do day trade, valor do ponto, vencimentos, renda fixa e preço teto, numa página só.</div>'
-        + H.botao('ABRIR AS FERRAMENTAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
+        f'<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, diário de trades, IR do day trade, renda fixa, dividendos e preço teto, numa página só.</div>'
+        + H.botao('ABRIR AS CALCULADORAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
     blocos.append(H.paragrafo(f'👑 A Lectnex Pro está em construção. <a href="{SITE}pro.html?utm_source=newsletter&amp;utm_medium=email" style="color:{H.TEAL_D};font-weight:700">Entre na lista de fundadores (grátis)</a> e vote no que vem primeiro.', 14))
     return H.documento(d.get('titulo', 'Leitura do Dia'), (d.get('resumo') or [''])[0][:140], blocos)
 
