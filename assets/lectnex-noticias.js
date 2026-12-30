@@ -208,7 +208,7 @@
     addEventListener('hashchange', () => doEndereco(true));
     let larg = 0; new ResizeObserver(() => { const w = $('nt-graf').clientWidth; if (w && w !== larg) { larg = w; if (S.dia) grafico(); } }).observe($('nt-graf'));
 
-    Promise.all([puxar(AOVIVO).then(a => a || puxar('data/noticias-agora.json')), puxar('data/dias/indice.json'), puxar('data/busca.json'), puxar('data/cotacoes.json'), puxar('data/acoes-dia.json'), puxar('data/pauta.json')]).then(([av, ind, bus, cot, ac, pa]) => {
+    Promise.all([puxar(AOVIVO).then(a => a || puxar('data/noticias-agora.json')), puxar('data/dias/indice.json'), puxar('data/busca.json'), LX.dados('cotacoes'), LX.dados('acoes-dia'), puxar('data/pauta.json')]).then(([av, ind, bus, cot, ac, pa]) => {
         S.aoVivo = av; S.cot = cot; S.acoes = ac; S.pauta = pa; ((bus && bus.acoes) || []).forEach(([c, n]) => { S.nomes[c] = n; });
         const util = LX.isBusinessDay(LX.todayBRT()), temHoje = !!(av && av.mercado && av.mercado.data === hojeISO), cedo = manchetes(null, hojeISO).length;
         S.dias = ((ind && ind.dias) || []).filter(d => d !== hojeISO).slice().reverse(); if (temHoje || cedo) S.dias.unshift(hojeISO);
@@ -217,5 +217,5 @@
         pauta(); if (d) abrirDia(d).then(() => { if (location.hash) doEndereco(false); $('nt').removeAttribute('data-espera'); }); else { mostrar({ marcadores: [] }, hojeISO); $('nt').removeAttribute('data-espera'); }
     });
     // hoje: preços e manchetes novos a cada minuto, sem tirar a pessoa do assunto que abriu
-    setInterval(() => { if (document.hidden || S.dia !== hojeISO) return; puxar(AOVIVO).then(a => { if (!a) return; S.aoVivo = a; const f = document.activeElement, dentro = f && $('nt-painel').contains(f); if (!dentro) abrirDia(hojeISO); }); }, 60000);
+    LX.manterFresco(() => { if (S.dia !== hojeISO) return; Promise.all([puxar(AOVIVO), LX.dados('cotacoes', true), LX.dados('acoes-dia', true)]).then(([a, cot, ac]) => { S.cot = cot || S.cot; S.acoes = ac || S.acoes; if (!a) return; S.aoVivo = a; const f = document.activeElement, dentro = f && $('nt-painel').contains(f); if (!dentro) abrirDia(hojeISO); }); }, 60000);
 })(typeof window !== 'undefined' ? window : globalThis);

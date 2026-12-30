@@ -100,8 +100,8 @@
         // Ibovespa: mesmo valor e mesmo status da mesa de acompanhamento (Mercado Hoje); fora dela, brapi
         let ibov = LX.mesaAtivo && LX.mesaAtivo('IBOV');
         if (ibov) ibov = { preco: ibov.preco, var_pct: ibov.var, st: ibov.st };
-        else { const i = (cot && cot.itens || []).find(x => x.ticker === 'IBOV'); ibov = i && { preco: i.preco, var_pct: i.var_pct, st: LX.statusCotacao({ quando: i.hora, lido: cot.atualizado_em, mercado: 'b3', atraso: 30, intervalo: 25 }) }; }
-        const stMapa = cot && LX.statusCotacao({ quando: cot.mapa_em, lido: cot.atualizado_em, mercado: 'b3', atraso: 30, intervalo: 25 });
+        else { const i = (cot && cot.itens || []).find(x => x.ticker === 'IBOV'); ibov = i && { preco: i.preco, var_pct: i.var_pct, st: LX.statusCotacao({ quando: i.hora, lido: cot.atualizado_em, mercado: 'b3', atraso: 15, intervalo: 25 }) }; }
+        const stMapa = cot && LX.statusCotacao({ quando: cot.cotado_em || cot.mapa_em, lido: cot.atualizado_em, mercado: 'b3', atraso: 15, intervalo: 25 });
         const stTxt = st => `<span class="${st.alerta ? 'text-amber-600 dark:text-amber-400 font-bold' : ''}">${st.curto}</span>`;
         $('pg-movers').innerHTML = m.length ? `${ibov ? `<div class="flex justify-between font-mono text-xs mb-2 pb-2 border-b border-slate-200 dark:border-lect-borderDark"><span>IBOV ${LX.num(ibov.preco, 0)} <span class="text-[10px] font-normal text-slate-500">${stTxt(ibov.st)}</span></span><span class="${LX.signClass(ibov.var_pct)} font-bold">${ibov.var_pct > 0 ? '+' : ''}${LX.num(ibov.var_pct, 2)}%</span></div>` : ''}
             <div class="grid grid-cols-2 gap-4 font-mono text-xs"><ul class="space-y-1">${m.slice(0, 5).map(row).join('')}</ul><ul class="space-y-1">${m.slice(-5).reverse().map(row).join('')}</ul></div>
@@ -146,7 +146,7 @@
         render(); renderSlow(); wake();
         Promise.all([fetchJSON('data/calendario.json'), fetchJSON('data/reacoes.json')]).then(([c, x]) => { cal = c || cal; rx = x || rx; render(); });
         [leitura, cot, placar] = await Promise.all(LX.dados ? [LX.dados('leitura'), LX.dados('cotacoes'), LX.dados('placar-termometro')] : [fetchJSON('data/leitura.json'), fetchJSON('data/cotacoes.json'), fetchJSON('data/placar-termometro.json')]); renderSlow();
-        timer = [setInterval(render, 1000), setInterval(renderSlow, 15000), setInterval(async () => { cot = await fetchJSON('data/cotacoes.json') || cot; renderSlow(); }, 5 * 60e3),
+        timer = [setInterval(render, 1000), setInterval(renderSlow, 15000), setInterval(async () => { cot = await LX.dados('cotacoes', true) || cot; renderSlow(); }, 2 * 60e3),
             setInterval(async () => { cal = await fetchJSON('data/calendario.json') || cal; }, 60e3)];  // resultado do dado chega pela coleta do calendário
         $('pg-close').focus();
     }

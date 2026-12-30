@@ -1087,3 +1087,6 @@ html:not(.dark) .ft-uma [class*="bg-emerald-500/15"] { color: #065F46; }
 @media (max-width: 767px) { .rd-topo h1 { font-size: 26px; line-height: 32px; } .rd-topo p { font-size: 15px; line-height: 22px; } }
 @media (min-width: 1024px) { .ft-g3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rd-discord { color: #4752C4; } .dark .rd-discord { color: #8A93F8; }
+/* reação de um dado de hoje (LX.reacaoHTML): agenda, plantão e eventos da home, "Quando sai o dado" */
+.lx-reac { display: block; font-size: 13px; line-height: 19px; color: var(--lx-text-secondary); } .lx-reac b { font-variant-numeric: tabular-nums; color: var(--lx-text); white-space: nowrap; }
+.lx-reac .lx-sobe { color: var(--lx-positive); } .lx-reac .lx-cai { color: var(--lx-negative); }

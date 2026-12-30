@@ -14,7 +14,7 @@
         ctx.cache.hd = { lido: Date.now(), h: (data && data.historico) || {} }; return ctx.cache.hd.h;
     }
     async function cotas(ctx, sims) {
-        const k = sims.join(','), c = (ctx.cache.cq = ctx.cache.cq || {})[k]; if (c && Date.now() - c.lido < 5 * 6e4) return c.q;
+        const k = sims.join(','), c = (ctx.cache.cq = ctx.cache.cq || {})[k]; if (c && Date.now() - c.lido < 100e3) return c.q;   // a tela Mercado se atualiza de 2 em 2 min no pregão
         const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims } }).catch(() => ({}));
         ctx.cache.cq[k] = { lido: Date.now(), q: (data && data.cotacoes) || {} }; return ctx.cache.cq[k].q;
     }
@@ -115,7 +115,7 @@
                 ${kpi('Variação ponderada', `<span class="${ctx.cls(mediaPond)}">${ctx.pct(mediaPond)}</span>`, 'média pelo valor de mercado')}
                 ${kpi('Amplitude do Ibovespa', amp ? `<span class="pos">${amp.sobem}</span> × <span class="neg">${amp.caem}</span>` : '—', amp ? `carteira inteira em ${ctx.dBR(amp.pregao)}` : '')}
             </div>
-            <div class="panel"><h2>Por setor <span class="src">${ctx.esc(String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16))} · ATRASO ~30 MIN</span></h2>
+            <div class="panel"><h2>Por setor <span class="src">${ctx.esc(String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16))}</span></h2>
             <div style="display:flex;flex-direction:column;gap:10px">${ks.map(k => { const L = set[k].sort((a, b) => b.mcap - a.mcap), vs = L.reduce((a, x) => a + x.mcap, 0), vm = L.reduce((a, x) => a + x.var_pct * x.mcap, 0) / (vs || 1);
                 return `<div><div class="small" style="display:flex;justify-content:space-between;margin-bottom:4px"><b>${ctx.esc(k)}</b><span class="num ${ctx.cls(vm)}">${ctx.pct(vm)} · ${ctx.num(vs / total * 100, 1)}% do mapa</span></div>
                 <div style="display:flex;flex-wrap:wrap;gap:3px">${L.map(x => `<div title="${ctx.esc(x.ticker)} ${ctx.pct(x.var_pct)} · R$ ${ctx.num(x.preco, 2)}" style="flex:${Math.max(1, Math.sqrt(x.mcap / total) * 30).toFixed(2)} 1 ${Math.max(64, Math.sqrt(x.mcap / total) * 420).toFixed(0)}px;min-height:${Math.max(44, Math.sqrt(x.mcap / total) * 190).toFixed(0)}px;background:${cor(x.var_pct)};border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center"><span class="mono" style="font-weight:700">${ctx.esc(x.ticker)}</span><span class="num small">${ctx.pct(x.var_pct)}</span></div>`).join('')}</div></div>`; }).join('')}</div>

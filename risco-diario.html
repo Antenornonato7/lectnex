@@ -806,20 +806,20 @@
         const roAviso = t => { const a = $('ro-aviso'); a.innerHTML = t || ''; a.classList.toggle('hidden', !t); };
         const roBotoes = (id, attr, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.className = 'py-2 font-bold ' + (b.dataset[attr] === v ? 'bg-lect-navy text-white border-l-2 border-lect-orange' : 'bg-slate-100 dark:bg-lect-bgDark text-slate-600 dark:text-slate-300'));
 
-        // Preço da ação: último valor coletado pelo Lectnex (data/cotacoes.json, atualizado a cada 30 min no pregão)
+        // Preço da ação: último valor coletado pelo Lectnex (cotacoes.json, de 15 em 15 min no pregão)
         let roCot = null;
         async function roCotacoes() {
             if (roCot) return roCot;
             try {
-                const j = await LX.getJSON('data/cotacoes.json'), m = {};
+                const j = await LX.dados('cotacoes'), m = {};
                 [...(j.itens || []), ...(j.mapa || [])].forEach(x => { if (x && x.ticker && x.preco > 0) m[x.ticker] = x.preco; });
-                roCot = { m, em: j.atualizado_em };
+                roCot = { m, em: j.cotado_em || j.atualizado_em };
             } catch (e) { roCot = { m: {} }; }
             return roCot;
         }
         async function roBuscaPreco(id, inicial) {
             const tk = roTk(id).replace(/F$/, ''), c = await roCotacoes(), p = c.m[tk], h = $('ro-ticker-hint');
-            if (id === 'ro-ticker') h.textContent = !tk ? '' : p ? `Último preço coletado: ${LX.brl(p)}${c.em ? ' · ' + LX.brShort(new Date(c.em)) : ''} (atraso de até 30 min). Ajuste se quiser.` : `Sem cotação guardada para ${tk}: digite o preço de entrada.`;
+            if (id === 'ro-ticker') h.textContent = !tk ? '' : p ? `Último preço coletado: ${LX.brl(p)}${c.em ? ' · ' + LX.brShort(new Date(c.em)) : ''} (com pelo menos 15 min de atraso). Ajuste se quiser.` : `Sem cotação guardada para ${tk}: digite o preço de entrada.`;
             if (!p) return;
             if (id === 'ro-ticker') {
                 const v = roLado === 'venda';

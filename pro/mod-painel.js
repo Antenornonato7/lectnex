@@ -273,8 +273,8 @@
             ctx.$('pb-form').onsubmit = e => { e.preventDefault(); abrirCodigo(ctx, ctx.$('pb-cod').value); };
             if (S.obs) S.obs.disconnect();
             if (window.ResizeObserver) { S.obs = new ResizeObserver(() => { const g = ctx.$('pb-graf'); if (g && g.clientWidth && g.dataset.w && g.dataset.w !== g.clientWidth + 'x' + g.clientHeight) pintarGrafico(ctx); if (topo && ctx.$('pb')) ctx.$('pb').style.setProperty('--pb-topo', topo.offsetHeight + 'px'); }); S.obs.observe(ctx.$('pb-graf')); }
-            // no pregão, a tela se atualiza sozinha de 5 em 5 min (só visível); fora dele, pelo botão
-            clearInterval(S.relogio); S.relogio = setInterval(() => { if (ctx.$('pb') && !document.hidden && PG && PG.estado().aberto) carregar(ctx, true); }, 5 * 6e4);
+            // no pregão, a tela se atualiza sozinha de 2 em 2 min (só visível); fora dele, pelo botão
+            clearInterval(S.relogio); S.relogio = setInterval(() => { if (ctx.$('pb') && !document.hidden && PG && PG.estado().aberto) carregar(ctx, true); }, 2 * 6e4);
         }
     });
 })();
