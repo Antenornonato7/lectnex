@@ -197,7 +197,10 @@ no topo, e os botões voltam às anteriores do mesmo dia. As duas novas são cur
 - **Números iguais aos do quadro ao lado.** Meio do pregão: Ibovespa e dólar de
   `https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json` (`mercado`: último ponto contra `anterior`), sem
   casas demais, porque o quadro continua andando ("sobe 0,6%"). Fechamento: `data/dias/AAAA-MM-DD.json` de hoje (o robô grava perto das 19h10),
-  `data/amplitude.json` (quantas ações subiram) e `data/cotacoes.json`. Se o arquivo do dia ainda não existir, faça `git pull` de novo por
+  `data/amplitude.json` (quantas ações subiram) e
+  `https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/cotacoes.json` (cópia de reserva: `data/cotacoes.json`). **Ação citada no
+  Fechamento vai com o preço do leilão de fechamento:** só use a cotação com `hora` a partir das 18h (17h no horário de verão dos EUA) e confirme
+  em uma notícia. Em 29/12 a MGLU3 estava em −20,16% às 17h46 e fechou em −19,76%. Se o arquivo do dia ainda não existir, faça `git pull` de novo por
   até 10 minutos; sem ele, use só o que você confirmar e deixe o número de fora. O dólar do quadro é provisório até a Leitura seguinte:
   se citar o valor, use o do arquivo.
 - Valem as **Regras de conteúdo** e as **Fontes** deste manual: nada de compra, venda, preço-alvo, nem placar de acerto. A causa vai

@@ -65,6 +65,16 @@ ruim('meio', lambda x: x.update(ligado=True), 'não existem')
 ruim('fechamento', lambda x: x['fechamento'].update(titulo='Ibovespa sobe 0,90% com Petrobras e bancos'), 'quadro da home')
 ruim('fechamento', lambda x: x['fechamento']['pontos'][1].update(titulo='Dólar cai a R$ 5,6490'), 'quadro da home')
 ruim('fechamento', lambda x: x['fechamento']['pontos'][0].update(texto='O modelo acertou o dia, com alta espalhada.'), 'placar')
+COT = {'itens': [{'ticker': 'PETR4', 'var_pct': 1.15, 'hora': f'{DIA}T21:05:30.000Z'}], 'mapa': [{'ticker': 'MGLU3', 'var_pct': -20.16, 'hora': f'{DIA}T20:46:00.000Z'}]}
+x = copy.deepcopy(EX)
+x['fechamento']['pontos'][0].update(texto='Petrobras PN +1,15%; Magazine Luiza −20,16%, depois de negar acordo.')
+e = ' | '.join(v.erros(x, 'fechamento', DIA, SES, COT))
+confere('MGLU3 de antes do leilão' in e and '1,15%' not in e, f'barra: preço de antes do leilão de fechamento ({e[:90]})')
+COT['mapa'][0].update(var_pct=-19.76, hora=f'{DIA}T21:05:40.000Z')
+x['fechamento']['pontos'][0].update(texto='Petrobras PN +1,15%; Magazine Luiza −19,76%, depois de negar acordo.')
+confere(not v.erros(x, 'fechamento', DIA, SES, COT), 'preço do leilão de fechamento passa')
+confere('20.16' in v.antes_do_leilao({'mapa': [{'ticker': 'MGLU3', 'var_pct': -20.16, 'hora': '2026-07-01T19:46:00.000Z'}]}, '2026-07-01')
+        and not v.antes_do_leilao({'mapa': [{'ticker': 'MGLU3', 'var_pct': -20.16, 'hora': '2026-07-01T20:05:00.000Z'}]}, '2026-07-01'), 'no verão dos EUA o leilão é às 17h')
 
 # página do dia e HTML da home, numa cópia
 with tempfile.TemporaryDirectory() as t:

@@ -13,15 +13,17 @@ const serie = (data, ib, ant, us, uant) => { const p = (a, b, v0, v1) => { const
     return { data, atualizado_em: `${data}T19:08-03:00`, ibov: { anterior: ant, pontos: p(600, 1015, ant, ib) }, dolar: { anterior: uant, pontos: p(540, 1015, uant, us) }, marcadores: [] }; };
 const HOJE = serie(DIA, 168224.94, 166996.88, 5.6751, 5.6796), ONTEM = serie('2026-12-28', 166996.88, 166980, 5.6796, 5.6474);
 const AMP = { pregao: DIA, atualizado_em: `${DIA}T18:41-03:00`, sobem: 59, caem: 14, estaveis: 3, total: 76, maximas: [], minimas: [] };
-const COT = { atualizado_em: `${DIA}T18:31-03:00`, itens: [], mapa_em: `${DIA}T18:01-03:00`, mapa: [['MGLU3', -20.16], ['VALE3', -0.7], ['ITUB4', 0.1], ['PETR4', 1.15], ['BBAS3', 2.54], ['HAPV3', 7.32]].map(([ticker, var_pct]) => ({ ticker, var_pct, preco: 10 })) };
+const COT = { atualizado_em: `${DIA}T18:31-03:00`, itens: [], mapa_em: `${DIA}T18:01-03:00`, mapa: [['MGLU3', -19.76], ['VALE3', -0.69], ['ITUB4', -0.05], ['PETR4', 1.15], ['BBAS3', 2.54], ['HAPV3', 6.71]].map(([ticker, var_pct]) => ({ ticker, var_pct, preco: 10, hora: `${DIA}T21:05:40.000Z` })) };
+// a coleta das 18h01 de 29/12: preço das 17h46, antes do leilão de fechamento
+const COT_CEDO = { ...COT, mapa: COT.mapa.map(x => ({ ...x, var_pct: { MGLU3: -20.16, HAPV3: 7.32 }[x.ticker] || x.var_pct, hora: `${DIA}T20:46:00.000Z` })) };
 const so = (...c) => Object.fromEntries(Object.entries(EX).filter(([k]) => ['data', ...c].includes(k)));
 
-async function abre(b, agora, { leitura = LEI, edicoes = { data: null }, dias = [ONTEM], largura = 390, abertura = null } = {}) {
+async function abre(b, agora, { leitura = LEI, edicoes = { data: null }, dias = [ONTEM], largura = 390, abertura = null, cot = COT } = {}) {
     const ctx = await b.newContext({ viewport: { width: largura, height: 844 }, serviceWorkers: 'block', timezoneId: 'America/Chicago', locale: 'pt-BR' });
     await ctx.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'recusado'); } catch (_) { } });
     await ctx.route(u => !u.href.startsWith(BASE), r => r.abort());
     const json = x => r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
-    for (const [n, x] of Object.entries({ leitura, edicoes, amplitude: AMP, cotacoes: COT, 'noticias-agora': { noticias: [], hoje: [], mercado: null }, 'acoes-dia': null, abertura, destaque: { fixada: null } })) await ctx.route(new RegExp(`/data/${n}\\.json`), json(x));
+    for (const [n, x] of Object.entries({ leitura, edicoes, amplitude: AMP, cotacoes: cot, 'noticias-agora': { noticias: [], hoje: [], mercado: null }, 'acoes-dia': null, abertura, destaque: { fixada: null } })) await ctx.route(new RegExp(`/data/${n}\\.json`), json(x));
     await ctx.route(/\/data\/dias\/indice\.json/, json({ dias: dias.map(d => d.data) })); for (const d of dias) await ctx.route(new RegExp(`/data/dias/${d.data}\\.json`), json(d));
     const p = await ctx.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message.split('\n')[0]));
     await p.clock.install({ time: new Date(agora + ':00-03:00') });
@@ -56,7 +58,10 @@ async function abre(b, agora, { leitura = LEI, edicoes = { data: null }, dias = 
     confere(r.tit === EX.meio.titulo && /Pregão encerrado\. O Fechamento sai perto das 19h40/.test(r.aviso) && !r.prox, `pregão encerrado: ${r.aviso}`); await fim(p, '18h40');
 
     p = await abre(b, `${DIA}T20:05`, { edicoes: so('meio'), dias: [ONTEM, HOJE] }); r = await p.ver();
-    confere(/^Ibovespa sobe 0,74% e fecha em 168\.225 pontos$/.test(r.tit) && /Dólar R\$ 5,6751 −0,08%.*59 de 76.*HAPV3 \+7,32%.*MGLU3 −20,16%/.test(r.pontos) && /sem texto de IA/.test(r.pe), `sem o texto da noite, só números: ${r.tit} · ${r.pontos}`); await fim(p, '20h05');
+    confere(/^Ibovespa sobe 0,74% e fecha em 168\.225 pontos$/.test(r.tit) && /Dólar R\$ 5,6751 −0,08%.*59 de 76.*HAPV3 \+6,71%.*MGLU3 −19,76%/.test(r.pontos) && /sem texto de IA/.test(r.pe), `sem o texto da noite, só números: ${r.tit} · ${r.pontos}`); await fim(p, '20h05');
+
+    p = await abre(b, `${DIA}T20:05`, { edicoes: so('meio'), dias: [ONTEM, HOJE], cot: COT_CEDO }); r = await p.ver();
+    confere(/fecha em 168\.225/.test(r.tit) && /59 de 76/.test(r.pontos) && !/mapa|MGLU3|HAPV3/.test(r.pontos), `preço de antes do leilão não vira maior alta nem maior queda: ${r.pontos}`); await fim(p, '20h05 sem o leilão');
 
     p = await abre(b, `${DIA}T19:58`, { edicoes: so('meio'), dias: [ONTEM, HOJE], largura: 1440 }); await p.clock.runFor(4 * 60e3); await p.waitForTimeout(600);
     let g = await p.evaluate(() => { const c = document.getElementById('ms-chart'), s = c.querySelector('svg'); return [s && s.clientHeight, c.clientHeight, document.querySelector('#ed-lead .lx-ed-manchete').innerText]; });

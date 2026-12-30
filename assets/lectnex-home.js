@@ -427,7 +427,9 @@
         const nums = [];
         if (us && us.data === dia && us.var != null) nums.push(['Dólar', `R$ ${LX.num(us.preco, 4)}`, us.var]);
         if (a) nums.push(['Ações do índice em alta', `${a.sobem} de ${a.total}`]);
-        if (mapa.length >= 6) { const m = mapa[mapa.length - 1], n = mapa[0]; if (m.var_pct > 0) nums.push(['Quem mais subiu no mapa', m.ticker, m.var_pct]); if (n.var_pct < 0) nums.push(['Quem mais caiu no mapa', n.ticker, n.var_pct]); }
+        // maior alta e maior queda só com o preço do leilão de fechamento; com preço de antes dele, a linha fica de fora
+        const final = x => LX.precoFinal(x.hora, dia);
+        if (mapa.length >= 6 && mapa.filter(final).length >= mapa.length * 0.9) { const m = mapa[mapa.length - 1], n = mapa[0]; if (m.var_pct > 0 && final(m)) nums.push(['Quem mais subiu no mapa', m.ticker, m.var_pct]); if (n.var_pct < 0 && final(n)) nums.push(['Quem mais caiu no mapa', n.ticker, n.var_pct]); }
         return { titulo: `Ibovespa ${v > 0 ? `sobe ${LX.num(v, 2)}%` : v < 0 ? `cai ${LX.num(-v, 2)}%` : 'fica estável'} e fecha em ${LX.num(ib.preco, 0)} pontos`, nums };
     }
     LX.edicoesDoDia = function () {

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 R = os.path.join(os.path.dirname(__file__), '..')
 sys.path.insert(0, os.path.join(R, 'coletor'))
@@ -18,8 +19,26 @@ def num(s):
     return float(s.replace('.', '').replace(',', '.'))
 
 
-def erros(d, campo, dia, sessao=None):
-    """sessao: data/dias/<dia>.json, para o Fechamento não contradizer os números do quadro ao lado."""
+def antes_do_leilao(cot, dia):
+    """{variação: ticker} das ações cujo preço é de antes do leilão de fechamento (18h no inverno dos EUA, 17h no verão). Em 29/12/2026 a MGLU3
+    estava em -20,16% às 17h46 e fechou em -19,76%. Só variações de 2% ou mais, para não confundir com um número igual por acaso."""
+    d = dt.date.fromisoformat(dia)
+    inverno = dt.datetime(d.year, d.month, d.day, 12, tzinfo=ZoneInfo('America/New_York')).utcoffset() == dt.timedelta(hours=-5)
+    fim, velhas, finais = dt.datetime(d.year, d.month, d.day, 18 if inverno else 17, tzinfo=edicoes.BRT), {}, set()
+    itens = {x.get('ticker'): x for k in ('outras', 'mapa', 'itens') for x in (cot or {}).get(k) or []}
+    for tk, x in itens.items():
+        if not isinstance(x.get('var_pct'), (int, float)):
+            continue
+        h = dt.datetime.fromisoformat(x['hora'].replace('Z', '+00:00')) if x.get('hora') else None
+        if h and h >= fim:
+            finais.add(f'{abs(x["var_pct"]):.2f}')
+        elif abs(x['var_pct']) >= 2:
+            velhas[f'{abs(x["var_pct"]):.2f}'] = tk
+    return {v: tk for v, tk in velhas.items() if v not in finais}
+
+
+def erros(d, campo, dia, sessao=None, cot=None):
+    """sessao: data/dias/<dia>.json, para o Fechamento não contradizer os números do quadro ao lado. cot: data/cotacoes.json."""
     f = []
     if not isinstance(d, dict) or d.get('data') != dia:
         return [f'"data" precisa ser {dia}']
@@ -63,6 +82,11 @@ def erros(d, campo, dia, sessao=None):
         m = re.search(r'[Dd]ólar[^.;]*?R\$ ?(\d+,\d{2,4})', tudo)
         if m and us.get('pontos') and abs(num(m.group(1)) - us['pontos'][-1][1]) > 0.0051:
             f.append(f'dólar R$ {m.group(1)} no texto e R$ {us["pontos"][-1][1]:.4f} no quadro da home')
+    if campo == 'fechamento' and cot:
+        velhas = antes_do_leilao(cot, dia)
+        for n in re.findall(r'(\d+,\d{2})%', tudo):
+            if f'{num(n):.2f}' in velhas:
+                f.append(f'{n}% é o preço da {velhas[f"{num(n):.2f}"]} de antes do leilão de fechamento: confirme o número final')
     return f
 
 
@@ -79,7 +103,7 @@ def main():
         d = json.load(open(args[1] if len(args) > 1 else os.path.join(R, 'data/edicoes.json'), encoding='utf-8'))
     except Exception as err:
         sys.exit(f'JSON inválido: {err}')
-    f = erros(d, args[0], dia, edicoes._json(os.path.join(R, f'data/dias/{dia}.json')))
+    f = erros(d, args[0], dia, edicoes._json(os.path.join(R, f'data/dias/{dia}.json')), edicoes._json(os.path.join(R, 'data/cotacoes.json')))
     if f:
         sys.exit('Corrija antes de publicar:\n- ' + '\n- '.join(f))
     print(f'ok: {args[0]} de {dia}')
