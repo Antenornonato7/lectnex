@@ -677,7 +677,7 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #copom-leg-focus
 .ag-rod { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--lx-border); font-size: 13px; line-height: 18px; color: var(--lx-text-secondary); }
 .ag-us { margin-top: 16px; padding: 12px 14px 4px; border-radius: 12px; background: var(--lx-surface-alt); } .ag-us[hidden] { display: none; } .ag-us li { display: flex; align-items: baseline; gap: 10px; min-height: 36px; padding: 7px 0; font-size: 14.5px; line-height: 21px; color: var(--lx-text); } .ag-us li + li { border-top: 1px solid var(--lx-border); }
 .ag-us li span { font-weight: 600; } .ag-us .on span { color: var(--lx-accent-text); } .ag-us small { margin-left: auto; font-size: 12.5px; color: var(--lx-text-secondary); font-variant-numeric: tabular-nums; } .ag-us b { min-width: 58px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
-.ag-curva3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 16px 20px 6px; } .ag-curva3 > div { min-width: 0; } .ag-curva3 > div[hidden] { display: none; } .ag-curva3 > div > div { margin-top: 8px; min-height: 230px; } .ag-curva3.so-br { grid-template-columns: minmax(0, 640px); }
+.ag-curva3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 16px 20px 6px; } .ag-curva3 > div { min-width: 0; } .ag-curva3 > div[hidden] { display: none; } .ag-curva3 > div > div, .ag-curva3 #ct-chart { margin-top: 8px; min-height: 230px; } .ag-curva3.so-br { grid-template-columns: minmax(0, 640px); }
 .ag-curva3 > .ag-leitura { grid-column: 1 / -1; margin-top: -10px; padding-bottom: 10px; } .ag-dif { padding: 10px 14px; border-radius: 10px; background: var(--lx-surface-alt); font-size: 14px; line-height: 21px; color: var(--lx-text); } .ag-dif[hidden] { display: none; }
 .ag-abre.ag-dentro { border-width: 1px 0 0; border-radius: 0; background: none; } .ag-dentro .ag-curva { padding: 0; }
 .ag-gr { stroke: var(--lx-chart-grid); } .ag-u0, .ag-u1 { fill: none; stroke: var(--lx-chart-secondary); stroke-width: 2.5; stroke-linejoin: round; } .ag-u0 { stroke: var(--lx-chart-neutral); stroke-width: 2; stroke-dasharray: 5 4; } .ag-up1 { fill: var(--lx-chart-secondary); } .ag-fed { stroke: var(--lx-chart-tertiary); stroke-width: 1.2; stroke-dasharray: 3 4; }
@@ -728,7 +728,7 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #copom-leg-focus
 }
 
 @media (max-width: 1199px) { .ag-topo { grid-template-columns: minmax(0, 1fr); } #faixa-copom .ag-us ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } #faixa-copom .ag-us li:nth-child(2) { border-top: 0; } }
-@media (max-width: 1023px) { .ag-curva3 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 14px 6px; gap: 18px; } .ag-curva3 > .ag-leitura { grid-column: auto; margin-top: 0; } .ag-curva3.so-br > .ag-leitura { grid-column: 1 / -1; } .ag-curva3 > div > div { min-height: 0; } .ag-sems { margin: 10px -14px 0; padding: 2px 14px; } .ag-sems button { min-height: 40px; } }
+@media (max-width: 1023px) { .ag-curva3 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 14px 6px; gap: 18px; } .ag-curva3 > .ag-leitura { grid-column: auto; margin-top: 0; } .ag-curva3.so-br > .ag-leitura { grid-column: 1 / -1; } .ag-curva3 > div > div, .ag-curva3 #ct-chart { min-height: 0; } .ag-sems { margin: 10px -14px 0; padding: 2px 14px; } .ag-sems button { min-height: 40px; } }
 @media (max-width: 767px) {  /* celular: o nome na primeira linha, os três números embaixo, cada um com o rótulo */
   .ag-curva3 { grid-template-columns: minmax(0, 1fr); } .ag-vz { display: none; } .ag-cab { display: none; } .ag-lista { min-height: 660px; margin-top: 4px; }
   .ag-dia summary, .ag-ln { grid-template-columns: 46px 1.15fr 1.1fr 1fr 22px 12px; gap: 2px 8px; padding: 9px 0; align-items: start; } .ag-dia summary::after { grid-area: 1 / 6; margin-top: 4px; } .ag-dia details[open] > summary::after { margin-top: 9px; }
@@ -737,6 +737,7 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #copom-leg-focus
   .ag-dia + .ag-dia:not(.ag-hoje) { border-top: 1px solid var(--lx-border); } .ag-hoje + .ag-dia:not(.ag-hoje) { border-top: 0; } .ag-hoje { margin: 6px -9px; padding: 0 8px 2px; } .ag-dia.ag-so > h3 { padding: 10px 0; } .ag-nota { margin: 0 12px 12px 54px; }
   #faixa-copom .ag-us ul { grid-template-columns: minmax(0, 1fr); } #faixa-copom .ag-us li:nth-child(2) { border-top: 1px solid var(--lx-border); }
 }
+@media (max-width: 359px) { .ag-legenda { margin-left: 0; } .ag-dia summary, .ag-ln { grid-template-columns: 40px 1.15fr 1.1fr 1fr 20px 12px; gap: 2px 5px; } .ag-h, .ag-v { font-size: 12.5px; } .ag-v small { font-size: 12px; } .ag-v em { font-size: 11.5px; } }
 
 /* ---------- Bolsa (acoes.html): as cinco de maior peso, a ação escolhida e o resto em cinco abas, 25/12/2026 ---------- */
 .bo-pos { color: var(--lx-positive); } .bo-neg { color: var(--lx-negative); } .bo-neu { color: var(--lx-text-secondary); }
