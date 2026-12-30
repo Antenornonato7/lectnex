@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T17:11-03:00",
+  "atualizado_em": "2026-12-30T17:13-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -339,7 +339,7 @@
     ],
     [
      "16:55",
-     168033.0
+     168012.0
     ]
    ]
   },
@@ -740,11 +740,11 @@
     ],
     [
      "17:10",
-     5.7273
+     5.7258
     ],
     [
-     "17:11",
-     5.7239
+     "17:13",
+     5.7249
     ]
    ],
    "antes": [
@@ -1092,7 +1092,34 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.04
+    "dolar30": 0.02
+   },
+   {
+    "hora": "17:06",
+    "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:07",
+    "titulo": "Dólar vai de R$ 4,89 a R$ 5,97 em 2026 e fecha ano com alta de 4,4%",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTE1pUzhqeVF2SmpIV0UtNWF0R2R2b0tGVEJaVjhyS25HbktsYUlhdV9CYVRiZ2VwMkRIOFRId3hxcVlGeHNCN1FVd2kycDFvOERWOHBtM1BHUTF0elgtckswemdVcXFMNlo2VTctTFdxaXE5QVBkb20wbEhJVEEyQl9jR3RTQUZIUXZTdXJZamxBMGFsUXZLM2dmaFI?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ],
   "dados": [
@@ -1576,6 +1603,29 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+   "publicado": "2026-12-30T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar vai de R$ 4,89 a R$ 5,97 em 2026 e fecha ano com alta de 4,4%",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTE1pUzhqeVF2SmpIV0UtNWF0R2R2b0tGVEJaVjhyS25HbktsYUlhdV9CYVRiZ2VwMkRIOFRId3hxcVlGeHNCN1FVd2kycDFvOERWOHBtM1BHUTF0elgtckswemdVcXFMNlo2VTctTFdxaXE5QVBkb20wbEhJVEEyQl9jR3RTQUZIUXZTdXJZamxBMGFsUXZLM2dmaFI?oc=5",
+   "publicado": "2026-12-30T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1605,7 +1655,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T17:11-03:00",
+ "atualizado_em": "2026-12-30T17:13-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1613,11 +1663,59 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "publicado": "2026-12-30T17:12-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar vai de R$ 4,89 a R$ 5,97 em 2026 e fecha ano com alta de 4,4%",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTE1pUzhqeVF2SmpIV0UtNWF0R2R2b0tGVEJaVjhyS25HbktsYUlhdV9CYVRiZ2VwMkRIOFRId3hxcVlGeHNCN1FVd2kycDFvOERWOHBtM1BHUTF0elgtckswemdVcXFMNlo2VTctTFdxaXE5QVBkb20wbEhJVEEyQl9jR3RTQUZIUXZTdXJZamxBMGFsUXZLM2dmaFI?oc=5",
+   "publicado": "2026-12-30T17:07-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "DIs fecham última sessão do ano em leve baixa após Caged fraco e ata do Fed",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWmdKY0xUVWdidlVYWDcxRlNhd3J1ekhERkZvZXBWbERDOFViQzVxSjFMeXktaFBURm5rbDRtandhbE02Y0V1SXFwRVJPT1lvUEZrM2o0WklJanBuVUdUYTY4Y0tNc1RHYkxobm1TdW82OHA0S2JveWFPaGlEUnBXREwtYkF6aElkWVlhRGZHMW1semkyNGIxWkY0c2IxVC1hNG9RWHBTWV8tX21GbGQtX1BRUXPSAboBQVVfeXFMTjZRVTZjX3JaQ3RsZXVSSEdJdTdPQ25PNXZ0NHc0NXhXZ1VPZmgwbDliYXpXa2xEbzR1MDRKdHFNZkh1MzlVNWVXT2t2MzJJV0dzUUFDb19OTnMwMWtPQWRrUDFacnRnd2dvQS11alZFdFhnX0FaMEdESE83UHZUcDI4d3BmRzgwVU9wNjVkUG9ZdGdvSExLRDZVM2JrTzlDbWc0RTNHUnczanRudjFqdnloYlhyaWNLS3pn?oc=5",
+   "publicado": "2026-12-30T17:06-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
+   "publicado": "2026-12-30T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
    "fonte": "CNBC",
@@ -1631,14 +1729,13 @@
    "tickers": []
   },
   {
-   "titulo": "Treasury yields inch lower as investors assess Fed minutes",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
-   "publicado": "2026-12-30T16:23-03:00",
-   "impacto": "alto",
+   "titulo": "Ouro cai com dólar forte e expectativa de juros mais altos nos EUA",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMFNoeUVNY0pqQjA0NGZTX01Qc3ZYdHFFbkhNUDBld01zeEhxWFNUV0txLTdpSVdSaEdjU3VjTTJqMEN2TVFWWlVUZTh3Ylc3T0RrZ1NwZFJGZnUwU2dDWnktenQ2Y3dwazFTNTBNb18xRXRUNUZpNGF4SlN3SllpQnRyOVkwMkhPTWVUOURfV1l2bHV5RmlYZ1ZmUEhIVFN6azR2RXNHY0RtQnFWRXFqWk5KMHJSNkI1RlhKRUFBb2h1d9IB0AFBVV95cUxPcmxFeERnNjczTjR5ZzZ4RndqT1g2OUs3VkFZdzhLNkozam9HOElBMWlTXzU2N2JKZVA2cDlJaE5CRWdITDRGOGh5VXRGUFRUWFRRTHkxV1hHYm0tMmZxTmhpZ0hKelJJakN6UW4tc2Y4WVJ4amlSd1hEdEpRTHBSYWFrQ0VJX2NHOXAzc2ZqdnZmTElMbkFkNFp4TkFCeksxbXh6U3FkRk9fNUF6MUN0d2w2cmhKMURzVXpFMzVKVUg5bkU4S0hGUlFXM1VXZDZV?oc=5",
+   "publicado": "2026-12-30T16:01-03:00",
+   "impacto": "medio",
    "ativos": [
-    "WDO",
-    "DI"
+    "WDO"
    ],
    "tickers": []
   },
@@ -1654,6 +1751,18 @@
    "tickers": [
     "EMBR3"
    ]
+  },
+  {
+   "titulo": "Ibovespa apresenta leve queda no último pregão de 2026 e dólar volta aos R$ 5,70",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZmRaTDktQWJ2c2RyY0VXYUtKTHlrZ0FqTTVDb1hWaUF0aU5NZEk3cmY5Ukt4WlQ2T2p5WHFqTlU3dkNkcU5ubEZRaUZXNHRYMW9nZnFCendfTUt4S1ltdUJpbEFhSWM1VnFYV0l3VG9aUnVpNXRiM2praWJCUTNFeWxrVGJlUmN4OHVpOVNLVXh4TkFPOFJhMUxwZ1FNQ1Fwd3g4cFZybFZ5T2lOMjNyb3BIUlh1WW9CU2s3TDlLNlB0S2cxLXRIVGV0QmRSRDc50gHWAUFVX3lxTE5XbXRRQ2FSWTRoUmlmU0psbWhjRXNhUWdqQ19jLUh3MFF1azE0cnBpeXlXYndfbUlDTjYzQzdxblVtR19XeFNUY2twTkJScWIwd19LVmhoM3A1Tzk2d1JldEtjRkFnbFBhQzMweGxSRjAtbGpFbGpLM0pRd2p3UlhLUXJBejlGUkZvZVZocTJuNUs5aG9PZVJ1SlRfcHY5MFRYdHpvWDdRTE9CM21lbW15bWU4aFpSZFNHUUdLMEdLTkwtd3lqNllwWU1kNThyZTlTUGctVlE?oc=5",
+   "publicado": "2026-12-30T15:09-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
   }
  ]
 }
