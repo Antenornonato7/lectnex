@@ -85,7 +85,7 @@
         : LX.statusCotacao({ quando: d.quando, lido: d.lido, mercado, atraso, intervalo }) });
     // registro de um dia a partir de uma série de 5 min (a do dia, ao vivo, ou a última sessão arquivada em data/dias)
     // dólar: só até o fechamento do câmbio à vista (17h); depois disso o Yahoo segue com o mercado internacional (18/12: +0,21% falso)
-    const pontosDe = (sr, tipo) => { const x = sr && sr[tipo]; if (!x || !Array.isArray(x.pontos)) return []; const p = x.pontos.filter(p => p && isFinite(p[1])); return tipo === 'dolar' ? LX.dolarAteFechamento(p, x.oficial) : p; };
+    const pontosDe = (sr, tipo) => { const x = sr && sr[tipo]; if (!x || !Array.isArray(x.pontos)) return []; const p = x.pontos.filter(p => p && isFinite(p[1])); return tipo === 'dolar' ? LX.dolarAteFechamento(p, x.oficial) : LX.ibovComFim(p, sr.data); };
     function deSerie(sr, tipo) {
         const pts = pontosDe(sr, tipo); if (!pts.length) return null;
         const ult = pts[pts.length - 1], arqPts = pontosDe(MKT.arq, tipo);
@@ -275,12 +275,13 @@
         const X = s => L + (t2m(s) - t0) / (t1 - t0) * (W - L - R), Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
         const ultV = vals[vals.length - 1], up = ant ? ultV >= ant : ultV >= vals[0], c = up ? 'pos' : 'neg', yb = ant ? Y(ant) : H - B;
         const linha = pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+        const falta = a.id === 'IBOV' && LX.trechoSemBarras(pts);   // 16h55 a 17h55 sem barras na fonte: tracejado até o fechamento
         const passo = t1 - t0 > 300 ? 120 : 60, ticks = []; for (let m = Math.ceil(t0 / 60) * 60; m <= t1; m += passo) ticks.push(m);
         const hTxt = m => `${Math.floor(m / 60)}h`;
         box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="block" aria-hidden="true">
             <polygon points="${X(pts[0][0])},${yb} ${linha} ${X(pts[pts.length - 1][0]).toFixed(1)},${yb}" class="lx-hm-area ${c}"/>
             ${ant ? `<line x1="0" x2="${W}" y1="${yb}" y2="${yb}" class="lx-hm-base"/>` : ''}
-            <polyline points="${linha}" class="lx-hm-linha ${c}"/>
+            <polyline points="${falta ? linha.slice(0, linha.lastIndexOf(' ')) : linha}" class="lx-hm-linha ${c}"/>${falta ? `<polyline points="${linha.split(' ').slice(-2).join(' ')}" class="lx-hm-linha ${c}" stroke-dasharray="3 4"/>` : ''}
             ${ticks.map(m => { const x = L + (m - t0) / (t1 - t0) * (W - L - R); return `<text x="${x.toFixed(1)}" y="${H - 4}" text-anchor="${x < 12 ? 'start' : x > W - 12 ? 'end' : 'middle'}" class="lx-hm-eixo">${hTxt(m)}</text>`; }).join('')}
             <g id="ms-cross" class="hidden"><line id="ms-cx" y1="${T}" y2="${H - B}" class="lx-hm-cruz"/><circle id="ms-cc" r="4" class="lx-hm-pt"/></g></svg>
             <div id="ms-tip" class="hidden lx-hm-tip"></div>`;

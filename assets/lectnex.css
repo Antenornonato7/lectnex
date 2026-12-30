@@ -1053,3 +1053,9 @@ html:not(.dark) .ft-uma [class*="bg-emerald-500/15"] { color: #065F46; }
   .ft-c > i:first-child { font-size: 26px; } .ft-t { margin: 0; } .ft-t strong { font-size: 15px; line-height: 20px; } .ft-t span { margin-top: 1px; font-size: 13px; line-height: 18px; }
   .ft-d { grid-column: 2; grid-row: 2; padding-top: 2px; min-height: 20px; font-size: 12.5px; } .ft-ir { position: static; grid-column: 3; grid-row: 1; }
 }
+
+/* ---------- Risco e diário (risco-diario.html), 30/12/2026: topo da página ---------- */
+.rd-topo h1 { font-size: 30px; line-height: 38px; letter-spacing: -.02em; font-weight: 700; color: var(--lx-text); } .rd-topo p { margin-top: 2px; font-size: 16px; line-height: 24px; color: var(--lx-text-secondary); }
+.rd-volta { display: flex; width: max-content; align-items: center; gap: 6px; min-height: 32px; font: 600 14px/20px var(--lx-font-body); color: var(--lx-accent-text); } .rd-volta:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) { .rd-topo h1 { font-size: 26px; line-height: 32px; } .rd-topo p { font-size: 15px; line-height: 22px; } }
+@media (min-width: 1024px) { .ft-g3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

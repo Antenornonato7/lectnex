@@ -110,13 +110,13 @@
 
         // 4. plano do dia
         const p = plano();
-        if (!p.set || !p.lim) $('pg-plano').innerHTML = `<p class="text-xs text-slate-500">Defina capital e perda máxima no <a class="text-lect-teal underline" href="futuros.html#plano">Plano do Dia</a> para ver seu limite aqui.</p>`;
+        if (!p.set || !p.lim) $('pg-plano').innerHTML = `<p class="text-xs text-slate-500">Defina capital e perda máxima no <a class="text-lect-teal underline" href="risco-diario.html#plano">Plano do Dia</a> para ver seu limite aqui.</p>`;
         else {
             const used = p.pnl < 0 ? Math.min(100, -p.pnl / p.lim * 100) : 0, hit = p.pnl <= -p.lim || (p.maxtr && p.n >= p.maxtr);
             $('pg-plano').innerHTML = `<div class="flex items-baseline justify-between font-mono"><strong class="text-2xl ${LX.signClass(p.pnl)}">${p.pnl >= 0 ? '+' : '−'}${LX.brl(Math.abs(p.pnl), 0)}</strong><span class="text-[11px] text-slate-500">${p.n}${p.maxtr ? '/' + p.maxtr : ''} operações</span></div>
                 <div class="mt-2 h-2 bg-slate-200 dark:bg-lect-bgDark"><div class="h-full ${used >= 80 ? 'bg-rose-600' : used >= 50 ? 'bg-lect-orange' : 'bg-lect-teal'}" style="width:${used}%"></div></div>
                 <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1"><span>limite −${LX.brl(p.lim, 0)}</span><span>${LX.num(used, 0)}% usado</span></div>
-                ${hit ? '<div class="mt-2 p-2 bg-rose-600 text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Limite do dia atingido. Hora de parar.</div>' : `<a href="futuros.html#plano" class="mt-2 inline-block text-[11px] text-lect-teal underline">registrar operação →</a>`}`;
+                ${hit ? '<div class="mt-2 p-2 bg-rose-600 text-white text-xs font-bold"><i class="ph-fill ph-hand-palm"></i> Limite do dia atingido. Hora de parar.</div>' : `<a href="risco-diario.html#plano" class="mt-2 inline-block text-[11px] text-lect-teal underline">registrar operação →</a>`}`;
         }
     }
 

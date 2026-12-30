@@ -118,7 +118,7 @@ for a, regra, pt in (('WIN', 'meses pares, na quarta mais próxima do dia 15', '
     d.text((M + 40, y + 108), regra, font=F(R, 34), fill=WHITE)
     d.text((M + 40, y + 154), pt, font=F(MO, 28), fill=MUTED)
     y += 240
-y = texto(d, 'Calendário de vencimentos, valor do ponto e calculadora de risco grátis em lectnex.com.br/futuros', y + 20, 36, WHITE)
+y = texto(d, 'Calendário de vencimentos, valor do ponto e calculadora de risco grátis em lectnex.com.br/ferramentas', y + 20, 36, WHITE)
 texto(d, 'Salve este post para a próxima rolagem.', y + 10, 36, ORANGE, B)
 rodape(d, 'Fonte: B3 · conteúdo educacional', '5/5')
 salvar(im, 5)
