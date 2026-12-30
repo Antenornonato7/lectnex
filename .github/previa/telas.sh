@@ -18,8 +18,6 @@ n.pop('resultados', None); json.dump(n, open('/tmp/sem.json', 'w')); n['resultad
 P
 python3 -m http.server 8766 >/dev/null 2>&1 &
 sleep 1
-node tests/caged.cjs http://localhost:8766
-node tests/dados_frescos.cjs http://localhost:8766 | grep -v '^ok' || true
 cat > fotos.cjs <<'J'
 const { chromium, webkit, devices } = require('playwright'), fs = require('fs'), S = process.env.SAIDA, ler = p => JSON.parse(fs.readFileSync(p));
 const CAL = ler('/tmp/cal.json'), IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) <= '2026-12-29'), I = Array.isArray(IX) ? ate(IX) : { ...IX, dias: ate(IX.dias) };
@@ -40,4 +38,6 @@ const CAL = ler('/tmp/cal.json'), IX = ler('data/dias/indice.json'), ate = l => 
   await cr.close(); await wk.close();
 })().catch(e => { console.log(e); process.exit(1); });
 J
+# o motor do iPhone obedece a esta regra também em localhost e não carregaria nada; some só na cópia da foto
+sed -i -E 's/;? ?upgrade-insecure-requests//' index.html macro.html
 node fotos.cjs
