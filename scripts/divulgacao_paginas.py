@@ -38,6 +38,14 @@ def minutos(h):
     return int(m.group(1)) * 60 + int(m.group(2) or 0) if m else None
 
 
+def precos(s):
+    """[(minuto do preço, preço)] de uma série guardada em data/dias. A hora gravada é o começo da barra de 5 min e o preço é o
+    do fim: no gráfico ele entra 5 min depois, senão a reação aparece antes da hora do dado (coletor/reacao.py)."""
+    s = s or {}
+    return [(minutos(h) + 5, v) for h, v in s.get('pontos') or [] if minutos(h) is not None
+            and not (s.get('oficial') and h >= '17:00')]  # o ponto das 17h com fechamento oficial não é barra
+
+
 def grafico(dia, hora):
     """SVG com Ibovespa e dólar (variação % desde 1 h antes do dado), linha vertical no horário."""
     try:
@@ -50,8 +58,7 @@ def grafico(dia, hora):
     W, H, L, R, T, B = 760, 260, 46, 14, 16, 26
     series = []
     for k, rot, corl in (('ibov', 'Ibovespa (WIN)', '#00B4A2'), ('dolar', 'Dólar (WDO)', '#F39200')):
-        pts = [(minutos(p[0]), p[1]) for p in (d.get(k) or {}).get('pontos', []) if minutos(p[0]) is not None]
-        pts = [p for p in pts if t0 - 60 <= p[0] <= t0 + 120]
+        pts = [p for p in precos(d.get(k)) if t0 - 60 <= p[0] <= t0 + 120]
         if len(pts) < 4:
             continue
         ref = next((v for m, v in reversed(pts) if m <= t0), pts[0][1])
@@ -107,9 +114,9 @@ def pagina(r, nome, tipo, outras):
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Divulgado em {DIAS_SEMANA[dia.weekday()]}, {br(dia, True)}{" às " + e(r["hora"]) + " (Brasília)" if r.get("hora") else ""}. O resultado {sup_txt}{" (" + e(r["consenso"]) + ")" if r.get("consenso") else ""}.</p>
             <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {kpi("Saiu", e(r.get("resultado") or "—"))}{kpi("Consenso", e(r.get("consenso") or "—"), "text-slate-500")}
-                {kpi(f"Ibovespa à vista em {janela} · 1 obs", pct(r.get("win")) + ("*" if r.get("win_abertura") else ""), cor(r.get("win")))}{kpi(f"Dólar à vista em {janela} · 1 obs", pct(r.get("wdo")), cor(r.get("wdo")))}
+                {kpi(f"Ibovespa à vista em {janela} · 1 obs", pct(r.get("win")) + ("*" if r.get("win_abertura") else ""), cor(r.get("win")))}{kpi(f"Dólar à vista em {janela} · 1 obs", pct(r.get("wdo")) + ("*" if r.get("wdo_abertura") else ""), cor(r.get("wdo")))}
             </div>
-            <p class="mt-2 font-mono text-[11px] text-slate-500">DI de 2 anos no dia: <strong class="{cor(r.get("di_bps"), True)}">{bps(r.get("di_bps")) if "di_bps" in r and r.get("di_bps") is not None else (r.get("di_obs") or "medido no pregão seguinte")}</strong>{" · * bolsa fechada na hora do dado: inclui o gap da abertura" if r.get("win_abertura") else ""}</p>
+            <p class="mt-2 font-mono text-[11px] text-slate-500">DI de 2 anos no dia: <strong class="{cor(r.get("di_bps"), True)}">{bps(r.get("di_bps")) if "di_bps" in r and r.get("di_bps") is not None else (r.get("di_obs") or "medido no pregão seguinte")}</strong>{" · * bolsa e câmbio fechados na hora do dado: inclui o gap da abertura" if r.get("wdo_abertura") else " · * bolsa fechada na hora do dado: inclui o gap da abertura" if r.get("win_abertura") else ""}</p>
         </div></section>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
             {grafico(r["data"], r.get("hora"))}
