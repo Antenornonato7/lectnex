@@ -11,6 +11,7 @@ BRT = dt.timezone(dt.timedelta(hours=-3))
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36', 'Accept': 'application/json,*/*'}
 ATIVOS = {'win': '%5EBVSP', 'wdo': 'BRL%3DX'}
 SAIDA = 'data/reacoes.json'
+METODO_ANTES = 'Variação do último preço antes da divulgação (barra de 5 min que termina até a hora do dado) até 30 min depois'
 
 
 def note(k, m):
@@ -41,16 +42,40 @@ def barras(sym):
     return [(t, c) for t, c in zip(ts, cl) if c is not None]
 
 
+BARRA = 5 * 60  # as cotações vêm em barras de 5 min; a hora da barra é o COMEÇO dela e o preço é o do fim, 5 min depois
+
+
+def preco_antes(bs, t0):
+    """Último preço conhecido ANTES da notícia: (hora do preço, preço) da última barra que terminou até t0, ou None.
+    A barra marcada 10h30 vai até 10h35: usar o preço dela como "antes" de um dado das 10h30 esconde os primeiros 5 min
+    da reação. Foi assim até 30/12/2026 (payroll de 04/12: o site mostrava dólar +0,31%; a conta certa dá −0,03%)."""
+    antes = [(t + BARRA, c) for t, c in bs if t + BARRA <= t0]
+    return antes[-1] if antes else None
+
+
 def var(bs, t0, minutos=30):
-    antes = [(t, c) for t, c in bs if t <= t0]
-    depois = [(t, c) for t, c in bs if t >= t0 + minutos * 60]
+    """Variação (%) do último preço antes de t0 até `minutos` depois, e se foi medida com o mercado fechado na hora do dado.
+    bs: lista de (começo da barra em segundos, preço no fim da barra), em ordem."""
+    antes = preco_antes(bs, t0)
+    depois = next(((t + BARRA, c) for t, c in bs if t + BARRA >= t0 + minutos * 60), None)
     if not antes or not depois:
         return None, None
-    ta, ca = antes[-1]
-    t1, c1 = depois[0]
     # mercado fechado na hora do dado (último preço muito antes, ou primeiro preço depois muito tarde) = medido na abertura
-    fechado = (t0 - ta) > 15 * 60 or (t1 - t0) > 45 * 60
-    return round((c1 / ca - 1) * 100, 3), fechado
+    fechado = (t0 - antes[0]) > 15 * 60 or (depois[0] - t0) > 45 * 60
+    return round((depois[1] / antes[1] - 1) * 100, 3), fechado
+
+
+def var_30(bs, t0, casas=2):
+    """Reação de uma manchete dentro do pregão: a mesma conta de var(), sem usar a abertura seguinte.
+    None quando não há preço antes (manchete nos primeiros 5 min do dia) ou o preço de 30 min depois ainda não saiu."""
+    antes = preco_antes(bs, t0)
+    depois = next((c for t, c in bs if t0 + 30 * 60 <= t + BARRA <= t0 + 40 * 60), None)
+    return round((depois / antes[1] - 1) * 100, casas) if antes and depois else None
+
+
+def var_manchete(pts, t0, casas=2):
+    """var_30() para quem trabalha com horários em datetime (coletor/noticias.py e coletor/fechamento.py)."""
+    return var_30([(t.timestamp(), c) for t, c in pts], t0.timestamp(), casas)
 
 
 def hora_ev(ev):
@@ -65,7 +90,7 @@ def main():
     try:
         base = json.load(open(SAIDA, encoding='utf-8'))
     except Exception:
-        base = {'metodo': 'Variação do último preço antes da divulgação até 30 min depois (ou a abertura seguinte). WIN pelo Ibovespa à vista, WDO pelo dólar à vista (BRL=X). Cotações de 5 min do Yahoo Finance.', 'registros': []}
+        base = {'metodo': METODO_ANTES + ' (ou a abertura seguinte). WIN pelo Ibovespa à vista, WDO pelo dólar à vista (BRL=X). Cotações de 5 min do Yahoo Finance.', 'registros': []}
     feitos = {r['id'] for r in base['registros']}
     evs = []
     for f in ['data/calendario.json', 'data/reacoes-historico.json'] + sorted(__import__('glob').glob('data/semana/*.json'))[-2:]:

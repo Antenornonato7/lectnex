@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cambio  # noqa: E402  fechamento do dólar à vista (17h)
+import reacao  # noqa: E402  medida da reação em 30 min, a mesma dos dados
 
 BRT = dt.timezone(dt.timedelta(hours=-3))
 AGORA = dt.datetime.now(dt.timezone.utc)
@@ -242,11 +243,6 @@ def atualizar_mercado():
     # do Yahoo. A série do dia segue inteira no gráfico ao vivo; o corte às 17h é feito ao arquivar o dia (fechamento.py).
     cambio.normalizar(out, corta=False)
 
-    def reacao(pts, t0):
-        antes = [c for t, c in pts if t <= t0]
-        depois = [c for t, c in pts if t0 + dt.timedelta(minutes=25) <= t <= t0 + dt.timedelta(minutes=35)]
-        return round((depois[0] / antes[-1] - 1) * 100, 2) if antes and depois else None
-
     marcas = []
     for h in HOJE:
         t0 = dt.datetime.fromisoformat(h['publicado'])
@@ -254,8 +250,8 @@ def atualizar_mercado():
             continue
         m = {'hora': t0.strftime('%H:%M'), 'titulo': h['titulo'], 'fonte': h['fonte'], 'url': h['url'], 'impacto': h.get('impacto'),
              'ativos': h.get('ativos', []), 'tickers': h.get('tickers', [])}
-        if 'ibov' in series: m['ibov30'] = reacao(series['ibov'], t0)
-        if 'dolar' in series: m['dolar30'] = reacao(series['dolar'], t0)
+        if 'ibov' in series: m['ibov30'] = reacao.var_manchete(series['ibov'], t0)
+        if 'dolar' in series: m['dolar30'] = reacao.var_manchete(series['dolar'], t0)
         marcas.append(m)
     out['marcadores'] = marcas
     MERCADO = out
