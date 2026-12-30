@@ -33,7 +33,7 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
         p = await abre('index.html', w, cal(), vivo({ ...SAIU, data: '2026-12-28' }), H); ok(/aguardando o número/.test(await tx(p, '#ev-lista')), `${t}: número de outro dia não entra`); await p.context().close();
         p = await abre('macro.html', w, cal(), vivo(SAIU), A); const a = await tx(p, '#ag-lista');
         ok(/abaixo do esperado: −12\.751/.test(a) && /27,5 mil/.test(a), `${t}: agenda com saiu, esperado e a marca de abaixo`); ok(await largura(p), `${t}: agenda sem rolagem lateral`);
-        await p.locator('#ag-lista summary', { hasText: 'Novo Caged' }).click(); ok(/Resultado: Ministério do Trabalho e Emprego\./.test(await tx(p, '#ag-lista details[open]')), `${t}: a nota da agenda diz a fonte`); await p.context().close();
+        await p.locator('#ag-lista summary', { hasText: 'Novo Caged' }).click(); ok(/Fonte do resultado: Ministério do Trabalho e Emprego\./.test(await tx(p, '#ag-lista details[open]')), `${t}: a nota da agenda diz a fonte`); await p.context().close();
     }));
     { const p = await abre('index.html', 1280, cal(), vivo(SAIU), '#ev-lista li'); await p.evaluate(() => document.getElementById('pg-open').click()); await p.waitForTimeout(500); await p.clock.runFor(2500);
       ok(/SAIU\s*−12\.751 vagas/.test(await tx(p, '#pg-ev')), 'Modo Pregão mostra o número'); await p.context().close(); }
