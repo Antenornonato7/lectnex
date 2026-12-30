@@ -54,6 +54,7 @@ create index if not exists business_itens_pessoa_atualizado on public.business_i
 -- hora do servidor em toda gravação
 create or replace function public.lx_business_carimbo() returns trigger language plpgsql set search_path = '' as $$
 begin new.atualizado_em := now(); return new; end $$;
+revoke all on function public.lx_business_carimbo() from public, anon, authenticated;   -- função de gatilho: ninguém a chama pela API (mesmo padrão da 0028)
 drop trigger if exists business_dados_carimbo on public.business_dados;
 create trigger business_dados_carimbo before insert or update on public.business_dados for each row execute function public.lx_business_carimbo();
 drop trigger if exists business_itens_carimbo on public.business_itens;
