@@ -15,6 +15,7 @@ rm -f "$D/sw.js" "$D/pwa.js"   # a prévia não instala app nem service worker
 printf "window.LX_PRO_CONFIG={supabaseUrl:'https://demo.invalid',supabaseKey:'demo'};\n" > "$D/config.js"
 sed -i "s#\.\./data/#data/#g" "$D"/*.js
 for f in reacoes copom copom-calendario bcb ptax focus noticias-agora cotacoes sinais calendario amplitude insiders curva fii-proventos acoes-proventos indices-mensais captacao-acoes medidas manchetes-acoes; do [ -f data/$f.json ] && cp data/$f.json "$D/data/"; done
+mkdir -p "$D/data/semana" && cp data/semana/*.json "$D/data/semana/"   # agenda por semana
 cp data/dias/indice.json "$D/data/dias/"; ls data/dias/2*.json | tail -2 | xargs -I{} cp {} "$D/data/dias/"
 mkdir -p "$D/data/cotas"; cp tests/pro/demo-data/tesouro.json "$D/data/"; cp tests/pro/demo-data/cotas/*.json "$D/data/cotas/"
 for f in resumo resultados fiis PETR4 VALE3 ITUB4 MGLU3; do [ -f data/fundamentos/$f.json ] && cp data/fundamentos/$f.json "$D/data/fundamentos/"; done
