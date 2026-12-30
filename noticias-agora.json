@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T13:46-03:00",
+  "atualizado_em": "2026-12-30T13:48-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -175,11 +175,11 @@
     ],
     [
      "13:30",
-     168583.0
+     168486.0
     ],
     [
-     "13:31",
-     168591.0
+     "13:33",
+     168554.0
     ]
    ]
   },
@@ -416,11 +416,11 @@
     ],
     [
      "13:45",
-     5.7022
+     5.7036
     ],
     [
-     "13:46",
-     5.7035
+     "13:48",
+     5.7036
     ]
    ]
   },
@@ -679,7 +679,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": 0.08,
+    "ibov30": 0.03,
     "dolar30": 0.19
    }
   ],
@@ -1115,7 +1115,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T13:46-03:00",
+ "atualizado_em": "2026-12-30T13:48-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1152,6 +1152,17 @@
    "tickers": [
     "BBAS3"
    ]
+  },
+  {
+   "titulo": "Dólar hoje recupera alta em dia de disputa pela Ptax",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR0FieU8wN2s5ZkZBcVRheUFNZ2hvUWhBdzRxZnd0NllMN0p3QTlKNnNpNlZSa2NTcXc4Q2VxekI2N19ueUl1ZkJHUkFzV1NxZUtrUG1RNFF2ejg1WTE2UzdzeVI0THdBYzVFWll1QndqSlZTNVFHTldaRWZma1pjbnMzVVc3Rmprdnl2WHRQZEthU3pQRGtfNWFzNTBSdWl1TVHSAacBQVVfeXFMUGVubGdmTy1vNV9IaE1udFo3cUdZWlNZY0RwdHpyZXBXV05rRUdFbTNlV3VXeWd6aUV0OHhzMW1odWJHNnNCUEZwNy1LOG9xdVhWUEdCcmR4UnBuczZjVzNfREsxckxsVDhNZ2ppbmJGcnRRX0l1UnMyY3phc2pOUVdXUFdVVFEyOUhYU3FHaTQyS2hqanotMlVCYnN4TUt5cDI4Q2c2akU?oc=5",
+   "publicado": "2026-12-30T12:24-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   },
   {
    "titulo": "Depois de despencar mais de 20% na véspera, Magalu é a segunda ação com maior alta no Ibovespa hoje",
@@ -1199,18 +1210,6 @@
    "impacto": "medio",
    "ativos": [
     "WIN"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
-   "publicado": "2026-12-30T10:48-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
