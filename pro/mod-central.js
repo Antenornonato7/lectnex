@@ -13,6 +13,7 @@
         wealth: ic('<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-4"/>'),
         desk: ic('<path d="M9 5v4M9 15v4M15 3v5M15 14v3"/><rect x="7" y="9" width="4" height="6" rx="1"/><rect x="13" y="8" width="4" height="6" rx="1"/>'),
         fit: ic('<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>'),
+        business: ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'),
         chev: ic('<path d="m9 6 6 6-6 6"/>'),
         clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
     };
@@ -235,10 +236,13 @@
             let hojePat = 0, basePat = 0; if (pat) pat.linhas.forEach(l => { const v = ctx.varDia(l.a); if (v != null && l.pr) { hojePat += l.val * v / 100 / (1 + v / 100); basePat += l.val; } });
             const vPat = basePat ? hojePat / (basePat - hojePat) * 100 : null;
             const area = (href, ico, nome, sub, valor, linha2, grafico) => `<a class="ct-area" href="${href}"><div class="ct-area-h"><span class="ct-ico">${ico}</span><div><b>${nome}</b><small>${sub}</small></div>${IC.chev}</div><div class="ct-area-v"><div>${valor}${linha2}</div>${grafico || ''}</div></a>`;
+            // Lectnex Business (teste): lucro lançado no mês, lido do aparelho
+            let biz = null; try { const o = JSON.parse(localStorage.getItem('lectnexbusiness.v1') || 'null'); if (o && o.prof && Array.isArray(o.lanc)) { const d = new Date(), ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); biz = { lucro: 0, n: 0 }; for (const x of o.lanc) if (String(x.d).slice(0, 7) === ym) { biz.n++; biz.lucro += x.t === 'g' ? +x.v || 0 : -(+x.v || 0); } } } catch (_) { }
             const areas = `<h3 class="ct-sec">Suas áreas</h3><div class="ct-areas">`
                 + area('#/patrimonio', IC.wealth, 'Patrimônio', 'Carteira · contas · evolução · proventos', `<b class="ct-mid num pv">${pat && pat.mercado ? brl(pat.mercado) : '—'}</b>${patUS && patUS.mercado ? `<b class="ct-mid num pv ct-us">US$ ${num(patUS.mercado, 2)}</b>` : ''}`, `<span class="num small ${cls(vPat)}">${patUS && patUS.mercado ? 'Brasil e EUA separados · ' : ''}${vPat == null ? 'sem variação do dia' : 'Brasil ' + pct(vPat) + ' hoje'}</span>`, '')
                 + area('#/desk', IC.desk, 'Day Trade', 'Cockpit · diário · desempenho · Meus Indicadores', `<b class="ct-mid num pv ${tr ? cls(tr.mm.liq) : ''}">${tr && tr.M.length ? (tr.mm.liq > 0 ? '+' : '') + brl(tr.mm.liq) : '—'}</b>`, `<span class="num small muted">${tr && tr.M.length ? `no mês · ${tr.M.length} operações${tr.disc != null ? ' · disciplina ' + num(tr.disc, 0) + '%' : ''}` : 'sem operações no mês'}</span>`, tr && tr.curvaMes.length > 1 ? `<div class="ct-area-g">${linha(tr.curvaMes, 160, 44, tr.mm.liq < 0 ? cor.neg : cor.pos, 0)}</div>` : '')
                 + area('fit/', IC.fit, 'Fit', 'Treino do dia · rotina · progresso', `<b class="ct-mid num">${fit ? fit.mes + ' treino' + (fit.mes === 1 ? '' : 's') : '—'}</b>`, `<span class="small muted">${fit ? 'neste mês' : 'abra o Fit para começar'}</span>`, '')
+                + area('business/', IC.business, 'Business', 'Em teste · ganhos e gastos · limite do CNPJ Técnico', `<b class="ct-mid num pv">${biz ? brl(biz.lucro) : '—'}</b>`, `<span class="small muted">${biz ? 'lucro lançado no mês · ' + biz.n + ' lançamento' + (biz.n === 1 ? '' : 's') : 'abra o Business para começar'}</span>`, '').replace('class="ct-area"', 'class="ct-area" style="grid-column:1/-1"')
                 + `</div>`;
             return `<div class="ct"><div class="ct-top"><div><h1 class="ct-ola">${saud}</h1><p class="muted">Meu Dia · ${esc(dataTxt)}</p></div></div>
                 <div class="ct-g3">${blocoPregao}${blocoAgenda}${blocoFit}</div>${window.LXPRO_TRADER ? blocoDesk(ctx, todos) : ''}${areas}${blocoAcessos(ctx, ac)}</div>`;
