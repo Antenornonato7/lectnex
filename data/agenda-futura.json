@@ -1,0 +1,28 @@
+{
+  "atualizado_em": "2026-12-30T03:45:00-03:00",
+  "sobre": "Datas já marcadas das próximas semanas (IBGE, BLS, Census, BEA, Fed, BCB). A página Agenda & Juros junta este arquivo com data/calendario.json, que manda quando os dois têm o mesmo dado. Como atualizar: docs/leitura-do-dia.md.",
+  "eventos": [
+    {"data": "2027-01-05", "hora": "12h", "pais": "US", "evento": "ISM industrial (dez)", "importancia": 2, "anterior": "55,4", "consenso": "55,0", "tipo": "ism-industrial", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-05", "hora": "12h", "pais": "US", "evento": "JOLTS, vagas abertas (nov)", "importancia": 2, "anterior": "7,74 milhões", "consenso": "7,75 milhões", "tipo": "jolts", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-06", "hora": "07h", "pais": "EU", "evento": "Inflação da zona do euro, prévia (dez)", "importancia": 2, "anterior": "3,7%", "consenso": "3,7%", "tipo": "inflacao-zona-euro", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-06", "hora": "10h15", "pais": "US", "evento": "ADP, emprego privado (dez)", "importancia": 1, "anterior": "+76 mil", "consenso": "+40 mil", "tipo": "adp", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-07", "hora": "09h", "pais": "BR", "evento": "Produção industrial (nov, IBGE)", "importancia": 2, "anterior": "−0,2% no mês", "consenso": null, "tipo": "producao-industrial", "impacto": {"di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-07", "hora": "10h30", "pais": "US", "evento": "Pedidos de seguro-desemprego (semanal)", "importancia": 1, "anterior": null, "consenso": null, "tipo": "seguro-desemprego", "impacto": {"wdo": "volatil"}},
+    {"data": "2027-01-07", "hora": "12h", "pais": "US", "evento": "ISM de serviços (dez)", "importancia": 2, "anterior": "55,8", "consenso": "55,3", "tipo": "ism-servicos", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-08", "hora": "10h30", "pais": "US", "evento": "Payroll, criação de vagas (dez)", "importancia": 3, "anterior": "−6 mil", "consenso": "+70 mil", "tipo": "payroll", "impacto": {"wdo": "volatil", "di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-08", "hora": "10h30", "pais": "US", "evento": "Taxa de desemprego dos EUA (dez)", "importancia": 2, "anterior": "4,0%", "consenso": "4,1%", "tipo": "desemprego-eua", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-12", "hora": "09h", "pais": "BR", "evento": "IPCA (dez, IBGE)", "importancia": 3, "anterior": "+0,36% no mês (4,82% em 12 meses)", "consenso": null, "tipo": "ipca", "impacto": {"di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-13", "hora": "09h", "pais": "BR", "evento": "Volume de serviços (nov, IBGE)", "importancia": 2, "anterior": "−0,3% no mês", "consenso": null, "tipo": "servicos-brasil", "impacto": {"di": "volatil"}},
+    {"data": "2027-01-13", "hora": "10h30", "pais": "US", "evento": "Inflação ao consumidor, CPI (dez)", "importancia": 3, "anterior": "−0,1% no mês (3,7% em 12 meses)", "consenso": null, "tipo": "cpi-eua", "impacto": {"wdo": "volatil", "di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-14", "hora": "10h30", "pais": "US", "evento": "Inflação ao produtor, PPI (dez)", "importancia": 2, "anterior": "−0,1% no mês", "consenso": null, "tipo": "ppi-eua", "impacto": {"wdo": "volatil", "di": "volatil"}},
+    {"data": "2027-01-15", "hora": "09h", "pais": "BR", "evento": "Vendas no varejo (nov, IBGE)", "importancia": 2, "anterior": "+0,1% no mês", "consenso": null, "tipo": "varejo-brasil", "impacto": {"di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-15", "hora": "10h30", "pais": "US", "evento": "Vendas no varejo dos EUA (dez)", "importancia": 2, "anterior": "0,0% no mês", "consenso": null, "tipo": "varejo-eua", "impacto": {"wdo": "volatil"}},
+    {"data": "2027-01-18", "hora": "dia todo", "pais": "CN", "evento": "PIB da China (4º tri)", "importancia": 2, "anterior": null, "consenso": null, "tipo": "pib-china", "impacto": {"win": "volatil"}, "nota": "Sai na manhã de segunda em Pequim, que é a noite de domingo no Brasil."},
+    {"data": "2027-01-18", "hora": "dia todo", "pais": "US", "evento": "Feriado nos EUA: bolsas de Nova York fechadas", "importancia": 1, "anterior": null, "consenso": null, "tipo": "feriado-eua", "impacto": {}, "nota": "Dia de Martin Luther King. A B3 abre normalmente, com menos negócios."},
+    {"data": "2027-01-20", "hora": "10h30", "pais": "US", "evento": "Construção de casas nos EUA (dez)", "importancia": 1, "anterior": "−7,1% no mês", "consenso": null, "tipo": "construcao-eua", "impacto": {"wdo": "volatil"}},
+    {"data": "2027-01-21", "hora": "10h30", "pais": "US", "evento": "Pedidos de seguro-desemprego (semanal)", "importancia": 1, "anterior": null, "consenso": null, "tipo": "seguro-desemprego", "impacto": {"wdo": "volatil"}},
+    {"data": "2027-01-27", "hora": "16h", "pais": "US", "evento": "Decisão de juros do Fed", "importancia": 3, "anterior": "4,00% a 4,25%", "consenso": null, "tipo": "fomc", "impacto": {"wdo": "volatil", "di": "volatil", "win": "volatil"}},
+    {"data": "2027-01-27", "hora": "18h30", "pais": "BR", "evento": "Decisão do Copom (284ª reunião)", "importancia": 3, "anterior": "13,75%", "consenso": null, "tipo": "copom", "impacto": {"di": "volatil", "win": "volatil", "wdo": "volatil"}},
+    {"data": "2027-01-28", "hora": "10h30", "pais": "US", "evento": "PIB dos EUA, 1ª estimativa (4º tri)", "importancia": 2, "anterior": "4,3% anualizado", "consenso": null, "tipo": "pib-eua", "impacto": {"wdo": "volatil"}}
+  ]
+}
