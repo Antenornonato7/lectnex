@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T10:48-03:00",
+  "atualizado_em": "2026-12-30T10:50-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -31,11 +31,11 @@
     ],
     [
      "10:30",
-     168649.0
+     168579.0
     ],
     [
-     "10:33",
-     168577.0
+     "10:35",
+     168430.0
     ]
    ]
   },
@@ -128,11 +128,11 @@
     ],
     [
      "10:45",
-     5.6844
+     5.6878
     ],
     [
-     "10:48",
-     5.6838
+     "10:50",
+     5.686
     ]
    ]
   },
@@ -541,7 +541,7 @@
    "em": "2026-12-30T12:48:39+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T10:48-03:00",
+ "atualizado_em": "2026-12-30T10:50-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -555,6 +555,29 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "publicado": "2026-12-30T10:48-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa inicia último pregão do ano em leve alta com apoio de bancos; BB sobe mais de 1%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNb0x4dlFfZzhrZm5mSy1VbXpuV05nRWhRenp3YnYtYnlVa1lYN0FGdDVIdmJyUmIzT0MycDdaZnFIZ3Boc1BmZzE3QTJZbXV6emJKN1YtSFloRGhBdE11TURrMzJ2dklVVHVkV0c0SW4yZkg5RTRRM1cyZDVSdkVMclRzeFVVZzBpWjZrM2g5X3FTVjlHT0JxNjU4aXBNMlVOMUVaSFFLd1pxa3gtNnJtMFhuN1pOZnhETkt0bkdNYkQ2RndMZWRMTWoyX1BtY2s1YWNqSGsxMVowaHB4amNidzQ5bFJ6a1XSAfYBQVVfeXFMUHg5Z0J5NmJYUnQtTERWUDlaTi1zcHpUNXZiclIySEhEMnlWcXNwWmhRQ2tFaWNuR0h2ZjR6ZE5Ldk4xekg2N1VrYndVdnpoMFB6N0tDT0VIQXowb1hkdG5jai1TZlh1QWU5THhXT2VlNmIyQ1o2Z2pLWG9wa3RHaG5xZk1PeFVqMGNIalFVeEo3QTRhcF9JNERmbkV6QUhWNTRxczlBbFQ2VHBaQlVyNkRxQjJ1Wkc5ekhqNXFVX3dCSXc3cFRIdng3Rm5FdlZUTmF0ZXg4UnZhYTRublhCSVdyOEFDQXNZRFZiSzliYkhieXVUMENB?oc=5",
+   "publicado": "2026-12-30T10:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar abre último pregão do ano em queda, com mercado à espera de ata do Fed",
    "fonte": "Folha",
