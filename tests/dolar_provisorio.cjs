@@ -31,7 +31,7 @@ const arquivada = (sr, oficial) => {
     return s;
 };
 
-async function cenario(b, { nome, agora, aovivo, dia, pagina, sel }) {
+async function cenario(b, { nome, agora, aovivo, dia, pagina, sel, clique }) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', timezoneId: 'America/Sao_Paulo', locale: 'pt-BR' });
     await ctx.clock.setFixedTime(new Date(agora));
     await ctx.route(u => BLOQ.test(u.href), r => r.abort());
@@ -44,6 +44,7 @@ async function cenario(b, { nome, agora, aovivo, dia, pagina, sel }) {
     p.on('pageerror', e => erros.push(e.message.split('\n')[0]));
     await p.goto(`${BASE}/${pagina}`, { waitUntil: 'load', timeout: 45000 });
     await p.waitForTimeout(4000);
+    if (clique) { await p.click(clique); await p.waitForTimeout(300); }
     const txt = await p.locator(sel).first().innerText().catch(() => '');
     await ctx.close();
     confere(!erros.length, `${nome}: sem erro de JavaScript${erros.length ? ' (' + erros.join(' | ') + ')' : ''}`);
@@ -93,8 +94,8 @@ async function cenario(b, { nome, agora, aovivo, dia, pagina, sel }) {
     const quarta = arquivada(serie('2026-12-23'), { pregao: '2026-12-23', valor: 5.7012, variacao: 0.74, fonte: 'Leitura do Dia de 24/12', edicao: '2026-12-24' });
     t = await cenario(b, { nome: 'home em dia sem pregão (24/12)', agora: '2026-12-24T11:40:00-03:00', aovivo: vespera, dia: quarta, pagina: 'index.html', sel: '#quadro' });
     confere(/FECHAMENTO qua 23\/12/i.test(t) && /5,7012/.test(t) && !/5,60/.test(t) && !/24\/12/.test(t), `home em 24/12 mostra o fechamento de qua 23/12: "${t.slice(0, 160)}"`);
-    t = await cenario(b, { nome: 'O que mexeu 18h', agora: '2026-12-21T18:00:00-03:00', aovivo: vivo, pagina: 'hoje.html', sel: '#hj-resumo' });
-    confere(/provisório/i.test(t), `O que mexeu 18h com selo provisório: "${t.slice(0, 200)}"`);
+    t = await cenario(b, { nome: 'Notícias 18h', agora: '2026-12-21T18:00:00-03:00', aovivo: vivo, pagina: 'hoje.html', sel: '#nt-nome', clique: '[data-serie="dolar"]' });
+    confere(/provisório/i.test(t), `Notícias 18h com selo provisório: "${t.slice(0, 200)}"`);
     await b.close();
     console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo');
     process.exitCode = falhas ? 1 : 0;

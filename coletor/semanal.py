@@ -136,9 +136,9 @@ def main():
     if top3: m += ['', '## As notícias que mais mexeram'] + [f'- **{dt.date.fromisoformat(d):%d/%m} {mk["hora"]}** · {mk["titulo"]} → {nome} **{pct(v)}** em 30 min ([o dia completo]({SITE}manchetes/{d}.html))' for d, mk, nome, v in top3]
     if surp: m += ['', '## Surpresas da semana'] + [f'- {x["evento"]}: **{x["resultado"]}** (consenso {x.get("consenso") or "—"}){" — " + x["surpresa"]["reacao"] if x["surpresa"].get("reacao") else ""}' for x in surp[:6]]
     if altos: m += ['', '## O que move WIN, WDO e DI na próxima semana'] + [f'- **{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {x.get("hora") or ""}** · {x["evento"]}' for x in altos]
-    m += ['', '## Ferramentas do trader']
+    m += ['', '## Calculadoras do trader']
     if pod_des: m += ['Desafio SUBIU ou CAIU no Discord:'] + [f'{med[i]} **{x["nome"]}**: {x["pts"]} ponto(s)' for i, x in enumerate(pod_des)] + ['']
-    m += [f'Risco por contrato, IR do day trade, valor do ponto e vencimentos numa página só. [Abrir as ferramentas]({SITE}ferramentas.html?utm_source=newsletter&utm_medium=email) · [Desafio no Discord](https://discord.gg/kM6YcQA82P)',
+    m += [f'Risco por contrato, diário de trades e IR do day trade numa página só. [Abrir as calculadoras]({SITE}ferramentas.html?utm_source=newsletter&utm_medium=email) · [Desafio no Discord](https://discord.gg/kM6YcQA82P)',
           '', f'👑 A Lectnex Pro está em construção. [Entre na lista de fundadores (grátis)]({SITE}pro.html?utm_source=newsletter&utm_medium=email) e vote no que vem primeiro.']
     m += ['', f'[Agenda completa da semana]({SITE}semana/{prox.isoformat()}.html) · [Mercado Hoje]({SITE})', '', '_Conteúdo educacional. Não é recomendação de investimento._']
     texto_md = '\n'.join(m)
@@ -154,10 +154,10 @@ def main():
         if surp: bl.append(H.secao('Surpresas da semana', H.lista([f'<strong>{H.e(x["evento"])}:</strong> {H.e(x["resultado"])} (consenso {H.e(x.get("consenso") or "—")})' + (f'<br><span style="color:{H.CINZA};font-size:14px">{H.e(x["surpresa"]["reacao"])}</span>' if x["surpresa"].get("reacao") else '') for x in surp[:6]]), H.ORANGE))
         if altos: bl.append(H.secao('O que move WIN, WDO e DI na próxima semana', H.lista([f'<strong>{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {H.e(x.get("hora") or "")}</strong> · {H.e(x["evento"])}' for x in altos])))
         bl.append(H.botao('AGENDA COMPLETA DA SEMANA →', f'{SITE}semana/{prox.isoformat()}.html?utm_source=newsletter&utm_medium=email'))
-        bl.append(H.destaque(f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">FERRAMENTAS · GRÁTIS</div>'
+        bl.append(H.destaque(f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">CALCULADORAS · GRÁTIS</div>'
                              '<div style="font-size:17px;font-weight:800;margin:6px 0">Prepare a segunda com a conta pronta</div>'
-                             '<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, IR do day trade, valor do ponto e vencimentos numa página só.</div>' +
-                             H.botao('ABRIR AS FERRAMENTAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
+                             '<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, diário de trades e IR do day trade numa página só.</div>' +
+                             H.botao('ABRIR AS CALCULADORAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
         bl.append(H.paragrafo(f'👑 A Lectnex Pro está em construção. <a href="{SITE}pro.html?utm_source=newsletter&amp;utm_medium=email" style="color:{H.TEAL_D};font-weight:700">Entre na lista de fundadores (grátis)</a>.', 14))
         texto_md = H.documento(titulo, f'Ibovespa {pct(ibv)} e dólar {pct(usv)} na semana' if ib and us else titulo, bl)
     except Exception as err:
