@@ -45,7 +45,7 @@
     <header id="lx-header"></header>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <span class="term-label text-lect-teal font-bold">ARQUIVO · NOTÍCIA × PREÇO</span>
+        <a href="hoje.html" class="inline-flex items-center gap-1.5 min-h-[32px] text-sm font-semibold text-lect-teal hover:underline"><i class="ph-bold ph-caret-left" aria-hidden="true"></i>Notícias</a>
         <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2 leading-tight">Como o mercado reagiu a cada manchete</h1>
         <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-3xl leading-relaxed">Todas as manchetes que o Lectnex marcou no pregão, com a variação do <strong>Ibovespa</strong> e do <strong>dólar</strong> nos 30 minutos seguintes. Busque um tema e veja o padrão: quantas vezes subiu, quanto andou, qual foi o maior movimento.</p>
 
@@ -115,7 +115,7 @@
                     <ul class="mt-3 space-y-1 text-xs">${ex('Maior alta', s.max)}${s.min !== s.max ? ex('Maior queda', s.min) : ''}</ul></div>`;
             };
             const n = lst.filter(x => x.ib != null || x.dl != null).length;
-            box.innerHTML = `<div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="font-display text-xl font-bold">Padrão: ${nome}</h2><span class="font-mono text-xs text-slate-500">${n} manchete${n === 1 ? '' : 's'} com reação · ${dias} pregão${dias === 1 ? '' : 'ões'}</span></div>
+            box.innerHTML = `<div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="font-display text-xl font-bold">Padrão: ${nome}</h2><span class="font-mono text-xs text-slate-500">${n} manchete${n === 1 ? '' : 's'} com reação · ${dias} ${dias === 1 ? 'pregão' : 'pregões'}</span></div>
                 ${n < 10 ? `<p class="mt-2 text-xs px-3 py-2 border-l-4 border-lect-orange bg-lect-orange/10">Amostra pequena (${n}). Ainda não dá para tirar conclusão: o arquivo cresce a cada pregão.</p>` : ''}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">${bloco('IBOVESPA · WIN', 'ib')}${bloco('DÓLAR · WDO', 'dl')}</div>`;
         }

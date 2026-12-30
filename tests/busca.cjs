@@ -50,7 +50,7 @@ let falhas = 0; const ok = (c, m) => { if (!c) falhas++; console.log((c ? 'ok   
 
     // Links da busca e da página Ferramentas existem
     const cmds = await p.evaluate(() => LX.paletteItems.map(x => x[2])); await p.goto(`${BASE}/ferramentas.html`);
-    const links = await p.$$eval('.ft-c', L => L.map(a => a.getAttribute('href'))); ok(links.length === 12, `Ferramentas lista ${links.length} itens`);
+    const links = await p.$$eval('.ft-c', L => L.map(a => a.getAttribute('href'))); ok(links.length === 7, `Calculadoras lista ${links.length} itens`);
     for (const h of new Set([...cmds, ...links])) { const [f, id] = h.split(/[?#]/), arq = f.endsWith('/') ? f + 'index.html' : f; if (!fs.existsSync(arq) || (h.includes('#') && !fs.readFileSync(arq, 'utf8').includes(`id="${h.split('#')[1]}"`))) ok(false, `link sem destino: ${h}`); }
     for (const [t, nome] of [['trade', 'Compra e venda'], ['proventos', 'Dividendos'], ['valuation', 'Preço teto'], ['rf', 'Renda fixa']]) {
         await p.goto(`${BASE}/ferramentas.html?tab=${t}`); await p.waitForTimeout(200);
