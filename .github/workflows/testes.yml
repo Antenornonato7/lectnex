@@ -114,6 +114,8 @@ jobs:
           node tests/pro/proventos.test.cjs
       - name: PRO · abrir com sinal fraco
         run: node tests/pro/sinal.cjs chromium
+      - name: PRO · Market Intelligence e Trading Desk (larguras de celular e computador, textos legíveis)
+        run: node tests/pro/v3.cjs http://localhost:8766
       - name: PRO · telas (acesso, patrimônio, trader, blocos Brasil e EUA)
         run: |
           node tests/pro/ui.cjs http://localhost:8766
