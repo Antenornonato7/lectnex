@@ -332,16 +332,37 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         // o que não chegou por falta de rede mantém o que já estava na tela (o aviso diz de que horas é); arquivo ausente continua "sem dado"
         await Promise.all(Object.entries(A).map(async ([k, n]) => { const j = await pub(n); if (pubFalhas.has(n)) { falhou = true; V[k] = j || PUB[k] || null; } else V[k] = j; }));
         const ult = V.idx && (V.idx.dias || []).slice(-1)[0];
-        if (ult) { const n = 'dias/' + (ult.data || ult); V.dia = await pub(n); if (pubFalhas.has(n)) { falhou = true; V.dia = PUB.dia || null; } }
-        PUB = Object.assign({ dia: null }, V);
+        if (ult) { const n = 'dias/' + (ult.data || ult); V.dia = await pub(n); if (pubFalhas.has(n)) { falhou = true; V.dia = PUB.arq || null; } }
+        PUB = Object.assign({ dia: null, arq: V.dia || null }, V);   // arq = último pregão arquivado (sai depois das 19h)
+        await Promise.race([diaVivo(), new Promise(r => setTimeout(r, 4000))]);   // sinal fraco não segura a abertura
         frescor();
         return !falhou;
+    }
+    /* Pregão de hoje: Ibovespa e dólar da função privada (Yahoo, 15 min de atraso no Ibovespa), no mesmo formato do arquivo do dia.
+       Até 30/12/2026 a faixa do topo, a Central e o Painel do Brasil mostravam o fechamento de ontem durante todo o pregão, porque o arquivo
+       do dia só é gravado à noite. Sem resposta, ou antes do primeiro preço do Ibovespa, continua o último arquivado, com a data dele. */
+    let VIVO = null;
+    async function diaVivo() {
+        const { iso, min } = PG.agora(), s = PG.sessao(iso), arq = PUB.arq;
+        if (!sb || !s || min < s.abre || (arq && arq.data >= iso)) return;
+        if (!VIVO || VIVO.dia.data !== iso || Date.now() - VIVO.lido > 55e3) {
+            try {
+                const { data } = await sb.functions.invoke('cotacoes', { body: { simbolos: ['^BVSP', 'BRL=X'], intraday: true } }), I = (data && data.intraday) || {};
+                const serie = (x, ate) => ((x && x.pts) || []).map(([t, v]) => [new Date(t).toLocaleString('sv-SE', BRT), v]).filter(([t]) => t.slice(0, 10) === iso && t.slice(11, 16) >= '09:00' && t.slice(11, 16) < ate).map(([t, v]) => [t.slice(11, 16), v]);
+                const ib = serie(I['^BVSP'], '18:30'), us = serie(I['BRL=X'], '17:00');   // dólar à vista fecha às 17h
+                if (ib.length) {
+                    const pa = arq && arq.data === PG.anterior(iso) && arq.dolar && arq.dolar.pontos, fechou = pa && pa.length ? pa[pa.length - 1][1] : I['BRL=X'] && I['BRL=X'].prev;
+                    VIVO = { lido: Date.now(), dia: { data: iso, vivo: true, atualizado_em: new Date().toISOString(), ibov: { anterior: I['^BVSP'].prev, pontos: ib }, dolar: { anterior: fechou || null, pontos: us } } };
+                }
+            } catch (_) { /* fica o que já estava */ }
+        }
+        if (VIVO && VIVO.dia.data === iso) PUB.dia = VIVO.dia;
     }
     function fontes() {
         const P = PUB;
         return [
-            ['Cotações (Ibovespa e ações)', 'Yahoo Finance e brapi.dev, atraso ~15–30 min', P.cot && P.cot.atualizado_em, 60 * 26],
-            ['Fechamento do dia (Ibovespa e dólar)', 'Yahoo Finance', P.dia && P.dia.atualizado_em, 60 * 80],
+            ['Cotações (Ibovespa e ações)', 'Yahoo Finance e brapi.dev, 15 min de atraso na fonte', P.cot && P.cot.atualizado_em, 60 * 26],
+            ['Fechamento do dia (Ibovespa e dólar)', 'Yahoo Finance', P.arq && P.arq.atualizado_em, 60 * 80],
             ['Sinais pré-abertura (S&P, Nasdaq, EWZ, DXY, Brent, VIX)', 'Yahoo Finance', P.sin && P.sin.data ? `${P.sin.data}T${P.sin.hora || '07:30'}:00-03:00` : null, 60 * 80],
             ['Termômetro da bolsa (amplitude)', 'B3 (carteira) + Yahoo', P.amp && P.amp.atualizado_em, 60 * 80],
             ['Curva de juros (DI)', 'site Lectnex', P.curva && P.curva.atualizado_em, 60 * 80],
@@ -1485,7 +1506,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         return { ib, us, dd, texto: `Pregão de ${dd}/${D.data.slice(0, 4)}.\nIbovespa: ${ib.t}.\nDólar à vista: ${us.t}.\nManchetes do dia:\n${M.join('\n') || '(sem manchetes registradas)'}` };
     }
     async function montarPregao() {
-        const box = $('vs-pregao'), D = PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
+        const box = $('vs-pregao'), D = PUB.arq || PUB.dia; if (!box || !D || !D.ibov || !D.dolar) return;
         const agora = new Date().toLocaleString('sv-SE', BRT), hoje = agora.slice(0, 10), fechado = D.data < hoje || agora.slice(11, 16) >= '18:45';
         const dd = `${D.data.slice(8, 10)}/${D.data.slice(5, 7)}`;
         const P0 = dadosPregao(D); if (!P0) return; const { ib, us } = P0;
@@ -2453,7 +2474,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         document.title = `${m.nome} · Lectnex PRO`;
         abrirMais(false);
     }
-    async function render(nav) {
+    async function render(nav, quieto) {   // quieto = atualização sozinha: sem esqueleto piscando e com os blocos abertos como estavam
         const id = rota(), m = MOD[id] || MOD.central, h = location.hash || '#/central';
         if (!DADOS) { ATUAL_H = h; $('main').innerHTML = esqueleto(m); posRender(m); pintarRede(); return; }   // terminal aberto do aparelho: sem números até chegarem
         if (nav === true) guardarTela(); else VIEW.clear();
@@ -2461,13 +2482,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const c = nav === true && VIEW.get(h);
         if (c && Date.now() - c.t < 120000) { VIEW.delete(h); $('main').appendChild(c.f); pintarRede(); window.scrollTo(0, c.y || 0); posRender(m); if (id === 'visao') contagem(); return; }
         VIEW.delete(h);
-        const sk = setTimeout(() => { if (ATUAL_H === h) { $('main').innerHTML = esqueleto(m); pintarRede(); } }, 90);
+        const sk = quieto ? 0 : setTimeout(() => { if (ATUAL_H === h) { $('main').innerHTML = esqueleto(m); pintarRede(); } }, 90);
         const lento = setTimeout(() => { if (ATUAL_H === h && REDE === 'ok') { const d = document.createElement('div'); d.id = 'rede'; d.className = 'rede'; d.innerHTML = '<i aria-hidden="true"></i><p><b>Sinal fraco.</b> Esta tela ainda está carregando.</p>'; $('main').prepend(d); } }, 5000);
         let html;
         try { html = EXT[m.id] ? await EXT[m.id].html(CTX) : paginas[m.id] && m.ok ? await paginas[m.id]() : emConstrucao(m); }
         catch (e) { html = `<div class="page-h"><h1>${esc(m.grupo.nome)}<span class="dot">·</span><em>${esc(m.nome)}</em></h1></div><div class="alert">Esta aba não carregou: ${esc((e && (e.message || e.msg)) || String(e))}. Recarregue a página; se continuar, me avise.</div>`; }
         clearTimeout(sk); clearTimeout(lento); if (ATUAL_H !== h) return;
-        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
+        if (quieto && (rascunho() || document.hidden)) return;
+        const abertos = quieto ? [...document.querySelectorAll('#main details')].map(x => x.open) : null;
+        $('main').innerHTML = (V2 ? tituloCel(m) : '') + (V2 || temaAtual() === 'claro' ? navTopo(m) : m.grupo && m.grupo.id === 'investimentos' ? abasCarteira(m.id) : '') + (DB.movs.length ? blocoBarra() : '') + html; if (abertos) { const D = document.querySelectorAll('#main details'); if (D.length === abertos.length) D.forEach((x, i) => { x.open = abertos[i]; }); } pintarRede(); if (nav === true) window.scrollTo(0, 0); { const ab = document.querySelector('#main .abas-cart a.on'), bar = ab && ab.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, ab.offsetLeft - (bar.clientWidth - ab.offsetWidth) / 2); }
         if (EXT[m.id] && EXT[m.id].ligar) Promise.resolve().then(() => EXT[m.id].ligar(CTX)).catch(e => alertar(e.message || String(e)));
         if (m.id === 'movimentacoes') { ligarFormulario(); ligarImportacao(); ligarCarteiras(); ligarPrint(); }
         // ação/ETF dos EUA cadastrado como B3: um toque corrige classe, moeda e país (os lançamentos ficam como estão)
@@ -2546,8 +2569,9 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function faixa() {
         const f = $('faixa'); if (!f) return;
         const d = PUB.dia, s = (PUB.sin && PUB.sin.ativos) || [], it = [];
-        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa', num(p[p.length - 1][1], 0), v]); }
-        if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar', num(p[p.length - 1][1], 4), v]); }
+        const de = d && d.data && d.data !== PG.agora().iso ? ` ${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '';   // número de outro dia leva a data
+        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa' + de, num(p[p.length - 1][1], 0), v]); }
+        if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length && d.dolar.anterior) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar' + de, num(p[p.length - 1][1], 4), v]); }
         s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
         let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
         const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Carteira Brasil hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
@@ -2638,7 +2662,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && Date.now() - ultOk > 5 * 6e4) renovar(); });
         // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)
         setInterval(async () => {
-            if (!pregaoAberto() || document.hidden || !DADOS || renovando || !DB.ativos.length) return;
+            if (!pregaoAberto() || document.hidden || !DADOS || renovando) return;
+            try { await diaVivo(); faixa(); } catch (_) { }
+            if (['central', 'market'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus, dialog[open]')) await render(undefined, true).catch(() => { });
+            if (!DB.ativos.length) return;
             try { if (!await cotar()) { if (ultOk) rede('parado'); agendarRenovar(); return; } if (['visao', 'patrimonio', 'ativos', 'internacional'].includes(rota()) && !document.querySelector('input:focus, textarea:focus, select:focus')) render(); } catch (_) { }
         }, 2 * 6e4);
     }

@@ -113,7 +113,7 @@
         const arq = deSerie(MKT.arq, tipo); if (arq) return arq;   // ex.: feriado sem barras do índice hoje → última sessão, com a data visível
         if (tipo === 'ibov') {
             const i = MKT.cot && (MKT.cot.itens || []).find(x => x.ticker === 'IBOV');
-            if (i) return comStatus({ preco: i.preco, var: i.var_pct, data: i.hora ? diaDe(new Date(i.hora)) : null, hora: i.hora ? hm(new Date(i.hora)) : null, quando: i.hora || null, lido: MKT.cot.atualizado_em, fonte: 'brapi', base: 'no dia' }, 'b3', 30, 25);
+            if (i) return comStatus({ preco: i.preco, var: i.var_pct, data: i.hora ? diaDe(new Date(i.hora)) : null, hora: i.hora ? hm(new Date(i.hora)) : null, quando: i.hora || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 15, 25);
         }
         if (tipo === 'dolar' && MKT.fx) {
             const t = MKT.fx.time ? new Date(MKT.fx.time) : null;
@@ -125,7 +125,7 @@
     function acoes() {
         const c = MKT.cot; if (!c) return [];
         const porT = {};
-        (c.mapa || []).forEach(x => { porT[x.ticker] = Object.assign({ t: c.mapa_em }, x); });
+        (c.mapa || []).forEach(x => { porT[x.ticker] = Object.assign({ t: x.hora || c.mapa_em }, x); });
         (c.itens || []).forEach(x => { if (x.ticker !== 'IBOV') porT[x.ticker] = Object.assign({}, porT[x.ticker] || {}, x, { t: x.hora || c.atualizado_em }); });
         return Object.values(porT);
     }
@@ -134,7 +134,7 @@
                        { id: 'USDBRL', nome: 'Dólar comercial', sub: 'USD/BRL à vista (não é o contrato WDO)', d: ativoIndice('dolar'), dec: 4, pre: 'R$ ' }];
         const itens = new Set(((MKT.cot && MKT.cot.itens) || []).map(x => x.ticker));
         acoes().filter(a => itens.has(a.ticker)).forEach(a => {
-            const d = comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 30, 25);
+            const d = comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 15, 25);
             // série de 5 min do mesmo pregão da cotação (data/acoes-dia.json, gravada pelo coletor de cotações)
             const s = MKT.sa && MKT.sa.acoes && MKT.sa.acoes[a.ticker];
             if (s && Array.isArray(s.pontos) && s.pontos.length >= 2 && s.data === d.data) Object.assign(d, { pontos: s.pontos, anterior: s.anterior || null, fonte: 'Yahoo Finance · barras de 5 min' });
@@ -146,7 +146,7 @@
     function acoes() {
         const c = MKT.cot; if (!c) return [];
         const porT = {};
-        (c.mapa || []).forEach(x => { porT[x.ticker] = Object.assign({ t: c.mapa_em }, x); });
+        (c.mapa || []).forEach(x => { porT[x.ticker] = Object.assign({ t: x.hora || c.mapa_em }, x); });
         (c.itens || []).forEach(x => { if (x.ticker !== 'IBOV') porT[x.ticker] = Object.assign({}, porT[x.ticker] || {}, x, { t: x.hora || c.atualizado_em }); });
         return Object.values(porT);
     }
@@ -154,7 +154,7 @@
         const lista = [{ id: 'IBOV', nome: 'Ibovespa', d: ativoIndice('ibov'), dec: 0, pre: '' }, { id: 'USDBRL', nome: 'Dólar', d: ativoIndice('dolar'), dec: 4, pre: 'R$ ' }];
         const itens = new Set(((MKT.cot && MKT.cot.itens) || []).map(x => x.ticker));
         acoes().filter(a => itens.has(a.ticker)).forEach(a => {
-            const d = comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 30, 25);
+            const d = comStatus({ preco: a.preco, var: a.var_pct, data: a.t ? diaDe(new Date(a.t)) : null, hora: a.t ? hm(new Date(a.t)) : null, quando: a.t || null, lido: MKT.cot.atualizado_em, fonte: 'Yahoo Finance', base: 'no dia' }, 'b3', 15, 25);
             const s = MKT.sa && MKT.sa.acoes && MKT.sa.acoes[a.ticker];   // série de 5 min do mesmo pregão da cotação
             if (s && Array.isArray(s.pontos) && s.pontos.length >= 2 && s.data === d.data) Object.assign(d, { pontos: s.pontos, anterior: s.anterior || null, fonte: 'Yahoo Finance · barras de 5 min' });
             lista.push({ id: a.ticker, nome: a.ticker, acao: a, dec: 2, pre: 'R$ ', d });
@@ -382,7 +382,8 @@
         $('ev-lista').innerHTML = lista.length ? lista.map(({ e }) => {
             const s = LX.statusEvento(e, agora), h = temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia';
             const saiu = s.estado === 'divulgado' ? `<span class="lx-hm-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="lx-hm-saiu lx-hm-espera">aguardando o número</span>' : '';
-            return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}</div>${selo(e.importancia || 1)}</li>`;
+            const reac = LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e));   // o que Ibovespa e dólar fizeram nos 30 min seguintes, ~45 min depois do dado
+            return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}${reac}</div>${selo(e.importancia || 1)}</li>`;
         }).join('') : `<li class="lx-hm-vazio">${MKT.cal ? 'Nada marcado na agenda dos próximos dias.' : 'Agenda indisponível agora.'}</li>`;
         $('ev-pe').innerHTML = resto > 0 ? `<a href="semana/">+${resto} de peso menor na agenda ›</a>` : '';
         antes(usaHoje);
@@ -402,7 +403,7 @@
         if (!c) { el.hidden = true; el.innerHTML = ''; return; }
         const { e, t } = c, saiu = e.resultado != null && e.resultado !== '', s = Math.max(0, Math.floor((t - agora) / 1000));
         el.innerHTML = `<div class="lx-hm-pl-1"><span class="lx-hm-pl-selo">Plantão</span><h2>${esc(curto(e.evento))}</h2><span class="lx-hm-pl-n">${saiu ? 'saiu' : agora < t ? `<span data-pl-cont data-pl-alvo="${t}">${cont(s)}</span>` : 'saindo agora'}</span></div>
-            <p>${saiu ? `<b>${esc(String(e.resultado))}</b>` : `${esc(e.hora.replace(/^0/, ''))}${e.consenso ? ` · esperado <b>${esc(e.consenso)}</b>` : ''}${e.anterior ? ` · anterior ${esc(e.anterior)}` : ''}`}</p>`;
+            <p>${saiu ? `<b>${esc(String(e.resultado))}</b>` : `${esc(e.hora.replace(/^0/, ''))}${e.consenso ? ` · esperado <b>${esc(e.consenso)}</b>` : ''}${e.anterior ? ` · anterior ${esc(e.anterior)}` : ''}`}</p>${LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e))}`;
         el.hidden = false;
     }
     const cont = s => `${s >= 3600 ? Math.floor(s / 3600) + ':' : ''}${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -569,6 +570,7 @@
         if (!n) return;
         // a série ao vivo do mesmo dia já arquivado não substitui o arquivo (lá está o fechamento oficial do dólar)
         // dia sem pregão (24/12, feriado): o Yahoo segue com o câmbio internacional; o quadro mostra o último pregão, com a data dele
+        if (n.mercado) MKT.medidas = n.mercado;   // reação aos dados do dia: vale também depois que o dia vai para o arquivo
         if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !arquivado(n.mercado) && LX.isBusinessDay(LX.parseISO(n.mercado.data || hojeISO()))) MKT.serie = n.mercado;
         MKT.noticias = [...(n.noticias || []), ...(n.hoje || [])].filter((x, i, l) => x && x.titulo && l.findIndex(y => y.titulo === x.titulo) === i);
     }
@@ -576,7 +578,7 @@
     // última sessão arquivada: fechamento anterior e reserva quando falta a série do dia
     const buscarArquivo = () => pegar('data/dias/indice.json').then(ix => { const l = ix && (ix.dias || ix), u = l && l.slice ? l.slice(-1)[0] : null, dia = u && (u.data || u); return dia ? fetch(`data/dias/${dia}.json`).then(r => r.ok ? r.json() : null).catch(() => null) : null; })
         .then(d => { if (d && (d.ibov || d.dolar)) MKT.arq = d; });
-    const buscarSeries = () => deMinuto('data/acoes-dia.json').then(x => { if (x) MKT.sa = x; });
+    const buscarSeries = novo => LX.dados('acoes-dia', novo).then(x => { if (x) MKT.sa = x; });
     // Nota do Antenor: só o texto publicado por ele no PRO (tabela pública, chave feita para o navegador); reserva em data/notas.json
     const SB = { url: 'https://eydeezhmozolbjlwbrvv.supabase.co', key: 'sb_publishable_Rjxg3ol_PH_7riCEr4DgVQ_pe7fog56' };
     const buscarNotas = () => fetch(`${SB.url}/rest/v1/site_notas?select=tipo,data,hora,texto&publicada=is.true&order=data.desc,criado_em.desc&limit=20`, { headers: { apikey: SB.key }, cache: 'no-store' })
@@ -601,16 +603,16 @@
     pegar('data/antes.json').then(a => { MKT.antes = a; if (MKT.cal) tenta(eventos); });
     Promise.all([buscarNotas(), pegar('data/destaque.json').then(d => { MKT.destaque = d; })]).then(() => tenta(leitura));
     // o quadro só troca de cara quando sabe o que mostrar: até lá fica o último fechamento que já vem no HTML
-    Promise.all([Promise.all([buscarAoVivo(), buscarArquivo()]).then(() => { if (arquivado(MKT.serie)) MKT.serie = null; }), buscarSeries(), LX.dados('cotacoes').then(c => { MKT.cot = c; }), lerLeitura, pegar('data/abertura.json').then(a => { MKT.abertura = a; })])
+    Promise.all([Promise.all([buscarAoVivo(), buscarArquivo()]).then(() => { if (arquivado(MKT.serie)) MKT.serie = null; agenda(); }), buscarSeries(), LX.dados('cotacoes').then(c => { MKT.cot = c; }), lerLeitura, pegar('data/abertura.json').then(a => { MKT.abertura = a; })])
         .finally(() => { MKT.fx = LX.data && LX.data.fx && LX.data.fx.USDBRL || null; COMPLETO = true; mercado(); tenta(leitura, () => noticias()); });
     document.addEventListener('lx:fx', () => { MKT.fx = LX.data.fx.USDBRL || null; if (!MKT.serie && !MKT.arq) tenta(quadro); });
     setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = cont(s); if (!s) tenta(plantao); }, 1000);
     setInterval(agenda, 30000);
-    setInterval(() => buscarAoVivo().then(() => { mercado(); tenta(() => noticias(true)); }), 75000);
-    setInterval(() => LX.dados('calendario', true).then(c => { if (c) { MKT.cal = c; agenda(); } }), 5 * 6e4);
-    setInterval(() => Promise.all([LX.dados('cotacoes', true), buscarSeries(), pegar('data/abertura.json')]).then(([c, , a]) => { if (c) MKT.cot = c; if (a) MKT.abertura = a; mercado(); }), 5 * 6e4);
-    setInterval(() => Promise.all([LX.dados('amplitude', true), LX.dados('leitura', true), pegar('data/ptax.json'), buscarNotas()]).then(([x, l, p]) => { if (x) MKT.amp = x; if (l) MKT.leitura = l; if (p) MKT.ptax = p; tenta(termometro, leitura, contratos); }), 10 * 6e4);
-    setInterval(() => buscarEdicoes(true).then(() => tenta(leitura)), 5 * 6e4);
+    LX.manterFresco(() => buscarAoVivo().then(() => { mercado(); agenda(); tenta(() => noticias(true)); }), 75000);
+    LX.manterFresco(() => LX.dados('calendario', true).then(c => { if (c) { MKT.cal = c; agenda(); } }), 5 * 6e4);
+    LX.manterFresco(() => Promise.all([LX.dados('cotacoes', true), buscarSeries(true), pegar('data/abertura.json')]).then(([c, , a]) => { if (c) MKT.cot = c; if (a) MKT.abertura = a; mercado(); }), 2 * 6e4);
+    LX.manterFresco(() => Promise.all([LX.dados('amplitude', true), LX.dados('leitura', true), pegar('data/ptax.json'), buscarNotas()]).then(([x, l, p]) => { if (x) MKT.amp = x; if (l) MKT.leitura = l; if (p) MKT.ptax = p; tenta(termometro, leitura, contratos); }), 10 * 6e4);
+    LX.manterFresco(() => buscarEdicoes(true).then(() => tenta(leitura)), 5 * 6e4);
     setInterval(() => tenta(leitura), 6e4);   // a hora passa: 14h, 18h25, 20h, 8h30
     let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => tenta(grafico), 150); });
     document.addEventListener('lx:theme', () => { const b = $('ms-chart'); if (b.dataset.tv) { delete b.dataset.tv; tenta(grafico); } });

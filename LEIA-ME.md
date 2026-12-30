@@ -52,7 +52,7 @@ Em `assets/lectnex-core.js`, bloco `LX.config`:
 | PTAX | BCB Olinda | oficial |
 | Boletim Focus | BCB Olinda (ExpectativasMercadoAnuais) | oficial, semanal |
 | Câmbio e cripto | AwesomeAPI | atualiza a cada 30 s |
-| Ações | Yahoo Finance (brapi.dev de reserva), coletados pelo robô `coletor/cotacoes.py`; P/L e valor de mercado da CVM (`coletor/cvm_fundamentos.py`) | atraso de até 30 min; o navegador só lê arquivos do site |
+| Ações | Yahoo Finance (brapi.dev de reserva), coletados pelo robô `coletor/cotacoes.py`; P/L e valor de mercado da CVM (`coletor/cvm_fundamentos.py`) | 15 min na fonte, de 15 em 15 min no pregão (docs/atraso-dos-dados.md); o navegador só lê arquivos do site |
 | Fundos donos e captação | CVM dados abertos (via coletor) | mensal / diário, licença ODbL |
 | Estrangeiro em ações | BCB SGS 22927 | mensal |
 | Gráficos, notícias, calendário global | Widgets TradingView | alguns símbolos B3 podem exigir licença no widget |
@@ -79,7 +79,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 | Workflow | Quando | O que faz |
 |---|---|---|
-| Cotações B3 | a cada 30 min no pregão | `coletor/cotacoes.py` → `data/cotacoes.json` (faixa B3 + mapa de calor de hora em hora) |
+| Cotações B3 | a cada 30 min no pregão, com duas rodadas (de 15 em 15 min) | `coletor/cotacoes.py` → branch `ao-vivo` e `data/cotacoes.json` (Ibovespa e 41 ações) |
 | Coletor CVM | ter–sáb 07h17 | fundos donos e captação (`data/*.json`) |
 | Compilar CSS | a cada push | Tailwind + recorte de ícones. Se dois envios se cruzam, refaz em cima do mais novo e tenta de novo (até 6 vezes) |
 | Lighthouse | a cada push de código e às segundas | notas de velocidade, acessibilidade e SEO |
@@ -188,7 +188,7 @@ Fora os posts e reels do Instagram, o Telegram privado recebe só: este resumo, 
 ## Busca, Ferramentas e o que saiu (30/12/2026)
 
 - **Busca** (campo do topo, `/` ou Ctrl/Cmd+K): código em `assets/lectnex-core.js` (bloco BUSCA) e `.lx-b…` em `assets/lectnex.css`. Preços de `data/cotacoes.json`
-  (15 a 30 min de atraso, com o horário no pé), mini gráfico de `data/acoes-dia.json` e a lista de ações e termos de `data/busca.json`
+  (ou do branch `ao-vivo`, a mais nova; o horário da cotação aparece no pé), mini gráfico de `data/acoes-dia.json` e a lista de ações e termos de `data/busca.json`
   (`python3 scripts/busca_indice.py`; roda no Coletor CVM). Página ou ferramenta nova entra em `CMD`.
 - **Academia e Simulador de pregão saíram do site.** `laboratorio.html`, `simulador.html` e `fluxo.html` só redirecionam. As lições (`lectnex-academia.js`), o
   simulador e os robôs dele estão inteiros no branch `arquivo/academia-e-simulador`; para trazer algo de volta: `git checkout arquivo/academia-e-simulador -- <arquivo>`.

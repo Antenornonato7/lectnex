@@ -254,6 +254,11 @@ def atualizar_mercado():
         if 'dolar' in series: m['dolar30'] = reacao.var_manchete(series['dolar'], t0)
         marcas.append(m)
     out['marcadores'] = marcas
+    try:  # reação aos dados que saíram hoje, com as mesmas séries (sem pedido a mais)
+        import reacao_dia
+        out['dados'] = reacao_dia.do_calendario({k: {'pts': p, 'anterior': (out.get(k) or {}).get('anterior')} for k, p in series.items()}, dia)
+    except Exception as e:
+        print(f'::warning::Reação aos dados de hoje: {e.__class__.__name__}: {e}')
     MERCADO = out
 
 

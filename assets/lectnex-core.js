@@ -727,7 +727,7 @@
               </div>
               <p class="lx-foot-aviso"><strong>Aviso legal:</strong> conteúdo exclusivamente educacional e informativo. Nada aqui constitui recomendação de compra, venda ou manutenção de valores mobiliários, nem relatório de análise nos termos da Resolução CVM nº 20. Operar derivativos envolve alavancagem e risco de perdas superiores ao capital. Rentabilidade passada ou simulada não garante resultado futuro.</p>
               <details class="lx-foot-col lx-foot-fontes" open><summary><span>Fontes dos dados</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
-                <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (5 min), brapi.dev (ações, ~30 min) e widgets TradingView. Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p></details>
+                <p class="lx-foot-aviso"><strong>Fontes:</strong> Banco Central do Brasil (Selic, CDI, IPCA, PTAX, Focus), B3, CVM, Tesouro Nacional, AwesomeAPI (câmbio, segundos de atraso), Yahoo Finance (Ibovespa e ações, 15 min na fonte), brapi.dev e widgets TradingView (15 min). Itens marcados <span class="lx-demo">SIMULAÇÃO</span> são dados fictícios para fins didáticos.</p></details>
             </div>
           </div>
         </footer>`;
@@ -742,7 +742,7 @@
     /* ------------------------------------------------------------------ BUSCA ("/", Ctrl/Cmd+K ou o campo do topo) */
     // 30/12/2026: a parede de códigos deu lugar a uma busca de ativos, no padrão dos terminais. Ao abrir: vistos por último, mercado
     // e as ações de maior peso, com preço e variação. Digitando: resultados por tipo, todas as ações do site e o glossário.
-    // Os preços vêm de data/cotacoes.json, com 15 a 30 min de atraso, e o horário aparece no pé. WIN e WDO não têm cotação própria
+    // Os preços vêm de cotacoes.json (branch ao-vivo ou data/), de 15 em 15 min, e o horário da cotação aparece no pé. WIN e WDO não têm cotação própria
     // no site: mostram o contrato vigente e os pregões que faltam. Os códigos antigos (VENC, RISCO, DARF…) continuam achando a página.
     // [grupo, código, título, descrição, link, ícone, palavras-chave]
     const CMD = [
@@ -953,11 +953,11 @@
         LX.dados('cotacoes', fresco).then(c => {
             if (!c) { pal.pedido = 0; return; }
             [...(c.outras || []), ...(c.mapa || []), ...(c.itens || [])].forEach(x => { if (x && x.ticker) pal.cot[x.ticker] = { v: x.preco, p: x.var_pct }; });
-            const t = c.atualizado_em ? new Date(c.atualizado_em) : null;
+            const q = c.cotado_em || c.atualizado_em, t = q ? new Date(q) : null;
             if (t && !isNaN(t)) {
                 const [d, m, y] = t.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).split('/'); let dia = new Date(+y, m - 1, +d); while (!LX.isBusinessDay(dia)) dia = LX.addDays(dia, -1);
                 const andando = LX.iso(dia) === LX.iso(LX.todayBRT()) && LX.estadoMercado().minAgora < LX.sessions.b3.close + 30;
-                pal.em = andando ? `${horaDe(t)}, com 15 a 30 min de atraso` : `fechamento de ${LX.weekday(dia)} ${LX.brShort(dia)}`;
+                pal.em = andando ? c.cotado_em ? `cotação ${horaDe(t).replace('às', 'das')}` : `${horaDe(t)}, com 15 min de atraso` : `fechamento de ${LX.weekday(dia)} ${LX.brShort(dia)}`;
             }
             pinta();
         });
@@ -1322,7 +1322,7 @@
     // Eventos no Analytics (só se o GA estiver ligado). Nomes curtos e estáveis: aparecem assim nos relatórios.
     /* Dados do site (data/*.json): um download por arquivo a cada carregamento da página, dividido entre os blocos que usam o
        mesmo arquivo. fresco = true busca de novo (para atualizações periódicas). Cada bloco recebe a própria cópia. */
-    const lxDadosCache = {};
+    const lxDadosCache = {}, lxDadosHora = {};
     /* Cotações: a lista (itens) e o mapa saem em horários diferentes. Para o mesmo papel nunca aparecer com dois preços,
        o mapa recebe o preço e a variação mais recentes da lista. */
     LX.normCotacoes = function (c) {
@@ -1331,10 +1331,35 @@
         c.mapa.forEach(m => { const n = novo[m.ticker]; if (n && n.preco != null) { m.preco = n.preco; m.var_pct = n.var_pct; m.hora = n.hora; } });
         return c;
     };
+    /* Dados que os robôs também mandam para o branch 'ao-vivo' (coletor/ao_vivo.py), sem esperar a publicação do site inteiro: vale a cópia
+       mais nova das duas. O branch responde em décimos de segundo; se demorar mais de 3 s, a página segue com a cópia do site. */
+    LX.AOVIVO = 'https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/';
+    const NO_AO_VIVO = new Set(['cotacoes', 'acoes-dia']);
+    const lerDado = (u, ms) => getJSON(`${u}.json?t=${Math.floor(Date.now() / 6e4)}`, ms).catch(() => null);
+    const maisNovo = (a, b) => !a || !b ? a || b : Date.parse(b.atualizado_em) > Date.parse(a.atualizado_em) ? b : a;
     LX.dados = function (nome, fresco) {
-        if (fresco || !lxDadosCache[nome]) lxDadosCache[nome] = fetch(`data/${nome}.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (fresco && Date.now() - (lxDadosHora[nome] || 0) < 5000) fresco = false;   // rodapé e página pedindo juntos: um download só
+        if (fresco || !lxDadosCache[nome]) lxDadosHora[nome] = Date.now(), lxDadosCache[nome] = NO_AO_VIVO.has(nome) ? Promise.all([lerDado('data/' + nome, 25000), lerDado(LX.AOVIVO + nome, 3000)]).then(([a, b]) => maisNovo(a, b))
+            : lerDado('data/' + nome, 25000);
         if (nome === 'cotacoes' && !lxDadosCache[nome].norm) { lxDadosCache[nome] = lxDadosCache[nome].then(LX.normCotacoes); lxDadosCache[nome].norm = true; }
         return lxDadosCache[nome].then(d => d == null ? null : typeof structuredClone === 'function' ? structuredClone(d) : JSON.parse(JSON.stringify(d)));
+    };
+    /* Página que fica aberta: atualiza de tempos em tempos só com a aba à vista e, quando a pessoa volta (o celular congela os relógios em
+       segundo plano), atualiza na hora se já passou meio intervalo. */
+    LX.manterFresco = function (fn, ms) {
+        let ult = Date.now();
+        const roda = () => { ult = Date.now(); try { fn(); } catch (err) { console.error(err); } };
+        setInterval(() => { if (!document.hidden) roda(); }, ms);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ult > ms / 2) roda(); });
+    };
+    /* Reação do dia: o que o Ibovespa e o dólar fizeram nos 30 min depois de um dado de hoje (mercado.dados, coletor/reacao_dia.py).
+       reacaoDe acha a medida de um evento da agenda; reacaoHTML escreve a frase. Sem medida, nada aparece. */
+    LX.reacaoDe = (mercado, e) => mercado && e && mercado.data === e.data && (mercado.dados || []).find(r => r.tipo === e.tipo && r.pais === e.pais && r.hora === e.hora) || null;
+    LX.reacaoHTML = r => {
+        if (!r) return '';
+        const v = (n, x, pt) => x == null ? '' : `<span class="lx-reac-p">${n} <b class="${x > 0 ? 'lx-sobe' : x < 0 ? 'lx-cai' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}${LX.num(Math.abs(x), 2)}%</b>${pt ? ' ·' : ''}</span>`;
+        const ib = v('Ibovespa', r.win, r.wdo != null), us = v('dólar', r.wdo);
+        return `<span class="lx-reac" title="O movimento depois do dado não prova que ele foi a causa. Ibovespa e dólar à vista, barras de 5 min do Yahoo Finance.">${r.abertura && ib ? `Na abertura: ${ib}${us ? ` em 30 min: ${us}` : ''}` : `Em 30 min: ${[ib, us].filter(Boolean).join(' ')}`}</span>`;
     };
     /* Primeira tela instantânea para quem volta: mostra na hora a última cópia guardada no aparelho (cache do service worker)
        e redesenha quando o dado novo chega, só se ele mudou. Cada dado já traz o próprio horário, então a cópia antiga
@@ -1686,7 +1711,7 @@
         const hc = document.getElementById('lx-hc'); if (hc) hc.onclick = () => { const on = document.documentElement.classList.toggle('lx-hc'); try { localStorage.setItem('lectnex-hc', on ? '1' : '0'); } catch (_) { } };
         LX.dados('calendario').then(j => { calEvs = j && Array.isArray(j.eventos) ? j.eventos : []; nextBar(); setInterval(nextBar, 15000); }).catch(() => { calEvs = []; nextBar(); });
         newsForms(); convites();
-        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); setInterval(footStatus, 5 * 6e4);
+        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); LX.manterFresco(footStatus, 5 * 6e4);
         setTimeout(() => (window.requestIdleCallback || (f => f()))(glossDicas), 1800);
         avisosNoticias();
         if (LX.config.newsletter) fetch('data/newsletter.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.inscritos >= 25) { newsCount = j.inscritos; newsForms(); } }).catch(() => { });
