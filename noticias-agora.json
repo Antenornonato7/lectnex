@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T17:03-03:00",
+  "atualizado_em": "2026-12-30T17:06-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -331,7 +331,11 @@
     ],
     [
      "16:45",
-     168011.0
+     167985.0
+    ],
+    [
+     "16:50",
+     167994.0
     ]
    ]
   },
@@ -724,11 +728,15 @@
     ],
     [
      "17:00",
-     5.7266
+     5.7274
     ],
     [
-     "17:03",
-     5.7268
+     "17:05",
+     5.727
+    ],
+    [
+     "17:06",
+     5.7264
     ]
    ]
   },
@@ -1583,7 +1591,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T17:03-03:00",
+ "atualizado_em": "2026-12-30T17:06-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1665,18 +1673,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
-   "publicado": "2026-12-30T14:04-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
