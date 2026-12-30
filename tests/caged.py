@@ -8,6 +8,7 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'coletor'))
 import caged  # noqa: E402
+import resultados  # noqa: E402
 
 erros = []
 
@@ -59,9 +60,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def roda(e, agora, saiu=True, antes=None, limpa=True):
         if limpa:
-            caged._ultima = None
+            resultados._ultima.clear()
         json.dump({'eventos': [e]}, open(arq, 'w'))
-        return caged.rodar(antes or {}, arq, agora, lambda ref: pedidos.append(ref) or ({'saldo': -12751, 'admissoes': 1, 'desligamentos': 1} if saiu else None))
+        return resultados.rodar(antes or {}, caged, arq, agora, lambda ref: pedidos.append(ref) or ({'saldo': -12751, 'admissoes': 1, 'desligamentos': 1} if saiu else None))
     E = ev('Novo Caged — emprego formal (nov)')
     r = roda(E, h('10:45'))
     conf('saiu: número no jeito do calendário, com a fonte', r == {'data': '2026-12-30', 'itens': [{'tipo': 'caged', 'pais': 'BR', 'resultado': '−12.751 vagas', 'fonte': 'Ministério do Trabalho e Emprego', 'visto': '10h45', 'surpresa': {'direcao': 'abaixo'}}]})
@@ -70,6 +71,9 @@ with tempfile.TemporaryDirectory() as tmp:
     conf('no dia seguinte começa vazio', roda(E, h('10:45', 31), antes=r) == {} and not pedidos)
     conf('resultado já no calendário: não pergunta', roda(dict(E, resultado='−12.751 vagas'), h('10:45')) == {} and not pedidos)
     conf('dia sem Caged: não pergunta', roda(dict(E, tipo='ipca'), h('10:45')) == {} and not pedidos)
+    outro = {'data': '2026-12-30', 'itens': [{'tipo': 'ipca', 'pais': 'BR', 'resultado': '+0,36% no mês'}]}
+    conf('outro dado já no ar no mesmo dia: entra ao lado, sem apagar', [i['tipo'] for i in roda(E, h('10:45'), antes=outro)['itens']] == ['ipca', 'caged'] and len(pedidos) == 1)
+    pedidos.clear()
     conf('ainda não saiu: segue aguardando', roda(E, h('10:35'), saiu=False) == {} and len(pedidos) == 1)
     roda(E, h('10:37'), saiu=False, limpa=False)
     conf('depois da hora marcada olha em toda rodada', len(pedidos) == 2)
