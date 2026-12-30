@@ -34,12 +34,12 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "CollectionPage", "name": "Ferramentas Lectnex", "description": "Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.", "url": "https://lectnex.com.br/ferramentas.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}catch(e){}</script>
     <script>if(/[?&]tab=(trade|proventos|valuation|rf)\b/.test(location.search))document.documentElement.classList.add('ft-calc')</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261230a">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261230b">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230a">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230b">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230a">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230b">
 </head>
 <body data-page="ferramentas" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -54,10 +54,12 @@
             <div class="ft-topo" data-sem-glossario><a href="ferramentas.html" class="ft-volta"><i class="ph-bold ph-caret-left" aria-hidden="true"></i>Ferramentas</a><h1 class="font-display" id="ft-nome">Ferramentas</h1><p>Calculadoras, datas e consultas para operar e investir. Grátis, sem cadastro.</p></div>
             <script>(function(){var n={trade:'Compra e venda × CDI',proventos:'Dividendos e JCP',valuation:'Preço teto',rf:'Renda fixa'}[new URLSearchParams(location.search).get('tab')];if(n)document.getElementById('ft-nome').textContent=n})()</script>
             <div class="ft-lista" data-sem-glossario>
-                <section class="ft-g" aria-labelledby="ft-day">
+                <section class="ft-g ft-g3" aria-labelledby="ft-day">
                     <div class="ft-g-t"><h2 id="ft-day" class="font-display">Day trade</h2><p>Conta antes de entrar, imposto depois</p></div>
                     <ul>
-                        <li><a href="futuros.html#risco" class="ft-c"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="ft-t"><strong>Calculadora de risco</strong><span>Quantos contratos cabem na conta, com stop e alvo em reais.</span></span><span class="ft-d">WIN, WDO, ações e opções</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="risco-diario.html#risco" class="ft-c"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="ft-t"><strong>Calculadora de risco</strong><span>Quantos contratos cabem na conta, com stop e alvo em reais.</span></span><span class="ft-d">WIN, WDO, ações e opções</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="risco-diario.html#diario" class="ft-c"><i class="ph-duotone ph-notebook" aria-hidden="true"></i><span class="ft-t"><strong>Diário de trades</strong><span>Suas operações, a curva do mês e o DARF calculado.</span></span><span class="ft-d">Salvo só no seu aparelho</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="risco-diario.html#plano" class="ft-c"><i class="ph-duotone ph-clipboard-text" aria-hidden="true"></i><span class="ft-t"><strong>Plano do dia</strong><span>Limite de perda, meta e checklist antes da abertura.</span></span><span class="ft-d">Zera a cada pregão</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="calculadora-ir-day-trade.html" class="ft-c"><i class="ph-duotone ph-calculator" aria-hidden="true"></i><span class="ft-t"><strong>IR do day trade</strong><span>O imposto do mês e o valor do DARF, com prejuízo para compensar.</span></span><span class="ft-d">20% sobre o lucro do mês</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="valor-do-ponto-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-coins" aria-hidden="true"></i><span class="ft-t"><strong>Valor do ponto</strong><span>Quanto vale cada movimento do WIN e do WDO, em reais.</span></span><span class="ft-d">WIN R$ 0,20 · WDO R$ 10</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="vencimento-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-calendar-check" aria-hidden="true"></i><span class="ft-t"><strong>Vencimentos WIN e WDO</strong><span>Contrato vigente, último pregão e as próximas datas.</span></span><span class="ft-d" data-ft="venc"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
@@ -556,7 +558,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261230a"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261230b"></script><span id="lx-pronto" hidden></span>
 
     <script>
 

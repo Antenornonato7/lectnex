@@ -32,16 +32,16 @@ CONTEUDO = {
         ('calendar-check', 'Quando vence?', 'Contrato futuro tem data para acabar. Perto do vencimento, quem quer continuar troca para o próximo (a rolagem).', 'WIN: meses pares, quarta-feira mais próxima do dia 15. WDO: todo mês, no 1º dia útil.', 'lectnex.com.br'),
     ]),
     'ferramentas': ('calculator', [
-        ('calculator', 'Calculadora de risco', 'Antes de entrar: quantos contratos cabem na sua conta, quanto custa o stop em reais e quanto da conta você arrisca.', 'Responde em segundos.', 'lectnex.com.br/futuros.html'),
+        ('calculator', 'Calculadora de risco', 'Antes de entrar: quantos contratos cabem na sua conta, quanto custa o stop em reais e quanto da conta você arrisca.', 'Responde em segundos.', 'lectnex.com.br/ferramentas.html'),
         ('scales', 'Investimentos na ponta do lápis', 'Compra e venda comparada ao CDI, dividendos e JCP, preço teto e renda fixa, já com o imposto.', 'Quatro calculadoras grátis.', 'lectnex.com.br/ferramentas'),
         ('receipt', 'IR do day trade', 'No day trade, o imposto é de 20% sobre o lucro do mês, com 1% retido na fonte. O DARF usa o código 6015.', 'A calculadora faz a conta e mostra o prejuízo para compensar.', 'lectnex.com.br'),
         ('newspaper', 'O que mexeu hoje', 'O gráfico do Ibovespa e do dólar com cada manchete marcada no horário em que saiu, e a reação nos 30 minutos seguintes.', 'Atualizado a cada pregão.', 'lectnex.com.br/hoje.html'),
     ]),
     'metodo': ('target', [
-        ('clipboard-text', 'Antes do pregão: o plano', 'Quem opera no improviso decide no calor do momento. O plano define antes: eventos do dia, contrato vigente, limite de perda e máximo de operações.', 'Plano do Dia pronto no site.', 'lectnex.com.br/futuros.html'),
-        ('shield-check', 'Arrisque pouco por operação', 'Muitos traders limitam a perda de cada operação a 1% da conta.', 'Conta de R$ 5.000 → R$ 50. Stop de 100 pontos no WIN = R$ 20 por contrato → até 2 contratos.', 'lectnex.com.br/futuros.html'),
-        ('hand', 'Limite de perda do dia', 'Definir antes quanto pode perder no dia (por exemplo, 2% da conta) evita que um dia ruim vire uma semana ruim.', 'Bateu o limite? Desliga a tela.', 'lectnex.com.br/futuros.html'),
-        ('notebook', 'Anote cada trade', 'Entrada, saída, motivo e o que deu errado. Rever as anotações é o jeito mais barato de parar de repetir o mesmo erro.', 'Diário de trades grátis no site.', 'lectnex.com.br/futuros.html'),
+        ('clipboard-text', 'Antes do pregão: o plano', 'Quem opera no improviso decide no calor do momento. O plano define antes: eventos do dia, contrato vigente, limite de perda e máximo de operações.', 'Plano do Dia pronto no site.', 'lectnex.com.br/ferramentas.html'),
+        ('shield-check', 'Arrisque pouco por operação', 'Muitos traders limitam a perda de cada operação a 1% da conta.', 'Conta de R$ 5.000 → R$ 50. Stop de 100 pontos no WIN = R$ 20 por contrato → até 2 contratos.', 'lectnex.com.br/ferramentas.html'),
+        ('hand', 'Limite de perda do dia', 'Definir antes quanto pode perder no dia (por exemplo, 2% da conta) evita que um dia ruim vire uma semana ruim.', 'Bateu o limite? Desliga a tela.', 'lectnex.com.br/ferramentas.html'),
+        ('notebook', 'Anote cada trade', 'Entrada, saída, motivo e o que deu errado. Rever as anotações é o jeito mais barato de parar de repetir o mesmo erro.', 'Diário de trades grátis no site.', 'lectnex.com.br/ferramentas.html'),
     ]),
 }
 NOMES = {'comece': 'COMECE', 'educacao': 'EDUCAÇÃO', 'ferramentas': 'FERRAMENTAS', 'metodo': 'MÉTODO'}

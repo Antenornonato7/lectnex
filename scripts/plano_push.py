@@ -1,7 +1,7 @@
 """Lembrete do Plano do Dia no celular (OneSignal), às 8h45 de Brasília nos dias de pregão (horário no Relógio).
 
 Mostra o contrato vigente de WIN e WDO (com aviso de rolagem), os dados fortes do dia ainda por sair e abre
-direto no Plano do Dia (futuros.html#plano).
+direto no Plano do Dia (risco-diario.html#plano).
 
 Quem recebe: assinantes que marcaram "Plano do Dia às 8h45" no painel de alertas. Para não criar mais uma tag
 no OneSignal (o plano grátis limita etiquetas por pessoa), a escolha vai na tag "leitura":
@@ -110,7 +110,7 @@ def main():
         print('::notice::OneSignal não configurado: nada enviado.')
         return
     chave = f'plano-{agora.date().isoformat()}' + (f'-teste-{agora:%H%M%S}' if teste else '')
-    push.enviar('plano', titulo, texto, push.tg.SITE + 'futuros.html#plano', chave, filtros=FILTRO)
+    push.enviar('plano', titulo, texto, push.tg.SITE + 'risco-diario.html#plano', chave, filtros=FILTRO)
 
 
 if __name__ == '__main__':

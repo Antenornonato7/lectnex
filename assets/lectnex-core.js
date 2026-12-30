@@ -291,6 +291,16 @@
     LX.dolarAteFechamento = function (pontos, oficial) {
         return (pontos || []).filter(p => p && (p[0] < LX.CAMBIO_FECHA || (oficial && p[0] === LX.CAMBIO_FECHA)));
     };
+    /* Ibovespa: a fonte (Yahoo) entrega barras de 5 min só até 16h55 e o fechamento oficial numa barra marcada 17h. De novembro a março, com os
+       EUA no horário de inverno, o pregão vai até 17h55: o fechamento vai para a hora certa, e LX.trechoSemBarras diz se o último
+       trecho ficou sem cotação (os gráficos desenham em tracejado). No verão americano o pregão fecha às 17h e nada muda. */
+    LX.ibovComFim = function (pontos, data) {
+        const u = pontos && pontos[pontos.length - 1], A = brtParts(new Date());
+        if (!u || u[0] !== '17:00' || !data || (data === A.iso && A.min < LX.sessions.b3.close)) return pontos;
+        const inverno = +new Date(data + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }) === 7;
+        return inverno ? pontos.slice(0, -1).concat([['17:55', u[1]]]) : pontos;
+    };
+    LX.trechoSemBarras = p => p.length > 2 && (h => h(p[p.length - 1][0]) - h(p[p.length - 2][0]) > 20)(s => +s.slice(0, 2) * 60 + +s.slice(3));
     LX.SELO_PROVISORIO_TXT = 'Fechamento provisório: barra das 16h55 (Yahoo Finance). O fechamento oficial do dólar à vista chega com a Leitura do Dia da manhã seguinte.';
     LX.seloProvisorio = () => `<span class="lx-prov" title="${LX.SELO_PROVISORIO_TXT}">provisório</span>`;
     /* Noticiário: "ao vivo" enquanto a coleta (6h às 23h59, a cada poucos minutos) está em dia */
@@ -733,7 +743,7 @@
     // no site: mostram o contrato vigente e os pregões que faltam. Os códigos antigos (VENC, RISCO, DARF…) continuam achando a página.
     // [grupo, código, título, descrição, link, ícone, palavras-chave]
     const CMD = [
-        ['ferr', 'RISCO', 'Calculadora de risco', 'Quantos contratos cabem na conta, stop e alvo em reais', 'futuros.html#risco', 'ph-shield-check', 'gestao stop alvo posicao contratos day trade tamanho'],
+        ['ferr', 'RISCO', 'Calculadora de risco', 'Quantos contratos cabem na conta, stop e alvo em reais', 'risco-diario.html#risco', 'ph-shield-check', 'gestao stop alvo posicao contratos day trade tamanho'],
         ['ferr', 'DARF', 'Calculadora de IR do day trade', 'Imposto do mês e valor do DARF 6015', 'calculadora-ir-day-trade.html', 'ph-calculator', 'imposto de renda ir day trade darf 6015 irrf dedo duro calculadora'],
         ['ferr', 'PONTO', 'Valor do ponto (WIN e WDO)', 'Pontos em reais, por número de contratos', 'valor-do-ponto-mini-indice-mini-dolar.html', 'ph-coins', 'valor do ponto tick quanto vale pontos reais mini indice mini dolar'],
         ['ferr', 'DATAS', 'Vencimentos WIN e WDO', 'Datas, último pregão e letra de cada mês', 'vencimento-mini-indice-mini-dolar.html', 'ph-calendar-check', 'quando vence vencimento mini indice mini dolar datas ultimo pregao letra mes venc rolagem'],
@@ -741,14 +751,14 @@
         ['ferr', 'JCP', 'Dividendos e JCP', 'Proventos reinvestidos, com as regras de 2026', 'ferramentas.html?tab=proventos', 'ph-coins', 'simulador dividendos jcp proventos renda passiva'],
         ['ferr', 'BAZIN', 'Preço teto: Bazin e Graham', 'Preço máximo por dividendos e por lucro', 'ferramentas.html?tab=valuation', 'ph-scales', 'bazin graham preco teto valuation valor justo'],
         ['ferr', 'RF', 'Renda fixa', 'CDB × LCI/LCA × Tesouro IPCA+, já com o IR', 'ferramentas.html?tab=rf', 'ph-bank', 'comparador renda fixa cdb lci lca tesouro ipca cdi'],
-        ['ferr', 'PLANO', 'Plano do Dia', 'Checklist antes da abertura e limite de perda', 'futuros.html#plano', 'ph-clipboard-text', 'plano dia checklist pre mercado disciplina limite perda rotina'],
-        ['ferr', 'DIARIO', 'Diário de Trades', 'Histórico do mês, curva de capital e DARF automático', 'futuros.html#diario', 'ph-notebook', 'diario journal historico operacoes darf imposto ir irdt curva capital calendario exportar planilha'],
-        ['ferr', 'KELLY', 'Quanto arriscar por trade', 'Critério de Kelly e zona de quebra', 'futuros.html#risco', 'ph-chart-line-up', 'kelly risco percentual capital drawdown'],
-        ['ferr', 'DJ', 'Dólar futuro justo', 'Dólar à vista mais a diferença de juros', 'futuros.html#paridade', 'ph-currency-dollar', 'dolar justo paridade wdo cupom cambial'],
+        ['ferr', 'PLANO', 'Plano do Dia', 'Checklist antes da abertura e limite de perda', 'risco-diario.html#plano', 'ph-clipboard-text', 'plano dia checklist pre mercado disciplina limite perda rotina'],
+        ['ferr', 'DIARIO', 'Diário de Trades', 'Histórico do mês, curva de capital e DARF automático', 'risco-diario.html#diario', 'ph-notebook', 'diario journal historico operacoes darf imposto ir irdt curva capital calendario exportar planilha'],
+        ['ferr', 'KELLY', 'Quanto arriscar por trade', 'Critério de Kelly e zona de quebra', 'risco-diario.html#risco', 'ph-chart-line-up', 'kelly risco percentual capital drawdown'],
+        ['ferr', 'DJ', 'Dólar futuro justo', 'Dólar à vista mais a diferença de juros', 'risco-diario.html#paridade', 'ph-currency-dollar', 'dolar justo paridade wdo cupom cambial'],
         ['ferr', 'OPC', 'Laboratório de opções', 'Travas, venda coberta, straddle e strangle', 'acoes.html#opcoes', 'ph-chart-line', 'opcoes call put strangle trava collar gregas'],
         ['ferr', 'FERR', 'Todas as ferramentas', 'Calculadoras, datas e consultas numa página só', 'ferramentas.html', 'ph-wrench', 'ferramentas calculadoras lista menu academia laboratorio'],
         ['pag', 'GRAFICO', 'Gráfico do WIN e do WDO', 'Velas de 5 minutos do contrato vigente, 15 min de atraso', 'futuros.html#placar', 'ph-chart-line-up', 'grafico velas candles win wdo mini indice mini dolar cotacao contrato vigente'],
-        ['pag', 'SPEC', 'Especificações dos contratos', 'Valor do ponto, tick, horário e margem', 'futuros.html#specs', 'ph-list-checks', 'especificacao ponto tick lote horario'],
+        ['pag', 'SPEC', 'Especificações dos contratos', 'Valor do ponto, tick, horário e margem', 'risco-diario.html#specs', 'ph-list-checks', 'especificacao ponto tick lote horario'],
         ['pag', 'AGENDA', 'Agenda da semana', 'Copom, FOMC, IPCA, payroll e vencimentos', 'semana/', 'ph-calendar-dots', 'agenda eventos calendario copom fomc payroll'],
         ['pag', 'COPOM', 'Copom: o que esperar', 'Expectativa, cenários e reação de juros, dólar e bolsa', 'copom.html', 'ph-bank', 'copom selic decisao juros reuniao banco central comunicado'],
         ['pag', 'HOJE', 'O que mexeu hoje', 'Ibovespa e dólar com as manchetes marcadas no horário', 'hoje.html', 'ph-pulse', 'hoje grafico noticia preco reacao manchete intraday'],
@@ -818,11 +828,11 @@
         if (m) {
             const pts = +m[1], a = m[2], n = +(m[3] || 1), v = pts * PVv[a] * n;
             return { icon: 'ph-calculator', title: `${LX.num(pts, pts % 1 ? 1 : 0)} pts de ${a.toUpperCase()}${n > 1 ? ' × ' + n + ' contratos' : ''} = ${LX.brl(v)}`,
-                sub: `Cada ponto vale ${LX.brl(PVv[a])} por contrato. Digite "150 win 3" para 3 contratos.`, href: 'futuros.html#risco' };
+                sub: `Cada ponto vale ${LX.brl(PVv[a])} por contrato. Digite "150 win 3" para 3 contratos.`, href: 'risco-diario.html#risco' };
         }
         const moeda = (f, nome, icon, casas, href) => ({ icon, title: f ? `${nome}: R$ ${LX.num(f.bid, casas)}` : nome, sub: f ? [varTxt(f.pct) + ' no dia', f.high ? `máx ${LX.num(f.high, casas)} · mín ${LX.num(f.low, casas)}` : '', horaDe(f.time)].filter(Boolean).join(' · ') : 'Cotação indisponível agora', href });
-        if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.liveContracts().WIN; return { icon: 'ph-chart-line-up', title: `Mini índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · ${LX.pregoesTxt(c)} · R$ 0,20 por ponto`, href: 'futuros.html#vencimentos' }; }
-        if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const t = LX.liveContracts().WDO; return { icon: 'ph-currency-dollar', title: `Mini dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · ${LX.pregoesTxt(t)} · R$ 10 por ponto`, href: 'futuros.html#vencimentos' }; }
+        if (/^(win|indice|mini indice|ibov futuro)$/.test(q)) { const c = LX.liveContracts().WIN; return { icon: 'ph-chart-line-up', title: `Mini índice vigente: ${c.code}`, sub: `vence ${LX.weekday(c.expiry)} ${LX.br(c.expiry)} · ${LX.pregoesTxt(c)} · R$ 0,20 por ponto`, href: 'risco-diario.html#vencimentos' }; }
+        if (/^(wdo|mini dolar|dolar futuro)$/.test(q)) { const t = LX.liveContracts().WDO; return { icon: 'ph-currency-dollar', title: `Mini dólar vigente: ${t.code}`, sub: `vence ${LX.weekday(t.expiry)} ${LX.br(t.expiry)} · ${LX.pregoesTxt(t)} · R$ 10 por ponto`, href: 'risco-diario.html#vencimentos' }; }
         if (/^(usd|dolar|dollar|usdbrl|usd\/brl)$/.test(q)) return moeda(LX.data.fx.USDBRL, 'Dólar comercial', 'ph-currency-dollar', 4, 'index.html');
         if (/^(eur|euro)$/.test(q)) return moeda(LX.data.fx.EURBRL, 'Euro', 'ph-currency-eur', 4);
         if (/^(btc|bitcoin)$/.test(q)) return moeda(LX.data.fx.BTCBRL, 'Bitcoin', 'ph-currency-btc', 0);
@@ -837,7 +847,7 @@
     // Linhas do grupo Mercado: índice, dólar e os contratos vigentes
     function mercado() {
         const lc = LX.liveContracts(), ib = pal.cot.IBOV, ref = LX.mesaAtivo && LX.mesaAtivo('USDBRL'), fx = LX.data.fx.USDBRL, px = LX.data.ptax;
-        const usd = ref && ref.preco != null ? { v: ref.preco, p: ref.var } : fx ? { v: fx.bid, p: fx.pct } : px ? { v: px.sell, p: px.pct, ptax: true } : null;
+        const usd = ref && ref.preco != null ? { v: ref.preco, p: ref.var } : pal.usd ? pal.usd : fx ? { v: fx.bid, p: fx.pct } : px ? { v: px.sell, p: px.pct, ptax: true } : null;
         const fut = (c, code, nome, icon) => ({ cat: 'merc', code: c.code, title: nome, kw: code, href: 'futuros.html?ver=' + code + '#placar', icon, v: LX.pregoesTxt(c), sub2: `vence ${LX.weekday(c.expiry)} ${LX.brShort(c.expiry)}` });
         return [{ cat: 'merc', code: 'IBOV', title: 'Ibovespa', kw: 'indice bovespa bolsa', href: 'index.html', icon: 'ph-chart-line-up', v: ib && ib.v != null ? LX.num(ib.v, 0) : '', p: ib && ib.p },
             { cat: 'merc', code: 'USD', title: usd && usd.ptax ? 'Dólar PTAX' : 'Dólar comercial', kw: 'dolar dollar usdbrl cambio ptax', href: 'index.html', icon: 'ph-currency-dollar', v: usd ? 'R$ ' + LX.num(usd.v, 3) : '', p: usd && usd.p },
@@ -949,6 +959,17 @@
             pinta();
         });
         LX.dados('acoes-dia', fresco).then(d => { if (d && d.acoes) { pal.serie = d.acoes; pinta(); } });
+        // Dólar: a mesma série da home (barras de 5 min do dia ou o último pregão arquivado, com o fechamento oficial). Fora da home a busca
+        // dependia da AwesomeAPI e, quando ela falhava, mostrava a PTAX, que é outro número.
+        if (!LX.mesaAtivo) {
+            const le = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null), t = Math.floor(Date.now() / 6e4);
+            Promise.all([le('https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json?t=' + t).then(n => n || le('data/noticias-agora.json')).then(n => n && n.mercado),
+                le('data/dias/indice.json?t=' + t).then(ix => { const l = ix && ix.dias, u = l && l[l.length - 1]; return u ? le(`data/dias/${u}.json`) : null; })]).then(([viva, arq]) => {
+                const ok = s => s && s.data && s.dolar && Array.isArray(s.dolar.pontos) && LX.isBusinessDay(LX.parseISO(s.data)), s = ok(viva) && !(ok(arq) && arq.data >= viva.data) ? viva : ok(arq) ? arq : null; if (!s) return;
+                const p = LX.dolarAteFechamento(s.dolar.pontos, s.dolar.oficial), u = p[p.length - 1], a = +s.dolar.anterior; if (!u || !a) return;
+                pal.usd = { v: u[1], p: (u[1] / a - 1) * 100 }; pinta();
+            });
+        }
         if (!pal.acoes) LX.dados('busca').then(b => { if (b && Array.isArray(b.acoes)) { pal.acoes = b.acoes; pal.glos = b.glossario || []; pinta(); } });
         LX.dados('amplitude').then(a => { if (a && a.pesos && a.pesos.length >= 5) { pal.maiores = a.pesos.slice(0, 5).map(x => x.tk); pinta(); } });
     }
@@ -1243,9 +1264,9 @@
         el.className = NB_BASE + ' lx-mp' + (hot ? ' lx-mp-hot' : '');
         el.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center gap-x-4 whitespace-nowrap overflow-hidden">
             <a href="futuros.html" class="lx-mp-st${aberto ? '' : ' pre'}"><span class="lx-mp-pt"></span>${aberto ? 'PREGÃO ABERTO' : 'PRÉ-ABERTURA'} <span class="lx-mp-op">· ${aberto ? 'fecha em' : 'abre em'} ${dur(resta)}</span></a>
-            <a href="futuros.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
+            <a href="risco-diario.html#vencimentos" class="lx-mp-ct"><b>${w.code}</b> <b>${d.code}</b></a>
             <a href="semana/" class="lx-mp-ag">${dado}</a>
-            <a href="futuros.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
+            <a href="risco-diario.html#plano" class="lx-mp-plano">Plano do Dia →</a></div>`;
         return true;
     }
     function nextBar() {

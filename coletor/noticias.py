@@ -525,9 +525,9 @@ def main():
     return True
 
 
-def publicar_ao_vivo():
+def publicar_ao_vivo(arq=None, nome='noticias-agora.json'):
     """Grava o JSON no branch 'ao-vivo' pela API do GitHub (não dispara build do GitHub Pages).
-    O site lê de raw.githubusercontent.com/<repo>/ao-vivo/noticias-agora.json."""
+    O site lê de raw.githubusercontent.com/<repo>/ao-vivo/noticias-agora.json (e mundo.json, de coletor/mundo.py)."""
     tok, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
     if not tok or not repo:
         return
@@ -546,16 +546,16 @@ def publicar_ao_vivo():
         chamar('POST', f'{api}/git/refs', {'ref': 'refs/heads/ao-vivo', 'sha': base})
     sha = None
     try:
-        sha = chamar('GET', f'{api}/contents/noticias-agora.json?ref=ao-vivo')['sha']
+        sha = chamar('GET', f'{api}/contents/{nome}?ref=ao-vivo')['sha']
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
     corpo = {'message': 'ao vivo: ' + dt.datetime.now(BRT).strftime('%d/%m %H:%M'), 'branch': 'ao-vivo',
-             'content': base64.b64encode(open(SAIDA, 'rb').read()).decode()}
+             'content': base64.b64encode(open(arq or SAIDA, 'rb').read()).decode()}
     if sha:
         corpo['sha'] = sha
-    chamar('PUT', f'{api}/contents/noticias-agora.json', corpo)
-    print('Publicado no branch ao-vivo.')
+    chamar('PUT', f'{api}/contents/{nome}', corpo)
+    print(f'{nome} publicado no branch ao-vivo.')
 
 
 if __name__ == '__main__':
@@ -570,6 +570,12 @@ if __name__ == '__main__':
                 publicar_ao_vivo()
         except Exception as e:
             print(f'::warning::Rodada falhou: {e.__class__.__name__}: {e}')
+        try:  # as bolsas do mundo (futuros.html), no máximo a cada 4,5 min; falha aqui não atrapalha as notícias
+            import mundo
+            if mundo.rodar() and laco:
+                publicar_ao_vivo(mundo.SAIDA, 'mundo.json')
+        except Exception as e:
+            print(f'::warning::Mundo agora: {e.__class__.__name__}: {e}')
         try:  # aprovações de posts do Instagram (botões no Telegram do dono)
             import instagram
             instagram.processar()

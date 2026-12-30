@@ -3,7 +3,8 @@
 ```
 index.html          Mercado Hoje: faixa B3, Leitura do Dia (IA), mapa de calor, indicadores, agenda, câmbio, mercados globais, notícias
 macro.html          Agenda & Juros: agenda (hoje primeiro) e juros agora no topo; abas Curva de juros, Copom & Focus e E se…?
-futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo
+futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Mundo agora (seis bolsas, coletor/mundo.py), Dias parecidos (data/pregoes.json, coletor/pregoes.py) e Quando sai o dado (data/proximos-dados.json, refazer uma vez por ano)
+risco-diario.html   Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo. Até 30/12/2026 ficava em futuros.html; os endereços antigos são trazidos para cá
 acoes.html          Bolsa: as cinco ações de maior peso no Ibovespa no topo (pesos em data/amplitude.json, carteira do dia da B3), a ação escolhida (cotação, gráfico do TradingView) e cinco abas: Todas as ações (setores, mapa e lista), Fundos donos, Diretores, Opções e Fluxo
 sobre.html          Sobre o Lectnex: proposta, o que tem no terminal, princípios, newsletter e contato
 ferramentas.html    Ferramentas: todas as calculadoras, datas e consultas por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
@@ -158,7 +159,7 @@ Opcional: segredo `GSC_SITE` com `sc-domain:lectnex.com.br` ou `https://lectnex.
 
 ## Lembrete do Plano do Dia (celular, 8h45)
 
-- `scripts/plano_push.py` (workflow **Plano do Dia (lembrete)**, horário no Relógio, só em dias de pregão) manda pelo OneSignal o contrato vigente de WIN e WDO, aviso de último pregão e os dados fortes do dia, abrindo `futuros.html#plano`.
+- `scripts/plano_push.py` (workflow **Plano do Dia (lembrete)**, horário no Relógio, só em dias de pregão) manda pelo OneSignal o contrato vigente de WIN e WDO, aviso de último pregão e os dados fortes do dia, abrindo `risco-diario.html#plano`.
 - Para não criar mais uma etiqueta no OneSignal, a escolha vai na tag `leitura`: 0 nada, 1 só Leitura do Dia, 2 Leitura + Plano, 3 só Plano. O push da Leitura usa os valores 1 e 2.
 - Quem ativou alertas antes desta mudança precisa abrir o painel de alertas e salvar de novo para receber o Plano.
 
