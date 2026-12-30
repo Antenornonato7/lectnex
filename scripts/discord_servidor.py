@@ -97,7 +97,7 @@ CATEGORIAS = [
                        ('carteiras', 15, None, 'Cada membro mostra como monta a própria carteira e por quê. Ninguém recomenda ativo para ninguém.')]),
     ('ESTUDO', [('duvidas', 15, None, 'Cada dúvida vira um tópico. Use as etiquetas.'),
                 ('diario-de-trades', 15, None, 'Um tópico por membro para registrar o próprio dia'),
-                ('material', 0, EQUIPE, 'Lições da Academia, calculadoras e guias do site')]),
+                ('material', 0, EQUIPE, 'Calculadoras, glossário e guias do site')]),
     ('COMUNIDADE', [('off-topic', 0, None, 'Conversa livre'),
                     ('sugestoes-pro-site', 0, None, 'Ideias e erros encontrados no site')]),
     ('AO VIVO', [('Sala do pregão', 2, None, None), ('Sala de investimentos', 2, None, None)]),
@@ -136,7 +136,7 @@ Aqui a gente estuda o mercado brasileiro com dados públicos: mini índice, mini
 2. Conte em {apresente} o que você opera.
 3. Toda manhã às 7h40 a Leitura do Dia chega em {leitura}.
 
-Dúvida de iniciante é bem-vinda em {duvidas}. No site <https://lectnex.com.br> você encontra a calculadora de risco, o Diário de Trades e a Academia, de graça.
+Dúvida de iniciante é bem-vinda em {duvidas}. No site <https://lectnex.com.br> você encontra a calculadora de risco, o Diário de Trades e o glossário, de graça.
 
 ⚠️ **Ninguém da Lectnex manda mensagem no privado oferecendo sinal ou pedindo dados.** Se receber, é golpe. Dica: desative mensagens diretas deste servidor nas suas configurações de privacidade.
 

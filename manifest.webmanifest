@@ -1,7 +1,7 @@
 {
   "name": "Lectnex Terminal",
   "short_name": "Lectnex",
-  "description": "Inteligência de mercado e educação financeira: Selic, câmbio, futuros B3, ações e academia.",
+  "description": "Inteligência de mercado e educação financeira: Selic, câmbio, futuros B3, ações e ferramentas.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -28,10 +28,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Simulador de pregão",
-      "short_name": "Simulador",
-      "description": "Treine um dia real de WIN ou WDO, até sem internet",
-      "url": "simulador.html",
+      "name": "Ferramentas",
+      "short_name": "Ferramentas",
+      "description": "Calculadoras, vencimentos e agenda",
+      "url": "ferramentas.html",
       "icons": [
         {
           "src": "assets/brand/icon-192.png",

@@ -16,8 +16,8 @@ const PT = require('axe-core/locales/pt_BR.json');
 const args = process.argv.slice(2), GRAVAR = args.includes('--gravar');
 const BASE = (args.find(a => /^http/.test(a)) || 'http://localhost:8766').replace(/\/$/, '') + '/';
 const LISTA = 'tests/acessibilidade_conhecidos.json';
-const PAGINAS = ['index.html', 'macro.html', 'macro.html#juros', 'macro.html#regimes', 'futuros.html', 'acoes.html', 'acoes.html#donos', 'acoes.html#insiders', 'acoes.html#opcoes', 'acoes.html#fluxo', 'laboratorio.html', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html', 'simulador.html',
-    'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f.split('#')[0]) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
+const PAGINAS = ['index.html', 'macro.html', 'macro.html#juros', 'macro.html#regimes', 'futuros.html', 'acoes.html', 'acoes.html#donos', 'acoes.html#insiders', 'acoes.html#opcoes', 'acoes.html#fluxo', 'ferramentas.html', 'ferramentas.html#busca', 'ferramentas.html?tab=trade', 'ferramentas.html?tab=proventos', 'ferramentas.html?tab=valuation', 'ferramentas.html?tab=rf', 'glossario.html', 'hoje.html', 'manchetes.html', 'copom.html',
+    'comece.html', 'status.html', 'sobre.html', 'calculadora-ir-day-trade.html', 'acoes/petr4.html', 'glossario/rolagem.html', 'semana/index.html', 'leitura/index.html'].filter(f => fs.existsSync(f.split(/[#?]/)[0]) && (!process.env.AXE_PAGINAS || process.env.AXE_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1280, 900]], TEMAS = ['claro', 'escuro'];
 const diaUtil = () => { const d = new Date(Date.now() - 3 * 36e5); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() % 6 === 0); return d.toISOString().slice(0, 10); };
 const QUANDO = new Date(process.env.AXE_HORA || `${diaUtil()}T11:30:00-03:00`);
@@ -36,6 +36,7 @@ async function analisar(browser, pg, [tela, width, height], tema) {
         if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp && resp.status()}`);
         // passa pela página inteira para acordar o que só aparece ao rolar, e volta ao topo
         await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } window.scrollTo(0, 0); });
+        if (pg.endsWith('#busca')) await p.evaluate(() => LX.openPalette());   // a janela da busca aberta
         await p.waitForTimeout(1800);
         if ((await p.evaluate(() => document.documentElement.classList.contains('dark'))) !== (tema === 'escuro')) throw new Error(`a página não abriu no tema ${tema}`);
         await p.evaluate(AXE);

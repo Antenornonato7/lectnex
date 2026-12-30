@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://api.onesignal.com https://onesignal.com https://www.googletagmanager.com https://www.google-analytics.com https://s3.tradingview.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.onesignal.com https://onesignal.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com https://buttondown.email; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex</title>
+    <meta name="description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://lectnex.com.br/ferramentas.html">
+    <meta name="theme-color" content="#060D17">
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Lectnex">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lectnex Terminal">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
+    <meta property="og:description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <meta property="og:url" content="https://lectnex.com.br/ferramentas.html">
+    <meta property="og:image" content="https://lectnex.com.br/assets/brand/og-ferramentas.jpg?v=20261230">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
+    <meta name="twitter:description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-ferramentas.jpg?v=20261230">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "CollectionPage", "name": "Ferramentas Lectnex", "description": "Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.", "url": "https://lectnex.com.br/ferramentas.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
+    <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}catch(e){}</script>
+    <script>if(/[?&]tab=(trade|proventos|valuation|rf)\b/.test(location.search))document.documentElement.classList.add('ft-calc')</script>
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261230a">
+    <link rel="expect" href="#lx-pronto" blocking="render">
+    <noscript></noscript>
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230a">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230a">
+</head>
+<body data-page="ferramentas" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
+
+    <div id="lx-topbar"></div>
+    <header id="lx-header"></header>
+
+    <!-- FERRAMENTAS (30/12/2026): entrou no lugar da Academia. Sem ?tab, a lista por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
+         (as quatro vieram da Academia e guardam os mesmos endereços: ?ticker=, ?price=). As lições ficam no branch arquivo/academia-e-simulador. -->
+    <main class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="ft-topo" data-sem-glossario><a href="ferramentas.html" class="ft-volta"><i class="ph-bold ph-caret-left" aria-hidden="true"></i>Ferramentas</a><h1 class="font-display" id="ft-nome">Ferramentas</h1><p>Calculadoras, datas e consultas para operar e investir. Grátis, sem cadastro.</p></div>
+            <script>(function(){var n={trade:'Compra e venda × CDI',proventos:'Dividendos e JCP',valuation:'Preço teto',rf:'Renda fixa'}[new URLSearchParams(location.search).get('tab')];if(n)document.getElementById('ft-nome').textContent=n})()</script>
+            <div class="ft-lista" data-sem-glossario>
+                <section class="ft-g" aria-labelledby="ft-day">
+                    <div class="ft-g-t"><h2 id="ft-day" class="font-display">Day trade</h2><p>Conta antes de entrar, imposto depois</p></div>
+                    <ul>
+                        <li><a href="futuros.html#risco" class="ft-c"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="ft-t"><strong>Calculadora de risco</strong><span>Quantos contratos cabem na conta, com stop e alvo em reais.</span></span><span class="ft-d">WIN, WDO, ações e opções</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="calculadora-ir-day-trade.html" class="ft-c"><i class="ph-duotone ph-calculator" aria-hidden="true"></i><span class="ft-t"><strong>IR do day trade</strong><span>O imposto do mês e o valor do DARF, com prejuízo para compensar.</span></span><span class="ft-d">20% sobre o lucro do mês</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="valor-do-ponto-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-coins" aria-hidden="true"></i><span class="ft-t"><strong>Valor do ponto</strong><span>Quanto vale cada movimento do WIN e do WDO, em reais.</span></span><span class="ft-d">WIN R$ 0,20 · WDO R$ 10</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="vencimento-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-calendar-check" aria-hidden="true"></i><span class="ft-t"><strong>Vencimentos WIN e WDO</strong><span>Contrato vigente, último pregão e as próximas datas.</span></span><span class="ft-d" data-ft="venc"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                    </ul>
+                </section>
+                <section class="ft-g" aria-labelledby="ft-investimentos">
+                    <div class="ft-g-t"><h2 id="ft-investimentos" class="font-display">Investimentos</h2><p>O resultado já com o imposto</p></div>
+                    <ul>
+                        <li><a href="ferramentas.html?tab=trade" class="ft-c"><i class="ph-duotone ph-arrows-left-right" aria-hidden="true"></i><span class="ft-t"><strong>Compra e venda × CDI</strong><span>O resultado de uma operação comparado a deixar no CDI.</span></span><span class="ft-d" data-ft="cdi"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="ferramentas.html?tab=proventos" class="ft-c"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i><span class="ft-t"><strong>Dividendos e JCP</strong><span>Quanto os proventos reinvestidos rendem ao longo dos anos.</span></span><span class="ft-d">Regras de 2026</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="ferramentas.html?tab=valuation" class="ft-c"><i class="ph-duotone ph-scales" aria-hidden="true"></i><span class="ft-t"><strong>Preço teto</strong><span>O preço máximo de compra pelos dividendos e pelo lucro.</span></span><span class="ft-d">Métodos de Bazin e Graham</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="ferramentas.html?tab=rf" class="ft-c"><i class="ph-duotone ph-bank" aria-hidden="true"></i><span class="ft-t"><strong>Renda fixa</strong><span>CDB, LCI/LCA e Tesouro IPCA+ no mesmo prazo.</span></span><span class="ft-d">LCI/LCA de 2027: IR de 5%</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                    </ul>
+                </section>
+                <section class="ft-g" aria-labelledby="ft-agenda">
+                    <div class="ft-g-t"><h2 id="ft-agenda" class="font-display">Agenda e consulta</h2><p>O que vem e o que já mexeu no preço</p></div>
+                    <ul>
+                        <li><a href="semana/" class="ft-c"><i class="ph-duotone ph-calendar-dots" aria-hidden="true"></i><span class="ft-t"><strong>Agenda da semana</strong><span>Os dados e as decisões da semana, com dia e hora.</span></span><span class="ft-d" data-ft="agenda"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="copom.html" class="ft-c"><i class="ph-duotone ph-percent" aria-hidden="true"></i><span class="ft-t"><strong>Copom</strong><span>A próxima decisão da Selic e o que o mercado espera.</span></span><span class="ft-d" data-ft="copom"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="hoje.html" class="ft-c"><i class="ph-duotone ph-pulse" aria-hidden="true"></i><span class="ft-t"><strong>O que mexeu hoje</strong><span>Ibovespa e dólar com cada manchete no horário.</span></span><span class="ft-d" data-ft="ibov"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                        <li><a href="glossario.html" class="ft-c"><i class="ph-duotone ph-book-open" aria-hidden="true"></i><span class="ft-t"><strong>Glossário do trader</strong><span>Os termos do mercado explicados com exemplo.</span></span><span class="ft-d">67 termos</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="ft-uma">
+            <nav id="lab-nav" class="lab-nav thin-scroll" aria-label="Calculadoras de investimento">
+                <button onclick="trocarCalc('trade')" id="lab-tab-btn-trade" class="lab-tab">Compra e venda × CDI</button>
+                <button onclick="trocarCalc('proventos')" id="lab-tab-btn-proventos" class="lab-tab">Dividendos e JCP</button>
+                <button onclick="trocarCalc('valuation')" id="lab-tab-btn-valuation" class="lab-tab">Preço teto</button>
+                <button onclick="trocarCalc('rf')" id="lab-tab-btn-rf" class="lab-tab">Renda fixa</button>
+            </nav>
+
+            <!-- últimos cálculos salvos neste aparelho (localStorage) -->
+            <div id="lab-salvas" class="hidden mb-6 term-panel p-4"></div>
+
+            <!-- ======================================================================================== -->
+            <!-- MÓDULO 03: SIMULADOR DE COMPRA E VENDA DE AÇÕES (LONG, SHORT BTC, IR & VS. CDI)          -->
+            <!-- ======================================================================================== -->
+            <div id="lab-panel-trade" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
+                            <div>
+                                <h2 class="font-display text-lg font-bold">A operação</h2>
+                            </div>
+                            <span class="px-2 py-0.5 bg-lect-navy text-white font-mono text-[10px]">DARF / IR AUTOMÁTICO</span>
+                        </div>
+
+                        <div>
+                            <span class="term-label block mb-1.5">CARREGAR EXEMPLO RÁPIDO DA B3:</span>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                <button onclick="loadTradePreset('PETR4', 36.40, 39.80, 500, 45)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">PETR4 (Swing Isento)</button>
+                                <button onclick="loadTradePreset('VALE3', 61.80, 68.50, 1000, 60)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">VALE3 (Acima 20k)</button>
+                                <button onclick="loadTradePreset('WEGE3', 54.00, 62.10, 300, 90)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">WEGE3 (90 Dias)</button>
+                                <button onclick="loadTradePreset('MGLU3', 10.20, 8.90, 2000, 30, 'short')" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">MGLU3 (Venda Short)</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-tr-ticker" class="term-label block mb-1">Ação (Ticker B3)</label>
+                                <input id="sim-tr-ticker" type="text" value="PETR4" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold uppercase">
+                            </div>
+                            <div>
+                                <label for="sim-tr-side" class="term-label block mb-1">Direção da Operação</label>
+                                <select id="sim-tr-side" onchange="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                                    <option value="long">Compra &rarr; Venda (Long)</option>
+                                    <option value="short">Venda &rarr; Recompra (Short BTC)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-tr-mode" class="term-label block mb-1">Modalidade Fiscal (IR)</label>
+                                <select id="sim-tr-mode" onchange="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                                    <option value="swing">Swing Trade (Regra R$ 20k / 15%)</option>
+                                    <option value="daytrade">Day Trade (20% s/ lucro · IRRF 1%)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sim-tr-qty" class="term-label block mb-1">Quantidade de Ações</label>
+                                <input id="sim-tr-qty" type="number" step="100" min="1" value="500" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-tr-buy" class="term-label block mb-1">Preço de Compra (R$)</label>
+                                <input id="sim-tr-buy" type="number" step="0.01" min="0.01" value="36.40" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-emerald-600 dark:text-emerald-400">
+                            </div>
+                            <div>
+                                <label for="sim-tr-sell" class="term-label block mb-1">Preço de Venda (R$)</label>
+                                <input id="sim-tr-sell" type="number" step="0.01" min="0.01" value="39.80" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-lect-orange">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-tr-days" class="term-label block mb-1">Prazo da Operação (Dias)</label>
+                                <input id="sim-tr-days" type="number" step="1" min="1" value="45" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-tr-cdi" class="term-label block mb-1">Taxa CDI Anual (% a.a.)</label>
+                                <input id="sim-tr-cdi" type="number" step="0.05" min="1" value="13.65" oninput="runTradeSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="term-panel p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200 dark:border-lect-borderDark">
+                                <div>
+                                    <span class="term-label">DEMONSTRATIVO DE RESULTADO DA OPERAÇÃO (DRE DO TRADE)</span>
+                                    <h3 class="font-display text-xl font-bold mt-0.5">Resultado Líquido vs. Custo de Oportunidade do CDI</h3>
+                                </div>
+                                <span id="sim-tr-ir-badge" class="px-2.5 py-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono text-xs font-bold">
+                                    ISENTO DE IR (VENDAS &le; R$ 20 MIL)
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono tabular-nums">
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">VOLUME DE COMPRA</span>
+                                    <strong id="sim-tr-out-buyvol" class="text-base font-bold block mt-1">R$ 18.200,00</strong>
+                                    <span id="sim-tr-out-sellvol" class="text-[10px] text-slate-500">Venda: R$ 19.900,00</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">LUCRO / PREJUÍZO BRUTO</span>
+                                    <strong id="sim-tr-out-gross" class="text-base font-bold text-emerald-600 block mt-1">+R$ 1.700,00</strong>
+                                    <span id="sim-tr-out-costs" class="text-[10px] text-slate-500">Taxas B3: R$ 11,43</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">IMPOSTO DE RENDA (DARF)</span>
+                                    <strong id="sim-tr-out-tax" class="text-base font-bold text-lect-orange block mt-1">R$ 0,00 (Isento)</strong>
+                                    <span id="sim-tr-out-taxrule" class="text-[10px] text-slate-500">Vendas &le; R$ 20.000/mês</span>
+                                </div>
+                                <div class="p-3.5 bg-lect-navy text-white border-l-4 border-l-lect-teal">
+                                    <span class="font-mono text-[10px] text-slate-300 uppercase block">LUCRO LÍQUIDO FINAL</span>
+                                    <strong id="sim-tr-out-net" class="text-base font-bold text-emerald-400 block mt-1">+R$ 1.688,57</strong>
+                                    <span id="sim-tr-out-netpct" class="text-[10px] text-lect-tealLight">Retorno Líq: +9,28%</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark font-mono text-xs space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-bold text-lect-navy dark:text-white uppercase">Comparativo: Esta Operação na Ação vs. 100% do CDI no Mesmo Período</span>
+                                    <span id="sim-tr-alpha-badge" class="px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">SUPEROU O CDI</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                    <div>
+                                        <div class="flex justify-between text-[11px] mb-1">
+                                            <span>Lucro Líquido na Ação:</span>
+                                            <strong id="sim-tr-bar-stock-lbl" class="text-emerald-600 dark:text-emerald-400">+R$ 1.688,57 (+9,28%)</strong>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-200 dark:bg-lect-borderDark">
+                                            <div id="sim-tr-bar-stock" class="bg-lect-teal h-full" style="width: 85%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[11px] mb-1">
+                                            <span>Mesmo Capital a 100% do CDI Líquido:</span>
+                                            <strong id="sim-tr-bar-cdi-lbl" class="text-lect-orange">+R$ 224,18 (+1,23%)</strong>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-200 dark:bg-lect-borderDark">
+                                            <div id="sim-tr-bar-cdi" class="bg-lect-orange h-full" style="width: 22%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p id="sim-tr-edu-summary" class="font-sans text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200 dark:border-lect-borderDark">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ======================================================================================== -->
+            <!-- MÓDULO 04: SIMULADOR DE DIVIDENDOS, JCP & BOLA DE NEVE                                   -->
+            <!-- ======================================================================================== -->
+            <div id="lab-panel-proventos" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
+                            <div>
+                                
+                                <h2 class="font-display text-lg font-bold">Seus aportes e a ação</h2>
+                            </div>
+                            <span class="px-2 py-0.5 bg-lect-navy text-white font-mono text-[10px]">REGRAS IR 2026</span>
+                        </div>
+
+                        <div>
+                            <span class="term-label block mb-1.5">PERFIL DE PAGADORA DE PROVENTOS (B3):</span>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                <button onclick="loadDivPreset('BBAS3', 27.64, 5.5, 5.0, 5.0)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">BBAS3 (Forte em JCP)</button>
+                                <button onclick="loadDivPreset('TAEE11', 34.80, 7.5, 2.5, 4.0)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">TAEE11 (Elétrica Dividendos)</button>
+                                <button onclick="loadDivPreset('PETR4', 36.42, 9.5, 3.0, 3.5)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">PETR4 (Alto DY)</button>
+                                <button onclick="loadDivPreset('ITUB4', 34.90, 3.5, 4.8, 6.5)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark hover:border-lect-teal border border-slate-300 dark:border-lect-borderDark font-bold">ITUB4 (JCP + Crescimento)</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-dv-ticker" class="term-label block mb-1">Ação / Carteira Ref.</label>
+                                <input id="sim-dv-ticker" type="text" value="BBAS3" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold uppercase">
+                            </div>
+                            <div>
+                                <label for="sim-dv-price" class="term-label block mb-1">Preço Atual da Ação (R$)</label>
+                                <input id="sim-dv-price" type="number" step="0.10" min="1" value="27.64" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-dv-init" class="term-label block mb-1">Investimento Inicial (R$)</label>
+                                <input id="sim-dv-init" type="number" step="500" min="0" value="25000" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-dv-monthly" class="term-label block mb-1">Aporte Mensal (R$)</label>
+                                <input id="sim-dv-monthly" type="number" step="100" min="0" value="1000" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-dv-divpct" class="term-label block mb-1">Dividendos (% a.a.) · isentos até R$ 50 mil/mês por empresa</label>
+                                <input id="sim-dv-divpct" type="number" step="0.25" min="0" value="5.5" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-emerald-600 dark:text-emerald-400">
+                            </div>
+                            <div>
+                                <label for="sim-dv-jcppct" class="term-label block mb-1">JCP Bruto (% a.a. · −17,5% IR)</label>
+                                <input id="sim-dv-jcppct" type="number" step="0.25" min="0" value="5.0" oninput="runDividendSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-lect-orange">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                            <div>
+                                <label for="sim-dv-growth" class="term-label block mb-1">Valoriz. Ação (%a.a)</label>
+                                <input id="sim-dv-growth" type="number" step="0.5" value="5.0" oninput="runDividendSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-dv-years" class="term-label block mb-1">Prazo (Anos)</label>
+                                <input id="sim-dv-years" type="number" step="1" min="1" max="35" value="10" oninput="runDividendSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-dv-cdi" class="term-label block mb-1">CDI Ref. (%a.a)</label>
+                                <input id="sim-dv-cdi" type="number" step="0.25" value="13.65" oninput="runDividendSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark font-mono text-xs flex items-center justify-between">
+                            <label for="sim-dv-reinvest" class="cursor-pointer font-semibold">Reinvestir Dividendos + JCP Líquido ("Bola de Neve")</label>
+                            <input id="sim-dv-reinvest" type="checkbox" checked onchange="runDividendSimulation()" class="w-4 h-4 accent-lect-teal cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="term-panel p-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono tabular-nums">
+                                <div class="p-3.5 bg-lect-navy text-white border-l-4 border-l-lect-teal">
+                                    <span class="text-[10px] text-slate-300 uppercase block">PATRIMÔNIO FINAL EM AÇÕES</span>
+                                    <strong id="sim-dv-out-total" class="text-base font-bold text-emerald-400 block mt-1">R$ 0,00</strong>
+                                    <span id="sim-dv-out-shares" class="text-[10px] text-lect-tealLight">0 ações acumuladas</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">RENDA PASSIVA MENSAL (FIM)</span>
+                                    <strong id="sim-dv-out-monthlyinc" class="text-base font-bold text-lect-teal block mt-1">R$ 0,00 / mês</strong>
+                                    <span id="sim-dv-out-yoc" class="text-[10px] text-slate-500">Yield on Cost: 0,0%</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">DIVIDENDOS + JCP LÍQUIDO</span>
+                                    <strong id="sim-dv-out-provnet" class="text-base font-bold text-emerald-600 block mt-1">R$ 0,00</strong>
+                                    <span id="sim-dv-out-jcptax" class="text-[10px] text-amber-600">IR 17,5% retido JCP: R$ 0</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                    <span class="term-label block">SE APLICADO EM 100% CDI LÍQ</span>
+                                    <strong id="sim-dv-out-cdi" class="text-base font-bold text-lect-orange block mt-1">R$ 0,00</strong>
+                                    <span id="sim-dv-out-invested" class="text-[10px] text-slate-500">Saiu do bolso: R$ 0</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+                                <div>
+                                    <span class="term-label block">TOTAL DIVIDENDOS (ISENTO ATÉ R$ 50 MIL/MÊS)</span>
+                                    <strong id="sim-dv-brk-div" class="text-emerald-600 dark:text-emerald-400 text-sm">R$ 0,00</strong>
+                                    <span id="sim-dv-brk-divir" class="block text-[10px] text-slate-500">Isento até R$ 50 mil/mês por empresa</span>
+                                </div>
+                                <div>
+                                    <span class="term-label block">TOTAL JCP BRUTO ANUNCIADO</span>
+                                    <strong id="sim-dv-brk-jcpgross" class="text-lect-navy dark:text-white text-sm">R$ 0,00</strong>
+                                    <span id="sim-dv-brk-jcpir" class="block text-[10px] text-rose-500">−17,5% IR Fonte: R$ 0,00</span>
+                                </div>
+                                <div>
+                                    <span class="term-label block">TOTAL JCP LÍQUIDO NA CONTA</span>
+                                    <strong id="sim-dv-brk-jcpnet" class="text-lect-orange text-sm">R$ 0,00</strong>
+                                    <span class="block text-[10px] text-slate-500">Creditado líquido (82,5%)</span>
+                                </div>
+                            </div>
+
+                            <div tabindex="0" role="region" aria-label="Resultado ano a ano: role para ver tudo" class="mt-5 overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 dark:border-lect-borderDark">
+                                <table class="w-full text-left font-mono tabular-nums text-xs">
+                                    <thead class="quote-head uppercase sticky top-0 border-b border-slate-200 dark:border-lect-borderDark">
+                                        <tr>
+                                            <th class="py-2 px-3">Ano</th>
+                                            <th class="py-2 px-3">Qtd Ações</th>
+                                            <th class="py-2 px-3">Dividendos (0% IR)</th>
+                                            <th class="py-2 px-3">JCP Líquido (−17,5%)</th>
+                                            <th class="py-2 px-3">Patrimônio Ações</th>
+                                            <th class="py-2 px-3 text-right">Comparativo CDI Líq.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sim-dv-table-body" class="divide-y divide-slate-200 dark:divide-lect-borderDark">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ======================================================================================== -->
+            <!-- MÓDULO 05: CALCULADORA DE PREÇO TETO (MÉTODO DÉCIO BAZIN & BENJAMIN GRAHAM)              -->
+            <!-- ======================================================================================== -->
+            <div id="lab-panel-valuation" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+                        <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
+                            
+                            <h2 class="font-display text-lg font-bold">Preço teto (Décio Bazin) e valor justo (Benjamin Graham)</h2>
+                        </div>
+
+                        <div>
+                            <span class="term-label block mb-1.5">CARREGAR AÇÃO DA B3:</span>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                <button onclick="loadValPreset('BBAS3', 27.64, 2.85, 6.15, 31.40)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">BBAS3</button>
+                                <button onclick="loadValPreset('PETR4', 36.42, 4.40, 7.60, 30.85)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">PETR4</button>
+                                <button onclick="loadValPreset('TAEE11', 34.80, 3.45, 3.95, 20.20)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">TAEE11</button>
+                                <button onclick="loadValPreset('ITUB4', 34.90, 2.75, 4.15, 19.90)" class="px-2.5 py-1 bg-slate-100 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">ITUB4</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="val-ticker" class="term-label block mb-1">Ação (Ticker B3)</label>
+                                <input id="val-ticker" type="text" value="BBAS3" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold uppercase">
+                            </div>
+                            <div>
+                                <label for="val-price" class="term-label block mb-1">Cotação Atual (R$)</label>
+                                <input id="val-price" type="number" step="0.10" value="27.64" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="val-dpa" class="term-label block mb-1">Provento Anual / Ação (R$)</label>
+                                <input id="val-dpa" type="number" step="0.05" value="2.85" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-emerald-600">
+                            </div>
+                            <div>
+                                <label for="val-min-dy" class="term-label block mb-1">Yield Mínimo Exigido (% Bazin)</label>
+                                <input id="val-min-dy" type="number" step="0.5" value="6.0" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="val-lpa" class="term-label block mb-1">LPA (Lucro por Ação R$)</label>
+                                <input id="val-lpa" type="number" step="0.10" value="6.15" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="val-vpa" class="term-label block mb-1">VPA (Valor Patrim./Ação R$)</label>
+                                <input id="val-vpa" type="number" step="0.10" value="31.40" oninput="runValuationCalc()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 term-panel p-6 space-y-5 font-mono text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+                            <div class="p-5 bg-slate-50 dark:bg-lect-bgDark border-t-4 border-t-lect-teal">
+                                <span class="term-label block">1. PREÇO TETO DÉCIO BAZIN</span>
+                                <span class="text-[10px] text-slate-400">Fórmula: Provento por Ação &divide; Yield Mínimo</span>
+                                <strong id="val-out-bazin" class="text-2xl font-bold text-lect-teal block mt-2">R$ 47,50</strong>
+                                <span id="val-out-bazin-margin" class="text-xs font-bold text-emerald-600 block mt-1">Margem de Segurança: +71,8%</span>
+                            </div>
+
+                            <div class="p-5 bg-slate-50 dark:bg-lect-bgDark border-t-4 border-t-lect-orange">
+                                <span class="term-label block">2. VALOR INTRÍNSECO DE GRAHAM</span>
+                                <span class="text-[10px] text-slate-400">Fórmula: &radic;(22,5 &times; LPA &times; VPA)</span>
+                                <strong id="val-out-graham" class="text-2xl font-bold text-lect-orange block mt-2">R$ 65,91</strong>
+                                <span id="val-out-graham-margin" class="text-xs font-bold text-emerald-600 block mt-1">Potencial p/ Valor Justo: +138,4%</span>
+                            </div>
+                        </div>
+
+                        <div id="val-edu-box" class="p-4 bg-lect-navy text-white border-l-4 border-lect-teal font-sans text-xs leading-relaxed">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ======================================================================================== -->
+            <!-- MÓDULO 06: SIMULADOR COMPARATIVO DE RENDA FIXA (CDB vs. LCI/LCA vs. IPCA+)               -->
+            <!-- ======================================================================================== -->
+            <div id="lab-panel-rf" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+                        <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
+                            
+                            <h2 class="font-display text-lg font-bold">CDB, LCI/LCA e Tesouro IPCA+, já com o IR</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-rf-cap" class="term-label block mb-1">Valor Aplicado (R$)</label>
+                                <input id="sim-rf-cap" type="number" step="1000" value="50000" oninput="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-rf-months" class="term-label block mb-1">Prazo (Meses)</label>
+                                <input id="sim-rf-months" type="number" step="1" min="1" max="120" value="24" oninput="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <label for="sim-rf-cdi" class="term-label block mb-1">Taxa CDI (% a.a.)</label>
+                                <input id="sim-rf-cdi" type="number" step="0.1" value="13.65" oninput="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-rf-ipca" class="term-label block mb-1">Inflação IPCA (% a.a.)</label>
+                                <input id="sim-rf-ipca" type="number" step="0.1" value="4.50" oninput="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                            <div>
+                                <label for="sim-rf-cdb" class="term-label block mb-1">CDB (% CDI)</label>
+                                <input id="sim-rf-cdb" type="number" step="1" value="110" oninput="runRfSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                            </div>
+                            <div>
+                                <label for="sim-rf-lci" class="term-label block mb-1">LCI/LCA (%CDI)</label>
+                                <input id="sim-rf-lci" type="number" step="1" value="94" oninput="runRfSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-emerald-600">
+                            </div>
+                            <div>
+                                <label for="sim-rf-ntnb" class="term-label block mb-1">IPCA + (% a.a.)</label>
+                                <input id="sim-rf-ntnb" type="number" step="0.1" value="6.40" oninput="runRfSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-lect-orange">
+                            </div>
+                        </div>
+
+                        <div class="font-mono text-xs">
+                            <label for="sim-rf-emissao" class="term-label block mb-1">Quando a LCI/LCA foi emitida</label>
+                            <select id="sim-rf-emissao" onchange="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                                <option value="ate2026" selected>Até 31/12/2026 (isenta)</option>
+                                <option value="de2027">De 01/01/2027 em diante (IR 5%)</option>
+                            </select>
+                            <p class="font-sans text-[11px] text-slate-500 leading-relaxed mt-2">LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante pagam 5% de IR sobre o rendimento; os emitidos e pagos até 31/12/2026 seguem isentos, mesmo se revendidos depois (Lei 15.588/2026). Vale a data da emissão, não a da compra.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 term-panel p-6 space-y-5 font-mono text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
+                            <span class="font-display text-base font-bold">Resultado Líquido Comparado (Já Descontando o IR)</span>
+                            <span id="sim-rf-ir-bracket" class="px-2 py-0.5 bg-lect-navy text-white text-[10px]">IR CDB/TESOURO: 15,0%</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
+                            <div class="p-4 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                <span class="term-label block">1. CDB TRIBUTADO</span>
+                                <strong id="sim-rf-out-cdb" class="text-lg font-bold text-lect-navy dark:text-white block mt-1">R$ 0,00</strong>
+                                <span id="sim-rf-out-cdb-net" class="text-[11px] text-slate-500">Lucro Líq: R$ 0,00</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 dark:bg-lect-bgDark border-2 border-emerald-500/40">
+                                <span id="sim-rf-lci-rot" class="term-label block text-emerald-600 font-bold">2. LCI / LCA (ISENTA IR)</span>
+                                <strong id="sim-rf-out-lci" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 block mt-1">R$ 0,00</strong>
+                                <span id="sim-rf-out-lci-net" class="text-[11px] text-slate-500">Lucro Líq: R$ 0,00</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark">
+                                <span class="term-label block">3. TESOURO IPCA+ (TRIBUT.)</span>
+                                <strong id="sim-rf-out-ntnb" class="text-lg font-bold text-lect-orange block mt-1">R$ 0,00</strong>
+                                <span id="sim-rf-out-ntnb-net" class="text-[11px] text-slate-500">Lucro Líq: R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <div id="sim-rf-verdict" class="p-4 bg-lect-navy text-white border-l-4 border-lect-orange font-sans text-xs leading-relaxed">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="lx-footer"></div>
+
+    <script src="assets/lectnex-core.js?v=20261230a"></script><span id="lx-pronto" hidden></span>
+
+    <script>
+
+        function fmtBRL(v) {
+            return 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // ---------- LISTA: um dado do dia nos cartões que têm um ----------
+        (function () {
+            const p = (k, t) => { const e = document.querySelector(`[data-ft="${k}"]`); if (e) e.textContent = t; };
+            const lc = LX.liveContracts(), cp = LX.proximoCopom(LX.todayBRT());
+            p('venc', `${lc.WIN.code} · ${lc.WDO.code}`);
+            p('copom', cp ? `Próximo: ${LX.weekday(cp)} ${LX.brShort(cp)}` : `Selic ${LX.pct(LX.data.selic.value)}`);
+            LX.dados('calendario').then(j => {   // próximo dado que ainda não saiu
+                const agora = LX.nowBRT(), ev = ((j && j.eventos) || []).filter(e => /^\d{1,2}h/.test(e.hora || '') && !e.resultado).map(e => { const d = LX.parseISO(e.data), [h, m] = e.hora.split('h'); d.setHours(+h, +m || 0); return { e, d }; }).filter(x => x.d > agora).sort((a, b) => a.d - b.d)[0];
+                p('agenda', ev ? `${LX.iso(ev.d) === LX.iso(LX.todayBRT()) ? 'Hoje' : LX.weekday(ev.d) + ' ' + LX.brShort(ev.d)}, ${ev.e.hora.replace(/^0/, '')}: ${ev.e.evento.replace(/ \(.*/, '').replace(/ de [a-zç]+$/, '')}` : 'Copom, IPCA, payroll e Fed');
+            });
+            LX.dados('cotacoes').then(c => { const i = c && (c.itens || []).find(x => x.ticker === 'IBOV'); p('ibov', i && i.var_pct != null ? `Ibovespa ${i.var_pct > 0 ? '+' : ''}${LX.num(i.var_pct, 2).replace('-', '−')}% no último pregão` : 'Desde a abertura'); });
+            const cdi = () => p('cdi', `CDI hoje: ${LX.pct(LX.data.cdi.value)} ao ano`); cdi(); document.addEventListener('lx:macro', cdi);
+        })();
+
+        // ---------- CALCULADORAS ----------
+        const CALCS = { trade: 'Compra e venda × CDI', proventos: 'Dividendos e JCP', valuation: 'Preço teto', rf: 'Renda fixa' };
+        function switchLabTab(tabKey) {
+            Object.keys(CALCS).forEach(t => {
+                document.getElementById('lab-panel-' + t).classList.toggle('hidden', t !== tabKey);
+                const btn = document.getElementById('lab-tab-btn-' + t); btn.classList.toggle('on', t === tabKey); btn.setAttribute('aria-pressed', String(t === tabKey));
+            });
+            document.getElementById('ft-nome').textContent = CALCS[tabKey];
+            document.title = `${CALCS[tabKey]} · Ferramentas Lectnex`;
+            const n = document.getElementById('lab-nav'); if (n.getBoundingClientRect().top < 0) n.scrollIntoView({ behavior: 'smooth' });
+            const b = document.getElementById('lab-tab-btn-' + tabKey); n.scrollTo({ left: b.offsetLeft - 24 });
+        }
+        // Troca de calculadora sem recarregar: os números digitados ficam, e o endereço acompanha (dá para copiar o link)
+        function trocarCalc(t) { history.replaceState(null, '', 'ferramentas.html?tab=' + t); switchLabTab(t); }
+
+        function loadTradePreset(ticker, buy, sell, qty, days, side = 'long') {
+            document.getElementById('sim-tr-ticker').value = ticker;
+            document.getElementById('sim-tr-buy').value = buy.toFixed(2);
+            document.getElementById('sim-tr-sell').value = sell.toFixed(2);
+            document.getElementById('sim-tr-qty').value = qty;
+            document.getElementById('sim-tr-days').value = days;
+            document.getElementById('sim-tr-side').value = side;
+            document.getElementById('sim-tr-mode').value = 'swing';
+            runTradeSimulation();
+        }
+
+        function runTradeSimulation() {
+            const ticker = (document.getElementById('sim-tr-ticker').value || 'AÇÃO').toUpperCase();
+            const side = document.getElementById('sim-tr-side').value;
+            const mode = document.getElementById('sim-tr-mode').value;
+            const qty = Math.max(1, parseFloat(document.getElementById('sim-tr-qty').value) || 100);
+            const buyPrice = Math.max(0.01, parseFloat(document.getElementById('sim-tr-buy').value) || 10);
+            const sellPrice = Math.max(0.01, parseFloat(document.getElementById('sim-tr-sell').value) || 11);
+            const days = Math.max(1, parseInt(document.getElementById('sim-tr-days').value, 10) || 30);
+            const cdiAnnual = Math.max(0.1, parseFloat(document.getElementById('sim-tr-cdi').value) || 13.65);
+
+            const buyVol = qty * buyPrice;
+            const sellVol = qty * sellPrice;
+            const b3Fees = (buyVol + sellVol) * 0.0003;
+            const btcFee = (side === 'short') ? (sellVol * (0.035 * (days / 365))) : 0;
+            const totalCosts = b3Fees + btcFee;
+
+            const grossResult = sellVol - buyVol;
+            const taxableProfit = grossResult - totalCosts;
+
+            let irTax = 0;
+            let irRuleText = '';
+            let irBadgeText = '';
+            let irBadgeClass = '';
+
+            if (taxableProfit <= 0) {
+                irTax = 0;
+                irRuleText = 'Prejuízo compensável no IR';
+                irBadgeText = 'SEM IR (PREJUÍZO COMPENSÁVEL)';
+                irBadgeClass = 'px-2.5 py-1 bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/30 font-mono text-xs font-bold';
+            } else if (mode === 'daytrade') {
+                irTax = taxableProfit * 0.20;
+                irRuleText = `20% s/ lucro · IRRF 1% (${fmtBRL(taxableProfit * 0.01)}) abate no DARF`;
+                irBadgeText = 'TRIBUTADO: DAY TRADE (20% IR)';
+                irBadgeClass = 'px-2.5 py-1 bg-amber-500/15 text-amber-600 border border-amber-500/30 font-mono text-xs font-bold';
+            } else if (side === 'long' && sellVol <= 20000) {
+                irTax = 0;
+                irRuleText = 'Vendas no mês ≤ R$ 20.000,00';
+                irBadgeText = 'ISENTO DE IR (VENDAS ≤ R$ 20 MIL)';
+                irBadgeClass = 'px-2.5 py-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono text-xs font-bold';
+            } else {
+                irTax = taxableProfit * 0.15;
+                irRuleText = side === 'short' ? 'Operação Short BTC (15% IR)' : 'Vendas > R$ 20.000/mês (15% IR)';
+                irBadgeText = 'TRIBUTADO: SWING TRADE (15% IR)';
+                irBadgeClass = 'px-2.5 py-1 bg-amber-500/15 text-amber-600 border border-amber-500/30 font-mono text-xs font-bold';
+            }
+
+            const netProfit = taxableProfit - irTax;
+            const capitalBase = side === 'long' ? buyVol : sellVol;
+            const netPct = (netProfit / capitalBase) * 100;
+
+            const businessDays = Math.max(1, Math.round(days * (252 / 365)));
+            const cdiGrossFactor = Math.pow(1 + (cdiAnnual / 100), businessDays / 252) - 1;
+            const rfIrRate = days <= 180 ? 0.225 : (days <= 360 ? 0.20 : (days <= 720 ? 0.175 : 0.15));
+            const cdiNetProfit = capitalBase * cdiGrossFactor * (1 - rfIrRate);
+            const cdiNetPct = (cdiNetProfit / capitalBase) * 100;
+
+            document.getElementById('sim-tr-ir-badge').textContent = irBadgeText;
+            document.getElementById('sim-tr-ir-badge').className = irBadgeClass;
+
+            document.getElementById('sim-tr-out-buyvol').textContent = fmtBRL(buyVol);
+            document.getElementById('sim-tr-out-sellvol').textContent = 'Venda: ' + fmtBRL(sellVol);
+
+            const grossEl = document.getElementById('sim-tr-out-gross');
+            grossEl.textContent = (grossResult >= 0 ? '+' : '') + fmtBRL(grossResult);
+            grossEl.className = 'text-base font-bold block mt-1 ' + (grossResult >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+
+            document.getElementById('sim-tr-out-costs').textContent = `Custos B3${side === 'short' ? '+BTC' : ''}: ${fmtBRL(totalCosts)}`;
+            document.getElementById('sim-tr-out-tax').textContent = irTax === 0 ? 'R$ 0,00 (Isento)' : fmtBRL(irTax);
+            document.getElementById('sim-tr-out-taxrule').textContent = irRuleText;
+
+            const netEl = document.getElementById('sim-tr-out-net');
+            netEl.textContent = (netProfit >= 0 ? '+' : '') + fmtBRL(netProfit);
+            netEl.className = 'text-base font-bold block mt-1 ' + (netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400');
+            document.getElementById('sim-tr-out-netpct').textContent = `Retorno Líq: ${netPct >= 0 ? '+' : ''}${netPct.toFixed(2).replace('.', ',')}%`;
+
+            const beatCdi = netProfit > cdiNetProfit;
+            const alphaBadge = document.getElementById('sim-tr-alpha-badge');
+            alphaBadge.textContent = beatCdi
+                ? `SUPEROU O CDI EM +${fmtBRL(netProfit - cdiNetProfit)}`
+                : `ABAIXO DO CDI (${fmtBRL(netProfit - cdiNetProfit)})`;
+            alphaBadge.className = beatCdi
+                ? 'px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold'
+                : 'px-2 py-0.5 bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold';
+
+            document.getElementById('sim-tr-bar-stock-lbl').textContent = `${netProfit >= 0 ? '+' : ''}${fmtBRL(netProfit)} (${netPct.toFixed(2).replace('.', ',')}%)`;
+            document.getElementById('sim-tr-bar-cdi-lbl').textContent = `+${fmtBRL(cdiNetProfit)} (+${cdiNetPct.toFixed(2).replace('.', ',')}%)`;
+
+            const maxRef = Math.max(Math.abs(netProfit), cdiNetProfit, 1);
+            document.getElementById('sim-tr-bar-stock').style.width = Math.min(100, Math.max(8, (Math.max(0, netProfit) / maxRef) * 100)) + '%';
+            document.getElementById('sim-tr-bar-cdi').style.width = Math.min(100, Math.max(8, (cdiNetProfit / maxRef) * 100)) + '%';
+
+            document.getElementById('sim-tr-edu-summary').innerHTML =
+                `<strong>Leitura Educacional (${ticker}):</strong> Aplicando <strong>${fmtBRL(capitalBase)}</strong> por <strong>${days} dias corridos</strong> (${businessDays} dias úteis), a renda fixa a 100% do CDI (${cdiAnnual.toFixed(2).replace('.', ',')}% a.a., descontando ${(rfIrRate * 100).toFixed(1).replace('.', ',')}% de IR regressivo) renderia <strong>${fmtBRL(cdiNetProfit)} líquidos</strong>. Na operação com <strong>${qty} ações de ${ticker}</strong>, seu resultado líquido após taxas e IR foi de <strong>${fmtBRL(netProfit)}</strong>.`;
+        }
+
+        function loadDivPreset(ticker, price, divPct, jcpPct, growthPct) {
+            document.getElementById('sim-dv-ticker').value = ticker;
+            document.getElementById('sim-dv-price').value = price.toFixed(2);
+            document.getElementById('sim-dv-divpct').value = divPct;
+            document.getElementById('sim-dv-jcppct').value = jcpPct;
+            document.getElementById('sim-dv-growth').value = growthPct;
+            runDividendSimulation();
+        }
+
+        const JCP_IR = 0.175;          // IRRF sobre JCP desde 01/01/2026 (LC 224/2025)
+        const DIV_IR = 0.10;           // IRRF sobre dividendos acima do limite (Lei 15.270/2025)
+        const DIV_LIMIT_MONTH = 50000; // por empresa, por mês, pessoa física
+
+        function runDividendSimulation() {
+            let cumDivTax = 0;
+            const sharePrice0 = Math.max(0.5, parseFloat(document.getElementById('sim-dv-price').value) || 27.64);
+            const initCap = Math.max(0, parseFloat(document.getElementById('sim-dv-init').value) || 0);
+            const monthlyContrib = Math.max(0, parseFloat(document.getElementById('sim-dv-monthly').value) || 0);
+            const divYield = Math.max(0, parseFloat(document.getElementById('sim-dv-divpct').value) || 0) / 100;
+            const jcpGrossYield = Math.max(0, parseFloat(document.getElementById('sim-dv-jcppct').value) || 0) / 100;
+            const priceGrowth = (parseFloat(document.getElementById('sim-dv-growth').value) || 0) / 100;
+            const years = Math.min(40, Math.max(1, parseInt(document.getElementById('sim-dv-years').value, 10) || 10));
+            const cdiAnnual = Math.max(0, parseFloat(document.getElementById('sim-dv-cdi').value) || 13.65) / 100;
+            const reinvest = document.getElementById('sim-dv-reinvest').checked;
+
+            let currentSharePrice = sharePrice0;
+            let totalShares = initCap / currentSharePrice;
+            let cashPocket = initCap;
+            let cashNotReinvested = 0;
+
+            let cumDivExempt = 0;
+            let cumJcpGross = 0;
+            let cumJcpIr = 0;
+            let cumJcpNet = 0;
+
+            let cdiBalance = initCap;
+            const cdiNetRateAnnual = cdiAnnual * (1 - 0.15);
+
+            const rowsHtml = [];
+            let lastYearPassiveNet = 0;
+
+            for (let y = 1; y <= years; y++) {
+                const yearlyContribution = monthlyContrib * 12;
+                cashPocket += yearlyContribution;
+                totalShares += yearlyContribution / currentSharePrice;
+
+                const positionValBeforeGrowth = totalShares * currentSharePrice;
+                const yearDivGross = positionValBeforeGrowth * divYield;
+                // Lei 15.270/2025: >R$ 50 mil/mês da mesma empresa → IRRF 10% sobre o total do mês
+                const yearDivTax = (yearDivGross / 12) > DIV_LIMIT_MONTH ? yearDivGross * DIV_IR : 0;
+                const yearDiv = yearDivGross - yearDivTax;
+                cumDivTax += yearDivTax;
+                const yearJcpGross = positionValBeforeGrowth * jcpGrossYield;
+                const yearJcpTax = yearJcpGross * JCP_IR;
+                const yearJcpNet = yearJcpGross - yearJcpTax;
+                const yearTotalNetProventos = yearDiv + yearJcpNet;
+
+                cumDivExempt += yearDiv;
+                cumJcpGross += yearJcpGross;
+                cumJcpIr += yearJcpTax;
+                cumJcpNet += yearJcpNet;
+                lastYearPassiveNet = yearTotalNetProventos;
+
+                if (reinvest) {
+                    totalShares += yearTotalNetProventos / currentSharePrice;
+                } else {
+                    cashNotReinvested += yearTotalNetProventos;
+                }
+
+                currentSharePrice = currentSharePrice * (1 + priceGrowth);
+                const endYearStockEquity = (totalShares * currentSharePrice) + cashNotReinvested;
+                cdiBalance = (cdiBalance + yearlyContribution) * (1 + cdiNetRateAnnual);
+
+                rowsHtml.push(`
+                    <tr class="hover:bg-slate-50 dark:hover:bg-lect-bgDark/60">
+                        <td class="py-2 px-3 font-bold">Ano ${y}</td>
+                        <td class="py-2 px-3">${Math.floor(totalShares).toLocaleString('pt-BR')} un.</td>
+                        <td class="py-2 px-3 text-emerald-600 dark:text-emerald-400 font-semibold">${fmtBRL(yearDiv)}</td>
+                        <td class="py-2 px-3 text-lect-orange font-semibold">${fmtBRL(yearJcpNet)}</td>
+                        <td class="py-2 px-3 font-bold text-lect-navy dark:text-white">${fmtBRL(endYearStockEquity)}</td>
+                        <td class="py-2 px-3 text-right text-slate-500">${fmtBRL(cdiBalance)}</td>
+                    </tr>
+                `);
+            }
+
+            const finalEquity = (totalShares * currentSharePrice) + cashNotReinvested;
+            const totalNetProventos = cumDivExempt + cumJcpNet;
+            const yieldOnCost = cashPocket > 0 ? ((lastYearPassiveNet / cashPocket) * 100) : 0;
+
+            document.getElementById('sim-dv-out-total').textContent = fmtBRL(finalEquity);
+            document.getElementById('sim-dv-out-shares').textContent = `${Math.floor(totalShares).toLocaleString('pt-BR')} ações acumuladas`;
+            document.getElementById('sim-dv-out-monthlyinc').textContent = fmtBRL(lastYearPassiveNet / 12) + ' / mês';
+            document.getElementById('sim-dv-out-yoc').textContent = `Yield on Cost: ${yieldOnCost.toFixed(2).replace('.', ',')}% a.a.`;
+            document.getElementById('sim-dv-out-provnet').textContent = fmtBRL(totalNetProventos);
+            document.getElementById('sim-dv-out-jcptax').textContent = `IR 17,5% retido JCP: ${fmtBRL(cumJcpIr)}`;
+            document.getElementById('sim-dv-out-cdi').textContent = fmtBRL(cdiBalance);
+            document.getElementById('sim-dv-out-invested').textContent = `Saiu do bolso: ${fmtBRL(cashPocket)}`;
+
+            document.getElementById('sim-dv-brk-div').textContent = fmtBRL(cumDivExempt);
+            document.getElementById('sim-dv-brk-jcpgross').textContent = fmtBRL(cumJcpGross);
+            document.getElementById('sim-dv-brk-jcpir').textContent = `−17,5% IR Fonte: ${fmtBRL(cumJcpIr)}`;
+            document.getElementById('sim-dv-brk-jcpnet').textContent = fmtBRL(cumJcpNet);
+
+            document.getElementById('sim-dv-table-body').innerHTML = rowsHtml.join('');
+            document.getElementById('sim-dv-brk-divir').textContent = cumDivTax > 0
+                ? `IRRF 10% (acima de R$ 50 mil/mês): ${fmtBRL(cumDivTax)}`
+                : 'Isento: abaixo de R$ 50 mil/mês por empresa';
+        }
+
+        function loadValPreset(ticker, price, dpa, lpa, vpa) {
+            document.getElementById('val-ticker').value = ticker;
+            document.getElementById('val-price').value = price.toFixed(2);
+            document.getElementById('val-dpa').value = dpa.toFixed(2);
+            document.getElementById('val-lpa').value = lpa.toFixed(2);
+            document.getElementById('val-vpa').value = vpa.toFixed(2);
+            runValuationCalc();
+        }
+
+        function runValuationCalc() {
+            const ticker = (document.getElementById('val-ticker').value || 'AÇÃO').toUpperCase();
+            const price = Math.max(0.1, parseFloat(document.getElementById('val-price').value) || 27.64);
+            const dpa = Math.max(0, parseFloat(document.getElementById('val-dpa').value) || 2.85);
+            const minDy = Math.max(1, parseFloat(document.getElementById('val-min-dy').value) || 6.0) / 100;
+            const lpa = Math.max(0.01, parseFloat(document.getElementById('val-lpa').value) || 6.15);
+            const vpa = Math.max(0.01, parseFloat(document.getElementById('val-vpa').value) || 31.40);
+
+            const bazinCeiling = dpa / minDy;
+            const bazinMargin = ((bazinCeiling - price) / price) * 100;
+
+            const grahamIntrinsic = Math.sqrt(22.5 * lpa * vpa);
+            const grahamMargin = ((grahamIntrinsic - price) / price) * 100;
+
+            document.getElementById('val-out-bazin').textContent = fmtBRL(bazinCeiling);
+            const bmEl = document.getElementById('val-out-bazin-margin');
+            bmEl.textContent = `Margem de Segurança: ${bazinMargin >= 0 ? '+' : ''}${bazinMargin.toFixed(1).replace('.', ',')}%`;
+            bmEl.className = 'text-xs font-bold block mt-1 ' + (bazinMargin >= 0 ? 'text-emerald-600' : 'text-rose-500');
+
+            document.getElementById('val-out-graham').textContent = fmtBRL(grahamIntrinsic);
+            const gmEl = document.getElementById('val-out-graham-margin');
+            gmEl.textContent = `Margem p/ Valor Justo: ${grahamMargin >= 0 ? '+' : ''}${grahamMargin.toFixed(1).replace('.', ',')}%`;
+            gmEl.className = 'text-xs font-bold block mt-1 ' + (grahamMargin >= 0 ? 'text-emerald-600' : 'text-rose-500');
+
+            document.getElementById('val-edu-box').innerHTML =
+                `<strong>Interpretação para ${ticker} (Cotação R$ ${price.toFixed(2).replace('.', ',')}):</strong> Pelo método de <strong>Décio Bazin</strong>, para receber no mínimo <strong>${(minDy * 100).toFixed(1).replace('.', ',')}% a.a.</strong> em proventos, o preço máximo de compra seria <strong>${fmtBRL(bazinCeiling)}</strong>. Já pela fórmula clássica de <strong>Benjamin Graham</strong> (que aceita até P/L = 15x e P/VP = 1,5x), o valor intrínseco estimado é de <strong>${fmtBRL(grahamIntrinsic)}</strong>.`;
+        }
+
+        function runRfSimulation() {
+            const cap = Math.max(100, parseFloat(document.getElementById('sim-rf-cap').value) || 50000);
+            const months = Math.max(1, parseInt(document.getElementById('sim-rf-months').value, 10) || 24);
+            const cdi = Math.max(0.1, parseFloat(document.getElementById('sim-rf-cdi').value) || 13.65) / 100;
+            const ipca = Math.max(0, parseFloat(document.getElementById('sim-rf-ipca').value) || 4.50) / 100;
+            const cdbPct = Math.max(1, parseFloat(document.getElementById('sim-rf-cdb').value) || 110) / 100;
+            const lciPct = Math.max(1, parseFloat(document.getElementById('sim-rf-lci').value) || 94) / 100;
+            const spreadNtnb = Math.max(0, parseFloat(document.getElementById('sim-rf-ntnb').value) || 6.40) / 100;
+
+            const days = months * 30;
+            const irRate = days <= 180 ? 0.225 : (days <= 360 ? 0.20 : (days <= 720 ? 0.175 : 0.15));
+            document.getElementById('sim-rf-ir-bracket').textContent = `IR CDB/TESOURO: ${(irRate * 100).toFixed(1).replace('.', ',')}%`;
+
+            const years = months / 12;
+
+            const cdbAnnualRate = cdi * cdbPct;
+            const cdbGrossProfit = cap * (Math.pow(1 + cdbAnnualRate, years) - 1);
+            const cdbNetProfit = cdbGrossProfit * (1 - irRate);
+            const cdbTotal = cap + cdbNetProfit;
+
+            const lciAnnualRate = cdi * lciPct;
+            const lciGrossProfit = cap * (Math.pow(1 + lciAnnualRate, years) - 1);
+            // Lei 15.588/2026 (arts. 36, 38 e 40): 5% de IR na fonte para LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante; os emitidos e pagos até 31/12/2026 seguem isentos
+            const IR_LCI = 0.05, lciNova = document.getElementById('sim-rf-emissao').value === 'de2027';
+            const lciNetProfit = lciGrossProfit * (lciNova ? 1 - IR_LCI : 1);
+            const lciTotal = cap + lciNetProfit;
+
+            const ntnbNominalRate = (1 + ipca) * (1 + spreadNtnb) - 1;
+            const ntnbGrossProfit = cap * (Math.pow(1 + ntnbNominalRate, years) - 1);
+            const ntnbNetProfit = ntnbGrossProfit * (1 - irRate);
+            const ntnbTotal = cap + ntnbNetProfit;
+
+            document.getElementById('sim-rf-out-cdb').textContent = fmtBRL(cdbTotal);
+            document.getElementById('sim-rf-out-cdb-net').textContent = 'Lucro Líq: +' + fmtBRL(cdbNetProfit);
+
+            document.getElementById('sim-rf-out-lci').textContent = fmtBRL(lciTotal);
+            document.getElementById('sim-rf-out-lci-net').textContent = 'Lucro Líq: +' + fmtBRL(lciNetProfit);
+
+            document.getElementById('sim-rf-out-ntnb').textContent = fmtBRL(ntnbTotal);
+            document.getElementById('sim-rf-out-ntnb-net').textContent = 'Lucro Líq: +' + fmtBRL(ntnbNetProfit);
+
+            document.getElementById('sim-rf-lci-rot').textContent = `2. LCI / LCA (${lciNova ? 'IR DE 5%' : 'ISENTA IR'})`;
+
+            // % do CDI que um CDB precisa pagar para dar o mesmo líquido no prazo (mesma conta do comparador do PRO)
+            const equivCdb = ir => ((Math.pow(1 + lciGrossProfit / cap * (1 - ir) / (1 - irRate), 1 / years) - 1) / cdi * 100).toFixed(1).replace('.', ',') + '% do CDI';
+            const pctLci = (lciPct * 100).toFixed(0) + '% do CDI', prazo = months + (months === 1 ? ' mês' : ' meses');
+            document.getElementById('sim-rf-verdict').innerHTML = lciNova
+                ? `<strong>Para empatar em ${prazo}:</strong> a LCI/LCA de <strong>${pctLci}</strong> emitida de 2027 em diante, com 5% de IR, rende o mesmo que um CDB de <strong>${equivCdb(IR_LCI)}</strong>. Se ela foi emitida até 31/12/2026, é isenta e equivale a um CDB de <strong>${equivCdb(0)}</strong>.`
+                : `<strong>Para empatar em ${prazo}:</strong> a LCI/LCA de <strong>${pctLci}</strong> emitida até 31/12/2026, isenta de IR, rende o mesmo que um CDB de <strong>${equivCdb(0)}</strong>. Se ela for emitida de 2027 em diante, paga 5% de IR e equivale a um CDB de <strong>${equivCdb(IR_LCI)}</strong>.`;
+        }
+
+        // Suporte a parâmetros vindos do Scanner de Ações B3 (?tab=proventos&ticker=PETR4&price=36.42)
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramTab = urlParams.get('tab');
+        const paramTicker = urlParams.get('ticker');
+        const paramPrice = parseFloat(urlParams.get('price'));
+
+        // Vindo da página de uma ação só com ?ticker=: a compra e venda abre com o papel e o preço do site (com atraso)
+        if (/^[A-Z0-9]{5,6}$/i.test(paramTicker || '') && !paramPrice) {
+            const tk = paramTicker.toUpperCase();
+            LX.dados('cotacoes').then(c => {
+                const q = c && [...(c.itens || []), ...(c.mapa || []), ...(c.outras || [])].find(x => x.ticker === tk); if (!q || !q.preco) return;
+                document.getElementById('sim-tr-ticker').value = tk;
+                document.getElementById('sim-tr-buy').value = q.preco.toFixed(2); document.getElementById('sim-tr-sell').value = (q.preco * 1.1).toFixed(2);
+                runTradeSimulation();
+            });
+        }
+
+        if (paramTicker && paramPrice) {
+            document.getElementById('sim-tr-ticker').value = paramTicker;
+            document.getElementById('sim-tr-buy').value = paramPrice.toFixed(2);
+            document.getElementById('sim-tr-sell').value = (paramPrice * 1.10).toFixed(2);
+            document.getElementById('sim-dv-ticker').value = paramTicker;
+            document.getElementById('sim-dv-price').value = paramPrice.toFixed(2);
+        }
+
+        // em 2027 o simulador já abre com a LCI/LCA nova (IR de 5%); quem tem papel antigo troca no campo
+        if (LX.todayBRT().getFullYear() >= 2027) document.getElementById('sim-rf-emissao').value = 'de2027';
+
+        runTradeSimulation();
+        runDividendSimulation();
+        runValuationCalc();
+        runRfSimulation();
+
+        // Preenche o CDI dos simuladores com a taxa oficial (BCB) assim que ela chegar
+        document.addEventListener('lx:macro', () => {
+            const cdi = LX.data.cdi.value.toFixed(2);
+            ['sim-tr-cdi', 'sim-dv-cdi', 'sim-rf-cdi'].forEach(id => { const el = document.getElementById(id); if (el && !el.dataset.touched) el.value = cdi; });
+            const ip = document.getElementById('sim-rf-ipca'); if (ip && !ip.dataset.touched) ip.value = LX.data.ipca12m.value.toFixed(2);
+            runTradeSimulation(); runDividendSimulation(); runRfSimulation();
+        });
+        ['sim-tr-cdi', 'sim-dv-cdi', 'sim-rf-cdi', 'sim-rf-ipca'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => el.dataset.touched = 1); });
+
+        if (CALCS[paramTab]) switchLabTab(paramTab);
+    </script>
+    <script>
+    /* Salvar cálculo: guarda até 5 cálculos neste aparelho e reabre com um clique */
+    (function () {
+        const KEY = 'lectnex-lab-salvas', NOME = CALCS;
+        const ler = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+        const gravar = L => { try { localStorage.setItem(KEY, JSON.stringify(L.slice(0, 5))); } catch (_) { } };
+        const campos = t => [...document.querySelectorAll(`#lab-panel-${t} input[id], #lab-panel-${t} select[id]`)].filter(el => el.type !== 'button' && el.type !== 'file');
+        const resumo = (t, v) => { const c = campos(t).slice(0, 3).map(el => { const x = v[el.id]; if (x == null || x === '') return ''; return el.tagName === 'SELECT' ? (el.querySelector(`option[value="${CSS.escape(x)}"]`) || {}).textContent || x : x; }).filter(Boolean); return c.join(' · '); };
+        const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function lista() {
+            const box = document.getElementById('lab-salvas'), L = ler(); if (!box) return;
+            box.classList.toggle('hidden', !L.length); if (!L.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="term-label font-bold flex items-center gap-1.5"><i class="ph-bold ph-bookmark-simple text-lect-teal"></i>SEUS ÚLTIMOS CÁLCULOS · NESTE APARELHO</span><button type="button" id="lab-salvas-limpar" class="font-mono text-[10px] text-slate-500 hover:text-rose-600">limpar</button></div>
+                <div class="flex flex-wrap gap-2">${L.map((x, i) => `<button type="button" data-sv="${i}" class="text-left px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-200 dark:border-lect-borderDark hover:border-lect-teal"><b class="block text-xs">${esc(NOME[x.t] || x.t)}</b><span class="font-mono text-[10px] text-slate-500">${esc(x.r || '')} · ${esc(x.d)}</span></button>`).join('')}</div>`;
+            box.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => abrir(ler()[+b.dataset.sv]));
+            document.getElementById('lab-salvas-limpar').onclick = () => { gravar([]); lista(); };
+        }
+        function abrir(x) {
+            if (!x || !NOME[x.t]) return; trocarCalc(x.t);
+            campos(x.t).forEach(el => { if (x.v[el.id] == null) return; if (el.type === 'checkbox') el.checked = !!x.v[el.id]; else el.value = x.v[el.id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+            document.getElementById('lab-panel-' + x.t).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        Object.keys(NOME).forEach(t => {
+            const p = document.getElementById('lab-panel-' + t); if (!p) return;
+            p.insertAdjacentHTML('afterbegin', `<div class="flex justify-end"><button type="button" data-salvar="${t}" class="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold border border-slate-300 dark:border-lect-borderDark hover:border-lect-teal hover:text-lect-teal"><i class="ph-bold ph-bookmark-simple"></i><span>Salvar este cálculo</span></button></div>`);
+        });
+        document.querySelectorAll('[data-salvar]').forEach(b => b.onclick = () => {
+            const t = b.dataset.salvar, v = {}; campos(t).forEach(el => { v[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+            const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            gravar([{ t, v, r: resumo(t, v), d }].concat(ler())); lista();
+            const sp = b.querySelector('span'); sp.textContent = 'Salvo ✓'; setTimeout(() => { sp.textContent = 'Salvar este cálculo'; }, 1600);
+        });
+        lista();
+    })();
+    </script>
+</body>
+</html>

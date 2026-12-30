@@ -81,11 +81,9 @@ def destaques_semana(seg, sex):
     return top
 
 
-def rankings():
-    """Pódio do simulador (sexta) e do desafio SUBIU ou CAIU (último pregão da semana), gravados pelo robô do Discord."""
-    sim, des = ao_vivo('discord/simulador.json') or {}, ao_vivo('discord/desafio.json') or {}
-    hs = (sim.get('historico') or [{}])[-1] if sim.get('publicado') else {}
-    return [x for x in hs.get('top', [])][:3], (des.get('ranking_anterior') or [])[:3]
+def ranking_desafio():
+    """Pódio do desafio SUBIU ou CAIU (último pregão da semana), gravado pelo robô do Discord."""
+    return ((ao_vivo('discord/desafio.json') or {}).get('ranking_anterior') or [])[:3]
 
 
 def main():
@@ -114,9 +112,8 @@ def main():
     altos = sorted([e for e in cal if (e.get('importancia') or 1) >= 3], key=lambda e: (e['data'], e.get('hora') or ''))[:7]
     titulo = f'Resumo da semana · {seg:%d/%m} a {sex:%d/%m}'
     top3 = destaques_semana(seg, sex)
-    pod_sim, pod_des = rankings()
+    pod_des = ranking_desafio()
     med = ['🥇', '🥈', '🥉']
-    brl = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + 'R$ ' + f'{abs(v):,}'.replace(',', '.')
 
     # Telegram (HTML)
     e = tg.e
@@ -127,8 +124,7 @@ def main():
     if top3: t += ['', '📰 <b>As notícias que mais mexeram</b>'] + [f'{dt.date.fromisoformat(d):%d/%m} {mk["hora"]} · {e(mk["titulo"][:90])} → {nome} {pct(v)} em 30 min' for d, mk, nome, v in top3]
     if surp: t += ['', '⚡ <b>Surpresas</b>'] + [f'{FLAG.get(x.get("pais"), "")} {e(x["evento"])}: {e(x["resultado"])} (cons. {e(x.get("consenso") or "—")})' for x in surp[:5]]
     if altos: t += ['', '📅 <b>Próxima semana</b>'] + [f'{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {e(x.get("hora") or "")} {FLAG.get(x.get("pais"), "")} {e(x["evento"])}' for x in altos]
-    if pod_sim: t += ['', '🎮 <b>Ranking do simulador</b>'] + [f'{med[i]} {e(x["nome"])}: {brl(x["r"])}' for i, x in enumerate(pod_sim)]
-    t += ['', f'🎮 Segunda sai o novo pregão da semana: <a href="{SITE}simulador.html">jogue grátis</a> · ranking no <a href="https://discord.gg/kM6YcQA82P">Discord</a>']
+    t += ['', '🎮 Todo pregão tem o desafio SUBIU ou CAIU, com ranking, no <a href="https://discord.gg/kM6YcQA82P">Discord</a>']
     t += ['', f'<a href="{SITE}semana/{prox.isoformat()}.html">Agenda completa da semana →</a>', '<i>Educacional. Não é recomendação.</i>']
     texto_tg = '\n'.join(t)
 
@@ -140,10 +136,9 @@ def main():
     if top3: m += ['', '## As notícias que mais mexeram'] + [f'- **{dt.date.fromisoformat(d):%d/%m} {mk["hora"]}** · {mk["titulo"]} → {nome} **{pct(v)}** em 30 min ([o dia completo]({SITE}manchetes/{d}.html))' for d, mk, nome, v in top3]
     if surp: m += ['', '## Surpresas da semana'] + [f'- {x["evento"]}: **{x["resultado"]}** (consenso {x.get("consenso") or "—"}){" — " + x["surpresa"]["reacao"] if x["surpresa"].get("reacao") else ""}' for x in surp[:6]]
     if altos: m += ['', '## O que move WIN, WDO e DI na próxima semana'] + [f'- **{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {x.get("hora") or ""}** · {x["evento"]}' for x in altos]
-    m += ['', '## Treine no simulador']
-    if pod_sim: m += ['Pódio do pregão da semana:'] + [f'{med[i]} **{x["nome"]}**: {brl(x["r"])} em {x["ops"]} operação(ões)' for i, x in enumerate(pod_sim)] + ['']
+    m += ['', '## Ferramentas do trader']
     if pod_des: m += ['Desafio SUBIU ou CAIU no Discord:'] + [f'{med[i]} **{x["nome"]}**: {x["pts"]} ponto(s)' for i, x in enumerate(pod_des)] + ['']
-    m += [f'Segunda sai o novo **pregão da semana**: opere um dia real de WIN ou WDO com as manchetes no horário, dinheiro fictício. [Jogar grátis]({SITE}simulador.html?utm_source=newsletter&utm_medium=email) · [Ranking no Discord](https://discord.gg/kM6YcQA82P)',
+    m += [f'Risco por contrato, IR do day trade, valor do ponto e vencimentos numa página só. [Abrir as ferramentas]({SITE}ferramentas.html?utm_source=newsletter&utm_medium=email) · [Desafio no Discord](https://discord.gg/kM6YcQA82P)',
           '', f'👑 A Lectnex Pro está em construção. [Entre na lista de fundadores (grátis)]({SITE}pro.html?utm_source=newsletter&utm_medium=email) e vote no que vem primeiro.']
     m += ['', f'[Agenda completa da semana]({SITE}semana/{prox.isoformat()}.html) · [Mercado Hoje]({SITE})', '', '_Conteúdo educacional. Não é recomendação de investimento._']
     texto_md = '\n'.join(m)
@@ -159,11 +154,10 @@ def main():
         if surp: bl.append(H.secao('Surpresas da semana', H.lista([f'<strong>{H.e(x["evento"])}:</strong> {H.e(x["resultado"])} (consenso {H.e(x.get("consenso") or "—")})' + (f'<br><span style="color:{H.CINZA};font-size:14px">{H.e(x["surpresa"]["reacao"])}</span>' if x["surpresa"].get("reacao") else '') for x in surp[:6]]), H.ORANGE))
         if altos: bl.append(H.secao('O que move WIN, WDO e DI na próxima semana', H.lista([f'<strong>{DIAS[dt.date.fromisoformat(x["data"]).weekday()]} {H.e(x.get("hora") or "")}</strong> · {H.e(x["evento"])}' for x in altos])))
         bl.append(H.botao('AGENDA COMPLETA DA SEMANA →', f'{SITE}semana/{prox.isoformat()}.html?utm_source=newsletter&utm_medium=email'))
-        pod = ''
-        if pod_sim: pod += '<div style="font-size:14px;margin-top:8px">' + '<br>'.join(f'{med[i]} <strong>{H.e(x["nome"])}</strong>: {brl(x["r"])}' for i, x in enumerate(pod_sim)) + '</div>'
-        bl.append(H.destaque(f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">SIMULADOR · PREGÃO DA SEMANA</div>'
-                             '<div style="font-size:17px;font-weight:800;margin:6px 0">Segunda sai um novo pregão para treinar</div>' + pod +
-                             H.botao('JOGAR GRÁTIS', SITE + 'simulador.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
+        bl.append(H.destaque(f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">FERRAMENTAS · GRÁTIS</div>'
+                             '<div style="font-size:17px;font-weight:800;margin:6px 0">Prepare a segunda com a conta pronta</div>'
+                             '<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, IR do day trade, valor do ponto e vencimentos numa página só.</div>' +
+                             H.botao('ABRIR AS FERRAMENTAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
         bl.append(H.paragrafo(f'👑 A Lectnex Pro está em construção. <a href="{SITE}pro.html?utm_source=newsletter&amp;utm_medium=email" style="color:{H.TEAL_D};font-weight:700">Entre na lista de fundadores (grátis)</a>.', 14))
         texto_md = H.documento(titulo, f'Ibovespa {pct(ibv)} e dólar {pct(usv)} na semana' if ib and us else titulo, bl)
     except Exception as err:

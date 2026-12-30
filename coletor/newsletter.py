@@ -56,7 +56,7 @@ def corpo(d):
              ('Plano do Dia', 'Eventos do dia, contrato vigente e o seu limite de perda numa tela só, antes da abertura.', 'futuros.html#plano'),
              ('O que mexeu hoje', 'O gráfico do Ibovespa e do dólar com cada manchete marcada no horário em que saiu.', 'hoje.html'),
              ('Glossário do trader', '67 termos explicados com exemplo em reais: ajuste diário, PTAX, rolagem e mais.', 'glossario.html'),
-             ('Comunidade no Discord', 'Desafio diário SUBIU ou CAIU, ranking do simulador e um lugar para tirar dúvidas.', 'https://discord.gg/kM6YcQA82P')]
+             ('Comunidade no Discord', 'Desafio diário SUBIU ou CAIU e um lugar para tirar dúvidas.', 'https://discord.gg/kM6YcQA82P')]
     try:
         n = _dt.date.fromisoformat(d.get('data', ''))
         tit, txt, url = DICAS[n.toordinal() % len(DICAS)]
@@ -67,10 +67,10 @@ def corpo(d):
     except Exception:
         pass
     blocos.append(H.destaque(
-        f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">SIMULADOR DE PREGÃO · GRÁTIS</div>'
-        f'<div style="font-size:17px;font-weight:800;margin:6px 0">Treine um dia real de WIN ou WDO</div>'
-        f'<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Replay com as manchetes no horário, dinheiro fictício e treinador no fim. Ranking toda semana no Discord.</div>'
-        + H.botao('JOGAR AGORA', SITE + 'simulador.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
+        f'<div style="{H.MONO}font-size:11px;letter-spacing:1.5px;color:#00B4A2;font-weight:700">FERRAMENTAS · GRÁTIS</div>'
+        f'<div style="font-size:17px;font-weight:800;margin:6px 0">Faça a conta antes de entrar</div>'
+        f'<div style="font-size:14px;color:#CBD5E1;line-height:1.5">Risco por contrato, IR do day trade, valor do ponto, vencimentos, renda fixa e preço teto, numa página só.</div>'
+        + H.botao('ABRIR AS FERRAMENTAS', SITE + 'ferramentas.html?utm_source=newsletter&utm_medium=email', H.TEAL, '#FFFFFF')))
     blocos.append(H.paragrafo(f'👑 A Lectnex Pro está em construção. <a href="{SITE}pro.html?utm_source=newsletter&amp;utm_medium=email" style="color:{H.TEAL_D};font-weight:700">Entre na lista de fundadores (grátis)</a> e vote no que vem primeiro.', 14))
     return H.documento(d.get('titulo', 'Leitura do Dia'), (d.get('resumo') or [''])[0][:140], blocos)
 
