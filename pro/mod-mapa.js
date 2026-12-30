@@ -18,7 +18,7 @@
         ISAE4: ['ISA Energia'], RENT3: ['Localiza', 'Transporte'], RENT4: ['Localiza', 'Transporte'], MOTV3: ['Motiva'], MRVE3: ['MRV'], NATU3: ['Natura', 'Varejo'], PSSA3: ['Porto Seguro'], PRIO3: ['PRIO'], RADL3: ['RD Saúde'], RDOR3: ["Rede D'Or"], RAIL3: ['Rumo', 'Transporte'], SANB11: ['Santander Brasil'],
         SMFT3: ['Smart Fit', 'Outros'], SUZB3: ['Suzano'], TAEE11: ['Taesa'], TEND3: ['Tenda'], UGPA3: ['Ultrapar', 'Petróleo e gás'], VAMO3: ['Vamos'], VBBR3: ['Vibra', 'Petróleo e gás'], VIVA3: ['Vivara'], WEGE3: ['WEG', 'Indústria'], YDUQ3: ['Yduqs'], HYPE3: ['Hypera'], EMBJ3: ['Embraer', 'Indústria'],
         TOTS3: ['Totvs', 'Tecnologia'], BBAS3: ['Banco do Brasil'], HAPV3: ['Hapvida'], MGLU3: ['Magazine Luiza'], ABEV3: ['Ambev'], TIMS3: ['TIM'], CSMG3: ['Copasa'], POMO4: ['Marcopolo', 'Indústria'] };
-    const limpo = n => String(n || '').replace(/\s*[-–]\s*em recupera.*$/i, '').replace(/\bS\.?\s?\/?\s?A\.?(\s|$)/gi, ' ').replace(/\b(Participaç[õo]es|Companhia|Cia\.?|Empreendimentos?( Imobili[áa]rios)?|Ind[úu]stria E Com[ée]rcio|Industria E Comercio)\b/gi, ' ').replace(/\s+(E|De|Do|Da)\s*$/i, '').replace(/\s+/g, ' ').trim();
+    const limpo = n => String(n || '').replace(/\s*[-–]\s*em recupera.*$/i, '').replace(/\s+S\.?\s?\/?\s?A\.?(?=\s|$)/gi, ' ').replace(/\b(Participaç[õo]es|Companhia|Cia\.?|Empreendimentos?( Imobili[áa]rios)?|Ind[úu]stria E Com[ée]rcio|Industria E Comercio)\b/gi, ' ').replace(/\s+(E|De|Do|Da)\s*$/i, '').replace(/\s+/g, ' ').trim();
     const nomeDe = (t, e) => (FIXO[t] && FIXO[t][0]) || limpo(e && e.nome) || t;
     const setorDe = (t, e) => { if (FIXO[t] && FIXO[t][1]) return FIXO[t][1]; const s = String((e && e.setor) || '').replace(/^Emp\. Adm\. Part\. - /, ''), a = SETOR.find(([re]) => re.test(s)); return a ? a[1] : 'Outros'; };
 
@@ -71,13 +71,15 @@
     }
     const h2 = (t, s) => `<div class="fx-h"><h2>${t}</h2>${s ? `<small>${s}</small>` : ''}</div>`;
     const seg = (nome, L, on, rot) => `<div class="seg" role="group" aria-label="${rot}">${L.map(([k, t]) => `<button type="button" data-${nome}="${k}" class="${k === on ? 'on' : ''}" aria-pressed="${k === on}">${t}</button>`).join('')}</div>`;
+    const dm = d => d.slice(8) + '/' + d.slice(5, 7);
     const pagina = t => '#/fundamentos?tk=' + encodeURIComponent(t);
-    const quandoTxt = (ctx, B) => { const d = new Date(B.vivo || Date.parse(B.em)), f = o => d.toLocaleString('pt-BR', Object.assign(o, ctx.BRT)); return `${f({ day: '2-digit', month: '2-digit' })} às ${f({ hour: '2-digit', minute: '2-digit' })}`; };
+    // hora do preço em Brasília; fora do dia do pregão (madrugada, fim de semana), diz de que pregão é
+    const quandoTxt = (ctx, B) => { const d = new Date(B.vivo || Date.parse(B.em)), f = o => d.toLocaleString('pt-BR', Object.assign(o, ctx.BRT)); return !B.vivo && String(B.em).slice(0, 10) !== B.pregao ? `fechamento de ${dm(B.pregao)}` : `${f({ day: '2-digit', month: '2-digit' })} às ${f({ hour: '2-digit', minute: '2-digit' })} de Brasília, atraso de ~15 min`; };
 
     /* ---------- Mapa da bolsa ---------- */
     const PER = [['d1', 'Dia', 3], ['s1', 'Semana', 6], ['m1', 'Mês', 12], ['m3', '3 meses', 20], ['a1', 'Ano', 40]];
     const GRU = [['ibov', 'Ibovespa'], ['todas', 'Todas'], ['lista', 'Minha lista'], ['cart', 'Carteira']];
-    const TAM = [['mc', 'Valor da empresa'], ['pt', 'Peso no índice'], ['ig', 'Igual']];
+    const TAM = [['mc', 'Valor<span class="fx-dk"> da empresa</span>'], ['pt', 'Peso<span class="fx-dk"> no índice</span>'], ['ig', 'Igual']];
     const est = ctx => ctx.cache.mapa = ctx.cache.mapa || { per: 'd1', gru: 'ibov', tam: 'mc', ver: 'mapa' };
     function escolhidas(ctx, B, E) {
         const A = B.A, quer = E.gru === 'lista' ? minhaLista(ctx) : E.gru === 'cart' ? carteira(ctx) : null;
@@ -100,7 +102,7 @@
             el.innerHTML = `<div class="fx-lst">${todas.slice().sort((a, b) => (b[k] ?? -1e9) - (a[k] ?? -1e9)).map(x => `<a class="fx-l" href="${pagina(x.t)}"><b>${ctx.esc(x.t)}</b><small>${ctx.esc(x.nome)}</small>${linha(x.sp)}<span class="num ${cl(x[k])}">${sg(ctx, x[k])}</span></a>`).join('')}</div>`;
         } else {
             el.style.height = ''; const W = el.clientWidth, H = el.clientHeight, S = setores(L, k);
-            el.innerHTML = treemap(S, 0, 0, W, H).map(s => `<div class="fx-s" style="left:${s.x.toFixed(1)}px;top:${s.y.toFixed(1)}px;width:${s.w.toFixed(1)}px;height:${s.h.toFixed(1)}px"><b>${s.w > 54 ? s.n : ''}${s.w > 40 + s.n.length * 7.5 + 44 ? `<i class="${cl(s.v)}">${sg(ctx, s.v, 1)}</i>` : ''}</b>${treemap(s.l, 1, 19, Math.max(2, s.w - 2), Math.max(2, s.h - 20)).map(x => { const f = Math.min(24, Math.max(9.5, Math.min(x.w / 5, x.h / 3.2))), v = x.w > 38 && x.h > 25; return `<a class="fx-c" href="${pagina(x.t)}" title="${ctx.esc(x.t)} · ${ctx.esc(x.nome)}&#10;${nomeP}: ${sg(ctx, x[k])} · R$ ${ctx.num(x.p, 2)}" aria-label="${ctx.esc(x.nome)}, ${ctx.esc(x.t)}, ${sg(ctx, x[k])}" style="left:${(x.x + 1).toFixed(1)}px;top:${(x.y + 1).toFixed(1)}px;width:${Math.max(0, x.w - 2).toFixed(1)}px;height:${Math.max(0, x.h - 2).toFixed(1)}px;background:${cor(x[k], lim)}">${v ? `<b style="font-size:${f.toFixed(1)}px">${ctx.esc(x.t)}</b><span style="font-size:${Math.max(9.5, f * .68).toFixed(1)}px">${sg(ctx, x[k], x.w < 48 ? 1 : 2)}</span>` : ''}</a>`; }).join('')}</div>`).join('');
+            el.innerHTML = treemap(S, 0, 0, W, H).map(s => `<div class="fx-s" style="left:${s.x.toFixed(1)}px;top:${s.y.toFixed(1)}px;width:${s.w.toFixed(1)}px;height:${s.h.toFixed(1)}px"><b>${s.w > 54 && s.h > 40 ? s.n : ''}${s.h > 40 && s.w > 40 + s.n.length * 7.5 + 44 ? `<i class="${cl(s.v)}">${sg(ctx, s.v, 1)}</i>` : ''}</b>${treemap(s.l, 1, s.h > 40 ? 19 : 1, Math.max(2, s.w - 2), Math.max(2, s.h - (s.h > 40 ? 20 : 2))).map(x => { const f = Math.min(24, Math.max(9.5, Math.min(x.w / 5, x.h / 3.2))), v = x.w > 38 && x.h > 25; return `<a class="fx-c" href="${pagina(x.t)}" title="${ctx.esc(x.t)} · ${ctx.esc(x.nome)}&#10;${nomeP}: ${sg(ctx, x[k])} · R$ ${ctx.num(x.p, 2)}" aria-label="${ctx.esc(x.nome)}, ${ctx.esc(x.t)}, ${sg(ctx, x[k])}" style="left:${(x.x + 1).toFixed(1)}px;top:${(x.y + 1).toFixed(1)}px;width:${Math.max(0, x.w - 2).toFixed(1)}px;height:${Math.max(0, x.h - 2).toFixed(1)}px;background:${cor(x[k], lim)}">${v ? `<b style="font-size:${f.toFixed(1)}px">${ctx.esc(x.t)}</b><span style="font-size:${Math.max(9.5, f * .68).toFixed(1)}px">${sg(ctx, x[k], x.w < 48 ? 1 : 2)}</span>` : ''}</a>`; }).join('')}</div>`).join('');
         }
         // quem puxou: peso na carteira da B3 × variação do dia × pontos do fechamento anterior
         const P = Object.values(B.A).filter(x => x.pt && x.d1 != null).map(x => ({ t: x.t, nome: x.nome, v: B.ibov ? x.pt / 100 * x.d1 / 100 * B.ibov.ant : x.pt * x.d1 / 100 })).sort((a, b) => b.v - a.v), top = [...P.slice(0, 5), ...P.slice(-5)], mx = Math.max(...top.map(p => Math.abs(p.v)), 1e-9), soma = P.reduce((a, p) => a + p.v, 0), pt = v => (v > 0 && Math.round(v) ? '+' : v < 0 && Math.round(v) ? '−' : '') + ctx.num(Math.abs(v), B.ibov ? 0 : 2);
@@ -110,7 +112,7 @@
         $('fx-for').innerHTML = b('Sobem no dia', x => x.d1 >= .05, 'caem', x => x.d1 <= -.05) + b('Acima da média de 50', x => x.mm50 > 0, 'abaixo', x => x.mm50 != null && x.mm50 <= 0) + b('Acima da média de 200', x => x.mm200 > 0, 'abaixo', x => x.mm200 != null && x.mm200 <= 0) + b('Perto da máxima', x => x.p >= x.mx * .95, 'da mínima', x => x.p <= x.mn * 1.05) + '<p class="small muted fx-n">Médias em pregões. Perto: até 5% da máxima ou da mínima do ano.</p>';
         const cel = window.innerWidth <= 860, qs = cel ? [PER.find(p => p[0] === k)] : PER.slice(0, 4);
         $('fx-set').innerHTML = qs.map(([kk, n]) => { const S = setores(L, kk).filter(s => s.n !== 'Outros' && s.v != null).sort((a, b) => b.v - a.v), m = Math.max(...S.map(s => Math.abs(s.v)), 1e-9); return `<div>${h2('Setores: ' + n.toLowerCase())}${S.map(s => `<div class="fx-set"><span title="${s.n}">${s.n}</span><span class="bx"><i style="width:${Math.max(1.5, Math.abs(s.v) / m * 100).toFixed(1)}%;background:var(${s.v >= 0 ? '--pos' : '--neg'})"></i></span><b class="num ${cl(s.v)}">${sg(ctx, s.v, 1)}</b></div>`).join('')}</div>`; }).join('');
-        $('fx-em').textContent = `Yahoo Finance, ${quandoTxt(ctx, B)} (Brasília), atraso de ~15 min`;
+        $('fx-em').textContent = `Yahoo Finance, ${quandoTxt(ctx, B)}`;
     }
     const ibovDe = ctx => { const i = ((ctx.PUB.cot && ctx.PUB.cot.itens) || []).find(x => x.ticker === 'IBOV'); return i && i.preco && i.var_pct != null ? { p: i.preco, v: i.var_pct, ant: i.preco / (1 + i.var_pct / 100) } : null; };
     MODS.push({
@@ -134,7 +136,7 @@
 
     /* ---------- Movimentos do dia ---------- */
     const GMOV = [['tudo', 'Tudo'], ['altas', 'Altas e baixas'], ['volume', 'Volume'], ['extremos', 'Máximas e mínimas'], ['proventos', 'Dividendos'], ['balancos', 'Balanços'], ['dinheiro', 'Dinheiro e diretores']];
-    const LIQ = 5e6, dm = d => d.slice(8) + '/' + d.slice(5, 7), mi = (ctx, v) => 'R$ ' + (Math.abs(v) >= 1e9 ? ctx.num(v / 1e9, 1) + ' bi' : ctx.num(v / 1e6, 1) + ' mi');
+    const LIQ = 5e6, mi = (ctx, v) => 'R$ ' + (Math.abs(v) >= 1e9 ? ctx.num(v / 1e9, 1) + ' bi' : ctx.num(v / 1e6, 1) + ' mi');
     function cartoes(ctx, B, RS) {
         const E = ctx.cache.mov, hoje = ctx.hoje(), minha = new Set([...minhaLista(ctx), ...carteira(ctx)]), so = t => !E.so || minha.has(t);
         const L = Object.values(B.A).filter(x => E.so ? minha.has(x.t) : x.pt || (x.liq || 0) >= LIQ), tk = x => `<b>${ctx.esc(x.t)}</b>`;
@@ -147,7 +149,7 @@
         card('max', 'extremos', 'Perto da máxima do ano', 'distância', top(x => x.p >= x.mx * .95, (a, b) => b.p / b.mx - a.p / a.mx).map(x => li(x, nm(x), sg(ctx, (x.p / x.mx - 1) * 100, 1))), 'Nenhuma a menos de 5% da máxima do ano.');
         card('min', 'extremos', 'Perto da mínima do ano', 'distância', top(x => x.p <= x.mn * 1.05, (a, b) => a.p / a.mn - b.p / b.mn).map(x => li(x, nm(x), sg(ctx, (x.p / x.mn - 1) * 100, 1))), 'Nenhuma a menos de 5% da mínima do ano.');
         const alto = top(x => x.ifr >= 70, (a, b) => b.ifr - a.ifr), baixo = top(x => x.ifr != null && x.ifr <= 30, (a, b) => a.ifr - b.ifr), mist = []; for (let i = 0; i < Math.max(alto.length, baixo.length); i++) { if (baixo[i]) mist.push(baixo[i]); if (alto[i]) mist.push(alto[i]); }
-        card('ifr', 'extremos', 'Esticadas', 'IFR de 14 dias', mist.map(x => li(x, x.ifr <= 30 ? 'caiu muito em pouco tempo' : 'subiu muito em pouco tempo', String(x.ifr))), 'Nenhuma com IFR acima de 70 ou abaixo de 30.');
+        card('ifr', 'extremos', 'Esticadas', 'IFR de 14 dias', mist.map(x => li(x, x.ifr <= 30 ? 'caiu rápido' : 'subiu rápido', String(x.ifr))), 'Nenhuma com IFR acima de 70 ou abaixo de 30.');
         const PV = (ctx.PUB.acap && ctx.PUB.acap.acoes) || {}, jun = new Map(), junC = new Map();
         Object.entries(PV).forEach(([t, l]) => { if (!B.A[t] || !so(t) || !(E.so || B.A[t].pt)) return; l.forEach(p => { const q = (m, d) => { const k = t + d, a = m.get(k) || { t, d, v: 0, jcp: 0, n: 0 }; a.v += p.valor || 0; a.n++; a.jcp += p.tipo === 'jcp' ? 1 : 0; m.set(k, a); }; if (p.pag && p.pag >= hoje) q(jun, p.pag); if (p.com && p.com >= hoje) q(junC, p.com); }); });
         const lp = m => [...m.values()].sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t)).map(p => `<a class="fx-l" href="${pagina(p.t)}"><b>${ctx.esc(p.t)}</b><small>${p.d === hoje ? 'hoje' : dm(p.d) + (p.d.slice(0, 4) !== hoje.slice(0, 4) ? '/' + p.d.slice(2, 4) : '')}${p.jcp === p.n ? ' · JCP' : p.jcp ? ' · dividendo e JCP' : ''}</small><i></i><span class="num">R$ ${ctx.num(p.v, p.v < 1 ? 3 : 2)}</span></a>`);
@@ -161,7 +163,7 @@
         const V = out.filter(c => E.g === 'tudo' || c.g === E.g), so = E.g !== 'tudo', N = 5;
         el.innerHTML = V.map(c => { const q = E.ab[c.id] || so ? 20 : N, mais = c.linhas.length > N && !so; return `<section class="panel" data-c="${c.id}">${h2(c.t, c.s)}${c.linhas.length ? c.linhas.slice(0, q).join('') : `<p class="small muted">${c.vazio}</p>`}${mais ? `<button type="button" class="fx-mais" data-mais="${c.id}" aria-expanded="${!!E.ab[c.id]}">${E.ab[c.id] ? 'Mostrar menos' : 'Ver mais ' + (Math.min(20, c.linhas.length) - N)}</button>` : ''}</section>`; }).join('');
         el.hidden = !V.length;
-        ctx.$('fx-mov-em').textContent = `${n} ${E.so ? 'ações da sua lista e carteira' : 'ações: Ibovespa e as que giram R$ 5 mi ou mais por dia'} · Yahoo Finance, ${quandoTxt(ctx, B)} (Brasília)`;
+        ctx.$('fx-mov-em').textContent = `${n} ${E.so ? 'ações da sua lista e carteira' : 'ações: Ibovespa e as que giram R$ 5 mi ou mais por dia'} · Yahoo Finance, ${quandoTxt(ctx, B)}`;
         ctx.$('fx-din').hidden = !(E.g === 'tudo' || E.g === 'dinheiro');
     }
     MODS.push({
