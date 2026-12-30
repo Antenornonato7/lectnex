@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T16:29-03:00",
+  "atualizado_em": "2026-12-30T16:30-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -303,11 +303,11 @@
     ],
     [
      "16:10",
-     167946.0
+     167974.0
     ],
     [
-     "16:14",
-     167960.0
+     "16:15",
+     167997.0
     ]
    ]
   },
@@ -672,11 +672,11 @@
     ],
     [
      "16:25",
-     5.7279
+     5.7275
     ],
     [
-     "16:29",
-     5.7282
+     "16:30",
+     5.7287
     ]
    ]
   },
@@ -964,7 +964,7 @@
     "tickers": [
      "EMBR3"
     ],
-    "ibov30": -0.12,
+    "ibov30": -0.1,
     "dolar30": -0.05
    },
    {
@@ -978,7 +978,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.09
+    "dolar30": 0.1
    },
    {
     "hora": "16:01",
@@ -991,7 +991,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": 0.09
+    "dolar30": 0.1
    },
    {
     "hora": "16:13",
@@ -1016,6 +1016,13 @@
     "evento": "Novo Caged — emprego formal (nov)",
     "win": -0.07,
     "wdo": 0.15
+   },
+   {
+    "hora": "16h",
+    "tipo": "ata-fomc",
+    "pais": "US",
+    "evento": "Ata do FOMC (reunião de 8 e 9/12)",
+    "wdo": 0.08
    }
   ]
  },
@@ -1499,7 +1506,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T16:29-03:00",
+ "atualizado_em": "2026-12-30T16:30-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1517,7 +1524,7 @@
    "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-   "publicado": "2026-12-30T16:28-03:00",
+   "publicado": "2026-12-30T16:30-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1560,18 +1567,6 @@
    "tickers": [
     "EMBR3"
    ]
-  },
-  {
-   "titulo": "Ibovespa apresenta leve queda no último pregão de 2026 e dólar volta aos R$ 5,70",
-   "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZmRaTDktQWJ2c2RyY0VXYUtKTHlrZ0FqTTVDb1hWaUF0aU5NZEk3cmY5Ukt4WlQ2T2p5WHFqTlU3dkNkcU5ubEZRaUZXNHRYMW9nZnFCendfTUt4S1ltdUJpbEFhSWM1VnFYV0l3VG9aUnVpNXRiM2praWJCUTNFeWxrVGJlUmN4OHVpOVNLVXh4TkFPOFJhMUxwZ1FNQ1Fwd3g4cFZybFZ5T2lOMjNyb3BIUlh1WW9CU2s3TDlLNlB0S2cxLXRIVGV0QmRSRDc50gHWAUFVX3lxTE5XbXRRQ2FSWTRoUmlmU0psbWhjRXNhUWdqQ19jLUh3MFF1azE0cnBpeXlXYndfbUlDTjYzQzdxblVtR19XeFNUY2twTkJScWIwd19LVmhoM3A1Tzk2d1JldEtjRkFnbFBhQzMweGxSRjAtbGpFbGpLM0pRd2p3UlhLUXJBejlGUkZvZVZocTJuNUs5aG9PZVJ1SlRfcHY5MFRYdHpvWDdRTE9CM21lbW15bWU4aFpSZFNHUUdLMEdLTkwtd3lqNllwWU1kNThyZTlTUGctVlE?oc=5",
-   "publicado": "2026-12-30T15:09-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": []
   },
   {
    "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
