@@ -66,6 +66,7 @@ UTIL = AGORA.weekday() < 5
 TAREFAS = [
     ('cotacoes.yml', None, {'forcar_mapa': 'false'}, ('intervalo', 25), lambda: PREGAO and hm('10:05') <= AGORA <= hm('18:50')),
     ('amplitude.yml', None, {}, ('intervalo', 55), lambda: PREGAO and hm('10:20') <= AGORA <= hm('19:15')),
+    ('bolsa-dia.yml', None, {}, ('horarios', ['18:37'], 240), lambda: PREGAO),  # 30/12/2026: aba Bolsa, todas as ações com balanço (o Ibovespa vem do amplitude.yml)
     ('insiders.yml', None, {}, ('horarios', ['06:43'], 240), lambda: True),
     ('story-semana.yml', None, {}, ('horarios', ['19:47'], 120), lambda: AGORA.weekday() == 6),
     ('x-vespera.yml', None, {}, ('horarios', ['20:13'], 120), lambda: True),
@@ -196,7 +197,7 @@ def devida(regra, runs):
     return False, f'horário {slot:%H:%M}: falhou, nova tentativa em instantes', None
 
 
-NOMES = {'videos.yml': 'Episódios da home', 'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
+NOMES = {'videos.yml': 'Episódios da home', 'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'bolsa-dia.yml': 'Todas as ações (aba Bolsa)', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
          'reacao.yml': 'Reação do mercado', 'fechamento.yml': 'Fechamento do dia', 'copom-pagina.yml': 'Página do Copom', 'bcb.yml': 'Dados do Banco Central', 'ptax.yml': 'PTAX do Banco Central', 'focus-semanal.yml': 'Focus semanal do Banco Central', 'coerencia-noturna.yml': 'Coerência noturna da home', 'repor-dias.yml': 'Repor dias', 'resumo-dono.yml': 'Resumo do dono', 'kit.yml': 'Kit do dia',
          'lembrete.yml': 'Lembrete', 'checar-resultados.yml': 'Conferir resultados', 'telegram.yml': 'Contagem do Telegram', 'termo.yml': 'Termômetro',
          'sinais.yml': 'Sinais da manhã', 'primeira-tela.yml': 'Teste da primeira tela', 'instagram.yml': 'Instagram', 'antes.yml': 'Antes do dado', 'coletor-cvm.yml': 'Coletor CVM',

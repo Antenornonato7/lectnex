@@ -84,7 +84,10 @@ def barras(res):
             out.append(b)
     m = res.get('meta') or {}
     p, t = m.get('regularMarketPrice'), m.get('regularMarketTime')
-    if p and t and out and out[-1]['d'] == datetime.fromtimestamp(t, BRT).date().isoformat():
+    dia = datetime.fromtimestamp(t, BRT).date().isoformat() if p and t else ''
+    if out and dia > out[-1]['d'] and m.get('regularMarketVolume'):   # de madrugada o Yahoo ainda não fechou a barra do último pregão
+        out.append({'d': dia, 'c': p, 'h': p, 'l': p, 'v': 0})
+    if out and dia == out[-1]['d']:
         b = out[-1]
         b.update(c=p, h=max(b['h'], m.get('regularMarketDayHigh') or 0, p), l=min(b['l'], m.get('regularMarketDayLow') or 1e18, p),
                  v=max(b['v'], m.get('regularMarketVolume') or 0))

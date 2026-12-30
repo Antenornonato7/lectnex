@@ -1,0 +1,28 @@
+# Aba Bolsa: preço, volume, faixa do ano e dividendos de todas as ações com balanço na CVM, e o quadro do filtro de ações.
+name: Todas as ações
+
+on:
+  # horário: definido em coletor/relogio.py (workflow "Relógio")
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bolsa-dia
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - name: Coletar
+        run: python3 coletor/bolsa_dia.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lectnex-bot"
+          git config user.email "lectnex-bot@users.noreply.github.com"
+          git add data/bolsa-todas.json
+          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "bolsa: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
