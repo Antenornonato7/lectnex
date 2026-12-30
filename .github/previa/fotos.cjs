@@ -16,7 +16,7 @@ const CAL = { eventos: [{ data: '2027-01-08', hora: '10h30', pais: 'US', evento:
         await p.route('**/data/calendario.json*', r => r.fulfill({ json: CAL }));
         await p.clock.setFixedTime(new Date(agora));
         try {
-            await p.goto(B + 'index.html'); await p.waitForSelector('#lx-next .lx-mp-rev', { timeout: 20000 }); await p.waitForTimeout(700);
+            await p.goto(B + 'futuros.html');   // na página inicial a faixa não aparece (o quadro do dia ocupa o lugar) await p.waitForSelector('#lx-next .lx-mp-rev', { timeout: 20000 }); await p.waitForTimeout(700);
             const f = `${O}${nome}-${tema === 'dark' ? 'escuro' : 'claro'}-${q}.png`, vp = p.viewportSize();
             await p.screenshot({ path: f, clip: { x: 0, y: 0, width: vp.width, height: Math.min(vp.height, 420) } }); console.log(f);
             if (q[0] === '2' && tema === 'dark') { await p.click('#lx-next .lx-mp-rev'); await p.waitForSelector('#rv:not([data-espera])', { timeout: 20000 }); await p.waitForSelector('#rv-graf svg'); await p.waitForTimeout(500); await p.screenshot({ path: `${O}${nome}-escuro-4-depois-do-toque.png` }); }
