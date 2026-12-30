@@ -6,11 +6,10 @@ setTimeout(() => { console.log('::error::Passou de 9 minutos: parado.'); process
     const TELAS = [['computador', 'chromium', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['android', 'chromium', devices['Pixel 7']], ['iphone', 'webkit', { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]];
     for (const [nome, motor, o] of TELAS) for (const tema of ['dark', 'light']) {
         const { defaultBrowserType, ...x } = o;
-        const c = await nav[motor].newContext({ ...x, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
+        const c = await nav[motor].newContext({ ...x, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', bypassCSP: true });   // sem isto o WebKit pede os arquivos de localhost por https
         await c.addInitScript(t => { try { localStorage.setItem('lectnex-theme', t); localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } }, tema);
         await c.addInitScript(() => addEventListener('unhandledrejection', e => console.log('REJEITADA: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason))));
-        const p = await c.newPage(); if (motor === 'webkit') { p.on('requestfailed', r => console.log('FALHOU', r.url().slice(0, 120), r.failure() && r.failure().errorText)); p.on('response', r => { if (r.url().startsWith(B) && /\.(js|html)/.test(r.url())) console.log('RESP', r.status(), r.url().slice(21, 90)); }); p.on('console', m => console.log('CONSOLE', m.type(), m.text().slice(0, 300))); }
-        p.on('console', m => { if (m.type() === 'error' || /REJEITADA/.test(m.text())) console.log(nome, tema, m.text().slice(0, 600)); }); p.on('pageerror', e => { console.log(`::error::${nome} ${tema}: ${e.message}`); process.exitCode = 1; });
+        const p = await c.newPage(); p.on('console', m => { if (m.type() === 'error' || /REJEITADA/.test(m.text())) console.log(nome, tema, m.text().slice(0, 600)); }); p.on('pageerror', e => { console.log(`::error::${nome} ${tema}: ${e.message}`); process.exitCode = 1; });
         await p.route(u => !u.href.startsWith(B), r => r.abort()); await p.clock.install({ time: new Date('2026-12-30T11:30:00-03:00') });
         const foto = async (arq, sel) => { const f = `${O}${nome}-${tema === 'dark' ? 'escuro' : 'claro'}-${arq}.png`; if (sel) await p.locator(sel).screenshot({ path: f }); else await p.screenshot({ path: f, fullPage: true }); console.log(f); };
         try {
