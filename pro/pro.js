@@ -2700,3 +2700,30 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     abrirCasca();
     verificar();
 })();
+
+/* Tabelas mais largas que a tela (celular): a primeira coluna fica parada enquanto os números rolam, e a borda direita esmaece
+   enquanto houver coluna escondida. A regra é geral: vale para qualquer tabela do PRO que não caiba, sem mexer em cada tela. */
+(function () {
+    const rolador = t => { for (let a = t.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return a; } return null; };
+    const rgba = c => { const m = (c || '').match(/[\d.]+/g) || [0, 0, 0, 0]; return [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; };
+    // cor de fundo que o olho vê atrás de um elemento: sobe pelos pais somando as transparências até achar um fundo cheio
+    function fundo(el) { const cam = []; for (let a = el; a; a = a.parentElement) { const c = rgba(getComputedStyle(a).backgroundColor); if (c[3] > 0) cam.push(c); if (c[3] >= .99) break; }
+        let r = rgba(getComputedStyle(document.body).backgroundColor); if (cam.length && cam[cam.length - 1][3] >= .99) r = cam.pop();
+        for (let i = cam.length - 1; i >= 0; i--) { const c = cam[i]; r = [0, 1, 2].map(k => c[k] * c[3] + r[k] * (1 - c[3])); }
+        return `rgb(${r.slice(0, 3).map(Math.round).join(',')})`; }
+    const medir = r => { r.classList.toggle('lx-mais', r.scrollWidth - r.clientWidth - r.scrollLeft > 4); r.classList.toggle('lx-rolou', r.scrollLeft > 2); };
+    function varrer() {
+        const m = document.getElementById('main'); if (!m) return; const estreita = window.innerWidth <= 860, vistos = new Set();
+        m.querySelectorAll('table').forEach(t => { const r = estreita && t.offsetParent ? rolador(t) : null, larga = !!r && r.scrollWidth > r.clientWidth + 4;
+            if (!larga) { t.classList.remove('lx-fixa'); return; }
+            vistos.add(r); r.classList.add('lx-rola'); if (!r._lxRola) { r._lxRola = true; r.addEventListener('scroll', () => medir(r), { passive: true }); } medir(r);
+            const c1 = t.rows[0] && t.rows[0].cells[0], c2 = t.tBodies[0] && t.tBodies[0].rows[0] && t.tBodies[0].rows[0].cells[0];
+            if (!c1 || (!t.classList.contains('lx-fixa') && getComputedStyle(c1).position === 'sticky')) return;   // já tem coluna fixa própria
+            if (!t.classList.contains('lx-fixa')) { t.style.setProperty('--lx-fixa-bgh', fundo(c1)); t.style.setProperty('--lx-fixa-bg', fundo(c2 || c1)); t.classList.add('lx-fixa'); } });
+        m.querySelectorAll('.lx-rola').forEach(r => { if (!vistos.has(r)) r.classList.remove('lx-rola', 'lx-mais', 'lx-rolou'); });
+    }
+    let t0 = 0; const agendar = () => { clearTimeout(t0); t0 = setTimeout(varrer, 120); };
+    const ligar = () => { new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true }); window.addEventListener('resize', agendar); agendar(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+})();
+

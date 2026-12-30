@@ -1665,3 +1665,20 @@ html[data-tema="claro"] .d-eixo { fill: #53657D; }
 .d-hora-neg .d-hb-c { margin-bottom: 14px; }
 .d-hb small span { opacity: .75; }
 @media (max-width: 480px) { .d-hb small span { display: none; } .d-hb-c b { font-size: 9px; } }
+
+/* ---- Tabelas largas no celular: primeira coluna fixa e borda direita esmaecida enquanto há coluna escondida ---- */
+@media (max-width: 860px) {
+  .lx-fixa tr > :first-child { position: sticky; left: 0; z-index: 1; background-color: var(--lx-fixa-bg, var(--panel)); }
+  .lx-fixa thead tr > :first-child { background-color: var(--lx-fixa-bgh, var(--lx-fixa-bg, var(--panel))); }
+  /* a coluna para na borda de dentro da caixa: esta faixa tampa a margem da esquerda, para o que rolou não aparecer numa fresta */
+  .lx-fixa tr > :first-child::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 28px; background: inherit; }
+  .lx-rolou .lx-fixa tr > :first-child { box-shadow: 8px 0 8px -8px rgba(0, 0, 0, .55); }
+  .lx-mais { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  .so-larga { display: none; }
+}
+/* ---- Lectnex AI: o botão fica no cabeçalho em qualquer tela (nada flutua sobre os números) ---- */
+html[data-tema] .ia-top { display: inline-grid !important; place-items: center; }
+html[data-tema] .ia-top svg { width: 20px; height: 20px; }
+html[data-tema] .ia-fab { display: none !important; }
+@media (min-width: 861px) { html[data-tema] .ia-chat { bottom: 44px; } }
+
