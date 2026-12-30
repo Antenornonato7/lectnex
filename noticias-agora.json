@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T17:58-03:00",
+  "atualizado_em": "2026-12-30T18:00-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     167981.0
+     167968.0
     ]
    ]
   },
@@ -780,11 +780,11 @@
     ],
     [
      "17:55",
-     5.7154
+     5.7161
     ],
     [
-     "17:58",
-     5.7149
+     "18:00",
+     5.7151
     ]
    ],
    "antes": [
@@ -1199,7 +1199,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.09
+    "dolar30": -0.08
    },
    {
     "hora": "17:40",
@@ -1795,18 +1795,15 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T17:58-03:00",
+ "atualizado_em": "2026-12-30T18:00-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
   "Bloomberg Línea",
   "CNBC",
   "Estadão",
-  "Exame",
   "Folha",
-  "InfoMoney",
-  "Money Times",
-  "Valor"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1814,40 +1811,6 @@
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/maioria-dos-membros-do-fed-considera-necessaria-a-continuidade-da-alta-de-juros-nos-eua-em-2027.shtml",
    "publicado": "2026-12-30T17:40-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar fecha último pregão do ano em alta e acumula ganho de 4,39% em 2026",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcnZ1Q09CYkVheko1Ykl5S0prWFZTT1o4UVBGdXZuR2J1N1l1Sjk3SGlicUhGVGN4NnE1Q1dKXzdHNEZZVk9RYzZnS2t3SEJKQndnSmxjc215M2lYTlluMWd4NDNKMG9ObGpDeHdEb0pkOW9qdHRRUTZ6VXpMR1BrR3RZQ055dFJqVzNGV2w0TWFSRlRCYXpLVzJrYnNMaWZxU04zZFJQZE5GRERBdmhCWFNHODFTQQ?oc=5",
-   "publicado": "2026-12-30T17:30-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar avança no último pregão do ano e sobe 4,39% contra o real em 2026",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkVTdDJJeE8zQmVpUGFySDVjSGdLOGFIbjllV01Rb0dEZ1haM1F2YUVvdVRjVVJmdHpvSGpTVlVtbGtkWlJGN0JfZHlnSk9UMjNUNUl3S0VmNGswOEZZaFhwb1NxTk9yNTdXOTM3b3BGMDZablJxYmtpQnc4WUIwY3F1WXk3ZGgzQ0xJRmJzZGhTaHExOFQzZi1vbXM5NEdZNjJ1WFN6TzdvdURLSGtsTzVITVJvUmhPaFlfcy1xbDlWM1JFVnNuX01FZEloX2_SAd4BQVVfeXFMTWRPbUxjQXdUWk90dndHR2NwZjZnWGtLUHR2QWM4emZjbEZkWnNFUGFNQm9zWnZ5YWRsOEtoUm1MVFRvT1g0SUxDQjVBT2ZDZFZLdlJweFdnejc5TGlzcWVBRlV3UVN2amVMWkJJMFF6bElzRGFMb1UyWm5NTF9rU1djeE1TaDlEQUc4TkR1alowbTlfeXh6WEZKVzVVcVJEUEZvU3dlNVZPOGRNeEVMbVdqQ2JoalpGVXFydzVDazFQd3NoNWRTWV8yc0JFODZzZmxhV1ViVDZWNGtDVWdR?oc=5",
-   "publicado": "2026-12-30T17:22-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros recuam com Caged fraco, mas ata do Fed limita queda",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR1NrdFRpRE9ibFZkYmZpNG1YSUQ3Y3U0ajZWbGZwMVJ5Vl9vbnJINWtkSG1XQllGZF85eE95YVFCQVJ5aTRKMU0xYTIzZTZWVWNxX25nRzVRdWo0MGV1Q2o0QW9GZTdhaXJQOERNOVVfV3FKanZmNUktWndxekVONDdmd2I4UzdpeGxJaWJnNzgwaE1KUDdQLWZ3LU1wRHBXOHVIVkc2OWQ0VURMdlBKYVRhY3BfUnA2M0JrMlBoTdIBzgFBVV95cUxNT1VuaGs5MXlQbnRGdVEtbzA1VmZabE1WZGlXSXByZFpKM3RGUm5tSndad2MxME5Bb01tbWhreW5hbG9LZkhBTGZpVkwxZVc0UHdXMGlBaHplVEtqeWRDZUJPZ1Jqa1BUVUpHNVpGZTlYMGJvX0dsLXVESzZYYVNmM3VWQkRBNkc1WTVWVXAtWXotdVpPVDNuTG0tNHRrRG5DZlRVYlB3ZGlHU3FUdGRGUnZydjlEM1I1dUJuSDN2SXBuSjdJZXMtOHFQeHI5dw?oc=5",
-   "publicado": "2026-12-30T17:20-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1880,17 +1843,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
-   "publicado": "2026-12-30T16:45-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
@@ -1899,17 +1851,6 @@
    "ativos": [
     "WDO",
     "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ouro cai com dólar forte e expectativa de juros mais altos nos EUA",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMFNoeUVNY0pqQjA0NGZTX01Qc3ZYdHFFbkhNUDBld01zeEhxWFNUV0txLTdpSVdSaEdjU3VjTTJqMEN2TVFWWlVUZTh3Ylc3T0RrZ1NwZFJGZnUwU2dDWnktenQ2Y3dwazFTNTBNb18xRXRUNUZpNGF4SlN3SllpQnRyOVkwMkhPTWVUOURfV1l2bHV5RmlYZ1ZmUEhIVFN6azR2RXNHY0RtQnFWRXFqWk5KMHJSNkI1RlhKRUFBb2h1d9IB0AFBVV95cUxPcmxFeERnNjczTjR5ZzZ4RndqT1g2OUs3VkFZdzhLNkozam9HOElBMWlTXzU2N2JKZVA2cDlJaE5CRWdITDRGOGh5VXRGUFRUWFRRTHkxV1hHYm0tMmZxTmhpZ0hKelJJakN6UW4tc2Y4WVJ4amlSd1hEdEpRTHBSYWFrQ0VJX2NHOXAzc2ZqdnZmTElMbkFkNFp4TkFCeksxbXh6U3FkRk9fNUF6MUN0d2w2cmhKMURzVXpFMzVKVUg5bkU4S0hGUlFXM1VXZDZV?oc=5",
-   "publicado": "2026-12-30T16:01-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
    ],
    "tickers": []
   },
