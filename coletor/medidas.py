@@ -46,7 +46,7 @@ def barras(tk):
     q, m, out = r['indicators']['quote'][0], r.get('meta') or {}, []
     dia = lambda t: datetime.fromtimestamp(t, BRT).date().isoformat()
     for t, o, h, l, c, v in zip(r.get('timestamp') or [], q['open'], q['high'], q['low'], q['close'], q['volume']):
-        if c is None:
+        if not c:
             continue
         b = (dia(t), o or c, h or c, l or c, c, v or 0)
         if out and out[-1][0] == b[0]:
