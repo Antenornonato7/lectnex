@@ -23,7 +23,7 @@ SITE = 'https://lectnex.com.br/'
 AVISO = 'Vigia do site'   # título das frases curtas que o Relógio lê e põe no e-mail
 MAX_FRASES = 5
 R = os.path.join(os.path.dirname(__file__), '..')
-FIXAS = ['index.html', 'macro.html', 'acoes.html', 'futuros.html', 'ferramentas.html', 'copom.html', 'hoje.html', 'sobre.html',
+FIXAS = ['index.html', 'macro.html', 'acoes.html', 'futuros.html', 'risco-diario.html', 'ferramentas.html', 'copom.html', 'hoje.html', 'sobre.html',
          'calculadora-ir-day-trade.html', 'glossario.html', 'manchetes.html', 'pro/index.html',
          'assets/lectnex-core.js', 'assets/lectnex-home.js', 'assets/lectnex-pregao.js',
          'assets/lectnex.css', 'assets/tailwind.css', 'sw.js', 'pro/pro.js', 'pro/config.js', 'pro/sw.js']

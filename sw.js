@@ -8,7 +8,7 @@
    v5 (30/12/2026): página nova aparece no primeiro clique depois de publicada (tests/pagina_nova.cjs). */
 const CACHE = 'lectnex-v5';
 const ESPERA = 4000;   // página: quanto esperar a rede antes de abrir a cópia do aparelho, se houver
-const PAGINAS = ['./', 'index.html', 'macro.html', 'futuros.html', 'acoes.html', 'ferramentas.html', 'sobre.html', 'glossario.html', 'data/dias/indice.json'];
+const PAGINAS = ['./', 'index.html', 'macro.html', 'futuros.html', 'acoes.html', 'ferramentas.html', 'risco-diario.html', 'sobre.html', 'glossario.html', 'data/dias/indice.json'];
 
 self.addEventListener('install', e => {
     e.waitUntil(caches.open(CACHE).then(c => c.addAll(PAGINAS.map(u => new Request(u, { cache: 'no-cache' })))).catch(() => { }).then(() => self.skipWaiting()));

@@ -23,13 +23,13 @@ CX, CY, CW, CH = 90, 470, 900, 1080  # janela do "celular"
 
 # chave, página, seletor do print, gancho (pergunta que a pessoa já se faz), promessa curta, hashtags extras
 FERRAMENTAS = [
-    ('risco', 'futuros.html#risco', '#risco', 'Quantos contratos de mini índice cabem na sua conta?',
+    ('risco', 'risco-diario.html#risco', '#risco', 'Quantos contratos de mini índice cabem na sua conta?',
      'A calculadora de risco responde em segundos: contratos, stop em reais e quanto da conta você arrisca.', '#gestaoderisco'),
     ('ir', 'calculadora-ir-day-trade.html', 'main', 'Quanto de imposto você paga no day trade?',
      'Coloque o resultado do mês e veja o IR, o DARF e o prejuízo para compensar.', '#impostoderenda'),
     ('ponto', 'valor-do-ponto-mini-indice-mini-dolar.html', 'main', 'Quanto vale 1 ponto do WIN e do WDO em reais?',
      'Digite os pontos e veja na hora quanto ganha ou perde por contrato.', '#minidolar'),
-    ('plano', 'futuros.html#plano', '#plano', 'Você entra no pregão com um plano ou no improviso?',
+    ('plano', 'risco-diario.html#plano', '#plano', 'Você entra no pregão com um plano ou no improviso?',
      'O Plano do Dia junta eventos, contrato vigente e seu limite de perda numa tela só.', '#disciplina'),
     ('hoje', 'hoje.html', 'main', 'O que mexeu no mercado hoje, minuto a minuto?',
      'O gráfico do Ibovespa e do dólar com as manchetes marcadas na hora em que saíram.', '#noticias'),
@@ -37,7 +37,7 @@ FERRAMENTAS = [
      'As próximas datas, o último pregão e a contagem regressiva para virar de contrato.', '#minidolar'),
     ('agenda', 'index.html#eventos', '#eventos', 'Qual notícia pode mexer no mercado hoje?',
      'A agenda do dia com o horário de cada dado e o que costuma acontecer com WIN e WDO.', '#agendaeconomica'),
-    ('diario', 'futuros.html#diario', '#diario', 'Você anota seus trades? Quem anota erra menos.',
+    ('diario', 'risco-diario.html#diario', '#diario', 'Você anota seus trades? Quem anota erra menos.',
      'Um diário de trades grátis no navegador, ligado à calculadora de IR.', '#diariodetrade'),
 ]
 

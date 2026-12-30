@@ -104,7 +104,7 @@ def boas_vindas():
         '<b>No site</b>',
         f'• <a href="{SITE}">Mercado Hoje</a>: calendário, mapa da bolsa e notícias',
         f'• <a href="{SITE}#pregao">Modo Pregão</a>: tela única para deixar aberta no celular',
-        f'• <a href="{SITE}futuros.html#plano">Plano do Dia e Diário de Trades</a>',
+        f'• <a href="{SITE}risco-diario.html#plano">Plano do Dia e Diário de Trades</a>',
         f'• <a href="{SITE}#leitura">Leitura do Dia por e-mail</a>',
         '',
         '<i>Conteúdo educacional. Não é recomendação de investimento. Operar derivativos envolve risco de perdas.</i>'])

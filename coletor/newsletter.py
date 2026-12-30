@@ -52,8 +52,8 @@ def corpo(d):
     blocos.append(H.botao('ABRIR O TERMINAL LECTNEX →', SITE + '?utm_source=newsletter&utm_medium=email'))
     # Dica do dia: um "comece por aqui" em rodízio, para quem acabou de chegar descobrir uma ferramenta por dia (de graça, sem automação paga)
     import datetime as _dt
-    DICAS = [('Calculadora de risco', 'Antes de entrar, saiba quantos contratos cabem na sua conta e quanto custa o stop em reais.', 'futuros.html#risco'),
-             ('Plano do Dia', 'Eventos do dia, contrato vigente e o seu limite de perda numa tela só, antes da abertura.', 'futuros.html#plano'),
+    DICAS = [('Calculadora de risco', 'Antes de entrar, saiba quantos contratos cabem na sua conta e quanto custa o stop em reais.', 'risco-diario.html#risco'),
+             ('Plano do Dia', 'Eventos do dia, contrato vigente e o seu limite de perda numa tela só, antes da abertura.', 'risco-diario.html#plano'),
              ('O que mexeu hoje', 'O gráfico do Ibovespa e do dólar com cada manchete marcada no horário em que saiu.', 'hoje.html'),
              ('Glossário do trader', '67 termos explicados com exemplo em reais: ajuste diário, PTAX, rolagem e mais.', 'glossario.html'),
              ('Comunidade no Discord', 'Desafio diário SUBIU ou CAIU e um lugar para tirar dúvidas.', 'https://discord.gg/kM6YcQA82P')]
