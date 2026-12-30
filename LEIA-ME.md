@@ -119,7 +119,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 - Página: `assets/lectnex-revisao.js` e `.css`, junto de `lectnex-noticias.css`. Testes: `tests/revisao.py` e `tests/revisao.cjs`.
 - Ligação com "Quando sai o dado": `futuros.html?dado=payroll#dado` abre o quadro no payroll, e ele leva à página. Sem placar de acerto.
 - Para outro dado, inclua o tipo em `ASSUNTO` no script.
-- Aviso na véspera: até 36 h antes do payroll, a faixa de dado forte do topo leva à página ("últimas vezes →"), e o alerta do celular
+- Aviso na véspera: até 36 h antes do payroll, a faixa de dado forte do topo leva à página ("últimas vezes →"), o payroll da lista de eventos da página inicial ganha "Ver as últimas vezes", e o alerta do celular
   "Dado forte em 5 min" abre nela. Os dois mapas ficam em `LX.REVISAO` (`assets/lectnex-core.js`) e `REVISAO` (`coletor/push.py`): dado novo entra nos dois.
 
 ## Arquivo da Leitura (leitura/)

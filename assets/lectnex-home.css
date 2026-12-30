@@ -107,6 +107,7 @@
 .lx-hm-lista .lx-hm-vazio { display: block; font-size: 14px; color: var(--ed-muted); }
 .lx-hm-eventos .lx-hm-lista { min-height: 180px; } .lx-hm-eventos .lx-hm-lista li { padding: 9px 0; }
 .lx-hm-saiu { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 12.5px; line-height: 18px; color: var(--ed-text); } .lx-hm-espera { color: var(--ed-warning); font-weight: 600; }
+.lx-hm-rev { display: inline-flex; align-items: center; min-height: 24px; font-size: 12.5px; font-weight: 700; color: var(--lx-accent-text); } .lx-hm-rev:hover { text-decoration: underline; }
 .lx-hm-evpe a { display: inline-flex; align-items: center; min-height: 34px; font-size: 13px; font-weight: 600; color: var(--ed-accent); }
 .lx-hm-antes { margin-top: 4px; font-size: 13px; } .lx-hm-antes summary { cursor: pointer; font-weight: 600; color: var(--ed-accent); padding: 6px 0; } .lx-hm-antes li { display: grid; grid-template-columns: 50px 1fr 1fr; gap: 10px; padding: 4px 0; } .lx-hm-antes b { font-weight: 600; }
 .lx-hm-push { align-items: center; gap: 6px; min-height: 36px; font-size: 13px; font-weight: 600; color: var(--ed-accent); text-align: left; }

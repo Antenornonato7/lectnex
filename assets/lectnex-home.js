@@ -381,8 +381,10 @@
         $('ev-lista').innerHTML = lista.length ? lista.map(({ e }) => {
             const s = LX.statusEvento(e, agora), h = temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia';
             const saiu = s.estado === 'divulgado' ? `<span class="lx-hm-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="lx-hm-saiu lx-hm-espera">aguardando o número</span>' : '';
+            // dado com página de revisão que ainda não saiu (payroll): atalho para as últimas vezes, minuto a minuto
+            const rev = s.estado !== 'divulgado' && (LX.REVISAO || {})[e.tipo] ? `<a class="lx-hm-rev" href="${LX.REVISAO[e.tipo]}">Ver as últimas vezes ›</a>` : '';
             const reac = LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e));   // o que Ibovespa e dólar fizeram nos 30 min seguintes, ~45 min depois do dado
-            return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}${reac}</div>${selo(e.importancia || 1)}</li>`;
+            return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}${rev}${reac}</div>${selo(e.importancia || 1)}</li>`;
         }).join('') : `<li class="lx-hm-vazio">${MKT.cal ? 'Nada marcado na agenda dos próximos dias.' : 'Agenda indisponível agora.'}</li>`;
         $('ev-pe').innerHTML = resto > 0 ? `<a href="semana/">+${resto} de peso menor na agenda ›</a>` : '';
         antes(usaHoje);

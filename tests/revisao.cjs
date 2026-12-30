@@ -50,6 +50,12 @@ let falhas = 0; const ok = (c, t) => { console.log(`${c ? '✅' : '❌'} ${t}`);
     }
     const o = await nova(1440, 900); await o.clock.setFixedTime(new Date('2027-01-07T20:00:00-03:00')); await o.route('**/data/calendario.json*', r => r.fulfill({ json: ev('ipca', 'IPCA (dez)') }));
     await o.goto(`${BASE}/sobre.html`); await o.waitForSelector('#lx-next a'); ok(await o.getAttribute('#lx-next a', 'href') === 'semana/' && await o.locator('.lx-mp-rev').count() === 0, 'faixa de outro dado continua indo para a agenda'); await o.context().close();
+    // página inicial (lá a faixa não aparece): o payroll da lista de eventos ganha o atalho, na véspera e no dia
+    for (const [quando, agora] of [['na véspera', '2027-01-07T20:00:00-03:00'], ['no dia', '2027-01-08T09:00:00-03:00']]) {
+        const h = await nova(390, 844); await h.clock.setFixedTime(new Date(agora)); await h.route('**/data/calendario.json*', r => r.fulfill({ json: ev('payroll', 'Payroll, criação de vagas (dez)') }));
+        await h.goto(`${BASE}/index.html`); await h.waitForSelector('#ev-lista .lx-hm-rev');
+        ok(await h.getAttribute('#ev-lista .lx-hm-rev', 'href') === 'revisao-payroll.html' && await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !h.erros.length, `página inicial, ${quando}: o payroll da lista leva à revisão`); await h.context().close();
+    }
     const s = await nova(390, 844); await s.route('**/data/revisao-payroll.json*', r => r.fulfill({ status: 404, body: '' })); await s.goto(`${BASE}/revisao-payroll.html`); await s.waitForSelector('#rv:not([data-espera])');
     ok(/não chegaram agora/.test(await s.innerText('#rv-graf')) && !s.erros.length, 'sem o arquivo de preços, a página avisa'); await s.context().close();
     await b.close(); console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo'); process.exitCode = falhas ? 1 : 0;
