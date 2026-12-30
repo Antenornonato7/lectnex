@@ -134,8 +134,9 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
       if (OUT) await p.screenshot({ path: `${OUT}/pro-div-1440.png`, fullPage: true });
       await p.goto(BASE + '/pro/#/favoritos'); await p.waitForTimeout(800);
       await p.fill('#fv-cod', 'aapl'); await p.fill('#fv-nota', 'comprar abaixo de 180'); await p.click('#fv-form button[type=submit]'); await p.waitForTimeout(900);
-      await p.keyboard.press('Control+k'); await p.fill('#search-q', 'petr4'); { const r = await p.textContent('#search-res'); r.includes('Adicionar PETR4 aos favoritos') ? ok('busca oferece "Adicionar PETR4 aos favoritos"') : erro('busca favoritos: ' + r); }
-      await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
+      await p.keyboard.press('Control+k'); await p.fill('#search-q', 'petr4'); { const r = await p.textContent('#search-res'); r.includes('Adicionar PETR4 aos favoritos') ? ok('busca oferece "Adicionar PETR4 aos favoritos"') : erro('busca favoritos: ' + r);
+        /^\s*Abrir PETR4/.test(r) ? ok('busca: Enter abre a Página da ação') : erro('busca, 1ª linha: ' + r.slice(0, 80)); }
+      await p.locator('#search-res button', { hasText: 'Adicionar PETR4' }).click(); await p.waitForTimeout(1200);
       { const tx = await p.textContent('#fv-tab'), nota = await p.inputValue('.fv-nota[data-cod="AAPL"]');
         tx.includes('AAPL') && tx.includes('US$ 200,00') && tx.includes('PETR4') && tx.includes('na carteira') && nota === 'comprar abaixo de 180' ? ok('Favoritos: AAPL US$ 200 com anotação e PETR4 (na carteira)') : erro('favoritos: ' + tx.replace(/\s+/g, ' ').slice(0, 700)); }
       if (OUT) await p.screenshot({ path: `${OUT}/pro-fav-1440.png`, fullPage: true });
