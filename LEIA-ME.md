@@ -112,13 +112,15 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 - Workflow **Reação aos dados** (`coletor/reacao.py`): dias úteis 12h41 e 19h41 mede a variação do Ibovespa à vista (proxy do WIN) e do dólar à vista (proxy do WDO) nos 30 min após cada dado com resultado → `data/reacoes.json`. O preço "de antes" é o da barra de 5 min que termina até a hora do dado; a barra que começa nessa hora já traz a reação (`preco_antes`, usado também nas manchetes e no fechamento; teste em `tests/reacao_barras.py`). Até 30/12/2026 a conta usava a barra errada: `coletor/refazer_reacoes.py` refez os números, e a cópia dos antigos está em `data/arquivo/reacoes-conta-antiga.json`. Cotações de 5 min do Yahoo Finance (host query2; o query1 bloqueia o GitHub). Guarda só a variação calculada. O agrupamento usa o campo `tipo` do calendário (lista no manual da Leitura).
 
-## Revisão do Pregão (revisao-payroll.html, 30/12/2026)
+## Revisão do Pregão (revisao-payroll.html e revisao-cpi.html, 30/12/2026)
 
 - Fase 1: só o payroll, dentro da aba Notícias. `scripts/revisao_dado.py` (no workflow **Reação aos dados**) grava `data/revisao-payroll.json` com as últimas
   8 divulgações que têm preço de 5 min (`data/dias` e `data/sim`), usando `preco_antes` e `var` de `coletor/reacao.py`. O dado do dia entra depois do fechamento.
 - Página: `assets/lectnex-revisao.js` e `.css`, junto de `lectnex-noticias.css`. Testes: `tests/revisao.py` e `tests/revisao.cjs`.
 - Ligação com "Quando sai o dado": `futuros.html?dado=payroll#dado` abre o quadro no payroll, e ele leva à página. Sem placar de acerto.
-- Para outro dado, inclua o tipo em `ASSUNTO` no script.
+- Fase 2: CPI dos EUA (`revisao-cpi.html`, `data/revisao-cpi-eua.json`). A página é a mesma: o `<main data-tipo="cpi-eua">` diz qual dado, e o nome no texto vem de `N` em `lectnex-revisao.js`.
+  Vez que veio "em linha" ganha a cor neutra e entra na frase como "perto do esperado".
+- Para outro dado: tipo em `ASSUNTO` no script, nome em `N`, cópia da página com `data-tipo`, `ABA_DA_PAGINA` e busca no núcleo, `REV` em `lectnex-winwdo.js`, atalho em `hoje.html`, sitemap, listas dos testes e o `git add` de `reacao.yml`.
 - Aviso na véspera: até 36 h antes do payroll, a faixa de dado forte do topo leva à página ("últimas vezes →"), o payroll da lista de eventos da página inicial ganha "Ver as últimas vezes", e o alerta do celular
   "Dado forte em 5 min" abre nela. Os dois mapas ficam em `LX.REVISAO` (`assets/lectnex-core.js`) e `REVISAO` (`coletor/push.py`): dado novo entra nos dois.
 

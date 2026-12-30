@@ -643,7 +643,7 @@
         { key: 'noticias', href: 'hoje.html', label: 'Notícias', cel: 'Notícias', icon: 'ph-newspaper' }
     ];
     // Notícias entrou no lugar de Ferramentas (30/12/2026). As calculadoras seguem em ferramentas.html, fora do menu: busca, rodapé e WIN & WDO.
-    const ABA_DA_PAGINA = { hoje: 'noticias', manchetes: 'noticias', 'revisao-payroll': 'noticias' };
+    const ABA_DA_PAGINA = { hoje: 'noticias', manchetes: 'noticias', 'revisao-payroll': 'noticias', 'revisao-cpi': 'noticias' };
     // Lectnex Flow: ondas estáticas, desenhadas uma vez, atrás do conteúdo das faixas de abertura (.lx-hero)
     LX.flow = function () {
         const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
@@ -766,6 +766,7 @@
         ['pag', 'COPOM', 'Copom: o que esperar', 'Expectativa, cenários e reação de juros, dólar e bolsa', 'copom.html', 'ph-bank', 'copom selic decisao juros reuniao banco central comunicado'],
         ['pag', 'HOJE', 'Notícias', 'Os assuntos do dia e a hora de cada manchete no gráfico', 'hoje.html', 'ph-newspaper', 'noticias o que mexeu hoje grafico noticia preco reacao manchete intraday'],
         ['pag', 'PAYROLL', 'Payroll nas últimas vezes', 'O dólar e o Ibovespa antes e depois do emprego dos EUA', 'revisao-payroll.html', 'ph-chart-line', 'payroll emprego eua revisao do pregao reacao dolar ibovespa dado'],
+        ['pag', 'CPI', 'CPI dos EUA nas últimas vezes', 'O dólar e o Ibovespa antes e depois da inflação dos EUA', 'revisao-cpi.html', 'ph-chart-line', 'cpi inflacao eua estados unidos revisao do pregao reacao dolar ibovespa dado'],
         ['pag', 'NEWS', 'Notícias do mercado', 'As manchetes de maior impacto', 'index.html#noticias', 'ph-newspaper', 'noticias manchetes agora'],
         ['pag', 'ARQUIVO', 'Arquivo de manchetes', 'Como o Ibovespa e o dólar reagiram a cada notícia', 'manchetes.html', 'ph-archive', 'arquivo manchetes historico noticia reacao copom payroll inflacao petrobras padrao'],
         ['pag', 'LEITURA', 'Arquivo da Leitura do Dia', 'Uma página por pregão, com o que moveu o mercado', 'leitura/', 'ph-book-open', 'leitura do dia arquivo resumo'],
@@ -1234,9 +1235,10 @@
     LX.calFlag = CAL_FLAG; LX.calArrow = CAL_ARROW;
     // Dado que tem página de revisão (as últimas vezes, minuto a minuto): a faixa leva para ela em vez da agenda. O alerta do celular
     // faz o mesmo em coletor/push.py (REVISAO).
-    LX.REVISAO = { payroll: 'revisao-payroll.html' };
+    LX.REVISAO = { payroll: 'revisao-payroll.html', 'cpi-eua': 'revisao-cpi.html', 'cpi-nucleo-eua': 'revisao-cpi.html' };
+    const REV_CURTO = { payroll: 'Payroll', 'cpi-eua': 'CPI dos EUA', 'cpi-nucleo-eua': 'CPI dos EUA' };
     // nome do dado na faixa: inteiro no computador e só o começo ("Payroll") no celular, para o atalho "últimas vezes" caber
-    const nomeFaixa = (e, curto) => curto ? `<span class="hidden sm:inline">${LX.esc(e.evento)}</span><span class="sm:hidden">${LX.esc(e.evento.split(/[,(—:]/)[0].trim())}</span>` : LX.esc(e.evento);
+    const nomeFaixa = (e, curto) => curto ? `<span class="hidden sm:inline">${LX.esc(e.evento)}</span><span class="sm:hidden">${LX.esc(REV_CURTO[e.tipo] || e.evento.split(/[,(—:]/)[0].trim())}</span>` : LX.esc(e.evento);
     // Faixa com altura fixa criada junto com o cabeçalho: preencher depois não empurra a página (CLS)
     const NB_BASE = 'h-[26px] bg-slate-100 dark:bg-lect-cardDark border-b border-slate-200 dark:border-lect-borderDark font-mono text-[11px]';
     // Só reserva o espaço quando a faixa vai aparecer: em pregão ou pré-abertura, ou se na última visita havia dado forte

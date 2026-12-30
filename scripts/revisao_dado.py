@@ -1,4 +1,4 @@
-"""Revisão do Pregão → data/revisao-<tipo>.json (página revisao-payroll.html).
+"""Revisão do Pregão → data/revisao-<tipo>.json (páginas revisao-payroll.html e revisao-cpi.html).
 
 As últimas divulgações do dado com o pregão guardado de 5 em 5 min: o caminho do dólar e do Ibovespa de 30 min antes a 2 h depois,
 contado do último preço antes do dado, a variação em 5 e em 30 min, o dólar do dia inteiro e as manchetes que citam o dado.
@@ -19,7 +19,8 @@ import reacao as R  # noqa: E402
 
 ANTES, DEPOIS, MAXIMO = 30, 120, 8
 # título (sem acento, minúsculo) que fala do dado; o segundo tira o emprego do Brasil
-ASSUNTO = {'payroll': (r'payroll|\bemprego|desemprego|mercado de trabalho|\bvagas\b', r'\bcaged\b|\bpnad\b|\bibge\b')}
+ASSUNTO = {'payroll': (r'payroll|\bemprego|desemprego|mercado de trabalho|\bvagas\b', r'\bcaged\b|\bpnad\b|\bibge\b'),
+           'cpi-eua': (r'\bcpi\b|inflacao.*\b(eua|estados unidos|americana)\b|\b(eua|estados unidos)\b.*inflacao', r'\bipca|\bibge\b|\bigp')}
 
 
 def limpo(s):
@@ -64,6 +65,11 @@ def manchetes(m, tipo):
     return saida
 
 
+def curto(s):
+    """O número como cabe na tabela: '−0,1% no mês (núcleo: +0,2%); 12 meses: 3,7%' vira '−0,1% (núcleo +0,2%)'."""
+    return re.sub(r'\s+no mês', '', (s or '').split(';')[0]).replace('núcleo: ', 'núcleo ').strip() or None
+
+
 def vez(r):
     m, t0 = pregao(r['data']), R.hora_ev(r)
     if not m or not t0 or not (m.get('dolar') or {}).get('pontos') or not (m.get('ibov') or {}).get('pontos'):
@@ -75,7 +81,7 @@ def vez(r):
     dia = [p for p in dia if p[0] <= '17:00']  # o dólar à vista fecha às 17h
     if of.get('valor') and dia and dia[-1][0] == '17:00':
         dia[-1][1] = of['valor']
-    return {'data': r['data'], 'hora': r['hora'], 'saiu': r.get('resultado'), 'esperado': r.get('consenso'), 'surpresa': r.get('surpresa'),
+    return {'data': r['data'], 'hora': r['hora'], 'saiu': curto(r.get('resultado')), 'esperado': curto(r.get('consenso')), 'surpresa': r.get('surpresa'),
             'dolar5': R.var(dolar, t0, 5)[0], 'dolar30': d30, 'ibov30': i30[0], 'ibov_abertura': bool(i30[1]),
             'dolar': caminho(dolar, t0), 'ibov': caminho(ibov, t0),
             'dia': {'anterior': m['dolar'].get('anterior'), 'pontos': dia}, 'tem_manchetes': bool(m.get('marcadores')), 'manchetes': manchetes(m, tipo=r['tipo'])}

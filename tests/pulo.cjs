@@ -15,7 +15,7 @@ const BASE = (process.argv[2] || 'http://localhost:8766').replace(/\/$/, '');
 const LIMITE = +(process.env.PULO_LIMITE || 0.08);
 const ultimaLeitura = () => { try { return 'leitura/' + fs.readdirSync('leitura').filter(f => /^\d{4}-\d\d-\d\d\.html$/.test(f)).sort().pop(); } catch (_) { return null; } };
 const PAGINAS = ['index.html', 'hoje.html', 'futuros.html', 'risco-diario.html', 'macro.html', 'acoes.html', 'ferramentas.html', 'ferramentas.html?tab=trade', 'sobre.html', 'comece.html', 'glossario.html',
-    'valor-do-ponto-mini-indice-mini-dolar.html', 'calculadora-ir-day-trade.html', 'leitura/index.html', ultimaLeitura(), 'semana/index.html', 'glossario/rolagem.html', 'acoes/petr4.html', 'copom.html', 'manchetes.html', 'revisao-payroll.html']
+    'valor-do-ponto-mini-indice-mini-dolar.html', 'calculadora-ir-day-trade.html', 'leitura/index.html', ultimaLeitura(), 'semana/index.html', 'glossario/rolagem.html', 'acoes/petr4.html', 'copom.html', 'manchetes.html', 'revisao-payroll.html', 'revisao-cpi.html']
     .filter(f => f && fs.existsSync(f.split('?')[0]) && (!process.env.PULO_PAGINAS || process.env.PULO_PAGINAS.split(',').includes(f)));
 const TELAS = [['celular', 390, 844], ['computador', 1440, 900]];
 const dia = sabado => { const d = new Date(Date.now() - 3 * 36e5); do d.setUTCDate(d.getUTCDate() + 1); while (sabado ? d.getUTCDay() !== 6 : d.getUTCDay() % 6 === 0); return d.toISOString().slice(0, 10); };

@@ -1,7 +1,7 @@
 // Revisão do payroll (revisao-payroll.html), 30/12/2026: resumo, próximo, gráfico, botões, tabela, o dia com as manchetes, ligação com WIN & WDO.
 // Uso: servir a pasta do site e rodar `node tests/revisao.cjs [http://localhost:8766]`.
 const { chromium } = require('playwright'), fs = require('node:fs');
-const BASE = (process.argv[2] || 'http://localhost:8766').replace(/\/$/, ''), D = JSON.parse(fs.readFileSync('tests/dados/revisao-payroll.json', 'utf8')), N = D.vezes.length;
+const BASE = (process.argv[2] || 'http://localhost:8766').replace(/\/$/, ''), D = JSON.parse(fs.readFileSync('tests/dados/revisao-payroll.json', 'utf8')), N = D.vezes.length, C = JSON.parse(fs.readFileSync('tests/dados/revisao-cpi-eua.json', 'utf8'));
 let falhas = 0; const ok = (c, t) => { console.log(`${c ? '✅' : '❌'} ${t}`); if (!c) { falhas++; console.log(`::error::${t}`); } };
 (async () => {
     const b = await chromium.launch();
@@ -10,7 +10,7 @@ let falhas = 0; const ok = (c, t) => { console.log(`${c ? '✅' : '❌'} ${t}`);
         await c.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } });
         const p = await c.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message));
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
-        await p.route('**/data/revisao-payroll.json*', r => r.fulfill({ json: D }));
+        await p.route('**/data/revisao-payroll.json*', r => r.fulfill({ json: D })); await p.route('**/data/revisao-cpi-eua.json*', r => r.fulfill({ json: C }));
         await p.clock.setFixedTime(new Date('2026-12-30T11:30:00-03:00')); return p;
     };
     const abre = async (p, u) => { await p.goto(`${BASE}/${u}`, { waitUntil: 'load' }); await p.waitForSelector('#rv:not([data-espera])', { timeout: 15000 }); await p.waitForSelector('#rv-graf svg'); };
@@ -55,6 +55,30 @@ let falhas = 0; const ok = (c, t) => { console.log(`${c ? '✅' : '❌'} ${t}`);
         const h = await nova(390, 844); await h.clock.setFixedTime(new Date(agora)); await h.route('**/data/calendario.json*', r => r.fulfill({ json: ev('payroll', 'Payroll, criação de vagas (dez)') }));
         await h.goto(`${BASE}/index.html`); await h.waitForSelector('#ev-lista .lx-hm-rev');
         ok(await h.getAttribute('#ev-lista .lx-hm-rev', 'href') === 'revisao-payroll.html' && await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !h.erros.length, `página inicial, ${quando}: o payroll da lista leva à revisão`); await h.context().close();
+    }
+    // CPI dos EUA (fase 2): a mesma página com outro dado e a cor neutra para o que veio em linha
+    for (const [tela, w, h] of [['computador', 1440, 900], ['tablet', 820, 1100], ['Android', 412, 839], ['iPhone', 390, 844], ['celular pequeno', 340, 640]]) {
+        const p = await nova(w, h); await abre(p, 'revisao-cpi.html');
+        ok(await p.evaluate(() => { window.scrollTo(400, 0); const r = window.scrollX; window.scrollTo(0, 0); return !r && document.documentElement.scrollWidth <= document.documentElement.clientWidth; }), `CPI, ${tela}: nada passa da largura da tela`);
+        ok(await p.locator(w < 1024 ? '#lx-tabbar a[aria-current="page"]' : '.lx-nav a[aria-current="page"]').innerText() === 'Notícias', `CPI, ${tela}: a aba Notícias fica marcada`);
+        ok(await p.locator('#rv-graf .rv-ln:not(.fechada)').count() === C.vezes.length && await p.locator('#rv-linhas tr').count() === C.vezes.length, `CPI, ${tela}: ${C.vezes.length} linhas no gráfico e na tabela`);
+        ok(await p.evaluate(() => [...document.querySelectorAll('.rv-tab th,.rv-tab td')].every(e => e.scrollWidth <= e.clientWidth + 8)), `CPI, ${tela}: a tabela não corta número`);
+        ok(!p.erros.length, `CPI, ${tela}: sem erro de JavaScript ${p.erros.join(' | ')}`); await p.context().close();
+    }
+    const c = await nova(1440, 900); await abre(c, 'revisao-cpi.html');
+    ok(/Próximo CPI: quarta, 13\/1\/2027, às 10h30/.test(await c.innerText('#rv-prox')), `próximo CPI: ${await c.innerText('#rv-prox')}`);
+    ok(/com o CPI acima do esperado; com ele abaixo, .*; com ele perto, /.test(await c.innerText('#rv-frase')) && !/payroll/i.test(await c.innerText('#rv-frase')), `resumo do CPI: ${await c.innerText('#rv-frase')}`);
+    ok(await c.locator('#rv-graf .linha .rv-ln:not(.fechada)').count() === C.vezes.filter(v => v.surpresa === 'em linha').length && await c.locator('#rv-leg span').count() === 3 && /● perto do esperado/.test(await c.innerText('#rv-t-nota')), 'o que veio em linha tem cor própria, legenda e nota');
+    ok(!/payroll/i.test(await c.innerText('#rv h1') + await c.innerText('#rv-nota')) && /CPI, 10h30/.test(await c.innerText('#rv-d-graf')) && /Manchetes sobre o CPI/.test(await c.innerText('#rv-manch')), 'a página fala do CPI, não do payroll');
+    ok(/Ibovespa e do dólar à vista/.test(await c.innerText('main')) && /não prova que ele foi a causa/.test(await c.innerText('main')), 'CPI: os dois avisos estão na página');
+    ok(await c.locator('#dia .nt-pino').count() >= 1 && await c.locator('#dia .nt-pino').count() === await c.locator('#rv-manch li').count(), 'CPI: cada manchete tem o seu número no gráfico');
+    await c.click('.rv-links a[href^="futuros.html"]'); await c.waitForSelector('.ww-q-rev'); ok(await c.locator('#ww-q-tipos [data-t="cpi-eua"][aria-pressed="true"]').count() === 1 && await c.getAttribute('.ww-q-rev', 'href') === 'revisao-cpi.html', 'CPI: o link abre "Quando sai o dado" no CPI, e o quadro leva de volta');
+    await c.goto(`${BASE}/hoje.html`); ok(await c.locator('a.nt-rev[href="revisao-cpi.html"]').isVisible() && await c.locator('a.nt-rev').count() === 2, 'Notícias tem os dois atalhos');
+    await c.goto(`${BASE}/revisao-payroll.html`); ok(await c.locator('.rv-links a[href="revisao-cpi.html"]').count() === 1, 'a página do payroll leva à do CPI'); ok(!c.erros.length, `CPI: sem erro de JavaScript ${c.erros.join(' | ')}`); await c.context().close();
+    for (const [tela, w] of [['computador', 1440], ['iPhone', 390], ['celular pequeno', 340]]) for (const [quando, agora] of [['na véspera, no pregão', '2027-01-12T12:00:00-03:00'], ['5 min antes', '2027-01-13T10:25:00-03:00']]) {
+        const f = await nova(w, 844); await f.clock.setFixedTime(new Date(agora)); await f.route('**/data/calendario.json*', r => r.fulfill({ json: { eventos: [{ data: '2027-01-13', hora: '10h30', pais: 'US', evento: 'Inflação ao consumidor — CPI (dez, BLS)', importancia: 3, tipo: 'cpi-eua', impacto: { wdo: 'volatil', win: 'volatil' } }] } }));
+        await f.goto(`${BASE}/sobre.html`); await f.waitForSelector('#lx-next .lx-mp-rev'); const r = await f.locator('#lx-next .lx-mp-rev').boundingBox();
+        ok(await f.locator('#lx-next a[href="revisao-cpi.html"]').count() === 1 && r && r.x + r.width <= w && !f.erros.length, `CPI, ${tela}, ${quando}: a faixa leva à revisão do CPI e cabe na tela`); await f.context().close();
     }
     const s = await nova(390, 844); await s.route('**/data/revisao-payroll.json*', r => r.fulfill({ status: 404, body: '' })); await s.goto(`${BASE}/revisao-payroll.html`); await s.waitForSelector('#rv:not([data-espera])');
     ok(/não chegaram agora/.test(await s.innerText('#rv-graf')) && !s.erros.length, 'sem o arquivo de preços, a página avisa'); await s.context().close();
