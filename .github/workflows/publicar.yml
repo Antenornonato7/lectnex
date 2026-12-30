@@ -109,6 +109,7 @@ jobs:
           python3 tests/csp_guarda.py
           python3 tests/segredos_guarda.py
           python3 tests/coletor_cotacoes.py
+          python3 tests/bolsa_dia.py
           python3 tests/publicacao_parada.py
           python3 tests/vigia_dominios.py
           python3 tests/vigia_aviso.py
