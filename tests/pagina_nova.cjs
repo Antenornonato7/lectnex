@@ -30,7 +30,8 @@ const confere = (nome, ok, extra) => { console.log(`${ok ? 'ok  ' : 'ERRO'} ${no
     const versao = (x = p) => x.evaluate(() => (document.querySelector('meta[name=publicacao]') || {}).content);
     const menu = async (x, alvo) => { await x.click(`header a[href$="${alvo}"]`); await x.waitForURL('**/' + alvo); await x.waitForTimeout(400); };
     await ir('index.html', 0);
-    await p.evaluate(() => navigator.serviceWorker.ready.then(() => navigator.serviceWorker.controller || new Promise(ok => navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }))));
+    p.on('crash', () => console.log('a página caiu'));
+    for (let i = 0; i < 40; i++) { if (await p.evaluate(async () => !!navigator.serviceWorker && !!navigator.serviceWorker.controller && !!await caches.match('macro.html'))) break; await p.waitForTimeout(250); }
     await ir('macro.html'); await ir('acoes.html');
     const aberta = await c.newPage(); await aberta.goto(U + 'futuros.html'); await aberta.waitForTimeout(400);
     pedidos.length = 0; await ir('macro.html');
