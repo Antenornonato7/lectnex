@@ -70,7 +70,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
         { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
-            ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
+            ['fundamentos', 'Página da ação', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
             ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
         { id: 'ai', secao: 'il', nome: 'Laboratório', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
             ['assistente', 'Lectnex AI', 6], ['backtest', 'Backtests', 5], ['quantlab', 'Análise quantitativa', 5], ['documentos', 'Documentos', 6], ['importacao', 'Importação', 2], ['alertas', 'Central de alertas', 6]] },
@@ -92,7 +92,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         dividendos: ['Calendário (data com, ex e pagamento), histórico, yield on cost, projeção separada do que foi anunciado'],
         'renda-fixa': ['Títulos, vencimentos, taxas e marcação'], internacional: ['Ativos em dólar, câmbio e exposição por país'],
         importacao: ['Notas de corretagem e extratos (PDF, CSV, XLSX), começando pela Santander Toro', 'Prévia com nota de confiança por campo, detecção de duplicidade, confirmação e desfazer', 'Leitura no próprio navegador/servidor; nada enviado automaticamente a terceiros'],
-        fundamentos: ['Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
+        fundamentos: ['Análise fundamentalista: gráfico de velas, médias, preço justo, comparar, dividendos, manchetes, diretores e a sua posição na mesma ação', 'Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
         fiis: ['P/VP, DY, vacância, liquidez, cotistas, rendimentos e taxas, quando houver fonte'], etfs: ['Índice, taxa, composição, tracking difference e tracking error'],
         screener: ['Filtros combináveis e salvos, exportação, LECTNEX SCORE com pesos configuráveis e metodologia aberta'], rankings: ['Ordenação por múltiplos critérios normalizados por setor'],
         comparador: ['Empresas lado a lado, com médias do setor'], valuation: ['Graham, Bazin, DCF, Gordon, múltiplos, reverse DCF e sensibilidade, com fórmulas e premissas à vista'],
@@ -2577,7 +2577,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const tk = q.trim().toUpperCase().replace(/\.SA$/, '');
         const fvOp = { t: `Adicionar ${tk} aos favoritos`, sub: favLista().some(x => x.cod === tk) ? 'já está na lista · abrir' : 'Favoritos', go: () => { favAdd(tk, ''); location.hash = '#/favoritos'; render(); } };
         // código da B3 (PETR4, HGLG11) vem primeiro; ticker curto dos EUA (AAPL) entra no fim, para não atrapalhar a busca por palavras
-        if (/^[A-Z]{4}\d{1,2}B?$/.test(tk)) resB = [fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
+        if (/^[A-Z][A-Z0-9]{3}\d{1,2}B?$/.test(tk)) resB = [{ t: `Abrir ${tk}`, sub: 'Página da ação', go: () => { location.hash = '#/fundamentos?tk=' + tk; } }, fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
         selB = 0;
         $('search-res').innerHTML = resB.map((x, i) => `<li><button data-i="${i}" class="${i === 0 ? 'sel' : ''}"><span>${esc(x.t)}</span><span class="muted small">${esc(x.sub)}</span></button></li>`).join('') || '<li class="muted small" style="padding:8px">Nada encontrado.</li>';
         $('search-res').querySelectorAll('button').forEach(b => b.onclick = () => { fecharBusca(); resB[+b.dataset.i].go(); });

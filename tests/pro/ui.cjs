@@ -190,7 +190,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         if (dl) { const fs = require('fs'), cam = await dl.path(), j = JSON.parse(fs.readFileSync(cam, 'utf8')); j.app === 'Lectnex PRO' && j.tabelas.pro_movimentacoes.length === 6 && j.tabelas.pro_trades.length === 14 && j.prefs ? ok('backup .json com 6 movimentações, 14 operações e preferências') : erro('backup: conteúdo ' + Object.keys(j.tabelas || {})); }
         else erro('backup não baixou'); }
       // Research
-      for (const [aba, txt] of [['fundamentos', 'Indicadores × mediana do setor'], ['screener', 'LECTNEX SCORE'], ['rankings', 'Top'], ['comparador', 'Mediana'], ['valuation', 'Sensibilidade do DCF'], ['resultados', 'Últimos resultados'], ['fiis', 'BTLG11'], ['etfs', 'Tracking difference']]) {
+      for (const [aba, txt] of [['fundamentos', 'Pontos fortes'], ['fundamentos?tk=PETR4&aba=balancos', 'Indicadores × mediana do setor'], ['screener', 'LECTNEX SCORE'], ['rankings', 'Top'], ['comparador', 'Mediana'], ['valuation', 'Sensibilidade do DCF'], ['resultados', 'Últimos resultados'], ['fiis', 'BTLG11'], ['etfs', 'Tracking difference']]) {
           await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
           const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
           if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });

@@ -126,6 +126,7 @@ jobs:
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1
           node tests/pro/mapa.cjs http://localhost:8770
+          node tests/pro/acao.cjs http://localhost:8770
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)

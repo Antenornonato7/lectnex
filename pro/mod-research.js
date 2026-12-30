@@ -1,4 +1,4 @@
-/* Lectnex PRO · Research: Análise fundamentalista, FIIs, ETFs, Screener, Rankings, Comparador, Valuation e Resultados.
+/* Lectnex PRO · Research: balanços e preço justo (usados na Página da ação), FIIs, ETFs, Screener, Rankings, Comparador, Valuation e Resultados.
    Fonte: demonstrações abertas da CVM (DFP e ITR), informes de FII da CVM, rendimentos da B3 e cotações do Yahoo, processados pelo robô
    "Fundamentos (CVM)" em data/fundamentos/. Metodologia à vista em cada aba. Nada aqui é recomendação de investimento. */
 (function () {
@@ -31,40 +31,23 @@
     const leg = (cor, t) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:12px;height:12px;background:${cor};display:inline-block;border-radius:2px"></span>${t}</span>`;
     const metodo = R => R && R.metodo ? `<details class="small muted" style="margin-top:10px"><summary>Metodologia</summary><p style="white-space:pre-line">${R.metodo.replace(/</g, '&lt;')}</p></details>` : '';
 
-    /* ---------- Análise fundamentalista ---------- */
-    MODS.push({
-        id: 'fundamentos',
-        async html(ctx) {
-            const R = await resumo(ctx); if (!R) return cab('Análise fundamentalista') + semDados();
-            const E = R.empresas, mi = minhas(ctx), padrao = E.find(e => mi.has(e.tk) || e.tks.some(t => mi.has(t))) || E[0];
-            const daRota = new URLSearchParams(location.hash.split('?')[1] || '').get('tk'); if (daRota) ctx.cache.fTk = daRota.toUpperCase().slice(0, 8);
-            const tk = (ctx.cache.fTk || padrao.tk).toUpperCase(), e = E.find(z => z.tk === tk || z.tks.includes(tk));
-            if (!e) return `${cab('Análise fundamentalista')}<div class="panel">Ativo: ${campoTk(ctx, 'fu-tk', tk, E)} <button class="btn btn-gold" id="fu-ir">Abrir</button></div><div class="empty">${ctx.esc(tk)} não está na base (só companhias abertas com ação negociada e demonstrações na CVM).</div>`;
-            const D = await detalhe(ctx, e.tk) || { anual: [], trimestral: [] };
-            const setor = E.filter(z => z.setor === e.setor), med = k => mediana(setor.map(z => z[k]));
-            const A = D.anual.map(a => Object.assign({ rot: String(a.ano) }, a)), T = D.trimestral.map(t => Object.assign({ rot: t.fim.slice(5, 7) === '03' ? '1T' + t.fim.slice(2, 4) : t.fim.slice(5, 7) === '06' ? '2T' + t.fim.slice(2, 4) : t.fim.slice(5, 7) === '09' ? '3T' + t.fim.slice(2, 4) : '4T' + t.fim.slice(2, 4) }, t));
-            const lin = (k, lbl) => `<tr><td>${lbl}</td><td class="r num"><b>${fmt(ctx, k, e[k])}</b></td><td class="r num muted">${fmt(ctx, k, med(k))}</td></tr>`;
-            return `${cab('Análise fundamentalista')}
-            <div class="panel" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">${campoTk(ctx, 'fu-tk', e.tk, E)} <button class="btn btn-gold" id="fu-ir" type="button">Abrir</button>
-                <div><b style="font-size:18px">${ctx.esc(e.nome)}</b> <span class="mono muted">${ctx.esc(e.tks.join(' · '))}</span><div class="small muted">${ctx.esc(e.setor)} · demonstrações até ${ctx.dBR(e.ref)}${e.fin ? ' · <b>empresa financeira</b>: EV, EBITDA e dívida não se aplicam' : ''}</div></div></div>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px">
-                ${kpi('Cotação', 'R$ ' + ctx.num(e.preco, 2), ctx.esc(e.tk))}${kpi('Valor de mercado', bi(ctx, e.mcap), '')}${kpi('P/L', x(ctx, e.pl), 'setor ' + x(ctx, med('pl')))}${kpi('P/VP', x(ctx, e.pvp), 'setor ' + x(ctx, med('pvp')))}
-                ${kpi('ROE', pc(ctx, e.roe), 'setor ' + pc(ctx, med('roe')))}${kpi('Dividend yield', pc(ctx, e.dy), '12 meses, pago')}${kpi('Margem líquida', pc(ctx, e.ml), '12 meses')}${kpi('Dív. líq./EBITDA', x(ctx, e.dlebitda), e.fin ? 'não se aplica' : 'setor ' + x(ctx, med('dlebitda')))}
-            </div>
-            <div class="grid g2" style="align-items:start;margin-bottom:14px">
-                <div class="panel"><h2>Anual</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, A, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro anuais')}</div>
-                <div class="panel"><h2>Trimestral</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, T, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro trimestrais')}</div>
-            </div>
-            <div class="grid g2" style="align-items:start">
-                <div class="panel" style="overflow-x:auto"><h2>Indicadores × mediana do setor <span class="src">${setor.length} EMPRESAS</span></h2><table><thead><tr><th></th><th class="r">${ctx.esc(e.tk)}</th><th class="r">Setor</th></tr></thead><tbody>
-                    ${MET.filter(m => !['liq', 'mcap'].includes(m[0])).map(m => lin(m[0], m[1])).join('')}<tr><td>LPA · VPA · DPA</td><td class="r num" colspan="2">${ctx.num(e.lpa, 2)} · ${ctx.num(e.vpa, 2)} · ${ctx.num(e.dpa, 2)}</td></tr></tbody></table></div>
-                <div class="panel" style="overflow-x:auto"><h2>Demonstrações anuais</h2><table><thead><tr><th></th>${A.map(a => `<th class="r">${a.rot}</th>`).join('')}<th class="r">12 meses</th></tr></thead><tbody>
-                    ${[['receita', 'Receita líquida'], ['ebit', 'EBIT'], ['lucro', 'Lucro líquido'], ['da', 'Depreciação e amortização'], ['divs', 'Dividendos e JCP pagos'], ['ativo', 'Ativo total'], ['pl', 'Patrimônio líquido'], ['divida', 'Dívida bruta'], ['caixa', 'Caixa e aplicações']].map(([k, n]) => `<tr><td>${n}</td>${A.map(a => `<td class="r num ${k === 'lucro' ? ctx.cls(a[k]) : ''}">${a[k] == null ? '—' : ctx.num(a[k] / 1e6, 0)}</td>`).join('')}<td class="r num">${D.ttm && D.ttm[k] != null ? ctx.num(D.ttm[k] / 1e6, 0) : D.balanco && D.balanco[k] != null ? ctx.num(D.balanco[k] / 1e6, 0) : '—'}</td></tr>`).join('')}</tbody></table>
-                    <p class="small muted" style="margin:8px 0 0">Em R$ milhões. Demonstrações consolidadas da CVM (DFP e ITR).</p></div>
-            </div>${metodo(R)}`;
-        },
-        ligar(ctx) { const b = ctx.$('fu-ir'); if (b) { const go = () => { ctx.cache.fTk = ctx.$('fu-tk').value.trim().toUpperCase(); if (location.hash.includes('?')) history.replaceState(null, '', '#/fundamentos'); ctx.render(); }; b.onclick = go; ctx.$('fu-tk').onkeydown = e => { if (e.key === 'Enter') go(); }; } }
-    });
+    /* ---------- Balanços: gráficos, indicadores × setor e demonstrações (aba da Página da ação, mod-acao.js) ---------- */
+    function balancosCorpo(ctx, E, e, D) {
+        const setor = E.filter(z => z.setor === e.setor), med = k => mediana(setor.map(z => z[k]));
+        const A = D.anual.map(a => Object.assign({ rot: String(a.ano) }, a)), T = D.trimestral.map(t => Object.assign({ rot: t.fim.slice(5, 7) === '03' ? '1T' + t.fim.slice(2, 4) : t.fim.slice(5, 7) === '06' ? '2T' + t.fim.slice(2, 4) : t.fim.slice(5, 7) === '09' ? '3T' + t.fim.slice(2, 4) : '4T' + t.fim.slice(2, 4) }, t));
+        const lin = (k, lbl) => `<tr><td>${lbl}</td><td class="r num"><b>${fmt(ctx, k, e[k])}</b></td><td class="r num muted">${fmt(ctx, k, med(k))}</td></tr>`;
+        return `<div class="grid g2" style="align-items:start;margin-bottom:14px">
+            <div class="panel"><h2>Anual</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, A, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro anuais')}</div>
+            <div class="panel"><h2>Trimestral</h2><div style="margin-bottom:6px">${leg('#3A5F8F', 'Receita')}${leg('var(--gold)', 'Lucro')}</div>${barras(ctx, T, ['receita', 'lucro'], ['#3A5F8F', 'var(--gold)'], 'Receita e lucro trimestrais')}</div>
+        </div>
+        <div class="grid g2" style="align-items:start">
+            <div class="panel" style="overflow-x:auto"><h2>Indicadores × mediana do setor <span class="src">${setor.length} EMPRESAS</span></h2><table><thead><tr><th></th><th class="r">${ctx.esc(e.tk)}</th><th class="r">Setor</th></tr></thead><tbody>
+                ${MET.filter(m => !['liq', 'mcap'].includes(m[0])).map(m => lin(m[0], m[1])).join('')}<tr><td>LPA · VPA · DPA</td><td class="r num" colspan="2">${ctx.num(e.lpa, 2)} · ${ctx.num(e.vpa, 2)} · ${ctx.num(e.dpa, 2)}</td></tr></tbody></table></div>
+            <div class="panel" style="overflow-x:auto"><h2>Demonstrações anuais</h2><table><thead><tr><th></th>${A.map(a => `<th class="r">${a.rot}</th>`).join('')}<th class="r">12 meses</th></tr></thead><tbody>
+                ${[['receita', 'Receita líquida'], ['ebit', 'EBIT'], ['lucro', 'Lucro líquido'], ['da', 'Depreciação e amortização'], ['divs', 'Dividendos e JCP pagos'], ['ativo', 'Ativo total'], ['pl', 'Patrimônio líquido'], ['divida', 'Dívida bruta'], ['caixa', 'Caixa e aplicações']].map(([k, n]) => `<tr><td>${n}</td>${A.map(a => `<td class="r num ${k === 'lucro' ? ctx.cls(a[k]) : ''}">${a[k] == null ? '—' : ctx.num(a[k] / 1e6, 0)}</td>`).join('')}<td class="r num">${D.ttm && D.ttm[k] != null ? ctx.num(D.ttm[k] / 1e6, 0) : D.balanco && D.balanco[k] != null ? ctx.num(D.balanco[k] / 1e6, 0) : '—'}</td></tr>`).join('')}</tbody></table>
+                <p class="small muted" style="margin:8px 0 0">Em R$ milhões. Demonstrações consolidadas da CVM (DFP e ITR).</p></div>
+        </div>`;
+    }
 
     /* ---------- Screener (com LECTNEX SCORE) ---------- */
     const FATORES = [['valor', 'Valor (P/L, EV/EBIT, P/VP baixos)', [['pl', -1], ['evebit', -1], ['pvp', -1]]], ['qualidade', 'Qualidade (ROE, ROIC, margem)', [['roe', 1], ['roic', 1], ['ml', 1]]],
@@ -158,40 +141,48 @@
 
     /* ---------- Valuation ---------- */
     function dcf(base, g1, gp, k, anos) { let v = 0, f = base; for (let i = 1; i <= anos; i++) { f *= 1 + g1; v += f / Math.pow(1 + k, i); } return k > gp ? v + f * (1 + gp) / (k - gp) / Math.pow(1 + k, anos) : null; }
+    function valorCorpo(ctx, e) {
+        const P = Object.assign({ k: 14, g1: 5, gp: 3.5, anos: 5, bazin: 6, gGordon: 4, kGordon: 14 }, ctx.cache.vP || {});
+        const lpa = e.lpa, vpa = e.vpa, dpa = e.dpa, preco = e.preco;
+        const graham = lpa > 0 && vpa > 0 ? Math.sqrt(22.5 * lpa * vpa) : null, bazin = dpa > 0 ? dpa / (P.bazin / 100) : null;
+        const gordon = dpa > 0 && P.kGordon > P.gGordon ? dpa * (1 + P.gGordon / 100) / ((P.kGordon - P.gGordon) / 100) : null;
+        const dcfV = lpa > 0 ? dcf(lpa, P.g1 / 100, P.gp / 100, P.k / 100, P.anos) : null;
+        let gImpl = null; if (lpa > 0 && preco) { let lo = -0.5, hi = 1; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2, v = dcf(lpa, m, P.gp / 100, P.k / 100, P.anos); if (v == null || v > preco) hi = m; else lo = m; } gImpl = (lo + hi) / 2; if (gImpl > 0.99 || gImpl < -0.49) gImpl = null; }
+        const ks = [P.k - 2, P.k - 1, P.k, P.k + 1, P.k + 2], gs = [P.g1 - 4, P.g1 - 2, P.g1, P.g1 + 2, P.g1 + 4];
+        const linha = (n, v, f) => `<tr><td><b>${n}</b><div class="small muted">${f}</div></td><td class="r num">${v != null ? 'R$ ' + ctx.num(v, 2) : '—'}</td><td class="r num ${v != null ? ctx.cls(v - preco) : ''}">${v != null ? ctx.pct((v / preco - 1) * 100) : '—'}</td></tr>`;
+        const inp = (id, n, v) => `<label class="small">${n}<input data-vp="${id}" type="number" step="0.1" value="${v}"></label>`;
+        return `<div class="grid g2" style="align-items:start">
+        <div class="panel" style="overflow-x:auto"><h2>Preço justo por método <span class="lx-demo src">SIMULAÇÃO</span></h2><table><thead><tr><th>Método</th><th class="r">Valor</th><th class="r">× cotação</th></tr></thead><tbody>
+            ${linha('Graham', graham, '√(22,5 × LPA × VPA)')}${linha('Bazin', bazin, `DPA ÷ ${ctx.num(P.bazin, 1)}%`)}${linha('Gordon', gordon, `DPA × (1+g) ÷ (k − g), k ${ctx.num(P.kGordon, 1)}%, g ${ctx.num(P.gGordon, 1)}%`)}
+            ${linha('DCF (lucro por ação)', dcfV, `${P.anos} anos crescendo ${ctx.num(P.g1, 1)}% e perpetuidade ${ctx.num(P.gp, 1)}%, desconto ${ctx.num(P.k, 1)}%`)}</tbody></table>
+            <p style="margin:10px 0 0"><b>DCF reverso:</b> ${gImpl != null ? `a cotação de hoje embute crescimento do lucro de <b class="num">${ctx.num(gImpl * 100, 1)}% ao ano</b> por ${P.anos} anos (com desconto de ${ctx.num(P.k, 1)}% e perpetuidade de ${ctx.num(P.gp, 1)}%).` : 'não se aplica (lucro negativo ou fora da faixa).'}</p>
+            <p class="small muted" style="margin:8px 0 0">${e.fin ? 'Empresa financeira: Graham e DCF pelo lucro são aproximações; bancos costumam ser avaliados por P/VP × ROE. ' : ''}O DCF usa o lucro por ação como aproximação do fluxo de caixa livre do acionista. Métodos simples, sensíveis às premissas: servem para entender o que o preço supõe, não para dizer se compra.</p></div>
+        <div class="panel"><h2>Premissas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">${inp('k', 'Desconto k (% a.a.)', P.k)}${inp('g1', 'Crescimento g (% a.a.)', P.g1)}${inp('gp', 'Perpetuidade (% a.a.)', P.gp)}${inp('anos', 'Anos de crescimento', P.anos)}${inp('bazin', 'Yield mínimo Bazin (%)', P.bazin)}${inp('kGordon', 'k de Gordon (%)', P.kGordon)}${inp('gGordon', 'g de Gordon (%)', P.gGordon)}</div>
+            <button class="btn btn-gold" id="va-calc" type="button" style="margin-top:10px">Recalcular</button></div>
+        </div>
+        <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Sensibilidade do DCF <span class="src">DESCONTO × CRESCIMENTO</span></h2><table><thead><tr><th>k \\ g</th>${gs.map(g => `<th class="r">${ctx.num(g, 1)}%</th>`).join('')}</tr></thead><tbody>
+            ${ks.map(k => `<tr><td class="num">${ctx.num(k, 1)}%</td>${gs.map(g => { const v = lpa > 0 ? dcf(lpa, g / 100, P.gp / 100, k / 100, P.anos) : null; return `<td class="r num ${v != null ? ctx.cls(v - preco) : ''}" style="${k === P.k && g === P.g1 ? 'outline:1px solid var(--gold)' : ''}">${v != null ? ctx.num(v, 2) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Verde: valor acima da cotação; vermelho: abaixo. Moldura: premissas atuais.</p></div>`;
+    }
+    function valorLigar(ctx) {
+        const b = ctx.$('va-calc'); if (!b) return;
+        b.onclick = () => { const P = {}; document.querySelectorAll('[data-vp]').forEach(i => { P[i.dataset.vp] = Number(i.value); }); P.anos = Math.max(1, Math.min(20, Math.round(P.anos))); ctx.cache.vP = P; ctx.render(); };
+    }
     MODS.push({
         id: 'valuation',
         async html(ctx) {
             const R = await resumo(ctx); if (!R) return cab('Valuation') + semDados();
             const E = R.empresas, tk = (ctx.cache.vTk || ctx.cache.fTk || E[0].tk).toUpperCase(), e = E.find(z => z.tk === tk || z.tks.includes(tk)) || E[0];
-            const P = Object.assign({ k: 14, g1: 5, gp: 3.5, anos: 5, bazin: 6, gGordon: 4, kGordon: 14 }, ctx.cache.vP || {});
             const lpa = e.lpa, vpa = e.vpa, dpa = e.dpa, preco = e.preco;
-            const graham = lpa > 0 && vpa > 0 ? Math.sqrt(22.5 * lpa * vpa) : null, bazin = dpa > 0 ? dpa / (P.bazin / 100) : null;
-            const gordon = dpa > 0 && P.kGordon > P.gGordon ? dpa * (1 + P.gGordon / 100) / ((P.kGordon - P.gGordon) / 100) : null;
-            const dcfV = lpa > 0 ? dcf(lpa, P.g1 / 100, P.gp / 100, P.k / 100, P.anos) : null;
-            let gImpl = null; if (lpa > 0 && preco) { let lo = -0.5, hi = 1; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2, v = dcf(lpa, m, P.gp / 100, P.k / 100, P.anos); if (v == null || v > preco) hi = m; else lo = m; } gImpl = (lo + hi) / 2; if (gImpl > 0.99 || gImpl < -0.49) gImpl = null; }
-            const ks = [P.k - 2, P.k - 1, P.k, P.k + 1, P.k + 2], gs = [P.g1 - 4, P.g1 - 2, P.g1, P.g1 + 2, P.g1 + 4];
-            const linha = (n, v, f) => `<tr><td><b>${n}</b><div class="small muted">${f}</div></td><td class="r num">${v != null ? 'R$ ' + ctx.num(v, 2) : '—'}</td><td class="r num ${v != null ? ctx.cls(v - preco) : ''}">${v != null ? ctx.pct((v / preco - 1) * 100) : '—'}</td></tr>`;
-            const inp = (id, n, v) => `<label class="small">${n}<input data-vp="${id}" type="number" step="0.1" value="${v}"></label>`;
             return `${cab('Valuation')}
             <div class="panel" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">${campoTk(ctx, 'va-tk', e.tk, E)} <button class="btn btn-gold" id="va-ir" type="button">Abrir</button>
                 <div><b>${ctx.esc(e.nome)}</b> · cotação <b class="num">R$ ${ctx.num(preco, 2)}</b><div class="small muted">LPA ${ctx.num(lpa, 2)} · VPA ${ctx.num(vpa, 2)} · DPA (12 meses, pago) ${ctx.num(dpa, 2)} · lucro e dividendos dos últimos 12 meses</div></div></div>
-            <div class="grid g2" style="align-items:start">
-            <div class="panel" style="overflow-x:auto"><h2>Preço justo por método <span class="lx-demo src">SIMULAÇÃO</span></h2><table><thead><tr><th>Método</th><th class="r">Valor</th><th class="r">× cotação</th></tr></thead><tbody>
-                ${linha('Graham', graham, '√(22,5 × LPA × VPA)')}${linha('Bazin', bazin, `DPA ÷ ${ctx.num(P.bazin, 1)}%`)}${linha('Gordon', gordon, `DPA × (1+g) ÷ (k − g), k ${ctx.num(P.kGordon, 1)}%, g ${ctx.num(P.gGordon, 1)}%`)}
-                ${linha('DCF (lucro por ação)', dcfV, `${P.anos} anos crescendo ${ctx.num(P.g1, 1)}% e perpetuidade ${ctx.num(P.gp, 1)}%, desconto ${ctx.num(P.k, 1)}%`)}</tbody></table>
-                <p style="margin:10px 0 0"><b>DCF reverso:</b> ${gImpl != null ? `a cotação de hoje embute crescimento do lucro de <b class="num">${ctx.num(gImpl * 100, 1)}% ao ano</b> por ${P.anos} anos (com desconto de ${ctx.num(P.k, 1)}% e perpetuidade de ${ctx.num(P.gp, 1)}%).` : 'não se aplica (lucro negativo ou fora da faixa).'}</p>
-                <p class="small muted" style="margin:8px 0 0">${e.fin ? 'Empresa financeira: Graham e DCF pelo lucro são aproximações; bancos costumam ser avaliados por P/VP × ROE. ' : ''}O DCF usa o lucro por ação como aproximação do fluxo de caixa livre do acionista. Métodos simples, sensíveis às premissas: servem para entender o que o preço supõe, não para dizer se compra.</p></div>
-            <div class="panel"><h2>Premissas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">${inp('k', 'Desconto k (% a.a.)', P.k)}${inp('g1', 'Crescimento g (% a.a.)', P.g1)}${inp('gp', 'Perpetuidade (% a.a.)', P.gp)}${inp('anos', 'Anos de crescimento', P.anos)}${inp('bazin', 'Yield mínimo Bazin (%)', P.bazin)}${inp('kGordon', 'k de Gordon (%)', P.kGordon)}${inp('gGordon', 'g de Gordon (%)', P.gGordon)}</div>
-                <button class="btn btn-gold" id="va-calc" type="button" style="margin-top:10px">Recalcular</button></div>
-            </div>
-            <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Sensibilidade do DCF <span class="src">DESCONTO × CRESCIMENTO</span></h2><table><thead><tr><th>k \\ g</th>${gs.map(g => `<th class="r">${ctx.num(g, 1)}%</th>`).join('')}</tr></thead><tbody>
-                ${ks.map(k => `<tr><td class="num">${ctx.num(k, 1)}%</td>${gs.map(g => { const v = lpa > 0 ? dcf(lpa, g / 100, P.gp / 100, k / 100, P.anos) : null; return `<td class="r num ${v != null ? ctx.cls(v - preco) : ''}" style="${k === P.k && g === P.g1 ? 'outline:1px solid var(--gold)' : ''}">${v != null ? ctx.num(v, 2) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Verde: valor acima da cotação; vermelho: abaixo. Moldura: premissas atuais.</p></div>`;
+${valorCorpo(ctx, e)}`;
         },
         ligar(ctx) {
             const $ = ctx.$, b = $('va-ir'); if (!b) return;
             b.onclick = () => { ctx.cache.vTk = $('va-tk').value.trim().toUpperCase(); ctx.render(); };
-            $('va-calc').onclick = () => { const P = {}; document.querySelectorAll('[data-vp]').forEach(i => { P[i.dataset.vp] = Number(i.value); }); P.anos = Math.max(1, Math.min(20, Math.round(P.anos))); ctx.cache.vP = P; ctx.render(); };
+            valorLigar(ctx);
         }
     });
 
@@ -258,4 +249,5 @@
                 <p class="small muted" style="margin:8px 0 0">Último ano de fechamentos diários (Yahoo). Tracking difference = retorno do ETF − retorno do índice no período (inclui a taxa de administração e os custos). Tracking error = desvio-padrão anualizado da diferença diária. Índices em dólar convertidos pelo câmbio do dia; como o ETF fecha às 17h e o índice americano às 18h de Brasília, o tracking error diário fica inflado (compare o tracking difference). Índices sem série aberta (SMLL, IDIV, IFIX diário, IMA-B, cripto) ficam só com o retorno do ETF. Taxa de administração e composição: consulte o regulamento e a lâmina do gestor (não há fonte aberta padronizada).</p></div>`;
         }
     });
+    window.LXPRO_RESEARCH = { resumo, detalhe, MET, MK, fmt, mediana, barras, leg, bi, x, pc, metodo, balancosCorpo, valorCorpo, valorLigar, score, FATORES };
 })();
