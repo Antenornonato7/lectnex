@@ -163,7 +163,7 @@
         $('nt-lista').innerHTML = vis.length ? vis.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow"><span class="nt-l-h">${hh(x.hora)}</span><span class="nt-l-t"><strong>${esc(x.titulo)}</strong><span><i class="nt-l-hm" aria-hidden="true">${hh(x.hora)} · </i>${esc(x.fonte)}${x.impacto === 'alto' ? ' <em>Alto impacto</em>' : ''}</span></span><span class="nt-l-v"><i>Ibov</i>${pc(x.ibov30)}</span><span class="nt-l-v"><i>Dólar</i>${pc(x.dolar30)}</span></a></li>`).join('') : `<li class="nt-vazio">${S.alto && S.itens.length ? 'Nenhuma manchete de alto impacto neste dia.' : 'Nenhuma manchete neste dia ainda.'}</li>`;
         const b = $('nt-mais'); b.hidden = ord.length <= vis.length && !S.todas || ord.length <= 5; b.textContent = S.todas ? 'Mostrar menos' : `Ver as ${ord.length} manchetes${S.alto ? ' de alto impacto' : ' do dia'}`; b.setAttribute('aria-expanded', S.todas);
         document.querySelectorAll('[data-ordem]').forEach(e => e.setAttribute('aria-pressed', e.dataset.ordem === S.ordem)); $('nt-alto').setAttribute('aria-pressed', S.alto);
-        $('nt-arq-dia').hidden = !(S.dias.includes(S.dia) && S.dia !== hojeISO); $('nt-arq-dia').href = `manchetes/${S.dia}.html`;
+        $('nt-arq-dia').hidden = !(S.dias.includes(S.dia) && S.dia !== hojeISO); $('nt-arq-dia').href = $('nt-arq-dia').hidden ? 'manchetes.html' : `manchetes/${S.dia}.html`;   // a página do dia só existe depois do fechamento
     }
 
     function pauta() {
