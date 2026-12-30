@@ -1357,9 +1357,9 @@
     LX.reacaoDe = (mercado, e) => mercado && e && mercado.data === e.data && (mercado.dados || []).find(r => r.tipo === e.tipo && r.pais === e.pais && r.hora === e.hora) || null;
     LX.reacaoHTML = r => {
         if (!r) return '';
-        const v = (n, x) => x == null ? '' : `${n} <b class="${x > 0 ? 'lx-sobe' : x < 0 ? 'lx-cai' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}${LX.num(Math.abs(x), 2)}%</b>`;
-        const ib = v('Ibovespa', r.win), us = v('dólar', r.wdo);
-        return `<span class="lx-reac" title="O movimento depois do dado não prova que ele foi a causa. Ibovespa e dólar à vista, barras de 5 min do Yahoo Finance.">${r.abertura && ib ? `Na abertura: ${ib}${us ? ` · em 30 min: ${us}` : ''}` : `Em 30 min: ${[ib, us].filter(Boolean).join(' · ')}`}</span>`;
+        const v = (n, x, pt) => x == null ? '' : `<span class="lx-reac-p">${n} <b class="${x > 0 ? 'lx-sobe' : x < 0 ? 'lx-cai' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}${LX.num(Math.abs(x), 2)}%</b>${pt ? ' ·' : ''}</span>`;
+        const ib = v('Ibovespa', r.win, r.wdo != null), us = v('dólar', r.wdo);
+        return `<span class="lx-reac" title="O movimento depois do dado não prova que ele foi a causa. Ibovespa e dólar à vista, barras de 5 min do Yahoo Finance.">${r.abertura && ib ? `Na abertura: ${ib}${us ? ` em 30 min: ${us}` : ''}` : `Em 30 min: ${[ib, us].filter(Boolean).join(' ')}`}</span>`;
     };
     /* Primeira tela instantânea para quem volta: mostra na hora a última cópia guardada no aparelho (cache do service worker)
        e redesenha quando o dado novo chega, só se ele mudou. Cada dado já traz o próprio horário, então a cópia antiga

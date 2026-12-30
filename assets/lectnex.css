@@ -1090,3 +1090,4 @@ html:not(.dark) .ft-uma [class*="bg-emerald-500/15"] { color: #065F46; }
 /* reação de um dado de hoje (LX.reacaoHTML): agenda, plantão e eventos da home, "Quando sai o dado" */
 .lx-reac { display: block; font-size: 13px; line-height: 19px; color: var(--lx-text-secondary); } .lx-reac b { font-variant-numeric: tabular-nums; color: var(--lx-text); white-space: nowrap; }
 .lx-reac .lx-sobe { color: var(--lx-positive); } .lx-reac .lx-cai { color: var(--lx-negative); }
+.lx-reac-p { white-space: nowrap; }
