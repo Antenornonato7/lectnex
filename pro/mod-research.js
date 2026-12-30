@@ -37,6 +37,7 @@
         async html(ctx) {
             const R = await resumo(ctx); if (!R) return cab('Análise fundamentalista') + semDados();
             const E = R.empresas, mi = minhas(ctx), padrao = E.find(e => mi.has(e.tk) || e.tks.some(t => mi.has(t))) || E[0];
+            const daRota = new URLSearchParams(location.hash.split('?')[1] || '').get('tk'); if (daRota) ctx.cache.fTk = daRota.toUpperCase().slice(0, 8);
             const tk = (ctx.cache.fTk || padrao.tk).toUpperCase(), e = E.find(z => z.tk === tk || z.tks.includes(tk));
             if (!e) return `${cab('Análise fundamentalista')}<div class="panel">Ativo: ${campoTk(ctx, 'fu-tk', tk, E)} <button class="btn btn-gold" id="fu-ir">Abrir</button></div><div class="empty">${ctx.esc(tk)} não está na base (só companhias abertas com ação negociada e demonstrações na CVM).</div>`;
             const D = await detalhe(ctx, e.tk) || { anual: [], trimestral: [] };
@@ -62,7 +63,7 @@
                     <p class="small muted" style="margin:8px 0 0">Em R$ milhões. Demonstrações consolidadas da CVM (DFP e ITR).</p></div>
             </div>${metodo(R)}`;
         },
-        ligar(ctx) { const b = ctx.$('fu-ir'); if (b) { const go = () => { ctx.cache.fTk = ctx.$('fu-tk').value.trim().toUpperCase(); ctx.render(); }; b.onclick = go; ctx.$('fu-tk').onkeydown = e => { if (e.key === 'Enter') go(); }; } }
+        ligar(ctx) { const b = ctx.$('fu-ir'); if (b) { const go = () => { ctx.cache.fTk = ctx.$('fu-tk').value.trim().toUpperCase(); if (location.hash.includes('?')) history.replaceState(null, '', '#/fundamentos'); ctx.render(); }; b.onclick = go; ctx.$('fu-tk').onkeydown = e => { if (e.key === 'Enter') go(); }; } }
     });
 
     /* ---------- Screener (com LECTNEX SCORE) ---------- */

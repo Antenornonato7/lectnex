@@ -206,7 +206,7 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         await p.goto(BASE + '/pro/#/importacao'); await p.waitForTimeout(800); await p.setInputFiles('#im-file', cam); await p.waitForTimeout(600);
         const tx = await p.textContent('#im-prev'); tx.includes('já existe') && tx.includes('falta ativo') && tx.includes('Importar 2 lançamento') && tx.includes('ITSA4') ? ok('importação CSV: 2 prontas, 1 duplicada (PETR4), 1 sem ativo; ITSA4 será cadastrado') : erro('importação: ' + tx.replace(/\s+/g, ' ').slice(0, 400)); }
       // Market Intelligence
-      for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Por setor'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
+      for (const [aba, txt] of [['correlacoes', 'Matriz de correlação'], ['fluxo', 'Força relativa'], ['mapa', 'Quem puxou o Ibovespa'], ['regimes', 'Regime agora'], ['macro', 'Boletim Focus'], ['cenarios', 'Choques de dados'], ['premarket', 'Estudo: S&P forte']]) {
           await p.goto(BASE + '/pro/#/' + aba); await p.waitForTimeout(1300);
           const tx = await p.textContent('#main'); tx.includes(txt) && !tx.includes('O que esta aba vai ter') ? ok(`${aba}: "${txt}"`) : erro(`${aba}: ` + tx.slice(0, 200));
           if (OUT) await p.screenshot({ path: `${OUT}/pro-${aba}-1440.png`, fullPage: true });
