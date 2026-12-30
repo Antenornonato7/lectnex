@@ -18,3 +18,6 @@
 .fx-so{display:none}
 @media(max-width:860px){.fx-2,.fx-3,.fx-gr{grid-template-columns:minmax(0,1fr)}.fx-4{grid-template-columns:minmax(0,1fr);gap:18px}.fx-map{height:520px}.fx-bar .seg{width:100%;display:flex}.fx-bar .seg button{flex:1;min-height:38px;padding:6px 4px}.fx-bar .lbl{display:none}.fx-src{margin:0;width:100%}.fx-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}.fx-chip{min-height:38px}.fx-dk{display:none!important}.fx-so{display:block}.fx-ac .dir{margin:0}.fx-abas{overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}.fx-gr{gap:12px}
 .fx-ev{grid-template-columns:48px 1fr 1fr 1fr;gap:4px 10px}.fx-ev.cab{display:none}.fx-ev>div:nth-child(2){grid-column:2/-1}.fx-ev .v{text-align:left;font-size:12px}.fx-ev .v:nth-child(3){grid-column:2}.fx-ev .v:before{content:attr(data-r);display:block;font:500 11px var(--sans);color:var(--pro-text-3)}.fx-ev .r{grid-column:2/-1;text-align:left}}
+
+#main .fx #fx-vel svg,#main .fx .fx-gr svg{width:100%;height:auto;stroke-width:1;fill:none}#main .fx #fx-vel svg text,#main .fx .fx-gr svg text{stroke:none}#main .fx .fx-ac h2{font:700 26px/30px var(--mono);letter-spacing:0;color:var(--pro-text);text-transform:none}
+.fx-h small{white-space:nowrap}.fx-h h2{min-width:0}.fx-f div:first-child{gap:10px}#toasts,.toast{display:none!important}
