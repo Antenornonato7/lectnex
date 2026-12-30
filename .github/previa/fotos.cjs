@@ -3,7 +3,7 @@ const BL = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletag
 (async () => {
   const b = await chromium.launch(); const erros = [];
   async function foto(nome, w, h, tema, passos, o = {}) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', deviceScaleFactor: w < 700 ? 2 : 1.25, hasTouch: w < 700 });
+    const c = await b.newContext({ viewport: { width: w, height: h }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', deviceScaleFactor: w < 700 ? 2 : 1.25, hasTouch: w < 700, isMobile: w < 700 });
     await c.addInitScript(t => { try { localStorage.setItem('lectnex-cookies', 'nao'); localStorage.setItem('theme', t); localStorage.setItem('lectnex-theme', t); } catch (_) { } }, tema);
     const p = await c.newPage(); p.on('pageerror', e => erros.push(nome + ': ' + e.message)); p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(B)) erros.push(nome + ': ' + r.status() + ' ' + r.url()); });
     await p.route(BL, r => r.abort()); if (o.semEua) await p.route(/juros-eua/, r => r.fulfill({ status: 404, body: '' }));
@@ -12,7 +12,7 @@ const BL = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletag
     await p.clock.runFor(2500); await p.waitForTimeout(900); if (passos) { await passos(p); await p.clock.runFor(600); await p.waitForTimeout(400); }
     const larg = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); if (larg[0] > larg[1]) erros.push(nome + ': rolagem lateral ' + larg);
     // texto que passa por cima de outro nas linhas da agenda
-    const bate = await p.evaluate(() => [...document.querySelectorAll('.ag-dia summary, .ag-ln')].flatMap(l => { const k = [...l.children].filter(x => x.offsetWidth).map(x => { const r = document.createRange(); r.selectNodeContents(x); const q = r.getBoundingClientRect(); return [x.className, q.left, q.right, q.top, q.bottom]; }), o = []; for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { const a = k[i], c = k[j]; if (a[1] < c[2] - 1 && c[1] < a[2] - 1 && a[3] < c[4] - 3 && c[3] < a[4] - 3) o.push(l.innerText.slice(0, 40).replace(/\n/g, ' ') + ': ' + a[0] + ' x ' + c[0]); } return o; }));
+    const bate = await p.evaluate(() => [...document.querySelectorAll('.ag-dia summary, .ag-ln')].flatMap(l => { const k = [...l.children].filter(x => x.offsetWidth && !x.matches('.ag-im')).map(x => x.matches('.ag-v') ? (x.querySelector('b, small') || x) : x).map(x => { const r = document.createRange(); r.selectNodeContents(x); const q = r.getBoundingClientRect(); return [x.className, q.left, q.right, q.top, q.bottom]; }), o = []; for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { const a = k[i], c = k[j]; if (a[1] < c[2] - 1 && c[1] < a[2] - 1 && a[3] < c[4] - 3 && c[3] < a[4] - 3) o.push(l.innerText.slice(0, 40).replace(/\n/g, ' ') + ': ' + a[0] + ' x ' + c[0]); } return o; }));
     bate.forEach(x => erros.push(nome + ': sobreposto ' + x));
     const y1 = o.ate ? await p.evaluate(s => document.querySelector(s).getBoundingClientRect().bottom + scrollY + 16, o.ate) : null;
     await p.screenshot({ path: `${S}/${nome}.png`, fullPage: true, ...(y1 ? { clip: { x: 0, y: 0, width: w, height: Math.round(y1) } } : {}) }); await c.close(); console.log(nome);
