@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T14:08-03:00",
+  "atualizado_em": "2026-12-30T14:38-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -191,11 +191,35 @@
     ],
     [
      "13:50",
-     168319.0
+     168302.0
     ],
     [
-     "13:53",
-     168308.0
+     "13:55",
+     168422.0
+    ],
+    [
+     "14:00",
+     168354.0
+    ],
+    [
+     "14:05",
+     168374.0
+    ],
+    [
+     "14:10",
+     168400.0
+    ],
+    [
+     "14:15",
+     168435.0
+    ],
+    [
+     "14:20",
+     168361.0
+    ],
+    [
+     "14:23",
+     168385.0
     ]
    ]
   },
@@ -448,11 +472,35 @@
     ],
     [
      "14:05",
-     5.7095
+     5.7109
     ],
     [
-     "14:08",
-     5.7095
+     "14:10",
+     5.7119
+    ],
+    [
+     "14:15",
+     5.7104
+    ],
+    [
+     "14:20",
+     5.7154
+    ],
+    [
+     "14:25",
+     5.7139
+    ],
+    [
+     "14:30",
+     5.711
+    ],
+    [
+     "14:35",
+     5.7128
+    ],
+    [
+     "14:38",
+     5.7114
     ]
    ]
   },
@@ -726,7 +774,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": 0.05
    }
   ],
   "dados": [
@@ -1173,7 +1221,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T14:08-03:00",
+ "atualizado_em": "2026-12-30T14:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1181,8 +1229,7 @@
   "CNBC",
   "Estadão",
   "Folha",
-  "InfoMoney",
-  "Money Times"
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1194,6 +1241,18 @@
    "ativos": [
     "WDO",
     "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+   "publicado": "2026-12-30T13:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
    ],
    "tickers": []
   },
@@ -1224,21 +1283,10 @@
    ]
   },
   {
-   "titulo": "Dólar hoje recupera alta em dia de disputa pela Ptax",
-   "fonte": "InfoMoney",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR0FieU8wN2s5ZkZBcVRheUFNZ2hvUWhBdzRxZnd0NllMN0p3QTlKNnNpNlZSa2NTcXc4Q2VxekI2N19ueUl1ZkJHUkFzV1NxZUtrUG1RNFF2ejg1WTE2UzdzeVI0THdBYzVFWll1QndqSlZTNVFHTldaRWZma1pjbnMzVVc3Rmprdnl2WHRQZEthU3pQRGtfNWFzNTBSdWl1TVHSAacBQVVfeXFMUGVubGdmTy1vNV9IaE1udFo3cUdZWlNZY0RwdHpyZXBXV05rRUdFbTNlV3VXeWd6aUV0OHhzMW1odWJHNnNCUEZwNy1LOG9xdVhWUEdCcmR4UnBuczZjVzNfREsxckxsVDhNZ2ppbmJGcnRRX0l1UnMyY3phc2pOUVdXUFdVVFEyOUhYU3FHaTQyS2hqanotMlVCYnN4TUt5cDI4Q2c2akU?oc=5",
-   "publicado": "2026-12-30T12:24-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Depois de despencar mais de 20% na véspera, Magalu é a segunda ação com maior alta no Ibovespa hoje",
    "fonte": "Estadão",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTzZTSGlMM1BNV0ItdXdHdlY2OHR0S0J5ZHVIN3Q3UkZWaXpvN3YtNjVDbHh5Y056MkxWSG9sVmdIU2k3Nk8yaXMxekFSbEVUcjZHQVBQMDctdXliWlhKMWhxdk5KNGxhazlEclE4R1BEQjZMeURpeFJJWEpWLXlpWC1uaE10aFEtb1Z6Z1hrMFVoSzhBMFQ0LVNlY3Mzc1l3ckw5S251bGNETjlWNGk0em43anVFRzFhTjFjWDZVRmVkTFdKcTRTeDVWX0V0NFBTQl9YWlhDUlp2TnI1QTBhUFZZVWwydG12T2ZWZTZRR2xVR2wtSzJ3?oc=5",
-   "publicado": "2026-12-30T12:09-03:00",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQ19feC1LeHVIYjJYOFlyeUVySm1HU2Vod2VYZURzM2pUdmR1cnFDX1NfRkdBSEVqd3VYTVViR0xMcTdmdXhoQW1UbzJ2ZnRLV2RJVHFUUWNlR25qQ3RUdnVVdllyVlVaemtUV29raXpkb0p2V2FOSzJtWWhaMTJwUjlXSDhUQzdFR3hKcThNblQtRVYwZy1BVjdzX3JwQ2tId0hvSjBOS0RSSkYydEdsQTc5OV9NcXJDa3Y5RERycXQyQWhjY0Y3MF9ZSl9CMlhXT3g4eVJ6OTJmNEQ3VEt5WDhyVFZGNWdCQXluddIB8gFBVV95cUxPSXQ4OWg5bDVIcThmdXNjOU5uTG1xNkxwRXpWd3AzY1F4MWcwMUl0WVJqMGV5R3F4SEFVdzQzN0JtVjMtLUEyM3BjTU9EbVduRjV3R3pCSDNkN28zQnU0cE40d2daazBncUZocVV3ZWhsUGJ3OHhIMzRyTHFMdDhsVEpZZ0NKMWw3TEM3dVp4YUI4dFcwU0gybzJDTnFuLVNENEY4LTZmUzJiUndzNURqWVpNcWJKQzBHNFF2eDUwOTZ0SC14WTduYjZiTTFFU2tSYmtPdzUzR0lva3RxbDlSR0s5WjJrSXROZENhYndldXlDQQ?oc=5",
+   "publicado": "2026-12-30T12:03-03:00",
    "impacto": "medio",
    "ativos": [
     "WIN"
@@ -1256,19 +1304,6 @@
    "ativos": [
     "WIN",
     "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Tempo real: Ibovespa sobe no último pregão de 2026 de olho no Caged e na ata do Fed",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
-   "publicado": "2026-12-30T11:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
    ],
    "tickers": []
   }
