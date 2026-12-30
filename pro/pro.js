@@ -69,7 +69,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
-        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
+        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Página da ação · Filtro · Comparador', itens: [
             ['fundamentos', 'Página da ação', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Filtro de ações', 3], ['comparador', 'Comparador', 3],
             ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
         { id: 'ai', secao: 'il', nome: 'Laboratório', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [

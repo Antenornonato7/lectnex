@@ -128,6 +128,7 @@ jobs:
           node tests/pro/mapa.cjs http://localhost:8770
           node tests/pro/acao.cjs http://localhost:8770
           node tests/pro/agenda.cjs http://localhost:8770
+          node tests/pro/filtro.cjs http://localhost:8770
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
