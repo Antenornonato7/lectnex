@@ -81,6 +81,8 @@
     }
     const acaoNoDia = tk => { // só vale a cotação do mesmo dia que está na tela
         const c = S.cot; if (!c) return null;
+        // `itens` (as ações do gráfico) é lido depois do leilão de fechamento e vale mais que o mapa, que para antes dele
+        const i = (c.itens || []).find(a => a.ticker === tk && a.hora && new Date(new Date(a.hora) - 108e5).toISOString().slice(0, 10) === S.dia); if (i) return i;
         if (String(c.mapa_em || '').slice(0, 10) === S.dia) { const x = (c.mapa || []).find(a => a.ticker === tk); if (x) return x; }
         return String(c.outras_em || '').slice(0, 10) === S.dia ? (c.outras || []).find(a => a.ticker === tk) || null : null;
     };
