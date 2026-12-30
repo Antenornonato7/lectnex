@@ -204,6 +204,7 @@ def alerta_celular(final):
     return ENVIADAS
 
 
+RESULTADOS = {}  # {'data', 'itens'}: número do dado lido na fonte oficial antes da coleta do calendário (coletor/caged.py)
 MERCADO = {}  # série de 5 min do dia (Ibovespa e dólar) + reação 30 min depois de cada manchete
 
 
@@ -262,6 +263,16 @@ def atualizar_mercado():
     MERCADO = out
 
 
+def ler_resultados():
+    """Número do Caged direto da fonte oficial, em dia de Caged (coletor/caged.py). Falha aqui não atrapalha as notícias."""
+    global RESULTADOS
+    try:
+        import caged
+        RESULTADOS = caged.rodar(RESULTADOS)
+    except Exception as e:
+        print(f'::warning::Caged: {e.__class__.__name__}: {e}')
+
+
 def carregar_estado():
     """Lê do branch ao-vivo a lista de manchetes já enviadas por push (para não repetir entre execuções)."""
     global ENVIADAS
@@ -274,6 +285,8 @@ def carregar_estado():
         with urllib.request.urlopen(req, timeout=20) as r:
             d = json.loads(r.read())
         ENVIADAS = d.get('enviadas', [])
+        global RESULTADOS
+        RESULTADOS = d.get('resultados') or {}
         global HOJE
         HOJE = d.get('hoje', [])
         global MERCADO
@@ -504,9 +517,11 @@ def main():
                          'impacto': 'alto' if n['impacto'] >= 5 else 'medio', 'ativos': n['ativos'], 'tickers': n.get('tickers', [])})
     HOJE = sorted(HOJE, key=lambda h: h['publicado'])[-80:]
     atualizar_mercado()
+    ler_resultados()
     gravar_vistas()
     novo = {
         'mercado': MERCADO,
+        'resultados': RESULTADOS,
         'hoje': HOJE,
         'enviadas': enviadas,
         'atualizado_em': AGORA.astimezone(BRT).isoformat(timespec='minutes'),
@@ -520,7 +535,7 @@ def main():
         antigo = json.load(open(SAIDA, encoding='utf-8'))
     except Exception:
         antigo = {}
-    if [x['url'] for x in antigo.get('noticias', [])] == [x['url'] for x in novo['noticias']] and antigo.get('enviadas') == enviadas and len(antigo.get('hoje', [])) == len(HOJE) and antigo.get('mercado', {}).get('atualizado_em') == MERCADO.get('atualizado_em'):
+    if [x['url'] for x in antigo.get('noticias', [])] == [x['url'] for x in novo['noticias']] and antigo.get('enviadas') == enviadas and len(antigo.get('hoje', [])) == len(HOJE) and antigo.get('mercado', {}).get('atualizado_em') == MERCADO.get('atualizado_em') and (antigo.get('resultados') or {}) == RESULTADOS:
         print(f'Sem mudança ({len(final)} manchetes); não grava.')
         return False
     json.dump(novo, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

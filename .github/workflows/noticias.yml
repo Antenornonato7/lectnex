@@ -36,6 +36,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
         run: |
           [ -n "$TIKTOK_CLIENT_KEY" ] && { pip install -q cryptography || true; }
+          python3 coletor/caged.py --hoje && { pip install -q pypdf==7.4.2 || echo "::warning::Sem o leitor de PDF: o Caged fica para a coleta das 12h40."; }
           python3 coletor/noticias.py
       - name: Atualizar a cópia de reserva na main (a cada ~30 min)
         run: |

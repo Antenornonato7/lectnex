@@ -356,7 +356,7 @@
     }
     const temHora = e => /^\d{1,2}h/.test(e.hora || '');
     const feriado = e => /^feriado/.test(e.tipo || '');
-    const evs = () => ((MKT.cal && MKT.cal.eventos) || []).filter(e => !feriado(e)).map(e => ({ e, t: LX.eventoQuando(e) }));
+    const evs = () => ((MKT.cal && MKT.cal.eventos) || []).filter(e => !feriado(e)).map(e => LX.comResultado(MKT.saiu, e)).map(e => ({ e, t: LX.eventoQuando(e) }));
     // nome curto: sem o órgão e sem detalhes entre parênteses que não sejam o mês
     const curto = s => String(s || '').replace(/\s*\((?:IBGE|FGV|BCB|BC|Fed|ADP|ISM|BLS|BEA)\)/g, '').replace(/\s+—\s+/g, ', ');
     const proximoDado = () => evs().filter(x => temHora(x.e) && x.t > Date.now() && (x.e.importancia || 1) >= 2).sort((a, b) => a.t - b.t)[0] || null;
@@ -380,7 +380,7 @@
         const resto = total - lista.length;
         $('ev-lista').innerHTML = lista.length ? lista.map(({ e }) => {
             const s = LX.statusEvento(e, agora), h = temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia';
-            const saiu = s.estado === 'divulgado' ? `<span class="lx-hm-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="lx-hm-saiu lx-hm-espera">aguardando o número</span>' : '';
+            const saiu = s.estado === 'divulgado' ? `<span class="lx-hm-saiu"${e.fonteViva ? ` title="Fonte: ${esc(e.fonteViva)}"` : ''}>Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="lx-hm-saiu lx-hm-espera">aguardando o número</span>' : '';
             const reac = LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e));   // o que Ibovespa e dólar fizeram nos 30 min seguintes, ~45 min depois do dado
             return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}${reac}</div>${selo(e.importancia || 1)}</li>`;
         }).join('') : `<li class="lx-hm-vazio">${MKT.cal ? 'Nada marcado na agenda dos próximos dias.' : 'Agenda indisponível agora.'}</li>`;
@@ -509,6 +509,7 @@
         if (!n) return;
         // a série ao vivo do mesmo dia já arquivado não substitui o arquivo (lá está o fechamento oficial do dólar)
         // dia sem pregão (24/12, feriado): o Yahoo segue com o câmbio internacional; o quadro mostra o último pregão, com a data dele
+        if (n.resultados) MKT.saiu = n.resultados;   // número lido direto na fonte oficial, até o calendário trazer o dele (LX.comResultado)
         if (n.mercado) MKT.medidas = n.mercado;   // reação aos dados do dia: vale também depois que o dia vai para o arquivo
         if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !arquivado(n.mercado) && LX.isBusinessDay(LX.parseISO(n.mercado.data || hojeISO()))) MKT.serie = n.mercado;
         MKT.noticias = [...(n.noticias || []), ...(n.hoje || [])].filter((x, i, l) => x && x.titulo && l.findIndex(y => y.titulo === x.titulo) === i);
