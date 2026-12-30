@@ -27,7 +27,7 @@ const suf = t => t.startsWith('2026-12-29T') && t < '2026-12-29T19' ? '-' + t.sl
   for (const [ap, [b, op]] of Object.entries(AP)) { const cx = await B[b].newContext({ ...op, serviceWorkers: 'block', locale: 'pt-BR' }), p = await cx.newPage(); p.on('pageerror', e => console.log('ERRO', ap, 'dia', e.message));
     await p.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'recusado'); } catch (_) { } }); await p.route(u => !u.href.startsWith(BASE), r => r.abort());
     if (b) await p.route(u => /29\.html$/.test(u.pathname), async r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: (await (await r.fetch()).text()).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '') }));
-    await p.goto(BASE + '/leitura/2026-12-29.html#fechamento', { waitUntil: 'load' }); await p.waitForTimeout(1200); await p.screenshot({ path: `${S}8-pagina-do-dia-${ap}.png` });
-    await p.screenshot({ path: `${S}8-pagina-do-dia-${ap}-inteira.png`, fullPage: true }); await cx.close(); }
+    await p.goto(BASE + "/leitura/2026-12-29.html", { waitUntil: "load" }); await p.waitForTimeout(1200); await p.evaluate(() => { const e = document.getElementById("fechamento"); scrollTo(0, e.getBoundingClientRect().top + scrollY - 110); }); await p.waitForTimeout(400); await p.screenshot({ path: `${S}8-pagina-do-dia-${ap}.png` });
+    await cx.close(); }
   await Promise.all(B.map(b => b.close()));
 })();

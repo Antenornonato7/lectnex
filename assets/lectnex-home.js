@@ -243,6 +243,8 @@
     }
     $('ms-rapidos').addEventListener('click', ev => { const b = ev.target.closest('[data-rapido]'); if (b) selecionar(b.dataset.rapido); });
     $('ms-trocar').addEventListener('change', ev => selecionar(ev.target.value || 'IBOV'));
+    // o cartão muda de altura quando a edição ao lado troca: o gráfico é redesenhado no tamanho novo (30/12: ficava por cima dos botões)
+    if ('ResizeObserver' in window) new ResizeObserver(() => { const b = $('ms-chart'), g = b.querySelector(':scope > svg'); if (g && (Math.abs(g.clientHeight - b.clientHeight) > 1 || Math.abs(g.clientWidth - b.clientWidth) > 1)) requestAnimationFrame(grafico); }).observe($('ms-chart'));
     LX.mesaAbrir = id => { if (!catalogo().some(x => x.id === id)) return false; selecionar(id); $('quadro').scrollIntoView({ block: 'start' }); return true; };
 
     function grafico() {

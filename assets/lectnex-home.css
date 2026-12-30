@@ -70,7 +70,7 @@
 .lx-hm-proxima { margin-top: 14px; padding-left: 14px; position: relative; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--ed-text); } .lx-hm-proxima::before { content: ""; position: absolute; left: 0; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: #F39200; }
 .lx-hm-pontos.lx-hm-so { gap: 0; } .lx-hm-pontos.lx-hm-so li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--ed-border); } .lx-hm-pontos.lx-hm-so li::before { display: none; }
 .lx-hm-pontos.lx-hm-so strong { font-size: 14.5px; font-weight: 500; } .lx-hm-pontos.lx-hm-so b { font-size: 14px; font-weight: 600; color: var(--ed-heading); white-space: nowrap; } .lx-hm-pontos.lx-hm-so b span { display: inline; }
-@media (max-width: 767px) { .lx-hm-eds { margin-bottom: 10px; } .lx-hm-avisoed { margin-bottom: 10px; padding: 6px 12px; font-size: 13px; } .lx-hm-proxima { margin-top: 10px; } }
+@media (max-width: 767px) { .lx-hm-eds { margin-bottom: 10px; } .lx-hm-pontos.lx-hm-so li { padding: 4px 0; } .lx-hm-avisoed { margin-bottom: 10px; padding: 6px 12px; font-size: 13px; } .lx-hm-proxima { margin-top: 10px; } }
 
 /* quadro que muda com a hora: altura fixa, para a página não pular quando ele troca de cara */
 .lx-hm-quadro { display: flex; flex-direction: column; min-height: 452px; }

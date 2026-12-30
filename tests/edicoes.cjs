@@ -58,6 +58,10 @@ async function abre(b, agora, { leitura = LEI, edicoes = { data: null }, dias = 
     p = await abre(b, `${DIA}T20:05`, { edicoes: so('meio'), dias: [ONTEM, HOJE] }); r = await p.ver();
     confere(/^Ibovespa sobe 0,74% e fecha em 168\.225 pontos$/.test(r.tit) && /Dólar R\$ 5,6751 −0,08%.*59 de 76.*HAPV3 \+7,32%.*MGLU3 −20,16%/.test(r.pontos) && /sem texto de IA/.test(r.pe), `sem o texto da noite, só números: ${r.tit} · ${r.pontos}`); await fim(p, '20h05');
 
+    p = await abre(b, `${DIA}T19:58`, { edicoes: so('meio'), dias: [ONTEM, HOJE], largura: 1440 }); await p.clock.runFor(4 * 60e3); await p.waitForTimeout(600);
+    let g = await p.evaluate(() => { const c = document.getElementById('ms-chart'), s = c.querySelector('svg'); return [s && s.clientHeight, c.clientHeight, document.querySelector('#ed-lead .lx-ed-manchete').innerText]; });
+    confere(/fecha em/.test(g[2]) && Math.abs(g[0] - g[1]) <= 1, `página aberta às 19h58 vira o Fechamento só com números às 20h, e o gráfico acompanha o cartão (${g[0]} e ${g[1]} px)`); await fim(p, '19h58 no computador');
+
     p = await abre(b, `${DIA}T20:05`, { edicoes: { data: null }, dias: [ONTEM, HOJE] }); r = await p.ver();
     confere(/fecha em 168\.225/.test(r.tit) && /Leitura do Dia 7h50 \| Fechamento só números\*/.test(r.bot), `antes de ligar as tarefas, a noite já tem o Fechamento só com números: ${r.bot}`); await fim(p, '20h05 desligado');
 
