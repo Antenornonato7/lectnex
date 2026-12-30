@@ -818,9 +818,32 @@
      "acerto": true
     }
    }
+  },
+  {
+   "data": "2026-12-30",
+   "win": {
+    "leitura": "neutro",
+    "var_pct": -0.07,
+    "acerto": true,
+    "faixa": 0.7,
+    "sinal": {
+     "leitura": "bearish",
+     "acerto": true
+    }
+   },
+   "wdo": {
+    "leitura": "neutro",
+    "var_pct": 0.83,
+    "acerto": false,
+    "faixa": 0.4,
+    "sinal": {
+     "leitura": "neutro",
+     "acerto": false
+    }
+   }
   }
  ],
- "atualizado_em": "2026-12-29T19:10:41-03:00",
+ "atualizado_em": "2026-12-30T19:10:41-03:00",
  "faixas": [
   {
    "desde": "2026-11-03",
