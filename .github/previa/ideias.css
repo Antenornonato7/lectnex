@@ -21,3 +21,6 @@
 
 #main .fx #fx-vel svg,#main .fx .fx-gr svg{width:100%;height:auto;stroke-width:1;fill:none}#main .fx #fx-vel svg text,#main .fx .fx-gr svg text{stroke:none}#main .fx .fx-ac h2{font:700 26px/30px var(--mono);letter-spacing:0;color:var(--pro-text);text-transform:none}
 .fx-h small{white-space:nowrap}.fx-h h2{min-width:0}.fx-f div:first-child{gap:10px}#toasts,.toast{display:none!important}
+
+.fx-ac .tk{font:700 26px/30px var(--mono);color:var(--pro-text)}#main .fx #fx-vel svg rect,#main .fx .fx-gr svg rect{stroke:none}
+@media(max-width:860px){.fx-4>div:nth-child(n+2){display:none}.fx-leg i{width:28px}}

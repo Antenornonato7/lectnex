@@ -27,7 +27,7 @@ def medir(t):
     aj = c[:]
     for q3 in PV.get(t, []):
         i = max((j for j, x in enumerate(L) if dia(x[0]) <= q3['com']), default=-1)
-        if 0 <= i < len(L) - 1 and dia(L[0][0]) <= q3['com'] and q3['valor'] < c[i]: f = 1 - q3['valor'] / c[i]; aj = [y * f if j <= i else y for j, y in enumerate(aj)]
+        if 0 <= i < len(L) - 1 and dia(L[0][0]) <= q3['com'] and q3['valor'] < c[i]: f = 1 - q3['valor'] * (.825 if q3['tipo'] == 'jcp' else 1) / c[i]; aj = [y * f if j <= i else y for j, y in enumerate(aj)]
     r = lambda n: round((p / aj[-1 - n] - 1) * 100, 2) if len(c) > n else round((p / aj[0] - 1) * 100, 2)
     g = [max(0, c[i] - c[i-1]) for i in range(1, len(c))]; q2 = [max(0, c[i-1] - c[i]) for i in range(1, len(c))]; ag = sum(g[:14]) / 14; ap = sum(q2[:14]) / 14
     for i in range(14, len(g)): ag = (ag * 13 + g[i]) / 14; ap = (ap * 13 + q2[i]) / 14
