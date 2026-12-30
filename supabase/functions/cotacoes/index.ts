@@ -3,6 +3,7 @@
 // Recebe só os códigos dos ativos (nunca quantidade ou valor). Até 40 códigos por chamada.
 // Com {historico:true} devolve o fechamento mensal (sem ajuste) dos últimos 5 anos: {historico:{SYM:{'AAAA-MM':close}}}.
 // Com {intraday:true} devolve o pregão atual de 5 em 5 minutos: {intraday:{SYM:{pts:[[ms,close]],prev,estado,fonte}}}; estado = pre | regular | pos | fechado.
+// Com {velas:true, anos?:1..5} devolve abertura, máxima, mínima, fechamento e volume por dia (até 5 códigos): {velas:{SYM:[['AAAA-MM-DD',a,h,l,c,v]]}}.
 // Com {historico:true, diario:true, anos?:1..10} devolve o fechamento diário (padrão: último ano): {historico:{SYM:{'AAAA-MM-DD':close}}} (data local da bolsa).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -29,14 +30,24 @@ async function yahoo(s: string, qs: string) {
     return null;
 }
 
-Deno.serve(async (req) => {
+// barras diárias do Yahoo em linhas curtas; o preço mais recente vale como fechamento do dia dele
+export function barras(res: Record<string, any> | null | undefined): (string | number)[][] {
+    const ts: number[] = res?.timestamp ?? [], q = res?.indicators?.quote?.[0] ?? {}, m = res?.meta ?? {}, off: number = m.gmtoffset ?? 0, out: (string | number)[][] = [];
+    const dia = (t: number) => new Date((t + off) * 1000).toISOString().slice(0, 10), r = (v: number) => Math.round(v * 1e4) / 1e4;
+    ts.forEach((t, i) => { const c = q.close?.[i]; if (c == null) return; const b = [dia(t), r(q.open?.[i] ?? c), r(q.high?.[i] ?? c), r(q.low?.[i] ?? c), r(c), q.volume?.[i] ?? 0]; if (out.length && out[out.length - 1][0] === b[0]) out[out.length - 1] = b; else out.push(b); });
+    const p = m.regularMarketPrice, t = m.regularMarketTime;
+    if (p && t && out.length) { const d = dia(t), u = out[out.length - 1]; if (d === u[0]) { u[4] = r(p); u[2] = Math.max(u[2] as number, r(p)); u[3] = Math.min(u[3] as number, r(p)); } else if (d > (u[0] as string)) out.push([d, r(p), r(Math.max(p, m.regularMarketDayHigh ?? p)), r(Math.min(p, m.regularMarketDayLow ?? p)), r(p), m.regularMarketVolume ?? 0]); }
+    return out;
+}
+
+if (!(globalThis as Record<string, unknown>).__LX_TESTE__) Deno.serve(async (req) => {
     const h = cors(req.headers.get('Origin'));
     if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
     const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...h, 'Content-Type': 'application/json' } });
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
     const { data: ok, error } = await sb.rpc('lx_autorizado');
     if (error || ok !== true) return json({ erro: 'não autorizado' }, 403);
-    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean; anos?: number; intraday?: boolean } = {};
+    let corpo: { simbolos?: unknown; historico?: boolean; diario?: boolean; anos?: number; intraday?: boolean; velas?: boolean } = {};
     try { corpo = await req.json(); } catch (_) { /* vazio */ }
     const lista = (Array.isArray(corpo.simbolos) ? corpo.simbolos : []).map(String).filter((s) => /^[A-Z0-9.\-^=]{1,15}$/.test(s)).slice(0, 40);
     if (corpo.intraday) {
@@ -53,6 +64,11 @@ Deno.serve(async (req) => {
             } catch (_) { /* ignora o símbolo */ }
         }));
         return json({ intraday: out });
+    }
+    if (corpo.velas) {
+        const out: Record<string, unknown> = {}, anos = Math.min(5, Math.max(1, Math.round(Number(corpo.anos) || 1)));
+        await Promise.all(lista.slice(0, 5).map(async (s) => { const b = barras(await yahoo(s, `interval=1d&range=${anos}y`)); if (b.length) out[s] = b; }));
+        return json({ velas: out, fonte: 'Yahoo Finance (barras diárias, atraso de ~15 min)' });
     }
     if (corpo.historico) {
         const hist: Record<string, Record<string, number>> = {};
