@@ -8,4 +8,7 @@ for s in ['^BVSP', 'EWZ', '^GSPC', '^IXIC', 'DX-Y.NYB', 'BRL=X', '^VIX', '^TNX',
     H[s] = {D.datetime.fromtimestamp(t + off, D.timezone.utc).strftime('%Y-%m-%d'): c for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c is not None}
     Q[s] = [m['regularMarketPrice'], None, m['regularMarketTime'] * 1000]
     k = sorted(H[s]); print(s, len(k), k[0], k[-1], round(H[s][k[-1]], 2), 'agora', m['regularMarketPrice'], D.datetime.fromtimestamp(m['regularMarketTime'], D.timezone.utc).isoformat())
+# ações: o preço e a variação do próprio data/medidas.json, para a carteira de exemplo usar o mesmo preço das telas
+M = json.load(open('data/medidas.json')); fim = int(D.datetime.fromisoformat(M['pregao'] + 'T18:00:00-03:00').timestamp() * 1000)
+Q.update({t + '.SA': [x['p'], x['d1'], fim] for t, x in M['acoes'].items()})
 open(sys.argv[1], 'w').write('window.__DEMO_HIST=' + json.dumps(H) + ';window.__DEMO_Q=' + json.dumps(Q) + ';\n')
