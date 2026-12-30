@@ -6,7 +6,7 @@ Fonte: tabela 1737 do SIDRA pela API pública do IBGE (JSON, sem chave, feita pa
 marcada. Duas falhas que o próprio IBGE registrou e o que o robô faz:
   - 26/01/2024: o IPCA-15 entrou no SIDRA às 8h, uma hora antes. Por isso só olha a partir do horário marcado (ANTES_DA_HORA = False).
   - fevereiro de 2021: a API só recebeu o IPCA-15 às 10h45. O robô continua olhando e o site segue em "aguardando o número".
-apisidra.ibge.gov.br responde sem cache; a outra API (servicodados.ibge.gov.br) guarda a resposta por até 30 min, e por isso não serve aqui.
+apisidra.ibge.gov.br responde sem cache; a outra API (servicodados.ibge.gov.br) dá 30 min de validade à resposta.
 
 O número só sai se tudo bater; qualquer dúvida devolve None e a página segue em "aguardando o número":
   1. o último mês da tabela é o que a agenda espera (o IPCA de um mês sai sempre no mês seguinte);
