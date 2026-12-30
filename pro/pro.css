@@ -464,7 +464,7 @@ html.sheet-aberta { overflow: hidden; }
 .d-hora { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px; }
 .d-hora-g { display: flex; align-items: stretch; gap: 3px; height: 170px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0 2px; }
 .d-hb { flex: 1; display: flex; flex-direction: column; min-width: 0; } .d-hb-c { flex: 1; position: relative; } .d-hb-c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #2A3440; }
-.d-hb-c i { position: absolute; left: 12%; right: 12%; border-radius: 2px 2px 0 0; } .d-hb small { font-size: 8.5px; color: var(--muted); text-align: center; white-space: nowrap; padding-top: 2px; letter-spacing: -.02em; }
+.d-hb-c i { position: absolute; left: 12%; right: 12%; border-radius: 2px 2px 0 0; } .d-hb small { font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; padding-top: 2px; letter-spacing: -.02em; }
 .d-hora-r { display: flex; flex-direction: column; gap: 6px; } .d-hora-r div { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; } .d-hora-r small { display: block; font-size: 10.5px; color: var(--muted); } .d-hora-r b { display: block; font: 700 13px var(--sans); } .d-hora-r em { font: 700 12.5px var(--sans); font-style: normal; color: var(--muted); }
 .d-rec td { white-space: nowrap; } .d-dir { display: inline-block; font: 600 11px var(--sans); padding: 2px 8px; border-radius: 4px; border: 1px solid; }
 .d-dir.compra { color: var(--pos); border-color: rgba(0, 230, 118, .5); background: rgba(0, 230, 118, .08); } .d-dir.venda { color: var(--neg); border-color: rgba(255, 71, 87, .5); background: rgba(255, 71, 87, .08); }
@@ -1661,10 +1661,14 @@ html[data-tema="claro"] .d-eixo { fill: #53657D; }
 /* Performance por horário: linha do zero na posição que os dados pedem (--zero) e o valor escrito em cada barra */
 .d-hora-g { padding-top: 16px; }
 .d-hb-c::after { top: auto; bottom: var(--zero, 50%); }
-.d-hb-c b { position: absolute; left: -4px; right: -4px; text-align: center; font: 600 9.5px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; color: var(--text); line-height: 11px; }
+.d-hb-c b { position: absolute; left: -4px; right: -4px; text-align: center; font: 600 10px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; color: var(--text); line-height: 12px; }
 .d-hora-neg .d-hb-c { margin-bottom: 14px; }
 .d-hb small span { opacity: .75; }
-@media (max-width: 480px) { .d-hb small span { display: none; } .d-hb-c b { font-size: 9px; } }
+/* no celular some só a contagem de operações; o valor e a hora ficam em 10px (abaixo disso não dá para ler) */
+@media (max-width: 480px) { .d-hb small span { display: none; } .d-hb-c b { letter-spacing: -.04em; } }
+/* painel estreito em qualquer tela (em 1920px ele ocupa um quarto da largura): a contagem some para as horas não encostarem */
+.d-horap { container-type: inline-size; }
+@container (max-width: 500px) { .d-hb small span { display: none; } .d-hb-c b { letter-spacing: -.04em; } }
 
 /* ---- Tabelas largas no celular: primeira coluna fixa e borda direita esmaecida enquanto há coluna escondida ---- */
 @media (max-width: 860px) {
