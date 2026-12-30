@@ -7,7 +7,7 @@
     const AOVIVO = 'https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json', RESERVA = '../data/noticias-agora.json';
     const LEVE = /(bandeira tarif[aá]ria|conta de luz|Mega[- ]?Sena|Mega da Virada|loteria|sorteio|bol[aã]o|Descubra como|renda (semanal|extra|passiva)|ganhar dinheiro|o que bombou|divers[ai]|ranking|promo[cç]|celebridade|novela|futebol|carreira|LinkedIn|o que comprar|onde investir|carteira recomendada|a[cç][oõ]es para (comprar|investir)|melhores a[cç][oõ]es|filme|bilheteria|melhor investir|o que fazer com|veja quais|coisas para saber)/i;   // a lista da home (LX.NOTICIA_LEVE) e os textos de investidor de longo prazo
     const FONTE_EN = /^(CNBC|Reuters|Bloomberg|Financial Times|FT|WSJ|Wall Street Journal|MarketWatch|AP|Associated Press|Barron's|Yahoo Finance)$/i;
-    const BR = 'America/Sao_Paulo';
+    const BR = 'America/Sao_Paulo', PAIS = { BR: 'Brasil', US: 'EUA', CN: 'China', EU: 'Europa', GB: 'Reino Unido', JP: 'Japão' };
     const limpo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     // inglês: veículo que publica em inglês ou palavra inglesa num título sem nenhuma palavra portuguesa ("as" sozinho não conta: é português também)
     const emIngles = n => { const t = String(n.titulo || ''); if (/[ãõçáéíóúâêô]/i.test(t) || /\b(de|do|da|dos|das|que|em|com|para|por|no|na|nos|nas|ao|e|o|os|um|uma)\b/i.test(t)) return false; return FONTE_EN.test(String(n.fonte || '').trim()) || /\b(the|of|and|to|in|for|with|is|are)\b/i.test(t); };
@@ -41,7 +41,7 @@
         (cal || []).filter(e => e.data === dia && e.importancia >= 2).forEach(e => {
             const h = /^(\d{1,2})h(\d{2})?$/.exec(e.hora || ''), r = e.resultado || (R.find(x => x.tipo === e.tipo) || {}).resultado; if (!h || !r) return;
             const x = X.find(y => y.tipo === e.tipo) || {}, at = Object.keys(e.impacto || {}).map(a => a.toUpperCase()).filter(a => ['WIN', 'WDO', 'DI'].includes(a));
-            L.push({ k: 'dado:' + e.tipo, dado: true, titulo: `${e.pais ? e.pais + ' · ' : ''}${e.evento}`, res: String(r), esp: e.consenso, ant: e.anterior, fonte: 'Número oficial', url: '', hora: h[1].padStart(2, '0') + ':' + (h[2] || '00'), alto: e.importancia >= 3, ativos: at, tickers: [], ib: x.win != null ? x.win : null, us: x.wdo != null ? x.wdo : null, outras: [] });
+            L.push({ k: 'dado:' + e.tipo, dado: true, titulo: `${e.pais ? (PAIS[e.pais] || e.pais) + ' · ' : ''}${e.evento}`, res: String(r), esp: e.consenso, ant: e.anterior, fonte: 'Agenda do dia', url: '', hora: h[1].padStart(2, '0') + ':' + (h[2] || '00'), alto: e.importancia >= 3, ativos: at, tickers: [], ib: x.win != null ? x.win : null, us: x.wdo != null ? x.wdo : null, outras: [] });
         });
         return L.sort((a, b) => b.hora.localeCompare(a.hora) || (b.dado ? 1 : 0) - (a.dado ? 1 : 0));
     }
@@ -105,8 +105,8 @@
     const D30 = hora => { const i = idade({ hora }); return i >= 0 && i < 45 ? 'esperando os 30 min' : 'sem medida de 30 min'; };
     function detalhe(n, D) {
         const { esc } = S.ctx;
-        return `<div class="nc-dh"><span class="ct-lbl">${hh(n.hora)} · ${esc(n.fonte)}${n.outras.length ? ' · também ' + esc(n.outras.join(', ')) : ''}</span><b>${esc(n.dado ? n.titulo + ': ' + n.res : n.titulo)}</b></div>
-            ${n.dado ? `<div class="nc-num"><span>Saiu<b>${esc(n.res)}</b></span><span>Esperado<b>${esc(n.esp || '—')}</b></span><span>Anterior<b>${esc(n.ant || '—')}</b></span></div>` : ''}
+        return `<div class="nc-dh"><span class="ct-lbl">${hh(n.hora)} · ${esc(n.fonte)}${n.outras.length ? ' · também ' + esc(n.outras.join(', ')) : ''}</span><b>${esc(n.titulo)}</b></div>
+            ${n.dado ? `<div class="nc-num"><span>Saiu<b>${esc(n.res)}</b></span>${n.esp ? `<span>Esperado<b>${esc(n.esp)}</b></span>` : ''}${n.ant ? `<span>Anterior<b>${esc(n.ant)}</b></span>` : ''}</div>` : ''}
             <div class="nc-gs">${grafico('Ibovespa', D.se.ibov, n.hora, n.ib, 0)}${grafico('Dólar', D.se.dolar, n.hora, n.us, 3)}</div>
             <div class="nc-ac">${n.url ? `<a class="btn btn-ghost" href="${esc(n.url)}" target="_blank" rel="noopener">${IC.abrir}Abrir a matéria</a>` : ''}${raiz.LXPRO_CHAT_MANCHETE ? `<button type="button" class="btn btn-ghost" data-nc-ia="${esc(n.k)}">Explicar com o Lectnex AI</button>` : ''}</div>
             <p class="small muted nc-nota">O círculo marca a hora em que a notícia saiu. Não quer dizer que ela foi a causa.</p>`;
@@ -117,7 +117,7 @@
         return `<li class="nc-i ${n.alto ? 'alto' : ''} ${urg ? 'urg' : ''} ${sel ? 'sel' : ''}"><button type="button" class="nc-b" data-nc="${esc(n.k)}" aria-expanded="${S.sel === n.k}">
                 <span class="nc-h num">${n.hora}</span><i class="nc-p" title="${n.alto ? 'Alto impacto' : 'Médio impacto'}"></i>
                 <span class="nc-c"><span class="nc-t">${urg ? '<em class="nc-urg">AGORA</em>' : nova ? '<em class="nc-urg nc-nova">NOVA</em>' : ''}${n.dado ? `${esc(n.titulo)}: <b>${esc(n.res)}</b>` : esc(n.titulo)}</span>
-                <span class="nc-m"><span class="nc-f">${n.dado ? `esperado ${esc(n.esp || '—')} · anterior ${esc(n.ant || '—')}` : esc([n.fonte, n.outras.length ? `+${n.outras.length} ${n.outras.length > 1 ? 'fontes' : 'fonte'}` : ''].filter(Boolean).join(' '))}${t ? ' · ' + t : ''}</span>${n.dado ? '<em class="ct-tag warn">NÚMERO</em>' : ''}${n.en ? '<em class="ct-tag">EM INGLÊS</em>' : ''}${at}${reacao(n)}</span></span></button>
+                <span class="nc-m"><span class="nc-f">${n.dado ? esc([n.esp && 'esperado ' + n.esp, n.ant && 'anterior ' + n.ant].filter(Boolean).join(' · ') || n.fonte) : esc([n.fonte, n.outras.length ? `+${n.outras.length} ${n.outras.length > 1 ? 'fontes' : 'fonte'}` : ''].filter(Boolean).join(' '))}${t ? ' · ' + t : ''}</span>${n.dado ? '<em class="ct-tag warn">SAIU</em>' : ''}${n.en ? '<em class="ct-tag">EM INGLÊS</em>' : ''}${at}${reacao(n)}</span></span></button>
             ${S.sel === n.k ? `<div class="nc-det nc-dentro">${detalhe(n, D)}</div>` : ''}</li>`;
     }
     function estado(D) {
@@ -153,7 +153,7 @@
         if (!S.d) return; const D = dados(); if (D.dia !== D.hoje) { S.vistas = S.vistas || new Set(); return; }
         const N = S.vistas ? D.L.filter(n => !S.vistas.has(n.k)) : []; if (!S.vistas) S.vistas = new Set();
         D.L.forEach(n => S.vistas.add(n.k)); N.forEach(n => S.novas.set(n.k, Date.now()));
-        if (S.voz) N.filter(n => n.alto && idade(n) <= 60).slice(0, 2).reverse().forEach(n => falar(n.dado ? `Saiu o número. ${n.titulo.replace(/^\w\w · /, '')}: ${n.res}.` : `${n.fonte}. ${n.titulo}`, n.en));
+        if (S.voz) N.filter(n => n.alto && idade(n) <= 60).slice(0, 2).reverse().forEach(n => falar(n.dado ? `Saiu o dado. ${n.titulo.replace(/^[^·]+ · /, '')}: ${n.res}.` : `${n.fonte}. ${n.titulo}`, n.en));
     }
     async function rodada() { await ler(); novidades(); pintar(); }
     // de minuto em minuto, com a Central na tela; com a voz ligada continua nas outras telas do PRO
