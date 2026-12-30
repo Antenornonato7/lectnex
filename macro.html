@@ -677,7 +677,7 @@
             document.querySelectorAll('[data-ct-k], [data-ct-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctK ? b.dataset.ctK === k : +b.dataset.ctC === back));
             document.querySelectorAll('[data-ct-c]').forEach(b => { b.disabled = !alvoA(+b.dataset.ctC); });
             // gráfico
-            const largoBR = !US && innerWidth >= 768, W = largoBR ? 900 : 360, Hh = 260, L = 40, R = 14, T = 24, B = 30;   // mesma escala dos dois gráficos dos EUA
+            const largoBR = !US && innerWidth >= 768, W = largoBR ? 620 : 360, Hh = 260, L = 40, R = 14, T = 24, B = 30;   // mesma escala dos dois gráficos dos EUA
             const selic = k === 'pre' && LX.data.selic && LX.data.selic.value ? +LX.data.selic.value : null;
             const ys = H.map(p => p.taxa).concat(A.map(p => p.taxa)).concat(selic ? [selic] : []);
             const eB = eixo(Math.min(...ys), Math.max(...ys)), y0 = eB.a, y1 = eB.b;
