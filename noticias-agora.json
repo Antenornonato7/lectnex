@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T11:38-03:00",
+  "atualizado_em": "2026-12-30T11:40-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -71,11 +71,11 @@
     ],
     [
      "11:20",
-     168737.0
+     168713.0
     ],
     [
-     "11:23",
-     168748.0
+     "11:25",
+     168879.0
     ]
    ]
   },
@@ -208,11 +208,11 @@
     ],
     [
      "11:35",
-     5.6823
+     5.6773
     ],
     [
-     "11:38",
-     5.6749
+     "11:40",
+     5.6708
     ]
    ]
   },
@@ -337,7 +337,7 @@
      "WDO"
     ],
     "tickers": [],
-    "ibov30": 0.36,
+    "ibov30": 0.34,
     "dolar30": -0.15
    },
    {
@@ -353,7 +353,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": 0.23,
+    "ibov30": 0.3,
     "dolar30": -0.09
    },
    {
@@ -383,7 +383,7 @@
      "BBAS3"
     ],
     "ibov30": null,
-    "dolar30": -0.12
+    "dolar30": -0.21
    },
    {
     "hora": "11:10",
@@ -398,7 +398,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": -0.04
+    "dolar30": -0.12
    }
   ],
   "dados": [
@@ -773,7 +773,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T11:38-03:00",
+ "atualizado_em": "2026-12-30T11:40-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -781,11 +781,9 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times",
-  "Valor"
+  "Money Times"
  ],
  "noticias": [
   {
@@ -793,19 +791,6 @@
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
    "publicado": "2026-12-30T11:14-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Ibovespa sobe no último pregão do ano com ata do Fed no radar; 5 coisas para saber antes de investir hoje (30)",
-   "fonte": "Money Times",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOR0FDQ1hTaHE0MHE5Q3dOelVhTXM4MFpHc2J6aFBieF9iRnp6MWs1SElMVnZwVHJMREdTY2NQTW4zT18yLU50S0NyQkkyeXVCZ1oxY21EWnN6TDJ6NDNuUXkzRWF4c3c2N2E2cmhDTXo3RG5xQmJYd0FjLWJsYlJxVzJRb29tUG1vcGVxSjFjV1BNYUVnbFpOb0tBeUZJMTQyeXJDN2xzU21pTTFaY1dOYjdOelBXbHY0cnhWUGxlTldRejA3VjhaVXFLQ1YteXhOVEszek5hdWVHZm8?oc=5",
-   "publicado": "2026-12-30T11:10-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -840,20 +825,6 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa tenta fechar 2026 em alta apesar da Petrobras em queda; dólar sobe",
-   "fonte": "Exame",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RVW9lZzU2cGpGTE5OY3JSTHc4VExHQmNIR2pGZnozc2wyRXNSNTJKVEkxWDJiZVUxS293WDlfQk9ZUmFkWndMcDAzYzFvMGtOWEVNR1d6dGJMb2VyMFhoMUQ5LTk4VEtrVEVF?oc=5",
-   "publicado": "2026-12-30T10:58-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WIN",
-    "WDO"
-   ],
-   "tickers": [
-    "PETR4"
-   ]
-  },
-  {
    "titulo": "Ibovespa tem alta modesta nos primeiros negócios em último pregão de 2026; dólar sobe",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTXRZODRycXV3N01Fc245VUxWN1dCbG9QNjZ5ZjhUZ3pjR1E4STBUdHhINWhmWTVRejc1UWNzcF93NExiaHFWRXZrM0ZZZEFZdDdmY0VVMEVoTDdpOGo0emJqWFRMcGhSa1VhSjZkVjFVV09pR0k5OFFYMzFjbmhOeGViTF9TeXZRZEFFRjd3b0xWazg3d29lYzZQRDhydHp6Q3RfY2tR?oc=5",
@@ -878,56 +849,10 @@
    "tickers": []
   },
   {
-   "titulo": "Ibovespa inicia último pregão do ano em leve alta com apoio de bancos; BB sobe mais de 1%",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNb0x4dlFfZzhrZm5mSy1VbXpuV05nRWhRenp3YnYtYnlVa1lYN0FGdDVIdmJyUmIzT0MycDdaZnFIZ3Boc1BmZzE3QTJZbXV6emJKN1YtSFloRGhBdE11TURrMzJ2dklVVHVkV0c0SW4yZkg5RTRRM1cyZDVSdkVMclRzeFVVZzBpWjZrM2g5X3FTVjlHT0JxNjU4aXBNMlVOMUVaSFFLd1pxa3gtNnJtMFhuN1pOZnhETkt0bkdNYkQ2RndMZWRMTWoyX1BtY2s1YWNqSGsxMVowaHB4amNidzQ5bFJ6a1XSAfYBQVVfeXFMUHg5Z0J5NmJYUnQtTERWUDlaTi1zcHpUNXZiclIySEhEMnlWcXNwWmhRQ2tFaWNuR0h2ZjR6ZE5Ldk4xekg2N1VrYndVdnpoMFB6N0tDT0VIQXowb1hkdG5jai1TZlh1QWU5THhXT2VlNmIyQ1o2Z2pLWG9wa3RHaG5xZk1PeFVqMGNIalFVeEo3QTRhcF9JNERmbkV6QUhWNTRxczlBbFQ2VHBaQlVyNkRxQjJ1Wkc5ekhqNXFVX3dCSXc3cFRIdng3Rm5FdlZUTmF0ZXg4UnZhYTRublhCSVdyOEFDQXNZRFZiSzliYkhieXVUMENB?oc=5",
-   "publicado": "2026-12-30T10:35-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN"
-   ],
-   "tickers": []
-  },
-  {
    "titulo": "Dólar oscila e Bolsa sobe no último pregão do ano, com mercado à espera de ata do Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-ultimo-pregao-do-ano-em-queda-com-mercado-a-espera-de-ata-do-fed.shtml",
    "publicado": "2026-12-30T09:54-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar sobe no exterior e ronda máxima de 22 meses antes da ata do Fed; iene avança",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeTJzbENuTEJtYUQ5TVNRWFFGeVhDamFVN3NyQ0tIVDM2ZDIwS2RkM0tRbXppR2U0VWNDdEJwaVdrWDRRLVQycDNhYU14V3FfYmJrdWF5dlJmZkZBaHBBR0o3N3BPWXZQOHdzTU5TcDU0Vm9DVFdLa05fQlA4MTV0amdud2YtUXl0ZXNXNzVPVnpvdHZTMm1rUWRsVU42dXFESWJZREZxTHdSME1lUm5hSHRFUEhqM2xGQUY3NGpOdUdDX1R2NUpnX3RSd3d1bXJoVGfSAeABQVVfeXFMTjFJbUM0dUJjZGVqN25rTVd6M0FuX1JuNndQYnY2aWRIZGxfaHpXTDJFVW9rTkw5UldWeWoyckZvLWdjN2hBeDllMjNMSDFZVDJmZElfVVAtcEFXdjJLT3BJTUNuX0xEZXpfclQ5d3BhbjB1ekM1VFdUNzdmWDlNeTNTZmE2bVNhSTZMQWhhUGduWDdLSFdoMWtGOUtVaktGYzdGX0ZRRDJrRmx6eVFsdHJQWWNGM3IyNHhXYVVrVG5PVUxXdTc3TXhVYTlDRnZVT1M2d1lxT1ktNFZWSGZwdTE?oc=5",
-   "publicado": "2026-12-30T09:48-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Juros futuros têm movimentos contidos à espera de ata do Fed e Caged",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQU1hubm9PQmE0MEtFNnZ0NHNNTVFEZDJ5b3gzYkNOSHZ6ZzZkbHNNWThlVU9femNMUGJUc3VGNzJuOXZlSDE1cEN0UU13Vk5fbERyai0zUVNmaVkybkxZZDZxQU1MNlVKdEljU0FIX05USzI5UmwxZHZWUHcySU9HQzBOSHNuLVh0X01pSlNfUEdtSk5aNjFSc1VqTXdjMzBpQnE2Tl9ycGlqaFNmUXoyVHRYQzZjYXhYYm5jRjRtUkltbFZN0gHTAUFVX3lxTE1jYVdoRWdCTTBKR0IzaW93c3ptWkVDTWR3cS05cThIaEJ6NGo4OHgtVVllak1KMmV4d2FTcnI1TGJrNzJKQUUxYkE4NTdjeVloTHEzTFpGSVo1ZXZaT0dqSkw3T0lFNlBoUEN1bFhpQjI5dkhrTF9icUNVTll6YWxpazZwa292eVdZbldGaTBybmxCWHU5LVBQVFl3cjJxeVJzcDl6QlJ6MUY2M0VXQkxaa2lCVXdKR0lSbDRMMFBKRDNTRWhGUEdPM3ZINHpNLXp4NkE?oc=5",
-   "publicado": "2026-12-30T09:47-03:00",
-   "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Dólar à vista cai e real se destaca de olho em ata do Fed e Ptax de fim de mês",
-   "fonte": "Valor",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZ2V4REIxM2d3NjRhSHFCVVRBbVgyUnA5c0hQSW1fX1pWTU80Smk3TWU5YjhaSTVpcFNxWXdZSHNjNXB6N2w1M1Jza1dnb1Q1Rk1TZlBZcE5xVnNBNWVSemJpdW1tM3hWM3h1cURjbmFGVGpuZURrT21KQW90UnhEazFaRVIzNWM2V2VzOEVjdjNUaWM1alpqRjRla1BGTHF5aXlCWWhjRDdZeThYcnNzX2h4b25Lcm90TVQybUVMNTVVcWQwd0FXRk1CWmMzcDZkRmfSAeABQVVfeXFMTTNKWk1YQUgtcDNSbHVIYWRPb1ZPcG9HbnlmcmhVVGVsUUN1WFFEc3hLMGxXd0w0UDVvMW5LcWYtbHB1X3dZZ3VTWjBmN2N1Q1lIV3BNWGlJSG1HNzFHRmkwWjdERWp4NGpqaXBaZmZZRy1DX0ctcEFhbFBNOGhDbEVPNW1DMThWdnZRN2RzbHdKSVk5RzQwa2hkNzQ1eDlCdDlOLThiRzNTQURwUVFJSjV0UGZpM0ZXR1Q2TU9OSDJkN2RUZUZfVW11YlFWd0ZyUEh4MW9RdlF5bWhWM3haT3o?oc=5",
-   "publicado": "2026-12-30T09:39-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
