@@ -66,12 +66,17 @@
 
     /* ---------- Dinheiro entrando e saindo: captação, diretores e força relativa (bloco da tela Movimentos do dia, mod-mapa.js) ---------- */
     async function dinheiro(ctx) {
-        const [H, cap, idx, ins] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders')]);
-        const varP = (sym, dias) => { const d = datas(H[sym]); if (d.length < dias + 1) return null; return (H[sym][d[d.length - 1]] / H[sym][d[d.length - 1 - dias]] - 1) * 100; };
+        const [H0, cap, idx, ins] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders')]), H = Object.assign({}, H0);
+        // a série diária do Yahoo perde o pregão de hoje à noite: o preço atual completa o último dia
+        try { const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: SER.map(s => s[0]) } }); Object.entries((data && data.cotacoes) || {}).forEach(([s, q]) => { const u = datas(H0[s]).pop(), d = q && q.quando && new Date(q.quando).toLocaleDateString('sv-SE', ctx.BRT); if (u && d && q.preco && d >= u) H[s] = Object.assign({}, H0[s], { [d]: q.preco }); }); } catch (_) { /* fica com o último fechamento */ }
+        // meses de calendário: 3 meses de 29/12 é desde 29/09, igual para a bolsa e para o bitcoin, que negocia todo dia
+        const varP = (sym, meses) => { const S = H[sym], d = datas(S); if (!d.length) return null; const u = d[d.length - 1], [a, m, dd] = u.split('-').map(Number), fim = new Date(Date.UTC(a, m - meses, 0)).getUTCDate(), alvo = new Date(Date.UTC(a, m - 1 - meses, Math.min(dd, fim))).toISOString().slice(0, 10); const k = d.filter(x => x <= alvo).pop() || (Date.parse(d[0]) - Date.parse(alvo) <= 7 * 864e5 ? d[0] : null); return k ? (S[u] / S[k] - 1) * 100 : null; };
+        const ate = datas(H['^BVSP']).pop();
         const ifix = (meses) => { const S = (idx && idx.indices && idx.indices.IFIX) || {}, k = datas(S); return k.length > meses ? (S[k[k.length - 1]] / S[k[k.length - 1 - meses]] - 1) * 100 : null; };
         const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
-            .map(([s, n]) => ({ n, v: [varP(s, 21), varP(s, 63), varP(s, 126), varP(s, 240)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
-        lin.splice(1, 0, { n: 'IFIX (mensal)', v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
+            .map(([s, n]) => ({ n, v: [varP(s, 1), varP(s, 3), varP(s, 6), varP(s, 12)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
+        const mIfix = datas((idx && idx.indices && idx.indices.IFIX) || {}).pop();
+        lin.splice(1, 0, { n: `IFIX (mensal${mIfix ? ', até ' + mIfix.split('-').reverse().join('/') : ''})`, v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
         const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
         const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
         const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
@@ -82,9 +87,9 @@
             ${kpi('Fundos de ações: 20 dias úteis', `<span class="${ctx.cls(c20)}">${ctx.brl(c20 / 1e9, 2)} bi</span>`, 'captação líquida (aplicações − resgates)')}
             ${kpi('Insiders no mês', ins ? `${ins.empresas_mes}` : '—', ins ? `empresas com movimentação em ${ins.mes.split('-').reverse().join('/')} (CVM)` : '')}
         </div>
-        <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência</h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
+        <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência <span class="src">YAHOO${ate ? ' · ATÉ ' + ate.slice(8) + '/' + ate.slice(5, 7) : ''}</span></h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
             ${lin.map(l => `<tr><td>${l.n}</td>${l.v.map(v => `<td class="r num ${ctx.cls(v)}">${ctx.pct(v)}</td>`).join('')}<td>${l.tend ? `<span class="${l.tend === 'alta' ? 'pos' : l.tend === 'baixa' ? 'neg' : 'muted'}">${l.tend}</span>` : '—'}</td></tr>`).join('')}</tbody></table>
-            <p class="small muted" style="margin:8px 0 0">Meses em pregões (21, 63, 126, 240). Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
+            <p class="small muted" style="margin:8px 0 0">Meses de calendário até o último preço. Índices sem dividendos nos dos EUA; o Ibovespa já conta os proventos. Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
         <div class="grid g2" style="align-items:start">
         <div class="panel"><h2>Captação dos fundos de ações <span class="src">CVM · 60 DIAS ÚTEIS</span></h2>${barras}<p class="small muted" style="margin:8px 0 0">Aplicações menos resgates nos fundos de ações (Informe Diário da CVM). Patrimônio total: ${ser.length ? ctx.brl(ser[ser.length - 1].aum / 1e9, 0) + ' bi' : '—'}.</p></div>
         <div class="panel" style="overflow-x:auto"><h2>Insiders: maiores saldos <span class="src">CVM · ${ins ? ins.mes.split('-').reverse().join('/') : ''}</span></h2>
@@ -148,6 +153,8 @@
         const ano = new Date().getFullYear(), q = (ind, ref) => fetch(`https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=1&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana&$filter=Indicador%20eq%20'${encodeURIComponent(ind)}'%20and%20DataReferencia%20eq%20'${ref}'`).then(r => r.ok ? r.json() : null).then(j => j && j.value && j.value[0]).catch(() => null);
         const inds = ['IPCA', 'Selic', 'PIB Total', 'Câmbio'];
         const L = await Promise.all(inds.flatMap(i => [q(i, ano), q(i, ano + 1)]));
+        // Banco Central sem resposta: vale a pesquisa que o robô do site guardou (data/focus.json), com a data dela
+        if (L.some(x => !x)) { const g = await pub('focus'), I = (g && g.indicadores) || {}; inds.forEach((i, k) => { const z = I[i] || I[i.replace(' Total', '')] || I[i.normalize('NFD').replace(/[\u0300-\u036f]/g, '')]; [ano, ano + 1].forEach((a, j) => { if (!L[k * 2 + j] && z && z.byYear && z.byYear[a] != null) L[k * 2 + j] = { Mediana: z.byYear[a], Data: z.date }; }); }); }
         return { ano, linhas: inds.map((i, k) => ({ i, a: L[k * 2], b: L[k * 2 + 1] })) };
     }
     // dias de decisão do Copom: 2026 (Comunicado 43.383) e 2027 (Comunicado 45.452, de 23/06/2026), mais o que data/copom-calendario.json trouxer.
@@ -159,7 +166,8 @@
     const copomFase = (cop, datas, hoje) => !cop ? null : cop.data > hoje || (cop.data === hoje && !cop.resultado) ? 'previa' : cop.resultado && !datas.some(d => d > cop.data && d < hoje) ? 'resultado' : 'velho';
     // blocos de juros da tela Agenda e juros (mod-agenda.js)
     async function macroBlocos(ctx) {
-        const [selicB, ipcaB, cdiB, ptax, F, cop, cur, cal, bcb] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb')]);
+        const [selicB, ipcaB, cdiB, ptaxB, F, cop, cur, cal, bcb, ptS] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb'), pub('ptax')]);
+        const ptax = ptaxB || (ptS && ptS.ultimo && ptS.ultimo.venda ? { valor: ptS.ultimo.venda, data: ctx.dBR(ptS.ultimo.data) } : null);
         // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
         const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
         const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
@@ -169,7 +177,7 @@
         let curva = '';
         if (u) { const A = pre(u), B = pre(a30), W = 720, G = 170, xs = A.map(x => x.anos), ys = [...A, ...B].map(x => x.taxa), x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.min(...ys) - .1, hi = Math.max(...ys) + .1, X = v => (v - x0) / ((x1 - x0) || 1) * W, Y = v => G - (v - lo) / (hi - lo) * G;
             const pl = (L, c, w) => `<polyline points="${L.map(x => `${X(x.anos).toFixed(1)},${Y(x.taxa).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>${L.map(x => `<circle cx="${X(x.anos).toFixed(1)}" cy="${Y(x.taxa).toFixed(1)}" r="3" fill="${c}" stroke="none"><title>${ctx.esc(x.titulo)}: ${ctx.num(x.taxa, 2)}%</title></circle>`).join('')}`;
-            curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 28}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
+            curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 36}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
                 ${svgTxt(-6, (Y(hi) + 4).toFixed(1), ctx.num(hi, 1) + '%', 'end')}${svgTxt(-6, (Y(lo) + 4).toFixed(1), ctx.num(lo, 1) + '%', 'end')}${svgTxt(0, G + 20, ctx.num(x0, 1) + ' ano')}${svgTxt(W, G + 20, ctx.num(x1, 1) + ' anos', 'end')}</svg>`; }
         const v = x => x ? Number(x.valor) : null;
         return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">

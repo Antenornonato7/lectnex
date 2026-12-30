@@ -29,7 +29,7 @@ async function perfil([nome, motor, opt]) {
     await p.locator('.fx-evd > summary', { hasText: 'PCE' }).first().click(); await foto('4b-agenda-semana-passada');
     const q = await p.evaluate(() => [...document.querySelectorAll('.fx-mx')].map(e => e.innerText.replace(/\s+/g, ' '))), kv = await p.evaluate(() => [...document.querySelectorAll('.fx-2 > .fx .fx-kv')].map(e => e.innerText.replace(/\s+/g, ' ')));
     v(q.length === 5 && q.every(x => /Ibovespa \d,\d\d%/.test(x)), 'quanto cada dado mexe: cinco dados', q); v(kv.length === 4 && /amanhã/.test(kv[0]) && kv.some(x => /WDOF27 04\/01/.test(x)) && kv.some(x => /WIN\w27/.test(x)) && kv.some(x => /Copom 27\/01/.test(x)), 'próximas datas', kv);
-    const m = await p.innerText('#ag-macro'); v(/Selic/i.test(m) && /Focus/i.test(m) && /Copom/i.test(m) && /curva/i.test(m), 'Selic, Focus, Copom e curva continuam embaixo', m.slice(0, 200));
+    const m = await p.innerText('#ag-macro'); v(/Selic/i.test(m) && /Focus/i.test(m) && /Copom/i.test(m) && /curva/i.test(m), 'Selic, Focus, Copom e curva continuam embaixo', m.slice(0, 200)); const fo = await p.evaluate(() => [...document.querySelectorAll('#ag-macro td.num')].map(e => e.innerText)); v(fo.filter(x => /\d/.test(x)).length >= 6 && /R\$ \d,\d{4}/.test(m) && !/Juro real ex-ante\s*—/i.test(m), 'sem o Banco Central, vale o que o site guardou', fo);
     await br.close();
 }
 Promise.all(PERFIS.filter(x => !SO || x[0] === SO).map(perfil)).then(() => { console.log(falhas.length ? falhas.length + ' falha(s)' : 'tudo certo'); process.exit(falhas.length ? 1 : 0); }).catch(e => { console.log('ERRO ' + e.stack); process.exit(1); });
