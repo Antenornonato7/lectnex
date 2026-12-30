@@ -104,7 +104,7 @@ return [
   tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#07090B", tinta: "#FFFFFF", num: "#22D3EE", forte: "#22D3EE", fundo: "#0B0D10", cartao: "#14181D", line: "#262C35", btn: "#22D3EE", btnTinta: "#03222A" },
   apelidos: "uber 99 indrive motorista de app aplicativo corrida",
   rot: 'Meu mínimo', num: 'R$ 2,10', sub: 'por km rodado · R$ 38 por hora',
-  menu: [["Mínimo", "medidor", "", 5], ["Meu dia", "sol", "Km, horas e ganho do dia em poucos toques.", 2], ["Carro", "carro", "Combustível, pneu, óleo, parcela e documentos que vencem.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Fiscal", "fiscal", "Quanto do ganho conta para o imposto e se você precisa de cadastro.", 7]],
+  menu: [["Mínimo", "medidor", "", 5], ["Meu dia", "sol", "Começar e parar com um toque: horas, km e ganho por hora do dia.", 5], ["Carro", "carro", "Combustível, pneu, óleo, parcela e documentos que vencem.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Fiscal", "fiscal", "Quanto do ganho conta para o imposto e se você precisa de cadastro.", 7]],
   ferramenta: `<h2>De onde vem cada centavo</h2>
     <div class="barra"><i style="width:29.5%;background:#22D3EE"></i><i style="width:12.4%;background:#0E94A8"></i><i style="width:21%;background:#A5F0FA"></i><i style="width:6.2%;background:#F39200"></i><i style="width:4.7%;background:#F87171"></i><i style="width:26.2%;background:#34D399"></i></div>
     <div class="leg"><span><i style="background:#22D3EE"></i>Combustível<b>0,62</b></span><span><i style="background:#0E94A8"></i>Manutenção<b>0,26</b></span>
@@ -218,3 +218,25 @@ window.LX_EM_BREVE = ['Taxista', 'Mototaxista', 'Caminhoneiro', 'Transporte esco
   'Mecânico', 'Técnico de celular e computador', 'Técnico de eletrodomésticos', 'Fotógrafo', 'Designer', 'Programador', 'Social media', 'Músico e DJ', 'Decorador de festas', 'Advogado', 'Confeitaria', 'Salgados', 'Lanches',
   'Ambulante', 'Feirante', 'Revendedor de cosméticos', 'Loja online', 'Costureira', 'Artesão', 'Produtor rural', 'Pescador', 'Corretor de imóveis', 'Corretor de seguros', 'Representante comercial', 'Promotor de vendas', 'Quem aluga imóvel'];
 window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Combinado com aceite', 5: 'Ferramentas de beleza e de quem roda', 6: 'Ferramentas de obra, casa, venda e aula', 7: 'Nota e imposto' };
+
+/* Dinheiro na língua de cada profissão (Entrega 2). tab = em qual item do menu o dinheiro mora;
+   qtd = [nome do campo, singular, plural]; ent/gas = como a pessoa fala do que entrou e do que saiu; dica = gastos típicos;
+   acao = o botão de fechar; man = o que ela guarda além do imposto; pri = o botão do dia da tela inicial já é o de fechar. */
+(function () {
+  const D = {
+    cabeleireiro: { qtd: ['Clientes atendidas', 'cliente', 'clientes'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'produto, lanche, passagem', acao: 'Fechar o dia', man: 'Produtos e manutenção do salão' },
+    barbeiro: { qtd: ['Cortes', 'corte', 'cortes'], ent: 'Entrou no caixa', gas: 'Saiu do caixa', dica: 'lâmina, produto, lanche', acao: 'Fechar o caixa', man: 'Produtos e manutenção das máquinas' },
+    manicure: { qtd: ['Clientes atendidas', 'cliente', 'clientes'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'esmalte, material, passagem', acao: 'Fechar o dia', man: 'Material: esmalte, lixa, alicate' },
+    esteticista: { qtd: ['Sessões feitas', 'sessão', 'sessões'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'produto, descartável, passagem', acao: 'Fechar o dia', man: 'Produtos e aparelhos' },
+    motorista: { qtd: ['Km rodados', 'km', 'km'], ent: 'Entrou nos apps', gas: 'Gastou na rua', dica: 'combustível, lanche, lavagem', acao: 'Fechar o meu dia', man: 'Carro: manutenção, pneu, seguro e parcela', pri: true },
+    entregador: { qtd: ['Entregas', 'entrega', 'entregas'], ent: 'Entrou nos apps', gas: 'Gastou na rua', dica: 'combustível, lanche', acao: 'Fechar o dia', man: 'Moto: manutenção, pneu, seguro e parcela' },
+    frete: { qtd: ['Fretes feitos', 'frete', 'fretes'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'combustível, pedágio, ajudante', acao: 'Fechar o dia', man: 'Veículo: manutenção, pneu, seguro e parcela' },
+    pedreiro: { qtd: ['Horas de obra', 'hora', 'horas'], ent: 'Recebeu hoje', gas: 'Gastou do seu bolso', dica: 'material, ajudante, passagem', acao: 'Anotar o dia', man: 'Ferramentas e equipamento', nota: 'A lista do que falta receber de cada obra, com a cobrança pronta, chega na Entrega 3.' },
+    eletricista: { qtd: ['Horas de serviço', 'hora', 'horas'], ent: 'Recebeu hoje', gas: 'Gastou do seu bolso', dica: 'material, passagem, almoço', acao: 'Anotar o dia', man: 'Ferramentas e equipamento', nota: 'A lista do que falta receber de cada serviço, com a cobrança pronta, chega na Entrega 3.' },
+    diarista: { qtd: ['Casas feitas', 'casa', 'casas'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'passagem, lanche, produto', acao: 'Fechar o dia', man: 'Produtos e material de limpeza' },
+    marmita: { qtd: ['Marmitas entregues', 'marmita', 'marmitas'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'compras, embalagem, gás, entrega', acao: 'Fechar o dia', man: 'Gás, embalagens e equipamento' },
+    roupas: { qtd: ['Peças vendidas', 'peça', 'peças'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'compra de peças, sacola, passagem', acao: 'Fechar o dia', man: 'Reposição e embalagens' },
+    professor: { qtd: ['Aulas dadas', 'aula', 'aulas'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'material, passagem, internet', acao: 'Fechar o dia', man: 'Material, internet e plataforma' }
+  };
+  window.LX_FICHAS.forEach(f => { const d = D[f.id]; d.tab = 3; f.din = d; f.menu[3][4] = 'dinheiro'; });
+})();

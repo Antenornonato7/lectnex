@@ -1,8 +1,10 @@
-/* Lectnex Business · área privada dentro do Lectnex PRO (/pro/business/).
-   Entrega 1 (fundação): entrada só de quem o banco libera (lx_business), escolha da profissão com busca por apelido,
-   a tela inicial de cada uma das 13 primeiras profissões, troca de profissão, uso sem internet e as preferências
-   guardadas no aparelho e na conta (tabela business_dados, uma linha por pessoa).
-   As ferramentas ainda mostram DADOS DE EXEMPLO, marcados na tela: cada uma ganha os dados de verdade na sua entrega.
+/* Lectnex Business · área privada dentro do Lectnex PRO (/pro/business/). Este arquivo é a casca:
+   entrada só de quem o banco libera (lx_business), escolha da profissão com busca por apelido, a tela de cada profissão,
+   troca de profissão, uso sem internet e o que fica guardado, no aparelho primeiro e na conta quando há internet:
+   - preferências (profissões, quanto guardar, meta): uma linha por pessoa em business_dados; a gravação mais nova vence;
+   - registros (um dia fechado, e depois clientes, combinados…): business_itens, um por linha, com marca de apagado.
+   Cada parte do menu que já funciona é um módulo (dinheiro.js…) que se registra em window.LX_MODULOS.
+   As ferramentas que ainda não chegaram mostram DADOS DE EXEMPLO, marcados na tela.
    Nunca guarda senha, número de documento nem dado de saúde. */
 (function () {
 'use strict';
@@ -11,7 +13,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const svg = (k, cls) => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${IC[k] || ''}</svg>`;
 const sem = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-const KEY = 'lectnexbusiness.v2', OKK = 'lectnexbusiness.ok2', MAX_PROFS = 4;
+const KEY = 'lectnexbusiness.v2', KI = 'lectnexbusiness.itens.v1', OKK = 'lectnexbusiness.ok2', MAX_PROFS = 4;
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const Q = new URLSearchParams(location.search);
@@ -20,17 +22,29 @@ const TAPADO = Q.get('tapado') === '1';                    // ?tapado=1: cobre o
 const view = $('#view');
 
 /* ---------- o que fica guardado ---------- */
-let S = {v: 2, upd: 0, profs: [], ativa: null};
-const ui = {tab: 0, escolher: false, busca: '', folha: false, sinc: 'aparelho', pedeApagar: false};
+let S = {v: 2, upd: 0, profs: [], ativa: null, din: {}};
+let I = {puxado: 0, itens: {}};      // registros: id → {id, tipo, dados, apagado, sujo}
+const ui = {tab: 0, escolher: false, busca: '', folha: false, sinc: 'aparelho', pedeApagar: false, ocupado: false};
 let sb = null, uid = null;
 function load() {
   try { const o = JSON.parse(lsGet(KEY) || 'null'); if (o && o.v === 2) aplicar(o); } catch (e) {}
+  try { const o = JSON.parse(lsGet(KI) || 'null'); if (o && o.itens && typeof o.itens === 'object') I = {puxado: +o.puxado || 0, itens: o.itens}; } catch (e) {}
 }
 function aplicar(o) {
   const profs = (Array.isArray(o.profs) ? o.profs : []).filter(id => F.some(f => f.id === id)).slice(0, MAX_PROFS);
-  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null};
+  const n = (v, max) => { v = Math.round(+v); return v >= 0 && v <= max ? v : 0; }, din = {};
+  // quanto guardar e meta, por profissão (valores em centavos por mês)
+  F.forEach(f => { const d = o.din && o.din[f.id]; if (d && typeof d === 'object') din[f.id] = {imp: n(d.imp, 99999999), man: n(d.man, 99999999), dias: Math.min(31, Math.max(1, n(d.dias, 31) || 22)), meta: n(d.meta, 999999999)}; });
+  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null, din};
 }
-function save() { S.upd = Date.now(); if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
+function save() { S.upd = Date.now(); if (VER) return; if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
+function gravaItens() { if (VER) return; if (!lsSet(KI, JSON.stringify(I))) aviso('Não consegui guardar neste aparelho'); }
+const itens = {
+  lista: tipo => Object.values(I.itens).filter(x => x.tipo === tipo && !x.apagado && x.dados).map(x => x.dados),
+  pega: id => { const x = I.itens[id]; return x && !x.apagado ? x.dados : null; },
+  poe: (id, tipo, dados) => { I.itens[id] = {id, tipo, dados: Object.assign({}, dados, {upd: Date.now()}), apagado: false, sujo: 1}; gravaItens(); agendaSinc(); },
+  tira: id => { const x = I.itens[id]; if (!x) return; I.itens[id] = {id, tipo: x.tipo, dados: {upd: Date.now()}, apagado: true, sujo: 1}; gravaItens(); agendaSinc(); }
+};
 const ficha = () => VER || F.find(f => f.id === S.ativa) || null;
 
 /* ---------- busca da profissão: nome ou apelido ("uber", "faxineira", "salão") ---------- */
@@ -47,6 +61,7 @@ function buscar(texto) {
 function tema(f) {
   const r = document.documentElement, t = f ? f.tema : {};
   ['cor', 'tinta', 'num', 'forte', 'fundo', 'cartao', 'ink', 'mut', 'line', 'btn', 'btnTinta'].forEach(k => { const v = t[k] || (k === 'num' ? t.tinta : null); if (v) r.style.setProperty('--' + k, v); else r.style.removeProperty('--' + k); });
+  r.style.setProperty('--perigo', t.ink && t.ink !== '#0C1A2A' ? '#FF9C94' : '#B3261E');   // vermelho que dá leitura em tema escuro
   const m = $('meta[name=theme-color]'); if (m) m.content = f ? f.tema.cor : '#0C1A2A';
 }
 function vEscolher() {
@@ -63,20 +78,23 @@ function vEscolher() {
     ${primeira ? '' : '<button class="link" data-a="voltar">Voltar</button>'}</div></div>`;
 }
 function vInicio(f) {
-  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span><span class="ex">exemplo</span></span><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}">${esc(f.nome)}${svg('seta')}</button></div>`;
+  const mod = MODS[f.menu[ui.tab][4]], exemplo = ui.tab === 0;
+  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}">${esc(f.nome)}${svg('seta')}</button></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
-  let faixa, corpo;
-  if (ui.tab === 0) {
+  let faixa, corpo, compacta = false;
+  if (mod) { const r = mod.tela(f); compacta = !!r.compacta; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo; }
+  else if (ui.tab === 0) {
+    const din = MODS.dinheiro, h = din ? din.hoje(f) : f.hoje;
     faixa = `${topo}<p class="rot">${esc(f.rot)}</p><p class="num${f.txt ? ' txt' : ''}">${esc(f.num)}</p><p class="sub">${esc(f.sub)}</p>${svg(f.menu[0][1], 'motivo')}${f.listra ? '<i class="listra"></i>' : ''}`;
     corpo = `<section class="cartao" aria-label="${esc(f.menu[0][0])}">${f.ferramenta}</section>
-      <div class="acoes"><button class="pri" data-a="exemplo">${esc(f.acao)}</button><button class="hoje" data-a="exemplo"><span>${esc(f.hoje[0])}</span><b>${esc(f.hoje[1])} ›</b></button></div>`;
+      <div class="acoes"><button class="pri" data-a="${din && f.din.pri ? 'dinHoje' : 'exemplo'}">${esc(f.acao)}</button><button class="hoje" data-a="${din ? 'dinHoje' : 'exemplo'}"><span>${esc(h[0])}</span><b>${esc(h[1])} ›</b></button></div>`;
   } else {
     const [nome, ic, desc, ent] = f.menu[ui.tab];
     faixa = `${topo}<p class="rot">${esc(f.menu[0][0])} ›</p><p class="num txt">${esc(nome)}</p>${svg(ic, 'motivo')}${f.listra ? '<i class="listra"></i>' : ''}`;
     corpo = `<section class="cartao breve"><p>${esc(desc)}</p><div class="quando">${svg('relogio', 'ic24')}<span>Chega na <b>Entrega ${ent}</b>: ${esc(ENT[ent])}.</span></div></section>
       <div class="acoes"><button class="pri" data-a="tab" data-i="0">Voltar para ${esc(f.menu[0][0])}</button></div>`;
   }
-  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}"><main><header class="faixa">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
+  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}"><main><header class="faixa${compacta ? ' compacta' : ''}">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
 }
 const SINC = {aparelho: 'Guardado neste aparelho. Entra na conta quando houver internet.', indo: 'Guardando na conta…', ok: 'Guardado neste aparelho e na conta.',
   semtabela: 'Guardado neste aparelho. O banco do Business ainda não foi ligado na conta (migração 0030).', erro: 'Guardado neste aparelho. Não consegui falar com a conta agora; tento de novo sozinho.', ver: 'Você está só olhando esta profissão. Nada foi gravado.'};
@@ -112,7 +130,7 @@ function aviso(txt, botao, acao) {
 
 /* ---------- ações ---------- */
 const A = {
-  tab: el => { ui.tab = +el.dataset.i || 0; render(); const m = $('main'); if (m) m.scrollTop = 0; },
+  tab: el => { ui.tab = +el.dataset.i || 0; ui.ocupado = false; Object.values(MODS).forEach(m => m.entrar && m.entrar()); render(); const m = $('main'); if (m) m.scrollTop = 0; },
   conta: () => { document.querySelectorAll('.aviso').forEach(x => x.remove()); ui.folha = true; ui.pedeApagar = false; render(); },
   fecha: () => { ui.folha = false; render(); },
   fechaFolha: (el, ev) => { if (ev.target === el) A.fecha(); },
@@ -124,11 +142,13 @@ const A = {
     if (!S.profs.includes(id)) { if (S.profs.length >= MAX_PROFS) return aviso('Você já tem ' + MAX_PROFS + ' profissões. Tire uma para pôr outra.'); S.profs.push(id); }
     S.ativa = id; ui.escolher = false; ui.tab = 0; ui.busca = ''; save(); render();
   },
-  ativa: el => { if (VER) return; S.ativa = el.dataset.id; ui.folha = false; ui.tab = 0; save(); render(); },
+  ativa: el => { if (VER) return; S.ativa = el.dataset.id; ui.folha = false; ui.tab = 0; ui.ocupado = false; save(); render(); },
   tirar: () => { if (VER || S.profs.length < 2) return; S.profs = S.profs.filter(id => id !== S.ativa); S.ativa = S.profs[0]; ui.tab = 0; save(); render(); },
   exemplo: () => aviso('Isto ainda é um exemplo. A ferramenta de verdade chega na sua entrega.'),
   baixar: () => {
-    const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, registros: [], observacao: 'Nesta versão o Business guarda só as profissões escolhidas. Lançamentos, clientes e combinados entram neste arquivo conforme forem chegando.'};
+    const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, guardar_e_meta_em_centavos_por_mes: S.din,
+      registros: Object.values(I.itens).filter(x => !x.apagado && x.dados).map(x => Object.assign({tipo: x.tipo}, x.dados, {upd: undefined, gravado_em: new Date(x.dados.upd || 0).toISOString()})),
+      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Clientes e combinados entram neste arquivo conforme forem chegando.'};
     const u = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], {type: 'application/json'})), a = document.createElement('a');
     a.href = u; a.download = 'lectnex-business-meus-dados.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo baixado');
   },
@@ -139,8 +159,8 @@ const A = {
     if (!navigator.onLine || !sb) return aviso('Para apagar também da conta, é preciso estar com internet.');
     let error = null; try { error = (await T(sb.rpc('lx_business_apagar_tudo'), 12000)).error; } catch (e) { error = e; }
     if (error && !semFuncao(error)) return aviso('Não consegui apagar da conta. Tente de novo em um minuto.');
-    S = {v: 2, upd: 0, profs: [], ativa: null}; try { localStorage.removeItem(KEY); } catch (e) {}
-    ui.folha = false; ui.pedeApagar = false; ui.tab = 0; ui.sinc = 'aparelho'; render(); aviso('Tudo apagado');
+    S = {v: 2, upd: 0, profs: [], ativa: null, din: {}}; I = {puxado: 0, itens: {}}; try { localStorage.removeItem(KEY); localStorage.removeItem(KI); } catch (e) {}
+    ui.folha = false; ui.pedeApagar = false; ui.tab = 0; ui.ocupado = false; ui.sinc = 'aparelho'; render(); aviso('Tudo apagado');
   },
   atualizar: () => { navigator.serviceWorker.getRegistration().then(r => { if (r && r.waiting) r.waiting.postMessage('ATUALIZAR'); else location.reload(); }); },
   retry: () => location.reload()
@@ -155,23 +175,52 @@ function setSinc(s) { ui.sinc = s; const e = $('#estado'); if (e && !VER) e.text
 let tSinc = 0, sincando = false;
 function agendaSinc() { clearTimeout(tSinc); tSinc = setTimeout(sinc, 2500); }
 async function sinc() {
-  if (VER || !sb || !uid || sincando) return;
+  if (VER || !sb || !uid || !liberado || sincando) return;
   if (!navigator.onLine) return setSinc('aparelho');
   sincando = true; setSinc('indo');
   try {
     const {data, error} = await T(sb.from('business_dados').select('dados').eq('user_id', uid).maybeSingle(), 12000);
     if (error) { setSinc(semFuncao(error) ? 'semtabela' : 'erro'); return; }
     const rem = data && data.dados && data.dados.v === 2 ? data.dados : null;
-    if (rem && (+rem.upd || 0) > S.upd) { aplicar(rem); lsSet(KEY, JSON.stringify(S)); ui.tab = 0; render(); }
+    let mudou = false;
+    if (rem && (+rem.upd || 0) > S.upd) { const ativa = S.ativa; aplicar(rem); if (S.profs.includes(ativa)) S.ativa = ativa; else ui.tab = 0; lsSet(KEY, JSON.stringify(S)); mudou = true; }   // a profissão aberta neste aparelho continua aberta
     else if (S.profs.length && (!rem || S.upd > (+rem.upd || 0))) {
-      const r = await T(sb.from('business_dados').upsert({user_id: uid, dados: {v: 2, upd: S.upd, profs: S.profs, ativa: S.ativa}}, {onConflict: 'user_id'}), 12000);
+      const r = await T(sb.from('business_dados').upsert({user_id: uid, dados: S}, {onConflict: 'user_id'}), 12000);
       if (r.error) { setSinc(semFuncao(r.error) ? 'semtabela' : 'erro'); return; }
     }
+    const ri = await sincItens();
+    if (ri === 'erro' || ri === 'semtabela') { setSinc(ri); return; }
+    if ((mudou || ri === 'mudou') && !ui.ocupado) render();       // no meio de um formulário, a tela não é trocada
     setSinc('ok');
   } catch (e) { setSinc('erro'); clearTimeout(tSinc); tSinc = setTimeout(sinc, 60000); } finally { sincando = false; }
 }
-addEventListener('online', () => sinc());
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') agendaSinc(); });
+// registros: primeiro busca o que mudou na conta desde a última vez (com 2 min de folga), depois manda o que mudou aqui (200 por vez).
+// Em cada registro vence a gravação mais nova; apagar é uma gravação (a marca de apagado viaja para os outros aparelhos).
+async function sincItens() {
+  const falha = e => semFuncao(e) || /business_itens/.test(e.message || '') ? 'semtabela' : 'erro';
+  let mudou = false, maior = I.puxado;
+  for (let de = 0; ; de += 500) {
+    const r = await T(sb.from('business_itens').select('id,tipo,dados,apagado,atualizado_em').eq('user_id', uid).gte('atualizado_em', new Date(Math.max(0, I.puxado - 120000)).toISOString()).order('atualizado_em').range(de, de + 499), 15000);
+    if (r.error) return falha(r.error);
+    for (const x of r.data || []) {
+      const a = I.itens[x.id], ru = +(x.dados && x.dados.upd) || 0, t = Date.parse(x.atualizado_em) || 0; if (t > maior) maior = t;
+      if (typeof x.id !== 'string' || (a && (+(a.dados && a.dados.upd) || 0) >= ru)) continue;
+      I.itens[x.id] = {id: x.id, tipo: String(x.tipo), dados: x.dados || {upd: ru}, apagado: !!x.apagado, sujo: 0}; mudou = true;
+    }
+    if (!r.data || r.data.length < 500 || de > 20000) break;
+  }
+  I.puxado = maior; gravaItens();
+  const sujos = Object.values(I.itens).filter(x => x.sujo);
+  for (let i = 0; i < sujos.length; i += 200) {
+    const lote = sujos.slice(i, i + 200), r = await T(sb.from('business_itens').upsert(lote.map(x => ({user_id: uid, id: x.id, tipo: x.tipo, dados: x.dados, apagado: !!x.apagado})), {onConflict: 'user_id,id'}), 15000);
+    if (r.error) return falha(r.error);
+    lote.forEach(x => { const a = I.itens[x.id]; if (a && a.dados.upd === x.dados.upd) a.sujo = 0; });
+  }
+  if (sujos.length) gravaItens();
+  return mudou ? 'mudou' : 'ok';
+}
+addEventListener('online', () => liberado ? sinc() : emSegundoPlano());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') liberado ? agendaSinc() : emSegundoPlano(); });
 
 /* ---------- acesso: o login privado do PRO e, além dele, a liberação do Business ---------- */
 function porta(tipo) {
@@ -203,20 +252,23 @@ async function confere() {
   if (biz.error) return semFuncao(biz.error) ? 'pendente' : 'erro';
   return biz.data === true ? 'ok' : 'fechado';
 }
+let liberado = false, aberto = false, conferindo = false;   // liberado: o banco confirmou nesta sessão · aberto: o app está na tela
+const roda = async () => { if (!sb) return 'erro'; try { return await confere(); } catch (e) { return 'erro'; } };
+// app aberto pelo passe de 30 dias (ou sem internet): confere de novo assim que der, e só então fala com a conta
+async function emSegundoPlano() {
+  if (!aberto || liberado || conferindo || !navigator.onLine) return;
+  conferindo = true; const r = await roda(); conferindo = false;
+  if (r === 'ok') { liberado = true; lsSet(OKK, String(Date.now())); sinc(); } else if (r !== 'erro') { aberto = false; try { localStorage.removeItem(OKK); } catch (e) {} porta(r); }
+}
 async function acesso() {
   const recente = Date.now() - (+(lsGet(OKK) || 0)) < 30 * 864e5 && !!lsGet('lx-pro-auth');
   const cfg = window.LX_PRO_CONFIG || {};
   try { if (cfg.supabaseUrl && window.supabase && window.supabase.createClient) sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {auth: {flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'lx-pro-auth'}}); } catch (e) {}
-  const roda = async () => { if (!sb) return 'erro'; try { return await confere(); } catch (e) { return 'erro'; } };
-  if (recente) {
-    // já confirmado neste aparelho nos últimos 30 dias: abre na hora (mesmo sem internet) e confere em segundo plano
-    if (navigator.onLine) roda().then(r => { if (r === 'ok') { lsSet(OKK, String(Date.now())); sinc(); } else if (r !== 'erro') { try { localStorage.removeItem(OKK); } catch (e) {} porta(r); } });
-    return true;
-  }
+  if (recente) { aberto = true; emSegundoPlano(); return true; }   // já confirmado neste aparelho nos últimos 30 dias: abre na hora, mesmo sem internet
   if (!navigator.onLine) return porta('offline');
   view.innerHTML = '<div class="cheia"><div class="in"><p class="logo">Lectnex <b>Business</b></p><p class="meta">Confirmando o acesso…</p></div></div>';
   const r = await roda();
-  if (r === 'ok') { lsSet(OKK, String(Date.now())); sinc(); return true; }
+  if (r === 'ok') { liberado = aberto = true; lsSet(OKK, String(Date.now())); sinc(); return true; }
   return porta(r);
 }
 
@@ -230,6 +282,11 @@ if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('lo
   }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (recarregou || !tinha) return; recarregou = true; location.reload(); });
 });
+
+/* ---------- módulos: cada parte do menu que já funciona ---------- */
+const L = {F, esc, svg, itens, ui, render, save, aviso, A, VER, $, sinc, get S() { return S; }, ficha};
+const MODS = {};
+(window.LX_MODULOS || []).forEach(m => { const r = m(L); MODS[r.nome] = r; });
 
 (async function start() {
   load();
