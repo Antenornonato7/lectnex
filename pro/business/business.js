@@ -282,8 +282,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('lo
   const tinha = !!navigator.serviceWorker.controller; let recarregou = false;
   navigator.serviceWorker.register('sw.js', {scope: './'}).then(reg => {
     const nova = () => aviso('Tem versão nova do Business.', 'Atualizar', 'atualizar');
-    if (reg.waiting && navigator.serviceWorker.controller) nova();
-    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) nova(); }); });
+    // só é "versão nova" se esta página já abriu com uma versão guardada; na primeira instalação o Safari avisa tarde e parecia atualização
+    if (reg.waiting && tinha) nova();
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && tinha) nova(); }); });
   }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (recarregou || !tinha) return; recarregou = true; location.reload(); });
 });

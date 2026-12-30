@@ -73,6 +73,8 @@ async function perfil([nome, motor, opt]) {
     let m = await p.evaluate(medir);
     v(/R\$\s2,10/.test(m.num) && m.tabs.join('|') === 'Mínimo|Meu dia|Carro|Dinheiro|Fiscal' && /por hora/.test(await p.innerText('.sub')), 'motorista: mínimo por km e por hora, com o menu dele', m);
     v(/exemplo/i.test(await p.innerText('.topo')), 'os dados de exemplo estão marcados na tela');
+    await p.evaluate(async () => { if (!navigator.serviceWorker) return; await navigator.serviceWorker.ready; for (let i = 0; i < 30 && !navigator.serviceWorker.controller; i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 400)); });
+    v(!(await p.evaluate(() => [...document.querySelectorAll('.aviso')].some(a => /versão nova/.test(a.innerText)))), 'primeira abertura: o app se guarda no aparelho sem avisar "versão nova" à toa');
 
     // 3. menu: o que ainda vai chegar diz o que faz e quando chega
     await p.click('.tabs button:nth-of-type(3)'); await p.waitForSelector('.breve');
