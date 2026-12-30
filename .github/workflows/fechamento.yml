@@ -138,7 +138,10 @@ jobs:
             python3 scripts/manchetes.py | tee "$RUNNER_TEMP/manchetes.txt" || echo "::warning::Falha ao gerar o arquivo de manchetes."
             echo "paginas=$(grep '^PAGINAS=' "$RUNNER_TEMP/manchetes.txt" 2>/dev/null | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
           fi
-          for f in data/placar-termometro.json data/placar-historico.json data/dias data/manchetes.json manchetes assets/og/manchetes sitemap.xml; do [ -e "$f" ] && git add "$f"; done
+          # WIN & WDO: pregões guardados (Dias parecidos) e um ano das bolsas do mundo (Mundo agora)
+          python3 coletor/pregoes.py || echo "::warning::Falha ao atualizar os pregões guardados."
+          python3 coletor/mundo.py --ano || echo "::warning::Falha ao atualizar o ano das bolsas do mundo."
+          for f in data/pregoes.json data/mundo-ano.json data/placar-termometro.json data/placar-historico.json data/dias data/manchetes.json manchetes assets/og/manchetes sitemap.xml; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "placar, dia e arquivo de manchetes: $(TZ=America/Sao_Paulo date +%F)"
           ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]
