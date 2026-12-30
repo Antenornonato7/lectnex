@@ -20,8 +20,9 @@ ok(N.niveis([10, 20, 60, 65, 200], 30).join() === '0,1,0,1,0', 'números do grá
 const pt = ler('data/pauta.json'); ok(pt.pregoes.length === 10 && pt.temas.every(t => t.dias.length === 10 && t.cinco === t.dias.slice(-5).reduce((a, b) => a + b, 0)), 'data/pauta.json: 10 pregões e a soma dos 5 últimos');
 
 // 2) página
-const AV = ler('data/noticias-agora.json'), D29 = ler('data/dias/2026-12-29.json');
-const VIVO = { mercado: D29, noticias: [], hoje: AV.hoje && AV.hoje.some(x => /^2026-12-29/.test(x.publicado)) ? AV.hoje : [] };
+// os arquivos que os robôs trocam todo dia ficam parados em 29/12, senão o teste muda de resultado sozinho
+const F = ler('tests/dados/noticias-2026-12-29.json'), D29 = ler('data/dias/2026-12-29.json'), IND = { dias: ler('data/dias/indice.json').dias.filter(d => d <= '2026-12-29') };
+const VIVO = { mercado: D29, noticias: [], hoje: F.hoje };
 const ate = (m, h) => ({ ...m, ibov: { ...m.ibov, pontos: m.ibov.pontos.filter(p => p[0] <= h) }, dolar: { ...m.dolar, oficial: undefined, pontos: m.dolar.pontos.filter(p => p[0] <= h) }, marcadores: m.marcadores.filter(x => x.hora <= h) });
 (async () => {
     const b = await chromium.launch();
@@ -30,6 +31,7 @@ const ate = (m, h) => ({ ...m, ibov: { ...m.ibov, pontos: m.ibov.pontos.filter(p
         await c.addInitScript(() => { try { localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } });
         const p = await c.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message));
         await p.route(u => !u.href.startsWith(BASE), r => r.request().url().includes('/ao-vivo/noticias-agora') && vivo ? r.fulfill({ json: vivo }) : r.abort());
+        await p.route(/\/data\/(cotacoes|acoes-dia|pauta|dias\/indice)\.json/, r => { const n = r.request().url().match(/data\/(.+?)\.json/)[1]; return r.fulfill({ json: n === 'dias/indice' ? IND : F[n] }); });
         await p.clock.setFixedTime(new Date(agora)); return p;
     };
     const abre = async (p, u) => { await p.goto(`${BASE}/${u}`, { waitUntil: 'load' }); await p.waitForSelector('#nt:not([data-espera])', { timeout: 15000 }); await p.waitForTimeout(150); };
@@ -45,6 +47,7 @@ const ate = (m, h) => ({ ...m, ibov: { ...m.ibov, pontos: m.ibov.pontos.filter(p
         await p.locator('.nt-assuntos a', { hasText: 'Banco do Brasil' }).click(); await p.waitForSelector('.nt-itens');
         const t = await p.innerText('#nt-painel');
         ok(/Banco do Brasil/.test(t) && /BBAS3 no dia/.test(t) && await p.locator('.nt-itens li').count() >= 4 && /BBAS3/.test(await p.innerText('#nt-nome')), `${tela}: o assunto abre com as manchetes e o gráfico da ação`);
+        ok(/14,92/.test(await p.innerText('#nt-nome')) && /\+2,54%/.test(t), `${tela}: BBAS3 com o preço depois do leilão de fechamento, igual ao da home`);
         ok(await p.$$eval('.nt-itens a', L => L.every(a => /^https:/.test(a.href) && a.target === '_blank' && /noopener/.test(a.rel))), `${tela}: cada manchete leva à fonte`);
         await p.goBack(); await p.waitForSelector('.nt-assuntos'); ok(/Ibovespa/.test(await p.innerText('#nt-nome')), `${tela}: Voltar traz os assuntos e o Ibovespa`);
         ok(!p.erros.length, `${tela}: sem erro de JavaScript ${p.erros.join(' | ')}`); await p.context().close();
