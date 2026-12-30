@@ -16,7 +16,8 @@ const AGORA = '2026-12-29T12:29:00-03:00', corta = (l, h) => l.filter(p => p[0] 
         const passa = async () => { for (let i = 0; i < 6; i++) { await p.clock.runFor(120); await p.waitForTimeout(50); } };
         await passa(); let m = await mede(); ok(m.folga >= 0 && m.dif <= 1 && m.largo <= 1, `${w}px: ao abrir, horas acima dos botões (folga ${m.folga.toFixed(0)} px)`);
         const alt = v => p.evaluate(x => { const l = document.querySelector('.lx-hm-leitura'); l.style.minHeight = x; }, v);
-        await alt('760px'); await passa(); await alt(''); await passa(); m = await mede(); ok(m.folga >= 0 && m.dif <= 1, `${w}px: a Leitura mudou de altura depois, as horas seguem acima dos botões (folga ${m.folga.toFixed(0)} px)`);
+        await alt('760px'); await p.evaluate(() => document.querySelector('[data-rapido="IBOV"]').click()); await passa(); await alt('');   // desenhado com o quadro alto, que depois encolhe
+         await passa(); m = await mede(); ok(m.folga >= 0 && m.dif <= 1, `${w}px: a Leitura mudou de altura depois, as horas seguem acima dos botões (folga ${m.folga.toFixed(0)} px)`);
         if (w === 1440) { await p.setViewportSize({ width: 1100, height: 800 }); await passa(); m = await mede(); ok(m.folga >= 0 && m.dif <= 1, 'janela redimensionada: o gráfico acompanha'); }
         await cx.close();
     }
