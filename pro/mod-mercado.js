@@ -76,7 +76,7 @@
         const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
             .map(([s, n]) => ({ n, v: [varP(s, 1), varP(s, 3), varP(s, 6), varP(s, 12)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
         const mIfix = datas((idx && idx.indices && idx.indices.IFIX) || {}).pop();
-        lin.splice(1, 0, { n: `IFIX (meses fechados${mIfix ? ', até ' + mIfix.split('-').reverse().join('/') : ''})`, v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
+        lin.splice(1, 0, { n: `IFIX (mensal${mIfix ? ', até ' + mIfix.split('-').reverse().join('/') : ''})`, v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
         const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
         const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
         const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
