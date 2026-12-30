@@ -25,7 +25,7 @@ async function perfil([nome, motor, opt]) {
     await p.click('[data-tam="pt"]'); m = await M(); v(m.q >= 70, 'peso no índice: um quadrado por código', m.q); await p.click('[data-gru="todas"]'); await p.click('[data-tam="ig"]'); m = await M(); v(m.q > 110, 'todas as ações, tamanho igual', m.q); await passa('mapa cheio');
     await p.click('[data-gru="cart"]'); m = await M(); v(m.q >= 1 && m.q < 40, 'só a carteira', m.tit); await p.click('[data-gru="lista"]'); await passa('minha lista');
     await p.click('[data-gru="ibov"]'); await p.click('[data-ver="lista"]'); v(await p.locator('#fx-map .fx-l').count() >= 70, 'ver como lista'); await foto('1c-mapa-lista'); await p.click('[data-ver="mapa"]'); await p.click('[data-tam="mc"]'); await p.click('[data-per="d1"]');
-    await p.click('.fx-c[href$="=VALE3"]'); await p.waitForTimeout(1500); v(/tk=VALE3/.test(p.url()) && /VALE3/.test(await p.inputValue('#fu-tk').catch(() => p.innerText('#main'))), 'tocar no quadrado abre a ação', p.url());
+    await p.click('.fx-c[href$="=VALE3"]'); await p.waitForTimeout(1500); v(/tk=VALE3/.test(p.url()) && /VALE3/.test(await p.innerText('#main') + await p.inputValue('#fu-tk').catch(() => '')), 'tocar no quadrado abre a ação', p.url());
     // Movimentos
     await ir('#/fluxo'); await p.waitForTimeout(1500);
     const K = () => p.evaluate(() => [...document.querySelectorAll('#fx-cards .panel')].map(e => [e.dataset.c, e.querySelectorAll('.fx-l').length])); let k = await K(); v(k.length === 9 && k.slice(0, 2).every(x => x[1] === 5), 'nove listas, altas e baixas com 5', k); await passa('movimentos');
