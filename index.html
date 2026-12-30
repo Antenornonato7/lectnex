@@ -35,12 +35,12 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-mercado.jpg?v=20261210">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebSite", "@id": "https://lectnex.com.br/#site", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://lectnex.com.br/#org"}}, {"@type": "WebPage", "name": "Mercado Hoje: Ibovespa, Dólar, WIN, WDO e Agenda | Lectnex", "url": "https://lectnex.com.br/", "description": "O mercado em um minuto para quem opera WIN e WDO: Leitura do Dia, pré-mercado, Ibovespa e dólar do pregão, eventos de hoje, contratos vigentes e notícias.", "isPartOf": {"@id": "https://lectnex.com.br/#site"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261230b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261230c">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230b">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230c">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230g">
     <link rel="stylesheet" href="assets/lectnex-home.css?v=20261224d">
 </head>
 <body data-page="mercado" class="lx-ed-pagina bg-white text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
@@ -125,7 +125,7 @@
                             <p><b>A escolha é automática e lê só o título.</b> Cada assunto soma pontos e marca o que costuma mexer: juros e bancos centrais (DI e WDO), inflação e fiscal (DI), câmbio, payroll e tarifas (WDO), Ibovespa, grandes empresas e Wall Street (WIN), petróleo, minério, China e guerras (WIN e WDO).</p>
                             <p><b>Alto</b> é o título com 5 pontos ou mais; <b>médio</b>, 3 ou 4. Abaixo disso a notícia não aparece. A regra erra às vezes: abra a fonte antes de concluir.</p>
                             <p>Fontes: Valor, InfoMoney, Folha, Estadão, Money Times, CNN Brasil, Exame e Agência Brasil, a cada 2 a 3 minutos.</p></div></details>
-                        <a href="manchetes.html" class="lx-hm-lk">Ver todas ›</a>
+                        <a href="hoje.html" class="lx-hm-lk">Ver todas ›</a>
                         <div class="lx-hm-chips lx-hm-filtros" role="group" aria-label="Filtrar por mercado"><button type="button" data-f="todos" aria-pressed="true">Todas</button><button type="button" data-f="WIN" aria-pressed="false">WIN</button><button type="button" data-f="WDO" aria-pressed="false">WDO</button><button type="button" data-f="DI" aria-pressed="false">DI</button></div></div>
                     <button type="button" id="ph-novas" class="lx-ed-novas" hidden></button>
                     <ol id="ph-lista" class="lx-hm-lista"></ol>
@@ -133,16 +133,16 @@
 
             </div>
             <div id="pn-acoes" class="hidden lx-hm-minhas"></div>
-            <p class="lx-hm-fim"><a href="leitura/">Todas as Leituras</a><a href="hoje.html">O que mexeu hoje</a><button type="button" id="pn-open">Personalizar</button></p>
+            <p class="lx-hm-fim"><a href="leitura/">Todas as Leituras</a><a href="manchetes.html">Arquivo de manchetes</a><button type="button" id="pn-open">Personalizar</button></p>
         </div>
     </main>
 
     <div id="lx-footer"></div>
 
     <script type="application/json" id="agenda-pronta">{"eventos": [{"data": "2026-12-29", "hora": "08h", "pais": "BR", "evento": "IGP-M de dezembro (FGV)", "importancia": 1, "consenso": "0,39% (6,69% em 12 meses)", "anterior": "1,24% em nov (6,26% em 12 meses)", "impacto": {"di": "volatil"}, "tipo": "igp-m"}, {"data": "2026-12-29", "hora": "09h", "pais": "BR", "evento": "PNAD Contínua — taxa de desemprego (IBGE)", "importancia": 2, "consenso": "5,0%", "anterior": "5,1% (trimestre até out)", "impacto": {"di": "volatil"}, "tipo": "pnad"}, {"data": "2026-12-29", "hora": "10h30", "pais": "BR", "evento": "Resultado primário do Governo Central (nov)", "importancia": 2, "consenso": "déficit de R$ 9,1 bi", "impacto": {"di": "volatil", "wdo": "volatil"}, "tipo": "governo-central"}, {"data": "2026-12-29", "hora": "15h", "pais": "US", "evento": "Leilão de Treasuries de 7 anos", "importancia": 1, "impacto": {"wdo": "volatil", "di": "volatil"}, "tipo": "leilao-treasury"}, {"data": "2026-12-30", "hora": "08h30", "pais": "BR", "evento": "Estatísticas fiscais do BC — primário consolidado e dívida bruta (nov)", "importancia": 1, "impacto": {"di": "volatil"}, "tipo": "fiscal-bcb"}, {"data": "2026-12-30", "hora": "11h45", "pais": "US", "evento": "PMI de Chicago (dez)", "importancia": 1, "impacto": {"wdo": "volatil"}, "tipo": "pmi-chicago"}, {"data": "2026-12-30", "hora": "14h30", "pais": "BR", "evento": "Novo Caged — emprego formal (nov)", "importancia": 2, "anterior": "+3.271 vagas (out)", "impacto": {"di": "volatil", "wdo": "volatil"}, "tipo": "caged"}, {"data": "2026-12-30", "hora": "16h", "pais": "US", "evento": "Ata do FOMC (reunião de 8 e 9/12)", "importancia": 2, "impacto": {"wdo": "volatil", "di": "volatil"}, "tipo": "ata-fomc"}, {"data": "2026-12-30", "hora": "22h30", "pais": "CN", "evento": "PMI industrial oficial da China (dez)", "importancia": 2, "anterior": "49,4 (nov)", "impacto": {"win": "volatil", "wdo": "volatil"}, "tipo": "pmi-china"}, {"data": "2026-12-31", "hora": "dia todo", "pais": "BR", "evento": "Último dia do ano — B3 fechada", "importancia": 2, "impacto": {"win": "neutro", "wdo": "neutro", "di": "neutro"}, "tipo": "feriado-b3"}, {"data": "2026-12-31", "hora": "10h30", "pais": "US", "evento": "Pedidos de seguro-desemprego (semanal)", "importancia": 1, "anterior": "181 mil", "impacto": {"wdo": "volatil"}, "tipo": "seguro-desemprego"}, {"data": "2027-01-01", "hora": "dia todo", "pais": "BR", "evento": "Confraternização Universal — B3 e bolsas dos EUA fechadas", "importancia": 2, "impacto": {"win": "neutro", "wdo": "neutro", "di": "neutro"}, "tipo": "feriado-b3"}, {"data": "2027-01-04", "hora": "dia todo", "pais": "BR", "evento": "Vencimento do WDO de janeiro (WDOF27)", "importancia": 2, "impacto": {"wdo": "volatil"}, "tipo": "vencimento-wdo"}]}</script>
-    <script src="assets/lectnex-core.js?v=20261230b"></script>
-    <script src="assets/lectnex-home.js?v=20261230b"></script><span id="lx-pronto" hidden></span>
-    <script src="assets/lectnex-pregao.js?v=20261230b" defer></script>
-    <script src="assets/lectnex-painel.js?v=20261224b" defer></script>
+    <script src="assets/lectnex-core.js?v=20261230d"></script>
+    <script src="assets/lectnex-home.js?v=20261230c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-pregao.js?v=20261230c" defer></script>
+    <script src="assets/lectnex-painel.js?v=20261230a" defer></script>
 </body>
 </html>

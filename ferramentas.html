@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://api.onesignal.com https://onesignal.com https://www.googletagmanager.com https://www.google-analytics.com https://s3.tradingview.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.onesignal.com https://onesignal.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com https://buttondown.email; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex</title>
-    <meta name="description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <title>Calculadoras do trader: risco, IR, dividendos e renda fixa | Lectnex</title>
+    <meta name="description" content="Calculadora de risco, diário de trades, IR do day trade, compra e venda × CDI, renda fixa, dividendos e preço teto. Grátis e sem cadastro.">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://lectnex.com.br/ferramentas.html">
     <meta name="theme-color" content="#060D17">
@@ -20,38 +20,38 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lectnex Terminal">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
-    <meta property="og:description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <meta property="og:title" content="Calculadoras do trader: risco, IR, dividendos e renda fixa | Lectnex">
+    <meta property="og:description" content="Calculadora de risco, diário de trades, IR do day trade, compra e venda × CDI, renda fixa, dividendos e preço teto. Grátis e sem cadastro.">
     <meta property="og:url" content="https://lectnex.com.br/ferramentas.html">
     <meta property="og:image" content="https://lectnex.com.br/assets/brand/og-ferramentas.jpg?v=20261230">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
+    <meta property="og:image:alt" content="Calculadoras do trader: risco, IR, dividendos e renda fixa | Lectnex">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ferramentas do trader: calculadoras, vencimentos e agenda | Lectnex">
-    <meta name="twitter:description" content="Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.">
+    <meta name="twitter:title" content="Calculadoras do trader: risco, IR, dividendos e renda fixa | Lectnex">
+    <meta name="twitter:description" content="Calculadora de risco, diário de trades, IR do day trade, compra e venda × CDI, renda fixa, dividendos e preço teto. Grátis e sem cadastro.">
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-ferramentas.jpg?v=20261230">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "CollectionPage", "name": "Ferramentas Lectnex", "description": "Calculadora de risco, IR do day trade, valor do ponto, vencimentos de WIN e WDO, renda fixa, dividendos, preço teto e a agenda do mercado. Grátis e sem cadastro.", "url": "https://lectnex.com.br/ferramentas.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "CollectionPage", "name": "Calculadoras Lectnex", "description": "Calculadora de risco, diário de trades, IR do day trade, compra e venda × CDI, renda fixa, dividendos e preço teto. Grátis e sem cadastro.", "url": "https://lectnex.com.br/ferramentas.html", "inLanguage": "pt-BR", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}catch(e){}</script>
     <script>if(/[?&]tab=(trade|proventos|valuation|rf)\b/.test(location.search))document.documentElement.classList.add('ft-calc')</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261230b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261230c">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230b">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230c">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230g">
 </head>
 <body data-page="ferramentas" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
     <div id="lx-topbar"></div>
     <header id="lx-header"></header>
 
-    <!-- FERRAMENTAS (30/12/2026): entrou no lugar da Academia. Sem ?tab, a lista por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
+    <!-- CALCULADORAS (30/12/2026): era a aba Ferramentas; saiu do menu quando Notícias entrou e segue no mesmo endereço. Sem ?tab, a lista por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
          (as quatro vieram da Academia e guardam os mesmos endereços: ?ticker=, ?price=). As lições ficam no branch arquivo/academia-e-simulador. -->
     <main class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div class="ft-topo" data-sem-glossario><a href="ferramentas.html" class="ft-volta"><i class="ph-bold ph-caret-left" aria-hidden="true"></i>Ferramentas</a><h1 class="font-display" id="ft-nome">Ferramentas</h1><p>Calculadoras, datas e consultas para operar e investir. Grátis, sem cadastro.</p></div>
+            <div class="ft-topo" data-sem-glossario><a href="ferramentas.html" class="ft-volta"><i class="ph-bold ph-caret-left" aria-hidden="true"></i>Calculadoras</a><h1 class="font-display" id="ft-nome">Calculadoras</h1><p>Seis contas e o seu diário de trades. Grátis, sem cadastro.</p></div>
             <script>(function(){var n={trade:'Compra e venda × CDI',proventos:'Dividendos e JCP',valuation:'Preço teto',rf:'Renda fixa'}[new URLSearchParams(location.search).get('tab')];if(n)document.getElementById('ft-nome').textContent=n})()</script>
             <div class="ft-lista" data-sem-glossario>
                 <section class="ft-g ft-g3" aria-labelledby="ft-day">
@@ -59,10 +59,7 @@
                     <ul>
                         <li><a href="risco-diario.html#risco" class="ft-c"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="ft-t"><strong>Calculadora de risco</strong><span>Quantos contratos cabem na conta, com stop e alvo em reais.</span></span><span class="ft-d">WIN, WDO, ações e opções</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="risco-diario.html#diario" class="ft-c"><i class="ph-duotone ph-notebook" aria-hidden="true"></i><span class="ft-t"><strong>Diário de trades</strong><span>Suas operações, a curva do mês e o DARF calculado.</span></span><span class="ft-d">Salvo só no seu aparelho</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="risco-diario.html#plano" class="ft-c"><i class="ph-duotone ph-clipboard-text" aria-hidden="true"></i><span class="ft-t"><strong>Plano do dia</strong><span>Limite de perda, meta e checklist antes da abertura.</span></span><span class="ft-d">Zera a cada pregão</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="calculadora-ir-day-trade.html" class="ft-c"><i class="ph-duotone ph-calculator" aria-hidden="true"></i><span class="ft-t"><strong>IR do day trade</strong><span>O imposto do mês e o valor do DARF, com prejuízo para compensar.</span></span><span class="ft-d">20% sobre o lucro do mês</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="valor-do-ponto-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-coins" aria-hidden="true"></i><span class="ft-t"><strong>Valor do ponto</strong><span>Quanto vale cada movimento do WIN e do WDO, em reais.</span></span><span class="ft-d">WIN R$ 0,20 · WDO R$ 10</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="vencimento-mini-indice-mini-dolar.html" class="ft-c"><i class="ph-duotone ph-calendar-check" aria-hidden="true"></i><span class="ft-t"><strong>Vencimentos WIN e WDO</strong><span>Contrato vigente, último pregão e as próximas datas.</span></span><span class="ft-d" data-ft="venc"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                     </ul>
                 </section>
                 <section class="ft-g" aria-labelledby="ft-investimentos">
@@ -72,15 +69,6 @@
                         <li><a href="ferramentas.html?tab=proventos" class="ft-c"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i><span class="ft-t"><strong>Dividendos e JCP</strong><span>Quanto os proventos reinvestidos rendem ao longo dos anos.</span></span><span class="ft-d">Regras de 2026</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="ferramentas.html?tab=valuation" class="ft-c"><i class="ph-duotone ph-scales" aria-hidden="true"></i><span class="ft-t"><strong>Preço teto</strong><span>O preço máximo de compra pelos dividendos e pelo lucro.</span></span><span class="ft-d">Métodos de Bazin e Graham</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                         <li><a href="ferramentas.html?tab=rf" class="ft-c"><i class="ph-duotone ph-bank" aria-hidden="true"></i><span class="ft-t"><strong>Renda fixa</strong><span>CDB, LCI/LCA e Tesouro IPCA+ no mesmo prazo.</span></span><span class="ft-d">LCI/LCA de 2027: IR de 5%</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                    </ul>
-                </section>
-                <section class="ft-g" aria-labelledby="ft-agenda">
-                    <div class="ft-g-t"><h2 id="ft-agenda" class="font-display">Agenda e consulta</h2><p>O que vem e o que já mexeu no preço</p></div>
-                    <ul>
-                        <li><a href="semana/" class="ft-c"><i class="ph-duotone ph-calendar-dots" aria-hidden="true"></i><span class="ft-t"><strong>Agenda da semana</strong><span>Os dados e as decisões da semana, com dia e hora.</span></span><span class="ft-d" data-ft="agenda"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="copom.html" class="ft-c"><i class="ph-duotone ph-percent" aria-hidden="true"></i><span class="ft-t"><strong>Copom</strong><span>A próxima decisão da Selic e o que o mercado espera.</span></span><span class="ft-d" data-ft="copom"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="hoje.html" class="ft-c"><i class="ph-duotone ph-pulse" aria-hidden="true"></i><span class="ft-t"><strong>O que mexeu hoje</strong><span>Ibovespa e dólar com cada manchete no horário.</span></span><span class="ft-d" data-ft="ibov"></span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
-                        <li><a href="glossario.html" class="ft-c"><i class="ph-duotone ph-book-open" aria-hidden="true"></i><span class="ft-t"><strong>Glossário do trader</strong><span>Os termos do mercado explicados com exemplo.</span></span><span class="ft-d">67 termos</span><i class="ph-bold ph-caret-right ft-ir" aria-hidden="true"></i></a></li>
                     </ul>
                 </section>
             </div>
@@ -558,7 +546,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261230b"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261230d"></script><span id="lx-pronto" hidden></span>
 
     <script>
 
@@ -588,7 +576,7 @@
                 const btn = document.getElementById('lab-tab-btn-' + t); btn.classList.toggle('on', t === tabKey); btn.setAttribute('aria-pressed', String(t === tabKey));
             });
             document.getElementById('ft-nome').textContent = CALCS[tabKey];
-            document.title = `${CALCS[tabKey]} · Ferramentas Lectnex`;
+            document.title = `${CALCS[tabKey]} · Calculadoras Lectnex`;
             const n = document.getElementById('lab-nav'); if (n.getBoundingClientRect().top < 0) n.scrollIntoView({ behavior: 'smooth' });
             const b = document.getElementById('lab-tab-btn-' + tabKey); n.scrollTo({ left: b.offsetLeft - 24 });
         }

@@ -2,6 +2,7 @@
 
 Lê data/dias/AAAA-MM-DD.json (gravados pelo fechamento) e gera:
   - data/manchetes.json      lista única de todas as manchetes com tema e reação em 30 min (busca de manchetes.html)
+  - data/pauta.json          do que se fala: manchetes por assunto nos 10 últimos pregões e o movimento médio (aba Notícias, hoje.html)
   - manchetes/AAAA-MM-DD.html página estática e indexável de cada pregão (gráfico, maiores reações, todas as manchetes)
   - sitemap.xml              entradas de manchetes/
 Última linha: PAGINAS=... (IndexNow).
@@ -233,6 +234,18 @@ def pagina(m, datas):
 ''' + foot()
 
 
+def pauta(resumo, itens):
+    """Do que se fala. Pregão = dia com Ibovespa; `ibov` é a média do tamanho do movimento (sem sinal) nos 30 min seguintes."""
+    preg = [d for d in sorted(resumo) if resumo[d]['ib'] is not None]
+    ult, temas_ = preg[-10:], []
+    for k, (nome, _) in TEMAS.items():
+        its = [x for x in itens if k in x['tm']]
+        ib = [abs(x['ib']) for x in its if x['ib'] is not None]
+        n = [sum(x['d'] == d for x in its) for d in ult]
+        temas_.append({'id': k, 'nome': nome, 'dias': n, 'cinco': sum(n[-5:]), 'ibov': round(sum(ib) / len(ib), 2) if len(ib) >= 10 else None})
+    return {'desde': min(resumo) if resumo else None, 'total': len(itens), 'pregoes': ult, 'temas': sorted([t for t in temas_ if sum(t['dias'])], key=lambda t: -t['cinco'])}
+
+
 def main():
     dias = {}
     for f in sorted(glob.glob('data/dias/????-??-??.json')):
@@ -256,6 +269,7 @@ def main():
         igual = False
     if not igual:
         json.dump(novo, open('data/manchetes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(pauta(resumo, itens), open('data/pauta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     mudou = []
     for d in datas:
         out, html = f'manchetes/{d}.html', pagina(dias[d], datas)

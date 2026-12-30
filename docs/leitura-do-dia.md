@@ -27,7 +27,12 @@ Se o arquivo faltar, estiver inválido ou tiver mais de 4 dias, a seção simple
 4. **Valide** a leitura: `python3 -c "import json;d=json.load(open('data/leitura.json'));assert d['data'] and d['tipo'] in ('pregao','sem-pregao') and 3<=len(d['resumo'])<=5 and len(d.get('noticias',[]))>=3"`.
 5. **Atualize `data/calendario.json`** (formato na seção "Calendário" abaixo): eventos de hoje até os próximos 7 dias corridos que
    mexem com WIN, WDO ou DI. Preencha `resultado` dos eventos que já saíram (só com o número oficial). Remova eventos antigos.
-6. **Publique**: commit `leitura: AAAA-MM-DD` com **apenas** `data/leitura.json` e `data/calendario.json`, na `main`, e push.
+   - **Esperado (`consenso`) dos eventos de hoje e de amanhã:** a aba Agenda & Juros mostra Saiu, Esperado e Anterior lado a lado. Procure a projeção
+     antes de o dado sair, nesta ordem: Reuters, Broadcast, Valor ou Bloomberg; se nenhuma trouxer, FXStreet ou Investing. Uma fonte só por dado:
+     depois de publicada, a projeção não muda de fonte. Não achou, deixe `null` (a página escreve "sem projeção").
+   - **Próximas semanas (`data/agenda-futura.json`), às segundas-feiras:** confira as datas nos calendários oficiais (IBGE, BLS, Census, BEA, Fed, BCB),
+     tire o que já passou e complete até 4 semanas à frente, com o mesmo formato e o mesmo `tipo` do calendário. É só para dado com data oficial marcada.
+6. **Publique**: commit `leitura: AAAA-MM-DD` com **apenas** `data/leitura.json`, `data/calendario.json` e, às segundas, `data/agenda-futura.json`, na `main`, e push.
 
 ## Formato
 

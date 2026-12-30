@@ -171,7 +171,7 @@ def main():
             continue
         base['registros'].append(r); tem.add((d, tp)); novos += 1
     base['registros'] = sorted(base['registros'], key=lambda r: r['id'])
-    base['metodo'] = ('Variação do último preço antes da divulgação até 30 min depois (ou a abertura seguinte). WIN pelo Ibovespa à vista, '
+    base['metodo'] = ('Variação do último preço antes da divulgação (barra de 5 min que termina até a hora do dado) até 30 min depois (ou a abertura seguinte). WIN pelo Ibovespa à vista, '
                       'WDO pelo dólar à vista (BRL=X). Cotações de 5 min do Yahoo Finance. Registros com "janela": "1h" (antes de set/2026) '
                       'usam barras de 1 hora: do último preço antes até 1 hora depois.')
     base['atualizado_em'] = dt.datetime.now(BRT).isoformat(timespec='seconds')

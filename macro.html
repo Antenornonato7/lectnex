@@ -33,12 +33,12 @@
     <meta name="twitter:image" content="https://lectnex.com.br/assets/brand/og-macro.jpg?v=20261224">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lectnex.com.br/#org", "name": "Lectnex", "url": "https://lectnex.com.br/", "logo": "https://lectnex.com.br/assets/brand/icon-512.png"}, {"@type": "WebPage", "name": "Agenda econômica e juros: Selic, Copom e curva DI | Lectnex", "url": "https://lectnex.com.br/macro.html", "description": "Os próximos dados que mexem no WIN e no WDO, o ciclo da Selic e do Copom, o Boletim Focus, como ler a curva DI e o mapa “E se…?” de como cada notícia chega ao preço.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Lectnex Terminal", "url": "https://lectnex.com.br/"}}]}</script>
     <script>try{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc')}catch(e){}</script>
-    <link rel="stylesheet" href="assets/tailwind.css?v=20261230b">
+    <link rel="stylesheet" href="assets/tailwind.css?v=20261230c">
     <link rel="expect" href="#lx-pronto" blocking="render">
     <noscript></noscript>
-    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230b">
+    <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230c">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230b">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230g">
 </head>
 <body data-page="macro" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -57,9 +57,10 @@
             </div>
             <div class="ag-topo !mt-0" data-sem-glossario>
                 <section id="mc-agenda" class="ag-card scroll-mt-28" aria-labelledby="ag-t">
-                    <div class="ag-tit"><h2 id="ag-t">Agenda</h2><a href="semana/" class="ag-lk">Semana a semana ›</a></div>
+                    <div class="ag-tit"><h2 id="ag-t">Agenda</h2><p class="ag-legenda"><span class="ag-acima">▲</span> acima <span class="ag-abaixo">▼</span> abaixo do esperado</p></div>
+                    <div id="ag-sems" class="ag-sems" role="group" aria-label="Semana da agenda"></div>
                     <div id="ag-lista" class="ag-lista"></div>
-                    <button type="button" id="ag-mais" class="ag-lk ag-mais" hidden></button>
+                    <p class="ag-rod"><span id="ag-nota"></span><a href="semana/" class="ag-lk">Todas as semanas ›</a></p>
                 </section>
 
                 <section id="faixa-copom" class="ag-card scroll-mt-28" aria-labelledby="fc-t">
@@ -80,6 +81,11 @@
                         <li><span class="ag-rot">IPCA 12 meses</span><b data-lx="ipca12m">—</b></li>
                         <li><span class="ag-rot">Juro real</span><b data-lx="real">—</b></li>
                     </ul>
+                    <div id="us-agora" class="ag-us">
+                        <h3 class="ag-h3">Juros dos EUA</h3>
+                        <p id="us-agora-sub" class="ag-sub">Títulos do Tesouro americano</p>
+                        <ul id="us-agora-l"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul>
+                    </div>
                 </section>
             </div>
 
@@ -95,22 +101,25 @@
             <section id="curva" data-aba="curva" class="scroll-mt-28 space-y-4">
                 <div id="ct-wrap" class="term-panel">
                     <div class="ag-pcab">
-                        <h2 id="ct-title">A curva abriu ou fechou?</h2>
+                        <h2 id="ct-title">Juros no Brasil e nos EUA</h2>
                         <div class="ag-botoes">
                             <div role="group" aria-label="Tipo de curva"><button type="button" data-ct-k="pre">Prefixada</button><button type="button" data-ct-k="ipca">IPCA+ (real)</button></div>
-                            <div role="group" aria-label="Comparar com"><button type="button" data-ct-c="1">vs ontem</button><button type="button" data-ct-c="5">1 sem.</button><button type="button" data-ct-c="21">1 mês</button></div>
+                            <div role="group" aria-label="Comparar com"><button type="button" data-ct-c="1">1 dia</button><button type="button" data-ct-c="7">1 semana</button><button type="button" data-ct-c="30">1 mês</button></div>
                         </div>
                     </div>
                     <div id="ct-corpo">
-                        <div class="ag-curva">
-                            <div id="ct-chart"></div>
-                            <div>
-                                <h3 class="ag-h3">Quanto cada vencimento andou</h3>
-                                <div id="ct-bars" class="ag-barras"></div>
-                                <p id="ct-read" class="ag-txt"></p>
+                        <div id="ct-tres" class="ag-curva3">
+                            <div><h3 class="ag-h3">Brasil</h3><p id="ct-br-sub" class="ag-sub">Tesouro Direto</p><div id="ct-chart"></div></div>
+                            <div class="ag-eua"><h3 class="ag-h3">Estados Unidos</h3><p id="us-sub" class="ag-sub">Títulos do Tesouro americano</p><div id="us-chart"></div></div>
+                            <div class="ag-eua"><h3 class="ag-h3">EUA, 10 anos, dia a dia</h3><p id="us10-sub" class="ag-sub">O prazo de referência</p><div id="us10-chart"></div></div>
+                            <div class="ag-leitura">
+                                <p id="ct-dif" class="ag-dif" hidden></p>
                                 <ul id="ct-notas" class="ag-notas"></ul>
                             </div>
                         </div>
+                        <details class="ag-abre ag-dentro"><summary>Quanto cada vencimento andou no Brasil</summary>
+                            <div class="ag-curva"><div id="ct-bars" class="ag-barras"></div><p id="ct-read" class="ag-txt"></p></div>
+                        </details>
                         <!-- taxa do vencimento mais longo nos últimos 30 dias, com os eventos que mexeram nos juros -->
                         <div id="ct-tl-wrap" class="ag-faixa">
                             <div class="ag-tit"><h3 class="ag-h3">Por que os juros andaram</h3><a href="juros/" class="ag-lk">Todos os dias que mexeram nos juros ›</a></div>
@@ -210,19 +219,47 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261230b"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261230d"></script><span id="lx-pronto" hidden></span>
     <script>
     /* ---------- Topo: estado da B3 e agenda, os eventos de hoje primeiro (data/calendario.json) ---------- */
     (function () {
         const $ = id => document.getElementById(id), esc = LX.esc, box = $('ag-lista');
-        const IMP = { 3: ['ALTO', 'alto'], 2: ['MÉDIO', 'medio'], 1: ['BAIXO', 'baixo'] };
-        const PAIS = { BR: 'Brasil', US: 'EUA', CN: 'China', EU: 'Europa', JP: 'Japão', UK: 'Reino Unido' };
-        const curto = s => String(s || '').replace(/\s*\((?:IBGE|FGV|BCB|BC|Fed|ADP|ISM|BLS|BEA)\)/g, '').replace(/\s+—\s+/g, ', ');
-        const temHora = e => /^\d{1,2}h/.test(e.hora || ''), feriado = e => /^feriado/.test(e.tipo || '');
-        // dado da agenda → cenário da aba "E se…?"
+        const IMP = { 3: ['alto', 3], 2: ['médio', 2], 1: ['baixo', 1] };
+        const PAIS = { BR: ['BR', 'Brasil'], US: ['EUA', 'Estados Unidos'], CN: ['CHN', 'China'], EU: ['EUR', 'Zona do euro'], JP: ['JAP', 'Japão'], UK: ['RU', 'Reino Unido'] };
+        const curto = s => String(s || '').replace(/,?\s*(?:IBGE|FGV|BCB|BC|Fed|ADP|ISM|BLS|BEA)(?=\))/g, '').replace(/\s*\(\)/g, '').replace(/\s+—\s+/g, ', ');
+        const temHora = e => /^\d{1,2}h/.test(e.hora || ''), feriado = e => /^feriado-b3/.test(e.tipo || '');
+        // dado da agenda → cenário da aba "E se…?" e página com a reação das outras divulgações
         const ESE = [[/^(ipca|ipca-15)$/, 'ipca-up', 'E se vier acima do esperado?'], [/^(copom|ata-copom)$/, 'copom-hawk', 'E se o tom vier mais duro?'],
             [/^(fomc|ata-fomc)$/, 'fed-hawk', 'E se o Fed vier mais duro?'], [/^(payroll|pce-eua|cpi-eua|cpi-nucleo-eua)$/, 'fed-hawk', 'E se vier acima do esperado?'], [/^(ajuste-fiscal|relatorio-bimestral|ldo)$/, 'fiscal', 'E se o risco fiscal aumentar?']];
-        let CAL = null, TODOS = false;
+        const HIST = /^(copom|cpi-eua|fomc|ipca|payroll)$/;
+        // sem número para comparar: ata, fala, vencimento, votação…
+        const SO_TEXTO = /\b(ata|fala|discurso|entrevista)\b/i, SEM_NUM = /\b(relatório|boletim|vencimento|leil(ão|ões)|votação|sessão|cúpula|feriado|eleiç|reunião de cúpula)/i;
+
+        /* Número da agenda em forma curta, para caber na coluna: "0,39% (6,69% em 12 meses)" → 0,39%; "déficit de R$ 9,1 bi" → −R$ 9,1 bi.
+           O que não é um número só ("produção +4,9% e varejo +0,7%") volta com num = null e aparece por extenso embaixo do nome. */
+        function valor(v) {
+            if (v == null || v === '') return null;
+            const cheio = String(v).trim();
+            const t = cheio.replace(/\s*\([^)]*\)/g, '').replace(/,\s+(acima|abaixo|ante|contra|em linha|igual|menor|maior|revisad[oa])\b.*$/i, '').replace(/\s+em (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?(\/\d+)?$/i, '').replace(/^déficit de\s+/i, '−').replace(/^super[áa]vit de\s+/i, '+').replace(/\s+(no mês|m\/m|anualizad[oa])$/i, '').replace(/\s+vagas$/i, '').replace(/\s+milh(ão|ões)$/i, ' mi').replace(/\s+bilh(ão|ões)$/i, ' bi').trim();
+            const m = /^([+\-−])?\s*(R\$|US\$)?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(%|mil|mi|bi|tri)?( do PIB)?$/.exec(t);
+            if (!m) return { txt: cheio, num: null, cheio };
+            const n = parseFloat(m[3].replace(/\./g, '') + '.' + (m[4] || '0')) * (/[\-−]/.test(m[1] || '') ? -1 : 1);
+            return { txt: t.replace(/^-/, '−').replace(/^([+−])\s+/, '$1'), num: n, dec: (m[4] || '').length, un: (m[2] || '') + (m[5] || '') + (m[6] || ''), cheio };
+        }
+        // +1 acima do esperado, −1 abaixo, 0 em linha ou sem comparação. Compara com as casas decimais do número menos preciso.
+        function direcao(e) {
+            if (e.resultado == null || e.resultado === '') return 0;
+            const s = e.surpresa && e.surpresa.direcao; if (s === 'acima') return 1; if (s === 'abaixo') return -1;
+            const a = valor(e.resultado), b = valor(e.consenso);
+            if (!a || !b || a.num === null || b.num === null || a.un !== b.un) return 0;
+            const d = Math.min(a.dec, b.dec), dif = +a.num.toFixed(d) - +b.num.toFixed(d);
+            return Math.abs(dif) < 1e-9 ? 0 : dif > 0 ? 1 : -1;
+        }
+
+        const segunda = d => LX.addDays(d, -((d.getDay() + 6) % 7)), MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+        const largo = matchMedia('(min-width: 768px)');
+        let CAL = null, FUT = null, SEM = {}, VIVO = null, sel = null;   // sel: segunda-feira escolhida (null = a semana de hoje, ou a próxima no fim de semana)
+        const MAIS = new Set(), ABRE = {};
 
         function estado() {
             const e = LX.estadoMercado(), volta = `volta ${LX.weekday(e.reabre)} ${LX.brShort(e.reabre)}, ${e.abreFut}`;
@@ -230,44 +267,104 @@
             $('ag-estado').dataset.fase = e.fase;
             $('ag-estado').innerHTML = `<i aria-hidden="true"></i><strong>${T[0]}</strong>${T[1] ? `<span>${T[1]}</span>` : ''}`;
         }
-        function linha(e, agora) {
-            const s = LX.statusEvento(e, agora), [t, c] = IMP[e.importancia] || IMP[1], x = ESE.find(([re]) => re.test(e.tipo || ''));
-            const ativos = ['win', 'wdo', 'di'].filter(k => e.impacto && e.impacto[k] && e.impacto[k] !== 'neutro').map(k => k.toUpperCase()).join(' ');
-            const ref = [e.consenso && `esperado <b>${esc(e.consenso)}</b>`, e.anterior && `anterior ${esc(e.anterior)}`].filter(Boolean).join(' · ');
-            const saiu = s.estado === 'divulgado' ? `<span class="ag-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="ag-saiu ag-espera">aguardando o número</span>' : '';
-            const corpo = `<span class="ag-h">${temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia'}</span><span class="ag-ev-n"><strong>${esc(curto(e.evento))}</strong><span class="ag-sub">${esc(PAIS[e.pais] || e.pais || '')}${ativos ? ` · <span class="ag-at">${ativos}</span>` : ''}</span>${ref ? `<span class="ag-sub">${ref}</span>` : ''}${saiu}</span><span class="ag-imp ${c}">${t}</span>`;
-            return e.nota || x ? `<li><details data-ev="${esc(e.data + '|' + e.evento)}"><summary>${corpo}</summary><div class="ag-nota">${e.nota ? `<p>${esc(e.nota)}</p>` : ''}${x ? `<button type="button" class="ag-lk" data-ese="${x[1]}">${x[2]} ›</button>` : ''}</div></details></li>` : `<li><div class="ag-ln">${corpo}</div></li>`;
+
+        /* Junta as três fontes da semana: o arquivo semanal (guarda os dias que já passaram), as datas já marcadas (data/agenda-futura.json)
+           e o calendário do dia, que manda quando os dois têm o mesmo dado. Campo vazio no calendário não apaga o que já se sabia. */
+        const mesma = e => `${e.data}|${e.tipo || curto(e.evento)}|${e.pais}`;
+        function eventosDa(seg) {
+            const a = LX.iso(seg), b = LX.iso(LX.addDays(seg, 6)), na = e => e && e.data >= a && e.data <= b, m = new Map();
+            const cal = ((CAL && CAL.eventos) || []).filter(Boolean), tipoCal = new Set(cal.map(e => `${LX.iso(segunda(LX.parseISO(e.data)))}|${e.tipo}|${e.pais}`));
+            const poe = e => { const k = mesma(e), v = m.get(k) || {}; m.set(k, { ...v, ...Object.fromEntries(Object.entries(e).filter(([, x]) => x != null && x !== '')) }); };
+            ((FUT && FUT.eventos) || []).filter(na).forEach(e => { if (cal.some(c => mesma(c) === mesma(e)) || !tipoCal.has(`${a}|${e.tipo}|${e.pais}`)) poe(e); });
+            const hoje = LX.iso(LX.todayBRT()), noCal = new Set(cal.map(mesma));
+            // dia que ainda não passou: evento que saiu do calendário sai daqui também
+            ((SEM[a] && SEM[a].eventos) || []).filter(na).forEach(e => { if (e.data < hoje || !cal.length || noCal.has(mesma(e))) poe(e); });
+            cal.filter(na).forEach(poe);
+            return [...m.values()].sort((x, y) => LX.eventoQuando(x) - LX.eventoQuando(y));
         }
+
+        function linha(e, agora) {
+            const st = LX.statusEvento(e, agora).estado, [imp, n] = IMP[e.importancia] || IMP[1], x = ESE.find(([re]) => re.test(e.tipo || '')), [sig, pais] = PAIS[e.pais] || [e.pais || '', e.pais || ''];
+            const sv = valor(e.resultado), ev = valor(e.consenso), av = valor(e.anterior), dir = direcao(e), nome = curto(e.evento);
+            const soTexto = SO_TEXTO.test(nome), semNum = soTexto || SEM_NUM.test(nome);
+            const num = v => v && v.num !== null ? `<b title="${esc(v.cheio)}">${esc(v.txt)}</b>` : '';
+            const cSaiu = sv ? (sv.num !== null ? `<b class="${dir > 0 ? 'ag-acima' : dir < 0 ? 'ag-abaixo' : ''}" title="${esc(sv.cheio)}">${dir ? `<i aria-hidden="true">${dir > 0 ? '▲' : '▼'}</i><span class="sr-only">${dir > 0 ? 'acima do esperado: ' : 'abaixo do esperado: '}</span>` : ''}${esc(sv.txt)}</b>` : num(sv))
+                : st === 'aguardando' && !semNum ? '<small>aguardando</small>' : '–';
+            const cEsp = ev ? num(ev) : soTexto ? '<small>só texto</small>' : semNum || sv ? '–' : '<small>sem projeção</small>';
+            // valores por extenso (mais de um número, ou texto)
+            const longo = [[sv, 'Saiu'], [ev, 'Esperado'], [av, 'Anterior']].filter(([v]) => v && v.num === null).map(([v, r]) => `<span><em>${r}:</em> ${r === 'Saiu' && dir ? `<span class="${dir > 0 ? 'ag-acima' : 'ag-abaixo'}">${dir > 0 ? '▲ acima' : '▼ abaixo'}</span> ` : ''}${esc(v.txt)}</span>`).join('');
+            const reac = LX.reacaoHTML(LX.reacaoDe(VIVO, e));   // Ibovespa e dólar nos 30 min depois do dado, só hoje
+            const vz = v => v && v.num === null ? ' ag-vz' : '';   // o valor está por extenso, na linha de baixo
+            const comNum = [sv, ev, av].some(v => v && v.num !== null) || !semNum;
+            const ativos = ['win', 'wdo', 'di'].filter(k => e.impacto && e.impacto[k] && e.impacto[k] !== 'neutro').map(k => k.toUpperCase()).join(', ');
+            // o que ficou de fora da coluna curta: "6,69% em 12 meses"
+            const resto = [[sv, 'Saiu'], [ev, 'Esperado'], [av, 'Anterior']].filter(([v]) => v && v.num !== null && /\(| em |, /.test(v.cheio)).map(([v, r]) => `${r}: ${esc(v.cheio)}`).join(' · ');
+            const corpo = `<span class="ag-h">${temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia'}</span><span class="ag-pa" title="${esc(pais)}">${esc(sig)}</span><strong class="ag-no">${esc(nome)}</strong><span class="ag-im ag-i${n}" title="Impacto ${imp}"><i></i><i></i><i></i><span class="sr-only">impacto ${imp}</span></span>${longo || reac ? `<span class="ag-lo">${longo}${reac}</span>` : ''}${comNum ? `<span class="ag-v ag-v1${vz(sv)}"><em>Saiu</em>${cSaiu}</span><span class="ag-v ag-v2${vz(ev)}"><em>Esperado</em>${cEsp}</span><span class="ag-v ag-v3${vz(av)}"><em>Anterior</em>${av ? num(av) : '–'}</span>` : soTexto && !sv ? '<span class="ag-v ag-v2 ag-v0"><small>só texto, sem número</small></span>' : ''}`;
+            const mais = [e.nota && `<p>${esc(e.nota)}</p>`, resto && `<p>${resto}</p>`, ativos && `<p>Costuma mexer com ${ativos}.</p>`,
+                (x || HIST.test(e.tipo || '')) && `<p class="ag-lks">${x ? `<button type="button" class="ag-lk" data-ese="${x[1]}">${x[2]} ›</button>` : ''}${HIST.test(e.tipo || '') ? `<a class="ag-lk" href="dados/${e.tipo}.html">Como o mercado reagiu das outras vezes ›</a>` : ''}</p>`].filter(Boolean).join('');
+            return mais ? `<li><details data-ev="${esc(mesma(e))}"><summary>${corpo}</summary><div class="ag-nota">${mais}</div></details></li>` : `<li><div class="ag-ln">${corpo}</div></li>`;
+        }
+
         function agenda() {
             estado();
-            const agora = Date.now(), hojeD = LX.todayBRT(), hoje = LX.iso(hojeD), amanha = LX.iso(LX.addDays(hojeD, 1)), dias = {};
-            ((CAL && CAL.eventos) || []).filter(e => e && e.data >= hoje).forEach(e => { (dias[e.data] = dias[e.data] || []).push(e); });
-            dias[hoje] = dias[hoje] || [];
-            const MAX = 5; let vistos = 0, fora = 0;
-            const html = Object.keys(dias).sort().map(d => {
-                const D = LX.parseISO(d), evs = dias[d].filter(e => !feriado(e)).sort((a, b) => LX.eventoQuando(a) - LX.eventoQuando(b)), fds = D.getDay() % 6 === 0;
-                const fer = !fds && !LX.isBusinessDay(D) ? 'B3 fechada · ' + (LX.b3Holidays(D.getFullYear()).get(d) || 'feriado').replace(/\s*\(.*\)/, '') : '';
-                // hoje aparece inteiro; os dias seguintes entram até completar a lista, o resto fica no botão
-                const cabe = d === hoje || TODOS ? evs.length : Math.max(0, MAX - vistos), lista = evs.slice(0, cabe); vistos += lista.length; fora += evs.length - lista.length;
-                if (d !== hoje && !lista.length && (evs.length || fora || !fer)) return '';
-                const nome = `${d === hoje ? 'Hoje, ' : d === amanha ? 'Amanhã, ' : ''}${LX.weekday(D)} ${LX.brShort(D)}`;
-                const semP = fer || (d === hoje && fds ? 'fim de semana, sem pregão' : '');
-                const vazio = evs.length ? '' : `<p class="ag-vazio">${[esc(semP), d !== hoje ? '' : CAL ? 'nenhum dado marcado' : 'carregando a agenda…'].filter(Boolean).join(' · ')}</p>`;
-                return `<div class="ag-dia${d === hoje ? ' ag-hoje' : ''}${evs.length ? '' : ' ag-so'}"><h3>${nome}${evs.length && semP ? `<span>${esc(semP)}</span>` : ''}</h3>${vazio}${lista.length ? `<ul>${lista.map(e => linha(e, agora)).join('')}</ul>` : ''}</div>`;
+            const agora = Date.now(), hojeD = LX.todayBRT(), hoje = LX.iso(hojeD), seg0 = segunda(hojeD), fds = hojeD.getDay() % 6 === 0;
+            const sems = [-1, 0, 1, 2, 3].map(i => LX.addDays(seg0, i * 7)), padrao = sems[fds ? 2 : 1];
+            if (!sel || !sems.some(d => LX.iso(d) === LX.iso(sel))) sel = null;
+            const seg = sel || padrao, segI = LX.iso(seg);
+            const rot = (d, i) => { if (i === 0) return 'Semana passada'; if (i === 1) return 'Esta semana'; const f = LX.addDays(d, 4); return `${d.getDate()}${d.getMonth() !== f.getMonth() ? ' ' + MESES[d.getMonth()] : ''} a ${f.getDate()} ${MESES[f.getMonth()]}`; };
+            const hs = sems.map((d, i) => `<button type="button" data-s="${LX.iso(d)}" aria-pressed="${LX.iso(d) === segI}">${rot(d, i)}</button>`).join('');
+            if ($('ag-sems').dataset.h !== hs) { const x = $('ag-sems').scrollLeft; $('ag-sems').dataset.h = hs; $('ag-sems').innerHTML = hs; $('ag-sems').scrollLeft = x; }
+
+            const todos = eventosDa(seg), pronto = CAL && (segI > LX.iso(seg0) || segI in SEM), estaSemana = segI === LX.iso(seg0);
+            const dias = [0, 1, 2, 3, 4, 5, 6].map(i => LX.addDays(seg, i)).map(D => ({ D, d: LX.iso(D), evs: todos.filter(e => e.data === LX.iso(D) && !feriado(e)) }));
+            // no celular ficam abertos hoje e o último dia com dado que já passou; os outros abrem no toque
+            const ontem = estaSemana ? (dias.filter(x => x.d < hoje && x.evs.length).pop() || {}).d : null;
+            const html = !pronto ? '<p class="ag-vazio">Carregando a agenda…</p>' : dias.map(({ D, d, evs }) => {
+                const util = LX.isBusinessDay(D), sabdom = D.getDay() % 6 === 0;
+                if (sabdom && !evs.length && d !== hoje) return '';
+                const fer = !sabdom && !util ? 'B3 fechada · ' + (LX.b3Holidays(D.getFullYear()).get(d) || 'feriado').replace(/\s*\(.*\)/, '') : sabdom && d === hoje ? 'Fim de semana, sem pregão' : '';
+                // dia que já passou: o que é de impacto baixo e não tem comparação com o esperado fica atrás de um toque.
+                // Se o dia só teve isso, fica à vista o que saiu com número.
+                const fraco = e => (e.importancia || 1) < 2 && !(e.consenso && e.resultado) && !direcao(e), numero = e => (valor(e.resultado) || { num: null }).num !== null;
+                const baixo = d < hoje ? evs.filter(evs.every(fraco) ? e => !numero(e) : fraco) : [], some = baixo.length && baixo.length < evs.length && !MAIS.has(d);
+                const lista = some ? evs.filter(e => !baixo.includes(e)) : evs, fora = evs.filter(e => direcao(e)).length;
+                const aberto = largo.matches || !estaSemana || !evs.length || (d in ABRE ? ABRE[d] : d === hoje || d === ontem);
+                const nome = `${d === hoje ? 'Hoje, ' : ''}${LX.weekday(D)} ${LX.brShort(D)}`, conta = `${evs.length} ${evs.length === 1 ? 'dado' : 'dados'}`;
+                const sub = [fer, !aberto && evs.length ? (fora ? `${fora} fora do esperado` : conta) : '', !evs.length && !fer ? 'nenhum dado marcado' : ''].filter(Boolean).join(' · ');
+                const cab = `${nome}${sub ? `<span>${esc(sub)}</span>` : ''}`;
+                return `<div class="ag-dia${d === hoje ? ' ag-hoje' : ''}${evs.length ? '' : ' ag-so'}"><h3>${evs.length && estaSemana && !largo.matches ? `<button type="button" data-dia="${d}" aria-expanded="${aberto}">${cab}</button>` : cab}${some && aberto ? `<button type="button" class="ag-lk" data-mais="${d}">mais ${baixo.length} de impacto baixo ›</button>` : ''}</h3>${aberto && lista.length ? `<ul>${lista.map(e => linha(e, agora)).join('')}</ul>` : ''}</div>`;
             }).join('');
-            if (box.dataset.h === html) return;   // nada mudou: não fecha o item que a pessoa abriu
-            const abertos = [...box.querySelectorAll('details[open]')].map(x => x.dataset.ev);
-            box.dataset.h = html; box.innerHTML = html;
+            const cabec = '<div class="ag-cab" aria-hidden="true"><span>Hora</span><span>País</span><span>Dado</span><span>Impacto</span><span>Saiu</span><span>Esperado</span><span>Anterior</span></div>', tudo = pronto && todos.length ? cabec + html : html;
+            const nota = !pronto ? '' : segI > LX.iso(seg0) ? (todos.length ? (todos.some(e => e.consenso) ? 'Projeções iniciais: podem mudar até o dia.' : 'As projeções entram mais perto da data.') : 'As datas desta semana ainda não foram marcadas.') : 'Horário de Brasília. Toque num dado para ver mais.';
+            if ($('ag-nota').textContent !== nota) $('ag-nota').textContent = nota;
+            if (box.dataset.h === tudo) return;   // nada mudou: não fecha o item que a pessoa abriu
+            const abertos = [...box.querySelectorAll('details[open]')].map(x => x.dataset.ev), foco = document.activeElement && box.contains(document.activeElement) && document.activeElement.dataset.dia;
+            box.dataset.h = tudo; box.innerHTML = tudo;
             box.querySelectorAll('details').forEach(x => { if (abertos.includes(x.dataset.ev)) x.open = true; });
-            $('ag-mais').hidden = !fora; $('ag-mais').textContent = `Mostrar mais ${fora} ›`;
+            if (foco) { const b = box.querySelector(`[data-dia="${foco}"]`); if (b) b.focus(); }
         }
-        $('ag-mais').addEventListener('click', () => { TODOS = true; agenda(); });
+        const lerSem = seg => { const i = LX.iso(seg); return i in SEM ? Promise.resolve() : LX.dados('semana/' + i).then(j => { SEM[i] = j; }); };
+        $('ag-sems').addEventListener('click', ev => {
+            const b = ev.target.closest('[data-s]'); if (!b) return;
+            sel = LX.parseISO(b.dataset.s); agenda();
+            const n = $('ag-sems').querySelector('[aria-pressed="true"]'); if (n) { n.focus({ preventScroll: true }); $('ag-sems').scrollTo({ left: n.offsetLeft - 16, behavior: 'smooth' }); }
+            if (b.dataset.s <= LX.iso(segunda(LX.todayBRT()))) lerSem(sel).then(agenda);
+            LX.track && LX.track('agenda_semana', { semana: b.textContent });
+        });
+        box.addEventListener('click', ev => {
+            const m = ev.target.closest('[data-mais]'), d = ev.target.closest('[data-dia]');
+            if (m) { MAIS.add(m.dataset.mais); agenda(); } else if (d) { ABRE[d.dataset.dia] = d.getAttribute('aria-expanded') !== 'true'; agenda(); }
+        });
+        largo.addEventListener('change', () => agenda());
         box.addEventListener('click', ev => { const b = ev.target.closest('[data-ese]'); if (b) window.txAbrir(b.dataset.ese); });
         document.addEventListener('click', ev => document.querySelectorAll('.ag-q[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
         document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ag-q[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
         agenda();
-        const ler = novo => LX.dados('calendario', novo).then(c => { if (c) CAL = c; else if (!CAL) CAL = { eventos: [] }; agenda(); });
-        window.agPronta = ler(); setInterval(agenda, 30000); setInterval(() => ler(true), 5 * 6e4);
+        const ler = novo => LX.dados('calendario', novo).then(c => { if (c) CAL = c; else if (!CAL) CAL = { eventos: [] }; });
+        window.agPronta = Promise.all([ler(), LX.dados('agenda-futura').then(f => { FUT = f; }), lerSem(segunda(LX.todayBRT()))]).then(agenda);
+        const lerVivo = () => LX.isBusinessDay(LX.todayBRT()) ? LX.getJSON(`${LX.AOVIVO}noticias-agora.json?t=${Math.floor(Date.now() / 6e4)}`).then(n => { VIVO = n && n.mercado || VIVO; }).catch(() => { }) : Promise.resolve();
+        window.agPronta.then(lerVivo).then(agenda);
+        setInterval(agenda, 30000); LX.manterFresco(() => ler(true).then(agenda), 5 * 6e4); LX.manterFresco(() => lerVivo().then(agenda), 2 * 6e4);
     })();
 
     (function () {
@@ -570,36 +667,35 @@
 
     /* ---------- Curva do Tesouro Direto: hoje × ontem/1 semana/1 mês ---------- */
     (function () {
-        let D = null, k = 'pre', back = 1;
+        let D = null, US = null, k = 'pre', back = 30;   // back: 1 pregão, 7 dias ou 30 (um mês de calendário)
         const $ = id => document.getElementById(id), bp = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 100)) + ' bps';
         const lbl = iso => LX.brShort(LX.parseISO(iso));
         function render() {
             const datas = Object.keys(D.historico).filter(d => (D.historico[d][k] || []).length).sort();
             if (datas.length < 2) return;
-            const dH = datas[datas.length - 1], dA = datas[Math.max(0, datas.length - 1 - back)];
+            const dH = datas[datas.length - 1], alvoA = b => b === 1 ? datas[datas.length - 2] : ate(datas, atras(dH, b)), dA = alvoA(back) || datas[0];
             const H = D.historico[dH][k], A = D.historico[dA][k];
             const mapA = Object.fromEntries(A.map(p => [p.venc, p]));
             const pares = H.map(p => ({ ...p, ant: mapA[p.venc] ? mapA[p.venc].taxa : null })).filter(p => p.ant != null);
             document.querySelectorAll('[data-ct-k], [data-ct-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctK ? b.dataset.ctK === k : +b.dataset.ctC === back));
-            document.querySelectorAll('[data-ct-c]').forEach(b => { b.disabled = datas.length <= +b.dataset.ctC; });
+            document.querySelectorAll('[data-ct-c]').forEach(b => { b.disabled = !alvoA(+b.dataset.ctC); });
             // gráfico
-            const narrow = ($('ct-chart').clientWidth || 640) < 520, W = narrow ? 360 : 640, Hh = narrow ? 260 : 300, L = 40, R = 12, T = 18, B = 34;
+            const largoBR = !US && innerWidth >= 768, W = largoBR ? 620 : 360, Hh = 260, L = 40, R = 14, T = 24, B = 30;   // mesma escala dos dois gráficos dos EUA
             const selic = k === 'pre' && LX.data.selic && LX.data.selic.value ? +LX.data.selic.value : null;
             const ys = H.map(p => p.taxa).concat(A.map(p => p.taxa)).concat(selic ? [selic] : []);
-            let y0 = Math.floor(Math.min(...ys) * 2) / 2 - 0.25, y1 = Math.ceil(Math.max(...ys) * 2) / 2 + 0.25;
+            const eB = eixo(Math.min(...ys), Math.max(...ys)), y0 = eB.a, y1 = eB.b;
             const x1 = Math.ceil(Math.max(...H.map(p => p.anos), ...A.map(p => p.anos)));
             const X = a => L + a / x1 * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (Hh - T - B);
             const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + X(p.anos).toFixed(1) + ' ' + Y(p.taxa).toFixed(1)).join(' ');
-            const step = (y1 - y0) > 3 ? 1 : 0.5; let grid = '';
-            for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="stroke-slate-200 dark:stroke-slate-700" stroke-width="1"/><text x="${L - 6}" y="${Y(v) + 3}" text-anchor="end" class="fill-slate-400" font-size="10">${LX.num(v, step < 1 ? 1 : 0)}%</text>`;
-            for (let a = 0; a <= x1; a += x1 > 12 ? 5 : 1) grid += `<text x="${X(a)}" y="${Hh - B + 16}" text-anchor="middle" class="fill-slate-400" font-size="10">${a}a</text>`;
-            const dots = H.map(p => { const ant = mapA[p.venc]; const d = ant ? p.taxa - ant.taxa : 0;
-                return `<g><circle cx="${X(p.anos)}" cy="${Y(p.taxa)}" r="4" class="fill-[#009988] dark:fill-[#00B4A2]"><title>${p.titulo} · ${LX.num(p.taxa, 2)}% a.a.${ant ? ' · ' + bp(d) + ' vs ' + lbl(dA) : ''}</title></circle><text x="${X(p.anos)}" y="${Y(p.taxa) - 9}" text-anchor="middle" class="ag-tv ag-halo" style="font-size:11px">${LX.num(p.taxa, 2)}</text></g>`; }).join('');
-            $('ct-chart').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="w-full h-auto font-mono" role="img" aria-label="Curva ${k === 'pre' ? 'prefixada' : 'IPCA+'} em ${lbl(dH)} comparada a ${lbl(dA)}">${grid}
-                ${selic ? `<line x1="${L}" x2="${W - R}" y1="${Y(selic)}" y2="${Y(selic)}" stroke="#F39200" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L + 4}" y="${Y(selic) - 6}" class="ag-tv ag-tf ag-halo" style="font-size:11px">Selic ${LX.num(selic, 2)}%</text>` : ''}
+            let grid = eB.g.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="ag-gr"/><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end" class="ag-tx">${LX.num(v, 1)}%</text>`).join('');
+            for (let a = 0; a <= x1; a += x1 > 30 ? 10 : x1 > 12 ? 5 : 1) grid += `<text x="${X(a)}" y="${Hh - 9}" text-anchor="middle" class="ag-tx">${a}a</text>`;
+            // quando a linha sobe logo depois do ponto, o número vai um pouco para a esquerda, para não ficar em cima dela
+            const dots = H.map((p, i) => { const sobe = i && H[i - 1].taxa <= p.taxa && H[i + 1] && H[i + 1].taxa > p.taxa; const ant = mapA[p.venc]; const d = ant ? p.taxa - ant.taxa : 0;
+                return `<g><circle cx="${X(p.anos)}" cy="${Y(p.taxa)}" r="4" class="fill-[#009988] dark:fill-[#00B4A2]"><title>${p.titulo} · ${LX.num(p.taxa, 2)}% a.a.${ant ? ' · ' + bp(d) + ' vs ' + lbl(dA) : ''}</title></circle><text x="${X(p.anos) - (sobe ? 13 : 0)}" y="${Y(p.taxa) - 9}" text-anchor="middle" class="ag-tv ag-halo">${LX.num(p.taxa, 2)}</text></g>`; }).join('');
+            $('ct-chart').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="ag-svg" role="img" aria-label="Curva ${k === 'pre' ? 'prefixada' : 'IPCA+'} em ${lbl(dH)} comparada a ${lbl(dA)}">${grid}
+                ${selic ? `<line x1="${L}" x2="${W - R}" y1="${Y(selic)}" y2="${Y(selic)}" stroke="#F39200" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L + 4}" y="${Y(selic) - 6}" class="ag-tv ag-tf ag-halo">Selic ${LX.num(selic, 2)}%</text>` : ''}
                 <path d="${path(A)}" fill="none" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="2" stroke-dasharray="5 4"/>
-                <path d="${path(H)}" fill="none" class="stroke-[#009988] dark:stroke-[#00B4A2]" stroke-width="2.5"/>${dots}
-                <g font-size="10" transform="translate(${L + 8},${T + 4})"><line x1="0" x2="18" y1="0" y2="0" class="stroke-[#009988] dark:stroke-[#00B4A2]" stroke-width="2.5"/><text x="24" y="3" class="fill-slate-600 dark:fill-slate-300">${lbl(dH)}</text><line x1="70" x2="88" y1="0" y2="0" class="stroke-slate-400" stroke-width="2" stroke-dasharray="5 4"/><text x="94" y="3" class="fill-slate-600 dark:fill-slate-300">${lbl(dA)}</text></g></svg>`;
+                <path d="${path(H)}" fill="none" class="stroke-[#009988] dark:stroke-[#00B4A2]" stroke-width="2.5"/>${dots}</svg>`;
             // números
             const media = pares.reduce((a, p) => a + (p.taxa - p.ant), 0) / (pares.length || 1);
             const inc = H.length > 1 ? H[H.length - 1].taxa - H[0].taxa : 0, incA = pares.length > 1 ? pares[pares.length - 1].ant - pares[0].ant : 0;
@@ -611,8 +707,9 @@
             const dc = curto ? curto.taxa - curto.ant : 0, dl = longo ? longo.taxa - longo.ant : 0;
             const forma = Math.abs(dl - dc) < 0.05 ? (media > 0.02 ? 'a curva subiu por igual' : media < -0.02 ? 'a curva caiu por igual' : 'a curva ficou praticamente parada') : dl > dc ? (media > 0 ? 'os juros longos subiram mais que os curtos (inclinação aumentou: costuma refletir risco fiscal ou inflação à frente)' : 'os curtos caíram mais que os longos (inclinação aumentou: mercado vê mais cortes de Selic à frente)') : (media > 0 ? 'os juros curtos subiram mais que os longos (curva achatou: mercado precificando Selic mais alta por mais tempo)' : 'os longos caíram mais que os curtos (curva achatou: alívio no prêmio de risco)');
             $('ct-read').innerHTML = `Desde ${lbl(dA)}, ${forma}. A inclinação (longo menos curto) está em ${bp(inc)}${Math.abs(inc - incA) >= 0.005 ? `, ${bp(inc - incA)} no período` : ''}. ${k === 'pre' ? (media > 0.02 ? 'Juros subindo tendem a pesar no <strong>WIN</strong> (varejo, construção, small caps) e a apoiar o <strong>WDO</strong>.' : media < -0.02 ? 'Juros caindo costumam aliviar o <strong>WIN</strong>, principalmente setores ligados à economia doméstica.' : '') : 'A curva IPCA+ mostra o juro real: quanto o título paga acima da inflação.'}`;
-            $('ct-title').textContent = Math.abs(media) < 0.02 ? 'Curva estável' : media > 0 ? `Curva abriu ${bp(media)} em média` : `Curva fechou ${bp(Math.abs(media)).replace('+', '')} em média`;
-            const PER = { 1: 'com ontem', 5: 'com 1 semana atrás', 21: 'com 1 mês atrás' }, semComp = datas.length <= back, notas = [];
+            $('ct-br-sub').textContent = `${k === 'pre' ? 'Tesouro Prefixado' : 'Tesouro IPCA+, acima da inflação'}, ${lbl(dH)} (tracejado: ${lbl(dA)})`;
+            renderUS(dH, dA, pares, media);
+            const PER = { 1: 'com o pregão anterior', 7: 'com 1 semana atrás', 30: 'com 1 mês atrás' }, semComp = !alvoA(back), notas = [];
             if (semComp) notas.push(`A comparação ${PER[back]} ainda não existe para esta curva.`);
             // salto de um dia dentro do período (ex.: eleição): explica de onde vem um número grande
             if (!semComp) {
@@ -635,6 +732,45 @@
             // o Tesouro publica as taxas de um pregão só no dia seguinte: diz qual pregão ainda falta, em vez de parecer parada
             let ult = LX.todayBRT(); do { ult = LX.addDays(ult, -1); } while (!LX.isBusinessDay(ult));
             if (dH < LX.iso(ult)) $('ct-src').textContent += ` As taxas de ${lbl(LX.iso(ult))} entram quando o Tesouro publicar o arquivo do dia (costuma sair no dia seguinte).`;
+        }
+        // Última data disponível até o dia pedido; "1 mês" é um mês de calendário, para Brasil e EUA compararem o mesmo período
+        const ate = (datas, alvo) => datas.filter(d => d <= alvo).pop();
+        const atras = (iso, b) => { const d = LX.parseISO(iso); if (b === 30) { const dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() - 1); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return LX.iso(d); } return LX.iso(LX.addDays(d, -b)); };
+        /* ---------- Juros dos EUA: Tesouro americano (data/juros-eua.json, um valor por dia útil) ---------- */
+        const pt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + LX.num(Math.abs(v), 2), mexeu = v => v > 0.02 ? 'subiu' : v < -0.02 ? 'caiu' : 'ficou parado';
+        const usDatas = () => US ? Object.keys(US).sort() : [];
+        function agoraUS() {
+            const ds = usDatas(); $('us-agora').hidden = !US; if (!US) return;
+            const h = ds[ds.length - 1], a = ate(ds, atras(h, 30));
+            $('us-agora-sub').textContent = `Títulos do Tesouro americano, ${lbl(h)}`;
+            $('us-agora-l').innerHTML = ['2', '5', '10', '30'].map(p => `<li${p === '10' ? ' class="on"' : ''}><span>${p} anos</span><small>${a && US[a][p] != null ? pt(US[h][p] - US[a][p]) + ' em 1 mês' : ''}</small><b>${LX.num(US[h][p], 2)}%</b></li>`).join('');
+        }
+        const eixo = (y0, y1) => { const amp = y1 - y0, p = amp > 1.2 ? 0.5 : amp > 0.35 ? 0.2 : 0.1, a = Math.floor((y0 - 0.02) / p + 1e-6) * p, b = Math.ceil((y1 + 0.02) / p - 1e-6) * p, g = []; for (let v = a; v <= b + 1e-6; v += p) g.push(+v.toFixed(2)); return { a, b, g }; };
+        function renderUS(dH, dA, pares, mediaBR) {
+            const PER1 = { 1: 'Em um dia', 7: 'Em uma semana', 30: 'Em um mês' }[back], juro = k === 'pre' ? 'o juro' : 'o juro real', br = mexeu(mediaBR);
+            document.querySelectorAll('.ag-eua').forEach(x => { x.hidden = !US; }); $('ct-tres').classList.toggle('so-br', !US); $('ct-dif').hidden = true;
+            if (!US) { $('ct-title').textContent = `${PER1}, ${juro} ${br} no Brasil`; return; }
+            const ds = usDatas(), uH = ds[ds.length - 1], uA = (back === 1 ? ds[ds.length - 2] : ate(ds, atras(uH, back))) || ds[0], H = US[uH], A = US[uA];
+            const pz = ['1', '2', '3', '5', '7', '10', '30'].filter(p => H[p] != null && A[p] != null), us = mexeu(pz.reduce((s, p) => s + H[p] - A[p], 0) / pz.length);
+            $('ct-title').textContent = `${PER1}, ${k !== 'pre' ? `o juro real ${br} no Brasil, e o juro dos EUA ${br === us ? 'também' : us}` : br === us ? `o juro ${br} no Brasil e nos EUA` : `o juro ${br} no Brasil e ${us} nos EUA`}`;
+            $('us-sub').textContent = `Tesouro americano, ${lbl(uH)} (tracejado: ${lbl(uA)})`;
+            const W = 360, Hh = 260, L = 40, R = 14, T = 24, B = 30, Y = (v, e) => T + (e.b - v) / (e.b - e.a) * (Hh - T - B);
+            const grade = e => e.g.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v, e)}" y2="${Y(v, e)}" class="ag-gr"/><text x="${L - 6}" y="${Y(v, e) + 3.5}" text-anchor="end" class="ag-tx">${LX.num(v, 1)}%</text>`).join('');
+            // curva: prazos em passos iguais, porque 30 anos na escala real espremeria os outros
+            const e1 = eixo(Math.min(...pz.map(p => Math.min(H[p], A[p]))), Math.max(...pz.map(p => Math.max(H[p], A[p])))), X = i => L + 14 + i * (W - L - R - 28) / (pz.length - 1);
+            const cam = o => pz.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(o[p], e1).toFixed(1)}`).join(''), cima = H['10'] >= A['10'];
+            $('us-chart').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="ag-svg" role="img" aria-label="Juros dos EUA em ${lbl(uH)}: ${pz.map(p => `${p} ${p === '1' ? 'ano' : 'anos'} ${LX.num(H[p], 2)}%`).join(', ')}">${grade(e1)}<path d="${cam(A)}" class="ag-u0"/><path d="${cam(H)}" class="ag-u1"/>${pz.map((p, i) => `<circle cx="${X(i)}" cy="${Y(H[p], e1)}" r="4" class="ag-up1"><title>${p} ${p === '1' ? 'ano' : 'anos'}: ${LX.num(H[p], 2)}% em ${lbl(uH)}, ${LX.num(A[p], 2)}% em ${lbl(uA)}</title></circle><text x="${X(i)}" y="${Hh - 9}" text-anchor="middle" class="ag-tx">${p}a</text>${['1', '2', '5', '10', '30'].includes(p) ? `<text x="${X(i) - (cima && p === '10' ? 12 : 0)}" y="${Y(H[p], e1) + (cima ? -10 : 19)}" text-anchor="middle" class="ag-tv ag-halo">${LX.num(H[p], 2)}</text>` : ''}`).join('')}</svg>`;
+            // 10 anos, dia a dia: sempre o último mês, com a decisão do Fed marcada se ela caiu nele
+            const de = ate(ds, atras(uH, 30)) || ds[0], s = ds.filter(d => d >= de && US[d]['10'] != null), vs = s.map(d => US[d]['10']), e2 = eixo(Math.min(...vs), Math.max(...vs)), X2 = i => L + 6 + i * (W - L - R - 44) / (s.length - 1);
+            const fed = (LX.fomc2026 || []).concat(LX.fomc2027 || []).filter(d => d > s[0] && d <= uH).pop(), f = fed ? s.findIndex(d => d >= fed) : -1, u = s.length - 1;
+            $('us10-sub').textContent = `O prazo de referência, de ${lbl(s[0])} a ${lbl(uH)}`;
+            $('us10-chart').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="ag-svg" role="img" aria-label="Juro de 10 anos dos EUA: ${LX.num(vs[0], 2)}% em ${lbl(s[0])} e ${LX.num(vs[u], 2)}% em ${lbl(uH)}">${grade(e2)}${f > 0 ? `<line x1="${X2(f)}" x2="${X2(f)}" y1="${T - 6}" y2="${Hh - B}" class="ag-fed"/><text x="${X2(f)}" y="${T - 11}" text-anchor="middle" class="ag-tx ag-ta">${lbl(fed)}: decisão do Fed</text>` : ''}<path d="${vs.map((v, i) => `${i ? 'L' : 'M'}${X2(i).toFixed(1)} ${Y(v, e2).toFixed(1)}`).join('')}" class="ag-u1"/><circle cx="${X2(u)}" cy="${Y(vs[u], e2)}" r="4.5" class="ag-up1"/><text x="${X2(u) + 8}" y="${Y(vs[u], e2) + 4}" class="ag-tv ag-halo">${LX.num(vs[u], 2)}</text>${[0, Math.round(u / 2), u].map(i => `<text x="${X2(i)}" y="${Hh - 9}" text-anchor="middle" class="ag-tx">${lbl(s[i])}</text>`).join('')}</svg>`;
+            // diferença no prazo de 5 anos: só com a curva prefixada (a IPCA+ é juro acima da inflação, não se compara com a dos EUA)
+            const p5 = k === 'pre' && pares.slice().sort((x, y) => Math.abs(x.anos - 5) - Math.abs(y.anos - 5))[0];
+            if (!p5 || Math.abs(p5.anos - 5) > 1.2 || H['5'] == null || A['5'] == null) return;
+            const dh = p5.taxa - H['5'], da = p5.ant - A['5'], dd = dh - da;
+            $('ct-dif').textContent = `No prazo de 5 anos, o Brasil paga ${LX.num(dh, 2)} pontos a mais que os EUA. ${{ 1: 'Um dia antes', 7: 'Uma semana antes', 30: 'Um mês antes' }[back]} eram ${LX.num(da, 2)}. ${Math.abs(dd) < 0.05 ? 'A diferença quase não mudou.' : dd < 0 ? 'Diferença menor costuma tirar um pouco do apoio ao real.' : 'Diferença maior costuma dar um pouco mais de apoio ao real.'}`;
+            $('ct-dif').hidden = false;
         }
         // Eventos que mexem nos juros. Copom e IPCA vêm da agenda do site; eleições e IPCA passados ficam aqui (com fonte).
         const EVENTOS_FIXOS = [
@@ -720,9 +856,10 @@
             D = j;
             document.querySelectorAll('[data-ct-k]').forEach(b => b.onclick = () => { k = b.dataset.ctK; render(); });
             document.querySelectorAll('[data-ct-c]').forEach(b => b.onclick = () => { if (!b.disabled) { back = +b.dataset.ctC; render(); } });
-            render(); document.addEventListener('lx:macro', render); document.addEventListener('lx:focus', render); let ctR; window.addEventListener('resize', () => { clearTimeout(ctR); ctR = setTimeout(render, 200); });
+            render(); LX.dados('juros-eua').then(u => { US = u && u.historico && Object.keys(u.historico).length > 1 ? u.historico : null; agoraUS(); render(); });
+            document.addEventListener('lx:macro', render); document.addEventListener('lx:focus', render); let ctR; window.addEventListener('resize', () => { clearTimeout(ctR); ctR = setTimeout(render, 200); });
         }).catch(semCurva);
-        function semCurva() { if (D) return; $('ct-corpo').hidden = true; $('ct-src').innerHTML = 'As taxas do Tesouro Direto não carregaram agora. Tente de novo em alguns minutos ou veja no <a href="https://www.tesourodireto.com.br/" target="_blank" rel="noopener">site do Tesouro</a>.'; }
+        function semCurva() { if (D) return; $('ct-corpo').hidden = true; LX.dados('juros-eua').then(u => { US = u && u.historico && Object.keys(u.historico).length > 1 ? u.historico : null; agoraUS(); }); $('ct-src').innerHTML = 'As taxas do Tesouro Direto não carregaram agora. Tente de novo em alguns minutos ou veja no <a href="https://www.tesourodireto.com.br/" target="_blank" rel="noopener">site do Tesouro</a>.'; }
     })();
 
     /* ---------- Abas: uma por vez. Links antigos (#juros, #ct-wrap, #regimes, #educacao…) abrem a aba certa. Mesmo comportamento de WIN & WDO. ---------- */

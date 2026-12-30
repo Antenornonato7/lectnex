@@ -114,7 +114,9 @@
         $('fx-set').innerHTML = qs.map(([kk, n]) => { const S = setores(L, kk).filter(s => s.n !== 'Outros' && s.v != null).sort((a, b) => b.v - a.v), m = Math.max(...S.map(s => Math.abs(s.v)), 1e-9); return `<div>${h2('Setores: ' + n.toLowerCase())}${S.map(s => `<div class="fx-set"><span title="${s.n}">${s.n}</span><span class="bx"><i style="width:${Math.max(1.5, Math.abs(s.v) / m * 100).toFixed(1)}%;background:var(${s.v >= 0 ? '--pos' : '--neg'})"></i></span><b class="num ${cl(s.v)}">${sg(ctx, s.v, 1)}</b></div>`).join('')}</div>`; }).join('');
         $('fx-em').textContent = `Yahoo Finance, ${quandoTxt(ctx, B)}`;
     }
-    const ibovDe = ctx => { const i = ((ctx.PUB.cot && ctx.PUB.cot.itens) || []).find(x => x.ticker === 'IBOV'); return i && i.preco && i.var_pct != null ? { p: i.preco, v: i.var_pct, ant: i.preco / (1 + i.var_pct / 100) } : null; };
+    // com as ações já no preço de agora, o índice vem do pregão ao vivo (o mesmo número da faixa do topo); senão, do arquivo de cotações
+    const ibovDe = (ctx, B) => { const D = ctx.PUB.dia, l = D && D.vivo && D.ibov && D.ibov.pontos; if (B && B.vivo && l && l.length && D.ibov.anterior) { const p = l[l.length - 1][1]; return { p, v: (p / D.ibov.anterior - 1) * 100, ant: D.ibov.anterior }; }
+        const i = ((ctx.PUB.cot && ctx.PUB.cot.itens) || []).find(x => x.ticker === 'IBOV'); return i && i.preco && i.var_pct != null ? { p: i.preco, v: i.var_pct, ant: i.preco / (1 + i.var_pct / 100) } : null; };
     MODS.push({
         id: 'mapa',
         async html(ctx) {
@@ -126,11 +128,11 @@
                 <section class="panel"><div class="fx-4" id="fx-set"></div></section></div>`;
         },
         ligar(ctx) {
-            const raiz = ctx.$('fx-mapa'), B = ctx.cache.medidas && ctx.cache.medidas.v; if (!raiz || !B) return; B.ibov = ibovDe(ctx);
+            const raiz = ctx.$('fx-mapa'), B = ctx.cache.medidas && ctx.cache.medidas.v; if (!raiz || !B) return; B.ibov = ibovDe(ctx, B);
             const E = est(ctx), des = () => { if (raiz.isConnected) desenharMapa(ctx, B); }; des();
             raiz.addEventListener('click', e => { const b = e.target.closest('.fx-bar button'); if (!b) return; const k = Object.keys(b.dataset)[0]; E[k] = b.dataset[k]; b.parentElement.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); des(); });
             let larg = raiz.clientWidth, t = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (!raiz.clientWidth || raiz.clientWidth === larg) return; larg = raiz.clientWidth; clearTimeout(t); t = setTimeout(des, 120); }).observe(raiz);
-            if (!B.pediu || Date.now() - B.pediu > 5 * 6e4) { B.pediu = Date.now(); vivo(ctx, B, Object.values(B.A).filter(x => x.pt).map(x => x.t)).then(n => { if (n) des(); }); }
+            if (!B.pediu || Date.now() - B.pediu > 5 * 6e4) { B.pediu = Date.now(); vivo(ctx, B, Object.values(B.A).filter(x => x.pt).map(x => x.t)).then(n => { if (n) { B.ibov = ibovDe(ctx, B); des(); } }); }
         }
     });
 

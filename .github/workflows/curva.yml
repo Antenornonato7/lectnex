@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Coletar curva
         run: python3 coletor/curva.py
+      - name: Juros dos EUA (Tesouro americano)
+        run: python3 coletor/juros_eua.py || echo "::warning::Falha nos juros dos EUA."
       - name: Página "Dias que mexeram nos juros"
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -37,7 +39,7 @@ jobs:
           [ -f data/curva.json ] || exit 0
           git config user.name "lectnex-bot"
           git config user.email "bot@lectnex.com.br"
-          git add data/curva.json data/juros-saltos.json juros/index.html sitemap.xml data/reacoes.json dados/ assets/og/dados/
+          git add data/curva.json data/juros-eua.json data/juros-saltos.json juros/index.html sitemap.xml data/reacoes.json dados/ assets/og/dados/
           git diff --cached --quiet && exit 0
           git commit -m "curva: $(TZ=America/Sao_Paulo date '+%F %H:%M')"
           ok=0; for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep $((i*5)); done; [ "$ok" = 1 ]

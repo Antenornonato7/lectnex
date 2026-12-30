@@ -172,7 +172,7 @@
 
     /* ============================================================ QUANDO SAI O DADO */
     const TIPOS = [['payroll', 'Emprego dos EUA', 'Emprego dos EUA (payroll)', 'O payroll'], ['cpi-eua', 'Inflação dos EUA', 'Inflação dos EUA (CPI)', 'A inflação dos EUA'], ['fomc', 'Juros nos EUA', 'Decisão de juros nos EUA (Fed)', 'A decisão do Fed'], ['copom', 'Copom', 'Decisão da Selic (Copom)', 'A decisão do Copom'], ['ipca', 'IPCA', 'Inflação do Brasil (IPCA)', 'O IPCA']];
-    let ultimoP = null, RE = null, DT = null, CAL = null, tipo = null, qual = 'win';
+    let VIVO = null, ultimoP = null, RE = null, DT = null, CAL = null, tipo = null, qual = 'win';
     const media = (t, k) => { const v = RE[t].map(r => r[k]).filter(x => x != null).map(Math.abs); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
     function proximo(t) {
         const ag = Date.now(), a = ((DT && DT.datas && DT.datas[t]) || []).map(x => new Date(x).getTime());
@@ -183,6 +183,11 @@
         const el = $('ww-q-conta'); if (!el) return; const p = proximo(tipo); if (!p) return;
         const m = Math.max(0, Math.floor((p - Date.now()) / 6e4)), q = [[Math.floor(m / 1440), 'dia'], [Math.floor(m / 60) % 24, 'hora'], [m % 60, 'minuto']];
         el.innerHTML = q.map(([v, n]) => `<span><b>${v}</b>${n}${v === 1 ? '' : 's'}</span>`).join('');
+    }
+    // o dado escolhido saiu hoje: o que o mercado fez nos 30 min seguintes (chega ~45 min depois do dado)
+    function reagiu() {
+        const el = $('ww-q-hoje'), r = VIVO && VIVO.data === LX.iso(LX.todayBRT()) && (VIVO.dados || []).find(x => x.tipo === tipo); if (!el) return;
+        el.hidden = !r; el.innerHTML = r ? `Saiu hoje às ${esc(r.hora)}. ${LX.reacaoHTML(r)}` : '';
     }
     function chipsDado() {
         $('ww-q-tipos').innerHTML = TIPOS.map(t => [t, proximo(t[0])]).sort((a, b) => (a[1] || Infinity) - (b[1] || Infinity)).map(([t, p]) => { return `<button type="button" data-t="${t[0]}" aria-pressed="${t[0] === tipo}">${t[1]}${p ? ` <span>${dm(iso(p / 1000))}</span>` : ''}</button>`; }).join('');
@@ -197,10 +202,10 @@
         const ord = TIPOS.map(t => [t, media(t[0], 'win'), media(t[0], 'wdo')]).sort((a, b) => b[1] - a[1]), mx = Math.max(...ord.flatMap(o => [o[1], o[2]]));
         const dia = d && ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d.getDay()];
         box.innerHTML = `<div class="ww-q-prox"><p class="ww-rot">Próxima divulgação</p><h3>${T[2]}</h3>${p ? `<p class="ww-q-data">${dia}, ${LX.brShort(d)}, às ${hh(minDia(p / 1000))} de Brasília</p><div class="ww-conta" id="ww-q-conta"></div>` : '<p class="ww-q-data">Data ainda não confirmada no calendário oficial.</p>'}
-                <p class="ww-frase">${T[3]} mexeu em média ${LX.pct(md)} no ${onde}, para cima ou para baixo.</p>${eq ? `<p class="ww-eq">${eq}</p>` : ''}</div>
+                <p class="ww-frase">${T[3]} mexeu em média ${LX.pct(md)} no ${onde}, para cima ou para baixo.</p>${eq ? `<p class="ww-eq">${eq}</p>` : ''}<p class="ww-eq" id="ww-q-hoje" hidden></p></div>
             <div class="ww-q-hist"><div class="ww-q-ht"><h3>${qual === 'win' ? 'Ibovespa' : 'Dólar'} nas últimas ${L.length} divulgações</h3><div class="ww-chips" role="group" aria-label="Medir em"><button type="button" data-q="win" aria-pressed="${qual === 'win'}">Ibovespa</button><button type="button" data-q="wdo" aria-pressed="${qual === 'wdo'}">Dólar</button></div></div><div class="ww-q-barras"></div></div>
             <div class="ww-q-peso"><h3>Qual dado mexe mais</h3><div class="ww-leg"><span><i class="ibv q"></i>Ibovespa</span><span><i class="dol q"></i>Dólar</span></div>${ord.map(o => `<button type="button" data-t="${o[0][0]}" aria-pressed="${o[0][0] === tipo}"><span>${o[0][1]}</span><span class="ww-pb"><i class="ibv" style="--w:${(o[1] / mx).toFixed(3)}"></i><b>${LX.pct(o[1])}</b></span><span class="ww-pb"><i class="dol" style="--w:${(o[2] / mx).toFixed(3)}"></i><b>${LX.pct(o[2])}</b></span></button>`).join('')}</div>`;
-        conta();
+        conta(); reagiu();
         const g = box.querySelector('.ww-q-barras'), W = g.clientWidth || 340, H = cel.matches ? 220 : 300, E = 46, vs = L.map(r => r[qual]), a = Math.min(0, ...vs), b = Math.max(0, ...vs), m = (b - a) * .1 || .1, lo = a - m, hi = b + m, Y = v => 6 + (hi - v) / (hi - lo) * (H - 32), bw = (W - E) / L.length, X = i => E + i * bw;
         const im = vs.reduce((q, v, i) => Math.abs(v) > Math.abs(vs[q]) ? i : q, 0), baixo = vs[im] < 0, passo = Math.ceil(L.length / (cel.matches ? 4 : 5)), my = r => r.data.slice(5, 7) + '/' + r.data.slice(2, 4), tw = 104;
         g.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T[1]}: maior movimento ${pc(vs[im])} em ${dm(L[im].data)}/${L[im].data.slice(0, 4)}">${grade(lo, hi, 6).map(v => `<line x1="${E}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" class="ww-gr${v ? '' : ' z'}"/><text x="${E - 7}" y="${Y(v) + 4}" text-anchor="end" class="ww-tx">${eixoY(v)}</text>`).join('')}
@@ -217,7 +222,7 @@
     const tenta = f => { try { f(); } catch (e) { console.error(e); } };
     const tudo = () => { tenta(mundo); tenta(dias); tenta(dado); };
     mundo();
-    const lerHoje = d => { const x = doDia(d && d.mercado); if (x) HOJE = x; tenta(dias); };
+    const lerHoje = d => { if (d && d.mercado) { VIVO = d.mercado; tenta(reagiu); } const x = doDia(d && d.mercado); if (x) HOJE = x; tenta(dias); };
     const vivos = () => Promise.all([aoVivo('mundo').then(d => tenta(() => lerMundo(d))), aoVivo('noticias-agora').then(lerHoje)]);
     LX.dados('mundo-ano').then(d => { ANO = d && d.bolsas; tenta(mundo); });
     LX.dados('pregoes').then(d => { PR = d && Array.isArray(d.dias) && d.dias.length > 20 ? d.dias : null; if (!PR) $('ww-d-g').innerHTML = '<p class="ww-vazio">Os pregões guardados não chegaram agora. Tente de novo em instantes.</p>'; tenta(dias); });
@@ -227,8 +232,8 @@
         RE = M; tenta(dado);
     });
     vivos().then(() => tenta(dado));
-    setInterval(() => { if (document.hidden) return; vivos(); }, 2 * 6e4);
+    LX.manterFresco(vivos, 2 * 6e4);
     setInterval(() => { if (document.hidden) return; const p = proximo(tipo); if (p !== ultimoP) tenta(dado); else conta(); }, 15000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { vivos(); conta(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) conta(); });
     let larg = innerWidth, tm; window.addEventListener('resize', () => { if (innerWidth === larg) return; larg = innerWidth; clearTimeout(tm); tm = setTimeout(tudo, 150); });
 })();
