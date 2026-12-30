@@ -1,8 +1,9 @@
 // Fotos da prévia (apagar antes do merge). Saída em $SAIDA.
 const { chromium, webkit, devices } = require('playwright'), O = process.env.SAIDA + '/', B = 'http://localhost:8766/';
+setTimeout(() => { console.log('::error::Passou de 9 minutos: parado.'); process.exit(1); }, 54e4).unref();
 (async () => {
     const nav = { chromium: await chromium.launch(), webkit: await webkit.launch() };
-    const TELAS = [['computador', 'chromium', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['android', 'chromium', devices['Pixel 7']], ['iphone', 'webkit', devices['iPhone 14']]];
+    const TELAS = [['computador', 'chromium', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['android', 'chromium', devices['Pixel 7']], ['iphone', 'webkit', { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]];
     for (const [nome, motor, o] of TELAS) for (const tema of ['dark', 'light']) {
         const { defaultBrowserType, ...x } = o;
         const c = await nav[motor].newContext({ ...x, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
@@ -10,11 +11,10 @@ const { chromium, webkit, devices } = require('playwright'), O = process.env.SAI
         await c.addInitScript(() => addEventListener('unhandledrejection', e => console.log('REJEITADA: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason))));
         const p = await c.newPage(); if (motor === 'webkit') { p.on('requestfailed', r => console.log('FALHOU', r.url().slice(0, 120), r.failure() && r.failure().errorText)); p.on('response', r => { if (r.url().startsWith(B) && /\.(js|html)/.test(r.url())) console.log('RESP', r.status(), r.url().slice(21, 90)); }); p.on('console', m => console.log('CONSOLE', m.type(), m.text().slice(0, 300))); }
         p.on('console', m => { if (m.type() === 'error' || /REJEITADA/.test(m.text())) console.log(nome, tema, m.text().slice(0, 600)); }); p.on('pageerror', e => { console.log(`::error::${nome} ${tema}: ${e.message}`); process.exitCode = 1; });
-        await p.route(u => !u.href.startsWith(B), r => r.abort());
+        await p.route(u => !u.href.startsWith(B), r => r.abort()); await p.clock.install({ time: new Date('2026-12-30T11:30:00-03:00') });
         const foto = async (arq, sel) => { const f = `${O}${nome}-${tema === 'dark' ? 'escuro' : 'claro'}-${arq}.png`; if (sel) await p.locator(sel).screenshot({ path: f }); else await p.screenshot({ path: f, fullPage: true }); console.log(f); };
-        if (motor === 'webkit' && tema === 'dark') { await p.goto(B + 'hoje.html'); await p.waitForTimeout(3000); console.log('DIAG hoje.html', await p.evaluate(() => [typeof LX, document.scripts.length, [...document.scripts].map(x => x.src.slice(-40)).join(' | ')])); }
         try {
-        await p.goto(B + 'revisao-payroll.html'); await p.waitForSelector('#rv:not([data-espera])', { timeout: 12000 }).catch(async e => { console.log(`::error::${nome} ${tema}: a página não ficou pronta`, await p.evaluate(() => [typeof LX, document.getElementById('rv-frase').textContent, document.getElementById('rv-linhas').children.length, document.getElementById('rv-graf').clientWidth])); process.exitCode = 1; }); await p.waitForSelector('#rv-graf svg'); await p.waitForTimeout(600);
+        await p.goto(B + 'revisao-payroll.html'); await p.waitForSelector('#rv:not([data-espera])', { timeout: 12000 }).catch(async e => { console.log(`::error::${nome} ${tema}: a página não ficou pronta`, await p.evaluate(() => [typeof LX, document.getElementById('rv-frase').textContent, document.getElementById('rv-linhas').children.length, document.getElementById('rv-graf').clientWidth])); process.exitCode = 1; }); await p.waitForSelector('#rv-graf svg'); await p.waitForTimeout(600); await p.clock.runFor(2000); await p.waitForTimeout(300);
         await foto('1-pagina');
         await p.click('[data-ativo="ibov"]'); await p.waitForTimeout(200); await foto('2-ibovespa', 'section[aria-labelledby="rv-g-t"]');
         await p.click('[data-dia="2026-11-06"]'); await p.waitForTimeout(200); await foto('3-dia-6-11', '#dia');
@@ -25,5 +25,5 @@ const { chromium, webkit, devices } = require('playwright'), O = process.env.SAI
         } catch (e) { console.log(`::error::${nome} ${tema}: ${e.message.split('\n')[0]}`); process.exitCode = 1; }
         await c.close();
     }
-    await nav.chromium.close(); await nav.webkit.close();
+    await nav.chromium.close(); await nav.webkit.close(); process.exit(process.exitCode || 0);
 })();
