@@ -63,7 +63,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
             ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Mapa da bolsa', 4],
-            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Movimentos do dia', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
+            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Movimentos do dia', 4], ['macro', 'Agenda e juros', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['indicadores', 'Meus Indicadores', 5, true], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
@@ -100,7 +100,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         correlacoes: ['Matriz e correlação móvel de 20, 60 e 120 pregões (Ibovespa, EWZ, S&P, Nasdaq, DXY, dólar, VIX, juros, petróleo, ouro, bitcoin)', 'Só cruza séries do mesmo horário de fechamento'],
         fluxo: ['Maiores altas e baixas, volume fora do normal, máximas e mínimas do ano, IFR, dividendos a pagar, balanços entregues', 'Fluxos e tendências: força relativa, captação dos fundos, insiders (diretores e controladores)'], mapa: ['Mapa de calor da bolsa (heatmap Brasil) por setor e período, quem puxou o Ibovespa, força do pregão e amplitude (quantas ações sobem e caem)'],
         regimes: ['Modelo experimental documentado (risk-on, risk-off, tendência, lateral, volatilidade alta, inconclusivo)'],
-        macro: ['Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
+        macro: ['Agenda econômica da semana: o que saiu, esperado e anterior, vencimento do WIN e do WDO, feriados da B3 e como o Ibovespa reagiu', 'Análise macro: Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
         premarket: ['Fechamento anterior, Ásia, Europa, futuros dos EUA, EWZ, commodities, dólar, juros e agenda', 'Estudos históricos com tamanho da amostra, período e limitações; sem sinal de compra ou venda'],
         diario: ['Diário das operações gravado no banco privado', 'Data, horário, ativo, direção, contratos, entrada, saída, stop, alvo, custos, estratégia, print, regras respeitadas'],
         estatisticas: ['Payoff, profit factor, expectativa, drawdown, resultado por horário, dia e estratégia, em R, líquido de custos'],
