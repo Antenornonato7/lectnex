@@ -111,7 +111,7 @@
     });
     box.addEventListener('pointermove', ev => {
         const b = ev.pointerType === 'mouse' && ev.target.closest('[data-mp]'), a = b && A[b.dataset.mp]; if (!a) return some2();
-        dica.innerHTML = `<strong>${b.dataset.mp}</strong> ${esc(nome(b.dataset.mp))}<div>R$ ${LX.num(a.p)}</div><dl><dt>Dia</dt><dd>${pct(a.d)}</dd><dt>5 pregões</dt><dd>${pct(a.s)}</dd><dt>Um mês</dt><dd>${pct(a.m)}</dd></dl><div>${a.est ? 'Valor estimado pelo peso no índice: ' : 'Valor da empresa: '}${reais(a.mc)}</div>`;
+        dica.innerHTML = `<strong>${b.dataset.mp}</strong> ${esc(nome(b.dataset.mp))}<div>R$ ${LX.num(a.p)}</div><dl><dt>Dia</dt><dd>${pct(a.d)}</dd><dt>5 pregões</dt><dd>${pct(a.s)}</dd><dt>Um mês</dt><dd>${pct(a.m)}</dd></dl><div>${a.est ? 'Valor estimado pelo peso no índice: ' : 'Valor da empresa: '}${reais(a.mc)}</div>${a.pt ? `<div>Peso no Ibovespa: ${LX.num(a.pt, 1)}%</div>` : ''}`;
         dica.classList.remove('hidden'); dica.style.left = Math.min(ev.clientX + 14, innerWidth - dica.offsetWidth - 8) + 'px'; dica.style.top = Math.min(ev.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px';
     });
     box.addEventListener('pointerleave', some2);
@@ -131,7 +131,7 @@
         $('bn-sinais').innerHTML = quadro('ph-trend-up', 'bo-pos', 'Maiores altas', 'variação no dia', alta.map(a => [a.t, pct(a.d), 'bo-pos']), 'Nenhuma ação sobe agora.')
             + quadro('ph-trend-down', 'bo-neg', 'Maiores baixas', 'variação no dia', baixa.map(a => [a.t, pct(a.d), 'bo-neg']), 'Nenhuma ação cai agora.')
             + quadro('ph-lightning', 'bn-am', 'Volume incomum', on ? 'até agora, contra a média de um dia inteiro' : 'vezes a média de 20 pregões', vol.map(a => [a.t, LX.num(a.v / a.vm, 1) + '×']), on ? 'Nenhuma ação passou da média do dia ainda.' : 'Nenhuma ação passou de 1,3 vez a média.')
-            + quadro('ph-flag', 'bn-az', 'Extremos do ano', 'distância da máxima ou da mínima', ext.map(a => [a.t, a.k < .05 ? `na ${a.r}` : `${a.r} a ${LX.num(a.k, 1)}%`, a.c]), 'Nenhuma ação a menos de 5% da máxima ou da mínima.')
+            + quadro('ph-flag', 'bn-az', 'Extremos do ano', 'distância da máxima ou da mínima', ext.map(a => [a.t, a.k < .05 ? `na ${a.r}` : `${LX.num(a.k, 1)}% da ${a.r}`, a.c]), 'Nenhuma ação a menos de 5% da máxima ou da mínima.')
             + (ins ? quadro('ph-users-three', 'bn-rx', 'Diretores comprando', `saldo de ${MESES[+ins.mes.slice(5) - 1]} na CVM`, porEmp.map(a => [a[0], reais(a[1])]), 'Nenhuma compra declarada no mês.') : '');
         $('bn-s-nota').textContent = 'Altas, baixas, volume e extremos olham as ações do Ibovespa. Diretores inclui o conselho de todas as empresas que declararam à CVM, sem o controlador.';
     }

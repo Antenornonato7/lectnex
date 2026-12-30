@@ -81,6 +81,8 @@ jobs:
           node tests/busca.cjs http://localhost:8766
           node tests/pagina_nova.cjs
           node tests/winwdo.cjs http://localhost:8766
+          node tests/bolsa.cjs http://localhost:8766
+          node tests/noticias.cjs http://localhost:8766
           node tests/pulo.cjs http://localhost:8766
           node tests/dolar_provisorio.cjs http://localhost:8766
           node tests/renda_fixa.cjs http://localhost:8766
