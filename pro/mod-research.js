@@ -5,7 +5,8 @@
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     const pub = n => fetch('../data/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    async function resumo(ctx) { if (!ctx.cache.fres) ctx.cache.fres = await pub('fundamentos/resumo'); return ctx.cache.fres; }
+    async function resumo(ctx) { if (!ctx.cache.fres) { const R = ctx.cache.fres = await pub('fundamentos/resumo'); ((R && R.empresas) || []).forEach(e => { if (e.dy > 1) e.dy = null; }); }   // mais de 100% em 12 meses é valor de mercado errado na fonte
+        return ctx.cache.fres; }
     async function detalhe(ctx, tk) { const c = ctx.cache.fdet = ctx.cache.fdet || {}; if (!(tk in c)) c[tk] = await pub('fundamentos/' + tk); return c[tk]; }
     const cab = t => `<div class="page-h"><h1>Research<span class="dot">·</span><em>${t}</em></h1></div>`;
     const semDados = () => '<div class="empty">Os dados de fundamentos ainda não foram gerados. O robô "Fundamentos (CVM)" roda todo dia útil; volte em alguns minutos.</div>';
