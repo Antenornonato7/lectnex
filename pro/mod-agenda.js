@@ -30,7 +30,7 @@
         return { L: L.sort((a, b) => a.data.localeCompare(b.data) || (minutos(a.hora) ?? -1) - (minutos(b.hora) ?? -1) || b.importancia - a.importancia), publicado: !!(c[seg] && (c[seg].eventos || []).length) || ((cal && cal.eventos) || []).some(dentro) };
     }
     const curto = (ctx, s) => { if (s == null || s === '') return '—'; const t = String(s).replace(/ \(.*$/, '').replace(/^déficit de /, '−').replace(/^superávit de /, '+').replace(/^taxa de /, '').split(/, | em (?=[a-z]{3}$)/)[0].trim(); return ctx.esc(t.length > 26 ? t.slice(0, 25) + '…' : t); };
-    const nomeEv = e => String(e.evento).split(' — ')[0].replace(/ \((IBGE|FGV|BC|BLS|ISM|Fed|MTE|Secex)\)/, '');
+    const nomeEv = e => /^feriado/.test(e.tipo || '') ? String(e.evento) : String(e.evento).split(' — ')[0].replace(/ \((IBGE|FGV|BC|BLS|ISM|Fed|MTE|Secex)\)/, '');
     const imp = n => `<span class="fx-imp n${n}" role="img" aria-label="importância ${n} de 3"><i></i><i></i><i></i></span>`;
     function linha(ctx, e, R, H) {
         const reg = R.filter(r => r.tipo === e.tipo && r.win != null), hojeR = R.find(r => r.data === e.data && r.tipo === e.tipo && (r.win != null || r.wdo != null)), antes = reg.filter(r => r.data < e.data), m = minutos(e.hora), passou = e.data < H.iso || (e.data === H.iso && m != null && m <= H.min);
