@@ -136,6 +136,9 @@
         tesouro: ['04', '02', 'Título público (Tesouro Direto)'], cdb: ['04', '02', 'Título privado sujeito a IR (CDB/RDB)'], lc: ['04', '02', 'Título privado sujeito a IR (LC)'],
         debenture: ['04', '02', 'Debênture (incentivada isenta: 04-03)'], lci_lca: ['04', '03', 'Título isento (LCI/LCA)'], cri_cra: ['04', '03', 'Título isento (CRI/CRA)'], previdencia: ['99', '06', 'VGBL (PGBL vai em Pagamentos Efetuados)'],
         cripto: ['08', '01', 'Criptoativo — 01 Bitcoin, 02 outras, 03 stablecoins'] };
+    // LCI, LCA, LIG, CRI e CRA emitidos de 2027 em diante deixam de ser isentos (Lei 15.588/2026): saem do 04-03 para o código dos títulos sujeitos a IR
+    const codRF = (a, t) => t === 'ir5' ? ['04', '02', `Título com IR de 5% na fonte (${a.classe === 'cri_cra' ? 'CRI/CRA' : 'LCI/LCA'}) — confira o código`]
+        : t === 'misto' ? ['04', '03', 'Parte isenta (04-03) e parte com IR de 5% (04-02): separe em dois itens'] : null;
     const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     MODS.push({
         id: 'ir-anual',
@@ -157,7 +160,7 @@
             const P1 = C.posicoes(brlMovs(`${ano}-12-31`)), P0 = C.posicoes(brlMovs(`${ano - 1}-12-31`));
             const carteiraDe = id => { const p = P1.get(id) || P0.get(id); if (!p) return ''; const ids = Object.entries(p.porCarteira || {}).filter(([, q]) => q > 0).map(([c]) => c); return ids.map(c => (DB.carteiras.find(x => x.id === c) || {}).instituicao || (DB.carteiras.find(x => x.id === c) || {}).nome).filter(Boolean).join(', '); };
             const ids = [...new Set([...P1.keys(), ...P0.keys()])].filter(id => ((P1.get(id) || {}).qtd > 0) || ((P0.get(id) || {}).qtd > 0));
-            const linhas = ids.map(id => { const a = at(id), p1 = P1.get(id) || { qtd: 0, custo: 0 }, p0 = P0.get(id) || { qtd: 0, custo: 0 }, cd = COD[a.classe] || ['99', '99', 'Outros — confira'];
+            const linhas = ids.map(id => { const a = at(id), p1 = P1.get(id) || { qtd: 0, custo: 0 }, p0 = P0.get(id) || { qtd: 0, custo: 0 }, cd = codRF(a, ctx.tribRF ? ctx.tribRF(a, `${p1.qtd > 0 ? ano : ano - 1}-12-31`) : null) || COD[a.classe] || ['99', '99', 'Outros — confira'];
                 const qt = p1.qtd > 0 ? p1.qtd : p0.qtd, unid = ['acao', 'acao_us', 'bdr'].includes(a.classe) ? 'ações' : ['fii', 'etf', 'etf_us', 'reit', 'previdencia'].includes(a.classe) ? 'cotas' : 'título(s)';
                 const disc = `${['cdb', 'lc', 'lci_lca', 'cri_cra', 'debenture', 'previdencia'].includes(a.classe) ? '' : num(qt, qt % 1 ? 4 : 0) + ' ' + unid + ' de '}${a.codigo}${a.nome && a.nome !== a.codigo ? ' (' + a.nome + ')' : ''}${a.rf_emissor ? ', emissor ' + a.rf_emissor : ''}${a.rf_vencimento ? ', vencimento ' + ctx.dBR(a.rf_vencimento) : ''}${carteiraDe(id) ? ', custódia em ' + carteiraDe(id) : ''}${p1.qtd > 0 && p1.qtd && ['acao', 'acao_us', 'bdr', 'fii', 'etf', 'etf_us', 'reit'].includes(a.classe) ? ', preço médio R$ ' + num(p1.custo / p1.qtd, 2) : ''}${a.moeda === 'USD' ? '. Ativo no exterior (EUA), custo convertido pelo dólar da data da compra' : ''}.`;
                 return { a, cd, disc, v0: p0.qtd > 0 ? p0.custo : 0, v1: p1.qtd > 0 ? p1.custo : 0 }; })
@@ -177,7 +180,7 @@
                 <p class="small muted" style="margin:6px 0 0">Valores pelo <b>custo de aquisição</b> (o que a Receita pede em Bens e Direitos), somando todas as carteiras. Copie a discriminação e confira com os informes de rendimentos das instituições antes de enviar.</p></div>
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Bens e Direitos <span class="src">${linhas.length} ITENS</span></h2>
                 <table><thead><tr><th>Grupo · código</th><th>Discriminação</th><th class="r">31/12/${ano - 1}</th><th class="r">31/12/${ano}</th><th></th></tr></thead><tbody>
-                ${linhas.map((l, i) => `<tr><td class="num small"><b>${l.cd[0]} · ${l.cd[1]}</b><div class="muted">${esc(l.cd[2])}</div></td><td class="small" style="min-width:260px">${esc(l.disc)}</td><td class="r num pv">${brl(l.v0)}</td><td class="r num pv">${brl(l.v1)}</td><td><button class="btn" type="button" data-copia="${i}" style="padding:4px 8px">Copiar</button></td></tr>`).join('')}
+                ${linhas.map((l, i) => `<tr><td class="num small"><b>${l.cd[0]} · ${l.cd[1]}</b><div class="muted" style="white-space:normal;min-width:150px">${esc(l.cd[2])}</div></td><td class="small" style="min-width:260px">${esc(l.disc)}</td><td class="r num pv">${brl(l.v0)}</td><td class="r num pv">${brl(l.v1)}</td><td><button class="btn" type="button" data-copia="${i}" style="padding:4px 8px">Copiar</button></td></tr>`).join('')}
                 <tr><td></td><td class="small"><b>Total</b></td><td class="r num pv"><b>${brl(tot('v0'))}</b></td><td class="r num pv"><b>${brl(tot('v1'))}</b></td><td></td></tr></tbody></table>
                 ${temUS && !fxAprox ? `<p class="small muted" id="ira-fx" style="margin:6px 0 0">Ativos dos EUA convertidos ${fxMensal ? 'pelo dólar médio do mês (a cotação do dia ainda não carregou)' : 'pela PTAX de venda do Banco Central no dia de cada operação'}.</p>` : ''}
                 ${fxAprox ? '<p class="small gold" style="margin:6px 0 0">Ativos dos EUA: parte das compras foi convertida pelo dólar de hoje (o histórico mensal ainda não carregou). Abra Patrimônio uma vez e volte aqui, ou use a cotação PTAX de venda da data de cada compra.</p>' : ''}</div>

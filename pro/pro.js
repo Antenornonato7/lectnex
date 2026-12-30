@@ -594,7 +594,25 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const ipcaMensal = async ini => (CTX.cache.ipcaMes = await indiceMensal(433, ini));
     // debênture incentivada (Lei 12.431): isenta de IR para pessoa física; marcada em Renda fixa → Editar dados ou pelo nome
     const debIsenta = a => a.classe === 'debenture' && ((PREFS.rfIsentos || {})[a.id] ?? /INCENTIVAD|12\.?431/i.test(`${a.codigo} ${a.nome || ''}`));
-    // IR regressivo da renda fixa (LCI/LCA isentas) pelo prazo de cada aplicação
+    // Lei 15.588/2026 (arts. 36, 38 e 40, IV): LCI, LCA, LIG, CRI e CRA pagam 5% de IR na fonte sobre o rendimento da pessoa física desde 01/01/2027.
+    // Os emitidos E integralizados até 31/12/2026 seguem isentos até o fim, mesmo vendidos depois no mercado secundário: decide a emissão, não a compra.
+    // Sem a emissão informada (Renda fixa → Editar dados), vale a data de cada aplicação: comprado até 31/12/2026 só pode ter sido emitido até ali.
+    const IR5 = 0.05, IR5_DE = '2027-01-01', IR5_CL = ['lci_lca', 'cri_cra'];
+    const emissaoRF = a => (PREFS.rfEmissao || {})[a.id] || '';   // 'ate2026' | 'de2027' | '' (pela data da compra)
+    const pagaIR5 = (a, data) => IR5_CL.includes(a.classe) && (emissaoRF(a) ? emissaoRF(a) === 'de2027' : data >= IR5_DE);
+    // situação das aplicações que ainda estão na carteira em "ate" (resgates baixam primeiro as mais antigas): 'isento', 'ir5' ou 'misto'; null = outra classe
+    function tribRF(a, ate) {
+        if (!IR5_CL.includes(a.classe)) return null;
+        let L = [];
+        DB.movs.filter(m => m.ativo_id === a.id && (!ate || m.data <= ate)).sort((x, y) => x.data.localeCompare(y.data)).forEach(m => {
+            let q = Number(m.quantidade || 0);
+            if (['compra', 'saldo_inicial', 'transferencia_entrada'].includes(m.tipo)) L.push({ q, p: pagaIR5(a, m.data) });
+            else if (['venda', 'transferencia_saida'].includes(m.tipo)) { for (const l of L) { const t = Math.min(l.q, q); l.q -= t; q -= t; } L = L.filter(l => l.q > 1e-9); }
+        });
+        const n = L.filter(l => l.p).length;
+        return !L.length ? (emissaoRF(a) === 'de2027' ? 'ir5' : 'isento') : n === L.length ? 'ir5' : n ? 'misto' : 'isento';
+    }
+    // IR regressivo da renda fixa pelo prazo de cada aplicação
     const irRegressivo = dias => dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
     // IOF regressivo sobre o rendimento nos primeiros 29 dias corridos (dia 1 = 96% … dia 29 = 3%; do 30º em diante, zero)
     const IOF = [96, 93, 90, 86, 83, 80, 76, 73, 70, 66, 63, 60, 56, 53, 50, 46, 43, 40, 36, 33, 30, 26, 23, 20, 16, 13, 10, 6, 3];
@@ -644,19 +662,20 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (!avFeita) { while (k < fluxos.length && fluxos[k].data <= av.data) aplica(fluxos[k++]); ajustaAv(); }
         while (k < fluxos.length) aplica(fluxos[k++]);
         const bruto = lotes.reduce((x, l) => x + l.v, 0); if (!(bruto > 0)) return null;
-        const isento = ['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
+        const cl5 = IR5_CL.includes(a.classe), n5 = lotes.filter(l => pagaIR5(a, l.data)).length, trib = !cl5 ? null : !n5 ? 'isento' : n5 === lotes.length ? 'ir5' : 'misto';
+        const isento = trib === 'isento' || debIsenta(a), hojeD = new Date().toLocaleDateString('sv-SE', BRT), ate = venc && venc < hojeD ? venc : hojeD;
         const dias = l => Math.round((new Date(ate) - new Date(l.data)) / 864e5);
         // IOF (CDB e LC) sobre o rendimento; o IR incide sobre o rendimento já sem o IOF. Debênture não entra: o Decreto 6.306/2007,
         // art. 32, § 2º, VI (redação do Decreto 7.487/2011) dá alíquota zero às debêntures do art. 52 da Lei 6.404, aos CRI e às Letras Financeiras
         const temIof = ['cdb', 'lc'].includes(a.classe) && !isento;
         const iofL = l => temIof && !l.inicial ? iofRegressivo(dias(l)) : 0;
         const iof = lotes.reduce((x, l) => x + Math.max(0, l.v - l.base) * iofL(l), 0);
-        const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * irRegressivo(dias(l)); }, 0);
+        const ir = isento ? 0 : lotes.reduce((x, l) => { const g = Math.max(0, l.v - l.base); return x + (g - g * iofL(l)) * (cl5 ? (pagaIR5(a, l.data) ? IR5 : 0) : irRegressivo(dias(l))); }, 0);
         const taxaTxt = a.rf_indexador === 'cdi' ? `${num(a.rf_taxa, a.rf_taxa % 1 ? 1 : 0)}% do CDI` : a.rf_indexador === 'ipca' ? `IPCA + ${num(a.rf_taxa, 2)}%` : a.rf_indexador === 'igpm' ? `IGP-M + ${num(a.rf_taxa, 2)}%` : `${num(a.rf_taxa, 2)}% a.a.`;
         const curva = ['debenture', 'cri_cra'].includes(a.classe) ? ' · na curva' : '';
         const ref = a.rf_indexador === 'igpm' ? `IGP-M até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'ipca' ? `IPCA até ${ipca.ult.slice(5, 7)}/${ipca.ult.slice(2, 4)}${projetado ? ' + projeção' : ''}` : a.rf_indexador === 'cdi' ? `CDI até ${dBR(ultimo).slice(0, 5)}` : `até ${dBR(ultimo).slice(0, 5)}`;
         return { preco: bruto / p.qtd, var: null, quando: ultimo + 'T12:00:00-03:00', fonte: `${taxaTxt} · ${ref} · bruto${curva}`,
-            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR${iof > 0.005 ? ' e IOF' : ''} ≈ ${brl(bruto - ir - iof)} (tabela regressiva${iof > 0.005 ? `; IOF ${brl(iof)} nos primeiros 30 dias` : ''})`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir };
+            det: `Valor bruto estimado ${brl(bruto)}${isento ? ' (isento de IR)' : ` · líquido de IR${iof > 0.005 ? ' e IOF' : ''} ≈ ${brl(bruto - ir - iof)} (${trib === 'ir5' ? '5% na fonte, Lei 15.588/2026' : trib === 'misto' ? '5% só nas aplicações de 2027 em diante, Lei 15.588/2026' : 'tabela regressiva'}${iof > 0.005 ? `; IOF ${brl(iof)} nos primeiros 30 dias` : ''})`}${av ? ` · a partir do saldo informado em ${dBR(av.data)}` : ''}${a.rf_indexador === 'igpm' ? ` · IGP-M mensal da FGV (Banco Central, série 189)${projetado ? '; meses ainda sem IGP-M divulgado usam o último conhecido' : ''}` : ''}${a.rf_indexador === 'ipca' ? ` · IPCA mensal do IBGE (Banco Central, série 433)${projetado ? '; meses ainda sem IPCA divulgado usam o último conhecido' : ''}` : ''} · calendário de dias úteis pelo CDI (série 12)${curva ? ' · valor na curva do papel, sem marcação a mercado' : ''}`, liquido: bruto - ir, trib };
     }
     async function cotarRendaFixa() {
         const ab = cl => DB.ativos.filter(a => a.classe === cl && (DB.pos.get(a.id) || {}).qtd > 0);
@@ -1060,10 +1079,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <td class="small">${esc(a.rf_emissor || '—')}</td><td class="small">${taxaTxt(a)}</td>
                 <td class="num small">${a.rf_vencimento ? `${dBR(a.rf_vencimento)}<div class="${d != null && d <= 30 ? 'gold' : 'muted'} small">${d < 0 ? 'vencido' : `${d} dias`}</div>` : '—'}</td>
                 <td class="small">${{ diaria: 'Diária', vencimento: 'No vencimento', carencia: a.rf_carencia ? 'Carência até ' + dBR(a.rf_carencia) : 'Com carência' }[a.rf_liquidez] || '—'}</td>
-                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${['lci_lca', 'cri_cra'].includes(a.classe) || debIsenta(a) ? 'isento de IR' : 'líquido de IR ≈ ' + brl(DB.cot[a.id].liquido)}</div>` : ''}</td>
+                <td class="r num pv">${brl(cst)}</td><td class="r num pv">${brl(val)}<div class="${DB.cot[a.id] ? 'pos' : 'muted'} small"${DB.cot[a.id] && DB.cot[a.id].det ? ` title="${esc(DB.cot[a.id].det)}"` : ''}>${DB.cot[a.id] ? esc(DB.cot[a.id].fonte) : inf != null ? 'informado ' + dBR(p.avaliacao.data).slice(0, 5) : a.classe === 'previdencia' ? 'pelo custo · informe o CNPJ do fundo' : 'pelo custo'}</div>${DB.cot[a.id] && DB.cot[a.id].liquido != null ? `<div class="small muted">${DB.cot[a.id].trib === 'isento' || debIsenta(a) ? 'isento de IR' : `líquido de IR${DB.cot[a.id].trib === 'ir5' ? ' (5%)' : DB.cot[a.id].trib === 'misto' ? ' (5% em parte)' : ''} ≈ ` + brl(DB.cot[a.id].liquido)}</div>` : IR5_CL.includes(a.classe) ? `<div class="small muted">${{ isento: 'isento de IR', ir5: 'IR de 5% no rendimento', misto: 'parte isenta, parte com IR de 5%' }[tribRF(a)]}</div>` : ''}</td>
                 <td class="r num pv ${inf != null || DB.cot[a.id] ? cls(res) : 'muted'}">${inf != null || DB.cot[a.id] ? brl(res) : '—'}</td>
                 <td class="r" style="white-space:nowrap"><button class="btn btn-ghost" style="min-height:30px;padding:0 10px" data-rf="${a.id}">Editar dados</button> <a class="small" href="#/movimentacoes?novo=avaliacao&cod=${encodeURIComponent(a.codigo)}">Atualizar valor</a></td></tr>
-                <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+                <tr id="rf-ed-${a.id}" hidden><td colspan="9"><div class="fgrid rf-ed">
                     <label>Emissor<input data-k="rf_emissor" maxlength="80" value="${esc(a.rf_emissor || '')}" placeholder="Banco, Tesouro Nacional…"></label>
                     <label>Indexador<select data-k="rf_indexador"><option value="">—</option>${Object.entries(IDX).map(([k2, v]) => `<option value="${k2}" ${a.rf_indexador === k2 ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
                     <label>Taxa (% do CDI, % a.a. ou spread)<input data-k="rf_taxa" type="number" step="0.01" min="0" value="${a.rf_taxa ?? ''}"></label>
@@ -1072,9 +1091,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                     <label>Fim da carência<input data-k="rf_carencia" type="date" value="${a.rf_carencia || ''}"></label>
                     ${a.classe === 'previdencia' ? `<label>CNPJ do fundo (atualiza pela cota da CVM)<input data-k="cnpj_fundo" maxlength="120" inputmode="search" list="lista-prev" value="${esc(a.cnpj_fundo ? mascCnpj(a.cnpj_fundo) : '')}" placeholder="00.000.000/0000-00 ou nome"></label>` : ''}
                     ${a.classe === 'debenture' ? `<label>Debênture incentivada (isenta de IR)<select data-p="isenta"><option value="nao"${debIsenta(a) ? '' : ' selected'}>Não</option><option value="sim"${debIsenta(a) ? ' selected' : ''}>Sim</option></select></label>` : ''}
+                    ${IR5_CL.includes(a.classe) ? `<label class="rf-ed-ir">Emissão do papel (define o IR)<select data-p="emissao"><option value="">Pela data da compra</option><option value="ate2026"${emissaoRF(a) === 'ate2026' ? ' selected' : ''}>Até 31/12/2026: isento</option><option value="de2027"${emissaoRF(a) === 'de2027' ? ' selected' : ''}>De 2027 em diante: IR de 5%</option></select></label>` : ''}
                     <label>Garantia do FGC<select data-k="rf_fgc"><option value="">—</option><option value="true" ${a.rf_fgc === true ? 'selected' : ''}>Sim</option><option value="false" ${a.rf_fgc === false ? 'selected' : ''}>Não</option></select></label>
                     <label>&nbsp;<button class="btn btn-gold" data-rf-salvar="${a.id}">Salvar</button></label></div></td></tr>`; }).join('')}
             </tbody></table></div>
+            ${linhas.some(l => IR5_CL.includes(l.a.classe)) ? '<div class="note" style="margin-top:8px"><b>IR de LCI, LCA, CRI e CRA:</b> os emitidos de 01/01/2027 em diante pagam 5% sobre o rendimento; os emitidos e pagos até 31/12/2026 seguem isentos (Lei 15.588/2026). Comprou em 2027 um papel emitido antes? Informe em Editar dados.</div>' : ''}
             <div class="panel" style="margin-top:14px"><h2>Por indexador</h2>${barras(porIdx, x => IDX[x] || 'Sem indexador informado', tot || 1)}
                 <p class="small muted" style="margin:8px 0 0">Valor atual: <b>Tesouro Direto</b> pelo preço de venda (resgate) oficial do dia, do Tesouro Transparente (1x por dia útil); <b>previdência</b> com o CNPJ do fundo informado, pela cota diária da CVM (sai com cerca de 1 dia de atraso). <b>CDB, LCI, LCA, LC, debêntures, CRI e CRA</b> em % do CDI, prefixados ou IPCA+: valor bruto corrido pelo CDI diário ou pelo IPCA mensal do Banco Central (debêntures, CRI e CRA na curva, sem marcação a mercado) desde a aplicação (ou desde o último saldo que você informou), parando no vencimento; o líquido de IR aparece ao passar o dedo no valor. Os demais: o último saldo informado (Atualizar valor); sem ele, o valor aplicado. Não há fonte aberta em tempo real para esses produtos.</p></div>
             ${linhas.some(l => l.a.classe === 'previdencia' && l.a.cnpj_fundo) ? '<div class="panel" id="rf-prev" style="margin-top:14px"><h2>Previdência × CDI</h2><div class="lx-skel" style="height:160px"></div></div>' : ''}<div class="panel" id="rf-cmp" style="margin-top:14px"></div><datalist id="lista-prev"></datalist>`;
@@ -1380,16 +1401,17 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const cdi = CTX.cache.cdiDia, cdiAA = cdi ? (Math.pow(1 + cdi.tx[cdi.dias[cdi.dias.length - 1]] / 100, 252) - 1) * 100 : null;
         const ip = CTX.cache.ipcaMes, ks = ip ? Object.keys(ip.m).sort().slice(-12) : [], ip12 = ks.length === 12 ? (ks.reduce((x, k) => x * (1 + ip.m[k]), 1) - 1) * 100 : null;
         const C = Object.assign({ cdi: cdiAA != null ? +cdiAA.toFixed(2) : 14.9, ipca: ip12 != null ? +ip12.toFixed(2) : 4.5, dias: 720, valor: 10000,
-            a: { tipo: 'cdb', idx: 'cdi', taxa: 110 }, b: { tipo: 'lci_lca', idx: 'cdi', taxa: 92 } }, CTX.cache.cmp || {});
+            a: { tipo: 'cdb', idx: 'cdi', taxa: 110 }, b: { tipo: new Date().toLocaleDateString('sv-SE', BRT) >= IR5_DE ? 'lci_ir5' : 'lci_lca', idx: 'cdi', taxa: 92 } }, CTX.cache.cmp || {});
         const anual = o => o.idx === 'cdi' ? C.cdi / 100 * o.taxa / 100 : o.idx === 'ipca' ? (1 + C.ipca / 100) * (1 + o.taxa / 100) - 1 : o.taxa / 100;
-        const calc = o => { const aa = anual(o), bruto = C.valor * Math.pow(1 + aa, C.dias / 365), ganho = bruto - C.valor, ir = o.tipo === 'isento' || o.tipo === 'lci_lca' ? 0 : ganho * irRegressivo(C.dias), liq = bruto - ir; return { aa, bruto, ir, liq, aaLiq: Math.pow(liq / C.valor, 365 / C.dias) - 1 }; };
+        const aliq = o => o.tipo === 'lci_lca' ? 0 : o.tipo === 'lci_ir5' ? IR5 : irRegressivo(C.dias);
+        const calc = o => { const aa = anual(o), bruto = C.valor * Math.pow(1 + aa, C.dias / 365), ganho = bruto - C.valor, ir = ganho * aliq(o), liq = bruto - ir; return { aa, bruto, ir, liq, aaLiq: Math.pow(liq / C.valor, 365 / C.dias) - 1 }; };
         const A = calc(C.a), B = calc(C.b), venceA = A.liq >= B.liq, dif = Math.abs(A.liq - B.liq);
-        // taxa que um CDB precisaria pagar (em % do CDI) para empatar com a oferta isenta, no mesmo prazo
-        const equiv = o => { const R = calc(o); if (o.tipo !== 'lci_lca') return null; const alvoAA = Math.pow(1 + (R.liq / C.valor - 1) / (1 - irRegressivo(C.dias)), 365 / C.dias) - 1; return alvoAA / (C.cdi / 100) * 100; };
+        // taxa que um CDB precisaria pagar (em % do CDI) para empatar com a LCI/LCA (isenta ou com IR de 5%), no mesmo prazo
+        const equiv = o => { const R = calc(o); if (o.tipo === 'cdb') return null; const alvoAA = Math.pow(1 + (R.liq / C.valor - 1) / (1 - irRegressivo(C.dias)), 365 / C.dias) - 1; return alvoAA / (C.cdi / 100) * 100; };
         const eqA = equiv(C.a), eqB = equiv(C.b);
-        const sel = (lado, k, ops) => `<select data-c="${lado}.${k}">${ops.map(([v, t]) => `<option value="${v}"${C[lado][k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+        const sel = (lado, k, ops) => `<select data-c="${lado}.${k}" style="max-width:100%">${ops.map(([v, t]) => `<option value="${v}"${C[lado][k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
         const col = (lado, R, nome) => `<div class="pc-k${(lado === 'a') === venceA ? '" style="border-color:var(--gold)' : ''}"><b>${nome}</b>
-            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_lca', 'LCI, LCA, CRI, CRA (isento)']])}</label>
+            <label class="small">Tipo${sel(lado, 'tipo', [['cdb', 'CDB, LC, RDB, debênture (com IR)'], ['lci_ir5', 'LCI, LCA, CRI, CRA 2027+ (IR 5%)'], ['lci_lca', 'LCI, LCA, CRI, CRA até 2026 (isento)']])}</label>
             <label class="small">Indexador${sel(lado, 'idx', [['cdi', '% do CDI'], ['ipca', 'IPCA +'], ['pre', 'Prefixado (% a.a.)']])}</label>
             <label class="small">Taxa<input data-c="${lado}.taxa" type="number" step="0.05" inputmode="decimal" value="${C[lado].taxa}"></label>
             <div class="small" style="margin-top:6px">Bruto no vencimento: <b class="pv">${brl(R.bruto)}</b><br>IR: <span class="pv">${R.ir ? brl(R.ir) : 'isento'}</span><br>Líquido: <b class="pv ${(lado === 'a') === venceA ? 'pos' : ''}" style="font-size:16px">${brl(R.liq)}</b><br><span class="muted">${num(R.aaLiq * 100, 2)}% ao ano líquido</span>${(lado === 'a' ? eqA : eqB) != null ? `<br><span class="muted">equivale a um CDB de ${num(lado === 'a' ? eqA : eqB, 1)}% do CDI</span>` : ''}</div></div>`;
@@ -1400,7 +1422,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 <label>IPCA ao ano (%)<input data-c="ipca" type="number" step="0.05" inputmode="decimal" value="${C.ipca}"></label></div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">${col('a', A, 'Oferta A')}${col('b', B, 'Oferta B')}</div>
             <p style="margin:10px 0 0"><b class="gold">${venceA ? 'Oferta A' : 'Oferta B'}</b> rende <b class="pv">${brl(dif)}</b> a mais no prazo, já descontado o IR${dif < C.valor * 0.001 ? ' (praticamente empatadas)' : ''}.</p>
-            <p class="small muted" style="margin:6px 0 0">Mantém o CDI e o IPCA informados durante todo o prazo (${cdiAA != null ? 'CDI de hoje pelo Banco Central' : 'CDI aproximado'}${ip12 != null ? ', IPCA dos últimos 12 meses' : ''}). IR pela tabela regressiva (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima). Não considera IOF (resgate antes de 30 dias), FGC nem liquidez. Educacional, não é recomendação.</p>`;
+            <p class="small muted" style="margin:6px 0 0">Mantém o CDI e o IPCA informados durante todo o prazo (${cdiAA != null ? 'CDI de hoje pelo Banco Central' : 'CDI aproximado'}${ip12 != null ? ', IPCA dos últimos 12 meses' : ''}). IR pela tabela regressiva (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima); LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante pagam 5% (Lei 15.588/2026) e os anteriores são isentos. Não considera IOF (resgate antes de 30 dias), FGC nem liquidez. Educacional, não é recomendação.</p>`;
         box.querySelectorAll('[data-c]').forEach(el => el.addEventListener('change', () => {
             const [k1, k2] = el.dataset.c.split('.'), v = el.tagName === 'SELECT' ? el.value : Number(String(el.value).replace(',', '.'));
             CTX.cache.cmp = JSON.parse(JSON.stringify(C)); if (k2) CTX.cache.cmp[k1][k2] = v; else CTX.cache.cmp[k1] = v;
@@ -1786,24 +1808,18 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const mesAnt = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
         const serieIdx = nome => { const S = (H.idx || {})[nome] || {}, b = S[mesAnt(sm[0].mes)]; if (!b) return null; let ult = 0; return sm.map(x => { if (S[x.mes]) ult = S[x.mes] / b - 1; return ult; }); };
         const ibov = serieIdx('IBOV'), ifix = serieIdx('IFIX'), varMes = (nome, k) => { const S = (H.idx || {})[nome] || {}; return S[k] && S[mesAnt(k)] ? S[k] / S[mesAnt(k)] - 1 : null; };
-        const ult = sm[sm.length - 1], W = 720, G = 190;
-        const mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
-        const X = k => sm.length > 1 ? k / (sm.length - 1) * W : W / 2, Y = v => G - v / mx * G;
-        const pts = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.patrimonio).toFixed(1)}`).join(' ');
-        const apt = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.aportesAcum).toFixed(1)}`).join(' ');
+        const ult = sm[sm.length - 1];
         const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = m => `${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}`;
-        const passo = Math.max(1, Math.ceil(sm.length / 8));
-        const eixo = sm.map((x, k) => k % passo === 0 || k === sm.length - 1 ? `<text x="${X(k).toFixed(1)}" y="${G + 20}" fill="var(--muted)" stroke="none" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">${rot(x.mes)}</text>` : '').join('');
-        const g1 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Patrimônio e aportes por mês">
-            <polygon points="${X(0).toFixed(1)},${G} ${pts} ${X(sm.length - 1).toFixed(1)},${G}" fill="rgba(212,179,106,.18)" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-            <polyline points="${apt}" fill="none" stroke="#9299A6" stroke-width="1.5" stroke-dasharray="5 4"/>
-            ${sm.map((x, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(x.patrimonio).toFixed(1)}" r="${sm.length < 3 ? 3 : 6}" stroke="none" fill="${sm.length < 3 ? 'var(--gold)' : 'transparent'}"> <title>${rot(x.mes)}: patrimônio R$ ${num(x.patrimonio, 2)} · aportes acumulados R$ ${num(x.aportesAcum, 2)}</title></circle>`).join('')}
-            <line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="var(--line2)"/>${eixo}</svg>`;
-        const vals = [...sm.map(x => x.acum), ...bench.map(b => b.cdi), ...bench.map(b => b.ipca), ...(ibov || []), ...(ifix || [])], lo = Math.min(0, ...vals), hi = Math.max(0.0001, ...vals);
-        const Y2 = v => G - (v - lo) / (hi - lo) * G, linha = (arr, cor, larg) => `<polyline points="${arr.map((v, k) => `${X(k).toFixed(1)},${Y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${cor}" stroke-width="${larg || 2}"/>`;
-        const g2 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Rentabilidade acumulada contra CDI e IPCA">
-            <line x1="0" x2="${W}" y1="${Y2(0).toFixed(1)}" y2="${Y2(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
-            ${ifix ? linha(ifix, '#E07BA0', 1.5) : ''}${ibov ? linha(ibov, '#E8E3D3', 1.5) : ''}${linha(bench.map(b => b.ipca), '#B48CF0')}${linha(bench.map(b => b.cdi), '#5AA9E6')}${linha(sm.map(x => x.acum), 'var(--gold)', 2.5)}${eixo}</svg>`;
+        // Os dois gráficos usam o mesmo desenhador do Trading Desk: eixo de valores, grade e leitura ao passar o mouse ou o dedo.
+        const ouro = () => getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#19D3C5';
+        const corIbov = document.documentElement.dataset.tema === 'claro' ? '#475467' : '#E8E3D3';   // o tom claro some no fundo branco
+        const curto = v => { const a = Math.abs(v), sn = v < 0 ? '−' : ''; return sn + (a >= 1e6 ? num(a / 1e6, a >= 1e7 ? 1 : 2) + ' mi' : a >= 1e4 ? num(a / 1e3, 0) + ' mil' : a >= 1e3 ? num(a / 1e3, 1) + ' mil' : num(a, 0)); };
+        const alt = window.innerWidth < 768 ? 220 : 260, xs = sm.map(x => rot(x.mes)), umMes = '<p class="muted small" style="margin:8px 0">O gráfico aparece a partir do segundo mês de histórico.</p>';
+        const g1 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Patrimônio e aportes por mês', h: alt, esq: 62, x: xs, nt: 5, areaPrimeira: true, fmt: curto, fmtTip: v => din(v),
+            series: [{ nome: 'Patrimônio', cor: ouro(), v: sm.map(x => x.patrimonio), larg: 2.2 }, { nome: base ? 'Inicial + aportes' : 'Aportes acumulados', cor: '#9299A6', v: sm.map(x => x.aportesAcum), larg: 1.5, tracejado: true }] }), alt);
+        const g2 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Rentabilidade acumulada contra CDI, IPCA, Ibovespa e IFIX', h: alt, esq: 62, x: xs, nt: 5, zero: true, fmt: v => num(v * 100, 0) + '%', fmtTip: v => pct(v * 100),
+            series: [{ nome: 'Sua carteira', cor: ouro(), v: sm.map(x => x.acum), larg: 2.5 }, { nome: 'CDI', cor: '#5AA9E6', v: bench.map(b => b.cdi), larg: 1.6 }, { nome: 'IPCA', cor: '#B48CF0', v: bench.map(b => b.ipca), larg: 1.6 }]
+                .concat(ibov ? [{ nome: 'Ibovespa', cor: corIbov, v: ibov, larg: 1.4 }] : []).concat(ifix ? [{ nome: 'IFIX', cor: '#E07BA0', v: ifix, larg: 1.4 }] : []) }), alt);
         const leg = (cor, t, tr) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:0;border-top:${tr ? '2px dashed' : '3px solid'} ${cor};display:inline-block"></span>${t}</span>`;
         const ganho = ult.patrimonio - ult.aportesAcum, bU = bench[bench.length - 1], aportesPer = ult.aportesAcum - base;
         const faltaBench = bench.some(b => !b.temCdi) ? ' O CDI e o IPCA do mês corrente entram quando o Banco Central divulga.' : '';
@@ -1819,7 +1835,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${ibov || ifix ? `<div><div class="muted small">Ibovespa · IFIX no período</div><div class="num" style="font-weight:700">${ibov ? pct(ibov[ibov.length - 1] * 100) : '—'} · ${ifix ? pct(ifix[ifix.length - 1] * 100) : '—'}</div></div>` : ''}
             </div>
             <div class="grid g2"><div><div style="margin-bottom:6px">${leg('var(--gold)', 'Patrimônio')}${leg('#9299A6', base ? 'Patrimônio inicial + aportes' : 'Aportes acumulados', 1)}</div><div class="pv">${g1}</div></div>
-                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg('#E8E3D3', 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
+                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg(corIbov, 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
             <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte</th><th class="r">Proventos</th><th class="r">Rentab. mês</th><th class="r">CDI mês</th><th class="r">Ibovespa mês</th><th class="r">IFIX mês</th><th class="r">Acumulado</th></tr></thead><tbody>
                 ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${din(x.patrimonio)}</td><td class="r num pv">${x.aporte ? din(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? din(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num">${pct(varMes('IBOV', x.mes) == null ? null : varMes('IBOV', x.mes) * 100)}</td><td class="r num">${pct(varMes('IFIX', x.mes) == null ? null : varMes('IFIX', x.mes) * 100)}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
             <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433). Ibovespa e IFIX: B3, fechamento do último dia do mês (os dois índices já incluem os proventos reinvestidos).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;
@@ -2293,10 +2309,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const TABBAR = [['visao', 'Início', I.home], ['market', 'Mercado', I.mkt], ['desk', 'Trading', I.desk], ['favoritos', 'Ativos', I.lupa]];
     /* ---------- visual Terminal: Central + 3 áreas (Patrimônio, Day Trade, Fit) + ferramentas ---------- */
     const AREAS = [{ id: 'central', nome: 'Central', ico: I.grade, go: 'central', grupos: ['central'] }, { id: 'patrimonio', nome: 'Patrimônio', ico: I.wealth, go: 'patrimonio', grupos: ['investimentos'] },
-        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'desk', grupos: ['trader', 'mi'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
+        { id: 'daytrade', nome: 'Day Trade', ico: I.desk, go: 'market', grupos: ['mi', 'trader'] }, { id: 'fit', nome: 'Fit', ico: I.fit, href: 'fit/', grupos: [] }];
     const FERRAM = [['inicio', 'Visão geral clássica'], ['research', 'Research'], ['ai', 'Laboratório'], ['sistema', 'Configurações']];
-    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Day Trade', mi: 'Mercado' };
+    const NOME_GRUPO_T = { investimentos: 'Patrimônio', trader: 'Trading', mi: 'Mercado' };
     const areaDe = m => (AREAS.find(a => m && m.grupo && a.grupos.includes(m.grupo.id)) || { id: 'ferramentas' }).id;
+    /* pedido do dono (29/12/2026): Day Trade abre no Mercado. No celular o Trading fica em "Mais", como 1ª seção, e é "Mais" que acende
+       na barra com ele aberto; no computador os dois seguem no menu lateral do Day Trade, com o Mercado primeiro. */
+    const noMais = m => terminal() && !!m && !!m.grupo && m.grupo.id === 'trader';
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
@@ -2354,11 +2373,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
-    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v)); };
+    const abrirMais = v => { $('mais').hidden = !v; document.documentElement.classList.toggle('sheet-aberta', v); if (v) maisSheet(); document.querySelectorAll('[data-tb="mais"]').forEach(b => b.classList.toggle('on', v || noMais(MOD[rota()]))); };
     function cabecalho(m) {
         const g = m.grupo, principal = g.itens[0][0] === m.id, fav = (PREFS.favMods || []).includes(m.id);
         $('crumb').innerHTML = `<div class="crumb-t"><b>${esc(principal ? g.nome : m.nome)}</b><button class="estrela ${fav ? 'on' : ''}" id="fav-mod" aria-pressed="${fav}" title="${fav ? 'Tirar dos favoritos' : 'Favoritar este módulo'}">${I.estrela}</button></div>
@@ -2419,7 +2438,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
         favoritos: { lista: () => favLista(), add: (cod, nota) => favAdd(cod, nota) }, dolarProv: d => dolarProv(d),
         recarregarPatrimonio: () => carregarPatrimonio(), lerTudo, varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
-        sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
+        tribRF: (a, ate) => tribRF(a, ate), sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
     // troca de abas: tela recém-vista volta na hora (até 2 min); salvar algo limpa o cache
     const VIEW = new Map(); let ATUAL_H = null;
@@ -2428,7 +2447,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function posRender(m) {
         const R = (PREFS.recentes || []).filter(x => x !== m.id); R.unshift(m.id); if (DADOS && (PREFS.recentes || [])[0] !== m.id) { PREFS.recentes = R.slice(0, 8); salvarPrefs(); }
         menu(); cabecalho(m);
-        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
+        document.querySelectorAll('[data-tb]').forEach(b => b.classList.toggle('on', (terminal() && b.dataset.area ? b.dataset.area === areaDe(m) && !noMais(m) : b.dataset.tb === m.id) || (b.dataset.tb === 'mais' && !$('mais').hidden)));
         setTimeout(recolherNotas, 1600);
         faixa();
         document.title = `${m.nome} · Lectnex PRO`;
@@ -2488,6 +2507,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 if ('cnpj_fundo' in upd && $('rf-ed-' + id).querySelector('[data-k="cnpj_fundo"]').value && !upd.cnpj_fundo) { alertar('CNPJ inválido: use os 14 números ou escolha o fundo na lista.'); b.disabled = false; return; }
                 b.disabled = true;
                 const isen = $('rf-ed-' + id).querySelector('[data-p="isenta"]'); if (isen) { PREFS.rfIsentos = PREFS.rfIsentos || {}; PREFS.rfIsentos[id] = isen.value === 'sim'; salvarPrefs(); }
+                const emis = $('rf-ed-' + id).querySelector('[data-p="emissao"]'); if (emis && emis.value !== emissaoRF({ id })) { PREFS.rfEmissao = PREFS.rfEmissao || {}; if (emis.value) PREFS.rfEmissao[id] = emis.value; else delete PREFS.rfEmissao[id]; salvarPrefs(); }
                 const { error } = await sb.from('pro_ativos').update(upd).eq('id', id);
                 if (error) { alertar(error.message); b.disabled = false; return; }
                 await carregarPatrimonio(); render();
@@ -2680,3 +2700,30 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     abrirCasca();
     verificar();
 })();
+
+/* Tabelas mais largas que a tela (celular): a primeira coluna fica parada enquanto os números rolam, e a borda direita esmaece
+   enquanto houver coluna escondida. A regra é geral: vale para qualquer tabela do PRO que não caiba, sem mexer em cada tela. */
+(function () {
+    const rolador = t => { for (let a = t.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return a; } return null; };
+    const rgba = c => { const m = (c || '').match(/[\d.]+/g) || [0, 0, 0, 0]; return [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; };
+    // cor de fundo que o olho vê atrás de um elemento: sobe pelos pais somando as transparências até achar um fundo cheio
+    function fundo(el) { const cam = []; for (let a = el; a; a = a.parentElement) { const c = rgba(getComputedStyle(a).backgroundColor); if (c[3] > 0) cam.push(c); if (c[3] >= .99) break; }
+        let r = rgba(getComputedStyle(document.body).backgroundColor); if (cam.length && cam[cam.length - 1][3] >= .99) r = cam.pop();
+        for (let i = cam.length - 1; i >= 0; i--) { const c = cam[i]; r = [0, 1, 2].map(k => c[k] * c[3] + r[k] * (1 - c[3])); }
+        return `rgb(${r.slice(0, 3).map(Math.round).join(',')})`; }
+    const medir = r => { r.classList.toggle('lx-mais', r.scrollWidth - r.clientWidth - r.scrollLeft > 4); r.classList.toggle('lx-rolou', r.scrollLeft > 2); };
+    function varrer() {
+        const m = document.getElementById('main'); if (!m) return; const estreita = window.innerWidth <= 860, vistos = new Set();
+        m.querySelectorAll('table').forEach(t => { const r = estreita && t.offsetParent ? rolador(t) : null, larga = !!r && r.scrollWidth > r.clientWidth + 4;
+            if (!larga) { t.classList.remove('lx-fixa'); return; }
+            vistos.add(r); r.classList.add('lx-rola'); if (!r._lxRola) { r._lxRola = true; r.addEventListener('scroll', () => medir(r), { passive: true }); } medir(r);
+            const c1 = t.rows[0] && t.rows[0].cells[0], c2 = t.tBodies[0] && t.tBodies[0].rows[0] && t.tBodies[0].rows[0].cells[0];
+            if (!c1 || (!t.classList.contains('lx-fixa') && getComputedStyle(c1).position === 'sticky')) return;   // já tem coluna fixa própria
+            if (!t.classList.contains('lx-fixa')) { t.style.setProperty('--lx-fixa-bgh', fundo(c1)); t.style.setProperty('--lx-fixa-bg', fundo(c2 || c1)); t.classList.add('lx-fixa'); } });
+        m.querySelectorAll('.lx-rola').forEach(r => { if (!vistos.has(r)) r.classList.remove('lx-rola', 'lx-mais', 'lx-rolou'); });
+    }
+    let t0 = 0; const agendar = () => { clearTimeout(t0); t0 = setTimeout(varrer, 120); };
+    const ligar = () => { new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true }); window.addEventListener('resize', agendar); agendar(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+})();
+

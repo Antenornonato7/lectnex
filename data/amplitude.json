@@ -1,33 +1,33 @@
 {
- "atualizado_em": "2026-12-28T18:21-03:00",
- "pregao": "2026-12-28",
+ "atualizado_em": "2026-12-29T18:41-03:00",
+ "pregao": "2026-12-29",
  "fonte": "Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min",
- "carteira_data": "28/12/26",
+ "carteira_data": "29/12/26",
  "pesos": [
   {
    "tk": "ITUB4",
    "nome": "ITAUUNIBANCO",
-   "part": 9.06
+   "part": 9.09
   },
   {
    "tk": "VALE3",
    "nome": "VALE",
-   "part": 8.79
+   "part": 8.82
   },
   {
    "tk": "PETR4",
    "nome": "PETROBRAS",
-   "part": 7.83
-  },
-  {
-   "tk": "AXIA3",
-   "nome": "AXIA ENERGIA",
-   "part": 4.91
+   "part": 7.95
   },
   {
    "tk": "PETR3",
    "nome": "PETROBRAS",
-   "part": 4.89
+   "part": 4.97
+  },
+  {
+   "tk": "AXIA3",
+   "nome": "AXIA ENERGIA",
+   "part": 4.85
   },
   {
    "tk": "SBSP3",
@@ -37,22 +37,22 @@
   {
    "tk": "EMBJ3",
    "nome": "EMBRAER",
-   "part": 3.56
+   "part": 3.51
   },
   {
    "tk": "ITSA4",
    "nome": "ITAUSA",
-   "part": 3.32
+   "part": 3.33
   },
   {
    "tk": "B3SA3",
    "nome": "B3",
-   "part": 3.31
+   "part": 3.3
   },
   {
    "tk": "BBDC4",
    "nome": "BRADESCO",
-   "part": 3.14
+   "part": 3.1
   }
  ],
  "carteira": [
@@ -134,30 +134,18 @@
   "YDUQ3"
  ],
  "sem_dados": [],
- "sobem": 25,
- "caem": 49,
- "estaveis": 2,
+ "sobem": 59,
+ "caem": 14,
+ "estaveis": 3,
  "total": 76,
  "maximas": [],
- "minimas": [
-  "LREN3",
-  "VIVA3"
- ],
- "acima_mm200": 14,
+ "minimas": [],
+ "acima_mm200": 18,
  "com_mm200": 76,
- "acima_mm50": 10,
+ "acima_mm50": 12,
  "com_mm50": 76,
- "ibov_var": 0.0,
+ "ibov_var": 0.74,
  "historico": [
-  {
-   "d": "2026-09-29",
-   "sobem": 51,
-   "caem": 21,
-   "total": 76,
-   "max": 0,
-   "min": 0,
-   "mm200": null
-  },
   {
    "d": "2026-09-30",
    "sobem": 56,
@@ -688,6 +676,15 @@
    "max": 0,
    "min": 2,
    "mm200": 18.4
+  },
+  {
+   "d": "2026-12-29",
+   "sobem": 59,
+   "caem": 14,
+   "total": 76,
+   "max": 0,
+   "min": 0,
+   "mm200": 23.7
   }
  ],
  "nota": "Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás)."

@@ -494,14 +494,14 @@
             </div>
 
             <!-- ======================================================================================== -->
-            <!-- MÓDULO 06: SIMULADOR COMPARATIVO DE RENDA FIXA (CDB vs. LCI/LCA ISENTA vs. IPCA+)        -->
+            <!-- MÓDULO 06: SIMULADOR COMPARATIVO DE RENDA FIXA (CDB vs. LCI/LCA vs. IPCA+)               -->
             <!-- ======================================================================================== -->
             <div id="lab-panel-rf" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-5 term-panel p-6 space-y-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
                         <div class="border-b border-slate-200 dark:border-lect-borderDark pb-3">
                             <span class="term-label text-lect-teal font-bold">COMPARADOR DE EQUIVALÊNCIA TRIBUTÁRIA</span>
-                            <h3 class="font-display text-lg font-bold">CDB Tributado vs. LCI/LCA Isenta vs. Tesouro IPCA+</h3>
+                            <h3 class="font-display text-lg font-bold">CDB vs. LCI/LCA vs. Tesouro IPCA+, já com o IR</h3>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 font-mono text-xs">
@@ -540,12 +540,21 @@
                                 <input id="sim-rf-ntnb" type="number" step="0.1" value="6.40" oninput="runRfSimulation()" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold text-lect-orange">
                             </div>
                         </div>
+
+                        <div class="font-mono text-xs">
+                            <label for="sim-rf-emissao" class="term-label block mb-1">Quando a LCI/LCA foi emitida</label>
+                            <select id="sim-rf-emissao" onchange="runRfSimulation()" class="w-full px-3 py-2 bg-slate-50 dark:bg-lect-bgDark border border-slate-300 dark:border-lect-borderDark font-bold">
+                                <option value="ate2026" selected>Até 31/12/2026 (isenta)</option>
+                                <option value="de2027">De 01/01/2027 em diante (IR 5%)</option>
+                            </select>
+                            <p class="font-sans text-[11px] text-slate-500 leading-relaxed mt-2">LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante pagam 5% de IR sobre o rendimento; os emitidos e pagos até 31/12/2026 seguem isentos, mesmo se revendidos depois (Lei 15.588/2026). Vale a data da emissão, não a da compra.</p>
+                        </div>
                     </div>
 
                     <div class="lg:col-span-7 term-panel p-6 space-y-5 font-mono text-xs">
                         <div class="flex items-center justify-between border-b border-slate-200 dark:border-lect-borderDark pb-3">
-                            <span class="font-display text-base font-bold">Resultado Líquido Comparado (Já Descontando o IR Regressivo)</span>
-                            <span id="sim-rf-ir-bracket" class="px-2 py-0.5 bg-lect-navy text-white text-[10px]">ALÍQUOTA IR: 15,0%</span>
+                            <span class="font-display text-base font-bold">Resultado Líquido Comparado (Já Descontando o IR)</span>
+                            <span id="sim-rf-ir-bracket" class="px-2 py-0.5 bg-lect-navy text-white text-[10px]">IR CDB/TESOURO: 15,0%</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
@@ -555,7 +564,7 @@
                                 <span id="sim-rf-out-cdb-net" class="text-[11px] text-slate-500">Lucro Líq: R$ 0,00</span>
                             </div>
                             <div class="p-4 bg-slate-50 dark:bg-lect-bgDark border-2 border-emerald-500/40">
-                                <span class="term-label block text-emerald-600 font-bold">2. LCI / LCA (ISENTA IR)</span>
+                                <span id="sim-rf-lci-rot" class="term-label block text-emerald-600 font-bold">2. LCI / LCA (ISENTA IR)</span>
                                 <strong id="sim-rf-out-lci" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 block mt-1">R$ 0,00</strong>
                                 <span id="sim-rf-out-lci-net" class="text-[11px] text-slate-500">Lucro Líq: R$ 0,00</span>
                             </div>
@@ -578,7 +587,7 @@
     <div id="lx-footer"></div>
 
     <script src="assets/lectnex-core.js?v=20261227a"></script><span id="lx-pronto" hidden></span>
-    <script src="assets/lectnex-academia.js?v=20261225x" defer></script>
+    <script src="assets/lectnex-academia.js?v=20261229a" defer></script>
 
     <script>
 
@@ -865,7 +874,7 @@
 
             const days = months * 30;
             const irRate = days <= 180 ? 0.225 : (days <= 360 ? 0.20 : (days <= 720 ? 0.175 : 0.15));
-            document.getElementById('sim-rf-ir-bracket').textContent = `ALÍQUOTA IR (${days} DIAS): ${(irRate * 100).toFixed(1).replace('.', ',')}%`;
+            document.getElementById('sim-rf-ir-bracket').textContent = `IR CDB/TESOURO: ${(irRate * 100).toFixed(1).replace('.', ',')}%`;
 
             const years = months / 12;
 
@@ -875,7 +884,10 @@
             const cdbTotal = cap + cdbNetProfit;
 
             const lciAnnualRate = cdi * lciPct;
-            const lciNetProfit = cap * (Math.pow(1 + lciAnnualRate, years) - 1);
+            const lciGrossProfit = cap * (Math.pow(1 + lciAnnualRate, years) - 1);
+            // Lei 15.588/2026 (arts. 36, 38 e 40): 5% de IR na fonte para LCI, LCA, CRI e CRA emitidos de 01/01/2027 em diante; os emitidos e pagos até 31/12/2026 seguem isentos
+            const IR_LCI = 0.05, lciNova = document.getElementById('sim-rf-emissao').value === 'de2027';
+            const lciNetProfit = lciGrossProfit * (lciNova ? 1 - IR_LCI : 1);
             const lciTotal = cap + lciNetProfit;
 
             const ntnbNominalRate = (1 + ipca) * (1 + spreadNtnb) - 1;
@@ -892,9 +904,14 @@
             document.getElementById('sim-rf-out-ntnb').textContent = fmtBRL(ntnbTotal);
             document.getElementById('sim-rf-out-ntnb-net').textContent = 'Lucro Líq: +' + fmtBRL(ntnbNetProfit);
 
-            const equivCdbForLci = (lciPct / (1 - irRate)) * 100;
-            document.getElementById('sim-rf-verdict').innerHTML =
-                `<strong>Equivalência Tributária no Prazo de ${months} Meses:</strong> Como a LCI/LCA de <strong>${(lciPct * 100).toFixed(0)}% do CDI</strong> é isenta de Imposto de Renda, ela equivale exatamente a um CDB tributado que pague <strong>${equivCdbForLci.toFixed(1).replace('.', ',')}% do CDI</strong> neste prazo.`;
+            document.getElementById('sim-rf-lci-rot').textContent = `2. LCI / LCA (${lciNova ? 'IR DE 5%' : 'ISENTA IR'})`;
+
+            // % do CDI que um CDB precisa pagar para dar o mesmo líquido no prazo (mesma conta do comparador do PRO)
+            const equivCdb = ir => ((Math.pow(1 + lciGrossProfit / cap * (1 - ir) / (1 - irRate), 1 / years) - 1) / cdi * 100).toFixed(1).replace('.', ',') + '% do CDI';
+            const pctLci = (lciPct * 100).toFixed(0) + '% do CDI', prazo = months + (months === 1 ? ' mês' : ' meses');
+            document.getElementById('sim-rf-verdict').innerHTML = lciNova
+                ? `<strong>Para empatar em ${prazo}:</strong> a LCI/LCA de <strong>${pctLci}</strong> emitida de 2027 em diante, com 5% de IR, rende o mesmo que um CDB de <strong>${equivCdb(IR_LCI)}</strong>. Se ela foi emitida até 31/12/2026, é isenta e equivale a um CDB de <strong>${equivCdb(0)}</strong>.`
+                : `<strong>Para empatar em ${prazo}:</strong> a LCI/LCA de <strong>${pctLci}</strong> emitida até 31/12/2026, isenta de IR, rende o mesmo que um CDB de <strong>${equivCdb(0)}</strong>. Se ela for emitida de 2027 em diante, paga 5% de IR e equivale a um CDB de <strong>${equivCdb(IR_LCI)}</strong>.`;
         }
 
         // Suporte a parâmetros vindos do Scanner de Ações B3 (?tab=proventos&ticker=PETR4&price=36.42)
@@ -910,6 +927,9 @@
             document.getElementById('sim-dv-ticker').value = paramTicker;
             document.getElementById('sim-dv-price').value = paramPrice.toFixed(2);
         }
+
+        // em 2027 o simulador já abre com a LCI/LCA nova (IR de 5%); quem tem papel antigo troca no campo
+        if (LX.todayBRT().getFullYear() >= 2027) document.getElementById('sim-rf-emissao').value = 'de2027';
 
         runTradeSimulation();
         runDividendSimulation();

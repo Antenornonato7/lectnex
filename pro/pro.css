@@ -159,6 +159,10 @@ tr:last-child td { border-bottom: 0; }
 .fgrid input:focus, .fgrid select:focus { border-color: var(--gold); outline: none; }
 @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
 .fgrid p.full { grid-column: 1 / -1; }
+#rf-cmp .pc-k { grid-template-columns: minmax(0, 1fr); }   /* o texto comprido do Tipo não passa da borda do cartão no celular */
+/* Renda fixa · Editar dados: 4 colunas no computador; no celular o formulário fica na largura da tela, mesmo com a tabela rolada para o lado */
+.fgrid.rf-ed { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .fgrid.rf-ed { grid-template-columns: repeat(2, minmax(0, 1fr)); position: sticky; left: 8px; width: calc(100vw - 72px); } .fgrid.rf-ed .rf-ed-ir { grid-column: 1 / -1; } }
 
 tr.editando td { background: rgba(212, 179, 106, .08); }
 
@@ -1648,3 +1652,33 @@ html[data-tema] .pb-gt h2 { font: 700 19px/1.25 var(--mono) !important; letter-s
 @media (max-width: 860px) and (max-height: 760px) { .pb-graf { height: 124px; } }
 @media (max-width: 345px) { .pb-b { grid-template-columns: minmax(0, 1fr) 48px auto; } .pb-faixa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pb-t:nth-child(3) { border-top: 1px solid var(--line); } .pb-t:nth-child(n) { border-left: 1px solid var(--line); } .pb-t:nth-child(odd) { border-left: 0; } }
 @media (max-width: 860px) and (min-height: 600px) { .pb-meio { position: sticky; top: var(--pb-topo, 56px); box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .8); } .pb-meio .pb-nota { display: none; } }
+
+/* Gráficos no desenhador único (Evolução patrimonial, curvas de capital): caixa sem altura mínima fixa, e leitura legível no visual claro */
+.d-graf-box.lx-graf { min-height: 0; }
+html[data-tema="claro"] .d-tip { background: #fff; color: var(--text); box-shadow: 0 8px 22px rgba(16, 24, 40, .16); }
+html[data-tema="claro"] .d-eixo { fill: #53657D; }
+
+/* Performance por horário: linha do zero na posição que os dados pedem (--zero) e o valor escrito em cada barra */
+.d-hora-g { padding-top: 16px; }
+.d-hb-c::after { top: auto; bottom: var(--zero, 50%); }
+.d-hb-c b { position: absolute; left: -4px; right: -4px; text-align: center; font: 600 9.5px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; color: var(--text); line-height: 11px; }
+.d-hora-neg .d-hb-c { margin-bottom: 14px; }
+.d-hb small span { opacity: .75; }
+@media (max-width: 480px) { .d-hb small span { display: none; } .d-hb-c b { font-size: 9px; } }
+
+/* ---- Tabelas largas no celular: primeira coluna fixa e borda direita esmaecida enquanto há coluna escondida ---- */
+@media (max-width: 860px) {
+  .lx-fixa tr > :first-child { position: sticky; left: 0; z-index: 1; background-color: var(--lx-fixa-bg, var(--panel)); }
+  .lx-fixa thead tr > :first-child { background-color: var(--lx-fixa-bgh, var(--lx-fixa-bg, var(--panel))); }
+  /* a coluna para na borda de dentro da caixa: esta faixa tampa a margem da esquerda, para o que rolou não aparecer numa fresta */
+  .lx-fixa tr > :first-child::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 28px; background: inherit; }
+  .lx-rolou .lx-fixa tr > :first-child { box-shadow: 8px 0 8px -8px rgba(0, 0, 0, .55); }
+  .lx-mais { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  .so-larga { display: none; }
+}
+/* ---- Lectnex AI: o botão fica no cabeçalho em qualquer tela (nada flutua sobre os números) ---- */
+html[data-tema] .ia-top { display: inline-grid !important; place-items: center; }
+html[data-tema] .ia-top svg { width: 20px; height: 20px; }
+html[data-tema] .ia-fab { display: none !important; }
+@media (min-width: 861px) { html[data-tema] .ia-chat { bottom: 44px; } }
+

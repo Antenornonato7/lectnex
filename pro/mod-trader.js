@@ -131,28 +131,28 @@
     const kpi = (c, lbl, v, sub, k) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val ${k || ''}">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
     const cab = (t) => `<div class="page-h"><h1>Trader PRO<span class="dot">·</span><em>${t}</em></h1></div>`;
     const vazio = () => window.LXVazio ? window.LXVazio('diario', 'Seu diário começa aqui', 'Lance a primeira operação (ou importe o relatório do Profit) e esta tela passa a mostrar resultado, disciplina e horários.', '#/diario', 'Registrar operação') : `<div class="empty">Nenhuma operação no diário ainda. Lance a primeira em <a href="#/diario">Diário operacional</a>.</div>`;
+    // Diário no celular: o resultado líquido vem logo depois de ativo e direção, para aparecer sem rolar de lado. No computador a ordem não muda.
+    const ordCel = c => (window.innerWidth <= 860 ? [0, 1, 2, 7, 6, 8, 3, 4, 5, 9, 10, 11] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).map(i => c[i]).join('');
     function curva(ctx, L, opts = {}) {
         if (L.length < 2) return '<p class="muted small">A curva aparece a partir de duas operações.</p>';
-        const W = 720, G = opts.h || 200; let eq = 0, pico = 0; const pts = [{ eq: 0, dd: 0 }];
+        let eq = 0, pico = 0; const pts = [{ eq: 0, dd: 0 }];
         L.forEach(t => { eq += t.liq; pico = Math.max(pico, eq); pts.push({ eq, dd: eq - pico }); });
-        const hi = Math.max(0, ...pts.map(p => p.eq)), lo = Math.min(0, ...pts.map(p => p.eq)), X = k => k / (pts.length - 1) * W, Y = v => G - (v - lo) / ((hi - lo) || 1) * G;
-        const linha = pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq).toFixed(1)}`).join(' ');
-        const ddPoly = pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq - p.dd).toFixed(1)}`).join(' ') + ' ' + pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq).toFixed(1)}`).reverse().join(' ');
-        return `<svg viewBox="-60 -8 ${W + 70} ${G + 16}" style="width:100%;height:auto" role="img" aria-label="Curva de capital">
-            <polygon points="${ddPoly}" fill="rgba(239,115,115,.18)" stroke="none"/>
-            <line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
-            <polyline points="${linha}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-            <text x="-8" y="${(Y(hi) + 4).toFixed(1)}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">${ctx.num(hi, 0)}</text>
-            <text x="-8" y="${(Y(lo) + 4).toFixed(1)}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">${ctx.num(lo, 0)}</text></svg>`;
+        if (!window.LXPRO_GRAFICO_HTML) return '<p class="muted small">Gráfico indisponível.</p>';
+        // mesmo desenhador do Trading Desk: eixo em reais, datas embaixo, queda desde o pico em vermelho e leitura no mouse ou no dedo
+        const dm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '', alt = opts.h || (window.innerWidth < 768 ? 220 : 280);
+        const x = ['início'].concat(L.map(t => dm(t.data))), xTip = ['Início'].concat(L.map((t, k) => `Operação ${k + 1} · ${dm(t.data)}${t.hora_entrada ? ' ' + String(t.hora_entrada).slice(0, 5) : ''}`));
+        const rs = v => (v < 0 ? '−' : '') + 'R$ ' + ctx.num(Math.abs(v), 2);
+        return window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Curva de capital', h: alt, esq: 62, x, xTip, nt: 5, zero: true, fmt: v => ctx.num(v, 0), fmtTip: rs, dd: pts.map(p => p.dd),
+            series: [{ nome: 'Resultado acumulado', cor: (window.LXPRO_COR || {}).pos || '#31D17C', v: pts.map(p => p.eq), larg: 2.2 }] }), alt);
     }
     function tabelaGrupo(ctx, titulo, L, chave, ordem) {
         const g = {}; L.forEach(t => { const k = chave(t); if (k == null) return; (g[k] = g[k] || []).push(t); });
         const ks = Object.keys(g).sort(ordem || ((a, b) => soma(g[b].map(t => t.liq)) - soma(g[a].map(t => t.liq))));
         if (!ks.length) return '';
         const mx = Math.max(...ks.map(k => Math.abs(soma(g[k].map(t => t.liq)))), 1);
-        return `<div class="panel" style="overflow-x:auto"><h2>${titulo}</h2><table><thead><tr><th></th><th class="r">Operações</th><th class="r">Resultado</th><th style="min-width:120px"></th><th class="r">Expectativa</th><th class="r">Payoff</th><th class="r">R médio</th></tr></thead><tbody>
+        return `<div class="panel" style="overflow-x:auto"><h2>${titulo}</h2><table><thead><tr><th></th><th class="r">Operações</th><th class="r">Resultado</th><th class="so-larga" style="min-width:120px"></th><th class="r">Expectativa</th><th class="r">Payoff</th><th class="r">R médio</th></tr></thead><tbody>
             ${ks.map(k => { const m = metricas(g[k]); const w = Math.abs(m.liq) / mx * 100; return `<tr><td>${ctx.esc(k)}</td><td class="r num">${m.n}</td><td class="r num pv ${ctx.cls(m.liq)}">${ctx.brl(m.liq)}</td>
-                <td><div style="height:6px;background:var(--line);border-radius:3px"><div style="height:6px;width:${w.toFixed(1)}%;border-radius:3px;background:${m.liq >= 0 ? 'var(--pos)' : 'var(--neg)'}"></div></div></td>
+                <td class="so-larga"><div style="height:6px;background:var(--line);border-radius:3px"><div style="height:6px;width:${w.toFixed(1)}%;border-radius:3px;background:${m.liq >= 0 ? 'var(--pos)' : 'var(--neg)'}"></div></div></td>
                 <td class="r num pv ${ctx.cls(m.exp)}">${ctx.brl(m.exp)}</td><td class="r num">${m.payoff != null ? ctx.num(m.payoff, 2) : '—'}</td><td class="r num ${ctx.cls(m.expR)}">${m.expR != null ? ctx.num(m.expR, 2) + 'R' : '—'}</td></tr>`; }).join('')}</tbody></table></div>`;
     }
     /* Tempo de operação (entrada → saída) em faixas; o dígito inicial só ordena e é removido na tabela */
@@ -282,15 +282,22 @@
                 <button class="btn btn-gold" id="td-btn" type="submit" style="margin-top:8px">Gravar operação</button> <button class="btn btn-ghost" id="td-cancel" type="button" style="margin-top:8px" hidden>Cancelar edição</button>
             </form>
             <div class="panel"><h2>Curva do período</h2>${F.length ? curva(ctx, F, { h: 170 }) : '<p class="muted small">Sem operações no período.</p>'}
-                <p class="small muted" style="margin:8px 0 0">Linha dourada: resultado acumulado. Faixa vermelha: distância do pico (drawdown). Mais números em <a href="#/estatisticas">Estatísticas</a>.</p></div>
+                <p class="small muted" style="margin:8px 0 0">Linha verde: resultado acumulado. Área vermelha: quanto está abaixo do pico (drawdown). Passe o mouse ou o dedo para ler cada operação. Mais números em <a href="#/estatisticas">Estatísticas</a>.</p></div>
             </div>
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Operações ${meses.length ? `<div class="seg" style="margin-left:auto">${meses.slice(0, 6).map(k => `<button type="button" data-td-mes="${k}" class="${mes === k ? 'on' : ''}">${nomeMes(k)}</button>`).join('')}<button type="button" data-td-mes="tudo" class="${mes === 'tudo' ? 'on' : ''}">Tudo</button></div>` : ''}</h2>
-            ${F.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Dir.</th><th class="r">Contr.</th><th class="r">Entrada</th><th class="r">Saída</th><th class="r">Pontos</th><th class="r">Líquido</th><th class="r">R</th><th>Estratégia</th><th>Regras</th><th></th></tr></thead><tbody>
-            ${F.slice().reverse().map(t => `<tr><td class="num">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted small">${t.hora_entrada.slice(0, 5)}${t.hora_saida ? '–' + t.hora_saida.slice(0, 5) : ''}</div>` : ''}</td><td class="mono">${ctx.esc(t.ativo)}</td><td>${t.direcao === 'compra' ? 'C' : 'V'}</td>
-                <td class="r num">${ctx.num(t.contratos, t.contratos % 1 ? 2 : 0)}</td><td class="r num">${ctx.num(t.entrada, t.entrada % 1 ? 2 : 0)}</td><td class="r num">${ctx.num(t.saida, t.saida % 1 ? 2 : 0)}</td>
-                <td class="r num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)}</td><td class="r num pv ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</td><td class="r num ${ctx.cls(t.R)}">${t.R != null ? ctx.num(t.R, 2) + 'R' : '—'}</td>
-                <td class="small">${variasContas ? `<span class="pill" style="margin-right:4px">${ctx.esc(contaDe(ctx, t))}</span>` : ''}${ctx.esc(t.estrategia || '')}${t.nota ? `<div class="muted small" style="max-width:240px;white-space:normal">${ctx.esc(t.nota)}</div>` : ''}</td><td>${t.regras_ok === true ? '<span class="pos">sim</span>' : t.regras_ok === false ? '<span class="neg">não</span>' : '—'}</td>
-                <td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-td-ed="${t.id}" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-td-del="${t.id}" title="Excluir" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhuma operação neste período.</div>'}
+            ${F.length ? `<table><thead><tr>${ordCel(['<th>Data</th>', '<th>Ativo</th>', '<th>Dir.</th>', '<th class="r">Contr.</th>', '<th class="r">Entrada</th>', '<th class="r">Saída</th>', '<th class="r">Pontos</th>', '<th class="r">Líquido</th>', '<th class="r">R</th>', '<th>Estratégia</th>', '<th>Regras</th>', '<th></th>'])}</tr></thead><tbody>
+            ${F.slice().reverse().map(t => `<tr>${ordCel([`<td class="num">${ctx.dBR(t.data)}${t.hora_entrada ? `<div class="muted small">${t.hora_entrada.slice(0, 5)}${t.hora_saida ? '–' + t.hora_saida.slice(0, 5) : ''}</div>` : ''}</td>`,
+                `<td class="mono">${ctx.esc(t.ativo)}</td>`,
+                `<td>${t.direcao === 'compra' ? 'C' : 'V'}</td>`,
+                `<td class="r num">${ctx.num(t.contratos, t.contratos % 1 ? 2 : 0)}</td>`,
+                `<td class="r num">${ctx.num(t.entrada, t.entrada % 1 ? 2 : 0)}</td>`,
+                `<td class="r num">${ctx.num(t.saida, t.saida % 1 ? 2 : 0)}</td>`,
+                `<td class="r num ${ctx.cls(t.pts)}">${ctx.num(t.pts, t.pts % 1 ? 2 : 0)}</td>`,
+                `<td class="r num pv ${ctx.cls(t.liq)}">${ctx.brl(t.liq)}</td>`,
+                `<td class="r num ${ctx.cls(t.R)}">${t.R != null ? ctx.num(t.R, 2) + 'R' : '—'}</td>`,
+                `<td class="small">${variasContas ? `<span class="pill" style="margin-right:4px">${ctx.esc(contaDe(ctx, t))}</span>` : ''}${ctx.esc(t.estrategia || '')}${t.nota ? `<div class="muted small" style="max-width:240px;white-space:normal">${ctx.esc(t.nota)}</div>` : ''}</td>`,
+                `<td>${t.regras_ok === true ? '<span class="pos">sim</span>' : t.regras_ok === false ? '<span class="neg">não</span>' : '—'}</td>`,
+                `<td class="r"><div style="display:flex;gap:4px;justify-content:flex-end"><button class="icon-btn" data-td-ed="${t.id}" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button><button class="icon-btn" data-td-del="${t.id}" title="Excluir" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></td>`])}</tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhuma operação neste período.</div>'}
             <p class="small muted" style="margin:10px 0 0">Líquido = pontos × R$ por ponto × contratos − custos. WIN: R$ 0,20 por ponto por contrato; WDO: R$ 10. R = líquido ÷ risco até o stop. Alterações ficam no histórico do banco.</p></div>`;
         },
         ligar(ctx) {

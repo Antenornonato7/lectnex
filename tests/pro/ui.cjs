@@ -84,7 +84,10 @@ const sessao = email => { const u = user(email); const jwt = `${b64({ alg: 'HS25
         if (largura === 390) { await p.click('[data-tb="mais"]'); await p.waitForTimeout(300);
             const vis = await p.isVisible('#mais-body [data-go="screener"]'); if (vis) { await p.click('#mais-body [data-go="screener"]'); await p.waitForTimeout(1200); }
             vis && (await p.evaluate(() => location.hash)) === '#/screener' ? ok('celular: central "Mais" lista os módulos e tocar navega') : erro('celular: central Mais não navega');
-            await p.click('[data-tb="desk"]'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)) === '#/desk' && (await p.isVisible('#tabbar')) ? ok('celular: barra inferior leva ao Trading Desk') : erro('barra inferior'); }
+            const aceso = () => p.evaluate(() => [...document.querySelectorAll('#tabbar .on')].map(b => b.textContent.trim()).join('|'));
+            await p.click('#tabbar [data-area="daytrade"]'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)) === '#/market' && (await p.locator('.abas-cart a').count()) === 11 && (await aceso()) === 'Day Trade' ? ok('celular: Day Trade abre no Mercado, com as 11 abas') : erro('Day Trade: ' + await aceso());
+            await p.click('[data-tb="mais"]'); await p.waitForTimeout(300); (await p.locator('#mais-body h3').first().textContent()).includes('Trading') ? ok('celular: Trading é a 1ª seção do Mais') : erro('Mais sem Trading no alto');
+            await p.click('#mais-body [data-go="desk"]'); await p.waitForTimeout(1200); (await p.evaluate(() => location.hash)) === '#/desk' && (await p.locator('.abas-cart a').count()) === 8 && (await aceso()) === 'Mais' ? ok('celular: Trading abre pelo Mais, com as 8 abas') : erro('Trading pelo Mais: ' + await aceso()); }
         if (OUT) await p.screenshot({ path: `${OUT}/pro-visao-${largura}.png`, fullPage: largura > 1000 });
         if (largura === 1440) {
             { const tx = await p.textContent('#main'); tx.includes('Meu Dia') && tx.includes('Pregão') && tx.includes('Seu dia') ? ok('Central (tela inicial): Meu Dia, pregão e o seu dia de trader') : erro('central: ' + tx.replace(/\s+/g, ' ').slice(0, 200)); }

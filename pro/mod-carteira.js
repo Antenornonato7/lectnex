@@ -297,17 +297,26 @@
         const all = S.sm, u = all.slice(-12), r12 = acumula(u, x => x.r), rt = acumula(all, x => x.r), c12 = acumula(u, x => S.H.cdi[x.mes]);
         const set = (id, v) => { const e = ctx.$(id); if (e) { e.textContent = pc(v); e.className = 'rs-v ' + cor(v); } };
         if (bid === 'rs-evo') set('rs-r12', r12), set('rs-rt', rt); const rc = bid === 'rs-evo' && ctx.$('rs-rcdi'); if (rc && c12 > 0) rc.textContent = `${(r12 / c12 * 100).toFixed(0)}% do CDI em 12 meses (CDI ${pc(c12)})`;
-        const W = Math.max(480, Math.min(1200, box.clientWidth || 640)), H = W > 800 ? 260 : 210, pad = 46, bw = (W - pad - 6) / sm.length, mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
+        // Largura real da caixa (no celular o desenho não encolhe mais, e as letras ficam legíveis); barra com largura máxima, para
+        // um histórico de dois ou três meses não virar dois blocos enormes.
+        const W = Math.max(300, Math.min(1200, box.clientWidth || 640)), H = W > 800 ? 260 : 210, pad = 54, bw = Math.min(110, (W - pad - 6) / sm.length), x00 = pad + ((W - pad - 6) - bw * sm.length) / 2, mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
+        const perdeu = sm.some(x => x.patrimonio < x.aportesAcum - 0.005), rotMes = x => `${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)}`;
+        const leitura = x => `<b>${rotMes(x)}</b> · patrimônio <span class="num pv">${ctx.brl(x.patrimonio)}</span> · aplicado <span class="num pv">${ctx.brl(x.aportesAcum)}</span> · ${x.patrimonio >= x.aportesAcum ? 'ganho' : 'perda'} <span class="num pv ${cor(x.patrimonio - x.aportesAcum)}">${ctx.brl(Math.abs(x.patrimonio - x.aportesAcum))}</span>`;
         const Y = v => 8 + (H - 30) * (1 - v / mx), fmtK = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : Math.round(v);
         const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
         box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Valor aplicado e ganho de capital por mês">
             ${[0, .5, 1].map(f => `<line x1="${pad}" x2="${W - 6}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" stroke="var(--line)"/><text x="${pad - 6}" y="${(Y(mx * f) + 4).toFixed(1)}" font-size="12" text-anchor="end" style="fill:var(--faint)">${ctx.bloco && ctx.bloco() === 'US' ? 'US$' : 'R$'} ${fmtK(mx * f)}</text>`).join('')}
-            ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = pad + i * bw + bw * .18, w = bw * .64;
-                return `<g><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
+            ${sm.map((x, i) => { const ap = Math.max(0, Math.min(x.aportesAcum, x.patrimonio)), g = x.patrimonio - ap, x0 = x00 + i * bw + bw * .18, w = bw * .64, falta = x.aportesAcum - x.patrimonio;
+                return `<g data-evo-i="${i}" style="cursor:pointer"><rect x="${(x00 + i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H - 22}" style="fill:transparent"/><title>${MS[+x.mes.slice(5) - 1]}/${x.mes.slice(2, 4)} · aplicado ${ctx.brl(x.aportesAcum)} · ganho ${ctx.brl(x.patrimonio - x.aportesAcum)}</title>
                 <rect x="${x0.toFixed(1)}" y="${Y(ap).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(ap)).toFixed(1)}" rx="2" style="fill:var(--evo1,var(--gold))"/>
                 ${g > 0 ? `<rect x="${x0.toFixed(1)}" y="${Y(ap + g).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(ap) - Y(ap + g)).toFixed(1)}" rx="2" style="fill:var(--evo2,var(--gold2));opacity:var(--evo2o,.45)"/>` : ''}
+                ${falta > 0.005 ? `<rect x="${(x0 + .75).toFixed(1)}" y="${Y(x.aportesAcum).toFixed(1)}" width="${(w - 1.5).toFixed(1)}" height="${Math.max(1, Y(x.patrimonio) - Y(x.aportesAcum)).toFixed(1)}" rx="2" style="fill:rgba(255,107,129,.14);stroke:#E5566F;stroke-width:1.5;stroke-dasharray:4 3"/>` : ''}
                 ${i % Math.ceil(sm.length / 13) === 0 ? `<text x="${(x0 + w / 2).toFixed(1)}" y="${H - 6}" font-size="12" text-anchor="middle" style="fill:var(--faint)">${MS[+x.mes.slice(5) - 1]}${sm.length > 13 ? '/' + x.mes.slice(2, 4) : ''}</text>` : ''}</g>`; }).join('')}
-        </svg><div class="small" style="display:flex;gap:16px;margin-top:4px"><span><i class="rs-sw" style="background:var(--evo1,var(--gold))"></i>Valor aplicado</span><span><i class="rs-sw" style="background:var(--evo2,var(--gold2));opacity:var(--evo2o,.45)"></i>Ganho de capital</span></div>`;
+        </svg><div class="small" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px"><span><i class="rs-sw" style="background:var(--evo1,var(--gold))"></i>${perdeu ? 'Patrimônio' : 'Valor aplicado'}</span><span><i class="rs-sw" style="background:var(--evo2,var(--gold2));opacity:var(--evo2o,.45)"></i>Ganho de capital</span>${perdeu ? '<span><i class="rs-sw" style="background:rgba(255,107,129,.14);outline:1.5px dashed #E5566F;outline-offset:-1.5px"></i>Abaixo do valor aplicado</span>' : ''}</div>
+        <p class="small evo-leit" style="margin:6px 0 0;min-height:18px">${leitura(sm[sm.length - 1])}</p>`;
+        // leitura do mês: toque ou passe o mouse numa barra (começa mostrando o mês mais recente)
+        const lt = box.querySelector('.evo-leit'), mostra = ev => { const g = ev.target.closest && ev.target.closest('[data-evo-i]'); if (g && lt) lt.innerHTML = leitura(sm[+g.dataset.evoI]); };
+        box.querySelector('svg').addEventListener('pointerover', mostra); box.querySelector('svg').addEventListener('click', mostra);
     }
     /* ativos agrupados por classe, com cabeçalho do grupo (ativos, valor, rentabilidade, % na carteira / % ideal) */
     /* comprar? = abaixo do % ideal e com nota ≥ 5 (quando há nota) */

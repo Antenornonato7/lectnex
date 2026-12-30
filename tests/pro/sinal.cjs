@@ -56,7 +56,8 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
         async 'volta do segundo plano'() {
             const A = await aparelho(), p = A.p; A.S.modo = 'fraco'; A.S.demora = 1500; A.S.kbps = 2000;
             await p.evaluate(() => { const d = Date.now; Date.now = () => d() + 20 * 6e4; document.dispatchEvent(new Event('visibilitychange')); }); await pausa(400);
-            const t = await tela(p); vale(/Atualizando… Os números abaixo são de \d{2}:\d{2}/.test(t.rede), 'app que volta depois de 20 min avisa a hora dos números enquanto atualiza', t.rede);
+            const t = await tela(p); // perto da meia-noite os 20 min simulados viram o dia, e o app mostra a data junto da hora ("29/12, 23:56"): as duas formas valem
+            vale(/Atualizando… Os números abaixo são de (\d{2}\/\d{2}, )?\d{2}:\d{2}/.test(t.rede), 'app que volta depois de 20 min avisa a hora dos números enquanto atualiza', t.rede);
             await p.waitForFunction(() => !document.querySelector('#rede'), null, { timeout: 25000 }); ok('terminou de atualizar: aviso some'); await A.fim();
         },
         async 'sessão'() {
