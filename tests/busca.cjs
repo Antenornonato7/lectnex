@@ -20,12 +20,12 @@ let falhas = 0; const ok = (c, m) => { if (!c) falhas++; console.log((c ? 'ok   
         const p = await nova(tela, [{ title: 'Simulador', href: 'simulador.html' }, { title: 'Renda fixa', href: 'laboratorio.html?tab=rf' }, { title: 'Lição', href: 'laboratorio.html?tab=academia&licao=A1' }]);
         await p.goto(`${BASE}/ferramentas.html`); await p.waitForTimeout(500);
         if (tela === 'celular') await p.locator('.lx-hbtn[aria-label^="Buscar"]').click(); else await p.keyboard.press('/');
-        await p.waitForFunction(() => /fechamento|atraso/.test(document.getElementById('lx-b-quando').textContent), null, { timeout: 5000 }).catch(() => { });
+        await p.waitForFunction(() => /fechamento|atraso|cotação d/.test(document.getElementById('lx-b-quando').textContent), null, { timeout: 5000 }).catch(() => { });
         ok(await p.evaluate(() => document.getElementById('lx-palette').open && document.activeElement.id === 'lx-palette-input'), `${tela}: abre com o cursor no campo`);
         const tx = await lista(p).innerText();
         ok(/IBOV/.test(tx) && /WIN[GJMQVZ]\d\d/.test(tx) && /WDO[A-Z]\d\d/.test(tx) && /pregões|pregão/.test(tx), `${tela}: índice e contratos vigentes`);
         ok(!/COMANDOS|ao vivo/i.test(tx) && !/simulador|academia|lição/i.test(tx), `${tela}: sem a parede de códigos, sem "ao vivo" e sem o que saiu`);
-        ok(/fechamento de|atraso/.test(await p.textContent('#lx-b-quando')), `${tela}: diz de quando são os preços`);
+        ok(/fechamento de|atraso|cotação das? \d/.test(await p.textContent('#lx-b-quando'))   // com o pregão aberto: "cotação das 11h40", `${tela}: diz de quando são os preços`);
         ok(await lista(p).locator('a[href="ferramentas.html?tab=rf"]').count() === 1, `${tela}: visto por último antigo aponta para o endereço novo`);
         ok(await p.evaluate(() => { const c = document.querySelector('.lx-b-cx').getBoundingClientRect(), l = document.querySelector('.lx-b-lista'); return c.left >= 0 && c.right <= innerWidth && c.bottom <= innerHeight + 1 && l.scrollWidth <= l.clientWidth; }), `${tela}: cabe na tela`);
         await digita(p, 'petr4'); const r0 = await primeira(p).innerText();
