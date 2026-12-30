@@ -49,7 +49,7 @@
         </div>`;
     }
 
-    /* ---------- Screener (com LECTNEX SCORE) ---------- */
+    /* ---------- LECTNEX SCORE (usado no Filtro de ações, mod-filtro.js) ---------- */
     const FATORES = [['valor', 'Valor (P/L, EV/EBIT, P/VP baixos)', [['pl', -1], ['evebit', -1], ['pvp', -1]]], ['qualidade', 'Qualidade (ROE, ROIC, margem)', [['roe', 1], ['roic', 1], ['ml', 1]]],
         ['dividendos', 'Dividendos (DY)', [['dy', 1]]], ['crescimento', 'Crescimento (receita 3a)', [['cagr', 1]]], ['solidez', 'Solidez (dívida baixa)', [['dlebitda', -1]]]];
     function score(E, pesos) {
@@ -58,44 +58,6 @@
         const tot = Object.values(pesos).reduce((a, b) => a + b, 0) || 1;
         return E.map(e => { let s = 0, w = 0; FATORES.forEach(([id, , ms]) => { const vs = ms.map(([k]) => pct[k](k === 'pl' && e.pl == null ? null : e[k])).filter(v => v != null); if (vs.length && pesos[id]) { s += pesos[id] * vs.reduce((a, b) => a + b, 0) / vs.length; w += pesos[id]; } }); return Object.assign({}, e, { score: w ? Math.round(s / w * 100) : null, cobertura: w / tot }); });
     }
-    const FILTROS = [['pl', 'P/L'], ['pvp', 'P/VP'], ['evebit', 'EV/EBIT'], ['dy', 'DY (%)'], ['roe', 'ROE (%)'], ['ml', 'Margem líq. (%)'], ['dlebitda', 'Dív.líq./EBITDA'], ['cagr', 'Cresc. receita 3a (%)'], ['liq', 'Liquidez (R$ mi/dia)']];
-    const escala = k => ['dy', 'roe', 'ml', 'cagr'].includes(k) ? 100 : k === 'liq' ? 1e-6 : 1;
-    MODS.push({
-        id: 'screener',
-        async html(ctx) {
-            const R = await resumo(ctx); if (!R) return cab('Screener') + semDados();
-            const S = Object.assign({ f: { liq: { min: 1 } }, pesos: { valor: 3, qualidade: 3, dividendos: 2, crescimento: 1, solidez: 1 }, setor: '', semFin: false, ord: 'score' }, ctx.PREFS.screener || {});
-            const setores = [...new Set(R.empresas.map(e => e.setor))].sort();
-            let L = score(R.empresas, S.pesos).filter(e => (!S.setor || e.setor === S.setor) && (!S.semFin || !e.fin));
-            Object.entries(S.f).forEach(([k, r]) => { if (r.min != null && r.min !== '') L = L.filter(e => e[k] != null && e[k] * escala(k) >= r.min); if (r.max != null && r.max !== '') L = L.filter(e => e[k] != null && e[k] * escala(k) <= r.max); });
-            const o = S.ord, sentido = o === 'score' ? -1 : (MK[o] ? -MK[o][3] || -1 : -1); L.sort((a, b) => ((a[o] ?? (sentido < 0 ? -Infinity : Infinity)) - (b[o] ?? (sentido < 0 ? -Infinity : Infinity))) * (sentido < 0 ? -1 : 1));
-            ctx.cache.scrL = L; const mi = minhas(ctx), cols = ['score', 'pl', 'pvp', 'evebit', 'dy', 'roe', 'ml', 'dlebitda', 'cagr', 'liq'];
-            return `${cab('Screener')}
-            <form id="sc-form" class="panel" autocomplete="off" style="margin-bottom:14px"><h2>Filtros <span class="src">SALVOS NA SUA CONTA</span></h2>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">${FILTROS.map(([k, n]) => `<div><div class="small muted">${n}</div><div style="display:flex;gap:4px"><input data-fmin="${k}" type="number" step="any" placeholder="mín" value="${(S.f[k] || {}).min ?? ''}" style="width:50%"><input data-fmax="${k}" type="number" step="any" placeholder="máx" value="${(S.f[k] || {}).max ?? ''}" style="width:50%"></div></div>`).join('')}
-                    <div><div class="small muted">Setor</div><select id="sc-setor" style="width:100%"><option value="">Todos</option>${setores.map(s => `<option ${s === S.setor ? 'selected' : ''}>${ctx.esc(s)}</option>`).join('')}</select></div>
-                    <label style="display:flex;gap:6px;align-items:center;margin-top:18px"><input type="checkbox" id="sc-fin" ${S.semFin ? 'checked' : ''} style="width:auto"> Sem financeiras</label></div>
-                <h2 style="margin-top:14px">LECTNEX SCORE · pesos</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">${FATORES.map(([id, n]) => `<label class="small">${n}<input data-peso="${id}" type="range" min="0" max="5" step="1" value="${S.pesos[id] ?? 0}" style="width:100%"><span class="mono">${S.pesos[id] ?? 0}</span></label>`).join('')}</div>
-                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-gold" type="submit">Aplicar e salvar</button><button class="btn btn-ghost" type="button" id="sc-limpar">Limpar filtros</button><button class="btn btn-ghost" type="button" id="sc-csv">Exportar CSV</button></div></form>
-            <div class="panel" style="overflow-x:auto"><h2>${L.length} empresa(s)</h2><table><thead><tr><th>Ativo</th><th>Setor</th>${cols.map(c => `<th class="r"><button type="button" data-ord="${c}" style="font:inherit;color:${o === c ? 'var(--gold)' : 'inherit'}">${c === 'score' ? 'Score' : MK[c][1]}</button></th>`).join('')}</tr></thead><tbody>
-                ${L.slice(0, 150).map(e => `<tr><td><a href="#/fundamentos" data-fu="${ctx.esc(e.tk)}" class="mono" style="font-weight:700;text-decoration:none">${ctx.esc(e.tk)}</a>${mi.has(e.tk) ? ' <span class="small gold">●</span>' : ''}<div class="small muted">${ctx.esc(e.nome)}</div></td><td class="small">${ctx.esc(e.setor)}</td>
-                    ${cols.map(c => c === 'score' ? `<td class="r num"><b>${e.score ?? '—'}</b></td>` : `<td class="r num">${fmt(ctx, c, e[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">LECTNEX SCORE (0 a 100): para cada fator, a posição percentual da empresa entre todas as da base em cada indicador (menor é melhor em P/L, EV/EBIT, P/VP e dívida; maior é melhor no resto), média dos indicadores do fator e média ponderada pelos pesos acima. Indicador ausente não conta. P/L negativo fica de fora. ● = você tem na carteira. Mostra até 150 linhas; o CSV leva todas. Dados de ${ctx.dBR(String(R.atualizado_em).slice(0, 10))}.</p></div>${metodo(R)}`;
-        },
-        ligar(ctx) {
-            const $ = ctx.$, f = $('sc-form'); if (!f) return;
-            const ler = () => { const fl = {}; f.querySelectorAll('[data-fmin],[data-fmax]').forEach(i => { const k = i.dataset.fmin || i.dataset.fmax; fl[k] = fl[k] || {}; if (i.value !== '') fl[k][i.dataset.fmin ? 'min' : 'max'] = Number(i.value); });
-                const pesos = {}; f.querySelectorAll('[data-peso]').forEach(i => { pesos[i.dataset.peso] = Number(i.value); }); return Object.assign({}, ctx.PREFS.screener || {}, { f: fl, pesos, setor: $('sc-setor').value, semFin: $('sc-fin').checked }); };
-            f.querySelectorAll('[data-peso]').forEach(i => i.oninput = () => { i.nextElementSibling.textContent = i.value; });
-            f.onsubmit = e => { e.preventDefault(); ctx.PREFS.screener = ler(); ctx.salvarPrefs(); ctx.render(); };
-            $('sc-limpar').onclick = () => { ctx.PREFS.screener = Object.assign({}, ctx.PREFS.screener || {}, { f: {}, setor: '', semFin: false }); ctx.salvarPrefs(); ctx.render(); };
-            document.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => { ctx.PREFS.screener = Object.assign(ler(), { ord: b.dataset.ord }); ctx.salvarPrefs(); ctx.render(); });
-            document.querySelectorAll('[data-fu]').forEach(a => a.onclick = () => { ctx.cache.fTk = a.dataset.fu; });
-            $('sc-csv').onclick = () => { const L = ctx.cache.scrL || [], ks = ['tk', 'nome', 'setor', 'score', ...MET.map(m => m[0]), 'preco', 'lpa', 'vpa', 'dpa'];
-                const t = '﻿' + [ks.join(';'), ...L.map(e => ks.map(k => e[k] == null ? '' : String(e[k]).replace('.', ',').replace(/;/g, ' ')).join(';'))].join('\n');
-                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = `lectnex-screener-${ctx.hoje()}.csv`; document.body.appendChild(a); a.click(); a.remove(); };
-        }
-    });
 
     /* ---------- Rankings (normalizados por setor) ---------- */
     MODS.push({
