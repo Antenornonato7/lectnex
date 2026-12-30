@@ -1,0 +1,109 @@
+== bolsa
+ok   computador: sem rolagem lateral
+ok   computador: nenhum NaN, undefined ou null na tela
+ok   computador: barras de força iguais a data/amplitude.json
+ok   computador: mapa com 74 ações, uma por empresa
+ok   computador: nenhuma ação sai do mapa
+ok   computador: Mês troca a variação
+ok   computador: tocar no setor abre o setor inteiro (16 ações)
+ok   computador: volta para todos os setores
+ok   computador: sinais do dia em ordem
+ok   computador: funil 163 › 58 › 33 › 17 confere com a conta refeita (163 › 58 › 33 › 17)
+ok   computador: a lista conta o mesmo que o funil
+ok   computador: 17 linhas, uma por empresa
+ok   computador: sem critério, passam todas
+ok   computador: Dívida baixa tira os bancos
+ok   computador: ordena por dividendo
+ok   computador: tocar em HAPV3 abre a ficha com preço
+ok   computador: média do setor na ficha igual à do mapa (Saúde +0,73% ›)
+ok   computador: a tela vai até a ficha
+ok   celular: sem rolagem lateral
+ok   celular: nenhum NaN, undefined ou null na tela
+ok   celular: barras de força iguais a data/amplitude.json
+ok   celular: mapa com 45 ações, uma por empresa
+ok   celular: nenhuma ação sai do mapa
+ok   celular: Mês troca a variação
+ok   celular: tocar no setor abre o setor inteiro (16 ações)
+ok   celular: volta para todos os setores
+ok   celular: sinais do dia em ordem
+ok   celular: funil 163 › 58 › 33 › 17 confere com a conta refeita (163 › 58 › 33 › 17)
+ok   celular: a lista conta o mesmo que o funil
+ok   celular: 17 linhas, uma por empresa
+ok   celular: sem critério, passam todas
+ok   celular: Dívida baixa tira os bancos
+ok   celular: ordena por dividendo
+ok   celular: tocar em HAPV3 abre a ficha com preço
+ok   celular: média do setor na ficha igual à do mapa (Saúde +0,73% ›)
+ok   celular: a tela vai até a ficha
+ok   teclado: setas andam no mapa e Enter abre a ação
+ok   ação fora do Ibovespa (SAUD3) tem preço e variação do dia
+ok   link antigo #mapa abre no lugar certo (112 px)
+ok   link antigo #todas abre no lugar certo (-17 px)
+ok   link antigo #explorar abre no lugar certo (-17 px)
+ok   link antigo #maiores abre no lugar certo (112 px)
+ok   link antigo #insiders abre no lugar certo (124 px)
+ok   link antigo #opcoes abre no lugar certo (124 px)
+ok   link antigo #fluxo abre no lugar certo (124 px)
+ok   sem os arquivos novos: avisa no mapa e a ficha ainda tem preço
+ok   sem erro de JavaScript
+
+Tudo certo
+== busca
+ok   computador: abre com o cursor no campo
+ok   computador: índice e contratos vigentes
+ok   computador: sem a parede de códigos, sem "ao vivo" e sem o que saiu
+ok   computador: diz de quando são os preços
+ok   computador: visto por último antigo aponta para o endereço novo
+ok   computador: cabe na tela
+ok   computador: PETR4 com o preço do arquivo
+ok   celular: abre com o cursor no campo
+ok   celular: índice e contratos vigentes
+ok   celular: sem a parede de códigos, sem "ao vivo" e sem o que saiu
+ok   celular: diz de quando são os preços
+ok   celular: visto por último antigo aponta para o endereço novo
+ok   celular: cabe na tela
+ok   celular: PETR4 com o preço do arquivo
+ok   "150 win" → 150 pts de WIN = R$ 30,00 Cada ponto vale R$ 0,20 por contrato. Digite
+ok   "5,5 wdo 2" → 5,5 pts de WDO × 2 contratos = R$ 110,00 Cada ponto vale R$ 10,00 por 
+ok   "10000*1,5%" → = 150,00 Conta rápida
+ok   "(130+20)/4" → = 37,50 Conta rápida
+ok   "selic" → Selic: 13,75% ao ano CDI 13,65% · Banco Central · 29/12/2026
+ok   "win" → Mini índice vigente: WING27 vence qua 17/02/2027 · 32 pregões · R$ 0,2
+ok   "cdi" → CDI: 13,65% ao ano ≈ 1,07% ao mês
+ok   "copom" → Próximo Copom: qua 27/01/2027 Selic hoje em 13,75% ao ano
+ok   "banco do brasil" → BB BBAS3 Banco do Brasil ON R$ 14,92 +2,54%
+ok   "eletrobras" → AX AXIA3 Axia (ex-Eletrobras) ON R$ 49,67 +1,12%
+ok   "alliar" → AA AALR3 Alliar ON
+ok   "darf" → Calculadora de IR do day trade Imposto do mês e valor do DARF 6015
+ok   "renda fixa" → Renda fixa CDB × LCI/LCA × Tesouro IPCA+, já com o IR
+ok   "vencimento" → Vencimentos WIN e WDO Datas, último pregão e letra de cada mês
+ok   "bazin" → Preço teto: Bazin e Graham Preço máximo por dividendos e por lucro
+ok   "XPTO3" → XP XPTO3 Procurar este código na Bolsa
+ok   "itau" → IT ITUB4 Itaú Unibanco PN R$ 39,32 −0,05%
+ok   glossário entra nos resultados
+ok   o simulador de pregão não aparece
+ok   busca sem resultado explica
+ok   seta para baixo escolhe a segunda linha
+ok   Tab troca para Ações, com todas as do site
+ok   Esc fecha
+ok   Enter abre a ação
+ok   a ação aberta entra em vistos por último
+ok   Calculadoras lista 7 itens
+ok   ?tab=trade abre Compra e venda
+ok   ?tab=proventos abre Dividendos
+ok   ?tab=valuation abre Preço teto
+ok   ?tab=rf abre Renda fixa
+ok   laboratorio.html → ferramentas.html
+ok   laboratorio.html?tab=trade → ferramentas.html?tab=trade
+ok   laboratorio.html?tab=proventos&ticker=PETR4 → ferramentas.html?tab=proventos&ticker=PETR4
+ok   laboratorio.html?tab=valuation → ferramentas.html?tab=valuation
+ok   laboratorio.html?tab=rf → ferramentas.html?tab=rf
+ok   laboratorio.html?tab=academia&licao=A1 → glossario.html
+ok   laboratorio.html?licao=C2 → glossario.html
+ok   laboratorio.html#glossario → glossario.html
+ok   simulador.html → ferramentas.html
+ok   simulador.html?dia=2026-12-03&ativo=win → ferramentas.html
+ok   fluxo.html → ferramentas.html
+BUSCA E FERRAMENTAS OK
+== espaco_vazio
+✅ Espaço vazio: nenhum buraco grande no desktop
