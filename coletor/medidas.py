@@ -9,6 +9,8 @@ O fechamento anterior é ajustado pelo provento da B3 (data/acoes-proventos.json
 17,5% retido na fonte, que é como o fechamento ajustado sai (conferido com BBDC4, RENT3 e VIVT3 em 29/12/2026).
 Preço, máximas, mínimas, médias e IFR usam o preço de tela, sem ajuste.
 
+Também grava data/manchetes-acoes.json: as últimas manchetes de cada ação, tiradas de data/manchetes.json.
+
 Fonte: Yahoo Finance (barras diárias, atraso de ~15 min) e carteira do Ibovespa publicada pela B3.
 Roda junto com o Termômetro da bolsa (amplitude.yml), de hora em hora no pregão. Só biblioteca padrão do Python.
 """
@@ -44,7 +46,7 @@ def barras(tk):
     q, m, out = r['indicators']['quote'][0], r.get('meta') or {}, []
     dia = lambda t: datetime.fromtimestamp(t, BRT).date().isoformat()
     for t, o, h, l, c, v in zip(r.get('timestamp') or [], q['open'], q['high'], q['low'], q['close'], q['volume']):
-        if c is None:
+        if not c:
             continue
         b = (dia(t), o or c, h or c, l or c, c, v or 0)
         if out and out[-1][0] == b[0]:
@@ -100,6 +102,17 @@ def medir(bs, proventos=None):
             'sp': [round(x, 2) for x in c[-64::3]]}
 
 
+def manchetes(itens, por=8, trocas=(('EMBR3', 'EMBJ3'),)):
+    """As manchetes mais novas de cada ação (campo 'tk' do robô das notícias), num arquivo pequeno para a Página da ação."""
+    out, novo = {}, dict(trocas)
+    for x in reversed(itens or []):
+        for t in dict.fromkeys(novo.get(t, t) for t in x.get('tk') or []):
+            l = out.setdefault(t, [])
+            if len(l) < por and not any(y['t'][:34].lower() == x['t'][:34].lower() for y in l):
+                l.append({k: x.get(k) for k in ('d', 'h', 't', 'f', 'u')})
+    return out
+
+
 def main():
     antigo, prov = ler('medidas.json'), ler('acoes-proventos.json').get('acoes') or {}
     emp = ler('fundamentos/resumo.json').get('empresas') or []
@@ -145,6 +158,9 @@ def main():
            'fonte': 'Yahoo Finance, barras diárias (atraso de ~15 min); peso no Ibovespa: B3; proventos: B3',
            'sem_dados': sorted(set(tks) - set(acoes)), 'acoes': acoes}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    mj = ler('manchetes.json')
+    if mj.get('itens'):
+        json.dump({'gerado_em': mj.get('gerado_em'), 'acoes': manchetes(mj['itens'])}, open(SAIDA.replace('medidas', 'manchetes-acoes'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"{ref}: {len(acoes)} ações, {sum(1 for a in acoes.values() if a.get('pt'))} do Ibovespa, "
           f"{sum(1 for a in acoes.values() if a.get('vr'))} com volume; sem dados: {', '.join(out['sem_dados']) or 'nenhuma'}")
 
