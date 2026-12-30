@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T17:43-03:00",
+  "atualizado_em": "2026-12-30T17:46-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -343,7 +343,7 @@
     ],
     [
      "17:00",
-     168016.0
+     167992.0
     ]
    ]
   },
@@ -768,11 +768,15 @@
     ],
     [
      "17:40",
-     5.7146
+     5.7151
     ],
     [
-     "17:43",
-     5.7154
+     "17:45",
+     5.7164
+    ],
+    [
+     "17:46",
+     5.7159
     ]
    ],
    "antes": [
@@ -1161,7 +1165,7 @@
     ],
     "tickers": [],
     "ibov30": null,
-    "dolar30": null
+    "dolar30": -0.11
    },
    {
     "hora": "17:22",
@@ -1184,6 +1188,20 @@
     "impacto": "medio",
     "ativos": [
      "WDO"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
+   },
+   {
+    "hora": "17:40",
+    "titulo": "Maioria dos membros do Fed considera necessária a continuidade da alta de juros nos EUA em 2027",
+    "fonte": "Folha",
+    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/maioria-dos-membros-do-fed-considera-necessaria-a-continuidade-da-alta-de-juros-nos-eua-em-2027.shtml",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
     ],
     "tickers": [],
     "ibov30": null,
@@ -1728,6 +1746,18 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Maioria dos membros do Fed considera necessária a continuidade da alta de juros nos EUA em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/maioria-dos-membros-do-fed-considera-necessaria-a-continuidade-da-alta-de-juros-nos-eua-em-2027.shtml",
+   "publicado": "2026-12-30T17:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1757,7 +1787,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T17:43-03:00",
+ "atualizado_em": "2026-12-30T17:46-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1771,6 +1801,18 @@
   "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Maioria dos membros do Fed considera necessária a continuidade da alta de juros nos EUA em 2027",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/maioria-dos-membros-do-fed-considera-necessaria-a-continuidade-da-alta-de-juros-nos-eua-em-2027.shtml",
+   "publicado": "2026-12-30T17:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Dólar fecha último pregão do ano em alta e acumula ganho de 4,39% em 2026",
    "fonte": "Money Times",
