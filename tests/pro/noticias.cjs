@@ -6,6 +6,8 @@ const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3];
 const falhas = [], ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : '')); if (!c) falhas.push(m); };
 /* ---- a lista, sem navegador */
 {
+    const csp = /connect-src ([^;]+)/.exec(require('node:fs').readFileSync(path.join(__dirname, '../../pro/index.html'), 'utf8'))[1].split(' '), alvo = /AOVIVO = '([^']+)'/.exec(require('node:fs').readFileSync(path.join(__dirname, '../../pro/mod-noticias.js'), 'utf8'))[1];
+    ver(csp.some(x => x.endsWith('/ao-vivo/') && alvo.startsWith(x)) && !csp.includes('https://raw.githubusercontent.com'), 'a página só libera a pasta do noticiário, e nada mais desse endereço', csp);
     const L = NT.lista(F.depois, F.calendario.eventos, '2026-12-30'), T = L.map(n => n.titulo);
     ver(L.length > 25 && L.every((n, i) => !i || n.hora <= L[i - 1].hora), 'lista do dia da mais nova para a mais velha', L.length);
     ver(!L.some((a, i) => L.some((b, j) => j > i && a.titulo === b.titulo)), 'nenhum título repetido');
