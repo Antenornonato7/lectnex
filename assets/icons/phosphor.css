@@ -2,7 +2,7 @@
    Recorte com só os ícones usados no Lectnex. Para acrescentar ícones, rode: python3 scripts/icones.py */
 @font-face {
   font-family: "Phosphor";
-  src: url("./Phosphor.woff?v=01356639") format("woff");
+  src: url("./Phosphor.woff?v=3c49e883") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -40,17 +40,11 @@
 .ph.ph-arrow-down:before {
   content: "\e03e";
 }
-.ph.ph-arrow-left:before {
-  content: "\e058";
-}
 .ph.ph-arrow-right:before {
   content: "\e06c";
 }
 .ph.ph-arrow-square-out:before {
   content: "\e5de";
-}
-.ph.ph-arrow-up:before {
-  content: "\e08e";
 }
 .ph.ph-arrow-up-right:before {
   content: "\e092";
@@ -84,9 +78,6 @@
 }
 .ph.ph-bookmark-simple:before {
   content: "\e0ea";
-}
-.ph.ph-buildings:before {
-  content: "\e102";
 }
 .ph.ph-calculator:before {
   content: "\e538";
@@ -141,9 +132,6 @@
 }
 .ph.ph-clipboard-text:before {
   content: "\e198";
-}
-.ph.ph-clock:before {
-  content: "\e19a";
 }
 .ph.ph-clock-counter-clockwise:before {
   content: "\e1a0";
@@ -208,14 +196,8 @@
 .ph.ph-flag-checkered:before {
   content: "\ea38";
 }
-.ph.ph-flask:before {
-  content: "\e79e";
-}
 .ph.ph-gauge:before {
   content: "\e628";
-}
-.ph.ph-gavel:before {
-  content: "\ea32";
 }
 .ph.ph-git-branch:before {
   content: "\e278";
@@ -226,32 +208,14 @@
 .ph.ph-graduation-cap:before {
   content: "\e62c";
 }
-.ph.ph-hand:before {
-  content: "\e298";
-}
 .ph.ph-hand-palm:before {
   content: "\e57e";
-}
-.ph.ph-hand-pointing:before {
-  content: "\e29a";
-}
-.ph.ph-handshake:before {
-  content: "\e582";
-}
-.ph.ph-hourglass-medium:before {
-  content: "\e2b8";
-}
-.ph.ph-image:before {
-  content: "\e2ca";
 }
 .ph.ph-info:before {
   content: "\e2ce";
 }
 .ph.ph-instagram-logo:before {
   content: "\e2d0";
-}
-.ph.ph-lightbulb:before {
-  content: "\e2dc";
 }
 .ph.ph-lightning:before {
   content: "\e2de";
@@ -280,9 +244,6 @@
 .ph.ph-notebook:before {
   content: "\e34e";
 }
-.ph.ph-pause:before {
-  content: "\e39e";
-}
 .ph.ph-pencil-simple:before {
   content: "\e3b4";
 }
@@ -292,23 +253,14 @@
 .ph.ph-play:before {
   content: "\e3d0";
 }
-.ph.ph-play-circle:before {
-  content: "\e3d2";
-}
 .ph.ph-plus:before {
   content: "\e3d4";
 }
 .ph.ph-pulse:before {
   content: "\e000";
 }
-.ph.ph-question:before {
-  content: "\e3e8";
-}
 .ph.ph-receipt:before {
   content: "\e3ec";
-}
-.ph.ph-repeat:before {
-  content: "\e3f6";
 }
 .ph.ph-rocket-launch:before {
   content: "\e3fe";
@@ -327,9 +279,6 @@
 }
 .ph.ph-shield-check:before {
   content: "\e40c";
-}
-.ph.ph-shield-slash:before {
-  content: "\e410";
 }
 .ph.ph-shield-warning:before {
   content: "\e412";
@@ -352,9 +301,6 @@
 .ph.ph-star:before {
   content: "\e46a";
 }
-.ph.ph-student:before {
-  content: "\e73e";
-}
 .ph.ph-sun:before {
   content: "\e472";
 }
@@ -366,9 +312,6 @@
 }
 .ph.ph-telegram-logo:before {
   content: "\e5bc";
-}
-.ph.ph-terminal-window:before {
-  content: "\eae8";
 }
 .ph.ph-thermometer:before {
   content: "\e5c6";
@@ -400,14 +343,8 @@
 .ph.ph-trophy:before {
   content: "\e67e";
 }
-.ph.ph-umbrella:before {
-  content: "\e684";
-}
 .ph.ph-upload-simple:before {
   content: "\e4c0";
-}
-.ph.ph-user:before {
-  content: "\e4c2";
 }
 .ph.ph-user-circle:before {
   content: "\e4c4";
@@ -438,7 +375,7 @@
 }
 @font-face {
   font-family: "Phosphor-Bold";
-  src: url("./Phosphor-Bold.woff?v=01356639") format("woff");
+  src: url("./Phosphor-Bold.woff?v=3c49e883") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -476,17 +413,11 @@
 .ph-bold.ph-arrow-down:before {
   content: "\e03e";
 }
-.ph-bold.ph-arrow-left:before {
-  content: "\e058";
-}
 .ph-bold.ph-arrow-right:before {
   content: "\e06c";
 }
 .ph-bold.ph-arrow-square-out:before {
   content: "\e5de";
-}
-.ph-bold.ph-arrow-up:before {
-  content: "\e08e";
 }
 .ph-bold.ph-arrow-up-right:before {
   content: "\e092";
@@ -520,9 +451,6 @@
 }
 .ph-bold.ph-bookmark-simple:before {
   content: "\e0ea";
-}
-.ph-bold.ph-buildings:before {
-  content: "\e102";
 }
 .ph-bold.ph-calculator:before {
   content: "\e538";
@@ -577,9 +505,6 @@
 }
 .ph-bold.ph-clipboard-text:before {
   content: "\e198";
-}
-.ph-bold.ph-clock:before {
-  content: "\e19a";
 }
 .ph-bold.ph-clock-counter-clockwise:before {
   content: "\e1a0";
@@ -644,14 +569,8 @@
 .ph-bold.ph-flag-checkered:before {
   content: "\ea38";
 }
-.ph-bold.ph-flask:before {
-  content: "\e79e";
-}
 .ph-bold.ph-gauge:before {
   content: "\e628";
-}
-.ph-bold.ph-gavel:before {
-  content: "\ea32";
 }
 .ph-bold.ph-git-branch:before {
   content: "\e278";
@@ -662,32 +581,14 @@
 .ph-bold.ph-graduation-cap:before {
   content: "\e62c";
 }
-.ph-bold.ph-hand:before {
-  content: "\e298";
-}
 .ph-bold.ph-hand-palm:before {
   content: "\e57e";
-}
-.ph-bold.ph-hand-pointing:before {
-  content: "\e29a";
-}
-.ph-bold.ph-handshake:before {
-  content: "\e582";
-}
-.ph-bold.ph-hourglass-medium:before {
-  content: "\e2b8";
-}
-.ph-bold.ph-image:before {
-  content: "\e2ca";
 }
 .ph-bold.ph-info:before {
   content: "\e2ce";
 }
 .ph-bold.ph-instagram-logo:before {
   content: "\e2d0";
-}
-.ph-bold.ph-lightbulb:before {
-  content: "\e2dc";
 }
 .ph-bold.ph-lightning:before {
   content: "\e2de";
@@ -716,9 +617,6 @@
 .ph-bold.ph-notebook:before {
   content: "\e34e";
 }
-.ph-bold.ph-pause:before {
-  content: "\e39e";
-}
 .ph-bold.ph-pencil-simple:before {
   content: "\e3b4";
 }
@@ -728,23 +626,14 @@
 .ph-bold.ph-play:before {
   content: "\e3d0";
 }
-.ph-bold.ph-play-circle:before {
-  content: "\e3d2";
-}
 .ph-bold.ph-plus:before {
   content: "\e3d4";
 }
 .ph-bold.ph-pulse:before {
   content: "\e000";
 }
-.ph-bold.ph-question:before {
-  content: "\e3e8";
-}
 .ph-bold.ph-receipt:before {
   content: "\e3ec";
-}
-.ph-bold.ph-repeat:before {
-  content: "\e3f6";
 }
 .ph-bold.ph-rocket-launch:before {
   content: "\e3fe";
@@ -763,9 +652,6 @@
 }
 .ph-bold.ph-shield-check:before {
   content: "\e40c";
-}
-.ph-bold.ph-shield-slash:before {
-  content: "\e410";
 }
 .ph-bold.ph-shield-warning:before {
   content: "\e412";
@@ -788,9 +674,6 @@
 .ph-bold.ph-star:before {
   content: "\e46a";
 }
-.ph-bold.ph-student:before {
-  content: "\e73e";
-}
 .ph-bold.ph-sun:before {
   content: "\e472";
 }
@@ -802,9 +685,6 @@
 }
 .ph-bold.ph-telegram-logo:before {
   content: "\e5bc";
-}
-.ph-bold.ph-terminal-window:before {
-  content: "\eae8";
 }
 .ph-bold.ph-thermometer:before {
   content: "\e5c6";
@@ -836,14 +716,8 @@
 .ph-bold.ph-trophy:before {
   content: "\e67e";
 }
-.ph-bold.ph-umbrella:before {
-  content: "\e684";
-}
 .ph-bold.ph-upload-simple:before {
   content: "\e4c0";
-}
-.ph-bold.ph-user:before {
-  content: "\e4c2";
 }
 .ph-bold.ph-user-circle:before {
   content: "\e4c4";
@@ -874,7 +748,7 @@
 }
 @font-face {
   font-family: "Phosphor-Fill";
-  src: url("./Phosphor-Fill.woff?v=01356639") format("woff");
+  src: url("./Phosphor-Fill.woff?v=3c49e883") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -912,17 +786,11 @@
 .ph-fill.ph-arrow-down:before {
   content: "\e03e";
 }
-.ph-fill.ph-arrow-left:before {
-  content: "\e058";
-}
 .ph-fill.ph-arrow-right:before {
   content: "\e06c";
 }
 .ph-fill.ph-arrow-square-out:before {
   content: "\e5de";
-}
-.ph-fill.ph-arrow-up:before {
-  content: "\e08e";
 }
 .ph-fill.ph-arrow-up-right:before {
   content: "\e092";
@@ -956,9 +824,6 @@
 }
 .ph-fill.ph-bookmark-simple:before {
   content: "\e0ea";
-}
-.ph-fill.ph-buildings:before {
-  content: "\e102";
 }
 .ph-fill.ph-calculator:before {
   content: "\e538";
@@ -1013,9 +878,6 @@
 }
 .ph-fill.ph-clipboard-text:before {
   content: "\e198";
-}
-.ph-fill.ph-clock:before {
-  content: "\e19a";
 }
 .ph-fill.ph-clock-counter-clockwise:before {
   content: "\e1a0";
@@ -1080,14 +942,8 @@
 .ph-fill.ph-flag-checkered:before {
   content: "\ea38";
 }
-.ph-fill.ph-flask:before {
-  content: "\e79e";
-}
 .ph-fill.ph-gauge:before {
   content: "\e628";
-}
-.ph-fill.ph-gavel:before {
-  content: "\ea32";
 }
 .ph-fill.ph-git-branch:before {
   content: "\e278";
@@ -1098,32 +954,14 @@
 .ph-fill.ph-graduation-cap:before {
   content: "\e62c";
 }
-.ph-fill.ph-hand:before {
-  content: "\e298";
-}
 .ph-fill.ph-hand-palm:before {
   content: "\e57e";
-}
-.ph-fill.ph-hand-pointing:before {
-  content: "\e29a";
-}
-.ph-fill.ph-handshake:before {
-  content: "\e582";
-}
-.ph-fill.ph-hourglass-medium:before {
-  content: "\e2b8";
-}
-.ph-fill.ph-image:before {
-  content: "\e2ca";
 }
 .ph-fill.ph-info:before {
   content: "\e2ce";
 }
 .ph-fill.ph-instagram-logo:before {
   content: "\e2d0";
-}
-.ph-fill.ph-lightbulb:before {
-  content: "\e2dc";
 }
 .ph-fill.ph-lightning:before {
   content: "\e2de";
@@ -1152,9 +990,6 @@
 .ph-fill.ph-notebook:before {
   content: "\e34e";
 }
-.ph-fill.ph-pause:before {
-  content: "\e39e";
-}
 .ph-fill.ph-pencil-simple:before {
   content: "\e3b4";
 }
@@ -1164,23 +999,14 @@
 .ph-fill.ph-play:before {
   content: "\e3d0";
 }
-.ph-fill.ph-play-circle:before {
-  content: "\e3d2";
-}
 .ph-fill.ph-plus:before {
   content: "\e3d4";
 }
 .ph-fill.ph-pulse:before {
   content: "\e000";
 }
-.ph-fill.ph-question:before {
-  content: "\e3e8";
-}
 .ph-fill.ph-receipt:before {
   content: "\e3ec";
-}
-.ph-fill.ph-repeat:before {
-  content: "\e3f6";
 }
 .ph-fill.ph-rocket-launch:before {
   content: "\e3fe";
@@ -1199,9 +1025,6 @@
 }
 .ph-fill.ph-shield-check:before {
   content: "\e40c";
-}
-.ph-fill.ph-shield-slash:before {
-  content: "\e410";
 }
 .ph-fill.ph-shield-warning:before {
   content: "\e412";
@@ -1224,9 +1047,6 @@
 .ph-fill.ph-star:before {
   content: "\e46a";
 }
-.ph-fill.ph-student:before {
-  content: "\e73e";
-}
 .ph-fill.ph-sun:before {
   content: "\e472";
 }
@@ -1238,9 +1058,6 @@
 }
 .ph-fill.ph-telegram-logo:before {
   content: "\e5bc";
-}
-.ph-fill.ph-terminal-window:before {
-  content: "\eae8";
 }
 .ph-fill.ph-thermometer:before {
   content: "\e5c6";
@@ -1272,14 +1089,8 @@
 .ph-fill.ph-trophy:before {
   content: "\e67e";
 }
-.ph-fill.ph-umbrella:before {
-  content: "\e684";
-}
 .ph-fill.ph-upload-simple:before {
   content: "\e4c0";
-}
-.ph-fill.ph-user:before {
-  content: "\e4c2";
 }
 .ph-fill.ph-user-circle:before {
   content: "\e4c4";
@@ -1310,7 +1121,7 @@
 }
 @font-face {
   font-family: "Phosphor-Duotone";
-  src: url("./Phosphor-Duotone.woff?v=01356639") format("woff");
+  src: url("./Phosphor-Duotone.woff?v=3c49e883") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -1353,14 +1164,6 @@
   content: "\e03f";
   margin-left: -1em;
 }
-.ph-duotone.ph-arrow-left:before {
-  content: "\e058";
-  opacity: 0.2;
-}
-.ph-duotone.ph-arrow-left:after {
-  content: "\e059";
-  margin-left: -1em;
-}
 .ph-duotone.ph-arrow-right:before {
   content: "\e06c";
   opacity: 0.2;
@@ -1375,14 +1178,6 @@
 }
 .ph-duotone.ph-arrow-square-out:after {
   content: "\e5df";
-  margin-left: -1em;
-}
-.ph-duotone.ph-arrow-up:before {
-  content: "\e08e";
-  opacity: 0.2;
-}
-.ph-duotone.ph-arrow-up:after {
-  content: "\e08f";
   margin-left: -1em;
 }
 .ph-duotone.ph-arrow-up-right:before {
@@ -1471,14 +1266,6 @@
 }
 .ph-duotone.ph-bookmark-simple:after {
   content: "\e0eb";
-  margin-left: -1em;
-}
-.ph-duotone.ph-buildings:before {
-  content: "\e102";
-  opacity: 0.2;
-}
-.ph-duotone.ph-buildings:after {
-  content: "\e105";
   margin-left: -1em;
 }
 .ph-duotone.ph-calculator:before {
@@ -1623,14 +1410,6 @@
 }
 .ph-duotone.ph-clipboard-text:after {
   content: "\e199";
-  margin-left: -1em;
-}
-.ph-duotone.ph-clock:before {
-  content: "\e19a";
-  opacity: 0.2;
-}
-.ph-duotone.ph-clock:after {
-  content: "\e19b";
   margin-left: -1em;
 }
 .ph-duotone.ph-clock-counter-clockwise:before {
@@ -1801,28 +1580,12 @@
   content: "\ea39";
   margin-left: -1em;
 }
-.ph-duotone.ph-flask:before {
-  content: "\e79e";
-  opacity: 0.2;
-}
-.ph-duotone.ph-flask:after {
-  content: "\e79f";
-  margin-left: -1em;
-}
 .ph-duotone.ph-gauge:before {
   content: "\e628";
   opacity: 0.2;
 }
 .ph-duotone.ph-gauge:after {
   content: "\e629";
-  margin-left: -1em;
-}
-.ph-duotone.ph-gavel:before {
-  content: "\ea32";
-  opacity: 0.2;
-}
-.ph-duotone.ph-gavel:after {
-  content: "\ea33";
   margin-left: -1em;
 }
 .ph-duotone.ph-git-branch:before {
@@ -1849,52 +1612,12 @@
   content: "\e62d";
   margin-left: -1em;
 }
-.ph-duotone.ph-hand:before {
-  content: "\e298";
-  opacity: 0.2;
-}
-.ph-duotone.ph-hand:after {
-  content: "\e299";
-  margin-left: -1em;
-}
 .ph-duotone.ph-hand-palm:before {
   content: "\e57e";
   opacity: 0.2;
 }
 .ph-duotone.ph-hand-palm:after {
   content: "\e57f";
-  margin-left: -1em;
-}
-.ph-duotone.ph-hand-pointing:before {
-  content: "\e29a";
-  opacity: 0.2;
-}
-.ph-duotone.ph-hand-pointing:after {
-  content: "\e29b";
-  margin-left: -1em;
-}
-.ph-duotone.ph-handshake:before {
-  content: "\e582";
-  opacity: 0.2;
-}
-.ph-duotone.ph-handshake:after {
-  content: "\e583";
-  margin-left: -1em;
-}
-.ph-duotone.ph-hourglass-medium:before {
-  content: "\e2b8";
-  opacity: 0.2;
-}
-.ph-duotone.ph-hourglass-medium:after {
-  content: "\e2b9";
-  margin-left: -1em;
-}
-.ph-duotone.ph-image:before {
-  content: "\e2ca";
-  opacity: 0.2;
-}
-.ph-duotone.ph-image:after {
-  content: "\e2cb";
   margin-left: -1em;
 }
 .ph-duotone.ph-info:before {
@@ -1911,14 +1634,6 @@
 }
 .ph-duotone.ph-instagram-logo:after {
   content: "\e2d1";
-  margin-left: -1em;
-}
-.ph-duotone.ph-lightbulb:before {
-  content: "\e2dc";
-  opacity: 0.2;
-}
-.ph-duotone.ph-lightbulb:after {
-  content: "\e2dd";
   margin-left: -1em;
 }
 .ph-duotone.ph-lightning:before {
@@ -1993,14 +1708,6 @@
   content: "\e34f";
   margin-left: -1em;
 }
-.ph-duotone.ph-pause:before {
-  content: "\e39e";
-  opacity: 0.2;
-}
-.ph-duotone.ph-pause:after {
-  content: "\e39f";
-  margin-left: -1em;
-}
 .ph-duotone.ph-pencil-simple:before {
   content: "\e3b4";
   opacity: 0.2;
@@ -2025,14 +1732,6 @@
   content: "\e3d1";
   margin-left: -1em;
 }
-.ph-duotone.ph-play-circle:before {
-  content: "\e3d2";
-  opacity: 0.2;
-}
-.ph-duotone.ph-play-circle:after {
-  content: "\e3d3";
-  margin-left: -1em;
-}
 .ph-duotone.ph-plus:before {
   content: "\e3d4";
   opacity: 0.2;
@@ -2049,28 +1748,12 @@
   content: "\e001";
   margin-left: -1em;
 }
-.ph-duotone.ph-question:before {
-  content: "\e3e8";
-  opacity: 0.2;
-}
-.ph-duotone.ph-question:after {
-  content: "\e3eb";
-  margin-left: -1em;
-}
 .ph-duotone.ph-receipt:before {
   content: "\e3ec";
   opacity: 0.2;
 }
 .ph-duotone.ph-receipt:after {
   content: "\e3f1";
-  margin-left: -1em;
-}
-.ph-duotone.ph-repeat:before {
-  content: "\e3f6";
-  opacity: 0.2;
-}
-.ph-duotone.ph-repeat:after {
-  content: "\e3f9";
   margin-left: -1em;
 }
 .ph-duotone.ph-rocket-launch:before {
@@ -2119,14 +1802,6 @@
 }
 .ph-duotone.ph-shield-check:after {
   content: "\e40f";
-  margin-left: -1em;
-}
-.ph-duotone.ph-shield-slash:before {
-  content: "\e410";
-  opacity: 0.2;
-}
-.ph-duotone.ph-shield-slash:after {
-  content: "\e413";
   margin-left: -1em;
 }
 .ph-duotone.ph-shield-warning:before {
@@ -2185,14 +1860,6 @@
   content: "\e46b";
   margin-left: -1em;
 }
-.ph-duotone.ph-student:before {
-  content: "\e73e";
-  opacity: 0.2;
-}
-.ph-duotone.ph-student:after {
-  content: "\e73f";
-  margin-left: -1em;
-}
 .ph-duotone.ph-sun:before {
   content: "\e472";
   opacity: 0.2;
@@ -2223,14 +1890,6 @@
 }
 .ph-duotone.ph-telegram-logo:after {
   content: "\e5bd";
-  margin-left: -1em;
-}
-.ph-duotone.ph-terminal-window:before {
-  content: "\eae8";
-  opacity: 0.2;
-}
-.ph-duotone.ph-terminal-window:after {
-  content: "\eae9";
   margin-left: -1em;
 }
 .ph-duotone.ph-thermometer:before {
@@ -2313,28 +1972,12 @@
   content: "\e67f";
   margin-left: -1em;
 }
-.ph-duotone.ph-umbrella:before {
-  content: "\e684";
-  opacity: 0.2;
-}
-.ph-duotone.ph-umbrella:after {
-  content: "\e685";
-  margin-left: -1em;
-}
 .ph-duotone.ph-upload-simple:before {
   content: "\e4c0";
   opacity: 0.2;
 }
 .ph-duotone.ph-upload-simple:after {
   content: "\e4c1";
-  margin-left: -1em;
-}
-.ph-duotone.ph-user:before {
-  content: "\e4c2";
-  opacity: 0.2;
-}
-.ph-duotone.ph-user:after {
-  content: "\e4c3";
   margin-left: -1em;
 }
 .ph-duotone.ph-user-circle:before {

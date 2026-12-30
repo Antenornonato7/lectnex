@@ -6,11 +6,10 @@ macro.html          Agenda & Juros: agenda (hoje primeiro) e juros agora no topo
 futuros.html        WIN & WDO: gráfico de 5 min (TradingView, 15 min de atraso) e contrato vigente, Plano do Dia (checklist, limite de perda, placar), Diário de Trades (curva, calendário, DARF automático), vencimentos, risco, Kelly, IR, dólar justo
 acoes.html          Bolsa: as cinco ações de maior peso no Ibovespa no topo (pesos em data/amplitude.json, carteira do dia da B3), a ação escolhida (cotação, gráfico do TradingView) e cinco abas: Todas as ações (setores, mapa e lista), Fundos donos, Diretores, Opções e Fluxo
 sobre.html          Sobre o Lectnex: proposta, o que tem no terminal, princípios, newsletter e contato
-laboratorio.html    Academia (trilhas, lições interativas, glossário) + simuladores
+ferramentas.html    Ferramentas: todas as calculadoras, datas e consultas por assunto; com ?tab=trade|proventos|valuation|rf, a calculadora
 assets/
   lectnex-core.js   Núcleo: dados BCB/AwesomeAPI, calendário B3, vencimentos, cabeçalho/rodapé, busca
   lectnex.css       Estilos compartilhados
-  lectnex-academia.js Lições, quizzes e glossário da Academia (edite o array LESSONS)
   tailwind.css      CSS compilado do Tailwind (gerado — não editar à mão)
   tailwind.src.css  Fonte do CSS do Tailwind
 tailwind.config.js  Cores e fontes da marca; o workflow "Compilar CSS" recompila sozinho a cada push
@@ -171,7 +170,7 @@ Opcional: segredo `GSC_SITE` com `sc-domain:lectnex.com.br` ou `https://lectnex.
 
 ## Nomes das abas e home limpa (24/12/2026)
 
-Mercado Hoje · WIN & WDO (futuros.html) · Agenda & Juros (macro.html) · Bolsa (acoes.html) · Academia (laboratorio.html). Os endereços não mudaram.
+Mercado Hoje · WIN & WDO (futuros.html) · Agenda & Juros (macro.html) · Bolsa (acoes.html) · Ferramentas (ferramentas.html, desde 30/12/2026, no lugar da Academia).
 A ordem e os nomes ficam em `NAV` (`assets/lectnex-core.js`); `cel` é o nome na barra de baixo do celular. O teste A/B "Laboratório × Aprender"
 terminou em 01/12 e saiu do código. A home é `index.html` + `assets/lectnex-home.js` + `assets/lectnex-home.css`: o quadro do dia escolhe sozinho
 entre pré-mercado, pregão e fechamento, e a Leitura, o último fechamento e a agenda já vêm no HTML (`scripts/home_estatica.py`).
@@ -183,3 +182,12 @@ cliques nos atalhos da página inicial (eventos `atalho_plano`, `atalho_diario`,
 falharam na semana. Rodar à mão sem marcar "Enviar" só mostra o resumo no log.
 Fora os posts e reels do Instagram, o Telegram privado recebe só: este resumo, o relatório do Google e o do teste do menu
 (segundas), o resumo do dono e os alertas de falha. Avisos de entrega não vão para o Telegram.
+
+## Busca, Ferramentas e o que saiu (30/12/2026)
+
+- **Busca** (campo do topo, `/` ou Ctrl/Cmd+K): código em `assets/lectnex-core.js` (bloco BUSCA) e `.lx-b…` em `assets/lectnex.css`. Preços de `data/cotacoes.json`
+  (15 a 30 min de atraso, com o horário no pé), mini gráfico de `data/acoes-dia.json` e a lista de ações e termos de `data/busca.json`
+  (`python3 scripts/busca_indice.py`; roda no Coletor CVM). Página ou ferramenta nova entra em `CMD`.
+- **Academia e Simulador de pregão saíram do site.** `laboratorio.html`, `simulador.html` e `fluxo.html` só redirecionam. As lições (`lectnex-academia.js`), o
+  simulador e os robôs dele estão inteiros no branch `arquivo/academia-e-simulador`; para trazer algo de volta: `git checkout arquivo/academia-e-simulador -- <arquivo>`.
+  Os pregões gravados continuam em `data/sim`.

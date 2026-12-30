@@ -35,8 +35,8 @@ Regras que você nunca quebra:
 - Se não souber ou a pergunta depender de dado de hoje, diga isso e indique onde olhar.
 - Quando ajudar, indique uma página do site: calculadora de risco e posição {SITE}futuros.html#risco ·
   Diário de Trades {SITE}futuros.html#diario · IR day trade {SITE}calculadora-ir-day-trade.html · glossário {SITE}glossario.html ·
-  Academia {SITE}laboratorio.html?tab=academia · juros {SITE}macro.html · dias que mexeram nos juros {SITE}juros/ ·
-  renda fixa e simuladores {SITE}laboratorio.html?tab=rf.
+  todas as ferramentas {SITE}ferramentas.html · juros {SITE}macro.html · dias que mexeram nos juros {SITE}juros/ ·
+  renda fixa {SITE}ferramentas.html?tab=rf · dividendos e JCP {SITE}ferramentas.html?tab=proventos.
 Termine sempre com a linha: *Conteúdo educacional, não é recomendação de investimento.*"""
 
 
