@@ -5,13 +5,16 @@ Grava data/amplitude.json, lido pelo bloco "Termômetro da bolsa" do Mercado Hoj
   - novas máximas e mínimas de 52 semanas (pela máxima/mínima do dia contra as 52 semanas anteriores);
   - fatia das ações acima da média móvel de 200 e de 50 pregões;
   - histórico diário dessas medidas (recalculado das próprias séries) para o mini gráfico;
-  - as 10 ações de maior peso no índice ("pesos"), da mesma carteira do dia da B3: as cinco primeiras abrem a aba Bolsa.
+  - as 10 ações de maior peso no índice ("pesos"), da mesma carteira do dia da B3: a primeira abre a aba Bolsa.
+Grava também data/bolsa-ibov.json (preço, variação do dia, da semana e do mês, volume e faixa do ano de cada ação da carteira), das mesmas
+séries: é o mapa, os sinais do dia e as barras de força da aba Bolsa (formato em coletor/bolsa_dia.py).
 
 Fontes: composição da carteira teórica do Ibovespa (site da B3, informação pública de composição do índice;
 não republicamos cotações da B3) e barras diárias do Yahoo Finance (atraso de ~15 min).
 Roda pelo Relógio de hora em hora no pregão. Só biblioteca padrão do Python.
 """
 import base64, json, os, sys, time, urllib.request
+import bolsa_dia
 from datetime import datetime, timezone, timedelta
 
 BRT = timezone(timedelta(hours=-3))
@@ -60,27 +63,7 @@ def maiores(linhas, n=10):
 def serie(tk):
     sym = tk if tk.startswith('^') else tk + '.SA'
     j = get(f'https://query2.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1y')
-    r = j['chart']['result'][0]
-    q = r['indicators']['quote'][0]
-    barras = []
-    for i, ts in enumerate(r.get('timestamp') or []):
-        c, h, l = q['close'][i], q['high'][i], q['low'][i]
-        if c is None:
-            continue
-        d = datetime.fromtimestamp(ts, BRT).date().isoformat()
-        b = {'d': d, 'c': c, 'h': h if h is not None else c, 'l': l if l is not None else c}
-        if barras and barras[-1]['d'] == d:
-            barras[-1] = b
-        else:
-            barras.append(b)
-    m = r.get('meta') or {}
-    if m.get('regularMarketPrice') and m.get('regularMarketTime') and barras:
-        d = datetime.fromtimestamp(m['regularMarketTime'], BRT).date().isoformat()
-        if barras[-1]['d'] == d:  # o preço mais recente vale mais que a barra do dia
-            barras[-1]['c'] = m['regularMarketPrice']
-            barras[-1]['h'] = max(barras[-1]['h'], m.get('regularMarketDayHigh') or 0, m['regularMarketPrice'])
-            barras[-1]['l'] = min(barras[-1]['l'], m.get('regularMarketDayLow') or 1e18, m['regularMarketPrice'])
-    return barras
+    return bolsa_dia.barras(j['chart']['result'][0])
 
 
 def medir(series, dia):
@@ -173,6 +156,8 @@ def main():
            **atual, 'ibov_var': ibov_var, 'historico': hist,
            'nota': 'Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás).'}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    acoes = {tk: r for tk, bs in series.items() if (r := bolsa_dia.resumir(bs))}
+    bolsa_dia.gravar('bolsa-ibov.json', {'atualizado_em': out['atualizado_em'], 'pregao': ref, 'acoes': acoes})
     print(f"{ref}: {atual['sobem']} sobem, {atual['caem']} caem, {atual['estaveis']} estáveis · "
           f"máx {len(atual['maximas'])} mín {len(atual['minimas'])} · >MM200 {atual['acima_mm200']}/{atual['com_mm200']}")
 
