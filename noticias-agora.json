@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T15:08-03:00",
+  "atualizado_em": "2026-12-30T15:10-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -239,11 +239,11 @@
     ],
     [
      "14:50",
-     168127.0
+     168134.0
     ],
     [
-     "14:53",
-     168180.0
+     "14:55",
+     168186.0
     ]
    ]
   },
@@ -544,11 +544,11 @@
     ],
     [
      "15:05",
-     5.7225
+     5.7233
     ],
     [
-     "15:08",
-     5.7228
+     "15:10",
+     5.7224
     ]
    ]
   },
@@ -1269,7 +1269,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T15:08-03:00",
+ "atualizado_em": "2026-12-30T15:10-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1277,7 +1277,8 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
-  "Folha"
+  "Folha",
+  "InfoMoney"
  ],
  "noticias": [
   {
@@ -1303,6 +1304,19 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ibovespa oscila no último pregão do ano com pressão de Petrobras",
+   "fonte": "InfoMoney",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZlBpUjdyQWtRcGdqUlR0ZV9BYXUwejc3N2ZBd0FOdUEwRGRtZW9paVpEQ0xIdndwZHRwblYxbnpvd3NGbmZEWjRxUGtCMGhMcE1yYUlxcFdQMFNOUWlLRUcyNUwtZ1pPSlNxMHFaOE1UU0FUblNhekN4YzhwZUhvTUN30gGHAUFVX3lxTE5CTnI5b2s0VFFGRGI1VUpwX25aZVlhNVdHWl9LNzNwM2UzZVY5dEtWVVVtOXc4d1VDcDJmcHBJbGRzSXB4cUxVekNKNG1MaE9lMFFsUWZETkpoTkhncXYyZXJYTjdTcmNoZmloOThGcXMwMURRTm1PbFp2bXJPeHkxNHJMM21vSQ?oc=5",
+   "publicado": "2026-12-30T13:03-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
   },
   {
    "titulo": "Cabe a Rossano Maranhão resgatar confiança entre o Banco do Brasil e o agronegócio; leia análise",
