@@ -1710,7 +1710,7 @@
         const hc = document.getElementById('lx-hc'); if (hc) hc.onclick = () => { const on = document.documentElement.classList.toggle('lx-hc'); try { localStorage.setItem('lectnex-hc', on ? '1' : '0'); } catch (_) { } };
         LX.dados('calendario').then(j => { calEvs = j && Array.isArray(j.eventos) ? j.eventos : []; nextBar(); setInterval(nextBar, 15000); }).catch(() => { calEvs = []; nextBar(); });
         newsForms(); convites();
-        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); setInterval(footStatus, 5 * 6e4);
+        (window.requestIdleCallback || (f => setTimeout(f, 1500)))(footStatus); LX.manterFresco(footStatus, 5 * 6e4);
         setTimeout(() => (window.requestIdleCallback || (f => f()))(glossDicas), 1800);
         avisosNoticias();
         if (LX.config.newsletter) fetch('data/newsletter.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.inscritos >= 25) { newsCount = j.inscritos; newsForms(); } }).catch(() => { });

@@ -14,6 +14,7 @@ const NOT = { atualizado_em: AGORA, noticias: [], hoje: [], mercado: { data: '20
 // a cópia do site ficou nas 11h46; a do branch ao-vivo já tem a cotação das 12h01
 const cot = (hora, preco) => { const c = ler('data/cotacoes.json'); const q = `2026-12-29T${hora}:00-03:00`; c.atualizado_em = new Date(Date.parse(q) + 15 * 6e4).toISOString(); c.cotado_em = c.mapa_em = q; [...c.itens, ...c.mapa, ...(c.outras || [])].forEach(x => { x.hora = q; if (x.ticker === 'PETR4') x.preco = preco; }); return c; };
 const VELHA = cot('11:46', 41.11), NOVA = cot('12:01', 42.22), MAIS = cot('12:16', 43.33);
+const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) <= '2026-12-28'), ATE28 = Array.isArray(IX) ? ate(IX) : { ...IX, dias: ate(IX.dias) };
 (async () => {
     const br = await chromium.launch(), erros = [];
     const nova = async (w, vivo) => {
@@ -22,7 +23,8 @@ const VELHA = cot('11:46', 41.11), NOVA = cot('12:01', 42.22), MAIS = cot('12:16
         p.on('pageerror', e => erros.push(e.message)); p.vivo = vivo; p.pedidos = 0;
         await p.route(u => !u.href.startsWith(BASE), r => { const u = r.request().url(); if (/ao-vivo\/cotacoes/.test(u)) { p.pedidos++; return p.vivo ? r.fulfill({ json: p.vivo }) : r.abort(); } if (/ao-vivo\/noticias-agora/.test(u) && p.vivo) return r.fulfill({ json: NOT }); return r.abort(); });
         await p.route('**/data/cotacoes.json*', r => r.fulfill({ json: VELHA })); await p.route('**/data/calendario.json*', r => r.fulfill({ json: CAL })); await p.route('**/data/semana/*.json*', r => r.fulfill({ status: 404, body: '' }));
-        await p.clock.install({ time: new Date(AGORA) }); return p;
+        // o dia do teste ainda não foi para o arquivo
+        await p.route('**/data/dias/indice.json*', r => r.fulfill({ json: ATE28 })); await p.clock.install({ time: new Date(AGORA) }); return p;
     };
     const petr = p => p.evaluate(async () => { const c = await LX.dados('cotacoes', true); return [c.itens.find(x => x.ticker === 'PETR4').preco, c.cotado_em.slice(11, 16)].join(' '); });
     const tx = (p, s) => p.locator(s).first().innerText().then(t => t.replace(/\s+/g, ' ').trim());

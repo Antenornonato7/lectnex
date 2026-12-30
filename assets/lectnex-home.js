@@ -380,7 +380,7 @@
         $('ev-lista').innerHTML = lista.length ? lista.map(({ e }) => {
             const s = LX.statusEvento(e, agora), h = temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia';
             const saiu = s.estado === 'divulgado' ? `<span class="lx-hm-saiu">Saiu: <b>${esc(String(e.resultado))}</b></span>` : s.estado === 'aguardando' ? '<span class="lx-hm-saiu lx-hm-espera">aguardando o número</span>' : '';
-            const reac = LX.reacaoHTML(LX.reacaoDe(MKT.serie, e));   // o que Ibovespa e dólar fizeram nos 30 min seguintes, ~45 min depois do dado
+            const reac = LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e));   // o que Ibovespa e dólar fizeram nos 30 min seguintes, ~45 min depois do dado
             return `<li><span class="lx-hm-h">${usaHoje ? h : `${semDm(e.data)}<br>${h}`}</span><div><strong>${esc(curto(e.evento))}</strong><span class="lx-hm-sub">${pais(e.pais)}${tags(ativosDe(e))}</span>${saiu}${reac}</div>${selo(e.importancia || 1)}</li>`;
         }).join('') : `<li class="lx-hm-vazio">${MKT.cal ? 'Nada marcado na agenda dos próximos dias.' : 'Agenda indisponível agora.'}</li>`;
         $('ev-pe').innerHTML = resto > 0 ? `<a href="semana/">+${resto} de peso menor na agenda ›</a>` : '';
@@ -401,7 +401,7 @@
         if (!c) { el.hidden = true; el.innerHTML = ''; return; }
         const { e, t } = c, saiu = e.resultado != null && e.resultado !== '', s = Math.max(0, Math.floor((t - agora) / 1000));
         el.innerHTML = `<div class="lx-hm-pl-1"><span class="lx-hm-pl-selo">Plantão</span><h2>${esc(curto(e.evento))}</h2><span class="lx-hm-pl-n">${saiu ? 'saiu' : agora < t ? `<span data-pl-cont data-pl-alvo="${t}">${cont(s)}</span>` : 'saindo agora'}</span></div>
-            <p>${saiu ? `<b>${esc(String(e.resultado))}</b>` : `${esc(e.hora.replace(/^0/, ''))}${e.consenso ? ` · esperado <b>${esc(e.consenso)}</b>` : ''}${e.anterior ? ` · anterior ${esc(e.anterior)}` : ''}`}</p>${LX.reacaoHTML(LX.reacaoDe(MKT.serie, e))}`;
+            <p>${saiu ? `<b>${esc(String(e.resultado))}</b>` : `${esc(e.hora.replace(/^0/, ''))}${e.consenso ? ` · esperado <b>${esc(e.consenso)}</b>` : ''}${e.anterior ? ` · anterior ${esc(e.anterior)}` : ''}`}</p>${LX.reacaoHTML(LX.reacaoDe(MKT.medidas, e))}`;
         el.hidden = false;
     }
     const cont = s => `${s >= 3600 ? Math.floor(s / 3600) + ':' : ''}${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -508,6 +508,7 @@
         if (!n) return;
         // a série ao vivo do mesmo dia já arquivado não substitui o arquivo (lá está o fechamento oficial do dólar)
         // dia sem pregão (24/12, feriado): o Yahoo segue com o câmbio internacional; o quadro mostra o último pregão, com a data dele
+        if (n.mercado) MKT.medidas = n.mercado;   // reação aos dados do dia: vale também depois que o dia vai para o arquivo
         if (n.mercado && (n.mercado.ibov || n.mercado.dolar) && !arquivado(n.mercado) && LX.isBusinessDay(LX.parseISO(n.mercado.data || hojeISO()))) MKT.serie = n.mercado;
         MKT.noticias = [...(n.noticias || []), ...(n.hoje || [])].filter((x, i, l) => x && x.titulo && l.findIndex(y => y.titulo === x.titulo) === i);
     }
