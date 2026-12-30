@@ -534,7 +534,7 @@
     pegar('data/antes.json').then(a => { MKT.antes = a; if (MKT.cal) tenta(eventos); });
     Promise.all([buscarNotas(), pegar('data/destaque.json').then(d => { MKT.destaque = d; })]).then(() => tenta(leitura));
     // o quadro só troca de cara quando sabe o que mostrar: até lá fica o último fechamento que já vem no HTML
-    Promise.all([Promise.all([buscarAoVivo(), buscarArquivo()]).then(() => { if (arquivado(MKT.serie)) MKT.serie = null; }), buscarSeries(), LX.dados('cotacoes').then(c => { MKT.cot = c; }), LX.dados('leitura').then(l => { MKT.leitura = l; }), pegar('data/abertura.json').then(a => { MKT.abertura = a; })])
+    Promise.all([Promise.all([buscarAoVivo(), buscarArquivo()]).then(() => { if (arquivado(MKT.serie)) MKT.serie = null; agenda(); }), buscarSeries(), LX.dados('cotacoes').then(c => { MKT.cot = c; }), LX.dados('leitura').then(l => { MKT.leitura = l; }), pegar('data/abertura.json').then(a => { MKT.abertura = a; })])
         .finally(() => { MKT.fx = LX.data && LX.data.fx && LX.data.fx.USDBRL || null; mercado(); tenta(leitura, () => noticias()); });
     document.addEventListener('lx:fx', () => { MKT.fx = LX.data.fx.USDBRL || null; if (!MKT.serie && !MKT.arq) tenta(quadro); });
     setInterval(() => { const c = document.querySelector('[data-pl-cont]'); if (!c) return; const s = Math.max(0, Math.floor((+c.dataset.plAlvo - Date.now()) / 1000)); c.textContent = cont(s); if (!s) tenta(plantao); }, 1000);

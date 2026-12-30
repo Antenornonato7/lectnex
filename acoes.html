@@ -261,7 +261,7 @@
             const box = $('bo-cinco'); if (box.dataset.h !== html) { box.dataset.h = html; const foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.cinco; box.innerHTML = html; if (foco) { const b = box.querySelector(`[data-cinco="${foco}"]`); if (b) b.focus(); } }
             if (amp && amp.pesos && amp.carteira_data) { const [d, m, y] = amp.carteira_data.split('/'); $('bo-peso-fonte').textContent = `Fonte: carteira do Ibovespa de ${d}/${m}/20${y}, publicada pela B3. Juntas, as cinco são ${LX.num(P.reduce((s, x) => s + x.part, 0), 0)}% do índice. A lista troca sozinha quando a ordem muda.`; }
             const ib = snap && (snap.itens || []).find(x => x.ticker === 'IBOV'), tib = ib && ib.hora ? new Date(ib.hora) : null;
-            if (snap) $('bo-quando').textContent = momento(snap.atualizado_em ? new Date(snap.atualizado_em) : null);
+            if (snap) $('bo-quando').textContent = momento(snap.cotado_em || snap.atualizado_em ? new Date(snap.cotado_em || snap.atualizado_em) : null);   // a hora da cotação, não a do robô
             if (!ib) return;
             // sobem e caem só quando são do mesmo pregão do Ibovespa mostrado
             const T = amp && amp.total && tib && amp.pregao === LX.iso(diaBRT(tib)) ? amp.total : 0;

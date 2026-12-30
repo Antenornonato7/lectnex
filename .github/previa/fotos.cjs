@@ -13,6 +13,9 @@ const AP = { pc: { b: 0, viewport: { width: 1366, height: 860 }, deviceScaleFact
         await p.route('**/data/noticias-agora.json*', json(ler(M + 'comum/noticias-agora.json')));
         await p.route('**/data/dias/indice.json*', json(JSON.stringify(IX))); await p.route('**/data/dias/2026-12-28.json*', json(ANT));
         // no PRO de demonstração, o Ibovespa e o dólar do dia são os de verdade (barras de 5 min guardadas)
+        for (const f of ['semana/2026-12-28', 'agenda-futura']) if (fs.existsSync(`${M}comum/${f.replace('/', '-')}.json`)) await p.route(`**/data/${f}.json*`, json(ler(`${M}comum/${f.replace('/', '-')}.json`)));
+        // o WebKit troca http por https no endereço local por causa da regra de segurança da página: só na foto, sem ela
+        if (b) await p.route(u => /\.html$/.test(u.pathname) && u.href.startsWith(base), async r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: (await (await r.fetch()).text()).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '') }));
         if (pro) await p.route('**/demo-supabase.js*', async r => { const t = (await (await r.fetch()).text()).replace('intraday: intraday()', `intraday: Object.assign(intraday(), ${INTRA})`); return r.fulfill({ contentType: 'text/javascript', body: t }); });
         await p.clock.install({ time: new Date(AGORA) }); await p.goto(base + rota, { waitUntil: 'load' }); await p.waitForTimeout(1500); await p.clock.runFor(3000); await p.waitForTimeout(900);
         return p;
@@ -27,5 +30,6 @@ const AP = { pc: { b: 0, viewport: { width: 1366, height: 860 }, deviceScaleFact
         jobs.push(async () => { const p = await abre(ap, novo, true, '/index.html#/market'); await p.screenshot({ path: N('pro-mercado') }); await p.context().close(); });
     }
     let i = 0; await Promise.all([0, 1, 2, 3].map(async () => { while (i < jobs.length) { const k = i++; await jobs[k]().catch(e => console.log('FALHA', k, e.message.slice(0, 200))); } }));
+    await require('./.github/previa/quadros.cjs')(B[0], S);
     await Promise.all(B.map(b => b.close()));
 })();

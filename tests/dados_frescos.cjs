@@ -26,12 +26,12 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
         // o dia do teste ainda não foi para o arquivo
         await p.route('**/data/dias/indice.json*', r => r.fulfill({ json: ATE28 })); await p.clock.install({ time: new Date(AGORA) }); return p;
     };
-    const petr = p => p.evaluate(async () => { const c = await LX.dados('cotacoes', true); return [c.itens.find(x => x.ticker === 'PETR4').preco, c.cotado_em.slice(11, 16)].join(' '); });
+    const petr = p => p.clock.runFor(6e3).then(() => p.evaluate(async () => { const c = await LX.dados('cotacoes', true); return [c.itens.find(x => x.ticker === 'PETR4').preco, c.cotado_em.slice(11, 16)].join(' '); }));
     const tx = (p, s) => p.locator(s).first().innerText().then(t => t.replace(/\s+/g, ' ').trim());
 
     for (const w of [1280, 390]) {
         const t = w < 500 ? 'celular' : 'computador';
-        { const p = await nova(w, NOVA); await p.goto(`${BASE}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(1200);
+        { const p = await nova(w, NOVA); await p.goto(`${BASE}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(1200); ok(/Em 30 min: Ibovespa/.test(await tx(p, '#ev-lista')), `${t}: a reação já aparece ao abrir a home`);
           ok(await petr(p) === '42.22 12:01', `${t}: vale a cotação do branch ao-vivo, mais nova que a do site`);
           p.vivo = VELHA; await p.route('**/data/cotacoes.json*', r => r.fulfill({ json: MAIS })); ok(await petr(p) === '43.33 12:16', `${t}: se a cópia do site for a mais nova, vale ela`);
           p.vivo = null; ok(await petr(p) === '43.33 12:16', `${t}: sem o branch ao-vivo, a página usa a cópia do site`);
@@ -46,7 +46,7 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
           ok(/^Saiu hoje às 10h30\. Em 30 min: Ibovespa \+0,42%/.test(await tx(p, '#ww-q-hoje')), `${t}: "Quando sai o dado" mostra o de hoje`);
           await p.locator('#ww-q-tipos button', { hasText: 'Copom' }).click(); ok(await p.locator('#ww-q-hoje').isHidden(), `${t}: dado que não saiu hoje fica sem a linha`); await p.context().close(); }
         { const p = await nova(w, NOVA); await p.goto(`${BASE}/acoes.html`, { waitUntil: 'load' }); await p.waitForTimeout(1500);
-          ok(/cotação das 12h01/.test(await p.locator('main').innerText()), `${t}: Bolsa mostra o horário da cotação`); await p.context().close(); }
+          ok(await tx(p, '#bo-quando') === 'hoje, cotação das 12h01', `${t}: Bolsa mostra o horário da cotação`); await p.context().close(); }
     }
     { // aba em segundo plano não busca; ao voltar, busca na hora
         const p = await nova(1280, NOVA); await p.goto(`${BASE}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(800);

@@ -1322,7 +1322,7 @@
     // Eventos no Analytics (só se o GA estiver ligado). Nomes curtos e estáveis: aparecem assim nos relatórios.
     /* Dados do site (data/*.json): um download por arquivo a cada carregamento da página, dividido entre os blocos que usam o
        mesmo arquivo. fresco = true busca de novo (para atualizações periódicas). Cada bloco recebe a própria cópia. */
-    const lxDadosCache = {};
+    const lxDadosCache = {}, lxDadosHora = {};
     /* Cotações: a lista (itens) e o mapa saem em horários diferentes. Para o mesmo papel nunca aparecer com dois preços,
        o mapa recebe o preço e a variação mais recentes da lista. */
     LX.normCotacoes = function (c) {
@@ -1338,7 +1338,8 @@
     const lerDado = (u, ms) => getJSON(`${u}.json?t=${Math.floor(Date.now() / 6e4)}`, ms).catch(() => null);
     const maisNovo = (a, b) => !a || !b ? a || b : Date.parse(b.atualizado_em) > Date.parse(a.atualizado_em) ? b : a;
     LX.dados = function (nome, fresco) {
-        if (fresco || !lxDadosCache[nome]) lxDadosCache[nome] = NO_AO_VIVO.has(nome) ? Promise.all([lerDado('data/' + nome, 25000), lerDado(LX.AOVIVO + nome, 3000)]).then(([a, b]) => maisNovo(a, b))
+        if (fresco && Date.now() - (lxDadosHora[nome] || 0) < 5000) fresco = false;   // rodapé e página pedindo juntos: um download só
+        if (fresco || !lxDadosCache[nome]) lxDadosHora[nome] = Date.now(), lxDadosCache[nome] = NO_AO_VIVO.has(nome) ? Promise.all([lerDado('data/' + nome, 25000), lerDado(LX.AOVIVO + nome, 3000)]).then(([a, b]) => maisNovo(a, b))
             : lerDado('data/' + nome, 25000);
         if (nome === 'cotacoes' && !lxDadosCache[nome].norm) { lxDadosCache[nome] = lxDadosCache[nome].then(LX.normCotacoes); lxDadosCache[nome].norm = true; }
         return lxDadosCache[nome].then(d => d == null ? null : typeof structuredClone === 'function' ? structuredClone(d) : JSON.parse(JSON.stringify(d)));
