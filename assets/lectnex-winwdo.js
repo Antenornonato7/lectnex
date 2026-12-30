@@ -51,13 +51,14 @@
         else if (p !== '1a') { const c = L[L.length - 1][0] - 31 * 86400; let i = L.findIndex(d => d[0] >= c); L = L.slice(Math.max(0, i)); }
         const b = L[0][1]; return L.map(d => [d[0], (d[1] / b - 1) * 100, d[2]]);
     }
-    // 5 dias em barras de 1 hora, quando existem; base: o fechamento anterior ao primeiro dos 5 pregões
+    // 5 dias em barras de 1 hora. O eixo anda por pregão, não por relógio: feriado e madrugada não viram um traço reto no meio.
+    // Devolve [posição de 0 a 5, %, data]; base: o fechamento anterior ao primeiro dos 5 pregões de cada bolsa.
     function cinco(id) {
-        const a = ANO && ANO[id], s = MU && MU[id]; if (!a || !a.horas || !a.horas.length || !a.dias) return periodo(id, '5d');
-        let L = a.horas.slice(); if (s) { const c = s.abre - 60; L = L.filter(h => h[0] < c).concat(s.pontos.filter((p, i) => i % 12 === 0 || i === s.pontos.length - 1).map(p => [s.abre + p[0] * 60, p[1]])); }
-        const dias = [...new Set(L.map(h => iso(h[0] + 3 * 3600)))].slice(-5); L = L.filter(h => iso(h[0] + 3 * 3600) >= dias[0]);   // +3 h: Tóquio e Xangai começam na noite de Brasília
-        const antes = a.dias.filter(d => d[0] < dias[0]).pop(), b = antes ? antes[1] : a.horas_anterior || L[0][1];
-        return L.map(h => [h[0], (h[1] / b - 1) * 100, iso(h[0])]);
+        const a = ANO && ANO[id], s = MU && MU[id]; if (!a || !a.horas || !a.horas.length || !a.dias) return null;
+        let L = a.horas.slice(); if (s) { const c = s.abre - 60; L = L.filter(h => h[0] < c).concat(s.pontos.filter((p, i) => i % 6 === 0 || i === s.pontos.length - 1).map(p => [s.abre + p[0] * 60, p[1]])); }
+        const dia = t => iso(t + 3 * 3600), dias = [...new Set(L.map(h => dia(h[0])))].slice(-5); L = L.filter(h => dia(h[0]) >= dias[0]);   // +3 h: Tóquio e Xangai começam na noite de Brasília
+        const antes = a.dias.filter(d => d[0] < dias[0]).pop(), b = antes ? antes[1] : a.horas_anterior || L[0][1], dura = s ? s.fecha - s.abre : 6.5 * 3600, ini = {}; L.forEach(h => { const d = dia(h[0]); if (!(d in ini)) ini[d] = h[0]; });
+        return L.map(h => { const d = dia(h[0]); return [dias.indexOf(d) + Math.min(.98, (h[0] - ini[d]) / dura), (h[1] / b - 1) * 100, d]; });
     }
     const serieDe = (id, p) => p === '5d' ? cinco(id) : periodo(id, p);
 
@@ -68,7 +69,7 @@
         const W = box.querySelector('.ww-b-g').clientWidth || 300, H = cel.matches ? 50 : 66, X = m => m / 1440 * W, agoraM = eixo(minDia(agoraS()));
         const S = {}; BOLSAS.forEach(([id]) => { const s = MU[id]; S[id] = hoje ? s && s.pontos.map(p => [p[0], (p[1] / s.anterior - 1) * 100]) : serieDe(id, per); });
         const todos = Object.values(S).filter(Boolean).flatMap(L => L.map(p => p[1])).concat(0), mn = Math.min(...todos), mx = Math.max(...todos), f = (mx - mn) || 1, Y = v => 7 + (mx - v) / f * (H - 14);
-        const ts = hoje ? [] : Object.values(S).filter(Boolean).flatMap(L => [L[0][0], L[L.length - 1][0]]), t0 = Math.min(...ts), t1 = Math.max(...ts);
+        const ts = hoje ? [] : per === '5d' ? [0, 5] : Object.values(S).filter(Boolean).flatMap(L => [L[0][0], L[L.length - 1][0]]), t0 = Math.min(...ts), t1 = Math.max(...ts);
         BOLSAS.forEach(([id, n, ix]) => {
             const b = box.querySelector(`[data-b="${id}"]`), s = MU[id], L = S[id], g = b.querySelector('.ww-b-g'), v = b.querySelector('.ww-b-v');
             if (!s || !L) { v.innerHTML = '<span>sem dado agora</span>'; g.innerHTML = `<svg width="${W}" height="${H}"></svg>`; return; }
@@ -89,6 +90,7 @@
         });
         const hs = box.querySelector('.ww-horas span');
         if (hoje) hs.innerHTML = [0, 4, 8, 12, 16, 20].map(k => { const x = X(k * 60), pin = X(agoraM); return Math.abs(x - pin) < 46 ? '' : `<i style="left:${x}px"${k ? '' : ' class="i"'}>${(20 + k) % 24}h</i>`; }).join('') + `<b style="left:${Math.max(32, Math.min(W - 32, X(agoraM)))}px">agora ${hh(minDia(agoraS()))}</b>`;
+        else if (per === '5d') hs.innerHTML = `<i class="i" style="left:3px">há 5 pregões</i><i class="f" style="left:${W - 5}px">último pregão</i>`;
         else hs.innerHTML = [t0, (t0 + t1) / 2, t1].map((t, i) => `<i style="left:${3 + (t - t0) / ((t1 - t0) || 1) * (W - 8)}px" class="${['i', '', 'f'][i]}">${per === '1a' ? iso(t).slice(5, 7) + '/' + iso(t).slice(2, 4) : dm(iso(t))}</i>`).join('');
         const on = BOLSAS.filter(([id]) => MU[id] && estado(MU[id]).on).length;
         $('ww-abertas').innerHTML = `<i class="${on ? 'on' : ''}" aria-hidden="true"></i><strong>${on === 0 ? 'Todas fechadas' : on === 1 ? '1 aberta' : on + ' abertas'}</strong><span>${LX.weekday(LX.todayBRT())} ${LX.brShort(LX.todayBRT())}, ${hh(minDia(agoraS()))} em Brasília</span>`;
@@ -101,16 +103,16 @@
         box.onpointermove = box.onpointerdown = box.onpointerleave = null;
         if (!A || !B) { box.innerHTML = '<p class="ww-vazio">O histórico das bolsas não chegou agora.</p>'; return; }
         const W = box.clientWidth || 320, H = cel.matches ? 170 : 210, L = 48, R = cel.matches ? 82 : 96, vs = A.concat(B).map(q => q[1]), a = Math.min(0, ...vs), b = Math.max(0, ...vs), m = (b - a) * .06 || 1, lo = a - m, hi = b + m;
-        const t0 = Math.min(A[0][0], B[0][0]), t1 = Math.max(A[A.length - 1][0], B[B.length - 1][0]), X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => 8 + (hi - v) / (hi - lo) * (H - 34);
-        const PA = A.map(q => [X(q[0]), Y(q[1])]), PB = B.map(q => [X(q[0]), Y(q[1])]), g = grade(lo, hi, 5), nt = cel.matches ? 3 : 5;
+        const cd = p === '5d', t0 = cd ? 0 : Math.min(A[0][0], B[0][0]), t1 = cd ? 5 : Math.max(A[A.length - 1][0], B[B.length - 1][0]), X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => 8 + (hi - v) / (hi - lo) * (H - 34);
+        const PA = A.map(q => [X(q[0]), Y(q[1])]), PB = B.map(q => [X(q[0]), Y(q[1])]), g = grade(lo, hi, cel.matches ? 5 : 7), nt = cel.matches ? 3 : 5;
         const fim = separa([{ y: PA[PA.length - 1][1], n: NOME[par], v: A[A.length - 1][1], c: 'o' }, { y: PB[PB.length - 1][1], n: 'Ibovespa', v: B[B.length - 1][1], c: 'i' }], 36, H - 44);
         const rot = t => p === '1a' ? iso(t).slice(5, 7) + '/' + iso(t).slice(2, 4) : dm(iso(t));
         box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(NOME[par])} ${pc(A[A.length - 1][1], 1)} e Ibovespa ${pc(B[B.length - 1][1], 1)} ${PER[p]}">${g.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="ww-gr${v ? '' : ' z'}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="ww-tx">${eixoY(v)}</text>`).join('')}
-            ${Array.from({ length: nt }, (_, i) => { const t = t0 + (t1 - t0) * i / (nt - 1); return `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === nt - 1 ? 'end' : 'middle'}" class="ww-tx">${rot(t)}</text>`; }).join('')}
+            ${cd ? `<text x="${L}" y="${H - 6}" class="ww-tx">há 5 pregões</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="ww-tx">último pregão</text>` : Array.from({ length: nt }, (_, i) => { const t = t0 + (t1 - t0) * i / (nt - 1); return `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === nt - 1 ? 'end' : 'middle'}" class="ww-tx">${rot(t)}</text>`; }).join('')}
             <path d="${caminho(PA)}" class="ww-ln outra"/><path d="${caminho(PB)}" class="ww-ln ibv"/>${[[PA, 'outra'], [PB, 'ibv']].map(([P, c]) => `<circle cx="${P[P.length - 1][0]}" cy="${P[P.length - 1][1]}" r="4" class="ww-pt ${c}"/>`).join('')}
             ${fim.map(q => `<text x="${W - R + 10}" y="${q.y - 2}" class="ww-tx">${esc(q.n)}</text><text x="${W - R + 10}" y="${q.y + 15}" class="ww-tv">${pc(q.v, 1)}</text>`).join('')}</svg>`;
         const JA = A.map(q => ({ x: X(q[0]), q })), JB = B.map(q => ({ x: X(q[0]), q }));
-        mira(box, 8, H - 26, x => { if (x < L - 6 || x > W - R + 6) return null; const i = perto(JB, x), o = perto(JA, i.x), h = p === '5d' ? ', ' + hh(minDia(i.q[0])) : ''; return { x: i.x, html: `<b>${dm(i.q[2])}${h}</b><span class="o">${esc(NOME[par])} ${pc(o.q[1], 1)}</span><span class="i">Ibovespa ${pc(i.q[1], 1)}</span>` }; });
+        mira(box, 8, H - 26, x => { if (x < L - 6 || x > W - R + 6) return null; const i = perto(JB, x), o = perto(JA, i.x), q = cd && o.q[2] !== i.q[2]; return { x: i.x, html: `<b>${q ? 'Cada uma no seu pregão' : dm(i.q[2])}</b><span class="o">${esc(NOME[par])} ${q ? dm(o.q[2]) + ' ' : ''}${pc(o.q[1], 1)}</span><span class="i">Ibovespa ${q ? dm(i.q[2]) + ' ' : ''}${pc(i.q[1], 1)}</span>` }; });
     }
     $('ww-m-per').onclick = e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; marca($('ww-m-per'), 'p', per); mundo(); LX.track('mundo_periodo', { periodo: per }); };
     function lerMundo(d) {
@@ -152,7 +154,7 @@
         const frase = sob === 5 ? `Os 5 dias mais parecidos subiram mais depois das ${hc}.` : sob === 0 ? `Os 5 dias mais parecidos perderam força depois das ${hc}.` : `Dos 5 dias mais parecidos, ${sob} ${sob === 1 ? 'subiu' : 'subiram'} mais e ${cai} ${cai === 1 ? 'perdeu' : 'perderam'} força depois das ${hc}.`;
         box.innerHTML = `<p class="ww-frase">${frase}</p><div class="ww-d-graf"></div><div class="ww-d-tab"><div class="ww-leg" aria-hidden="true"><span><i class="ibv"></i>${ref.d === hojeISO ? 'Hoje' : dm(ref.d)}</span><span><i class="up"></i>Subiu mais depois</span><span><i class="dn"></i>Perdeu força</span></div>
             <table><thead><tr><th scope="col">Pregão e assunto do dia</th><th scope="col">${hc}</th><th scope="col">Fim</th></tr></thead><tbody>${S.map(s => { const a = s.x.a ? esc(s.x.a) : 'Sem Leitura do Dia guardada'; return `<tr><td><strong>${dsem(s.x.d)}</strong>${s.x.l ? `<a href="leitura/${s.x.d}.html" title="${a}">${a}</a>` : `<span>${a}</span>`}</td><td>${pc(s.m)}</td><td><b>${pc(s.f)}</b> <i class="ph-bold ${s.sobe ? 'ph-trend-up up' : 'ph-trend-down dn'}" role="img" aria-label="${s.sobe ? 'subiu mais' : 'perdeu força'}"></i></td></tr>`; }).join('')}</tbody></table></div>`;
-        const g = box.querySelector('.ww-d-graf'), W = g.clientWidth || 340, H = cel.matches ? 300 : 340, L = 46, R = cel.matches ? 96 : 112;
+        const g = box.querySelector('.ww-d-graf'), W = g.clientWidth || 340, H = cel.matches ? 300 : 420, L = 46, R = cel.matches ? 96 : 112;
         const mostraRef = ref.f != null && n < N - 1, vs = S.flatMap(s => s.x.p.concat(s.x.f)).concat(ref.p.slice(0, mostraRef ? N : n + 1), mostraRef ? ref.f : 0).filter(v => v != null).map(v => v / 100);
         const a = Math.min(...vs), b = Math.max(...vs), m = (b - a) * .05 || .1, lo = a - m, hi = b + m, X = i => L + i / N * (W - L - R), Y = v => 8 + (hi - v / 100) / (hi - lo) * (H - 36);
         const pts = (p, i0, i1, f) => { const o = []; for (let i = i0; i <= i1; i++) if (p[i] != null) o.push([X(i), Y(p[i])]); if (f != null) o.push([X(N), Y(f)]); return o; };
@@ -183,7 +185,7 @@
         el.innerHTML = q.map(([v, n]) => `<span><b>${v}</b>${n}${v === 1 ? '' : 's'}</span>`).join('');
     }
     function chipsDado() {
-        $('ww-q-tipos').innerHTML = TIPOS.map(t => { const p = proximo(t[0]); return `<button type="button" data-t="${t[0]}" aria-pressed="${t[0] === tipo}">${t[1]}${p ? ` <span>${dm(iso(p / 1000))}</span>` : ''}</button>`; }).join('');
+        $('ww-q-tipos').innerHTML = TIPOS.map(t => [t, proximo(t[0])]).sort((a, b) => (a[1] || Infinity) - (b[1] || Infinity)).map(([t, p]) => { return `<button type="button" data-t="${t[0]}" aria-pressed="${t[0] === tipo}">${t[1]}${p ? ` <span>${dm(iso(p / 1000))}</span>` : ''}</button>`; }).join('');
     }
     function dado() {
         if (!RE) return; const box = $('ww-q-g');
