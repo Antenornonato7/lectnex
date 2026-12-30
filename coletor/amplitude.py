@@ -34,14 +34,14 @@ def get(url, timeout=25):
         return json.load(r)
 
 
-def carteira():
+def carteira(n=10):
     q = base64.b64encode(json.dumps({'language': 'pt-br', 'pageNumber': 1, 'pageSize': 150, 'index': 'IBOV', 'segment': '1'},
                                     separators=(',', ':')).encode()).decode()
     j = get('https://sistemaswebb3-listados.b3.com.br/indexProxy/indexCall/GetPortfolioDay/' + q)
     cods = [r['cod'].strip() for r in j.get('results', []) if r.get('cod')]
     if len(cods) < 50:
         raise ValueError(f'carteira curta ({len(cods)})')
-    return cods, (j.get('header') or {}).get('date'), maiores(j.get('results', []))
+    return cods, (j.get('header') or {}).get('date'), maiores(j.get('results', []), n)
 
 
 def maiores(linhas, n=10):

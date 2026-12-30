@@ -1,4 +1,4 @@
-/* Lectnex PRO · Market Intelligence: Correlações, Fluxo e tendências, Mapa de calor, Regimes, Análise macro, Cenários e Pre-Market.
+/* Lectnex PRO · Market Intelligence: Correlações, Dinheiro (bloco dos Movimentos do dia), Regimes, Análise macro, Cenários e Pre-Market.
    Fontes: Yahoo Finance pela função privada "cotacoes" (fechamento diário de 1 ano e cotação com atraso), Banco Central (SGS e Focus),
    arquivos públicos do site (B3, CVM, Tesouro, calendário). Estudos históricos mostram amostra e período. Nada é sinal de compra ou venda. */
 (function () {
@@ -64,64 +64,35 @@
         }
     });
 
-    /* ---------- Fluxo e tendências ---------- */
-    MODS.push({
-        id: 'fluxo',
-        async html(ctx) {
-            const [H, cap, idx, ins, amp] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders'), pub('amplitude')]);
-            const varP = (sym, dias) => { const d = datas(H[sym]); if (d.length < dias + 1) return null; return (H[sym][d[d.length - 1]] / H[sym][d[d.length - 1 - dias]] - 1) * 100; };
-            const ifix = (meses) => { const S = (idx && idx.indices && idx.indices.IFIX) || {}, k = datas(S); return k.length > meses ? (S[k[k.length - 1]] / S[k[k.length - 1 - meses]] - 1) * 100 : null; };
-            const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
-                .map(([s, n]) => ({ n, v: [varP(s, 21), varP(s, 63), varP(s, 126), varP(s, 240)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
-            lin.splice(1, 0, { n: 'IFIX (mensal)', v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
-            const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
-            const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
-            const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
-                ${ult.map((x, i) => { const h = Math.abs(x.net) / mx * (G / 2 - 4); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(x.net >= 0 ? G / 2 - h : G / 2).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${x.net >= 0 ? 'var(--pos)' : 'var(--neg)'}"><title>${dBRc(x.date)}: ${ctx.brl(x.net / 1e6, 0)} mi</title></rect>`; }).join('')}
-                ${svgTxt(0, G + 18, dBRc(ult[0].date))}${svgTxt(W, G + 18, dBRc(ult[ult.length - 1].date), 'end')}</svg>` : '<p class="muted small">Sem dados de captação.</p>';
-            const c20 = soma(ser.slice(-20), 'net'), cIns = ((ins && ins.compras) || []).slice(0, 6), vIns = ((ins && ins.vendas) || []).slice(0, 6);
-            return `${cab('Market Intelligence', 'Fluxo e tendências')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
-                ${kpi('Amplitude do Ibovespa', amp ? `<span class="pos">${amp.sobem}</span> × <span class="neg">${amp.caem}</span>` : '—', amp ? `ações que subiram × caíram em ${ctx.dBR(amp.pregao)}` : '')}
-                ${kpi('Fundos de ações: 20 dias úteis', `<span class="${ctx.cls(c20)}">${ctx.brl(c20 / 1e9, 2)} bi</span>`, 'captação líquida (aplicações − resgates)')}
-                ${kpi('Insiders no mês', ins ? `${ins.empresas_mes}` : '—', ins ? `empresas com movimentação em ${ins.mes.split('-').reverse().join('/')} (CVM)` : '')}
-            </div>
-            <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência</h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
-                ${lin.map(l => `<tr><td>${l.n}</td>${l.v.map(v => `<td class="r num ${ctx.cls(v)}">${ctx.pct(v)}</td>`).join('')}<td>${l.tend ? `<span class="${l.tend === 'alta' ? 'pos' : l.tend === 'baixa' ? 'neg' : 'muted'}">${l.tend}</span>` : '—'}</td></tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Meses em pregões (21, 63, 126, 240). Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
-            <div class="grid g2" style="align-items:start">
-            <div class="panel"><h2>Captação dos fundos de ações <span class="src">CVM · 60 DIAS ÚTEIS</span></h2>${barras}<p class="small muted" style="margin:8px 0 0">Aplicações menos resgates nos fundos de ações (Informe Diário da CVM). Patrimônio total: ${ser.length ? ctx.brl(ser[ser.length - 1].aum / 1e9, 0) + ' bi' : '—'}.</p></div>
-            <div class="panel" style="overflow-x:auto"><h2>Insiders: maiores saldos <span class="src">CVM · ${ins ? ins.mes.split('-').reverse().join('/') : ''}</span></h2>
-                <table><thead><tr><th>Compraram mais</th><th class="r">Líquido</th></tr></thead><tbody>${cIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num pos">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
-                <table style="margin-top:8px"><thead><tr><th>Venderam mais</th><th class="r">Líquido</th></tr></thead><tbody>${vIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num neg">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Controladores, administradores e pessoas ligadas, pelo formulário da Resolução CVM 44 (sai com cerca de um mês de atraso). O fluxo diário do investidor estrangeiro na B3 é dado licenciado e não entra aqui.</p></div>
-            </div>`;
-        }
-    });
-
-    /* ---------- Mapa de calor ---------- */
-    MODS.push({
-        id: 'mapa',
-        async html(ctx) {
-            const [c, amp] = await Promise.all([pub('cotacoes'), pub('amplitude')]);
-            const M = (c && c.mapa) || []; if (!M.length) return cab('Market Intelligence', 'Mapa de calor') + '<div class="empty">Mapa indisponível agora.</div>';
-            const set = {}; M.forEach(x => (set[x.setor || 'Outros'] = set[x.setor || 'Outros'] || []).push(x));
-            const total = M.reduce((a, x) => a + (x.mcap || 0), 0) || 1, ks = Object.keys(set).sort((a, b) => set[b].reduce((s, x) => s + x.mcap, 0) - set[a].reduce((s, x) => s + x.mcap, 0));
-            const cor = v => { const a = Math.min(1, Math.abs(v) / 3); return v >= 0 ? `rgba(77,198,154,${(.15 + a * .7).toFixed(2)})` : `rgba(239,115,115,${(.15 + a * .7).toFixed(2)})`; };
-            const sobe = M.filter(x => x.var_pct > 0).length, mediaPond = M.reduce((a, x) => a + x.var_pct * (x.mcap || 0), 0) / total;
-            return `${cab('Market Intelligence', 'Mapa de calor')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
-                ${kpi('Maiores da bolsa', `<span class="pos">${sobe}</span> × <span class="neg">${M.length - sobe}</span>`, `das ${M.length} maiores empresas subiram × caíram`)}
-                ${kpi('Variação ponderada', `<span class="${ctx.cls(mediaPond)}">${ctx.pct(mediaPond)}</span>`, 'média pelo valor de mercado')}
-                ${kpi('Amplitude do Ibovespa', amp ? `<span class="pos">${amp.sobem}</span> × <span class="neg">${amp.caem}</span>` : '—', amp ? `carteira inteira em ${ctx.dBR(amp.pregao)}` : '')}
-            </div>
-            <div class="panel"><h2>Por setor <span class="src">${ctx.esc(String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16))} · ATRASO ~30 MIN</span></h2>
-            <div style="display:flex;flex-direction:column;gap:10px">${ks.map(k => { const L = set[k].sort((a, b) => b.mcap - a.mcap), vs = L.reduce((a, x) => a + x.mcap, 0), vm = L.reduce((a, x) => a + x.var_pct * x.mcap, 0) / (vs || 1);
-                return `<div><div class="small" style="display:flex;justify-content:space-between;margin-bottom:4px"><b>${ctx.esc(k)}</b><span class="num ${ctx.cls(vm)}">${ctx.pct(vm)} · ${ctx.num(vs / total * 100, 1)}% do mapa</span></div>
-                <div style="display:flex;flex-wrap:wrap;gap:3px">${L.map(x => `<div title="${ctx.esc(x.ticker)} ${ctx.pct(x.var_pct)} · R$ ${ctx.num(x.preco, 2)}" style="flex:${Math.max(1, Math.sqrt(x.mcap / total) * 30).toFixed(2)} 1 ${Math.max(64, Math.sqrt(x.mcap / total) * 420).toFixed(0)}px;min-height:${Math.max(44, Math.sqrt(x.mcap / total) * 190).toFixed(0)}px;background:${cor(x.var_pct)};border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center"><span class="mono" style="font-weight:700">${ctx.esc(x.ticker)}</span><span class="num small">${ctx.pct(x.var_pct)}</span></div>`).join('')}</div></div>`; }).join('')}</div>
-            <p class="small muted" style="margin:10px 0 0">Tamanho pelo valor de mercado, cor pela variação do dia (verde sobe, vermelho cai; mais forte = maior variação, até ±3%). ${M.length} maiores empresas; fonte Yahoo Finance. A amplitude usa a carteira completa do Ibovespa (B3) com barras diárias.</p></div>`;
-        }
-    });
+    /* ---------- Dinheiro entrando e saindo: captação, diretores e força relativa (bloco da tela Movimentos do dia, mod-mapa.js) ---------- */
+    async function dinheiro(ctx) {
+        const [H, cap, idx, ins] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders')]);
+        const varP = (sym, dias) => { const d = datas(H[sym]); if (d.length < dias + 1) return null; return (H[sym][d[d.length - 1]] / H[sym][d[d.length - 1 - dias]] - 1) * 100; };
+        const ifix = (meses) => { const S = (idx && idx.indices && idx.indices.IFIX) || {}, k = datas(S); return k.length > meses ? (S[k[k.length - 1]] / S[k[k.length - 1 - meses]] - 1) * 100 : null; };
+        const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
+            .map(([s, n]) => ({ n, v: [varP(s, 21), varP(s, 63), varP(s, 126), varP(s, 240)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
+        lin.splice(1, 0, { n: 'IFIX (mensal)', v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
+        const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
+        const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
+        const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
+            ${ult.map((x, i) => { const h = Math.abs(x.net) / mx * (G / 2 - 4); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(x.net >= 0 ? G / 2 - h : G / 2).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${x.net >= 0 ? 'var(--pos)' : 'var(--neg)'}"><title>${dBRc(x.date)}: ${ctx.brl(x.net / 1e6, 0)} mi</title></rect>`; }).join('')}
+            ${svgTxt(0, G + 18, dBRc(ult[0].date))}${svgTxt(W, G + 18, dBRc(ult[ult.length - 1].date), 'end')}</svg>` : '<p class="muted small">Sem dados de captação.</p>';
+        const c20 = soma(ser.slice(-20), 'net'), cIns = ((ins && ins.compras) || []).slice(0, 6), vIns = ((ins && ins.vendas) || []).slice(0, 6);
+        return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
+            ${kpi('Fundos de ações: 20 dias úteis', `<span class="${ctx.cls(c20)}">${ctx.brl(c20 / 1e9, 2)} bi</span>`, 'captação líquida (aplicações − resgates)')}
+            ${kpi('Insiders no mês', ins ? `${ins.empresas_mes}` : '—', ins ? `empresas com movimentação em ${ins.mes.split('-').reverse().join('/')} (CVM)` : '')}
+        </div>
+        <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência</h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
+            ${lin.map(l => `<tr><td>${l.n}</td>${l.v.map(v => `<td class="r num ${ctx.cls(v)}">${ctx.pct(v)}</td>`).join('')}<td>${l.tend ? `<span class="${l.tend === 'alta' ? 'pos' : l.tend === 'baixa' ? 'neg' : 'muted'}">${l.tend}</span>` : '—'}</td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Meses em pregões (21, 63, 126, 240). Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
+        <div class="grid g2" style="align-items:start">
+        <div class="panel"><h2>Captação dos fundos de ações <span class="src">CVM · 60 DIAS ÚTEIS</span></h2>${barras}<p class="small muted" style="margin:8px 0 0">Aplicações menos resgates nos fundos de ações (Informe Diário da CVM). Patrimônio total: ${ser.length ? ctx.brl(ser[ser.length - 1].aum / 1e9, 0) + ' bi' : '—'}.</p></div>
+        <div class="panel" style="overflow-x:auto"><h2>Insiders: maiores saldos <span class="src">CVM · ${ins ? ins.mes.split('-').reverse().join('/') : ''}</span></h2>
+            <table><thead><tr><th>Compraram mais</th><th class="r">Líquido</th></tr></thead><tbody>${cIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num pos">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
+            <table style="margin-top:8px"><thead><tr><th>Venderam mais</th><th class="r">Líquido</th></tr></thead><tbody>${vIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num neg">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Controladores, administradores e pessoas ligadas, pelo formulário da Resolução CVM 44 (sai com cerca de um mês de atraso). O fluxo diário do investidor estrangeiro na B3 é dado licenciado e não entra aqui.</p></div>
+        </div>`;
+    }
 
     /* ---------- Regimes de mercado ---------- */
     function regimeEm(v, vix, dxy, brl, i) {
@@ -277,5 +248,5 @@
             </div>`;
         }
     });
-    window.LXPRO_MERCADO = { copomDatas, copomFase, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
+    window.LXPRO_MERCADO = { dinheiro, copomDatas, copomFase, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
 })();
