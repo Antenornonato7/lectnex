@@ -112,6 +112,14 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 - Workflow **Reação aos dados** (`coletor/reacao.py`): dias úteis 12h41 e 19h41 mede a variação do Ibovespa à vista (proxy do WIN) e do dólar à vista (proxy do WDO) nos 30 min após cada dado com resultado → `data/reacoes.json`. O preço "de antes" é o da barra de 5 min que termina até a hora do dado; a barra que começa nessa hora já traz a reação (`preco_antes`, usado também nas manchetes e no fechamento; teste em `tests/reacao_barras.py`). Até 30/12/2026 a conta usava a barra errada: `coletor/refazer_reacoes.py` refez os números, e a cópia dos antigos está em `data/arquivo/reacoes-conta-antiga.json`. Cotações de 5 min do Yahoo Finance (host query2; o query1 bloqueia o GitHub). Guarda só a variação calculada. O agrupamento usa o campo `tipo` do calendário (lista no manual da Leitura).
 
+## Revisão do Pregão (revisao-payroll.html, 30/12/2026)
+
+- Fase 1: só o payroll, dentro da aba Notícias. `scripts/revisao_dado.py` (no workflow **Reação aos dados**) grava `data/revisao-payroll.json` com as últimas
+  8 divulgações que têm preço de 5 min (`data/dias` e `data/sim`), usando `preco_antes` e `var` de `coletor/reacao.py`. O dado do dia entra depois do fechamento.
+- Página: `assets/lectnex-revisao.js` e `.css`, junto de `lectnex-noticias.css`. Testes: `tests/revisao.py` e `tests/revisao.cjs`.
+- Ligação com "Quando sai o dado": `futuros.html?dado=payroll#dado` abre o quadro no payroll, e ele leva à página. Sem placar de acerto.
+- Para outro dado, inclua o tipo em `ASSUNTO` no script.
+
 ## Arquivo da Leitura (leitura/)
 
 - Workflow **Arquivo da Leitura** (`scripts/arquivo.py`): a cada nova `data/leitura.json`, guarda a edição em `data/leitura/AAAA-MM-DD.json` e gera `leitura/AAAA-MM-DD.html` + `leitura/index.html` (estáticos, indexáveis), atualiza o sitemap e avisa o IndexNow. Usa o mesmo grupo de concorrência ("sitemap") do workflow Semana.

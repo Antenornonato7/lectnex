@@ -1,0 +1,24 @@
+// Fotos da prévia (apagar antes do merge). Saída em $SAIDA.
+const { chromium, webkit, devices } = require('playwright'), O = process.env.SAIDA + '/', B = 'http://localhost:8766/';
+(async () => {
+    const nav = { chromium: await chromium.launch(), webkit: await webkit.launch() };
+    const TELAS = [['computador', 'chromium', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['android', 'chromium', devices['Pixel 7']], ['iphone', 'webkit', devices['iPhone 14']]];
+    for (const [nome, motor, o] of TELAS) for (const tema of ['dark', 'light']) {
+        const { defaultBrowserType, ...x } = o;
+        const c = await nav[motor].newContext({ ...x, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
+        await c.addInitScript(t => { try { localStorage.setItem('lectnex-theme', t); localStorage.setItem('lectnex-cookies', 'nao'); } catch (_) { } }, tema);
+        const p = await c.newPage(); p.on('pageerror', e => { console.log(`::error::${nome} ${tema}: ${e.message}`); process.exitCode = 1; });
+        await p.route(u => !u.href.startsWith(B), r => r.abort());
+        const foto = async (arq, sel) => { const f = `${O}${nome}-${tema === 'dark' ? 'escuro' : 'claro'}-${arq}.png`; if (sel) await p.locator(sel).screenshot({ path: f }); else await p.screenshot({ path: f, fullPage: true }); console.log(f); };
+        await p.goto(B + 'revisao-payroll.html'); await p.waitForSelector('#rv:not([data-espera])'); await p.waitForSelector('#rv-graf svg'); await p.waitForTimeout(600);
+        await foto('1-pagina');
+        await p.click('[data-ativo="ibov"]'); await p.waitForTimeout(200); await foto('2-ibovespa', 'section[aria-labelledby="rv-g-t"]');
+        await p.click('[data-dia="2026-11-06"]'); await p.waitForTimeout(200); await foto('3-dia-6-11', '#dia');
+        if (tema === 'dark') {
+            await p.goto(B + 'hoje.html'); await p.waitForSelector('#nt:not([data-espera])'); await foto('4-atalho-em-noticias', 'a.nt-rev');
+            await p.goto(B + 'futuros.html?dado=payroll#dado'); await p.waitForSelector('.ww-q-rev'); await p.waitForTimeout(400); await foto('5-quando-sai-o-dado', '#dado');
+        }
+        await c.close();
+    }
+    await nav.chromium.close(); await nav.webkit.close();
+})();

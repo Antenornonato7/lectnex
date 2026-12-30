@@ -172,7 +172,7 @@
 
     /* ============================================================ QUANDO SAI O DADO */
     const TIPOS = [['payroll', 'Emprego dos EUA', 'Emprego dos EUA (payroll)', 'O payroll'], ['cpi-eua', 'Inflação dos EUA', 'Inflação dos EUA (CPI)', 'A inflação dos EUA'], ['fomc', 'Juros nos EUA', 'Decisão de juros nos EUA (Fed)', 'A decisão do Fed'], ['copom', 'Copom', 'Decisão da Selic (Copom)', 'A decisão do Copom'], ['ipca', 'IPCA', 'Inflação do Brasil (IPCA)', 'O IPCA']];
-    let VIVO = null, ultimoP = null, RE = null, DT = null, CAL = null, tipo = null, qual = 'win';
+    let VIVO = null, ultimoP = null, RE = null, DT = null, CAL = null, tipo = TIPOS.map(t => t[0]).find(t => t === new URLSearchParams(location.search).get('dado')) || null, qual = 'win';
     const media = (t, k) => { const v = RE[t].map(r => r[k]).filter(x => x != null).map(Math.abs); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
     function proximo(t) {
         const ag = Date.now(), a = ((DT && DT.datas && DT.datas[t]) || []).map(x => new Date(x).getTime());
@@ -202,7 +202,7 @@
         const ord = TIPOS.map(t => [t, media(t[0], 'win'), media(t[0], 'wdo')]).sort((a, b) => b[1] - a[1]), mx = Math.max(...ord.flatMap(o => [o[1], o[2]]));
         const dia = d && ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d.getDay()];
         box.innerHTML = `<div class="ww-q-prox"><p class="ww-rot">Próxima divulgação</p><h3>${T[2]}</h3>${p ? `<p class="ww-q-data">${dia}, ${LX.brShort(d)}, às ${hh(minDia(p / 1000))} de Brasília</p><div class="ww-conta" id="ww-q-conta"></div>` : '<p class="ww-q-data">Data ainda não confirmada no calendário oficial.</p>'}
-                <p class="ww-frase">${T[3]} mexeu em média ${LX.pct(md)} no ${onde}, para cima ou para baixo.</p>${eq ? `<p class="ww-eq">${eq}</p>` : ''}<p class="ww-eq" id="ww-q-hoje" hidden></p></div>
+                <p class="ww-frase">${T[3]} mexeu em média ${LX.pct(md)} no ${onde}, para cima ou para baixo.</p>${eq ? `<p class="ww-eq">${eq}</p>` : ''}<p class="ww-eq" id="ww-q-hoje" hidden></p>${tipo === 'payroll' ? '<a class="ww-q-rev" href="revisao-payroll.html">Ver os últimos payrolls minuto a minuto</a>' : ''}</div>
             <div class="ww-q-hist"><div class="ww-q-ht"><h3>${qual === 'win' ? 'Ibovespa' : 'Dólar'} nas últimas ${L.length} divulgações</h3><div class="ww-chips" role="group" aria-label="Medir em"><button type="button" data-q="win" aria-pressed="${qual === 'win'}">Ibovespa</button><button type="button" data-q="wdo" aria-pressed="${qual === 'wdo'}">Dólar</button></div></div><div class="ww-q-barras"></div></div>
             <div class="ww-q-peso"><h3>Qual dado mexe mais</h3><div class="ww-leg"><span><i class="ibv q"></i>Ibovespa</span><span><i class="dol q"></i>Dólar</span></div>${ord.map(o => `<button type="button" data-t="${o[0][0]}" aria-pressed="${o[0][0] === tipo}"><span>${o[0][1]}</span><span class="ww-pb"><i class="ibv" style="--w:${(o[1] / mx).toFixed(3)}"></i><b>${LX.pct(o[1])}</b></span><span class="ww-pb"><i class="dol" style="--w:${(o[2] / mx).toFixed(3)}"></i><b>${LX.pct(o[2])}</b></span></button>`).join('')}</div>`;
         conta(); reagiu();
