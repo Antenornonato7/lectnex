@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T07:50:00-03:00",
+  "atualizado_em": "2026-12-30T12:41:00-03:00",
   "eventos": [
     {
       "data": "2026-12-30",
@@ -9,7 +9,7 @@
       "importancia": 1,
       "anterior": "déficit primário de R$ 49,1 bi (out)",
       "consenso": null,
-      "resultado": null,
+      "resultado": "déficit primário de R$ 12,4 bi; dívida bruta em 83,6% do PIB",
       "impacto": {
         "di": "volatil"
       },
@@ -24,15 +24,18 @@
       "evento": "Novo Caged — emprego formal (nov)",
       "importancia": 2,
       "anterior": "+3.271 vagas (out)",
-      "consenso": null,
-      "resultado": null,
+      "consenso": "+27,5 mil vagas (mediana Projeções Broadcast)",
+      "resultado": "−12.751 vagas",
       "impacto": {
         "di": "volatil",
         "wdo": "volatil"
       },
       "nota": "Itaú projeta 25 mil vagas (17 mil com ajuste sazonal), segundo a IstoÉ Dinheiro. Outubro teve o pior saldo para o mês desde 2020; nova fraqueza pode aliviar os DIs curtos.",
       "tipo": "caged",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Emprego formal mais fraco que o esperado costuma reforçar apostas de juros menores e aliviar os DIs curtos."
+      }
     },
     {
       "data": "2026-12-30",
@@ -40,15 +43,18 @@
       "pais": "US",
       "evento": "PMI de Chicago (dez)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "57,4 (nov)",
       "consenso": null,
-      "resultado": null,
+      "resultado": "53,9",
       "impacto": {
         "wdo": "volatil"
       },
       "nota": "Termômetro da indústria do Meio-Oeste americano; sai às 9h45 de Nova York.",
       "tipo": "pmi-chicago",
-      "surpresa": null
+      "surpresa": {
+        "direcao": "abaixo",
+        "reacao": "Indústria americana mais fraca que o previsto costuma pesar no DXY e nos Treasuries, o que tende a aliviar o WDO."
+      }
     },
     {
       "data": "2026-12-30",
