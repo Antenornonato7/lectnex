@@ -23,7 +23,7 @@
                 const a = A[x.ticker], dia = diaDe(quando); if (!a || x.preco == null || !dia || dia < a.h) return;
                 const k = x.preco / a.p; if (!(k > .5 && k < 2)) return;   // desdobramento ou erro: fica a série diária
                 ['s', 'm'].forEach(c => { if (a[c] != null) a[c] = +(((1 + a[c] / 100) * k - 1) * 100).toFixed(2); });
-                a.p = x.preco; if (x.var_pct != null) a.d = x.var_pct; if (x.vol != null && (dia > a.h || x.vol > a.v)) a.v = x.vol;
+                a.p = x.preco; if (x.var_pct != null) a.d = x.var_pct; if (x.vol != null && (dia > a.h || !a.v || x.vol > a.v)) a.v = x.vol;
                 a.x = Math.max(a.x, x.preco); a.n = Math.min(a.n, x.preco); a.h = dia;
             };
             (cot.mapa || []).forEach(x => usa(x, cot.mapa_em)); (cot.outras || []).forEach(x => usa(x, x.hora || cot.outras_em)); (cot.itens || []).forEach(x => usa(x, x.hora || cot.atualizado_em));
@@ -49,11 +49,11 @@
     function forca() {
         const L = ibov(); if (!amp || !L.length) return;
         const barra = (rot, a, ta, b, tb, meio, sub) => { const T = a + b + (meio || 0) || 1; return `<div><p>${rot}</p><div class="bn-barra" aria-hidden="true"><i class="s" style="width:${(100 * a / T).toFixed(1)}%"></i>${meio ? `<i class="e" style="width:${(100 * meio / T).toFixed(1)}%"></i>` : ''}<i class="c"></i></div><p class="bn-leg"><span><strong>${LX.num(a, 0)}${sub}</strong> ${ta}</span><span><strong>${LX.num(b, 0)}${sub}</strong> ${tb}</span></p></div>`; };
-        const din = f => L.reduce((s, x) => s + (f(x[1]) ? x[1].p * x[1].v : 0), 0), up = din(a => a.d > 0), T = din(() => true), pu = T ? Math.round(100 * up / T) : 0;
+        const C = L.filter(x => x[1].v), cheio = C.length >= .9 * L.length, din = f => C.reduce((s, x) => s + (f(x[1]) ? x[1].p * x[1].v : 0), 0), up = din(a => a.d > 0), T = din(() => true), pu = T ? Math.round(100 * up / T) : 0;
         const i = cot && (cot.itens || []).find(x => x.ticker === 'IBOV');
         $('bn-forca').innerHTML = barra('Ações do Ibovespa no dia', amp.sobem, 'sobem', amp.caem, 'caem', amp.estaveis, '')
             + barra('Preço contra a média de 200 pregões', amp.acima_mm200, 'acima', amp.com_mm200 - amp.acima_mm200, 'abaixo', 0, '')
-            + (T ? barra(`Dinheiro negociado: ${reais(T)}`, pu, 'nas que subiram', 100 - pu, 'nas outras', 0, '%') : '');
+            + (T && C.length >= .5 * L.length ? barra(cheio ? `Dinheiro negociado: ${reais(T)}` : 'Dinheiro negociado', pu, 'nas que subiram', 100 - pu, 'nas outras', 0, '%') : '');
         $('bn-ibov').innerHTML = i ? `Ibovespa <strong>${LX.num(i.preco, 0)}</strong> <b class="${cor(i.var_pct)}">${pct(i.var_pct)}</b><span>${quando()}</span>` : quando();
     }
 
@@ -65,9 +65,9 @@
     // treemap "squarified" (Bruls et al.): itens com v dentro do retângulo r
     function encaixa(itens, r) {
         const out = [], tot = itens.reduce((a, b) => a + b.v, 0); if (!tot || r.w <= 0 || r.h <= 0) return out;
-        const k = r.w * r.h / tot, L = itens.map(i => Object.assign({}, i, { a: i.v * k })).sort((a, b) => b.a - a.a); let { x, y, w, h } = r, fila = [];
-        const pior = (f, l) => { const s = f.reduce((a, b) => a + b.a, 0); return Math.max(l * l * f[0].a / (s * s), s * s / (l * l * f[f.length - 1].a)); };
-        const poe = f => { const s = f.reduce((a, b) => a + b.a, 0); if (w >= h) { const c = s / h; let cy = y; f.forEach(i => { out.push(Object.assign(i, { x, y: cy, w: c, h: i.a / c })); cy += i.a / c; }); x += c; w -= c; } else { const c = s / w; let cx = x; f.forEach(i => { out.push(Object.assign(i, { x: cx, y, w: i.a / c, h: c })); cx += i.a / c; }); y += c; h -= c; } };
+        const k = r.w * r.h / tot, L = itens.map(i => Object.assign({}, i, { ar: i.v * k })).sort((a, b) => b.ar - a.ar); let { x, y, w, h } = r, fila = [];
+        const pior = (f, l) => { const s = f.reduce((a, b) => a + b.ar, 0); return Math.max(l * l * f[0].ar / (s * s), s * s / (l * l * f[f.length - 1].ar)); };
+        const poe = f => { const s = f.reduce((a, b) => a + b.ar, 0); if (w >= h) { const c = s / h; let cy = y; f.forEach(i => { out.push(Object.assign(i, { x, y: cy, w: c, h: i.ar / c })); cy += i.ar / c; }); x += c; w -= c; } else { const c = s / w; let cx = x; f.forEach(i => { out.push(Object.assign(i, { x: cx, y, w: i.ar / c, h: c })); cx += i.ar / c; }); y += c; h -= c; } };
         while (L.length) { const l = Math.min(w, h); if (!fila.length || pior(fila.concat(L[0]), l) <= pior(fila, l)) fila.push(L.shift()); else { poe(fila); fila = []; } }
         if (fila.length) poe(fila); return out;
     }
@@ -86,16 +86,16 @@
         const S = {}; L.forEach(x => { (S[x.st] = S[x.st] || []).push(x); });
         const setores = encaixa(Object.entries(S).map(([k, l]) => ({ k, l, v: l.reduce((a, b) => a + b.v, 0) })), { x: 0, y: 0, w: W, h: H });
         box.innerHTML = setores.map(s => {
-            const top = !setor && s.h > 54 && s.w > 44 ? 24 : 0, m = top ? mediaDe(s.l, per) : null;
+            const top = !setor && s.h > 54 && s.w > 34 ? 24 : 0, m = top ? mediaDe(s.l, per) : null;
             return (top ? `<button type="button" class="bn-set" data-set="${esc(s.k)}" title="${esc(s.k)}: ver o setor inteiro" style="left:${s.x}px;top:${s.y}px;width:${s.w - G}px"><span>${esc(s.k)}</span>${s.w > 150 && m != null ? `<b class="${cor(m)}">${pct(m, 1)}</b>` : ''}</button>` : '')
                 + encaixa(s.l, { x: s.x, y: s.y + top, w: s.w, h: s.h - top }).map(t => {
-                    const p = t.a[per], w = t.w - G, h = t.h - G, f = Math.min(30, (w - 6) / (t.t.length * .66), h * .36), le = f >= 8.5 && h >= 15, var2 = le && h >= f * 2.35 && w >= 38;
+                    const p = t.a[per], w = t.w - G, h = t.h - G, f = Math.min(30, (w - 6) / (t.t.length * .72), h * .36), le = f >= 8.5 && h >= 15, var2 = le && h >= f * 2.35 && w >= 38;
                     return `<button type="button" data-mp="${t.t}" tabindex="-1" aria-label="${t.t} ${pct(p)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${Math.max(1, w).toFixed(1)}px;height:${Math.max(1, h).toFixed(1)}px;background:${tinta(p, max)};font-size:${f.toFixed(1)}px">${le ? `<strong>${t.t}</strong>` : ''}${var2 ? `<span style="font-size:${Math.max(9.5, f * .62).toFixed(1)}px">${pct(p)}</span>` : ''}</button>`;
                 }).join('');
         }).join('');
         const um = box.querySelector('[data-mp]'); if (um) um.tabIndex = 0;   // um ponto de tabulação; as setas andam pelas ações
         const u = mediaDe(L, per);
-        $('bn-m-s').textContent = setor ? `${setor}: ${todas} ações, média de ${pct(u)} ${PER[per][0]}` : `Tamanho é o valor da empresa, cor é a variação ${PER[per][0]}`;
+        $('bn-m-s').textContent = setor ? `${setor}: ${todas} ações, média de ${pct(u)} ${PER[per][0]}` : `Tamanho: valor da empresa. Cor: variação ${PER[per][0]}.`;
         $('bn-m-nota').textContent = setor ? `Setor inteiro: as ações que negociam mais de R$ 1 milhão por dia, dentro e fora do Ibovespa. Uma por empresa.` : poucas ? `As 45 maiores das ${todas} empresas do Ibovespa. Escolha um setor para ver as outras.` : `As ${todas} empresas do Ibovespa, uma ação de cada. Toque no nome de um setor para abrir o setor inteiro.`;
         $('bn-esc').innerHTML = [-1, -.66, -.33, 0, .33, .66, 1].map((k, i) => `<i style="background:${tinta(k * max, max)}">${i === 0 ? '−' + max + '%' : i === 3 ? '0' : i === 6 ? '+' + max + '%' : ''}</i>`).join('');
     }
@@ -125,7 +125,7 @@
         const L = ibov().map(([t, a]) => Object.assign({ t }, a)); if (!L.length) return; const N = 4, on = andando();
         const quadro = (ic, tom, h, sub, linhas, vazio) => `<div class="bn-q"><h3><i class="ph-bold ${ic} ${tom}" aria-hidden="true"></i>${h}</h3><p>${sub}</p>${linhas.length ? `<ul>${linhas.map(l => `<li><button type="button" data-ac="${l[0]}" title="${esc(nome(l[0]))}"><strong>${l[0]}</strong><b class="${l[2] || ''}">${l[1]}</b></button></li>`).join('')}</ul>` : `<p class="bn-nada">${vazio}</p>`}</div>`;
         const alta = L.filter(a => a.d > 0).sort((a, b) => b.d - a.d).slice(0, N), baixa = L.filter(a => a.d < 0).sort((a, b) => a.d - b.d).slice(0, N);
-        const vol = L.filter(a => a.vm && a.v / a.vm >= 1.3).sort((a, b) => b.v / b.vm - a.v / a.vm).slice(0, N);
+        const vol = L.filter(a => a.vm && a.v && a.v / a.vm >= 1.3).sort((a, b) => b.v / b.vm - a.v / a.vm).slice(0, N);
         const ext = L.map(a => { const x = (1 - a.p / a.x) * 100, n = (a.p / a.n - 1) * 100; return x < n ? { t: a.t, k: x, r: 'máxima', c: 'bo-pos' } : { t: a.t, k: n, r: 'mínima', c: 'bo-neg' }; }).filter(a => a.k < 5).sort((a, b) => a.k - b.k).slice(0, N);
         const porEmp = ins ? Object.entries(ins.empresas).map(([id, e]) => [id, (e.meses.find(m => m.mes === ins.mes) || {}).adm || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, N) : [];
         $('bn-sinais').innerHTML = quadro('ph-trend-up', 'bo-pos', 'Maiores altas', 'variação no dia', alta.map(a => [a.t, pct(a.d), 'bo-pos']), 'Nenhuma ação sobe agora.')
@@ -154,7 +154,7 @@
         $('bn-funil').innerHTML = passos.map(([n, t], i) => `<li><i style="width:${Math.max(3, 100 * n / base.length).toFixed(1)}%;opacity:${(.5 + .5 * (i + 1) / passos.length).toFixed(2)}"></i><span><strong>${n}</strong> ${esc(t)}</span></li>`).join('');
         const N = 8, V = tudo ? L : L.slice(0, N), ano = base.length ? base[0].ano : '';
         $('bn-n').textContent = L.length === 1 ? '1 empresa passou' : `${L.length} empresas passaram`;
-        $('bn-col-cr').textContent = `Lucro x ${ano}`; $('bn-c-lucro-s').textContent = `12 meses mais de 10% acima de ${ano}`;
+        $('bn-col-cr').textContent = `Lucro x ${ano}`; $('bn-c-lucro-s').textContent = `mais de 10% acima de ${ano}`;
         $('bn-lista').innerHTML = V.map(e => { const a = A[e.tk], o = e.tks.filter(t => t !== e.tk && A[t]), y = dy(e);
             return `<li><button type="button" data-ac="${e.tk}"><span class="n"><strong>${e.tk}</strong><span>${esc(e.n)}${o.length ? ` · também ${o.join(', ')}` : ''}</span></span><span class="g">${riscos(e.l)}</span><span class="v"><em>Lucro</em><b class="${e.cr == null ? 'bo-neu' : cor(e.cr)}">${cresce(e)}</b></span><span class="v"><em>Dívida</em><b>${divida(e)}</b></span><span class="v"><em>Dividendo</em><b>${y == null ? '—' : LX.num(y, 1) + '%'}</b></span><span class="p"><b>R$ ${LX.num(a.p)}</b></span></button></li>`; }).join('');
         $('bn-vazio').hidden = !!L.length; $('bn-mais').hidden = L.length <= N; $('bn-mais').textContent = tudo ? 'Mostrar menos' : `Mostrar as ${L.length} empresas`;

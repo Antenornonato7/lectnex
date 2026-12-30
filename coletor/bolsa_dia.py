@@ -85,7 +85,7 @@ def barras(res):
     m = res.get('meta') or {}
     p, t = m.get('regularMarketPrice'), m.get('regularMarketTime')
     dia = datetime.fromtimestamp(t, BRT).date().isoformat() if p and t else ''
-    if out and dia > out[-1]['d'] and m.get('regularMarketVolume'):   # de madrugada o Yahoo ainda não fechou a barra do último pregão
+    if out and dia > out[-1]['d']:   # de madrugada o Yahoo já tem o preço do último pregão, mas a barra dele vem vazia e sem volume
         out.append({'d': dia, 'c': p, 'h': p, 'l': p, 'v': 0})
     if out and dia == out[-1]['d']:
         b = out[-1]
@@ -101,14 +101,14 @@ def proventos(res, desde):
 
 
 def resumir(bs, div=None):
-    """Uma ação: p preço, d/s/m variação em % no dia, em 5 e em 21 pregões, v volume do dia (ações), vm média dos 20 pregões
+    """Uma ação: p preço, d/s/m variação em % no dia, em 5 e em 21 pregões, v volume do dia (ações; None quando a fonte ainda não deu), vm média dos 20 pregões
     anteriores, x/n máxima e mínima de um ano, h dia do último negócio, div proventos por ação em 12 meses (R$)."""
     if len(bs) < 2:
         return None
     u = bs[-1]
     var = lambda k: round((u['c'] / bs[-1 - k]['c'] - 1) * 100, 2) if len(bs) > k and bs[-1 - k]['c'] else None
     ant = [b['v'] for b in bs[-1 - VOLUME:-1]]
-    r = {'p': round(u['c'], 2), 'd': var(1), 's': var(SEMANA), 'm': var(MES), 'v': int(u['v']),
+    r = {'p': round(u['c'], 2), 'd': var(1), 's': var(SEMANA), 'm': var(MES), 'v': int(u['v']) or None,
          'vm': int(sum(ant) / len(ant)) if len(ant) == VOLUME else None, 'x': round(max(b['h'] for b in bs), 2), 'n': round(min(b['l'] for b in bs), 2), 'h': u['d']}
     if div is not None:
         r['div'] = div
