@@ -15,6 +15,9 @@ def medir(t):
     d = ler(t if t in PM else t + '.SA')
     if not d or 'timestamp' not in d: return t, None
     q = d['indicators']['quote'][0]; m = d['meta']; L = [(a, o, h, l, c, v) for a, o, h, l, c, v in zip(d['timestamp'], q['open'], q['high'], q['low'], q['close'], q['volume']) if c]
+    # de madrugada a barra do último pregão vem vazia: vale a cotação do próprio Yahoo, com o dia dela
+    dd = lambda a: time.strftime('%Y-%m-%d', time.gmtime(a - 10800)); rt = m.get('regularMarketTime')
+    if rt and m.get('regularMarketPrice') and L and dd(rt) > dd(L[-1][0]): x = m['regularMarketPrice']; L.append((rt, m.get('regularMarketOpen') or L[-1][4], m.get('regularMarketDayHigh') or max(x, L[-1][4]), m.get('regularMarketDayLow') or min(x, L[-1][4]), x, m.get('regularMarketVolume') or 0))
     c = [x[4] for x in L]; v = [x[5] or 0 for x in L]; p = c[-1]
     if len(c) < 30: return t, None
     r = lambda n: round((p / c[-1 - n] - 1) * 100, 2) if len(c) > n else round((p / c[0] - 1) * 100, 2)
