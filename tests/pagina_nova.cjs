@@ -35,7 +35,8 @@ const confere = (nome, ok, extra) => { console.log(`${ok ? 'ok  ' : 'ERRO'} ${no
     await ir('macro.html'); await ir('acoes.html');
     const aberta = await c.newPage(); await aberta.goto(U + 'futuros.html'); await aberta.waitForTimeout(400);
     pedidos.length = 0; await ir('macro.html');
-    confere('sem publicação nova, a página só é conferida (304, sem baixar de novo)', pedidos.some(([u, s]) => u === '/macro.html' && s === 304) && !pedidos.some(([u, s]) => u === '/macro.html' && s === 200));
+    // o WebKit do Playwright não guarda cópia nenhuma (nem reproduz o defeito): lá só conferimos que o resto funciona
+    if (process.argv[2] !== 'webkit') confere('sem publicação nova, a página só é conferida (304, sem baixar de novo)', pedidos.some(([u, s]) => u === '/macro.html' && s === 304) && !pedidos.some(([u, s]) => u === '/macro.html' && s === 200));
 
     marca = 'dois';
     await ir('macro.html'); confere('Agenda & Juros logo depois de publicar', await versao() === 'dois', await versao());
