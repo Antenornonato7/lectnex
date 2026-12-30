@@ -297,9 +297,12 @@
     LX.ibovComFim = function (pontos, data) {
         const u = pontos && pontos[pontos.length - 1], A = brtParts(new Date());
         if (!u || u[0] !== '17:00' || !data || (data === A.iso && A.min < LX.sessions.b3.close)) return pontos;
-        const inverno = +new Date(data + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }) === 7;
-        return inverno ? pontos.slice(0, -1).concat([['17:55', u[1]]]) : pontos;
+        return LX.invernoEUA(data) ? pontos.slice(0, -1).concat([['17:55', u[1]]]) : pontos;
     };
+    LX.invernoEUA = data => +new Date(data + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }) === 7;
+    /* Preço de ação que já inclui o leilão de fechamento (18h no inverno dos EUA, 17h no verão). Antes dele o preço ainda muda: em 29/12/2026
+       a MGLU3 estava em −20,16% às 17h46 e fechou em −19,76%. */
+    LX.precoFinal = (hora, data) => !!hora && new Date(hora) >= new Date(`${data}T${LX.invernoEUA(data) ? 18 : 17}:00:00-03:00`);
     LX.trechoSemBarras = p => p.length > 2 && (h => h(p[p.length - 1][0]) - h(p[p.length - 2][0]) > 20)(s => +s.slice(0, 2) * 60 + +s.slice(3));
     LX.SELO_PROVISORIO_TXT = 'Fechamento provisório: barra das 16h55 (Yahoo Finance). O fechamento oficial do dólar à vista chega com a Leitura do Dia da manhã seguinte.';
     LX.seloProvisorio = () => `<span class="lx-prov" title="${LX.SELO_PROVISORIO_TXT}">provisório</span>`;
