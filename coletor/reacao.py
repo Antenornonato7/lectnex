@@ -62,7 +62,7 @@ def var(bs, t0, minutos=30):
         return None, None
     # mercado fechado na hora do dado (último preço muito antes, ou primeiro preço depois muito tarde) = medido na abertura
     fechado = (t0 - antes[0]) > 15 * 60 or (depois[0] - t0) > 45 * 60
-    return round((depois[1] / antes[1] - 1) * 100, 3), fechado
+    return round((depois[1] / antes[1] - 1) * 100, 3) + 0.0, fechado  # + 0.0: sem "−0,00%" na tela
 
 
 def var_30(bs, t0, casas=2):
@@ -70,7 +70,7 @@ def var_30(bs, t0, casas=2):
     None quando não há preço antes (manchete nos primeiros 5 min do dia) ou o preço de 30 min depois ainda não saiu."""
     antes = preco_antes(bs, t0)
     depois = next((c for t, c in bs if t0 + 30 * 60 <= t + BARRA <= t0 + 40 * 60), None)
-    return round((depois / antes[1] - 1) * 100, casas) if antes and depois else None
+    return round((depois / antes[1] - 1) * 100, casas) + 0.0 if antes and depois else None
 
 
 def var_manchete(pts, t0, casas=2):
