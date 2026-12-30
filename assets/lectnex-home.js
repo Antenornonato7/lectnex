@@ -245,6 +245,7 @@
     $('ms-trocar').addEventListener('change', ev => selecionar(ev.target.value || 'IBOV'));
     LX.mesaAbrir = id => { if (!catalogo().some(x => x.id === id)) return false; selecionar(id); $('quadro').scrollIntoView({ block: 'start' }); return true; };
 
+    let desenhado = '';   // tamanho em que o gráfico de 5 min foi desenhado
     function grafico() {
         const a = atual(), box = $('ms-chart'), linhaTxt = $('ms-linha'); if (!a || $('qd-dia').hidden) return;
         const d = a.d;
@@ -262,7 +263,7 @@
             box.firstElementChild.appendChild(sc);
             box.setAttribute('aria-label', `${a.nome}: gráfico diário dos últimos 3 meses`); return;
         }
-        delete box.dataset.tv;
+        delete box.dataset.tv; desenhado = `${box.clientWidth}x${box.clientHeight}`;
         const pts = d.pontos, vals = pts.map(p => p[1]), ant = d.anterior, mnV = Math.min(...vals), mxV = Math.max(...vals);
         linhaTxt.innerHTML = a.acao
             ? `<b>${esc(a.id)}</b> <span class="lx-hm-mono">R$ ${LX.num(d.preco, 2)}</span> <span class="lx-hm-mono ${corV(d.var)}">${pctTxt(d.var)}</span> · <a href="acoes/${a.id.toLowerCase()}.html">página da ação ›</a>`
@@ -543,7 +544,9 @@
     LX.manterFresco(() => LX.dados('calendario', true).then(c => { if (c) { MKT.cal = c; agenda(); } }), 5 * 6e4);
     LX.manterFresco(() => Promise.all([LX.dados('cotacoes', true), buscarSeries(true), pegar('data/abertura.json')]).then(([c, , a]) => { if (c) MKT.cot = c; if (a) MKT.abertura = a; mercado(); }), 2 * 6e4);
     LX.manterFresco(() => Promise.all([LX.dados('amplitude', true), LX.dados('leitura', true), pegar('data/ptax.json'), buscarNotas()]).then(([x, l, p]) => { if (x) MKT.amp = x; if (l) MKT.leitura = l; if (p) MKT.ptax = p; tenta(termometro, leitura, contratos); }), 10 * 6e4);
-    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => tenta(grafico), 150); });
+    // O quadro estica com a coluna da Leitura e encolhe quando a fonte ou o texto dela termina de chegar. Desenhado antes disso, o gráfico ficava
+    // maior que o espaço e as horas caíam atrás dos botões: mudou o tamanho do espaço, redesenha.
+    let rz; new ResizeObserver(() => { const b = $('ms-chart'); if (b.dataset.tv || !b.clientWidth || desenhado === `${b.clientWidth}x${b.clientHeight}`) return; clearTimeout(rz); rz = setTimeout(() => tenta(grafico), 60); }).observe($('ms-chart'));
     document.addEventListener('lx:theme', () => { const b = $('ms-chart'); if (b.dataset.tv) { delete b.dataset.tv; tenta(grafico); } });
     ligarPush();
 })();
