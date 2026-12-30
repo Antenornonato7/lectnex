@@ -50,6 +50,7 @@ const num = t => parseFloat(t.replace(/[^\d,−-]/g, '').replace('−', '-').rep
         // tocar abre a ficha
         await p.locator('.bn-q [data-ac]').first().click(); await p.waitForTimeout(900); const alvo = await p.locator('.bn-q [data-ac]').first().getAttribute('data-ac');
         ok(await tx(p, '#st-ticker') === alvo && new URL(p.url()).searchParams.get('ticker') === alvo && /R\$ \d/.test(await tx(p, '#st-price')), `${t}: tocar em ${alvo} abre a ficha com preço`);
+        { const m = (await tx(p, '#peers-title')).match(/^(.*) ([+−]?[\d,]+%) ›$/), h = m && await p.locator(`[data-set="${m[1]}"] b`).allInnerTexts(); ok(m && (!h.length || Math.abs(num(h[0]) - num(m[2])) <= .06), `${t}: média do setor na ficha igual à do mapa (${m && m[0]})`); }
         const topo = await p.locator('#ficha').evaluate(e => e.getBoundingClientRect().top); ok(topo > -5 && topo < 460, `${t}: a tela vai até a ficha`); await p.context().close();
     }
     { // teclado no mapa e ação fora do Ibovespa

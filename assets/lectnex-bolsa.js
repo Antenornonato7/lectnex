@@ -72,7 +72,7 @@
         if (fila.length) poe(fila); return out;
     }
     // uma ação por empresa (a mais negociada). Sem setor: as do Ibovespa. Com setor: todas dele que negociam bem.
-    function doMapa() {
+    function doMapa(setor) {
         const M = {}; Object.entries(A).forEach(([t, a]) => {
             if (!a.mc || !a.st || (setor ? a.st !== setor || !(a.ibov || liq(a) >= LIQ) : !a.ibov)) return;
             const e = firma[t], k = e ? e.tks[0] : t, v = M[k]; if (!v || liq(a) > liq(v.a)) M[k] = { t, a, st: a.st, v: a.mc };
@@ -81,12 +81,12 @@
     }
     const mediaDe = (L, c) => { const l = L.filter(x => x.a[c] != null), s = l.reduce((a, x) => a + x.v, 0); return s ? l.reduce((a, x) => a + x.a[c] * x.v, 0) / s : null; };
     function mapa() {
-        let L = doMapa(); const W = box.clientWidth, H = box.clientHeight, G = 2, max = PER[per][1]; if (!L.length || !W) return;
+        const TODAS = doMapa(setor); let L = TODAS; const W = box.clientWidth, H = box.clientHeight, G = 2, max = PER[per][1]; if (!L.length || !W) return;
         const todas = L.length, poucas = !setor && cel.matches; if (poucas) L = L.slice(0, 45);
         const S = {}; L.forEach(x => { (S[x.st] = S[x.st] || []).push(x); });
         const setores = encaixa(Object.entries(S).map(([k, l]) => ({ k, l, v: l.reduce((a, b) => a + b.v, 0) })), { x: 0, y: 0, w: W, h: H });
         box.innerHTML = setores.map(s => {
-            const top = !setor && s.h > 40 && s.w > 34 ? 24 : 0, m = top ? mediaDe(s.l, per) : null;
+            const top = !setor && s.h > 40 && s.w > 34 ? 24 : 0, m = top ? mediaDe(TODAS.filter(x => x.st === s.k), per) : null;
             return (top ? `<button type="button" class="bn-set" data-set="${esc(s.k)}" title="${esc(s.k)}: ver o setor inteiro" style="left:${s.x}px;top:${s.y}px;width:${s.w - G}px"><span>${esc(s.k)}</span>${s.w > 150 && m != null ? `<b class="${cor(m)}">${pct(m, 1)}</b>` : ''}</button>` : '')
                 + encaixa(s.l, { x: s.x, y: s.y + top, w: s.w, h: s.h - top }).map(t => {
                     const p = t.a[per], w = t.w - G, h = t.h - G, f = Math.min(30, (w - 6) / (t.t.length * .72), h * .36), le = f >= 8.5 && h >= 15, var2 = le && h >= f * 2.35 && w >= 38;
@@ -94,7 +94,7 @@
                 }).join('');
         }).join('');
         const um = box.querySelector('[data-mp]'); if (um) um.tabIndex = 0;   // um ponto de tabulação; as setas andam pelas ações
-        const u = mediaDe(L, per);
+        const u = mediaDe(TODAS, per);
         $('bn-m-s').textContent = setor ? `${setor}: ${todas} ações, média de ${pct(u)} ${PER[per][0]}` : `Tamanho: valor da empresa. Cor: variação ${PER[per][0]}.`;
         $('bn-m-nota').textContent = setor ? `Setor inteiro: as ações que negociam mais de R$ 1 milhão por dia, dentro e fora do Ibovespa. Uma por empresa.` : poucas ? `As 45 maiores das ${todas} empresas do Ibovespa. Escolha um setor para ver as outras.` : `As ${todas} empresas do Ibovespa, uma ação de cada. Toque no nome de um setor para abrir o setor inteiro.`;
         $('bn-esc').innerHTML = [-1, -.66, -.33, 0, .33, .66, 1].map((k, i) => `<i style="background:${tinta(k * max, max)}">${i === 0 ? '−' + max + '%' : i === 3 ? '0' : i === 6 ? '+' + max + '%' : ''}</i>`).join('');
@@ -177,7 +177,7 @@
     /* Para a ficha da ação: preço e setor de qualquer ação com balanço, média do setor e abrir o setor no mapa */
     LX.bolsa = {
         acao: t => A[t] || null, nome,
-        media: s => { const L = Object.entries(A).filter(x => x[1].st === s && x[1].ibov && x[1].mc).map(x => ({ a: x[1], v: x[1].mc })); return mediaDe(L, 'd'); },
+        media: s => mediaDe(doMapa('').filter(x => x.st === s), 'd') ?? mediaDe(doMapa(s), 'd'),   // a mesma conta do mapa
         abreSetor: s => { trocaSetor([...$('bn-setor').options].some(o => o.value === s) ? s : ''); $('mapa').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
         pronto: ler(false).then(() => { pronto = true; pinta(); })
     };
