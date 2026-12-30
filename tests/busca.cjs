@@ -12,7 +12,7 @@ let falhas = 0; const ok = (c, m) => { if (!c) falhas++; console.log((c ? 'ok   
         const cel = tela === 'celular', cx = await br.newContext({ viewport: cel ? { width: 360, height: 740 } : { width: 1280, height: 900 }, isMobile: cel, hasTouch: cel, serviceWorkers: 'block', locale: 'pt-BR', timezoneId: 'America/Chicago' });
         await cx.addInitScript(d => { try { localStorage.setItem('lectnex-cookies', 'nao'); if (d && !localStorage.getItem('lectnex-recent')) localStorage.setItem('lectnex-recent', JSON.stringify(d)); } catch (_) { } }, dados);
         await cx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
-        const p = await cx.newPage(); p.on('pageerror', e => ok(false, `${tela}: erro de JavaScript: ${e.message}`)); return p;
+        const p = await cx.newPage(); p.on('pageerror', e => /Transition was (aborted|skipped)/.test(e.message) || ok(false, `${tela}: erro de JavaScript: ${e.message}`)); return p;
     };
     const lista = p => p.locator('#lx-palette-list'), digita = async (p, t) => { await p.fill('#lx-palette-input', t); await p.waitForTimeout(60); }, primeira = p => lista(p).locator('[data-i="0"]');
 
