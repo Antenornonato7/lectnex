@@ -64,6 +64,7 @@ jobs:
         run: |
           python3 tests/segredos_guarda.py
           python3 tests/medidas.py
+          python3 tests/fundamentos_pl.py
           python3 tests/coletor_cotacoes.py
           python3 tests/publicacao_parada.py
           python3 tests/monitor_feriado.py
