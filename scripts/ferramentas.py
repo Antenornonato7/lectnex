@@ -96,7 +96,7 @@ TODAS = {
     'venc': ('vencimento-mini-indice-mini-dolar.html', 'Vencimento do WIN e do WDO', 'Datas, último pregão e contrato vigente', 'ph-calendar-check'),
     'ponto': ('valor-do-ponto-mini-indice-mini-dolar.html', 'Valor do ponto: WIN e WDO', 'Converta pontos em reais', 'ph-coins'),
     'ir': ('calculadora-ir-day-trade.html', 'Calculadora de IR day trade', 'Imposto do mês e valor do DARF', 'ph-receipt'),
-    'risco': ('futuros.html#risco', 'Calculadora de risco', 'Contratos, stop e alvo por operação', 'ph-shield-check'),
+    'risco': ('risco-diario.html#risco', 'Calculadora de risco', 'Contratos, stop e alvo por operação', 'ph-shield-check'),
 }
 
 
@@ -210,7 +210,7 @@ pagina(
                     <li>Pague o restante em um <strong>DARF com código 6015</strong> até o último dia útil do mês seguinte.</li>
                 </ol>
                 <p><strong>Exemplo:</strong> lucro bruto de R$ 3.500 e custos de R$ 120 dão lucro líquido de R$ 3.380. Imposto de 20%: R$ 676. Com R$ 33,80 de IRRF já retido, o DARF é de R$ 642,20.</p>
-                <p>DARF abaixo de R$ 10 não é pago: o valor acumula para o mês seguinte. Em mês de prejuízo não há imposto, e o prejuízo fica guardado para abater lucros futuros. Para controlar isso mês a mês, o <a href="futuros.html#diario" class="text-lect-teal underline">Diário de Trades</a> calcula o DARF sozinho a partir das suas operações.</p>
+                <p>DARF abaixo de R$ 10 não é pago: o valor acumula para o mês seguinte. Em mês de prejuízo não há imposto, e o prejuízo fica guardado para abater lucros futuros. Para controlar isso mês a mês, o <a href="risco-diario.html#diario" class="text-lect-teal underline">Diário de Trades</a> calcula o DARF sozinho a partir das suas operações.</p>
             </section>''',
     [('Day trade tem isenção de R$ 20 mil?', 'Não. A isenção para vendas de até R$ 20 mil no mês vale só para operações comuns com ações no mercado à vista. Day trade paga 20% sobre qualquer lucro, e futuros como mini índice e mini dólar não têm isenção em nenhuma modalidade.'),
      ('Qual é o código do DARF de day trade?', 'Código 6015, para pessoa física. O vencimento é o último dia útil do mês seguinte ao do lucro.'),
@@ -277,7 +277,7 @@ pagina(
                 <p><strong>Mini índice:</strong> o contrato vale a pontuação do Ibovespa futuro multiplicada por R$ 0,20. Com o índice a 130.000 pontos, 1 contrato representa R$ 26.000. O preço anda de 5 em 5 pontos, então a menor variação (o tick) vale R$ 1,00 por contrato.</p>
                 <p><strong>Mini dólar:</strong> o contrato tem tamanho de US$ 10.000 e é cotado em reais por mil dólares. Com o dólar a R$ 5,40, a cotação é 5.400 pontos e 1 contrato representa R$ 54.000. O preço anda de 0,5 em 0,5 ponto, e cada tick vale R$ 5,00 por contrato.</p>
                 <p><strong>Os contratos cheios valem 5 vezes mais:</strong> no índice cheio (IND) cada ponto vale R$ 1,00, e no dólar cheio (DOL), R$ 50,00.</p>
-                <p>O valor em reais é bruto: dele ainda saem os custos da operação e o imposto de 20% sobre o lucro do mês no day trade. Para definir quantos contratos operar sem arriscar demais, use a <a href="futuros.html#risco" class="text-lect-teal underline">calculadora de risco</a>.</p>
+                <p>O valor em reais é bruto: dele ainda saem os custos da operação e o imposto de 20% sobre o lucro do mês no day trade. Para definir quantos contratos operar sem arriscar demais, use a <a href="risco-diario.html#risco" class="text-lect-teal underline">calculadora de risco</a>.</p>
             </section>''',
     [('Quanto vale 1 ponto do mini índice?', 'R$ 0,20 por contrato. Como o preço anda de 5 em 5 pontos, a menor variação possível vale R$ 1,00 por contrato.'),
      ('Quanto vale 1 ponto do mini dólar?', 'R$ 10,00 por contrato. O preço anda de 0,5 em 0,5 ponto, então cada tick vale R$ 5,00 por contrato.'),
