@@ -112,7 +112,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 
 - Workflow **Reação aos dados** (`coletor/reacao.py`): dias úteis 12h41 e 19h41 mede a variação do Ibovespa à vista (proxy do WIN) e do dólar à vista (proxy do WDO) nos 30 min após cada dado com resultado → `data/reacoes.json`. O preço "de antes" é o da barra de 5 min que termina até a hora do dado; a barra que começa nessa hora já traz a reação (`preco_antes`, usado também nas manchetes e no fechamento; teste em `tests/reacao_barras.py`). Até 30/12/2026 a conta usava a barra errada: `coletor/refazer_reacoes.py` refez os números, e a cópia dos antigos está em `data/arquivo/reacoes-conta-antiga.json`. Cotações de 5 min do Yahoo Finance (host query2; o query1 bloqueia o GitHub). Guarda só a variação calculada. O agrupamento usa o campo `tipo` do calendário (lista no manual da Leitura).
 
-## Revisão do Pregão (revisao-payroll.html, revisao-cpi.html e revisao-ipca.html, 30/12/2026)
+## Revisão do Pregão (revisao-payroll.html, revisao-cpi.html, revisao-ipca.html e revisao-fed.html, 30/12/2026)
 
 - Fase 1: só o payroll, dentro da aba Notícias. `scripts/revisao_dado.py` (no workflow **Reação aos dados**) grava `data/revisao-payroll.json` com as últimas
   8 divulgações que têm preço de 5 min (`data/dias` e `data/sim`), usando `preco_antes` e `var` de `coletor/reacao.py`. O dado do dia entra depois do fechamento.
@@ -124,6 +124,9 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
   virava o fechamento da véspera. Conserto: `coletor/noticias.py` guarda também `dolar.antes` (8h às 9h, fora de `pontos`, que é o gráfico do dia) e
   `revisao_dado.py` usa esse preço. Em 12/11 e 11/12 (e nos IPCA-15 de 26/11 e 23/12) o `antes` foi reposto do Yahoo em 30/12; 11/9 e 9/10 não têm mais como:
   ficam sem linha e sem 5 min (`dolar_sem_linha`), com os 30 min medidos no dia (`data/reacoes.json`).
+- Fase 4: Fed (`revisao-fed.html`, `data/revisao-fomc.json`). É decisão de juros, não número contra consenso: a cor é pela decisão (subiu, manteve,
+  cortou; `decisao()` em `scripts/revisao_dado.py` grava `grupo`), e a coluna "Saiu" vira "Decisão". Quando sai às 16h (horário de inverno dos EUA),
+  a linha vai só até o fechamento do dia e a data fica ao lado do fim dela. O Copom (18h30, tudo fechado) pede outro desenho e ficou de fora.
 - Ibovespa com a Bolsa fechada na hora do dado: o preço de antes é a última barra da véspera (16h55), como em `reacao.py`, e não o `anterior` do arquivo
   (fechamento oficial, depois do leilão). Com o `anterior` os 30 min não batiam com os já publicados (12/11: −0,52% contra −0,65%).
 - Para outro dado: tipo em `ASSUNTO` no script, nome em `N`, cópia da página com `data-tipo`, `ABA_DA_PAGINA` e busca no núcleo, `REV` em `lectnex-winwdo.js`, atalho em `hoje.html`, sitemap, listas dos testes e o `git add` de `reacao.yml`.
