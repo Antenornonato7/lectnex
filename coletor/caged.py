@@ -9,8 +9,8 @@ CC BY-ND 3.0, por isso o nome da fonte vai junto do número. Só olha em dia de 
 
 O número só sai se tudo bater; qualquer dúvida devolve None e a página segue em "aguardando o número":
   1. a página já é a do mês que a agenda espera ("(nov)" no nome do evento) e o PDF está na pasta desse mês;
-  2. o PDF traz o quadro desse mês (em dezembro vem antes o quadro do ano inteiro, que não serve);
-  3. saldo = admissões − desligamentos, exato.
+  2. o PDF traz o relatório desse mês (em dezembro vem antes o do ano inteiro, que não serve);
+  3. saldo = admissões − desligamentos, exato, e o mesmo total aparece em pelo menos dois lugares do PDF (frase e tabelas).
 
 Uso: python3 coletor/caged.py --hoje   sai com 0 se hoje tem Caged na agenda (o workflow só instala o leitor de PDF nesse caso)
      python3 coletor/caged.py          busca o mês que está na página agora e mostra o que leu, sem gravar nada
@@ -92,23 +92,32 @@ def inteiro(s):
 
 
 def ler_sumario(texto, ref):
-    """{'saldo', 'admissoes', 'desligamentos'} do quadro do mês, ou None se algo não bate."""
+    """{'saldo', 'admissoes', 'desligamentos'} do mês, ou None se algo não bate.
+
+    O PDF dá o mesmo total em três lugares: na frase de abertura e no total das tabelas por setor e por estado. Vale o que fecha a
+    conta e aparece igual em pelo menos dois. A frase sozinha não basta: a de março de 2026 saiu com 288.208 no lugar de 228.208."""
     ano, mes = ref
     t = re.sub(r'\s+', ' ', sem_acento(texto))
-    quadros = re.split(r'(?=referencia ?:)', t)
-    do_mes = [q for q in quadros if re.match(rf'referencia ?: ?{MESES[mes - 1]} de {ano}\b', q)]
-    N = r'([+\-−–]? ?\d[\d.]*)'
-    lidos = set()
-    for q in do_mes:
-        m = re.search(rf'saldo de {N} (?:postos|empregos|vagas).{{0,120}}?decorreu de {N} admiss[a-z]+ e (?:de )?{N} desligamentos', q)
-        if m:
-            lidos.add(tuple(inteiro(x) for x in m.groups()))
-    if len(lidos) != 1:
+    t = re.sub(r'([a-z])- ([a-z])', r'\1\2', t)         # palavra quebrada no fim da linha: "decor- reu"
+    t = re.sub(r'(\d) ?\. ?(\d{3})(?!\d)', r'\1.\2', t)   # número quebrado pelo leitor: "2. 134.343"
+    nome, N = f'{MESES[mes - 1]} de {ano}', r'([+\-−–]? ?\d[\d.]*)'
+    # em dezembro o PDF traz antes um relatório do ano inteiro, com o próprio "Referência"
+    t = ' '.join(q for q in re.split(r'(?=referencia ?:)', t) if re.match(rf'referencia ?: ?{nome}\b', q))
+    achados = [m.groups() for m in re.finditer(rf'saldo de {N} (?:postos|empregos|vagas).{{0,120}}?decorreu de {N} admiss[a-z]+ e (?:de )?{N} desligamentos', t)][:1]
+    for tab in re.split(r'(?=periodo ?:)', t):
+        if re.match(rf'periodo ?:[ :]*{nome}\b', tab):
+            m = re.search(rf' total {N} {N} {N}(?= |$)', tab)
+            if m and 'admitidos desligados saldo' in tab[:m.start()]:
+                achados.append((m[3], m[1], m[2]))
+    votos = {}
+    for a in achados:
+        s, adm, des = (inteiro(x) for x in a)
+        if None not in (s, adm, des) and adm - des == s and 0 < abs(s) < MAIOR and min(adm, des) > 300_000:
+            votos[s, adm, des] = votos.get((s, adm, des), 0) + 1
+    if len(votos) != 1 or max(votos.values()) < 2:
         return None
-    s, a, d = lidos.pop()
-    if None in (s, a, d) or a - d != s or not 0 < abs(s) < MAIOR or min(a, d) < 300_000:
-        return None
-    return {'saldo': s, 'admissoes': a, 'desligamentos': d}
+    s, adm, des = next(iter(votos))
+    return {'saldo': s, 'admissoes': adm, 'desligamentos': des}
 
 
 def milhar(n):
