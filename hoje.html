@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230a">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
     <link rel="stylesheet" href="assets/lectnex.css?v=20261230a">
-    <link rel="stylesheet" href="assets/lectnex-noticias.css?v=20261230b">
+    <link rel="stylesheet" href="assets/lectnex-noticias.css?v=20261230c">
 </head>
 <body data-page="hoje" class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
     <div id="lx-topbar"></div>
@@ -63,7 +63,7 @@
             <div class="nt-dupla">
                 <section class="nt-card" aria-labelledby="nt-todas-t">
                     <div class="nt-l-cab"><h2 class="nt-h2" id="nt-todas-t">Todas as manchetes</h2>
-                        <div class="nt-chips"><button type="button" class="nt-chip" data-ordem="mov" aria-pressed="true">Maior movimento</button><button type="button" class="nt-chip" data-ordem="hora" aria-pressed="false">Mais recentes</button><button type="button" class="nt-chip" id="nt-alto" aria-pressed="false">Alto impacto</button></div></div>
+                        <div class="nt-chips"><button type="button" class="nt-chip" data-ordem="mov" aria-pressed="true">Maior movimento</button><button type="button" class="nt-chip" data-ordem="hora" aria-pressed="false">Recentes</button><button type="button" class="nt-chip" id="nt-alto" aria-pressed="false">Alto impacto</button></div></div>
                     <p class="nt-l-leg"><span>Quanto andou nos 30 minutos seguintes</span><span>Ibovespa</span><span>Dólar</span></p>
                     <ol id="nt-lista" class="nt-lista"></ol>
                     <p class="nt-l-pe"><button type="button" id="nt-mais" class="nt-lk" aria-controls="nt-lista" aria-expanded="false" hidden></button><a id="nt-arq-dia" class="nt-lk" href="manchetes.html" hidden>Resumo deste dia</a></p>
@@ -78,7 +78,7 @@
 
             <section class="nt-card nt-arq" aria-labelledby="nt-arq-t">
                 <div><h2 class="nt-h2" id="nt-arq-t">Arquivo</h2><p class="nt-sub" id="nt-arq-n">Todas as manchetes desde 4/11</p></div>
-                <form action="manchetes.html" method="get" role="search"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" autocomplete="off" aria-label="Buscar no arquivo de manchetes" placeholder="Buscar assunto ou empresa"><button type="submit">Buscar</button></form>
+                <form action="manchetes.html" method="get" role="search"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" autocomplete="off" aria-label="Buscar no arquivo de manchetes" placeholder="Assunto ou empresa"><button type="submit">Buscar</button></form>
                 <div class="nt-chips"><a class="nt-chip" href="manchetes.html#copom">Copom</a><a class="nt-chip" href="manchetes.html?q=payroll">Payroll</a><a class="nt-chip" href="manchetes.html?q=petrobras">Petrobras</a></div>
             </section>
 
@@ -88,6 +88,6 @@
 
     <div id="lx-footer"></div>
     <script src="assets/lectnex-core.js?v=20261230a"></script><span id="lx-pronto" hidden></span>
-    <script src="assets/lectnex-noticias.js?v=20261230b"></script>
+    <script src="assets/lectnex-noticias.js?v=20261230c"></script>
 </body>
 </html>

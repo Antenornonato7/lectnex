@@ -98,8 +98,9 @@
     const NOMES = { ibov: 'Ibovespa', dolar: 'Dólar' };
     function dadosDaSerie() { const g = grupo(); return S.serie === 'acao' && g && g.tk ? serieAcao(g.tk) : S.m && S.m[S.serie]; }
     function grafico() {
-        const el = $('nt-graf'), g = grupo(), s = dadosDaSerie(), nome = S.serie === 'acao' ? g.tk : NOMES[S.serie], pts = (s && s.pontos) || [];
-        const val = pts.length ? pts[pts.length - 1][1] : null, fech = S.serie === 'acao' ? acaoNoDia(g.tk) : null, v = fech ? fech.var_pct : varDe(s);
+        const el = $('nt-graf'), g = grupo(), s = dadosDaSerie(), nome = S.serie === 'acao' ? g.tk : NOMES[S.serie], fech = S.serie === 'acao' ? acaoNoDia(g.tk) : null;
+        let pts = (s && s.pontos) || []; if (fech && pts.length && pts[pts.length - 1][0] >= '17:00') pts = pts.slice(0, -1).concat([[pts[pts.length - 1][0], fech.preco]]);   // o fechamento é o mesmo do número ao lado do nome
+        const val = pts.length ? pts[pts.length - 1][1] : null, v = fech ? fech.var_pct : varDe(s);
         const prov = S.serie === 'dolar' && val != null && LX.dolarProvisorio(S.m);
         $('nt-nome').innerHTML = `<b>${nome}</b>${val == null ? '' : ` <span>${S.serie === 'ibov' ? LX.num(val, 0) : 'R$ ' + LX.num(fech ? fech.preco : val, S.serie === 'dolar' ? 4 : 2)}</span> ${pc(v)}`}${prov ? ' ' + LX.seloProvisorio() : ''}`;
         $('nt-series').innerHTML = [g && g.tk && serieAcao(g.tk) ? ['acao', g.tk] : null, ['ibov', 'Ibovespa'], ['dolar', 'Dólar']].filter(Boolean).map(([k, r]) => `<button type="button" class="nt-chip" data-serie="${k}" aria-pressed="${k === S.serie}">${r}</button>`).join('');
@@ -110,7 +111,7 @@
         const L = 50, R = 14, X = t => L + (t - x0) / (x1 - x0) * (W - L - R);
         const marcas = (g ? g.itens.map((x, i) => ({ t: min(x.hora), n: i + 1, i, rot: `${hh(x.hora)}, ${x.fonte}: ${x.titulo}` })) : S.grupos.map((a, i) => ({ t: min(a.ref), n: i + 1, id: a.id, rot: `${a.nome}, manchete das ${hh(a.ref)}` })))
             .filter(k => k.t >= x0 - 5 && k.t <= xF + 5).map(k => Object.assign(k, { x: X(Math.max(x0, Math.min(k.t, xF))) }));
-        const nv = niveis(marcas.map(k => k.x), 30), topo = 16 + 28 * (marcas.length ? Math.max(...nv) + 1 : 0), pe = 26, H = (W < 520 ? 210 : 310) + topo;
+        const nv = niveis(marcas.map(k => k.x), 26), topo = 16 + 28 * (marcas.length ? Math.max(...nv) + 1 : 0), pe = 26, H = (W < 520 ? 210 : 400) + topo;
         const lo0 = Math.min(0, ...P.map(p => p[1])), hi0 = Math.max(0, ...P.map(p => p[1])), passo = [0.05, 0.1, 0.25, 0.5, 1, 2, 2.5, 5, 10].find(q => (hi0 - lo0) / q <= 4.2) || 20;
         const lo = Math.floor(lo0 / passo + 1e-9) * passo, hi = Math.max(Math.ceil(hi0 / passo - 1e-9) * passo, lo + passo), Y = q => topo + (hi - q) / (hi - lo) * (H - topo - pe);
         const em = t => { let q = P[0][1]; for (const p of P) if (p[0] <= t) q = p[1]; return q; };
@@ -124,7 +125,7 @@
         o += `<path class="nt-linha" d="${falta ? d.slice(0, corte) : d}"/>` + (falta ? `<path class="nt-linha nt-falta" d="M${d.slice(d.lastIndexOf('L', corte - 1) + 1)}"/>` : '') + marcas.map((k, i) => `<circle class="nt-ponto" data-k="${i}" cx="${k.x}" cy="${Y(em(k.t))}" r="4.5"/>`).join('') + `<circle class="nt-ult" cx="${X(xF)}" cy="${Y(P[P.length - 1][1])}" r="4.5"/></svg>`;
         el.innerHTML = o + marcas.map((k, i) => `<button type="button" class="nt-pino" data-k="${i}" ${g ? `data-item="${k.i}"` : `data-abre="${k.id}"`} style="left:${k.x - 12}px;top:${nv[i] * 28}px" aria-label="${esc(k.rot)}">${k.n}</button>`).join('') + '<div class="nt-dica" hidden></div>';
         const fora = g ? g.itens.length - marcas.length : S.grupos.length - marcas.length;
-        $('nt-legenda').textContent = (g ? 'Cada número marca a hora da manchete da lista.' : 'Cada número marca a hora da primeira manchete do assunto com o mercado aberto.') + (fora > 0 ? ` ${fora === 1 ? 'Uma saiu' : fora + ' saíram'} fora do horário do gráfico.` : '');
+        $('nt-legenda').textContent = (g ? 'Cada número marca a hora da manchete da lista.' : 'Cada número marca a hora da primeira manchete do assunto com o mercado aberto.') + (fora > 0 ? ` Fora do horário do gráfico: ${g ? pl(fora, 'manchete', 'manchetes') : pl(fora, 'assunto', 'assuntos')}.` : '');
         const dica = el.querySelector('.nt-dica');
         el.onpointermove = ev => {
             if (ev.pointerType === 'touch' || ev.target.closest('.nt-pino')) { dica.hidden = true; return; }
