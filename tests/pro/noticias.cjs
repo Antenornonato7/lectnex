@@ -1,0 +1,75 @@
+// Notícias do pregão na Central (no lugar do Resumo do Trading Desk): lista, filtros, gráfico com a hora marcada, chegada de notícia nova,
+// voz, reserva sem rede e dia sem pregão, em computador, Android e iPhone. Dados reais de 30/12/2026 (fixtures/noticias-3012.json).
+// Uso: node tests/pro/noticias.cjs http://localhost:8770 [pasta-prints]
+const pw = require('playwright'), path = require('node:path'), NT = require('../../pro/mod-noticias.js'), F = require('./fixtures/noticias-3012.json');
+const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3];
+const falhas = [], ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : '')); if (!c) falhas.push(m); };
+/* ---- a lista, sem navegador */
+{
+    const L = NT.lista(F.depois, F.calendario.eventos, '2026-12-30'), T = L.map(n => n.titulo);
+    ver(L.length > 25 && L.every((n, i) => !i || n.hora <= L[i - 1].hora), 'lista do dia da mais nova para a mais velha', L.length);
+    ver(!L.some((a, i) => L.some((b, j) => j > i && a.titulo === b.titulo)), 'nenhum título repetido');
+    const c = L.find(n => n.k === 'dado:caged'); ver(c && c.hora === '10:30' && /12\.751/.test(c.res) && /27,5/.test(c.esp) && c.ib === -0.07 && c.us === 0.15, 'número do Caged com esperado, anterior e reação', c);
+    ver(!L.some(n => n.dado && /PMI de Chicago/.test(n.titulo)), 'dado de importância baixa fica só na agenda');
+    ver(!T.some(t => /melhor investir|coisas para saber|ranking/i.test(t)), 'texto de investimento de longo prazo fica fora');
+    ver(L.filter(n => n.en).every(n => n.alto) && !L.some(n => n.en && /[ãçé]/.test(n.titulo)), 'em inglês só o que é de alto impacto');
+    ver(!NT.emIngles({ fonte: 'Folha', titulo: 'Bolsas sobem com as big techs' }) && NT.emIngles({ fonte: 'CNBC', titulo: 'Dow falls 300 points' }), 'português com "as" não vira inglês');
+    const g = NT.lista({ hoje: [{ titulo: 'Copom sobe a Selic para 14% ao ano', fonte: 'Folha', url: 'https://a.invalid/1', publicado: '2026-12-30T18:32-03:00', impacto: 'alto', ativos: ['DI'] }, { titulo: 'Copom sobe Selic a 14% ao ano, como esperado', fonte: 'Valor', url: 'https://a.invalid/2', publicado: '2026-12-30T18:35-03:00', impacto: 'alto', ativos: ['WDO'] }], noticias: [{ titulo: 'x', url: 'javascript:alert(1)', publicado: '2026-12-30T18:35-03:00' }] }, [], '2026-12-30');
+    ver(g.length === 1 && g[0].hora === '18:32' && g[0].outras.join() === 'Valor' && g[0].ativos.join() === 'DI,WDO', 'a mesma notícia em dois veículos é uma linha só, na hora da primeira; endereço estranho não entra', g);
+    const s = NT.series(F.depois.mercado, 1075); ver(s.dolar.p.every(p => p[0] <= '17:00') && NT.janela(s.dolar.p, '17:30') === null && NT.janela(s.ibov.p, '09:15') === null && NT.janela(s.ibov.p, '14:04').t === 844, 'gráfico só no horário de cada mercado');
+}
+/* ---- a tela */
+const PERFIS = [['computador', 'chromium', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 }], ['android', 'chromium', pw.devices['Pixel 7']], ['iphone', 'webkit', pw.devices['iPhone 14']]];
+async function perfil([nome, motor, opt]) {
+    let br; try { br = await pw[motor].launch(); } catch (e) { if (motor !== 'webkit') throw e; console.log('AVISO iphone: sem WebKit aqui, conferido no Chromium'); br = await pw.chromium.launch(); }
+    const cel = nome !== 'computador', v = (c, m, d) => ver(c, `${nome}: ${m}`, d);
+    const nova = async (quando, vivo) => {
+        const cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, opt)), p = await cx.newPage(), E = { corpo: F.antes, vivo, pedidos: 0 };
+        p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
+        await p.addInitScript(() => { window.__fala = []; const s = { speak: u => window.__fala.push([u.lang, u.text]), cancel() { }, getVoices: () => [] }; Object.defineProperty(window, 'speechSynthesis', { value: s, configurable: true }); });
+        await p.route(u => !u.href.startsWith(BASE), r => r.abort());
+        await p.route('https://raw.githubusercontent.com/**', r => { E.pedidos++; return E.vivo ? r.fulfill({ json: E.corpo, headers: { 'access-control-allow-origin': '*' } }) : r.abort(); });
+        await p.route('**/data/noticias-agora.json*', r => E.vivo === 'nada' ? r.abort() : r.fulfill({ json: E.corpo })); await p.route('**/data/calendario.json*', r => r.fulfill({ json: F.calendario }));
+        await p.clock.install({ time: new Date(quando) });
+        await p.goto(`${BASE}/index.html#/central`, { waitUntil: 'load' }); await p.clock.runFor(3000); await p.waitForSelector('#nc', { timeout: 20000 }); await p.clock.runFor(1500); await p.waitForTimeout(700);
+        return [p, E];
+    };
+    const foto = async (p, n, so) => { if (!OUT) return; await p.evaluate(() => document.querySelectorAll('.demo-cel').forEach(e => e.remove())); await p.evaluate(s => { const e = document.querySelector(s); window.scrollTo(0, s === 'body' ? 0 : e.getBoundingClientRect().top + scrollY - 70); }, so || '#nc'); await p.waitForTimeout(350); await p.screenshot({ path: path.join(OUT, `${nome}-${n}.png`) }); };
+    const passa = async (p, t) => { const d = await p.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, ruim: (document.querySelector('#nc').innerText.match(/undefined|NaN|\bnull\b|Infinity/) || [])[0] || '', fora: [...document.querySelectorAll('#nc *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.seg') && !e.closest('svg') && (r.right > innerWidth + 1 || r.left < -1); }).length })); v(d.l <= 0 && !d.ruim && !d.fora, 'nada sobra na largura nem texto quebrado: ' + t, d); };
+    const horas = p => p.evaluate(() => [...document.querySelectorAll('.nc-l > li')].filter(e => e.offsetHeight).map(e => e.querySelector('.nc-h').innerText));
+
+    let [p, E] = await nova('2026-12-30T17:11:30-03:00', true);
+    v(!/Resumo do Trading Desk/i.test(await p.innerText('#main')) && /Suas áreas/i.test(await p.innerText('#main')) && /Acessos recentes/i.test(await p.innerText('#main')) && /Treino de hoje/i.test(await p.innerText('#main')), 'o resumo saiu e o resto da Central ficou');
+    const ordem = await p.evaluate(() => { const y = s => document.querySelector(s).getBoundingClientRect().top; return [y('.ct-g3'), y('#nc'), y('.ct-sec')]; }); v(ordem[0] < ordem[1] && ordem[1] < ordem[2], 'no mesmo lugar: depois dos cartões do dia e antes de Suas áreas', ordem);
+    v(/atualizado 17h11/.test(await p.innerText('.nc-tt')), 'mostra a hora da última leitura', await p.innerText('.nc-tt')); v((await horas(p)).length === (cel ? 6 : 7), 'lista curta de início', await horas(p)); await passa(p, 'aberta');
+    // chega notícia nova sem mexer na página
+    if (!cel) await p.click('[data-nc-voz]'); else await p.tap('[data-nc-voz]');
+    v(await p.locator('[data-nc-voz][aria-pressed=true]').count() === 1, 'liga a voz');
+    E.corpo = F.depois; await p.clock.runFor(125e3); await p.waitForTimeout(800);
+    const urg = await p.evaluate(() => [...document.querySelectorAll('.nc-i.urg')].map(e => e.innerText)); v(urg.length >= 1 && /AGORA/.test(urg[0]) && /DIs fecham/.test(urg.join()), 'notícia nova de alto impacto entra sozinha, em vermelho', urg);
+    const fala = await p.evaluate(() => window.__fala); v(fala.length === 2 && /Voz ligada/.test(fala[0][1]) && /InfoMoney\. DIs fecham/.test(fala[1][1]) && fala[1][0] === 'pt-BR', 'a voz lê só a nova de alto impacto', fala);
+    v(await p.locator('.nc-nova').count() >= 1, 'as outras novas levam a marca NOVA'); await passa(p, 'com notícia nova'); await foto(p, '1-noticias'); await foto(p, '0-central', 'body');
+    // gráfico com a hora marcada
+    await p.click('[data-nc="dado:ata-fomc"]'); await p.waitForTimeout(200); const det = cel ? '.nc-dentro' : '.nc-lado';
+    v(await p.locator(`${det} .nc-alvo:visible`).count() === 2 && await p.locator(cel ? '.nc-lado:visible' : '.nc-dentro:visible').count() === 0, 'tocar na notícia abre os dois gráficos com a hora marcada'); v(/0,15%/.test(await p.innerText(det)) && /quase todos/.test(await p.innerText(det)) && /Não quer dizer que ela foi a causa/.test(await p.innerText(det)), 'reação de 30 min, número e aviso', await p.innerText(det));
+    const alvo = await p.evaluate(d => { const g = document.querySelector(d + ' .nc-gc').getBoundingClientRect(), a = document.querySelector(d + ' .nc-alvo').getBoundingClientRect(); return [(a.left + a.width / 2 - g.left) / g.width, (a.top + a.height / 2 - g.top) / g.height]; }, det); v(alvo.every(x => x >= -0.01 && x <= 1.01), 'o círculo cai dentro do gráfico', alvo);
+    await passa(p, 'com a notícia aberta'); await foto(p, '2-noticia-aberta', cel ? '.nc-i.sel' : '#nc');
+    await p.click('[data-nc-f="win"]'); let t = await p.evaluate(() => [...document.querySelectorAll('.nc-l > li')].map(e => e.innerText)); v(t.length > 3 && t.every(x => /\bWIN\b/.test(x)), 'filtro WIN', t.slice(0, 3));
+    await p.click('[data-nc-f="alto"]'); v(await p.evaluate(() => [...document.querySelectorAll('.nc-l > li')].every(e => e.classList.contains('alto'))), 'filtro Alto impacto'); await p.click('[data-nc-f="tudo"]');
+    await p.click('[data-nc-mais]'); v((await horas(p)).length > 25, 'Ver todas abre o dia inteiro'); await passa(p, 'todas'); await foto(p, '3-todas'); await p.click('[data-nc-mais]'); v((await horas(p)).length < 8, 'Mostrar menos');
+    const alv = await p.evaluate(() => [...document.querySelectorAll('#nc button, #nc a')].filter(e => e.offsetHeight).map(e => [e.innerText.slice(0, 20), e.offsetHeight])); v(!cel || alv.every(x => x[1] >= 38), 'botões com altura para o dedo', alv.filter(x => x[1] < 38));
+    const li = await p.evaluate(() => [...document.querySelectorAll('#nc a')].map(a => [a.target, a.rel, a.protocol])); v(li.every(x => x[0] === '_blank' && /noopener/.test(x[1]) && x[2] === 'https:'), 'a matéria abre em outra aba', li);
+    // a voz continua nas outras telas; sem voz, sair da Central para de buscar
+    await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); let n0 = E.pedidos; await p.clock.runFor(125e3); await p.waitForTimeout(300); v(E.pedidos > n0, 'com a voz ligada, segue lendo nas outras telas');
+    await p.evaluate(() => { location.hash = '#/central'; }); await p.clock.runFor(2000); await p.waitForTimeout(500); await p.click('[data-nc-voz]'); await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); n0 = E.pedidos; await p.clock.runFor(125e3); await p.waitForTimeout(300); v(E.pedidos === n0, 'com a voz desligada, para fora da Central', [n0, E.pedidos]);
+    if (!cel) { await p.evaluate(() => { location.hash = '#/central'; }); await p.clock.runFor(2000); await p.waitForTimeout(400); await p.evaluate(() => { document.documentElement.dataset.tema = 'claro'; document.documentElement.dataset.visual = ''; }); await foto(p, '4-claro'); }
+    await p.context().close();
+    // sem o noticiário ao vivo: usa a reserva do site; sem nada: avisa e tenta de novo
+    [p, E] = await nova('2026-12-30T17:40:00-03:00', false); v((await horas(p)).length >= 6 && /atrasado/.test(await p.innerText('.nc-tt')), 'sem o ao vivo usa a reserva e avisa que está atrasado', await p.innerText('.nc-tt')); await p.context().close();
+    [p, E] = await nova('2026-12-30T17:40:00-03:00', 'nada'); await p.route('https://raw.githubusercontent.com/**', r => r.abort()); await p.reload(); await p.clock.runFor(4000); await p.waitForTimeout(800); v(/Não foi possível ler as notícias/.test(await p.innerText('#nc')), 'sem rede nenhuma: aviso no cartão', await p.innerText('#nc')); await p.context().close();
+    // 31/12, sem pregão e sem notícia do dia: mostra as do último pregão, com a data
+    [p, E] = await nova('2026-12-31T07:00:00-03:00', true); v(/Do último pregão, 30\/12/.test(await p.innerText('#nc')) && await p.locator('.nc-i.urg').count() === 0, 'dia sem notícia: as do último pregão, com a data e sem "agora"', (await p.innerText('#nc')).slice(0, 200)); await passa(p, 'dia sem pregão'); await p.context().close();
+    if (!cel) for (const w of [820, 1100, 1920]) { const cx = await br.newContext({ viewport: { width: w, height: 900 }, locale: 'pt-BR' }), q = await cx.newPage(); await q.route('https://raw.githubusercontent.com/**', r => r.fulfill({ json: F.depois, headers: { 'access-control-allow-origin': '*' } })); await q.clock.install({ time: new Date('2026-12-30T17:14:00-03:00') }); await q.goto(BASE + '/index.html#/central'); await q.clock.runFor(4000); await q.waitForSelector('.nc-l'); await q.waitForTimeout(300); const s = await q.evaluate(() => document.documentElement.scrollWidth - innerWidth); v(s <= 0, `largura ${w}: sem rolagem para o lado`, s); if (OUT && w === 1920) { await q.evaluate(() => window.scrollTo(0, document.querySelector('#nc').getBoundingClientRect().top + scrollY - 80)); await q.waitForTimeout(300); await q.screenshot({ path: path.join(OUT, 'computador-5-tela-larga.png') }); } await cx.close(); }
+    await br.close();
+}
+(async () => { for (const x of PERFIS) await perfil(x); console.log(falhas.length ? falhas.length + ' falha(s)' : 'tudo certo'); process.exit(falhas.length ? 1 : 0); })().catch(e => { console.log('ERRO ' + e.stack); process.exit(1); });
