@@ -63,6 +63,7 @@ jobs:
       - name: Segredos fora do código e coletor de cotações
         run: |
           python3 tests/segredos_guarda.py
+          python3 tests/medidas.py
           python3 tests/coletor_cotacoes.py
           python3 tests/dados_frescos.py
           python3 tests/publicacao_parada.py
@@ -129,6 +130,7 @@ jobs:
           bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1
+          node tests/pro/mapa.cjs http://localhost:8770
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
           node tests/pro/pregao_vivo.cjs http://localhost:8770
