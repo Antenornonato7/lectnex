@@ -1657,3 +1657,11 @@ html[data-tema] .pb-gt h2 { font: 700 19px/1.25 var(--mono) !important; letter-s
 .d-graf-box.lx-graf { min-height: 0; }
 html[data-tema="claro"] .d-tip { background: #fff; color: var(--text); box-shadow: 0 8px 22px rgba(16, 24, 40, .16); }
 html[data-tema="claro"] .d-eixo { fill: #53657D; }
+
+/* Performance por horário: linha do zero na posição que os dados pedem (--zero) e o valor escrito em cada barra */
+.d-hora-g { padding-top: 16px; }
+.d-hb-c::after { top: auto; bottom: var(--zero, 50%); }
+.d-hb-c b { position: absolute; left: -4px; right: -4px; text-align: center; font: 600 9.5px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; color: var(--text); line-height: 11px; }
+.d-hora-neg .d-hb-c { margin-bottom: 14px; }
+.d-hb small span { opacity: .75; }
+@media (max-width: 480px) { .d-hb small span { display: none; } .d-hb-c b { font-size: 9px; } }

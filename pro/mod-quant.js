@@ -42,12 +42,13 @@
     const simbolo = t => { t = t.trim().toUpperCase(); return /^[A-Z]{4}\d{1,2}$/.test(t) ? t + '.SA' : t; };
     const cab = t => `<div class="page-h"><h1>Trader PRO<span class="dot">·</span><em>${t}</em></h1></div>`;
     const kpi = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
-    function grafico(ctx, curva, extra) {
-        const W = 720, G = 200, L = curva, vals = L.flatMap(c => [c.eq, c.bh, ...(extra ? [c.x] : [])]).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals);
-        const X = k => k / (L.length - 1) * W, Y = v => G - (Math.log(v) - Math.log(lo)) / ((Math.log(hi) - Math.log(lo)) || 1) * G, pl = (k, c, w) => `<polyline points="${L.map((p, i) => p[k] == null ? '' : `${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-        const t = (x, y, s, a) => `<text x="${x}" y="${y}" fill="var(--muted)" stroke="none" font-size="11" ${a ? `text-anchor="${a}"` : ''} font-family="JetBrains Mono, monospace">${s}</text>`;
-        return `<svg viewBox="-50 -8 ${W + 60} ${G + 28}" style="width:100%;height:auto" role="img" aria-label="Curva do backtest">${pl('bh', '#9299A6', 1.5)}${extra ? pl('x', '#5AA9E6', 1.5) : ''}${pl('eq', 'var(--gold)', 2)}
-            ${t(-6, (Y(hi) + 4).toFixed(1), '×' + ctx.num(hi, 2), 'end')}${t(-6, (Y(lo) + 4).toFixed(1), '×' + ctx.num(lo, 2), 'end')}${t(0, G + 20, L[0].d.split('-').reverse().join('/'))}${t(W, G + 20, L[L.length - 1].d.split('-').reverse().join('/'), 'end')}</svg>`;
+    // Curva do backtest e do walk-forward no desenhador único do PRO: eixo em múltiplos do capital (×1,50), datas e leitura no dedo.
+    function grafico(ctx, curva, extra, nomes) {
+        if (!window.LXPRO_GRAFICO_HTML) return '<p class="muted small">Gráfico indisponível.</p>';
+        const L = curva, dma = d => d.split('-').reverse().join('/'), alt = window.innerWidth < 768 ? 220 : 280, N = nomes || ['Estratégia', 'Comprar e segurar', 'Referência'];
+        const ouro = () => getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#19D3C5', mult = v => '×' + ctx.num(v, 2);
+        return window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Curva do backtest', h: alt, esq: 56, nt: 5, x: L.map(p => dma(p.d).slice(3)), xTip: L.map(p => dma(p.d)), fmt: mult, fmtTip: v => mult(v) + ' (' + (v >= 1 ? '+' : '−') + ctx.num(Math.abs(v - 1) * 100, 1) + '%)',
+            series: [{ nome: N[0], cor: ouro(), v: L.map(p => p.eq), larg: 2 }, { nome: N[1], cor: '#9299A6', v: L.map(p => p.bh), larg: 1.4 }].concat(extra ? [{ nome: N[2], cor: '#5AA9E6', v: L.map(p => p.x), larg: 1.4 }] : []) }), alt);
     }
     const leg = (cor, t) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:3px;background:${cor};display:inline-block"></span>${t}</span>`;
     function form(ctx, C, id) {
@@ -120,7 +121,7 @@
                 <div class="grid g2">${mapa(GI, `Dentro da amostra (70%: ${S.d[0].split('-').reverse().join('/')} a ${S.d[corte - 1].split('-').reverse().join('/')})`)}${mapa(GO, `Fora da amostra (30%: ${S.d[corte].split('-').reverse().join('/')} a ${S.d[n - 1].split('-').reverse().join('/')})`)}</div>
                 <p class="small muted" style="margin:8px 0 0">Moldura: a melhor combinação dentro da amostra. Se ela piora muito fora da amostra, ou se só uma casinha isolada é boa (e as vizinhas são ruins), o resultado provavelmente é ajuste ao passado, não vantagem real. Bom sinal: uma região inteira verde nos dois mapas.</p></div>
             <div class="grid g2" style="align-items:start">
-            <div class="panel"><h2>Walk-forward <span class="src">${wf.length} JANELAS</span></h2>${curvaW.length > 2 ? `<div style="margin-bottom:6px">${leg('var(--gold)', 'Fora da amostra encadeado')}${leg('#9299A6', 'Comprar e segurar')}</div>${grafico(ctx, curvaW)}` : '<p class="muted small">Histórico curto para walk-forward (precisa de mais de 2,5 anos).</p>'}
+            <div class="panel"><h2>Walk-forward <span class="src">${wf.length} JANELAS</span></h2>${curvaW.length > 2 ? `<div style="margin-bottom:6px">${leg('var(--gold)', 'Fora da amostra encadeado')}${leg('#9299A6', 'Comprar e segurar')}</div>${grafico(ctx, curvaW, false, ['Fora da amostra', 'Comprar e segurar'])}` : '<p class="muted small">Histórico curto para walk-forward (precisa de mais de 2,5 anos).</p>'}
                 ${wf.length ? `<p>Resultado só fora da amostra: <b class="num ${ctx.cls(eqW - 1)}">${ctx.pct((eqW - 1) * 100)}</b> contra <span class="num">${ctx.pct((eqB - 1) * 100)}</span> de comprar e segurar no mesmo período.</p>` : ''}
                 <p class="small muted" style="margin:8px 0 0">A cada 6 meses escolhe os parâmetros com o melhor Sharpe nos 2 anos anteriores e aplica nos 6 meses seguintes, sem olhar o futuro. É o teste mais honesto: simula alguém reotimizando ao longo do tempo.</p></div>
             <div class="panel"><h2>Bootstrap <span class="src">600 CENÁRIOS · BLOCOS DE 20 PREGÕES</span></h2>

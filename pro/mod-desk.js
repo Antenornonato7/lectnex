@@ -365,8 +365,12 @@
             const gh = grp(t => t.hora_entrada ? +String(t.hora_entrada).slice(0, 2) : null), hs = Object.keys(gh).map(Number).sort((a, b) => a - b);
             const vh = hs.map(h => ({ h, v: soma(gh[h].map(t => t.liq)), n: gh[h].length, ac: gh[h].filter(t => t.liq > 0).length / gh[h].length * 100 }));
             const melhor = vh.slice().sort((a, b) => b.v - a.v)[0], pior = vh.slice().sort((a, b) => a.v - b.v)[0];
-            const mxH = Math.max(1, ...vh.map(x => Math.abs(x.v)));
-            const horario = vh.length ? `<div class="d-hora"><div class="d-hora-g">${vh.map(x => `<div class="d-hb" title="${x.h}h–${x.h + 1}h: ${brlS(ctx, x.v)} em ${x.n} op."><div class="d-hb-c"><i style="height:${(Math.abs(x.v) / mxH * 50).toFixed(0)}%;${x.v >= 0 ? 'bottom:50%' : 'top:50%'};background:${x.v >= 0 ? COR.pos : COR.neg}"></i></div><small>${x.h}h</small></div>`).join('')}</div>
+            // A linha do zero fica onde os dados pedem: no pé quando todas as faixas ganharam, no alto quando todas perderam, e
+            // proporcional quando há as duas coisas. Antes ficava sempre no meio, e metade da altura sobrava vazia. Cada barra traz o valor.
+            const hiH = Math.max(0, ...vh.map(x => x.v)), loH = Math.min(0, ...vh.map(x => x.v)), ampH = (hiH - loH) || 1, zeroH = -loH / ampH * 100;
+            const curtoH = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e4 ? ctx.num(a / 1e3, 0) + ' mil' : a >= 1e3 ? ctx.num(a / 1e3, 1) + ' mil' : ctx.num(a, 0)); };
+            const horario = vh.length ? `<div class="d-hora"><div class="d-hora-g${loH < 0 ? ' d-hora-neg' : ''}">${vh.map(x => { const alt = Math.abs(x.v) / ampH * 100;
+                return `<div class="d-hb" title="${x.h}h–${x.h + 1}h: ${brlS(ctx, x.v)} em ${x.n} op."><div class="d-hb-c" style="--zero:${zeroH.toFixed(1)}%"><i style="height:${alt.toFixed(1)}%;${x.v >= 0 ? `bottom:${zeroH.toFixed(1)}%` : `top:${(100 - zeroH).toFixed(1)}%;border-radius:0 0 2px 2px`};background:${x.v >= 0 ? COR.pos : COR.neg}"></i><b class="pv" style="${x.v >= 0 ? `bottom:calc(${(zeroH + alt).toFixed(1)}% + 2px)` : `top:calc(${(100 - zeroH + alt).toFixed(1)}% + 2px)`}">${curtoH(x.v)}</b></div><small>${x.h}h<span> · ${x.n}</span></small></div>`; }).join('')}</div>
                 <div class="d-hora-r"><div><small>Melhor horário</small><b>${melhor.h}–${melhor.h + 1}h</b><em class="pv" style="color:${corV(melhor.v)}">${brlS(ctx, melhor.v)}</em></div><div><small>Pior horário</small><b>${pior.h}–${pior.h + 1}h</b><em class="pv" style="color:${corV(pior.v)}">${brlS(ctx, pior.v)}</em></div><div><small>Acerto no melhor</small><b>${ctx.num(melhor.ac, 1)}%</b><em>${melhor.n} op.</em></div></div></div>` : '<div class="empty">Lance o horário de entrada no diário para ver esta análise.</div>';
             // recentes
             const rec = L.slice().sort((a, b) => (b.data + (b.hora_entrada || '')).localeCompare(a.data + (a.hora_entrada || ''))).slice(0, 6);
