@@ -841,7 +841,7 @@
         const fut = (c, code, nome, icon) => ({ cat: 'merc', code: c.code, title: nome, kw: code, href: 'futuros.html?ver=' + code + '#placar', icon, v: LX.pregoesTxt(c), sub2: `vence ${LX.weekday(c.expiry)} ${LX.brShort(c.expiry)}` });
         return [{ cat: 'merc', code: 'IBOV', title: 'Ibovespa', kw: 'indice bovespa bolsa', href: 'index.html', icon: 'ph-chart-line-up', v: ib && ib.v != null ? LX.num(ib.v, 0) : '', p: ib && ib.p },
             { cat: 'merc', code: 'USD', title: usd && usd.ptax ? 'Dólar PTAX' : 'Dólar comercial', kw: 'dolar dollar usdbrl cambio ptax', href: 'index.html', icon: 'ph-currency-dollar', v: usd ? 'R$ ' + LX.num(usd.v, 3) : '', p: usd && usd.p },
-            fut(lc.WIN, 'win', 'Mini índice vigente', 'ph-chart-line-up'), fut(lc.WDO, 'wdo', 'Mini dólar vigente', 'ph-currency-dollar')];
+            fut(lc.WIN, 'win', 'Mini índice', 'ph-chart-line-up'), fut(lc.WDO, 'wdo', 'Mini dólar', 'ph-currency-dollar')];
     }
     const listaAcoes = () => pal.acoes || ACOES_RESERVA;
     const nomeAcao = tk => (listaAcoes().find(a => a[0] === tk) || [])[1];
@@ -860,7 +860,7 @@
         const vale = c => pal.cat === 'tudo' ? !!q : pal.cat === c, por = (c, L, max) => { L.sort((a, b) => b.sc - a.sc); if (L.length) out.push({ cat: c, sc: L[0].sc, rows: L.slice(0, pal.cat === 'tudo' ? max : 300) }); };
         if (vale('merc')) por('merc', mercado().map(r => Object.assign(r, { sc: score(r.code, r.title, r.kw) })).filter(r => r.sc), 4);
         if (vale('acoes')) {
-            const L = listaAcoes().map(([tk, n]) => { const sc = score(tk, n, APELIDO[tk.slice(0, 4)]); return sc && Object.assign(linhaAcao(tk, n), { sc: sc + (pal.cot[tk] ? 4 : 0) }); }).filter(Boolean);
+            const L = listaAcoes().map(([tk, n]) => { const sc = score(tk, n, APELIDO[tk.slice(0, 4)]); return sc && Object.assign(linhaAcao(tk, n), { sc: sc + (pal.cot[tk] ? 4 : 0) + (pal.maiores.includes(tk) ? 1 - pal.maiores.indexOf(tk) / 100 : 0) }); }).filter(Boolean);
             const tk = qRaw.trim().toUpperCase();
             if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(tk) && !L.some(x => x.code === tk)) L.push({ cat: 'acoes', code: tk, title: 'Procurar este código na Bolsa', href: 'acoes.html?ticker=' + tk, sc: L.length ? 30 : 100 });
             por('acoes', L, 6);
@@ -962,7 +962,7 @@
         el.innerHTML = `
           <div class="lx-b-cx">
             <div class="lx-b-topo"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-              <input id="lx-palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="lx-palette-list" aria-autocomplete="list" aria-label="Buscar ação, contrato ou ferramenta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ação, contrato ou ferramenta">
+              <input id="lx-palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="lx-palette-list" aria-autocomplete="list" aria-label="Buscar ação, contrato ou ferramenta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ação, WIN ou ferramenta">
               <button type="button" class="lx-b-x" aria-label="Limpar a busca" hidden><i class="ph-bold ph-x"></i></button>
               <button type="button" class="lx-b-fechar"><span class="lx-b-pc">Esc</span><span class="lx-b-cel">Fechar</span></button></div>
             <div class="lx-b-cats thin-scroll" role="group" aria-label="Filtrar por tipo">${CATS.map(([k, l]) => `<button type="button" data-cat="${k}">${l}</button>`).join('')}</div>

@@ -813,6 +813,7 @@ section[data-aba][hidden], #ct-corpo[hidden], #be-wrap[hidden], #ag-mais[hidden]
 .lx-st-c { display: none; }
 .lx-st-l { display: none; } .lx-st-c { display: inline; } .lx-st { padding: 0 10px; }
 @media (max-width: 359px) { .lx-st { display: none; } }
+@media (min-width: 360px) and (max-width: 385px) { .lx-wordmark { font-size: 20px; } .lx-st { padding: 0 8px; gap: 6px; font-size: 12px; } }
 
 
 /* ---- Um estilo só para botões e cartões (25/12/2026) ----
