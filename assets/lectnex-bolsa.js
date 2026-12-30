@@ -86,11 +86,11 @@
         const S = {}; L.forEach(x => { (S[x.st] = S[x.st] || []).push(x); });
         const setores = encaixa(Object.entries(S).map(([k, l]) => ({ k, l, v: l.reduce((a, b) => a + b.v, 0) })), { x: 0, y: 0, w: W, h: H });
         box.innerHTML = setores.map(s => {
-            const top = !setor && s.h > 54 && s.w > 34 ? 24 : 0, m = top ? mediaDe(s.l, per) : null;
+            const top = !setor && s.h > 40 && s.w > 34 ? 24 : 0, m = top ? mediaDe(s.l, per) : null;
             return (top ? `<button type="button" class="bn-set" data-set="${esc(s.k)}" title="${esc(s.k)}: ver o setor inteiro" style="left:${s.x}px;top:${s.y}px;width:${s.w - G}px"><span>${esc(s.k)}</span>${s.w > 150 && m != null ? `<b class="${cor(m)}">${pct(m, 1)}</b>` : ''}</button>` : '')
                 + encaixa(s.l, { x: s.x, y: s.y + top, w: s.w, h: s.h - top }).map(t => {
                     const p = t.a[per], w = t.w - G, h = t.h - G, f = Math.min(30, (w - 6) / (t.t.length * .72), h * .36), le = f >= 8.5 && h >= 15, var2 = le && h >= f * 2.35 && w >= 38;
-                    return `<button type="button" data-mp="${t.t}" tabindex="-1" aria-label="${t.t} ${pct(p)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${Math.max(1, w).toFixed(1)}px;height:${Math.max(1, h).toFixed(1)}px;background:${tinta(p, max)};font-size:${f.toFixed(1)}px">${le ? `<strong>${t.t}</strong>` : ''}${var2 ? `<span style="font-size:${Math.max(9.5, f * .62).toFixed(1)}px">${pct(p)}</span>` : ''}</button>`;
+                    return `<button type="button" data-mp="${t.t}" tabindex="-1" aria-label="${t.t} ${pct(p)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${Math.max(1, w).toFixed(1)}px;height:${Math.max(1, h).toFixed(1)}px;background:${tinta(p, max)};font-size:${f.toFixed(1)}px">${le ? `<strong>${t.t}</strong> ` : ''}${var2 ? `<span style="font-size:${Math.max(9.5, f * .62).toFixed(1)}px">${pct(p)}</span>` : ''}</button>`;
                 }).join('');
         }).join('');
         const um = box.querySelector('[data-mp]'); if (um) um.tabIndex = 0;   // um ponto de tabulação; as setas andam pelas ações
