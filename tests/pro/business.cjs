@@ -383,6 +383,15 @@ async function perfil([nome, motor, opt]) {
         v(deve ? tem === 'business/' : !tem, deve ? 'menu do PRO: o dono vê a entrada do Business ao lado do Fit' : 'menu do PRO: outro membro não vê a entrada do Business', tem);
         if (deve) await foto(p3, '5-menu-pro'); await c3.close();
     }
+    // no computador não existe o "Mais": o Fit fica na barra de cima, e a entrada do Business vai ao lado dele (só o dono vê)
+    if (nome === 'computador') for (const [q, deve] of [['', true], ['&papel=membro', false]]) for (const larg of deve ? [1366, 1024, 1440] : [1366]) {
+        const [c3, p3] = await novo(); await p3.setViewportSize({ width: larg, height: 768 }); await p3.goto(`${BASE}/index.html?t=${Math.random()}${q}`); await p3.waitForSelector('#areas a[href="fit/"]', { timeout: 15000 }); await p3.waitForTimeout(900);
+        const b = await p3.evaluate(() => { const a = document.querySelector('#areas a.area-biz'), f = document.querySelector('#areas a[href="fit/"]'), r = a && a.getBoundingClientRect(), rf = f.getBoundingClientRect(), t = document.querySelector('.topbar');
+            return { href: a ? a.getAttribute('href') : '', vis: !!a && r.width > 30 && r.height > 30, aoLado: !!a && f.nextElementSibling === a && Math.abs(r.top - rf.top) < 2, nome: a ? (a.getAttribute('aria-label') || '') + '|' + a.innerText.trim() : '', sobra: Math.max(document.documentElement.scrollWidth - innerWidth, t.scrollWidth - t.clientWidth), lado: (document.querySelector('#side .side-biz') || {}).href || '' }; });
+        if (deve) v(b.href === 'business/' && b.vis && b.aoLado && /Lectnex Business/.test(b.nome) && b.sobra <= 0 && (larg < 1440 || /Business$/.test(b.nome)), `PRO no computador (${larg} px): o dono vê a entrada do Business ao lado do Fit, e a barra de cima cabe na largura`, b);
+        else v(!b.href && !b.lado, 'PRO no computador: outro membro não vê a entrada do Business', b);
+        if (deve && larg === 1366) await foto(p3, '5-menu-pro'); await c3.close();
+    }
     await br.close();
 }
 Promise.all(PERFIS.filter(x => !SO || x[0] === SO).map(perfil)).then(() => { console.log(falhas.length ? falhas.length + ' falha(s)' : 'tudo certo'); process.exit(falhas.length ? 1 : 0); }).catch(e => { console.error(e); process.exit(1); });
