@@ -1,0 +1,10 @@
+entrada (OPTIONS):
+HTTP/2 200 
+access-control-allow-origin: https://lectnex.com.br
+ok
+sem chave:
+401
+só com a chave pública da página, sem login: {"simbolos":["PETR4.SA"]}
+{"erro":"não autorizado"} 403
+só com a chave pública da página, sem login: {"simbolos":["PETR4.SA"],"velas":true}
+{"erro":"não autorizado"} 403
