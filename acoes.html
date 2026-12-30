@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230c">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230f">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230g">
 </head>
 <body data-page="acoes" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -102,7 +102,7 @@
                     <details class="ag-q"><summary aria-label="Como ler o mapa">?</summary><div>
                         <p><b>Mapa:</b> o tamanho é o valor de mercado, e a cor é a variação do dia. Não mostra entrada nem saída de dinheiro.</p>
                         <p><b>Setor:</b> a variação é a média das ações dele, com peso pelo valor de mercado.</p>
-                        <p>Preços do Yahoo Finance, com atraso de cerca de 30 minutos.</p></div></details>
+                        <p>Preços do Yahoo Finance, de 15 em 15 minutos, com 15 minutos de atraso na fonte.</p></div></details>
                     <span id="mp-when" class="ag-sub">&nbsp;</span></div>
                 <div id="sector-btns" class="bo-setores" role="group" aria-label="Escolher o setor"></div>
                 <div class="bo-todas">
@@ -201,7 +201,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261230c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261230d"></script><span id="lx-pronto" hidden></span>
     <script>
     (function () {
         const $ = id => document.getElementById(id);
@@ -228,14 +228,14 @@
         const daLista = t => CATALOG.find(c => c.ticker === t), semParenteses = n => String(n || '').replace(/\s*\(.*\)/, '');
         const sinal = v => v > 0 ? '+' : v < 0 ? '−' : '', pct = v => v == null ? '—' : `${sinal(v)}${LX.num(Math.abs(v), 2)}%`, cor = v => v > 0 ? 'bo-pos' : v < 0 ? 'bo-neg' : 'bo-neu';
 
-        /* ================= HORÁRIO DA COTAÇÃO: "hoje, 14h30, atraso de 30 min" só com o pregão andando; senão, de qual fechamento é ================= */
+        /* ================= HORÁRIO DA COTAÇÃO: "hoje, cotação das 14h30" só com o pregão andando; senão, de qual fechamento é ================= */
         const hojeUtil = () => LX.isBusinessDay(LX.todayBRT());
         const diaBRT = t => { const [d, m, y] = t.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).split('/'); return new Date(+y, m - 1, +d); };
         function momento(t) {
             if (!t || isNaN(t)) return '';
             let d = diaBRT(t); while (!LX.isBusinessDay(d)) d = LX.addDays(d, -1);
             const hoje = LX.iso(d) === LX.iso(LX.todayBRT()), min = LX.estadoMercado().minAgora;
-            return hoje && min < LX.sessions.b3.close + 30 ? `hoje, ${t.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h')}, atraso de ~30 min` : `fechamento de ${LX.weekday(d)} ${LX.brShort(d)}`;
+            return hoje && min < LX.sessions.b3.close + 30 ? `hoje, cotação das ${t.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h')}` : `fechamento de ${LX.weekday(d)} ${LX.brShort(d)}`;
         }
         function estado() {
             const s = LX.sessions.b3, e = LX.estadoMercado(), min = e.minAgora, util = hojeUtil();
@@ -261,7 +261,7 @@
             const box = $('bo-cinco'); if (box.dataset.h !== html) { box.dataset.h = html; const foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.cinco; box.innerHTML = html; if (foco) { const b = box.querySelector(`[data-cinco="${foco}"]`); if (b) b.focus(); } }
             if (amp && amp.pesos && amp.carteira_data) { const [d, m, y] = amp.carteira_data.split('/'); $('bo-peso-fonte').textContent = `Fonte: carteira do Ibovespa de ${d}/${m}/20${y}, publicada pela B3. Juntas, as cinco são ${LX.num(P.reduce((s, x) => s + x.part, 0), 0)}% do índice. A lista troca sozinha quando a ordem muda.`; }
             const ib = snap && (snap.itens || []).find(x => x.ticker === 'IBOV'), tib = ib && ib.hora ? new Date(ib.hora) : null;
-            if (snap) $('bo-quando').textContent = momento(snap.atualizado_em ? new Date(snap.atualizado_em) : null);
+            if (snap) $('bo-quando').textContent = momento(snap.cotado_em || snap.atualizado_em ? new Date(snap.cotado_em || snap.atualizado_em) : null);   // a hora da cotação, não a do robô
             if (!ib) return;
             // sobem e caem só quando são do mesmo pregão do Ibovespa mostrado
             const T = amp && amp.total && tib && amp.pregao === LX.iso(diaBRT(tib)) ? amp.total : 0;
@@ -270,15 +270,15 @@
         $('bo-cinco').addEventListener('click', ev => { const b = ev.target.closest('[data-cinco]'); if (b) escolherAcao(b.dataset.cinco); });
 
         /* ================= COTAÇÃO ================= */
-        // 1) Snapshot coletado pelo Lectnex a cada 30 min (data/cotacoes.json): preço, faixa de 52 semanas e volume (Yahoo)
+        // 1) Cotações do robô do Lectnex, de 15 em 15 min (cotacoes.json, do branch ao-vivo ou de data/): preço, faixa de 52 semanas e volume (Yahoo)
         // 2) P/L, valor de mercado e nome: coletor de fundamentos (data/fundamentos/resumo.json, CVM × cotação, 1x por dia)
         // Segurança: nada sai do navegador para a brapi; o token dela fica só nos Secrets do GitHub (robô de cotações).
         let snap = null, snapP = null;
         function loadSnap() {
-            const p = fetch('data/cotacoes.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+            const p = LX.dados('cotacoes', !!snap).then(d => {
                 if (!d) return;
                 snap = d;
-                const t = d.atualizado_em ? new Date(d.atualizado_em) : null, tm = d.mapa_em ? new Date(d.mapa_em) : t, to = d.outras_em ? new Date(d.outras_em) : tm;
+                const t = d.atualizado_em ? new Date(d.atualizado_em) : null, tm = d.cotado_em ? new Date(d.cotado_em) : d.mapa_em ? new Date(d.mapa_em) : t, to = d.outras_em ? new Date(d.outras_em) : tm;
                 const put = (x, when) => {
                     if (!x || x.preco == null) return; const tk = x.ticker; if (tk === 'IBOV') return;
                     const prev = quotes[tk] || {};
@@ -286,8 +286,8 @@
                         lo52: x.min52 != null ? x.min52 : prev.lo52, hi52: x.max52 != null ? x.max52 : prev.hi52, vol: x.vol != null ? x.vol : prev.vol, time: when, src: 'lectnex' });
                 };
                 (d.outras || []).forEach(x => put(x, x.hora ? new Date(x.hora) : to));
-                (d.mapa || []).forEach(x => put(x, tm));
-                (d.itens || []).forEach(x => put(x, t));
+                (d.mapa || []).forEach(x => put(x, x.hora ? new Date(x.hora) : tm));
+                (d.itens || []).forEach(x => put(x, x.hora ? new Date(x.hora) : t));
                 document.dispatchEvent(new CustomEvent('bo:cotacoes'));
                 if (current) { renderQuote(); renderCards(); renderPeers(); if (quotes[current.ticker]) syncSpot(); }
             }).catch(() => { }).then(() => {
@@ -600,7 +600,7 @@
         // Atualiza pelo snapshot a cada 5 min no pregão (o visitante só lê arquivos do próprio site)
         try { localStorage.removeItem('lectnex-quotes-v1'); } catch (_) { }   // cache antigo das consultas diretas à brapi
         loadSnap();
-        setInterval(() => { if (LX.sessionStatus('b3').state === 'open') loadSnap(); }, 5 * 60e3);
+        LX.manterFresco(() => { if (LX.sessionStatus('b3').state === 'open') loadSnap(); }, 2 * 60e3);
 
         LX.getJSON('data/fundos-acoes.json').then(j => { cvm = j; if (current) renderOwners(); }).catch(() => { $('own-body').dataset.pronto = '1'; $('own-body').innerHTML = '<p class="ag-txt">Os dados da CVM não carregaram agora. Tente de novo em alguns minutos.</p>'; });
 
@@ -718,7 +718,7 @@
         });
         box.addEventListener('mouseleave', () => tip.classList.add('hidden'));
         if ('ResizeObserver' in window) { let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(mapa, 120); }).observe(box); }
-        const todas = () => { if (snap) $('mp-when').textContent = momento(snap.mapa_em ? new Date(snap.mapa_em) : null); setores(); lista(); mapa(); renderCinco(); };
+        const todas = () => { if (snap) $('mp-when').textContent = momento(snap.cotado_em || snap.mapa_em ? new Date(snap.cotado_em || snap.mapa_em) : null); setores(); lista(); mapa(); renderCinco(); };
         document.addEventListener('bo:cotacoes', todas);
         loadFund().then(todas);
         window.lxAcao = escolherAcao;
@@ -729,7 +729,7 @@
         const doLink = new URLSearchParams(location.search).get('ticker');
         lista(); setores(); load(doLink || PESOS_RESERVA[0].tk, { escolha: !!doLink });
         const pronto = Promise.all([snapP, lerCinco()]).then(() => { if (!doLink && !document.title.includes('·') && current.ticker !== cinco()[0].tk) load(cinco()[0].tk); });
-        setInterval(() => { if (LX.sessionStatus('b3').state === 'open') lerCinco(true); }, 5 * 6e4);
+        LX.manterFresco(() => { if (LX.sessionStatus('b3').state === 'open') lerCinco(true); }, 2 * 6e4);
         document.addEventListener('click', ev => document.querySelectorAll('.ag-q[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
         document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ag-q[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 

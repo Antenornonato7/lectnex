@@ -77,7 +77,7 @@ TAREFAS = [
     ('monitor.yml', 'Monitor do site', {'teste': 'false'}, ('intervalo', 55), lambda: True),
     ('noticias.yml', None, {}, ('intervalo', 9), lambda: 6 <= AGORA.hour <= 23),
     ('curva.yml', None, {}, ('horarios', ['10:23', '13:23', '16:23', '18:23'], 120), lambda: UTIL),
-    ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '19:41'], 150), lambda: UTIL),
+    ('reacao.yml', None, {'teste': 'false'}, ('horarios', ['12:41', '13:11', '16:51', '19:41', '21:51'], 150), lambda: UTIL),  # 30/12/2026: logo depois de cada rodada de resultados do calendário (12h40, 16h40, 19h20 e 21h20)
     ('fechamento.yml', None, {'forcar': 'false'}, ('horarios', ['19:05'], 180), lambda: PREGAO),
     ('copom-pagina.yml', None, {}, ('horarios', ['07:33', '21:13'], 180), lambda: True),  # 17/12/2026: 21h13 pega a decisão das 18h30
     ('bcb.yml', None, {}, ('horarios', ['07:05', '10:05', '21:25'], 180), lambda: True),  # 20/12/2026: Selic, CDI e IPCA (IBGE 9h) → data/bcb.json

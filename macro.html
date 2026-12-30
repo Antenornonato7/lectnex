@@ -38,7 +38,7 @@
     <noscript></noscript>
     <link rel="stylesheet" href="assets/icons/phosphor.css?v=20261230c">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/lectnex-tokens.css?v=20261214d">
-    <link rel="stylesheet" href="assets/lectnex.css?v=20261230f">
+    <link rel="stylesheet" href="assets/lectnex.css?v=20261230g">
 </head>
 <body data-page="macro" data-sem-faixa class="bg-[#F4F6F9] text-lect-navy dark:bg-lect-bgDark dark:text-slate-100 font-sans antialiased selection:bg-lect-teal selection:text-white">
 
@@ -219,7 +219,7 @@
 
     <div id="lx-footer"></div>
 
-    <script src="assets/lectnex-core.js?v=20261230c"></script><span id="lx-pronto" hidden></span>
+    <script src="assets/lectnex-core.js?v=20261230d"></script><span id="lx-pronto" hidden></span>
     <script>
     /* ---------- Topo: estado da B3 e agenda, os eventos de hoje primeiro (data/calendario.json) ---------- */
     (function () {
@@ -258,7 +258,7 @@
 
         const segunda = d => LX.addDays(d, -((d.getDay() + 6) % 7)), MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
         const largo = matchMedia('(min-width: 768px)');
-        let CAL = null, FUT = null, SEM = {}, sel = null;   // sel: segunda-feira escolhida (null = a semana de hoje, ou a próxima no fim de semana)
+        let CAL = null, FUT = null, SEM = {}, VIVO = null, sel = null;   // sel: segunda-feira escolhida (null = a semana de hoje, ou a próxima no fim de semana)
         const MAIS = new Set(), ABRE = {};
 
         function estado() {
@@ -293,12 +293,13 @@
             const cEsp = ev ? num(ev) : soTexto ? '<small>só texto</small>' : semNum || sv ? '–' : '<small>sem projeção</small>';
             // valores por extenso (mais de um número, ou texto)
             const longo = [[sv, 'Saiu'], [ev, 'Esperado'], [av, 'Anterior']].filter(([v]) => v && v.num === null).map(([v, r]) => `<span><em>${r}:</em> ${r === 'Saiu' && dir ? `<span class="${dir > 0 ? 'ag-acima' : 'ag-abaixo'}">${dir > 0 ? '▲ acima' : '▼ abaixo'}</span> ` : ''}${esc(v.txt)}</span>`).join('');
+            const reac = LX.reacaoHTML(LX.reacaoDe(VIVO, e));   // Ibovespa e dólar nos 30 min depois do dado, só hoje
             const vz = v => v && v.num === null ? ' ag-vz' : '';   // o valor está por extenso, na linha de baixo
             const comNum = [sv, ev, av].some(v => v && v.num !== null) || !semNum;
             const ativos = ['win', 'wdo', 'di'].filter(k => e.impacto && e.impacto[k] && e.impacto[k] !== 'neutro').map(k => k.toUpperCase()).join(', ');
             // o que ficou de fora da coluna curta: "6,69% em 12 meses"
             const resto = [[sv, 'Saiu'], [ev, 'Esperado'], [av, 'Anterior']].filter(([v]) => v && v.num !== null && /\(| em |, /.test(v.cheio)).map(([v, r]) => `${r}: ${esc(v.cheio)}`).join(' · ');
-            const corpo = `<span class="ag-h">${temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia'}</span><span class="ag-pa" title="${esc(pais)}">${esc(sig)}</span><strong class="ag-no">${esc(nome)}</strong><span class="ag-im ag-i${n}" title="Impacto ${imp}"><i></i><i></i><i></i><span class="sr-only">impacto ${imp}</span></span>${longo ? `<span class="ag-lo">${longo}</span>` : ''}${comNum ? `<span class="ag-v ag-v1${vz(sv)}"><em>Saiu</em>${cSaiu}</span><span class="ag-v ag-v2${vz(ev)}"><em>Esperado</em>${cEsp}</span><span class="ag-v ag-v3${vz(av)}"><em>Anterior</em>${av ? num(av) : '–'}</span>` : soTexto && !sv ? '<span class="ag-v ag-v2 ag-v0"><small>só texto, sem número</small></span>' : ''}`;
+            const corpo = `<span class="ag-h">${temHora(e) ? esc(e.hora.replace(/^0/, '')) : 'no dia'}</span><span class="ag-pa" title="${esc(pais)}">${esc(sig)}</span><strong class="ag-no">${esc(nome)}</strong><span class="ag-im ag-i${n}" title="Impacto ${imp}"><i></i><i></i><i></i><span class="sr-only">impacto ${imp}</span></span>${longo || reac ? `<span class="ag-lo">${longo}${reac}</span>` : ''}${comNum ? `<span class="ag-v ag-v1${vz(sv)}"><em>Saiu</em>${cSaiu}</span><span class="ag-v ag-v2${vz(ev)}"><em>Esperado</em>${cEsp}</span><span class="ag-v ag-v3${vz(av)}"><em>Anterior</em>${av ? num(av) : '–'}</span>` : soTexto && !sv ? '<span class="ag-v ag-v2 ag-v0"><small>só texto, sem número</small></span>' : ''}`;
             const mais = [e.nota && `<p>${esc(e.nota)}</p>`, resto && `<p>${resto}</p>`, ativos && `<p>Costuma mexer com ${ativos}.</p>`,
                 (x || HIST.test(e.tipo || '')) && `<p class="ag-lks">${x ? `<button type="button" class="ag-lk" data-ese="${x[1]}">${x[2]} ›</button>` : ''}${HIST.test(e.tipo || '') ? `<a class="ag-lk" href="dados/${e.tipo}.html">Como o mercado reagiu das outras vezes ›</a>` : ''}</p>`].filter(Boolean).join('');
             return mais ? `<li><details data-ev="${esc(mesma(e))}"><summary>${corpo}</summary><div class="ag-nota">${mais}</div></details></li>` : `<li><div class="ag-ln">${corpo}</div></li>`;
@@ -361,7 +362,9 @@
         agenda();
         const ler = novo => LX.dados('calendario', novo).then(c => { if (c) CAL = c; else if (!CAL) CAL = { eventos: [] }; });
         window.agPronta = Promise.all([ler(), LX.dados('agenda-futura').then(f => { FUT = f; }), lerSem(segunda(LX.todayBRT()))]).then(agenda);
-        setInterval(agenda, 30000); setInterval(() => ler(true).then(agenda), 5 * 6e4);
+        const lerVivo = () => LX.isBusinessDay(LX.todayBRT()) ? LX.getJSON(`${LX.AOVIVO}noticias-agora.json?t=${Math.floor(Date.now() / 6e4)}`).then(n => { VIVO = n && n.mercado || VIVO; }).catch(() => { }) : Promise.resolve();
+        window.agPronta.then(lerVivo).then(agenda);
+        setInterval(agenda, 30000); LX.manterFresco(() => ler(true).then(agenda), 5 * 6e4); LX.manterFresco(() => lerVivo().then(agenda), 2 * 6e4);
     })();
 
     (function () {

@@ -1,4 +1,4 @@
-"""Coleta cotações (atraso ~15–30 min) do Ibovespa e das ações de maior peso.
+"""Coleta cotações (com 15 min de atraso na fonte) do Ibovespa e das ações de maior peso.
 
 Fontes (02/12/2026): preço pelo Yahoo Finance (gráfico v8, sem chave); a brapi gratuita fica de reserva para o preço
 e é usada para o valor de mercado (tamanho dos quadrados do mapa de calor) só UMA vez por dia, guardado em 'mcap'.
@@ -10,8 +10,13 @@ Sem o Secret, a brapi simplesmente não é usada. O valor de mercado vem primeir
 Também grava faixa de 52 semanas e volume (vêm no mesmo pedido ao Yahoo, sem custo extra) e cota as ações do
 catálogo do Raio-X (acoes.html) que não estão no mapa, para a página não precisar falar com a brapi.
 
-Grava data/cotacoes.json, lido pela faixa "B3" e pelo mapa de calor do Mercado Hoje.
-Roda no GitHub Actions a cada 30 minutos durante o pregão (workflow "Cotações B3").
+Ritmo (30/12/2026): todas as ações são cotadas a cada rodada, de 15 em 15 min no pregão (workflow "Cotações B3"). Antes a faixa saía a
+cada 30 min e as outras 41 de hora em hora. A cada rodada o workflow manda os dois arquivos para o branch 'ao-vivo' (coletor/ao_vivo.py),
+que o site lê sem esperar a publicação; a cópia em data/ na main é a reserva.
+15 min não é acaso: é o intervalo da foto com atraso ("Atraso Snapshot") na política de market data da B3. Não encurte sem ler
+docs/atraso-dos-dados.md. A brapi (plano grátis, já estourou uma vez) só entra de reserva na primeira rodada de cada hora.
+
+Grava data/cotacoes.json, lido pela home, pela busca e pela Bolsa.
 Uso local: BRAPI_TOKEN=... python3 coletor/cotacoes.py
 Só biblioteca padrão do Python.
 """
@@ -95,7 +100,7 @@ def num(v, casas=2):
 
 
 def cotar_yahoo(ticker):
-    """Reserva quando a brapi recusa (HTTP 429 no plano gratuito): gráfico do Yahoo, mesmo atraso de ~15–30 min."""
+    """Gráfico do Yahoo (barras de 5 min do dia), com 15 min de atraso."""
     sym = ticker if ticker.startswith('^') else ticker + '.SA'
     erro = None
     for host in ('query2', 'query1'):
@@ -138,13 +143,18 @@ def serie_5min(res, anterior):
     return {'data': dia, 'anterior': round(float(anterior), 2) if anterior else None, 'pontos': pts} if len(pts) >= 2 else None
 
 
+def reserva_liberada(agora=None):
+    """A brapi grátis tem limite mensal: de reserva para o preço, só na primeira rodada de cada hora (minutos 0 a 19)."""
+    return bool(TOKEN) and (agora or datetime.now(BRT)).minute < 20
+
+
 def preco(tk):
-    """Preço: Yahoo primeiro; se falhar, brapi. Devolve (dados, fonte)."""
+    """Preço: Yahoo primeiro; se falhar, brapi (ver reserva_liberada). Devolve (dados, fonte)."""
     try:
         return cotar_yahoo(tk), 'yahoo'
     except Exception as e1:
-        if not TOKEN:
-            raise RuntimeError(f'Yahoo: {e1} | brapi: sem o Secret BRAPI_TOKEN')
+        if not reserva_liberada():
+            raise RuntimeError(f'Yahoo: {e1} | brapi: fora desta rodada ou sem o Secret BRAPI_TOKEN')
         try:
             return cotar(tk), 'brapi'
         except Exception as e2:
@@ -182,6 +192,8 @@ def valores_de_mercado(antigo, tickers):
     if antigo.get('mcap_em') == hoje and not faltam:
         return mc, antigo.get('mcap_em'), 0
     alvo = [t for t in (tickers if antigo.get('mcap_em') != hoje else faltam) if not fund.get(t)]
+    if antigo.get('mcap_em') == hoje and not reserva_liberada():
+        alvo = []   # só faltou para algumas: tenta de novo uma vez por hora, não a cada rodada
     novos = sum(1 for t in tickers if fund.get(t))
     if alvo and not TOKEN:
         print(f'sem o Secret BRAPI_TOKEN: valor de mercado de {len(alvo)} ação(ões) mantido do último arquivo')
@@ -195,6 +207,12 @@ def valores_de_mercado(antigo, tickers):
             print(f'valor de mercado de {tk} pela brapi falhou ({e}); mantido o anterior')
         time.sleep(0.5)
     return mc, (hoje if novos else antigo.get('mcap_em')), novos
+
+
+def cotado_em(lista):
+    """Horário da cotação mais nova do arquivo (hora do negócio na fonte, não a da leitura), em Brasília: é o que a tela mostra."""
+    t = max((x['hora'] for x in lista if x.get('hora')), key=lambda h: datetime.fromisoformat(h.replace('Z', '+00:00')), default=None)
+    return datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone(BRT).isoformat(timespec='minutes') if t else None
 
 
 def main():
@@ -234,68 +252,59 @@ def main():
             time.sleep(0.3)
     todos = [t for tks in SETORES.values() for t in tks]
     mc, mcap_em, novos = valores_de_mercado(antigo_full, todos)
-    # Mapa de calor (de hora em hora, ou se ainda não existe / for disparo manual)
-    mapa = antigo_full.get('mapa') or []
-    mapa_em = antigo_full.get('mapa_em')
-    if datetime.now(timezone.utc).minute < 30 or not mapa or os.environ.get('FORCAR_MAPA'):
-        velho = {m['ticker']: m for m in mapa}
-        novo = []
-        for setor, tks in SETORES.items():
-            for tk in tks:
-                try:
-                    if tk in cache:
-                        d = cache[tk]
-                    else:
-                        d, f = preco(tk); fontes[f] += 1
-                        time.sleep(0.3)
-                    novo.append({'ticker': tk, 'setor': setor, 'preco': d['preco'], 'var_pct': d['var_pct'], 'mcap': mc.get(tk), **extras(d)})
-                except Exception as e:
-                    print(f'::warning title=Mapa: cotação falhou::{tk}: {e}')
-                    if tk in velho:
-                        novo.append(dict(velho[tk], mcap=mc.get(tk) or velho[tk].get('mcap')))
-        if novo:
-            mapa, mapa_em = novo, datetime.now(BRT).isoformat(timespec='minutes')
-        # Ações do catálogo do Raio-X que não estão na faixa nem no mapa (mesma frequência do mapa)
-        ja = {i['ticker'] for i in itens} | {m['ticker'] for m in mapa}
-        velhas = {o['ticker']: o for o in antigo_full.get('outras') or []}
-        fund = mcap_fundamentos()
-        hoje = datetime.now(BRT).date().isoformat()
-        outras = []
-        for tk in dict.fromkeys(catalogo_raio_x() + cinco_maiores()):
-            if tk in ja:
-                continue
+    # Mapa de calor
+    velho, novo = {m['ticker']: m for m in antigo_full.get('mapa') or []}, []
+    for setor, tks in SETORES.items():
+        for tk in tks:
             try:
                 if tk in cache:
                     d = cache[tk]
                 else:
                     d, f = preco(tk); fontes[f] += 1
-                item = {'ticker': tk, 'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], **extras(d)}
-                # fora dos fundamentos (CVM): P/L e valor de mercado pela brapi uma vez por dia, só com o Secret
-                v = velhas.get(tk) or {}
-                if not fund.get(tk):
-                    if v.get('fund_em') == hoje or not TOKEN:
-                        item.update({k: v[k] for k in ('pl', 'mcap', 'fund_em') if v.get(k) is not None})
-                    else:
-                        try:
-                            b = cotar(tk)
-                            item.update({'pl': b.get('pl'), 'mcap': b.get('mcap'), 'fund_em': hoje})
-                        except Exception as e:
-                            print(f'P/L de {tk} pela brapi falhou ({e}); mantido o anterior')
-                            item.update({k: v[k] for k in ('pl', 'mcap', 'fund_em') if v.get(k) is not None})
-                outras.append(item)
+                    time.sleep(0.3)
+                novo.append({'ticker': tk, 'setor': setor, 'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], 'mcap': mc.get(tk), **extras(d)})
             except Exception as e:
-                print(f'::warning title=Raio-X: cotação falhou::{tk}: {e}')
-                if tk in velhas:
-                    outras.append(velhas[tk])
-            time.sleep(0.3)
-        outras_em = datetime.now(BRT).isoformat(timespec='minutes') if outras else antigo_full.get('outras_em')
-    else:
-        outras, outras_em = antigo_full.get('outras') or [], antigo_full.get('outras_em')
-        for o in outras:   # as de maior peso acompanham a rodada, mesmo fora da hora do mapa
-            d = cache.get(o['ticker'])
-            if d:
-                o.update({'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], **extras(d)})
-    out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'Yahoo Finance e brapi.dev (atraso de ~15–30 min)',
+                print(f'::warning title=Mapa: cotação falhou::{tk}: {e}')
+                if tk in velho:
+                    novo.append(dict(velho[tk], mcap=mc.get(tk) or velho[tk].get('mcap')))
+    agora = datetime.now(BRT).isoformat(timespec='minutes')
+    mapa, mapa_em = (novo, agora) if novo else (antigo_full.get('mapa') or [], antigo_full.get('mapa_em'))
+    # Ações do catálogo do Raio-X que não estão na faixa nem no mapa
+    ja = {i['ticker'] for i in itens} | {m['ticker'] for m in mapa}
+    velhas = {o['ticker']: o for o in antigo_full.get('outras') or []}
+    fund = mcap_fundamentos()
+    hoje = datetime.now(BRT).date().isoformat()
+    outras = []
+    for tk in dict.fromkeys(catalogo_raio_x() + cinco_maiores()):
+        if tk in ja:
+            continue
+        try:
+            if tk in cache:
+                d = cache[tk]
+            else:
+                d, f = preco(tk); fontes[f] += 1
+            item = {'ticker': tk, 'preco': d['preco'], 'var_pct': d['var_pct'], 'hora': d['hora'], **extras(d)}
+            # fora dos fundamentos (CVM): P/L e valor de mercado pela brapi uma vez por dia, só com o Secret
+            v = velhas.get(tk) or {}
+            if not fund.get(tk):
+                if v.get('fund_em') == hoje or not TOKEN:
+                    item.update({k: v[k] for k in ('pl', 'mcap', 'fund_em') if v.get(k) is not None})
+                else:
+                    try:
+                        b = cotar(tk)
+                        item.update({'pl': b.get('pl'), 'mcap': b.get('mcap')})
+                    except Exception as e:
+                        print(f'P/L de {tk} pela brapi falhou ({e}); mantido o anterior')
+                        item.update({k: v[k] for k in ('pl', 'mcap') if v.get(k) is not None})
+                    item['fund_em'] = hoje   # uma tentativa por dia, tenha dado certo ou não: com 4 rodadas por hora, insistir gastaria a cota
+            outras.append(item)
+        except Exception as e:
+            print(f'::warning title=Raio-X: cotação falhou::{tk}: {e}')
+            if tk in velhas:
+                outras.append(velhas[tk])
+        time.sleep(0.3)
+    outras_em = datetime.now(BRT).isoformat(timespec='minutes') if outras else antigo_full.get('outras_em')
+    out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fonte': 'Yahoo Finance e brapi.dev, com 15 min de atraso na fonte', 'cotado_em': cotado_em(itens + mapa + outras),
            'itens': [{k: v for k, v in i.items() if k not in ('nome_longo', 'mcap')} for i in itens],
            'mapa_em': mapa_em, 'mapa': mapa, 'outras_em': outras_em, 'outras': outras,
            'mcap_em': mcap_em, 'mcap': {t: mc[t] for t in todos if mc.get(t)}}
