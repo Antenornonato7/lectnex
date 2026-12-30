@@ -31,12 +31,16 @@ async function yahoo(s: string, qs: string) {
 }
 
 // barras diárias do Yahoo em linhas curtas; o preço mais recente vale como fechamento do dia dele
-export function barras(res: Record<string, any> | null | undefined): (string | number)[][] {
+// À noite o Yahoo tira o pregão do dia das barras diárias e só deixa o preço final: aí a abertura, a máxima e a mínima vêm das barras de 5 minutos (intra)
+export function barras(res: Record<string, any> | null | undefined, intra?: Record<string, any> | null): (string | number)[][] {
     const ts: number[] = res?.timestamp ?? [], q = res?.indicators?.quote?.[0] ?? {}, m = res?.meta ?? {}, off: number = m.gmtoffset ?? 0, out: (string | number)[][] = [];
     const dia = (t: number) => new Date((t + off) * 1000).toISOString().slice(0, 10), r = (v: number) => Math.round(v * 1e4) / 1e4;
     ts.forEach((t, i) => { const c = q.close?.[i]; if (c == null) return; const b = [dia(t), r(q.open?.[i] ?? c), r(q.high?.[i] ?? c), r(q.low?.[i] ?? c), r(c), q.volume?.[i] ?? 0]; if (out.length && out[out.length - 1][0] === b[0]) out[out.length - 1] = b; else out.push(b); });
     const p = m.regularMarketPrice, t = m.regularMarketTime;
-    if (p && t && out.length) { const d = dia(t), u = out[out.length - 1]; if (d === u[0]) { u[4] = r(p); u[2] = Math.max(u[2] as number, r(p)); u[3] = Math.min(u[3] as number, r(p)); } else if (d > (u[0] as string)) out.push([d, r(p), r(Math.max(p, m.regularMarketDayHigh ?? p)), r(Math.min(p, m.regularMarketDayLow ?? p)), r(p), m.regularMarketVolume ?? 0]); }
+    if (p && t && out.length) { const d = dia(t), u = out[out.length - 1]; if (d === u[0]) { u[4] = r(p); u[2] = Math.max(u[2] as number, r(p)); u[3] = Math.min(u[3] as number, r(p)); } else if (d > (u[0] as string)) {
+        const iq = intra?.indicators?.quote?.[0] ?? {}, no = ((intra?.timestamp ?? []) as number[]).map((x, i) => [x, i]).filter(([x, i]) => dia(x) === d && iq.close?.[i] != null).map(([, i]) => i), hs = no.map((i) => iq.high?.[i] ?? iq.close[i]), ls = no.map((i) => iq.low?.[i] ?? iq.close[i]);
+        out.push([d, r(no.length ? iq.open?.[no[0]] ?? p : p), r(Math.max(p, m.regularMarketDayHigh ?? p, ...hs)), r(Math.min(p, m.regularMarketDayLow ?? p, ...ls)), r(p), m.regularMarketVolume || no.reduce((a, i) => a + (iq.volume?.[i] ?? 0), 0)]);
+    } }
     return out;
 }
 
@@ -67,7 +71,7 @@ if (!(globalThis as Record<string, unknown>).__LX_TESTE__) Deno.serve(async (req
     }
     if (corpo.velas) {
         const out: Record<string, unknown> = {}, anos = Math.min(5, Math.max(1, Math.round(Number(corpo.anos) || 1)));
-        await Promise.all(lista.slice(0, 5).map(async (s) => { const b = barras(await yahoo(s, `interval=1d&range=${anos}y`)); if (b.length) out[s] = b; }));
+        await Promise.all(lista.slice(0, 5).map(async (s) => { const [d, i] = await Promise.all([yahoo(s, `interval=1d&range=${anos}y`), yahoo(s, 'interval=5m&range=1d').catch(() => null)]), b = barras(d, i); if (b.length) out[s] = b; }));
         return json({ velas: out, fonte: 'Yahoo Finance (barras diárias, atraso de ~15 min)' });
     }
     if (corpo.historico) {

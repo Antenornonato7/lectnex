@@ -1689,7 +1689,7 @@ html[data-tema] .ia-fab { display: none !important; }
 
 /* ---------- Telas novas de 30/12/2026: Mapa da bolsa, Movimentos do dia (mod-mapa.js) ---------- */
 .fx { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.fx .panel { margin: 0; min-width: 0; }
+.fx .panel { margin: 0; min-width: 0; } .fx .grid > * { min-width: 0; }
 #main .fx a { text-decoration: none; color: var(--text); } #main .fx a.fx-c { color: #fff; }
 .fx-bar { display: flex; gap: 10px 12px; align-items: center; flex-wrap: wrap; }
 .fx-bar .seg { margin: 0; }
@@ -1725,7 +1725,7 @@ html[data-tema] .ia-fab { display: none !important; }
 .fx-l .num { font-family: var(--mono); font-size: 13px; text-align: right; min-width: 56px; }
 #main .fx-sp { width: 64px; height: 22px; stroke-width: 1.6; fill: none; }
 .fx-mais { width: 100%; min-height: 40px; margin-top: 6px; font: 600 12.5px var(--sans); color: var(--gold2); border-top: 1px solid var(--line); }
-.fx-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.fx-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .fx-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line2); background: transparent; color: var(--muted); border-radius: 999px; min-height: 34px; padding: 6px 13px; font: 500 12.5px var(--sans); white-space: nowrap; }
 .fx-chip:hover { color: var(--text); } .fx-chip.on { background: var(--pro-primary-soft, rgba(212, 175, 55, .16)); border-color: var(--pro-primary, var(--gold)); color: var(--pro-accent-text, var(--gold2)); }
 #main .fx-em { margin: -4px 0; }
@@ -1753,3 +1753,4 @@ html[data-tema] .ia-fab { display: none !important; }
 .fx-anos { grid-template-columns: 44px 1fr 76px; } .fx-best { color: var(--pro-accent-text, var(--gold2)); font-weight: 700; } .fx-cmp th { vertical-align: top; }
 @media (max-width: 1180px) { .fx-gr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .fx-gr { grid-template-columns: minmax(0, 1fr); } .fx-busca { width: 100%; margin: 4px 0 0; } .fx-busca input { flex: 1; min-width: 0; min-height: 42px; font-size: 16px; } .fx-ref { white-space: normal; } .fx-tags.fx-chips { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding: 0; } #main .fx-abas { margin: 8px -14px 0; padding: 0 10px; } .fx-vel { min-height: 300px; } .fx-gbar .seg { width: 100%; display: flex; } .fx-gbar .seg button { flex: 1; min-height: 40px; } .fx-tip { min-height: 40px; } .fx-cmp { min-width: 560px; } .fx-chips .fx-busca { width: auto; margin: 0; } .fx-chips .fx-busca input { width: 120px; flex: none; } }
+.fx-prem { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .fx-prem > * { min-width: 0; } .fx-prem input { width: 100%; min-width: 0; box-sizing: border-box; }
