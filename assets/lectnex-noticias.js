@@ -123,7 +123,7 @@
         marcas.forEach((k, i) => { o += `<line class="nt-haste" data-k="${i}" x1="${k.x}" x2="${k.x}" y1="${24 + nv[i] * 28}" y2="${Y(em(k.t))}"/>`; });
         const falta = S.serie !== 'dolar' && LX.trechoSemBarras(pts), corte = d.lastIndexOf('L');   // 16h55 a 17h55 sem barras na fonte: tracejado até o fechamento
         o += `<path class="nt-linha" d="${falta ? d.slice(0, corte) : d}"/>` + (falta ? `<path class="nt-linha nt-falta" d="M${d.slice(d.lastIndexOf('L', corte - 1) + 1)}"/>` : '') + marcas.map((k, i) => `<circle class="nt-ponto" data-k="${i}" cx="${k.x}" cy="${Y(em(k.t))}" r="4.5"/>`).join('') + `<circle class="nt-ult" cx="${X(xF)}" cy="${Y(P[P.length - 1][1])}" r="4.5"/></svg>`;
-        el.innerHTML = o + marcas.map((k, i) => `<button type="button" class="nt-pino" data-k="${i}" ${g ? `data-item="${k.i}"` : `data-abre="${k.id}"`} style="left:${k.x - 12}px;top:${nv[i] * 28}px" aria-label="${esc(k.rot)}">${k.n}</button>`).join('') + '<div class="nt-dica" hidden></div>';
+        el.innerHTML = o + marcas.map((k, i) => `<button type="button" class="nt-pino" data-k="${i}" ${g ? `data-item="${k.i}"` : `data-abre="${k.id}"`} style="left:${k.x - 12}px;top:${nv[i] * 28}px" aria-label="${k.n}. ${esc(k.rot)}">${k.n}</button>`).join('') + '<div class="nt-dica" hidden></div>';
         const fora = g ? g.itens.length - marcas.length : S.grupos.length - marcas.length;
         $('nt-legenda').textContent = (g ? 'Cada número marca a hora da manchete da lista.' : 'Cada número marca a hora da primeira manchete do assunto com o mercado aberto.') + (fora > 0 ? ` Fora do horário do gráfico: ${g ? pl(fora, 'manchete', 'manchetes') : pl(fora, 'assunto', 'assuntos')}.` : '');
         const dica = el.querySelector('.nt-dica');
