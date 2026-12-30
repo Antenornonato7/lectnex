@@ -1652,3 +1652,8 @@ html[data-tema] .pb-gt h2 { font: 700 19px/1.25 var(--mono) !important; letter-s
 @media (max-width: 860px) and (max-height: 760px) { .pb-graf { height: 124px; } }
 @media (max-width: 345px) { .pb-b { grid-template-columns: minmax(0, 1fr) 48px auto; } .pb-faixa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pb-t:nth-child(3) { border-top: 1px solid var(--line); } .pb-t:nth-child(n) { border-left: 1px solid var(--line); } .pb-t:nth-child(odd) { border-left: 0; } }
 @media (max-width: 860px) and (min-height: 600px) { .pb-meio { position: sticky; top: var(--pb-topo, 56px); box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .8); } .pb-meio .pb-nota { display: none; } }
+
+/* Gráficos no desenhador único (Evolução patrimonial, curvas de capital): caixa sem altura mínima fixa, e leitura legível no visual claro */
+.d-graf-box.lx-graf { min-height: 0; }
+html[data-tema="claro"] .d-tip { background: #fff; color: var(--text); box-shadow: 0 8px 22px rgba(16, 24, 40, .16); }
+html[data-tema="claro"] .d-eixo { fill: #53657D; }

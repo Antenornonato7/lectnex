@@ -133,17 +133,15 @@
     const vazio = () => window.LXVazio ? window.LXVazio('diario', 'Seu diário começa aqui', 'Lance a primeira operação (ou importe o relatório do Profit) e esta tela passa a mostrar resultado, disciplina e horários.', '#/diario', 'Registrar operação') : `<div class="empty">Nenhuma operação no diário ainda. Lance a primeira em <a href="#/diario">Diário operacional</a>.</div>`;
     function curva(ctx, L, opts = {}) {
         if (L.length < 2) return '<p class="muted small">A curva aparece a partir de duas operações.</p>';
-        const W = 720, G = opts.h || 200; let eq = 0, pico = 0; const pts = [{ eq: 0, dd: 0 }];
+        let eq = 0, pico = 0; const pts = [{ eq: 0, dd: 0 }];
         L.forEach(t => { eq += t.liq; pico = Math.max(pico, eq); pts.push({ eq, dd: eq - pico }); });
-        const hi = Math.max(0, ...pts.map(p => p.eq)), lo = Math.min(0, ...pts.map(p => p.eq)), X = k => k / (pts.length - 1) * W, Y = v => G - (v - lo) / ((hi - lo) || 1) * G;
-        const linha = pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq).toFixed(1)}`).join(' ');
-        const ddPoly = pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq - p.dd).toFixed(1)}`).join(' ') + ' ' + pts.map((p, k) => `${X(k).toFixed(1)},${Y(p.eq).toFixed(1)}`).reverse().join(' ');
-        return `<svg viewBox="-60 -8 ${W + 70} ${G + 16}" style="width:100%;height:auto" role="img" aria-label="Curva de capital">
-            <polygon points="${ddPoly}" fill="rgba(239,115,115,.18)" stroke="none"/>
-            <line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
-            <polyline points="${linha}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-            <text x="-8" y="${(Y(hi) + 4).toFixed(1)}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">${ctx.num(hi, 0)}</text>
-            <text x="-8" y="${(Y(lo) + 4).toFixed(1)}" fill="var(--muted)" stroke="none" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">${ctx.num(lo, 0)}</text></svg>`;
+        if (!window.LXPRO_GRAFICO_HTML) return '<p class="muted small">Gráfico indisponível.</p>';
+        // mesmo desenhador do Trading Desk: eixo em reais, datas embaixo, queda desde o pico em vermelho e leitura no mouse ou no dedo
+        const dm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '', alt = opts.h || (window.innerWidth < 768 ? 220 : 280);
+        const x = ['início'].concat(L.map(t => dm(t.data))), xTip = ['Início'].concat(L.map((t, k) => `Operação ${k + 1} · ${dm(t.data)}${t.hora_entrada ? ' ' + String(t.hora_entrada).slice(0, 5) : ''}`));
+        const rs = v => (v < 0 ? '−' : '') + 'R$ ' + ctx.num(Math.abs(v), 2);
+        return window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Curva de capital', h: alt, esq: 62, x, xTip, nt: 5, zero: true, fmt: v => ctx.num(v, 0), fmtTip: rs, dd: pts.map(p => p.dd),
+            series: [{ nome: 'Resultado acumulado', cor: (window.LXPRO_COR || {}).pos || '#31D17C', v: pts.map(p => p.eq), larg: 2.2 }] }), alt);
     }
     function tabelaGrupo(ctx, titulo, L, chave, ordem) {
         const g = {}; L.forEach(t => { const k = chave(t); if (k == null) return; (g[k] = g[k] || []).push(t); });
@@ -282,7 +280,7 @@
                 <button class="btn btn-gold" id="td-btn" type="submit" style="margin-top:8px">Gravar operação</button> <button class="btn btn-ghost" id="td-cancel" type="button" style="margin-top:8px" hidden>Cancelar edição</button>
             </form>
             <div class="panel"><h2>Curva do período</h2>${F.length ? curva(ctx, F, { h: 170 }) : '<p class="muted small">Sem operações no período.</p>'}
-                <p class="small muted" style="margin:8px 0 0">Linha dourada: resultado acumulado. Faixa vermelha: distância do pico (drawdown). Mais números em <a href="#/estatisticas">Estatísticas</a>.</p></div>
+                <p class="small muted" style="margin:8px 0 0">Linha verde: resultado acumulado. Área vermelha: quanto está abaixo do pico (drawdown). Passe o mouse ou o dedo para ler cada operação. Mais números em <a href="#/estatisticas">Estatísticas</a>.</p></div>
             </div>
             <div class="panel" style="margin-top:14px;overflow-x:auto"><h2>Operações ${meses.length ? `<div class="seg" style="margin-left:auto">${meses.slice(0, 6).map(k => `<button type="button" data-td-mes="${k}" class="${mes === k ? 'on' : ''}">${nomeMes(k)}</button>`).join('')}<button type="button" data-td-mes="tudo" class="${mes === 'tudo' ? 'on' : ''}">Tudo</button></div>` : ''}</h2>
             ${F.length ? `<table><thead><tr><th>Data</th><th>Ativo</th><th>Dir.</th><th class="r">Contr.</th><th class="r">Entrada</th><th class="r">Saída</th><th class="r">Pontos</th><th class="r">Líquido</th><th class="r">R</th><th>Estratégia</th><th>Regras</th><th></th></tr></thead><tbody>

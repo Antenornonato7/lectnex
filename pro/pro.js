@@ -1808,24 +1808,18 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const mesAnt = k => { let [y, m] = k.split('-').map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
         const serieIdx = nome => { const S = (H.idx || {})[nome] || {}, b = S[mesAnt(sm[0].mes)]; if (!b) return null; let ult = 0; return sm.map(x => { if (S[x.mes]) ult = S[x.mes] / b - 1; return ult; }); };
         const ibov = serieIdx('IBOV'), ifix = serieIdx('IFIX'), varMes = (nome, k) => { const S = (H.idx || {})[nome] || {}; return S[k] && S[mesAnt(k)] ? S[k] / S[mesAnt(k)] - 1 : null; };
-        const ult = sm[sm.length - 1], W = 720, G = 190;
-        const mx = Math.max(1, ...sm.map(x => Math.max(x.patrimonio, x.aportesAcum)));
-        const X = k => sm.length > 1 ? k / (sm.length - 1) * W : W / 2, Y = v => G - v / mx * G;
-        const pts = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.patrimonio).toFixed(1)}`).join(' ');
-        const apt = sm.map((x, k) => `${X(k).toFixed(1)},${Y(x.aportesAcum).toFixed(1)}`).join(' ');
+        const ult = sm[sm.length - 1];
         const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], rot = m => `${MES[+m.slice(5) - 1]}/${m.slice(2, 4)}`;
-        const passo = Math.max(1, Math.ceil(sm.length / 8));
-        const eixo = sm.map((x, k) => k % passo === 0 || k === sm.length - 1 ? `<text x="${X(k).toFixed(1)}" y="${G + 20}" fill="var(--muted)" stroke="none" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">${rot(x.mes)}</text>` : '').join('');
-        const g1 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Patrimônio e aportes por mês">
-            <polygon points="${X(0).toFixed(1)},${G} ${pts} ${X(sm.length - 1).toFixed(1)},${G}" fill="rgba(212,179,106,.18)" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-            <polyline points="${apt}" fill="none" stroke="#9299A6" stroke-width="1.5" stroke-dasharray="5 4"/>
-            ${sm.map((x, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(x.patrimonio).toFixed(1)}" r="${sm.length < 3 ? 3 : 6}" stroke="none" fill="${sm.length < 3 ? 'var(--gold)' : 'transparent'}"> <title>${rot(x.mes)}: patrimônio R$ ${num(x.patrimonio, 2)} · aportes acumulados R$ ${num(x.aportesAcum, 2)}</title></circle>`).join('')}
-            <line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="var(--line2)"/>${eixo}</svg>`;
-        const vals = [...sm.map(x => x.acum), ...bench.map(b => b.cdi), ...bench.map(b => b.ipca), ...(ibov || []), ...(ifix || [])], lo = Math.min(0, ...vals), hi = Math.max(0.0001, ...vals);
-        const Y2 = v => G - (v - lo) / (hi - lo) * G, linha = (arr, cor, larg) => `<polyline points="${arr.map((v, k) => `${X(k).toFixed(1)},${Y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${cor}" stroke-width="${larg || 2}"/>`;
-        const g2 = `<svg viewBox="-28 -6 ${W + 56} ${G + 30}" style="width:100%;height:auto" role="img" aria-label="Rentabilidade acumulada contra CDI e IPCA">
-            <line x1="0" x2="${W}" y1="${Y2(0).toFixed(1)}" y2="${Y2(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/>
-            ${ifix ? linha(ifix, '#E07BA0', 1.5) : ''}${ibov ? linha(ibov, '#E8E3D3', 1.5) : ''}${linha(bench.map(b => b.ipca), '#B48CF0')}${linha(bench.map(b => b.cdi), '#5AA9E6')}${linha(sm.map(x => x.acum), 'var(--gold)', 2.5)}${eixo}</svg>`;
+        // Os dois gráficos usam o mesmo desenhador do Trading Desk: eixo de valores, grade e leitura ao passar o mouse ou o dedo.
+        const ouro = () => getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#19D3C5';
+        const corIbov = document.documentElement.dataset.tema === 'claro' ? '#475467' : '#E8E3D3';   // o tom claro some no fundo branco
+        const curto = v => { const a = Math.abs(v), sn = v < 0 ? '−' : ''; return sn + (a >= 1e6 ? num(a / 1e6, a >= 1e7 ? 1 : 2) + ' mi' : a >= 1e4 ? num(a / 1e3, 0) + ' mil' : a >= 1e3 ? num(a / 1e3, 1) + ' mil' : num(a, 0)); };
+        const alt = window.innerWidth < 768 ? 220 : 260, xs = sm.map(x => rot(x.mes)), umMes = '<p class="muted small" style="margin:8px 0">O gráfico aparece a partir do segundo mês de histórico.</p>';
+        const g1 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Patrimônio e aportes por mês', h: alt, esq: 62, x: xs, nt: 5, areaPrimeira: true, fmt: curto, fmtTip: v => din(v),
+            series: [{ nome: 'Patrimônio', cor: ouro(), v: sm.map(x => x.patrimonio), larg: 2.2 }, { nome: base ? 'Inicial + aportes' : 'Aportes acumulados', cor: '#9299A6', v: sm.map(x => x.aportesAcum), larg: 1.5, tracejado: true }] }), alt);
+        const g2 = sm.length < 2 || !window.LXPRO_GRAFICO_HTML ? umMes : window.LXPRO_GRAFICO_HTML(() => ({ rot: 'Rentabilidade acumulada contra CDI, IPCA, Ibovespa e IFIX', h: alt, esq: 62, x: xs, nt: 5, zero: true, fmt: v => num(v * 100, 0) + '%', fmtTip: v => pct(v * 100),
+            series: [{ nome: 'Sua carteira', cor: ouro(), v: sm.map(x => x.acum), larg: 2.5 }, { nome: 'CDI', cor: '#5AA9E6', v: bench.map(b => b.cdi), larg: 1.6 }, { nome: 'IPCA', cor: '#B48CF0', v: bench.map(b => b.ipca), larg: 1.6 }]
+                .concat(ibov ? [{ nome: 'Ibovespa', cor: corIbov, v: ibov, larg: 1.4 }] : []).concat(ifix ? [{ nome: 'IFIX', cor: '#E07BA0', v: ifix, larg: 1.4 }] : []) }), alt);
         const leg = (cor, t, tr) => `<span class="small" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span style="width:14px;height:0;border-top:${tr ? '2px dashed' : '3px solid'} ${cor};display:inline-block"></span>${t}</span>`;
         const ganho = ult.patrimonio - ult.aportesAcum, bU = bench[bench.length - 1], aportesPer = ult.aportesAcum - base;
         const faltaBench = bench.some(b => !b.temCdi) ? ' O CDI e o IPCA do mês corrente entram quando o Banco Central divulga.' : '';
@@ -1841,7 +1835,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                 ${ibov || ifix ? `<div><div class="muted small">Ibovespa · IFIX no período</div><div class="num" style="font-weight:700">${ibov ? pct(ibov[ibov.length - 1] * 100) : '—'} · ${ifix ? pct(ifix[ifix.length - 1] * 100) : '—'}</div></div>` : ''}
             </div>
             <div class="grid g2"><div><div style="margin-bottom:6px">${leg('var(--gold)', 'Patrimônio')}${leg('#9299A6', base ? 'Patrimônio inicial + aportes' : 'Aportes acumulados', 1)}</div><div class="pv">${g1}</div></div>
-                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg('#E8E3D3', 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
+                <div><div style="margin-bottom:6px">${leg('var(--gold)', 'Sua carteira')}${leg('#5AA9E6', 'CDI')}${leg('#B48CF0', 'IPCA')}${ibov ? leg(corIbov, 'Ibovespa') : ''}${ifix ? leg('#E07BA0', 'IFIX') : ''}</div>${g2}</div></div>
             <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte</th><th class="r">Proventos</th><th class="r">Rentab. mês</th><th class="r">CDI mês</th><th class="r">Ibovespa mês</th><th class="r">IFIX mês</th><th class="r">Acumulado</th></tr></thead><tbody>
                 ${sm.slice(-12).reverse().map(x => `<tr><td class="num">${rot(x.mes)}</td><td class="r num pv">${din(x.patrimonio)}</td><td class="r num pv">${x.aporte ? din(x.aporte) : '—'}</td><td class="r num pv">${x.proventos ? din(x.proventos) : '—'}</td><td class="r num ${cls(x.r)}">${pct(x.r * 100)}</td><td class="r num">${x.mes in H.cdi ? pct(H.cdi[x.mes] * 100) : '—'}</td><td class="r num">${pct(varMes('IBOV', x.mes) == null ? null : varMes('IBOV', x.mes) * 100)}</td><td class="r num">${pct(varMes('IFIX', x.mes) == null ? null : varMes('IFIX', x.mes) * 100)}</td><td class="r num ${cls(x.acum)}">${pct(x.acum * 100)}</td></tr>`).join('')}</tbody></table></div>
             <p class="small muted" style="margin:10px 0 0">Rentabilidade pelo método de Dietz modificado, mês a mês e encadeada: aportes e resgates não contam como ganho e proventos contam como retorno. Cotações: fechamento mensal do Yahoo (sem ajuste; o mês atual usa a cotação do momento). CDI e IPCA: Banco Central (séries 4391 e 433). Ibovespa e IFIX: B3, fechamento do último dia do mês (os dois índices já incluem os proventos reinvestidos).${faltaBench}${sm.some(x => x.estimado) ? ' Ativos sem cotação histórica (renda fixa, previdência) entram pelo valor informado ou pelo custo, então o ganho deles só aparece quando você atualiza o valor.' : ''}</p>`;

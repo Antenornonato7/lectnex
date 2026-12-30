@@ -47,6 +47,13 @@
     // cfg: { series: [{ nome, cor, v: [], larg }], x: [rótulos], fmt, fmtTip, h, zero, areaPrimeira, dd: [] }
     function grafico(el, cfg) {
         if (!el) return;
+        // guarda a configuração: quando a largura da caixa muda (girar o celular, abrir o menu), o gráfico é redesenhado nela
+        el._lxCfg = cfg;
+        if (window.ResizeObserver && !el._lxObs) {
+            el._lxObs = new ResizeObserver(() => { if (!el.isConnected) { el._lxObs.disconnect(); el._lxObs = null; return; } const w = Math.max(260, el.clientWidth); if (el._lxW && Math.abs(w - el._lxW) > 2 && el._lxCfg) grafico(el, el._lxCfg); });
+            el._lxObs.observe(el);
+        }
+        el._lxW = Math.max(260, el.clientWidth);
         const W = Math.max(260, el.clientWidth), H = cfg.h || 240, L = cfg.esq || 52, R = 10, T = 10, B = 24, n = Math.max(...cfg.series.map(s => s.v.length), 2);
         const todos = cfg.series.flatMap(s => s.v).concat(cfg.dd || []).filter(v => v != null && isFinite(v)); if (!todos.length) { el.innerHTML = '<div class="empty">Sem dados para o período.</div>'; return; }
         let lo = Math.min(...todos), hi = Math.max(...todos); if (cfg.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
@@ -74,16 +81,29 @@
             const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left; if (px < L - 4) return sair();
             const i = clamp(Math.round((px - L) / (W - L - R) * (n - 1)), 0, n - 1);
             cruz.setAttribute('x1', X(i)); cruz.setAttribute('x2', X(i)); cruz.setAttribute('visibility', 'visible');
-            const lab = xs[i - (n - xs.length)] || '', lin = cfg.series.map(se => { const v = se.v[i - (n - se.v.length)]; return v == null ? '' : `<div><i style="background:${se.cor}"></i>${se.nome}<b>${fT(v)}</b></div>`; }).join('')
+            const lab = (cfg.xTip || xs)[i - (n - (cfg.xTip || xs).length)] || '', lin = cfg.series.map(se => { const v = se.v[i - (n - se.v.length)]; return v == null ? '' : `<div><i style="background:${se.cor}"></i>${se.nome}<b>${fT(v)}</b></div>`; }).join('')
                 + (cfg.dd ? (() => { const v = cfg.dd[i - (n - cfg.dd.length)]; return v == null ? '' : `<div><i style="background:${COR.neg}"></i>Drawdown<b>${fT(v)}</b></div>`; })() : '');
             tip.innerHTML = `<span>${lab}</span>${lin}`; tip.hidden = false;
             const tw = tip.offsetWidth; tip.style.left = clamp(X(i) + 12, 0, W - tw - 4) + 'px'; tip.style.top = T + 'px';
         };
         const sair = () => { cruz.setAttribute('visibility', 'hidden'); tip.hidden = true; };
-        svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover); svg.addEventListener('pointerleave', sair);
-        svg.addEventListener('touchmove', mover, { passive: true }); svg.addEventListener('touchend', () => setTimeout(sair, 1600));
+        // No dedo, a leitura fica na tela por 3 s depois de soltar (com o dedo em cima não dá para ler); no mouse, some ao sair do gráfico.
+        let some = 0; const aoMover = ev => { clearTimeout(some); mover(ev); };
+        svg.addEventListener('pointermove', aoMover); svg.addEventListener('pointerdown', aoMover);
+        svg.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch') sair(); });
+        svg.addEventListener('touchmove', aoMover, { passive: true }); svg.addEventListener('touchend', () => { clearTimeout(some); some = setTimeout(sair, 3000); });
     }
-    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js)
+    window.LXPRO_GRAFICO = grafico;   // usado também pelo Painel do Brasil (mod-painel.js), pela Evolução patrimonial e pela Performance
+    // Para telas montadas como texto (HTML): devolve a caixa do gráfico e desenha assim que ela entra na página.
+    // cfg pode ser uma função, chamada na hora de desenhar (para ler as cores do tema em vigor).
+    let seqGraf = 0;
+    window.LXPRO_GRAFICO_HTML = function (cfg, altura) {
+        const id = 'lxg' + (++seqGraf); let tent = 0;
+        const tentar = () => { const el = document.getElementById(id); if (el) return grafico(el, typeof cfg === 'function' ? cfg() : cfg); if (++tent < 40) setTimeout(tentar, 50); };
+        setTimeout(tentar, 0);
+        return `<div id="${id}" class="d-graf-box lx-graf" style="min-height:${altura || 240}px"></div>`;
+    };
+    window.LXPRO_COR = COR;
     // arco do score (0–100), como no velocímetro das telas aprovadas
     function gauge(v, rot) {
         const R = 70, cx = 90, cy = 88, ang = a => [cx + R * Math.cos(Math.PI * (1 - a)), cy - R * Math.sin(Math.PI * (1 - a))], arco = (a0, a1) => { const p0 = ang(a0), p1 = ang(a1); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
