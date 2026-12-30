@@ -1341,10 +1341,13 @@
         bts.forEach(b => b.addEventListener('click', () => { const s = secs.find(x => x.dataset.aba === b.dataset.aba); history.replaceState(null, '', '#' + s.id); abrir(b.dataset.aba, null, true); }));
         window.addEventListener('hashchange', () => { const h = deHash(); if (h) abrir(h.aba, h.el, true); });
         document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.getElementById(a.getAttribute('href').slice(1)); const s = el && el.closest('section[data-aba]'); if (s && s.classList.contains('hidden')) abrir(s.dataset.aba, el, false); }, true);
-        ajustaTopo(); window.addEventListener('resize', ajustaTopo, { passive: true });
+        window.addEventListener('resize', ajustaTopo, { passive: true });
         const h = deHash(); let ini = 'plano'; try { ini = localStorage.getItem('lx-fu-aba') || 'plano'; } catch (_) { }
         if (!bts.some(b => b.dataset.aba === ini)) ini = 'plano';
         abrir(h ? h.aba : ini, h ? h.el : null, !!h);
+        // o cabeçalho só é montado depois deste script: com ele pronto, as abas param logo abaixo dele, e não atrás, e a rolagem é refeita
+        const comCabecalho = () => { ajustaTopo(); if (h) abrir(h.aba, h.el, true); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(comCabecalho)); else comCabecalho();
     })();
     </script>
 </body>

@@ -63,7 +63,9 @@ const D29 = ler('data/dias/2026-12-29.json'), NOT = { mercado: Object.assign({},
         }
         await p.goto(`${BASE}/futuros.html?ver=wdo#placar`); ok(/futuros\.html\?ver=wdo#placar$/.test(p.url()), 'o link do gráfico (?ver=wdo#placar) continua em futuros.html');
         await p.goto(`${BASE}/risco-diario.html#registrar`); await p.waitForTimeout(400);
-        ok(await p.locator('#diario').isVisible() && await p.locator('#fu-abas [aria-selected="true"]').innerText().then(x => /Diário/.test(x)), 'risco-diario.html#registrar abre o Diário'); await p.context().close();
+        ok(await p.locator('#diario').isVisible() && await p.locator('#fu-abas [aria-selected="true"]').innerText().then(x => /Diário/.test(x)), 'risco-diario.html#registrar abre o Diário');
+        await p.goto(`${BASE}/risco-diario.html#risco`); await p.waitForTimeout(500); const y = await p.evaluate(() => [document.querySelector('header').getBoundingClientRect().bottom, document.getElementById('fu-abas').getBoundingClientRect(), document.getElementById('risco').getBoundingClientRect().top].map(v => typeof v === 'number' ? Math.round(v) : [Math.round(v.top), Math.round(v.bottom)]).flat());
+        ok(y[1] >= y[0] - 1 && y[3] >= y[2], `as abas ficam visíveis embaixo do cabeçalho (${y.join(', ')})`); await p.context().close();
     }
     ok(!erros.length, 'sem erro de JavaScript' + (erros.length ? ': ' + erros[0] : ''));
     await br.close(); console.log(falhas ? `### ❌ WIN & WDO: ${falhas} falha(s)` : '### ✅ WIN & WDO: tudo certo'); process.exit(falhas ? 1 : 0);

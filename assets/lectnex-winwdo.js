@@ -58,7 +58,7 @@
         let L = a.horas.slice(); if (s) { const c = s.abre - 60; L = L.filter(h => h[0] < c).concat(s.pontos.filter((p, i) => i % 6 === 0 || i === s.pontos.length - 1).map(p => [s.abre + p[0] * 60, p[1]])); }
         const dia = t => iso(t + 3 * 3600), dias = [...new Set(L.map(h => dia(h[0])))].slice(-5); L = L.filter(h => dia(h[0]) >= dias[0]);   // +3 h: Tóquio e Xangai começam na noite de Brasília
         const antes = a.dias.filter(d => d[0] < dias[0]).pop(), b = antes ? antes[1] : a.horas_anterior || L[0][1], dura = s ? s.fecha - s.abre : 6.5 * 3600, ini = {}; L.forEach(h => { const d = dia(h[0]); if (!(d in ini)) ini[d] = h[0]; });
-        return L.map(h => { const d = dia(h[0]); return [dias.indexOf(d) + Math.min(.98, (h[0] - ini[d]) / dura), (h[1] / b - 1) * 100, d]; });
+        return L.map(h => { const d = dia(h[0]); return [dias.indexOf(d) + 5 - dias.length + Math.min(.98, (h[0] - ini[d]) / dura), (h[1] / b - 1) * 100, d]; });
     }
     const serieDe = (id, p) => p === '5d' ? cinco(id) : periodo(id, p);
 
