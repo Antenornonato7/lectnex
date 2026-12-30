@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T11:40-03:00",
+  "atualizado_em": "2026-12-30T11:43-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -75,7 +75,11 @@
     ],
     [
      "11:25",
-     168879.0
+     168788.0
+    ],
+    [
+     "11:28",
+     168760.0
     ]
    ]
   },
@@ -212,7 +216,11 @@
     ],
     [
      "11:40",
-     5.6708
+     5.6719
+    ],
+    [
+     "11:43",
+     5.6764
     ]
    ]
   },
@@ -353,7 +361,7 @@
     "tickers": [
      "PETR4"
     ],
-    "ibov30": 0.3,
+    "ibov30": 0.25,
     "dolar30": -0.09
    },
    {
@@ -399,6 +407,20 @@
     "tickers": [],
     "ibov30": null,
     "dolar30": -0.12
+   },
+   {
+    "hora": "11:40",
+    "titulo": "Tesouro Direto supera 4 milhões de investidores — melhor investir em Selic, IPCA+ ou prefixado?",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNUFvdFhNelBxZmh2RWJrblp3ODdtb1IwTmZPSGhNQzROcEZMaWlIcWZNeG15VF83SnN1bHRvanRJVmhBT0RpeERjelJIWVdlQUJwSl9UbXREMzJySWlFVElybWJBc3E3ZFIxZHN0T2ltUGRlc2RyaWxVVFprUFdpZVpYbU9xbkhVWUNRNnFUcGpRamstMHd0dTlPSFFpZkcwZ2l1a21HTldHbUV4YW9XMEdOTVBfdVpqX0wwUUVTbGRTYTJKWkx1all3?oc=5",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": null,
+    "dolar30": null
    }
   ],
   "dados": [
@@ -739,6 +761,18 @@
     "DI"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Tesouro Direto supera 4 milhões de investidores — melhor investir em Selic, IPCA+ ou prefixado?",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNUFvdFhNelBxZmh2RWJrblp3ODdtb1IwTmZPSGhNQzROcEZMaWlIcWZNeG15VF83SnN1bHRvanRJVmhBT0RpeERjelJIWVdlQUJwSl9UbXREMzJySWlFVElybWJBc3E3ZFIxZHN0T2ltUGRlc2RyaWxVVFprUFdpZVpYbU9xbkhVWUNRNnFUcGpRamstMHd0dTlPSFFpZkcwZ2l1a21HTldHbUV4YW9XMEdOTVBfdVpqX0wwUUVTbGRTYTJKWkx1all3?oc=5",
+   "publicado": "2026-12-30T11:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -773,7 +807,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T11:40-03:00",
+ "atualizado_em": "2026-12-30T11:43-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -781,16 +815,55 @@
   "CNBC",
   "CNN Brasil",
   "Estadão",
+  "Exame",
   "Folha",
   "InfoMoney",
-  "Money Times"
+  "Money Times",
+  "Valor"
  ],
  "noticias": [
+  {
+   "titulo": "Tesouro Direto supera 4 milhões de investidores — melhor investir em Selic, IPCA+ ou prefixado?",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNUFvdFhNelBxZmh2RWJrblp3ODdtb1IwTmZPSGhNQzROcEZMaWlIcWZNeG15VF83SnN1bHRvanRJVmhBT0RpeERjelJIWVdlQUJwSl9UbXREMzJySWlFVElybWJBc3E3ZFIxZHN0T2ltUGRlc2RyaWxVVFprUFdpZVpYbU9xbkhVWUNRNnFUcGpRamstMHd0dTlPSFFpZkcwZ2l1a21HTldHbUV4YW9XMEdOTVBfdVpqX0wwUUVTbGRTYTJKWkx1all3?oc=5",
+   "publicado": "2026-12-30T11:40-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "China retoma incentivos a veículos elétricos para estimular vendas",
+   "fonte": "Folha",
+   "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/china-retoma-incentivos-a-veiculos-eletricos-para-estimular-vendas.shtml",
+   "publicado": "2026-12-30T11:39-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "Tempo real: Ibovespa sobe no último pregão de 2026 de olho no Caged e na ata do Fed",
    "fonte": "Money Times",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd1dSdi1PdTJucWRuVVpLanJrYzBHN0hsalA5aUQyTVM0empOOXN4eVBmbi0yYXoxQ0gwaktlTjExeHFBQTJxc0MwVGdCaHhLVC1yenNQN2RmUkZrTGZxUHc0NWNzSU1KS0NpTFNPOS1fQQ?oc=5",
    "publicado": "2026-12-30T11:14-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ibovespa sobe no último pregão do ano com ata do Fed no radar; 5 coisas para saber antes de investir hoje (30)",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOR0FDQ1hTaHE0MHE5Q3dOelVhTXM4MFpHc2J6aFBieF9iRnp6MWs1SElMVnZwVHJMREdTY2NQTW4zT18yLU50S0NyQkkyeXVCZ1oxY21EWnN6TDJ6NDNuUXkzRWF4c3c2N2E2cmhDTXo3RG5xQmJYd0FjLWJsYlJxVzJRb29tUG1vcGVxSjFjV1BNYUVnbFpOb0tBeUZJMTQyeXJDN2xzU21pTTFaY1dOYjdOelBXbHY0cnhWUGxlTldRejA3VjhaVXFLQ1YteXhOVEszek5hdWVHZm8?oc=5",
+   "publicado": "2026-12-30T11:10-03:00",
    "impacto": "alto",
    "ativos": [
     "WIN",
@@ -825,6 +898,20 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa tenta fechar 2026 em alta apesar da Petrobras em queda; dólar sobe",
+   "fonte": "Exame",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RVW9lZzU2cGpGTE5OY3JSTHc4VExHQmNIR2pGZnozc2wyRXNSNTJKVEkxWDJiZVUxS293WDlfQk9ZUmFkWndMcDAzYzFvMGtOWEVNR1d6dGJMb2VyMFhoMUQ5LTk4VEtrVEVF?oc=5",
+   "publicado": "2026-12-30T10:58-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": [
+    "PETR4"
+   ]
+  },
+  {
    "titulo": "Ibovespa tem alta modesta nos primeiros negócios em último pregão de 2026; dólar sobe",
    "fonte": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTXRZODRycXV3N01Fc245VUxWN1dCbG9QNjZ5ZjhUZ3pjR1E4STBUdHhINWhmWTVRejc1UWNzcF93NExiaHFWRXZrM0ZZZEFZdDdmY0VVMEVoTDdpOGo0emJqWFRMcGhSa1VhSjZkVjFVV09pR0k5OFFYMzFjbmhOeGViTF9TeXZRZEFFRjd3b0xWazg3d29lYzZQRDhydHp6Q3RfY2tR?oc=5",
@@ -849,10 +936,44 @@
    "tickers": []
   },
   {
+   "titulo": "Ibovespa inicia último pregão do ano em leve alta com apoio de bancos; BB sobe mais de 1%",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNb0x4dlFfZzhrZm5mSy1VbXpuV05nRWhRenp3YnYtYnlVa1lYN0FGdDVIdmJyUmIzT0MycDdaZnFIZ3Boc1BmZzE3QTJZbXV6emJKN1YtSFloRGhBdE11TURrMzJ2dklVVHVkV0c0SW4yZkg5RTRRM1cyZDVSdkVMclRzeFVVZzBpWjZrM2g5X3FTVjlHT0JxNjU4aXBNMlVOMUVaSFFLd1pxa3gtNnJtMFhuN1pOZnhETkt0bkdNYkQ2RndMZWRMTWoyX1BtY2s1YWNqSGsxMVowaHB4amNidzQ5bFJ6a1XSAfYBQVVfeXFMUHg5Z0J5NmJYUnQtTERWUDlaTi1zcHpUNXZiclIySEhEMnlWcXNwWmhRQ2tFaWNuR0h2ZjR6ZE5Ldk4xekg2N1VrYndVdnpoMFB6N0tDT0VIQXowb1hkdG5jai1TZlh1QWU5THhXT2VlNmIyQ1o2Z2pLWG9wa3RHaG5xZk1PeFVqMGNIalFVeEo3QTRhcF9JNERmbkV6QUhWNTRxczlBbFQ2VHBaQlVyNkRxQjJ1Wkc5ekhqNXFVX3dCSXc3cFRIdng3Rm5FdlZUTmF0ZXg4UnZhYTRublhCSVdyOEFDQXNZRFZiSzliYkhieXVUMENB?oc=5",
+   "publicado": "2026-12-30T10:35-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Dólar oscila e Bolsa sobe no último pregão do ano, com mercado à espera de ata do Fed",
    "fonte": "Folha",
    "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-ultimo-pregao-do-ano-em-queda-com-mercado-a-espera-de-ata-do-fed.shtml",
    "publicado": "2026-12-30T09:54-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Dólar sobe no exterior e ronda máxima de 22 meses antes da ata do Fed; iene avança",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeTJzbENuTEJtYUQ5TVNRWFFGeVhDamFVN3NyQ0tIVDM2ZDIwS2RkM0tRbXppR2U0VWNDdEJwaVdrWDRRLVQycDNhYU14V3FfYmJrdWF5dlJmZkZBaHBBR0o3N3BPWXZQOHdzTU5TcDU0Vm9DVFdLa05fQlA4MTV0amdud2YtUXl0ZXNXNzVPVnpvdHZTMm1rUWRsVU42dXFESWJZREZxTHdSME1lUm5hSHRFUEhqM2xGQUY3NGpOdUdDX1R2NUpnX3RSd3d1bXJoVGfSAeABQVVfeXFMTjFJbUM0dUJjZGVqN25rTVd6M0FuX1JuNndQYnY2aWRIZGxfaHpXTDJFVW9rTkw5UldWeWoyckZvLWdjN2hBeDllMjNMSDFZVDJmZElfVVAtcEFXdjJLT3BJTUNuX0xEZXpfclQ5d3BhbjB1ekM1VFdUNzdmWDlNeTNTZmE2bVNhSTZMQWhhUGduWDdLSFdoMWtGOUtVaktGYzdGX0ZRRDJrRmx6eVFsdHJQWWNGM3IyNHhXYVVrVG5PVUxXdTc3TXhVYTlDRnZVT1M2d1lxT1ktNFZWSGZwdTE?oc=5",
+   "publicado": "2026-12-30T09:48-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Juros futuros têm movimentos contidos à espera de ata do Fed e Caged",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQU1hubm9PQmE0MEtFNnZ0NHNNTVFEZDJ5b3gzYkNOSHZ6ZzZkbHNNWThlVU9femNMUGJUc3VGNzJuOXZlSDE1cEN0UU13Vk5fbERyai0zUVNmaVkybkxZZDZxQU1MNlVKdEljU0FIX05USzI5UmwxZHZWUHcySU9HQzBOSHNuLVh0X01pSlNfUEdtSk5aNjFSc1VqTXdjMzBpQnE2Tl9ycGlqaFNmUXoyVHRYQzZjYXhYYm5jRjRtUkltbFZN0gHTAUFVX3lxTE1jYVdoRWdCTTBKR0IzaW93c3ptWkVDTWR3cS05cThIaEJ6NGo4OHgtVVllak1KMmV4d2FTcnI1TGJrNzJKQUUxYkE4NTdjeVloTHEzTFpGSVo1ZXZaT0dqSkw3T0lFNlBoUEN1bFhpQjI5dkhrTF9icUNVTll6YWxpazZwa292eVdZbldGaTBybmxCWHU5LVBQVFl3cjJxeVJzcDl6QlJ6MUY2M0VXQkxaa2lCVXdKR0lSbDRMMFBKRDNTRWhGUEdPM3ZINHpNLXp4NkE?oc=5",
+   "publicado": "2026-12-30T09:47-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
