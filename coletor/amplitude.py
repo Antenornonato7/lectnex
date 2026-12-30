@@ -44,7 +44,7 @@ def carteira():
     cods = [r['cod'].strip() for r in j.get('results', []) if r.get('cod')]
     if len(cods) < 50:
         raise ValueError(f'carteira curta ({len(cods)})')
-    return cods, (j.get('header') or {}).get('date'), maiores(j.get('results', []))
+    return cods, (j.get('header') or {}).get('date'), maiores(j.get('results', []), 200)
 
 
 def maiores(linhas, n=10):
@@ -152,11 +152,14 @@ def main():
         print(f'::warning title=Ibovespa::{e}')
     out = {'atualizado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'pregao': ref,
            'fonte': 'Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min',
-           'carteira_data': cart_data, 'pesos': pesos if len(pesos) >= 5 else antigo.get('pesos') or [], 'carteira': cods, 'sem_dados': sorted(set(cods) - set(series)),
+           'carteira_data': cart_data, 'pesos': pesos[:10] if len(pesos) >= 5 else antigo.get('pesos') or [], 'carteira': cods, 'sem_dados': sorted(set(cods) - set(series)),
            **atual, 'ibov_var': ibov_var, 'historico': hist,
            'nota': 'Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás).'}
     json.dump(out, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     acoes = {tk: r for tk, bs in series.items() if (r := bolsa_dia.resumir(bs))}
+    for x in pesos:   # peso no índice: tamanho no mapa de quem não tem valor de mercado nos balanços
+        if x['tk'] in acoes:
+            acoes[x['tk']]['pt'] = x['part']
     bolsa_dia.gravar('bolsa-ibov.json', {'atualizado_em': out['atualizado_em'], 'pregao': ref, 'acoes': acoes})
     print(f"{ref}: {atual['sobem']} sobem, {atual['caem']} caem, {atual['estaveis']} estáveis · "
           f"máx {len(atual['maximas'])} mín {len(atual['minimas'])} · >MM200 {atual['acima_mm200']}/{atual['com_mm200']}")
