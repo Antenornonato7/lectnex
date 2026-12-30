@@ -32,7 +32,7 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
         const pre = !document.getElementById('qd-pre').hidden;
         const quadro = nome => { const x = [...document.querySelectorAll(pre ? '#qd-ontem > span' : '#fx-lista > li')].find(l => l.innerText.trim().toLowerCase().startsWith(nome)); if (!x) return null; const s = x.querySelectorAll(pre ? 'b' : '.lx-hm-num, .lx-hm-var'); return { valor: t(s[0]), texto: t(s[1]) }; };
         const fonte = id => { const d = LX.mesaAtivo(id); return d && { preco: d.preco, var: d.var, data: d.data, hora: d.hora, fonte: d.fonte, valor: id === 'IBOV' ? LX.num(d.preco, 0) : 'R$ ' + LX.num(d.preco, 4), texto: LX.pct(d.var, 2, true) }; };
-        return { faixaIb: quadro('ibovespa'), faixaUs: quadro('dólar'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'), repetidos: document.querySelectorAll('#lx-ticker').length, resumo: t(document.getElementById('ed-lead')) };
+        return { faixaIb: quadro('ibovespa'), faixaUs: quadro('dólar'), fIb: fonte('IBOV'), fUs: fonte('USDBRL'), repetidos: document.querySelectorAll('#lx-ticker').length, resumo: t(document.getElementById('ed-lead')), edicao: document.getElementById('ed-lead').dataset.id || 'manha' };
     });
     const L = await ler();
     const cabIb = L.faixaIb || {}, cabUs = L.faixaUs || {};
@@ -90,7 +90,7 @@ const pct = s => { const m = /([+\-−]?\d+,\d+)%/.exec(s || ''); return m ? num
         const ant = dias.map(f => f.slice(0, 10)).filter(d => d < lt.data).pop();
         const sess = ant && JSON.parse(readFileSync(`data/dias/${ant}.json`, 'utf8'));
         const fech = (s, k) => { const x = s && s[k]; if (!x || !x.pontos || !x.pontos.length) return null; const u = x.pontos[x.pontos.length - 1][1]; return { u, v: x.anterior ? (u / x.anterior - 1) * 100 : null }; };
-        const textos = [['texto da Leitura', (lt.resumo || [])[0] || ''], ['bloco Resumo na tela', L.resumo || '']];
+        const textos = [['texto da Leitura', (lt.resumo || [])[0] || ''], ...(L.edicao === 'manha' ? [['bloco Resumo na tela', L.resumo || '']] : [])];   // Meio do pregão e Fechamento falam do próprio dia: scripts/valida_edicoes.py confere
         for (const [onde, s] of textos) {
             if (!/último pregão|ontem|fechou|fechamento/i.test(s) || !sess) { aviso(`Resumo · ${onde}`, 'sem números do último pregão no texto'); continue; }
             const ib = fech(sess, 'ibov'), us = fech(sess, 'dolar');

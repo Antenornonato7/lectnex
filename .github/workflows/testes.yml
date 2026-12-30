@@ -70,6 +70,7 @@ jobs:
           python3 tests/vigia_aviso.py
           python3 tests/cambio_noticias.py
           python3 tests/reacao_barras.py
+          python3 tests/edicoes.py
           python3 tests/compilar_css.py
           python3 tests/modelos_guarda.py
       - name: Abrir todas as páginas
@@ -85,6 +86,7 @@ jobs:
           node tests/noticias.cjs http://localhost:8766
           node tests/pulo.cjs http://localhost:8766
           node tests/dolar_provisorio.cjs http://localhost:8766
+          node tests/edicoes.cjs http://localhost:8766
           node tests/renda_fixa.cjs http://localhost:8766
 
   pro:

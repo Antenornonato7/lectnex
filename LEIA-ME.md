@@ -84,6 +84,7 @@ Fluxo estrangeiro em ações vem direto do Banco Central (série SGS 22927), sem
 | Compilar CSS | a cada push | Tailwind + recorte de ícones. Se dois envios se cruzam, refaz em cima do mais novo e tenta de novo (até 6 vezes) |
 | Lighthouse | a cada push de código e às segundas | notas de velocidade, acessibilidade e SEO |
 | Leitura do Dia | tarefa agendada no Claude, todo dia 07h40 | `data/leitura.json` (ver `docs/leitura-do-dia.md`) |
+| Meio do pregão e Fechamento | tarefas do Claude das 12h40 e das 19h20, em dia de pregão | `data/edicoes.json` (mesmo manual; regras da tela em `LX.edicoesDoDia`) |
 
 ## Newsletter (Buttondown)
 

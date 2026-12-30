@@ -160,6 +160,56 @@ FOMC e falas do Fed, ISM, PIB; China: PMIs e dados de atividade; Europa: BCE e i
   quando o resultado ficar claramente fora do consenso (ex.: IPCA ≥ 0,1 p.p., payroll ≥ 50 mil, PMI ≥ 1 ponto, decisão de juros diferente do esperado);
   senão `null`. Eventos do dia com surpresa aparecem num alerta no topo do Mercado Hoje. A `reacao` descreve o padrão típico, nunca recomenda operação.
 
+## Meio do pregão e Fechamento (`data/edicoes.json`)
+
+Em dia de pregão a home tem três edições: a Leitura do Dia (manhã), o **Meio do pregão** (13h) e o **Fechamento** (19h40). A mais nova fica
+no topo, e os botões voltam às anteriores do mesmo dia. As duas novas são curtas, para ler em um minuto.
+
+- **Quem escreve:** "Resultados do calendário", na rodada das **12h40** (Meio do pregão), e "Resultados da noite", na das **19h20**
+  (Fechamento). A das **16h40** não escreve edição. A das **21h20** só escreve o Fechamento se ele não saiu, ou atualiza o que saiu
+  quando houve decisão do Copom ou do Fed depois da rodada das 19h20.
+- **Só em dia de pregão** (`LX.isBusinessDay`: fora fim de semana, feriado da B3, 24/12 e 31/12). Nos outros dias não toque no arquivo.
+- **Sai mesmo sem evento na agenda.** Dia parado também é notícia: diga que o pregão está de lado.
+- **`data/leitura.json` continua como está.** Ele é o registro da manhã e dispara e-mail, story e Telegram.
+
+```json
+{
+  "data": "2026-12-29",
+  "meio": {
+    "gerado_em": "2026-12-29T12:52:00-03:00",
+    "titulo": "Ibovespa sobe 0,6% com Petrobras e bancos; desemprego fica em 5%",
+    "pontos": [
+      { "titulo": "Desemprego de 5,0%, como o esperado", "texto": "O dado mantém a pressão sobre o BC, e as taxas dos DIs sobem com os juros dos EUA." }
+    ],
+    "fontes": [ { "titulo": "Folha: Magazine Luiza nega acordo com JD.com", "url": "https://..." } ]
+  },
+  "fechamento": { "mesmo formato": "..." }
+}
+```
+
+- `data`: o dia de hoje em Brasília. **Se o arquivo for de outro dia, comece do zero** (só `data` e a sua edição). Se for de hoje, mude só
+  a sua edição e mantenha a outra igual. Não crie outros campos.
+- `gerado_em`: a hora em que você escreve, com `-03:00`.
+- `titulo`: de 15 a 80 letras, o fato principal do dia até ali. `pontos`: **exatamente 3**, com `titulo` até 45 letras (no celular só ele
+  aparece) e `texto` até 110. `fontes`: de 2 a 6 páginas que você abriu.
+- **Meio do pregão:** dois pontos do que já aconteceu (dado que saiu, ação ou assunto que mexeu) e um do que ainda falta hoje, com a hora.
+- **Fechamento:** dois pontos de como o dia terminou e por quê, e um do próximo pregão, com o dia e a hora do que sai.
+- **Números iguais aos do quadro ao lado.** Meio do pregão: Ibovespa e dólar de
+  `https://raw.githubusercontent.com/Antenornonato7/lectnex/ao-vivo/noticias-agora.json` (`mercado`: último ponto contra `anterior`), sem
+  casas demais, porque o quadro continua andando ("sobe 0,6%"). Fechamento: `data/dias/AAAA-MM-DD.json` de hoje (o robô grava perto das 19h10),
+  `data/amplitude.json` (quantas ações subiram) e `data/cotacoes.json`. Se o arquivo do dia ainda não existir, faça `git pull` de novo por
+  até 10 minutos; sem ele, use só o que você confirmar e deixe o número de fora. O dólar do quadro é provisório até a Leitura seguinte:
+  se citar o valor, use o do arquivo.
+- Valem as **Regras de conteúdo** e as **Fontes** deste manual: nada de compra, venda, preço-alvo, nem placar de acerto. A causa vai
+  atribuída ("segundo o Valor") quando só um veículo a dá. O termômetro da manhã não é comentado.
+- **Antes do commit:** `python3 scripts/valida_edicoes.py meio` (ou `fechamento`). Ele confere data, hora, tamanhos, fontes e se o número
+  bate com o quadro. Commit só de `data/edicoes.json`, com a mensagem `edicao: AAAA-MM-DD meio` ou `edicao: AAAA-MM-DD fechamento`.
+- **Se não der para escrever:** não publique nada. Às 14h o botão do Meio do pregão some e a Leitura segue no topo; às 20h a home monta
+  sozinha um Fechamento só com os números. Se nenhuma edição sair por 6 dias, a home para de anunciar os horários.
+
+O workflow "Arquivo da Leitura" guarda cada dia em `data/edicoes/AAAA-MM-DD.json` e põe as edições na página do dia
+(`leitura/AAAA-MM-DD.html#meio` e `#fechamento`). Nada disso manda e-mail, story ou Telegram.
+
 ## Rodadas de resultado (dias úteis)
 
 Além da edição das 7h40, a tarefa "Resultados do calendário" roda às 12h40 e às 16h40 (Brasília) nos dias úteis.

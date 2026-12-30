@@ -1,9 +1,9 @@
 """Mercado Hoje (index.html) com conteúdo real já no HTML, para buscadores e IAs que não rodam JavaScript.
 
 Preenche, no próprio HTML, os mesmos blocos que o JavaScript monta ao abrir a página (que depois os substitui pelos
-valores ao vivo): a Leitura do Dia (título e até três pontos) e o último fechamento do Ibovespa e do dólar, sempre com a
+valores ao vivo): a edição mais nova do dia (Leitura do Dia, Meio do pregão ou Fechamento: título e até três pontos) e o último fechamento do Ibovespa e do dólar, sempre com a
 data. Nada de texto escondido: é o mesmo conteúdo que a pessoa vê.
-Fontes: data/leitura.json e data/dias/<último pregão>.json. Roda no workflow "Arquivo da Leitura".
+Fontes: data/leitura.json, data/edicoes.json e data/dias/<último pregão>.json. Roda no workflow "Arquivo da Leitura".
 Uso: python3 scripts/home_estatica.py  (imprime PAGINAS=index.html se mudou)
 """
 import datetime as dt
@@ -17,6 +17,7 @@ import sys
 R = os.path.join(os.path.dirname(__file__), '..')
 sys.path.insert(0, os.path.join(R, 'coletor'))
 import cambio  # noqa: E402  dólar à vista: fechamento das 17h e fechamento anterior arquivado
+import edicoes  # noqa: E402  Leitura do Dia, Meio do pregão e Fechamento
 DIAS = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
 e = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 
@@ -44,17 +45,20 @@ def main():
         lt = json.load(open(os.path.join(R, 'data/leitura.json'), encoding='utf-8'))
     except Exception:
         lt = None
-    if lt and lt.get('data') and (lt.get('titulo') or lt.get('resumo')):
-        a, m, d = lt['data'].split('-')
-        g = re.search(r'T(\d{2}):(\d{2})', lt.get('gerado_em') or '')
-        hora = f' · <i>{int(g.group(1))}h{g.group(2)}</i>' if g else ''
-        tit = lt.get('titulo') or lt['resumo'][0]
-        # mesmo desenho de leitura() em assets/lectnex-home.js; data-edicao evita que o JavaScript refaça o que já está certo
-        s = re.sub(r'(<article id="ed-lead"[^>]*?)(?: data-edicao="[^"]*")?>', lambda x: f'{x.group(1)} data-edicao="{e(lt["data"])} {e(lt.get("gerado_em") or "")}">', s, count=1)
-        s = re.sub(r'<span class="lx-ed-cat">Leitura do Dia.*?</span>', lambda x: f'<span class="lx-ed-cat">Leitura do Dia · {d}/{m}{hora}</span>', s, count=1)
-        s = re.sub(r'<h2 class="lx-ed-manchete">.*?</h2>', lambda x: f'<h2 class="lx-ed-manchete"><a href="leitura/{e(lt["data"])}.html">{e(tit)}</a></h2>', s, count=1, flags=re.S)
-        s = troca(s, 'ed-pontos', ''.join(f'<li><strong>{e(p.get("titulo"))}</strong> <span>{e(p.get("texto"))}</span></li>' for p in (lt.get('pontos') or [])[:3]))
-        s = re.sub(r'(<a id="ed-analise"[^>]*href=")[^"]*(")', lambda x: f'{x.group(1)}leitura/{e(lt["data"])}.html{x.group(2)}', s, count=1)
+    d = edicoes.do_dia(lt, edicoes.ler(R))
+    if d:
+        # mesmo desenho de leitura() em assets/lectnex-home.js: a edição mais nova escrita e os botões das outras do dia
+        x, (_, m, dd) = d['nova'], d['dia'].split('-')
+        s = re.sub(r'(<article id="ed-lead"[^>]*?) data-edicao="[^"]*"', r'\1', s, count=1)
+        s = re.sub(r'(<article id="ed-lead"[^>]*?aria-label=")[^"]*(")', lambda k: f'{k.group(1)}{e(x["nome"])}{k.group(2)}', s, count=1)
+        segs = ''.join(f'<button type="button" data-ed="{y["id"]}"' + (' disabled' if y.get('espera') else f' aria-pressed="{"true" if y is x else "false"}"')
+                       + f'><b>{e(y["nome"])}</b><i>{"sai às " + y["promessa"] if y.get("espera") else e(y["hora"])}</i></button>' for y in d['lista'])
+        s = re.sub(r'(<div id="ed-segs"[^>]*?)( hidden)?>.*?</div>', lambda k: f'{k.group(1)}{" hidden" if len(d["lista"]) < 2 else ""}>{segs if len(d["lista"]) > 1 else ""}</div>', s, count=1, flags=re.S)
+        s = re.sub(r'(<article id="ed-lead".*?)<span class="lx-ed-cat">.*?</span>', lambda k: f'{k.group(1)}<span class="lx-ed-cat">{e(x["nome"])} · {dd}/{m}{" · <i>" + e(x["hora"]) + "</i>" if x["hora"] else ""}</span>', s, count=1, flags=re.S)
+        s = re.sub(r'<h2 class="lx-ed-manchete">.*?</h2>', lambda k: f'<h2 class="lx-ed-manchete"><a href="{e(x["url"])}">{e(x["titulo"])}</a></h2>', s, count=1, flags=re.S)
+        s = troca(s, 'ed-pontos', ''.join(f'<li><strong>{e(p.get("titulo"))}</strong> <span>{e(p.get("texto"))}</span></li>' for p in x['pontos'][:3]))
+        s = re.sub(r'(<a id="ed-analise"[^>]*href=")[^"]*("[^>]*>)[^<]*', lambda k: f'{k.group(1)}{e(x["url"])}{k.group(2)}{x["botao"]}', s, count=1)
+        s = troca(s, 'ed-proxima', d['prox'])
     # último pregão arquivado: o quadro começa pelo fechamento; o JavaScript troca pelo pré-mercado ou pelo pregão
     dias = sorted(glob.glob(os.path.join(R, 'data/dias/????-??-??.json')))
     if dias:
