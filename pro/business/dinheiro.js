@@ -44,7 +44,7 @@ const volta = f => `<button class="volta" data-a="dinTela" data-t="resumo">‹ $
 /* ---------- resumo do mês e caderno ---------- */
 function resumo(f) {
   const st = d(), c = cfg(f), todos = dias(f), mes = todos.filter(x => x.dia.slice(0, 7) === st.mes), total = mes.reduce((s, x) => s + sobra(x), 0);
-  const [ano, m] = st.mes.split('-').map(Number), esteMes = st.mes === hoje().slice(0, 7), hj = esteMes ? itens.pega(idDia(f, hoje())) : null, rec = esteMes && L.mods.receber ? L.mods.receber.resumo(f) : null;
+  const [ano, m] = st.mes.split('-').map(Number), esteMes = st.mes === hoje().slice(0, 7), hj = esteMes ? itens.pega(idDia(f, hoje())) : null, rec = esteMes && L.mods.receber ? L.mods.receber.resumo(f) : null, cmb = esteMes && L.mods.combinado && f.comb.tab == null ? L.mods.combinado.resumo(f) : null;
   const faixa = `<p class="rot">Sobrou de verdade em ${MES[m - 1]}${ano !== new Date().getFullYear() ? ' de ' + ano : ''}</p><p class="num">${fmt(total)}</p>
     <p class="sub">${!todos.length ? 'Feche o primeiro dia. Leva menos de 15 segundos.' : mes.length + (mes.length === 1 ? ' dia fechado' : ' dias fechados') + (c.meta ? ' · meta de ' + fmt(c.meta) : '')}</p>${svg(f.menu[f.din.tab][1], 'motivo')}`;
   let cartoes = '';
@@ -72,6 +72,7 @@ function resumo(f) {
   cartoes += `<section class="cartao" aria-label="Caderno"><div class="mesnav"><button data-a="dinMes" data-d="-1" aria-label="Mês anterior">‹</button><h2>Caderno de ${MES[m - 1]}</h2><button data-a="dinMes" data-d="1" aria-label="Mês seguinte"${esteMes ? ' disabled' : ''}>›</button></div>
     ${linhas || '<p class="peq">Nenhum dia fechado neste mês.</p>'}</section>
     ${rec ? `<section class="cartao" aria-label="${esc(f.cob.titulo)}"><div class="lin"><span><b>${esc(f.cob.titulo)}${f.cob.titulo === 'A receber' ? '' : ' a receber'}</b><small>${rec.n ? 'de ' + rec.n + (rec.n === 1 ? ' pessoa' : ' pessoas') : 'ninguém te deve agora'}</small></span><span class="v">${fmt(rec.total)}</span></div><button class="sec larga" data-a="cobAbrir">${rec.n ? 'Ver e cobrar' : esc(f.cob.novo)}</button></section>` : ''}
+    ${cmb ? `<section class="cartao" aria-label="${esc(f.comb.titulo)}"><div class="lin"><span><b>${esc(f.comb.titulo)}</b><small>${cmb.n ? cmb.esp + (cmb.esp === 1 ? ' esperando o aceite' : ' esperando o aceite') + ' · ' + cmb.n + ' no total' : 'preço, datas e regras com o aceite do cliente'}</small></span></div><button class="sec larga" data-a="combAbrir">${cmb.n ? 'Ver os ' + esc(f.comb.uns) : esc(f.comb.novo)}</button></section>` : ''}
     <div class="atalhos"><button class="sec" data-a="dinTela" data-t="guardar">Guardar e meta</button><button class="sec" data-a="dinTela" data-t="parar">E se eu parar um dia?</button></div>
     ${f.din.nota ? `<p class="peq nota fora">${esc(f.din.nota)}</p>` : ''}`;
   return {faixa, corpo: `<div class="lado">${cartoes}</div><div class="acoes"><button class="pri" data-a="dinFechar">${hj ? 'Corrigir o dia de hoje' : esc(f.din.acao)}</button></div>`};

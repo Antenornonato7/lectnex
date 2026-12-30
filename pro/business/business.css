@@ -182,7 +182,7 @@ main{flex:1;overflow:auto;display:flex;flex-direction:column;scroll-padding-bott
 /* ---------- listas, cobrança, agenda e fila (Entrega 3) ---------- */
 .campo.g.t input{font-size:19px;font-weight:600}
 .campo.g input[type=time]{font-size:22px}
-.campo textarea{min-height:92px;border-radius:14px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);padding:12px 16px;font:600 17px/1.4 inherit;width:100%;resize:vertical}
+.campo textarea{min-height:92px;border-radius:14px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);padding:12px 16px;font:inherit;font-weight:600;font-size:17px;line-height:1.4;width:100%;resize:vertical}
 .campo textarea:focus{border-color:var(--forte);outline:0}
 .rotulo{margin-top:14px;margin-bottom:6px;font-weight:600;font-size:16px}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:12px;background:var(--suave);color:var(--ink)}
@@ -205,9 +205,19 @@ a.pri{display:grid;place-items:center;text-decoration:none}
 .estado.sabe:empty{display:none}
 .lin .chip{font-size:13px}
 
+.par{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:end}
+.tira{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--borda);color:var(--perigo);font-size:22px;font-weight:700;line-height:1;margin-left:6px;vertical-align:middle;text-align:center}
+.regras{white-space:pre-wrap}
+.pri[disabled]{opacity:.6;cursor:default}
+.sec.feito{color:var(--mut)}
+.lin a.sec{min-width:92px;padding:0 12px}
+
+.fora{text-align:center;padding:4px 8px 0}
+
 /* ---------- computador ---------- */
 @media (min-width:900px){
   .app{display:grid;grid-template-columns:252px 1fr}
+  .app.sozinho{grid-template-columns:1fr}
   .tabs{order:-1;grid-template-columns:1fr;align-content:start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:22px 12px}
   .tabs .lat{display:block;font:700 17px Sora,sans-serif;padding:2px 14px 18px}
   .tabs .lat b{color:var(--forte)}

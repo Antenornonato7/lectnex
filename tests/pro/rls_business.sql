@@ -42,6 +42,8 @@ insert into public.pro_autorizados values ('dono@gmail.com');
 insert into public.pro_autorizados (email) values ('ela@gmail.com');
 \i supabase/migrations/0030_business.sql
 \i supabase/migrations/0030_business.sql
+\i supabase/migrations/0031_business_combinados.sql
+\i supabase/migrations/0031_business_combinados.sql
 
 create function pg_temp.espera_erro(sql text, rotulo text) returns void language plpgsql as $$
 begin execute sql; raise exception 'FALHOU: % (deveria ser bloqueado)', rotulo;
@@ -122,5 +124,42 @@ select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '3', 'don
 select pg_temp.espera('select count(*)::text from public.business_itens', '0', 'nada do dono sobrou');
 reset role;
 select pg_temp.espera('select count(*)::text from public.business_itens', '1', 'o registro da outra pessoa continua lá');
+
+-- 6. combinado com aceite (migração 0031): o dono cria, o cliente vê e aceita só com o link, ninguém edita
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_combinados (id, ref, versao, dados) values (''aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'', ''comb-0'', 1, ''{}'')', 'dono escolher o segredo do link');
+insert into public.business_combinados (ref, versao, dados) values ('comb-1', 1, '{"titulo":"Faxina completa","total":18000}');
+select id as cid from public.business_combinados \gset
+select pg_temp.espera('select count(*)::text from public.business_combinados', '1', 'dono cria e lê o combinado dele');
+select pg_temp.espera_erro('insert into public.business_combinados (ref, versao, dados, aceito_em, aceito_por) values (''comb-2'', 1, ''{}'', now(), ''Eu mesmo'')', 'dono criar combinado já aceito');
+select pg_temp.espera_erro('update public.business_combinados set dados = ''{"total":1}''', 'dono mudar o texto depois de enviado');
+select pg_temp.espera_erro('update public.business_combinados set aceito_em = now(), aceito_por = ''Eu mesmo''', 'dono gravar o aceite no lugar do cliente');
+select pg_temp.espera_erro('insert into public.business_combinados (ref, versao, dados) values (''comb-1'', 1, ''{}'')', 'duas vezes a mesma versão');
+select pg_temp.espera_erro('insert into public.business_combinados (user_id, ref, versao, dados) values (''55555555-5555-5555-5555-555555555555'', ''x'', 1, ''{}'')', 'dono criar combinado em nome de outra pessoa');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.business_combinados', 'visitante ler a tabela de combinados');
+select pg_temp.espera('select coalesce(public.lx_combinado_ver(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'')::text, ''nada'')', 'nada', 'link errado não mostra nada');
+select pg_temp.espera('select coalesce(public.lx_combinado_aceitar(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'', ''Alguém'')::text, ''nada'')', 'nada', 'link errado não aceita nada');
+select pg_temp.espera(format('select public.lx_combinado_ver(%L) -> ''dados'' ->> ''titulo''', :'cid'), 'Faxina completa', 'com o link, o cliente vê o combinado sem login');
+select pg_temp.espera(format('select coalesce(public.lx_combinado_ver(%L) ->> ''aceito_em'', ''ainda não'')', :'cid'), 'ainda não', 'antes do aceite, aparece como não aceito');
+select pg_temp.espera_erro(format('select public.lx_combinado_aceitar(%L, '' '')', :'cid'), 'aceitar sem dizer o nome');
+select pg_temp.espera(format('select public.lx_combinado_aceitar(%L, ''  Lúcia   Souza '') ->> ''aceito_por''', :'cid'), 'Lúcia Souza', 'o cliente aceita com o nome dele');
+select pg_temp.espera(format('select public.lx_combinado_aceitar(%L, ''Outra pessoa'') ->> ''aceito_por''', :'cid'), 'Lúcia Souza', 'segundo aceite não troca o primeiro');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"55555555-5555-5555-5555-555555555555","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select count(*)::text from public.business_combinados', '0', 'liberada não vê os combinados do dono');
+select pg_temp.espera('with d as (delete from public.business_combinados returning 1) select count(*)::text from d', '0', 'liberada não apaga combinado do dono');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_combinados (ref, versao, dados) values (''i'', 1, ''{}'')', 'intruso criar combinado');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select aceito_por from public.business_combinados', 'Lúcia Souza', 'o dono vê quem aceitou');
+select pg_temp.espera(format('select public.lx_combinado_ver(%L) ->> ''atual''', :'cid'), 'true', 'sem versão mais nova, o link é o atual');
+insert into public.business_combinados (ref, versao, dados) values ('comb-1', 2, '{"titulo":"Faxina completa","total":24000}');
+select pg_temp.espera(format('select public.lx_combinado_ver(%L) ->> ''atual''', :'cid'), 'false', 'com um extra, o link antigo avisa que existe versão mais nova');
+select pg_temp.espera('select count(*)::text from public.business_combinados where aceito_em is null', '1', 'a versão nova nasce sem aceite');
+select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '2', 'apagar tudo leva também os combinados enviados');
+reset role;
+select pg_temp.espera('select count(*)::text from public.business_combinados', '0', 'nenhum combinado sobrou');
 
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM
