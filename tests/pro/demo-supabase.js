@@ -105,7 +105,7 @@
             const T = DB[tabela] = DB[tabela] || [];
             const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
             if (st.op === 'insert') { if (tabela === 'pro_movimentacoes' && [].concat(st.dados).some(n => n.evento && T.some(y => y.evento === n.evento && y.ativo_id === n.ativo_id && y.carteira_id === n.carteira_id))) return { data: null, error: { message: 'duplicate key value violates unique constraint "pro_mov_evento_unico"' } }; const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: st.uma ? L[0] : L, error: null }; }
-            if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
+            if (st.op === 'upsert') { const L = Array.isArray(st.dados) ? st.dados : [st.dados]; L.forEach(x => { const k = T.findIndex(y => (x.id && y.id === x.id) || (tabela === 'pro_config') || (tabela === 'business_dados')); if (k >= 0) T[k] = Object.assign(T[k], x); else T.push(Object.assign({ id: 'n' + (uid++) }, x)); }); return { data: L, error: null }; }
             if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados)); return { data: null, error: null }; }
             if (st.op === 'delete') { if (tabela === 'pro_movimentacoes') T.filter(casa).forEach(x => DB.pro_mov_historico.push({ acao: 'delete', antes: JSON.parse(JSON.stringify(x)) })); DB[tabela] = T.filter(x => !casa(x)); return { data: null, error: null }; }
             let L = T.filter(casa).map(x => JSON.parse(JSON.stringify(x)));
@@ -131,7 +131,7 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
                     mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {

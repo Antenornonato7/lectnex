@@ -67,7 +67,7 @@ self.addEventListener('fetch', e => {
         e.waitUntil(Promise.all([pacote, resp, rede]).then(async ([p, dada, r]) => { if (p === 'guardada' && dada !== r) for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('PAGINA_NOVA'); }).catch(() => { }));
         return;
     }
-    const doApp = url.pathname.startsWith('/pro/') && /\.(css|js|png|webp|svg|webmanifest)$/.test(url.pathname) && url.pathname !== '/pro/sw.js' && !url.pathname.startsWith('/pro/fit/') && (url.pathname !== '/pro/config.js' || url.search);
+    const doApp = url.pathname.startsWith('/pro/') && /\.(css|js|png|webp|svg|webmanifest)$/.test(url.pathname) && url.pathname !== '/pro/sw.js' && !url.pathname.startsWith('/pro/fit/') && !url.pathname.startsWith('/pro/business/') && (url.pathname !== '/pro/config.js' || url.search);
     if (doApp || url.pathname.startsWith('/assets/fonts/')) {
         // arquivos do app com ?v= de versão (e fontes): cache primeiro (abre rápido em rede lenta)
         e.respondWith(caches.open(VERSAO).then(async c => {

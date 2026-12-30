@@ -8,9 +8,9 @@ cp pro/*.js pro/*.css pro/offline.html pro/manifest.webmanifest "$D/"; cp -r pro
 mkdir -p "$D/img"; cp -r pro/img/* "$D/img/" 2>/dev/null || true
 cp tests/pro/demo-supabase.js "$D/demo-supabase.js"; cp tests/pro/demo-fit.js "$D/demo-fit.js"
 mkdir -p "$D/fit"; cp pro/fit/fit.js "$D/fit/fit.js"   # a Central lê os nomes dos exercícios daqui
-# Lectnex Business (área de teste): abre na prévia com o login de demonstração
-mkdir -p "$D/business"; cp pro/business/business.js pro/business/business.css "$D/business/"
-sed -e 's#\.\./vendor/supabase\.js?v=[0-9.]*#../demo-supabase.js#' -e '/Content-Security-Policy/d' -e 's#\.\./\.\./assets/fonts#../assets/fonts#' pro/business/index.html > "$D/business/index.html"
+# Lectnex Business: abre na prévia com o login de demonstração (?papel=membro mostra a tela de quem não entra)
+mkdir -p "$D/business"; cp -r pro/business/. "$D/business/"
+sed -i -e 's#\.\./vendor/supabase\.js?v=[0-9.]*#../demo-supabase.js#' -e '/Content-Security-Policy/d' -e 's#\.\./\.\./assets/fonts#../assets/fonts#' "$D/business/index.html"
 sed -i 's#\.\./\.\./assets/fonts#../assets/fonts#g' "$D/business/business.css"
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"
