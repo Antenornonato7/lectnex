@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-30",
-  "atualizado_em": "2026-12-30T16:08-03:00",
+  "atualizado_em": "2026-12-30T17:08-03:00",
   "ibov": {
    "anterior": 168224.94,
    "pontos": [
@@ -287,11 +287,55 @@
     ],
     [
      "15:50",
-     168146.0
+     168112.0
     ],
     [
-     "15:53",
-     168142.0
+     "15:55",
+     168196.0
+    ],
+    [
+     "16:00",
+     168136.0
+    ],
+    [
+     "16:05",
+     168034.0
+    ],
+    [
+     "16:10",
+     167974.0
+    ],
+    [
+     "16:15",
+     168026.0
+    ],
+    [
+     "16:20",
+     167967.0
+    ],
+    [
+     "16:25",
+     167934.0
+    ],
+    [
+     "16:30",
+     167905.0
+    ],
+    [
+     "16:35",
+     167873.0
+    ],
+    [
+     "16:40",
+     167931.0
+    ],
+    [
+     "16:45",
+     167985.0
+    ],
+    [
+     "16:50",
+     168086.0
     ]
    ]
   },
@@ -640,11 +684,59 @@
     ],
     [
      "16:05",
-     5.7245
+     5.726
     ],
     [
-     "16:08",
-     5.7241
+     "16:10",
+     5.7269
+    ],
+    [
+     "16:15",
+     5.7265
+    ],
+    [
+     "16:20",
+     5.725
+    ],
+    [
+     "16:25",
+     5.7275
+    ],
+    [
+     "16:30",
+     5.7291
+    ],
+    [
+     "16:35",
+     5.7299
+    ],
+    [
+     "16:40",
+     5.7249
+    ],
+    [
+     "16:45",
+     5.726
+    ],
+    [
+     "16:50",
+     5.7243
+    ],
+    [
+     "16:55",
+     5.7252
+    ],
+    [
+     "17:00",
+     5.7274
+    ],
+    [
+     "17:05",
+     5.7278
+    ],
+    [
+     "17:08",
+     5.7269
     ]
    ]
   },
@@ -932,14 +1024,54 @@
     "tickers": [
      "EMBR3"
     ],
-    "ibov30": null,
-    "dolar30": null
+    "ibov30": -0.1,
+    "dolar30": -0.05
    },
    {
     "hora": "16:01",
     "titulo": "Ouro cai com dólar forte e expectativa de juros mais altos nos EUA",
     "fonte": "Valor",
     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMFNoeUVNY0pqQjA0NGZTX01Qc3ZYdHFFbkhNUDBld01zeEhxWFNUV0txLTdpSVdSaEdjU3VjTTJqMEN2TVFWWlVUZTh3Ylc3T0RrZ1NwZFJGZnUwU2dDWnktenQ2Y3dwazFTNTBNb18xRXRUNUZpNGF4SlN3SllpQnRyOVkwMkhPTWVUOURfV1l2bHV5RmlYZ1ZmUEhIVFN6azR2RXNHY0RtQnFWRXFqWk5KMHJSNkI1RlhKRUFBb2h1d9IB0AFBVV95cUxPcmxFeERnNjczTjR5ZzZ4RndqT1g2OUs3VkFZdzhLNkozam9HOElBMWlTXzU2N2JKZVA2cDlJaE5CRWdITDRGOGh5VXRGUFRUWFRRTHkxV1hHYm0tMmZxTmhpZ0hKelJJakN6UW4tc2Y4WVJ4amlSd1hEdEpRTHBSYWFrQ0VJX2NHOXAzc2ZqdnZmTElMbkFkNFp4TkFCeksxbXh6U3FkRk9fNUF6MUN0d2w2cmhKMURzVXpFMzVKVUg5bkU4S0hGUlFXM1VXZDZV?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": -0.17,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "16:01",
+    "titulo": "Ouro cai com dólar forte e expectativa de juros mais altos nos EUA",
+    "fonte": "Valor",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMFNoeUVNY0pqQjA0NGZTX01Qc3ZYdHFFbkhNUDBld01zeEhxWFNUV0txLTdpSVdSaEdjU3VjTTJqMEN2TVFWWlVUZTh3Ylc3T0RrZ1NwZFJGZnUwU2dDWnktenQ2Y3dwazFTNTBNb18xRXRUNUZpNGF4SlN3SllpQnRyOVkwMkhPTWVUOURfV1l2bHV5RmlYZ1ZmUEhIVFN6azR2RXNHY0RtQnFWRXFqWk5KMHJSNkI1RlhKRUFBb2h1dw?oc=5",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "ibov30": -0.17,
+    "dolar30": 0.11
+   },
+   {
+    "hora": "16:13",
+    "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+    "fonte": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+    "impacto": "alto",
+    "ativos": [
+     "WDO",
+     "DI"
+    ],
+    "tickers": [],
+    "ibov30": -0.06,
+    "dolar30": -0.02
+   },
+   {
+    "hora": "16:45",
+    "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -957,6 +1089,14 @@
     "evento": "Novo Caged — emprego formal (nov)",
     "win": -0.07,
     "wdo": 0.15
+   },
+   {
+    "hora": "16h",
+    "tipo": "ata-fomc",
+    "pais": "US",
+    "evento": "Ata do FOMC (reunião de 8 e 9/12)",
+    "win": -0.15,
+    "wdo": 0.08
    }
   ]
  },
@@ -1388,6 +1528,40 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Ouro cai com dólar forte e expectativa de juros mais altos nos EUA",
+   "fonte": "Valor",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMFNoeUVNY0pqQjA0NGZTX01Qc3ZYdHFFbkhNUDBld01zeEhxWFNUV0txLTdpSVdSaEdjU3VjTTJqMEN2TVFWWlVUZTh3Ylc3T0RrZ1NwZFJGZnUwU2dDWnktenQ2Y3dwazFTNTBNb18xRXRUNUZpNGF4SlN3SllpQnRyOVkwMkhPTWVUOURfV1l2bHV5RmlYZ1ZmUEhIVFN6azR2RXNHY0RtQnFWRXFqWk5KMHJSNkI1RlhKRUFBb2h1dw?oc=5",
+   "publicado": "2026-12-30T16:01-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "publicado": "2026-12-30T16:13-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
+   "publicado": "2026-12-30T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -1417,7 +1591,7 @@
    "em": "2026-12-30T13:55:59+00:00"
   }
  ],
- "atualizado_em": "2026-12-30T16:08-03:00",
+ "atualizado_em": "2026-12-30T17:08-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -1432,10 +1606,33 @@
  ],
  "noticias": [
   {
+   "titulo": "Ouro fecha dia em queda pressionado por dólar forte e encerra ano com perda de 18%",
+   "fonte": "Money Times",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHV5Sm9TbjNjYldtcEkxRlMwelEzMm1oc3AtbmNrVDg1aEFMV2thQkxPYzZFTnV1NlA5QVpzTjdDcUMtVWdWZEVCdGhPY3RvUURPMUVjX0czZDBfQ0FObHBBckd4TXJ0cmRYTGU3THVhWmNKTmpyT1FBSlVmbmNOeUVDY2x1QUctTHlRX1N2MUx2cU82Ql9vTnBzRnk5WjkxcnVLdEpwRHdvNHB2dWFiMzZqNlprdWVNbUVJ?oc=5",
+   "publicado": "2026-12-30T16:45-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "publicado": "2026-12-30T16:43-03:00",
+   "impacto": "alto",
+   "ativos": [
+    "WDO",
+    "DI"
+   ],
+   "tickers": []
+  },
+  {
    "titulo": "Treasury yields inch lower as investors assess Fed minutes",
    "fonte": "CNBC",
    "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
-   "publicado": "2026-12-30T16:04-03:00",
+   "publicado": "2026-12-30T16:23-03:00",
    "impacto": "alto",
    "ativos": [
     "WDO",
@@ -1468,23 +1665,11 @@
    ]
   },
   {
-   "titulo": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
-   "fonte": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
-   "publicado": "2026-12-30T14:04-03:00",
+   "titulo": "Ibovespa apresenta leve queda no último pregão de 2026 e dólar volta aos R$ 5,70",
+   "fonte": "Estadão",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZmRaTDktQWJ2c2RyY0VXYUtKTHlrZ0FqTTVDb1hWaUF0aU5NZEk3cmY5Ukt4WlQ2T2p5WHFqTlU3dkNkcU5ubEZRaUZXNHRYMW9nZnFCendfTUt4S1ltdUJpbEFhSWM1VnFYV0l3VG9aUnVpNXRiM2praWJCUTNFeWxrVGJlUmN4OHVpOVNLVXh4TkFPOFJhMUxwZ1FNQ1Fwd3g4cFZybFZ5T2lOMjNyb3BIUlh1WW9CU2s3TDlLNlB0S2cxLXRIVGV0QmRSRDc50gHWAUFVX3lxTE5XbXRRQ2FSWTRoUmlmU0psbWhjRXNhUWdqQ19jLUh3MFF1azE0cnBpeXlXYndfbUlDTjYzQzdxblVtR19XeFNUY2twTkJScWIwd19LVmhoM3A1Tzk2d1JldEtjRkFnbFBhQzMweGxSRjAtbGpFbGpLM0pRd2p3UlhLUXJBejlGUkZvZVZocTJuNUs5aG9PZVJ1SlRfcHY5MFRYdHpvWDdRTE9CM21lbW15bWU4aFpSZFNHUUdLMEdLTkwtd3lqNllwWU1kNThyZTlTUGctVlE?oc=5",
+   "publicado": "2026-12-30T15:09-03:00",
    "impacto": "alto",
-   "ativos": [
-    "WDO",
-    "DI"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
-   "publicado": "2026-12-30T13:35-03:00",
-   "impacto": "medio",
    "ativos": [
     "WIN",
     "WDO"

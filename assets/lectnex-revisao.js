@@ -1,4 +1,4 @@
-/* Lectnex — Revisão do Pregão (revisao-payroll.html e revisao-cpi.html), 30/12/2026.
+/* Lectnex — Revisão do Pregão (revisao-payroll.html, revisao-cpi.html e revisao-ipca.html), 30/12/2026.
    As últimas divulgações do dado (data-tipo no <main>) partindo de zero na hora do dado, a tabela e o dólar do dia com as manchetes.
    Dados: data/revisao-<tipo>.json (scripts/revisao_dado.py, com a conta de coletor/reacao.py), data/proximos-dados.json e data/calendario.json.
    Descreve o que o mercado fez: nada aqui afirma que o dado foi a causa. */
@@ -6,7 +6,7 @@
     'use strict';
     const $ = id => document.getElementById(id), esc = LX.esc, TIPO = $('rv').dataset.tipo || 'payroll';
     // como o dado é chamado no texto
-    const N = { payroll: { o: 'o payroll', nome: 'payroll', muitos: 'payrolls' }, 'cpi-eua': { o: 'o CPI', nome: 'CPI', muitos: 'divulgações do CPI' } }[TIPO];
+    const N = { payroll: { o: 'o payroll', nome: 'payroll', muitos: 'payrolls' }, 'cpi-eua': { o: 'o CPI', nome: 'CPI', muitos: 'divulgações do CPI' }, ipca: { o: 'o IPCA', nome: 'IPCA', muitos: 'divulgações do IPCA' } }[TIPO];
     const ATIVO = { dolar: { nome: 'Dólar', frase: 'o dólar', k30: 'dolar30' }, ibov: { nome: 'Ibovespa', frase: 'o Ibovespa', k30: 'ibov30' } };
     const S = { V: [], ativo: 'dolar', dia: '', prox: null };
     const min = hm => { const [h, m] = String(hm).split(/[h:]/).map(Number); return h * 60 + (m || 0); };
@@ -64,8 +64,10 @@
         el.onpointerleave = sai;
         const tem = s => V.some(v => cls(v) === s);
         $('rv-leg').innerHTML = [['acima', 'Veio acima do esperado'], ['abaixo', 'Veio abaixo do esperado'], ['linha', 'Veio perto do esperado']].filter(x => tem(x[0])).map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('');
+        const sem = S.V.filter(v => v.dolar_sem_linha).map(v => dm(v.data)).sort((a, b) => a.split('/')[1] - b.split('/')[1]);
         const fech = V.filter(v => v[S.ativo][0][0] > 0).map(v => dm(v.data)).sort((a, b) => a.split('/')[1] - b.split('/')[1]);
-        $('rv-nota').textContent = 'Zero é o último preço antes do dado. A linha mais grossa é a vez mais recente de cada cor.' + (fech.length ? ` Em ${fech.join(' e ')}, ${N.o} saiu antes de a Bolsa abrir: a linha parte do fechamento anterior e fica tracejada até a abertura.` : '');
+        $('rv-nota').textContent = 'Zero é o último preço antes do dado. A linha mais grossa é a vez mais recente de cada cor.' + (fech.length ? ` Em ${fech.join(' e ')}, ${N.o} saiu antes de a Bolsa abrir: a linha parte do fechamento anterior e fica tracejada até a abertura.` : '')
+            + (S.ativo === 'dolar' && sem.length ? ` Em ${sem.join(' e ')} o site ainda não guardava o dólar de antes das 9h: não há linha, e os 30 minutos da tabela são os medidos no dia.` : '');
     }
 
     // "−0,1% (núcleo +0,2%)": o detalhe entre parênteses vai para uma segunda linha, menor
@@ -73,7 +75,7 @@
     function tabela() {
         const abre = S.V.some(v => v.ibov_abertura);
         $('rv-linhas').innerHTML = S.V.map(v => `<tr><th scope="row">${dm(v.data)}</th><td><span class="s"><i class="${cls(v)}" aria-hidden="true">${{ acima: '▲', abaixo: '▼', linha: '●' }[cls(v)]}</i><span>${numero(v.saiu)}</span></span></td><td><span class="s"><span>${numero(v.esperado)}</span></span></td><td class="v">${pc(v.dolar5)}</td><td class="v">${pc(v.dolar30)}</td><td class="v">${pc(v.ibov30)}${v.ibov_abertura ? '<sup>*</sup>' : ''}</td></tr>`).join('');
-        $('rv-t-nota').textContent = `▲ veio acima do esperado, ▼ abaixo${S.V.some(v => cls(v) === 'linha') ? ', ● perto do esperado' : ''}. "Quase parado" é menos de 0,05%. ${abre ? '* A Bolsa estava fechada na hora do dado: vale a abertura contra o fechamento anterior. ' : ''}A tabela começa em setembro de 2026, quando o site passou a guardar os preços de 5 em 5 minutos.`;
+        $('rv-t-nota').textContent = `▲ veio acima do esperado, ▼ abaixo${S.V.some(v => cls(v) === 'linha') ? ', ● perto do esperado' : ''}. "Quase parado" é menos de 0,05%. ${abre ? '* A Bolsa estava fechada na hora do dado: vale a abertura contra o último preço do pregão anterior. ' : ''}A tabela começa em setembro de 2026, quando o site passou a guardar os preços de 5 em 5 minutos.`;
     }
 
     /* ---- o dia por dentro */

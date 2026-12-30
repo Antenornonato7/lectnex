@@ -108,7 +108,7 @@ def hora_evento(ev):
 
 
 # dado com página de revisão (as últimas vezes): o aviso de 5 min abre nela. A faixa do site faz o mesmo (LX.REVISAO em lectnex-core.js).
-REVISAO = {'payroll': 'revisao-payroll.html', 'cpi-eua': 'revisao-cpi.html', 'cpi-nucleo-eua': 'revisao-cpi.html'}
+REVISAO = {'payroll': 'revisao-payroll.html', 'cpi-eua': 'revisao-cpi.html', 'cpi-nucleo-eua': 'revisao-cpi.html', 'ipca': 'revisao-ipca.html'}
 
 
 def destino_agenda(ev, site):
