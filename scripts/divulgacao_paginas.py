@@ -38,6 +38,14 @@ def minutos(h):
     return int(m.group(1)) * 60 + int(m.group(2) or 0) if m else None
 
 
+def precos(s):
+    """[(minuto do preço, preço)] de uma série guardada em data/dias. A hora gravada é o começo da barra de 5 min e o preço é o
+    do fim: no gráfico ele entra 5 min depois, senão a reação aparece antes da hora do dado (coletor/reacao.py)."""
+    s = s or {}
+    return [(minutos(h) + 5, v) for h, v in s.get('pontos') or [] if minutos(h) is not None
+            and not (s.get('oficial') and h >= '17:00')]  # o ponto das 17h com fechamento oficial não é barra
+
+
 def grafico(dia, hora):
     """SVG com Ibovespa e dólar (variação % desde 1 h antes do dado), linha vertical no horário."""
     try:
@@ -50,8 +58,7 @@ def grafico(dia, hora):
     W, H, L, R, T, B = 760, 260, 46, 14, 16, 26
     series = []
     for k, rot, corl in (('ibov', 'Ibovespa (WIN)', '#00B4A2'), ('dolar', 'Dólar (WDO)', '#F39200')):
-        pts = [(minutos(p[0]), p[1]) for p in (d.get(k) or {}).get('pontos', []) if minutos(p[0]) is not None]
-        pts = [p for p in pts if t0 - 60 <= p[0] <= t0 + 120]
+        pts = [p for p in precos(d.get(k)) if t0 - 60 <= p[0] <= t0 + 120]
         if len(pts) < 4:
             continue
         ref = next((v for m, v in reversed(pts) if m <= t0), pts[0][1])

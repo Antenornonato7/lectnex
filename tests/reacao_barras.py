@@ -10,6 +10,8 @@ import sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(RAIZ, 'coletor'))
+sys.path.insert(1, os.path.join(RAIZ, 'scripts'))
+import divulgacao_paginas  # noqa: E402
 import fechamento  # noqa: E402  (só para garantir que usam a mesma medida)
 import noticias  # noqa: E402
 import reacao as R  # noqa: E402
@@ -63,7 +65,11 @@ confere('dado às 9h, bolsa fechada', R.var(noite, epoch('2026-12-02', '09:00'))
 confere('dado às 18h30, depois do fechamento', R.var(noite, epoch('2026-12-01', '18:30')), (-2.0, True))
 confere('dado na abertura (10h00) inclui o gap', R.var(noite + barras('2026-12-02', [('10:25', 99.0)]), epoch('2026-12-02', '10:00')), (-1.0, True))
 
-# 6) manchetes, fechamento e dados usam a mesma função
+# 6) o gráfico "O preço em volta do dado" mostra a queda DEPOIS da hora do dado
+no_grafico = dict(divulgacao_paginas.precos(PAYROLL['dolar']))
+confere('gráfico: preço das 10h30 e das 10h35', (no_grafico[630], no_grafico[635]), (5.7026, 5.6777))
+
+# 7) manchetes, fechamento e dados usam a mesma função
 confere('noticias.py usa a medida comum', noticias.reacao.var_manchete is R.var_manchete, True)
 confere('fechamento.py usa a medida comum', fechamento.reacao.var is R.var, True)
 
