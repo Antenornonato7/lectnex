@@ -233,11 +233,16 @@ def atualizar_mercado():
     out = {'data': dia, 'atualizado_em': agora.isoformat(timespec='minutes')}
     series = {}
     for nome, sym in (('ibov', '%5EBVSP'), ('dolar', 'BRL%3DX')):
-        pts, ant = serie_yahoo(sym)
-        pts = [(t, c) for t, c in pts if t.date().isoformat() == dia and dt.time(9, 0) <= t.time() <= dt.time(18, 30)]
+        tudo, ant = serie_yahoo(sym)
+        pts = [(t, c) for t, c in tudo if t.date().isoformat() == dia and dt.time(9, 0) <= t.time() <= dt.time(18, 30)]
         if pts:
             series[nome] = pts
             out[nome] = {'anterior': ant, 'pontos': [[t.strftime('%H:%M'), round(c, 4 if nome == 'dolar' else 0)] for t, c in pts]}
+            # dólar entre 8h e 9h: o preço "de antes" dos dados que saem às 9h em ponto (IPCA). Fica fora de 'pontos', que é o
+            # gráfico do dia; quem usa é scripts/revisao_dado.py. Sem ele, o zero da Revisão seria o fechamento da véspera.
+            antes = [[t.strftime('%H:%M'), round(c, 4)] for t, c in tudo if nome == 'dolar' and t.date().isoformat() == dia and dt.time(8, 0) <= t.time() < dt.time(9, 0)]
+            if antes:
+                out[nome]['antes'] = antes
     if not series:
         return
     # dólar à vista: o "anterior" passa a ser o fechamento arquivado do pregão anterior (17h, coletor/cambio.py), não o

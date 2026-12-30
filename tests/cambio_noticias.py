@@ -114,6 +114,16 @@ for tit in ['Descubra como buscar renda semanal em dólar sem precisar sair do B
             "Critics panned 'Avengers: Doomsday.' The real test comes after opening weekend",
             'Prêmio da Mega da Virada cresceu 590% desde 2009, mais que CDI, dólar e Ibovespa']:
     confere(N.pontuar(tit)[0] == 0, f'fora do noticiário: {tit[:60]}')
+# dólar de antes das 9h: guardado em 'antes', fora do gráfico do dia (30/12/2026: é o preço de antes do IPCA, que sai às 9h em ponto)
+import datetime as _dt
+_h = lambda hm: _dt.datetime(2026, 12, 29, int(hm[:2]), int(hm[3:]), tzinfo=N.BRT)
+_antiga, _agora = N.serie_yahoo, N.AGORA
+N.serie_yahoo = lambda sym: ([(_h('07:55'), 5.61), (_h('08:55'), 5.62), (_h('09:00'), 5.63), (_h('10:00'), 5.64)], 5.6)
+N.AGORA = _h('11:00')
+N.atualizar_mercado()
+confere(N.MERCADO.get('dolar', {}).get('antes') == [['08:55', 5.62]] and N.MERCADO['dolar']['pontos'][0][0] == '09:00', f"dólar das 8h às 9h vai em 'antes', e o gráfico do dia segue começando às 9h ({N.MERCADO.get('dolar', {}).get('antes')})")
+confere('antes' not in N.MERCADO.get('ibov', {}), "o Ibovespa não ganha 'antes'")
+N.serie_yahoo, N.AGORA = _antiga, _agora
 confere(N.pontuar('Dólar sobe ante o real com aprovação do Orçamento')[0] >= 4, 'manchete de câmbio continua pontuando')
 
 print(f'\n{len(falhas)} falha(s)' if falhas else '\nTudo certo')
