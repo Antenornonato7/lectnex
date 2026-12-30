@@ -67,6 +67,10 @@ const D29 = ler('data/dias/2026-12-29.json'), NOT = { mercado: Object.assign({},
         await p.goto(`${BASE}/risco-diario.html#risco`); await p.waitForTimeout(500); const y = await p.evaluate(() => [document.querySelector('header').getBoundingClientRect().bottom, document.getElementById('fu-abas').getBoundingClientRect(), document.getElementById('risco').getBoundingClientRect().top].map(v => typeof v === 'number' ? Math.round(v) : [Math.round(v.top), Math.round(v.bottom)]).flat());
         ok(y[1] >= y[0] - 1 && y[3] >= y[2], `as abas ficam visíveis embaixo do cabeçalho (${y.join(', ')})`); await p.context().close();
     }
+    { // busca fora da home, sem nenhuma cotação de fora: o dólar é o do próprio site, e não a PTAX
+        const p = await nova(1280, AGORA, false); await p.goto(`${BASE}/risco-diario.html`); await p.evaluate(() => LX.openPalette()); await p.waitForTimeout(1200);
+        const l = await p.locator('#lx-palette-list [data-i]', { hasText: 'Dólar' }).first().innerText().then(x => x.replace(/\s+/g, ' ')); ok(/Dólar comercial R\$ \d,\d{3}/.test(l), `busca fora da home: ${l}`); await p.context().close();
+    }
     ok(!erros.length, 'sem erro de JavaScript' + (erros.length ? ': ' + erros[0] : ''));
     await br.close(); console.log(falhas ? `### ❌ WIN & WDO: ${falhas} falha(s)` : '### ✅ WIN & WDO: tudo certo'); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.log('::error title=WIN & WDO::' + e.message); process.exit(1); });
