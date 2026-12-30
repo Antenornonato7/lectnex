@@ -173,25 +173,32 @@
     });
 
     /* ---------- Análise de documentos (balanços da CVM) ---------- */
+    // regras fixas sobre as demonstrações da CVM: usadas aqui e na Página da ação
+    function pontos(ctx, e, D) {
+        const A = (D && D.anual) || [], T = (D && D.trimestral) || [], pc = v => v == null || !isFinite(v) ? '—' : ctx.num(v * 100, 1) + '%';
+        const dup = A.map(a => ({ ano: a.ano, m: a.lucro && a.receita ? a.lucro / a.receita : null, g: a.receita && a.ativo ? a.receita / a.ativo : null, al: a.ativo && a.pl ? a.ativo / a.pl : null, roe: a.lucro && a.pl ? a.lucro / a.pl : null }));
+        const bons = [], aten = [], u = A[A.length - 1] || {}, p3 = A[A.length - 4];
+        if (p3 && u.receita && p3.receita > 0) { const c = Math.pow(u.receita / p3.receita, 1 / 3) - 1; (c > 0.08 ? bons : c < 0 ? aten : bons).push(`Receita ${c >= 0 ? 'cresceu' : 'caiu'} ${ctx.num(Math.abs(c) * 100, 1)}% ao ano em 3 anos.`); }
+        const ms = A.filter(a => a.receita && a.ebit != null).map(a => a.ebit / a.receita); if (ms.length >= 3) { const d = ms[ms.length - 1] - ms[ms.length - 3]; if (Math.abs(d) > 0.02) (d > 0 ? bons : aten).push(`Margem EBIT ${d > 0 ? 'subiu' : 'caiu'} ${ctx.num(Math.abs(d) * 100, 1)} ponto(s) em 2 anos (agora ${pc(ms[ms.length - 1])}).`); }
+        if (A.some(a => a.lucro != null && a.lucro < 0)) aten.push(`Teve prejuízo em ${A.filter(a => a.lucro < 0).map(a => a.ano).join(', ')}.`); else if (A.length >= 3) bons.push(`Lucro positivo em todos os ${A.length} anos disponíveis.`);
+        if (!e.fin && u.pl && u.divida != null) { const dl = (u.divida - u.caixa) / u.pl; if (dl > 1.5) aten.push(`Dívida líquida de ${ctx.num(dl, 2)}x o patrimônio.`); else if (dl < 0) bons.push('Caixa maior que a dívida (dívida líquida negativa).'); }
+        if (e.dlebitda != null && e.dlebitda > 3) aten.push(`Dívida líquida de ${ctx.num(e.dlebitda, 2)}x o EBITDA (acima de 3x costuma pesar).`);
+        if (e.payout != null && e.payout > 1) aten.push(`Pagou em dividendos mais do que lucrou nos últimos 12 meses (payout ${pc(e.payout)}).`);
+        if (u.pl != null && u.pl <= 0) aten.push('Patrimônio líquido negativo.');
+        if (e.roe != null) (e.roe > 0.15 ? bons : e.roe < 0.06 ? aten : bons).push(`ROE de ${pc(e.roe)} nos últimos 12 meses.`);
+        if (T.length >= 5) { const a = T[T.length - 1], b = T.find(x => x.fim.slice(5) === a.fim.slice(5) && +x.fim.slice(0, 4) === +a.fim.slice(0, 4) - 1); if (b && a.lucro != null && b.lucro) { const v = (a.lucro - b.lucro) / Math.abs(b.lucro); (v >= 0 ? bons : aten).push(`Último trimestre: lucro ${v >= 0 ? '+' : ''}${ctx.num(v * 100, 1)}% contra o mesmo trimestre do ano anterior.`); } }
+        return { bons, aten, dup };
+    }
+    window.LXPRO_PONTOS = pontos;
     MODS.push({
         id: 'documentos',
         async html(ctx) {
             const R = ctx.cache.fres || (ctx.cache.fres = await pub('fundamentos/resumo'));
             if (!R) return cab('Lectnex AI', 'Análise de documentos') + '<div class="empty">Os dados de balanços ainda não foram gerados pelo robô "Fundamentos (CVM)".</div>';
             const tk = (ctx.cache.docTk || ctx.cache.fTk || R.empresas[0].tk).toUpperCase(), e = R.empresas.find(z => z.tk === tk || z.tks.includes(tk)) || R.empresas[0];
-            const D = await pub('fundamentos/' + e.tk); const A = (D && D.anual) || [], T = (D && D.trimestral) || [];
+            const D = await pub('fundamentos/' + e.tk);
             const pc = v => v == null || !isFinite(v) ? '—' : ctx.num(v * 100, 1) + '%';
-            const dup = A.map(a => ({ ano: a.ano, m: a.lucro && a.receita ? a.lucro / a.receita : null, g: a.receita && a.ativo ? a.receita / a.ativo : null, al: a.ativo && a.pl ? a.ativo / a.pl : null, roe: a.lucro && a.pl ? a.lucro / a.pl : null }));
-            const bons = [], aten = [], u = A[A.length - 1] || {}, p3 = A[A.length - 4];
-            if (p3 && u.receita && p3.receita > 0) { const c = Math.pow(u.receita / p3.receita, 1 / 3) - 1; (c > 0.08 ? bons : c < 0 ? aten : bons).push(`Receita ${c >= 0 ? 'cresceu' : 'caiu'} ${ctx.num(Math.abs(c) * 100, 1)}% ao ano em 3 anos.`); }
-            const ms = A.filter(a => a.receita && a.ebit != null).map(a => a.ebit / a.receita); if (ms.length >= 3) { const d = ms[ms.length - 1] - ms[ms.length - 3]; if (Math.abs(d) > 0.02) (d > 0 ? bons : aten).push(`Margem EBIT ${d > 0 ? 'subiu' : 'caiu'} ${ctx.num(Math.abs(d) * 100, 1)} ponto(s) em 2 anos (agora ${pc(ms[ms.length - 1])}).`); }
-            if (A.some(a => a.lucro != null && a.lucro < 0)) aten.push(`Teve prejuízo em ${A.filter(a => a.lucro < 0).map(a => a.ano).join(', ')}.`); else if (A.length >= 3) bons.push(`Lucro positivo em todos os ${A.length} anos disponíveis.`);
-            if (!e.fin && u.pl && u.divida != null) { const dl = (u.divida - u.caixa) / u.pl; if (dl > 1.5) aten.push(`Dívida líquida de ${ctx.num(dl, 2)}x o patrimônio.`); else if (dl < 0) bons.push('Caixa maior que a dívida (dívida líquida negativa).'); }
-            if (e.dlebitda != null && e.dlebitda > 3) aten.push(`Dívida líquida de ${ctx.num(e.dlebitda, 2)}x o EBITDA (acima de 3x costuma pesar).`);
-            if (e.payout != null && e.payout > 1) aten.push(`Pagou em dividendos mais do que lucrou nos últimos 12 meses (payout ${pc(e.payout)}).`);
-            if (u.pl != null && u.pl <= 0) aten.push('Patrimônio líquido negativo.');
-            if (e.roe != null) (e.roe > 0.15 ? bons : e.roe < 0.06 ? aten : bons).push(`ROE de ${pc(e.roe)} nos últimos 12 meses.`);
-            if (T.length >= 5) { const a = T[T.length - 1], b = T.find(x => x.fim.slice(5) === a.fim.slice(5) && +x.fim.slice(0, 4) === +a.fim.slice(0, 4) - 1); if (b && a.lucro != null && b.lucro) { const v = (a.lucro - b.lucro) / Math.abs(b.lucro); (v >= 0 ? bons : aten).push(`Último trimestre: lucro ${v >= 0 ? '+' : ''}${ctx.num(v * 100, 1)}% contra o mesmo trimestre do ano anterior.`); } }
+            const { bons, aten, dup } = pontos(ctx, e, D);
             return `${cab('Lectnex AI', 'Análise de documentos')}
             <div class="panel" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="doc-tk" value="${ctx.esc(e.tk)}" list="doc-tk-l" maxlength="8" style="text-transform:uppercase;width:120px"><datalist id="doc-tk-l">${R.empresas.map(z => `<option value="${ctx.esc(z.tk)}">${ctx.esc(z.nome)}</option>`).join('')}</datalist><button class="btn btn-gold" id="doc-ir" type="button">Analisar</button>
                 <div><b>${ctx.esc(e.nome)}</b><div class="small muted">DFP e ITR entregues à CVM até ${ctx.dBR(e.ref)}</div></div></div>

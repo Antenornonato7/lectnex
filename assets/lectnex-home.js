@@ -172,7 +172,7 @@
     function exterior() {
         const hoje = hojeISO(), L = MKT.leitura && MKT.leitura.data === hoje ? MKT.leitura.exterior || [] : [], A = MKT.abertura && MKT.abertura.data === hoje ? MKT.abertura.exterior || [] : [];
         const daLeitura = L.map(x => {
-            const [i, nome] = nomeExt(x.ativo || ''), m = /([+\-−])?\s*(\d+(?:,\d+)?)\s*%/.exec(x.variacao || ''), par = /\(([^)]+)\)/.exec(x.variacao || '');
+            const [i, nome] = nomeExt(x.ativo || ''), m = /([+\-−])?\s*(\d+(?:,\d+)?)\s*%/.exec((x.variacao || '').replace(/\([^)]*\)/g, ''))   /* "+8 pb (5,10%)": o que está entre parênteses é o nível, não a variação */, par = /\(([^)]+)\)/.exec(x.variacao || '');
             return m && { i, nome, v: +m[2].replace(',', '.') * (/[-−]/.test(m[1] || '') ? -1 : 1), casas: (m[2].split(',')[1] || '').length, nivel: par ? par[1] : '' };
         }).filter(Boolean);
         let itens = daLeitura, quando = null;

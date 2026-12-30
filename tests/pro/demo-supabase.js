@@ -40,7 +40,7 @@
             const r = rng(j + 3), tend = s === '^VIX' ? -.0004 : s === 'BRL=X' || s === 'DX-Y.NYB' ? -.0002 : .0006; let v = Q[s] ? Q[s][0] : 100 + j * 10;
             const vals = []; for (let i = 0; i < n; i++) { vals.push(v); v /= 1 + tend + (r() - .5) * .022; }
             const m = {}; let i = 0, t = Date.parse(ULT + 'T12:00:00Z'); while (i < n) { const k = new Date(t).toISOString().slice(0, 10); if (util(k)) m[k] = vals[i++]; t -= 864e5; }
-            out[s] = m;
+            out[s] = (window.__DEMO_HIST || {})[s] || m;   // fotos da prévia: séries de verdade, quando o robô as deixou aqui
         });
         return out;
     }
@@ -144,9 +144,10 @@
                         }
                         const syms = (body && body.simbolos) || [];
                         if (body && body.intraday) return { data: { intraday: intraday() } };
+                        if (body && body.velas) { const h = historico(syms, body.anos), out = {}; Object.entries(h).forEach(([k, m]) => { let a = null; out[k] = (window.__DEMO_VELAS || {})[k] || Object.keys(m).sort().map((d, i) => { const c = m[d], o = a == null ? c : a, f = 1 + ((i * 7) % 10) / 900; a = c; return [d, o, Math.max(o, c) * f, Math.min(o, c) / f, c, 1e6 * (3 + (i * 13) % 7)]; }); }); return { data: { velas: out } }; }
                         if (body && body.historico && body.diario) return { data: { historico: historico(syms, body.anos) } };
                         if (body && body.historico) { const h = historico(syms, 5), out = {}; Object.entries(h).forEach(([s, m]) => { out[s] = {}; Object.keys(m).forEach(k => { out[s][k.slice(0, 7)] = m[k]; }); }); return { data: { historico: out } }; }
-                        const out = {}; syms.forEach(s => { const q = Q[s]; if (q) out[s] = { preco: q[0], var: q[1], quando: ultFech }; }); return { data: { cotacoes: out } };
+                        const out = {}; syms.forEach(s => { const r = (window.__DEMO_Q || {})[s], q = r || (window.__DEMO_Q && /\.SA$/.test(s) ? null : Q[s]); if (q) out[s] = { preco: q[0], var: q[1], quando: r ? r[2] : ultFech }; }); return { data: { cotacoes: out } };
                     }
                 }
             };

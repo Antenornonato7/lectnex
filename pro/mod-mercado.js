@@ -1,4 +1,4 @@
-/* Lectnex PRO · Market Intelligence: Correlações, Fluxo e tendências, Mapa de calor, Regimes, Análise macro, Cenários e Pre-Market.
+/* Lectnex PRO · Market Intelligence: Correlações, Dinheiro (bloco dos Movimentos do dia), Regimes, Análise macro, Cenários e Pre-Market.
    Fontes: Yahoo Finance pela função privada "cotacoes" (fechamento diário de 1 ano e cotação com atraso), Banco Central (SGS e Focus),
    arquivos públicos do site (B3, CVM, Tesouro, calendário). Estudos históricos mostram amostra e período. Nada é sinal de compra ou venda. */
 (function () {
@@ -64,64 +64,40 @@
         }
     });
 
-    /* ---------- Fluxo e tendências ---------- */
-    MODS.push({
-        id: 'fluxo',
-        async html(ctx) {
-            const [H, cap, idx, ins, amp] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders'), pub('amplitude')]);
-            const varP = (sym, dias) => { const d = datas(H[sym]); if (d.length < dias + 1) return null; return (H[sym][d[d.length - 1]] / H[sym][d[d.length - 1 - dias]] - 1) * 100; };
-            const ifix = (meses) => { const S = (idx && idx.indices && idx.indices.IFIX) || {}, k = datas(S); return k.length > meses ? (S[k[k.length - 1]] / S[k[k.length - 1 - meses]] - 1) * 100 : null; };
-            const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
-                .map(([s, n]) => ({ n, v: [varP(s, 21), varP(s, 63), varP(s, 126), varP(s, 240)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
-            lin.splice(1, 0, { n: 'IFIX (mensal)', v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
-            const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
-            const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
-            const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
-                ${ult.map((x, i) => { const h = Math.abs(x.net) / mx * (G / 2 - 4); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(x.net >= 0 ? G / 2 - h : G / 2).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${x.net >= 0 ? 'var(--pos)' : 'var(--neg)'}"><title>${dBRc(x.date)}: ${ctx.brl(x.net / 1e6, 0)} mi</title></rect>`; }).join('')}
-                ${svgTxt(0, G + 18, dBRc(ult[0].date))}${svgTxt(W, G + 18, dBRc(ult[ult.length - 1].date), 'end')}</svg>` : '<p class="muted small">Sem dados de captação.</p>';
-            const c20 = soma(ser.slice(-20), 'net'), cIns = ((ins && ins.compras) || []).slice(0, 6), vIns = ((ins && ins.vendas) || []).slice(0, 6);
-            return `${cab('Market Intelligence', 'Fluxo e tendências')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
-                ${kpi('Amplitude do Ibovespa', amp ? `<span class="pos">${amp.sobem}</span> × <span class="neg">${amp.caem}</span>` : '—', amp ? `ações que subiram × caíram em ${ctx.dBR(amp.pregao)}` : '')}
-                ${kpi('Fundos de ações: 20 dias úteis', `<span class="${ctx.cls(c20)}">${ctx.brl(c20 / 1e9, 2)} bi</span>`, 'captação líquida (aplicações − resgates)')}
-                ${kpi('Insiders no mês', ins ? `${ins.empresas_mes}` : '—', ins ? `empresas com movimentação em ${ins.mes.split('-').reverse().join('/')} (CVM)` : '')}
-            </div>
-            <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência</h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
-                ${lin.map(l => `<tr><td>${l.n}</td>${l.v.map(v => `<td class="r num ${ctx.cls(v)}">${ctx.pct(v)}</td>`).join('')}<td>${l.tend ? `<span class="${l.tend === 'alta' ? 'pos' : l.tend === 'baixa' ? 'neg' : 'muted'}">${l.tend}</span>` : '—'}</td></tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Meses em pregões (21, 63, 126, 240). Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
-            <div class="grid g2" style="align-items:start">
-            <div class="panel"><h2>Captação dos fundos de ações <span class="src">CVM · 60 DIAS ÚTEIS</span></h2>${barras}<p class="small muted" style="margin:8px 0 0">Aplicações menos resgates nos fundos de ações (Informe Diário da CVM). Patrimônio total: ${ser.length ? ctx.brl(ser[ser.length - 1].aum / 1e9, 0) + ' bi' : '—'}.</p></div>
-            <div class="panel" style="overflow-x:auto"><h2>Insiders: maiores saldos <span class="src">CVM · ${ins ? ins.mes.split('-').reverse().join('/') : ''}</span></h2>
-                <table><thead><tr><th>Compraram mais</th><th class="r">Líquido</th></tr></thead><tbody>${cIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num pos">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
-                <table style="margin-top:8px"><thead><tr><th>Venderam mais</th><th class="r">Líquido</th></tr></thead><tbody>${vIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num neg">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Controladores, administradores e pessoas ligadas, pelo formulário da Resolução CVM 44 (sai com cerca de um mês de atraso). O fluxo diário do investidor estrangeiro na B3 é dado licenciado e não entra aqui.</p></div>
-            </div>`;
-        }
-    });
-
-    /* ---------- Mapa de calor ---------- */
-    MODS.push({
-        id: 'mapa',
-        async html(ctx) {
-            const [c, amp] = await Promise.all([pub('cotacoes'), pub('amplitude')]);
-            const M = (c && c.mapa) || []; if (!M.length) return cab('Market Intelligence', 'Mapa de calor') + '<div class="empty">Mapa indisponível agora.</div>';
-            const set = {}; M.forEach(x => (set[x.setor || 'Outros'] = set[x.setor || 'Outros'] || []).push(x));
-            const total = M.reduce((a, x) => a + (x.mcap || 0), 0) || 1, ks = Object.keys(set).sort((a, b) => set[b].reduce((s, x) => s + x.mcap, 0) - set[a].reduce((s, x) => s + x.mcap, 0));
-            const cor = v => { const a = Math.min(1, Math.abs(v) / 3); return v >= 0 ? `rgba(77,198,154,${(.15 + a * .7).toFixed(2)})` : `rgba(239,115,115,${(.15 + a * .7).toFixed(2)})`; };
-            const sobe = M.filter(x => x.var_pct > 0).length, mediaPond = M.reduce((a, x) => a + x.var_pct * (x.mcap || 0), 0) / total;
-            return `${cab('Market Intelligence', 'Mapa de calor')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
-                ${kpi('Maiores da bolsa', `<span class="pos">${sobe}</span> × <span class="neg">${M.length - sobe}</span>`, `das ${M.length} maiores empresas subiram × caíram`)}
-                ${kpi('Variação ponderada', `<span class="${ctx.cls(mediaPond)}">${ctx.pct(mediaPond)}</span>`, 'média pelo valor de mercado')}
-                ${kpi('Amplitude do Ibovespa', amp ? `<span class="pos">${amp.sobem}</span> × <span class="neg">${amp.caem}</span>` : '—', amp ? `carteira inteira em ${ctx.dBR(amp.pregao)}` : '')}
-            </div>
-            <div class="panel"><h2>Por setor <span class="src">${ctx.esc(String(c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16))}</span></h2>
-            <div style="display:flex;flex-direction:column;gap:10px">${ks.map(k => { const L = set[k].sort((a, b) => b.mcap - a.mcap), vs = L.reduce((a, x) => a + x.mcap, 0), vm = L.reduce((a, x) => a + x.var_pct * x.mcap, 0) / (vs || 1);
-                return `<div><div class="small" style="display:flex;justify-content:space-between;margin-bottom:4px"><b>${ctx.esc(k)}</b><span class="num ${ctx.cls(vm)}">${ctx.pct(vm)} · ${ctx.num(vs / total * 100, 1)}% do mapa</span></div>
-                <div style="display:flex;flex-wrap:wrap;gap:3px">${L.map(x => `<div title="${ctx.esc(x.ticker)} ${ctx.pct(x.var_pct)} · R$ ${ctx.num(x.preco, 2)}" style="flex:${Math.max(1, Math.sqrt(x.mcap / total) * 30).toFixed(2)} 1 ${Math.max(64, Math.sqrt(x.mcap / total) * 420).toFixed(0)}px;min-height:${Math.max(44, Math.sqrt(x.mcap / total) * 190).toFixed(0)}px;background:${cor(x.var_pct)};border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center"><span class="mono" style="font-weight:700">${ctx.esc(x.ticker)}</span><span class="num small">${ctx.pct(x.var_pct)}</span></div>`).join('')}</div></div>`; }).join('')}</div>
-            <p class="small muted" style="margin:10px 0 0">Tamanho pelo valor de mercado, cor pela variação do dia (verde sobe, vermelho cai; mais forte = maior variação, até ±3%). ${M.length} maiores empresas; fonte Yahoo Finance. A amplitude usa a carteira completa do Ibovespa (B3) com barras diárias.</p></div>`;
-        }
-    });
+    /* ---------- Dinheiro entrando e saindo: captação, diretores e força relativa (bloco da tela Movimentos do dia, mod-mapa.js) ---------- */
+    async function dinheiro(ctx) {
+        const [H0, cap, idx, ins] = await Promise.all([diario(ctx), pub('captacao-acoes'), pub('indices-mensais'), pub('insiders')]), H = Object.assign({}, H0);
+        // a série diária do Yahoo perde o pregão de hoje à noite: o preço atual completa o último dia
+        try { const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: SER.map(s => s[0]) } }); Object.entries((data && data.cotacoes) || {}).forEach(([s, q]) => { const u = datas(H0[s]).pop(), d = q && q.quando && new Date(q.quando).toLocaleDateString('sv-SE', ctx.BRT); if (u && d && q.preco && d >= u) H[s] = Object.assign({}, H0[s], { [d]: q.preco }); }); } catch (_) { /* fica com o último fechamento */ }
+        // meses de calendário: 3 meses de 29/12 é desde 29/09, igual para a bolsa e para o bitcoin, que negocia todo dia
+        const varP = (sym, meses) => { const S = H[sym], d = datas(S); if (!d.length) return null; const u = d[d.length - 1], [a, m, dd] = u.split('-').map(Number), fim = new Date(Date.UTC(a, m - meses, 0)).getUTCDate(), alvo = new Date(Date.UTC(a, m - 1 - meses, Math.min(dd, fim))).toISOString().slice(0, 10); const k = d.filter(x => x <= alvo).pop() || (Date.parse(d[0]) - Date.parse(alvo) <= 7 * 864e5 ? d[0] : null); return k ? (S[u] / S[k] - 1) * 100 : null; };
+        const ate = datas(H['^BVSP']).pop();
+        const ifix = (meses) => { const S = (idx && idx.indices && idx.indices.IFIX) || {}, k = datas(S); return k.length > meses ? (S[k[k.length - 1]] / S[k[k.length - 1 - meses]] - 1) * 100 : null; };
+        const lin = [['^BVSP', 'Ibovespa'], ['EWZ', 'EWZ (Brasil em NY, US$)'], ['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['BRL=X', 'Dólar'], ['BZ=F', 'Brent'], ['GC=F', 'Ouro'], ['BTC-USD', 'Bitcoin']]
+            .map(([s, n]) => ({ n, v: [varP(s, 1), varP(s, 3), varP(s, 6), varP(s, 12)], tend: (() => { const d = datas(H[s]); if (d.length < 200) return null; const v = d.map(k => H[s][k]), mm = w => v.slice(-w).reduce((a, b) => a + b, 0) / w, p = v[v.length - 1]; return p > mm(50) && mm(50) > mm(200) ? 'alta' : p < mm(50) && mm(50) < mm(200) ? 'baixa' : 'lateral'; })() }));
+        const mIfix = datas((idx && idx.indices && idx.indices.IFIX) || {}).pop();
+        lin.splice(1, 0, { n: `IFIX (mensal${mIfix ? ', até ' + mIfix.split('-').reverse().join('/') : ''})`, v: [ifix(1), ifix(3), ifix(6), ifix(12)], tend: null });
+        const ser = (cap && cap.series) || [], ult = ser.slice(-60), soma = (a, k) => a.reduce((x, y) => x + y[k], 0);
+        const W = 720, G = 140, mx = Math.max(1, ...ult.map(x => Math.abs(x.net))), bw = W / Math.max(1, ult.length);
+        const barras = ult.length ? `<svg viewBox="-6 -4 ${W + 12} ${G + 26}" style="width:100%;height:auto" role="img" aria-label="Captação líquida dos fundos de ações"><line x1="0" x2="${W}" y1="${G / 2}" y2="${G / 2}" stroke="var(--line2)"/>
+            ${ult.map((x, i) => { const h = Math.abs(x.net) / mx * (G / 2 - 4); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(x.net >= 0 ? G / 2 - h : G / 2).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${x.net >= 0 ? 'var(--pos)' : 'var(--neg)'}"><title>${dBRc(x.date)}: ${ctx.brl(x.net / 1e6, 0)} mi</title></rect>`; }).join('')}
+            ${svgTxt(0, G + 18, dBRc(ult[0].date))}${svgTxt(W, G + 18, dBRc(ult[ult.length - 1].date), 'end')}</svg>` : '<p class="muted small">Sem dados de captação.</p>';
+        const c20 = soma(ser.slice(-20), 'net'), cIns = ((ins && ins.compras) || []).slice(0, 6), vIns = ((ins && ins.vendas) || []).slice(0, 6);
+        return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">
+            ${kpi('Fundos de ações: 20 dias úteis', `<span class="${ctx.cls(c20)}">${ctx.brl(c20 / 1e9, 2)} bi</span>`, 'captação líquida (aplicações − resgates)')}
+            ${kpi('Insiders no mês', ins ? `${ins.empresas_mes}` : '—', ins ? `empresas com movimentação em ${ins.mes.split('-').reverse().join('/')} (CVM)` : '')}
+        </div>
+        <div class="panel" style="overflow-x:auto;margin-bottom:14px"><h2>Força relativa e tendência <span class="src">YAHOO${ate ? ' · ATÉ ' + ate.slice(8) + '/' + ate.slice(5, 7) : ''}</span></h2><table><thead><tr><th></th><th class="r">1 mês</th><th class="r">3 meses</th><th class="r">6 meses</th><th class="r">12 meses</th><th>Tendência</th></tr></thead><tbody>
+            ${lin.map(l => `<tr><td>${l.n}</td>${l.v.map(v => `<td class="r num ${ctx.cls(v)}">${ctx.pct(v)}</td>`).join('')}<td>${l.tend ? `<span class="${l.tend === 'alta' ? 'pos' : l.tend === 'baixa' ? 'neg' : 'muted'}">${l.tend}</span>` : '—'}</td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Meses de calendário até o último preço. Índices sem dividendos nos dos EUA; o Ibovespa já conta os proventos. Tendência: alta quando o preço está acima da média de 50 dias e ela acima da de 200; baixa no inverso; lateral no resto.</p></div>
+        <div class="grid g2" style="align-items:start">
+        <div class="panel"><h2>Captação dos fundos de ações <span class="src">CVM · 60 DIAS ÚTEIS</span></h2>${barras}<p class="small muted" style="margin:8px 0 0">Aplicações menos resgates nos fundos de ações (Informe Diário da CVM). Patrimônio total: ${ser.length ? ctx.brl(ser[ser.length - 1].aum / 1e9, 0) + ' bi' : '—'}.</p></div>
+        <div class="panel" style="overflow-x:auto"><h2>Insiders: maiores saldos <span class="src">CVM · ${ins ? ins.mes.split('-').reverse().join('/') : ''}</span></h2>
+            <table><thead><tr><th>Compraram mais</th><th class="r">Líquido</th></tr></thead><tbody>${cIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num pos">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
+            <table style="margin-top:8px"><thead><tr><th>Venderam mais</th><th class="r">Líquido</th></tr></thead><tbody>${vIns.map(x => `<tr><td>${ctx.esc(x.ticker || x.empresa)}</td><td class="r num neg">${ctx.brl(x.liquido / 1e6, 1)} mi</td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Controladores, administradores e pessoas ligadas, pelo formulário da Resolução CVM 44 (sai com cerca de um mês de atraso). O fluxo diário do investidor estrangeiro na B3 é dado licenciado e não entra aqui.</p></div>
+        </div>`;
+    }
 
     /* ---------- Regimes de mercado ---------- */
     function regimeEm(v, vix, dxy, brl, i) {
@@ -177,6 +153,8 @@
         const ano = new Date().getFullYear(), q = (ind, ref) => fetch(`https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=1&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana&$filter=Indicador%20eq%20'${encodeURIComponent(ind)}'%20and%20DataReferencia%20eq%20'${ref}'`).then(r => r.ok ? r.json() : null).then(j => j && j.value && j.value[0]).catch(() => null);
         const inds = ['IPCA', 'Selic', 'PIB Total', 'Câmbio'];
         const L = await Promise.all(inds.flatMap(i => [q(i, ano), q(i, ano + 1)]));
+        // Banco Central sem resposta: vale a pesquisa que o robô do site guardou (data/focus.json), com a data dela
+        if (L.some(x => !x)) { const g = await pub('focus'), I = (g && g.indicadores) || {}; inds.forEach((i, k) => { const z = I[i] || I[i.replace(' Total', '')] || I[i.normalize('NFD').replace(/[\u0300-\u036f]/g, '')]; [ano, ano + 1].forEach((a, j) => { if (!L[k * 2 + j] && z && z.byYear && z.byYear[a] != null) L[k * 2 + j] = { Mediana: z.byYear[a], Data: z.date }; }); }); }
         return { ano, linhas: inds.map((i, k) => ({ i, a: L[k * 2], b: L[k * 2 + 1] })) };
     }
     // dias de decisão do Copom: 2026 (Comunicado 43.383) e 2027 (Comunicado 45.452, de 23/06/2026), mais o que data/copom-calendario.json trouxer.
@@ -186,41 +164,39 @@
     const copomDatas = cal => [...new Set(COPOM.concat(((cal && cal.reunioes) || []).map(r => r && r.decisao).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d)))))].sort();
     // o que data/copom.json diz: 'previa' (reunião por vir), 'resultado' (a última já decidida) ou 'velho' (já houve reunião depois dela)
     const copomFase = (cop, datas, hoje) => !cop ? null : cop.data > hoje || (cop.data === hoje && !cop.resultado) ? 'previa' : cop.resultado && !datas.some(d => d > cop.data && d < hoje) ? 'resultado' : 'velho';
-    MODS.push({
-        id: 'macro',
-        async html(ctx) {
-            const [selicB, ipcaB, cdiB, ptax, F, cop, cur, cal, bcb] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb')]);
-            // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
-            const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
-            const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
-            const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
-            const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
-            const pre = k => (H[k] && H[k].pre || []).filter(x => x.anos > 0.3);
-            let curva = '';
-            if (u) { const A = pre(u), B = pre(a30), W = 720, G = 170, xs = A.map(x => x.anos), ys = [...A, ...B].map(x => x.taxa), x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.min(...ys) - .1, hi = Math.max(...ys) + .1, X = v => (v - x0) / ((x1 - x0) || 1) * W, Y = v => G - (v - lo) / (hi - lo) * G;
-                const pl = (L, c, w) => `<polyline points="${L.map(x => `${X(x.anos).toFixed(1)},${Y(x.taxa).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>${L.map(x => `<circle cx="${X(x.anos).toFixed(1)}" cy="${Y(x.taxa).toFixed(1)}" r="3" fill="${c}" stroke="none"><title>${ctx.esc(x.titulo)}: ${ctx.num(x.taxa, 2)}%</title></circle>`).join('')}`;
-                curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 28}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
-                    ${svgTxt(-6, (Y(hi) + 4).toFixed(1), ctx.num(hi, 1) + '%', 'end')}${svgTxt(-6, (Y(lo) + 4).toFixed(1), ctx.num(lo, 1) + '%', 'end')}${svgTxt(0, G + 20, ctx.num(x0, 1) + ' ano')}${svgTxt(W, G + 20, ctx.num(x1, 1) + ' anos', 'end')}</svg>`; }
-            const v = x => x ? Number(x.valor) : null;
-            return `${cab('Market Intelligence', 'Análise macro')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
-                ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data.split('/').reverse().join('-') > hoje ? ctx.dBR(hoje) : selic.data)}` : 'BCB indisponível')}
-                ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
-                ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
-                ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}
-                ${kpi('Dólar PTAX', ptax ? 'R$ ' + ctx.num(v(ptax), 4) : '—', ptax ? ptax.data : '')}
-                ${kpi('Próximo Copom', prox ? ctx.dBR(prox) : '—', prox ? `em ${Math.round((new Date(prox + 'T12:00:00') - new Date(hoje + 'T12:00:00')) / 864e5)} dia(s)` : '')}
-            </div>
-            <div class="grid g2" style="align-items:start">
-            <div class="panel" style="overflow-x:auto"><h2>Boletim Focus <span class="src">MEDIANAS</span></h2><table><thead><tr><th></th><th class="r">${F.ano}</th><th class="r">${F.ano + 1}</th></tr></thead><tbody>
-                ${F.linhas.map(l => `<tr><td>${l.i === 'PIB Total' ? 'PIB' : l.i === 'Câmbio' ? 'Câmbio (R$/US$)' : l.i + (l.i === 'Selic' ? ' (fim do ano)' : '')}</td><td class="r num">${l.a ? ctx.num(l.a.Mediana, 2) : '—'}</td><td class="r num">${l.b ? ctx.num(l.b.Mediana, 2) : '—'}</td></tr>`).join('')}</tbody></table>
-                <p class="small muted" style="margin:8px 0 0">Banco Central, Expectativas de Mercado${F.linhas[0].a ? ' · pesquisa de ' + ctx.dBR(F.linhas[0].a.Data) : ''}.</p></div>
-            <div class="panel"><h2>Copom</h2>${cop ? `<p><b>${ctx.esc(cop.reuniao)} reunião (${ctx.dBR(cop.data)}):</b> Selic em ${ctx.num(cop.selic_atual, 2)}%.</p>${fase === 'velho' ? `<p class="small gold">O resultado da reunião de ${ctx.dBR(reunioes.filter(d => d < hoje).pop())} ainda não entrou aqui.</p>` : fase === 'resultado' ? `<p class="small">${ctx.esc(res.titulo || '')}.</p><div class="small muted">${ctx.esc(res.trecho || '')}</div>` : `<p class="small">${ctx.esc(cop.expectativa && cop.expectativa.resumo || '')}</p>`}${fase === 'previa' && cop.expectativa && cop.expectativa.probabilidade_manutencao != null ? `<p class="small muted">Probabilidade de manutenção: ${ctx.num(cop.expectativa.probabilidade_manutencao, 1)}% (${ctx.esc(cop.expectativa.probabilidade_fonte || '')}).</p>` : ''}` : '<p class="muted">Sem dados.</p>'}
-                <p class="small muted">Reuniões de ${anoC}: ${reunioes.filter(d => d.startsWith(anoC)).map(d => d < hoje ? `<s>${dBRc(d)}</s>` : `<b>${dBRc(d)}</b>`).join(' · ')}.</p></div>
-            </div>
-            <div class="panel" style="margin-top:14px"><h2>Curva de juros prefixada <span class="src">TESOURO DIRETO</span></h2>${curva || '<p class="muted small">Sem dados da curva.</p>'}<p class="small muted" style="margin:8px 0 0">Taxas dos títulos prefixados do Tesouro por prazo, como aproximação da curva DI (as taxas DI em tempo real da B3 são dados licenciados).</p></div>`;
-        }
-    });
+    // blocos de juros da tela Agenda e juros (mod-agenda.js)
+    async function macroBlocos(ctx) {
+        const [selicB, ipcaB, cdiB, ptaxB, F, cop, cur, cal, bcb, ptS] = await Promise.all([sgs(432), sgs(13522), sgs(4389), sgs(1), focus(), pub('copom'), pub('curva'), pub('copom-calendario'), pub('bcb'), pub('ptax')]);
+        const ptax = ptaxB || (ptS && ptS.ultimo && ptS.ultimo.venda ? { valor: ptS.ultimo.venda, data: ctx.dBR(ptS.ultimo.data) } : null);
+        // o Banco Central às vezes não responde a uma das séries: aí vale o número que o robô do site guardou no dia (data/bcb.json), com a data dele
+        const ouSite = (x, k) => x || (bcb && bcb[k] && isFinite(bcb[k].valor) ? bcb[k] : null), selic = ouSite(selicB, 'selic'), ipca = ouSite(ipcaB, 'ipca12m'), cdi = ouSite(cdiB, 'cdi');
+        const hoje = ctx.hoje(), reunioes = copomDatas(cal), prox = reunioes.find(d => d >= hoje), anoC = (prox || hoje).slice(0, 4), fase = copomFase(cop, reunioes, hoje), res = cop && cop.resultado, ipcaF = F.linhas[0].b || F.linhas[0].a;
+        const real = selic && ipcaF ? ((1 + Number(selic.valor) / 100) / (1 + ipcaF.Mediana / 100) - 1) * 100 : null;
+        const H = cur && cur.historico ? cur.historico : {}, ks = Object.keys(H).sort(), u = ks[ks.length - 1], a30 = ks.filter(k => k <= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).pop() || ks[0];
+        const pre = k => (H[k] && H[k].pre || []).filter(x => x.anos > 0.3);
+        let curva = '';
+        if (u) { const A = pre(u), B = pre(a30), W = 720, G = 170, xs = A.map(x => x.anos), ys = [...A, ...B].map(x => x.taxa), x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.min(...ys) - .1, hi = Math.max(...ys) + .1, X = v => (v - x0) / ((x1 - x0) || 1) * W, Y = v => G - (v - lo) / (hi - lo) * G;
+            const pl = (L, c, w) => `<polyline points="${L.map(x => `${X(x.anos).toFixed(1)},${Y(x.taxa).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>${L.map(x => `<circle cx="${X(x.anos).toFixed(1)}" cy="${Y(x.taxa).toFixed(1)}" r="3" fill="${c}" stroke="none"><title>${ctx.esc(x.titulo)}: ${ctx.num(x.taxa, 2)}%</title></circle>`).join('')}`;
+            curva = `<div style="margin-bottom:6px">${leg('var(--gold)', 'Hoje ' + ctx.dBR(u))}${leg('#9299A6', 'Há ~30 dias ' + ctx.dBR(a30))}</div><svg viewBox="-50 -8 ${W + 60} ${G + 36}" style="width:100%;height:auto" role="img" aria-label="Curva de juros prefixada">${pl(B, '#9299A6', 1.5)}${pl(A, 'var(--gold)', 2)}
+                ${svgTxt(-6, (Y(hi) + 4).toFixed(1), ctx.num(hi, 1) + '%', 'end')}${svgTxt(-6, (Y(lo) + 4).toFixed(1), ctx.num(lo, 1) + '%', 'end')}${svgTxt(0, G + 20, ctx.num(x0, 1) + ' ano')}${svgTxt(W, G + 20, ctx.num(x1, 1) + ' anos', 'end')}</svg>`; }
+        const v = x => x ? Number(x.valor) : null;
+        return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
+            ${kpi('Selic meta', selic ? ctx.num(v(selic), 2) + '%' : '—', selic ? `em ${ctx.esc(selic.data.split('/').reverse().join('-') > hoje ? ctx.dBR(hoje) : selic.data)}` : 'BCB indisponível')}
+            ${kpi('IPCA 12 meses', ipca ? ctx.num(v(ipca), 2) + '%' : '—', ipca ? 'até ' + ipca.data.slice(3) : '')}
+            ${kpi('CDI (ao ano)', cdi ? ctx.num(v(cdi), 2) + '%' : '—', cdi ? cdi.data : '')}
+            ${kpi('Juro real ex-ante', real != null ? ctx.num(real, 2) + '%' : '—', 'Selic ÷ IPCA esperado (Focus)')}
+            ${kpi('Dólar PTAX', ptax ? 'R$ ' + ctx.num(v(ptax), 4) : '—', ptax ? ptax.data : '')}
+            ${kpi('Próximo Copom', prox ? ctx.dBR(prox) : '—', prox ? `em ${Math.round((new Date(prox + 'T12:00:00') - new Date(hoje + 'T12:00:00')) / 864e5)} dia(s)` : '')}
+        </div>
+        <div class="grid g2" style="align-items:start">
+        <div class="panel" style="overflow-x:auto"><h2>Boletim Focus <span class="src">MEDIANAS</span></h2><table><thead><tr><th></th><th class="r">${F.ano}</th><th class="r">${F.ano + 1}</th></tr></thead><tbody>
+            ${F.linhas.map(l => `<tr><td>${l.i === 'PIB Total' ? 'PIB' : l.i === 'Câmbio' ? 'Câmbio (R$/US$)' : l.i + (l.i === 'Selic' ? ' (fim do ano)' : '')}</td><td class="r num">${l.a ? ctx.num(l.a.Mediana, 2) : '—'}</td><td class="r num">${l.b ? ctx.num(l.b.Mediana, 2) : '—'}</td></tr>`).join('')}</tbody></table>
+            <p class="small muted" style="margin:8px 0 0">Banco Central, Expectativas de Mercado${F.linhas[0].a ? ' · pesquisa de ' + ctx.dBR(F.linhas[0].a.Data) : ''}.</p></div>
+        <div class="panel"><h2>Copom</h2>${cop ? `<p><b>${ctx.esc(cop.reuniao)} reunião (${ctx.dBR(cop.data)}):</b> Selic em ${ctx.num(cop.selic_atual, 2)}%.</p>${fase === 'velho' ? `<p class="small gold">O resultado da reunião de ${ctx.dBR(reunioes.filter(d => d < hoje).pop())} ainda não entrou aqui.</p>` : fase === 'resultado' ? `<p class="small">${ctx.esc(res.titulo || '')}.</p><div class="small muted">${ctx.esc(res.trecho || '')}</div>` : `<p class="small">${ctx.esc(cop.expectativa && cop.expectativa.resumo || '')}</p>`}${fase === 'previa' && cop.expectativa && cop.expectativa.probabilidade_manutencao != null ? `<p class="small muted">Probabilidade de manutenção: ${ctx.num(cop.expectativa.probabilidade_manutencao, 1)}% (${ctx.esc(cop.expectativa.probabilidade_fonte || '')}).</p>` : ''}` : '<p class="muted">Sem dados.</p>'}
+            <p class="small muted">Reuniões de ${anoC}: ${reunioes.filter(d => d.startsWith(anoC)).map(d => d < hoje ? `<s>${dBRc(d)}</s>` : `<b>${dBRc(d)}</b>`).join(' · ')}.</p></div>
+        </div>
+        <div class="panel" style="margin-top:14px"><h2>Curva de juros prefixada <span class="src">TESOURO DIRETO</span></h2>${curva || '<p class="muted small">Sem dados da curva.</p>'}<p class="small muted" style="margin:8px 0 0">Taxas dos títulos prefixados do Tesouro por prazo, como aproximação da curva DI (as taxas DI em tempo real da B3 são dados licenciados).</p></div>`;
+    }
 
     /* ---------- Cenários econômicos ---------- */
     MODS.push({
@@ -277,5 +253,5 @@
             </div>`;
         }
     });
-    window.LXPRO_MERCADO = { copomDatas, copomFase, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
+    window.LXPRO_MERCADO = { dinheiro, macroBlocos, copomDatas, copomFase, diario, cotas, modeloRegime, SER, NOME, corr, pares, datas };
 })();

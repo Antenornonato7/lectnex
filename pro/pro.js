@@ -62,15 +62,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         { id: 'inicio', secao: 'ws', nome: 'Visão Geral', ico: I.home, sub: 'Resumo financeiro · operacional · mercado', itens: [
             ['visao', 'Visão geral', 1, true], ['site', 'Nota do site', 1]] },
         { id: 'mi', secao: 'ws', nome: 'Mercado', ico: I.mkt, sub: 'Visão integrada dos mercados · Fluxos · Regime · Oportunidades', itens: [
-            ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Heatmap Brasil', 4],
-            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Fluxos e tendências', 4], ['macro', 'Agenda e macro', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
+            ['market', 'Visão do mercado', 4], ['painel-br', 'Painel do Brasil', 4], ['premarket', 'Pré-mercado', 4], ['regimes', 'Regime de mercado', 4], ['mapa', 'Mapa da bolsa', 4],
+            ['correlacoes', 'Matriz de correlação', 4], ['fluxo', 'Movimentos do dia', 4], ['macro', 'Agenda e juros', 4], ['cenarios', 'Cenários econômicos', 4], ['inteligencia', 'Lectnex AI · leitura', 6], ['pregoes', 'Diário do mercado', 6]] },
         { id: 'trader', secao: 'ws', nome: 'Trading', ico: I.desk, sub: 'Execução · Performance · Risco · Disciplina', itens: [
             ['desk', 'Visão operacional', 5], ['lectnex', 'Painel LECTNEX', 5], ['diario', 'Diário', 5], ['estatisticas', 'Performance', 5], ['risco', 'Gestão de risco', 5], ['sinais', 'Indicador LECTNEX', 5], ['indicadores', 'Meus Indicadores', 5, true], ['montecarlo', 'Monte Carlo', 5]] },
         { id: 'investimentos', secao: 'ws', nome: 'Carteira', ico: I.wealth, sub: 'Patrimônio · Alocação · Rentabilidade · Proventos', itens: [
             ['patrimonio', 'Patrimônio', 2, true], ['consolidacao', 'Consolidação do patrimônio', 2, true], ['ativos', 'Investimentos', 2, true], ['rentabilidade', 'Rentabilidade', 2, true], ['analise', 'Análise da carteira', 2, true], ['metas', 'Metas', 2, true], ['ativo', 'Ficha do ativo', 2, true], ['movimentacoes', 'Aportes e movimentações', 2, true], ['dividendos', 'Dividendos', 2, true], ['ir', 'IR do mês', 2, true], ['ir-anual', 'Declaração anual', 2, true],
             ['renda-fixa', 'Renda fixa', 2, true], ['internacional', 'Exposição cambial', 2, true], ['relatorios', 'Relatórios', 6]] },
-        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Fundamentos · Screener · Comparador', itens: [
-            ['fundamentos', 'Análise fundamentalista', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Screener', 3], ['comparador', 'Comparador', 3],
+        { id: 'research', secao: 'rc', nome: 'Análises', ico: I.lupa, sub: 'Explorador · Página da ação · Filtro · Comparador', itens: [
+            ['fundamentos', 'Página da ação', 3], ['fiis', 'Fundos imobiliários', 3], ['etfs', 'ETFs', 3], ['screener', 'Filtro de ações', 3], ['comparador', 'Comparador', 3],
             ['rankings', 'Rankings', 3], ['valuation', 'Valuation', 3], ['resultados', 'Resultados corporativos', 3], ['favoritos', 'Watchlists', 2, true]] },
         { id: 'ai', secao: 'il', nome: 'Laboratório', ico: I.lab, sub: 'Lectnex AI · Backtests · Estudos · Alertas', itens: [
             ['assistente', 'Lectnex AI', 6], ['backtest', 'Backtests', 5], ['quantlab', 'Análise quantitativa', 5], ['documentos', 'Documentos', 6], ['importacao', 'Importação', 2], ['alertas', 'Central de alertas', 6]] },
@@ -92,15 +92,15 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         dividendos: ['Calendário (data com, ex e pagamento), histórico, yield on cost, projeção separada do que foi anunciado'],
         'renda-fixa': ['Títulos, vencimentos, taxas e marcação'], internacional: ['Ativos em dólar, câmbio e exposição por país'],
         importacao: ['Notas de corretagem e extratos (PDF, CSV, XLSX), começando pela Santander Toro', 'Prévia com nota de confiança por campo, detecção de duplicidade, confirmação e desfazer', 'Leitura no próprio navegador/servidor; nada enviado automaticamente a terceiros'],
-        fundamentos: ['Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
+        fundamentos: ['Análise fundamentalista: gráfico de velas, médias, preço justo, comparar, dividendos, manchetes, diretores e a sua posição na mesma ação', 'Indicadores e demonstrações trimestrais e anuais das demonstrações abertas da CVM, com fonte e competência', 'Métricas próprias para bancos, seguradoras e holdings'],
         fiis: ['P/VP, DY, vacância, liquidez, cotistas, rendimentos e taxas, quando houver fonte'], etfs: ['Índice, taxa, composição, tracking difference e tracking error'],
-        screener: ['Filtros combináveis e salvos, exportação, LECTNEX SCORE com pesos configuráveis e metodologia aberta'], rankings: ['Ordenação por múltiplos critérios normalizados por setor'],
+        screener: ['Screener: filtros prontos (dividendos, preço baixo para o lucro, pouca dívida, perto da máxima), regras, filtros guardados, tabela, gráficos, mapa e comparação', 'LECTNEX SCORE com pesos configuráveis e planilha'], rankings: ['Ordenação por múltiplos critérios normalizados por setor'],
         comparador: ['Empresas lado a lado, com médias do setor'], valuation: ['Graham, Bazin, DCF, Gordon, múltiplos, reverse DCF e sensibilidade, com fórmulas e premissas à vista'],
         resultados: ['Calendário e resumo dos resultados trimestrais'],
         correlacoes: ['Matriz e correlação móvel de 20, 60 e 120 pregões (Ibovespa, EWZ, S&P, Nasdaq, DXY, dólar, VIX, juros, petróleo, ouro, bitcoin)', 'Só cruza séries do mesmo horário de fechamento'],
-        fluxo: ['Força relativa e tendências, fluxo estrangeiro e captação dos fundos'], mapa: ['Mapa de calor da bolsa e amplitude (quantas ações sobem e caem)'],
+        fluxo: ['Maiores altas e baixas, volume fora do normal, máximas e mínimas do ano, IFR, dividendos a pagar, balanços entregues', 'Fluxos e tendências: força relativa, captação dos fundos, insiders (diretores e controladores)'], mapa: ['Mapa de calor da bolsa (heatmap Brasil) por setor e período, quem puxou o Ibovespa, força do pregão e amplitude (quantas ações sobem e caem)'],
         regimes: ['Modelo experimental documentado (risk-on, risk-off, tendência, lateral, volatilidade alta, inconclusivo)'],
-        macro: ['Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
+        macro: ['Agenda econômica da semana: o que saiu, esperado e anterior, vencimento do WIN e do WDO, feriados da B3 e como o Ibovespa reagiu', 'Análise macro: Copom, Focus, curva DI e cenários de transmissão até WIN, WDO e DI'], cenarios: ['Choques e caminhos até WIN, WDO e DI'],
         premarket: ['Fechamento anterior, Ásia, Europa, futuros dos EUA, EWZ, commodities, dólar, juros e agenda', 'Estudos históricos com tamanho da amostra, período e limitações; sem sinal de compra ou venda'],
         diario: ['Diário das operações gravado no banco privado', 'Data, horário, ativo, direção, contratos, entrada, saída, stop, alvo, custos, estratégia, print, regras respeitadas'],
         estatisticas: ['Payoff, profit factor, expectativa, drawdown, resultado por horário, dia e estratégia, em R, líquido de custos'],
@@ -2601,7 +2601,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const tk = q.trim().toUpperCase().replace(/\.SA$/, '');
         const fvOp = { t: `Adicionar ${tk} aos favoritos`, sub: favLista().some(x => x.cod === tk) ? 'já está na lista · abrir' : 'Favoritos', go: () => { favAdd(tk, ''); location.hash = '#/favoritos'; render(); } };
         // código da B3 (PETR4, HGLG11) vem primeiro; ticker curto dos EUA (AAPL) entra no fim, para não atrapalhar a busca por palavras
-        if (/^[A-Z]{4}\d{1,2}B?$/.test(tk)) resB = [fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
+        if (/^[A-Z][A-Z0-9]{3}\d{1,2}B?$/.test(tk)) resB = [{ t: `Abrir ${tk}`, sub: 'Página da ação', go: () => { location.hash = '#/fundamentos?tk=' + tk; } }, fvOp, ...resB].slice(0, 14); else if (/^[A-Z]{2,5}$/.test(tk)) resB = [...resB.slice(0, 13), fvOp];
         selB = 0;
         $('search-res').innerHTML = resB.map((x, i) => `<li><button data-i="${i}" class="${i === 0 ? 'sel' : ''}"><span>${esc(x.t)}</span><span class="muted small">${esc(x.sub)}</span></button></li>`).join('') || '<li class="muted small" style="padding:8px">Nada encontrado.</li>';
         $('search-res').querySelectorAll('button').forEach(b => b.onclick = () => { fecharBusca(); resB[+b.dataset.i].go(); });

@@ -1,58 +1,58 @@
 {
- "atualizado_em": "2026-12-29T18:41-03:00",
- "pregao": "2026-12-29",
+ "atualizado_em": "2026-12-30T11:21-03:00",
+ "pregao": "2026-12-30",
  "fonte": "Carteira do Ibovespa (B3) · barras diárias Yahoo Finance, atraso ~15 min",
- "carteira_data": "29/12/26",
+ "carteira_data": "30/12/26",
  "pesos": [
   {
    "tk": "ITUB4",
    "nome": "ITAUUNIBANCO",
-   "part": 9.09
+   "part": 9.02
   },
   {
    "tk": "VALE3",
    "nome": "VALE",
-   "part": 8.82
+   "part": 8.69
   },
   {
    "tk": "PETR4",
    "nome": "PETROBRAS",
-   "part": 7.95
+   "part": 7.99
   },
   {
    "tk": "PETR3",
    "nome": "PETROBRAS",
-   "part": 4.97
+   "part": 4.99
   },
   {
    "tk": "AXIA3",
    "nome": "AXIA ENERGIA",
-   "part": 4.85
+   "part": 4.87
   },
   {
    "tk": "SBSP3",
    "nome": "SABESP",
-   "part": 4.2
+   "part": 4.17
   },
   {
    "tk": "EMBJ3",
    "nome": "EMBRAER",
-   "part": 3.51
+   "part": 3.5
   },
   {
    "tk": "ITSA4",
    "nome": "ITAUSA",
-   "part": 3.33
+   "part": 3.32
   },
   {
    "tk": "B3SA3",
    "nome": "B3",
-   "part": 3.3
+   "part": 3.29
   },
   {
    "tk": "BBDC4",
    "nome": "BRADESCO",
-   "part": 3.1
+   "part": 3.07
   }
  ],
  "carteira": [
@@ -134,27 +134,18 @@
   "YDUQ3"
  ],
  "sem_dados": [],
- "sobem": 59,
- "caem": 14,
- "estaveis": 3,
+ "sobem": 52,
+ "caem": 16,
+ "estaveis": 8,
  "total": 76,
  "maximas": [],
  "minimas": [],
- "acima_mm200": 18,
+ "acima_mm200": 17,
  "com_mm200": 76,
- "acima_mm50": 12,
+ "acima_mm50": 15,
  "com_mm50": 76,
- "ibov_var": 0.74,
+ "ibov_var": 0.21,
  "historico": [
-  {
-   "d": "2026-09-30",
-   "sobem": 56,
-   "caem": 18,
-   "total": 76,
-   "max": 0,
-   "min": 0,
-   "mm200": null
-  },
   {
    "d": "2026-10-01",
    "sobem": 51,
@@ -252,14 +243,14 @@
    "total": 76,
    "max": 0,
    "min": 0,
-   "mm200": 73.7
+   "mm200": null
   },
   {
    "d": "2026-10-19",
    "sobem": 49,
    "caem": 26,
    "total": 76,
-   "max": 3,
+   "max": 0,
    "min": 0,
    "mm200": 76.3
   },
@@ -685,6 +676,15 @@
    "max": 0,
    "min": 0,
    "mm200": 23.7
+  },
+  {
+   "d": "2026-12-30",
+   "sobem": 52,
+   "caem": 16,
+   "total": 76,
+   "max": 0,
+   "min": 0,
+   "mm200": 22.4
   }
  ],
  "nota": "Histórico calculado com a carteira atual do índice (as trocas de carteira não são refeitas para trás)."

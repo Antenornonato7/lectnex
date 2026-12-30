@@ -12,6 +12,64 @@
    },
    "nota": "Primeiro dia útil do mês; a rolagem para fevereiro concentra liquidez e pode distorcer a PTAX do dia.",
    "tipo": "vencimento-wdo"
+  },
+  {
+   "data": "2027-01-05",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "ISM industrial (dez)",
+   "importancia": 2,
+   "anterior": "55,4",
+   "consenso": "55,0",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Indústria americana aquecida reforça a aposta em novas altas de juros do Fed.",
+   "tipo": "ism-industrial"
+  },
+  {
+   "data": "2027-01-05",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "JOLTS — vagas abertas (nov)",
+   "importancia": 2,
+   "anterior": "7,74 milhões",
+   "consenso": "7,75 milhões",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Sai junto com o ISM; mercado de trabalho firme sustenta juros altos nos EUA.",
+   "tipo": "jolts"
+  },
+  {
+   "data": "2027-01-06",
+   "hora": "07h",
+   "pais": "EU",
+   "evento": "Inflação da zona do euro, prévia (dez)",
+   "importancia": 2,
+   "anterior": "3,7%",
+   "consenso": "3,7%",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Núcleo: anterior e projeção de 2,4%. Mexe no euro e, por tabela, no DXY.",
+   "tipo": "inflacao-zona-euro"
+  },
+  {
+   "data": "2027-01-06",
+   "hora": "10h15",
+   "pais": "US",
+   "evento": "ADP — emprego privado (dez)",
+   "importancia": 1,
+   "anterior": "+76 mil",
+   "consenso": "+40 mil",
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Prévia do payroll de 8/1.",
+   "tipo": "adp"
   }
  ]
 }
