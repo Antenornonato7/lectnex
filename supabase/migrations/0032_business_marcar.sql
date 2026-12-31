@@ -1,5 +1,5 @@
 -- Lectnex Business · link de marcação: o cliente escolhe um horário livre e pede; o profissional aceita ou não.
--- PRÉVIA: esta migração ainda NÃO foi aplicada no banco. Só entra com o OK do Antenor.
+-- Aplicada em 31/12/2026, com o OK do Antenor.
 --
 -- O que quem tem o link consegue (sem login), sempre por função, nunca lendo tabela:
 --   lx_marcar_ver     a vitrine que o profissional publicou (nome dele, serviços, preço, buracos livres) e os horários

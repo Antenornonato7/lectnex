@@ -1,4 +1,4 @@
-/* Lectnex Business · Link de marcação (prévia): o cliente abre o link, escolhe um horário livre e pede pelo WhatsApp.
+/* Lectnex Business · Link de marcação: o cliente abre o link, escolhe um horário livre e pede pelo WhatsApp.
    Só entra em quem atende com hora marcada (cabeleireiro, manicure, esteticista, professor) ou por dia (diarista).
    O que vai para o link é uma vitrine: nome de quem atende, serviços, preço e os buracos livres da agenda. Nunca o nome
    de quem está marcado. O pedido do cliente (nome, WhatsApp, serviço, dia e hora) chega aqui e o profissional aceita ou não:

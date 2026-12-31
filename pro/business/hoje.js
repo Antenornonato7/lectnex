@@ -1,4 +1,4 @@
-/* Lectnex Business · "Para hoje" e "Falar" (prévia).
+/* Lectnex Business · "Para hoje" e "Falar".
    - parahoje: a tela inicial mostra o que o Business já sabe que precisa ser feito hoje, cada coisa com um botão: responder
      pedido do link, avisar quem vem amanhã, fechar o dia de ontem, cobrar quem deve, chamar quem está na hora de voltar,
      o que é da profissão (retoque da cor, pacote acabando, sacola vencida, marmitas de amanhã, material da obra) e o que vence.

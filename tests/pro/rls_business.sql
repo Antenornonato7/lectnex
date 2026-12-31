@@ -164,7 +164,7 @@ select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '2', 'apa
 reset role;
 select pg_temp.espera('select count(*)::text from public.business_combinados', '0', 'nenhum combinado sobrou');
 
--- 7. link de marcação (migração 0032, ainda só na prévia): o dono publica a vitrine; quem tem o link vê só horário livre e pede;
+-- 7. link de marcação (migração 0032): o dono publica a vitrine; quem tem o link vê só horário livre e pede;
 --    ninguém lê tabela sem login; pedido falso, em massa ou em cima de outro é recusado
 set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
 select pg_temp.espera_erro('insert into public.business_vitrines (id, prof, dados) values (''aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'', ''manicure'', ''{}'')', 'dono escolher o segredo do link de marcação');
