@@ -1822,3 +1822,29 @@ span.fx-rg, span.fx-sv { padding: 0; gap: 0; overflow: hidden; flex: none; max-w
 #main .fx-g svg.fx-sp { width: 100%; height: 84px; } .fx-sg { min-height: 84px; display: grid; place-items: center; } .fx-pesos > summary { cursor: pointer; font-size: 13px; font-weight: 600; min-height: 28px; } .fx-pg { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; } .fx-pg input { width: 100%; } .fx-mais { justify-self: start; margin-bottom: 10px; }
 @media (max-width: 860px) { .fx-tab { display: none; } .fx-cards { display: grid; gap: 10px; } #main .fx-regs select { min-height: 40px; font-size: 16px; max-width: none; flex: 1 1 40%; min-width: 0; } #main .fx-ord select { min-height: 40px; font-size: 16px; max-width: 200px; } .fx-cmp td:first-child, .fx-cmp th:first-child { width: 108px; white-space: normal; } .fx-rg button, .fx-sv button { min-height: 38px; } .fx-ed input { font-size: 16px; min-height: 42px; } .fx-fb .fx-ord { margin-left: 0; } .fx-ord span { display: none; } .fx-fb > b { width: 100%; } .fx-gs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fx-g { padding: 12px; } .fx-g .a { grid-template-columns: 1fr auto; } .fx-g .a small { grid-column: 1 / -1; grid-row: 2; } #main .fx-g svg.fx-sp { height: 62px; } .fx-g .c { flex-direction: column; } .fx-fb .seg:nth-child(2) { width: 100%; } }
 @media (max-width: 860px) { #main .fx-cmp { min-width: max-content; } .fx-card .c { grid-template-columns: 1fr 1fr 1.35fr .6fr; } .fx-card .c b { white-space: nowrap; font-size: 12.5px; } }
+
+/* ---- Barra de cima no computador: cabe em qualquer largura e em qualquer estado (31/12/2026) ----
+   Com o aviso "dados das HH:MM" a barra passava da tela (81 px em 1440, 91 em 1366) e levava Configurações e a conta para fora; sem aviso,
+   passava em janelas de 861 a 1023 px e de 1281 a 1335 px. Quem cede lugar, nesta ordem: a busca (até ficar só a lupa), o texto do pregão
+   (fica a bolinha; o horário inteiro continua na dica) e, em janela estreita, a marca e o nome das áreas que não estão abertas. */
+@media (min-width: 861px) {
+  html[data-tema] .topbar .search { flex: 1 1 auto; min-width: 40px !important; padding: 0 10px; container: lx-busca / inline-size; }
+  html[data-tema] .topbar .search svg { flex: none; }
+  html[data-tema] .topbar .search kbd { flex: none; margin-left: auto; white-space: nowrap; }
+  @container lx-busca (max-width: 158px) { .topbar .search span { display: none; } }   /* sem lugar para "Buscar…": lupa e atalho */
+  @container lx-busca (max-width: 96px) { .topbar .search kbd { display: none; } .topbar .search svg { margin: 0 auto; } }   /* só a lupa */
+  html[data-tema] .topbar .top-actions { flex: 0 1 auto; min-width: 0; }
+  html[data-tema] .topbar .top-actions > * { flex: none; }
+  html[data-tema] .topbar .top-actions > .pregao { flex: 0 1 auto; min-width: 7px; overflow: hidden; } html[data-visual="terminal"] .topbar .top-actions > .pregao { min-width: 28px; }   /* o mínimo é a bolinha */
+  html[data-tema] .topbar .pregao i { flex: none; }
+  html[data-tema] .topbar .pregao span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+/* aviso de dados parados aceso: o texto do pregão dá lugar a ele (no celular o pregão já sai inteiro) */
+@media (min-width: 861px) and (max-width: 1535px) { html[data-visual="terminal"].rede-aviso .topbar .pregao span { display: none; } }
+/* janela estreita (meia tela de um monitor, tablet deitado): marca só com as barras e nome só na área aberta; as outras ficam no ícone, com o nome na dica */
+@media (min-width: 861px) and (max-width: 1023px) {
+  html[data-visual="terminal"] .topbar .brand { width: auto !important; min-width: 0; }
+  html[data-visual="terminal"] .topbar .brand b, html[data-visual="terminal"] .topbar .brand em { display: none !important; }
+  html[data-visual="terminal"] .areas a:not(.on) { padding: 0 10px; }
+  html[data-visual="terminal"] .areas a:not(.on) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

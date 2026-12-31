@@ -23,6 +23,7 @@ async function perfil([nome, motor, opt]) {
     const nova = async (quando, { idades = {}, falha = false, rota = 'central', acoes } = {}) => {
         const cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, opt)), p = await cx.newPage(), t = T(quando);
         p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
+        p._ped = new Set(); p.on('request', r => p._ped.add(r)); for (const e of ['requestfinished', 'requestfailed']) p.on(e, r => p._ped.delete(r));   // pedidos da página ainda sem resposta (ver anda)
         const q = Object.fromEntries(Object.entries(Q.cotacoes).map(([k, x]) => [k, [x[0], x[1], idades[k] > 1e6 ? idades[k] : t - (idades[k] || 11) * M]])); ['PETR4.SA', 'HGLG11.SA', 'ITUB4.SA'].forEach(k => { q[k] = [37.9, 1.1, acoes || t - 15 * M]; });
         const barras = k => ({ pts: P30[k].pontos.map(([h, x]) => [T(`2026-12-30T${h}:00-03:00`), x]).filter(x => x[0] <= t - 15 * M), prev: P30[k].anterior });
         await p.addInitScript(([q, h, f, i]) => {
@@ -35,10 +36,23 @@ async function perfil([nome, motor, opt]) {
         const ult = quando < '2026-12-30T19' ? '2026-12-29' : '2026-12-30'; await p.route('**/data/dias/indice.json*', r => r.fulfill({ json: { dias: ['2026-12-28', '2026-12-29', '2026-12-30'].filter(d => d <= ult) } }));
         for (const d of ['2026-12-29', '2026-12-30']) await p.route(`**/data/dias/${d}.json*`, r => r.fulfill({ body: DIA(d), contentType: 'application/json' }));
         await p.route('**/data/sinais.json*', r => r.fulfill({ json: { data: '2026-12-30', hora: '07:30', ativos: [['sp', -.02], ['nq', .2], ['ewz', .36], ['dxy', .07], ['brent', -4.29], ['vix', 1.35], ['brl', 0]].map(([id, x]) => ({ id, nome: id, var: x })) } }));
-        await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 }); await anda(p, 1500); if (rota === 'central' && !falha) for (let i = 0; i < 20 && !await p.locator('.mx-f .mx-n b').count(); i++) await anda(p, 500); return p;
+        await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 }); await anda(p, 1500); if (rota === 'central' && !falha) for (let i = 0; i < 20 && !await p.locator('.mx-f .mx-n b').count(); i++) await anda(p, 500);
+        // pronta = a faixa já tem as cotações de fora (ou, sem resposta da fonte, a leitura da manhã). Pausa fixa não basta em máquina ocupada:
+        // a conferência pegava a faixa vazia, ou a fonte "parava" antes de o primeiro preço chegar. O relógio quase não anda nesta espera.
+        for (let i = 0; i < 300 && !await p.evaluate(() => [...document.querySelectorAll('#faixa .faixa-in > span > b')].some(b => b.textContent === 'S&P 500 fut')); i++) { await p.waitForTimeout(50); await p.clock.runFor(100); }
+        return p;
     };
-    const anda = async (p, ms) => { for (let r = ms; r > 0; r -= 3e4) { await p.evaluate(() => document.dispatchEvent(new Event('scroll'))); await p.clock.runFor(Math.min(r, 3e4)); await p.waitForTimeout(60); } await p.waitForTimeout(350); await p.clock.runFor(400); await p.waitForTimeout(100); };
-    // (a rolagem simulada evita o encerramento por falta de uso)
+    /* O relógio simulado anda de 3 em 3 s e só segue com os pedidos da página respondidos. Até 31/12/2026 andava de 30 em 30 s, com 60 ms de
+       pausa: um pedido ao servidor local feito no meio do passo vencia o prazo da própria página (de 9 a 25 s, conforme o arquivo) antes de a
+       resposta chegar. Em máquina ocupada o PRO entrava sozinho em "Sem atualizar desde…" e as conferências seguintes pegavam esse estado. */
+    const PASSO = 3000, quieto = async p => { for (let i = 0; p._ped.size && i < 400; i++) await p.waitForTimeout(25); };
+    const anda = async (p, ms) => {
+        for (let r = ms, n = 0; r > 0; r -= PASSO, n++) {
+            if (n % 10 === 0) await p.evaluate(() => document.dispatchEvent(new Event('scroll')));   // a rolagem simulada evita o encerramento por falta de uso
+            await p.clock.runFor(Math.min(r, PASSO)); await quieto(p); if (n % 10 === 9 || r <= PASSO) await p.waitForTimeout(60);
+        }
+        await p.waitForTimeout(350); await quieto(p); await p.clock.runFor(400); await p.waitForTimeout(100); await quieto(p);
+    };
     const vai = async (p, r) => { await p.evaluate(h => { location.hash = '#/' + h; }, r); await anda(p, 2500); };
     // cada item da faixa (a segunda metade é a cópia que faz a volta) e cada linha do quadro
     const faixa = p => p.evaluate(() => { const L = [...document.querySelectorAll('#faixa .faixa-in > span')].map(e => { const b = e.querySelector('b').textContent, s = e.querySelector('small'); return { n: b, q: s ? s.textContent : '', velho: e.classList.contains('velho'), t: e.textContent.slice(b.length).replace(s ? s.textContent : '', '').trim() }; }); return L.slice(0, L.length / 2); });
@@ -64,7 +78,12 @@ async function perfil([nome, motor, opt]) {
     /* a fonte para no meio do dia: o número fica, com o tempo parado */
     p = await nova('2026-12-30T14:10:00-03:00', { rota: 'diario' }); await p.evaluate(() => { window.__FALHA = 'tudo'; }); await anda(p, 26 * M); F = await faixa(p);
     v(item(F, 'S&P').t === '7.388 −0,91%' && /^há 3[5-9] min$/.test(item(F, 'S&P').q) && item(F, 'S&P').velho, 'fonte parada: o último preço fica, com "há X min"', F);
-    v(/^há (3[6-9]|4\d) min$/.test(item(F, 'Ibovespa').q) && item(F, 'Ibovespa').velho, 'o Ibovespa também diz que parou', item(F, 'Ibovespa')); await p.context().close();
+    v(/^há (3[6-9]|4\d) min$/.test(item(F, 'Ibovespa').q) && item(F, 'Ibovespa').velho, 'o Ibovespa também diz que parou', item(F, 'Ibovespa'));
+    // com o aviso "dados das HH:MM" aceso a barra de cima fica mais cheia: até 31/12/2026 ela passava 81 px da tela no computador e levava a conta para fora
+    await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await p.waitForTimeout(100);   // a rede cai com os números na tela
+    { const d = await p.evaluate(() => { const c = document.querySelector('#conexao'); return { pil: c.hidden ? '' : c.textContent, sobra: document.documentElement.scrollWidth - innerWidth, conta: Math.round(document.querySelector('#user-btn').getBoundingClientRect().right) - innerWidth }; });
+      v(/\d\d:\d\d/.test(d.pil) && d.sobra <= 0 && d.conta <= 0, 'a rede cai: com o aviso da hora dos dados aceso, a tela não rola para o lado e a conta fica na tela', d); }
+    await p.context().close();
 
     /* a fonte não responde desde a abertura: a leitura das 7h30, com a hora dela */
     p = await nova('2026-12-30T14:10:00-03:00', { falha: true }); F = await faixa(p); v(item(F, 'S&P').t === '−0,02%' && item(F, 'S&P').q === '7h30' && item(F, 'S&P').velho, 'sem resposta: vale a leitura da manhã, com a hora', F);
