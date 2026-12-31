@@ -30,6 +30,8 @@ function lista(f) {
   if (M.link) M.link.u.pedidos(f).forEach(p => poe({g: 'Responder', t: p.nome + ' quer ' + M.link.u.quando(p), s: p.servico + ' · pediu pelo link', rot: 'Ver', a: 'lkPedido', id: p.id}));
   // 1b. vagou um horário e alguém da lista de espera pode querer
   if (M.vaga && w) M.vaga.u.abertas(f).forEach(v => { const n = M.vaga.u.quem(f, v).length; poe({g: 'Chamar', t: 'Vagou ' + M.vaga.u.qd(f, v), s: (n === 1 ? '1 pessoa' : n + ' pessoas') + ' na lista de espera', rot: 'Chamar', a: 'vgVaga', id: v.id}); });
+  // 1c. a semana: o dia mais perto com horário livre que serve para alguém da lista de espera
+  if (M.vaga && w) { const sm = M.vaga.u.semana(f).filter(y => y.novos), x = sm[0], n = x ? x.novos : 0; if (x) poe({g: 'Chamar', t: M.vaga.u.temTxt(f, x), s: (n === 1 ? '1 pessoa' : n + ' pessoas') + ' na lista de espera' + (sm.length > 1 ? ' · mais ' + (sm.length === 2 ? '1 dia' : sm.length - 1 + ' dias') + ' na semana' : ''), rot: 'Chamar', a: 'vgDia', id: x.dia}); }
   // 2. quem vem amanhã e ainda não foi avisado
   if (w && M.agenda) doProf('marc', f).filter(m => m.dia === am && !m.st && !m.avisado && !m.conf).sort((a, b) => a.hora < b.hora ? -1 : 1).forEach(m => poe({g: 'Confirmar', t: 'Avisar ' + primeiro(m.nome), s: 'amanhã' + (w.dur >= 480 && m.min >= 480 ? '' : ' às ' + hm(m.hora)) + (m.oque ? ' · ' + m.oque : ''), rot: 'Avisar', href: zap(m.tel, M.agenda.u.confirma(m, w).replace(/\u00A0/g, ' ')), a: 'agAvisou', id: m.id}));
   // 3. ontem ficou sem fechar e eu já sei de alguma coisa
