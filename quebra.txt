@@ -1,0 +1,24 @@
+CERTO  página certa: faixa passou
+CERTO  consulta de 10 em 10 min nas horas de mercado (era 2 min): faixa falhou em "meia hora numa tela sem o quadro" (3 vez(es))
+         ERRO android: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dóla
+         ERRO computador: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"D
+         ERRO iphone: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar
+         ERRO android: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+         ERRO computador: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+         ERRO iphone: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+CERTO  a faixa para de se atualizar sozinha: faixa falhou em "preço novo entra na faixa sem trocar de tela" (3 vez(es))
+         ERRO computador: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"D
+         ERRO iphone: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar
+         ERRO android: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dóla
+         ERRO computador: meia hora numa tela sem o quadro: 0 consultas (uma a cada 2 min)
+         ERRO android: meia hora numa tela sem o quadro: 0 consultas (uma a cada 2 min)
+         ERRO iphone: meia hora numa tela sem o quadro: 0 consultas (uma a cada 2 min)
+         ERRO computador: à noite, meia hora: 0 consultas (uma a cada 10 min)
+         ERRO android: à noite, meia hora: 0 consultas (uma a cada 10 min)
+         ERRO iphone: à noite, meia hora: 0 consultas (uma a cada 10 min)
+CERTO  relógio do teste em passos de 30 s (era 5 s): faixa-passo30 falhou em "o relógio do teste não cortou nenhuma leitura da página" (3 vez(es))
+         ERRO computador: a tela não rola para o lado: 89
+         ERRO android: o relógio do teste não cortou nenhuma leitura da página: ["noticias-agora.json","noticias-agora.json","tesouro.json"
+         ERRO computador: o relógio do teste não cortou nenhuma leitura da página: ["noticias-agora.json","noticias-agora.json","tesouro.js
+         ERRO iphone: o relógio do teste não cortou nenhuma leitura da página: ["tesouro.json","tesouro.json","cotacoes.json","calendario.j
+CERTO  página certa de novo: faixa passou
