@@ -1,13 +1,14 @@
 // Barra de cima do PRO no computador (31/12/2026): nada nela empurra a página para o lado, em nenhuma largura de 861 px para cima, com e sem o aviso
 // "dados das 14h15" (que entra quando a rede cai ou a atualização demora) e com o texto mais comprido do selo do pregão (segunda de Carnaval).
 // O aviso é provocado de dois jeitos: a rede cai (aparelho sem internet) e os dados param com a rede ligada (as leituras de data/ não chegam).
+// O aviso é um botão: o clique nele tenta atualizar na hora.
 // Antes, o aviso tirava da tela os botões de Configurações e da conta em telas de até 1550 px, e o tests/pro/faixa.cjs falhava de vez em quando.
 // Uso: node tests/pro/barra.cjs http://localhost:8770
 const pw = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8770', falhas = [];
 const ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 600) : '')); if (!c) falhas.push(m); };
-// as viradas de regra do pro.css (860/861, 1023/1024, 1119/1120, 1280/1281, 1365/1366, 1439/1440, 1599/1600) e as telas mais comuns
-const LARGURAS = [861, 900, 960, 1023, 1024, 1100, 1119, 1120, 1180, 1280, 1281, 1320, 1365, 1366, 1400, 1439, 1440, 1470, 1512, 1536, 1599, 1600, 1728, 1920];
+// as viradas de regra do pro.css (860/861, 1023/1024, 1139/1140, 1280/1281, 1365/1366, 1439/1440, 1599/1600) e as telas mais comuns
+const LARGURAS = [861, 900, 960, 1023, 1024, 1100, 1120, 1139, 1140, 1180, 1280, 1281, 1320, 1365, 1366, 1400, 1439, 1440, 1470, 1512, 1536, 1599, 1600, 1728, 1920];
 const DIAS = [['pregão aberto', '2026-12-30T09:05:00-03:00', /^WIN\/WDO aberto · fecha em 9h20$/], ['segunda de Carnaval', '2027-02-08T12:00:00-03:00', /^Sem pregão hoje · volta qua 10\/02 13h$/]];
 const PERFIS = [['Chrome', 'chromium', ['terminal', 'claro', 'ouro']], ['Safari', 'webkit', ['terminal']]];
 
@@ -73,6 +74,18 @@ async function perfil([nome, motor, temas]) {
             R = await varre(true);
             v(!R.ruins.length, `com os dados parados, a barra cabe nas ${LARGURAS.length} larguras`, R.ruins);
             v([1280, 1366, 1440, 1536, 1920].every(w => R.M[w] && R.M[w].sobra <= 0 && /^dados das/i.test(R.M[w].aviso)), 'e a tela não rola para o lado em 1280, 1366, 1440, 1536 e 1920 px, com o aviso inteiro', [1280, 1366, 1440, 1536, 1920].map(w => R.M[w]));
+
+            // o selo é um botão: o clique nele faz o mesmo que "Tentar agora". Com os dados de volta, atualiza na hora, sem esperar a próxima tentativa
+            // do terminal. O clique e a leitura vão na mesma chamada: com a resposta rápida, o "Atualizando…" duraria menos que a ida e volta do teste.
+            await p.unroute('**/data/**');
+            const bt = await p.evaluate(() => {
+                const c = document.getElementById('conexao'), r = c.getBoundingClientRect(), x = r.left + r.width / 2, toca = y => !!(document.elementFromPoint(x, y) || document.body).closest('#conexao');
+                const antes = { tag: c.tagName, nome: c.getAttribute('aria-label'), toque: toca(r.top - 10) && toca(r.bottom + 10), icone: !!c.querySelector('svg') }; c.click();
+                return { ...antes, aviso: (document.getElementById('rede') || {}).textContent || '', ocupado: c.getAttribute('aria-busy') };
+            });
+            v(bt.tag === 'BUTTON' && /^Dados das \d\d:\d\d: atualizar agora$/.test(bt.nome) && bt.toque && bt.icone, 'o selo é um botão, com nome, ícone e área de toque de pelo menos 40 px de altura', bt);
+            v(/^Atualizando…/.test(bt.aviso) && bt.ocupado === 'true', 'um clique no selo começa a atualizar na hora', bt);
+            v(await espera(() => document.getElementById('conexao').hidden && !document.getElementById('rede'), 20), 'e, com os dados de volta, o aviso sai sozinho');
         }
         await cx.close();
     }
