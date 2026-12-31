@@ -35,7 +35,7 @@ async function perfil([nome, motor, opt]) {
         const cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, opt)), p = await cx.newPage(), E = { corpo: F.antes, vivo, pedidos: 0 };
         p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
         await p.addInitScript(([q, h, i]) => { window.__DEMO_Q = q; window.__DEMO_HIST = h; window.__DEMO_INTRA = i; }, [cot(quando), Q.historico, intra(F.depois.mercado, quando)]);
-        await p.route('**/data/medidas.json*', r => r.fulfill({ json: Q.medidas })); await p.route('**/data/cotacoes.json*', async r => { const j = await (await r.fetch()).json(); j.itens = (j.itens || []).map(x => x.ticker === 'IBOV' ? Q.ibov : x); r.fulfill({ json: j }); });
+        await p.route('**/data/medidas.json*', r => r.fulfill({ json: Object.assign({}, Q.medidas, /T1[0-7]/.test(quando) ? { atualizado_em: '2026-12-30T16:21-03:00' } : {}) })); await p.route('**/data/cotacoes.json*', async r => { const j = await (await r.fetch()).json(); j.itens = (j.itens || []).map(x => x.ticker === 'IBOV' ? Q.ibov : x); r.fulfill({ json: j }); });
         await p.addInitScript(() => { window.__fala = []; const s = { speak: u => window.__fala.push([u.lang, u.text]), cancel() { }, getVoices: () => [] }; Object.defineProperty(window, 'speechSynthesis', { value: s, configurable: true }); });
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
         await p.route('https://raw.githubusercontent.com/**', r => { E.pedidos++; return E.vivo ? r.fulfill({ json: E.corpo, headers: { 'access-control-allow-origin': '*' } }) : r.abort(); });
@@ -64,8 +64,8 @@ async function perfil([nome, motor, opt]) {
     v(await p.locator('.nc-det:visible').count() === 1 && /0,15%/.test(ab) && /quase todos/.test(ab) && /Não quer dizer que ela foi a causa/.test(ab), 'tocar na notícia abre número, reação de 30 min e aviso', ab.slice(0, 300));
     // o quadro ao lado
     const lado = async q => ({ t: await q.innerText('.mx'), n: await q.locator('.mx-l').count(), b: await q.locator('.mx-b i').count(), p: await q.evaluate(() => [...document.querySelectorAll('.mx-pl')].map(e => [e.querySelector('b.mono').textContent, e.lastElementChild.textContent, e.getAttribute('href')])) });
-    let mx = await lado(p); v(mx.n === 7 && mx.b === 7 && /S&P 500/.test(mx.t) && /−0,91%/.test(mx.t) && /p\.p\./.test(mx.t), 'lá fora: sete cotações com variação e barra', mx.t.slice(0, 400));
-    v(/Quem puxa o Ibovespa/.test(mx.t) && mx.p.length === 8 && mx.p[4][0] === 'VALE3' && /^−\d/.test(mx.p[4][1]) && mx.p.every(x => x[2].startsWith('#/fundamentos?tk=')) && /sobem/.test(mx.t) && /caem/.test(mx.t), 'quem puxa o Ibovespa: quatro de cada lado, com link para a ação', mx.p);
+    let mx = await lado(p); v(mx.n === 7 && mx.b === 7 && (await p.locator('.mx-b i:visible').count() === (cel ? 0 : 7)) && /S&P 500/.test(mx.t) && /−0,91%/.test(mx.t) && /p\.p\./.test(mx.t), 'lá fora: sete cotações com variação e barra', mx.t.slice(0, 400));
+    v(/Quem puxa o Ibovespa\s+1[67]h\d\d · −\d/.test(mx.t) && mx.p.length === 8 && mx.p[4][0] === 'VALE3' && /^−\d/.test(mx.p[4][1]) && mx.p.every(x => x[2].startsWith('#/fundamentos?tk=')) && /sobem/.test(mx.t) && /caem/.test(mx.t), 'quem puxa o Ibovespa: quatro de cada lado, com link para a ação', mx.p);
     v(!/compr[ae]|venda|sinal/i.test(mx.t) && await p.locator('.nc-gc, .nc-alvo').count() === 0, 'o gráfico pequeno saiu e nada ali é sinal');
     await passa(p, 'com a notícia aberta'); await foto(p, '2-noticia-aberta', cel ? '.nc-i.sel' : '#nc'); if (cel) await foto(p, '3-mexendo-agora', '.mx');
     await p.click('[data-nc-f="win"]'); let t = await p.evaluate(() => [...document.querySelectorAll('.nc-l > li')].map(e => [...e.querySelectorAll('.ct-tag')].map(x => x.textContent).join(' '))); v(t.length > 3 && t.every(x => /\bWIN\b/.test(x)), 'filtro WIN', t.slice(0, 3));

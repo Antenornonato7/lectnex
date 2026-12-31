@@ -31,7 +31,7 @@ const PERFIS = [['computador', 'chromium', { viewport: { width: 1440, height: 10
         await p.route(u => !u.href.startsWith(BASE), r => r.abort()); await p.route('https://raw.githubusercontent.com/**', r => r.fulfill({ json: N, headers: { 'access-control-allow-origin': '*' } }));
         await p.route('**/data/calendario.json*', r => r.fulfill({ json: F.calendario })); await p.route('**/data/medidas.json*', r => r.fulfill({ json: Q.medidas }));
         await p.clock.install({ time: new Date(QD) }); await p.goto(BASE + '/index.html#/central', { waitUntil: 'load' }); await p.clock.runFor(4000); await p.waitForSelector('.mx-pl'); await p.waitForTimeout(600);
-        await p.evaluate(() => document.querySelectorAll('.demo-cel').forEach(e => e.remove()));
+        await p.evaluate(() => [...document.querySelectorAll('.demo-cel'), ...[...document.body.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'fixed' && /proventos? lançado/.test(e.innerText || '') && e.innerText.length < 60)].forEach(e => e.remove()));
         const foto = async (n, s) => { await p.evaluate(s => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY - 70), s); await p.waitForTimeout(300); if (cel) await p.screenshot({ path: path.join(OUT, `${n}-${nome}.png`) }); else await p.locator('#nc').screenshot({ path: path.join(OUT, `${n}-${nome}.png`) }); };
         await foto('A', cel ? '.mx' : '#nc'); if (cel) await foto('A-lista', '#nc'); else { await p.click('.nc-i:nth-child(4) .nc-b'); await p.waitForTimeout(200); await foto('A-aberta', '#nc'); await p.click('.nc-i:nth-child(4) .nc-b'); }
         await p.evaluate(desenha, { m: N.mercado, L }); await foto('B', cel ? '.mx' : '#nc');

@@ -7,7 +7,7 @@
     'use strict';
     // símbolo da cotação, nome, detalhe, série diária que mede o dia comum (o futuro usa o índice à vista), casas
     const FORA = [['ES=F', 'S&P 500', 'futuro', '^GSPC', 0], ['NQ=F', 'Nasdaq', 'futuro', '^IXIC', 0], ['EWZ', 'EWZ', 'Brasil em NY', 'EWZ', 2], ['DX-Y.NYB', 'Dólar global', 'DXY', 'DX-Y.NYB', 2],
-        ['^TNX', 'Juro dos EUA', '10 anos', '^TNX', 2], ['BZ=F', 'Petróleo', 'Brent', 'BZ=F', 2], ['^VIX', 'VIX', 'medo em NY', '^VIX', 1]];
+        ['^TNX', 'Juro EUA', '10 anos', '^TNX', 2], ['BZ=F', 'Petróleo', 'Brent', 'BZ=F', 2], ['^VIX', 'VIX', 'medo em NY', '^VIX', 1]];
     const JANELA = 60;
     // variação de um ativo: no juro, a diferença da taxa; nos outros, em log
     const passo = (serie, a, b) => serie === '^TNX' ? b - a : Math.log(b / a);
@@ -72,6 +72,6 @@
     raiz.LXPRO_MEXE = {
         ler,
         html: ctx => `<div class="mx-t"><h2>O que está mexendo agora</h2></div><div class="mx-g">${fora(ctx)}${dentro(ctx)}</div>
-            <p class="small muted mx-nota">Atraso de cerca de 15 min. Barra cheia: dia bem fora do comum.</p>`
+            <p class="small muted mx-nota">Atraso de cerca de 15 min.<span class="mx-nb"> Barra cheia: dia bem fora do comum.</span></p>`
     };
 })(typeof window !== 'undefined' ? window : globalThis);
