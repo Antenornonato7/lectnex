@@ -147,6 +147,7 @@
                 else if (b.dataset.ncIa) { const n = dados().L.find(x => x.k === b.dataset.ncIa); if (n && raiz.LXPRO_CHAT_MANCHETE) raiz.LXPRO_CHAT_MANCHETE({ titulo: n.dado ? `${n.titulo}: ${n.res}` : n.titulo, fonte: n.dado ? '' : n.fonte }); }
             };
             if (!S.relogio) { S.relogio = setInterval(bater, 6e4); document.addEventListener('lx-fora', () => { if (raiz.LXPRO_MEXE) pintarLado(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lido > 45e3) bater(); }); }
+            if (raiz.LXPRO_MEXE) pintarLado();   // a faixa do topo pode ter lido as cotações enquanto a tela montava
             if (Date.now() - S.lido > 45e3) rodada(); else lado();
         }
     };
