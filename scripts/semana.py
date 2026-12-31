@@ -37,6 +37,9 @@ def ver(arquivo='tailwind.css'):
 SERIFA = '<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 
+# O <link rel="expect"> (a página só é desenhada depois de o lectnex-core.js montar o cabeçalho e os avisos) fica ANTES do <base>.
+# Depois dele, "#lx-pronto" passaria a apontar para a pasta de cima, deixaria de ser esta página, e o navegador ignoraria a espera:
+# a página era desenhada antes do core.js quando ele demorava, e o conteúdo pulava (CLS 0,18 no glossário, 30/12/2026).
 def head(titulo, desc, url, extra_ld, img=None, serifa=False):  # serifa: carrega antes a fonte de jornal (páginas da Leitura)
     img = img or BASE + 'assets/brand/og-mercado.jpg'
     v = ver()
@@ -47,6 +50,7 @@ def head(titulo, desc, url, extra_ld, img=None, serifa=False):  # serifa: carreg
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://api.onesignal.com https://onesignal.com https://www.googletagmanager.com https://www.google-analytics.com https://s3.tradingview.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.onesignal.com https://onesignal.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com https://buttondown.email; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="expect" href="#lx-pronto" blocking="render">
     <base href="../">
     <title>{e(titulo)}</title>
     <meta name="description" content="{e(desc)}">
@@ -70,7 +74,6 @@ def head(titulo, desc, url, extra_ld, img=None, serifa=False):  # serifa: carreg
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
     <script>try{{if(localStorage.getItem('lectnex-theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.getItem('lectnex-hc')==='1')document.documentElement.classList.add('lx-hc');var t=new Date(Date.now()-108e5),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();if(w>0&&w<6&&m>=535&&m<1105||+localStorage.getItem('lx-faixa-dado')>Date.now())document.documentElement.classList.add('lx-com-faixa')}}catch(e){{}}</script>
     <link rel="stylesheet" href="assets/tailwind.css?v={v}">
-    <link rel="expect" href="#lx-pronto" blocking="render">
     <link rel="stylesheet" href="assets/icons/phosphor.css?v={ver('phosphor.css')}">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>{SERIFA if serifa else ""}<link rel="stylesheet" href="assets/lectnex-tokens.css?v={ver('lectnex-tokens.css')}">
     <link rel="stylesheet" href="assets/lectnex.css?v={ver('lectnex.css')}">
