@@ -127,8 +127,8 @@ const nomeDe = (orig, a, b) => cap(so(orig.slice(a, b).replace(/[.,;!?]/g, ' ').
 const precoDe = (f, oque) => { const k = (oque || '').trim().toLowerCase(); if (!k) return '';
   const s = R.u.servicos(f).find(x => (x.nome || '').trim().toLowerCase() === k); if (s && s.preco) return U.txtDin(s.preco);
   const m = R.u.doProf('marc', f).filter(x => x.valor && !x.sinal && (x.oque || '').trim().toLowerCase() === k).sort((x, y) => (y.dia + y.hora).localeCompare(x.dia + x.hora))[0]; return m ? U.txtDin(m.valor) : ''; };
-const DEVE = /\b(me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar|paga depois|pagar depois|vai pagar depois|no fiado|fiado)\b/;
-const PAGADIA = /\b(?:(?:vai|fica de|ficou de|so) )?(?:me )?(?:pagar?|acertar?)(?: (?:ate|so|na|no|em|proxim[oa]|ess[ae]|est[ae]))* (?:depois de amanha|amanha|hoje|dia \d{1,2}|(?:domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:-feira| feira)?)\b/;
+const DEVE = /\b(me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar|paga depois|pagar depois|vai pagar depois|no fiado|fiado|nao me pagou|nao pagou)\b/;
+const PAGADIA = /\b(?:(?:vai|fica de|ficou de|so) )?(?:me )?(?:pagar?|acertar?)(?: o (?:resto|restante))?(?: (?:ate|so|na|no|em|proxim[oa]|ess[ae]|est[ae]))* (?:depois de amanha|amanha|hoje|dia \d{1,2}|(?:domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:-feira| feira)?)\b/;
 // o próximo dia de que se fala: hoje, amanhã, depois de amanhã, sexta, dia 5
 function diaDe(t) {
   const h = hoje(); let x;
@@ -193,8 +193,8 @@ const NAOPES = /^(casas?|obras?|cabelos?|barbas?|unhas?|pes?|maos?|escovas?|pix|
 const SERVICO = /^(cortes?|barba|sobrancelha|escova|progressiva|hidratacao|coloracao|tintura|luzes|mechas|penteado|maquiagem|unhas?|pe|mao|pe e mao|gel|esmaltacao|massagem|drenagem|limpeza de pele|depilacao|cabelo)( e (barba|corte|escova|hidratacao|sobrancelha|mao|pe))?$/;
 const MARCA = /\b(marca|marcar|marque|agenda|agendar|agende|encaixa|encaixar)\b/, ESPERA = /\b(?:lista|fila) de espera\b/;
 const NPAGOU = /\b(nao pagou|nao me pagou|sem pagar|vai pagar)\b/, PAGOU = /\b(pagou|pago|ja recebi|a vista)\b/, FORMA = /\b(pix|dinheiro|cartao|credito|debito)\b/;
-const INICIO = `(?:${FEZ}|marca|marcar|marque|agendar|agende|encaixa|encaixar|gastei|paguei|comprei|abasteci|entrou|recebi|faturei|ganhei|poe|coloca|bota)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)? (?:me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar)\\b`;
-const CORTE = new RegExp(`(?:[,;](?!\\d)|[.!?](?!\\d))\\s*(?:e\\s+)?|\\s+(?:e\\s+)?(?=${INICIO})|\\s+e\\s+(?=(?:a|o|dona|seu|d[oa]) [a-z])`, 'g');
+const INICIO = `(?:${FEZ}|marca|marcar|marque|agendar|agende|encaixa|encaixar|gastei|paguei|comprei|abasteci|entrou|recebi|faturei|ganhei|poe|coloca|bota)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)? (?:me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)?(?: ja)?(?: me)? (?:pagou|acertou|quitou)\\b`;
+const CORTE = new RegExp(`(?:[,;](?!\\d)|[.!?](?!\\d))\\s*(?:e\\s+)?|\\s+(?:e\\s+)?(?=${INICIO})|\\s+e\\s+(?=(?:a|o|dona|seu|d[oa]) [a-z]|(?:r\\$ ?)?\\d[\\d.,]* (?:reais )?d[oa] [a-z])`, 'g');
 const semDia = t => t.replace(PAGADIA, ' ').replace(/\bdia \d{1,2}\b/g, ' ');
 const valorEm = t => { const v = (semDia(t).match(/r\$ ?[\d.,]*\d|\d[\d.]*(?:,\d{1,2})?(?! ?(?:horas?|h|hrs?|minutos?|min|dias?|x)\b)/g) || []).map(x => numDe(x.replace(/\s/g, ''))).filter(x => x > 0)[0]; return v ? Math.round(v * 100) : 0; };
 // de quem foi o serviço: "cortei o João", "a unha da Maria", "aula para o Pedro"
@@ -216,6 +216,34 @@ function atendeu(f, c, dia) {
   const obj = so(ro.slice(0, p.ini).replace(/[.,;!?]/g, ' ').replace(/^\s*(?:o|a|os|as|um|uma|\d+)\s+/i, '').replace(/ e (?:o|a|um|uma) /gi, ' e '), 40), x = {tipo: 'atend', nome: p.nome, oque: /^cabelos?$/i.test(obj) ? 'Corte' : obj ? obj[0].toUpperCase() + obj.slice(1) : FAZ[m[1]] || '', valor: 0, deve: false, para: '', dia, verbo: m[1]};
   pagamento(f, x, r.slice(p.fim)); return x;
 }
+// quem pagou: "a Ana pagou", "o João já me pagou 50", "recebi 80 da Ana". Acha as cobranças abertas dela e diz em quais dá baixa.
+const PAGOUQUEM = /^(?:(?:hoje|ontem|e|ai|tambem) )*(?:(?:a|o|dona|seu) )*([a-z]{2,}(?: (?!ja |me |nao )[a-z]{2,})?)(?: ja)?(?: me)? (?:pagou|acertou|quitou)\b/, proprio = x => x.tipo === 'atend' || x.tipo === 'pagou';
+function devedor(f, nome) {
+  const k = sem(nome).trim(), ab = doProf('cob', f).filter(c => !c.pago && c.valor > 0), igual = ab.filter(c => sem(c.nome).trim() === k), l = igual.length ? igual : ab.filter(c => k.includes(' ') ? sem(c.nome).startsWith(k + ' ') : sem(c.nome).split(' ')[0] === k);
+  return {cobs: l.sort((a, b) => a.dia < b.dia ? -1 : 1), nomes: [...new Map(l.map(c => [sem(c.nome).trim(), c.nome])).values()]};
+}
+function pagouQuem(f, c, dia) {
+  if (/\bnao (me )?pagou\b/.test(c.t)) return null; const v = valorEm(c.t), meio = /\bmetade\b/.test(c.t); let m = PAGOUQUEM.exec(c.t);
+  if (m) { if (NAOPES.test(m[1].split(' ')[0])) return null; const i = c.t.indexOf(m[1], m[0].lastIndexOf(m[1])); return {tipo: 'pagou', nome: cap(c.o.slice(i, i + m[1].length)), valor: v, meio, dia, para: ''}; }
+  if (!/^(?:(?:hoje|ontem|e|ai|tambem|eu|ja) )*(?:recebi|recebemos)\b/.test(c.t)) return null;
+  const re = /\bd[oa] (?:(?:dona|seu) )?([a-z]{2,})(?: ([a-z]{2,}))?/g; while ((m = re.exec(c.t))) { for (const n of [m[2] ? m[1] + ' ' + m[2] : '', m[1]]) if (n && devedor(f, n).cobs.length) { const i = c.t.indexOf(n, m.index + 3); return {tipo: 'pagou', nome: cap(c.o.slice(i, i + n.length)), valor: v, meio, dia, para: ''}; } re.lastIndex = m.index + 3; }
+  return null;   // "recebi 80 da feira": sem cobrança com esse nome, é dinheiro do dia
+}
+function fechaPagou(f, x) {
+  const {cobs, nomes} = devedor(f, x.nome), total = cobs.reduce((s, c) => s + c.valor, 0); x.baixa = []; x.resta = 0;
+  if (nomes.length > 1) { x.falta = 'Mais de uma pessoa deve com esse nome: ' + nomes.join(', ') + '. Diga o nome completo.'; return x; }
+  if (!cobs.length) { if (x.valor) x.solto = true; else x.falta = 'Não achei cobrança de ' + x.nome + ' em ' + f.cob.titulo + '. Se quiser, diga quanto pagou.'; return x; }
+  x.nome = cobs[0].nome; if (!x.valor) x.valor = x.meio ? Math.round(total / 2) : total;
+  if (x.valor > total) { x.falta = primeiro(x.nome) + ' deve ' + fmt(total) + ', e você disse ' + fmt(x.valor) + '. Confira o valor.'; return x; }
+  const certo = cobs.find(c => c.valor === x.valor); let falta = x.valor;   // o valor bate com uma cobrança: é essa; senão, da mais antiga para a mais nova
+  (certo ? [certo] : cobs).forEach(c => { const v = Math.min(falta, c.valor); if (v > 0) { x.baixa.push({id: c.id, v, tudo: v === c.valor, oque: c.motivo || '', de: c.dia}); falta -= v; } }); x.resta = total - x.valor; return x;
+}
+function daBaixa(x) {
+  x.baixa.forEach(b => { const c = itens.pega(b.id); if (!c || c.pago) return; if (b.tudo) return itens.poe(c.id, 'cob', Object.assign({}, c, {pago: true, pagoDia: x.dia}));
+    const f = L.ficha(), id = R.u.novoId('cob', f); itens.poe(id, 'cob', Object.assign({}, c, {id, valor: b.v, pago: true, pagoDia: x.dia}));   // pagou uma parte: a parte paga vira um pagamento, e o resto continua a receber
+    itens.poe(c.id, 'cob', Object.assign({}, c, {valor: c.valor - b.v})); });
+  if (x.para && x.resta) devedor(L.ficha(), x.nome).cobs.forEach(c => itens.poe(c.id, 'cob', Object.assign({}, c, {para: x.para})));
+}
 function entendeTudo(f, bruto) {
   const um = entende(f, bruto), nada = {its: um ? [um] : [], fora: []}; QTDW = new RegExp('^(' + SIN[f.id] + ')[.,;!?]*$');
   const orig = algarismos(so(String(bruto || '').normalize('NFC'), 300)), t = sem(orig); if (!t || t.length !== orig.length) return nada;
@@ -224,9 +252,12 @@ function entendeTudo(f, bruto) {
   const its = [], soltos = [], fora = []; let at = null;
   cl.map(([i, j]) => { const liga = /^\s+e\s+$/.test(t.slice(fim, i)) ? ' e ' : ', '; fim = j; return {o: orig.slice(i, j).trim(), t: t.slice(i, j).trim(), liga}; }).reduce((l, c) => { const u = l[l.length - 1];   // "cortei o cabelo e a barba do João" é uma coisa só
     if (u && c.liga === ' e ' && FEITO.test(u.t) && !/\d/.test(u.t) && !FEITO.test(c.t) && !atendeu(f, u, dia)) { u.t += ' e ' + c.t; u.o += ' e ' + c.o; } else l.push(c); return l; }, []).filter(c => c.t).forEach(c => {
-    const novo = x => { its.push(x); at = x; }, dv = DEVE.exec(c.t) || PAGADIA.exec(c.t), quem = (dv ? nomeDe(c.o, 0, dv.index) : '').replace(/^(ele|ela|e|mas)$/i, '');
+    const novo = x => { its.push(x); at = x; }, dv = DEVE.exec(c.t) || PAGADIA.exec(c.t), quem = (dv ? nomeDe(c.o, 0, dv.index) : '').replace(/^(?:(?:ele|ela|e|mas|resto|restante)\s*)+$/i, '');
     if (f.ag && (ESPERA.test(c.t) || MARCA.test(c.t))) return novo({cru: c.o});
     const x = atendeu(f, c, dia); if (x) return novo(x);
+    if (dv && !quem && at && at.tipo === 'pagou') { const d = PAGADIA.exec(c.t); if (d) { at.para = diaDe(c.t.slice(d.index)).dia; return; } }
+    if (!dv || /^(?:(?:hoje|ontem) )?recebi/.test(c.t)) { const q = pagouQuem(f, at && at.tipo === 'pagou' && /^(?:r\$ ?)?\d[\d.,]* (?:reais )?d[oa] /.test(c.t) ? {t: 'recebi ' + c.t, o: 'recebi ' + c.o} : c, dia);
+      if (q) { const dele = its.find(y => y.tipo === 'atend' && chave(y.nome) === chave(q.nome)); if (dele) return pagamento(f, dele, c.t); return novo(q); } }
     if (dv) { const dele = quem ? its.find(y => y.tipo === 'atend' && chave(y.nome) === chave(quem)) : at; if (dele && dele.tipo === 'atend') return pagamento(f, dele, c.t); if (quem || valorEm(c.t)) { if (!quem && at && at.cru) { at.cru += c.liga + c.o; return; } return novo({cru: c.o}); } if (at && at.cru) { at.cru += c.liga + c.o; return; } }
     if (at && at.tipo === 'atend') {
       const so1 = /^(?:tambem )?(?:(?:d[oa]|a|o|dona|seu) )+([a-z]{2,})(?: ([a-z]{2,}))?(?: (?:por )?(?:r\$ ?)?\d.*)?$/.exec(c.t);
@@ -237,8 +268,8 @@ function entendeTudo(f, bruto) {
     } else if (at && at.cru && !GASTO.test(c.t.split(' ')[0]) && !ENTRA.test(c.t.split(' ')[0])) { at.cru += c.liga + c.o; return; }
     at = null; soltos.push(c.o); if (!/\d/.test(c.t) && c.t.length > 3 && !/^(hoje|ontem|agora|entao|tambem|bom dia|boa tarde|boa noite)$/.test(c.t)) fora.push(c.o);
   });
-  const r = its.map(x => { if (x.cru) return entende(f, x.cru); return fechaAtend(f, x); }).filter(Boolean), d = soltos.length ? entende(f, (dia === ontem() ? 'ontem ' : '') + soltos.join(', ')) : null; if (d && d.tipo === 'dia') r.push(d);
-  return !r.length || (r.length === 1 && r[0].tipo !== 'atend' && (r[0].tipo === 'dia' || r[0].falta || !fora.length && cl.length === 1)) ? nada : {its: r, fora};
+  const r = its.map(x => { if (x.cru) return entende(f, x.cru); return x.tipo === 'pagou' ? fechaPagou(f, x) : fechaAtend(f, x); }).filter(Boolean), d = soltos.length ? entende(f, (dia === ontem() ? 'ontem ' : '') + soltos.join(', ')) : null; if (d && d.tipo === 'dia') r.push(d);
+  return !r.length || (r.length === 1 && !proprio(r[0]) && (r[0].tipo === 'dia' || r[0].falta || !fora.length && cl.length === 1)) ? nada : {its: r, fora};
 }
 // completa o atendimento com o que o Business já sabe: o horário que estava marcado e o preço do serviço
 function fechaAtend(f, x) {
@@ -249,11 +280,12 @@ function fechaAtend(f, x) {
 }
 // o que vai para o dia: o que foi dito + o que veio dos atendimentos. Dia aberto só fecha se a pessoa falou do dia (entrou, gastou, quantos fez).
 function contaDia(f, its) {
-  const d = its.find(x => x.tipo === 'dia'), at = its.filter(x => x.tipo === 'atend'), dia = d ? d.dia : at.length ? at[0].dia : '', tem = f.ag || f.fila; if (!dia) return null;
-  const pago = at.reduce((s, x) => s + (x.deve ? 0 : x.valor), 0), ja = itens.pega(idDia(f, dia)), n = tem ? at.length : 0; if (!d && !ja && (tem || !pago)) return {dia, ja, x: null, pago, n};
+  const d = its.find(x => x.tipo === 'dia'), at = its.filter(x => x.tipo === 'atend'), pg = its.filter(x => x.tipo === 'pagou'), dia = d ? d.dia : (at[0] || pg[0] || {}).dia || '', tem = f.ag || f.fila; if (!dia) return null;
+  const deAt = at.reduce((s, x) => s + (x.deve ? 0 : x.valor), 0), conta = l => l.reduce((s, x) => s + (x.valor || 0), 0), sabido = (tem ? deAt : 0) + conta(pg.filter(x => !x.solto)), solto = (tem ? 0 : deAt) + conta(pg.filter(x => x.solto)), pago = sabido + solto, ja = itens.pega(idDia(f, dia)), n = tem ? at.length : 0;   // sabido: o fechar o dia já acha sozinho
+  if (!d && !ja && !solto) return {dia, ja, x: null, pago, sabido, n};
   const x = {ent: (d ? d.ent : 0) + pago, gas: d ? d.gas : 0, qtd: (d ? d.qtd : 0) + n}; let sei = 0;
   if (!ja) { const k = sabe(f, dia); if (!(d && d.ent)) { x.ent += k.ent; sei = k.ent; } if (!(d && d.qtd)) x.qtd += k.qtd; if (!x.gas) x.gas = k.gas || 0; }
-  return {dia, ja, x, pago, n, sei};
+  return {dia, ja, x, pago, sabido, n, sei};
 }
 function diaTxt(f, c) {
   const {ja, x, dia, sei} = c, onde = dia === hoje() ? 'hoje' : 'ontem', fica = ja ? {ent: ja.ent + x.ent, gas: ja.gas + x.gas, gua: ja.gua || 0} : {ent: x.ent, gas: x.gas, gua: U.guarda(f)};
@@ -261,7 +293,7 @@ function diaTxt(f, c) {
 }
 function lancaDia(f, its) {
   const c = contaDia(f, its); if (!c || !c.x) return null; const r = D.lanca(f, c.dia, c.x);
-  return Object.assign(r, {depois: () => { if ((f.ag || f.fila) && c.pago) { const d = itens.pega(idDia(f, c.dia)); itens.poe(idDia(f, c.dia), 'dia', Object.assign({}, d, {sabe: (d.sabe || 0) + c.pago})); } }});
+  return Object.assign(r, {depois: () => { if (c.sabido) { const d = itens.pega(idDia(f, c.dia)); itens.poe(idDia(f, c.dia), 'dia', Object.assign({}, d, {sabe: (d.sabe || 0) + c.sabido})); } }});
 }
 const ativos = (s, r) => r.its.filter((x, i) => !(s.form.tirou || []).includes(i));
 const quandoPaga = d => d === hoje() ? 'hoje' : d === mais(hoje(), 1) ? 'amanhã' : diaCurto(d);
@@ -269,6 +301,7 @@ function linhas(f, x) {
   if (x.falta) return [x.falta];
   if (x.tipo === 'atend') { const on = x.dia === hoje() ? 'hoje' : 'ontem', r = [f.ag || f.fila ? (x.hora ? 'fecha o horário das ' + hm(x.hora) : 'atendimento de ' + on) : 'serviço de ' + on];
     if (x.deve) { r.push('vai para ' + f.cob.titulo); if (x.para) r.push('lembro você de cobrar ' + quandoPaga(x.para)); } else r.push(x.valor ? 'já recebido' : 'sem valor'); if (x.dePreco) r.push(x.dePreco === 'marcado' ? 'valor do horário marcado' : 'valor da sua tabela'); return r; }
+  if (x.tipo === 'pagou') return x.solto ? ['não achei cobrança com esse nome: entra como dinheiro ' + (x.dia === hoje() ? 'de hoje' : 'de ontem')] : ['dou baixa em ' + f.cob.titulo + ': ' + (x.baixa.length === 1 ? (x.baixa[0].oque ? x.baixa[0].oque + ', ' : '') + 'de ' + ddmm(x.baixa[0].de) : x.baixa.length + ' cobranças'), x.resta ? 'ainda deve ' + fmt(x.resta) + (x.para ? ' · lembro você de cobrar ' + quandoPaga(x.para) : '') : 'não deve mais nada'];
   if (x.tipo === 'cob') return ['ficou devendo · vai para ' + f.cob.titulo].concat(x.para ? ['lembro você de cobrar ' + quandoPaga(x.para)] : []);
   if (x.tipo === 'quer') return ['entra na lista de espera' + (x.oque ? ' · ' + x.oque : '') + (x.per === 'm' ? ' · de manhã' : x.per === 't' ? ' · de tarde' : '')];
   if (x.tipo === 'marc') { const b = L.mods.agenda.u.bate(f, x); return [f.ag.um + ' ' + diaCurto(x.dia) + (x.hora ? ' às ' + hm(x.hora) : '') + (x.oque ? ' · ' + x.oque : '')].concat(b ? ['atenção: bate com ' + b.nome + ' às ' + hm(b.hora)] : []); }
@@ -276,10 +309,10 @@ function linhas(f, x) {
 }
 const foraTxt = r => r.fora.length ? `<p class="peq nota" id="fala-fora">Ficou de fora, não entendi: “${esc(r.fora.join('”, “'))}”.</p>` : '';
 function resumoTudo(f, r) {
-  if (r.its.length === 1 && r.its[0].tipo !== 'atend') { const u = resumo(f, r.its[0]); if (r.fora.length) u.html += foraTxt(r); return u; } if (!r.its.length) return resumo(f, null);
+  if (r.its.length === 1 && !proprio(r.its[0])) { const u = resumo(f, r.its[0]); if (r.fora.length) u.html += foraTxt(r); return u; } if (!r.its.length) return resumo(f, null);
   const s = fs(), fica = ativos(s, r), varios = r.its.length > 1, c = contaDia(f, fica); fica.forEach(x => { if (x.tipo === 'marc' && !x.hora) x.falta = 'Falta a hora. Diga a hora' + (varios ? ' ou tire daqui' : '') + '.'; });
   const falta = fica.some(x => x.falta);
-  return {html: r.its.map((x, i) => { const saiu = !fica.includes(x), v = x.tipo === 'dia' ? '' : x.valor ? fmt(x.valor) : '', nome = x.tipo === 'dia' ? 'O dia' : x.nome ? x.nome + (x.tipo === 'atend' && x.oque ? ' · ' + x.oque : '') : 'Falta uma parte';
+  return {html: r.its.map((x, i) => { const saiu = !fica.includes(x), v = x.tipo === 'dia' ? '' : x.valor ? fmt(x.valor) : '', nome = x.tipo === 'dia' ? 'O dia' : x.nome ? x.nome + (x.tipo === 'atend' && x.oque ? ' · ' + x.oque : x.tipo === 'pagou' ? ' pagou' : '') : 'Falta uma parte';
       return `<div class="lin fala-it${saiu ? ' saiu' : ''}"><span><b>${esc(nome)}</b>${saiu ? '<small>não vou guardar</small>' : linhas(f, x).map(l => `<small${x.falta ? ' class="falta"' : ''}>${esc(l)}</small>`).join('')}</span>${v ? `<span class="v">${v}</span>` : ''}${varios ? `<button class="sec" data-a="falaTirar" data-i="${i}" aria-label="${saiu ? 'Pôr de volta' : 'Tirar'}: ${esc(nome)}">${saiu ? 'Pôr' : 'Tirar'}</button>` : ''}</div>`; }).join('') +
       foraTxt(r) +
       (c && !falta ? c.x ? `<p class="estado" id="fala-sobra">${diaTxt(f, c)}</p>` : c.pago ? `<p class="estado" id="fala-sobra">Os ${fmt(c.pago)} já entram quando você fechar o dia.</p>` : '' : ''),
@@ -289,6 +322,7 @@ function guardaTudo(f, its) {
   const dia = lancaDia(f, its);   // a conta do dia vem antes: depois de guardar os atendimentos, eles já apareceriam como sabidos
   its.forEach(x => {
     if (x.tipo === 'atend') { const q = R.conhece(f, x.nome, ''), cob = x.deve && x.valor ? R.criar(f, {nome: q.nome, tel: q.tel, valor: x.valor, motivo: x.oque, dia: x.dia, para: x.para}) : '', y = Object.assign({}, x, {nome: q.nome, tel: q.tel, pago: !x.deve, cob}); if (f.ag) L.mods.agenda.u.feito(f, y); else if (f.fila) L.mods.fila.u.feito(f, y); }
+    else if (x.tipo === 'pagou') daBaixa(x);
     else if (x.tipo === 'cob') { const q = R.conhece(f, x.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: x.valor, motivo: '', dia: hoje(), para: x.para}); }
     else if (x.tipo === 'quer' && L.mods.vaga) L.mods.vaga.u.poe(f, x);
     else if (x.tipo === 'marc') L.mods.agenda.u.marca(f, Object.assign({}, x, {valor: lerDin(precoDe(f, x.oque)) || 0}));
@@ -313,17 +347,17 @@ function resumo(f, e) {
       <p class="estado" id="fala-sobra">${diaTxt(f, c)}</p>`, rot: ja ? 'Somar ao dia de ' + onde : 'Fechar o dia de ' + onde, ok: true};
 }
 function tela(f) {
-  const s = fs(), r = resumoTudo(f, entendeTudo(f, s.form.txt));
-  return {compacta: true, faixa: `<button class="volta" data-a="falaSair">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">Fale ou escreva</p><p class="num txt">O que você fez?</p><p class="sub">Fale tudo de uma vez. Eu separo o que entrou, o que gastou, ${esc(f.din.qtd[0].toLowerCase())} e quem ficou devendo.</p>`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Fale ou escreva"><label class="campo g t">Do seu jeito<small>Exemplo: “${esc(EXEMPLO[f.id])}”</small><textarea id="fala-txt" data-f="txt" rows="3" maxlength="300" placeholder="${esc(EXEMPLO[f.id])}">${esc(s.form.txt)}</textarea></label>
-      ${SR ? `<button class="sec larga falar" id="fala-mic" data-a="falaOuvir" aria-pressed="false">${svg('mic', 'ic24')}<span>Falar</span></button>` : '<p class="peq nota" id="fala-sem">Para falar neste aparelho, toque no microfone do teclado.</p>'}
-      <div id="fala-dicas"${s.form.txt.trim() ? ' hidden' : ''}><p class="peq nota" id="fala-junto">Pode juntar: “${esc(JUNTO[f.id] || JUNTO.x)}”.</p>
-      <p class="peq nota">${f.ag ? 'Também entendo “a Maria ficou devendo 80”, “marca a Ana amanhã às 3 da tarde” e “põe a Bia na lista de espera”.' : 'Também entendo “o João ficou devendo 80”.'}</p></div></section>
+  const s = fs(), r = resumoTudo(f, entendeTudo(f, s.form.txt)), tem = s.form.txt.trim() ? ' hidden' : '';   // com texto na tela, as explicações saem e o "Entendi assim" sobe
+  return {compacta: true, faixa: `<button class="volta" data-a="falaSair">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">Fale ou escreva</p><p class="num txt">O que você fez?</p><p class="sub" data-dica${tem}>Fale tudo de uma vez. Eu separo o que entrou, o que gastou, ${esc(f.din.qtd[0].toLowerCase())} e quem ficou devendo.</p>`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="Fale ou escreva"><label class="campo g t">Do seu jeito<small data-dica${tem}>Exemplo: “${esc(EXEMPLO[f.id])}”</small><textarea id="fala-txt" data-f="txt" rows="2" maxlength="300" placeholder="${esc(EXEMPLO[f.id])}">${esc(s.form.txt)}</textarea></label>
+      ${SR ? `<button class="sec larga falar" id="fala-mic" data-a="falaOuvir" aria-pressed="false">${svg('mic', 'ic24')}<span>Falar</span></button>` : '<p class="peq nota" id="fala-sem" data-dica' + tem + '>Para falar neste aparelho, toque no microfone do teclado.</p>'}
+      <div id="fala-dicas" data-dica${tem}><p class="peq nota" id="fala-junto">Pode juntar: “${esc(JUNTO[f.id] || JUNTO.x)}”.</p>
+      <p class="peq nota">${f.ag ? 'Também entendo “a Maria ficou devendo 80”, “a Ana pagou”, “marca a Ana amanhã às 3 da tarde” e “põe a Bia na lista de espera”.' : 'Também entendo “o João ficou devendo 80” e “o João pagou”.'}</p></div></section>
     <section class="cartao" aria-label="Entendi assim"><h2>Entendi assim</h2><div id="fala-ent" aria-live="polite">${r.html}</div></section>
     <p class="peq nota fora">A voz vira texto no seu navegador, sem custo. O Business guarda só as anotações, nunca o áudio.</p></div>
     <div class="acoes"><button class="pri" id="fala-ok" data-a="falaGuardar"${r.ok ? '' : ' disabled'}>${esc(r.rot)}</button></div>`};
 }
-const vivo = () => { const f = L.ficha(), a = L.$('#fala-ent'), b = L.$('#fala-ok'); if (!f || !a || !b) return; const r = resumoTudo(f, entendeTudo(f, fs().form.txt)); a.innerHTML = r.html; const dc = L.$('#fala-dicas'); if (dc) dc.hidden = !!fs().form.txt.trim(); b.textContent = r.rot; b.disabled = !r.ok; };
+const vivo = () => { const f = L.ficha(), a = L.$('#fala-ent'), b = L.$('#fala-ok'); if (!f || !a || !b) return; const r = resumoTudo(f, entendeTudo(f, fs().form.txt)); a.innerHTML = r.html; document.querySelectorAll('[data-dica]').forEach(x => { x.hidden = !!fs().form.txt.trim(); }); b.textContent = r.rot; b.disabled = !r.ok; };
 document.addEventListener('input', ev => { if (ev.target.id === 'fala-txt') { fs().form.txt = ev.target.value; fs().form.tirou = []; vivo(); } });
 let rec = null;
 const para = () => { const s = fs(); s.ouvindo = false; const b = L.$('#fala-mic'); if (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'Falar'; } if (rec) { try { rec.stop(); } catch (e) {} rec = null; } };
@@ -336,17 +370,17 @@ Object.assign(A, {
     try { r = new SR(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false; } catch (e) { return L.aviso('Este navegador não deixou usar a voz. Use o microfone do teclado.'); }
     r.onresult = ev => { const dito = Array.from(ev.results).map(x => x[0].transcript).join(' ').trim(); s.form.txt = so((base ? base + ', ' : '') + dito, 300); s.form.tirou = []; const e = L.$('#fala-txt'); if (e) e.value = s.form.txt; vivo(); };
     r.onerror = ev => { const k = ev.error; if (k !== 'aborted') L.aviso(k === 'not-allowed' || k === 'service-not-allowed' ? 'Libere o microfone para este site, ou use o microfone do teclado.' : k === 'network' ? 'Sem internet, a voz não funciona. Escreva ou use o microfone do teclado.' : k === 'no-speech' ? 'Não ouvi nada. Toque e fale de novo.' : 'A voz falhou agora. Escreva ou tente de novo.'); };
-    r.onend = () => { if (rec === r) para(); };
+    r.onend = () => { if (rec === r) para(); const e = L.$('section[aria-label="Entendi assim"]'); if (e && s.form.txt.trim()) e.scrollIntoView({block: 'nearest'}); };
     try { r.start(); } catch (e) { return L.aviso('A voz falhou agora. Escreva ou tente de novo.'); }
     rec = r; s.ouvindo = true; b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'Ouvindo… toque para parar';
   },
   falaTirar: el => { const s = fs(), i = +el.dataset.i, t = s.form.tirou || []; s.form.tirou = t.includes(i) ? t.filter(x => x !== i) : t.concat([i]); vivo(); const b = L.$(`#fala-ent [data-i="${i}"]`); if (b) b.focus(); },
   falaGuardar: () => {
     const f = L.ficha(), s = fs(), tudo = entendeTudo(f, s.form.txt);
-    if (tudo.its.length > 1 || (tudo.its[0] && tudo.its[0].tipo === 'atend')) {
+    if (tudo.its.length > 1 || (tudo.its[0] && proprio(tudo.its[0]))) {
       if (!resumoTudo(f, tudo).ok) return L.aviso('Falta uma parte. Confira em “Entendi assim”.');
       const its = ativos(s, tudo); para(); guardaTudo(f, its); ui.fala = null; ui.ocupado = false; L.render(); topo();
-      const d = its.map(x => x.para).filter(Boolean).sort()[0]; return L.aviso((its.length > 1 ? 'Guardei as ' + its.length + ' anotações' : 'Guardado: ' + its[0].nome) + (d ? '. Lembro você de cobrar ' + quandoPaga(d) + '.' : '')); }
+      const d = its.map(x => x.para).filter(Boolean).sort()[0]; return L.aviso((its.length > 1 ? 'Guardei as ' + its.length + ' anotações' : its[0].tipo === 'pagou' ? its[0].nome + ' pagou ' + fmt(its[0].valor).replace('R$ ', 'R$\u00A0') + (its[0].resta ? '. Ainda deve ' + fmt(its[0].resta).replace('R$ ', 'R$\u00A0') : '') : 'Guardado: ' + its[0].nome) + (d ? '. Lembro você de cobrar ' + quandoPaga(d) + '.' : '')); }
     const e = tudo.its[0] || null; if (!e || e.falta) return L.aviso('Ainda não entendi. Mude o texto e confira em “Entendi assim”.');
     para();
     if (e.tipo === 'cob') { const q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje(), para: e.para}); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }

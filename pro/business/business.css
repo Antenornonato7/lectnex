@@ -220,7 +220,7 @@ a.pri{display:grid;place-items:center;text-decoration:none}
 .par{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:end}
 .tira{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--borda);color:var(--perigo);font-size:22px;font-weight:700;line-height:1;margin-left:6px;vertical-align:middle;text-align:center}
 .regras{white-space:pre-wrap}
-.pri[disabled]{opacity:.6;cursor:default}
+.pri[disabled]{opacity:1;background:color-mix(in srgb,var(--btn) 60%,var(--fundo));cursor:default}
 .sec.feito{color:var(--mut)}
 .lin a.sec{min-width:92px;padding:0 12px}
 
