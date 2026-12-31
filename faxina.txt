@@ -1,0 +1,147 @@
+git version 2.56.1
+ok   o cenário tem as 9 saídas e as 8 branches comuns
+ok   sem --apagar: só lista e não muda nada
+ok   lista para apagar exatamente as quatro que não servem mais
+ok   diz o motivo de cada uma
+ok   conta certo no resumo
+ok   sem FAXINA_URL: usa o origin da pasta
+ok   opção desconhecida: saída 2, sem mexer
+ok   FAXINA_DIAS que não é número: saída 2, sem mexer
+ok   sem a branch principal: saída 1, sem mexer
+ok   apagar recusado: saída 1 e diz quais não saíram
+ok   saída que recebeu foto nova durante a faxina fica, com a foto nova
+ok   as outras três saíram
+ok   nenhuma branch que não é saída de prévia foi tocada
+ok   as cinco que tinham de ficar ficaram iguais
+ok   de novo: a saída nova é recente e fica; nada para apagar
+ok   com 0 dia de espera saem também as recentes de branch apagada ou já na main
+ok   e as de branch em andamento continuam, por mais velhas que sejam
+ok   sem nenhuma saída de prévia: não faz nada
+
+tudo certo
+FICA      previa-saida/claude/cool-edison-3bb5az/faixa-antes · a branch claude/cool-edison-3bb5az já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/claude/cool-edison-3bb5az/faixa-depois · a branch claude/cool-edison-3bb5az já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/claude/nifty-albattani-h2rqi0/antes · a branch claude/nifty-albattani-h2rqi0 ainda traz mudança que a main não tem
+FICA      previa-saida/claude/nifty-albattani-h2rqi0/quebra · a branch claude/nifty-albattani-h2rqi0 ainda traz mudança que a main não tem
+FICA      previa-saida/claude/nifty-albattani-h2rqi0/repete · a branch claude/nifty-albattani-h2rqi0 ainda traz mudança que a main não tem
+FICA      previa-saida/claude/optimistic-shannon-7jnb3z/faixa-a · a branch claude/optimistic-shannon-7jnb3z ainda traz mudança que a main não tem
+FICA      previa-saida/claude/optimistic-shannon-7jnb3z/faixa-b · a branch claude/optimistic-shannon-7jnb3z ainda traz mudança que a main não tem
+FICA      previa-saida/claude/optimistic-shannon-7jnb3z/passa · a branch claude/optimistic-shannon-7jnb3z ainda traz mudança que a main não tem
+FICA      previa-saida/claude/optimistic-shannon-7jnb3z/quebra · a branch claude/optimistic-shannon-7jnb3z ainda traz mudança que a main não tem
+FICA      previa-saida/claude/optimistic-shannon-7jnb3z/repasse · a branch claude/optimistic-shannon-7jnb3z ainda traz mudança que a main não tem
+FICA      previa-saida/claude/sharp-edison-jl6mgh/antes · a branch claude/sharp-edison-jl6mgh ainda traz mudança que a main não tem
+FICA      previa-saida/claude/sharp-edison-jl6mgh/quebra · a branch claude/sharp-edison-jl6mgh ainda traz mudança que a main não tem
+FICA      previa-saida/claude/sharp-edison-jl6mgh/repete · a branch claude/sharp-edison-jl6mgh ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/agenda-saiu-esperado/antes · a branch melhoria/agenda-saiu-esperado já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/agenda-saiu-esperado/checar · a branch melhoria/agenda-saiu-esperado já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/agenda-saiu-esperado/eua · a branch melhoria/agenda-saiu-esperado já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/agenda-saiu-esperado/fotos · a branch melhoria/agenda-saiu-esperado já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/aviso-payroll/fotos · a branch melhoria/aviso-payroll já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/contraste · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/f-android · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/f-computador · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/f-iphone · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/pulo-antes · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/pulo-depois · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/aviso-sem-pulo/pulo-janeiro · a branch melhoria/aviso-sem-pulo já entrou na main · saída de 29/12
+FICA      previa-saida/melhoria/bolsa-nova/acessa · a branch melhoria/bolsa-nova ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/bolsa-nova/dados · a branch melhoria/bolsa-nova ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/bolsa-nova/fotos · a branch melhoria/bolsa-nova ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/bolsa-nova/teste · a branch melhoria/bolsa-nova ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/central-noticias-lado/atraso · a branch melhoria/central-noticias-lado já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/central-noticias-lado/dados · a branch melhoria/central-noticias-lado já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/central-noticias-lado/lado · a branch melhoria/central-noticias-lado já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/central-noticias/noticias · a branch melhoria/central-noticias já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/dados-mais-rapidos/fonte · a branch melhoria/dados-mais-rapidos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/dados-mais-rapidos/fotos · a branch melhoria/dados-mais-rapidos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/dados-mais-rapidos/teste · a branch melhoria/dados-mais-rapidos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/day-trade-mercado/android · a branch melhoria/day-trade-mercado ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/day-trade-mercado/computador · a branch melhoria/day-trade-mercado ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/day-trade-mercado/iphone · a branch melhoria/day-trade-mercado ainda traz mudança que a main não tem
+APAGARIA  previa-saida/melhoria/feriados-b3/feriados · a branch melhoria/feriados-b3 já entrou na main · saída de 25/12
+APAGARIA  previa-saida/melhoria/fit-filtro-equipamento/filtro-android · a branch melhoria/fit-filtro-equipamento já entrou na main · saída de 27/12
+APAGARIA  previa-saida/melhoria/fit-filtro-equipamento/filtro-desktop · a branch melhoria/fit-filtro-equipamento já entrou na main · saída de 27/12
+APAGARIA  previa-saida/melhoria/fit-filtro-equipamento/filtro-iphone · a branch melhoria/fit-filtro-equipamento já entrou na main · saída de 27/12
+APAGARIA  previa-saida/melhoria/grafico-di-vencimentos/chr · a branch melhoria/grafico-di-vencimentos já entrou na main · saída de 26/12
+APAGARIA  previa-saida/melhoria/grafico-di-vencimentos/ios · a branch melhoria/grafico-di-vencimentos já entrou na main · saída de 26/12
+APAGARIA  previa-saida/melhoria/grafico-di-vencimentos/noar-chr · a branch melhoria/grafico-di-vencimentos já entrou na main · saída de 26/12
+APAGARIA  previa-saida/melhoria/grafico-di-vencimentos/noar-ios · a branch melhoria/grafico-di-vencimentos já entrou na main · saída de 26/12
+APAGARIA  previa-saida/melhoria/grafico-di-vencimentos/sonda · a branch melhoria/grafico-di-vencimentos já entrou na main · saída de 26/12
+FICA      previa-saida/melhoria/grafico-home-horas/fotos · a branch melhoria/grafico-home-horas já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/grafico-home-horas/teste · a branch melhoria/grafico-home-horas já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/ir-2027-site/fotos · a branch melhoria/ir-2027-site ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/ir-2027/fotos · a branch melhoria/ir-2027 ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/ir-2027/testes · a branch melhoria/ir-2027 ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/noticias-fechamento/noticias · a branch melhoria/noticias-fechamento já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-fechamento/noticias-amanha · a branch melhoria/noticias-fechamento já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias-acess · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias-busca · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias-fotos · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias-pulo · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/noticias-menu/noticias-resto · a branch melhoria/noticias-menu já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pagina-sempre-nova/cabecalhos · a branch melhoria/pagina-sempre-nova já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pagina-sempre-nova/navegadores · a branch melhoria/pagina-sempre-nova já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pro-agenda/agenda · a branch melhoria/pro-agenda ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-agenda/ping · a branch melhoria/pro-agenda ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-faixa-ao-vivo/faixa · a branch melhoria/pro-faixa-ao-vivo já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pro-faixa-ao-vivo/fotos · a branch melhoria/pro-faixa-ao-vivo já entrou na main, mas a saída é de 31/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pro-filtro-acoes/filtro · a branch melhoria/pro-filtro-acoes já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pro-filtro-acoes/funcao · a branch melhoria/pro-filtro-acoes já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+APAGARIA  previa-saida/melhoria/pro-horario-win-wdo/winwdo · a branch melhoria/pro-horario-win-wdo já entrou na main · saída de 26/12
+FICA      previa-saida/melhoria/pro-ideias-finviz/dados · a branch melhoria/pro-ideias-finviz ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-ideias-finviz/ideias · a branch melhoria/pro-ideias-finviz ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-ideias-finviz/telas-android · a branch melhoria/pro-ideias-finviz ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-ideias-finviz/telas-computador · a branch melhoria/pro-ideias-finviz ainda traz mudança que a main não tem
+FICA      previa-saida/melhoria/pro-mapa-movimentos/mapa · a branch melhoria/pro-mapa-movimentos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/pro-pagina-acao/acao · a branch melhoria/pro-pagina-acao já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/android · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/computador · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/iphone · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-banco · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-blocos · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-calc · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-pulo-main · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-ui · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+APAGARIA  previa-saida/melhoria/pro-painel-brasil/r-ui-main · a branch melhoria/pro-painel-brasil já entrou na main · saída de 29/12
+FICA      previa-saida/melhoria/reacao-5-minutos/fotos · a branch melhoria/reacao-5-minutos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/reacao-5-minutos/refazer · a branch melhoria/reacao-5-minutos já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/revisao-cpi/fotos · a branch melhoria/revisao-cpi já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/revisao-fed/fotos · a branch melhoria/revisao-fed já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/revisao-ipca/fotos · a branch melhoria/revisao-ipca já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/revisao-ipca/yahoo · a branch melhoria/revisao-ipca já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/revisao-pregao/fotos · a branch melhoria/revisao-pregao já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/robo-caged/fonte · a branch melhoria/robo-caged já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/robo-caged/telas · a branch melhoria/robo-caged já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/robo-ipca/fonte · a branch melhoria/robo-ipca já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/robo-ipca/telas · a branch melhoria/robo-ipca já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+APAGARIA  previa-saida/melhoria/seguranca-pro/fotos · a branch melhoria/seguranca-pro já entrou na main · saída de 26/12
+APAGARIA  previa-saida/melhoria/seguranca-pro/textos · a branch melhoria/seguranca-pro já entrou na main · saída de 26/12
+FICA      previa-saida/melhoria/tres-edicoes/fotos · a branch melhoria/tres-edicoes já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/tres-edicoes/pulo · a branch melhoria/tres-edicoes já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/tres-edicoes/teste · a branch melhoria/tres-edicoes já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/busca · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/dados · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/fonte · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/fotos · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/pulo · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/resto · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/melhoria/win-wdo-mundo/teste · a branch melhoria/win-wdo-mundo já entrou na main, mas a saída é de 30/12 (espera 2 dia(s))
+FICA      previa-saida/previa/manchetes-antigas/fotos · a branch previa/manchetes-antigas ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/acessibilidade · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/noticias · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/pagina-nova · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/primeira-tela · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/smoke · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/noticias-pagina/winwdo · a branch previa/noticias-pagina ainda traz mudança que a main não tem
+FICA      previa-saida/previa/reacao-noticias/no-ar · a branch previa/reacao-noticias ainda traz mudança que a main não tem
+FICA      previa-saida/previa/reacao-noticias/noticias · a branch previa/reacao-noticias ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-b/foto · a branch previa/sem-email-b ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-b/passa · a branch previa/sem-email-b ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-b/quebra · a branch previa/sem-email-b ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-c/foto · a branch previa/sem-email-c ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-c/passa · a branch previa/sem-email-c ainda traz mudança que a main não tem
+FICA      previa-saida/previa/sem-email-c/quebra · a branch previa/sem-email-c ainda traz mudança que a main não tem
+
+123 saída(s): 28 para apagar, 95 ficam (42 de branch em andamento, 53 recente(s), 0 outra(s)).
+Nada foi apagado: esta rodada só lista. Para apagar, rode com --apagar.
