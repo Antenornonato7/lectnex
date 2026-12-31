@@ -85,9 +85,9 @@ AVISO_OK = [{'annotation_level': 'failure', 'title': '', 'message': 'The operati
 AVISO_NAO = [{'annotation_level': 'warning', 'title': 'O teste NÃO rodou',
               'message': 'O GitHub recusou 4 vezes o repasse ao robô (gh: Failed to run workflow dispatch (HTTP 500)). Dispare de novo.'}]
 PARTES = [{'id': 21, 'name': 'Site público', 'conclusion': 'success', 'steps': [{'name': 'Abrir todas as páginas', 'conclusion': 'success'}]},
-          {'id': 22, 'name': 'Lectnex PRO', 'conclusion': 'success', 'steps': []},
+          {'id': 22, 'name': 'Lectnex PRO · telas', 'conclusion': 'success', 'steps': []},
           {'id': 23, 'name': 'repassar', 'conclusion': 'skipped', 'steps': []}]
-PRO_CAIU = [PARTES[0], {'id': 22, 'name': 'Lectnex PRO', 'conclusion': 'failure',
+PRO_CAIU = [PARTES[0], {'id': 22, 'name': 'Lectnex PRO · telas', 'conclusion': 'failure',
                         'steps': [{'name': 'Instalar', 'conclusion': 'success'}, {'name': 'PRO · telas', 'conclusion': 'failure'}]}]
 LOG = ('2026-12-31T15:54:30.1Z ok   android: a tela não rola para o lado\n2026-12-31T15:54:31.1Z ERRO computador: a tela não rola para o lado: 89\n'
        + '2026-12-31T15:54:32.1Z ok   iphone: outra coisa\n' * 30 + '2026-12-31T15:55:00.1Z 1 falha(s)\n2026-12-31T15:55:00.2Z ##[error]Process completed with exit code 1.\n')
@@ -97,12 +97,12 @@ ANTIGA_VERDE = [{'id': 90, 'status': 'completed', 'conclusion': 'success', 'head
 
 s, t, ch = roda(BASE, 'testes')
 confere('passou: saída 0, diz PASSOU e mostra as duas partes', s == 0 and 'PASSOU: https://github.com/dona/site/actions/runs/101' in t
-        and '✅ Site público: success' in t and '✅ Lectnex PRO: success' in t and 'repassar' not in t, t)
+        and '✅ Site público: success' in t and '✅ Lectnex PRO · telas: success' in t and 'repassar' not in t, t)
 confere('dispara no repositório e na branch certos', 'repos/dona/site/actions/workflows/testes.yml/dispatches' in ch and 'heads/previa/x' in ch, ch)
 
 s, t, _ = roda(dict(BASE, runs={'100': [CANCELADA], '101': [VERMELHA]}, jobs={'100': REPASSAR, '101': PRO_CAIU}, logs={'22': LOG}), 'testes')
 confere('falhou: saída 1, diz qual parte, em que passo e a linha do erro', s == 1 and 'FALHOU:' in t and '✅ Site público' in t
-        and '❌ Lectnex PRO: failure (no passo: PRO · telas)' in t and 'ERRO computador: a tela não rola para o lado: 89' in t
+        and '❌ Lectnex PRO · telas: failure (no passo: PRO · telas)' in t and 'ERRO computador: a tela não rola para o lado: 89' in t
         and '1 falha(s)' in t and 'PASSOU' not in t, t)
 
 s, t, _ = roda(dict(BASE, runs={'100': [CANCELADA]}, avisos={'7': AVISO_NAO}, lista=ANTIGA_VERDE), 'testes')
