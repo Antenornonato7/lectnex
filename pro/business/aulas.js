@@ -165,7 +165,7 @@ return [
     apagarTudo: () => { Object.keys(FT).forEach(k => { FT[k].forEach(x => URL.revokeObjectURL(x.url)); delete FT[k]; }); LIDO.clear(); },
     // o pacote pago na hora entra como sugestão no fechar o dia
     doDia: (f, dia) => { const w = PAL[f.id]; if (!w) return null; const l = doProf('pac', f).filter(p => p.dia === dia && p.pago && p.valor > 0); return l.length ? {ent: l.reduce((s, p) => s + p.valor, 0), qtd: 0, txt: l.length === 1 ? 'pacote de ' + l[0].n + ' ' + w.uns + ' de ' + primeiro(l[0].nome) : l.length + ' pacotes de ' + w.uns} : null; },
-    u: {tem: (f, nome) => { if (!PAL[f.id]) return false; const a = aluno(f, nome); return !!a && a.resta > 0; }, txt: (f, nome) => { if (!PAL[f.id]) return ''; const a = aluno(f, nome); return a ? 'do pacote · ' + restaTxt(a) : ''; }}},
+    u: {acabando: f => alunos(f).filter(a => a.resta <= 1 && a.resta >= 0).map(a => ({nome: a.nome, tel: a.tel, txt: restaTxt(a)})), tem: (f, nome) => { if (!PAL[f.id]) return false; const a = aluno(f, nome); return !!a && a.resta > 0; }, txt: (f, nome) => { if (!PAL[f.id]) return ''; const a = aluno(f, nome); return a ? 'do pacote · ' + restaTxt(a) : ''; }}},
   {nome: 'resumos', entrar: () => { ui.rsm = null; }, tela: f => { const s = rs(); return s.tela === 'form' && s.form ? rsmForm(f) : s.tela === 'ver' ? rsmVer(f) : rsmInicio(f); }}
 ];
 });

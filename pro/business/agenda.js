@@ -33,6 +33,14 @@ function livres(f, dia) {
   ocup.concat([[fim, fim]]).forEach(([a, b]) => { while (t + D <= Math.min(a, fim)) { r.push(hm(t)); t += D; } t = Math.max(t, b); });
   return r;
 }
+// os buracos do dia, em minutos, sem olhar que horas são agora: é o que vai para o link de marcação (nunca o nome de quem está marcado)
+function buracos(f, dia) {
+  const h = hor(f); if (!h.dias.includes(deISO(dia).getDay())) return [];
+  const ini = emMin(h.ini), fim = emMin(h.fim), ocup = doDia(f, dia).filter(m => m.st !== 'faltou').map(m => [emMin(m.hora), emMin(m.hora) + (m.min || f.ag.dur)]).sort((a, b) => a[0] - b[0]);
+  if (f.ag.dur >= 240) return ocup.length ? [] : [[ini, fim]];
+  let t = ini; const r = []; ocup.concat([[fim, fim]]).forEach(([a, b]) => { const ate = Math.min(a, fim); if (ate - t >= 15) r.push([t, ate]); t = Math.max(t, b); });
+  return r;
+}
 function livresTxt(f) {
   const w = f.ag, ds = []; for (let i = 0; i < 21 && ds.length < (w.dur >= 240 ? 6 : 4); i++) { const dia = mais(hoje(), i), l = livres(f, dia); if (l.length) ds.push([dia, l]); }
   if (!ds.length) return '';
@@ -57,6 +65,7 @@ function agDia(f) {
     <section class="cartao" aria-label="${eHoje ? 'Hoje' : diaLongo(st.dia)}"><h2>${eHoje ? 'Hoje' : diaLongo(st.dia)}</h2>${lista.map(m => linhaMarc(m, w)).join('') || `<p class="peq">${esc(w.vazio)}.</p>`}
       ${st.dia >= hoje() ? `<p class="peq nota" id="ag-livres">${l.length ? (w.dur >= 240 ? 'Este dia está livre.' : 'Livre: ' + l.slice(0, 8).join(', ') + (l.length > 8 ? '…' : '')) : (hor(f).dias.includes(deISO(st.dia).getDay()) ? 'Sem ' + (w.dur >= 240 ? 'vaga' : 'horário livre') + ' neste dia.' : 'Você não trabalha neste dia.')}</p>` : ''}
       <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section>
+    ${eHoje && L.mods.link && L.mods.link.u.tem(f) && !L.VER ? (() => { const c = L.mods.link.u.cfg(f), n = L.mods.link.u.pedidos(f).length; return `<section class="cartao" aria-label="Link para marcar"><div class="lin so"><span><b>Link para marcar</b><small>${c && c.link ? (n ? n + (n === 1 ? ' pedido esperando' : ' pedidos esperando') : c.on ? 'no ar · nenhum pedido esperando' : 'pausado') : 'o cliente escolhe a hora e pede pelo WhatsApp'}</small></span><button class="sec" data-a="lkAbrir">${c && c.link ? (n ? 'Ver' : 'Abrir') : 'Criar'}</button></div></section>`; })() : ''}
     ${eHoje && am.length ? `<section class="cartao" aria-label="Amanhã"><h2>Amanhã · ${am.length} ${am.length === 1 ? w.um : w.uns} · avise com um toque</h2>${am.map(m => `<div class="lin"><span><b>${todoDia(m, w) ? '' : hm(emMin(m.hora)) + ' · '}${esc(m.nome)}</b><small>${m.conf ? 'confirmou' : m.avisado ? 'aviso mandado · confirmou?' : 'ainda sem aviso'}</small></span>
         ${m.conf ? '<span class="chip ok">confirmou</span>' : m.avisado ? `<button class="sec" data-a="agConfirmou" data-id="${esc(m.id)}">Confirmou</button>` : `<a class="sec" data-a="agAvisou" data-id="${esc(m.id)}" href="${esc(zap(m.tel, confirma(m, w).replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar</a>`}</div>`).join('')}</section>` : ''}</div>
     <div class="acoes"><button class="pri" data-a="agNovo">${esc(w.novo)}</button>${w.tab === 0 ? L.tira(f) : ''}</div>`;
@@ -200,7 +209,7 @@ setInterval(() => { const f = L.ficha(); if (!f || ui.ocupado || ui.folha || doc
 return [
   {nome: 'agenda', entrar: () => { ui.ag = null; }, tela: f => ({dia: agDia, form: agForm, ver: agVer, hor: agHor}[ag().tela] || agDia)(f),
     doDia: (f, dia) => { if (!f.ag) return null; const x = feitos(f, dia), ent = x.filter(m => m.pago).reduce((s, m) => s + (m.valor || 0), 0); return {ent, qtd: x.length, txt: x.length + ' ' + (x.length === 1 ? f.ag.um : f.ag.uns) + ' (' + fmt(ent) + ')'}; },
-    u: {livres, livresTxt}},
+    u: {livres, livresTxt, buracos, hor, confirma}},
   {nome: 'fila', entrar: () => { ui.fila = null; }, tela: f => ({fila: filaTela, novo: filaNovo, ver: filaVer}[fl().tela] || filaTela)(f),
     doDia: (f, dia) => { if (!f.fila) return null; const x = itens.lista('fila').filter(y => y.prof === f.id && y.dia === dia && y.st === 'feito'), ent = x.reduce((s, y) => s + (y.valor || 0), 0); return {ent, qtd: x.length, txt: x.length + ' ' + (x.length === 1 ? f.din.qtd[1] : f.din.qtd[2]) + ' (' + fmt(ent) + ')'}; }}
 ];

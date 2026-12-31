@@ -190,7 +190,10 @@ return {
   tela: f => { const x = ['extrato', 'vence', 'relatorio'].map(n => L.mods[n]).find(m => m && m.ativo()); return x ? x.tela(f) : ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f); },
   // a faixa "hoje" da tela inicial, com o número de verdade
   // abrir: o dia ou o turno que acabou de fechar cai direto no fechar o dia daquela data, já preenchido
-  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia, sabe, guarda: f => guardaDia(cfg(f)), abrir: (f, dia) => { irParaDinheiro(f); ui.din = novo(); abrirForm(f, dia); const m = L.$('main'); if (m) m.scrollTop = 0; }},
+  // lançar sem abrir o formulário (falar ou escrever): soma no dia que já existe ou fecha o dia com o que foi dito
+  lanca: (f, dia, x) => { const ja = itens.pega(idDia(f, dia)), n = ja ? Object.assign({}, ja, {ent: ja.ent + x.ent, gas: ja.gas + x.gas, qtd: Math.round(((ja.qtd || 0) + x.qtd) * 10) / 10}) : {prof: f.id, dia, qtd: x.qtd, ent: x.ent, gas: x.gas, gua: guardaDia(cfg(f)), sabe: sabe(f, dia).ent};
+    itens.poe(idDia(f, dia), 'dia', n); return {ja: !!ja, dia: n, sobra: sobra(n)}; },
+  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia, sabe, sobra, qtdTxt, guarda: f => guardaDia(cfg(f)), abrir: (f, dia) => { irParaDinheiro(f); ui.din = novo(); abrirForm(f, dia); const m = L.$('main'); if (m) m.scrollTop = 0; }},
   hoje: f => { const hj = itens.pega(idDia(f, hoje())); return hj ? ['Hoje: ' + (hj.qtd ? qtdTxt(f, hj.qtd) + ' · ' : '') + 'sobrou ' + fmt(sobra(hj)), 'Ver'] : ['Hoje ainda não fechou', f.din.acao]; }
 };
 });

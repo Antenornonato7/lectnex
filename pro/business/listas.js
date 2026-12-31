@@ -209,6 +209,6 @@ return [
     // a agenda usa: "concluído, paga depois" vira uma cobrança sozinha; e quem é marcado entra na lista de clientes
     criar: (f, c) => { const id = novoId('cob', f); itens.poe(id, 'cob', {id, prof: f.id, nome: c.nome, tel: c.tel || '', valor: c.valor, motivo: so(c.motivo, 80), dia: c.dia, pago: false, pagoDia: ''}); return id; },
     conhece: (f, nome, tel) => { const ja = doProf('cli', f).find(x => x.nome.toLowerCase() === nome.toLowerCase()); if (!ja) { const id = novoId('cli', f); itens.poe(id, 'cli', {id, prof: f.id, nome, tel: tel || '', obs: ''}); } else if (tel && !ja.tel) itens.poe(ja.id, 'cli', Object.assign({}, ja, {tel})); return {nome: ja ? ja.nome : nome, tel: ja && ja.tel || tel || ''}; },
-    u: {pixCola, lerChave, crc16, campo, apagarBloco, copiar, zap, telTxt, lerTel, so, novoId, doProf, servicos, ESTADOS, ddmm}}
+    u: {mensagem: c => mensagem(c, pix()), pixCola, lerChave, crc16, campo, apagarBloco, copiar, zap, telTxt, lerTel, so, novoId, doProf, servicos, ESTADOS, ddmm}}
 ];
 });

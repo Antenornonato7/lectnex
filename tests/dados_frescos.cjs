@@ -28,6 +28,10 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
     };
     const petr = p => p.clock.runFor(6e3).then(() => p.evaluate(async () => { const c = await LX.dados('cotacoes', true); return [c.itens.find(x => x.ticker === 'PETR4').preco, c.cotado_em.slice(11, 16)].join(' '); }));
     const tx = (p, s) => p.locator(s).first().innerText().then(t => t.replace(/\s+/g, ' ').trim());
+    // O relógio pula (fastForward) em vez de correr (runFor): a página desiste do branch ao-vivo em 3 s, e com o relógio correndo esses 3 s
+    // passavam em milésimos, antes de o pedido chegar a este teste. Pedido cancelado tão cedo nem é contado, e o teste falhava de vez em
+    // quando (30/12/2026). Com o pulo, a página pede já na hora nova e tem os 3 s de verdade para a resposta.
+    const chega = async (p, f, ms = 2500) => { for (const t0 = Date.now(); !f() && Date.now() - t0 < ms;) await p.waitForTimeout(25); return f(); };
 
     for (const w of [1280, 390]) {
         const t = w < 500 ? 'celular' : 'computador';
@@ -35,7 +39,7 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
           ok(await petr(p) === '42.22 12:01', `${t}: vale a cotação do branch ao-vivo, mais nova que a do site`);
           p.vivo = VELHA; await p.route('**/data/cotacoes.json*', r => r.fulfill({ json: MAIS })); ok(await petr(p) === '43.33 12:16', `${t}: se a cópia do site for a mais nova, vale ela`);
           p.vivo = null; ok(await petr(p) === '43.33 12:16', `${t}: sem o branch ao-vivo, a página usa a cópia do site`);
-          p.vivo = MAIS; const n = p.pedidos; await p.clock.runFor(125e3); await p.waitForTimeout(200); ok(p.pedidos > n, `${t}: a home aberta busca as cotações de novo em 2 min`);
+          p.vivo = MAIS; const n = p.pedidos; await p.clock.fastForward(125e3); ok(await chega(p, () => p.pedidos > n), `${t}: a home aberta busca as cotações de novo em 2 min`);
           const ev = await tx(p, '#ev-lista'); ok(/Em 30 min: Ibovespa \+0,42% · dólar −0,13%/.test(ev) && /Na abertura: Ibovespa −0,20%/.test(ev), `${t}: eventos de hoje com a reação medida`);
           ok(!/Ata[^]*Em 30 min[^]*$/.test(ev.slice(ev.indexOf('Ata'))), `${t}: dado que não saiu fica sem reação`);
           ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${t}: home sem rolagem lateral`); await p.context().close(); }
@@ -51,7 +55,7 @@ const IX = ler('data/dias/indice.json'), ate = l => l.filter(d => (d.data || d) 
     { // aba em segundo plano não busca; ao voltar, busca na hora
         const p = await nova(1280, NOVA); await p.goto(`${BASE}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(800);
         const esconde = v => p.evaluate(x => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => x }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => x ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); }, v);
-        await esconde(true); let n = p.pedidos; await p.clock.runFor(600e3); await p.waitForTimeout(200); ok(p.pedidos === n, 'aba escondida: não gasta internet');
+        await esconde(true); let n = p.pedidos; await p.clock.fastForward(600e3); await p.waitForTimeout(200); ok(p.pedidos === n, 'aba escondida: não gasta internet');
         await esconde(false); await p.waitForTimeout(300); ok(p.pedidos === n + 1, 'voltou para a aba: atualiza na hora'); await p.context().close();
     }
     ok(!erros.length, 'sem erro de JavaScript' + (erros.length ? ': ' + erros.slice(0, 3).join(' | ') : ''));
