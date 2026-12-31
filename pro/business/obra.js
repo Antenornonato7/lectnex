@@ -22,14 +22,15 @@ const guarda = (o, muda) => itens.poe(o.id, 'obra', Object.assign({}, o, muda));
 const muda = (o, i, m) => guarda(o, {etapas: o.etapas.map((e, k) => k === i ? Object.assign({}, e, m) : e)});
 const primeiro = nome => (nome || '').split(' ')[0];
 
-/* ---------- fotos: só neste aparelho ---------- */
+/* ---------- fotos: só neste aparelho ----------
+   Guardadas como bytes (e não como Blob): o Safari recusa Blob no banco do navegador em aba anônima. */
 const FOTOS = {}, LIDAS = new Set(); let bd = null;
 const abre = () => bd || (bd = new Promise((ok, erro) => { const r = indexedDB.open('lectnexbusiness-fotos', 1); r.onupgradeneeded = () => { r.result.createObjectStore('fotos', {keyPath: 'id'}).createIndex('obra', 'obra'); }; r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error); }));
 const banco = async (modo, fn) => { const d = await abre(); return new Promise((ok, erro) => { const t = d.transaction('fotos', modo), q = fn(t.objectStore('fotos')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => erro(t.error); }); };
 const fotosDe = (o, e) => (FOTOS[o.id] || []).filter(x => !e || x.etapa === e.id);
 function carrega(o) {   // lê as fotos da obra uma vez e refaz a tela quando chegam
   if (LIDAS.has(o.id) || L.VER) return; LIDAS.add(o.id);
-  banco('readonly', s => s.index('obra').getAll(o.id)).then(l => { FOTOS[o.id] = (l || []).sort((a, b) => a.id < b.id ? -1 : 1).map(x => ({id: x.id, etapa: x.etapa, dia: x.dia, url: URL.createObjectURL(x.blob)})); if (FOTOS[o.id].length && !ui.ocupado) redesenha(); }).catch(() => { FOTOS[o.id] = []; });
+  banco('readonly', s => s.index('obra').getAll(o.id)).then(l => { FOTOS[o.id] = (l || []).sort((a, b) => a.id < b.id ? -1 : 1).map(x => ({id: x.id, etapa: x.etapa, dia: x.dia, url: URL.createObjectURL(new Blob([x.buf], {type: x.tipo || 'image/jpeg'}))})); if (FOTOS[o.id].length && !ui.ocupado) redesenha(); }).catch(() => { FOTOS[o.id] = []; });
 }
 async function reduz(arq) {   // a foto é guardada menor (até 1280 px), para caber muitas no aparelho
   try { const b = await createImageBitmap(arq), k = Math.min(1, 1280 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
@@ -41,8 +42,8 @@ async function poeFoto(o, e, arq) {
   if (!/^image\//.test(arq.type || '')) return L.aviso('Escolha uma foto.');
   if (fotosDe(o, e).length >= 12) return L.aviso('Cabem até 12 fotos por etapa.');
   const blob = await reduz(arq); if (!blob) return L.aviso('Não consegui ler esta foto. Tente outra.');
-  const x = {id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), obra: o.id, etapa: e.id, dia: hoje(), blob};
-  try { await banco('readwrite', s => s.put(x)); } catch (er) { return L.aviso('Não consegui guardar a foto neste aparelho.'); }
+  const x = {id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), obra: o.id, etapa: e.id, dia: hoje(), tipo: blob.type || 'image/jpeg', buf: null};
+  try { x.buf = await blob.arrayBuffer(); await banco('readwrite', s => s.put(x)); } catch (er) { return L.aviso('Não consegui guardar a foto neste aparelho.'); }
   (FOTOS[o.id] = FOTOS[o.id] || []).push({id: x.id, etapa: x.etapa, dia: x.dia, url: URL.createObjectURL(blob)}); redesenha(); L.aviso('Foto guardada neste aparelho');
 }
 async function tiraFotos(o, ids) { const l = (FOTOS[o.id] || []).filter(x => !ids || ids.includes(x.id)); try { await banco('readwrite', s => { l.forEach(x => s.delete(x.id)); }); } catch (e) {} l.forEach(x => URL.revokeObjectURL(x.url)); FOTOS[o.id] = (FOTOS[o.id] || []).filter(x => !l.includes(x)); }
@@ -149,7 +150,7 @@ Object.assign(A, {
   obrMandar: async () => {
     const f = L.ficha(), s = st(), o = atual(f), e = o && o.etapas[s.et]; if (!e || s.indo) return; s.indo = true;
     const msg = mensagem(o, s.et).replace(/\u00A0/g, ' ');
-    try { const ids = fotosDe(o, e).slice(0, 6).map(x => x.id), l = await banco('readonly', st2 => st2.index('obra').getAll(o.id)), arqs = (l || []).filter(x => ids.includes(x.id)).map((x, k) => new File([x.blob], 'etapa-' + (s.et + 1) + '-foto-' + (k + 1) + '.jpg', {type: x.blob.type || 'image/jpeg'}));
+    try { const ids = fotosDe(o, e).slice(0, 6).map(x => x.id), l = await banco('readonly', st2 => st2.index('obra').getAll(o.id)), arqs = (l || []).filter(x => ids.includes(x.id)).map((x, k) => new File([x.buf], 'etapa-' + (s.et + 1) + '-foto-' + (k + 1) + '.jpg', {type: x.tipo || 'image/jpeg'}));
       try { await navigator.clipboard.writeText(msg); } catch (er) {}
       await navigator.share({files: arqs, text: msg}); marcaCobrada(f, o, s.et); s.indo = false; paraInicio('Cobrança anotada. A mensagem também foi copiada: se não aparecer junto das fotos, é só colar.');
     } catch (er) { s.indo = false; if (er && er.name === 'AbortError') return; L.aviso('Não consegui abrir o envio com fotos. Mande o texto e anexe as fotos na conversa.'); window.open(zap(o.tel, msg), '_blank', 'noopener'); marcaCobrada(f, o, s.et); paraInicio(); }
