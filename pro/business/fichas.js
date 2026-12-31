@@ -312,3 +312,10 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
     if (f.id === 'eletricista') f.menu[2][4] = 'extras';
   });
 })();
+
+/* Ferramentas de quem roda e carrega (Entrega 5, primeira parte): a tela inicial do motorista, do entregador e do frete
+   deixa de ser exemplo. Na primeira vez, cada uma faz poucas perguntas (o começo de dois minutos) e abre com os números da pessoa. */
+(function () {
+  const M = { motorista: ['minimo', 'jornada'], entregador: ['turno'], frete: ['frete'] };
+  window.LX_FICHAS.forEach(f => (M[f.id] || []).forEach((m, i) => { f.menu[i][4] = m; }));
+})();

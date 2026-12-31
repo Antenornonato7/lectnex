@@ -153,7 +153,7 @@ const A = {
   baixar: () => {
     const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, guardar_e_meta_em_centavos_por_mes: S.din, meu_pix: S.pix, horario_de_trabalho: S.ag,
       registros: Object.values(I.itens).filter(x => !x.apagado && x.dados).map(x => Object.assign({tipo: x.tipo}, x.dados, {upd: undefined, gravado_em: new Date(x.dados.upd || 0).toISOString()})),
-      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente.'};
+      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente; fer = os números de cada ferramenta (o mínimo por km, os preços do frete, os aplicativos); jor = cada dia ou turno de quem roda, com início, fim, km, pausas e o que entrou por aplicativo.'};
     const u = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], {type: 'application/json'})), a = document.createElement('a');
     a.href = u; a.download = 'lectnex-business-meus-dados.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo baixado');
   },

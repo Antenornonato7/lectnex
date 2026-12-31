@@ -7,8 +7,8 @@
 (window.LX_MODULOS = window.LX_MODULOS || []).push(function (L) {
 'use strict';
 const {esc, svg, itens, ui, A} = L, U = L.mods.dinheiro.u, R = L.mods.receber, {fmt, lerDin, txtDin, p2} = U;
-const {campo, apagarBloco, copiar, zap, telTxt, lerTel, so, novoId, doProf, ESTADOS, pixCola} = R.u;
-const novoSt = () => ({tela: 'lista', id: null, form: null, apagar: false, emDin: false, indo: false, extras: false});
+const {campo, apagarBloco, copiar, zap, telTxt, lerTel, so, novoId, doProf, ESTADOS, pixCola} = R.u, {diaCurto, ehData} = U;
+const novoSt = () => ({tela: 'lista', id: null, form: null, apagar: false, emDin: false, indo: false, extras: false, volta: null});   // volta = [ação, nome]: quando o combinado foi aberto de outra ferramenta
 const cb = () => ui.comb || (ui.comb = novoSt());
 ESTADOS.comb = () => ui.comb;
 const total = c => (c.itens || []).reduce((s, i) => s + (i[1] || 0), 0);
@@ -45,14 +45,15 @@ function form(f) {
 function ver(f) {
   const st = cb(), w = f.comb, c = itens.pega(st.id); if (!c) { st.tela = 'lista'; return lista(f); }
   const e = estado(c), msg = e === 'rascunho' ? '' : convite(c, w), ant = c.aceito && c.aceito.v !== c.versao ? c.aceito : null;
-  const faixa = `<button class="volta" data-a="combVoltar">‹ ${esc(w.titulo)}</button><p class="rot">${esc(c.nome)}${c.titulo ? ' · ' + esc(c.titulo) : ''}</p><p class="num${total(c) ? '' : ' txt'}">${total(c) ? fmt(total(c)) : esc(w.titulo)}</p><p class="sub">${e === 'aceito' ? 'aceito por ' + esc(c.aceito.por) + ' em ' + quandoFoi(c.aceito.em) : e === 'esperando' ? 'esperando o aceite' + (c.versao > 1 ? ' da versão ' + c.versao : '') : 'rascunho: ainda não foi enviado'}</p>`;
+  const mc = c.marcado && itens.pega(c.marcado);
+  const faixa = `<button class="volta" data-a="${st.volta ? esc(st.volta[0]) : 'combVoltar'}">‹ ${esc(st.volta ? st.volta[1] : w.titulo)}</button><p class="rot">${esc(c.nome)}${c.titulo ? ' · ' + esc(c.titulo) : ''}</p><p class="num${total(c) ? '' : ' txt'}">${total(c) ? fmt(total(c)) : esc(w.titulo)}</p><p class="sub">${e === 'aceito' ? 'aceito por ' + esc(c.aceito.por) + ' em ' + quandoFoi(c.aceito.em) : e === 'esperando' ? 'esperando o aceite' + (c.versao > 1 ? ' da versão ' + c.versao : '') : 'rascunho: ainda não foi enviado'}</p>`;
   const resumo = `<section class="cartao" aria-label="O que foi combinado">${(c.itens || []).map(i => `<div class="lin"><span><b>${esc(i[0])}</b>${i[2] ? '<small>extra</small>' : ''}</span><span class="v">${fmt(i[1])}</span></div>`).join('')}
       ${c.quando ? `<p class="peq nota">Quando: ${esc(c.quando)}</p>` : ''}${c.sinal ? `<p class="peq nota">Sinal: ${fmt(c.sinal)}</p>` : ''}${c.regras ? `<p class="peq nota regras">${esc(c.regras)}</p>` : ''}</section>`;
   let acao, pri;
   if (e === 'rascunho') { acao = `<p class="estado">${ant ? 'A versão anterior foi aceita em ' + quandoFoi(ant.em) + '. Esta mudança precisa de novo aceite.' : 'Confira e gere o link. Depois de enviado, o texto não muda: mudar pede novo aceite.'}</p><button class="link" data-a="combEditar">Corrigir</button>`; pri = `<button class="pri" data-a="combGerar"${st.indo ? ' disabled' : ''}>${st.indo ? 'Gerando…' : 'Gerar o link'}</button>`; }
   else if (e === 'esperando') { acao = `<h2>Mensagem pronta</h2><p class="msg" id="comb-msg">${esc(msg)}</p><button class="sec larga" data-a="combCopiar">Copiar a mensagem</button><button class="sec larga" data-a="combConfere">Ver se já aceitou</button>${ant ? `<p class="peq nota">A versão ${ant.v} foi aceita por ${esc(ant.por)} em ${quandoFoi(ant.em)}.</p>` : ''}<button class="link" data-a="combEditar">Corrigir</button>`;
     pri = `<a class="pri" href="${esc(zap(c.tel, msg.replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Mandar no WhatsApp</a>`; }
-  else { acao = `<p class="estado">Aceito por ${esc(c.aceito.por)} em ${quandoFoi(c.aceito.em)}${c.versao > 1 ? ' (versão ' + c.versao + ')' : ''}. O texto aceito fica guardado como está.</p><button class="sec larga" data-a="combCopiarLink">Copiar o link do que foi aceito</button>`; pri = `<button class="pri" data-a="combExtra" data-id="${esc(c.id)}">Pôr um extra</button>`; }
+  else { acao = `<p class="estado">Aceito por ${esc(c.aceito.por)} em ${quandoFoi(c.aceito.em)}${c.versao > 1 ? ' (versão ' + c.versao + ')' : ''}. O texto aceito fica guardado como está.</p>${mc && f.ag ? `<p class="peq nota">Já está em ${esc(f.menu[f.ag.tab][0])}: ${diaCurto(mc.dia)}, às ${esc(mc.hora.replace(/^0/, ''))}.</p>` : ''}<button class="sec larga" data-a="combCopiarLink">Copiar o link do que foi aceito</button>`; pri = `<button class="pri" data-a="combExtra" data-id="${esc(c.id)}">Pôr um extra</button>`; }
   return {compacta: true, faixa, corpo: `<div class="lado">${resumo}<section class="cartao" aria-label="Aceite">${acao}${apagarBloco(st, 'este ' + w.um, 'combApagar')}</section></div><div class="acoes">${pri}</div>`};
 }
 function extra(f) {
@@ -80,12 +81,24 @@ async function confere(avisa) {
   const b = L.banco(), f = L.ficha(); if (!b || !f || !navigator.onLine) { if (avisa) L.aviso('Sem internet agora.'); return; }
   try {
     const {data, error} = await b.sb.from('business_combinados').select('id,ref,versao,aceito_em,aceito_por').eq('user_id', b.uid); if (error || !data) { if (avisa) L.aviso('Não consegui falar com a conta agora.'); return; }
-    let mudou = 0; data.forEach(r => { const c = r.aceito_em && itens.pega(r.ref); if (c && c.link === r.id && !(c.aceito && c.aceito.v === r.versao)) { itens.poe(c.id, 'comb', Object.assign({}, c, {aceito: {v: r.versao, em: r.aceito_em, por: r.aceito_por}})); mudou++; } });
-    if (mudou && !ui.ocupado) { L.render(); L.aviso(mudou === 1 ? 'Chegou um aceite' : 'Chegaram ' + mudou + ' aceites'); } else if (avisa) L.aviso('Ainda não aceitou.');
+    let mudou = 0, marcou = ''; data.forEach(r => { const c = r.aceito_em && itens.pega(r.ref); if (c && c.link === r.id && !(c.aceito && c.aceito.v === r.versao)) { const n = marcar(Object.assign({}, c, {aceito: {v: r.versao, em: r.aceito_em, por: r.aceito_por}})); if (n.marcado && !c.marcado) marcou = n.marcado; itens.poe(c.id, 'comb', n); mudou++; } });
+    const onde = marcou && (L.F.find(x => x.id === itens.pega(marcou).prof) || {}).ag, ag = onde ? ' Já está na agenda: ' + diaCurto(itens.pega(marcou).dia) + '.' : '';
+    if (mudou && !ui.ocupado) { L.render(); L.aviso((mudou === 1 ? 'Chegou um aceite.' : 'Chegaram ' + mudou + ' aceites.') + ag); } else if (avisa) L.aviso('Ainda não aceitou.');
   } catch (e) { if (avisa) L.aviso('Não consegui falar com a conta agora.'); }
 }
-const naTela = () => { const f = L.ficha(); return !!(f && ui.comb && (f.menu[ui.tab][4] === 'combinado' || f.menu[ui.tab][4] === 'extras' || ui.comb.emDin)); };
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && naTela()) confere(false); });
+// aceito e já com dia e hora (o frete calculado): entra sozinho na agenda da profissão; num novo aceite, só o valor é acertado
+function marcar(c) {
+  const f = L.F.find(x => x.id === c.prof), m = c.marca, ja = c.marcado && itens.pega(c.marcado);
+  if (ja) { if (ja.valor !== total(c) && !ja.st) itens.poe(ja.id, 'marc', Object.assign({}, ja, {valor: total(c)})); return c; }
+  if (!f || !f.ag || !m || c.marcado || !ehData(m.dia || '') || !/^([01]\d|2[0-3]):[0-5]\d$/.test(m.hora || '')) return c;
+  const id = novoId('marc', f); itens.poe(id, 'marc', {id, prof: f.id, dia: m.dia, hora: m.hora, min: +m.min || f.ag.dur, nome: c.nome, tel: c.tel || '', oque: so(c.titulo, 80), local: so(m.local, 120), valor: total(c), st: '', pago: false, cob: ''});
+  return Object.assign({}, c, {marcado: id});
+}
+const naTela = () => { const f = L.ficha(); return !!(f && ui.comb && (f.menu[ui.tab][4] === 'combinado' || f.menu[ui.tab][4] === 'extras' || ui.comb.emDin || ui.comb.volta)); };
+// quem espera aceite de um orçamento que marca sozinho fica sabendo ao abrir o app, sem precisar entrar na tela dele
+const esperaMarcar = () => itens.lista('comb').some(c => c.marca && !c.marcado && estado(c) === 'esperando');
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (naTela() || esperaMarcar())) confere(false); });
+[4000, 20000].forEach(ms => setTimeout(() => { if (esperaMarcar()) confere(false); }, ms));
 setInterval(() => { if (naTela() && !document.hidden && !ui.ocupado && todos(L.ficha()).some(c => estado(c) === 'esperando')) confere(false); }, 30000);
 
 /* ---------- ações ---------- */
@@ -131,7 +144,8 @@ document.addEventListener('input', ev => { if (ev.target.id !== 'comb-iv' && ev.
 
 return [
   {nome: 'combinado', entrar: () => { ui.comb = null; setTimeout(() => { if (naTela()) confere(false); }, 400); }, tela: f => { const st = cb(); st.extras = false; return ({lista, form, ver, extra}[st.tela] || lista)(f); },
-    resumo: f => { const t = todos(f); return {n: t.length, esp: t.filter(c => estado(c) === 'esperando').length}; }, confere},
+    resumo: f => { const t = todos(f); return {n: t.length, esp: t.filter(c => estado(c) === 'esperando').length}; }, confere,
+    u: {gerar, mostra: (id, volta) => { ui.comb = Object.assign(novoSt(), {tela: 'ver', id, volta}); }}},
   {nome: 'extras', entrar: () => { ui.comb = null; }, tela: f => { const st = cb(); if (st.tela === 'lista') st.extras = true; return ({lista, extra}[st.tela] || lista)(f); }}
 ];
 });
