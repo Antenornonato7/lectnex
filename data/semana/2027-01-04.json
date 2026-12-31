@@ -70,6 +70,47 @@
    },
    "nota": "Prévia do payroll de 8/1.",
    "tipo": "adp"
+  },
+  {
+   "data": "2027-01-07",
+   "hora": "09h",
+   "pais": "BR",
+   "evento": "Produção industrial (nov, IBGE)",
+   "importancia": 2,
+   "anterior": "−0,2% no mês",
+   "impacto": {
+    "di": "volatil",
+    "win": "volatil"
+   },
+   "nota": "Primeiro dado de atividade de 2027; indústria fraca reforça a leitura de economia desacelerando.",
+   "tipo": "producao-industrial"
+  },
+  {
+   "data": "2027-01-07",
+   "hora": "10h30",
+   "pais": "US",
+   "evento": "Pedidos de seguro-desemprego (semanal)",
+   "importancia": 1,
+   "impacto": {
+    "wdo": "volatil"
+   },
+   "nota": "Véspera do payroll de dezembro (8/1).",
+   "tipo": "seguro-desemprego"
+  },
+  {
+   "data": "2027-01-07",
+   "hora": "12h",
+   "pais": "US",
+   "evento": "ISM de serviços (dez)",
+   "importancia": 2,
+   "anterior": "55,8",
+   "consenso": "55,3",
+   "impacto": {
+    "wdo": "volatil",
+    "di": "volatil"
+   },
+   "nota": "Serviços são a maior parte da economia americana; dado forte sustenta a aposta em alta do Fed em janeiro.",
+   "tipo": "ism-servicos"
   }
  ]
 }
