@@ -1198,7 +1198,10 @@ html[data-tema] { --dado: var(--pro-chart-equity); --dado2: var(--pro-chart-benc
   html[data-tema] .app > .side, html[data-tema] #menu-btn, html[data-tema] .nav-sec, html[data-tema] .statusbar { display: none !important; }
   html[data-tema] .app > .main { grid-column: 1 / -1 !important; max-width: none !important; margin: 0 !important; padding: 20px 20px calc(88px + env(safe-area-inset-bottom, 0px)); }
   html[data-tema] .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding: 6px 8px env(safe-area-inset-bottom, 0px); }
-  html[data-tema] .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; }
+  html[data-tema] .tabbar button, html[data-visual="terminal"] .tabbar > a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; }
+  /* o Fit é um link, não um botão: recebe aqui o que os botões pegam das regras gerais da barra */
+  html[data-visual="terminal"] .tabbar > a { color: var(--pro-text-2); font: 500 11px/16px var(--sans); text-decoration: none; position: relative; }
+  html[data-visual="terminal"] .tabbar > a svg { width: 24px; height: 24px; }
   html[data-tema] .ia-fab { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 }
 /* navegação contextual: 48 px no desktop, 44 no celular */
