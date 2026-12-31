@@ -19,6 +19,7 @@ const tem = f => !!f && f.menu.some(m => m[4] === 'encomendas'), W = f => f.coz 
 const o = (w, fem, masc) => w.masc ? masc : fem, por = w => w.por || 1, val = (w, r, n) => Math.round(r.valor * n / por(w));   // o gênero das palavras; o preço por lote (o cento)
 const lotesTxt = (w, n) => { const k = n / por(w); return k === 0.5 ? 'meio ' + w.lotes[0] : k.toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' ' + w.lotes[k === 1 ? 0 : 1]; };
 const unid = p => p.itens.reduce((t, i) => t + (i[1] || 0), 0), unTxt2 = (w, n) => n + ' ' + w.unid[n === 1 ? 0 : 1];
+const VL = () => L.mods.valeu && L.mods.valeu.u;   // quanto sobrou e quanto deu por hora (valeu.js)
 const st = () => ui.enc || (ui.enc = {tela: '', id: null, form: null, apagar: false, entrega: false});
 const sr = () => ui.rec || (ui.rec = {tela: '', id: null, k: '', form: null});
 const sp = () => ui.prod || (ui.prod = {tela: '', q: null, form: null});
@@ -67,7 +68,7 @@ function inicio(f) {
   const linha = p => `<button class="lin dia" data-a="encVer" data-id="${esc(p.id)}"><span><b>${esc(p.nome)}</b><small>${esc(itensTxt(c, p.itens, w))}${p.hora ? ' · às ' + hh(p.hora) : ''}</small><small>${p.ent ? 'entregue em ' + ddmm(p.ent) : sinalDe(p) > 0 ? p.sp ? 'sinal pago · falta ' + fmt(resto(p)) : 'falta o sinal de ' + fmt(sinalDe(p)) : 'sem sinal'}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>`;
   return {faixa: `<p class="rot">${cap(w.enc[1])} da semana</p><p class="num">${sem.length}</p><p class="sub">${sem.length ? fmt(tot) + ' · ' + (semSinal ? semSinal + ' sem sinal' : 'sinais em dia') : ab.length ? o(w, 'a próxima é ', 'o próximo é ') + quando(ab[0]) : o(w, 'nenhuma', 'nenhum') + ' nos próximos 7 dias'}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="${cap(w.enc[1])}">${grupos.length ? grupos.map((g, i) => `<h2${i ? ' class="sub3"' : ''}>${esc(tit(g.k))}</h2>${g.ps.map(linha).join('')}`).join('') : `<h2>${cap(w.enc[1])}</h2><p class="peq nota">${o(w, 'Nenhuma', 'Nenhum')} ${w.enc[0]} ${o(w, 'anotada', 'anotado')}. Anote ${o(w, 'a primeira', 'o primeiro')}: o custo, o sinal e as compras saem daí.</p>`}</section>
-      ${ent.length ? `<section class="cartao" aria-label="Entregues"><h2>Entregues</h2>${ent.slice(0, 3).map(linha).join('')}<p class="peq nota">Neste mês: ${mes.length} ${mes.length === 1 ? 'entregue' : 'entregues'} · ${fmt(mes.reduce((t, p) => t + (p.total || 0), 0))}.</p></section>` : ''}
+      ${ent.length ? `<section class="cartao" aria-label="Entregues"><h2>Entregues</h2>${ent.slice(0, 3).map(linha).join('')}<p class="peq nota">Neste mês: ${mes.length} ${mes.length === 1 ? 'entregue' : 'entregues'} · ${fmt(mes.reduce((t, p) => t + (p.total || 0), 0))}.</p>${VL() ? VL().atalho(f) : ''}</section>` : ''}
       ${w.por ? `<section class="cartao" aria-label="Preço d${w.lote}"><h2>Preço d${w.lote}</h2>${c.pratos.map(p => `<div class="lin"><span><b>${esc(p.nome)}</b></span><span class="v">${fmt(p.valor)}</span></div>`).join('')}${tabelaBtn(f, w)}<p class="peq nota">Perguntaram quanto é? A tabela sai pronta, com o seu Pix para o sinal.</p></section>` : ''}</div>
       <div class="acoes"><button class="pri" data-a="encNova">Anotar ${w.enc[0]}</button>${L.tira(f)}</div>`};
 }
@@ -87,6 +88,7 @@ function form(f) {
       ${campo('enc', 'nome', 'Para quem', fo.nome, {txt: 1, lista: 'enc-nomes'})}${campo('enc', 'tel', 'WhatsApp, com DDD', fo.tel, {modo: 'tel', txt: 1, ex: '(11) 99999-9999'})}</section>
       <section class="cartao" aria-label="O que vai"><h2>O que vai</h2>${w.por ? c.pratos.map(p => `<label class="campo r"><span><b>${esc(p.nome)}</b><small>${fmt(p.valor)} ${w.lote}</small></span><input id="enc-q-${esc(p.id)}" data-q="${esc(p.id)}" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="4" value="${fo.q[p.id] || ''}" placeholder="0" aria-label="Quantos ${esc(w.unid[1])}: ${esc(p.nome)}"></label>`).join('') + `<p class="peq nota" id="enc-tot">${esc(totTxt(w, fo))}</p>` : c.pratos.map(p => `<div class="passo"><span><b>${esc(p.nome)}</b><small class="peq">${fmt(p.valor)}</small></span><span class="pm curto"><button data-a="encPasso" data-id="${esc(p.id)}" data-d="-1" aria-label="Menos ${esc(p.nome)}">−</button><b>${fo.q[p.id] || 0}</b><button data-a="encPasso" data-id="${esc(p.id)}" data-d="1" aria-label="Mais ${esc(p.nome)}">+</button></span></div>`).join('')}</section>
       <section class="cartao" aria-label="Quando entrega"><h2>Quando entrega</h2>${campo('enc', 'dia', 'Dia', fo.dia, {tipo: 'date'})}${campo('enc', 'hora', 'Hora, se já combinou', fo.hora, {tipo: 'time'})}</section>
+      ${VL() ? VL().lembra(f, its) : ''}
       <section class="cartao" aria-label="Valor e sinal"><h2>Valor e sinal</h2>${campo('enc', 'valor', 'Valor ' + o(w, 'da ', 'do ') + w.enc[0], fo.valor, {modo: 'decimal', ex: '180'})}${campo('enc', 'sinal', 'Sinal para reservar a data', fo.sinal, {modo: 'decimal', ex: '90', fim: 1})}
         <p class="peq nota">O valor vem ${o(w, 'das', 'dos')} ${esc(w.uns)} e o sinal já vem na metade. Combinou outro? É só mudar. Sem sinal: deixe em branco.</p>${s.id ? apagarBloco(s, o(w, 'esta ', 'este ') + w.enc[0], 'encApagar') : ''}</section></div>
       <div class="acoes"><button class="pri" data-a="encSalvar">Guardar ${o(w, 'a', 'o')} ${w.enc[0]}</button></div>`};
@@ -110,6 +112,7 @@ function ver(f) {
         ${px && pede ? `<button class="sec larga" data-a="encPix">Copiar o Pix copia e cola, com o valor do sinal</button>` : ''}${px ? '' : `<p class="peq nota">Sem Pix guardado, a mensagem vai sem a chave. Guarde o seu em ${esc(f.cob.titulo)}.</p>`}
         ${pede && mandar ? `<button class="sec larga" data-a="encSinal">O sinal foi pago</button>` : ''}${pede && !mandar ? `<a class="sec larga" href="${esc(zap(p.tel, m))}" target="_blank" rel="noopener" data-a="encMandou" data-id="${esc(p.id)}">Mandar a mensagem de novo</a>` : ''}
         ${sn > 0 && p.sp ? `<button class="link" data-a="encSinal">O sinal não foi pago: desfazer</button>` : ''}`}</section>
+      ${p.ent && VL() ? VL().cartao(f, p.id, true) : ''}
       ${p.ent ? '' : `<section class="cartao" aria-label="Mudar">${mandar || pede ? `<button class="sec larga" data-a="encEntregar">Entreguei</button>` : ''}<button class="sec larga" data-a="encEditar">Corrigir ${o(w, 'a', 'o')} ${w.enc[0]}</button></section>`}</div>
       <div class="acoes">${pri}</div>`};
 }
@@ -290,7 +293,7 @@ Object.assign(A, {
     paraVer(id, cap(w.enc[0]) + o(w, ' guardada', ' guardado') + '. A mensagem com o preço' + (sinal ? ' e o sinal' : '') + ' já está pronta.');
   },
   encApagar: () => { st().apagar = true; redesenha(); }, encApagarNao: () => { st().apagar = false; redesenha(); },
-  encApagarSim: () => { const p = atual(); if (p) itens.tira(p.id); paraInicio(cap(W(L.ficha()).enc[0]) + o(W(L.ficha()), ' apagada', ' apagado')); },
+  encApagarSim: () => { const p = atual(); if (p) { itens.tira(p.id); if (VL()) VL().apaga(p.id); } paraInicio(cap(W(L.ficha()).enc[0]) + o(W(L.ficha()), ' apagada', ' apagado')); },
   // o link abre o WhatsApp; aqui só fica anotado o dia em que a mensagem foi mandada
   encMandou: el => { const p = itens.pega(el.dataset.id || st().id); if (!p) return; muda(p, {av: hoje()}); if (st().tela === 'ver') redesenha(); else L.render();
     L.aviso(sinalDe(p) > 0 && !p.sp ? 'Anotado: mensagem mandada hoje. Quando o sinal cair, toque em “O sinal foi pago”.' : 'Anotado: mensagem mandada hoje.'); },
@@ -483,7 +486,7 @@ Object.assign(A, {
 });
 
 return [
-  {nome: 'encomendas', entrar: () => { if (ui.enc) { ui.enc.tela = ''; ui.enc.form = null; ui.enc.id = null; ui.enc.entrega = false; } }, u: {tem, paraHoje, msg},
+  {nome: 'encomendas', entrar: () => { if (ui.enc) { ui.enc.tela = ''; ui.enc.form = null; ui.enc.id = null; ui.enc.entrega = false; } }, u: {tem, paraHoje, msg, custoDe: (f, its) => custoDe(cfg(f), its, W(f)), itensTxt: (f, its) => itensTxt(cfg(f), its, W(f)), nomeRec: (f, id) => (receita(cfg(f), id) || {}).nome || ''},
     tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' ? ver(f) : inicio(f); }, doDia},
   {nome: 'receitas', entrar: () => { ui.rec = null; },
     tela: f => { const s = sr(); return ui.car && ui.car.tela === 'prato' && ui.car.form ? P.pratoForm(f) : s.tela === 'ver' ? recVer(f) : s.tela === 'preco' && s.form ? recPreco(f) : receitas(f); }},

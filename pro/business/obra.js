@@ -23,6 +23,7 @@ const total = o => o.etapas.reduce((t, e) => t + (e.v || 0), 0);
 const recebido = o => o.etapas.filter(paga).reduce((t, e) => t + (e.v || 0), 0);
 const guarda = (o, muda) => itens.poe(o.id, 'obra', Object.assign({}, o, muda));
 const muda = (o, i, m) => guarda(o, {etapas: o.etapas.map((e, k) => k === i ? Object.assign({}, e, m) : e)});
+const VL = () => L.mods.valeu && L.mods.valeu.u;   // quanto sobrou e quanto deu por hora (valeu.js)
 const primeiro = nome => (nome || '').split(' ')[0];
 
 /* ---------- fotos: só neste aparelho ----------
@@ -70,7 +71,7 @@ function obraForm(f, primeira) {
     corpo: `<div class="lado"><section class="cartao" aria-label="A obra"><datalist id="obr-nomes">${nomes.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
       ${campo('obr', 'titulo', 'Qual é a obra', fo.titulo, {txt: 1, ex: 'Banheiro da Dona Vera'})}${campo('obr', 'nome', 'Cliente', fo.nome, {txt: 1, lista: 'obr-nomes'})}${campo('obr', 'tel', 'WhatsApp, com DDD', fo.tel, {modo: 'tel', txt: 1, ex: '(11) 99999-9999'})}</section>
       <section class="cartao" aria-label="Etapas"><h2>Etapas e o valor de cada uma</h2>${Array.from({length: fo.linhas}, (_, i) => { const tr = ant && ant.etapas[i] && (paga(ant.etapas[i]) || cobrada(ant.etapas[i])); return `<div class="dois"><label>Etapa ${i + 1}${tr ? ' · já cobrada' : ''}<input id="obr-n${i}" data-f="n${i}" autocomplete="off" enterkeyhint="next" value="${esc(fo['n' + i] || '')}" placeholder="${['Demolição', 'Hidráulica', 'Revestimento', 'Louças e metais', 'Acabamento'][i] || 'Etapa'}"${tr ? ' disabled' : ''}></label><label>Valor<input id="obr-v${i}" data-f="v${i}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${esc(fo['v' + i] || '')}" placeholder="${['800', '1200', '1500', '1300', '1100'][i] || '0'}"${tr ? ' disabled' : ''}></label></div>`; }).join('')}
-        ${fo.linhas < 12 ? '<button class="sec larga" data-a="obrLinha">+ Mais uma etapa</button>' : ''}<p class="peq nota">Cada etapa é cobrada quando fica pronta. Linha em branco não entra.</p></section></div>
+        ${fo.linhas < 12 ? '<button class="sec larga" data-a="obrLinha">+ Mais uma etapa</button>' : ''}<p class="peq nota">Cada etapa é cobrada quando fica pronta. Linha em branco não entra.</p></section>${!ant && !primeira && VL() ? VL().lembra(f) : ''}</div>
       <div class="acoes"><button class="pri" data-a="obrSalvar">${ant ? 'Guardar a obra' : 'Guardar e abrir a obra'}</button>${primeira ? L.tira(f) : ''}</div>`};
 }
 function inicio(f) {
@@ -84,7 +85,7 @@ function inicio(f) {
     corpo: `<div class="lado">${paradaCartao(f, o)}<section class="cartao" aria-label="Etapas da obra"><div class="recebido"><span>Recebido <b>${fmt(rec)}</b> de ${fmt(tot)}</span><b>${tot ? Math.round(rec / tot * 100) : 0}%</b></div><div class="prog" role="img" aria-label="${tot ? Math.round(rec / tot * 100) : 0}% recebido"><i style="width:${tot ? (rec / tot * 100).toFixed(1) : 0}%"></i></div>
         <div class="etapas">${o.etapas.map(linha).join('')}</div>${e && cobrada(e) ? '<button class="link" data-a="obrCobrar">Mandar a cobrança de novo</button>' : ''}
         ${ps.length ? `<p class="peq nota" id="obr-paradas">Parada por falta de material: ${nDias(ps.reduce((t, p) => t + entre(p.de, p.ate), 0))} (${ps.map(p => ddmm(p.de) + ' a ' + ddmm(p.ate)).join(', ')}).</p>` : ''}
-        ${e && !par ? '<button class="link" data-a="obrParar">A obra parou: falta material</button>' : ''}</section>${gastarCartao(f, o)}</div>
+        ${e && !par ? '<button class="link" data-a="obrParar">A obra parou: falta material</button>' : ''}</section>${gastarCartao(f, o)}${VL() ? VL().cartao(f, o.id, i < 0) : ''}</div>
       <div class="acoes">${par && par.av !== hoje() ? comFoto ? `<button class="pri" data-a="obrParMandar">${par.av ? 'Lembrar' : 'Avisar'} ${esc(primeiro(o.nome) || 'a cliente')} com a foto</button>` : `<a class="pri" data-a="obrParAvisou" href="${esc(zap(o.tel, paradaMsg(o, par)))}" target="_blank" rel="noopener">${par.av ? 'Lembrar' : 'Avisar'} ${esc(primeiro(o.nome) || 'a cliente')} no WhatsApp</a>` : par ? '<button class="pri" data-a="obrRetomar">O material chegou: retomar a obra</button>' : !e ? '<button class="pri" data-a="obrNova">Obra nova</button>' : cobrada(e) ? `<button class="pri" data-a="obrRecebi">Recebi a etapa ${i + 1} · ${fmt(e.v)}</button>` : `<button class="pri" data-a="obrCobrar">Cobrar a etapa ${i + 1}${nf ? ' com as fotos' : ''}</button>`}
         <button class="hoje" data-a="obrLista"><span>${os.length > 1 ? os.length + ' obras · falta receber ' + fmt(falta) : 'Falta receber nesta obra: ' + fmt(falta)}</span><b>${os.length > 1 ? 'Trocar' : 'Obras'} ›</b></button></div>`};
 }
@@ -117,7 +118,7 @@ function lista(f) {
   const s = st(), os = obras(f), at = atual(f);
   return {compacta: true, faixa: `<button class="volta" data-a="obrInicio">‹ ${esc(f.menu[0][0])}</button><p class="rot">Falta receber ${os.length === 1 ? 'nesta obra' : 'nas ' + os.length + ' obras'}</p><p class="num">${fmt(os.reduce((t, x) => t + total(x) - recebido(x), 0))}</p>`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Obras">${os.map(x => { const i = agora(x); return `<button class="lin dia" data-a="obrAbrir" data-id="${esc(x.id)}"><span><b>${esc(x.titulo)}</b><small>${i < 0 ? 'paga' : 'etapa ' + (i + 1) + ' de ' + x.etapas.length}${parada(x) ? ' · parada ' + haTxt(parada(x)) : ''}${at && x.id === at.id ? ' · aberta' : ''}</small></span><span class="v">${i < 0 ? fmt(total(x)) : 'falta ' + fmt(total(x) - recebido(x))} ›</span></button>`; }).join('')}
-        ${at ? `<button class="sec larga" data-a="obrAcertar">Acertar a obra aberta</button>${apagarBloco(s, 'a obra ' + at.titulo + ', com as fotos', 'obrApagar')}` : ''}</section></div>
+        ${at ? `<button class="sec larga" data-a="obrAcertar">Acertar a obra aberta</button>${apagarBloco(s, 'a obra ' + at.titulo + ', com as fotos', 'obrApagar')}` : ''}${VL() ? VL().atalho(f) : ''}</section></div>
       <div class="acoes"><button class="pri" data-a="obrNova">Obra nova</button></div>`};
 }
 function galeria(f) {   // aba Fotos: as fotos da obra aberta, etapa por etapa
@@ -316,7 +317,7 @@ Object.assign(A, {
     } catch (er) { s.indo = false; if (er && er.name === 'AbortError') return; L.aviso('Não consegui abrir o envio com foto. Mande o texto e anexe a foto na conversa.'); window.open(zap(o.tel, msg), '_blank', 'noopener'); fim(); paraInicio(); } },
   obrRetomar: () => { const o = atual(L.ficha()), p = o && parada(o); if (!p) return paraInicio(); const n = entre(p.de, hoje());
     guarda(o, {parada: null, paradas: paradas(o).concat(n > 0 ? [{de: p.de, ate: hoje(), falta: p.falta}] : []).slice(-20)}); paraInicio(n > 0 ? 'Obra retomada. Ficou anotado: ' + nDias(n) + ' parada por falta de material.' : 'Obra retomada.'); },
-  obrApagarSim: async () => { const f = L.ficha(), o = atual(f); if (o) { await tiraFotos(o); mats(f, o).forEach(m => itens.tira(m.id)); itens.tira(o.id); } st().id = null; paraInicio('Obra apagada, com as fotos'); }
+  obrApagarSim: async () => { const f = L.ficha(), o = atual(f); if (o) { await tiraFotos(o); mats(f, o).forEach(m => itens.tira(m.id)); itens.tira(o.id); if (VL()) VL().apaga(o.id); } st().id = null; paraInicio('Obra apagada, com as fotos'); }
 });
 document.addEventListener('change', ev => { const e = ev.target, f = L.ficha(); if (!f || !ui.obr) return;
   if (e.classList && e.classList.contains('obr-arq')) { const o = atual(f), et = o && (e.dataset.et === 'p' ? PAR : o.etapas[+e.dataset.et || 0]), arq = e.files && e.files[0]; e.value = ''; if (et && arq) poeFoto(o, et, arq); }
@@ -382,7 +383,7 @@ return [
     // para o fechar o dia: o que saiu do bolso nas obras neste dia (gastos anotados e material que está no preço)
     doDia: (f, dia) => { const g = obras(f).reduce((t, o) => t + gastos(o).filter(x => x.dia === dia).reduce((a, x) => a + x.v, 0) + soma(matMeu(f, o).filter(m => m.dia === dia)), 0); return g ? {ent: 0, qtd: 0, gas: g, txt: fmt(g) + ' de gasto nas obras'} : null; },
     // apagar tudo: as fotos guardadas neste aparelho vão junto
-    u: {banco, reduz, paraJpeg, paradas: f => obras(f).filter(parada).map(o => ({o, p: parada(o), ha: haTxt(parada(o))})), conta},
+    u: {banco, reduz, paraJpeg, paradas: f => obras(f).filter(parada).map(o => ({o, p: parada(o), ha: haTxt(parada(o))})), conta, paga},
     apagarTudo: () => { Object.keys(FOTOS).forEach(k => { FOTOS[k].forEach(x => URL.revokeObjectURL(x.url)); delete FOTOS[k]; }); LIDAS.clear(); const fecha = bd; bd = null; Promise.resolve(fecha).then(d => { if (d) d.close(); }).catch(() => {}).then(() => { try { indexedDB.deleteDatabase('lectnexbusiness-fotos'); } catch (e) {} }); }},
   {nome: 'fotos', tela: f => st().foto ? fotoTela(f, galeria) : galeria(f)},
   {nome: 'material', entrar: () => { if (ui.mat) { ui.mat.tela = ''; ui.mat.id = null; ui.mat.form = null; ui.mat.apagar = false; } }, tela: f => { const s = sm(); return s.tela === 'item' && s.form && itens.pega(s.id) ? matForm(f) : matInicio(f); }}
