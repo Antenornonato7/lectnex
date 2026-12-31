@@ -1,0 +1,51 @@
+CERTO  página certa: faixa passou
+CERTO  faixa consulta a fonte de 10 em 10 min no pregão (era 2 min): faixa falhou em "meia hora numa tela sem o quadro" (3 vez(es))
+         ERRO android: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","velho":fa
+         ERRO computador: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","velho"
+         ERRO iphone: preço novo entra na faixa sem trocar de tela: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","velho":fal
+         ERRO android: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+         ERRO computador: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+         ERRO iphone: meia hora numa tela sem o quadro: 3 consultas (uma a cada 2 min)
+CERTO  faixa consulta a fonte a cada minuto, à noite também: faixa falhou em "à noite, meia hora" (3 vez(es))
+         ERRO android: meia hora numa tela sem o quadro: 30 consultas (uma a cada 2 min)
+         ERRO computador: meia hora numa tela sem o quadro: 30 consultas (uma a cada 2 min)
+         ERRO iphone: meia hora numa tela sem o quadro: 30 consultas (uma a cada 2 min)
+         ERRO android: à noite, meia hora: 30 consultas (uma a cada 10 min)
+         ERRO computador: à noite, meia hora: 30 consultas (uma a cada 10 min)
+         ERRO android: sábado, meia hora: 30 consulta(s)
+         ERRO computador: sábado, meia hora: 30 consulta(s)
+         ERRO iphone: à noite, meia hora: 30 consultas (uma a cada 10 min)
+         ERRO iphone: sábado, meia hora: 30 consulta(s)
+CERTO  a página não lê mais a leitura das 7h30 (sinais.json): faixa falhou em "sem resposta: vale a leitura da manhã" (3 vez(es))
+         ERRO android: sem resposta: vale a leitura da manhã, com a hora: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","velh
+         ERRO computador: sem resposta: vale a leitura da manhã, com a hora: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","v
+         ERRO iphone: sem resposta: vale a leitura da manhã, com a hora: [{"n":"Ibovespa","q":"","velho":false,"t":"168.422 +0,12%"},{"n":"Dólar","q":"","velho
+CERTO  preço parado só avisa depois de 200 min (era 20): faixa falhou em "fonte parada: o último preço fica" (3 vez(es))
+         ERRO android: fonte parada: o último preço fica, com "há X min": [{"n":"Ibovespa","q":"há 41 min","velho":true,"t":"168.422 +0,12%"},{"n":"Dólar","q":
+         ERRO computador: fonte parada: o último preço fica, com "há X min": [{"n":"Ibovespa","q":"há 41 min","velho":true,"t":"168.422 +0,12%"},{"n":"Dólar","
+         ERRO android: à noite: cada preço diz há quanto tempo está parado: [{"n":"Ibovespa","q":"fechou","velho":false,"t":"168.104 −0,07%"},{"n":"Dólar","q":
+         ERRO computador: à noite: cada preço diz há quanto tempo está parado: [{"n":"Ibovespa","q":"fechou","velho":false,"t":"168.104 −0,07%"},{"n":"Dólar","
+         ERRO iphone: fonte parada: o último preço fica, com "há X min": [{"n":"Ibovespa","q":"há 41 min","velho":true,"t":"168.422 +0,12%"},{"n":"Dólar","q":"
+         ERRO iphone: à noite: cada preço diz há quanto tempo está parado: [{"n":"Ibovespa","q":"fechou","velho":false,"t":"168.104 −0,07%"},{"n":"Dólar","q":"
+CERTO  a página desiste dos arquivos de data/ em 1 s (era 25 s): faixa falhou em "nenhum pedido cancelado pelo prazo da página" (18 vez(es))
+         ERRO android: pregão aberto: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","sinais.json","calendario.json","amplitude.json","insiders
+         ERRO computador: pregão aberto: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","sinais.json","fii-proventos.json","2026-12-29.json","t
+         ERRO iphone: pregão aberto: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.j
+         ERRO android: fonte parada: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.j
+         ERRO android: sem resposta: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.j
+         ERRO computador: fonte parada: nenhum pedido cancelado pelo prazo da página: ["2026-12-29.json","tesouro.json","tesouro.json"]
+         ERRO computador: sem resposta: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curv
+         ERRO iphone: fonte parada: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.js
+         ERRO iphone: sem resposta: nenhum pedido cancelado pelo prazo da página: ["2026-12-29.json","tesouro.json","tesouro.json","tesouro.json"]
+         ERRO android: noite: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.json","f
+         ERRO android: Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora: [{"n":"S&P 500 fut","q":"","velho":false,"t":"7.388 −0,91
+         ERRO android: B3 fechada: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","sinais.json","calendario.json","amplitude.json","insiders.js
+         ERRO computador: noite: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.json"
+         ERRO computador: Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora: [{"n":"S&P 500 fut","q":"","velho":false,"t":"7.388 −0
+         ERRO computador: B3 fechada: nenhum pedido cancelado pelo prazo da página: ["calendario.json","amplitude.json","insiders.json","curva.json","acoes-pro
+         ERRO iphone: noite: nenhum pedido cancelado pelo prazo da página: ["amplitude.json","insiders.json","curva.json","fii-proventos.json","acoes-proventos
+         ERRO android: sábado: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","sinais.json","calendario.json","amplitude.json","insiders.json",
+         ERRO computador: sábado: nenhum pedido cancelado pelo prazo da página: ["cotacoes.json","calendario.json","amplitude.json","insiders.json","curva.json
+         ERRO iphone: B3 fechada: nenhum pedido cancelado pelo prazo da página: ["tesouro.json","99.json","tesouro.json"]
+         ERRO iphone: sábado: nenhum pedido cancelado pelo prazo da página: ["tesouro.json","tesouro.json","tesouro.json","cotacoes.json","sinais.json","calend
+CERTO  página certa de novo: faixa passou
