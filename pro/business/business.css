@@ -369,3 +369,9 @@ label.pri{display:grid;place-items:center;cursor:pointer}
 .rapido.col button.on{background:var(--btn);color:var(--btnTinta);border-color:var(--btn)}
 .rapido.col + .campo,.seg + .campo,.campo + .seg{margin-top:12px}
 .lin>.sec{flex:none}
+.anda{height:10px;border-radius:99px;background:var(--suave);overflow:hidden;margin-bottom:10px}.anda i{display:block;height:100%;background:var(--btn);border-radius:99px}
+.tons .ox{background:var(--suave);color:var(--forte)}
+.tons span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tons + .nota{margin-top:0}
+.cartao .nota + h2{margin-top:16px}
+.dois.meio:first-of-type{margin-top:0}

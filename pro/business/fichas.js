@@ -319,7 +319,7 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
 /* Ferramentas de quem roda e carrega (Entrega 5, primeira parte): a tela inicial do motorista, do entregador e do frete
    deixa de ser exemplo. Na primeira vez, cada uma faz poucas perguntas (o começo de dois minutos) e abre com os números da pessoa. */
 (function () {
-  const M = { motorista: ['minimo', 'jornada', 'veiculo'], entregador: ['turno', 'apps', 'veiculo'], frete: ['frete', , 'espera'], roupas: ['sacolas', , 'pecas'], marmita: ['pedidos', 'compras', 'cardapio'], eletricista: ['pontos'], pedreiro: ['obra', 'fotos', 'material'], professor: [, 'saldo', 'resumos'] };
+  const M = { motorista: ['minimo', 'jornada', 'veiculo'], entregador: ['turno', 'apps', 'veiculo'], frete: ['frete', , 'espera'], roupas: ['sacolas', , 'pecas'], marmita: ['pedidos', 'compras', 'cardapio'], eletricista: ['pontos'], pedreiro: ['obra', 'fotos', 'material'], professor: [, 'saldo', 'resumos'], cabeleireiro: [, 'cores'], manicure: [, , 'reparos'], esteticista: [, 'saldo'] };
   window.LX_FICHAS.forEach(f => (M[f.id] || []).forEach((m, i) => { if (m) f.menu[i][4] = m; }));
   window.LX_FICHAS.forEach(f => { f.menu[4][4] = 'nota'; });   // a quinta aba de toda profissão: Nota, Fiscal ou Recibo
 })();

@@ -249,6 +249,7 @@ return [
   {nome: 'obra', entrar: () => { if (ui.obr) { ui.obr.tela = ''; ui.obr.form = null; ui.obr.foto = null; ui.obr.apagar = false; } },
     tela: f => { const s = st(); return s.foto ? fotoTela(f) : (s.tela === 'nova' || s.tela === 'acertar') && s.form ? obraForm(f, s.tela === 'nova' && !obras(f).length) : s.tela === 'etapa' ? etapa(f) : s.tela === 'cobrar' ? cobrar(f) : s.tela === 'lista' ? lista(f) : inicio(f); },
     // apagar tudo: as fotos guardadas neste aparelho vão junto
+    u: {banco, reduz},
     apagarTudo: () => { Object.keys(FOTOS).forEach(k => { FOTOS[k].forEach(x => URL.revokeObjectURL(x.url)); delete FOTOS[k]; }); LIDAS.clear(); const fecha = bd; bd = null; Promise.resolve(fecha).then(d => { if (d) d.close(); }).catch(() => {}).then(() => { try { indexedDB.deleteDatabase('lectnexbusiness-fotos'); } catch (e) {} }); }},
   {nome: 'fotos', tela: f => st().foto ? fotoTela(f, galeria) : galeria(f)},
   {nome: 'material', entrar: () => { if (ui.mat) { ui.mat.tela = ''; ui.mat.id = null; ui.mat.form = null; ui.mat.apagar = false; } }, tela: f => { const s = sm(); return s.tela === 'item' && s.form && itens.pega(s.id) ? matForm(f) : matInicio(f); }}
