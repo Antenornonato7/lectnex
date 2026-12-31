@@ -2346,7 +2346,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
-        el.innerHTML = AREAS.map(x => `<a href="${x.href || '#/' + x.go}" class="${x.id === a ? 'on' : ''}" title="${esc(x.nome)}"${x.id === a ? ' aria-current="true"' : ''}>${x.ico}<span>${esc(x.nome)}</span></a>`).join('') + (PAPEL === 'dono' ? `<a href="business/" class="area-biz" title="Lectnex Business · em construção" aria-label="Lectnex Business, em construção">${BIZ_ICO}<span>Business</span></a>` : '');
+        el.innerHTML = AREAS.map(x => `<a href="${x.href || '#/' + x.go}" class="${x.id === a ? 'on' : ''}"${x.id === a ? ' aria-current="true"' : ''}>${x.ico}<span>${esc(x.nome)}</span></a>`).join('') + (PAPEL === 'dono' ? `<a href="business/" class="area-biz" title="Lectnex Business · em construção" aria-label="Lectnex Business, em construção">${BIZ_ICO}<span>Business</span></a>` : '');
     }
     function tabbarArea() {
         const tb = $('tabbar'); if (!tb) return;

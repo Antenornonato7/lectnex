@@ -2,6 +2,8 @@
 // Uso: servir a pasta do site (python3 -m http.server 8766) e rodar `node tests/smoke.cjs [http://localhost:8766]`.
 // Falha (exit 1) se achar: erro de JavaScript, link interno quebrado, imagem interna quebrada,
 // texto "undefined"/"NaN"/"[object Object]" na tela, página quase vazia ou rolagem lateral no celular.
+// Abre várias páginas ao mesmo tempo (SMOKE_JUNTAS, padrão 6): uma por uma, só a espera de 2,5 s de cada tela somava 6 dos 10 min da bateria.
+// O relatório sai sempre na ordem das páginas, qualquer que seja a ordem em que elas terminam.
 const { chromium } = require('playwright');
 const { readdirSync, existsSync, appendFileSync } = require('node:fs');
 
@@ -15,6 +17,7 @@ const MOBILE = ['vencimento-mini-indice-mini-dolar.html', 'calculadora-ir-day-tr
 // Terceiros fora do nosso controle: bloqueados para o teste ser estável e rápido.
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|t\.me|instagram|tiktok|x\.com)/;  // só o domínio (a página tiktok-callback.html é nossa)
 const LIXO = /\b(undefined|NaN)\b|\[object Object\]/;
+const JUNTAS = Math.max(1, +(process.env.SMOKE_JUNTAS || 6));
 
 (async () => {
 const problemas = [];
@@ -22,8 +25,10 @@ const erro = (pg, msg) => { problemas.push(`${pg}: ${msg}`); console.log(`::erro
 const linksVistos = new Map();
 
 const browser = await chromium.launch();
-for (const pg of PAGINAS) {
-    for (const largura of MOBILE.includes(pg) ? [1280, 390] : [1280]) {
+// cada tela (página + largura) guarda o que achou; no fim tudo é juntado na ordem das páginas
+const telas = PAGINAS.flatMap(pg => (MOBILE.includes(pg) ? [1280, 390] : [1280]).map(largura => ({ pg, largura, erros: [], links: [] })));
+const abrir = async tela => {
+        const { pg, largura } = tela, erro = (tag, msg) => tela.erros.push([tag, msg]);
         const ctx = await browser.newContext({ viewport: { width: largura, height: 900 }, serviceWorkers: 'block' });
         const p = await ctx.newPage();
         const tag = `${pg}${largura < 500 ? ' (celular)' : ''}`;
@@ -37,8 +42,8 @@ for (const pg of PAGINAS) {
         await p.route(BLOQUEAR, r => r.abort());
         try {
             const resp = await p.goto(`${BASE}/${pg}`, { waitUntil: 'load', timeout: 30000 });
-            if (!resp || resp.status() >= 400) { erro(tag, `página respondeu HTTP ${resp && resp.status()}`); await ctx.close(); continue; }
-        } catch (e) { erro(tag, `não carregou: ${e.message.split('\n')[0]}`); await ctx.close(); continue; }
+            if (!resp || resp.status() >= 400) { erro(tag, `página respondeu HTTP ${resp && resp.status()}`); await ctx.close(); return; }
+        } catch (e) { erro(tag, `não carregou: ${e.message.split('\n')[0]}`); await ctx.close(); return; }
         await p.waitForTimeout(2500);
 
         const info = await p.evaluate(() => {
@@ -65,14 +70,19 @@ for (const pg of PAGINAS) {
         if (!info.titulo) erro(tag, 'sem <title>');
         if (largura >= 500 && info.h1 !== 1) erro(tag, `deveria ter 1 título <h1>, tem ${info.h1}`);
         info.imgs.forEach(src => erro(tag, `imagem quebrada: ${src.replace(BASE, '')}`));
-        for (const href of info.links) {
-            const u = new URL(href);
-            if (u.origin !== new URL(BASE).origin) continue;
-            const chave = u.pathname;
-            if (!linksVistos.has(chave)) linksVistos.set(chave, new Set());
-            linksVistos.get(chave).add(pg);
-        }
+        tela.links = info.links;
         await ctx.close();
+};
+const fila = telas.slice();
+await Promise.all(Array.from({ length: JUNTAS }, async () => { while (fila.length) { const tela = fila.shift(); try { await abrir(tela); } catch (e) { tela.erros.push([tela.pg, `o teste parou nesta página: ${String(e.message).split('\n')[0]}`]); } } }));
+for (const tela of telas) {
+    tela.erros.forEach(([tag, msg]) => erro(tag, msg));
+    for (const href of tela.links) {
+        const u = new URL(href);
+        if (u.origin !== new URL(BASE).origin) continue;
+        const chave = u.pathname;
+        if (!linksVistos.has(chave)) linksVistos.set(chave, new Set());
+        linksVistos.get(chave).add(tela.pg);
     }
 }
 

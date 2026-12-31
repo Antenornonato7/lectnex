@@ -28,10 +28,11 @@ concurrency:
 
 jobs:
   # Fora da main é prévia: o robô do GitHub roda no lugar e a falha não vira e-mail (ver .claude/CLAUDE.md). Na main continua avisando.
+  # Se o GitHub recusar o repasse (4 tentativas), esta execução avisa que a revisão não rodou e se cancela: cancelada não vira e-mail.
   repassar:
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref != 'refs/heads/main' && !inputs.repassado && !github.event.deleted
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       actions: write
     steps:
@@ -40,10 +41,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           API: repos/${{ github.repository }}/actions/workflows/zizmor.yml/dispatches
         run: |
-          URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url)
-          echo "::notice title=Revisão repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
-          sleep 180
-          echo "::error::A execução do robô não começou."; exit 1
+          # O GitHub às vezes recusa o disparo por um instante (HTTP 500 em 31/12/2026): tenta 4 vezes antes de desistir.
+          for PAUSA in 0 5 15 30; do
+            sleep "$PAUSA"
+            if URL=$(gh api -X POST "$API" -f ref="$GITHUB_REF" -F "inputs[repassado]=true" -F return_run_details=true --jq .html_url 2>"$RUNNER_TEMP/erro"); then
+              echo "::notice title=Revisão repassada ao robô::Esta execução termina cancelada. O resultado de verdade está em $URL"
+              sleep 180   # a execução do robô cancela esta em segundos (mesmo grupo)
+              echo "::warning title=O robô não assumiu em 3 minutos::Confira se a revisão está rodando em $URL. Se não estiver, dispare de novo."
+              break
+            fi
+            ERRO=$(head -1 "$RUNNER_TEMP/erro" | cut -c1-200); echo "Disparo recusado: $ERRO"; URL=
+          done
+          [ -n "$URL" ] || echo "::warning title=A revisão NÃO rodou::O GitHub recusou 4 vezes o repasse ao robô ($ERRO). Dispare de novo."
+          # Sem repasse, esta execução se cancela: falha vermelha de prévia viraria e-mail, cancelada não vira.
+          for PAUSA in 0 10 20; do
+            sleep "$PAUSA"
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" >/dev/null; then sleep 60; fi
+          done
+          echo "::warning title=Verde aqui não é resultado::Nem o cancelamento funcionou. Esta execução termina verde, mas nada rodou nela."
 
   revisar:
     if: github.event_name == 'schedule' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || inputs.repassado

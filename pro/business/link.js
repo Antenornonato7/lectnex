@@ -113,7 +113,7 @@ function pedido(f) {
 function feito(f) {
   const s = st(), x = s.feito; if (!x) { s.tela = 'painel'; return painel(f); }
   return {compacta: true, faixa: `<button class="volta" data-a="lkVoltar">‹ Link para marcar</button><p class="rot">${x.ok ? 'Marcado' : 'Recusado'}</p><p class="num txt">${esc(x.nome)}</p><p class="sub">${esc(x.sub)}</p>`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Mensagem pronta"><h2>Mensagem pronta</h2><p class="msg" id="lk-msg">${esc(x.msg)}</p><button class="sec larga" data-a="lkMsgCopia">Copiar a mensagem</button></section></div>
+    corpo: `<div class="lado"><section class="cartao" aria-label="Mensagem pronta"><h2>Mensagem pronta</h2><p class="msg" id="lk-msg">${esc(x.msg)}</p><button class="sec larga" data-a="lkMsgCopia">Copiar a mensagem</button>${x.ok || !L.mods.vaga ? '' : x.esp ? '<p class="estado" id="lk-esp">Está na sua lista de espera. Se vagar, eu mostro quem chamar.</p>' : `<button class="sec larga" data-a="lkEspera">Pôr ${esc(x.nome.split(' ')[0])} na lista de espera</button>`}</section></div>
       <div class="acoes"><a class="pri" href="${esc(zap(x.tel, x.msg))}" target="_blank" rel="noopener">${x.ok ? 'Confirmar no WhatsApp' : 'Avisar no WhatsApp'}</a></div>`};
 }
 const abreForm = f => { const s = st(), c = cfg(f) || {}; s.tela = 'form'; s.trocar = false; s.form = {srv: (c.srv || []).map(x => x.slice()), sn: '', sv: '', sm: f.ag.dur, de: c.de || L.S.assina || (pix() ? pix().nome : ''), tel: telTxt(c.tel || ''), sinal: txtDin(c.sinal || 0), dias: c.dias || 14}; ui.ocupado = true; L.render(); topo(); };
@@ -170,13 +170,15 @@ Object.assign(A, {
   lkRecusar: async () => {
     const f = L.ficha(), s = st(), p = PEDS.find(x => x.id === s.id); if (!p) return; if (!await estado(p.id, 'recusado')) return L.aviso('Sem internet agora. Tente de novo em instantes.');
     PEDS = PEDS.filter(x => x.id !== p.id); const livres = L.mods.agenda.u.livresTxt(f).replace(/^Oi! /, '');
-    s.feito = {ok: false, nome: p.nome, tel: p.tel, sub: quando(p) + ' · ' + p.servico, msg: 'Oi, ' + p.nome.split(' ')[0] + '! Esse horário (' + quando(p) + ') não vai dar, desculpe. ' + (livres || 'Me chama aqui que a gente acha outro.')};
+    s.feito = {ok: false, nome: p.nome, tel: p.tel, oque: p.servico, sub: quando(p) + ' · ' + p.servico, msg: 'Oi, ' + p.nome.split(' ')[0] + '! Esse horário (' + quando(p) + ') não vai dar, desculpe. ' + (livres || 'Me chama aqui que a gente acha outro.')};
     s.tela = 'feito'; L.render(); topo();
   },
-  lkMsgCopia: () => { const x = st().feito; if (x) copiar(x.msg, 'Mensagem copiada'); }
+  lkMsgCopia: () => { const x = st().feito; if (x) copiar(x.msg, 'Mensagem copiada'); },
+  lkEspera: () => { const f = L.ficha(), x = st().feito; if (!x || x.ok || x.esp || !L.mods.vaga) return; L.mods.vaga.u.poe(f, {nome: x.nome, tel: x.tel, oque: x.oque}); x.esp = true;
+    x.msg += (/\n/.test(x.msg) ? '\n\n' : ' ') + 'Se nenhum servir, você fica na minha lista de espera: se vagar, eu aviso.'; redesenha(); L.aviso(x.nome.split(' ')[0] + ' entrou na lista de espera'); }
 });
 
 return {nome: 'link', sobre: () => !!(ui.lk && ui.lk.tela) && tem(L.ficha()), entrar: () => { ui.lk = null; setTimeout(() => confere(false), 600); },
   tela: f => { const s = st(), c = cfg(f); return s.tela === 'form' && s.form ? form(f) : !(c && c.link) ? (s.tela = '', L.mods.agenda.tela(f)) : s.tela === 'pedido' ? pedido(f) : s.tela === 'feito' ? feito(f) : painel(f); },
-  u: {tem, cfg, pedidos, quando, confere}};
+  u: {tem, cfg, pedidos, quando, confere, endereco}};
 });

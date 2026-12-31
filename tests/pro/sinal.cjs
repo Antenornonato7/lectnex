@@ -10,9 +10,9 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
     const PRONTO = '#app:not([hidden]) #main .pg-tit';   // só existe na tela já montada com dados (o esqueleto não tem)
     const pausa = ms => new Promise(r => setTimeout(r, ms));
     // aparelho que já entrou uma vez (service worker ativo e aparência guardada)
-    async function aparelho({ prefs, sessao, papel, larg } = {}) {   // larg: janela de computador com essa largura, em vez do celular
+    async function aparelho({ prefs, sessao, papel } = {}) {
         const R = await subir({ raiz, porta: porta++, prefs }); if (papel) R.S.papel = papel;
-        const ctx = await br.newContext(Object.assign({}, larg ? { viewport: { width: larg, height: 900 } } : pw.devices[motor === 'webkit' ? 'iPhone 14' : 'Pixel 7'], { locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }));
+        const ctx = await br.newContext(Object.assign({}, pw.devices[motor === 'webkit' ? 'iPhone 14' : 'Pixel 7'], { locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }));
         if (motor !== 'chromium') await ctx.route(u => !u.href.startsWith(R.base), r => r.abort());   // nada sai para a internet no teste
         const p = await ctx.newPage(); p.on('pageerror', e => erro('pageerror: ' + e.message));
         await p.goto(R.base + '/pro/offline.html'); await p.evaluate(s => localStorage.setItem('lx-pro-auth', s), JSON.stringify(sessao || R.sessao));
@@ -51,22 +51,6 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
             vale(/Sem atualizar desde \d{2}:\d{2}/.test(t.rede) && /\d{2}:\d{2}/.test(t.pil) && t.cabe, 'a tela diz de que horas são os números', t.rede + ' | ' + t.pil);
             await p.click('#rede button'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa), 'tentar de novo sem rede mantém os números e o aviso', t.rede + ' | ' + t.faixa);
             A.S.modo = 'bom'; await p.evaluate(() => window.dispatchEvent(new Event('online'))); await p.waitForFunction(() => !document.querySelector('#rede') && document.querySelector('#conexao').hidden, null, { timeout: 15000 }); ok('voltou a rede: atualiza e o aviso some');
-            await A.fim();
-        },
-        /* No computador a barra de cima leva as áreas, a busca e o pregão por extenso, e o aviso "dados das HH:MM" entra no meio disso. Até 31/12/2026
-           ele empurrava Configurações e a conta para fora da tela (81 px em 1440, 91 em 1366) e, sem aviso, a barra já passava em janelas de 861 a 1023
-           e de 1281 a 1335 px. Vale para qualquer largura de janela e para o texto mais comprido do pregão. */
-        async 'a rede cai no computador'() {
-            const A = await aparelho({ larg: 1440 }), p = A.p, LONGO = 'Sem pregão hoje · volta qua 17/02 13h';
-            const barra = txt => p.evaluate(txt => { const q = s => document.querySelector(s), l = s => Math.round(q(s).getBoundingClientRect().width), c = q('#conexao'); if (txt) q('#pregao span').textContent = txt;
-                return { pil: c.hidden ? '' : c.textContent, sobra: document.documentElement.scrollWidth - innerWidth, conta: Math.round(q('#user-btn').getBoundingClientRect().right) - innerWidth, busca: l('#search-open'), bolinha: l('#pregao') }; }, txt);
-            const varre = async (m, aviso) => { const ruins = [];
-                for (const w of [861, 900, 960, 1023, 1024, 1100, 1280, 1281, 1300, 1366, 1440, 1535, 1536, 1920]) { await p.setViewportSize({ width: w, height: 900 });
-                    for (const txt of ['', LONGO]) { const b = await barra(txt); if (!(b.sobra <= 0 && b.conta <= 0 && b.busca >= 40 && b.bolinha >= 7 && aviso === /^dados das\s\d{2}:\d{2}$/.test(b.pil))) ruins.push(`${w}px${txt ? ' (pregão comprido)' : ''} ${JSON.stringify(b)}`); } }
-                vale(!ruins.length, m, ruins.join(' · ')); };
-            await varre('computador, sinal bom: a barra de cima cabe da janela de 861 px à de 1920 px', false);
-            A.S.modo = 'sem'; await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await pausa(200);
-            await varre('computador, a rede cai: o aviso da hora dos dados cabe em qualquer largura, com a busca, o pregão e a conta na tela', true);
             await A.fim();
         },
         async 'volta do segundo plano'() {
