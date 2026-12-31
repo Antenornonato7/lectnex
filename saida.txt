@@ -1,0 +1,118 @@
+ok   a página só libera a pasta do noticiário, e nada mais desse endereço
+ok   lista do dia da mais nova para a mais velha
+ok   nenhum título repetido
+ok   número do Caged com esperado, anterior e reação
+ok   dado de importância baixa fica só na agenda
+ok   texto de investimento de longo prazo fica fora
+ok   em inglês só o que é de alto impacto
+ok   português com "as" não vira inglês
+ok   a mesma notícia em dois veículos é uma linha só, na hora da primeira; endereço estranho não entra
+ok   as quatro que mais puxam para cada lado, da mais forte para a mais fraca, em pontos
+ok   sem dado, o quadro não inventa número
+ok   juro em pontos percentuais e dia comum medido em 60 pregões
+ok   computador: o resumo saiu e o resto da Central ficou
+ok   computador: no mesmo lugar: depois dos cartões do dia e antes de Suas áreas
+ok   computador: mostra a hora da última leitura
+ok   computador: lista curta de início
+ok   computador: nada sobra na largura nem texto quebrado: aberta
+ok   computador: liga a voz
+ok   computador: notícia nova de alto impacto entra sozinha, em vermelho
+ok   computador: a voz lê só a nova de alto impacto
+ok   computador: as outras novas levam a marca NOVA
+ok   computador: nada sobra na largura nem texto quebrado: com notícia nova
+ok   computador: tocar na notícia abre número, reação de 30 min e aviso
+ok   computador: lá fora: sete cotações com variação e barra
+ok   computador: quem puxa o Ibovespa: quatro de cada lado, com link para a ação
+ok   computador: o gráfico pequeno saiu e nada ali é sinal
+ok   computador: nada sobra na largura nem texto quebrado: com a notícia aberta
+ok   computador: filtro WIN
+ok   computador: filtro Alto impacto
+ok   computador: Ver todas abre o dia inteiro
+ok   computador: nada sobra na largura nem texto quebrado: todas
+ok   computador: Mostrar menos
+ok   computador: botões com altura para o dedo
+ok   computador: a matéria abre em outra aba
+ok   computador: com a voz ligada, segue lendo nas outras telas
+ok   computador: com a voz desligada, para fora da Central
+ok   computador: sem o ao vivo usa a reserva e avisa que está atrasado
+ok   computador: sem rede nenhuma: aviso no cartão
+ok   computador: à noite, mostra há quanto tempo a cotação está parada
+ok   computador: nada sobra na largura nem texto quebrado: à noite
+ok   computador: sem cotação: o quadro avisa e as notícias continuam
+ok   computador: dia sem notícia: as do último pregão, com a data e sem "agora"
+ok   computador: sem pregão, o quadro mostra o último dia, com a data
+ok   computador: nada sobra na largura nem texto quebrado: dia sem pregão
+ok   computador: largura 820: sem rolagem para o lado
+ok   computador: largura 1100: sem rolagem para o lado
+ok   computador: largura 1920: sem rolagem para o lado
+ok   computador: largura 1920: o quadro ocupa a altura toda da lista
+ok   computador: largura 2540: sem rolagem para o lado
+ok   computador: largura 2540: o quadro ocupa a altura toda da lista
+ok   android: o resumo saiu e o resto da Central ficou
+ok   android: no mesmo lugar: depois dos cartões do dia e antes de Suas áreas
+ok   android: mostra a hora da última leitura
+ok   android: lista curta de início
+ok   android: nada sobra na largura nem texto quebrado: aberta
+ok   android: liga a voz
+ok   android: notícia nova de alto impacto entra sozinha, em vermelho
+ok   android: a voz lê só a nova de alto impacto
+ok   android: as outras novas levam a marca NOVA
+ok   android: nada sobra na largura nem texto quebrado: com notícia nova
+ok   android: tocar na notícia abre número, reação de 30 min e aviso
+ok   android: lá fora: sete cotações com variação e barra
+ok   android: quem puxa o Ibovespa: quatro de cada lado, com link para a ação
+ok   android: o gráfico pequeno saiu e nada ali é sinal
+ok   android: nada sobra na largura nem texto quebrado: com a notícia aberta
+ok   android: filtro WIN
+ok   android: filtro Alto impacto
+ok   android: Ver todas abre o dia inteiro
+ok   android: nada sobra na largura nem texto quebrado: todas
+ok   android: Mostrar menos
+ok   android: botões com altura para o dedo
+ok   android: a matéria abre em outra aba
+ok   android: os cinco filtros cabem na tela
+ok   android: com a voz ligada, segue lendo nas outras telas
+ok   android: com a voz desligada, para fora da Central
+ok   android: sem o ao vivo usa a reserva e avisa que está atrasado
+ok   android: sem rede nenhuma: aviso no cartão
+ok   android: à noite, mostra há quanto tempo a cotação está parada
+ok   android: nada sobra na largura nem texto quebrado: à noite
+ok   android: sem cotação: o quadro avisa e as notícias continuam
+ok   android: dia sem notícia: as do último pregão, com a data e sem "agora"
+ok   android: sem pregão, o quadro mostra o último dia, com a data
+ok   android: nada sobra na largura nem texto quebrado: dia sem pregão
+ok   iphone: o resumo saiu e o resto da Central ficou
+ok   iphone: no mesmo lugar: depois dos cartões do dia e antes de Suas áreas
+ok   iphone: mostra a hora da última leitura
+ok   iphone: lista curta de início
+ok   iphone: nada sobra na largura nem texto quebrado: aberta
+ok   iphone: liga a voz
+ok   iphone: notícia nova de alto impacto entra sozinha, em vermelho
+ok   iphone: a voz lê só a nova de alto impacto
+ok   iphone: as outras novas levam a marca NOVA
+ok   iphone: nada sobra na largura nem texto quebrado: com notícia nova
+ok   iphone: tocar na notícia abre número, reação de 30 min e aviso
+ok   iphone: lá fora: sete cotações com variação e barra
+ok   iphone: quem puxa o Ibovespa: quatro de cada lado, com link para a ação
+ok   iphone: o gráfico pequeno saiu e nada ali é sinal
+ok   iphone: nada sobra na largura nem texto quebrado: com a notícia aberta
+ok   iphone: filtro WIN
+ok   iphone: filtro Alto impacto
+ok   iphone: Ver todas abre o dia inteiro
+ok   iphone: nada sobra na largura nem texto quebrado: todas
+ok   iphone: Mostrar menos
+ok   iphone: botões com altura para o dedo
+ok   iphone: a matéria abre em outra aba
+ok   iphone: os cinco filtros cabem na tela
+ok   iphone: com a voz ligada, segue lendo nas outras telas
+ok   iphone: com a voz desligada, para fora da Central
+ok   iphone: sem o ao vivo usa a reserva e avisa que está atrasado
+ok   iphone: sem rede nenhuma: aviso no cartão
+ok   iphone: à noite, mostra há quanto tempo a cotação está parada
+ok   iphone: nada sobra na largura nem texto quebrado: à noite
+ok   iphone: sem cotação: o quadro avisa e as notícias continuam
+ok   iphone: dia sem notícia: as do último pregão, com a data e sem "agora"
+ok   iphone: sem pregão, o quadro mostra o último dia, com a data
+ok   iphone: nada sobra na largura nem texto quebrado: dia sem pregão
+tudo certo
+fotos prontas
