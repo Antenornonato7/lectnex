@@ -22,4 +22,7 @@ Falha de prévia não pode mandar e-mail ao Antenor: o Gmail dele recebe só fal
 - **Se a do robô for mais antiga que o seu disparo, o teste não rodou:** o GitHub recusou o repasse (o workflow tenta 4 vezes) e a sua
   execução se cancelou com o aviso "NÃO rodou". Cancelada não vira e-mail, mas também não é resultado: dispare de novo. O aviso fica em
   `gh api repos/{owner}/{repo}/check-runs/<id do job repassar>/annotations --jq '.[]|[.title,.message]|@tsv'` (o id vem da lista de jobs acima).
+- **Saídas antigas:** as branches `previa-saida/...` não se apagam sozinhas, e a sessão do Claude não consegue apagar branch. Dispare
+  `faxina-branches.yml` na main: só lista o que apagaria; com `-F "inputs[apagar]=true"`, apaga. Sai a saída com 2 dias ou mais cuja
+  branch não existe mais ou já entrou na main (regra em `scripts/faxina_branches.sh`). Não apaga nenhuma outra branch.
 - **Alertas que têm de continuar chegando:** falhas na main, `vigia-dominios.yml` e `relogio.yml`. Não ponha este repasse neles.
