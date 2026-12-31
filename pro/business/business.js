@@ -40,7 +40,7 @@ function aplicar(o) {
   const t = (v, max) => typeof v === 'string' ? v.slice(0, max) : '', hm = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : null, ag = {};
   const pix = o.pix && typeof o.pix === 'object' && t(o.pix.chave, 77) && !/^\d{11}$|^\d{14}$/.test(o.pix.chave) ? {chave: t(o.pix.chave, 77), nome: t(o.pix.nome, 25), cidade: t(o.pix.cidade, 15)} : null;
   F.forEach(f => { const a = o.ag && o.ag[f.id]; if (a && typeof a === 'object' && hm(a.ini) && hm(a.fim) && a.ini < a.fim) ag[f.id] = {ini: a.ini, fim: a.fim, dias: (Array.isArray(a.dias) ? a.dias : []).filter(d => Number.isInteger(d) && d >= 0 && d <= 6).slice(0, 7)}; });
-  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null, din, pix, ag, assina: t(o.assina, 40), mei: o.mei === 's' || o.mei === 'n' ? o.mei : ''};   // assina = o nome que vai no combinado; mei = tem MEI? ('s', 'n' ou ainda não disse)
+  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null, din, pix, ag, assina: t(o.assina, 40), mei: o.mei === 's' || o.mei === 'n' || o.mei === 'c' ? o.mei : ''};   // assina = o nome que vai no combinado; mei = tem MEI? ('s', 'n' ou ainda não disse)
 }
 function save() { S.upd = Date.now(); if (VER) return; if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
 function gravaItens() { if (VER) return; if (!lsSet(KI, JSON.stringify(I))) aviso('Não consegui guardar neste aparelho'); }
