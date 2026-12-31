@@ -73,7 +73,7 @@ function resumo(f) {
     ${linhas || '<p class="peq">Nenhum dia fechado neste mês.</p>'}</section>
     ${rec ? `<section class="cartao" aria-label="${esc(f.cob.titulo)}"><div class="lin"><span><b>${esc(f.cob.titulo)}${f.cob.titulo === 'A receber' ? '' : ' a receber'}</b><small>${rec.n ? 'de ' + rec.n + (rec.n === 1 ? ' pessoa' : ' pessoas') : 'ninguém te deve agora'}</small></span><span class="v">${fmt(rec.total)}</span></div><button class="sec larga" data-a="cobAbrir">${rec.n ? 'Ver e cobrar' : esc(f.cob.novo)}</button></section>` : ''}
     ${cmb ? `<section class="cartao" aria-label="${esc(f.comb.titulo)}"><div class="lin"><span><b>${esc(f.comb.titulo)}</b><small>${cmb.n ? cmb.esp + (cmb.esp === 1 ? ' esperando o aceite' : ' esperando o aceite') + ' · ' + cmb.n + ' no total' : 'preço, datas e regras com o aceite do cliente'}</small></span></div><button class="sec larga" data-a="combAbrir">${cmb.n ? 'Ver os ' + esc(f.comb.uns) : esc(f.comb.novo)}</button></section>` : ''}
-    <div class="atalhos"><button class="sec" data-a="dinTela" data-t="guardar">Guardar e meta</button><button class="sec" data-a="dinTela" data-t="parar">E se eu parar um dia?</button></div>
+    <div class="atalhos"><button class="sec" data-a="dinTela" data-t="guardar">Guardar e meta</button><button class="sec" data-a="dinTela" data-t="parar">E se eu parar um dia?</button>${L.mods.extrato ? '<button class="sec tudo" data-a="extAbrir">Trazer o extrato do banco</button>' : ''}</div>
     ${f.din.nota ? `<p class="peq nota fora">${esc(f.din.nota)}</p>` : ''}`;
   return {faixa, corpo: `<div class="lado">${cartoes}</div><div class="acoes"><button class="pri" data-a="dinFechar">${hj ? 'Corrigir o dia de hoje' : esc(f.din.acao)}</button></div>`};
 }
@@ -187,10 +187,10 @@ document.addEventListener('keydown', ev => {
 return {
   nome: 'dinheiro',
   entrar: () => { ui.din = novo(); },
-  tela: f => ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f),
+  tela: f => L.mods.extrato && L.mods.extrato.ativo() ? L.mods.extrato.tela(f) : ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f),
   // a faixa "hoje" da tela inicial, com o número de verdade
   // abrir: o dia ou o turno que acabou de fechar cai direto no fechar o dia daquela data, já preenchido
-  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia, abrir: (f, dia) => { irParaDinheiro(f); ui.din = novo(); abrirForm(f, dia); const m = L.$('main'); if (m) m.scrollTop = 0; }},
+  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia, sabe, guarda: f => guardaDia(cfg(f)), abrir: (f, dia) => { irParaDinheiro(f); ui.din = novo(); abrirForm(f, dia); const m = L.$('main'); if (m) m.scrollTop = 0; }},
   hoje: f => { const hj = itens.pega(idDia(f, hoje())); return hj ? ['Hoje: ' + (hj.qtd ? qtdTxt(f, hj.qtd) + ' · ' : '') + 'sobrou ' + fmt(sobra(hj)), 'Ver'] : ['Hoje ainda não fechou', f.din.acao]; }
 };
 });

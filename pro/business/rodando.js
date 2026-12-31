@@ -137,7 +137,7 @@ function diaTela(f) {
   if (!j) { const hj = jors(f).filter(x => x.dia === hoje()), km = hj.reduce((s, x) => s + (x.km || 0), 0), ent = hj.reduce((s, x) => s + entrou(x), 0), t = hj.reduce((s, x) => s + total(x), 0);
     return {faixa: `<p class="rot">Meu dia</p><p class="num${hj.length && km && ent ? '' : ' txt'}">${hj.length && km && ent ? fmtKm(ent / km) : hj.length ? fmt(ent) : 'Parado'}</p><p class="sub">${hj.length ? (km && ent ? 'por km hoje · ' : 'hoje · ') + dur(t) + ' de dia' : 'Toque em Começar o dia. As horas contam sozinhas.'}</p>${svg(f.menu[1][1], 'motivo')}`,
       corpo: `<div class="lado"><section class="cartao" aria-label="Meu dia">${hj.length ? `<h2>Hoje</h2><div class="kpis"><div class="kpi"><b>${milhar(km)} km</b><small>rodados</small></div><div class="kpi"><b>${dur(t)}</b><small>de dia</small></div><div class="kpi"><b>${cheio(ent)}</b><small>entrou</small></div></div>`
-        : '<p>Com o dia aberto, você anota o que entrou em cada aplicativo e os km. No fim, o Fechar o dia já vem preenchido.</p>'}</section></div>
+        : '<p>Com o dia aberto, você anota o que entrou em cada aplicativo e os km. No fim, o Fechar o dia já vem preenchido.</p>'}</section>${cartaoQuando(f)}</div>
       <div class="acoes"><button class="pri" data-a="rodComecar">${hj.length ? 'Abrir o dia de novo' : 'Começar o dia'}</button>${L.tira(f)}</div>`}; }
   const ent = entrou(j), km = j.km || 0, pk = km && ent ? ent / km : 0, alvo = m ? m.mes / (d.dias || 22) : 0;
   return {faixa: `<p class="rot">Dia aberto desde ${j.dia === hoje() ? 'as ' : diaCurto(j.dia) + ', '}${hm(j.ini)}</p><p class="num">${pk ? fmtKm(pk) : fmt(ent)}</p><p class="sub">${pk ? 'por km hoje' + (m ? pk >= m.min ? ' · acima do seu mínimo' : ' · abaixo do seu mínimo de ' + fmtKm(m.min) : '') : ent ? 'entrou até agora · falta dizer os km' : 'Anote o que entrar. As horas contam sozinhas.'}</p>${svg(f.menu[1][1], 'motivo')}`,
@@ -253,11 +253,55 @@ function doDia(f, dia) {
   const ent = js.reduce((s, j) => s + entrou(j), 0), km = js.reduce((s, j) => s + (j.km || 0), 0), n = js.reduce((s, j) => s + vezes(j), 0), m = meuMinimo(f), gas = m && km ? Math.round(km * m.comb / 100) * 100 : 0;
   return f.id === 'motorista' ? {ent, qtd: km, gas, txt: milhar(km) + ' km e ' + fmt(ent) + ' do seu dia' + (gas ? ', combustível estimado em ' + fmt(gas) : '')} : {ent, qtd: n, txt: n + ' ' + (n === 1 ? 'entrega' : 'entregas') + ' (' + fmt(ent) + ') do turno'};
 }
+/* ---------- quando rende mais ("Vale ligar o app agora?") e quanto cada aplicativo rende ----------
+   Conta feita só com os dias e turnos que a pessoa fechou: não lê os aplicativos, não usa GPS e não prevê demanda. */
+const FAIXAS = [['Madrugada', 0, 6], ['Manhã', 6, 11], ['Almoço', 11, 14], ['Tarde', 14, 18], ['Noite', 18, 24]];
+const faixaDe = h => FAIXAS.findIndex(x => h >= x[1] && h < x[2]);
+const SEMP = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+// espalha o que entrou em cada dia ou turno pelas horas em que a pessoa esteve na rua (almoço e abastecer ficam de fora)
+function quando(f) {
+  const lim = Date.now() - 60 * 864e5, js = jors(f).filter(j => j.fim && j.ini >= lim && entrou(j) > 0 && j.fim - j.ini >= 1800000 && j.fim - j.ini < 20 * 3600000), cel = {}; let H = 0, E = 0;
+  js.forEach(j => { const fol = pausas(j).filter(p => p[2] === 'a' || p[2] === 'b'), ps = [];
+    for (let t = j.ini; t < j.fim; t += 900000) { const meio = Math.min(t + 450000, j.fim - 1); if (!fol.some(p => meio >= p[0] && meio < p[1])) ps.push(meio); }
+    if (!ps.length) return; const cada = entrou(j) / ps.length;
+    ps.forEach(t => { const d = new Date(t), fx = faixaDe(d.getHours()), k = d.getDay() + '-' + fx, c = cel[k] || (cel[k] = {dia: d.getDay(), fx, h: 0, ent: 0}); c.h += 0.25; c.ent += cada; H += 0.25; E += cada; }); });
+  const junta = k => { const m = {}; Object.values(cel).forEach(c => { const x = m[c[k]] || (m[c[k]] = {k: c[k], h: 0, ent: 0}); x.h += c.h; x.ent += c.ent; }); return Object.values(m).filter(x => x.h >= 3).map(x => Object.assign(x, {ph: x.ent / x.h})).sort((a, b) => b.ph - a.ph); };
+  const ag = new Date(), fx = faixaDe(ag.getHours()), c = cel[ag.getDay() + '-' + fx], dias = junta('dia'), fxs = junta('fx');
+  // agora: primeiro o dia e o horário juntos; se rodou pouco assim, só o horário; depois, só o dia
+  const agora = c && c.h >= 2 ? {ph: c.ent / c.h, de: SEMP[ag.getDay()].toLowerCase() + ', ' + FAIXAS[fx][0].toLowerCase()} : fxs.find(x => x.k === fx) ? {ph: fxs.find(x => x.k === fx).ph, de: FAIXAS[fx][0].toLowerCase()} : dias.find(x => x.k === ag.getDay()) ? {ph: dias.find(x => x.k === ag.getDay()).ph, de: SEMP[ag.getDay()].toLowerCase()} : null;
+  return {n: js.length, media: H ? E / H : 0, dias, fxs, agora, ag: SEMP[ag.getDay()].toLowerCase() + ', ' + FAIXAS[fx][0].toLowerCase()};
+}
+function cartaoQuando(f) {
+  const q = quando(f), uns = f.id === 'motorista' ? 'dias' : 'turnos';
+  if (q.n < 5) return `<section class="cartao" aria-label="Vale ligar o app agora?"><h2>Vale ligar o app agora?</h2><p class="peq">Feche mais ${5 - q.n} ${5 - q.n === 1 ? uns.slice(0, -1) : uns} anotando o que entrou. Aí aparece aqui em que dia e horário você ganha mais por hora.</p></section>`;
+  const a = q.agora, dif = a ? Math.round((a.ph / q.media - 1) * 100) : 0, lin = (nome, x) => `<div class="lin"><span><b>${nome}</b><small>${Math.round(x.h)} horas na rua</small></span><span class="v">${cheioC(x.ph)}/h</span></div>`;
+  const r = !a ? ['Ainda não sei', 'al', 'Você rodou pouco neste horário (' + q.ag + ') para comparar.'] : dif >= 8 ? ['Vale', 'ok', 'Neste horário (' + a.de + ') você costuma fazer ' + cheioC(a.ph) + ' por hora: ' + dif + '% acima da sua média.'] : dif <= -8 ? ['Costuma render menos', 'neg', 'Neste horário (' + a.de + ') você costuma fazer ' + cheioC(a.ph) + ' por hora: ' + -dif + '% abaixo da sua média.'] : ['Na média', 'al', 'Neste horário (' + a.de + ') você costuma fazer ' + cheioC(a.ph) + ' por hora, perto da sua média.'];
+  return `<section class="cartao" aria-label="Vale ligar o app agora?"><h2>Vale ligar o app agora? <span class="chip ${r[1]}">${r[0]}</span></h2><p>${esc(r[2])}</p>
+    <p class="sub2">Sua média: ${cheioC(q.media)} por hora</p>
+    ${q.fxs.length ? `<p class="sub2">Horários que mais rendem</p>${q.fxs.slice(0, 3).map(x => lin(FAIXAS[x.k][0] + ' (' + FAIXAS[x.k][1] + 'h às ' + FAIXAS[x.k][2] + 'h)', x)).join('')}` : ''}
+    ${q.dias.length ? `<p class="sub2">Dias que mais rendem</p>${q.dias.slice(0, 3).map(x => lin(SEMP[x.k], x)).join('')}` : ''}
+    <p class="peq nota">Feito com os seus ${q.n} ${uns} fechados dos últimos 60 dias. Não lê os aplicativos nem adivinha a demanda: mostra o que já aconteceu com você.</p></section>`;
+}
+function porApp(f) {
+  const lim = Date.now() - 30 * 864e5, m = {};
+  jors(f).filter(j => j.fim && j.ini >= lim && vezes(j) > 0).forEach(j => { const h = Math.max(0, total(j) - folga(j)) / 3600000, nv = vezes(j);
+    (j.apps || []).forEach(a => { if (!(a[1] > 0)) return; const x = m[a[0]] || (m[a[0]] = {nome: a[0], n: 0, ent: 0, h: 0}); x.n += a[1]; x.ent += a[2] || 0; x.h += h * a[1] / nv; }); });
+  return Object.values(m).map(x => Object.assign(x, {ph: x.h > 0.05 ? x.ent / x.h : 0, pe: x.ent / x.n})).sort((a, b) => b.ph - a.ph);
+}
+function appsTela(f) {
+  const l = porApp(f), u = UM[f.id], fim = `<div class="acoes"><button class="pri" data-a="tab" data-i="0">Ir para o ${esc(f.menu[0][0].toLowerCase())}</button>${L.tira(f)}</div>`;
+  if (!l.length) return {faixa: `<p class="rot">${esc(f.menu[ui.tab][0])}</p><p class="num txt">Sem turnos ainda</p><p class="sub">Feche um turno anotando o que entrou em cada aplicativo. A comparação aparece aqui.</p>${svg(f.menu[ui.tab][1], 'motivo')}`, corpo: `<div class="lado">${cartaoQuando(f)}</div>${fim}`};
+  const max = Math.max(...l.map(x => x.ph)) || 1;
+  return {faixa: `<p class="rot">Rende mais por hora</p><p class="num txt">${esc(l[0].nome)}</p><p class="sub">${cheioC(l[0].ph)} por hora · últimos 30 dias</p>${svg(f.menu[ui.tab][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="Por aplicativo"><h2>Por aplicativo, nos últimos 30 dias</h2>${l.map(x => `<div class="rende"><div class="lin"><span><b>${esc(x.nome)}</b><small>${x.n} ${x.n === 1 ? u[0] : u[1]} · ${cheioC(x.pe)} por ${u[0]} · ${cheio(x.ent)} no total</small></span><span class="v">${cheioC(x.ph)}/h</span></div><div class="prog" role="img" aria-label="${Math.round(x.ph / max * 100)}% do melhor"><i style="width:${(x.ph / max * 100).toFixed(1)}%"></i></div></div>`).join('')}
+      <p class="peq nota">O tempo de cada turno, contando o parado, é dividido entre os aplicativos pelo número de ${u[1]}. Almoço e abastecer ficam de fora.</p></section>${cartaoQuando(f)}</div>${fim}`};
+}
 const entrar = () => { ui.rod = null; };
 const telas = {app: telaApp, hora: telaHora};
 return [
   {nome: 'minimo', entrar, tela: f => { const s = st(); return s.tela === 'numeros' ? numeros(f, s.comeco) : minInicio(f); }, doDia, u: {minimo: meuMinimo}},
   {nome: 'jornada', entrar, tela: f => (telas[st().tela] || diaTela)(f)},
-  {nome: 'turno', entrar, tela: f => ({app: telaApp, hora: telaHora, comeco: turnoComeco, resumo: turnoResumo}[st().tela] || turnoTela)(f)}
+  {nome: 'turno', entrar, tela: f => ({app: telaApp, hora: telaHora, comeco: turnoComeco, resumo: turnoResumo}[st().tela] || turnoTela)(f)},
+  {nome: 'apps', entrar, tela: appsTela}
 ];
 });

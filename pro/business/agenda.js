@@ -77,7 +77,7 @@ const confirma = (m, w) => `Oi, ${m.nome.split(' ')[0]}! Confirmando ${w.conf} $
 function agVer(f) {
   const st = ag(), w = f.ag, m = itens.pega(st.id); if (!m) { st.tela = 'dia'; return agDia(f); }
   const chegou = m.dia <= hoje(), msg = confirma(m, w), link = `href="${esc(zap(m.tel, msg.replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener"`;
-  const faixa = `<button class="volta" data-a="agVoltar">‹ ${esc(f.menu[w.tab][0])}</button><p class="rot">${diaCurto(m.dia)}${w.dur >= 480 && m.min >= 480 ? '' : ' · ' + hm(emMin(m.hora))}</p><p class="num txt">${esc(m.nome)}</p><p class="sub">${esc([m.oque, dur(m.min || w.dur), m.valor ? fmt(m.valor) : ''].filter(Boolean).join(' · '))}</p>`;
+  const faixa = `<button class="volta" data-a="agVoltar">‹ ${esc(f.menu[w.tab][0])}</button><p class="rot">${diaCurto(m.dia)}${w.dur >= 480 && m.min >= 480 ? '' : ' · ' + hm(emMin(m.hora))}</p><p class="num txt">${esc(m.nome)}</p><p class="sub">${esc([m.oque, dur(m.min || w.dur), m.valor ? fmt(m.valor) : L.mods.saldo ? L.mods.saldo.u.txt(f, m.nome) : ''].filter(Boolean).join(' · '))}</p>`;
   let cartao, pri;
   if (m.st === 'feito') { cartao = `<p class="estado">Feito. ${m.pago ? (m.valor ? 'Recebido: entra como sugestão no fechar o dia de ' + quando(m.dia) + '.' : '') : 'Ficou para receber depois: está em ' + esc(f.cob.titulo) + '.'}</p><button class="sec larga" data-a="agDesfaz">Desfazer</button>`; pri = `<button class="pri" data-a="agVoltar">Voltar</button>`; }
   else if (m.st === 'faltou') { cartao = `<p class="estado">${esc(w.quem)} faltou.</p><button class="sec larga" data-a="agRemarcar">Remarcar</button><button class="sec larga" data-a="agDesfaz">Desfazer</button>`; pri = `<button class="pri" data-a="agVoltar">Voltar</button>`; }
@@ -116,7 +116,8 @@ Object.assign(A, {
     if (tel === null) return L.aviso('WhatsApp com DDD: 10 ou 11 números.');
     const s = servicos(f).find(x => x.nome.toLowerCase() === oque.toLowerCase());
     ({nome, tel} = R.conhece(f, nome, tel));                                       // quem é marcado entra sozinho na lista; o WhatsApp já conhecido vem junto
-    const base = {prof: f.id, hora, min, nome, tel, oque, local, valor: valor || (s ? s.preco : 0), st: ant ? ant.st || '' : '', pago: ant ? !!ant.pago : false, cob: ant ? ant.cob || '' : ''};
+    const doPacote = !valor && L.mods.saldo && L.mods.saldo.u.tem(f, nome);                // aluno com pacote: a aula sem valor sai do saldo
+    const base = {prof: f.id, hora, min, nome, tel, oque, local, valor: valor || (doPacote ? 0 : s ? s.preco : 0), st: ant ? ant.st || '' : '', pago: ant ? !!ant.pago : false, cob: ant ? ant.cob || '' : ''};
     const bate = doDia(f, fo.dia).find(m => m.id !== st.id && m.st !== 'faltou' && emMin(m.hora) < emMin(hora) + min && emMin(hora) < emMin(m.hora) + (m.min || w.dur));
     const id = st.id || novoId('marc', f); itens.poe(id, 'marc', Object.assign({id, dia: fo.dia}, base));
     let extra = 0; if (!ant && w.rep && fo.rep) for (let k = 1; k <= 4; k++) { const i2 = novoId('marc', f); itens.poe(i2, 'marc', Object.assign({id: i2, dia: mais(fo.dia, 7 * k)}, base)); extra++; }

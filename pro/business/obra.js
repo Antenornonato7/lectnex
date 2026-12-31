@@ -47,6 +47,10 @@ async function poeFoto(o, e, arq) {
   (FOTOS[o.id] = FOTOS[o.id] || []).push({id: x.id, etapa: x.etapa, dia: x.dia, url: URL.createObjectURL(blob)}); redesenha(); L.aviso('Foto guardada neste aparelho');
 }
 async function tiraFotos(o, ids) { const l = (FOTOS[o.id] || []).filter(x => !ids || ids.includes(x.id)); try { await banco('readwrite', s => { l.forEach(x => s.delete(x.id)); }); } catch (e) {} l.forEach(x => URL.revokeObjectURL(x.url)); FOTOS[o.id] = (FOTOS[o.id] || []).filter(x => !l.includes(x)); }
+// a foto como o PDF aceita: JPEG. As guardadas já são; uma que não seja é convertida na hora
+async function paraJpeg(x) { const b = new Uint8Array(x.buf); if (window.LX_PDF.jpeg(b)) return b;
+  try { const bm = await createImageBitmap(new Blob([x.buf], {type: x.tipo || 'image/jpeg'})), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
+    const j = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82)), n = j && new Uint8Array(await j.arrayBuffer()); return n && window.LX_PDF.jpeg(n) ? n : null; } catch (e) { return null; } }
 const podeMandarFoto = () => { try { return !!(navigator.canShare && navigator.share && navigator.canShare({files: [new File(['x'], 'obra.jpg', {type: 'image/jpeg'})]})); } catch (e) { return false; } };
 const grade = (o, e, i, pode) => { const fs = fotosDe(o, e); return `<div class="fotos">${fs.map(x => `<button class="ft" data-a="obrFoto" data-id="${esc(x.id)}" style="background-image:url(${x.url})" aria-label="Foto de ${ddmm(x.dia)}: abrir"><span>${x.dia === hoje() ? 'Hoje' : ddmm(x.dia)}</span></button>`).join('')}${pode && fs.length < 12 ? `<label class="ft mais">+ Foto<input type="file" accept="image/*" class="obr-arq" data-et="${i}" hidden></label>` : ''}</div>`; };
 
@@ -115,8 +119,9 @@ function galeria(f) {   // aba Fotos: as fotos da obra aberta, etapa por etapa
   carrega(o); const n = fotosDe(o).length;
   return {faixa: `<p class="rot">${esc(o.titulo)}</p><p class="num">${n}</p><p class="sub">${n === 1 ? 'foto' : 'fotos'} · só neste aparelho</p>${svg(f.menu[1][1], 'motivo')}`,
     corpo: `<div class="lado">${o.etapas.map((e, i) => `<section class="cartao" aria-label="Etapa ${i + 1}"><h2>${i + 1}. ${esc(e.n)}${paga(e) ? ' <span class="chip ok">paga</span>' : ''}</h2>${grade(o, e, i, true)}</section>`).join('')}
-      <section class="cartao" aria-label="Sobre as fotos"><p class="peq">Fotografe só a obra, sem pessoas. As fotos não sobem para a conta: ficam neste aparelho, e cada uma pode ser apagada.</p></section></div>
-      <div class="acoes"><button class="pri" data-a="obrParaObra">Voltar para a obra</button></div>`};
+      <section class="cartao" aria-label="Sobre as fotos"><p class="peq">Fotografe só a obra, sem pessoas. As fotos não sobem para a conta: ficam neste aparelho, e cada uma pode ser apagada.</p>
+        ${n ? '<p class="peq nota">O álbum é um PDF montado aqui mesmo, com as fotos e o que foi feito em cada etapa. Você escolhe para quem mandar.</p>' : ''}</section></div>
+      <div class="acoes">${n ? `<button class="pri" data-a="obrAlbum">Fazer o álbum da obra${o.nome ? ' para ' + esc(primeiro(o.nome)) : ''}</button>` : '<button class="pri" data-a="obrParaObra">Voltar para a obra</button>'}</div>`};
 }
 
 /* ---------- ações ---------- */
@@ -159,22 +164,93 @@ Object.assign(A, {
     let c = e.cob && itens.pega(e.cob); if (!c) { const id = R.criar(f, {nome: o.nome || o.titulo, tel: o.tel, valor: e.v, motivo: o.titulo + ' · etapa ' + (i + 1) + ': ' + e.n, dia: hoje()}); c = itens.pega(id); }
     itens.poe(c.id, 'cob', Object.assign({}, c, {pago: true, pagoDia: hoje()})); muda(o, i, {s: 2, cob: c.id});
     const d = itens.pega(o.id), p = agora(d); paraInicio(p < 0 ? 'Recebido. A obra está toda paga.' : 'Recebido. ' + fmt(e.v) + ' entram no fechar o dia; agora é a etapa ' + (p + 1) + '.'); },
+  // o álbum: um PDF com as fotos e o que foi feito em cada etapa, montado no aparelho
+  obrAlbum: async () => {
+    const f = L.ficha(), s = st(), o = atual(f); if (!o || s.indo || !window.LX_PDF) return; s.indo = true; L.aviso('Montando o álbum…');
+    try {
+      const l = ((await banco('readonly', b => b.index('obra').getAll(o.id))) || []).sort((a, b) => a.id < b.id ? -1 : 1), data = d => ddmm(d) + '/' + d.slice(0, 4), partes = [];
+      for (let i = 0; i < o.etapas.length; i++) { const e = o.etapas[i], fs = l.filter(x => x.etapa === e.id), bs = []; if (!fs.length && !e.feito) continue;
+        for (const x of fs) { const b = await paraJpeg(x); if (b) bs.push(b); }
+        const ds = fs.map(x => x.dia).filter(Boolean).sort(), quando = ds.length ? 'Fotos de ' + data(ds[0]) + (ds[ds.length - 1] !== ds[0] ? ' a ' + data(ds[ds.length - 1]) : '') : '';
+        partes.push({titulo: 'Etapa ' + (i + 1) + ' de ' + o.etapas.length + ': ' + e.n, textos: [e.feito ? 'Feito: ' + e.feito + (/[.!?]$/.test(e.feito) ? '' : '.') : '', quando].filter(Boolean), fotos: bs}); }
+      const quem = L.S.assina || (L.S.pix ? L.S.pix.nome : ''), r = window.LX_PDF.album({titulo: o.titulo, rodape: o.titulo, partes,
+        linhas: [o.nome ? 'Cliente: ' + o.nome : '', quem ? 'Feito por: ' + quem : '', partes.length + ' de ' + o.etapas.length + (o.etapas.length === 1 ? ' etapa' : ' etapas') + ' com registro · álbum feito em ' + data(hoje())].filter(Boolean)});
+      const nome = 'album-' + (o.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'obra') + '.pdf', arq = new File([r.pdf], nome, {type: 'application/pdf'});
+      const mb = r.pdf.length / 1048576, pronto = 'Álbum pronto: ' + r.fotos + (r.fotos === 1 ? ' foto' : ' fotos') + ' em ' + r.paginas + (r.paginas === 1 ? ' página' : ' páginas') + (mb >= 1 ? ' (' + mb.toFixed(1).replace('.', ',') + ' MB)' : '') + '.';
+      let foi = false; try { if (navigator.canShare && navigator.share && navigator.canShare({files: [arq]})) { await navigator.share({files: [arq], title: 'Álbum da obra: ' + o.titulo}); foi = true; } } catch (er) { if (er && er.name === 'AbortError') { s.indo = false; return; } }
+      if (!foi) { const u = URL.createObjectURL(arq), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+      s.indo = false; L.aviso(pronto + (foi ? '' : ' Está nos seus downloads: é só anexar na conversa.'));
+    } catch (er) { s.indo = false; L.aviso('Não consegui montar o álbum neste aparelho.'); }
+  },
   obrFoto: el => { const s = st(); s.foto = el.dataset.id; s.apagar = false; L.render(); topo(); },
   obrFotoSai: () => { const s = st(); s.foto = null; s.apagar = false; L.render(); topo(); },
   obrFotoApagar: () => { st().apagar = true; redesenha(); }, obrFotoApagarNao: () => { st().apagar = false; redesenha(); },
   obrFotoApagarSim: async () => { const s = st(), o = atual(L.ficha()); if (o) await tiraFotos(o, [s.foto]); s.foto = null; s.apagar = false; L.render(); topo(); L.aviso('Foto apagada'); },
   obrApagar: () => { st().apagar = true; redesenha(); }, obrApagarNao: () => { st().apagar = false; redesenha(); },
-  obrApagarSim: async () => { const f = L.ficha(), o = atual(f); if (o) { await tiraFotos(o); itens.tira(o.id); } st().id = null; paraInicio('Obra apagada, com as fotos'); }
+  obrApagarSim: async () => { const f = L.ficha(), o = atual(f); if (o) { await tiraFotos(o); mats(f, o).forEach(m => itens.tira(m.id)); itens.tira(o.id); } st().id = null; paraInicio('Obra apagada, com as fotos'); }
 });
 document.addEventListener('change', ev => { const e = ev.target, f = L.ficha(); if (!f || !ui.obr) return;
   if (e.classList && e.classList.contains('obr-arq')) { const o = atual(f), et = o && o.etapas[+e.dataset.et || 0], arq = e.files && e.files[0]; e.value = ''; if (et && arq) poeFoto(o, et, arq); }
   else if (e.id === 'obr-feito') { const o = atual(f), i = st().et; if (o && o.etapas[i]) muda(o, i, {feito: so(e.value, 120).replace(/\.+$/, '')}); } });
+
+/* ---------- Material: a lista do que comprar e quem pagou ----------
+   Cada item é da obra aberta. Comprado, diz quem pagou: a cliente (só fica anotado) ou o pedreiro (vira valor a cobrar).
+   Registro: 'mat' {obra, nome, qtd, valor, st: 0 falta | 1 comprado, quem: 'c' cliente | 'e' eu, cob}. */
+const sm = () => ui.mat || (ui.mat = {tela: '', id: null, form: null, apagar: false, n: '', q: ''});
+ESTADOS.mat = () => ui.mat;
+const mats = (f, o) => doProf('mat', f).filter(m => m.obra === o.id && m.nome).sort((a, b) => (a.upd || 0) - (b.upd || 0));
+const cobDe = m => m.cob ? itens.pega(m.cob) : null;
+const aCobrar = l => l.filter(m => m.st === 1 && m.quem === 'e' && m.valor > 0 && !cobDe(m));
+const soma = l => l.reduce((t, m) => t + (m.valor || 0), 0);
+const listaTxt = (o, l) => `Oi${o.nome ? ', ' + primeiro(o.nome) : ''}! Material que falta para ${o.titulo}:\n${l.map(m => '- ' + m.nome + (m.qtd ? ': ' + m.qtd : '')).join('\n')}`;
+function matInicio(f) {
+  const o = atual(f), s = sm(); if (!o) return {faixa: `<p class="rot">${esc(f.menu[ui.tab][0])}</p><p class="num txt">Nenhuma obra</p><p class="sub">Abra a primeira obra e a lista de material dela aparece aqui.</p>${svg(f.menu[ui.tab][1], 'motivo')}`, corpo: `<div class="acoes"><button class="pri" data-a="obrParaObra">Abrir a obra</button></div>`};
+  const l = mats(f, o), falta = l.filter(m => m.st !== 1), comp = l.filter(m => m.st === 1), meu = aCobrar(l), vm = soma(meu), rec = (f.menu.find(m => m[4] === 'receber') || ['Receber'])[0];
+  const estado = m => m.quem === 'c' ? 'a cliente pagou' : cobDe(m) ? cobDe(m).pago ? 'você pagou · já recebeu' : 'você pagou · está em ' + rec : m.valor ? 'você pagou · falta cobrar' : 'você pagou';
+  return {faixa: `<p class="rot">${esc(o.titulo)}</p><p class="num${vm || falta.length ? '' : ' txt'}">${vm ? fmt(vm) : falta.length ? falta.length : l.length ? 'Tudo comprado' : 'Lista vazia'}</p><p class="sub">${vm ? 'do seu bolso · falta cobrar' + (o.nome ? ' de ' + esc(primeiro(o.nome)) : '') : falta.length ? (falta.length === 1 ? 'item' : 'itens') + ' para comprar' : l.length ? comp.length + (comp.length === 1 ? ' item comprado' : ' itens comprados') : 'Ponha o que a obra precisa. Dá para mandar a lista para a cliente.'}</p>${svg(f.menu[ui.tab][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="Falta comprar"><h2>Falta comprar</h2>${falta.map(m => `<button class="lin ckb" data-a="matItem" data-id="${esc(m.id)}"><span><b>${esc(m.nome)}</b>${m.qtd ? `<small>${esc(m.qtd)}</small>` : ''}</span><span class="v">comprei ›</span></button>`).join('') || '<p class="peq">Nada na lista.</p>'}
+        <div class="dois nv"><label>Item<input id="mat-n" data-g autocomplete="off" enterkeyhint="next" maxlength="50" value="${esc(s.n)}" placeholder="cimento"></label><label>Quanto<input id="mat-q" data-g autocomplete="off" enterkeyhint="done" maxlength="20" value="${esc(s.q)}" placeholder="10 sacos"></label></div>
+        <button class="sec larga" data-a="matPor">Pôr na lista</button></section>
+      ${comp.length ? `<section class="cartao" aria-label="Comprado"><h2>Comprado${soma(comp) ? ' · ' + fmt(soma(comp)) : ''}</h2>${comp.map(m => `<button class="lin dia" data-a="matItem" data-id="${esc(m.id)}"><span><b>${esc(m.nome)}</b><small>${m.qtd ? esc(m.qtd) + ' · ' : ''}${estado(m)}</small></span><span class="v">${m.valor ? fmt(m.valor) : ''} ›</span></button>`).join('')}</section>` : ''}</div>
+      <div class="acoes">${vm ? `<button class="pri" data-a="matCobrar">Cobrar ${fmt(vm)} de material</button>` : falta.length ? `<a class="pri" href="${esc(zap(o.tel, listaTxt(o, falta)))}" target="_blank" rel="noopener">Mandar a lista${o.nome ? ' para ' + esc(primeiro(o.nome)) : ''}</a>` : '<button class="pri" data-a="obrParaObra">Voltar para a obra</button>'}
+        ${vm && falta.length ? `<a class="hoje" href="${esc(zap(o.tel, listaTxt(o, falta)))}" target="_blank" rel="noopener"><span>Falta comprar ${falta.length} ${falta.length === 1 ? 'item' : 'itens'}</span><b>Mandar a lista ›</b></a>` : L.tira(f)}</div>`};
+}
+function matForm(f) {
+  const s = sm(), fo = s.form, m = itens.pega(s.id), o = atual(f);
+  return {compacta: true, faixa: `<button class="volta" data-a="matInicio">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">${m && m.st === 1 ? 'Comprado' : 'Comprei'}</p><p class="num txt">${esc(so(fo.nome, 22))}</p><p class="sub">quanto custou e quem pagou</p>`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="Item">${campo('mat', 'nome', 'Item', fo.nome, {txt: 1})}${campo('mat', 'qtd', 'Quanto', fo.qtd, {txt: 1, ex: '10 sacos'})}${campo('mat', 'valor', 'Quanto custou', fo.valor, {modo: 'decimal', ex: '0', fim: 1})}
+        <p class="sub2">Quem pagou</p><div class="seg n2"><button data-a="matQuem" data-q="c"${fo.quem === 'c' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${o && o.nome ? esc(primeiro(o.nome)) + ' pagou' : 'A cliente pagou'}</button><button data-a="matQuem" data-q="e"${fo.quem === 'e' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>Eu paguei</button></div>
+        <p class="peq nota">${fo.quem === 'e' ? 'O que você pagou do bolso vira valor a cobrar.' : 'Fica só anotado: não entra na sua conta.'}</p>
+        ${m && m.st === 1 ? '<button class="link" data-a="matFalta">Ainda falta comprar</button>' : ''}${apagarBloco(s, 'este item', 'matApagar')}</section></div>
+      <div class="acoes"><button class="pri" data-a="matSalvar">Guardar como comprado</button></div>`};
+}
+const matVolta = msg => { const s = sm(); s.tela = ''; s.id = null; s.form = null; s.apagar = false; ui.ocupado = false; L.render(); topo(); if (msg) L.aviso(msg); };
+Object.assign(A, {
+  matInicio: () => matVolta(),
+  matPor: () => { const f = L.ficha(), o = atual(f), s = sm(), nome = so(s.n, 50), qtd = so(s.q, 20); if (!o) return; if (!nome) { const e = L.$('#mat-n'); if (e) e.focus(); return L.aviso('Diga o item.'); }
+    const id = novoId('mat', f); itens.poe(id, 'mat', {id, prof: f.id, obra: o.id, nome, qtd, valor: 0, st: 0, quem: '', cob: ''}); s.n = s.q = ''; redesenha(); const e = L.$('#mat-n'); if (e) e.focus(); },
+  matItem: el => { const m = itens.pega(el.dataset.id), s = sm(); if (!m) return; s.tela = 'item'; s.id = m.id; s.apagar = false; s.form = {nome: m.nome, qtd: m.qtd || '', valor: txtDin(m.valor || 0), quem: m.quem || 'e'}; ui.ocupado = true; L.render(); topo(); const e = L.$('#mat-valor'); if (e && m.st !== 1) e.focus(); },
+  matQuem: el => { sm().form.quem = el.dataset.q; redesenha(); },
+  matSalvar: () => { const s = sm(), fo = s.form, m = itens.pega(s.id), nome = so(fo.nome, 50), valor = lerDin(fo.valor || ''); if (!m) return matVolta();
+    if (!nome) return L.aviso('Diga o item.'); if (valor === null) { const e = L.$('#mat-valor'); if (e) e.focus(); return L.aviso('Confira o valor: só números e vírgula.'); }
+    if (fo.quem === 'e' && !(valor > 0)) { const e = L.$('#mat-valor'); if (e) e.focus(); return L.aviso('Diga quanto custou, para entrar no que você tem a cobrar.'); }
+    itens.poe(m.id, 'mat', Object.assign({}, m, {nome, qtd: so(fo.qtd, 20), valor: valor || 0, st: 1, quem: fo.quem})); matVolta('Comprado'); },
+  matFalta: () => { const s = sm(), m = itens.pega(s.id); if (m) itens.poe(m.id, 'mat', Object.assign({}, m, {st: 0, quem: '', cob: ''})); matVolta('Voltou para a lista'); },
+  matCobrar: () => { const f = L.ficha(), o = atual(f); if (!o) return; const l = aCobrar(mats(f, o)), v = soma(l); if (!v) return;
+    const cob = R.criar(f, {nome: o.nome || o.titulo, tel: o.tel, valor: v, motivo: o.titulo + ' · material: ' + l.map(m => m.nome).join(', '), dia: hoje()}); l.forEach(m => itens.poe(m.id, 'mat', Object.assign({}, m, {cob})));
+    redesenha(); L.aviso(fmt(v) + ' de material em ' + (f.menu.find(m => m[4] === 'receber') || ['Receber'])[0] + ', com a mensagem e o Pix prontos.'); },
+  matApagar: () => { sm().apagar = true; redesenha(); }, matApagarNao: () => { sm().apagar = false; redesenha(); },
+  matApagarSim: () => { const s = sm(); if (s.id) itens.tira(s.id); matVolta('Item apagado'); }
+});
+document.addEventListener('input', ev => { const e = ev.target; if (ui.mat && (e.id === 'mat-n' || e.id === 'mat-q')) ui.mat[e.id === 'mat-n' ? 'n' : 'q'] = e.value; });
+document.addEventListener('keydown', ev => { const e = ev.target; if (ev.key !== 'Enter' || !ui.mat) return; if (e.id === 'mat-n') { ev.preventDefault(); const q = L.$('#mat-q'); if (q) q.focus(); } else if (e.id === 'mat-q') { ev.preventDefault(); A.matPor(); } });
 
 return [
   {nome: 'obra', entrar: () => { if (ui.obr) { ui.obr.tela = ''; ui.obr.form = null; ui.obr.foto = null; ui.obr.apagar = false; } },
     tela: f => { const s = st(); return s.foto ? fotoTela(f) : (s.tela === 'nova' || s.tela === 'acertar') && s.form ? obraForm(f, s.tela === 'nova' && !obras(f).length) : s.tela === 'etapa' ? etapa(f) : s.tela === 'cobrar' ? cobrar(f) : s.tela === 'lista' ? lista(f) : inicio(f); },
     // apagar tudo: as fotos guardadas neste aparelho vão junto
     apagarTudo: () => { Object.keys(FOTOS).forEach(k => { FOTOS[k].forEach(x => URL.revokeObjectURL(x.url)); delete FOTOS[k]; }); LIDAS.clear(); const fecha = bd; bd = null; Promise.resolve(fecha).then(d => { if (d) d.close(); }).catch(() => {}).then(() => { try { indexedDB.deleteDatabase('lectnexbusiness-fotos'); } catch (e) {} }); }},
-  {nome: 'fotos', tela: f => st().foto ? fotoTela(f, galeria) : galeria(f)}
+  {nome: 'fotos', tela: f => st().foto ? fotoTela(f, galeria) : galeria(f)},
+  {nome: 'material', entrar: () => { if (ui.mat) { ui.mat.tela = ''; ui.mat.id = null; ui.mat.form = null; ui.mat.apagar = false; } }, tela: f => { const s = sm(); return s.tela === 'item' && s.form && itens.pega(s.id) ? matForm(f) : matInicio(f); }}
 ];
 });
