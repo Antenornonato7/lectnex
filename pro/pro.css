@@ -1325,6 +1325,19 @@ html[data-visual="terminal"] .side .cat { min-height: 34px !important; font-size
 html[data-visual="terminal"] .side .cat svg { width: 17px !important; height: 17px !important; }
 html[data-visual="terminal"] .side .cat.ativo { background: var(--pro-primary-soft) !important; }
 html[data-visual="terminal"] .side .cat.ativo::before { background: var(--pro-primary) !important; box-shadow: none !important; }
+/* Menu da área estreito, com 64 px (31/12/2026): em tela de 1024 a 1279 px, ou recolhido pelo botão. Os módulos são só texto e apareciam cortados
+   ("V…", "P…"). Nessa largura fica um ícone por grupo da área, com o nome ao passar o mouse; os módulos do grupo seguem nas abas da página. */
+html[data-visual="terminal"] .side .t-grp { display: none !important; }
+@media (min-width: 1024px) {
+  html[data-visual="terminal"] .app.recolhido .side .t-grp { display: flex !important; }
+  html[data-visual="terminal"] .app.recolhido .side .t-itens { display: none !important; }
+  html[data-visual="terminal"] .app.recolhido .side .cat { min-height: 40px !important; margin-bottom: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[data-visual="terminal"] .side .t-grp { display: flex !important; }
+  html[data-visual="terminal"] .side .t-itens { display: none !important; }
+  html[data-visual="terminal"] .side .cat { min-height: 40px !important; margin-bottom: 2px; }
+}
 html[data-visual="terminal"] .app.recolhido { --side: 64px; }
 @media (min-width: 861px) {
   html[data-visual="terminal"] .app.na-central { --side: 0px; }
@@ -1731,6 +1744,9 @@ html[data-tema] .pb-gt h2 { font: 700 19px/1.25 var(--mono) !important; letter-s
 
 /* Gráficos no desenhador único (Evolução patrimonial, curvas de capital): caixa sem altura mínima fixa, e leitura legível no visual claro */
 .d-graf-box.lx-graf { min-height: 0; }
+/* Gráfico em coluna de grade (31/12/2026): o SVG é desenhado com a largura da caixa e segurava a coluna aberta. Quando a área útil encolhia (expandir o
+   menu, estreitar a janela), a caixa não diminuía, o redesenho do mod-desk.js não disparava e a página rolava para o lado. A coluna agora pode encolher. */
+.grid > :has(.lx-graf) { min-width: 0; }
 html[data-tema="claro"] .d-tip { background: #fff; color: var(--text); box-shadow: 0 8px 22px rgba(16, 24, 40, .16); }
 html[data-tema="claro"] .d-eixo { fill: #53657D; }
 

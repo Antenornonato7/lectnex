@@ -205,6 +205,7 @@ jobs:
           node tests/pro/noticias.cjs http://localhost:8770
           node tests/pro/faixa.cjs http://localhost:8770
           node tests/pro/barra.cjs http://localhost:8770
+          node tests/pro/menu.cjs http://localhost:8770
 
   business:
     name: Lectnex Business
