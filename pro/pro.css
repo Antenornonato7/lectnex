@@ -1406,7 +1406,7 @@ html[data-visual="terminal"] .main { padding: 20px 24px 52px !important; }
 .ct .ct-spark { stroke: none; }
 @media (max-width: 1180px) { .ct-g3 { grid-template-columns: 1fr 1fr; } .ct-g3 > .ct-pregao { grid-column: 1 / -1; } }
 @media (max-width: 860px) {
-  .ct-g3, .ct-areas { grid-template-columns: 1fr; } .ct-top h1.ct-ola { font-size: 22px; }
+  .ct-g3 { grid-template-columns: 1fr; } .ct-areas { grid-template-columns: minmax(0, 1fr); } .ct-top h1.ct-ola { font-size: 22px; }   /* minmax(0): com 1fr puro, o subtítulo que não quebra alargava o cartão para 380 px e ele passava da borda em celular de 360 a 393 px */
   .ct-spark { height: 110px; } .ct-areas { gap: 8px; } .ct-area { padding: 14px; } .ct-area-g { width: 110px; }
   .ct-big { font-size: 24px; }
 }
