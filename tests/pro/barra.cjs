@@ -1,5 +1,6 @@
 // Barra de cima do PRO no computador (31/12/2026): nada nela empurra a página para o lado, em nenhuma largura de 861 px para cima, com e sem o aviso
 // "dados das 14h15" (que entra quando a rede cai ou a atualização demora) e com o texto mais comprido do selo do pregão (segunda de Carnaval).
+// O aviso é provocado de dois jeitos: a rede cai (aparelho sem internet) e os dados param com a rede ligada (as leituras de data/ não chegam).
 // Antes, o aviso tirava da tela os botões de Configurações e da conta em telas de até 1550 px, e o tests/pro/faixa.cjs falhava de vez em quando.
 // Uso: node tests/pro/barra.cjs http://localhost:8770
 const pw = require('playwright');
@@ -61,6 +62,18 @@ async function perfil([nome, motor, temas]) {
         await cx.setOffline(false); v(await espera(() => document.getElementById('conexao').hidden), 'a rede volta e o aviso sai');
         await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(60); const fim = await p.evaluate(mede);
         v(fim.sobra <= 0 && !fim.fora.length && fim.selo, 'sem o aviso, o texto do selo volta', fim);
+
+        // os dados param com a rede ligada (era este o estado em que o tests/pro/faixa.cjs falhava de vez em quando): as leituras de data/ deixam de
+        // chegar e, na atualização seguinte, o aviso "Sem atualizar desde…" entra sozinho. O texto do selo não muda nada aqui: basta o dia de pregão.
+        if (dia === 'pregão aberto') {
+            await p.route('**/data/**', r => r.abort());
+            const parou = () => !document.getElementById('conexao').hidden && /sem atualizar desde \d\d:\d\d/i.test((document.getElementById('rede') || {}).textContent || '');
+            let seg = 0; for (; seg < 900 && !await p.evaluate(parou); seg += 30) { await p.evaluate(() => document.dispatchEvent(new Event('scroll'))); await p.clock.runFor(3e4); await p.waitForTimeout(100); }
+            v(await p.evaluate(parou), 'dados parados com a rede ligada: o aviso "Sem atualizar desde…" entra sozinho em até 15 min', seg);
+            R = await varre(true);
+            v(!R.ruins.length, `com os dados parados, a barra cabe nas ${LARGURAS.length} larguras`, R.ruins);
+            v([1280, 1366, 1440, 1536, 1920].every(w => R.M[w] && R.M[w].sobra <= 0 && /^dados das/i.test(R.M[w].aviso)), 'e a tela não rola para o lado em 1280, 1366, 1440, 1536 e 1920 px, com o aviso inteiro', [1280, 1366, 1440, 1536, 1920].map(w => R.M[w]));
+        }
         await cx.close();
     }
     await br.close();
