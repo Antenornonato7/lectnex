@@ -27,6 +27,12 @@ async function perfil([nome, motor, opt]) {
         const barras = k => ({ pts: P30[k].pontos.map(([h, x]) => [T(`2026-12-30T${h}:00-03:00`), x]).filter(x => x[0] <= t - 15 * M), prev: P30[k].anterior });
         await p.addInitScript(([q, h, f, i]) => {
             window.__DEMO_INTRA = i; window.__DEMO_Q = q; window.__DEMO_HIST = h; window.__FALHA = f; window.__N = []; let S;
+            // leituras da página em andamento (até o corpo chegar) e as que o prazo dela mesma cortou: ver anda()
+            window.__lendo = new Map(); window.__cortadas = []; const ft = window.fetch; let nl = 0;
+            window.fetch = function (u) {
+                const id = ++nl, n = String((u && u.url) || u).replace(/\?.*/, '').replace(/.*\//, ''), fim = () => { window.__lendo.delete(id); }, corte = e => { if (e && e.name === 'AbortError') window.__cortadas.push(n); };
+                window.__lendo.set(id, n); return ft.apply(this, arguments).then(r => { r.clone().arrayBuffer().catch(corte).then(fim); return r; }, e => { corte(e); fim(); throw e; });
+            };
             Object.defineProperty(window, 'supabase', { configurable: true, get: () => S, set(x) { const cc = x.createClient; x.createClient = (...a) => { const c = cc(...a), inv = c.functions.invoke; c.functions.invoke = (n, o) => { const b = (o && o.body) || {}; if (n === 'cotacoes') window.__N.push([Date.now(), (b.simbolos || []).join(), !!(b.intraday || b.historico || b.velas)]); return n === 'cotacoes' && window.__FALHA && (window.__FALHA === 'tudo' || (b.simbolos || []).includes('ES=F')) ? Promise.resolve({ data: null, error: { message: 'fora do ar' } }) : inv(n, o); }; return c; }; S = x; } });
         }, [q, Q.historico, falha, { '^BVSP': barras('ibov'), 'BRL=X': barras('dolar') }]);
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
@@ -37,8 +43,18 @@ async function perfil([nome, motor, opt]) {
         await p.route('**/data/sinais.json*', r => r.fulfill({ json: { data: '2026-12-30', hora: '07:30', ativos: [['sp', -.02], ['nq', .2], ['ewz', .36], ['dxy', .07], ['brent', -4.29], ['vix', 1.35], ['brl', 0]].map(([id, x]) => ({ id, nome: id, var: x })) } }));
         await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 }); await anda(p, 1500); if (rota === 'central' && !falha) for (let i = 0; i < 20 && !await p.locator('.mx-f .mx-n b').count(); i++) await anda(p, 500); return p;
     };
-    const anda = async (p, ms) => { for (let r = ms; r > 0; r -= 3e4) { await p.evaluate(() => document.dispatchEvent(new Event('scroll'))); await p.clock.runFor(Math.min(r, 3e4)); await p.waitForTimeout(60); } await p.waitForTimeout(350); await p.clock.runFor(400); await p.waitForTimeout(100); };
-    // (a rolagem simulada evita o encerramento por falta de uso)
+    // O relógio anda em passos de 5 s e só dá o passo seguinte com as leituras da página terminadas. A página desiste de uma leitura em 9 s
+    // (notícias) ou 25 s (arquivos de data/); com passos de 30 s esses prazos venciam em milésimos de tempo real e a leitura era cortada
+    // antes de a resposta voltar: de 57 a 91 leituras cortadas por rodada, um número que mudava com a velocidade da máquina (31/12/2026,
+    // a mesma corrida de tests/dados_frescos.cjs). Aqui o relógio não pode pular (fastForward): o teste conta relógios que batem várias vezes.
+    const PASSO = 5e3, lendo = p => p.evaluate(async () => {
+        document.dispatchEvent(new Event('scroll'));   // a rolagem simulada evita o encerramento por falta de uso
+        if (!window.__lendo.size) await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });   // dá a vez à página antes de olhar de novo
+        return [...window.__lendo.values()];
+    });
+    const parada = async p => { let L = await lendo(p); for (const t0 = Date.now(); L.length && Date.now() - t0 < 4000; L = await lendo(p)) await p.waitForTimeout(20); if (L.length) throw new Error('leitura da página que não terminou em 4 s: ' + L.join(', ')); };
+    const anda = async (p, ms) => { for (let r = ms; r > 0; r -= PASSO) { await parada(p); await p.clock.runFor(Math.min(r, PASSO)); } await parada(p); await p.waitForTimeout(350); await p.clock.runFor(400); await p.waitForTimeout(100); };
+    const cortadas = [], fecha = async p => { cortadas.push(...await p.evaluate(() => window.__cortadas)); await p.context().close(); };
     const vai = async (p, r) => { await p.evaluate(h => { location.hash = '#/' + h; }, r); await anda(p, 2500); };
     // cada item da faixa (a segunda metade é a cópia que faz a volta) e cada linha do quadro
     const faixa = p => p.evaluate(() => { const L = [...document.querySelectorAll('#faixa .faixa-in > span')].map(e => { const b = e.querySelector('b').textContent, s = e.querySelector('small'); return { n: b, q: s ? s.textContent : '', velho: e.classList.contains('velho'), t: e.textContent.slice(b.length).replace(s ? s.textContent : '', '').trim() }; }); return L.slice(0, L.length / 2); });
@@ -59,32 +75,33 @@ async function perfil([nome, motor, opt]) {
     { const t = await p.evaluate(() => Date.now()); await vai(p, 'diario'); await anda(p, 30 * M); const n = await nCot(p, t); v(n >= 10 && n <= 17, `meia hora numa tela sem o quadro: ${n} consultas (uma a cada 2 min)`); }
     { const s = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); v(s <= 0, 'a tela não rola para o lado', s); }
     await vai(p, 'visao'); { F = await faixa(p); const c = await p.evaluate(() => [...document.querySelectorAll('.m-calor .m-tile')].map(e => [e.querySelector('.n').textContent, e.querySelector('.v').textContent, e.textContent])), b = c.find(x => x[0].startsWith('Brent')) || []; v(c.length === 8 && b[1] === '84,10' && /^Ibovespa há /.test(c[0][0]) && !c.some(x => /pré-abertura/.test(x[2])), 'Visão geral: os blocos com os números da faixa', c); }
-    await p.context().close();
+    await fecha(p);
 
     /* a fonte para no meio do dia: o número fica, com o tempo parado */
     p = await nova('2026-12-30T14:10:00-03:00', { rota: 'diario' }); await p.evaluate(() => { window.__FALHA = 'tudo'; }); await anda(p, 26 * M); F = await faixa(p);
     v(item(F, 'S&P').t === '7.388 −0,91%' && /^há 3[5-9] min$/.test(item(F, 'S&P').q) && item(F, 'S&P').velho, 'fonte parada: o último preço fica, com "há X min"', F);
-    v(/^há (3[6-9]|4\d) min$/.test(item(F, 'Ibovespa').q) && item(F, 'Ibovespa').velho, 'o Ibovespa também diz que parou', item(F, 'Ibovespa')); await p.context().close();
+    v(/^há (3[6-9]|4\d) min$/.test(item(F, 'Ibovespa').q) && item(F, 'Ibovespa').velho, 'o Ibovespa também diz que parou', item(F, 'Ibovespa')); await fecha(p);
 
     /* a fonte não responde desde a abertura: a leitura das 7h30, com a hora dela */
     p = await nova('2026-12-30T14:10:00-03:00', { falha: true }); F = await faixa(p); v(item(F, 'S&P').t === '−0,02%' && item(F, 'S&P').q === '7h30' && item(F, 'S&P').velho, 'sem resposta: vale a leitura da manhã, com a hora', F);
-    await p.evaluate(() => { window.__FALHA = false; }); await anda(p, 2 * M); await igual(p, 'a fonte volta e as duas mostram o preço de agora'); await p.context().close();
+    await p.evaluate(() => { window.__FALHA = false; }); await anda(p, 2 * M); await igual(p, 'a fonte volta e as duas mostram o preço de agora'); await fecha(p);
 
     /* noite: cada item com o próprio tempo parado */
     p = await nova('2026-12-30T21:51:00-03:00', { idades: { 'ES=F': 47, 'NQ=F': 47, 'BZ=F': 47, 'DX-Y.NYB': 107, EWZ: T('2026-12-30T18:00:00-03:00'), '^VIX': T('2026-12-30T18:15:00-03:00') } }); F = await igual(p, 'à noite: mesmos números');
     v(item(F, 'S&P').q === 'há 47 min' && item(F, 'DXY').q === 'há 1h47' && item(F, 'EWZ').q === 'há 3h51' && ['S&P', 'DXY', 'EWZ', 'VIX'].every(n => item(F, n).velho), 'à noite: cada preço diz há quanto tempo está parado', F);
     v(await p.evaluate(() => { const c = s => getComputedStyle(document.querySelector(s)).color; return c('.faixa-in .velho .neg, .faixa-in .velho .pos') === c('.faixa-in .velho b'); }), 'preço parado perde o verde e o vermelho');
-    { const t = await p.evaluate(() => Date.now()); await vai(p, 'diario'); await anda(p, 30 * M); const n = await nCot(p, t); v(n >= 2 && n <= 4, `à noite, meia hora: ${n} consultas (uma a cada 10 min)`); } await p.context().close();
+    { const t = await p.evaluate(() => Date.now()); await vai(p, 'diario'); await anda(p, 30 * M); const n = await nCot(p, t); v(n >= 2 && n <= 4, `à noite, meia hora: ${n} consultas (uma a cada 10 min)`); } await fecha(p);
 
     /* B3 fechada em dia de semana, com Nova York aberta */
     p = await nova('2026-12-31T12:00:00-03:00', { acoes: T('2026-12-30T18:05:00-03:00') }); F = await igual(p, '31/12, B3 fechada e Nova York aberta: mesmos números');
     // o dólar de 30/12 é provisório só enquanto o arquivo do pregão não traz o fechamento oficial (a Leitura do Dia seguinte grava): o teste segue o arquivo
     const dolar30 = 'Dólar 30/12' + (P30.dolar.oficial && P30.dolar.oficial.valor ? '' : ' (provisório)');
-    v(item(F, 'Ibovespa').n === 'Ibovespa 30/12' && item(F, 'Dólar').n === dolar30 && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await p.context().close();
+    v(item(F, 'Ibovespa').n === 'Ibovespa 30/12' && item(F, 'Dólar').n === dolar30 && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await fecha(p);
 
     /* fim de semana */
     p = await nova('2027-01-02T11:00:00-03:00', { idades: { 'ES=F': 17 * 60, EWZ: 17 * 60 }, rota: 'diario' }); F = await faixa(p); v(item(F, 'S&P').q === '01/01 18h00', 'sábado: preço de sexta com a data', item(F, 'S&P'));
-    { const t = await p.evaluate(() => Date.now()); await anda(p, 30 * M); const n = await nCot(p, t); v(n <= 1, `sábado, meia hora: ${n} consulta(s)`); } await p.context().close();
+    { const t = await p.evaluate(() => Date.now()); await anda(p, 30 * M); const n = await nCot(p, t); v(n <= 1, `sábado, meia hora: ${n} consulta(s)`); } await fecha(p);
+    v(!cortadas.length, 'o relógio do teste não cortou nenhuma leitura da página', cortadas);
     await br.close();
 }
 (async () => { await Promise.all(PERFIS.map(perfil)); console.log(falhas.length ? falhas.length + ' falha(s)' : 'tudo certo'); process.exit(falhas.length ? 1 : 0); })().catch(e => { console.log('ERRO ' + e.stack); process.exit(1); });
