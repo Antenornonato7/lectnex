@@ -1,0 +1,68 @@
+// Barra de cima do PRO no computador (31/12/2026): nada nela empurra a página para o lado, em nenhuma largura de 861 px para cima, com e sem o aviso
+// "dados das 14h15" (que entra quando a rede cai ou a atualização demora) e com o texto mais comprido do selo do pregão (segunda de Carnaval).
+// Antes, o aviso tirava da tela os botões de Configurações e da conta em telas de até 1550 px, e o tests/pro/faixa.cjs falhava de vez em quando.
+// Uso: node tests/pro/barra.cjs http://localhost:8770
+const pw = require('playwright');
+const BASE = process.argv[2] || 'http://localhost:8770', falhas = [];
+const ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 600) : '')); if (!c) falhas.push(m); };
+// as viradas de regra do pro.css (860/861, 1023/1024, 1119/1120, 1280/1281, 1365/1366, 1439/1440, 1599/1600) e as telas mais comuns
+const LARGURAS = [861, 900, 960, 1023, 1024, 1100, 1119, 1120, 1180, 1280, 1281, 1320, 1365, 1366, 1400, 1439, 1440, 1470, 1512, 1536, 1599, 1600, 1728, 1920];
+const DIAS = [['pregão aberto', '2026-12-30T09:05:00-03:00', /^WIN\/WDO aberto · fecha em 9h20$/], ['segunda de Carnaval', '2027-02-08T12:00:00-03:00', /^Sem pregão hoje · volta qua 10\/02 13h$/]];
+const PERFIS = [['Chrome', 'chromium', ['terminal', 'claro', 'ouro']], ['Safari', 'webkit', ['terminal']]];
+
+// o que passa da tela: a página inteira e cada item visível da barra
+const mede = () => {
+    const w = innerWidth, fora = [];
+    for (const e of document.querySelectorAll('.topbar > *, .top-actions > *')) { const r = e.getBoundingClientRect(); if (r.width > 0 && (r.right > w + .5 || r.left < -.5)) fora.push(`${e.id || e.className} vai de ${Math.round(r.left)} a ${Math.round(r.right)}`); }
+    const selo = document.querySelector('#pregao span'), aviso = document.getElementById('conexao'), busca = document.getElementById('search-open').getBoundingClientRect();
+    return { sobra: document.documentElement.scrollWidth - w, fora, selo: selo.getBoundingClientRect().width > 0, cortado: selo.scrollWidth > selo.clientWidth + 1, aviso: aviso.hidden ? '' : aviso.innerText.trim(), busca: Math.round(busca.width) };
+};
+
+async function perfil([nome, motor, temas]) {
+    let br; try { br = await pw[motor].launch(); } catch (e) { if (motor !== 'webkit') throw e; console.log('AVISO Safari: sem WebKit aqui, conferido no Chromium'); br = await pw.chromium.launch(); }
+    for (const tema of temas) for (const [dia, quando, texto] of DIAS) {
+        const v = (c, m, d) => ver(c, `${nome}, tema ${tema}, ${dia}: ${m}`, d);
+        const cx = await br.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', viewport: { width: 1440, height: 900 } }), p = await cx.newPage();
+        p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
+        await p.route(u => !u.href.startsWith(BASE), r => r.abort());
+        await p.clock.install({ time: new Date(quando) });
+        await p.goto(`${BASE}/index.html?tema=${tema}#/diario`, { waitUntil: 'load' }); await p.clock.runFor(4000);
+        await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 });
+        // a tela abre antes dos números: espera a faixa de cotações, que só entra com eles (sem isso, cortar a rede aqui daria "offline", sem a hora)
+        const espera = async (f, vezes = 60) => { for (let i = 0; i < vezes; i++) { if (await p.evaluate(f)) return true; await p.clock.runFor(500); await p.waitForTimeout(100); } return false; };
+        v(await espera(() => document.querySelectorAll('#faixa .faixa-in > span').length > 0), 'os números chegam');
+        const selo = await p.evaluate(() => document.querySelector('#pregao span').textContent);
+        v(texto.test(selo), 'o selo do pregão traz o texto esperado', selo);
+
+        const varre = async comAviso => {
+            const ruins = [], M = {};
+            for (const w of LARGURAS) {
+                await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(60);
+                const m = M[w] = await p.evaluate(mede);
+                if (m.sobra > 0 || m.fora.length || (comAviso ? !/^dados\sdas\s\d\d:\d\d$/i.test(m.aviso) : m.aviso)) ruins.push({ largura: w, ...m });
+            }
+            return { ruins, M };
+        };
+        let R = await varre(false);
+        v(!R.ruins.length, `sem aviso, a barra cabe nas ${LARGURAS.length} larguras de 861 a 1920 px`, R.ruins);
+        // tela de 1600 px para cima: o texto do selo aparece inteiro; abaixo de 1366 fica só a bolinha (no tema Terminal)
+        v([1600, 1728, 1920].every(w => R.M[w].selo && !R.M[w].cortado), 'em tela larga o selo do pregão aparece inteiro', [1600, 1728, 1920].map(w => R.M[w]));
+        if (dia === 'pregão aberto') v([1366, 1440, 1512].every(w => R.M[w].selo && !R.M[w].cortado), 'em notebook (1366, 1440, 1512) o selo de dia de pregão aparece inteiro', [1366, 1440, 1512].map(w => R.M[w]));
+        if (tema === 'terminal') v(!R.M[1320].selo && R.M[1320].busca >= 150, 'entre 1281 e 1365 px fica a bolinha do selo e a busca inteira', R.M[1320]);
+
+        // a rede cai: o aviso entra na hora, com o horário dos números
+        await cx.setOffline(true); v(await espera(() => /\d\d:\d\d/.test(document.getElementById('conexao').hidden ? '' : document.getElementById('conexao').textContent), 20), 'sem rede, o aviso diz de que horas são os números');
+        R = await varre(true);
+        v(!R.ruins.length, `com o aviso "dados das…", a barra cabe nas ${LARGURAS.length} larguras`, R.ruins);
+        v([1024, 1280, 1366, 1440].every(w => /^dados das/i.test(R.M[w].aviso)), 'o aviso aparece por inteiro no computador', [1024, 1440].map(w => R.M[w].aviso));
+        v(R.M[1920].selo && !R.M[1920].cortado, 'em 1920 px cabem o selo inteiro e o aviso', R.M[1920]);
+
+        // a rede volta: o aviso sai e a barra fica como antes
+        await cx.setOffline(false); v(await espera(() => document.getElementById('conexao').hidden), 'a rede volta e o aviso sai');
+        await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(60); const fim = await p.evaluate(mede);
+        v(fim.sobra <= 0 && !fim.fora.length && fim.selo, 'sem o aviso, o texto do selo volta', fim);
+        await cx.close();
+    }
+    await br.close();
+}
+(async () => { await Promise.all(PERFIS.map(perfil)); console.log(falhas.length ? falhas.length + ' falha(s)' : 'tudo certo'); process.exit(falhas.length ? 1 : 0); })().catch(e => { console.log('ERRO ' + e.stack); process.exit(1); });

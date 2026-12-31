@@ -1595,6 +1595,25 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 @keyframes rede-p { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .rede i { animation: none; } } @media print { .rede { display: none; } }
 .conexao { white-space: nowrap; }
 @media (max-width: 860px) { html[data-tema].rede-aviso .topbar .pregao, html[data-tema].rede-aviso .topbar .ia-top { display: none !important; } .conexao .so-desk { display: none; } }
+/* Barra de cima no computador (31/12/2026): nada nela empurra a página para o lado. O aviso "dados das 14h15" entrava sem ter onde caber e, em telas
+   de até 1550 px, tirava da tela os botões de Configurações e da conta. Quem cede agora, nesta ordem: o texto do selo do pregão (fica a bolinha, como
+   já era no celular), depois a busca (vira só a lupa). O texto do selo muda de tamanho com o dia ("Sem pregão hoje · volta qua 10/02 13h"): se ainda
+   assim faltar espaço, ele ganha reticências em vez de a página rolar. */
+@media (min-width: 861px) {
+  html[data-visual="terminal"] .search { flex: 1 0 0px; }   /* ocupa só o que sobra, do mínimo ao máximo dela: quando falta espaço, quem encolhe é o selo */
+  html[data-visual="terminal"] .top-actions { flex: 0 1 auto; min-width: 0; }
+  html[data-visual="terminal"] .top-actions > * { flex-shrink: 0; }
+  html[data-visual="terminal"] .top-actions > .pregao { flex-shrink: 1; min-width: 28px; }
+  html[data-visual="terminal"] .pregao i { flex: none; }
+  html[data-visual="terminal"] .pregao span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 861px) and (max-width: 1023px) { html[data-visual="terminal"] .areas { display: none; } }   /* nesta largura a navegação é a barra de baixo, como no celular */
+@media (min-width: 1281px) and (max-width: 1365px) { html[data-visual="terminal"] .pregao span { display: none; } }   /* com as áreas no topo, o texto do selo só cabe a partir de 1366 px */
+@media (min-width: 861px) and (max-width: 1599px) { html[data-visual="terminal"].rede-aviso .pregao span { display: none; } }
+@media (min-width: 861px) and (max-width: 1119px) {
+  html[data-tema].rede-aviso .topbar .search { flex: 0 0 40px; min-width: 0; padding: 0; justify-content: center; }
+  html[data-tema].rede-aviso .topbar .search span, html[data-tema].rede-aviso .topbar .search kbd { display: none; }
+}
 
 /* Favoritos no visual Terminal: estrela na barra do topo (computador) e no título da página (celular); lista no alto do menu */
 #fav-topo { display: none; }

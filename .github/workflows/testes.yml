@@ -162,6 +162,7 @@ jobs:
           node tests/pro/pregao_vivo.cjs http://localhost:8770
           node tests/pro/noticias.cjs http://localhost:8770
           node tests/pro/faixa.cjs http://localhost:8770
+          node tests/pro/barra.cjs http://localhost:8770
           node tests/pro/business.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
         run: |
