@@ -16,7 +16,7 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25   # perto das 20h a B3 responde devagar: as duas coletas já levaram 11 min (com 8, o GitHub cortava e tudo rodava de novo)
     steps:
       - uses: actions/checkout@v7
       - name: Coletar
@@ -30,4 +30,7 @@ jobs:
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
           git add data/fii-proventos.json; [ -f data/acoes-proventos.json ] && git add data/acoes-proventos.json
-          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "fii-proventos: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
+          if git diff --cached --quiet; then echo "Sem mudança."; exit 0; fi
+          git commit -m "fii-proventos: $(date -u +%Y-%m-%dT%H:%M)"
+          # outro robô pode gravar no mesmo instante: tenta 5 vezes, com pausa (29/12/2026: 4 falhas por tentar só 2)
+          ok=0; for i in 1 2 3 4 5; do git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }; sleep $((i*3)); git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" || git rebase --abort || true; done; [ "$ok" = 1 ]
