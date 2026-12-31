@@ -1305,6 +1305,9 @@ html[data-visual="terminal"] .faixa-in { display: inline-flex; height: 100%; ali
 html[data-visual="terminal"] .faixa:hover .faixa-in { animation-play-state: paused; }
 html[data-visual="terminal"] .faixa-in > span { display: inline-flex; align-items: baseline; gap: 7px; padding: 0 18px; font: 600 12px var(--mono); color: var(--pro-text); border-right: 1px solid var(--pro-border); }
 html[data-visual="terminal"] .faixa-in > span b { font: 600 10.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pro-text-2); }
+html[data-visual="terminal"] .faixa-in > span small { font: 500 11px var(--sans); color: var(--pro-text-2); }
+html[data-visual="terminal"] .faixa-in > .velho, html[data-visual="terminal"] .faixa-in > .velho .pos, html[data-visual="terminal"] .faixa-in > .velho .neg { color: var(--pro-text-2); }   /* preço parado: sem o verde e o vermelho de preço de agora */
+html[data-visual="terminal"] .faixa-in > .velho small { color: var(--warn); }
 @media (prefers-reduced-motion: reduce) { html[data-visual="terminal"] .faixa-in { animation: none; } }
 /* menu da área */
 html[data-visual="terminal"] .side { top: calc(var(--t-top) + var(--t-fita)) !important; height: calc(100vh - var(--t-top) - var(--t-fita) - 28px) !important; background: #090D13 !important; border-right: 1px solid var(--pro-border) !important; padding: 12px 10px !important; }

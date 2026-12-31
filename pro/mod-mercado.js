@@ -16,7 +16,9 @@
     async function cotas(ctx, sims) {
         const k = sims.join(','), c = (ctx.cache.cq = ctx.cache.cq || {})[k]; if (c && Date.now() - c.lido < 100e3) return c.q;   // a tela Mercado se atualiza de 2 em 2 min no pregão
         const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims } }).catch(() => ({}));
-        ctx.cache.cq[k] = { lido: Date.now(), q: (data && data.cotacoes) || {} }; return ctx.cache.cq[k].q;
+        ctx.cache.cq[k] = { lido: Date.now(), q: (data && data.cotacoes) || {} };
+        if (window.LXPRO_MEXE) window.LXPRO_MEXE.receber(ctx.cache.cq[k].q);   // preço mais novo vale também para a faixa do topo
+        return ctx.cache.cq[k].q;
     }
     const cab = (g, t) => `<div class="page-h"><h1>${g}<span class="dot">·</span><em>${t}</em></h1></div>`;
     const kpi = (lbl, v, sub) => `<div class="panel kpi"><div><div class="lbl">${lbl}</div><div class="val">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
