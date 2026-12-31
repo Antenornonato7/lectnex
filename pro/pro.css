@@ -1301,7 +1301,7 @@ html[data-visual="terminal"] .pregao.aberto i { background: var(--pro-pos); anim
 html[data-visual="terminal"] .avatar { border-color: var(--pro-primary) !important; color: var(--pro-primary) !important; background: var(--pro-primary-soft) !important; }
 /* fita de cotações */
 html[data-visual="terminal"] .faixa { display: block !important; position: sticky; top: var(--t-top); z-index: 19; height: var(--t-fita); overflow: hidden; background: #0A0F15; border-bottom: 1px solid var(--pro-border); white-space: nowrap; }
-html[data-visual="terminal"] .faixa-in { display: inline-flex; height: 100%; align-items: center; animation: lx-corre 70s linear infinite; }
+html[data-visual="terminal"] .faixa-in { display: inline-flex; height: 100%; align-items: center; animation: lx-corre 90s linear infinite; }
 html[data-visual="terminal"] .faixa:hover .faixa-in { animation-play-state: paused; }
 html[data-visual="terminal"] .faixa-in > span { display: inline-flex; align-items: baseline; gap: 7px; padding: 0 18px; font: 600 12px var(--mono); color: var(--pro-text); border-right: 1px solid var(--pro-border); }
 html[data-visual="terminal"] .faixa-in > span b { font: 600 10.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pro-text-2); }

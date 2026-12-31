@@ -30,9 +30,10 @@ async function perfil([nome, motor, opt]) {
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
         await p.route('https://raw.githubusercontent.com/**', r => r.fulfill({ json: N.depois, headers: { 'access-control-allow-origin': '*' } }));
         await p.route('**/data/sinais.json*', r => r.fulfill({ json: { data: '2026-12-30', hora: '07:30', ativos: [['sp', -.02], ['nq', .2], ['ewz', .36], ['dxy', .07], ['brent', -4.29], ['vix', 1.35], ['brl', 0]].map(([id, x]) => ({ id, nome: id, var: x })) } }));
-        await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct', { timeout: 20000 }); await anda(p, 1500); return p;
+        await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 }); await anda(p, 1500); return p;
     };
-    const anda = async (p, ms) => { for (let r = ms; r > 0; r -= 3e4) { await p.clock.runFor(Math.min(r, 3e4)); await p.waitForTimeout(60); } await p.waitForTimeout(350); await p.clock.runFor(400); await p.waitForTimeout(100); };
+    const anda = async (p, ms) => { for (let r = ms; r > 0; r -= 3e4) { await p.evaluate(() => document.dispatchEvent(new Event('scroll'))); await p.clock.runFor(Math.min(r, 3e4)); await p.waitForTimeout(60); } await p.waitForTimeout(350); await p.clock.runFor(400); await p.waitForTimeout(100); };
+    // (a rolagem simulada evita o encerramento por falta de uso)
     const vai = async (p, r) => { await p.evaluate(h => { location.hash = '#/' + h; }, r); await anda(p, 2500); };
     // cada item da faixa (a segunda metade é a cópia que faz a volta) e cada linha do quadro
     const faixa = p => p.evaluate(() => { const L = [...document.querySelectorAll('#faixa .faixa-in > span')].map(e => { const b = e.querySelector('b').textContent, s = e.querySelector('small'); return { n: b, q: s ? s.textContent : '', velho: e.classList.contains('velho'), t: e.textContent.slice(b.length).replace(s ? s.textContent : '', '').trim() }; }); return L.slice(0, L.length / 2); });

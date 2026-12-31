@@ -10,8 +10,8 @@ const CENAS = [
 (async () => {
     await Promise.all(PERFIS.map(async ([nome, motor, opt]) => {
         const br = await pw[motor].launch();
-        for (const [cena, quando, idades, acoes] of CENAS) for (const [qual, porta] of [['antes', 8771], ['depois', 8770]]) for (const rota of ['central', 'diario']) {
-            if (rota === 'diario' && cena !== 'noite') continue;
+        for (const [cena, quando, idades, acoes] of CENAS) for (const [qual, porta] of [['antes', 8771], ['depois', 8770]]) for (const rota of ['central', 'diario', 'visao']) {
+            if (rota !== 'central' && cena !== 'noite') continue;
             const base = 'http://localhost:' + porta, cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, opt)), p = await cx.newPage(), t = T(quando);
             const q = Object.fromEntries(Object.entries(Q.cotacoes).map(([k, x]) => [k, [x[0], x[1], idades[k] ? t - idades[k] * M : x[2]]])); ['PETR4.SA', 'HGLG11.SA', 'ITUB4.SA'].forEach(k => { q[k] = [37.9, 1.1, acoes]; });
             Object.entries(Q.medidas.acoes).forEach(([k, x]) => { q[k + '.SA'] = q[k + '.SA'] || [x.p, x.d1, acoes]; });
@@ -23,8 +23,8 @@ const CENAS = [
             console.log(nome, cena, qual, rota, JSON.stringify(info)); await p.waitForTimeout(300);
             const f = (n, o) => p.screenshot(Object.assign({ path: path.join(OUT, `${nome}-${cena}-${rota}-${qual}${n}.png`) }, o));
             await f(''); const b = await p.locator('#faixa').boundingBox(); await f('-faixa', { clip: b });
-            if (nome !== 'computador') { await p.evaluate(() => { const e = document.querySelector('.faixa-in'), v = parseFloat(e.style.transform.slice(11)); e.style.transform = `translateX(${v - innerWidth + 40}px)`; }); await f('-faixa2', { clip: b }); await p.evaluate(() => { const e = document.querySelector('.faixa-in'), v = parseFloat(e.style.transform.slice(11)); e.style.transform = `translateX(${v - innerWidth + 40}px)`; }); await f('-faixa3', { clip: b }); await p.evaluate(() => { const m = document.querySelector('.mx'); if (m) window.scrollTo(0, m.getBoundingClientRect().top + scrollY - 70); }); if (rota === 'central') await f('-quadro'); }
-            else if (rota === 'central') { await p.evaluate(() => { const m = document.querySelector('.mx'); if (m) window.scrollTo(0, m.getBoundingClientRect().top + scrollY - 130); }); await p.waitForTimeout(200); await f('-quadro'); }
+            if (nome !== 'computador') { await p.evaluate(() => { const e = document.querySelector('.faixa-in'), v = parseFloat(e.style.transform.slice(11)); e.style.transform = `translateX(${v - innerWidth + 40}px)`; }); await f('-faixa2', { clip: b }); await p.evaluate(() => { const e = document.querySelector('.faixa-in'), v = parseFloat(e.style.transform.slice(11)); e.style.transform = `translateX(${v - innerWidth + 40}px)`; }); await f('-faixa3', { clip: b }); await p.evaluate(() => { const m = document.querySelector('.mx, .vs-mkt'); if (m) window.scrollTo(0, m.getBoundingClientRect().top + scrollY - 70); }); if (rota !== 'diario') await f('-quadro'); }
+            else if (rota !== 'diario') { await p.evaluate(() => { const m = document.querySelector('.mx, .vs-mkt'); if (m) window.scrollTo(0, m.getBoundingClientRect().top + scrollY - 130); }); await p.waitForTimeout(200); await f('-quadro'); }
             await cx.close();
         }
         await br.close();
