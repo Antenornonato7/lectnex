@@ -18,6 +18,7 @@ const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return 
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const Q = new URLSearchParams(location.search);
 const VER = F.find(f => f.id === Q.get('p')) || null;      // ?p=barbeiro: só olhar uma profissão, sem gravar nada
+let OLHO = false; try { OLHO = localStorage.getItem('lectnexbusiness.olho') === '1'; } catch (e) {}   // esconder os valores: só neste aparelho
 const TAPADO = Q.get('tapado') === '1';                    // ?tapado=1: cobre o nome da profissão (prova do desenho)
 const view = $('#view');
 
@@ -84,7 +85,7 @@ function vEscolher() {
 function vInicio(f) {
   // a cobrança mora dentro do Dinheiro nas profissões em que ela não tem lugar próprio no menu
   const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], exemplo = ui.tab === 0 && !mod;
-  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}">${esc(f.nome)}${svg('seta')}</button></div>`;
+  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><span class="dir"><button class="olho" data-a="olho" aria-pressed="${OLHO}" aria-label="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}" title="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}">${svg(OLHO ? 'olhoNao' : 'olho')}</button><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}"><span>${esc(f.nome)}</span>${svg('seta')}</button></span></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
   let faixa, corpo, compacta = false;
   if (mod) { const r = mod.tela(f); compacta = !!r.compacta; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo; }
@@ -124,6 +125,14 @@ function render() {
   document.title = 'Lectnex Business' + (!escolher && !TAPADO ? ' · ' + f.nome : '');
   // "R$ 495" nunca quebra no meio
   view.innerHTML = (escolher ? vEscolher() : vInicio(f) + (ui.folha ? vConta() : '')).replace(/R\$ /g, () => 'R$\u00A0');
+  if (OLHO && !escolher) tapaValores();
+}
+// olho fechado: todo "R$ 123" escrito na tela fica borrado (quem atende com o celular à vista do cliente). O texto continua lá: copiar e mandar não mudam.
+function tapaValores() {
+  const w = document.createTreeWalker(view, NodeFilter.SHOW_TEXT), nos = []; while (w.nextNode()) if (/R\$[\u00A0 ]?\d/.test(w.currentNode.nodeValue)) nos.push(w.currentNode);
+  nos.forEach(n => { const p = n.parentNode; if (!p || p.closest('.rs')) return; const fr = document.createDocumentFragment();
+    n.nodeValue.split(/(R\$[\u00A0 ]?[\d.]+(?:,\d+)?)/).forEach((t, i) => { if (!t) return; if (i % 2) { const s = document.createElement('span'); s.className = 'rs'; s.textContent = t; fr.appendChild(s); } else fr.appendChild(document.createTextNode(t)); });
+    p.replaceChild(fr, n); });
 }
 let tAviso = 0;
 function aviso(txt, botao, acao) {
@@ -137,6 +146,8 @@ function aviso(txt, botao, acao) {
 const A = {
   tab: el => { ui.tab = +el.dataset.i || 0; ui.ocupado = false; Object.values(MODS).forEach(m => m.entrar && m.entrar()); render(); const m = $('main'); if (m) m.scrollTop = 0; },
   conta: () => { document.querySelectorAll('.aviso').forEach(x => x.remove()); ui.folha = true; ui.pedeApagar = false; render(); },
+  olho: () => { OLHO = !OLHO; try { OLHO ? localStorage.setItem('lectnexbusiness.olho', '1') : localStorage.removeItem('lectnexbusiness.olho'); } catch (e) {} const m = document.querySelector('main'), y = m ? m.scrollTop : 0; render(); const n = document.querySelector('main'); if (n) n.scrollTop = y;
+    const b = document.querySelector('.olho'); if (b) b.focus(); aviso(OLHO ? 'Valores escondidos neste aparelho' : 'Valores à mostra'); },
   fecha: () => { ui.folha = false; render(); },
   fechaFolha: (el, ev) => { if (ev.target === el) A.fecha(); },
   outra: () => { ui.folha = false; ui.escolher = true; ui.busca = ''; render(); },
@@ -153,7 +164,7 @@ const A = {
   baixar: () => {
     const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, guardar_e_meta_em_centavos_por_mes: S.din, meu_pix: S.pix, horario_de_trabalho: S.ag,
       registros: Object.values(I.itens).filter(x => !x.apagado && x.dados).map(x => Object.assign({tipo: x.tipo}, x.dados, {upd: undefined, gravado_em: new Date(x.dados.upd || 0).toISOString()})),
-      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente; fer = os números de cada ferramenta (o mínimo por km, os preços do frete, os aplicativos); jor = cada dia ou turno de quem roda, com início, fim, km, pausas e o que entrou por aplicativo.'};
+      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente; fer = os números de cada ferramenta (o mínimo por km, os preços do frete, os aplicativos); jor = cada dia ou turno de quem roda, com início, fim, km, pausas e o que entrou por aplicativo; obra = obras com as etapas e o valor de cada uma; planta = pontos contados por cômodo; ped = pedidos de marmita; peca e sac = peças e sacolas para provar. As fotos das obras ficam só no aparelho e não entram neste arquivo.'};
     const u = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], {type: 'application/json'})), a = document.createElement('a');
     a.href = u; a.download = 'lectnex-business-meus-dados.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo baixado');
   },
@@ -164,7 +175,8 @@ const A = {
     if (!navigator.onLine || !sb) return aviso('Para apagar também da conta, é preciso estar com internet.');
     let error = null; try { error = (await T(sb.rpc('lx_business_apagar_tudo'), 12000)).error; } catch (e) { error = e; }
     if (error && !semFuncao(error)) return aviso('Não consegui apagar da conta. Tente de novo em um minuto.');
-    S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}, assina: ''}; I = {puxado: 0, itens: {}}; try { localStorage.removeItem(KEY); localStorage.removeItem(KI); } catch (e) {}
+    S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}, assina: ''}; I = {puxado: 0, itens: {}}; OLHO = false; try { localStorage.removeItem(KEY); localStorage.removeItem(KI); localStorage.removeItem('lectnexbusiness.olho'); } catch (e) {}
+    Object.values(MODS).forEach(m => m.apagarTudo && m.apagarTudo());   // o que fica só no aparelho (fotos das obras) vai junto
     ui.folha = false; ui.pedeApagar = false; ui.tab = 0; ui.ocupado = false; ui.sinc = 'aparelho'; render(); aviso('Tudo apagado');
   },
   atualizar: () => { navigator.serviceWorker.getRegistration().then(r => { if (r && r.waiting) r.waiting.postMessage('ATUALIZAR'); else location.reload(); }); },

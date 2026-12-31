@@ -8,8 +8,10 @@ const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3], 
 const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); }, ver = (c, m, d) => c ? ok(m) : erro(m + (d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : ''));
 const IDS = ['cabeleireiro', 'barbeiro', 'manicure', 'esteticista', 'motorista', 'entregador', 'frete', 'pedreiro', 'eletricista', 'diarista', 'marmita', 'roupas', 'professor'];
 const PERFIS = [['computador', 'chromium', { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2 }], ['android', 'chromium', pw.devices['Pixel 7']], ['iphone', 'webkit', pw.devices['iPhone 14']]];
-// profissões em que a ferramenta da tela inicial ainda é exemplo (chega na próxima entrega)
-const EXEMPLO = ['pedreiro', 'eletricista', 'marmita', 'roupas'];
+// profissões em que a ferramenta da tela inicial ainda é exemplo: nenhuma das 13
+const EXEMPLO = [];
+// as duas em que a faixa de baixo da tela inicial é da própria ferramenta, e não o "Hoje"
+const FAIXA = { pedreiro: /^Falta receber nesta obra: R\$\s3\.900/, eletricista: /^Marque os pontos por cômodo/ };
 const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
 const U = (q = '') => `${BASE}/business/${q}`;
 // o que cada profissão tem de ler no fechar o dia
@@ -26,6 +28,13 @@ const SEMENTE = () => {
     }
     // os números das três ferramentas novas, para a tela inicial delas abrir de verdade
     const fer = { motorista: { litro: 619, kml: 10, manut: 0, parcela: 0, seguro: 0, km: 3000 }, entregador: { apps: ['iFood', '99Food'], meta: 20000 }, frete: { vol: [8000, 12000, 18000], km: 500, andar: 5000, ajud: 12000, esp: 4000, custo: 120 } };
+    Object.assign(fer, { eletricista: { p: [8000, 7000, 13800, 22000] }, marmita: { pratos: [{ id: 'p1', nome: 'Frango grelhado', valor: 1800, ing: [['Frango, peito', 200, 'g', 2200]] }, { id: 'p2', nome: 'Carne de panela', valor: 1800, ing: [] }], base: [['Arroz e feijão', 250, 'g', 700]], fecha: '20:00' } });
+    const poe = (id, tipo, prof, d) => { itens[id] = { id, tipo, apagado: false, sujo: 0, dados: Object.assign({ id, prof, upd: 1 }, d) }; };
+    poe('planta-eletricista-1', 'planta', 'eletricista', { titulo: 'Apartamento do Sr. Jorge', nome: 'Jorge Almeida', tel: '', comodos: [{ n: 'Sala', p: [4, 2, 1, 0] }, { n: 'Cozinha', p: [4, 1, 2, 0] }, { n: 'Quarto', p: [3, 1, 1, 0] }, { n: 'Banheiro', p: [1, 2, 1, 0] }], orc: '' });
+    poe('obra-pedreiro-1', 'obra', 'pedreiro', { titulo: 'Banheiro da Dona Vera', nome: 'Vera Lúcia', tel: '', etapas: [['Demolição', 80000, 2], ['Hidráulica', 120000, 2], ['Revestimento', 150000, 0], ['Louças e metais', 130000, 0], ['Acabamento', 110000, 0]].map((e, i) => ({ id: 'e' + i, n: e[0], v: e[1], s: e[2], cob: '', feito: '' })) });
+    [['Dona Cida', 2, 1], ['Seu João', 10, 6], ['Escritório Lima', 10, 5]].forEach((x, i) => poe('ped-marmita-' + i, 'ped', 'marmita', { dia: '2026-12-31', nome: x[0], tel: '', itens: [['p1', x[1]], ['p2', x[2]]], total: (x[1] + x[2]) * 1800, entrega: 'e', pago: 'p', cob: '' }));
+    [['Vestido midi floral', 'M', 12900], ['Calça wide preta', '38', 11900], ['Blusa de tricô', 'P', 7900]].forEach((x, i) => poe('peca-roupas-' + i, 'peca', 'roupas', { nome: x[0], tam: x[1], valor: x[2], st: i < 2 ? 'r' : 'e', sac: i < 2 ? 'sac-roupas-1' : '', dia: '', pg: '' }));
+    poe('sac-roupas-1', 'sac', 'roupas', { nome: 'Ana Paula', tel: '', pecas: ['peca-roupas-0', 'peca-roupas-1'], volta: '2027-01-02', comb: '', fim: null });
     for (const id in fer) itens['fer-' + id] = { id: 'fer-' + id, tipo: 'fer', apagado: false, sujo: 0, dados: Object.assign({ id: 'fer-' + id, prof: id, upd: 1 }, fer[id]) };
     localStorage.setItem('lectnexbusiness.v2', JSON.stringify({ v: 2, upd: 1, profs: ['motorista'], ativa: 'motorista', din })); localStorage.setItem('lectnexbusiness.itens.v1', JSON.stringify({ puxado: 0, itens }));
 };
@@ -179,9 +188,9 @@ async function perfil([nome, motor, opt]) {
         m = await p2.evaluate(medir);
         v(m.sobra <= 1 && !m.ruim && m.tabs.length === 5 && !m.baixo && m.priVisivel, `${id}: cabe na largura, texto certo, 5 itens no menu e botão do dia à vista`, m);
         v(!m.fracos.length, `${id}: letras com contraste de leitura`, m.fracos);
-        v(/^Hoje: .+ · sobrou R\$\s/.test(await p2.innerText('.hoje span')), `${id}: a faixa de hoje da tela inicial é de verdade`, await p2.innerText('.hoje'));
+        v((FAIXA[id] || /^Hoje: .+ · sobrou R\$\s/).test(await p2.innerText('.hoje span')), `${id}: a faixa de baixo da tela inicial é de verdade`, await p2.innerText('.hoje'));
         v(/exemplo/i.test(await p2.innerText('.topo')) === EXEMPLO.includes(id), `${id}: ${EXEMPLO.includes(id) ? 'a ferramenta que ainda é exemplo está marcada na tela' : 'a tela inicial é de verdade, sem etiqueta de exemplo'}`);
-        if (id === 'marmita') { await p2.click('.pri'); await p2.waitForSelector('.aviso'); v(/ainda é um exemplo/.test(await p2.innerText('.aviso')), 'botão do dia que ainda é exemplo avisa, sem fingir que gravou'); }
+        if (EXEMPLO.includes(id)) { await p2.click('.pri'); await p2.waitForSelector('.aviso'); v(/ainda é um exemplo/.test(await p2.innerText('.aviso')), 'botão do dia que ainda é exemplo avisa, sem fingir que gravou'); }
         await foto(p2, id);
         const L = LINGUA[id]; await p2.click('.tabs button:nth-of-type(4)'); await p2.waitForSelector('.mesnav'); m = await p2.evaluate(medir);
         let t = await p2.innerText('.corpo');
@@ -488,6 +497,120 @@ async function perfil([nome, motor, opt]) {
     await c6.close();
     const [c7, o] = await novo(); await o.goto(U('?p=frete')); await o.waitForSelector('#frt-v0'); for (const k of ['v0', 'v1', 'v2']) await o.fill('#frt-' + k, '100'); await o.click('.pri'); await o.waitForSelector('#frt-dist');
     v(/R\$\s100/.test(await o.innerText('.num')) && await o.evaluate(() => !localStorage.getItem('lectnexbusiness.itens.v1')), 'só olhando (?p=): a calculadora funciona e nada é gravado'); await c7.close();
+
+    // 12. ENTREGA 5 (segunda parte): pontos que viram preço (eletricista), obra por etapa com foto (pedreiro), pedidos que viram compras (marmita) e sacolas para provar (roupas)
+    const [c8, w] = await novo(() => { if (!localStorage.getItem('lectnexbusiness.v2')) localStorage.setItem('lectnexbusiness.v2', JSON.stringify({ v: 2, upd: 1, profs: ['eletricista', 'pedreiro', 'marmita', 'roupas'], ativa: 'eletricista', din: {}, pix: { chave: 'lu@exemplo.com', nome: 'Lu Servicos', cidade: 'Sao Paulo' } })); }, '15:10');
+    await w.goto(U()); await w.waitForSelector('.tabs');
+    const wn = () => w.innerText('.num'), ws = () => w.innerText('.sub'), wc = () => w.innerText('.corpo'), waba = async n => { await w.click(`.tabs button:nth-of-type(${n})`); await w.waitForTimeout(60); };
+    const wmede = async rot => { const m = await w.evaluate(medir); v(m.sobra <= 1 && !m.ruim && m.priVisivel && !m.fracos.length && !m.baixo, rot + ': cabe na largura, botão principal à vista e letras com contraste', [m.sobra, m.ruim, m.priVisivel, m.fracos, m.baixo]); };
+    const wtrocar = async id => { await w.click('.prof'); await w.waitForSelector('.folha'); await w.click(`.folha [data-a=ativa][data-id=${id}]`); await w.waitForFunction(() => !document.querySelector('.folha')); };
+    const tem = tipo => w.evaluate(t => Object.values(JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1') || '{"itens":{}}').itens).filter(x => x.tipo === t && !x.apagado).map(x => x.dados), tipo);
+    const fundo = () => w.evaluate(() => { document.querySelector('main').scrollTop = 99999; });
+    // --- eletricista: os pontos por cômodo viram preço e orçamento com aceite
+    v(/Dois minutos/.test(await wn()) && (await w.$$('[id^=pnt-p]')).length === 4 && !/exemplo/i.test(await w.innerText('.topo')), 'eletricista: abre pedindo o preço por ponto, uma vez só'); await wmede('começo do eletricista'); await foto(w, 'e6-p1-comeco');
+    await w.fill('#pnt-p0', '80'); await w.fill('#pnt-p1', '70'); await w.fill('#pnt-p2', '138'); await w.fill('#pnt-p3', '220'); await w.click('.pri'); await w.waitForSelector('#pnt-titulo');
+    await w.fill('#pnt-titulo', 'Apartamento do Sr. Jorge'); await w.fill('#pnt-nome', 'Jorge Almeida'); await w.fill('#pnt-tel', '11966665555'); await w.click('.pri'); await w.waitForSelector('[data-a=pntPasso]');
+    const marca = async (i, q) => { await w.click(`.comodos [data-i="${i}"]`); for (let t = 0; t < 4; t++) for (let k = 0; k < q[t]; k++) await w.click(`[data-a=pntPasso][data-t="${t}"][data-d="1"]`); };
+    await marca(0, [4, 2, 1, 0]); await marca(1, [4, 1, 2, 0]); v(/7 pontos/.test(await wn()) && /R\$\s666 só neste cômodo/.test(await ws()), 'contar os pontos do cômodo já mostra quanto dá', [await wn(), await ws()]); await wmede('pontos do cômodo'); await foto(w, 'e6-p2-comodo');
+    await marca(2, [3, 1, 1, 0]); await marca(3, [1, 2, 1, 0]); await w.click('.pri'); await w.waitForSelector('.planta');
+    let t8 = await wc(); v(/23 pontos/.test(await wn()) && /dá R\$\s2\.070/.test(await ws()) && /12 tomadas × R\$\s80\s*R\$\s960/.test(t8) && /6 interruptores × R\$\s70\s*R\$\s420/.test(t8) && /5 pontos de luz × R\$\s138\s*R\$\s690/.test(t8) && (await w.$$('.planta rect, .planta .cm')).length >= 4, 'a planta desenha os cômodos e faz a conta: 23 pontos, R$ 2.070', t8.slice(0, 300));
+    await w.click('[data-a=pntNovoComodo]'); await w.waitForSelector('#pnt-cm'); await w.click('[data-a=pntPorCm][data-n=Varanda]'); await w.waitForSelector('[data-a=pntPasso]'); await w.click('[data-a=pntPasso][data-t="3"][data-d="1"]'); await w.click('.pri'); await w.waitForSelector('.planta');
+    v(/24 pontos/.test(await wn()) && /dá R\$\s2\.290/.test(await ws()) && /Virar orçamento/.test(await w.innerText('.pri')), 'cômodo novo entra na planta e no preço'); await wmede('planta com os pontos'); await foto(w, 'e6-p3-planta');
+    await w.click('[data-a=pntOrcar]'); await w.waitForSelector('#pnt-sinal'); await w.fill('#pnt-quando', 'terça, 06/01'); await w.fill('#pnt-sinal', '400'); await wmede('virar orçamento'); await w.click('.pri'); await w.waitForSelector('#comb-msg', { timeout: 8000 });
+    const msg8 = await w.innerText('#comb-msg'), link8 = (msg8.match(/http\S+/) || [''])[0]; t8 = await wc();
+    v(/Oi, Jorge! Segue o orçamento \(Apartamento do Sr\. Jorge\), no valor de R\$\s2\.290/.test(msg8) && /#c=/.test(link8) && /12 tomadas\s*R\$\s960/.test(t8) && /1 chuveiro ou ar\s*R\$\s220/.test(t8) && /Quando: terça, 06\/01/.test(t8) && /Sinal: R\$\s400/.test(t8) && /Pontos/.test(await w.innerText('.volta')), 'os pontos viram orçamento com link, item por item, data e sinal', [msg8, t8.slice(0, 300)]); await foto(w, 'e6-p4-orcamento');
+    const cl8 = await c8.newPage(); await cl8.goto('about:blank'); await cl8.goto(link8); await cl8.waitForSelector('#aceitar'); const tc8 = await cl8.innerText('body');
+    v(/Jorge/.test(tc8) && /2\.290/.test(tc8) && /12 tomadas/.test(tc8) && /lu@exemplo\.com/.test(tc8) && !/96666/.test(tc8), 'o cliente vê os pontos, o preço e o Pix do sinal; o telefone não vai no link', tc8.slice(0, 300));
+    await cl8.fill('#nome', 'Jorge Almeida'); await cl8.click('#aceitar'); await cl8.waitForFunction(() => /aceit/i.test(document.body.innerText) && !document.querySelector('#aceitar:not([hidden])')).catch(() => { }); await cl8.waitForTimeout(400); await cl8.close();
+    await w.bringToFront(); await w.click('[data-a=combConfere]', { timeout: 1500 }).catch(() => { }); await w.waitForFunction(() => /aceito por Jorge Almeida/.test(document.querySelector('.sub').innerText), null, { timeout: 8000 });
+    await w.click('.volta'); await w.waitForSelector('.planta'); v(/Orçamento aceito por Jorge Almeida/.test(await wc()) && /Ver o orçamento/.test(await w.innerText('.pri')), 'de volta à planta: o orçamento aparece como aceito', (await wc()).slice(-300));
+    await waba(2); v(/1 no total/.test(await ws()) && /Jorge Almeida/.test(await wc()), 'o orçamento dos pontos está na lista de Orçamentos'); await waba(1); await w.waitForSelector('.planta');
+    const pl8 = await tem('planta'), fe8 = (await tem('fer')).find(x => x.prof === 'eletricista');
+    v(pl8.length === 1 && pl8[0].comodos.length === 5 && pl8[0].comodos[0].p.join() === '4,2,1,0' && !!pl8[0].orc && fe8.p.join() === '8000,7000,13800,22000', 'a planta guarda os pontos de cada cômodo e os preços por ponto', pl8);
+    // --- esconder os valores (olho): borra todo "R$" da tela, só neste aparelho, sem mudar o texto
+    await w.click('.olho'); const rs8 = await w.locator('.rs').count();
+    v(rs8 >= 5 && await w.getAttribute('.olho', 'aria-pressed') === 'true' && /R\$\s2\.290/.test(await ws()) && await w.evaluate(() => localStorage.getItem('lectnexbusiness.olho') === '1' && getComputedStyle(document.querySelector('.rs')).filter.includes('blur')), 'olho fechado: os valores ficam borrados e o texto continua lá', rs8); await wmede('valores escondidos'); await foto(w, 'e6-olho');
+    await waba(4); await w.waitForSelector('.mesnav'); v(await w.getAttribute('.olho', 'aria-pressed') === 'true', 'o olho continua fechado ao trocar de tela'); await waba(1); await w.waitForSelector('.planta');
+    await w.click('.olho'); v(await w.locator('.rs').count() === 0 && await w.getAttribute('.olho', 'aria-pressed') === 'false' && await w.evaluate(() => !localStorage.getItem('lectnexbusiness.olho')), 'olho aberto: os valores voltam');
+    // --- pedreiro: obra por etapa, foto só no aparelho e cobrança da etapa
+    await wtrocar('pedreiro'); await w.waitForSelector('#obr-titulo');
+    v(/Dois minutos/.test(await wn()) && !/exemplo/i.test(await w.innerText('.topo')), 'pedreiro: abre pedindo a obra e as etapas'); await wmede('começo do pedreiro'); await foto(w, 'e6-o1-comeco');
+    await w.click('.pri'); v(/Diga qual é a obra/.test(await w.innerText('.aviso')), 'obra sem nome não é guardada');
+    await w.fill('#obr-titulo', 'Banheiro da Dona Vera'); await w.fill('#obr-nome', 'Vera Lúcia'); await w.fill('#obr-tel', '11955554444'); await w.click('[data-a=obrLinha]');
+    const et8 = [['Demolição', '800'], ['Hidráulica', '1200'], ['Revestimento', '1500'], ['Louças e metais', '1300'], ['Acabamento', '1100']]; for (let i = 0; i < 5; i++) { await w.fill('#obr-n' + i, et8[i][0]); await w.fill('#obr-v' + i, et8[i][1]); }
+    await w.click('.pri'); await w.waitForSelector('.etapas'); t8 = await wc();
+    v(/Etapa 1 de 5/.test(await wn()) && /Recebido R\$\s0 de R\$\s5\.900/.test(t8) && (await w.$$('.etapa')).length === 5 && /Cobrar a etapa 1/.test(await w.innerText('.pri')) && /Falta receber nesta obra: R\$\s5\.900/.test(await w.innerText('.hoje')), 'a obra abre com as 5 etapas e o que falta receber', t8.slice(0, 200)); await wmede('obra'); await foto(w, 'e6-o2-obra');
+    await w.click('.pri'); await w.waitForSelector('#obr-msg'); const m81 = await w.innerText('#obr-msg');
+    v(/Oi, Vera! Terminei a etapa 1 \(Demolição\) de Banheiro da Dona Vera\.\nEtapa 1 de 5: R\$\s800\.\nMeu Pix: lu@exemplo\.com \(Lu Servicos\)/.test(m81) && /wa\.me\/5511955554444/.test(await w.getAttribute('a.pri', 'href')) && /falta receber R\$\s5\.100/.test(await ws()), 'cobrar a etapa: mensagem pronta com o valor e o Pix, para o WhatsApp da cliente', m81);
+    await w.evaluate(() => { const a = document.querySelector('a.pri'); a.removeAttribute('href'); a.click(); }); await w.waitForSelector('[data-a=obrRecebi]');
+    let cb8 = (await tem('cob')).filter(x => x.prof === 'pedreiro'); v(cb8.length === 1 && cb8[0].valor === 80000 && !cb8[0].pago && /Banheiro da Dona Vera · etapa 1: Demolição/.test(cb8[0].motivo) && /cobrada, falta receber/.test(await ws()) && /Recebi a etapa 1/.test(await w.innerText('.pri')), 'mandou a cobrança: a etapa fica cobrada e entra em Receber', cb8);
+    await waba(4); await w.waitForSelector('.mesnav'); v(/A receber/.test(await wc()) && /R\$\s800/.test(await wc()), 'a etapa cobrada aparece em Receber', (await wc()).slice(-400)); await waba(1); await w.waitForSelector('[data-a=obrRecebi]');
+    await w.click('[data-a=obrRecebi]'); await w.waitForSelector('[data-a=obrCobrar]'); cb8 = (await tem('cob')).filter(x => x.prof === 'pedreiro'); t8 = await wc();
+    v(cb8.length === 1 && cb8[0].pago === true && cb8[0].pagoDia === '2026-12-30' && /Etapa 2 de 5/.test(await wn()) && /Recebido R\$\s800 de R\$\s5\.900/.test(t8) && /14%/.test(t8) && (await w.$$('.etapa.ok')).length === 1, 'Recebi: a etapa fica paga, a barra anda e a etapa 2 vira a de agora', t8.slice(0, 200));
+    // fotos da etapa: guardadas só no aparelho, entram na mensagem e dá para apagar
+    await w.click('.etapa.agora'); await w.waitForSelector('.ft.mais'); const png8 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAAEklEQVR4nGP8z4APMOGVHbHSAEEsAROxCnMTAAAAAElFTkSuQmCC', 'base64');
+    for (let k = 0; k < 2; k++) { await w.setInputFiles('.obr-arq', { name: 'f' + k + '.png', mimeType: 'image/png', buffer: png8 }); await w.waitForFunction(n => document.querySelectorAll('.ft[data-a=obrFoto]').length === n, k + 1, { timeout: 8000 }); }
+    await w.fill('#obr-feito', 'tubulação nova e registro'); await w.press('#obr-feito', 'Tab'); v(/Fotografe só a obra, sem pessoas/.test(await wc()) && /ficam neste aparelho e dá para apagar/.test(await wc()), 'a tela das fotos diz que é só a obra, que ficam no aparelho e que dá para apagar'); await wmede('etapa com fotos'); await foto(w, 'e6-o3-etapa');
+    await w.click('.pri'); await w.waitForSelector('#obr-msg'); const m82 = await w.innerText('#obr-msg');
+    v(/Terminei a etapa 2 \(Hidráulica\)/.test(m82) && /Seguem 2 fotos de como ficou\./.test(m82) && /Feito: tubulação nova e registro\./.test(m82) && /Etapa 2 de 5: R\$\s1\.200/.test(m82) && (await w.$$('.fotos.peqs .ft')).length === 2 && /Quando Vera pagar/.test(await wc()), 'a cobrança da etapa leva as fotos e o que foi feito', m82); await wmede('cobrar a etapa'); await foto(w, 'e6-o4-cobrar');
+    await w.click('.volta'); await w.waitForSelector('.etapas'); v((await w.$$('.etapa.agora .mini')).length === 2 && /com as fotos/.test(await w.innerText('.pri')), 'a obra mostra as fotos da etapa de agora'); await foto(w, 'e6-o5-obra-fotos');
+    await waba(2); await w.waitForSelector('.fotos'); v(/^2$/.test(await wn()) && /só neste aparelho/.test(await ws()) && (await w.$$('.ft[data-a=obrFoto]')).length === 2, 'a aba Fotos junta as fotos da obra, etapa por etapa'); await wmede('fotos da obra'); await foto(w, 'e6-o6-fotos');
+    await w.click('.ft[data-a=obrFoto]'); await w.waitForSelector('.fotona'); await w.click('[data-a=obrFotoApagar]'); await w.click('[data-a=obrFotoApagarSim]'); await w.waitForFunction(() => document.querySelectorAll('.ft[data-a=obrFoto]').length === 1, null, { timeout: 8000 });
+    const ob8 = await tem('obra'), cru8 = await w.evaluate(() => localStorage.getItem('lectnexbusiness.itens.v1'));
+    v(ob8.length === 1 && ob8[0].etapas.length === 5 && ob8[0].etapas[0].s === 2 && ob8[0].etapas[1].feito === 'tubulação nova e registro' && !/blob:|data:image|"fotos?"/.test(cru8), 'a foto apagada some; a obra guarda as etapas, e nenhuma foto vai para os registros', ob8);
+    await waba(4); await waba(5); await waba(1); await w.waitForSelector('.etapas');
+    // --- marmita: os pedidos de amanhã viram a lista de compras
+    await wtrocar('marmita'); await w.waitForSelector('#mar-n0'); v(/Dois minutos/.test(await wn()) && !/exemplo/i.test(await w.innerText('.topo')), 'marmita: abre pedindo os pratos e o preço'); await wmede('começo da marmita'); await foto(w, 'e6-m1-comeco');
+    await w.fill('#mar-n0', 'Frango grelhado'); await w.fill('#mar-v0', '18'); await w.fill('#mar-n1', 'Carne de panela'); await w.fill('#mar-v1', '18'); await w.fill('#mar-n2', 'Vegetariana'); await w.fill('#mar-v2', '18'); await w.click('.pri'); await w.waitForSelector('[data-a=marNovo]');
+    const ped8 = async (nm, q, conta, busca) => { await w.click('[data-a=marNovo]'); await w.waitForSelector('#mar-nome'); await w.fill('#mar-nome', nm); for (let i = 0; i < 3; i++) for (let k = 0; k < q[i]; k++) await w.click(`.passo:nth-of-type(${i + 1}) [data-d="1"]`); if (conta) await w.click('[data-k=pago][data-v=c]'); if (busca) await w.click('[data-k=entrega][data-v=b]'); };
+    await ped8('Dona Cida', [2, 0, 1], true); v(/Guardar o pedido · R\$\s54/.test(await w.innerText('.pri')), 'o pedido soma sozinho: 3 marmitas, R$ 54'); await wmede('anotar pedido'); await foto(w, 'e6-m2-pedido'); await w.click('.pri'); await w.waitForSelector('[data-a=marNovo]');
+    await ped8('Seu João', [10, 6, 0], false, true); await w.click('.pri'); await w.waitForSelector('[data-a=marNovo]'); await ped8('Escritório Lima', [10, 5, 4], true); await w.click('.pri'); await w.waitForSelector('[data-a=marNovo]');
+    t8 = await wc(); v(/^38$/.test(await wn()) && /marmitas · fecha às 20:00/.test(await ws()) && /Dona Cida/.test(t8) && /Escritório Lima/.test(t8) && /Abrir a lista de compras/.test(await w.innerText('.pri')), 'os pedidos de amanhã somam 38 marmitas', t8.slice(0, 300)); await wmede('pedidos de amanhã'); await foto(w, 'e6-m3-pedidos');
+    const pd8 = await tem('ped'), cc8 = (await tem('cob')).filter(x => x.prof === 'marmita');
+    v(pd8.length === 3 && pd8.every(x => x.dia === '2026-12-31') && cc8.length === 2 && cc8.some(x => x.nome === 'Dona Cida' && x.valor === 5400 && x.conta === 1) && cc8.some(x => x.nome === 'Escritório Lima' && x.valor === 34200), 'pedido "na conta" vira uma conta só por cliente, em aberto', cc8);
+    await waba(3); await w.click('[data-a=carAbrir] >> nth=0'); await w.waitForSelector('#car-n0'); await w.fill('#car-n0', 'Frango, peito'); await w.fill('#car-q0', '200'); await w.fill('#car-p0', '22'); await w.fill('#car-n1', 'Legumes'); await w.fill('#car-q1', '80'); await w.fill('#car-p1', '8'); await wmede('prato com ingredientes'); await foto(w, 'e6-m4-prato'); await w.click('.pri'); await w.waitForSelector('[data-a=carNovo]');
+    await w.click('[data-a=carAbrir] >> nth=1'); await w.waitForSelector('#car-n0'); await w.fill('#car-n0', 'Carne, acém'); await w.fill('#car-q0', '200'); await w.fill('#car-p0', '30'); await w.click('.pri'); await w.waitForSelector('[data-a=carNovo]');
+    await w.click('[data-a=carAbrir][data-id=base]'); await w.waitForSelector('#car-n0'); await w.fill('#car-n0', 'Arroz e feijão'); await w.fill('#car-q0', '250'); await w.fill('#car-p0', '7'); await w.fill('#car-n1', 'Embalagem'); await w.click('[data-a=carUn][data-i="1"]'); await w.fill('#car-q1', '1'); await w.fill('#car-p1', '0,90'); await w.click('.pri'); await w.waitForSelector('[data-a=carNovo]');
+    v(/custo R\$\s/.test(await wc()) && /sobra R\$\s/.test(await wc()), 'o cardápio mostra o custo e quanto sobra por marmita', (await wc()).slice(0, 300)); await wmede('cardápio'); await foto(w, 'e6-m5-cardapio');
+    await waba(2); await w.waitForSelector('[data-a=marTenho]'); t8 = await wc(); const zap8 = decodeURIComponent(await w.getAttribute('a.pri', 'href'));
+    v(/Compras para 38 marmitas/.test(await w.innerText('.rot')) && /R\$\s278/.test(await wn()) && /R\$\s7,30 por marmita · você vende a R\$\s18,00/.test(await ws()) && /Frango, peito/.test(t8) && /4,4 kg/.test(t8) && /9,5 kg/.test(t8) && /38 un/.test(t8) && /Frango, peito/.test(zap8) && /Embalagem/.test(zap8), 'as compras saem dos pedidos: peso de cada item, custo e custo por marmita', [await wn(), await ws(), t8.slice(0, 300)]);
+    await w.click('[data-a=marTenho] >> nth=1'); v(/R\$\s2\d\d/.test(await wn()) && !/R\$\s278/.test(await wn()), 'marcar "já tenho" tira o item da conta das compras', await wn()); await wmede('lista de compras'); await foto(w, 'e6-m6-compras');
+    // pedido de hoje, pago: entra sozinho no fechar o dia
+    await waba(1); await w.click('[data-a=marQuando][data-q="0"]'); await ped8('Balcão', [1, 1, 0]); await w.click('.pri'); await w.waitForSelector('[data-a=marNovo]');
+    await waba(4); await w.waitForSelector('.mesnav'); await w.click('.pri'); await w.waitForSelector('#din-ent');
+    v(await w.inputValue('#din-ent') === '36' && await w.inputValue('#din-qtd') === '2' && /2 marmitas dos pedidos/.test(await wc()), 'fechar o dia já vem com as marmitas pagas de hoje', [await w.inputValue('#din-ent'), await w.inputValue('#din-qtd')]); await waba(1);
+    // --- roupas: sacola para provar, com a lista aceita pela cliente
+    await wtrocar('roupas'); await w.waitForSelector('[data-a=sacMontar]'); v(/Montar sacola/.test(await w.innerText('.pri')) && !/exemplo/i.test(await w.innerText('.topo')), 'roupas: abre nas sacolas, sem exemplo'); await wmede('sacolas, vazio'); await foto(w, 'e6-r1-vazio');
+    await waba(3); for (const [n, tm, vl] of [['Vestido midi floral', 'M', '129'], ['Calça wide preta', '38', '119'], ['Blusa de tricô', 'P', '79']]) { await w.click('[data-a=pecNova]'); await w.waitForSelector('#pec-nome'); await w.fill('#pec-nome', n); await w.fill('#pec-tam', tm); await w.fill('#pec-valor', vl); await w.click('.pri'); await w.waitForSelector('[data-a=pecNova]'); }
+    v((await tem('peca')).length === 3 && /Vestido midi floral/.test(await wc()), 'as peças ficam guardadas com tamanho e preço'); await wmede('peças'); await foto(w, 'e6-r2-pecas'); await waba(1);
+    await w.click('[data-a=sacMontar]'); await w.waitForSelector('#sac-nome'); await w.fill('#sac-nome', 'Ana Paula'); await w.fill('#sac-tel', '11977776666'); for (let i = 0; i < 3; i++) await w.click('[data-a=sacPoe]');
+    await w.fill('#sac-pn', 'Saia jeans'); await w.fill('#sac-pt', '38'); await w.fill('#sac-pv', '89'); await w.press('#sac-pv', 'Enter'); await w.waitForTimeout(150); await wmede('montar sacola'); await foto(w, 'e6-r3-montar');
+    await w.click('.pri'); await w.waitForSelector('#comb-msg', { timeout: 8000 }); const msg9 = await w.innerText('#comb-msg');
+    v(/Oi, Ana! Segue a lista da sua sacola para provar, com 4 peças, para devolver até sábado, 02\/01\./.test(msg9) && /#c=/.test(msg9) && /Vestido midi floral/.test(await wc()), 'a sacola vira uma lista com link para a cliente aceitar', msg9); await foto(w, 'e6-r4-lista');
+    await w.click('.volta'); await w.waitForSelector('.sac'); const pc9 = await tem('peca'), sc9 = await tem('sac');
+    v(/R\$\s416/.test(await wn()) && /1 sacola · 4 peças/.test(await ws()) && sc9.length === 1 && sc9[0].pecas.length === 4 && !!sc9[0].comb && pc9.length === 4 && pc9.every(x => x.st === 'r'), 'na rua para provar: R$ 416 em 1 sacola, e as 4 peças saem do estoque', [await wn(), await ws()]); await wmede('sacolas na rua'); await foto(w, 'e6-r5-na-rua');
+    // tudo isso sobe para a conta; as fotos não
+    await w.waitForTimeout(3300); const banco8 = await w.evaluate(async () => (await window.supabase.createClient().from('business_itens').select('*')).data.map(x => x.tipo));
+    v(['planta', 'obra', 'ped', 'peca', 'sac', 'fer', 'cob', 'comb'].every(tp => banco8.includes(tp)) && !banco8.some(tp => /foto/.test(tp)), 'plantas, obras, pedidos, peças e sacolas sobem para a conta; foto nenhuma sobe', [...new Set(banco8)]);
+    await w.click('.prof'); await w.waitForSelector('[data-a=baixar]'); const [dl8] = await Promise.all([w.waitForEvent('download'), w.click('[data-a=baixar]')]); const arq8 = JSON.parse(require('fs').readFileSync(await dl8.path(), 'utf8'));
+    v(['planta', 'obra', 'ped', 'peca', 'sac'].every(tp => arq8.registros.some(r => r.tipo === tp)) && /obra = /.test(arq8.observacao) && /fotos das obras ficam só no aparelho/.test(arq8.observacao) && !/blob:|data:image/.test(JSON.stringify(arq8)), 'baixar meus dados traz as quatro ferramentas e avisa que as fotos ficam no aparelho', arq8.registros.map(r => r.tipo)); await w.click('[data-a=fecha]');
+    // quatro dias depois: a sacola venceu; a cliente ficou com duas peças, no fiado
+    await w.clock.fastForward(96 * 3600000); await w.reload(); await w.waitForSelector('.sac');
+    v(/Ana devolveu: conferir as peças/.test(await w.innerText('.pri')) && /Lembrar/.test(await wc()), 'sacola vencida: o botão vira "conferir as peças" e dá para lembrar a cliente', (await wc()).slice(0, 200)); await wmede('sacola vencida'); await foto(w, 'e6-r6-vencida');
+    await w.click('.pri'); await w.waitForSelector('[data-a=sacFV]'); await w.click('[data-a=sacFV][data-v="1"] >> nth=0'); await w.click('[data-a=sacFV][data-v="1"] >> nth=2'); await w.click('[data-a=sacPago][data-p=f]'); await wmede('conferir a sacola'); await foto(w, 'e6-r7-conferir');
+    await w.click('.pri'); await w.waitForTimeout(400); const pc10 = await tem('peca'), cb10 = (await tem('cob')).filter(x => x.prof === 'roupas'), sc10 = await tem('sac');
+    v(pc10.filter(x => x.st === 'v' && x.pg === 'f').length === 2 && pc10.filter(x => x.st === 'e').length === 2 && cb10.length === 1 && cb10[0].valor === 20800 && cb10[0].nome === 'Ana Paula' && !!sc10[0].fim && sc10[0].fim.total === 20800, 'fechar a sacola: duas peças vendidas no fiado (R$ 208) e duas de volta ao estoque', [pc10.map(x => x.st + x.pg), cb10]);
+    await waba(2); v(/Ana Paula/.test(await wc()) && /R\$\s208/.test(await wn()), 'o fiado da sacola aparece em Fiado', (await wc()).slice(0, 200)); await foto(w, 'e6-r8-fiado');
+    await waba(4); await w.waitForSelector('.mesnav'); await w.click('.pri'); await w.waitForSelector('#din-ent'); v(await w.inputValue('#din-qtd') === '2' && /2 peças vendidas/.test(await wc()), 'fechar o dia já sabe das 2 peças vendidas hoje', await w.inputValue('#din-qtd'));
+    // as fotos continuam no aparelho depois de abrir de novo; apagar tudo leva as fotos junto
+    await wtrocar('pedreiro'); await w.waitForSelector('.etapas'); await w.waitForFunction(() => document.querySelectorAll('.etapa.agora .mini').length === 1, null, { timeout: 8000 }).catch(() => { });
+    v((await w.$$('.etapa.agora .mini')).length === 1, 'depois de abrir de novo, a foto da etapa continua neste aparelho');
+    const conta8 = () => w.evaluate(() => new Promise(ok => { const r = indexedDB.open('lectnexbusiness-fotos'); r.onsuccess = () => { const d = r.result; if (!d.objectStoreNames.contains('fotos')) { d.close(); return ok(0); } const q = d.transaction('fotos').objectStore('fotos').count(); q.onsuccess = () => { d.close(); ok(q.result); }; q.onerror = () => { d.close(); ok(-1); }; }; r.onerror = () => ok(-1); }));
+    const antes8 = await conta8(); await w.click('.prof'); await w.waitForSelector('[data-a=apagar]'); await w.click('[data-a=apagar]'); await w.click('[data-a=apagarSim]'); await w.waitForSelector('#busca'); await w.waitForTimeout(900);
+    v(antes8 === 1 && await conta8() === 0 && await w.evaluate(() => !localStorage.getItem('lectnexbusiness.olho')), 'apagar todos os meus dados apaga também as fotos guardadas neste aparelho', [antes8, await conta8()]);
+    await c8.close();
+    const [c9, o9] = await novo(); await o9.goto(U('?p=pedreiro')); await o9.waitForSelector('#obr-titulo'); await o9.fill('#obr-titulo', 'Muro'); await o9.fill('#obr-n0', 'Fundação'); await o9.fill('#obr-v0', '900'); await o9.click('.pri'); await o9.waitForSelector('.etapas');
+    v(/Etapa 1 de 1/.test(await o9.innerText('.num')) && await o9.evaluate(() => !localStorage.getItem('lectnexbusiness.itens.v1')), 'só olhando (?p=): a obra funciona e nada é gravado'); await c9.close();
 
     // 8. a entrada pelo menu "Mais" do PRO, ao lado do Fit: só o dono vê
     if (nome !== 'computador') for (const [q, deve] of [['', true], ['&papel=membro', false]]) {

@@ -19,7 +19,7 @@ const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
 const tabDe = f => f.comb.tab != null ? f.comb.tab : f.din.tab;
 const todos = f => doProf('comb', f).sort((a, b) => (b.upd || 0) - (a.upd || 0));
 const convite = (c, w) => { const ex = (c.itens || []).filter(i => i[2]).slice(-1)[0];
-  return (ex && c.versao > 1 ? `Oi, ${c.nome.split(' ')[0]}! Apareceu um extra: ${ex[0]}, ${fmt(ex[1])}. O total passa a ${fmt(total(c))}.` : `Oi, ${c.nome.split(' ')[0]}! ${w.segue || 'Segue ' + w.o + ' ' + w.um}${c.titulo ? ' (' + c.titulo + ')' : ''}${total(c) ? ', no valor de ' + fmt(total(c)) : ''}.`) + `\nÉ só abrir, conferir e tocar em "Li e aceito":\n${endereco(c)}`; };
+  return (ex && c.versao > 1 ? `Oi, ${c.nome.split(' ')[0]}! Apareceu um extra: ${ex[0]}, ${fmt(ex[1])}. O total passa a ${fmt(total(c))}.` : c.segue ? `Oi, ${c.nome.split(' ')[0]}! ${c.segue}.` : `Oi, ${c.nome.split(' ')[0]}! ${w.segue || 'Segue ' + w.o + ' ' + w.um}${c.titulo ? ' (' + c.titulo + ')' : ''}${total(c) ? ', no valor de ' + fmt(total(c)) : ''}.`) + `\nÉ só abrir, conferir e tocar em "Li e aceito":\n${endereco(c)}`; };
 
 /* ---------- telas ---------- */
 function lista(f) {
