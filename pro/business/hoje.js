@@ -111,7 +111,7 @@ function algarismos(t) {
   return r.join(' ');
 }
 const SIN = {cabeleireiro: 'clientes?|cabelos?|cabecas?', barbeiro: 'cortes?|barbas?|clientes?|cabelos?', manicure: 'clientes?|unhas?|maos?|pes?', esteticista: 'sessoes|sessao|clientes?', motorista: 'km|quilometros?', entregador: 'entregas?|pedidos?|corridas?',
-  frete: 'fretes?|carretos?|mudancas?', pedreiro: 'horas?', eletricista: 'horas?', diarista: 'casas?|faxinas?|diarias?', marmita: 'marmitas?|quentinhas?|marmitex', roupas: 'pecas?|roupas?', professor: 'aulas?|alunos?', confeitaria: 'encomendas?|bolos?|doces?|tortas?'};
+  frete: 'fretes?|carretos?|mudancas?', pedreiro: 'horas?', eletricista: 'horas?', diarista: 'casas?|faxinas?|diarias?', marmita: 'marmitas?|quentinhas?|marmitex', roupas: 'pecas?|roupas?', professor: 'aulas?|alunos?', confeitaria: 'encomendas?|bolos?|doces?|tortas?', salgados: 'pedidos?|centos?|festas?|encomendas?'};
 let QTDW = /^$/;
 const GASTO = /^(gastei|gasto|gastos|gastamos|paguei|pagamos|saiu|sairam|despesa|despesas|abasteci|coloquei|comprei|custou)$/, ENTRA = /^(entrou|entraram|recebi|recebemos|ganhei|faturei|fiz|deu|vendi|tirei|rendeu|lucrei)$/;
 const DEGASTO = /^(de|com|em|na|no|pra|para)$/, COISA = /^(gasolina|combustivel|etanol|alcool|diesel|gas|produto|produtos|lanche|almoco|janta|comida|material|materiais|pedagio|estacionamento|embalagem|embalagens|passagem|onibus|uber|lamina|laminas|esmalte|esmaltes|tinta|ajudante|compras|mercado|agua|luz|aluguel|oleo|manutencao|pneu|internet|taxa|taxas)$/;
@@ -169,7 +169,7 @@ function entende(f, bruto) {
 }
 const EXEMPLO = {cabeleireiro: 'Atendi 5 clientes, entrou 610 e gastei 40 de produto', barbeiro: 'Fiz 8 cortes, 320 no Pix, gastei 20 de lâmina', manicure: 'Atendi 6 clientes, entrou 300 e gastei 25 de esmalte', esteticista: 'Fiz 4 sessões, entrou 480',
   motorista: 'Rodei 180 km, entrou 290 e gastei 95 de gasolina', entregador: 'Fiz 22 entregas, entrou 210, gastei 40 de gasolina', frete: 'Fiz 2 fretes, entrou 450, gastei 80 de combustível', pedreiro: 'Trabalhei 8 horas, recebi 250',
-  eletricista: 'Trabalhei 5 horas, recebi 380, gastei 60 de material', diarista: 'Fiz 1 casa, entrou 180, gastei 12 de passagem', marmita: 'Vendi 32 marmitas, entrou 640, gastei 210 de compras', roupas: 'Vendi 4 peças, entrou 360', professor: 'Dei 3 aulas, entrou 240', confeitaria: 'Vendi 2 bolos, entrou 360, gastei 95 de ingredientes'};
+  eletricista: 'Trabalhei 5 horas, recebi 380, gastei 60 de material', diarista: 'Fiz 1 casa, entrou 180, gastei 12 de passagem', marmita: 'Vendi 32 marmitas, entrou 640, gastei 210 de compras', roupas: 'Vendi 4 peças, entrou 360', professor: 'Dei 3 aulas, entrou 240', confeitaria: 'Vendi 2 bolos, entrou 360, gastei 95 de ingredientes', salgados: 'Entreguei 2 pedidos, entrou 510, gastei 140 de ingredientes'};
 function resumo(f, e) {
   const txt = fs().form.txt.trim();
   if (!e) return {html: `<p class="peq" id="fala-nao">${txt ? 'Ainda não entendi. Diga quanto entrou, quanto gastou ou ' + esc(f.din.qtd[0].toLowerCase()) + '.' : 'O que eu entender aparece aqui, antes de guardar.'}</p>`, rot: 'Guardar', ok: false};

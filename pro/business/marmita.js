@@ -16,7 +16,7 @@ ESTADOS.mar = () => ui.mar; ESTADOS.car = () => ui.car;
 const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
 const redesenha = () => { const m = L.$('main'), y = m ? m.scrollTop : 0; L.render(); const n = L.$('main'); if (n) n.scrollTop = y; };
 const mais = (dia, n) => { const d = deISO(dia); d.setDate(d.getDate() + n); return iso(d); };
-const cfg = f => { const c = itens.pega('fer-' + f.id) || {}, r = {pratos: Array.isArray(c.pratos) ? c.pratos.filter(p => p && p.id && p.nome) : [], base: Array.isArray(c.base) ? c.base : [], fecha: /^\d\d:\d\d$/.test(c.fecha || '') ? c.fecha : '20:00', tem: c.tem && Array.isArray(c.tem.nomes) ? c.tem : {dia: '', nomes: []}, dias: c.dias && typeof c.dias === 'object' && !Array.isArray(c.dias) ? c.dias : {}}; if (Array.isArray(c.subiu) && c.subiu.length) r.subiu = c.subiu; return r; };   // subiu: avisos de ingrediente que subiu (cozinha.js)
+const cfg = f => { const c = itens.pega('fer-' + f.id) || {}, r = {pratos: Array.isArray(c.pratos) ? c.pratos.filter(p => p && p.id && p.nome) : [], base: Array.isArray(c.base) ? c.base : [], fecha: /^\d\d:\d\d$/.test(c.fecha || '') ? c.fecha : '20:00', tem: c.tem && Array.isArray(c.tem.nomes) ? c.tem : {dia: '', nomes: []}, dias: c.dias && typeof c.dias === 'object' && !Array.isArray(c.dias) ? c.dias : {}}; if (Array.isArray(c.subiu) && c.subiu.length) r.subiu = c.subiu; ['frit', 'prod'].forEach(k => { if (c[k] && typeof c[k] === 'object' && !Array.isArray(c[k])) r[k] = c[k]; }); return r; };   // subiu: avisos de ingrediente que subiu; frit e prod: como frita e a produção do dia (cozinha.js)
 const grava = (f, muda) => itens.poe('fer-' + f.id, 'fer', Object.assign({id: 'fer-' + f.id, prof: f.id}, cfg(f), muda));
 const alvo = () => mais(hoje(), st().quando);
 const peds = (f, dia) => doProf('ped', f).filter(p => p.dia === dia && Array.isArray(p.itens)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -35,7 +35,7 @@ const PAD = {um: 'prato', uns: 'pratos', este: 'este prato', novo: 'Prato novo',
   cRot: 'Seus pedidos', cSub: 'Diga os pratos e o preço. Os pedidos e a lista de compras saem daí.', cTit: 'Os pratos que você vende', cEx: ['Frango grelhado', 'Carne de panela', 'Vegetariana'],
   cNota: 'Um prato já basta para começar. Depois, no Cardápio, diga o que vai em cada um e a lista de compras sai com peso e custo.', cBtn: 'Guardar e anotar pedidos', cPreco: 'Diga o preço do prato, só com números e vírgula.', cUm: 'Diga pelo menos um prato e o preço.', cOk: 'Cardápio guardado. Agora é só anotar os pedidos.'};
 const V = f => Object.assign({}, PAD, f && f.coz);
-const abaCar = f => f.menu.find(m => m[4] === 'cardapio' || m[4] === 'receitas') || f.menu[2];
+const abaCar = f => f.menu.find(m => m[4] === 'cardapio' || m[4] === 'receitas') || (f.coz && f.coz.listaVolta ? [f.coz.listaVolta] : f.menu[2]);
 const reais = c => 'R$ ' + (c / 100).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 // a lista de compras: soma o que cada marmita pedida leva
 function compras(f, dia) {
@@ -167,7 +167,7 @@ function pratoForm(f) {
           <label>${fo['u' + i] === 'un' ? 'Preço da unidade' : 'Preço do quilo'}<input id="car-p${i}" data-f="p${i}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${esc(fo['p' + i] || '')}" placeholder="${fo['u' + i] === 'un' ? '0,90' : '18'}"></label></div>`).join('')}
         ${fo.linhas < v.max ? '<button class="sec larga" data-a="carLinha">+ Mais um ingrediente</button>' : ''}
         <p class="peq nota">${esc(v.notaIng)}</p>${s.id && !base ? apagarBloco(s, v.este, 'carApagar') : ''}</section>
-      ${!base && v.extra ? `<section class="cartao" aria-label="Além dos ingredientes"><h2>Além dos ingredientes</h2>${campo('car', 'emb', 'Embalagem', fo.emb || '', {modo: 'decimal', ex: '9', dica: 'caixa, base, fita'})}${campo('car', 'gas', 'Gás e tempo', fo.gas || '', {modo: 'decimal', ex: '39', dica: 'o gás, a luz e as suas horas de trabalho'})}${campo('car', 'rende', 'Rende quantas ' + v.rende[1], fo.rende || '', {modo: 'numeric', ex: '20', fim: 1})}</section>` : ''}</div>
+      ${!base && v.extra ? `<section class="cartao" aria-label="Além dos ingredientes"><h2>Além dos ingredientes</h2>${campo('car', 'emb', 'Embalagem', fo.emb || '', {modo: 'decimal', ex: '9', dica: (v.dicas || ['caixa, base, fita'])[0]})}${campo('car', 'gas', 'Gás e tempo', fo.gas || '', Object.assign({modo: 'decimal', ex: '39', dica: (v.dicas || [0, 'o gás, a luz e as suas horas de trabalho'])[1]}, v.rende ? {} : {fim: 1}))}${v.rende ? campo('car', 'rende', 'Rende quantas ' + v.rende[1], fo.rende || '', {modo: 'numeric', ex: '20', fim: 1}) : ''}</section>` : ''}</div>
       <div class="acoes"><button class="pri" data-a="carSalvar">${base ? 'Guardar' : v.guardar}</button></div>`};
 }
 
@@ -244,7 +244,7 @@ Object.assign(A, {
       ing.push([n, q, fo['u' + i] === 'un' ? 'un' : 'g', p || 0]); }
     const x = {}; if (!base && V(f).extra) { const emb = lerDin(fo.emb || ''), gas = lerDin(fo.gas || ''), rt = String(fo.rende || '').trim(), rende = rt === '' ? 0 : /^\d{1,3}$/.test(rt) ? +rt : null;   // o que a profissão pergunta além dos ingredientes
       if (emb === null || gas === null) { const e = L.$(emb === null ? '#car-emb' : '#car-gas'); if (e) e.focus(); return L.aviso('Confira o valor: só números e vírgula.'); }
-      if (rende === null) { const e = L.$('#car-rende'); if (e) e.focus(); return L.aviso('Diga quantas ' + V(f).rende[1] + ' rende, só com números.'); }
+      if (rende === null) { const e = L.$('#car-rende'); if (e) e.focus(); return L.aviso('Diga quantas ' + (V(f).rende || ['', 'porções'])[1] + ' rende, só com números.'); }
       Object.assign(x, {emb: emb || 0, gas: gas || 0, rende}); }
     if (base) grava(f, {base: ing}); else if (s.id) grava(f, {pratos: c.pratos.map(p => p.id === s.id ? Object.assign({}, p, {nome, valor, ing}, x) : p)}); else { if (c.pratos.length >= V(f).maxP) return L.aviso(V(f).cheio); grava(f, {pratos: c.pratos.concat([Object.assign({id: 'p' + Date.now().toString(36), nome, valor, ing}, x)])}); }
     paraCardapio(base ? 'Guardado' : V(f).guardado);
