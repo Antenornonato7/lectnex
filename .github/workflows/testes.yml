@@ -1,8 +1,14 @@
 name: Teste do site
 
-# Duas partes que rodam ao mesmo tempo, cada uma na sua máquina: "Site público" e "Lectnex PRO". Uma falha de um lado não esconde o
-# resultado do outro. A execução fica verde só quando as duas passam. Teste novo entra na parte que ele confere: tests/pro/ e
-# tests/supabase/ no PRO, o resto no site (tests/acoes_proventos.py fica no PRO porque só o PRO usa esses proventos).
+# Quatro partes que rodam ao mesmo tempo, cada uma na sua máquina: "Site público", "Lectnex PRO · acesso e contas",
+# "Lectnex PRO · telas" e "Lectnex Business". Uma falha de um lado não esconde o resultado dos outros. A execução fica verde só quando
+# as quatro passam. O PRO era uma parte só e levava 14 min (31/12/2026); em três máquinas, nenhuma passa de uns 6 min.
+# Teste novo entra na parte que ele confere:
+#   - site: tudo que não é tests/pro/ nem tests/supabase/
+#   - PRO · acesso e contas: contas, a página de verdade (porta 8766), funções do Supabase e segurança do banco
+#     (tests/acoes_proventos.py fica aqui porque só o PRO usa esses proventos)
+#   - PRO · telas: testes que abrem a prévia com dados de demonstração (tests/pro/build-previa.sh, porta 8770)
+#   - Business: tests/pro/business.cjs e a segurança do banco do Business
 
 on:
   push:
@@ -95,6 +101,7 @@ jobs:
           python3 tests/modelos_guarda.py
           python3 tests/previa_script.py
           python3 tests/faxina_branches.py
+          python3 tests/resumo_instaveis.py
       - name: Abrir todas as páginas
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
@@ -116,7 +123,7 @@ jobs:
           node tests/renda_fixa.cjs http://localhost:8766
 
   pro:
-    name: Lectnex PRO
+    name: Lectnex PRO · acesso e contas
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -127,12 +134,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Instalar Chromium e WebKit
+      - name: Instalar Chromium
         run: |
           npm init -y >/dev/null
           npm install --no-save --no-audit --no-fund playwright@1.66.1
-          npx playwright install --with-deps --only-shell chromium
-          npx playwright install --with-deps webkit   # iPhone do tests/pro/blocos.cjs no motor do Safari
+          npx playwright install --with-deps --only-shell chromium   # nenhum teste desta parte usa o WebKit
       - name: PRO · gravação das preferências e cálculos
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
@@ -149,23 +155,8 @@ jobs:
         run: node tests/pro/sinal.cjs chromium
       - name: PRO · Market Intelligence e Trading Desk (larguras de celular e computador, textos legíveis)
         run: node tests/pro/v3.cjs http://localhost:8766
-      - name: PRO · telas (acesso, patrimônio, trader, blocos Brasil e EUA)
-        run: |
-          node tests/pro/ui.cjs http://localhost:8766
-          bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
-          (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
-          sleep 1
-          node tests/pro/mapa.cjs http://localhost:8770
-          node tests/pro/acao.cjs http://localhost:8770
-          node tests/pro/agenda.cjs http://localhost:8770
-          node tests/pro/filtro.cjs http://localhost:8770
-          node tests/pro/blocos.cjs http://localhost:8770
-          node tests/pro/textos.cjs http://localhost:8770
-          node tests/pro/pregao_vivo.cjs http://localhost:8770
-          node tests/pro/noticias.cjs http://localhost:8770
-          node tests/pro/faixa.cjs http://localhost:8770
-          node tests/pro/barra.cjs http://localhost:8770
-          node tests/pro/business.cjs http://localhost:8770
+      - name: PRO · página de verdade (acesso, patrimônio, trader)
+        run: node tests/pro/ui.cjs http://localhost:8766
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
         run: |
           # Deno em pasta própria (instalar na raiz tiraria o Playwright) e sem olhar o package.json do teste: as funções trazem as próprias dependências
@@ -181,12 +172,74 @@ jobs:
           bash tests/pro/rls.sh tests/pro/rls_proventos.sql
           bash tests/pro/rls.sh tests/pro/rls_funcoes.sql
           bash tests/pro/rls.sh tests/pro/rls_sessao_google.sql
+
+  telas:
+    name: Lectnex PRO · telas
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Instalar Chromium e WebKit
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps webkit   # iPhone no motor do Safari
+      - name: PRO · telas na prévia (mapa, ação, agenda, blocos Brasil e EUA, notícias, faixa do topo)
+        run: |
+          bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
+          (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 1
+          node tests/pro/mapa.cjs http://localhost:8770
+          node tests/pro/acao.cjs http://localhost:8770
+          node tests/pro/agenda.cjs http://localhost:8770
+          node tests/pro/filtro.cjs http://localhost:8770
+          node tests/pro/blocos.cjs http://localhost:8770
+          node tests/pro/textos.cjs http://localhost:8770
+          node tests/pro/pregao_vivo.cjs http://localhost:8770
+          node tests/pro/noticias.cjs http://localhost:8770
+          node tests/pro/faixa.cjs http://localhost:8770
+          node tests/pro/barra.cjs http://localhost:8770
+
+  business:
+    name: Lectnex Business
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || inputs.repassado
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Instalar Chromium e WebKit
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps webkit   # iPhone no motor do Safari
+      - name: Business · telas na prévia
+        run: |
+          bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
+          (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 1
+          node tests/pro/business.cjs http://localhost:8770
+      - name: Business · segurança do banco
+        run: |
+          ls -d /usr/lib/postgresql/*/bin >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null; }
           bash tests/pro/rls.sh tests/pro/rls_business.sql
 
-  # Um aviso só por execução, dizendo qual lado falhou. Fica separado para a chave do Telegram não passar pelas máquinas dos testes.
+  # Um aviso só por execução, dizendo quais partes falharam. Fica separado para a chave do Telegram não passar pelas máquinas dos testes.
   avisar:
     name: Avisar no Telegram se falhou
-    needs: [site, pro]
+    needs: [site, pro, telas, business]
     if: failure() && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -200,15 +253,22 @@ jobs:
           MSG: ${{ github.event.head_commit.message }}
           SITE: ${{ needs.site.result }}
           PRO: ${{ needs.pro.result }}
+          TELAS: ${{ needs.telas.result }}
+          BUSINESS: ${{ needs.business.result }}
         run: |
           [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
           case "$CHAT" in @*) exit 0;; esac
-          case "$SITE/$PRO" in
-            failure/failure) QUEM='Os testes do site e do PRO falharam';;
-            failure/success) QUEM='O teste do site falhou (o do PRO passou)';;
-            success/failure) QUEM='O teste do PRO falhou (o do site passou)';;
-            failure/*) QUEM='O teste do site falhou (o do PRO não terminou)';;
-            *) QUEM='O teste do PRO falhou (o do site não terminou)';;
-          esac
-          TXT=$(printf '🧪 %s depois da mudança:\n%s\n\nDetalhes: %s' "$QUEM" "$(printf '%s' "$MSG" | head -1)" "$LINK")
+          FALHOU=''; PASSOU=''; PAROU=''
+          junta() { [ -n "$1" ] && printf '%s, %s' "$1" "$2" || printf '%s' "$2"; }
+          for P in "site=$SITE" "PRO (acesso e contas)=$PRO" "PRO (telas)=$TELAS" "Business=$BUSINESS"; do
+            case "${P##*=}" in
+              failure) FALHOU=$(junta "$FALHOU" "${P%=*}");;
+              success) PASSOU=$(junta "$PASSOU" "${P%=*}");;
+              *) PAROU=$(junta "$PAROU" "${P%=*}");;
+            esac
+          done
+          QUEM="Teste que falhou: ${FALHOU:-nenhum}"
+          [ -n "$PASSOU" ] && QUEM="$QUEM. Passou: $PASSOU"
+          [ -n "$PAROU" ] && QUEM="$QUEM. Não terminou: $PAROU"
+          TXT=$(printf '🧪 %s.\nDepois da mudança:\n%s\n\nDetalhes: %s' "$QUEM" "$(printf '%s' "$MSG" | head -1)" "$LINK")
           curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TXT" --data "disable_web_page_preview=true"

@@ -1597,6 +1597,16 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .rede button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--pro-border-strong, var(--line)); background: transparent; color: var(--pro-text, var(--text)); font: 600 13px var(--sans); cursor: pointer; }
 @keyframes rede-p { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .rede i { animation: none; } } @media print { .rede { display: none; } }
 .conexao { white-space: nowrap; }
+/* O selo "dados das 14:10" é um botão (31/12/2026): um toque tenta atualizar na hora, igual ao "Tentar agora" do aviso da página. O tamanho do selo
+   na barra não muda (a conta de largura da barra depende dele): a área de toque cresce para cima e para baixo, até 44 px, sem ocupar espaço. */
+.conexao { position: relative; cursor: pointer; line-height: 1.25; transition: filter 160ms ease; }
+html[data-tema] .topbar button.conexao { min-width: 0; min-height: 0; }
+.conexao::after { content: ''; position: absolute; inset: -13px 0; }
+.conexao svg { width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; stroke-width: 2.8; }
+.conexao:hover { filter: brightness(1.1); } .conexao:active { filter: brightness(.92); }
+.conexao:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.conexao.gira svg, .conexao[aria-busy="true"] svg { animation: cx-gira .8s linear infinite; }
+@keyframes cx-gira { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .conexao svg { animation: none !important; } }
 @media (max-width: 860px) { html[data-tema].rede-aviso .topbar .pregao, html[data-tema].rede-aviso .topbar .ia-top { display: none !important; } .conexao .so-desk { display: none; } }
 /* Barra de cima no computador (31/12/2026): nada nela empurra a página para o lado. O aviso "dados das 14h15" entrava sem ter onde caber e, em telas
    de até 1550 px, tirava da tela os botões de Configurações e da conta. Quem cede agora, nesta ordem: o texto do selo do pregão (fica a bolinha, como
@@ -1613,7 +1623,7 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 @media (min-width: 861px) and (max-width: 1023px) { html[data-visual="terminal"] .areas { display: none; } }   /* nesta largura a navegação é a barra de baixo, como no celular */
 @media (min-width: 1281px) and (max-width: 1365px) { html[data-visual="terminal"] .pregao span { display: none; } }   /* com as áreas no topo, o texto do selo só cabe a partir de 1366 px */
 @media (min-width: 861px) and (max-width: 1599px) { html[data-visual="terminal"].rede-aviso .pregao span { display: none; } }
-@media (min-width: 861px) and (max-width: 1119px) {
+@media (min-width: 861px) and (max-width: 1139px) {   /* 1139 e não 1119: o selo ganhou o ícone de atualizar (14 px) ao virar botão */
   html[data-tema].rede-aviso .topbar .search { flex: 0 0 40px; min-width: 0; padding: 0; justify-content: center; }
   html[data-tema].rede-aviso .topbar .search span, html[data-tema].rede-aviso .topbar .search kbd { display: none; }
 }
