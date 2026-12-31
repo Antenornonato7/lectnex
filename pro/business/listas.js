@@ -130,7 +130,7 @@ const mensagem = (c, p) => `Oi, ${c.nome.split(' ')[0]}! Tudo bem?\nPassando par
 const voltaCob = (f, st) => st.emDin ? `<button class="volta" data-a="cobSair">‹ ${esc(f.menu[f.din.tab][0])}</button>` : '';
 function cobLista(f) {
   const st = cob(), w = f.cob, ab = abertas(f), total = ab.reduce((s, c) => s + c.valor, 0), pagas = doProf('cob', f).filter(c => c.pago).sort((a, b) => (a.pagoDia || '') < (b.pagoDia || '') ? 1 : -1).slice(0, 5), p = pix();
-  const linha = c => `<button class="lin dia" data-a="cobVer" data-id="${esc(c.id)}"><span><b>${esc(c.nome)}</b><small>${c.pago ? 'pago em ' + ddmm(c.pagoDia || c.dia) : (c.motivo ? esc(c.motivo) + ' · ' : '') + ha(dias(c.dia))}</small></span><span class="v">${fmt(c.valor)} ›</span></button>`;
+  const linha = c => `<button class="lin dia" data-a="cobVer" data-id="${esc(c.id)}"><span><b>${esc(c.nome)}</b><small>${c.pago ? 'pago em ' + ddmm(c.pagoDia || c.dia) : (c.motivo ? esc(c.motivo) + ' · ' : '') + (c.para ? 'paga ' + (c.para === hoje() ? 'hoje' : 'dia ' + ddmm(c.para)) : ha(dias(c.dia)))}</small></span><span class="v">${fmt(c.valor)} ›</span></button>`;
   return {faixa: `${voltaCob(f, st)}<p class="rot">${esc(w.titulo)}${w.titulo === 'A receber' ? '' : ' a receber'}</p><p class="num">${fmt(total)}</p><p class="sub">${ab.length ? 'de ' + ab.length + (ab.length === 1 ? ' pessoa' : ' pessoas') + ' · a mais antiga, ' + ha(dias(ab[0].dia)) : 'Ninguém te deve nada agora.'}</p>${st.emDin ? '' : svg(f.menu[ui.tab][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Quem deve"><h2>Quem deve</h2>${ab.map(linha).join('') || '<p class="peq">Anote aqui quem ficou de pagar depois. Cobrar vira um toque.</p>'}</section>
       ${pagas.length ? `<section class="cartao" aria-label="Pagas"><h2>Pagas por último</h2>${pagas.map(linha).join('')}</section>` : ''}
@@ -140,7 +140,7 @@ function cobLista(f) {
 function cobVer(f) {
   const st = cob(), c = itens.pega(st.id), p = pix(); if (!c) { st.tela = 'lista'; return cobLista(f); }
   const m = mensagem(c, p), tit = f.cob.titulo;
-  return {compacta: true, faixa: `<button class="volta" data-a="cobVoltar">‹ ${esc(tit)}</button><p class="rot">${esc(c.nome)} ${c.pago ? 'pagou' : 'deve'}</p><p class="num">${fmt(c.valor)}</p><p class="sub">${c.motivo ? esc(c.motivo) + ' · ' : ''}${c.pago ? 'pago em ' + ddmm(c.pagoDia || c.dia) : 'desde ' + ddmm(c.dia) + ' (' + ha(dias(c.dia)) + ')'}</p>`,
+  return {compacta: true, faixa: `<button class="volta" data-a="cobVoltar">‹ ${esc(tit)}</button><p class="rot">${esc(c.nome)} ${c.pago ? 'pagou' : 'deve'}</p><p class="num">${fmt(c.valor)}</p><p class="sub">${c.motivo ? esc(c.motivo) + ' · ' : ''}${c.pago ? 'pago em ' + ddmm(c.pagoDia || c.dia) : 'desde ' + ddmm(c.dia) + ' (' + ha(dias(c.dia)) + ')' + (c.para ? ' · ficou de pagar dia ' + ddmm(c.para) : '')}</p>`,
     corpo: c.pago ? `<div class="lado"><section class="cartao"><p>Esta cobrança está paga.</p><button class="sec larga" data-a="cobDesfazer">Desfazer: ainda não pagou</button>${apagarBloco(st, 'esta cobrança', 'cobApagar')}</section></div><div class="acoes"><button class="pri" data-a="cobVoltar">Voltar</button></div>`
       : `<div class="lado"><section class="cartao" aria-label="Mensagem pronta"><h2>Mensagem pronta${p ? ', com o seu Pix' : ''}</h2><p class="msg" id="cob-msg">${esc(m)}</p>
         <button class="sec larga" data-a="cobCopiar">Copiar a mensagem</button>${p ? `<h2 class="outro">Pix copia e cola, já com o valor</h2><p class="msg" id="cob-cola">${esc(pixCola(p, c.valor))}</p><button class="sec larga" data-a="cobCopiarPix">Copiar o Pix copia e cola</button><p class="peq nota">Mande em uma mensagem só dele: quem recebe copia e cola no app do banco.</p>` : '<button class="sec larga" data-a="cobPix">Cadastrar meu Pix</button>'}
@@ -152,7 +152,7 @@ function cobForm(f) {
   return {compacta: true, faixa: `<button class="volta" data-a="cobVoltar">‹ ${esc(w.titulo)}</button><p class="rot">${c ? 'Corrigindo' : esc(w.novo)}</p><p class="num txt">${c ? esc(c.nome) : 'Quem deve?'}</p>`,
     corpo: `<div class="lado"><section class="cartao" aria-label="${esc(w.novo)}"><datalist id="cob-nomes">${nomes.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
       ${campo('cob', 'nome', 'Nome', st.form.nome, {txt: 1, lista: 'cob-nomes'})}${campo('cob', 'valor', 'Quanto', st.form.valor, {modo: 'decimal', ex: '0'})}${campo('cob', 'motivo', w.motivo, st.form.motivo, {txt: 1, ex: w.ex})}
-      ${campo('cob', 'tel', 'WhatsApp, com DDD', st.form.tel, {modo: 'tel', txt: 1, ex: '(11) 99999-9999'})}${campo('cob', 'dia', 'Desde quando', st.form.dia, {tipo: 'date', max: hoje(), fim: 1})}
+      ${campo('cob', 'tel', 'WhatsApp, com DDD', st.form.tel, {modo: 'tel', txt: 1, ex: '(11) 99999-9999'})}${campo('cob', 'dia', 'Desde quando', st.form.dia, {tipo: 'date', max: hoje()})}${campo('cob', 'para', 'Vai pagar quando, se combinou', st.form.para || '', {tipo: 'date', fim: 1})}
     </section></div><div class="acoes"><button class="pri" data-a="cobSalvar">Guardar</button></div>`};
 }
 function pixForm(f) {
@@ -169,7 +169,7 @@ Object.assign(A, {
   cobVoltar: () => { const st = cob(); if (st.tela === 'form' && st.id) { st.tela = 'ver'; ui.ocupado = false; L.render(); } else abrirLista(); },
   cobNovo: () => { const st = cob(); st.tela = 'form'; st.id = null; st.form = {nome: '', valor: '', motivo: '', tel: '', dia: hoje()}; ui.ocupado = true; L.render(); const e = L.$('#cob-nome'); if (e) e.focus(); },
   cobVer: el => { const st = cob(); if (!itens.pega(el.dataset.id)) return; st.tela = 'ver'; st.id = el.dataset.id; st.apagar = false; L.render(); const m = L.$('main'); if (m) m.scrollTop = 0; },
-  cobEditar: () => { const st = cob(), c = itens.pega(st.id); if (!c) return; st.tela = 'form'; st.form = {nome: c.nome, valor: txtDin(c.valor), motivo: c.motivo || '', tel: telTxt(c.tel), dia: c.dia}; ui.ocupado = true; L.render(); },
+  cobEditar: () => { const st = cob(), c = itens.pega(st.id); if (!c) return; st.tela = 'form'; st.form = {nome: c.nome, valor: txtDin(c.valor), motivo: c.motivo || '', tel: telTxt(c.tel), dia: c.dia, para: c.para || ''}; ui.ocupado = true; L.render(); },
   cobSalvar: () => {
     const f = L.ficha(), st = cob(), nome = so(st.form.nome, 60), valor = lerDin(st.form.valor), motivo = so(st.form.motivo, 80), dia = st.form.dia, ant = st.id ? itens.pega(st.id) : null;
     let tel = lerTel(st.form.tel);
@@ -178,7 +178,7 @@ Object.assign(A, {
     if (tel === null) return L.aviso('WhatsApp com DDD: 10 ou 11 números.');
     if (!ehData(dia) || dia > hoje()) return L.aviso('Escolha um dia que já passou.');
     if (!tel) { const conhecido = doProf('cli', f).find(x => x.nome.toLowerCase() === nome.toLowerCase() && x.tel); if (conhecido) tel = conhecido.tel; }   // cliente já cadastrada: o WhatsApp vem sozinho
-    const id = st.id || novoId('cob', f); itens.poe(id, 'cob', {id, prof: f.id, nome, tel, valor, motivo, dia, pago: ant ? !!ant.pago : false, pagoDia: ant ? ant.pagoDia || '' : ''});
+    const id = st.id || novoId('cob', f); itens.poe(id, 'cob', {id, prof: f.id, nome, tel, valor, motivo, dia, para: ehData(st.form.para || '') ? st.form.para : '', pago: ant ? !!ant.pago : false, pagoDia: ant ? ant.pagoDia || '' : ''});
     st.id = id; st.tela = 'ver'; ui.ocupado = false; L.render(); L.aviso('Anotado');
   },
   cobPago: () => { const st = cob(), c = itens.pega(st.id); if (!c) return; itens.poe(c.id, 'cob', Object.assign({}, c, {pago: true, pagoDia: hoje()})); abrirLista(); L.aviso('Pago. Entra como sugestão no fechar o dia de hoje.'); },
@@ -207,7 +207,7 @@ return [
     resumo: f => { const ab = abertas(f); return {total: ab.reduce((s, c) => s + c.valor, 0), n: ab.length}; },
     doDia: (f, dia) => { const p = doProf('cob', f).filter(c => c.pago && c.pagoDia === dia), ent = p.reduce((s, c) => s + c.valor, 0); return {ent, qtd: 0, txt: p.length + (p.length === 1 ? ' cobrança paga (' : ' cobranças pagas (') + fmt(ent) + ')'}; },
     // a agenda usa: "concluído, paga depois" vira uma cobrança sozinha; e quem é marcado entra na lista de clientes
-    criar: (f, c) => { const id = novoId('cob', f); itens.poe(id, 'cob', {id, prof: f.id, nome: c.nome, tel: c.tel || '', valor: c.valor, motivo: so(c.motivo, 80), dia: c.dia, pago: false, pagoDia: ''}); return id; },
+    criar: (f, c) => { const id = novoId('cob', f); itens.poe(id, 'cob', {id, prof: f.id, nome: c.nome, tel: c.tel || '', valor: c.valor, motivo: so(c.motivo, 80), dia: c.dia, para: ehData(c.para || '') ? c.para : '', pago: false, pagoDia: ''}); return id; },
     conhece: (f, nome, tel) => { const ja = doProf('cli', f).find(x => x.nome.toLowerCase() === nome.toLowerCase()); if (!ja) { const id = novoId('cli', f); itens.poe(id, 'cli', {id, prof: f.id, nome, tel: tel || '', obs: ''}); } else if (tel && !ja.tel) itens.poe(ja.id, 'cli', Object.assign({}, ja, {tel})); return {nome: ja ? ja.nome : nome, tel: ja && ja.tel || tel || ''}; },
     u: {mensagem: c => mensagem(c, pix()), pixCola, lerChave, crc16, campo, apagarBloco, copiar, zap, telTxt, lerTel, so, novoId, doProf, servicos, ESTADOS, ddmm}}
 ];

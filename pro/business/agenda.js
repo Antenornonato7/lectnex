@@ -210,11 +210,23 @@ Object.assign(A, {
 setInterval(() => { const f = L.ficha(); if (!f || ui.ocupado || ui.folha || document.hidden) return; const nome = f.menu[ui.tab][4];
   if ((nome === 'fila' && fl().tela === 'fila') || (nome === 'agenda' && ag().tela === 'dia')) { const m = L.$('main'), y = m ? m.scrollTop : 0; L.render(); const m2 = L.$('main'); if (m2) m2.scrollTop = y; } }, 60000);
 
+/* o que a tela Falar guarda direto, depois de conferido */
+// o horário ainda aberto de quem foi atendido: nome igual ou, se só uma pessoa serve, o primeiro nome
+function marcado(f, nome, dia) { const l = doDia(f, dia).filter(m => !m.st), k = nome.toLowerCase(), igual = l.find(m => m.nome.toLowerCase() === k); if (igual) return igual; const p = k.includes(' ') ? [] : l.filter(m => m.nome.toLowerCase().split(' ')[0] === k); return p.length === 1 ? p[0] : null; }
+const bate = (f, x) => ehHora(x.hora) ? doDia(f, x.dia).find(m => m.st !== 'faltou' && emMin(m.hora) < emMin(x.hora) + f.ag.dur && emMin(x.hora) < emMin(m.hora) + (m.min || f.ag.dur)) || null : null;
+function marca(f, x) { const q = R.conhece(f, x.nome, ''), id = novoId('marc', f), pac = !x.valor && L.mods.saldo && L.mods.saldo.u.tem(f, q.nome); itens.poe(id, 'marc', {id, dia: x.dia, prof: f.id, hora: x.hora, min: f.ag.dur, nome: q.nome, tel: q.tel, oque: x.oque || '', local: '', valor: pac ? 0 : x.valor || 0, st: '', pago: false, cob: ''}); return id; }
+function feito(f, x) {
+  const m = x.marc && itens.pega(x.marc), fim = {st: 'feito', pago: x.pago, cob: x.cob, valor: x.valor, oque: x.oque || ''}; if (m) return itens.poe(m.id, 'marc', Object.assign({}, m, fim));
+  const id = novoId('marc', f), i = Math.max(0, x.dia === hoje() ? agora() - f.ag.dur : emMin(hor(f).ini)); itens.poe(id, 'marc', Object.assign({id, dia: x.dia, prof: f.id, hora: String(Math.floor(i / 60)).padStart(2, '0') + ':' + String(Math.floor(i % 60)).padStart(2, '0'), min: f.ag.dur, nome: x.nome, tel: x.tel || '', local: ''}, fim));
+}
+
 return [
   {nome: 'agenda', entrar: () => { ui.ag = null; }, tela: f => ({dia: agDia, form: agForm, ver: agVer, hor: agHor}[ag().tela] || agDia)(f),
     doDia: (f, dia) => { if (!f.ag) return null; const x = feitos(f, dia), ent = x.filter(m => m.pago).reduce((s, m) => s + (m.valor || 0), 0); return {ent, qtd: x.length, txt: x.length + ' ' + (x.length === 1 ? f.ag.um : f.ag.uns) + ' (' + fmt(ent) + ')'}; },
-    u: {livres, livresTxt, buracos, hor, confirma}},
+    u: {livres, livresTxt, buracos, hor, confirma, marcado, bate, marca, feito}},
   {nome: 'fila', entrar: () => { ui.fila = null; }, tela: f => ({fila: filaTela, novo: filaNovo, ver: filaVer}[fl().tela] || filaTela)(f),
+    u: {feito: (f, x) => { const q = itens.lista('fila').find(y => y.prof === f.id && y.dia === x.dia && (y.st === 'cadeira' || y.st === 'espera') && y.nome.toLowerCase() === x.nome.toLowerCase()), id = q ? q.id : novoId('fila', f);   // falado: se já estava na fila, fecha a vez dele
+      itens.poe(id, 'fila', Object.assign({id, prof: f.id, dia: x.dia, nome: x.nome, oque: x.oque || '', min: 30, ord: Date.now(), ini: Date.now()}, q, {valor: x.pago ? x.valor : 0, st: 'feito', fim: Date.now()})); }},
     doDia: (f, dia) => { if (!f.fila) return null; const x = itens.lista('fila').filter(y => y.prof === f.id && y.dia === dia && y.st === 'feito'), ent = x.reduce((s, y) => s + (y.valor || 0), 0); return {ent, qtd: x.length, txt: x.length + ' ' + (x.length === 1 ? f.din.qtd[1] : f.din.qtd[2]) + ' (' + fmt(ent) + ')'}; }}
 ];
 });
