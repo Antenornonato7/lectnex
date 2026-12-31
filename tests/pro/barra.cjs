@@ -2,6 +2,8 @@
 // "dados das 14h15" (que entra quando a rede cai ou a atualização demora) e com o texto mais comprido do selo do pregão (segunda de Carnaval).
 // O aviso é provocado de dois jeitos: a rede cai (aparelho sem internet) e os dados param com a rede ligada (as leituras de data/ não chegam).
 // Antes, o aviso tirava da tela os botões de Configurações e da conta em telas de até 1550 px, e o tests/pro/faixa.cjs falhava de vez em quando.
+// Barra de baixo (até 1023 px): o Fit é um link e os outros quatro itens são botões; os cinco têm de ter o mesmo desenho. Entre 861 e 1023 px o
+// Fit ficava com ícone e texto lado a lado, no alto, porque a regra dessa faixa só valia para os botões.
 // Uso: node tests/pro/barra.cjs http://localhost:8770
 const pw = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8770', falhas = [];
@@ -18,6 +20,12 @@ const mede = () => {
     const selo = document.querySelector('#pregao span'), aviso = document.getElementById('conexao'), busca = document.getElementById('search-open').getBoundingClientRect();
     return { sobra: document.documentElement.scrollWidth - w, fora, selo: selo.getBoundingClientRect().width > 0, cortado: selo.scrollWidth > selo.clientWidth + 1, aviso: aviso.hidden ? '' : aviso.innerText.trim(), busca: Math.round(busca.width) };
 };
+
+// o desenho de cada item da barra de baixo: ícone em cima, texto embaixo, tudo no mesmo lugar dentro do item
+const formas = () => [...document.querySelectorAll('#tabbar > *')].map(e => {
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e), g = e.querySelector('svg').getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(e.lastChild); const x = t.getBoundingClientRect();
+    return [s.display, s.flexDirection, s.fontSize, 'topo ' + Math.round(r.top), 'altura ' + Math.round(r.height), 'ícone ' + Math.round(g.width) + '×' + Math.round(g.height) + ' a ' + Math.round(g.top - r.top) + ' do topo e ' + Math.round(g.left + g.width / 2 - r.left - r.width / 2) + ' do meio', 'texto a ' + Math.round(x.top - r.top) + ' do topo e ' + Math.round(x.left + x.width / 2 - r.left - r.width / 2) + ' do meio'].join(', ');
+});
 
 async function perfil([nome, motor, temas]) {
     let br; try { br = await pw[motor].launch(); } catch (e) { if (motor !== 'webkit') throw e; console.log('AVISO Safari: sem WebKit aqui, conferido no Chromium'); br = await pw.chromium.launch(); }
@@ -51,7 +59,17 @@ async function perfil([nome, motor, temas]) {
         if (dia === 'pregão aberto') v([1366, 1440, 1512].every(w => R.M[w].selo && !R.M[w].cortado), 'em notebook (1366, 1440, 1512) o selo de dia de pregão aparece inteiro', [1366, 1440, 1512].map(w => R.M[w]));
         if (tema === 'terminal') v(!R.M[1320].selo && R.M[1320].busca >= 150, 'entre 1281 e 1365 px fica a bolinha do selo e a busca inteira', R.M[1320]);
 
-        // a rede cai: o aviso entra na hora, com o horário dos números
+        // barra de baixo, no celular e em meia tela: os cinco itens (quatro botões e o link do Fit) com o mesmo alinhamento e a mesma altura
+        if (tema === 'terminal' && dia === 'pregão aberto') {
+            const tortos = [];
+            for (const w of [390, 860, 861, 900, 1023]) {
+                await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(60);
+                const f = await p.evaluate(formas);
+                if (f.length !== 5 || new Set(f).size !== 1) tortos.push({ largura: w, itens: f });
+            }
+            v(!tortos.length, 'na barra de baixo os cinco itens têm o mesmo alinhamento e a mesma altura em 390, 860, 861, 900 e 1023 px', tortos);
+        }
+
         await cx.setOffline(true); v(await espera(() => /\d\d:\d\d/.test(document.getElementById('conexao').hidden ? '' : document.getElementById('conexao').textContent), 20), 'sem rede, o aviso diz de que horas são os números');
         R = await varre(true);
         v(!R.ruins.length, `com o aviso "dados das…", a barra cabe nas ${LARGURAS.length} larguras`, R.ruins);
