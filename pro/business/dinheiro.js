@@ -33,8 +33,8 @@ const sobra = d => (d.ent || 0) - (d.gas || 0) - (d.gua || 0);
 const qtdTxt = (f, q) => num(q) + ' ' + (q === 1 ? f.din.qtd[1] : f.din.qtd[2]);
 // O que o Business já sabe do dia: horários concluídos e pagos, fila atendida e cobranças pagas. Vira o fechar o dia já preenchido.
 function sabe(f, dia) {   // primeiro o que foi feito no dia; as cobranças pagas por último
-  const r = {ent: 0, qtd: 0, txt: []};
-  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; if (x.txt) r.txt.push(x.txt); } });
+  const r = {ent: 0, qtd: 0, gas: 0, txt: []};
+  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; r.gas += x.gas || 0; if (x.txt) r.txt.push(x.txt); } });
   return r;
 }
 const novo = () => ({tela: 'resumo', mes: hoje().slice(0, 7), dia: hoje(), outro: false, form: {ent: '', gas: '', qtd: ''}, cfg: null, apagar: false});
@@ -102,8 +102,8 @@ function abrirForm(f, dia) {
   const st = d(), ja = itens.pega(idDia(f, dia));
   st.tela = 'fechar'; st.dia = dia; st.outro = dia !== hoje() && dia !== ontem(); st.apagar = false; ui.ocupado = true;
   const k = ja ? null : sabe(f, dia);
-  st.form = ja ? {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''} : {ent: txtDin(k.ent), gas: '', qtd: k.qtd ? String(k.qtd) : ''};
-  L.render(); const e = L.$(k && k.ent ? '#din-gas' : '#din-ent'); if (e && !ja) e.focus();
+  st.form = ja ? {ent: txtDin(ja.ent), gas: txtDin(ja.gas), qtd: ja.qtd ? String(ja.qtd).replace('.', ',') : ''} : {ent: txtDin(k.ent), gas: txtDin(k.gas), qtd: k.qtd ? String(k.qtd) : ''};
+  L.render(); const e = L.$(k && k.ent ? '#din-gas' : '#din-ent'); if (e && !ja && !(k && k.gas)) e.focus();
 }
 
 /* ---------- guardar e meta ---------- */
@@ -189,7 +189,8 @@ return {
   entrar: () => { ui.din = novo(); },
   tela: f => ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f),
   // a faixa "hoje" da tela inicial, com o número de verdade
-  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia},
+  // abrir: o dia ou o turno que acabou de fechar cai direto no fechar o dia daquela data, já preenchido
+  u: {fmt, lerDin, txtDin, hoje, ontem, iso, deISO, diaCurto, diaLongo, ehData, p2, SEM, idDia, abrir: (f, dia) => { irParaDinheiro(f); ui.din = novo(); abrirForm(f, dia); const m = L.$('main'); if (m) m.scrollTop = 0; }},
   hoje: f => { const hj = itens.pega(idDia(f, hoje())); return hj ? ['Hoje: ' + (hj.qtd ? qtdTxt(f, hj.qtd) + ' · ' : '') + 'sobrou ' + fmt(sobra(hj)), 'Ver'] : ['Hoje ainda não fechou', f.din.acao]; }
 };
 });

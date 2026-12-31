@@ -8,8 +8,8 @@ const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3], 
 const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); }, ver = (c, m, d) => c ? ok(m) : erro(m + (d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : ''));
 const IDS = ['cabeleireiro', 'barbeiro', 'manicure', 'esteticista', 'motorista', 'entregador', 'frete', 'pedreiro', 'eletricista', 'diarista', 'marmita', 'roupas', 'professor'];
 const PERFIS = [['computador', 'chromium', { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2 }], ['android', 'chromium', pw.devices['Pixel 7']], ['iphone', 'webkit', pw.devices['iPhone 14']]];
-// profissões em que a ferramenta da tela inicial ainda é exemplo (chega nas Entregas 5 e 6)
-const EXEMPLO = ['motorista', 'entregador', 'frete', 'pedreiro', 'eletricista', 'marmita', 'roupas'];
+// profissões em que a ferramenta da tela inicial ainda é exemplo (chega na próxima entrega)
+const EXEMPLO = ['pedreiro', 'eletricista', 'marmita', 'roupas'];
 const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
 const U = (q = '') => `${BASE}/business/${q}`;
 // o que cada profissão tem de ler no fechar o dia
@@ -24,6 +24,9 @@ const SEMENTE = () => {
         for (let d = 14; d <= 30; d++) { if (new Date(2026, 11, d).getDay() === 0) continue; k = (k * 73 + 11) % 97; const f = 0.8 + k / 97 * 0.4, dia = '2026-12-' + d;
             itens['dia-' + id + '-' + dia] = { id: 'dia-' + id + '-' + dia, tipo: 'dia', apagado: false, sujo: 0, dados: { prof: id, dia, ent: Math.round(B[id][0] * f / 500) * 500, gas: Math.round(B[id][1] * f / 100) * 100, qtd: Math.max(1, Math.round(B[id][2] * f)), gua: 2000, upd: 1 } }; }
     }
+    // os números das três ferramentas novas, para a tela inicial delas abrir de verdade
+    const fer = { motorista: { litro: 619, kml: 10, manut: 0, parcela: 0, seguro: 0, km: 3000 }, entregador: { apps: ['iFood', '99Food'], meta: 20000 }, frete: { vol: [8000, 12000, 18000], km: 500, andar: 5000, ajud: 12000, esp: 4000, custo: 120 } };
+    for (const id in fer) itens['fer-' + id] = { id: 'fer-' + id, tipo: 'fer', apagado: false, sujo: 0, dados: Object.assign({ id: 'fer-' + id, prof: id, upd: 1 }, fer[id]) };
     localStorage.setItem('lectnexbusiness.v2', JSON.stringify({ v: 2, upd: 1, profs: ['motorista'], ativa: 'motorista', din })); localStorage.setItem('lectnexbusiness.itens.v1', JSON.stringify({ puxado: 0, itens }));
 };
 
@@ -71,15 +74,19 @@ async function perfil([nome, motor, opt]) {
     r = await busca('uber'); await foto(p, '2-busca');
     await p.click('#res .op:not([disabled])'); await p.waitForSelector('.tabs');
     let m = await p.evaluate(medir);
-    v(/R\$\s2,10/.test(m.num) && m.tabs.join('|') === 'Mínimo|Meu dia|Carro|Dinheiro|Fiscal' && /por hora/.test(await p.innerText('.sub')), 'motorista: mínimo por km e por hora, com o menu dele', m);
-    v(/exemplo/i.test(await p.innerText('.topo')), 'os dados de exemplo estão marcados na tela');
+    v(/Dois minutos/.test(m.num) && m.tabs.join('|') === 'Mínimo|Meu dia|Carro|Dinheiro|Fiscal' && (await p.$$('.cartao [data-f]')).length === 5 && m.priVisivel && !m.fracos.length, 'motorista: na primeira vez, o começo de dois minutos pede cinco números, com o menu dele', m);
+    v(!/exemplo/i.test(await p.innerText('.topo')), 'a tela inicial do motorista não é mais exemplo');
+    await p.click('.pri'); await p.waitForSelector('.aviso'); v(/preço do litro/.test(await p.innerText('.aviso')) && !!(await p.$('#rod-litro')), 'sem o preço do litro, os km por litro e os km do mês, o mínimo não é guardado');
+    await p.fill('#rod-litro', '6,19'); await p.fill('#rod-kml', '10'); await p.fill('#rod-km', '3000'); v(/R\$\s0,62/.test(await p.innerText('.num')), 'o mínimo aparece enquanto digita', await p.innerText('.num'));
+    await p.click('.pri'); await p.waitForSelector('.cartao .barra'); m = await p.evaluate(medir);
+    v(/R\$\s0,62/.test(m.num) && /por km rodado/.test(await p.innerText('.sub')) && /Falta a manutenção e o seguro/.test(await p.innerText('.corpo')) && m.priVisivel && !m.fracos.length && m.sobra <= 1, 'só com o combustível: mínimo de R$ 0,62 por km e o aviso do que falta', m);
     await p.evaluate(async () => { if (!navigator.serviceWorker) return; await navigator.serviceWorker.ready; for (let i = 0; i < 30 && !navigator.serviceWorker.controller; i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 400)); });
     v(!(await p.evaluate(() => [...document.querySelectorAll('.aviso')].some(a => /versão nova/.test(a.innerText)))), 'primeira abertura: o app se guarda no aparelho sem avisar "versão nova" à toa');
 
     // 3. menu: o que ainda vai chegar diz o que faz e quando chega
     await p.click('.tabs button:nth-of-type(3)'); await p.waitForSelector('.breve');
     let t = await txt(p); v(/Combustível, pneu, óleo/.test(t) && /Entrega 5/.test(t) && /Voltar para Mínimo/.test(t) && !/exemplo/i.test(await p.innerText('.topo')), 'Carro: diz o que faz e em qual entrega chega', t.slice(0, 200)); await foto(p, '3-secao');
-    await p.click('.pri'); await p.waitForSelector('.cartao .barra'); v(/R\$\s2,10/.test(await p.innerText('.num')), 'volta para a ferramenta principal');
+    await p.click('.pri'); await p.waitForSelector('.cartao .barra'); v(/R\$\s0,62/.test(await p.innerText('.num')), 'volta para a ferramenta principal');
 
     // 3b. DINHEIRO: fechar o dia em três campos, na língua do motorista
     const num = () => p.innerText('.num'), sub = () => p.innerText('.sub'), corpo = () => p.innerText('.corpo');
@@ -92,7 +99,7 @@ async function perfil([nome, motor, opt]) {
     await p.fill('#din-ent', '318'); await p.press('#din-qtd', 'Enter'); await p.waitForSelector('.mesnav');
     t = await corpo(); v(/R\$\s198$/.test(await num()) && /1 dia fechado/.test(await sub()) && /Sobrou de verdade em dezembro/.test(await p.innerText('.rot')) && /R\$\s1,39 por km/.test(t) && /qua 30\/12/.test(t), 'Enter no último campo fecha o dia: mês, hoje e caderno aparecem', t.slice(0, 300));
     await p.click('.tabs button:nth-of-type(1)'); await p.waitForSelector('.hoje'); v(/Hoje: 142 km · sobrou R\$\s198/.test(await p.innerText('.hoje')), 'tela inicial: a faixa de hoje mostra o número de verdade', await p.innerText('.hoje'));
-    await p.click('.pri'); await p.waitForSelector('.mesnav'); v(/Corrigir o dia de hoje/.test(await p.innerText('.pri')), 'motorista: o botão do dia da tela inicial abre o dinheiro de verdade');
+    await p.click('.hoje'); await p.waitForSelector('.mesnav'); v(/Corrigir o dia de hoje/.test(await p.innerText('.pri')), 'motorista: a faixa de hoje da tela inicial abre o dinheiro de verdade');
     // guardar e meta
     await p.click('[data-t=guardar]'); await p.waitForSelector('#cfg-imp'); await p.fill('#cfg-imp', '88'); await p.fill('#cfg-man', '352'); await p.fill('#cfg-meta', '4.000');
     v(/R\$\s20$/.test(await num()) && /precisa entrar R\$\s202 por dia/.test(await sub()) && /Carro: manutenção/.test(await corpo()), 'guardar e meta: R$ 440 por mês em 22 dias dá R$ 20 por dia, e mostra quanto precisa entrar', [await num(), await sub()]); await foto(p, 'din-3-guardar');
@@ -127,6 +134,8 @@ async function perfil([nome, motor, opt]) {
     await p.click('[data-a=dinMes][data-d="-1"]'); await p.waitForFunction(() => /novembro/.test(document.querySelector('.rot').innerText)); v(/R\$\s0$/.test(await num()) && /Nenhum dia fechado neste mês/.test(await corpo()), 'caderno: volta um mês e mostra que está vazio');
     await p.click('[data-a=dinMes][data-d="1"]'); await p.waitForFunction(() => /dezembro/.test(document.querySelector('.rot').innerText)); v(await p.evaluate(() => document.querySelector('[data-a=dinMes][data-d="1"]').disabled), 'caderno: não avança para o mês que vem');
     await p.click('.tabs button:nth-of-type(1)'); await p.waitForSelector('.cartao .barra');
+    t = await corpo(); v(/R\$\s2,10/.test(await num()) && /Carro\s*0,12/.test(t) && /Imposto e INSS\s*0,03/.test(t) && /Meu salário\s*1,33/.test(t) && !/Falta a manutenção/.test(t), 'o mínimo usa o imposto, o carro e a meta ditos no Guardar e meta: R$ 2,10 por km', [await num(), t.slice(0, 200)]);
+    v(/dias? acima, \d abaixo/.test(t) && (await p.$$('.d7 i')).length === 2, 'os dias fechados aparecem contra a linha do mínimo', t.slice(0, 400));
 
     // 4. duas profissões na mesma conta, troca com um toque e fica guardado
     await p.click('.prof'); await p.waitForSelector('.folha'); await foto(p, '4-conta');
@@ -140,7 +149,7 @@ async function perfil([nome, motor, opt]) {
     await p.waitForTimeout(3300); await p.click('.prof'); await p.waitForSelector('#estado');
     v(/neste aparelho e na conta/.test(await p.innerText('#estado')), 'as profissões foram guardadas também na conta', await p.innerText('#estado'));
     const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-a=baixar]')]); const arq = JSON.parse(require('fs').readFileSync(await dl.path(), 'utf8'));
-    v(arq.app === 'Lectnex Business' && arq.profissoes.join() === 'motorista,barbeiro' && arq.profissao_aberta === 'motorista' && arq.registros.length === 2 && arq.registros.some(r => r.tipo === 'dia' && r.dia === '2026-12-30' && r.ent === 31800 && r.gas === 12000 && r.qtd === 142) && arq.guardar_e_meta_em_centavos_por_mes.motorista.meta === 400000, 'baixar todos os meus dados entrega as profissões, os dias fechados e a meta', arq);
+    v(arq.app === 'Lectnex Business' && arq.profissoes.join() === 'motorista,barbeiro' && arq.profissao_aberta === 'motorista' && arq.registros.length === 3 && arq.registros.some(r => r.tipo === 'fer' && r.litro === 619 && r.km === 3000) && arq.registros.some(r => r.tipo === 'dia' && r.dia === '2026-12-30' && r.ent === 31800 && r.gas === 12000 && r.qtd === 142) && arq.guardar_e_meta_em_centavos_por_mes.motorista.meta === 400000, 'baixar todos os meus dados entrega as profissões, os dias fechados e a meta', arq);
     await p.reload(); await p.waitForSelector('.tabs'); v(/R\$\s2,10/.test(await p.innerText('.num')) && /sobrou R\$\s198/.test(await p.innerText('.hoje')), 'fechou e abriu de novo: continua na profissão escolhida, com o dia fechado');
 
     // 5. sem internet (o aparelho guarda os arquivos do app)
@@ -374,6 +383,111 @@ async function perfil([nome, motor, opt]) {
     await g.click('.prof'); await g.waitForSelector('[data-a=baixar]'); const [dl5] = await Promise.all([g.waitForEvent('download'), g.click('[data-a=baixar]')]); const arq5 = JSON.parse(require('fs').readFileSync(await dl5.path(), 'utf8')), cb5 = arq5.registros.filter(x => x.tipo === 'comb');
     v(cb5.some(c => c.nome === 'Lúcia Souza' && c.versao === 2 && c.aceito && c.aceito.por === 'Lúcia Souza' && c.itens.length === 3) && cb5.some(c => c.nome === 'Paulo'), 'baixar meus dados traz os combinados, com quem aceitou e quando', cb5.map(c => [c.nome, c.versao]));
     await c5.close();
+
+    // 11. ENTREGA 5 (primeira parte): o mínimo por km e o dia do motorista, o turno do entregador e a calculadora do frete
+    const [c6, h] = await novo(() => { if (!localStorage.getItem('lectnexbusiness.v2')) localStorage.setItem('lectnexbusiness.v2', JSON.stringify({ v: 2, upd: 1, profs: ['motorista', 'entregador', 'frete'], ativa: 'motorista', din: {}, pix: { chave: 'ze@exemplo.com', nome: 'Ze Fretes', cidade: 'Sao Paulo' } })); }, '06:40');
+    await h.goto(U()); await h.waitForSelector('.tabs');
+    const hn = () => h.innerText('.num'), hs = () => h.innerText('.sub'), hc = () => h.innerText('.corpo'), hav = async re => { await h.waitForFunction(r => [...document.querySelectorAll('.aviso')].some(a => new RegExp(r).test(a.innerText)), re.source, { timeout: 6000 }); };
+    const hmede = async rot => { const m = await h.evaluate(medir); v(m.sobra <= 1 && !m.ruim && m.priVisivel && !m.fracos.length && !m.baixo, rot + ': cabe na largura, botão principal à vista e letras com contraste', [m.sobra, m.ruim, m.priVisivel, m.fracos, m.baixo]); };
+    const htrocar = async id => { await h.click('.prof'); await h.waitForSelector('.folha'); await h.click(`.folha [data-a=ativa][data-id=${id}]`); await h.waitForFunction(() => !document.querySelector('.folha')); };
+    const haba = async n => { await h.click(`.tabs button:nth-of-type(${n})`); await h.waitForTimeout(60); };
+    const entra = async (nome, valor, n) => { await h.click(`[data-a=rodApp][data-m=soma][data-n="${nome}"]`); await h.waitForSelector('#rod-valor'); await h.fill('#rod-valor', valor); if (n) await h.fill('#rod-n', n); await h.click('.pri'); await h.waitForSelector('[data-a=rodFechar]'); };
+    const guardado = tipo => h.evaluate(t => Object.values(JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1')).itens).filter(x => x.tipo === t && !x.apagado).map(x => x.dados), tipo);
+    // motorista: começo de dois minutos, depois os números completos
+    v(/Dois minutos/.test(await hn()) && /Cinco números/.test(await hs()) && (await h.$$('.cartao [data-f]')).length === 5, 'motorista: abre no começo de dois minutos, com cinco perguntas'); await hmede('começo do motorista'); await foto(h, 'e5-m1-comeco');
+    await h.fill('#rod-litro', '6,19'); await h.fill('#rod-kml', '10'); await h.fill('#rod-parcela', '1320'); await h.fill('#rod-meta', '1650'); await h.fill('#rod-km', 'abc'); await h.click('.pri'); await hav(/Confira os números/); v(!!(await h.$('#rod-km')), 'letra no lugar de número não é guardada');
+    await h.fill('#rod-km', '3000'); v(/R\$\s1,61/.test(await hn()), 'combustível, parcela e salário em 3.000 km: R$ 1,61 por km, enquanto digita', await hn());
+    await h.press('#rod-km', 'Enter'); await h.waitForSelector('.cartao .barra'); await hav(/Seu mínimo: R\$\s1,61 por km/); v(/R\$\s1,61/.test(await hn()) && /Falta a manutenção e o seguro/.test(await hc()), 'Enter no último campo guarda e mostra o mínimo, com o aviso do que falta');
+    await h.click('[data-a=rodNumeros]'); await h.waitForSelector('#rod-manut'); v((await h.$$('.cartao [data-f]')).length === 8 && (await h.inputValue('#rod-parcela')) === '1320' && (await h.inputValue('#rod-kml')) === '10', 'acertar os números: os oito campos, com o que já foi dito');
+    await h.fill('#rod-manut', '780'); await h.fill('#rod-seguro', '390'); await h.fill('#rod-imp', '300'); v(/R\$\s2,10/.test(await hn()), 'com manutenção, seguro e imposto o mínimo sobe para R$ 2,10', await hn()); await hmede('acertar os números'); await foto(h, 'e5-m2-numeros');
+    await h.click('.pri'); await h.waitForSelector('.cartao .barra'); let t6 = await hc();
+    v(/R\$\s2,10/.test(await hn()) && /Combustível\s*0,62/.test(t6) && /Manutenção\s*0,26/.test(t6) && /Parcela\s*0,44/.test(t6) && /Seguro\s*0,13/.test(t6) && /Imposto e INSS\s*0,10/.test(t6) && /Meu salário\s*0,55/.test(t6) && !/Falta a manutenção/.test(t6) && /Feche o primeiro dia/.test(t6), 'tela inicial: R$ 2,10 por km e de onde vem cada centavo', t6.slice(0, 300));
+    await hmede('mínimo do motorista');
+    await haba(4); await h.waitForSelector('.mesnav'); await h.click('[data-t=guardar]'); await h.waitForSelector('#cfg-imp'); v((await h.inputValue('#cfg-imp')) === '300' && (await h.inputValue('#cfg-man')) === '2490' && (await h.inputValue('#cfg-meta')) === '1650', 'o Guardar e meta recebe sozinho o imposto, o carro e o salário ditos no mínimo', [await h.inputValue('#cfg-imp'), await h.inputValue('#cfg-man'), await h.inputValue('#cfg-meta')]);
+    // meu dia: começa com um toque, anota por aplicativo e os km
+    await haba(1); await h.waitForSelector('[data-a=rodComecar]'); await h.click('[data-a=rodComecar]'); await h.waitForSelector('#rod-km'); await hav(/Dia aberto às 6:40/);
+    v(/Dia aberto desde as 6:40/.test(await h.innerText('.rot')) && (await h.$$eval('.tabs button.on', e => e[0].innerText.trim())) === 'Meu dia' && /R\$\s286 por dia/.test(await hc()), 'começar o dia abre o Meu dia, com quanto precisa entrar para fechar a conta do mês', (await hc()).slice(0, 200));
+    await h.clock.fastForward('06:12:00'); await h.waitForFunction(() => document.querySelector('#rod-tempo').innerText === '6h12'); ok(nome + ': as horas do dia contam sozinhas');
+    await entra('Uber', '100', '5'); await entra('Uber', '101', '6'); await entra('99', '117', '6');
+    await h.click('[data-a=rodApp][data-m=soma][data-n=""]'); await h.waitForSelector('#rod-nome'); await h.click('.pri'); await hav(/Diga qual é o aplicativo/); await h.fill('#rod-nome', 'inDrive'); await h.fill('#rod-valor', '30'); await h.click('.pri'); await h.waitForSelector('[data-a=rodFechar]');
+    t6 = await hc(); v(/Uber\s*11 corridas\s*R\$\s201/.test(t6) && /99\s*6 corridas\s*R\$\s117/.test(t6) && /inDrive\s*1 corrida\s*R\$\s30/.test(t6) && /R\$\s348/.test(await hn()), 'o que entra soma por aplicativo (duas somas na Uber viram 11 corridas e R$ 201)', t6.slice(0, 400));
+    await h.click('[data-a=rodApp][data-m=total][data-n=inDrive]'); await h.waitForSelector('#rod-valor'); v((await h.inputValue('#rod-valor')) === '30' && /Acertar o total/.test(await h.innerText('.rot')), 'tocar no aplicativo abre o total para acertar'); await h.fill('#rod-valor', '0'); await h.fill('#rod-n', '0'); await h.click('.pri'); await h.waitForSelector('[data-a=rodFechar]'); v(!/inDrive/.test(await hc()), 'zerar o valor e a quantidade tira o aplicativo da lista');
+    await h.fill('#rod-km', '142'); await h.press('#rod-km', 'Tab'); await h.waitForFunction(() => /2,24/.test(document.querySelector('.num').innerText)); t6 = await hc();
+    v(/acima do seu mínimo/.test(await hs()) && /Combustível de hoje/.test(t6) && /142 km × R\$\s0,62/.test(t6) && /R\$\s88/.test(t6), 'com os km: R$ 2,24 por km, acima do mínimo, e o combustível do dia', [await hs(), t6.slice(0, 200)]); await hmede('meu dia aberto'); await foto(h, 'e5-m4-dia');
+    await haba(1); await h.waitForSelector('.cartao .barra'); v(/Ver o meu dia/.test(await h.innerText('.pri')), 'com o dia aberto, a tela inicial leva para ele'); await h.click('.pri'); await h.waitForSelector('[data-a=rodFechar]');
+    await h.click('[data-a=rodFechar]'); await h.waitForSelector('#din-ent');
+    v((await h.inputValue('#din-ent')) === '318' && (await h.inputValue('#din-gas')) === '88' && (await h.inputValue('#din-qtd')) === '142' && /Já veio preenchido: 142 km e R\$\s318 do seu dia, combustível estimado em R\$\s88/.test(await h.innerText('#din-sabe')) && /R\$\s103,18/.test(await hn()), 'fechar o meu dia cai no fechar o dia já preenchido: entrou, combustível e km', [await h.inputValue('#din-ent'), await h.inputValue('#din-gas'), await h.inputValue('#din-qtd'), await hn()]);
+    await foto(h, 'e5-m5-fechar'); await h.click('.pri'); await h.waitForSelector('.mesnav'); await haba(1); await h.waitForSelector('.cartao .barra'); t6 = await hc();
+    v(/R\$\s2,10/.test(await hn()) && /R\$\s48 por hora/.test(await hs()) && /1 dia acima, 0 abaixo/.test(t6) && /qua\s*2,24/.test(t6) && /Começar o dia/.test(await h.innerText('.pri')) && /Hoje: 142 km/.test(await h.innerText('.hoje')), 'depois de fechar: o mínimo ganha o valor por hora e o dia aparece contra a linha', [await hs(), t6.slice(0, 300)]);
+    await hmede('mínimo com um dia fechado'); await foto(h, 'e5-m3-inicio');
+    await h.reload(); await h.waitForSelector('.cartao .barra'); v(/R\$\s2,10/.test(await hn()) && (await guardado('jor')).length === 1 && (await guardado('jor'))[0].fim > 0, 'fechou e abriu de novo: o mínimo e o dia continuam guardados');
+    // o dia esquecido aberto pede a hora em que parou
+    await h.click('[data-a=rodComecar]'); await h.waitForSelector('#rod-km'); await h.clock.fastForward('20:00:00'); await h.click('[data-a=rodFechar]'); await h.waitForSelector('#rod-hora'); v(/Que horas você parou/.test(await hn()), 'dia esquecido aberto de um dia para o outro: pergunta a hora em que parou');
+    await h.click('.pri'); await hav(/Diga a hora/); await h.fill('#rod-hora', '19:30'); await h.click('.pri'); await h.waitForSelector('#din-ent'); const jf = (await guardado('jor')).sort((a, b) => a.ini - b.ini)[1];
+    v(!!jf && jf.fim - jf.ini > 0 && jf.fim - jf.ini < 7 * 3600000 && /Corrigindo/.test(await h.innerText('.rot')), 'a hora dita fecha o dia esquecido e volta ao dia já fechado', jf && [(jf.fim - jf.ini) / 3600000]);
+
+    // entregador: começo, turno aberto, parado e de volta, fechar o turno
+    await htrocar('entregador'); await h.waitForSelector('#rod-meta');
+    v(/Dois minutos/.test(await hn()) && (await h.$$('[data-a=rodAppEscolhe]')).length === 5 && !/exemplo/i.test(await h.innerText('.topo')), 'entregador: abre no começo de dois minutos, com os aplicativos e a meta'); await hmede('começo do entregador'); await foto(h, 'e5-e1-comeco');
+    await h.click('[data-a=rodAppEscolhe][data-n=iFood]'); await h.click('[data-a=rodAppEscolhe][data-n="99Food"]'); await h.fill('#rod-meta', '200'); await h.click('.pri'); await h.waitForSelector('[data-a=rodComecar]');
+    v(/Fechado/.test(await hn()) && /Começar o turno/.test(await h.innerText('.pri')) && /Hoje ainda não fechou/.test(await h.innerText('.hoje')), 'depois do começo: turno fechado, pronto para começar'); await hmede('turno fechado');
+    await h.click('[data-a=rodComecar]'); await h.waitForSelector('[data-a=rodParei]'); v(/Turno aberto/.test(await h.innerText('.rot')) && /Rodando agora/.test(await hc()) && /\+ iFood\s*\+ 99Food\s*\+ Outro/.test(await hc()), 'começar o turno: rodando, com os botões dos aplicativos escolhidos', (await hc()).slice(0, 300));
+    await h.clock.fastForward('01:30:00'); await entra('iFood', '86', '9');
+    await h.click('[data-a=rodParei]'); await h.waitForSelector('[data-a=rodVoltei]'); await h.clock.fastForward('00:52:00'); await h.waitForFunction(() => document.querySelector('.num').innerText === '52 min');
+    t6 = await hc(); v(/Parado desde as/.test(await h.innerText('.rot')) && /o turno continua contando/.test(await hs()) && /Esperando pedido/.test(t6) && /Rodando\s*1h30/.test(t6) && /Parado\s*52 min/.test(t6) && /Cada hora parado custa R\$\s57,3\d/.test(t6), 'parei um pouco: conta o tempo parado e mostra quanto custa cada hora', t6.slice(0, 400)); await hmede('turno parado'); await foto(h, 'e5-e3-parado');
+    await h.click('[data-a=rodMotivo][data-m=a]'); await h.waitForSelector('[data-a=rodMotivo][data-m=a].on'); v((await guardado('jor')).some(j => !j.fim && j.pausas.length === 1 && j.pausas[0][2] === 'a'), 'o motivo da parada fica guardado com um toque');
+    await h.click('[data-a=rodMotivo][data-m=e]'); await h.click('[data-a=rodVoltei]'); await h.waitForSelector('[data-a=rodParei]'); await h.clock.fastForward('01:20:00');
+    await entra('99Food', '41', '4'); await h.click('[data-a=rodApp][data-m=soma][data-n=""]'); await h.waitForSelector('#rod-nome'); await h.fill('#rod-nome', 'Particular'); await h.fill('#rod-valor', '20'); await h.click('.pri'); await h.waitForSelector('[data-a=rodParei]');
+    t6 = await hc(); v(/3h42/.test(await hn()) && /Rodando\s*2h50/.test(t6) && /Parado\s*52 min/.test(t6) && /R\$\s39,7\d\s*por hora de turno/.test(t6) && /R\$\s51,8\d\s*por hora rodando/.test(t6) && /14\s*entregas/.test(t6) && /Meta do dia: R\$\s200/.test(t6) && /R\$\s147 em 14 entregas/.test(await h.innerText('.hoje')), 'turno aberto: rodando e parado, ganho por hora de turno e por hora rodando, entregas e meta', t6.slice(0, 500));
+    await hmede('turno aberto'); await foto(h, 'e5-e2-turno');
+    await h.click('.hoje'); await h.waitForSelector('[data-a=rodDia]'); t6 = await hc();
+    v(/R\$\s147/.test(await hn()) && /em 3h42 · R\$\s39,7\d por hora/.test(await hs()) && /iFood\s*9 entregas · R\$\s9,56 cada/.test(t6) && /Particular\s*1 entrega/.test(t6) && /23%\s*do turno parado/.test(t6) && /R\$\s51,8\d/.test(t6), 'fechar o turno: resumo por aplicativo, rodando e parado', t6.slice(0, 400)); await hmede('resumo do turno'); await foto(h, 'e5-e4-resumo');
+    await h.click('[data-a=rodDia]'); await h.waitForSelector('#din-ent'); v((await h.inputValue('#din-ent')) === '147' && (await h.inputValue('#din-qtd')) === '14' && (await h.inputValue('#din-gas')) === '' && /14 entregas \(R\$\s147\) do turno/.test(await h.innerText('#din-sabe')), 'fechar o dia já vem com as entregas e o que entrou; só o gasto fica para completar', [await h.inputValue('#din-ent'), await h.inputValue('#din-qtd')]);
+    await h.fill('#din-gas', '25'); await h.click('.pri'); await h.waitForSelector('.mesnav'); await haba(1); await h.waitForSelector('[data-a=rodVerTurno]');
+    v(/Fechado/.test(await hn()) && /Último: .+ 3h42 · R\$\s39,7\d por hora/.test(await hs()) && (await h.$$('[data-a=rodVerTurno]')).length === 1, 'o turno fechado entra na lista dos últimos turnos', await hs());
+    await h.click('[data-a=rodVerTurno]'); await h.waitForSelector('[data-a=rodReabrir]'); await h.click('[data-a=rodReabrir]'); await h.waitForSelector('[data-a=rodParei]'); v(/Turno aberto/.test(await h.innerText('.rot')), 'turno fechado sem querer pode ser reaberto');
+    await h.click('.hoje'); await h.waitForSelector('[data-a=rodApagar]'); await h.click('[data-a=rodTurnoApps]').catch(() => { }); await h.click('.volta'); await h.waitForSelector('[data-a=rodComecar]');
+    await h.click('[data-a=rodTurnoApps]'); await h.waitForSelector('#rod-meta'); v((await h.inputValue('#rod-meta')) === '200' && (await h.$$('[data-a=rodAppEscolhe].on')).length === 2, 'meus aplicativos e a meta do dia abrem com o que foi escolhido'); await h.click('.volta'); await h.waitForSelector('[data-a=rodComecar]');
+
+    // frete: os preços uma vez, a calculadora, o orçamento com aceite e o frete marcado sozinho
+    await htrocar('frete'); await h.waitForSelector('#frt-v0');
+    v(/Dois minutos/.test(await hn()) && !/exemplo/i.test(await h.innerText('.topo')) && (await h.$$('.cartao [data-f]')).length === 8, 'frete: abre no começo de dois minutos, pedindo os preços uma vez'); await hmede('começo do frete'); await foto(h, 'e5-f1-comeco');
+    await h.fill('#frt-v1', '120'); await h.click('.pri'); await hav(/saída para os três tamanhos/); v(!!(await h.$('#frt-v0')), 'sem a saída dos três tamanhos, os preços não são guardados');
+    for (const [k, val] of [['v0', '80'], ['v2', '180'], ['km', '5'], ['andar', '50'], ['ajud', '120'], ['esp', '40'], ['custo', '1,20']]) await h.fill('#frt-' + k, val);
+    await h.click('.pri'); await h.waitForSelector('#frt-dist'); v(/R\$\s170/.test(await hn()) && /meio baú · 10 km/.test(await hs()), 'a calculadora abre com meio baú e 10 km: R$ 170', [await hn(), await hs()]);
+    await h.fill('#frt-dist', '18'); v(/R\$\s210/.test(await hn()) && /R\$\s5 por km · R\$\s90/.test(await hc()) && /36 km de ida e volta × R\$\s1,20/.test(await hc()), 'a distância digitada muda o preço e o custo na hora', [await hn()]);
+    for (let i = 0; i < 3; i++) await h.click('[data-k=andar][data-d="1"]'); await h.click('[data-k=ajud][data-d="1"]'); t6 = await hc();
+    v(/R\$\s480/.test(await hn()) && /meio baú · 18 km · 3º andar · 1 ajudante/.test(await hs()) && /sem elevador · R\$\s150/.test(t6) && /30 min grátis · depois R\$\s40 por hora/.test(t6) && /R\$\s43/.test(t6) && (await h.inputValue('#frt-dist')) === '18', 'meio baú, 18 km, 3º andar e 1 ajudante: R$ 480', [await hn(), await hs()]);
+    await hmede('calculadora do frete'); await foto(h, 'e5-f2-calcular');
+    await h.click('[data-k=vol][data-d="-1"]'); v(/R\$\s440/.test(await hn()) && /pequeno/.test(await hs()), 'trocar o volume troca a saída'); await h.click('[data-k=vol][data-d="1"]');
+    await h.click('[data-a=frtPrecos]'); await h.waitForSelector('#frt-v0'); v((await h.inputValue('#frt-v2')) === '180' && /^1,20?$/.test(await h.inputValue('#frt-custo')) && /Uma vez só/.test(await hn()), 'meus preços abre com o que foi guardado'); await hmede('meus preços do frete'); await foto(h, 'e5-f3-precos'); await h.click('.volta'); await h.waitForSelector('#frt-dist'); v(/R\$\s480/.test(await hn()), 'voltar dos preços mantém o frete calculado');
+    await h.click('[data-a=frtMandar]'); await h.waitForSelector('#frt-nome'); await h.click('.pri'); await hav(/Diga para quem é/);
+    await h.fill('#frt-nome', 'Carla'); await h.fill('#frt-tel', '11988887777'); await h.fill('#frt-dia', '2027-01-09'); await h.click('.pri'); await hav(/Diga também a hora/);
+    await h.fill('#frt-hora', '08:00'); await h.fill('#frt-local', 'Rua A, 10 para Rua B, 200'); await h.fill('#frt-sinal', '100'); await hmede('mandar o preço'); await foto(h, 'e5-f4-mandar');
+    await h.click('.pri'); await h.waitForSelector('#comb-msg', { timeout: 8000 }); const msg6 = await h.innerText('#comb-msg'), link6 = (msg6.match(/http\S+/) || [''])[0];
+    t6 = await hc(); v(/Oi, Carla! Segue o orçamento \(Frete: meio baú, 18 km, 3º andar, 1 ajudante\), no valor de R\$\s480/.test(msg6) && /#c=/.test(link6) && /esperando o aceite/.test(await hs()) && /Saída, meio baú\s*R\$\s120/.test(t6) && /18 km\s*R\$\s90/.test(t6) && /Quando: sábado, 09\/01, às 8h/.test(t6) && /Espera: 30 minutos grátis\. Depois, R\$\s40 por hora/.test(t6) && /Calcular/.test(await h.innerText('.volta')), 'o preço vira orçamento com link, itens, data e a regra da espera', [msg6, t6.slice(0, 300)]);
+    await hmede('orçamento do frete'); await foto(h, 'e5-f5-orcamento');
+    const cl6 = await c6.newPage(); await cl6.goto('about:blank'); await cl6.goto(link6); await cl6.waitForSelector('#aceitar'); const tc6 = await cl6.innerText('body');
+    v(/Orçamento para Carla/.test(tc6) && /480/.test(tc6) && /sábado, 09\/01, às 8h/.test(tc6) && /ze@exemplo\.com/.test(tc6) && !/Rua A/.test(tc6) && !/98888/.test(tc6), 'a cliente vê o preço, a data e o Pix do sinal; o endereço e o telefone não vão no link', tc6.slice(0, 300));
+    if (OUT) await cl6.screenshot({ path: `${OUT}/${nome}-e5-f6-cliente.png` });
+    await cl6.fill('#nome', 'Carla Souza'); await cl6.click('#aceitar'); await cl6.waitForFunction(() => /aceit/i.test(document.body.innerText) && !document.querySelector('#aceitar:not([hidden])')).catch(() => { }); await cl6.waitForTimeout(400); await cl6.close();
+    await h.bringToFront(); await h.click('[data-a=combConfere]', { timeout: 1500 }).catch(() => { });   // o app também percebe sozinho, ao voltar para ele
+    await h.waitForFunction(() => /aceito por Carla Souza/.test(document.querySelector('.sub').innerText), null, { timeout: 8000 }); t6 = await hc();
+    v(/aceito por Carla Souza/.test(await hs()) && /Já está em Fretes: sáb 09\/01, às 8:00/.test(t6), 'aceitou: o frete entra sozinho em Fretes, no dia e na hora combinados', t6.slice(0, 300)); await foto(h, 'e5-f7-aceito');
+    const mc6 = (await guardado('marc')).filter(x => x.prof === 'frete');
+    v(mc6.length === 1 && mc6[0].dia === '2027-01-09' && mc6[0].hora === '08:00' && mc6[0].valor === 48000 && mc6[0].nome === 'Carla' && mc6[0].tel === '11988887777' && /Rua A, 10/.test(mc6[0].local) && mc6[0].min === 120, 'o frete marcado guarda cliente, valor, duração e o endereço (só para quem faz o frete)', mc6);
+    await h.waitForTimeout(3300); const banco6 = await h.evaluate(async () => (await window.supabase.createClient().from('business_itens').select('*')).data.map(x => [x.tipo, JSON.stringify(x.dados)]));
+    const env6 = await h.evaluate(() => JSON.parse(localStorage.getItem('demo.business_combinados') || '[]'));
+    v(['fer', 'jor', 'comb', 'marc', 'dia'].every(tp => banco6.some(b => b[0] === tp)) && env6.length === 1 && !/Rua A|98888/.test(JSON.stringify(env6[0].dados)), 'os números das ferramentas, os dias e os turnos sobem para a conta; no link do cliente não vai endereço nem telefone', [...new Set(banco6.map(b => b[0]))]);
+    await h.reload(); await h.waitForSelector('.tabs'); await h.waitForTimeout(4500); v((await guardado('marc')).filter(x => x.prof === 'frete').length === 1, 'abrir de novo e conferir outra vez não marca o frete duas vezes');
+    v(!!(await h.$('#frt-dist')), 'depois de abrir de novo, o Calcular volta para a calculadora');
+    await haba(4); await h.waitForSelector('.mesnav'); v(/Orçamentos/.test(await hc()) && /1 no total/.test(await hc()), 'o orçamento do frete aparece na lista de orçamentos do Dinheiro', (await hc()).slice(-300)); await haba(1); await h.waitForSelector('#frt-dist');
+    // conta, baixar e só olhar
+    await h.click('.prof'); await h.waitForSelector('[data-a=baixar]'); const [dl6] = await Promise.all([h.waitForEvent('download'), h.click('[data-a=baixar]')]); const arq6 = JSON.parse(require('fs').readFileSync(await dl6.path(), 'utf8'));
+    v(arq6.registros.filter(r => r.tipo === 'fer').length === 3 && arq6.registros.filter(r => r.tipo === 'jor').length === 3 && /fer = /.test(arq6.observacao) && /jor = /.test(arq6.observacao), 'baixar meus dados traz os números das ferramentas e cada dia ou turno', arq6.registros.map(r => r.tipo));
+    await c6.close();
+    const [c7, o] = await novo(); await o.goto(U('?p=frete')); await o.waitForSelector('#frt-v0'); for (const k of ['v0', 'v1', 'v2']) await o.fill('#frt-' + k, '100'); await o.click('.pri'); await o.waitForSelector('#frt-dist');
+    v(/R\$\s100/.test(await o.innerText('.num')) && await o.evaluate(() => !localStorage.getItem('lectnexbusiness.itens.v1')), 'só olhando (?p=): a calculadora funciona e nada é gravado'); await c7.close();
 
     // 8. a entrada pelo menu "Mais" do PRO, ao lado do Fit: só o dono vê
     if (nome !== 'computador') for (const [q, deve] of [['', true], ['&papel=membro', false]]) {

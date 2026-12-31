@@ -214,6 +214,48 @@ a.pri{display:grid;place-items:center;text-decoration:none}
 
 .fora{text-align:center;padding:4px 8px 0}
 
+/* ---------- ferramentas de quem roda e carrega (Entrega 5): mínimo por km, dia e turno, calculadora do frete ---------- */
+.app{--pausa:color-mix(in srgb,var(--mut) 50%,var(--cartao))}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--suave);border-radius:12px;padding:9px 8px}
+.kpi b{display:block;white-space:nowrap;font:800 19px/1.1 var(--titulo);color:var(--forte);font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:13px;color:var(--mut);margin-top:3px;line-height:1.25}
+.kpis+.sub2,.barra+.kpis,.leg+.kpis{margin-top:12px}
+.sub2{font:700 14px Inter,sans-serif;color:var(--mut);margin:12px 0 6px}
+.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:#0A6B40;border-radius:99px}
+.prog+.campo{margin-top:14px}
+.d7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:96px;position:relative;margin-top:6px}
+.d7 i{display:block;border-radius:6px 6px 0 0;background:var(--forte)}
+.d7 i.b{background:#F87171}
+.d7::after{content:'';position:absolute;left:0;right:0;bottom:var(--min);border-top:2px dashed var(--ink);opacity:.75}
+.d7l{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:12.5px;color:var(--mut);text-align:center;margin-top:5px;font-weight:600}
+.d7l b{display:block;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.lin.sep{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.lin.sep .chip{flex:none}
+.rapido{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rapido .sec{padding:0 6px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.estadao{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.estadao b{font:800 24px var(--titulo)}
+.bola{width:12px;height:12px;border-radius:50%;background:var(--forte);display:inline-block;margin-right:8px;box-shadow:0 0 0 5px var(--suave);vertical-align:2px}
+.barra.alta{height:22px}
+/* campo em linha: o nome à esquerda e o número à direita (várias perguntas curtas na mesma tela) */
+.campo.r{grid-template-columns:1fr 124px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);margin-top:0}
+.cartao .campo.r{margin-top:0}
+.cartao h2+.campo.r,.campo.r:first-child{border-top:0;padding-top:0}
+.campo.r input{min-height:48px;border-radius:12px;padding:0 10px;font-size:19px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;border-color:var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink)}
+.campo.r small{display:block}
+.campo.r input::placeholder{color:var(--mut);opacity:.55}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tres label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.tres input{min-height:48px;border-radius:12px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);padding:0 6px;font-size:18px;font-weight:700;text-align:center;width:100%;font-variant-numeric:tabular-nums}
+.tres input:focus,.kmc input:focus{border-color:var(--forte);outline:0}
+.tres input::placeholder{color:var(--mut);opacity:.55}
+.duo{display:grid;grid-template-columns:1fr 132px;gap:8px}
+.kmc{display:flex;align-items:center;gap:5px;min-width:92px;justify-content:center;font-weight:700;font-size:16px}
+.kmc input{width:58px;min-height:44px;border-radius:12px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);text-align:center;font-size:18px;font-weight:700;padding:0 2px;font-variant-numeric:tabular-nums}
+.sec.larga.cola{margin-top:0}
+
 /* ---------- computador ---------- */
 @media (min-width:900px){
   .app{display:grid;grid-template-columns:252px 1fr}
