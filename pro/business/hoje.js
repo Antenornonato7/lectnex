@@ -55,10 +55,12 @@ function lista(f) {
   if (M.vendas && M.vendas.u.tem(f)) M.vendas.u.paraHoje(f).forEach(poe);
   if (f.id === 'pedreiro' && M.obra && M.obra.u.paradas) M.obra.u.paradas(f).forEach(x => poe({g: 'Perguntar', t: 'Obra parada ' + x.ha + ' · ' + x.o.titulo, s: 'falta material: ' + x.p.falta + (x.p.av ? '' : ' · ainda sem aviso'), rot: 'Ver', a: 'obrVer', id: x.o.id}));
   if (f.id === 'pedreiro') { const n = doProf('mat', f).filter(m => !m.st).length; if (n) poe({g: 'Comprar', t: 'Material · falta comprar ' + n + (n === 1 ? ' item' : ' itens'), s: 'a lista está em Material', rot: 'Ver', a: 'hjAba', id: 'material'}); }
+  // 6a. barbeiro: quem passou do próprio ritmo (ritmo.js); a regra geral, abaixo, fica para quem ainda não tem ritmo
+  if (M.ritmo) M.ritmo.u.paraHoje(f).forEach(poe);
   // 6. quem está na hora de voltar: a última vez foi há tantos dias e não há nada marcado
   if (VOLTA[f.id]) { const N = VOLTA[f.id], u = {}, tel = {}; doProf('cli', f).forEach(c => { if (c.tel) tel[chave(c.nome)] = c.tel; });
     doProf('marc', f).concat(itens.lista('fila').filter(x => x.prof === f.id)).forEach(m => { if (m.st !== 'feito' || !m.nome || !ehData(m.dia || '')) return; const k = chave(m.nome); if (m.tel) tel[k] = m.tel; if (!u[k] || m.dia > u[k].dia) u[k] = m; });
-    Object.entries(u).map(([k, m]) => ({k, m, n: dias(m.dia, h)})).filter(x => x.n >= N && x.n <= N + 45 && tel[x.k] && !comCor[x.k] && !marcado(x.m.nome) && !adiado(f, 'vt-' + x.k)).sort((a, b) => a.n - b.n).slice(0, 3)
+    Object.entries(u).map(([k, m]) => ({k, m, n: dias(m.dia, h)})).filter(x => x.n >= N && x.n <= N + 45 && tel[x.k] && !comCor[x.k] && !(M.ritmo && M.ritmo.u.cuida(f, x.m.nome)) && !marcado(x.m.nome) && !adiado(f, 'vt-' + x.k)).sort((a, b) => a.n - b.n).slice(0, 3)
       .forEach(x => poe({g: 'Chamar', t: primeiro(x.m.nome) + ' não vem há ' + x.n + ' dias', s: 'última vez: ' + (x.m.oque ? x.m.oque + ', ' : '') + ddmm(x.m.dia), rot: 'Chamar', href: zap(tel[x.k], 'Oi, ' + primeiro(x.m.nome) + '! Tudo bem? Já faz ' + x.n + ' dias da última vez. ' + (livresFrase(f) || 'Quer marcar?')), a: 'hjAdia', id: 'vt-' + x.k, d: 14})); }
   // 7. combinado ou orçamento mandado há 2 dias ou mais, sem aceite
   doProf('comb', f).filter(c => c.link && c.enviado && !(c.aceito && c.aceito.v === c.versao) && !/^Sacola para provar/.test(c.titulo || '') && (Date.now() - Date.parse(c.enviado)) / 864e5 >= 2 && !adiado(f, 'cm-' + c.id)).slice(0, 3)
