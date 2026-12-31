@@ -166,19 +166,21 @@ const cadeira = f => filaHoje(f).find(x => x.st === 'cadeira') || null;
 const resto = c => c ? Math.max(0, Math.round((c.min || 30) - (Date.now() - c.ini) / 60000)) : 0;
 const uns = m => m < 5 ? 'quase nada' : m < 60 ? 'uns ' + Math.round(m / 5) * 5 + ' min' : 'mais ou menos ' + Math.floor(m / 60) + 'h' + (Math.round(m % 60 / 5) * 5 ? p2(Math.round(m % 60 / 5) * 5) : '');
 const horaDe = ms => { const d = new Date(ms); return d.getHours() + ':' + p2(d.getMinutes()); };
+// a memória do corte (corte.js) entra na fila do barbeiro; sem ela, a fila segue igual
+const NADA = {caixa: () => '', espera: () => '', atalho: () => '', nomes: () => [], depois: () => false}, memo = f => f.fila && L.mods.corte && !L.VER ? L.mods.corte.u : NADA;
 function filaTela(f) {
   const esp = esperando(f), cad = cadeira(f), fe = filaHoje(f).filter(x => x.st === 'feito'), total = resto(cad) + esp.reduce((s, x) => s + (x.min || 30), 0); let ac = resto(cad);
-  const linhas = esp.map((x, i) => { const e = ac; ac += x.min || 30; return `<button class="lin dia" data-a="filaVer" data-id="${esc(x.id)}"><span><b>${i + 1}º · ${esc(x.nome)}</b><small>${esc([x.oque, 'espera ' + uns(e)].filter(Boolean).join(' · '))}</small></span><span class="v">${x.valor ? fmt(x.valor) + ' ›' : '›'}</span></button>`; }).join('');
+  const linhas = esp.map((x, i) => { const e = ac; ac += x.min || 30; return `<button class="lin dia" data-a="filaVer" data-id="${esc(x.id)}"><span><b>${i + 1}º · ${esc(x.nome)}</b><small>${esc([x.oque, 'espera ' + uns(e)].filter(Boolean).join(' · '))}</small>${memo(f).espera(f, x.nome) ? `<small class="ult">${esc(memo(f).espera(f, x.nome))}</small>` : ''}</span><span class="v">${x.valor ? fmt(x.valor) + ' ›' : '›'}</span></button>`; }).join('');
   return {faixa: `<p class="rot">Na fila agora</p><p class="num">${esp.length}</p><p class="sub" id="fila-sub">${esp.length || cad ? 'quem chegar agora espera ' + uns(total) : 'Ninguém esperando. Cadeira livre.'}</p>${svg(f.menu[0][1], 'motivo')}${''}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Na cadeira"><h2>Na cadeira</h2>${cad ? `<div class="lin"><span><b>${esc(cad.nome)}</b><small>${esc([cad.oque, 'começou às ' + horaDe(cad.ini)].filter(Boolean).join(' · '))}</small></span><span class="v">${cad.valor ? fmt(cad.valor) : ''}</span></div>${esp.length ? '<button class="sec larga" data-a="filaTerminar">Terminou, sem chamar o próximo</button>' : ''}` : '<p class="peq">Cadeira livre.</p>'}</section>
+    corpo: `<div class="lado"><section class="cartao" aria-label="Na cadeira"><h2>Na cadeira</h2>${cad ? `<div class="lin"><span><b>${esc(cad.nome)}</b><small>${esc([cad.oque, 'começou às ' + horaDe(cad.ini)].filter(Boolean).join(' · '))}</small></span><span class="v">${cad.valor ? fmt(cad.valor) : ''}</span></div>${memo(f).caixa(f, cad)}${esp.length ? '<button class="sec larga" data-a="filaTerminar">Terminou, sem chamar o próximo</button>' : ''}` : '<p class="peq">Cadeira livre.</p>'}</section>
       <section class="cartao" aria-label="Esperando"><h2>Esperando</h2>${linhas || '<p class="peq">Ninguém na fila.</p>'}${esp.length || cad ? '<button class="sec larga" data-a="filaNovo">Pôr mais um na fila</button>' : ''}<button class="sec larga" data-a="filaMandar">Mandar a espera de agora</button></section>
-      <section class="cartao" aria-label="Hoje"><div class="lin"><span><b>Atendidos hoje</b><small>${fe.length} ${fe.length === 1 ? f.din.qtd[1] : f.din.qtd[2]}</small></span><span class="v">${fmt(fe.reduce((s, x) => s + (x.valor || 0), 0))}</span></div></section></div>
+      <section class="cartao" aria-label="Hoje"><div class="lin"><span><b>Atendidos hoje</b><small>${fe.length} ${fe.length === 1 ? f.din.qtd[1] : f.din.qtd[2]}</small></span><span class="v">${fmt(fe.reduce((s, x) => s + (x.valor || 0), 0))}</span></div>${memo(f).atalho(f)}</section></div>
       <div class="acoes"><button class="pri" data-a="${esp.length ? 'filaChamar' : cad ? 'filaTerminar' : 'filaNovo'}">${esp.length ? 'Chamar o próximo: ' + esc(esp[0].nome) : cad ? 'Terminou: ' + esc(cad.nome) : 'Pôr na fila'}</button>${L.tira(f)}</div>`};
 }
 function filaNovo(f) {
   const st = fl(), srv = servicos(f);
   return {compacta: true, faixa: `<button class="volta" data-a="filaVoltar">‹ Fila</button><p class="rot">Pôr na fila</p><p class="num txt">Quem chegou?</p>`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Pôr na fila">${campo('fila', 'nome', 'Nome', st.form.nome, {txt: 1, ex: 'pode deixar em branco'})}
+    corpo: `<div class="lado"><section class="cartao" aria-label="Pôr na fila"><datalist id="fila-nomes">${memo(f).nomes(f).map(n => `<option value="${esc(n)}">`).join('')}</datalist>${campo('fila', 'nome', 'Nome', st.form.nome, {txt: 1, ex: 'pode deixar em branco', lista: 'fila-nomes'})}
       ${srv.length ? `<p class="rotulo">O que vai fazer: toque para pôr na fila</p>${srv.map(s => `<button class="lin dia" data-a="filaPor" data-s="${esc(s.id)}"><span><b>${esc(s.nome)}</b><small>${s.min ? s.min + ' min' : '30 min'}</small></span><span class="v">${fmt(s.preco)} ›</span></button>`).join('')}`
         : `${campo('fila', 'oque', 'O que vai fazer', st.form.oque, {txt: 1, ex: 'corte'})}${campo('fila', 'valor', 'Valor', st.form.valor, {modo: 'decimal', ex: '0', fim: 1})}<p class="peq nota">Cadastre os serviços em Cortes e pôr na fila vira um toque.</p>`}
     </section></div><div class="acoes"><button class="pri" data-a="filaPor">${srv.length ? 'Pôr na fila sem escolher' : 'Pôr na fila'}</button></div>`};
@@ -186,11 +188,11 @@ function filaNovo(f) {
 function filaVer(f) {
   const st = fl(), x = itens.pega(st.id); if (!x || x.st !== 'espera') { st.tela = 'fila'; return filaTela(f); }
   return {compacta: true, faixa: `<button class="volta" data-a="filaVoltar">‹ Fila</button><p class="rot">Esperando desde ${horaDe(x.ord)}</p><p class="num txt">${esc(x.nome)}</p><p class="sub">${esc([x.oque, x.valor ? fmt(x.valor) : ''].filter(Boolean).join(' · '))}</p>`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="${esc(x.nome)}"><button class="sec larga" data-a="filaSaiu">Desistiu: tirar da fila</button></section></div><div class="acoes"><button class="pri" data-a="filaFrente">Chamar agora, na frente</button></div>`};
+    corpo: `<div class="lado"><section class="cartao" aria-label="${esc(x.nome)}">${memo(f).caixa(f, x)}<button class="sec larga" data-a="filaSaiu">Desistiu: tirar da fila</button></section></div><div class="acoes"><button class="pri" data-a="filaFrente">Chamar agora, na frente</button></div>`};
 }
 const termina = f => { const c = cadeira(f); if (c) itens.poe(c.id, 'fila', Object.assign({}, c, {st: 'feito', fim: Date.now()})); return c; };
 const senta = x => itens.poe(x.id, 'fila', Object.assign({}, x, {st: 'cadeira', ini: Date.now()}));
-const voltaFila = msg => { const st = fl(); st.tela = 'fila'; ui.ocupado = false; L.render(); if (msg) L.aviso(msg); };
+const voltaFila = (msg, foi) => { const st = fl(); st.tela = 'fila'; ui.ocupado = false; L.render(); if (msg && !(foi && memo(L.ficha()).depois(L.ficha(), foi, msg))) L.aviso(msg); };
 Object.assign(A, {
   filaNovo: () => { const st = fl(); st.tela = 'novo'; st.form = {nome: '', oque: '', valor: ''}; ui.ocupado = true; L.render(); topo(); const e = L.$('#fila-nome'); if (e) e.focus(); },
   filaVoltar: () => voltaFila(),
@@ -198,8 +200,8 @@ Object.assign(A, {
     const n = filaHoje(f).length + 1, nome = so(st.form.nome, 40) || 'Cliente ' + n, id = novoId('fila', f), livre = !cadeira(f) && !esperando(f).length;
     itens.poe(id, 'fila', {id, prof: f.id, dia: hoje(), nome, oque: s ? s.nome : so(st.form.oque, 60), min: s && s.min ? s.min : 30, valor: valor || 0, ord: Date.now(), st: livre ? 'cadeira' : 'espera', ini: livre ? Date.now() : 0, fim: 0});
     voltaFila(livre ? nome + ' já está na cadeira' : nome + ' entrou na fila'); },
-  filaChamar: () => { const f = L.ficha(), p = esperando(f)[0]; if (!p) return; termina(f); senta(p); voltaFila(p.nome + ' na cadeira'); },
-  filaTerminar: () => { const c = termina(L.ficha()); if (c) voltaFila('Terminou: ' + c.nome + (c.valor ? '. ' + fmt(c.valor).replace('R$ ', 'R$\u00A0') + ' entra no caixa.' : '')); },
+  filaChamar: () => { const f = L.ficha(), p = esperando(f)[0]; if (!p) return; const foi = termina(f); senta(p); voltaFila(p.nome + ' na cadeira', foi); },
+  filaTerminar: () => { const f = L.ficha(), c = termina(f); if (!c) return; voltaFila('Terminou: ' + c.nome + (c.valor ? '. ' + fmt(c.valor).replace('R$ ', 'R$\u00A0') + ' entra no caixa.' : ''), c); },
   filaVer: el => { const st = fl(); if (!itens.pega(el.dataset.id)) return; st.tela = 'ver'; st.id = el.dataset.id; L.render(); topo(); },
   filaSaiu: () => { const x = itens.pega(fl().id); if (x) itens.poe(x.id, 'fila', Object.assign({}, x, {st: 'saiu', fim: Date.now()})); voltaFila('Tirado da fila'); },
   filaFrente: () => { const f = L.ficha(), x = itens.pega(fl().id); if (!x) return; termina(f); senta(x); voltaFila(x.nome + ' na cadeira'); },

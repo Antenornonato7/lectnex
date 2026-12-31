@@ -193,7 +193,7 @@ const NAOPES = /^(casas?|obras?|cabelos?|barbas?|unhas?|pes?|maos?|escovas?|pix|
 const SERVICO = /^(cortes?|barba|sobrancelha|escova|progressiva|hidratacao|coloracao|tintura|luzes|mechas|penteado|maquiagem|unhas?|pe|mao|pe e mao|gel|esmaltacao|massagem|drenagem|limpeza de pele|depilacao|cabelo)( e (barba|corte|escova|hidratacao|sobrancelha|mao|pe))?$/;
 const MARCA = /\b(marca|marcar|marque|agenda|agendar|agende|encaixa|encaixar)\b/, ESPERA = /\b(?:lista|fila) de espera\b/;
 const NPAGOU = /\b(nao pagou|nao me pagou|sem pagar|vai pagar)\b/, PAGOU = /\b(pagou|pago|ja recebi|a vista)\b/, FORMA = /\b(pix|dinheiro|cartao|credito|debito)\b/;
-const INICIO = `(?:${FEZ}|marca|marcar|marque|agendar|agende|encaixa|encaixar|gastei|paguei|comprei|abasteci|entrou|recebi|faturei|ganhei|poe|coloca|bota)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)? (?:me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)?(?: ja)?(?: me)? (?:pagou|acertou|quitou)\\b`;
+const INICIO = `(?:${FEZ}|marca|marcar|marque|agendar|agende|encaixa|encaixar|gastei|paguei|comprei|abasteci|entrou|recebi|faturei|ganhei|poe|coloca|bota)\\b|(?:a|o|dona|seu) [a-z]+(?: [a-z]+)? (?:me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar)\\b|(?:a|o|dona|seu) [a-z]+(?:(?: d[aoe]s?)? [a-z]+){0,2}(?: ja)?(?: me)? (?:pagou|acertou|quitou)\\b`;
 const CORTE = new RegExp(`(?:[,;](?!\\d)|[.!?](?!\\d))\\s*(?:e\\s+)?|\\s+(?:e\\s+)?(?=${INICIO})|\\s+e\\s+(?=(?:a|o|dona|seu|d[oa]) [a-z]|(?:r\\$ ?)?\\d[\\d.,]* (?:reais )?d[oa] [a-z])`, 'g');
 const semDia = t => t.replace(PAGADIA, ' ').replace(/\bdia \d{1,2}\b/g, ' ');
 const valorEm = t => { const v = (semDia(t).match(/r\$ ?[\d.,]*\d|\d[\d.]*(?:,\d{1,2})?(?! ?(?:horas?|h|hrs?|minutos?|min|dias?|x)\b)/g) || []).map(x => numDe(x.replace(/\s/g, ''))).filter(x => x > 0)[0]; return v ? Math.round(v * 100) : 0; };
@@ -217,14 +217,14 @@ function atendeu(f, c, dia) {
   pagamento(f, x, r.slice(p.fim)); return x;
 }
 // quem pagou: "a Ana pagou", "o João já me pagou 50", "recebi 80 da Ana". Acha as cobranças abertas dela e diz em quais dá baixa.
-const PAGOUQUEM = /^(?:(?:hoje|ontem|e|ai|tambem) )*(?:(?:a|o|dona|seu) )*([a-z]{2,}(?: (?!ja |me |nao )[a-z]{2,})?)(?: ja)?(?: me)? (?:pagou|acertou|quitou)\b/, proprio = x => x.tipo === 'atend' || x.tipo === 'pagou';
+const PAGOUQUEM = /^(?:(?:hoje|ontem|e|ai|tambem) )*(?:(?:a|o|dona|seu) )*([a-z]{2,}(?:(?: d[aoe]s?)? (?!ja |me |nao )[a-z]{2,}){0,2})(?: ja)?(?: me)? (?:pagou|acertou|quitou)\b/, proprio = x => x.tipo === 'atend' || x.tipo === 'pagou';
 function devedor(f, nome) {
   const k = sem(nome).trim(), ab = doProf('cob', f).filter(c => !c.pago && c.valor > 0), igual = ab.filter(c => sem(c.nome).trim() === k), l = igual.length ? igual : ab.filter(c => k.includes(' ') ? sem(c.nome).startsWith(k + ' ') : sem(c.nome).split(' ')[0] === k);
   return {cobs: l.sort((a, b) => a.dia < b.dia ? -1 : 1), nomes: [...new Map(l.map(c => [sem(c.nome).trim(), c.nome])).values()]};
 }
 function pagouQuem(f, c, dia) {
   if (/\bnao (me )?pagou\b/.test(c.t)) return null; const v = valorEm(c.t), meio = /\bmetade\b/.test(c.t); let m = PAGOUQUEM.exec(c.t);
-  if (m) { if (NAOPES.test(m[1].split(' ')[0])) return null; const i = c.t.indexOf(m[1], m[0].lastIndexOf(m[1])); return {tipo: 'pagou', nome: cap(c.o.slice(i, i + m[1].length)), valor: v, meio, dia, para: ''}; }
+  if (m) { if (NAOPES.test(m[1].split(' ')[0]) && !(m[1].includes(' ') && devedor(f, m[1]).cobs.length)) return null; const i = c.t.indexOf(m[1], m[0].lastIndexOf(m[1])); return {tipo: 'pagou', nome: cap(c.o.slice(i, i + m[1].length)), valor: v, meio, dia, para: ''}; }
   if (!/^(?:(?:hoje|ontem|e|ai|tambem|eu|ja) )*(?:recebi|recebemos)\b/.test(c.t)) return null;
   const re = /\bd[oa] (?:(?:dona|seu) )?([a-z]{2,})(?: ([a-z]{2,}))?/g; while ((m = re.exec(c.t))) { for (const n of [m[2] ? m[1] + ' ' + m[2] : '', m[1]]) if (n && devedor(f, n).cobs.length) { const i = c.t.indexOf(n, m.index + 3); return {tipo: 'pagou', nome: cap(c.o.slice(i, i + n.length)), valor: v, meio, dia, para: ''}; } re.lastIndex = m.index + 3; }
   return null;   // "recebi 80 da feira": sem cobrança com esse nome, é dinheiro do dia
