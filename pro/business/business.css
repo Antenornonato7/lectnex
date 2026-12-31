@@ -169,6 +169,7 @@ main{flex:1;overflow:auto;display:flex;flex-direction:column;scroll-padding-bott
 .nav{min-height:58px;border-radius:14px;background:var(--btn);color:var(--btnTinta);font-weight:700;font-size:18px;width:100%;text-align:center;padding:0 16px;display:grid;place-items:center;text-decoration:none}
 .link{min-height:46px;color:var(--forte);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:16px;padding:0 4px}
 .link.perigo{color:var(--perigo)}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}
 
 /* folha de baixo (conta) e aviso rápido */
 .folha{position:fixed;inset:0;z-index:20;background:rgba(6,13,23,.55);display:flex;align-items:flex-end;justify-content:center}

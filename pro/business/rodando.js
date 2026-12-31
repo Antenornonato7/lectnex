@@ -190,7 +190,7 @@ function turnoResumo(f) {
       <section class="cartao" aria-label="Rodando e parado"><h2>Rodando e parado</h2><div class="kpis"><div class="kpi"><b>${dur(t - par)}</b><small>rodando</small></div><div class="kpi"><b>${dur(par)}</b><small>parado</small></div><div class="kpi"><b>${t ? Math.round(par / t * 100) : 0}%</b><small>do turno parado</small></div></div>
         <div class="lin sep"><span><b>Por hora rodando</b><small>sem contar o tempo parado</small></span><span class="v">${cheioC(porHora(ent, t - par))}</span></div></section>
       <section class="cartao" aria-label="Fechar o dia"><p class="peq">${fechado ? 'O dia já está fechado. Se entrou mais neste turno, o Fechar o dia oferece somar.' : 'O Fechar o dia já vem com as ' + u[1] + ' e o que entrou. Você só completa o que gastou.'}</p>
-        ${s.apagar ? `<p class="estado">Apagar este turno? Não dá para desfazer.</p><button class="sec larga perigo" data-a="rodApagarSim">Apagar</button><button class="link" data-a="rodApagarNao">Não apagar</button>` : `<button class="link" data-a="rodReabrir">Reabrir este turno</button><button class="link perigo" data-a="rodApagar">Apagar este turno</button>`}</section></div>
+        ${s.apagar ? `<p class="estado">Apagar este turno? Não dá para desfazer.</p><button class="sec larga perigo" data-a="rodApagarSim">Apagar</button><button class="link" data-a="rodApagarNao">Não apagar</button>` : `<div class="links"><button class="link" data-a="rodReabrir">Reabrir este turno</button><button class="link perigo" data-a="rodApagar">Apagar este turno</button></div>`}</section></div>
       <div class="acoes"><button class="pri" data-a="rodDia" data-dia="${j.dia}">${fechado ? 'Ver o dia fechado' : 'Fechar o dia'}</button></div>`};
 }
 
