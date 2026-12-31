@@ -52,7 +52,9 @@ const D29 = ler('data/dias/2026-12-29.json'), NOT = { mercado: Object.assign({},
         const p = await nova(1280, '2027-01-02T10:00:00-03:00', false); await abre(p, 'futuros.html');
         ok(!/de hoje/.test(await tx(p, '#ww-d-s')) && !/NaN|undefined/.test(await p.locator('main').innerText()), 'fim de semana sem arquivos ao vivo: usa o último pregão guardado');
         if (fs.existsSync('data/mundo.json')) ok(await tx(p, '#ww-abertas').then(x => /^Todas fechadas/.test(x)), 'fim de semana: todas fechadas');
-        await p.clock.setFixedTime(new Date('2027-12-20T10:00:00-03:00')); await p.reload(); await p.waitForSelector('.ww-q-barras svg');
+        // um mês depois da última data que o site conhece: o calendário do ano seguinte entra aos poucos em data/proximos-dados.json, então a data não pode ser fixa
+        const datas = fs.existsSync('data/proximos-dados.json') ? Object.values(ler('data/proximos-dados.json').datas || {}).flat().map(x => Date.parse(x)).filter(x => x > 0) : [];
+        await p.clock.setFixedTime(new Date(Math.max(Date.parse('2027-12-20T10:00:00-03:00'), ...datas) + 30 * 864e5)); await p.reload(); await p.waitForSelector('.ww-q-barras svg');
         ok(/ainda não confirmada/.test(await tx(p, '.ww-q-data')), 'sem data futura no calendário: avisa em vez de inventar'); await p.context().close();
     }
     { // endereços antigos e anotações guardadas

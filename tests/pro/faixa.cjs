@@ -78,7 +78,9 @@ async function perfil([nome, motor, opt]) {
 
     /* B3 fechada em dia de semana, com Nova York aberta */
     p = await nova('2026-12-31T12:00:00-03:00', { acoes: T('2026-12-30T18:05:00-03:00') }); F = await igual(p, '31/12, B3 fechada e Nova York aberta: mesmos números');
-    v(item(F, 'Ibovespa').n === 'Ibovespa 30/12' && item(F, 'Dólar').n === 'Dólar 30/12 (provisório)' && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await p.context().close();
+    // o dólar de 30/12 é provisório só enquanto o arquivo do pregão não traz o fechamento oficial (a Leitura do Dia seguinte grava): o teste segue o arquivo
+    const dolar30 = 'Dólar 30/12' + (P30.dolar.oficial && P30.dolar.oficial.valor ? '' : ' (provisório)');
+    v(item(F, 'Ibovespa').n === 'Ibovespa 30/12' && item(F, 'Dólar').n === dolar30 && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await p.context().close();
 
     /* fim de semana */
     p = await nova('2027-01-02T11:00:00-03:00', { idades: { 'ES=F': 17 * 60, EWZ: 17 * 60 }, rota: 'diario' }); F = await faixa(p); v(item(F, 'S&P').q === '01/01 18h00', 'sábado: preço de sexta com a data', item(F, 'S&P'));
