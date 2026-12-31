@@ -339,6 +339,16 @@ async function perfil([nome, motor, opt]) {
     await abre(U('combinado/#c=abc')); await cli.waitForSelector('.cheia h1'); v(/Link incompleto/.test(await cli.innerText('h1')), 'link cortado avisa em vez de quebrar');
     // --- o aceite chega para quem mandou
     await g.bringToFront(); await g.click('[data-a=combConfere]'); await ra(/Chegou um aceite/); v(/aceito por Lúcia Souza em 30\/12 às 10:0\d/.test(await rs()) && /Pôr um extra/.test(await g.innerText('.pri')) && !(await g.$('[data-a=combEditar]')), 'quem mandou vê quem aceitou e quando; o que foi aceito não se corrige mais', await rs()); await rmede(g, 'diarista, combinado aceito'); await foto(g, 'e4-5-chegou');
+    // depois do aceite: um toque anota o sinal, outro põe na agenda
+    const gt = tipo => g.evaluate(t => Object.values(JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1')).itens).filter(x => x.tipo === t && !x.apagado).map(x => x.dados), tipo);
+    let ta = await rc(); v(/Agora que aceitou/.test(ta) && /Anotar o sinal de R\$\s50 como recebido/.test(ta) && /Marcar em Semana/.test(ta) && await g.inputValue('#comb-mhora') === '08:00' && await g.inputValue('#comb-mdia') === '', 'aceito: oferece anotar o sinal e marcar na agenda, com a hora já lida do combinado', ta.slice(0, 400));
+    await g.click('[data-a=combMarcar]'); await ra(/Diga o dia/); v((await gt('marc')).filter(x => x.prof === 'diarista').length === 0, 'sem dia, nada é marcado');
+    await g.click('[data-a=combSinal]'); await ra(/Sinal anotado/); let sn = (await gt('cob')).filter(x => /^Sinal: /.test(x.motivo)); ta = await rc();
+    v(sn.length === 1 && sn[0].valor === 5000 && sn[0].pago === true && sn[0].pagoDia === '2026-12-30' && /Sinal de R\$\s50 recebido em 30\/12\. Entra no fechar o dia/.test(ta) && !(await g.$('[data-a=combSinal]')), 'um toque anota o sinal como recebido hoje', sn);
+    await g.fill('#comb-mdia', '2027-01-06'); await g.click('[data-a=combMarcar]'); await ra(/Marcado em Semana: qua 06\/01, às 8:00/); let mk = (await gt('marc')).filter(x => x.prof === 'diarista' && x.dia === '2027-01-06'); ta = await rc();
+    v(mk.length === 1 && mk[0].hora === '08:00' && mk[0].valor === 17000 && /Lúcia/.test(mk[0].nome) && mk[0].min === 480 && /Já está em Semana: qua 06\/01, às 8:00, faltando R\$\s170/.test(ta) && !(await g.$('#comb-mdia')), 'um toque marca na agenda, já descontando o sinal recebido', [mk, ta.slice(0, 300)]); await rmede(g, 'diarista, depois do aceite'); await foto(g, 'e4-5b-depois-do-aceite');
+    await g.click('[data-a=combSinalDesfaz]'); await ra(/Sinal desfeito/); mk = (await gt('marc')).filter(x => x.prof === 'diarista' && x.dia === '2027-01-06');
+    v((await gt('cob')).filter(x => /^Sinal: /.test(x.motivo)).length === 0 && mk[0].valor === 22000 && !!(await g.$('[data-a=combSinal]')), 'desfazer o sinal tira o recebido e volta o valor inteiro para a agenda', mk);
     // --- extra: versão nova, link novo, novo aceite
     await g.click('.pri'); await g.waitForSelector('#comb-it'); await g.click('.pri'); await ra(/extra e quanto custa/); await g.fill('#comb-it', 'Limpar janelas'); await g.fill('#comb-iv', '60'); await rmede(g, 'diarista, extra'); await foto(g, 'e4-6-extra');
     await g.click('.pri'); await g.waitForSelector('#comb-msg'); cmsg = await g.innerText('#comb-msg'); const link2 = (cmsg.match(/http\S+/) || [''])[0];

@@ -277,11 +277,12 @@ button.sac{width:100%;text-align:left}
 .lin.fv .seg{flex:none;width:170px}
 .lin.fv .seg button{min-height:42px;font-size:14px}
 .cartao h2 .chip{margin-left:6px;vertical-align:middle}
-.par{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
-.par label,.ing label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--mut);min-width:0}
-.par input,.ing input{min-height:48px;border-radius:12px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);padding:0 10px;font-size:16px;font-weight:700;width:100%}
-.par input:focus,.ing input:focus{border-color:var(--forte);outline:0}
-.par input::placeholder,.ing input::placeholder{color:var(--mut);opacity:.55}
+.dois{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
+.dois.meio{grid-template-columns:1fr 1fr}
+.dois label,.ing label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--mut);min-width:0}
+.dois input,.ing input{min-height:48px;border-radius:12px;border:2px solid var(--borda);background:color-mix(in srgb,var(--fundo) 55%,var(--cartao));color:var(--ink);padding:0 10px;font-size:16px;font-weight:700;width:100%}
+.dois input:focus,.ing input:focus{border-color:var(--forte);outline:0}
+.dois input::placeholder,.ing input::placeholder{color:var(--mut);opacity:.55}
 .sep2{margin-top:14px}
 .leg.um{grid-template-columns:1fr}
 .pm.curto b{min-width:40px;font-size:19px}
@@ -341,3 +342,4 @@ button.etapa{width:100%;text-align:left}
   .aviso{bottom:28px}
 }
 @media (prefers-reduced-motion:no-preference){.folha .cx{animation:sobe .18s ease-out}@keyframes sobe{from{transform:translateY(24px);opacity:.6}}}
+.cartao h2.depois{margin-top:18px}

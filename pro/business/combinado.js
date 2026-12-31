@@ -13,6 +13,26 @@ const cb = () => ui.comb || (ui.comb = novoSt());
 ESTADOS.comb = () => ui.comb;
 const total = c => (c.itens || []).reduce((s, i) => s + (i[1] || 0), 0);
 const quandoFoi = iso => { const d = new Date(iso); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + ' às ' + d.getHours() + ':' + p2(d.getMinutes()); };
+const hoje = U.hoje, ddmm = R.u.ddmm;
+const redesenha = () => { const m = L.$('main'), y = m ? m.scrollTop : 0; L.render(); const n = L.$('main'); if (n) n.scrollTop = y; };
+const sinalPago = c => { const x = c.sinalCob && itens.pega(c.sinalCob); return x && x.pago ? x : null; };
+const resta = c => Math.max(0, total(c) - (sinalPago(c) ? c.sinal || 0 : 0));   // o que ainda falta receber, já sem o sinal anotado
+// tenta ler o dia e a hora do que foi escrito em "Quando" ("sábado, 09/01, às 8h", "amanhã 14:30"); o que não der, a pessoa diz
+function lerQuando(txt) {
+  const t = (txt || '').toLowerCase(), h = hoje(), r = {dia: '', hora: ''}, d = t.match(/(?:^|\D)(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if (d) { const a = d[3] ? +(d[3].length === 2 ? '20' + d[3] : d[3]) : U.deISO(h).getFullYear(); let x = new Date(a, +d[2] - 1, +d[1]); if (!d[3] && U.iso(x) < h) x = new Date(a + 1, +d[2] - 1, +d[1]); if (x.getMonth() === +d[2] - 1 && x.getDate() === +d[1]) r.dia = U.iso(x); }
+  else if (/\bhoje\b/.test(t)) r.dia = h; else if (/amanh[ãa]/.test(t)) { const x = U.deISO(h); x.setDate(x.getDate() + 1); r.dia = U.iso(x); }
+  const m = t.replace(/\d{1,2}\/\d{1,2}(\/\d{2,4})?/g, ' ').match(/(?:^|\D)([01]?\d|2[0-3])\s*(?:horas|hs|h|:)\s*([0-5]\d)?/); if (m) r.hora = p2(+m[1]) + ':' + (m[2] || '00');
+  return r;
+}
+// depois do aceite: um toque para anotar o sinal e outro para pôr na agenda
+function aposAceite(f, c, st) {
+  const sp = sinalPago(c), mc = c.marcado && itens.pega(c.marcado), l = [];
+  if (c.sinal) l.push(sp ? `<p class="peq nota">Sinal de ${fmt(c.sinal)} recebido em ${ddmm(sp.pagoDia)}. Entra no fechar o dia.</p><button class="link" data-a="combSinalDesfaz">Desfazer o sinal</button>` : `<button class="sec larga" data-a="combSinal">Anotar o sinal de ${fmt(c.sinal)} como recebido</button>`);
+  if (f.ag && !mc) { const q = lerQuando(c.quando), d = st.md || q.dia, h = st.mh || q.hora;
+    l.push(`<div class="dois meio"><label>Dia<input id="comb-mdia" type="date" min="${hoje()}" value="${esc(d)}"></label><label>Hora<input id="comb-mhora" type="time" value="${esc(h)}"></label></div><button class="sec larga" data-a="combMarcar">Marcar em ${esc(f.menu[f.ag.tab][0])}</button>`); }
+  return l.length ? `<h2 class="depois">Agora que aceitou</h2>${l.join('')}` : '';
+}
 const estado = c => !c.link ? 'rascunho' : c.aceito && c.aceito.v === c.versao ? 'aceito' : 'esperando';
 const endereco = c => new URL('combinado/#c=' + c.link, location.origin + location.pathname).href;   // depois do #: o código do link não vai para o servidor do site nem para a prévia do WhatsApp
 const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
@@ -53,7 +73,7 @@ function ver(f) {
   if (e === 'rascunho') { acao = `<p class="estado">${ant ? 'A versão anterior foi aceita em ' + quandoFoi(ant.em) + '. Esta mudança precisa de novo aceite.' : 'Confira e gere o link. Depois de enviado, o texto não muda: mudar pede novo aceite.'}</p><button class="link" data-a="combEditar">Corrigir</button>`; pri = `<button class="pri" data-a="combGerar"${st.indo ? ' disabled' : ''}>${st.indo ? 'Gerando…' : 'Gerar o link'}</button>`; }
   else if (e === 'esperando') { acao = `<h2>Mensagem pronta</h2><p class="msg" id="comb-msg">${esc(msg)}</p><button class="sec larga" data-a="combCopiar">Copiar a mensagem</button><button class="sec larga" data-a="combConfere">Ver se já aceitou</button>${ant ? `<p class="peq nota">A versão ${ant.v} foi aceita por ${esc(ant.por)} em ${quandoFoi(ant.em)}.</p>` : ''}<button class="link" data-a="combEditar">Corrigir</button>`;
     pri = `<a class="pri" href="${esc(zap(c.tel, msg.replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Mandar no WhatsApp</a>`; }
-  else { acao = `<p class="estado">Aceito por ${esc(c.aceito.por)} em ${quandoFoi(c.aceito.em)}${c.versao > 1 ? ' (versão ' + c.versao + ')' : ''}. O texto aceito fica guardado como está.</p>${mc && f.ag ? `<p class="peq nota">Já está em ${esc(f.menu[f.ag.tab][0])}: ${diaCurto(mc.dia)}, às ${esc(mc.hora.replace(/^0/, ''))}.</p>` : ''}<button class="sec larga" data-a="combCopiarLink">Copiar o link do que foi aceito</button>`; pri = `<button class="pri" data-a="combExtra" data-id="${esc(c.id)}">Pôr um extra</button>`; }
+  else { acao = `<p class="estado">Aceito por ${esc(c.aceito.por)} em ${quandoFoi(c.aceito.em)}${c.versao > 1 ? ' (versão ' + c.versao + ')' : ''}. O texto aceito fica guardado como está.</p>${mc && f.ag ? `<p class="peq nota">Já está em ${esc(f.menu[f.ag.tab][0])}: ${diaCurto(mc.dia)}, às ${esc(mc.hora.replace(/^0/, ''))}${sinalPago(c) && !mc.st ? ', faltando ' + fmt(mc.valor) : ''}.</p>` : ''}${aposAceite(f, c, st)}<button class="sec larga" data-a="combCopiarLink">Copiar o link do que foi aceito</button>`; pri = `<button class="pri" data-a="combExtra" data-id="${esc(c.id)}">Pôr um extra</button>`; }
   return {compacta: true, faixa, corpo: `<div class="lado">${resumo}<section class="cartao" aria-label="Aceite">${acao}${apagarBloco(st, 'este ' + w.um, 'combApagar')}</section></div><div class="acoes">${pri}</div>`};
 }
 function extra(f) {
@@ -89,11 +109,13 @@ async function confere(avisa) {
 // aceito e já com dia e hora (o frete calculado): entra sozinho na agenda da profissão; num novo aceite, só o valor é acertado
 function marcar(c) {
   const f = L.F.find(x => x.id === c.prof), m = c.marca, ja = c.marcado && itens.pega(c.marcado);
-  if (ja) { if (ja.valor !== total(c) && !ja.st) itens.poe(ja.id, 'marc', Object.assign({}, ja, {valor: total(c)})); return c; }
+  if (ja) { if (ja.valor !== resta(c) && !ja.st) itens.poe(ja.id, 'marc', Object.assign({}, ja, {valor: resta(c)})); return c; }
   if (!f || !f.ag || !m || c.marcado || !ehData(m.dia || '') || !/^([01]\d|2[0-3]):[0-5]\d$/.test(m.hora || '')) return c;
-  const id = novoId('marc', f); itens.poe(id, 'marc', {id, prof: f.id, dia: m.dia, hora: m.hora, min: +m.min || f.ag.dur, nome: c.nome, tel: c.tel || '', oque: so(c.titulo, 80), local: so(m.local, 120), valor: total(c), st: '', pago: false, cob: ''});
+  const id = novoId('marc', f); itens.poe(id, 'marc', {id, prof: f.id, dia: m.dia, hora: m.hora, min: +m.min || f.ag.dur, nome: c.nome, tel: c.tel || '', oque: so(c.titulo, 80), local: so(m.local, 120), valor: resta(c), st: '', pago: false, cob: ''});
   return Object.assign({}, c, {marcado: id});
 }
+// o dia e a hora escolhidos não se perdem se a tela for refeita antes do toque
+document.addEventListener('input', ev => { const e = ev.target; if (ui.comb && (e.id === 'comb-mdia' || e.id === 'comb-mhora')) ui.comb[e.id === 'comb-mdia' ? 'md' : 'mh'] = e.value; });
 const naTela = () => { const f = L.ficha(); return !!(f && ui.comb && (f.menu[ui.tab][4] === 'combinado' || f.menu[ui.tab][4] === 'extras' || ui.comb.emDin || ui.comb.volta)); };
 // quem espera aceite de um orçamento que marca sozinho fica sabendo ao abrir o app, sem precisar entrar na tela dele
 const esperaMarcar = () => itens.lista('comb').some(c => c.marca && !c.marcado && estado(c) === 'esperando');
@@ -110,7 +132,7 @@ Object.assign(A, {
   combAbrir: () => { const f = L.ficha(); ui.comb = null; if (f.comb.tab != null) ui.tab = f.comb.tab; else cb().emDin = true; L.render(); topo(); confere(false); },
   combSair: () => { ui.comb = null; ui.ocupado = false; L.render(); },
   combNovo: () => { const st = cb(); st.tela = 'form'; st.id = null; st.apagar = false; st.form = vazio(L.ficha()); ui.ocupado = true; L.render(); topo(); const e = L.$('#comb-nome'); if (e) e.focus(); },
-  combVer: el => { const st = cb(); if (!itens.pega(el.dataset.id)) return; st.tela = 'ver'; st.id = el.dataset.id; st.apagar = false; L.render(); topo(); },
+  combVer: el => { const st = cb(); if (!itens.pega(el.dataset.id)) return; st.tela = 'ver'; st.id = el.dataset.id; st.apagar = false; st.md = st.mh = ''; L.render(); topo(); },
   combVoltar: () => { const st = cb(); if ((st.tela === 'form' && st.id) || (st.tela === 'extra' && !st.extras)) { st.tela = 'ver'; ui.ocupado = false; L.render(); } else voltaLista(); },
   combEditar: () => { const st = cb(), c = itens.pega(st.id); if (!c) return; st.tela = 'form'; st.form = {nome: c.nome, tel: telTxt(c.tel), titulo: c.titulo || '', itens: (c.itens || []).map(i => i.slice()), it: '', iv: '', quando: c.quando || '', sinal: txtDin(c.sinal), regras: c.regras || '', assina: c.assina || ''}; ui.ocupado = true; L.render(); topo(); },
   combItem: () => { const fo = cb().form; if (!poeItem(fo, true)) return L.aviso(fo.itens.length >= 12 ? 'Cabem até 12 itens.' : 'Diga o item e o valor, só com números e vírgula.'); L.render(); const e = L.$('#comb-it'); if (e) e.focus(); },
@@ -131,6 +153,13 @@ Object.assign(A, {
   },
   combGerar: async () => { const st = cb(), c = itens.pega(st.id); if (!c || st.indo) return; st.indo = true; L.render(); const n = await gerar(c); st.indo = false; L.render(); if (n) L.aviso('Link pronto. É só mandar.'); },
   combCopiar: () => { const c = itens.pega(cb().id); if (c) copiar(convite(c, L.ficha().comb).replace(/\u00A0/g, ' '), 'Mensagem copiada'); },
+  combSinal: () => { const f = L.ficha(), st = cb(), c = itens.pega(st.id); if (!c || !c.sinal || estado(c) !== 'aceito' || sinalPago(c)) return;
+    const ja = c.sinalCob && itens.pega(c.sinalCob), id = ja ? ja.id : R.criar(f, {nome: c.nome, tel: c.tel, valor: c.sinal, motivo: 'Sinal: ' + (c.titulo || f.comb.um), dia: hoje()});
+    itens.poe(id, 'cob', Object.assign({}, itens.pega(id), {pago: true, pagoDia: hoje()})); itens.poe(c.id, 'comb', marcar(Object.assign({}, c, {sinalCob: id}))); redesenha(); L.aviso('Sinal anotado: ' + fmt(c.sinal) + ' entram no fechar o dia de hoje.'); },
+  combSinalDesfaz: () => { const st = cb(), c = itens.pega(st.id); if (!c || !c.sinalCob) return; itens.tira(c.sinalCob); itens.poe(c.id, 'comb', marcar(Object.assign({}, c, {sinalCob: ''}))); redesenha(); L.aviso('Sinal desfeito'); },
+  combMarcar: () => { const f = L.ficha(), st = cb(), c = itens.pega(st.id), ed = L.$('#comb-mdia'), eh = L.$('#comb-mhora'), d = ed ? ed.value : '', h = eh ? eh.value.slice(0, 5) : ''; if (!c || !f.ag || estado(c) !== 'aceito' || (c.marcado && itens.pega(c.marcado))) return;
+    if (!ehData(d) || d < hoje()) { if (ed) ed.focus(); return L.aviso('Diga o dia, de hoje em diante.'); } if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(h)) { if (eh) eh.focus(); return L.aviso('Diga a hora.'); }
+    itens.poe(c.id, 'comb', marcar(Object.assign({}, c, {marca: {dia: d, hora: h, min: f.ag.dur, local: ''}, marcado: ''}))); st.md = st.mh = ''; redesenha(); L.aviso('Marcado em ' + f.menu[f.ag.tab][0] + ': ' + diaCurto(d) + ', às ' + h.replace(/^0/, '')); },
   combCopiarLink: () => { const c = itens.pega(cb().id); if (c) copiar(endereco(c), 'Link copiado'); },
   combConfere: () => confere(true),
   combExtra: el => { const st = cb(), c = itens.pega(el.dataset.id); if (!c) return; st.id = c.id; st.tela = 'extra'; st.form = {it: '', iv: '', itens: []}; ui.ocupado = true; L.render(); topo(); const e = L.$('#comb-it'); if (e) e.focus(); },
