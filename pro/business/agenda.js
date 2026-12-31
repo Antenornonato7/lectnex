@@ -66,6 +66,7 @@ function agDia(f) {
       ${st.dia >= hoje() ? `<p class="peq nota" id="ag-livres">${l.length ? (w.dur >= 240 ? 'Este dia está livre.' : 'Livre: ' + l.slice(0, 8).join(', ') + (l.length > 8 ? '…' : '')) : (hor(f).dias.includes(deISO(st.dia).getDay()) ? 'Sem ' + (w.dur >= 240 ? 'vaga' : 'horário livre') + ' neste dia.' : 'Você não trabalha neste dia.')}</p>` : ''}
       <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section>
     ${eHoje && L.mods.link && L.mods.link.u.tem(f) && !L.VER ? (() => { const c = L.mods.link.u.cfg(f), n = L.mods.link.u.pedidos(f).length; return `<section class="cartao" aria-label="Link para marcar"><div class="lin so"><span><b>Link para marcar</b><small>${c && c.link ? (n ? n + (n === 1 ? ' pedido esperando' : ' pedidos esperando') : c.on ? 'no ar · nenhum pedido esperando' : 'pausado') : 'o cliente escolhe a hora e pede pelo WhatsApp'}</small></span><button class="sec" data-a="lkAbrir">${c && c.link ? (n ? 'Ver' : 'Abrir') : 'Criar'}</button></div></section>`; })() : ''}
+    ${eHoje && L.mods.vaga && !L.VER ? L.mods.vaga.cartao(f) : ''}
     ${eHoje && am.length ? `<section class="cartao" aria-label="Amanhã"><h2>Amanhã · ${am.length} ${am.length === 1 ? w.um : w.uns} · avise com um toque</h2>${am.map(m => `<div class="lin"><span><b>${todoDia(m, w) ? '' : hm(emMin(m.hora)) + ' · '}${esc(m.nome)}</b><small>${m.conf ? 'confirmou' : m.avisado ? 'aviso mandado · confirmou?' : 'ainda sem aviso'}</small></span>
         ${m.conf ? '<span class="chip ok">confirmou</span>' : m.avisado ? `<button class="sec" data-a="agConfirmou" data-id="${esc(m.id)}">Confirmou</button>` : `<a class="sec" data-a="agAvisou" data-id="${esc(m.id)}" href="${esc(zap(m.tel, confirma(m, w).replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar</a>`}</div>`).join('')}</section>` : ''}</div>
     <div class="acoes"><button class="pri" data-a="agNovo">${esc(w.novo)}</button>${w.tab === 0 ? L.tira(f) : ''}</div>`;
@@ -131,7 +132,8 @@ Object.assign(A, {
     const id = st.id || novoId('marc', f); itens.poe(id, 'marc', Object.assign({id, dia: fo.dia}, base));
     let extra = 0; if (!ant && w.rep && fo.rep) for (let k = 1; k <= 4; k++) { const i2 = novoId('marc', f); itens.poe(i2, 'marc', Object.assign({id: i2, dia: mais(fo.dia, 7 * k)}, base)); extra++; }
     st.dia = fo.dia; if (fo.dia < st.ini || fo.dia > mais(st.ini, 6)) st.ini = fo.dia;
-    voltaDia(bate ? 'Guardado. Atenção: bate com ' + bate.nome + ' às ' + hm(emMin(bate.hora)) + '.' : extra ? 'Marcado, e nas 4 semanas seguintes' : ant ? 'Corrigido' : 'Marcado: ' + diaCurto(fo.dia) + (w.dur >= 480 && min >= 480 ? '' : ' às ' + hm(emMin(hora))));
+    const vg = ant && (ant.dia !== fo.dia || ant.hora !== hora) && L.mods.vaga ? L.mods.vaga.u.vagou(f, ant) : null;   // mudou de horário: o antigo vagou
+    voltaDia(vg ? 'Corrigido. O horário antigo vagou e tem gente na lista de espera: veja em Para hoje.' : bate ? 'Guardado. Atenção: bate com ' + bate.nome + ' às ' + hm(emMin(bate.hora)) + '.' : extra ? 'Marcado, e nas 4 semanas seguintes' : ant ? 'Corrigido' : 'Marcado: ' + diaCurto(fo.dia) + (w.dur >= 480 && min >= 480 ? '' : ' às ' + hm(emMin(hora))));
   },
   agFeito: el => { const f = L.ficha(), st = ag(), m = itens.pega(st.id), pago = el.dataset.p === '1'; if (!m) return;
     const cob = !pago && m.valor ? R.criar(f, {nome: m.nome, tel: m.tel, valor: m.valor, motivo: m.oque || f.ag.um, dia: m.dia}) : '';
@@ -141,7 +143,9 @@ Object.assign(A, {
     itens.poe(m.id, 'marc', Object.assign({}, m, {st: '', pago: false, cob: ''})); st.tela = 'ver'; L.render(); L.aviso('Desfeito'); },
   agCopiar: () => { const m = itens.pega(ag().id); if (m) copiar(confirma(m, L.ficha().ag).replace(/\u00A0/g, ' '), 'Mensagem copiada'); },
   agApagar: () => { ag().apagar = true; L.render(); }, agApagarNao: () => { ag().apagar = false; L.render(); },
-  agApagarSim: () => { const st = ag(), m = itens.pega(st.id), c = m && m.cob && itens.pega(m.cob); if (c && !c.pago) itens.tira(m.cob); itens.tira(st.id); voltaDia('Apagado'); },
+  agApagarSim: () => { const st = ag(), m = itens.pega(st.id), c = m && m.cob && itens.pega(m.cob); if (c && !c.pago) itens.tira(m.cob); itens.tira(st.id);
+    const v = m && L.mods.vaga ? L.mods.vaga.u.vagou(L.ficha(), m) : null;   // vagou e tem gente na lista de espera: mostra quem chamar
+    voltaDia(v ? '' : 'Apagado'); if (v) { A.vgVaga({dataset: {id: v.id}}); L.aviso('Desmarcado. Tem gente na lista de espera para ' + (L.ficha().ag.dur >= 480 ? 'esse dia' : 'esse horário') + '.'); } },
   agLivres: () => { const f = L.ficha(), t = livresTxt(f); if (!t) return L.aviso('Não achei ' + (f.ag.dur >= 240 ? 'dia livre' : 'horário livre') + ' nas próximas 3 semanas.'); partilha(t, f.ag.dur >= 240 ? 'Dias livres copiados. É só colar na conversa.' : 'Horários livres copiados. É só colar na conversa.'); },
   agHorario: () => { const st = ag(), h = hor(L.ficha()); st.tela = 'hor'; st.form = {ini: h.ini, fim: h.fim, dias: h.dias.slice()}; ui.ocupado = true; L.render(); topo(); },
   agDiaSem: el => { const fo = ag().form, d = +el.dataset.d, i = fo.dias.indexOf(d); if (i < 0) fo.dias.push(d); else fo.dias.splice(i, 1); L.render(); },

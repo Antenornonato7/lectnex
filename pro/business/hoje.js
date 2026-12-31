@@ -28,6 +28,8 @@ function lista(f) {
   const r = [], h = hoje(), am = mais(h, 1), w = f.ag, M = L.mods, poe = x => r.push(x);
   // 1. pedidos que chegaram pelo link de marcação
   if (M.link) M.link.u.pedidos(f).forEach(p => poe({g: 'Responder', t: p.nome + ' quer ' + M.link.u.quando(p), s: p.servico + ' · pediu pelo link', rot: 'Ver', a: 'lkPedido', id: p.id}));
+  // 1b. vagou um horário e alguém da lista de espera pode querer
+  if (M.vaga && w) M.vaga.u.abertas(f).forEach(v => { const n = M.vaga.u.quem(f, v).length; poe({g: 'Chamar', t: 'Vagou ' + M.vaga.u.qd(f, v), s: (n === 1 ? '1 pessoa' : n + ' pessoas') + ' na lista de espera', rot: 'Chamar', a: 'vgVaga', id: v.id}); });
   // 2. quem vem amanhã e ainda não foi avisado
   if (w && M.agenda) doProf('marc', f).filter(m => m.dia === am && !m.st && !m.avisado && !m.conf).sort((a, b) => a.hora < b.hora ? -1 : 1).forEach(m => poe({g: 'Confirmar', t: 'Avisar ' + primeiro(m.nome), s: 'amanhã' + (w.dur >= 480 && m.min >= 480 ? '' : ' às ' + hm(m.hora)) + (m.oque ? ' · ' + m.oque : ''), rot: 'Avisar', href: zap(m.tel, M.agenda.u.confirma(m, w).replace(/\u00A0/g, ' ')), a: 'agAvisou', id: m.id}));
   // 3. ontem ficou sem fechar e eu já sei de alguma coisa
@@ -122,6 +124,12 @@ function entende(f, bruto) {
   let m = /\b(me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar|paga depois|pagar depois|vai pagar depois|no fiado|fiado)\b/.exec(t0);
   if (m) { const t = algarismos(t0), v = (t.match(/r\$ ?[\d.,]*\d|\d[\d.]*(,\d{1,2})?/g) || []).map(x => numDe(x.replace(/\s/g, ''))).filter(x => x > 0)[0], nome = nomeDe(orig, 0, m.index) || nomeDe(orig, m.index + m[0].length, orig.length).replace(/\b\d.*$/, '').trim();
     return v && nome ? {tipo: 'cob', nome, valor: Math.round(v * 100)} : {tipo: 'cob', falta: !nome ? 'Diga quem ficou devendo.' : 'Diga quanto.'}; }
+  // 1b. pôr alguém na lista de espera (só em quem tem agenda)
+  m = f.ag && /\b(?:lista|fila) de espera\b/.exec(t0);
+  if (m) { const depois = t0.slice(m.index + m[0].length), ro = orig.slice(m.index + m[0].length), per = /\b(de|pela|na parte da) manha\b/.test(depois) ? 'm' : /\b(de|a|pela|na parte da) tarde\b/.test(depois) ? 't' : '';
+    const pra = /\b(?:para|pra) (?:fazer |uma? )?([a-z ]{3,40}?)(?:,? (?:de|pela|a|na parte da) (?:manha|tarde))?[.!]?$/.exec(depois), oque = pra ? so(ro.slice(pra.index).replace(/^\S+\s+(?:fazer\s+|uma?\s+)?/i, '').slice(0, pra[1].length), 40) : '';
+    const nome = nomeDe(orig.slice(0, m.index).replace(/(^|\s)(p[oô]e|p[oô]r|coloca|colocar|coloque|bota|botar|ponha|anota|anotar|deixa|deixar|na|no|em|quer|entrar|entra|ficar|fica)(?=\s|$)/gi, ' '), 0, 999);
+    return nome ? {tipo: 'quer', nome, oque: oque ? oque[0].toUpperCase() + oque.slice(1) : '', per} : {tipo: 'quer', falta: 'Diga quem entra na lista de espera.'}; }
   // 2. marcar na agenda (só em quem tem agenda)
   m = f.ag && /\b(marca|marcar|marque|agenda|agendar|agende|encaixa|encaixar)\b/.exec(t0);
   if (m) {
@@ -159,6 +167,7 @@ function resumo(f, e) {
   if (!e) return {html: `<p class="peq" id="fala-nao">${txt ? 'Ainda não entendi. Diga quanto entrou, quanto gastou ou ' + esc(f.din.qtd[0].toLowerCase()) + '.' : 'O que eu entender aparece aqui, antes de guardar.'}</p>`, rot: 'Guardar', ok: false};
   if (e.falta) return {html: `<p class="peq" id="fala-nao">${esc(e.falta)}</p>`, rot: 'Guardar', ok: false};
   if (e.tipo === 'cob') return {html: `<div class="lin so"><span><b>${esc(e.nome)} ficou devendo</b><small>vai para ${esc(f.cob.titulo)}, com a cobrança pronta</small></span><span class="v">${fmt(e.valor)}</span></div>`, rot: 'Anotar a cobrança', ok: true};
+  if (e.tipo === 'quer') return {html: `<div class="lin so"><span><b>${esc(e.nome)}</b><small>${esc(['entra na lista de espera', e.oque, e.per === 'm' ? 'de manhã' : e.per === 't' ? 'de tarde' : ''].filter(Boolean).join(' · '))}</small></span><span class="v">espera</span></div><p class="peq nota">Se alguém desmarcar, eu mostro quem chamar.</p>`, rot: 'Pôr na lista de espera', ok: !!L.mods.vaga};
   if (e.tipo === 'marc') return {html: `<div class="lin so"><span><b>${esc(e.nome)}</b><small>${esc(diaCurto(e.dia) + (e.hora ? ' às ' + hm(e.hora) : ' · falta a hora') + (e.oque ? ' · ' + e.oque : ''))}</small></span><span class="v">${esc(f.ag.um)}</span></div><p class="peq nota">Abro ${esc(f.ag.novo.toLowerCase())} já preenchido para você conferir.</p>`, rot: 'Conferir e marcar', ok: true};
   const ja = itens.pega(idDia(f, e.dia)), onde = e.dia === hoje() ? 'hoje' : 'ontem', fica = ja ? {ent: ja.ent + e.ent, gas: ja.gas + e.gas, gua: ja.gua || 0} : {ent: e.ent, gas: e.gas, gua: U.guarda(f)};
   return {html: `${e.ent ? `<div class="lin so"><span><b>${esc(f.din.ent)}</b></span><span class="v">${fmt(e.ent)}</span></div>` : ''}${e.gas ? `<div class="lin${e.ent ? '' : ' so'}"><span><b>${esc(f.din.gas)}</b></span><span class="v">${fmt(e.gas)}</span></div>` : ''}${e.qtd ? `<div class="lin${e.ent || e.gas ? '' : ' so'}"><span><b>${esc(f.din.qtd[0])}</b></span><span class="v">${esc(qtdTxt(f, e.qtd))}</span></div>` : ''}
@@ -169,7 +178,7 @@ function tela(f) {
   return {compacta: true, faixa: `<button class="volta" data-a="falaSair">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">Fale ou escreva</p><p class="num txt">O que você fez?</p><p class="sub">Eu separo o que entrou, o que gastou e ${esc(f.din.qtd[0].toLowerCase())}.</p>`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Fale ou escreva"><label class="campo g t">Do seu jeito<small>Exemplo: “${esc(EXEMPLO[f.id])}”</small><textarea id="fala-txt" data-f="txt" rows="3" maxlength="300" placeholder="${esc(EXEMPLO[f.id])}">${esc(s.form.txt)}</textarea></label>
       ${SR ? `<button class="sec larga falar" id="fala-mic" data-a="falaOuvir" aria-pressed="false">${svg('mic', 'ic24')}<span>Falar</span></button>` : '<p class="peq nota" id="fala-sem">Para falar neste aparelho, toque no microfone do teclado.</p>'}
-      <p class="peq nota">${f.ag ? 'Também entendo “a Maria ficou devendo 80” e “marca a Ana amanhã às 3 da tarde”.' : 'Também entendo “o João ficou devendo 80”.'}</p></section>
+      <p class="peq nota">${f.ag ? 'Também entendo “a Maria ficou devendo 80”, “marca a Ana amanhã às 3 da tarde” e “põe a Bia na lista de espera”.' : 'Também entendo “o João ficou devendo 80”.'}</p></section>
     <section class="cartao" aria-label="Entendi assim"><h2>Entendi assim</h2><div id="fala-ent" aria-live="polite">${r.html}</div></section>
     <p class="peq nota fora">A voz vira texto no seu navegador, sem custo. O Business guarda só os números.</p></div>
     <div class="acoes"><button class="pri" id="fala-ok" data-a="falaGuardar"${r.ok ? '' : ' disabled'}>${esc(r.rot)}</button></div>`};
@@ -195,6 +204,7 @@ Object.assign(A, {
     const f = L.ficha(), s = fs(), e = entende(f, s.form.txt); if (!e || e.falta) return L.aviso('Ainda não entendi. Mude o texto e confira em “Entendi assim”.');
     para();
     if (e.tipo === 'cob') { const q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje()}); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }
+    if (e.tipo === 'quer') { const ok = L.mods.vaga && L.mods.vaga.u.poe(f, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(ok ? e.nome.split(' ')[0] + ' entrou na lista de espera' : e.nome.split(' ')[0] + ' já estava na lista de espera'); }
     if (e.tipo === 'marc') { ui.fala = null; ui.tab = f.ag.tab; A.agNovo(); Object.assign(ui.ag.form, {nome: e.nome, dia: e.dia, hora: e.hora, oque: e.oque, valor: precoDe(f, e.oque)}); L.render(); topo(); return L.aviso(e.hora ? 'Confira e toque em marcar.' : 'Falta a hora. Escolha e toque em marcar.'); }
     const x = D.lanca(f, e.dia, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); L.aviso((x.ja ? 'Somado' : 'Dia fechado') + ': sobrou ' + fmt(x.sobra).replace('R$ ', 'R$\u00A0'));
   }
