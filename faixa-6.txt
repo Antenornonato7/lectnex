@@ -1,0 +1,84 @@
+ok   preço parado: minutos, horas, hora do dia ou data
+ok   consulta de 2 em 2 min nas horas de mercado, 10 à noite, 30 no fim de semana
+ok   android: pregão aberto: faixa e quadro com o mesmo preço e a mesma variação
+ok   android: com 11 min de atraso não há aviso de preço parado
+ok   iphone: pregão aberto: faixa e quadro com o mesmo preço e a mesma variação
+ok   iphone: com 11 min de atraso não há aviso de preço parado
+ok   android: a mesma faixa na tela diario
+ok   iphone: a mesma faixa na tela diario
+ok   computador: pregão aberto: faixa e quadro com o mesmo preço e a mesma variação
+ok   computador: com 11 min de atraso não há aviso de preço parado
+ok   android: a mesma faixa na tela patrimonio
+ok   iphone: a mesma faixa na tela patrimonio
+ok   computador: a mesma faixa na tela diario
+ok   android: a mesma faixa na tela painel-br
+ok   iphone: a mesma faixa na tela painel-br
+ok   computador: a mesma faixa na tela patrimonio
+ok   android: a mesma faixa na tela premarket
+ok   iphone: a mesma faixa na tela premarket
+ok   computador: a mesma faixa na tela painel-br
+ok   computador: a mesma faixa na tela premarket
+ok   android: preço novo entra na faixa sem trocar de tela
+ok   android: a faixa continua andando de onde estava
+ok   iphone: preço novo entra na faixa sem trocar de tela
+ok   iphone: a faixa continua andando de onde estava
+ok   android: de volta à Central, as duas continuam iguais
+ok   computador: preço novo entra na faixa sem trocar de tela
+ok   computador: a faixa continua andando de onde estava
+ok   iphone: de volta à Central, as duas continuam iguais
+ok   computador: de volta à Central, as duas continuam iguais
+ok   android: com a Central aberta, as duas mudam juntas
+ok   android: e é o preço novo
+ok   iphone: com a Central aberta, as duas mudam juntas
+ok   iphone: e é o preço novo
+ok   computador: com a Central aberta, as duas mudam juntas
+ok   computador: e é o preço novo
+ok   android: meia hora numa tela sem o quadro: 15 consultas (uma a cada 2 min)
+ok   android: a tela não rola para o lado
+ok   android: Visão geral: os blocos com os números da faixa
+ok   computador: meia hora numa tela sem o quadro: 15 consultas (uma a cada 2 min)
+ok   computador: a tela não rola para o lado
+ok   iphone: meia hora numa tela sem o quadro: 15 consultas (uma a cada 2 min)
+ok   iphone: a tela não rola para o lado
+ok   computador: Visão geral: os blocos com os números da faixa
+ok   iphone: Visão geral: os blocos com os números da faixa
+ok   android: fonte parada: o último preço fica, com "há X min"
+ok   android: o Ibovespa também diz que parou
+ok   android: a rede cai: com o aviso da hora dos dados aceso, a tela não rola para o lado e a conta fica na tela
+ok   android: sem resposta: vale a leitura da manhã, com a hora
+ok   computador: fonte parada: o último preço fica, com "há X min"
+ok   computador: o Ibovespa também diz que parou
+ok   computador: a rede cai: com o aviso da hora dos dados aceso, a tela não rola para o lado e a conta fica na tela
+ok   android: a fonte volta e as duas mostram o preço de agora
+ok   iphone: fonte parada: o último preço fica, com "há X min"
+ok   iphone: o Ibovespa também diz que parou
+ok   iphone: a rede cai: com o aviso da hora dos dados aceso, a tela não rola para o lado e a conta fica na tela
+ok   computador: sem resposta: vale a leitura da manhã, com a hora
+ok   android: à noite: mesmos números
+ok   android: à noite: cada preço diz há quanto tempo está parado
+ok   android: preço parado perde o verde e o vermelho
+ok   computador: a fonte volta e as duas mostram o preço de agora
+ok   iphone: sem resposta: vale a leitura da manhã, com a hora
+ok   computador: à noite: mesmos números
+ok   computador: à noite: cada preço diz há quanto tempo está parado
+ok   computador: preço parado perde o verde e o vermelho
+ok   iphone: a fonte volta e as duas mostram o preço de agora
+ok   iphone: à noite: mesmos números
+ok   iphone: à noite: cada preço diz há quanto tempo está parado
+ok   iphone: preço parado perde o verde e o vermelho
+ok   android: à noite, meia hora: 3 consultas (uma a cada 10 min)
+ok   android: 31/12, B3 fechada e Nova York aberta: mesmos números
+ok   android: Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora
+ok   computador: à noite, meia hora: 3 consultas (uma a cada 10 min)
+ok   android: sábado: preço de sexta com a data
+ok   computador: 31/12, B3 fechada e Nova York aberta: mesmos números
+ok   computador: Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora
+ok   iphone: à noite, meia hora: 3 consultas (uma a cada 10 min)
+ok   computador: sábado: preço de sexta com a data
+ok   iphone: 31/12, B3 fechada e Nova York aberta: mesmos números
+ok   iphone: Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora
+ok   iphone: sábado: preço de sexta com a data
+ok   android: sábado, meia hora: 1 consulta(s)
+ok   computador: sábado, meia hora: 1 consulta(s)
+ok   iphone: sábado, meia hora: 1 consulta(s)
+tudo certo
