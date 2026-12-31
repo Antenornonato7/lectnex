@@ -1,6 +1,6 @@
 /* Lectnex PRO · O que está mexendo agora (Central, ao lado das notícias), pedido do dono em 30/12/2026: algo mais útil que o gráfico da manchete.
    Em cima, o que está acontecendo lá fora agora; embaixo, as ações que mais puxam o Ibovespa, em pontos.
-   Fontes: função privada "cotacoes" (Yahoo Finance, ~15 min de atraso), 1 ano de fechamentos do mesmo lugar e o peso de cada ação na carteira da B3.
+   Fontes: função privada "cotacoes" (Yahoo Finance: 10 a 15 min de atraso de dia; à noite, medido em 30/12/2026, os futuros ficam mais de 45 min parados), 1 ano de fechamentos do mesmo lugar e o peso de cada ação na carteira da B3.
    A barra compara o movimento com o dia comum daquele ativo. Não há seta de "a favor" ou "contra" o WIN: medido em 30/12/2026, com 6 meses de
    fechamentos, a relação diária de cada um com o Ibovespa e com o dólar foi fraca (fora o EWZ, que é o próprio Brasil). Nada aqui é sinal. */
 (function (raiz) {
@@ -50,13 +50,13 @@
     const sinal = (v, z) => v > z ? '+' : v < -z ? '−' : '';
     function linhaFora(ctx, [s, nome, sub, serie, casas], ult) {
         const q = S.q[s], m = mov(s, q), dia = comum(S.H, serie), w = dia && m != null ? Math.min(1, Math.abs(m) / (1.5 * dia)) * 50 : 0;
-        const vt = m == null ? '—' : s === '^TNX' ? `${sinal(m, .0049)}${ctx.num(Math.abs(m), 2)} p.p.` : `${sinal(q.var, .0049)}${ctx.num(Math.abs(q.var), 2)}%`, parou = q && q.quando && ult - q.quando > 36e5;
+        const vt = m == null ? '—' : s === '^TNX' ? `${sinal(m, .0049)}${ctx.num(Math.abs(m), 2)} p.p.` : `${sinal(q.var, .0049)}${ctx.num(Math.abs(q.var), 2)}%`, parou = q && q.quando && ult - q.quando > 18e5;
         return `<li class="mx-l"><span class="mx-n"><b>${ctx.esc(nome)}</b><small>${ctx.esc(sub)}${parou ? ` · ${isoDe(q.quando) === isoDe(ult) ? '' : dm(isoDe(q.quando)) + ' '}${hh(q.quando)}` : ''}</small></span><span class="mx-p num">${q ? ctx.num(q.preco, casas) + (s === '^TNX' ? '%' : '') : '—'}</span>
             <span class="mx-b" aria-hidden="true">${w ? `<i class="${m >= 0 ? 'pos' : 'neg'}" style="width:${Math.max(2, w).toFixed(1)}%"></i>` : ''}</span><b class="mx-v num ${m == null ? 'muted' : ctx.cls(m)}">${vt}</b></li>`;
     }
     function fora(ctx) {
         const tem = FORA.some(x => S.q[x[0]]), ult = Math.max(0, ...FORA.map(x => (S.q[x[0]] || {}).quando || 0)), hoje = isoDe(Date.now());
-        const quando = !ult ? '' : `${isoDe(ult) === hoje ? '' : dm(isoDe(ult)) + ' '}${hh(ult)}`;
+        const velho = Math.round((Date.now() - ult) / 6e4), quando = !ult ? '' : `${isoDe(ult) === hoje ? '' : dm(isoDe(ult)) + ' '}${hh(ult)}${velho > 20 && velho < 600 ? ` · há ${velho < 60 ? velho + ' min' : Math.floor(velho / 60) + 'h' + String(velho % 60).padStart(2, '0')}` : ''}`;
         return `<section class="mx-c"><div class="mx-h"><h3>Lá fora</h3><span class="small muted num">${quando}${S.falhou && tem ? ' · sem resposta agora' : ''}</span></div>
             ${tem || !S.lido ? `<ol class="mx-f">${tem ? FORA.map(x => linhaFora(ctx, x, ult)).join('') : FORA.map(() => '<li class="mx-l"><span class="mx-esq"></span></li>').join('')}</ol>` : '<p class="small muted">As cotações lá de fora não responderam. Nova tentativa em 1 minuto.</p>'}</section>`;
     }
@@ -72,6 +72,6 @@
     raiz.LXPRO_MEXE = {
         ler,
         html: ctx => `<div class="mx-t"><h2>O que está mexendo agora</h2></div><div class="mx-g">${fora(ctx)}${dentro(ctx)}</div>
-            <p class="small muted mx-nota">Atraso de cerca de 15 min.<span class="mx-nb"> Barra cheia: dia bem fora do comum.</span></p>`
+            <p class="small muted mx-nota">Atraso de 10 a 15 min de dia. À noite a fonte atualiza bem mais devagar.<span class="mx-nb"> Barra cheia: dia bem fora do comum.</span></p>`
     };
 })(typeof window !== 'undefined' ? window : globalThis);
