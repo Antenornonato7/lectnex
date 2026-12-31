@@ -1308,6 +1308,7 @@ html[data-visual="terminal"] .faixa-in > span b { font: 600 10.5px var(--sans); 
 html[data-visual="terminal"] .faixa-in > span small { font: 500 11px var(--sans); color: var(--pro-text-2); }
 html[data-visual="terminal"] .faixa-in > .velho, html[data-visual="terminal"] .faixa-in > .velho .pos, html[data-visual="terminal"] .faixa-in > .velho .neg { color: var(--pro-text-2); }   /* preço parado: sem o verde e o vermelho de preço de agora */
 html[data-visual="terminal"] .faixa-in > .velho small { color: var(--warn); }
+html[data-visual="terminal"] .m-tile .v, html[data-visual="terminal"] .m-tile .p { color: var(--pro-text); } .m-tile .n small { font-size: 11px; white-space: nowrap; opacity: .85; }
 @media (prefers-reduced-motion: reduce) { html[data-visual="terminal"] .faixa-in { animation: none; } }
 /* menu da área */
 html[data-visual="terminal"] .side { top: calc(var(--t-top) + var(--t-fita)) !important; height: calc(100vh - var(--t-top) - var(--t-fita) - 28px) !important; background: #090D13 !important; border-right: 1px solid var(--pro-border) !important; padding: 12px 10px !important; }

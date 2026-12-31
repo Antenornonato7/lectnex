@@ -899,7 +899,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length) { const p = d.dolar.pontos; T.push([dolarProv(d) ? 'Dólar prov.' : 'Dólar', num(p[p.length - 1][1], 4), (p[p.length - 1][1] / d.dolar.anterior - 1) * 100, de]); }
         foraDaFaixa().forEach(x => T.push([x.nome.replace(' (Brasil em NY)', ''), x.preco, x.v, x.quando]));
         const corC = v => { const a = Math.min(1, Math.abs(v || 0) / 3); return (v || 0) >= 0 ? `rgba(47,191,138,${(.14 + a * .55).toFixed(2)})` : `rgba(240,82,91,${(.14 + a * .55).toFixed(2)})`; };
-        return T.map(([n, v, p, q]) => `<a class="m-tile" href="#/premarket" style="background:${corC(p)}"><span class="n">${esc(n)}</span><span class="v">${v}</span><span class="p">${pct(p)}${q ? ` <small>${esc(q)}</small>` : ''}</span></a>`).join('') || '<p class="muted small">Sem dados agora.</p>';
+        return T.map(([n, v, p, q]) => `<a class="m-tile" href="#/premarket" style="background:${corC(p)}"><span class="n">${esc(n)}${q ? ` <small>${esc(q)}</small>` : ''}</span><span class="v">${v}</span><span class="p">${pct(p)}</span></a>`).join('') || '<p class="muted small">Sem dados agora.</p>';
     }
 
     /* ---------- páginas ---------- */
@@ -2597,7 +2597,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const d = PUB.dia, it = [], S0 = PG.sessao(PG.agora().iso), deHoje = d && d.data === PG.agora().iso && S0;
         const de = d && d.data && d.data !== PG.agora().iso ? ` ${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '';   // número de outro dia leva a data
         if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa' + de, num(p[p.length - 1][1], 0), v, deHoje ? paradoB3(p[p.length - 1], S0.fecha) : '']); }
-        if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length && d.dolar.anterior) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar' + de, num(p[p.length - 1][1], 4), v, deHoje && !dolarProv(d) ? paradoB3(p[p.length - 1], 1020) : '']); }
+        if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length && d.dolar.anterior) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push(['Dólar' + de + (dolarProv(d) ? ' (provisório)' : ''), num(p[p.length - 1][1], 4), v, deHoje && !dolarProv(d) ? paradoB3(p[p.length - 1], 1020) : '']); }
         foraDaFaixa().forEach(x => it.push([x.nome, x.preco, x.v, x.quando]));
         let hoje = 0, base = 0, ult = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; const t = new Date(c.quando || 0).getTime(); if (t > ult) ult = t; } }); } catch (_) { } }
         const diaC = ult ? new Date(ult).toLocaleDateString('sv-SE', BRT) : '', carteira = 'Carteira Brasil' + (!diaC || diaC === PG.agora().iso ? ' hoje' : ` ${diaC.slice(8, 10)}/${diaC.slice(5, 7)}`);   // sem pregão hoje, a variação é a do último

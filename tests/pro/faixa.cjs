@@ -3,6 +3,7 @@
 // Uso: node tests/pro/faixa.cjs http://localhost:8770
 const pw = require('playwright'), Q = require('./fixtures/fora-3012.json'), N = require('./fixtures/noticias-3012.json'), MX = require('../../pro/mod-mexe.js');
 const BASE = process.argv[2] || 'http://localhost:8770', falhas = [];
+const fs = require('node:fs'), DIA = d => fs.readFileSync(`data/dias/${d}.json`, 'utf8'), P30 = JSON.parse(DIA('2026-12-30'));
 const ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 500) : '')); if (!c) falhas.push(m); };
 const T = s => Date.parse(s), H = 36e5, M = 6e4;
 /* ---- sem navegador: a hora do preço e o ritmo das consultas */
@@ -23,12 +24,16 @@ async function perfil([nome, motor, opt]) {
         const cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, opt)), p = await cx.newPage(), t = T(quando);
         p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
         const q = Object.fromEntries(Object.entries(Q.cotacoes).map(([k, x]) => [k, [x[0], x[1], idades[k] > 1e6 ? idades[k] : t - (idades[k] || 11) * M]])); ['PETR4.SA', 'HGLG11.SA', 'ITUB4.SA'].forEach(k => { q[k] = [37.9, 1.1, acoes || t - 15 * M]; });
-        await p.addInitScript(([q, h, f]) => {
-            window.__DEMO_Q = q; window.__DEMO_HIST = h; window.__FALHA = f; window.__N = []; let S;
+        const barras = k => ({ pts: P30[k].pontos.map(([h, x]) => [T(`2026-12-30T${h}:00-03:00`), x]).filter(x => x[0] <= t - 15 * M), prev: P30[k].anterior });
+        await p.addInitScript(([q, h, f, i]) => {
+            window.__DEMO_INTRA = i; window.__DEMO_Q = q; window.__DEMO_HIST = h; window.__FALHA = f; window.__N = []; let S;
             Object.defineProperty(window, 'supabase', { configurable: true, get: () => S, set(x) { const cc = x.createClient; x.createClient = (...a) => { const c = cc(...a), inv = c.functions.invoke; c.functions.invoke = (n, o) => { const b = (o && o.body) || {}; if (n === 'cotacoes') window.__N.push([Date.now(), (b.simbolos || []).join(), !!(b.intraday || b.historico || b.velas)]); return n === 'cotacoes' && window.__FALHA && (window.__FALHA === 'tudo' || (b.simbolos || []).includes('ES=F')) ? Promise.resolve({ data: null, error: { message: 'fora do ar' } }) : inv(n, o); }; return c; }; S = x; } });
-        }, [q, Q.historico, falha]);
+        }, [q, Q.historico, falha, { '^BVSP': barras('ibov'), 'BRL=X': barras('dolar') }]);
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
         await p.route('https://raw.githubusercontent.com/**', r => r.fulfill({ json: N.depois, headers: { 'access-control-allow-origin': '*' } }));
+        // arquivo dos pregões como ele estava na hora do teste; com a bolsa aberta, o dia sai das barras de 5 min, com 15 min de atraso
+        const ult = quando < '2026-12-30T19' ? '2026-12-29' : '2026-12-30'; await p.route('**/data/dias/indice.json*', r => r.fulfill({ json: { dias: ['2026-12-28', '2026-12-29', '2026-12-30'].filter(d => d <= ult) } }));
+        for (const d of ['2026-12-29', '2026-12-30']) await p.route(`**/data/dias/${d}.json*`, r => r.fulfill({ body: DIA(d), contentType: 'application/json' }));
         await p.route('**/data/sinais.json*', r => r.fulfill({ json: { data: '2026-12-30', hora: '07:30', ativos: [['sp', -.02], ['nq', .2], ['ewz', .36], ['dxy', .07], ['brent', -4.29], ['vix', 1.35], ['brl', 0]].map(([id, x]) => ({ id, nome: id, var: x })) } }));
         await p.clock.install({ time: new Date(quando) }); await p.goto(`${BASE}/index.html#/${rota}`, { waitUntil: 'load' }); await anda(p, 3000); await p.waitForSelector('#main .page-h, #main .ct, #main .pg-tit', { state: 'attached', timeout: 20000 }); await anda(p, 1500); return p;
     };
@@ -44,7 +49,7 @@ async function perfil([nome, motor, opt]) {
 
     /* pregão aberto: mesmo número nas duas, em toda tela, e as duas mudam juntas */
     let p = await nova('2026-12-30T14:10:00-03:00'), F = await igual(p, 'pregão aberto: faixa e quadro com o mesmo preço e a mesma variação');
-    v(item(F, 'S&P').t === '7.388 −0,91%' && !item(F, 'S&P').q && !F.some(x => x.velho && !/Ibov|Dólar/.test(x.n)), 'com 11 min de atraso não há aviso de preço parado', F);
+    v(item(F, 'S&P').t === '7.388 −0,91%' && !item(F, 'S&P').q && !F.some(x => x.velho) && item(F, 'Ibovespa').n === 'Ibovespa', 'com 11 min de atraso não há aviso de preço parado', F);
     await p.evaluate(() => { document.querySelector('.faixa-in').dataset.mesma = '1'; });
     for (const r of ['diario', 'patrimonio', 'painel-br', 'premarket']) { await vai(p, r); const G = await faixa(p); v(JSON.stringify(G.map(x => x.t)) === JSON.stringify(F.map(x => x.t)), `a mesma faixa na tela ${r}`, G); }
     const t1 = await p.evaluate(() => Date.now()); await muda(p, 'ES=F', 7401.25, -.72, t1 + 2 * M); await vai(p, 'diario'); await anda(p, 3 * M); F = await faixa(p);
@@ -57,9 +62,9 @@ async function perfil([nome, motor, opt]) {
     await p.context().close();
 
     /* a fonte para no meio do dia: o número fica, com o tempo parado */
-    p = await nova('2026-12-30T14:10:00-03:00', { rota: 'diario' }); await p.evaluate(() => { window.__FALHA = 'tudo'; }); await anda(p, 16 * M); F = await faixa(p);
-    v(item(F, 'S&P').t === '7.388 −0,91%' && /^há 2[5-9] min$/.test(item(F, 'S&P').q) && item(F, 'S&P').velho, 'fonte parada: o último preço fica, com "há X min"', F);
-    v(/^há \d+ min$/.test(item(F, 'Ibovespa').q) || /^Ibovespa \d\d\/\d\d$/.test(item(F, 'Ibovespa').n), 'o Ibovespa também diz que parou', item(F, 'Ibovespa')); await p.context().close();
+    p = await nova('2026-12-30T14:10:00-03:00', { rota: 'diario' }); await p.evaluate(() => { window.__FALHA = 'tudo'; }); await anda(p, 26 * M); F = await faixa(p);
+    v(item(F, 'S&P').t === '7.388 −0,91%' && /^há 3[5-9] min$/.test(item(F, 'S&P').q) && item(F, 'S&P').velho, 'fonte parada: o último preço fica, com "há X min"', F);
+    v(/^há (3[6-9]|4\d) min$/.test(item(F, 'Ibovespa').q) && item(F, 'Ibovespa').velho, 'o Ibovespa também diz que parou', item(F, 'Ibovespa')); await p.context().close();
 
     /* a fonte não responde desde a abertura: a leitura das 7h30, com a hora dela */
     p = await nova('2026-12-30T14:10:00-03:00', { falha: true }); F = await faixa(p); v(item(F, 'S&P').t === '−0,02%' && item(F, 'S&P').q === '7h30' && item(F, 'S&P').velho, 'sem resposta: vale a leitura da manhã, com a hora', F);
@@ -73,7 +78,7 @@ async function perfil([nome, motor, opt]) {
 
     /* B3 fechada em dia de semana, com Nova York aberta */
     p = await nova('2026-12-31T12:00:00-03:00', { acoes: T('2026-12-30T18:05:00-03:00') }); F = await igual(p, '31/12, B3 fechada e Nova York aberta: mesmos números');
-    v(/^Ibovespa 30\/12$/.test(item(F, 'Ibovespa').n) && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await p.context().close();
+    v(item(F, 'Ibovespa').n === 'Ibovespa 30/12' && item(F, 'Dólar').n === 'Dólar 30/12 (provisório)' && !item(F, 'S&P').q && item(F, 'Carteira').n === 'Carteira Brasil 30/12', 'Ibovespa e carteira com a data do último pregão, lá fora com o preço de agora', F); await p.context().close();
 
     /* fim de semana */
     p = await nova('2027-01-02T11:00:00-03:00', { idades: { 'ES=F': 17 * 60, EWZ: 17 * 60 }, rota: 'diario' }); F = await faixa(p); v(item(F, 'S&P').q === '01/01 18h00', 'sábado: preço de sexta com a data', item(F, 'S&P'));
