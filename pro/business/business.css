@@ -388,6 +388,12 @@ label.pri{display:grid;place-items:center;cursor:pointer}
 .mic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .fala-it{align-items:center}.fala-it>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.fala-it .falta{color:var(--perigo);font-weight:700}.fala-it.saiu b,.fala-it.saiu .v{color:var(--mut);text-decoration:line-through}.fala-it .sec{min-width:70px;padding:0 10px}
 .lin.so{border-top:0;padding-top:0}
+/* memória do corte, dentro da fila */
+.memo{margin-top:12px;padding:12px 14px 4px;border-radius:12px;background:var(--suave)}.memo .sub2{margin-top:0}.memo-t{font-weight:700;font-size:17px;line-height:1.4}.memo .sec{margin-top:10px;background:var(--cartao)}
+.lin>.chip{flex:none}
+.fotos+.ckb{margin-top:12px}
+.nmx{margin-top:8px;padding:8px 12px;border-left:4px solid var(--forte);font-size:16px}
+.lin small.ult{color:var(--ink)}
 .parahoje{border-color:var(--forte);border-width:1.5px}
 .parahoje h2{color:var(--forte)}
 .parahoje .lin b,.parahoje .lin small{overflow-wrap:anywhere}
