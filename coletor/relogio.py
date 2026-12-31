@@ -2,6 +2,9 @@
 
 Se uma tarefa falha, tenta de novo uma vez (3 min depois, dentro da janela). Se falhar duas vezes seguidas, avisa no
 chat privado do Telegram pelo workflow "Alerta de falha" (um aviso por falha) e não insiste até o próximo horário.
+Tarefa que lê uma fonte que às vezes recusa ou demora espera mais e tenta mais vezes antes de avisar (ver RETENTAR).
+Execução que passou do tempo limite conta como falha. Se o GitHub não responder por um instante, o Relógio tenta de novo e
+segue para a tarefa seguinte; só fica vermelho quando não consegue ler várias (ver LIMITE_SEM_RESPOSTA).
 As tarefas de POR_EMAIL avisam também por e-mail: a frase vira um item vermelho do próprio Relógio (relogio.yml), porque
 o GitHub só manda e-mail das execuções do dono, e as tarefas disparadas daqui são do robô.
 
@@ -13,10 +16,12 @@ chamado várias vezes sem duplicar Telegram, fechamento etc.
 Precisa de GITHUB_TOKEN com actions:write (o próprio do workflow). DRY=1 só mostra o que faria.
 """
 import datetime as dt
+import http.client
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -26,15 +31,29 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 DRY = os.environ.get('DRY') == '1'
 API = f'https://api.github.com/repos/{REPO}/actions/workflows'
+SEM_RESPOSTA = (OSError, http.client.HTTPException, json.JSONDecodeError)   # conexão caiu, demorou demais ou veio pela metade (HTTPError é OSError)
+PAUSA_REDE = 2             # segundos antes de repetir uma leitura
+LIMITE_SEM_RESPOSTA = 3    # tarefas seguidas sem resposta: o GitHub está fora, e o Relógio para e fica vermelho
 
 
 def api(url, dados=None):
     req = urllib.request.Request(url, data=json.dumps(dados).encode() if dados is not None else None,
                                  headers={'Authorization': f'Bearer {TOKEN}', 'Accept': 'application/vnd.github+json',
                                           'X-GitHub-Api-Version': '2022-11-28'}, method='POST' if dados is not None else 'GET')
-    with urllib.request.urlopen(req, timeout=20) as r:
-        corpo = r.read()
-        return json.loads(corpo) if corpo else {}
+    # Leitura: até 3 tentativas quando a conexão cai ou o GitHub dá erro 5xx. Disparo (POST): uma só, porque ele pode ter
+    # sido aceito antes de a resposta se perder; se não foi, a próxima rodada do Relógio dispara.
+    for tentativa in range(1 if dados is not None else 3):
+        if tentativa:
+            time.sleep(PAUSA_REDE * tentativa)
+        try:
+            with urllib.request.urlopen(req, timeout=12) as r:
+                corpo = r.read()
+                return json.loads(corpo) if corpo else {}
+        except SEM_RESPOSTA as ex:
+            if isinstance(ex, urllib.error.HTTPError) and ex.code < 500:
+                raise
+            erro = ex
+    raise erro
 
 
 def pregao_hoje():
@@ -128,6 +147,8 @@ TAREFAS = [
 
 FALHA = ('failure', 'timed_out', 'startup_failure')
 ESPERA_RETENTAR = 3   # minutos depois de uma falha antes de tentar de novo
+# tarefa → (minutos de espera depois de uma falha, tentativas antes de avisar), para fonte que recusa ou demora em certos horários
+RETENTAR = {'fii-proventos.yml': (45, 3)}   # 31/12/2026: a B3 recusou às 20h (403) e insistir 10 min depois só repetiu a recusa
 
 
 def quando(iso):
@@ -136,8 +157,8 @@ def quando(iso):
 
 def ultimas(arq, titulo):
     """Execuções recentes da tarefa, da mais nova para a mais antiga: {t, fim, estado}.
-    estado: 'ok' (sucesso), 'falha', 'andando' (na fila ou rodando). Canceladas são ignoradas: o cancelamento
-    acontece quando uma execução mais nova da mesma tarefa toma o lugar dela."""
+    estado: 'ok' (sucesso), 'falha', 'andando' (na fila ou rodando). Cancelada porque uma execução mais nova tomou o
+    lugar dela é ignorada. Cancelada sem substituta é a que passou do tempo limite (o GitHub não diz "timed_out"): falha."""
     runs = api(f'{API}/{arq}/runs?per_page=15').get('workflow_runs', [])
     out = []
     for r in runs:
@@ -150,17 +171,19 @@ def ultimas(arq, titulo):
         elif r.get('conclusion') in FALHA:
             estado = 'falha'
         elif r.get('conclusion') == 'cancelled':
-            continue
+            if any(r['created_at'] < o['created_at'] <= (r.get('updated_at') or r['created_at']) for o in runs):
+                continue
+            estado = 'falha'
         else:
             estado = 'ok'
         out.append({'t': quando(r['created_at']), 'fim': quando(r.get('updated_at') or r['created_at']), 'estado': estado, 'url': r.get('html_url', '')})
     return sorted(out, key=lambda x: x['t'], reverse=True)
 
 
-def devida(regra, runs):
-    """(disparar?, motivo, alerta). Depois de UMA falha, tenta de novo (passados ESPERA_RETENTAR min).
-    Depois de DUAS falhas seguidas, não insiste e devolve um alerta para o chat privado."""
-    recente = lambda x: (AGORA - x['fim']).total_seconds() / 60 >= ESPERA_RETENTAR
+def devida(regra, runs, espera=ESPERA_RETENTAR, tentativas=2):
+    """(disparar?, motivo, alerta). Depois de UMA falha, tenta de novo (passados `espera` min).
+    Depois de DUAS falhas seguidas (ou `tentativas`, nas de horário), não insiste e devolve um alerta para o chat privado."""
+    recente = lambda x: (AGORA - x['fim']).total_seconds() / 60 >= espera
     if regra[0] == 'intervalo':
         if not runs:
             return True, f'a cada {regra[1]} min', None
@@ -189,11 +212,11 @@ def devida(regra, runs):
     if any(x['estado'] in ('ok', 'andando') for x in deste):
         return False, f'horário {slot:%H:%M}', None
     falhas = [x for x in deste if x['estado'] == 'falha']
-    if len(falhas) >= 2:
+    if len(falhas) >= tentativas:
         return False, f'horário {slot:%H:%M}: {len(falhas)} falhas, sem nova tentativa', {'chave': slot.strftime('%Y-%m-%d %H:%M'), 'falhas': len(falhas), 'url': falhas[0]['url']}
     if recente(falhas[0]):
         return True, f'horário {slot:%H:%M}: tentando de novo após falha', None
-    return False, f'horário {slot:%H:%M}: falhou, nova tentativa em instantes', None
+    return False, f'horário {slot:%H:%M}: falhou, nova tentativa {espera} min depois da falha', None
 
 
 NOMES = {'videos.yml': 'Episódios da home', 'vigia.yml': 'Vigia do site', 'abertura.yml': 'Abertura do dia', 'mais-lidas.yml': 'Mais lidas', 'focus-copom.yml': 'Teste do Focus (Copom)', 'cotacoes.yml': 'Cotações das ações', 'amplitude.yml': 'Termômetro da bolsa', 'insiders.yml': 'Insiders da CVM', 'story-semana.yml': 'Story da semana que vem', 'x-vespera.yml': 'Post do X na véspera', 'pro-ping.yml': 'PRO: manter o banco acordado', 'fii-proventos.yml': 'Rendimentos dos FIIs', 'indices-mensais.yml': 'Índices mensais (Ibovespa e IFIX)', 'fundamentos.yml': 'Fundamentos (CVM) e FIIs', 'pro-rf.yml': 'PRO: Tesouro e previdência', 'monitor.yml': 'Monitor do site', 'noticias.yml': 'Notícias', 'curva.yml': 'Curva de juros',
@@ -201,6 +224,10 @@ NOMES = {'videos.yml': 'Episódios da home', 'vigia.yml': 'Vigia do site', 'aber
          'lembrete.yml': 'Lembrete', 'checar-resultados.yml': 'Conferir resultados', 'telegram.yml': 'Contagem do Telegram', 'termo.yml': 'Termômetro',
          'sinais.yml': 'Sinais da manhã', 'primeira-tela.yml': 'Teste da primeira tela', 'instagram.yml': 'Instagram', 'antes.yml': 'Antes do dado', 'coletor-cvm.yml': 'Coletor CVM',
          'semanal.yml': 'Resumo semanal', 'carrossel.yml': 'Carrossel da semana', 'posts-semana.yml': 'Posts da semana', 'search-console.yml': 'Relatório do Google', 'teste-menu.yml': 'Teste do menu', 'resumo-site.yml': 'Resumo semanal do site', 'plano-push.yml': 'Lembrete do Plano do Dia (8h45)'}
+
+
+# o que muda para quem usa enquanto a tarefa não volta (entra no aviso, para ele dizer se há pressa)
+EFEITO = {'fii-proventos.yml': 'O PRO segue com os rendimentos e dividendos da última coleta que deu certo.'}
 
 
 def alertar(arq, titulo, al):
@@ -212,6 +239,7 @@ def alertar(arq, titulo, al):
     nome = NOMES.get(arq, arq) + (f' ({titulo})' if titulo and NOMES.get(arq) == 'Lembrete' else '')
     texto = (f"⚠️ Lectnex: {nome} falhou {al['falhas']} vezes seguidas (desde {al['chave'][-5:]}).\n"
              + ('Ela continua rodando no ritmo normal; aviso só uma vez até voltar a funcionar.' if al.get('segue') else 'O Relógio parou de insistir nesta tarefa até o próximo horário.')
+             + (' ' + EFEITO[arq] if arq in EFEITO else '')
              + f" Log da última falha: {al['url']}")
     if not DRY:
         api(f'{API}/alerta.yml/dispatches', {'ref': 'main', 'inputs': {'chave': chave, 'texto': texto}})
@@ -251,13 +279,14 @@ def main():
         saida_email(avisos)
         return
     print(f'Relógio {AGORA:%a %d/%m %H:%M} (Brasília) · pregão hoje: {"sim" if PREGAO else "não"}')
-    disparadas, alertas = [], []
+    disparadas, alertas, mudas = [], [], 0
     for arq, titulo, inputs, regra, janela in TAREFAS:
         if not janela():
             continue
         try:
             runs = ultimas(arq, titulo)
-            ok, motivo, alerta = devida(regra, runs)
+            mudas = 0
+            ok, motivo, alerta = devida(regra, runs, *RETENTAR.get(arq, ()))
             if alerta and alertar(arq, titulo, alerta):
                 print(f'::warning::{arq}: {alerta["falhas"]} falhas seguidas, alerta enviado')
                 alertas.append(arq)
@@ -265,6 +294,16 @@ def main():
                     saida_email(frases_email(arq, alerta['url']))
         except urllib.error.HTTPError as ex:
             print(f'::warning::{arq}: não consegui ler as execuções (HTTP {ex.code})')
+            if ex.code < 500:
+                continue
+            mudas += 1
+        except SEM_RESPOSTA as ex:
+            print(f'::warning::{arq}: o GitHub não respondeu ({ex.__class__.__name__}); fica para a próxima rodada')
+            mudas += 1
+        if mudas:
+            if mudas >= LIMITE_SEM_RESPOSTA:
+                print(f'::error::O GitHub não respondeu em {mudas} tarefas seguidas; o Relógio para aqui e tenta na próxima rodada.')
+                sys.exit(1)
             continue
         if not ok:
             print(f'  · {arq}: em dia ({motivo})')
@@ -276,6 +315,8 @@ def main():
                 disparadas.append(arq)
             except urllib.error.HTTPError as ex:
                 print(f'::error::{arq}: falhou ao disparar (HTTP {ex.code}: {ex.read().decode()[:160]})')
+            except SEM_RESPOSTA as ex:   # pode ter disparado: a próxima rodada confere antes de disparar outra vez
+                print(f'::warning::{arq}: sem resposta ao disparar ({ex.__class__.__name__}); a próxima rodada confere')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
             f.write(f"### Relógio {AGORA:%d/%m %H:%M}\n\n" + ('Disparadas: ' + ', '.join(disparadas) if disparadas else 'Nada devido agora.') + ('\n\nAlertas de falha: ' + ', '.join(alertas) if alertas else '') + '\n')

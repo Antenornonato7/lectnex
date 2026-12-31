@@ -48,7 +48,10 @@ jobs:
           git config user.name "lectnex-bot"
           git config user.email "lectnex-bot@users.noreply.github.com"
           git add data/cotacoes.json; [ -f data/acoes-dia.json ] && git add data/acoes-dia.json
-          if git diff --cached --quiet; then echo "Sem mudança."; else git commit -m "cotacoes: $(date -u +%Y-%m-%dT%H:%M)" && (git push || (git pull --rebase && git push)); fi
+          if git diff --cached --quiet; then echo "Sem mudança."; exit 0; fi
+          git commit -m "cotacoes: $(date -u +%Y-%m-%dT%H:%M)"
+          # outro robô pode gravar no mesmo instante: tenta 5 vezes, com pausa (29/12/2026: 4 falhas por tentar só 2)
+          ok=0; for i in 1 2 3 4 5; do git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }; sleep $((i*3)); git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" || git rebase --abort || true; done; [ "$ok" = 1 ]
       - name: Rodada 2 · 15 min depois da primeira
         if: github.event.inputs.forcar_mapa == 'false'
         continue-on-error: true   # a primeira rodada já saiu; a próxima execução vem em 15 min
