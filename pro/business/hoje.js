@@ -295,6 +295,8 @@ function lancaDia(f, its) {
   const c = contaDia(f, its); if (!c || !c.x) return null; const r = D.lanca(f, c.dia, c.x);
   return Object.assign(r, {depois: () => { if (c.sabido) { const d = itens.pega(idDia(f, c.dia)); itens.poe(idDia(f, c.dia), 'dia', Object.assign({}, d, {sabe: (d.sabe || 0) + c.sabido})); } }});
 }
+let ultima = null;   // a última fala guardada, só na memória, para o Desfazer
+const avisaDesf = (f, txt, l, msg) => { ultima = l.length ? {l, txt, prof: f.id} : null; return l.length ? L.aviso(msg, 'Desfazer', 'falaDesfazer', 15000) : L.aviso(msg); };
 const ativos = (s, r) => r.its.filter((x, i) => !(s.form.tirou || []).includes(i));
 const quandoPaga = d => d === hoje() ? 'hoje' : d === mais(hoje(), 1) ? 'amanhã' : diaCurto(d);
 function linhas(f, x) {
@@ -375,18 +377,25 @@ Object.assign(A, {
     rec = r; s.ouvindo = true; b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'Ouvindo… toque para parar';
   },
   falaTirar: el => { const s = fs(), i = +el.dataset.i, t = s.form.tirou || []; s.form.tirou = t.includes(i) ? t.filter(x => x !== i) : t.concat([i]); vivo(); const b = L.$(`#fala-ent [data-i="${i}"]`); if (b) b.focus(); },
+  // volta tudo o que a última fala guardada mudou, de uma vez
+  falaDesfazer: () => {
+    const d = ultima; ultima = null; if (!d) return; if (!L.itens.desfaz(d.l)) return L.aviso('Alguma dessas anotações já mudou depois. Não desfiz nada.');
+    Object.values(L.mods).forEach(m => m.entrar && m.entrar()); ui.ocupado = false; L.render(); topo(); ultima = {txt: d.txt, prof: d.prof}; L.aviso('Desfeito. Voltou tudo como estava.', 'Corrigir a fala', 'falaCorrigir', 15000);
+  },
+  falaCorrigir: () => { const d = ultima; ultima = null; document.querySelectorAll('.aviso').forEach(x => x.remove()); if (!d || L.VER || L.ficha().id !== d.prof) return;
+    ui.fala = {tela: 'fala', form: {txt: d.txt}, ouvindo: false}; ui.ocupado = true; L.render(); topo(); const e = L.$('#fala-txt'); if (e) e.focus(); },
   falaGuardar: () => {
     const f = L.ficha(), s = fs(), tudo = entendeTudo(f, s.form.txt);
     if (tudo.its.length > 1 || (tudo.its[0] && proprio(tudo.its[0]))) {
       if (!resumoTudo(f, tudo).ok) return L.aviso('Falta uma parte. Confira em “Entendi assim”.');
-      const its = ativos(s, tudo); para(); guardaTudo(f, its); ui.fala = null; ui.ocupado = false; L.render(); topo();
-      const d = its.map(x => x.para).filter(Boolean).sort()[0]; return L.aviso((its.length > 1 ? 'Guardei as ' + its.length + ' anotações' : its[0].tipo === 'pagou' ? its[0].nome + ' pagou ' + fmt(its[0].valor).replace('R$ ', 'R$\u00A0') + (its[0].resta ? '. Ainda deve ' + fmt(its[0].resta).replace('R$ ', 'R$\u00A0') : '') : 'Guardado: ' + its[0].nome) + (d ? '. Lembro você de cobrar ' + quandoPaga(d) + '.' : '')); }
+      const its = ativos(s, tudo); para(); const l = L.itens.anota(() => guardaTudo(f, its)), txt = s.form.txt; ui.fala = null; ui.ocupado = false; L.render(); topo();
+      const d = its.map(x => x.para).filter(Boolean).sort()[0]; return avisaDesf(f, txt, l, (its.length > 1 ? 'Guardei as ' + its.length + ' anotações' : its[0].tipo === 'pagou' ? its[0].nome + ' pagou ' + fmt(its[0].valor).replace('R$ ', 'R$\u00A0') + (its[0].resta ? '. Ainda deve ' + fmt(its[0].resta).replace('R$ ', 'R$\u00A0') : '') : 'Guardado: ' + its[0].nome) + (d ? '. Lembro você de cobrar ' + quandoPaga(d) + '.' : '')); }
     const e = tudo.its[0] || null; if (!e || e.falta) return L.aviso('Ainda não entendi. Mude o texto e confira em “Entendi assim”.');
-    para();
-    if (e.tipo === 'cob') { const q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje(), para: e.para}); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }
-    if (e.tipo === 'quer') { const ok = L.mods.vaga && L.mods.vaga.u.poe(f, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(ok ? e.nome.split(' ')[0] + ' entrou na lista de espera' : e.nome.split(' ')[0] + ' já estava na lista de espera'); }
+    para(); const txt = s.form.txt; let l = [];
+    if (e.tipo === 'cob') { let q; l = L.itens.anota(() => { q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje(), para: e.para}); }); ui.fala = null; ui.ocupado = false; L.render(); topo(); return avisaDesf(f, txt, l, q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }
+    if (e.tipo === 'quer') { let ok = false; l = L.itens.anota(() => { ok = L.mods.vaga && L.mods.vaga.u.poe(f, e); }); ui.fala = null; ui.ocupado = false; L.render(); topo(); return avisaDesf(f, txt, l, ok ? e.nome.split(' ')[0] + ' entrou na lista de espera' : e.nome.split(' ')[0] + ' já estava na lista de espera'); }
     if (e.tipo === 'marc') { ui.fala = null; ui.tab = f.ag.tab; A.agNovo(); Object.assign(ui.ag.form, {nome: e.nome, dia: e.dia, hora: e.hora, oque: e.oque, valor: precoDe(f, e.oque)}); L.render(); topo(); return L.aviso(e.hora ? 'Confira e toque em marcar.' : 'Falta a hora. Escolha e toque em marcar.'); }
-    const x = lancaDia(f, [e]); ui.fala = null; ui.ocupado = false; L.render(); topo(); L.aviso((x.ja ? 'Somado' : 'Dia fechado') + ': sobrou ' + fmt(x.sobra).replace('R$ ', 'R$\u00A0'));
+    let x; l = L.itens.anota(() => { x = lancaDia(f, [e]); }); ui.fala = null; ui.ocupado = false; L.render(); topo(); avisaDesf(f, txt, l, (x.ja ? 'Somado' : 'Dia fechado') + ': sobrou ' + fmt(x.sobra).replace('R$ ', 'R$\u00A0'));
   }
 });
 

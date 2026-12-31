@@ -44,11 +44,18 @@ function aplicar(o) {
 }
 function save() { S.upd = Date.now(); if (VER) return; if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
 function gravaItens() { if (VER) return; if (!lsSet(KI, JSON.stringify(I))) aviso('Não consegui guardar neste aparelho'); }
+let ANOTA = null;   // enquanto anota: id → o registro como estava antes (null = não existia)
+const antes = id => { if (ANOTA && !(id in ANOTA)) ANOTA[id] = I.itens[id] || null; };
 const itens = {
   lista: tipo => Object.values(I.itens).filter(x => x.tipo === tipo && !x.apagado && x.dados).map(x => x.dados),
   pega: id => { const x = I.itens[id]; return x && !x.apagado ? x.dados : null; },
-  poe: (id, tipo, dados) => { I.itens[id] = {id, tipo, dados: Object.assign({}, dados, {upd: Date.now()}), apagado: false, sujo: 1}; gravaItens(); agendaSinc(); },
-  tira: id => { const x = I.itens[id]; if (!x) return; I.itens[id] = {id, tipo: x.tipo, dados: {upd: Date.now()}, apagado: true, sujo: 1}; gravaItens(); agendaSinc(); }
+  poe: (id, tipo, dados) => { antes(id); I.itens[id] = {id, tipo, dados: Object.assign({}, dados, {upd: Date.now()}), apagado: false, sujo: 1}; gravaItens(); agendaSinc(); },
+  tira: id => { const x = I.itens[id]; if (!x) return; antes(id); I.itens[id] = {id, tipo: x.tipo, dados: {upd: Date.now()}, apagado: true, sujo: 1}; gravaItens(); agendaSinc(); },
+  // roda fn e devolve o que ela mudou, para dar para desfazer
+  anota: fn => { ANOTA = {}; try { fn(); return Object.keys(ANOTA).map(id => ({id, era: ANOTA[id], upd: I.itens[id].dados.upd})); } finally { ANOTA = null; } },
+  // volta tudo ou nada: se algum registro já mudou depois (aqui ou em outro aparelho), não mexe em nenhum
+  desfaz: l => { if (!l.length || l.some(m => !I.itens[m.id] || I.itens[m.id].dados.upd !== m.upd)) return false;
+    l.forEach(m => { const upd = Math.max(Date.now(), m.upd + 1), e = m.era && !m.era.apagado; I.itens[m.id] = {id: m.id, tipo: I.itens[m.id].tipo, dados: e ? Object.assign({}, m.era.dados, {upd}) : {upd}, apagado: !e, sujo: 1}; }); gravaItens(); agendaSinc(); return true; }
 };
 const ficha = () => VER || F.find(f => f.id === S.ativa) || null;
 
@@ -123,6 +130,7 @@ function vConta() {
 }
 function render() {
   const f = ficha(), escolher = !f || ui.escolher;
+  if (ui.ocupado || escolher || ui.folha) document.querySelectorAll('.aviso.passa').forEach(x => x.remove());   // abriu um formulário: o desfazer da tela anterior sai
   tema(escolher ? null : f);
   document.title = 'Lectnex Business' + (!escolher && !TAPADO ? ' · ' + f.nome : '');
   // "R$ 495" nunca quebra no meio
@@ -137,11 +145,11 @@ function tapaValores() {
     p.replaceChild(fr, n); });
 }
 let tAviso = 0;
-function aviso(txt, botao, acao) {
+function aviso(txt, botao, acao, tempo) {   // com botão, fica até a pessoa tocar, ou pelo tempo dado
   document.querySelectorAll('.aviso').forEach(x => x.remove());
-  const d = document.createElement('div'); d.className = 'aviso'; d.setAttribute('role', 'status');
+  const d = document.createElement('div'); d.className = 'aviso' + (botao && tempo ? ' passa' : ''); d.setAttribute('role', 'status');
   d.innerHTML = `<span>${esc(txt)}</span>${botao ? `<button data-a="${acao}">${esc(botao)}</button>` : ''}`; document.body.appendChild(d);
-  clearTimeout(tAviso); if (!botao) tAviso = setTimeout(() => d.remove(), 3200);
+  clearTimeout(tAviso); if (!botao || tempo) tAviso = setTimeout(() => d.remove(), tempo || 3200);
 }
 
 /* ---------- ações ---------- */

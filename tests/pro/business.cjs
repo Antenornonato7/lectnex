@@ -1649,6 +1649,38 @@ async function perfil([nome, motor, opt]) {
     t31 = await diz5('recebi 80 da feira'); v(/^Entrou no caixa R\$\s80/.test(t31), '"recebi 80 da feira" não vira pessoa', t31); await diz5('fiz 5 cortes, 200 no pix'); await d.click('.pri'); await D3.av(/Dia fechado/); t31 = await diz5('o João já me pagou no pix'); v(/O dia de hoje já tem R\$\s200\. Somando, fica R\$\s250/.test(t31), 'com o caixa fechado, a baixa soma no dia', t31); await d.click('.pri'); await D3.av(/João Silva pagou R\$\s50/);
     q31 = (await D3.tem('dia')).find(x => x.prof === 'barbeiro' && x.dia === '2026-12-30'); v(q31.ent === 25000 && q31.sabe === 5000 && (await cob5()).find(x => x.id === 'y1').pago, 'e não é oferecida de novo no fechar o dia', q31); await c35.close();
     }
+    // 32. VOZ (prévia): Desfazer volta tudo o que a última fala mudou, ou nada
+    {
+    const cob32 = (prof, l) => `try { const k = 'lectnexbusiness.itens.v1', j = JSON.parse(localStorage.getItem(k)); ${JSON.stringify(l)}.forEach(x => { if (!j.itens[x[0]]) j.itens[x[0]] = { id: x[0], tipo: 'cob', apagado: false, sujo: 1, dados: { id: x[0], prof: '${prof}', upd: 1, nome: x[1], tel: '', valor: x[2], motivo: x[3], dia: x[4], pago: false, pagoDia: '' } }; }); localStorage.setItem(k, JSON.stringify(j)); } catch (e) {}`;
+    const abre = async (id, l) => { const [cx, p] = await novo(semente(id, '') + cob32(id, l || [])); await p.goto(U()); await p.waitForSelector('.tira .mic'); return [cx, p, util(p), async t => { if (!(await p.$('#fala-txt'))) { await p.click('.mic'); await p.waitForSelector('#fala-txt'); } await p.fill('#fala-txt', t); }]; };
+    // o que vale, sem a hora de gravação: os registros vivos, em ordem
+    const retrato = p => p.evaluate(() => { const j = JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1')); return JSON.stringify(Object.values(j.itens).filter(x => !x.apagado).sort((a, b) => a.id < b.id ? -1 : 1).map(x => { const d = Object.assign({}, x.dados); delete d.upd; return [x.id, x.tipo, Object.keys(d).sort().map(k => [k, d[k]])]; })); });
+    // espera o aviso e deixa ele na tela, porque o botão mora nele
+    const viu = (p, re) => p.waitForFunction(r => [...document.querySelectorAll('.aviso')].some(x => new RegExp(r).test(x.innerText.replace(/\u00A0/g, ' '))), re.source, {timeout: 6000});
+    const fotoAv = async (p, n) => { if (OUT) { await p.waitForTimeout(350); await p.screenshot({ path: `${OUT}/${nome}-${n}.png` }); } };   // a foto comum tira os avisos; aqui o aviso é o assunto
+    const desf = async p => { await p.click('.aviso button[data-a=falaDesfazer]'); await viu(p, /Desfeito/); };
+    const [c36, a, A4, diz] = await abre('cabeleireiro', [['k1', 'Ana Lima', 8000, 'Escova', '2026-12-20'], ['k2', 'Bia Reis', 9000, 'Corte', '2026-12-22']]);
+    let r32 = await retrato(a), n32; const fala32 = 'a Ana pagou, a Bia pagou 40 e o resto paga sexta, atendi a Lia, 50, marca a Duda amanhã às 5 da tarde para escova, gastei 20 de produto';
+    await diz(fala32); await a.click('.pri'); await viu(a, /Guardei as 5/); n32 = await retrato(a);
+    v(n32 !== r32 && await a.innerText('.aviso button') === 'Desfazer', 'guardou cinco anotações e oferece Desfazer', n32.length); await A4.mede('voz, desfazer'); await fotoAv(a, 'x1-guardou');
+    v(await a.$eval('.aviso button', b => b.getBoundingClientRect().height >= 44 && b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().right <= b.parentNode.getBoundingClientRect().right), 'o botão Desfazer é fácil de acertar e a palavra cabe dentro dele');
+    await desf(a); v(await retrato(a) === r32, 'um toque volta tudo como estava: cobranças, pagamento em parte, atendimento, horário e o dia', [r32.length, (await retrato(a)).length]); await fotoAv(a, 'x2-desfeito');
+    v(await a.evaluate(() => { const j = JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1')); return Object.values(j.itens).filter(x => x.apagado).every(x => x.sujo && !x.dados.nome); }), 'o que foi desfeito também vai sair da conta, sem deixar nome guardado');
+    await a.click('.aviso button[data-a=falaCorrigir]'); await a.waitForSelector('#fala-txt'); v(await a.inputValue('#fala-txt') === fala32 && !(await a.$('.aviso')), '"Corrigir a fala" volta com o texto, para arrumar sem falar de novo'); await foto(a, 'x3-corrigir');
+    await diz('a Ana pagou'); await a.click('.pri'); await viu(a, /Ana Lima pagou/); await a.reload(); await a.waitForSelector('.tira .mic'); v(!(await a.$('.aviso')) && (await A4.tem('cob')).find(x => x.id === 'k1').pago, 'sem tocar em Desfazer, a fala continua guardada'); await c36.close();
+    // uma coisa só, em cada tipo; e o dia que já estava fechado
+    const [c37, b, , diz7] = await abre('barbeiro', []); await diz7('fiz 5 cortes, 200 no pix'); await b.click('.pri'); await viu(b, /Dia fechado/); r32 = await retrato(b);
+    for (const [t, re, oq] of [['fiz 2 cortes, 80', /Somado/, 'o dia já fechado volta ao valor de antes'], ['o João ficou devendo 80', /ficou devendo/, 'a cobrança nova sai'], ['cortei o João, 50, paga sexta', /Guardado: João/, 'o atendimento e a cobrança saem juntos']]) { await diz7(t); await b.click('.pri'); await viu(b, re); const mudou = await retrato(b) !== r32; await desf(b); v(mudou && await retrato(b) === r32, 'Desfazer com uma anotação só: ' + oq, t); }
+    // mudou depois: tudo ou nada
+    await diz7('o João ficou devendo 80'); await b.click('.pri'); await viu(b, /ficou devendo/); await b.click('.mic'); await b.waitForSelector('#fala-txt'); v(!(await b.$('.aviso')), 'abriu outra tela de escrever: o Desfazer sai, para não apagar o que está em uso');
+    await diz7('fiz 1 corte, 40'); await b.click('.pri'); await viu(b, /Somado/); r32 = await retrato(b); await b.waitForTimeout(400); v(!!(await b.$('.aviso')), 'o Desfazer espera a pessoa'); await b.waitForFunction(() => !document.querySelector('.aviso'), null, {timeout: 20000}).catch(() => {}); v(!(await b.$('.aviso')) && await retrato(b) === r32, 'depois de uns 15 segundos o Desfazer sai sozinho e nada muda'); await c37.close();
+    const [c38, d, , diz8] = await abre('cabeleireiro', []); await diz8('põe a Rita na lista de espera'); await d.click('.pri'); await viu(d, /entrou na lista/); v(!!(await d.$('.aviso button')), 'lista de espera também tem Desfazer'); await desf(d); await diz8('atendi a Lia, 50'); await d.click('.pri'); await viu(d, /Guardado: Lia/);
+    // o mesmo registro mudado em outro aparelho antes do toque: o app não desfaz pela metade
+    await d.waitForTimeout(3300); const at32 = await d.evaluate(() => { const j = JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1')); return Object.values(j.itens).find(x => !x.apagado && x.dados.nome === 'Lia' && x.tipo !== 'cli'); });
+    await d.evaluate(async x => { await window.supabase.createClient().from('business_itens').upsert({ user_id: 'demo', id: x.id, tipo: x.tipo, dados: Object.assign({}, x.dados, { nome: 'Lia Souza', upd: x.dados.upd + 60000 }), apagado: false, atualizado_em: new Date().toISOString() }); window.dispatchEvent(new Event('online')); }, at32);
+    await d.waitForFunction(() => localStorage.getItem('lectnexbusiness.itens.v1').includes('Lia Souza'), null, {timeout: 8000}).catch(() => {}); n32 = await retrato(d); v(/Lia Souza/.test(n32), 'a mudança do outro aparelho chegou');
+    await d.click('.aviso button[data-a=falaDesfazer]'); await viu(d, /já mudou depois\. Não desfiz nada/); v(await retrato(d) === n32, 'mudou em outro aparelho: avisa e não desfaz nada pela metade'); await c38.close();
+    }
     }
 
     // 8. a entrada pelo menu "Mais" do PRO, ao lado do Fit: só o dono vê
