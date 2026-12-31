@@ -43,6 +43,7 @@ const linhaMarc = (m, w) => `<button class="lin dia" data-a="agVer" data-id="${e
   <span class="v">${m.st === 'feito' ? `<span class="chip ${m.pago ? 'ok' : 'al'}">${m.pago ? 'feito' : 'a receber'}</span>` : m.st === 'faltou' ? '<span class="chip neg">faltou</span>' : m.valor ? fmt(m.valor) + ' ›' : '›'}</span></button>`;
 function agDia(f) {
   const st = ag(), w = f.ag, lista = doDia(f, st.dia), eHoje = st.dia === hoje(), n = agora(), prox = eHoje ? lista.find(m => !m.st && emMin(m.hora) + (m.min || w.dur) > n) : null, l = livres(f, st.dia);
+  const am = eHoje ? doDia(f, mais(hoje(), 1)).filter(m => !m.st) : [];   // quem vem amanhã: um toque avisa cada um
   const marcada = k => w.fem ? (k === 1 ? 'marcada' : 'marcadas') : (k === 1 ? 'marcado' : 'marcados');
   const todo = prox && w.dur >= 480 && prox.min >= 480;   // dia todo (diarista): o nome vai no lugar da hora
   const faixa = prox ? `<p class="rot">${esc(emMin(prox.hora) <= n ? w.agora : w.rot)}</p><p class="num${todo ? ' txt' : ''}">${todo ? esc(prox.nome) : hm(emMin(prox.hora))}</p><p class="sub">${esc([todo ? '' : prox.nome, prox.oque, todo ? 'dia todo' : '', prox.valor ? fmt(prox.valor) : ''].filter(Boolean).join(' · '))}</p>`
@@ -55,7 +56,9 @@ function agDia(f) {
       <div class="semana" role="group" aria-label="Dias">${dias}</div></section>
     <section class="cartao" aria-label="${eHoje ? 'Hoje' : diaLongo(st.dia)}"><h2>${eHoje ? 'Hoje' : diaLongo(st.dia)}</h2>${lista.map(m => linhaMarc(m, w)).join('') || `<p class="peq">${esc(w.vazio)}.</p>`}
       ${st.dia >= hoje() ? `<p class="peq nota" id="ag-livres">${l.length ? (w.dur >= 240 ? 'Este dia está livre.' : 'Livre: ' + l.slice(0, 8).join(', ') + (l.length > 8 ? '…' : '')) : (hor(f).dias.includes(deISO(st.dia).getDay()) ? 'Sem ' + (w.dur >= 240 ? 'vaga' : 'horário livre') + ' neste dia.' : 'Você não trabalha neste dia.')}</p>` : ''}
-      <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section></div>
+      <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section>
+    ${eHoje && am.length ? `<section class="cartao" aria-label="Amanhã"><h2>Amanhã · ${am.length} ${am.length === 1 ? w.um : w.uns} · avise com um toque</h2>${am.map(m => `<div class="lin"><span><b>${todoDia(m, w) ? '' : hm(emMin(m.hora)) + ' · '}${esc(m.nome)}</b><small>${m.conf ? 'confirmou' : m.avisado ? 'aviso mandado · confirmou?' : 'ainda sem aviso'}</small></span>
+        ${m.conf ? '<span class="chip ok">confirmou</span>' : m.avisado ? `<button class="sec" data-a="agConfirmou" data-id="${esc(m.id)}">Confirmou</button>` : `<a class="sec" data-a="agAvisou" data-id="${esc(m.id)}" href="${esc(zap(m.tel, confirma(m, w).replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar</a>`}</div>`).join('')}</section>` : ''}</div>
     <div class="acoes"><button class="pri" data-a="agNovo">${esc(w.novo)}</button>${w.tab === 0 ? L.tira(f) : ''}</div>`;
   return {faixa: faixa + svg(f.menu[w.tab][1], 'motivo'), corpo};
 }
@@ -69,6 +72,7 @@ function agForm(f) {
       ${!m && w.rep ? `<label class="marca-cx"><input type="checkbox" id="ag-rep"${fo.rep ? ' checked' : ''}><span>Repetir toda semana, nas próximas 4 semanas</span></label>` : ''}
     </section></div><div class="acoes"><button class="pri" data-a="agSalvar">${m ? 'Guardar a correção' : esc(w.novo)}</button></div>`};
 }
+const todoDia = (m, w) => w.dur >= 480 && m.min >= 480;
 const confirma = (m, w) => `Oi, ${m.nome.split(' ')[0]}! Confirmando ${w.conf} ${quando(m.dia)}${w.dur >= 480 && m.min >= 480 ? '' : ' às ' + hm(emMin(m.hora))}${m.oque ? ' (' + m.oque + ')' : ''}${m.local ? ', ' + m.local : ''}${m.valor ? '. Valor: ' + fmt(m.valor) : ''}. Pode confirmar?`;
 function agVer(f) {
   const st = ag(), w = f.ag, m = itens.pega(st.id); if (!m) { st.tela = 'dia'; return agDia(f); }
@@ -94,6 +98,8 @@ const formDe = (m, w) => ({nome: m ? m.nome : '', dia: m ? m.dia : ag().dia >= h
 Object.assign(A, {
   agIr: el => { if (!ehData(el.dataset.d)) return; ag().dia = el.dataset.d; L.render(); },
   agSem: el => { const st = ag(); st.ini = mais(st.ini, +el.dataset.d || 0); st.dia = st.ini; L.render(); },
+  agAvisou: el => { const m = itens.pega(el.dataset.id); if (!m) return; itens.poe(m.id, 'marc', Object.assign({}, m, {avisado: hoje()})); setTimeout(() => { if (!ui.ocupado) L.render(); }, 600); },
+  agConfirmou: el => { const m = itens.pega(el.dataset.id); if (!m) return; itens.poe(m.id, 'marc', Object.assign({}, m, {conf: true})); L.render(); },
   agNovo: () => { const st = ag(); st.tela = 'form'; st.id = null; st.apagar = false; st.form = formDe(null, L.ficha().ag); ui.ocupado = true; L.render(); topo(); const e = L.$('#ag-nome'); if (e) e.focus(); },
   agVer: el => { const st = ag(); if (!itens.pega(el.dataset.id)) return; st.tela = 'ver'; st.id = el.dataset.id; st.apagar = false; L.render(); topo(); },
   agEditar: () => { const st = ag(), m = itens.pega(st.id); if (!m) return; st.tela = 'form'; st.form = formDe(m, L.ficha().ag); ui.ocupado = true; L.render(); topo(); },

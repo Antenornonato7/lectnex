@@ -1289,6 +1289,10 @@ html[data-visual="terminal"] .areas a:hover { background: var(--pro-hover); colo
 html[data-visual="terminal"] .areas a.on { background: var(--pro-primary-soft); color: var(--pro-text); font-weight: 700; }
 html[data-visual="terminal"] .areas a.on svg { color: var(--pro-primary); }
 html[data-visual="terminal"] .areas a.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -9px; height: 2px; border-radius: 2px; background: var(--pro-primary); }
+/* entrada do Lectnex Business (só o dono vê): em tela estreita fica só o ícone, e a busca cede um pouco, para a barra não passar da largura */
+html[data-visual="terminal"] .areas a.area-biz span { display: none; }
+@media (min-width: 1440px) { html[data-visual="terminal"] .areas a.area-biz span { display: inline; } }
+@media (min-width: 861px) { html[data-visual="terminal"] .topbar:has(.area-biz) .search { min-width: 150px; } }   /* só no computador: no celular a barra não tem as áreas */
 html[data-visual="terminal"] .search { max-width: 380px !important; height: 34px !important; background: var(--pro-card) !important; border: 1px solid var(--pro-border-strong) !important; border-radius: 6px !important; }
 html[data-visual="terminal"] .pregao { display: inline-flex !important; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border-radius: 5px; background: var(--pro-alt); font: 700 10.5px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--pro-text-2) !important; white-space: nowrap; }
 html[data-visual="terminal"] .pregao i { width: 8px; height: 8px; border-radius: 50%; background: var(--pro-text-3); }

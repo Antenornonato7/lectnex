@@ -99,9 +99,18 @@
     DB.pro_movimentacoes.forEach(m => { if (!('evento' in m)) m.evento = null; if (!m.origem) m.origem = 'manual'; }); DB.pro_mov_historico = [];
     if (new URLSearchParams(location.search).get('prov') === 'off') DB.pro_config.forEach(c => { c.prefs.provAuto = false; });   // ?prov=off: prévia com o automático desligado
     let uid = 1000;
+    // Business, combinado com aceite: na prévia, os combinados enviados moram no navegador, para a página do cliente (outra página) achar
+    const CMB = 'demo.business_combinados', cmbLer = () => { try { return JSON.parse(localStorage.getItem(CMB) || '[]'); } catch (e) { return []; } }, cmbPor = L => { try { localStorage.setItem(CMB, JSON.stringify(L)); } catch (e) { } };
+    const uuid = () => 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
         const exec = () => {
+            if (tabela === 'business_combinados') {
+                let T = cmbLer(); const casa = x => st.filtros.every(([k, v]) => k === 'user_id' || String(x[k]) === String(v));
+                if (st.op === 'insert') { const n = Object.assign({ id: uuid(), aceito_em: null, aceito_por: null, criado_em: new Date().toISOString() }, st.dados); if (new URLSearchParams(location.search).get('semcomb')) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.business_combinados' in the schema cache" } }; T.push(n); cmbPor(T); return { data: st.uma ? n : [n], error: null }; }
+                if (st.op === 'delete') { cmbPor(T.filter(x => !casa(x))); return { data: null, error: null }; }
+                return { data: T.filter(casa), error: null };
+            }
             const T = DB[tabela] = DB[tabela] || [];
             const casa = x => st.filtros.every(([k, v]) => String(x[k]) === String(v));
             if (st.op === 'insert') { if (tabela === 'pro_movimentacoes' && [].concat(st.dados).some(n => n.evento && T.some(y => y.evento === n.evento && y.ativo_id === n.ativo_id && y.carteira_id === n.carteira_id))) return { data: null, error: { message: 'duplicate key value violates unique constraint "pro_mov_evento_unico"' } }; const L = (Array.isArray(st.dados) ? st.dados : [st.dados]).map(x => Object.assign({ id: 'n' + (uid++), criado_em: new Date().toISOString(), ativo: true }, x)); T.push(...L); return { data: st.uma ? L[0] : L, error: null }; }
@@ -131,7 +140,11 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
                     mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome) => ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                rpc: async (nome, args) => nome === 'lx_combinado_ver' || nome === 'lx_combinado_aceitar' ? (() => {
+                    const T = cmbLer(), c = T.find(x => x.id === (args || {}).p_id); if (!c) return { data: null, error: null };
+                    if (nome === 'lx_combinado_aceitar' && !c.aceito_em) { c.aceito_em = new Date().toISOString(); c.aceito_por = String(args.p_nome || '').replace(/\s+/g, ' ').trim().slice(0, 60); cmbPor(T); }
+                    return { data: nome === 'lx_combinado_ver' ? { dados: c.dados, versao: c.versao, aceito_em: c.aceito_em, aceito_por: c.aceito_por, atual: !T.some(n => n.ref === c.ref && n.versao > c.versao) } : { aceito_em: c.aceito_em, aceito_por: c.aceito_por }, error: null };
+                })() : ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], cmbPor([]), 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {

@@ -22,7 +22,7 @@ const TAPADO = Q.get('tapado') === '1';                    // ?tapado=1: cobre o
 const view = $('#view');
 
 /* ---------- o que fica guardado ---------- */
-let S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}};
+let S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}, assina: ''};
 let I = {puxado: 0, itens: {}};      // registros: id → {id, tipo, dados, apagado, sujo}
 const ui = {tab: 0, escolher: false, busca: '', folha: false, sinc: 'aparelho', pedeApagar: false, ocupado: false};
 let sb = null, uid = null;
@@ -39,7 +39,7 @@ function aplicar(o) {
   const t = (v, max) => typeof v === 'string' ? v.slice(0, max) : '', hm = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : null, ag = {};
   const pix = o.pix && typeof o.pix === 'object' && t(o.pix.chave, 77) && !/^\d{11}$|^\d{14}$/.test(o.pix.chave) ? {chave: t(o.pix.chave, 77), nome: t(o.pix.nome, 25), cidade: t(o.pix.cidade, 15)} : null;
   F.forEach(f => { const a = o.ag && o.ag[f.id]; if (a && typeof a === 'object' && hm(a.ini) && hm(a.fim) && a.ini < a.fim) ag[f.id] = {ini: a.ini, fim: a.fim, dias: (Array.isArray(a.dias) ? a.dias : []).filter(d => Number.isInteger(d) && d >= 0 && d <= 6).slice(0, 7)}; });
-  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null, din, pix, ag};
+  S = {v: 2, upd: +o.upd || 0, profs, ativa: profs.includes(o.ativa) ? o.ativa : profs[0] || null, din, pix, ag, assina: t(o.assina, 40)};   // assina = o nome que vai no combinado
 }
 function save() { S.upd = Date.now(); if (VER) return; if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
 function gravaItens() { if (VER) return; if (!lsSet(KI, JSON.stringify(I))) aviso('Não consegui guardar neste aparelho'); }
@@ -83,7 +83,7 @@ function vEscolher() {
 }
 function vInicio(f) {
   // a cobrança mora dentro do Dinheiro nas profissões em que ela não tem lugar próprio no menu
-  const mod = ui.cob && ui.cob.emDin && ui.tab === f.din.tab && MODS.receber ? MODS.receber : MODS[f.menu[ui.tab][4]], exemplo = ui.tab === 0 && !mod;
+  const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], exemplo = ui.tab === 0 && !mod;
   const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}">${esc(f.nome)}${svg('seta')}</button></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
   let faixa, corpo, compacta = false;
@@ -153,7 +153,7 @@ const A = {
   baixar: () => {
     const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, guardar_e_meta_em_centavos_por_mes: S.din, meu_pix: S.pix, horario_de_trabalho: S.ag,
       registros: Object.values(I.itens).filter(x => !x.apagado && x.dados).map(x => Object.assign({tipo: x.tipo}, x.dados, {upd: undefined, gravado_em: new Date(x.dados.upd || 0).toISOString()})),
-      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou).'};
+      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente.'};
     const u = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], {type: 'application/json'})), a = document.createElement('a');
     a.href = u; a.download = 'lectnex-business-meus-dados.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo baixado');
   },
@@ -164,7 +164,7 @@ const A = {
     if (!navigator.onLine || !sb) return aviso('Para apagar também da conta, é preciso estar com internet.');
     let error = null; try { error = (await T(sb.rpc('lx_business_apagar_tudo'), 12000)).error; } catch (e) { error = e; }
     if (error && !semFuncao(error)) return aviso('Não consegui apagar da conta. Tente de novo em um minuto.');
-    S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}}; I = {puxado: 0, itens: {}}; try { localStorage.removeItem(KEY); localStorage.removeItem(KI); } catch (e) {}
+    S = {v: 2, upd: 0, profs: [], ativa: null, din: {}, pix: null, ag: {}, assina: ''}; I = {puxado: 0, itens: {}}; try { localStorage.removeItem(KEY); localStorage.removeItem(KI); } catch (e) {}
     ui.folha = false; ui.pedeApagar = false; ui.tab = 0; ui.ocupado = false; ui.sinc = 'aparelho'; render(); aviso('Tudo apagado');
   },
   atualizar: () => { navigator.serviceWorker.getRegistration().then(r => { if (r && r.waiting) r.waiting.postMessage('ATUALIZAR'); else location.reload(); }); },
@@ -293,7 +293,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('lo
 const MODS = {};
 // a tira "hoje" (fechar o dia) que acompanha a tela inicial de cada profissão
 const tira = f => { const h = MODS.dinheiro.hoje(f); return `<button class="hoje" data-a="dinHoje"><span>${esc(h[0])}</span><b>${esc(h[1])} ›</b></button>`; };
-const L = {F, esc, svg, itens, ui, render, save, aviso, A, VER, $, sinc, get S() { return S; }, ficha, mods: MODS, tira};
+const L = {F, esc, svg, itens, ui, render, save, aviso, A, VER, $, sinc, get S() { return S; }, ficha, mods: MODS, tira, banco: () => !VER && sb && uid && liberado ? {sb, uid} : null};
 (window.LX_MODULOS || []).forEach(m => [].concat(m(L)).forEach(r => { MODS[r.nome] = r; }));
 
 (async function start() {

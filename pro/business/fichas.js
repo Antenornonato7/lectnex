@@ -282,3 +282,33 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
     if (f.id === 'barbeiro') { f.fila = { tab: 0 }; f.menu[0][4] = 'fila'; }
   });
 })();
+
+/* Combinado com aceite na língua de cada profissão (Entrega 4): combinado, orçamento ou regras.
+   tab = item do menu onde ele mora; sem tab, entra pelo Dinheiro. regras = texto que já vem pronto e a pessoa muda. */
+(function () {
+  const ORC = { o: 'o', um: 'orçamento', uns: 'orçamentos', titulo: 'Orçamentos', novo: 'Novo orçamento', vazio: 'Nenhum orçamento ainda.' };
+  const CMB = { o: 'o nosso', um: 'combinado', uns: 'combinados', titulo: 'Combinados', novo: 'Novo combinado', vazio: 'Nenhum combinado ainda.' };
+  const sinal = 'Sinal: reserva o horário e não é devolvido se desmarcar com menos de 24 horas.\nAtraso: até 15 minutos de tolerância.';
+  const obra = 'Material por conta do cliente, salvo o que está escrito aqui.\nO que aparecer fora deste orçamento vira extra, com novo aceite antes de fazer.\nPagamento: conforme as etapas combinadas.';
+  const P = {
+    cabeleireiro: [CMB, { ex: 'coloração e corte', exItem: 'coloração', exQuando: 'sábado, 10/01, às 14h', regras: sinal }],
+    barbeiro: [CMB, { ex: 'dia do noivo', exItem: 'corte e barba', exQuando: 'sábado, 10/01, às 9h', regras: sinal }],
+    manicure: [CMB, { tab: 1, titulo: 'Regras', novo: 'Mandar as regras', segue: 'Seguem as minhas regras de atendimento', vazio: 'Nenhuma regra enviada ainda.', ex: 'unhas em gel', exItem: 'pé e mão', exQuando: 'vale a partir de janeiro',
+      regras: 'Atraso: até 10 minutos de tolerância. Depois disso, o horário pode ser remarcado.\nFalta sem avisar: cobro metade do valor no próximo horário.\nReparo: sem custo em até 7 dias. Depois, é cobrado.' }],
+    esteticista: [CMB, { ex: 'pacote de 10 sessões', exItem: 'drenagem, 10 sessões', exQuando: 'toda terça, às 15h', regras: sinal + '\nSessão do pacote desmarcada com menos de 24 horas conta como feita.' }],
+    motorista: [CMB, { ex: 'viagem para o aeroporto', exItem: 'ida ao aeroporto', exQuando: 'sexta, 09/01, às 5h', regras: 'Espera acima de 15 minutos é cobrada à parte.\nPedágio e estacionamento por conta do passageiro.' }],
+    entregador: [CMB, { ex: 'entregas da semana', exItem: 'entrega no bairro', exQuando: 'de segunda a sexta', regras: 'Espera acima de 10 minutos é cobrada à parte.\nNão levo o que não cabe no baú.' }],
+    frete: [ORC, { ex: 'mudança de apartamento', exItem: 'frete até 10 km', exQuando: 'sábado, 10/01, às 8h', regras: 'Espera acima de 30 minutos é cobrada à parte.\nEscada, desmontagem e ajudante só se estiverem neste orçamento.\nO que aparecer fora deste orçamento vira extra, com novo aceite.' }],
+    pedreiro: [ORC, { ex: 'reforma do banheiro', exItem: 'revestimento', exQuando: 'começa 05/01, termina 20/01', regras: obra }],
+    eletricista: [ORC, { tab: 1, ex: 'troca do quadro de luz', exItem: 'tomada nova', exQuando: 'terça, 06/01', regras: obra }],
+    diarista: [CMB, { tab: 1, titulo: 'Combinado', ex: 'faxina completa', exItem: 'diária', exQuando: 'toda quarta, das 8h às 16h', regras: 'Incluído: limpeza de todos os cômodos, banheiros, cozinha e chão.\nExtra, a combinar antes: janelas, passar roupa, geladeira e forno por dentro.\nDesmarcar com menos de 24 horas: cobro metade da diária.' }],
+    marmita: [CMB, { ex: 'marmitas do mês', exItem: '20 marmitas', exQuando: 'de segunda a sexta, entrega às 11h30', regras: 'Pedido fecha às 20h do dia anterior.\nCancelar depois disso não devolve o valor do dia.' }],
+    roupas: [CMB, { ex: 'sacola para provar', exItem: 'vestido', exQuando: 'devolver até sexta', regras: 'Peça devolvida precisa estar com etiqueta e sem uso.\nO que ficar com você depois do prazo é cobrado.' }],
+    professor: [CMB, { ex: 'aulas de matemática', exItem: 'pacote de 8 aulas', exQuando: 'terças e quintas, às 16h', regras: 'Aula desmarcada com menos de 12 horas é cobrada.\nReposição: em até 30 dias, em horário a combinar.' }]
+  };
+  window.LX_FICHAS.forEach(f => {
+    f.comb = Object.assign({}, P[f.id][0], P[f.id][1]);
+    if (f.comb.tab != null) f.menu[f.comb.tab][4] = 'combinado';
+    if (f.id === 'eletricista') f.menu[2][4] = 'extras';
+  });
+})();

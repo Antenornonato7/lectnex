@@ -52,6 +52,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     });
     // Lectnex Fit: app de treino separado (/pro/fit/), com o mesmo acesso privado; não carrega dados de mercado
     const FIT_LINK = c => `<a class="${c}" href="fit/" data-tip="Lectnex Fit" style="text-decoration:none">${I.fit}<span>Lectnex Fit</span></a>`;
+    // Lectnex Business (/pro/business/): em construção, por enquanto só o dono vê a entrada, ao lado do Fit (barra de cima e menu lateral no computador, "Mais" no celular)
+    const BIZ_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>';
 
     /* ---------- módulos (status honesto: pronto = funciona com dado real nesta fase) ----------
        Arquitetura 3.0: seções (Workspace, Research Center, Intelligence Lab, System) → categorias → páginas.
@@ -2340,7 +2342,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function areasTopo(m) {
         const el = $('areas'); if (!el) return;
         const a = areaDe(m);
-        el.innerHTML = AREAS.map(x => `<a href="${x.href || '#/' + x.go}" class="${x.id === a ? 'on' : ''}"${x.id === a ? ' aria-current="true"' : ''}>${x.ico}<span>${esc(x.nome)}</span></a>`).join('');
+        el.innerHTML = AREAS.map(x => `<a href="${x.href || '#/' + x.go}" class="${x.id === a ? 'on' : ''}"${x.id === a ? ' aria-current="true"' : ''}>${x.ico}<span>${esc(x.nome)}</span></a>`).join('') + (PAPEL === 'dono' ? `<a href="business/" class="area-biz" title="Lectnex Business · em construção" aria-label="Lectnex Business, em construção">${BIZ_ICO}<span>Business</span></a>` : '');
     }
     function tabbarArea() {
         const tb = $('tabbar'); if (!tb) return;
@@ -2375,6 +2377,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
             if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
             h += FIT_LINK('cat solo');
+            if (PAPEL === 'dono') h += `<a class="cat solo side-biz" href="business/" data-tip="Lectnex Business" style="text-decoration:none">${BIZ_ICO}<span>Lectnex Business</span></a>`;
             h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
             $('side').innerHTML = h; return;
         }
