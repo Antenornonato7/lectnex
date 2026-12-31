@@ -34,7 +34,7 @@ const qtdTxt = (f, q) => num(q) + ' ' + (q === 1 ? f.din.qtd[1] : f.din.qtd[2]);
 // O que o Business já sabe do dia: horários concluídos e pagos, fila atendida e cobranças pagas. Vira o fechar o dia já preenchido.
 function sabe(f, dia) {   // primeiro o que foi feito no dia; as cobranças pagas por último
   const r = {ent: 0, qtd: 0, gas: 0, txt: []};
-  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; r.gas += x.gas || 0; if (x.txt) r.txt.push(x.txt); } });
+  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd || x.gas)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; r.gas += x.gas || 0; if (x.txt) r.txt.push(x.txt); } });
   return r;
 }
 const novo = () => ({tela: 'resumo', mes: hoje().slice(0, 7), dia: hoje(), outro: false, form: {ent: '', gas: '', qtd: ''}, cfg: null, apagar: false});
@@ -91,7 +91,7 @@ function fechar(f) {
   const corpo = `<div class="lado"><section class="cartao" aria-label="${esc(f.din.acao)}">
       <div class="seg" role="group" aria-label="Qual dia"><button data-a="dinDia" data-d="${h}"${st.dia === h && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Hoje</button><button data-a="dinDia" data-d="${o}"${st.dia === o && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Ontem</button><button data-a="dinOutro"${st.outro ? ' class="on" aria-pressed="true"' : ''}>Outro dia</button></div>
       ${st.outro ? `<label class="campo g">Qual dia<input type="date" id="din-data" max="${h}" value="${st.dia}"></label>` : ''}
-      ${k.ent || k.qtd ? `<p class="estado sabe" id="din-sabe">${c.ja ? (mais > 0 ? `Depois que você fechou, entrou mais ${fmt(mais)} (${esc(k.txt.join(', '))} no dia).` : '') : `Já veio preenchido: ${esc(k.txt.join(', '))}. Mude se entrou mais ou menos.`}</p>${c.ja && mais > 0 ? `<button class="sec larga" data-a="dinSomar">Somar ${fmt(mais)}</button>` : ''}` : ''}
+      ${k.ent || k.qtd || (k.gas && !c.ja) ? `<p class="estado sabe" id="din-sabe">${c.ja ? (mais > 0 ? `Depois que você fechou, entrou mais ${fmt(mais)} (${esc(k.txt.join(', '))} no dia).` : '') : `Já veio preenchido: ${esc(k.txt.join(', '))}. Mude se entrou mais ou menos.`}</p>${c.ja && mais > 0 ? `<button class="sec larga" data-a="dinSomar">Somar ${fmt(mais)}</button>` : ''}` : ''}
       ${campo('ent', f.din.ent, '', st.form.ent, true)}${campo('gas', f.din.gas, f.din.dica, st.form.gas, true)}${campo('qtd', f.din.qtd[0], '', st.form.qtd, false)}
       ${u && !c.ja ? `<button class="sec larga" data-a="dinRepetir">Repetir o último: ${fmt(u.ent)} · ${fmt(u.gas)}${u.qtd ? ' · ' + qtdTxt(f, u.qtd) : ''}</button>` : ''}
       ${c.ja ? (st.apagar ? `<p class="estado">Apagar ${diaCurto(st.dia)} do caderno? Não dá para desfazer.</p><button class="sec larga perigo" data-a="dinApagarSim">Apagar este dia</button><button class="link" data-a="dinApagarNao">Não apagar</button>` : `<button class="link perigo" data-a="dinApagar">Apagar este dia</button>`) : ''}

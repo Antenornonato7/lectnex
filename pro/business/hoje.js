@@ -46,6 +46,7 @@ function lista(f) {
   if (M.saldo && M.saldo.u.acabando) M.saldo.u.acabando(f).filter(a => !adiado(f, 'pc-' + chave(a.nome))).forEach(a => poe({g: 'Renovar', t: 'Pacote · ' + primeiro(a.nome), s: a.txt, rot: 'Ver', a: 'hjSaldo', id: a.nome}));
   // roupas: a sacola que passou do dia já está na própria tela de Sacolas, com o botão de lembrar; aqui seria repetir
   if (f.id === 'marmita') { const n = doProf('ped', f).filter(p => p.dia === am).reduce((s, p) => s + (p.itens || []).reduce((x, i) => x + (+i[1] || 0), 0), 0); if (n) poe({g: 'Comprar', t: n + (n === 1 ? ' marmita' : ' marmitas') + ' para amanhã', s: 'a lista de compras já está somada', rot: 'Compras', a: 'hjAba', id: 'compras'}); }
+  if (f.id === 'pedreiro' && M.obra && M.obra.u.paradas) M.obra.u.paradas(f).forEach(x => poe({g: 'Perguntar', t: 'Obra parada ' + x.ha + ' · ' + x.o.titulo, s: 'falta material: ' + x.p.falta + (x.p.av ? '' : ' · ainda sem aviso'), rot: 'Ver', a: 'obrVer', id: x.o.id}));
   if (f.id === 'pedreiro') { const n = doProf('mat', f).filter(m => !m.st).length; if (n) poe({g: 'Comprar', t: 'Material · falta comprar ' + n + (n === 1 ? ' item' : ' itens'), s: 'a lista está em Material', rot: 'Ver', a: 'hjAba', id: 'material'}); }
   // 6. quem está na hora de voltar: a última vez foi há tantos dias e não há nada marcado
   if (VOLTA[f.id]) { const N = VOLTA[f.id], u = {}, tel = {}; doProf('cli', f).forEach(c => { if (c.tel) tel[chave(c.nome)] = c.tel; });

@@ -235,6 +235,8 @@ a.pri{display:grid;place-items:center;text-decoration:none}
 .sub2{font:700 14px Inter,sans-serif;color:var(--mut);margin:12px 0 6px}
 .prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;background:#0A6B40;border-radius:99px}
+.prog.al i{background:#B26A00}.prog.neg i{background:#A3243F}.lin.tot.neg .v{color:#A3243F}
+.lin.tot + .recebido{margin-top:10px}
 .prog+.campo{margin-top:14px}
 .d7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:96px;position:relative;margin-top:6px}
 .d7 i{display:block;border-radius:6px 6px 0 0;background:var(--forte)}
