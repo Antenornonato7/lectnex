@@ -1285,6 +1285,47 @@ async function perfil([nome, motor, opt]) {
     await g.click('section[aria-label="Obra parada"] .ft'); await g.waitForSelector('.fotona'); v(/^Obra parada$/.test(await G.n()) && /foto de 30\/12 · só neste aparelho/.test(await G.s()) && !!(await g.$('[data-a=obrFotoApagar]')), 'a foto da parada abre grande e pode ser apagada');
     await c24.close();
     }
+    // 25. MARMITA (prévia): "Quantas cozinhar amanhã" (pedidas + média das vendidas na hora no mesmo dia da semana) e, no fim do dia, quantas sobraram
+    {
+    const mais25 = `try { const k = 'lectnexbusiness.itens.v1', j = JSON.parse(localStorage.getItem(k)), d = j.itens['fer-marmita'].dados; if (!d.dias) {
+      d.pratos = [{ id: 'p1', nome: 'Frango grelhado', valor: 1800, ing: [['Frango', 200, 'g', 2000]] }, { id: 'p2', nome: 'Carne de panela', valor: 2000, ing: [['Carne', 150, 'g', 4000]] }]; d.base = [['Arroz', 100, 'g', 600]];
+      d.dias = { '2026-12-24': { ex: 10, sobra: 2 }, '2026-12-17': { ex: 8, sobra: 2 }, '2026-12-10': { ex: 9, sobra: 0 }, '2026-12-23': { ex: 5, sobra: 1 } };
+      j.itens['ped-2'] = { id: 'ped-2', tipo: 'ped', apagado: false, sujo: 1, dados: { id: 'ped-2', prof: 'marmita', upd: 1, dia: '2026-12-30', nome: 'Seu João', tel: '', itens: [['p1', 3]], total: 5400, entrega: 'e', pago: 'p', cob: '' } };
+      localStorage.setItem(k, JSON.stringify(j)); } } catch (e) {}`;
+    const [c25, m] = await novo(semente('marmita') + mais25), M5 = util(m), cz = async () => (await m.innerText('section[aria-label="Quantas cozinhar"]')).replace(/\s+/g, ' '), dias25 = async () => (await M5.tem('fer')).find(x => x.id === 'fer-marmita').dias;
+    await m.goto(U()); await m.waitForSelector('section[aria-label="Quantas cozinhar"]');
+    v(/^Quantas cozinhar amanhã Cozinhar 15 marmitas Para vender na hora 7 pedidas \+ 8 na hora − 8 \+ Nas últimas 3 quintas você vendeu 8 na hora, em média\. A lista de compras já conta com elas\.$/.test(await cz()), 'marmita: quantas cozinhar amanhã = as pedidas + a média das vendidas na hora nas últimas quintas', await cz());
+    let t25 = (await m.innerText('.parahoje')).replace(/\s+/g, ' '); v(/15 marmitas para amanhã 7 pedidas \+ 8 para vender na hora · a lista de compras já está somada Compras/.test(t25) && !/sobraram hoje/.test(t25), 'o "Para hoje" já diz quantas cozinhar; de manhã ainda não pergunta da sobra', t25);
+    await m.evaluate(() => document.querySelector('section[aria-label="Quantas cozinhar"]').scrollIntoView({ block: 'center' })); await M5.mede('quantas cozinhar'); await foto(m, 'c1-cozinhar');
+    await m.click('[data-a=marEx][data-d="1"]'); await m.click('[data-a=marEx][data-d="1"]');
+    v(/Cozinhar 17 marmitas Para vender na hora 7 pedidas \+ 10 na hora − 10 \+ Nas últimas 3 quintas você vendeu 8 na hora, em média\. Você mudou para 10\. A lista de compras já conta com elas\. Voltar para a média: 8$/.test(await cz()) && JSON.stringify((await dias25())['2026-12-31']) === '{"ex":10}', 'um toque muda as da hora, e a média continua à vista', await cz());
+    await m.click('[data-a=marExMedia]'); v(/Cozinhar 15 marmitas/.test(await cz()) && !(await m.$('[data-a=marExMedia]')) && JSON.stringify((await dias25())['2026-12-31']) === '{}', 'voltar para a média desfaz a mudança');
+    // a lista de compras conta com as que vão ser vendidas na hora
+    await m.click('.tabs button:nth-of-type(2)'); await m.waitForSelector('[data-a=marTenho]'); t25 = await M5.c();
+    v(/Compras para 15 marmitas/.test(await M5.r()) && /R\$\s69/.test(await M5.n()) && /R\$\s4,60 por marmita · você vende a R\$\s18,00/.test(await M5.s()) && /Frango 3 kg R\$\s60 Arroz 1,5 kg R\$\s9/.test(t25) && /vezes os pedidos e as 8 para vender na hora/.test(t25) && (await dec(m, 'a.pri')).includes('Compras para 15 marmitas (qui 31/12):\n- Frango: 3 kg\n- Arroz: 1,5 kg'), 'as compras já contam com as 8 da hora, repartidas como os pedidos', [await M5.n(), await M5.s(), t25.slice(0, 200)]); await M5.mede('compras com as da hora'); await foto(m, 'c2-compras');
+    // como foi hoje: quantas cozinhou e quantas sobraram
+    await m.click('.tabs button:nth-of-type(1)'); await m.click('[data-a=marQuando][data-q="0"]'); await m.waitForSelector('#mar-sobra'); const hj25 = async () => (await m.innerText('section[aria-label="Como foi hoje"]')).replace(/\s+/g, ' ');
+    v(await m.inputValue('#mar-fiz') === '7' && await m.inputValue('#mar-sobra') === '' && /^Como foi hoje Cozinhei Sobraram 3 pedidas para hoje\. No fim do dia, diga quantas cozinhou e quantas sobraram: eu aprendo quantas você vende na hora\. Guardar o dia$/.test(await hj25()) && !(await m.$('section[aria-label="Quantas cozinhar"]')), 'no dia de hoje, o cartão pergunta como foi: já vem com as 3 pedidas + a média das quartas', [await m.inputValue('#mar-fiz'), await hj25()]);
+    await m.click('[data-a=marFimSalvar]'); await M5.av(/Diga quantas sobraram\. Se vendeu tudo, ponha 0/); await m.fill('#mar-sobra', '9'); await m.click('[data-a=marFimSalvar]'); await M5.av(/Não dá para sobrar mais do que você cozinhou/);
+    await m.fill('#mar-fiz', '10'); await m.fill('#mar-sobra', '2'); await m.evaluate(() => document.querySelector('section[aria-label="Como foi hoje"]').scrollIntoView({ block: 'center' })); await M5.mede('como foi hoje'); await foto(m, 'c3-hoje');
+    await m.click('[data-a=marFimSalvar]'); await M5.av(/Dia guardado: 5 vendidas na hora e 2 sobraram\./);
+    v(/^Vendeu 5 na hora e sobraram 2: cerca de R\$\s11,20 de custo parado\. Já entra na conta da próxima quarta\.$/.test(await m.innerText('#mar-foi')) && /Corrigir o dia$/.test(await hj25()) && JSON.stringify((await dias25())['2026-12-30']) === '{"ex":7,"sobra":2}' && await m.inputValue('#mar-fiz') === '10', 'guardar o dia: diz quantas vendeu na hora e quanto custou a sobra; fica só o número das da hora e da sobra', [await m.innerText('#mar-foi'), await dias25()]);
+    await m.evaluate(() => document.querySelector('section[aria-label="Como foi hoje"]').scrollIntoView({ block: 'center' })); await foto(m, 'c4-guardado');
+    await m.click('.tabs button:nth-of-type(4)'); await m.waitForSelector('.mesnav'); await m.click('.pri'); await m.waitForSelector('#din-ent');
+    v(await m.inputValue('#din-ent') === '54' && await m.inputValue('#din-qtd') === '8' && /3 marmitas dos pedidos \(R\$\s54 já pagos\) e 5 vendidas na hora/.test(await M5.c()), 'fechar o dia já vem com as marmitas do dia: as pedidas e as vendidas na hora', [await m.inputValue('#din-qtd'), (await M5.c()).slice(0, 200)]);
+    // na semana seguinte, a quarta de hoje já entra na média
+    await m.clock.setFixedTime(new Date('2027-01-05T10:00:00-03:00')); await m.reload(); await m.waitForSelector('section[aria-label="Quantas cozinhar"]');
+    v(/^Quantas cozinhar amanhã Cozinhar 5 marmitas Para vender na hora 0 pedidas \+ 5 na hora − 5 \+ Nas últimas 2 quartas você vendeu 5 na hora, em média\. A lista de compras já conta com elas\.$/.test(await cz()), 'na semana seguinte, o dia guardado já entra na média das quartas', await cz());
+    await c25.close();
+    // de tarde, o "Para hoje" pergunta quantas sobraram
+    { const [cx, px] = await novo(semente('marmita') + mais25, '15:00'), X = util(px); await px.goto(U()); await px.waitForSelector('.parahoje [data-a=marFim]'); const tx = (await px.innerText('.parahoje')).replace(/\s+/g, ' ');
+      v(/Quantas marmitas sobraram hoje\? diga e eu acerto quantas cozinhar da próxima vez Dizer/.test(tx), 'de tarde, o "Para hoje" pergunta quantas marmitas sobraram', tx); await foto(px, 'c5-para-hoje');
+      await px.click('.parahoje [data-a=marFim]'); await px.waitForSelector('#mar-sobra'); v(await px.evaluate(() => document.activeElement && document.activeElement.id) === 'mar-sobra' && await px.getAttribute('[data-a=marQuando][data-q="0"]', 'aria-pressed') === 'true', 'o botão leva direto para o campo da sobra de hoje');
+      await px.fill('#mar-sobra', '0'); await px.press('#mar-sobra', 'Enter'); await X.av(/Dia guardado: 4 vendidas na hora\./); v(/^Vendeu 4 na hora e não sobrou nenhuma\./.test(await px.innerText('#mar-foi')), 'Enter no campo guarda o dia'); await cx.close(); }
+    // sem dia nenhum guardado: não inventa número
+    { const [cx, px] = await novo(semente('marmita')); await px.goto(U()); await px.waitForSelector('section[aria-label="Quantas cozinhar"]'); const tx = (await px.innerText('section[aria-label="Quantas cozinhar"]')).replace(/\s+/g, ' ');
+      v(/^Quantas cozinhar amanhã Cozinhar 7 marmitas Para vender na hora 7 pedidas \+ 0 na hora − 0 \+ Ainda não sei quantas você vende na hora\. No fim de cada dia, diga quantas cozinhou e quantas sobraram: eu aprendo e passo a sugerir\.$/.test(tx), 'sem nenhum dia guardado, cozinhar = só as pedidas, e o cartão explica como ele aprende', tx); await cx.close(); }
+    }
     }
 
     // 8. a entrada pelo menu "Mais" do PRO, ao lado do Fit: só o dono vê
