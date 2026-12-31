@@ -1,166 +1,151 @@
 {
-  "tipo": "pregao",
-  "data": "2026-12-30",
-  "gerado_em": "2026-12-30T07:50:00-03:00",
-  "titulo": "Último pregão de 2026 tem Caged, ata do Fed e Brent em queda",
+  "tipo": "sem-pregao",
+  "data": "2026-12-31",
+  "gerado_em": "2026-12-31T08:00:00-03:00",
+  "titulo": "B3 fechada até 4/1; Fed duro e petróleo em alta pesam na volta",
   "resumo": [
-    "Hoje é o último pregão do ano na B3 (amanhã a bolsa fecha e só volta em 4/1). Liquidez de fim de ano costuma amplificar movimentos no WIN e no WDO.",
-    "A ata do Fed sai às 16h e é o evento do dia: na reunião de 8 e 9/12 o Fed subiu os juros e sinalizou mais altas em 2027 (Reuters). O mercado vê cerca de 84% de chance de nova alta em janeiro (CME FedWatch, via FXStreet); tom duro tende a fortalecer o dólar global e pressionar os DIs.",
-    "O Treasury de 10 anos segue acima de 5%, a 5,08%, depois de fechar a 5,07% na terça (PreMarketDaily). Em Nova York, o S&P 500 caiu 0,34% e o Nasdaq 0,61% ontem; os futuros estão estáveis (S&P −0,02%) e o EWZ sobe 0,36% no pré-mercado.",
-    "O Brent cai 1,05%, a US$ 88,43, depois de a API apontar alta inesperada de 8,5 milhões de barris nos estoques dos EUA, apesar de novos ataques houthis na Arábia Saudita (The National). Petróleo mais fraco pesa em Petrobras, mas alivia a inflação.",
-    "No último pregão (terça, 29), o Ibovespa subiu 0,74%, a 168.224,93 pontos, com Banco do Brasil (+2,54%) e Petrobras, e o dólar à vista caiu 0,03%, a R$ 5,6778 (Estadão Conteúdo). Na agenda local: estatísticas fiscais do BC às 8h30 e o Caged de novembro."
+    "Sem pregão na B3 hoje (31/12) nem amanhã (Confraternização Universal). A bolsa volta na segunda, 4/1, dia de vencimento do WDO de janeiro. Em Nova York há pregão normal hoje, e tudo o que acontecer até lá chega de uma vez na abertura de segunda.",
+    "A ata do Fed, divulgada ontem às 16h, saiu dura: segundo a Reuters, quase todos os dirigentes veem novas altas de juros como apropriadas, e alguns aceitariam alta de 0,5 ponto se a inflação não ceder. O DXY subiu 0,13%, a 106,92, e o mercado vê cerca de 85% de chance de alta em janeiro (CME FedWatch). Juros americanos mais altos tendem a fortalecer o dólar global e pressionar os DIs.",
+    "Wall Street caiu pela terceira sessão seguida ontem (S&P 500 −0,84%, Nasdaq −0,83%) e os futuros recuam cerca de 0,5% nesta manhã (Benzinga). Às 10h30 saem os pedidos de seguro-desemprego dos EUA, com a B3 fechada.",
+    "O Brent fechou ontem em queda de 2,62%, a US$ 87,03, mas volta a subir nesta madrugada, para perto de US$ 87,5, depois de novos ataques houthis contra Riad, segundo a Reuters. Petróleo em alta ajuda Petrobras, o maior peso do Ibovespa, mas pressiona a inflação e os DIs. Na China, o PMI industrial oficial subiu para 49,5 em dezembro, em linha com o esperado e ainda abaixo de 50.",
+    "No último pregão do ano (30/12), o Ibovespa caiu 0,07%, a 168.104 pontos, e terminou 2026 com alta de 4,33%. O dólar à vista subiu 0,89%, a R$ 5,727 (Folhapress), depois de o Caged mostrar fechamento de 12.751 vagas formais em novembro. A PTAX de fechamento do BC ficou em R$ 5,6768."
   ],
   "pontos": [
     {
-      "titulo": "Ata do Fed às 16h",
-      "texto": "Fed subiu juros em dezembro; tom duro na ata tende a fortalecer o dólar e pressionar os DIs."
+      "titulo": "Vencimento do WDO na segunda, 4/1",
+      "texto": "Rolagem para fevereiro concentra liquidez e pode distorcer a PTAX no 1º pregão de 2027."
     },
     {
-      "titulo": "Caged de novembro e fiscal do BC",
-      "texto": "Emprego formal e dívida bruta mexem nos DIs; Itaú projeta 25 mil vagas no Caged."
+      "titulo": "Ata do Fed aponta mais altas de juros",
+      "texto": "DXY perto da máxima em 22 meses e Treasury acima de 5% pesam no WDO e nos DIs na volta."
     },
     {
-      "titulo": "Brent cai 1%, a US$ 88,43",
-      "texto": "Estoques dos EUA sobem 8,5 mi de barris (API); pesa em Petrobras, o maior peso do WIN."
+      "titulo": "Brent volta a subir com ataques a Riad",
+      "texto": "Mexe em Petrobras, o maior peso do WIN, e nas expectativas de inflação que movem os DIs."
     }
   ],
-  "termometro": {
-    "win": {
-      "leitura": "neutro",
-      "motivo": "Conflito: EWZ +0,36% e S&P futuro estável (−0,02%) apoiam, mas o Brent em queda pesa em Petrobras e a ata do Fed às 16h pode mexer no fim do pregão. O sinal quantitativo é bearish, puxado por um Brent −4,29% no Yahoo, bem acima da queda de ~1% das agências."
-    },
-    "wdo": {
-      "leitura": "neutro",
-      "motivo": "Sinal quantitativo neutro (DXY +0,07%, EWZ +0,36%) e nenhum evento forte antes das 12h; o risco é a ata do Fed às 16h, com Treasury de 10 anos a 5,08%."
-    }
-  },
   "destaques": [
     {
-      "hora": "8h30",
-      "evento": "Estatísticas fiscais do BC (nov)",
-      "por_que": "Itaú projeta déficit primário consolidado de R$ 8,2 bi; dívida bruta é termômetro do risco fiscal nos DIs longos."
+      "hora": "qui 10h30",
+      "evento": "EUA: pedidos de seguro-desemprego",
+      "por_que": "Sai com a B3 fechada; mercado de trabalho firme reforça a aposta em alta do Fed em janeiro."
     },
     {
-      "hora": "10h30",
-      "evento": "Novo Caged — emprego formal (nov)",
-      "por_que": "Itaú projeta 25 mil vagas; emprego mais fraco pode aliviar os DIs curtos."
+      "hora": "dom 22h45",
+      "evento": "China: PMI industrial RatingDog (dez)",
+      "por_que": "Sai antes da volta da B3; mexe com minério, Vale e o real na abertura de segunda."
     },
     {
-      "hora": "11h45",
-      "evento": "EUA: PMI de Chicago (dez)",
-      "por_que": "Termômetro da indústria americana antes da ata; dado forte reforça juros altos nos EUA."
-    },
-    {
-      "hora": "16h",
-      "evento": "EUA: ata do FOMC (8 e 9/12)",
-      "por_que": "Sinais sobre novas altas de juros em 2027 mexem no DXY, no WDO e nos DIs perto do fechamento."
+      "hora": "seg dia todo",
+      "evento": "Vencimento do WDO de janeiro (WDOF27)",
+      "por_que": "Primeiro dia útil do mês: rolagem e disputa pela PTAX costumam ampliar a volatilidade do dólar."
     }
   ],
   "exterior": [
     {
+      "ativo": "S&P 500 (30/12)",
+      "variacao": "−0,84%"
+    },
+    {
       "ativo": "S&P 500 fut.",
-      "variacao": "−0,02%"
+      "variacao": "−0,49%"
     },
     {
-      "ativo": "Nasdaq fut.",
-      "variacao": "+0,2%"
+      "ativo": "Nasdaq 100 fut.",
+      "variacao": "−0,53%"
     },
     {
-      "ativo": "EWZ (pré)",
-      "variacao": "+0,36%"
+      "ativo": "DXY (30/12)",
+      "variacao": "+0,13% (106,92)"
     },
     {
-      "ativo": "Treasury 10 anos",
-      "variacao": "+1 pb (5,08%)"
-    },
-    {
-      "ativo": "DXY",
-      "variacao": "+0,07%"
-    },
-    {
-      "ativo": "Brent",
-      "variacao": "−1,05% (US$ 88,43)"
+      "ativo": "Brent (30/12)",
+      "variacao": "−2,62% (US$ 87,03)"
     }
   ],
   "noticias": [
     {
-      "titulo": "Futuros de Nova York ficam estáveis à espera da ata do Fed; chance de alta em janeiro é de 84%",
-      "fonte": "FXStreet",
-      "hora": "05h32",
-      "url": "https://www.fxstreet.com/news/dow-jones-futures-steady-as-traders-await-fomc-meeting-minutes-202612300832",
-      "por_que": "Com o Treasury de 10 anos acima de 5,07%, a ata pode confirmar o viés de alta de juros nos EUA; isso costuma fortalecer o dólar global e pressionar os DIs.",
+      "titulo": "Ata do Fed: quase todos os dirigentes veem novas altas de juros como apropriadas",
+      "fonte": "Reuters (via SRN News)",
+      "hora": "16h (qua)",
+      "url": "https://srnnews.com/dollar-gains-before-fed-meeting-minutes/",
+      "por_que": "Alguns dirigentes aceitariam alta de 0,5 ponto se a inflação não ceder; o DXY subiu 0,13%, a 106,92. Juros americanos mais altos costumam fortalecer o dólar e pressionar os DIs na volta da B3.",
       "impacto": {
         "wdo": "alta",
         "di": "alta"
       }
     },
     {
-      "titulo": "Petróleo cai mais de 1% com alta nos estoques dos EUA, apesar de ataques houthis",
-      "fonte": "The National",
-      "hora": "04h59",
-      "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/",
-      "por_que": "Brent a US$ 88,43 (−1,05%) após a API apontar alta de 8,5 milhões de barris. Pesa em Petrobras no Ibovespa, mas alivia a pressão inflacionária sobre os DIs.",
+      "titulo": "Brent volta a subir após novos ataques houthis contra Riad",
+      "fonte": "Eastern Herald (com Reuters)",
+      "hora": "01h26",
+      "url": "https://easternherald.com/market/brent-crude-oil-price-december-31-2026-houthi-riyadh-annual-gain/",
+      "por_que": "Depois de cair 2,62% ontem, a US$ 87,03, o Brent foi a cerca de US$ 87,5 (Reuters). A Bloomberg, citando autoridades, relata que Trump avalia novos ataques ao Irã. Ajuda Petrobras, mas pressiona a inflação e os DIs.",
       "impacto": {
-        "win": "baixa",
+        "win": "alta",
+        "di": "alta"
+      }
+    },
+    {
+      "titulo": "PMI industrial oficial da China sobe para 49,5 em dezembro, em linha com o esperado",
+      "fonte": "FXStreet",
+      "hora": "22h32 (qua)",
+      "url": "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-495-in-december-non-manufacturing-pmi-improves-to-50-202612310132",
+      "por_que": "Novembro tinha sido 49,4; a indústria chinesa segue abaixo de 50 (contração). Sem surpresa, o efeito sobre minério e Vale na segunda tende a ser pequeno.",
+      "impacto": {
+        "win": "neutro"
+      }
+    },
+    {
+      "titulo": "Ibovespa cai 0,07% no último pregão e fecha 2026 com alta de 4,33%; dólar sobe 0,89%",
+      "fonte": "Folhapress (via O Tempo)",
+      "hora": "19h43 (qua)",
+      "url": "https://www.otempo.com.br/economia/2026/12/30/bolsa-de-valores-fecha-2026-com-alta-de-4-33-dolar-sobe-4-37-e-vai-a-r-5-727",
+      "por_que": "O dólar à vista foi a R$ 5,727 e acumulou alta de 4,37% no ano. O Caged de novembro (−12,7 mil vagas, contra +25 mil esperadas) aliviou os DIs. É o ponto de partida do pregão de segunda.",
+      "impacto": {
         "di": "baixa"
       }
     },
     {
-      "titulo": "Ibovespa sobe 0,74% com Banco do Brasil e Petrobras; dólar fecha a R$ 5,6778",
-      "fonte": "Estadão Conteúdo (via Jornal de Brasília)",
-      "hora": "19h07 (ter)",
-      "url": "https://jornaldebrasilia.com.br/noticias/economia/ibovespa-fecha-em-alta-de-074-com-petrobras-e-bb-em-destaque-dolar-tem-leve-queda/",
-      "por_que": "BB subiu 2,54% com a confirmação de Rossano Maranhão no comando; fiscal de novembro melhor que o esperado ajudou os DIs. É o ponto de partida do último pregão do ano.",
+      "titulo": "Futuros de Nova York caem cerca de 0,5% depois da ata do Fed",
+      "fonte": "Benzinga",
+      "hora": "06h53",
+      "url": "https://www.benzinga.com/markets/equities/26/12/64523881/stock-market-today-dow-jones-sp-500-futures-fall-after-fed-minutes-hint-at-further-rate-hikes-fcx-net-cai-in-focus",
+      "por_que": "S&P 500 futuro −0,49% e Nasdaq 100 −0,53%, com o Treasury de 10 anos a 5,14%. NY negocia hoje e a B3 só reage na segunda; aversão a risco lá fora tende a pesar no WIN e a apoiar o dólar.",
       "impacto": {
-        "win": "alta"
-      }
-    },
-    {
-      "titulo": "Taxas do Tesouro Direto sobem após governo prever dívida pública maior",
-      "fonte": "InfoMoney",
-      "hora": "09h59 (ter)",
-      "url": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-29122026",
-      "por_que": "O Tesouro elevou a projeção da dívida bruta para 92,1% do PIB em 2031, com Selic média de 12,9% em 2027. Risco fiscal maior sustenta prêmio nos DIs longos.",
-      "impacto": {
-        "wdo": "alta",
-        "di": "alta"
-      }
-    },
-    {
-      "titulo": "Ata do Fed, Caged e dados fiscais marcam a agenda desta quarta",
-      "fonte": "InfoMoney",
-      "hora": "06h20",
-      "url": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
-      "por_que": "Itaú projeta 25 mil vagas no Caged e déficit primário consolidado de R$ 8,2 bi em novembro (outubro: déficit de R$ 49,1 bi). Surpresas com liquidez baixa podem gerar movimentos amplos nos DIs.",
-      "impacto": {
-        "di": "neutro"
+        "win": "baixa",
+        "wdo": "alta"
       }
     }
   ],
+  "proximo_pregao": {
+    "data": "2027-01-04",
+    "o_que_esperar": "A B3 volta na segunda com o vencimento do WDO e terá de absorver de uma vez a ata dura do Fed, o pregão de hoje em Nova York e o petróleo. Antes da abertura sai o PMI RatingDog da China (domingo, 22h45)."
+  },
   "fontes": [
     {
-      "titulo": "InfoMoney — Ata do Fed, dados de mercado de trabalho e mais destaques desta quarta-feira",
-      "url": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/"
+      "titulo": "SRN News (Reuters) — Dollar holds gains after Fed meeting minutes",
+      "url": "https://srnnews.com/dollar-gains-before-fed-meeting-minutes/"
     },
     {
-      "titulo": "Jornal de Brasília (Estadão Conteúdo) — Ibovespa fecha em alta de 0,74%, com Petrobras e BB em destaque",
-      "url": "https://jornaldebrasilia.com.br/noticias/economia/ibovespa-fecha-em-alta-de-074-com-petrobras-e-bb-em-destaque-dolar-tem-leve-queda/"
+      "titulo": "MarketScreener (Reuters) — Fed December meeting minutes show strong lean to more rate hikes",
+      "url": "https://www.marketscreener.com/news/fed-december-meeting-minutes-show-strong-lean-to-more-rate-hikes-heightened-inflation-concern-ce7959d8d08cf422"
     },
     {
-      "titulo": "Khaleej Times (Reuters) — Wall Street investors eye Fed minutes to close out volatile US stocks year",
-      "url": "https://www.khaleejtimes.com/business/wall-street-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year?amp=1"
+      "titulo": "O Tempo (Folhapress) — Bolsa de Valores fecha 2026 com alta de 4,33%; dólar sobe 4,37%",
+      "url": "https://www.otempo.com.br/economia/2026/12/30/bolsa-de-valores-fecha-2026-com-alta-de-4-33-dolar-sobe-4-37-e-vai-a-r-5-727"
     },
     {
-      "titulo": "The National — Oil prices drop more than 1% as US inventories increase",
-      "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/"
+      "titulo": "Agora SP — Ibovespa fecha em queda de 0,07% com cautela após ata do Fed",
+      "url": "https://agorasp.com/ibovespa-fecha-em-queda-de-007-com-cautela-apos-ata-do-fed-mas-acumula-alta-de-433-em-2026"
     },
     {
-      "titulo": "PreMarketDaily — Benchmark Treasury yield above 5% sets the bar for stocks before Fed minutes",
-      "url": "https://premarketdaily.com/2026/12/30/benchmark-treasury-yield-above-5-sets-the-bar-for-stocks-before-fed-minutes/"
+      "titulo": "Eastern Herald — Brent Crude Oil Price, December 31, 2026",
+      "url": "https://easternherald.com/market/brent-crude-oil-price-december-31-2026-houthi-riyadh-annual-gain/"
     },
     {
-      "titulo": "IstoÉ Dinheiro — Ata do Fed e Caged são destaques da agenda econômica desta quarta (30)",
-      "url": "https://istoedinheiro.com.br/agenda-economica-ata-fed-caged-30-12-2026"
+      "titulo": "FXStreet — China's NBS Manufacturing PMI rises to 49.5 in December",
+      "url": "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-495-in-december-non-manufacturing-pmi-improves-to-50-202612310132"
     }
   ]
 }
