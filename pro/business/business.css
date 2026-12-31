@@ -398,3 +398,9 @@ label.pri{display:grid;place-items:center;cursor:pointer}
 .horas button.on{background:var(--btn);color:var(--btnTinta);border-color:var(--btn)}
 .sozinho .semana{row-gap:6px}
 .cartao>a.link{display:flex;align-items:center}
+/* lanches: a venda na hora (um toque no lanche = mais um) e o desfazer de uma venda */
+.passo .toca{display:block;width:100%;min-height:48px;text-align:left;color:inherit}
+.passo .toca b{display:block;font-size:17px}
+.pm button:disabled{opacity:.4}
+.desf{padding:2px 0 14px}.desf .peq{margin-top:8px}
+.estado + .passo{margin-top:12px}

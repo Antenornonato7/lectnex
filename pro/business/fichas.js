@@ -44,6 +44,8 @@ window.LX_ICONES = {
   combinado: '<path d="M6 3h12v18H6z"/><path d="m9 11 2 2 4-4.5M9 17h6"/>',
   casa: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   coxinha: '<path d="M12 3c2.4 4.2 7 7.4 7 12a7 7 0 0 1-14 0c0-4.6 4.6-7.8 7-12z"/><path d="M9 15.5a3 3 0 0 0 3 3"/>',
+  lanche: '<path d="M4 10.5a8 6.5 0 0 1 16 0z"/><path d="M3 14.5h18M5 18h14v.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.500z"/>',
+  pilha: '<rect x="3.500" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="8.250" y="3.500" width="7.5" height="7.5" rx="1.2"/>',
   panela: '<path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 11h20M9 7.5c0-1.6 1.4-1.6 1.4-3.2M13.6 7.5c0-1.6 1.4-1.6 1.4-3.2"/>',
   bolo: '<path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c1.3 0 1.3-1 2.7-1s1.3 1 2.6 1 1.4-1 2.7-1 1.3 1 2.7 1 1.3-1 2.6-1 1.4 1 2.7 1M12 11V7.5M12 4.5v.5"/>',
   receita: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8.5h6M9 12h6M5 17a3 3 0 0 1 3-3h11"/>',
@@ -235,14 +237,23 @@ return [
   menu: [["Pedidos", "coxinha", "", 6], ["Produção", "panela", "A que horas começar a fritar para entregar no horário.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha dos pedidos.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<h2>Festa da Vera · sábado, às 15h</h2><div class="lin"><span><b>300 coxinhas + 200 bolinhas + 100 risoles</b><small>600 salgados · 6 centos de R$ 85 = R$ 510</small></span></div>
     <div class="lin"><span><b>12 fritadas de 8 min</b><small>50 por vez · 1h36 de fritura + 30 min para embalar</small></span></div>`,
-  acao: 'Começar a produção', hoje: ['Hoje: 1 entregue · R$ 510', 'Fechar o dia'] }
+  acao: 'Começar a produção', hoje: ['Hoje: 1 entregue · R$ 510', 'Fechar o dia'] },
+
+{ id: 'lanches', nome: 'Lanches',
+  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#EADFD3", cor: "#161616", tinta: "#FFFFFF", forte: "#A84300", fundo: "#FFF6EE", btn: "#F47B20", btnTinta: "#1A0E02" },
+  apelidos: "lanchonete lanche hambúrguer hamburgueria x-tudo x-salada cachorro-quente hot dog trailer food truck pastel",
+  rot: 'Vendas de hoje', num: 'R$ 528', sub: '22 lanches · sobram R$ 286',
+  menu: [["Pedidos", "lanche", "", 6], ["Cardápio", "talher", "Quanto sobra em cada lanche.", 6], ["Estoque", "pilha", "O pão e o hambúrguer contados, com aviso antes de acabar.", 6], ["Caixa", "dinheiro", "Fechar o caixa em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  ferramenta: `<h2>X-Tudo</h2><div class="lin"><span><b>Vende a R$ 24, custa R$ 11</b><small>sobra R$ 13 em cada um</small></span></div>
+    <div class="lin"><span><b>Pão está acabando</b><small>dá para mais 6 lanches</small></span></div>`,
+  acao: 'Anotar venda', hoje: ['Hoje: 22 lanches · R$ 528', 'Fechar o caixa'] }
 ];
 })();
 
 /* As outras profissões: entram em levas de 13. Na busca aparecem como "em breve". */
 window.LX_EM_BREVE = ['Taxista', 'Mototaxista', 'Caminhoneiro', 'Transporte escolar', 'Maquiador', 'Sobrancelha e cílios', 'Massagista', 'Tatuador', 'Babá', 'Cuidador de idosos', 'Banho e tosa', 'Adestrador', 'Personal trainer',
   'Instrutor', 'Psicólogo', 'Dentista', 'Fisioterapeuta', 'Nutricionista', 'Encanador', 'Pintor', 'Gesseiro', 'Marceneiro', 'Serralheiro', 'Jardineiro', 'Instalador de ar-condicionado', 'Montador de móveis',
-  'Mecânico', 'Técnico de celular e computador', 'Técnico de eletrodomésticos', 'Fotógrafo', 'Designer', 'Programador', 'Social media', 'Músico e DJ', 'Decorador de festas', 'Advogado', 'Lanches',
+  'Mecânico', 'Técnico de celular e computador', 'Técnico de eletrodomésticos', 'Fotógrafo', 'Designer', 'Programador', 'Social media', 'Músico e DJ', 'Decorador de festas', 'Advogado',
   'Ambulante', 'Feirante', 'Revendedor de cosméticos', 'Loja online', 'Costureira', 'Artesão', 'Produtor rural', 'Pescador', 'Corretor de imóveis', 'Corretor de seguros', 'Representante comercial', 'Promotor de vendas', 'Quem aluga imóvel'];
 window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Combinado com aceite', 5: 'Ferramentas de beleza e de quem roda', 6: 'Ferramentas de obra, casa, venda e aula', 7: 'Nota e imposto' };
 
@@ -265,7 +276,8 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
     roupas: { qtd: ['Peças vendidas', 'peça', 'peças'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'compra de peças, sacola, passagem', acao: 'Fechar o dia', man: 'Reposição e embalagens' },
     professor: { qtd: ['Aulas dadas', 'aula', 'aulas'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'material, passagem, internet', acao: 'Fechar o dia', man: 'Material, internet e plataforma' },
     confeitaria: { qtd: ['Encomendas entregues', 'encomenda', 'encomendas'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'ingredientes, embalagem, gás', acao: 'Fechar o dia', man: 'Gás, embalagens e equipamento' },
-    salgados: { qtd: ['Pedidos entregues', 'pedido', 'pedidos'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'ingredientes, óleo, embalagem, gás', acao: 'Fechar o dia', man: 'Óleo, gás, embalagens e fritadeira' }
+    salgados: { qtd: ['Pedidos entregues', 'pedido', 'pedidos'], ent: 'Quanto entrou', gas: 'Quanto gastou', dica: 'ingredientes, óleo, embalagem, gás', acao: 'Fechar o dia', man: 'Óleo, gás, embalagens e fritadeira' },
+    lanches: { qtd: ['Lanches vendidos', 'lanche', 'lanches'], ent: 'Entrou no caixa', gas: 'Saiu do caixa', dica: 'pão, carne, gás, embalagem', acao: 'Fechar o caixa', man: 'Gás, chapa e equipamento' }
   };
   window.LX_FICHAS.forEach(f => { const d = D[f.id]; d.tab = 3; f.din = d; f.menu[3][4] = 'dinheiro'; });
 })();
@@ -281,7 +293,7 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
   };
   const R = {
     cabeleireiro: 'escova e hidratação', barbeiro: 'corte e barba', manicure: 'pé e mão', esteticista: 'pacote de 10 sessões', motorista: 'corrida particular de sábado', entregador: 'entregas da semana',
-    frete: 'frete de sábado', pedreiro: 'etapa 3 do banheiro', eletricista: 'troca do quadro', diarista: 'diária de quarta', marmita: 'marmitas da semana', roupas: '3 peças', professor: 'aulas de dezembro', confeitaria: 'bolo de aniversário', salgados: '6 centos da festa'
+    frete: 'frete de sábado', pedreiro: 'etapa 3 do banheiro', eletricista: 'troca do quadro', diarista: 'diária de quarta', marmita: 'marmitas da semana', roupas: '3 peças', professor: 'aulas de dezembro', confeitaria: 'bolo de aniversário', salgados: '6 centos da festa', lanches: 'lanches da semana'
   };
   window.LX_FICHAS.forEach(f => {
     f.cli = C[f.id] || { um: 'cliente', uns: 'clientes', novo: 'Novo cliente', obs: 'Anotação', dica: 'Sem documento nem dado de saúde.' };
@@ -335,7 +347,8 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
     roupas: [CMB, { ex: 'sacola para provar', exItem: 'vestido', exQuando: 'devolver até sexta', regras: 'Peça devolvida precisa estar com etiqueta e sem uso.\nO que ficar com você depois do prazo é cobrado.' }],
     professor: [CMB, { ex: 'aulas de matemática', exItem: 'pacote de 8 aulas', exQuando: 'terças e quintas, às 16h', regras: 'Aula desmarcada com menos de 12 horas é cobrada.\nReposição: em até 30 dias, em horário a combinar.' }],
     confeitaria: [CMB, { ex: 'bolo de aniversário', exItem: 'bolo de 20 fatias', exQuando: 'sábado, 10/01, às 15h', regras: 'Sinal de 50% reserva a data e não é devolvido se cancelar com menos de 3 dias.\nO restante é pago na entrega ou na retirada.\nMudança de sabor ou de tamanho: até 5 dias antes.' }],
-    salgados: [CMB, { ex: 'salgados da festa', exItem: '6 centos de salgados', exQuando: 'sábado, 10/01, às 15h', regras: 'Sinal de 50% reserva a data e não é devolvido se cancelar com menos de 3 dias.\nO restante é pago na entrega ou na retirada.\nMudança de quantidade ou de sabor: até 3 dias antes.' }]
+    salgados: [CMB, { ex: 'salgados da festa', exItem: '6 centos de salgados', exQuando: 'sábado, 10/01, às 15h', regras: 'Sinal de 50% reserva a data e não é devolvido se cancelar com menos de 3 dias.\nO restante é pago na entrega ou na retirada.\nMudança de quantidade ou de sabor: até 3 dias antes.' }],
+    lanches: [CMB, { ex: 'lanches para a festa', exItem: '30 lanches', exQuando: 'sábado, 10/01, às 19h', regras: 'Sinal de 50% reserva a data e não é devolvido se cancelar com menos de 3 dias.\nO restante é pago na entrega.' }]
   };
   window.LX_FICHAS.forEach(f => {
     f.comb = Object.assign({}, P[f.id][0], P[f.id][1]);
@@ -347,7 +360,7 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
 /* Ferramentas de quem roda e carrega (Entrega 5, primeira parte): a tela inicial do motorista, do entregador e do frete
    deixa de ser exemplo. Na primeira vez, cada uma faz poucas perguntas (o começo de dois minutos) e abre com os números da pessoa. */
 (function () {
-  const M = { motorista: ['minimo', 'jornada', 'veiculo'], entregador: ['turno', 'apps', 'veiculo'], frete: ['frete', , 'espera'], roupas: ['sacolas', , 'pecas'], marmita: ['pedidos', 'compras', 'cardapio'], eletricista: ['pontos'], pedreiro: ['obra', 'fotos', 'material'], professor: [, 'saldo', 'resumos'], cabeleireiro: [, 'cores'], manicure: [, , 'reparos'], esteticista: [, 'saldo'], confeitaria: ['encomendas', 'receitas', 'aComprar'], salgados: ['encomendas', 'producao', 'aComprar'] };
+  const M = { motorista: ['minimo', 'jornada', 'veiculo'], entregador: ['turno', 'apps', 'veiculo'], frete: ['frete', , 'espera'], roupas: ['sacolas', , 'pecas'], marmita: ['pedidos', 'compras', 'cardapio'], eletricista: ['pontos'], pedreiro: ['obra', 'fotos', 'material'], professor: [, 'saldo', 'resumos'], cabeleireiro: [, 'cores'], manicure: [, , 'reparos'], esteticista: [, 'saldo'], confeitaria: ['encomendas', 'receitas', 'aComprar'], salgados: ['encomendas', 'producao', 'aComprar'], lanches: ['vendas', 'receitas', 'estoque'] };
   window.LX_FICHAS.forEach(f => (M[f.id] || []).forEach((m, i) => { if (m) f.menu[i][4] = m; }));
   window.LX_FICHAS.forEach(f => { f.menu[4][4] = 'nota'; });
   // cozinha por encomenda: as palavras do cardápio (marmita.js) e das encomendas (cozinha.js) na língua de cada uma
@@ -363,6 +376,13 @@ window.LX_ENTREGAS = { 2: 'Dinheiro', 3: 'Agenda, clientes e cobrança', 4: 'Com
     nomeFalta: 'Diga o nome do salgado.', precoFalta: 'Diga o preço do cento.', quantoFalta: 'Diga quanto vai num cento.', cheio: 'Cabem até 30 salgados.', max: 12, maxP: 30, extra: 1, dicas: ['caixa, bandeja, saquinho', 'o gás, a luz e as suas horas, por cento'],
     cRot: 'Seus pedidos', cSub: 'Diga os salgados que você faz e o preço do cento. Os pedidos, a hora de fritar e as compras saem daí.', cTit: 'Os salgados que você faz', cEx: ['Coxinhas', 'Bolinhas de queijo', 'Risoles'],
     cNota: 'Um salgado já basta para começar. Depois, em Produção, diga o que vai num cento e eu mostro o custo e quanto sobra.', cBtn: 'Guardar e anotar pedidos', cPreco: 'Diga o preço do cento, só com números e vírgula.', cUm: 'Diga pelo menos um salgado e o preço do cento.', cOk: 'Salgados guardados. Agora é só anotar os pedidos.',
-    enc: ['pedido', 'pedidos'], cara: ['ficou mais caro', 'ficaram mais caros'], partes: ['Ingredientes', 'Embalagem', 'Gás e tempo'], cores: ['#0A3FA8', '#F2B705', '#7C8DAA'], listaTit: 'Salgados e preço do cento', listaVolta: 'Salgados' } };
+    enc: ['pedido', 'pedidos'], cara: ['ficou mais caro', 'ficaram mais caros'], partes: ['Ingredientes', 'Embalagem', 'Gás e tempo'], cores: ['#0A3FA8', '#F2B705', '#7C8DAA'], listaTit: 'Salgados e preço do cento', listaVolta: 'Salgados' },
+    // lanches: a venda é na hora (módulo 'vendas'); o Cardápio é a lista de receitas e o que vai em unidades vira o Estoque
+    lanches: { masc: 1, unPad: 1, um: 'lanche', uns: 'lanches', este: 'este lanche', novo: 'Lanche novo', corrigir: 'Corrigir o lanche', qual: 'Qual é o lanche?', secNome: 'O lanche', rotNome: 'Lanche', exNome: 'X-Tudo', rotPreco: 'Preço do lanche', exPreco: '24',
+    cada: 'O que vai no lanche', exIng: ['Pão', 'Hambúrguer', 'Queijo'], exIng2: 'Bacon', notaIng: 'O que você conta vai em unidades (pão, hambúrguer, salsicha) e entra no Estoque. O resto vai em gramas, com o preço do quilo: toque em “un” ou “g” para trocar.', guardar: 'Guardar o lanche', guardado: 'Lanche guardado', apagado: 'Lanche apagado',
+    nomeFalta: 'Diga o nome do lanche.', precoFalta: 'Diga o preço do lanche.', quantoFalta: 'Diga quanto vai no lanche.', cheio: 'Cabem até 30 lanches.', max: 12, maxP: 30, extra: 1, dicas: ['papel, saquinho, guardanapo', 'o gás, a luz e as suas horas, por lanche'],
+    cRot: 'Suas vendas', cSub: 'Diga os lanches que você vende e o preço. As vendas, quanto sobra em cada um e o estoque saem daí.', cTit: 'Os lanches que você vende', cEx: ['X-Tudo', 'X-Salada', 'Cachorro-quente'],
+    cNota: 'Um lanche já basta para começar. Depois, no Cardápio, diga o que vai em cada um e eu mostro quanto sobra.', cBtn: 'Guardar e anotar vendas', cPreco: 'Diga o preço do lanche, só com números e vírgula.', cUm: 'Diga pelo menos um lanche e o preço.', cOk: 'Cardápio guardado. Agora é só anotar as vendas.',
+    enc: ['venda', 'vendas'], cara: ['ficou mais caro', 'ficaram mais caros'], partes: ['Ingredientes', 'Embalagem', 'Gás e tempo'], cores: ['#F47B20', '#161616', '#B9AFA4'] } };
   window.LX_FICHAS.forEach(f => { if (Z[f.id]) f.coz = Z[f.id]; });   // a quinta aba de toda profissão: Nota, Fiscal ou Recibo
 })();

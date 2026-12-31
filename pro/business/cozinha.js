@@ -1,4 +1,4 @@
-/* Lectnex Business · cozinha por encomenda (prévia): confeitaria e salgados. Os lanches entram aqui depois.
+/* Lectnex Business · cozinha (prévia): confeitaria e salgados por encomenda; lanches com a venda na hora (no fim do arquivo).
    Aproveita a base da marmita: as receitas moram em 'fer-<profissão>' como os pratos do cardápio (marmita.js), com o que vai em cada uma.
    Encomendas: quem pediu, o que é, o dia, o valor e o sinal. A mensagem com o preço e o pedido de sinal sai pronta; quem manda é a pessoa.
    Receitas: ingredientes + embalagem + gás e tempo = custo; quanto cobra, quanto sobra e a quanto sai cada fatia.
@@ -125,7 +125,7 @@ function paraHoje(f) {
   if (aba(f, 'producao') >= 0) prodHoje(f, r);
   ab.filter(p => p.dia <= h).forEach(p => r.push({g: 'Entregar', t: (p.dia < h ? 'Passou do dia · ' : 'Entregar hoje · ') + primeiro(p.nome), s: itensTxt(c, p.itens, w) + (p.hora ? ' · às ' + hh(p.hora) : '') + (resto(p) ? ' · falta receber ' + fmt(resto(p)) : ''), rot: 'Ver', a: 'encVer', id: p.id}));
   ab.filter(p => p.dia === am && sinalDe(p) > 0 && !p.sp).forEach(p => r.push({g: 'Cobrar', t: primeiro(p.nome) + ' ainda não pagou o sinal', s: 'entrega amanhã · sinal de ' + fmt(sinalDe(p)), rot: 'Pedir', href: zap(p.tel, msg(f, p)), a: 'encMandou', id: p.id}));
-  (c.subiu || []).forEach(a => { const n = a.recs.filter(x => receita(c, x.id)).length; if (n) r.push({g: 'Preço', t: a.nome + ' subiu', s: n + ' ' + (n === 1 ? w.um + ' ' + w.cara[0] : w.uns + ' ' + w.cara[1]), rot: 'Ver', a: temRec(f) ? 'hjAba' : 'recIr', id: 'receitas'}); });
+  subiuHoje(f, c, w, r);
   return r;
 }
 
@@ -350,6 +350,138 @@ document.addEventListener('input', ev => { const e = ev.target, fo = ui.enc && u
     if (tt) tt.textContent = totTxt(w, fo); if (sb) sb.textContent = its.length ? itensTxt(c, its, w) : 'escolha o que vai'; return; }
   if (e.id === 'enc-valor') { fo.vMeu = true; if (!fo.sMeu) { fo.sinal = metade(lerDin(e.value)); const q = L.$('#enc-sinal'); if (q) q.value = fo.sinal; } } else if (e.id === 'enc-sinal') fo.sMeu = true; });
 
+/* ---------- lanches: a venda na hora, quanto sobra em cada lanche e no dia, e o estoque que avisa ----------
+   Registros: 'ped' {dia, hora, n: ordem, itens: [[lanche, quantos, preço, custo, nome]], total, pg: 'd' dinheiro | 'x' Pix | 'f' fiado, nome, tel, cob}
+              em 'fer-lanches': est: {nome do item: {q: quantos tem, min: avisar com quantos}} (só o que vai nos lanches em unidades) */
+const temV = f => !!f && f.menu.some(m => m[4] === 'vendas');
+const sv = () => ui.ven || (ui.ven = {tela: '', q: {}, pg: 'd', form: {nome: '', tel: ''}, id: null});
+const se = () => ui.est || (ui.est = {tela: '', k: '', form: null});
+ESTADOS.ven = () => ui.ven; ESTADOS.est = () => ui.est;
+const nLan = n => n + (n === 1 ? ' lanche' : ' lanches'), PG = {d: 'dinheiro', x: 'Pix', f: 'fiado'}, EM = {d: 'em dinheiro', x: 'no Pix', f: 'no fiado'};
+const focoEm = id => { const e = L.$(id); if (e) e.focus(); };
+const vendas = (f, dia) => doProf('ped', f).filter(p => Array.isArray(p.itens) && PG[p.pg] && (!dia || p.dia === dia)).sort((a, b) => a.dia === b.dia ? (b.n || 0) - (a.n || 0) : a.dia < b.dia ? 1 : -1);
+const qtdV = p => p.itens.reduce((t, i) => t + (i[1] || 0), 0), custoV = p => p.itens.reduce((t, i) => t + (i[3] || 0) * i[1], 0);
+const somaV = vs => { const r = {n: 0, tot: 0, custo: 0, d: 0, x: 0, f: 0}; vs.forEach(p => { r.n += qtdV(p); r.tot += p.total || 0; r.custo += custoV(p); r[p.pg] += p.total || 0; }); r.sobra = r.tot - r.custo; return r; };
+const vendaTxt = (c, p) => p.itens.map(i => { const r = receita(c, i[0]); return i[1] + ' ' + (r ? r.nome : i[4] || 'lanche apagado'); }).join(', ');
+// o que mais rende: o lanche que mais deixou dinheiro nos últimos 7 dias (não é sempre o que mais vende)
+function rende(f) {
+  const de = mais(hoje(), -6), m = new Map(), c = cfg(f);
+  vendas(f).filter(p => p.dia >= de).forEach(p => p.itens.forEach(i => { const r = receita(c, i[0]), a = m.get(i[0]) || {nome: r ? r.nome : i[4] || 'lanche apagado', n: 0, lucro: 0, custo: 0}; a.n += i[1]; a.lucro += ((i[2] || 0) - (i[3] || 0)) * i[1]; a.custo += (i[3] || 0) * i[1]; m.set(i[0], a); }));
+  const l = [...m.values()]; return {top: l.filter(a => a.custo > 0).sort((a, b) => b.lucro - a.lucro)[0] || null, mais: l.slice().sort((a, b) => b.n - a.n)[0] || null};
+}
+// estoque: só o que vai nos lanches em unidades; cada venda desconta, desfazer devolve
+const itensEst = c => ings(c).filter(x => x.un === 'un'), ek = x => x.nome.toLowerCase(), estDe = c => c.est || {};
+const qT = q => q.toLocaleString('pt-BR', {maximumFractionDigits: 1});
+const tenho = (c, x) => { const e = estDe(c)[ek(x)]; return e && Number.isFinite(e.q) ? e.q : null; };
+const minDe = (c, x) => { const e = estDe(c)[ek(x)]; return e && e.min >= 0 ? e.min : 10; };
+const usoDe = (c, x) => { const us = c.pratos.map(p => p.ing.filter(g => g[2] === 'un' && g[0].toLowerCase() === ek(x)).reduce((t, g) => t + g[1], 0)).filter(q => q > 0); return us.length ? Math.min(...us) : 1; };
+const daPara = (c, x) => { const q = tenho(c, x); return q === null ? null : Math.max(0, Math.floor(q / usoDe(c, x))); };
+const acabando = c => itensEst(c).map(x => ({x, q: tenho(c, x), n: daPara(c, x)})).filter(y => y.q !== null && y.q <= minDe(c, y.x));
+const acabT = y => y.x.nome + (y.q <= 0 ? ' acabou' : ' está acabando'), acabS = y => y.q <= 0 ? 'reponha para continuar vendendo' : 'tem ' + qT(y.q) + ' · dá para mais ' + nLan(y.n);
+const limite = (c, p) => p.ing.filter(g => g[2] === 'un' && g[1] > 0).map(g => { const q = tenho(c, {nome: g[0]}); return q === null ? null : {n: Math.floor(q / g[1]), nome: g[0]}; }).filter(Boolean).sort((a, b) => a.n - b.n)[0] || null;
+function baixa(f, its, sinal) {
+  const c = cfg(f), e = Object.assign({}, estDe(c)); let mudou = false;
+  its.forEach(i => { const r = receita(c, i[0]); if (r) r.ing.forEach(g => { const k = g[0].toLowerCase(), a = e[k]; if (g[2] !== 'un' || !a || !Number.isFinite(a.q)) return; e[k] = Object.assign({}, a, {q: Math.max(0, Math.round((a.q - sinal * g[1] * i[1]) * 10) / 10)}); mudou = true; }); });
+  if (mudou) grava(f, {est: e});
+}
+const subiuHoje = (f, c, w, r) => (c.subiu || []).forEach(a => { const n = a.recs.filter(x => receita(c, x.id)).length; if (n) r.push({g: 'Preço', t: a.nome + ' subiu', s: n + ' ' + (n === 1 ? w.um + ' ' + w.cara[0] : w.uns + ' ' + w.cara[1]), rot: 'Ver', a: temRec(f) ? 'hjAba' : 'recIr', id: 'receitas'}); });
+function paraHojeV(f) {
+  if (!temV(f)) return []; const c = cfg(f), r = [];
+  acabando(c).forEach(y => r.push({g: 'Comprar', t: acabT(y), s: acabS(y), rot: 'Ver', a: 'hjAba', id: 'estoque'}));
+  subiuHoje(f, c, W(f), r); return r;
+}
+// para o fechar o caixa: o que entrou em dinheiro e no Pix; o fiado só entra quando pagarem
+function doDiaV(f, dia) {
+  if (!temV(f)) return null; const k = somaV(vendas(f, dia)); if (!k.n) return null;
+  return {ent: k.d + k.x, qtd: k.n, txt: nLan(k.n) + (k.n === 1 ? ' vendido' : ' vendidos') + (k.f ? ' (' + fmt(k.f) + ' no fiado não entram)' : '')};
+}
+function vendasInicio(f) {
+  const c = cfg(f); if (!c.pratos.length) return P.comeco(f);
+  const s = sv(), vs = vendas(f, hoje()), k = somaV(vs), rd = rende(f), semCusto = c.pratos.every(p => !custoPrato(c, p));
+  const formas = ['d', 'x', 'f'].filter(g => k[g]).map(g => fmt(k[g]) + ' ' + EM[g]).join(' · ');
+  return {faixa: `<p class="rot">Vendas de hoje</p><p class="num">${fmt(k.tot)}</p><p class="sub">${k.n ? nLan(k.n) + (k.custo ? ' · ' + (k.sobra < 0 ? 'faltam ' : 'sobram ') + fmt(Math.abs(k.sobra)) : '') : 'nenhuma venda anotada hoje'}</p>${svg(f.menu[0][1], 'motivo')}`,
+    corpo: `<div class="lado">
+      <section class="cartao" aria-label="O dia de hoje"><h2>O dia de hoje</h2>${k.n ? `<div class="lin"><span><b>Vendeu</b><small>${nLan(k.n)}</small></span><span class="v">${fmt(k.tot)}</span></div>${k.custo ? `<div class="lin"><span><b>Custou para fazer</b></span><span class="v">${fmt(k.custo)}</span></div><div class="lin tot${k.sobra < 0 ? ' neg' : ''}"><span>${k.sobra < 0 ? 'Faltou' : 'Sobrou'}</span><span class="v">${fmt(Math.abs(k.sobra))}</span></div>` : ''}
+          <p class="peq nota" id="lan-formas">${formas}.${k.f ? ' O fiado está em ' + esc(f.cob.titulo) + ' e só entra no caixa quando pagarem.' : ''}</p>` : '<p class="peq nota">Nenhuma venda hoje. Toque em “Anotar venda”: diga o que saiu e como pagou.</p>'}
+        ${semCusto ? `<p class="peq nota">Falta dizer o que vai em cada lanche. Com isso, eu mostro quanto custou e quanto sobrou.</p><button class="sec larga" data-a="cozAba" data-id="receitas">Abrir o ${esc(nomeAba(f, 'receitas'))}</button>` : ''}</section>
+      ${rd.top ? `<section class="cartao" aria-label="O que mais rende"><h2>O que mais rende</h2><div class="lin tot"><span>${esc(rd.top.nome)}</span><span class="v">${fmt(rd.top.lucro)}</span></div>
+        <p class="peq nota">Nos últimos 7 dias: ${rd.top.n} ${rd.top.n === 1 ? 'vendido' : 'vendidos'}, sobra ${fmt(rd.top.lucro / rd.top.n)} em cada um.${rd.mais && rd.mais.nome !== rd.top.nome && rd.mais.n > rd.top.n ? ' O mais vendido foi ' + esc(rd.mais.nome) + ' (' + rd.mais.n + '), que deixou ' + fmt(rd.mais.lucro) + '.' : ''}</p></section>` : ''}
+      ${vs.length ? `<section class="cartao" aria-label="Vendas de hoje"><h2>Vendas de hoje</h2>${vs.slice(0, 15).map(p => `<button class="lin dia" data-a="lanSel" data-id="${esc(p.id)}" aria-expanded="${s.id === p.id ? 'true' : 'false'}"><span><b>${esc(vendaTxt(c, p))}</b><small>${p.hora ? 'às ' + esc(p.hora) + ' · ' : ''}${PG[p.pg]}${p.pg === 'f' && p.nome ? ' · ' + esc(p.nome) : ''}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>
+          ${s.id === p.id ? `<div class="desf"><button class="sec larga perigo" data-a="lanDesfaz">Desfazer esta venda</button><p class="peq">Sai das vendas de hoje e o que foi contado volta para o estoque.</p></div>` : ''}`).join('')}${vs.length > 15 ? `<p class="peq nota">E mais ${vs.length - 15} ${vs.length - 15 === 1 ? 'venda' : 'vendas'} antes dessas.</p>` : ''}</section>` : ''}</div>
+      <div class="acoes"><button class="pri" data-a="lanNova">Anotar venda</button>${L.tira(f)}</div>`};
+}
+function vendaForm(f) {
+  const s = sv(), c = cfg(f), ac = acabando(c), its = c.pratos.map(p => [p, s.q[p.id] || 0]), n = its.reduce((t, x) => t + x[1], 0), tot = its.reduce((t, x) => t + x[0].valor * x[1], 0);
+  return {compacta: true, faixa: `<button class="volta" data-a="lanInicio">‹ ${esc(f.menu[0][0])}</button><p class="rot">Venda</p><p class="num">${fmt(tot)}</p><p class="sub">${n ? nLan(n) : 'toque no que saiu'}</p>`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="O que saiu"><h2>O que saiu</h2>${ac.length ? `<p class="estado" id="lan-acabando">${ac.map(y => esc(acabT(y)) + (y.q > 0 ? ': dá para mais ' + nLan(y.n) : '')).join('. ')}.</p>` : ''}${its.map(([p, q]) => { const lim = limite(c, p), falta = lim && (q > lim.n || !lim.n);
+        return `<div class="passo"><button class="toca" data-a="lanMais" data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><small class="peq">${fmt(p.valor)}${falta ? ' · ' + (lim.n ? 'só tem ' + esc(lim.nome.toLowerCase()) + ' para ' + lim.n : 'acabou: ' + esc(lim.nome.toLowerCase())) : ''}</small></button><span class="pm curto"><button data-a="lanMenos" data-id="${esc(p.id)}" aria-label="Menos um ${esc(p.nome)}"${q ? '' : ' disabled'}>−</button><b>${q}</b><button data-a="lanMais" data-id="${esc(p.id)}" aria-label="Mais um ${esc(p.nome)}">+</button></span></div>`; }).join('')}
+        <p class="peq nota">Cada toque no lanche é mais um.</p></section>
+      <section class="cartao" aria-label="Como pagou"><h2>Como pagou</h2><div class="seg" role="group" aria-label="Forma de pagar">${[['d', 'Dinheiro'], ['x', 'Pix'], ['f', 'Fiado']].map(x => `<button data-a="lanPg" data-p="${x[0]}"${s.pg === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${x[1]}</button>`).join('')}</div>
+        ${s.pg === 'f' ? campo('ven', 'nome', 'Quem ficou devendo', s.form.nome, {txt: 1, ex: 'Carlos'}) + campo('ven', 'tel', 'WhatsApp, se tiver', s.form.tel, {tipo: 'tel', modo: 'tel', ex: '(11) 98888-7777', fim: 1}) + `<p class="peq nota">Fica em ${esc(f.cob.titulo)}, com o que levou. Só entra no caixa quando pagar.</p>` : '<p class="peq nota">Entra no fechar o caixa de hoje.</p>'}</section></div>
+      <div class="acoes"><button class="pri" data-a="lanFechar">${n ? 'Fechar: ' + fmt(tot) + ' ' + EM[s.pg] : 'Fechar a venda'}</button></div>`};
+}
+function estoqueTela(f) {
+  const c = cfg(f); if (!c.pratos.length) return P.comeco(f);
+  const its = itensEst(c), ac = acabando(c), cont = its.filter(x => tenho(c, x) !== null).length, i = aba(f, 'estoque');
+  const txt = 'Comprar para os lanches:\n' + ac.map(y => '- ' + y.x.nome + ': ' + (y.q <= 0 ? 'acabou' : 'tem ' + qT(y.q) + ', dá para mais ' + nLan(y.n))).join('\n');
+  return {faixa: `<p class="rot">${esc(f.menu[i][0])}</p><p class="num${ac.length ? '' : ' txt'}">${ac.length ? ac.length : !its.length ? 'Vazio' : cont ? 'Em dia' : 'Contar'}</p><p class="sub">${ac.length ? (ac.length === 1 ? 'item acabando' : 'itens acabando') + ' · ' + cont + ' de ' + its.length + ' contados' : its.length ? cont + ' de ' + its.length + (its.length === 1 ? ' item contado' : ' itens contados') : 'o estoque sai do que vai em cada lanche'}</p>${svg(f.menu[i][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="O que é contado"><h2>O que é contado</h2>${its.length ? its.map(x => { const q = tenho(c, x), baixo = q !== null && q <= minDe(c, x);
+          return `<button class="lin dia" data-a="estAbrir" data-k="${esc(ek(x))}"><span><b>${esc(x.nome)}</b><small>${q === null ? 'diga quantos você tem' : 'dá para mais ' + nLan(daPara(c, x))}</small>${baixo ? `<small><span class="chip ${q <= 0 ? 'neg' : 'al'}">${q <= 0 ? 'acabou' : 'acabando'}</span></small>` : ''}</span><span class="v">${q === null ? 'contar' : qT(q)} ›</span></button>`; }).join('') + '<p class="peq nota">Entra aqui o que vai nos lanches em unidades. Cada venda desconta sozinha; desfazer a venda devolve. O que vai em gramas não é contado.</p>'
+        : `<p class="peq nota">Nada para contar ainda. No ${esc(nomeAba(f, 'receitas'))}, diga o que vai em cada lanche em unidades (pão, hambúrguer, salsicha): cada um aparece aqui.</p>`}</section></div>
+      <div class="acoes">${ac.length ? `<a class="pri" id="est-lista" href="${esc(zap('', txt))}" target="_blank" rel="noopener">Mandar para mim a lista do que comprar</a>` : `<button class="pri" data-a="cozAba" data-id="${its.length ? 'vendas' : 'receitas'}">${its.length ? 'Ver as vendas' : 'Abrir o ' + esc(nomeAba(f, 'receitas'))}</button>`}</div>`};
+}
+function estItem(f) {
+  const s = se(), c = cfg(f), x = itensEst(c).find(y => ek(y) === s.k); if (!x) { ui.est = null; ui.ocupado = false; return estoqueTela(f); }
+  const q = tenho(c, x), fo = s.form;
+  return {compacta: true, faixa: `<button class="volta" data-a="estLista">‹ ${esc(nomeAba(f, 'estoque'))}</button><p class="rot">${esc(x.nome)}</p><p class="num${q === null ? ' txt' : ''}">${q === null ? 'Quantos tem?' : qT(q)}</p><p class="sub">${q === null ? 'conte uma vez: depois, cada venda desconta sozinha' : 'dá para mais ' + nLan(daPara(c, x)) + ' · vai em ' + nLan(x.em.size)}</p>`,
+    corpo: `<div class="lado">${q !== null ? `<section class="cartao" aria-label="Comprei"><h2>Comprei</h2>${campo('est', 'mais', 'Quantos chegaram', fo.mais, {modo: 'decimal', ex: '24', fim: 1})}<p class="peq nota">Soma ao que você já tem.</p></section>` : ''}
+      <section class="cartao" aria-label="Contagem"><h2>${q === null ? 'Contagem' : 'Contei de novo'}</h2>${campo('est', 'q', 'Tenho agora', fo.q, {modo: 'decimal', ex: '30'})}${campo('est', 'min', 'Avisar quando tiver', fo.min, {modo: 'numeric', ex: '10', dica: 'ou menos', fim: 1})}${q !== null ? '<button class="sec larga" data-a="estSalvar">Guardar a contagem</button>' : ''}</section></div>
+      <div class="acoes"><button class="pri" data-a="${q === null ? 'estSalvar' : 'estSomar'}">${q === null ? 'Guardar a contagem' : 'Somar ao estoque'}</button></div>`};
+}
+const paraVendas = msg => { ui.ven = null; ui.ocupado = false; L.render(); topo(); if (msg) L.aviso(msg); };
+const paraEstoque = msg => { ui.est = null; ui.ocupado = false; L.render(); topo(); if (msg) L.aviso(msg); };
+const numEst = t => { const x = String(t == null ? '' : t).trim().replace(',', '.'); return /^\d{1,5}(\.\d)?$/.test(x) ? +x : null; };
+const poeEst = (f, k, m) => { const e = Object.assign({}, estDe(cfg(f))); e[k] = Object.assign({}, e[k], m); grava(f, {est: e}); };
+Object.assign(A, {
+  lanInicio: () => paraVendas(),
+  lanNova: () => { ui.ven = null; const s = sv(); s.tela = 'form'; ui.ocupado = true; L.render(); topo(); },
+  lanMais: el => { const s = sv(), id = el.dataset.id; s.q[id] = Math.min(99, (s.q[id] || 0) + 1); redesenha(); },
+  lanMenos: el => { const s = sv(), id = el.dataset.id; s.q[id] = Math.max(0, (s.q[id] || 0) - 1); redesenha(); },
+  lanPg: el => { const s = sv(); s.pg = PG[el.dataset.p] ? el.dataset.p : 'd'; redesenha(); if (s.pg === 'f') focoEm('#ven-nome'); },
+  lanFechar: () => {
+    const f = L.ficha(), s = sv(), c = cfg(f), its = c.pratos.filter(p => s.q[p.id] > 0).map(p => [p.id, s.q[p.id], p.valor, Math.round(custoPrato(c, p)), p.nome]);
+    if (!its.length) return L.aviso('Toque no que saiu: cada toque é mais um lanche.');
+    const fiado = s.pg === 'f', nome = so(s.form.nome, 60), tel = lerTel(s.form.tel), total = its.reduce((t, i) => t + i[2] * i[1], 0);
+    if (fiado && !nome) { focoEm('#ven-nome'); return L.aviso('Diga quem ficou devendo.'); }
+    if (fiado && tel === null) { focoEm('#ven-tel'); return L.aviso('Confira o WhatsApp: DDD e número. Ou deixe em branco.'); }
+    const antes = new Set(acabando(c).map(y => ek(y.x))), id = novoId('ped', f), d = new Date(), hora = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    const p = {id, prof: f.id, dia: hoje(), hora, n: Math.max(Date.now(), ...vendas(f).map(v => (v.n || 0) + 1)), itens: its, total, pg: s.pg, nome: fiado ? nome : '', tel: fiado ? tel || '' : '', cob: ''};
+    if (fiado) p.cob = R.criar(f, {nome, tel: tel || '', valor: total, motivo: so(vendaTxt(c, p), 60), dia: hoje()}) || '';
+    itens.poe(id, 'ped', p); baixa(f, its, 1);
+    const novo = acabando(cfg(f)).find(y => !antes.has(ek(y.x)));
+    paraVendas('Venda anotada: ' + fmt(total) + ' ' + EM[s.pg] + '.' + (novo ? ' ' + acabT(novo) + ': ' + acabS(novo) + '.' : ''));
+  },
+  lanSel: el => { const s = sv(); s.id = s.id === el.dataset.id ? null : el.dataset.id; redesenha(); },
+  lanDesfaz: () => {
+    const f = L.ficha(), s = sv(), p = s.id && itens.pega(s.id); if (!p || !PG[p.pg] || !Array.isArray(p.itens)) return;
+    const k = p.cob && itens.pega(p.cob), pago = !!(k && k.pago); if (k && !k.pago) itens.tira(k.id);
+    baixa(f, p.itens, -1); itens.tira(p.id); s.id = null; redesenha(); L.aviso('Venda desfeita.' + (pago ? ' O fiado dela já tinha sido pago: confira em ' + f.cob.titulo + '.' : ''));
+  },
+  estLista: () => paraEstoque(),
+  estAbrir: el => { const f = L.ficha(), c = cfg(f), x = itensEst(c).find(y => ek(y) === el.dataset.k); if (!x) return; const s = se(), q = tenho(c, x); s.tela = 'item'; s.k = ek(x); s.form = {mais: '', q: q === null ? '' : qT(q), min: String(minDe(c, x))}; ui.ocupado = true; L.render(); topo(); focoEm(q === null ? '#est-q' : '#est-mais'); },
+  estSomar: () => {
+    const f = L.ficha(), s = se(), c = cfg(f), x = itensEst(c).find(y => ek(y) === s.k), n = numEst((s.form || {}).mais); if (!x) return;
+    if (n === null || !(n > 0)) { focoEm('#est-mais'); return L.aviso('Diga quantos chegaram, só com números.'); }
+    const q = Math.round(((tenho(c, x) || 0) + n) * 10) / 10; poeEst(f, s.k, {q}); paraEstoque(x.nome + ': agora tem ' + qT(q) + '.');
+  },
+  estSalvar: () => {
+    const f = L.ficha(), s = se(), c = cfg(f), x = itensEst(c).find(y => ek(y) === s.k), fo = s.form || {}, q = numEst(fo.q), min = String(fo.min == null ? '' : fo.min).trim() === '' ? 10 : numEst(fo.min); if (!x) return;
+    if (q === null) { focoEm('#est-q'); return L.aviso('Diga quantos você tem agora, só com números.'); }
+    if (min === null) { focoEm('#est-min'); return L.aviso('Diga com quantos eu devo avisar, só com números.'); }
+    poeEst(f, s.k, {q, min}); paraEstoque('Contagem guardada: ' + x.nome + ', ' + qT(q) + '.');
+  }
+});
+
 return [
   {nome: 'encomendas', entrar: () => { if (ui.enc) { ui.enc.tela = ''; ui.enc.form = null; ui.enc.id = null; ui.enc.entrega = false; } }, u: {tem, paraHoje, msg},
     tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' ? ver(f) : inicio(f); }, doDia},
@@ -357,6 +489,10 @@ return [
     tela: f => { const s = sr(); return ui.car && ui.car.tela === 'prato' && ui.car.form ? P.pratoForm(f) : s.tela === 'ver' ? recVer(f) : s.tela === 'preco' && s.form ? recPreco(f) : receitas(f); }},
   {nome: 'aComprar', tela: comprasTela},
   {nome: 'producao', entrar: () => { ui.rec = null; ui.prod = null; },
-    tela: f => { const s = sr(); return ui.car && ui.car.tela === 'prato' && ui.car.form ? P.pratoForm(f) : s.tela === 'ver' ? recVer(f) : s.tela === 'preco' && s.form ? recPreco(f) : s.tela === 'lista' ? receitas(f) : producao(f); }}
+    tela: f => { const s = sr(); return ui.car && ui.car.tela === 'prato' && ui.car.form ? P.pratoForm(f) : s.tela === 'ver' ? recVer(f) : s.tela === 'preco' && s.form ? recPreco(f) : s.tela === 'lista' ? receitas(f) : producao(f); }},
+  {nome: 'vendas', entrar: () => { ui.ven = null; }, u: {tem: temV, paraHoje: paraHojeV},
+    tela: f => sv().tela === 'form' ? vendaForm(f) : vendasInicio(f), doDia: doDiaV},
+  {nome: 'estoque', entrar: () => { ui.est = null; },
+    tela: f => { const s = se(); return s.tela === 'item' && s.form ? estItem(f) : estoqueTela(f); }}
 ];
 });
