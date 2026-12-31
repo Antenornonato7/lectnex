@@ -84,11 +84,13 @@ function vEscolher() {
 }
 function vInicio(f) {
   // a cobrança mora dentro do Dinheiro nas profissões em que ela não tem lugar próprio no menu
-  const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], exemplo = ui.tab === 0 && !mod;
+  const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], sobre = !noDin && Object.values(MODS).find(m => m.sobre && m.sobre()), exemplo = ui.tab === 0 && !mod;
   const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><span class="dir"><button class="olho" data-a="olho" aria-pressed="${OLHO}" aria-label="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}" title="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}">${svg(OLHO ? 'olhoNao' : 'olho')}</button><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}"><span>${esc(f.nome)}</span>${svg('seta')}</button></span></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
   let faixa, corpo, compacta = false;
-  if (mod) { const r = mod.tela(f); compacta = !!r.compacta; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo; }
+  if (mod) { const r = (sobre || mod).tela(f); compacta = !!r.compacta; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo;
+    // "Para hoje": só na tela inicial da profissão, nunca por cima de um formulário
+    if (!sobre && ui.tab === 0 && !ui.ocupado && MODS.parahoje && (!compacta || corpo.includes('class="tira"')) && !corpo.includes('data-f')) corpo = corpo.replace('<div class="lado">', '<div class="lado">' + MODS.parahoje.cartao(f)); }
   else if (ui.tab === 0) {
     const din = MODS.dinheiro, h = din ? din.hoje(f) : f.hoje;
     faixa = `${topo}<p class="rot">${esc(f.rot)}</p><p class="num${f.txt ? ' txt' : ''}">${esc(f.num)}</p><p class="sub">${esc(f.sub)}</p>${svg(f.menu[0][1], 'motivo')}${f.listra ? '<i class="listra"></i>' : ''}`;
@@ -304,7 +306,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('lo
 /* ---------- módulos: cada parte do menu que já funciona ---------- */
 const MODS = {};
 // a tira "hoje" (fechar o dia) que acompanha a tela inicial de cada profissão
-const tira = f => { const h = MODS.dinheiro.hoje(f); return `<button class="hoje" data-a="dinHoje"><span>${esc(h[0])}</span><b>${esc(h[1])} ›</b></button>`; };
+const tira = f => { const h = MODS.dinheiro.hoje(f); return `<div class="tira"><button class="hoje" data-a="dinHoje"><span>${esc(h[0])}</span><b>${esc(h[1])} ›</b></button>${MODS.fala && !VER ? `<button class="mic" data-a="falaAbrir" aria-label="Falar ou escrever o que você fez" title="Falar ou escrever o que você fez">${svg('mic')}</button>` : ''}</div>`; };
 const L = {F, esc, svg, itens, ui, render, save, aviso, A, VER, $, sinc, get S() { return S; }, ficha, mods: MODS, tira, banco: () => !VER && sb && uid && liberado ? {sb, uid} : null};
 (window.LX_MODULOS || []).forEach(m => [].concat(m(L)).forEach(r => { MODS[r.nome] = r; }));
 

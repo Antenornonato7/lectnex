@@ -102,6 +102,24 @@
     // Business, combinado com aceite: na prévia, os combinados enviados moram no navegador, para a página do cliente (outra página) achar
     const CMB = 'demo.business_combinados', cmbLer = () => { try { return JSON.parse(localStorage.getItem(CMB) || '[]'); } catch (e) { return []; } }, cmbPor = L => { try { localStorage.setItem(CMB, JSON.stringify(L)); } catch (e) { } };
     const uuid = () => 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
+    // Business, link de marcação: a vitrine e os pedidos também moram no navegador, com as mesmas regras da migração 0032
+    const lsLer = k => { try { return JSON.parse(localStorage.getItem('demo.' + k) || '[]'); } catch (e) { return []; } }, lsPor = (k, L) => { try { localStorage.setItem('demo.' + k, JSON.stringify(L)); } catch (e) { } };
+    function marcarRpc(nome, a) {
+        const V = lsLer('business_vitrines'), P = lsLer('business_pedidos'), agora = Date.now(), p2 = n => String(n).padStart(2, '0'), d0 = new Date(), hoje = d0.getFullYear() + '-' + p2(d0.getMonth() + 1) + '-' + p2(d0.getDate());
+        if (nome === 'lx_marcar_estado') { const p = P.find(x => x.id === a.p_pedido); return { data: p ? { id: p.id, estado: p.estado, dia: p.dia, ini: p.ini, min: p.min, servico: p.servico, nome: p.nome } : null, error: null }; }
+        const v = V.find(x => x.id === a.p_id); if (!v) return { data: null, error: null };
+        const vale = p => p.vitrine === v.id && ((p.estado === 'pedido' && agora - Date.parse(p.criado_em) < 864e5) || (p.estado === 'aceito' && p.decidido_em > v.atualizado_em));
+        if (nome === 'lx_marcar_ver') return { data: { dados: v.dados, ativo: v.ativo, atualizado_em: v.atualizado_em, ocupados: P.filter(p => vale(p) && p.dia >= hoje).map(p => [p.dia, p.ini, p.min]) }, error: null };
+        const erro = e => ({ data: { erro: e }, error: null }), nomeC = String(a.p_nome || '').replace(/\s+/g, ' ').trim().slice(0, 60), tel = String(a.p_tel || '').replace(/\D/g, ''), s = (v.dados.srv || [])[a.p_srv];
+        if (nomeC.length < 2 || !/^\d{10,11}$/.test(tel) || !s) return erro('dados'); if (!v.ativo) return erro('pausado');
+        const dur = s[1], passo = v.dados.passo || 30, quando = new Date(+a.p_dia.slice(0, 4), +a.p_dia.slice(5, 7) - 1, +a.p_dia.slice(8), 0, a.p_ini).getTime();
+        if ((v.dados.modo !== 'dia' && a.p_ini % passo) || quando < agora + (v.dados.antes || 0) * 6e4 || !((v.dados.dias || {})[a.p_dia] || []).some(b => b[0] <= a.p_ini && a.p_ini + dur <= b[1])) return erro('fora');
+        const esp = P.filter(p => p.vitrine === v.id && p.estado === 'pedido' && agora - Date.parse(p.criado_em) < 864e5);
+        if (esp.length >= 12 || P.filter(p => p.vitrine === v.id && agora - Date.parse(p.criado_em) < 36e5).length >= 20) return erro('cheio'); if (esp.filter(p => p.tel === tel).length >= 2) return erro('repetido');
+        if (P.some(p => vale(p) && p.dia === a.p_dia && p.ini < a.p_ini + dur && a.p_ini < p.ini + p.min)) return erro('ocupado');
+        const n = { id: uuid(), vitrine: v.id, user_id: 'demo', dia: a.p_dia, ini: a.p_ini, min: dur, servico: String(s[0]).slice(0, 80), valor: s[2] || 0, nome: nomeC, tel, estado: 'pedido', criado_em: new Date().toISOString(), decidido_em: null };
+        P.push(n); lsPor('business_pedidos', P); return { data: { id: n.id, estado: 'pedido', dia: n.dia, ini: n.ini, min: n.min, servico: n.servico, nome: n.nome }, error: null };
+    }
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
         const exec = () => {
@@ -109,6 +127,13 @@
                 let T = cmbLer(); const casa = x => st.filtros.every(([k, v]) => k === 'user_id' || String(x[k]) === String(v));
                 if (st.op === 'insert') { const n = Object.assign({ id: uuid(), aceito_em: null, aceito_por: null, criado_em: new Date().toISOString() }, st.dados); if (new URLSearchParams(location.search).get('semcomb')) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.business_combinados' in the schema cache" } }; T.push(n); cmbPor(T); return { data: st.uma ? n : [n], error: null }; }
                 if (st.op === 'delete') { cmbPor(T.filter(x => !casa(x))); return { data: null, error: null }; }
+                return { data: T.filter(casa), error: null };
+            }
+            if (tabela === 'business_vitrines' || tabela === 'business_pedidos') {
+                let T = lsLer(tabela); const casa = x => st.filtros.every(([k, v]) => k === 'user_id' || String(x[k]) === String(v)), agora = new Date().toISOString();
+                if (st.op === 'insert') { if (new URLSearchParams(location.search).get('semlink')) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.business_vitrines' in the schema cache" } }; const n = Object.assign({ id: uuid(), user_id: 'demo', ativo: true, atualizado_em: agora, criado_em: agora }, st.dados); T.push(n); lsPor(tabela, T); return { data: st.uma ? n : [n], error: null }; }
+                if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados, tabela === 'business_vitrines' ? { atualizado_em: agora } : { decidido_em: agora })); lsPor(tabela, T); return { data: null, error: null }; }
+                if (st.op === 'delete') { const sai = T.filter(casa).map(x => x.id); lsPor(tabela, T.filter(x => !casa(x))); if (tabela === 'business_vitrines') lsPor('business_pedidos', lsLer('business_pedidos').filter(p => !sai.includes(p.vitrine))); return { data: null, error: null }; }
                 return { data: T.filter(casa), error: null };
             }
             const T = DB[tabela] = DB[tabela] || [];
@@ -140,11 +165,11 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
                     mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome, args) => nome === 'lx_combinado_ver' || nome === 'lx_combinado_aceitar' ? (() => {
+                rpc: async (nome, args) => nome.startsWith('lx_marcar_') ? marcarRpc(nome, args || {}) : nome === 'lx_combinado_ver' || nome === 'lx_combinado_aceitar' ? (() => {
                     const T = cmbLer(), c = T.find(x => x.id === (args || {}).p_id); if (!c) return { data: null, error: null };
                     if (nome === 'lx_combinado_aceitar' && !c.aceito_em) { c.aceito_em = new Date().toISOString(); c.aceito_por = String(args.p_nome || '').replace(/\s+/g, ' ').trim().slice(0, 60); cmbPor(T); }
                     return { data: nome === 'lx_combinado_ver' ? { dados: c.dados, versao: c.versao, aceito_em: c.aceito_em, aceito_por: c.aceito_por, atual: !T.some(n => n.ref === c.ref && n.versao > c.versao) } : { aceito_em: c.aceito_em, aceito_por: c.aceito_por }, error: null };
-                })() : ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], cmbPor([]), 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                })() : ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], cmbPor([]), lsPor('business_vitrines', []), lsPor('business_pedidos', []), 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {
