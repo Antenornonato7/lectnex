@@ -6,7 +6,7 @@ Falha de prévia não pode mandar e-mail ao Antenor: o Gmail dele recebe só fal
 
 - **Jeito curto:** `scripts/previa.sh testes` (ou `previa [partes]`, ou `zizmor`) dispara na branch em que você está, segue o repasse,
   espera o robô e mostra o resultado de cada parte. Saída 0 = passou, 1 = falhou, 3 = não rodou, 4 = ainda rodando. A bateria leva uns
-  15 min: rode em segundo plano se o seu terminal corta antes, ou continue depois com `scripts/previa.sh --resultado testes`.
+  7 min: rode em segundo plano se o seu terminal corta antes, ou continue depois com `scripts/previa.sh --resultado testes`.
   O resto desta lista é o que o script faz, para quando for preciso fazer na mão.
 - **Bateria do site e do PRO:** dispare `testes.yml` na sua branch (`workflow_dispatch`). São quatro partes ao mesmo tempo, `Site público`,
   `Lectnex PRO · acesso e contas`, `Lectnex PRO · telas` e `Lectnex Business`: uma falha de um lado não esconde os outros, e só vale como
