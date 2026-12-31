@@ -3,6 +3,12 @@
 // Uso: node tests/pro/noticias.cjs http://localhost:8770 [pasta-prints]
 const pw = require('playwright'), path = require('node:path'), NT = require('../../pro/mod-noticias.js'), F = require('./fixtures/noticias-3012.json'), MX = require('../../pro/mod-mexe.js'), Q = require('./fixtures/fora-3012.json');
 const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3];
+// Os 2 min passam com o relógio pulando (fastForward), não correndo (runFor): a página desiste do noticiário ao vivo em 9 s e da reserva em
+// 12 s, e com o relógio correndo esses prazos venciam em milésimos de tempo real. O pedido era cancelado antes de a resposta voltar, às
+// vezes antes de chegar ao contador deste teste, e a conferência falhava sem a página ter problema (mesma corrida de tests/dados_frescos.cjs,
+// 30/12/2026). O pulo dispara cada relógio vencido uma vez, já na hora nova, e o prazo da página passa a contar em tempo real.
+// chega() espera a condição (olha a cada 25 ms) em vez de uma pausa fixa.
+const chega = async (p, f, ms = 4000) => { for (const t0 = Date.now(); !(await f()) && Date.now() - t0 < ms;) await p.waitForTimeout(25); return !!(await f()); };
 const falhas = [], ver = (c, m, d) => { console.log((c ? 'ok   ' : 'ERRO ') + m + (!c && d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : '')); if (!c) falhas.push(m); };
 /* ---- a lista, sem navegador */
 {
@@ -55,7 +61,7 @@ async function perfil([nome, motor, opt]) {
     // chega notícia nova sem mexer na página
     if (!cel) await p.click('[data-nc-voz]'); else await p.tap('[data-nc-voz]');
     v(await p.locator('[data-nc-voz][aria-pressed=true]').count() === 1, 'liga a voz');
-    E.corpo = F.depois; await p.clock.runFor(125e3); await p.waitForTimeout(800);
+    E.corpo = F.depois; await p.clock.fastForward(125e3); await chega(p, () => p.locator('.nc-i.urg').count()); await p.waitForTimeout(800);   // a pausa é só para a Central, que se refaz depois do pulo, assentar
     const urg = await p.evaluate(() => [...document.querySelectorAll('.nc-i.urg')].map(e => e.innerText)); v(urg.length >= 1 && /AGORA/.test(urg[0]) && /DIs fecham/.test(urg.join()), 'notícia nova de alto impacto entra sozinha, em vermelho', urg);
     const fala = await p.evaluate(() => window.__fala); v(fala.length === 2 && /Voz ligada/.test(fala[0][1]) && /InfoMoney\. DIs fecham/.test(fala[1][1]) && fala[1][0] === 'pt-BR', 'a voz lê só a nova de alto impacto', fala);
     v(await p.locator('.nc-nova').count() >= 1, 'as outras novas levam a marca NOVA'); await passa(p, 'com notícia nova'); await foto(p, '1-noticias'); await foto(p, '0-central', 'body');
@@ -75,8 +81,8 @@ async function perfil([nome, motor, opt]) {
     const li = await p.evaluate(() => [...document.querySelectorAll('.nc-ac a')].map(a => [a.target, a.rel, a.protocol])); v(li.length === 0 || li.every(x => x[0] === '_blank' && /noopener/.test(x[1]) && x[2] === 'https:'), 'a matéria abre em outra aba', li);
     if (cel) { const s = await p.evaluate(() => { const e = document.querySelector('#nc .seg'); return [e.scrollWidth, e.clientWidth]; }); v(s[0] <= s[1] + 1, 'os cinco filtros cabem na tela', s); }
     // a voz continua nas outras telas; sem voz, sair da Central para de buscar
-    await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); let n0 = E.pedidos; await p.clock.runFor(125e3); await p.waitForTimeout(300); v(E.pedidos > n0, 'com a voz ligada, segue lendo nas outras telas');
-    await p.evaluate(() => { location.hash = '#/central'; }); await p.clock.runFor(2000); await p.waitForTimeout(500); await p.click('[data-nc-voz]'); await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); n0 = E.pedidos; await p.clock.runFor(125e3); await p.waitForTimeout(300); v(E.pedidos === n0, 'com a voz desligada, para fora da Central', [n0, E.pedidos]);
+    await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); let n0 = E.pedidos; await p.clock.fastForward(125e3); v(await chega(p, () => E.pedidos > n0), 'com a voz ligada, segue lendo nas outras telas', [n0, E.pedidos]);
+    await p.evaluate(() => { location.hash = '#/central'; }); await p.clock.runFor(2000); await p.waitForTimeout(500); await p.click('[data-nc-voz]'); await p.evaluate(() => { location.hash = '#/diario'; }); await p.clock.runFor(2000); await p.waitForTimeout(300); n0 = E.pedidos; await p.clock.fastForward(125e3); v(!(await chega(p, () => E.pedidos > n0, 1000)), 'com a voz desligada, para fora da Central', [n0, E.pedidos]);
     if (!cel) { await p.evaluate(() => { location.hash = '#/central'; }); await p.clock.runFor(2000); await p.waitForTimeout(400); await p.evaluate(() => { document.documentElement.dataset.tema = 'claro'; document.documentElement.dataset.visual = ''; }); await foto(p, '5-claro'); }
     await p.context().close();
     // sem o noticiário ao vivo: usa a reserva do site; sem nada: avisa e tenta de novo
