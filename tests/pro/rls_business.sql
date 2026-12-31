@@ -44,6 +44,8 @@ insert into public.pro_autorizados (email) values ('ela@gmail.com');
 \i supabase/migrations/0030_business.sql
 \i supabase/migrations/0031_business_combinados.sql
 \i supabase/migrations/0031_business_combinados.sql
+\i supabase/migrations/0032_business_marcar.sql
+\i supabase/migrations/0032_business_marcar.sql
 
 create function pg_temp.espera_erro(sql text, rotulo text) returns void language plpgsql as $$
 begin execute sql; raise exception 'FALHOU: % (deveria ser bloqueado)', rotulo;
@@ -161,5 +163,77 @@ select pg_temp.espera('select count(*)::text from public.business_combinados whe
 select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '2', 'apagar tudo leva também os combinados enviados');
 reset role;
 select pg_temp.espera('select count(*)::text from public.business_combinados', '0', 'nenhum combinado sobrou');
+
+-- 7. link de marcação (migração 0032): o dono publica a vitrine; quem tem o link vê só horário livre e pede;
+--    ninguém lê tabela sem login; pedido falso, em massa ou em cima de outro é recusado
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_vitrines (id, prof, dados) values (''aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'', ''manicure'', ''{}'')', 'dono escolher o segredo do link de marcação');
+insert into public.business_vitrines (prof, dados) values ('cabeleireiro', jsonb_build_object('v', 1, 'prof', 'cabeleireiro', 'de', 'Studio da Ana', 'tel', '11912345678', 'modo', 'hora', 'passo', 30, 'antes', 120,
+    'srv', jsonb_build_array(jsonb_build_array('Escova', 60, 8000), jsonb_build_array('Coloração', 120, 22000)),
+    'dias', jsonb_build_object((current_date + 3)::text, jsonb_build_array(jsonb_build_array(540, 720), jsonb_build_array(840, 1080)))));
+select id as vid from public.business_vitrines \gset
+select (current_date + 3)::text as d3 \gset
+select pg_temp.espera_erro('insert into public.business_vitrines (prof, dados) values (''cabeleireiro'', ''{}'')', 'dois links para a mesma profissão');
+select pg_temp.espera_erro(format('insert into public.business_pedidos (vitrine, user_id, dia, ini, min, servico, nome, tel) values (%L, ''11111111-1111-1111-1111-111111111111'', current_date + 3, 540, 60, ''x'', ''Eu'', ''11999990000'')', :'vid'), 'dono criar pedido direto na tabela');
+select pg_temp.espera_erro('update public.business_vitrines set user_id = ''55555555-5555-5555-5555-555555555555''', 'dono passar o link para outra conta');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.business_vitrines', 'visitante ler a tabela de links');
+select pg_temp.espera_erro('select count(*) from public.business_pedidos', 'visitante ler a tabela de pedidos');
+select pg_temp.espera_erro(format('insert into public.business_pedidos (vitrine, user_id, dia, ini, min, servico, nome, tel) values (%L, ''11111111-1111-1111-1111-111111111111'', current_date + 3, 540, 60, ''x'', ''Eu'', ''11999990000'')', :'vid'), 'visitante criar pedido direto na tabela');
+select pg_temp.espera('select coalesce(public.lx_marcar_ver(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'')::text, ''nada'')', 'nada', 'link errado não mostra agenda nenhuma');
+select pg_temp.espera('select coalesce(public.lx_marcar_pedir(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'', current_date + 3, 540, 0, ''Alguém'', ''11999990000'')::text, ''nada'')', 'nada', 'link errado não aceita pedido');
+select pg_temp.espera(format('select public.lx_marcar_ver(%L) -> ''dados'' ->> ''de''', :'vid'), 'Studio da Ana', 'com o link, o cliente vê a vitrine sem login');
+select pg_temp.espera(format('select public.lx_marcar_ver(%L) ->> ''ocupados''', :'vid'), '[]', 'sem pedido, nada aparece como tomado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 540, 0, '' '', ''11999990000'') ->> ''erro''', :'vid'), 'dados', 'pedido sem nome é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 540, 0, ''Bia'', ''123'') ->> ''erro''', :'vid'), 'dados', 'pedido com telefone errado é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 540, 9, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'dados', 'serviço que não está na vitrine é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 750, 0, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'fora', 'horário fora dos livres é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 690, 0, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'fora', 'serviço que não cabe no buraco é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 545, 0, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'fora', 'horário quebrado (fora do passo) é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 9, 540, 0, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'fora', 'dia que não está na vitrine é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date - 1, 540, 0, ''Bia'', ''11999990000'') ->> ''erro''', :'vid'), 'fora', 'dia que já passou é recusado');
+select public.lx_marcar_pedir(:'vid', current_date + 3, 540, 0, '  Bia   Lima ', '(11) 99999-0000') ->> 'id' as pid \gset
+select pg_temp.espera(format('select public.lx_marcar_estado(%L) ->> ''estado''', :'pid'), 'pedido', 'o cliente pede e fica esperando a resposta');
+select pg_temp.espera(format('select public.lx_marcar_estado(%L) ->> ''nome''', :'pid'), 'Bia Lima', 'o nome entra limpo');
+select pg_temp.espera(format('select public.lx_marcar_ver(%L) ->> ''ocupados''', :'vid'), format('[["%s", 540, 60]]', :'d3'), 'o horário pedido aparece tomado, sem nome nem telefone');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 540, 0, ''Carla'', ''11988880000'') ->> ''erro''', :'vid'), 'ocupado', 'segundo cliente no mesmo horário é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 570, 0, ''Carla'', ''11988880000'') ->> ''erro''', :'vid'), 'ocupado', 'pedido que encosta em outro também é recusado');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 840, 1, ''Carla'', ''11988880000'') ->> ''servico''', :'vid'), 'Coloração', 'outro horário livre entra, com o serviço da vitrine');
+select pg_temp.espera(format('select (public.lx_marcar_pedir(%L, current_date + 3, 600, 0, ''Bia Lima'', ''11999990000'') ->> ''erro'') is null', :'vid'), 'true', 'o mesmo telefone pode ter dois pedidos esperando');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 660, 0, ''Bia Lima'', ''11999990000'') ->> ''erro''', :'vid'), 'repetido', 'o terceiro pedido do mesmo telefone é recusado');
+select pg_temp.espera('select coalesce(public.lx_marcar_estado(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'')::text, ''nada'')', 'nada', 'código de pedido errado não mostra nada');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"55555555-5555-5555-5555-555555555555","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select count(*)::text from public.business_vitrines', '0', 'liberada não vê o link do dono');
+select pg_temp.espera('select count(*)::text from public.business_pedidos', '0', 'liberada não vê os pedidos do dono');
+select pg_temp.espera('with d as (update public.business_pedidos set estado = ''aceito'' returning 1) select count(*)::text from d', '0', 'liberada não aceita pedido do dono');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_vitrines (prof, dados) values (''manicure'', ''{}'')', 'intruso criar link de marcação');
+select pg_temp.espera('select count(*)::text from public.business_pedidos', '0', 'intruso não vê pedido nenhum');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select count(*)::text from public.business_pedidos where estado = ''pedido''', '3', 'o dono vê os três pedidos');
+select pg_temp.espera_erro('update public.business_pedidos set nome = ''Outro''', 'dono trocar o nome de quem pediu');
+select pg_temp.espera(format('with d as (update public.business_pedidos set estado = ''aceito'' where id = %L returning 1) select count(*)::text from d', :'pid'), '1', 'o dono aceita um pedido');
+select pg_temp.espera(format('select public.lx_marcar_estado(%L) ->> ''estado''', :'pid'), 'aceito', 'o cliente vê que foi aceito');
+select pg_temp.espera(format('select jsonb_array_length(public.lx_marcar_ver(%L) -> ''ocupados'')::text', :'vid'), '3', 'o aceito segue tomado até a agenda nova ser publicada');
+update public.business_vitrines set dados = jsonb_set(dados, array['dias', (current_date + 3)::text], '[[600, 720], [840, 1080]]'::jsonb);
+select pg_temp.espera(format('select jsonb_array_length(public.lx_marcar_ver(%L) -> ''ocupados'')::text', :'vid'), '2', 'publicada a agenda nova, o aceito sai da lista de pedidos (já está fora dos livres)');
+update public.business_vitrines set ativo = false;
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 3, 960, 0, ''Duda'', ''11977770000'') ->> ''erro''', :'vid'), 'pausado', 'link pausado não recebe pedido');
+reset role;
+-- em massa: com o link ligado de novo, depois de 12 esperando o link para de receber
+update public.business_vitrines set ativo = true, dados = jsonb_set(dados, '{dias}', (select jsonb_object_agg((current_date + g)::text, '[[480, 1200]]'::jsonb) from generate_series(4, 8) g));
+delete from public.business_pedidos;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera(format('select count(*)::text from generate_series(0, 13) g where (public.lx_marcar_pedir(%L, current_date + 4 + g / 6, 480 + (g %% 6) * 60, 0, ''Robô '' || g, ''119'' || lpad(g::text, 8, ''0'')) ->> ''erro'') is null', :'vid'), '12', 'de 14 pedidos seguidos, só 12 entram');
+select pg_temp.espera(format('select public.lx_marcar_pedir(%L, current_date + 8, 480, 0, ''Mais um'', ''11955550000'') ->> ''erro''', :'vid'), 'cheio', 'com 12 esperando, o link para de receber');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '1', 'apagar tudo leva o link');
+reset role;
+select pg_temp.espera('select (select count(*) from public.business_vitrines)::text || (select count(*) from public.business_pedidos)::text', '00', 'nenhum link nem pedido sobrou');
 
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

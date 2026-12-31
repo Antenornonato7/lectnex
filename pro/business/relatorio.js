@@ -82,7 +82,7 @@ Object.assign(A, {
   relCopia: () => { const e = L.$('#rel-msg'); if (e) copiar(e.innerText, 'Relatório copiado'); }
 });
 return [
-  {nome: 'vence', ativo: () => !!(ui.ven && ui.ven.tela), entrar: () => { ui.ven = null; }, tela: f => sv().tela === 'form' && sv().form ? venForm(f) : venLista(f), u: {perto}},
+  {nome: 'vence', ativo: () => !!(ui.ven && ui.ven.tela), entrar: () => { ui.ven = null; }, tela: f => sv().tela === 'form' && sv().form ? venForm(f) : venLista(f), u: {perto, lista, faltam}},
   {nome: 'relatorio', ativo: () => !!(ui.rel && ui.rel.tela), entrar: () => { ui.rel = null; }, tela: relTela}
 ];
 });

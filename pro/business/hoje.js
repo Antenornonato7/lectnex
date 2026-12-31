@@ -1,0 +1,217 @@
+/* Lectnex Business · "Para hoje" e "Falar".
+   - parahoje: a tela inicial mostra o que o Business já sabe que precisa ser feito hoje, cada coisa com um botão: responder
+     pedido do link, avisar quem vem amanhã, fechar o dia de ontem, cobrar quem deve, chamar quem está na hora de voltar,
+     o que é da profissão (retoque da cor, pacote acabando, sacola vencida, marmitas de amanhã, material da obra) e o que vence.
+     Nada é mandado sozinho: o botão abre o WhatsApp com a mensagem pronta. "Chamar" e "Perguntar" somem por uns dias depois do toque
+     (registro 'fer' hj-<profissão>, campo adia).
+   - fala: a pessoa fala ou escreve ("fiz três cortes, 150 no Pix, gastei 20 de lâmina") e o Business mostra o que entendeu
+     antes de guardar. A voz vira texto no próprio navegador (sem serviço pago); a conta é feita aqui, sem IA. */
+(window.LX_MODULOS = window.LX_MODULOS || []).push(function (L) {
+'use strict';
+const {esc, svg, itens, ui, A} = L, D = L.mods.dinheiro, U = D.u, {fmt, hoje, ontem, iso, deISO, diaCurto, ehData, p2, idDia, sabe, sobra, qtdTxt} = U, R = L.mods.receber;
+const {zap, so, doProf, ESTADOS, ddmm} = R.u;
+const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
+const mais = (dia, n) => { const d = deISO(dia); d.setDate(d.getDate() + n); return iso(d); }, dias = (a, b) => Math.round((deISO(b) - deISO(a)) / 864e5);
+const primeiro = n => (n || '').trim().split(' ')[0], chave = n => (n || '').trim().toLowerCase();
+const emMin = h => +h.slice(0, 2) * 60 + +h.slice(3), hm = h => (h || '').replace(/^0/, '');
+const ha = n => n === 0 ? 'hoje' : n === 1 ? 'ontem' : 'há ' + n + ' dias';
+const aba = (f, nome) => f.menu.findIndex(m => m[4] === nome);
+
+/* ================= para hoje ================= */
+const adias = f => (itens.pega('hj-' + f.id) || {}).adia || {};
+const adiado = (f, k) => (adias(f)[k] || '') > hoje();
+const adia = (f, k, n) => { const a = {}, h = hoje(); Object.entries(adias(f)).forEach(([x, ate]) => { if (ate > h) a[x] = ate; }); a[k] = mais(h, n); itens.poe('hj-' + f.id, 'fer', {id: 'hj-' + f.id, prof: f.id, adia: a}); };
+const VOLTA = {cabeleireiro: 40, barbeiro: 25, manicure: 20, esteticista: 30, professor: 10, diarista: 16};   // dias sem vir até eu sugerir chamar
+const livresFrase = f => f.ag && L.mods.agenda ? L.mods.agenda.u.livresTxt(f).replace(/^Oi! /, '').replace(/\n\nQual fica melhor para você\?$/, '') : '';
+
+function lista(f) {
+  const r = [], h = hoje(), am = mais(h, 1), w = f.ag, M = L.mods, poe = x => r.push(x);
+  // 1. pedidos que chegaram pelo link de marcação
+  if (M.link) M.link.u.pedidos(f).forEach(p => poe({g: 'Responder', t: p.nome + ' quer ' + M.link.u.quando(p), s: p.servico + ' · pediu pelo link', rot: 'Ver', a: 'lkPedido', id: p.id}));
+  // 1b. vagou um horário e alguém da lista de espera pode querer
+  if (M.vaga && w) M.vaga.u.abertas(f).forEach(v => { const n = M.vaga.u.quem(f, v).length; poe({g: 'Chamar', t: 'Vagou ' + M.vaga.u.qd(f, v), s: (n === 1 ? '1 pessoa' : n + ' pessoas') + ' na lista de espera', rot: 'Chamar', a: 'vgVaga', id: v.id}); });
+  // 2. quem vem amanhã e ainda não foi avisado
+  if (w && M.agenda) doProf('marc', f).filter(m => m.dia === am && !m.st && !m.avisado && !m.conf).sort((a, b) => a.hora < b.hora ? -1 : 1).forEach(m => poe({g: 'Confirmar', t: 'Avisar ' + primeiro(m.nome), s: 'amanhã' + (w.dur >= 480 && m.min >= 480 ? '' : ' às ' + hm(m.hora)) + (m.oque ? ' · ' + m.oque : ''), rot: 'Avisar', href: zap(m.tel, M.agenda.u.confirma(m, w).replace(/\u00A0/g, ' ')), a: 'agAvisou', id: m.id}));
+  // 3. ontem ficou sem fechar e eu já sei de alguma coisa
+  if (!itens.pega(idDia(f, ontem()))) { const k = sabe(f, ontem()); if (k.ent || k.qtd) poe({g: 'Fechar', t: 'Ontem ficou sem fechar', s: 'já sei de ' + k.txt.join(', '), rot: 'Fechar', a: 'hjOntem'}); }
+  // 4. quem deve há 3 dias ou mais (e não foi lembrado nos últimos 3)
+  doProf('cob', f).filter(c => !c.pago && c.valor > 0 && ehData(c.dia || '') && dias(c.dia, h) >= 3 && !(c.lemb && dias(c.lemb, h) < 3)).sort((a, b) => a.dia < b.dia ? -1 : 1).slice(0, 6)
+    .forEach(c => poe({g: 'Cobrar', t: 'Cobrar ' + primeiro(c.nome) + ' · ' + fmt(c.valor), s: (c.motivo ? c.motivo + ' · ' : '') + ha(dias(c.dia, h)), rot: 'Cobrar', href: zap(c.tel, R.u.mensagem(c).replace(/\u00A0/g, ' ')), a: 'hjCobrou', id: c.id}));
+  // 5. o que é de cada profissão
+  const marcado = n => doProf('marc', f).some(m => chave(m.nome) === chave(n) && m.dia >= h && !m.st), comCor = {};
+  if (f.id === 'cabeleireiro' && M.cores) doProf('cor', f).forEach(c => { const d = M.cores.u.retoque(f, c); if (!d || d > mais(h, 7) || marcado(c.nome) || adiado(f, 'rt-' + c.id)) return; comCor[chave(c.nome)] = 1;
+    poe({g: 'Chamar', t: 'Retoque da cor · ' + primeiro(c.nome), s: d < h ? 'passou do dia ' + ddmm(d) : d === h ? 'é hoje' : 'dia ' + ddmm(d), rot: 'Chamar', href: zap(c.tel, 'Oi, ' + primeiro(c.nome) + '! Está chegando a hora do retoque da cor. ' + (livresFrase(f) || 'Quer marcar?')), a: 'hjAdia', id: 'rt-' + c.id, d: 7}); });
+  if (M.saldo && M.saldo.u.acabando) M.saldo.u.acabando(f).filter(a => !adiado(f, 'pc-' + chave(a.nome))).forEach(a => poe({g: 'Renovar', t: 'Pacote · ' + primeiro(a.nome), s: a.txt, rot: 'Ver', a: 'hjSaldo', id: a.nome}));
+  // roupas: a sacola que passou do dia já está na própria tela de Sacolas, com o botão de lembrar; aqui seria repetir
+  if (f.id === 'marmita') { const n = doProf('ped', f).filter(p => p.dia === am).reduce((s, p) => s + (p.itens || []).reduce((x, i) => x + (+i[1] || 0), 0), 0); if (n) poe({g: 'Comprar', t: n + (n === 1 ? ' marmita' : ' marmitas') + ' para amanhã', s: 'a lista de compras já está somada', rot: 'Compras', a: 'hjAba', id: 'compras'}); }
+  if (f.id === 'pedreiro') { const n = doProf('mat', f).filter(m => !m.st).length; if (n) poe({g: 'Comprar', t: 'Material · falta comprar ' + n + (n === 1 ? ' item' : ' itens'), s: 'a lista está em Material', rot: 'Ver', a: 'hjAba', id: 'material'}); }
+  // 6. quem está na hora de voltar: a última vez foi há tantos dias e não há nada marcado
+  if (VOLTA[f.id]) { const N = VOLTA[f.id], u = {}, tel = {}; doProf('cli', f).forEach(c => { if (c.tel) tel[chave(c.nome)] = c.tel; });
+    doProf('marc', f).concat(itens.lista('fila').filter(x => x.prof === f.id)).forEach(m => { if (m.st !== 'feito' || !m.nome || !ehData(m.dia || '')) return; const k = chave(m.nome); if (m.tel) tel[k] = m.tel; if (!u[k] || m.dia > u[k].dia) u[k] = m; });
+    Object.entries(u).map(([k, m]) => ({k, m, n: dias(m.dia, h)})).filter(x => x.n >= N && x.n <= N + 45 && tel[x.k] && !comCor[x.k] && !marcado(x.m.nome) && !adiado(f, 'vt-' + x.k)).sort((a, b) => a.n - b.n).slice(0, 3)
+      .forEach(x => poe({g: 'Chamar', t: primeiro(x.m.nome) + ' não vem há ' + x.n + ' dias', s: 'última vez: ' + (x.m.oque ? x.m.oque + ', ' : '') + ddmm(x.m.dia), rot: 'Chamar', href: zap(tel[x.k], 'Oi, ' + primeiro(x.m.nome) + '! Tudo bem? Já faz ' + x.n + ' dias da última vez. ' + (livresFrase(f) || 'Quer marcar?')), a: 'hjAdia', id: 'vt-' + x.k, d: 14})); }
+  // 7. combinado ou orçamento mandado há 2 dias ou mais, sem aceite
+  doProf('comb', f).filter(c => c.link && c.enviado && !(c.aceito && c.aceito.v === c.versao) && !/^Sacola para provar/.test(c.titulo || '') && (Date.now() - Date.parse(c.enviado)) / 864e5 >= 2 && !adiado(f, 'cm-' + c.id)).slice(0, 3)
+    .forEach(c => poe({g: 'Perguntar', t: f.comb.um[0].toUpperCase() + f.comb.um.slice(1) + ' sem resposta · ' + primeiro(c.nome), s: (c.titulo ? c.titulo + ' · ' : '') + 'mandado ' + ha(Math.floor((Date.now() - Date.parse(c.enviado)) / 864e5)), rot: 'Perguntar',
+      href: zap(c.tel, 'Oi, ' + primeiro(c.nome) + '! Conseguiu ver ' + f.comb.o + ' ' + f.comb.um + '? ' + new URL('combinado/#c=' + c.link, location.origin + location.pathname).href), a: 'hjAdia', id: 'cm-' + c.id, d: 3}));
+  // 8. o que vence em até 7 dias (ou já venceu)
+  if (M.vence) M.vence.u.lista(f).filter(x => M.vence.u.faltam(x.dia) <= 7).slice(0, 3).forEach(x => { const n = M.vence.u.faltam(x.dia); poe({g: 'Vence', t: x.nome + (n < 0 ? ' venceu' : n === 0 ? ' vence hoje' : n === 1 ? ' vence amanhã' : ' vence em ' + n + ' dias'), s: 'dia ' + ddmm(x.dia), rot: 'Ver', a: 'venAbrir'}); });
+  return r;
+}
+const linha = x => `<div class="lin"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.href ? `<a class="sec" data-a="${x.a}" data-id="${esc(x.id || '')}"${x.d ? ` data-d="${x.d}"` : ''} href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.rot)}</a>` : `<button class="sec" data-a="${x.a}" data-id="${esc(x.id || '')}">${esc(x.rot)}</button>`}</div>`;
+function cartao(f) {
+  if (L.VER) return ''; const l = lista(f); if (!l.length) return '';
+  return `<section class="cartao parahoje" aria-label="Para hoje"><h2>Para hoje · ${l.length}</h2>${l.slice(0, 3).map(linha).join('')}${l.length > 3 ? `<button class="link" data-a="hjTudo">Ver ${l.length === 4 ? 'a outra' : 'as outras ' + (l.length - 3)}</button>` : ''}</section>`;
+}
+function tudo(f) {
+  const l = lista(f), g = []; l.forEach(x => { const k = g.find(y => y[0] === x.g); if (k) k[1].push(x); else g.push([x.g, [x]]); });
+  return {compacta: true, faixa: `<button class="volta" data-a="hjSair">‹ ${esc(f.menu[0][0])}</button><p class="rot">Para hoje</p><p class="num${l.length ? '' : ' txt'}">${l.length || 'Tudo em dia'}</p><p class="sub">${l.length ? (l.length === 1 ? 'coisa' : 'coisas') + ' com um toque cada' : 'Nada esperando por você.'}</p>`,
+    corpo: `<div class="lado">${g.map(([n, xs]) => `<section class="cartao" aria-label="${esc(n)}"><h2>${esc(n)}</h2>${xs.map(linha).join('')}</section>`).join('') || '<section class="cartao"><p>Quando houver alguém para avisar, cobrar ou chamar, aparece aqui.</p></section>'}</div>
+      <div class="acoes"><button class="pri" data-a="hjSair">Voltar</button></div>`};
+}
+const depois = () => setTimeout(() => { if (!ui.ocupado) L.render(); }, 600);   // o WhatsApp abre em outra aba; a lista se arruma logo depois
+Object.assign(A, {
+  hjTudo: () => { ui.hj = {tela: 'tudo'}; L.render(); topo(); },
+  hjSair: () => { ui.hj = null; L.render(); topo(); },
+  hjCobrou: el => { const c = itens.pega(el.dataset.id); if (c) itens.poe(c.id, 'cob', Object.assign({}, c, {lemb: hoje()})); depois(); },
+  hjAdia: el => { adia(L.ficha(), el.dataset.id, +el.dataset.d || 7); depois(); },
+  hjOntem: () => { const f = L.ficha(); ui.hj = null; U.abrir(f, ontem()); },
+  hjAba: el => { const i = aba(L.ficha(), el.dataset.id); if (i >= 0) A.tab({dataset: {i: String(i)}}); },
+  hjSaldo: el => { const i = aba(L.ficha(), 'saldo'); if (i < 0) return; A.tab({dataset: {i: String(i)}}); if (A.salAbrir) A.salAbrir({dataset: {n: el.dataset.id}}); }
+});
+
+/* ================= falar ou escrever ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const fs = () => ui.fala || (ui.fala = {tela: '', form: {txt: ''}, ouvindo: false});
+ESTADOS.fala = () => ui.fala;
+const sem = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const NUM = {zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
+  vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, trezentas: 300, quatrocentos: 400, quatrocentas: 400, quinhentos: 500, quinhentas: 500,
+  seiscentos: 600, seiscentas: 600, setecentos: 700, setecentas: 700, oitocentos: 800, oitocentas: 800, novecentos: 900, novecentas: 900};
+// "cento e cinquenta" vira "150"; "mil e duzentos" vira "1200". O resto do texto fica como está.
+function algarismos(t) {
+  const p = t.split(/\s+/), r = []; let i = 0;
+  const vale = w => w === 'mil' || Object.prototype.hasOwnProperty.call(NUM, w);
+  while (i < p.length) {
+    const w = p[i].replace(/[.,;!?]+$/, ''); if (!vale(w) || ((w === 'um' || w === 'uma') && !(p[i + 1] && /^(real|reais|conto|pila|e$|mil)/.test(p[i + 1])) && !QTDW.test(p[i + 1] || ''))) { r.push(p[i]); i++; continue; }
+    let total = 0, cur = 0, fim = '';
+    while (i < p.length) { const x = p[i].replace(/[.,;!?]+$/, ''), pont = p[i].slice(x.length);
+      if (x === 'mil') { total += (cur || 1) * 1000; cur = 0; } else if (Object.prototype.hasOwnProperty.call(NUM, x)) cur += NUM[x]; else if (x === 'e' && !pont && p[i + 1] && vale(p[i + 1].replace(/[.,;!?]+$/, ''))) { i++; continue; } else break;
+      i++; if (pont) { fim = pont; break; } }
+    r.push(String(total + cur) + fim);
+  }
+  return r.join(' ');
+}
+const SIN = {cabeleireiro: 'clientes?|cabelos?|cabecas?', barbeiro: 'cortes?|barbas?|clientes?|cabelos?', manicure: 'clientes?|unhas?|maos?|pes?', esteticista: 'sessoes|sessao|clientes?', motorista: 'km|quilometros?', entregador: 'entregas?|pedidos?|corridas?',
+  frete: 'fretes?|carretos?|mudancas?', pedreiro: 'horas?', eletricista: 'horas?', diarista: 'casas?|faxinas?|diarias?', marmita: 'marmitas?|quentinhas?|marmitex', roupas: 'pecas?|roupas?', professor: 'aulas?|alunos?'};
+let QTDW = /^$/;
+const GASTO = /^(gastei|gasto|gastos|gastamos|paguei|pagamos|saiu|sairam|despesa|despesas|abasteci|coloquei|comprei|custou)$/, ENTRA = /^(entrou|entraram|recebi|recebemos|ganhei|faturei|fiz|deu|vendi|tirei|rendeu|lucrei)$/;
+const DEGASTO = /^(de|com|em|na|no|pra|para)$/, COISA = /^(gasolina|combustivel|etanol|alcool|diesel|gas|produto|produtos|lanche|almoco|janta|comida|material|materiais|pedagio|estacionamento|embalagem|embalagens|passagem|onibus|uber|lamina|laminas|esmalte|esmaltes|tinta|ajudante|compras|mercado|agua|luz|aluguel|oleo|manutencao|pneu|internet|taxa|taxas)$/;
+const numDe = x => { let t = x.replace(/^r\$/, ''); if (!/^\d{1,3}(\.\d{3})+(,\d{1,2})?$|^\d+(,\d{1,2})?$/.test(t)) return null; return parseFloat(t.replace(/\./g, '').replace(',', '.')); };
+const DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+const cap = s => s.split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+// de quem se fala: as palavras entre os artigos e o verbo ("a maria me deve" -> Maria)
+const nomeDe = (orig, a, b) => cap(so(orig.slice(a, b).replace(/[.,;!?]/g, ' ').replace(/(^|\s)(a|o|as|os|que|e|para|pra|da|do|de|cliente|aluno|aluna|dona|seu|sr|sra)(?=\s|$)/gi, ' '), 40).split(' ').slice(-2).join(' '));
+
+// o preço que o Business já conhece para um serviço: o da lista de preços ou, sem ela, o do último horário marcado com o mesmo nome
+const precoDe = (f, oque) => { const k = (oque || '').trim().toLowerCase(); if (!k) return '';
+  const s = R.u.servicos(f).find(x => (x.nome || '').trim().toLowerCase() === k); if (s && s.preco) return U.txtDin(s.preco);
+  const m = R.u.doProf('marc', f).filter(x => x.valor && !x.sinal && (x.oque || '').trim().toLowerCase() === k).sort((x, y) => (y.dia + y.hora).localeCompare(x.dia + x.hora))[0]; return m ? U.txtDin(m.valor) : ''; };
+function entende(f, bruto) {
+  const orig = so(bruto, 300), t0 = sem(orig); if (!t0) return null;
+  QTDW = new RegExp('^(' + SIN[f.id] + ')[.,;!?]*$');
+  // 1. alguém ficou devendo
+  let m = /\b(me deve|ta devendo|esta devendo|ficou devendo|ficou de pagar|paga depois|pagar depois|vai pagar depois|no fiado|fiado)\b/.exec(t0);
+  if (m) { const t = algarismos(t0), v = (t.match(/r\$ ?[\d.,]*\d|\d[\d.]*(,\d{1,2})?/g) || []).map(x => numDe(x.replace(/\s/g, ''))).filter(x => x > 0)[0], nome = nomeDe(orig, 0, m.index) || nomeDe(orig, m.index + m[0].length, orig.length).replace(/\b\d.*$/, '').trim();
+    return v && nome ? {tipo: 'cob', nome, valor: Math.round(v * 100)} : {tipo: 'cob', falta: !nome ? 'Diga quem ficou devendo.' : 'Diga quanto.'}; }
+  // 1b. pôr alguém na lista de espera (só em quem tem agenda)
+  m = f.ag && /\b(?:lista|fila) de espera\b/.exec(t0);
+  if (m) { const depois = t0.slice(m.index + m[0].length), ro = orig.slice(m.index + m[0].length), per = /\b(de|pela|na parte da) manha\b/.test(depois) ? 'm' : /\b(de|a|pela|na parte da) tarde\b/.test(depois) ? 't' : '';
+    const pra = /\b(?:para|pra) (?:fazer |uma? )?([a-z ]{3,40}?)(?:,? (?:de|pela|a|na parte da) (?:manha|tarde))?[.!]?$/.exec(depois), oque = pra ? so(ro.slice(pra.index).replace(/^\S+\s+(?:fazer\s+|uma?\s+)?/i, '').slice(0, pra[1].length), 40) : '';
+    const nome = nomeDe(orig.slice(0, m.index).replace(/(^|\s)(p[oô]e|p[oô]r|coloca|colocar|coloque|bota|botar|ponha|anota|anotar|deixa|deixar|na|no|em|quer|entrar|entra|ficar|fica)(?=\s|$)/gi, ' '), 0, 999);
+    return nome ? {tipo: 'quer', nome, oque: oque ? oque[0].toUpperCase() + oque.slice(1) : '', per} : {tipo: 'quer', falta: 'Diga quem entra na lista de espera.'}; }
+  // 2. marcar na agenda (só em quem tem agenda)
+  m = f.ag && /\b(marca|marcar|marque|agenda|agendar|agende|encaixa|encaixar)\b/.exec(t0);
+  if (m) {
+    const cru = t0.slice(m.index + m[0].length), resto = algarismos(cru), ro = orig.slice(m.index + m[0].length), h = hoje(); let dia = '', hora = '', corta = resto.length;
+    const acha = (re, fn) => { const x = re.exec(resto); if (x) { corta = Math.min(corta, x.index); fn(x); } return x; };
+    acha(/\bdepois de amanha\b/, () => { dia = mais(h, 2); }) || acha(/\bamanha\b/, () => { dia = mais(h, 1); }) || acha(/\bhoje\b/, () => { dia = h; }) ||
+      acha(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)(-feira| feira)?\b/, x => { const d = (DIAS.indexOf(x[1]) - deISO(h).getDay() + 7) % 7 || 7; dia = mais(h, d); }) ||
+      acha(/\bdia (\d{1,2})\b/, x => { const d = deISO(h); if (+x[1] < d.getDate()) d.setMonth(d.getMonth() + 1); d.setDate(+x[1]); dia = iso(d); });
+    acha(/\b(?:as|a|para as|pras|das) (\d{1,2}|uma)(?:[:h](\d{2}))?(?: e (meia))?(?: horas?| hrs?)?( da tarde| da noite| da manha)?/, x => { let hr = x[1] === 'uma' ? 1 : +x[1]; const mi = x[3] ? 30 : +x[2] || 0; if ((x[4] === ' da tarde' || x[4] === ' da noite') && hr < 12) hr += 12; else if (!x[4] && hr >= 1 && hr <= 7) hr += 12; if (hr < 24 && mi < 60) hora = p2(hr) + ':' + p2(mi); }) ||
+      acha(/\b(\d{1,2})[:h](\d{2})?\b/, x => { const hr = +x[1], mi = +x[2] || 0; if (hr < 24 && mi < 60) hora = p2(hr) + ':' + p2(mi); }) || acha(/\bmeio[- ]dia\b/, () => { hora = '12:00'; });
+    const pra = /\b(?:para|pra) (?:fazer |uma? )?(?!as |a uma|amanha|hoje|dia |depois )([a-z ]{3,40})[.!]?$/.exec(cru), oque = pra ? so(ro.slice(cru.length - pra[1].length - (/[.!]$/.test(cru) ? 1 : 0)).replace(/[.!]$/, ''), 40) : '';
+    const nome = nomeDe(ro, 0, corta);
+    return nome ? {tipo: 'marc', nome, dia: dia || h, hora, oque: oque ? oque[0].toUpperCase() + oque.slice(1) : ''} : {tipo: 'marc', falta: 'Diga ' + (f.ag.fem ? 'de quem é' : 'quem é') + '.'};
+  }
+  // 3. o dia: quanto entrou, quanto gastou e quanto fez
+  const p = algarismos(t0).replace(/r\$ +/g, 'r$').split(/\s+/), r = {tipo: 'dia', dia: /\bontem\b/.test(t0) ? ontem() : hoje(), ent: 0, gas: 0, qtd: 0}; let modo = 'ent', achou = false;
+  for (let i = 0; i < p.length; i++) {
+    const w = p[i].replace(/[.,;!?]+$/, ''); if (GASTO.test(w)) { modo = 'gas'; continue; } if (ENTRA.test(w)) { modo = 'ent'; continue; }
+    const n = numDe(w); if (n === null) continue; const a = (p[i + 1] || '').replace(/[.,;!?]+$/, ''), b = (p[i + 2] || '').replace(/[.,;!?]+$/, '');
+    if (!/^r\$/.test(w) && QTDW.test(a)) { r.qtd += n; achou = true; continue; }
+    if (/^(horas?|h|hrs?|minutos?|min|dias?)$/.test(a) && !QTDW.test(a)) continue;   // "trabalhei 8 horas": não é dinheiro
+    const dinheiro = /^r\$/.test(w) || /^(reais|real|conto|contos|pila|pilas)$/.test(a) || n >= 10 || /,/.test(w); if (!dinheiro) continue;
+    const c = /^(reais|real|conto|contos|pila|pilas)$/.test(a) ? [b, (p[i + 3] || '').replace(/[.,;!?]+$/, '')] : [a, b];
+    const eGasto = modo === 'gas' || (DEGASTO.test(c[0]) && COISA.test(c[1]));
+    r[eGasto ? 'gas' : 'ent'] += Math.round(n * 100); achou = true;
+  }
+  r.qtd = Math.round(r.qtd * 10) / 10;
+  return achou && r.ent <= 99999999 && r.gas <= 99999999 && r.qtd <= 99999 ? r : null;
+}
+const EXEMPLO = {cabeleireiro: 'Atendi 5 clientes, entrou 610 e gastei 40 de produto', barbeiro: 'Fiz 8 cortes, 320 no Pix, gastei 20 de lâmina', manicure: 'Atendi 6 clientes, entrou 300 e gastei 25 de esmalte', esteticista: 'Fiz 4 sessões, entrou 480',
+  motorista: 'Rodei 180 km, entrou 290 e gastei 95 de gasolina', entregador: 'Fiz 22 entregas, entrou 210, gastei 40 de gasolina', frete: 'Fiz 2 fretes, entrou 450, gastei 80 de combustível', pedreiro: 'Trabalhei 8 horas, recebi 250',
+  eletricista: 'Trabalhei 5 horas, recebi 380, gastei 60 de material', diarista: 'Fiz 1 casa, entrou 180, gastei 12 de passagem', marmita: 'Vendi 32 marmitas, entrou 640, gastei 210 de compras', roupas: 'Vendi 4 peças, entrou 360', professor: 'Dei 3 aulas, entrou 240'};
+function resumo(f, e) {
+  const txt = fs().form.txt.trim();
+  if (!e) return {html: `<p class="peq" id="fala-nao">${txt ? 'Ainda não entendi. Diga quanto entrou, quanto gastou ou ' + esc(f.din.qtd[0].toLowerCase()) + '.' : 'O que eu entender aparece aqui, antes de guardar.'}</p>`, rot: 'Guardar', ok: false};
+  if (e.falta) return {html: `<p class="peq" id="fala-nao">${esc(e.falta)}</p>`, rot: 'Guardar', ok: false};
+  if (e.tipo === 'cob') return {html: `<div class="lin so"><span><b>${esc(e.nome)} ficou devendo</b><small>vai para ${esc(f.cob.titulo)}, com a cobrança pronta</small></span><span class="v">${fmt(e.valor)}</span></div>`, rot: 'Anotar a cobrança', ok: true};
+  if (e.tipo === 'quer') return {html: `<div class="lin so"><span><b>${esc(e.nome)}</b><small>${esc(['entra na lista de espera', e.oque, e.per === 'm' ? 'de manhã' : e.per === 't' ? 'de tarde' : ''].filter(Boolean).join(' · '))}</small></span><span class="v">espera</span></div><p class="peq nota">Se alguém desmarcar, eu mostro quem chamar.</p>`, rot: 'Pôr na lista de espera', ok: !!L.mods.vaga};
+  if (e.tipo === 'marc') return {html: `<div class="lin so"><span><b>${esc(e.nome)}</b><small>${esc(diaCurto(e.dia) + (e.hora ? ' às ' + hm(e.hora) : ' · falta a hora') + (e.oque ? ' · ' + e.oque : ''))}</small></span><span class="v">${esc(f.ag.um)}</span></div><p class="peq nota">Abro ${esc(f.ag.novo.toLowerCase())} já preenchido para você conferir.</p>`, rot: 'Conferir e marcar', ok: true};
+  const ja = itens.pega(idDia(f, e.dia)), onde = e.dia === hoje() ? 'hoje' : 'ontem', fica = ja ? {ent: ja.ent + e.ent, gas: ja.gas + e.gas, gua: ja.gua || 0} : {ent: e.ent, gas: e.gas, gua: U.guarda(f)};
+  return {html: `${e.ent ? `<div class="lin so"><span><b>${esc(f.din.ent)}</b></span><span class="v">${fmt(e.ent)}</span></div>` : ''}${e.gas ? `<div class="lin${e.ent ? '' : ' so'}"><span><b>${esc(f.din.gas)}</b></span><span class="v">${fmt(e.gas)}</span></div>` : ''}${e.qtd ? `<div class="lin${e.ent || e.gas ? '' : ' so'}"><span><b>${esc(f.din.qtd[0])}</b></span><span class="v">${esc(qtdTxt(f, e.qtd))}</span></div>` : ''}
+      <p class="estado" id="fala-sobra">${ja ? 'O dia de ' + onde + ' já tem ' + fmt(ja.ent) + '. Somando, fica ' + fmt(fica.ent) + ' e sobra ' + fmt(sobra(fica)) + '.' : 'Fecha o dia de ' + onde + ': sobra ' + fmt(sobra(fica)) + (fica.gua ? ', já sem os ' + fmt(fica.gua) + ' guardados.' : '.')}</p>`, rot: ja ? 'Somar ao dia de ' + onde : 'Fechar o dia de ' + onde, ok: true};
+}
+function tela(f) {
+  const s = fs(), e = entende(f, s.form.txt), r = resumo(f, e);
+  return {compacta: true, faixa: `<button class="volta" data-a="falaSair">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">Fale ou escreva</p><p class="num txt">O que você fez?</p><p class="sub">Eu separo o que entrou, o que gastou e ${esc(f.din.qtd[0].toLowerCase())}.</p>`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="Fale ou escreva"><label class="campo g t">Do seu jeito<small>Exemplo: “${esc(EXEMPLO[f.id])}”</small><textarea id="fala-txt" data-f="txt" rows="3" maxlength="300" placeholder="${esc(EXEMPLO[f.id])}">${esc(s.form.txt)}</textarea></label>
+      ${SR ? `<button class="sec larga falar" id="fala-mic" data-a="falaOuvir" aria-pressed="false">${svg('mic', 'ic24')}<span>Falar</span></button>` : '<p class="peq nota" id="fala-sem">Para falar neste aparelho, toque no microfone do teclado.</p>'}
+      <p class="peq nota">${f.ag ? 'Também entendo “a Maria ficou devendo 80”, “marca a Ana amanhã às 3 da tarde” e “põe a Bia na lista de espera”.' : 'Também entendo “o João ficou devendo 80”.'}</p></section>
+    <section class="cartao" aria-label="Entendi assim"><h2>Entendi assim</h2><div id="fala-ent" aria-live="polite">${r.html}</div></section>
+    <p class="peq nota fora">A voz vira texto no seu navegador, sem custo. O Business guarda só os números.</p></div>
+    <div class="acoes"><button class="pri" id="fala-ok" data-a="falaGuardar"${r.ok ? '' : ' disabled'}>${esc(r.rot)}</button></div>`};
+}
+const vivo = () => { const f = L.ficha(), a = L.$('#fala-ent'), b = L.$('#fala-ok'); if (!f || !a || !b) return; const r = resumo(f, entende(f, fs().form.txt)); a.innerHTML = r.html; b.textContent = r.rot; b.disabled = !r.ok; };
+document.addEventListener('input', ev => { if (ev.target.id === 'fala-txt') { fs().form.txt = ev.target.value; vivo(); } });
+let rec = null;
+const para = () => { const s = fs(); s.ouvindo = false; const b = L.$('#fala-mic'); if (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'Falar'; } if (rec) { try { rec.stop(); } catch (e) {} rec = null; } };
+Object.assign(A, {
+  falaAbrir: () => { if (L.VER) return; ui.fala = {tela: 'fala', form: {txt: ''}, ouvindo: false}; ui.ocupado = true; L.render(); topo(); if (!SR) { const e = L.$('#fala-txt'); if (e) e.focus(); } },
+  falaSair: () => { para(); ui.fala = null; ui.ocupado = false; L.render(); topo(); },
+  falaOuvir: () => {
+    const s = fs(), b = L.$('#fala-mic'); if (!SR || !b) return; if (s.ouvindo) return para();
+    const base = s.form.txt.trim(); let r;
+    try { r = new SR(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false; } catch (e) { return L.aviso('Este navegador não deixou usar a voz. Use o microfone do teclado.'); }
+    r.onresult = ev => { const dito = Array.from(ev.results).map(x => x[0].transcript).join(' ').trim(); s.form.txt = so((base ? base + ', ' : '') + dito, 300); const e = L.$('#fala-txt'); if (e) e.value = s.form.txt; vivo(); };
+    r.onerror = ev => { const k = ev.error; if (k !== 'aborted') L.aviso(k === 'not-allowed' || k === 'service-not-allowed' ? 'Libere o microfone para este site, ou use o microfone do teclado.' : k === 'network' ? 'Sem internet, a voz não funciona. Escreva ou use o microfone do teclado.' : k === 'no-speech' ? 'Não ouvi nada. Toque e fale de novo.' : 'A voz falhou agora. Escreva ou tente de novo.'); };
+    r.onend = () => { if (rec === r) para(); };
+    try { r.start(); } catch (e) { return L.aviso('A voz falhou agora. Escreva ou tente de novo.'); }
+    rec = r; s.ouvindo = true; b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'Ouvindo… toque para parar';
+  },
+  falaGuardar: () => {
+    const f = L.ficha(), s = fs(), e = entende(f, s.form.txt); if (!e || e.falta) return L.aviso('Ainda não entendi. Mude o texto e confira em “Entendi assim”.');
+    para();
+    if (e.tipo === 'cob') { const q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje()}); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }
+    if (e.tipo === 'quer') { const ok = L.mods.vaga && L.mods.vaga.u.poe(f, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(ok ? e.nome.split(' ')[0] + ' entrou na lista de espera' : e.nome.split(' ')[0] + ' já estava na lista de espera'); }
+    if (e.tipo === 'marc') { ui.fala = null; ui.tab = f.ag.tab; A.agNovo(); Object.assign(ui.ag.form, {nome: e.nome, dia: e.dia, hora: e.hora, oque: e.oque, valor: precoDe(f, e.oque)}); L.render(); topo(); return L.aviso(e.hora ? 'Confira e toque em marcar.' : 'Falta a hora. Escolha e toque em marcar.'); }
+    const x = D.lanca(f, e.dia, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); L.aviso((x.ja ? 'Somado' : 'Dia fechado') + ': sobrou ' + fmt(x.sobra).replace('R$ ', 'R$\u00A0'));
+  }
+});
+
+return [
+  {nome: 'parahoje', sobre: () => !!(ui.hj && ui.hj.tela) && ui.tab === 0, entrar: () => { ui.hj = null; }, tela: tudo, cartao, u: {lista}},
+  {nome: 'fala', sobre: () => !!(ui.fala && ui.fala.tela), entrar: () => { if (ui.fala) { para(); ui.fala = null; } }, tela, u: {entende, algarismos}}
+];
+});

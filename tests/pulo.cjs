@@ -22,6 +22,9 @@ const dia = sabado => { const d = new Date(Date.now() - 3 * 36e5); do d.setUTCDa
 const RELOGIOS = [['pregão', `${dia(false)}T11:30:00-03:00`], ['fechado', `${dia(true)}T11:30:00-03:00`]];
 const BLOQUEAR = /^https?:\/\/[^/]*(tradingview|googleapis|gstatic|onesignal|googletagmanager|google-analytics|bcb\.gov|awesomeapi|brapi|yahoo|supabase|t\.me|instagram|tiktok|x\.com)/;
 const AO_MESMO_TEMPO = 6;
+// O lectnex-core.js chega com atraso de propósito. Página que não espera por ele para ser desenhada (rel="expect" sem efeito) pula quando ele
+// demora, e sem o atraso isso só aparecia com a máquina do teste lenta: em 30/12/2026 as páginas de subpasta (com <base>) falharam assim.
+const ATRASO = +(process.env.PULO_ATRASO || 400);
 
 // a data vem do próprio site (LX.liveContracts), para não repetir aqui o calendário da B3
 async function vencimento(browser) {
@@ -42,6 +45,7 @@ async function medir(browser, pg, [tela, width, height], [relogio, quando]) {
         });
         const p = await ctx.newPage();
         await p.route(BLOQUEAR, r => r.abort());
+        await p.route('**/assets/lectnex-core.js*', async r => { await new Promise(f => setTimeout(f, ATRASO)); await r.continue().catch(() => { }); });
         await p.clock.install({ time: new Date(quando) });
         await p.goto(`${BASE}/${pg}`, { waitUntil: 'load' });
         await p.clock.runFor(3000); await p.waitForTimeout(1500);
