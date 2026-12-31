@@ -58,7 +58,7 @@ async function perfil([nome, motor, opt]) {
     { const t = await p.evaluate(() => Date.now()); await muda(p, 'BZ=F', 84.1, -3.5, t + M); await anda(p, 4 * M); F = await igual(p, 'com a Central aberta, as duas mudam juntas'); v(item(F, 'Brent').t === '84,10 −3,50%', 'e é o preço novo', F); }
     { const t = await p.evaluate(() => Date.now()); await vai(p, 'diario'); await anda(p, 30 * M); const n = await nCot(p, t); v(n >= 10 && n <= 17, `meia hora numa tela sem o quadro: ${n} consultas (uma a cada 2 min)`); }
     { const s = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); v(s <= 0, 'a tela não rola para o lado', s); }
-    await vai(p, 'visao'); { F = await faixa(p); const c = await p.evaluate(() => [...document.querySelectorAll('.m-calor .m-tile')].map(e => [e.querySelector('.n').textContent, e.querySelector('.v').textContent, e.textContent])), b = c.find(x => x[0] === 'Brent') || []; v(c.length === 8 && b[1] === '84,10' && !c.some(x => /pré-abertura/.test(x[2])), 'Visão geral: os blocos com os números da faixa', c); }
+    await vai(p, 'visao'); { F = await faixa(p); const c = await p.evaluate(() => [...document.querySelectorAll('.m-calor .m-tile')].map(e => [e.querySelector('.n').textContent, e.querySelector('.v').textContent, e.textContent])), b = c.find(x => x[0].startsWith('Brent')) || []; v(c.length === 8 && b[1] === '84,10' && /^Ibovespa há /.test(c[0][0]) && !c.some(x => /pré-abertura/.test(x[2])), 'Visão geral: os blocos com os números da faixa', c); }
     await p.context().close();
 
     /* a fonte para no meio do dia: o número fica, com o tempo parado */
