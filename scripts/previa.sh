@@ -8,7 +8,7 @@
 #   scripts/previa.sh --resultado testes   não dispara: lê (e espera) a última execução do robô para o commit da branch
 #
 # Saída: 0 passou · 1 falhou · 2 uso errado ou disparo recusado · 3 não rodou · 4 ainda rodando quando o tempo acabou.
-# PREVIA_ESPERA = minutos de espera pelo robô (30). A bateria leva uns 15 min: se o seu terminal corta antes, rode em
+# PREVIA_ESPERA = minutos de espera pelo robô (30). A bateria leva uns 7 min: se o seu terminal corta antes, rode em
 # segundo plano ou continue depois com --resultado. Precisa do gh com acesso ao repositório. Como funciona: .claude/CLAUDE.md.
 set -euo pipefail
 
