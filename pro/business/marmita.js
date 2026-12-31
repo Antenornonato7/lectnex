@@ -16,7 +16,7 @@ ESTADOS.mar = () => ui.mar; ESTADOS.car = () => ui.car;
 const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
 const redesenha = () => { const m = L.$('main'), y = m ? m.scrollTop : 0; L.render(); const n = L.$('main'); if (n) n.scrollTop = y; };
 const mais = (dia, n) => { const d = deISO(dia); d.setDate(d.getDate() + n); return iso(d); };
-const cfg = f => { const c = itens.pega('fer-' + f.id) || {}; return {pratos: Array.isArray(c.pratos) ? c.pratos.filter(p => p && p.id && p.nome) : [], base: Array.isArray(c.base) ? c.base : [], fecha: /^\d\d:\d\d$/.test(c.fecha || '') ? c.fecha : '20:00', tem: c.tem && Array.isArray(c.tem.nomes) ? c.tem : {dia: '', nomes: []}, dias: c.dias && typeof c.dias === 'object' && !Array.isArray(c.dias) ? c.dias : {}}; };
+const cfg = f => { const c = itens.pega('fer-' + f.id) || {}, r = {pratos: Array.isArray(c.pratos) ? c.pratos.filter(p => p && p.id && p.nome) : [], base: Array.isArray(c.base) ? c.base : [], fecha: /^\d\d:\d\d$/.test(c.fecha || '') ? c.fecha : '20:00', tem: c.tem && Array.isArray(c.tem.nomes) ? c.tem : {dia: '', nomes: []}, dias: c.dias && typeof c.dias === 'object' && !Array.isArray(c.dias) ? c.dias : {}}; if (Array.isArray(c.subiu) && c.subiu.length) r.subiu = c.subiu; return r; };   // subiu: avisos de ingrediente que subiu (cozinha.js)
 const grava = (f, muda) => itens.poe('fer-' + f.id, 'fer', Object.assign({id: 'fer-' + f.id, prof: f.id}, cfg(f), muda));
 const alvo = () => mais(hoje(), st().quando);
 const peds = (f, dia) => doProf('ped', f).filter(p => p.dia === dia && Array.isArray(p.itens)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -27,7 +27,15 @@ const itensTxt = (c, its) => its.filter(i => i[1] > 0).map(i => { const p = c.pr
 const lerQ = t => { const s = String(t == null ? '' : t).trim().replace(',', '.'); return s === '' ? 0 : /^\d+(\.\d+)?$/.test(s) ? +s : null; };
 const qTxt = (q, un) => un === 'g' ? (q >= 1000 ? (q / 1000).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' kg' : Math.round(q) + ' g') : Math.ceil(q) + ' un';
 const custoIng = i => i[2] === 'g' ? i[1] / 1000 * i[3] : i[1] * i[3];          // centavos por marmita
-const custoPrato = (c, p) => p.ing.concat(c.base).reduce((s, i) => s + custoIng(i), 0);
+const custoPrato = (c, p) => p.ing.concat(c.base).reduce((s, i) => s + custoIng(i), 0) + (p.emb || 0) + (p.gas || 0);   // emb e gas: só onde a profissão pergunta (confeitaria)
+// as palavras do cardápio: a marmita é o padrão; as outras cozinhas trazem as suas na ficha (f.coz)
+const PAD = {um: 'prato', uns: 'pratos', este: 'este prato', novo: 'Prato novo', corrigir: 'Corrigir o prato', qual: 'Qual é o prato?', secNome: 'O prato', rotNome: 'Prato', exNome: 'Frango grelhado', rotPreco: 'Preço da marmita', exPreco: '18',
+  cada: 'O que vai em cada marmita', exIng: ['Frango, peito', 'Legumes', 'Tempero'], exIng2: 'Molho', notaIng: 'Em gramas, diga o preço do quilo. Toque em “g” para trocar por unidades (embalagem, ovo, pão).', guardar: 'Guardar o prato', guardado: 'Prato guardado', apagado: 'Prato apagado',
+  nomeFalta: 'Diga o nome do prato.', precoFalta: 'Diga o preço da marmita.', quantoFalta: 'Diga quanto vai em cada marmita.', cheio: 'Cabem até 12 pratos no cardápio.', max: 8, maxP: 12,
+  cRot: 'Seus pedidos', cSub: 'Diga os pratos e o preço. Os pedidos e a lista de compras saem daí.', cTit: 'Os pratos que você vende', cEx: ['Frango grelhado', 'Carne de panela', 'Vegetariana'],
+  cNota: 'Um prato já basta para começar. Depois, no Cardápio, diga o que vai em cada um e a lista de compras sai com peso e custo.', cBtn: 'Guardar e anotar pedidos', cPreco: 'Diga o preço do prato, só com números e vírgula.', cUm: 'Diga pelo menos um prato e o preço.', cOk: 'Cardápio guardado. Agora é só anotar os pedidos.'};
+const V = f => Object.assign({}, PAD, f && f.coz);
+const abaCar = f => f.menu.find(m => m[4] === 'cardapio' || m[4] === 'receitas') || f.menu[2];
 const reais = c => 'R$ ' + (c / 100).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 // a lista de compras: soma o que cada marmita pedida leva
 function compras(f, dia) {
@@ -97,10 +105,10 @@ function fimCartao(f, dia) {
 function comeco(f) {
   const s = st(); if (!s.form || s.tela !== 'comeco') { s.tela = 'comeco'; s.form = {n0: '', v0: '', n1: '', v1: '', n2: '', v2: ''}; ui.ocupado = true; }
   const fo = s.form;
-  return {faixa: `<p class="rot">Seus pedidos</p><p class="num txt">Dois minutos</p><p class="sub">Diga os pratos e o preço. Os pedidos e a lista de compras saem daí.</p>${svg(f.menu[0][1], 'motivo')}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Os pratos que você vende"><h2>Os pratos que você vende</h2>${[0, 1, 2].map(i => `<div class="dois"><label>Prato ${i + 1}<input id="mar-n${i}" data-f="n${i}" autocomplete="off" enterkeyhint="next" value="${esc(fo['n' + i])}" placeholder="${['Frango grelhado', 'Carne de panela', 'Vegetariana'][i]}"></label><label>Preço<input id="mar-v${i}" data-f="v${i}" inputmode="decimal" autocomplete="off" enterkeyhint="${i === 2 ? 'done' : 'next'}" value="${esc(fo['v' + i])}" placeholder="18"></label></div>`).join('')}
-      <p class="peq nota">Um prato já basta para começar. Depois, no ${esc(f.menu[2][0])}, diga o que vai em cada um e a lista de compras sai com peso e custo.</p></section></div>
-      <div class="acoes"><button class="pri" data-a="marComecoSalvar">Guardar e anotar pedidos</button>${L.tira(f)}</div>`};
+  return {faixa: `<p class="rot">${esc(V(f).cRot)}</p><p class="num txt">Dois minutos</p><p class="sub">${esc(V(f).cSub)}</p>${svg(f.menu[0][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="${esc(V(f).cTit)}"><h2>${esc(V(f).cTit)}</h2>${[0, 1, 2].map(i => `<div class="dois"><label>${esc(V(f).rotNome)} ${i + 1}<input id="mar-n${i}" data-f="n${i}" autocomplete="off" enterkeyhint="next" value="${esc(fo['n' + i])}" placeholder="${esc(V(f).cEx[i])}"></label><label>Preço<input id="mar-v${i}" data-f="v${i}" inputmode="decimal" autocomplete="off" enterkeyhint="${i === 2 ? 'done' : 'next'}" value="${esc(fo['v' + i])}" placeholder="${esc(V(f).exPreco)}"></label></div>`).join('')}
+      <p class="peq nota">${esc(V(f).cNota)}</p></section></div>
+      <div class="acoes"><button class="pri" data-a="marComecoSalvar">${esc(V(f).cBtn)}</button>${L.tira(f)}</div>`};
 }
 function inicio(f) {
   const c = cfg(f); if (!c.pratos.length) return comeco(f);
@@ -112,7 +120,7 @@ function inicio(f) {
         <button class="sec larga" data-a="marNovo">+ Anotar pedido</button>
         ${ps.map(p => `<button class="lin dia" data-a="marAbrir" data-id="${esc(p.id)}"><span><b>${esc(p.nome)}</b><small>${esc(itensTxt(c, p.itens))} · ${p.entrega === 'b' ? 'vem buscar' : 'entrego'} · ${p.pago === 'c' ? 'na conta' : 'pagou'}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>`).join('')}</section>
       ${s.quando ? cozinharCartao(f, dia) : fimCartao(f, dia)}
-      ${n ? `<section class="cartao" aria-label="Viram estas compras"><h2>Viram estas compras</h2>${cs.length ? `<ul class="ck">${cs.slice(0, 5).map(x => `<li${x.tem ? ' class="f"' : ''}>${esc(x.nome)}<b>${x.tem ? 'tenho' : qTxt(x.q, x.un)}</b></li>`).join('')}</ul>${cs.length > 5 ? `<p class="peq nota">e mais ${cs.length - 5} na lista</p>` : ''}` : `<p class="peq">Diga no ${esc(f.menu[2][0])} o que vai em cada prato. A lista de compras sai com o peso e o custo de cada coisa.</p>`}</section>` : ''}</div>
+      ${n ? `<section class="cartao" aria-label="Viram estas compras"><h2>Viram estas compras</h2>${cs.length ? `<ul class="ck">${cs.slice(0, 5).map(x => `<li${x.tem ? ' class="f"' : ''}>${esc(x.nome)}<b>${x.tem ? 'tenho' : qTxt(x.q, x.un)}</b></li>`).join('')}</ul>${cs.length > 5 ? `<p class="peq nota">e mais ${cs.length - 5} na lista</p>` : ''}` : `<p class="peq">Diga no ${esc(abaCar(f)[0])} o que vai em cada prato. A lista de compras sai com o peso e o custo de cada coisa.</p>`}</section>` : ''}</div>
       <div class="acoes">${n ? `<button class="pri" data-a="marCompras">Abrir a lista de compras</button>` : `<button class="pri" data-a="marNovo">Anotar pedido</button>`}${fx.length ? `<button class="hoje" data-a="marRepetir"><span>${fx.length} ${fx.length === 1 ? 'pede' : 'pedem'} ${sem}</span><b>Repetir os de sempre ›</b></button>` : L.tira(f)}</div>`};
 }
 function pedido(f) {
@@ -134,8 +142,8 @@ function comprasTela(f) {
   const txt = `Compras para ${nMar(nt)} (${diaCurto(dia)}):\n` + falta.map(x => '- ' + x.nome + ': ' + qTxt(x.q, x.un)).join('\n');
   return {faixa: `<p class="rot">Compras para ${nMar(nt)}</p><p class="num">${fmt(Math.round(comprar / 100) * 100)}</p><p class="sub">${nt && custo ? reais(custo / nt) + ' por marmita' + (n ? ' · você vende a ' + reais(venda / n) : '') : s.quando ? 'dos pedidos de amanhã' : 'dos pedidos de hoje'}</p>${svg(f.menu[1][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Lista de compras">${quandoSeg('marQuando')}
-        ${cs.length ? cs.map(x => `<button class="lin ckb${x.tem ? ' f' : ''}" data-a="marTenho" data-n="${esc(x.nome.toLowerCase())}" aria-pressed="${x.tem ? 'true' : 'false'}"><span><b>${esc(x.nome)}</b><small>${qTxt(x.q, x.un)}</small></span><span class="v">${x.tem ? 'tenho' : fmt(Math.round(x.custo / 100) * 100)}</span></button>`).join('') + `<p class="peq nota">Toque no que você já tem em casa: sai da conta. A lista vem do ${esc(f.menu[2][0])}: o que vai em cada marmita, vezes os pedidos${ex ? ' e as ' + ex + ' para vender na hora' : ''}.</p>`
-          : `<p class="peq nota">${!nt ? 'Sem pedidos para ' + (s.quando ? 'amanhã' : 'hoje') + ', não há o que comprar.' : 'Falta dizer o que vai em cada prato. Com isso, a lista sai com o peso e o custo de cada coisa.'}</p>${nt && semReceita(c) ? `<button class="sec larga" data-a="marCardapio">Abrir o ${esc(f.menu[2][0])}</button>` : ''}`}</section></div>
+        ${cs.length ? cs.map(x => `<button class="lin ckb${x.tem ? ' f' : ''}" data-a="marTenho" data-n="${esc(x.nome.toLowerCase())}" aria-pressed="${x.tem ? 'true' : 'false'}"><span><b>${esc(x.nome)}</b><small>${qTxt(x.q, x.un)}</small></span><span class="v">${x.tem ? 'tenho' : fmt(Math.round(x.custo / 100) * 100)}</span></button>`).join('') + `<p class="peq nota">Toque no que você já tem em casa: sai da conta. A lista vem do ${esc(abaCar(f)[0])}: o que vai em cada marmita, vezes os pedidos${ex ? ' e as ' + ex + ' para vender na hora' : ''}.</p>`
+          : `<p class="peq nota">${!nt ? 'Sem pedidos para ' + (s.quando ? 'amanhã' : 'hoje') + ', não há o que comprar.' : 'Falta dizer o que vai em cada prato. Com isso, a lista sai com o peso e o custo de cada coisa.'}</p>${nt && semReceita(c) ? `<button class="sec larga" data-a="marCardapio">Abrir o ${esc(abaCar(f)[0])}</button>` : ''}`}</section></div>
       <div class="acoes">${falta.length ? `<a class="pri" href="${esc(zap('', txt))}" target="_blank" rel="noopener">Mandar a lista para o meu WhatsApp</a>` : `<button class="pri" data-a="marPedidos">Ver os pedidos</button>`}</div>`};
 }
 
@@ -143,23 +151,24 @@ function comprasTela(f) {
 function cardapio(f) {
   const c = cfg(f); if (!c.pratos.length) return comeco(f);
   const cb = c.base.reduce((t, i) => t + custoIng(i), 0);
-  return {faixa: `<p class="rot">${esc(f.menu[2][0])}</p><p class="num">${c.pratos.length}</p><p class="sub">${c.pratos.length === 1 ? 'prato' : 'pratos'} · o que vai em cada um vira a lista de compras</p>${svg(f.menu[2][1], 'motivo')}`,
+  return {faixa: `<p class="rot">${esc(abaCar(f)[0])}</p><p class="num">${c.pratos.length}</p><p class="sub">${c.pratos.length === 1 ? 'prato' : 'pratos'} · o que vai em cada um vira a lista de compras</p>${svg(abaCar(f)[1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Pratos"><h2>Pratos</h2>${c.pratos.map(p => { const k = custoPrato(c, p); return `<button class="lin dia" data-a="carAbrir" data-id="${esc(p.id)}"><span><b>${esc(p.nome)}</b><small>${p.ing.length || c.base.length ? 'custo ' + reais(k) + ' · sobra ' + reais(p.valor - k) + ' por marmita' : 'falta dizer o que vai neste prato'}</small></span><span class="v">${fmt(p.valor)} ›</span></button>`; }).join('')}</section>
       <section class="cartao" aria-label="Em toda marmita"><button class="lin dia" data-a="carAbrir" data-id="base"><span><b>Em toda marmita</b><small>${c.base.length ? esc(c.base.map(i => i[0].toLowerCase()).join(', ')) + ' · ' + reais(cb) : 'arroz, feijão, embalagem: o que vai em todas'}</small></span><span class="v">›</span></button>
         <label class="campo r sep2"><span>Pedidos fecham às<small>aparece na tela dos pedidos de amanhã</small></span><input id="car-fecha" type="time" value="${esc(c.fecha)}"></label></section></div>
       <div class="acoes"><button class="pri" data-a="carNovo">Pôr prato</button></div>`};
 }
 function pratoForm(f) {
-  const s = sc(), fo = s.form, base = s.id === 'base';
-  return {compacta: true, faixa: `<button class="volta" data-a="carLista">‹ ${esc(f.menu[2][0])}</button><p class="rot">${base ? 'Vai em todas' : s.id ? 'Corrigir o prato' : 'Prato novo'}</p><p class="num txt">${base ? 'Em toda marmita' : esc(so(fo.nome, 24)) || 'Qual é o prato?'}</p>`,
-    corpo: `<div class="lado">${base ? '' : `<section class="cartao" aria-label="O prato">${campo('car', 'nome', 'Prato', fo.nome, {txt: 1, ex: 'Frango grelhado'})}${campo('car', 'valor', 'Preço da marmita', fo.valor, {modo: 'decimal', ex: '18'})}</section>`}
-      <section class="cartao" aria-label="O que vai em cada marmita"><h2>O que vai em cada marmita</h2>${Array.from({length: fo.linhas}, (_, i) => `<div class="ing"><label class="lg">${i + 1}. O quê<input id="car-n${i}" data-f="n${i}" autocomplete="off" enterkeyhint="next" value="${esc(fo['n' + i] || '')}" placeholder="${base ? ['Arroz', 'Feijão', 'Embalagem'][i] || 'Salada' : ['Frango, peito', 'Legumes', 'Tempero'][i] || 'Molho'}"></label>
+  const s = sc(), fo = s.form, base = s.id === 'base', v = V(f);
+  return {compacta: true, faixa: `<button class="volta" data-a="carLista">‹ ${esc(abaCar(f)[0])}</button><p class="rot">${base ? 'Vai em todas' : s.id ? v.corrigir : v.novo}</p><p class="num txt">${base ? 'Em toda marmita' : esc(so(fo.nome, 24)) || v.qual}</p>`,
+    corpo: `<div class="lado">${base ? '' : `<section class="cartao" aria-label="${esc(v.secNome)}">${campo('car', 'nome', v.rotNome, fo.nome, {txt: 1, ex: v.exNome})}${campo('car', 'valor', v.rotPreco, fo.valor, {modo: 'decimal', ex: v.exPreco})}</section>`}
+      <section class="cartao" aria-label="${esc(v.cada)}"><h2>${esc(v.cada)}</h2>${Array.from({length: fo.linhas}, (_, i) => `<div class="ing"><label class="lg">${i + 1}. O quê<input id="car-n${i}" data-f="n${i}" autocomplete="off" enterkeyhint="next" value="${esc(fo['n' + i] || '')}" placeholder="${base ? ['Arroz', 'Feijão', 'Embalagem'][i] || 'Salada' : v.exIng[i] || v.exIng2}"></label>
           <label>Quanto<input id="car-q${i}" data-f="q${i}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${esc(fo['q' + i] || '')}" placeholder="${fo['u' + i] === 'un' ? '1' : '200'}"></label>
           <button class="un" data-a="carUn" data-i="${i}" aria-label="Medida: ${fo['u' + i] === 'un' ? 'unidades' : 'gramas'}. Toque para trocar">${fo['u' + i] === 'un' ? 'un' : 'g'}</button>
           <label>${fo['u' + i] === 'un' ? 'Preço da unidade' : 'Preço do quilo'}<input id="car-p${i}" data-f="p${i}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${esc(fo['p' + i] || '')}" placeholder="${fo['u' + i] === 'un' ? '0,90' : '18'}"></label></div>`).join('')}
-        ${fo.linhas < 8 ? '<button class="sec larga" data-a="carLinha">+ Mais um ingrediente</button>' : ''}
-        <p class="peq nota">Em gramas, diga o preço do quilo. Toque em “g” para trocar por unidades (embalagem, ovo, pão).</p>${s.id && !base ? apagarBloco(s, 'este prato', 'carApagar') : ''}</section></div>
-      <div class="acoes"><button class="pri" data-a="carSalvar">${base ? 'Guardar' : 'Guardar o prato'}</button></div>`};
+        ${fo.linhas < v.max ? '<button class="sec larga" data-a="carLinha">+ Mais um ingrediente</button>' : ''}
+        <p class="peq nota">${esc(v.notaIng)}</p>${s.id && !base ? apagarBloco(s, v.este, 'carApagar') : ''}</section>
+      ${!base && v.extra ? `<section class="cartao" aria-label="Além dos ingredientes"><h2>Além dos ingredientes</h2>${campo('car', 'emb', 'Embalagem', fo.emb || '', {modo: 'decimal', ex: '9', dica: 'caixa, base, fita'})}${campo('car', 'gas', 'Gás e tempo', fo.gas || '', {modo: 'decimal', ex: '39', dica: 'o gás, a luz e as suas horas de trabalho'})}${campo('car', 'rende', 'Rende quantas ' + v.rende[1], fo.rende || '', {modo: 'numeric', ex: '20', fim: 1})}</section>` : ''}</div>
+      <div class="acoes"><button class="pri" data-a="carSalvar">${base ? 'Guardar' : v.guardar}</button></div>`};
 }
 
 /* ---------- ações ---------- */
@@ -179,10 +188,10 @@ Object.assign(A, {
   marComecoSalvar: () => {
     const f = L.ficha(), fo = st().form, pratos = [];
     for (let i = 0; i < 3; i++) { const n = so(fo['n' + i], 40), v = lerDin(fo['v' + i]); if (!n && !fo['v' + i].trim()) continue;
-      if (!n || v === null || !(v > 0)) { const e = L.$(!n ? '#mar-n' + i : '#mar-v' + i); if (e) e.focus(); return L.aviso(!n ? 'Diga o nome do prato.' : 'Diga o preço do prato, só com números e vírgula.'); }
+      if (!n || v === null || !(v > 0)) { const e = L.$(!n ? '#mar-n' + i : '#mar-v' + i); if (e) e.focus(); return L.aviso(!n ? V(f).nomeFalta : V(f).cPreco); }
       pratos.push({id: 'p' + Date.now().toString(36) + i, nome: n, valor: v, ing: []}); }
-    if (!pratos.length) { const e = L.$('#mar-n0'); if (e) e.focus(); return L.aviso('Diga pelo menos um prato e o preço.'); }
-    grava(f, {pratos}); paraInicio('Cardápio guardado. Agora é só anotar os pedidos.');
+    if (!pratos.length) { const e = L.$('#mar-n0'); if (e) e.focus(); return L.aviso(V(f).cUm); }
+    grava(f, {pratos}); paraInicio(V(f).cOk);
   },
   marInicio: () => paraInicio(),
   marQuando: el => { const s = st(); s.quando = el.dataset.q === '0' ? 0 : 1; s.fim = null; redesenha(); },
@@ -221,23 +230,27 @@ Object.assign(A, {
   carLista: () => paraCardapio(),
   carNovo: () => { const s = sc(); s.tela = 'prato'; s.id = null; s.apagar = false; s.form = {nome: '', valor: '', linhas: 3}; ui.ocupado = true; L.render(); topo(); const e = L.$('#car-nome'); if (e) e.focus(); },
   carAbrir: el => { const f = L.ficha(), c = cfg(f), s = sc(), id = el.dataset.id, p = id === 'base' ? {nome: '', valor: 0, ing: c.base} : c.pratos.find(x => x.id === id); if (!p) return;
-    s.tela = 'prato'; s.id = id; s.apagar = false; s.form = {nome: p.nome, valor: txtDin(p.valor), linhas: Math.min(8, Math.max(3, p.ing.length + 1))};
+    s.tela = 'prato'; s.id = id; s.apagar = false; s.form = {nome: p.nome, valor: txtDin(p.valor), linhas: Math.min(V(f).max, Math.max(3, p.ing.length + 1)), emb: txtDin(p.emb || 0), gas: txtDin(p.gas || 0), rende: p.rende ? String(p.rende) : ''};
     p.ing.forEach((g, i) => { s.form['n' + i] = g[0]; s.form['q' + i] = String(g[1]).replace('.', ','); s.form['u' + i] = g[2]; s.form['p' + i] = txtDin(g[3]); }); ui.ocupado = true; L.render(); topo(); },
   carUn: el => { const fo = sc().form; if (!fo) return; const k = 'u' + (+el.dataset.i || 0); fo[k] = fo[k] === 'un' ? 'g' : 'un'; redesenha(); },
-  carLinha: () => { const fo = sc().form; if (fo && fo.linhas < 8) { fo.linhas++; redesenha(); const e = L.$('#car-n' + (fo.linhas - 1)); if (e) e.focus(); } },
+  carLinha: () => { const fo = sc().form; if (fo && fo.linhas < V(L.ficha()).max) { fo.linhas++; redesenha(); const e = L.$('#car-n' + (fo.linhas - 1)); if (e) e.focus(); } },
   carSalvar: () => {
     const f = L.ficha(), s = sc(), fo = s.form, c = cfg(f), base = s.id === 'base', ing = [];
     const nome = so(fo.nome, 40), valor = lerDin(fo.valor);
-    if (!base && !nome) { const e = L.$('#car-nome'); if (e) e.focus(); return L.aviso('Diga o nome do prato.'); }
-    if (!base && (valor === null || !(valor > 0))) { const e = L.$('#car-valor'); if (e) e.focus(); return L.aviso('Diga o preço da marmita.'); }
+    if (!base && !nome) { const e = L.$('#car-nome'); if (e) e.focus(); return L.aviso(V(f).nomeFalta); }
+    if (!base && (valor === null || !(valor > 0))) { const e = L.$('#car-valor'); if (e) e.focus(); return L.aviso(V(f).precoFalta); }
     for (let i = 0; i < fo.linhas; i++) { const n = so(fo['n' + i], 30), q = lerQ(fo['q' + i]), p = lerDin(fo['p' + i] || ''); if (!n && !(fo['q' + i] || '').trim()) continue;
-      if (!n || q === null || !(q > 0) || p === null) { const e = L.$(!n ? '#car-n' + i : p === null ? '#car-p' + i : '#car-q' + i); if (e) e.focus(); return L.aviso(!n ? 'Diga o que é o ingrediente ' + (i + 1) + '.' : p === null ? 'Confira o preço: só números e vírgula.' : 'Diga quanto vai em cada marmita.'); }
+      if (!n || q === null || !(q > 0) || p === null) { const e = L.$(!n ? '#car-n' + i : p === null ? '#car-p' + i : '#car-q' + i); if (e) e.focus(); return L.aviso(!n ? 'Diga o que é o ingrediente ' + (i + 1) + '.' : p === null ? 'Confira o preço: só números e vírgula.' : V(f).quantoFalta); }
       ing.push([n, q, fo['u' + i] === 'un' ? 'un' : 'g', p || 0]); }
-    if (base) grava(f, {base: ing}); else if (s.id) grava(f, {pratos: c.pratos.map(p => p.id === s.id ? Object.assign({}, p, {nome, valor, ing}) : p)}); else { if (c.pratos.length >= 12) return L.aviso('Cabem até 12 pratos no cardápio.'); grava(f, {pratos: c.pratos.concat([{id: 'p' + Date.now().toString(36), nome, valor, ing}])}); }
-    paraCardapio(base ? 'Guardado' : 'Prato guardado');
+    const x = {}; if (!base && V(f).extra) { const emb = lerDin(fo.emb || ''), gas = lerDin(fo.gas || ''), rt = String(fo.rende || '').trim(), rende = rt === '' ? 0 : /^\d{1,3}$/.test(rt) ? +rt : null;   // o que a profissão pergunta além dos ingredientes
+      if (emb === null || gas === null) { const e = L.$(emb === null ? '#car-emb' : '#car-gas'); if (e) e.focus(); return L.aviso('Confira o valor: só números e vírgula.'); }
+      if (rende === null) { const e = L.$('#car-rende'); if (e) e.focus(); return L.aviso('Diga quantas ' + V(f).rende[1] + ' rende, só com números.'); }
+      Object.assign(x, {emb: emb || 0, gas: gas || 0, rende}); }
+    if (base) grava(f, {base: ing}); else if (s.id) grava(f, {pratos: c.pratos.map(p => p.id === s.id ? Object.assign({}, p, {nome, valor, ing}, x) : p)}); else { if (c.pratos.length >= V(f).maxP) return L.aviso(V(f).cheio); grava(f, {pratos: c.pratos.concat([Object.assign({id: 'p' + Date.now().toString(36), nome, valor, ing}, x)])}); }
+    paraCardapio(base ? 'Guardado' : V(f).guardado);
   },
   carApagar: () => { sc().apagar = true; redesenha(); }, carApagarNao: () => { sc().apagar = false; redesenha(); },
-  carApagarSim: () => { const f = L.ficha(), c = cfg(f); grava(f, {pratos: c.pratos.filter(p => p.id !== sc().id)}); paraCardapio('Prato apagado'); }
+  carApagarSim: () => { const f = L.ficha(), c = cfg(f); grava(f, {pratos: c.pratos.filter(p => p.id !== sc().id)}); paraCardapio(V(f).apagado); }
 });
 document.addEventListener('change', ev => { if (ev.target.id !== 'car-fecha') return; const f = L.ficha(); if (f && f.id === 'marmita' && /^\d\d:\d\d$/.test(ev.target.value)) { grava(f, {fecha: ev.target.value}); L.aviso('Pedidos fecham às ' + ev.target.value); } });
 // como foi hoje: o que é digitado fica guardado sem refazer a tela; Enter passa de um campo para o outro e guarda
@@ -245,7 +258,7 @@ document.addEventListener('input', ev => { const e = ev.target; if (ui.mar && (e
 document.addEventListener('keydown', ev => { const e = ev.target; if (ev.key !== 'Enter' || !ui.mar) return; if (e.id === 'mar-fiz') { ev.preventDefault(); const q = L.$('#mar-sobra'); if (q) q.focus(); } else if (e.id === 'mar-sobra') { ev.preventDefault(); A.marFimSalvar(); } });
 
 return [
-  {nome: 'pedidos', entrar: () => { if (ui.mar) { ui.mar.tela = ''; ui.mar.form = null; ui.mar.id = null; ui.mar.fim = null; } }, u: {cozinhar},
+  {nome: 'pedidos', entrar: () => { if (ui.mar) { ui.mar.tela = ''; ui.mar.form = null; ui.mar.id = null; ui.mar.fim = null; } }, u: {cozinhar, cfg, grava, custoIng, custoPrato, qTxt, comeco, pratoForm},
     tela: f => { const s = st(); return s.tela === 'pedido' && s.form ? pedido(f) : inicio(f); },
     // para o fechar o dia: as marmitas do dia e o que já foi pago (a conta da semana entra quando for paga)
     doDia: (f, dia) => { if (f.id !== 'marmita') return null; const ps = peds(f, dia), n = ps.reduce((t, p) => t + quantas(p), 0), ent = ps.filter(p => p.pago === 'p').reduce((t, p) => t + (p.total || 0), 0), nh = naHora(cfg(f), dia) || 0; return {ent, qtd: n + nh, txt: nMar(n) + ' dos pedidos' + (ent ? ' (' + fmt(ent) + ' já pagos)' : '') + (nh ? ' e ' + nh + (nh === 1 ? ' vendida' : ' vendidas') + ' na hora' : '')}; }},
