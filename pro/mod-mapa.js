@@ -192,5 +192,5 @@
             if (!B.pediuT || Date.now() - B.pediuT > 5 * 6e4) { B.pediuT = B.pediu = Date.now(); vivo(ctx, B, Object.keys(B.A)).then(n => { if (n) des(); }); }
         }
     });
-    window.LXPRO_MAPA = { base, vivo, nomeDe, setorDe, limpo, treemap, linha, cor, sg, cl, h2, seg, pagina, quandoTxt, minhaLista, carteira, mi, dm };
+    window.LXPRO_MAPA = { base, vivo, ibovDe, nomeDe, setorDe, limpo, treemap, linha, cor, sg, cl, h2, seg, pagina, quandoTxt, minhaLista, carteira, mi, dm };
 })();
