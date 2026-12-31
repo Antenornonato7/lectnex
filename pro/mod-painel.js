@@ -60,7 +60,7 @@
             const R = await pedir(ctx, falta, {}); let n = 0;
             R.forEach(d => Object.entries(d.cotacoes || {}).forEach(([s, q]) => { if (q && isFinite(q.preco)) { S.q[s] = Object.assign({}, q, { lido: Date.now() }); n++; } }));
             if (!n) throw new Error('vazio');
-            S.falha.yahoo = null; S.ok.yahoo = Date.now();
+            S.falha.yahoo = null; S.ok.yahoo = Date.now(); if (window.LXPRO_MEXE) window.LXPRO_MEXE.receber(S.q);   // preço mais novo vale também para a faixa do topo
         } catch (_) { S.falha.yahoo = Date.now(); }
     }
     async function lerHistorico(ctx, sims) {
@@ -96,7 +96,7 @@
     }
     function faixaHTML(ctx) {
         return FAIXA.map(([s, nome, dec, pre]) => {
-            const dia = s === '^BVSP' ? doDia(ctx, 'ibov') : s === 'BRL=X' ? doDia(ctx, 'dolar') : null, q = dia || S.q[s];
+            const dia = s === '^BVSP' ? doDia(ctx, 'ibov') : s === 'BRL=X' ? doDia(ctx, 'dolar') : null, f = window.LXPRO_MEXE && window.LXPRO_MEXE.cota(s), q = dia || (f && (!S.q[s] || (f.quando || 0) > (S.q[s].quando || 0)) ? f : S.q[s]);   // o mais novo entre esta tela e a faixa do topo
             const orig = !q ? (S.falha.yahoo ? 'Yahoo sem resposta' : 'carregando') : `${dia ? dia.txt : quando(q.quando)} · Yahoo`;
             return `<div class="pb-t"><span class="ct-lbl">${nome}</span><b class="num">${q ? pre + ctx.num(q.preco, dec) : '—'}</b><span class="pb-tv">${q ? varTxt(ctx, q.var) : '<small class="muted">sem cotação</small>'}<em>${ctx.esc(orig)}</em></span></div>`;
         }).join('');
@@ -206,6 +206,7 @@
         await Promise.all([passo(lerCotacoes(ctx, [...FAIXA.map(f => f[0]), ...sims], forcar)), passo(lerHistorico(ctx, sims)), passo(lerBC()), passo(lerSeries())]);
         if (ctx.$('pb-at')) { ctx.$('pb-at').disabled = false; ctx.$('pb-hora').textContent = `Conferido às ${hhmm(Date.now())}`; }
     }
+    let ctxFora = null; document.addEventListener('lx-fora', () => { const e = document.getElementById('pb-faixa'); if (e && ctxFora) e.innerHTML = faixaHTML(ctxFora); });
     function escolher(ctx, s, focar) {
         S.sel = s; if (!itens(ctx).some(x => x.s === s) && !(S.extra && S.extra.s === s)) S.extra = null;
         document.querySelectorAll('#pb-lista .pb-l').forEach(l => { const on = l.dataset.s === s; l.setAttribute('aria-selected', on); l.tabIndex = on ? 0 : -1; if (on && focar) { l.focus({ preventScroll: true }); l.scrollIntoView({ block: 'nearest' }); } });
@@ -253,7 +254,7 @@
         ligar(ctx) {
             const raiz = ctx.$('pb'); if (!raiz) return;
             const topo = document.querySelector('.topbar'); if (topo) raiz.style.setProperty('--pb-topo', topo.offsetHeight + 'px');
-            pintar(ctx); carregar(ctx, false);
+            ctxFora = ctx; pintar(ctx); carregar(ctx, false);
             raiz.addEventListener('click', e => {
                 const t = e.target, l = t.closest('.pb-l'), li = t.closest('[data-pb-lista]'), pe = t.closest('[data-pb-per]'), ir = t.closest('[data-pb-ir]');
                 if (l) return escolher(ctx, l.dataset.s, false);

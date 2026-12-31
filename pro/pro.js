@@ -892,6 +892,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const barras = (obj, nomes, total) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:minmax(0,9rem) 1fr 4.5rem;gap:10px;align-items:center;margin:7px 0">
         <span class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nomes(k))}</span><span style="height:8px;background:var(--surface);border-radius:2px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${(v / total * 100).toFixed(1)}%;background:var(--gold);border-radius:2px"></span></span><span class="num small" style="text-align:right">${num(v / total * 100, 1)}%</span></div>`).join('');
 
+    // mercado em blocos de calor da Visão geral: os mesmos números da faixa do topo, com a data ou a hora quando não são de agora
+    function calorHTML() {
+        const T = daB3().map(x => [x.nome + (x.prov ? ' prov.' : ''), x.preco, x.v, x.de || x.quando]);
+        foraDaFaixa().forEach(x => T.push([x.nome.replace(' (Brasil em NY)', ''), x.preco, x.v, x.quando]));
+        const corC = v => { const a = Math.min(1, Math.abs(v || 0) / 3); return (v || 0) >= 0 ? `rgba(47,191,138,${(.14 + a * .55).toFixed(2)})` : `rgba(240,82,91,${(.14 + a * .55).toFixed(2)})`; };
+        return T.map(([n, v, p, q]) => `<a class="m-tile" href="#/premarket" style="background:${corC(p)}"><span class="n">${esc(n)}${q ? ` <small>${esc(q)}</small>` : ''}</span><span class="v">${v}</span><span class="p">${pct(p)}</span></a>`).join('') || '<p class="muted small">Sem dados agora.</p>';
+    }
+
     /* ---------- páginas ---------- */
     const paginas = {
         visao() {
@@ -901,11 +909,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             let hoje = 0, baseH = 0; if (rp) rp.linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); baseH += l.val; } });
             const agora = new Date(), dataTxt = agora.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }, BRT)) + ' · ' + agora.toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, BRT));
             // mercado em blocos de calor
-            const P = PUB, T = [], d = P.dia;
-            if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos; T.push(['Ibovespa', num(p[p.length - 1][1], 0), (p[p.length - 1][1] / d.ibov.anterior - 1) * 100]); }
-            if (d && d.dolar && d.dolar.pontos) { const p = d.dolar.pontos; T.push([dolarProv(d) ? 'Dólar prov.' : 'Dólar', num(p[p.length - 1][1], 4), (p[p.length - 1][1] / d.dolar.anterior - 1) * 100]); }
-            ((P.sin && P.sin.ativos) || []).filter(a => a.id !== 'brl').forEach(a => T.push([a.nome.replace(' (Brasil em NY)', '').replace(' fut.', ' fut'), 'pré', a.var]));
-            const corC = v => { const a = Math.min(1, Math.abs(v || 0) / 3); return (v || 0) >= 0 ? `rgba(47,191,138,${(.14 + a * .55).toFixed(2)})` : `rgba(240,82,91,${(.14 + a * .55).toFixed(2)})`; };
+            const P = PUB;
             // agenda: próximo evento com horário
             const hojeISO = new Date().toLocaleDateString('sv-SE', BRT), evs = ((P.cal && P.cal.eventos) || []).filter(e => e.data >= hojeISO && (e.importancia || 0) >= 2);
             const quando = e => { const m = String(e.hora || '').match(/(\d{1,2})h(\d{2})?/); return m ? new Date(`${e.data}T${m[1].padStart(2, '0')}:${m[2] || '00'}:00-03:00`) : null; };
@@ -932,7 +936,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
                     ${prox ? `<div><div class="m-quando" id="vs-cont" data-alvo="${quando(prox).getTime()}">--:--:--</div><div style="margin-top:6px;font-weight:600">${esc(prox.evento.replace(/\s*\([^)]*\)/g, ''))}</div><div class="small muted">${esc(prox.data.slice(8, 10))}/${esc(prox.data.slice(5, 7))} ${esc(prox.hora || '')} · ${esc(prox.pais || '')}${prox.nota ? ' · ' + esc(prox.nota.slice(0, 90)) + (prox.nota.length > 90 ? '…' : '') : ''}</div></div>` : '<p class="muted small">Sem evento com horário marcado nos próximos dias.</p>'}
                     <div class="m-lista">${resto.map(e => `<div><span class="num muted">${esc(e.data.slice(8, 10))}/${esc(e.data.slice(5, 7))}</span><span>${esc(e.evento.replace(/\s*\([^)]*\)/g, '').slice(0, 48))}</span><span class="m-imp ${(e.importancia || 0) >= 3 ? 'a' : 'm'}">${(e.importancia || 0) >= 3 ? 'ALTO' : 'MÉDIO'}</span></div>`).join('')}</div></section>
                 <section class="panel m5 vs-mkt"><h2>Mercado <span class="src">${P.amp ? `${P.amp.sobem} sobem · ${P.amp.caem} caem` : ''}</span></h2>
-                    <div class="m-calor">${T.slice(0, 8).map(([n, v, p]) => `<a class="m-tile" href="#/premarket" style="background:${corC(p)}"><span class="n">${esc(n)}</span><span class="v">${v === 'pré' ? '<span class="small">pré-abertura</span>' : v}</span><span class="p">${pct(p)}</span></a>`).join('') || '<p class="muted small">Sem dados agora.</p>'}</div></section>
+                    <div class="m-calor">${calorHTML()}</div></section>
                 <section class="panel m4" id="vs-al"><h2>Alertas <span class="src"><a href="#/alertas">ver todos</a></span></h2><p class="muted small">Carregando…</p></section>
                 <section class="panel m7"><h2>Posições <span class="src">${rp ? rp.linhas.length + ' ATIVO(S) · POR PESO' : ''}</span></h2>
                     ${rp && rp.linhas.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Ativo</th><th class="r">Peso</th><th class="r">Valor</th><th class="r">Dia</th><th class="r">Resultado</th><th class="r">30 dias</th></tr></thead><tbody>
@@ -2569,16 +2573,40 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const S = E.sessao, grade = S ? `WIN ${PG.hora(S.abreFut)} às ${PG.hora(S.fechaWin)} · WDO ${PG.hora(S.abreFut)} às ${PG.hora(S.fechaWdo)} · ações ${PG.hora(S.abre)} às ${PG.hora(S.fecha)}` : '';
         p.title = E.motivo ? `${E.motivo}: a B3 não abre hoje. Volta ${E.volta.frase} (Brasília)` : S ? `${S.especial ? S.especial + ': ' : 'Hoje: '}${grade} (Brasília)` : `${txt} (Brasília)`;
     }
+    /* S&P, Nasdaq, EWZ, DXY, Brent e VIX da faixa: a mesma leitura do quadro "O que está mexendo agora" (mod-mexe.js). Até 31/12/2026 vinham da leitura
+       das 7h30 (sinais.json) e ficavam o dia todo iguais, sem hora. Ela agora só entra se a cotação não responder, com a data e a hora dela. */
+    const LA_FORA = [['ES=F', 'sp', 'S&P 500 fut'], ['NQ=F', 'nq', 'Nasdaq fut'], ['EWZ', 'ewz', 'EWZ (Brasil em NY)'], ['DX-Y.NYB', 'dxy', 'DXY'], ['BZ=F', 'brent', 'Brent'], ['^VIX', 'vix', 'VIX']];
+    function foraDaFaixa() {
+        const X = window.LXPRO_MEXE; if (!X) return [];
+        const s = PUB.sin || {}, hoje = PG.agora().iso, h = String(s.hora || '07:30').split(':'), pre = s.data ? `${s.data === hoje ? '' : s.data.slice(8, 10) + '/' + s.data.slice(5, 7) + ' '}${+h[0]}h${h[1] || '00'}` : '';
+        return LA_FORA.map(([k, id, nome]) => {
+            const q = X.cota(k); if (q) return { nome, preco: num(q.preco, X.casas[k]), v: q.var, quando: X.parado(q.quando) };
+            const r = X.falhou() && pre && (s.ativos || []).find(a => a.id === id); return r ? { nome, preco: '', v: r.var, quando: pre } : null;
+        }).filter(Boolean);
+    }
+    // Ibovespa e dólar com a data de hoje: durante o pregão, avisa se a última barra passou do atraso normal; depois, que é o fechamento.
+    // As barras do Ibovespa no Yahoo param às 17h, e a bolsa fecha às 18h: nesse intervalo vai a hora da barra
+    function paradoB3(p, fecha) {
+        const { min } = PG.agora(), m = /^(\d\d):(\d\d)$/.exec(p[0]), d = m ? min - (+m[1] * 60 + +m[2]) : 0;
+        return min >= fecha + 10 ? 'fechou' : d > 35 && p[0] === '17:00' ? '17h00' : d > 35 ? `há ${d < 60 ? d + ' min' : Math.floor(d / 60) + 'h' + String(d % 60).padStart(2, '0')}` : '';
+    }
+    // Ibovespa e dólar da faixa e da Visão geral: número de outro dia leva a data (de)
+    function daB3() {
+        const d = PUB.dia, L = []; if (!d) return L;
+        const { iso } = PG.agora(), S0 = d.data === iso && PG.sessao(iso), de = d.data && d.data !== iso ? `${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '', prov = dolarProv(d);
+        const poe = (x, nome, casas, fecha, extra) => { const u = x && x.anterior && x.pontos && x.pontos[x.pontos.length - 1]; if (u) L.push(Object.assign({ nome, preco: num(u[1], casas), v: (u[1] / x.anterior - 1) * 100, de, quando: S0 && !(extra && extra.prov) ? paradoB3(u, fecha) : '' }, extra)); };
+        poe(d.ibov, 'Ibovespa', 0, S0 && S0.fecha); poe(d.dolar, 'Dólar', 4, 1020, { prov });
+        return L;
+    }
     function faixa() {
         const f = $('faixa'); if (!f) return;
-        const d = PUB.dia, s = (PUB.sin && PUB.sin.ativos) || [], it = [];
-        const de = d && d.data && d.data !== PG.agora().iso ? ` ${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '';   // número de outro dia leva a data
-        if (d && d.ibov && d.ibov.pontos) { const p = d.ibov.pontos, v = (p[p.length - 1][1] / d.ibov.anterior - 1) * 100; it.push(['Ibovespa' + de, num(p[p.length - 1][1], 0), v]); }
-        if (d && d.dolar && d.dolar.pontos && d.dolar.pontos.length && d.dolar.anterior) { const p = d.dolar.pontos, v = (p[p.length - 1][1] / d.dolar.anterior - 1) * 100; it.push([dolarProv(d) ? 'Dólar (provisório)' : 'Dólar' + de, num(p[p.length - 1][1], 4), v]); }
-        s.filter(a => a.id !== 'brl').forEach(a => it.push([a.nome.replace(' fut.', ' fut'), '', a.var]));
-        let hoje = 0, base = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; } }); } catch (_) { } }
-        const h = it.map(([n, u, v]) => `<span><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span></span>`).join('') + (base ? `<span><b>Carteira Brasil hoje</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
-        f.innerHTML = `<div class="faixa-in">${h}${h}</div>`;
+        const it = daB3().map(x => [x.nome + (x.de ? ' ' + x.de : '') + (x.prov ? ' (provisório)' : ''), x.preco, x.v, x.quando]);
+        foraDaFaixa().forEach(x => it.push([x.nome, x.preco, x.v, x.quando]));
+        let hoje = 0, base = 0, ult = 0; if (DB.movs.length) { try { resumoPat('BR').linhas.forEach(l => { const c = DB.cot[l.a.id]; if (c && c.var != null && l.pr) { hoje += l.val * c.var / 100 / (1 + c.var / 100); base += l.val; const t = new Date(c.quando || 0).getTime(); if (t > ult) ult = t; } }); } catch (_) { } }
+        const diaC = ult ? new Date(ult).toLocaleDateString('sv-SE', BRT) : '', carteira = 'Carteira Brasil' + (!diaC || diaC === PG.agora().iso ? ' hoje' : ` ${diaC.slice(8, 10)}/${diaC.slice(5, 7)}`);   // sem pregão hoje, a variação é a do último
+        const h = it.map(([n, u, v, q]) => `<span${q && q !== 'fechou' ? ' class="velho"' : ''}><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span>${q ? ` <small>${esc(q)}</small>` : ''}</span>`).join('') + (base ? `<span><b>${carteira}</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
+        // troca só os números: a faixa continua andando de onde estava
+        const dentro = f.firstElementChild; if (dentro) { if (f._h !== h) dentro.innerHTML = h + h; } else f.innerHTML = `<div class="faixa-in">${h}${h}</div>`; f._h = h;
         relogio();
     }
     function aplicar() {
@@ -2661,6 +2689,10 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         CTX.dadosPregao = dadosPregao;
         if (dadosLigados) return; dadosLigados = true;
         setInterval(renovar, 5 * 6e4);
+        // cotações de fora na faixa: a cada minuto refaz as horas ("há 25 min") e só pergunta à fonte no ritmo do mercado, com a faixa na tela
+        const baterFora = () => { const X = window.LXPRO_MEXE; if (!X || document.hidden || !DADOS) return; faixa(); if (navigator.onLine !== false && (rota() === 'visao' || $('faixa').offsetHeight)) X.lerFora(CTX, X.ritmo() - 5e3); };
+        document.addEventListener('lx-fora', () => { if (!DADOS) return; faixa(); const c = rota() === 'visao' && document.querySelector('#main .m-calor'); if (c) c.innerHTML = calorHTML(); });
+        document.addEventListener('visibilitychange', baterFora); setInterval(baterFora, 6e4); baterFora();
         // app que volta do segundo plano (o celular pausa os relógios): atualiza na hora, sem passar número de antes por atual
         document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && Date.now() - ultOk > 5 * 6e4) renovar(); });
         // ao vivo: no pregão, a carteira se atualiza sozinha de 2 em 2 min pelo servidor do Lectnex (só com a aba visível)

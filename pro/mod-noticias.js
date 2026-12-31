@@ -129,7 +129,8 @@
         D.L.forEach(n => S.vistas.add(n.k)); N.forEach(n => S.novas.set(n.k, Date.now()));
         if (S.voz) N.filter(n => n.alto && idade(n) <= 60).slice(0, 2).reverse().forEach(n => falar(n.dado ? `Saiu o dado. ${n.titulo.replace(/^[^·]+ · /, '')}: ${n.res}.` : `${n.fonte}. ${n.titulo}`, n.en));
     }
-    const lado = () => { if (raiz.LXPRO_MEXE && $('nc')) raiz.LXPRO_MEXE.ler(S.ctx).then(() => { const e = $('nc') && $('nc').querySelector('.mx'); if (e && !e.contains(document.activeElement)) e.innerHTML = raiz.LXPRO_MEXE.html(S.ctx); }); };
+    const pintarLado = () => { const e = $('nc') && $('nc').querySelector('.mx'); if (e && !e.contains(document.activeElement)) e.innerHTML = raiz.LXPRO_MEXE.html(S.ctx); };
+    const lado = () => { if (raiz.LXPRO_MEXE && $('nc')) raiz.LXPRO_MEXE.ler(S.ctx).then(pintarLado); };
     async function rodada() { lado(); await ler(); novidades(); pintar(); }
     // de minuto em minuto, com a Central na tela; com a voz ligada continua nas outras telas do PRO
     const bater = () => { if (S.voz || ($('nc') && !document.hidden)) rodada(); };
@@ -145,7 +146,8 @@
                 else if ('ncVoz' in b.dataset) { S.voz = !S.voz; try { speechSynthesis.cancel(); } catch (_) { } if (S.voz) falar('Voz ligada. Vou ler as notícias novas de alto impacto.'); pintar(); }
                 else if (b.dataset.ncIa) { const n = dados().L.find(x => x.k === b.dataset.ncIa); if (n && raiz.LXPRO_CHAT_MANCHETE) raiz.LXPRO_CHAT_MANCHETE({ titulo: n.dado ? `${n.titulo}: ${n.res}` : n.titulo, fonte: n.dado ? '' : n.fonte }); }
             };
-            if (!S.relogio) { S.relogio = setInterval(bater, 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lido > 45e3) bater(); }); }
+            if (!S.relogio) { S.relogio = setInterval(bater, 6e4); document.addEventListener('lx-fora', () => { if (raiz.LXPRO_MEXE) pintarLado(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lido > 45e3) bater(); }); }
+            if (raiz.LXPRO_MEXE) pintarLado();   // a faixa do topo pode ter lido as cotações enquanto a tela montava
             if (Date.now() - S.lido > 45e3) rodada(); else lado();
         }
     };
