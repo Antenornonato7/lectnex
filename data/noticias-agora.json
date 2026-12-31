@@ -1,7 +1,7 @@
 {
  "mercado": {
   "data": "2026-12-31",
-  "atualizado_em": "2026-12-31T12:08-03:00",
+  "atualizado_em": "2026-12-31T12:38-03:00",
   "dolar": {
    "anterior": 5.727,
    "pontos": [
@@ -51,6 +51,18 @@
     "titulo": "Copper prices surge as Trump puts 15% tariff on refined product",
     "fonte": "CNBC",
     "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+    "impacto": "medio",
+    "ativos": [
+     "WDO"
+    ],
+    "tickers": [],
+    "dolar30": null
+   },
+   {
+    "hora": "12:08",
+    "titulo": "Aéreas dos Estados Unidos pedem que Trump não imponha tarifa de 10% sobre aeronaves brasileiras",
+    "fonte": "Estadão",
+    "url": "https://www.estadao.com.br/economia/negocios/aereas-dos-estados-unidos-pedem-que-trump-nao-imponha-tarifa-de-10-sobre-aeronaves-brasileiras/",
     "impacto": "medio",
     "ativos": [
      "WDO"
@@ -147,6 +159,17 @@
     "WDO"
    ],
    "tickers": []
+  },
+  {
+   "titulo": "Aéreas dos Estados Unidos pedem que Trump não imponha tarifa de 10% sobre aeronaves brasileiras",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/aereas-dos-estados-unidos-pedem-que-trump-nao-imponha-tarifa-de-10-sobre-aeronaves-brasileiras/",
+   "publicado": "2026-12-31T12:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
   }
  ],
  "enviadas": [
@@ -156,7 +179,7 @@
    "em": "2026-12-31T12:18:40+00:00"
   }
  ],
- "atualizado_em": "2026-12-31T12:08-03:00",
+ "atualizado_em": "2026-12-31T12:38-03:00",
  "janela_horas": 3,
  "fontes_ok": [
   "Agência Brasil",
@@ -166,6 +189,29 @@
   "Folha"
  ],
  "noticias": [
+  {
+   "titulo": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+   "fonte": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+   "publicado": "2026-12-31T12:12-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WIN",
+    "WDO"
+   ],
+   "tickers": []
+  },
+  {
+   "titulo": "Aéreas dos Estados Unidos pedem que Trump não imponha tarifa de 10% sobre aeronaves brasileiras",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/economia/negocios/aereas-dos-estados-unidos-pedem-que-trump-nao-imponha-tarifa-de-10-sobre-aeronaves-brasileiras/",
+   "publicado": "2026-12-31T12:08-03:00",
+   "impacto": "medio",
+   "ativos": [
+    "WDO"
+   ],
+   "tickers": []
+  },
   {
    "titulo": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
    "fonte": "CNBC",
@@ -197,18 +243,6 @@
    "publicado": "2026-12-31T10:11-03:00",
    "impacto": "medio",
    "ativos": [
-    "WDO"
-   ],
-   "tickers": []
-  },
-  {
-   "titulo": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
-   "fonte": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-   "publicado": "2026-12-31T10:02-03:00",
-   "impacto": "medio",
-   "ativos": [
-    "WIN",
     "WDO"
    ],
    "tickers": []
