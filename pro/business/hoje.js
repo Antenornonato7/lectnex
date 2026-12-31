@@ -111,6 +111,10 @@ const cap = s => s.split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.sl
 // de quem se fala: as palavras entre os artigos e o verbo ("a maria me deve" -> Maria)
 const nomeDe = (orig, a, b) => cap(so(orig.slice(a, b).replace(/[.,;!?]/g, ' ').replace(/(^|\s)(a|o|as|os|que|e|para|pra|da|do|de|cliente|aluno|aluna|dona|seu|sr|sra)(?=\s|$)/gi, ' '), 40).split(' ').slice(-2).join(' '));
 
+// o preço que o Business já conhece para um serviço: o da lista de preços ou, sem ela, o do último horário marcado com o mesmo nome
+const precoDe = (f, oque) => { const k = (oque || '').trim().toLowerCase(); if (!k) return '';
+  const s = R.u.servicos(f).find(x => (x.nome || '').trim().toLowerCase() === k); if (s && s.preco) return U.txtDin(s.preco);
+  const m = R.u.doProf('marc', f).filter(x => x.valor && !x.sinal && (x.oque || '').trim().toLowerCase() === k).sort((x, y) => (y.dia + y.hora).localeCompare(x.dia + x.hora))[0]; return m ? U.txtDin(m.valor) : ''; };
 function entende(f, bruto) {
   const orig = so(bruto, 300), t0 = sem(orig); if (!t0) return null;
   QTDW = new RegExp('^(' + SIN[f.id] + ')[.,;!?]*$');
@@ -191,7 +195,7 @@ Object.assign(A, {
     const f = L.ficha(), s = fs(), e = entende(f, s.form.txt); if (!e || e.falta) return L.aviso('Ainda não entendi. Mude o texto e confira em “Entendi assim”.');
     para();
     if (e.tipo === 'cob') { const q = R.conhece(f, e.nome, ''); R.criar(f, {nome: q.nome, tel: q.tel, valor: e.valor, motivo: '', dia: hoje()}); ui.fala = null; ui.ocupado = false; L.render(); topo(); return L.aviso(q.nome + ' ficou devendo ' + fmt(e.valor).replace('R$ ', 'R$\u00A0') + '. Está em ' + f.cob.titulo + '.'); }
-    if (e.tipo === 'marc') { ui.fala = null; ui.tab = f.ag.tab; A.agNovo(); Object.assign(ui.ag.form, {nome: e.nome, dia: e.dia, hora: e.hora, oque: e.oque}); L.render(); topo(); return L.aviso(e.hora ? 'Confira e toque em marcar.' : 'Falta a hora. Escolha e toque em marcar.'); }
+    if (e.tipo === 'marc') { ui.fala = null; ui.tab = f.ag.tab; A.agNovo(); Object.assign(ui.ag.form, {nome: e.nome, dia: e.dia, hora: e.hora, oque: e.oque, valor: precoDe(f, e.oque)}); L.render(); topo(); return L.aviso(e.hora ? 'Confira e toque em marcar.' : 'Falta a hora. Escolha e toque em marcar.'); }
     const x = D.lanca(f, e.dia, e); ui.fala = null; ui.ocupado = false; L.render(); topo(); L.aviso((x.ja ? 'Somado' : 'Dia fechado') + ': sobrou ' + fmt(x.sobra).replace('R$ ', 'R$\u00A0'));
   }
 });
