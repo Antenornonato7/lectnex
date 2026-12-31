@@ -7,7 +7,8 @@ name: Teste do site
 #   - site: tudo que não é tests/pro/ nem tests/supabase/
 #   - PRO · acesso e contas: contas, a página de verdade (porta 8766), funções do Supabase e segurança do banco
 #     (tests/acoes_proventos.py fica aqui porque só o PRO usa esses proventos)
-#   - PRO · telas: testes que abrem a prévia com dados de demonstração (tests/pro/build-previa.sh, porta 8770)
+#     e, para as máquinas ficarem com tempos parecidos, dois testes da prévia: carteira satélite e proventos automáticos
+#   - PRO · telas: os outros testes que abrem a prévia com dados de demonstração (tests/pro/build-previa.sh, porta 8770)
 #   - Business: tests/pro/business.cjs e a segurança do banco do Business
 
 on:
@@ -133,11 +134,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Instalar Chromium
+      - name: Instalar Chromium e WebKit
         run: |
           npm init -y >/dev/null
           npm install --no-save --no-audit --no-fund playwright@1.66.1
-          npx playwright install --with-deps --only-shell chromium   # nenhum teste desta parte usa o WebKit
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps webkit   # iPhone no motor do Safari (satélite e proventos)
       - name: PRO · gravação das preferências e cálculos
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
@@ -156,6 +158,14 @@ jobs:
         run: node tests/pro/v3.cjs http://localhost:8766
       - name: PRO · página de verdade (acesso, patrimônio, trader)
         run: node tests/pro/ui.cjs http://localhost:8766
+      # Os dois existiam desde antes, mas não rodavam em lugar nenhum; entraram em 31/12/2026, depois de passar três vezes seguidas cada um.
+      - name: PRO · carteira satélite do bloco EUA e proventos automáticos (na prévia)
+        run: |
+          bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
+          (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 1
+          node tests/pro/satelite.cjs http://localhost:8770
+          node tests/pro/proventos.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
         run: |
           # Deno em pasta própria (instalar na raiz tiraria o Playwright) e sem olhar o package.json do teste: as funções trazem as próprias dependências
