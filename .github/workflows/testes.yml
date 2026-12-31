@@ -93,6 +93,7 @@ jobs:
           python3 tests/revisao.py
           python3 tests/compilar_css.py
           python3 tests/modelos_guarda.py
+          python3 tests/previa_script.py
       - name: Abrir todas as páginas
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
