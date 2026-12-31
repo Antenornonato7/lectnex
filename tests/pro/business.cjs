@@ -910,6 +910,39 @@ async function perfil([nome, motor, opt]) {
     v(!ainda.length, 'as cinco abas das 13 profissões já são de verdade: nenhuma está "em breve"', ainda); await c17.close();
     }
 
+    // 18. DINHEIRO, para todas as profissões: O que vence (só nome e data) e Relatório do mês
+    {
+    const [c18, rp8] = await novo(() => { const itens = {}; const poe = (id, tipo, d) => { itens[id] = { id, tipo, apagado: false, sujo: 1, dados: Object.assign({ id, prof: 'cabeleireiro', upd: 1 }, d) }; };
+      const dia = (d, ent, gas, qtd) => poe('dia-cabeleireiro-' + d, 'dia', { dia: d, ent, gas, gua: Math.round(ent * 0.1), qtd });
+      dia('2026-11-03', 52000, 4000, 4); dia('2026-11-10', 61000, 9000, 5); dia('2026-11-17', 40000, 2000, 3);
+      dia('2026-12-01', 61000, 6000, 5); dia('2026-12-02', 38000, 3000, 3); dia('2026-12-05', 92000, 8000, 7); dia('2026-12-08', 55000, 2000, 4); dia('2026-12-12', 99000, 12000, 8); dia('2026-12-19', 105000, 9000, 8); dia('2026-12-22', 30000, 0, 2); dia('2026-12-29', 47000, 5000, 4);
+      poe('cob-1', 'cob', { nome: 'Vera', tel: '', valor: 18000, motivo: 'mechas', dia: '2026-12-20', pago: false, pagoDia: '' }); poe('cob-2', 'cob', { nome: 'Ju', tel: '', valor: 9000, motivo: 'escova', dia: '2026-12-10', pago: true, pagoDia: '2026-12-15' });
+      poe('doc-1', 'doc', { nome: 'Alvará', vence: '2027-01-12' }); poe('doc-2', 'doc', { nome: 'Curso de colorimetria', vence: '2026-12-20' }); poe('doc-3', 'doc', { nome: 'Seguro do salão', vence: '2027-06-30' });
+      if (!localStorage.getItem('lectnexbusiness.v2')) { localStorage.setItem('lectnexbusiness.v2', JSON.stringify({ v: 2, upd: 1, profs: ['cabeleireiro'], ativa: 'cabeleireiro', din: { cabeleireiro: { imp: 8000, man: 20000, dias: 22, meta: 400000 } } })); localStorage.setItem('lectnexbusiness.itens.v1', JSON.stringify({ puxado: 0, itens })); } }, '14:20');
+    const rn = () => rp8.innerText('.num'), rs = () => rp8.innerText('.sub'), rr = () => rp8.innerText('.rot'), rc = async () => (await rp8.innerText('.corpo')).replace(/\s+/g, ' ');
+    const rav = async re => { await rp8.waitForFunction(x => [...document.querySelectorAll('.aviso')].some(a => new RegExp(x).test(a.innerText)), re.source, { timeout: 6000 }); await rp8.evaluate(() => document.querySelectorAll('.aviso').forEach(x => x.remove())); };
+    const rmede = async rot => { const m = await rp8.evaluate(medir); v(m.sobra <= 1 && !m.ruim && m.priVisivel && !m.fracos.length && !m.baixo, rot + ': cabe na largura, botão principal à vista e letras com contraste', [m.sobra, m.ruim, m.priVisivel, m.fracos, m.baixo]); };
+    const rtem = tipo => rp8.evaluate(t => Object.values(JSON.parse(localStorage.getItem('lectnexbusiness.itens.v1') || '{"itens":{}}').itens).filter(x => x.tipo === t && !x.apagado).map(x => x.dados), tipo);
+    await rp8.goto(U()); await rp8.waitForSelector('.tabs'); await rp8.click('.tabs button:nth-of-type(4)'); await rp8.waitForSelector('[data-a=venAbrir]');
+    v(/O que vence · 2 perto/.test(await rp8.innerText('[data-a=venAbrir]')) && !!(await rp8.$('[data-a=relAbrir]')), 'Dinheiro: os atalhos "O que vence" (com quantos estão perto) e "Relatório do mês" existem em qualquer profissão');
+    await rp8.click('[data-a=venAbrir]'); let t8 = await rc();
+    v(/Já venceu/.test(await rr()) && /^Venceu$/.test(await rn()) && /Curso de colorimetria · há 10 dias/.test(await rs()) && /Curso de colorimetria dom 20\/12 venceu há 10 dias Alvará ter 12\/01 em 13 dias Seguro do salão qua 30\/06 em 182 dias/.test(t8) && /O número do documento não é guardado/.test(t8), 'O que vence: o vencido primeiro, depois o mais perto, cada um com quantos dias faltam', [await rn(), await rs(), t8.slice(0, 200)]); await rmede('o que vence'); await foto(rp8, 'e14-1-o-que-vence');
+    await rp8.click('[data-a=venNovo]'); await rp8.waitForSelector('#ven-nome'); await rp8.click('.pri'); await rav(/Diga o que vence/); await rp8.fill('#ven-nome', 'RG 123456789'); await rp8.fill('#ven-vence', '2027-03-10'); await rp8.click('.pri'); await rav(/sem o número do documento/);
+    await rp8.click('[data-a=venNome] >> nth=1'); await rmede('lembrete'); await foto(rp8, 'e14-2-lembrete'); await rp8.click('.pri'); await rav(/Lembrete guardado/); const dv = (await rtem('doc')).find(x => x.nome === 'Vigilância');
+    v(dv && dv.vence === '2027-03-10' && Object.keys(dv).sort().join() === 'id,nome,prof,upd,vence' && /Vigilância qua 10\/03 em 70 dias/.test(await rc()), 'o lembrete guarda só o nome e a data, e recusa nome com número de documento', dv);
+    await rp8.click('[data-a=venAbre] >> nth=0'); await rp8.click('[data-a=venApagar]'); await rp8.click('[data-a=venApagarSim]'); await rav(/Lembrete apagado/); v(!/colorimetria/.test(await rc()) && /O próximo vence/.test(await rr()) && /^Em 13 dias$/.test(await rn()), 'lembrete apagado some da lista', await rn());
+    await rp8.click('.volta'); await rp8.waitForSelector('[data-a=relAbrir]'); const antes8 = (await rtem('dia')).length + (await rtem('cob')).length; await rp8.click('[data-a=relAbrir]'); await rp8.waitForSelector('#rel-msg'); t8 = await rc();
+    v(/Relatório de dezembro/.test(await rr()) && /R\$\s4\.293/.test(await rn()) && /sobrou de verdade em 8 dias fechados/.test(await rs()) && /Entrou R\$\s5\.270 Gastou R\$\s450 Guardado imposto e manutenção R\$\s527 Sobrou de verdade R\$\s4\.293/.test(t8), 'Relatório do mês: entrou, gastou, guardou e sobrou de verdade, somados do caderno', [await rn(), t8.slice(0, 200)]); await rmede('relatório'); await foto(rp8, 'e14-3-relatorio');
+    v(/Média por dia 8 dias fechados R\$\s537/.test(t8) && /Clientes atendidas R\$\s129 por cliente 41/.test(t8) && /Melhor dia sáb 19\/12 R\$\s855/.test(t8) && /Dia mais fraco ter 22\/12 R\$\s270/.test(t8) && /Rende mais média do que sobra sábado · R\$\s791/.test(t8), 'como foi o mês: média por dia, por cliente, melhor dia e o dia da semana que mais rende', t8.slice(200, 520));
+    v(/Comparado com novembro Entrou novembro: R\$\s1\.530 \+244% Sobrou novembro: R\$\s1\.227 \+250% O mês ainda não acabou/.test(t8) && /Recebido em dezembro do que estava para receber R\$\s90 Ainda em aberto 1 pessoa R\$\s180/.test(t8), 'compara com o mês anterior e mostra o que foi recebido e o que ainda está em aberto', t8.slice(480, 800));
+    const m8 = await rp8.innerText('#rel-msg'); v(/^Relatório de dezembro de 2026 · Cabeleireiro\nDias fechados: 8\nEntrou: R\$\s5\.270\nGastou: R\$\s450\nGuardado \(imposto e manutenção\): R\$\s527\nSobrou de verdade: R\$\s4\.293\nMédia por dia: R\$\s537/.test(m8) && /A receber: R\$\s180$/.test(m8), 'o relatório sai em texto pronto para copiar', m8);
+    await rp8.evaluate(() => document.querySelector('#rel-msg').scrollIntoView({ block: 'center' })); await foto(rp8, 'e14-4-relatorio-texto'); await rp8.click('.pri'); await rav(/Relatório copiado/);
+    v(await rp8.$eval('[data-a=relMes][data-d="1"]', b => b.disabled), 'não dá para ir a um mês que ainda não chegou'); await rp8.evaluate(() => { document.querySelector('main').scrollTop = 0; }); await rp8.click('[data-a=relMes][data-d="-1"]');
+    v(/Relatório de novembro/.test(await rr()) && /R\$\s1\.227/.test(await rn()) && /em 3 dias fechados/.test(await rs()) && !/Comparado com/.test(await rc()), 'dá para voltar aos meses anteriores', [await rr(), await rn()]);
+    await rp8.click('.volta'); await rp8.waitForSelector('[data-a=relAbrir]'); v((await rtem('dia')).length + (await rtem('cob')).length === antes8 && !!(await rp8.$('.mesnav')), 'o relatório só soma: não cria nem muda nada, e volta para o Dinheiro');
+    await c18.close();
+    }
+
     // 8. a entrada pelo menu "Mais" do PRO, ao lado do Fit: só o dono vê
     if (nome !== 'computador') for (const [q, deve] of [['', true], ['&papel=membro', false]]) {
         const [c3, p3] = await novo(); await p3.goto(`${BASE}/index.html?t=${Math.random()}${q}`); await p3.waitForSelector('[data-tb="mais"]', { timeout: 15000 }); await p3.waitForTimeout(700);
