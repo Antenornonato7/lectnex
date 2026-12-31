@@ -185,16 +185,29 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         atualizando: () => ['', 'Atualizando…', `Os números abaixo são de ${quandoOk()}.`],
         parcial: () => { const q = PUB.cot && PUB.cot.atualizado_em; return ['ruim', 'Parte dos dados não chegou.', `O que faltar aparece como "—".${q ? ` Preço de ação sem cotação ao vivo é o do arquivo do site, de ${dataHora(q)}.` : ''} Vou tentar de novo sozinho.`]; }
     };
+    const GIRA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>';
+    // "Tentar agora" do aviso da página e toque no selo do topo: a mesma tentativa. O ícone gira um instante mesmo quando a resposta é imediata.
+    function tentarAgora() {
+        const pil = $('conexao'); if (pil) { pil.classList.add('gira'); setTimeout(() => pil.classList.remove('gira'), 800); }
+        tentN = 0; DADOS ? renovar() : (rede('conectando', 0), verificar());
+    }
     function pintarRede() {
         const main = $('main'); if (!main) return;
         const v = main.querySelector('#rede'); if (v) v.remove();
         const pil = $('conexao'), velho = DADOS && (REDE === 'parado' || REDE === 'atualizando');
-        if (pil) { pil.hidden = !(velho || REDE === 'sem' || !navigator.onLine); pil.innerHTML = velho ? `<span class="so-desk">dados das&nbsp;</span>${horaBR(ultOk)}` : 'offline'; pil.title = velho ? 'Horário dos números na tela' : 'Sem internet: nada é atualizado até a conexão voltar'; document.documentElement.classList.toggle('rede-aviso', !pil.hidden); }
+        // o selo é um botão: um toque faz o mesmo que "Tentar agora" (o aviso da página some quando a tela rola; o selo fica sempre à mão)
+        if (pil) {
+            pil.hidden = !(velho || REDE === 'sem' || !navigator.onLine); pil.innerHTML = GIRA + (velho ? `<span class="so-desk">dados das&nbsp;</span>${horaBR(ultOk)}` : 'offline');
+            pil.title = velho ? 'Horário dos números na tela. Toque para atualizar agora' : 'Sem internet: toque para tentar de novo';
+            pil.setAttribute('aria-label', velho ? `Dados das ${horaBR(ultOk)}: atualizar agora` : 'Offline: tentar de novo');
+            pil.setAttribute('aria-busy', REDE === 'atualizando' || REDE === 'conectando' ? 'true' : 'false'); pil.onclick = tentarAgora;
+            document.documentElement.classList.toggle('rede-aviso', !pil.hidden);
+        }
         if (REDE === 'ok') return;
         const [c, t, x] = AVISO_REDE[REDE](), d = document.createElement('div');
         d.id = 'rede'; d.className = 'rede ' + c; d.setAttribute('role', 'status');
         d.innerHTML = `<i aria-hidden="true"></i><p><b>${esc(t)}</b> ${esc(x)}</p>${c ? '<button type="button">Tentar agora</button>' : ''}`;
-        const b = d.querySelector('button'); if (b) b.onclick = () => { tentN = 0; DADOS ? renovar() : (rede('conectando', 0), verificar()); };
+        const b = d.querySelector('button'); if (b) b.onclick = tentarAgora;
         main.insertBefore(d, main.firstChild);
     }
     // espera: só mostra o aviso se o estado durar (com sinal bom ele nem aparece)

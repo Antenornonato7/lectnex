@@ -50,6 +50,12 @@ const motor = process.argv[2] || 'chromium', raiz = path.resolve(__dirname, '../
             A.S.modo = 'sem'; await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await pausa(200); t = await tela(p);
             vale(/Sem atualizar desde \d{2}:\d{2}/.test(t.rede) && /\d{2}:\d{2}/.test(t.pil) && t.cabe, 'a tela diz de que horas são os números', t.rede + ' | ' + t.pil);
             await p.click('#rede button'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa), 'tentar de novo sem rede mantém os números e o aviso', t.rede + ' | ' + t.faixa);
+            // o selo do topo é um botão: o toque nele tenta de novo, igual ao "Tentar agora" (que some da vista quando a tela rola)
+            const selo = await p.evaluate(() => { const c = document.querySelector('#conexao'), r = c.getBoundingClientRect(), x = r.left + r.width / 2, toca = y => !!(document.elementFromPoint(x, y) || document.body).closest('#conexao'); return { tag: c.tagName, nome: c.getAttribute('aria-label'), toque: toca(r.top - 12) && toca(r.bottom + 12), largura: Math.round(r.width) }; });
+            vale(selo.tag === 'BUTTON' && /^Dados das \d{2}:\d{2}: atualizar agora$/.test(selo.nome) && selo.toque && selo.largura >= 44, 'o selo do topo é um botão com área de toque de 44 px', JSON.stringify(selo));
+            await p.click('#conexao'); await pausa(1500); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /Ibovespa/.test(t.faixa) && t.cabe, 'toque no selo sem rede mantém os números e o aviso', t.rede + ' | ' + t.faixa);
+            A.S.modo = 'bom'; await p.click('#conexao'); await p.waitForFunction(() => !document.querySelector('#rede') && document.querySelector('#conexao').hidden, null, { timeout: 15000 }); ok('toque no selo com a rede de volta: atualiza e o aviso some');
+            A.S.modo = 'sem'; await p.evaluate(() => window.dispatchEvent(new Event('offline'))); await pausa(200); t = await tela(p); vale(/Sem atualizar desde/.test(t.rede) && /\d{2}:\d{2}/.test(t.pil), 'a rede cai de novo: o aviso volta', t.rede + ' | ' + t.pil);
             A.S.modo = 'bom'; await p.evaluate(() => window.dispatchEvent(new Event('online'))); await p.waitForFunction(() => !document.querySelector('#rede') && document.querySelector('#conexao').hidden, null, { timeout: 15000 }); ok('voltou a rede: atualiza e o aviso some');
             await A.fim();
         },

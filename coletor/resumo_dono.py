@@ -3,13 +3,16 @@
 Junta o que o site já registra: Leitura do Dia (hora em que saiu), fechamento/placar do termômetro,
 atualizações de cotação, falhas do monitor no dia, seguidores do canal e os eventos fortes de amanhã.
 Nunca vai para o canal público. TESTE=1 manda mesmo assim (e marca como teste).
+No domingo (e no teste) entra o radar de testes instáveis da semana, só quando há algum: ver instaveis().
 """
 import datetime as dt
 import html
 import json
 import os
+import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -112,6 +115,92 @@ def linha_robos():
     return t
 
 
+class _SemChave(urllib.request.HTTPRedirectHandler):
+    """O registro de um job mora em outro endereço: o redirecionamento segue sem a chave do GitHub."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return urllib.request.Request(newurl)
+
+
+def github(caminho, texto=False):
+    tk, repo = os.environ.get('GITHUB_TOKEN', ''), os.environ.get('GITHUB_REPOSITORY', 'Antenornonato7/lectnex')
+    req = urllib.request.Request(f'https://api.github.com/repos/{repo}/{caminho}', headers={'Authorization': f'Bearer {tk}', 'Accept': 'application/vnd.github+json'})
+    r = urllib.request.build_opener(_SemChave).open(req, timeout=30).read()
+    return r.decode('utf-8', 'replace') if texto else json.loads(r)
+
+
+def conferencias(registro):
+    """As conferências que um job do teste do site deu como erradas, {chave: texto}: linhas "ERRO ..." e "❌ ..." dos testes e os
+    avisos de erro que eles mandam ao GitHub ("##[error]..."), sem a hora na frente e sem o detalhe que muda a cada rodada
+    (": 89", ": [...]"). A chave ignora os números, para "CLS 0.177" e "CLS 0.212" contarem como a mesma conferência."""
+    achadas = {}
+    for linha in registro.splitlines():
+        m = re.match(r'(?:\d{4}-\d\d-\d\dT[\d:.]+Z )?(?:ERRO +|❌ +|##\[error\])(.+)', linha)
+        if not m or re.match(r'Process completed with exit code|The operation was canceled|The job (running|was)|The runner has', m.group(1)):
+            continue
+        c = re.sub(r': [\[{"\d−-].*$', '', m.group(1)).strip()[:120]
+        if c:
+            achadas.setdefault(re.sub(r'\d+([.,]\d+)?', '#', c), c)
+    return achadas
+
+
+def instaveis(api=github, agora=None, limite=40, prazo=90):
+    """Radar da semana: conferências do teste do site (testes.yml) que falharam em 2 ou mais branches, ou que falharam num commit
+    em que o mesmo teste também passou. É o retrato de teste que falha de vez em quando (ou de defeito que já estava na main),
+    não de mudança que quebrou algo numa branch só.
+    Lê no máximo `limite` execuções com falha e para de baixar registros depois de `prazo` segundos, para não atrasar o resumo.
+    Devolve [((parte, conferência), {'n': falhas, 'branches': {...}, 'mesmo': passou no mesmo commit})], da mais repetida para a menos."""
+    ini = ((agora or AGORA) - dt.timedelta(days=7)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    runs = []
+    for pg in range(1, 11):
+        lote = api(f'actions/workflows/testes.yml/runs?per_page=100&page={pg}&created=%3E%3D{ini}').get('workflow_runs', [])
+        runs += lote
+        if len(lote) < 100:
+            break
+    verdes = {r['head_sha'] for r in runs if r.get('conclusion') == 'success'}
+    caidas = sorted((r for r in runs if r.get('status') == 'completed' and r.get('conclusion') == 'failure'), key=lambda r: r['created_at'], reverse=True)
+    achados, fim = {}, time.monotonic() + prazo
+    for r in caidas[:limite]:
+        if time.monotonic() > fim:
+            break
+        for j in api(f"actions/runs/{r['id']}/jobs?per_page=100").get('jobs', []):
+            if j.get('conclusion') != 'failure' or j.get('name') == 'repassar':   # repassar não testa nada: só passa a prévia ao robô
+                continue
+            try:
+                lista = conferencias(api(f"actions/jobs/{j['id']}/logs", texto=True))
+            except Exception:
+                lista = {}
+            if not lista:   # sem linha de erro de teste (instalação que caiu, tempo esgotado), vale o nome do passo que falhou
+                passo = 'no passo ' + next((p['name'] for p in j.get('steps') or [] if p.get('conclusion') == 'failure'), 'desconhecido')[:60]
+                lista = {passo: passo}
+            for chave, texto in lista.items():
+                a = achados.setdefault((j['name'], chave), {'texto': texto, 'n': 0, 'branches': set(), 'mesmo': False})
+                a['n'] += 1; a['branches'].add(r.get('head_branch')); a['mesmo'] |= r['head_sha'] in verdes
+    return sorted((((parte, a['texto']), a) for (parte, _), a in achados.items() if len(a['branches']) >= 2 or a['mesmo']), key=lambda x: (-x[1]['n'], x[0]))
+
+
+def linhas_instaveis(achados, maximo=5):
+    if not achados:
+        return []
+    L = ['🧪 <b>Testes instáveis na semana</b> (caíram em mais de uma branch, ou caíram e passaram no mesmo commit)']
+    for (parte, c), a in achados[:maximo]:
+        b = len(a['branches'])
+        L.append(f"• {e(parte)}: “{e(c)}” · {a['n']} falha{'s' if a['n'] > 1 else ''} em {b} branch{'es' if b > 1 else ''}" + (', passou no mesmo commit' if a['mesmo'] else ''))
+    if len(achados) > maximo:
+        L.append(f'• e mais {len(achados) - maximo}')
+    return L
+
+
+def radar():
+    """Só no domingo (ou no teste) e só quando há o que mostrar: semana sem teste instável não ganha linha."""
+    if not (TESTE or HOJE.weekday() == 6) or not os.environ.get('GITHUB_TOKEN'):
+        return []
+    try:
+        L = linhas_instaveis(instaveis())
+    except Exception as ex:
+        return [f'🧪 Testes instáveis: não consegui ler o GitHub ({e(str(ex)[:80])})'] if TESTE else []
+    return L or (['🧪 Testes instáveis na semana: nenhum'] if TESTE else [])
+
+
 def main():
     cal = ler('data/calendario.json') or {}
     eventos = cal.get('eventos', [])
@@ -154,6 +243,7 @@ def main():
     lr = linha_robos()
     if lr:
         L.append(lr)
+    L += radar()
 
     atual, antes = seguidores()
     if atual is not None:
