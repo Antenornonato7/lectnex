@@ -73,9 +73,8 @@ async function perfil([nav, motor, temas]) {
         const favs = () => p.evaluate(() => [...document.querySelectorAll('#side .fav-est button')].filter(e => e.getBoundingClientRect().width > 0).map(e => ({ id: e.dataset.go, nome: e.getAttribute('aria-label'), svg: !!e.querySelector('svg'), atual: e.getAttribute('aria-current') })));
         v(!(await favs()).length, 'menu largo: os ícones soltos dos favoritos não aparecem (vale a lista com nomes)');
         if (T) {
-            const semIco = [], vistos = new Set(); for (const r of ['diario', 'patrimonio']) { await abre(r); (await p.evaluate(() => [...document.querySelectorAll('#side .item')].map(e => [e.dataset.go, !!e.querySelector('svg'), (() => { const s = e.querySelector('span'); return s.scrollWidth > s.clientWidth + 1; })()]))).forEach(([id, tem, corta]) => { vistos.add(id); if (!tem || corta) semIco.push(id); }); }
+            const semIco = [], vistos = new Set(); for (const r of ['patrimonio', 'diario']) { await abre(r);   /* nunca a mesma tela duas vezes: o Safari recarrega e a demonstração perde os favoritos */ (await p.evaluate(() => [...document.querySelectorAll('#side .item')].map(e => [e.dataset.go, !!e.querySelector('svg'), (() => { const s = e.querySelector('span'); return s.scrollWidth > s.clientWidth + 1; })()]))).forEach(([id, tem, corta]) => { vistos.add(id); if (!tem || corta) semIco.push(id); }); }
             v(vistos.size === 33 && !semIco.length, 'menu largo: os 33 módulos de Day Trade e Patrimônio com ícone e nome inteiro', { n: vistos.size, semIco });
-            await abre('diario');
         }
         await p.setViewportSize({ width: 1100, height: 800 }); await p.waitForTimeout(300); const f = await favs(), mf = await p.evaluate(mede);
         v(f.map(x => x.id).join() === FAV.join() && f.every(x => x.svg && x.nome) && f[0].atual === 'page' && !mf.cortados.length && !mf.semNome.length && mf.sobra <= 0, 'menu estreito: os favoritos aparecem como ícones, na ordem, com nome e o atual marcado', { f, mf });
