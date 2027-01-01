@@ -6,7 +6,7 @@
 const pw = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8770', OUT = process.argv[3], SO = process.argv[4];
 // o alto da tela, num texto só: cada profissão tem o seu desenho, sem rótulo, número e linha no mesmo lugar
-const alto = async p => (await p.innerText('.faixa')).replace(/\s+/g, ' ').trim();
+const alto = async p => (await p.innerText('.faixa')).replace(/\s+/g, ' ').replace(/ ?Pôr a minha(?= |$)/, '').trim();
 const falhas = [], ok = m => console.log('ok   ' + m), erro = m => { falhas.push(m); console.log('ERRO ' + m); }, ver = (c, m, d) => c ? ok(m) : erro(m + (d !== undefined ? ': ' + JSON.stringify(d).slice(0, 400) : ''));
 const IDS = ['cabeleireiro', 'barbeiro', 'manicure', 'esteticista', 'motorista', 'entregador', 'frete', 'pedreiro', 'eletricista', 'diarista', 'marmita', 'roupas', 'professor'];
 const PERFIS = [['computador', 'chromium', { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2 }], ['android', 'chromium', pw.devices['Pixel 7']], ['iphone', 'webkit', pw.devices['iPhone 14']]];
