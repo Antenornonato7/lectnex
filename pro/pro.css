@@ -20,8 +20,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- marca ---------- */
 .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; letter-spacing: .04em; white-space: nowrap; }
 .brand b { font-weight: 700; } .brand em { font-style: normal; font-weight: 700; color: var(--gold); }
-.brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
-.brand-bars i { width: 5px; background: var(--gold); border-radius: 1px; } .brand-bars i:nth-child(1) { height: 8px; } .brand-bars i:nth-child(2) { height: 14px; } .brand-bars i:nth-child(3) { height: 20px; }
+.brand .brand-logo { width: 25px; height: 28px; flex: none; display: block; }   /* Livro de ouro (01/01/2027), gerado por scripts/marca.py */
 .brand-sep { width: 1px; height: 22px; background: var(--line2); margin: 0 10px; }
 .brand-pt { font: 500 12px var(--sans); letter-spacing: .28em; color: var(--muted); }
 
@@ -133,7 +132,7 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 1200px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
     .app, .app.recolhido { grid-template-columns: minmax(0, 1fr); }
-    .top-actions [data-go], .topbar .brand-bars + b + em + .brand-sep { display: none; }
+    .top-actions [data-go], .topbar .brand-logo + b + em + .brand-sep { display: none; }
     .topbar { gap: 8px; padding: 0 10px; }
     .brand { font-size: 16px; }
     .seg { max-width: 100%; overflow-x: auto; }
@@ -277,7 +276,6 @@ html[data-tema] .faixa, html[data-tema] .abas-bar { display: none !important; }
 html[data-tema] .topbar { height: 64px; gap: 16px; padding: 0 18px 0 14px; background: rgba(8, 12, 18, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 html[data-tema] .brand { font-size: 20px; letter-spacing: .02em; gap: 10px; width: calc(var(--side) - 66px); min-width: max-content; }
 html[data-tema] .brand b { font-weight: 600; } html[data-tema] .brand em { font-weight: 400; color: var(--gold); }
-html[data-tema] .brand-bars i { background: linear-gradient(180deg, var(--gold2), var(--gold)); border-radius: 1.5px; width: 5px; }
 .crumb { flex: 0 0 auto; max-width: 34vw; min-width: 0; padding-left: 18px; border-left: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; line-height: 1.15; }
 .crumb-t { display: flex; align-items: center; gap: 8px; } .crumb-t b { font: 600 21px var(--sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb-s { font-size: 12.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .crumb-s a { color: var(--muted); }
@@ -594,7 +592,7 @@ html[data-tema="claro"] a { color: var(--gold); text-decoration: none; } html[da
 html[data-tema="claro"] .topbar { background: var(--navy); border-bottom: 0; color: #fff; }
 html[data-tema="claro"] .topbar .crumb-t b, html[data-tema="claro"] .topbar .brand b { color: #fff; }
 html[data-tema="claro"] .topbar .crumb { border-left-color: var(--gold2); } html[data-tema="claro"] .topbar .crumb-s, html[data-tema="claro"] .topbar .crumb-s a { color: #A9B4C4; }
-html[data-tema="claro"] .brand em { color: #5FD4C6; } html[data-tema="claro"] .brand-bars i { background: linear-gradient(180deg, #5FD4C6, #009988); }
+html[data-tema="claro"] .brand em { color: #5FD4C6; }
 html[data-tema="claro"] .search { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: #C5CEDB; }
 html[data-tema="claro"] .icon-btn { color: #D6DCE5; } html[data-tema="claro"] .avatar { border-color: #5FD4C6; color: #5FD4C6; background: rgba(95, 212, 198, .12); }
 html[data-tema="claro"] .pregao, html[data-tema="claro"] .relogios { color: #A9B4C4; } html[data-tema="claro"] .relogios b, html[data-tema="claro"] .contratos { color: #fff; }
@@ -978,7 +976,6 @@ html[data-tema] .topbar { height: 64px; background: var(--pro-nav-bg) !important
 html[data-tema] .topbar .brand b, html[data-tema] .topbar .crumb-t b { color: var(--pro-nav-text); }
 html[data-tema] .brand { font-family: var(--display); font-weight: 700; letter-spacing: .01em; }
 html[data-tema] .brand em { color: var(--pro-nav-accent) !important; font-weight: 600; }
-html[data-tema] .brand-bars i { background: var(--pro-nav-accent) !important; border-radius: 2px; box-shadow: none; }
 html[data-tema] .topbar .crumb { border-left-color: #19324D !important; }
 html[data-tema] .topbar .crumb-s, html[data-tema] .topbar .crumb-s a, html[data-tema] .pregao, html[data-tema] .topbar .relogios { color: var(--pro-nav-text-2) !important; }
 html[data-tema] .search { height: 40px; min-width: 200px; max-width: 440px; border-radius: 8px; background: #0D1B2E !important; border: 1px solid #2C4B65 !important; color: var(--pro-nav-text-2) !important; transition: border-color 160ms ease; }
@@ -1282,7 +1279,6 @@ html[data-visual="terminal"] .app > .side, html[data-visual="terminal"] .app > .
 html[data-visual="terminal"] .topbar { height: var(--t-top) !important; background: #090D13 !important; border-bottom: 1px solid var(--pro-border) !important; gap: 14px; padding: 0 16px 0 14px; }
 html[data-visual="terminal"] .brand { font: 700 15px var(--display); letter-spacing: .08em; gap: 8px; }
 html[data-visual="terminal"] .brand b { color: var(--pro-text) !important; font-weight: 700; } html[data-visual="terminal"] .brand em { color: var(--pro-primary) !important; }
-html[data-visual="terminal"] .brand-bars i { background: var(--pro-primary) !important; box-shadow: none !important; }
 html[data-visual="terminal"] #menu-btn { display: none !important; }
 html[data-visual="terminal"] .crumb { display: none !important; }
 .areas { display: none; }
@@ -1503,7 +1499,7 @@ html[data-visual="terminal"] .app.na-central .pg-tit { display: none !important;
 @media (max-width: 860px) {
   html[data-visual="terminal"] .topbar { gap: 6px !important; padding-left: max(12px, env(safe-area-inset-left, 0px)) !important; padding-right: max(10px, env(safe-area-inset-right, 0px)) !important; overflow: hidden; }
   html[data-visual="terminal"] .brand { font-size: 13px; letter-spacing: .05em; gap: 6px; flex: none; }
-  html[data-visual="terminal"] .brand-bars { transform: scale(.85); transform-origin: left center; }
+  html[data-visual="terminal"] .brand-logo { width: 22px; height: 25px; }
   html[data-visual="terminal"] .top-actions { gap: 0; margin-left: auto; }
   html[data-visual="terminal"] .app { overflow-x: clip; }
 }
@@ -1521,7 +1517,6 @@ html .gate-card, html[data-tema] .gate-card, html[data-tema="claro"] .gate-card 
 .gate-card .brand { font-family: 'Sora', Inter, sans-serif; font-weight: 700; letter-spacing: .02em; font-size: 20px; }
 .gate-card .brand b { color: #F3F6FA; }
 .gate-card .brand em, html[data-tema] .gate-card .brand em { color: #22C7B3 !important; font-style: normal; }
-.gate-card .brand-bars i, html[data-tema] .gate-card .brand-bars i { background: #22C7B3 !important; }
 .gate-card .gate-sub { font: 500 11px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .32em; color: #717D8E !important; margin: 8px 0 26px; }
 .gate-card h1 { font: 700 22px/1.2 'Sora', Inter, sans-serif; letter-spacing: -.01em; color: #E7ECF3; margin: 0 0 8px; }
 .gate-card .muted { color: #9AA5B4 !important; }
