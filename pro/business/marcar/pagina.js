@@ -13,9 +13,10 @@ const dur = m => m >= 480 ? 'dia todo' : m >= 60 ? Math.floor(m / 60) + 'h' + (m
 const deISO = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)), iso = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], SEML = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const diaTxt = s => { const d = deISO(s); return SEML[d.getDay()] + ', ' + p2(d.getDate()) + '/' + p2(d.getMonth() + 1); };
-const H = new URLSearchParams(location.hash.slice(1)), id = (H.get('l') || '').toLowerCase();   // o código vem depois do #: não vai para o servidor do site
+const H = new URLSearchParams(location.hash.slice(1)), id = window.LX_CODIGO.lido('l');   // o código vem depois do #: não vai para o servidor do site
+const AQUI = location.pathname + location.search + '#' + location.hash.slice(1).split('&')[0];   // o endereço que o cliente abriu, curto ou antigo: por inteiro, porque a página curta tem <base>
 let pid = (H.get('p') || '').toLowerCase();
-addEventListener('hashchange', () => { if ((new URLSearchParams(location.hash.slice(1)).get('l') || '').toLowerCase() !== id) location.reload(); });
+addEventListener('hashchange', () => { if (window.LX_CODIGO.lido('l') !== id) location.reload(); });
 const cheia = (t, m) => { view.innerHTML = `<div class="cheia"><div class="in"><p class="logo">Lectnex <b>Business</b></p><h1>${esc(t)}</h1><p class="meta">${esc(m)}</p></div></div>`; };
 const C = window.LX_PRO_CONFIG || {};
 const sb = window.supabase && C.supabaseUrl ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey, {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false}}) : null;
@@ -89,7 +90,7 @@ async function pedir() {
     const {data, error} = await sb.rpc('lx_marcar_pedir', {p_id: id, p_dia: E.dia, p_ini: E.ini, p_srv: E.srv, p_nome: E.nome, p_tel: tel});
     if (error || !data) throw error || new Error('vazio');
     if (data.erro) { indo = false; if (data.erro === 'ocupado' || data.erro === 'fora') { try { const x = await carrega(); if (x && x.dados) R = x; } catch (e) {} E.ini = -1; passo = 'hora'; } tela(); return aviso(MOTIVO[data.erro] || 'Não deu para pedir agora.'); }
-    P = data; pid = data.id; history.replaceState(null, '', '#l=' + id + '&p=' + pid);
+    P = data; pid = data.id; history.replaceState(null, '', AQUI + '&p=' + pid);
   } catch (err) { aviso('Não consegui enviar agora. Confira a internet e tente de novo.'); }
   indo = false; tela();
 }
@@ -103,14 +104,14 @@ document.addEventListener('click', async ev => {
   if (e.id === 'seguir') { if (R.dados.modo === 'dia') E.ini = horas(E.dia, R.dados.srv[E.srv][1])[0]; passo = 'quem'; tela(); const n = $('#nome'); if (n) n.focus(); return; }
   if (e.id === 'pedir') return pedir();
   if (e.id === 'ver') return situacao(true);
-  if (e.id === 'outro') { P = null; pid = ''; history.replaceState(null, '', '#l=' + id); try { const x = await carrega(); if (x && x.dados) R = x; } catch (err) {} passo = 'srv'; E.ini = -1; return tela(); }
+  if (e.id === 'outro') { P = null; pid = ''; history.replaceState(null, '', AQUI); try { const x = await carrega(); if (x && x.dados) R = x; } catch (err) {} passo = 'srv'; E.ini = -1; return tela(); }
   if (e.id === 'copiar') { const t = $('#pix').textContent; try { await navigator.clipboard.writeText(t); } catch (err) { const r = document.createRange(); r.selectNodeContents($('#pix')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); } catch (_) {} } aviso('Pix copiado. Cole no app do seu banco.'); }
 });
 document.addEventListener('keydown', ev => { if (ev.key !== 'Enter') return; if (ev.target.id === 'nome') { ev.preventDefault(); const t = $('#tel'); if (t) t.focus(); } else if (ev.target.id === 'tel') { ev.preventDefault(); pedir(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && P && P.estado === 'pedido') situacao(false); });
 
 (async function () {
-  if (!UUID.test(id)) return cheia('Link incompleto', 'Peça para quem enviou mandar o link de novo.');
+  if (!UUID.test(id)) return cheia('Link incompleto', 'Volte ao WhatsApp e toque no endereço escrito na mensagem. Se não abrir, peça outro link.');
   if (!sb) return cheia('Não abriu', 'Confira a internet e abra o link de novo.');
   try { const data = await carrega(); if (!data || !data.dados) return cheia('Este link não vale mais', 'Ele foi trocado ou desligado. Peça o link novo para quem enviou.'); R = data; }
   catch (e) { return cheia('Não abriu', 'Confira a internet e abra o link de novo.'); }

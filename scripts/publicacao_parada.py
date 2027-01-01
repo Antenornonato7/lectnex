@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 ESPERA_MIN = 20
-CODIGO = re.compile(r'^(\.github/|pro/|tests/|scripts/|coletor/|supabase/|ok/|[^/]+\.html$|sw\.js$|manifest\.webmanifest$|'
+CODIGO = re.compile(r'^(\.github/|pro/|tests/|scripts/|coletor/|supabase/|ok/|marcar/|combinado/|orcamento/|[^/]+\.html$|sw\.js$|manifest\.webmanifest$|'
                     r'tailwind\.config\.js$|_config\.yml$|assets/[^/]+\.(js|css)$)')
 ATIVOS = {'queued', 'pending', 'in_progress', 'waiting', 'requested'}
 

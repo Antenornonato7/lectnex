@@ -18,9 +18,7 @@ const IC = {sim: svg('<path d="m4.500 12.800 5 5L19.500 7"/>'), nao: svg('<path 
 // a figura de cada profissão: sempre do app
 const FIG = {mecanico: () => 'mecanico-carro-no-elevador', encanador: () => 'encanador-sifao-pingando', pintor: () => 'pintor-parede-sendo-pintada', costureira: () => 'costureira-vestido-no-manequim', tecnico: d => /note|comput|pc\b|lapt/i.test(d.oque || '') ? 'tecnico-notebook' : 'tecnico-celular-trincado'};
 const PROF = {mecanico: 'Mecânico', encanador: 'Encanador', pintor: 'Pintor', tecnico: 'Assistência técnica', costureira: 'Costureira'}, MOT = ['O preço ficou alto', 'Vou esperar um pouco', 'Já resolvi de outro jeito'];
-// dois jeitos de código: #c=uuid (links de antes de 01/2027, em aprovar/) e #22 letras e números (ok/<profissão>/), que é o mesmo uuid em base 62
-const AZ = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', longo = t => { let n = 0n; for (const c of t) n = n * 62n + BigInt(AZ.indexOf(c)); const h = n.toString(16).padStart(32, '0'); return h.length > 32 ? '' : h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5'); };
-const resto = location.hash.slice(1), id = /^[0-9A-Za-z]{22}$/.test(resto) ? longo(resto) : (new URLSearchParams(resto).get('c') || '').toLowerCase();
+const id = window.LX_CODIGO.lido('c');
 addEventListener('hashchange', () => location.reload());
 const C = window.LX_PRO_CONFIG || {}, sb = window.supabase && C.supabaseUrl ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey, {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false}}) : null;
 let R = null, D = {}, esc1 = [], fase = '', motivo = 0, indo = false;   // esc1 = o que o cliente marcou em cada linha

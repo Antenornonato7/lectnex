@@ -1,6 +1,6 @@
 /* Lectnex Business · combinado com aceite (Entrega 4).
    O profissional escreve o combinado (o quê, itens e preço, quando, sinal e regras), gera um link e manda pelo WhatsApp.
-   O cliente abre o link sem cadastro (combinado/index.html), confere e toca em "Li e aceito"; a data e o nome ficam gravados.
+   O cliente abre o link sem cadastro (combinado/<profissão>/ ou orcamento/<profissão>/, com a tela de combinado/index.html), confere e toca em "Li e aceito"; a data e o nome ficam gravados.
    O texto enviado não muda: corrigir ou pôr um extra cria outra versão, com outro link, que pede novo aceite.
    O rascunho mora nos registros do app ('comb'); o que o cliente vê mora em business_combinados (migração 0031).
    Do cliente fica só o nome e o WhatsApp que o profissional anotou e o nome que ele digitar ao aceitar. Nada de documento. */
@@ -34,7 +34,8 @@ function aposAceite(f, c, st) {
   return l.length ? `<h2 class="depois">Agora que aceitou</h2>${l.join('')}` : '';
 }
 const estado = c => !c.link ? 'rascunho' : c.aceito && c.aceito.v === c.versao ? 'aceito' : 'esperando';
-const endereco = c => new URL('combinado/#c=' + c.link, location.origin + location.pathname).href;   // depois do #: o código do link não vai para o servidor do site nem para a prévia do WhatsApp
+// um endereço por profissão, com o cartão do WhatsApp. O código do link vai depois do #: não chega ao servidor do site nem ao cartão
+const endereco = c => { const f = (window.LX_FICHAS || []).find(x => x.id === c.prof) || L.ficha(); return window.LX_CODIGO.endereco(f.comb.um === 'orçamento' ? 'orcamento' : 'combinado', f.id, c.link); };
 const topo = () => { const m = L.$('main'); if (m) m.scrollTop = 0; };
 const tabDe = f => f.comb.tab != null ? f.comb.tab : f.din.tab;
 const todos = f => doProf('comb', f).sort((a, b) => (b.upd || 0) - (a.upd || 0));
@@ -174,7 +175,7 @@ document.addEventListener('input', ev => { if (ev.target.id !== 'comb-iv' && ev.
 return [
   {nome: 'combinado', entrar: () => { ui.comb = null; setTimeout(() => { if (naTela()) confere(false); }, 400); }, tela: f => { const st = cb(); st.extras = false; return ({lista, form, ver, extra}[st.tela] || lista)(f); },
     resumo: f => { const t = todos(f); return {n: t.length, esp: t.filter(c => estado(c) === 'esperando').length}; }, confere,
-    u: {todos, estado, total, gerar, mostra: (id, volta) => { ui.comb = Object.assign(novoSt(), {tela: 'ver', id, volta}); }}},
+    u: {todos, estado, total, gerar, endereco, mostra: (id, volta) => { ui.comb = Object.assign(novoSt(), {tela: 'ver', id, volta}); }}},
   {nome: 'extras', entrar: () => { ui.comb = null; }, tela: f => { const st = cb(); if (st.tela === 'lista') st.extras = true; return ({lista, extra}[st.tela] || lista)(f); }}
 ];
 });

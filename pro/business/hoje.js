@@ -69,7 +69,7 @@ function lista(f) {
   // 7. combinado ou orçamento mandado há 2 dias ou mais, sem aceite
   doProf('comb', f).filter(c => c.link && c.enviado && !(c.aceito && c.aceito.v === c.versao) && !/^Sacola para provar/.test(c.titulo || '') && (Date.now() - Date.parse(c.enviado)) / 864e5 >= 2 && !adiado(f, 'cm-' + c.id)).slice(0, 3)
     .forEach(c => poe({g: 'Perguntar', t: f.comb.um[0].toUpperCase() + f.comb.um.slice(1) + ' sem resposta · ' + primeiro(c.nome), s: (c.titulo ? c.titulo + ' · ' : '') + 'mandado ' + ha(Math.floor((Date.now() - Date.parse(c.enviado)) / 864e5)), rot: 'Perguntar',
-      href: zap(c.tel, 'Oi, ' + primeiro(c.nome) + '! Conseguiu ver ' + f.comb.o + ' ' + f.comb.um + '? ' + new URL('combinado/#c=' + c.link, location.origin + location.pathname).href), a: 'hjAdia', id: 'cm-' + c.id, d: 3}));
+      href: zap(c.tel, 'Oi, ' + primeiro(c.nome) + '! Conseguiu ver ' + f.comb.o + ' ' + f.comb.um + '? ' + M.combinado.u.endereco(c)), a: 'hjAdia', id: 'cm-' + c.id, d: 3}));
   // 8. o que vence em até 7 dias (ou já venceu)
   if (M.vence) M.vence.u.lista(f).filter(x => M.vence.u.faltam(x.dia) <= 7).slice(0, 3).forEach(x => { const n = M.vence.u.faltam(x.dia); poe({g: 'Vence', t: x.nome + (n < 0 ? ' venceu' : n === 0 ? ' vence hoje' : n === 1 ? ' vence amanhã' : ' vence em ' + n + ' dias'), s: 'dia ' + ddmm(x.dia), rot: 'Ver', a: 'venAbrir'}); });
   return r;

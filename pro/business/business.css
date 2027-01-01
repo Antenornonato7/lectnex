@@ -45,6 +45,8 @@ main{flex:1;overflow:auto;display:flex;flex-direction:column;scroll-padding-bott
 .tabs button svg{box-sizing:border-box;width:60px;height:32px;padding:4px 17px;border-radius:99px}
 .tabs button.on svg{background:var(--btn);color:var(--btnTinta)}
 @media (max-width:399px){.topo .marca>span:first-child{font-size:0}.topo .marca>span:first-child b{font-size:13px}}
+/* na página do cliente não há menu nem "Lectnex Business": este lugar é o nome de quem mandou, e aparece em toda largura */
+.app.sozinho .topo .marca>span:first-child{display:inline;font-size:18px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
 .topo .dir{display:flex;align-items:center;gap:4px;min-width:0}
 .prof{min-width:0}.prof svg{flex:none}
 .prof>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}

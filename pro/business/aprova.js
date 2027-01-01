@@ -11,8 +11,7 @@ const N = L.nova, T = L.mods.trabalho.u, {W, esp, sim, muda, fig, pedeTxt} = T, 
 const DIAS = 15, MOT = ['o preço ficou alto', 'vai esperar um pouco', 'já resolveu de outro jeito'];
 const eu = f => itens.pega('eu-' + f.id), pend = t => t.linhas.filter(x => !x.s), ddmm = d => d.slice(8, 10) + '/' + d.slice(5, 7), p2 = n => String(n).padStart(2, '0');
 const quandoFoi = t => { const d = new Date(t), i = U.iso(d); return (i === hoje() ? 'Hoje' : p2(d.getDate()) + '/' + p2(d.getMonth() + 1)) + ', às ' + d.getHours() + ':' + p2(d.getMinutes()); };
-const vence = a => { const d = new Date(a.env); d.setDate(d.getDate() + DIAS); return d; }, endereco = (f, a) => new URL('../../ok/' + f.id + '/#' + curto(a.id), location.origin + location.pathname).href;   // depois do #: o código não vai para o servidor do site
-// o mesmo código sorteado, em 22 letras e números (base 62). Sem _ nem -, que o WhatsApp pode ler como itálico ou cortar no fim. Quem desfaz é o aprovar.js
+const vence = a => { const d = new Date(a.env); d.setDate(d.getDate() + DIAS); return d; }, endereco = (f, a) => window.LX_CODIGO.endereco('ok', f.id, a.id);
 const AZ = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'; function curto(id) { let n = BigInt('0x' + id.replace(/-/g, '')), s = ''; for (let i = 0; i < 22; i++) { s = AZ[Number(n % 62n)] + s; n /= 62n; } return s; }
 // o que o cliente vê: só este trabalho, só o primeiro nome, só o que espera resposta. Nenhuma foto e nenhum telefone dele
 function dados(f, t) { const d = {v: 1, prof: f.id, modo: f.id === 'mecanico' ? 'peca' : 'tudo', para: primeiro(t.nome), tit: W[f.id].tit(t), oque: t.oque, ja: sim(t), linhas: pend(t).slice(0, 30).map(x => [x.n, x.v, fig(f, x.n)])};
