@@ -16,10 +16,11 @@ def receita(ano, tri=4):   # acumulado do ano até o trimestre: cada trimestre v
     return ano * tri
 
 
-def arquivo(tipo, ano, docs, zerar=()):
+def arquivo(tipo, ano, docs, zerar=(), individual=()):
     """docs = [(empresa, trimestre)]; cada documento traz o período e o mesmo período do ano anterior, como na CVM."""
-    dre, bpa, bpp = [CAB], [CAB], [CAB]
+    P = {g: {d: [CAB] for d in ('DRE', 'BPA', 'BPP')} for g in ('con', 'ind')}
     for c, t in docs:
+        dre, bpa, bpp = P['ind' if c in individual else 'con'].values()
         ref = f'{ano}-12-31' if tipo == 'dfp' else f'{ano}-{FIM_TRI[t]}'
         for ordem, a in (('ÚLTIMO', ano), ('PENÚLTIMO', ano - 1)):
             fim = f'{a}{ref[4:]}'
@@ -32,8 +33,9 @@ def arquivo(tipo, ano, docs, zerar=()):
             bpa.append(L('', fb, '1', 'Ativo Total', v)); bpp.append(L('', fb, '2.03', 'Patrimônio Líquido', v))
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w') as z:
-        for nome, l in (('DRE', dre), ('BPA', bpa), ('BPP', bpp)):
-            z.writestr(f'{tipo}_cia_aberta_{nome}_con_{ano}.csv', '\n'.join(l).encode('latin1'))
+        for g, ds in P.items():
+            for nome, l in ds.items():
+                z.writestr(f'{tipo}_cia_aberta_{nome}_{g}_{ano}.csv', '\n'.join(l).encode('latin1'))
     return zipfile.ZipFile(b)
 
 
@@ -49,7 +51,8 @@ def rodar(hoje, dfp_novo, tri_novo=0):
             docs = [(c, t) for c in EMPRESAS for t in (1, 2, 3) if ano <= ult or t <= tri_novo]
         if not docs:
             raise OSError('HTTP Error 404: Not Found')
-        return arquivo(tipo, ano, docs, zerar=EMPRESAS[:3] if tipo == 'itr' and ano == hoje.year - 2 else ())
+        antigo = tipo == 'itr' and ano == hoje.year - 2   # três bancos com o balanço comparado zerado, e três empresas que só consolidaram depois
+        return arquivo(tipo, ano, docs, zerar=EMPRESAS[:3] if antigo else (), individual=EMPRESAS[3:6] if antigo else ())
 
     with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
         F.HOJE, F.SAIDA, F.zipar = hoje, d, zipar

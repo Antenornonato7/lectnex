@@ -108,16 +108,17 @@ class Docs:
     def carregar(self, z, prefixo, tipo, so_faltando=False):
         """so_faltando: não mexe nos períodos que outro arquivo já trouxe (para completar o histórico com um arquivo mais antigo)."""
         ja = {c: set(d) for c, d in self.v.items()} if so_faltando else {}
+        tem_con = set() if so_faltando else self.tem_con   # quem só passou a consolidar depois ainda entregava o individual no arquivo antigo
         for grupo in ('con', 'ind'):
             for nome_dem in ('DRE', 'BPA', 'BPP', 'DFC_MI', 'DFC_MD'):
                 for r in linhas(z, f'{prefixo}_{nome_dem}_{grupo}_'):
                     if (r.get('ORDEM_EXERC') or '') not in ('ÚLTIMO', 'PENÚLTIMO'):
                         continue
                     cnpj = r['CNPJ_CIA']
-                    if grupo == 'ind' and cnpj in self.tem_con:
+                    if grupo == 'ind' and cnpj in tem_con:
                         continue
                     if grupo == 'con':
-                        self.tem_con.add(cnpj)
+                        tem_con.add(cnpj)
                     chave_v = (cnpj, r['DT_REFER'], tipo)
                     ver = int(r.get('VERSAO') or 1)
                     if self.versao.get(chave_v, 0) > ver:
