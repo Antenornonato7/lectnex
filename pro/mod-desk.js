@@ -49,6 +49,9 @@
         if (!el) return;
         // guarda a configuração: quando a largura da caixa muda (girar o celular, abrir o menu), o gráfico é redesenhado nela
         el._lxCfg = cfg;
+        // o desenho tem a largura da caixa e segurava a coluna da grade aberta: sem isto, estreitar a janela ou abrir o menu fazia a página rolar para o
+        // lado. Fica aqui, e não no CSS com :has(), porque o Safari às vezes não recalculava a regra depois de trocar de tela
+        for (let x = el; x && x.parentElement && x.id !== 'main'; x = x.parentElement) if (x.parentElement.classList.contains('grid')) x.style.minWidth = '0';
         if (window.ResizeObserver && !el._lxObs) {
             el._lxObs = new ResizeObserver(() => { if (!el.isConnected) { el._lxObs.disconnect(); el._lxObs = null; return; } const w = Math.max(260, el.clientWidth); if (el._lxW && Math.abs(w - el._lxW) > 2 && el._lxCfg) grafico(el, el._lxCfg); });
             el._lxObs.observe(el);
