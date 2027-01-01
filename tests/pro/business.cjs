@@ -55,10 +55,10 @@ const medir = () => {
             if (r < (grande ? 3 : 4.5)) fracos.push(`${s} "${el.textContent.trim().slice(0, 18)}" ${r.toFixed(2)}`);
         }
     }
-    const pri = document.querySelector('.pri'), rp = pri && pri.getBoundingClientRect(), tabs = [...document.querySelectorAll('.tabs button')];
+    const pri = document.querySelector('.pri'), rp = pri && pri.getBoundingClientRect(), tabs = [...document.querySelectorAll('.tabs button')], rt = document.querySelector('.tabs') && document.querySelector('.tabs').getBoundingClientRect(), chao = rt && rt.top > innerHeight / 2 ? rt.top : innerHeight;   // no celular, atrás do menu não vale como à vista
     return { sobra: document.documentElement.scrollWidth - innerWidth, ruim: (document.body.innerText.match(/undefined|NaN|\bnull\b|Infinity|\[object/) || [])[0] || '', tabs: tabs.map(b => b.innerText.trim()),
         baixo: tabs.filter(b => b.getBoundingClientRect().height < 44).length + [...document.querySelectorAll('.sec,.pm button,.prof')].filter(b => b.getBoundingClientRect().height < 32).length,
-        priVisivel: !!rp && rp.top >= 0 && rp.bottom <= innerHeight + 1 && rp.height >= 48, fracos: [...new Set(fracos)].slice(0, 8), num: (document.querySelector('.num') || {}).innerText };
+        priVisivel: !!rp && rp.top >= 0 && rp.bottom <= chao + 1 && rp.height >= 48, fracos: [...new Set(fracos)].slice(0, 8), num: (document.querySelector('.num') || {}).innerText };
 };
 
 async function perfil([nome, motor, opt]) {
