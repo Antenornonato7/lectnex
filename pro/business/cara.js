@@ -6,6 +6,7 @@
 'use strict';
 const {esc, svg} = L, fmt = L.mods.dinheiro.u.fmt;
 const foto = (n, cls, w, h) => `<img class="${cls}" src="img/${n}.webp" width="${w}" height="${h}" alt="" decoding="async">`;
+const minha = (f, html) => L.mods.minhafoto ? L.mods.minhafoto.u.poe(f, html) : html;   // a foto que a pessoa pode trocar pela dela
 const icone = n => foto(n, 'cr-ic', 192, 192);
 // o aviso curto que leva ao "Para hoje": a lista completa fica mais abaixo na tela
 function paraHoje(f, menos) {   // menos: o que a própria tela já mostrou
@@ -18,8 +19,8 @@ L.A.crHoje = () => { const e = L.$('.parahoje'); if (e) e.scrollIntoView({block:
 // d: {cad: {nome, oque, falta, min, valor, desde}, esp: [{id, nome, oque, falta, valor, ult}], sub, pri: [ação, texto], caixa, resto, tira}
 function barbeiro(f, d) {
   const c = d.cad, pc = c ? Math.max(4, Math.min(100, Math.round((1 - c.falta / Math.max(1, c.min)) * 100))) : 0;
-  const cadeira = c ? `<section class="cr-cadeira" aria-label="Na cadeira">${foto('barbeiro-cadeira', 'cr-foto', 1170, 585)}<div class="cr-quem"><p class="cr-rot">Na cadeira</p><b class="cr-nome">${esc(c.nome)}</b><small>${esc(c.oque || 'desde ' + c.desde)}</small>${c.valor ? `<small>${fmt(c.valor)}</small>` : ''}</div>
-      <div class="cr-anel" style="--pc:${pc}%" role="img" aria-label="${c.falta ? 'Faltam uns ' + c.falta + ' minutos' : 'Já deu o tempo'}"><span>${c.falta ? `<b>${c.falta}</b><small>min</small>` : '<small>deu o<br>tempo</small>'}</span></div></section>`
+  const cadeira = c ? minha(f, `<section class="cr-cadeira" aria-label="Na cadeira">${foto('barbeiro-cadeira', 'cr-foto', 1170, 585)}<div class="cr-quem"><p class="cr-rot">Na cadeira</p><b class="cr-nome">${esc(c.nome)}</b><small>${esc(c.oque || 'desde ' + c.desde)}</small>${c.valor ? `<small>${fmt(c.valor)}</small>` : ''}</div>
+      <div class="cr-anel" style="--pc:${pc}%" role="img" aria-label="${c.falta ? 'Faltam uns ' + c.falta + ' minutos' : 'Já deu o tempo'}"><span>${c.falta ? `<b>${c.falta}</b><small>min</small>` : '<small>deu o<br>tempo</small>'}</span></div></section>`)
     : `<section class="cr-cadeira livre" aria-label="Na cadeira"><div class="cr-quem"><p class="cr-rot">Na cadeira</p><b class="cr-nome">Cadeira livre</b><small>${d.esp.length ? 'chame o próximo' : 'é chegar e sentar'}</small></div></section>`;
   const linhas = d.esp.map((x, i) => `<button class="cr-vez" data-a="filaVer" data-id="${esc(x.id)}"><i class="cr-n">${i + 1}</i><i class="cr-ini" aria-hidden="true">${esc((x.nome || '?').trim().charAt(0).toUpperCase())}</i><span class="cr-t"><b>${esc(x.nome)}</b><small>${esc([x.oque, x.valor ? fmt(x.valor) : ''].filter(Boolean).join(' · '))}</small>${x.ult ? `<small class="ult">${esc(x.ult)}</small>` : ''}</span><span class="cr-min">${x.falta < 5 ? 'já já' : esc(x.falta < 60 ? x.falta + ' min' : Math.floor(x.falta / 60) + 'h' + (x.falta % 60 ? String(x.falta % 60).padStart(2, '0') : ''))}<small>espera</small></span></button>`).join('');
   return {cena: true, faixa: cadeira, corpo: `<div class="cr-esq"><button class="pri" data-a="${d.pri[0]}">${esc(d.pri[1])}</button>${d.extra}</div>
@@ -48,7 +49,7 @@ function pedreiro(f, d) {
   const pc = d.tot ? Math.round(d.rec / d.tot * 100) : 0;
   const linha = (x, k) => `<button class="cr-etapa ${x.st}${x.atual ? ' atual' : ''}" data-a="obrEtapa" data-i="${k}">${figura(x.n)}<span class="cr-t"><b>${esc(x.n)}</b>${x.fotos || x.st === 'cobrada' ? `<small>${x.minis}${[x.fotos ? x.fotos + (x.fotos === 1 ? ' foto' : ' fotos') : '', x.st === 'cobrada' ? 'cobrada, falta receber' : ''].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="v">${fmt(x.v)}</span>
     ${x.st === 'paga' ? '<span class="cr-selo ok">Pago</span>' : x.st === 'cobrada' ? '<span class="cr-selo al">Receber</span>' : x.st === 'agora' ? '<span class="cr-selo al">Agora</span>' : `<span class="cr-cad" role="img" aria-label="ainda não começou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="2" fill="currentColor"/></svg></span>`}</button>`;
-  return {cena: true, faixa: `<p class="rot">${esc(d.titulo)}</p>${foto('pedreiro-casa', 'cr-casa', 1170, 689)}<p class="num txt">${esc(d.num)}</p><div class="cr-barras" role="img" aria-label="${pc}% recebido">${d.et.map(x => `<i class="${x.st}"></i>`).join('')}</div><p class="sub">${d.sub}</p>`,
+  return {cena: true, faixa: `<p class="rot">${esc(d.titulo)}</p>${minha(f, foto('pedreiro-casa', 'cr-casa', 1170, 689))}<p class="num txt">${esc(d.num)}</p><div class="cr-barras" role="img" aria-label="${pc}% recebido">${d.et.map(x => `<i class="${x.st}"></i>`).join('')}</div><p class="sub">${d.sub}</p>`,
     corpo: `<div class="cr-dir">${paraHoje(f)}${d.topo}<section class="cartao cr-etapas" aria-label="Etapas da obra">${d.et.map(linha).join('')}<p class="cr-rec"><span>Recebido <b>${fmt(d.rec)}</b> de ${fmt(d.tot)}</span><b>${pc}%</b></p></section></div>
       ${d.pri.replace('data-a="obrCobrar">', m => m + '<span>' + svg('camera', 'cr-cam')).replace('</button>', m => (d.pri.includes('data-a="obrCobrar"') ? '</span>' : '') + m)}<div class="cr-dir dois">${d.temExtra ? `<button class="cr-mais" data-a="obrExtra">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}Apareceu um extra</button>` : ''}<div class="lado">${d.resto}</div>${d.base}</div>`};
 }
@@ -58,7 +59,7 @@ function pedreiro(f, d) {
 const FIG = ['confeitaria-ingredientes', 'confeitaria-embalagem', 'confeitaria-gas'];
 function confeitaria(f, d) {
   const p = d.p;
-  return {cena: true, faixa: `<div class="cr-vitrine">${foto('confeitaria-bolo', 'cr-bolo', 1122, 1402)}<p class="cr-tit">${esc(p ? p.tit : 'Vitrine livre')}</p><p class="cr-dia"><span>${p ? `<b>${esc(p.para)}</b> · ${esc(p.quando)}` : 'nenhuma encomenda marcada'}</span></p></div>`,
+  return {cena: true, faixa: minha(f, `<div class="cr-vitrine">${foto('confeitaria-bolo', 'cr-bolo', 1122, 1402)}<p class="cr-tit">${esc(p ? p.tit : 'Vitrine livre')}</p><p class="cr-dia"><span>${p ? `<b>${esc(p.para)}</b> · ${esc(p.quando)}` : 'nenhuma encomenda marcada'}</span></p></div>`),
     corpo: `<div class="cr-dir">${p ? `<section class="cartao cr-custo" aria-label="Quanto custa"><h2>Quanto custa</h2>${p.custo ? p.custo.map(x => `<div class="lin">${icone(FIG[x[2]])}<span>${esc(x[0])}</span><span class="v">${fmt(x[1])}</span></div>`).join('') : `<p class="peq nota">${esc(p.falta)}</p>`}</section>
       <button class="cr-preco" data-a="encVer" data-id="${esc(p.id)}" aria-label="Abrir a encomenda"><span><small>Cobra</small><b>${fmt(p.total)}</b></span><span>${p.custo ? `<b class="cr-sobra${p.sobra < 0 ? ' neg' : ''}">${p.sobra < 0 ? 'Falta' : 'Sobra'} ${fmt(Math.abs(p.sobra))}</b>` : ''}<small>${esc(p.fatias || p.estado)}</small></span></button>${p.custo && p.fatias ? `<p class="cr-estado">${esc(p.estado)}</p>` : ''}` : ''}
       ${d.subiu ? `<button class="cr-aviso al" data-a="hjAba" data-id="receitas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z"/><path d="M12 9.5v5M12 17.4v.1" class="cr-traco"/></svg><span>${esc(d.subiu)} subiu</span></button>` : ''}${paraHoje(f, d.subiu ? 1 : 0)}</div>
