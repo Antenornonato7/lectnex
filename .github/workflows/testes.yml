@@ -2,19 +2,19 @@ name: Teste do site
 
 # Quatro partes que rodam ao mesmo tempo, cada uma na sua máquina: "Site público", "Lectnex PRO · acesso e contas",
 # "Lectnex PRO · telas" e "Lectnex Business". Uma falha de um lado não esconde o resultado dos outros. A execução fica verde só quando
-# as quatro passam. O PRO era uma parte só e levava 14 min (31/12/2026); em três máquinas, nenhuma passa de uns 6 min.
+# as quatro passam. O PRO era uma parte só e levava 14 min (31/12/2026); em três máquinas, cada uma leva uns 7 min.
 # Teste novo entra na parte que ele confere:
 #   - site: tudo que não é tests/pro/ nem tests/supabase/
 #   - PRO · acesso e contas: contas, a página de verdade (porta 8766), funções do Supabase e segurança do banco
 #     (tests/acoes_proventos.py fica aqui porque só o PRO usa esses proventos)
-#     e, para as máquinas ficarem com tempos parecidos, dois testes da prévia: carteira satélite e proventos automáticos
+#     e, para as máquinas ficarem com tempos parecidos, quatro testes da prévia: satelite, proventos, filtro e barra
 #   - PRO · telas: os outros testes que abrem a prévia com dados de demonstração (tests/pro/build-previa.sh, porta 8770)
 #   - Business: tests/pro/business.cjs e a segurança do banco do Business
 
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'manifest.webmanifest', 'sw.js', '.github/workflows/testes.yml']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -140,7 +140,7 @@ jobs:
           npm init -y >/dev/null
           npm install --no-save --no-audit --no-fund playwright@1.66.1
           npx playwright install --with-deps --only-shell chromium
-          npx playwright install --with-deps webkit   # iPhone no motor do Safari (satélite e proventos)
+          npx playwright install --with-deps webkit   # iPhone no motor do Safari (testes da prévia)
       - name: PRO · gravação das preferências e cálculos
         run: |
           python3 -m http.server 8766 >/dev/null 2>&1 &
@@ -159,14 +159,16 @@ jobs:
         run: node tests/pro/v3.cjs http://localhost:8766
       - name: PRO · página de verdade (acesso, patrimônio, trader)
         run: node tests/pro/ui.cjs http://localhost:8766
-      # Os dois existiam desde antes, mas não rodavam em lugar nenhum; entraram em 31/12/2026, depois de passar três vezes seguidas cada um.
-      - name: PRO · carteira satélite do bloco EUA e proventos automáticos (na prévia)
+      # Testes da prévia que ficam aqui, e não em "telas", só para dividir o tempo entre as máquinas.
+      - name: PRO · carteira satélite, proventos automáticos, filtro e barra (na prévia)
         run: |
           bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1
           node tests/pro/satelite.cjs http://localhost:8770
           node tests/pro/proventos.cjs http://localhost:8770
+          node tests/pro/filtro.cjs http://localhost:8770
+          node tests/pro/barra.cjs http://localhost:8770
       - name: Funções do Supabase (lembrete do DARF, resumo do mês, webhook do TradingView)
         run: |
           # Deno em pasta própria (instalar na raiz tiraria o Playwright) e sem olhar o package.json do teste: as funções trazem as próprias dependências
@@ -209,13 +211,11 @@ jobs:
           node tests/pro/mapa.cjs http://localhost:8770
           node tests/pro/acao.cjs http://localhost:8770
           node tests/pro/agenda.cjs http://localhost:8770
-          node tests/pro/filtro.cjs http://localhost:8770
           node tests/pro/blocos.cjs http://localhost:8770
           node tests/pro/textos.cjs http://localhost:8770
           node tests/pro/pregao_vivo.cjs http://localhost:8770
           node tests/pro/noticias.cjs http://localhost:8770
           node tests/pro/faixa.cjs http://localhost:8770
-          node tests/pro/barra.cjs http://localhost:8770
       # Régua de larguras: todas as telas do PRO (a lista vem do pro.js) em 7 larguras, do celular ao monitor. Usa a prévia que o passo de cima deixou no ar.
       - name: PRO · régua de larguras (nada passa da borda da tela em nenhuma tela)
         run: node tests/pro/regua.cjs http://localhost:8770 "$RUNNER_TEMP/regua-fotos"
