@@ -141,7 +141,7 @@ function render() {
 // computador: dos dois blocos da tela inicial, põe embaixo da figura o que deixa as colunas mais parecidas em altura
 function equilibra() {
   const m = $('.cena main'), c = m && m.querySelector('.corpo>.cr-dir:not(.dois)'), d = m && m.querySelector('.corpo>.dois'), b = m && m.querySelector('.corpo>.pri'); if (!c || !d || !b || innerWidth < 900) return;
-  if (m.querySelector('.faixa .nv-resp')) return m.classList.remove('troca');   // com a resposta do cliente no topo, os preços ficam sempre ao lado
+  if (m.querySelector('.faixa .nv-resp')) return m.classList.add('troca');   // com a resposta do cliente no topo, os preços ficam sempre ao lado
   m.classList.remove('troca'); const e = m.querySelector('.faixa').offsetHeight + b.offsetHeight + 36, a = c.offsetHeight, z = d.offsetHeight;
   if (Math.abs(e + z - a) < Math.abs(e + a - z)) m.classList.add('troca');
 }
