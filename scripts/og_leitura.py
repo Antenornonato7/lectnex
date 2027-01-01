@@ -44,7 +44,7 @@ def gerar(d, saida):
     dr.rectangle([0, 0, 12, H], fill=ORANGE)
     # marca
     try:
-        logo = Image.open('assets/brand/icon-192.png').convert('RGBA').resize((64, 64))
+        logo = Image.open('assets/brand/logo-transparente.png').convert('RGBA').resize((64, 64))
         im.paste(logo, (64, 52), logo)
     except Exception:
         pass

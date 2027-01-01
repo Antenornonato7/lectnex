@@ -59,7 +59,7 @@ def gerar(t, ev, hoje, saida):
     dr.rectangle([0, 0, 14, H], fill=TEAL_L)
     y = 250
     try:
-        logo = Image.open('assets/brand/icon-192.png').convert('RGBA').resize((76, 76))
+        logo = Image.open('assets/brand/logo-transparente.png').convert('RGBA').resize((76, 76))
         im.paste(logo, (M, y), logo)
     except Exception:
         pass

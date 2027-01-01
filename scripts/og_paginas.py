@@ -32,7 +32,7 @@ PAGINAS = [
 
 def logo(im, d, x, y):
     try:   # ícone da marca (mesmo do site)
-        ic = Image.open(os.path.join(RAIZ, 'assets', 'brand', 'icon-192.png')).convert('RGBA').resize((52, 52), Image.LANCZOS)
+        ic = Image.open(os.path.join(RAIZ, 'assets', 'brand', 'logo-transparente.png')).convert('RGBA').resize((52, 52), Image.LANCZOS)
         im.paste(ic, (x, y - 6), ic)
         x += 66
     except Exception:
