@@ -16,7 +16,7 @@ Só biblioteca padrão do Python.
 """
 import csv, io, json, math, os, re, sys, time, unicodedata, urllib.request, zipfile
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 BRT = timezone(timedelta(hours=-3))
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +24,7 @@ SAIDA = os.path.join(RAIZ, 'data', 'fundamentos')
 UA = {'User-Agent': 'Mozilla/5.0 (lectnex-coletor; site educacional)'}
 CVM = 'https://dados.cvm.gov.br/dados/CIA_ABERTA'
 csv.field_size_limit(50_000_000)
-HOJE = date.today()
+HOJE = datetime.now(BRT).date()   # dia de Brasília: o relógio do GitHub (UTC) vira o ano às 21h daqui
 
 
 def baixar(url, tent=3):
@@ -105,7 +105,9 @@ class Docs:
         self.tem_con = set()
         self.versao = {}
 
-    def carregar(self, z, prefixo, tipo):
+    def carregar(self, z, prefixo, tipo, so_faltando=False):
+        """so_faltando: não mexe nos períodos que outro arquivo já trouxe (para completar o histórico com um arquivo mais antigo)."""
+        ja = {c: set(d) for c, d in self.v.items()} if so_faltando else {}
         for grupo in ('con', 'ind'):
             for nome_dem in ('DRE', 'BPA', 'BPP', 'DFC_MI', 'DFC_MD'):
                 for r in linhas(z, f'{prefixo}_{nome_dem}_{grupo}_'):
@@ -134,6 +136,8 @@ class Docs:
                     if (r.get('ESCALA_MOEDA') or '').upper().startswith('MIL'):
                         v *= 1000
                     k = (r['DT_FIM_EXERC'], r.get('DT_INI_EXERC') or '', nome_dem[:3])
+                    if k in ja.get(cnpj, ()):
+                        continue
                     self.v[cnpj][k][cd] = v
                     if nome_dem.startswith('DFC'):
                         self.ds[cnpj][k][r['CD_CONTA']] = (r.get('DS_CONTA') or '').lower()
@@ -228,8 +232,10 @@ def main():
     cad = cadastro(); tks = tickers()
     print('cadastro', len(cad), 'com ticker', len(tks))
     V = Docs(); cap = {}; entregas = []
-    anos_dfp = [HOJE.year - k for k in range(1, 5)]
-    for a in anos_dfp:
+    # O histórico mostra 5 anos, e cada arquivo anual traz também o ano anterior. De janeiro até a empresa entregar o balanço do ano
+    # que acabou (em geral até março), o arquivo mais novo ainda não a traz: por isso são 5 arquivos, e não 4, e 3 de trimestres, e não 2.
+    # Sem essa folga, na virada para 2027 o ano de 2021 e dois trimestres sumiram de quase todas as empresas.
+    for a in [HOJE.year - k for k in range(1, 6)]:
         try:
             z = zipar(f'{CVM}/DOC/DFP/DADOS/dfp_cia_aberta_{a}.zip'); V.carregar(z, 'dfp_cia_aberta', 'DFP')
             for r in linhas(z, 'composicao_capital'):
@@ -237,9 +243,9 @@ def main():
             print('DFP', a, 'ok')
         except Exception as e:
             print(f'::warning title=DFP {a}::{e}')
-    for a in (HOJE.year - 1, HOJE.year):
+    for a in (HOJE.year - 1, HOJE.year, HOJE.year - 2):   # o mais antigo por último, só para completar o que faltar
         try:
-            z = zipar(f'{CVM}/DOC/ITR/DADOS/itr_cia_aberta_{a}.zip'); V.carregar(z, 'itr_cia_aberta', 'ITR')
+            z = zipar(f'{CVM}/DOC/ITR/DADOS/itr_cia_aberta_{a}.zip'); V.carregar(z, 'itr_cia_aberta', 'ITR', so_faltando=a == HOJE.year - 2)
             for r in linhas(z, 'composicao_capital'):
                 cap.setdefault(r['CNPJ_CIA'], []).append((r['DT_REFER'], r))
             for r in linhas(z, f'itr_cia_aberta_{a}.csv'):
