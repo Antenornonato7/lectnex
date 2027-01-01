@@ -14,7 +14,7 @@ name: Teste do site
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'scripts/faxina_branches.sh', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -102,6 +102,7 @@ jobs:
           python3 tests/compilar_css.py
           python3 tests/modelos_guarda.py
           python3 tests/previa_script.py
+          python3 tests/faxina_branches.py
           python3 tests/resumo_instaveis.py
       - name: Abrir todas as páginas
         run: |

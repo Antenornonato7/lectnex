@@ -1,0 +1,58 @@
+name: Faxina das saídas de prévia
+
+# Apaga as branches previa-saida/<branch>/<parte> que não servem mais: a branch que gerou a saída não existe mais ou já entrou na
+# main, e a saída tem 2 dias ou mais. A regra inteira e o teste dela: scripts/faxina_branches.sh e tests/faxina_branches.py.
+# Só roda quando alguém dispara, e sem marcar "apagar" só lista. Existe porque as sessões do Claude não conseguem apagar branch
+# e as saídas se acumulavam (123 em 31/12/2026). Não apaga nenhuma outra branch. Vale só pela main: é o script dela que decide.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apagar:
+        description: 'Apagar de verdade (desmarcado: só lista o que apagaria)'
+        type: boolean
+        default: false
+      dias:
+        description: 'Idade mínima da saída, em dias'
+        type: string
+        default: '2'
+
+permissions:
+  contents: read
+
+# uma faxina de cada vez; a segunda espera a primeira
+concurrency:
+  group: faxina-branches
+  cancel-in-progress: false
+
+jobs:
+  faxina:
+    name: Saídas de prévia
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # só para apagar as branches previa-saida/ (a etapa de listar não recebe a credencial)
+    env:
+      FAXINA_URL: https://github.com/${{ github.repository }}
+      FAXINA_DIAS: ${{ inputs.dias }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Listar o que sai e o que fica
+        run: |
+          R=0; bash scripts/faxina_branches.sh > "$RUNNER_TEMP/lista.txt" 2>&1 || R=$?
+          cat "$RUNNER_TEMP/lista.txt"
+          { echo '### Faxina das saídas de prévia'; echo '```'; grep -E '^[0-9]+ saída\(s\):|^Nenhuma saída' "$RUNNER_TEMP/lista.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$R"
+      - name: Apagar
+        if: inputs.apagar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export FAXINA_URL_PUSH="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          R=0; bash scripts/faxina_branches.sh --apagar > "$RUNNER_TEMP/apagou.txt" 2>&1 || R=$?
+          grep -vE '^(FICA|APAGA) ' "$RUNNER_TEMP/apagou.txt" || true   # a lista já saiu na etapa de cima
+          { echo '```'; grep -E '^(Apagadas|NÃO APAGOU|ficou|Nada para apagar)' "$RUNNER_TEMP/apagou.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$R"
