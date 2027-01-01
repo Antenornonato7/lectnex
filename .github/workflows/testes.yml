@@ -216,7 +216,7 @@ jobs:
           node tests/pro/noticias.cjs http://localhost:8770
           node tests/pro/faixa.cjs http://localhost:8770
           node tests/pro/barra.cjs http://localhost:8770
-      # Régua de larguras: todas as telas do PRO (a lista vem do pro.js) em 7 larguras, do celular ao monitor. Usa a prévia que o passo de cima deixou no ar.
+      # Régua de larguras: todas as telas do PRO (a lista vem do pro.js) em 8 larguras, com abas, dobras, formulários e janelas abertos. Usa a prévia que o passo de cima deixou no ar.
       - name: PRO · régua de larguras (nada passa da borda da tela em nenhuma tela)
         run: node tests/pro/regua.cjs http://localhost:8770 "$RUNNER_TEMP/regua-fotos"
       - name: Guardar as fotos da régua (só quando ela acusa)
