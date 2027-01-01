@@ -20,6 +20,7 @@ import re
 import ssl
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -265,13 +266,17 @@ def telegram(texto):
         f'https://api.telegram.org/bot{TOKEN}/sendMessage',
         data=json.dumps({'chat_id': CHAT, 'text': texto, 'parse_mode': 'HTML', 'disable_web_page_preview': True}).encode(),
         headers={'Content-Type': 'application/json'})
-    try:
-        urllib.request.urlopen(req, timeout=20).read()
-        return True
-    except urllib.error.HTTPError as ex:
-        print(f'::warning::Telegram respondeu HTTP {ex.code} (abra o bot no Telegram e toque em Iniciar).')
-    except Exception as ex:
-        print(f'::warning::Telegram indisponível: {ex.__class__.__name__}')
+    for pausa in (0, 5, 20):   # 28/12/2026: a rede caiu por um instante e o aviso se perdeu
+        time.sleep(pausa)
+        try:
+            urllib.request.urlopen(req, timeout=20).read()
+            return True
+        except urllib.error.HTTPError as ex:
+            print(f'::warning::Telegram respondeu HTTP {ex.code} (abra o bot no Telegram e toque em Iniciar).')
+            if ex.code < 500 and ex.code != 429:
+                break
+        except Exception as ex:
+            print(f'::warning::Telegram indisponível: {ex.__class__.__name__}')
     return False
 
 
@@ -364,7 +369,7 @@ def main():
             partes += [f'✅ {k}' for k in sorted(voltaram)]
         partes.append(f'\n<i>{AGORA:%d/%m %H:%M} (Brasília)</i> · {SITE}')
         entregue = telegram('\n'.join(partes))
-        if novas or lembrar:
+        if (novas or lembrar) and entregue:   # sem entrega, a próxima rodada tenta de novo (e não só daqui a 6 h)
             enviado = AGORA.isoformat(timespec='minutes')
 
     if os.environ.get('SALVAR_STATUS') == '1':

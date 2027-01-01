@@ -75,6 +75,6 @@ Object.assign(A, {
   espApagar: () => { st().apagar = true; redesenha(); }, espApagarNao: () => { st().apagar = false; redesenha(); },
   espApagarSim: () => { const f = L.ficha(), s = st(), e = s.tela === 'ver' ? itens.pega(s.id) : aberta(f); if (e) itens.tira(e.id); inicio('Espera apagada'); }
 });
-return {nome: 'espera', entrar: () => { if (ui.esp) { ui.esp.tela = ''; ui.esp.id = null; ui.esp.apagar = false; } },
+return {nome: 'espera', u: {aberta, valor, preco, dur, GRATIS}, entrar: () => { if (ui.esp) { ui.esp.tela = ''; ui.esp.id = null; ui.esp.apagar = false; } },
   tela: f => { const s = st(), e = aberta(f); return s.tela === 'ver' && s.id ? ver(f) : e ? contando(f, e) : parado(f); }};
 });

@@ -69,5 +69,5 @@ Object.assign(A, {
     const dentro = noPrazo(f).find(a => chave(a.nome) === chave(nome)), q = R.conhece(f, nome, tel);
     s.alvo = dentro || {nome: q.nome, tel: q.tel || '', dia: '', oque: '', de: '', n: 0, valor: valor || 0}; s.tela = 'ver'; s.form = null; s.dia = ''; s.hora = ''; ui.ocupado = false; L.render(); topo(); if (dentro) L.aviso(primeiro(nome) + ' ainda está dentro do prazo: sem custo.'); }
 });
-return {nome: 'reparos', entrar: () => { ui.rep = null; }, tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' && s.alvo ? ver(f) : inicio(f); }};
+return {nome: 'reparos', u: {noPrazo, prazo, vagas}, entrar: () => { ui.rep = null; }, tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' && s.alvo ? ver(f) : inicio(f); }};
 });

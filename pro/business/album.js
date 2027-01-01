@@ -28,7 +28,7 @@ function album(d) {
   const txt = (t, tam, forte, cor, x = M) => { ops.push(`BT /F${forte ? 2 : 1} ${tam} Tf ${cor} rg ${x.toFixed(1)} ${y.toFixed(1)} Td ${hex(t)} Tj ET`); };
   const par = (t, tam, forte, cor, antes = 0, depois = 0) => { const ls = quebra(t, tam, forte, LARG); y -= antes; ls.forEach(l => { cabe(tam * 1.35); y -= tam; txt(l, tam, forte, cor); y -= tam * 0.35; }); y -= depois; };
   const PRETO = '0.09 0.11 0.13', CINZA = '0.36 0.39 0.43';
-  par('Álbum da obra', 11, true, CINZA, 0, 4); par(d.titulo || 'Obra', 24, true, PRETO, 0, 4); (d.linhas || []).forEach(l => par(l, 11.5, false, CINZA, 0, 1));
+  par(d.capa || 'Álbum da obra', 11, true, CINZA, 0, 4); par(d.titulo || 'Obra', 24, true, PRETO, 0, 4); (d.linhas || []).forEach(l => par(l, 11.5, false, CINZA, 0, 1));
   y -= 8; ops.push(`0.8 0.82 0.85 RG 0.8 w ${M} ${y.toFixed(1)} m ${W - M} ${y.toFixed(1)} l S`); y -= 6;
   (d.partes || []).forEach(p => {
     cabe(p.fotos && p.fotos.length ? 240 : 60); par(p.titulo, 15, true, PRETO, 14, 3); (p.textos || []).forEach(l => par(l, 11.5, false, CINZA, 0, 1)); y -= 6;
