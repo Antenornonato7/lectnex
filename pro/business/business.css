@@ -339,6 +339,7 @@ button.etapa{width:100%;text-align:left}
   .hoje,div.tira{order:0;margin-top:0}
   .pri{order:0;position:static;box-shadow:none}
   .topo .marca>span:first-child{display:none}.topo .ex{margin-left:0}
+  .sozinho .topo .marca>span:first-child{display:inline}   /* na página do cliente não há menu com a marca: aqui é o nome de quem mandou */
   .num,.compacta .num{font-size:64px}.num.txt{font-size:46px}
   .compacta{padding-bottom:26px}.compacta .sub{font-size:19px;margin-top:6px}
   .sub{font-size:19px}

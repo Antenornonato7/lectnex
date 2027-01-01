@@ -14,7 +14,7 @@ name: Teste do site
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'pro/**', 'ok/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'scripts/faxina_branches.sh', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'ok/**', 'marcar/**', 'combinado/**', 'orcamento/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'scripts/faxina_branches.sh', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -251,6 +251,7 @@ jobs:
           npx playwright install --with-deps webkit   # iPhone no motor do Safari
       - name: Business · telas na prévia
         run: |
+          python3 scripts/cartoes_business.py --conferir
           bash tests/pro/build-previa.sh "$RUNNER_TEMP/previa-pro" >/dev/null
           (cd "$RUNNER_TEMP/previa-pro" && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 1

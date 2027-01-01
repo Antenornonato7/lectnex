@@ -8,7 +8,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 const fmt = c => 'R$\u00A0' + (Math.round(c) / 100).toLocaleString('pt-BR', {minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2});
 const p2 = n => String(n).padStart(2, '0');
 const quando = iso => { const d = new Date(iso); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + ' às ' + d.getHours() + ':' + p2(d.getMinutes()); };
-const id = (new URLSearchParams(location.hash.slice(1)).get('c') || '').toLowerCase();   // o código vem depois do #: não vai para o servidor do site
+const id = window.LX_CODIGO.lido('c');   // o código vem depois do #: não vai para o servidor do site
 addEventListener('hashchange', () => location.reload());
 const cheia = (t, m) => { view.innerHTML = `<div class="cheia"><div class="in"><p class="logo">Lectnex <b>Business</b></p><h1>${esc(t)}</h1><p class="meta">${esc(m)}</p></div></div>`; };
 const C = window.LX_PRO_CONFIG || {};
@@ -53,7 +53,7 @@ document.addEventListener('click', async ev => {
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'nome') { ev.preventDefault(); aceitar(); } });
 
 (async function () {
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return cheia('Link incompleto', 'Peça para quem enviou mandar o link de novo.');
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return cheia('Link incompleto', 'Volte ao WhatsApp e toque no endereço escrito na mensagem. Se não abrir, peça outro link.');
   if (!sb) return cheia('Não abriu', 'Confira a internet e abra o link de novo.');
   try { const {data, error} = await sb.rpc('lx_combinado_ver', {p_id: id}); if (error) throw error; if (!data || !data.dados) return cheia('Este link não vale mais', 'O combinado foi apagado ou trocado por outro. Peça o link novo para quem enviou.'); R = data; }
   catch (e) { return cheia('Não abriu', 'Confira a internet e abra o link de novo.'); }

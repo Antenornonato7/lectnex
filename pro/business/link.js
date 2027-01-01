@@ -24,7 +24,7 @@ ESTADOS.lk = () => ui.lk;
 const cfg = f => itens.pega('lk-' + f.id) || null;
 const grava = (f, muda) => itens.poe('lk-' + f.id, 'fer', Object.assign({id: 'lk-' + f.id, prof: f.id, on: false, link: '', de: '', tel: '', sinal: 0, dias: 14, srv: []}, cfg(f), muda));
 const pix = () => { const p = L.S.pix; return p && p.chave && p.nome && p.cidade ? p : null; };
-const endereco = c => new URL('marcar/#l=' + c.link, location.origin + location.pathname).href;   // depois do #: o código não vai para o servidor do site
+const endereco = c => window.LX_CODIGO.endereco('marcar', c.prof, c.link);   // depois do #: o código não vai para o servidor do site
 const semTabela = e => /business_vitrines|business_pedidos|schema cache|does not exist|PGRST20[25]|42P01/i.test((e && (e.message || '') + ' ' + (e.code || '')) || '');
 const quando = p => diaCurto(p.dia) + (p.min >= 480 ? '' : ' às ' + hm(p.ini));
 

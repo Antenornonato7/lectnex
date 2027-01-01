@@ -54,7 +54,7 @@ jobs:
         run: |
           # CÓDIGO = o que pessoas/Claude escrevem e precisa de teste. Todo o resto (data/, páginas geradas por robôs em acoes/, dados/,
           # insiders/, juros/, manchetes/, glossario/, leitura/, semana/, imagens em assets/og/ etc.) é dado e publica direto.
-          CODIGO='^(\.github/|pro/|tests/|scripts/|coletor/|supabase/|ok/|[^/]+\.html$|sw\.js$|manifest\.webmanifest$|tailwind\.config\.js$|_config\.yml$|assets/[^/]+\.(js|css)$)'
+          CODIGO='^(\.github/|pro/|tests/|scripts/|coletor/|supabase/|ok/|marcar/|combinado/|orcamento/|[^/]+\.html$|sw\.js$|manifest\.webmanifest$|tailwind\.config\.js$|_config\.yml$|assets/[^/]+\.(js|css)$)'
           eh_codigo() { echo "$1" | grep -vE '^assets/tailwind\.css$' | grep -qE "$CODIGO"; }
           HEAD=$(git rev-parse HEAD); echo "sha=$HEAD" >> "$GITHUB_OUTPUT"
           if [ "$EVENTO" = "push" ]; then
