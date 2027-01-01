@@ -87,6 +87,7 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/medidas.py
           python3 tests/fundamentos_pl.py
+          python3 tests/virada_ano.py
           python3 tests/coletor_cotacoes.py
           python3 tests/dados_frescos.py
           python3 tests/caged.py
