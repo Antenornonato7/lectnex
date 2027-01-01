@@ -1826,6 +1826,7 @@ async function perfil([nome, motor, opt]) {
     v(new Set(jeitos).size === 3 && jeitos.every(j => /true$/.test(j)), 'as três telas têm cor, letra e figura diferentes', jeitos);
     // sem as fotos (primeira vez sem sinal), a tela continua funcionando
     const [c39d, z, Z9] = await abre('pedreiro', [['ob-9', 'obra', { prof: 'pedreiro', titulo: 'Obra da Carla', nome: 'Carla', tel: '', etapas: [et('a', 'Paredes', 150000, 0)] }]]);
+    await z.waitForFunction(() => !navigator.serviceWorker || navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => {});   // recarregar com o modo sem internet ainda instalando faz a página recarregar de novo
     await z.route('**/img/*.webp', r => r.abort()); await z.reload(); await z.waitForSelector('.cr-etapas'); await Z9.mede('pedreiro, sem a foto'); await c39d.close();
     }
     // 40. A ABA DINHEIRO COM A CARA DO DESENHO (prévia): sobrou, ritmo, contas do mês e a sugestão
