@@ -6,10 +6,10 @@
    A cópia é sempre um pacote completo: a página só é guardada depois que todos os arquivos que ela cita (?v=) já estão
    no aparelho. A lista sai da própria página (index.html), então não há lista de versões para manter aqui.
    Atualização controlada: a versão nova espera; a página oferece "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-pro-20261226win';
+const VERSAO = 'lx-pro-20270101barras';
 const ESPERA = 1000;        // página: quanto esperar a rede antes de abrir a cópia do aparelho
 const ESPERA_NOVA = 2500;   // versão nova chegou a tempo: quanto esperar pelos arquivos dela antes de abrir a guardada
-const FIXOS = ['offline.html', 'offline.js', 'icons/icon-192.png?v=20261223d', 'icons/icon-512.png?v=20261223d', 'icons/icon-180.png?v=20261223d', 'manifest.webmanifest', 'img/abertura.webp', 'img/abertura-marca.png',
+const FIXOS = ['offline.html', 'offline.js', 'icons/icon-192.png?v=20270101c', 'icons/icon-512.png?v=20270101c', 'icons/icon-180.png?v=20270101c', 'manifest.webmanifest', 'img/abertura.webp', 'img/abertura-marca.png',
     '/assets/fonts/inter-latin-wght-normal.woff2', '/assets/fonts/jetbrains-mono-latin-wght-normal.woff2', '/assets/fonts/sora-latin-wght-normal.woff2', '/assets/fonts/space-grotesk-latin-wght-normal.woff2'];
 
 const ehPagina = p => p === '/pro/' || p === '/pro/index.html';
