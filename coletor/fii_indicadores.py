@@ -68,17 +68,18 @@ def main():
     prov = json.load(open(PROV, encoding='utf-8')).get('fundos', {})
     alvo = set(prov)
     geral, comp = {}, {}
-    for a in (hoje.year, hoje.year - 1):
+    for a in (hoje.year, hoje.year - 1, hoje.year - 2):
         try:
             z = zipar(f'{FII}/INF_MENSAL/DADOS/inf_mensal_fii_{a}.zip')
         except Exception as e:
             print(f'::warning title=mensal {a}::{e}'); continue
-        G = linhas(z, 'geral'); C = linhas(z, 'complemento')
+        # o ano mais antigo só completa os 12 meses de rendimento: em janeiro o arquivo do ano novo ainda não saiu
+        G = linhas(z, 'geral') if a > hoje.year - 2 else []; C = linhas(z, 'complemento')
         if G: print('colunas geral:', list(G[0].keys())[:30])
         if C: print('colunas complemento:', list(C[0].keys())[:40])
         for r in G:
             isin = (campo(r, 'Codigo_ISIN', 'ISIN') or '').strip().upper()
-            tk = isin[2:6] + '11' if len(isin) == 12 and isin.startswith('BR') else None
+            tk = isin[2:6] + '11' if len(isin) >= 9 and isin.startswith('BR') else None   # há fundo que entrega o código cortado (BRFATNCTF)
             c = cnpj(r); r['Data_Referencia'] = campo(r, 'Data_Referencia') or ''
             if tk in alvo and (c not in geral or r['Data_Referencia'] > geral[c]['Data_Referencia']):
                 geral[c] = dict(r, tk=tk)

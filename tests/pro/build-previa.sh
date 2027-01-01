@@ -16,6 +16,9 @@ sed -i 's#\.\./\.\./\.\./assets/fonts#../../assets/fonts#g' "$D/business/aprovar
 sed -i -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/Content-Security-Policy/d' "$D/business/combinado/index.html"   # a página que o cliente abre pelo link
 sed -i -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/Content-Security-Policy/d' "$D/business/marcar/index.html"   # a página do link de marcação
 sed -i -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/Content-Security-Policy/d' "$D/business/aprovar/index.html"   # a página do link de aprovação
+# ok/<profissão>/: o endereço curto do link de aprovação, com o cartão do WhatsApp (na prévia o Business fica na raiz, sem o pro/)
+cp -r ok "$D/ok"; mkdir -p "$D/assets/og"; cp -r assets/og/business "$D/assets/og/"
+sed -i -e 's#\.\./\.\./pro/business/aprovar/#../../business/aprovar/#' -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/http-equiv="Content-Security-Policy"/d' "$D"/ok/*/index.html
 echo '.demo-faixa{display:none}' >> "$D/business/business.css"   # a faixa de demonstração do PRO não tem estilo aqui (o Business marca os exemplos na própria tela)
 mkdir -p "$D/vendor/pdfjs"; cp pro/vendor/pdfjs/*.mjs "$D/vendor/pdfjs/"
 mkdir -p "$D/vendor/tesseract/core" "$D/vendor/tesseract/lang"; cp pro/vendor/tesseract/*.js "$D/vendor/tesseract/"; cp pro/vendor/tesseract/core/* "$D/vendor/tesseract/core/"; cp pro/vendor/tesseract/lang/* "$D/vendor/tesseract/lang/"

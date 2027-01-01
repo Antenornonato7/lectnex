@@ -14,7 +14,7 @@ name: Teste do site
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'pro/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'scripts/faxina_branches.sh', 'manifest.webmanifest', 'sw.js']
+    paths: ['*.html', 'pro/**', 'ok/**', 'supabase/**', 'assets/**', 'semana/**', 'leitura/**', 'glossario/**', 'data/glossario.json', 'scripts/glossario.py', 'scripts/ferramentas.py', 'scripts/semana.py', 'tests/**', 'scripts/compilar_css.sh', 'scripts/faxina_branches.sh', 'manifest.webmanifest', 'sw.js']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -87,6 +87,7 @@ jobs:
           python3 tests/segredos_guarda.py
           python3 tests/medidas.py
           python3 tests/fundamentos_pl.py
+          python3 tests/virada_ano.py
           python3 tests/coletor_cotacoes.py
           python3 tests/dados_frescos.py
           python3 tests/caged.py

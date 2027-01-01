@@ -1,5 +1,5 @@
 /* Lectnex Business · link de aprovação: mecânico, encanador, pintor, técnico e costureira.
-   O profissional manda os preços por um link; o cliente abre aprovar/index.html, sem cadastro, e toca em "Aprovo" ou "Não quero".
+   O profissional manda os preços por um link; o cliente abre ok/<profissão>/ (a tela de aprovar/, com o cartão do WhatsApp), sem cadastro, e toca em "Aprovo" ou "Não quero".
    A resposta aparece no topo da tela do trabalho. O link vale 15 dias, mostra só aquele trabalho e pode ser cancelado.
    Mudou preço, peça ou dia depois de mandar: o link antigo para de valer e sai outro. A resposta que já veio fica guardada em t.aps.
    No trabalho: apr = o link aberto {v, id, env, k}; apv = última versão; aps = respostas [{v, em, l: [[nome, centavos, 1 sim | 2 não]], m}].
@@ -11,14 +11,16 @@ const N = L.nova, T = L.mods.trabalho.u, {W, esp, sim, muda, fig, pedeTxt} = T, 
 const DIAS = 15, MOT = ['o preço ficou alto', 'vai esperar um pouco', 'já resolveu de outro jeito'];
 const eu = f => itens.pega('eu-' + f.id), pend = t => t.linhas.filter(x => !x.s), ddmm = d => d.slice(8, 10) + '/' + d.slice(5, 7), p2 = n => String(n).padStart(2, '0');
 const quandoFoi = t => { const d = new Date(t), i = U.iso(d); return (i === hoje() ? 'Hoje' : p2(d.getDate()) + '/' + p2(d.getMonth() + 1)) + ', às ' + d.getHours() + ':' + p2(d.getMinutes()); };
-const vence = a => { const d = new Date(a.env); d.setDate(d.getDate() + DIAS); return d; }, endereco = a => new URL('aprovar/#c=' + a.id, location.origin + location.pathname).href;   // depois do #: o código não vai para o servidor do site
+const vence = a => { const d = new Date(a.env); d.setDate(d.getDate() + DIAS); return d; }, endereco = (f, a) => new URL('../../ok/' + f.id + '/#' + curto(a.id), location.origin + location.pathname).href;   // depois do #: o código não vai para o servidor do site
+// o mesmo código sorteado, em 22 letras e números (base 62). Sem _ nem -, que o WhatsApp pode ler como itálico ou cortar no fim. Quem desfaz é o aprovar.js
+const AZ = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'; function curto(id) { let n = BigInt('0x' + id.replace(/-/g, '')), s = ''; for (let i = 0; i < 22; i++) { s = AZ[Number(n % 62n)] + s; n /= 62n; } return s; }
 // o que o cliente vê: só este trabalho, só o primeiro nome, só o que espera resposta. Nenhuma foto e nenhum telefone dele
 function dados(f, t) { const d = {v: 1, prof: f.id, modo: f.id === 'mecanico' ? 'peca' : 'tudo', para: primeiro(t.nome), tit: W[f.id].tit(t), oque: t.oque, ja: sim(t), linhas: pend(t).slice(0, 30).map(x => [x.n, x.v, fig(f, x.n)])};
   if (f.id === 'encanador') { d.dia = t.dia || ''; d.hora = t.hora || ''; } if (f.id === 'costureira') { d.prova = t.prova || ''; d.entrega = t.para || ''; } if (f.id === 'tecnico') d.entrega = t.para || '';
   if (f.id === 'pintor') { d.oque = 'Pintura: ' + t.oque.toLowerCase(); d.m2 = N.br(t.m2); d.dem = t.dem; d.cor = t.cor; d.litros = N.br(T.litros(t)); } return d; }
 const chave = (f, t) => { const s = JSON.stringify(dados(f, t)); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length; };
 const aberto = (f, t) => !!(t.apr && t.st !== 'e' && esp(t) && vence(t.apr) > new Date() && t.apr.k === chave(f, t)), ult = t => (t.aps || []).slice(-1)[0] || null;
-const texto = (f, t) => pedeTxt(f, t, aberto(f, t) ? '\nAbra, confira e toque em "Aprovo" ou "Não quero":\n' + endereco(t.apr) + '\nO link vale até ' + ddmm(U.iso(vence(t.apr))) + '.' : '');
+const texto = (f, t) => pedeTxt(f, t, aberto(f, t) ? '\nAbra, confira e toque em "Aprovo" ou "Não quero":\n' + endereco(f, t.apr) + '\nO link vale até ' + ddmm(U.iso(vence(t.apr))) + '.' : '');
 
 /* ---------- a resposta no topo da tela ---------- */
 const ganho = (r, q) => r.l.filter(x => x[2] === q).reduce((s, x) => s + x[1], 0), frase = (t, r) => primeiro(t.nome) + (!r.l.some(x => x[2] === 2) ? ' aprovou' : !r.l.some(x => x[2] === 1) ? ' não quis' : ' respondeu');
