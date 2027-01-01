@@ -124,7 +124,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(() => { if (naTela() && !document.hidden && !ui.ocupado && todos(L.ficha()).some(c => estado(c) === 'esperando')) confere(false); }, 30000);
 
 /* ---------- ações ---------- */
-const vazio = f => ({nome: '', tel: '', titulo: '', itens: [], it: '', iv: '', quando: '', sinal: '', regras: f.comb.regras, assina: L.S.assina || (L.S.pix ? L.S.pix.nome : '')});
+const vazio = f => ({nome: '', tel: '', titulo: '', itens: [], it: '', iv: '', quando: '', sinal: '', regras: L.mods.caras ? L.mods.caras.u.regras(f) : f.comb.regras, assina: L.S.assina || (L.S.pix ? L.S.pix.nome : '')});
 const voltaLista = msg => { const st = cb(); st.tela = 'lista'; st.apagar = false; ui.ocupado = false; L.render(); if (msg) L.aviso(msg); };
 // o item digitado e ainda não posto na lista entra junto
 function poeItem(fo, obrigatorio) { const t = so(fo.it, 60), v = lerDin(fo.iv); if (!t && !fo.iv) return !obrigatorio; if (!t || v === null) return false; if (fo.itens.length >= 12) return false; fo.itens.push([t, v || 0]); fo.it = ''; fo.iv = ''; return true; }
@@ -174,7 +174,7 @@ document.addEventListener('input', ev => { if (ev.target.id !== 'comb-iv' && ev.
 return [
   {nome: 'combinado', entrar: () => { ui.comb = null; setTimeout(() => { if (naTela()) confere(false); }, 400); }, tela: f => { const st = cb(); st.extras = false; return ({lista, form, ver, extra}[st.tela] || lista)(f); },
     resumo: f => { const t = todos(f); return {n: t.length, esp: t.filter(c => estado(c) === 'esperando').length}; }, confere,
-    u: {gerar, mostra: (id, volta) => { ui.comb = Object.assign(novoSt(), {tela: 'ver', id, volta}); }}},
+    u: {todos, estado, total, gerar, mostra: (id, volta) => { ui.comb = Object.assign(novoSt(), {tela: 'ver', id, volta}); }}},
   {nome: 'extras', entrar: () => { ui.comb = null; }, tela: f => { const st = cb(); if (st.tela === 'lista') st.extras = true; return ({lista, extra}[st.tela] || lista)(f); }}
 ];
 });

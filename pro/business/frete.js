@@ -33,7 +33,7 @@ function calc(f) {
   const c = precos(f); if (!c) return meusPrecos(f, true);
   const k = st().calc, t = total(c, k);
   const passo = (id, rot, peq, meio) => `<div class="passo"><span><b>${rot}</b><small class="peq" id="frt-s${id}">${esc(peq)}</small></span><span class="pm"><button data-a="frtPasso" data-k="${id}" data-d="-1" aria-label="Menos: ${rot.toLowerCase()}">−</button>${meio}<button data-a="frtPasso" data-k="${id}" data-d="1" aria-label="Mais: ${rot.toLowerCase()}">+</button></span></div>`;
-  return {faixa: `<p class="rot">Este frete</p><p class="num" id="frt-vivo" aria-live="polite">${fmt(t)}</p><p class="sub" id="frt-sub">${esc(resumo(k))}</p>${svg(f.menu[0][1], 'motivo')}`,
+  const r = {faixa: `<p class="rot">Este frete</p><p class="num" id="frt-vivo" aria-live="polite">${fmt(t)}</p><p class="sub" id="frt-sub">${esc(resumo(k))}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Calcular o frete">
       ${passo('vol', 'Volume', 'saída ' + fmt(c.vol[k.vol]), `<b>${VOL[k.vol]}</b>`)}
       ${passo('km', 'Distância', c.km ? fmt(c.km) + ' por km · ' + fmt(k.km * c.km) : 'km até a entrega', `<label class="kmc"><input id="frt-dist" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Distância em km" value="${k.km}"><span>km</span></label>`)}
@@ -43,6 +43,7 @@ function calc(f) {
         ${c.custo ? `<div class="lin"><span><b>Seu custo neste frete</b><small id="frt-custo">${esc(custoTxt(c, k)[0])}</small></span><span class="v" id="frt-custov">${custoTxt(c, k)[1]}</span></div>` : ''}
         <button class="sec larga${c.esp || c.custo ? '' : ' cola'}" data-a="frtPrecos">Meus preços de saída, km e andar</button></section></div>
       <div class="acoes"><button class="pri" data-a="frtMandar">Mandar o preço para o cliente</button>${L.tira(f)}</div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {c, k, t, resumo: resumo(k), custo: c.custo ? custoTxt(c, k) : null}) : r;
 }
 function meusPrecos(f, comeco) {
   const s = st(); if (!s.form || s.tela !== 'precos') { const c = itens.pega('fer-' + f.id) || {}, v = Array.isArray(c.vol) ? c.vol : [];
@@ -74,6 +75,7 @@ function pinta(f) { const c = precos(f), k = st().calc, poe = (id, t) => { const
   poe('frt-vivo', fmt(total(c, k))); poe('frt-sub', resumo(k)); if (c.km) poe('frt-skm', fmt(c.km) + ' por km · ' + fmt(k.km * c.km)); if (c.custo) { poe('frt-custo', custoTxt(c, k)[0]); poe('frt-custov', custoTxt(c, k)[1]); } }
 Object.assign(A, {
   frtPasso: el => { const k = st().calc, id = el.dataset.k, d = +el.dataset.d || 0; if (id === 'vol') k.vol = (k.vol + d + 3) % 3; else if (MAX[id]) k[id] = Math.max(0, Math.min(MAX[id], k[id] + d)); redesenha(); },
+  frtVol: el => { const v = +el.dataset.v; if (VOL[v]) { st().calc.vol = v; redesenha(); } },
   frtPrecos: () => { const s = st(); s.tela = 'precos'; s.form = null; s.comeco = false; L.render(); topo(); },
   frtCalc: () => paraCalc(),
   frtPrecosSalvar: () => {

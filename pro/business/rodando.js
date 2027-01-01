@@ -123,12 +123,14 @@ function minInicio(f) {
       <div class="d7l">${ds.map((x, i) => `<span>${SEM[deISO(x.dia).getDay()]}<b>${dec(vs[i])}</b></span>`).join('')}</div>
       <div class="lin sep"><span><b>${acima} ${acima === 1 ? 'dia' : 'dias'} acima, ${ds.length - acima} abaixo</b><small>A linha é o seu mínimo. Abaixo dela, você pagou para trabalhar.</small></span>${vs.length ? `<span class="chip ${vs[vs.length - 1] >= m.min ? 'ok">acima' : 'neg">abaixo'}</span>` : ''}</div>`
     : '<p class="peq">Feche o primeiro dia com os km rodados e ele aparece aqui, contra a linha do seu mínimo.</p>';
-  return {faixa: `<p class="rot">Meu mínimo</p><p class="num">${fmtKm(m.min)}</p><p class="sub">por km rodado${kh ? ' · ' + cheio(m.min * kh) + ' por hora' : ''}</p>${svg(f.menu[0][1], 'motivo')}`,
+  const ultimos = `<section class="cartao" aria-label="Seus últimos dias, por km"><h2>${ds.length > 1 ? 'Seus últimos ' + ds.length + ' dias, por km' : 'Seus dias, por km'}</h2>${barras}</section>`, r = {faixa: `<p class="rot">Meu mínimo</p><p class="num">${fmtKm(m.min)}</p><p class="sub">por km rodado${kh ? ' · ' + cheio(m.min * kh) + ' por hora' : ''}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="De onde vem cada centavo"><h2>De onde vem cada centavo</h2><div class="barra">${m.fat.map(x => `<i style="width:${(x[1] / m.min * 100).toFixed(1)}%;background:${x[2]}"></i>`).join('')}</div>
       <div class="leg">${m.fat.map(x => `<span><i style="background:${x[2]}"></i>${esc(x[0])}<b>${dec(x[1])}</b></span>`).join('')}</div>
       ${c.manut || c.seguro || (d.man && d.man !== c.parcela) ? '' : '<p class="peq nota">Falta a manutenção e o seguro. Sem eles, o mínimo fica baixo demais.</p>'}<button class="sec larga" data-a="rodNumeros">Acertar os meus números</button></section>
-      <section class="cartao" aria-label="Seus últimos dias, por km"><h2>${ds.length > 1 ? 'Seus últimos ' + ds.length + ' dias, por km' : 'Seus dias, por km'}</h2>${barras}</section></div>
+      ${ultimos}</div>
       <div class="acoes">${j ? '<button class="pri" data-a="tab" data-i="1">Ver o meu dia</button>' : '<button class="pri" data-a="rodComecar">Começar o dia</button>'}${L.tira(f)}</div>`};
+  const hj = jors(f).filter(x => x.dia === hoje());
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {m, kh, aberto: j, ultimos, ent: hj.reduce((s, x) => s + entrou(x), 0), km: hj.reduce((s, x) => s + (x.km || 0), 0), falta: !(c.manut || c.seguro || (d.man && d.man !== c.parcela)), dec, fmtKm, milhar}) : r;
 }
 
 /* ---------- motorista: meu dia ---------- */
@@ -165,23 +167,27 @@ const lojas = (f, curto) => f.id === 'entregador' && L.mods.lojas ? L.mods.lojas
 function turnoTela(f) {
   const c = fer(f), j = aberto(f), u = UM[f.id];
   if (!c && !j) return turnoComeco(f);
+  const veste = (r, d) => L.mods.caras ? L.mods.caras.u.veste(f, r, Object.assign({porApp: porApp(f), u, dur, hm, lojas: lojas(f, !!j)}, d)) : r;
   if (!j) { const ult = jors(f).filter(x => x.fim).slice(0, 5), u0 = ult[0];
-    return {faixa: `<p class="rot">Turno</p><p class="num txt">Fechado</p><p class="sub">${u0 ? 'Último: ' + diaCurto(u0.dia) + ' · ' + dur(total(u0)) + ' · ' + cheioC(porHora(entrou(u0), total(u0) - folga(u0))) + ' por hora' : 'Toque em Começar o turno. O relógio conta sozinho.'}</p>${svg(f.menu[0][1], 'motivo')}`,
+    const hj = jors(f).filter(x => x.fim && x.dia === hoje()), t = hj.reduce((s, x) => s + total(x), 0), par = hj.reduce((s, x) => s + parado(x), 0);
+    const r = {faixa: `<p class="rot">Turno</p><p class="num txt">Fechado</p><p class="sub">${u0 ? 'Último: ' + diaCurto(u0.dia) + ' · ' + dur(total(u0)) + ' · ' + cheioC(porHora(entrou(u0), total(u0) - folga(u0))) + ' por hora' : 'Toque em Começar o turno. O relógio conta sozinho.'}</p>${svg(f.menu[0][1], 'motivo')}`,
       corpo: `<div class="lado"><section class="cartao" aria-label="Seus últimos turnos"><h2>Seus últimos turnos</h2>${ult.map(x => `<button class="lin dia" data-a="rodVerTurno" data-id="${esc(x.id)}"><span><b>${diaCurto(x.dia)} · ${dur(total(x))}</b><small>${vezes(x)} ${vezes(x) === 1 ? u[0] : u[1]} · ${cheioC(porHora(entrou(x), total(x) - folga(x)))} por hora</small></span><span class="v">${fmt(entrou(x))} ›</span></button>`).join('') || '<p class="peq">Com o turno aberto, um botão marca quando você para e quando volta. No fim, sai quanto rendeu cada hora, rodando e parado.</p>'}
         <button class="sec larga" data-a="rodTurnoApps">Meus aplicativos e a meta do dia</button></section>${lojas(f)}</div>
-      <div class="acoes"><button class="pri" data-a="rodComecar">Começar o turno</button>${L.tira(f)}</div>`}; }
+      <div class="acoes"><button class="pri" data-a="rodComecar">Começar o turno</button>${L.tira(f)}</div>`};
+    return veste(r, {fechado: true, hj: hj.length, t, par, u0, u0Txt: u0 ? diaCurto(u0.dia) + ' · ' + dur(total(u0)) : ''}); }
   const p = pausaAberta(j), ent = entrou(j), n = vezes(j), t = total(j), rod = t - parado(j), ph = porHora(ent, t - folga(j));
   const tira = `<button class="hoje" data-a="rodFechar"><span>${fmt(ent)} em ${n} ${n === 1 ? u[0] : u[1]}</span><b>Fechar o turno ›</b></button>`;
-  if (p) return {faixa: `<p class="rot">Parado desde as ${hm(p[0])}</p><p class="num" id="rod-ha">${dur(Date.now() - p[0])}</p><p class="sub">o turno continua contando</p>${svg(f.menu[0][1], 'motivo')}`,
+  const d = {p, j, ent, n, t, rod, par: t - rod, tira, apps: cartaoApps(f, j, 'Entrou neste turno')};
+  if (p) return veste({faixa: `<p class="rot">Parado desde as ${hm(p[0])}</p><p class="num" id="rod-ha">${dur(Date.now() - p[0])}</p><p class="sub">o turno continua contando</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Por que parou"><h2>Por que parou?</h2><div class="seg n2" role="group" aria-label="Motivo">${MOTIVOS.map(x => `<button data-a="rodMotivo" data-m="${x[0]}"${p[2] === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${x[1]}</button>`).join('')}</div>
       <p class="peq nota">Almoço e abastecer não entram na conta do ganho por hora.</p></section>
       <section class="cartao" aria-label="Rodando e parado"><h2>Rodando e parado neste turno</h2>${barraTurno(j)}${porHora(ent, rod) ? `<div class="lin sep"><span><b>Cada hora parado custa ${cheioC(porHora(ent, rod))}</b><small>é o que você faz por hora rodando hoje</small></span></div>` : ''}</section>
-      ${cartaoApps(f, j, 'Entrou neste turno')}${lojas(f, true)}</div><div class="acoes"><button class="pri" data-a="rodVoltei">Voltei a rodar</button>${tira}</div>`};
+      ${cartaoApps(f, j, 'Entrou neste turno')}${lojas(f, true)}</div><div class="acoes"><button class="pri" data-a="rodVoltei">Voltei a rodar</button>${tira}</div>`}, Object.assign(d, {custo: porHora(ent, rod) ? cheioC(porHora(ent, rod)) : ''}));
   const desde = ((j.pausas || []).slice(-1)[0] || [0, j.ini])[1];
-  return {faixa: `<p class="rot">Turno aberto</p><p class="num" id="rod-tempo">${dur(t)}</p><p class="sub">desde ${j.dia === hoje() ? 'as ' : diaCurto(j.dia) + ', '}${hm(j.ini)}</p>${svg(f.menu[0][1], 'motivo')}`,
+  return veste({faixa: `<p class="rot">Turno aberto</p><p class="num" id="rod-tempo">${dur(t)}</p><p class="sub">desde ${j.dia === hoje() ? 'as ' : diaCurto(j.dia) + ', '}${hm(j.ini)}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Rodando e parado"><div class="estadao"><b><i class="bola"></i>Rodando agora</b><span class="chip" id="rod-ha">há ${dur(Date.now() - desde)}</span></div>${barraTurno(j)}
       <div class="kpis"><div class="kpi"><b id="rod-turno-h">${cheioC(ph)}</b><small>por hora de turno</small></div><div class="kpi"><b id="rod-rod-h">${cheioC(porHora(ent, rod))}</b><small>por hora rodando</small></div><div class="kpi"><b>${n}</b><small>${n === 1 ? u[0] : u[1]}</small></div></div>${metaTurno(f, ent)}</section>
-      ${cartaoApps(f, j, 'Entrou neste turno')}${lojas(f, true)}</div><div class="acoes"><button class="pri" data-a="rodParei">Parei um pouco</button>${tira}</div>`};
+      ${cartaoApps(f, j, 'Entrou neste turno')}${lojas(f, true)}</div><div class="acoes"><button class="pri" data-a="rodParei">Parei um pouco</button>${tira}</div>`}, Object.assign(d, {ha: dur(Date.now() - desde), turnoH: cheioC(ph), rodH: cheioC(porHora(ent, rod)), meta: metaTurno(f, ent)}));
 }
 function turnoResumo(f) {
   const s = st(), j = itens.pega(s.jid), u = UM[f.id]; if (!j) { s.tela = ''; return turnoTela(f); }

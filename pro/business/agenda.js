@@ -59,18 +59,20 @@ function agDia(f) {
     : `<p class="rot">${diaLongo(st.dia)}</p><p class="num">${lista.length}</p><p class="sub">${lista.length === 1 ? w.um : w.uns} ${marcada(lista.length)}</p>`;
   const dias = [0, 1, 2, 3, 4, 5, 6].map(i => { const dia = mais(st.ini, i), k = doDia(f, dia).filter(m => m.st !== 'faltou').length, d = deISO(dia);
     return `<button data-a="agIr" data-d="${dia}"${dia === st.dia ? ' class="on" aria-pressed="true"' : ''} aria-label="${diaLongo(dia)}: ${k} ${k === 1 ? w.um : w.uns}"><small>${dia === hoje() ? 'hoje' : SEM[d.getDay()]}</small><b>${d.getDate()}</b><i>${k || ''}</i></button>`; }).join('');
-  const corpo = `<div class="lado"><section class="cartao" aria-label="${esc(f.menu[w.tab][0])}">
+  const semana = `<section class="cartao" aria-label="${esc(f.menu[w.tab][0])}">
       <div class="mesnav"><button data-a="agSem" data-d="-7" aria-label="Semana anterior">‹</button><h2>${st.ini === hoje() ? 'Os próximos 7 dias' : 'De ' + diaCurto(st.ini).slice(4) + ' a ' + diaCurto(mais(st.ini, 6)).slice(4)}</h2><button data-a="agSem" data-d="7" aria-label="Semana seguinte">›</button></div>
-      <div class="semana" role="group" aria-label="Dias">${dias}</div></section>
-    <section class="cartao" aria-label="${eHoje ? 'Hoje' : diaLongo(st.dia)}"><h2>${eHoje ? 'Hoje' : diaLongo(st.dia)}</h2>${lista.map(m => linhaMarc(m, w)).join('') || `<p class="peq">${esc(w.vazio)}.</p>`}
+      <div class="semana" role="group" aria-label="Dias">${dias}</div></section>`;
+  const cartaoDia = linhas => `<section class="cartao" aria-label="${eHoje ? 'Hoje' : diaLongo(st.dia)}"><h2>${eHoje ? 'Hoje' : diaLongo(st.dia)}</h2>${linhas}
       ${st.dia >= hoje() ? `<p class="peq nota" id="ag-livres">${l.length ? (w.dur >= 240 ? 'Este dia está livre.' : 'Livre: ' + l.slice(0, 8).join(', ') + (l.length > 8 ? '…' : '')) : (hor(f).dias.includes(deISO(st.dia).getDay()) ? 'Sem ' + (w.dur >= 240 ? 'vaga' : 'horário livre') + ' neste dia.' : 'Você não trabalha neste dia.')}</p>` : ''}
-      <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section>
-    ${eHoje && L.mods.link && L.mods.link.u.tem(f) && !L.VER ? (() => { const c = L.mods.link.u.cfg(f), n = L.mods.link.u.pedidos(f).length; return `<section class="cartao" aria-label="Link para marcar"><div class="lin so"><span><b>Link para marcar</b><small>${c && c.link ? (n ? n + (n === 1 ? ' pedido esperando' : ' pedidos esperando') : c.on ? 'no ar · nenhum pedido esperando' : 'pausado') : 'o cliente escolhe a hora e pede pelo WhatsApp'}</small></span><button class="sec" data-a="lkAbrir">${c && c.link ? (n ? 'Ver' : 'Abrir') : 'Criar'}</button></div></section>`; })() : ''}
+      <button class="sec larga" data-a="agLivres">Mandar ${w.dur >= 240 ? 'os dias livres' : 'os horários livres'}</button><button class="link" data-a="agHorario">Meu horário de trabalho</button></section>`;
+  const outros = `${eHoje && L.mods.link && L.mods.link.u.tem(f) && !L.VER ? (() => { const c = L.mods.link.u.cfg(f), n = L.mods.link.u.pedidos(f).length; return `<section class="cartao" aria-label="Link para marcar"><div class="lin so"><span><b>Link para marcar</b><small>${c && c.link ? (n ? n + (n === 1 ? ' pedido esperando' : ' pedidos esperando') : c.on ? 'no ar · nenhum pedido esperando' : 'pausado') : 'o cliente escolhe a hora e pede pelo WhatsApp'}</small></span><button class="sec" data-a="lkAbrir">${c && c.link ? (n ? 'Ver' : 'Abrir') : 'Criar'}</button></div></section>`; })() : ''}
     ${eHoje && L.mods.vaga && !L.VER ? L.mods.vaga.cartao(f) : ''}
     ${eHoje && am.length ? `<section class="cartao" aria-label="Amanhã"><h2>Amanhã · ${am.length} ${am.length === 1 ? w.um : w.uns} · avise com um toque</h2>${am.map(m => `<div class="lin"><span><b>${todoDia(m, w) ? '' : hm(emMin(m.hora)) + ' · '}${esc(m.nome)}</b><small>${m.conf ? 'confirmou' : m.avisado ? 'aviso mandado · confirmou?' : 'ainda sem aviso'}</small></span>
-        ${m.conf ? '<span class="chip ok">confirmou</span>' : m.avisado ? `<button class="sec" data-a="agConfirmou" data-id="${esc(m.id)}">Confirmou</button>` : `<a class="sec" data-a="agAvisou" data-id="${esc(m.id)}" href="${esc(zap(m.tel, confirma(m, w).replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar</a>`}</div>`).join('')}</section>` : ''}</div>
-    <div class="acoes"><button class="pri" data-a="agNovo">${esc(w.novo)}</button>${w.tab === 0 ? L.tira(f) : ''}</div>`;
-  return {faixa: faixa + svg(f.menu[w.tab][1], 'motivo'), corpo};
+        ${m.conf ? '<span class="chip ok">confirmou</span>' : m.avisado ? `<button class="sec" data-a="agConfirmou" data-id="${esc(m.id)}">Confirmou</button>` : `<a class="sec" data-a="agAvisou" data-id="${esc(m.id)}" href="${esc(zap(m.tel, confirma(m, w).replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar</a>`}</div>`).join('')}</section>` : ''}`;
+  const r = {faixa: faixa + svg(f.menu[w.tab][1], 'motivo'), corpo: `<div class="lado">${semana}${cartaoDia(lista.map(m => linhaMarc(m, w)).join('') || `<p class="peq">${esc(w.vazio)}.</p>`)}${outros}</div>
+    <div class="acoes"><button class="pri" data-a="agNovo">${esc(w.novo)}</button>${w.tab === 0 ? L.tira(f) : ''}</div>`};
+  // a cara própria da profissão (caras.js): a mesma agenda, desenhada do jeito dela
+  return w.tab === 0 && L.mods.caras ? L.mods.caras.u.veste(f, r, {dia: st.dia, ini: st.ini, eHoje, lista, prox, livres: l, n, semana, cartaoDia, outros}) : r;
 }
 function agForm(f) {
   const st = ag(), w = f.ag, m = st.id ? itens.pega(st.id) : null, nomes = [...new Set(doProf('cli', f).map(x => x.nome))].slice(0, 120), srv = servicos(f), fo = st.form;

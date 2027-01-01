@@ -59,13 +59,15 @@ function inicio(f) {
   const pr = precos(f); if (!pr) return meusPrecos(f, true);
   const pl = atual(f); if (!pl) return nova(f, true);
   const q = conta(pl), n = soma(q), v = valor(pr, q), c = pl.orc && itens.pega(pl.orc), emDia = c && totalComb(c.itens ? {itens: c.itens.filter(i => !i[2])} : c) === v, outras = plantas(f).length - 1;
-  return {faixa: `<p class="rot">${esc(pl.titulo)}</p><p class="num">${nPontos(n)}</p><p class="sub">${n ? 'dá ' + fmt(v) : 'toque em um cômodo e conte os pontos'}</p>${svg(f.menu[0][1], 'motivo')}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="A planta">${desenho(pl)}
-        ${n ? `<div class="conta">${q.map((k, i) => k ? `${simLeg(i)}<span>${k} ${TIPOS[i][k === 1 ? 1 : 2]} × ${pr[i] ? fmt(pr[i]) : 'sem preço'}</span><b>${fmt(k * pr[i])}</b>` : '').join('')}</div>` : ''}
+  const conteudo = `${n ? `<div class="conta">${q.map((k, i) => k ? `${simLeg(i)}<span>${k} ${TIPOS[i][k === 1 ? 1 : 2]} × ${pr[i] ? fmt(pr[i]) : 'sem preço'}</span><b>${fmt(k * pr[i])}</b>` : '').join('')}</div>` : ''}
         <h2 class="sub3">Cômodos</h2>${cmSeg(pl, 'pntComodo', -1)}
         ${c ? `<p class="estado">${c.aceito ? 'Orçamento aceito por ' + esc(c.aceito.por || pl.nome) + '.' : 'Orçamento enviado. Esperando o aceite.'}${emDia ? '' : ' Os pontos mudaram depois dele.'}</p>` : ''}
-        <button class="link" data-a="pntLista">${outras > 0 ? 'Outras plantas (' + outras + ') e meus preços' : 'Planta nova e meus preços'}</button></section>${L.mods.parede ? L.mods.parede.u.cartao(pl) : ''}</div>
+        <button class="link" data-a="pntLista">${outras > 0 ? 'Outras plantas (' + outras + ') e meus preços' : 'Planta nova e meus preços'}</button>`;
+  const r = {faixa: `<p class="rot">${esc(pl.titulo)}</p><p class="num">${nPontos(n)}</p><p class="sub">${n ? 'dá ' + fmt(v) : 'toque em um cômodo e conte os pontos'}</p>${svg(f.menu[0][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="A planta">${desenho(pl)}
+        ${conteudo}</section>${L.mods.parede ? L.mods.parede.u.cartao(pl) : ''}</div>
       <div class="acoes">${c && emDia ? `<button class="pri" data-a="pntVerOrc">Ver o orçamento</button>` : `<button class="pri" data-a="pntOrcar">Virar orçamento</button>`}<button class="hoje" data-a="pntNovoComodo"><span>Marque os pontos por cômodo</span><b>Novo cômodo ›</b></button></div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {pl, n, v, c, emDia, nomes: pl.comodos.map(x => soma(x.p)), nPontos, conteudo, guarda, parede: L.mods.parede ? L.mods.parede.u.cartao(pl) : ''}) : r;
 }
 function comodo(f) {
   const s = st(), pr = precos(f), pl = atual(f); if (!pl || !pr || !pl.comodos[s.cm]) { s.tela = ''; return inicio(f); }
