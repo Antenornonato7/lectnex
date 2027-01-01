@@ -56,6 +56,7 @@ function lista(f) {
   if (f.id === 'pedreiro' && M.obra && M.obra.u.paradas) M.obra.u.paradas(f).forEach(x => poe({g: 'Perguntar', t: 'Obra parada ' + x.ha + ' · ' + x.o.titulo, s: 'falta material: ' + x.p.falta + (x.p.av ? '' : ' · ainda sem aviso'), rot: 'Ver', a: 'obrVer', id: x.o.id}));
   if (f.id === 'pedreiro') { const n = doProf('mat', f).filter(m => !m.st).length; if (n) poe({g: 'Comprar', t: 'Material · falta comprar ' + n + (n === 1 ? ' item' : ' itens'), s: 'a lista está em Material', rot: 'Ver', a: 'hjAba', id: 'material'}); }
   // 6a. barbeiro: quem passou do próprio ritmo (ritmo.js); a regra geral, abaixo, fica para quem ainda não tem ritmo
+  if (M.contas) M.contas.u.paraHoje(f).forEach(poe);
   if (M.ritmo) M.ritmo.u.paraHoje(f).forEach(poe);
   // 6. quem está na hora de voltar: a última vez foi há tantos dias e não há nada marcado
   if (VOLTA[f.id]) { const N = VOLTA[f.id], u = {}, tel = {}; doProf('cli', f).forEach(c => { if (c.tel) tel[chave(c.nome)] = c.tel; });
@@ -404,7 +405,7 @@ Object.assign(A, {
 });
 
 return [
-  {nome: 'parahoje', sobre: () => !!(ui.hj && ui.hj.tela) && ui.tab === 0, entrar: () => { ui.hj = null; }, tela: tudo, cartao, u: {lista}},
+  {nome: 'parahoje', sobre: () => !!(ui.hj && ui.hj.tela) && ui.tab === 0, entrar: () => { ui.hj = null; }, tela: tudo, cartao, u: {lista, adia, adiado}},
   {nome: 'fala', sobre: () => !!(ui.fala && ui.fala.tela), entrar: () => { if (ui.fala) { para(); ui.fala = null; } }, tela, u: {entende, entendeTudo, algarismos}}
 ];
 });

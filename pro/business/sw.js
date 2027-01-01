@@ -3,7 +3,7 @@
    Nenhuma resposta do Supabase passa por aqui: os dados da conta nunca ficam no cache.
    A lista de arquivos sai da própria página, então não há lista de versões para manter.
    Atualização controlada: a versão nova espera, o app mostra "Atualizar" e só então ela assume. */
-const VERSAO = 'lx-business-20261231u';
+const VERSAO = 'lx-business-20261231v';
 const FIXOS = ['manifest.webmanifest', 'icons/icon-192.png?v=20261230a', 'icons/icon-512.png?v=20261230a', 'icons/icon-180.png?v=20261230a', 'icons/maskable-512.png?v=20261230a'];
 const citados = html => [...new Set([...html.matchAll(/(?:src|href)="(?!https?:|\/\/|data:)([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(m => m[1]))];
 

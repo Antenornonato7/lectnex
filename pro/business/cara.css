@@ -203,3 +203,81 @@
   .cara .topo .marca>span:first-child{display:block}
   .cr-foto{height:100%}
 }
+
+/* ================= a aba Dinheiro (contas.js): sobrou, ritmo, contas e a sugestão ================= */
+.painel .corpo{gap:14px}
+.dn-esq,.dn-dir{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dn-sobrou{position:relative;text-align:left;margin-top:8px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:22px;background:var(--cartao);color:var(--ink);overflow:hidden}
+.cara.painel .dn-sobrou .rot{font:700 21px/1.2 var(--titulo);color:var(--ink);margin:0;max-width:66%;letter-spacing:-.01em}
+.cara.painel .dn-sobrou .num{font:800 clamp(38px,11.5vw,50px)/1.1 var(--titulo);color:var(--num,var(--ink));margin:8px 0 14px;letter-spacing:-.03em;position:relative;z-index:1;max-width:calc(100% - 96px);white-space:nowrap}
+.cara.painel .dn-sobrou.longo .num{font-size:clamp(28px,8.4vw,38px)}
+.dn-enf{position:absolute;right:16px;top:12px;width:auto;height:98px}
+.dn-es{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-top:12px;font-size:16px}
+.dn-es span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dn-es b{font-weight:700}
+.dn-es svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dn-gua{font-size:15px;margin-top:8px}
+.cara.painel .dn-sobrou .sub{font-size:14px;margin-top:8px;color:var(--mut)}
+.cara.painel .dn-esq h2,.cara.painel .dn-contas h2{font:700 22px/1.2 var(--titulo);color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+.dn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.dn-cab h2{flex:1;white-space:nowrap}
+.dn-tag{font-weight:700;font-size:15px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.dn-tot{font:700 24px/1.2 var(--titulo);color:var(--num,var(--ink));white-space:nowrap}
+.dn-graf{position:relative;margin:2px 0 4px}.dn-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.dn-graf path{fill:none}.dn-graf .b{stroke:var(--line);stroke-width:1.5}.dn-graf .m{stroke:var(--mut);stroke-width:1.8;stroke-dasharray:7 5}
+.dn-graf .l{stroke:var(--dn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.dn-graf .p{fill:var(--dn)}
+.dn-meta,.dn-dia{position:absolute;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap}
+.dn-meta{right:0;top:0;color:var(--ink)}.dn-dia{transform:translateX(-50%);color:var(--ink);padding:0 4px;border-radius:5px;background:color-mix(in srgb,var(--cartao) 80%,transparent)}
+.dn-par{display:flex;border-top:1px solid var(--line);padding-top:12px}.dn-par>div{flex:1;text-align:center;min-width:0}.dn-par>div+div{border-left:1px solid var(--line)}
+.dn-par small{display:block;font-size:15px;color:var(--ink)}.dn-par b{display:block;font:700 27px/1.25 var(--titulo);color:var(--num,var(--ink));letter-spacing:-.02em;white-space:nowrap}
+.dn-barra{height:24px;border-radius:99px;overflow:hidden;background:var(--dnv);margin:4px 0 8px}.dn-barra i{display:block;height:100%;background:var(--dn)}
+.dn-pf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dn-prox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:64px;padding-top:12px;text-align:left;color:var(--ink)}
+.dn-prox .cr-t small,.dn-sug .cr-t small{font-size:15px;color:var(--ink)}.dn-prox .cr-t b{font-size:17px}.dn-prox>.v{font:700 21px var(--titulo);color:var(--num,var(--ink));white-space:nowrap}
+.dn-fig{flex:none;width:58px;height:58px;object-fit:contain;display:grid;place-items:center}.dn-fig svg{width:36px;height:36px;fill:none;stroke:var(--forte);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cara .dn-sug{border:2px solid var(--dns)}
+.dn-sug-t{display:flex;align-items:center;gap:14px}.dn-sug .cr-t{border-left:1.5px solid var(--dns);padding-left:14px}
+.dn-sug .cr-t b{font:700 20px/1.2 var(--titulo)}.dn-sug .cr-t small{margin-top:3px;line-height:1.35}
+.dn-bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dn-bts button{min-height:54px;font-size:16.5px;flex:1 1 120px}
+.dn-sim{flex-grow:1.5!important;text-align:center;padding:6px 14px;border-radius:18px;background:var(--btn);color:var(--btnTinta);font-weight:700}
+.dn-conta{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.dn-conta:last-child{border-bottom:0}.dn-conta .lin{flex:1;min-width:0;border:0}.dn-conta .sec{flex:none;min-height:48px;padding:0 14px}
+.painel .acoes .pri{order:3}
+.cara .campo .seg{margin-top:7px}
+.dn-dia.lado-d{transform:none}
+.cara .dn-rap{display:flex;flex-wrap:wrap;gap:8px}.cara .dn-rap .sec{flex:0 1 auto;width:auto;max-width:none;overflow:visible;white-space:nowrap}
+
+.cara-barbeiro{--dn:#E6BE63;--dnv:#3A3B40;--dns:#C9993F}
+.cara-barbeiro .dn-sobrou,.cara-barbeiro.painel .cartao{border-color:#6E5630;background:linear-gradient(160deg,#17181B,#0F1012);background-color:#131416}
+.cara-barbeiro.painel .dn-sobrou .rot::after,.cara-barbeiro .dn-cab h2::after{content:'';display:block;width:44px;height:3px;border-radius:3px;background:var(--verm);margin-top:6px}
+.cara-barbeiro .dn-barra i{background:linear-gradient(180deg,#F7DF9E,#DDB052);border-radius:99px}
+.cara-barbeiro .dn-graf .p{stroke:#FBE9B7;stroke-width:2;filter:drop-shadow(0 0 7px #F1CF7C)}.cara-barbeiro .dn-dia{color:#E6BE63}
+.cara-barbeiro .dn-tag.ok,.cara-barbeiro .dn-sim{background:var(--ouro);background-color:#DDB052;color:#161003}.cara-barbeiro .dn-tag.al{background:#3A1713;color:#FFB4A6}
+.cara-barbeiro .dn-es .sobe{color:#E6BE63}.cara-barbeiro .dn-es .desce{color:#F0584A}
+.cara-barbeiro.painel .cartao.dn-sug{border-color:var(--dns)}
+
+.cara-pedreiro{--dn:#DD5208;--dnv:#9C958D;--dns:#DD5208}
+.cara-pedreiro.painel .faixa{border-bottom:0;padding-bottom:0}
+.cara-pedreiro .dn-sobrou{border-color:#EADABF;box-shadow:0 8px 18px -14px #6B4B3C90}
+.cara-pedreiro .dn-enf{width:112px;height:auto;right:12px;top:14px}.cara-pedreiro.painel .dn-sobrou .num{max-width:calc(100% - 104px)}
+.cara-pedreiro .dn-barra{height:28px;border-radius:5px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 4px),#0000 0) 0 0/10% 100%;mask:linear-gradient(90deg,#000 calc(100% - 4px),#0000 0) 0 0/10% 100%}
+.cara-pedreiro .dn-graf .l{stroke-linejoin:miter;stroke-linecap:butt;stroke-width:5}.cara-pedreiro .dn-graf .m{stroke:var(--ink)}
+.cara-pedreiro .dn-tag.ok{background:#DDEFD6;color:#14560F}.cara-pedreiro .dn-tag.al{background:#FFCF9C;color:#8A2E05}
+.cara-pedreiro .dn-es .sobe{color:#1E7A1C}.cara-pedreiro .dn-es .desce{color:#DD5208}
+
+.cara-confeitaria{--dn:#0AA79D;--dnv:#EAD9C2;--dns:#F0A050}
+.cara-confeitaria.painel .faixa{padding-bottom:0}
+.cara-confeitaria .dn-sobrou{background:#4A1F0E;border-color:#4A1F0E;color:#FBEBD3}
+.cara-confeitaria.painel .dn-sobrou .rot,.cara-confeitaria.painel .dn-sobrou .num{color:#FFF1DA}.cara-confeitaria.painel .dn-sobrou .sub{color:#E7CDB4}
+.cara-confeitaria .dn-enf{width:110px;height:auto;right:10px;top:14px}.cara-confeitaria.painel .dn-sobrou .num{max-width:calc(100% - 112px)}
+.cara-confeitaria .dn-barra{height:28px;border-radius:12px 12px 8px 8px}.cara-confeitaria .dn-barra i{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 0,#000 7.5px,#0000 8px) 0 100%/16px 8.5px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 0,#000 7.5px,#0000 8px) 0 100%/16px 8.5px repeat-x}
+.cara-confeitaria .dn-graf .m{stroke:var(--ink)}
+.cara-confeitaria .dn-tag.ok{background:#BDEFE6;color:#075A55}.cara-confeitaria .dn-tag.al{background:#FFD9AE;color:#7A3205}
+.cara-confeitaria .dn-es .sobe{color:#8FE3D8}.cara-confeitaria .dn-es .desce{color:#FF8D78}
+.cara-confeitaria .dn-sug .dn-fig{width:76px;height:76px}
+
+@media (max-width:380px){.dn-par b{font-size:23px}.dn-es{font-size:15px;gap:6px 12px}.dn-enf{height:82px}.cara-pedreiro .dn-enf,.cara-confeitaria .dn-enf{width:92px}.cara.painel .dn-sobrou .num{max-width:calc(100% - 84px)!important}.cara-confeitaria .dn-sug .dn-fig,.dn-fig{width:52px;height:52px}}
+@media (min-width:900px){
+  .cara.painel .faixa{padding-bottom:22px}
+  .cara.painel main{grid-template-rows:auto auto 1fr}
+  .painel .corpo>.dn-esq{grid-column:1;grid-row:3;align-self:start}.painel .corpo>.acoes{grid-column:1;grid-row:2;position:static}
+  .painel .corpo>.dn-dir{grid-column:2;grid-row:1/4;align-self:start}
+  .cara.painel .dn-sobrou .num{font-size:50px}.cara.painel .dn-sobrou.longo .num{font-size:36px}
+}

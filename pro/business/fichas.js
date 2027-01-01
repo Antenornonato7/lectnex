@@ -14,6 +14,7 @@ window.LX_ICONES = {
   fila: '<circle cx="5.5" cy="6.5" r="2"/><circle cx="5.5" cy="17.5" r="2"/><path d="M11 6.5h10M11 17.5h10M11 12h6M4 12h3"/>',
   tesoura: '<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/>',
   etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+  carteira: '<path d="M5 7.5 16.5 3.5l1.3 4M3 9a2 2 0 0 1 2-1.5h13.5a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M20.5 12h-4a2.2 2.2 0 0 0 0 4.4h4"/>',
   caixa: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10.5h18M15.5 15h2.5"/>',
   relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   cadeado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -82,7 +83,7 @@ return [
   tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#0B0B0D", tinta: "#F7F3EA", num: "#E6BE63", forte: "#E6BE63", fundo: "#0B0B0D", cartao: "#151619", line: "#2E2F34", btn: "#DDB052", btnTinta: "#161003" },
   apelidos: "barbearia barba corte masculino barber",
   rot: 'Na fila agora', num: '4', sub: 'espera de uns 35 minutos',
-  menu: [["Fila", "pessoas", "", 5], ["Cortes", "tesoura", "Os serviços que você faz e quanto tempo cada um leva.", 3], ["Preços", "etiqueta", "Sua tabela, pronta para mostrar ou mandar.", 3], ["Caixa", "caixa", "Fechar o caixa do dia e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Fila", "pessoas", "", 5], ["Cortes", "tesoura", "Os serviços que você faz e quanto tempo cada um leva.", 3], ["Preços", "etiqueta", "Sua tabela, pronta para mostrar ou mandar.", 3], ["Dinheiro", "carteira", "Fechar o caixa do dia e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<div class="cadeira"><span><b>Na cadeira: Diego</b><small class="peq">Degradê · faltam uns 8 min</small></span><span class="chip">R$ 45</span></div>
     <div class="lin"><span class="esq"><i class="pos">1</i><span><b>João</b><small>Corte e barba</small></span></span><span class="v">R$ 70</span></div>
     <div class="lin"><span class="esq"><i class="pos">2</i><span><b>Seu Antônio</b><small>Corte</small></span></span><span class="v">R$ 45</span></div>
@@ -153,7 +154,7 @@ return [
   tema: { cartao: "#FCF5E9", ink: "#3A1D14", mut: "#6B4B3C", line: "#DCC5A6", cor: "#F5E6CF", tinta: "#3A1D14", forte: "#A83A0A", fundo: "#F5E6CF", btn: "#CF4408", btnTinta: "#FFFFFF" },
   apelidos: "obra reforma construção mestre de obras azulejista servente",
   rot: 'Banheiro da Dona Vera', num: 'Etapa 3 de 5', txt: true, sub: 'Revestimento pronto, falta cobrar',
-  menu: [["Obra", "capacete", "", 6], ["Fotos", "camera", "Foto de cada etapa pronta, para mostrar e cobrar.", 6], ["Material", "material", "A lista do que comprar e do que o cliente já pagou.", 6], ["Receber", "receber", "O que falta receber de cada obra, com a cobrança pronta.", 3], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Obra", "capacete", "", 6], ["Fotos", "camera", "Foto de cada etapa pronta, para mostrar e cobrar.", 6], ["Material", "material", "A lista do que comprar e do que o cliente já pagou.", 6], ["Dinheiro", "carteira", "O que falta receber de cada obra, com a cobrança pronta.", 3], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<div class="etapa ok"><i class="n">✓</i><span><b>Demolição</b><small class="peq">2 fotos · paga</small></span><span class="v">R$ 800</span></div>
     <div class="etapa ok"><i class="n">✓</i><span><b>Hidráulica</b><small class="peq">3 fotos · paga</small></span><span class="v">R$ 1.200</span></div>
     <div class="etapa agora"><i class="n">3</i><span><b>Revestimento</b><small class="peq"><i class="mini"></i><i class="mini"></i>2 fotos de hoje</small></span><span class="chip al">cobrar R$ 1.500</span></div>
@@ -226,7 +227,7 @@ return [
   tema: { cartao: "#FFFBF3", ink: "#44200F", mut: "#73523F", line: "#EADBC5", cor: "#FDF7F0", tinta: "#44200F", forte: "#076B66", fundo: "#FBF2E4", btn: "#087F79", btnTinta: "#FFFFFF" },
   apelidos: "confeiteira confeiteiro bolo bolos boleira doce doces doceira brigadeiro torta festa encomenda",
   rot: 'Encomendas da semana', num: '6', sub: 'R$ 1.080 · 2 sem sinal',
-  menu: [["Pedidos", "sacola", "", 6], ["Receitas", "receita", "O custo de cada receita, o preço e quanto sobra.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha das encomendas.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Pedidos", "sacola", "", 6], ["Receitas", "receita", "O custo de cada receita, o preço e quanto sobra.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha das encomendas.", 6], ["Dinheiro", "carteira", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<h2>Bolo de cenoura com chocolate</h2><div class="barra" style="height:22px"><i style="width:52%;background:#0B7A75"></i><i style="width:9%;background:#D99A2B"></i><i style="width:39%;background:#5A2E1B"></i></div>
     <div class="leg" style="grid-template-columns:1fr;margin-bottom:10px"><span><i style="background:#0B7A75"></i>Ingredientes<b>R$ 52</b></span><span><i style="background:#D99A2B"></i>Embalagem<b>R$ 9</b></span><span><i style="background:#5A2E1B"></i>Gás e tempo<b>R$ 39</b></span></div>
     <div class="lin"><span><b>Custa R$ 100, você cobra R$ 180</b><small>Sobra R$ 80 · 20 fatias de R$ 9</small></span></div>`,

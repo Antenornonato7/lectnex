@@ -391,7 +391,9 @@ return [
     // para o fechar o dia: o que saiu do bolso nas obras neste dia (gastos anotados e material que está no preço)
     doDia: (f, dia) => { const g = obras(f).reduce((t, o) => t + gastos(o).filter(x => x.dia === dia).reduce((a, x) => a + x.v, 0) + soma(matMeu(f, o).filter(m => m.dia === dia)), 0); return g ? {ent: 0, qtd: 0, gas: g, txt: fmt(g) + ' de gasto nas obras'} : null; },
     // apagar tudo: as fotos guardadas neste aparelho vão junto
-    u: {banco, reduz, paraJpeg, paradas: f => obras(f).filter(parada).map(o => ({o, p: parada(o), ha: haTxt(parada(o))})), conta, paga},
+    // a etapa de agora que ainda não foi cobrada (obra parada não conta) e o atalho que abre a cobrança dela
+    u: {cobravel: f => { for (const o of obras(f)) { const i = agora(o), e = o.etapas[i]; if (e && !cobrada(e) && e.v > 0 && !parada(o)) return {o, e, i}; } return null; },
+      cobra: (id, i) => { st().id = id; A.obrCobrar({dataset: {i}}); }, banco, reduz, paraJpeg, paradas: f => obras(f).filter(parada).map(o => ({o, p: parada(o), ha: haTxt(parada(o))})), conta, paga},
     apagarTudo: () => { Object.keys(FOTOS).forEach(k => { FOTOS[k].forEach(x => URL.revokeObjectURL(x.url)); delete FOTOS[k]; }); LIDAS.clear(); const fecha = bd; bd = null; Promise.resolve(fecha).then(d => { if (d) d.close(); }).catch(() => {}).then(() => { try { indexedDB.deleteDatabase('lectnexbusiness-fotos'); } catch (e) {} }); }},
   {nome: 'fotos', tela: f => st().foto ? fotoTela(f, galeria) : galeria(f)},
   {nome: 'material', entrar: () => { if (ui.mat) { ui.mat.tela = ''; ui.mat.id = null; ui.mat.form = null; ui.mat.apagar = false; } }, tela: f => { const s = sm(); return s.tela === 'item' && s.form && itens.pega(s.id) ? matForm(f) : matInicio(f); }}

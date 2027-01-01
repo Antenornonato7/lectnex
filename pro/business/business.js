@@ -94,8 +94,8 @@ function vInicio(f) {
   const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], sobre = !noDin && Object.values(MODS).find(m => m.sobre && m.sobre()), exemplo = ui.tab === 0 && !mod;
   const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><span class="dir"><button class="olho" data-a="olho" aria-pressed="${OLHO}" aria-label="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}" title="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}">${svg(OLHO ? 'olhoNao' : 'olho')}</button><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}"><span>${esc(f.nome)}</span>${svg(f.cara ? 'pessoa' : 'seta')}</button></span></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
-  let faixa, corpo, compacta = false, cena = false;
-  if (mod) { const r = (sobre || mod).tela(f); compacta = !!r.compacta; cena = !!r.cena; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo;
+  let faixa, corpo, compacta = false, cena = false, painel = false;
+  if (mod) { const r = (sobre || mod).tela(f); compacta = !!r.compacta; cena = !!r.cena; painel = !!r.painel; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo;
     // "Para hoje": só na tela inicial da profissão, nunca por cima de um formulário
     if (!sobre && ui.tab === 0 && !ui.ocupado && MODS.parahoje && (!compacta || corpo.includes('class="tira"')) && !corpo.includes('data-f')) corpo = corpo.replace('<div class="lado">', '<div class="lado">' + MODS.parahoje.cartao(f)); }
   else if (ui.tab === 0) {
@@ -109,7 +109,7 @@ function vInicio(f) {
     corpo = `<section class="cartao breve"><p>${esc(desc)}</p><div class="quando">${svg('relogio', 'ic24')}<span>Chega na <b>Entrega ${ent}</b>: ${esc(ENT[ent])}.</span></div></section>
       <div class="acoes"><button class="pri" data-a="tab" data-i="0">Voltar para ${esc(f.menu[0][0])}</button></div>`;
   }
-  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}${f.cara ? ' cara cara-' + f.cara + (cena ? ' cena' : '') : ''}"><main><header class="faixa${compacta ? ' compacta' : ''}">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
+  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}${f.cara ? ' cara cara-' + f.cara + (cena ? ' cena' : '') + (painel ? ' painel' : '') : ''}"><main><header class="faixa${compacta ? ' compacta' : ''}">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
 }
 const SINC = {aparelho: 'Guardado neste aparelho. Entra na conta quando houver internet.', indo: 'Guardando na conta…', ok: 'Guardado neste aparelho e na conta.',
   semtabela: 'Guardado neste aparelho. O banco do Business ainda não foi ligado na conta (migração 0030).', erro: 'Guardado neste aparelho. Não consegui falar com a conta agora; tento de novo sozinho.', ver: 'Você está só olhando esta profissão. Nada foi gravado.'};

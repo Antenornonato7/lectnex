@@ -504,7 +504,7 @@ Object.assign(A, {
 });
 
 return [
-  {nome: 'encomendas', entrar: () => { if (ui.enc) { ui.enc.tela = ''; ui.enc.form = null; ui.enc.id = null; ui.enc.entrega = false; } }, u: {tem, paraHoje, msg, custoDe: (f, its) => custoDe(cfg(f), its, W(f)), itensTxt: (f, its) => itensTxt(cfg(f), its, W(f)), nomeRec: (f, id) => (receita(cfg(f), id) || {}).nome || ''},
+  {nome: 'encomendas', entrar: () => { if (ui.enc) { ui.enc.tela = ''; ui.enc.form = null; ui.enc.id = null; ui.enc.entrega = false; } }, u: {tem, paraHoje, msg, subiram: f => { const c = cfg(f); return (c.subiu || []).flatMap((a, i) => a.recs.map(x => ({x, p: receita(c, x.id)})).filter(y => y.p && y.p.valor < y.x.alvo).map(y => ({i, nome: a.nome, id: y.p.id, prato: y.p.nome, valor: y.p.valor, alvo: y.x.alvo}))); }, custoDe: (f, its) => custoDe(cfg(f), its, W(f)), itensTxt: (f, its) => itensTxt(cfg(f), its, W(f)), nomeRec: (f, id) => (receita(cfg(f), id) || {}).nome || ''},
     tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' ? ver(f) : inicio(f); }, doDia},
   {nome: 'receitas', entrar: () => { ui.rec = null; },
     tela: f => { const s = sr(); return ui.car && ui.car.tela === 'prato' && ui.car.form ? P.pratoForm(f) : s.tela === 'ver' ? recVer(f) : s.tela === 'preco' && s.form ? recPreco(f) : receitas(f); }},
