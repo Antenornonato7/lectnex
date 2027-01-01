@@ -67,11 +67,12 @@ function inicio(f) {
   const ent = encs(f).filter(p => p.ent).sort((a, b) => a.ent < b.ent ? 1 : -1), mes = ent.filter(p => p.ent.slice(0, 7) === h.slice(0, 7));
   const linha = p => `<button class="lin dia" data-a="encVer" data-id="${esc(p.id)}"><span><b>${esc(p.nome)}</b><small>${esc(itensTxt(c, p.itens, w))}${p.hora ? ' · às ' + hh(p.hora) : ''}</small><small>${p.ent ? 'entregue em ' + ddmm(p.ent) : sinalDe(p) > 0 ? p.sp ? 'sinal pago · falta ' + fmt(resto(p)) : 'falta o sinal de ' + fmt(sinalDe(p)) : 'sem sinal'}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>`;
   if (f.cara === 'confeitaria' && L.mods.cara) return vitrine(f, {c, w, h, ab, sem, tot, semSinal, grupos, tit, ent, mes, linha});
-  return {faixa: `<p class="rot">${cap(w.enc[1])} da semana</p><p class="num">${sem.length}</p><p class="sub">${sem.length ? fmt(tot) + ' · ' + (semSinal ? semSinal + ' sem sinal' : 'sinais em dia') : ab.length ? o(w, 'a próxima é ', 'o próximo é ') + quando(ab[0]) : o(w, 'nenhuma', 'nenhum') + ' nos próximos 7 dias'}</p>${svg(f.menu[0][1], 'motivo')}`,
+  const r = {faixa: `<p class="rot">${cap(w.enc[1])} da semana</p><p class="num">${sem.length}</p><p class="sub">${sem.length ? fmt(tot) + ' · ' + (semSinal ? semSinal + ' sem sinal' : 'sinais em dia') : ab.length ? o(w, 'a próxima é ', 'o próximo é ') + quando(ab[0]) : o(w, 'nenhuma', 'nenhum') + ' nos próximos 7 dias'}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="${cap(w.enc[1])}">${grupos.length ? grupos.map((g, i) => `<h2${i ? ' class="sub3"' : ''}>${esc(tit(g.k))}</h2>${g.ps.map(linha).join('')}`).join('') : `<h2>${cap(w.enc[1])}</h2><p class="peq nota">${o(w, 'Nenhuma', 'Nenhum')} ${w.enc[0]} ${o(w, 'anotada', 'anotado')}. Anote ${o(w, 'a primeira', 'o primeiro')}: o custo, o sinal e as compras saem daí.</p>`}</section>
       ${ent.length ? `<section class="cartao" aria-label="Entregues"><h2>Entregues</h2>${ent.slice(0, 3).map(linha).join('')}<p class="peq nota">Neste mês: ${mes.length} ${mes.length === 1 ? 'entregue' : 'entregues'} · ${fmt(mes.reduce((t, p) => t + (p.total || 0), 0))}.</p>${VL() ? VL().atalho(f) : ''}</section>` : ''}
       ${w.por ? `<section class="cartao" aria-label="Preço d${w.lote}"><h2>Preço d${w.lote}</h2>${c.pratos.map(p => `<div class="lin"><span><b>${esc(p.nome)}</b></span><span class="v">${fmt(p.valor)}</span></div>`).join('')}${tabelaBtn(f, w)}<p class="peq nota">Perguntaram quanto é? A tabela sai pronta, com o seu Pix para o sinal.</p></section>` : ''}</div>
       <div class="acoes"><button class="pri" data-a="encNova">Anotar ${w.enc[0]}</button>${L.tira(f)}</div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {c, w, h, p: ab.find(y => y.dia >= h) || ab[0], unid, receita, hh, hm, quando, plano: dia => plano(f, dia), tabela: w.por ? tabelaBtn(f, w) : ''}) : r;
 }
 // a cara da confeitaria (cara.js): a próxima encomenda na vitrine, quanto custa, quanto cobrar e o que falta fazer com ela
 function vitrine(f, x) {
@@ -420,7 +421,7 @@ function vendasInicio(f) {
   const c = cfg(f); if (!c.pratos.length) return P.comeco(f);
   const s = sv(), vs = vendas(f, hoje()), k = somaV(vs), rd = rende(f), semCusto = c.pratos.every(p => !custoPrato(c, p));
   const formas = ['d', 'x', 'f'].filter(g => k[g]).map(g => fmt(k[g]) + ' ' + EM[g]).join(' · ');
-  return {faixa: `<p class="rot">Vendas de hoje</p><p class="num">${fmt(k.tot)}</p><p class="sub">${k.n ? nLan(k.n) + (k.custo ? ' · ' + (k.sobra < 0 ? 'faltam ' : 'sobram ') + fmt(Math.abs(k.sobra)) : '') : 'nenhuma venda anotada hoje'}</p>${svg(f.menu[0][1], 'motivo')}`,
+  const r = {faixa: `<p class="rot">Vendas de hoje</p><p class="num">${fmt(k.tot)}</p><p class="sub">${k.n ? nLan(k.n) + (k.custo ? ' · ' + (k.sobra < 0 ? 'faltam ' : 'sobram ') + fmt(Math.abs(k.sobra)) : '') : 'nenhuma venda anotada hoje'}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado">
       <section class="cartao" aria-label="O dia de hoje"><h2>O dia de hoje</h2>${k.n ? `<div class="lin"><span><b>Vendeu</b><small>${nLan(k.n)}</small></span><span class="v">${fmt(k.tot)}</span></div>${k.custo ? `<div class="lin"><span><b>Custou para fazer</b></span><span class="v">${fmt(k.custo)}</span></div><div class="lin tot${k.sobra < 0 ? ' neg' : ''}"><span>${k.sobra < 0 ? 'Faltou' : 'Sobrou'}</span><span class="v">${fmt(Math.abs(k.sobra))}</span></div>` : ''}
           <p class="peq nota" id="lan-formas">${formas}.${k.f ? ' O fiado está em ' + esc(f.cob.titulo) + ' e só entra no caixa quando pagarem.' : ''}</p>` : '<p class="peq nota">Nenhuma venda hoje. Toque em “Anotar venda”: diga o que saiu e como pagou.</p>'}
@@ -430,6 +431,7 @@ function vendasInicio(f) {
       ${vs.length ? `<section class="cartao" aria-label="Vendas de hoje"><h2>Vendas de hoje</h2>${vs.slice(0, 15).map(p => `<button class="lin dia" data-a="lanSel" data-id="${esc(p.id)}" aria-expanded="${s.id === p.id ? 'true' : 'false'}"><span><b>${esc(vendaTxt(c, p))}</b><small>${p.hora ? 'às ' + esc(p.hora) + ' · ' : ''}${PG[p.pg]}${p.pg === 'f' && p.nome ? ' · ' + esc(p.nome) : ''}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>
           ${s.id === p.id ? `<div class="desf"><button class="sec larga perigo" data-a="lanDesfaz">Desfazer esta venda</button><p class="peq">Sai das vendas de hoje e o que foi contado volta para o estoque.</p></div>` : ''}`).join('')}${vs.length > 15 ? `<p class="peq nota">E mais ${vs.length - 15} ${vs.length - 15 === 1 ? 'venda' : 'vendas'} antes dessas.</p>` : ''}</section>` : ''}</div>
       <div class="acoes"><button class="pri" data-a="lanNova">Anotar venda</button>${L.tira(f)}</div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {c, k, rd, ac: acabando(c), custoPrato, qT, nLan}) : r;
 }
 function vendaForm(f) {
   const s = sv(), c = cfg(f), ac = acabando(c), its = c.pratos.map(p => [p, s.q[p.id] || 0]), n = its.reduce((t, x) => t + x[1], 0), tot = its.reduce((t, x) => t + x[0].valor * x[1], 0);

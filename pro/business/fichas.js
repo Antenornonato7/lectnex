@@ -66,8 +66,8 @@ window.LX_ICONES = {
 window.LX_FICHAS = (function () {
 const sacola = '<svg viewBox="0 0 24 24" aria-hidden="true">' + window.LX_ICONES.sacola + '</svg>';
 return [
-{ id: 'cabeleireiro', nome: 'Cabeleireiro',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#EBD3DB", cor: "#7A1F3D", tinta: "#FFFFFF", forte: "#7A1F3D", fundo: "#FBF0F3", btn: "#7A1F3D", btnTinta: "#FFFFFF", serifa: 1 },
+{ id: 'cabeleireiro', nome: 'Cabeleireiro', cara: 'cabeleireiro',
+  tema: { cartao: "#FFFFFF", ink: "#4A0A1F", mut: "#7A4452", line: "#F0CBD1", cor: "#FBE3E6", tinta: "#5C0A23", num: "#6B0A26", forte: "#7A0C2E", fundo: "#FBE3E6", btn: "#650A24", btnTinta: "#FFFFFF" },
   apelidos: "cabeleireira salão salao cabelo hair colorista escova tintura",
   rot: 'Próxima cor', num: '14:30', sub: 'Marina · raiz e mechas',
   menu: [["Agenda", "cal", "", 5], ["Cores", "gota", "A fórmula de cada cliente, o tempo da tinta e a data do retoque.", 5], ["Clientes", "pessoas", "Quem vem, quando veio e o que fez por último.", 3], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -91,8 +91,8 @@ return [
     <div class="lin"><span class="esq"><i class="pos">4</i><span><b>Rafa</b><small>Corte infantil</small></span></span><button class="sec">+ Chegou alguém</button></div>`,
   acao: 'Chamar o próximo: João', hoje: ['Caixa de hoje: 11 cortes · R$ 495', 'Fechar o caixa'] },
 
-{ id: 'manicure', nome: 'Manicure',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#E2D3EE", cor: "#A81F74", tinta: "#FFFFFF", forte: "#961A67", fundo: "#F5EEFA", btn: "#A81F74", btnTinta: "#FFFFFF" },
+{ id: 'manicure', nome: 'Manicure', cara: 'manicure',
+  tema: { cartao: "#FFFFFF", ink: "#3B0F52", mut: "#6A4A80", line: "#DCCBEF", cor: "#F3EBFB", tinta: "#3B0F52", num: "#B8003F", forte: "#B8003F", fundo: "#F3EBFB", btn: "#C4003F", btnTinta: "#FFFFFF" },
   apelidos: "pedicure unha unhas nail esmalteria alongamento",
   rot: 'Atraso agora', num: '12 min', sub: 'Carla, das 15:00',
   menu: [["Horários", "relogio", "", 5], ["Regras", "regra", "Atraso, falta e reparo com a sua regra, prontas para mandar à cliente.", 4], ["Reparos", "reparo", "Quem tem conserto dentro do prazo e quando encaixar.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -101,8 +101,8 @@ return [
     <div class="lin"><span><span class="chip ok">Reparo</span> <b>Lu · unha quebrada</b><small>Sua regra: até 7 dias é grátis. Hoje é o dia 5.</small></span><button class="sec">16:40</button></div>`,
   acao: 'Avisar a Carla da regra', hoje: ['Hoje: 6 atendidas · R$ 330', 'Fechar o dia'] },
 
-{ id: 'esteticista', nome: 'Esteticista',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#D3E2D9", cor: "#CFE3D8", tinta: "#143B2F", forte: "#256454", fundo: "#F0F5F1", btn: "#2F7A66", btnTinta: "#FFFFFF" },
+{ id: 'esteticista', nome: 'Esteticista', cara: 'esteticista',
+  tema: { cartao: "#FFFFFF", ink: "#1E3A1C", mut: "#4F6650", line: "#DDE5D6", cor: "#FBFBF8", tinta: "#1E3A1C", num: "#2F5A2B", forte: "#3B6335", fundo: "#FBFBF8", btn: "#3B6335", btnTinta: "#FFFFFF" },
   apelidos: "estética estetica limpeza de pele drenagem depilação depiladora",
   rot: 'Sessão de agora', num: '4 de 10', sub: 'Paula · pacote de drenagem',
   menu: [["Sessões", "sessoes", "", 5], ["Evolução", "evolucao", "Fotos de antes e depois, só com autorização da cliente e com botão de apagar.", 5], ["Fichas", "ficha", "Pacote, procedimento e próxima data de cada cliente. Sem dado de saúde.", 3], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -113,8 +113,8 @@ return [
     <div class="lin" style="border-top:0;padding-top:10px"><span><b>Próxima: quinta, 16:00</b><small>O horário dela já está guardado</small></span></div>`,
   acao: 'Concluir a sessão 4', hoje: ['Hoje: 4 sessões feitas, 2 por fazer', 'Fechar o dia'] },
 
-{ id: 'motorista', nome: 'Motorista de aplicativo',
-  tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#07090B", tinta: "#FFFFFF", num: "#22D3EE", forte: "#22D3EE", fundo: "#0B0D10", cartao: "#14181D", line: "#262C35", btn: "#22D3EE", btnTinta: "#03222A" },
+{ id: 'motorista', nome: 'Motorista de aplicativo', cara: 'motorista',
+  tema: { ink: "#F2F8FA", mut: "#A7B4BD", cor: "#030507", tinta: "#FFFFFF", num: "#00F0FF", forte: "#00F0FF", fundo: "#030507", cartao: "#0D1318", line: "#26313A", btn: "#00F0FF", btnTinta: "#001518" },
   apelidos: "uber 99 indrive motorista de app aplicativo corrida",
   rot: 'Meu mínimo', num: 'R$ 2,10', sub: 'por km rodado · R$ 38 por hora',
   menu: [["Mínimo", "medidor", "", 5], ["Meu dia", "sol", "Começar e parar com um toque: horas, km e ganho por hora do dia.", 5], ["Carro", "carro", "Combustível, pneu, óleo, parcela e documentos que vencem.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Fiscal", "fiscal", "Quanto do ganho conta para o imposto e se você precisa de cadastro.", 7]],
@@ -126,8 +126,8 @@ return [
     <div class="lin" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><span><b>Abaixo disso, você paga para trabalhar.</b><small>Ontem você fez R$ 2,24 por km</small></span><span class="chip ok">acima</span></div>`,
   acao: 'Fechar o meu dia', hoje: ['Hoje: 142 km · R$ 318', 'Ver o dia'] },
 
-{ id: 'entregador', nome: 'Entregador',
-  tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#0A0A0A", tinta: "#FFFFFF", num: "#FFD400", forte: "#FFD400", fundo: "#0E0E0E", cartao: "#191919", line: "#2C2C2C", btn: "#FFD400", btnTinta: "#1A1500" },
+{ id: 'entregador', nome: 'Entregador', cara: 'entregador',
+  tema: { ink: "#FFFFFF", mut: "#B9B9B9", cor: "#0B0B0B", tinta: "#FFFFFF", num: "#FFE600", forte: "#FFE600", fundo: "#0B0B0B", cartao: "#181818", line: "#333333", btn: "#FFE600", btnTinta: "#0B0B0B" },
   apelidos: "motoboy ifood rappi entrega delivery bike motofrete",
   rot: 'Turno aberto', num: '3h42', sub: 'desde as 11:05',
   menu: [["Turno", "timer", "", 5], ["Apps", "apps", "Quanto cada aplicativo rende por hora, contando o tempo parado.", 5], ["Moto", "moto", "Combustível, relação, pneu, óleo e documentos que vencem.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Fiscal", "fiscal", "Quanto do ganho conta para o imposto e se você precisa de cadastro.", 7]],
@@ -139,8 +139,8 @@ return [
     <div class="lin"><span><b>Particular</b><small>1 entrega</small></span><span class="v">R$ 20</span></div>`,
   acao: 'Parei um pouco', hoje: ['Até agora: R$ 147 · R$ 39,70 por hora', 'Encerrar'] },
 
-{ id: 'frete', nome: 'Frete e mudança',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#DCE4EE", cor: "#1F4FA8", tinta: "#FFFFFF", forte: "#1F4FA8", fundo: "#F5F7FA", btn: "#F07C1A", btnTinta: "#1E0F00" },
+{ id: 'frete', nome: 'Frete e mudança', cara: 'frete',
+  tema: { cartao: "#FFFFFF", ink: "#111B5E", mut: "#4B5580", line: "#DEE3F6", cor: "#FFFFFF", tinta: "#111B5E", num: "#2230C8", forte: "#2230C8", fundo: "#FFFFFF", btn: "#FF7A12", btnTinta: "#1E0D00" },
   apelidos: "carreto mudança mudanca fretista kombi caminhonete",
   rot: 'Este frete', num: 'R$ 480', sub: 'preço que cobre o seu custo',
   menu: [["Calcular", "calc", "", 5], ["Fretes", "caminhao", "Os fretes marcados, com endereço, data e valor combinado.", 3], ["Espera", "ampulheta", "Relógio da hora parada, para cobrar a espera sem discussão.", 5], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -162,8 +162,8 @@ return [
     <div class="etapa"><i class="n">5</i><span><b>Acabamento</b></span><span class="v">R$ 1.100</span></div>`,
   acao: 'Cobrar a etapa 3 com as fotos', hoje: ['Falta receber nesta obra: R$ 3.900', 'Receber'] },
 
-{ id: 'eletricista', nome: 'Eletricista',
-  tema: { ink: "#EAF4F6", mut: "#A5C0C7", cor: "#082029", tinta: "#FFFFFF", num: "#FFC83D", forte: "#FFC83D", fundo: "#0C2A33", cartao: "#123843", line: "#235361", btn: "#FFC83D", btnTinta: "#1A1500" },
+{ id: 'eletricista', nome: 'Eletricista', cara: 'eletricista',
+  tema: { ink: "#F2F8FC", mut: "#A9C0CF", cor: "#02141F", tinta: "#FFFFFF", num: "#FFD800", forte: "#FFD800", fundo: "#02141F", cartao: "#06202F", line: "#1D4E6B", btn: "#FFD800", btnTinta: "#10130A" },
   apelidos: "elétrica eletrica instalação luz tomada",
   rot: 'Apartamento do Sr. Jorge', num: '23 pontos', sub: 'dá R$ 2.070',
   menu: [["Pontos", "tomada", "", 6], ["Orçamentos", "orcamento", "Cada orçamento enviado e o que o cliente aceitou.", 4], ["Extras", "extra", "O que aparece na obra vira extra, com novo aceite do cliente.", 4], ["Receber", "receber", "O que falta receber de cada serviço, com a cobrança pronta.", 3], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -180,8 +180,8 @@ return [
       <svg class="sim" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5"/></svg><span>5 pontos de luz × R$ 138</span><b>R$ 690</b></div>`,
   acao: 'Virar orçamento', hoje: ['Falta receber: R$ 1.450 em 2 serviços', 'Receber'] },
 
-{ id: 'diarista', nome: 'Diarista',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#DCE4EE", cor: "#1668C4", tinta: "#FFFFFF", forte: "#1259AB", fundo: "#F6FAFD", btn: "#A6DB2E", btnTinta: "#152200" },
+{ id: 'diarista', nome: 'Diarista', cara: 'diarista',
+  tema: { cartao: "#FFFFFF", ink: "#0D1F4F", mut: "#47587F", line: "#D5E3F5", cor: "#F1F7FE", tinta: "#0D1F4F", num: "#0D1F4F", forte: "#1660C9", fundo: "#F1F7FE", btn: "#1F6FE0", btnTinta: "#FFFFFF" },
   apelidos: "faxineira faxina limpeza doméstica domestica",
   rot: 'Hoje, quarta', num: 'Casa da Lúcia', txt: true, sub: 'das 8:00 às 16:00 · R$ 180',
   menu: [["Semana", "semana", "", 6], ["Combinado", "combinado", "O que está incluído e o que é extra em cada casa, com o aceite da cliente.", 4], ["Casas", "casa", "Endereço, dia e valor de cada casa.", 3], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -190,8 +190,8 @@ return [
       <div><h2>Extra, com preço</h2><ul><li>Passar roupa<b>+ 40</b></li><li>Janelas<b>+ 50</b></li><li>Geladeira<b>+ 30</b></li></ul></div></div>`,
   acao: 'Pediu extra? Combinar agora', hoje: ['Esta semana: 4 casas · R$ 720', 'Fechar o dia'] },
 
-{ id: 'marmita', nome: 'Marmita',
-  tema: { cartao: "#FFFDF7", ink: "#0C1A2A", mut: "#4A5B72", line: "#EADFC8", cor: "#B3261E", tinta: "#FFFFFF", forte: "#9C1F18", fundo: "#FBF4E6", btn: "#2E7D32", btnTinta: "#FFFFFF" },
+{ id: 'marmita', nome: 'Marmita', cara: 'marmita',
+  tema: { cartao: "#FFFAEC", ink: "#173A1B", mut: "#55614A", line: "#E6D9BC", cor: "#B5121B", tinta: "#173A1B", num: "#A90F17", forte: "#2B6A1E", fundo: "#FFF6E0", btn: "#B5121B", btnTinta: "#FFFFFF" },
   apelidos: "marmitex quentinha comida marmiteiro refeição",
   rot: 'Pedidos de amanhã', num: '38', sub: 'marmitas · fecha às 20:00',
   menu: [["Pedidos", "pedidos", "", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha dos pedidos.", 6], ["Cardápio", "talher", "Os pratos da semana e o custo de cada um.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -201,8 +201,8 @@ return [
     <ul class="ck"><li class="f">Arroz e feijão<b>tenho</b></li><li>Frango<b>4,4 kg</b></li><li>Carne<b>2,2 kg</b></li><li>Embalagens<b>faltam 18</b></li></ul>`,
   acao: 'Abrir a lista de compras', hoje: ['Hoje: 34 entregues · R$ 612', 'Fechar o dia'] },
 
-{ id: 'roupas', nome: 'Vendedor de roupas',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#F1DAD4", cor: "#C8432E", tinta: "#FFFFFF", forte: "#B5371F", fundo: "#FFF7F5", btn: "#C8432E", btnTinta: "#FFFFFF" },
+{ id: 'roupas', nome: 'Vendedor de roupas', cara: 'roupas',
+  tema: { cartao: "#FFFFFF", ink: "#111D42", mut: "#4E587A", line: "#ECDCDD", cor: "#FFFFFF", tinta: "#111D42", num: "#D9363A", forte: "#C22C33", fundo: "#FCFAFC", btn: "#D3343A", btnTinta: "#FFFFFF" },
   apelidos: "sacoleira moda loja de roupa brechó revendedora",
   rot: 'Na rua para provar', num: 'R$ 1.240', sub: '3 sacolas · 14 peças',
   menu: [["Sacolas", "sacola", "", 6], ["Fiado", "caderno", "Quem deve, quanto e desde quando, com a cobrança pronta.", 3], ["Peças", "camisa", "O que você tem, o que está na rua e o que vendeu.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -211,8 +211,8 @@ return [
     <div class="sac"><span class="ic">${sacola}</span><span><b>Sacola da Cida</b><small class="peq">3 peças · R$ 270</small></span><span class="chip neg">2 dias atrasada</span></div>`,
   acao: 'A Rê devolveu: conferir as peças', hoje: ['Fiado a receber: R$ 860', 'Ver o fiado'] },
 
-{ id: 'professor', nome: 'Professor particular',
-  tema: { cartao: "#FFFDF6", ink: "#0C1A2A", mut: "#4A5B72", line: "#E5DCC3", cor: "#1F5A3F", tinta: "#FFFBEA", num: "#FFD95A", forte: "#1B5E3B", fundo: "#F6F1E3", btn: "#1F5A3F", btnTinta: "#FFFFFF" },
+{ id: 'professor', nome: 'Professor particular', cara: 'professor',
+  tema: { cartao: "#FFFDF6", ink: "#0E3A24", mut: "#4F6252", line: "#E8DCC0", cor: "#FBF3E2", tinta: "#0E3A24", num: "#0E3A24", forte: "#0F6B35", fundo: "#FBF3E2", btn: "#FFCB1F", btnTinta: "#0E3A24" },
   apelidos: "aula particular reforço reforco explicador professora tutor",
   rot: 'Aula de agora', num: '37 min', sub: 'Pedro · Matemática · 9º ano',
   menu: [["Aulas", "livro", "", 6], ["Saldo", "saldo", "Quantas aulas cada aluno ainda tem e as reposições.", 6], ["Resumos", "resumo", "O resumo da aula, pronto para mandar aos pais.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Recibo", "orcamento", "Recibo da aula com os dados já preenchidos.", 7]],
@@ -233,8 +233,8 @@ return [
     <div class="lin"><span><b>Custa R$ 100, você cobra R$ 180</b><small>Sobra R$ 80 · 20 fatias de R$ 9</small></span></div>`,
   acao: 'Mandar preço e pedir sinal', hoje: ['Hoje: 2 entregues · R$ 360', 'Fechar o dia'] },
 
-{ id: 'salgados', nome: 'Salgados',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#D3DDF3", cor: "#0A3FA8", tinta: "#FFFFFF", forte: "#08307F", fundo: "#F2F5FD", btn: "#FFC629", btnTinta: "#161003" },
+{ id: 'salgados', nome: 'Salgados', cara: 'salgados',
+  tema: { cartao: "#FFFFFF", ink: "#17117A", mut: "#4B4B85", line: "#DCDFF1", cor: "#F7F8FD", tinta: "#17117A", num: "#17117A", forte: "#1F1AA0", fundo: "#F7F8FD", btn: "#FFCB0A", btnTinta: "#17117A" },
   apelidos: "salgadeira salgadeiro salgadinho salgadinhos coxinha risole empada festa cento buffet",
   rot: 'Comece a fritar às', num: '12:54', sub: '600 salgados · entrega às 15h',
   menu: [["Pedidos", "coxinha", "", 6], ["Produção", "panela", "A que horas começar a fritar para entregar no horário.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha dos pedidos.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
@@ -242,8 +242,8 @@ return [
     <div class="lin"><span><b>12 fritadas de 8 min</b><small>50 por vez · 1h36 de fritura + 30 min para embalar</small></span></div>`,
   acao: 'Começar a produção', hoje: ['Hoje: 1 entregue · R$ 510', 'Fechar o dia'] },
 
-{ id: 'lanches', nome: 'Lanches',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#EADFD3", cor: "#161616", tinta: "#FFFFFF", forte: "#A84300", fundo: "#FFF6EE", btn: "#F47B20", btnTinta: "#1A0E02" },
+{ id: 'lanches', nome: 'Lanches', cara: 'lanches',
+  tema: { cartao: "#1B1A19", ink: "#FFF0D2", mut: "#CBBFA6", line: "#4A443B", cor: "#121211", tinta: "#FFF0D2", num: "#FF9100", forte: "#FF9100", fundo: "#121211", btn: "#FF9100", btnTinta: "#161008" },
   apelidos: "lanchonete lanche hambúrguer hamburgueria x-tudo x-salada cachorro-quente hot dog trailer food truck pastel",
   rot: 'Vendas de hoje', num: 'R$ 528', sub: '22 lanches · sobram R$ 286',
   menu: [["Pedidos", "lanche", "", 6], ["Cardápio", "talher", "Quanto sobra em cada lanche.", 6], ["Estoque", "pilha", "O pão e o hambúrguer contados, com aviso antes de acabar.", 6], ["Caixa", "dinheiro", "Fechar o caixa em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],

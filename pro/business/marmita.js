@@ -114,7 +114,7 @@ function inicio(f) {
   const c = cfg(f); if (!c.pratos.length) return comeco(f);
   const s = st(), dia = alvo(), ps = peds(f, dia), n = ps.reduce((t, p) => t + quantas(p), 0), tot = ps.reduce((t, p) => t + (p.total || 0), 0), por = c.pratos.map(p => [p, ps.reduce((t, x) => t + x.itens.filter(i => i[0] === p.id).reduce((a, i) => a + i[1], 0), 0)]).filter(x => x[1]);
   const cs = compras(f, dia), fx = fixos(f, dia), sem = SEMANA[deISO(dia).getDay()];
-  return {faixa: `<p class="rot">Pedidos de ${s.quando ? 'amanhã' : 'hoje'}</p><p class="num">${n}</p><p class="sub">${n === 1 ? 'marmita' : 'marmitas'}${s.quando ? ' · fecha às ' + c.fecha : n ? ' · ' + fmt(tot) : ''}</p>${svg(f.menu[0][1], 'motivo')}`,
+  const r = {faixa: `<p class="rot">Pedidos de ${s.quando ? 'amanhã' : 'hoje'}</p><p class="num">${n}</p><p class="sub">${n === 1 ? 'marmita' : 'marmitas'}${s.quando ? ' · fecha às ' + c.fecha : n ? ' · ' + fmt(tot) : ''}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Pedidos">${quandoSeg('marQuando')}
         ${n ? `<div class="barra alta sep2">${por.map((x, i) => `<i style="width:${(x[1] / n * 100).toFixed(1)}%;background:${CORES[c.pratos.indexOf(x[0]) % 8]}"></i>`).join('')}</div><div class="leg um">${por.map(x => `<span><i style="background:${CORES[c.pratos.indexOf(x[0]) % 8]}"></i>${esc(x[0].nome)}<b>${x[1]}</b></span>`).join('')}</div>` : `<p class="peq nota">Nenhum pedido para ${s.quando ? 'amanhã' : 'hoje'} ainda.</p>`}
         <button class="sec larga" data-a="marNovo">+ Anotar pedido</button>
@@ -122,6 +122,7 @@ function inicio(f) {
       ${s.quando ? cozinharCartao(f, dia) : fimCartao(f, dia)}
       ${n ? `<section class="cartao" aria-label="Viram estas compras"><h2>Viram estas compras</h2>${cs.length ? `<ul class="ck">${cs.slice(0, 5).map(x => `<li${x.tem ? ' class="f"' : ''}>${esc(x.nome)}<b>${x.tem ? 'tenho' : qTxt(x.q, x.un)}</b></li>`).join('')}</ul>${cs.length > 5 ? `<p class="peq nota">e mais ${cs.length - 5} na lista</p>` : ''}` : `<p class="peq">Diga no ${esc(abaCar(f)[0])} o que vai em cada prato. A lista de compras sai com o peso e o custo de cada coisa.</p>`}</section>` : ''}</div>
       <div class="acoes">${n ? `<button class="pri" data-a="marCompras">Abrir a lista de compras</button>` : `<button class="pri" data-a="marNovo">Anotar pedido</button>`}${fx.length ? `<button class="hoje" data-a="marRepetir"><span>${fx.length} ${fx.length === 1 ? 'pede' : 'pedem'} ${sem}</span><b>Repetir os de sempre ›</b></button>` : L.tira(f)}</div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {c, s, dia, n, tot, por, cs, seg: quandoSeg('marQuando'), custo: por.reduce((t, x) => t + custoPrato(c, x[0]) * x[1], 0), qTxt, fixos: fx.length, sem}) : r;
 }
 function pedido(f) {
   const s = st(), fo = s.form, c = cfg(f), its = c.pratos.map(p => [p.id, fo.q[p.id] || 0]).filter(i => i[1]), tot = valorDe(c, its), n = its.reduce((t, i) => t + i[1], 0), nomes = [...new Set(doProf('cli', f).map(x => x.nome))].slice(0, 120), ult = so(fo.nome, 60) && ultimo(f, so(fo.nome, 60));

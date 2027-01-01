@@ -194,11 +194,11 @@
   .cena .corpo>.cr-esq,.cena .corpo>.pri{grid-column:1;grid-row:2;align-self:start;width:100%;position:static}
   .cena .corpo>.cr-dir{grid-column:2;grid-row:1/4;align-self:start}
   /* pedreiro e confeitaria: o que se faz fica à esquerda, embaixo da figura; as listas à direita */
-  .cara-pedreiro.cena main,.cara-confeitaria.cena main{display:block;padding:26px max(26px,calc((100% - 1042px)/2))}
-  .cara-pedreiro.cena .faixa,.cara-confeitaria.cena .faixa,.cara-pedreiro.cena .corpo>.pri,.cara-confeitaria.cena .corpo>.pri{float:left;clear:left;width:44%}
-  .cara-pedreiro.cena .corpo>.pri,.cara-confeitaria.cena .corpo>.pri{margin-top:18px;position:sticky;bottom:26px}
-  .cara-pedreiro.cena .cr-dir,.cara-confeitaria.cena .cr-dir{margin-left:calc(44% + 22px)}
-  .cara-pedreiro.cena .dois,.cara-confeitaria.cena .dois{margin-top:14px}
+  .cara:not(.cara-barbeiro).cena main{display:block;padding:26px max(26px,calc((100% - 1042px)/2))}
+  .cara:not(.cara-barbeiro).cena .faixa,.cara:not(.cara-barbeiro).cena .corpo>.pri{float:left;clear:left;width:44%}
+  .cara:not(.cara-barbeiro).cena .corpo>.pri{margin-top:18px;position:sticky;bottom:26px}
+  .cara:not(.cara-barbeiro).cena .cr-dir{margin-left:calc(44% + 22px)}
+  .cara:not(.cara-barbeiro).cena .dois{margin-top:14px}
   .cara-barbeiro .cr-dir,.cara-confeitaria .dois{background:color-mix(in srgb,var(--fundo) 94%,transparent);border-radius:26px;padding:20px}
   .cara .topo .marca>span:first-child{display:block}
   .cr-foto{height:100%}
