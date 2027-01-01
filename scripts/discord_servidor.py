@@ -417,6 +417,29 @@ def visual():
             break
 
 
+def logo(trocar):
+    """Só a foto: logo-ver mostra e guarda a atual no log (é pública) · logo-servidor e logo-bot trocam por assets/discord/logo-servidor.png."""
+    import base64
+    eu, g = api('GET', '/users/@me'), api('GET', f'/guilds/{GUILD}')
+    meus = api('GET', f'/guilds/{GUILD}/members/{eu["id"]}')['roles']
+    perms = 0
+    for r in g['roles']:
+        if r['id'] in meus or r['id'] == GUILD:
+            perms |= int(r['permissions'])
+    print(f'Servidor {g["name"]} · foto {g.get("icon")} · bot {eu["username"]} · foto {eu.get("avatar")} · pode trocar a do servidor: '
+          f'{"sim" if perms & (1 << 3 | 1 << 5) else "NÃO"} · servidores do bot: {len(api("GET", "/users/@me/guilds"))}')
+    for nome, caminho, h in (('servidor', f'icons/{GUILD}', g.get('icon')), ('bot', f'avatars/{eu["id"]}', eu.get('avatar'))):
+        if h:
+            req = urllib.request.Request(f'https://cdn.discordapp.com/{caminho}/{h}.png?size=512', headers={'User-Agent': 'DiscordBot (https://lectnex.com.br, 1.0)'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print(f'IMAGEM {nome} {base64.b64encode(r.read()).decode()}')
+    nova = 'data:image/png;base64,' + base64.b64encode(open('assets/discord/logo-servidor.png', 'rb').read()).decode()
+    if trocar == 'servidor':
+        print('Foto do servidor trocada:', api('PATCH', f'/guilds/{GUILD}', {'icon': nova}).get('icon'))
+    elif trocar == 'bot':
+        print('Foto do bot trocada:', api('PATCH', '/users/@me', {'avatar': nova}).get('avatar'))
+
+
 def convite():
     """Convite permanente para #boas-vindas (reaproveita um do robô se já existir). O código é público: vai no site."""
     canais = api('GET', f'/guilds/{GUILD}/channels')
@@ -439,6 +462,8 @@ if __name__ == '__main__':
         visual()
     elif modo == 'convite':
         convite()
+    elif modo in ('logo-ver', 'logo-servidor', 'logo-bot'):
+        logo(modo[5:])
     elif modo in ('simular', 'montar'):
         montar(modo == 'simular')
     else:
