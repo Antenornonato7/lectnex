@@ -34,7 +34,7 @@ const qtdTxt = (f, q) => num(q) + ' ' + (q === 1 ? f.din.qtd[1] : f.din.qtd[2]);
 // O que o Business já sabe do dia: horários concluídos e pagos, fila atendida e cobranças pagas. Vira o fechar o dia já preenchido.
 function sabe(f, dia) {   // primeiro o que foi feito no dia; as cobranças pagas por último
   const r = {ent: 0, qtd: 0, gas: 0, txt: []};
-  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; r.gas += x.gas || 0; if (x.txt) r.txt.push(x.txt); } });
+  Object.values(L.mods).sort((a, b) => (a.nome === 'receber') - (b.nome === 'receber')).forEach(m => { const x = m.doDia && m.doDia(f, dia); if (x && (x.ent || x.qtd || x.gas)) { r.ent += x.ent || 0; r.qtd += x.qtd || 0; r.gas += x.gas || 0; if (x.txt) r.txt.push(x.txt); } });
   return r;
 }
 const novo = () => ({tela: 'resumo', mes: hoje().slice(0, 7), dia: hoje(), outro: false, form: {ent: '', gas: '', qtd: ''}, cfg: null, apagar: false});
@@ -60,7 +60,9 @@ function resumo(f) {
     const u = todos[0];
     cartoes += `<section class="cartao" aria-label="Hoje"><h2>Hoje · ${diaLongo(hoje())}</h2><p>Hoje ainda não fechou.</p>${u ? `<p class="peq nota">Último dia fechado: ${diaCurto(u.dia)} · sobrou ${fmt(sobra(u))}</p>` : ''}</section>`;
   }
-  if (c.meta) {
+  const proprio = f.cara && L.mods.contas;   // barbeiro, pedreiro e confeitaria: a meta e o guardar aparecem no painel (contas.js)
+  if (proprio) cartoes = hj ? cartoes : '';
+  else if (c.meta) {
     const pct = Math.max(0, Math.min(100, Math.round(total / c.meta * 100))), falta = c.meta - total, restam = Math.max(0, c.dias - mes.length);
     cartoes += `<section class="cartao" aria-label="Meta do mês"><h2>Meta de ${MES[m - 1]}</h2><div class="barra"><i style="width:${pct}%;background:var(--forte)"></i></div>
       <p class="nota"><b>${fmt(total)}</b> de ${fmt(c.meta)}${falta > 0 ? ' · faltam ' + fmt(falta) : ' · meta batida'}</p>
@@ -75,7 +77,9 @@ function resumo(f) {
     ${cmb ? `<section class="cartao" aria-label="${esc(f.comb.titulo)}"><div class="lin"><span><b>${esc(f.comb.titulo)}</b><small>${cmb.n ? cmb.esp + (cmb.esp === 1 ? ' esperando o aceite' : ' esperando o aceite') + ' · ' + cmb.n + ' no total' : 'preço, datas e regras com o aceite do cliente'}</small></span></div><button class="sec larga" data-a="combAbrir">${cmb.n ? 'Ver os ' + esc(f.comb.uns) : esc(f.comb.novo)}</button></section>` : ''}
     <div class="atalhos"><button class="sec" data-a="dinTela" data-t="guardar">Guardar e meta</button><button class="sec" data-a="dinTela" data-t="parar">E se eu parar um dia?</button>${L.mods.vence ? `<button class="sec" data-a="venAbrir">O que vence${L.mods.vence.u.perto(f) ? ' · ' + L.mods.vence.u.perto(f) + ' perto' : ''}</button>` : ''}${L.mods.relatorio ? '<button class="sec" data-a="relAbrir">Relatório do mês</button>' : ''}${L.mods.extrato ? '<button class="sec tudo" data-a="extAbrir">Trazer o extrato do banco</button>' : ''}</div>
     ${f.din.nota ? `<p class="peq nota fora">${esc(f.din.nota)}</p>` : ''}`;
-  return {faixa, corpo: `<div class="lado">${cartoes}</div><div class="acoes"><button class="pri" data-a="dinFechar">${hj ? 'Corrigir o dia de hoje' : esc(f.din.acao)}</button></div>`};
+  const pri = `<button class="pri" data-a="dinFechar">${hj ? 'Corrigir o dia de hoje' : esc(f.din.acao)}</button>`;
+  if (proprio) return L.mods.contas.u.painel(f, {c, mes: st.mes, dias: mes, total, este: esteMes, fechouHoje: !!hj, novo: !todos.length, resto: cartoes, pri});
+  return {faixa, corpo: `<div class="lado">${cartoes}</div><div class="acoes">${pri}</div>`};
 }
 
 /* ---------- fechar o dia: três campos ---------- */
@@ -91,7 +95,7 @@ function fechar(f) {
   const corpo = `<div class="lado"><section class="cartao" aria-label="${esc(f.din.acao)}">
       <div class="seg" role="group" aria-label="Qual dia"><button data-a="dinDia" data-d="${h}"${st.dia === h && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Hoje</button><button data-a="dinDia" data-d="${o}"${st.dia === o && !st.outro ? ' class="on" aria-pressed="true"' : ''}>Ontem</button><button data-a="dinOutro"${st.outro ? ' class="on" aria-pressed="true"' : ''}>Outro dia</button></div>
       ${st.outro ? `<label class="campo g">Qual dia<input type="date" id="din-data" max="${h}" value="${st.dia}"></label>` : ''}
-      ${k.ent || k.qtd ? `<p class="estado sabe" id="din-sabe">${c.ja ? (mais > 0 ? `Depois que você fechou, entrou mais ${fmt(mais)} (${esc(k.txt.join(', '))} no dia).` : '') : `Já veio preenchido: ${esc(k.txt.join(', '))}. Mude se entrou mais ou menos.`}</p>${c.ja && mais > 0 ? `<button class="sec larga" data-a="dinSomar">Somar ${fmt(mais)}</button>` : ''}` : ''}
+      ${k.ent || k.qtd || (k.gas && !c.ja) ? `<p class="estado sabe" id="din-sabe">${c.ja ? (mais > 0 ? `Depois que você fechou, entrou mais ${fmt(mais)} (${esc(k.txt.join(', '))} no dia).` : '') : `Já veio preenchido: ${esc(k.txt.join(', '))}. Mude se entrou mais ou menos.`}</p>${c.ja && mais > 0 ? `<button class="sec larga" data-a="dinSomar">Somar ${fmt(mais)}</button>` : ''}` : ''}
       ${campo('ent', f.din.ent, '', st.form.ent, true)}${campo('gas', f.din.gas, f.din.dica, st.form.gas, true)}${campo('qtd', f.din.qtd[0], '', st.form.qtd, false)}
       ${u && !c.ja ? `<button class="sec larga" data-a="dinRepetir">Repetir o último: ${fmt(u.ent)} · ${fmt(u.gas)}${u.qtd ? ' · ' + qtdTxt(f, u.qtd) : ''}</button>` : ''}
       ${c.ja ? (st.apagar ? `<p class="estado">Apagar ${diaCurto(st.dia)} do caderno? Não dá para desfazer.</p><button class="sec larga perigo" data-a="dinApagarSim">Apagar este dia</button><button class="link" data-a="dinApagarNao">Não apagar</button>` : `<button class="link perigo" data-a="dinApagar">Apagar este dia</button>`) : ''}
@@ -187,7 +191,7 @@ document.addEventListener('keydown', ev => {
 return {
   nome: 'dinheiro',
   entrar: () => { ui.din = novo(); },
-  tela: f => { const x = ['extrato', 'vence', 'relatorio'].map(n => L.mods[n]).find(m => m && m.ativo()); return x ? x.tela(f) : ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f); },
+  tela: f => { const x = ['extrato', 'vence', 'relatorio', 'contas'].map(n => L.mods[n]).find(m => m && m.ativo()); return x ? x.tela(f) : ({resumo, fechar, guardar, parar}[d().tela] || resumo)(f); },
   // a faixa "hoje" da tela inicial, com o número de verdade
   // abrir: o dia ou o turno que acabou de fechar cai direto no fechar o dia daquela data, já preenchido
   // lançar sem abrir o formulário (falar ou escrever): soma no dia que já existe ou fecha o dia com o que foi dito

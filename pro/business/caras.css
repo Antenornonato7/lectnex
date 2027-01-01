@@ -1,0 +1,316 @@
+/* Lectnex Business · a cara das outras 13 profissões (o desenho de caras.js). Cada bloco é de uma profissão; o que é igual fica em cima. */
+.cx-i{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cena .cr-dir:empty,.cena .lado:empty{display:none}
+.cena .corpo>.pri{z-index:3}.cara.cena .cartao .sec.larga+.lin{margin-top:10px;border-top:0}
+.cena .cx-tit,.cena .cx-ola{font:700 34px/1.12 var(--titulo);letter-spacing:-.015em;overflow-wrap:anywhere}
+.cx-h{font:700 24px/1.2 var(--titulo);color:var(--ink);margin-top:4px}
+.cx-foto{position:relative;display:flex;align-items:flex-end;width:100%;min-height:232px;border-radius:22px;overflow:hidden;text-align:left}
+.cx-fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cx-foto>div,.cx-foto>span{position:relative;max-width:56%;padding:18px}
+.cx-foto span{display:block;font-size:17px;line-height:1.3}.cx-foto em{font-style:normal;font-weight:700}
+.cx-nome{display:block;font:700 38px/1.05 var(--titulo);letter-spacing:-.015em;overflow-wrap:anywhere;margin-bottom:4px}
+.cx-hora{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;width:100%;min-height:54px;padding:7px 14px;border-radius:15px;background:var(--cartao);border:1.5px solid transparent;text-align:left;margin-top:8px}
+.cx-hora>b{min-width:58px;padding-right:12px;border-right:1.5px solid var(--line);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.cx-hora>span{font-size:18px;overflow-wrap:anywhere}.cx-hora>span:first-child{grid-column:1/3}.cx-hora small{display:block;font-size:14px;color:var(--mut)}
+.cx-hora i{font-style:normal}.cx-hora .v{font-weight:700;white-space:nowrap}
+.cx-hora.livre{border:1.5px dashed var(--forte);background:transparent}.cx-hora.livre button{min-height:44px;padding:0 16px;border-radius:14px;background:var(--suave);color:var(--forte);font-weight:700;font-size:16px}
+.cx-hora.foi{opacity:1}.cx-hora.foi>b,.cx-hora.foi>span{color:var(--mut)}
+.cara .cx-novo{margin-top:12px}
+/* "Hoje" deixa de ser um cartão dentro de outro: as horas é que são os cartões */
+.cena .cartao[aria-label="Hoje"]:has(.cx-hora){background:none;border:0;padding:0}.cena .cartao[aria-label="Hoje"]:has(.cx-hora)>h2{font:700 24px/1.2 var(--titulo);color:var(--ink);letter-spacing:-.01em;margin-bottom:0}
+.cx-ini{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--suave);color:var(--forte);font:700 21px var(--titulo)}
+.cx-pac{display:flex;flex-direction:column;gap:9px}
+.cx-lin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px;width:100%;min-height:70px;padding:9px 14px;border:1px solid var(--line);border-radius:17px;background:var(--cartao);text-align:left}
+.cx-lin b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.cx-lin small{font-size:15px;color:var(--mut);white-space:nowrap}
+.cx-pontos{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.cx-pontos i{width:21px;height:21px;border-radius:50%;border:2px solid color-mix(in srgb,var(--forte) 45%,var(--cartao))}.cx-pontos .f{background:var(--forte);border-color:var(--forte)}.cx-pontos .a{border-color:var(--forte);border-style:dashed}
+.cx-lin .cx-pontos{gap:4px;max-width:136px;justify-content:flex-end}.cx-lin .cx-pontos i{width:13px;height:13px;border-width:1.5px}
+.cx-trilho{display:block;height:11px;border-radius:99px;background:color-mix(in srgb,var(--ink) 20%,var(--cartao));overflow:hidden}.cx-trilho i{display:block;height:100%;border-radius:99px;background:var(--forte)}
+.cena .pri .cx-i{display:inline-block;width:30px;height:30px;vertical-align:-8px;margin-right:12px}
+/* nas telas claras a letra da barra do iPhone é branca: ela ganha um fundo escuro */
+.cara-cabeleireiro .faixa::after,.cara-manicure .faixa::after,.cara-esteticista .faixa::after,.cara-diarista .faixa::after,.cara-professor .faixa::after,.cara-frete .faixa::after,.cara-roupas .faixa::after,.cara-salgados .faixa::after{content:'';position:absolute;z-index:4;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--ink)}
+.cara-cabeleireiro .topo .ex,.cara-manicure .topo .ex,.cara-esteticista .topo .ex,.cara-diarista .topo .ex,.cara-professor .topo .ex,.cara-motorista .topo .ex,.cara-entregador .topo .ex,.cara-frete .topo .ex,.cara-eletricista .topo .ex,.cara-marmita .topo .ex,.cara-roupas .topo .ex,.cara-salgados .topo .ex,.cara-lanches .topo .ex{display:none}
+.cara-cabeleireiro .volta,.cara-manicure .volta,.cara-esteticista .volta,.cara-diarista .volta,.cara-professor .volta,.cara-eletricista .volta,.cara-marmita .volta,.cara-roupas .volta,.cara-salgados .volta,.cara-lanches .volta{display:flex;width:max-content;max-width:100%}
+.cara-cabeleireiro .pri,.cara-manicure .pri,.cara-esteticista .pri,.cara-diarista .pri,.cara-professor .pri,.cara a.pri{border-radius:18px;min-height:62px;font-size:19px;display:grid;place-items:center;text-decoration:none}
+.cara .pri:has(svg){display:block;padding-top:9px;padding-bottom:9px;line-height:42px}
+.cara-cabeleireiro .tabs,.cara-manicure .tabs{border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -18px var(--ink)}
+
+/* ================= cabeleireiro: rosa, vinho e letra de revista ================= */
+.cara-cabeleireiro{--titulo:'Source Serif 4',Georgia,serif;--dn:#8C1238;--dnv:#F3CDD5;--dns:#C9708A}
+.cara-cabeleireiro main{background:linear-gradient(#FDECEE,#F9DDE1)}.cara-cabeleireiro .faixa{background:none}
+.cara-cabeleireiro.cena .topo{display:flex}.cara-cabeleireiro.cena .topo .marca{margin-right:auto}.cara-cabeleireiro.cena .topo .olho,.cara-cabeleireiro.cena .topo .prof{margin:0}
+.cena .cx-ola{font-size:42px;color:var(--num);margin:-4px 0 12px}
+.cara-cabeleireiro .cx-nome{color:var(--num);font-size:44px}.cara-cabeleireiro .cx-foto em{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:99px;background:var(--btn);color:#fff;white-space:nowrap}
+.cara-cabeleireiro .cx-foto{min-height:264px;background:#F7CBCE}.cara-cabeleireiro .cx-foto>div{padding:20px 0 20px 20px}
+.cara-cabeleireiro .cx-foto .cx-fundo,.cx-reparo .cx-fundo{left:13%;object-position:0 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}.cx-reparo .cx-fundo{left:7%}
+.cx-formula{padding:12px 8px}.cx-formula h2{text-align:center}
+.cx-formula>div{display:flex;align-items:center;justify-content:space-evenly}.cx-formula>div>span:not(.cx-disco){flex:1;text-align:center;border-right:1.5px solid var(--line);padding:0 2px}.cx-formula>div>span:nth-last-child(2){border-right:0}
+.cx-tinta{display:block;width:min(76px,100%);height:58px;object-fit:contain;margin:0 auto 4px}
+.cx-formula b{display:block;font-size:18px;line-height:1.2;color:var(--num);white-space:nowrap}.cx-formula small{font-size:15px;color:var(--ink)}
+.cx-disco{flex:none;position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--num) var(--pc),#EBC3CB 0)}
+.cx-disco::before{content:'';position:absolute;inset:3.5px;border-radius:50%;background:#fff}.cx-disco::after{content:'';position:absolute;inset:8px;border-radius:50%;background:repeating-conic-gradient(var(--num) 0 1.2deg,transparent 0 7.5deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 89%);mask:radial-gradient(closest-side,transparent 88%,#000 89%)}
+.cx-disco b{position:relative;z-index:1;font-size:17.5px}
+.cara-cabeleireiro .tabs button{color:var(--num)}.cara-cabeleireiro .tabs button.on{font-weight:800}.cara-cabeleireiro .tabs button.on svg{background:#F9D5DB;color:var(--num)}
+.cara-cabeleireiro .cx-hora.livre{border-color:#B3456A}.cara-cabeleireiro .cx-hora.livre button{background:#F7CBD3}
+
+/* ================= manicure: lilás, roxo e vermelho de esmalte ================= */
+.cara-manicure{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#C4003F;--dnv:#D9C8EE;--dns:#B491DB}
+.cara-manicure main{background:linear-gradient(#FAF5FF,#EFE4FA)}.cara-manicure .faixa{background:none}
+.cara-manicure .topo .marca,.cara-manicure .topo .marca>span:first-child,.cara-manicure .topo .marca>span:first-child b{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.cx-atraso{position:relative;margin-top:10px;padding:16px 16px 12px 78px;border-radius:22px;background:linear-gradient(160deg,#FFD9EC,#F9C6E0);background-color:#FBD0E6;text-align:left}
+.cx-atraso>.cx-i{position:absolute;left:18px;top:18px;width:46px;height:46px;stroke-width:1.3;color:var(--btn)}
+.cx-atraso p{font-weight:700;font-size:20px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.cx-atraso .num{display:block;font:800 52px/1.08 var(--titulo);letter-spacing:-.04em;margin:2px 0 8px}.cx-atraso .num.txt{font-size:38px}
+.cx-atraso small{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.cx-barra{height:15px;border-radius:99px;background:#DCC3EE;overflow:hidden;margin:0 0 7px -62px}.cx-barra i{display:block;height:100%;border-radius:99px;background:var(--btn)}
+.cx-barra+small{margin-left:-62px}
+.cx-manda{display:grid;place-items:center;width:calc(100% + 62px);margin:12px 0 0 -62px;min-height:56px;border-radius:18px;background:var(--btn);color:#fff;font-weight:700;font-size:18.5px;text-decoration:none}
+.cx-par{display:flex;gap:6px;margin:4px 0 0 -62px}.cx-par button{flex:1;min-height:46px;text-align:center;font-weight:700;font-size:16px;color:#8F0030;text-decoration:underline;text-underline-offset:3px}
+.cx-regras>div:first-child{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cx-regras button[aria-expanded]{display:grid;justify-items:center;align-content:center;gap:2px;min-height:124px;padding:10px 4px;border-radius:20px;background:#E5D6F8;color:var(--ink);text-align:center;border:2px solid transparent}.cx-regras button.on{border-color:var(--btn)}
+.cx-regras .cx-i{width:38px;height:38px;stroke-width:1.5}.cx-regras button small{font-size:15.5px;font-weight:700}.cx-regras button b{font:800 21px/1.15 var(--titulo);color:var(--num);letter-spacing:-.02em;white-space:nowrap}
+.cx-regras .cartao{margin-top:10px}
+.cara .seg.n3{display:grid;grid-template-columns:repeat(3,1fr)}
+.cx-reparo{min-height:222px;background:#D9C5E9}.cara-manicure .cx-nome{font-weight:800;font-size:31px;letter-spacing:-.03em}.cx-reparo em{color:#A80036;font-size:16px}.cx-reparo>div,.cx-reparo>span{align-self:center}.cx-reparo>div>span,.cx-reparo>span>span{max-width:132px}
+.cara-manicure .tabs button{color:var(--ink);font-family:inherit}.cara-manicure .tabs button.on{color:var(--num);font-weight:800}.cara-manicure .tabs button.on svg{background:#F6D3E2;color:var(--num)}
+
+/* ================= esteticista: branco, folha e fio dourado ================= */
+.cara-esteticista{--titulo:Montserrat,Inter,sans-serif;--ouro:#C9A24A;--dn:#4E7F46;--dnv:#DCE8D4;--dns:#C9A24A}
+.cara-esteticista main{background:#FBFBF8}.cara-esteticista .faixa{background:none;text-align:center}
+.cara-esteticista .topo .marca>span:first-child,.cara-esteticista .topo .marca>span:first-child b{font-weight:600}
+.cara-esteticista .topo .marca::before,.cara-esteticista .topo .marca::after{content:'';width:30px;height:1.5px;background:var(--ouro)}.cara-esteticista .topo .marca::before{margin-right:10px}.cara-esteticista .topo .marca::after{margin-left:10px}
+.cara-esteticista.cena .faixa .cx-tit{font-size:42px;margin-top:2px}
+.cx-pil{display:inline-block;margin-top:6px;padding:8px 26px;border-radius:99px;background:#DCE9D2;font-weight:600;font-size:19px}
+.cx-q{margin-top:7px;font-size:16px;color:var(--mut)}
+.cx-quadro{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px;padding:10px;border:1.5px solid var(--ouro);border-radius:22px}
+.cx-quadro button,.cx-quadro .falta{position:relative;aspect-ratio:1/1.16;border-radius:15px;background:#E9F1E2 center/cover;overflow:hidden;display:flex;align-items:flex-end}
+.cx-quadro button span{width:100%;padding:8px;background:#E3EEDBF2;font-weight:600;font-size:17px;text-align:center}
+.cx-quadro .falta{flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--forte);font-weight:600}.cx-quadro .falta .cx-i{width:42px;height:42px}
+.cx-quadro.um{display:block;min-height:206px}.cx-quadro.um .cx-fundo{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:15px}.cx-quadro.um div{position:relative;max-width:56%;padding:30px 0 0 16px;text-align:left}.cx-quadro.um b{display:block;font:700 23px/1.15 var(--titulo);margin-bottom:6px}.cx-quadro.um span{font-size:16px}
+.cx-selo{display:inline-flex;align-items:center;gap:9px;padding:7px 20px;border-radius:99px;background:#EEF1EA;font-size:16px;font-weight:500;margin-bottom:12px}.cx-selo .cx-i{color:#97701B}
+.cara-esteticista .cx-h{display:flex;align-items:center;gap:14px}.cara-esteticista .cx-h::after{content:'';flex:1;height:1.5px;background:var(--ouro)}
+.cara-esteticista .tabs{border-radius:22px 22px 0 0}.cara-esteticista .tabs button{color:var(--ink)}.cara-esteticista .tabs button.on{background:#DCE9D2;color:#234B20;font-weight:700}.cara-esteticista .tabs button.on svg{background:none;color:inherit}
+
+/* ================= diarista: água, azul e verde-limão ================= */
+.cara-diarista{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--lima:#DDF93F;--dn:#1F6FE0;--dnv:#CFE1F8;--dns:#9CC21C}
+.cara-diarista main{background:radial-gradient(150% 120px at 0 0,#CFE6FC 60%,#F1F7FE00 61%),radial-gradient(160% 150px at 100% 0,#DFEFFD 60%,#F1F7FE00 61%),#F4F9FF}.cara-diarista .faixa{background:none}
+.cara-diarista .topo .marca>span:first-child{font-weight:800}.cara-diarista .topo .marca b{font-weight:500}
+.cx-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}.cara-diarista.cena .cx-tit{font-size:27px;letter-spacing:-.03em}
+.cx-lima{flex:none;font:700 21px/1 var(--titulo);font-style:normal;padding:10px 14px;border-radius:13px;background:var(--lima);color:#0D1F4F;white-space:nowrap}
+.cx-dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}.cx-dias::-webkit-scrollbar{display:none}
+.cx-dias button{flex:1 0 66px;display:grid;justify-items:center;align-content:center;min-height:98px;padding:8px 3px;border-radius:15px;background:#fff;border:1.5px solid transparent;box-shadow:0 6px 16px -12px #0D1F4F80;text-align:center}
+.cx-dias .cx-i{width:38px;height:38px;stroke-width:1.3}.cx-dias .jan{stroke-width:.9}.jan{fill:var(--lima,#DDF93F)}
+.cx-dias b{font-size:16.5px;line-height:1.3}.cx-dias small{font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-dias .livre{border:1.5px dashed #5A6C96;box-shadow:none}.cx-dias .on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.cx-casa{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;box-shadow:0 10px 22px -16px #0D1F4F;padding-top:166px;background:#fff}.cx-casa .cx-fundo{height:200px}
+.cx-casa div{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px 12px 8px 16px;border-radius:18px;background:#fff}.cx-casa b{font:700 21px/1.15 var(--titulo);letter-spacing:-.02em;overflow-wrap:anywhere}
+.cx-duas{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:stretch}.cx-duas>div{border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 8px 18px -15px #0D1F4F}
+.cx-duas h2{font:700 18px/1 var(--titulo);padding:12px 14px}.cx-duas .inc h2{background:#1E8A2B;color:#fff}.cx-duas .ext h2{background:var(--lima);color:#0D1F4F}
+.cx-duas ul{list-style:none;padding:2px 12px 6px}.cx-duas li{display:flex;align-items:center;gap:9px;min-height:46px;padding:5px 0;font-size:16px;line-height:1.22;overflow-wrap:anywhere}.cx-duas li+li{border-top:1px solid var(--line)}
+.cx-duas .inc .cx-i{width:25px;height:25px;stroke:#fff;stroke-width:2.6}.cx-duas .bola{fill:#1E9A2E;stroke:none}.cx-duas .ext .cx-i{width:30px;height:30px;stroke-width:1.5}
+.cara-diarista .tabs{border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px -18px #0D1F4F}.cara-diarista .tabs button{color:var(--ink);font-family:inherit}.cara-diarista .tabs button.on{background:#CFE4FC;color:#0D1F4F;font-weight:700}.cara-diarista .tabs button.on svg{background:none;color:inherit;fill:#DDF93F90}
+
+/* ================= professor: lousa, giz e caderno ================= */
+.cara-professor{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#168A37;--dnv:#CFCBBB;--dns:#FFCB1F}
+.cara-professor main{background:#FBF3E2}.cara-professor .faixa{background:none}
+.cara-professor .topo .marca>span:first-child,.cara-professor .topo .marca>span:first-child b{font-weight:800;letter-spacing:-.02em}
+.cx-lousa{position:relative;display:flex;align-items:center;margin-top:8px;min-height:206px;border-radius:16px;overflow:hidden;color:#FFFBEA;background:#0B3B22;box-shadow:0 12px 22px -16px #0E3A24}
+.cx-lousa .cx-fundo{object-fit:fill}.cx-lousa div{position:relative;flex:1;min-width:0;padding:22px 0 22px 24px}.cx-lousa p{font-weight:600;font-size:16.5px}
+.cx-giz{display:block;font:900 46px/1.1 var(--titulo);letter-spacing:-.02em;overflow-wrap:anywhere;color:#F6F4EA;-webkit-text-stroke:.5px #F6F4EA;-webkit-mask:repeating-linear-gradient(58deg,#000 0 2.6px,#000a 3px 3.5px);mask:repeating-linear-gradient(58deg,#000 0 2.6px,#000a 3px 3.5px)}
+.cx-lousa em{font-style:normal;display:block;font-weight:800;font-size:22px;line-height:1.2;color:#FFD83B;margin-top:4px;overflow-wrap:anywhere}
+.cx-mat{position:relative;flex:none;width:36%;max-width:158px;height:158px;object-fit:contain;margin-right:16px}
+.cx-caderno{position:relative;padding:14px 16px 14px 62px;border-radius:12px;border:1px solid var(--line);background:repeating-linear-gradient(transparent 0 31px,#CBD9E8 31px 32px),#FFFDF6;box-shadow:0 10px 18px -14px #5B4A1F}
+.cx-caderno::before{content:'';position:absolute;left:-7px;top:16px;bottom:16px;width:38px;background:radial-gradient(circle at 31px 8px,#33383E 3.6px,transparent 4.2px) 0 0/38px 31px repeat-y,repeating-linear-gradient(transparent 0 3px,#7B828A 3px 5.6px,transparent 5.6px 9.5px,#A9AFB6 9.500px 12px,transparent 12px 31px) 0 0/30px 100% no-repeat;border-radius:6px}
+.cx-caderno .cx-tit{display:block;font-weight:900;font-size:28px;line-height:32px;padding-bottom:2px}.cx-caderno p{font-size:18px;line-height:30px}.cx-caderno p:empty{display:none}.cx-caderno small{display:block;font-size:14.5px;color:var(--mut)}
+.cx-caderno .cx-pontos{justify-content:flex-start;margin:6px 0 4px}.cx-caderno .cx-pontos i{width:25px;height:25px;border:0;background:#C6C5BE}.cx-caderno .cx-pontos .f{background:radial-gradient(circle at 38% 30%,#52C96B,#128232 70%)}.cx-caderno .cx-pontos .a{box-shadow:0 0 0 2px #128232}
+.cara-professor .pri{background:linear-gradient(#FFDA4A,#FFC51A);background-color:#FFCB1F;font-weight:800}.cara-professor .pri{border:1px solid #E8AE00}
+.cara-professor .cx-lin{background:#FBF3E2;border-color:#DFD3B6}.cara-professor .cx-ini{background:#8BC34A;color:#0E3A24}.cara-professor .cx-trilho{margin-top:5px}.cara-professor .cx-trilho i{background:#168A37}
+.cx-lin em{font-style:normal;display:inline-block;margin-left:6px;padding:3px 11px;border-radius:10px;background:#FF8A1F;color:#1F0F00;font-size:14.5px;font-weight:700;vertical-align:1px}.cara-professor .fim .cx-trilho i{background:#FF7A0F}
+.cara-professor .tabs{background:#0B3B22;border-top:0;border-radius:24px 24px 0 0}.cara-professor .tabs button{color:#FFFBEA;font-family:inherit}.cara-professor .tabs button.on{background:#FFCB1F;color:#0E3A24;font-weight:700}.cara-professor .tabs button.on svg{background:none;color:inherit}
+
+/* ================= motorista: painel de carro à noite ================= */
+.cara-motorista main,.cara-motorista .faixa{background:#030507}
+.cara-motorista .topo .marca>span:first-child,.cara-motorista .topo .marca>span:first-child b{font-weight:600}
+.cx-medidor{position:relative;text-align:center;margin:2px auto 0;max-width:420px}
+.cx-arco{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:#00F0FF}.cx-arco path{stroke-width:1.4;opacity:.75}.cx-arco .g{stroke-width:3;opacity:1}.cx-arco .fio{stroke-width:5;opacity:1}.cx-arco .luz{stroke-width:15;opacity:.28;filter:blur(7px)}
+.cx-medidor div{position:absolute;left:44px;right:44px;bottom:0}.cx-medidor p{font-weight:600;font-size:21px}.cx-medidor .num{display:block;font:800 clamp(44px,14.500vw,60px)/1.05 var(--titulo,Inter);letter-spacing:-.045em;color:#fff;white-space:nowrap}.cx-medidor span{font-weight:600;font-size:17px;white-space:nowrap}
+.cara-motorista .cartao{background:linear-gradient(#11181E,#090D11);background-color:#0D1318;border-color:#2A353E}
+.cara .cx-onde h2{font-weight:600;font-size:21px;line-height:1.2;font-family:inherit;color:#fff}.cx-fatias{display:flex;height:17px;border-radius:6px;overflow:hidden;gap:1.5px;margin:10px 0 4px}.cx-fatias i{min-width:3px}
+.cx-fat{display:grid;grid-template-columns:38px 1fr auto;align-items:center;min-height:43px;font-size:18.5px}.cx-fat .cx-i{color:var(--c)}.cx-fat span,.cx-fat b{align-self:stretch;display:flex;align-items:center;border-bottom:1px solid #2A353E}.cx-fat b{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}.cx-fat:nth-last-child(2) span,.cx-fat:nth-last-child(2) b{border:0}.cx-fat .seu{color:#14FF4E}
+.cx-dois{display:grid;grid-template-columns:1fr 1fr;gap:11px}.cx-dois button{min-height:88px;padding:11px 15px;border:1px solid #2A353E;border-radius:15px;background:#0D1318;text-align:left}.cx-dois small{display:block;font-size:17px;font-weight:500}.cx-dois b{font-size:29px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.cx-carro{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:112px;border:1px solid #2A353E;border-radius:15px;overflow:hidden;background:#010206;width:100%}.cx-carro .cx-fundo{object-position:0 50%}.cx-carro span{position:relative;width:44%;padding:10px 12px 10px 0;font-size:17px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:anywhere}.cx-carro b{display:block;font-size:20px}
+.cara-motorista .pri{min-height:70px;border-radius:18px;font-size:25px;font-weight:800;letter-spacing:-.01em}
+.cara-motorista .tabs{background:#0A0F13;border-radius:20px 20px 0 0;border-top:1px solid #2A353E}.cara-motorista .tabs button{color:#fff}.cara-motorista .tabs button.on{color:#00F0FF}.cara-motorista .tabs button.on svg{background:none;color:inherit;filter:drop-shadow(0 0 7px #00F0FF)}
+
+/* ================= entregador: preto, amarelo e letra de placa ================= */
+.cara-entregador{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--pausa:#5B5B5B}
+.cara-entregador main,.cara-entregador .faixa{background:#0B0B0B}
+.cara-entregador .topo{border-bottom:3px solid #FFE600;padding-bottom:8px}.cara-entregador .topo .marca>span:first-child,.cara-entregador .topo .marca>span:first-child b{font-weight:700}
+.cara-entregador.cena .cx-tit{font-weight:800;font-size:33px;margin-top:10px;letter-spacing:-.03em}
+.cara-entregador.cena .faixa .num{font:900 92px/.98 var(--titulo);letter-spacing:-.07em;color:#FFE600;margin:2px 0 0 -4px}.cara-entregador.cena .faixa .num.txt{font-size:60px;letter-spacing:-.05em}
+.cara-entregador .cx-q{color:#D2D2D2;font-weight:500}
+.cx-turno{display:flex;margin-top:10px;border-radius:15px;overflow:hidden;min-height:78px;background:#5B5B5B;color:#fff}.cx-turno div{flex:1 1 0;padding:10px 14px;white-space:nowrap}.cx-turno #rod-barra{flex:none;min-width:36%;max-width:66%;background:#FFE600;color:#0B0B0B}.cx-turno small{display:block;font-size:16px;font-weight:700;line-height:1.2}.cx-turno b{font:800 31px/1.15 var(--titulo);letter-spacing:-.04em}
+.cx-moto{position:relative;height:clamp(170px,54vw,262px);margin-top:11px;border-radius:17px;overflow:hidden;border:1px solid #2B2B2B;background:#151414}.cx-moto .cx-fundo{object-position:50% 78%}
+.cara-entregador .pri{min-height:68px;border-radius:17px;font-weight:800;font-size:25px;letter-spacing:-.03em}
+.cara-entregador .cx-h{font-weight:800;font-size:22px;letter-spacing:-.035em}
+.cx-quem>div{position:relative;padding:7px 0 7px 64px;min-height:54px}.cx-quem .cx-i{position:absolute;left:4px;top:6px;width:44px;height:44px;stroke-width:1.4}.cx-quem p{display:flex;justify-content:space-between;gap:10px;font-size:18.5px}.cx-quem p b{font-weight:700;overflow-wrap:anywhere}.cx-quem p b:last-child{white-space:nowrap}.cara-entregador .cx-trilho{height:13px;background:#4A4A4A;margin-top:4px}
+.cx-nota{font-size:16.5px;padding:4px 2px}.cx-nota b{color:var(--num)}
+.cara-entregador .tabs{background:#171717;border-radius:20px 20px 0 0;border-top:1px solid #2F2F2F}.cara-entregador .tabs button{color:#fff;font-family:inherit}.cara-entregador .tabs button.on{color:#FFE600;font-weight:700}.cara-entregador .tabs button.on svg{background:none;color:inherit}
+
+/* ================= frete: azul de caminhão, laranja e o baú que enche ================= */
+.cara-frete{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#2230C8;--dnv:#CDD3F7;--dns:#FF7A12}
+.cara-frete main,.cara-frete .faixa{background:#fff}
+.cara-frete .topo .marca>span:first-child,.cara-frete .topo .marca>span:first-child b{font-weight:800;font-size:20px;letter-spacing:-.03em;color:#2230C8}.cara-frete .topo .marca>span:first-child b{color:#CF5200}
+.cx-bau{position:relative;height:clamp(150px,50vw,250px);border-radius:20px;overflow:hidden;background:#8EC1EE;margin-top:6px}.cx-bau .cx-fundo{object-position:50% 70%}
+.cx-carga{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.cx-carga button{min-height:52px;border-radius:15px;background:#E3E8FB;color:#111B5E;font-weight:700;font-size:17px;text-align:center}.cx-carga .on{background:#2230C8;color:#fff}
+.cx-passos{padding:2px 10px}.cx-passos .passo{gap:8px}.cx-passos .passo>span:first-child{display:flex;align-items:center;gap:12px;min-width:0}.cx-passos .passo>span .cx-i{width:48px;height:42px;padding:8px;border-radius:12px;background:#E3E8FB;color:#2230C8}.cx-passos .ch{fill:#2230C8;stroke:none}.cx-passos .fu{fill:#fff;stroke:none}
+.cx-passos b{font-size:18px;font-weight:700}.cx-passos small{display:block;font-size:13.5px;line-height:1.2;color:var(--mut)}.cx-passos .pm>button{border-radius:50%;background:#DFE5FB;color:#2230C8;border:0;font-weight:700}
+.cx-preco{padding:12px 14px 13px;border-radius:18px;background:linear-gradient(170deg,#2B3BE0,#1E2AB8);background-color:#2230C8;color:#fff;text-align:center}.cx-preco p{font-weight:600;font-size:20px}.cx-preco .num{display:block;font:900 60px/1.05 var(--titulo);letter-spacing:-.055em;color:#fff;white-space:nowrap}.cena .cx-preco small{display:block;position:relative;font-size:15.5px;margin-top:4px;color:#E6E9FF;opacity:1}
+.cara-frete .pri{min-height:64px;border-radius:17px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.cx-espera{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 11px 9px 15px;border-radius:16px;background:#FFF0E2;text-align:left;font-weight:600;font-size:17.5px}.cx-espera span{flex:1}.cx-espera .cx-i{width:36px;height:36px;color:#F06A00}.cx-espera b{padding:10px 15px;border-radius:13px;background:#FFDDBF;color:#A63E00;font-weight:800;white-space:nowrap}
+.cara-frete .tabs{border-radius:20px 20px 0 0}.cara-frete .tabs button{color:#111B5E;font-family:inherit}.cara-frete .tabs button.on{background:#2230C8;color:#fff;font-weight:700}.cara-frete .tabs button.on svg{background:none;color:inherit}
+
+/* ================= eletricista: azul elétrico e a casa acesa ================= */
+.cara-eletricista{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif}
+.cara-eletricista main{background:radial-gradient(90% 420px at 50% 250px,#0A4A6E,#02141F00),#02141F}.cara-eletricista .faixa{background:none;text-align:center}
+.cara-eletricista .topo .marca>span:first-child,.cara-eletricista .topo .marca>span:first-child b{font-weight:600;color:#FFD800}
+.cara-eletricista.cena .cx-tit{font-size:32px;padding-bottom:10px}.cara-eletricista.cena .cx-tit::after{content:'';display:block;width:118px;height:4px;border-radius:9px;background:#FFD800;margin:9px auto 0}
+.cx-planta{position:relative;margin:2px -4px 0;padding:5px;border-radius:18px;border:1px solid #1E6F9C80;background:#06304a80}.cx-casa3d{display:block;width:100%;height:auto}
+.cx-etq{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;border:1.5px solid #FFD800;background:#07141DEB;color:#fff;font-weight:700;font-size:16px;white-space:nowrap}.cx-etq b{color:#FFD800}.cx-planta .cx-etq{position:absolute;transform:translate(-50%,-50%)}
+.cx-fora{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0}.cx-etq.mais{border-style:dashed;border-color:#5C93B0;font-weight:600}
+.cx-conta{display:flex;border-radius:17px;background:linear-gradient(#FFE227,#FFD000);background-color:#FFD800;color:#07161F;padding:12px 4px}.cx-conta>*{flex:1;min-width:0;padding:2px 14px;text-align:left;color:inherit}.cx-conta>*+*{flex:.72;border-left:1.5px solid #07161F}.cx-conta small,.cx-conta label{display:block;font-weight:600;font-size:17px}.cx-conta .num{font:800 36px/1.12 var(--titulo);letter-spacing:-.05em;color:#07161F;white-space:nowrap}.cx-conta button b{font-size:23px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.cx-conta .mat{flex:1}.cx-conta input{width:100%;min-height:46px;border:2px solid #07161F;border-radius:10px;background:#fff;color:#07161F;font:700 20px var(--titulo);padding:0 10px}.cx-conta .mat button{min-height:46px;width:100%;margin-top:6px;border-radius:10px;background:#07161F;color:#FFD800;font-weight:700;text-align:center;font-size:16px}
+.cara-eletricista .pri{min-height:64px;border-radius:17px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.cx-extra{display:flex;align-items:center;width:100%;padding:12px 14px;border-radius:17px;border:1px solid #1E6F9C;background:#062436;text-align:left}.cx-extra img{width:84px;height:106px;object-fit:contain;margin-right:16px}.cx-extra span{flex:1;min-width:0;border-left:2.5px solid #FFD800;padding-left:16px}.cx-extra b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.cx-extra strong{display:block;font-size:26px;font-weight:800;color:#FFD800;letter-spacing:-.03em}.cx-extra small{display:block;font-size:15px;color:var(--mut)}.cx-extra em{display:inline-block;margin-top:6px;padding:5px 13px;border:1.5px solid #FFD800;border-radius:10px;font-style:normal;font-weight:600;font-size:16px;color:#FFD800}
+.cara-eletricista .tabs{background:#04202F;border-radius:20px 20px 0 0;border-top:1px solid #1D4E6B}.cara-eletricista .tabs button{color:#EAF4FA;font-family:inherit}.cara-eletricista .tabs button.on{color:#FFD800;font-weight:700;box-shadow:inset 0 -4px 0 -0px #FFD800;border-radius:0}.cara-eletricista .tabs button.on svg{background:none;color:inherit}
+
+/* ================= marmita: vermelho de toalha, folha verde e papel de caderno ================= */
+.cara-marmita{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#2B6A1E;--dnv:#E3D7B4;--dns:#B5121B}
+.cara-marmita main{background:#FFF6E0}.cara-marmita .faixa{background:none;text-align:center}
+.cara-marmita .topo{position:relative;z-index:1;color:#fff;background:#B5121B}.cara-marmita .topo .marca>span:first-child,.cara-marmita .topo .marca>span:first-child b{font-weight:800;color:#fff;letter-spacing:-.02em}.cara-marmita .topo .olho,.cara-marmita .topo .prof{color:#fff;border-color:#FFFFFF80}
+.cara-marmita .faixa{isolation:isolate;overflow-x:clip}.cara-marmita .faixa::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(86px + env(safe-area-inset-top));background:#B5121B;clip-path:ellipse(74% 100% at 42% 0)}
+.cx-folhas{height:30px}.cx-folhas::before,.cx-folhas::after{content:'';position:absolute;z-index:-1;top:calc(62px + env(safe-area-inset-top));width:74px;height:26px;background:#3F8A25;border-radius:100% 0 100% 0}.cx-folhas::before{left:-18px;transform:rotate(-14deg)}.cx-folhas::after{right:-18px;transform:scaleX(-1) rotate(-14deg)}
+.cara-marmita.cena .cx-tit{font-weight:800;font-size:33px;color:#1F5A18;letter-spacing:-.03em}
+.cx-mar{font:800 40px/1 var(--titulo);letter-spacing:-.045em;color:#A90F17;white-space:nowrap}.cara-marmita.cena .cx-mar .num{display:inline;font:900 64px/1 var(--titulo);letter-spacing:-.06em;color:#A90F17}
+.cx-pratos,.cx-bandejas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.cx-pratos.mais,.cx-bandejas.mais{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.cx-pratos.mais>div,.cx-bandejas.mais>div{flex:0 0 112px}
+.cx-pratos>div{border-radius:17px;background:#B5121B;color:#fff;padding:3px 3px 9px;overflow:hidden}.cx-pratos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:15px;background:#F3E7CB}.cx-pratos .so{object-fit:contain;padding:8px}.cx-pratos b{display:block;font:800 32px/1.1 var(--titulo);letter-spacing:-.04em;margin-top:3px}.cx-pratos span{display:block;font-weight:600;font-size:15.5px;line-height:1.15;overflow-wrap:anywhere;padding:0 3px}
+.cx-papel{position:relative;padding:13px 16px 6px 46px;border-radius:13px;background:radial-gradient(circle at 14px 18px,#FFF6E0 6px,#D9C9A2 6.6px,transparent 7.200px) 0 4px/30px 42px repeat-y,linear-gradient(#DACBA6,#DACBA6) 0 21px/14px 3px no-repeat,#FFFBF0;box-shadow:0 9px 20px -13px #5A4310,0 0 0 1px #EADFC2}
+.cx-papel h2{font:800 25px/1.25 var(--titulo);letter-spacing:-.03em;color:#1F5A18;padding-bottom:7px;border-bottom:3px solid #C4202A}.cx-papel p{padding:10px 0;font-size:16.5px}
+.cx-papel>button:not(.link){display:flex;align-items:center;gap:13px;width:100%;min-height:48px;border-bottom:1px solid #DDD0AE;font-size:18.5px;font-weight:600;text-align:left}.cx-papel>button span{flex:1;overflow-wrap:anywhere}.cx-papel>button b{white-space:nowrap;font-weight:700}
+.cx-papel i{flex:none;width:27px;height:27px;border:2.5px solid #1F5A18;border-radius:6px}.cx-papel [aria-pressed=true] i{background:#2B6A1E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/21px no-repeat}
+.cx-seg .seg{margin:0}
+.cara-marmita .pri{min-height:62px;border-radius:15px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.cx-sobra{display:flex;align-items:center;min-height:66px;border-radius:16px;background:linear-gradient(#3A7F26,#2B6A1E);background-color:#2B6A1E;color:#fff;padding:8px 18px;font-weight:600;font-size:18px}.cx-sobra span{flex:1}.cx-sobra b{font:800 29px/1.1 var(--titulo);letter-spacing:-.045em;border-left:1.5px solid #FFFFFF90;padding-left:16px;white-space:nowrap}
+.cara-marmita .tabs{background:#FFF9E9;border-radius:22px 22px 0 0;border-top:1px solid #D9CBA4}.cara-marmita .tabs button{color:#1F5A18;font-family:inherit;border-radius:0}.cara-marmita .tabs button+button{box-shadow:-1px 0 0 #D9CBA4}.cara-marmita .tabs button.on{color:#A90F17;font-weight:700}.cara-marmita .tabs button.on svg{background:none;color:inherit}
+
+/* ================= roupas: coral, marinho e sacola de loja ================= */
+.cara-roupas{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#D3343A;--dnv:#F4D3D5;--dns:#111D42}
+.cara-roupas main{background:#FCFAFC}.cara-roupas .faixa{background:none;text-align:center}
+.cara-roupas.cena .cx-tit{font-weight:800;font-size:33px;letter-spacing:-.035em;margin-top:2px}.cara-roupas.cena .faixa .num{font:900 64px/1 var(--titulo);letter-spacing:-.06em;color:#E2464A;white-space:nowrap}
+.cx-sacolas{display:flex;justify-content:center;gap:10px;margin-top:2px}.cx-sacolas.mais{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:2px -16px 0;padding:0 16px}
+.cx-sacolas button{position:relative;flex:0 1 190px;min-width:150px}.cx-sacolas.mais button{flex:0 0 150px}.cx-sacolas button img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 9px #111D4240)}
+.cx-sacolas span{position:absolute;left:6%;right:10%;top:33%;bottom:5%;display:grid;align-content:center;justify-items:center;color:#fff;text-align:center}.cx-sacolas small{font-weight:700;font-size:18.5px;padding:0 6px 4px;border-bottom:1.5px solid #FFFFFFB0}.cx-sacolas b{font:800 26px/1.2 var(--titulo);letter-spacing:-.03em;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cx-sacolas em{font-style:normal;font-weight:600;font-size:15px;line-height:1.15;padding:5px 12px;border-radius:99px;background:#FFF3F2;color:#8E1B22}
+.cx-sacolas button:nth-child(even) em{color:#111D42}.cx-sacolas.mais [aria-pressed=true]::after,.cx-sacolas [aria-pressed=true]:not(:only-child)::after{content:'';position:absolute;left:34%;right:34%;bottom:-7px;height:4px;border-radius:9px;background:#D3343A}
+.cx-sacolas.vazia{align-items:center;text-align:left}.cx-sacolas.vazia img{width:118px;height:auto}.cx-sacolas.vazia p{flex:1;font-size:17px}
+.cx-sacola{border-radius:20px;background:#FBE4E7;padding:13px 9px 3px}.cx-sacola h2{font:800 25px/1.2 var(--titulo);letter-spacing:-.03em;padding:0 8px 10px;color:var(--ink)}.cx-sacola>div{background:#fff;border-radius:17px;padding:2px 10px}
+.cx-peca{display:flex;align-items:center;gap:12px;min-height:80px}.cx-peca+.cx-peca{border-top:1px solid var(--line)}.cx-peca i{flex:none;display:grid;place-items:center;width:78px;height:66px;border-radius:12px;background:#EEE8E4;overflow:hidden}.cx-peca img{width:100%;height:100%;object-fit:contain;padding:3px}.cx-peca i svg{width:34px;height:34px;fill:none;stroke:#4E587A;stroke-width:1.6}.cx-peca span{flex:1;min-width:0}.cx-peca b{display:block;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.cx-peca small{font-size:16px}
+.cx-peca button{flex:none;min-width:88px;min-height:46px;border-radius:11px;border:2px solid #7B84A3;font-weight:700;font-size:16.5px;text-align:center}.cx-peca .f{background:#1F7E24;border-color:#1F7E24;color:#fff}.cx-peca .v{background:#666;border-color:#666;color:#fff}
+.cara-roupas .pri{min-height:62px;border-radius:16px;font-weight:800;font-size:21px;letter-spacing:-.025em}.cara-roupas .pri[disabled]{background:#E8E4EA;color:#4E587A;opacity:1}
+.cx-dobro{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.cx-dobro button{min-height:58px;border-radius:16px;border:2.5px solid #111D42;background:#fff;font-weight:700;font-size:18px;text-align:center}
+.cara-roupas .tabs{border-radius:20px 20px 0 0}.cara-roupas .tabs button{color:#111D42;font-family:inherit}.cara-roupas .tabs button.on{color:#C22C33;font-weight:700}.cara-roupas .tabs button.on svg{background:none;color:#D3343A;fill:#E2464A55}
+
+/* ================= salgados: azulejo, azul e amarelo de festa ================= */
+.cara-salgados{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:#1F1AA0;--dnv:#D3D6F2;--dns:#E0AE00}
+.cara-salgados main{background:#F7F8FD}.cara-salgados .faixa{background:none;text-align:center}
+.cara-salgados .topo{background:url(img/salgados-azulejo.webp) 0 0/32px 32px repeat-x;padding-top:40px}.cara-salgados .topo .marca>span:first-child,.cara-salgados .topo .marca>span:first-child b{font-weight:800;letter-spacing:-.02em}
+.cx-festa{display:inline-block;max-width:100%;padding:11px 28px;border-radius:17px;background:#FFCB0A;font-weight:800;font-size:20px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cara-salgados.cena .faixa .num{font:900 clamp(37px,11.500vw,50px)/1.1 var(--titulo);letter-spacing:-.06em;color:#17117A;margin:7px 0 2px;white-space:nowrap}
+.cx-bandejas>div{border-radius:17px;background:#fff;box-shadow:0 7px 18px -12px #17117A90;padding:5px 3px 10px;text-align:center}.cx-bandejas img{display:block;width:100%;height:88px;object-fit:contain}.cx-bandejas b{display:block;font:900 31px/1.1 var(--titulo);letter-spacing:-.05em}.cx-bandejas span{display:block;font-weight:600;font-size:16px;line-height:1.15;overflow-wrap:anywhere}
+.cx-fritar{display:flex;align-items:center;gap:14px;width:100%;min-height:126px;padding:10px 14px;border-radius:20px;background:linear-gradient(120deg,#2620B8,#17117A);background-color:#1F1AA0;color:#fff;text-align:center}.cx-relogio{flex:none;width:106px;height:106px;stroke-linecap:round;fill:none}.cx-relogio circle{fill:#fff}.cx-relogio .t{stroke:#17117A;stroke-width:1.8}.cx-relogio .h{stroke:#17117A;stroke-width:5}.cx-relogio .m{stroke:#17117A;stroke-width:3}.cx-relogio .c{fill:#FFCB0A}
+.cx-fritar span{flex:1;min-width:0;font-weight:600;font-size:18px;line-height:1.2}.cx-fritar b{display:block;font:900 54px/1.05 var(--titulo);letter-spacing:-.06em;color:#FFCB0A;white-space:nowrap}.cx-fritar .txt{font-size:20px;letter-spacing:-.02em;line-height:1.2;white-space:normal;margin-top:5px}
+.cx-tabela{padding:12px 17px;border-radius:17px;background:#fff;box-shadow:0 7px 18px -12px #17117A90}.cx-tabela h2{font:800 22px/1.2 var(--titulo);letter-spacing:-.03em;color:var(--ink)}.cx-tabela p{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:42px;font-size:18px;font-weight:600}.cx-tabela p+p{border-top:1px solid #BFC4E4}.cx-tabela b{font-size:21px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.cara-salgados .pri{min-height:62px;border-radius:16px;font-weight:800;font-size:21px;letter-spacing:-.025em}
+.cara-salgados #coz-tabela{border:2.5px solid #1F1AA0;border-radius:15px;min-height:56px;font-weight:700;font-size:18px;color:#17117A;background:#fff}
+.cara-salgados .tabs{border-radius:20px 20px 0 0}.cara-salgados .tabs button{color:#17117A;font-family:inherit}.cara-salgados .tabs button.on{background:#FFEDA3;font-weight:700}.cara-salgados .tabs button.on svg{background:none;color:inherit}
+
+/* ================= lanches: lousa, giz creme e laranja ================= */
+.cara-lanches{--titulo:'Source Serif 4',Georgia,serif}
+.cara-lanches main{background:repeating-linear-gradient(115deg,#FFFFFF05 0 2px,transparent 2px 9px),#121211}.cara-lanches .faixa{background:none;text-align:center}
+.cara-lanches .topo .marca>span:first-child,.cara-lanches .topo .marca>span:first-child b{font:700 18px var(--titulo)}.cara-lanches .topo .marca::before,.cara-lanches .topo .marca::after{content:'';width:34px;height:1.5px;background:#FFF0D2A0;margin:0 10px}
+.cx-sobrou{display:flex;justify-content:center;align-items:center;gap:8px}.cara-lanches.cena .cx-tit{font-weight:900;font-size:30px;white-space:nowrap}.cx-raio{width:30px;height:30px;stroke:#F0433F;stroke-width:4;stroke-linecap:round;fill:none}.cx-raio:last-child{transform:scaleX(-1)}
+.cara-lanches.cena .faixa .num{font:900 clamp(62px,19vw,80px)/1 var(--titulo);letter-spacing:-.045em;color:#FF9100;white-space:nowrap;-webkit-text-stroke:1.5px #FF9100}
+.cx-risco{display:block;width:72%;height:12px;margin:2px auto -6px;fill:none;stroke:#FFF0D2;stroke-width:2;stroke-linecap:round}
+.cx-lanche{position:relative;margin:0 auto;max-width:400px;background:radial-gradient(50% 12% at 50% 94%,#000,transparent)}.cx-lanche img{display:block;width:88%;height:clamp(190px,64vw,290px);object-fit:contain;margin:0 auto}
+.cx-giz3{border:2px solid #FFF0D2C0;border-radius:17px;padding:9px 8px 12px;text-align:center;background:#1B1A19}.cx-giz3 h2{font:800 27px/1.2 var(--titulo);color:#FFF0D2;overflow-wrap:anywhere}.cx-giz3>div{display:flex;margin-top:3px}.cx-giz3 p,.cx-giz3 button{flex:1;font:600 18px/1.2 var(--titulo);text-align:center}.cx-giz3>div>*+*{border-left:1.5px solid #FFF0D280}.cx-giz3 b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.cx-giz3 .s{color:#FF9100}
+.cx-rende h2{display:flex;align-items:center;gap:13px;font:800 23px/1.2 var(--titulo);color:#FFF0D2;margin-bottom:6px;white-space:nowrap}.cx-rende h2::before,.cx-rende h2::after{content:'';flex:1;height:1.5px;background:#FFF0D290}
+.cx-rende>div{display:grid;grid-template-columns:minmax(0,32%) 1fr auto;align-items:center;gap:11px;min-height:36px;font:600 17.5px/1.15 var(--titulo)}.cx-rende span{overflow-wrap:anywhere}.cx-rende i{display:block;height:19px}.cx-rende u{display:block;height:100%;border-radius:9px;background:#FF9100}.cx-rende b{min-width:58px;text-align:right;font-weight:700;white-space:nowrap}
+.cx-falta{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:62px;padding:7px 14px;border-radius:16px;border:2px solid #E5484D;background:#5E0E12;color:#FFF0D2}.cx-falta svg{flex:none;width:58px;height:39px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cx-falta b{font:800 23px/1.15 var(--titulo);border-left:1.5px solid #FFF0D290;padding-left:16px;overflow-wrap:anywhere}
+.cara-lanches .pri{min-height:66px;border-radius:16px;font:800 26px/1.1 var(--titulo)}
+.cara-lanches .tabs{background:#121211;border-top:1.5px solid #FFF0D2B0}.cara-lanches .tabs button{color:#FFF0D2;font-family:var(--titulo);font-weight:600}.cara-lanches .tabs button.on{color:#FF9100;font-weight:700}.cara-lanches .tabs button.on svg{background:none;color:inherit}
+
+/* ---------- a aba Dinheiro nas cores de cada uma ---------- */
+.painel .dn-enf{object-fit:contain}
+.cara-cabeleireiro.painel .faixa,.cara-manicure.painel .faixa,.cara-esteticista.painel .faixa,.cara-diarista.painel .faixa,.cara-professor.painel .faixa{padding-bottom:0}
+.cara-esteticista.painel .faixa{text-align:left}
+.cara .dn-tag.ok{background:#DDEFD6;color:#14560F}.cara .dn-tag.al{background:#FFE0B8;color:#7A3205}
+.cara-cabeleireiro .dn-sobrou{background:linear-gradient(135deg,#7A0C2E,#560820);background-color:#650A24;border-color:#650A24;color:#FFEFF2}.cara-cabeleireiro.painel .dn-sobrou .rot,.cara-cabeleireiro.painel .dn-sobrou .num{color:#fff}.cara-cabeleireiro.painel .dn-sobrou .sub{color:#F6CBD4}
+.cara-cabeleireiro .dn-es .sobe{color:#FFC2CF}.cara-cabeleireiro .dn-es .desce{color:#FFC2CF}
+.cara-manicure .dn-sobrou{background:linear-gradient(160deg,#FFD9EC,#F9C6E0);background-color:#FBD0E6;border-color:#F3B5D5}.cara-manicure.painel .dn-sobrou .sub{color:var(--ink)}.cara-manicure .dn-barra i{background:linear-gradient(#E11D5A,#B8003F)}
+.cara-esteticista .dn-sobrou{border:1.5px solid var(--ouro);background:linear-gradient(120deg,#fff 40%,#E6F0DE);background-color:#F6FAF2}.cara-esteticista .dn-graf .l{stroke-width:3.5}
+.cara-diarista .dn-sobrou{background:linear-gradient(135deg,#1F6FE0,#1557BE);background-color:#1F6FE0;border-color:#1F6FE0;color:#fff}.cara-diarista.painel .dn-sobrou .rot{color:#fff}.cara-diarista.painel .dn-sobrou .num{color:#DDF93F}.cara-diarista.painel .dn-sobrou .sub{color:#fff}.cara-diarista .dn-tag.ok{background:#DDF93F;color:#0D1F4F}
+.cara-professor .dn-sobrou{background:#0B3B22;border:5px solid #B9793A;color:#FFFBEA}.cara-professor.painel .dn-sobrou .rot{color:#FFFBEA}.cara-professor.painel .dn-sobrou .num{color:#FFD83B}.cara-professor.painel .dn-sobrou .sub{color:#E7EBD9}.cara-professor .dn-es .sobe,.cara-professor .dn-es .desce{color:#FFD83B}
+.cara-cabeleireiro .dn-es .sobe,.cara-manicure .dn-es .sobe,.cara-esteticista .dn-es .sobe{stroke-width:2.6}
+.cara-manicure .dn-es .sobe,.cara-esteticista .dn-es .sobe{color:#1E7A1C}.cara-manicure .dn-es .desce,.cara-esteticista .dn-es .desce{color:#B8003F}
+
+.cara-motorista.painel .faixa,.cara-entregador.painel .faixa,.cara-frete.painel .faixa,.cara-eletricista.painel .faixa,.cara-marmita.painel .faixa,.cara-roupas.painel .faixa,.cara-salgados.painel .faixa,.cara-lanches.painel .faixa{padding-bottom:0}
+.cara:not(.cara-barbeiro):not(.cara-pedreiro):not(.cara-confeitaria) .dn-enf{width:96px;height:100px}.cara:not(.cara-barbeiro):not(.cara-pedreiro):not(.cara-confeitaria).painel .dn-sobrou .num{max-width:calc(100% - 100px)}
+.cara-motorista,.cara-entregador,.cara-eletricista,.cara-lanches{--dn:var(--btn);--dns:var(--btn)}.cara-motorista{--dnv:#22333A}.cara-entregador{--dnv:#4A4A4A}.cara-eletricista{--dnv:#1A4560}.cara-lanches{--dnv:#4A443B}
+.cara-motorista .dn-tag.ok,.cara-entregador .dn-tag.ok,.cara-eletricista .dn-tag.ok,.cara-lanches .dn-tag.ok{background:var(--btn);color:var(--btnTinta)}.cara-motorista .dn-tag.al,.cara-entregador .dn-tag.al,.cara-eletricista .dn-tag.al,.cara-lanches .dn-tag.al{background:#4A1C12;color:#FFC0AC}
+.cara-motorista.painel .cartao.dn-sug{border-color:#00F0FF}
+.cara-motorista .dn-sobrou{border:1.5px solid #00F0FF;box-shadow:0 0 22px -6px #00F0FF,inset 0 0 26px -16px #00F0FF;background:#070C10}.cara-motorista .dn-graf .l{filter:drop-shadow(0 0 6px #00F0FF)}.cara-motorista .dn-es .sobe{color:#14FF4E}.cara-motorista .dn-es .desce{color:#FF9500}.cara-motorista .dn-barra i{border-radius:99px}
+.cara-entregador .dn-sobrou{background:#FFE600;border-color:#FFE600;color:#0B0B0B}.cara-entregador.painel .dn-sobrou .rot,.cara-entregador.painel .dn-sobrou .num,.cara-entregador.painel .dn-sobrou .sub{color:#0B0B0B}.cara-entregador.painel .dn-sobrou .num{font-weight:900;letter-spacing:-.06em}.cara-entregador .dn-graf .l{stroke-linejoin:miter;stroke-width:5}.cara-entregador .dn-barra{border-radius:9px}
+.cara-frete .dn-sobrou{background:linear-gradient(170deg,#2B3BE0,#1E2AB8);background-color:#2230C8;border-color:#2230C8;color:#fff}.cara-frete.painel .dn-sobrou .rot,.cara-frete.painel .dn-sobrou .num{color:#fff}.cara-frete.painel .dn-sobrou .sub{color:#E6E9FF}.cara-frete .dn-es svg{color:#FFB070}.cara-frete .dn-graf .l{stroke:#FF7A12;stroke-linejoin:miter}.cara-frete .dn-graf .p{fill:#FF7A12}.cara-frete .dn-barra{border-radius:9px}
+.cara-eletricista .dn-sobrou{border-color:#1E8FD0;background:radial-gradient(70% 120% at 88% 30%,#6B5A0A80,transparent),#062436;background-color:#062436}.cara-eletricista .dn-enf{filter:drop-shadow(0 0 16px #FFB800)}.cara-eletricista .dn-graf .l{filter:drop-shadow(0 0 5px #FFD800)}.cara-eletricista .dn-es .sobe,.cara-eletricista .dn-es .desce{color:#FFD800}.cara-eletricista.painel .faixa{text-align:left}
+.cara-marmita .dn-sobrou{background:#B5121B;border-color:#B5121B;color:#FFF6E0}.cara-marmita.painel .dn-sobrou .rot,.cara-marmita.painel .dn-sobrou .num,.cara-marmita.painel .dn-sobrou .sub{color:#FFF6E0}.cara-marmita .dn-es svg{color:#FFDE8A}.cara-marmita .dn-tag.ok{background:#2B6A1E;color:#fff}
+.cara-marmita:not(.cena) .topo{margin-bottom:30px}
+.cara-roupas .dn-sobrou{background:#111D42;border-color:#111D42;color:#fff}.cara-roupas.painel .dn-sobrou .rot,.cara-roupas.painel .dn-sobrou .sub{color:#fff}.cara-roupas.painel .dn-sobrou .num{color:#FF9A9C}.cara-roupas .dn-es svg{color:#FF9A9C}.cara-roupas .dn-enf{filter:drop-shadow(0 0 1px #fff)}
+.cara-salgados .dn-sobrou{background:linear-gradient(120deg,#2620B8,#17117A);background-color:#1F1AA0;border-color:#1F1AA0;color:#fff}.cara-salgados.painel .dn-sobrou .rot,.cara-salgados.painel .dn-sobrou .sub{color:#fff}.cara-salgados.painel .dn-sobrou .num{color:#FFCB0A}.cara-salgados .dn-es svg{color:#FFCB0A}.cara-salgados .dn-barra{border-radius:8px}
+.cara-salgados.painel .cartao,.cara-roupas.painel .cartao,.cara-frete.painel .cartao{box-shadow:0 8px 20px -16px var(--ink)}
+.cara-lanches .dn-sobrou{border:2px solid #FFF0D2C0;background:#1B1A19}.cara-lanches .dn-graf .l{stroke-dasharray:1 7;stroke-width:5.5}.cara-lanches .dn-es svg{color:#FF9100}.cara-lanches.painel .faixa{text-align:left}
+.cara-professor .dn-graf .l{stroke-width:4.5}.cara-professor .dn-barra{border-radius:8px}
+.cara-manicure .dn-barra i,.cara-cabeleireiro .dn-barra i,.cara-esteticista .dn-barra i,.cara-roupas .dn-barra i{border-radius:99px}
+
+@media (max-width:430px){.cara-frete .cx-passos .pm{gap:4px;flex:none}.cara-frete .cx-passos .pm>button{width:44px;height:44px;min-width:44px}.cara-frete .cx-passos .kmc{gap:3px}.cara-frete .cx-passos .kmc input{width:54px;padding-left:4px;padding-right:4px}.cara-frete .cx-passos .pm>b{min-width:80px;text-align:center}.cx-passos .passo>span:first-child{gap:8px;flex:1}.cx-passos .passo>span .cx-i{flex:none;width:34px;height:34px;padding:6px}.cx-passos .passo>span b{font-size:16.5px;letter-spacing:-.02em}}
+@media (max-width:380px){.cx-passos .passo>span .cx-i{display:none}.cara:not(.cara-barbeiro):not(.cara-pedreiro):not(.cara-confeitaria) .dn-enf{width:84px;height:84px}.cx-passos small{display:none}.cx-passos .passo{min-height:56px}.cara-frete .cx-passos .pm{gap:4px}.cx-mar{font-size:34px}.cara-marmita.cena .cx-mar .num{font-size:54px}.cx-pratos span,.cx-bandejas span{font-size:14px}.cx-peca i{width:62px}.cx-peca button{min-width:76px;font-size:15px}.cx-peca{gap:9px}.cx-fritar b{font-size:44px}.cx-relogio{width:86px;height:86px}.cx-sobra{font-size:16px}.cx-sobra b{font-size:25px}.cx-giz3 b{font-size:22px}.cara-lanches.cena .cx-tit{font-size:26px}.cara-entregador.cena .faixa .num{font-size:78px}.cara-entregador.cena .cx-tit{font-size:28px}.cx-turno b{font-size:26px}.cara-entregador .cx-h{font-size:19.5px}.cx-dois b{font-size:24px}.cx-etq{font-size:14.5px;padding:0 9px}.cx-conta .num{font-size:30px}.cx-conta button b{font-size:19px}.cx-passos .passo>span .cx-i{width:38px;height:36px;padding:7px}.cx-passos b{font-size:16px}.cx-preco .num{font-size:52px}.cx-nome{font-size:33px}.cara-cabeleireiro .cx-nome{font-size:36px}.cx-tinta{height:48px}.cx-disco{width:78px;height:78px}.cx-disco b{font-size:15px}.cx-atraso .num{font-size:44px}.cx-regras button b{font-size:18px}.cx-giz{font-size:38px}.cx-casa b{font-size:18px}.cx-lima{font-size:18px;padding:9px 11px}.cara-diarista.cena .cx-tit{font-size:23px}.cx-duas li{font-size:15px}.cx-lin{gap:10px;padding:9px 11px}}
+@media (min-width:900px){
+  .cara-marmita main{background:url(img/marmita-fundo-cozinha.webp) center/cover}
+  .cara-roupas main{background:url(img/roupas-fundo-loja.webp) center/cover}
+  .cara-salgados main{background:url(img/salgados-fundo-cozinha.webp) center/cover}
+  .cara-lanches main{background:url(img/lanches-fundo-barraca.webp) center/cover}
+  .cara-marmita .faixa,.cara-roupas .faixa,.cara-salgados .faixa,.cara-lanches .faixa{background:var(--fundo)}
+  .cara-marmita .faixa{overflow:hidden}
+  .cara-marmita .tabs,.cara-roupas .tabs,.cara-salgados .tabs,.cara-lanches .tabs{border-radius:0;box-shadow:none}.cara-marmita .tabs button+button{box-shadow:none}
+  .cara-marmita.cena .cr-dir,.cara-roupas.cena .cr-dir,.cara-salgados.cena .cr-dir,.cara-lanches.cena .cr-dir{background:color-mix(in srgb,var(--fundo) 96%,transparent);border-radius:26px;padding:20px}
+  .cara-salgados.cena .faixa .num{font-size:42px}.cara-lanches.cena .faixa .num{font-size:74px}.cx-lanche img{height:250px}
+  .cara-motorista main{background:url(img/motorista-fundo-rua-a-noite.webp) center/cover}
+  .cara-entregador main{background:url(img/entregador-fundo-avenida.webp) center/cover}
+  .cara-frete main{background:url(img/frete-fundo-ceu.webp) center/cover}
+  .cara-eletricista main{background:url(img/eletricista-fundo-azul-eletrico.webp) center/cover}
+  .cara-motorista .faixa,.cara-entregador .faixa,.cara-frete .faixa,.cara-eletricista .faixa{background:var(--fundo)}
+  .cara-motorista .tabs,.cara-entregador .tabs,.cara-frete .tabs,.cara-eletricista .tabs{border-radius:0;box-shadow:none}
+  .cara-motorista.cena .cr-dir,.cara-entregador.cena .cr-dir,.cara-frete.cena .cr-dir,.cara-eletricista.cena .cr-dir{background:color-mix(in srgb,var(--fundo) 96%,transparent);border-radius:26px;padding:20px}
+  .cx-medidor .num{font-size:60px}.cx-moto,.cx-bau{height:250px}
+  .cara-professor .tabs .logo b,.cara-professor .tabs .marca b{color:#FFCB1F}
+  .cara-cabeleireiro main{background:linear-gradient(#FBE3E699,#FBE3E699),url(img/cabeleireiro-fundo-salao.webp) center/cover}
+  .cara-manicure main{background:url(img/manicure-fundo-estudio.webp) center/cover}
+  .cara-esteticista main{background:url(img/esteticista-fundo-sala.webp) center/cover}
+  .cara-diarista main{background:url(img/diarista-fundo-bolhas.webp) center/cover}
+  .cara-professor main{background:url(img/professor-fundo-mesa.webp) center/cover}
+  .cara-cabeleireiro .faixa,.cara-manicure .faixa,.cara-esteticista .faixa,.cara-diarista .faixa,.cara-professor .faixa{background:var(--fundo)}
+  .cara-cabeleireiro .tabs,.cara-manicure .tabs,.cara-esteticista .tabs,.cara-diarista .tabs,.cara-professor .tabs{border-radius:0;box-shadow:none}
+  .cara-cabeleireiro.cena .cr-dir,.cara-manicure.cena .cr-dir,.cara-esteticista.cena .cr-dir,.cara-diarista.cena .cr-dir,.cara-professor.cena .cr-dir{background:color-mix(in srgb,var(--fundo) 96%,transparent);border-radius:26px;padding:20px}
+  .cx-dias{margin:0;padding:2px 0 4px}.cx-dias button{flex-basis:58px}
+  .cara-professor .tabs .lat{color:#FFFBEA}.cara-professor .tabs .lat b{color:#FFC928}
+}
+
+/* tela baixa: a figura encolhe para o botão do dia nunca ficar atrás do menu */
+@media (max-height:700px) and (max-width:899px){.cx-moto{height:134px;border:0;background:none}.cx-moto .cx-fundo{object-fit:contain;object-position:50% 50%;-webkit-mask:linear-gradient(90deg,transparent 22%,#000 32%,#000 68%,transparent 78%);mask:linear-gradient(90deg,transparent 22%,#000 32%,#000 68%,transparent 78%)}.cara-entregador.cena .faixa .num{font-size:72px}.cx-lanche img{height:190px}}

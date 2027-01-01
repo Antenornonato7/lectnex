@@ -46,6 +46,8 @@ insert into public.pro_autorizados (email) values ('ela@gmail.com');
 \i supabase/migrations/0031_business_combinados.sql
 \i supabase/migrations/0032_business_marcar.sql
 \i supabase/migrations/0032_business_marcar.sql
+\i supabase/migrations/0033_business_aprovacao.sql
+\i supabase/migrations/0033_business_aprovacao.sql
 
 create function pg_temp.espera_erro(sql text, rotulo text) returns void language plpgsql as $$
 begin execute sql; raise exception 'FALHOU: % (deveria ser bloqueado)', rotulo;
@@ -235,5 +237,72 @@ set role authenticated; select set_config('request.jwt.claims', '{"sub":"1111111
 select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '1', 'apagar tudo leva o link');
 reset role;
 select pg_temp.espera('select (select count(*) from public.business_vitrines)::text || (select count(*) from public.business_pedidos)::text', '00', 'nenhum link nem pedido sobrou');
+
+-- 8. link de aprovação (migração 0033): quem tem o link responde uma vez; vencido, cancelado ou trocado não mostra preço nem aceita resposta
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_aprovacoes (id, ref, dados) values (''aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'', ''t'', ''{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}'')', 'dono escolher o código do link');
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, dados, vence_em) values (''t'', ''{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}'', now() + interval ''9 years'')', 'dono mudar o prazo do link');
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, dados, resposta) values (''t'', ''{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}'', ''{1,1}'')', 'dono criar link já aprovado');
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, versao, dados) values (''t'', 1, ''{"linhas":[]}'')', 'link sem nenhum preço');
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, versao, dados) values (''t'', 1, ''{}'')', 'link sem a lista de preços');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t1', 1, '{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t2', 1, '{"prof":"encanador","modo":"tudo","de":"Paulo","linhas":[["Visita",6000],["Conserto",18000]]}');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t3', 1, '{"prof":"encanador","modo":"tudo","de":"Paulo","linhas":[["Visita",6000],["Conserto",18000]]}');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t4', 1, '{"prof":"encanador","modo":"tudo","de":"Paulo","linhas":[["Visita",6000],["Conserto",18000]]}');
+select id as a1 from public.business_aprovacoes where ref = 't1' and versao = 1 \gset
+select id as a2 from public.business_aprovacoes where ref = 't2' and versao = 1 \gset
+select id as a3 from public.business_aprovacoes where ref = 't3' and versao = 1 \gset
+select id as a4 from public.business_aprovacoes where ref = 't4' and versao = 1 \gset
+select pg_temp.espera('select bool_and(vence_em = criado_em + interval ''15 days'')::text from public.business_aprovacoes', 'true', 'o link vale 15 dias');
+select pg_temp.espera_erro('update public.business_aprovacoes set resposta = ''{1,1}'', respondido_em = now()', 'dono responder no lugar do cliente');
+select pg_temp.espera_erro('update public.business_aprovacoes set dados = ''{"prof":"encanador","modo":"tudo","de":"Paulo","linhas":[["Visita",6000],["Conserto",18000]]}''', 'dono mudar o preço de um link já mandado');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera_erro('select count(*) from public.business_aprovacoes', 'visitante ler a tabela de aprovações');
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, versao, dados) values (''z'', 1, ''{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}'')', 'visitante criar link');
+select pg_temp.espera('select coalesce(public.lx_aprovacao_ver(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'')::text, ''nada'')', 'nada', 'código errado não mostra nada');
+select pg_temp.espera('select coalesce(public.lx_aprovacao_responder(''bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'', ''{1}'')::text, ''nada'')', 'nada', 'código errado não responde nada');
+select pg_temp.espera(format('select public.lx_aprovacao_ver(%L) ->> ''estado''', :'a1'), 'aberto', 'com o link, o cliente vê os preços sem login');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, ''{1}'')', :'a1'), 'responder só uma das duas peças');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, ''{1,3}'')', :'a1'), 'resposta que não existe');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, ''{1,null}'')', :'a1'), 'peça sem resposta');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, ''{{1,2}}'')', :'a1'), 'resposta fora do formato');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, null)', :'a1'), 'resposta vazia');
+select pg_temp.espera_erro(format('select public.lx_aprovacao_responder(%L, ''{1,2}'')', :'a2'), 'aprovar metade onde a resposta é uma só');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{1,2}'') ->> ''resposta''', :'a1'), '[1, 2]', 'o cliente aprova uma peça e recusa a outra');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{2,2}'', 1) ->> ''resposta''', :'a1'), '[1, 2]', 'a segunda resposta não troca a primeira');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{2,2}'', 2) ->> ''motivo''', :'a2'), '2', 'quem não quis pode dizer o motivo');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"55555555-5555-5555-5555-555555555555","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select count(*)::text from public.business_aprovacoes', '0', 'liberada não vê as aprovações do dono');
+select pg_temp.espera('with d as (update public.business_aprovacoes set cancelado_em = now() returning 1) select count(*)::text from d', '0', 'liberada não cancela link do dono');
+select pg_temp.espera('with d as (delete from public.business_aprovacoes returning 1) select count(*)::text from d', '0', 'liberada não apaga aprovação do dono');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera_erro('insert into public.business_aprovacoes (ref, versao, dados) values (''i'', 1, ''{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}'')', 'intruso criar link de aprovação');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('with d as (update public.business_aprovacoes set cancelado_em = now() where ref in (''t1'', ''t3'') returning 1) select count(*)::text from d', '1', 'o dono cancela o que está aberto; o respondido não muda');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t1', 2, '{"prof":"mecanico","modo":"peca","de":"Oficina","linhas":[["Amortecedor",52000],["Correia",32000]]}');
+insert into public.business_aprovacoes (ref, versao, dados) values ('t4', 2, '{"prof":"encanador","modo":"tudo","de":"Paulo","linhas":[["Visita",6000],["Conserto",18000]]}');
+reset role;
+update public.business_aprovacoes set vence_em = now() - interval '1 second' where ref = 't4' and versao = 2;
+select id as a5 from public.business_aprovacoes where ref = 't4' and versao = 2 \gset
+select id as a6 from public.business_aprovacoes where ref = 't1' and versao = 2 \gset
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+select pg_temp.espera(format('select public.lx_aprovacao_ver(%L) ->> ''estado''', :'a3'), 'cancelado', 'o cliente fica sabendo: cancelado');
+select pg_temp.espera(format('select (public.lx_aprovacao_ver(%L) -> ''dados'' ? ''linhas'')::text', :'a3'), 'false', 'cancelado não mostra preço');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{1,1}'') ->> ''estado''', :'a3'), 'cancelado', 'cancelado não aceita resposta');
+select pg_temp.espera(format('select public.lx_aprovacao_ver(%L) ->> ''estado''', :'a4'), 'trocado', 'o cliente fica sabendo: trocado');
+select pg_temp.espera(format('select (public.lx_aprovacao_ver(%L) -> ''dados'' ? ''linhas'')::text', :'a4'), 'false', 'trocado não mostra preço');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{1,1}'') ->> ''estado''', :'a4'), 'trocado', 'trocado não aceita resposta');
+select pg_temp.espera(format('select public.lx_aprovacao_ver(%L) ->> ''estado''', :'a5'), 'vencido', 'o cliente fica sabendo: vencido');
+select pg_temp.espera(format('select (public.lx_aprovacao_ver(%L) -> ''dados'' ? ''linhas'')::text', :'a5'), 'false', 'vencido não mostra preço');
+select pg_temp.espera(format('select public.lx_aprovacao_responder(%L, ''{1,1}'') ->> ''estado''', :'a5'), 'vencido', 'vencido não aceita resposta');
+select pg_temp.espera(format('select (public.lx_aprovacao_ver(%1$L) ->> ''estado'') || (public.lx_aprovacao_ver(%1$L) ->> ''novo'')', :'a1'), 'respondidotrue', 'preço novo: o aceite antigo continua guardado e avisa que há outro link');
+select pg_temp.espera(format('select public.lx_aprovacao_ver(%L) ->> ''estado''', :'a6'), 'aberto', 'o link novo pede outra resposta');
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal1","amr":[{"method":"oauth"}]}', false);
+select pg_temp.espera('select public.lx_business_apagar_tudo()::text', '6', 'apagar tudo leva os links de aprovação');
+reset role;
 
 \echo TODOS OS TESTES DE SEGURANÇA PASSARAM

@@ -51,7 +51,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         fit: ic('<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>')
     });
     // Lectnex Fit: app de treino separado (/pro/fit/), com o mesmo acesso privado; não carrega dados de mercado
-    const FIT_LINK = c => `<a class="${c}" href="fit/" data-tip="Lectnex Fit" style="text-decoration:none">${I.fit}<span>Lectnex Fit</span></a>`;
+    const FIT_LINK = c => `<a class="${c}" href="fit/" data-tip="Lectnex Fit" aria-label="Lectnex Fit" style="text-decoration:none">${I.fit}<span>Lectnex Fit</span></a>`;
     // Lectnex Business (/pro/business/): em construção, por enquanto só o dono vê a entrada, ao lado do Fit (barra de cima e menu lateral no computador, "Mais" no celular)
     const BIZ_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>';
 
@@ -1958,8 +1958,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $('mv-cod').addEventListener('input', () => {
             clearTimeout(idT);
             idT = setTimeout(async () => {
-                const cod = $('mv-cod').value.trim().toUpperCase(), el = $('mv-id');
-                if (!el || cod === ultimo) return; ultimo = cod;
+                const el = $('mv-id'); if (!el || !$('mv-cod')) return;   // saiu da tela antes de a busca começar
+                const cod = $('mv-cod').value.trim().toUpperCase(); if (cod === ultimo) return; ultimo = cod;
                 if (!cod || DB.ativos.some(a => a.codigo === cod)) { el.textContent = ''; return; }
                 const fam = familiaIsin({ codigo: cod });
                 if (fam) {
@@ -2060,7 +2060,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             f.dataset.edit = m.id; $('mv-tit').textContent = `Editar movimentação · ${a.codigo || ''}`; $('mv-btn').textContent = 'Salvar alteração'; $('mv-cancel').hidden = false;
             $('mv-msg').innerHTML = `<div class="note">Editando o lançamento de ${esc(m.data.split('-').reverse().join('/'))}. Troque o que precisar (a data, por exemplo) e salve.</div>`;
             document.querySelectorAll('tr.editando').forEach(tr => tr.classList.remove('editando')); b.closest('tr').classList.add('editando');
-            f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('mv-data').focus(), 300);
+            f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { const d = $('mv-data'); if (d) d.focus(); }, 300);   // a tela pode ter mudado nesse meio tempo
         });
         $('mv-cancel').onclick = () => render();
         { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('editar'), b = id && [...document.querySelectorAll('[data-edit]')].find(x => x.dataset.edit === id); if (id) history.replaceState(null, '', location.hash.replace(/([?&])editar=[^&]*&?/, '$1').replace(/[?&]$/, '')); if (b) b.click(); }   // veio do "Corrigir" da página Proventos
@@ -2373,10 +2373,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         let h = '';
         const fav = (PREFS.favMods || []).filter(id => MOD[id]);   // atalhos Alt+1 a Alt+9, na ordem em que foram marcados
         if (fav.length) h += `<div class="sec">Favoritos</div><div class="t-itens t-fav">${fav.map((id, i) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}${i < 9 ? ' (Alt+' + (i + 1) + ')' : ''}">${I.estrela}<span>${esc(MOD[id].nome)}</span></button>`).join('')}</div>`;
-        if (a && a.grupos.length && a.id !== 'central') a.grupos.forEach(gid => { const g = GRUPOS.find(x => x.id === gid); if (!g) return; h += `<div class="sec">${esc(NOME_GRUPO_T[gid] || g.nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`; });
-        else if (m.grupo) h += `<div class="sec">${esc(m.grupo.nome)}</div><div class="t-itens">${m.grupo.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
-        h += `<div class="side-fim"><div class="sec">Ferramentas</div>${FERRAM.map(([gid, nome]) => { const g = GRUPOS.find(x => x.id === gid); return g ? `<button class="cat solo ${m.grupo === g ? 'ativo' : ''}" data-go="${prim(g)}" data-tip="${esc(nome)}">${g.ico}<span>${esc(nome)}</span></button>` : ''; }).join('')}<button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
+        // Menu estreito (tela de 1024 a 1279 px, ou recolhido): os módulos são só texto e não cabem em 64 px. Fica um ícone por grupo (.t-grp, que o
+        // pro.css só mostra nessa hora) e os módulos do grupo seguem nas abas da página. Com o menu largo, o ícone some e vale a lista.
+        const grupo = (g, nome) => `<button class="cat solo t-grp ${m.grupo === g ? 'ativo' : ''}" data-go="${m.grupo === g ? atual : prim(g)}" data-tip="${esc(nome)}" aria-label="${esc(nome)}"${m.grupo === g ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(nome)}</span></button><div class="sec">${esc(nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
+        if (a && a.grupos.length && a.id !== 'central') a.grupos.forEach(gid => { const g = GRUPOS.find(x => x.id === gid); if (g) h += grupo(g, NOME_GRUPO_T[gid] || g.nome); });
+        else if (m.grupo) h += grupo(m.grupo, m.grupo.nome);
+        h += `<div class="side-fim"><div class="sec">Ferramentas</div>${FERRAM.map(([gid, nome]) => { const g = GRUPOS.find(x => x.id === gid); return g ? `<button class="cat solo ${m.grupo === g ? 'ativo' : ''}" data-go="${prim(g)}" data-tip="${esc(nome)}" aria-label="${esc(nome)}">${g.ico}<span>${esc(nome)}</span></button>` : ''; }).join('')}<button class="cat recolher" id="side-recolher" data-tip="Expandir menu" aria-label="${PREFS.recolhido ? 'Expandir menu' : 'Recolher menu'}">${I.recolher}<span>Recolher menu</span></button></div>`;
         $('side').innerHTML = h;
         $('app').classList.toggle('na-central', m.id === 'central');
         areasTopo(m);
@@ -2391,11 +2394,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         let h = '';
         if (V2) {
             const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
-            h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
+            h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}" aria-label="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
             if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
             h += FIT_LINK('cat solo');
-            if (PAPEL === 'dono') h += `<a class="cat solo side-biz" href="business/" data-tip="Lectnex Business" style="text-decoration:none">${BIZ_ICO}<span>Lectnex Business</span></a>`;
-            h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu">${I.recolher}<span>Recolher menu</span></button></div>`;
+            if (PAPEL === 'dono') h += `<a class="cat solo side-biz" href="business/" data-tip="Lectnex Business" aria-label="Lectnex Business" style="text-decoration:none">${BIZ_ICO}<span>Lectnex Business</span></a>`;
+            h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu" aria-label="${PREFS.recolhido ? 'Expandir menu' : 'Recolher menu'}">${I.recolher}<span>Recolher menu</span></button></div>`;
             $('side').innerHTML = h; return;
         }
         if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
@@ -2726,9 +2729,11 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         // regra do limite de R$ 20 mil do IR: os botões ficam no aviso do IR do mês e em Configurações
         document.addEventListener('click', e => { const b = e.target.closest('button[data-irdt]'); if (!b) return; const v = b.dataset.irdt; if (v === 'sim' || v === 'nao') PREFS.irDtLimite = v; else delete PREFS.irDtLimite; salvarPrefs(); render(); });
         document.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || !/^Digit[1-9]$/.test(e.code)) return; const id = (PREFS.favMods || [])[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); ir(id); } });
-        // tooltip do menu recolhido (posição fixa, para não ser cortado pela rolagem do menu)
+        // tooltip do menu estreito: recolhido, ou em tela de 1024 a 1279 px, onde ele é sempre estreito (posição fixa, para não ser cortado pela rolagem do menu)
+        const estreito = () => innerWidth >= 1024 && (innerWidth <= 1279 || $('app').classList.contains('recolhido'));
+        const cortado = t => { const s = t.querySelector('span'); return !!s && s.scrollWidth > s.clientWidth + 1; };   // nome que não coube no menu largo ("Consolidação do patrimônio")
         const tip = document.createElement('div'); tip.className = 'side-tip'; tip.hidden = true; document.body.appendChild(tip);
-        $('side').addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t || !$('app').classList.contains('recolhido') || innerWidth <= 860) { tip.hidden = true; return; } const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.top = (r.top + r.height / 2) + 'px'; tip.style.left = (r.right + 10) + 'px'; tip.hidden = false; });
+        $('side').addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t || !(estreito() || cortado(t))) { tip.hidden = true; return; } const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.top = (r.top + r.height / 2) + 'px'; tip.style.left = (r.right + 10) + 'px'; tip.hidden = false; });
         $('side').addEventListener('mouseleave', () => { tip.hidden = true; });
         setInterval(relogio, 30000); relogio();
         document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMais(false); });
