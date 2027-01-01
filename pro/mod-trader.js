@@ -214,7 +214,7 @@
                 ${item('Maior posição', `${maxCt} contrato(s)`, R.contratosMax ? `máximo da mesa: ${R.contratosMax}` : 'sem máximo definido')}
             </div>`}
             <details ${vazio || ctx.cache.mesaAberto ? 'open' : ''} id="mesa-det"><summary class="small">Regras da avaliação</summary>
-                <div class="form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px">
+                <div class="fgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px">
                 ${campos.map(([k, rot, tp, v]) => `<label class="small">${rot}<input data-mesa="${k}" type="${tp}" ${tp === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} value="${v == null ? '' : ctx.esc(String(v))}"></label>`).join('')}
                 </div><p class="small muted" style="margin:6px 0 0">Conta só as operações desta conta${R.inicio ? ` desde ${ctx.dBR(R.inicio)}` : ''}. Os valores são os do Diário (líquidos de custos); a mesa pode calcular um pouco diferente.</p></details></div>`;
     }
@@ -352,7 +352,7 @@
                 put('td-data', pf.data); put('td-ativo', 'WIN'); put('td-mult', 0.2); put('td-dir', pf.direcao); put('td-e', pf.entrada); put('td-st', pf.stop); put('td-al', pf.alvo); put('td-he', pf.hora); put('td-est', pf.estrategia); if (pf.contratos) put('td-q', pf.contratos);
                 ativoVis(); dirVis(); prev(); f.dataset.sinal = pf.id; $('td-tit').textContent = 'Confirmar operação do LECTNEX'; $('td-cancel').hidden = false;
                 $('td-msg').innerHTML = '<div class="note">Entrada, stop, alvo e estratégia vieram do LECTNEX 3.6. Ajuste a entrada real, preencha a <b>saída</b> e grave.</div>';
-                setTimeout(() => { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('td-s').focus(); }, 200);
+                setTimeout(() => { const s = $('td-s'); if (!s) return; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); s.focus(); }, 200);
             }
             document.querySelectorAll('[data-td-mes]').forEach(b => b.onclick = () => { ctx.cache.diarioMes = b.dataset.tdMes; ctx.render(); });
             document.querySelectorAll('[data-td-ed]').forEach(b => b.onclick = () => {
