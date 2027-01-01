@@ -34,6 +34,16 @@
 :is(.cara-tecnico,.cara-encanador,.cara-personal) .dn-tag.ok{background:var(--btn);color:var(--btnTinta)}:is(.cara-tecnico,.cara-encanador,.cara-personal) .dn-tag.al{background:#4A1C12;color:#FFC0AC}
 :is(.cara-tecnico,.cara-encanador,.cara-personal) .chip.ok{background:#12452F;color:#8FF0C0}:is(.cara-tecnico,.cara-encanador,.cara-personal) .chip.al{background:#4A2A0A;color:#FFD09A}
 
+/* o que o cliente respondeu no link, no topo da tela (aprova.js) */
+.nv-resp{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:74px;padding:8px 16px;margin:0 0 10px;border-radius:17px;background:linear-gradient(#0F8A12,#0B700E);background-color:#0D7A10;color:#fff;text-align:left;position:relative;z-index:1}.nv-resp .cx-i{width:50px;height:50px;flex:none;stroke:#fff;stroke-width:3.6}.nv-resp span{border-left:2px solid #ffffff90;padding-left:16px;min-width:0}.nv-resp b{display:block;font:800 clamp(21px,6.6vw,27px)/1.12 Montserrat,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}.nv-resp small{font-size:17px;font-weight:500}.nv-resp.nao{background:#2B2F35;border:1.5px solid #fff5}
+.cara-costureira .nv-resp:not(.nao){background:#55673F;outline:1.5px dashed #E4EBD8;outline-offset:-7px}.cara-costureira .nv-resp{margin:10px 0}
+.nv-verm.meio{justify-content:center;text-align:center}.nv-verm.meio .cx-i{display:none}.nv-verm.meio b{font-size:56px}.nv-verm.meio small{font-size:22px;line-height:1}.nv-verm.meio{padding:10px 20px}.nv-prova.data small{display:block;font-size:18px;font-weight:600}.nv-prova.data b{font-size:clamp(28px,8.6vw,36px)}
+.app .nv-resp~.nv-foto,.app .nv-resp~* .nv-foto{height:clamp(104px,30vw,140px)}.app .nv-resp~.nv-man{height:clamp(190px,54vw,236px)}.cara-encanador .nv-resp~*{margin-top:0}.cara-encanador:has(.nv-resp) .nv-chego{min-height:60px}.cara-encanador:has(.nv-resp) .nv-prec button{min-height:48px}.cara-encanador:has(.nv-resp) .nv-total{min-height:62px}
+.cara-mecanico:has(.nv-resp) .pri{background:#1E2023}.cara-mecanico:has(.nv-resp) .nv-pecas em{border-radius:9px}.cara-mecanico .nv-pecas em.nao{background:#2B2F35}
+.nv-prova.data{background:var(--cartao);color:#22301A;border:1px solid var(--line);outline:0;min-height:80px}.nv-prova.data span{border-left:1.5px solid #22301A80;padding-left:16px}
+.nv-guard{padding:10px 0;border-top:1px solid var(--line)}.nv-guard:first-of-type{border-top:0}.nv-guard p{display:flex;justify-content:space-between;gap:12px}.nv-guard p span:last-child{flex:none}.nv-guard small{color:var(--mut);font-size:16px}
+.nv-ln .toca{text-align:left;min-height:48px;min-width:0;color:inherit}.nv-ln .toca small{text-decoration:underline;text-underline-offset:3px}
+
 /* ================= mecânico: vermelho, grafite e ferramenta ================= */
 .cara-mecanico{--dnf:linear-gradient(135deg,#2B2D31,#141518);--dnc:#1E2023;--dnt:#fff;--dnv:#D9DBDF;--dns:#7A7D84}
 .cara-mecanico main{background:linear-gradient(#F7F8FA,#E4E6EA)}.cara-mecanico .faixa{background:none}
