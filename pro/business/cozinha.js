@@ -66,11 +66,29 @@ function inicio(f) {
   const tit = k => k === 'a' ? 'Passou do dia' : k === h ? 'Hoje' : k === mais(h, 1) ? 'Amanhã, ' + diaCurto(k) : cap(diaLongo(k));
   const ent = encs(f).filter(p => p.ent).sort((a, b) => a.ent < b.ent ? 1 : -1), mes = ent.filter(p => p.ent.slice(0, 7) === h.slice(0, 7));
   const linha = p => `<button class="lin dia" data-a="encVer" data-id="${esc(p.id)}"><span><b>${esc(p.nome)}</b><small>${esc(itensTxt(c, p.itens, w))}${p.hora ? ' · às ' + hh(p.hora) : ''}</small><small>${p.ent ? 'entregue em ' + ddmm(p.ent) : sinalDe(p) > 0 ? p.sp ? 'sinal pago · falta ' + fmt(resto(p)) : 'falta o sinal de ' + fmt(sinalDe(p)) : 'sem sinal'}</small></span><span class="v">${fmt(p.total || 0)} ›</span></button>`;
+  if (f.cara === 'confeitaria' && L.mods.cara) return vitrine(f, {c, w, h, ab, sem, tot, semSinal, grupos, tit, ent, mes, linha});
   return {faixa: `<p class="rot">${cap(w.enc[1])} da semana</p><p class="num">${sem.length}</p><p class="sub">${sem.length ? fmt(tot) + ' · ' + (semSinal ? semSinal + ' sem sinal' : 'sinais em dia') : ab.length ? o(w, 'a próxima é ', 'o próximo é ') + quando(ab[0]) : o(w, 'nenhuma', 'nenhum') + ' nos próximos 7 dias'}</p>${svg(f.menu[0][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="${cap(w.enc[1])}">${grupos.length ? grupos.map((g, i) => `<h2${i ? ' class="sub3"' : ''}>${esc(tit(g.k))}</h2>${g.ps.map(linha).join('')}`).join('') : `<h2>${cap(w.enc[1])}</h2><p class="peq nota">${o(w, 'Nenhuma', 'Nenhum')} ${w.enc[0]} ${o(w, 'anotada', 'anotado')}. Anote ${o(w, 'a primeira', 'o primeiro')}: o custo, o sinal e as compras saem daí.</p>`}</section>
       ${ent.length ? `<section class="cartao" aria-label="Entregues"><h2>Entregues</h2>${ent.slice(0, 3).map(linha).join('')}<p class="peq nota">Neste mês: ${mes.length} ${mes.length === 1 ? 'entregue' : 'entregues'} · ${fmt(mes.reduce((t, p) => t + (p.total || 0), 0))}.</p>${VL() ? VL().atalho(f) : ''}</section>` : ''}
       ${w.por ? `<section class="cartao" aria-label="Preço d${w.lote}"><h2>Preço d${w.lote}</h2>${c.pratos.map(p => `<div class="lin"><span><b>${esc(p.nome)}</b></span><span class="v">${fmt(p.valor)}</span></div>`).join('')}${tabelaBtn(f, w)}<p class="peq nota">Perguntaram quanto é? A tabela sai pronta, com o seu Pix para o sinal.</p></section>` : ''}</div>
       <div class="acoes"><button class="pri" data-a="encNova">Anotar ${w.enc[0]}</button>${L.tira(f)}</div>`};
+}
+// a cara da confeitaria (cara.js): a próxima encomenda na vitrine, quanto custa, quanto cobrar e o que falta fazer com ela
+function vitrine(f, x) {
+  const {c, w} = x, p = x.ab.find(y => y.dia >= x.h) || x.ab[0], nova = pri => `<button class="${pri ? 'pri' : 'sec larga'}" data-a="encNova">${pri ? '' : '+ '}Anotar ${w.enc[0]}</button>`; let v = null, pri = nova(true);
+  if (p) {
+    const its = p.itens.filter(i => i[1] > 0 && receita(c, i[0])).map(i => [receita(c, i[0]), i[1]]), soma = fn => Math.round(its.reduce((t, [r, n]) => t + fn(r) * n / por(w), 0));
+    const partes = [[w.partes[0], soma(r => r.ing.reduce((s, g) => s + custoIng(g), 0)), 0], [w.partes[1], soma(r => r.emb || 0), 1], [w.partes[2], soma(r => r.gas || 0), 2]].filter(y => y[1] > 0), custo = custoDe(c, p.itens, w), sn = sinalDe(p), pede = sn > 0 && !p.sp;
+    const [r0, n0] = its[0] || [], fat = its.length === 1 && r0.rende ? r0.rende * n0 : 0, m = msg(f, p);
+    v = {id: p.id, tit: r0 ? (n0 > 1 ? n0 + ' ' : '') + r0.nome + (its.length > 1 ? ' e mais ' + (its.length - 1) : '') : cap(w.enc[0]), para: 'para ' + primeiro(p.nome), quando: (p.dia < x.h ? 'era para ' : '') + quando(p), custo: custo ? partes : null, total: p.total || 0, sobra: (p.total || 0) - custo,
+      falta: 'Diga em ' + ondeRec(f) + ' o que vai em cada ' + w.um + ': eu mostro quanto custa e quanto sobra.', fatias: fat ? fat + ' ' + w.rende[fat === 1 ? 0 : 1] + ' de ' + fmt((p.total || 0) / fat) : '', estado: sn > 0 ? p.sp ? 'sinal pago · falta ' + fmt(resto(p)) : 'falta o sinal de ' + fmt(sn) : 'sem sinal combinado'};
+    pri = pede && p.av !== x.h || !sn && !p.av ? `<a class="pri" href="${esc(zap(p.tel, m))}" target="_blank" rel="noopener" data-a="encMandou" data-id="${esc(p.id)}">${pede ? 'Mandar preço e pedir sinal' : 'Mandar o preço'}</a>`
+      : `<button class="pri" data-a="encVer" data-id="${esc(p.id)}">${pede ? 'Esperando o sinal: abrir' : p.dia <= x.h ? 'Entregar hoje: abrir' : 'Abrir a ' + w.enc[0]}</button>`;
+  }
+  return L.mods.cara.u.confeitaria(f, {p: v, pri, nova: p ? nova(false) : '', subiu: (c.subiu || []).filter(a => a.recs.some(r => receita(c, r.id))).map(a => a.nome)[0] || '', rot: cap(w.enc[1]) + ' da semana', n: x.sem.length,
+    sub: x.sem.length ? fmt(x.tot) + ' · ' + (x.semSinal ? x.semSinal + ' sem sinal' : 'sinais em dia') : p ? 'a próxima é ' + quando(p) : 'nenhuma nos próximos 7 dias',
+    lista: `${x.grupos.length ? `<section class="cartao" aria-label="${cap(w.enc[1])}">${x.grupos.map((g, i) => `<h2${i ? ' class="sub3"' : ''}>${esc(x.tit(g.k))}</h2>${g.ps.map(x.linha).join('')}`).join('')}</section>` : `<section class="cartao" aria-label="${cap(w.enc[1])}"><p class="peq nota">Nenhuma encomenda anotada. Anote a primeira: o custo, o sinal e as compras saem daí.</p></section>`}
+      ${x.ent.length ? `<section class="cartao" aria-label="Entregues"><h2>Entregues</h2>${x.ent.slice(0, 3).map(x.linha).join('')}<p class="peq nota">Neste mês: ${x.mes.length} ${x.mes.length === 1 ? 'entregue' : 'entregues'} · ${fmt(x.mes.reduce((t, y) => t + (y.total || 0), 0))}.</p>${VL() ? VL().atalho(f) : ''}</section>` : ''}`, tira: L.tira(f)});
 }
 function abrir(p) {
   const s = st(), q = {}; if (p) p.itens.forEach(i => { q[i[0]] = i[1]; });
