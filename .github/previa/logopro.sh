@@ -1,5 +1,5 @@
 # navegadores: chromium webkit
-# Lectnex PRO com dados de demonstração e o Livro de ouro: login, Central e celular (Android e iPhone), antes e depois.
+# Lectnex PRO com dados de demonstração e o Livro com barras: login, Central e celular (Android e iPhone), antes e depois.
 set -e
 bash tests/pro/build-previa.sh "$RUNNER_TEMP/novo" | tail -1
 ( cd "$ANTES" && bash tests/pro/build-previa.sh "$RUNNER_TEMP/velho" | tail -1 )
