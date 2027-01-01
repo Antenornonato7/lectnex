@@ -10,8 +10,6 @@ async function perfil([nome, motor, opt]) {
     const c = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago' }, opt)), p = await c.newPage(), v = (x, m, d) => ver(x, `${nome}: ${m}`, d);
     p.on('pageerror', e => erro(`${nome}: erro na página: ${e.message}`));
     await p.route(/bcb\.gov\.br|brapi\.dev/, r => r.abort());
-    // O robô tira do data/focus.json o ano que passou, e o relógio daqui está parado em 2026: devolve esse ano ao arquivo, com o número do seguinte
-    await p.route('**/data/focus.json*', async r => { const x = await r.fetch(), j = await x.json(); Object.values(j.indicadores || {}).forEach(i => { if (i.byYear && i.byYear[2026] == null && i.byYear[2027] != null) i.byYear[2026] = i.byYear[2027]; }); await r.fulfill({ response: x, json: j }); });
     await p.clock.setFixedTime(new Date('2026-12-30T10:00:00-03:00'));
     // com o relógio em 2026, o Focus guardado também é o daquele dia: o arquivo do site anda com o ano e, desde 01/01/2027, não traz mais 2026
     const fx = (a, b) => ({ date: '2026-12-24', byYear: { 2026: a, 2027: b } });
