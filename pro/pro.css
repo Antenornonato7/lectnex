@@ -20,7 +20,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- marca ---------- */
 .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; letter-spacing: .04em; white-space: nowrap; }
 .brand b { font-weight: 700; } .brand em { font-style: normal; font-weight: 700; color: var(--gold); }
-.brand .brand-logo { width: 25px; height: 28px; flex: none; display: block; }   /* Livro com barras (01/01/2027), gerado por scripts/marca.py */
+.brand .brand-logo { width: 25px; height: 28px; flex: none; display: block; stroke: none; }   /* Livro com barras (01/01/2027), gerado por scripts/marca.py */
 .brand-sep { width: 1px; height: 22px; background: var(--line2); margin: 0 10px; }
 .brand-pt { font: 500 12px var(--sans); letter-spacing: .28em; color: var(--muted); }
 
