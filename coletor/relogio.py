@@ -64,11 +64,11 @@ def pregao_hoje():
         from ultimo_pregao import feriados
         if AGORA.date().isoformat() in feriados():
             return False
-    except Exception:
-        pass
+    except Exception as ex:   # 01/01/2027: o arquivo da regra não vinha no checkout, e o feriado passou por dia de pregão
+        print(f'::warning::Relógio sem a regra de feriados da B3 ({ex.__class__.__name__}); vale só o que o calendário diz')
     try:
         cal = json.load(open('data/calendario.json', encoding='utf-8'))
-        return not any(e.get('data') == AGORA.date().isoformat() and 'B3 fechada' in (e.get('evento') or '') for e in cal.get('eventos', []))
+        return not any(e.get('data') == AGORA.date().isoformat() and ('B3 fechada' in (e.get('evento') or '') or e.get('tipo') == 'feriado-b3') for e in cal.get('eventos', []))
     except Exception:
         return True
 

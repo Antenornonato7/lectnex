@@ -42,7 +42,7 @@ def feriados():
         pass
     try:
         cal = json.load(open(os.path.join(RAIZ, 'data/calendario.json'), encoding='utf-8')).get('eventos', [])
-        f |= {e['data'] for e in cal if 'B3 fechada' in (e.get('evento') or '')}
+        f |= {e['data'] for e in cal if 'B3 fechada' in (e.get('evento') or '') or e.get('tipo') == 'feriado-b3'}
     except Exception:
         pass
     return f

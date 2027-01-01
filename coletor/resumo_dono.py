@@ -204,7 +204,9 @@ def radar():
 def main():
     cal = ler('data/calendario.json') or {}
     eventos = cal.get('eventos', [])
-    feriado = any(ev.get('data') == HOJE.isoformat() and 'B3 fechada' in (ev.get('evento') or '') for ev in eventos)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+    from ultimo_pregao import feriados
+    feriado = HOJE.isoformat() in feriados()
     pregao = HOJE.weekday() < 5 and not feriado
 
     L = [f'📋 <b>Resumo do dia · {DIAS[HOJE.weekday()]} {HOJE:%d/%m}</b>' + (' <i>(teste)</i>' if TESTE else '')]

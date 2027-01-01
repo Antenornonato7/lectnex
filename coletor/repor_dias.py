@@ -84,8 +84,7 @@ def repor(dia, ind, placar):
 
 
 def main():
-    cal = ler('data/calendario.json', {})
-    fechados = {e.get('data') for e in cal.get('eventos', []) if 'B3 fechada' in (e.get('evento') or '')}
+    fechados = F.sem_pregao()   # a regra da B3, e não só o calendário, que esquece o feriado depois que ele passa
     ind = ler('data/dias/indice.json', {'dias': []})
     placar = ler('data/placar-termometro.json', {'dias': []})
     dias = faltando(ind, fechados)

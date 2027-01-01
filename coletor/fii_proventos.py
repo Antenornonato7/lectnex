@@ -4,7 +4,7 @@ Grava data/fii-proventos.json, usado pelo Lectnex PRO para SUGERIR o rendimento 
 (cotas na data com × valor por cota). O arquivo não tem nada do usuário: é a lista pública de rendimentos por fundo.
 Fonte: B3, página de fundos listados (composição do IFIX + rendimentos de cada fundo). Só biblioteca padrão do Python.
 """
-import base64, json, os, sys, time, urllib.request
+import base64, json, os, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BRT = timezone(timedelta(hours=-3))
@@ -12,15 +12,43 @@ SAIDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B3 = 'https://sistemaswebb3-listados.b3.com.br'
 UA = {'User-Agent': 'Mozilla/5.0 (lectnex-coletor; site educacional)'}
 MAX = 18  # últimos anúncios por fundo
+DIAS_MANUTENCAO = 4   # cobre um feriado prolongado
 
 
 def b64(o):
     return base64.b64encode(json.dumps(o, separators=(',', ':')).encode()).decode()
 
 
+class Manutencao(Exception):
+    """A B3 tirou o sistema do ar para manutenção programada (ela mesma diz isso na resposta)."""
+
+
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as ex:
+        # virada de 2026 para 2027: a resposta era 403, mas a página dizia "Sistema indisponível devido à manutenção programada"
+        if 'manutenção programada' in ex.read(20000).decode('utf-8', 'replace').lower():
+            raise Manutencao() from None
+        raise
+
+
+def rodar(main, saida):
+    """Roda a coleta. Manutenção programada da B3 não é falha enquanto o arquivo guardado tiver até DIAS_MANUTENCAO dias;
+    passando disso, falha e o Relógio avisa. Qualquer outra recusa continua sendo falha na hora."""
+    try:
+        main()
+    except Manutencao:
+        try:
+            feito = datetime.fromisoformat(json.load(open(saida, encoding='utf-8'))['atualizado_em'])
+            dias = (datetime.now(BRT) - feito).total_seconds() / 86400
+        except Exception:
+            feito, dias = None, 999
+        quando = f'{feito:%d/%m às %H:%M}' if feito else 'sem arquivo guardado'
+        if dias > DIAS_MANUTENCAO:
+            print(f'::error::B3 em manutenção programada e dados parados há mais de {DIAS_MANUTENCAO} dias (última coleta: {quando})'); sys.exit(1)
+        print(f'::warning::B3 em manutenção programada; seguem valendo os dados de {quando}')
 
 
 def data_iso(s):
@@ -58,6 +86,8 @@ def main():
                     evs.append({'com': com, 'pag': pag, 'valor': round(val, 8), 'ref': (d.get('relatedTo') or '').strip(), 'tipo': (d.get('label') or '').strip().lower()})
             evs.sort(key=lambda e: e['com'], reverse=True)
             fundos[cod] = evs[:MAX]
+        except Manutencao:
+            raise
         except Exception as e:
             falhas.append(f'{cod}: {e}')
             if cod in antigo:
@@ -74,4 +104,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    rodar(main, SAIDA)

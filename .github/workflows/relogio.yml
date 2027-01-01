@@ -40,6 +40,7 @@ jobs:
           sparse-checkout: |
             coletor
             data/calendario.json
+            scripts/ultimo_pregao.py
           sparse-checkout-cone-mode: false
       - name: Disparar o que está devido
         id: disparar

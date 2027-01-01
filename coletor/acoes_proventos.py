@@ -15,7 +15,7 @@ import json, os, re, sys, time
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fii_proventos import B3, BRT, b64, data_iso, get
+from fii_proventos import B3, BRT, Manutencao, b64, data_iso, get, rodar
 
 SAIDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'acoes-proventos.json')
 DIAS = 400           # guarda os eventos com data com nos últimos ~13 meses e os que ainda vão pagar
@@ -75,6 +75,8 @@ def main():
             if not linhas:
                 sem += [c for c in codigos if c[:4] == emp]
             acoes.update(eventos(emp, linhas, hoje))
+        except Manutencao:
+            raise
         except Exception as e:
             falhas.append(f'{emp}: {e}')
             acoes.update({c: v for c, v in antigo.get('acoes', {}).items() if c[:4] == emp})
@@ -91,4 +93,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    rodar(main, SAIDA)

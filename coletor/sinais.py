@@ -43,9 +43,9 @@ def variacao(sym):
     if not dia or not intra:
         return None
     hoje = dt.datetime.now(NY).date()
-    fech = [(dt.datetime.fromtimestamp(t, NY).date(), c) for t, c in zip(dia['timestamp'], dia['indicators']['quote'][0]['close']) if c is not None]
+    fech = [(dt.datetime.fromtimestamp(t, NY).date(), c) for t, c in zip(dia.get('timestamp') or [], dia['indicators']['quote'][0].get('close') or []) if c is not None]
     ant = [c for d, c in fech if d < hoje]
-    ult = [c for c in intra['indicators']['quote'][0]['close'] if c is not None]
+    ult = [c for c in intra['indicators']['quote'][0].get('close') or [] if c is not None]   # bolsa fechada hoje: o Yahoo manda sem preços
     if not ant or not ult:
         return None
     return round((ult[-1] / ant[-1] - 1) * 100, 2)

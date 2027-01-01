@@ -292,6 +292,13 @@ def texto_antes_depois(ad):
     return l
 
 
+def sem_pregao():
+    """Feriados da B3 pela regra do site e pelo calendário (scripts/ultimo_pregao.py)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+    from ultimo_pregao import feriados
+    return feriados()
+
+
 def main():
     cot = ler('data/cotacoes.json') or {}
     ibov = next((x for x in cot.get('itens', []) if x.get('ticker') == 'IBOV'), None)
@@ -299,7 +306,7 @@ def main():
     if ibov and ibov.get('hora'):
         dia_ibov = dt.datetime.fromisoformat(ibov['hora'].replace('Z', '+00:00')).astimezone(BRT).date()
     cal0 = ler('data/calendario.json') or {}
-    feriado = any(e.get('data') == hoje.isoformat() and 'B3 fechada' in (e.get('evento') or '') for e in cal0.get('eventos', []))
+    feriado = hoje.isoformat() in sem_pregao()
     if (hoje.weekday() >= 5 or feriado) and not FORCAR:
         tg.note('notice', 'Hoje não tem pregão na B3; fechamento não enviado.')
         return
