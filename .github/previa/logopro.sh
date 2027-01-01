@@ -1,27 +1,33 @@
-# navegadores: chromium
-# Lectnex PRO com dados de demonstração: três ideias de logo no cabeçalho, no computador e no celular.
+# navegadores: chromium webkit
+# Lectnex PRO com dados de demonstração e o Livro de ouro: login, Central e celular (Android e iPhone), antes e depois.
 set -e
-bash tests/pro/build-previa.sh "$RUNNER_TEMP/pro" | tail -1
-( cd "$RUNNER_TEMP/pro" && python3 -m http.server 8773 >/dev/null 2>&1 & )
+bash tests/pro/build-previa.sh "$RUNNER_TEMP/novo" | tail -1
+( cd "$ANTES" && bash tests/pro/build-previa.sh "$RUNNER_TEMP/velho" | tail -1 )
+for d in novo velho; do cp pro/offline.html "$RUNNER_TEMP/$d/"; done
+( cd "$RUNNER_TEMP/novo" && python3 -m http.server 8773 >/dev/null 2>&1 & )
+( cd "$RUNNER_TEMP/velho" && python3 -m http.server 8774 >/dev/null 2>&1 & )
+( python3 -m http.server 8775 >/dev/null 2>&1 & )
+( cd "$ANTES" && python3 -m http.server 8776 >/dev/null 2>&1 & )
 sleep 2
 cat > "$RUNNER_TEMP/p.cjs" <<'J'
-const { chromium } = require('playwright'); const fs = require('fs');
+const { chromium, webkit, devices } = require('playwright');
 (async () => {
-  const b = await chromium.launch(); const S = process.env.SAIDA;
-  for (const [tela, vp, dpr] of [['pc', { width: 1280, height: 800 }, 2], ['cel', { width: 390, height: 844 }, 3]]) {
-    const c = await b.newContext({ viewport: vp, deviceScaleFactor: dpr, isMobile: tela === 'cel', hasTouch: tela === 'cel', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
-    const p = await c.newPage(); p.on('pageerror', e => console.log('erro', e.message));
-    await p.goto('http://localhost:8773/index.html#/visao', { waitUntil: 'load' });
-    await p.waitForSelector('#app:not([hidden])', { timeout: 20000 }).catch(() => console.log('sem #app')); await p.waitForTimeout(4000);
-    await p.screenshot({ path: `${S}/pro-${tela}-0.png` });
-    for (const n of [1, 2, 3]) {
-      const svg = fs.readFileSync(`.github/previa/${n}.svg`, 'utf8');
-      const q = await p.evaluate(s => { let q = 0; document.querySelectorAll('.brand').forEach(e => { const a = e.querySelector('.brand-bars, .lg-novo'); if (!a) return; const d = document.createElement('span'); d.className = 'lg-novo'; d.style.cssText = 'display:inline-flex;width:28px;height:28px;flex:none'; d.innerHTML = s; d.firstElementChild.style.cssText = 'width:28px;height:28px;display:block'; a.replaceWith(d); q++; }); return q; }, svg);
-      console.log(tela, n, q); await p.screenshot({ path: `${S}/pro-${tela}-${n}.png` });
-    }
+  const S = process.env.SAIDA, C = await chromium.launch(), W = await webkit.launch();
+  const T = [['pc', C, { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }], ['android', C, devices['Pixel 7']], ['iphone', W, devices['iPhone 14']]];
+  await Promise.all(T.flatMap(([tela, b, dev]) => [['depois', 8773, 8775], ['antes', 8774, 8776]].map(async ([n, demo, real]) => {
+    const c = await b.newContext({ ...dev, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
+    const p = await c.newPage(); p.on('pageerror', e => console.log('erro', tela, n, e.message));
+    await p.goto(`http://localhost:${demo}/index.html#/central`, { waitUntil: 'load' });
+    await p.waitForSelector('#app:not([hidden])', { timeout: 20000 }).catch(() => console.log('sem #app', tela, n)); await p.waitForTimeout(4000);
+    await p.screenshot({ path: `${S}/central-${tela}-${n}.png` });
+    if (n === 'depois') console.log(tela, JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.brand-logo')].map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, Math.round(r.y)]; }))), 'vaza', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth));
+    if (n === 'depois' && tela === 'pc') for (const t of ['claro', 'ouro']) { await p.goto(`http://localhost:${demo}/index.html?tema=${t}#/visao`); await p.reload(); await p.waitForTimeout(3000); await p.screenshot({ path: `${S}/tema-${t}.png`, clip: { x: 0, y: 0, width: 1280, height: 200 } }); }
+    await p.goto(`http://localhost:${real}/pro/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(2500);
+    await p.screenshot({ path: `${S}/login-${tela}-${n}.png` });
+    await p.goto(`http://localhost:${real}/pro/offline.html`); await p.waitForTimeout(500); if (tela !== 'pc') await p.screenshot({ path: `${S}/offline-${tela}-${n}.png` });
     await c.close();
-  }
-  await b.close();
+  })));
+  await C.close(); await W.close();
 })().catch(e => { console.error(e); process.exit(1); });
 J
 NODE_PATH=$PWD/node_modules node "$RUNNER_TEMP/p.cjs"
