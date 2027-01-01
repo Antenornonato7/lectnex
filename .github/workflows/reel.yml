@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tipo:
-        description: 'dia ou semana'
+        description: 'dia, semana ou amostras (formatos novos do mês, só nas branches redes/formatos-AAAA-MM)'
         type: choice
-        options: [dia, semana]
+        options: [dia, semana, amostras]
         default: dia
       data:
         description: 'Data AAAA-MM-DD (vazio = hoje)'
@@ -34,4 +34,4 @@ jobs:
         run: |
           pip install -q pillow==12.0.0 numpy || pip install -q pillow numpy
           command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
-          python3 scripts/reel_enviar.py "$TIPO" "$DATA"
+          if [ "$TIPO" = amostras ]; then python3 scripts/amostras_do_mes.py; else python3 scripts/reel_enviar.py "$TIPO" "$DATA"; fi

@@ -2,7 +2,8 @@
 sinal no resultado e um sobe-som curto na chamada final.
 trilha(segundos, pops=[t...], sinal=t, final=t, saida='trilha.wav', estilo=None)  ·  juntar(video, wav) põe o áudio no MP4 (AAC).
 
-Estilos: 'lofi' (82 BPM, acordes de sétima, chiado de vinil), 'tensao' (pulso de mercado, 120 BPM, para dias de movimento forte:
+Estilos: 'marimba' (96 BPM, malho de marimba em pentatônica maior, chocalho e baixo redondo: claro e leve, estilo de janeiro/2027),
+'lofi' (82 BPM, acordes de sétima, chiado de vinil), 'tensao' (pulso de mercado, 120 BPM, para dias de movimento forte:
 estilo_do_dia escolhe sozinho) e 'batida' (a trilha original, 100 BPM).
 O estilo muda de tempos em tempos (combinado em 19/11/2026: o áudio troca junto com os formatos, todo mês). Para trocar:
 acrescente o mês em ESTILO_DO_MES. TRILHA_ESTILO no ambiente força um estilo (teste).
@@ -14,7 +15,7 @@ import wave
 import numpy as np
 
 SR = 44100
-ESTILO_DO_MES = {'2026-11': 'lofi', '2026-12': 'lofi'}
+ESTILO_DO_MES = {'2026-11': 'lofi', '2026-12': 'lofi', '2027-01': 'marimba'}
 PADRAO = 'lofi'
 nota = lambda m: 440 * 2 ** ((m - 69) / 12)
 
@@ -25,7 +26,7 @@ def _env(n, ataque=0.005, queda=0.2):
 
 
 def _por(buf, t, som, ganho=1.0):
-    i = int(t * SR)
+    i = max(0, int(t * SR))
     if i >= len(buf):
         return
     j = min(len(buf), i + len(som))
@@ -86,6 +87,55 @@ def _lofi(seg, pops, sinal, final, rng, semente):
     return b
 
 
+def _malho(f, dur, brilho=1.0):
+    """Nota de marimba em FM simples: portadora f, moduladora 4×f que some rápido (o "toc" da baqueta), queda de ~0,5 s."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    ind = 2.2 * brilho * np.exp(-t * 28)
+    return np.sin(2 * np.pi * f * t + ind * np.sin(2 * np.pi * 4 * f * t)) * _env(n, 0.001, 0.45) + 0.25 * np.sin(2 * np.pi * 3 * f * t) * _env(n, 0.001, 0.08)
+
+
+def _marimba(seg, pops, sinal, final, rng, semente):
+    """96 BPM: arpejo de marimba em semicolcheias (pentatônica maior de Ré), baixo redondo na cabeça do compasso, chocalho no
+    contratempo e palmas leves no 2 e no 4. Pops = nota aguda; sinal = acorde de marimba; final = subida de arpejo."""
+    n = int(seg * SR)
+    b = np.zeros(n)
+    bt = 60 / 96
+    graus = [(50, [62, 66, 69, 74, 69, 66, 64, 66]), (47, [62, 66, 71, 74, 71, 66, 62, 64]),
+             (43, [62, 67, 71, 74, 71, 67, 66, 64]), (45, [61, 64, 69, 73, 69, 64, 66, 69])]   # D  Bm  G  A
+    rot = semente % 4
+    for k in range(int(seg / (bt * 4)) + 1):
+        raiz, arp = graus[(k + rot) % 4]
+        t0 = k * bt * 4
+        bn = int(bt * 3 * SR)
+        btt = np.arange(bn) / SR
+        _por(b, t0, (np.sin(2 * np.pi * nota(raiz - 12) * btt) + 0.2 * np.sin(4 * np.pi * nota(raiz - 12) * btt)) * _env(bn, 0.01, 0.9), 0.32)
+        for i in range(16):
+            if i % 2 and rng.random() < 0.35:
+                continue
+            _por(b, t0 + i * bt / 4 + rng.normal(0, 0.004), _malho(nota(arp[i % 8]), 0.5, 0.7 + 0.3 * (i % 4 == 0)), 0.11 if i % 4 else 0.15)
+    hn = int(0.05 * SR)
+    chq = np.diff(np.concatenate([[0], rng.standard_normal(hn)])) * _env(hn, 0.004, 0.02)
+    cn = int(0.12 * SR)
+    palma = _lp(rng.standard_normal(cn), 0.5) * _env(cn, 0.001, 0.04)
+    for i in range(int(seg / bt) + 1):
+        if i * bt < 0.4:
+            continue
+        _por(b, i * bt + bt / 2, chq, 0.10)
+        _por(b, i * bt + bt / 4 * 3, chq, 0.05)
+        if i % 2:
+            _por(b, i * bt, palma, 0.12)
+    for p in pops:
+        _por(b, p, _malho(nota(86), 0.5, 1.2), 0.22)
+    if sinal is not None:
+        for m in (74, 78, 81, 86):
+            _por(b, sinal, _malho(nota(m), 0.9, 1.1), 0.12)
+    if final is not None:
+        for i, m in enumerate((62, 66, 69, 74, 78, 81)):
+            _por(b, final + i * bt / 4, _malho(nota(m), 0.7), 0.14)
+    return b
+
+
 def _tensao(seg, pops, sinal, final, rng):
     """Pulso de mercado: baixo em colcheias a 120 BPM, bumbo seco e sobe-som antes do resultado (dias de movimento forte)."""
     n = int(seg * SR)
@@ -134,6 +184,8 @@ def trilha(seg, pops=(), sinal=None, final=None, saida='trilha.wav', bpm=100, se
     rng = np.random.default_rng(semente)
     if estilo == 'lofi':
         return _salvar(_lofi(seg, pops, sinal, final, rng, semente), saida)
+    if estilo == 'marimba':
+        return _salvar(_marimba(seg, pops, sinal, final, rng, semente), saida)
     if estilo == 'tensao':
         return _salvar(_tensao(seg, pops, sinal, final, rng), saida)
     buf = np.zeros(n)
