@@ -12,7 +12,12 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
         p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errs.push(m.text()); });
         await p.clock.install({ time: new Date(AGORA) });
         await M.instalar(ctx, p, { agoraMs: AGORA });
-        await p.goto(BASE + '/pro/?tema=ouro#/' + rota); await p.clock.runFor(2500); await p.waitForTimeout(600);
+        await p.goto(BASE + '/pro/?tema=ouro#/' + rota); await p.clock.runFor(2500);
+        // Pronta = tela montada com os dados (.pg-tit não existe no esqueleto) e, no Mercado e no Trading Desk, o gráfico principal desenhado.
+        // Até 31/12/2026 era só uma pausa de 600 ms: em máquina ocupada a conferência pegava a tela ainda vazia ("market 412px sem Monitor Intermercados").
+        await p.waitForSelector('#app:not([hidden]) #main .pg-tit', { state: 'attached', timeout: 20000 }).catch(() => { });
+        if (rota === 'market' || rota === 'desk') await p.waitForSelector('#main .d-graf', { state: 'attached', timeout: 20000 }).catch(() => { });
+        await p.waitForTimeout(600);
         return { ctx, p, errs };
     }
     const vazaX = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

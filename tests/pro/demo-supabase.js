@@ -120,6 +120,17 @@
         const n = { id: uuid(), vitrine: v.id, user_id: 'demo', dia: a.p_dia, ini: a.p_ini, min: dur, servico: String(s[0]).slice(0, 80), valor: s[2] || 0, nome: nomeC, tel, estado: 'pedido', criado_em: new Date().toISOString(), decidido_em: null };
         P.push(n); lsPor('business_pedidos', P); return { data: { id: n.id, estado: 'pedido', dia: n.dia, ini: n.ini, min: n.min, servico: n.servico, nome: n.nome }, error: null };
     }
+    // Business, link de aprovação: mesmas regras da migração 0033
+    function aprovaRpc(nome, a) {
+        const T = lsLer('business_aprovacoes'), c = T.find(x => x.id === a.p_id); if (!c) return { data: null, error: null };
+        const novo = T.some(n => n.ref === c.ref && n.versao > c.versao), est = () => c.respondido_em ? 'respondido' : novo ? 'trocado' : c.cancelado_em ? 'cancelado' : Date.parse(c.vence_em) <= Date.now() ? 'vencido' : 'aberto';
+        if (nome === 'lx_aprovacao_responder' && est() === 'aberto') {
+            const r = a.p_resp; if (!Array.isArray(r) || r.length !== c.dados.linhas.length || r.some(x => x !== 1 && x !== 2) || (c.dados.modo === 'tudo' && r.includes(1) && r.includes(2))) return { data: null, error: { code: '22023', message: 'resposta inválida' } };
+            c.resposta = r; c.motivo = r.includes(1) || ![1, 2, 3].includes(a.p_motivo) ? null : a.p_motivo; c.respondido_em = new Date().toISOString(); lsPor('business_aprovacoes', T);
+        }
+        const e = est(), d = c.dados;
+        return { data: e === 'aberto' || e === 'respondido' ? { estado: e, dados: d, versao: c.versao, vence_em: c.vence_em, resposta: c.resposta, motivo: c.motivo, respondido_em: c.respondido_em, novo } : { estado: e, dados: { prof: d.prof, de: d.de, nome: d.nome, art: d.art, fone: d.fone } }, error: null };
+    }
     function consulta(tabela) {
         const st = { tabela, filtros: [], op: 'select', dados: null, uma: false, ordem: [] };
         const exec = () => {
@@ -134,6 +145,14 @@
                 if (st.op === 'insert') { if (new URLSearchParams(location.search).get('semlink')) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.business_vitrines' in the schema cache" } }; const n = Object.assign({ id: uuid(), user_id: 'demo', ativo: true, atualizado_em: agora, criado_em: agora }, st.dados); T.push(n); lsPor(tabela, T); return { data: st.uma ? n : [n], error: null }; }
                 if (st.op === 'update') { T.filter(casa).forEach(x => Object.assign(x, st.dados, tabela === 'business_vitrines' ? { atualizado_em: agora } : { decidido_em: agora })); lsPor(tabela, T); return { data: null, error: null }; }
                 if (st.op === 'delete') { const sai = T.filter(casa).map(x => x.id); lsPor(tabela, T.filter(x => !casa(x))); if (tabela === 'business_vitrines') lsPor('business_pedidos', lsLer('business_pedidos').filter(p => !sai.includes(p.vitrine))); return { data: null, error: null }; }
+                return { data: T.filter(casa), error: null };
+            }
+            if (tabela === 'business_aprovacoes') {
+                const T = lsLer(tabela), casa = x => st.filtros.every(([k, v]) => k === 'user_id' || String(x[k]) === String(v)), agora = new Date().toISOString();
+                if (new URLSearchParams(location.search).get('semaprova')) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.business_aprovacoes' in the schema cache" } };
+                if (st.op === 'insert') { if (T.some(x => x.ref === st.dados.ref && x.versao === st.dados.versao)) return { data: null, error: { code: '23505', message: 'duplicate key' } }; const n = Object.assign({ id: uuid(), resposta: null, motivo: null, respondido_em: null, cancelado_em: null, criado_em: agora, vence_em: new Date(Date.now() + 15 * 864e5).toISOString() }, st.dados); T.push(n); lsPor(tabela, T); return { data: st.uma ? n : [n], error: null }; }
+                if (st.op === 'update') { T.filter(x => casa(x) && !x.respondido_em).forEach(x => Object.assign(x, st.dados)); lsPor(tabela, T); return { data: null, error: null }; }
+                if (st.op === 'delete') { lsPor(tabela, T.filter(x => !casa(x))); return { data: null, error: null }; }
                 return { data: T.filter(casa), error: null };
             }
             const T = DB[tabela] = DB[tabela] || [];
@@ -165,11 +184,11 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() { } } } }),
                     mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1', nextLevel: TELA === 'mfa' ? 'aal2' : 'aal1' } }), listFactors: async () => ({ data: { totp: TELA === 'mfa' ? [{ id: 'demo', status: 'verified' }] : [] } }), enroll: async () => ({ error: { message: 'indisponível na demonstração' } }) }
                 },
-                rpc: async (nome, args) => nome.startsWith('lx_marcar_') ? marcarRpc(nome, args || {}) : nome === 'lx_combinado_ver' || nome === 'lx_combinado_aceitar' ? (() => {
+                rpc: async (nome, args) => nome.startsWith('lx_marcar_') ? marcarRpc(nome, args || {}) : nome.startsWith('lx_aprovacao_') ? aprovaRpc(nome, args || {}) : nome === 'lx_combinado_ver' || nome === 'lx_combinado_aceitar' ? (() => {
                     const T = cmbLer(), c = T.find(x => x.id === (args || {}).p_id); if (!c) return { data: null, error: null };
                     if (nome === 'lx_combinado_aceitar' && !c.aceito_em) { c.aceito_em = new Date().toISOString(); c.aceito_por = String(args.p_nome || '').replace(/\s+/g, ' ').trim().slice(0, 60); cmbPor(T); }
                     return { data: nome === 'lx_combinado_ver' ? { dados: c.dados, versao: c.versao, aceito_em: c.aceito_em, aceito_por: c.aceito_por, atual: !T.some(n => n.ref === c.ref && n.versao > c.versao) } : { aceito_em: c.aceito_em, aceito_por: c.aceito_por }, error: null };
-                })() : ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], cmbPor([]), lsPor('business_vitrines', []), lsPor('business_pedidos', []), 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
+                })() : ({ data: nome === 'lx_registrar_acesso' ? TELA !== 'negado' : nome === 'lx_business' ? PAPEL === 'dono' : nome === 'lx_business_apagar_tudo' ? (DB.business_dados = [], cmbPor([]), lsPor('business_vitrines', []), lsPor('business_pedidos', []), lsPor('business_aprovacoes', []), 1) : nome === 'lx_papel' ? PAPEL : nome === 'pro_ia_pregoes' ? [{ dia: ULT, resposta: 'Exemplo de resumo guardado: o Ibovespa recuou com cautela antes do payroll e o dólar subiu acompanhando os juros americanos.', modelo: 'gemini-3.5-flash-lite (prévia)' }] : null, error: null }),
                 from: t => consulta(t),
                 functions: {
                     invoke: async (nome, { body } = {}) => {
