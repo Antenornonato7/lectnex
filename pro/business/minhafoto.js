@@ -7,6 +7,8 @@
 const {esc, svg, ui, A} = L, OB = () => L.mods.obra && L.mods.obra.u, redesenha = () => L.mods.camera.u.redesenha();
 // por profissão: o título, a dica do encaixe e a proporção do lugar da foto (largura ÷ altura)
 const ONDE = {
+  mecanico: ['A sua oficina aqui', 'O carro no elevador ou a fachada. Evite mostrar a placa.', 1.5], pintor: ['A parede que você pintou', 'De frente e com luz, a cor aparece melhor.', 1.5],
+  encanador: ['O seu serviço aqui', 'A pia, o registro ou a bancada de ferramentas.', 1.5], personal: ['O seu treino aqui', 'Você ou o espaço. Aluno só aparece se deixou.', 1],
   cabeleireiro: ['O seu trabalho aqui', 'Mostre o cabelo. De costas, sem rosto, já fica bonito.', 0.8],
   manicure: ['A unha que você fez aqui', 'Deixe só a mão no quadro.', 0.92],
   esteticista: ['O seu espaço aqui', 'Mostre a sala ou os produtos, não a cliente.', 0.86],

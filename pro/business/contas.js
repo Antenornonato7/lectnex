@@ -24,7 +24,9 @@ function resumo(f) { const l = doMes(f, esteMes()), pg = l.filter(x => x.pago !=
 const quando = x => { const n = faltam(x.vence); return n < -1 ? 'venceu há ' + -n + ' dias' : n === -1 ? 'venceu ontem' : n === 0 ? 'vence hoje' : n === 1 ? 'vence amanhã' : 'vence em ' + n + ' dias'; };
 
 /* ---------- a lista e o formulário ---------- */
-const SUG = {barbeiro: ['Aluguel da cadeira', 'Luz', 'Internet', 'Produtos'], pedreiro: ['Aluguel do andaime', 'Parcela da ferramenta', 'Combustível', 'Celular'], confeitaria: ['Gás', 'Luz', 'Internet', 'Embalagens'],
+const SUG = {mecanico: ['Aluguel da oficina', 'Luz', 'Peças', 'Internet'], sobrancelha: ['Aluguel da sala', 'Fios e cola', 'Luz', 'Internet'], pintor: ['Celular', 'Combustível', 'Parcela da ferramenta', 'INSS'], tecnico: ['Aluguel do ponto', 'Internet', 'Luz', 'Peças'], costureira: ['Luz', 'Parcela da máquina', 'Internet', 'Aviamentos'],
+  encanador: ['Combustível', 'Celular', 'Parcela da ferramenta', 'INSS'], ar: ['Combustível', 'Parcela da ferramenta', 'Celular', 'INSS'], cuidador: ['INSS', 'Passagem', 'Celular', 'Curso'], cosmeticos: ['Boleto do pedido', 'Celular', 'Internet', 'Sacolas'], personal: ['Academia', 'Registro profissional', 'Celular', 'Internet'],
+  barbeiro: ['Aluguel da cadeira', 'Luz', 'Internet', 'Produtos'], pedreiro: ['Aluguel do andaime', 'Parcela da ferramenta', 'Combustível', 'Celular'], confeitaria: ['Gás', 'Luz', 'Internet', 'Embalagens'],
   cabeleireiro: ['Aluguel do salão', 'Luz', 'Água', 'Produtos'], manicure: ['Aluguel do espaço', 'Esmaltes', 'Luz', 'Internet'], esteticista: ['Aluguel da sala', 'Produtos', 'Luz', 'Lavanderia'], motorista: ['Parcela do carro', 'Seguro', 'Celular', 'INSS'],
   entregador: ['Parcela da moto', 'Seguro', 'Celular', 'INSS'], frete: ['Parcela do caminhão', 'Seguro', 'Estacionamento', 'Celular'], eletricista: ['Celular', 'Parcela da ferramenta', 'Combustível', 'INSS'], diarista: ['INSS', 'Passagem', 'Celular', 'Produtos'],
   marmita: ['Gás', 'Luz', 'Embalagens', 'Celular'], roupas: ['Fornecedor', 'Internet', 'Celular', 'Embalagens'], professor: ['Internet', 'Aluguel da sala', 'Material', 'Celular'], salgados: ['Gás', 'Luz', 'Embalagens', 'Óleo'], lanches: ['Aluguel do ponto', 'Gás', 'Luz', 'Maquininha']};
@@ -57,7 +59,7 @@ function sugere(f) { const r = resumo(f), livre = x => x && !H().adiado(f, x.k) 
 /* ---------- a linha do ritmo ---------- */
 // pontos: o que já tinha sobrado no fim de cada dia fechado. Cada profissão liga os pontos do seu jeito; os valores são sempre os dos dias.
 // o traço do gráfico é de cada uma: degrau de obra, onda de cobertura, reta de giz
-const TRACO = {pedreiro: 'H', entregador: 'H', frete: 'H', salgados: 'H', confeitaria: 'C', cabeleireiro: 'C', manicure: 'C', esteticista: 'C', motorista: 'C', marmita: 'C', roupas: 'C'};
+const TRACO = {mecanico: 'H', pintor: 'H', encanador: 'H', tecnico: 'H', sobrancelha: 'C', costureira: 'C', ar: 'C', cuidador: 'C', cosmeticos: 'C', pedreiro: 'H', entregador: 'H', frete: 'H', salgados: 'H', confeitaria: 'C', cabeleireiro: 'C', manicure: 'C', esteticista: 'C', motorista: 'C', marmita: 'C', roupas: 'C'};
 function grafico(f, mes, dias, meta, ref) {
   const N = nDias(mes), W = 320, H2 = 132, x0 = 6, x1 = 314, y0 = 116, y1 = 30; let ac = 0;
   const pt = [[0, 0]].concat(dias.slice().sort((a, b) => a.dia < b.dia ? -1 : 1).map(d => [+d.dia.slice(8), ac += sobra(d)])); if (pt[pt.length - 1][0] < ref) pt.push([ref, ac]);
@@ -80,7 +82,10 @@ function ritmo(f, d) {
 /* ---------- o painel: sobrou, ritmo, contas e a sugestão ---------- */
 const img = (n, cls) => `<img class="${cls}" src="img/${n}.webp" alt="" decoding="async">`;
 // por profissão: [a figura do alto, a da sugestão, quando a conta tem figura própria, qual é]
-const FIG = {barbeiro: ['dinheiro-poste', 'dinheiro-lampada', /cadeira/i, 'dinheiro-cadeira'], pedreiro: ['dinheiro-tijolos', 'dinheiro-colher', /andaime/i, 'dinheiro-andaime'], confeitaria: ['dinheiro-fatia', 'dinheiro-brigadeiro', /g[aá]s|botij/i, 'dinheiro-botijao'],
+const FIG = {mecanico: ['dinheiro-chaves-e-engrenagem', 'bateria', /pe[cç]a|[oó]leo|filtro/i, 'filtro-de-oleo'], sobrancelha: ['dinheiro-espelho', 'escovinha-e-pincel', /fio|cola|c[ií]lio|produto|material/i, 'pinca-com-cilios'], pintor: ['dinheiro-latas', 'rolo', /tinta|material|pincel/i, 'pincel'], tecnico: ['dinheiro-chip', 'chave-e-pinca', /pe[cç]a|ferrament|tela/i, 'chave-e-pinca'],
+  costureira: ['dinheiro-maquina-de-costura', 'carretel', /tecido|linha|aviament|z[ií]per/i, 'ziper'], encanador: ['dinheiro-torneira', 'registro', /pe[cç]a|ferrament|cano/i, 'chave-grifo'], ar: ['dinheiro-floco', 'unidade-externa', /g[aá]s|aparelho|ferrament/i, 'unidade-externa'], cuidador: ['dinheiro-hortensias', 'xicara', /uniforme|roupa/i, 'cesto-de-roupas'],
+  cosmeticos: ['dinheiro-sacola-de-presente', 'pincel-e-batom', /boleto|pedido|produto/i, 'po-compacto'], personal: ['dinheiro-kettlebell', 'garrafa-e-toalha', /academia|material/i, 'halteres'],
+  barbeiro: ['dinheiro-poste', 'dinheiro-lampada', /cadeira/i, 'dinheiro-cadeira'], pedreiro: ['dinheiro-tijolos', 'dinheiro-colher', /andaime/i, 'dinheiro-andaime'], confeitaria: ['dinheiro-fatia', 'dinheiro-brigadeiro', /g[aá]s|botij/i, 'dinheiro-botijao'],
   cabeleireiro: ['dinheiro-secador', 'tesoura-e-pente', /tinta|produto|cor/i, 'tinta-vinho'], manicure: ['dinheiro-esmalte', 'tres-esmaltes', /esmalte|produto|material/i, 'lixa-e-alicate'], esteticista: ['dinheiro-pote-de-creme', 'ramo-de-folhas', /produto|creme|toalha|lavand/i, 'toalhas'],
   motorista: ['dinheiro-volante', 'pneu', /pneu/i, 'pneu'], entregador: ['dinheiro-capacete', 'mochila', /mochila|bag|ba[uú]/i, 'mochila'], frete: ['dinheiro-carrinho', 'caixa-aberta', /caixa|embala/i, 'caixa-aberta'], eletricista: ['dinheiro-lampada', 'alicate-e-fio', /disjunt|material|luz/i, 'disjuntor'],
   diarista: ['dinheiro-balde', 'ferro-e-toalhas', /luva|produto|material/i, 'luvas'], marmita: ['dinheiro-panela', 'cesto-de-legumes', /embala|marmit/i, 'pilha-de-marmitas'], roupas: ['dinheiro-arara', 'sacola-coral', /fornec|pe[cç]a|roupa/i, 'vestido'], professor: ['dinheiro-livros-e-maca', 'lapis', /material|livro|papel/i, 'lapis'],

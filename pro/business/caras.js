@@ -247,5 +247,5 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !u
 
 const X = {cabeleireiro, manicure, esteticista, diarista, professor, motorista, entregador, frete, eletricista, marmita, roupas, salgados, lanches};
 document.addEventListener('submit', ev => { if (ev.target.matches && ev.target.matches('form[data-form=cxMat]')) { ev.preventDefault(); A.cxMatOk(); } });
-return {nome: 'caras', u: {regras, veste: (f, r, d) => X[f.cara] ? X[f.cara](f, r, d) : r}};
+return {nome: 'caras', u: {regras, X, kit: {foto, minha, monta, pri, tx, ic, aviso, diaFala, ini, primeiro, igual, mais, hm, emMin, horas, pontos, novoBt, redesenha}, veste: (f, r, d) => X[f.cara] ? X[f.cara](f, r, d) : r}};
 });

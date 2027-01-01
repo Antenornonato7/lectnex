@@ -13,7 +13,7 @@ const volta = (f, a) => `<button class="volta" data-a="${a}">‹ ${esc(f.menu[f.
 const faltam = d => Math.round((deISO(d) - deISO(hoje())) / 864e5);
 
 /* ---------- o que vence ---------- */
-const SUG = {motorista: ['CNH', 'Licenciamento', 'Seguro'], entregador: ['CNH', 'Licenciamento', 'Seguro'], frete: ['CNH', 'Licenciamento', 'ANTT'], pedreiro: ['Curso NR-35', 'Seguro', 'Contrato'], eletricista: ['Curso NR-10', 'Seguro', 'Contrato'],
+const SUG = {mecanico: ['Alvará', 'Bombeiros', 'Aluguel'], sobrancelha: ['Alvará', 'Vigilância', 'Curso'], tecnico: ['Alvará', 'Aluguel', 'Garantia'], costureira: ['Alvará', 'Contrato', 'Curso'], cuidador: ['Contrato', 'Curso', 'Certificado'], cosmeticos: ['Boleto', 'Contrato', 'Cadastro'], personal: ['Registro profissional', 'Seguro', 'Contrato'], motorista: ['CNH', 'Licenciamento', 'Seguro'], entregador: ['CNH', 'Licenciamento', 'Seguro'], frete: ['CNH', 'Licenciamento', 'ANTT'], pedreiro: ['Curso NR-35', 'Seguro', 'Contrato'], eletricista: ['Curso NR-10', 'Seguro', 'Contrato'],
   marmita: ['Alvará', 'Vigilância', 'Curso'], confeitaria: ['Alvará', 'Vigilância', 'Curso'], salgados: ['Alvará', 'Vigilância', 'Curso'], lanches: ['Alvará', 'Vigilância', 'Curso'], cabeleireiro: ['Alvará', 'Vigilância', 'Aluguel'], barbeiro: ['Alvará', 'Vigilância', 'Aluguel'], manicure: ['Alvará', 'Vigilância', 'Curso'], esteticista: ['Alvará', 'Vigilância', 'Curso'],
   diarista: ['Contrato', 'Seguro', 'Curso'], roupas: ['Alvará', 'Boleto', 'Contrato'], professor: ['Contrato', 'Plataforma', 'Curso']};
 const sv = () => ui.ven || (ui.ven = {tela: '', id: null, form: null, apagar: false});

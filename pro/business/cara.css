@@ -194,13 +194,16 @@
   .cena .corpo>.cr-esq,.cena .corpo>.pri{grid-column:1;grid-row:2;align-self:start;width:100%;position:static}
   .cena .corpo>.cr-dir{grid-column:2;grid-row:1/4;align-self:start}
   /* pedreiro e confeitaria: o que se faz fica à esquerda, embaixo da figura; as listas à direita */
-  .cara:not(.cara-barbeiro).cena main{display:block;padding:26px max(26px,calc((100% - 1042px)/2))}
-  .cara:not(.cara-barbeiro).cena .faixa,.cara:not(.cara-barbeiro).cena .corpo>.pri{float:left;clear:left;width:44%}
-  .cara:not(.cara-barbeiro).cena .corpo>.pri{margin-top:18px;position:sticky;bottom:26px;top:26px}
-  .cara:not(.cara-barbeiro).cena .cr-dir{margin-left:calc(44% + 22px)}
-  .cara:not(.cara-barbeiro).cena .dois{margin-top:14px}
+  /* figura e botão no alto da esquerda; o bloco que equilibra a altura vai embaixo deles e o outro fica à direita (equilibra(), em business.js) */
+  .cara:not(.cara-barbeiro).cena main{display:grid;grid-template-columns:minmax(0,460px) minmax(0,560px);grid-template-rows:max-content max-content 1fr;justify-content:center}
+  .cara:not(.cara-barbeiro).cena .faixa{grid-column:1;grid-row:1}
+  .cara:not(.cara-barbeiro).cena .corpo>.pri{grid-column:1;grid-row:2}
+  .cara:not(.cara-barbeiro).cena .corpo>.cr-dir,.cara:not(.cara-barbeiro).cena main.troca .corpo>.cr-dir.dois{grid-column:1;grid-row:3;align-self:start;min-width:0}
+  .cara:not(.cara-barbeiro).cena .corpo>.cr-dir.dois,.cara:not(.cara-barbeiro).cena main.troca .corpo>.cr-dir{grid-column:2;grid-row:1/4;align-self:start;min-width:0;margin-top:0}
+  .cara:not(.cara-barbeiro).cena main.troca .corpo>.cr-dir.dois{grid-column:1;grid-row:3}
   .cara-barbeiro .cr-dir,.cara-confeitaria .dois{background:color-mix(in srgb,var(--fundo) 94%,transparent);border-radius:26px;padding:20px}
-  .cara .topo .marca>span:first-child{display:block}
+  /* o nome do app já está no menu da esquerda */
+  .cara .topo .marca>span:first-child{display:none}.cara .topo .marca::before,.cara .topo .marca::after{display:none}
   .cr-foto{height:100%}
 }
 

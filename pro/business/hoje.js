@@ -21,7 +21,7 @@ const aba = (f, nome) => f.menu.findIndex(m => m[4] === nome);
 const adias = f => (itens.pega('hj-' + f.id) || {}).adia || {};
 const adiado = (f, k) => (adias(f)[k] || '') > hoje();
 const adia = (f, k, n) => { const a = {}, h = hoje(); Object.entries(adias(f)).forEach(([x, ate]) => { if (ate > h) a[x] = ate; }); a[k] = mais(h, n); itens.poe('hj-' + f.id, 'fer', {id: 'hj-' + f.id, prof: f.id, adia: a}); };
-const VOLTA = {cabeleireiro: 40, barbeiro: 25, manicure: 20, esteticista: 30, professor: 10, diarista: 16};   // dias sem vir até eu sugerir chamar
+const VOLTA = {personal: 10, cabeleireiro: 40, barbeiro: 25, manicure: 20, esteticista: 30, professor: 10, diarista: 16};   // dias sem vir até eu sugerir chamar
 const livresFrase = f => f.ag && L.mods.agenda ? L.mods.agenda.u.livresTxt(f).replace(/^Oi! /, '').replace(/\n\nQual fica melhor para você\?$/, '') : '';
 
 function lista(f) {
@@ -56,6 +56,7 @@ function lista(f) {
   if (f.id === 'pedreiro' && M.obra && M.obra.u.paradas) M.obra.u.paradas(f).forEach(x => poe({g: 'Perguntar', t: 'Obra parada ' + x.ha + ' · ' + x.o.titulo, s: 'falta material: ' + x.p.falta + (x.p.av ? '' : ' · ainda sem aviso'), rot: 'Ver', a: 'obrVer', id: x.o.id}));
   if (f.id === 'pedreiro') { const n = doProf('mat', f).filter(m => !m.st).length; if (n) poe({g: 'Comprar', t: 'Material · falta comprar ' + n + (n === 1 ? ' item' : ' itens'), s: 'a lista está em Material', rot: 'Ver', a: 'hjAba', id: 'material'}); }
   // 6a. barbeiro: quem passou do próprio ritmo (ritmo.js); a regra geral, abaixo, fica para quem ainda não tem ritmo
+  if (M.nova) M.nova.u.paraHoje(f).forEach(poe);
   if (M.contas) M.contas.u.paraHoje(f).forEach(poe);
   if (M.ritmo) M.ritmo.u.paraHoje(f).forEach(poe);
   // 6. quem está na hora de voltar: a última vez foi há tantos dias e não há nada marcado
@@ -117,7 +118,7 @@ function algarismos(t) {
   }
   return r.join(' ');
 }
-const SIN = {cabeleireiro: 'clientes?|cabelos?|cabecas?', barbeiro: 'cortes?|barbas?|clientes?|cabelos?', manicure: 'clientes?|unhas?|maos?|pes?', esteticista: 'sessoes|sessao|clientes?', motorista: 'km|quilometros?', entregador: 'entregas?|pedidos?|corridas?',
+const SIN = {mecanico: 'carros?|consertos?', sobrancelha: 'clientes?|sobrancelhas?|cilios', pintor: 'dias?|diarias?', tecnico: 'aparelhos?|celular(?:es)?|notebooks?|computador(?:es)?', costureira: 'pecas?|barras?|roupas?|vestidos?', encanador: 'chamados?|visitas?|servicos?', ar: 'aparelhos?|limpezas?|instalacao|instalacoes', cuidador: 'plantao|plantoes|turnos?', cosmeticos: 'produtos?|itens|pedidos?', personal: 'treinos?|aulas?|alunos?', cabeleireiro: 'clientes?|cabelos?|cabecas?', barbeiro: 'cortes?|barbas?|clientes?|cabelos?', manicure: 'clientes?|unhas?|maos?|pes?', esteticista: 'sessoes|sessao|clientes?', motorista: 'km|quilometros?', entregador: 'entregas?|pedidos?|corridas?',
   frete: 'fretes?|carretos?|mudancas?', pedreiro: 'horas?', eletricista: 'horas?', diarista: 'casas?|faxinas?|diarias?', marmita: 'marmitas?|quentinhas?|marmitex', roupas: 'pecas?|roupas?', professor: 'aulas?|alunos?', confeitaria: 'encomendas?|bolos?|doces?|tortas?', salgados: 'pedidos?|centos?|festas?|encomendas?', lanches: 'lanches?|hamburgue(?:r|res)|sanduiches?|pasteis|pastel'};
 let QTDW = /^$/;
 const GASTO = /^(gastei|gasto|gastos|gastamos|paguei|pagamos|saiu|sairam|despesa|despesas|abasteci|coloquei|comprei|custou)$/, ENTRA = /^(entrou|entraram|recebi|recebemos|ganhei|faturei|fiz|deu|vendi|tirei|rendeu|lucrei)$/;
@@ -336,7 +337,9 @@ function guardaTudo(f, its) {
   });
   if (dia) dia.depois(); return dia;
 }
-const EXEMPLO = {cabeleireiro: 'Atendi 5 clientes, entrou 610 e gastei 40 de produto', barbeiro: 'Fiz 8 cortes, 320 no Pix, gastei 20 de lâmina', manicure: 'Atendi 6 clientes, entrou 300 e gastei 25 de esmalte', esteticista: 'Fiz 4 sessões, entrou 480',
+const EXEMPLO = {mecanico: 'Entreguei 2 carros, entrou 840 e gastei 120 de peça', sobrancelha: 'Atendi 4 clientes, entrou 480 e gastei 30 de cola', pintor: 'Pintei um dia, recebi 300 e gastei 45 de lixa', tecnico: 'Entreguei 3 aparelhos, entrou 620 e gastei 180 de tela', costureira: 'Entreguei 5 peças, entrou 240 e gastei 20 de linha',
+  encanador: 'Fiz 3 chamados, entrou 390 e gastei 60 de peça', ar: 'Fiz 4 limpezas, entrou 720 e gastei 50 de combustível', cuidador: 'Fiz 1 plantão, entrou 200 e gastei 12 de passagem', cosmeticos: 'Entreguei 6 produtos, entrou 310 e gastei 15 de sacola', personal: 'Dei 5 treinos, entrou 400 e gastei 12 de passagem',
+  cabeleireiro: 'Atendi 5 clientes, entrou 610 e gastei 40 de produto', barbeiro: 'Fiz 8 cortes, 320 no Pix, gastei 20 de lâmina', manicure: 'Atendi 6 clientes, entrou 300 e gastei 25 de esmalte', esteticista: 'Fiz 4 sessões, entrou 480',
   motorista: 'Rodei 180 km, entrou 290 e gastei 95 de gasolina', entregador: 'Fiz 22 entregas, entrou 210, gastei 40 de gasolina', frete: 'Fiz 2 fretes, entrou 450, gastei 80 de combustível', pedreiro: 'Trabalhei 8 horas, recebi 250',
   eletricista: 'Trabalhei 5 horas, recebi 380, gastei 60 de material', diarista: 'Fiz 1 casa, entrou 180, gastei 12 de passagem', marmita: 'Vendi 32 marmitas, entrou 640, gastei 210 de compras', roupas: 'Vendi 4 peças, entrou 360', professor: 'Dei 3 aulas, entrou 240', confeitaria: 'Vendi 2 bolos, entrou 360, gastei 95 de ingredientes', salgados: 'Entreguei 2 pedidos, entrou 510, gastei 140 de ingredientes', lanches: 'Vendi 30 lanches, entrou 540, gastei 210 de compras'};
 const JUNTO = {x: 'fiz o serviço da Vera, 200, paga sexta, e gastei 30 de material', cabeleireiro: 'fiz a escova da Ana, 80, paga sexta, e gastei 20 de produto', barbeiro: 'cortei o João, 50, paga sexta, e gastei 20 de lâmina', manicure: 'fiz a unha da Bia, 45, paga sexta, e gastei 15 de esmalte', esteticista: 'atendi a Lia, 120, paga sexta, e marca a Ana amanhã às 3 da tarde',

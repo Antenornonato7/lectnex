@@ -70,12 +70,12 @@ function srvLista(f) {
   const todos = servicos(f), nome = f.menu[ui.tab][0];
   const linhas = todos.map(s => `<button class="lin dia" data-a="srvEditar" data-id="${esc(s.id)}"><span><b>${esc(s.nome)}</b><small>${s.min ? s.min + ' min' : 'sem tempo marcado'}</small></span><span class="v">${fmt(s.preco)} ›</span></button>`).join('');
   return {faixa: `<p class="rot">${esc(nome)}</p><p class="num">${todos.length}</p><p class="sub">${todos.length ? (todos.length === 1 ? 'serviço' : 'serviços') + ' · com preço e tempo de cada um' : 'Cadastre o que você faz, com preço e tempo.'}</p>${svg(f.menu[ui.tab][1], 'motivo')}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="${esc(nome)}">${linhas || '<p class="peq">O tempo de cada serviço vai servir para calcular a espera da fila.</p>'}</section></div><div class="acoes"><button class="pri" data-a="srvNovo">Novo serviço</button></div>`};
+    corpo: `<div class="lado"><section class="cartao" aria-label="${esc(nome)}">${linhas || `<p class="peq">${f.fila ? 'O tempo de cada serviço vai servir para calcular a espera da fila.' : 'O preço que você guardar aqui já vem pronto na hora de anotar o serviço.'}</p>`}</section></div><div class="acoes"><button class="pri" data-a="srvNovo">Novo serviço</button></div>`};
 }
 function srvForm(f) {
   const st = srv(), s = st.id ? itens.pega(st.id) : null;
   return {compacta: true, faixa: `<button class="volta" data-a="srvVoltar">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">${s ? 'Corrigindo' : 'Novo serviço'}</p><p class="num txt">${esc(s ? s.nome : 'O que você faz?')}</p>`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Serviço">${campo('srv', 'nome', 'Nome do serviço', st.form.nome, {txt: 1, ex: 'Corte e barba'})}${campo('srv', 'preco', 'Preço', st.form.preco, {modo: 'decimal', ex: '0'})}${campo('srv', 'min', 'Quanto tempo leva, em minutos', st.form.min, {modo: 'numeric', ex: '30', fim: 1})}
+    corpo: `<div class="lado"><section class="cartao" aria-label="Serviço">${campo('srv', 'nome', 'Nome do serviço', st.form.nome, {txt: 1, ex: f.fila ? 'Corte e barba' : f.comb.exItem})}${campo('srv', 'preco', 'Preço', st.form.preco, {modo: 'decimal', ex: '0'})}${campo('srv', 'min', 'Quanto tempo leva, em minutos', st.form.min, {modo: 'numeric', ex: '30', fim: 1})}
       ${s ? apagarBloco(st, s.nome, 'srvApagar') : ''}</section></div><div class="acoes"><button class="pri" data-a="srvSalvar">Guardar</button></div>`};
 }
 const tabelaTxt = f => 'Tabela de preços\n' + servicos(f).map(s => s.nome + ': ' + fmt(s.preco)).join('\n');
