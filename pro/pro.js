@@ -2032,8 +2032,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         $('mv-cod').addEventListener('input', () => {
             clearTimeout(idT);
             idT = setTimeout(async () => {
-                const cod = $('mv-cod').value.trim().toUpperCase(), el = $('mv-id');
-                if (!el || cod === ultimo) return; ultimo = cod;
+                const el = $('mv-id'); if (!el || !$('mv-cod')) return;   // saiu da tela antes de a busca começar
+                const cod = $('mv-cod').value.trim().toUpperCase(); if (cod === ultimo) return; ultimo = cod;
                 if (!cod || DB.ativos.some(a => a.codigo === cod)) { el.textContent = ''; return; }
                 const fam = familiaIsin({ codigo: cod });
                 if (fam) {
@@ -2134,7 +2134,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
             f.dataset.edit = m.id; $('mv-tit').textContent = `Editar movimentação · ${a.codigo || ''}`; $('mv-btn').textContent = 'Salvar alteração'; $('mv-cancel').hidden = false;
             $('mv-msg').innerHTML = `<div class="note">Editando o lançamento de ${esc(m.data.split('-').reverse().join('/'))}. Troque o que precisar (a data, por exemplo) e salve.</div>`;
             document.querySelectorAll('tr.editando').forEach(tr => tr.classList.remove('editando')); b.closest('tr').classList.add('editando');
-            f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('mv-data').focus(), 300);
+            f.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { const d = $('mv-data'); if (d) d.focus(); }, 300);   // a tela pode ter mudado nesse meio tempo
         });
         $('mv-cancel').onclick = () => render();
         { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('editar'), b = id && [...document.querySelectorAll('[data-edit]')].find(x => x.dataset.edit === id); if (id) history.replaceState(null, '', location.hash.replace(/([?&])editar=[^&]*&?/, '$1').replace(/[?&]$/, '')); if (b) b.click(); }   // veio do "Corrigir" da página Proventos
