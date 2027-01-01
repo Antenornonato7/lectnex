@@ -2,10 +2,12 @@ name: Faxina das saídas de prévia
 
 # Apaga as branches previa-saida/<branch>/<parte> que não servem mais: a branch que gerou a saída não existe mais ou já entrou na
 # main, e a saída tem 2 dias ou mais. A regra inteira e o teste dela: scripts/faxina_branches.sh e tests/faxina_branches.py.
-# Só roda quando alguém dispara, e sem marcar "apagar" só lista. Existe porque as sessões do Claude não conseguem apagar branch
+# Todo domingo apaga sozinha. Disparada na mão, só lista, a não ser que se marque "apagar". Existe porque as sessões do Claude não conseguem apagar branch
 # e as saídas se acumulavam (123 em 31/12/2026). Não apaga nenhuma outra branch. Vale só pela main: é o script dela que decide.
 
 on:
+  schedule:
+    - cron: "43 11 * * 0"   # domingo, 8h43 de Brasília. Horário próprio, fora do Relógio: assim uma falha vira e-mail
   workflow_dispatch:
     inputs:
       apagar:
@@ -35,7 +37,7 @@ jobs:
       contents: write   # só para apagar as branches previa-saida/ (a etapa de listar não recebe a credencial)
     env:
       FAXINA_URL: https://github.com/${{ github.repository }}
-      FAXINA_DIAS: ${{ inputs.dias }}
+      FAXINA_DIAS: ${{ inputs.dias || '2' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,7 +49,7 @@ jobs:
           { echo '### Faxina das saídas de prévia'; echo '```'; grep -E '^[0-9]+ saída\(s\):|^Nenhuma saída' "$RUNNER_TEMP/lista.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$R"
       - name: Apagar
-        if: inputs.apagar
+        if: github.event_name == 'schedule' || inputs.apagar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
