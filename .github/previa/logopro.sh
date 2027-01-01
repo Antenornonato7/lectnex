@@ -16,7 +16,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     await p.screenshot({ path: `${S}/pro-${tela}-0.png` });
     for (const n of [1, 2, 3]) {
       const svg = fs.readFileSync(`.github/previa/${n}.svg`, 'utf8');
-      const q = await p.evaluate(s => { let q = 0; document.querySelectorAll('.brand').forEach(e => { const a = e.querySelector('.brand-bars, .lg-novo'); if (!a) return; const d = document.createElement('span'); d.className = 'lg-novo'; d.style.cssText = 'display:inline-flex;width:28px;height:28px;flex:none'; d.innerHTML = s; a.replaceWith(d); q++; }); return q; }, svg);
+      const q = await p.evaluate(s => { let q = 0; document.querySelectorAll('.brand').forEach(e => { const a = e.querySelector('.brand-bars, .lg-novo'); if (!a) return; const d = document.createElement('span'); d.className = 'lg-novo'; d.style.cssText = 'display:inline-flex;width:28px;height:28px;flex:none'; d.innerHTML = s; d.firstElementChild.style.cssText = 'width:28px;height:28px;display:block'; a.replaceWith(d); q++; }); return q; }, svg);
       console.log(tela, n, q); await p.screenshot({ path: `${S}/pro-${tela}-${n}.png` });
     }
     await c.close();
