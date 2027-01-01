@@ -16,11 +16,11 @@ def receita(ano, tri=4):   # acumulado do ano até o trimestre: cada trimestre v
     return ano * tri
 
 
-def arquivo(tipo, ano, docs, zerar=(), individual=()):
+def arquivo(tipo, ano, docs, zerar=(), individual=(), so_individual_itr='E006'):
     """docs = [(empresa, trimestre)]; cada documento traz o período e o mesmo período do ano anterior, como na CVM."""
     P = {g: {d: [CAB] for d in ('DRE', 'BPA', 'BPP')} for g in ('con', 'ind')}
     for c, t in docs:
-        dre, bpa, bpp = P['ind' if c in individual else 'con'].values()
+        dre, bpa, bpp = P['ind' if c in individual or (tipo == 'itr' and c == so_individual_itr) else 'con'].values()
         ref = f'{ano}-12-31' if tipo == 'dfp' else f'{ano}-{FIM_TRI[t]}'
         for ordem, a in (('ÚLTIMO', ano), ('PENÚLTIMO', ano - 1)):
             fim = f'{a}{ref[4:]}'
@@ -51,8 +51,8 @@ def rodar(hoje, dfp_novo, tri_novo=0):
             docs = [(c, t) for c in EMPRESAS for t in (1, 2, 3) if ano <= ult or t <= tri_novo]
         if not docs:
             raise OSError('HTTP Error 404: Not Found')
-        antigo = tipo == 'itr' and ano == hoje.year - 2   # três bancos com o balanço comparado zerado, e três empresas que só consolidaram depois
-        return arquivo(tipo, ano, docs, zerar=EMPRESAS[:3] if antigo else (), individual=EMPRESAS[3:6] if antigo else ())
+        antigo = tipo == 'itr' and ano == hoje.year - 2   # três bancos com o balanço comparado zerado, e três empresas que só consolidam nos trimestres novos
+        return arquivo(tipo, ano, docs, zerar=EMPRESAS[:3] if antigo else (), individual=EMPRESAS[3:6] if antigo or tipo == 'dfp' else ())
 
     with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
         F.HOJE, F.SAIDA, F.zipar = hoje, d, zipar
@@ -78,6 +78,9 @@ for nome, hoje, dfp, tri in [
         assert [x['ano'] for x in D['anual']] == list(range(fim - 4, fim + 1)), (nome, c, [x['ano'] for x in D['anual']])
         assert [x['receita'] for x in D['anual']] == [receita(a) for a in range(fim - 4, fim + 1)], (nome, c)
         assert all(x['ativo'] == x['ano'] == x['pl'] for x in D['anual']), (nome, c, 'balanço zerado ou trocado', D['anual'])
+        if c == 'E006':   # anual consolidado e trimestre individual: não mistura os dois
+            assert not D['trimestral'], (nome, c, D['trimestral'])
+            continue
         assert len(D['trimestral']) == 9 and all(t['receita'] == int(t['fim'][:4]) for t in D['trimestral']), (nome, c, D['trimestral'])
         a, k = (hoje.year, tri) if tri else (hoje.year - 1, 3) if c not in dfp else (fim, 0)   # último trimestre entregue depois do balanço
         assert D['ttm']['receita'] == receita(fim) + receita(a, k) - receita(a - 1, k), (nome, c, '12 meses', D['ttm'])

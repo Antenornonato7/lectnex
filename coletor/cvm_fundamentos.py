@@ -102,13 +102,15 @@ class Docs:
     def __init__(self):
         self.v = defaultdict(lambda: defaultdict(dict))
         self.ds = defaultdict(lambda: defaultdict(dict))   # descrições, para achar D&A e dividendos na DFC
-        self.tem_con = set()
+        self.tem_con = set(); self.con_anual = set()
         self.versao = {}
 
     def carregar(self, z, prefixo, tipo, so_faltando=False):
         """so_faltando: não mexe nos períodos que outro arquivo já trouxe (para completar o histórico com um arquivo mais antigo)."""
         ja = {c: set(d) for c, d in self.v.items()} if so_faltando else {}
-        tem_con = set() if so_faltando else self.tem_con   # quem só passou a consolidar depois ainda entregava o individual no arquivo antigo
+        # consolidado e individual não se misturam. No arquivo antigo vale o que o balanço anual mostra: quem só passou a consolidar
+        # nos trimestres deste ano ainda entregava o individual, e quem consolida no anual não recebe trimestre individual.
+        tem_con = set(self.con_anual) if so_faltando else self.tem_con
         for grupo in ('con', 'ind'):
             for nome_dem in ('DRE', 'BPA', 'BPP', 'DFC_MI', 'DFC_MD'):
                 for r in linhas(z, f'{prefixo}_{nome_dem}_{grupo}_'):
@@ -119,6 +121,8 @@ class Docs:
                         continue
                     if grupo == 'con':
                         tem_con.add(cnpj)
+                        if tipo == 'DFP':
+                            self.con_anual.add(cnpj)
                     chave_v = (cnpj, r['DT_REFER'], tipo)
                     ver = int(r.get('VERSAO') or 1)
                     if self.versao.get(chave_v, 0) > ver:
