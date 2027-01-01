@@ -1,0 +1,283 @@
+/* Lectnex Business · a cara própria do barbeiro, do pedreiro e da confeitaria (o desenho de cara.js).
+   .cara = vale em todas as telas da profissão; .cena = só na tela inicial dela. */
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:200 900;font-display:swap;src:url(../../assets/fonts/source-serif-4-latin-wght-normal.woff2) format('woff2')}
+.cara-barbeiro,.cara-pedreiro{--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,system-ui,sans-serif}
+.cara-confeitaria{--titulo:'Source Serif 4',Georgia,serif}
+.cara .motivo{display:none}
+
+/* ---------- topo: a marca no meio, o olho de um lado e a conta do outro ---------- */
+.cara .faixa{overflow:visible;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.cara .topo{display:grid;grid-template-columns:48px 1fr 48px;min-height:48px}
+.cara .topo .dir{display:contents}
+.cara .topo .marca{grid-column:2;grid-row:1;justify-self:center;font:600 18px var(--titulo)}
+.cara .topo .marca>span:first-child,.cara .topo .marca>span:first-child b{font-size:18px}
+.cara .topo .marca b{font-weight:700}
+.cara .topo .olho{grid-column:1;grid-row:1;margin:0}
+.cara .prof{grid-column:3;grid-row:1;justify-self:end;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-color:color-mix(in srgb,var(--tinta) 30%,transparent)}
+.cara .prof svg{width:22px;height:22px;stroke-width:1.9}
+.cara .prof>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cara.tapado .prof{background:none;color:transparent;min-width:0}.cara.tapado .prof svg{color:var(--tinta)}
+.cara .compacta,.cara:not(.cena) .faixa{padding-bottom:16px}
+.cara:not(.cena) .num:not(.txt){font-size:46px}
+.cara:not(.cena) .num.txt{font-size:34px}
+
+/* ---------- peças das telas iniciais ---------- */
+.cena .corpo{gap:14px}
+.cr-esq,.cr-dir{display:flex;flex-direction:column;gap:12px}
+.cena .hoje,.cena div.tira{order:0;margin-top:0}
+.cena .pri{order:0}
+.cena .corpo>.pri{order:3}   /* fica preso embaixo enquanto o resto rola por trás */
+.cr-aviso{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:6px 20px;border-radius:99px;font-weight:700;font-size:16px;background:var(--suave);color:var(--forte);border:1.5px solid var(--borda)}
+.cr-aviso svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cr-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+.cr-cab .rot{font:700 24px/1.2 var(--titulo);margin:0;color:var(--ink)}
+.cena .cr-cab .num{font-size:24px;line-height:1.2;margin:0;letter-spacing:0;color:var(--forte)}
+.cena .corpo .sub{font-size:15px;color:var(--mut);margin-top:-8px}
+.cr-t{min-width:0}.cr-t b{display:block;overflow-wrap:anywhere}.cr-t small{display:block;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.cr-ic{flex:none;display:block;width:46px;height:46px;object-fit:contain}
+.cr-dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cena .parahoje{scroll-margin-top:14px}
+
+/* ================= barbeiro: preto, dourado e um traço vermelho ================= */
+.cara-barbeiro{--ouro:linear-gradient(180deg,#F1CF7C 0%,#DDB052 45%,#C08F34 100%);--verm:#E0402F}
+.cara-barbeiro .faixa{background:none}
+.cara-barbeiro main{background:radial-gradient(120% 40% at 50% 0,#1C1A16 0,var(--fundo) 70%)}
+.cara-barbeiro .topo .marca b{background:var(--ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cara-barbeiro .topo .marca::before,.cara-barbeiro .topo .marca::after{content:'';width:26px;height:1px;background:#C9993F}
+.cara-barbeiro .topo .marca::before{margin-right:12px}.cara-barbeiro .topo .marca::after{margin-left:12px}
+.cara-barbeiro .topo .marca>.ex{display:none}
+.cara-barbeiro .prof,.cara-barbeiro .olho{color:#E6BE63}
+.cara-barbeiro .pri{background:var(--ouro);background-color:#DDB052;font-weight:700;font-size:19px;min-height:64px;border-radius:20px;border:1px solid #F3D891;box-shadow:0 0 0 14px var(--fundo),inset 0 1px 0 #FBE9B7}
+.cara-barbeiro.cena .pri{position:static;box-shadow:0 10px 26px -14px #DDB052B0,inset 0 1px 0 #FBE9B7}
+.cara-barbeiro .cartao{border-radius:18px;background:linear-gradient(160deg,#1B1C20,#121316);background-color:#151619}
+.cara-barbeiro .sec{background:transparent;border-color:#C9993F;border-radius:18px;min-height:52px;font-size:16px;padding:0 12px}
+.cara-barbeiro .cartao h2{color:var(--forte);font-family:inherit}
+.cara-barbeiro .tabs{background:#121316;border-top-color:#2E2F34;border-radius:22px 22px 0 0}
+.cara-barbeiro .tabs button{position:relative;color:#EDEAE3;font-family:inherit}
+.cara-barbeiro .tabs button.on{color:var(--forte);font-weight:700}
+.cara-barbeiro .tabs button.on svg{background:none;color:var(--forte)}
+.cara-barbeiro .tabs button.on::after{content:'';position:absolute;bottom:0;left:18%;right:18%;height:3px;border-radius:3px;background:var(--verm)}
+.cr-cadeira{position:relative;display:grid;grid-template-columns:44% minmax(0,1fr) auto;align-items:center;gap:10px;min-height:178px;margin-top:10px;padding:14px 14px 14px 0;border:1px solid #B98B3A;border-radius:24px;overflow:hidden;background:#101112}
+.cr-foto{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.cr-quem{grid-column:2;position:relative;min-width:0}
+.cr-quem small{display:block;font-size:14.5px;line-height:1.3;color:#E4E0D8}
+.cr-rot{font-size:15px;font-weight:500;color:#F7F3EA;white-space:nowrap}
+.cr-rot::after,.cara-barbeiro .cr-cab .rot::after{content:'';display:block;width:40px;height:3px;border-radius:3px;background:var(--verm);margin:7px 0 8px}
+.cr-nome{display:block;font:700 25px/1.12 var(--titulo);color:#fff;overflow-wrap:anywhere;margin-bottom:3px}
+.cr-anel{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#F4E3B4 0 var(--pc),#C9993F var(--pc) 100%)}
+.cr-anel span{width:64px;height:64px;border-radius:50%;background:#101112;display:grid;place-content:center;text-align:center;color:#E6BE63;line-height:1}
+.cr-anel b{font:700 25px/1 var(--titulo)}.cr-anel small{font-size:13px;font-weight:600;line-height:1.1}
+.cr-cadeira.livre{grid-template-columns:minmax(0,58%) 1fr;padding-left:20px;background:linear-gradient(90deg,#101112 22%,#10111200 78%),url(img/barbeiro-fundo.webp) 100% 62%/100% auto #101112}
+.cr-cadeira.livre .cr-quem{grid-column:1}
+.cara-barbeiro .cr-cab .rot{font-size:26px;color:#fff}.cara-barbeiro .cr-cab .rot::after{margin-bottom:0}
+.cr-esp{color:var(--forte);font-weight:600;font-size:18px}
+.cara-barbeiro .cr-esp .num{font-size:inherit;font-weight:700;display:inline}
+.cara-barbeiro.cena .corpo .sub{margin-top:-4px}
+.cr-fila{display:grid;gap:10px}
+.cr-vez{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:78px;padding:10px 14px;border-radius:18px;border:1px solid #34353A;background:linear-gradient(160deg,#1B1C20,#111214);background-color:#151619}
+.cr-vez i{font-style:normal;display:grid;place-items:center;border-radius:50%;flex:none}
+.cr-n{width:36px;height:36px;border:1.5px solid #D9AC50;color:#E6BE63;font-weight:700;font-size:18px}
+.cr-ini{width:52px;height:52px;background:linear-gradient(150deg,#4A3D28,#241F18);color:#F1D48D;font:700 22px var(--titulo)}
+.cr-vez b{font-size:20px;font-weight:700;line-height:1.2;color:#fff}
+.cr-min{padding-left:12px;border-left:1px solid #5A4A2B;color:#E6BE63;font-weight:600;font-size:18px;text-align:right;white-space:nowrap}
+.cr-min small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}
+.cr-esq .link{align-self:center;margin:-4px 0 -8px}
+
+/* ================= pedreiro: papel quadriculado e tijolo ================= */
+.cara-pedreiro{--papel:linear-gradient(#A8795014 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#A8795014 1px,transparent 1px) 0 0/22px 22px,#F5E6CF}
+.cara-pedreiro main{background:var(--papel)}
+.cara-pedreiro .faixa{background:none;text-align:center}
+.cara-pedreiro .topo .marca>.ex,.cara-confeitaria .topo .marca>.ex{display:none}
+.cara-pedreiro:not(.cena) .faixa{border-bottom:3px solid #CF4408}
+.cara-pedreiro .volta{display:flex;width:max-content;max-width:100%}
+.cara-pedreiro .num{font-weight:800}
+.cara-pedreiro.cena .rot{font:800 34px/1.1 var(--titulo);letter-spacing:-.03em;margin-top:0;overflow-wrap:anywhere;text-wrap:balance}
+.cr-casa{display:block;width:min(100%,370px);height:auto;margin:-4px auto 2px;filter:drop-shadow(0 14px 12px #8A5A2B40)}
+.cara-pedreiro.cena .faixa .num.txt{font-size:27px;margin:0;letter-spacing:-.02em}
+.cara-pedreiro.cena .faixa .sub{font-size:15px;margin-top:8px;color:var(--mut);font-weight:500}
+.cr-barras{display:flex;gap:5px;margin-top:9px}
+.cr-barras i{flex:1;height:14px;border-radius:5px;background:#A39B92}
+.cr-barras .paga{background:#D9541E}.cr-barras .cobrada{background:linear-gradient(90deg,#D9541E 75%,#A39B92 75%)}.cr-barras .agora{background:linear-gradient(90deg,#D9541E 50%,#A39B92 50%)}
+.cara-pedreiro .cartao{border-radius:20px;border-color:#EADABF}
+.cara-pedreiro .cartao h2{font-family:inherit}
+.cr-etapas{padding:4px 14px}
+.cr-etapa{display:grid;grid-template-columns:44px minmax(0,1fr) auto 84px;align-items:center;gap:10px;width:100%;min-height:62px;padding:7px 0;border-bottom:1.5px solid #E3D0B4}
+.cr-etapa .cr-ic{width:44px;height:44px}
+.cr-etapa b{font-size:17px;font-weight:700;line-height:1.2}
+.cr-etapa .v{font-weight:600;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cr-etapa .mini{display:inline-block;width:22px;height:22px;border-radius:5px;margin-right:4px;vertical-align:middle;background-size:cover;background-position:center}
+.cr-selo{justify-self:end;font-size:14px;font-weight:700;color:#fff;border-radius:99px;padding:5px 12px;text-align:center}
+.cr-selo.ok{background:#1E7A1C}.cr-selo.al{background:#BF4A06}
+.cr-cad{justify-self:center;color:#7F756C}.cr-cad svg{width:28px;height:28px}
+.cr-rec{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:12px 0 10px}
+.cara-pedreiro .pri{border-radius:18px;min-height:62px;font-size:18px;display:grid;place-items:center;text-decoration:none}
+.cara .pri .cr-cam{display:inline-block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;vertical-align:-8px;margin-right:12px}
+.cara-pedreiro.cena .pri{box-shadow:0 10px 22px -12px #8A2E0590}
+.cr-mais{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border-radius:18px;border:2px solid var(--ink);font-weight:700;font-size:18px;background:#FCF5E9}
+.cr-mais svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.cara-pedreiro .sec{border-radius:16px;border-color:#7A4A36;color:var(--ink)}
+.cara-pedreiro .tabs{background:#F5E6CF;border-top:1.5px solid #B99F82}
+.cara-pedreiro .tabs button{color:#4A2A1E;font-family:inherit}
+.cara-pedreiro .tabs button.on{color:#B03C07;font-weight:700}
+.cara-pedreiro .tabs button.on svg{background:none;color:#CF4408;fill:#CF440830;stroke-width:2.2}
+.cr-links .link{display:block;text-align:left}
+
+/* ================= confeitaria: toldo, vitrine e chocolate ================= */
+.cara-confeitaria .faixa{background:#FDF7F0;text-align:center}
+.cara-confeitaria .faixa::before{content:'';position:absolute;z-index:2;left:0;right:0;top:0;height:calc(23px + env(safe-area-inset-top));background:radial-gradient(circle at 50% 0,#8FDCD3 11.5px,transparent 12px) 50% 100%/24px 12px repeat-x,linear-gradient(#8FDCD3,#8FDCD3) 0 0/100% calc(100% - 11.5px) no-repeat}
+.cara-confeitaria .faixa{padding-top:calc(24px + env(safe-area-inset-top))}
+.cara-confeitaria .volta{display:flex;width:max-content;max-width:100%}
+.cara-confeitaria .num{font-weight:700;letter-spacing:-.01em}
+.cara-confeitaria.cena .faixa{padding-left:0;padding-right:0}
+.cara-confeitaria.cena .topo{padding:0 16px;z-index:3}
+.cr-vitrine{position:relative;margin-top:-8px;padding-bottom:min(72vw,326px);overflow:hidden;background:url(img/confeitaria-fundo.webp) 50% 100%/100% auto no-repeat}
+.cr-bolo{position:absolute;left:50%;bottom:0;width:min(88vw,400px);height:auto;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.cr-vitrine::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#FDF7F0 45%,#FDF7F000)}
+.cr-tit{position:relative;z-index:2;font:700 33px/1.08 var(--titulo);letter-spacing:-.015em;padding:0 20px;text-wrap:balance;overflow-wrap:anywhere}
+.cr-dia{position:relative;z-index:2;margin-top:5px;font:600 17px/1.3 var(--titulo);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px}
+.cr-dia::before,.cr-dia::after{content:'';flex:none;width:34px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10' fill='none' stroke='%235FC4BA' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 6c5-6 10-4 15 0s10 4 15-2'/%3E%3C/svg%3E") center/contain no-repeat}
+.cr-dia::after{transform:scaleX(-1)}
+.cara-confeitaria.cena .corpo{margin-top:-26px;position:relative;z-index:2}
+.cara-confeitaria .cartao{border-radius:22px}
+.cara-confeitaria .cartao h2{font-family:var(--titulo);font-size:17px;color:var(--ink)}
+.cr-custo{padding:11px 18px 6px;box-shadow:0 -10px 24px -18px #44200F60}
+.cara-confeitaria .cr-custo h2{font-size:23px;font-weight:700;margin-bottom:2px;letter-spacing:-.01em}
+.cr-custo .cr-ic{width:38px;height:38px}.cr-custo .lin{padding:4px 0;font-size:17px}.cr-custo .lin>span:nth-of-type(1){flex:1}
+.cr-custo .lin .v{font-size:19px}
+.cr-preco{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px;width:100%;padding:10px 20px;border-radius:22px;background:#4A1F0E;color:#FBEBD3;text-align:center}
+.cr-preco>span:last-child{border-left:1.5px solid #FBEBD366;padding-left:18px}
+.cr-preco small{display:block;font-size:16px;font-weight:600;color:#FBEBD3}
+.cr-preco>span:first-child small{font-family:var(--titulo)}
+.cr-preco>span:first-child b{display:block;font:700 37px/1.05 var(--titulo);white-space:nowrap}
+.cr-preco .cr-sobra{display:block;font:700 23px/1.2 var(--titulo);color:#8FE3D8}.cr-preco .cr-sobra.neg{color:#FFB9A3}
+.cr-estado{text-align:center;font-size:15px;color:var(--mut);margin-top:-4px}
+.cr-aviso.al{background:#FFBE7D;border-color:#FFBE7D;color:#44200F}
+.cr-aviso.al svg{width:26px;height:26px;fill:#C8440E;stroke:#C8440E}.cr-aviso .cr-traco{stroke:#fff;stroke-width:2.4}
+.cara-confeitaria .pri{border-radius:20px;min-height:62px;font-size:19px;display:grid;place-items:center;text-decoration:none}
+.cara-confeitaria.cena .pri{box-shadow:0 12px 22px -14px #044F4B}
+.cara-confeitaria .sec{border-radius:18px}
+.cara-confeitaria .sec.larga{margin-top:0;min-height:54px;font-size:16.5px}
+.cara-confeitaria .cartao .sec.larga{margin-top:14px}
+.cara-confeitaria .tabs{background:#FBF2E4;border-top-color:#DCC9AE;border-radius:20px 20px 0 0}
+.cara-confeitaria .tabs button{color:#44200F}
+.cara-confeitaria .tabs button.on{color:#076B66;background:#BDEFE6;font-weight:700}
+.cara-confeitaria .tabs button.on svg{background:none;color:inherit}
+
+/* a barra do sistema do iPhone tem letra branca: nas telas claras ela ganha um fundo escuro */
+.cara-pedreiro .faixa::after,.cara-confeitaria .faixa::after{content:'';position:absolute;z-index:4;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--ink)}
+
+@media (max-width:380px){
+  .cr-cadeira{grid-template-columns:38% minmax(0,1fr) auto}.cr-anel{width:66px;height:66px}.cr-anel span{width:54px;height:54px}.cr-anel b{font-size:21px}.cr-nome{font-size:21px}
+  .cr-vez{gap:9px;padding:10px}.cr-ini{width:44px;height:44px}
+  .cr-etapa{grid-template-columns:38px minmax(0,1fr) auto 76px;gap:8px}.cr-etapa .cr-ic{width:38px;height:38px}.cr-selo{padding:5px 9px;font-size:13px}
+}
+/* ================= computador: a foto do lugar atrás e a tela em dois lados ================= */
+@media (min-width:900px){
+  .cara-barbeiro main{background:linear-gradient(#0B0B0D8C,#0B0B0DB3),url(img/barbeiro-fundo.webp) center/cover}
+  .cara-pedreiro main{background:url(img/pedreiro-fundo.webp) center/cover}
+  .cara-confeitaria main{background:url(img/confeitaria-fundo.webp) center/cover}
+  .cara .tabs{border-radius:0}
+  .cara-barbeiro .tabs{background:#0F1012}.cara-pedreiro .tabs{border-top:0;border-right:1.5px solid #D8C09D}.cara-confeitaria .tabs{border-top:0}
+  .cara .tabs .lat{font-family:var(--titulo)}
+  .cara-barbeiro .tabs button.on{background:#1D1B16}.cara-barbeiro .tabs button.on::after{left:0;right:auto;top:12px;bottom:12px;width:3px;height:auto}
+  .cara-pedreiro .tabs button.on{background:#EFD6B4;color:#933005}
+  .cara main{grid-template-columns:minmax(360px,460px) minmax(400px,560px);padding:26px;gap:18px 22px}
+  .cara .topo{grid-template-columns:48px 1fr 48px}
+  .cara .faixa{border-radius:26px;padding:16px 22px 22px;box-shadow:0 24px 50px -30px #000A}
+  .cara-barbeiro .faixa{background:#0E0F11;border:1px solid #3A3121}
+  .cara-pedreiro .faixa,.cara-pedreiro:not(.cena) .faixa{background:var(--papel);border-bottom:0}
+  .cara-confeitaria .faixa{overflow:hidden;padding-top:34px}
+  .cara-confeitaria.cena .faixa{padding-bottom:0}
+  .cr-vitrine{padding-bottom:358px}.cr-bolo{width:440px}
+  .cara.cena main{grid-template-rows:auto auto 1fr}
+  .cena .corpo>.cr-esq,.cena .corpo>.pri{grid-column:1;grid-row:2;align-self:start;width:100%;position:static}
+  .cena .corpo>.cr-dir{grid-column:2;grid-row:1/4;align-self:start}
+  /* pedreiro e confeitaria: o que se faz fica à esquerda, embaixo da figura; as listas à direita */
+  .cara-pedreiro.cena main,.cara-confeitaria.cena main{display:block;padding:26px max(26px,calc((100% - 1042px)/2))}
+  .cara-pedreiro.cena .faixa,.cara-confeitaria.cena .faixa,.cara-pedreiro.cena .corpo>.pri,.cara-confeitaria.cena .corpo>.pri{float:left;clear:left;width:44%}
+  .cara-pedreiro.cena .corpo>.pri,.cara-confeitaria.cena .corpo>.pri{margin-top:18px;position:sticky;bottom:26px}
+  .cara-pedreiro.cena .cr-dir,.cara-confeitaria.cena .cr-dir{margin-left:calc(44% + 22px)}
+  .cara-pedreiro.cena .dois,.cara-confeitaria.cena .dois{margin-top:14px}
+  .cara-barbeiro .cr-dir,.cara-confeitaria .dois{background:color-mix(in srgb,var(--fundo) 94%,transparent);border-radius:26px;padding:20px}
+  .cara .topo .marca>span:first-child{display:block}
+  .cr-foto{height:100%}
+}
+
+/* ================= a aba Dinheiro (contas.js): sobrou, ritmo, contas e a sugestão ================= */
+.painel .corpo{gap:14px}
+.dn-esq,.dn-dir{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dn-sobrou{position:relative;text-align:left;margin-top:8px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:22px;background:var(--cartao);color:var(--ink);overflow:hidden}
+.cara.painel .dn-sobrou .rot{font:700 21px/1.2 var(--titulo);color:var(--ink);margin:0;max-width:66%;letter-spacing:-.01em}
+.cara.painel .dn-sobrou .num{font:800 clamp(38px,11.5vw,50px)/1.1 var(--titulo);color:var(--num,var(--ink));margin:8px 0 14px;letter-spacing:-.03em;position:relative;z-index:1;max-width:calc(100% - 96px);white-space:nowrap}
+.cara.painel .dn-sobrou.longo .num{font-size:clamp(28px,8.4vw,38px)}
+.dn-enf{position:absolute;right:16px;top:12px;width:auto;height:98px}
+.dn-es{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-top:12px;font-size:16px}
+.dn-es span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dn-es b{font-weight:700}
+.dn-es svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dn-gua{font-size:15px;margin-top:8px}
+.cara.painel .dn-sobrou .sub{font-size:14px;margin-top:8px;color:var(--mut)}
+.cara.painel .dn-esq h2,.cara.painel .dn-contas h2{font:700 22px/1.2 var(--titulo);color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+.dn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.dn-cab h2{flex:1;white-space:nowrap}
+.dn-tag{font-weight:700;font-size:15px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.dn-tot{font:700 24px/1.2 var(--titulo);color:var(--num,var(--ink));white-space:nowrap}
+.dn-graf{position:relative;margin:2px 0 4px}.dn-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.dn-graf path{fill:none}.dn-graf .b{stroke:var(--line);stroke-width:1.5}.dn-graf .m{stroke:var(--mut);stroke-width:1.8;stroke-dasharray:7 5}
+.dn-graf .l{stroke:var(--dn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.dn-graf .p{fill:var(--dn)}
+.dn-meta,.dn-dia{position:absolute;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap}
+.dn-meta{right:0;top:0;color:var(--ink)}.dn-dia{transform:translateX(-50%);color:var(--ink);padding:0 4px;border-radius:5px;background:color-mix(in srgb,var(--cartao) 80%,transparent)}
+.dn-par{display:flex;border-top:1px solid var(--line);padding-top:12px}.dn-par>div{flex:1;text-align:center;min-width:0}.dn-par>div+div{border-left:1px solid var(--line)}
+.dn-par small{display:block;font-size:15px;color:var(--ink)}.dn-par b{display:block;font:700 27px/1.25 var(--titulo);color:var(--num,var(--ink));letter-spacing:-.02em;white-space:nowrap}
+.dn-barra{height:24px;border-radius:99px;overflow:hidden;background:var(--dnv);margin:4px 0 8px}.dn-barra i{display:block;height:100%;background:var(--dn)}
+.dn-pf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dn-prox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:64px;padding-top:12px;text-align:left;color:var(--ink)}
+.dn-prox .cr-t small,.dn-sug .cr-t small{font-size:15px;color:var(--ink)}.dn-prox .cr-t b{font-size:17px}.dn-prox>.v{font:700 21px var(--titulo);color:var(--num,var(--ink));white-space:nowrap}
+.dn-fig{flex:none;width:58px;height:58px;object-fit:contain;display:grid;place-items:center}.dn-fig svg{width:36px;height:36px;fill:none;stroke:var(--forte);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cara .dn-sug{border:2px solid var(--dns)}
+.dn-sug-t{display:flex;align-items:center;gap:14px}.dn-sug .cr-t{border-left:1.5px solid var(--dns);padding-left:14px}
+.dn-sug .cr-t b{font:700 20px/1.2 var(--titulo)}.dn-sug .cr-t small{margin-top:3px;line-height:1.35}
+.dn-bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dn-bts button{min-height:54px;font-size:16.5px;flex:1 1 120px}
+.dn-sim{flex-grow:1.5!important;text-align:center;padding:6px 14px;border-radius:18px;background:var(--btn);color:var(--btnTinta);font-weight:700}
+.dn-conta{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.dn-conta:last-child{border-bottom:0}.dn-conta .lin{flex:1;min-width:0;border:0}.dn-conta .sec{flex:none;min-height:48px;padding:0 14px}
+.painel .acoes .pri{order:3}
+.cara .campo .seg{margin-top:7px}
+.dn-dia.lado-d{transform:none}
+.cara .dn-rap{display:flex;flex-wrap:wrap;gap:8px}.cara .dn-rap .sec{flex:0 1 auto;width:auto;max-width:none;overflow:visible;white-space:nowrap}
+
+.cara-barbeiro{--dn:#E6BE63;--dnv:#3A3B40;--dns:#C9993F}
+.cara-barbeiro .dn-sobrou,.cara-barbeiro.painel .cartao{border-color:#6E5630;background:linear-gradient(160deg,#17181B,#0F1012);background-color:#131416}
+.cara-barbeiro.painel .dn-sobrou .rot::after,.cara-barbeiro .dn-cab h2::after{content:'';display:block;width:44px;height:3px;border-radius:3px;background:var(--verm);margin-top:6px}
+.cara-barbeiro .dn-barra i{background:linear-gradient(180deg,#F7DF9E,#DDB052);border-radius:99px}
+.cara-barbeiro .dn-graf .p{stroke:#FBE9B7;stroke-width:2;filter:drop-shadow(0 0 7px #F1CF7C)}.cara-barbeiro .dn-dia{color:#E6BE63}
+.cara-barbeiro .dn-tag.ok,.cara-barbeiro .dn-sim{background:var(--ouro);background-color:#DDB052;color:#161003}.cara-barbeiro .dn-tag.al{background:#3A1713;color:#FFB4A6}
+.cara-barbeiro .dn-es .sobe{color:#E6BE63}.cara-barbeiro .dn-es .desce{color:#F0584A}
+.cara-barbeiro.painel .cartao.dn-sug{border-color:var(--dns)}
+
+.cara-pedreiro{--dn:#DD5208;--dnv:#9C958D;--dns:#DD5208}
+.cara-pedreiro.painel .faixa{border-bottom:0;padding-bottom:0}
+.cara-pedreiro .dn-sobrou{border-color:#EADABF;box-shadow:0 8px 18px -14px #6B4B3C90}
+.cara-pedreiro .dn-enf{width:112px;height:auto;right:12px;top:14px}.cara-pedreiro.painel .dn-sobrou .num{max-width:calc(100% - 104px)}
+.cara-pedreiro .dn-barra{height:28px;border-radius:5px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 4px),#0000 0) 0 0/10% 100%;mask:linear-gradient(90deg,#000 calc(100% - 4px),#0000 0) 0 0/10% 100%}
+.cara-pedreiro .dn-graf .l{stroke-linejoin:miter;stroke-linecap:butt;stroke-width:5}.cara-pedreiro .dn-graf .m{stroke:var(--ink)}
+.cara-pedreiro .dn-tag.ok{background:#DDEFD6;color:#14560F}.cara-pedreiro .dn-tag.al{background:#FFCF9C;color:#8A2E05}
+.cara-pedreiro .dn-es .sobe{color:#1E7A1C}.cara-pedreiro .dn-es .desce{color:#DD5208}
+
+.cara-confeitaria{--dn:#0AA79D;--dnv:#EAD9C2;--dns:#F0A050}
+.cara-confeitaria.painel .faixa{padding-bottom:0}
+.cara-confeitaria .dn-sobrou{background:#4A1F0E;border-color:#4A1F0E;color:#FBEBD3}
+.cara-confeitaria.painel .dn-sobrou .rot,.cara-confeitaria.painel .dn-sobrou .num{color:#FFF1DA}.cara-confeitaria.painel .dn-sobrou .sub{color:#E7CDB4}
+.cara-confeitaria .dn-enf{width:110px;height:auto;right:10px;top:14px}.cara-confeitaria.painel .dn-sobrou .num{max-width:calc(100% - 112px)}
+.cara-confeitaria .dn-barra{height:28px;border-radius:12px 12px 8px 8px}.cara-confeitaria .dn-barra i{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 0,#000 7.5px,#0000 8px) 0 100%/16px 8.5px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 0,#000 7.5px,#0000 8px) 0 100%/16px 8.5px repeat-x}
+.cara-confeitaria .dn-graf .m{stroke:var(--ink)}
+.cara-confeitaria .dn-tag.ok{background:#BDEFE6;color:#075A55}.cara-confeitaria .dn-tag.al{background:#FFD9AE;color:#7A3205}
+.cara-confeitaria .dn-es .sobe{color:#8FE3D8}.cara-confeitaria .dn-es .desce{color:#FF8D78}
+.cara-confeitaria .dn-sug .dn-fig{width:76px;height:76px}
+
+@media (max-width:380px){.dn-par b{font-size:23px}.dn-es{font-size:15px;gap:6px 12px}.dn-enf{height:82px}.cara-pedreiro .dn-enf,.cara-confeitaria .dn-enf{width:92px}.cara.painel .dn-sobrou .num{max-width:calc(100% - 84px)!important}.cara-confeitaria .dn-sug .dn-fig,.dn-fig{width:52px;height:52px}}
+@media (min-width:900px){
+  .cara.painel .faixa{padding-bottom:22px}
+  .cara.painel main{grid-template-rows:auto auto 1fr}
+  .painel .corpo>.dn-esq{grid-column:1;grid-row:3;align-self:start}.painel .corpo>.acoes{grid-column:1;grid-row:2;position:static}
+  .painel .corpo>.dn-dir{grid-column:2;grid-row:1/4;align-self:start}
+  .cara.painel .dn-sobrou .num{font-size:50px}.cara.painel .dn-sobrou.longo .num{font-size:36px}
+}

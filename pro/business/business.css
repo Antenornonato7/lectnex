@@ -219,7 +219,7 @@ a.pri{display:grid;place-items:center;text-decoration:none}
 .lin .chip{font-size:13px}
 
 .par{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:end}
-.tira{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--borda);color:var(--perigo);font-size:22px;font-weight:700;line-height:1;margin-left:6px;vertical-align:middle;text-align:center}
+button.tira{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--borda);color:var(--perigo);font-size:22px;font-weight:700;line-height:1;margin-left:6px;vertical-align:middle;text-align:center}
 .regras{white-space:pre-wrap}
 .pri[disabled]{opacity:1;background:color-mix(in srgb,var(--btn) 60%,var(--fundo));cursor:default}
 .sec.feito{color:var(--mut)}
@@ -336,7 +336,7 @@ button.etapa{width:100%;text-align:left}
   .corpo>.cartao,.corpo>.lado{grid-column:2;grid-row:1/3;align-self:start}
   .cartao{padding:20px 22px}
   .acoes{display:grid;gap:12px;grid-column:1;grid-row:2;align-self:start;position:sticky;top:16px}   /* formulário comprido: o botão principal acompanha a rolagem */
-  .hoje,.tira{order:0;margin-top:0}
+  .hoje,div.tira{order:0;margin-top:0}
   .pri{order:0;position:static;box-shadow:none}
   .topo .marca>span:first-child{display:none}.topo .ex{margin-left:0}
   .num,.compacta .num{font-size:64px}.num.txt{font-size:46px}
@@ -381,8 +381,8 @@ label.pri{display:grid;place-items:center;cursor:pointer}
 .dois.meio:first-of-type{margin-top:0}
 
 /* Para hoje, Falar e link de marcação (prévia) */
-.tira{order:2;margin-top:auto;display:flex;gap:8px;width:100%}
-.tira .hoje{order:0;margin-top:0;flex:1;min-width:0;width:auto}
+div.tira{order:2;margin-top:auto;display:flex;gap:8px;width:100%}
+div.tira .hoje{order:0;margin-top:0;flex:1;min-width:0;width:auto}
 .tira .hoje span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mic{flex:none;width:56px;min-height:52px;border-radius:14px;background:var(--btn);color:var(--btnTinta);display:grid;place-items:center}
 .mic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -391,7 +391,7 @@ label.pri{display:grid;place-items:center;cursor:pointer}
 /* memória do corte, dentro da fila */
 .memo{margin-top:12px;padding:12px 14px 4px;border-radius:12px;background:var(--suave)}.memo .sub2{margin-top:0}.memo-t{font-weight:700;font-size:17px;line-height:1.4}.memo .sec{margin-top:10px;background:var(--cartao)}
 .lin>.toca{min-height:48px;text-align:left;color:inherit}.lin>.toca b{display:block}
-.lin>.chip{flex:none}
+.lin>.chip,.lin>.v{flex:none}.lin>span:first-child{min-width:0}.estado+.lin{margin-top:10px;border-top:0}
 .fotos+.ckb{margin-top:12px}
 .nmx{margin-top:8px;padding:8px 12px;border-left:4px solid var(--forte);font-size:16px}
 .lin small.ult{color:var(--ink)}

@@ -6,12 +6,15 @@ window.LX_ICONES = {
   seta: '<path d="m6 9 6 6 6-6"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   gota: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  capacete: '<path d="M4 16v-1a8 8 0 0 1 16 0v1M2.5 16h19v3h-19zM9.5 12V6.5h5V12"/>',
+  pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   pessoas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
   dinheiro: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
   nota: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
   fila: '<circle cx="5.5" cy="6.5" r="2"/><circle cx="5.5" cy="17.5" r="2"/><path d="M11 6.5h10M11 17.5h10M11 12h6M4 12h3"/>',
   tesoura: '<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/>',
   etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+  carteira: '<path d="M5 7.5 16.5 3.5l1.3 4M3 9a2 2 0 0 1 2-1.5h13.5a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M20.5 12h-4a2.2 2.2 0 0 0 0 4.4h4"/>',
   caixa: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10.5h18M15.5 15h2.5"/>',
   relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   cadeado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -76,11 +79,11 @@ return [
     <div class="lin"><span><b>Retoque em 10 de fevereiro</b><small>Aviso a Marina uma semana antes</small></span></div>`,
   acao: 'Começar a cor da Marina', hoje: ['Hoje: 5 clientes · R$ 610', 'Fechar o dia'] },
 
-{ id: 'barbeiro', nome: 'Barbeiro', listra: true,
-  tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#0A0B0D", tinta: "#F5EBD0", num: "#E0B354", forte: "#E0B354", fundo: "#0E0F12", cartao: "#181A1F", line: "#2B2E36", btn: "#E0B354", btnTinta: "#161003" },
+{ id: 'barbeiro', nome: 'Barbeiro', cara: 'barbeiro',
+  tema: { ink: "#EEF3F7", mut: "#A3AFBB", cor: "#0B0B0D", tinta: "#F7F3EA", num: "#E6BE63", forte: "#E6BE63", fundo: "#0B0B0D", cartao: "#151619", line: "#2E2F34", btn: "#DDB052", btnTinta: "#161003" },
   apelidos: "barbearia barba corte masculino barber",
   rot: 'Na fila agora', num: '4', sub: 'espera de uns 35 minutos',
-  menu: [["Fila", "fila", "", 5], ["Cortes", "tesoura", "Os serviços que você faz e quanto tempo cada um leva.", 3], ["Preços", "etiqueta", "Sua tabela, pronta para mostrar ou mandar.", 3], ["Caixa", "caixa", "Fechar o caixa do dia e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Fila", "pessoas", "", 5], ["Cortes", "tesoura", "Os serviços que você faz e quanto tempo cada um leva.", 3], ["Preços", "etiqueta", "Sua tabela, pronta para mostrar ou mandar.", 3], ["Dinheiro", "carteira", "Fechar o caixa do dia e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<div class="cadeira"><span><b>Na cadeira: Diego</b><small class="peq">Degradê · faltam uns 8 min</small></span><span class="chip">R$ 45</span></div>
     <div class="lin"><span class="esq"><i class="pos">1</i><span><b>João</b><small>Corte e barba</small></span></span><span class="v">R$ 70</span></div>
     <div class="lin"><span class="esq"><i class="pos">2</i><span><b>Seu Antônio</b><small>Corte</small></span></span><span class="v">R$ 45</span></div>
@@ -147,11 +150,11 @@ return [
     <div class="passo"><span><b>Ajudante</b><small class="peq">R$ 120 cada</small></span><span class="pm"><button aria-label="Menos ajudante">−</button><b>1</b><button aria-label="Mais ajudante">+</button></span></div>`,
   acao: 'Mandar o preço para o cliente', hoje: ['Hoje: 2 fretes · R$ 760', 'Fechar o dia'] },
 
-{ id: 'pedreiro', nome: 'Pedreiro',
-  tema: { cartao: "#FFFDF8", ink: "#0C1A2A", mut: "#4A5B72", line: "#E3D5BF", cor: "#A9471F", tinta: "#FFFFFF", forte: "#93401E", fundo: "#F4EBDD", btn: "#A9471F", btnTinta: "#FFFFFF" },
+{ id: 'pedreiro', nome: 'Pedreiro', cara: 'pedreiro',
+  tema: { cartao: "#FCF5E9", ink: "#3A1D14", mut: "#6B4B3C", line: "#DCC5A6", cor: "#F5E6CF", tinta: "#3A1D14", forte: "#A83A0A", fundo: "#F5E6CF", btn: "#CF4408", btnTinta: "#FFFFFF" },
   apelidos: "obra reforma construção mestre de obras azulejista servente",
   rot: 'Banheiro da Dona Vera', num: 'Etapa 3 de 5', txt: true, sub: 'Revestimento pronto, falta cobrar',
-  menu: [["Obra", "obra", "", 6], ["Fotos", "camera", "Foto de cada etapa pronta, para mostrar e cobrar.", 6], ["Material", "material", "A lista do que comprar e do que o cliente já pagou.", 6], ["Receber", "receber", "O que falta receber de cada obra, com a cobrança pronta.", 3], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Obra", "capacete", "", 6], ["Fotos", "camera", "Foto de cada etapa pronta, para mostrar e cobrar.", 6], ["Material", "material", "A lista do que comprar e do que o cliente já pagou.", 6], ["Dinheiro", "carteira", "O que falta receber de cada obra, com a cobrança pronta.", 3], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<div class="etapa ok"><i class="n">✓</i><span><b>Demolição</b><small class="peq">2 fotos · paga</small></span><span class="v">R$ 800</span></div>
     <div class="etapa ok"><i class="n">✓</i><span><b>Hidráulica</b><small class="peq">3 fotos · paga</small></span><span class="v">R$ 1.200</span></div>
     <div class="etapa agora"><i class="n">3</i><span><b>Revestimento</b><small class="peq"><i class="mini"></i><i class="mini"></i>2 fotos de hoje</small></span><span class="chip al">cobrar R$ 1.500</span></div>
@@ -220,11 +223,11 @@ return [
     <div class="lin"><span><b>Reposição do Léo</b><small>Faltou dia 18 com aviso. Repor até 31/01.</small></span><button class="sec">Marcar</button></div>`,
   acao: 'Terminar e mandar o resumo', hoje: ['Este mês: 31 aulas · R$ 2.170', 'Fechar o dia'] },
 
-{ id: 'confeitaria', nome: 'Confeitaria',
-  tema: { cartao: "#FFFFFF", ink: "#0C1A2A", mut: "#4A5B72", line: "#CFE6E3", cor: "#0B7A75", tinta: "#FFFFFF", forte: "#075E5A", fundo: "#F0F9F8", btn: "#5A2E1B", btnTinta: "#FFFFFF" },
+{ id: 'confeitaria', nome: 'Confeitaria', cara: 'confeitaria',
+  tema: { cartao: "#FFFBF3", ink: "#44200F", mut: "#73523F", line: "#EADBC5", cor: "#FDF7F0", tinta: "#44200F", forte: "#076B66", fundo: "#FBF2E4", btn: "#087F79", btnTinta: "#FFFFFF" },
   apelidos: "confeiteira confeiteiro bolo bolos boleira doce doces doceira brigadeiro torta festa encomenda",
   rot: 'Encomendas da semana', num: '6', sub: 'R$ 1.080 · 2 sem sinal',
-  menu: [["Pedidos", "bolo", "", 6], ["Receitas", "receita", "O custo de cada receita, o preço e quanto sobra.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha das encomendas.", 6], ["Dinheiro", "dinheiro", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
+  menu: [["Pedidos", "sacola", "", 6], ["Receitas", "receita", "O custo de cada receita, o preço e quanto sobra.", 6], ["Compras", "carrinho", "A lista de compras que sai sozinha das encomendas.", 6], ["Dinheiro", "carteira", "Fechar o dia em três campos e ver quanto sobrou de verdade.", 2], ["Nota", "nota", "Preciso de nota? Três perguntas e os dados prontos para emitir.", 7]],
   ferramenta: `<h2>Bolo de cenoura com chocolate</h2><div class="barra" style="height:22px"><i style="width:52%;background:#0B7A75"></i><i style="width:9%;background:#D99A2B"></i><i style="width:39%;background:#5A2E1B"></i></div>
     <div class="leg" style="grid-template-columns:1fr;margin-bottom:10px"><span><i style="background:#0B7A75"></i>Ingredientes<b>R$ 52</b></span><span><i style="background:#D99A2B"></i>Embalagem<b>R$ 9</b></span><span><i style="background:#5A2E1B"></i>Gás e tempo<b>R$ 39</b></span></div>
     <div class="lin"><span><b>Custa R$ 100, você cobra R$ 180</b><small>Sobra R$ 80 · 20 fatias de R$ 9</small></span></div>`,
