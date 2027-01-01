@@ -11,6 +11,9 @@ async function perfil([nome, motor, opt]) {
     p.on('pageerror', e => erro(`${nome}: erro na página: ${e.message}`));
     await p.route(/bcb\.gov\.br|brapi\.dev/, r => r.abort());
     await p.clock.setFixedTime(new Date('2026-12-30T10:00:00-03:00'));
+    // com o relógio em 2026, o Focus guardado também é o daquele dia: o arquivo do site anda com o ano e, desde 01/01/2027, não traz mais 2026
+    const fx = (a, b) => ({ date: '2026-12-24', byYear: { 2026: a, 2027: b } });
+    await p.route('**/data/focus.json*', r => r.fulfill({ json: { indicadores: { IPCA: fx(5.2133, 5.3818), Selic: fx(15, 12.75), 'PIB Total': fx(1.6725, 0.6), 'Câmbio': fx(5.675, 5.55) } } }));
     const ir = async h => { await p.goto(`${BASE}/index.html?t=${Math.random()}${h}`); await p.waitForSelector('#main .fx', { timeout: 15000 }); await p.waitForTimeout(700); };
     const foto = async n => { if (!OUT) return; await p.evaluate(() => { [...document.querySelectorAll('body *')].filter(e => !e.children.length && /proventos? lançado/.test(e.textContent) && !e.closest('#main')).forEach(e => e.remove()); }); await p.screenshot({ path: `${OUT}/${n}-${nome}.png` }); const vp = p.viewportSize(), al = await p.evaluate(() => { const t = document.querySelector('.tabbar'); if (t) t.style.display = 'none'; return document.documentElement.scrollHeight; }); await p.setViewportSize({ width: vp.width, height: Math.min(al, 7000) }); await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${n}-${nome}-inteira.png` }); await p.setViewportSize(vp); await p.evaluate(() => { const t = document.querySelector('.tabbar'); if (t) t.style.display = ''; }); };
     const passa = async t => { const d = await p.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, ruim: (document.querySelector('#main').innerText.match(/undefined|NaN|\bnull\b|Infinity/) || [])[0] || '' })); v(d.l <= 1 && !d.ruim, `${t} cabe na largura e sem valor quebrado`, d); };
