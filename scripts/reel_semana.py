@@ -86,7 +86,7 @@ class Semana:
             d.line([(x, 0), (x, H)], fill=mix('#0A1422', 1))
         d.rectangle([0, 0, W, 10], fill=TEAL_L)
         try:
-            ic = Image.open('assets/brand/icon-192.png').convert('RGBA').resize((60, 60))
+            ic = Image.open('assets/brand/logo-transparente.png').convert('RGBA').resize((60, 60))
             im.paste(ic, (W // 2 - 140, 150), ic)
         except Exception:
             pass

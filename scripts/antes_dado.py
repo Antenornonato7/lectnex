@@ -100,7 +100,7 @@ def gerar_story(a, saida):
     dr.rectangle([0, 0, W, 12], fill=ORANGE)
     y = 200
     try:
-        logo = Image.open('assets/brand/icon-192.png').convert('RGBA').resize((68, 68))
+        logo = Image.open('assets/brand/logo-transparente.png').convert('RGBA').resize((68, 68))
         im.paste(logo, (M, y), logo)
     except Exception:
         pass
