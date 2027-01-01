@@ -59,13 +59,15 @@ function inicio(f) {
   const pr = precos(f); if (!pr) return meusPrecos(f, true);
   const pl = atual(f); if (!pl) return nova(f, true);
   const q = conta(pl), n = soma(q), v = valor(pr, q), c = pl.orc && itens.pega(pl.orc), emDia = c && totalComb(c.itens ? {itens: c.itens.filter(i => !i[2])} : c) === v, outras = plantas(f).length - 1;
-  return {faixa: `<p class="rot">${esc(pl.titulo)}</p><p class="num">${nPontos(n)}</p><p class="sub">${n ? 'dá ' + fmt(v) : 'toque em um cômodo e conte os pontos'}</p>${svg(f.menu[0][1], 'motivo')}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="A planta">${desenho(pl)}
-        ${n ? `<div class="conta">${q.map((k, i) => k ? `${simLeg(i)}<span>${k} ${TIPOS[i][k === 1 ? 1 : 2]} × ${pr[i] ? fmt(pr[i]) : 'sem preço'}</span><b>${fmt(k * pr[i])}</b>` : '').join('')}</div>` : ''}
+  const conteudo = `${n ? `<div class="conta">${q.map((k, i) => k ? `${simLeg(i)}<span>${k} ${TIPOS[i][k === 1 ? 1 : 2]} × ${pr[i] ? fmt(pr[i]) : 'sem preço'}</span><b>${fmt(k * pr[i])}</b>` : '').join('')}</div>` : ''}
         <h2 class="sub3">Cômodos</h2>${cmSeg(pl, 'pntComodo', -1)}
         ${c ? `<p class="estado">${c.aceito ? 'Orçamento aceito por ' + esc(c.aceito.por || pl.nome) + '.' : 'Orçamento enviado. Esperando o aceite.'}${emDia ? '' : ' Os pontos mudaram depois dele.'}</p>` : ''}
-        <button class="link" data-a="pntLista">${outras > 0 ? 'Outras plantas (' + outras + ') e meus preços' : 'Planta nova e meus preços'}</button></section></div>
+        <button class="link" data-a="pntLista">${outras > 0 ? 'Outras plantas (' + outras + ') e meus preços' : 'Planta nova e meus preços'}</button>`;
+  const r = {faixa: `<p class="rot">${esc(pl.titulo)}</p><p class="num">${nPontos(n)}</p><p class="sub">${n ? 'dá ' + fmt(v) : 'toque em um cômodo e conte os pontos'}</p>${svg(f.menu[0][1], 'motivo')}`,
+    corpo: `<div class="lado"><section class="cartao" aria-label="A planta">${desenho(pl)}
+        ${conteudo}</section>${L.mods.parede ? L.mods.parede.u.cartao(pl) : ''}</div>
       <div class="acoes">${c && emDia ? `<button class="pri" data-a="pntVerOrc">Ver o orçamento</button>` : `<button class="pri" data-a="pntOrcar">Virar orçamento</button>`}<button class="hoje" data-a="pntNovoComodo"><span>Marque os pontos por cômodo</span><b>Novo cômodo ›</b></button></div>`};
+  return L.mods.caras ? L.mods.caras.u.veste(f, r, {pl, n, v, c, emDia, nomes: pl.comodos.map(x => soma(x.p)), nPontos, conteudo, guarda, parede: L.mods.parede ? L.mods.parede.u.cartao(pl) : ''}) : r;
 }
 function comodo(f) {
   const s = st(), pr = precos(f), pl = atual(f); if (!pl || !pr || !pl.comodos[s.cm]) { s.tela = ''; return inicio(f); }
@@ -137,7 +139,7 @@ Object.assign(A, {
     if (pl.comodos.some(c => c.n.toLowerCase() === n.toLowerCase())) return L.aviso('Esse cômodo já está na planta.');
     guarda(pl, {comodos: pl.comodos.concat([{n, p: [0, 0, 0, 0]}])}); s.cm = pl.comodos.length; s.tela = 'comodo'; s.form = null; ui.ocupado = false; L.render(); topo(); },
   pntTirar: () => { st().apagar = true; redesenha(); }, pntTirarNao: () => { st().apagar = false; redesenha(); },
-  pntTirarSim: () => { const f = L.ficha(), s = st(), pl = atual(f); if (pl) guarda(pl, {comodos: pl.comodos.filter((_, i) => i !== s.cm)}); paraPlanta('Cômodo tirado'); },
+  pntTirarSim: () => { const f = L.ficha(), s = st(), pl = atual(f); if (pl) { if (L.mods.parede && pl.comodos[s.cm]) L.mods.parede.u.apaga(pl.id, pl.comodos[s.cm].n); guarda(pl, {comodos: pl.comodos.filter((_, i) => i !== s.cm)}); } paraPlanta('Cômodo tirado'); },
   pntOrcar: () => { const f = L.ficha(), s = st(), pl = atual(f), pr = precos(f); if (!pl || !pr) return; if (!valor(pr, conta(pl))) return L.aviso('Conte os pontos de pelo menos um cômodo.');
     s.tela = 'orcar'; s.form = {quando: '', sinal: ''}; ui.ocupado = true; L.render(); topo(); },
   pntGerar: async () => {
@@ -150,10 +152,10 @@ Object.assign(A, {
   },
   pntVerOrc: () => { const f = L.ficha(), s = st(), pl = atual(f); if (!pl || !pl.orc || !itens.pega(pl.orc)) return; s.tela = 'orc'; C.u.mostra(pl.orc, ['pntPlanta', f.menu[0][0]]); L.render(); topo(); },
   pntApagar: () => { st().apagar = true; redesenha(); }, pntApagarNao: () => { st().apagar = false; redesenha(); },
-  pntApagarSim: () => { const f = L.ficha(), pl = atual(f); if (pl) itens.tira(pl.id); st().id = null; paraPlanta('Planta apagada'); }
+  pntApagarSim: () => { const f = L.ficha(), pl = atual(f); if (pl) { itens.tira(pl.id); if (L.mods.parede) L.mods.parede.u.apaga(pl.id); } st().id = null; paraPlanta('Planta apagada'); }
 });
 
-return {nome: 'pontos', entrar: () => { if (ui.pnt) { ui.pnt.tela = ''; ui.pnt.form = null; ui.pnt.apagar = false; } },
+return {nome: 'pontos', u: {atual}, entrar: () => { if (ui.pnt) { ui.pnt.tela = ''; ui.pnt.form = null; ui.pnt.apagar = false; } },
   tela: f => { const s = st(); if (s.tela === 'orc') { if (ui.comb && ui.comb.volta && ui.comb.tela !== 'lista') return C.tela(f); s.tela = ''; ui.comb = null; }
     return s.tela === 'precos' ? meusPrecos(f, s.comeco) : s.tela === 'nova' && s.form ? nova(f, !atual(f)) : s.tela === 'comodo' ? comodo(f) : s.tela === 'cnovo' && s.form ? novoComodo(f) : s.tela === 'orcar' && s.form ? orcar(f) : s.tela === 'lista' ? lista(f) : inicio(f); }};
 });

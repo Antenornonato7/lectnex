@@ -44,11 +44,18 @@ function aplicar(o) {
 }
 function save() { S.upd = Date.now(); if (VER) return; if (!lsSet(KEY, JSON.stringify(S))) aviso('Não consegui guardar neste aparelho'); agendaSinc(); }
 function gravaItens() { if (VER) return; if (!lsSet(KI, JSON.stringify(I))) aviso('Não consegui guardar neste aparelho'); }
+let ANOTA = null;   // enquanto anota: id → o registro como estava antes (null = não existia)
+const antes = id => { if (ANOTA && !(id in ANOTA)) ANOTA[id] = I.itens[id] || null; };
 const itens = {
   lista: tipo => Object.values(I.itens).filter(x => x.tipo === tipo && !x.apagado && x.dados).map(x => x.dados),
   pega: id => { const x = I.itens[id]; return x && !x.apagado ? x.dados : null; },
-  poe: (id, tipo, dados) => { I.itens[id] = {id, tipo, dados: Object.assign({}, dados, {upd: Date.now()}), apagado: false, sujo: 1}; gravaItens(); agendaSinc(); },
-  tira: id => { const x = I.itens[id]; if (!x) return; I.itens[id] = {id, tipo: x.tipo, dados: {upd: Date.now()}, apagado: true, sujo: 1}; gravaItens(); agendaSinc(); }
+  poe: (id, tipo, dados) => { antes(id); I.itens[id] = {id, tipo, dados: Object.assign({}, dados, {upd: Date.now()}), apagado: false, sujo: 1}; gravaItens(); agendaSinc(); },
+  tira: id => { const x = I.itens[id]; if (!x) return; antes(id); I.itens[id] = {id, tipo: x.tipo, dados: {upd: Date.now()}, apagado: true, sujo: 1}; gravaItens(); agendaSinc(); },
+  // roda fn e devolve o que ela mudou, para dar para desfazer
+  anota: fn => { ANOTA = {}; try { fn(); return Object.keys(ANOTA).map(id => ({id, era: ANOTA[id], upd: I.itens[id].dados.upd})); } finally { ANOTA = null; } },
+  // volta tudo ou nada: se algum registro já mudou depois (aqui ou em outro aparelho), não mexe em nenhum
+  desfaz: l => { if (!l.length || l.some(m => !I.itens[m.id] || I.itens[m.id].dados.upd !== m.upd)) return false;
+    l.forEach(m => { const upd = Math.max(Date.now(), m.upd + 1), e = m.era && !m.era.apagado; I.itens[m.id] = {id: m.id, tipo: I.itens[m.id].tipo, dados: e ? Object.assign({}, m.era.dados, {upd}) : {upd}, apagado: !e, sujo: 1}; }); gravaItens(); agendaSinc(); return true; }
 };
 const ficha = () => VER || F.find(f => f.id === S.ativa) || null;
 
@@ -66,7 +73,7 @@ function buscar(texto) {
 function tema(f) {
   const r = document.documentElement, t = f ? f.tema : {};
   ['cor', 'tinta', 'num', 'forte', 'fundo', 'cartao', 'ink', 'mut', 'line', 'btn', 'btnTinta'].forEach(k => { const v = t[k] || (k === 'num' ? t.tinta : null); if (v) r.style.setProperty('--' + k, v); else r.style.removeProperty('--' + k); });
-  r.style.setProperty('--perigo', t.ink && t.ink !== '#0C1A2A' ? '#FF9C94' : '#B3261E');   // vermelho que dá leitura em tema escuro
+  r.style.setProperty('--perigo', t.fundo && parseInt(t.fundo.slice(1, 3), 16) < 128 ? '#FF9C94' : '#B3261E');   // vermelho que dá leitura em tema escuro
   const m = $('meta[name=theme-color]'); if (m) m.content = f ? f.tema.cor : '#0C1A2A';
 }
 function vEscolher() {
@@ -85,10 +92,10 @@ function vEscolher() {
 function vInicio(f) {
   // a cobrança mora dentro do Dinheiro nas profissões em que ela não tem lugar próprio no menu
   const noDin = ui.tab === f.din.tab, mod = noDin && ui.cob && ui.cob.emDin && MODS.receber ? MODS.receber : noDin && ui.comb && ui.comb.emDin && MODS.combinado ? MODS.combinado : MODS[f.menu[ui.tab][4]], sobre = !noDin && Object.values(MODS).find(m => m.sobre && m.sobre()), exemplo = ui.tab === 0 && !mod;
-  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><span class="dir"><button class="olho" data-a="olho" aria-pressed="${OLHO}" aria-label="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}" title="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}">${svg(OLHO ? 'olhoNao' : 'olho')}</button><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}"><span>${esc(f.nome)}</span>${svg('seta')}</button></span></div>`;
+  const topo = `<div class="topo"><span class="marca"><span>Lectnex <b>Business</b></span>${exemplo ? '<span class="ex">exemplo</span>' : ''}</span><span class="dir"><button class="olho" data-a="olho" aria-pressed="${OLHO}" aria-label="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}" title="${OLHO ? 'Mostrar os valores' : 'Esconder os valores'}">${svg(OLHO ? 'olhoNao' : 'olho')}</button><button class="prof" data-a="conta" aria-label="${TAPADO ? 'Conta e profissões' : esc(f.nome) + ': conta e profissões'}"><span>${esc(f.nome)}</span>${svg(f.cara ? 'pessoa' : 'seta')}</button></span></div>`;
   const tabs = `<nav class="tabs" aria-label="Menu"><p class="lat">Lectnex <b>Business</b></p>${f.menu.map(([nome, ic], i) => `<button data-a="tab" data-i="${i}"${i === ui.tab ? ' class="on" aria-current="page"' : ''}>${svg(ic)}<span>${esc(nome)}</span></button>`).join('')}</nav>`;
-  let faixa, corpo, compacta = false;
-  if (mod) { const r = (sobre || mod).tela(f); compacta = !!r.compacta; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo;
+  let faixa, corpo, compacta = false, cena = false, painel = false;
+  if (mod) { const r = (sobre || mod).tela(f); compacta = !!r.compacta; cena = !!r.cena; painel = !!r.painel; faixa = topo + r.faixa + (f.listra ? '<i class="listra"></i>' : ''); corpo = r.corpo;
     // "Para hoje": só na tela inicial da profissão, nunca por cima de um formulário
     if (!sobre && ui.tab === 0 && !ui.ocupado && MODS.parahoje && (!compacta || corpo.includes('class="tira"')) && !corpo.includes('data-f')) corpo = corpo.replace('<div class="lado">', '<div class="lado">' + MODS.parahoje.cartao(f)); }
   else if (ui.tab === 0) {
@@ -102,7 +109,7 @@ function vInicio(f) {
     corpo = `<section class="cartao breve"><p>${esc(desc)}</p><div class="quando">${svg('relogio', 'ic24')}<span>Chega na <b>Entrega ${ent}</b>: ${esc(ENT[ent])}.</span></div></section>
       <div class="acoes"><button class="pri" data-a="tab" data-i="0">Voltar para ${esc(f.menu[0][0])}</button></div>`;
   }
-  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}"><main><header class="faixa${compacta ? ' compacta' : ''}">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
+  return `<div class="app${TAPADO ? ' tapado' : ''}${f.tema.serifa ? ' serifa' : ''}${f.cara ? ' cara cara-' + f.cara + (cena ? ' cena' : '') + (painel ? ' painel' : '') : ''}"><main><header class="faixa${compacta ? ' compacta' : ''}">${faixa}</header><div class="corpo">${corpo}</div></main>${tabs}</div>`;
 }
 const SINC = {aparelho: 'Guardado neste aparelho. Entra na conta quando houver internet.', indo: 'Guardando na conta…', ok: 'Guardado neste aparelho e na conta.',
   semtabela: 'Guardado neste aparelho. O banco do Business ainda não foi ligado na conta (migração 0030).', erro: 'Guardado neste aparelho. Não consegui falar com a conta agora; tento de novo sozinho.', ver: 'Você está só olhando esta profissão. Nada foi gravado.'};
@@ -123,12 +130,21 @@ function vConta() {
 }
 function render() {
   const f = ficha(), escolher = !f || ui.escolher;
+  if (ui.ocupado || escolher || ui.folha) document.querySelectorAll('.aviso.passa').forEach(x => x.remove());   // abriu um formulário: o desfazer da tela anterior sai
   tema(escolher ? null : f);
   document.title = 'Lectnex Business' + (!escolher && !TAPADO ? ' · ' + f.nome : '');
   // "R$ 495" nunca quebra no meio
   view.innerHTML = (escolher ? vEscolher() : vInicio(f) + (ui.folha ? vConta() : '')).replace(/R\$ /g, () => 'R$\u00A0');
   if (OLHO && !escolher) tapaValores();
+  equilibra();
 }
+// computador: dos dois blocos da tela inicial, põe embaixo da figura o que deixa as colunas mais parecidas em altura
+function equilibra() {
+  const m = $('.cena main'), c = m && m.querySelector('.corpo>.cr-dir:not(.dois)'), d = m && m.querySelector('.corpo>.dois'), b = m && m.querySelector('.corpo>.pri'); if (!c || !d || !b || innerWidth < 900) return;
+  m.classList.remove('troca'); const e = m.querySelector('.faixa').offsetHeight + b.offsetHeight + 36, a = c.offsetHeight, z = d.offsetHeight;
+  if (Math.abs(e + z - a) < Math.abs(e + a - z)) m.classList.add('troca');
+}
+addEventListener('resize', () => equilibra());
 // olho fechado: todo "R$ 123" escrito na tela fica borrado (quem atende com o celular à vista do cliente). O texto continua lá: copiar e mandar não mudam.
 function tapaValores() {
   const w = document.createTreeWalker(view, NodeFilter.SHOW_TEXT), nos = []; while (w.nextNode()) if (/R\$[\u00A0 ]?\d/.test(w.currentNode.nodeValue)) nos.push(w.currentNode);
@@ -137,11 +153,11 @@ function tapaValores() {
     p.replaceChild(fr, n); });
 }
 let tAviso = 0;
-function aviso(txt, botao, acao) {
+function aviso(txt, botao, acao, tempo) {   // com botão, fica até a pessoa tocar, ou pelo tempo dado
   document.querySelectorAll('.aviso').forEach(x => x.remove());
-  const d = document.createElement('div'); d.className = 'aviso'; d.setAttribute('role', 'status');
+  const d = document.createElement('div'); d.className = 'aviso' + (botao && tempo ? ' passa' : ''); d.setAttribute('role', 'status');
   d.innerHTML = `<span>${esc(txt)}</span>${botao ? `<button data-a="${acao}">${esc(botao)}</button>` : ''}`; document.body.appendChild(d);
-  clearTimeout(tAviso); if (!botao) tAviso = setTimeout(() => d.remove(), 3200);
+  clearTimeout(tAviso); if (!botao || tempo) tAviso = setTimeout(() => d.remove(), tempo || 3200);
 }
 
 /* ---------- ações ---------- */
@@ -166,7 +182,7 @@ const A = {
   baixar: () => {
     const o = {app: 'Lectnex Business', baixado_em: new Date().toISOString(), profissoes: S.profs, profissao_aberta: S.ativa, guardar_e_meta_em_centavos_por_mes: S.din, meu_pix: S.pix, horario_de_trabalho: S.ag,
       registros: Object.values(I.itens).filter(x => !x.apagado && x.dados).map(x => Object.assign({tipo: x.tipo}, x.dados, {upd: undefined, gravado_em: new Date(x.dados.upd || 0).toISOString()})),
-      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente; quer = lista de espera (quem pediu um horário que não tinha: nome, WhatsApp e o que quer); fer = os números de cada ferramenta (o mínimo por km, os preços do frete, os aplicativos); jor = cada dia ou turno de quem roda, com início, fim, km, pausas e o que entrou por aplicativo; obra = obras com as etapas e o valor de cada uma; planta = pontos contados por cômodo; ped = pedidos de marmita; peca e sac = peças e sacolas para provar; man = gastos com o carro ou a moto; doc = lembretes do que vence (só o nome e a data); esp = esperas do frete, com a hora de chegada e de saída; mat = material de cada obra e quem pagou; pac = pacotes de aulas vendidos; res = resumos de aula; cor = fórmula de cor de cada cliente. As fotos das obras ficam só no aparelho e não entram neste arquivo.'};
+      observacao: 'Valores em centavos. Cada dia fechado traz: profissão, dia, quantidade (qtd), quanto entrou (ent), quanto gastou (gas) e quanto foi guardado (gua). Os outros registros: marc = o que está marcado na agenda; fila = fila do dia; cli = clientes; srv = serviços e preços; cob = cobranças (quem deve e quem pagou); comb = combinados e orçamentos, com o aceite do cliente; quer = lista de espera (quem pediu um horário que não tinha: nome, WhatsApp e o que quer); falta = quem quer uma peça que faltou (nome, WhatsApp, peça e tamanho); fer = os números de cada ferramenta (o mínimo por km, os preços do frete, os aplicativos); jor = cada dia ou turno de quem roda, com início, fim, km, pausas e o que entrou por aplicativo; obra = obras com as etapas e o valor de cada uma; planta = pontos contados por cômodo; ped = pedidos de marmita, encomendas e vendas de lanches (nome, WhatsApp, o que é, dia, valor e sinal); peca e sac = peças e sacolas para provar; man = gastos com o carro ou a moto; doc = lembretes do que vence (só o nome e a data); esp = esperas do frete, com a hora de chegada e de saída; corte = o último corte de cada cliente da barbearia; valeu = o tempo e a conta de cada obra ou encomenda; vlp = quanto quer ganhar por hora; rit = o ritmo combinado, quem pediu para não ser chamado e os dias em que você chamou; parede = cômodos fechados e testes de circuito de cada planta; loja e lent = lojas atendidas direto e as entregas de cada dia; mat = material de cada obra e quem pagou; pac = pacotes de aulas vendidos; res = resumos de aula; cor = fórmula de cor de cada cliente; trab = carros, aparelhos, roupas, chamados e pinturas em andamento; rec = cada recebimento na entrega; mapa = medidas de sobrancelha e cílios; med = medidas de roupa; comp = lista de peças para comprar; apar = aparelhos de ar-condicionado e as limpezas; plt = plantões, com a passagem de turno (só rotina); pdc = pedidos da revista; est = estoque; carga = exercícios e pesos de cada aluno; rcb = recibos feitos. As fotos ficam só no aparelho e não entram neste arquivo.'};
     const u = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], {type: 'application/json'})), a = document.createElement('a');
     a.href = u; a.download = 'lectnex-business-meus-dados.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo baixado');
   },

@@ -104,5 +104,5 @@ Object.assign(A, {
 });
 // o relógio da tinta anda sozinho: a tela se refaz a cada 20 segundos enquanto houver tinta agindo (sem mexer em formulário aberto)
 setInterval(() => { const f = L.ficha(); if (!f || ui.ocupado || ui.folha || document.hidden || f.menu[ui.tab][4] !== 'cores' || st().tela === 'form' || !rodando(f).length) return; redesenha(); }, 20000);
-return {nome: 'cores', u: {retoque}, entrar: () => { ui.cor = null; }, tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' ? ver(f) : inicio(f); }};
+return {nome: 'cores', u: {retoque, deQuem, rodando, anda, resta}, entrar: () => { ui.cor = null; }, tela: f => { const s = st(); return s.tela === 'form' && s.form ? form(f) : s.tela === 'ver' ? ver(f) : inicio(f); }};
 });

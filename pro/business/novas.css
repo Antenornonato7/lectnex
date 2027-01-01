@@ -1,0 +1,160 @@
+/* Lectnex Business · a cara das dez profissões novas (telas em novas.js e trabalho.js). Em cima, o que é igual; depois, um bloco para cada uma. */
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal){--titulo:Montserrat,Inter,sans-serif;font-family:Montserrat,Inter,sans-serif;--dn:var(--btn);--dnv:var(--line);--dns:var(--forte)}
+:is(.cara-sobrancelha,.cara-costureira,.cara-cuidador,.cara-cosmeticos){--titulo:'Source Serif 4',Georgia,serif}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-costureira,.cara-ar,.cara-cuidador,.cara-cosmeticos) .faixa::after{content:'';position:absolute;z-index:4;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--ink)}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) :is(.topo .ex){display:none}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .volta{display:flex;width:max-content;max-width:100%}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .pri{border-radius:18px;min-height:62px;font-size:20px;font-weight:700;display:grid;place-items:center;text-align:center;text-decoration:none;letter-spacing:-.02em}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .tabs{border-radius:22px 22px 0 0}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .tabs button{color:var(--ink);font-family:inherit}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .tabs button.on{color:var(--forte);font-weight:700}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .tabs button.on svg{background:none;color:inherit}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos).cena .faixa{text-align:center}
+.nv-img{display:block;width:100%;height:auto}
+.nv-sub{font-size:17px;line-height:1.4;color:var(--mut);text-align:center}
+.nv-card{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--cartao);color:var(--ink);text-align:left}
+.nv-card h2{font:700 22px/1.2 var(--titulo);color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.nv-card button{width:100%;text-align:left;color:inherit}
+.nv-foto{height:clamp(150px,45vw,200px);border-radius:20px;overflow:hidden}.nv-foto .nv-img{width:100%;height:100%;object-fit:cover}
+.nv-duas{display:grid;grid-template-columns:1fr 1fr;gap:11px}.nv-duas>div{display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;padding:10px;border:1px solid var(--line);border-radius:17px;background:var(--cartao);text-align:center;min-width:0}
+.nv-duas small{display:block;font-size:15.5px;font-weight:600;color:var(--ink)}.nv-duas b{display:block;font:800 clamp(20px,6.6vw,28px)/1.15 var(--titulo);letter-spacing:-.03em;color:var(--num);white-space:nowrap}
+.nv-linha{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:700;font-size:18px;color:var(--ink)}.nv-linha .cx-i{width:32px;height:32px}
+.nv-outros{padding:2px 14px}.nv-outros button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.nv-outros button+button{border-top:1px solid var(--line)}.nv-outros b{font-size:17px;min-width:0;overflow-wrap:anywhere}.nv-outros small{flex:none;font-size:15px;color:var(--mut)}
+.nv-card em{font-style:normal;font-weight:700;font-size:14px;padding:5px 11px;border-radius:99px;background:#A84300;color:#fff;white-space:nowrap}.nv-card em.ok{background:#137A2D}.nv-card em.nao{background:#5C6068}
+.nv-fig{flex:none;width:58px;height:58px;object-fit:contain;display:grid;place-items:center;color:var(--mut)}.nv-fig .cx-i{width:36px;height:36px}
+.nv-ln{display:grid;grid-template-columns:minmax(0,1fr) 132px 44px;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.nv-ln:first-of-type{border-top:0}.nv-ln b{display:block;overflow-wrap:anywhere}.nv-ln small{font-size:16px;color:var(--mut)}.nv-x{width:44px;height:44px;font-size:28px;line-height:1;color:var(--mut);text-align:center}
+.nv-cores{display:flex;justify-content:space-between;gap:10px;max-width:400px;width:100%;margin:0 auto;padding:0 6px}.nv-cores button{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid #0003}.nv-cores [aria-pressed=true]{outline:3px solid var(--forte);outline-offset:2px}.nv-cores [aria-pressed=true]::after{content:'';position:absolute;left:50%;top:44%;width:10px;height:19px;border:solid #fff;border-width:0 4px 4px 0;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 0 1px #000)}
+.nv-cores.todas{flex-wrap:wrap;justify-content:flex-start;gap:14px;margin:0;padding:8px 2px}
+.nv-tin{display:flex;align-items:center;gap:12px}.nv-tin i{width:30px;height:30px;border-radius:50%;border:1.5px solid #0003}
+.cartao .nv-olho{margin-bottom:4px}
+/* o dinheiro: a figura no canto do cartão "Sobrou" */
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) :is(.dn-sobrou){background:var(--dnf);background-color:var(--dnc);border-color:var(--dnc);color:var(--dnt)}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal).painel .dn-sobrou :is(.rot,.num,.sub){color:var(--dnt)}
+:is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .dn-es :is(.sobe,.desce){color:var(--dnt)}
+:is(.cara-tecnico,.cara-encanador,.cara-personal) .dn-tag.ok{background:var(--btn);color:var(--btnTinta)}:is(.cara-tecnico,.cara-encanador,.cara-personal) .dn-tag.al{background:#4A1C12;color:#FFC0AC}
+:is(.cara-tecnico,.cara-encanador,.cara-personal) .chip.ok{background:#12452F;color:#8FF0C0}:is(.cara-tecnico,.cara-encanador,.cara-personal) .chip.al{background:#4A2A0A;color:#FFD09A}
+
+/* ================= mecânico: vermelho, grafite e ferramenta ================= */
+.cara-mecanico{--dnf:linear-gradient(135deg,#2B2D31,#141518);--dnc:#1E2023;--dnt:#fff;--dnv:#D9DBDF;--dns:#7A7D84}
+.cara-mecanico main{background:linear-gradient(#F7F8FA,#E4E6EA)}.cara-mecanico .faixa{background:none}
+.cara-mecanico .topo .marca::before,.cara-mecanico .topo .marca::after{content:'';width:34px;height:2px;background:#C4100B;margin:0 10px}
+.cara-mecanico.cena .cx-tit{font-size:33px;font-weight:800;letter-spacing:-.04em;margin:2px 0 10px}
+.cara-mecanico .pri,.nv-verm{background:linear-gradient(#DB1A12,#AF0C07);background-color:#C4100B;color:#fff}
+.nv-verm{display:flex;align-items:center;justify-content:space-between;border:0;padding:12px 20px}.nv-verm small{display:block;font-size:19px;font-weight:700}.nv-verm b{display:block;font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.05em}.nv-verm .cx-i{width:56px;height:56px;stroke-width:1.3}
+.nv-pecas{padding:2px 12px}.nv-pecas button{display:flex;align-items:center;gap:12px;min-height:66px}.nv-pecas button+button{border-top:1px solid var(--line)}.nv-pecas span{flex:1;min-width:0}.nv-pecas b{display:block;font-size:17.5px;overflow-wrap:anywhere}.nv-pecas small{font-size:16.5px;font-weight:500}
+.cara-mecanico .tabs{background:#1E2023;border-top:0}.cara-mecanico .tabs button{color:#fff}.cara-mecanico .tabs button.on{color:#FF6B63}
+
+
+.cara-mecanico .nv-foto{height:clamp(170px,54vw,236px)}.cara-mecanico .nv-foto .nv-img{object-position:50% 40%}
+/* ================= sobrancelha e cílios: nude, bronze e letra de revista ================= */
+.cara-sobrancelha{--dnf:linear-gradient(120deg,#8A5A35,#6B3F20);--dnc:#7A4B2A;--dnt:#FFF6EE;--dns:#B58459}
+.cara-sobrancelha main{background:linear-gradient(#FBF2EB,#F4E4D8)}.cara-sobrancelha .faixa{background:none}
+.cara-sobrancelha.cena .cx-tit{font-size:46px;font-weight:600;margin-top:-4px}.cara-sobrancelha .faixa .nv-sub{font-size:19px;margin-bottom:10px;color:var(--ink)}
+.nv-olho{position:relative;background-color:#6B4630;border-radius:20px;overflow:hidden;container-type:inline-size}.nv-arco{position:absolute;inset:0;width:100%;height:100%}.nv-arco path{fill:none;stroke:#F3CE7C;stroke-width:5}.nv-arco circle{fill:#F3CE7C}
+.nv-mm{position:absolute;transform:translate(-50%,-100%);font:700 clamp(14px,4.6cqw,20px)/1 Montserrat,sans-serif;color:#fff;text-shadow:0 0 5px #000,0 0 2px #000,0 1px 8px #000;white-space:nowrap}.nv-mm.p0{left:25%;top:48%}.nv-mm.p1{left:55%;top:34.5%}.nv-mm.p2{left:88%;top:45%}
+.cara-sobrancelha .nv-duas .cx-i{width:42px;height:42px;stroke-width:1.3;color:#9A6237}.cara-sobrancelha .nv-duas b{font-size:30px;font-weight:600;color:var(--ink);letter-spacing:0}
+.nv-bronze{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;padding:8px 16px;border-radius:17px;background:linear-gradient(105deg,#6F421F,#93602F 46%,#6F421F);background-color:#7D4D26;color:#fff;font-size:17px}.nv-bronze b{font:600 clamp(26px,8.4vw,34px)/1 var(--titulo);white-space:nowrap}
+.nv-lin{display:flex;align-items:center;gap:14px;min-height:66px;color:var(--ink);text-decoration:none;font-size:18px}.nv-lin+.nv-lin{border-top:1px solid var(--line)}.nv-lin b{flex:1;font:600 20px var(--titulo)}
+.cara-sobrancelha .tabs{background:#F9EFE7}
+
+/* ================= pintor: branco, verde e pinceladas ================= */
+.cara-pintor{--dnf:linear-gradient(135deg,#00805A,#005A3B);--dnc:#00694A;--dnt:#fff;--dns:#FFC400}
+.cara-pintor main{background:#fff}.cara-pintor .faixa{background:none}.cara-pintor.cena .faixa{text-align:left;overflow:hidden}
+.nv-pin{position:absolute;right:-34px;top:-4px;width:170px;height:auto;pointer-events:none}.cara-pintor .topo{position:relative;z-index:1}.cara-pintor.cena .cx-tit{position:relative;font-weight:800;font-size:32px;letter-spacing:-.04em;padding-right:88px;margin:4px 0 10px;text-wrap:balance}
+.cara-pintor.cena .topo .olho,.cara-pintor.cena .topo .prof{background:#fff}
+.nv-rol>div{display:flex;align-items:center;gap:14px;min-height:46px;font-size:17px;font-weight:500}.nv-rol>div+div{border-top:1px solid var(--line)}.nv-rol span{flex:1}.nv-rol b{font-size:19px;font-weight:800;letter-spacing:-.02em}.nv-rol .cx-i{width:32px;height:32px;color:#0A8A5C}.nv-rol>div:nth-child(2) .cx-i{color:#D8503E}.nv-rol>div:nth-child(3) .cx-i{color:#7A4FC0}
+.nv-tinta{position:relative;min-height:128px;background:linear-gradient(120deg,#00704A,#005336);background-color:#00623F;border:0;color:#fff;padding:14px 18px}.nv-tinta span{display:block;max-width:58%}.nv-tinta small{display:block;font-size:16px;font-weight:600;line-height:1.3}.nv-tinta b{display:block;font-size:clamp(29px,9vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.045em;white-space:nowrap}.nv-latas{position:absolute;right:10px;bottom:10px;width:42%;max-width:160px;height:auto}
+.nv-mao{display:flex;align-items:center;gap:14px;min-height:62px;font-size:17px;box-shadow:0 8px 20px -16px #0008}.nv-mao span{flex:1;min-width:0;overflow-wrap:anywhere}.nv-mao b{font-size:20px;font-weight:800}.nv-pinc{width:36px;height:44px;object-fit:contain}
+
+/* ================= técnico: bancada à noite, roxo e verde ================= */
+.cara-tecnico{--dnf:linear-gradient(135deg,#3E1478,#22103F);--dnc:#341264;--dnt:#F4EEFF;--dn:#4BE3AC;--dnv:#4A3670;--dns:#9B5BFF}
+.cara-tecnico main{background:radial-gradient(120% 50% at 50% 0,#2A1450,#130B22 70%)}.cara-tecnico .faixa{background:none}
+.cara-tecnico.cena .rot{font:800 30px/1.1 var(--titulo);color:#fff;letter-spacing:-.03em;margin:0;text-transform:none}.cara-tecnico.cena .faixa .num{font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.nv-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.nv-tres>*{min-height:84px;padding:8px 4px;border:1.5px solid #6B3DB0;border-radius:15px;background:#1F1433;color:#D9A8FF;text-align:center}.nv-tres>:first-child{border-color:#2F9E78;color:#4BE3AC}.nv-tres>:last-child{color:#fff}.nv-tres b{display:block;font-size:34px;font-weight:800;line-height:1.1}.nv-tres small{font-size:14.5px;font-weight:600;white-space:nowrap}
+.nv-ap{background:linear-gradient(#3A1767,#2A1150);background-color:#321458;border-color:#6B3DB0}.nv-ap>button{display:flex;align-items:center;justify-content:space-between;min-height:44px}.nv-ap>button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(-90deg)}.nv-ap h2{margin:0;color:#fff}
+.nv-ap>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}.nv-ap label{text-align:center;font-weight:600;font-size:15px;color:#fff;cursor:pointer}.nv-q{position:relative;display:block;aspect-ratio:1.18;border-radius:13px;overflow:hidden;background:#1F1433 center/cover;margin-bottom:5px}.nv-q .nv-img{width:100%;height:100%;object-fit:cover;opacity:.5}.nv-q u{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:#130B22E0;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap}.nv-q u .cx-i{width:20px;height:20px}
+.nv-ap>p{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #6B3DB0;padding-top:9px;font-weight:700;font-size:18px;color:#fff}.nv-ap>p b{font-size:30px;font-weight:800;color:#4BE3AC;letter-spacing:-.04em;white-space:nowrap}
+.nv-seg{display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:500;color:var(--ink)}.nv-seg .cx-i{color:#4BE3AC}
+.cara-tecnico .pri{background:linear-gradient(#9440FF,#6A1FD6);background-color:#7A2BE8}.cara-tecnico .sec.larga{background:none;border:2px solid #9B5BFF;color:#fff}
+.cara-tecnico .tabs{background:#180D2C;border-top:1px solid #3E2E60}.cara-tecnico .tabs button.on{background:#143A3A}
+
+/* ================= costureira: linho, verde-sálvia e linha de costura ================= */
+.cara-costureira{--salvia:#5B6E47;--dnf:linear-gradient(120deg,#5F724A,#495A38);--dnc:#55673F;--dnt:#FFFBF4;--dns:#5B6E47}
+.cara-costureira main{background:repeating-linear-gradient(0deg,#0000 0 3px,#B9A58810 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#B9A58810 3px 4px),#F8F0E3}.cara-costureira .faixa{background:none}
+.cara-costureira.cena .cx-tit{font-weight:600;font-size:36px;color:#3C4A2E}.nv-laco{display:flex;align-items:center;gap:8px;color:#B0506A;margin:2px 0 -8px}.nv-laco::before,.nv-laco::after{content:'';flex:1;border-top:1.5px dashed #B0506A90}.nv-laco .cx-i{width:34px;height:26px;stroke-width:1.4}
+.nv-man{position:relative;height:clamp(250px,76vw,330px);text-align:left}.nv-man .nv-img{height:100%;width:auto;margin-left:5%}.nv-man button{position:absolute;left:61%;min-height:48px;text-align:left;color:var(--ink)}.nv-man button::before{content:'';position:absolute;right:calc(100% + 6px);top:50%;width:min(24vw,104px);border-top:1.5px dashed #43302B}.nv-man small{display:block;font-size:15.5px;font-weight:500}.nv-man b{font:600 25px/1.05 var(--titulo);white-space:nowrap}.nv-man .p0{top:13%}.nv-man .p1{top:31%}.nv-man .p2{top:49%}
+.nv-prova{display:flex;align-items:center;justify-content:center;gap:14px;min-height:84px;background:#55673F;border:0;color:#fff;outline:1.5px dashed #E4EBD8;outline-offset:-7px;font-size:18px}.nv-prova .cx-i{width:44px;height:44px;stroke-width:1.4}.nv-prova b{font:600 clamp(32px,10vw,42px)/1 var(--titulo);white-space:nowrap}
+.nv-sinal{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;background:var(--cartao);text-align:center;padding:10px 0}.nv-sinal>div+div{border-left:1px solid var(--line)}.nv-sinal small{font-size:15px;font-weight:500}.nv-sinal b{display:block;font:600 clamp(18px,5.7vw,23px)/1.2 var(--titulo);white-space:nowrap}.nv-sinal>div:last-child b{color:var(--forte)}
+.nv-pont{display:flex;align-items:center;gap:12px}.nv-pont::after{content:'';flex:1;border-top:1.5px dashed #B0506A90}
+.nv-cons{padding:2px 12px}.nv-cons button{display:flex;align-items:center;gap:12px;min-height:58px}.nv-cons button+button{border-top:1px solid var(--line)}.nv-cons .nv-fig{width:40px;height:40px;padding:4px;border-radius:9px;background:#F3DEDA}.nv-cons span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px}.nv-cons b{font-size:17px}
+.nv-abre{text-align:center;font-weight:700;color:var(--forte);min-height:54px}
+.cara-costureira .tabs{border-top:1.5px dashed #B0506A80;border-radius:0;background:#F8F0E3}.cara-costureira .tabs button.on{background:#CBD3BA;color:#33411F;border-radius:14px}
+
+/* ================= encanador: petróleo, cobre e cano ================= */
+.cara-encanador{--dnf:linear-gradient(120deg,#E9A06C,#B8683A);--dnc:#D08550;--dnt:#1B0D04;--dnv:#2A585B;--dns:#7FB7B6}
+.cara-encanador main{background:linear-gradient(#0A3438,#041F22)}.cara-encanador .faixa{background:none}
+.cara-encanador .topo{position:relative;z-index:1}.cara-encanador.cena .cx-tit{font-weight:800;font-size:32px;letter-spacing:-.04em;padding:0 30px;text-wrap:balance}.cara-encanador .faixa .nv-sub{color:#F2A871;font-weight:700;font-size:21px;margin:2px 24px 10px;overflow-wrap:anywhere}
+.nv-cano{position:absolute;top:calc(56px + env(safe-area-inset-top));left:-3px;width:60px;height:57px;background:url(img/encanador-cano-canto.webp) 0 0/contain no-repeat;pointer-events:none}.nv-cano.b{left:auto;right:-3px;transform:scaleX(-1)}
+.nv-chego{display:flex;align-items:center;justify-content:center;gap:12px;min-height:74px;background:linear-gradient(#155054,#0B3438);background-color:#104347;border-color:#2E6A6E;color:#fff;font-size:19px;font-weight:600}.nv-chego .cx-i{width:42px;height:42px;color:#F2A871;stroke-width:1.5}.nv-chego b{font-size:42px;font-weight:800;letter-spacing:-.04em}
+.nv-prec{background:#FBF8F4;color:#1C2B2C;padding:2px 12px;border-color:#FBF8F4}.nv-prec button{display:grid;grid-template-columns:28px minmax(0,1fr) auto 92px;align-items:center;gap:9px;min-height:54px}.nv-prec button+button{border-top:1px solid #CFD4D2}.nv-prec span{font-weight:600;font-size:16.5px;overflow-wrap:anywhere}.nv-prec b{font-weight:800;font-size:17px;white-space:nowrap}.nv-prec em{padding:5px 0;text-align:center;border-radius:9px;background:#8F4A1E}.nv-prec .cx-i{color:#9A5325}
+.nv-total,.cara-encanador .pri{background:linear-gradient(105deg,#C77A45,#EFB083 48%,#C77A45);background-color:#D98D57;color:#1B0D04}.nv-total{display:flex;align-items:center;justify-content:space-between;min-height:74px;padding:6px 18px;border-radius:17px}.nv-total span{font-size:25px;font-weight:700}.nv-total b{font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:-.05em}
+.cara-encanador .sec.larga{background:none;border:2px solid #C77A45;color:#fff}.cara-encanador .sec.larga .cx-i{display:inline-block;vertical-align:-7px;margin-right:12px}
+.cara-encanador .tabs{background:#06282B;border-top:1px solid #2A585B}.cara-encanador .tabs button+button{box-shadow:-1px 0 0 #2A585B}
+
+.cara-encanador.cena .faixa{overflow-x:clip}.cara-encanador .tabs button{border-radius:0}
+/* ================= ar-condicionado: azul, branco e geada ================= */
+.cara-ar{--dnf:linear-gradient(135deg,#1769E8,#0B46B0);--dnc:#0E58CC;--dnt:#fff;--dns:#35B4F0}
+.cara-ar main{background:linear-gradient(#BFE2FB,#E9F5FF 46%,#DCEFFD)}.cara-ar .faixa{background:none}
+.cara-ar.cena .faixa::before{content:'';position:absolute;inset:0;background:url(img/ar-geada-canto.webp) 0 0/108px no-repeat;pointer-events:none}.cara-ar .topo{position:relative}.nv-ar::before{content:'';width:108px;height:111px;background:url(img/ar-geada-canto.webp) 0 0/108px no-repeat;transform:scaleX(-1);pointer-events:none}.cara-ar .nv-ar::before{position:absolute;right:calc(-6.8% - 16px);top:-168px}
+.cara-ar.cena .rot{font:700 25px/1.15 var(--titulo);color:var(--ink);letter-spacing:-.03em;margin:4px 0 0;text-transform:none}.cara-ar.cena .faixa .num{font-weight:800;font-size:clamp(34px,11.5vw,46px);letter-spacing:-.055em;line-height:1.1}
+.nv-ar{position:relative;width:88%;margin:8px auto 0;padding-bottom:30px}.nv-ar i{position:absolute;left:12%;right:12%;bottom:0;height:44px;background:repeating-linear-gradient(98deg,#fff0 0 13px,#fffc 15px 19px,#fff0 22px 34px);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.nv-quarto{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}.nv-quarto b{display:block;font-size:20px;font-weight:700;overflow-wrap:anywhere}.nv-quarto small{font-size:15.5px;font-weight:500}.nv-quarto em{background:none;color:var(--num);font-size:16px;padding:0}
+.nv-fls{padding:2px 14px}.nv-fl{display:flex;align-items:center;gap:14px;min-height:54px}.nv-fl+.nv-fl{border-top:1px solid var(--line)}.nv-fl .cx-i{color:#2A8BE8;width:30px;height:30px}.nv-fl b{flex:1;min-width:0;font-size:17.5px;overflow-wrap:anywhere}.nv-fl span{font-weight:700;font-size:16.5px;white-space:nowrap}.nv-fl .ja{color:#C4161C}
+.cara-ar .nv-duas .cheio{background:linear-gradient(#DDF3FF,#A9DFFB);background-color:#C3E9FD;border-color:#8FD0F2}
+.cara-ar .pri{background:linear-gradient(#2A6BF0,#0E4FC4);background-color:#0E5BD0}
+.cara-ar .sec.larga{background:#fff;border:2px solid #0E5BD0;color:#0B4FC0}
+
+/* ================= cuidador: creme, lavanda e índigo ================= */
+.cara-cuidador{--dnf:linear-gradient(120deg,#DCCFF6,#C9B7EF);--dnc:#D2C3F2;--dnt:#2A1F5C;--dns:#A88BE0}
+.cara-cuidador main{background:#FEF2E8}.cara-cuidador .faixa{background:none}.cara-cuidador.cena .faixa{text-align:left}
+.cara-cuidador.cena .topo{position:relative;z-index:2}.cara-cuidador.cena .topo .olho,.cara-cuidador.cena .topo .prof{background:#FEF2E8D0}.cara-cuidador.cena .topo .marca{padding:4px 12px;border-radius:99px;background:#FEF2E8D0}
+.nv-cida{position:relative;min-height:190px;margin:-58px -16px 0;padding-top:58px;display:flex;align-items:center;overflow:hidden}.nv-cida .nv-img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:100% 30%}.nv-cida>div{position:relative;max-width:47%;padding:14px 0 14px 18px}.cara-cuidador.cena .cx-tit{font-weight:700;font-size:clamp(25px,7.6vw,31px);line-height:1.05}.nv-cida .nv-sub{text-align:left;color:var(--ink);font-weight:500}
+.nv-turno{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;gap:2px 10px;padding:12px 16px;border-radius:18px;background:linear-gradient(120deg,#2F2372,#3E2F92);background-color:#362982;color:#fff}.nv-turno>b{font:600 36px/1.1 var(--titulo);white-space:nowrap}.nv-ast{width:44px;height:44px;object-fit:contain}.nv-turno small{font-size:17px;font-weight:600}.nv-turno i{display:flex;justify-content:space-between;align-items:center;width:100%;height:2px;background:#fff}.nv-turno u{width:9px;height:9px;border-radius:50%;background:#fff}
+.nv-pass button{display:flex;align-items:center;gap:14px;min-height:50px;font-size:17px}.nv-pass button+button{border-top:1px solid var(--line)}.nv-pass i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #7B66C4;display:grid;place-items:center}.nv-pass .f i{background:#5A3FA8;border-color:#5A3FA8}.nv-pass .f i::after{content:'';width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.nv-chega{display:flex;align-items:center;gap:16px;min-height:84px;padding:10px 16px;border-radius:18px;background:#DCCFF6;color:#2A1F5C}.nv-chega .cx-ini{width:60px;height:60px;background:#fff;color:#4A3A9C;font-size:26px}.nv-chega small{display:block;font-size:16px;font-weight:500}.nv-chega b{font-size:22px;letter-spacing:-.02em}
+.cara-cuidador .nv-duas b{font-family:Montserrat,sans-serif;font-size:clamp(18px,5.9vw,24px)}
+.cara-cuidador .sec.larga{border:2px solid #4A3A9C;color:#34286B}
+.cara-cuidador .tabs button.on{background:#DCCFF6;color:#34286B;border-radius:14px}
+
+/* ================= cosméticos: magenta, rosa e dourado ================= */
+.cara-cosmeticos{--dnf:linear-gradient(120deg,#C2136B,#8A0044);--dnc:#A50250;--dnt:#fff;--dns:#D9A441}
+.cara-cosmeticos main{background:linear-gradient(#FDEEF4,#FBE0EB)}.cara-cosmeticos .faixa{background:none}
+.cara-cosmeticos.cena .topo{position:relative;z-index:2;color:#fff}.cara-cosmeticos.cena .topo :is(.olho,.prof,.marca,.marca b){color:#fff}.cara-cosmeticos.cena .prof{border-color:#FFFFFF90;background:#A50250}
+.nv-hero{position:relative;margin:-60px -16px 0;padding-top:60px;height:clamp(330px,92vw,400px);background:#A50250;overflow:hidden}.nv-hero .nv-img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}.nv-hero>div{position:relative;color:#fff}.nv-hero p{font-size:23px;font-weight:600}.cara-cosmeticos.cena .nv-hero .num{display:block;color:#fff;font:600 clamp(50px,17vw,66px)/1 var(--titulo);letter-spacing:-.02em;margin-top:2px}
+.cara-cosmeticos .nv-duas b{font-family:Montserrat,sans-serif}
+.nv-dev h2{display:flex;justify-content:space-between;align-items:baseline;font-family:Montserrat,sans-serif}.nv-dev h2 b{font-size:28px;font-weight:800;color:var(--num);letter-spacing:-.04em}.nv-dev button{display:flex;align-items:center;gap:14px;min-height:62px;font-size:18px}.nv-dev button+button{border-top:1px solid var(--line)}.nv-dev button span{flex:1;min-width:0;overflow-wrap:anywhere}.nv-dev button b{color:var(--num);font-size:18.5px}.nv-dev .cx-ini{background:#F8D3E3}
+.cara-cosmeticos .sec.larga{border:2px solid #A50250;color:#A50250}
+
+/* ================= personal: grafite e verde-limão ================= */
+.mf-personal .mf-b{top:auto;bottom:18px;right:0}
+.cara-personal{--dnf:linear-gradient(135deg,#1F2528,#0E1112);--dnc:#171B1D;--dnt:#F3F6F0;--dnv:#3A4246;--dns:#7E8A84}
+.cara-personal .dn-sobrou{border:1.5px solid #B4F02C}.cara-personal.painel .dn-sobrou .num{color:#B8F53A}
+.cara-personal main{background:#0A0C0D}.cara-personal .faixa{background:none}.cara-personal.cena .topo{position:relative;z-index:2}
+.nv-treino{position:relative;height:clamp(230px,66vw,300px);margin:-58px -16px 0;padding-top:58px;overflow:hidden}.nv-treino .nv-img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:88% 50%;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}.nv-treino>div{position:relative;padding:12px 16px;max-width:64%}.nv-treino p{color:#B8F53A;font-weight:700;font-size:24px;letter-spacing:-.02em}.cara-personal.cena .nv-treino .num{display:block;color:#fff;font-weight:800;font-size:clamp(34px,11.5vw,46px);letter-spacing:-.055em;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 2px 14px #000}
+.nv-anel{display:flex;align-items:center;gap:18px;margin-top:-44px;position:relative;z-index:1}.nv-anel i{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#0A0C0D 79%,#0000 80%),conic-gradient(#B4F02C var(--pc),#41484B 0);background-color:#0A0C0D;font-style:normal}.nv-anel b{font-size:20px;font-weight:700;color:#fff}.nv-anel span{font-size:18px;line-height:1.3;border-left:1.5px solid #41484B;padding-left:16px}
+.nv-evo>div{display:flex;align-items:center;gap:12px;min-height:50px;font-size:17px}.nv-evo>div+div{border-top:1px solid var(--line)}.nv-evo span{flex:1;min-width:0;overflow-wrap:anywhere}.nv-evo b{font-weight:600;white-space:nowrap}.nv-evo .cx-i{color:#B8F53A}.nv-evo em{background:#B4F02C;color:#10160A;font-size:15px;min-width:70px;text-align:center;border-radius:11px}.nv-evo em.z{background:#2F3538;color:#F3F6F0}
+.nv-troca{display:flex;align-items:center;gap:13px;min-height:76px}.nv-troca .cx-ini{background:#2F3538;color:#B8F53A}.nv-troca span{flex:1;min-width:0}.nv-troca span b{display:block;font-size:18px}.nv-troca small{font-size:15.5px;color:var(--mut)}.nv-troca button{width:auto;min-height:46px;padding:0 14px;border:2px solid #B4F02C;border-radius:13px;color:#B8F53A;font-weight:700;font-size:16px;white-space:nowrap}
+.cara-personal .tabs{background:#101314;border-top:1px solid #2F3538}.cara-personal .tabs button{color:#fff}.cara-personal .tabs button.on{color:#B8F53A}
+
+@media (max-width:380px){.nv-pecas .nv-fig{width:46px;height:46px}.nv-prec button{grid-template-columns:minmax(0,1fr) auto 86px}.nv-prec .cx-i{display:none}.nv-ln{grid-template-columns:minmax(0,1fr) 116px 40px}.nv-duas .cx-i{display:none}.nv-bronze{font-size:16px;gap:9px}}
+@media (min-width:900px){
+  .cara-mecanico main{background:url(img/mecanico-fundo.webp) center/cover}.cara-sobrancelha main{background:url(img/sobrancelha-fundo.webp) center/cover}.cara-pintor main{background:url(img/pintor-fundo.webp) center/cover}.cara-tecnico main{background:url(img/tecnico-fundo.webp) center/cover}.cara-costureira main{background:url(img/costureira-fundo.webp) center/cover}
+  .cara-encanador main{background:url(img/encanador-fundo.webp) center/cover}.cara-ar main{background:url(img/ar-fundo.webp) center/cover}.cara-cuidador main{background:url(img/cuidador-fundo.webp) center/cover}.cara-cosmeticos main{background:url(img/cosmeticos-fundo.webp) center/cover}.cara-personal main{background:url(img/personal-fundo.webp) center/cover}
+  :is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .faixa{background:var(--fundo);overflow:hidden}
+  :is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal).cena .cr-dir{background:color-mix(in srgb,var(--fundo) 96%,transparent);border-radius:26px;padding:20px}
+  :is(.cara-mecanico,.cara-sobrancelha,.cara-pintor,.cara-tecnico,.cara-costureira,.cara-encanador,.cara-ar,.cara-cuidador,.cara-cosmeticos,.cara-personal) .tabs{border-radius:0;box-shadow:none}
+  .cara-mecanico .tabs button.on{background:#3A1917}.cara-mecanico .tabs .lat{color:#fff}.cara-mecanico .tabs .lat b{color:#FF6B63}.cara-encanador .tabs button+button{box-shadow:none}.cara-costureira .tabs{border-top:0;border-right:1.5px dashed #B0506A80}
+  .nv-cida,.nv-hero,.nv-treino{margin-left:-22px;margin-right:-22px}.nv-hero{height:420px;margin-bottom:-22px}.nv-treino{height:290px;margin-bottom:-22px}.nv-cida{min-height:230px;margin-bottom:-22px}.nv-anel{margin-top:0}
+  .nv-foto,.cara-mecanico .nv-foto{height:230px}.nv-man{height:320px}.nv-man button::before{width:84px}.nv-duas b{font-size:26px}.cara-cosmeticos.cena .nv-hero .num{font-size:60px}.cara-personal.cena .nv-treino .num,.cara-ar.cena .faixa .num,.cara-tecnico.cena .faixa .num{font-size:42px}.nv-tinta b,.nv-bronze b{font-size:32px}.nv-prova b{font-size:38px}.nv-sinal b{font-size:21px}.nv-total b{font-size:40px}.cara-cuidador.cena .cx-tit{font-size:33px}.cara-cuidador .nv-duas b{font-size:21px}
+}
+@media (max-height:700px) and (max-width:899px){.nv-foto,.cara-mecanico .nv-foto{height:132px}.nv-man{height:226px}.nv-man .p0{top:5%}.nv-man .p1{top:29%}.nv-man .p2{top:53%}.nv-hero{height:330px}.nv-hero p{font-size:19px}.cara-cosmeticos.cena .nv-hero .num{font-size:42px;margin:0}.nv-treino{height:210px}}

@@ -13,6 +13,7 @@ const redesenha = () => { const m = L.$('main'), y = m ? m.scrollTop : 0; L.rend
 const primeiro = n => (n || '').split(' ')[0], chave = n => (n || '').trim().toLowerCase();
 const PAL = {
   professor: {um: 'aula', uns: 'aulas', quem: 'Aluno', quems: 'Alunos', q1: 'aluno', qs: 'alunos', tel: 'WhatsApp do responsável', dada: 'dada', dadas: 'dadas', ns: [4, 8, 12, 16], n: 8, dar: 'Aulas pagas a dar', erro: 'Diga o nome do aluno, como está na agenda.'},
+  personal: {um: 'treino', uns: 'treinos', masc: 1, quem: 'Aluno', quems: 'Alunos', q1: 'aluno', qs: 'alunos', tel: 'WhatsApp', dada: 'dado', dadas: 'dados', ns: [5, 10, 15, 20], n: 10, dar: 'Treinos pagos a dar', erro: 'Diga o nome do aluno, como está na agenda.', voce: 1},
   esteticista: {um: 'sessão', uns: 'sessões', quem: 'Cliente', quems: 'Clientes', q1: 'cliente', qs: 'clientes', tel: 'WhatsApp', dada: 'feita', dadas: 'feitas', ns: [5, 10, 15, 20], n: 10, dar: 'Sessões pagas a fazer', erro: 'Diga o nome da cliente, como está na agenda.', voce: 1, fotos: 1}
 };
 const Um = w => w.um[0].toUpperCase() + w.um.slice(1), un = (w, n) => n === 1 ? w.um : w.uns;
@@ -28,16 +29,16 @@ function alunos(f) { const m = {}, w = PAL[f.id]; if (!w) return [];
     return Object.assign(a, {w, total, usadas, resta: total - usadas, ult, noAtual: Math.max(0, Math.min(ult.n, usadas - (total - ult.n))), repor: a.faltas.length - cobr.length}); }).sort((a, b) => a.resta - b.resta || (a.nome < b.nome ? -1 : 1)); }
 const aluno = (f, nome) => alunos(f).find(a => chave(a.nome) === chave(nome)) || null;
 const restaTxt = a => a.resta <= 0 ? (a.resta < 0 ? -a.resta + ' ' + un(a.w, -a.resta) + ' além do pacote' : 'o pacote acabou') : a.resta === 1 ? 'falta 1 ' + a.w.um : 'faltam ' + a.resta + ' ' + a.w.uns;
-const chipDe = a => a.resta <= 0 ? '<span class="chip neg">acabou</span>' : a.resta === 1 ? '<span class="chip al">última</span>' : `<span class="chip ok">restam ${a.resta}</span>`;
+const chipDe = a => a.resta <= 0 ? '<span class="chip neg">acabou</span>' : a.resta === 1 ? `<span class="chip al">${a.w.masc ? 'último' : 'última'}</span>` : `<span class="chip ok">restam ${a.resta}</span>`;
 const bolas = a => `<div class="bolas" style="grid-template-columns:repeat(${Math.min(12, a.ult.n)},1fr)" role="img" aria-label="${a.noAtual} de ${a.ult.n} ${a.w.uns} feitas">${Array.from({length: a.ult.n}, (_, i) => `<i${i < a.noAtual ? ' class="f"' : i === a.noAtual ? ' class="a"' : ''}></i>`).join('')}</div>`;
 const avisoTxt = a => `${a.w.voce ? 'Oi, ' + primeiro(a.nome) + '! Você' : 'Oi! ' + primeiro(a.nome)} já fez ${a.noAtual} de ${a.ult.n} ${a.w.uns} do pacote: ${restaTxt(a)}.${a.resta <= 1 ? ' Para renovar: mais ' + a.ult.n + ' ' + a.w.uns + (a.ult.valor ? ' por ' + fmt(a.ult.valor) : '') + '.' + (a.ult.valor ? pix() : '') : ''}`;
 function salInicio(f) {
   const w = PAL[f.id], l = alunos(f), fim = l.filter(a => a.resta <= 1), dar = l.reduce((s, a) => s + Math.max(0, a.resta), 0);
   if (!l.length) return {faixa: `<p class="rot">${esc(f.menu[ui.tab][0])}</p><p class="num txt">Nenhum pacote</p><p class="sub">Venda um pacote de ${w.uns} e o saldo de cada ${w.q1} se conta sozinho, pela agenda.</p>${svg(f.menu[ui.tab][1], 'motivo')}`,
-    corpo: `<div class="lado"><section class="cartao" aria-label="Como funciona"><p>${Um(w)} marcada sem valor sai do pacote quando você marca “feito”. ${Um(w)} com valor é avulsa e não mexe no saldo.${w.fotos ? ' As fotos de evolução ficam na ficha de cada pacote, só com a autorização da cliente.' : ''}</p></section></div><div class="acoes"><button class="pri" data-a="salNovo">Vender um pacote</button>${L.tira(f)}</div>`};
+    corpo: `<div class="lado"><section class="cartao" aria-label="Como funciona"><p>${Um(w)} ${w.masc ? 'marcado' : 'marcada'} sem valor sai do pacote quando você marca “feito”. ${Um(w)} com valor é ${w.masc ? 'avulso' : 'avulsa'} e não mexe no saldo.${w.fotos ? ' As fotos de evolução ficam na ficha de cada pacote, só com a autorização da cliente.' : ''}</p></section></div><div class="acoes"><button class="pri" data-a="salNovo">Vender um pacote</button>${L.tira(f)}</div>`};
   return {faixa: `<p class="rot">${fim.length ? (fim.length === 1 ? 'Pacote no fim' : 'Pacotes no fim') : w.dar}</p><p class="num">${fim.length || dar}</p><p class="sub">${fim.length ? esc(fim.slice(0, 3).map(a => primeiro(a.nome)).join(', ')) + (fim.length > 3 ? ' e mais ' + (fim.length - 3) : '') + ': hora de renovar' : 'de ' + l.length + ' ' + (l.length === 1 ? w.q1 : w.qs) + ' com pacote'}</p>${svg(f.menu[ui.tab][1], 'motivo')}`,
     corpo: `<div class="lado"><section class="cartao" aria-label="${w.quems} com pacote"><h2>${w.quems} com pacote</h2>${l.map(a => `<button class="lin dia" data-a="salAbrir" data-n="${esc(a.nome)}"><span><b>${esc(a.nome)}</b><small>${a.noAtual} de ${a.ult.n} ${w.uns}${a.repor ? ' · ' + a.repor + ' para repor' : ''}</small></span>${chipDe(a)}</button>`).join('')}
-        <p class="peq nota">${Um(w)} sem valor na agenda sai do pacote. ${Um(w)} com valor é avulsa.</p></section></div>
+        <p class="peq nota">${Um(w)} sem valor na agenda sai do pacote. ${Um(w)} com valor é ${w.masc ? 'avulso' : 'avulsa'}.</p></section></div>
       <div class="acoes"><button class="pri" data-a="salNovo">Vender um pacote</button>${L.tira(f)}</div>`};
 }
 function salAluno(f) {
@@ -48,16 +49,16 @@ function salAluno(f) {
     corpo: `<div class="lado"><section class="cartao" aria-label="Saldo"><h2>Saldo${a.ult.valor ? ' · ' + fmt(a.ult.valor) : ''}</h2>${bolas(a)}<p class="nota"><b>${a.noAtual} de ${a.ult.n}</b> · ${a.dadas.length} ${a.dadas.length === 1 ? w.dada : w.dadas}${a.faltas.length ? ' · ' + (a.faltas.length - a.repor) + ' falta cobrada' + (a.repor ? ' · ' + a.repor + ' para repor' : '') : ''}</p>
         <button class="sec larga" data-a="salRenovar">Renovar: mais ${a.ult.n} ${w.uns}</button>${apagarBloco(s, 'o último pacote de ' + primeiro(a.nome), 'salApagar')}</section>
       ${w.fotos ? fotosCartao(s, a) : ''}
-      ${hist.length ? `<section class="cartao" aria-label="${Um(w)}s do pacote"><h2>${w.um === 'aula' ? 'Aulas' : 'Sessões'} do pacote</h2>${hist.map(([x, dada]) => dada ? `<div class="lin"><span><b>${diaCurto(x.dia)}</b><small>${esc(x.oque || w.um)}</small></span><span class="chip ok">${w.dada}</span></div>` : `<div class="lin"><span><b>${diaCurto(x.dia)}</b><small>${x.repor ? 'faltou · vai repor: não saiu do saldo' : 'faltou · saiu do saldo'}</small></span><button class="sec" data-a="salRepor" data-id="${esc(x.id)}">${x.repor ? 'Cobrar' : 'Repor'}</button></div>`).join('')}</section>` : ''}
+      ${hist.length ? `<section class="cartao" aria-label="${Um(w)}s do pacote"><h2>${w.um === 'sessão' ? 'Sessões' : Um(w) + 's'} do pacote</h2>${hist.map(([x, dada]) => dada ? `<div class="lin"><span><b>${diaCurto(x.dia)}</b><small>${esc(x.oque || w.um)}</small></span><span class="chip ok">${w.dada}</span></div>` : `<div class="lin"><span><b>${diaCurto(x.dia)}</b><small>${x.repor ? 'faltou · vai repor: não saiu do saldo' : 'faltou · saiu do saldo'}</small></span><button class="sec" data-a="salRepor" data-id="${esc(x.id)}">${x.repor ? 'Cobrar' : 'Repor'}</button></div>`).join('')}</section>` : ''}
       <section class="cartao" aria-label="Aviso pronto"><h2>Aviso pronto</h2><p class="msg" id="sal-msg">${esc(msg)}</p></section></div>
       <div class="acoes"><a class="pri" href="${esc(zap(a.tel, msg.replace(/\u00A0/g, ' ')))}" target="_blank" rel="noopener">Avisar no WhatsApp</a></div>`};
 }
 function salForm(f) {
   const s = ss(), fo = s.form, w = PAL[f.id], sem = [...new Set(doProf('marc', f).filter(x => x.nome && x.dia >= hoje()).map(x => x.nome))].filter(n => !aluno(f, n)).slice(0, 4);
-  return {compacta: true, faixa: `<button class="volta" data-a="salInicio">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">${fo.renova ? 'Renovar o pacote' : 'Vender um pacote'}</p><p class="num txt">${esc(so(fo.nome, 20)) || 'Para quem?'}</p><p class="sub">quantas ${w.uns} e por quanto</p>`,
+  return {compacta: true, faixa: `<button class="volta" data-a="salInicio">‹ ${esc(f.menu[ui.tab][0])}</button><p class="rot">${fo.renova ? 'Renovar o pacote' : 'Vender um pacote'}</p><p class="num txt">${esc(so(fo.nome, 20)) || 'Para quem?'}</p><p class="sub">${w.masc ? 'quantos' : 'quantas'} ${w.uns} e por quanto</p>`,
     corpo: `<div class="lado"><section class="cartao" aria-label="Pacote">${!fo.renova && sem.length ? `<div class="rapido">${sem.map(n => `<button class="sec" data-a="salQuem" data-n="${esc(n)}">${esc(primeiro(n))}</button>`).join('')}</div>` : ''}
       ${campo('sal', 'nome', w.quem, fo.nome, {txt: 1, ex: 'como está na agenda'})}${campo('sal', 'tel', w.tel, fo.tel, {modo: 'tel', txt: 1, ex: '(11) 99999-9999'})}
-      <p class="sub2">Quantas ${w.uns}</p><div class="seg n4">${w.ns.map(n => `<button data-a="salN" data-n="${n}"${+fo.n === n ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${n}</button>`).join('')}</div>
+      <p class="sub2">${w.masc ? 'Quantos' : 'Quantas'} ${w.uns}</p><div class="seg n4">${w.ns.map(n => `<button data-a="salN" data-n="${n}"${+fo.n === n ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${n}</button>`).join('')}</div>
       ${campo('sal', 'valor', 'Valor do pacote', fo.valor, {modo: 'decimal', ex: '0', fim: 1})}
       <div class="seg n2"><button data-a="salPago" data-p="1"${fo.pago ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>Já pagou</button><button data-a="salPago" data-p="0"${fo.pago ? ' aria-pressed="false"' : ' class="on" aria-pressed="true"'}>Vai pagar</button></div>
       <p class="peq nota">${fo.pago ? 'Entra como sugestão no fechar o dia de hoje.' : 'Fica em ' + esc(f.cob.titulo) + ', com a mensagem e o Pix prontos.'}</p></section></div>
@@ -165,7 +166,7 @@ return [
     apagarTudo: () => { Object.keys(FT).forEach(k => { FT[k].forEach(x => URL.revokeObjectURL(x.url)); delete FT[k]; }); LIDO.clear(); },
     // o pacote pago na hora entra como sugestão no fechar o dia
     doDia: (f, dia) => { const w = PAL[f.id]; if (!w) return null; const l = doProf('pac', f).filter(p => p.dia === dia && p.pago && p.valor > 0); return l.length ? {ent: l.reduce((s, p) => s + p.valor, 0), qtd: 0, txt: l.length === 1 ? 'pacote de ' + l[0].n + ' ' + w.uns + ' de ' + primeiro(l[0].nome) : l.length + ' pacotes de ' + w.uns} : null; },
-    u: {acabando: f => alunos(f).filter(a => a.resta <= 1 && a.resta >= 0).map(a => ({nome: a.nome, tel: a.tel, txt: restaTxt(a)})), tem: (f, nome) => { if (!PAL[f.id]) return false; const a = aluno(f, nome); return !!a && a.resta > 0; }, txt: (f, nome) => { if (!PAL[f.id]) return ''; const a = aluno(f, nome); return a ? 'do pacote · ' + restaTxt(a) : ''; }}},
-  {nome: 'resumos', entrar: () => { ui.rsm = null; }, tela: f => { const s = rs(); return s.tela === 'form' && s.form ? rsmForm(f) : s.tela === 'ver' ? rsmVer(f) : rsmInicio(f); }}
+    u: {alunos, aluno, fotos: nome => { carrega(nome); return FT[kf(nome)] || []; }, acabando: f => alunos(f).filter(a => a.resta <= 1 && a.resta >= 0).map(a => ({nome: a.nome, tel: a.tel, txt: restaTxt(a)})), tem: (f, nome) => { if (!PAL[f.id]) return false; const a = aluno(f, nome); return !!a && a.resta > 0; }, txt: (f, nome) => { if (!PAL[f.id]) return ''; const a = aluno(f, nome); return a ? 'do pacote · ' + restaTxt(a) : ''; }}},
+  {nome: 'resumos', u: {resumos, semResumo}, entrar: () => { ui.rsm = null; }, tela: f => { const s = rs(); return s.tela === 'form' && s.form ? rsmForm(f) : s.tela === 'ver' ? rsmVer(f) : rsmInicio(f); }}
 ];
 });

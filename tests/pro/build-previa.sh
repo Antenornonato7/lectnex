@@ -11,7 +11,7 @@ mkdir -p "$D/fit"; cp pro/fit/fit.js "$D/fit/fit.js"   # a Central lê os nomes 
 # Lectnex Business: abre na prévia com o login de demonstração (?papel=membro mostra a tela de quem não entra)
 mkdir -p "$D/business"; cp -r pro/business/. "$D/business/"
 sed -i -e 's#\.\./vendor/supabase\.js?v=[0-9.]*#../demo-supabase.js#' -e '/Content-Security-Policy/d' -e 's#\.\./\.\./assets/fonts#../assets/fonts#' "$D/business/index.html"
-sed -i 's#\.\./\.\./assets/fonts#../assets/fonts#g' "$D/business/business.css"
+sed -i 's#\.\./\.\./assets/fonts#../assets/fonts#g' "$D/business/business.css" "$D/business/cara.css"
 sed -i -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/Content-Security-Policy/d' "$D/business/combinado/index.html"   # a página que o cliente abre pelo link
 sed -i -e 's#\.\./\.\./vendor/supabase\.js?v=[0-9.]*#../../demo-supabase.js#' -e '/Content-Security-Policy/d' "$D/business/marcar/index.html"   # a página do link de marcação
 echo '.demo-faixa{display:none}' >> "$D/business/business.css"   # a faixa de demonstração do PRO não tem estilo aqui (o Business marca os exemplos na própria tela)
