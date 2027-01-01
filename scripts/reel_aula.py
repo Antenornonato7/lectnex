@@ -42,7 +42,7 @@ class Aula:
         for y in range(0, H, 60):
             dr.line([(0, y), (W, y)], fill=mix('#0A1422', 1))
         try:
-            logo = Image.open(os.path.join(os.path.dirname(__file__), '..', 'assets', 'brand', 'icon-192.png')).convert('RGBA').resize((60, 60))
+            logo = Image.open(os.path.join(os.path.dirname(__file__), '..', 'assets', 'brand', 'logo-transparente.png')).convert('RGBA').resize((60, 60))
             self.base.paste(logo, (M, 200), logo)
         except Exception:
             pass
