@@ -1,63 +1,42 @@
 {
- "data": "2026-12-30",
- "gerado_em": "2026-12-30T08:40-03:00",
+ "data": "2027-01-01",
+ "gerado_em": "2027-01-01T08:40-03:00",
  "fonte": "Yahoo Finance (atraso de ~15 min)",
  "exterior": [
   {
    "nome": "S&P 500 futuro",
    "simbolo": "ES=F",
-   "preco": 7456.5,
-   "var": 0.02,
-   "quando": "2026-12-30T08:30-03:00"
+   "preco": 7306.0,
+   "var": -1.16,
+   "quando": null
   },
   {
    "nome": "Nasdaq futuro",
    "simbolo": "NQ=F",
-   "preco": 28108.75,
-   "var": 0.31,
-   "quando": "2026-12-30T08:30-03:00"
-  },
-  {
-   "nome": "Europa (Stoxx 50)",
-   "simbolo": "^STOXX50E",
-   "preco": 6309.9302,
-   "var": 0.21,
-   "quando": "2026-12-30T08:25-03:00"
-  },
-  {
-   "nome": "Japão (Nikkei)",
-   "simbolo": "^N225",
-   "preco": 61060.4609,
-   "var": 0.5,
-   "quando": "2026-12-30T03:30-03:00"
-  },
-  {
-   "nome": "China (Xangai)",
-   "simbolo": "000001.SS",
-   "preco": 3583.5686,
-   "var": 0.84,
-   "quando": "2026-12-30T04:00-03:00"
+   "preco": 27471.0,
+   "var": -1.25,
+   "quando": null
   },
   {
    "nome": "Petróleo Brent",
    "simbolo": "BZ=F",
-   "preco": 85.29,
-   "var": -2.17,
-   "quando": "2026-12-30T08:30-03:00"
+   "preco": 90.26,
+   "var": 7.04,
+   "quando": null
   },
   {
    "nome": "Ouro",
    "simbolo": "GC=F",
-   "preco": 3551.2,
-   "var": -0.36,
-   "quando": "2026-12-30T08:30-03:00"
+   "preco": 3588.9,
+   "var": 1.56,
+   "quando": null
   },
   {
    "nome": "Dólar global (DXY)",
    "simbolo": "DX-Y.NYB",
-   "preco": 106.911,
-   "var": 0.1,
-   "quando": "2026-12-30T08:30-03:00"
+   "preco": 107.447,
+   "var": 0.01,
+   "quando": "2027-01-01T01:55-03:00"
   }
  ]
 }

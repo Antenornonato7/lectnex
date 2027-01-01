@@ -1,40 +1,6 @@
 {
-  "atualizado_em": "2026-12-31T12:40:00-03:00",
+  "atualizado_em": "2027-01-01T08:00:00-03:00",
   "eventos": [
-    {
-      "data": "2026-12-31",
-      "hora": "dia todo",
-      "pais": "BR",
-      "evento": "Último dia do ano — B3 fechada",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "neutro",
-        "wdo": "neutro",
-        "di": "neutro"
-      },
-      "nota": "Sem pregão no Brasil; nos EUA o pregão é normal. B3 volta em 4/1, também vencimento do WDO.",
-      "tipo": "feriado-b3",
-      "surpresa": null
-    },
-    {
-      "data": "2026-12-31",
-      "hora": "10h30",
-      "pais": "US",
-      "evento": "Pedidos de seguro-desemprego (semanal)",
-      "importancia": 1,
-      "anterior": "181 mil",
-      "consenso": null,
-      "resultado": "188 mil",
-      "impacto": {
-        "wdo": "volatil"
-      },
-      "nota": "Sai às 8h30 de Nova York, com a B3 fechada; o efeito fica para a abertura de 4/1.",
-      "tipo": "seguro-desemprego",
-      "surpresa": null
-    },
     {
       "data": "2027-01-01",
       "hora": "dia todo",
@@ -66,7 +32,7 @@
         "win": "volatil",
         "wdo": "volatil"
       },
-      "nota": "Sai às 9h45 de 4/1 em Pequim, antes da volta da B3; mexe com minério e Vale. Na véspera do ano novo, o PMI oficial (NBS) de dezembro saiu em 49,5, ante 49,4 em novembro.",
+      "nota": "Sai às 9h45 de 4/1 em Pequim, antes da volta da B3; mexe com minério e Vale. O PMI oficial (NBS) de dezembro saiu em 49,5, ante 49,4 em novembro.",
       "tipo": "pmi-china-privado",
       "surpresa": null
     },
@@ -175,7 +141,7 @@
       "pais": "US",
       "evento": "Pedidos de seguro-desemprego (semanal)",
       "importancia": 1,
-      "anterior": null,
+      "anterior": "188 mil",
       "consenso": null,
       "resultado": null,
       "impacto": {
@@ -200,6 +166,41 @@
       },
       "nota": "Serviços são a maior parte da economia americana; dado forte sustenta a aposta em alta do Fed em janeiro.",
       "tipo": "ism-servicos",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-08",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Payroll — criação de vagas (dez)",
+      "importancia": 3,
+      "anterior": "−6 mil",
+      "consenso": "67 mil",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil",
+        "win": "volatil"
+      },
+      "nota": "Projeção do LSEG citada pela Reuters. Com o mercado apostando em alta do Fed em janeiro, emprego forte tende a fortalecer o dólar global.",
+      "tipo": "payroll",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-08",
+      "hora": "10h30",
+      "pais": "US",
+      "evento": "Taxa de desemprego (dez)",
+      "importancia": 2,
+      "anterior": "4,0%",
+      "consenso": "4,1%",
+      "resultado": null,
+      "impacto": {
+        "wdo": "volatil",
+        "di": "volatil"
+      },
+      "nota": "Sai junto com o payroll; em novembro caiu à mínima em quase dois anos.",
+      "tipo": "desemprego-eua",
       "surpresa": null
     }
   ]
