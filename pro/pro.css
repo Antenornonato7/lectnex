@@ -1649,8 +1649,18 @@ html[data-visual="terminal"] #fav-topo.on svg, html[data-visual="terminal"] .pg-
 html[data-visual="terminal"] .app.na-central #fav-topo { display: none; }
 .pg-fav { float: right; width: 44px; height: 44px; margin: -6px -10px 0 8px; }
 .pg-fav svg { width: 20px; height: 20px; }
-html[data-visual="terminal"] .side .t-fav .item svg { width: 14px; height: 14px; flex: none; margin-right: 8px; color: var(--gold); fill: currentColor; }
-html[data-visual="terminal"] .side .t-fav .item { display: flex; align-items: center; }
+/* ícone de cada módulo (01/01/2027): menu lateral e "Mais" do celular */
+html[data-visual="terminal"] .side .item svg { width: 16px; height: 16px; flex: none; color: var(--pro-text-2); }
+html[data-visual="terminal"] .side .item.ativo svg { color: var(--pro-primary); }
+.mais-grade button { justify-content: flex-start; gap: 10px; } .mais-grade button span { flex: 1; min-width: 0; }
+.mais-grade svg { width: 18px; height: 18px; flex: none; color: var(--muted, #9AA5B4); } .mais-grade button.on svg { color: inherit; }
+/* favoritos no menu estreito: aparecem só quando a lista com nomes não cabe */
+.side .fav-est { display: none; }
+@media (min-width: 1024px) { .app.recolhido .side .fav-est { display: block; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .side .fav-est { display: block; } }
+html[data-tema] .side .fav-est { flex: none; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--pro-border); }
+html[data-tema] .side .fav-est .cat { width: 100%; }
+html[data-tema] .side .cat ~ .fav-est { padding: 6px 0 0; margin: 6px 0 0; border: 0; border-top: 1px solid var(--pro-nav-hover); }
 .mais-fav h3 svg { fill: currentColor; }
 @media (max-width: 860px) { html[data-visual="terminal"] #fav-topo { display: none; } }
 

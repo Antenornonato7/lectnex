@@ -65,6 +65,29 @@ async function perfil([nav, motor, temas]) {
             await p.hover('#side .item:not(.ativo)'); await p.waitForTimeout(200);
             if (longo !== await p.evaluate(() => document.querySelector('#side .item:not(.ativo)').dataset.go)) v(await p.evaluate(() => document.querySelector('.side-tip').hidden), 'menu largo: nome que coube não ganha balão');
         }
+        // Ícones dos módulos (01/01/2027): um desenho próprio para cada um, e os favoritos no menu estreito (antes sumiam, porque não tinham ícone)
+        await p.setViewportSize({ width: 1440, height: 900 });
+        const FAV = ['diario', 'patrimonio', 'macro'];
+        for (const id of FAV) { await abre(id); await p.evaluate(() => (document.getElementById('fav-topo') || document.getElementById('fav-mod')).click()); await p.waitForTimeout(250); }
+        await abre('diario');
+        const favs = () => p.evaluate(() => [...document.querySelectorAll('#side .fav-est button')].filter(e => e.getBoundingClientRect().width > 0).map(e => ({ id: e.dataset.go, nome: e.getAttribute('aria-label'), svg: !!e.querySelector('svg'), atual: e.getAttribute('aria-current') })));
+        v(!(await favs()).length, 'menu largo: os ícones soltos dos favoritos não aparecem (vale a lista com nomes)');
+        if (T) {
+            const semIco = [], vistos = new Set(); for (const r of ['diario', 'patrimonio']) { await abre(r); (await p.evaluate(() => [...document.querySelectorAll('#side .item')].map(e => [e.dataset.go, !!e.querySelector('svg'), (() => { const s = e.querySelector('span'); return s.scrollWidth > s.clientWidth + 1; })()]))).forEach(([id, tem, corta]) => { vistos.add(id); if (!tem || corta) semIco.push(id); }); }
+            v(vistos.size === 33 && !semIco.length, 'menu largo: os 33 módulos de Day Trade e Patrimônio com ícone e nome inteiro', { n: vistos.size, semIco });
+            await abre('diario');
+        }
+        await p.setViewportSize({ width: 1100, height: 800 }); await p.waitForTimeout(300); const f = await favs(), mf = await p.evaluate(mede);
+        v(f.map(x => x.id).join() === FAV.join() && f.every(x => x.svg && x.nome) && f[0].atual === 'page' && !mf.cortados.length && !mf.semNome.length && mf.sobra <= 0, 'menu estreito: os favoritos aparecem como ícones, na ordem, com nome e o atual marcado', { f, mf });
+        if (T) v(await p.evaluate(() => document.querySelectorAll('#side .cat.ativo').length) === 1, 'menu estreito: um destaque só, no favorito aberto');
+        await p.hover('#side .fav-est [data-go="macro"]'); await p.waitForTimeout(200);
+        v(await p.evaluate(() => { const t = document.querySelector('.side-tip'); return !t.hidden && t.textContent.startsWith('Agenda e juros'); }), 'passar o mouse no favorito mostra o nome');
+        await p.click('#side .fav-est [data-go="macro"]'); await p.waitForTimeout(900); v(await p.evaluate(() => location.hash) === '#/macro', 'clicar no favorito abre o módulo');
+        // celular: a folha "Mais" lista os módulos de todas as áreas; nenhum sem desenho, nenhum desenho repetido
+        await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('[data-tb="mais"]').click()); await p.waitForTimeout(400);
+        const c = await p.evaluate(() => { const L = [...document.querySelectorAll('#mais-body .mais-grade [data-go]')], d = {}, rep = []; L.forEach(e => { const k = (e.querySelector('svg') || {}).innerHTML || ''; if (d[k] && d[k] !== e.dataset.go) rep.push([d[k], e.dataset.go]); d[k] = e.dataset.go; });
+            return { n: new Set(L.map(e => e.dataset.go)).size, sem: L.filter(e => !e.querySelector('svg') || e.querySelector('svg').innerHTML.includes('r="3"></circle>') && e.querySelector('svg').children.length === 1).map(e => e.dataset.go), rep, baixos: L.filter(e => e.getBoundingClientRect().height < 44).length, fora: L.filter(e => e.querySelector('span').scrollWidth > e.querySelector('span').clientWidth + 1).map(e => e.dataset.go), sobra: document.documentElement.scrollWidth - innerWidth }; });
+        v(c.n >= 50 && !c.sem.length && !c.rep.length && !c.baixos && !c.fora.length && c.sobra <= 0, 'celular, folha Mais: todo módulo com desenho próprio, nome inteiro e 44 px de toque', c);
         await cx.close();
     }
     await br.close();

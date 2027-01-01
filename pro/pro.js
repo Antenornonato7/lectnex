@@ -50,6 +50,80 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         ajuda: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>'),
         fit: ic('<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>')
     });
+    // Um ícone por módulo (01/01/2027, desenhos aprovados pelo Antenor): menu lateral, favoritos do menu estreito, abas da Patrimônio e "Mais" do celular.
+    // Módulo novo em GRUPOS precisa de um desenho aqui (caixa de 24, traço de 1,8): o tests/pro/menu.cjs acusa quando falta.
+    const DESENHO = {
+        // Central
+        central: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        // Visão Geral
+        visao: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+        site: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6 6.5h.01M9 6.5h.01M7 13h10M7 16.5h6"/>',
+        // Mercado
+        market: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+        'painel-br': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m12 7.5 7 4.5-7 4.5L5 12z"/><circle cx="12" cy="12" r="1.8"/>',
+        premarket: '<path d="M2 18h20M6 18a6 6 0 0 1 12 0M12 3v5M9.5 5.5 12 3l2.5 2.5M4.5 10.5 6 12M19.5 10.5 18 12"/>',
+        regimes: '<path d="M3 17a9 9 0 1 1 18 0"/><path d="m12 17 4.5-5.5M3 17h2M19 17h2M12 8v2"/><circle cx="12" cy="17" r="1"/>',
+        mapa: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M13 3v18M3 13h10M13 9h8M17 9v12"/>',
+        correlacoes: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+        fluxo: '<path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4"/>',
+        macro: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 18l6-5M9 13.5h.01M15 17.5h.01"/>',
+        cenarios: '<path d="M3 12h6M9 12c4 0 4-7 9-7h3M9 12h12M9 12c4 0 4 7 9 7h3"/>',
+        inteligencia: '<path d="M10 4c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/>',
+        pregoes: '<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h4"/>',
+        // Trading
+        desk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2.5 2 4-4"/>',
+        lectnex: '<path d="M4 20v-5M9.3 20v-8M14.7 20V8M20 20V4" stroke-width="3"/>',
+        diario: '<path d="M12 20h8M16 4l4 4L8 20H4v-4z"/><path d="m13.5 6.5 4 4"/>',
+        estatisticas: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.2 4.5 3.8 5M17 6h3.5c0 3-1.2 4.5-3.8 5M12 14v4M8 20.5h8"/>',
+        risco: '<path d="M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.01"/>',
+        sinais: '<circle cx="12" cy="12" r="2"/><path d="M8 16a5.7 5.7 0 0 1 0-8M16 8a5.7 5.7 0 0 1 0 8M5 19A9.9 9.9 0 0 1 5 5M19 5a9.9 9.9 0 0 1 0 14"/>',
+        indicadores: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+        montecarlo: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/>',
+        // Carteira
+        patrimonio: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-4"/>',
+        consolidacao: '<path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/>',
+        ativos: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+        rentabilidade: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+        analise: '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+        metas: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        ativo: '<path d="M12.5 3H20a1 1 0 0 1 1 1v7.5L12 20.5a1.5 1.5 0 0 1-2 0L3.5 14a1.5 1.5 0 0 1 0-2z"/><circle cx="16.5" cy="7.5" r="1.2"/>',
+        movimentacoes: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+        dividendos: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/>',
+        ir: '<path d="M7 3h10l4 4v14H7z"/><path d="M11 12h6M11 16h6"/>',
+        'ir-anual': '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+        'renda-fixa': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+        internacional: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+        relatorios: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 17v-2M12 17v-5M15 17v-3"/>',
+        // Análises
+        fundamentos: '<path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 10h4a1 1 0 0 1 1 1v10M2 21h20M8 7h3M8 11h3M8 15h3"/>',
+        fiis: '<path d="M3 21h18M5 21V10l7-6 7 6v11M9.5 21v-5h5v5M12 10.5v.01"/>',
+        etfs: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" transform="translate(0 -1)"/>',
+        screener: '<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+        comparador: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM2 14a3 3 0 0 0 6 0M16 14a3 3 0 0 0 6 0"/>',
+        rankings: '<path d="M3 21v-7h6v7M9 21V6h6v15M15 21V11h6v10M2 21h20M12 9.5v.01"/>',
+        valuation: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
+        resultados: '<path d="M3 10v4h3l9 5V5L6 10zM18.5 9a4 4 0 0 1 0 6M7 14.5 8.5 20h3l-1.2-4"/>',
+        favoritos: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+        // Laboratório
+        assistente: '<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4"/>',
+        backtest: '<path d="M3.5 9A9 9 0 1 1 3 12M3 4v5h5M12 7.5V12l3 2"/>',
+        quantlab: '<path d="M18 5H6l6.5 7L6 19h12"/>',
+        documentos: '<path d="M3 6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+        importacao: '<path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+        alertas: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+        // Sistema
+        config: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+        fontes: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+        seguranca: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2.5"/>',
+        backups: '<rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>',
+        busca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+    };
+    const icA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const icMod = id => icA(DESENHO[id] || '<circle cx="12" cy="12" r="3"/>');
+    const NOME_MENU = { consolidacao: 'Consolidação', movimentacoes: 'Movimentações' };   // no menu lateral, com o ícone, o nome inteiro não cabe
+    // favoritos do menu estreito (64 px): só o ícone, com o nome ao passar o mouse. São os nove que têm atalho, Alt+1 a Alt+9
+    const favTip = (id, i) => esc(MOD[id].nome) + (i < 9 ? ' (Alt+' + (i + 1) + ')' : '');
+    const favEstreito = (fav, atual) => fav.length ? `<div class="fav-est">${fav.slice(0, 9).map((id, i) => `<button class="cat solo ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${favTip(id, i)}" aria-label="${esc(MOD[id].nome)}"${id === atual ? ' aria-current="page"' : ''}>${icMod(id)}<span>${esc(MOD[id].nome)}</span></button>`).join('')}</div>` : '';
     // Lectnex Fit: app de treino separado (/pro/fit/), com o mesmo acesso privado; não carrega dados de mercado
     const FIT_LINK = c => `<a class="${c}" href="fit/" data-tip="Lectnex Fit" aria-label="Lectnex Fit" style="text-decoration:none">${I.fit}<span>Lectnex Fit</span></a>`;
     // Lectnex Business (/pro/business/): em construção, por enquanto só o dono vê a entrada, ao lado do Fit (barra de cima e menu lateral no computador, "Mais" no celular)
@@ -2369,14 +2443,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function menuTerminal(atual, m) {
         const a = AREAS.find(x => x.id === areaDe(m));
-        const item = (id, nome) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(nome)}"${id === atual ? ' aria-current="page"' : ''}><span>${esc(nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
+        const item = (id, nome) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(nome)}"${id === atual ? ' aria-current="page"' : ''}>${icMod(id)}<span>${esc(NOME_MENU[id] || nome)}</span>${MOD[id].ok ? '' : `<span class="tag">F${MOD[id].fase}</span>`}</button>`;
         let h = '';
         const fav = (PREFS.favMods || []).filter(id => MOD[id]);   // atalhos Alt+1 a Alt+9, na ordem em que foram marcados
-        if (fav.length) h += `<div class="sec">Favoritos</div><div class="t-itens t-fav">${fav.map((id, i) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${esc(MOD[id].nome)}${i < 9 ? ' (Alt+' + (i + 1) + ')' : ''}">${I.estrela}<span>${esc(MOD[id].nome)}</span></button>`).join('')}</div>`;
+        if (fav.length) h += favEstreito(fav, atual) + `<div class="sec">Favoritos</div><div class="t-itens t-fav">${fav.map((id, i) => `<button class="item ${id === atual ? 'ativo' : ''}" data-go="${id}" data-tip="${favTip(id, i)}">${icMod(id)}<span>${esc(NOME_MENU[id] || MOD[id].nome)}</span></button>`).join('')}</div>`;
         const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
         // Menu estreito (tela de 1024 a 1279 px, ou recolhido): os módulos são só texto e não cabem em 64 px. Fica um ícone por grupo (.t-grp, que o
         // pro.css só mostra nessa hora) e os módulos do grupo seguem nas abas da página. Com o menu largo, o ícone some e vale a lista.
-        const grupo = (g, nome) => `<button class="cat solo t-grp ${m.grupo === g ? 'ativo' : ''}" data-go="${m.grupo === g ? atual : prim(g)}" data-tip="${esc(nome)}" aria-label="${esc(nome)}"${m.grupo === g ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(nome)}</span></button><div class="sec">${esc(nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
+        const grupo = (g, nome) => `<button class="cat solo t-grp ${m.grupo === g && !fav.slice(0, 9).includes(atual) ? 'ativo' : ''}" data-go="${m.grupo === g ? atual : prim(g)}" data-tip="${esc(nome)}" aria-label="${esc(nome)}"${m.grupo === g ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(nome)}</span></button><div class="sec">${esc(nome)}</div><div class="t-itens">${g.itens.filter(([id]) => MOD[id]).map(([id, nome]) => item(id, nome)).join('')}</div>`;
         if (a && a.grupos.length && a.id !== 'central') a.grupos.forEach(gid => { const g = GRUPOS.find(x => x.id === gid); if (g) h += grupo(g, NOME_GRUPO_T[gid] || g.nome); });
         else if (m.grupo) h += grupo(m.grupo, m.grupo.nome);
         h += `<div class="side-fim"><div class="sec">Ferramentas</div>${FERRAM.map(([gid, nome]) => { const g = GRUPOS.find(x => x.id === gid); return g ? `<button class="cat solo ${m.grupo === g ? 'ativo' : ''}" data-go="${prim(g)}" data-tip="${esc(nome)}" aria-label="${esc(nome)}">${g.ico}<span>${esc(nome)}</span></button>` : ''; }).join('')}<button class="cat recolher" id="side-recolher" data-tip="Expandir menu" aria-label="${PREFS.recolhido ? 'Expandir menu' : 'Recolher menu'}">${I.recolher}<span>Recolher menu</span></button></div>`;
@@ -2395,13 +2469,13 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         if (V2) {
             const prim = g => (g.itens.find(([id]) => MOD[id] && MOD[id].ok) || g.itens[0])[0];
             h = GRUPOS.map(g => { const on = g === gAtual; return `<button class="cat solo ${on ? 'ativo' : ''}" data-go="${prim(g)}" data-sec="${g.id}" data-tip="${esc(SEC_CURTO[g.id] || g.nome)}" aria-label="${esc(SEC_CURTO[g.id] || g.nome)}"${on ? ' aria-current="true"' : ''}>${g.ico}<span>${esc(SEC_CURTO[g.id] || g.nome)}</span></button>`; }).join('');
-            if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
+            if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, icMod(id))).join('')}</div>` + favEstreito(fav, atual);
             h += FIT_LINK('cat solo');
             if (PAPEL === 'dono') h += `<a class="cat solo side-biz" href="business/" data-tip="Lectnex Business" aria-label="Lectnex Business" style="text-decoration:none">${BIZ_ICO}<span>Lectnex Business</span></a>`;
             h += `<div class="side-fim"><button class="cat recolher" id="side-recolher" data-tip="Expandir menu" aria-label="${PREFS.recolhido ? 'Expandir menu' : 'Recolher menu'}">${I.recolher}<span>Recolher menu</span></button></div>`;
             $('side').innerHTML = h; return;
         }
-        if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, I.estrela)).join('')}</div>`;
+        if (fav.length) h += `<div class="sec">Favoritos</div><div class="rapidos">${fav.map(id => item(id, icMod(id))).join('')}</div>` + favEstreito(fav, atual);
         if (recs.length) h += `<div class="sec">Recentes</div><div class="rapidos">${recs.map(id => item(id, I.relogio)).join('')}</div>`;
         Object.keys(SECOES).forEach(sc => {
             h += `<div class="sec">${SECOES[sc]}</div>`;
@@ -2417,7 +2491,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     }
     function maisSheet() {
         const atual = rota(), na = new Set(terminal() ? ['central'] : TABBAR.map(t => t[0])), fav = (PREFS.favMods || []).filter(id => MOD[id]);
-        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>${PAPEL === 'dono' ? `<a class="mais-biz" href="business/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:1px solid #2C4B65;border-radius:10px;background:#0C1A2A;color:#fff;font-weight:700;text-decoration:none"><span>Lectnex Business · em construção</span></a>` : ''}` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}"><span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
+        $('mais-body').innerHTML = `<a class="mais-fit" href="fit/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:10px;background:#14B3A6;color:#0E1C3A;font-weight:700;text-decoration:none">${I.fit.replace('<svg ', '<svg width="20" height="20" style="flex:none" ')}<span>Lectnex Fit · meu treino</span></a>${PAPEL === 'dono' ? `<a class="mais-biz" href="business/" style="display:flex;align-items:center;gap:10px;min-height:52px;margin:4px 0 10px;padding:0 14px;border:1px solid #2C4B65;border-radius:10px;background:#0C1A2A;color:#fff;font-weight:700;text-decoration:none"><span>Lectnex Business · em construção</span></a>` : ''}` + (fav.length ? `<section class="mais-fav"><h3>${I.estrela}<span>Favoritos</span></h3><div class="mais-grade">${fav.map(id => `<button data-go="${id}" class="${id === atual ? 'on' : ''}">${icMod(id)}<span>${esc(MOD[id].nome)}</span></button>`).join('')}</div></section>` : '') + GRUPOS.slice().sort((a, b) => terminal() ? (b.id === 'trader') - (a.id === 'trader') : 0).filter(g => g.itens.some(it => !na.has(it[0]))).map(g => `<section><h3>${g.ico}<span>${esc(g.nome)}</span></h3><div class="mais-grade">${g.itens.filter(it => !na.has(it[0])).map(([id]) => `<button data-go="${id}" class="${id === atual ? 'on' : ''}">${icMod(id)}<span>${esc(MOD[id].nome)}</span>${MOD[id].ok ? '' : `<em>F${MOD[id].fase}</em>`}</button>`).join('')}</div></section>`).join('')
             + `<button class="mais-sair" id="mais-sair">Encerrar sessão</button>`;
         $('mais-sair').onclick = sair;
     }
@@ -2462,20 +2536,14 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         return (V2 ? '' : sec) + sub;
     }
     /* abas da carteira no topo das telas de Wealth Management (rolam na horizontal no celular) */
-    const icA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-    const ABAS_CART = [['patrimonio', 'Resumo', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'], ['ativos', 'Posições', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'],
-        ['dividendos', 'Proventos', '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/>'],
-        ['consolidacao', 'Patrimônio', '<path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/>'], ['rentabilidade', 'Rentabilidade', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'], ['analise', 'Análise', '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],
-        ['movimentacoes', 'Lançamentos', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'], ['ir', 'DARF', '<path d="M7 3h10l4 4v14H7z"/><path d="M11 12h6M11 16h6"/>'],
-        ['ir-anual', 'IRPF', '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'], ['metas', 'Metas', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],
-        ['renda-fixa', 'Renda fixa', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'], ['internacional', 'Câmbio', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>']];
+    const ABAS_CART = [['patrimonio', 'Resumo'], ['ativos', 'Posições'], ['dividendos', 'Proventos'], ['consolidacao', 'Patrimônio'], ['rentabilidade', 'Rentabilidade'], ['analise', 'Análise'], ['movimentacoes', 'Lançamentos'], ['ir', 'DARF'], ['ir-anual', 'IRPF'], ['metas', 'Metas'], ['renda-fixa', 'Renda fixa'], ['internacional', 'Câmbio']];
     function abasCarteira(id) {
         if (id === 'ativo') id = 'ativos';
         const nomes = Object.fromEntries(ABAS_CART.map(([k, t]) => [k, t]));
         const G = [['Posição', ['patrimonio', 'ativos', 'consolidacao']], ['Renda e caixa', ['dividendos', 'rf', 'internacional']], ['Desempenho', ['rentabilidade', 'analise', 'metas']], ['Registros e impostos', ['movimentacoes', 'ir', 'irpf']]];
         const usados = new Set(G.flatMap(g => g[1])), resto = ABAS_CART.map(a => a[0]).filter(k => !usados.has(k));
         const sel = `<label class="abas-sel"><span class="sr-only">Seção da carteira</span><select onchange="location.hash='#/'+this.value" aria-label="Seção da carteira">${G.map(([g, ks]) => `<optgroup label="${g}">${ks.filter(k => nomes[k]).map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${nomes[k]}</option>`).join('')}</optgroup>`).join('')}${resto.length ? `<optgroup label="Mais">${resto.map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${nomes[k]}</option>`).join('')}</optgroup>` : ''}</select></label>`;
-        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t, d]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icA(d)}${t}</a>`).join('')}</nav>${sel}`;
+        return `<nav class="abas-cart" aria-label="Carteira">${ABAS_CART.map(([k, t]) => `<a href="#/${k}" class="${k === id ? 'on' : ''}" ${k === id ? 'aria-current="page"' : ''}>${icMod(k)}${t}</a>`).join('')}</nav>${sel}`;
     }
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
