@@ -8,6 +8,8 @@
     // símbolo da cotação, nome, detalhe, série diária que mede o dia comum (o futuro usa o índice à vista), casas
     const FORA = [['ES=F', 'S&P 500', 'futuro', '^GSPC', 0], ['NQ=F', 'Nasdaq', 'futuro', '^IXIC', 0], ['EWZ', 'EWZ', 'Brasil em NY', 'EWZ', 2], ['DX-Y.NYB', 'Dólar global', 'DXY', 'DX-Y.NYB', 2],
         ['^TNX', 'Juro EUA', '10 anos', '^TNX', 2], ['BZ=F', 'Petróleo', 'Brent', 'BZ=F', 2], ['^VIX', 'VIX', 'medo em NY', '^VIX', 1]];
+    /* Só para a Visão do mercado (mod-visao.js): ouro e bitcoin. Entram na mesma leitura quando a tela pede, para haver um número só de cada ativo no PRO */
+    const EXTRA = [['GC=F', 'Ouro', '', 'GC=F', 0], ['BTC-USD', 'Bitcoin', '', 'BTC-USD', 0]], LIDOS = FORA.concat(EXTRA);
     const JANELA = 60;
     // variação de um ativo: no juro, a diferença da taxa; nos outros, em log
     const passo = (serie, a, b) => serie === '^TNX' ? b - a : Math.log(b / a);
@@ -36,20 +38,21 @@
     const MX = { FORA, mov, comum, puxadores, parado, ritmo };
     if (typeof module !== 'undefined' && module.exports) { module.exports = MX; return; }
 
-    const S = { q: {}, H: null, B: null, ibov: null, lido: 0, falhou: false, indo: null, foraEm: 0, foraIndo: null };
+    const S = { q: {}, H: null, B: null, ibov: null, lido: 0, falhou: false, indo: null, foraEm: 0, foraIndo: null, extra: false };
     const PG = () => raiz.LXPregao;
     /* Uma leitura só das cotações de fora para o PRO inteiro (31/12/2026): o quadro da Central e a faixa do topo mostram estes números. Quem recebe
        preço mais novo (Painel do Brasil, Pré-mercado) entrega aqui; a cada mudança sai o aviso "lx-fora" e os dois se refazem juntos. */
     const avisar = () => document.dispatchEvent(new CustomEvent('lx-fora'));
     function guardar(q) {
-        let n = 0; FORA.forEach(([s]) => { const v = (q || {})[s], a = S.q[s]; if (!v || !(v.preco > 0) || (a && (v.quando || 0) < (a.quando || 0))) return; if (!a || a.preco !== v.preco || a.var !== v.var || a.quando !== v.quando) n++; S.q[s] = { preco: v.preco, var: v.var, quando: v.quando }; });
+        let n = 0; LIDOS.forEach(([s]) => { const v = (q || {})[s], a = S.q[s]; if (!v || !(v.preco > 0) || (a && (v.quando || 0) < (a.quando || 0))) return; if (!a || a.preco !== v.preco || a.var !== v.var || a.quando !== v.quando) n++; S.q[s] = { preco: v.preco, var: v.var, quando: v.quando }; });
         return n;
     }
     const receber = q => { if (guardar(q)) avisar(); };
+    const querExtra = () => { if (!S.extra) { S.extra = true; if (EXTRA.some(([k]) => !S.q[k])) S.foraEm = 0; } };   // a Visão do mercado abriu: daqui em diante o mesmo pedido traz também ouro e bitcoin
     function lerFora(ctx, validade) {
         if (S.foraIndo) return S.foraIndo; if (Date.now() - S.foraEm < (S.falhou ? 55e3 : validade)) return Promise.resolve();
         return (S.foraIndo = (async () => {
-            let q = null; try { const { data: d } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: FORA.map(x => x[0]) } }); q = d && d.cotacoes; } catch (_) { /* fica o último preço, com a hora dele */ }
+            let q = null; try { const { data: d } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: (S.extra ? LIDOS : FORA).map(x => x[0]) } }); q = d && d.cotacoes; } catch (_) { /* fica o último preço, com a hora dele */ }
             const antes = S.falhou; S.falhou = !FORA.some(([s]) => q && q[s] && q[s].preco > 0); S.foraEm = Date.now(); S.foraIndo = null;
             if (guardar(q) || antes !== S.falhou) avisar();
         })());
@@ -74,9 +77,11 @@
     const ler = ctx => S.indo || (S.indo = (Date.now() - S.lido < 55e3 ? Promise.resolve() : buscar(ctx).catch(() => { S.falhou = true; S.lido = Date.now(); })).finally(() => { S.indo = null; }));
 
     const sinal = (v, z) => v > z ? '+' : v < -z ? '−' : '';
+    // variação como texto: juro em pontos percentuais, o resto em %
+    const variou = (ctx, s) => { const q = S.q[s], m = mov(s, q); return m == null ? '—' : s === '^TNX' ? `${sinal(m, .0049)}${ctx.num(Math.abs(m), 2)} p.p.` : `${sinal(q.var, .0049)}${ctx.num(Math.abs(q.var), 2)}%`; };
     function linhaFora(ctx, [s, nome, sub, serie, casas], ult) {
         const q = S.q[s], m = mov(s, q), dia = comum(S.H, serie), w = dia && m != null ? Math.min(1, Math.abs(m) / (1.5 * dia)) * 50 : 0;
-        const vt = m == null ? '—' : s === '^TNX' ? `${sinal(m, .0049)}${ctx.num(Math.abs(m), 2)} p.p.` : `${sinal(q.var, .0049)}${ctx.num(Math.abs(q.var), 2)}%`, parou = q && q.quando && ult - q.quando > 18e5;
+        const vt = variou(ctx, s), parou = q && q.quando && ult - q.quando > 18e5;
         return `<li class="mx-l"><span class="mx-n"><b>${ctx.esc(nome)}</b><small>${ctx.esc(sub)}${parou ? ` · ${isoDe(q.quando) === isoDe(ult) ? '' : dm(isoDe(q.quando)) + ' '}${hh(q.quando)}` : ''}</small></span><span class="mx-p num">${q ? ctx.num(q.preco, casas) + (s === '^TNX' ? '%' : '') : '—'}</span>
             <span class="mx-b" aria-hidden="true">${w ? `<i class="${m >= 0 ? 'pos' : 'neg'}" style="width:${Math.max(2, w).toFixed(1)}%"></i>` : ''}</span><b class="mx-v num ${m == null ? 'muted' : ctx.cls(m)}">${vt}</b></li>`;
     }
@@ -96,7 +101,7 @@
             <div class="mx-am"><span class="pos num">${P.nSobe} sobem</span><span class="mx-at" aria-hidden="true"><i class="pos" style="flex:${P.nSobe || .01}"></i><i style="flex:${Math.max(0, P.n - P.nSobe - P.nCai) || .01}"></i><i class="neg" style="flex:${P.nCai || .01}"></i></span><span class="neg num">${P.nCai} caem</span></div></section>`;
     }
     raiz.LXPRO_MEXE = {
-        ler, lerFora, receber, parado, ritmo, cota: s => S.q[s] || null, falhou: () => S.falhou, casas: Object.fromEntries(FORA.map(x => [x[0], x[4]])),
+        ler, lerFora, querExtra, receber, parado, ritmo, cota: s => S.q[s] || null, falhou: () => S.falhou, variou, casas: Object.fromEntries(LIDOS.map(x => [x[0], x[4]])),
         html: ctx => `<div class="mx-t"><h2>O que está mexendo agora</h2></div><div class="mx-g">${fora(ctx)}${dentro(ctx)}</div>
             <p class="small muted mx-nota">Atraso de 10 a 15 min de dia. À noite a fonte atualiza bem mais devagar.<span class="mx-nb"> Barra cheia: dia bem fora do comum.</span></p>`
     };

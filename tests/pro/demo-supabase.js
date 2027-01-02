@@ -23,11 +23,13 @@
         return out;
     }
     const Q = { '^BVSP': [129847.36, 1.23], EWZ: [34.72, 1.68], '^GSPC': [6099.97, .62], '^IXIC': [19820.5, .91], 'DX-Y.NYB': [104.2, -.21], 'BRL=X': [5.1823, -.47], '^VIX': [12.89, -6.18], '^TNX': [4.21, -.4], 'BZ=F': [73.4, 1.29], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41],
-        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], 'VALE3.SA': [61.4, -.7], 'ABEV3.SA': [14.6, .3], 'BPAC11.SA': [48.9, 1.4], 'WEGE3.SA': [44.2, -.2], 'ITSA4.SA': [11.8, .6], 'BBDC4.SA': [15.3, -1.1], 'AXIA3.SA': [46.7, 0], 'VIVT3.SA': [33.4, .5], 'BBAS3.SA': [22.8, 2.1], 'SBSP3.SA': [96.5, -.4], 'B3SA3.SA': [12.7, .9], 'AAPL': [228.4, .7], VSVNX: [35.25, .4], 'BRK-B': [478.1, .3], MSFT: [431.2, .9], VOO: [552.4, .6] };
+        'PETR4.SA': [37.9, 1.1], 'HGLG11.SA': [161.2, .4], 'ITUB4.SA': [36.1, .8], 'VALE3.SA': [61.4, -.7], 'ABEV3.SA': [14.6, .3], 'BPAC11.SA': [48.9, 1.4], 'WEGE3.SA': [44.2, -.2], 'ITSA4.SA': [11.8, .6], 'BBDC4.SA': [15.3, -1.1], 'AXIA3.SA': [46.7, 0], 'VIVT3.SA': [33.4, .5], 'BBAS3.SA': [22.8, 2.1], 'SBSP3.SA': [96.5, -.4], 'B3SA3.SA': [12.7, .9], 'AAPL': [228.4, .7], VSVNX: [35.25, .4], 'BRK-B': [478.1, .3], MSFT: [431.2, .9], VOO: [552.4, .6],
+        'ES=F': [6112.5, .58], 'NQ=F': [21790, .88], 'MXN=X': [18.42, -.21], 'ZAR=X': [17.05, -.35], 'AUD=X': [1.532, -.12], 'EUR=X': [.921, -.08], 'JPY=X': [150.4, .1] };
     const ultFech = (() => { const d = new Date(ULT + 'T20:00:00Z'); return Math.min(Date.now() - 15 * 6e4, d.getTime()); })();
-    function intraday() {
+    function intraday(syms) {
         const out = {}, ini = Date.parse(ULT + 'T13:00:00Z'), fim = Math.min(Date.now() - 15 * 6e4, Date.parse(ULT + 'T20:00:00Z'));
-        Object.entries(Q).slice(0, 11).forEach(([s, [p, v]], j) => {
+        Object.entries(Q).filter(([s], j) => syms.length ? syms.includes(s) : j < 11).forEach(([s, [p, v]]) => {
+            const j = Object.keys(Q).indexOf(s);
             const prev = p / (1 + v / 100), r = rng(31 + j), pts = [], n = Math.max(3, Math.floor((fim - ini) / 3e5)); let x = prev;
             for (let i = 0; i <= n; i++) { const alvo = prev + (p - prev) * (i / n); x = x + (alvo - x) * .25 + prev * (r() - .5) * .0016; pts.push([ini + i * 3e5, i === n ? p : x]); }
             out[s] = { pts, prev, estado: 'fechado', fonte: 'demonstração' };
@@ -200,7 +202,7 @@
                             return { data: { resposta: t, modelo: 'gemma-4-31b-it (prévia)', memoria: false, usados: 4, limite: 300 } };
                         }
                         const syms = (body && body.simbolos) || [];
-                        if (body && body.intraday) return { data: { intraday: window.__DEMO_INTRA || intraday() } };
+                        if (body && body.intraday) return { data: { intraday: window.__DEMO_INTRA || intraday(syms) } };
                         if (body && body.velas) { const h = historico(syms, body.anos), out = {}; Object.entries(h).forEach(([k, m]) => { let a = null; out[k] = (window.__DEMO_VELAS || {})[k] || Object.keys(m).sort().map((d, i) => { const c = m[d], o = a == null ? c : a, f = 1 + ((i * 7) % 10) / 900; a = c; return [d, o, Math.max(o, c) * f, Math.min(o, c) / f, c, 1e6 * (3 + (i * 13) % 7)]; }); }); return { data: { velas: out } }; }
                         if (body && body.historico && body.diario) return { data: { historico: historico(syms, body.anos) } };
                         if (body && body.historico) { const h = historico(syms, 5), out = {}; Object.entries(h).forEach(([s, m]) => { out[s] = {}; Object.keys(m).forEach(k => { out[s][k.slice(0, 7)] = m[k]; }); }); return { data: { historico: out } }; }

@@ -28,7 +28,7 @@ const AGORA = Date.UTC(2026, 10, 27, 20, 25);   // sexta 27/11/2026 17h25 em Bra
             const v = await vazaX(p); v > 0 ? erro(`${rota} ${w}px vaza ${v}px para a direita`) : ok(`${rota} ${w}×${h} sem rolagem lateral`);
             errs.length ? erro(`${rota} ${w}px erros: ${errs.join(' | ').slice(0, 300)}`) : null;
             const txt = await p.textContent('#main');
-            if (rota === 'market') ['Monitor Intermercados', 'Regime de Mercado', 'Lectnex Market Score', 'Heatmap Brasil', 'Correlação', 'Agenda Macro', 'Leitura de Mercado'].forEach(t => txt.toLowerCase().includes(t.toLowerCase()) || erro(`${rota} ${w}px sem "${t}"`));
+            if (rota === 'market') ['Monitor Intermercados', 'Regime de Mercado', 'Lectnex Market Score', 'Cotações', 'Ritmo do dia', 'De onde vem o dólar', 'Agenda Macro', 'Leitura de Mercado'].forEach(t => txt.toLowerCase().includes(t.toLowerCase()) || erro(`${rota} ${w}px sem "${t}"`));
             else ['Resultado do dia', 'Taxa de Acerto', 'Profit Factor', 'Curva de Capital', 'Status operacional', 'Trading Score', 'Calendário de Resultados', 'Performance por Estratégia', 'Performance por Horário', 'Trades Recentes', 'Leitura Operacional'].forEach(t => txt.toLowerCase().includes(t.toLowerCase()) || erro(`${rota} ${w}px sem "${t}"`));
             const svgs = await p.$$eval('.d-graf', l => l.length); svgs ? ok(`${rota} ${w}px gráfico desenhado`) : erro(`${rota} ${w}px sem gráfico principal`);
             if (w <= 430) {
