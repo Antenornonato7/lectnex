@@ -1857,8 +1857,8 @@ span.fx-rg, span.fx-sv { padding: 0; gap: 0; overflow: hidden; flex: none; max-w
 @media (max-width: 860px) { #main .fx-cmp { min-width: max-content; } .fx-card .c { grid-template-columns: 1fr 1fr 1.35fr .6fr; } .fx-card .c b { white-space: nowrap; font-size: 12.5px; } }
 /* Visão do mercado (mod-visao.js): cotações em linhas, Ritmo do dia e De onde vem o dólar */
 .d-vm { gap: 12px; } .d-vm > .panel { padding: 14px 16px; margin: 0; min-width: 0; } .d-vm .o-cot { grid-column: span 5; } .d-vm .o-rit { grid-column: span 4; } .d-vm .o-dol { grid-column: span 3; } .d-vm .vm-so { grid-column: 1 / -1; }
-.d-vm .d-monitor { grid-column: span 5; } .d-vm .d-score { grid-column: span 4; } .d-vm .d-regime { grid-column: span 3; } .d-vm .d-agenda { grid-column: span 7; } .d-vm .d-leitura { grid-column: 1 / -1; } .vm-c .d-agenda { grid-column: span 5; } .vm-c .d-leitura { grid-column: span 7; }
-@media (min-width: 1401px) { html[data-tema] .d-vm .d-monitor { grid-row: span 2 !important; } }
+.d-vm .d-monitor { grid-column: span 5; } .d-vm .d-score { grid-column: span 4; } .d-vm .d-regime { grid-column: span 3; } .d-vm .d-agenda { grid-column: span 7; } .d-vm .d-leitura { grid-column: 1 / -1; } .vm-c .d-agenda { grid-column: span 5; } 
+@media (min-width: 1401px) { html[data-tema] .d-vm:not(.vm-c) .d-monitor { grid-row: span 2 !important; } }
 .d-vm .d-mon-corpo { grid-template-columns: minmax(0, 1fr); } .d-vm .d-leg { display: flex; flex-flow: row wrap; gap: 4px 16px; border: 0; padding: 0; background: none; } .d-vm .d-leg div { grid-template-columns: 10px auto auto; min-height: 22px; }
 .vm-t { display: flex; align-items: center; gap: 6px 12px; margin-bottom: 6px; min-height: 30px; } #main .vm-t h2 { margin: 0; flex: 1; } .vm-h { font-size: 11.5px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; } p.vm-h { margin: 0 0 4px; }
 .vm-t .vm-ver { margin: 0; flex: none; } .vm-so .vm-t { margin: 0; } #main .vm-so h2 { font: 600 12px/20px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
