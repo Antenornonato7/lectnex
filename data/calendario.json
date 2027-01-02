@@ -1,24 +1,6 @@
 {
-  "atualizado_em": "2027-01-01T08:00:00-03:00",
+  "atualizado_em": "2027-01-02T07:50:00-03:00",
   "eventos": [
-    {
-      "data": "2027-01-01",
-      "hora": "dia todo",
-      "pais": "BR",
-      "evento": "Confraternização Universal — B3 e bolsas dos EUA fechadas",
-      "importancia": 2,
-      "anterior": null,
-      "consenso": null,
-      "resultado": null,
-      "impacto": {
-        "win": "neutro",
-        "wdo": "neutro",
-        "di": "neutro"
-      },
-      "nota": "Feriado no Brasil e nos EUA; a B3 volta na segunda, 4/1, dia do vencimento do WDO.",
-      "tipo": "feriado-b3",
-      "surpresa": null
-    },
     {
       "data": "2027-01-03",
       "hora": "22h45",
@@ -50,6 +32,22 @@
       },
       "nota": "Primeiro dia útil do mês; a rolagem para fevereiro concentra liquidez e pode distorcer a PTAX do dia.",
       "tipo": "vencimento-wdo",
+      "surpresa": null
+    },
+    {
+      "data": "2027-01-04",
+      "hora": "11h30",
+      "pais": "BR",
+      "evento": "Boletim Focus (BCB) — primeiro de 2027",
+      "importancia": 1,
+      "anterior": null,
+      "consenso": null,
+      "resultado": null,
+      "impacto": {
+        "di": "volatil"
+      },
+      "nota": "No Focus de 28/12, a mediana do IPCA de 2027 era 5,38% e a da Selic no fim de 2027, 12,75%.",
+      "tipo": "focus",
       "surpresa": null
     },
     {
