@@ -76,7 +76,7 @@
         return `<div class="vm-l" data-s="${ctx.esc(sym || s)}"><span class="n"><b>${ctx.esc(nome)}</b><small>${ctx.esc([sub, q].filter(Boolean).join(' · '))}</small></span><span class="p num">${p}</span><span class="v num ${v == null ? 'muted' : ctx.cls(v)}">${vt}</span>
             <span class="f"${pos == null ? '' : ` title="Mínima ${ctx.num(lo, casas)} · máxima ${ctx.num(hi, casas)}"`}>${pos == null ? '' : `<i style="left:${Math.max(0, Math.min(100, pos)).toFixed(0)}%"></i>`}</span><span class="g">${mini(serie.length > 40 ? serie.filter((_, i) => i % Math.ceil(serie.length / 40) === 0 || i === serie.length - 1) : serie, v || 0)}</span></div>`;
     }
-    const cotacoes = () => `<div class="vm-l cab"><span>Ativo</span><span>Último</span><span>Dia</span><span class="f2">Mín. a máx.</span><span class="g">No dia</span></div>` + LINHAS.map(([g, L]) => `<h3 class="vm-g">${g}</h3>${L.map(linha).join('')}`).join('');
+    const cotacoes = () => `<div class="vm-l cab"><span>Ativo</span><span>Último</span><span>Dia</span><span class="f2">Mín/máx</span><span class="g">No dia</span></div>` + LINHAS.map(([g, L]) => `<h3 class="vm-g">${g}</h3>${L.map(linha).join('')}`).join('');
     function horas() {
         const i = b3('Ibovespa'), q = Math.max(0, ...LINHAS.flatMap(g => g[1]).map(x => (X() && X().cota(x[0]) || {}).quando || 0)), hoje = S.ctx.hoje(), de = q ? new Date(q).toLocaleDateString('sv-SE', BR) : '';
         return [i && `bolsa ${i.de ? dm(i.data) : hh(i.hora)}`, q && `fora ${de === hoje ? '' : dm(de) + ' '}${hm(q)}`].filter(Boolean).join(' · ');
@@ -105,7 +105,7 @@
         const O = deOnde(D.v, L.slice(0, 3)), sg = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${ctx.num(Math.abs(v), 2)}%`, mx = Math.max(.01, Math.abs(D.v), ...L.map(v => Math.abs(v || 0)));
         const barra = (nome, v, c) => `<div class="vm-b"><span>${nome}</span><span class="t">${v == null ? '' : `<i class="${c} ${v < 0 ? 'e' : 'd'}" style="width:${(Math.abs(v) / mx * 50).toFixed(1)}%"></i>`}</span><b class="num">${v == null ? '—' : sg(v)}</b></div>`;
         const quando = `${D.de ? 'fechamento de ' + D.de : usaDia ? 'hoje' : 'às ' + hh(D.hora)}`;
-        const topo = O ? `<p class="vm-big">${O.frase}</p><div class="vm-d" aria-hidden="true"><i class="br" style="flex:${Math.max(.02, Math.abs(O.so))}"></i><i class="mu" style="flex:${Math.max(.02, Math.abs(O.mundo))}"></i></div>
+        const topo = O ? `<p class="vm-big">${O.frase}</p><div class="vm-d" aria-hidden="true"><i class="br" style="flex:${Math.round(Math.abs(O.so) * 100) + 1}"></i><i class="mu" style="flex:${Math.round(Math.abs(O.mundo) * 100) + 1}"></i></div>
             <p class="vm-p">O dólar ${O.t > 0 ? 'sobe' : O.t < 0 ? 'cai' : 'está parado:'} <b>${ctx.num(Math.abs(O.t), 2)}%</b> contra o real. Só daqui: <b class="br">${sg(O.so)}</b>. De fora: <b class="mu">${sg(O.mundo)}</b>.</p>` : '<p class="vm-p">As outras moedas não responderam agora: sem a comparação.</p>';
         return `<p class="vm-h">${quando}${D.prov ? ' · provisório' : ''}</p>${topo}<h3 class="vm-g sub">Dólar contra cada moeda</h3>${barra('Real', D.v, 'br')}<h3 class="vm-g">Parecidas com o real</h3>${PARES.slice(0, 3).map((p, i) => barra(p[1], L[i], 'mu')).join('')}<h3 class="vm-g">Moedas fortes</h3>${PARES.slice(3).map((p, i) => barra(p[1], L[i + 3], 'mu')).join('')}`;
     }

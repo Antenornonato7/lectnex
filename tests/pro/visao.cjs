@@ -12,11 +12,11 @@ async function perfil([nome, motor, opt]) {
     const nova = async (quando, { semMoedas = false, tema = '', largura } = {}) => {
         const o = largura ? { viewport: { width: largura, height: 900 } } : opt, cx = await br.newContext(Object.assign({ locale: 'pt-BR', timezoneId: 'America/Chicago', serviceWorkers: 'block' }, o)), p = await cx.newPage(), t = T(quando), dia = quando.slice(0, 10), corte = t - 15 * M;
         p.on('pageerror', e => v(false, 'erro na página: ' + e.message));
-        const fdia = Math.min(corte, T('2026-12-30T18:00:00')), q = Object.fromEntries(Object.entries(Object.assign({}, Q.cotacoes, { 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41] })).map(([k, x]) => [k, [x[0], x[1], dia === '2026-12-30' ? t - 11 * M : T('2026-12-30T18:00:00')]]));
+        const fdia = Math.min(corte, T('2026-12-30T18:00:00')), q = Object.fromEntries(Object.entries(Object.assign({}, Q.cotacoes, { '^GSPC': [7351.2, -.88], 'GC=F': [2650, .3], 'BTC-USD': [104327, 2.41] })).map(([k, x]) => [k, [x[0], x[1], dia === '2026-12-30' ? t - 11 * M : T('2026-12-30T18:00:00')]]));
         ['PETR4.SA', 'HGLG11.SA', 'ITUB4.SA'].forEach(k => { q[k] = [37.9, 1.1, fdia]; });
         const I = {}; for (const [k, s] of [['ibov', '^BVSP'], ['dolar', 'BRL=X']]) I[s] = { prev: P30[k].anterior, pts: P30[k].pontos.map(([h, x]) => [T(`2026-12-30T${h}:00`), x]).filter(x => x[0] <= corte) };
         const onda = (p1, va, s) => { const ini = T('2026-12-30T09:00:00'), pv = p1 / (1 + va / 100), n = Math.max(2, Math.floor((fdia - ini) / 3e5)); return { prev: pv, pts: Array.from({ length: n + 1 }, (_, i) => [ini + i * 3e5, pv + (p1 - pv) * i / n + (i === n ? 0 : Math.sin(i * 1.3 + s) * pv * 4e-4)]) }; };
-        ['EWZ', '^GSPC', 'ES=F', 'NQ=F', '^VIX', 'DX-Y.NYB', '^TNX', 'BZ=F', 'GC=F', 'BTC-USD'].forEach((s, i) => { const x = q[s] || [6099.97, .62]; I[s] = onda(x[0], x[1], i); });
+        ['EWZ', '^GSPC', 'ES=F', 'NQ=F', '^VIX', 'DX-Y.NYB', '^TNX', 'BZ=F', 'GC=F', 'BTC-USD'].forEach((s, i) => { const x = q[s] ; I[s] = onda(x[0], x[1], i); });
         if (!semMoedas && dia === '2026-12-30') Object.entries(FX).forEach(([s, x], i) => { I[s] = onda(x[0], x[1], i); });
         await p.addInitScript(() => {   // igual ao faixa.cjs: o relógio só anda com a rede da página em silêncio
             const R = window.__REDE = { n: 0 }, f0 = window.fetch, conta = q => { R.n++; return q.finally(() => { R.n--; }); };
@@ -25,7 +25,7 @@ async function perfil([nome, motor, opt]) {
         await p.addInitScript(([q, h, i, sem]) => {
             window.__DEMO_INTRA = i; window.__DEMO_Q = q; window.__DEMO_HIST = h; window.__N = []; let S;
             Object.defineProperty(window, 'supabase', { configurable: true, get: () => S, set(x) { const cc = x.createClient; x.createClient = (...a) => { const c = cc(...a), inv = c.functions.invoke; c.functions.invoke = (n, o) => { const b = (o && o.body) || {}; if (n === 'cotacoes') window.__N.push([(b.simbolos || []).length, !!b.intraday]); return sem && (b.simbolos || []).includes('MXN=X') ? Promise.resolve({ data: null, error: { message: 'fora do ar' } }) : inv(n, o); }; return c; }; S = x; } });
-        }, [q, Q.historico, I, semMoedas]);
+        }, [q, {}, I, semMoedas]);
         await p.route(u => !u.href.startsWith(BASE), r => r.abort());
         await p.route('https://raw.githubusercontent.com/**', r => r.fulfill({ json: N.depois, headers: { 'access-control-allow-origin': '*' } }));
         const ult = quando < '2026-12-30T19' ? '2026-12-29' : '2026-12-30'; await p.route('**/data/dias/indice.json*', r => r.fulfill({ json: { dias: ['2026-12-28', '2026-12-29', '2026-12-30'].filter(d => d <= ult) } }));
@@ -53,7 +53,7 @@ async function perfil([nome, motor, opt]) {
             peq: [...document.querySelectorAll('.d-vm .o-cot *, .d-vm .o-rit *, .d-vm .o-dol *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().width > 0 && parseFloat(getComputedStyle(e).fontSize) < 10).length,
             sai: [...document.querySelectorAll('.d-vm .panel, .d-vm .d-card')].flatMap(P => { const b = P.getBoundingClientRect(); return [...P.querySelectorAll('span, b, p, svg, h2, h3, button')].filter(e => { const c = e.getBoundingClientRect(); return c.width > 0 && !e.closest('.d-g, .tbl-w, .vm-svg') && c.right > b.right + 1; }).map(e => e.className + ':' + e.textContent.slice(0, 20)); }).slice(0, 5),
             cort: [...document.querySelectorAll('.vm-l .p, .vm-l .v, .vm-l .n b, .vm-b > *:first-child, .vm-b b')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.textContent).slice(0, 6) })); v(r.x <= 0 && !r.t && !r.peq && !r.sai.length && !r.cort.length, m, r); };
-    const foto = async (p, n) => { if (!OUT) return; await p.evaluate(() => { document.querySelectorAll('.demo-cel').forEach(e => { e.style.position = 'static'; }); scrollTo(0, 0); }); await p.screenshot({ path: `${OUT}/${n}-${nome}.png` }); await p.screenshot({ path: `${OUT}/${n}-${nome}-inteira.png`, fullPage: true }); };
+    const foto = async (p, n) => { if (!OUT) return; await p.evaluate(() => { document.querySelectorAll('.demo-cel').forEach(e => { e.style.position = 'static'; }); [...document.querySelectorAll('body > *')].filter(e => getComputedStyle(e).position === 'fixed' && /Salvo|lançado/.test(e.textContent) && e.textContent.length < 90).forEach(e => e.remove()); scrollTo(0, 0); }); await p.screenshot({ path: `${OUT}/${n}-${nome}.png` }); const V0 = p.viewportSize(), h = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: V0.width, height: h }); await p.waitForTimeout(300); await p.screenshot({ path: `${OUT}/${n}-${nome}-inteira.png` }); await p.setViewportSize(V0); };
 
     /* pregão aberto, 11h15 em Brasília */
     let p = await nova('2026-12-30T11:15:00'); const F = await iguais(p, 'pregão aberto: linhas, Monitor, quadro do dólar e faixa com o mesmo número');

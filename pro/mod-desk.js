@@ -7,8 +7,8 @@
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     // cores do Trading Desk: no visual claro, tons sóbrios (os neon foram feitos para o fundo preto)
-    const COR_ESC = { pos: '#31D17C', neg: '#FF6B81', ouro: '#19D3C5', ouro2: '#FFB14A', roxo: '#A855F7', laranja: '#FFB14A', muted: '#95A9C6', faint: '#8196B1', line: '#19324D' };
-    const COR_CLA = { pos: '#087A4C', neg: '#BE3451', ouro: '#087F79', ouro2: '#A65A0A', roxo: '#6938EF', laranja: '#A65A0A', muted: '#53657D', faint: '#5D6E84', line: '#DCE4EE' };
+    const COR_ESC = { pos: '#31D17C', neg: '#FF6B81', ouro: '#19D3C5', ouro2: '#FFB14A', roxo: '#A855F7', laranja: '#FFB14A', azul: '#5B9DFF', muted: '#95A9C6', faint: '#8196B1', line: '#19324D' };
+    const COR_CLA = { pos: '#087A4C', neg: '#BE3451', ouro: '#087F79', ouro2: '#A65A0A', roxo: '#6938EF', laranja: '#A65A0A', azul: '#245FC5', muted: '#53657D', faint: '#5D6E84', line: '#DCE4EE' };
     const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const soma = a => a.reduce((x, y) => x + y, 0);
@@ -126,7 +126,7 @@
        MARKET INTELLIGENCE · Market Overview
        ===================================================================================== */
     const CARDS = [['^BVSP', 'Ibovespa', 'br', 0, ''], ['EWZ', 'EWZ', 'us', 2, ''], ['^GSPC', 'S&P 500', 'us', 2, ''], ['BRL=X', 'USD/BRL', 'br', 4, ''], ['^VIX', 'VIX', 'us', 1, ''], ['BTC-USD', 'Bitcoin', 'btc', 0, 'US$ ']];
-    const MONITOR = [['^BVSP', 'Ibovespa', COR.pos], ['EWZ', 'EWZ', COR.roxo], ['^GSPC', 'S&P 500', COR.ouro2], ['BRL=X', 'USD/BRL', COR.laranja]];
+    const MONITOR = [['^BVSP', 'Ibovespa', COR.pos], ['EWZ', 'EWZ', COR.roxo], ['^GSPC', 'S&P 500', COR.azul], ['BRL=X', 'USD/BRL', COR.laranja]];
     const REGIME_TXT = {
         'Risk-on': ['RISK ON', COR.pos, 'Apetite ao risco predominante: VIX baixo ou em queda, dólar global e real sem estresse e Ibovespa sem tendência contrária. Ambiente historicamente mais favorável a ativos de risco.'],
         'Risk-off': ['RISK OFF', COR.neg, 'Aversão a risco: VIX alto ou subindo, dólar global e/ou dólar contra o real fortes. Ambiente historicamente pior para bolsa e emergentes.'],
@@ -213,7 +213,7 @@
             if (q('^VIX') != null) impl.push(q('^VIX') > 5 ? 'VIX subindo forte: volatilidade pode chegar ao Brasil' : q('^VIX') < -5 ? 'VIX em queda: menor aversão a risco lá fora' : 'VIX estável');
             if (fortes.length) impl.push(`Atenção à agenda: ${fortes.slice(0, 2).map(e => `${ctx.esc(e.hora || '')} ${ctx.esc(e.evento.split(' — ')[0])}`).join(' · ')}`);
             const per = ctx.cache.mktPer || 'intraday';
-            return `<div class="d-grid d-mi d-vm">
+            return `<div class="d-grid d-mi d-vm${VM.ver(ctx) === 'cartoes' ? ' vm-c' : ''}">
                 ${VM.html(ctx, VM.ver(ctx) === 'cartoes' ? cards : '')}
                 <section class="panel d-monitor o-monitor">${titulo(IC.tendencia, 'Monitor Intermercados', '', `<div class="seg d-per">${[['intraday', 'Intraday'], ['5d', '5D'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD']].map(([k, t]) => `<button type="button" data-mper="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div>`)}
                     <div class="d-mon-corpo"><div id="d-mon" class="d-graf-box"></div><div id="d-mon-leg" class="d-leg"></div></div><p id="d-mon-nota" class="d-nota"></p></section>
