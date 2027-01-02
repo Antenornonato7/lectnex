@@ -83,7 +83,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const PLANO = {
         lectnex: ['Painel LECTNEX 3.6 ao vivo, níveis da Âncora, 4H, viés, saúde do setup, entradas para confirmar, diário automático'],
         sinais: ['LECTNEX PRO 3.6, webhook do TradingView, alertas SMC A+ A++, Âncora 4H, Barra Elefante, dia encerrado, histórico de sinais, recusas, aviso no celular'],
-        market: ['Cards com sparklines, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Heatmap Brasil, Matriz de correlação, Agenda Macro e leitura de mercado'],
+        market: ['Cotações em linhas ou cartões, Ritmo do dia, De onde vem o dólar, Monitor Intermercados, Regime de mercado, Lectnex Market Score, Agenda Macro e leitura de mercado'],
         'painel-br': ['Bolsa, juros, inflação, dólar e Focus numa tela só: lista de ações com gráfico em cada linha e gráfico grande da ação escolhida, com fonte e data em cada número'],
         desk: ['Resultado do dia e do mês, taxa de acerto, profit factor, drawdown, curva de capital, status operacional, Trading Score, calendário de resultados, performance por estratégia e por horário, trades recentes'],
         alertas: ['Preço, dividend yield, balanços, proventos, vencimentos de renda fixa', 'Mudanças de volatilidade e de correlação, concentração e limites de risco', 'Histórico com horário e condição de cada disparo, sem duplicados'],
@@ -2480,7 +2480,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     const CTX = {
         sb, get DB() { return DB; }, get PREFS() { return PREFS; }, get PUB() { return PUB; }, salvarPrefs: a => salvarPrefs(a), render: () => render(), alertar: m => alertar(m), aviso: (t, bom) => avisoPrefs(t, bom !== false),
         $, esc, num, pct, cls, brl: (v, d) => din(v, d), brlFixo: brl, BRT, bloco: () => blocoAtivo(), blocoNome: BLOCO_NOME, temUS: () => temUS(), dinB, usdbrl: () => usdbrl(), hoje: () => new Date().toLocaleDateString('sv-SE', BRT), dBR: d => d ? d.split('-').reverse().join('/') : '—',
-        favoritos: { lista: () => favLista(), add: (cod, nota) => favAdd(cod, nota) }, dolarProv: d => dolarProv(d),
+        favoritos: { lista: () => favLista(), add: (cod, nota) => favAdd(cod, nota) }, dolarProv: d => dolarProv(d), precosB3: () => daB3(),
         recarregarPatrimonio: () => carregarPatrimonio(), lerTudo, varDia: a => { const fc = (DB.cache && DB.cache.cot) || {}, c = fc[a.moeda === 'USD' ? symUS(a) : a.codigo.toUpperCase().trim() + '.SA']; return c && c.var != null && isFinite(c.var) ? c.var : null; }, cache: {}, usuario: () => SESSAO && SESSAO.user ? SESSAO.user.id : null, nome: () => { const u = SESSAO && SESSAO.user, md = u && u.user_metadata || {}; return String(PREFS.nome || md.given_name || (md.full_name || md.name || '').split(' ')[0] || '').trim(); },
         tribRF: (a, ate) => tribRF(a, ate), sugestoesFII: () => sugestoesFII(), provAuto: () => provAuto(), resumoPat: b => resumoPat(b), precoBRL: id => precoBRL(id), ativoPor: id => ativoPor(id), serieCarteira: b => serieCarteira(b), historico: () => carregarHistorico(), simbolo: id => { const a = ativoPor(id); return !a ? null : COTAVEL.includes(a.classe) ? a.codigo.toUpperCase() + '.SA' : COTAVEL_US.includes(a.classe) ? symUS(a) : null; }, classes: CLASSES, tipos: TIPOS
     };
@@ -2610,7 +2610,7 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
     function daB3() {
         const d = PUB.dia, L = []; if (!d) return L;
         const { iso } = PG.agora(), S0 = d.data === iso && PG.sessao(iso), de = d.data && d.data !== iso ? `${d.data.slice(8, 10)}/${d.data.slice(5, 7)}` : '', prov = dolarProv(d);
-        const poe = (x, nome, casas, fecha, extra) => { const u = x && x.anterior && x.pontos && x.pontos[x.pontos.length - 1]; if (u) L.push(Object.assign({ nome, preco: num(u[1], casas), v: (u[1] / x.anterior - 1) * 100, de, quando: S0 && !(extra && extra.prov) ? paradoB3(u, fecha) : '' }, extra)); };
+        const poe = (x, nome, casas, fecha, extra) => { const u = x && x.anterior && x.pontos && x.pontos[x.pontos.length - 1]; if (u) L.push(Object.assign({ nome, preco: num(u[1], casas), bruto: u[1], hora: u[0], data: d.data, v: (u[1] / x.anterior - 1) * 100, de, quando: S0 && !(extra && extra.prov) ? paradoB3(u, fecha) : '' }, extra)); };
         poe(d.ibov, 'Ibovespa', 0, S0 && S0.fecha); poe(d.dolar, 'Dólar', 4, 1020, { prov });
         return L;
     }
@@ -2622,7 +2622,8 @@ window.LXVazio = (img, titulo, texto, href, rotulo) => `<div class="vz"><img src
         const diaC = ult ? new Date(ult).toLocaleDateString('sv-SE', BRT) : '', carteira = 'Carteira Brasil' + (!diaC || diaC === PG.agora().iso ? ' hoje' : ` ${diaC.slice(8, 10)}/${diaC.slice(5, 7)}`);   // sem pregão hoje, a variação é a do último
         const h = it.map(([n, u, v, q]) => `<span${q && q !== 'fechou' ? ' class="velho"' : ''}><b>${esc(n)}</b>${u ? u + ' ' : ''}<span class="${cls(v)}">${pct(v)}</span>${q ? ` <small>${esc(q)}</small>` : ''}</span>`).join('') + (base ? `<span><b>${carteira}</b><span class="pv ${cls(hoje)}">${brl(hoje)}</span> <span class="${cls(hoje)}">${pct(hoje / (base - hoje) * 100)}</span></span>` : '');
         // troca só os números: a faixa continua andando de onde estava
-        const dentro = f.firstElementChild; if (dentro) { if (f._h !== h) dentro.innerHTML = h + h; } else f.innerHTML = `<div class="faixa-in">${h}${h}</div>`; f._h = h;
+        const dentro = f.firstElementChild; if (dentro) { if (f._h !== h) dentro.innerHTML = h + h; } else f.innerHTML = `<div class="faixa-in">${h}${h}</div>`;
+        if (f._h !== h) { f._h = h; document.dispatchEvent(new CustomEvent('lx-faixa')); }   // a Visão do mercado se refaz com os mesmos números
         relogio();
     }
     function aplicar() {

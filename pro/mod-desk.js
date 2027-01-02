@@ -7,8 +7,8 @@
     'use strict';
     const MODS = window.LXPRO_MODS = window.LXPRO_MODS || [];
     // cores do Trading Desk: no visual claro, tons sóbrios (os neon foram feitos para o fundo preto)
-    const COR_ESC = { pos: '#31D17C', neg: '#FF6B81', ouro: '#19D3C5', ouro2: '#FFB14A', roxo: '#A855F7', laranja: '#FFB14A', muted: '#95A9C6', faint: '#8196B1', line: '#19324D' };
-    const COR_CLA = { pos: '#087A4C', neg: '#BE3451', ouro: '#087F79', ouro2: '#A65A0A', roxo: '#6938EF', laranja: '#A65A0A', muted: '#53657D', faint: '#5D6E84', line: '#DCE4EE' };
+    const COR_ESC = { pos: '#31D17C', neg: '#FF6B81', ouro: '#19D3C5', ouro2: '#FFB14A', roxo: '#A855F7', laranja: '#FFB14A', azul: '#5B9DFF', muted: '#95A9C6', faint: '#8196B1', line: '#19324D' };
+    const COR_CLA = { pos: '#087A4C', neg: '#BE3451', ouro: '#087F79', ouro2: '#A65A0A', roxo: '#6938EF', laranja: '#A65A0A', azul: '#245FC5', muted: '#53657D', faint: '#5D6E84', line: '#DCE4EE' };
     const COR = {}; Object.keys(COR_ESC).forEach(k => Object.defineProperty(COR, k, { get: () => (document.documentElement.dataset.tema === 'claro' ? COR_CLA : COR_ESC)[k] }));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const soma = a => a.reduce((x, y) => x + y, 0);
@@ -17,8 +17,8 @@
     const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
     const IC = {
         tendencia: ic('<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>'), camadas: ic('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'),
-        alvo: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'), grade: ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
-        elo: ic('<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'), cal: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+        alvo: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'), 
+        cal: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
         brilho: ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'), barras: ic('<path d="M4 20V12M10 20V6M16 20v-9M22 20H2"/>'),
         expandir: ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), info: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
         moeda: ic('<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'), cifrao: ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'),
@@ -113,16 +113,6 @@
             ${f > 0.005 ? `<path d="${arco(0, f)}" stroke="url(#${id})" stroke-width="15" fill="none" stroke-linecap="round" class="d-gauge-arco" style="stroke:var(--pro-gauge-cor,url(#${id}))"/>` : ''}
             <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="d-gauge-v" stroke="none">${v == null ? '—' : Math.round(v)}<tspan class="d-gauge-d" dx="2">/100</tspan></text></svg>`;
     }
-    // treemap "squarified" (Bruls et al.): itens {peso} → retângulos que preenchem w×h
-    function treemap(itens, x, y, w, h) {
-        const tot = soma(itens.map(i => i.peso)) || 1, area = itens.map(i => i.peso / tot * w * h), out = [];
-        let fila = [], rest = itens.map((it, k) => ({ it, a: area[k] }));
-        const pior = (f, lado) => { const s = soma(f.map(q => q.a)), mx = Math.max(...f.map(q => q.a)), mn = Math.min(...f.map(q => q.a)); return Math.max(lado * lado * mx / (s * s), s * s / (lado * lado * mn)); };
-        const assentar = () => { const s = soma(fila.map(q => q.a)); if (w >= h) { const lw = s / h; let yy = y; fila.forEach(q => { const hh = q.a / lw; out.push(Object.assign({ x, y: yy, w: lw, h: hh }, q.it)); yy += hh; }); x += lw; w -= lw; } else { const lh = s / w; let xx = x; fila.forEach(q => { const ww = q.a / lh; out.push(Object.assign({ x: xx, y, w: ww, h: lh }, q.it)); xx += ww; }); y += lh; h -= lh; } fila = []; };
-        while (rest.length) { const lado = Math.min(w, h), q = rest[0]; if (!fila.length || pior(fila.concat(q), lado) <= pior(fila, lado)) { fila.push(q); rest.shift(); } else assentar(); }
-        if (fila.length) assentar(); return out;
-    }
-
     /* ---------------- formatação ---------------- */
     const pctS = (ctx, v, d = 2) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + ctx.num(Math.abs(v), d) + '%';
     const sinal = (ctx, v, d = 2) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + ctx.num(Math.abs(v), d);
@@ -135,8 +125,8 @@
     /* =====================================================================================
        MARKET INTELLIGENCE · Market Overview
        ===================================================================================== */
-    const CARDS = [['^BVSP', 'Ibovespa', 'br', 2, ''], ['EWZ', 'EWZ', 'us', 2, ''], ['^GSPC', 'S&P 500', 'us', 2, ''], ['BRL=X', 'USD/BRL', 'br', 4, ''], ['^VIX', 'VIX', 'us', 2, ''], ['BTC-USD', 'Bitcoin', 'btc', 2, 'US$ ']];
-    const MONITOR = [['^BVSP', 'Ibovespa', COR.pos], ['EWZ', 'EWZ', COR.roxo], ['^GSPC', 'S&P 500', COR.ouro2], ['BRL=X', 'USD/BRL', COR.laranja]];
+    const CARDS = [['^BVSP', 'Ibovespa', 'br', 0, ''], ['EWZ', 'EWZ', 'us', 2, ''], ['^GSPC', 'S&P 500', 'us', 2, ''], ['BRL=X', 'USD/BRL', 'br', 4, ''], ['^VIX', 'VIX', 'us', 1, ''], ['BTC-USD', 'Bitcoin', 'btc', 0, 'US$ ']];
+    const MONITOR = [['^BVSP', 'Ibovespa', COR.pos], ['EWZ', 'EWZ', COR.roxo], ['^GSPC', 'S&P 500', COR.azul], ['BRL=X', 'USD/BRL', COR.laranja]];
     const REGIME_TXT = {
         'Risk-on': ['RISK ON', COR.pos, 'Apetite ao risco predominante: VIX baixo ou em queda, dólar global e real sem estresse e Ibovespa sem tendência contrária. Ambiente historicamente mais favorável a ativos de risco.'],
         'Risk-off': ['RISK OFF', COR.neg, 'Aversão a risco: VIX alto ou subindo, dólar global e/ou dólar contra o real fortes. Ambiente historicamente pior para bolsa e emergentes.'],
@@ -163,15 +153,16 @@
         const rot = total == null ? 'Dados insuficientes' : total >= 65 ? 'Apetite a risco elevado' : total >= 50 ? 'Apetite a risco moderado' : total >= 35 ? 'Cautela' : 'Aversão a risco';
         return { total, rot, comp, M };
     }
+    const INTRA = ['^BVSP', 'BRL=X', 'EWZ', '^GSPC', 'ES=F', 'NQ=F', '^VIX', 'DX-Y.NYB', '^TNX', 'BZ=F', 'GC=F', 'BTC-USD'];   // a função aceita 12 por pedido
+    const pedeIntra = (ctx, sims) => { const k = 'in' + sims[0], c = ctx.cache[k]; if (c && Date.now() - c.lido < 100e3) return Promise.resolve(c.d);
+        return ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims, intraday: true } }).then(({ data }) => { const d = (data && data.intraday) || {}; if (Object.keys(d).length) ctx.cache[k] = { lido: Date.now(), d }; return d; }).catch(() => ({})); };
     async function intraday(ctx, sims) {
-        const c = ctx.cache.intra; if (c && Date.now() - c.lido < 100e3) return c.d;
-        let d = {};
-        try { const { data } = await ctx.sb.functions.invoke('cotacoes', { body: { simbolos: sims, intraday: true } }); if (data && data.intraday) d = data.intraday; } catch (_) { }
+        const d = Object.assign({}, await pedeIntra(ctx, sims));
         // reserva: o arquivo público do dia (Ibovespa e dólar, minuto a minuto) que o site já coleta
         const dia = ctx.PUB.dia;
         if (!d['^BVSP'] && dia && dia.ibov && dia.ibov.pontos && dia.ibov.pontos.length > 3) d['^BVSP'] = { pts: dia.ibov.pontos, prev: dia.ibov.anterior, fonte: 'site (Yahoo)' };
         if (!d['BRL=X'] && dia && dia.dolar && dia.dolar.pontos && dia.dolar.pontos.length > 3) d['BRL=X'] = { pts: dia.dolar.pontos, prev: dia.dolar.anterior, fonte: 'site (Yahoo)' };
-        ctx.cache.intra = { lido: Date.now(), d }; return d;
+        return d;
     }
     const horaPt = (p, ctx) => { const t = p[0]; if (typeof t === 'number') return new Date(t > 1e12 ? t : t * 1000).toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, ctx.BRT)); return String(t).slice(11, 16) || String(t); };
 
@@ -179,7 +170,13 @@
         id: 'market',
         async html(ctx) {
             const M = window.LXPRO_MERCADO;
-            const [H, Q, I] = await Promise.all([M.diario(ctx).catch(() => ({})), M.cotas(ctx, CARDS.map(c => c[0])).catch(() => ({})), intraday(ctx, CARDS.map(c => c[0]))]);
+            const VM = window.LXPRO_VISAO, X = window.LXPRO_MEXE; X.querExtra();
+            const [H, Q, I] = await Promise.all([M.diario(ctx).catch(() => ({})), M.cotas(ctx, ['^GSPC']).then(q => Object.assign({}, q)).catch(() => ({})), intraday(ctx, INTRA), X.lerFora(ctx, X.ritmo() - 5e3)]);
+            // um número só por ativo: Ibovespa e dólar são os da faixa do topo, com a série do mesmo pregão; EWZ, VIX e bitcoin, a leitura que a faixa usa
+            ['EWZ', '^VIX', 'BTC-USD'].forEach(s => { const q = X.cota(s); if (q) Q[s] = q; });
+            const dia = ctx.PUB.dia; ctx.precosB3().forEach(x => { const s = x.nome === 'Dólar' ? 'BRL=X' : '^BVSP', y = dia[x.nome === 'Dólar' ? 'dolar' : 'ibov']; Q[s] = { preco: x.bruto, var: x.v, quando: Date.parse(`${x.data}T${x.hora}:00-03:00`) }; I[s] = { pts: y.pontos, prev: y.anterior }; });
+            { const q = X.cota('EWZ'), y = I.EWZ; if (q && y && y.pts && y.pts.length) I.EWZ = { pts: y.pts.filter(p => p[0] < q.quando).concat([[q.quando, q.preco]]), prev: q.preco / (1 + q.var / 100) }; }   // o Monitor termina no preço da faixa
+            await VM.carregar(ctx, I, l => pedeIntra(ctx, l));
             ctx.cache.mkt = { H, Q, I };
             const agora = Date.now();
             const cards = CARDS.map(([s, nome, band, dec, pre], k) => {
@@ -215,15 +212,10 @@
             if (q('BRL=X') != null) impl.push(q('BRL=X') < 0 ? 'Dólar em queda costuma aliviar ativos locais' : 'Dólar em alta costuma pesar sobre a bolsa');
             if (q('^VIX') != null) impl.push(q('^VIX') > 5 ? 'VIX subindo forte: volatilidade pode chegar ao Brasil' : q('^VIX') < -5 ? 'VIX em queda: menor aversão a risco lá fora' : 'VIX estável');
             if (fortes.length) impl.push(`Atenção à agenda: ${fortes.slice(0, 2).map(e => `${ctx.esc(e.hora || '')} ${ctx.esc(e.evento.split(' — ')[0])}`).join(' · ')}`);
-            // correlação 30 dias
-            const CS = [['^BVSP', 'WIN*'], ['BRL=X', 'WDO*'], ['EWZ', 'EWZ'], ['^GSPC', 'SPX'], ['^VIX', 'VIX'], ['DX-Y.NYB', 'DXY'], ['BZ=F', 'Petr.'], ['GC=F', 'Ouro']].filter(c => Object.keys(H[c[0]] || {}).length > 35);
-            const corM = CS.map(([a]) => CS.map(([b]) => { if (a === b) return 1; const p = M.pares(H, a, b); return M.corr(p.ra.slice(-30), p.rb.slice(-30)); }));
-            const corCel = v => { if (v == null) return 'transparent'; const a = Math.min(1, Math.abs(v)); return v >= 0 ? `rgba(36,95,197,${(.10 + a * .55).toFixed(2)})` : `rgba(166,90,10,${(.10 + a * .55).toFixed(2)})`; }; // escala divergente azul × âmbar: correlação não é lucro nem prejuízo
-            const matriz = CS.length > 2 ? `<div class="d-mat-w"><table class="d-mat"><thead><tr><th></th>${CS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CS.map((c, i) => `<tr><th>${c[1]}</th>${corM[i].map((v, j) => `<td style="background:${i === j ? 'rgba(0,200,100,.7)' : corCel(v)}">${v == null ? '' : ctx.num(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Histórico indisponível.</div>';
             const per = ctx.cache.mktPer || 'intraday';
-            return `<div class="d-grid d-mi">
-                ${cards}
-                <section class="panel d-monitor o-monitor">${titulo(IC.tendencia, 'Monitor Intermercados', 'Variação (base 100) · Ibovespa, EWZ, S&amp;P 500 e USD/BRL', `<div class="seg d-per">${[['intraday', 'Intraday'], ['5d', '5D'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD']].map(([k, t]) => `<button type="button" data-mper="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div>`)}
+            return `<div class="d-grid d-mi d-vm${VM.ver(ctx) === 'cartoes' ? ' vm-c' : ''}">
+                ${VM.html(ctx, VM.ver(ctx) === 'cartoes' ? cards : '')}
+                <section class="panel d-monitor o-monitor">${titulo(IC.tendencia, 'Monitor Intermercados', '', `<div class="seg d-per">${[['intraday', 'Intraday'], ['5d', '5D'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD']].map(([k, t]) => `<button type="button" data-mper="${k}" class="${per === k ? 'on' : ''}">${t}</button>`).join('')}</div>`)}
                     <div class="d-mon-corpo"><div id="d-mon" class="d-graf-box"></div><div id="d-mon-leg" class="d-leg"></div></div><p id="d-mon-nota" class="d-nota"></p></section>
                 <section class="panel d-regime o-regime">${titulo(IC.camadas, 'Regime de Mercado', MR ? `modelo experimental · ${ctx.dBR(hoje.k)}` : '')}
                     <div class="d-selo" style="--c:${RT[1]}">${RT[0]}</div><p class="d-txt">${RT[2]}</p>
@@ -231,9 +223,6 @@
                 <section class="panel d-score o-score">${titulo(IC.alvo, 'Lectnex Market Score', '', `<a class="d-i" href="#/regimes" title="Ver componentes do regime">${IC.info}</a>`)}
                     <div class="d-score-c">${gauge(SC.total, 'Market Score')}<div class="d-comp"><b>${SC.rot}</b>${SC.comp.map(c => `<div title="${ctx.esc(c[2])}"><i style="background:${dot(c[1])}"></i>${c[0]}<span>${c[1] == null ? '—' : Math.round(c[1])}</span></div>`).join('')}</div></div>
                     ${como('Média simples de quatro notas de 0 a 100. Fluxo global: 50 + 8 × variação média de S&amp;P 500 e EWZ em 20 pregões. Técnico: 20 + 30 (Ibovespa acima da MM50) + 30 (MM50 acima da MM200) + momento de 20 pregões (±20). Macro: 50 + 3 × (18 − VIX) − 5 × DXY 20 pregões − 3 × dólar/real 20 pregões. Commodities: 50 + 2,5 × Brent 20 pregões. Modelo experimental do Lectnex, sem validação estatística; mede contexto, não prevê direção.')}</section>
-                <section class="panel d-heat o-heat">${titulo(IC.grade, 'Heatmap Brasil', 'Variação diária por setor · maiores empresas da B3')}<div id="d-heat" class="d-heat-box"></div><p class="d-nota" id="d-heat-nota"></p></section>
-                <section class="panel d-corr o-corr"><details class="d-exp" ${innerWidth > 860 ? 'open' : ''}><summary>${titulo(IC.elo, 'Correlação', 'Matriz de correlação (30 pregões)')}</summary>${matriz}<div class="corr-leg" aria-label="Legenda da escala de correlação"><span>−1 · Inversa</span><i class="corr-barra" aria-hidden="true"></i><span>0 · Sem correlação linear</span><span>+1 · Direta</span></div>
-                    <p class="d-nota">Retornos diários; *WIN e WDO pelas referências Ibovespa e dólar (a fonte aberta não tem os futuros). Correlação não é causalidade e muda com o tempo.</p></details></section>
                 <section class="panel d-agenda o-agenda">${titulo(IC.cal, 'Agenda Macro', `Principais eventos · ${ctx.dBR(diaAg)}${diaAg !== hj ? ' (próximo dia com agenda)' : ''}`)}${agenda}<p class="d-nota">Calendário do Lectnex (fontes oficiais); horários de Brasília.</p></section>
                 <section class="panel d-leitura o-leitura"><div class="d-leit-a">${titulo(IC.brilho, 'Lectnex AI — Leitura de Mercado', '')}<p class="d-leit-txt">${leitura}</p></div>
                     <div class="d-leit-b"><h3>${IC.barras}Principais implicações</h3><ul>${impl.map(x => `<li>${x}</li>`).join('')}</ul></div>
@@ -241,6 +230,7 @@
             </div>`;
         },
         ligar(ctx) {
+            window.LXPRO_VISAO.ligar(ctx);
             const { H, I } = ctx.cache.mkt || {}; if (!H) return;
             document.querySelectorAll('[data-mper]').forEach(b => b.onclick = () => { ctx.cache.mktPer = b.dataset.mper; document.querySelectorAll('[data-mper]').forEach(x => x.classList.toggle('on', x === b)); monitor(); });
             function monitor() {
@@ -249,9 +239,8 @@
                     const base = I['^BVSP'] || I.EWZ;
                     if (!MONITOR.some(([s]) => I[s] && I[s].pts && I[s].pts.length > 3)) { per = '5d'; nota = 'Intradiário indisponível agora (fora do pregão ou sem resposta da fonte): mostrando 5 dias. '; }
                     else {
-                        // alinha pelo horário (minuto) da série com mais pontos
-                        const ref = MONITOR.map(([s]) => I[s]).filter(Boolean).sort((a, b) => b.pts.length - a.pts.length)[0];
-                        x = ref.pts.map(p => horaPt(p, ctx));
+                        // alinha pelo horário (minuto), com todas as horas de todas as séries: cada uma termina no último preço dela
+                        x = [...new Set(MONITOR.flatMap(([s]) => ((I[s] || {}).pts || []).map(p => horaPt(p, ctx))))].sort();
                         series = MONITOR.map(([s, nome, cor]) => { const d = I[s]; if (!d || !d.pts || d.pts.length < 3) return null; const prev = d.prev || d.pts[0][1], mapa = new Map(d.pts.map(p => [horaPt(p, ctx), p[1]])); let ult = null; return { nome, cor, v: x.map(h => { if (mapa.has(h)) ult = mapa.get(h); return ult == null ? null : (ult / prev - 1) * 100; }) }; }).filter(Boolean);
                         nota = 'Intradiário de 5 em 5 min, contra o fechamento anterior de cada ativo. Horários de Brasília. ';
                         void base;
@@ -269,24 +258,7 @@
                 ctx.$('d-mon-leg').innerHTML = series.map(s => { const u = [...s.v].reverse().find(v => v != null); return `<div><i style="background:${s.cor}"></i><span>${s.nome}</span><b style="color:${u >= 0 ? COR.pos : COR.neg}">${pctS(ctx, u)}</b></div>`; }).join('');
                 ctx.$('d-mon-nota').textContent = nota + 'Fonte: Yahoo Finance (atraso de ~15 min). O WIN não tem fonte aberta: o Ibovespa é a referência.';
             }
-            function heat() {
-                const box = ctx.$('d-heat'); if (!box) return; const c = ctx.PUB.cot, Mp = (c && c.mapa) || [];
-                if (!Mp.length) { box.innerHTML = '<div class="empty">Mapa indisponível agora.</div>'; return; }
-                const set = {}; Mp.forEach(m => (set[m.setor || 'Outros'] = set[m.setor || 'Outros'] || []).push(m));
-                let sets = Object.entries(set).map(([nome, L]) => ({ nome, L: L.sort((a, b) => b.mcap - a.mcap), peso: soma(L.map(x => x.mcap || 0)) })).sort((a, b) => b.peso - a.peso);
-                const top = sets.slice(0, 6); if (sets.length > 6) top.push({ nome: 'Outros', L: sets.slice(6).flatMap(s => s.L).sort((a, b) => b.mcap - a.mcap), peso: soma(sets.slice(6).map(s => s.peso)) });
-                const W = box.clientWidth, Hh = innerWidth > 860 ? 196 : 300, corV = v => { const a = Math.min(1, Math.abs(v) / 2.5); return v >= 0 ? `rgb(${Math.round(20 - a * 10)},${Math.round(70 + a * 90)},${Math.round(40 + a * 20)})` : `rgb(${Math.round(80 + a * 100)},${Math.round(30 - a * 10)},${Math.round(35 - a * 5)})`; };
-                const R = treemap(top, 0, 0, W, Hh);
-                box.style.height = Hh + 'px';
-                box.innerHTML = R.map(sr => {
-                    const vm = soma(sr.L.map(x => x.var_pct * x.mcap)) / (sr.peso || 1), cab = 20;
-                    const TT = sr.h > cab + 16 && sr.w > 24 ? treemap(sr.L.slice(0, 8).map(it => ({ peso: it.mcap, it })), 0, 0, sr.w, sr.h - cab) : [];
-                    return `<div class="d-hs" style="left:${sr.x.toFixed(1)}px;top:${sr.y.toFixed(1)}px;width:${sr.w.toFixed(1)}px;height:${sr.h.toFixed(1)}px"><div class="d-hs-h"><b>${ctx.esc(sr.nome)}</b><span style="color:${vm >= 0 ? COR.pos : COR.neg}">${pctS(ctx, vm)}</span></div>${TT.map(celula).join('')}</div>`;
-                }).join('');
-                function celula(t) { const it = t.it, g = t.w > 46 && t.h > 28, gg = t.w > 90 && t.h > 52; return `<div class="d-ht" title="${ctx.esc(it.ticker)} ${pctS(ctx, it.var_pct)} · R$ ${ctx.num(it.preco, 2)}" style="left:${(t.x + 1).toFixed(1)}px;top:${(t.y + 21).toFixed(1)}px;width:${Math.max(0, t.w - 2).toFixed(1)}px;height:${Math.max(0, t.h - 2).toFixed(1)}px;background:${corV(it.var_pct)}">${g ? `<b style="font-size:${gg ? 15 : 11}px">${ctx.esc(it.ticker)}</b><span style="font-size:${gg ? 13.5 : 10.5}px">${pctS(ctx, it.var_pct)}</span>` : ''}</div>`; }
-                ctx.$('d-heat-nota').textContent = `Tamanho pelo valor de mercado, cor pela variação do dia (até ±2,5%). ${Mp.length} maiores empresas · Yahoo Finance, cotação de ${String(c.cotado_em || c.mapa_em || c.atualizado_em || '').replace('T', ' ').slice(0, 16)}.`;
-            }
-            const desenhar = () => { monitor(); heat(); };
+            const desenhar = monitor;
             desenhar();
             clearTimeout(ctx.cache.mktRz); window.removeEventListener('resize', ctx.cache.mktOnRz || (() => { }));
             ctx.cache.mktOnRz = () => { clearTimeout(ctx.cache.mktRz); ctx.cache.mktRz = setTimeout(() => { if (ctx.$('d-mon')) desenhar(); }, 200); };

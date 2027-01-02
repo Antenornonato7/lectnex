@@ -19,11 +19,11 @@ const fs = require('node:fs'), D28 = fs.readFileSync('data/dias/2026-12-28.json'
         const dia = await p.evaluate(() => document.querySelector('.ct-pregao .ct-lbl').textContent);
         ok(dia.trim() === 'Ibovespa', `${t}: Central com o pregão de hoje, sem data de ontem (${dia.trim()})`);
         if (w > 860) { const f = await faixa(p); ok(/Ibovespa 1\d\d\.\d{3}/i.test(f) && !/Ibovespa (de )?\d\d\/\d\d/i.test(f), `faixa do topo com o Ibovespa de hoje: ${f.slice(0, 60)}`); }
-        await abre(p, 'market'); await p.evaluate(() => { document.querySelector('.d-card').dataset.velha = '1'; const d = document.querySelector('.d-corr details'); if (d) d.open = true; });
+        await abre(p, 'market'); await p.evaluate(() => { document.querySelector('.d-mi').dataset.velha = '1'; const d = document.querySelector('.o-rit details'); if (d) d.open = true; });
         await p.clock.fastForward(125e3);
-        ok(await chega(p, () => p.evaluate(() => { const c = document.querySelector('.d-card'); return !!c && !c.dataset.velha; })), `${t}: a tela Mercado se refaz sozinha em 2 min`);
+        ok(await chega(p, () => p.evaluate(() => { const c = document.querySelector('.d-mi'); return !!c && !c.dataset.velha; })), `${t}: a tela Mercado se refaz sozinha em 2 min`);
         await p.clock.runFor(2000); await p.waitForTimeout(300);
-        ok(await p.evaluate(() => { const d = document.querySelector('.d-corr details'); return !d || d.open; }), `${t}: bloco aberto continua aberto`);
+        ok(await p.evaluate(() => { const d = document.querySelector('.o-rit details'); return !!d && d.open; }), `${t}: bloco aberto continua aberto`);
         await p.context().close();
     }
     { const p = await nova(1440, '2026-12-29T09:20:00-03:00'); await abre(p, 'central'); ok(/Ibovespa \d\d\/\d\d/i.test(await faixa(p)), 'antes da abertura da bolsa: o número do pregão anterior leva a data dele'); await p.context().close(); }
