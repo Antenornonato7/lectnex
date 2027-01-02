@@ -43,6 +43,7 @@ def noite(resultados, arq='fii-proventos.yml', dura=1):
     runs, avisos, rodou = [], [], []
     inicio = dt.datetime(2026, 12, 30, 20, 0, tzinfo=r.BRT)
     r.TAREFAS = [t for t in TODAS if t[0] == arq]
+    r.UTIL = True   # o dia do teste é quarta, 30/12; sem isto o teste falhava quando rodava no fim de semana
 
     def api(url, dados=None):
         if url.endswith('/alerta.yml/dispatches'):
